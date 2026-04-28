@@ -48,7 +48,8 @@ async function GetIP(e) {
             first: o.ip,
             second: {
                 ip: n.Get(e),
-                port: o.port
+                port: o.port,
+                ext: o.ext
             }
         });
         return i
@@ -56,20 +57,20 @@ async function GetIP(e) {
 }
 class LoginUdpDelay {
     static async Start() {
-        this.eFg(), await this.JGg(), await this.ZGg(), LoginUdpDelay.tWr()
+        this.dFg(), await this.uFg(), await this.cFg(), LoginUdpDelay.tWr()
     }
-    static async JGg() {
+    static async uFg() {
         return new Promise(i => {
             let e;
             var o;
             void 0 === (e = ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() || PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? ModelManager_1.ModelManager.LoginServerModel.GetCurrentSelectServerIp() : ModelManager_1.ModelManager.LoginModel.GetServerIp()) || "" === e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 98, "server ip is undefined"), i()) : (o = e.startsWith("http") ? e + "/api/ping" : `http://${e}:${TEST_PORT}/api/ping`, Http_1.Http.Get(o, new Map([
                 ["Content-Type", "application/json"]
             ]), (e, o, n) => {
-                e ? (e = JSON.parse(n), LoginUdpDelay.tFg = e[CLIENT_IP_KEY], Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 98, "get client ip success")) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 98, "get client ip failed, http code: " + o), i()
+                e ? (e = JSON.parse(n), LoginUdpDelay.mFg = e[CLIENT_IP_KEY], Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 98, "get client ip success")) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 98, "get client ip failed, http code: " + o), i()
             }))
         })
     }
-    static async ZGg() {
+    static async cFg() {
         var o = BaseConfigController_1.BaseConfigController.GetCdnReturnConfigInfo();
         if (void 0 === o) Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 98, "udp delay config is undefined");
         else {
@@ -79,51 +80,57 @@ class LoginUdpDelay {
             if (void 0 === o) Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 98, "not found udp delay config for region: " + e);
             else {
                 var n = [];
-                for (const r of (LoginUdpDelay.iFg = o).Probe) {
+                for (const r of (LoginUdpDelay.fFg = o).Probe) {
                     var i = GetAddressType(r.ip);
-                    "IPv4" === i || "IPv6" === i ? LoginUdpDelay.l4g.push({
+                    "IPv4" === i || "IPv6" === i ? LoginUdpDelay.pep.push({
                         first: r.ip,
                         second: r
                     }) : "Domain" === i ? n.push(r) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 98, `invalid udp probe address: ${r.ip}, skip`)
                 }
                 o = await GetIP(n);
-                LoginUdpDelay.l4g.push(...o)
+                LoginUdpDelay.pep.push(...o)
             }
         }
     }
-    static eFg() {
+    static dFg() {
         var e = ModelManager_1.ModelManager.LoginModel.GetSdkLoginConfig()?.Uid ?? "";
         LoginUdpDelay.Lgu = e + "_" + UE.KismetGuidLibrary.NewGuid().ToString()
     }
-    static rFg(e) {
+    static gFg(e) {
         e = {
             traceId: LoginUdpDelay.Lgu,
-            clientIp: LoginUdpDelay.tFg,
+            clientIp: LoginUdpDelay.mFg,
             timestamp: e
         };
         return JSON.stringify(e)
     }
     static tWr() {
         var e;
-        void 0 !== LoginUdpDelay.iFg && LoginUdpDelay.iFg.ProbeOpen && (void 0 !== LoginUdpDelay.IRe && (TimerSystem_1.RealTimeTimerSystem.Remove(LoginUdpDelay.IRe), LoginUdpDelay.IRe = void 0), (e = () => {
-            for (const i of LoginUdpDelay.l4g) {
-                const r = Date.now();
-                var e = LoginUdpDelay.rFg(r);
-                const a = (e, o) => {
-                    var n;
-                    e ? (e = Date.now() - r, n = {
-                        traceId: LoginUdpDelay.Lgu,
-                        clientIp: LoginUdpDelay.tFg,
-                        serverIp: i.second.ip,
-                        port: i.second.port,
-                        cdnCfg: i.first,
-                        delay: e
-                    }, ThinkingAnalyticsReporter_1.ThinkingAnalyticsReporter.Report(REPORT_KEY, JSON.stringify(n)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 98, `udp delay ip: ${i.second.ip}, ${e} ms, cdn config: ${i.first}, traceId: ` + LoginUdpDelay.Lgu)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 98, `udp delay failed, msg: ${o}, ip: ${i.second.ip}, cdn config: ` + i.first), (0, puerts_1.releaseManualReleaseDelegate)(a)
+        void 0 !== LoginUdpDelay.fFg && LoginUdpDelay.fFg.ProbeOpen && (void 0 !== LoginUdpDelay.IRe && (TimerSystem_1.RealTimeTimerSystem.Remove(LoginUdpDelay.IRe), LoginUdpDelay.IRe = void 0), (e = () => {
+            for (const r of LoginUdpDelay.pep) {
+                const a = Date.now();
+                var e = LoginUdpDelay.gFg(a);
+                const t = (e, o) => {
+                    if (e) {
+                        var e = Date.now() - a,
+                            n = {
+                                traceId: LoginUdpDelay.Lgu,
+                                clientIp: LoginUdpDelay.mFg,
+                                serverIp: r.second.ip,
+                                port: r.second.port,
+                                cdnCfg: r.first,
+                                delay: e
+                            };
+                        if (void 0 !== r.second.ext)
+                            for (const i in r.second.ext) n[i] = r.second.ext[i];
+                        ThinkingAnalyticsReporter_1.ThinkingAnalyticsReporter.Report(REPORT_KEY, JSON.stringify(n)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 98, `udp delay ip: ${r.second.ip}, ${e} ms, cdn config: ${r.first}, traceId: ` + LoginUdpDelay.Lgu)
+                    } else Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 98, `udp delay failed, msg: ${o}, ip: ${r.second.ip}, cdn config: ` + r.first);
+                    (0, puerts_1.releaseManualReleaseDelegate)(t)
                 };
-                var o = (0, puerts_1.toManualReleaseDelegate)(a);
-                UE.KuroUdp.SendUdpMessage(i.second.ip, i.second.port, e, 512, o)
+                var o = (0, puerts_1.toManualReleaseDelegate)(t);
+                UE.KuroUdp.SendUdpMessage(r.second.ip, r.second.port, e, 512, o)
             }
-        })(), LoginUdpDelay.IRe = TimerSystem_1.RealTimeTimerSystem.Forever(e, 1e3 * LoginUdpDelay.iFg.ProbeInterval, 1, void 0, void 0, !1))
+        })(), LoginUdpDelay.IRe = TimerSystem_1.RealTimeTimerSystem.Forever(e, 1e3 * LoginUdpDelay.fFg.ProbeInterval, 1, void 0, void 0, !1))
     }
-}(exports.LoginUdpDelay = LoginUdpDelay).tFg = "anonymous", LoginUdpDelay.Lgu = "", LoginUdpDelay.l4g = [], LoginUdpDelay.IRe = void 0;
+}(exports.LoginUdpDelay = LoginUdpDelay).mFg = "anonymous", LoginUdpDelay.Lgu = "", LoginUdpDelay.pep = [], LoginUdpDelay.IRe = void 0;
 //# sourceMappingURL=LoginUdpDelay.js.map

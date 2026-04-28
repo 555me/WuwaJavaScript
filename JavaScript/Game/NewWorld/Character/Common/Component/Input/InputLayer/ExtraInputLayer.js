@@ -16,7 +16,7 @@ class ExtraInputLayer extends InputLayer_1.InputLayer {
     Init(s, t) {
         this.aTm = t;
         var t = s.Entity,
-            s = t.GetComponent(233),
+            s = t.GetComponent(235),
             e = s?.GetCharacterLoadTypeList(),
             a = s?.GetFightInfo()?.BpInputMap;
         let n = "";
@@ -36,7 +36,7 @@ class ExtraInputLayer extends InputLayer_1.InputLayer {
                         this.Aia = i.AddComponentByClass(s, !1, MathUtils_1.MathUtils.DefaultTransform, !1), this.Aia.OwnerActor = i
                     })
                 }
-                t.GetComponent(310)?.IsMorphing() ? this.vq = !1 : this.vq = !0
+                t.GetComponent(314)?.IsMorphing() ? this.vq = !1 : this.vq = !0
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 67, "[ExtraInputLayer]加载BpInput失败", ["EntityId", t.Id])
     }
     Clear() {
@@ -282,10 +282,10 @@ class ExtraInputLayer extends InputLayer_1.InputLayer {
         }
     }
     HandlePressEx(s, t, e = 0) {
-        if (this.Aia) return s === InputEnums_1.EInputAction.移动输入按键事件 ? (ExtraInputLayer.dVg.Start(), e = this.Aia.移动输入按下(t, e), ExtraInputLayer.dVg.Stop(), e) : this.HandlePress(s, t)
+        if (this.Aia) return s === InputEnums_1.EInputAction.移动输入按键事件 ? (ExtraInputLayer.FVg.Start(), e = this.Aia.移动输入按下(t, e), ExtraInputLayer.FVg.Stop(), e) : this.HandlePress(s, t)
     }
     HandleReleaseEx(s, t, e = 0) {
-        if (this.Aia) return s === InputEnums_1.EInputAction.移动输入按键事件 ? (ExtraInputLayer.mVg.Start(), e = this.Aia.移动输入抬起(t, e), ExtraInputLayer.mVg.Stop(), e) : this.HandleRelease(s, t)
+        if (this.Aia) return s === InputEnums_1.EInputAction.移动输入按键事件 ? (ExtraInputLayer.NVg.Start(), e = this.Aia.移动输入抬起(t, e), ExtraInputLayer.NVg.Stop(), e) : this.HandleRelease(s, t)
     }
     HandleHoldEx(s, t, e = 0) {
         if (this.Aia) return s === InputEnums_1.EInputAction.移动输入按键事件 ? this.Aia.移动输入长按(t, e) : this.HandleHold(s, t)
@@ -302,5 +302,5 @@ class ExtraInputLayer extends InputLayer_1.InputLayer {
     SetEnable(s) {
         this.vq = s
     }
-}(exports.ExtraInputLayer = ExtraInputLayer).b0l = Stats_1.Stat.Create("ExtraInputLayer.HandlePress"), ExtraInputLayer.q0l = Stats_1.Stat.Create("ExtraInputLayer.HandleRelease"), ExtraInputLayer.dVg = Stats_1.Stat.Create("ExtraInputLayer.HandlePressEx"), ExtraInputLayer.mVg = Stats_1.Stat.Create("ExtraInputLayer.HandleReleaseEx");
+}(exports.ExtraInputLayer = ExtraInputLayer).b0l = Stats_1.Stat.Create("ExtraInputLayer.HandlePress"), ExtraInputLayer.q0l = Stats_1.Stat.Create("ExtraInputLayer.HandleRelease"), ExtraInputLayer.FVg = Stats_1.Stat.Create("ExtraInputLayer.HandlePressEx"), ExtraInputLayer.NVg = Stats_1.Stat.Create("ExtraInputLayer.HandleReleaseEx");
 //# sourceMappingURL=ExtraInputLayer.js.map

@@ -68,6 +68,9 @@ class LevelGeneralContextUtil {
                 case Protocol_1.Aki.Protocol.TOs.Ovs:
                     e = LevelGeneralContextUtil.AUe(t.fvs, t.Ovs.ups);
                     break;
+                case Protocol_1.Aki.Protocol.TOs.R3u:
+                    e = LevelGeneralContextUtil.AUe(t.fvs, t.R3u.ups);
+                    break;
                 case Protocol_1.Aki.Protocol.TOs.$vs:
                     e = LevelGeneralContextUtil.AUe(t.fvs, t.$vs.ups);
                     break;

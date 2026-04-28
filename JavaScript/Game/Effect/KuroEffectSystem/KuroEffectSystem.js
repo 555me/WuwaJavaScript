@@ -39,6 +39,11 @@ const cpp_1 = require("cpp"),
     MIN_NIAGARA_SIMULATION_TICK_TIME = .033,
     CHECK_EFFECT_OWNER_INTERVAL = 6e4,
     EFFECT_SPEC_DATA_PATH = "../Config/Client/EffectData/";
+class FEffectSpecChildData {
+    constructor() {
+        this.Id = 0, this.Children = new Array
+    }
+}
 class KuroEffectSystem {
     constructor() {
         this.PreviewInitState = !1, this.Zdc = !1, this.emc = new CustomMap_1.CustomMap, this.PNc = new CustomMap_1.CustomMap, this.xNc = new CustomMap_1.CustomMap, this.tmc = e => {
@@ -69,8 +74,9 @@ class KuroEffectSystem {
         cpp_1.FKuroResourceSystem.Initialize(GlobalData_1.GlobalData.World, 1), e || this.smc();
         let r = !0;
         e && !t && cpp_1.FEffectSystem.HasEffectForSpecData() && (r = !1);
-        t = new Array;
-        return r && (this.amc(e), this.hmc(t, e)), this.rmc.length = 0, this.omc.length = 0, !!cpp_1.FEffectSystem.Initialize(GlobalData_1.GlobalData.GameInstance, t, Info_1.Info.IsGameRunning(), .1, .3, .3, !0, UE.BP_EffectPreview_C.StaticClass(), r) && (cpp_1.FEffectSystem.InitStaticGlobalData(EffectEnvironment_1.EffectEnvironment.UseLog, Info_1.Info.IsInEditorTick(), PublicUtil_1.PublicUtil.UseDbConfig()), cpp_1.FEffectSystem.RegisterJsFunction(KuroEffectSystem.lmc, KuroEffectSystem.nNg, KuroEffectSystem._mc, KuroEffectSystem.cmc, KuroEffectSystem.umc, KuroEffectSystem.dmc, KuroEffectSystem.mmc, KuroEffectSystem.fmc, KuroEffectSystem.gmc, KuroEffectSystem.Cmc, KuroEffectSystem.pmc, KuroEffectSystem.vmc, KuroEffectSystem.ymc, KuroEffectSystem.Smc, KuroEffectSystem.Mmc, KuroEffectSystem.Emc, KuroEffectSystem.Imc, KuroEffectSystem.Tmc, KuroEffectSystem.bmc, KuroEffectSystem.Lmc, KuroEffectSystem.wmc, KuroEffectSystem.Rmc, KuroEffectSystem.Amc, KuroEffectSystem.Pmc, KuroEffectSystem.xmc, KuroEffectSystem.Umc, KuroEffectSystem.Dmc, KuroEffectSystem.j2c, KuroEffectSystem.H2c, KuroEffectSystem.$2c), !0)
+        var t = new Array,
+            i = new Array;
+        return r && (this.amc(e), this.hmc(t, i, e)), this.rmc.length = 0, this.omc.length = 0, !!cpp_1.FEffectSystem.Initialize(GlobalData_1.GlobalData.GameInstance, t, i, Info_1.Info.IsGameRunning(), .1, .3, .3, !0, UE.BP_EffectPreview_C.StaticClass(), r) && (cpp_1.FEffectSystem.InitStaticGlobalData(EffectEnvironment_1.EffectEnvironment.UseLog, Info_1.Info.IsInEditorTick(), PublicUtil_1.PublicUtil.UseDbConfig()), cpp_1.FEffectSystem.RegisterJsFunction(KuroEffectSystem.lmc, KuroEffectSystem.yNg, KuroEffectSystem._mc, KuroEffectSystem.cmc, KuroEffectSystem.umc, KuroEffectSystem.dmc, KuroEffectSystem.mmc, KuroEffectSystem.fmc, KuroEffectSystem.gmc, KuroEffectSystem.Cmc, KuroEffectSystem.pmc, KuroEffectSystem.vmc, KuroEffectSystem.ymc, KuroEffectSystem.Smc, KuroEffectSystem.Mmc, KuroEffectSystem.Emc, KuroEffectSystem.Imc, KuroEffectSystem.Tmc, KuroEffectSystem.bmc, KuroEffectSystem.Lmc, KuroEffectSystem.wmc, KuroEffectSystem.Rmc, KuroEffectSystem.Amc, KuroEffectSystem.Pmc, KuroEffectSystem.xmc, KuroEffectSystem.Umc, KuroEffectSystem.Dmc, KuroEffectSystem.j2c, KuroEffectSystem.H2c, KuroEffectSystem.$2c), !0)
     }
     Clear() {
         this.Zdc = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.kpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetGamePaused, this.imc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGlobalUiSceneStateChanged, this.tmc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterGameSettingsAppliedOnOpenLoading, this.mna), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetNiagaraQuality, this.mna), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerUiTimeDilation, this.Tfe), this.PreviewInitState = !1, EffectEnvironment_1.EffectEnvironment.GameTimeInSeconds = 0;
@@ -81,7 +87,8 @@ class KuroEffectSystem {
         return cpp_1.FEffectSystem.ClearPool(!1), !0
     }
     InitializeWithPreview(e) {
-        return !!Info_1.Info.IsGameRunning() || !(e || !this.PreviewInitState) || (e && this.PreviewInitState && cpp_1.FEffectSystem.HasInitialize() ? (e = new Array, this.amc(!0), this.hmc(e, !0), cpp_1.FEffectSystem.RefreshEffectForSpecData(e, !1), !0) : this.Zdc ? (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 36, "[特效框架]InitializeWithPreview时 FEffectSystem还未Clear,非法"), !0) : (this.PreviewInitState = !0, this.nmc(!0, !0)))
+        var t;
+        return !!Info_1.Info.IsGameRunning() || !(e || !this.PreviewInitState) || (e && this.PreviewInitState && cpp_1.FEffectSystem.HasInitialize() ? (e = new Array, t = new Array, this.amc(!0), this.hmc(e, t, !0), cpp_1.FEffectSystem.RefreshEffectForSpecData(e, t, !1), !0) : this.Zdc ? (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 36, "[特效框架]InitializeWithPreview时 FEffectSystem还未Clear,非法"), !0) : (this.PreviewInitState = !0, this.nmc(!0, !0)))
     }
     smc() {
         if (PublicUtil_1.PublicUtil.UseDbConfig()) {
@@ -105,15 +112,26 @@ class KuroEffectSystem {
             } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 3, "不存在EffectSpec配置文件目录", ["Path", e])
         }
     }
-    hmc(e, t = !1) {
-        if (t || !PublicUtil_1.PublicUtil.UseDbConfig())
-            for (const o of this.rmc) {
-                var r = new cpp_1.FEffectSpecData;
-                r.Id = o.Id, r.Path = new UE.FName(o.Path), r.SpecType = o.SpecType, r.EffectRegularType = o.EffectRegularType, r.LifeTime = o.LifeTime, e.push(r)
+    hmc(e, t, r = !1) {
+        var i = Info_1.Info.IsPlayInEditor || r;
+        if (r || !PublicUtil_1.PublicUtil.UseDbConfig())
+            for (const c of this.rmc) {
+                var o = new cpp_1.FEffectSpecData;
+                if (o.Id = c.Id, i && (o.Path = new UE.FName(c.Path)), o.SpecType = c.SpecType, o.EffectRegularType = c.EffectRegularType, o.LifeTime = c.LifeTime, e.push(o), 0 < c.Children.length) {
+                    var n = new FEffectSpecChildData;
+                    n.Id = c.Id;
+                    for (const s of c.Children) n.Children.push(s);
+                    t.push(n)
+                }
             } else
-                for (const n of this.omc) {
-                    var i = new cpp_1.FEffectSpecData;
-                    i.Id = n.Id, i.SpecType = n.SpecType, i.EffectRegularType = n.EffectRegularType, i.LifeTime = n.LifeTime, e.push(i)
+                for (const _ of this.omc) {
+                    var f = new cpp_1.FEffectSpecData;
+                    if (f.Id = _.Id, f.SpecType = _.SpecType, f.EffectRegularType = _.EffectRegularType, f.LifeTime = _.LifeTime, e.push(f), 0 < _.Children.length) {
+                        var a = new FEffectSpecChildData;
+                        a.Id = _.Id;
+                        for (const p of _.Children) a.Children.push(p);
+                        t.push(a)
+                    }
                 }
     }
     Tick(e) {
@@ -345,18 +363,24 @@ class KuroEffectSystem {
         }
     }
     RefreshEffectSpecData(e) {
-        var t = new Array;
-        for (const i of e.values()) {
-            var r = new cpp_1.FEffectSpecData;
-            r.Id = i.Id, r.Path = new UE.FName(i.Path), r.SpecType = i.SpecType, r.EffectRegularType = i.EffectRegularType, r.LifeTime = i.LifeTime, t.push(r)
+        var t = new Array,
+            r = new Array;
+        for (const n of e.values()) {
+            var i = new cpp_1.FEffectSpecData;
+            if (i.Id = n.Id, i.Path = new UE.FName(n.Path), i.SpecType = n.SpecType, i.EffectRegularType = n.EffectRegularType, i.LifeTime = n.LifeTime, t.push(i), 0 < n.Children.length) {
+                var o = new FEffectSpecChildData;
+                o.Id = n.Id;
+                for (const f of n.Children) o.Children.push(f);
+                r.push(o)
+            }
         }
-        cpp_1.FEffectSystem.RefreshEffectForSpecData(t, !0)
+        cpp_1.FEffectSystem.RefreshEffectForSpecData(t, r, !0)
     }
     static lmc(e, t, r, i) {
         let o = t;
         return e < 1 ? ((o = o || i.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass())) || (o = i.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, new UE.Transform, !1), GlobalData_1.GlobalData.IsUiSceneOpen ? o.Init(5) : o.Init(7), o.SetLogicOwner(i), o.AddComponentByCase(0, r)), o.SetDitherEffect(e, 1)) : o && o.SetDitherEffect(1, 1), o
     }
-    static nNg(e, t, r) {
+    static yNg(e, t, r) {
         let i = e;
         return (i = i || r.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass())) || (i = r.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, new UE.Transform, !1), GlobalData_1.GlobalData.IsUiSceneOpen ? i.Init(5) : i.Init(7), i.SetLogicOwner(r), i.AddComponentByCase(0, t)), i
     }
@@ -403,7 +427,7 @@ class KuroEffectSystem {
     }
     static pmc(e) {
         var t;
-        return !!Info_1.Info.IsGameRunning() && !(!(e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e))?.Valid || ((t = (e = e.Entity).GetComponent(0)).GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player || e.GetComponent(3).IsAutonomousProxy) && (t.GetEntityType() !== Protocol_1.Aki.Protocol.kks.HI_ || e.GetComponent(248).IsAutonomousProxy) && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityId(t.GetSummonerId()), !(t = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(0)) || t.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player || e.GetComponent(3).IsAutonomousProxy))
+        return !!Info_1.Info.IsGameRunning() && !(!(e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e))?.Valid || ((t = (e = e.Entity).GetComponent(0)).GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player || e.GetComponent(3).IsAutonomousProxy) && (t.GetEntityType() !== Protocol_1.Aki.Protocol.kks.HI_ || e.GetComponent(250).IsAutonomousProxy) && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityId(t.GetSummonerId()), !(t = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(0)) || t.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player || e.GetComponent(3).IsAutonomousProxy))
     }
     static vmc(e, t) {
         return !(Info_1.Info.IsGameRunning() && !t && (t = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e))?.Valid && ((t = (e = t.Entity).GetComponent(0)).GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player && !e.GetComponent(3).IsAutonomousProxy || (t = ModelManager_1.ModelManager.CreatureModel.GetEntityId(t.GetSummonerId()), (t = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(0)) && t.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player && !e.GetComponent(3).IsAutonomousProxy)))

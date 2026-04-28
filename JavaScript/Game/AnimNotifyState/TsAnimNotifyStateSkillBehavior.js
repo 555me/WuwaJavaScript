@@ -16,9 +16,9 @@ class TsAnimNotifyStateSkillBehavior extends UE.KuroAnimNotifyState {
         var t = i.GetOwner();
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
         var t = t.CharacterActorComponent.Entity,
-            a = t.GetComponent(43),
-            o = t.GetComponent(223),
-            l = t.GetComponent(43)?.CurrentSkill;
+            a = t.GetComponent(45),
+            o = t.GetComponent(225),
+            l = t.GetComponent(45)?.CurrentSkill;
         if (!a || !l || a.IsSkillMontageInvalid(e.GetName())) return !1;
         let n = skillBehaviorMap.get(i);
         if (n || skillBehaviorMap.set(i, n = new Map), n.get(this)) return !1;

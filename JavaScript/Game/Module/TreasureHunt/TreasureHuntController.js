@@ -38,7 +38,7 @@ class TreasureHuntController extends ControllerBase_1.ControllerBase {
     static SetNearbyTrack(e) {
         this.ClearNearbyTrack();
         var t = (ModelManager_1.ModelManager.CreatureModel?.GetEntityById(e))?.Entity,
-            r = t?.GetComponent(171);
+            r = t?.GetComponent(173);
         t && r && (t = {
             TrackSource: 3,
             Id: e,
@@ -55,10 +55,10 @@ class TreasureHuntController extends ControllerBase_1.ControllerBase {
 }
 exports.TreasureHuntController = TreasureHuntController, (_a = TreasureHuntController).gHl = 0, TreasureHuntController.fHl = 0, TreasureHuntController.JD_ = e => {
     var t;
-    e && e.Valid && (t = e.GetComponent(171))?.Valid && "Compass" === t.TrackConfigType && _a.AddCompassTrack(e.Id)
+    e && e.Valid && (t = e.GetComponent(173))?.Valid && "Compass" === t.TrackConfigType && _a.AddCompassTrack(e.Id)
 }, TreasureHuntController.ZD_ = e => {
     var t;
-    e && e.Valid && (t = e.GetComponent(171))?.Valid && "Compass" === t.TrackConfigType && _a.RemoveCompassTrack(e.Id)
+    e && e.Valid && (t = e.GetComponent(173))?.Valid && "Compass" === t.TrackConfigType && _a.RemoveCompassTrack(e.Id)
 }, TreasureHuntController.M6l = e => {
     e.IsRolePassenger(!0) && ModelManager_1.ModelManager.TreasureHuntModel?.SetDetectVehicleType(e.VehicleType)
 }, TreasureHuntController.E6l = e => {

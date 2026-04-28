@@ -23,8 +23,8 @@ class TsAnimNotifyStateBulletDuration extends UE.KuroAnimNotifyState {
         if (r instanceof TsBaseCharacter_1.default || r instanceof TsBaseVehicle_1.default) {
             var o = r.GetEntityNoBlueprint();
             if (o?.Valid) {
-                var h = o.GetComponent(223)?.CreateAnimNotifyContent(e.GetName(), this.exportIndex),
-                    e = o.GetComponent(42),
+                var h = o.GetComponent(225)?.CreateAnimNotifyContent(e.GetName(), this.exportIndex),
+                    e = o.GetComponent(44),
                     a = e ? e.GetCurrentMontageCorrespondingSkillId() : 0,
                     l = this.BulletIds.Num(),
                     n = this.LocationOffsets.Num(),

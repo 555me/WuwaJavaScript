@@ -27,11 +27,11 @@ class InterestActionLookAt extends InterestActionBase {
         super(...arguments), this.Type = 0, this.IsExclusive = !0
     }
     OnEnter(t, e) {
-        t = t.GetComponent(200);
+        t = t.GetComponent(202);
         t && (e = this.kwm(e)) && t.SightTarget(e, 0)
     }
     OnLeave(t, e) {
-        t = t.GetComponent(200);
+        t = t.GetComponent(202);
         t && t.SightTarget(void 0, 0)
     }
     GetPriority(t, e) {
@@ -118,7 +118,7 @@ class InterestConditionAngle extends InterestConditionBase {
 class InterestEvent {
     constructor(t) {
         this.OwnerEntity = void 0, this.OwnerController = void 0, this.Id = 0, this.Radius = 0, this.Target = void 0, this.Conditions = [], this.Action = void 0, this.IsEntered = !1, this.Id = ++InterestEvent.Yla, this.OwnerEntity = t;
-        t = this.OwnerEntity.GetComponent(200);
+        t = this.OwnerEntity.GetComponent(202);
         this.OwnerController = t.InterestEventController
     }
     GetPriority() {
@@ -157,7 +157,7 @@ class NpcInterestEventController {
         }
     }
     HandleExternalNewEvents(t) {
-        this.ExternalEntityListener.size && (ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(this.ActorComp.ActorLocationProxy, this.SensoryRange, 255, this.TmpHandles), this.HandleExternalNewEntitiesEvents(this.TmpHandles, t, this.Entity.Id)), this.ExternalPositionListener.size && this.HandleExternalNewPositionsEvents(t)
+        this.ExternalEntityListener.size && (ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(this.ActorComp.ActorLocationProxy, this.SensoryRange, 511, this.TmpHandles), this.HandleExternalNewEntitiesEvents(this.TmpHandles, t, this.Entity.Id)), this.ExternalPositionListener.size && this.HandleExternalNewPositionsEvents(t)
     }
     HandleExternalNewEntitiesEvents(t, e, s) {
         for (const l of t) {

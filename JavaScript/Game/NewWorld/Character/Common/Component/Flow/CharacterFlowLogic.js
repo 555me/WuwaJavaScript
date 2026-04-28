@@ -19,7 +19,7 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     DEFAULT_LOOP_TIME = 10;
 class CharacterFlowLogic {
     constructor(t, i) {
-        this.HYo = 0, this.ActorComp = void 0, this.HeadInfoComp = void 0, this.FlowInfoList = new Array, this.TempFlowInfoList = new Array, this.CurrentFlowInfo = void 0, this.EntityList = new Array, this.CurrentTalkItems = void 0, this.CurrentTalkId = 0, this.DynamicFlowData = void 0, this.IsPause = !0, this.EnableUpdate = !1, this.IsExecuteFlowEndInternal = !0, this.WaitSecondsRemain = 0, this.IsWaitForDialogueUi = !1, this.ActorComp = t, this.HeadInfoComp = t.Entity.GetComponent(87), this.TempFlowInfoList = new Array, this.HYo = this.ActorComp.CreatureData.GetPbDataId(), i && (this.EntityList = i.NpcIds, this.FlowInfoList = i.Flows)
+        this.HYo = 0, this.ActorComp = void 0, this.HeadInfoComp = void 0, this.FlowInfoList = new Array, this.TempFlowInfoList = new Array, this.CurrentFlowInfo = void 0, this.EntityList = new Array, this.CurrentTalkItems = void 0, this.CurrentTalkId = 0, this.DynamicFlowData = void 0, this.IsPause = !0, this.EnableUpdate = !1, this.IsExecuteFlowEndInternal = !0, this.WaitSecondsRemain = 0, this.IsWaitForDialogueUi = !1, this.ActorComp = t, this.HeadInfoComp = t.Entity.GetComponent(89), this.TempFlowInfoList = new Array, this.HYo = this.ActorComp.CreatureData.GetPbDataId(), i && (this.EntityList = i.NpcIds, this.FlowInfoList = i.Flows)
     }
     get IsExecuteFlowEnd() {
         return this.IsExecuteFlowEndInternal
@@ -45,8 +45,8 @@ class CharacterFlowLogic {
         if ((e = this.DynamicFlowData ? this.DynamicFlowData.EntityIds : this.EntityList) && 2 <= e.length)
             for (let t = 0, i = e.length; t < i; t++) {
                 var s = this.GetEntity(e[t]);
-                s && s.GetComponent(32).RemoveFlowActions()
-            } else this.ActorComp.Entity.GetComponent(32).RemoveFlowActions()
+                s && s.GetComponent(34).RemoveFlowActions()
+            } else this.ActorComp.Entity.GetComponent(34).RemoveFlowActions()
     }
     PlayFlow() {
         if (this.CurrentFlowInfo || this.DynamicFlowData) {
@@ -54,7 +54,7 @@ class CharacterFlowLogic {
                 let t = void 0,
                     i = 0;
                 var e;
-                this.DynamicFlowData ? (t = this.DynamicFlowData.Flow, i = this.DynamicFlowData.Flow?.StateId ? this.DynamicFlowData.Flow.StateId : 0) : (e = this.CurrentFlowInfo.Flow) && (t = e.FlowIndex, i = e.FlowIndex?.StateId ? e.FlowIndex.StateId : 0), t && (e = ConfigManager_1.ConfigManager.FlowConfig.GetRandomFlow(t.FlowListName, t.FlowId, this.ActorComp.Owner.ActorLabel, i)) ? (this.CurrentTalkItems = e.TalkItems, this.IsExecuteFlowEnd = !1, this.PlayTalk(0), this.hRi(t)) : this.HandleFlowEnd()
+                this.DynamicFlowData ? (t = this.DynamicFlowData.Flow, i = this.DynamicFlowData.Flow?.StateId ? this.DynamicFlowData.Flow.StateId : 0) : (e = this.CurrentFlowInfo.Flow) && (t = e.FlowIndex, i = e.FlowIndex?.StateId ? e.FlowIndex.StateId : 0), t && (e = ConfigManager_1.ConfigManager.FlowConfig.GetRandomFlow(t.FlowListName, t.FlowId, this.ActorComp.Owner.GetName(), i)) ? (this.CurrentTalkItems = e.TalkItems, this.IsExecuteFlowEnd = !1, this.PlayTalk(0), this.hRi(t)) : this.HandleFlowEnd()
             }
         } else this.HandleFlowEnd()
     }
@@ -81,7 +81,7 @@ class CharacterFlowLogic {
         if (!t) return !1;
         let e = !1;
         var s = this.GetFlowText(i.TidTalk);
-        return s && (e = !0, this.WaitSecondsRemain = this.GetWaitSeconds(i), i = this.WaitSecondsRemain + .05, this.IsWaitForDialogueUi = !0, t.GetComponent(87).SetDialogueText(s, i).finally(() => {
+        return s && (e = !0, this.WaitSecondsRemain = this.GetWaitSeconds(i), i = this.WaitSecondsRemain + .05, this.IsWaitForDialogueUi = !0, t.GetComponent(89).SetDialogueText(s, i).finally(() => {
             this.IsWaitForDialogueUi = !1
         })), e
     }

@@ -25,7 +25,8 @@ const followTypeToHudInfo = new Map([
     [3, new FollowHudInfo(2, EventDefine_1.EEventName.SetFollowShootAutoAimVisible)],
     [4, new FollowHudInfo(3, EventDefine_1.EEventName.SetFollowShootAutoAimVisible)],
     [5, new FollowHudInfo(9, EventDefine_1.EEventName.SetTDFollowShootAimVisible)],
-    [6, new FollowHudInfo(4, EventDefine_1.EEventName.SetFollowShootAutoAimVisible)]
+    [6, new FollowHudInfo(4, EventDefine_1.EEventName.SetFollowShootAutoAimVisible)],
+    [7, new FollowHudInfo(11, EventDefine_1.EEventName.SetFollowShootAutoAimVisible)]
 ]);
 class BattleUiFormationData {
     constructor() {
@@ -55,7 +56,7 @@ class BattleUiFormationData {
     AddFollower(t) {
         if (t !== this.ORn) {
             this.FRn();
-            var o = (this.ORn = t).Entity.GetComponent(236);
+            var o = (this.ORn = t).Entity.GetComponent(238);
             let e = o?.FollowShooterConfig?.AimType;
             e = e || (followerMap.get(t.PbDataId) ?? 0), this.doh = e, this.Dog = o?.FollowShooterConfig?.SightResId ?? "", this.goh(o?.GetEnable() ?? !1)
         }

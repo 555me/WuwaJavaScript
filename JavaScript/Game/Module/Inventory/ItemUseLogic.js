@@ -38,7 +38,7 @@ class ItemUseLogic {
         if (!n) return !1;
         if (n.GetConfigId > RoleDefine_1.ROBOT_DATA_MIN_ID) ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NoneRole");
         else {
-            n = (n?.EntityHandle?.Entity)?.GetComponent(184);
+            n = (n?.EntityHandle?.Entity)?.GetComponent(186);
             if (!n) return !1;
             var t = Math.ceil(n.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life));
             Math.ceil(n.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n)) <= t ? (n = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("HpFull"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(n)) : BuffItemControl_1.BuffItemControl.RequestUseBuffItem(e, r, o)
@@ -101,10 +101,10 @@ exports.ItemUseLogic = ItemUseLogic, (_a = ItemUseLogic).TryUseParameterItem = (
                 ItemId: n.Id
             }, l];
             if (g.push(o), 1 < l) {
-                const f = new AcquireData_1.AcquireData;
-                f.SetAcquireViewType(0), f.SetAmount(1), f.SetMaxAmount(l), f.SetRemainItemCount(l), f.SetItemData(g), f.SetNameText(_), f.SetConfigId(e), f.SetRightButtonFunction(() => {
-                    ItemUseLogic.Tmi(e, f.GetAmount())
-                }), InventoryGiftController_1.InventoryGiftController.ShowAcquireView(f)
+                const C = new AcquireData_1.AcquireData;
+                C.SetAcquireViewType(0), C.SetAmount(1), C.SetMaxAmount(l), C.SetRemainItemCount(l), C.SetItemData(g), C.SetNameText(_), C.SetConfigId(e), C.SetRightButtonFunction(() => {
+                    ItemUseLogic.Tmi(e, C.GetAmount())
+                }), InventoryGiftController_1.InventoryGiftController.ShowAcquireView(C)
             } else InventoryGiftController_1.InventoryGiftController.SendItemGiftUseRequest(e, 1, void 0)
         } else InventoryGiftController_1.InventoryGiftController.SendGiftPackPreviewRequest(e, a, void 0);
     return !0
@@ -151,6 +151,8 @@ exports.ItemUseLogic = ItemUseLogic, (_a = ItemUseLogic).TryUseParameterItem = (
 }, ItemUseLogic.TryUseTotalTopUpRolePickItem = e => {
     var r, e = TotalTopUpData_1.TotalTopUpRolePackageData.TryParsePackageData(e);
     return !!e && ((r = new TotalTopUpViewModel_1.TotalTopUpPickRoleViewModel).LoadFromGiftPackageInBag(e), UiManager_1.UiManager.OpenView("TotalTopUpPickRoleRewardView", r), !0)
+}, ItemUseLogic.TryUseOrnamentItem = e => {
+    return !!ModelManager_1.ModelManager.RoleOrnamentModel.IsOwnOrnament(e) && (ControllerHolder_1.ControllerHolder.RoleController.SkipToRoleOrnamentViewByItemId(e), !0)
 }, ItemUseLogic.TryUseBrochureItem = e => {
     var r = CommonParamById_1.configCommonParamById.GetIntArrayConfig("SpringManorBrochureItemId");
     return !!r && r[0] === e && (e = {

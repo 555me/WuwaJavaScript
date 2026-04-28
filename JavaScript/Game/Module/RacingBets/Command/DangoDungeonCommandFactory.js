@@ -5,28 +5,32 @@ Object.defineProperty(exports, "__esModule", {
 const OpenRacingBetsDungeonResultViewCommand_1 = require("./OpenRacingBetsDungeonResultViewCommand"),
     OpenRacingBetsGamePlayPreviewViewCommand_1 = require("./OpenRacingBetsGamePlayPreviewViewCommand"),
     OpenRacingBetsGamePlayViewCommand_1 = require("./OpenRacingBetsGamePlayViewCommand"),
+    RacingBetsBlackHoleTransmitCommand_1 = require("./RacingBetsBlackHoleTransmitCommand"),
     RacingBetsChangeDangoCameraBlendCommand_1 = require("./RacingBetsChangeDangoCameraBlendCommand"),
     RacingBetsDangoChangeHighCommand_1 = require("./RacingBetsDangoChangeHighCommand"),
     RacingBetsDangoDestinationCommand_1 = require("./RacingBetsDangoDestinationCommand"),
     RacingBetsDangoMoveCommand_1 = require("./RacingBetsDangoMoveCommand"),
     RacingBetsDangoRankChangeCommand_1 = require("./RacingBetsDangoRankChangeCommand"),
     RacingBetsDangoRoundStartCommand_1 = require("./RacingBetsDangoRoundStartCommand"),
+    RacingBetsDangoTransmitCommand_1 = require("./RacingBetsDangoTransmitCommand"),
     RacingBetsDiceCommand_1 = require("./RacingBetsDiceCommand"),
     RacingBetsDungeonBeginCommand_1 = require("./RacingBetsDungeonBeginCommand"),
     RacingBetsInitDungeonCommand_1 = require("./RacingBetsInitDungeonCommand"),
     RacingBetsNextRoundRequestCommand_1 = require("./RacingBetsNextRoundRequestCommand"),
+    RacingBetsOrganEffectCommand_1 = require("./RacingBetsOrganEffectCommand"),
     RacingBetsRoundStartCommand_1 = require("./RacingBetsRoundStartCommand"),
     RacingBetsSkillCommand_1 = require("./RacingBetsSkillCommand");
 class DangoDungeonCommandFactory {
-    static CreateRacingBetsInitDungeonCommand(e, n) {
-        var a = new RacingBetsInitDungeonCommand_1.RacingBetsInitDungeonCommand;
-        return a.Init(e, n), a
+    static CreateRacingBetsInitDungeonCommand(n, e, a) {
+        var t = new RacingBetsInitDungeonCommand_1.RacingBetsInitDungeonCommand;
+        return t.Init(n, e, a), t
     }
     static CreateOpenRacingBetsGameplayView() {
         return new OpenRacingBetsGamePlayViewCommand_1.OpenRacingBetsGamePlayViewCommand
     }
-    static CreateOpenRacingBetsGamePlayPreviewView() {
-        return new OpenRacingBetsGamePlayPreviewViewCommand_1.OpenRacingBetsGamePlayPreviewViewCommand
+    static CreateOpenRacingBetsGamePlayPreviewView(n = !1) {
+        var e = new OpenRacingBetsGamePlayPreviewViewCommand_1.OpenRacingBetsGamePlayPreviewViewCommand;
+        return e.Init(n), e
     }
     static CreateRacingBetsDungeonBeginCommand() {
         return new RacingBetsDungeonBeginCommand_1.RacingBetsDungeonBeginCommand
@@ -34,45 +38,57 @@ class DangoDungeonCommandFactory {
     static CreateRacingBetsRoundStartCommand() {
         return new RacingBetsRoundStartCommand_1.RacingBetsRoundStartCommand
     }
-    static CreateRacingBetsDangoRoundStartCommand(e) {
-        var n = new RacingBetsDangoRoundStartCommand_1.RacingBetsDangoRoundStartCommand;
-        return n.Init(e), n
+    static CreateRacingBetsDangoRoundStartCommand(n) {
+        var e = new RacingBetsDangoRoundStartCommand_1.RacingBetsDangoRoundStartCommand;
+        return e.Init(n), e
     }
-    static CreateRacingBetsDiceCommand(e, n) {
+    static CreateRacingBetsDiceCommand(n, e) {
         var a = new RacingBetsDiceCommand_1.RacingBetsDiceCommand;
-        return a.Init(e, n), a
+        return a.Init(n, e), a
     }
-    static CreateRacingBetsSkillCommand(e) {
-        var n = new RacingBetsSkillCommand_1.RacingBetsSkillCommand;
-        return n.Init(e), n
+    static CreateRacingBetsSkillCommand(n) {
+        var e = new RacingBetsSkillCommand_1.RacingBetsSkillCommand;
+        return e.Init(n), e
     }
-    static CreateRacingBetsDangoMoveCommand(e) {
-        var n = new RacingBetsDangoMoveCommand_1.RacingBetsDangoMoveCommand;
-        return n.Init(e), n
+    static CreateRacingBetsDangoMoveCommand(n) {
+        var e = new RacingBetsDangoMoveCommand_1.RacingBetsDangoMoveCommand;
+        return e.Init(n), e
     }
-    static CreateRacingBetsDangoChangeHighCommand(e) {
-        var n = new RacingBetsDangoChangeHighCommand_1.RacingBetsDangoChangeHighCommand;
-        return n.Init(e), n
+    static CreateRacingBetsDangoChangeHighCommand(n) {
+        var e = new RacingBetsDangoChangeHighCommand_1.RacingBetsDangoChangeHighCommand;
+        return e.Init(n), e
     }
-    static CreateRacingBetsChangeDangoCameraBlendCommand(e) {
-        var n = new RacingBetsChangeDangoCameraBlendCommand_1.RacingBetsChangeDangoCameraBlendCommand;
-        return n.SetDangoId(e), n
+    static CreateRacingBetsDangoTransmitCommand(n) {
+        var e = new RacingBetsDangoTransmitCommand_1.RacingBetsDangoTransmitCommand;
+        return e.Init(n), e
     }
-    static CreateRacingBetsNextRoundRequestCommand(e, n, a) {
+    static CreateRacingBetsBlackHoleTransmitCommand(n) {
+        var e = new RacingBetsBlackHoleTransmitCommand_1.RacingBetsBlackHoleTransmitCommand;
+        return e.Init(n), e
+    }
+    static CreateRacingBetsChangeDangoCameraBlendCommand(n) {
+        var e = new RacingBetsChangeDangoCameraBlendCommand_1.RacingBetsChangeDangoCameraBlendCommand;
+        return e.SetDangoId(n), e
+    }
+    static CreateRacingBetsNextRoundRequestCommand(n, e, a) {
         var t = new RacingBetsNextRoundRequestCommand_1.RacingBetsNextRoundRequestCommand;
-        return t.Init(e, n, a), t
+        return t.Init(n, e, a), t
     }
-    static CreateOpenRacingBetsDungeonResultView(e) {
-        var n = new OpenRacingBetsDungeonResultViewCommand_1.OpenRacingBetsDungeonResultViewCommand;
-        return n.Init(e), n
+    static CreateOpenRacingBetsDungeonResultView(n) {
+        var e = new OpenRacingBetsDungeonResultViewCommand_1.OpenRacingBetsDungeonResultViewCommand;
+        return e.Init(n), e
     }
-    static CreateRacingBetsDangoDestinationCommand(e) {
-        var n = new RacingBetsDangoDestinationCommand_1.RacingBetsDangoDestinationCommand;
-        return n.Init(e), n
+    static CreateRacingBetsDangoDestinationCommand(n) {
+        var e = new RacingBetsDangoDestinationCommand_1.RacingBetsDangoDestinationCommand;
+        return e.Init(n), e
     }
-    static CreateRacingBetsDangoRankChangeCommand(e) {
-        var n = new RacingBetsDangoRankChangeCommand_1.RacingBetsDangoRankChangeCommand;
-        return n.Init(e), n
+    static CreateRacingBetsDangoRankChangeCommand(n) {
+        var e = new RacingBetsDangoRankChangeCommand_1.RacingBetsDangoRankChangeCommand;
+        return e.Init(n), e
+    }
+    static CreateRacingBetsOrganEffectCommand(n) {
+        var e = new RacingBetsOrganEffectCommand_1.RacingBetsOrganEffectCommand;
+        return e.Init(n), e
     }
 }
 exports.DangoDungeonCommandFactory = DangoDungeonCommandFactory;

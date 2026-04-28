@@ -15,13 +15,13 @@ const UE = require("ue"),
     EPS = 1;
 class QuestTreePictureNodeItem extends QuestTreeNodeItemLoader_1.QuestTreeNodeItemBase {
     constructor() {
-        super(...arguments), this.Loader = void 0, this.Pe = void 0, this.YRd = void 0, this.FTm = void 0, this.Hea = void 0, this.VDd = void 0, this.Type = 1, this.HierarchyIndex = 0, this.OriginalTopHeight = 0, this.OriginalBottomHeight = 0, this.Rom = 0, this.sKe = TickSystem_1.TickSystem.InvalidId, this.J_ = t => {
+        super(...arguments), this.Loader = void 0, this.Pe = void 0, this.YRd = void 0, this.FTm = void 0, this.Hea = void 0, this.VDd = void 0, this.Type = 1, this.HierarchyIndex = 0, this.OriginalAdditionalTopHeight = 0, this.OriginalAdditionalBottomHeight = 0, this.Rom = 0, this.sKe = TickSystem_1.TickSystem.InvalidId, this.J_ = t => {
             this.zRd();
             var i = this.GetUiSizeControlByOther(34),
                 e = this.YRd.GetLayoutItemByIndex(this.YRd.GetDatas().length - 1);
             e && i.SetAdditionalHeight(this.Rom - e.GetAdditionalHeight())
         }, this.eTt = () => {
-            ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.SelectData(this.Pe), this.Pe.IsDummy ? (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("QuestTree_ToBeContinued"), this.GetExtendToggle(0).SetToggleState(0)) : ControllerHolder_1.ControllerHolder.QuestTreeController.OpenNodeDetailView(this.Pe)
+            ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.SelectData(this.Pe), ControllerHolder_1.ControllerHolder.QuestTreeController.ReportClickNode(this.Pe), this.Pe.IsDummy ? (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("QuestTree_ToBeContinued"), this.GetExtendToggle(0).SetToggleState(0)) : ControllerHolder_1.ControllerHolder.QuestTreeController.OpenNodeDetailView(this.Pe)
         }, this.jDd = t => {
             t !== this.Pe ? this.GetExtendToggle(0).SetToggleState(0) : (this.GetExtendToggle(0).SetToggleState(1), this.LocateSelf())
         }, this.AOe = t => {
@@ -74,10 +74,10 @@ class QuestTreePictureNodeItem extends QuestTreeNodeItemLoader_1.QuestTreeNodeIt
         ]
     }
     OnStart() {
-        this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.YRd = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(18), () => this.Loader.CreateLogicalNodeItem(4), void 0, !0), this.FTm = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(16), () => this.Loader.CreateLogicalNodeItem(4), void 0, !0), this.OriginalTopHeight = this.GetUiSizeControlByOther(32).GetAdditionalHeight(), this.OriginalBottomHeight = this.GetUiSizeControlByOther(33).GetAdditionalHeight(), this.GetItem(9).SetUIActive(!1), this.Rom = this.GetUiSizeControlByOther(34).GetAdditionalHeight(), this.sKe = TickSystem_1.TickSystem.Add(this.J_, "QuestTreePictureNodeItem", 0, !0, void 0, !0)?.Id ?? TickSystem_1.TickSystem.InvalidId, ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.AddOnSelectedDataChange(this.jDd), ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.AddOnLocatingNode(this.HDd), ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.AddOnUpdateNode(this.Brm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.QuestTreeNodeDataUpdate, this.AOe)
+        this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.YRd = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(18), () => this.Loader.CreateLogicalNodeItem(4), void 0, !0), this.FTm = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(16), () => this.Loader.CreateLogicalNodeItem(4), void 0, !0), this.OriginalAdditionalTopHeight = this.GetUiSizeControlByOther(32).GetAdditionalHeight(), this.OriginalAdditionalBottomHeight = this.GetUiSizeControlByOther(33).GetAdditionalHeight(), this.GetItem(9).SetUIActive(!1), this.Rom = this.GetUiSizeControlByOther(34).GetAdditionalHeight(), this.sKe = TickSystem_1.TickSystem.Add(this.J_, "QuestTreePictureNodeItem", 0, !0, void 0, !0)?.Id ?? TickSystem_1.TickSystem.InvalidId, ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.AddOnSelectedDataChange(this.jDd), ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.AddOnLocatingNode(this.HDd), ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.AddOnUpdateNode(this.Brm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.QuestTreeNodeDataUpdate, this.AOe)
     }
     OnBeforeDestroy() {
-        this.sKe !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.sKe), this.sKe = TickSystem_1.TickSystem.InvalidId), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.QuestTreeNodeDataUpdate, this.AOe), ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.RemoveOnUpdateNode(this.Brm), ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.RemoveOnLocatingNode(this.HDd), ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.RemoveOnSelectedDataChange(this.jDd)
+        this.sKe !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.sKe), this.sKe = TickSystem_1.TickSystem.InvalidId), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.QuestTreeNodeDataUpdate, this.AOe), ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.RemoveOnUpdateNode(this.Brm), ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.RemoveOnLocatingNode(this.HDd), ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.RemoveOnSelectedDataChange(this.jDd), ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.RemoveHeightBalanceValue(this.Pe.Id)
     }
     async CreateSelf(t) {
         await this.CreateThenShowByResourceIdAsync("UiItem_TaskTreeBranch", t)
@@ -109,8 +109,24 @@ class QuestTreePictureNodeItem extends QuestTreeNodeItemLoader_1.QuestTreeNodeIt
         ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.RecordToggleHeight(t)
     }
     async JRd(t) {
-        var i, e, s, h, r;
-        this.ZRd(), 4 === t.State && (i = t.IsFirstNodeOfPredecessorUnion(), e = t.IsLastNodeOfPredecessorUnion(), s = t.IsInPredecessorUnion(), 1 === t.Config.QuestType ? (this.GetItem(12).SetUIActive(!t.IsLastMainNodeOfChapter()), 0 < (h = t.GetDirectChildrenGroupsInUpArea()).length && (r = h[0][0], this.GetItem(14).SetUIActive(1 === r.Config.NodeType), this.GetItem(15).SetUIActive(1 !== r.Config.NodeType), this.GetItem(13).SetUIActive(!0), this.GetVerticalLayout(16).GetRootComponent().SetUIActive(!0), await this.FTm.RefreshByDataAsync(h)), 0 < (r = t.GetDirectChildrenGroupsInDownArea()).length && (this.GetItem(17).SetUIActive(!0), this.GetVerticalLayout(18).GetRootComponent().SetUIActive(!0), await this.YRd.RefreshByDataAsync(r))) : s && i ? (await this.ewd(t.NextQuestNode), this.GetItem(22).SetUIActive(1 === t.NextQuestNode.Config.NodeType), this.GetItem(20).SetUIActive(3 !== t.NextQuestNode.Config.NodeType), this.GetItem(24).SetUIActive(2 === t.NextQuestNode.Config.NodeType)) : 1 === (t.NextQuestNode?.PreQuestNodes?.length ?? 0) && (await this.twd(t.NextQuestNode), this.GetItem(26).SetUIActive(1 === t.NextQuestNode.Config.NodeType), this.GetItem(28).SetUIActive(1 !== t.NextQuestNode.Config.NodeType)), this.GetItem(31).SetUIActive(e), this.GetItem(30).SetUIActive(s && !i && !e))
+        if (this.ZRd(), 4 === t.State) {
+            var i = t.IsFirstNodeOfPredecessorUnion(),
+                e = t.IsLastNodeOfPredecessorUnion(),
+                s = t.IsInPredecessorUnion();
+            if (1 === t.Config.QuestType) {
+                this.GetItem(12).SetUIActive(!t.IsLastMainNodeOfChapter());
+                var h = t.GetDirectChildrenGroupsInUpArea(),
+                    r = (0 < h.length && (r = h[0][0], this.GetItem(14).SetUIActive(1 === r.Config.NodeType), this.GetItem(15).SetUIActive(1 !== r.Config.NodeType), this.GetItem(13).SetUIActive(!0), this.GetVerticalLayout(16).GetRootComponent().SetUIActive(!0), await this.FTm.RefreshByDataAsync(h)), t.GetDirectChildrenGroupsInDownArea());
+                0 < r.length && (this.GetItem(17).SetUIActive(!0), this.GetVerticalLayout(18).GetRootComponent().SetUIActive(!0), await this.YRd.RefreshByDataAsync(r))
+            } else if (s && i) {
+                if (!t.NextQuestNode || 0 === t.NextQuestNode.State) return;
+                await this.ewd(t.NextQuestNode), this.GetItem(22).SetUIActive(1 === t.NextQuestNode.Config.NodeType), this.GetItem(20).SetUIActive(3 !== t.NextQuestNode.Config.NodeType), this.GetItem(24).SetUIActive(2 === t.NextQuestNode.Config.NodeType)
+            } else if (1 === (t.NextQuestNode?.PreQuestNodes?.length ?? 0)) {
+                if (!t.NextQuestNode || 0 === t.NextQuestNode.State) return;
+                await this.twd(t.NextQuestNode), this.GetItem(26).SetUIActive(1 === t.NextQuestNode.Config.NodeType), this.GetItem(28).SetUIActive(1 !== t.NextQuestNode.Config.NodeType)
+            }
+            this.GetItem(31).SetUIActive(e), this.GetItem(30).SetUIActive(s && !i && !e)
+        }
     }
     async twd(t) {
         var i = 1 === t.Config.NodeType ? this.GetItem(27) : this.GetItem(29);
@@ -134,12 +150,8 @@ class QuestTreePictureNodeItem extends QuestTreeNodeItemLoader_1.QuestTreeNodeIt
         this.VDd = await this.Loader.LoadNodeItem(t, i)
     }
     zRd() {
-        var t = this.GetUiSizeControlByOther(33),
-            i = this.GetUiSizeControlByOther(32),
-            e = i.GetRootComponent().GetHeight(),
-            s = t.GetRootComponent().GetHeight(),
-            h = s - e;
-        ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.RecordHeightBalanceValue(this.Pe.Id, e, s), Math.abs(h) <= EPS || (0 < h ? (e = i.GetAdditionalHeight(), i.SetAdditionalHeight(e + h)) : (s = t.GetAdditionalHeight(), t.SetAdditionalHeight(s - h)))
+        var t, i, e, s, h;
+        1 !== this.Pe.Config.QuestType || (t = this.GetUiSizeControlByOther(33), e = (i = this.GetUiSizeControlByOther(32)).GetRootComponent().GetHeight() - i.GetAdditionalHeight(), h = (s = t.GetRootComponent().GetHeight() - t.GetAdditionalHeight()) - e, ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.RecordHeightBalanceValue(this.Pe.Id, e, s), Math.abs(h) <= EPS) || (0 < h ? i.SetAdditionalHeight(this.OriginalAdditionalTopHeight + e + h) : t.SetAdditionalHeight(this.OriginalAdditionalBottomHeight + s - h))
     }
     ZRd() {
         this.GetItem(10).SetUIActive(!1), this.GetItem(11).SetUIActive(!1), this.GetItem(12).SetUIActive(!1), this.GetItem(13).SetUIActive(!1), this.GetVerticalLayout(16).GetRootComponent().SetUIActive(!1), this.GetItem(17).SetUIActive(!1), this.GetVerticalLayout(18).GetRootComponent().SetUIActive(!1), this.GetItem(19).SetUIActive(!1), this.GetItem(14).SetUIActive(!1), this.GetItem(15).SetUIActive(!1), this.GetItem(31).SetUIActive(!1), this.GetItem(30).SetUIActive(!1), this.GetItem(20).SetUIActive(!1), this.GetItem(21).SetUIActive(!1), this.GetItem(22).SetUIActive(!1), this.GetItem(23).SetUIActive(!1), this.GetItem(24).SetUIActive(!1), this.GetItem(25).SetUIActive(!1), this.GetItem(26).SetUIActive(!1), this.GetItem(27).SetUIActive(!1), this.GetItem(28).SetUIActive(!1), this.GetItem(29).SetUIActive(!1)

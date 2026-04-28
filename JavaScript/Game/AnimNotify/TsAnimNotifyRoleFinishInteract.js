@@ -12,7 +12,7 @@ class TsAnimNotifyRoleFinishInteract extends UE.KuroAnimNotify {
     K2_Notify(e, t) {
         e = e.GetOwner();
         if (e instanceof TsBaseCharacter_1.default) {
-            var r = e.CharacterActorComponent.Entity.GetComponent(29);
+            var r = e.CharacterActorComponent.Entity.GetComponent(31);
             if (r) switch (this.Type) {
                 case 2:
                     r.EndCatapult();

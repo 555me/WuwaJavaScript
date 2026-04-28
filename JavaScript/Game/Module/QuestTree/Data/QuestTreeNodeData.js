@@ -14,7 +14,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     QuestTreeNodeUnlockConditionUtils_1 = require("../QuestTreeNodeUnlockConditionUtils");
 class QuestTreeNodeData {
     constructor() {
-        this.Id = 0, this.Config = void 0, this.ChapterId = 0, this.RewardItemMap = new Map, this.QuestIdList = [], this.BelongedNode = void 0, this.IsDummy = !1
+        this.Id = 0, this.Config = void 0, this.ChapterId = 0, this.RewardItemMap = new Map, this.QuestIdList = [], this.BelongedNode = void 0, this.IsDummy = !1, this.FinishCache = !1
     }
     get IsTracking() {
         return !this.IsDummy && ModelManager_1.ModelManager.QuestNewModel.IsTrackingQuest(this.QuestId) && 3 === this.State
@@ -24,7 +24,7 @@ class QuestTreeNodeData {
     }
     get PreQuestNodes() {
         var e, t = [];
-        for (const s of this.Config.PreNode) s && s !== this.Id && (e = ModelManager_1.ModelManager.QuestTreeModel.GetChapterDataById(this.ChapterId)?.NodeMap.get(s)) && t.push(e);
+        for (const i of this.Config.PreNode) i && i !== this.Id && (e = ModelManager_1.ModelManager.QuestTreeModel.GetChapterDataById(this.ChapterId)?.NodeMap.get(i)) && t.push(e);
         if (1 === this.Config.QuestType && 1 === t.length) {
             var r = t[0];
             if (r.IsMoonChasingQuest()) return r.PreQuestNodes
@@ -36,8 +36,22 @@ class QuestTreeNodeData {
         if (0 !== e) return e = ModelManager_1.ModelManager.QuestTreeModel.GetChapterDataById(this.ChapterId)?.NodeMap.get(e), 1 === this.Config.QuestType && e?.IsMoonChasingQuest() && 0 === e.State ? e.NextQuestNode : e
     }
     get State() {
-        var e;
-        return ControllerHolder_1.ControllerHolder.QuestTreeController.IsGmSetAllNodeFinish ? 4 : this.IsDummy ? 1 : 0 === this.QuestIdList.length || this.PreQuestNodes.some(e => 4 !== e.State) ? 0 : (e = ConfigManager_1.ConfigManager.QuestTreeConfig.GetMoonChasingQuestId(), this.Config.QuestArray.includes(e) ? 2 <= ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e) ? 4 : 0 : this.QuestIdList.every(e => 0 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e) || !ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(e)) ? 1 : this.QuestIdList.every(e => 3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e) || !ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(e)) ? 4 : this.QuestIdList.some(e => 2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e)) ? 3 : this.QuestIdList.some(e => 1 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e)) ? 2 : 0)
+        if (this.FinishCache) return 4;
+        if (ControllerHolder_1.ControllerHolder.QuestTreeController.IsGmSetAllNodeFinish) return 4;
+        if (this.IsDummy) return 1;
+        if (0 !== this.QuestIdList.length && !this.PreQuestNodes.some(e => 4 !== e.State)) {
+            var e = ConfigManager_1.ConfigManager.QuestTreeConfig.GetMoonChasingQuestId();
+            if (this.Config.QuestArray.includes(e)) return 2 <= ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e) ? (this.FinishCache = !0, 4) : 0;
+            if (this.QuestIdList.every(e => 0 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e) || !ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(e))) return 1;
+            if (this.QuestIdList.every(e => 3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e) || !ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(e))) return this.FinishCache = !0, 4;
+            if (this.QuestIdList.some(e => 2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e))) return 3;
+            if (this.QuestIdList.some(e => 1 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e))) return 2;
+            for (const r of this.QuestIdList) {
+                var t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(r);
+                if (t && t.LockByFocusMode) return this.Config.AccessDesc ? 2 : 3
+            }
+        }
+        return 0
     }
     get Type() {
         if (0 !== this.Config.QuestArray.length) return this.QuestConfig?.Type
@@ -71,9 +85,9 @@ class QuestTreeNodeData {
         t.Config = e, t.Id = e.Id, t.ChapterId = e.ChapterId, t.QuestIdList = e.QuestArray;
         for (const r of t.QuestIdList) ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(r) || Log_1.Log.CheckError() && Log_1.Log.Error("QuestTree", 74, "任务树节点配置了不存在的任务", ["节点Id", t.Id], ["任务Id", r]);
         const r = t.QuestId;
-        for (const i of ModelManager_1.ModelManager.QuestNewModel.GetDisplayRewardCommonInfo(r) ?? ModelManager_1.ModelManager.QuestNewModel.GetDisplayRewardCommonInfoFromQuestConfig(r) ?? []) {
-            var s = i[0].ItemId;
-            t.RewardItemMap.has(s) ? t.RewardItemMap.get(s)[1] += i[1] : t.RewardItemMap.set(s, [i[0], i[1]])
+        for (const s of ModelManager_1.ModelManager.QuestNewModel.GetDisplayRewardCommonInfo(r) ?? ModelManager_1.ModelManager.QuestNewModel.GetDisplayRewardCommonInfoFromQuestConfig(r) ?? []) {
+            var i = s[0].ItemId;
+            t.RewardItemMap.has(i) ? t.RewardItemMap.get(i)[1] += s[1] : t.RewardItemMap.set(i, [s[0], s[1]])
         }
         return t
     }
@@ -91,24 +105,50 @@ class QuestTreeNodeData {
         return e
     }
     GetDirectChildrenGroupsInDownArea() {
-        var e, t = new Map;
+        var e, s = new Map;
         if (1 !== this.Config.QuestType) return [];
         const r = ModelManager_1.ModelManager.QuestTreeModel.GetChapterDataById(this.ChapterId);
-        for (const i of r?.NodeMap.values() ?? []) 1 !== i.Config.QuestType && i.Config.PreNode.includes(this.Id) && 0 < i.Config.SortOrder && (e = i.Config.NextNode, t.has(e) || t.set(e, []), t.get(e).push(i));
-        for (const a of t.values()) a.sort((e, t) => e.Config.SortOrder - t.Config.SortOrder);
-        var s = [];
-        for (const o of Array.from(t.keys()).sort((e, t) => (r.NodeMap.get(e)?.Config.SortOrder ?? 0) - (r.NodeMap.get(t)?.Config.SortOrder ?? 0))) s.push(t.get(o));
-        return s
+        for (const i of r?.NodeMap.values() ?? []) 1 !== i.Config.QuestType && i.Config.PreNode.includes(this.Id) && 0 < i.Config.SortOrder && (e = 2 * i.Config.NextNode, s.has(e) || s.set(e, []), s.get(e).push(i));
+        var o = new Map;
+        for (const f of s.values()) f.sort((e, t) => e.Config.SortOrder - t.Config.SortOrder);
+        var a = Array.from(s.keys()).sort((e, t) => (r.NodeMap.get(e)?.Config.SortOrder ?? 0) - (r.NodeMap.get(t)?.Config.SortOrder ?? 0)),
+            n = [];
+        if (s.has(0)) {
+            var h = s.get(0);
+            let t = 0,
+                r = 0,
+                i = 0;
+            for (const M of a)
+                if (0 !== M) {
+                    o.set(M, s.get(M));
+                    let e = r;
+                    var l = Math.floor((t + M) / 2);
+                    for (o.has(l) || o.set(l, []); e < h.length;) {
+                        var g = h[e];
+                        if (!(g.Config.Id < M / 2)) break;
+                        o.get(l).push(g), e++, i++
+                    }
+                    r = e, t = M, n.push(l), n.push(M)
+                } for (let e = i; e < h.length; e++) {
+                var u = h[e];
+                o.has(t + 1) || o.set(t + 1, []), o.get(t + 1).push(u)
+            }
+            n.push(t + 1)
+        } else
+            for (const d of a) o.set(d, s.get(d)), n.push(d);
+        var t = [];
+        for (const _ of n) o.has(_) && 0 !== o.get(_).length && t.push(o.get(_));
+        return t
     }
     GetDirectChildrenGroupsInUpArea() {
         var e, t = new Map;
         if (1 !== this.Config.QuestType) return [];
         const r = ModelManager_1.ModelManager.QuestTreeModel.GetChapterDataById(this.ChapterId);
-        for (const i of r?.NodeMap.values() ?? []) 1 !== i.Config.QuestType && i.Config.PreNode.includes(this.Id) && i.Config.SortOrder < 0 && (e = i.Config.NextNode, t.has(e) || t.set(e, []), t.get(e).push(i));
-        for (const a of t.values()) a.sort((e, t) => e.Config.SortOrder - t.Config.SortOrder);
-        var s = [];
-        for (const o of Array.from(t.keys()).sort((e, t) => (r.NodeMap.get(e)?.Config.SortOrder ?? 0) - (r.NodeMap.get(t)?.Config.SortOrder ?? 0))) s.push(t.get(o));
-        return s
+        for (const s of r?.NodeMap.values() ?? []) 1 !== s.Config.QuestType && s.Config.PreNode.includes(this.Id) && s.Config.SortOrder < 0 && (e = s.Config.NextNode, t.has(e) || t.set(e, []), t.get(e).push(s));
+        for (const o of t.values()) o.sort((e, t) => e.Config.SortOrder - t.Config.SortOrder);
+        var i = [];
+        for (const a of Array.from(t.keys()).sort((e, t) => (r.NodeMap.get(e)?.Config.SortOrder ?? 0) - (r.NodeMap.get(t)?.Config.SortOrder ?? 0))) i.push(t.get(a));
+        return i
     }
     IsInPredecessorUnion() {
         return !!this.NextQuestNode && 1 < this.NextQuestNode.PreQuestNodes.length
@@ -143,7 +183,7 @@ class QuestTreeNodeData {
     GetIncludeNodes(e = !0) {
         if (3 !== this.Config.NodeType) return [];
         var t, r = [];
-        for (const s of this.Config.IncludeNodes) s && s !== this.Id && (t = ModelManager_1.ModelManager.QuestTreeModel.GetChapterDataById(this.ChapterId)?.NodeMap.get(s)) && (0 !== t.State || e) && r.push(t);
+        for (const i of this.Config.IncludeNodes) i && i !== this.Id && (t = ModelManager_1.ModelManager.QuestTreeModel.GetChapterDataById(this.ChapterId)?.NodeMap.get(i)) && (0 !== t.State || e) && r.push(t);
         return r
     }
     GetIncludeNodesProgress() {
@@ -166,8 +206,8 @@ class QuestTreeNodeData {
             };
             e.push(t)
         } else if (1 === this.State)
-            for (const s of this.QuestConfig?.ProvideType?.Conditions ?? []) {
-                var r = QuestTreeNodeUnlockConditionUtils_1.QuestTreeNodeUnlockConditionFactory.Instance.Create(s, this.QuestId),
+            for (const i of this.QuestConfig?.ProvideType?.Conditions ?? []) {
+                var r = QuestTreeNodeUnlockConditionUtils_1.QuestTreeNodeUnlockConditionFactory.Instance.Create(i, this.QuestId),
                     r = {
                         Type: 1,
                         TextKey: r.Text,
@@ -189,18 +229,25 @@ class QuestTreeNodeData {
     get QuestId() {
         let e = void 0,
             t = void 0;
-        for (const s of this.Config.QuestArray) {
-            var r = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(s);
-            e || 1 !== r && 2 !== r || (e = s), 3 === r && (t = s)
+        for (const i of this.Config.QuestArray) {
+            var r = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(i);
+            if (!e) {
+                if (1 === r || 2 === r) {
+                    e = i;
+                    continue
+                }
+                ModelManager_1.ModelManager.QuestNewModel.GetQuest(i)?.LockByFocusMode && !this.Config.AccessDesc && (e = i)
+            }
+            3 === r && (t = i)
         }
         return e ?? t ?? this.Config.QuestArray[0] ?? 0
     }
     GetOnAcceptGoto() {
         if (2 === this.State) {
-            const t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.QuestId);
-            return t?.GetCanAcceptMapMarkId() ? () => {
+            const t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.QuestId)?.GetCanAcceptMapMarkId() ?? ControllerHolder_1.ControllerHolder.QuestTreeController.TryAddMapMarkForNode(this);
+            return t ? () => {
                 var e = {
-                    MarkId: t.GetCanAcceptMapMarkId(),
+                    MarkId: t,
                     MarkType: 12,
                     OpenFogId: 0
                 };

@@ -221,7 +221,7 @@ class MapUtil {
     }
     static GetLastBigScenePlayerPosition() {
         var e = ModelManager_1.ModelManager.WorldMapModel.LastBigSceneMiniMapInfo;
-        return e ? e.Position : (e = ModelManager_1.ModelManager.MapModel.GetDungeonLocateWorldMapLocation(ModelManager_1.ModelManager.CreatureModel.GetInstanceId())) ? e.Division(100, e) : GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation()
+        return e ? e.Position : (e = ModelManager_1.ModelManager.MapModel.GetDungeonLocateWorldMapLocation(ModelManager_1.ModelManager.CreatureModel.GetInstanceId())) ? e.Division(100, e) : (e = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation()) ? Vector_1.Vector.Create(e) : Vector_1.Vector.Create()
     }
     static GetGamePlayKey(e, t) {
         return e + "_" + t

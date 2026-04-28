@@ -17,7 +17,7 @@ class RbBaseMoveState {
     }
     NotifyServerMovementFinish() {
         var t = Protocol_1.Aki.Protocol.Hem.create();
-        t.w5n = this.Owner.IncId, t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Owner.CreatureDataId), Net_1.Net.Call(21175, t, t => {})
+        t.w5n = this.Owner.IncId, t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Owner.CreatureDataId), Net_1.Net.Call(26964, t, t => {})
     }
 }
 exports.RbBaseMoveState = RbBaseMoveState;

@@ -27,11 +27,11 @@ const puerts_1 = require("puerts"),
     ANIM_SYNC_IMPACT_INTERVAL = .1;
 let MotorAnimationSyncComponent = MotorAnimationSyncComponent_1 = class MotorAnimationSyncComponent extends CharacterAnimationSyncComponent_1.CharacterAnimationSyncComponent {
     constructor() {
-        super(...arguments), this.VehicleMovement = void 0, this.Vog = void 0, this.PendingAnimInfos = [], this.ZHr = new Deque_1.Deque, this.Hog = void 0, this.jog = 0, this.Exg = 0, this.$og = 0, this.Wog = !1
+        super(...arguments), this.VehicleMovement = void 0, this.Vog = void 0, this.PendingAnimInfos = [], this.ZHr = new Deque_1.Deque, this.Hog = void 0, this.jog = 0, this.yxg = 0, this.$og = 0, this.Wog = !1
     }
     OnActivate() {
         var t = super.OnActivate();
-        return this.Vog = this.Entity.CheckGetComponent(251), this.VehicleMovement = this.ActorComp.Owner.GetComponentByClass(UE.KuroVehicleMovementComponent.StaticClass()), t
+        return this.Vog = this.Entity.CheckGetComponent(253), this.VehicleMovement = this.ActorComp.Owner.GetComponentByClass(UE.KuroVehicleMovementComponent.StaticClass()), t
     }
     AfterTickInner(t) {
         super.AfterTickInner(t), this.Qog(), this.Kog()
@@ -41,7 +41,7 @@ let MotorAnimationSyncComponent = MotorAnimationSyncComponent_1 = class MotorAni
     }
     Qog() {
         var t, o, e, n;
-        return !!(ModelManager_1.ModelManager.GameModeModel.IsMulti && this.ActorComp?.IsMoveAutonomousProxy && this.VehicleMovement) && !((!(t = this.Vog?.IsBeingImpacted ?? !1) || Time_1.Time.NowSeconds - this.Exg < ANIM_SYNC_IMPACT_INTERVAL) && Time_1.Time.NowSeconds - this.jog < ANIMSYNCUDPSENDINTERVAL || !t && 0 === this.VehicleMovement.MotorSubState || (o = Protocol_1.Aki.Protocol.Pog.create(), (e = this.VehicleMovement.WheelDisplayInfosObj) ? ((n = e.DisplayInfos.Get(0)) && (o.vog = {
+        return !!(ModelManager_1.ModelManager.GameModeModel.IsMulti && this.ActorComp?.IsMoveAutonomousProxy && this.VehicleMovement) && !((!(t = this.Vog?.IsBeingImpacted ?? !1) || Time_1.Time.NowSeconds - this.yxg < ANIM_SYNC_IMPACT_INTERVAL) && Time_1.Time.NowSeconds - this.jog < ANIMSYNCUDPSENDINTERVAL || !t && 0 === this.VehicleMovement.MotorSubState || (o = Protocol_1.Aki.Protocol.Pog.create(), (e = this.VehicleMovement.WheelDisplayInfosObj) ? ((n = e.DisplayInfos.Get(0)) && (o.vog = {
             Cog: n.WheelAccel,
             pog: n.WheelSpeed,
             P5n: n.WheelLocation
@@ -57,7 +57,7 @@ let MotorAnimationSyncComponent = MotorAnimationSyncComponent_1 = class MotorAni
             X: n.X,
             Y: n.Y,
             Z: n.Z
-        }), this.Exg = Time_1.Time.NowSeconds), this.Hog || (this.Hog = this.MainAnimInstance), this.Hog && (o.Iog = {
+        }), this.yxg = Time_1.Time.NowSeconds), this.Hog || (this.Hog = this.MainAnimInstance), this.Hog && (o.Iog = {
             X: this.Hog.移动混合.X,
             Y: this.Hog.移动混合.Y,
             Z: 0
@@ -65,7 +65,7 @@ let MotorAnimationSyncComponent = MotorAnimationSyncComponent_1 = class MotorAni
     }
     Kog() {
         var t, o;
-        0 !== this.PendingAnimInfos.length && ((t = Protocol_1.Aki.Protocol.Aog.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.ActorComp.CreatureData.GetCreatureDataId()), t.Tog = this.PendingAnimInfos, (o = Protocol_1.Aki.Protocol.dog.create()).bog.push(t), o.uhh = ModelManager_1.ModelManager.OnlineModel.OwnerId, Net_1.Net.Send(25894, o), this.jog = Time_1.Time.NowSeconds, this.PendingAnimInfos = [])
+        0 !== this.PendingAnimInfos.length && ((t = Protocol_1.Aki.Protocol.Aog.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.ActorComp.CreatureData.GetCreatureDataId()), t.Tog = this.PendingAnimInfos, (o = Protocol_1.Aki.Protocol.dog.create()).bog.push(t), o.uhh = ModelManager_1.ModelManager.OnlineModel.OwnerId, Net_1.Net.Send(29961, o), this.jog = Time_1.Time.NowSeconds, this.PendingAnimInfos = [])
     }
     ReceiveMotorAnimSample(t) {
         for (const o of t) this.ZHr.AddRear(o)
@@ -81,5 +81,5 @@ let MotorAnimationSyncComponent = MotorAnimationSyncComponent_1 = class MotorAni
             }
     }
 };
-MotorAnimationSyncComponent.zog = (0, puerts_1.$ref)(void 0), MotorAnimationSyncComponent.Yog = void 0, MotorAnimationSyncComponent = MotorAnimationSyncComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(274)], MotorAnimationSyncComponent), exports.MotorAnimationSyncComponent = MotorAnimationSyncComponent;
+MotorAnimationSyncComponent.zog = (0, puerts_1.$ref)(void 0), MotorAnimationSyncComponent.Yog = void 0, MotorAnimationSyncComponent = MotorAnimationSyncComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(276)], MotorAnimationSyncComponent), exports.MotorAnimationSyncComponent = MotorAnimationSyncComponent;
 //# sourceMappingURL=MotorAnimationSyncComponent.js.map

@@ -20,16 +20,16 @@ const puerts_1 = require("puerts"),
     GuessJokerCardBackItem_1 = require("./GuessJokerCardBackItem");
 class GuessJokerCardItem extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.Gha = void 0, this.FLf = !1, this.bxg = !1, this.lkg = !1, this.ZOg = !1, this.NTt = () => {}, this.VLf = 0, this.NLf = 7, this.gae = 1, this.mC = 0, this.ItemWorldTrans = Transform_1.Transform.Create(), this.TempWorldPos = Vector_1.Vector.Create(), this.HLf = void 0, this.Delegate = void 0, this.rPe = void 0, this._Ke = !1, this.zQg = void 0, this.ZQg = void 0, this.iKu = void 0, this.Igo = new UE.Vector2D, this.l$t = new UE.Vector2D, this.kUf = 1, this.qUf = 1, this.NRm = 0, this.U$o = 0, this.J$f = void 0, this.$pt = void 0, this.IDg = new Map, this.Wpu = (t, i) => {
+        super(), this.Gha = void 0, this.FLf = !1, this.bxg = !1, this._kg = !1, this.ZOg = !1, this.NTt = () => {}, this.VLf = 0, this.NLf = 7, this.gae = 1, this.mC = 0, this.ItemWorldTrans = Transform_1.Transform.Create(), this.TempWorldPos = Vector_1.Vector.Create(), this.HLf = void 0, this.Delegate = void 0, this.rPe = void 0, this._Ke = !1, this.qXg = void 0, this.OXg = void 0, this.iKu = void 0, this.Igo = new UE.Vector2D, this.l$t = new UE.Vector2D, this.kUf = 1, this.qUf = 1, this.NRm = 0, this.U$o = 0, this.J$f = void 0, this.$pt = void 0, this.IDg = new Map, this.Wpu = (t, i) => {
             "Change" === t && "Change" === i && this.PDg()
         }, this.JTt = t => {
             var i = this.IDg.get(t);
             i && (i(), this.IDg.delete(t))
         }, this.OnToggle = t => {
-            this.lkg && this.NTt?.(this)
+            this._kg && this.NTt?.(this)
         }, this.jLf = t => {
             var i, s, e;
-            this.RootItem && (i = this.zQg ? this.zQg.GetFloatValue(t) : t, s = this.ZQg ? this.ZQg.GetFloatValue(t) : t, e = this.iKu ? this.iKu.GetFloatValue(t) : t, i = this.Igo.X + (this.l$t.X - this.Igo.X) * i, s = this.Igo.Y + (this.l$t.Y - this.Igo.Y) * s, this.RootItem.SetAnchorOffset(new UE.Vector2D(i, s)), i = this.kUf + (this.qUf - this.kUf) * e, this.RootItem.SetUIRelativeScale3D(new UE.Vector(i, i, 1)), this.gae = i, s = this.NRm + (this.U$o - this.NRm) * t, e = new UE.Rotator(0, s, 0), this.RootItem.SetUIRelativeRotation(e), this.mC = s)
+            this.RootItem && (i = this.qXg ? this.qXg.GetFloatValue(t) : t, s = this.OXg ? this.OXg.GetFloatValue(t) : t, e = this.iKu ? this.iKu.GetFloatValue(t) : t, i = this.Igo.X + (this.l$t.X - this.Igo.X) * i, s = this.Igo.Y + (this.l$t.Y - this.Igo.Y) * s, this.RootItem.SetAnchorOffset(new UE.Vector2D(i, s)), i = this.kUf + (this.qUf - this.kUf) * e, this.RootItem.SetUIRelativeScale3D(new UE.Vector(i, i, 1)), this.gae = i, s = this.NRm + (this.U$o - this.NRm) * t, e = new UE.Rotator(0, s, 0), this.RootItem.SetUIRelativeRotation(e), this.mC = s)
         }, this.$Lf = () => {
             this._Ke = !1, this.HLf?.()
         }, this.Gha = t
@@ -60,7 +60,7 @@ class GuessJokerCardItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        var t = [this.eXg(), this.tXg(), this.iXg()];
+        var t = [this.GXg(), this.FXg(), this.NXg()];
         await Promise.all(t), this.J$f = new GuessJokerCardBackItem_1.GuessJokerCardBackItem, await this.J$f.CreateByActorAsync(this.GetItem(3).GetOwner()), this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.$pt.BindSequenceCloseEvent(this.JTt), this.RootActor.OnSequencePlayEvent.Bind(this.Wpu)
     }
     OnStart() {
@@ -71,7 +71,7 @@ class GuessJokerCardItem extends UiPanelBase_1.UiPanelBase {
         this.Gha && (this.RefreshCardItem(), t = this.Gha.GetBelongPlayerType(), this.CardFlip(1 !== t, !1))
     }
     OnBeforeDestroy() {
-        this.Gha = void 0, this.Delegate && ((0, puerts_1.releaseManualReleaseDelegate)(this.jLf), this.Delegate = void 0), this.StopMove(), this.zQg = void 0, this.ZQg = void 0, this.iKu = void 0, this.GetItem(10).SetUIActive(!1), this.GetItem(11).SetUIActive(!1), this.$pt?.Clear(), this.$pt = void 0
+        this.Gha = void 0, this.Delegate && ((0, puerts_1.releaseManualReleaseDelegate)(this.jLf), this.Delegate = void 0), this.StopMove(), this.qXg = void 0, this.OXg = void 0, this.iKu = void 0, this.GetItem(10).SetUIActive(!1), this.GetItem(11).SetUIActive(!1), this.$pt?.Clear(), this.$pt = void 0
     }
     RefreshCardItem() {
         var t;
@@ -112,7 +112,7 @@ class GuessJokerCardItem extends UiPanelBase_1.UiPanelBase {
         t ? this.PlayCardSequence("CardDark") : this.PlayCardSequence("CardBright")
     }
     SetClickEnable(t) {
-        this.lkg = t, this.GetExtendToggle(0)?.SetToggleState(t ? this.bxg ? 1 : 0 : 2, !1), this.GetExtendToggle(0)?.SetSelfInteractive(t)
+        this._kg = t, this.GetExtendToggle(0)?.SetToggleState(t ? this.bxg ? 1 : 0 : 2, !1), this.GetExtendToggle(0)?.SetSelfInteractive(t)
     }
     SetChooseCardItem(t) {
         t ? this.PlayCardSequence("Sle") : this.PlayCardSequence("Unsle")
@@ -164,17 +164,17 @@ class GuessJokerCardItem extends UiPanelBase_1.UiPanelBase {
     GetCurrentPosition() {
         return this.RootItem ? this.RootItem.GetAnchorOffset() : new UE.Vector2D(0, 0)
     }
-    async eXg() {
+    async GXg() {
         var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("Curve_MoveX"),
             t = new LoadAsyncPromise_1.LoadAsyncPromise(t, UE.CurveFloat, 102);
-        this.zQg = await t.Promise
+        this.qXg = await t.Promise
     }
-    async tXg() {
+    async FXg() {
         var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("Curve_MoveY"),
             t = new LoadAsyncPromise_1.LoadAsyncPromise(t, UE.CurveFloat, 102);
-        this.ZQg = await t.Promise
+        this.OXg = await t.Promise
     }
-    async iXg() {
+    async NXg() {
         var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("Curve_Scale"),
             t = new LoadAsyncPromise_1.LoadAsyncPromise(t, UE.CurveFloat, 102);
         this.iKu = await t.Promise

@@ -15,7 +15,7 @@ const UE = require("ue"),
     PhotographController_1 = require("../Photograph/PhotographController");
 class MovieModeUiView extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.a7m = void 0, this.h7m = void 0, this.l7m = void 0, this.LDe = -1, this.l_f = 0, this.__f = !1, this.m7m = !0, this.TDe = void 0, this.xFf = !1, this.aRo = () => {
+        super(...arguments), this.a7m = void 0, this.h7m = void 0, this.l7m = void 0, this.LDe = -1, this.l_f = 0, this.__f = !1, this.m7m = !1, this.TDe = void 0, this.xFf = !1, this.aRo = () => {
             ControllerHolder_1.ControllerHolder.MovieModeController.ResetMovieModeHideUi(!1)
         }, this.a0f = e => {
             this.h0f(e)
@@ -50,7 +50,7 @@ class MovieModeUiView extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Ore(), this.c_f(), this.w7m(), this.A7m(), this.d_f(), this.m_f(), this.v0t()
+        this.Ore(), this.c_f(), this.w7m(), this.A7m(), this.d_f(), this.m_f(), this.v0t(), this.M7m()
     }
     c_f() {
         var e = this.OpenParam;

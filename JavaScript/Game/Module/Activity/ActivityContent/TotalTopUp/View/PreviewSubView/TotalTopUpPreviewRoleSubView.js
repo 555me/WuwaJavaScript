@@ -8,10 +8,10 @@ const UE = require("ue"),
     TotalTopUpPreviewSubViewBase_1 = require("./TotalTopUpPreviewSubViewBase");
 class TotalTopUpPreviewRoleSubView extends TotalTopUpPreviewSubViewBase_1.TotalTopUpPreviewSubViewBase {
     constructor() {
-        super(...arguments), this.mkg = [], this.fkg = 0, this.gkg = () => {
-            ItemController_1.ItemController.OpenItemTipsByItemId(this.fkg, !1)
-        }, this.Ckg = () => {
-            RoleController_1.RoleController.OpenRoleMainView(1, 0, this.mkg)
+        super(...arguments), this.fkg = [], this.gkg = 0, this.Ckg = () => {
+            ItemController_1.ItemController.OpenItemTipsByItemId(this.gkg, !1)
+        }, this.pkg = () => {
+            RoleController_1.RoleController.OpenRoleMainView(1, 0, this.fkg)
         }
     }
     OnRegisterComponent() {
@@ -19,12 +19,12 @@ class TotalTopUpPreviewRoleSubView extends TotalTopUpPreviewSubViewBase_1.TotalT
             [0, UE.UIButtonComponent],
             [1, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
-            [0, this.gkg],
-            [1, this.Ckg]
+            [0, this.Ckg],
+            [1, this.pkg]
         ]
     }
     ShowPreview(e) {
-        e && e.RewardData?.TotalTopUpRolePackageData && (e = e.RewardData.TotalTopUpRolePackageData, this.mkg = [...e.RoleTrialIdList], this.fkg = e.ItemId)
+        e && e.RewardData?.TotalTopUpRolePackageData && (e = e.RewardData.TotalTopUpRolePackageData, this.fkg = [...e.RoleTrialIdList], this.gkg = e.ItemId)
     }
 }
 exports.TotalTopUpPreviewRoleSubView = TotalTopUpPreviewRoleSubView;

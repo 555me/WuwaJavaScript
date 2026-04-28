@@ -18,7 +18,7 @@ class PhantomInteractItemData {
 exports.PhantomInteractItemData = PhantomInteractItemData;
 class PhantomInteractGridData {
     constructor() {
-        this.MonsterId = 0, this.MonsterInfoId = 0, this.SkinIds = [], this.EquippedSkin = 0, this.IsSpecial = !1, this.Cost = 0, this.Name = void 0, this.IsUnlocked = !1, this.InteractAreaId = 0, this.InSlotIndex = -1, this.IconPath = void 0, this.HasSkin = !1, this.GetWayConfigId = 0, this.SortId = 0
+        this.MonsterId = 0, this.MonsterInfoId = 0, this.SkinIds = [], this.EquippedSkin = 0, this.IsSpecial = !1, this.Cost = 0, this.Name = void 0, this.IsUnlocked = !1, this.InteractAreaList = [], this.InSlotIndex = -1, this.IconPath = void 0, this.HasSkin = !1, this.GetWayConfigId = 0, this.SortId = 0
     }
     LoadSkinId(t) {
         this.EquippedSkin = t;
@@ -36,14 +36,14 @@ class PhantomInteractGridData {
         0 < t.nvf && (i = t.nvf);
         var s = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(i),
             h = ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetPhantomItemByMonsterId(a);
-        !h || h.length <= 0 || (h = h[0], this.IsUnlocked = !0, this.HasSkin = PhantomInteractGridData.QDf(t.TIs), this.MonsterId = a, this.SkinIds = [0, ...t.bBs], this.GetWayConfigId = s?.ItemAccess ?? 0, this.SortId = s?.SortId ?? 0, this.LoadSkinId(t.nvf), this.IsSpecial = s.IsWorldInteractable, this.InteractAreaId = s.InteractAreaId, a = h.Rarity, this.Cost = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomRareConfig(a).Cost)
+        !h || h.length <= 0 || (h = h[0], this.IsUnlocked = !0, this.HasSkin = PhantomInteractGridData.QDf(t.TIs), this.MonsterId = a, this.SkinIds = [0, ...t.bBs], this.GetWayConfigId = s?.ItemAccess ?? 0, this.SortId = s?.SortId ?? 0, this.LoadSkinId(t.nvf), this.IsSpecial = s.IsWorldInteractable, this.InteractAreaList = [...s.InteractAreaList], a = h.Rarity, this.Cost = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomRareConfig(a).Cost)
     }
     LoadLockData(t) {
         var a = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(t),
             i = a.MonsterInfoId,
             s = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterInfoConfig(i),
             h = ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetPhantomItemByMonsterId(t);
-        !h || h.length <= 0 || (h = h[0], this.IsUnlocked = !1, this.MonsterInfoId = i, this.MonsterId = t, this.SkinIds = [], this.LoadSkinId(0), this.EquippedSkin = 0, this.IsSpecial = a.IsWorldInteractable, this.GetWayConfigId = a?.ItemAccess ?? 0, this.SortId = a?.SortId ?? 0, this.Name = s.Name, i = h.Rarity, this.Cost = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomRareConfig(i).Cost, this.InteractAreaId = a.InteractAreaId, this.HasSkin = !1)
+        !h || h.length <= 0 || (h = h[0], this.IsUnlocked = !1, this.MonsterInfoId = i, this.MonsterId = t, this.SkinIds = [], this.LoadSkinId(0), this.EquippedSkin = 0, this.IsSpecial = a.IsWorldInteractable, this.GetWayConfigId = a?.ItemAccess ?? 0, this.SortId = a?.SortId ?? 0, this.Name = s.Name, i = h.Rarity, this.Cost = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomRareConfig(i).Cost, this.InteractAreaList = [...a.InteractAreaList], this.HasSkin = !1)
     }
     static QDf(t) {
         t = ConfigManager_1.ConfigManager.PhantomBattleConfig?.GetPhantomItemByParentMonsterId(t);

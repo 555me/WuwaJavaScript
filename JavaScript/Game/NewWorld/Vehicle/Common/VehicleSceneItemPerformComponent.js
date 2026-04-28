@@ -23,7 +23,7 @@ let VehicleSceneItemPerformComponent = class VehicleSceneItemPerformComponent ex
     }
     OnStart() {
         if (!super.OnStart()) return !1;
-        this.ActorComp = this.Entity.GetComponent(1), this.AnimComp = this.Entity.GetComponent(249), this.MoveComp = this.Entity.GetComponent(250), this.TagComp = this.Entity.GetComponent(218);
+        this.ActorComp = this.Entity.GetComponent(1), this.AnimComp = this.Entity.GetComponent(251), this.MoveComp = this.Entity.GetComponent(252), this.TagComp = this.Entity.GetComponent(220);
         var e = this.CreatureData?.GetPbEntityInitData();
         return !!e?.ComponentsData && !(!(0, IComponent_1.getComponent)(e.ComponentsData, "VehicleComponent") || !this.InitVehicleConfig())
     }
@@ -56,14 +56,14 @@ let VehicleSceneItemPerformComponent = class VehicleSceneItemPerformComponent ex
             for (const t of this.Config.PassengerEnterTags) this.AddTagForPassenger(e, 1, t)
     }
     AddTagForPassenger(e, t, i) {
-        e && this.PassengerTagMap.has(e) && (e.GetComponent(218)?.TagContainer.AddExactTag(t, i), this.PassengerTagMap.get(e).add(i))
+        e && this.PassengerTagMap.has(e) && (e.GetComponent(220)?.TagContainer.AddExactTag(t, i), this.PassengerTagMap.get(e).add(i))
     }
     RemoveTagForPassenger(e, t, i) {
-        e && this.PassengerTagMap.get(e)?.has(i) && (e.GetComponent(218)?.TagContainer.RemoveExactTag(t, i), this.PassengerTagMap.get(e).delete(i))
+        e && this.PassengerTagMap.get(e)?.has(i) && (e.GetComponent(220)?.TagContainer.RemoveExactTag(t, i), this.PassengerTagMap.get(e).delete(i))
     }
     RemoveAllTagsForPassenger(e) {
         if (e) {
-            const i = e.GetComponent(218);
+            const i = e.GetComponent(220);
             var t = this.PassengerTagMap.get(e);
             t && i && (t.forEach(e => {
                 i.RemoveTag(e)
@@ -85,5 +85,5 @@ let VehicleSceneItemPerformComponent = class VehicleSceneItemPerformComponent ex
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 39, "降低载具Tick频率", ["ConfigId", this.EntityHandle?.PbDataId], ["Reason", e]), this.Entity.GameBudgetManagedToken && cpp_1.FKuroGameBudgetAllocatorInterface.MarkActorInFighting(GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsNormalEntityGroupConfig.GroupName, this.Entity.GameBudgetManagedToken, !1)
     }
 };
-VehicleSceneItemPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(252)], VehicleSceneItemPerformComponent), exports.VehicleSceneItemPerformComponent = VehicleSceneItemPerformComponent;
+VehicleSceneItemPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(254)], VehicleSceneItemPerformComponent), exports.VehicleSceneItemPerformComponent = VehicleSceneItemPerformComponent;
 //# sourceMappingURL=VehicleSceneItemPerformComponent.js.map

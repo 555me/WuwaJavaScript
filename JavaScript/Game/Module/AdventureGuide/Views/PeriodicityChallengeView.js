@@ -46,13 +46,9 @@ class PeriodicityChallengeView extends UiTabViewBase_1.UiTabViewBase {
         this.$am?.RefreshByData(this.e1m(e))
     }
     cLg() {
-        this.$8i = this.ExtraParams;
-        var e = this.$8i,
-            e = "PeriodicityChallengeView" === e?.OpenTabViewName ? Number(e?.OpenParam) : this.a8e,
-            i = this.ADg();
-        let t = 0;
-        void 0 !== e && ((e = this.s8e.indexOf(Number(e))) < i.length ? t = e : this.a8e = this.s8e[0]), this.r8e.RefreshByData(i, void 0, () => {
-            this.r8e.UnsafeGetGridProxy(t)?.OnlySetSelectToggle(1)
+        const e = this.s8e.indexOf(this.a8e);
+        this.r8e.RefreshByData(this.ADg(), void 0, () => {
+            this.r8e.UnsafeGetGridProxy(e)?.OnlySetSelectToggle(1)
         })
     }
     ADg() {

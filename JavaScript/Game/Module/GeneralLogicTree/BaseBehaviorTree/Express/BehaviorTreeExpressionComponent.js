@@ -18,16 +18,16 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     TrackTextExpressController_1 = require("./TrackTextExpressController");
 class BehaviorTreeExpressionComponent {
     constructor(e) {
-        this.Yre = e, this.yQt = void 0, this.IQt = void 0, this.TQt = void 0, this.LQt = void 0, this.Shg = !1, this.DQt = (e, t, i, s) => {
-            6 === e.Type && (e = this.Yre.GetNode(e.NodeId)) && (this.yQt?.UpdateOnNodeStatusChange(e, i, s), e.ContainTag(1) || (this.TQt?.UpdateOnNodeStatusChange(this.Yre, e, i), this.Yre.IsTrackBoundToParent && "ChildQuest" !== e.NodeType && i === Protocol_1.Aki.Protocol.BNs._5n && (s = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.Yre.BoundParentTreeId)) && s.BindingExpressionHolder?.GetCurFocusLevelPlayId() === this.Yre.TreeConfigId && s?.BindingExpressionHolder?.OnBindingNodeUpdate()))
-        }, this.RSe = (t, e, i, s) => {
+        this.Yre = e, this.yQt = void 0, this.IQt = void 0, this.TQt = void 0, this.LQt = void 0, this.Shg = !1, this.DQt = (e, t, i, r) => {
+            6 === e.Type && (e = this.Yre.GetNode(e.NodeId)) && (this.yQt?.UpdateOnNodeStatusChange(e, i, r), e.ContainTag(1) || (this.TQt?.UpdateOnNodeStatusChange(this.Yre, e, i), !this.Yre.IsTrackBoundToParent) || i !== Protocol_1.Aki.Protocol.BNs._5n && i !== Protocol_1.Aki.Protocol.BNs.Proto_CompletedSuccess && i !== Protocol_1.Aki.Protocol.BNs.Proto_CompletedFailed || (r = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.Yre.BoundParentTreeId)) && r.BindingExpressionHolder?.GetCurFocusLevelPlayId() === this.Yre.TreeConfigId && (r?.BindingExpressionHolder?.OnBindingNodeTextUpdate(), r?.BindingExpressionHolder?.OnBindingNodeTrackMarkUpdate()))
+        }, this.RSe = (t, e, i, r) => {
             if (6 === t.Type) {
                 t = this.Yre.GetNode(t.NodeId);
                 if (t && "ChildQuest" === t.NodeType && t.ContainTag(0) && !t.ContainTag(1)) {
                     let e = !1;
-                    e = 1 === s ? i === Protocol_1.Aki.Protocol.FNs.Proto_CQNS_EnterAction || i === Protocol_1.Aki.Protocol.FNs.Proto_CQNS_Progress : t.ShowTipBeforeEnterActions && i === Protocol_1.Aki.Protocol.FNs.Proto_CQNS_EnterAction || !t.ShowTipBeforeEnterActions && i === Protocol_1.Aki.Protocol.FNs.Proto_CQNS_Progress;
-                    s = i === Protocol_1.Aki.Protocol.FNs.Proto_CQNS_Finished;
-                    this.TQt?.UpdateOnChildQuestNodeStatusChange(t, e, s), this.LQt?.UpdateOnChildQuestNodeStatusChange(t, e, s), this.IQt?.UpdateOnChildQuestNodeStatusChange(t, e, s), this.Yre.IsBindingLevelPlayTrack && this.EnableTrack(!1), this.Yre.IsTrackBoundToParent && (e || s) && (this.yQt?.UpdateTextDataOnly(), i = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.Yre.BoundParentTreeId)) && i.BindingExpressionHolder?.GetCurFocusLevelPlayId() === this.Yre.TreeConfigId && i?.BindingExpressionHolder?.OnBindingNodeUpdate()
+                    e = 1 === r ? i === Protocol_1.Aki.Protocol.FNs.Proto_CQNS_EnterAction || i === Protocol_1.Aki.Protocol.FNs.Proto_CQNS_Progress : t.ShowTipBeforeEnterActions && i === Protocol_1.Aki.Protocol.FNs.Proto_CQNS_EnterAction || !t.ShowTipBeforeEnterActions && i === Protocol_1.Aki.Protocol.FNs.Proto_CQNS_Progress;
+                    r = i === Protocol_1.Aki.Protocol.FNs.Proto_CQNS_Finished;
+                    this.TQt?.UpdateOnChildQuestNodeStatusChange(t, e, r), this.LQt?.UpdateOnChildQuestNodeStatusChange(t, e, r), this.IQt?.UpdateOnChildQuestNodeStatusChange(t, e, r), this.Yre.IsBindingLevelPlayTrack && this.EnableTrack(!1), this.Yre.IsTrackBoundToParent && (e || r) && (i = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.Yre.BoundParentTreeId)) && i.BindingExpressionHolder?.GetCurFocusLevelPlayId() === this.Yre.TreeConfigId && i?.BindingExpressionHolder?.OnBindingNodeTrackMarkUpdate()
                 }
             }
         }, this.UQt = (e, t, i) => {
@@ -50,7 +50,7 @@ class BehaviorTreeExpressionComponent {
                         break;
                     case "gEs":
                         e = [];
-                        for (const s of i.gEs.DEs) e.concat(s.PEs);
+                        for (const r of i.gEs.DEs) e.concat(r.PEs);
                         break;
                     case "MEs":
                         e = i.MEs.F4n
@@ -94,17 +94,17 @@ class BehaviorTreeExpressionComponent {
         var e = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
         if (!e) return 0;
         var t, i = this.TQt?.GetAllTrackMarkCreator();
-        let s = MathUtils_1.MathUtils.MaxFloat,
-            r = 0;
+        let r = MathUtils_1.MathUtils.MaxFloat,
+            s = 0;
         for ([, t] of i) {
             var n = t.GetWorldMapTrackPositions();
             if (n)
-                for (var [h, o] of n) {
-                    o = this.pW1(e, o);
-                    o < s && (s = o, r = h)
+                for (var [o, h] of n) {
+                    h = this.pW1(e, h);
+                    h < r && (r = h, s = o)
                 }
         }
-        return r
+        return s
     }
     GetTrackAreaInfo(e) {
         return (this.TQt?.GetNodeTrackMarkCreator(e))?.GetTrackAreaInfo()

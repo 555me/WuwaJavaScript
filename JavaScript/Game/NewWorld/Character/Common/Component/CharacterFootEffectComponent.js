@@ -63,7 +63,7 @@ let CharacterFootEffectComponent = CharacterFootEffectComponent_1 = class Charac
         }
     }
     static get Dependencies() {
-        return [3, 54, 188, 186, 0]
+        return [3, 56, 190, 188, 0]
     }
     OnInit(t) {
         return super.OnInit(t), !0
@@ -72,10 +72,10 @@ let CharacterFootEffectComponent = CharacterFootEffectComponent_1 = class Charac
         super.OnStart();
         var t = this.Entity.GetComponent(3);
         if (!t?.Valid) return !1;
-        if (!this.Entity.GetComponent(188)?.Valid) return !1;
-        if (!this.Entity.GetComponent(54)?.Valid) return !1;
+        if (!this.Entity.GetComponent(190)?.Valid) return !1;
+        if (!this.Entity.GetComponent(56)?.Valid) return !1;
         if (!this.Entity.GetComponent(0)?.Valid) return !1;
-        var e = this.Entity.GetComponent(186);
+        var e = this.Entity.GetComponent(188);
         if (!e?.Valid) return !1;
         this.Hte = t, this.I5r = e;
         t = this.Hte?.Actor, t?.IsValid() && (this.EK1 = t.GetComponentByClass(UE.KuroEnviInteractionComponent.StaticClass())), this.R5r = UE.NewObject(UE.TraceSphereElement.StaticClass()), this.R5r.bIsSingle = !0, this.R5r.bTraceComplex = !0, this.R5r.bIgnoreSelf = !0, this.R5r.WorldContextObject = this.Hte.Actor, this.R5r.Radius = 10, this.R5r.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.IkGround), e = DataTableUtil_1.DataTableUtil.GetDataTableAllRow(6);
@@ -130,7 +130,7 @@ let CharacterFootEffectComponent = CharacterFootEffectComponent_1 = class Charac
         return e ? this.Ezd(e, t) : t ? [t] : []
     }
     Mzd() {
-        var i = this.Entity?.GetComponent(218);
+        var i = this.Entity?.GetComponent(220);
         if (i) {
             let t = void 0,
                 e = Number.MIN_SAFE_INTEGER;
@@ -181,7 +181,7 @@ let CharacterFootEffectComponent = CharacterFootEffectComponent_1 = class Charac
     o0u() {
         this.Xrg.Start();
         var t = this.n0u();
-        this.Xrg.Stop(), this.Yrg.Start(), this.Entity.GetComponent(202)?.PostFootstepAudio(t), this.Yrg.Stop()
+        this.Xrg.Stop(), this.Yrg.Start(), this.Entity.GetComponent(204)?.PostFootstepAudio(t), this.Yrg.Stop()
     }
     k5r() {
         !ModelManager_1.ModelManager.TeleportModel.IsTeleport && this.Hte.EnableVoxelDetection && this.Hte && this.I5r && this.I5r.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Stand && ControllerHolder_1.ControllerHolder.WorldController.EnvironmentInfoUpdate(this.Hte.ActorLocation, this.Hte.IsRoleAndCtrlByMe)
@@ -198,5 +198,5 @@ let CharacterFootEffectComponent = CharacterFootEffectComponent_1 = class Charac
         return "WaterSurface"
     }
 };
-CharacterFootEffectComponent.LeftFootSocketName = new UE.FName("Bip001LFoot"), CharacterFootEffectComponent.RightFootSocketName = new UE.FName("Bip001RFoot"), CharacterFootEffectComponent = CharacterFootEffectComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(62)], CharacterFootEffectComponent), exports.CharacterFootEffectComponent = CharacterFootEffectComponent;
+CharacterFootEffectComponent.LeftFootSocketName = new UE.FName("Bip001LFoot"), CharacterFootEffectComponent.RightFootSocketName = new UE.FName("Bip001RFoot"), CharacterFootEffectComponent = CharacterFootEffectComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(64)], CharacterFootEffectComponent), exports.CharacterFootEffectComponent = CharacterFootEffectComponent;
 //# sourceMappingURL=CharacterFootEffectComponent.js.map

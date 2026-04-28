@@ -26,6 +26,9 @@ class SimpleGenericLayout {
     GetItemList() {
         return this.x5e
     }
+    SetActive(t) {
+        this.Layout.RootUIComp.SetUIActive(t)
+    }
 }
 exports.SimpleGenericLayout = SimpleGenericLayout;
 //# sourceMappingURL=SimpleGenericLayout.js.map

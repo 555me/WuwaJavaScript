@@ -60,7 +60,7 @@ let SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent_1 = class 
         return !0
     }
     OnInit() {
-        return this.Hte = this.Entity.GetComponent(215), this.Lie = this.Entity.GetComponent(218), this.Mtg = this.Entity.GetComponent(150), !0
+        return this.Hte = this.Entity.GetComponent(217), this.Lie = this.Entity.GetComponent(220), this.Mtg = this.Entity.GetComponent(152), !0
     }
     OnActivate() {
         EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.Esm) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.Esm), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionHideCompleted, this.Ovf) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.Entity, EventDefine_1.EEventName.OnSceneInteractionHideCompleted, this.Ovf), this.Hte?.GetIsSceneInteractionLoadCompleted() && this.Esm()
@@ -168,5 +168,5 @@ let SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent_1 = class 
         return t
     }
 };
-SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(338)], SceneItemSunSpiritGearComponent), exports.SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent;
+SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(344)], SceneItemSunSpiritGearComponent), exports.SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent;
 //# sourceMappingURL=SceneItemSunSpiritGearComponent.js.map

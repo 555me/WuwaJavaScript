@@ -38,7 +38,7 @@ class MotorFightRankData {
     }
     SetDataByServerInfo(t) {
         if (t && 0 !== t.bgg.Yma) {
-            this.Name = t.H8n, this.Score = t.bgg.Yma, this.KillNum = t.bgg.vDd, this.WaveNum = t.bgg.Pgg, this.BuffGateNum = t.bgg.V3g, this.ItemList = [];
+            this.Name = t.H8n, this.Score = t.bgg.Yma, this.KillNum = t.bgg.vDd, this.WaveNum = t.bgg.Pgg, this.BuffGateNum = t.bgg.s4g, this.ItemList = [];
             for (const r of t.bgg.bMs) {
                 var i = ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightItemConfig(r.L8n),
                     e = new MotorFightItemData_1.MotorFightItemData(i, r.m9n),

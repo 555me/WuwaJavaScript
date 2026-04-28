@@ -3,7 +3,6 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.AutoPilotPcView = void 0;
 const UE = require("ue"),
-    Vector2D_1 = require("../../../Core/Utils/Math/Vector2D"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     AutoPilotView_1 = require("./AutoPilotView");
@@ -44,15 +43,6 @@ class AutoPilotPcView extends AutoPilotView_1.AutoPilotView {
     }
     InitUi() {
         super.InitUi(), this.Qkf()
-    }
-    InitUiItemAspectOffsetConfig() {
-        var e = this.GetItem(8);
-        e && (e = {
-            UiItem: e,
-            OriginalOffset: Vector2D_1.Vector2D.Create(e.GetAnchorOffsetX(), e.GetAnchorOffsetY()),
-            OffsetWidthDirection: -1,
-            OffsetHeightDirection: 1
-        }, this.UiItemOffsetConfig.push(e))
     }
     HandleClickSkipBtn() {
         ControllerHolder_1.ControllerHolder.AutoPilotController.SkipToTarget()

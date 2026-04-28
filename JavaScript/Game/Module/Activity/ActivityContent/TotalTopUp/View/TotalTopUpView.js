@@ -12,7 +12,7 @@ const UE = require("ue"),
     rewardNodes = [8, 0, 1, 2, 3, 4, 5, 6, 7];
 class TotalTopUpView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.pBg = [], this.S9a = void 0, this._s1 = void 0
+        super(...arguments), this.vBg = [], this.S9a = void 0, this._s1 = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -33,7 +33,7 @@ class TotalTopUpView extends ActivitySubViewBase_1.ActivitySubViewBase {
         var e = [];
         for (const s of rewardNodes) {
             var t = new TotalTopUpPageRewardItem_1.TotalTopUpPageRewardItem,
-                i = (this.pBg.push(t), this.GetItem(s)?.GetOwner()),
+                i = (this.vBg.push(t), this.GetItem(s)?.GetOwner()),
                 t = t.CreateByActorAsync(i);
             e.push(t)
         }
@@ -41,7 +41,7 @@ class TotalTopUpView extends ActivitySubViewBase_1.ActivitySubViewBase {
         var o = this.S9a.CreateByActorAsync(this.GetItem(10).GetOwner()),
             o = (e.push(o), this._s1 = new TotalTopUpPageTitlePanel_1.TotalTopUpPageTitlePanel, this._s1.CreateByActorAsync(this.GetItem(9).GetOwner()));
         e.push(o), await Promise.all(e);
-        for (const a of this.pBg) a.SetUiActive(!0);
+        for (const a of this.vBg) a.SetUiActive(!0);
         this.S9a.SetUiActive(!0), this._s1.SetUiActive(!0)
     }
     OnStart() {
@@ -50,8 +50,8 @@ class TotalTopUpView extends ActivitySubViewBase_1.ActivitySubViewBase {
     }
     bl(e) {
         var t = e.PageViewModel;
-        for (let e = 0; e < this.pBg.length; e++) {
-            var i = this.pBg[e],
+        for (let e = 0; e < this.vBg.length; e++) {
+            var i = this.vBg[e],
                 o = t.RewardViewModels[e];
             o && i.Refresh(o)
         }

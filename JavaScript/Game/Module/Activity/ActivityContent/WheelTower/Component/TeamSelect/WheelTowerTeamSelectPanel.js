@@ -7,6 +7,7 @@ const UE = require("ue"),
     ModelManager_1 = require("../../../../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../../../../Ui/Base/UiPanelBase"),
     EditFormationDefine_1 = require("../../../../../EditFormation/EditFormationDefine"),
+    RoleDefine_1 = require("../../../../../RoleUi/RoleDefine"),
     GridProxyAbstract_1 = require("../../../../../Util/Grid/GridProxyAbstract"),
     GenericScrollViewNew_1 = require("../../../../../Util/ScrollView/GenericScrollViewNew"),
     WheelTowerRoleGridItem_1 = require("./WheelTowerRoleGridItem");
@@ -72,15 +73,17 @@ class WheelTowerTeamItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, t, i) {
         this.Nrf = e;
         const r = [];
-        for (let e = 0; e < ModelManager_1.ModelManager.WheelTowerModel.GetTeamMaxRoleCount(); e++) r.push(0);
+        for (let e = 0; e < ModelManager_1.ModelManager.WheelTowerModel.GetTeamMaxRoleCount(); e++) r.push(new RoleDefine_1.RoleDataWithBranch(0, 0));
         var s = ModelManager_1.ModelManager.EditFormationModel.GetFormationData(e);
         let o = 0,
-            h = (s?.GetRoleDataMapWithTrial(!1).forEach(e => {
-                r[o] = e.ConfigId, o++
+            l = (s?.GetRoleDataMapWithTrial(!1).forEach(e => {
+                var e = e.ConfigId,
+                    t = ModelManager_1.ModelManager.RoleModel.GetRoleCurrentBranchId(e);
+                r[o] = new RoleDefine_1.RoleDataWithBranch(e, t), o++
             }), r.forEach((e, t) => {
                 this.Vrf[t].Refresh(e, !1, t)
             }), "");
-        h = 9 < e ? e.toString() : "0" + e, this.GetText(1)?.SetText(h)
+        l = 9 < e ? e.toString() : "0" + e, this.GetText(1)?.SetText(l)
     }
     OnDeselected(e) {
         this.SetToggleForce(!1)

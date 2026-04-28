@@ -1,18 +1,20 @@
 "use strict";
 var __decorate = this && this.__decorate || function(t, e, i, o) {
-    var s, r = arguments.length,
-        u = r < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
+    var r, s = arguments.length,
+        u = s < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) u = Reflect.decorate(t, e, i, o);
     else
-        for (var n = t.length - 1; 0 <= n; n--)(s = t[n]) && (u = (r < 3 ? s(u) : 3 < r ? s(e, i, u) : s(e, i)) || u);
-    return 3 < r && u && Object.defineProperty(e, i, u), u
+        for (var l = t.length - 1; 0 <= l; l--)(r = t[l]) && (u = (s < 3 ? r(u) : 3 < s ? r(e, i, u) : r(e, i)) || u);
+    return 3 < s && u && Object.defineProperty(e, i, u), u
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.CharacterAudioComponent = void 0;
-const AudioSystem_1 = require("../../../../../Core/Audio/AudioSystem"),
+const UE = require("ue"),
+    AudioSystem_1 = require("../../../../../Core/Audio/AudioSystem"),
     RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent"),
     Global_1 = require("../../../../Global"),
+    GlobalData_1 = require("../../../../GlobalData"),
     GameAudioController_1 = require("../../../../Module/Audio/GameAudioController"),
     BulletStaticFunction_1 = require("../../../Bullet/BulletStaticMethod/BulletStaticFunction"),
     BaseAudioComponent_1 = require("./BaseAudioComponent");
@@ -35,16 +37,20 @@ let CharacterAudioComponent = class CharacterAudioComponent extends BaseAudioCom
         super.OnAkComponentCreated(), this.Rvl()
     }
     Rvl() {
-        var t;
-        this.ActorComp?.Owner && (t = Global_1.Global.BaseCharacter?.EntityId ?? 0, this.ActorComp.IsMyRoleAndCtrlByMe() ? this.Entity.Id === t ? (this.CurrentPriority = 0, GameAudioController_1.GameAudioController.SetRolePriority(0, this.ActorComp.Owner)) : (this.CurrentPriority = 1, GameAudioController_1.GameAudioController.SetRolePriority(1, this.ActorComp.Owner)) : this.ActorComp.IsMySummonsAndCtrlByMe() ? (this.SummonerId = this.ActorComp.GetSummonerId(), this.SummonerId === t ? (this.CurrentPriority = 0, GameAudioController_1.GameAudioController.SetRolePriority(0, this.ActorComp.Owner)) : (this.CurrentPriority = 1, GameAudioController_1.GameAudioController.SetRolePriority(1, this.ActorComp.Owner)), GameAudioController_1.GameAudioController.AddRolePrioritySummon(this.SummonerId, this.Entity.Id, this.ActorComp.Owner)) : (this.CurrentPriority = 2, GameAudioController_1.GameAudioController.SetRolePriority(2, this.ActorComp.Owner)))
+        if (this.ActorComp?.Owner) {
+            let t = Global_1.Global.BaseCharacter?.EntityId ?? 0;
+            var e = UE.GameplayStatics.GetPlayerCharacter(GlobalData_1.GlobalData.World, 0),
+                e = (e && (t = e.EntityId), this.ActorComp.IsMyRoleAndCtrlByMe());
+            e ? this.Entity.Id === t ? (this.CurrentPriority = 0, GameAudioController_1.GameAudioController.SetRolePriority(0, this.ActorComp.Owner)) : (this.CurrentPriority = 1, GameAudioController_1.GameAudioController.SetRolePriority(1, this.ActorComp.Owner)) : this.ActorComp.IsMySummonsAndCtrlByMe() ? (this.SummonerId = this.ActorComp.GetSummonerId(), this.SummonerId === t ? (this.CurrentPriority = 0, GameAudioController_1.GameAudioController.SetRolePriority(0, this.ActorComp.Owner)) : (this.CurrentPriority = 1, GameAudioController_1.GameAudioController.SetRolePriority(1, this.ActorComp.Owner)), GameAudioController_1.GameAudioController.AddRolePrioritySummon(this.SummonerId, this.Entity.Id, this.ActorComp.Owner)) : (this.CurrentPriority = 2, GameAudioController_1.GameAudioController.SetRolePriority(2, this.ActorComp.Owner))
+        }
     }
     Ong() {
         var t = this.Entity.GetComponent(0);
-        t?.IsMonster() && (this.Bng = t?.GetMonsterMatchType() ?? 0, t = this.Entity.GetComponent(218), this.xng = t?.ListenForTagAddOrRemove(1100879485, this.kng))
+        t?.IsMonster() && (this.Bng = t?.GetMonsterMatchType() ?? 0, t = this.Entity.GetComponent(220), this.xng = t?.ListenForTagAddOrRemove(1100879485, this.kng))
     }
     qng() {
         this.xng && (this.xng.EndTask(), this.xng = void 0)
     }
 };
-CharacterAudioComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(54)], CharacterAudioComponent), exports.CharacterAudioComponent = CharacterAudioComponent;
+CharacterAudioComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(56)], CharacterAudioComponent), exports.CharacterAudioComponent = CharacterAudioComponent;
 //# sourceMappingURL=CharacterAudioComponent.js.map

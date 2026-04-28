@@ -9,13 +9,13 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     InfrastructureDefine_1 = require("../../../Infrastructure/InfrastructureDefine"),
     GenericLayout_1 = require("../../../Util/Layout/GenericLayout"),
     LguiUtil_1 = require("../../../Util/LguiUtil"),
+    MapSubViewRewardPanel_1 = require("../MapSubViewRewardPanel"),
     MapVerticalLayoutItem_1 = require("../MapVerticalLayoutItem"),
     WorldMapSecondaryUiLayoutA_1 = require("../WorldMapSecondaryUiLayout/WorldMapSecondaryUiLayoutA"),
-    WorldMapSecondaryUiLayoutHelper_1 = require("../WorldMapSecondaryUiLayout/WorldMapSecondaryUiLayoutHelper"),
-    InfrastructureRoadRewardPanel_1 = require("./InfrastructureRoadRewardPanel");
+    WorldMapSecondaryUiLayoutHelper_1 = require("../WorldMapSecondaryUiLayout/WorldMapSecondaryUiLayoutHelper");
 class InfrastructureRoadPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayoutA {
     constructor() {
-        super(...arguments), this.q_o = void 0, this.RewardsView = new InfrastructureRoadRewardPanel_1.InfrastructureRoadRewardPanel
+        super(...arguments), this.q_o = void 0, this.RewardsView = new MapSubViewRewardPanel_1.MapSubViewRewardPanel
     }
     GetResourceId() {
         return "UiItem_GeneralPanel_Prefab"

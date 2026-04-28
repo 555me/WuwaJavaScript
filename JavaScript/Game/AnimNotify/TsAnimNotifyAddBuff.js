@@ -15,7 +15,7 @@ class TsAnimNotifyAddBuff extends UE.KuroAnimNotify {
         if (r instanceof TsBaseCharacter_1.default) {
             var r = r?.CharacterActorComponent?.Entity,
                 t = r?.GetComponent(0),
-                r = r.GetComponent(185);
+                r = r.GetComponent(187);
             if (!r) return !0;
             if (!r.HasBuffAuthority() && !ControllerHolder_1.ControllerHolder.SkillMessageController.CloseMonsterServerLogic) return !0;
             if (t.IsRole() && !r.HasBuffAuthority()) return !0;

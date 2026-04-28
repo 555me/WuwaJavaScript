@@ -21,10 +21,10 @@ let VehicleSkillComponent = class VehicleSkillComponent extends BaseSkillCompone
         super(...arguments), this.Jzr = Stats_1.Stat.Create("Vehicle DoSkillBegin Target&Rotation"), this.oRe = void 0, this.Gce = void 0, this.fBf = void 0
     }
     static get Dependencies() {
-        return [248]
+        return [250]
     }
     OnInit() {
-        return !!super.OnInit() && (this.oRe = this.Entity.GetComponent(249), this.Gce = this.Entity.GetComponent(250), this.fBf = this.ActorComp, !0)
+        return !!super.OnInit() && (this.oRe = this.Entity.GetComponent(251), this.Gce = this.Entity.GetComponent(252), this.fBf = this.ActorComp, !0)
     }
     GetMainAnimInstance() {
         return this.oRe.MainAnimInstance
@@ -64,5 +64,5 @@ let VehicleSkillComponent = class VehicleSkillComponent extends BaseSkillCompone
         this.oRe?.CancelForceDisableAnimOptimization(4)
     }
 };
-VehicleSkillComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(44)], VehicleSkillComponent), exports.VehicleSkillComponent = VehicleSkillComponent;
+VehicleSkillComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(46)], VehicleSkillComponent), exports.VehicleSkillComponent = VehicleSkillComponent;
 //# sourceMappingURL=VehicleSkillComponent.js.map

@@ -10,40 +10,40 @@ const AudioSystem_1 = require("../../../../../../../Core/Audio/AudioSystem"),
     DropCatchGameplayHelper_1 = require("./DropCatchGameplayHelper");
 class DropCatchGameplayDropItem {
     constructor() {
-        this.NUe = 0, this.ETt = 0, this.cWg = 0, this.Ist = 0, this.WU = Vector2D_1.Vector2D.Create(), this.dWg = Vector2D_1.Vector2D.Create(), this.mWg = {
+        this.NUe = 0, this.ETt = 0, this.JWg = 0, this.Ist = 0, this.WU = Vector2D_1.Vector2D.Create(), this.zWg = Vector2D_1.Vector2D.Create(), this.ZWg = {
             Left: 0,
             Right: 0,
             Top: 0,
             Bottom: 0
-        }, this.Yzt = void 0, this.nx = void 0, this.AAe = 0, this.fWg = 0, this.fCC = void 0, this.NCC = 0
+        }, this.Yzt = void 0, this.nx = void 0, this.AAe = 0, this.eKg = 0, this.QvC = void 0, this.vyC = 0
     }
     async OnInit(t) {
         this.nx = t.Context, this.NUe = t.InstanceId, this.ETt = t.ItemId;
         var i = ConfigManager_1.ConfigManager.DropCatchConfig?.GetDropCatchDropItemById(this.ETt);
-        i ? (this.cWg = i.EffectType, this.Ist = i.MoveSpeed, this.dWg.Set(i.Size[0], i.Size[1]), this.WU.Set(t.PosX, t.PosY), this.AAe = i.Score, this.fWg = i.Energy, this.fCC = i.NiagaraType, this.NCC = i.ItemTemplate, this.Yzt || await this.SHe(), (t = this.nx.GetProxy().GetGameplayView()?.GetDropItemLayer(i.Priority)) ? (this.Yzt?.GetRootItem().SetUIParent(t), this.Yzt.OpenParam = this.ETt, this.Yzt?.Show(), this.gWg(0), this.CWg()) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "GetDropItemLayer is null", ["Priority", i.Priority])) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "ItemConfig is null", ["ItemId", this.ETt])
+        i ? (this.JWg = i.EffectType, this.Ist = i.MoveSpeed, this.zWg.Set(i.Size[0], i.Size[1]), this.WU.Set(t.PosX, t.PosY), this.AAe = i.Score, this.eKg = i.Energy, this.QvC = i.NiagaraType, this.vyC = i.ItemTemplate, this.Yzt || await this.SHe(), (t = this.nx.GetProxy().GetGameplayView()?.GetDropItemLayer(i.Priority)) ? (this.Yzt?.GetRootItem().SetUIParent(t), this.Yzt.OpenParam = this.ETt, this.Yzt?.Show(), this.tKg(0), this.iKg()) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "GetDropItemLayer is null", ["Priority", i.Priority])) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "ItemConfig is null", ["ItemId", this.ETt])
     }
     async SHe() {
         this.Yzt = new DropCatchGameplayDropItemView_1.DropCatchGameplayDropItemView, await this.Yzt.CreateByResourceIdAsync("UiItem_GoldCatchPnlDropItem")
     }
     OnTick(t) {
-        this.gWg(t), this.CWg()
+        this.tKg(t), this.iKg()
     }
-    gWg(t) {
+    tKg(t) {
         t = this.WU.Y - this.Ist * t;
-        this.pWg(t) || (this.vWg(), this.WU.Y = t, this.Yzt?.GetRootItem().SetAnchorOffset(this.WU.ToUeVector2D(!0)))
+        this.rKg(t) || (this.oKg(), this.WU.Y = t, this.Yzt?.GetRootItem().SetAnchorOffset(this.WU.ToUeVector2D(!0)))
     }
-    CWg() {
-        DropCatchGameplayHelper_1.DropCatchGameplayHelper.CalculateBounds(this.WU, this.dWg, this.mWg)
+    iKg() {
+        DropCatchGameplayHelper_1.DropCatchGameplayHelper.CalculateBounds(this.WU, this.zWg, this.ZWg)
     }
-    pWg(t) {
-        return t + this.dWg.Y / 2 < this.nx.GetGameplayArea().MinY && (this.nx.GetGameplayDropItemMgr().RecycleDropItem(this.NUe), !0)
+    rKg(t) {
+        return t + this.zWg.Y / 2 < this.nx.GetGameplayArea().MinY && (this.nx.GetGameplayDropItemMgr().RecycleDropItem(this.NUe), !0)
     }
-    vWg() {
+    oKg() {
         var t = this.nx.GetGameplayRoleMgr().GetRole();
-        t ? this.mWg.Bottom <= t.GetBowlBounds().Top ? this.nx.GetGameplayCollisionMgr().AddCheckCollisionDropItemInstanceId(this.NUe) : this.mWg.Top < t.GetBowlBounds().Bottom && this.nx.GetGameplayCollisionMgr().RemoveCheckCollisionDropItemInstanceId(this.NUe) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "Role is null")
+        t ? this.ZWg.Bottom <= t.GetBowlBounds().Top ? this.nx.GetGameplayCollisionMgr().AddCheckCollisionDropItemInstanceId(this.NUe) : this.ZWg.Top < t.GetBowlBounds().Bottom && this.nx.GetGameplayCollisionMgr().RemoveCheckCollisionDropItemInstanceId(this.NUe) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "Role is null")
     }
     GetItemBounds() {
-        return this.mWg
+        return this.ZWg
     }
     GetInstanceId() {
         return this.NUe
@@ -52,19 +52,19 @@ class DropCatchGameplayDropItem {
         return this.ETt
     }
     OnCollision(t) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 87, "道具与角色碰撞", ["ItemId", this.ETt], ["InstanceId", this.NUe], ["RoleId", t.GetRoleId()]), 1 === this.cWg ? t.IsInShield() ? t.RemoveShield() : "InSkill" !== t.GetSkillState() && (this.yWg(), this.OnAddScore(), this.OnAddEnergy()) : (this.yWg(), this.OnAddScore(), this.OnAddEnergy()), this.OnPerformance(), this.nx.GetGameplayDropItemMgr().RecycleDropItem(this.NUe), this.nx.GetProxy().AddDropItemRecord(this.NCC)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 87, "道具与角色碰撞", ["ItemId", this.ETt], ["InstanceId", this.NUe], ["RoleId", t.GetRoleId()]), 1 === this.JWg ? t.IsInShield() ? t.RemoveShield() : "InSkill" !== t.GetSkillState() && (this.nKg(), this.OnAddScore(), this.OnAddEnergy()) : (this.nKg(), this.OnAddScore(), this.OnAddEnergy()), this.OnPerformance(), this.nx.GetGameplayDropItemMgr().RecycleDropItem(this.NUe), this.nx.GetProxy().AddDropItemRecord(this.vyC)
     }
     OnAddScore() {
         0 !== this.AAe && this.nx.GetProxy().AddScore(this.AAe)
     }
     OnAddEnergy() {
-        this.nx.GetGameplayRoleMgr().GetRole()?.AddEnergy(this.fWg, !0)
+        this.nx.GetGameplayRoleMgr().GetRole()?.AddEnergy(this.eKg, !0)
     }
-    yWg() {
+    nKg() {
         this.nx.GetGameplayCommandMgr().ExecuteDropItemEffectCommand(this.ETt)
     }
     OnPerformance() {
-        switch (2 === this.fCC && this.nx.GetProxy().GetGameplayView()?.GetRoleView()?.GetFxView()?.PlayAdd(), this.nx.GetProxy().GetGameplayView()?.CreateDropItemFxView(this.fCC, this.WU), this.NCC) {
+        switch (2 === this.QvC && this.nx.GetProxy().GetGameplayView()?.GetRoleView()?.GetFxView()?.PlayAdd(), this.nx.GetProxy().GetGameplayView()?.CreateDropItemFxView(this.QvC, this.WU), this.vyC) {
             case 3:
                 AudioSystem_1.AudioSystem.PostEvent("play_ui_goldcatch_efx_debuff");
                 break;

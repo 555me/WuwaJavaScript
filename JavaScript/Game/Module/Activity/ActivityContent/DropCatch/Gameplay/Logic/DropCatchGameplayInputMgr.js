@@ -10,56 +10,56 @@ const Log_1 = require("../../../../../../../Core/Common/Log"),
     DropCatchGameplayInput_1 = require("./DropCatchGameplayInput");
 class DropCatchGameplayInputMgr extends DropCatchGameplayBaseMgr_1.DropCatchGameplayBaseMgr {
     constructor() {
-        super(...arguments), this.BWg = new Map, this.rmC = 0
+        super(...arguments), this.yKg = new Map, this.ZfC = 0
     }
     Init() {
-        this.Reset(), this.kWg()
+        this.Reset(), this.SKg()
     }
     Reset() {
-        this.GWg()
+        this.IKg()
     }
     Set(i, e, t) {
-        var a = this.BWg.get(i);
+        var a = this.yKg.get(i);
         a ? a.Set(e, t) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "InputChannel未注册", ["channel:", i])
     }
     Get(i, e) {
-        var t = this.BWg.get(i);
+        var t = this.yKg.get(i);
         return t ? t.Get(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "InputChannel未注册", ["channel:", i]), e)
     }
     Delete(i, e) {
-        var t = this.BWg.get(i);
+        var t = this.yKg.get(i);
         t ? t.Delete(e) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "InputChannel未注册", ["channel:", i])
     }
     Destroy() {
-        this.GWg()
+        this.IKg()
     }
-    kWg() {
-        this.FWg(0)
+    SKg() {
+        this.TKg(0)
     }
-    GWg() {
-        this.NWg(0)
+    IKg() {
+        this.RKg(0)
     }
-    FWg(i) {
+    TKg(i) {
         const e = new DropCatchGameplayInput_1.DropCatchGameplayInput;
         e.Init(i => {
-            void 0 === i ? this.Context.GetProxy().GetGameplayView()?.GetJoystickView()?.SetHandleByDirection(0) : 0 === i && this.Context.GetProxy().GetGameplayView()?.GetJoystickView()?.SetHandleByDirection(e.Get(0))
-        }), this.BWg.set(i, e)
+            void 0 === i ? this.Context.GetProxy().GetGameplayView()?.GetJoystickView()?.SetHandleByDirection(0) : 1 === i && this.Context.GetProxy().GetGameplayView()?.GetJoystickView()?.SetHandleByDirection(e.Get(0))
+        }), this.yKg.set(i, e)
     }
-    NWg(i) {
-        this.BWg.delete(i)
+    RKg(i) {
+        this.yKg.delete(i)
     }
     OnReadyTick(i) {
-        this.BWg.get(0)?.OnTick()
+        this.yKg.get(0)?.OnTick()
     }
     OnTick(i) {
-        for (const e of this.BWg.values()) e.OnTick();
-        0 < this.rmC && (this.rmC -= i, this.rmC <= 0) && this.omC()
+        for (const e of this.yKg.values()) e.OnTick();
+        0 < this.ZfC && (this.ZfC -= i, this.ZfC <= 0) && this.eCC()
     }
     SetMoveDirectionCommand(i, e) {
-        this.rmC = (e ?? 0) * TimeUtil_1.TimeUtil.InverseMillisecond, this.Set(0, 2, i)
+        this.ZfC = (e ?? 0) * TimeUtil_1.TimeUtil.InverseMillisecond, this.Set(0, 1, i)
     }
-    omC() {
-        this.rmC = 0, this.Delete(0, 2)
+    eCC() {
+        this.ZfC = 0, this.Delete(0, 1)
     }
     ReleaseMoveInputAction() {
         UiNavigationLogic_1.UiNavigationLogic.ReleaseInputAction(InputMappingsDefine_1.actionMappings.Ui方向左), UiNavigationLogic_1.UiNavigationLogic.ReleaseInputAction(InputMappingsDefine_1.actionMappings.Ui方向右), UiNavigationLogic_1.UiNavigationLogic.ReleaseInputAction(InputMappingsDefine_1.actionMappings.UI左摇杆左), UiNavigationLogic_1.UiNavigationLogic.ReleaseInputAction(InputMappingsDefine_1.actionMappings.UI左摇杆右)

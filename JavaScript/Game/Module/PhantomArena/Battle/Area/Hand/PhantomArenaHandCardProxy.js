@@ -55,7 +55,7 @@ class PhantomArenaHandCardProxy {
     QX1() {
         this.Area.FunctionalArea.CheckSettingCardPosition(this.wi1) && this.wi1.PlayStateSequence("UseToSele")
     }
-    T5g() {
+    Y5g() {
         this.wi1.PlayStateSequence("UseClose")
     }
     CheckCardOutHandArea() {
@@ -171,7 +171,7 @@ class PhantomArenaHandCardProxy {
             LocationCurveY: this.Area.RecycleCurve,
             DurationTime: PhantomArenaDefine_1.PLAY_MOVE_DURATION
         };
-        this.wi1.PlayLocationByItem(this.wi1.GetOriginalItem(), t, e), this.wi1.PlaySequenceWithoutStop("DragUpHandtoTable"), this.T5g(), await i.Promise
+        this.wi1.PlayLocationByItem(this.wi1.GetOriginalItem(), t, e), this.wi1.PlaySequenceWithoutStop("DragUpHandtoTable"), this.Y5g(), await i.Promise
     }
     SetCardSelectedState(t) {
         t ? (this.XGu = this.AreaItem.GetOriginalItem().GetHierarchyIndex(), this.AreaItem.GetOriginalItem().SetAsLastHierarchy(), this.wi1.SetSelectedState(!0)) : (-1 !== this.XGu && (this.AreaItem.GetOriginalItem().SetHierarchyIndex(this.XGu), this.XGu = -1), this.wi1.SetSelectedState(!1))

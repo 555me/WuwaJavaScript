@@ -9,15 +9,17 @@ const UE = require("ue"),
     UiManager_1 = require("../../../Ui/UiManager"),
     MediumItemGrid_1 = require("../../Common/MediumItemGrid/MediumItemGrid"),
     EditBattleTeamController_1 = require("../../EditBattleTeam/EditBattleTeamController"),
+    RoleController_1 = require("../../RoleUi/RoleController"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract"),
     GenericLayoutNew_1 = require("../../Util/Layout/GenericLayoutNew"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
     PERCENT = .01;
 class TowerRecommendItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(), this.tFe = void 0, this.tRo = void 0, this.nFe = (e, t, r) => {
+        super(), this.tFe = void 0, this.tRo = void 0, this.c9f = void 0, this.nFe = (e, t, r) => {
             var i = new MediumItemGrid_1.MediumItemGrid,
                 t = (i.Initialize(t.GetOwner()), ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.Q6n)),
+                o = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIndexById(e.Q6n, e.I8C),
                 t = {
                     Type: 2,
                     ItemConfigId: e.Q6n,
@@ -25,14 +27,18 @@ class TowerRecommendItem extends GridProxyAbstract_1.GridProxyAbstract {
                     BottomTextId: "Text_LevelShow_Text",
                     BottomTextParameter: [e.F6n],
                     ElementId: t.ElementId,
-                    IsDisable: !this.iRo(e)
+                    IsDisable: !this.iRo(e),
+                    SkillBranchIndex: -1 < o ? o : void 0
                 };
             return i.Apply(t), {
                 Key: r,
                 Value: i
             }
         }, this.oRo = () => {
-            EditBattleTeamController_1.EditBattleTeamController.ResetSlotDataThenSetEditBattleTeamByRoleId(this.tRo), UiManager_1.UiManager.CloseView("TowerRecommendView")
+            EditBattleTeamController_1.EditBattleTeamController.ResetSlotDataThenSetEditBattleTeamByRoleId(this.tRo), this.tRo.forEach(e => {
+                var t = this.c9f.get(e);
+                t && RoleController_1.RoleController.ModifyRoleSkillBranchInCurrentGamePlay(e, t, !1)
+            }), UiManager_1.UiManager.CloseView("TowerRecommendView")
         }
     }
     OnRegisterComponent() {
@@ -47,12 +53,12 @@ class TowerRecommendItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.tRo = []
+        this.tRo = [], this.c9f = new Map
     }
     Refresh(e, t, r) {
-        this.GetText(2).SetText("" + (r + 1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "Text_ExplorationDegree_Text", MathUtils_1.MathUtils.GetFloatPointFloorString(e.PGs * PERCENT, 2)), this.tFe = new GenericLayoutNew_1.GenericLayoutNew(this.GetHorizontalLayout(4), this.nFe);
+        this.c9f.clear(), this.GetText(2).SetText("" + (r + 1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "Text_ExplorationDegree_Text", MathUtils_1.MathUtils.GetFloatPointFloorString(e.PGs * PERCENT, 2)), this.tFe = new GenericLayoutNew_1.GenericLayoutNew(this.GetHorizontalLayout(4), this.nFe);
         var i = [];
-        for (const a of e.ajn) i.push(a);
+        for (const o of e.ajn) i.push(o), this.c9f.set(o.Q6n, o.I8C);
         i.sort((e, t) => {
             var r, i;
             return e.F6n === t.F6n ? (r = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.Q6n).QualityId) === (i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t.Q6n).QualityId) ? t.Q6n - e.Q6n : i - r : t.F6n - e.F6n
@@ -71,7 +77,7 @@ class TowerRecommendItem extends GridProxyAbstract_1.GridProxyAbstract {
         return !0
     }
     OnBeforeDestroy() {
-        this.tRo.length = 0, this.tFe = void 0
+        this.tRo.length = 0, this.tFe = void 0, this.c9f.clear(), this.c9f = void 0
     }
 }
 exports.TowerRecommendItem = TowerRecommendItem;

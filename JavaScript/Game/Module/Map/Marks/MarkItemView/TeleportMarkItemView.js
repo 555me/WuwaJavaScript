@@ -36,10 +36,6 @@ class TeleportMarkItemView extends ConfigMarkItemView_1.ConfigMarkItemView {
     OnSafeUpdate(e, t, r) {
         this.UpdateMultiMapFloorSelectState()
     }
-    UpdateMultiMapFloorSelectState(e = !1) {
-        var t;
-        2 === this.Holder?.MapType && !e || (t = (e = this.Holder).IsSelectThisFloor, e.IsSelectThisFloor = e.GetIsSelectThisFloor(), t === e.IsSelectThisFloor) || this.OnIconPathChanged(e.IconPath)
-    }
     OnIconPathChanged(e) {
         var t;
         void 0 !== this.MarkItemChildIconHandle && (t = this.GetSprite(1), this.LoadIcon(t, e), this.MarkItemChildIconHandle.Update(), this.MarkItemChildIconHandle.ApplyModified())

@@ -61,6 +61,9 @@ class DropCatchGameplay {
     get IsNeedSettle() {
         return this.isneedsettle()
     }
+    get BgRoleId() {
+        return this.bgroleid()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -198,6 +201,10 @@ class DropCatchGameplay {
     isneedsettle() {
         var t = this.J7.__offset(this.z7, 38);
         return !t || !!this.J7.readInt8(this.z7 + t)
+    }
+    bgroleid() {
+        var t = this.J7.__offset(this.z7, 40);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }
 exports.DropCatchGameplay = DropCatchGameplay;

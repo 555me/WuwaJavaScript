@@ -3,6 +3,9 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.WheelTowerTeamSelectMainPanel = void 0;
 const UE = require("ue"),
+    EventDefine_1 = require("../../../../../../Common/Event/EventDefine"),
+    EventSystem_1 = require("../../../../../../Common/Event/EventSystem"),
+    ModelManager_1 = require("../../../../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../../../../Ui/Base/UiPanelBase"),
     GridProxyAbstract_1 = require("../../../../../Util/Grid/GridProxyAbstract"),
     GenericLayout_1 = require("../../../../../Util/Layout/GenericLayout"),
@@ -11,7 +14,19 @@ const UE = require("ue"),
     WheelTowerTemplateSelectPanel_1 = require("./WheelTowerTemplateSelectPanel");
 class WheelTowerTeamSelectMainPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.OnSelectModeChange = void 0, this.OnRoleSelect = void 0, this.OnTeamSelect = void 0, this.Ivt = void 0, this.Brf = void 0, this.krf = void 0, this.qrf = void 0, this.Orf = () => {
+        super(...arguments), this.OnSelectModeChange = void 0, this.OnRoleSelect = void 0, this.OnTeamSelect = void 0, this.Ivt = void 0, this.Brf = void 0, this.krf = void 0, this.qrf = void 0, this.f9f = e => {
+            var t = this.Ivt?.GetSelectedGridIndex();
+            if (!(void 0 === t || t < 0)) switch (t) {
+                case 0:
+                    this.Brf?.RefreshRoleSkillBranch(e);
+                    break;
+                case 2:
+                    this.qrf?.RefreshRoleSkillBranch(e);
+                    break;
+                case 1:
+                    this.krf?.Refresh()
+            }
+        }, this.Orf = () => {
             var e = new TeamTabItem;
             return e.SetToggleClickCallback(this.l6c), e
         }, this.l6c = e => {
@@ -41,7 +56,13 @@ class WheelTowerTeamSelectMainPanel extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e = [];
-        this.Brf = new WheelTowerRoleSelectPanel_1.WheelTowerRoleSelectPanel, e.push(this.Brf.CreateByActorAsync(this.GetItem(2).GetOwner())), this.krf = new WheelTowerTeamSelectPanel_1.WheelTowerTeamSelectPanel, e.push(this.krf.CreateByActorAsync(this.GetItem(3).GetOwner())), this.qrf = new WheelTowerTemplateSelectPanel_1.WheelTowerTemplateSelectPanel, e.push(this.qrf.CreateByActorAsync(this.GetItem(4).GetOwner())), await Promise.all(e)
+        this.Brf = new WheelTowerRoleSelectPanel_1.WheelTowerRoleSelectPanel, e.push(this.Brf.CreateByActorAsync(this.GetItem(2).GetOwner())), this.krf = new WheelTowerTeamSelectPanel_1.WheelTowerTeamSelectPanel, e.push(this.krf.CreateByActorAsync(this.GetItem(3).GetOwner())), this.qrf = new WheelTowerTemplateSelectPanel_1.WheelTowerTemplateSelectPanel, e.push(this.qrf.CreateByActorAsync(this.GetItem(4).GetOwner())), await Promise.all(e), ModelManager_1.ModelManager.RoleSelectModel.ClearData()
+    }
+    OnBeforeShow() {
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchChanged, this.f9f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.f9f)
+    }
+    OnAfterHide() {
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchChanged, this.f9f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.f9f)
     }
     OnStart() {
         this.Ivt = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.Orf), this.Ivt.RefreshByData(["WheelBattleSelect_Role", "WheelBattleSelect_Team", "WheelBattleSelect_Template"], () => {

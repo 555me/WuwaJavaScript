@@ -43,22 +43,22 @@ class PakFilePair {
 exports.PakFilePair = PakFilePair;
 class LocalFileInfo {
     constructor(e, t, i) {
-        this.KeyName = e, this.FilePath = t, this.ExpectSize = i, this.FyC = -1n, this.IsChunk0or1 = !1, this.FyC = UE.KuroLauncherLibrary.GetFileSize(this.FilePath), this.IsChunk0or1 = isChunk0or1(this.FilePath)
+        this.KeyName = e, this.FilePath = t, this.ExpectSize = i, this.DDC = -1n, this.IsChunk0or1 = !1, this.DDC = UE.KuroLauncherLibrary.GetFileSize(this.FilePath), this.IsChunk0or1 = isChunk0or1(this.FilePath)
     }
     GetSelfSize() {
-        return 0n <= this.FyC ? this.FyC : 0n
+        return 0n <= this.DDC ? this.DDC : 0n
     }
     GetLocalSize() {
         return this.GetSelfSize()
     }
     IsCompleteFile() {
-        return this.ExpectSize <= 0n || 0n < this.ExpectSize && this.FyC === this.ExpectSize
+        return this.ExpectSize <= 0n || 0n < this.ExpectSize && this.DDC === this.ExpectSize
     }
     DeleteSelf() {
         UE.BlueprintPathsLibrary.FileExists(this.FilePath) && UE.KuroLauncherLibrary.DeleteFile(this.FilePath)
     }
     DeleteAll() {
-        LauncherFileLib_1.LauncherFileLib.RemoveDownloadFile(this.FilePath), this.FyC = -1n
+        LauncherFileLib_1.LauncherFileLib.RemoveDownloadFile(this.FilePath), this.DDC = -1n
     }
     GetHash() {
         throw new Error("LocalFileInfo.GetHash is not implement. file:" + this.FilePath)
@@ -71,22 +71,22 @@ class DestFileInfo extends(exports.LocalFileInfo = LocalFileInfo) {
     constructor(e, t, i, s, r) {
         if (super(e, t, i), this.RemoteRoute = s, this.ExpectHash = r, this.ExpectSize <= 0n) throw new Error("the new resource file size is unknown! file:" + this.KeyName)
     }
-    NyC() {
+    UDC() {
         let e = UE.KuroLauncherLibrary.GetFileSize(this.FilePath),
             t = -1n;
         var i = this.FilePath + LauncherEnum_1.TEMP_DOWNLOAD_SUFFIX;
         return 0n <= e ? (UE.BlueprintPathsLibrary.FileExists(i) && (LauncherLog_1.LauncherLog.Info("delete local tmp file. both exist it and tmp.", ["file", this.KeyName]), UE.KuroLauncherLibrary.DeleteFile(i)), e > this.ExpectSize && (LauncherLog_1.LauncherLog.Info("delete local file. size > expect", ["file", this.KeyName]), UE.KuroLauncherLibrary.DeleteFile(this.FilePath), e = -1n)) : (t = UE.KuroLauncherLibrary.GetFileSize(i)) > this.ExpectSize && (LauncherLog_1.LauncherLog.Info("delete local tmp file. size > expect", ["path", i]), UE.KuroLauncherLibrary.DeleteFile(i), t = -1n), [e, t]
     }
     GetSelfSize() {
-        var [e] = this.NyC();
+        var [e] = this.UDC();
         return 0n <= e ? e : 0n
     }
     GetLocalSize() {
-        var [e, t] = this.NyC();
+        var [e, t] = this.UDC();
         return 0n <= e ? e : 0n <= t ? t : 0n
     }
     IsCompleteFile() {
-        var [e] = this.NyC(), e = this.ExpectSize === e;
+        var [e] = this.UDC(), e = this.ExpectSize === e;
         return LauncherLog_1.LauncherLog.Info("is complete file?", ["complete", e], ["file", this.KeyName]), e
     }
     DeleteAll() {

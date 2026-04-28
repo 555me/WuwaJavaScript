@@ -27,8 +27,8 @@ class MonthCardController extends UiControllerBase_1.UiControllerBase {
     }
     static async RequestMonthCardData() {
         var e = Protocol_1.Aki.Protocol.vhs.create(),
-            e = await Net_1.Net.CallAsync(23668, e);
-        e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? this.H2i(e.Pbs) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29039))
+            e = await Net_1.Net.CallAsync(27344, e);
+        e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? this.H2i(e.Pbs) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23495))
     }
     static j2i() {
         ModelManager_1.ModelManager.MonthCardModel.CanShowDailyRewardView && MonthCardController.W2i(!1)
@@ -49,10 +49,10 @@ class MonthCardController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemUse, this.e9e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, this.xkt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.NTn)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(16652, MonthCardController.Q2i), Net_1.Net.Register(27726, MonthCardController.X2i)
+        Net_1.Net.Register(21627, MonthCardController.Q2i), Net_1.Net.Register(27047, MonthCardController.X2i)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(16652), Net_1.Net.UnRegister(27726)
+        Net_1.Net.UnRegister(21627), Net_1.Net.UnRegister(27047)
     }
 }
 exports.MonthCardController = MonthCardController, (_a = MonthCardController).NTn = () => {

@@ -27,14 +27,14 @@ let CharacterDamageComponent = class CharacterDamageComponent extends BaseDamage
         super(...arguments), this.ActorComponent = void 0, this.$br = void 0, this.HBr = void 0, this.o4o = void 0, this.eqr = 0, this.tqr = 0
     }
     OnStart() {
-        return !!super.OnStart() && (this.ActorComponent = this.Entity.CheckGetComponent(3), this.$br = this.Entity.CheckGetComponent(66), this.HBr = this.Entity.GetComponent(186), this.o4o = this.Entity.GetComponent(189), this.eqr = this.oqr(), !0)
+        return !!super.OnStart() && (this.ActorComponent = this.Entity.CheckGetComponent(3), this.$br = this.Entity.CheckGetComponent(68), this.HBr = this.Entity.GetComponent(188), this.o4o = this.Entity.GetComponent(191), this.eqr = this.oqr(), !0)
     }
     OnTick(e) {
         (this.o4o?.GravityDirect ?? Vector_1.Vector.DownVectorProxy).DotProduct(this.ActorComponent.ActorVelocityProxy) >= this.eqr ? 0 === this.tqr && (this.tqr = Time_1.Time.WorldTimeSeconds) : this.tqr = 0
     }
     FallInjure() {
         var e, t, r, i;
-        this.TagComponent.HasTag(1918148596) || !this.HBr?.IsInGame || ModelManager_1.ModelManager.DeadReviveModel.SkipFallInjure || this.TagComponent.HasTag(560942831) || (e = (this.o4o?.GravityUp ?? Vector_1.Vector.UpVectorProxy).DotProduct(this.ActorComponent.ActorVelocityProxy), r = this.Pqr(), -e < this.eqr && (this.tqr = 0), t = this.tqr ? Time_1.Time.WorldTimeSeconds - this.tqr : 0, r = Math.ceil(this.xqr(-e, r, t)), this.Entity.GetComponent(124)?.DumpVelocityCacheInfo("跌落伤害处理"), r <= 0) || (i = this.CreatureDataComponent.GetCreatureDataId(), this.Entity.GetComponent(73).CollectSampleAndSend(), ControllerHolder_1.ControllerHolder.CreatureController.LandingDamageRequest(i, e, t * CommonDefine_1.MILLIONSECOND_PER_SECOND), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharOnFallInjure, r, !1), this.BuffComponent?.RemoveBuffByEffectType(36, "跌落伤害移除冰冻buff"), this.$br.NeedCalculateFallInjure = !1)
+        this.TagComponent.HasTag(1918148596) || !this.HBr?.IsInGame || ModelManager_1.ModelManager.DeadReviveModel.SkipFallInjure || this.TagComponent.HasTag(560942831) || (e = (this.o4o?.GravityUp ?? Vector_1.Vector.UpVectorProxy).DotProduct(this.ActorComponent.ActorVelocityProxy), r = this.Pqr(), -e < this.eqr && (this.tqr = 0), t = this.tqr ? Time_1.Time.WorldTimeSeconds - this.tqr : 0, r = Math.ceil(this.xqr(-e, r, t)), this.Entity.GetComponent(126)?.DumpVelocityCacheInfo("跌落伤害处理"), r <= 0) || (i = this.CreatureDataComponent.GetCreatureDataId(), this.Entity.GetComponent(75).CollectSampleAndSend(), ControllerHolder_1.ControllerHolder.CreatureController.LandingDamageRequest(i, e, t * CommonDefine_1.MILLIONSECOND_PER_SECOND), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharOnFallInjure, r, !1), this.BuffComponent?.RemoveBuffByEffectType(36, "跌落伤害移除冰冻buff"), this.$br.NeedCalculateFallInjure = !1)
     }
     xqr(e, t, r) {
         let i = 0;
@@ -49,5 +49,5 @@ let CharacterDamageComponent = class CharacterDamageComponent extends BaseDamage
         return CommonParamById_1.configCommonParamById.GetIntArrayConfig("landing_damage_args_role")[1]
     }
 };
-CharacterDamageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(20)], CharacterDamageComponent), exports.CharacterDamageComponent = CharacterDamageComponent;
+CharacterDamageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(22)], CharacterDamageComponent), exports.CharacterDamageComponent = CharacterDamageComponent;
 //# sourceMappingURL=CharacterDamageComponent.js.map

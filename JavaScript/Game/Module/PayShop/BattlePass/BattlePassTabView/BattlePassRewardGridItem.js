@@ -76,17 +76,17 @@ class BattlePassRewardGridItem extends GridProxyAbstract_1.GridProxyAbstract {
             t = (t.Initialize(this.GetItem(2).GetOwner()), t.BindOnExtendToggleClicked(this.C2i), this.m2i.push(t), new BattlePassSmallGridItem_1.BattlePassSmallGridItem);
         t.Initialize(this.GetItem(3).GetOwner()), t.BindOnExtendToggleClicked(this.g2i), this.m2i.push(t)
     }
-    f2i(t, s, e) {
-        t.SetReceivedVisible(2 === s), t.SetLockVisible(0 === s), t.SetReceivableVisible(1 === s)
-    }
     Refresh(t, s, e) {
         if (this.$Tt = t, this.GetText(0).SetText(t.Level.toString()), 1 === t.FreeRewardItem.length) {
             const e = 0;
             var r = this.m2i[0];
-            r.SetActive(!0), r.Refresh(t.FreeRewardItem[0].Item), this.f2i(r, t.FreeRewardItem[0].ItemType, 0)
+            r.SetActive(!0), r.RefreshItem(t.FreeRewardItem[0].Item, t.FreeRewardItem[0].ItemType)
         } else this.m2i[0].SetActive(!1);
         var i;
-        2 === t.PayRewardItem.length ? (r = this.m2i[1], i = this.m2i[2], r.SetActive(!0), i.SetActive(!0), r.Refresh(t.PayRewardItem[0].Item), i.Refresh(t.PayRewardItem[1].Item), this.f2i(r, t.PayRewardItem[0].ItemType, 1), this.f2i(i, t.PayRewardItem[1].ItemType, 2)) : 1 === t.PayRewardItem.length ? (this.m2i[1].SetActive(!0), this.m2i[2].SetActive(!1), this.m2i[1].Refresh(t.PayRewardItem[0].Item), this.f2i(this.m2i[1], t.PayRewardItem[0].ItemType, 1)) : (this.m2i[1].SetActive(!1), this.m2i[2].SetActive(!1))
+        2 === t.PayRewardItem.length ? (r = this.m2i[1], i = this.m2i[2], r.SetActive(!0), i.SetActive(!0), r.RefreshItem(t.PayRewardItem[0].Item, t.PayRewardItem[0].ItemType), i.RefreshItem(t.PayRewardItem[1].Item, t.PayRewardItem[1].ItemType)) : 1 === t.PayRewardItem.length ? (this.m2i[1].SetActive(!0), this.m2i[2].SetActive(!1), this.m2i[1].RefreshItem(t.PayRewardItem[0].Item, t.PayRewardItem[0].ItemType)) : (this.m2i[1].SetActive(!1), this.m2i[2].SetActive(!1))
+    }
+    GetGirdLevel() {
+        return this.$Tt?.Level ?? -1
     }
 }
 exports.BattlePassRewardGridItem = BattlePassRewardGridItem;

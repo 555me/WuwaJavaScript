@@ -37,7 +37,7 @@ let RoleBuffComponent = RoleBuffComponent_1 = class RoleBuffComponent extends Ch
         return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DoLeaveLevel, this.M2n), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterOnlineWorld, this.M2n), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveOnlineWorld, this.M2n), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnterInstanceDungeon, this.M2n), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LeaveInstanceDungeon, this.M2n), !0
     }
     GetFormationBuffComp() {
-        if (this.HasBuffAuthority()) return FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(212);
+        if (this.HasBuffAuthority()) return FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(214);
         CombatLog_1.CombatLog.Warn("Buff", this.Entity, "暂不支持对其它玩家操作编队buff")
     }
     OnInit() {
@@ -72,7 +72,7 @@ let RoleBuffComponent = RoleBuffComponent_1 = class RoleBuffComponent extends Ch
                     i = ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0);
                 if (i.some(e => e.Entity === this.Entity))
                     for (const h of i) {
-                        var u = h.Entity?.GetComponent(185);
+                        var u = h.Entity?.GetComponent(187);
                         h.Entity !== this.Entity && u && s.push(u)
                     }
                 var a = e.Id,
@@ -145,5 +145,5 @@ let RoleBuffComponent = RoleBuffComponent_1 = class RoleBuffComponent extends Ch
         this.SeamlessTravelRetainBuffPreMessage = 0n
     }
 };
-RoleBuffComponent.FrozenImmuneTags = [400631093, -2100129479, -1009010563, -1221493771, 1733479717, 855966206, 1918148596, 1918148596], RoleBuffComponent = RoleBuffComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(203)], RoleBuffComponent), exports.RoleBuffComponent = RoleBuffComponent;
+RoleBuffComponent.FrozenImmuneTags = [400631093, -2100129479, -1009010563, -1221493771, 1733479717, 855966206, 1918148596, 1918148596], RoleBuffComponent = RoleBuffComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(205)], RoleBuffComponent), exports.RoleBuffComponent = RoleBuffComponent;
 //# sourceMappingURL=RoleBuffComponent.js.map

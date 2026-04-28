@@ -19,8 +19,8 @@ const Log_1 = require("../../../../Core/Common/Log"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager");
 class ConditionListenInfo {
-    constructor(e, n, t) {
-        this.ListenType = e, this.ConditionListener = n, this.CheckResult = t, this.LevelListenerIds = []
+    constructor(e, n) {
+        this.ConditionListener = e, this.CheckResult = n, this.LevelListenerIds = []
     }
 }
 let ClientConditionListenerComponent = ClientConditionListenerComponent_1 = class ClientConditionListenerComponent extends EntityComponent_1.EntityComponent {
@@ -46,7 +46,7 @@ let ClientConditionListenerComponent = ClientConditionListenerComponent_1 = clas
         var n = ModelManager_1.ModelManager.LevelGeneralModel.MakeConditionGroupIncId(),
             t = LevelGeneralContextDefine_1.EntityContext.Create(this.Entity.Id),
             o = ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(e.Condition, void 0, t),
-            i = (o && this.m8(e, t), new ConditionListenInfo(1, e, o));
+            i = (o && this.m8(e, t), new ConditionListenInfo(e, o));
         this.Cdc?.set(n, i);
         for (const l of e.Condition.Conditions) {
             var r = LevelListenerCenter_1.LevelListenerCenter.ListenToCondition(l.Type, l, this.Wqd.bind(this, n), LevelGeneralContextDefine_1.EntityContext.Create(this.Entity.Id));
@@ -60,14 +60,8 @@ let ClientConditionListenerComponent = ClientConditionListenerComponent_1 = clas
                 i = LevelGeneralContextDefine_1.EntityContext.Create(this.Entity.Id);
             let e = void 0;
             e = n && n instanceof LevelGeneralContextDefine_1.ClientEventContext ? LevelGeneralContextDefine_1.CombinationContext.Create(i, n) : i;
-            var r = ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(t.ConditionListener.Condition, void 0, e);
-            switch (t.CheckResult = r, t.ListenType) {
-                case 1:
-                    r && this.m8(t.ConditionListener, e);
-                    break;
-                case 0:
-                    r && o !== r && this.m8(t.ConditionListener, e)
-            }
+            n = ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(t.ConditionListener.Condition, void 0, e);
+            !(t.CheckResult = n) || t.ConditionListener.OnlyTriggerWhenConditionBecomesTrue && o === n || this.m8(t.ConditionListener, e)
         } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72, "条件监听信息不存在", ["incId", e])
     }
     m8(e, n) {
@@ -76,5 +70,5 @@ let ClientConditionListenerComponent = ClientConditionListenerComponent_1 = clas
         ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(e.Actions, n), e.SendSelfEvent && (n = this.Entity.GetComponent(0), LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntitySendEvent(n.GetCreatureDataId(), e.SendSelfEvent))
     }
 };
-ClientConditionListenerComponent = ClientConditionListenerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(289)], ClientConditionListenerComponent), exports.ClientConditionListenerComponent = ClientConditionListenerComponent;
+ClientConditionListenerComponent = ClientConditionListenerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(293)], ClientConditionListenerComponent), exports.ClientConditionListenerComponent = ClientConditionListenerComponent;
 //# sourceMappingURL=ClientConditionListenerComponent.js.map

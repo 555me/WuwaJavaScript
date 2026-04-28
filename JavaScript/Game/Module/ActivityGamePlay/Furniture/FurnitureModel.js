@@ -50,10 +50,10 @@ class FurnitureModel extends ModelBase_1.ModelBase {
                 e.SetSlotPlacedData(u, -1, a);
                 for (let t = 0; t < s.length; t++) e.SetSlotPlacedData(u, t, s[t])
             }
-            this.hQg(i), this.FurnitureAreaDataMap.set(i, e)
+            this.KQg(i), this.FurnitureAreaDataMap.set(i, e)
         }
     }
-    hQg(t) {
+    KQg(t) {
         for (const e of ConfigManager_1.ConfigManager.FurnitureConfig.GetFurnitureConfigListBySourceTypeAndGetWayId(0, t)) this.UnlockFurnitureIdSet.add(e.Id)
     }
     GetAreaData(t) {

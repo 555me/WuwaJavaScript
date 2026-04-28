@@ -25,8 +25,8 @@ const UE = require("ue"),
     GenericScrollViewNew_1 = require("../../Util/ScrollView/GenericScrollViewNew");
 class RoguelikeAchievementItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.CommonGridItem = void 0, this.Data = void 0, this.OnBtnRewardClick = () => {
-            AchievementController_1.AchievementController.RequestGetAchievementReward(!1, this.Data.GetId())
+        super(...arguments), this.CommonGridItem = void 0, this.Data = void 0, this.OnBtnRewardClick = void 0, this.OnBtnRewardClickInternal = () => {
+            this.OnBtnRewardClick?.()
         }
     }
     OnRegisterComponent() {
@@ -39,7 +39,7 @@ class RoguelikeAchievementItem extends GridProxyAbstract_1.GridProxyAbstract {
             [5, UE.UIText],
             [6, UE.UIItem]
         ], this.BtnBindInfo = [
-            [4, this.OnBtnRewardClick]
+            [4, this.OnBtnRewardClickInternal]
         ]
     }
     OnStart() {
@@ -69,10 +69,15 @@ class RoguelikeAchievementItem extends GridProxyAbstract_1.GridProxyAbstract {
 exports.RoguelikeAchievementItem = RoguelikeAchievementItem;
 class RoguelikeAchievementView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.TabComponent = void 0, this.AchievementGroupDataList = [], this.TabDataList = [], this.AchievementScrollView = void 0, this.OnAchievementDataWithIdNotify = e => {
+        super(...arguments), this.TabComponent = void 0, this.AchievementGroupDataList = [], this.TabDataList = [], this.AchievementScrollView = void 0, this.jrp = 0, this.OnAchievementDataWithIdNotify = e => {
             this.pqe(this.TabComponent.GetSelectedIndex())
         }, this.kho = () => {
-            return new RoguelikeAchievementItem
+            var e = new RoguelikeAchievementItem;
+            return e.OnBtnRewardClick = this.FKa, e
+        }, this.FKa = () => {
+            var e = [];
+            for (const t of ModelManager_1.ModelManager.AchievementModel.GetGroupAchievements(this.jrp)) 1 === t.GetFinishState() && 0 < t.GetRewards().length && e.push(t.GetId());
+            e.length <= 0 || AchievementController_1.AchievementController.RequestGetMultiAchievementReward(e, [])
         }, this.CloseClick = () => {
             UiManager_1.UiManager.CloseView(this.Info.Name)
         }, this.R6e = (e, t) => {
@@ -120,8 +125,12 @@ class RoguelikeAchievementView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAchievementDataWithIdNotify, this.OnAchievementDataWithIdNotify)
     }
     RefreshAchievementList(e) {
-        e = ModelManager_1.ModelManager.AchievementModel.GetGroupAchievements(e.GetId());
-        e.sort((e, t) => t.GetFinishSort() - e.GetFinishSort()), this.AchievementScrollView.RefreshByData(e)
+        this.jrp = e.GetId();
+        e = ModelManager_1.ModelManager.AchievementModel.GetGroupAchievements(this.jrp);
+        e.sort((e, t) => t.GetFinishSort() - e.GetFinishSort()), this.AchievementScrollView.RefreshByData(e, () => {
+            var e = this.AchievementScrollView.GetScrollItemByIndex(0);
+            e && this.AchievementScrollView.LateScrollTo(e.GetRootItem())
+        })
     }
 }
 exports.RoguelikeAchievementView = RoguelikeAchievementView;

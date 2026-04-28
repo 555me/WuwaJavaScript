@@ -126,7 +126,8 @@ class Quest extends LogicTreeContainer_1.LogicTreeContainer {
         ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()?.Id === this.Id && (t = this.Finished ? 1 : 0, QuestController_1.QuestNewController.RequestTrackQuest(this.Id, !1, 2, t)), QuestController_1.QuestNewController.QuestRangeFailWarningTreeId === this.TreeId && QuestController_1.QuestNewController.HideCancelRangeFailWaringEffect()
     }
     Zro(t, e) {
-        ModelManager_1.ModelManager.CreatureModel.GetEntityData(t, e) ? (e = this.QuestMarkId) && this.IsInteractValid && 0 === this.Jro && (e = new MapDefine_1.QuestMarkCreateInfo({
+        var i;
+        ModelManager_1.ModelManager.CreatureModel.GetEntityData(t, e) ? (e = this.QuestMarkId) && this.IsInteractValid && 0 === this.Jro && ((i = ModelManager_1.ModelManager.QuestNewModel.QuestIdToExternalAddedQuestMarkId?.get(this.Id)) ? this.Jro = i : (i = new MapDefine_1.QuestMarkCreateInfo({
             TrackTarget: t,
             MarkConfigId: e,
             MarkType: 12,
@@ -137,7 +138,7 @@ class Quest extends LogicTreeContainer_1.LogicTreeContainer {
             MapAndDungeonInfo: {
                 DungeonId: this.DungeonId
             }
-        }), this.Jro = ModelManager_1.ModelManager.MapModel.CreateMapMark(e)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 49, "给任务添加地图标记时,找不到对应的实体", ["任务Id:", this.Id], ["实体Id", t])
+        }), this.Jro = ModelManager_1.ModelManager.MapModel.CreateMapMark(i))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 49, "给任务添加地图标记时,找不到对应的实体", ["任务Id:", this.Id], ["实体Id", t])
     }
     CanShowInUiPanel() {
         if (this.IsQuestCanPreShow()) return !0;

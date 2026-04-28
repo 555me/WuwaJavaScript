@@ -108,9 +108,12 @@ class FragmentMemoryModel extends ModelBase_1.ModelBase {
                 if (t.EntranceRedDot()) return !0;
         return !1
     }
-    SaveTopicOpened(e) {
-        let t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FragmentMemoryOpened, void 0);
-        (t = t || []).includes(e) || (t.push(e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FragmentMemoryOpened, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FragmentRewardTopicRedDot, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FragmentRewardEntranceRedDot))
+    SaveTopicOpened(t) {
+        var e = this.hwn.get(t);
+        if (e && e.GetUnlockState()) {
+            let e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FragmentMemoryOpened, void 0);
+            (e = e || []).includes(t) || (e.push(t), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FragmentMemoryOpened, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FragmentRewardTopicRedDot, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FragmentRewardEntranceRedDot))
+        }
     }
 }
 exports.FragmentMemoryModel = FragmentMemoryModel;

@@ -129,7 +129,7 @@ class HexMap {
 }
 class MapMonster {
     constructor(e, t, i) {
-        this.dch = void 0, this.XTg = void 0, this.YTg = !1, this.A6g = !1, this.cui = 1, this.dch = e, this.XTg = t, this.cui = i
+        this.dch = void 0, this.XTg = void 0, this.YTg = !1, this.rVg = !1, this.cui = 1, this.dch = e, this.XTg = t, this.cui = i
     }
     get Priority() {
         return this.cui
@@ -147,10 +147,10 @@ class MapMonster {
         this.YTg = e
     }
     get BeCaught() {
-        return this.A6g
+        return this.rVg
     }
     set BeCaught(e) {
-        this.A6g = e
+        this.rVg = e
     }
     get MapItemId() {
         return this.XTg
@@ -179,7 +179,7 @@ class LimitWall {
 exports.LimitWall = LimitWall;
 class EncirclePlayDataManager {
     constructor() {
-        this.zTg = new HexMap, this.QGg = 0, this.D6g = 0, this.VTg = [], this.HTg = void 0
+        this.zTg = new HexMap, this.sFg = 0, this.oVg = 0, this.VTg = [], this.HTg = void 0
     }
     InitHexMap(e) {
         var i = ConfigManager_1.ConfigManager.ActivityEncircleConfig?.GetEncircleMap(e),
@@ -191,7 +191,7 @@ class EncirclePlayDataManager {
         for (let t = 0; t < s; t++)
             for (let e = 0; e < r; e++) {
                 var h, c, a, _ = EncircleUtils_1.EncircleUtils.PlanePosToHexPos(e, t),
-                    p = this.KGg(i, t, e);
+                    p = this.aFg(i, t, e);
                 void 0 !== p && (a = {
                     HexPos: _,
                     Type: h = ConfigManager_1.ConfigManager.ActivityEncircleConfig?.GetMapItemType(p),
@@ -217,7 +217,7 @@ class EncirclePlayDataManager {
         for (const s of e) 0 < s[r].length && (i = !1);
         return i
     }
-    KGg(e, t, i) {
+    aFg(e, t, i) {
         e = e[t][this.rbg(i + 1)];
         if (Array.isArray(e) && 0 !== e.length) return e[Math.min(EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().GetCurrentDifficulty(), e.length - 1)]
     }
@@ -237,15 +237,15 @@ class EncirclePlayDataManager {
         return this.zTg.CheckCanAddObstacle(this.obg(e, t))
     }
     Clear() {
-        this.zTg.Clear(), this.QGg = 0, this.D6g = 0
+        this.zTg.Clear(), this.sFg = 0, this.oVg = 0
     }
     TryMoveMonster() {
         let e = !1;
-        this.QGg = this.QGg % this.VTg.length;
-        var t, i = this.VTg[this.QGg];
-        return this.nbg(i) ? e = !0 : (t = !i.BeCaught, i.BeCaught = !0, this.U6g() || (t && EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().SetMonsterDead(i.MapItemId), this.QGg += 1, e = this.TryMoveMonster())), this.QGg += 1, e
+        this.sFg = this.sFg % this.VTg.length;
+        var t, i = this.VTg[this.sFg];
+        return this.nbg(i) ? e = !0 : (t = !i.BeCaught, i.BeCaught = !0, this.nVg() || (t && EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().SetMonsterDead(i.MapItemId), this.sFg += 1, e = this.TryMoveMonster())), this.sFg += 1, e
     }
-    U6g() {
+    nVg() {
         for (const e of this.VTg)
             if (!e.BeCaught) return !1;
         return !0
@@ -253,8 +253,8 @@ class EncirclePlayDataManager {
     TryShowMonsterMoveEffect() {
         if (!(this.VTg.length < 2)) {
             for (const t of this.VTg) t.BeCaught && EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ShowItemMoveEffect(t.Pos, !1);
-            let e = this.D6g % this.VTg.length;
-            this.VTg[e].BeCaught && (this.D6g += 1, e = this.D6g % this.VTg.length), EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ShowItemMoveEffect(this.VTg[e].Pos, !0), this.D6g += 1
+            let e = this.oVg % this.VTg.length;
+            this.VTg[e].BeCaught && (this.oVg += 1, e = this.oVg % this.VTg.length), EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().ShowItemMoveEffect(this.VTg[e].Pos, !0), this.oVg += 1
         }
     }
     nbg(e) {

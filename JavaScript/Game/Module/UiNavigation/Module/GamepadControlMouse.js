@@ -26,7 +26,7 @@ class GamepadControlMouse {
             this.DIa.Set(t.X, t.Y), this.Q_t.Set(this.DIa.X, this.DIa.Y), this.RIa()
         }, this.lqt = () => {
             var t = Info_1.Info.IsInGamepad();
-            LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystemActor?.SetIsOverrideMousePosition(t), this.vIa.SetAlpha(t ? 1 : 0), this.ZlC(), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "UiNavigation:GamepadControlMouse 输入类型方式变化", ["是否开启", t], ["当前操作类型", Info_1.Info.InputControllerType])
+            LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystemActor?.SetIsOverrideMousePosition(t), this.vIa.SetAlpha(t ? 1 : 0), this.o_C(), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "UiNavigation:GamepadControlMouse 输入类型方式变化", ["是否开启", t], ["当前操作类型", Info_1.Info.InputControllerType])
         }, this.vIa = t, this.vIa.SetAlpha(Info_1.Info.IsInGamepad() ? 1 : 0), this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(t), this.TIa = i, this.pIa = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0), this.fLt = UiLayer_1.UiLayer.UiRootItem.GetCanvasScaler(), this.U9_ = this.fLt.Canvas.GetCanvasScale(), this.MIa = UiLayer_1.UiLayer.UiRootItem.GetWidth() / 2, this.SIa = UiLayer_1.UiLayer.UiRootItem.GetHeight() / 2;
         t = UiLayer_1.UiLayer.UiRootItem.GetRenderCanvas().GetViewportSize();
         this.Pbm = t.X, this.Abm = t.Y, this.uGo = (0, puerts_1.toManualReleaseDelegate)(this.YFo)
@@ -58,7 +58,7 @@ class GamepadControlMouse {
     xIa() {
         this.AIa && (this.xCa(), this.IIa = !1, this.RIa(), LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystemActor?.SwitchToNavigationInputType())
     }
-    ZlC() {
+    o_C() {
         var t = this.pIa?.pointerPosition ?? Vector2D_1.Vector2D.Create();
         this.Q_t.Set(t.X, t.Y), this.xCa(), this.RIa(), LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystemActor?.SwitchToNavigationInputType()
     }

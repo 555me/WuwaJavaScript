@@ -25,7 +25,7 @@ const UE = require("ue"),
     };
 class SpringManorPhantomExhibitView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.emg = void 0, this.tmg = [], this.img = void 0, this.rmg = void 0, this.oTg = void 0, this.omg = void 0, this.dvg = 1, this.E0 = void 0, this.smg = 0, this.q3g = void 0, this.amg = () => {
+        super(...arguments), this.emg = void 0, this.tmg = [], this.img = void 0, this.rmg = void 0, this.oTg = void 0, this.omg = void 0, this.dvg = 1, this.E0 = void 0, this.smg = 0, this.t4g = void 0, this.amg = () => {
             var i = new SpringManorPhantomExhibitGrid_1.SpringManorPhantomExhibitGrid;
             return i.OnToggleClick = this.hmg, i
         }, this.FNt = (i, t, e) => {
@@ -62,7 +62,7 @@ class SpringManorPhantomExhibitView extends UiViewBase_1.UiViewBase {
         UiCameraAnimationManager_1.UiCameraAnimationManager.DisablePlayerActor();
         var i, t = this.OpenParam,
             t = (this.E0 = t.TargetPhantomExhibitEntity, await this.pmg(), this.GetItem(7)),
-            t = (t && (this.q3g = new ButtonItem_1.ButtonItem(t), this.q3g.SetFunction(this.dmg)), this.Cmg(this.E0));
+            t = (t && (this.t4g = new ButtonItem_1.ButtonItem(t), this.t4g.SetFunction(this.dmg)), this.Cmg(this.E0));
         t && (i = this.vmg(), this.smg = t.GetItemId(), this.omg = this.smg, this.oTg = this.omg, this.dvg = i ? phantomExhibitBodySizeRecord[i] : 1, this.ymg(), this.Smg())
     }
     OnBeforeShow() {
@@ -102,8 +102,8 @@ class SpringManorPhantomExhibitView extends UiViewBase_1.UiViewBase {
     _mg() {
         var i = void 0 !== this.rmg,
             t = i && void 0 !== this.omg && this.omg === this.rmg,
-            i = (this.q3g?.SetUiActive(i && !t), this.GetButton(8)?.RootUIComp.SetUIActive(i && t), !t && this.omg);
-        this.q3g && (i ? this.q3g.SetShowText("Text_PhantomExhibitionReplace_Text") : this.q3g.SetShowText("Text_PhantomExhibitionEquip_Text"))
+            i = (this.t4g?.SetUiActive(i && !t), this.GetButton(8)?.RootUIComp.SetUIActive(i && t), !t && this.omg);
+        this.t4g && (i ? this.t4g.SetShowText("Text_PhantomExhibitionReplace_Text") : this.t4g.SetShowText("Text_PhantomExhibitionEquip_Text"))
     }
     mmg(t, e) {
         for (let i = 0; i < this.tmg.length; ++i) {
@@ -140,7 +140,7 @@ class SpringManorPhantomExhibitView extends UiViewBase_1.UiViewBase {
     Cmg(i) {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(i);
         if (t) {
-            t = t.Entity.GetComponent(346);
+            t = t.Entity.GetComponent(352);
             if (t) return t;
             Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, `刷新场景物品展示模型失败，PbDataId: ${i}，Entity没有ActorComponent`)
         }

@@ -34,10 +34,10 @@ const rgbSplitProgress = new UE.FName("RGBSplit_Progress"),
     MAX_BUFF_ITEM_COUNT = 12;
 class CommonBossStateView extends BossStateViewBase_1.BossStateViewBase {
     constructor() {
-        super(...arguments), this.SPe = void 0, this.int = void 0, this.ont = void 0, this.rnt = void 0, this.nnt = -0, this.snt = 1, this.ant = 1, this.hnt = !1, this.mkn = new BuffItemContainer_1.BuffItemContainer, this.cnt = new HpBufferStateMachine_1.HpBufferStateMachine, this.mnt = new FallDownPercentMachine_1.FallDownPercentMachine, this.dnt = new RageBufferStateMachine_1.RageBufferStateMachine, this.Cnt = void 0, this.gnt = -1, this.fnt = -0, this.pnt = 0, this.vnt = 0, this.Mnt = !1, this.Ent = !1, this.Snt = !1, this.ynt = !0, this.Tnt = !0, this.Lnt = !1, this.Dnt = !1, this.Rnt = 0, this.Unt = 0, this.Ant = !1, this.JWt = void 0, this.j9d = !1, this.Qti = void 0, this.OnBossHeathChanged = (t, i, s) => {
-            this.Pnt(!0)
+        super(...arguments), this.SPe = void 0, this.int = void 0, this.ont = void 0, this.rnt = void 0, this.nnt = -0, this.CurrentBarPercent = 1, this.ant = 1, this.hnt = !1, this.mkn = new BuffItemContainer_1.BuffItemContainer, this.cnt = new HpBufferStateMachine_1.HpBufferStateMachine, this.mnt = new FallDownPercentMachine_1.FallDownPercentMachine, this.dnt = new RageBufferStateMachine_1.RageBufferStateMachine, this.Cnt = void 0, this.gnt = -1, this.fnt = -0, this.pnt = 0, this.vnt = 0, this.Mnt = !1, this.Ent = !1, this.Snt = !1, this.ynt = !0, this.Tnt = !0, this.Lnt = !1, this.Dnt = !1, this.Rnt = 0, this.Unt = 0, this.Ant = !1, this.JWt = void 0, this.j9d = !1, this.WeaknessItem = void 0, this.OnBossHeathChanged = (t, i, s) => {
+            this.RefreshHpAndShield(!0)
         }, this.OnBossMaxHealthChanged = (t, i, s) => {
-            this.Pnt()
+            this.RefreshHpAndShield()
         }, this.OnVulnerabilityActivated = (t, i) => {
             this.Dnt = i;
             var s = this.GetSprite(21);
@@ -47,17 +47,17 @@ class CommonBossStateView extends BossStateViewBase_1.BossStateViewBase {
         }, this.wnt = t => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "狂暴条刷新", ["visible", t]), this.GetItem(11).SetUIActive(t), t && this.GetItem(11).SetAlpha(1)
         }, this.Bnt = t => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "播放狂暴条动画", ["visible", t]), t ? this.bnt(27) : this.bnt(30)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "播放狂暴条动画", ["visible", t]), t ? this.PlayTweenAnim(27) : this.PlayTweenAnim(30)
         }, this.qnt = t => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "停止狂暴条动画", ["visible", t]), t ? this.Gnt(27) : this.Gnt(30)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "停止狂暴条动画", ["visible", t]), t ? this.StopTweenAnim(27) : this.StopTweenAnim(30)
         }, this.Nnt = (t, i, s) => {
             var e;
-            t <= i ? this.Ont() : ((e = this.GetSprite(20)).SetUIActive(!0), e.SetStretchRight(this.vnt * (1 - t)), e.SetStretchLeft(this.vnt * i), s && this.bnt(28))
+            t <= i ? this.Ont() : ((e = this.GetSprite(20)).SetUIActive(!0), e.SetStretchRight(this.vnt * (1 - t)), e.SetStretchLeft(this.vnt * i), s && this.PlayTweenAnim(28))
         }, this.knt = (t, i) => {
             var s;
-            t <= i ? this.Fnt() : ((s = this.GetItem(22)).SetUIActive(!0), s.SetStretchRight(this.vnt * (1 - t)), s.SetStretchLeft(this.vnt * i), this.GetUiNiagara(23).ActivateSystem(!0), this.bnt(26))
+            t <= i ? this.Fnt() : ((s = this.GetItem(22)).SetUIActive(!0), s.SetStretchRight(this.vnt * (1 - t)), s.SetStretchLeft(this.vnt * i), this.GetUiNiagara(23).ActivateSystem(!0), this.PlayTweenAnim(26))
         }, this.Vnt = () => {
-            this.bnt(31)
+            this.PlayTweenAnim(31)
         }, this.OLm = () => {
             this.GLm(), this.FLm()
         }, this.Hnt = new Map, this.jnt = t => {
@@ -113,18 +113,18 @@ class CommonBossStateView extends BossStateViewBase_1.BossStateViewBase {
         ], this.fnt = CommonParamById_1.configCommonParamById.GetIntConfig("HitEffectDuration")
     }
     OnStart() {
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Qnt(), this.nnt = CommonParamById_1.configCommonParamById.GetIntConfig("HitLargeBufferPercent") / 1e4, this.ont = new VisibleAnimMachine_1.VisibleAnimMachine, this.ont.InitCallback(this.jnt, this.Wnt, this.Knt), this.ont.InitVisible(!1), this.rnt = new VisibleAnimMachine_1.VisibleAnimMachine, this.rnt.InitCallback(this.wnt, this.Bnt, this.qnt);
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.InitAllTweenAnim(), this.nnt = CommonParamById_1.configCommonParamById.GetIntConfig("HitLargeBufferPercent") / 1e4, this.ont = new VisibleAnimMachine_1.VisibleAnimMachine, this.ont.InitCallback(this.jnt, this.Wnt, this.Knt), this.ont.InitVisible(!1), this.rnt = new VisibleAnimMachine_1.VisibleAnimMachine, this.rnt.InitCallback(this.wnt, this.Bnt, this.qnt);
         var t = this.GetItem(13);
         t.SetAnchorOffsetY(-40), this.mkn.Init(t, MAX_BUFF_ITEM_COUNT)
     }
     OnBeforeDestroy() {
-        this.SPe.Clear(), this.SPe = void 0, this.ont.Reset(), this.ont = void 0, this.rnt.Reset(), this.rnt = void 0, 0 <= this.gnt && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[boss血条]销毁时重置受击shader特效"), this.hst(0)), this.Qti && (this.Qti.Destroy(), this.Qti = void 0)
+        this.SPe.Clear(), this.SPe = void 0, this.ont.Reset(), this.ont = void 0, this.rnt.Reset(), this.rnt = void 0, 0 <= this.gnt && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[boss血条]销毁时重置受击shader特效"), this.hst(0)), this.WeaknessItem && (this.WeaknessItem.Destroy(), this.WeaknessItem = void 0)
     }
     OnActivate() {
-        super.OnActivate(), this.Ent = this.HasFallDownTag, this.Mnt = this.GetItem(11).bIsUIActive, this.Tnt = this.GetSprite(4).bIsUIActive, this.Snt = this.GetSprite(18).bIsUIActive, this.rnt.InitVisible(this.Mnt), this.GetItem(11).SetAlpha(1), this.GetItem(11).SetUIItemScale(Vector_1.Vector.OneVector), this.jN1(), this.xnt(), this.Xnt(), this.$nt(), this.Pnt(), this.Ynt(), this.Jnt(), this.znt(), this.Znt(), this.est(), this.tst(), this.NLm(!0), this.dnt.SetUpdateCallback(this.Nnt, this.knt, this.Vnt), this.ont.SetVisible(!0, SHOW_VIEW_ANIM_TIME)
+        super.OnActivate(), this.Ent = this.HasFallDownTag, this.Mnt = this.GetItem(11).bIsUIActive, this.Tnt = this.GetSprite(4).bIsUIActive, this.Snt = this.GetSprite(18).bIsUIActive, this.rnt.InitVisible(this.Mnt), this.GetItem(11).SetAlpha(1), this.GetItem(11).SetUIItemScale(Vector_1.Vector.OneVector), this.jN1(), this.xnt(), this.Xnt(), this.$nt(), this.RefreshHpAndShield(), this.Ynt(), this.Jnt(), this.znt(), this.Znt(), this.est(), this.tst(), this.NLm(!0), this.dnt.SetUpdateCallback(this.Nnt, this.knt, this.Vnt), this.ont.SetVisible(!0, SHOW_VIEW_ANIM_TIME)
     }
     OnDeactivate() {
-        super.OnDeactivate(), this.ist(), this.Ont(), this.Fnt(), this.dnt.Reset(), this.ost(), this.mkn.ClearAll(), this.Ent = !1, this.rnt?.Deactivate(), this.Qti?.Refresh(void 0)
+        super.OnDeactivate(), this.ist(), this.Ont(), this.Fnt(), this.dnt.Reset(), this.ost(), this.mkn.ClearAll(), this.Ent = !1, this.rnt?.Deactivate(), this.WeaknessItem?.Refresh(void 0)
     }
     Initialize(t) {
         super.Initialize(t);
@@ -134,10 +134,10 @@ class CommonBossStateView extends BossStateViewBase_1.BossStateViewBase {
         }, 103), this.Ent = this.HasFallDownTag
     }
     async InitializeAsync() {
-        this.Qti = new HeadStateWeaknessItem_1.HeadStateWeaknessItem, await this.Qti.InitializeAsync(this.GetItem(34))
+        this.WeaknessItem = new HeadStateWeaknessItem_1.HeadStateWeaknessItem, await this.WeaknessItem.InitializeAsync(this.GetItem(34))
     }
     OnBossShieldChanged(t) {
-        this.Pnt(!0)
+        this.RefreshHpAndShield(!0)
     }
     OnFallDownVisibleChanged(t) {
         t ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "进入倒地状态"), this.dnt.GetHit(0, this.ant), this.nst(), this.sst(!0)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "退入倒地状态"), this.sst(!1))
@@ -153,18 +153,18 @@ class CommonBossStateView extends BossStateViewBase_1.BossStateViewBase {
     }
     Tick(t) {
         var i;
-        this.Ant && ((i = this.cnt.UpdatePercent(t)) < 0 ? this.ist() : i <= 1 && this.ast(i)), this.dnt.Update(t), this.nst(t), this.gnt > this.fnt && (this.hst(0), this.gnt = -1), 0 <= this.gnt && (this.gnt += t), this.mkn.Tick(t), this.Qti?.Tick(t), super.Tick(t)
+        this.Ant && ((i = this.cnt.UpdatePercent(t)) < 0 ? this.ist() : i <= 1 && this.SetBarBufferPercent(i, this.CurrentBarPercent)), this.dnt.Update(t), this.nst(t), this.gnt > this.fnt && (this.hst(0), this.gnt = -1), 0 <= this.gnt && (this.gnt += t), this.mkn.Tick(t), this.WeaknessItem?.Tick(t), super.Tick(t)
     }
     ChangeBuff(t, i, s, e = 0) {
         i ? this.mkn.AddBuffByCue(t, s, !0) : this.mkn.RemoveBuffByCue(t, s, !0)
     }
-    Pnt(t = !1) {
+    RefreshHpAndShield(t = !1) {
         var [i, s] = this.GetHpAndShieldPercent();
-        this.Cst(i), this.gst(s), t ? this.fst(i) : this.ist(), this.snt = i, this.GLm()
+        this.SetHpBarPercent(i), this.gst(s), t ? this.PlayBarAnimation(i) : this.ist(), this.CurrentBarPercent = i, this.GLm()
     }
-    fst(t) {
+    PlayBarAnimation(t) {
         var i;
-        t < this.snt && (i = this.cnt.IsOriginState(), this.cnt.GetHit(t, this.snt), i && !this.cnt.IsOriginState() && this.ast(this.snt), this.Ant = !0, this.snt - t < this.nnt ? this.bnt(25) : (this.bnt(26), this.gnt = 0, this.hst(1)))
+        t < this.CurrentBarPercent && (i = this.cnt.IsOriginState(), this.cnt.GetHit(t, this.CurrentBarPercent), i && !this.cnt.IsOriginState() && this.SetBarBufferPercent(this.CurrentBarPercent, this.CurrentBarPercent), this.Ant = !0, this.CurrentBarPercent - t < this.nnt ? this.PlayTweenAnim(25) : (this.PlayTweenAnim(26), this.gnt = 0, this.hst(1)))
     }
     hst(t) {
         this.Cnt && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[boss血条]播放受击shader特效", ["", t]), UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.Cnt, rgbSplitProgress, t))
@@ -172,11 +172,17 @@ class CommonBossStateView extends BossStateViewBase_1.BossStateViewBase {
     ist() {
         this.GetItem(8).SetUIActive(!1), this.cnt.Reset(), this.Ant = !1
     }
-    Cst(t) {
+    SetHpBarPercent(t) {
         this.GetSprite(7).SetFillAmount(t), this.Dnt && this.GetSprite(21).SetFillAmount(t)
     }
-    ast(t) {
-        var i = this.pnt * this.snt,
+    SetHpBarColor(t) {
+        this.GetSprite(7).SetColor(t)
+    }
+    SetHpBarSprite(t) {
+        t && t.IsValid() && (this.GetSprite(7).SetSprite(t), this.GetSprite(7).SetHorizontalStretch(new UE.Vector2D(0, 0)))
+    }
+    SetBarBufferPercent(t, i) {
+        var i = this.pnt * i,
             t = this.pnt * t,
             i = t - i,
             t = t - (this.pnt + i) / 2,
@@ -262,7 +268,7 @@ class CommonBossStateView extends BossStateViewBase_1.BossStateViewBase {
         this.Ent = t, this.Ynt(), this.Jnt(!t), this.znt()
     }
     Ynt() {
-        this.Ent !== this.Snt && (this.Snt = this.Ent, this.GetSprite(18).SetUIActive(this.Snt), this.Snt ? this.bnt(29) : this.Gnt(29))
+        this.Ent !== this.Snt && (this.Snt = this.Ent, this.GetSprite(18).SetUIActive(this.Snt), this.Snt ? this.PlayTweenAnim(29) : this.StopTweenAnim(29))
     }
     nst(t = 0) {
         if (this.Ent) {
@@ -278,30 +284,30 @@ class CommonBossStateView extends BossStateViewBase_1.BossStateViewBase {
         }
     }
     NLm(t = !1) {
-        this.GetUiNiagara(37).SetUIActive(!1), this.Qti && (this.Qti.Refresh(this.GetEntity()), this.GLm(), this.FLm(t), this.Qti.SetStateChangeCallback(this.OLm))
+        this.GetUiNiagara(37).SetUIActive(!1), this.WeaknessItem && (this.WeaknessItem.Refresh(this.GetEntity()), this.GLm(), this.FLm(t), this.WeaknessItem.SetStateChangeCallback(this.OLm))
     }
     GLm() {
-        this.Qti && this.Qti.IsFullState() && this.GetSprite(36).SetFillAmount(this.snt)
+        this.WeaknessItem && this.WeaknessItem.IsFullState() && this.GetSprite(36).SetFillAmount(this.CurrentBarPercent)
     }
     FLm(t = !1) {
-        this.Qti.IsInBreakAnim() && !t ? (this.GetItem(35).SetUIActive(!0), this.bnt(39)) : this.Qti.IsFullState() ? (this.GetItem(35).SetUIActive(!0), this.bnt(38)) : this.GetItem(35).SetUIActive(!1)
+        this.WeaknessItem.IsInBreakAnim() && !t ? (this.GetItem(35).SetUIActive(!0), this.PlayTweenAnim(39)) : this.WeaknessItem.IsFullState() ? (this.GetItem(35).SetUIActive(!0), this.PlayTweenAnim(38)) : this.GetItem(35).SetUIActive(!1)
     }
-    Qnt() {
-        this.Est(25), this.Est(26), this.Est(27), this.Est(28), this.Est(29), this.Est(30), this.Est(31), this.Est(38), this.Est(39)
+    InitAllTweenAnim() {
+        this.InitTweenAnim(25), this.InitTweenAnim(26), this.InitTweenAnim(27), this.InitTweenAnim(28), this.InitTweenAnim(29), this.InitTweenAnim(30), this.InitTweenAnim(31), this.InitTweenAnim(38), this.InitTweenAnim(39)
     }
-    Est(t) {
+    InitTweenAnim(t) {
         var i = [],
             s = this.GetItem(t).GetOwner().K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass()),
             e = s.Num();
         for (let t = 0; t < e; t++) i.push(s.Get(t));
         this.Hnt.set(t, i)
     }
-    bnt(t) {
+    PlayTweenAnim(t) {
         t = this.Hnt.get(t);
         if (t)
             for (const i of t) i.Play()
     }
-    Gnt(t) {
+    StopTweenAnim(t) {
         t = this.Hnt.get(t);
         if (t)
             for (const i of t) i.Stop()

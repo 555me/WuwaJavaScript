@@ -17,6 +17,9 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     MonsterHandBookFilter_1 = require("./Rule/MonsterHandBookFilter"),
     PhantomFetterFilter_1 = require("./Rule/PhantomFetterFilter"),
     PhantomFilter_1 = require("./Rule/PhantomFilter"),
+    PinballFormationFilter_1 = require("./Rule/PinballFormationFilter"),
+    PinballRoleSelectFilter_1 = require("./Rule/PinballRoleSelectFilter"),
+    PinballWeaponFilter_1 = require("./Rule/PinballWeaponFilter"),
     RoleFilter_1 = require("./Rule/RoleFilter"),
     SilentAreaDetectFilter_1 = require("./Rule/SilentAreaDetectFilter"),
     VisionAssembleFilter_1 = require("./Rule/VisionAssembleFilter"),
@@ -45,7 +48,10 @@ class FilterLogic {
             17: new DangoAbyssPluginFilter_1.DangoAbyssPluginFilter,
             18: new MonsterHandBookFilter_1.MonsterHandBookFilter,
             19: new WeaponHandBookFilter_1.WeaponHandBookFilter,
-            20: new WeaponSkinHandBookFilter_1.WeaponSkinHandBookFilter
+            20: new WeaponSkinHandBookFilter_1.WeaponSkinHandBookFilter,
+            21: new PinballFormationFilter_1.PinballFormationFilter,
+            22: new PinballWeaponFilter_1.PinballWeaponFilter,
+            23: new PinballRoleSelectFilter_1.PinballRoleSelectFilter
         }, this.HLt = {
             [1]: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetElementFilterData,
             2: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetWeaponFilterData,
@@ -85,7 +91,11 @@ class FilterLogic {
             39: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetDangoAbyssPluginLockStateData,
             40: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetItemDeprecateFilterList,
             41: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetPhantomManageFirstMainPropData,
-            42: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetPhantomManageCostData
+            42: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetPhantomManageCostData,
+            43: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetPinballRoleBdData,
+            44: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetPinballRoleClassData,
+            45: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetPinballWeaponTypeData,
+            46: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetPinballWeaponQualityData
         }
     }
     GetDataFuncByType(e) {
@@ -104,18 +114,18 @@ class FilterLogic {
     KLt(e, r, i, t) {
         var n = this.WLt(r, i);
         if (!n) return e;
-        var o = [];
-        for (const l of e) {
-            var F = n(l, t);
-            if (F instanceof Array) {
-                for (const a of F)
+        var l = [];
+        for (const F of e) {
+            var o = n(F, t);
+            if (o instanceof Array) {
+                for (const a of o)
                     if (t.has(a)) {
-                        o.push(l);
+                        l.push(F);
                         break
                     }
-            } else t.has(F) && o.push(l)
+            } else t.has(o) && l.push(F)
         }
-        return o
+        return l
     }
     QLt(e, r, i, t) {
         var n = this.WLt(r, i);
@@ -123,41 +133,41 @@ class FilterLogic {
             FindList: [],
             UnFindList: e
         };
-        var o = [],
-            F = [];
+        var l = [],
+            o = [];
         for (const a of e) {
-            var l = n(a, t);
-            if (l instanceof Array) {
+            var F = n(a, t);
+            if (F instanceof Array) {
                 let e = !1;
-                for (const u of l)
+                for (const u of F)
                     if (t.has(u)) {
-                        o.push(a), e = !0;
+                        l.push(a), e = !0;
                         break
-                    } e || F.push(a)
-            } else(t.has(l) ? o : F).push(a)
+                    } e || o.push(a)
+            } else(t.has(F) ? l : o).push(a)
         }
         return {
-            FindList: o,
-            UnFindList: F
+            FindList: l,
+            UnFindList: o
         }
     }
     GetFilterList(e, i, r, t, n) {
-        var o = [];
-        let F = [];
-        var l, a, u = this.jLt(i);
-        0 === u.length && (F = e);
-        for (const L of u)
-            for (const b of e)(L(b) ? o : F).push(b);
+        var l = [];
+        let o = [];
+        var F, a, u = this.jLt(i);
+        0 === u.length && (o = e);
+        for (const b of u)
+            for (const L of e)(b(L) ? l : o).push(L);
         if (r && t) {
-            let e = F;
-            var y, _, s, c = [];
+            let e = o;
+            var _, y, c, s = [];
             let r = !1;
-            for ([y, _] of n) _.size <= 0 || (r = !0, s = this.QLt(e, i, y, _), e = s.UnFindList, c.push(...s.FindList));
-            return r ? c.concat(o) : e.concat(o)
+            for ([_, y] of n) y.size <= 0 || (r = !0, c = this.QLt(e, i, _, y), e = c.UnFindList, s.push(...c.FindList));
+            return r ? s.concat(l) : e.concat(l)
         }
-        let p = F;
-        for ([l, a] of n) a.size <= 0 || (p = this.KLt(p, i, l, a));
-        return p.concat(o)
+        let p = o;
+        for ([F, a] of n) a.size <= 0 || (p = this.KLt(p, i, F, a));
+        return p.concat(l)
     }
     GetFilterItemDataList(e, r) {
         var i = ConfigManager_1.ConfigManager.FilterConfig.GetFilterRuleConfig(e),
@@ -166,7 +176,7 @@ class FilterLogic {
         if (t) {
             var n = ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(r),
                 r = t(i.IdList);
-            for (const o of r) o.SetIsShowIcon(n.IsShowIcon), o.NeedChangeColor = i.NeedChangeColor;
+            for (const l of r) l.SetIsShowIcon(n.IsShowIcon), l.NeedChangeColor = i.NeedChangeColor;
             return r
         }
         Log_1.Log.CheckError() && Log_1.Log.Error("Filter", 10, "传入的筛选表格类型未进行枚举定义以及方法实现", ["EFilterType", e])

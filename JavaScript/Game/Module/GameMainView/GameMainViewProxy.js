@@ -14,12 +14,12 @@ class GameMainViewProxy {
     constructor() {
         this.View = void 0, this.ChildPanelMap = new Map, this.TickPanelList = [], this.JoystickPanel = void 0, this.JoystickPanelOriginalIndex = 0, this.PositionPanel = void 0, this.IsFirstShow = !1, this.PanelResIdMap = new Map, this.TouchUiEditGroup = void 0, this.XBo = () => {
             this.I6u(), this.OnInputControllerChange()
-        }, this.FJe = t => {
-            Info_1.Info.IsInTouch() && this.JoystickPanel && (t ? (this.JoystickPanelOriginalIndex = this.JoystickPanel.GetOriginalItem().GetHierarchyIndex(), this.JoystickPanel.GetOriginalItem().SetUIParent(this.View.GetRootItem())) : (this.JoystickPanel.GetOriginalItem().SetUIParent(this.View.GetContentPanel()), this.JoystickPanel.GetOriginalItem().SetHierarchyIndex(this.JoystickPanelOriginalIndex), this.JoystickPanelOriginalIndex = 0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("CommonGameMainView", 10, "轮盘界面显隐，调整摇杆面板层级", ["visible", t]), this.View.SetMaskItemActive(t), this.OnRouletteViewVisibleChangedInner(t)
+        }, this.FJe = e => {
+            Info_1.Info.IsInTouch() && this.JoystickPanel && (e ? (this.JoystickPanelOriginalIndex = this.JoystickPanel.GetOriginalItem().GetHierarchyIndex(), this.JoystickPanel.GetOriginalItem().SetUIParent(this.View.GetRootItem())) : (this.JoystickPanel.GetOriginalItem().SetUIParent(this.View.GetContentPanel()), this.JoystickPanel.GetOriginalItem().SetHierarchyIndex(this.JoystickPanelOriginalIndex), this.JoystickPanelOriginalIndex = 0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("CommonGameMainView", 10, "轮盘界面显隐，调整摇杆面板层级", ["visible", e]), this.View.SetMaskItemActive(e), this.OnRouletteViewVisibleChangedInner(e)
         }
     }
-    RegisterView(t) {
-        this.View = t
+    RegisterView(e) {
+        this.View = e
     }
     async BeforeStartAsync() {
         await Promise.all([this.T6u(), this.OnBeforeStartAsync()])
@@ -28,7 +28,7 @@ class GameMainViewProxy {
         this.LNd(), this.OnStart(), this.LVd()
     }
     BeforeShow() {
-        for (const t of this.ChildPanelMap.values()) t.CheckBattleChildViewPanelShowCondition() && t.ShowBattleChildViewPanel();
+        for (const e of this.ChildPanelMap.values()) e.CheckBattleChildViewPanelShowCondition() && e.ShowBattleChildViewPanel();
         this.OnBeforeShow(!this.IsFirstShow), this.IsFirstShow = !0
     }
     AfterShow() {
@@ -38,7 +38,7 @@ class GameMainViewProxy {
         this.OnBeforeHide(), this.HideViewOperation(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DisActiveBattleView)
     }
     AfterHide() {
-        for (const t of this.ChildPanelMap.values()) t.HideBattleChildViewPanel();
+        for (const e of this.ChildPanelMap.values()) e.HideBattleChildViewPanel();
         this.OnAfterHide()
     }
     LVd() {
@@ -56,13 +56,16 @@ class GameMainViewProxy {
     BeforeDestroy() {
         this.PVd(), this.mrt(), this.PanelResIdMap.clear(), this.OnBeforeDestroy()
     }
-    Tick(t) {
-        for (const e of this.TickPanelList) e.GetVisible() && e.OnTickBattleChildViewPanel(t);
-        this.OnTick(t)
+    Tick(e) {
+        for (const t of this.TickPanelList) t.GetVisible() && t.OnTickBattleChildViewPanel(e);
+        this.OnTick(e)
     }
-    AfterTick(t) {
-        for (const e of this.TickPanelList) e.GetVisible() && e.OnAfterTickBattleChildViewPanel(t);
-        this.OnAfterTick(t)
+    AfterTick(e) {
+        for (const t of this.TickPanelList) t.GetVisible() && t.OnAfterTickBattleChildViewPanel(e);
+        this.OnAfterTick(e)
+    }
+    async PlayHideSequenceAsync() {
+        await this.OnPlayingHideSequenceAsync()
     }
     async T6u() {
         await Promise.all([this.I6u(), this.$Pd()])
@@ -71,29 +74,29 @@ class GameMainViewProxy {
         this.JoystickPanel && this.JoystickPanel.GetOriginalItem().SetAsFirstHierarchy()
     }
     async I6u() {
-        !Info_1.Info.IsInTouch() || this.JoystickPanel || await this.A6u()
+        !Info_1.Info.IsInTouch() || this.JoystickPanel || this.ShouldCreateJoystickPanel() && await this.A6u()
     }
     async A6u() {
         this.JoystickPanel = await this.CreateChildPanel("PnlJoystick", this.View.GetContentPanel(), JoystickPanel_1.JoystickPanel, !0, !0, 27)
     }
     async $Pd() {
-        this.PositionPanel = await this.CreateChildPanel("PnlPosition", this.View.GetContentPanel(), PositionPanel_1.PositionPanel, !0, !0, 43)
+        this.PositionPanel = await this.CreateChildPanel("PnlPosition", this.View.GetContentPanel(), PositionPanel_1.PositionPanel, !0, !0, 44)
     }
     mrt() {
-        for (const t of this.ChildPanelMap.values()) void 0 !== t && t.Reset();
+        for (const e of this.ChildPanelMap.values()) void 0 !== e && e.Reset();
         this.ChildPanelMap.clear(), this.TickPanelList.length = 0
     }
     RCd() {
         if (void 0 !== this.TouchUiEditGroup && Info_1.Info.IsInTouch())
-            for (var [t, e] of this.PanelResIdMap.entries()) TouchUiEditApplyHelper_1.TouchUiEditApplyHelper.ApplyCommonTouchUiEditData(this.TouchUiEditGroup, e, t)
+            for (var [e, t] of this.PanelResIdMap.entries()) TouchUiEditApplyHelper_1.TouchUiEditApplyHelper.ApplyCommonTouchUiEditData(this.TouchUiEditGroup, t, e)
     }
-    async CreateChildPanel(t, e, i, s = !0, n = !1, o = 0) {
+    async CreateChildPanel(e, t, i, s = !0, n = !1, o = 0) {
         var r = new i;
-        return r.OpenParam = o, s ? await r.CreateThenShowByResourceIdAsync(t, e) : await r.CreateByResourceIdAsync(t, e), this.ChildPanelMap.set(i, r), n && this.TickPanelList.push(r), this.PanelResIdMap.set(t, r), r
+        return r.OpenParam = o, s ? await r.CreateThenShowByResourceIdAsync(e, t) : await r.CreateByResourceIdAsync(e, t), this.ChildPanelMap.set(i, r), n && this.TickPanelList.push(r), this.PanelResIdMap.set(e, r), r
     }
     async OnBeforeStartAsync() {}
     OnStart() {}
-    OnBeforeShow(t) {}
+    OnBeforeShow(e) {}
     OnAfterShow() {}
     OnBeforeHide() {}
     OnAfterHide() {}
@@ -102,16 +105,20 @@ class GameMainViewProxy {
     OnAddEventListener() {}
     OnRemoveEventListener() {}
     OnBeforeDestroy() {}
-    OnTick(t) {}
-    OnAfterTick(t) {}
+    OnTick(e) {}
+    OnAfterTick(e) {}
     OnInputControllerChange() {}
-    OnRouletteViewVisibleChangedInner(t) {}
+    OnRouletteViewVisibleChangedInner(e) {}
     HideViewOperation() {
         UiManager_1.UiManager.IsViewOpen("PhantomExploreView") && UiManager_1.UiManager.CloseView("PhantomExploreView")
     }
-    GetGuideUiItemAndUiItemForShowEx(t) {
-        var e, i;
-        if (!(t.length < 2)) return i = t[0], e = t[1], i = this.PanelResIdMap.get(i), "-1" === e ? i?.GetGuideUiItemAndUiItemForShowEx(t) : (t = i?.GetGuideUiItem(e)) ? [t, t] : void 0
+    ShouldCreateJoystickPanel() {
+        return !0
+    }
+    async OnPlayingHideSequenceAsync() {}
+    GetGuideUiItemAndUiItemForShowEx(e) {
+        var t, i;
+        if (!(e.length < 2)) return i = e[0], t = e[1], i = this.PanelResIdMap.get(i), "-1" === t ? i?.GetGuideUiItemAndUiItemForShowEx(e) : (e = i?.GetGuideUiItem(t)) ? [e, e] : void 0
     }
 }
 exports.GameMainViewProxy = GameMainViewProxy;

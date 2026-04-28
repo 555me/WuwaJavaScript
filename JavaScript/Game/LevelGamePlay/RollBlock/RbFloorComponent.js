@@ -26,5 +26,5 @@ let RbFloorComponent = class RbFloorComponent extends RbBaseComponent_1.RbBaseCo
         return !0
     }
 };
-RbFloorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(334)], RbFloorComponent), exports.RbFloorComponent = RbFloorComponent;
+RbFloorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(338)], RbFloorComponent), exports.RbFloorComponent = RbFloorComponent;
 //# sourceMappingURL=RbFloorComponent.js.map

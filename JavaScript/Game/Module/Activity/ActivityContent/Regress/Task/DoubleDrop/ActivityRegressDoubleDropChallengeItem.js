@@ -9,13 +9,14 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../../../../Ui/Base/UiPanelBase"),
     ButtonItem_1 = require("../../../../../Common/Button/ButtonItem"),
     SkipTaskManager_1 = require("../../../../../SkipInterface/SkipTaskManager"),
-    LguiUtil_1 = require("../../../../../Util/LguiUtil");
+    LguiUtil_1 = require("../../../../../Util/LguiUtil"),
+    ActivityRegressHelper_1 = require("../../Misc/ActivityRegressHelper");
 class ActivityRegressDoubleDropChallengeItem extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
         super(), this.EntryType = e, this.p9t = void 0, this.tWt = () => {
             var e = ModelManager_1.ModelManager.ActivityRegressModel.Grade,
                 e = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetDoubleDropConfig(e);
-            1 === this.EntryType ? SkipTaskManager_1.SkipTaskManager.RunByConfigId(e.WorldBossAccessPathId) : 2 === this.EntryType && SkipTaskManager_1.SkipTaskManager.RunByConfigId(e.WeekAccessPathId)
+            1 === this.EntryType ? (ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1024New(5, 0, 1), SkipTaskManager_1.SkipTaskManager.RunByConfigId(e.WorldBossAccessPathId)) : 2 === this.EntryType && (ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1024New(5, 0, 2), SkipTaskManager_1.SkipTaskManager.RunByConfigId(e.WeekAccessPathId))
         }
     }
     OnRegisterComponent() {
@@ -41,18 +42,18 @@ class ActivityRegressDoubleDropChallengeItem extends UiPanelBase_1.UiPanelBase {
         this.Hli(), this.mp1()
     }
     Hli() {
-        var e, t = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetDoubleDropConfig(ModelManager_1.ModelManager.ActivityRegressModel.Grade),
-            i = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.IsDoubleDropUnlock(this.EntryType);
-        let a = "",
-            r = !1;
-        1 === this.EntryType && (e = t.BossUnLock, e = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetConditionGroup(e), a = e?.HintText ?? "", r = ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByDungeonType(21)), 2 === this.EntryType && (e = t.WeekUnLock, t = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetConditionGroup(e), a = t?.HintText ?? "", r = ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByDungeonType(7)), i || StringUtils_1.StringUtils.IsEmpty(a) || LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), a), this.p9t.SetUiActive(i), this.GetItem(3).SetUIActive(!i), this.GetItem(7).SetUIActive(r)
+        var e, i = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetDoubleDropConfig(ModelManager_1.ModelManager.ActivityRegressModel.Grade),
+            t = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.IsDoubleDropUnlock(this.EntryType);
+        let r = "",
+            a = !1;
+        1 === this.EntryType && (e = i.BossUnLock, e = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetConditionGroup(e), r = e?.HintText ?? "", a = ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByDungeonType(21)), 2 === this.EntryType && (e = i.WeekUnLock, i = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetConditionGroup(e), r = i?.HintText ?? "", a = ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByDungeonType(7)), t || StringUtils_1.StringUtils.IsEmpty(r) || LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), r), this.p9t.SetUiActive(t), this.GetItem(3).SetUIActive(!t), this.GetItem(7).SetUIActive(a)
     }
     mp1() {
         var e = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.IsDoubleDropUnlock(this.EntryType),
-            t = ModelManager_1.ModelManager.ActivityRegressModel.GetDoubleDropRestTimes(this.EntryType),
-            i = ModelManager_1.ModelManager.ActivityRegressModel.GetDoubleDropMaxTimes(this.EntryType),
-            a = this.GetText(6);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(a, "Recall_double_reward_tips", e ? t : i, i)
+            i = ModelManager_1.ModelManager.ActivityRegressModel.GetDoubleDropRestTimes(this.EntryType),
+            t = ModelManager_1.ModelManager.ActivityRegressModel.GetDoubleDropMaxTimes(this.EntryType),
+            r = this.GetText(6);
+        LguiUtil_1.LguiUtil.SetLocalTextNew(r, "Recall_double_reward_tips", e ? i : t, t)
     }
 }
 exports.ActivityRegressDoubleDropChallengeItem = ActivityRegressDoubleDropChallengeItem;

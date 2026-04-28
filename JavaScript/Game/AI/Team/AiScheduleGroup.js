@@ -191,7 +191,7 @@ class AiScheduleGroup {
         AiScheduleGroup.Pse.splice(0, AiScheduleGroup.Pse.length);
         for (const _ of this.dse) {
             var t = this.mse.get(_);
-            if (_.CharActorComp.Entity.CheckGetComponent(218).HasTag(-1503953470))
+            if (_.CharActorComp.Entity.CheckGetComponent(220).HasTag(-1503953470))
                 if (t.NextScheduleTimeBeAttack) {
                     if (t.NextScheduleTimeBeAttack < Time_1.Time.WorldTime) {
                         AiScheduleGroup.Pse.push(_);
@@ -199,7 +199,7 @@ class AiScheduleGroup {
                     }
                 } else t.NextScheduleTimeBeAttack = Time_1.Time.WorldTime + MathUtils_1.MathUtils.GetRandomRange(e.BeAttackCountDown.Min, e.BeAttackCountDown.Max);
             else t.NextScheduleTimeBeAttack = void 0;
-            t.HasAttack ? t.NextScheduleTimeAttack < Time_1.Time.WorldTime && (!_.CharActorComp.Entity.CheckGetComponent(218).HasTag(-1371021686) || t.NextScheduleTimeOut < Time_1.Time.WorldTime) && AiScheduleGroup.Pse.push(_) : t.NextScheduleTimeNoAttack < Time_1.Time.WorldTime ? AiScheduleGroup.Pse.push(_) : _.CharActorComp.Entity.CheckGetComponent(218).HasTag(-1371021686) && (t.HasAttack = !0, ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(_.CharAiDesignComp.Entity.Id, "TeamAttacker"))
+            t.HasAttack ? t.NextScheduleTimeAttack < Time_1.Time.WorldTime && (!_.CharActorComp.Entity.CheckGetComponent(220).HasTag(-1371021686) || t.NextScheduleTimeOut < Time_1.Time.WorldTime) && AiScheduleGroup.Pse.push(_) : t.NextScheduleTimeNoAttack < Time_1.Time.WorldTime ? AiScheduleGroup.Pse.push(_) : _.CharActorComp.Entity.CheckGetComponent(220).HasTag(-1371021686) && (t.HasAttack = !0, ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(_.CharAiDesignComp.Entity.Id, "TeamAttacker"))
         }
         var i = Math.min(e.AttackerNum - (this.dse.size - AiScheduleGroup.Pse.length), this.mse.size - this.dse.size);
         if (0 < i) {
@@ -209,7 +209,7 @@ class AiScheduleGroup {
                 var h = this.cse.AiTeamAttacks[e];
                 for (const c of a) {
                     var s = this.mse.get(c);
-                    if (s && s.InZone && !s.IsAttacker && !c.CharActorComp.Entity.CheckGetComponent(218).HasTag(-1371021686)) {
+                    if (s && s.InZone && !s.IsAttacker && !c.CharActorComp.Entity.CheckGetComponent(220).HasTag(-1371021686)) {
                         var A = c.CharActorComp.ActorLocationProxy;
                         A.Subtraction(r, AiScheduleGroup.Lz);
                         let e = GravityUtils_1.GravityUtils.GetYawInInverseQuat(AiScheduleGroup.Lz, this.InverseGravityQuat) - o;
@@ -261,7 +261,7 @@ class AiScheduleGroup {
     }
     Ese() {
         var e = this.Gsn,
-            t = this.Target.Entity.GetComponent(67);
+            t = this.Target.Entity.GetComponent(69);
         let i = 0;
         return t?.Valid && t.CharacterController && (AiScheduleGroup.HQ_.DeepCopy(t.CharacterController.GetActorForwardVector()), e.MoveComp && !e.MoveComp.IsStandardGravity && Math.abs(e.MoveComp.GravityUp.DotProduct(AiScheduleGroup.HQ_)) > 1 - MathUtils_1.MathUtils.KindaSmallNumber && AiScheduleGroup.HQ_.DeepCopy(t.CharacterController.GetActorUpVector()), i = GravityUtils_1.GravityUtils.GetYawInInverseQuat(AiScheduleGroup.HQ_, this.InverseGravityQuat)), [e.ActorLocationProxy, i, e.ScaledRadius]
     }

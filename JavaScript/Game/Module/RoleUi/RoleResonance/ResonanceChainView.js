@@ -6,30 +6,36 @@ const UE = require("ue"),
     Log_1 = require("../../../../Core/Common/Log"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
+    EffectSystem_1 = require("../../../Effect/EffectSystem"),
+    GlobalData_1 = require("../../../GlobalData"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     RenderModuleController_1 = require("../../../Render/Manager/RenderModuleController"),
     UiTabViewBase_1 = require("../../../Ui/Base/UiTabViewBase"),
+    EffectUtil_1 = require("../../../Utils/EffectUtil"),
     LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer"),
     UiSceneManager_1 = require("../../UiComponent/UiSceneManager"),
     RoleController_1 = require("../RoleController"),
     RoleDefine_1 = require("../RoleDefine"),
     ResonanceChainInfoItem_1 = require("./ResonanceChainInfoItem"),
     ResonanceChainItem_1 = require("./ResonanceChainItem"),
-    RESONANCE_FIRST_ITEM_ANGLE = -60,
-    RESONANCE_PER_ITEM_ANGLE = 30,
     RESONANCE_ITEM_COUNT = 6;
 class ResonanceChainView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.d1o = void 0, this.Nco = void 0, this.Oco = void 0, this.kco = void 0, this.Fco = void 0, this.xKt = void 0, this.$pt = void 0, this.Vco = -1, this.owt = e => {
+        super(...arguments), this.d1o = void 0, this.kco = void 0, this.Fco = void 0, this.xKt = void 0, this.$pt = void 0, this.Vco = -1, this.EBf = void 0, this.owt = e => {
             var t;
             "CamLef" !== e && "CamRig" !== e || (t = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor(), this.$pt.SetActorTag(e, RoleDefine_1.UI_SCENE_ROLE_TAG, t), this.$pt.SetRelativeTransform(e, RenderModuleController_1.RenderModuleController.GetKuroCurrentUiSceneTransform()))
         }, this.Hco = () => {
             this.jco();
-            var e, t, i = this.d1o.GetCurRoleResonanceGroupIndex() - 1;
-            const s = this.kco[i];
-            s && (s.PlayActivateSequence(() => {
-                s.SetUiActive(!1), s.SetSelectState(!1)
-            }), e = this.Nco[i], t = this.d1o.GetCurSelectRoleId(), e.SetSelectState(!0), e.Update(t, s.GetResonanceId()), e.SetUiActive(!0), (this.kco[i] = e).PlayActivateSequence(), (t = 1 + i) < this.kco.length) && this.kco[t].RefreshRedDot()
+            var e = this.d1o.GetCurRoleResonanceGroupIndex() - 1,
+                t = this.kco[e];
+            if (t) {
+                var i = this.d1o.GetCurSelectRoleId(),
+                    i = (t.SetSelectState(!0), t.Update(i, t.GetResonanceId(), !0), t.SetUiActive(!0), t.PlayActivateSequence(), 1 + e);
+                if (i < this.kco.length) this.kco[i].RefreshRedDot();
+                else
+                    for (const n of this.kco) n.RefreshMaxActivateItem(!0)
+            }
         }, this.Kco = e => {
             this.PlayMontageStart(), this.$pt.PlayOrReplaySequenceByName("Start"), this.bl(), this.ShowItems()
         }, this.Qco = () => {
@@ -39,8 +45,8 @@ class ResonanceChainView extends UiTabViewBase_1.UiTabViewBase {
             let i = void 0;
             0 <= t && (i = this.Jco(t));
             t = e;
-            let s = void 0;
-            0 <= t && (this.Vco = t, s = this.Jco(t)), i?.SetSelectState(!1), i?.RefreshToggleState(), s?.SetSelectState(!0), s?.RefreshToggleState(!0), 0 === this.d1o.RoleViewState && this.zco(), this.jco()
+            let n = void 0;
+            0 <= t && (this.Vco = t, n = this.Jco(t)), i?.SetSelectState(!1), i?.RefreshToggleState(), n?.SetSelectState(!0), n?.RefreshToggleState(!0), 0 === this.d1o.RoleViewState && this.zco(), this.jco()
         }
     }
     OnRegisterComponent() {
@@ -58,14 +64,25 @@ class ResonanceChainView extends UiTabViewBase_1.UiTabViewBase {
         else {
             this.Fq(), this.Zco();
             var t = [];
-            for (let e = 0; e < RESONANCE_ITEM_COUNT; e++) t.push(this.mcm(e)), t.push(this.fcm(e));
-            this.xKt = new ResonanceChainInfoItem_1.ResonanceChainInfoItem, t.push(this.xKt.CreateByResourceIdAsync("UIItem_ResonanceChainInfo", this.RootItem)), await Promise.all(t)
+            for (let e = 0; e < RESONANCE_ITEM_COUNT; e++) t.push(this.jQC(e));
+            this.xKt = new ResonanceChainInfoItem_1.ResonanceChainInfoItem, t.push(this.xKt.CreateByResourceIdAsync("UIItem_ResonanceChainInfo", this.RootItem)), await Promise.all(t), this.Vcp()
         }
     }
     Fq() {
-        this.Fco = new Array(RESONANCE_ITEM_COUNT), this.Nco = new Array(RESONANCE_ITEM_COUNT), this.Oco = new Array(RESONANCE_ITEM_COUNT), this.kco = new Array(RESONANCE_ITEM_COUNT);
+        this.Fco = new Array(RESONANCE_ITEM_COUNT), this.kco = new Array(RESONANCE_ITEM_COUNT);
         for (let e = 0; e < RESONANCE_ITEM_COUNT; e++) this.Fco[e] = this.GetItem(0 + e);
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.$pt.BindSequenceStartEvent(this.owt)
+    }
+    Vcp() {
+        var e = ControllerHolder_1.ControllerHolder.RenderModuleController.GetKuroCurrentUiSceneTransform(),
+            t = EffectUtil_1.EffectUtil.GetEffectPath("DA_Fx_Group_UIScene_SystemNew_Line");
+        this.EBf = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, e, t, "[ResonanceChainView.CreateSceneEffect]", void 0, 1)
+    }
+    Hcp(e) {
+        void 0 !== this.EBf && EffectSystem_1.EffectSystem.SetEffectHidden(this.EBf, e, "[ResonanceChainView.SetEffectHidden]")
+    }
+    jcp() {
+        void 0 !== this.EBf && (EffectSystem_1.EffectSystem.StopEffectById(this.EBf, "[ResonanceChainView.DestroySceneEffect]", !0), this.EBf = void 0)
     }
     Zco() {
         this.Vco = -1
@@ -77,7 +94,10 @@ class ResonanceChainView extends UiTabViewBase_1.UiTabViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateRoleResonanceDetailView, this.Hco), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleSystemChangeRole, this.Kco), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleInternalViewQuit, this.Qco)
     }
     OnBeforeShow() {
-        this.PlayMontageStart(), this.bl(), this.ShowItems(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FinishGuideStepByEvent, "ResonanceChainGuide")
+        this.PlayMontageStart(), this.bl(), this.ShowItems(), this.Hcp(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FinishGuideStepByEvent, "ResonanceChainGuide")
+    }
+    OnBeforeHide() {
+        this.Hcp(!0)
     }
     ShowItems() {
         this.kco.forEach(e => {
@@ -96,16 +116,10 @@ class ResonanceChainView extends UiTabViewBase_1.UiTabViewBase {
     Xco() {
         this.xKt?.SetUiActive(!1), this.xKt.HideItem()
     }
-    tmo(e) {
-        if (!(e < 0 || e >= RESONANCE_ITEM_COUNT)) return RESONANCE_FIRST_ITEM_ANGLE + e * RESONANCE_PER_ITEM_ANGLE
-    }
-    async mcm(e) {
-        var t = new ResonanceChainItem_1.ResonanceChainLockedItem;
-        return await (this.Oco[e] = t).CreateByResourceIdAsync("UIItem_ResonanceChainLockedItem", this.Fco[e]), t.BindToggleCallBack(this.Yco), t.SetIconRotation(this.tmo(e)), t
-    }
-    async fcm(e) {
-        var t = new ResonanceChainItem_1.ResonanceChainActivatedItem;
-        return await (this.Nco[e] = t).CreateByResourceIdAsync("UIItem_ResonanceChainActivatedItem", this.Fco[e]), t.BindToggleCallBack(this.Yco), t.SetIconRotation(this.tmo(e)), t
+    async jQC(e) {
+        var t = new ResonanceChainItem_1.ResonanceChainBaseItem,
+            i = this.Fco[e];
+        return await (this.kco[e] = t).CreateByActorAsync(i.GetOwner()), t.BindToggleCallBack(this.Yco), t
     }
     Jco(e) {
         e = ConfigManager_1.ConfigManager.RoleResonanceConfig.GetRoleResonanceById(e);
@@ -115,16 +129,16 @@ class ResonanceChainView extends UiTabViewBase_1.UiTabViewBase {
         }
     }
     bl() {
-        const n = this.d1o.GetCurRoleResonanceGroupIndex();
-        var e = this.d1o.GetCurRoleResonanceConfigList();
-        const r = this.d1o.GetCurSelectRoleId();
+        const s = this.d1o.GetCurRoleResonanceGroupIndex(),
+            r = this.d1o.GetCurRoleResonanceConfigList(),
+            o = this.d1o.GetCurSelectRoleId();
         this.kco.forEach(e => {
             e?.SetUiActive(!1)
-        }), e && 0 < e.length && e.forEach(e => {
-            let t = void 0;
-            var i = e.GroupIndex,
-                s = i - 1;
-            s < RESONANCE_ITEM_COUNT && ((t = (i <= n ? this.Nco : this.Oco)[s]).SetUiActive(!0), t.Update(r, e.Id), this.kco[s] = t)
+        }), r && 0 < r.length && r.forEach(e => {
+            var t = e.GroupIndex,
+                i = t - 1,
+                n = this.kco[i];
+            i < RESONANCE_ITEM_COUNT && (n.SetUiActive(!0), n.Update(o, e.Id, t <= s), n.RefreshMaxActivateItem(s === r.length))
         })
     }
     $co() {
@@ -137,11 +151,7 @@ class ResonanceChainView extends UiTabViewBase_1.UiTabViewBase {
         this.xKt.Update(e.GetDataId(), this.Vco, e.IsTrialRole())
     }
     OnBeforeDestroy() {
-        this.Nco.forEach(e => {
-            e?.Destroy()
-        }), this.Oco.forEach(e => {
-            e?.Destroy()
-        }), this.Nco = void 0, this.Oco = void 0, this.kco = void 0, this.Fco = void 0, this.$pt = void 0, this.Zco()
+        this.jcp(), this.kco = void 0, this.Fco = void 0, this.$pt = void 0, this.Zco()
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
         if (0 === e.length) Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "共鸣链聚焦引导extraParam字段配置错误", ["configParams", e]);
@@ -154,7 +164,7 @@ class ResonanceChainView extends UiTabViewBase_1.UiTabViewBase {
     omo(e) {
         let t = void 0;
         var i = Number(e);
-        return i ? t = this.Oco[--i]?.GetUiItemForGuide() : "btn" === e && (t = this.xKt?.GetUiItemForGuide()), t
+        return i ? t = this.kco[--i]?.GetUiItemForGuide() : "btn" === e && (t = this.xKt?.GetUiItemForGuide()), t
     }
 }
 exports.ResonanceChainView = ResonanceChainView;

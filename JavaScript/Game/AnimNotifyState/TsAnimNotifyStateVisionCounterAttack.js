@@ -11,11 +11,11 @@ class TsAnimNotifyStateVisionCounterAttack extends UE.KuroAnimNotifyState {
     Constructor() {}
     K2_NotifyBegin(t, e, r) {
         var t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity)?.Valid && (e = t.GetComponent(223)?.CreateAnimNotifyContent(e.GetName(), this.exportIndex), (t = t.GetComponent(66))?.SetCounterAttackAnsInfo(e, this.exportIndex), t?.SetVisionCounterAttackInfo(this.对策设置), t?.SetCounterAttackEndTime(r), !0)
+        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity)?.Valid && (e = t.GetComponent(225)?.CreateAnimNotifyContent(e.GetName(), this.exportIndex), (t = t.GetComponent(68))?.SetCounterAttackAnsInfo(e, this.exportIndex), t?.SetVisionCounterAttackInfo(this.对策设置), t?.SetCounterAttackEndTime(r), !0)
     }
     K2_NotifyEnd(t, e) {
         var t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity)?.Valid && (t.GetComponent(66)?.VisionCounterAttackEnd(), !0)
+        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity)?.Valid && (t.GetComponent(68)?.VisionCounterAttackEnd(), !0)
     }
     GetNotifyName() {
         return "幻象弹反"

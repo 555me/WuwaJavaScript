@@ -15,15 +15,15 @@ const UE = require("ue"),
     DropCatchStarItemView_1 = require("./DropCatchStarItemView");
 class DropCatchGameplayResultView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.MSr = void 0, this.$be = void 0, this.SKg = void 0, this.MKg = () => {
-            this.nIC(), this.MSr?.EndGameplay(), this.CloseMe()
-        }, this.EKg = () => {
+        super(...arguments), this.MSr = void 0, this.$be = void 0, this.sQg = void 0, this.aQg = () => {
+            this.i8C(), this.MSr?.EndGameplay(), this.CloseMe()
+        }, this.hQg = () => {
             var t;
-            this.aTC() || ((t = this.MSr.GetGameplayConfig()?.NextGameplayId) ? this.MSr?.StartGameplay(t) : (this.nIC(), this.MSr?.EndGameplay()), this.CloseMe())
-        }, this.nIC = () => {
+            this.X9C() || ((t = this.MSr.GetGameplayConfig()?.NextGameplayId) ? this.MSr?.StartGameplay(t) : (this.i8C(), this.MSr?.EndGameplay()), this.CloseMe())
+        }, this.i8C = () => {
             ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_DropCatchActivity)?.SetPreferredOpenLevel(this.MSr.GetCurGameplayId())
-        }, this.IKg = () => {
-            this.aTC() || (this.MSr?.StartGameplay(this.MSr.GetCurGameplayId()), this.CloseMe())
+        }, this.lQg = () => {
+            this.X9C() || (this.MSr?.StartGameplay(this.MSr.GetCurGameplayId()), this.CloseMe())
         }
     }
     OnRegisterComponent() {
@@ -41,25 +41,25 @@ class DropCatchGameplayResultView extends UiViewBase_1.UiViewBase {
             [10, UE.UIItem],
             [11, UE.UIItem]
         ], this.BtnBindInfo = [
-            [6, this.MKg],
-            [7, this.EKg],
-            [8, this.IKg]
+            [6, this.aQg],
+            [7, this.hQg],
+            [8, this.lQg]
         ], this.MSr = this.OpenParam
     }
     async OnBeforeStartAsync() {
-        await this.TKg()
+        await this._Qg()
     }
     OnStart() {
-        this.RKg(), this.bKg(), this.LKg(), this.wKg(), this.Svt()
+        this.uQg(), this.cQg(), this.dQg(), this.mQg(), this.Svt()
     }
-    RKg() {
+    uQg() {
         var t = this.MSr.GetGameplayConfig();
         t ? LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(0), t.Name) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "获取关卡配置失败", ["Id", this.MSr.GetCurGameplayId()])
     }
-    bKg() {
+    cQg() {
         this.GetArtText(3)?.SetText(this.MSr.GetCurScore().toString())
     }
-    LKg() {
+    dQg() {
         var t = this.MSr.GetGameplayViewModel()?.GetScoreLevels();
         if (t) {
             this.$be = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), () => {
@@ -70,8 +70,8 @@ class DropCatchGameplayResultView extends UiViewBase_1.UiViewBase {
             this.$be.RefreshByData(i)
         } else Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "获取关卡配置失败", ["Id", this.MSr.GetCurGameplayId()])
     }
-    wKg() {
-        this.SKg = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(4), () => {
+    mQg() {
+        this.sQg = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(4), () => {
             return new DropItemListItem
         });
         var t = [],
@@ -81,9 +81,9 @@ class DropCatchGameplayResultView extends UiViewBase_1.UiViewBase {
                 Id: e,
                 Count: r
             });
-        this.SKg.RefreshByData(t, void 0, !0)
+        this.sQg.RefreshByData(t, void 0, !0)
     }
-    async TKg() {
+    async _Qg() {
         var t = {
                 RoleId: this.MSr.GetGameplayConfig().RoleId
             },
@@ -102,7 +102,7 @@ class DropCatchGameplayResultView extends UiViewBase_1.UiViewBase {
                 } t ? (this.GetButton(8)?.RootUIComp.SetUIActive(!1), e = this.MSr.GetGameplayConfig()?.NextGameplayId, i = ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_DropCatchActivity), this.GetButton(6)?.RootUIComp.SetUIActive(!0), this.GetButton(7)?.RootUIComp.SetUIActive(void 0 !== e && i.CheckLevelUnlock(e))) : (this.GetButton(6)?.RootUIComp.SetUIActive(!0), this.GetButton(8)?.RootUIComp.SetUIActive(!0), this.GetButton(7)?.RootUIComp.SetUIActive(!1))
         } else Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "获取关卡配置失败", ["Id", this.MSr.GetCurGameplayId()])
     }
-    aTC() {
+    X9C() {
         return ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_DropCatchActivity).CheckIfActivityClose(!0)
     }
 }

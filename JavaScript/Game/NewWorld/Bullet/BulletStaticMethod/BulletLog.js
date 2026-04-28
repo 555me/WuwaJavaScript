@@ -17,16 +17,16 @@ class BulletLog {
         ]) : []
     }
     static Debug(o, e, ...r) {
-        Info_1.Info.IsPlayInEditor && (o = o?.GetComponent(22))?.Valid && o.AddBulletDebugLogString(e, ...r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, e, ...r)
+        Info_1.Info.IsPlayInEditor && (o = o?.GetComponent(24))?.Valid && o.AddBulletDebugLogString(e, ...r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, e, ...r)
     }
     static Info(o, e, ...r) {
-        Info_1.Info.IsPlayInEditor && (o = o?.GetComponent(22))?.Valid && o.AddBulletDebugLogString(e, ...r), Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 20, e, ...r)
+        Info_1.Info.IsPlayInEditor && (o = o?.GetComponent(24))?.Valid && o.AddBulletDebugLogString(e, ...r), Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 20, e, ...r)
     }
     static Warn(o, e, ...r) {
-        Info_1.Info.IsPlayInEditor && (o = o?.GetComponent(22))?.Valid && o.AddBulletDebugLogString(e, ...r), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Bullet", 20, e, ...r)
+        Info_1.Info.IsPlayInEditor && (o = o?.GetComponent(24))?.Valid && o.AddBulletDebugLogString(e, ...r), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Bullet", 20, e, ...r)
     }
     static Error(o, e, ...r) {
-        Info_1.Info.IsPlayInEditor && (o = o?.GetComponent(22))?.Valid && o.AddBulletDebugLogString(e, ...r), Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, e, ...r)
+        Info_1.Info.IsPlayInEditor && (o = o?.GetComponent(24))?.Valid && o.AddBulletDebugLogString(e, ...r), Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, e, ...r)
     }
 }
 exports.BulletLog = BulletLog;

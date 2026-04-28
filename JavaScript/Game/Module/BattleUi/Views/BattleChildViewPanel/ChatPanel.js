@@ -25,10 +25,10 @@ const UE = require("ue"),
     BattleChildViewPanel_1 = require("./BattleChildViewPanel");
 class ChatPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     constructor() {
-        super(...arguments), this.rze = void 0, this.nze = 0, this.sze = void 0, this.aze = !1, this.hze = void 0, this.Mah = void 0, this.SPe = void 0, this.SOd = void 0, this.MOd = void 0, this.kwg = [], this.NPn = (e, t, i) => {
+        super(...arguments), this.rze = void 0, this.nze = 0, this.sze = void 0, this.aze = !1, this.hze = void 0, this.Mah = void 0, this.SPe = void 0, this.SOd = void 0, this.MOd = void 0, this.gwg = [], this.NPn = (e, t, i) => {
             return new ChatRowItem_1.ChatRowDynamicItem
         }, this.FGn = e => {
-            2 === this.GetOperationType() && (this.gze(), this.Owg(e))
+            2 === this.GetOperationType() && (this.gze(), this.pwg(e))
         }, this.XBo = () => {
             this.dze()
         }, this.Eze = () => {
@@ -70,12 +70,12 @@ class ChatPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
                         this.Qpu()
                 }
             } else e === InputMappingsDefine_1.actionMappings.组合主键 && this.Rze(t)
-        }, this.Gwg = () => {
-            !(this.kwg.length <= 0) && ModelManager_1.ModelManager.ChatModel.HasOfflineMassage() ? (this.uze(), this.DelayScroll(ChatDefine_1.CHAT_SCROLL_DELAY)) : this.Fwg(!1)
-        }, this.Owg = e => {
-            this.kwg.length <= 0 ? this.Fwg(!1) : (this.DelayScroll(ChatDefine_1.CHAT_SCROLL_DELAY), e && !ModelManager_1.ModelManager.ChatModel.HasOfflineMassage() || this.uze())
+        }, this.vwg = () => {
+            !(this.gwg.length <= 0) && ModelManager_1.ModelManager.ChatModel.HasOfflineMassage() ? (this.uze(), this.DelayScroll(ChatDefine_1.CHAT_SCROLL_DELAY)) : this.ywg(!1)
+        }, this.pwg = e => {
+            this.gwg.length <= 0 ? this.ywg(!1) : (this.DelayScroll(ChatDefine_1.CHAT_SCROLL_DELAY), e && !ModelManager_1.ModelManager.ChatModel.HasOfflineMassage() || this.uze())
         }, this.Uze = () => {
-            this.kwg.length <= 0 || this.SOd?.ScrollToItemIndex(this.kwg.length - 1)
+            this.gwg.length <= 0 || this.SOd?.ScrollToItemIndex(this.gwg.length - 1)
         }, this.Aze = () => {
             this.SPe?.StopCurrentSequence(), this.SPe?.PlaySequencePurely("Close")
         }
@@ -108,7 +108,7 @@ class ChatPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         this.nze = CommonParamById_1.configCommonParamById.GetIntConfig("ChatViewTimeDown");
         var e = this.GetOperationType();
         2 === e && (this.gze(), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(3))), 1 === e && (RedDotController_1.RedDotController.BindRedDot("ChatView", this.GetItem(1)), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(2))), this.SPe?.BindSequenceCloseEvent(e => {
-            "Close" === e && this.Fwg(!1)
+            "Close" === e && this.ywg(!1)
         })
     }
     async InitializeAsync() {
@@ -130,7 +130,7 @@ class ChatPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     }
     OnShowBattleChildViewPanel() {
         var e;
-        2 === Info_1.Info.OperationType && (this.gze(), this.Gwg(), (e = ModelManager_1.ModelManager.BattleUiModel.EnvironmentKeyData).SetEnvironmentKeyVisible(2, this.Bze()), e.SetEnvironmentKeyVisible(4, this.bze()), e.SetEnvironmentKeyVisible(7, this.QW1()), e.SetEnvironmentKeyVisible(9, this.Kpu()), this.hze?.RefreshAction(InputMappingsDefine_1.actionMappings.功能菜单), this.yze(), this.dze(), this.SPe?.StopCurrentSequence(), this.SPe?.PlaySequencePurely("Start"))
+        2 === Info_1.Info.OperationType && (this.gze(), this.vwg(), (e = ModelManager_1.ModelManager.BattleUiModel.EnvironmentKeyData).SetEnvironmentKeyVisible(2, this.Bze()), e.SetEnvironmentKeyVisible(4, this.bze()), e.SetEnvironmentKeyVisible(7, this.QW1()), e.SetEnvironmentKeyVisible(9, this.Kpu()), this.hze?.RefreshAction(InputMappingsDefine_1.actionMappings.功能菜单), this.yze(), this.dze(), this.SPe?.StopCurrentSequence(), this.SPe?.PlaySequencePurely("Start"))
     }
     dze() {
         var e = Info_1.Info.IsInGamepad();
@@ -198,11 +198,11 @@ class ChatPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         ModelManager_1.ModelManager.MoraleModel?.IsInitData && ModelManager_1.ModelManager.MoraleBattleModel?.IsMoraleActive() && UiManager_1.UiManager.OpenView("MoraleAreaSumView")
     }
     gze() {
-        this.kwg.length = 0, this.Nwg(), this.SOd?.RefreshByData(this.kwg, !0, !0), this.SOd?.BindLateUpdate(() => {
-            this.SOd?.ScrollToItemIndex(this.kwg.length - 1), this.SOd?.UnBindLateUpdate()
+        this.gwg.length = 0, this.Swg(), this.SOd?.RefreshByData(this.gwg, !0, !0), this.SOd?.BindLateUpdate(() => {
+            this.SOd?.ScrollToItemIndex(this.gwg.length - 1), this.SOd?.UnBindLateUpdate()
         })
     }
-    Nwg() {
+    Swg() {
         for (const n of ModelManager_1.ModelManager.ChatModel.GetChatRowDataList()) {
             if (1 === n.ContentChatRoomType) {
                 var e = n.TargetPlayerId;
@@ -212,7 +212,7 @@ class ChatPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
                 if (!i) continue;
                 if (t.HasBlockedPlayer(e) || i.GetBlockBySdk()) continue
             }
-            this.kwg.push(n)
+            this.gwg.push(n)
         }
     }
     DelayScroll(e) {
@@ -225,9 +225,9 @@ class ChatPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         TimerSystem_1.GameplayTimerSystem.Has(this.rze) && TimerSystem_1.GameplayTimerSystem.Remove(this.rze), this.rze = void 0
     }
     uze() {
-        this.wze(), this.GetItem(3)?.bIsUIActive || (this.SPe?.StopCurrentSequence(), this.SPe?.PlaySequencePurely("Start")), this.Fwg(!0), this.rze = TimerSystem_1.GameplayTimerSystem.Delay(this.Aze, this.nze)
+        this.wze(), this.GetItem(3)?.bIsUIActive || (this.SPe?.StopCurrentSequence(), this.SPe?.PlaySequencePurely("Start")), this.ywg(!0), this.rze = TimerSystem_1.GameplayTimerSystem.Delay(this.Aze, this.nze)
     }
-    Fwg(e) {
+    ywg(e) {
         this.GetItem(3)?.SetUIActive(e), ModelManager_1.ModelManager.BattleUiModel.ChatScrollViewVisible = e
     }
 }

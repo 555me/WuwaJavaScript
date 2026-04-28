@@ -12,10 +12,10 @@ class LevelEventVehicleSetSpeedImmediately extends LevelGeneralBase_1.LevelEvent
         var l = e.SetSpeedConfig,
             e = Global_1.Global.BaseCharacter?.CharacterActorComponent;
         if (e?.Valid) {
-            e = e.Entity.CheckGetComponent(243)?.VehicleEntity;
+            e = e.Entity.CheckGetComponent(245)?.VehicleEntity;
             if (e?.Valid) {
-                var r = e.CheckGetComponent(250),
-                    a = e.CheckGetComponent(248);
+                var r = e.CheckGetComponent(252),
+                    a = e.CheckGetComponent(250);
                 if (r?.Valid && a?.Valid) switch (l.Type) {
                     case "TotalSpeed":
                         var i = ControllerHolder_1.ControllerHolder.LevelGamePlayController.ConstraintProcessedValue(l.Speed, a.ActorVelocityProxy.Size());

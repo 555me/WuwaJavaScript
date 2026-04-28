@@ -144,15 +144,12 @@ class CalabashSkinTabView extends UiTabViewBase_1.UiTabViewBase {
     FBd() {
         this.TimeHandler && (TimerSystem_1.GameplayTimerSystem.Remove(this.TimeHandler), this.TimeHandler = void 0)
     }
-    NBd() {
-        var i;
-        this.L9m.CameraInputComponent && (i = this.yil.GetCalabashSkinTabCameraInputData(), this.L9m.CameraInputComponent.InitData(i))
-    }
     OBd() {
-        this.L9m.CameraInputComponent && (this.NBd(), this.L9m.CameraInputComponent.CanCameraInput = !0, this.L9m.CameraInputComponent.Start(), this.L9m.CameraInputComponent.Activate())
+        var i = this.yil.GetCalabashSkinTabCameraInputData();
+        this.L9m.StartCameraInput(i, !0, !0)
     }
     kBd() {
-        this.L9m.CameraInputComponent && (this.L9m.CameraInputComponent.CanCameraInput = !1, this.L9m.CameraInputComponent.End())
+        this.L9m.EndCameraInput()
     }
     ResetCamera() {
         var i = UiCameraHandleData_1.UiCameraHandleData.NewByView("CalabashSkinTabView");

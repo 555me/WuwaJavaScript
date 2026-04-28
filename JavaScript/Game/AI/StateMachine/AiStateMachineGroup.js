@@ -105,7 +105,7 @@ class AiStateMachineGroup {
                         break
                     }
         }
-        return i && (t = AiStateMachineConfigById_1.configAiStateMachineConfigById.GetConfig(i))?.StateMachineJson && (e = JSON.parse(t.StateMachineJson), (t = this.Entity.GetComponent(81)).StateMachineName = i, t.StateMachineJsonObject = e), !0
+        return i && (t = AiStateMachineConfigById_1.configAiStateMachineConfigById.GetConfig(i))?.StateMachineJson && (e = JSON.parse(t.StateMachineJson), (t = this.Entity.GetComponent(83)).StateMachineName = i, t.StateMachineJsonObject = e), !0
     }
     OnActivate() {
         PreloadDefine_1.PreloadSetting.UseNewPreload && this.InitFsmJson();
@@ -208,7 +208,7 @@ class AiStateMachineGroup {
         return !1
     }
     RequestServerDebugInfo() {
-        Time_1.Time.NowSeconds < this.tne + 1 || (Net_1.Net.Call(23032, Protocol_1.Aki.Protocol.tes.create({
+        Time_1.Time.NowSeconds < this.tne + 1 || (Net_1.Net.Call(26896, Protocol_1.Aki.Protocol.tes.create({
             F4n: this.ActorComp.CreatureData.GetCreatureDataId()
         }), t => {
             this.HandleEntityFsmGroupInfo(t)
@@ -243,12 +243,12 @@ ${this.ErrorMessage.ToString()}
     }
     StartState(t, i, e) {
         var s = this.GetNodeByUuid(i);
-        s ? s.Activated || (CombatLog_1.CombatLog.Warn("StateMachineNew", this.Entity, `设置初始状态，激活状态 [${s.Name}|${s.Uuid}]`), s.Start(!1, e), this.ActorComp.IsAutonomousProxy && ((s = Protocol_1.Aki.Protocol.xe_.create()).$4n = t, s.Y4n = i, CombatMessage_1.CombatNet.Send(18989, this.Entity, s))) : CombatLog_1.CombatLog.Warn("StateMachineNew", this.Entity, `设置初始状态失败，目标节点不存在 [${t}][${i}]`)
+        s ? s.Activated || (CombatLog_1.CombatLog.Warn("StateMachineNew", this.Entity, `设置初始状态，激活状态 [${s.Name}|${s.Uuid}]`), s.Start(!1, e), this.ActorComp.IsAutonomousProxy && ((s = Protocol_1.Aki.Protocol.xe_.create()).$4n = t, s.Y4n = i, CombatMessage_1.CombatNet.Send(23992, this.Entity, s))) : CombatLog_1.CombatLog.Warn("StateMachineNew", this.Entity, `设置初始状态失败，目标节点不存在 [${t}][${i}]`)
     }
     HandleSwitch(t, i, e, s) {
         var o = this.GetNodeByUuid(t),
             h = this.GetNodeByUuid(e);
-        h ? o.IsAnimStateMachine ? this.ActorComp.IsMoveAutonomousProxy || h.ForceActive() : o.WaitSwitchState ? (o.RemoteSwitchPending = e, o.RemoteSwitchMessageId = s, CombatLog_1.CombatLog.Warn("StateMachineNew", this.Entity, `远端切换状态，目前处于等待切换结果状态，[${h.Name}|${h.Uuid}]`)) : h.Activated ? CombatLog_1.CombatLog.Warn("StateMachineNew", this.Entity, `远端切换状态，状态已激活 [${h.Name}|${h.Uuid}]`) : (CombatLog_1.CombatLog.Warn("StateMachineNew", this.Entity, `远端切换状态，root[${o.Name}|${o.Uuid}] 激活节点[${h.Name}|${h.Uuid}]`), o.CurrentMessageIdCache = s, h.ForceActive(), o.CurrentMessageIdCache = void 0, this.ActorComp.IsAutonomousProxy && ((s = Protocol_1.Aki.Protocol.xe_.create()).$4n = t, s.Y4n = e, CombatMessage_1.CombatNet.Send(18989, this.Entity, s))) : CombatLog_1.CombatLog.Warn("StateMachineNew", this.Entity, `远端切换状态失败，目标节点不存在 [${e}]`)
+        h ? o.IsAnimStateMachine ? this.ActorComp.IsMoveAutonomousProxy || h.ForceActive() : o.WaitSwitchState ? (o.RemoteSwitchPending = e, o.RemoteSwitchMessageId = s, CombatLog_1.CombatLog.Warn("StateMachineNew", this.Entity, `远端切换状态，目前处于等待切换结果状态，[${h.Name}|${h.Uuid}]`)) : h.Activated ? CombatLog_1.CombatLog.Warn("StateMachineNew", this.Entity, `远端切换状态，状态已激活 [${h.Name}|${h.Uuid}]`) : (CombatLog_1.CombatLog.Warn("StateMachineNew", this.Entity, `远端切换状态，root[${o.Name}|${o.Uuid}] 激活节点[${h.Name}|${h.Uuid}]`), o.CurrentMessageIdCache = s, h.ForceActive(), o.CurrentMessageIdCache = void 0, this.ActorComp.IsAutonomousProxy && ((s = Protocol_1.Aki.Protocol.xe_.create()).$4n = t, s.Y4n = e, CombatMessage_1.CombatNet.Send(23992, this.Entity, s))) : CombatLog_1.CombatLog.Warn("StateMachineNew", this.Entity, `远端切换状态失败，目标节点不存在 [${e}]`)
     }
     HandleChangeStateConfirm(t, i) {
         var e = this.GetNodeByUuid(i);

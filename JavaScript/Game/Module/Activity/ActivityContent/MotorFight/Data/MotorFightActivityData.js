@@ -25,7 +25,7 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     MotorFightTaskData_1 = require("./MotorFightTaskData");
 class MotorFightActivityData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.uPd = new Map, this.iMg = [], this.TCg = void 0, this.q6c = new Map, this.dPd = new Map, this.lVl = (t, e) => t.Status !== e.Status ? t.Status - e.Status : t.Id - e.Id, this.Zug = [], this.dgt = new Map, this.ecg = new Map, this.tcg = [], this.icg = new Map, this.rcg = [], this.ocg = [], this.TalentTreeItemId = 0, this.BFg = 0, this.Avc = new Map, this.Vlo = [], this.cNg = [], this.dNg = [], this.MyRankData = new MotorFightRankData_1.MotorFightRankData(!0)
+        super(...arguments), this.uPd = new Map, this.iMg = [], this.TCg = void 0, this.q6c = new Map, this.dPd = new Map, this.lVl = (t, e) => t.Status !== e.Status ? t.Status - e.Status : t.Id - e.Id, this.Zug = [], this.dgt = new Map, this.ecg = new Map, this.tcg = [], this.icg = new Map, this.rcg = [], this.ocg = [], this.TalentTreeItemId = 0, this.YFg = 0, this.Avc = new Map, this.Vlo = [], this.RNg = [], this.LNg = [], this.MyRankData = new MotorFightRankData_1.MotorFightRankData(!0)
     }
     OnInit(t) {
         t.sxf ? (this.TalentTreeItemId = ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightActivityConfig(this.Id).TalentTreeItemId, this.ncg(), this.gPd(), this.scg(), this.acg(), this.hcg()) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "摩托战斗活动数据不存在")
@@ -247,10 +247,10 @@ class MotorFightActivityData extends ActivityData_1.ActivityBaseData {
         return -1 === t ? this.rcg.at(-1).Id : t
     }
     get SelectedTalentNodeId() {
-        return 0 === this.BFg && (this.BFg = this.GetNextCanUnlockTalentId()), this.BFg
+        return 0 === this.YFg && (this.YFg = this.GetNextCanUnlockTalentId()), this.YFg
     }
     set SelectedTalentNodeId(t) {
-        this.BFg = t
+        this.YFg = t
     }
     hcg() {
         var t = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
@@ -289,27 +289,27 @@ class MotorFightActivityData extends ActivityData_1.ActivityBaseData {
         return !1
     }
     UpdateFriendsRankList(t) {
-        this.cNg = [];
+        this.RNg = [];
         for (const i of t) {
             var e = new MotorFightRankData_1.MotorFightRankData;
-            e.SetDataByServerInfo(i), this.cNg.push(e)
+            e.SetDataByServerInfo(i), this.RNg.push(e)
         }
     }
     UpdateMyRank(t) {
         this.MyRankData.SetDataByServerInfo(t)
     }
-    mNg() {
-        if (0 === this.dNg.length)
+    wNg() {
+        if (0 === this.LNg.length)
             for (const e of ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightRobotRankList()) {
                 var t = new MotorFightRankData_1.MotorFightRankData;
-                t.SetDataByConfig(e), this.dNg.push(t)
+                t.SetDataByConfig(e), this.LNg.push(t)
             }
-        return this.dNg
+        return this.LNg
     }
     GetRankList() {
-        var t = [...this.cNg],
+        var t = [...this.RNg],
             e = (this.MyRankData.HasData && t.push(this.MyRankData), t.length);
-        for (const i of this.mNg()) e < i.DisplayThreshold && t.push(i);
+        for (const i of this.wNg()) e < i.DisplayThreshold && t.push(i);
         return t.sort((t, e) => e.Score - t.Score), t
     }
 }

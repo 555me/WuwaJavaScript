@@ -31,9 +31,9 @@ class QuestTreeDetailImageItem extends UiPanelBase_1.UiPanelBase {
         this.brd()
     }
     RefreshInfo(t) {
-        this.DKd(t)
+        this.RefreshInfoAsync(t)
     }
-    async DKd(t) {
+    async RefreshInfoAsync(t) {
         this.Pe = t, await this.SetTextureAsync(this.Pe.ImageSmall, this.GetTexture(1)), this.AKd(), this.brd()
     }
     brd() {

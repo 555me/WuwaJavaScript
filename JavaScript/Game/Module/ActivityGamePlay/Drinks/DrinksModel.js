@@ -19,8 +19,8 @@ const Log_1 = require("../../../../Core/Common/Log"),
     DrinksSoftDrinkData_1 = require("./DrinksSoftDrinkData");
 class DrinksModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.GamePlayData = new DrinksData_1.DrinksData, this.SoftDrinkBaseMap = new Map, this.SoftDrinkMap = new Map, this.MixMap = new Map, this.DrinksProxy = void 0, this.SceneController = new DrinksSceneController_1.DrinksSceneController, this.GameplayOpenWay = 1, this.GameplayStamp = 0, this.GameplayFirstInvite = !0, this.GameplayIsMainQuest = !1, this.DrinksEntity = new Map, this.DrinksEntityRemaind = 0, this.diC = () => {
-            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnExecuteAfterSetPlotMode, this.diC), TimerSystem_1.TimerSystem.Delay(() => {
+        super(...arguments), this.GamePlayData = new DrinksData_1.DrinksData, this.SoftDrinkBaseMap = new Map, this.SoftDrinkMap = new Map, this.MixMap = new Map, this.DrinksProxy = void 0, this.SceneController = new DrinksSceneController_1.DrinksSceneController, this.GameplayOpenWay = 1, this.GameplayStamp = 0, this.GameplayFirstInvite = !0, this.GameplayIsMainQuest = !1, this.DrinksEntity = new Map, this.DrinksEntityRemaind = 0, this.GiC = () => {
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnExecuteAfterSetPlotMode, this.GiC), TimerSystem_1.TimerSystem.Delay(() => {
                 var e, t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.DrinksEntityRemaind);
                 t && t.Valid && t.Entity && (t.Entity.GetComponent(0).GetVisible() || (e = this.GetRoleId(), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t.Entity, !0, "[Drinks] 显示调饮料NPC"), this.FlowSpecialRotationByRoleId(e, !0))), this.GetSceneController().HideNpc()
             }, 500)
@@ -294,7 +294,7 @@ class DrinksModel extends ModelBase_1.ModelBase {
         }
     }
     DoLogicOnInvitePlotFadeIn() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnExecuteAfterSetPlotMode, this.diC)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnExecuteAfterSetPlotMode, this.GiC)
     }
     EntityShowOnOpenInviteView() {
         this.InitDrinksEntity();

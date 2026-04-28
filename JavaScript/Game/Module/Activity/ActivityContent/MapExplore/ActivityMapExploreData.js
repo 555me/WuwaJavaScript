@@ -15,7 +15,7 @@ class ActivityMapExploreData extends ActivityData_1.ActivityBaseData {
         super(...arguments), this.ETt = 3, this.TaskList = []
     }
     OnInit(e) {
-        ServerStorageUtil_1.ServerStorageUtil.OverrideLocalNumberToServerNumber(LocalStorageDefine_1.ELocalStoragePlayerKey.ExploreActivityFirstUnlock, 20)
+        ServerStorageUtil_1.ServerStorageUtil.OverrideLocalNumberToServerNumber(LocalStorageDefine_1.ELocalStoragePlayerKey.ExploreActivityFirstUnlock, Protocol_1.Aki.Protocol.Wjg.Proto_ExploreActivityFirstUnlock)
     }
     GetExDataRedPointShowState() {
         return !!this.IsFirstUnlockState(1) || this.IsCanGetReward()
@@ -27,11 +27,11 @@ class ActivityMapExploreData extends ActivityData_1.ActivityBaseData {
         return this.TaskList.some(e => e.IsCanGet)
     }
     soc() {
-        var e = ModelManager_1.ModelManager.ServerStorageModel.Get(20).Get();
+        var e = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_ExploreActivityFirstUnlock).Get();
         return void 0 === e ? 0 : e
     }
     SetFirstUnlockState(e) {
-        ModelManager_1.ModelManager.ServerStorageModel.Get(20).Set(e)
+        ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_ExploreActivityFirstUnlock).Set(e)
     }
     IsFirstUnlockState(e) {
         return this.soc() === e
@@ -40,16 +40,16 @@ class ActivityMapExploreData extends ActivityData_1.ActivityBaseData {
         this.TaskList.length = 0;
         var t = e.ltc;
         if (t) {
-            for (const a of ConfigManager_1.ConfigManager.ActivityMapExploreConfig.GetExploreTaskList(e.s5n)) {
-                var r = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(a.DropId);
-                const i = [];
+            for (const o of ConfigManager_1.ConfigManager.ActivityMapExploreConfig.GetExploreTaskList(e.s5n)) {
+                var r = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(o.DropId);
+                const a = [];
                 r?.DropPreview.forEach((e, t) => {
-                    i.push([t, e])
+                    a.push([t, e])
                 }), this.TaskList.push({
-                    TaskId: a.TaskId,
-                    RewardDesc: a.Desc,
-                    RewardItemId: i[0][0] ?? this.ETt,
-                    RewardItemCount: i[0][1],
+                    TaskId: o.TaskId,
+                    RewardDesc: o.Desc,
+                    RewardItemId: a[0][0] ?? this.ETt,
+                    RewardItemCount: a[0][1],
                     IsComplete: !1,
                     IsCanGet: !1,
                     IsRunning: !0

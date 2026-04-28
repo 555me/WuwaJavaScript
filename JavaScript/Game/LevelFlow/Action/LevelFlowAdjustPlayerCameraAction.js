@@ -31,7 +31,7 @@ class LevelFlowAdjustPlayerCameraAction extends LevelFlowActionBase_1.LevelFlowA
         if (this.pDe) {
             const l = this.pDe;
             if (this.ILe(l)) {
-                let o = !1;
+                let t = !1;
                 switch (l.Option.Type) {
                     case IAction_1.EAdjustPlayerCamera.Horizontal:
                         this.TLe(l, noAimGameplayTag), ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ApplyCameraSpline(l.Option.SplineEntityId, l.Option.YawAngle, l.Option.PitchAngle, l.Option.FadeInTime), void 0 !== l.Option.DepthOfField ? ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ApplyDepthOfField(l.Option.DepthOfField.Fstop, l.Option.DepthOfField.Distance, l.Option.DepthOfField.BlurAmount, l.Option.DepthOfField.BlurRadius) : ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ExitDepthOfField(), ControllerHolder_1.ControllerHolder.CameraController.SequenceCamera.PlayerComponent.SetPlayCameraSequenceEnabled(!1), RenderUtil_1.RenderUtil.CloseVelocityScreenSizeCull();
@@ -39,10 +39,10 @@ class LevelFlowAdjustPlayerCameraAction extends LevelFlowActionBase_1.LevelFlowA
                     case IAction_1.EAdjustPlayerCamera.Dialog:
                         this.TLe(l, noAimGameplayTag);
                         let e = l.Option.PitchAngle,
-                            t = (void 0 !== e && (e = -e), l.Option.YawAngle);
-                        void 0 !== t && (t += 180);
+                            o = (void 0 !== e && (e = -e), l.Option.YawAngle);
+                        void 0 !== o && (o += 180);
                         var r = this.yLe.DefaultConfig.get(1);
-                        ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.AdjustDialogueCamera(l.Option.CenterPos, e, t, r);
+                        ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.AdjustDialogueCamera(l.Option.CenterPos, e, o, r);
                         break;
                     case IAction_1.EAdjustPlayerCamera.Fixed:
                         this.TLe(l, noAimGameplayTag);
@@ -51,7 +51,7 @@ class LevelFlowAdjustPlayerCameraAction extends LevelFlowActionBase_1.LevelFlowA
                         r.Set(l.Option.CenterPos.X ?? 0, l.Option.CenterPos.Y ?? 0, l.Option.CenterPos.Z ?? 0), i.Set(l.Option.CenterRot.Y ?? 0, l.Option.CenterRot.Z ?? 0, l.Option.CenterRot.X ?? 0), ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.PlayerComponent.EnterFixSceneSubCamera(r, i, l.Option.Fov, l.Option.FadeInTime, l.Option.FadeOutTime, 1, void 0, l.Option.BlendIn?.Type, l.Option.BlendIn?.BlendExp, l.Option.BlendOut?.Type, l.Option.BlendOut?.BlendExp);
                         break;
                     case IAction_1.EAdjustPlayerCamera.Basic:
-                        l.Option.IsSynchronous && (o = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AdjustCameraSync, this.N4l)), this.TLe(l), l.Option.SightUi && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetCameraAimVisible, !0, 0, l.Option.SightUi);
+                        l.Option.IsSynchronous && (t = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AdjustCameraSync, this.N4l)), this.TLe(l), l.Option.SightUi && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SetCameraAimVisible, !0, 0, l.Option.SightUi);
                         break;
                     case IAction_1.EAdjustPlayerCamera.AxisLock:
                         r = l.Option.AxisRotate.Y ?? 0, i = l.Option.AxisRotate.Z ?? 0;
@@ -60,8 +60,8 @@ class LevelFlowAdjustPlayerCameraAction extends LevelFlowActionBase_1.LevelFlowA
                             else {
                                 r = l.Option.ScreenConfig.FadeInTime;
                                 const a = l.Option.ScreenConfig.FadeOutTime;
-                                ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, () => {
-                                    this.yLe.FadeInTime = IMMEDIATELY_FADE_CAMERA_TIME, this.TLe(l, noAimGameplayTag), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, void 0, a)
+                                ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, "LevelFlowAdjustPlayerCameraAction_AxisLock", () => {
+                                    this.yLe.FadeInTime = IMMEDIATELY_FADE_CAMERA_TIME, this.TLe(l, noAimGameplayTag), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "LevelFlowAdjustPlayerCameraAction_AxisLock", void 0, a)
                                 }, r)
                             }
                         else this.TLe(l, noAimGameplayTag);
@@ -69,16 +69,16 @@ class LevelFlowAdjustPlayerCameraAction extends LevelFlowActionBase_1.LevelFlowA
                     case IAction_1.EAdjustPlayerCamera.FirstPerson:
                         this.TLe(l, noAimGameplayTag), ControllerHolder_1.ControllerHolder.CameraController.SetHideHeadEnable(!0, 0)
                 }
-                o || this.N4l()
+                t || this.N4l()
             } else this.FinishExecute(!1)
         } else this.FinishExecute(!1)
     }
     ILe(e) {
-        var t, o = ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.CameraConfigController;
-        return o ? (t = e.Option.Type, (o = o.GetCameraConfigByTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t))) ? ((this.yLe = o).Priority = e.Option.Priority, o.FadeInTime = e.Option.FadeInTime, o.FadeOutTime = e.Option.FadeOutTime, e.Option.FadeInCurve ? o.FadeInCurve = ConfigCurveUtils_1.ConfigCurveUtils.CreateCurveByBaseCurve(e.Option.FadeInCurve) : o.FadeInCurve = CurveUtils_1.CurveUtils.CreateCurve(0), e.Option.FadeOutCurve ? o.FadeOutCurve = ConfigCurveUtils_1.ConfigCurveUtils.CreateCurveByBaseCurve(e.Option.FadeOutCurve) : o.FadeOutCurve = CurveUtils_1.CurveUtils.CreateCurve(0), e.Option.ArmLength && 0 !== e.Option.ArmLength ? o.DefaultConfig.set(1, e.Option.ArmLength) : o.DefaultConfig.delete(1), e.Option.MinumArmLength && 0 !== e.Option.MinumArmLength ? o.DefaultConfig.set(2, e.Option.MinumArmLength) : o.DefaultConfig.delete(2), e.Option.MaxiumArmLength && 0 !== e.Option.MaxiumArmLength ? o.DefaultConfig.set(3, e.Option.MaxiumArmLength) : o.DefaultConfig.delete(3), e.Option.Offset.X && 0 !== e.Option.Offset.X ? o.DefaultConfig.set(6, e.Option.Offset.X) : o.DefaultConfig.delete(6), e.Option.Offset.Y && 0 !== e.Option.Offset.Y ? o.DefaultConfig.set(7, e.Option.Offset.Y) : o.DefaultConfig.delete(7), e.Option.Offset.Z && 0 !== e.Option.Offset.Z ? o.DefaultConfig.set(8, e.Option.Offset.Z) : o.DefaultConfig.delete(8), e.Option.Fov && 0 !== e.Option.Fov ? o.DefaultConfig.set(5, e.Option.Fov) : o.DefaultConfig.delete(5), void 0 === e.Option.IsDisableResetFocus ? o.DefaultConfig.delete(56) : o.DefaultConfig.set(56, e.Option.IsDisableResetFocus ? 1 : 0), e.Option.Type !== IAction_1.EAdjustPlayerCamera.Basic && e.Option.Type !== IAction_1.EAdjustPlayerCamera.FirstPerson || (void 0 !== e.Option.YawLimitMax ? o.DefaultConfig.set(34, e.Option.YawLimitMax) : o.DefaultConfig.delete(34), void 0 !== e.Option.YawLimitMin ? o.DefaultConfig.set(33, e.Option.YawLimitMin) : o.DefaultConfig.delete(33), void 0 !== e.Option.PitchLimitMax ? o.DefaultConfig.set(46, e.Option.PitchLimitMax) : o.DefaultConfig.delete(46), void 0 !== e.Option.PitchLimitMin ? o.DefaultConfig.set(45, e.Option.PitchLimitMin) : o.DefaultConfig.delete(45)), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 38, "没有找到对应Tag的镜头配置", ["tag", t]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 38, "CameraConfigController不存在"), !1)
+        var o, t = ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.CameraConfigController;
+        return t ? (o = e.Option.Type, (t = t.GetCameraConfigByTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(o))) ? ((this.yLe = t).Priority = e.Option.Priority, t.FadeInTime = e.Option.FadeInTime, t.FadeOutTime = e.Option.FadeOutTime, e.Option.FadeInCurve ? t.FadeInCurve = ConfigCurveUtils_1.ConfigCurveUtils.CreateCurveByBaseCurve(e.Option.FadeInCurve) : t.FadeInCurve = CurveUtils_1.CurveUtils.CreateCurve(0), e.Option.FadeOutCurve ? t.FadeOutCurve = ConfigCurveUtils_1.ConfigCurveUtils.CreateCurveByBaseCurve(e.Option.FadeOutCurve) : t.FadeOutCurve = CurveUtils_1.CurveUtils.CreateCurve(0), e.Option.ArmLength && 0 !== e.Option.ArmLength ? t.DefaultConfig.set(1, e.Option.ArmLength) : t.DefaultConfig.delete(1), e.Option.MinumArmLength && 0 !== e.Option.MinumArmLength ? t.DefaultConfig.set(2, e.Option.MinumArmLength) : t.DefaultConfig.delete(2), e.Option.MaxiumArmLength && 0 !== e.Option.MaxiumArmLength ? t.DefaultConfig.set(3, e.Option.MaxiumArmLength) : t.DefaultConfig.delete(3), e.Option.Offset.X && 0 !== e.Option.Offset.X ? t.DefaultConfig.set(6, e.Option.Offset.X) : t.DefaultConfig.delete(6), e.Option.Offset.Y && 0 !== e.Option.Offset.Y ? t.DefaultConfig.set(7, e.Option.Offset.Y) : t.DefaultConfig.delete(7), e.Option.Offset.Z && 0 !== e.Option.Offset.Z ? t.DefaultConfig.set(8, e.Option.Offset.Z) : t.DefaultConfig.delete(8), e.Option.Fov && 0 !== e.Option.Fov ? t.DefaultConfig.set(5, e.Option.Fov) : t.DefaultConfig.delete(5), void 0 === e.Option.IsDisableResetFocus ? t.DefaultConfig.delete(56) : t.DefaultConfig.set(56, e.Option.IsDisableResetFocus ? 1 : 0), e.Option.Type !== IAction_1.EAdjustPlayerCamera.Basic && e.Option.Type !== IAction_1.EAdjustPlayerCamera.FirstPerson || (void 0 !== e.Option.YawLimitMax ? t.DefaultConfig.set(34, e.Option.YawLimitMax) : t.DefaultConfig.delete(34), void 0 !== e.Option.YawLimitMin ? t.DefaultConfig.set(33, e.Option.YawLimitMin) : t.DefaultConfig.delete(33), void 0 !== e.Option.PitchLimitMax ? t.DefaultConfig.set(46, e.Option.PitchLimitMax) : t.DefaultConfig.delete(46), void 0 !== e.Option.PitchLimitMin ? t.DefaultConfig.set(45, e.Option.PitchLimitMin) : t.DefaultConfig.delete(45)), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 38, "没有找到对应Tag的镜头配置", ["tag", o]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 38, "CameraConfigController不存在"), !1)
     }
-    TLe(e, t = void 0) {
-        ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent?.CameraConfigController.EnableHookConfig(e.Option.Type, t), Global_1.Global.BaseCharacter && ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId)?.Entity?.GetComponent(67)?.InterruptAutoMoving("进入相机调整AdjustPlayerCamera", !0)
+    TLe(e, o = void 0) {
+        ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent?.CameraConfigController.EnableHookConfig(e.Option.Type, o), Global_1.Global.BaseCharacter && ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId)?.Entity?.GetComponent(69)?.InterruptAutoMoving("进入相机调整AdjustPlayerCamera", !0)
     }
 }
 exports.LevelFlowAdjustPlayerCameraAction = LevelFlowAdjustPlayerCameraAction;

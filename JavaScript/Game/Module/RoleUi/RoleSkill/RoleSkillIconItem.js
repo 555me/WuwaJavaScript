@@ -36,8 +36,8 @@ class RoleSkillIconItem extends UiPanelBase_1.UiPanelBase {
     RefreshState() {
         var t = ModelManager_1.ModelManager.RoleModel.GetRoleSkillTreeNodeLevel(this.dFe, this.Mmo);
         this.GetItem(2)?.SetUIActive(0 < t);
-        let i = this.vmo ? this.GetTexture(1) : this.GetSprite(1);
-        i?.SetChangeColor(0 < t, i.changeColor), (i = this.vmo ? this.GetTexture(5) : this.GetSprite(5))?.SetChangeColor(0 < t, i.changeColor), (i = this.vmo ? this.GetTexture(6) : this.GetSprite(6))?.SetChangeColor(0 < t, i.changeColor);
+        let i = this.vmo ? this.GetTexture(5) : this.GetSprite(5);
+        i?.SetChangeColor(0 < t, i.changeColor), (i = this.vmo ? this.GetTexture(6) : this.GetSprite(6))?.SetChangeColor(0 < t, i.changeColor);
         var s = ModelManager_1.ModelManager.RoleModel.GetRoleSkillTreeNodeState(this.dFe, this.Mmo);
         this.GetItem(4)?.SetUIActive(1 === s), this.GetItem(3)?.SetUIActive(1 !== s && 0 === t)
     }

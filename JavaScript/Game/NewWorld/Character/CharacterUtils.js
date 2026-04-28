@@ -22,8 +22,8 @@ class CharacterUtils {
     static Jil(r) {
         if (r?.Valid) {
             var t = r.Entity.GetComponent(0),
-                n = r.Entity.GetComponent(43),
-                M = r.Entity.GetComponent(218);
+                n = r.Entity.GetComponent(45),
+                M = r.Entity.GetComponent(220);
             let e = void 0;
             r = t.GetMonsterComponent()?.FightConfigId, r = (r && (e = MonsterBattleConfById_1.configMonsterBattleConfById.GetConfig(r)), t.GetRoleId()), t = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(r);
             if (e = t ? MonsterBattleConfByRoleId_1.configMonsterBattleConfByRoleId.GetConfig(t) : e) {

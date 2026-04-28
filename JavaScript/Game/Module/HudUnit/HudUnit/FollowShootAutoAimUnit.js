@@ -10,7 +10,7 @@ const UE = require("ue"),
     CLOSE_ANIM_TIME = 200;
 class FollowShootAutoAimUnit extends HudUnitBase_1.HudUnitBase {
     constructor() {
-        super(...arguments), this.Kti = void 0, this.xii = void 0, this.uAl = void 0, this.dce = !1, this.Yti = !1
+        super(...arguments), this.Kti = void 0, this.xii = void 0, this.uAl = void 0, this.dce = !1, this.Yti = !1, this.KVC = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -19,11 +19,12 @@ class FollowShootAutoAimUnit extends HudUnitBase_1.HudUnitBase {
             [2, UE.UIItem],
             [3, UE.UIItem],
             [4, UE.UIItem],
-            [5, UE.UIItem]
+            [5, UE.UIItem],
+            [6, UE.UIItem]
         ]
     }
     OnStart() {
-        this.Kti = this.GetItem(0), this.Yti = !1, this.Kti.SetUIActive(!1), this.Qnt(), this.dce = !0
+        this.Kti = this.GetItem(0), this.KVC = this.GetItem(6), this.Yti = !1, this.Kti.SetUIActive(!1), this.Qnt(), this.dce = !0
     }
     OnAfterShow() {
         this.StopTweenAnim(2), this.PlayTweenAnim(1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "FollowShootAutoAimUnit AnimStart")
@@ -41,6 +42,9 @@ class FollowShootAutoAimUnit extends HudUnitBase_1.HudUnitBase {
     }
     SetTargetAimVisible(i, t) {
         this.Kti && this.Yti !== i && (this.Yti = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "FollowShootAutoAim设置目标准心是否可见", ["", i]), this.Kti.SetUIActive(i), i ? (this.Kti.SetUIActive(i), this.PlayStartAimAnim(), this.PlayLoopAimAnim()) : (this.StopLoopAimAnim(), this.PlayCloseAimAnim()))
+    }
+    SetRingAimVisible(i) {
+        this.KVC && this.KVC.SetUIActive(i)
     }
     Gii() {
         this.xii && (TimerSystem_1.TimerSystem.Remove(this.xii), this.xii = void 0), this.uAl && (this.uAl.SetResult(), this.uAl = void 0)

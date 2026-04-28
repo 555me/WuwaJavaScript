@@ -8,7 +8,7 @@ const cpp_1 = require("cpp"),
     BaseConfigController_1 = require("../BaseConfig/BaseConfigController"),
     BaseConfigModel_1 = require("../BaseConfig/BaseConfigModel"),
     LauncherLog_1 = require("../Util/LauncherLog");
-exports.ENABLE_THINKING_ANALYTICS = !0, exports.ENABLE_KD_ANALYTICS = !1, exports.EXIT_WAIT_TIME = 1, exports.MAX_PENDING_LOG = 1e3, exports.SEND_HTTP_TIMEOUT = 1e4, exports.CALIBRATE_INTERVAL = 10, exports.CALIBRATE_STOP_TIMER = !0;
+exports.ENABLE_THINKING_ANALYTICS = !0, exports.ENABLE_KD_ANALYTICS = !0, exports.EXIT_WAIT_TIME = 1, exports.MAX_PENDING_LOG = 1e3, exports.SEND_HTTP_TIMEOUT = 1e4, exports.CALIBRATE_INTERVAL = 10, exports.CALIBRATE_STOP_TIMER = !0;
 class RealThinkDataLaunchReporter {
     static InitializeInstance() {
         var e;

@@ -14,19 +14,20 @@ const UE = require("ue"),
     ShopMotorSkinData_1 = require("../../Skin/Data/ShopMotorSkinData"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract"),
     GenericLayout_1 = require("../../Util/Layout/GenericLayout"),
-    LguiUtil_1 = require("../../Util/LguiUtil");
+    LguiUtil_1 = require("../../Util/LguiUtil"),
+    LoopScrollView_1 = require("../../Util/ScrollView/LoopScrollView");
 class MotorSkinTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
         super(...arguments), this._3i = 0, this.bD = 0, this.eGe = void 0, this.oWi = () => new SkinItemContent
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
-            [0, UE.UIGridLayout],
+            [0, UE.UILoopScrollViewComponent],
             [1, UE.UIItem]
         ]
     }
     OnStart() {
-        this._3i = this.ExtraParams, this.bD = this.Params, this.eGe = new GenericLayout_1.GenericLayout(this.GetGridLayout(0), this.oWi, void 0, !1, !1)
+        this._3i = this.ExtraParams, this.bD = this.Params, this.eGe = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.oWi)
     }
     OnBeforeShow() {
         this.v4e()
@@ -39,7 +40,7 @@ class MotorSkinTabView extends UiTabViewBase_1.UiTabViewBase {
                 r = ShopMotorSkinData_1.ShopMotorSkinData.Create(s);
             e.ShopMotorSkinData = r, e.AllData = t, i.push(e)
         }
-        this.eGe.RefreshByData(i, void 0, !0)
+        this.eGe.RefreshByData(i, !1, void 0, !0)
     }
     RefreshView(t) {}
 }
@@ -51,11 +52,11 @@ class SkinItemContentData {
 }
 class SkinItemContent extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.H3e = void 0, this.x7f = void 0, this.m3g = void 0, this.NOe = 0, this.d2t = () => new RewardItemGrid, this.zSl = () => {
+        super(...arguments), this.H3e = void 0, this.x7f = void 0, this.D3g = void 0, this.NOe = 0, this.Tpp = void 0, this.d2t = () => new RewardItemGrid, this.zSl = () => {
             if (this.x7f) {
                 var t = new Array;
-                for (const a of this.x7f.AllData) {
-                    var i = ShopMotorSkinData_1.ShopMotorSkinData.Create(a);
+                for (const o of this.x7f.AllData) {
+                    var i = ShopMotorSkinData_1.ShopMotorSkinData.Create(o);
                     t.push(i)
                 }
                 var e = MotorSkinBuyDetailViewData_1.MotorSkinBuyDetailViewData.Create(t),
@@ -89,8 +90,10 @@ class SkinItemContent extends GridProxyAbstract_1.GridProxyAbstract {
             [0, this.zSl]
         ]
     }
-    async OnBeforeStartAsync() {
-        this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8), this.d2t), this.m3g = new TotalTopUpPayAdditiveTagItem_1.TotalTopUpPayAdditiveTagItem, await this.m3g.CreateByResourceIdAsync("UiItem_CumulativeRechargeScoreTag", this.GetItem(17))
+    OnStart() {
+        this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8), this.d2t), this.D3g = new TotalTopUpPayAdditiveTagItem_1.TotalTopUpPayAdditiveTagItem, this.D3g.CreateByResourceIdAsync("UiItem_CumulativeRechargeScoreTag", this.GetItem(17)).then(() => {
+            void 0 !== this.Tpp && this.D3g?.RefreshByGoodsId(this.Tpp)
+        })
     }
     Refresh(t, i, e) {
         var r = t.ShopMotorSkinData;
@@ -104,7 +107,7 @@ class SkinItemContent extends GridProxyAbstract_1.GridProxyAbstract {
                         IconPath: i,
                         Count: t
                     })
-                }), this.H3e?.RefreshByData(s), this.m3g?.RefreshByGoodsId(t?.ShopMotorSkinData?.GetPayShopGoods()?.GetGoodsId() ?? 0)
+                }), this.H3e?.RefreshByData(s), this.Tpp = t?.ShopMotorSkinData?.GetPayShopGoods()?.GetGoodsId() ?? 0, this.D3g?.InAsyncLoading() || this.D3g?.RefreshByGoodsId(this.Tpp)
             }
         }
     }

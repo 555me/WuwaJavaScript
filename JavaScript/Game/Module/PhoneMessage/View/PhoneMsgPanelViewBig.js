@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.PhoneMsgPanelViewBig = void 0;
 const UE = require("ue"),
     Log_1 = require("../../../../Core/Common/Log"),
+    TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
@@ -17,14 +18,19 @@ const UE = require("ue"),
     GenericScrollViewNew_1 = require("../../Util/ScrollView/GenericScrollViewNew"),
     PhoneSystemDefine_1 = require("../PhoneSystemDefine"),
     PhoneSystemChatPanel_1 = require("./PhoneSystemChatPanel"),
-    PhoneSystemChatPartnerTabItem_1 = require("./PhoneSystemChatPartnerTabItem");
+    PhoneSystemChatPartnerTabItem_1 = require("./PhoneSystemChatPartnerTabItem"),
+    PhoneSystemChatProxy_1 = require("./PhoneSystemChatProxy");
 class PhoneMsgPanelViewBig extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.zdg = 0, this.lqe = void 0, this.Mlf = void 0, this.qNf = void 0, this.Elf = void 0, this.yEf = [], this.Hea = void 0, this.Ilf = () => {
+        super(...arguments), this.zdg = 0, this.lqe = void 0, this.Mlf = void 0, this.qNf = void 0, this.Elf = void 0, this.yEf = [], this.Hea = void 0, this.MSr = void 0, this.Etl = () => {
+            this.SetChatSelectPanelBlackMarkEnable(!1)
+        }, this.Ilf = () => {
             var e = new PhoneSystemChatPartnerTabItem_1.PhoneSystemChatPartnerTabItem;
-            return e.SetClickCallBack(this.SEf), e.SetRefreshMainPanelFunc(this.OnSelectUpdateChatPanel), e
-        }, this.SEf = e => {
-            this.Elf.GetSelectedIndex() === e ? this.Elf.GetGenericLayout().DeselectCurrentGridProxy() : this.Elf.SelectGridProxy(e)
+            return e.SetClickCallBack(this.SEf), e.OnSetSelectCallBack = this.oCp, e.SetRefreshMainPanelFunc(this.OnSelectUpdateChatPanel), e
+        }, this.NOe = -1, this.SEf = e => {
+            this.Elf.GetSelectedIndex() === e ? this.Elf.GetGenericLayout().DeselectCurrentGridProxy() : (this.NOe = e, this.Elf.SelectGridProxy(e))
+        }, this.oCp = () => {
+            this.nCp(this.NOe)
         }, this.OnSelectUpdateChatPanel = (e, t) => {
             this.qNf = t, this.CheckAndCloseTips(e), this.zdg !== e && (this.zdg = e, this.UpdateChatPanel(e))
         }, this.OnHandleMessagesToDelete = () => {
@@ -59,7 +65,7 @@ class PhoneMsgPanelViewBig extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgPanelOpen), this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.Mlf = new PhoneSystemChatPanel_1.PhoneSystemChatPanel, this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         var e = [this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.Mlf.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())],
-            e = (await Promise.all(e), this.lqe.SetCloseCallBack(this.Jvt), this.GetItem(1).SetUIActive(!0), this.Mlf.SetUiActive(!1), this.Mlf.OnAfterOneMsgShow = this.RefreshCurSelectChatTabTextShow, this.Mlf.OnBeforeMsgChange = this.OnBeforeMsgChange, this.O5f(), await this.G5f(), this.OpenParam);
+            e = (await Promise.all(e), this.lqe.SetCloseCallBack(this.Jvt), this.GetItem(1).SetUIActive(!0), this.Mlf.SetUiActive(!1), this.Mlf.OnAfterOneMsgShow = this.RefreshCurSelectChatTabTextShow, this.Mlf.OnBeforeMsgChange = this.OnBeforeMsgChange, this.MSr = new PhoneSystemChatProxy_1.PhoneSystemChatProxy, this.MSr.RegisterView(this), this.O5f(), await this.G5f(), this.OpenParam);
         if (e) {
             if (this.Jdg(e.OpenWay, e.ViewType), e.ShortMessage) {
                 var t, e = e.ShortMessage,
@@ -72,10 +78,10 @@ class PhoneMsgPanelViewBig extends UiViewBase_1.UiViewBase {
         } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhoneSystem", 43, "打开手机界面PhoneMsgPanelViewBig时OpenParam未定义，埋点上报不生效！")
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneHaveMsgToRemove, this.OnHandleMessagesToDelete)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneHaveMsgToRemove, this.OnHandleMessagesToDelete), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange, this.Etl)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneHaveMsgToRemove, this.OnHandleMessagesToDelete)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneHaveMsgToRemove, this.OnHandleMessagesToDelete), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange, this.Etl)
     }
     OnBeforeDestroy() {
         this.Hea?.Clear(), this.Hea = void 0
@@ -91,10 +97,24 @@ class PhoneMsgPanelViewBig extends UiViewBase_1.UiViewBase {
     async G5f() {
         this.Elf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.Ilf, void 0, !0), await this.Elf.RefreshByDataAsync(this.yEf)
     }
+    nCp(t) {
+        const i = this.Elf.GetItemByIndex(t);
+        i && this.Elf.BindLateUpdate(e => {
+            TimerSystem_1.GameplayTimerSystem.Next(() => {
+                0 !== this.Elf.IsItemInViewport(i, 1) && this.Elf.ScrollToTopByIndex(t)
+            }), this.Elf.UnBindLateUpdate()
+        })
+    }
     CheckAndCloseTips(e) {}
     Jdg(e, t) {
         var i = new LogReportDefine_1.OnOpenPhoneViewLogEvent;
         i.i_open_way = e, i.i_reason = t, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(i)
+    }
+    GetProxy() {
+        return this.MSr
+    }
+    SetChatSelectPanelBlackMarkEnable(e) {
+        for (const t of this.Elf.GetScrollItemList()) t.SetChangeAlpha(e)
     }
 }
 exports.PhoneMsgPanelViewBig = PhoneMsgPanelViewBig;

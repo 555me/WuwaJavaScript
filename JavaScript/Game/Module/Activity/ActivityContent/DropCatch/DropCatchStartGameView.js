@@ -12,7 +12,7 @@ const UE = require("ue"),
     DropCatchGameplayRoleView_1 = require("./Gameplay/Views/DropCatchGameplayRoleView");
 class DropCatchStartGameView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.OpenParam = void 0, this.lqe = void 0, this.DKg = void 0, this.hof = () => {
+        super(...arguments), this.OpenParam = void 0, this.lqe = void 0, this.CQg = void 0, this.hof = () => {
             ControllerHolder_1.ControllerHolder.DropCatchGameplayController.StartGameplay(this.OpenParam.GameplayId), this.CloseMe()
         }
     }
@@ -30,18 +30,18 @@ class DropCatchStartGameView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await Promise.all([this.zDn(), this.TKg()])
+        await Promise.all([this.zDn(), this._Qg()])
     }
     async zDn() {
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.lqe.SetCloseCallBack(() => {
             this.CloseMe()
         })
     }
-    async TKg() {
+    async _Qg() {
         var i = ConfigManager_1.ConfigManager.DropCatchConfig.GetDropCatchGameplayById(this.OpenParam.GameplayId);
-        i ? (this.DKg = new DropCatchGameplayRoleView_1.DropCatchGameplayRoleView, i = {
+        i ? (this.CQg = new DropCatchGameplayRoleView_1.DropCatchGameplayRoleView, i = {
             RoleId: i.RoleId
-        }, this.DKg.OpenParam = i, await this.DKg.CreateThenShowByActorAsync(this.GetItem(6).GetOwner()), this.DKg.PlayAnimation("idle_bowl_R")) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "DropCatchStartGameView Gameplay config not found", ["GameplayId", this.OpenParam.GameplayId])
+        }, this.CQg.OpenParam = i, await this.CQg.CreateThenShowByActorAsync(this.GetItem(6).GetOwner()), this.CQg.PlayAnimation("idle_bowl_R")) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "DropCatchStartGameView Gameplay config not found", ["GameplayId", this.OpenParam.GameplayId])
     }
     OnStart() {
         var i = ConfigManager_1.ConfigManager.DropCatchConfig.GetDropCatchGameplayById(this.OpenParam.GameplayId);

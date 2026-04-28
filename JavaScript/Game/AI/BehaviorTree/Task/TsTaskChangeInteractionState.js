@@ -18,7 +18,7 @@ class TsTaskChangeInteractionState extends TsTaskAbortImmediatelyBase_1.default 
     ReceiveExecuteAI(e, t) {
         this.InitTsVariables();
         var s, a = e.AiController;
-        a ? ((s = a.CharActorComp.Entity.GetComponent(210)) ? s.SetInteractionState(this.TsInteractionState, "TsTaskChangeInteractionState ReceiveExecuteAI") : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "实体交互组件无效", ["CreatureDataId", a.CharActorComp.CreatureData.GetCreatureDataId()], ["PbDataId", a.CharActorComp.CreatureData.GetPbDataId()]), this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "错误的Controller类型", ["Type", e.GetClass().GetName()]), this.FinishExecute(!1))
+        a ? ((s = a.CharActorComp.Entity.GetComponent(212)) ? s.SetInteractionState(this.TsInteractionState, "TsTaskChangeInteractionState ReceiveExecuteAI") : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "实体交互组件无效", ["CreatureDataId", a.CharActorComp.CreatureData.GetCreatureDataId()], ["PbDataId", a.CharActorComp.CreatureData.GetPbDataId()]), this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "错误的Controller类型", ["Type", e.GetClass().GetName()]), this.FinishExecute(!1))
     }
 }
 exports.default = TsTaskChangeInteractionState;

@@ -73,8 +73,8 @@ class SequenceQteHandleBase {
         this.MarkSequenceQtePending = !1, this.CheckFinish()
     }
     OnBegin() {
-        var t = this.Context.Config?.BaseConfig.TimeDilation ?? 1;
-        this.QteManager.SetPlayRate(t), this.SpineInfo && (this.View = UiManager_1.UiManager.GetViewByName("PlotSubtitleView"), this.View?.RegisterCallback(this.OnSpineFinishedCallback)), this.ProgressLerpSpeed = -1, this.NeedTick = !0, this.IsProgressQte && (this.SectionLength = this.SequenceQteEndRange.FrameNumber.Value - this.SequenceQteStartRange.FrameNumber.Value)
+        var t;
+        this.IsProgressQte || (t = this.Context.Config?.BaseConfig.TimeDilation ?? 1, this.QteManager.SetPlayRate(t)), this.SpineInfo && (this.View = UiManager_1.UiManager.GetViewByName("PlotSubtitleView"), this.View?.RegisterCallback(this.OnSpineFinishedCallback)), this.ProgressLerpSpeed = -1, this.NeedTick = !0, this.IsProgressQte && (this.SectionLength = this.SequenceQteEndRange.FrameNumber.Value - this.SequenceQteStartRange.FrameNumber.Value)
     }
     OnFinish() {
         this.EndSpineCheckList.clear(), this.QteManager.ResetPlayRate(), this.SpineInfo && (this.View?.RegisterCallback(void 0), this.View = void 0)

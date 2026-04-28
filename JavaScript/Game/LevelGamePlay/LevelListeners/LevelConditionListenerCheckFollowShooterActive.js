@@ -8,15 +8,15 @@ const EventDefine_1 = require("../../Common/Event/EventDefine"),
     LevelListenerBase_1 = require("./LevelListenerBase");
 class LevelConditionListenerCheckFollowShooterActive extends LevelListenerBase_1.LevelListenerBase {
     constructor() {
-        super(...arguments), this.XFg = (...e) => {
+        super(...arguments), this._Ng = (...e) => {
             this.Callback?.(LevelGeneralContextDefine_1.ClientEventContext.Create(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, ...e))
         }
     }
     OnListen(e, t, n) {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.XFg) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.XFg)
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this._Ng) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this._Ng)
     }
     OnUnListen() {
-        this.XFg && EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.XFg) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.XFg)
+        this._Ng && EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this._Ng) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this._Ng)
     }
 }
 exports.LevelConditionListenerCheckFollowShooterActive = LevelConditionListenerCheckFollowShooterActive;

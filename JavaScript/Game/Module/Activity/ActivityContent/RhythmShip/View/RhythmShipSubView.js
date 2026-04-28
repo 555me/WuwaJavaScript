@@ -26,7 +26,7 @@ class RhythmShipSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
             }) : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
         }, this.qy1 = () => {
             UiManager_1.UiManager.OpenView("RhythmShipTaskView")
-        }, this.DeC = () => {
+        }, this.stC = () => {
             UiManager_1.UiManager.OpenView("RhythmShipLimitTaskView")
         }, this.mxl = () => {
             var i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(237);
@@ -54,7 +54,7 @@ class RhythmShipSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
             [13, UE.UIText]
         ], this.BtnBindInfo = [
             [6, this.qy1],
-            [5, this.DeC]
+            [5, this.stC]
         ]
     }
     async OnBeforeStartAsync() {
@@ -68,7 +68,7 @@ class RhythmShipSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         this.cxl = new RecommendQuestTipsSubPanel_1.RecommendQuestTipsSubPanel, i.push(this.cxl.CreateThenShowByActorAsync(t.GetOwner())), await Promise.all(i), this.UNe.InitGridLayout(this.UNe.InitCommonGridItem), this.cxl.BindClickBtnTipsCallBack(this.mxl), this.uxl.FunctionButton.SetFunction(this.dxl)
     }
     OnStart() {
-        this.mGe(), this.ufo(), this.KGt(), this.NDn(), this.ApC()
+        this.mGe(), this.ufo(), this.KGt(), this.NDn(), this.fRC()
     }
     OnBeforeShow() {
         RedDotController_1.RedDotController.BindRedDot("RhythmShipTask", this.GetItem(10)), RedDotController_1.RedDotController.BindRedDot("RhythmShipTimeLimitTask", this.GetItem(9))
@@ -77,21 +77,21 @@ class RhythmShipSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         RedDotController_1.RedDotController.UnBindGivenUi("RhythmShipTask", this.GetItem(10)), RedDotController_1.RedDotController.UnBindGivenUi("RhythmShipTimeLimitTask", this.GetItem(9))
     }
     OnRefreshView() {
-        this.GetText(8).SetText(ModelManager_1.ModelManager.RhythmShipModel.GetTaskProgressString(Protocol_1.Aki.Protocol.wzg.Proto_Resident)), this.GetText(7).SetText(ModelManager_1.ModelManager.RhythmShipModel.GetTaskProgressString(Protocol_1.Aki.Protocol.wzg.Proto_Limit)), this.NDn(), this.Cxl()
+        this.GetText(8).SetText(ModelManager_1.ModelManager.RhythmShipModel.GetTaskProgressString(Protocol_1.Aki.Protocol.eZg.Proto_Resident)), this.GetText(7).SetText(ModelManager_1.ModelManager.RhythmShipModel.GetTaskProgressString(Protocol_1.Aki.Protocol.eZg.Proto_Limit)), this.NDn(), this.Cxl()
     }
     mGe() {
         var i = this.ActivityBaseData.GetTitle();
         this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(i), this.gxl()
     }
     OnTimer(i) {
-        this.gxl(), this.ApC()
+        this.gxl(), this.fRC()
     }
     gxl() {
         var i = this.ActivityBaseData,
             [t, e] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(i);
         0 !== i.EndShowTime && i.EndShowTime < TimeUtil_1.TimeUtil.GetServerTime() ? this.LNe.SetTimeTextVisible(!1) : (this.LNe.SetTimeTextVisible(t), t && this.LNe.SetTimeTextByText(e))
     }
-    ApC() {
+    fRC() {
         var i = this.ActivityBaseData.CheckIfInLimitTime(),
             i = (this.GetItem(11).SetUIActive(i), ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.ActivityBaseData.EndRewardTime, "{0}"));
         this.GetText(13).SetText(i ?? "")

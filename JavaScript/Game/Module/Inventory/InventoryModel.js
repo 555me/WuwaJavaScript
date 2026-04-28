@@ -19,6 +19,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     InventoryDefine_1 = require("./InventoryDefine"),
     CalabashSkinItemData_1 = require("./ItemData/CalabashSkinItemData"),
     CommonItemData_1 = require("./ItemData/CommonItemData"),
+    OrnamentItemData_1 = require("./ItemData/OrnamentItemData"),
     PhantomItemData_1 = require("./ItemData/PhantomItemData"),
     WeaponItemData_1 = require("./ItemData/WeaponItemData"),
     ItemMainTypeMapping_1 = require("./ItemMainTypeMapping"),
@@ -26,7 +27,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     CD_TIME_REASON = "限时物品主动添加倒计时 [ConfigId:{0}, UniqueId:{1}]";
 class InventoryModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Hci = 0, this.jci = void 0, this.Wci = 0, this.Kci = void 0, this.Qci = void 0, this.Xci = new Map, this.dWt = new Map, this.$ci = new Map, this.TBd = new Map, this.VQf = new Map, this.Yci = new Map, this.Jci = new Map, this.Zci = void 0, this.emi = new Set, this.tmi = new Map, this.IsConfirmDestruction = !1, this.Yfm = void 0, this.Uqu = new Map, this.ySd = void 0
+        super(...arguments), this.Hci = 0, this.jci = void 0, this.Wci = 0, this.Kci = void 0, this.Qci = void 0, this.Xci = new Map, this.dWt = new Map, this.$ci = new Map, this.TBd = new Map, this.T_p = new Map, this.VQf = new Map, this.Yci = new Map, this.Jci = new Map, this.Zci = void 0, this.emi = new Set, this.tmi = new Map, this.IsConfirmDestruction = !1, this.Yfm = void 0, this.Uqu = new Map, this.ySd = void 0
     }
     SetItemNeedCount(e) {
         this.Yfm = e
@@ -222,6 +223,10 @@ class InventoryModel extends ModelBase_1.ModelBase {
         var t;
         this.TBd.get(e) || (t = new CalabashSkinItemData_1.CalabashSkinItemData(e, 1, 18), this.TBd.set(e, t), this.imi(t), this.nmi(t))
     }
+    NewOrnamentItemData(e) {
+        var t;
+        this.T_p.get(e) || (t = new OrnamentItemData_1.OrnamentItemData(e, 1, 28), this.T_p.set(e, t), this.imi(t), this.nmi(t))
+    }
     ClearCommonItemData() {
         for (const a of this.Xci.values())
             for (const r of a.values()) {
@@ -255,8 +260,16 @@ class InventoryModel extends ModelBase_1.ModelBase {
         }
         this.TBd.clear()
     }
+    ClearOrnamentItemData() {
+        for (const a of this.T_p.values()) {
+            var e = a.GetMainType(),
+                t = a.GetType();
+            this.ami(e), this.rmi(t)
+        }
+        this.T_p.clear()
+    }
     ClearAllItemData() {
-        this.ClearCommonItemData(), this.ClearWeaponItemData(), this.ClearPhantomItemData(), this.ClearCalabashSkinItemData(), this.Yci.clear(), this.Jci.clear(), this.VQf.clear()
+        this.ClearCommonItemData(), this.ClearWeaponItemData(), this.ClearPhantomItemData(), this.ClearCalabashSkinItemData(), this.ClearOrnamentItemData(), this.Yci.clear(), this.Jci.clear(), this.VQf.clear()
     }
     GetAttributeItemData(e) {
         let t = this.GetWeaponItemData(e);
@@ -417,6 +430,12 @@ class InventoryModel extends ModelBase_1.ModelBase {
                 return this.v3f(e);
             case 24:
                 return this.M1g(e);
+            case 28:
+                return this.FBC(e);
+            case 29:
+                return this.vcp(e);
+            case 30:
+                return this.ycp(e);
             default:
                 return this.GetCommonItemCount(e, t)
         }
@@ -493,6 +512,15 @@ class InventoryModel extends ModelBase_1.ModelBase {
     }
     M1g(e) {
         return ModelManager_1.ModelManager.FurnitureModel.GetIsFurnitureUnlockById(e) ? 1 : 0
+    }
+    FBC(e) {
+        return ModelManager_1.ModelManager.RoleOrnamentModel.GetOrnamentCountById(e)
+    }
+    vcp(e) {
+        return ModelManager_1.ModelManager.PinballModel.IsRoleUnlock(e) ? 1 : 0
+    }
+    ycp(e) {
+        return ModelManager_1.ModelManager.PinballModel.GetWeaponItemCount(e)
     }
     TryAddNewCommonItem(e, t = 0) {
         return 0 !== t ? this.TryAddNewAttributeItem(t) : !ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryCommonItem, e) && (ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryCommonItem, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGetNewItem, e), !0)

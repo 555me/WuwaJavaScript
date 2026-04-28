@@ -22,33 +22,33 @@ class VehicleConfig {
                         n = h.Num();
                     for (let t = 0; t < n; t++) this.PassengerEnterTags.push(h.Get(t).TagId);
                     var a = s.驾驶员同步Tag,
-                        p = a.Num();
-                    for (let t = 0; t < p; ++t) {
-                        var f = a.GetKey(t),
-                            l = new Array,
-                            v = (this.VehicleToDriverTagMap.set(f.TagId, l), a.Get(f).Value),
-                            c = v.Num();
-                        for (let t = 0; t < c; ++t) l.push(v.Get(t).TagId)
-                    }
-                    var x = s.驾驶员同步Buff,
-                        C = x.Num();
-                    for (let t = 0; t < C; ++t) {
-                        var u = x.GetKey(t),
-                            w = new Array,
-                            y = (this.VehicleToDriverBuffMap.set(u.TagId, w), x.Get(u).Value),
-                            A = y.Num();
-                        for (let t = 0; t < A; ++t) w.push(Number(y.Get(t)))
-                    }
-                    var _ = s.载具同步驾驶员Tag,
-                        d = _.Num();
-                    for (let t = 0; t < d; ++t) {
-                        var m = _.GetKey(t),
-                            V = new Array,
-                            g = (this.DriverToVehicleTagMap.set(m.TagId, V), _.Get(m).Value),
-                            I = g.Num();
-                        for (let t = 0; t < I; ++t) V.push(g.Get(t).TagId)
-                    }
-                    this.BounceHeight = s.弹射高度, this.BounceTime = s.弹射时间, this.BounceCurve = s.弹射时间路径曲线.ToAssetPathName(), "" !== this.BounceCurve && "None" !== this.BounceCurve || (this.BounceCurve = exports.DEFAULT_BOUNCE_CURVE), this.ParaglidingDelayTime = s.打开滑翔伞延迟时间, this.PreEnterEffect = s.PreEnterEffect.ToAssetPathName(), this.PreEnterMatEffect = s.PreEnterMatEffect.ToAssetPathName(), this.PostEnterEffect = s.PostEnterEffect.ToAssetPathName(), this.PostEnterMatEffect = s.PostEnterMatEffect.ToAssetPathName()
+                        p = a.GetMaxIndex();
+                    for (let t = 0; t < p; ++t)
+                        if (a.IsValidIndex(t)) {
+                            var f = a.GetKey(t),
+                                l = new Array,
+                                v = (this.VehicleToDriverTagMap.set(f.TagId, l), a.Get(f).Value),
+                                c = v.Num();
+                            for (let t = 0; t < c; ++t) l.push(v.Get(t).TagId)
+                        } var x = s.驾驶员同步Buff,
+                        C = x.GetMaxIndex();
+                    for (let t = 0; t < C; ++t)
+                        if (x.IsValidIndex(t)) {
+                            var u = x.GetKey(t),
+                                w = new Array,
+                                y = (this.VehicleToDriverBuffMap.set(u.TagId, w), x.Get(u).Value),
+                                A = y.Num();
+                            for (let t = 0; t < A; ++t) w.push(Number(y.Get(t)))
+                        } var _ = s.载具同步驾驶员Tag,
+                        d = _.GetMaxIndex();
+                    for (let t = 0; t < d; ++t)
+                        if (_.IsValidIndex(t)) {
+                            var m = _.GetKey(t),
+                                V = new Array,
+                                g = (this.DriverToVehicleTagMap.set(m.TagId, V), _.Get(m).Value),
+                                I = g.Num();
+                            for (let t = 0; t < I; ++t) V.push(g.Get(t).TagId)
+                        } this.BounceHeight = s.弹射高度, this.BounceTime = s.弹射时间, this.BounceCurve = s.弹射时间路径曲线.ToAssetPathName(), "" !== this.BounceCurve && "None" !== this.BounceCurve || (this.BounceCurve = exports.DEFAULT_BOUNCE_CURVE), this.ParaglidingDelayTime = s.打开滑翔伞延迟时间, this.PreEnterEffect = s.PreEnterEffect.ToAssetPathName(), this.PreEnterMatEffect = s.PreEnterMatEffect.ToAssetPathName(), this.PostEnterEffect = s.PostEnterEffect.ToAssetPathName(), this.PostEnterMatEffect = s.PostEnterMatEffect.ToAssetPathName()
                 }
                 t.VehicleBornTag && (this.BornTagList.length = 0, this.BornTagList.push(...t.VehicleBornTag)), t.VehicleRiddenTag && (this.VehicleEnterTags.length = 0, this.VehicleEnterTags.push(...t.VehicleRiddenTag)), t.RoleRiddingTag && (this.PassengerEnterTags.length = 0, this.PassengerEnterTags.push(...t.RoleRiddingTag))
             }
@@ -68,7 +68,7 @@ class VehicleConfig {
         this.AddOrRemoveTags(t, this.BornTagList, s)
     }
     AddOrRemoveTags(t, s, e) {
-        var i = t.GetComponent(218);
+        var i = t.GetComponent(220);
         if (i)
             if (e)
                 for (const r of s) i.AddTag(r);

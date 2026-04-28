@@ -11,11 +11,11 @@ const UE = require("ue"),
     DropCatchStarItemView_1 = require("./DropCatchStarItemView");
 class DropCatchGameplayPauseView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.MSr = void 0, this.gKg = void 0, this.h8f = () => {
+        super(...arguments), this.MSr = void 0, this.tQg = void 0, this.h8f = () => {
             (this.MSr?.GetGameplayConfig())?.IsNeedSettle ? this.MSr?.SettleGameplay(0) : this.MSr?.EndGameplay(), this.CloseMe()
         }, this.yJu = () => {
             this.CloseMe()
-        }, this.CKg = () => {
+        }, this.iQg = () => {
             this.MSr?.StartGameplay(this.MSr.GetCurGameplayId()), this.CloseMe()
         }
     }
@@ -30,16 +30,16 @@ class DropCatchGameplayPauseView extends UiViewBase_1.UiViewBase {
         ], this.BtnBindInfo = [
             [3, this.h8f],
             [4, this.yJu],
-            [5, this.CKg]
+            [5, this.iQg]
         ]
     }
     OnStart() {
-        this.MSr = this.OpenParam, this.MSr.PauseGameplay("PauseView"), this.pKg(), this.vKg(), this.FuC()
+        this.MSr = this.OpenParam, this.MSr.PauseGameplay("PauseView"), this.rQg(), this.oQg(), this.rdC()
     }
-    pKg() {
+    rQg() {
         var t = this.MSr?.GetGameplayViewModel()?.GetScoreLevels();
         if (t) {
-            this.gKg = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), () => {
+            this.tQg = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), () => {
                 return new DropCatchPauseScoreItem
             });
             var e = [];
@@ -47,13 +47,13 @@ class DropCatchGameplayPauseView extends UiViewBase_1.UiViewBase {
                 Score: i,
                 IsFinish: this.MSr.GetCurScore() >= i
             });
-            this.gKg.RefreshByData(e)
+            this.tQg.RefreshByData(e)
         } else Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "获取关卡配置失败")
     }
-    vKg() {
+    oQg() {
         this.GetArtText(0)?.SetText(this.MSr.GetCurScore().toString())
     }
-    FuC() {
+    rdC() {
         var t = this.MSr?.GetGameplayConfig();
         t && this.GetButton(5)?.RootUIComp.SetUIActive(!t.IsSpecial)
     }
@@ -64,7 +64,7 @@ class DropCatchGameplayPauseView extends UiViewBase_1.UiViewBase {
 exports.DropCatchGameplayPauseView = DropCatchGameplayPauseView;
 class DropCatchPauseScoreItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.yKg = void 0
+        super(...arguments), this.nQg = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -74,10 +74,10 @@ class DropCatchPauseScoreItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     async OnBeforeStartAsync() {
-        this.yKg = new DropCatchStarItemView_1.DropCatchStarItemView, await this.yKg.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
+        this.nQg = new DropCatchStarItemView_1.DropCatchStarItemView, await this.nQg.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
     }
     Refresh(t, e, i) {
-        LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), "DropCatch_ScoreLevel", t.Score), this.GetSprite(0)?.SetUIActive(t.IsFinish), this.yKg?.Refresh(t.IsFinish)
+        LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), "DropCatch_ScoreLevel", t.Score), this.GetSprite(0)?.SetUIActive(t.IsFinish), this.nQg?.Refresh(t.IsFinish)
     }
 }
 //# sourceMappingURL=DropCatchGameplayPauseView.js.map

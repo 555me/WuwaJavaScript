@@ -53,19 +53,21 @@ class RoguelikeSpecialDetailView extends UiViewBase_1.UiViewBase {
             s.SetUIActive(!1), this.SetTextureByPath(i.Icon, s, void 0, () => {
                 s.SetUIActive(!0)
             }), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Name);
-            var t = 0 === ModelManager_1.ModelManager.RoguelikeModel?.GetDescModel() ? i.BriefDescribe : i.Describe,
-                t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), i.StoryDescribe), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "RogueSpecialRemainTime", e.RestCount), this.GetText(4).SetUIActive(0 !== e.RestCount), 1 === i.Category ? "FFFFFF" : "FFC3CC"),
-                e = 1 === i.Category ? "FFFFFF" : "FFEEF4";
-            this.GetUiNiagara(8).SetColor(UE.Color.FromHex(t)), this.GetUiNiagara(9).SetColor(UE.Color.FromHex(e)), this.Zbe(i.Level, i.MaxLevel)
+            var t = ModelManager_1.ModelManager.RoguelikeModel?.GetDescModel(),
+                r = 0 === t ? i.BriefDescribe : i.Describe,
+                t = 0 === t ? i.BriefDescParam : i.DescParam,
+                r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), r, ...t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), i.StoryDescribe), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "RogueSpecialRemainTime", e.RestCount), this.GetText(4).SetUIActive(0 !== e.RestCount), i.ColorType),
+                t = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguelikeMiraclecreationColorConfig(r);
+            this.GetUiNiagara(8).ColorParameter.Get("Color").Constant = UE.LinearColor.FromSRGBColor(UE.Color.FromHex(t.NiaColor)), this.GetUiNiagara(9).ColorParameter.Get("Color").Constant = UE.LinearColor.FromSRGBColor(UE.Color.FromHex(t.NiaNorColor)), this.Zbe(i.Level, i.MaxLevel)
         }
     }
     Zbe(i, t) {
-        var s = [];
+        var r = [];
         for (let e = 0; e < t; e++) {
-            var r = i > e;
-            s.push(r)
+            var s = i > e;
+            r.push(s)
         }
-        this.$be.RefreshByData(s)
+        this.$be.RefreshByData(r)
     }
 }
 exports.RoguelikeSpecialDetailView = RoguelikeSpecialDetailView;

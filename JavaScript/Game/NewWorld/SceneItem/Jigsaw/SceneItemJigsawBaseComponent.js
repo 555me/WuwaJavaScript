@@ -74,7 +74,7 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
     constructor() {
         super(...arguments), this.Config = void 0, this.EIe = void 0, this.Hte = void 0, this.fcn = void 0, this.pcn = new Map, this.vcn = new Map, this.Mcn = new Map, this.Ecn = void 0, this.Scn = void 0, this.ycn = 0, this.ui = !1, this.Icn = new Set, this.Tcn = new Map, this.Lcn = void 0, this._Ga = void 0, this.Dcn = (t, i, s) => {
             const e = i.Entity.GetComponent(0).GetPbDataId();
-            this.Icn.has(e) && this.Rcn(i), this._Ga && !(i.Entity?.GetComponent(285))?.RegisterOnSceneInteractionLoadCompleted(() => {
+            this.Icn.has(e) && this.Rcn(i), this._Ga && !(i.Entity?.GetComponent(289))?.RegisterOnSceneInteractionLoadCompleted(() => {
                 this.P5a(e)
             }) && this.P5a(e)
         }, this.Ucn = () => {
@@ -82,7 +82,7 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
         }, this.Hfc = !1, this.fFl = !1, this.vFl = void 0, this.SFl = !0, this.xcn = () => {
             !this.Tcn.size && this.Lcn && (TimerSystem_1.TimerSystem.Remove(this.Lcn), this.Lcn = void 0);
             for (var [t, i] of this.Tcn) {
-                var s = t.GetComponent(166);
+                var s = t.GetComponent(168);
                 if (s?.Valid)
                     for (const e of i) s.StartBoxTrace(e.Location) ? this.fcn.HasTagByIndex(e.CurIndex, e.TagId) && this.fcn.RemoveTagsByIndex(e.CurIndex, e.TagId) : this.fcn.HasTagByIndex(e.CurIndex, e.TagId) || this.fcn.AddTagsByIndex(e.CurIndex, e.TagId)
             }
@@ -92,7 +92,7 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
                 h = Math.floor(t / s),
                 o = this.pGa,
                 h = (o.SetValue(h, e), o.GetKey());
-            this.Mcn.has(h) && (e = this.Mcn.get(h)) && (o = i % s, h = Math.floor(i / s), (s = this.pGa).SetValue(h, o), h = s.GetKey(), this.Mcn.has(h) || (this.twl = !0, this.wkl = !0, this.Mcn.delete(e.PutDownIndex.GetKey()), this.Mcn.set(s.GetKey(), e), o = e.Entity.GetComponent(285), h = this.Config?.JigsawConfig.Shape === IAction_1.EJigsawShape.Circle, o && (this._Ga.CheckIsCenter(t) || this._Ga.CheckIsCenter(i) || !h ? o.OnTicTacToePieceMove(s, this.vGa) : (this.MGa(t, i), o.OnTicTacToePieceMove(s, this.vGa, this.uGa, this.cGa, this.mGa)))))
+            this.Mcn.has(h) && (e = this.Mcn.get(h)) && (o = i % s, h = Math.floor(i / s), (s = this.pGa).SetValue(h, o), h = s.GetKey(), this.Mcn.has(h) || (this.twl = !0, this.wkl = !0, this.Mcn.delete(e.PutDownIndex.GetKey()), this.Mcn.set(s.GetKey(), e), o = e.Entity.GetComponent(289), h = this.Config?.JigsawConfig.Shape === IAction_1.EJigsawShape.Circle, o && (this._Ga.CheckIsCenter(t) || this._Ga.CheckIsCenter(i) || !h ? o.OnTicTacToePieceMove(s, this.vGa) : (this.MGa(t, i), o.OnTicTacToePieceMove(s, this.vGa, this.uGa, this.cGa, this.mGa)))))
         }, this.vGa = (t, i, s) => {
             this.oGa && t && this.oGa(t), this.fGa(i, s)
         }, this.SGa = void 0, this.pGa = void 0, this.EGa = new Map, this.yGa = new Map, this.IGa = void 0, this.iwl = new Set, this.w5a = new Set, this.B5a = new Set, this.Ypc = () => {
@@ -121,7 +121,7 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
         return !0
     }
     OnStart() {
-        return this.EIe = this.Entity.GetComponent(0), this.Hte = this.Entity.GetComponent(215), this.fcn = this.Entity.GetComponent(170), !0
+        return this.EIe = this.Entity.GetComponent(0), this.Hte = this.Entity.GetComponent(217), this.fcn = this.Entity.GetComponent(172), !0
     }
     OnActivate() {
         if (this.wcn(), 0 < this.EIe.OccupiedGridInfo.size) {
@@ -147,16 +147,16 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
         this.Mcn.has(t) && this.Mcn.delete(t)
     }
     Rcn(t) {
-        var i = t.Entity.GetComponent(149),
+        var i = t.Entity.GetComponent(151),
             s = t.Entity.GetComponent(0),
             e = this.EIe.OccupiedGridInfo.get(s.GetPbDataId()).l8n,
             h = new JigsawIndex(e.N5n, e.F5n),
             e = (i.Rotation = e.V5n, this.GetBlockLocationByIndex(h)),
             o = Rotator_1.Rotator.Create(0, -i.Rotation, 0).Quaternion(),
             o = this.Hte?.ActorTransform.TransformRotation(o.ToUeQuat()).Rotator(),
-            e = (t.Entity.GetComponent(215)?.SetActorLocationAndRotation(e.ToUeVector(), o), this.Entity.GetComponent(172)),
+            e = (t.Entity.GetComponent(217)?.SetActorLocationAndRotation(e.ToUeVector(), o), this.Entity.GetComponent(174)),
             o = e?.Config.Config.Type ?? IComponent_1.EItemFoundation.BuildingBlock,
-            t = t.Entity.GetComponent(167);
+            t = t.Entity.GetComponent(169);
         t && (t.ActivatedOutlet = e, s.RelationId = this.EIe.GetPbDataId()), this.PutDownItem(i, h, o)
     }
     wcn() {
@@ -167,7 +167,7 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
                 for (let t = 0; t < this.Config.JigsawConfig.Column; t++) {
                     var h = new JigsawIndex(i, t),
                         o = [];
-                    if (this.Entity.GetComponent(144).IsInState(4)) switch (this.GetBlockStateByIndex(h)) {
+                    if (this.Entity.GetComponent(146).IsInState(4)) switch (this.GetBlockStateByIndex(h)) {
                         case 2:
                             o.push(-1375820440), s.push(h);
                             break;
@@ -229,7 +229,7 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
         return !0
     }
     PutDownItem(i, s, e, h = !0) {
-        var t = i.Entity.GetComponent(166),
+        var t = i.Entity.GetComponent(168),
             t = (t && t.UpdateBoxTrace(this, s), i.PutDownIndex = s, i.OnPutDownToBase(this), this.pcn.get(s.GetKey()));
         if (0 === t.State || t.Occupancy && e !== IComponent_1.EItemFoundation.PulseDevice) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[SceneItemJigsawBaseComponent.OnputDownItem] 目标位置不可用");
         else {
@@ -309,10 +309,10 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
     }
     AimBlockByIndex(t, h) {
         if (t?.GetKey() !== this.Ecn?.GetKey() || h.Rotation !== this.ycn || h !== this.Scn) {
-            var i = h.Entity.GetComponent(167),
+            var i = h.Entity.GetComponent(169),
                 s = (i?.TryRemoveTagById(-2116928595), i?.TryAddTagById(-2116928595), this.Gcn(), this.Acn(), this.Ecn = t, this.Scn = h, this.ycn = h.Rotation, ResourceSystem_1.ResourceSystem.LoadAsync(ConfigManager_1.ConfigManager.ManipulateConfig.MatControllerDaPath, UE.ItemMaterialControllerActorData_C, t => {
                     var i, s, e;
-                    t?.IsValid() && (i = this.Scn.Entity.GetComponent(215), s = new UE.TransformDouble, e = this.GetBlockLocationByIndex(this.Ecn).ToUeVector(), s.SetLocation(e), e = Rotator_1.Rotator.Create(0, -h.Rotation, 0).Quaternion(), e = this.Hte?.ActorTransform.TransformRotation(e.ToUeQuat()), s.SetRotation(e), i.GetInteractionMainActor().MakeActorProjection(s, t))
+                    t?.IsValid() && (i = this.Scn.Entity.GetComponent(217), s = new UE.TransformDouble, e = this.GetBlockLocationByIndex(this.Ecn).ToUeVector(), s.SetLocation(e), e = Rotator_1.Rotator.Create(0, -h.Rotation, 0).Quaternion(), e = this.Hte?.ActorTransform.TransformRotation(e.ToUeQuat()), s.SetRotation(e), i.GetInteractionMainActor().MakeActorProjection(s, t))
                 }), this.CheckJigsawBlockIllegal(h, t));
             for (const r of this.Ncn(t, h)) {
                 var e = new JigsawIndex(t.Row + r.Row, t.Col + r.Col),
@@ -341,7 +341,7 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
     }
     Acn() {
         if (this.Ecn && this.Scn) {
-            this.Scn.Entity.GetComponent(215).GetInteractionMainActor().RemoveActorProjection();
+            this.Scn.Entity.GetComponent(217).GetInteractionMainActor().RemoveActorProjection();
             var t = this.Ncn(this.Ecn, this.Scn, this.ycn);
             for (const i of t) {
                 var s = new JigsawIndex(this.Ecn.Row + i.Row, this.Ecn.Col + i.Col),
@@ -363,22 +363,22 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
             r = Protocol_1.Aki.Protocol.Gks.create(),
             n = Protocol_1.Aki.Protocol.D2s.create(),
             a = t.Entity,
-            c = a.GetComponent(215),
+            c = a.GetComponent(217),
             _ = c.ActorLocationProxy,
             c = c.ActorRotationProxy;
-        h.N5n = i.Row, h.F5n = i.Col, h.V5n = t.Rotation, r.X = _.X, r.Y = _.Y, r.Z = _.Z, n.Pitch = c.Pitch, n.Roll = c.Roll, n.Yaw = c.Yaw, o.l8n = r, o._8n = n, e.G5n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), e.O5n = MathUtils_1.MathUtils.NumberToLong(a.GetComponent(0).GetCreatureDataId()), e.H5n = s ? 1 : 0, e.k5n = h, e.sKn = o, Net_1.Net.Call(18420, e, t => {
+        h.N5n = i.Row, h.F5n = i.Col, h.V5n = t.Rotation, r.X = _.X, r.Y = _.Y, r.Z = _.Z, n.Pitch = c.Pitch, n.Roll = c.Roll, n.Yaw = c.Yaw, o.l8n = r, o._8n = n, e.G5n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), e.O5n = MathUtils_1.MathUtils.NumberToLong(a.GetComponent(0).GetCreatureDataId()), e.H5n = s ? 1 : 0, e.k5n = h, e.sKn = o, Net_1.Net.Call(28082, e, t => {
             switch (t.G9n) {
                 case Protocol_1.Aki.Protocol.Q4n.KRs:
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlaceFailOfAlreadyOnBoard:
                     break;
                 default:
-                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 26993)
+                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 19042)
             }
         })
     }
     EDe() {
         var t = Protocol_1.Aki.Protocol.izn.create();
-        t.j5n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(24839, t, t => {
+        t.j5n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(15839, t, t => {
             t.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? this.OnFinish() : t.G9n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrBoardNotActiveAllGrid && (this.Hfc = !0), this.Config.CompleteCondition.Type === IComponent_1.EJigsawCompleteCondition.ActivateRenjuPiece && this.LGa()
         })
     }
@@ -427,7 +427,7 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
             i = i.DotProduct(o),
             o = (o.Multiply(i, r), h.SubtractionEqual(r), h.Normalize(), Vector_1.Vector.Create(0, 0, 0)),
             i = (this.Hte.ActorQuatProxy.RotateVector(Vector_1.Vector.BackwardVectorProxy, o), Vector_1.Vector.Create(0, 0, 0)),
-            n = (this.Hte.ActorQuatProxy.RotateVector(Vector_1.Vector.LeftVectorProxy, i), s.GetComponent(166));
+            n = (this.Hte.ActorQuatProxy.RotateVector(Vector_1.Vector.LeftVectorProxy, i), s.GetComponent(168));
         for (const _ of [{
                 Vector: this.Hte.ActorForwardProxy,
                 RowDelta: -1,
@@ -463,10 +463,10 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
             r = Protocol_1.Aki.Protocol.Gks.create(),
             n = Protocol_1.Aki.Protocol.D2s.create(),
             a = s.Entity,
-            c = a.GetComponent(215),
+            c = a.GetComponent(217),
             _ = c.ActorLocationProxy,
             c = c.ActorRotationProxy;
-        h.N5n = t.Row, h.F5n = t.Col, h.V5n = s.Rotation, r.X = _.X, r.Y = _.Y, r.Z = _.Z, n.Pitch = c.Pitch, n.Roll = c.Roll, n.Yaw = c.Yaw, o.l8n = r, o._8n = n, e.G5n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), e.O5n = MathUtils_1.MathUtils.NumberToLong(a.GetComponent(0).GetCreatureDataId()), e.k5n = h, e.sKn = o, this.Config?.CompleteCondition.Type === IComponent_1.EJigsawCompleteCondition.ActivateRenjuPiece && (this.vFl = i, this.fFl = !0), Net_1.Net.Call(24057, e, t => {
+        h.N5n = t.Row, h.F5n = t.Col, h.V5n = s.Rotation, r.X = _.X, r.Y = _.Y, r.Z = _.Z, n.Pitch = c.Pitch, n.Roll = c.Roll, n.Yaw = c.Yaw, o.l8n = r, o._8n = n, e.G5n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), e.O5n = MathUtils_1.MathUtils.NumberToLong(a.GetComponent(0).GetCreatureDataId()), e.k5n = h, e.sKn = o, this.Config?.CompleteCondition.Type === IComponent_1.EJigsawCompleteCondition.ActivateRenjuPiece && (this.vFl = i, this.fFl = !0), Net_1.Net.Call(19169, e, t => {
             switch (t.G9n) {
                 case Protocol_1.Aki.Protocol.Q4n.KRs:
                     break;
@@ -474,10 +474,10 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrInvalidGridPos:
                     break;
                 default:
-                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 25245)
+                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 20947)
             }
             var i;
-            this.Config?.CompleteCondition.Type === IComponent_1.EJigsawCompleteCondition.ActivateRenjuPiece && (t.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? this.SFl && this.MFl() : this.vFl && (this.fGa(s, this.vFl, !1, !1), i = s.Entity.GetComponent(285)) && i.SetTicTacToePieceLocation(this.vFl, this.oGa), this.vFl = void 0)
+            this.Config?.CompleteCondition.Type === IComponent_1.EJigsawCompleteCondition.ActivateRenjuPiece && (t.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? this.SFl && this.MFl() : this.vFl && (this.fGa(s, this.vFl, !1, !1), i = s.Entity.GetComponent(289)) && i.SetTicTacToePieceLocation(this.vFl, this.oGa), this.vFl = void 0)
         })
     }
     OnBoardCanMovePlacementNotify(t) {
@@ -488,7 +488,7 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
     }
     bcn(i, t) {
         if (1 !== this.pcn.get(i.GetKey()).State) {
-            var s = t.Entity.GetComponent(166),
+            var s = t.Entity.GetComponent(168),
                 e = [];
             for (const r of [{
                     Tag: 1531999982,
@@ -597,7 +597,7 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
                 n = Math.floor(l / i),
                 a = this.pGa,
                 n = (a.SetValue(n, r), a.GetKey());
-            this.Mcn.has(n) && (r = this.Mcn.get(n)) && (a = r.Entity?.GetComponent(285)) && (this.iwl.add(a), this.mJl) && a.OnTicTacToePieceMovingChange(this.twl)
+            this.Mcn.has(n) && (r = this.Mcn.get(n)) && (a = r.Entity?.GetComponent(289)) && (this.iwl.add(a), this.mJl) && a.OnTicTacToePieceMovingChange(this.twl)
         }
     }
     TGa() {
@@ -637,13 +637,13 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
     }
     zpc() {
         var t;
-        this.b5a(), this.vAl ? this.vAl() : ((t = new Protocol_1.Aki.Protocol.Mv_).F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(28314, t, t => {
+        this.b5a(), this.vAl ? this.vAl() : ((t = new Protocol_1.Aki.Protocol.Mv_).F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(27266, t, t => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 36, "OnWaitInitPiecesComplete RenjuExitMatchedActionResponse", ["ErrorCode", t.G9n])
         }))
     }
     ResetTicTacToeGame() {
         var t, i;
-        this._Ga && (!this._Ga.IsFinish || this.Hfc) && (this.Hfc = !1, this.fFl = !1, this.vFl = void 0, this.w1h = void 0, this.wkl = !1, this.ewl = !1, t = this.EIe?.GetCreatureDataId()) && ((i = Protocol_1.Aki.Protocol.mf_.create()).F4n = t, Net_1.Net.Call(15308, i, t => {
+        this._Ga && (!this._Ga.IsFinish || this.Hfc) && (this.Hfc = !1, this.fFl = !1, this.vFl = void 0, this.w1h = void 0, this.wkl = !1, this.ewl = !1, t = this.EIe?.GetCreatureDataId()) && ((i = Protocol_1.Aki.Protocol.mf_.create()).F4n = t, Net_1.Net.Call(29102, i, t => {
             if (t?.G9n === Protocol_1.Aki.Protocol.Q4n.KRs) {
                 var i = new Map;
                 for (const r of this.Mcn) {
@@ -656,7 +656,7 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
                     this.Mcn.clear();
                     for (const n of t) {
                         var h, o = n.EntityId;
-                        i.has(o) && (h = new JigsawIndex(n.Index.RowIndex, n.Index.ColumnIndex), o = i.get(o), this.Mcn.set(h.GetKey(), o), this.fGa(o, h, !1, !1), o = o.Entity.GetComponent(285)) && o.SetTicTacToePieceLocation(h, this.oGa)
+                        i.has(o) && (h = new JigsawIndex(n.Index.RowIndex, n.Index.ColumnIndex), o = i.get(o), this.Mcn.set(h.GetKey(), o), this.fGa(o, h, !1, !1), o = o.Entity.GetComponent(289)) && o.SetTicTacToePieceLocation(h, this.oGa)
                     }
                     this._Ga.ResetGame()
                 }
@@ -697,7 +697,7 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
         var s = new Array;
         for (const n of this.B5a) {
             var t, i, e, h = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(n);
-            h && (t = EntitySystem_1.EntitySystem.GetComponent(h.Id, 284)) && (i = EntitySystem_1.EntitySystem.GetComponent(h.Id, 215), h = EntitySystem_1.EntitySystem.GetComponent(h.Id, 149)) && (h = h.PutDownIndex, e = this.Config.JigsawConfig.Column, e = h.Row * e + h.Col, this._Ga?.CheckIsPlayerPiece(e)) && (h = i?.GetInteractionMainActor()) && (this.EGa.set(h, t), s.push(h))
+            h && (t = EntitySystem_1.EntitySystem.GetComponent(h.Id, 288)) && (i = EntitySystem_1.EntitySystem.GetComponent(h.Id, 217), h = EntitySystem_1.EntitySystem.GetComponent(h.Id, 151)) && (h = h.PutDownIndex, e = this.Config.JigsawConfig.Column, e = h.Row * e + h.Col, this._Ga?.CheckIsPlayerPiece(e)) && (h = i?.GetInteractionMainActor()) && (this.EGa.set(h, t), s.push(h))
         }
         for (let i = 0; i < this.Config.JigsawConfig.Row; i++)
             for (let t = 0; t < this.Config.JigsawConfig.Column; t++) {
@@ -709,7 +709,7 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
     }
     ClearLevelPickSelect() {
         var t;
-        this.w1h && (this.w1h.OnSelectEnd(), (t = this.w1h.Entity.GetComponent(285)) && t.OnTicTacToePieceSelect(!1, !0), this.w1h = void 0), this.twl = !1
+        this.w1h && (this.w1h.OnSelectEnd(), (t = this.w1h.Entity.GetComponent(289)) && t.OnTicTacToePieceSelect(!1, !0), this.w1h = void 0), this.twl = !1
     }
     LevelPickSelectUndefined() {
         if (this.w1h) {
@@ -734,7 +734,7 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
                 i = this.EGa.get(t);
                 if (i) {
                     this.ClearLevelPickSelect(), i.OnSelect(), this.w1h = i;
-                    var s = this.w1h.Entity.GetComponent(285);
+                    var s = this.w1h.Entity.GetComponent(289);
                     s && s.OnTicTacToePieceSelect(!0, !1);
                     for (const e of this.iwl) e !== s && e.OnTicTacToePieceSelect(!1, !1)
                 }
@@ -757,5 +757,5 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
         this._Ga && this._Ga.RefreshAiEnable(t)
     }
 };
-SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(148)], SceneItemJigsawBaseComponent), exports.SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent;
+SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(150)], SceneItemJigsawBaseComponent), exports.SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent;
 //# sourceMappingURL=SceneItemJigsawBaseComponent.js.map

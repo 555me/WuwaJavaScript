@@ -10,10 +10,10 @@ class ServerStorageMapMap extends ServerStorageContainerEntry_1.ServerStorageCon
         return new Map
     }
     Serialize(e) {
-        if (e.KHg) {
+        if (e.bjg) {
             var r, t, a = this.GetContainer();
             a.clear();
-            for ([r, t] of Object.entries(e.KHg.R5n))
+            for ([r, t] of Object.entries(e.bjg.R5n))
                 if (t?.R5n) {
                     var o, i, S = new Map;
                     for ([o, i] of Object.entries(t.R5n)) S.set(Number(o), Number(i));
@@ -33,7 +33,7 @@ class ServerStorageMapMap extends ServerStorageContainerEntry_1.ServerStorageCon
                     R5n: n
                 }
             }
-            return a.KHg = {
+            return a.bjg = {
                 R5n: o
             }, a
         }

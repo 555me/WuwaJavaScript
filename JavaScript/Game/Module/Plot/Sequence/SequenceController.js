@@ -57,8 +57,8 @@ class SequenceController extends ControllerWithAssistantBase_1.ControllerWithAss
     static get zio() {
         return this.Assistants.get(6)
     }
-    static Play(t, s, i, e = !0, r = !0, h = !1, n = 1, a = !1) {
-        this.jio.IsPlaying ? (ControllerHolder_1.ControllerHolder.FlowController.LogError("重复播放剧情Sequence，当前一次只能播放一段"), i(!1)) : t ? (s && 0 < s.length ? this.Kio.PreLoadMouthAssetName = s : this.Kio.PreLoadMouthAssetName.length = 0, this.jio.Config = t, this.jio.IsViewTargetControl = e, this.jio.IsSubtitleUiUse = r, this.jio.IsWaitRenderData = h, this.jio.PlayRate = n, this.jio.IsSeamless = a, this.jio.FinishCallback = i, t.SeqBlendAnim && ControllerHolder_1.ControllerHolder.PlotBlendController.SetupInfo(t.SeqBlendAnim, t.Path), this.un(t => {
+    static Play(t, s, i, e = !0, r = !0, n = !1, a = 1, h = !1) {
+        this.jio.IsPlaying ? (ControllerHolder_1.ControllerHolder.FlowController.LogError("重复播放剧情Sequence，当前一次只能播放一段"), i(!1)) : t ? (s && 0 < s.length ? this.Kio.PreLoadMouthAssetName = s : this.Kio.PreLoadMouthAssetName.length = 0, this.jio.Config = t, this.jio.IsViewTargetControl = e, this.jio.IsSubtitleUiUse = r, this.jio.IsWaitRenderData = n, this.jio.PlayRate = a, this.jio.IsSeamless = h, this.jio.FinishCallback = i, t.SeqBlendAnim && ControllerHolder_1.ControllerHolder.PlotBlendController.SetupInfo(t.SeqBlendAnim, t.Path), this.un(t => {
             this.jio.IsEnding || (t ? this.Zio(t => {
                 this.jio.IsEnding || (t ? this.eoo(t => {
                     this.jio.IsEnding || (t ? this.too(t => {
@@ -106,7 +106,7 @@ class SequenceController extends ControllerWithAssistantBase_1.ControllerWithAss
         })
     }
     static eoo(t) {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotSequencePlay, this.jio.SequenceData.相机过渡时间), this.Kio.CheckHideBattleCharacter(), this.jio.State = 3, this.ooo(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotSequenceStarted)
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotSequencePlay, this.jio.SequenceData.相机过渡时间), this.Kio.CheckHideBattleCharacter(), this.jio.State = 3, this.ooo(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotSequenceStarted), ModelManager_1.ModelManager.PlotModel.SeamlessLockState = !1
     }
     static ooo(t) {
         this.Jio.PreEachPlay(), this.Qio.PreEachPlay(), this.Kio.PreEachPlay(), this.Wio.PreEachPlay(), this.Yio.PreEachPlay(), this.Qio.Play(() => {
@@ -181,11 +181,11 @@ class SequenceController extends ControllerWithAssistantBase_1.ControllerWithAss
     static ShowLogo(t) {
         this.$io.ShowLogo(t)
     }
-    static OpenUiView(t, s, i = !0) {
-        this.$io.OpenBackgroundImage(t, s, i)
+    static OpenUiView(t, s, i = !0, e = !1) {
+        this.$io.OpenBackgroundImage(t, s, i, e)
     }
-    static OpenUiViewForArray(t, s) {
-        this.$io.OpenBackgroundImageInArray(t, s)
+    static OpenUiViewForArray(t, s, i = !1) {
+        this.$io.OpenBackgroundImageInArray(t, s, i)
     }
     static PlayUiLevelSequence(t) {
         this.$io.PlayUiLevelSequence(t)
@@ -217,5 +217,9 @@ class SequenceController extends ControllerWithAssistantBase_1.ControllerWithAss
     static EnableCameraShake(t, s) {
         t ? this.Yio.StartCameraShake(s) : this.Yio.StopCameraShake(s)
     }
-}(exports.SequenceController = SequenceController).IsTickEvenPausedInternal = !0, SequenceController.Xio = void 0, SequenceController.jio = void 0;
+    static GetCurrentSequenceDebugInfo() {
+        var t, s = this.jio.GetCurrentSequence();
+        return s ? (t = this.jio.CurLevelSeqActor?.SequencePlayer?.GetCurrentTime().Time.FrameNumber.Value ?? 0, s.GetName() + "  Frame: " + t) : ""
+    }
+}(exports.SequenceController = SequenceController).IsTickEvenPausedInternal = !0, SequenceController.Xio = void 0, SequenceController.jio = void 0, SequenceController.GmForceCollectExtraTexture = !1;
 //# sourceMappingURL=SequenceController.js.map

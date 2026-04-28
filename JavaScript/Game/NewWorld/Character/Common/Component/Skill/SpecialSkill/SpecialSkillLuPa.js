@@ -25,8 +25,8 @@ class SpecialSkillLuPa extends SpecialSkillBase_1.SpecialSkillBase {
         super(...arguments), this.Hte = void 0, this.EIe = void 0, this.cBe = void 0, this.rqo = void 0, this.eMc = !1, this.Opu = void 0, this.HFt = 0, this.soi = Vector_1.Vector.Create(), this.jma = new Vector2D_1.Vector2D, this.jk1 = 0, this.hoi = void 0, this.hBa = void 0
     }
     OnStart() {
-        this.Hte = this.SpecialSkillComponent.Entity.GetComponent(3), this.EIe = this.SpecialSkillComponent.Entity.GetComponent(0), this.cBe = this.SpecialSkillComponent.Entity.GetComponent(43);
-        var i = this.SpecialSkillComponent.Entity.GetComponent(218);
+        this.Hte = this.SpecialSkillComponent.Entity.GetComponent(3), this.EIe = this.SpecialSkillComponent.Entity.GetComponent(0), this.cBe = this.SpecialSkillComponent.Entity.GetComponent(45);
+        var i = this.SpecialSkillComponent.Entity.GetComponent(220);
         this.hBa = this.cBe?.GetSkill(SPECIAL_SKILL_ID), this.Hte?.IsAutonomousProxy && (this.rqo = i.ListenForTagAddOrRemove(-307383857, (i, t) => {
             this.qpu(), this.eMc = t, this.HFt = 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SpecialSkillLuPaSwitchLockTarget, void 0)
         })), 0 === this.jk1 && (i = this.hBa?.SkillInfo?.SpecialBuffInCode)?.Num() && (this.jk1 = Number(i.Get(0)))
@@ -39,13 +39,13 @@ class SpecialSkillLuPa extends SpecialSkillBase_1.SpecialSkillBase {
     }
     Yhc(i, t) {
         var e = [],
-            s = (ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(i, 248, e), this.Hte.Actor.Camp),
+            s = (ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(i, 496, e), this.Hte.Actor.Camp),
             r = (this.soi.FromUeVector(Global_1.Global.CharacterCameraManager.D_GetCameraLocation()), this.soi);
         let o = Number.MAX_VALUE,
             h = void 0;
         for (const _ of e)
             if (LockOnUtils_1.LockOnUtils.IsValidLockOnTarget(_))
-                if (_.Entity.GetComponent(185)) {
+                if (_.Entity.GetComponent(187)) {
                     var l = _.Entity.GetComponent(2);
                     if (l) {
                         l = CampUtils_1.CampUtils.GetCampRelationship(l.Actor.Camp, s);
@@ -76,14 +76,14 @@ class SpecialSkillLuPa extends SpecialSkillBase_1.SpecialSkillBase {
         if (this.hoi || (this.hoi = ModelManager_1.ModelManager.BulletModel.NewTraceElement(UE.TraceLineElement, ModelManager_1.ModelManager.BulletModel.ObjectTypeTakeAim), this.hoi.bIsSingle = !0, this.hoi.bIgnoreSelf = !0), this.hoi.WorldContextObject = this.Hte.Owner, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.hoi, i), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.hoi, t), TraceElementCommon_1.TraceElementCommon.LineTrace(this.hoi, PROFILE_KEY)) return this.hoi.HitResult
     }
     NEn(i) {
-        i.Entity.GetComponent(185).AddBuff(this.jk1, {
+        i.Entity.GetComponent(187).AddBuff(this.jk1, {
             InstigatorId: this.EIe.GetCreatureDataId(),
             Reason: "露帕特殊技能瞄准目标加Buff",
             PreMessageId: this.hBa?.MNc
         }), this.Opu = i
     }
     qpu() {
-        this.Opu?.Valid && (this.Opu.Entity.GetComponent(185)?.RemoveBuff(this.jk1, -1, "露帕特殊技能瞄准目标移除Buff", this.hBa?.MNc), this.Opu = void 0)
+        this.Opu?.Valid && (this.Opu.Entity.GetComponent(187)?.RemoveBuff(this.jk1, -1, "露帕特殊技能瞄准目标移除Buff", this.hBa?.MNc), this.Opu = void 0)
     }
 }
 exports.SpecialSkillLuPa = SpecialSkillLuPa;

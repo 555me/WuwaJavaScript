@@ -15,7 +15,7 @@ const RegisterComponent_1 = require("../../../../Core/Entity/RegisterComponent")
     VehicleAnimationComponent_1 = require("../Common/VehicleAnimationComponent");
 let MotorcycleAnimationComponent = class MotorcycleAnimationComponent extends VehicleAnimationComponent_1.VehicleAnimationComponent {
     OnStart() {
-        return super.OnStart(), this.Mesh.DoesSocketExist(VehicleAnimationComponent_1.VehicleAnimationComponent.CameraPosition) ? this.CameraPositionOffset.FromUeVector(this.Mesh.GetRefBoneComponentPosition(this.Mesh.GetSocketBoneName(VehicleAnimationComponent_1.VehicleAnimationComponent.CameraPosition))) : this.Mesh.DoesSocketExist(VehicleAnimationComponent_1.VehicleAnimationComponent.SeatProp01) && this.CameraPositionOffset.FromUeVector(this.Mesh.GetRefBoneComponentPosition(this.Mesh.GetSocketBoneName(VehicleAnimationComponent_1.VehicleAnimationComponent.SeatProp01))), this.Mesh.bUpdateChildTransInDelayComplete = !0, this.Entity.GetComponent(125)?.StartForceDisableAnimDelay(1), !0
+        return super.OnStart(), this.Mesh.DoesSocketExist(VehicleAnimationComponent_1.VehicleAnimationComponent.CameraPosition) ? this.CameraPositionOffset.FromUeVector(this.Mesh.GetRefBoneComponentPosition(this.Mesh.GetSocketBoneName(VehicleAnimationComponent_1.VehicleAnimationComponent.CameraPosition))) : this.Mesh.DoesSocketExist(VehicleAnimationComponent_1.VehicleAnimationComponent.SeatProp01) && this.CameraPositionOffset.FromUeVector(this.Mesh.GetRefBoneComponentPosition(this.Mesh.GetSocketBoneName(VehicleAnimationComponent_1.VehicleAnimationComponent.SeatProp01))), this.Mesh.bUpdateChildTransInDelayComplete = !0, this.Entity.GetComponent(127)?.StartForceDisableAnimDelay(1), !0
     }
     GetCameraPosition(t, e = FNameUtil_1.FNameUtil.EMPTY) {
         if (FNameUtil_1.FNameUtil.IsEmpty(e)) switch (this.CameraPositionType) {
@@ -30,5 +30,5 @@ let MotorcycleAnimationComponent = class MotorcycleAnimationComponent extends Ve
         } else t.DeepCopy(this.Mesh.D_GetSocketLocation(e))
     }
 };
-MotorcycleAnimationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(273)], MotorcycleAnimationComponent), exports.MotorcycleAnimationComponent = MotorcycleAnimationComponent;
+MotorcycleAnimationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(275)], MotorcycleAnimationComponent), exports.MotorcycleAnimationComponent = MotorcycleAnimationComponent;
 //# sourceMappingURL=MotorcycleAnimationComponent.js.map

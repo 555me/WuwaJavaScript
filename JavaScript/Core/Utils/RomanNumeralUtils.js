@@ -9,19 +9,19 @@ class RomanNumeralUtils {
         var e = RomanNumeralUtils.jz;
         e.Clear();
         let a = l;
-        for (const r of RomanNumeralUtils.L6g) {
+        for (const r of RomanNumeralUtils.tVg) {
             var t = Math.floor(a / r.Value);
             0 < t && (e.Append(r.Symbol.repeat(t)), a -= r.Value * t)
         }
         return e.ToString()
     }
     static del(l) {
-        return Number.isInteger(l) && 0 < l && l <= RomanNumeralUtils.w6g
+        return Number.isInteger(l) && 0 < l && l <= RomanNumeralUtils.iVg
     }
     static IsValidRange(l) {
         return this.del(l)
     }
-}(exports.RomanNumeralUtils = RomanNumeralUtils).jz = new StringBuilder_1.StringBuilder, RomanNumeralUtils.L6g = [{
+}(exports.RomanNumeralUtils = RomanNumeralUtils).jz = new StringBuilder_1.StringBuilder, RomanNumeralUtils.tVg = [{
     Value: 1e3,
     Symbol: "M"
 }, {
@@ -60,5 +60,5 @@ class RomanNumeralUtils {
 }, {
     Value: 1,
     Symbol: "I"
-}], RomanNumeralUtils.w6g = 3999;
+}], RomanNumeralUtils.iVg = 3999;
 //# sourceMappingURL=RomanNumeralUtils.js.map

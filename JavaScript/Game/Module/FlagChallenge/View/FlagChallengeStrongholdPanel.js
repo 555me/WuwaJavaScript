@@ -8,7 +8,7 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class FlagChallengeStrongholdPanel extends UiPanelBase_1.UiPanelBase {
     constructor(e, a) {
-        super(), this.LOe = void 0, this.KsC = void 0, this.LOe = e, this.KsC = a
+        super(), this.LOe = void 0, this.faC = void 0, this.LOe = e, this.faC = a
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -19,22 +19,22 @@ class FlagChallengeStrongholdPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        var e = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe).GetStrongholdData(this.KsC),
+        var e = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe).GetStrongholdData(this.faC),
             a = e.StrongholdConfig,
             s = a.MonsterLevel,
             a = (this.GetArtText(1).SetText(s.toString()), this.SetTextureByPath(a.MonsterIconPath, this.GetTexture(2)), this.GetSprite(3).SetUIActive(e.IsPass), ModelManager_1.ModelManager.FlagChallengeModel.GetLevelDiffType(this.LOe, s));
         switch (a) {
             case 0:
-                this.ZsC("T_EnemyFlagChallengeLevelGreenBg");
+                this.SaC("T_EnemyFlagChallengeLevelGreenBg");
                 break;
             case 1:
-                this.ZsC("T_EnemyFlagChallengeLevelYellowBg");
+                this.SaC("T_EnemyFlagChallengeLevelYellowBg");
                 break;
             case 2:
-                this.ZsC("T_EnemyFlagChallengeLevelRedBg")
+                this.SaC("T_EnemyFlagChallengeLevelRedBg")
         }
     }
-    ZsC(e) {
+    SaC(e) {
         e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);
         this.SetTextureByPath(e, this.GetTexture(0))
     }

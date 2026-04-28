@@ -37,8 +37,8 @@ class GameplayCueFixHook extends GameplayCueBase_1.GameplayCueBase {
         return this.rim().GetCurrentTargetEnterPortalCapture()
     }
     rim() {
-        var t = this.EntityHandle.Entity.GetComponent(107);
-        return t || this.EntityHandle.Entity.GetComponent(251)?.Driver?.GetComponent(107)
+        var t = this.EntityHandle.Entity.GetComponent(109);
+        return t || this.EntityHandle.Entity.GetComponent(253)?.Driver?.GetComponent(109)
     }
 }
 exports.GameplayCueFixHook = GameplayCueFixHook;

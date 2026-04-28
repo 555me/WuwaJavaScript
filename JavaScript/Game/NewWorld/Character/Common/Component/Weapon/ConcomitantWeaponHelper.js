@@ -28,7 +28,7 @@ class ConcomitantWeaponHelper {
         if (o) {
             o = o.CustomServerEntityIds;
             if (o && 0 !== o.length) {
-                var r = e.GetComponent(86);
+                var r = e.GetComponent(88);
                 if (r)
                     for (const t of o) this.Gpg(t, r)
             }

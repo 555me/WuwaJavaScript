@@ -13,11 +13,11 @@ class TsAnimNotifyStateSwitchNpcFaceExpression extends UE.KuroAnimNotifyState {
     }
     K2_NotifyBegin(t, e, s) {
         var t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity.GetComponent(200)) && (this.PlayExpressionHandle || (this.PlayExpressionHandle = t.ExpressionController.ChangeFaceForExpressionFromAnimNotify(this.FaceExpressionId)), !0)
+        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity.GetComponent(202)) && (this.PlayExpressionHandle || (this.PlayExpressionHandle = t.ExpressionController.ChangeFaceForExpressionFromAnimNotify(this.FaceExpressionId)), !0)
     }
     K2_NotifyEnd(t, e) {
         var t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity.GetComponent(200)) && (this.PlayExpressionHandle && (t.ExpressionController.ResetFaceForExpressionFromAnimNotify(this.PlayExpressionHandle), this.PlayExpressionHandle = 0), !0)
+        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity.GetComponent(202)) && (this.PlayExpressionHandle && (t.ExpressionController.ResetFaceForExpressionFromAnimNotify(this.PlayExpressionHandle), this.PlayExpressionHandle = 0), !0)
     }
     GetNotifyName() {
         return "切换Npc表情"

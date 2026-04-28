@@ -38,7 +38,7 @@ class BabelTowerHardLevelInfoView extends UiViewBase_1.UiViewBase {
                 for (; e.length < 3;) e.push(0);
                 this.joc.RoleList = e
             }
-        }, this.X4t = i => {
+        }, this.X4t = (i, e) => {
             for (let e = 0; e < ROLE_TEAM_SIZE; e++) this.joc.RoleList[e] = 0;
             for (let e = 0; e < i.length; e++) {
                 var t = i[e];

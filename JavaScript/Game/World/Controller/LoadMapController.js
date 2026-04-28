@@ -1,11 +1,11 @@
 "use strict";
 var __decorate = this && this.__decorate || function(o, e, a, r) {
-    var l, n = arguments.length,
-        t = n < 3 ? e : null === r ? r = Object.getOwnPropertyDescriptor(e, a) : r;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) t = Reflect.decorate(o, e, a, r);
+    var l, t = arguments.length,
+        n = t < 3 ? e : null === r ? r = Object.getOwnPropertyDescriptor(e, a) : r;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(o, e, a, r);
     else
-        for (var d = o.length - 1; 0 <= d; d--)(l = o[d]) && (t = (n < 3 ? l(t) : 3 < n ? l(e, a, t) : l(e, a)) || t);
-    return 3 < n && t && Object.defineProperty(e, a, t), t
+        for (var d = o.length - 1; 0 <= d; d--)(l = o[d]) && (n = (t < 3 ? l(n) : 3 < t ? l(e, a, n) : l(e, a)) || n);
+    return 3 < t && n && Object.defineProperty(e, a, n), n
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
@@ -21,7 +21,6 @@ const puerts_1 = require("puerts"),
     ResourceSystem_1 = require("../../../Core/Resource/ResourceSystem"),
     Rotator_1 = require("../../../Core/Utils/Math/Rotator"),
     MathUtils_1 = require("../../../Core/Utils/MathUtils"),
-    ResourceUpdateManager_1 = require("../../../Launcher/Update/ResourceDiffUpdate/ResourceUpdateManager"),
     EventCSharpBridge_1 = require("../../Common/Event/EventCSharpBridge"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../Common/Event/EventSystem"),
@@ -35,7 +34,6 @@ const puerts_1 = require("puerts"),
     UiManager_1 = require("../../Ui/UiManager"),
     ELoadingPhase_1 = require("../Define/ELoadingPhase"),
     TaskGraph_1 = require("../Task/TaskGraph"),
-    BaseConfigController_1 = require("../../../Launcher/BaseConfig/BaseConfigController"),
     VideoResUpdate_1 = require("../../../Launcher/DiffPatch/Update/VideoResUpdate");
 class LoadMapController extends ControllerBase_1.ControllerBase {
     static OnInit() {
@@ -59,7 +57,7 @@ class LoadMapController extends ControllerBase_1.ControllerBase {
         r.CreatePromise(), ControllerHolder_1.ControllerHolder.LoadingController.SetProgress(0, void 0, 1, !0), await ControllerHolder_1.ControllerHolder.GameModeController.OpenLoading()
     }
     static async CheckQuestResource() {
-        !BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip() && ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "开始检查可选下载资源"), await ControllerHolder_1.ControllerHolder.ResourceManagerController.CheckOptResDownload(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("QuestResource", 70, "完成检查可选下载资源"), !ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "加载场景:开始检查视频资源"), ModelManager_1.ModelManager.QuestResourceModel.NeedCheckQuestResourceWithoutFinishedQuest() && await ModelManager_1.ModelManager.QuestResourceModel.CheckQuestResource(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("QuestResource", 70, "加载场景:完成检查视频资源")
+        VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "加载场景:开始检查视频资源"), ModelManager_1.ModelManager.QuestResourceModel.NeedCheckQuestResource() && await ModelManager_1.ModelManager.QuestResourceModel.CheckQuestResource(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("QuestResource", 70, "加载场景:完成检查视频资源")
     }
     static AK1() {
         ControllerHolder_1.ControllerHolder.GameModeController.InitStreamingSources(), ModelManager_1.ModelManager.GameModeModel.DisableStreamingSources()
@@ -74,12 +72,12 @@ class LoadMapController extends ControllerBase_1.ControllerBase {
     static UK1() {
         Net_1.Net.ResumeAllNotifyCallback(), UiManager_1.UiManager.UnLockOpen(), LevelSequencePlayer_1.LevelSequencePlayer.SetBanned(!1), LguiEventSystemManager_1.LguiEventSystemManager.RefreshCurrentInputModule(), ControllerHolder_1.ControllerHolder.LoadingController.SetProgress(ELoadingPhase_1.OPENLEVEL_END_PROGRESS)
     }
-    static async LoadLevelInstanceAsync(l, o, n) {
+    static async LoadLevelInstanceAsync(l, o, t) {
         return new Promise((o, e) => {
             var a = (0, puerts_1.$ref)(!1);
             MathUtils_1.MathUtils.CommonTempVector.Reset(), MathUtils_1.MathUtils.CommonTempRotator.Reset();
             const r = UE.LevelStreamingDynamic.LoadLevelInstance(GlobalData_1.GlobalData.World, l, MathUtils_1.MathUtils.CommonTempVector.ToUeVectorOld(), MathUtils_1.MathUtils.CommonTempRotator.ToUeRotator(), a);
-            r.bInitiallyLoaded = !0, r.bInitiallyVisible = n, r.SetShouldBeLoaded(!0), r.SetShouldBeVisible(n), (0, puerts_1.$unref)(a) || (Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 72, "LoadMapController加载场景:加载失败"), e(new Error("LoadMapController加载场景"))), ModelManager_1.ModelManager.GameModeModel.LoadMapControllerDynamicStreamingLevels.has(ModelManager_1.ModelManager.GameModeModel.LastMapPath) || ModelManager_1.ModelManager.GameModeModel.LoadMapControllerDynamicStreamingLevels.set(ModelManager_1.ModelManager.GameModeModel.LastMapPath, new Set), ModelManager_1.ModelManager.GameModeModel.LoadMapControllerDynamicStreamingLevels.get(ModelManager_1.ModelManager.GameModeModel.LastMapPath)?.add(r), n ? r.OnLevelShown.Add(() => {
+            r.bInitiallyLoaded = !0, r.bInitiallyVisible = t, r.SetShouldBeLoaded(!0), r.SetShouldBeVisible(t), (0, puerts_1.$unref)(a) || (Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 72, "LoadMapController加载场景:加载失败"), e(new Error("LoadMapController加载场景"))), ModelManager_1.ModelManager.GameModeModel.LoadMapControllerDynamicStreamingLevels.has(ModelManager_1.ModelManager.GameModeModel.LastMapPath) || ModelManager_1.ModelManager.GameModeModel.LoadMapControllerDynamicStreamingLevels.set(ModelManager_1.ModelManager.GameModeModel.LastMapPath, new Set), ModelManager_1.ModelManager.GameModeModel.LoadMapControllerDynamicStreamingLevels.get(ModelManager_1.ModelManager.GameModeModel.LastMapPath)?.add(r), t ? r.OnLevelShown.Add(() => {
                 o(r), r.OnLevelShown.Clear()
             }) : o(r)
         })
@@ -100,9 +98,9 @@ class LoadMapController extends ControllerBase_1.ControllerBase {
                         l = new Array;
                     l.push(LoadMapController.LoadLevelInstanceAsync(ModelManager_1.ModelManager.GameModeModel.MapPath, !0, !0));
                     for (let o = 0, e = r.Num(); o < e; ++o) {
-                        var n = r.Get(o),
-                            t = n.GetWorldAssetPackageFName();
-                        Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 72, "LoadMapController加载场景:", ["levelName ", t], ["bShouldBeLoaded ", n.bShouldBeLoaded], ["bShouldBeVisible ", n.bShouldBeVisible]), "" !== t.toString() && l.push(LoadMapController.LoadLevelInstanceAsync(t.toString(), n.bShouldBeLoaded, n.bShouldBeVisible))
+                        var t = r.Get(o),
+                            n = t.GetWorldAssetPackageFName();
+                        Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 72, "LoadMapController加载场景:", ["levelName ", n], ["bShouldBeLoaded ", t.bShouldBeLoaded], ["bShouldBeVisible ", t.bShouldBeVisible]), "" !== n.toString() && l.push(LoadMapController.LoadLevelInstanceAsync(n.toString(), t.bShouldBeLoaded, t.bShouldBeVisible))
                     }
                     await Promise.all(l)
                 }
@@ -130,10 +128,10 @@ class LoadMapController extends ControllerBase_1.ControllerBase {
         if (0 !== e.length) {
             var a = new Array;
             for (const l of e) {
-                const n = l[0];
+                const t = l[0];
                 var r = l[1];
                 r.Promise.then(o => {
-                    o || Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 72, "LoadMapController加载场景:执行Controller预加载失败", ["Name", n])
+                    o || Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 72, "LoadMapController加载场景:执行Controller预加载失败", ["Name", t])
                 }), a.push(r.Promise)
             }
             await Promise.all(a), ControllerHolder_1.ControllerHolder.LoadingController.AddProgress(.1 * o, ELoadingPhase_1.PRELOAD_END_PROGRESS), ControllerHolder_1.ControllerHolder.LoadingController.SetProgress(ELoadingPhase_1.PRELOAD_END_PROGRESS)

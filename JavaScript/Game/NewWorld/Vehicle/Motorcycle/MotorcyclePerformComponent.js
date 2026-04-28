@@ -34,7 +34,11 @@ const UE = require("ue"),
     REMOVE_DITHER_ENTITY_DIST_SQUARED = 25e4;
 let MotorcyclePerformComponent = MotorcyclePerformComponent_1 = class MotorcyclePerformComponent extends VehiclePerformComponent_1.VehiclePerformComponent {
     constructor() {
-        super(...arguments), this.$zo = void 0, this.SetNoDriverFrame = 0, this._Jf = new Array, this.fhf = !1, this.ghf = new Map, this.Chf = new Array, this.k1h = -1, this.phf = 0, this.SUf = 0, this.HNf = 1, this.MUf = void 0, this.j4g = 0, this.DitherNpcRadius = MIN_NPC_DITHER_RADIUS, this.DitherDepthCurve = void 0, this.DitherCapsuleHalfHeight = 0, this.DitherCapsuleRadius = 0, this.DitherCapsuleRelativeTrans = Transform_1.Transform.Create(), this.CapsulePointA = Vector_1.Vector.Create(), this.CapsulePointB = Vector_1.Vector.Create(), this.DitherRemoveDistSquared = REMOVE_DITHER_ENTITY_DIST_SQUARED, this.PendingDitherActorSet = new Set, this.EnableDither = !1, this.OnComponentBeginOverlap = (t, e, i, s, r, h) => {
+        super(...arguments), this.$zo = void 0, this.SetNoDriverFrame = 0, this._Jf = new Array, this.fhf = !1, this.ghf = new Map, this.Chf = new Array, this.k1h = -1, this.phf = 0, this.SUf = 0, this.HNf = 1, this.MUf = void 0, this.f5g = 0, this.ntg = t => {
+            this.DrivingBuffActivating = !0
+        }, this.IVf = (t, e) => {
+            e || (this.DrivingBuffActivating = !1)
+        }, this.DitherNpcRadius = MIN_NPC_DITHER_RADIUS, this.DitherDepthCurve = void 0, this.DitherCapsuleHalfHeight = 0, this.DitherCapsuleRadius = 0, this.DitherCapsuleRelativeTrans = Transform_1.Transform.Create(), this.CapsulePointA = Vector_1.Vector.Create(), this.CapsulePointB = Vector_1.Vector.Create(), this.DitherRemoveDistSquared = REMOVE_DITHER_ENTITY_DIST_SQUARED, this.PendingDitherActorSet = new Set, this.EnableDither = !1, this.OnComponentBeginOverlap = (t, e, i, s, r, h) => {
             var o;
             e?.IsA(TsBaseCharacter_1.default.StaticClass()) && ((o = (e = e).GetEntityNoBlueprint()?.GetComponent(0))?.IsNpc() || o?.IsAnimal()) && this.PendingDitherActorSet.add(e)
         }
@@ -82,7 +86,7 @@ let MotorcyclePerformComponent = MotorcyclePerformComponent_1 = class Motorcycle
     }
     OnStart() {
         var t = super.OnStart(),
-            i = (this.$zo = this.Entity.GetComponent(258), this.InitMotorcycleDither(), this.Entity.GetComponent(247)?.Config?.Asset);
+            i = (this.$zo = this.Entity.GetComponent(260), this.InitMotorcycleDither(), this.Entity.GetComponent(249)?.Config?.Asset);
         if (i) {
             var s = i.常驻buffs;
             this._Jf.length = 0;
@@ -99,14 +103,17 @@ let MotorcyclePerformComponent = MotorcyclePerformComponent_1 = class Motorcycle
                 var o = i.时段buff.Get(t);
                 this.Chf.push([o.Threshold, Number(o.BuffId)])
             }
-            this.SUf = i.叠加速度衰减时间, this.MUf = i.叠加速度衰减曲线, this.HNf = i.载具速度叠加比例
+            this.SUf = i.叠加速度衰减时间, this.MUf = i.叠加速度衰减曲线, this.HNf = i.载具速度叠加比例, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.ntg), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.IVf)
         }
         return t
     }
+    OnEnd() {
+        return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.ntg), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.IVf), super.OnEnd()
+    }
     OnTick(t) {
-        if (super.OnTick(t), this.DrivingBuffActivating = !!this.Driver, this.Driver && ModelManager_1.ModelManager.TimeOfDayModel ? this.Hour = Math.floor(ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Hour) : this.Hour = -1, this.HandlePendingDitherActor(), this.j4g < Time_1.Time.Now) {
-            this.j4g = Time_1.Time.Now + 3e3;
-            for (var [, e] of this.PassengerInfoMap)(e.PassengerEntity?.GetComponent(124))?.Active || (e = e.PassengerEntity?.GetComponent(243)) && e.MotorCheckAndResetRelativeTransform()
+        if (super.OnTick(t), this.Driver && ModelManager_1.ModelManager.TimeOfDayModel ? this.Hour = Math.floor(ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Hour) : this.Hour = -1, this.HandlePendingDitherActor(), this.f5g < Time_1.Time.Now) {
+            this.f5g = Time_1.Time.Now + 3e3;
+            for (var [, e] of this.PassengerInfoMap)(e.PassengerEntity?.GetComponent(126))?.Active || (e = e.PassengerEntity?.GetComponent(245)) && e.MotorCheckAndResetRelativeTransform()
         }
     }
     OnSetDriver() {
@@ -115,7 +122,7 @@ let MotorcyclePerformComponent = MotorcyclePerformComponent_1 = class Motorcycle
     }
     RefreshSummonedEntity(t, e) {
         var i = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantMotorcycle);
-        i && (t = t.PassengerEntity?.CheckGetComponent(0)?.GetPlayerId()) && (ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.CheckGetComponent(238))?.UpdatePlayerFollowers([{
+        i && (t = t.PassengerEntity?.CheckGetComponent(0)?.GetPlayerId()) && (ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.CheckGetComponent(240))?.UpdatePlayerFollowers([{
             h5n: 666,
             F4n: e ? i.CreatureDataId : 0
         }])
@@ -136,7 +143,7 @@ let MotorcyclePerformComponent = MotorcyclePerformComponent_1 = class Motorcycle
     }
     SetDitherEnable(t, e) {
         var i, s;
-        this.EnableDither !== e && (this.EnableDither = e, this.SetDitherCollisionEnable(e), e || this.ResetAllPendingDitherActor(), i = this.CreatureData?.GetCreatureDataId(), s = t.PassengerEntity?.CheckGetComponent(0)?.GetCreatureDataId(), i && s ? e ? (ModelManager_1.ModelManager.CameraModel.DitherEntityGroups.Union(i, s), void 0 !== (e = this.Entity.CheckGetComponent(248)?.Actor?.DitherEffectController?.CurrentDitherValue) && t.PassengerEntity?.CheckGetComponent(3)?.Actor?.SetDitherEffect(e, 1)) : (ModelManager_1.ModelManager.CameraModel.DitherEntityGroups.Delete(i), ModelManager_1.ModelManager.CameraModel.DitherEntityGroups.Delete(s)) : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 72, "MotorcyclePerformComponent.SetDitherEnable: 载具或乘客不存在", ["vehicleCreatureDataId", i], ["passengerCreatureDataId", s]))
+        this.EnableDither !== e && (this.EnableDither = e, this.SetDitherCollisionEnable(e), e || this.ResetAllPendingDitherActor(), i = this.CreatureData?.GetCreatureDataId(), s = t.PassengerEntity?.CheckGetComponent(0)?.GetCreatureDataId(), i && s ? e ? (ModelManager_1.ModelManager.CameraModel.DitherEntityGroups.Union(i, s), void 0 !== (e = this.Entity.CheckGetComponent(250)?.Actor?.DitherEffectController?.CurrentDitherValue) && t.PassengerEntity?.CheckGetComponent(3)?.Actor?.SetDitherEffect(e, 1)) : (ModelManager_1.ModelManager.CameraModel.DitherEntityGroups.Delete(i), ModelManager_1.ModelManager.CameraModel.DitherEntityGroups.Delete(s)) : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 72, "MotorcyclePerformComponent.SetDitherEnable: 载具或乘客不存在", ["vehicleCreatureDataId", i], ["passengerCreatureDataId", s]))
     }
     SetDitherCollisionEnable(t) {
         var e;
@@ -150,7 +157,7 @@ let MotorcyclePerformComponent = MotorcyclePerformComponent_1 = class Motorcycle
         if (this.PendingDitherActorSet.size) {
             this.CalculateCapsuleTransform();
             var t, e, i = [];
-            for (const s of this.PendingDitherActorSet) s.IsValid() ? (t = (e = s.GetEntityNoBlueprint())?.GetComponent(2))?.Valid ? e.GetComponent(243)?.VehicleEntity === this.Entity || Vector_1.Vector.DistSquared(t.ActorLocationProxy, this.ActorComp.ActorLocationProxy) > this.DitherRemoveDistSquared ? (i.push(s), s.SetDitherEffect(1, 1)) : (e = this.CalcDitherValue(t), s.SetDitherEffect(e, 1)) : i.push(s) : i.push(s);
+            for (const s of this.PendingDitherActorSet) s.IsValid() ? (t = (e = s.GetEntityNoBlueprint())?.GetComponent(2))?.Valid ? e.GetComponent(245)?.VehicleEntity === this.Entity || Vector_1.Vector.DistSquared(t.ActorLocationProxy, this.ActorComp.ActorLocationProxy) > this.DitherRemoveDistSquared ? (i.push(s), s.SetDitherEffect(1, 1)) : (e = this.CalcDitherValue(t), s.SetDitherEffect(e, 1)) : i.push(s) : i.push(s);
             for (const r of i) this.PendingDitherActorSet.delete(r)
         }
     }
@@ -182,8 +189,8 @@ let MotorcyclePerformComponent = MotorcyclePerformComponent_1 = class Motorcycle
         e = super.TryEnter(t, e);
         return e && t.Id === Global_1.Global.BaseCharacter?.GetEntityIdNoBlueprint() && this.SendGetOnLogEvent(t), e
     }
-    TryEnterAtOnce(t, e, i = "") {
-        e = super.TryEnterAtOnce(t, e, i);
+    TryEnterAtOnce(t, e, i = "", s = !1) {
+        e = super.TryEnterAtOnce(t, e, i, s);
         return 0 < e && t.Id === Global_1.Global.BaseCharacter?.GetEntityIdNoBlueprint() && this.SendGetOnLogEvent(t), e
     }
     SendGetOnLogEvent(t) {
@@ -191,5 +198,5 @@ let MotorcyclePerformComponent = MotorcyclePerformComponent_1 = class Motorcycle
         t && ((e = new LogReportDefine_1.MotorSummonGetOnLogEvent).pos_x = t.ActorLocationProxy.X, e.pos_y = t.ActorLocationProxy.Y, e.pos_z = t.ActorLocationProxy.Z, e.operation_type = 2, LogReportController_1.LogReportController.LogReport(e))
     }
 };
-MotorcyclePerformComponent.DitherDebugMode = !1, MotorcyclePerformComponent = MotorcyclePerformComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(269)], MotorcyclePerformComponent), exports.MotorcyclePerformComponent = MotorcyclePerformComponent;
+MotorcyclePerformComponent.DitherDebugMode = !1, MotorcyclePerformComponent = MotorcyclePerformComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(271)], MotorcyclePerformComponent), exports.MotorcyclePerformComponent = MotorcyclePerformComponent;
 //# sourceMappingURL=MotorcyclePerformComponent.js.map

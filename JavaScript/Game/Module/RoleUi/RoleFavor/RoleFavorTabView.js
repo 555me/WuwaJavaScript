@@ -7,6 +7,7 @@ const UE = require("ue"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     CharacterNameDefines_1 = require("../../../NewWorld/Character/Common/CharacterNameDefines"),
     UiTabViewBase_1 = require("../../../Ui/Base/UiTabViewBase"),
@@ -97,8 +98,11 @@ class RoleFavorTabView extends UiTabViewBase_1.UiTabViewBase {
     RemoveEventListener() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateRoleFavorData, this.bl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleSystemChangeRole, this.bl)
     }
+    async OnBeforeStartAsync() {
+        await ControllerHolder_1.ControllerHolder.RoleController.SendRoleFavorListRequestAsync()
+    }
     OnStart() {
-        this.d1o = this.ExtraParams, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleFavorTabView"]) : RoleController_1.RoleController.SendRoleFavorListRequest()
+        this.d1o = this.ExtraParams, void 0 === this.d1o && Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleFavorTabView"])
     }
     OnBeforeShow() {
         this.PlayMontageStart(), this.BNe();

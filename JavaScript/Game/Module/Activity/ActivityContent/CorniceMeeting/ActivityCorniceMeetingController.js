@@ -25,10 +25,10 @@ class ActivityCorniceMeetingController extends ActivityControllerBase_1.Activity
         return "UiItem_AbnormalData"
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(28889, this.vSn)
+        Net_1.Net.Register(21450, this.vSn)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(28889)
+        Net_1.Net.UnRegister(21450)
     }
     OnCreateSubPageComponent(e) {
         return new ActivitySubViewCorniceMeeting_1.ActivitySubViewCorniceMeeting
@@ -50,8 +50,8 @@ class ActivityCorniceMeetingController extends ActivityControllerBase_1.Activity
             }
         });
         var t = new Protocol_1.Aki.Protocol.mem;
-        t.w6n = e, t.gem = r, Net_1.Net.Call(17186, t, e => {
-            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17186);
+        t.w6n = e, t.gem = r, Net_1.Net.Call(17977, t, e => {
+            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17977);
             else {
                 var t, r, i = this.GetCurrentActivityData();
                 for ([t, r] of o) {
@@ -64,8 +64,8 @@ class ActivityCorniceMeetingController extends ActivityControllerBase_1.Activity
     }
     static CorniceMeetingChallengeTransRequest(e) {
         var t = new Protocol_1.Aki.Protocol.Cf_;
-        t._ps = e, Net_1.Net.Call(21013, t, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21013)
+        t._ps = e, Net_1.Net.Call(18021, t, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18021)
         })
     }
 }(exports.ActivityCorniceMeetingController = ActivityCorniceMeetingController).ActivityId = 0;

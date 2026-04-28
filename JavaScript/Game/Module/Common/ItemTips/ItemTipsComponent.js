@@ -61,7 +61,8 @@ class ItemTipsComponentContentComponent extends UiPanelBase_1.UiPanelBase {
             [1, ItemTipsWeaponComponent_1.TipsWeaponComponent],
             [2, ItemTipsVisionComponent_1.TipsVisionComponent],
             [3, ItemTipsCharacterComponent_1.ItemTipsCharacterComponent],
-            [6, ItemTipsAbyssDangoComponent_1.ItemTipsAbyssDangoComponent]
+            [6, ItemTipsAbyssDangoComponent_1.ItemTipsAbyssDangoComponent],
+            [9, ItemTipsMaterialComponent_1.TipsMaterialComponent]
         ])
     }
     GetComponentByType(e) {
@@ -93,8 +94,13 @@ class ItemTipsComponentContentComponent extends UiPanelBase_1.UiPanelBase {
             [2, UE.UITexture],
             [3, UE.UINiagara],
             [4, UE.UIItem],
-            [5, UE.UIText]
+            [5, UE.UIText],
+            [6, UE.UITexture],
+            [7, UE.UIItem]
         ]
+    }
+    OnStart() {
+        this.GetTexture(1).SetUIActive(!1)
     }
     OnBeforeDestroy() {
         this.hxt.forEach((e, t) => {
@@ -112,13 +118,13 @@ class ItemTipsComponentContentComponent extends UiPanelBase_1.UiPanelBase {
         e.IsQualityByType ? i.SetUIActive(!1) : (t = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(e.QualityId), t = UE.Color.FromHex(t.DropColor), this.GetText(0).SetColor(t), LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.Title))
     }
     e01(e) {
-        var t, i = this.GetUiNiagara(3),
-            s = (i.DeactivateSystem(), this.GetTexture(1));
-        e.IsQualityByType ? s.SetUIActive(!1) : (t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_TipsQualityTypeLevel" + e.QualityId), e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemQualityConfig(e.QualityId).QualityColor, e = UE.Color.FromHex(e), i.SetColor(e), i.ActivateSystem(!0), this.SetTextureByPath(t, s))
+        var t = this.GetItem(7);
+        e.IsQualityByType ? t.SetUIActive(!1) : (e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemQualityConfig(e.QualityId), e = UE.Color.FromHex(e.ItemTipsEffectColor), t.SetColor(e), t.SetUIActive(!0))
     }
     t01(e) {
-        var t = this.GetTexture(2);
-        e.IsIconByType ? t.SetUIActive(!1) : (t.SetUIActive(!0), this.SetItemIcon(t, e.ConfigId))
+        this.GetTexture(2).SetUIActive(!1), this.GetTexture(6).SetUIActive(!1);
+        let t = this.GetTexture(2);
+        e.IsShowIconBig() && (t = this.GetTexture(6)), e.IsIconByType ? t.SetUIActive(!1) : (t.SetUIActive(!0), this.SetItemIcon(t, e.ConfigId))
     }
     uxt(e) {
         var t = this.GetText(5);

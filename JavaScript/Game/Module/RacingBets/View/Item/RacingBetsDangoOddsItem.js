@@ -12,7 +12,7 @@ class RacingBetsDangoOddsItem extends GridProxyAbstract_1.GridProxyAbstract {
         super(...arguments), this.Oxc = void 0, this.qxc = void 0, this.kqe = () => {
             this.qxc(this.Oxc)
         }, this.A5e = () => 1 !== this.GetExtendToggle(0)?.GetToggleState(), this.st1 = () => {
-            this.GetText(1).SetText((this.Oxc.Odds / 100).toString())
+            0 === this.Oxc.Odds ? this.GetText(1).SetText("-") : this.GetText(1).SetText((this.Oxc.Odds / 100).toString())
         }
     }
     OnRegisterComponent() {
@@ -20,7 +20,9 @@ class RacingBetsDangoOddsItem extends GridProxyAbstract_1.GridProxyAbstract {
             [0, UE.UIExtendToggle],
             [1, UE.UIText],
             [2, UE.UITexture],
-            [3, UE.UIItem]
+            [3, UE.UIItem],
+            [4, UE.UIItem],
+            [5, UE.UIItem]
         ], this.BtnBindInfo = [
             [0, this.kqe]
         ]
@@ -31,28 +33,34 @@ class RacingBetsDangoOddsItem extends GridProxyAbstract_1.GridProxyAbstract {
     OnBeforeShow() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRacingBetsDangoOddsUpdate, this.st1)
     }
-    Refresh(e, t, s) {
-        this.Oxc = e;
-        e = DangoManager_1.DangoManager.GetDangoData(this.Oxc.DangoId);
-        this.GetText(1).SetText((this.Oxc.Odds / 100).toString()), this.SetTextureShowUntilLoaded(e.Icon, this.GetTexture(2)), this.Gxc(t)
+    Refresh(t, e, s) {
+        this.Oxc = t;
+        t = DangoManager_1.DangoManager.GetDangoData(this.Oxc.DangoId);
+        0 === this.Oxc.Odds ? this.GetText(1).SetText("-") : this.GetText(1).SetText((this.Oxc.Odds / 100).toString());
+        const i = this.GetTexture(2);
+        this.SetTextureShowUntilLoaded(t.Icon, i, () => {
+            i.SetSizeFromTexture()
+        });
+        t = this.Oxc.IsAbuDango ?? !1;
+        this.GetItem(4).SetUIActive(!t), this.GetItem(5).SetUIActive(t), this.Gxc(e)
     }
     OnBeforeHide() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsDangoOddsUpdate, this.st1)
     }
-    RefreshOddsDango(e) {
-        this.GetItem(3).SetUIActive(e === this.Oxc.DangoId)
+    RefreshOddsDango(t) {
+        this.GetItem(3).SetUIActive(t === this.Oxc.DangoId)
     }
-    OnSelected(e) {
+    OnSelected(t) {
         this.Gxc(!0)
     }
-    OnDeselected(e) {
+    OnDeselected(t) {
         this.Gxc(!1)
     }
-    Gxc(e) {
-        this.GetExtendToggle(0).SetToggleStateForce(e ? 1 : 0)
+    Gxc(t) {
+        this.GetExtendToggle(0).SetToggleStateForce(t ? 1 : 0)
     }
-    BindClickGearItemCallBack(e) {
-        this.qxc = e
+    BindClickGearItemCallBack(t) {
+        this.qxc = t
     }
 }
 exports.RacingBetsDangoOddsItem = RacingBetsDangoOddsItem;

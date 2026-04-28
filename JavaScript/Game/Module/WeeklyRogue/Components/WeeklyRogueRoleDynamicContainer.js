@@ -20,9 +20,9 @@ class WeeklyRogueRoleDynamicContainer extends UiPanelBase_1.UiPanelBase {
                 t = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet,
                 r = e.Data;
             if (0 === e.State) {
-                for (const o of i)
-                    if (o[1] === r) {
-                        i.delete(o[0]), t.delete(r.GetDataId());
+                for (const s of i)
+                    if (s[1] === r) {
+                        i.delete(s[0]), t.delete(r.GetDataId());
                         break
                     }
             } else if (1 === e.State)
@@ -50,6 +50,10 @@ class WeeklyRogueRoleDynamicContainer extends UiPanelBase_1.UiPanelBase {
     }
     Refresh() {
         this.Pe.IsTitleType ? this.mGe(this.Pe) : this.tFe?.RefreshWithoutDataSync()
+    }
+    RefreshRoleByRoleId(i) {
+        var e, t, r, s;
+        !this.Pe.IsTitleType && this.tFe && (e = this.Pe.DataList?.find(e => e.GetDataId() === i)) && (t = this.tFe.GetLayoutItemByKey(i)) && (r = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(i), s = this.Pe.DataList.indexOf(e), t.Refresh(e, r, s))
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [

@@ -4,8 +4,10 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.TaskMarkItem = void 0;
 const Log_1 = require("../../../../../Core/Common/Log"),
     CommonParamById_1 = require("../../../../../Core/Define/ConfigCommon/CommonParamById"),
+    MultiTextLang_1 = require("../../../../../Core/Define/ConfigQuery/MultiTextLang"),
     Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     Vector_1 = require("../../../../../Core/Utils/Math/Vector"),
+    StringUtils_1 = require("../../../../../Core/Utils/StringUtils"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
@@ -31,7 +33,13 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem {
         this.sRi !== t && (this.sRi = t) && 1 === this.MapType && (this.aRi = !1)
     }
     IsMultiMap() {
-        return !1
+        return 0 !== this.GetMultiMapId()
+    }
+    GetMultiMapId() {
+        return ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigByAreaId(this.TrackAreaId)?.Id ?? 0
+    }
+    LocateInGround() {
+        return 0 === this.GetMultiMapId()
     }
     get InstanceDungeonId() {
         var t = this.ServerMarkInfo.InstanceDungeonId,
@@ -76,7 +84,17 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem {
         this.UpdateItemIsInDistance(t), this.UpdateVisibleRelativeState(), this.hRi(t)
     }
     GetTitleText() {
-        if (this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest) return ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.TreeConfigId)?.Name
+        var t = ModelManager_1.ModelManager.QuestNewModel;
+        if (this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest) {
+            var e = t.GetQuestName(this.TreeConfigId);
+            if (!StringUtils_1.StringUtils.IsEmpty(e)) return e
+        }
+        e = this.ServerMarkInfo.InstanceDungeonId;
+        if (e) {
+            e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e), e = t.GetQuestConfig(e?.RelatedQuestId ?? 0);
+            if (e?.TidName) return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.TidName) ?? void 0
+        }
+        if (this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest) return t.GetQuestNameFromConfig(this.TreeConfigId)
     }
     lRi(t) {
         this.nRi || (this.nRi = Vector_1.Vector.DistSquared2D(t, this.WorldPosition))
@@ -94,13 +112,13 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem {
         this._Ri(t), this.nRi = void 0
     }
     CheckCanShowView() {
-        return this.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest ? this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay && this.InstanceDungeonId === HonamiStoryDefine_1.HONAMI_DUNGEON_ID || 1 === this.MapType : !(!this.Ywg && this.Tree?.GetBlackBoard()?.IsBindingLevelPlayTrack || "number" == typeof this.TrackTarget && !ModelManager_1.ModelManager.CreatureModel.CheckEntityVisible(this.TrackTarget) || !this.CanShowInDistance && !this.IsTracked)
+        return this.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest ? this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay && this.InstanceDungeonId === HonamiStoryDefine_1.HONAMI_DUNGEON_ID || (this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeInst ? 1 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.InstanceDungeonId)?.DungeonMapTrackSwitch : 1 === this.MapType) : !(!this.Ywg && this.Tree?.GetBlackBoard()?.IsBindingLevelPlayTrack || "number" == typeof this.TrackTarget && !ModelManager_1.ModelManager.CreatureModel.CheckEntityVisible(this.TrackTarget) || !this.CanShowInDistance && !this.IsTracked)
     }
     IsTracking() {
         var t = this.TreeConfigId,
             e = this.NodeId;
         let i = !1;
-        return i = 0 !== e && 2 === this.MapType ? ModelManager_1.ModelManager.QuestNewModel.IsTrackingQuest(t) : ModelManager_1.ModelManager.TrackModel.IsTracking(this.TrackSource, this.MarkId)
+        return i = 0 !== e && 2 === this.MapType ? 0 !== (e = (ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(this.InstanceDungeonId ?? 0))?.RelatedQuestId ?? 0) ? ModelManager_1.ModelManager.QuestNewModel.IsTrackingQuest(e) : ModelManager_1.ModelManager.QuestNewModel.IsTrackingQuest(t) : ModelManager_1.ModelManager.TrackModel.IsTracking(this.TrackSource, this.MarkId)
     }
     hRi(t) {
         var e, i;

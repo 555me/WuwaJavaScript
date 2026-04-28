@@ -27,7 +27,7 @@ class AnimNotifyStateGhost extends UE.KuroAnimNotifyState {
         let r = this.EffectDataAssetRef.ToAssetPathName();
         i instanceof TsBaseCharacter_1.default ? (f.EntityId = i.GetEntityIdNoBlueprint(), r = i.CharacterActorComponent?.GetReplaceEffect(r) ?? r) : i instanceof TsBaseVehicle_1.default && (f.EntityId = i.GetEntityIdNoBlueprint(), r = i.VehicleActorComponent?.GetReplaceEffect(r) ?? r), f.SkeletalMeshComp = t, f.SpawnRate = this.SpawnRate, f.UseSpawnRate = this.UseSpawnRate, f.SpawnInterval = this.SpawnInterval, f.GhostLifeTime = this.GhostLifeTime, f.SourceObject = i;
         f = EffectSystem_1.EffectSystem.SpawnEffect(i, new UE.TransformDouble(new UE.Rotator, i.D_K2_GetActorLocation(), new UE.VectorDouble(1, 1, 1)), r, "[AnimNotifyStateGhost.K2_NotifyBegin]", f, 0);
-        return i instanceof TsBaseCharacter_1.default && (i = i.CharacterActorComponent?.Entity?.GetComponent(316))?.Valid && i.AddEffect(f), f && EffectSystem_1.EffectSystem.IsValid(f) && (EffectSystem_1.EffectSystem.SetEffectNotRecord(f, !0), this.EffectHandleMap.set(t, f)), !1
+        return i instanceof TsBaseCharacter_1.default && (i = i.CharacterActorComponent?.Entity?.GetComponent(320))?.Valid && i.AddEffect(f), f && EffectSystem_1.EffectSystem.IsValid(f) && (EffectSystem_1.EffectSystem.SetEffectNotRecord(f, !0), this.EffectHandleMap.set(t, f)), !1
     }
     K2_NotifyEnd(t, e) {
         var s = this.EffectHandleMap.get(t);

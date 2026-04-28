@@ -63,7 +63,7 @@ class VehicleRideSharingInfo {
 exports.VehicleRideSharingInfo = VehicleRideSharingInfo;
 class VehiclePassengerInfo {
     constructor() {
-        this.VehicleEntity = void 0, this.PassengerEntity = void 0, this.VehicleType = "Gongduola", this.IsDriver = !1, this.Seat = -1, this.ExitType = 0
+        this.VehicleEntity = void 0, this.PassengerEntity = void 0, this.VehicleType = "Gongduola", this.IsDriver = !1, this.Seat = -1, this.ExitType = 0, this.IsLeaving = !1
     }
     IsRolePassenger(e = !1) {
         var t = this.PassengerEntity?.GetComponent(3);

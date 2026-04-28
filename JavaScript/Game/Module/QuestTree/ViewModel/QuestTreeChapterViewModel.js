@@ -7,7 +7,7 @@ const TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
     QuestTreeNodeLocatingHelper_1 = require("../View/ChapterView/QuestTreeNodeLocatingHelper");
 class QuestTreeChapterViewModel {
     constructor() {
-        this.l_m = !1, this.ZDd = [], this.eUd = [], this.Orm = [], this.MaxToggleHeight = 0, this.SelectedData = void 0, this.LocatingHelper = void 0, this.NodeHeightDeltaMap = new Map, this.View = void 0
+        this.l_m = !1, this.ZDd = [], this.eUd = [], this.Orm = [], this.MaxToggleHeight = 0, this.SelectedData = void 0, this.LocatingHelper = void 0, this.NodeHeightDeltaMap = new Map, this.View = void 0, this.LastSelectedDataCache = void 0
     }
     get OverrideLockReasonGoto() {
         return !!this.View && this.l_m
@@ -38,7 +38,7 @@ class QuestTreeChapterViewModel {
         this.Clear(), this.View = void 0
     }
     Clear() {
-        this.ZDd.length = 0, this.eUd.length = 0, this.Orm.length = 0, this.SelectedData = void 0, this.LocatingHelper && (this.LocatingHelper.Clear(), this.LocatingHelper = void 0)
+        this.ZDd.length = 0, this.eUd.length = 0, this.Orm.length = 0, this.SelectedData = void 0, this.LastSelectedDataCache = void 0, this.LocatingHelper && (this.LocatingHelper.Clear(), this.LocatingHelper = void 0)
     }
     AddOnSelectedDataChange(e) {
         this.ZDd.push(e)
@@ -47,7 +47,7 @@ class QuestTreeChapterViewModel {
         e = this.ZDd.indexOf(e); - 1 !== e && this.ZDd.splice(e, 1)
     }
     SelectData(e) {
-        this.SelectedData = e, this.tUd()
+        (this.SelectedData = e) && (this.LastSelectedDataCache = e), this.tUd()
     }
     AddOnLocatingNode(e) {
         this.eUd.push(e)
@@ -60,6 +60,9 @@ class QuestTreeChapterViewModel {
     }
     RecordHeightBalanceValue(e, t, i) {
         this.NodeHeightDeltaMap.set(e, [t, i])
+    }
+    RemoveHeightBalanceValue(e) {
+        this.NodeHeightDeltaMap.delete(e)
     }
     RecordToggleHeight(e) {
         e > this.MaxToggleHeight && (this.MaxToggleHeight = e)

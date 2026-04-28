@@ -100,7 +100,7 @@ class TsBaseCharacter extends UE.BaseCharacter {
                 EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveRoll, e);
                 break;
             case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_KITE:
-                this.CharacterActorComponent?.Entity.GetComponent(41)?.KiteMove(e);
+                this.CharacterActorComponent?.Entity.GetComponent(43)?.KiteMove(e);
                 break;
             case CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_RAIL_SLIDE:
                 EventSystem_1.EventSystem.EmitWithTarget(this.CharacterActorComponent.Entity, EventDefine_1.EEventName.CustomMoveRailSlide, e);

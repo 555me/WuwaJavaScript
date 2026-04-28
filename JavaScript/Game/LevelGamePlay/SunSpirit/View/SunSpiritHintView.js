@@ -55,7 +55,7 @@ class SunSpiritHintView extends UiPanelBase_1.UiPanelBase {
     }
     J0f() {
         var t = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint();
-        if (t?.Valid) return t?.GetComponent(107)?.GetSunSpiritLauncherUiTarget()
+        if (t?.Valid) return t?.GetComponent(109)?.GetSunSpiritLauncherUiTarget()
     }
     X0f() {
         this.Y0f <= 0 && (this.Y0f = 0), 0 < this.Y0f || this.J0f() ? this.RootItem?.IsUIActiveSelf() || (this.mDg(), this.Q0f()) : this.RootItem?.IsUIActiveSelf() && this.fDg()

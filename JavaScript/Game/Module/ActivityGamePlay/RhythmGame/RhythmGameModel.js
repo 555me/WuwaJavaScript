@@ -8,13 +8,13 @@ const ModelBase_1 = require("../../../../Core/Framework/ModelBase"),
     EventSystem_1 = require("../../../Common/Event/EventSystem");
 class RhythmGameModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.ForceTargetActor = void 0, this.CurSplineComponent = void 0, this.SplineLocation = Vector_1.Vector.Create(), this.RhythmGameConfig = void 0, this.OnRoadMode = !1, this.n_C = 0, this.FeverCeiling = 0, this.s_C = []
+        super(...arguments), this.ForceTargetActor = void 0, this.CurSplineComponent = void 0, this.SplineLocation = Vector_1.Vector.Create(), this.RhythmGameConfig = void 0, this.OnRoadMode = !1, this.PfC = 0, this.FeverCeiling = 0, this.AfC = []
     }
     get CurSpeedLevelConfigIndex() {
-        return this.n_C
+        return this.PfC
     }
     set CurSpeedLevelConfigIndex(e) {
-        this.n_C !== e && (this.n_C = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmGameSpeedLevelConfigIndexChanged, e))
+        this.PfC !== e && (this.PfC = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmGameSpeedLevelConfigIndexChanged, e))
     }
     JV() {
         this.ForceTargetActor = void 0, this.CurSplineComponent = void 0, this.RhythmGameConfig = void 0
@@ -32,11 +32,11 @@ class RhythmGameModel extends ModelBase_1.ModelBase {
         if (!(e < 0)) return this.RhythmGameConfig.SpeedLevelConfig.Get(e)
     }
     GetScoreMultiplierByLevel(e) {
-        return this.s_C[e] ?? 1
+        return this.AfC[e] ?? 1
     }
     InitializeScoreMultipliers() {
         var e = this.RhythmGameConfig?.Config;
-        e ? (e = e.HiddenScore, this.s_C = e ? [e.Level1ScoreMultiplier, e.Level2ScoreMultiplier, e.Level3ScoreMultiplier, e.Level4ScoreMultiplier, e.Level5ScoreMultiplier] : [1, 1, 1, 1, 1]) : this.s_C = [1, 1, 1, 1, 1]
+        e ? (e = e.HiddenScore, this.AfC = e ? [e.Level1ScoreMultiplier, e.Level2ScoreMultiplier, e.Level3ScoreMultiplier, e.Level4ScoreMultiplier, e.Level5ScoreMultiplier] : [1, 1, 1, 1, 1]) : this.AfC = [1, 1, 1, 1, 1]
     }
 }
 exports.RhythmGameModel = RhythmGameModel, exports.rhythmGameHitResultTexture = {

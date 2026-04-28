@@ -69,13 +69,13 @@ class SceneItemSplineMoveAtDynamicSpeedEditableParam {
 exports.SceneItemSplineMoveAtDynamicSpeedEditableParam = SceneItemSplineMoveAtDynamicSpeedEditableParam;
 let SceneItemMoveComponent = class SceneItemMoveComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.ActorComp = void 0, this.o4o = void 0, this.Nln = void 0, this.Oln = void 0, this.EIe = void 0, this.U4u = void 0, this.CZu = 0, this.kln = !1, this.ZPl = !1, this.Anr = Vector_1.Vector.Create(), this.Fln = [], this._ii = 1, this._ae = Vector_1.Vector.Create(), this.Due = Vector_1.Vector.Create(), this.Vln = Vector_1.Vector.Create(), this.Hln = -0, this.jln = !1, this.Wln = !1, this.H7u = !1, this.ued = () => {
+        super(...arguments), this.ActorComp = void 0, this.o4o = void 0, this.Nln = void 0, this.Oln = void 0, this.EIe = void 0, this.Lie = void 0, this.U4u = void 0, this.CZu = 0, this.kln = !1, this.ZPl = !1, this.Anr = Vector_1.Vector.Create(), this.Fln = [], this._ii = 1, this._ae = Vector_1.Vector.Create(), this.Due = Vector_1.Vector.Create(), this.Vln = Vector_1.Vector.Create(), this.Hln = -0, this.jln = !1, this.Wln = !1, this.H7u = !1, this.ued = () => {
             this.o4o?.IsValid() && this.o4o.IsMoving(!0) && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "当前SceneItem移动时被删除，保底停止移动", ["EntityId", this.Entity.Id], ["PbDataId", this.EIe?.GetPbDataId()]), this.StopMove(!0))
         }, this.pZu = e => {
             this.vZu(e)
         }, this.Xd_ = [], this.yZu = () => {
             var e = this.CZu;
-            this.CZu = 0, 1 === e ? this.SZu() : 2 === e && this.MZu()
+            this.CZu = 0, this.Lie?.RemoveTag(-1837945403), 1 === e ? this.SZu() : 2 === e && this.MZu()
         }, this.SZu = () => {
             this.ActorComp?.ResetAllCachedTime(), this.EZu(), this.IZu(), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemMoveStopped, this.Entity)
         }, this.MZu = () => {
@@ -83,7 +83,7 @@ let SceneItemMoveComponent = class SceneItemMoveComponent extends EntityComponen
         }, this.Nbu = [], this.Fbu = []
     }
     static get Dependencies() {
-        return [215, 0]
+        return [217, 0]
     }
     get IsMovingPrepareCompleted() {
         return this.Wln
@@ -108,7 +108,7 @@ let SceneItemMoveComponent = class SceneItemMoveComponent extends EntityComponen
     }
     OnStart() {
         var e;
-        return this.ActorComp = this.Entity.GetComponent(215), this.Nln = this.Entity.GetComponent(169), this.Oln = this.Entity.GetComponent(141), this.U4u = this.Entity.GetComponent(326), this.Nln?.SetEnableMovementSync(!1, "SceneItemMoveComponent OnStart"), this.EIe && this.EIe.GetPbEntityInitData() && (this.Entity.GameBudgetConfig.GroupName.op_Equality(FNameUtil_1.FNameUtil.GetDynamicFName("MoveSceneItemEntity")) && (this.H7u = !0), Info_1.Info.EnableForceTick || (this.o4o = this.ActorComp.Owner.GetComponentByClass(UE.KuroSceneItemMoveComponent.StaticClass()), this.o4o?.IsValid() || (this.o4o = this.ActorComp.Owner.AddComponentByClass(UE.KuroSceneItemMoveComponent.StaticClass(), !1, new UE.Transform, !1)), this.o4o.Kuro_SetGravityDirect(this.ActorComp.ActorGravityDirectProxy.ToUeVectorOld()), this.o4o.SetTickingMoveEnable(!1), this.TZu(this.pZu), this.Qbu(this.yZu), this.H7u && this.o4o.SetKuroOnlyTickOutside(!0), (e = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(this.Entity.Id)) && !EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.RemoveEntity, this.ued) && EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, e, EventDefine_1.EEventName.RemoveEntity, this.ued), ModelManager_1.ModelManager.AvoidanceModel.UseRVOAvoidance && (this.o4o.SetAvoidanceGroupMask(ModelManager_1.ModelManager.AvoidanceModel.SceneItemAvoidanceGroupMask), this.o4o.SetGroupsToAvoidMask(ModelManager_1.ModelManager.AvoidanceModel.SceneItemGroupsToAvoidMask), this.o4o.AvoidanceRadius = ModelManager_1.ModelManager.AvoidanceModel.SceneItemAvoidanceRadius, this.o4o.SetAvoidanceEnabled(!0)))), !0
+        return this.ActorComp = this.Entity.GetComponent(217), this.Nln = this.Entity.GetComponent(171), this.Oln = this.Entity.GetComponent(143), this.Lie = this.Entity.GetComponent(220), this.U4u = this.Entity.GetComponent(330), this.Nln?.SetEnableMovementSync(!1, "SceneItemMoveComponent OnStart"), this.EIe && this.EIe.GetPbEntityInitData() && (this.Entity.GameBudgetConfig.GroupName.op_Equality(FNameUtil_1.FNameUtil.GetDynamicFName("MoveSceneItemEntity")) && (this.H7u = !0), Info_1.Info.EnableForceTick || (this.o4o = this.ActorComp.Owner.GetComponentByClass(UE.KuroSceneItemMoveComponent.StaticClass()), this.o4o?.IsValid() || (this.o4o = this.ActorComp.Owner.AddComponentByClass(UE.KuroSceneItemMoveComponent.StaticClass(), !1, new UE.Transform, !1)), this.o4o.Kuro_SetGravityDirect(this.ActorComp.ActorGravityDirectProxy.ToUeVectorOld()), this.o4o.SetTickingMoveEnable(!1), this.TZu(this.pZu), this.Qbu(this.yZu), this.H7u && this.o4o.SetKuroOnlyTickOutside(!0), (e = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(this.Entity.Id)) && !EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.RemoveEntity, this.ued) && EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, e, EventDefine_1.EEventName.RemoveEntity, this.ued), ModelManager_1.ModelManager.AvoidanceModel.UseRVOAvoidance && (this.o4o.SetAvoidanceGroupMask(ModelManager_1.ModelManager.AvoidanceModel.SceneItemAvoidanceGroupMask), this.o4o.SetGroupsToAvoidMask(ModelManager_1.ModelManager.AvoidanceModel.SceneItemGroupsToAvoidMask), this.o4o.AvoidanceRadius = ModelManager_1.ModelManager.AvoidanceModel.SceneItemAvoidanceRadius, this.o4o.SetAvoidanceEnabled(!0)))), !0
     }
     OnEnd() {
         return this.o4o?.IsValid() && (this.bZu(this.pZu), this.jbu(this.yZu)), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), !0
@@ -163,7 +163,7 @@ let SceneItemMoveComponent = class SceneItemMoveComponent extends EntityComponen
             X: e.TargetPosData.X,
             Y: e.TargetPosData.Y,
             Z: e.TargetPosData.Z
-        }, t.M0a.g0a = e.MoveTime, t.M0a.f0a = e.StayTime, t.M0a.v0a = e.MaxSpeed, t.M0a.p0a = e.Acceleration, Net_1.Net.Call(20849, t, e => {})
+        }, t.M0a.g0a = e.MoveTime, t.M0a.f0a = e.StayTime, t.M0a.v0a = e.MaxSpeed, t.M0a.p0a = e.Acceleration, Net_1.Net.Call(16436, t, e => {})
     }
     HandleMoveToTarget(e) {
         e = new MoveTarget({
@@ -185,7 +185,7 @@ let SceneItemMoveComponent = class SceneItemMoveComponent extends EntityComponen
     StartSplineMoveAtConstantTimeImplement(e, t, i = !0) {
         if (this.EIe?.GetRemoveState()) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "SceneItemMoveComponent 样条移动(ConstantTime)开始失败，Entity已删除", ["EntityId", this.Entity.Id], ["PbDataId", this.EIe.GetPbDataId()]), !1;
         if (!this.o4o.StartMoveWithSplineAtConstantTime(e.Spline, e.IsRepeat, e.IsCycle, e.IsKeepLookAt, e.TimeSec, e.TimeDisCurve, e.StartTimeOffset, e.StartDis, e.EndDis)) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "SceneItemMoveComponent 样条移动(ConstantTime)开始失败", ["EntityId", this.Entity.Id], ["PbDataId", this.EIe?.GetPbDataId()]), !1;
-        if (this.jln = !0, this.kln = i, this.Nln?.SetEnableMovementSync(i, "SceneItemMoveComponent StartPatrolAtConstantTime"), this.CZu = 2, t) {
+        if (this.jln = !0, this.kln = i, this.Nln?.SetEnableMovementSync(i, "SceneItemMoveComponent StartPatrolAtConstantTime"), this.CZu = 2, this.Lie?.AddTag(-1837945403), t) {
             const n = () => {
                 this.RemoveStopMoveCallback(n), t()
             };
@@ -196,7 +196,7 @@ let SceneItemMoveComponent = class SceneItemMoveComponent extends EntityComponen
     StartSplineMoveAtDynamicSpeedImplement(e, t, i = !0) {
         if (this.EIe?.GetRemoveState()) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "SceneItemMoveComponent 样条移动(DynamicSpeed)开始失败，Entity已删除", ["EntityId", this.Entity.Id], ["PbDataId", this.EIe.GetPbDataId()]), !1;
         if (!this.o4o.StartMoveWithSplineAtDynamicSpeed(e.Spline, e.MaxMoveTimes, e.IsCycle, e.IsKeepLookAt, e.InitSpeed, e.Acceleration, e.TargetSpeed, e.StartDis, e.EndDis)) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "SceneItemMoveComponent 样条移动(DynamicSpeed)开始失败", ["EntityId", this.Entity.Id], ["PbDataId", this.EIe?.GetPbDataId()]), !1;
-        if (this.jln = !0, this.kln = i, this.Nln?.SetEnableMovementSync(i, "SceneItemMoveComponent StartPatrolAtDynamicSpeed"), this.CZu = 2, t) {
+        if (this.jln = !0, this.kln = i, this.Nln?.SetEnableMovementSync(i, "SceneItemMoveComponent StartPatrolAtDynamicSpeed"), this.CZu = 2, this.Lie?.AddTag(-1837945403), t) {
             const n = () => {
                 this.RemoveStopMoveCallback(n), t()
             };
@@ -338,5 +338,5 @@ let SceneItemMoveComponent = class SceneItemMoveComponent extends EntityComponen
 `), e
     }
 };
-SceneItemMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(139)], SceneItemMoveComponent), exports.SceneItemMoveComponent = SceneItemMoveComponent;
+SceneItemMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(141)], SceneItemMoveComponent), exports.SceneItemMoveComponent = SceneItemMoveComponent;
 //# sourceMappingURL=SceneItemMoveComponent.js.map

@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.CoopLevelToggleItem = void 0;
 const UE = require("ue"),
+    Protocol_1 = require("../../../../../../Core/Define/Net/Protocol"),
     EventDefine_1 = require("../../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
@@ -15,7 +16,7 @@ class CoopLevelToggleItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.Data = void 0, this.P1f = void 0, this.x1_ = void 0, this.A1f = () => {
             this.P1f && this.P1f(this.Data)
-        }, this.Lke = () => !!this.x1_ && this.x1_(this.Data.Level), this.OgC = e => {
+        }, this.Lke = () => !!this.x1_ && this.x1_(this.Data.Level), this.F0C = e => {
             this.Data?.LevelId === e ? (this.fPi(), ControllerHolder_1.ControllerHolder.UiNavigationNewController?.SetNavigationFocusForView(this.RootItem, !0, !0)) : this.JVd()
         }
     }
@@ -37,10 +38,10 @@ class CoopLevelToggleItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).CanExecuteChange.Bind(this.Lke), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCoopLevelToggleClick, this.OgC)
+        this.GetExtendToggle(0).CanExecuteChange.Bind(this.Lke), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCoopLevelToggleClick, this.F0C)
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCoopLevelToggleClick, this.OgC)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCoopLevelToggleClick, this.F0C)
     }
     SetClickCallBack(e) {
         this.P1f = e
@@ -74,7 +75,7 @@ class CoopLevelToggleItem extends UiPanelBase_1.UiPanelBase {
     }
     fPi() {
         var e;
-        this.Data.IsShowDoingNew && (e = ModelManager_1.ModelManager.ServerStorageModel.Get(33), this.GetItem(10).SetUIActive(!1), e.Add(this.Data.LevelId), e = ConfigManager_1.ConfigManager.CoopConfig?.GetCoopConfigById(this.Data.LevelId)) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.ActivityId), this.EUt(!0)
+        this.Data.IsShowDoingNew && (e = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_CoopRoleNewLevelRedDot), this.GetItem(10).SetUIActive(!1), e.Add(this.Data.LevelId), e = ConfigManager_1.ConfigManager.CoopConfig?.GetCoopConfigById(this.Data.LevelId)) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.ActivityId), this.EUt(!0)
     }
     JVd() {
         this.EUt(!1)

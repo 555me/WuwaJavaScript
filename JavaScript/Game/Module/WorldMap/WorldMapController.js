@@ -51,7 +51,7 @@ class WorldMapController extends UiControllerBase_1.UiControllerBase {
     }
     static MapOpenPush(e) {
         var r = new Protocol_1.Aki.Protocol.fas;
-        r.vjn = e, Net_1.Net.Send(18762, r)
+        r.vjn = e, Net_1.Net.Send(21449, r)
     }
     static OpenView(o, e, r, t) {
         void 0 !== ModelManager_1.ModelManager.WorldMapModel.PendingOpenWorldMapQuestId && (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AfterLogicTreeChildQuestNodeStatusChange, this.Uct) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLogicTreeChildQuestNodeStatusChange, this.Uct), ModelManager_1.ModelManager.WorldMapModel.PendingOpenWorldMapQuestId = void 0), ModelManager_1.ModelManager.WorldMapModel.IsBattleViewOpen = e;
@@ -104,8 +104,8 @@ class WorldMapController extends UiControllerBase_1.UiControllerBase {
     }
     static Mdl(r) {
         var e = Protocol_1.Aki.Protocol.wg_.create();
-        Net_1.Net.Call(20044, e, e => {
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 29863);
+        Net_1.Net.Call(22070, e, e => {
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 29274);
             e = {
                 InstanceDungeonId: r,
                 Position: Vector_1.Vector.Create(e.D7n, e.A7n, e.L7n)
@@ -133,8 +133,8 @@ class WorldMapController extends UiControllerBase_1.UiControllerBase {
             X: r.X,
             Y: r.Y,
             Z: r.Z
-        }, t.w7n = o, Net_1.Net.Call(19386, t, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25598)
+        }, t.w7n = o, Net_1.Net.Call(21694, t, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24901)
         })
     }
     static EnableWorldNavigationDebug(e) {

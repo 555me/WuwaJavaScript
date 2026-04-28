@@ -77,13 +77,13 @@ class FunctionAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
             UiManager_1.UiManager.CloseView("PlotLogoView"), this.lio = void 0
         }, e))
     }
-    async OpenBackgroundImage(e, i, t = !0) {
-        var o, r = PlotController_1.PlotController.GetCurrentViewName();
-        r && UiManager_1.UiManager.IsViewShow(r) ? (o = UiManager_1.UiManager.GetViewByName(r), await (this.Tvl = o).OpenBackgroundUi(e, i, t)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 45, "Ui预览图:尝试打开预览图但PlotView未打开", ["viewName", r])
+    async OpenBackgroundImage(e, i, t = !0, o = !1) {
+        var r, a = PlotController_1.PlotController.GetCurrentViewName();
+        a && UiManager_1.UiManager.IsViewShow(a) ? (r = UiManager_1.UiManager.GetViewByName(a), await (this.Tvl = r).OpenBackgroundUi(e, i, t, o)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 45, "Ui预览图:尝试打开预览图但PlotView未打开", ["viewName", a])
     }
-    async OpenBackgroundImageInArray(e, i) {
-        var t, o = PlotController_1.PlotController.GetCurrentViewName();
-        o && UiManager_1.UiManager.IsViewShow(o) ? (t = UiManager_1.UiManager.GetViewByName(o), await (this.Tvl = t).OpenBackgroundUiForSeekSpine(e, i)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 45, "Ui预览图:尝试打开预览图但PlotView未打开", ["viewName", o])
+    async OpenBackgroundImageInArray(e, i, t = !1) {
+        var o, r = PlotController_1.PlotController.GetCurrentViewName();
+        r && UiManager_1.UiManager.IsViewShow(r) ? (o = UiManager_1.UiManager.GetViewByName(r), await (this.Tvl = o).OpenBackgroundUiForSeekSpine(e, i, t)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 45, "Ui预览图:尝试打开预览图但PlotView未打开", ["viewName", r])
     }
     async PlayUiLevelSequence(e) {
         var i = PlotController_1.PlotController.GetCurrentViewName();

@@ -13,9 +13,9 @@ class TsAnimNotifyEndSkill extends UE.KuroAnimNotify {
         if (e instanceof TsBaseCharacter_1.default) {
             e = e.CharacterActorComponent?.Entity;
             if (!e?.Valid) return !1;
-            var t = e.GetComponent(218),
-                a = e.GetComponent(43),
-                i = e.GetComponent(185);
+            var t = e.GetComponent(220),
+                a = e.GetComponent(45),
+                i = e.GetComponent(187);
             if (!t?.Valid || !a?.Valid || !i?.Valid || a.IsSkillMontageInvalid(r.GetName())) return !1;
             r = UE.KismetSystemLibrary.GetPathName(r);
             if (t.HasTag(-1221493771) && (r.includes("Move_F") || r.includes("Move_B"))) return !1;

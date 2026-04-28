@@ -57,10 +57,16 @@ class DropCatchGameplayJoystickView extends UiPanelBase_1.UiPanelBase {
         this.H_t?.RootUIComp.SetAnchorOffsetX(0 === t ? 0 : 1 === t ? MAX_OFFSET_X : -MAX_OFFSET_X)
     }
     SetInputAxis(t) {
-        MathUtils_1.MathUtils.IsNearlyZero(t) || t < MAX_OFFSET_X / 2 && t > -MAX_OFFSET_X / 2 ? this.MSr?.GetGameplayLogic()?.GetGameplayInputMgr()?.Delete(0, 1) : this.MSr?.GetGameplayLogic()?.GetGameplayInputMgr()?.Set(0, 1, 0 < t ? 1 : -1)
+        MathUtils_1.MathUtils.IsNearlyZero(t) || t < MAX_OFFSET_X / 2 && t > -MAX_OFFSET_X / 2 ? this.MSr?.GetGameplayLogic()?.GetGameplayInputMgr()?.Delete(0, 0) : this.MSr?.GetGameplayLogic()?.GetGameplayInputMgr()?.Set(0, 0, 0 < t ? 1 : -1)
     }
     kre() {
         this.H_t?.OnPointerDownCallBack.Unbind(), this.H_t?.OnPointerDragCallBack.Unbind(), this.H_t?.OnPointerEndDragCallBack.Unbind(), this.H_t?.OnPointerUpCallBack.Unbind()
+    }
+    SetInputEnabled(t) {
+        this.H_t?.RootUIComp.SetRaycastTarget(t)
+    }
+    Reset() {
+        this.SetInputEnabled(!0)
     }
     OnBeforeDestroy() {
         this.kre()

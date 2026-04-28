@@ -11,7 +11,7 @@ const UE = require("ue"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 class MotorcycleTechTreeNodeItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Node = void 0, this.GLl = void 0, this.Hea = void 0, this.O8g = !1, this.OnClickToggleBack = void 0, this.j1a = () => new MotorcycleTechTreeLevelItem_1.MotorcycleTechTreeLevelItem, this.vmf = () => {
+        super(...arguments), this.Node = void 0, this.GLl = void 0, this.Hea = void 0, this.Z6g = !1, this.OnClickToggleBack = void 0, this.j1a = () => new MotorcycleTechTreeLevelItem_1.MotorcycleTechTreeLevelItem, this.vmf = () => {
             this.OnClickToggleBack?.(this.Node, this.GetExtendToggle(0))
         }
     }
@@ -37,7 +37,7 @@ class MotorcycleTechTreeNodeItem extends GridProxyAbstract_1.GridProxyAbstract {
         void 0 !== this.Node && (this.Hea.StopSequenceByKey("Start"), this.Hea.PlayLevelSequenceByName("Start"))
     }
     PlayNodeSequence() {
-        this.O8g || (this.Hea.StopSequenceByKey("Start"), this.Hea.PlayLevelSequenceByName("Start"), this.O8g = !0)
+        this.Z6g || (this.Hea.StopSequenceByKey("Start"), this.Hea.PlayLevelSequenceByName("Start"), this.Z6g = !0)
     }
     RefreshNodeData(e) {
         if (e) {

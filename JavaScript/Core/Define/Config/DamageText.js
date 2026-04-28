@@ -76,6 +76,12 @@ class DamageText {
     get UseForOptimization() {
         return this.useforoptimization()
     }
+    get Icon() {
+        return this.icon()
+    }
+    get IconScale() {
+        return this.iconscale()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -217,6 +223,15 @@ class DamageText {
     useforoptimization() {
         var t = this.J7.__offset(this.z7, 48);
         return !t || !!this.J7.readInt8(this.z7 + t)
+    }
+    icon(t) {
+        var i = this.J7.__offset(this.z7, 50),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    iconscale() {
+        var t = this.J7.__offset(this.z7, 52);
+        return t ? this.J7.readFloat32(this.z7 + t) : 1
     }
 }
 exports.DamageText = DamageText;

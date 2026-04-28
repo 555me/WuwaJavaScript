@@ -19,7 +19,7 @@ const UE = require("ue"),
     CoopEntryRoleItem_1 = require("./CoopEntryRoleItem");
 class CoopEntranceView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.S2m = void 0, this.CNe = void 0, this.lqe = void 0, this.uuf = void 0, this.bTC = 0, this.M2m = e => {
+        super(...arguments), this.S2m = void 0, this.CNe = void 0, this.lqe = void 0, this.uuf = void 0, this.sWC = 0, this.M2m = e => {
             e = this.CNe.GetRoleIndexByRoleId(e.RoleId); - 1 !== e && UiManager_1.UiManager.OpenView("CoopRoleSelectView", {
                 ActivityData: this.CNe,
                 Index: e,
@@ -42,10 +42,10 @@ class CoopEntranceView extends UiViewBase_1.UiViewBase {
             UiManager_1.UiManager.OpenView("CoopSpRewardView", this.CNe)
         }, this.wNe = e => {
             e === this.CNe?.Id && this.Ake()
-        }, this.ndC = e => {
+        }, this.bgC = e => {
             var t, i = ConfigManager_1.ConfigManager.CoopConfig.GetCoopRoleConfigByRoleId(e.RoleId);
             i && ((t = this.GetText(13)) && i.RoleName && LguiUtil_1.LguiUtil.SetLocalTextNew(t, i.RoleName), t = this.CNe.GetRoleCurCoopLevelIdFinalZero(e.RoleId), (i = this.GetText(14))?.SetUIActive(0 < t), i && 0 < t && (e = ConfigManager_1.ConfigManager.CoopConfig?.GetCoopConfigById(t)) && LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.LevelUpText), this.GetItem(12)?.SetUIActive(!0))
-        }, this.sdC = () => {
+        }, this.wgC = () => {
             this.GetItem(12)?.SetUIActive(!1)
         }
     }
@@ -83,7 +83,7 @@ class CoopEntranceView extends UiViewBase_1.UiViewBase {
         if (e) {
             for (let e = 5; e <= 10; e++) {
                 var i = new CoopEntryRoleItem_1.CoopEntryRoleItem(this.CNe);
-                i.SelectCallback = this.M2m, i.PointerEnterCallback = this.ndC, i.PointerExitCallback = this.sdC, t.push(i.CreateThenShowByActorAsync(this.GetItem(e).GetOwner())), this.S2m.push(i)
+                i.SelectCallback = this.M2m, i.PointerEnterCallback = this.bgC, i.PointerExitCallback = this.wgC, t.push(i.CreateThenShowByActorAsync(this.GetItem(e).GetOwner())), this.S2m.push(i)
             }
             await Promise.all(t), this.lqe.SetHelpCallBack(() => {
                 ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(CoopDefines_1.COOP_HELP_ID)
@@ -95,10 +95,10 @@ class CoopEntranceView extends UiViewBase_1.UiViewBase {
         }
     }
     OnBeforeShow() {
-        this.Ake(), this.Kwn(), this.GetItem(12)?.SetUIActive(!1), GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsVulkanRHI() && (this.bTC = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.LGUI.CreateMeshSectionOptVis"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.LGUI.CreateMeshSectionOptVis 0"))
+        this.Ake(), this.Kwn(), this.GetItem(12)?.SetUIActive(!1), GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsVulkanRHI() && (this.sWC = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.LGUI.CreateMeshSectionOptVis"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.LGUI.CreateMeshSectionOptVis 0"))
     }
     OnBeforeHide() {
-        UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.LGUI.CreateMeshSectionOptVis " + this.bTC)
+        UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.LGUI.CreateMeshSectionOptVis " + this.sWC)
     }
 }
 exports.CoopEntranceView = CoopEntranceView;

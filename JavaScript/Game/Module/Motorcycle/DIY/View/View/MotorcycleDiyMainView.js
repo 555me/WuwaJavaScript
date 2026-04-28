@@ -64,7 +64,7 @@ class MotorcycleDiyMainView extends UiTabViewBase_1.UiTabViewBase {
     OnBeforeShow() {
         var e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedSkinId(),
             e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorSkinConfig(e);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e.BgDescription), this.zyf.Refresh(ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedFrameId()), this.Jyf.Refresh(ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedStickerIdList()), this.GetDraggable(13).RootUIComp.SetUIActive(this.eSf), this.CameraInputComponent.CanCameraInput = this.eSf, this.Zyf.Refresh(ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedDecorationIdList())
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e.BgDescription), this.zyf.Refresh(ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedFrameId()), this.Jyf.Refresh(ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedStickerIdList()), this.GetDraggable(13).RootUIComp.SetUIActive(this.eSf), this.CameraInputComponent.CanCameraInput = this.eSf, this.Zyf.Refresh(ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedDecorationIdList()), ModelManager_1.ModelManager.MotorcycleDevelopModel.UpdateSelectedTreeType(0)
     }
     OnAfterShow() {
         this.CameraInputComponent.Start(), this.CameraInputComponent.TryActivate(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMotorDiyViewShow)

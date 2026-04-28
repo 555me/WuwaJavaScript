@@ -19,7 +19,7 @@ let FishingBoatDeathComponent = class FishingBoatDeathComponent extends BaseDeat
         super(...arguments), this.u1t = void 0, this.Xte = void 0, this.tRr = void 0, this.m1t = void 0, this.$te = void 0
     }
     OnInit() {
-        return this.u1t = this.Entity.CheckGetComponent(0), this.Xte = this.Entity.GetComponent(218), this.tRr = this.Entity.GetComponent(42), this.m1t = this.Entity.GetComponent(185), this.$te = this.Entity.GetComponent(184), !0
+        return this.u1t = this.Entity.CheckGetComponent(0), this.Xte = this.Entity.GetComponent(220), this.tRr = this.Entity.GetComponent(44), this.m1t = this.Entity.GetComponent(187), this.$te = this.Entity.GetComponent(186), !0
     }
     OnStart() {
         return !!super.OnStart() && (this.u1t.GetLivingStatus() === Protocol_1.Aki.Protocol.JEs.Proto_Dead && this.ExecuteDeath(void 0), !0)
@@ -31,5 +31,5 @@ let FishingBoatDeathComponent = class FishingBoatDeathComponent extends BaseDeat
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 48, "执行捕鱼船复活"), this.IsDeadInternal = !1, this.Xte?.RemoveTag(1008164187)
     }
 };
-FishingBoatDeathComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(307)], FishingBoatDeathComponent), exports.FishingBoatDeathComponent = FishingBoatDeathComponent;
+FishingBoatDeathComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(311)], FishingBoatDeathComponent), exports.FishingBoatDeathComponent = FishingBoatDeathComponent;
 //# sourceMappingURL=FishingBoatDeathComponent.js.map

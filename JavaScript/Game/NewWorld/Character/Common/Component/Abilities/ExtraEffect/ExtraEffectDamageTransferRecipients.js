@@ -5,16 +5,16 @@ Object.defineProperty(exports, "__esModule", {
 const ExtraEffectBase_1 = require("./ExtraEffectBase");
 class DamageTransferRecipients extends ExtraEffectBase_1.BuffEffect {
     constructor() {
-        super(...arguments), this.XE1 = [], this.RHg = !1
+        super(...arguments), this.XE1 = [], this.ejg = !1
     }
     InitParameters(e) {
         this.XE1 = e.ExtraEffectParameters[2].split("#").reduce((e, t) => {
             var r = this.YE1(Number(t));
-            return this.bHg(Number(t)), r && e.push(r), e
+            return this.tjg(Number(t)), r && e.push(r), e
         }, [])
     }
     YE1(e) {
-        if (this.ExactOwnerEntity?.GetComponent(223)?.IsTeamBuffComponent()) switch (e) {
+        if (this.ExactOwnerEntity?.GetComponent(225)?.IsTeamBuffComponent()) switch (e) {
             case 1:
                 return;
             case 0:
@@ -30,8 +30,8 @@ class DamageTransferRecipients extends ExtraEffectBase_1.BuffEffect {
                 return
         }
     }
-    bHg(e) {
-        1 === e && (this.RHg = !0)
+    tjg(e) {
+        1 === e && (this.ejg = !0)
     }
     OnExecute() {
         return this.XE1
@@ -42,7 +42,7 @@ class DamageTransferRecipients extends ExtraEffectBase_1.BuffEffect {
     static ApplyEffects(e) {
         let t = !1;
         var r = new Set,
-            s = e.GetComponent(185),
+            s = e.GetComponent(187),
             i = s?.BuffEffectManager;
         if (i)
             for (const a of i.FilterById(77)) {
@@ -54,7 +54,7 @@ class DamageTransferRecipients extends ExtraEffectBase_1.BuffEffect {
             i = s;
             if (i.HasBuffAuthority() && i.GetFormationBuffComp())
                 for (const n of i.GetFormationBuffComp().BuffEffectManager.FilterById(77))
-                    if (n.RHg && r.add(e), n.Check({}, s))
+                    if (n.ejg && r.add(e), n.Check({}, s))
                         for (const c of n.Execute()) r.add(c)
         }
         return r

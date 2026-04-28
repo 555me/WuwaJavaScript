@@ -19,7 +19,7 @@ let RoleGrowComponent = class RoleGrowComponent extends EntityComponent_1.Entity
         super(...arguments), this.Xte = void 0, this.aCo = void 0, this.ion = 0
     }
     OnStart() {
-        this.Xte = this.Entity.CheckGetComponent(218), this.ron();
+        this.Xte = this.Entity.CheckGetComponent(220), this.ron();
         var e = this.Entity.CheckGetComponent(0),
             t = e.GetPlayerId(),
             t = ModelManager_1.ModelManager.PlayerInfoModel.GetId() === t,
@@ -30,20 +30,20 @@ let RoleGrowComponent = class RoleGrowComponent extends EntityComponent_1.Entity
         return !0
     }
     ron() {
-        this.Xte.AddTag(1098729489), this.Xte.AddTag(-8769906)
+        this.Xte.AddTag(-428665272), this.Xte.AddTag(815581005)
     }
     GetWeaponType() {
         return this.ion || 0
     }
     GetSkillLevelBySkillInfoId(e) {
-        return this.aCo ? this.aCo.GetSkillData().GetReferencedSkillLevel(e, RoleSkillData_1.ERoleSkillReferenceType.SkillInfo) : 0
+        return this.aCo ? this.aCo.GetSkillData().GetReferencedSkillLevel(e, RoleSkillData_1.ERoleSkillReferenceType.SkillInfo, this.Entity) : 0
     }
     GetSkillLevelByBuffId(e) {
-        return this.aCo ? this.aCo.GetSkillData().GetReferencedSkillLevel(e, RoleSkillData_1.ERoleSkillReferenceType.Buff) : 0
+        return this.aCo ? this.aCo.GetSkillData().GetReferencedSkillLevel(e, RoleSkillData_1.ERoleSkillReferenceType.Buff, this.Entity) : 0
     }
     GetSkillLevelByDamageId(e) {
-        return this.aCo ? this.aCo.GetSkillData().GetReferencedSkillLevel(e, RoleSkillData_1.ERoleSkillReferenceType.Damage) : 0
+        return this.aCo ? this.aCo.GetSkillData().GetReferencedSkillLevel(e, RoleSkillData_1.ERoleSkillReferenceType.Damage, this.Entity) : 0
     }
 };
-RoleGrowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(103)], RoleGrowComponent), exports.RoleGrowComponent = RoleGrowComponent;
+RoleGrowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(105)], RoleGrowComponent), exports.RoleGrowComponent = RoleGrowComponent;
 //# sourceMappingURL=RoleGrowComponent.js.map

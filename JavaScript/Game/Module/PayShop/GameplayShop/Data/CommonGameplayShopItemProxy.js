@@ -35,7 +35,7 @@ class CommonGameplayShopItemProxy extends AbstractGameplayShopItemProxy_1.Abstra
         this.GoodsData && (this.LockItemVisible = !this.GoodsData.IfCanBuy(), this.LockItemVisible) && this.LockTextData.SetData(new LguiUtil_1.TableTextArgNew(this.GoodsData.GetConditionTextId()))
     }
     UpdateSoldOutData() {
-        this.GoodsData && (this.SoldOutItemVisible = this.GoodsData.IsLimitGoods() && this.GoodsData.IsSoldOut(), this.SoldOutItemVisible) && this.SoldOutTextData.SetContent(this.GoodsData.GetDownTipsText())
+        this.GoodsData && (this.SoldOutItemVisible = this.GoodsData.IsLimitGoods() && this.GoodsData.IsSoldOut(), this.SoldOutItemVisible) && (this.GoodsData.CheckIfMonthCardItem() ? this.SoldOutTextData.SetData(new LguiUtil_1.TableTextArgNew("MonthlyCardMax")) : this.SoldOutTextData.SetData(new LguiUtil_1.TableTextArgNew("SoldOut")))
     }
     UpdateQualityData() {
         var t;

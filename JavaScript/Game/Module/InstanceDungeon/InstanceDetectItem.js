@@ -29,13 +29,15 @@ class InstanceDetectItem extends UiPanelBase_1.UiPanelBase {
             [0, UE.UIItem],
             [1, UE.UIItem],
             [2, UE.UIItem],
-            [3, UE.UIItem]
+            [3, UE.UIItem],
+            [4, UE.UIText]
         ]
     }
     async WZt() {
-        this.qai = new InstanceSeriesItem, this.qai.OpenParam = this.R$l, this.Gai = new InstanceItem, this.Gai.OpenParam = this.R$l, this.Nai = new InstanceSeriesItem, this.Nai.OpenParam = this.R$l, this.Oai = new InstanceItem, this.Oai.OpenParam = this.R$l, this.AddChild(this.Gai), this.AddChild(this.qai), this.AddChild(this.Nai), this.AddChild(this.Oai), await Promise.all([this.qai.CreateByActorAsync(this.GetItem(0).GetOwner()), this.Gai.CreateByActorAsync(this.GetItem(1).GetOwner()).finally(), this.Nai.CreateByActorAsync(this.GetItem(2).GetOwner()), this.Oai.CreateByActorAsync(this.GetItem(3).GetOwner()).finally()])
+        this.qai = new InstanceSeriesItem, this.qai.OpenParam = this.R$l, this.Gai = new InstanceItem, this.Gai.OpenParam = this.R$l, this.Nai = new InstanceSeriesItem, this.Nai.OpenParam = this.R$l, this.Oai = new InstanceItem, this.Oai.OpenParam = this.R$l, this.AddChild(this.Gai), this.AddChild(this.qai), this.AddChild(this.Nai), this.AddChild(this.Oai), await Promise.all([this.qai.CreateByActorAsync(this.GetItem(0).GetOwner()), this.Gai.CreateByActorAsync(this.GetItem(1).GetOwner()).finally(), this.Nai.CreateByActorAsync(this.GetItem(2).GetOwner()), this.Oai.CreateByActorAsync(this.GetItem(3).GetOwner()).finally()]), this.GetText(4).SetUIActive(!1)
     }
     GetUsingItem(t) {
+        if (1 === t.ExtraType) return this.GetText(4).GetOwner();
         var i = !ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.GetInstanceItemLockStateGetter(t.InstanceGirdId);
         if (t.InstanceSeriesTitle) {
             const e = i ? this.GetItem(0) : this.GetItem(2);
@@ -44,12 +46,18 @@ class InstanceDetectItem extends UiPanelBase_1.UiPanelBase {
         const e = i ? this.GetItem(1) : this.GetItem(3);
         return e.GetOwner()
     }
-    Update(t, i) {
-        this.Data = t, this.XD_(t.InstanceGirdId);
-        var e = ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.GetInstanceItemLockStateGetter(t.InstanceGirdId);
-        let s = this.qai,
-            h = this.Gai;
-        this.qai.SetUiActive(!e), this.Gai.SetUiActive(!e), this.Nai.SetUiActive(e), this.Oai.SetUiActive(e), e && (h = this.Oai, s = this.Nai), t.InstanceSeriesTitle ? (h.SetUiActive(!1), s.SetUiActive(!0), s.CurrentData = t, s.BindCanShowRedDot(this.c_l), s && this.YD_(s, t.InstanceGirdId), this.N3_ && (s.IconRightPath = this.N3_(t.InstanceGirdId)), t.IsOnlyOneGrid ? (s.BindClickCallbackOnlyOneGrid(this.Fai), s.Update(t.InstanceGirdId, t.IsSelect, !0)) : (s.BindClickCallback(this.kai), s.Update(t.InstanceSeriesTitle, t.IsSelect))) : (s.SetUiActive(!1), h.SetUiActive(!0), h.BindClickCallback(this.Fai), h.BindCanExecuteChange(this.Vai), h.Update(t.InstanceGirdId, t.IsSelect, t.IsShow))
+    Update(e, t) {
+        if (this.Data = e, !this.NkC(e)) {
+            this.XD_(e.InstanceGirdId);
+            var s = ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.GetInstanceItemLockStateGetter(e.InstanceGirdId);
+            let t = this.qai,
+                i = this.Gai;
+            this.qai.SetUiActive(!s), this.Gai.SetUiActive(!s), this.Nai.SetUiActive(s), this.Oai.SetUiActive(s), s && (i = this.Oai, t = this.Nai), e.InstanceSeriesTitle ? (i.SetUiActive(!1), t.SetUiActive(!0), t.CurrentData = e, t.BindCanShowRedDot(this.c_l), t && this.YD_(t, e.InstanceGirdId), this.N3_ && (t.IconRightPath = this.N3_(e.InstanceGirdId)), e.IsOnlyOneGrid ? (t.BindClickCallbackOnlyOneGrid(this.Fai), t.Update(e.InstanceGirdId, e.IsSelect, !0)) : (t.BindClickCallback(this.kai), t.Update(e.InstanceSeriesTitle, e.IsSelect))) : (t.SetUiActive(!1), i.SetUiActive(!0), i.BindClickCallback(this.Fai), i.BindCanExecuteChange(this.Vai), i.Update(e.InstanceGirdId, e.IsSelect, e.IsShow))
+        }
+    }
+    NkC(t) {
+        var i;
+        return 0 !== t.ExtraType && (1 === t.ExtraType && (this.qai.SetUiActive(!1), this.Gai.SetUiActive(!1), this.Nai.SetUiActive(!1), this.Oai.SetUiActive(!1), i = this.GetText(4), LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.ExtraText), i.SetUIActive(!0)), !0)
     }
     UpdateSelf() {
         var t = this.Data,
@@ -63,7 +71,7 @@ class InstanceDetectItem extends UiPanelBase_1.UiPanelBase {
     XD_(t) {
         let i = void 0;
         var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t);
-        t && (t = t.InstSubType, i = InstanceDungeonMapDefine_1.instanceDetectItemGetterDataMap[t]), this.BindSubtitleTextIdGetter(i?.SubtitleTextIdGetter), this.BindSubtitleArgsGetter(i?.SubtitleArgsGetter), this.BindInstanceCheckFinishedGetter(i?.CheckFinishedGetter)
+        t && (t = t.InstSubType, i = (0, InstanceDungeonMapDefine_1.getInstanceDetectItemGetterDataMap)()[t]), this.BindSubtitleTextIdGetter(i?.SubtitleTextIdGetter), this.BindSubtitleArgsGetter(i?.SubtitleArgsGetter), this.BindInstanceCheckFinishedGetter(i?.CheckFinishedGetter)
     }
     YD_(t, i) {
         t.SubtitleTextId = this.Rja?.(i), t.SubtitleTextArgs = this.Uja?.(i), t.RefreshSubtitleByIdAndArgs(), t.HasOverrideFinishState = void 0 !== this.KD_, this.KD_ && (t.OverrideFinishState = this.KD_(i))

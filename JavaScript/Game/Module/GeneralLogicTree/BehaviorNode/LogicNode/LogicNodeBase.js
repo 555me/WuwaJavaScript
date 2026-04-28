@@ -10,6 +10,7 @@ const UE = require("ue"),
     PublicUtil_1 = require("../../../../Common/PublicUtil"),
     GlobalData_1 = require("../../../../GlobalData"),
     LevelGeneralController_1 = require("../../../../LevelGamePlay/LevelGeneralController"),
+    ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     SneakController_1 = require("../../../../World/Controller/SneakController"),
     AnimController_1 = require("../../../Anim/AnimController"),
@@ -34,20 +35,40 @@ class LogicNodeBase extends BehaviorNodeBase_1.BehaviorNodeBase {
         return this.Config = t, this.TrackTarget = t.UIConfig?.TrackTarget, !0
     }
     OnNodeActive() {
-        var t, i = this.Config;
-        i.DungeonId && (this.Blackboard.DungeonId = i.DungeonId, this.Blackboard.ChangeDungeonIdNodeId = this.InnerNodeId), i.DisableOnline && this.L$t(!0), i.DisableTrackAnim && LevelGeneralController_1.LevelGeneralController.CheckConditionNew(i.DisableTrackAnim.Condition, void 0, this.Context) && this.Blackboard?.AddTag(16, this.NodeId.toString()), i.DisableSkeletalAnimationCheck && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "a.Animation.AnimSeqSkeletonCheck false"), this.Config.LogicProgramSpecialProcess && this.Lam(!0), this.CustomUiConfig && this.AddTag(0), this.SilentAreaInfoViewConfig && this.Blackboard?.AddSilentShowInfo(this.NodeId, this.SilentAreaInfoViewConfig), this.ModifyTrackAreaTextConfig && this.Blackboard?.AddModifyTrackAreaConfig(this.NodeId, this.ModifyTrackAreaTextConfig), i.CompositeTrackViewMode && (this.Blackboard.TrackViewModel = i.CompositeTrackViewMode, this.AddTrackViewMode = !0), this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && (t = ModelManager_1.ModelManager.QuestNewModel, i.TidQuestAliasName && !StringUtils_1.StringUtils.IsEmpty(PublicUtil_1.PublicUtil.GetConfigTextByKey(i.TidQuestAliasName)) && t.SetQuestStageName(this.TreeConfigId, i.TidQuestAliasName), i.TidQuestAliasDesc && !StringUtils_1.StringUtils.IsEmpty(PublicUtil_1.PublicUtil.GetConfigTextByKey(i.TidQuestAliasDesc)) && t.SetQuestStageDesc(this.TreeConfigId, i.TidQuestAliasDesc), i = i.RewardConfig?.RewardId) && t.SetQuestStageReward(this.TreeConfigId, i), this.Config?.SpecialGamePlayConfig && SneakController_1.SneakController.StartSneaking(), this.Config?.SaveConfig && (this.Blackboard.RollbackPoint = this.NodeId), this.TrackLevelPlay && (ModelManager_1.ModelManager.GeneralLogicTreeModel.AddLevelPlayTrackBinding(this.NodeId, this.TreeIncId, this.TrackLevelPlay.LevelPlayId), this.Blackboard?.AddTag(17, this.NodeId.toString())), this.Config?.DisableSystemPrompt && 0 < this.Config.DisableSystemPrompt.length && this.RVg(!0)
+        var t, e = this.Config;
+        if (e.DungeonId && (this.Blackboard.DungeonId = e.DungeonId, this.Blackboard.ChangeDungeonIdNodeId = this.InnerNodeId), e.DisableOnline && this.L$t(!0), e.DisableTrackAnim && LevelGeneralController_1.LevelGeneralController.CheckConditionNew(e.DisableTrackAnim.Condition, void 0, this.Context) && this.Blackboard?.AddTag(16, this.NodeId.toString()), e.DisableSkeletalAnimationCheck && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "a.Animation.AnimSeqSkeletonCheck false"), this.Config.LogicProgramSpecialProcess && this.Lam(!0), this.CustomUiConfig && this.AddTag(0), this.SilentAreaInfoViewConfig && this.Blackboard?.AddSilentShowInfo(this.NodeId, this.SilentAreaInfoViewConfig), this.ModifyTrackAreaTextConfig && this.Blackboard?.AddModifyTrackAreaConfig(this.NodeId, this.ModifyTrackAreaTextConfig), e.CompositeTrackViewMode && (this.Blackboard.TrackViewModel = e.CompositeTrackViewMode, this.AddTrackViewMode = !0), this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && (t = ModelManager_1.ModelManager.QuestNewModel, e.TidQuestAliasName && !StringUtils_1.StringUtils.IsEmpty(PublicUtil_1.PublicUtil.GetConfigTextByKey(e.TidQuestAliasName)) && t.SetQuestStageName(this.TreeConfigId, e.TidQuestAliasName), e.TidQuestAliasDesc && !StringUtils_1.StringUtils.IsEmpty(PublicUtil_1.PublicUtil.GetConfigTextByKey(e.TidQuestAliasDesc)) && t.SetQuestStageDesc(this.TreeConfigId, e.TidQuestAliasDesc), e = e.RewardConfig?.RewardId) && t.SetQuestStageReward(this.TreeConfigId, e), this.Config?.SpecialGamePlayConfig) {
+            var i = this.Config.SpecialGamePlayConfig.Type;
+            switch (i) {
+                case IQuest_1.ESpecialGamePlayConfigType.Stalking:
+                    SneakController_1.SneakController.StartSneaking();
+                    break;
+                case IQuest_1.ESpecialGamePlayConfigType.FreezeOnSight:
+                    ControllerHolder_1.ControllerHolder.FreezeOnSightController.OpenFreezeOnSightGameplay();
+                    break;
+                default:
+                    Log_1.Log.CheckError() && Log_1.Log.Error("World", 31, "未知特殊玩法类型", ["Type", i])
+            }
+        }
+        this.Config?.SaveConfig && (this.Blackboard.RollbackPoint = this.NodeId), this.TrackLevelPlay && (ModelManager_1.ModelManager.GeneralLogicTreeModel.AddLevelPlayTrackBinding(this.NodeId, this.TreeIncId, this.TrackLevelPlay.LevelPlayId), this.Blackboard?.AddTag(17, this.NodeId.toString())), this.Config?.DisableSystemPrompt && 0 < this.Config.DisableSystemPrompt.length && this.ZVg(!0)
     }
     OnNodeDeActive(t) {
-        var i;
-        this.RemoveTag(0), this.Blackboard?.RemoveTag(16, this.NodeId.toString()), this.SilentAreaInfoViewConfig && this.Blackboard?.RemoveSilentShowInfo(this.NodeId), this.ModifyTrackAreaTextConfig && this.Blackboard?.RemoveModifyTrackAreaConfig(this.NodeId), this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && (i = ModelManager_1.ModelManager.QuestNewModel, this.Config.TidQuestAliasName && !StringUtils_1.StringUtils.IsEmpty(PublicUtil_1.PublicUtil.GetConfigTextByKey(this.Config.TidQuestAliasName)) && i.SetQuestStageName(this.TreeConfigId, ""), this.Config.TidQuestAliasDesc && !StringUtils_1.StringUtils.IsEmpty(PublicUtil_1.PublicUtil.GetConfigTextByKey(this.Config.TidQuestAliasDesc)) && i.SetQuestStageDesc(this.TreeConfigId, ""), this.Config.RewardConfig?.RewardId) && i.SetQuestStageReward(this.TreeConfigId, 0), this.AddTrackViewMode && (this.Blackboard.TrackViewModel = "All"), this.Config.DungeonId && (0 !== this.Blackboard.ChangeDungeonIdNodeId ? this.Blackboard.ChangeDungeonIdNodeId === this.InnerNodeId && (this.Blackboard.DungeonId = void 0, this.Blackboard.ChangeDungeonIdNodeId = 0) : this.Blackboard.DungeonId = void 0), this.Config?.SpecialGamePlayConfig && SneakController_1.SneakController.EndSneaking(), this.Config.DisableOnline && this.L$t(!1), this.Config.DisableSkeletalAnimationCheck && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "a.Animation.AnimSeqSkeletonCheck true"), this.Config.LogicProgramSpecialProcess && this.Lam(!1), this.TrackLevelPlay && (ModelManager_1.ModelManager.GeneralLogicTreeModel.RemoveLevelPlayTrackBinding(this.TreeIncId, this.TrackLevelPlay.LevelPlayId), this.Blackboard?.RemoveTag(17, this.NodeId.toString())), this.Config?.DisableSystemPrompt && 0 < this.Config.DisableSystemPrompt.length && this.RVg(!1), super.OnNodeDeActive(t)
+        var e;
+        if (this.RemoveTag(0), this.Blackboard?.RemoveTag(16, this.NodeId.toString()), this.SilentAreaInfoViewConfig && this.Blackboard?.RemoveSilentShowInfo(this.NodeId), this.ModifyTrackAreaTextConfig && this.Blackboard?.RemoveModifyTrackAreaConfig(this.NodeId), this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && (e = ModelManager_1.ModelManager.QuestNewModel, this.Config.TidQuestAliasName && !StringUtils_1.StringUtils.IsEmpty(PublicUtil_1.PublicUtil.GetConfigTextByKey(this.Config.TidQuestAliasName)) && e.SetQuestStageName(this.TreeConfigId, ""), this.Config.TidQuestAliasDesc && !StringUtils_1.StringUtils.IsEmpty(PublicUtil_1.PublicUtil.GetConfigTextByKey(this.Config.TidQuestAliasDesc)) && e.SetQuestStageDesc(this.TreeConfigId, ""), this.Config.RewardConfig?.RewardId) && e.SetQuestStageReward(this.TreeConfigId, 0), this.AddTrackViewMode && (this.Blackboard.TrackViewModel = "All"), this.Config.DungeonId && (0 !== this.Blackboard.ChangeDungeonIdNodeId ? this.Blackboard.ChangeDungeonIdNodeId === this.InnerNodeId && (this.Blackboard.DungeonId = void 0, this.Blackboard.ChangeDungeonIdNodeId = 0) : this.Blackboard.DungeonId = void 0), this.Config?.SpecialGamePlayConfig) switch (this.Config.SpecialGamePlayConfig.Type) {
+            case IQuest_1.ESpecialGamePlayConfigType.Stalking:
+                SneakController_1.SneakController.EndSneaking();
+                break;
+            case IQuest_1.ESpecialGamePlayConfigType.FreezeOnSight:
+                ControllerHolder_1.ControllerHolder.FreezeOnSightController.CloseFreezeOnSightGameplay()
+        }
+        this.Config.DisableOnline && this.L$t(!1), this.Config.DisableSkeletalAnimationCheck && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "a.Animation.AnimSeqSkeletonCheck true"), this.Config.LogicProgramSpecialProcess && this.Lam(!1), this.TrackLevelPlay && (ModelManager_1.ModelManager.GeneralLogicTreeModel.RemoveLevelPlayTrackBinding(this.TreeIncId, this.TrackLevelPlay.LevelPlayId), this.Blackboard?.RemoveTag(17, this.NodeId.toString())), this.Config?.DisableSystemPrompt && 0 < this.Config.DisableSystemPrompt.length && this.ZVg(!1), super.OnNodeDeActive(t)
     }
     Lam(t) {
-        for (const e of this.Config.LogicProgramSpecialProcess.SpecialProcessList)
-            if (e.Type === IQuest_1.ELogicProgramSpecialProcess.DisableURO) {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 35, "程序特殊处理节点", ["Ids", e.EntityIds]);
-                for (const s of e.EntityIds) {
-                    var i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(s)?.Entity;
-                    i?.Valid ? (i = i.GetComponent(47), t ? i?.StartForceDisableAnimOptimization(0, !1) : i?.CancelForceDisableAnimOptimization(0)) : t && AnimController_1.AnimController.CacheForceDisableAnimOptimization(s)
+        for (const i of this.Config.LogicProgramSpecialProcess.SpecialProcessList)
+            if (i.Type === IQuest_1.ELogicProgramSpecialProcess.DisableURO) {
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 35, "程序特殊处理节点", ["Ids", i.EntityIds]);
+                for (const s of i.EntityIds) {
+                    var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(s)?.Entity;
+                    e?.Valid ? (e = e.GetComponent(49), t ? e?.StartForceDisableAnimOptimization(0, !1) : e?.CancelForceDisableAnimOptimization(0)) : t && AnimController_1.AnimController.CacheForceDisableAnimOptimization(s)
                 }
             } t || AnimController_1.AnimController.ClearForceDisableAnimOptimizationCache()
     }
@@ -60,8 +81,8 @@ class LogicNodeBase extends BehaviorNodeBase_1.BehaviorNodeBase {
                 ModelManager_1.ModelManager.OnlineModel.DisableOnline(1, t, this.TreeConfigId, this.NodeId)
         }
     }
-    RVg(t) {
-        for (const i of this.Config.DisableSystemPrompt) i.Type === IQuest_1.ESystemPromptType.AreaName && (ModelManager_1.ModelManager.AreaModel.SetEnableAreaNamePrompt(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Temp", 31, "屏蔽地区弹窗", ["Disable", t])
+    ZVg(t) {
+        for (const e of this.Config.DisableSystemPrompt) e.Type === IQuest_1.ESystemPromptType.AreaName && (ModelManager_1.ModelManager.AreaModel.SetEnableAreaNamePrompt(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Temp", 31, "屏蔽地区弹窗", ["Disable", t])
     }
 }
 exports.LogicNodeBase = LogicNodeBase;

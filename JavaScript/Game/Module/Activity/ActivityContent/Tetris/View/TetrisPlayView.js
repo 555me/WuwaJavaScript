@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.TetrisGemProgressGrid = exports.TetrisScoreProgressPanel = exports.TetrisPlayView = void 0;
 const UE = require("ue"),
     Vector2D_1 = require("../../../../../../Core/Utils/Math/Vector2D"),
+    IQuest_1 = require("../../../../../../UniverseEditor/Interface/IQuest"),
     EventDefine_1 = require("../../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
@@ -29,26 +30,26 @@ const UE = require("ue"),
     TetrisShapeBagGridView_1 = require("./TetrisShapeBagGridView");
 class TetrisPlayView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.yZg = void 0, this.haC = void 0, this.Ugo = void 0, this.MZg = void 0, this.z0C = void 0, this.cod = void 0, this.laC = void 0, this.SZg = void 0, this.pDe = 0, this.UdC = void 0, this.cIC = void 0, this.mpC = !1, this.UpC = [], this.YuC = [], this.JuC = void 0, this.Xqe = () => {
+        super(...arguments), this.lqe = void 0, this.xZg = void 0, this.qaC = void 0, this.Ugo = void 0, this.kZg = void 0, this.AwC = void 0, this.cod = void 0, this.OaC = void 0, this.BZg = void 0, this.pDe = 0, this.vfC = void 0, this.m8C = void 0, this.tTC = !1, this.pRC = [], this.ddC = [], this.mdC = void 0, this.Xqe = () => {
             var i = new TetrisShapeBagGridView_1.TetrisShapeBagGridView;
-            return i.OnViewBeginDrag = this.MR1.bind(this), i.OnViewDrag = this.Agt.bind(this), i.OnViewEndDrag = this.ER1.bind(this), i.SetPoolManager(this), this.UpC.push(i), i
-        }, this._aC = () => {
+            return i.OnViewBeginDrag = this.MR1.bind(this), i.OnViewDrag = this.Agt.bind(this), i.OnViewEndDrag = this.ER1.bind(this), i.SetPoolManager(this), this.pRC.push(i), i
+        }, this.GaC = () => {
             return new TetrisGemProgressGrid
         }, this.Vgt = () => {
             var i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(470);
             i.IsEscViewTriggerCallBack = !1, i.FunctionMap.set(1, () => {
-                this.SZg.DoResetTetris()
+                this.BZg.DoResetTetris()
             }), i.FunctionMap.set(2, () => {
                 var i;
-                3 === this.SZg.GetGameMode() ? (TetrisController_1.TetrisController.SendCompleteRequest(this.SZg.GenInfiniteRequestMsg()), i = {
-                    Score: this.SZg?.GetCurrentScore() ?? 0,
+                3 === this.BZg.GetGameMode() ? (TetrisController_1.TetrisController.SendCompleteRequest(this.BZg.GenInfiniteRequestMsg()), i = {
+                    Score: this.BZg?.GetCurrentScore() ?? 0,
                     IsQuit: !0
-                }, UiManager_1.UiManager.OpenView("TetrisTipsEndLessEndView", i)) : UiManager_1.UiManager.CloseView("TetrisPlayView"), this.SZg.SendResultLogData(2)
+                }, UiManager_1.UiManager.OpenView("TetrisTipsEndLessEndView", i)) : UiManager_1.UiManager.CloseView("TetrisPlayView"), this.BZg.SendResultLogData(2)
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)
         }, this.pcr = () => {
-            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(this.SZg.GetCurrentConfig().HelpId)
+            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(this.BZg.GetCurrentConfig().HelpId)
         }, this.g3e = i => {
-            TetrisUtils_1.TetrisUtils.IsActivityLevel(this.SZg.GetCurrentConfig()) && i.has(ActivityTetrisController_1.ActivityTetrisController.ActivityId) && ControllerHolder_1.ControllerHolder.ActivityController.ShowActivityRefreshAndBackToBattleView()
+            TetrisUtils_1.TetrisUtils.IsActivityLevel(this.BZg.GetCurrentConfig()) && i.has(ActivityTetrisController_1.ActivityTetrisController.ActivityId) && ControllerHolder_1.ControllerHolder.ActivityController.ShowActivityRefreshAndBackToBattleView()
         }
     }
     OnRegisterComponent() {
@@ -73,7 +74,7 @@ class TetrisPlayView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.MZg = new TetrisBoardPanel_1.TetrisBoardPanel, await this.MZg.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), this.Ugo = new TetrisDragItemPanel_1.TetrisDragItemPanel, await this.Ugo.CreateByActorAsync(this.GetItem(8).GetOwner()), this.laC = new TetrisScoreProgressPanel, await this.laC.CreateByActorAsync(this.GetItem(13).GetOwner()), this.z0C = new TetrisComboPanel_1.TetrisComboPanel, await this.z0C.CreateByActorAsync(this.GetItem(16).GetOwner())
+        this.kZg = new TetrisBoardPanel_1.TetrisBoardPanel, await this.kZg.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), this.Ugo = new TetrisDragItemPanel_1.TetrisDragItemPanel, await this.Ugo.CreateByActorAsync(this.GetItem(8).GetOwner()), this.OaC = new TetrisScoreProgressPanel, await this.OaC.CreateByActorAsync(this.GetItem(13).GetOwner()), this.AwC = new TetrisComboPanel_1.TetrisComboPanel, await this.AwC.CreateByActorAsync(this.GetItem(16).GetOwner())
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityClose, this.g3e)
@@ -82,110 +83,122 @@ class TetrisPlayView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityClose, this.g3e)
     }
     OnStart() {
-        this.pDe = this.OpenParam, this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.Vgt), this.lqe.SetHelpCallBack(this.pcr), this.JuC = this.GetItem(2), this.yZg = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.Xqe), this.haC = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(12), this._aC), this.cod = {
+        this.pDe = this.OpenParam, this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.Vgt), this.lqe.SetHelpCallBack(this.pcr), this.mdC = this.GetItem(2), this.xZg = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.Xqe), this.qaC = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(12), this.GaC), this.cod = {
             Width: this.GetItem(5).GetWidth(),
             Height: this.GetItem(5).GetHeight()
-        }, this.SZg = new TetrisPlayController_1.TetrisPlayController, this.SZg.OnDataUpdate = this.EZg.bind(this), this.SZg.OnRefillHandShapes = () => {
-            for (const i of this.UpC) i.PlayRefreshAnimation()
-        }, this.SZg.OnPlaceAnimation = this.sfC.bind(this), this.SZg.OnRemoveAnimation = this.afC.bind(this), this.SZg.OnCleanAnimation = this.hfC.bind(this), this.SZg.OnLoseBoardAnimation = i => {
-            this.UdC && (this.MZg?.ClearDragHighlight(), this.UdC = void 0, this.Ugo?.SetUiActive(!1)), this.mpC = !0, this.USC(), this.MZg?.PlayLoseRefreshAnimation(this.SZg.GetGridModel(), () => {
-                i(), this.mpC = !1, this.USC()
+        }, this.BZg = new TetrisPlayController_1.TetrisPlayController, this.BZg.OnDataUpdate = this.qZg.bind(this), this.BZg.OnRefillHandShapes = () => {
+            for (const i of this.pRC) i.PlayRefreshAnimation()
+        }, this.BZg.OnPlaceAnimation = this.npC.bind(this), this.BZg.OnRemoveAnimation = this.spC.bind(this), this.BZg.OnCleanAnimation = this.apC.bind(this), this.BZg.OnLoseBoardAnimation = i => {
+            this.vfC && (this.kZg?.ClearDragHighlight(), this.vfC = void 0, this.Ugo?.SetUiActive(!1)), this.tTC = !0, this.UUC(), this.kZg?.PlayLoseRefreshAnimation(this.BZg.GetGridModel(), () => {
+                i(), this.tTC = !1, this.UUC()
             })
-        }, this.SZg.OnCombo = this.ryC.bind(this), this.SZg.InitLevel(this.pDe), this.SZg.RefillHandShapes()
+        }, this.BZg.OnCombo = this.DwC.bind(this), this.BZg.InitLevel(this.pDe), this.BZg.RefillHandShapes()
     }
-    sfC(i, t) {
-        this.MZg?.PlayPlaceAnimation(i, t)
+    npC(i, t) {
+        this.kZg?.PlayPlaceAnimation(i, t)
     }
-    afC(i, t, e, s, r, h) {
-        this.mpC = !0, this.USC();
-        this.MZg?.PlayRemoveAnimation(i, t, e, s, () => {
-            this.z0C?.SetUiActive(!1), h?.(), r || (this.mpC = !1, this.USC())
+    spC(i, t, e, s, r, h) {
+        this.tTC = !0, this.UUC();
+        this.kZg?.PlayRemoveAnimation(i, t, e, s, () => {
+            this.AwC?.SetUiActive(!1), h?.(), r || (this.tTC = !1, this.UUC())
         })
     }
-    hfC(i) {
-        this.mpC = !0, this.USC(), this.MZg?.PlayCleanAnimation(() => {
-            i?.(), this.mpC = !1, this.USC()
+    apC(i) {
+        this.tTC = !0, this.UUC(), this.kZg?.PlayCleanAnimation(() => {
+            i?.(), this.tTC = !1, this.UUC()
         })
     }
-    ryC(i) {
-        this.oyC(i.ClearedRows, i.ClearedCols), this.z0C?.Refresh(i)
+    DwC(i) {
+        this.UwC(i.ClearedRows, i.ClearedCols), this.AwC?.Refresh(i)
     }
-    oyC(e, s) {
-        if (this.z0C && this.cod) {
+    UwC(e, s) {
+        if (this.AwC && this.cod) {
             var r = (TerisDefine_1.BOARDROWS - 1) / 2,
                 h = (TerisDefine_1.BOARDCOLS - 1) / 2;
             let i = 0,
                 t = 0;
-            0 < e.length ? (e = (e = [...e].sort((i, t) => i - t))[Math.floor(e.length / 2)], i = 0, e = -(e - r) * this.cod.Height, r = 2 * (Math.random() - .5) * this.cod.Height, t = e + r) : 0 < s.length && (r = (e = [...s].sort((i, t) => i - t))[Math.floor(e.length / 2)], t = 0, s = (r - h) * this.cod.Width, e = 2 * (Math.random() - .5) * this.cod.Width, i = s + e), this.z0C.GetRootItem().SetAnchorOffsetX(i), this.z0C.GetRootItem().SetAnchorOffsetY(t)
+            0 < e.length ? (e = (e = [...e].sort((i, t) => i - t))[Math.floor(e.length / 2)], i = 0, e = -(e - r) * this.cod.Height, r = 2 * (Math.random() - .5) * this.cod.Height, t = e + r) : 0 < s.length && (r = (e = [...s].sort((i, t) => i - t))[Math.floor(e.length / 2)], t = 0, s = (r - h) * this.cod.Width, e = 2 * (Math.random() - .5) * this.cod.Width, i = s + e), this.AwC.GetRootItem().SetAnchorOffsetX(i), this.AwC.GetRootItem().SetAnchorOffsetY(t)
         }
     }
     OnBeforeShow() {
-        this.d7s(), 3 !== this.SZg.GetGameMode() && UiManager_1.UiManager.OpenView("TetrisTipsTargetView", this.SZg.GetCurrentTarget()), this.EZg(!0)
+        this.d7s(), 3 !== this.BZg.GetGameMode() && UiManager_1.UiManager.OpenView("TetrisTipsTargetView", this.BZg.GetCurrentTarget());
+        const t = this.BZg.GetCurrentConfig();
+        var i = t?.FlowId,
+            e = !!i && 0 < i.length;
+        this.BZg.SetUseDialogWinOnly(e), e && (e = {
+            FlowId: i,
+            Condition: t?.ConditionGroup,
+            ParentViewId: this.GetViewId(),
+            OnAllShownCallback: () => {
+                var i = t?.Id;
+                i && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnArcadeGameplayFinish, IQuest_1.EArcadeGameplayType.TetrisBoardGame, i), UiManager_1.UiManager.CloseView("TetrisPlayView"))
+            }
+        }, UiManager_1.UiManager.OpenView("ChatPopView", e)), this.qZg(!0)
     }
     RefreshEndlessLoading() {
-        UiManager_1.UiManager.OpenView("TetrisTipsEndLessStartView")
+        3 === this.BZg.GetGameMode() ? UiManager_1.UiManager.OpenView("TetrisTipsEndLessStartView") : UiManager_1.UiManager.OpenView("TetrisTipsTargetView", this.BZg.GetCurrentTarget())
     }
     d7s() {
-        var i = this.SZg.GetCurrentConfig()?.BlockNum;
+        var i = this.BZg.GetCurrentConfig()?.BlockNum;
         2 === i ? (this.GetItem(9).SetUIActive(!0), this.GetItem(10).SetUIActive(!1), this.GetItem(11).SetUIActive(!1)) : 3 === i ? (this.GetItem(10).SetUIActive(!0), this.GetItem(9).SetUIActive(!1), this.GetItem(11).SetUIActive(!1)) : 4 === i && (this.GetItem(11).SetUIActive(!0), this.GetItem(9).SetUIActive(!1), this.GetItem(10).SetUIActive(!1))
     }
     GetTetrisPlayController() {
-        return this.SZg
+        return this.BZg
     }
     bqe(i) {
-        this.yZg.RefreshByData(i)
+        this.xZg.RefreshByData(i)
     }
-    IZg(i, t, e = !1) {
-        this.MZg.RefreshView(i, t, e)
+    OZg(i, t, e = !1) {
+        this.kZg.RefreshView(i, t, e)
     }
-    EZg(i = !1, t = !1) {
-        var e = this.SZg.GetGridModel(),
-            s = this.SZg.GetHandShapes();
-        this.bqe(s), this.IZg(e, i, t), 1 === this.SZg.GetGameMode() ? this.l3e() : 2 === this.SZg.GetGameMode() ? this.uaC() : 3 === this.SZg.GetGameMode() && this.ppC()
+    qZg(i = !1, t = !1) {
+        var e = this.BZg.GetGridModel(),
+            s = this.BZg.GetHandShapes();
+        this.bqe(s), this.OZg(e, i, t), 1 === this.BZg.GetGameMode() ? this.l3e() : 2 === this.BZg.GetGameMode() ? this.FaC() : 3 === this.BZg.GetGameMode() && this.nTC()
     }
     MR1(i, t) {
         if (!i) return !1;
         if (!t) return !1;
-        this.UdC = t, this.USC();
+        this.vfC = t, this.UUC();
         var e = Vector2D_1.Vector2D.Create();
         return LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiCenterPosition(i.pointerPosition, e), this.Ugo?.GetRootItem().SetAnchorOffsetX(e.X), this.Ugo?.GetRootItem().SetAnchorOffsetY(e.Y), this.Ugo?.SetUiActive(!0), this.Ugo?.RefreshView(t), !0
     }
     Agt(i) {
         var t;
-        return !!i && (t = Vector2D_1.Vector2D.Create(), LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiCenterPosition(i.pointerPosition, t), this.Ugo?.GetRootItem().SetAnchorOffsetX(t.X), this.Ugo?.GetRootItem().SetAnchorOffsetY(t.Y), this.xdC(t), !0)
+        return !!i && (t = Vector2D_1.Vector2D.Create(), LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiCenterPosition(i.pointerPosition, t), this.Ugo?.GetRootItem().SetAnchorOffsetX(t.X), this.Ugo?.GetRootItem().SetAnchorOffsetY(t.Y), this.yfC(t), !0)
     }
-    xdC(i) {
-        if (this.UdC) {
+    yfC(i) {
+        if (this.vfC) {
             i = this.CalcBoardRawColumnByPosition(i);
-            if (!(void 0 === i && void 0 === this.cIC || void 0 !== i && void 0 !== this.cIC && i.Row === this.cIC.Row && i.Column === this.cIC.Column) && (this.cIC = i ? {
+            if (!(void 0 === i && void 0 === this.m8C || void 0 !== i && void 0 !== this.m8C && i.Row === this.m8C.Row && i.Column === this.m8C.Column) && (this.m8C = i ? {
                     Row: i.Row,
                     Column: i.Column
-                } : void 0, this.MZg?.ClearDragHighlight(), i)) {
-                var t = TetrisUtils_1.TetrisUtils.FindAnchorOffset(this.UdC.Offsets),
+                } : void 0, this.kZg?.ClearDragHighlight(), i)) {
+                var t = TetrisUtils_1.TetrisUtils.FindAnchorOffset(this.vfC.Offsets),
                     e = i.Row - t.Row,
                     s = i.Column - t.Column;
-                if (this.SZg.CanPlaceShape(this.UdC.Offsets, e, s)) {
+                if (this.BZg.CanPlaceShape(this.vfC.Offsets, e, s)) {
                     var r = [];
-                    for (const h of this.UdC.Offsets) r.push({
+                    for (const h of this.vfC.Offsets) r.push({
                         Row: e + h.Row,
                         Column: s + h.Column
                     });
                     var {
                         Rows: i,
                         Cols: t
-                    } = this.SZg.GetClearAbleRowsAndColsIfPlace(r);
-                    this.MZg?.ShowDragHighlight(r, this.UdC.ColorId, i, t)
+                    } = this.BZg.GetClearAbleRowsAndColsIfPlace(r);
+                    this.kZg?.ShowDragHighlight(r, this.vfC.ColorId, i, t)
                 }
             }
         }
     }
     ER1(i, t, e) {
-        if (this.MZg?.ClearDragHighlight(), this.UdC = void 0, this.cIC = void 0, this.USC(), i && e) {
+        if (this.kZg?.ClearDragHighlight(), this.vfC = void 0, this.m8C = void 0, this.UUC(), i && e) {
             var s = Vector2D_1.Vector2D.Create(),
                 i = (LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiCenterPosition(i.pointerPosition, s), this.CalcBoardRawColumnByPosition(s));
             if (this.Ugo?.SetUiActive(!1), !i) return !1;
             s = TetrisUtils_1.TetrisUtils.FindAnchorOffset(e.Offsets);
-            this.SZg.OnPlayerDropShape(t, i.Row - s.Row, i.Column - s.Column)
+            this.BZg.OnPlayerDropShape(t, i.Row - s.Row, i.Column - s.Column)
         } else this.Ugo?.SetUiActive(!1);
         return !0
     }
@@ -199,30 +212,30 @@ class TetrisPlayView extends UiViewBase_1.UiViewBase {
             Column: e
         }
     }
-    USC() {
-        var i = !this.mpC && void 0 === this.UdC;
-        for (const t of this.UpC) t.SetInteractAble(i)
+    UUC() {
+        var i = !this.tTC && void 0 === this.vfC;
+        for (const t of this.pRC) t.SetInteractAble(i)
     }
-    ppC() {
-        this.laC?.SetUiActive(!0), this.GetItem(15)?.SetUIActive(!0), this.GetText(14)?.SetText(TetrisController_1.TetrisController.GetHighestScore().toString()), this.laC.RefreshInfinite(this.SZg.GetCurrentScore())
+    nTC() {
+        this.OaC?.SetUiActive(!0), this.GetItem(15)?.SetUIActive(!0), this.GetText(14)?.SetText(TetrisController_1.TetrisController.GetHighestScore().toString()), this.OaC.RefreshInfinite(this.BZg.GetCurrentScore())
     }
     l3e() {
-        this.laC?.SetUiActive(!0), this.laC.Refresh(this.SZg.GetCurrentScore(), this.SZg.GetCurrentTarget().get(0))
+        this.OaC?.SetUiActive(!0), this.OaC.Refresh(this.BZg.GetCurrentScore(), this.BZg.GetCurrentTarget().get(0))
     }
-    uaC() {
-        var i = this.SZg.GetCurrentTarget();
+    FaC() {
+        var i = this.BZg.GetCurrentTarget();
         if (i) {
             var t, e, s = [];
             for ([t, e] of i) s.push({
                 GemId: t,
-                CurrentGemCount: this.SZg.GetCurrentGem(t),
+                CurrentGemCount: this.BZg.GetCurrentGem(t),
                 TargetGemCount: e
             });
-            this.haC.RefreshByData(s)
+            this.qaC.RefreshByData(s)
         }
     }
     GetGrid(i) {
-        var t = this.YuC.pop();
+        var t = this.ddC.pop();
         return t ? (t.GetRootItem().K2_AttachToComponent(i, void 0, 0, 0, 0, !1), {
             Grid: t,
             IsNew: !1
@@ -233,10 +246,10 @@ class TetrisPlayView extends UiViewBase_1.UiViewBase {
     }
     ReturnGrid(i) {
         var t;
-        i.SetUiActive(!1), this.JuC && (t = i.GetRootItem()) && t.K2_AttachToComponent(this.JuC, void 0, 0, 0, 0, !1), this.YuC.push(i)
+        i.SetUiActive(!1), this.mdC && (t = i.GetRootItem()) && t.K2_AttachToComponent(this.mdC, void 0, 0, 0, 0, !1), this.ddC.push(i)
     }
     TetrisRewardClose() {
-        UiManager_1.UiManager.CloseView("TetrisPlayView"), (TetrisUtils_1.TetrisUtils.IsHardLevel(this.SZg.GetCurrentConfig()) || TetrisUtils_1.TetrisUtils.IsEggLevel(this.SZg.GetCurrentConfig())) && UiManager_1.UiManager.CloseView("TetrisLevelDetailView")
+        UiManager_1.UiManager.CloseView("TetrisPlayView"), (TetrisUtils_1.TetrisUtils.IsHardLevel(this.BZg.GetCurrentConfig()) || TetrisUtils_1.TetrisUtils.IsEggLevel(this.BZg.GetCurrentConfig())) && UiManager_1.UiManager.CloseView("TetrisLevelDetailView")
     }
     HideCloseBtn() {
         this.lqe?.SetCloseBtnActive(!1)
@@ -246,20 +259,20 @@ class TetrisPlayView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeDestroy() {
         super.OnBeforeDestroy();
-        for (const i of this.YuC) i.Destroy();
-        this.YuC = []
+        for (const i of this.ddC) i.Destroy();
+        this.ddC = []
     }
     OpenLoseConfirm() {
         var i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(469);
         i.FunctionMap.set(1, () => {
-            UiManager_1.UiManager.CloseView("TetrisPlayView"), 3 === this.SZg.GetGameMode() && TetrisController_1.TetrisController.SendCompleteRequest(this.SZg.GenInfiniteRequestMsg()), this.SZg.SendResultLogData(0)
+            UiManager_1.UiManager.CloseView("TetrisPlayView"), 3 === this.BZg.GetGameMode() && TetrisController_1.TetrisController.SendCompleteRequest(this.BZg.GenInfiniteRequestMsg()), this.BZg.SendResultLogData(0)
         }), i.FunctionMap.set(2, () => {
-            3 === this.SZg.GetGameMode() && TetrisController_1.TetrisController.SendCompleteRequest(this.SZg.GenInfiniteRequestMsg()), this.SZg.OnLoseReset()
+            3 === this.BZg.GetGameMode() && TetrisController_1.TetrisController.SendCompleteRequest(this.BZg.GenInfiniteRequestMsg()), this.BZg.OnLoseReset()
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)
     }
     GetGuideUiItemAndUiItemForShowEx(i) {
         var t, e, s = i[0];
-        return "Grid" === s ? (e = Number(i[1]), t = Number(i[2]), (e = this.MZg?.GetGridPanel(e, t)?.GetRootItem()) ? [e, e] : void 0) : "Shape" === s && (t = Number(i[1]), e = this.yZg?.GetItemByIndex(t)) ? [e, e] : void 0
+        return "Grid" === s ? (e = Number(i[1]), t = Number(i[2]), (e = this.kZg?.GetGridPanel(e, t)?.GetRootItem()) ? [e, e] : void 0) : "Shape" === s && (t = Number(i[1]), e = this.xZg?.GetItemByIndex(t)) ? [e, e] : void 0
     }
 }
 exports.TetrisPlayView = TetrisPlayView;

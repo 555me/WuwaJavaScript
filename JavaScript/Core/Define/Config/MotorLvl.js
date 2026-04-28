@@ -62,6 +62,9 @@ class MotorLvl {
     get MotorShieldCoolDown() {
         return this.motorshieldcooldown()
     }
+    get SoaringEnergy() {
+        return this.soaringenergy()
+    }
     __init(t, r) {
         return this.z7 = t, this.J7 = r, this
     }
@@ -137,6 +140,10 @@ class MotorLvl {
     motorshieldcooldown() {
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readFloat32(this.z7 + t) : 0
+    }
+    soaringenergy() {
+        var t = this.J7.__offset(this.z7, 32);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }
 exports.MotorLvl = MotorLvl;

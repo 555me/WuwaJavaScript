@@ -70,7 +70,7 @@ class GameBudgetAllocatorConfigCreator {
         return this.dMd
     }
     static get TsNormalEntityAlwaysTickWithoutNotRenderedConfig() {
-        return this.CiC
+        return this.HiC
     }
     static get TsIdleExecConfig() {
         return this.Evr
@@ -137,7 +137,7 @@ class GameBudgetAllocatorConfigCreator {
     }
     static CreateConfigs() {
         let t = void 0;
-        t = new(Info_1.Info.IsPcPlatform() ? GameBudgetAllocatorConfigPcCreator_1.GameBudgetAllocatorConfigPcCreator : GameBudgetAllocatorConfigMobileCreator_1.GameBudgetAllocatorConfigMobileCreator), this.Ivr(t), this.Lwa(t), this.Tvr(t), this.$Pa(t), this.XPa(t), this.Lvr(t), this.Dvr(t), this.DJs(t), this.zia(t), this.eWa(t), this.G4u(t), this.Rvr(t), this.eCd(t), this.piC(t), this.Uvr(t), this.Avr(t), this.Pvr(t), this.xvr(t), this.CreateCharacterRenderConfig(t), this.CreateNpcRenderConfig(t), this.fka(t), this.A01(t), this.QCm(t), this.KCm(t), this.Ubm(t), this.XCm(t), this.Uhm(t), this.xhm(t), this.Eaf(t), this.Xmg(t), this.qpg(t)
+        t = new(Info_1.Info.IsPcPlatform() ? GameBudgetAllocatorConfigPcCreator_1.GameBudgetAllocatorConfigPcCreator : GameBudgetAllocatorConfigMobileCreator_1.GameBudgetAllocatorConfigMobileCreator), this.Ivr(t), this.Lwa(t), this.Tvr(t), this.$Pa(t), this.XPa(t), this.Lvr(t), this.Dvr(t), this.DJs(t), this.zia(t), this.eWa(t), this.G4u(t), this.Rvr(t), this.eCd(t), this.jiC(t), this.Uvr(t), this.Avr(t), this.Pvr(t), this.xvr(t), this.CreateCharacterRenderConfig(t), this.CreateNpcRenderConfig(t), this.fka(t), this.A01(t), this.QCm(t), this.KCm(t), this.Ubm(t), this.XCm(t), this.Uhm(t), this.xhm(t), this.Eaf(t), this.Xmg(t), this.qpg(t)
     }
     static UpdateGroupConfigTickStrategy(t, e, i) {
         t.ueGroupConfig.DisableActorTickStrategy = e, t.ueGroupConfig.DisableActorTickDistance = i, cpp_1.FKuroGameBudgetAllocatorInterface.UpdateGroupConfig(t.ueGroupConfig)
@@ -222,10 +222,10 @@ class GameBudgetAllocatorConfigCreator {
             e = new UE.GameBudgetAllocatorGroupConfig;
         e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("NormalEntityAlwaysTickGroup"), e.SignificanceGroup = 3, e.TickPriority = OTHER_PRIORITY, e.DisableActorTickStrategy = 0, this.dMd = new GameBudgetAllocatorConfig_1.TsGameBudgetGroupConfigCache(e), this.wvr(e, t)
     }
-    static piC(t) {
+    static jiC(t) {
         var t = t.CreateNormalEntityAlwaysTickWithoutNotRenderedConfig(),
             e = new UE.GameBudgetAllocatorGroupConfig;
-        e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("NormalEntityAlwaysTickWhitoutNotRenderedGroup"), e.SignificanceGroup = 3, e.TickPriority = OTHER_PRIORITY, e.DisableActorTickStrategy = 0, this.CiC = new GameBudgetAllocatorConfig_1.TsGameBudgetGroupConfigCache(e), this.wvr(e, t)
+        e.GroupName = FNameUtil_1.FNameUtil.GetDynamicFName("NormalEntityAlwaysTickWhitoutNotRenderedGroup"), e.SignificanceGroup = 3, e.TickPriority = OTHER_PRIORITY, e.DisableActorTickStrategy = 0, this.HiC = new GameBudgetAllocatorConfig_1.TsGameBudgetGroupConfigCache(e), this.wvr(e, t)
     }
     static Uvr(t) {
         var t = t.CreateAlwaysTickConfig(),

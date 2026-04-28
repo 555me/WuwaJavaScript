@@ -14,21 +14,21 @@ const UE = require("ue"),
     SequenceDefine_1 = require("../../../Plot/Sequence/SequenceDefine");
 class GuessJokerDialogLogic {
     constructor() {
-        this.Pe = void 0, this.vZ1 = void 0, this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, this.blg = ResourceSystem_1.ResourceSystem.InvalidId, this.HDe = void 0, this.vjg = 0
+        this.Pe = void 0, this.vZ1 = void 0, this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, this.blg = ResourceSystem_1.ResourceSystem.InvalidId, this.HDe = void 0, this.Kjg = 0
     }
     InitData(e) {
         this.Pe = e
     }
     PlayDialog(e, i) {
         if (this.Pe) {
-            const u = ++this.vjg;
+            const u = ++this.Kjg;
             this.vZ1 = e, this.HDe = i;
             var s = this.QOg(),
                 o = e.TidTalk;
             this.Pe.GetDialogText && (r = this.Pe.GetDialogText(s)) && r.ShowTextNew(o);
             let t = !1;
             this.Pe.OnDialogStart ? this.Pe.OnDialogStart(s, o, () => {
-                u === this.vjg && (t ? this.XOg() : t = !0)
+                u === this.Kjg && (t ? this.XOg() : t = !0)
             }) : this.Pe.GetDialogItem && (r = this.Pe.GetDialogItem(s)) && (r.SetUIActive(!0), t = !0);
             var o = e.WhoId === PlotDefine_1.PLOT_SELF_SPEAKER_ID || e.WhoId === PlotDefine_1.PLOT_MESSAGE_SELF_SPEAKER_ID,
                 s = (o || this.KOg(e), e.TidTalk),
@@ -38,7 +38,7 @@ class GuessJokerDialogLogic {
                 ExternalSourceMediaName: o,
                 CallbackMask: 1,
                 CallbackHandler: (e, i) => {
-                    u === this.vjg && 0 === e && (t ? this.XOg() : t = !0)
+                    u === this.Kjg && 0 === e && (t ? this.XOg() : t = !0)
                 }
             })) : this.XOg()
         } else Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJokerDialogLogic未初始化"), i?.()
@@ -57,7 +57,7 @@ class GuessJokerDialogLogic {
             const s = ModelManager_1.ModelManager.GuessJokerGamePlayModel.EntityId;
             var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(s);
             if (e && e.Entity) {
-                const o = e.Entity.GetComponent(188)?.MainAnimInstance;
+                const o = e.Entity.GetComponent(190)?.MainAnimInstance;
                 if (o) {
                     e = PlotAudioById_1.configPlotAudioById.GetConfig(t.TidTalk);
                     if (e && e.GenLipSync) {
@@ -65,7 +65,7 @@ class GuessJokerDialogLogic {
                         const r = PlotAudioModel_1.PlotAudioModel.GetAudioMouthAnimName(e);
                         this.blg = ResourceSystem_1.ResourceSystem.LoadAsync(r, UE.AnimSequence, e => {
                             var i;
-                            this.blg = ResourceSystem_1.ResourceSystem.InvalidId, e?.IsValid() && (o.StopSlotAnimation(0, SequenceDefine_1.ABP_Mouth_Slot_Name), e = o.PlaySlotAnimationAsDynamicMontage(e, SequenceDefine_1.ABP_Mouth_Slot_Name, 0, 0, 1, 1, -1, 0, !1), (i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(s))?.Entity && (i.Entity.GetComponent(200)?.ExpressionController)?.ChangeFaceForMouthMontage(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("GuessJokerCard", 78, "GuessJoker播放嘴型动画", ["TidTalk", t.TidTalk], ["entityId", s], ["assetPath", r])
+                            this.blg = ResourceSystem_1.ResourceSystem.InvalidId, e?.IsValid() && (o.StopSlotAnimation(0, SequenceDefine_1.ABP_Mouth_Slot_Name), e = o.PlaySlotAnimationAsDynamicMontage(e, SequenceDefine_1.ABP_Mouth_Slot_Name, 0, 0, 1, 1, -1, 0, !1), (i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(s))?.Entity && (i.Entity.GetComponent(202)?.ExpressionController)?.ChangeFaceForMouthMontage(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("GuessJokerCard", 78, "GuessJoker播放嘴型动画", ["TidTalk", t.TidTalk], ["entityId", s], ["assetPath", r])
                         })
                     }
                 }
@@ -73,7 +73,7 @@ class GuessJokerDialogLogic {
         }
     }
     Clear() {
-        this.vjg++, AudioSystem_1.AudioSystem.ExecuteAction(this.lZi, 0, {
+        this.Kjg++, AudioSystem_1.AudioSystem.ExecuteAction(this.lZi, 0, {
             TransitionDuration: 0
         }), this.blg !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.blg);
         var e = this.QOg();

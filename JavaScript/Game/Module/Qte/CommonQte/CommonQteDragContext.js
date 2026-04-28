@@ -23,7 +23,7 @@ class CommonQteDragContext extends CommonQteContextBase_1.CommonQteContextBase {
     }
     OnGetAction() {
         var t;
-        if (this.Config) return 0 === this.Config.BaseConfig.DragConfig.ViewType ? "Ui右摇杆" : 0 < (t = this.Config.BaseConfig.DragConfig.UIConfig.Action) && t < QteDefine_1.qteInputActions.length ? QteDefine_1.qteInputActions[t] : void 0
+        if (this.Config) return 0 === this.Config.BaseConfig.DragConfig.ViewType ? "Ui右摇杆" : (t = 0 < (t = this.Config.BaseConfig.DragConfig.UIConfig).ActionId ? t.ActionId : t.Action, CommonQteContextBase_1.CommonQteContextBase.GetQteActionNameByActionId(t, this.QteId))
     }
     OnGetUiConfig() {
         if (this.Config) return this.Config.BaseConfig.DragConfig

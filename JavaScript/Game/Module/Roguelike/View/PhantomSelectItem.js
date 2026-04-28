@@ -6,16 +6,21 @@ const UE = require("ue"),
     Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
+    UiAsyncTask_1 = require("../../../Ui/Base/UiAsyncTask"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract"),
     GenericLayout_1 = require("../../Util/Layout/GenericLayout"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
-    PhantomAttrItem_1 = require("./PhantomAttrItem");
+    PhantomAttrItem_1 = require("./PhantomAttrItem"),
+    LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
 class PhantomSelectItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor(t = !0) {
-        super(), this.RogueGainEntry = void 0, this.PhantomAttrLayout = void 0, this.IsRaycastTarget = !0, this.NewUnlockAttrSet = new Set, this.vho = void 0, this.Mho = t => {
+        super(), this.RogueGainEntry = void 0, this.PhantomAttrLayout = void 0, this.IsRaycastTarget = !0, this.NewUnlockAttrSet = new Set, this.CanToggleStateChange = void 0, this.SPe = void 0, this.vho = void 0, this.Mho = t => {
             this.vho?.(this.RogueGainEntry.ConfigId)
         }, this.Eho = () => {
             return new PhantomAttrItem_1.PhantomAttrItem
+        }, this.SDC = () => {
+            var t;
+            return !this.CanToggleStateChange || (t = this.GetExtendToggle(5).GetToggleState(), this.CanToggleStateChange(1 === t))
         }, this.IsRaycastTarget = t
     }
     Refresh(t, e, i) {
@@ -30,9 +35,9 @@ class PhantomSelectItem extends GridProxyAbstract_1.GridProxyAbstract {
     SetToggleUnDetermined() {
         this.GetExtendToggle(5).SetToggleState(2)
     }
-    SetToggleUnChecked() {
-        var t = this.GetExtendToggle(5);
-        0 !== t.GetToggleState() && t.SetToggleState(0)
+    SetToggleStateForce(t) {
+        var e = this.GetExtendToggle(5);
+        t ? e.SetToggleStateForce(1) : e.SetToggleStateForce(0)
     }
     SetToggleRaycastTarget(t) {
         this.GetExtendToggle(5).RootUIComp.SetBubbleUpToParent(t), this.GetExtendToggle(5).SetSelfInteractive(t)
@@ -60,10 +65,10 @@ class PhantomSelectItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.PhantomAttrLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), this.Eho), this.SetToggleRaycastTarget(this.IsRaycastTarget)
+        this.PhantomAttrLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), this.Eho), this.SetToggleRaycastTarget(this.IsRaycastTarget), this.GetExtendToggle(5).CanExecuteChange.Bind(this.SDC), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnBeforeDestroy() {
-        this.vho = void 0
+        this.vho = void 0, this.GetExtendToggle(5).CanExecuteChange.Unbind()
     }
     RefreshPanel() {
         this.RogueGainEntry && (this.F7i(), this.Sho())
@@ -73,8 +78,8 @@ class PhantomSelectItem extends GridProxyAbstract_1.GridProxyAbstract {
         t && (this.GetText(1).ShowTextNew(t.PokemonName), this.SetTextureByPath(t.PokemonIcon, this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.PokemonSkillDesc), this.GetText(2).SetUIActive(1 === ModelManager_1.ModelManager.RoguelikeModel.GetDescModel()), t = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueQualityConfigByQualityId(t.Quality)) && (this.SetTextureByPath(t.PhantomBgA, this.GetTexture(6)), this.SetTextureByPath(t.PhantomBgB, this.GetTexture(7)))
     }
     Sho() {
-        this.PhantomAttrLayout.RefreshByDataAsync(this.RogueGainEntry.AffixEntryList ?? []).then(() => {
-            if (0 < this.NewUnlockAttrSet.size) {
+        var t = new UiAsyncTask_1.UiAsyncTask("PhantomSelectItem.RefreshAffixEntryList", async () => {
+            if (await this.PhantomAttrLayout.RefreshByDataAsync(this.RogueGainEntry.AffixEntryList ?? []), !(this.NewUnlockAttrSet.size <= 0)) {
                 let e = 0;
                 this.PhantomAttrLayout.BindLateUpdate(() => {
                     if (0 === e) e++;
@@ -93,10 +98,14 @@ class PhantomSelectItem extends GridProxyAbstract_1.GridProxyAbstract {
                     }
                 })
             }
-        })
+        });
+        this.RunAsyncTask(t)
     }
     SetUnlockAttrSet(t) {
         this.NewUnlockAttrSet = t
+    }
+    PlaySequenceByName(t) {
+        this.SPe?.PlayOrReplaySequenceByName(t)
     }
 }
 exports.PhantomSelectItem = PhantomSelectItem;

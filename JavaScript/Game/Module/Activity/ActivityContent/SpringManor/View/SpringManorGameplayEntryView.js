@@ -109,16 +109,16 @@ class FunctionItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Refresh(), this.Zxg()
+        this.Refresh(), this.eBg()
     }
     OnBeforeDestroy() {
-        this.eBg()
+        this.tBg()
     }
-    Zxg() {
+    eBg() {
         var i = ModelManager_1.ModelManager.SpringManorModel.GetGameplayData(this.w7t);
         this.l4e = i.GetRedDotName(), this.l4e ? RedDotController_1.RedDotController.BindRedDot(this.l4e, this.GetItem(9)) : this.GetItem(9)?.SetUIActive(!1)
     }
-    eBg() {
+    tBg() {
         this.l4e && RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, this.GetItem(9))
     }
     Refresh() {

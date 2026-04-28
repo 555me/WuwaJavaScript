@@ -58,7 +58,7 @@ let CharacterManipulateInteractComponent = CharacterManipulateInteractComponent_
         return this.Y7r
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(3), this.Lie = this.Entity.GetComponent(218), this.$zo = this.Entity.GetComponent(185), this.EIe = this.Entity.GetComponent(0), this.gri = CameraController_1.CameraController.FightCamera.GetComponent(5), this.tat = CommonParamById_1.configCommonParamById.GetStringConfig("ManipulateInteractEffectPath"), this.Bbn = ModelManager_1.ModelManager.ManipulateInteractModel, this.InitTraceInfo(), this.dde(), !0
+        return this.Hte = this.Entity.GetComponent(3), this.Lie = this.Entity.GetComponent(220), this.$zo = this.Entity.GetComponent(187), this.EIe = this.Entity.GetComponent(0), this.gri = CameraController_1.CameraController.FightCamera.GetComponent(5), this.tat = CommonParamById_1.configCommonParamById.GetStringConfig("ManipulateInteractEffectPath"), this.Bbn = ModelManager_1.ModelManager.ManipulateInteractModel, this.InitTraceInfo(), this.dde(), !0
     }
     OnEnable() {
         this.hHr?.Type !== IComponent_1.EExploreSkillInteractType.RagDollCrushingRock && (this.cHr(), void 0 === this.hHr) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnManipulateSwitchToNewTarget, !1, void 0, !1)
@@ -171,8 +171,8 @@ let CharacterManipulateInteractComponent = CharacterManipulateInteractComponent_
     }
     wuf() {
         var t, e = this.J7r?.CreatureDataId;
-        void 0 !== e && (!(t = this.J7r?.InteractActions) || t.length <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 31, "[CharacterManipulateInteractComponent]请求执行的行为组为空", ["PbDataId", this.J7r?.Entity.GetComponent(0)?.GetPbDataId()]) : ((t = Protocol_1.Aki.Protocol.Jhf.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(19856, t, t => {
-            this.J7r = void 0, t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 23156)
+        void 0 !== e && (!(t = this.J7r?.InteractActions) || t.length <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 31, "[CharacterManipulateInteractComponent]请求执行的行为组为空", ["PbDataId", this.J7r?.Entity.GetComponent(0)?.GetPbDataId()]) : ((t = Protocol_1.Aki.Protocol.Jhf.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(27255, t, t => {
+            this.J7r = void 0, t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 28144)
         })))
     }
     GetTargetLocation() {
@@ -185,7 +185,7 @@ let CharacterManipulateInteractComponent = CharacterManipulateInteractComponent_
         this.lHr(!1, "切换角色时清除Tag"), this.Y7r = void 0
     }
     SetDataFromOldRole(t) {
-        t = t.Entity.GetComponent(71);
+        t = t.Entity.GetComponent(73);
         this.hHr = t.hHr, this.lHr(!0, "切换角色时继承目标并加上Tag")
     }
     CheckCurrentTargetCanInteract() {
@@ -196,5 +196,5 @@ let CharacterManipulateInteractComponent = CharacterManipulateInteractComponent_
         return this.nHr ?? this.Y7r
     }
 };
-CharacterManipulateInteractComponent.dHr = !1, CharacterManipulateInteractComponent = CharacterManipulateInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(71)], CharacterManipulateInteractComponent), exports.CharacterManipulateInteractComponent = CharacterManipulateInteractComponent;
+CharacterManipulateInteractComponent.dHr = !1, CharacterManipulateInteractComponent = CharacterManipulateInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(73)], CharacterManipulateInteractComponent), exports.CharacterManipulateInteractComponent = CharacterManipulateInteractComponent;
 //# sourceMappingURL=CharacterManipulateInteractComponent.js.map

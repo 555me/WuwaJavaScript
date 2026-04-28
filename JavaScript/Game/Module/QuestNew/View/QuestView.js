@@ -397,7 +397,7 @@ class QuestView extends UiTickViewBase_1.UiTickViewBase {
     }
     Wfu() {
         var e = this.BH1();
-        return e || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("FollowQuestStepGuide"), Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 49, "QuestView.点击追踪按钮时:找不到默认的地图标记", ["任务Id", this.kno])), e
+        return e || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("FollowQuestStepGuide"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 49, "QuestView.点击追踪按钮时:找不到默认的地图标记", ["任务Id", this.kno])), e
     }
     eso() {
         for (const e of this.Hno) e.UpdateListTrackState()

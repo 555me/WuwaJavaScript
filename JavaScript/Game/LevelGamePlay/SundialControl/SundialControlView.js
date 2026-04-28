@@ -70,16 +70,16 @@ class SundialControlView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnNeedUpdateSundialTips, this.$xe)
     }
     async Yxe() {
-        this.Xxe(!1), await this.HideAsync(), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(5, 3)
+        this.Xxe(!1), await this.HideAsync(), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(5, 3, "SundialControlView_WaitModelLoad")
     }
     async Jxe() {
-        await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitCloseLoading(5), await this.ShowAsync(), this.Xxe(!0), ControllerHolder_1.ControllerHolder.SundialControlController.UpdateViewTips()
+        await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitCloseLoading(5, "SundialControlView_AfterModelLoad"), await this.ShowAsync(), this.Xxe(!0), ControllerHolder_1.ControllerHolder.SundialControlController.UpdateViewTips()
     }
     OnBeforeDestroy() {
         ControllerHolder_1.ControllerHolder.SundialControlController.SetOnFinishCallback(void 0), ControllerHolder_1.ControllerHolder.SundialControlController.DestroyModel()
     }
     async Wxe() {
-        this.Xxe(!1), await this.HideAsync(), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(5, 3), ControllerHolder_1.ControllerHolder.SundialControlController.ResetAll(), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitCloseLoading(5), await this.ShowAsync(), ControllerHolder_1.ControllerHolder.SundialControlController.UpdateViewTips(), this.Xxe(!0)
+        this.Xxe(!1), await this.HideAsync(), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(5, 3, "SundialControlView_OnBtnResetClicked"), ControllerHolder_1.ControllerHolder.SundialControlController.ResetAll(), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitCloseLoading(5, "SundialControlView_OnBtnResetClicked"), await this.ShowAsync(), ControllerHolder_1.ControllerHolder.SundialControlController.UpdateViewTips(), this.Xxe(!0)
     }
     Xxe(e) {
         this.Fxe.SetSelfInteractive(e), this.Vxe.SetSelfInteractive(e), this.Hxe.SetSelfInteractive(e), this.jxe.SetSelfInteractive(e)

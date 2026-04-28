@@ -38,7 +38,7 @@ class RhythmShipQuickSelectLevelGirdItemLevelData {
 exports.RhythmShipQuickSelectLevelGirdItemLevelData = RhythmShipQuickSelectLevelGirdItemLevelData;
 class RhythmShipQuickSelectLevelGirdItemLevel extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     constructor() {
-        super(...arguments), this.OnClickButtonCallBack = void 0, this.yeC = void 0
+        super(...arguments), this.OnClickButtonCallBack = void 0, this.QeC = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -46,10 +46,10 @@ class RhythmShipQuickSelectLevelGirdItemLevel extends SyncGridProxyAbstract_1.Sy
         ]
     }
     OnStart() {
-        this.yeC = new RhythmShipQuickSelectLevelGirdItemLevelPanel, this.yeC.CreateThenShowByActor(this.GetItem(0).GetOwner()), this.yeC.OnClickButtonCallBack = this.OnClickButtonCallBack
+        this.QeC = new RhythmShipQuickSelectLevelGirdItemLevelPanel, this.QeC.CreateThenShowByActor(this.GetItem(0).GetOwner()), this.QeC.OnClickButtonCallBack = this.OnClickButtonCallBack
     }
     Refresh(e) {
-        this.yeC?.RefreshPanelByLevelId(e.LevelConfig)
+        this.QeC?.RefreshPanelByLevelId(e.LevelConfig)
     }
 }
 exports.RhythmShipQuickSelectLevelGirdItemLevel = RhythmShipQuickSelectLevelGirdItemLevel;

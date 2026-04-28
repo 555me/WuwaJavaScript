@@ -27,7 +27,7 @@ class GuessJokerAiDrawCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBase {
         s ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, `【task】Ai抽牌：${this.nY1}，技能ID：` + this.wmo), 0 === this.wmo && s.UpdateCurrentPlayer(1), s = [], e = this.V$f(), s.push(...e), e = this.Uag(), s.push(...e), ModelManager_1.ModelManager.GuessJokerGamePlayModel.PushActions(s)) : this.FinishTask()
     }
     V$f() {
-        return this.wmo === GuessJokerDefine_1.GUESS_JOKER_LUHESI_SKILL_ID ? this.$$f() : this.wmo === GuessJokerDefine_1.GUESS_JOKER_PLAYER_SKILL_ID || this.wmo === GuessJokerDefine_1.GUESS_JOKER_JINXI_SKILL_ID ? this.W9g() : this.H$f()
+        return this.wmo === GuessJokerDefine_1.GUESS_JOKER_LUHESI_SKILL_ID ? this.$$f() : this.wmo === GuessJokerDefine_1.GUESS_JOKER_PLAYER_SKILL_ID || this.wmo === GuessJokerDefine_1.GUESS_JOKER_JINXI_SKILL_ID ? this.yHg() : this.H$f()
     }
     H$f() {
         const s = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetGamePlayView();
@@ -43,7 +43,7 @@ class GuessJokerAiDrawCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBase {
             })
         })), e
     }
-    W9g() {
+    yHg() {
         const s = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetGamePlayView();
         var e = [],
             o = (e.push(new GuessJokerCollectCardsAction_1.GuessJokerCollectCardsAction(0, 6)), e.push(new GuessJokerShuffleCardsAction_1.GuessJokerShuffleCardsAction(6)), ModelManager_1.ModelManager.GuessJokerGamePlayModel.RoundNumber);

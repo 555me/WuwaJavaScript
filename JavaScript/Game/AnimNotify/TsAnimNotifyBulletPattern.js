@@ -5,19 +5,28 @@ Object.defineProperty(exports, "__esModule", {
 const UE = require("ue"),
     ResourceSystem_1 = require("../../Core/Resource/ResourceSystem"),
     TsBaseCharacter_1 = require("../Character/TsBaseCharacter"),
-    ControllerHolder_1 = require("../Manager/ControllerHolder");
+    BulletUtil_1 = require("../NewWorld/Bullet/BulletUtil"),
+    BaseSkillComponent_1 = require("../NewWorld/Character/Common/Component/Skill/BaseSkillComponent");
 class TsAnimNotifyBulletPattern extends UE.KuroAnimNotify {
     constructor() {
         super(...arguments), this.弹幕数据 = void 0
     }
     Constructor() {}
-    K2_Notify(e, r) {
+    K2_Notify(e, t) {
         e = e.GetOwner();
         if (!(e instanceof TsBaseCharacter_1.default)) return !1;
-        const t = e.GetEntityNoBlueprint();
-        return !!t?.Valid && !!this.弹幕数据 && (ResourceSystem_1.ResourceSystem.LoadAsync(this.弹幕数据.ToAssetPathName(), UE.KuroBulletPatternDataAsset, e => {
-            e?.IsValid() && ControllerHolder_1.ControllerHolder.BulletController.SpawnPattern(t, e)
-        }), !0)
+        const r = e.GetEntityNoBlueprint();
+        if (!r?.Valid) return !1;
+        if (!this.弹幕数据) return !1;
+        const s = r.GetComponent(225)?.CreateAnimNotifyContent(t.GetName(), this.exportIndex);
+        e = r.GetComponent(44);
+        if (!e?.Valid) return !1;
+        t = e.GetCurrentMontageCorrespondingSkillId();
+        const o = 0 !== t ? t : e.GetSkillIdWithGroupId(BaseSkillComponent_1.SKILL_GROUP_MAIN),
+            i = this.弹幕数据.ToAssetPathName();
+        return ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.KuroBulletPatternDataAsset, e => {
+            e?.IsValid() && BulletUtil_1.BulletUtil.SpawnPatternFromAN(r, e, o, s, i)
+        }), !0
     }
     GetNotifyName() {
         return "子弹弹幕"

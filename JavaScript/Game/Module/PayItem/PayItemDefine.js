@@ -12,10 +12,10 @@ const PayItem_1 = require("../../../Core/Define/Config/PayItem"),
     PayShopItemBase_1 = require("../PayShop/PayShopTab/TabItem/PayShopItemBase");
 class PayItemData {
     constructor() {
-        this.XOi = void 0, this.$Oi = 0, this.Amount = "", this.ProductId = "", this.PayItemId = 0, this.ItemId = 0, this.ItemCount = 0, this.BonusItemCount = 0, this.SpecialBonusItemCount = 0, this.CanSpecialBonus = !1, this.StageImage = "", this.DisclaimerText = ""
+        this.XOi = void 0, this.$Oi = 0, this.Amount = "", this.ProductId = "", this.PayItemId = 0, this.ItemId = 0, this.ItemCount = 0, this.ShopItemQuality = 0, this.BonusItemCount = 0, this.SpecialBonusItemCount = 0, this.CanSpecialBonus = !1, this.StageImage = "", this.DisclaimerText = ""
     }
     Phrase(t) {
-        this.$Oi = t.sBs ?? 0, this.Amount = t.$6n, this.ProductId = t.uBs, this.PayItemId = t.s5n ?? 0, this.ItemId = t.L8n ?? 0, this.ItemCount = t.n9n ?? 0, this.BonusItemCount = t.aBs ?? 0, this.SpecialBonusItemCount = t.hBs ?? 0, this.StageImage = t._Bs ?? "", ModelManager_1.ModelManager.RechargeModel.SetRechargeInfo(this.$Oi, this.Amount.toString(), this.ProductId), t instanceof PayItem_1.PayItem || (this.CanSpecialBonus = t.lBs ?? void 0), this.DisclaimerText = t.Wzd ?? "", this.XOi = new PayShopItemBase_1.PayShopItemBaseSt, this.XOi.PhrasePromPayItemData(this)
+        this.$Oi = t.sBs ?? 0, this.Amount = t.$6n, this.ProductId = t.uBs, this.PayItemId = t.s5n ?? 0, this.ItemId = t.L8n ?? 0, this.ItemCount = t.n9n ?? 0, this.ShopItemQuality = t.ATs ?? 0, this.BonusItemCount = t.aBs ?? 0, this.SpecialBonusItemCount = t.hBs ?? 0, this.StageImage = t._Bs ?? "", ModelManager_1.ModelManager.RechargeModel.SetRechargeInfo(this.$Oi, this.Amount.toString(), this.ProductId), t instanceof PayItem_1.PayItem || (this.CanSpecialBonus = t.lBs ?? void 0), this.DisclaimerText = t.Wzd ?? "", this.XOi = new PayShopItemBase_1.PayShopItemBaseSt, this.XOi.PhrasePromPayItemData(this)
     }
     ConvertPayItemDataToPayShopItemBaseSt() {
         return this.XOi.Refresh(this), this.XOi

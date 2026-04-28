@@ -10,6 +10,7 @@ const UE = require("ue"),
     VideoResUpdate_1 = require("../../Launcher/DiffPatch/Update/VideoResUpdate"),
     CloudGameManagerLauncher_1 = require("../../Launcher/Platform/CloudGameManagerLauncher"),
     Platform_1 = require("../../Launcher/Platform/Platform"),
+    ResourceUpdateManager_1 = require("../../Launcher/Update/ResourceDiffUpdate/ResourceUpdateManager"),
     LauncherGameSettingLib_1 = require("../../Launcher/Util/LauncherGameSettingLib"),
     EventDefine_1 = require("../Common/Event/EventDefine"),
     EventSystem_1 = require("../Common/Event/EventSystem"),
@@ -21,8 +22,7 @@ const UE = require("ue"),
     ModelManager_1 = require("../Manager/ModelManager"),
     GameSettingsDefine_1 = require("./GameSettingsDefine"),
     GameSettingsDeviceRender_1 = require("./GameSettingsDeviceRender"),
-    GameSettingsInitValueSource_1 = require("./Misc/GameSettingsInitValueSource"),
-    ResourceUpdateManager_1 = require("../../Launcher/Update/ResourceDiffUpdate/ResourceUpdateManager");
+    GameSettingsInitValueSource_1 = require("./Misc/GameSettingsInitValueSource");
 class GameSettingsManager {
     static get ValidApplyConfigMap() {
         if (void 0 === this.Fsc) {
@@ -62,7 +62,7 @@ class GameSettingsManager {
     }
     static udc(e) {
         e = e.Device;
-        return "isBelowVeryHigh" === e ? [!(this.IsShowVeryHighOption() || this.IsShowPcHighestOption()), "isBelowVeryHigh"] : "isShowVeryHigh" === e ? [this.IsShowVeryHighOption(), "isShowVeryHigh"] : "isShowHighest" === e ? [this.IsShowPcHighestOption(), "isShowHighest"] : "isNotAndroidVeryHigh" === e ? [!(Info_1.Info.IsAndroidPlatform() && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidHighestResolutionDevice()), "isNotAndroidVeryHigh"] : "isAndroidVeryHigh" === e ? [Info_1.Info.IsAndroidPlatform() && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidHighestResolutionDevice(), "isAndroidVeryHigh"] : "isLowMemory" === e ? [UE.KuroStaticLibrary.IsLowMemoryDevice(), "isLowMemory"] : "isNotLowMemory" === e ? [!UE.KuroStaticLibrary.IsLowMemoryDevice(), "isNotLowMemory"] : "isNot120Frame" === e ? [!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFrameRate120DeviceForAllDevice(), "isNot120Frame"] : "is120Frame" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFrameRate120DeviceForAllDevice(), "is120Frame"] : "isCloudGame" === e ? [Platform_1.Platform.IsCloudGame(), "isCloudGame"] : "isNotCloudGame" === e ? [!Platform_1.Platform.IsCloudGame(), "isNotCloudGame"] : "isAutoAdjustImageQuality" === e ? [Platform_1.Platform.IsPcPlatform() || Platform_1.Platform.IsAndroidPlatform(), "isAutoAdjustImageQuality"] : "isMac" === e ? [Info_1.Info.IsMacPlatform(), "isMac"] : "isNotMac" === e ? [!Info_1.Info.IsMacPlatform(), "isNotMac"] : "isNotMobile" === e ? [!Info_1.Info.IsIosPlatform() && !Info_1.Info.IsAndroidPlatform(), "isNotMobile"] : "isMetalSupport" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsMetalFxDevice(), "isMetalSupport"] : "isRedMagicLow" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRedMagicLow(), "isRedMagicLow"] : "isRedMagicHigh" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRedMagicHigh(), "isRedMagicHigh"] : "isNotRedMagic" === e ? [!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRedMagic(), "isNotRedMagic"] : "isNotGrayscale" === e ? [ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit(), "isNotGrayscale"] : "isNotClearPack" === e ? [VideoResUpdate_1.VideoResUpdate.IsVideoClearGrayBoxHit(), "isNotClearPack"] : "is50Series" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRTX50(), "is50Series"] : "isNot50Series" === e ? [!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRTX50(), "isNot50Series"] : "isWindows" === e ? [Info_1.Info.IsWindowsPlatform() && !Platform_1.Platform.IsCloudGame(), "isWindows"] : "isNotWindows" === e ? [!Info_1.Info.IsWindowsPlatform() || Platform_1.Platform.IsCloudGame(), "isNotWindows"] : [!0, "DEFAULT"]
+        return "isBelowVeryHigh" === e ? [!(this.IsShowVeryHighOption() || this.IsShowPcHighestOption()), "isBelowVeryHigh"] : "isShowVeryHigh" === e ? [this.IsShowVeryHighOption(), "isShowVeryHigh"] : "isShowHighest" === e ? [this.IsShowPcHighestOption(), "isShowHighest"] : "isNotAndroidVeryHigh" === e ? [!(Info_1.Info.IsAndroidPlatform() && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidHighestResolutionDevice()), "isNotAndroidVeryHigh"] : "isAndroidVeryHigh" === e ? [Info_1.Info.IsAndroidPlatform() && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidHighestResolutionDevice(), "isAndroidVeryHigh"] : "isLowMemory" === e ? [UE.KuroStaticLibrary.IsLowMemoryDevice(), "isLowMemory"] : "isNotLowMemory" === e ? [!UE.KuroStaticLibrary.IsLowMemoryDevice(), "isNotLowMemory"] : "isNot120Frame" === e ? [!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFrameRate120DeviceForAllDevice(), "isNot120Frame"] : "is120Frame" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFrameRate120DeviceForAllDevice(), "is120Frame"] : "isCloudGame" === e ? [Platform_1.Platform.IsCloudGame(), "isCloudGame"] : "isNotCloudGame" === e ? [!Platform_1.Platform.IsCloudGame(), "isNotCloudGame"] : "isAutoAdjustImageQuality" === e ? [Platform_1.Platform.IsPcPlatform() || Platform_1.Platform.IsAndroidPlatform(), "isAutoAdjustImageQuality"] : "isMac" === e ? [Info_1.Info.IsMacPlatform(), "isMac"] : "isNotMac" === e ? [!Info_1.Info.IsMacPlatform(), "isNotMac"] : "isNotMobile" === e ? [!Info_1.Info.IsIosPlatform() && !Info_1.Info.IsAndroidPlatform(), "isNotMobile"] : "isMetalSupport" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsMetalFxDevice(), "isMetalSupport"] : "isRedMagicLow" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRedMagicLow(), "isRedMagicLow"] : "isRedMagicHigh" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRedMagicHigh(), "isRedMagicHigh"] : "isNotRedMagic" === e ? [!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRedMagic(), "isNotRedMagic"] : "isNotGrayscale" === e ? [ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit(), "isNotGrayscale"] : "isNotClearPack" === e ? [VideoResUpdate_1.VideoResUpdate.IsVideoClearGrayBoxHit(), "isNotClearPack"] : "is50Series" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRTX50(), "is50Series"] : "isNot50Series" === e ? [!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsRTX50(), "isNot50Series"] : "isWindows" === e ? [Info_1.Info.IsWindowsPlatform() && !Platform_1.Platform.IsCloudGame(), "isWindows"] : "isNotWindows" === e ? [!Info_1.Info.IsWindowsPlatform() || Platform_1.Platform.IsCloudGame(), "isNotWindows"] : "isEnergySavingFrameGen" === e ? [GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsEnergySavingFrameInterpolationSupported(), "isEnergySavingFrameGen"] : "isNotEnergySavingFrameGen" === e ? [!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsEnergySavingFrameInterpolationSupported(), "isNotEnergySavingFrameGen"] : [!0, "DEFAULT"]
     }
     static jsc(e) {
         var t = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsDlssGpuDevice() && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsDlssSupported(),
@@ -178,7 +178,7 @@ class GameSettingsManager {
         void 0 !== e && this.$sc.get(t)?.CacheValue(e, i)
     }
     static Ksc() {
-        this.Xsc(), this.Ysc(), this.zsc(), this.Jsc(), this.MGc(), this.Pr1(), this.q5u(), this.Nfg(), this.cfC(), this.G_C()
+        this.Xsc(), this.Ysc(), this.zsc(), this.Jsc(), this.MGc(), this.Pr1(), this.q5u(), this.Nfg(), this._pC(), this.EcC(), this.CacheOverrideForRecommendImageQualityRelated()
     }
     static Xsc() {
         LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.IsConvertAllViewSensitivity, !1) || (Info_1.Info.IsPcPlatform() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Menu", 64, " [ViewSensitivity]转化Pc视角灵敏度"), this.Wsc(GameSettingsDefine_1.EFunction.HorizontalViewSensitivity), this.Wsc(GameSettingsDefine_1.EFunction.VerticalViewSensitivity), this.Wsc(GameSettingsDefine_1.EFunction.AimHorizontalViewSensitivity), this.Wsc(GameSettingsDefine_1.EFunction.AimVerticalViewSensitivity)), Info_1.Info.IsMobilePlatform() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Menu", 64, "[ViewSensitivity]转化Mobile视角灵敏度"), this.Wsc(GameSettingsDefine_1.EFunction.MobileHorizontalViewSensitivity), this.Wsc(GameSettingsDefine_1.EFunction.MobileVerticalViewSensitivity), this.Wsc(GameSettingsDefine_1.EFunction.MobileAimHorizontalViewSensitivity), this.Wsc(GameSettingsDefine_1.EFunction.MobileAimVerticalViewSensitivity)), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.IsConvertAllViewSensitivity, !0))
@@ -209,6 +209,18 @@ class GameSettingsManager {
         var e, t;
         ModelManager_1.ModelManager.RecommendQualityModel.IsNeedApply && (t = this.$sc.get(GameSettingsDefine_1.EFunction.IMAGEQUALITY), e = ModelManager_1.ModelManager.RecommendQualityModel.NeedApplyQuality, t?.CacheValue(e, 1), void 0 !== (t = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(e)) && this.Hsc(t, 1), ModelManager_1.ModelManager.RecommendQualityModel.IsNeedApply = !1)
     }
+    static CacheOverrideForRecommendImageQualityRelated() {
+        let e = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.IsUsingQualityPreset);
+        var t, i;
+        !1 === e ? Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "[画质预设刷新] 本地保存了不使用画质预设") : void 0 === (t = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.ImageQuality)) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameSettings", 95, "[画质预设刷新] 本地未保存画质") : (void 0 === e && (i = GameSettingsManager.CheckIsMatchQualityRecommend(t, e => {
+            var t = GameSettingsDefine_1.function2GameSettings[e].GetCallbackOrGlobalKey;
+            if ("number" == typeof t) return LocalStorage_1.LocalStorage.GetGlobal(t);
+            Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 95, "[画质预设刷新] 画质预设判断逻辑不适用当前配置", ["functionId", e])
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "[画质预设刷新] 本地未保存是否使用画质预设，比较本地画质与推荐画质是否匹配", ["isMatchRecommendQuality", i]), this.SetIsUsingQualityPreset(i), e = i), e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "[画质预设刷新] 应用推荐画质"), void 0 === (i = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(t)) ? Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 95, "[画质预设刷新] 推荐画质对应的渲染Feature不存在", ["cachedQuality", t]) : this.Hsc(i, 1)))
+    }
+    static SetIsUsingQualityPreset(e) {
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "[画质预设刷新] 设置是否使用画质预设", ["isUsingQualityPreset", e]), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.IsUsingQualityPreset, e)
+    }
     static o9f() {
         return !1
     }
@@ -229,13 +241,13 @@ class GameSettingsManager {
         var e;
         UE.KuroGISystem.CheckWindowsSupportHDR() || void 0 !== (e = this.$sc.get(GameSettingsDefine_1.EFunction.HDR)) && e.CacheValue(0, 1)
     }
-    static cfC() {
+    static _pC() {
         var e = this.$sc.get(GameSettingsDefine_1.EFunction.MotorIsDynamicJoystick),
             t = this.$sc.get(GameSettingsDefine_1.EFunction.MotorMobileButtonLayout),
             i = this.$sc.get(GameSettingsDefine_1.EFunction.JoystickMode);
         void 0 !== e && void 0 !== t && void 0 !== i && 1 !== LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.MotorMobileButtonLayout) && void 0 !== (t = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.JoystickMode)) && e.CacheValue(t, 1)
     }
-    static G_C() {
+    static EcC() {
         var e, t;
         Info_1.Info.IsMobilePlatform() && (e = this.ValidApplyConfigMap.get(GameSettingsDefine_1.EFunction.SHADOWQUALITY), t = this.$sc.get(GameSettingsDefine_1.EFunction.SHADOWQUALITY), void 0 === e || void 0 === t || LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.HasResetMobileShadowQuality) || (e.OptionsValue.includes(2) && e.OptionsValue.includes(3) ? (3 === LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.ShadowQuality) && t.CacheValue(2, 1), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.HasResetMobileShadowQuality, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 95, "移动端阴影质量重置逻辑不适用当前配置")))
     }
@@ -392,6 +404,25 @@ class GameSettingsManager {
     static GetLanguageCodeById(e) {
         var t = LanguageSystem_1.LanguageSystem.GetLanguageDefineByType(e);
         return t ? t.LanguageCode : (Log_1.Log.CheckError() && Log_1.Log.Error("Menu", 10, "LanguageSystem 未定义此语种", ["非法值", e]), CommonDefine_1.ENGLISH_ISO639_1)
+    }
+    static CheckIsMatchQualityRecommend(e, t) {
+        var i, n, e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(e);
+        for ([i, n] of GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetOtherChangedValue(e))
+            if ((i !== GameSettingsDefine_1.EFunction.MOBILERESOLUTION || Info_1.Info.IsMobilePlatform()) && (i !== GameSettingsDefine_1.EFunction.PCVSYNC || Info_1.Info.IsPcOrGamepadPlatform()) && !(i === GameSettingsDefine_1.EFunction.VOLUMEFOG && Info_1.Info.IsMacPlatform() || i === GameSettingsDefine_1.EFunction.NPCDENSITY && UE.KuroStaticLibrary.IsLowMemoryDevice() || i === GameSettingsDefine_1.EFunction.RayTracing || i === GameSettingsDefine_1.EFunction.AnisoLevel))
+                if (i === GameSettingsDefine_1.EFunction.SUPERRESOLUTION) {
+                    if (Info_1.Info.IsWindowsPlatform()) {
+                        var a = GameSettingsDefine_1.EFunction.SUPERRESOLUTION,
+                            s = GameSettingsDefine_1.EFunction.SUPERRESOLUTION,
+                            r = n,
+                            o = ([a, s, r] = GameSettingsDeviceRender_1.GameSettingsDeviceRender.MapSuperResolutionRecommendValue(a, s, r), t(a) ?? 0);
+                        if (0 === o) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "画质相关项被手动修改过：未开启超级分辨率", ["superResolutionId", a]), !1;
+                        o = t(s) ?? 0;
+                        if (r !== o) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "画质相关项被手动修改过：超级分辨率质量档位", ["superResolutionId", a], ["qualityId", s], ["target value", r], ["current value", o]), !1
+                    }
+                } else {
+                    a = t(i);
+                    if (void 0 !== a && n !== a) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "画质相关项被手动修改过", ["functionId", i], ["target value", n]), !1
+                } return !0
     }
 }(exports.GameSettingsManager = GameSettingsManager).$sc = new Map, GameSettingsManager.Fsc = void 0;
 //# sourceMappingURL=GameSettingsManager.js.map

@@ -30,7 +30,7 @@ let UeVehicleMovementTickManageComponent = class UeVehicleMovementTickManageComp
         super(...arguments), this.ActorComp = void 0, this.VehicleMovement = void 0, this.AnimComp = void 0, this.VehiclePerformComp = void 0, this.VehicleMoveComp = void 0, this.DebugComp = void 0, this.SkelTickMgr = void 0, this.CacheActorLocation = Vector_1.Vector.Create(), this.CacheActorRotator = Rotator_1.Rotator.Create(), this.ForbiddenTickPoseInternal = !1, this.Frozen = !1, this.OnEntityBudgetTickEnableChange = e => {}
     }
     static get Dependencies() {
-        return [248]
+        return [250]
     }
     get ForbiddenTickPose() {
         return this.ForbiddenTickPoseInternal
@@ -42,7 +42,7 @@ let UeVehicleMovementTickManageComponent = class UeVehicleMovementTickManageComp
         return !0
     }
     OnStart() {
-        if (this.ActorComp = this.Entity.GetComponent(248), this.VehicleMoveComp = this.Entity.GetComponent(250), this.AnimComp = this.Entity.GetComponent(249), this.VehiclePerformComp = this.Entity.GetComponent(247), this.DebugComp = this.Entity.GetComponent(31), this.SkelTickMgr = this.Entity.GetComponent(125), this.VehicleMovement = this.ActorComp.Owner.GetComponentByClass(UE.KuroVehicleMovementComponent.StaticClass()), !this.VehicleMovement) return !1;
+        if (this.ActorComp = this.Entity.GetComponent(250), this.VehicleMoveComp = this.Entity.GetComponent(252), this.AnimComp = this.Entity.GetComponent(251), this.VehiclePerformComp = this.Entity.GetComponent(249), this.DebugComp = this.Entity.GetComponent(33), this.SkelTickMgr = this.Entity.GetComponent(127), this.VehicleMovement = this.ActorComp.Owner.GetComponentByClass(UE.KuroVehicleMovementComponent.StaticClass()), !this.VehicleMovement) return !1;
         this.VehicleMovement.SetKuroOnlyTickOutside(!0), this.VehicleMovement.SetComponentTickEnabled(!1);
         var e = this.ActorComp.Owner.GetComponentByClass(UE.CharacterMovementComponent.StaticClass());
         return !!e && (e.SetKuroOnlyTickOutside(!0), e.SetComponentTickEnabled(!1), this.ForbiddenTickPose = 1 < this.Entity.GetTickInterval(), UeMovementTickManageComponent_1.UeMovementTickController.AddManager(this, 1), !0)
@@ -69,7 +69,7 @@ let UeVehicleMovementTickManageComponent = class UeVehicleMovementTickManageComp
     TickMovement(e) {
         if (this.VehicleMovement) {
             this.DebugComp && this.DebugComp.MarkDebugRecord("移动组件更新前 ", void 0, !0);
-            for (const r of this.VehiclePerformComp.PassengerInfoMap.values())(r.PassengerEntity?.GetComponent(31))?.MarkDebugRecord("载具移动组件更新前", void 0, !0);
+            for (const r of this.VehiclePerformComp.PassengerInfoMap.values())(r.PassengerEntity?.GetComponent(33))?.MarkDebugRecord("载具移动组件更新前", void 0, !0);
             var t = this.ActorComp.Owner.CustomTimeDilation;
             if (this.VehicleMoveComp.CanMove() && !this.VehicleMoveComp.IsSpecialMove) {
                 var i = 1 < this.Entity.GetTickInterval();
@@ -88,7 +88,7 @@ let UeVehicleMovementTickManageComponent = class UeVehicleMovementTickManageComp
             }
             this.DebugComp && this.DebugComp.MarkDebugRecord("移动组件更新后", void 0, !0);
             for (const h of this.VehiclePerformComp.PassengerInfoMap.values()) {
-                var o = h.PassengerEntity?.GetComponent(31);
+                var o = h.PassengerEntity?.GetComponent(33);
                 (h.PassengerEntity?.GetComponent(1))?.ResetAllCachedTime(), o?.MarkDebugRecord("载具移动组件更新后", void 0, !0)
             }
         }
@@ -117,5 +117,5 @@ let UeVehicleMovementTickManageComponent = class UeVehicleMovementTickManageComp
         return !0
     }
 };
-UeVehicleMovementTickManageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(260)], UeVehicleMovementTickManageComponent), exports.UeVehicleMovementTickManageComponent = UeVehicleMovementTickManageComponent;
+UeVehicleMovementTickManageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(262)], UeVehicleMovementTickManageComponent), exports.UeVehicleMovementTickManageComponent = UeVehicleMovementTickManageComponent;
 //# sourceMappingURL=UeVehicleMovementTickManageComponent.js.map

@@ -9,7 +9,7 @@ const ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     RewardData_1 = require("./RewardData/RewardData");
 class ItemRewardModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.q0i = void 0, this.CurrentReasonId = void 0
+        super(...arguments), this.q0i = void 0, this.CurrentReasonId = void 0, this.CacheCommonRewardDataList = []
     }
     OnClear() {
         return this.q0i = void 0, !(this.CurrentReasonId = void 0)
@@ -39,7 +39,7 @@ class ItemRewardModel extends ModelBase_1.ModelBase {
         }, t = new RewardData_1.RewardData;
         return t.SetRewardInfo(e), t.SetItemList(s), t
     }
-    RefreshCommonRewardDataFromConfig(e, t, i, s, r, a, o, h, n = !0) {
+    RefreshCommonRewardDataFromConfig(e, t, i, s, r, a, o, n, h = !0) {
         e = ConfigManager_1.ConfigManager.ItemRewardConfig.GetCommonRewardViewDisplayConfig(e);
         if (e) return t = {
             Type: 1,
@@ -52,9 +52,26 @@ class ItemRewardModel extends ModelBase_1.ModelBase {
             LeftBtnTextId: r,
             RightBtnTextId: a,
             LeftAction: o,
-            RightAction: h,
-            TipsCanSkip: n
+            RightAction: n,
+            TipsCanSkip: h
         }, this.q0i || this.NewRewardData(), this.q0i.SetRewardInfo(t), this.q0i.SetItemList(i), this.q0i
+    }
+    CreateCommonRewardDataFromConfig(e, t, i, s, r, a, o, n, h = !0) {
+        var e = ConfigManager_1.ConfigManager.ItemRewardConfig.GetCommonRewardViewDisplayConfig(e);
+        if (e) return t = {
+            Type: 1,
+            ViewName: t,
+            AudioId: e.AudioId,
+            Title: e.Title,
+            ContinueText: e.ContinueText,
+            IsItemVisible: e.IsItemVisible,
+            OnCloseCallback: s,
+            LeftBtnTextId: r,
+            RightBtnTextId: a,
+            LeftAction: o,
+            RightAction: n,
+            TipsCanSkip: h
+        }, (e = new RewardData_1.RewardData).SetRewardInfo(t), e.SetItemList(i), e
     }
     RefreshCompositeRewardDataFromConfig(e, t = !0, i, s) {
         e = ConfigManager_1.ConfigManager.ItemRewardConfig.GetCompositeRewardViewDisplayConfig(e);
@@ -73,14 +90,14 @@ class ItemRewardModel extends ModelBase_1.ModelBase {
             IsItemVisible: e.IsItemVisible
         }, this.q0i || this.NewRewardData(), this.q0i.SetRewardInfo(t), this.q0i.SetItemList(i), s && this.q0i.SetProgressQueue(s), this.q0i
     }
-    RefreshExploreRewardDataFromConfig(e, t = !0, i, s, r, a, o, h, n, l, d, I, p, u, w, C) {
+    RefreshExploreRewardDataFromConfig(e, t = !0, i, s, r, a, o, n, h, l, d, I, C, p, w, u) {
         e = ConfigManager_1.ConfigManager.ItemRewardConfig.GetExploreRewardDisplayConfig(e);
         if (e) return t = {
             Type: 3,
             ViewName: "ExploreRewardView",
             AudioId: e.AudioId,
             IsSuccess: t,
-            Title: C ?? e.Title,
+            Title: u ?? e.Title,
             TitleHexColor: e.TitleHexColor,
             TitleIconPath: e.TitleIconPath,
             TitleIconHexColor: e.TitleIconHexColor,
@@ -90,11 +107,11 @@ class ItemRewardModel extends ModelBase_1.ModelBase {
             ExploreBarTipsTextId: e.ExploreBarTipsTextId,
             IsDescription: e.IsDescription,
             Description: e.Description,
-            OnCloseCallback: n,
+            OnCloseCallback: h,
             Tip: l,
             IsShowOnlineChallengePlayer: d,
-            IsRewardMultiLine: u
-        }, this.q0i || this.NewRewardData(), this.q0i.SetRewardInfo(t), this.q0i.SetItemList(i), s && this.q0i.SetExploreRecordInfo(s), r && this.q0i.SetExploreBarDataList(r), a && this.q0i.SetButtonInfoList(a), o && this.q0i.SetTargetReached(o), h && this.q0i.SetStateToggle(h), I && this.q0i.SetExploreFriendDataList(I), p && this.q0i.SetScoreReached(p), w && this.q0i.SetAccumulatedScoreData(w), this.q0i
+            IsRewardMultiLine: p
+        }, this.q0i || this.NewRewardData(), this.q0i.SetRewardInfo(t), this.q0i.SetItemList(i), s && this.q0i.SetExploreRecordInfo(s), r && this.q0i.SetExploreBarDataList(r), a && this.q0i.SetButtonInfoList(a), o && this.q0i.SetTargetReached(o), n && this.q0i.SetStateToggle(n), I && this.q0i.SetExploreFriendDataList(I), C && this.q0i.SetScoreReached(C), w && this.q0i.SetAccumulatedScoreData(w), this.q0i
     }
     RefreshExploreRewardDataFromConfigNew(e) {
         var t = ConfigManager_1.ConfigManager.ItemRewardConfig.GetExploreRewardDisplayConfig(e.ConfigId);

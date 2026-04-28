@@ -3,9 +3,9 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.LaunchComponentsAction = void 0;
 const UE = require("ue"),
+    LauncherEnum_1 = require("../Define/LauncherEnum"),
     HotFixSequencePlayer_1 = require("./HotFix/HotFixSequencePlayer"),
-    LaunchUtil_1 = require("./LaunchUtil"),
-    LauncherEnum_1 = require("../Define/LauncherEnum");
+    LaunchUtil_1 = require("./LaunchUtil");
 class LaunchComponentsAction {
     constructor() {
         this.Nyr = !1, this.RootItem = void 0, this.RootActor = void 0, this.LW = void 0, this.ElementMap = new Map, this.SequencePlayer = void 0
@@ -58,6 +58,10 @@ class LaunchComponentsAction {
     GetUiScrollViewWithScrollBar(t) {
         t = this.Vyr(t);
         if (t) return t.GetComponentByClass(UE.UIScrollViewWithScrollbarComponent.StaticClass())
+    }
+    GetUiScrollbarComponent(t) {
+        t = this.Vyr(t);
+        if (t) return t.GetComponentByClass(UE.UIScrollbarComponent.StaticClass())
     }
     Vyr(t) {
         if (!(t >= this.LW.Components.Num())) return this.LW.Components.Get(t)

@@ -123,7 +123,7 @@ class BulletInfo {
     get Attacker() {
         return this.xHo?.Entity
     }
-    LNg() {
+    HNg() {
         this.xHo = void 0, this.wHo = void 0, this.eVo = void 0, this.BHo = void 0, this.bHo = void 0, this.qHo = void 0, this.GHo = void 0
     }
     get AttackerCreatureDataComp() {
@@ -133,16 +133,16 @@ class BulletInfo {
         return this.eVo || (this.eVo = this.Attacker?.GetComponent(1)), this.eVo
     }
     get AttackerSkillComp() {
-        return this.BHo || (this.BHo = this.Attacker?.GetComponent(42)), this.BHo
+        return this.BHo || (this.BHo = this.Attacker?.GetComponent(44)), this.BHo
     }
     get AttackerBuffComp() {
-        return this.bHo || (this.bHo = this.Attacker?.GetComponent(223)), this.bHo
+        return this.bHo || (this.bHo = this.Attacker?.GetComponent(225)), this.bHo
     }
     get AttackerMoveComp() {
-        return this.qHo || (this.qHo = this.Attacker?.GetComponent(189)), this.qHo
+        return this.qHo || (this.qHo = this.Attacker?.GetComponent(191)), this.qHo
     }
     get AttackerAudioComponent() {
-        return this.GHo || (this.GHo = this.Attacker?.GetComponent(54)), this.GHo
+        return this.GHo || (this.GHo = this.Attacker?.GetComponent(56)), this.GHo
     }
     get Target() {
         return this.ZCm ? EntitySystem_1.EntitySystem.Get(this.TargetId) : this.NHo ? this.NHo?.Entity : void 0
@@ -158,7 +158,7 @@ class BulletInfo {
         return this.ZCm ? EntitySystem_1.EntitySystem.GetComponent(this.TargetId, 1) : (this.OHo || (this.OHo = this.Target?.GetComponent(1)), this.OHo)
     }
     GetLockOnTargetDynamic() {
-        return (this.xHo?.Entity?.GetComponent(34)?.GetCurrentTarget())?.Entity?.GetComponent(1)
+        return (this.xHo?.Entity?.GetComponent(36)?.GetCurrentTarget())?.Entity?.GetComponent(1)
     }
     get ParentEntityId() {
         return this.SHo.ParentId
@@ -175,7 +175,7 @@ class BulletInfo {
         for (const i of this.ActionInfoList) t.RecycleBulletActionInfo(i);
         for (const s of this.NextActionInfoList) t.RecycleBulletActionInfo(s);
         for (const h of this.PersistentActionList) t.RecycleBulletAction(h);
-        this.ActionInfoList.length = 0, this.NextActionInfoList.length = 0, this.PersistentActionList.length = 0, this.Actor = void 0, this.ActorComponent = void 0, this.ActionLogicComponent = void 0, this.IsInit = !1, this.EHo = !1, this.NeedDestroy = !1, this.IsDestroyByCharSkillEnd = !1, this.GenerateTime = 0, this.BulletCamp = 0, this.yHo = void 0, this.IHo = !1, this.THo = !1, this.LHo.Reset(), this.gii.Reset(), this.RandomInitSpeedOffset.Reset(), this.RandomPosOffset.Reset(), this.ShakeNumbers = 0, this.IsFrozen = !1, this.FrozenTime = void 0, this.IsShield = !1, this.InitPosition.Reset(), this.DHo.length = 0, this.CreateFrame = 0, this.LiveTimeAddDelta = 0, this.LiveTime = 0, this.IsTimeNotEnough = !1, this.BaseSize.Reset(), this.Size.Reset(), this.RHo.Reset(), this.CloseCollision = !1, this.AHo.Reset(), this.GetCollisionLocationFrame = 0, this.IsCollisionRelativeLocationZero = !1, this.IsCollisionRelativeRotationModify = !1, this.PHo = 0, this.LNg(), this.IsAutonomousProxy = !1, this.AttackerCamp = 0, this.AttackerPlayerId = 0, this.SkillBoneName = void 0, this.SkillLevel = 0, this.ClearTarget(), this.TargetIdLast = 0, this.ParentBulletInfo = void 0, this.ChildEntityIds = void 0, this.ParentEffect = 0, this.NeedNotifyChildrenWhenDestroy = !1, this.HitNumberAll = 0, this.EntityHitCount.clear(), this.EntityHitSet.clear(), this.CountByParent = !1, this.TimeScaleList = void 0, this.TimeScaleMap = void 0, this.TimeScaleId = 0, this.SummonSkillId = 0, this.SummonAttackerId = 0, this.SummonServerEntityId = 0, this.CollisionInfo.Clear(), this.MoveInfo.Clear(), BulletStaticFunction_1.BulletStaticFunction.DestroyEffect(this), this.EffectInfo.Clear(), this.AdditionInfo?.Clear(), this.ChildInfo = void 0, this.UHo = void 0, this.BornLocationOffset.Reset(), this.ContextId = void 0, this.PreContextId = void 0, this.Fyn = !1, this.ParentIds = void 0, BulletConstant_1.BulletConstant.OpenClearCheck && BulletInfo.zHo(this)
+        this.ActionInfoList.length = 0, this.NextActionInfoList.length = 0, this.PersistentActionList.length = 0, this.Actor = void 0, this.ActorComponent = void 0, this.ActionLogicComponent = void 0, this.IsInit = !1, this.EHo = !1, this.NeedDestroy = !1, this.IsDestroyByCharSkillEnd = !1, this.GenerateTime = 0, this.BulletCamp = 0, this.yHo = void 0, this.IHo = !1, this.THo = !1, this.LHo.Reset(), this.gii.Reset(), this.RandomInitSpeedOffset.Reset(), this.RandomPosOffset.Reset(), this.ShakeNumbers = 0, this.IsFrozen = !1, this.FrozenTime = void 0, this.IsShield = !1, this.InitPosition.Reset(), this.DHo.length = 0, this.CreateFrame = 0, this.LiveTimeAddDelta = 0, this.LiveTime = 0, this.IsTimeNotEnough = !1, this.BaseSize.Reset(), this.Size.Reset(), this.RHo.Reset(), this.CloseCollision = !1, this.AHo.Reset(), this.GetCollisionLocationFrame = 0, this.IsCollisionRelativeLocationZero = !1, this.IsCollisionRelativeRotationModify = !1, this.PHo = 0, this.HNg(), this.IsAutonomousProxy = !1, this.AttackerCamp = 0, this.AttackerPlayerId = 0, this.SkillBoneName = void 0, this.SkillLevel = 0, this.ClearTarget(), this.TargetIdLast = 0, this.ParentBulletInfo = void 0, this.ChildEntityIds = void 0, this.ParentEffect = 0, this.NeedNotifyChildrenWhenDestroy = !1, this.HitNumberAll = 0, this.EntityHitCount.clear(), this.EntityHitSet.clear(), this.CountByParent = !1, this.TimeScaleList = void 0, this.TimeScaleMap = void 0, this.TimeScaleId = 0, this.SummonSkillId = 0, this.SummonAttackerId = 0, this.SummonServerEntityId = 0, this.CollisionInfo.Clear(), this.MoveInfo.Clear(), BulletStaticFunction_1.BulletStaticFunction.DestroyEffect(this), this.EffectInfo.Clear(), this.AdditionInfo?.Clear(), this.ChildInfo = void 0, this.UHo = void 0, this.BornLocationOffset.Reset(), this.ContextId = void 0, this.PreContextId = void 0, this.Fyn = !1, this.ParentIds = void 0, BulletConstant_1.BulletConstant.OpenClearCheck && BulletInfo.zHo(this)
     }
     SwapActionInfoList() {
         var t;

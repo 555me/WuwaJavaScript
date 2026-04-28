@@ -4,42 +4,51 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.BattleSkillDotIndicatorItem = void 0;
 const UE = require("ue"),
     Log_1 = require("../../../../Core/Common/Log"),
+    ResourceSystem_1 = require("../../../../Core/Resource/ResourceSystem"),
+    StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
     BattleUiTweenAnimPlayer_1 = require("./BattleUiTweenAnimPlayer");
 class SkillButtonDotIndicator extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Eah = void 0
+        super(...arguments), this.Eah = void 0, this.vdp = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
-            [0, UE.UIItem],
+            [0, UE.UITexture],
             [1, UE.UIItem],
             [2, UE.UIItem]
         ]
     }
     OnStart() {
-        this.SkipDestroyActor = !0, this.Est(1), this.Est(2), this.SetUiActive(!0), this.GetItem(0).SetUIActive(!1)
+        this.SkipDestroyActor = !0, this.Est(1), this.Est(2), this.SetUiActive(!0), this.GetTexture(0).SetUIActive(!1)
+    }
+    OnBeforeDestroy() {
+        this.vdp && this.SetIconResource(void 0), super.OnBeforeDestroy()
     }
     Est(t) {
         this.Eah || (this.Eah = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer), this.Eah.InitTweenAnim(t, this.GetItem(t))
     }
-    SetDotState(t, e = !1) {
-        if (e) {
-            const s = this.GetItem(0);
-            s.SetUIActive(t), void s.SetAlpha(t ? 1 : 0)
+    SetDotState(t, i = !1) {
+        if (i) {
+            const e = this.GetTexture(0);
+            e.SetUIActive(t), void e.SetAlpha(t ? 1 : 0)
         } else if (this.Eah) {
-            const s = this.GetItem(0);
-            var e = s.bIsUIActive && 1 === s.GetAlpha(),
-                i = !s.bIsUIActive || 0 === s.GetAlpha();
-            t && e || !t && i || (s.bIsUIActive || s.SetUIActive(!0), this.Eah.StopTweenAnim(t ? 2 : 1), this.Eah.PlayTweenAnim(t ? 1 : 2))
+            const e = this.GetTexture(0);
+            var i = e.bIsUIActive && 1 === e.GetAlpha(),
+                s = !e.bIsUIActive || 0 === e.GetAlpha();
+            t && i || !t && s || (e.bIsUIActive || e.SetUIActive(!0), this.Eah.StopTweenAnim(t ? 2 : 1), this.Eah.PlayTweenAnim(t ? 1 : 2))
         }
+    }
+    SetIconResource(t) {
+        var i = this.GetTexture(0);
+        i && (t ? (this.vdp || (this.vdp = i.GetTexture()), i.SetTexture(t)) : this.vdp && (i.SetTexture(this.vdp), this.vdp = void 0))
     }
 }
 class BattleSkillDotIndicatorItem extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.uzu = [], this.dce = !1, this.HPt = 0, this.CreateByResourceIdAsync(this.m8g(), t)
+        super(), this.uzu = [], this.xst = "", this.j7l = 0, this.vq = !1, this.dce = !1, this.HPt = 0, this.CreateByResourceIdAsync(this.R6g(), t)
     }
-    m8g() {
+    R6g() {
         return "UiItem_LuhesSkillPoint"
     }
     OnRegisterComponent() {
@@ -52,11 +61,14 @@ class BattleSkillDotIndicatorItem extends UiPanelBase_1.UiPanelBase {
     async OnBeforeStartAsync() {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "BattleSkillDotIndicatorItem Init");
         for (let t = 0; t <= 2; t++) {
-            var e = this.GetItem(t),
-                i = new SkillButtonDotIndicator;
-            await i.CreateByActorAsync(e.GetOwner()), this.uzu.push(i)
+            var i = this.GetItem(t),
+                s = new SkillButtonDotIndicator;
+            await s.CreateByActorAsync(i.GetOwner()), this.uzu.push(s)
         }
         this.SetUiActive(this.dce), this.SetCount(this.HPt, !0)
+    }
+    OnStart() {
+        this.vq = !0, this.SetIconPath(this.xst, !0)
     }
     get IsComponentActive() {
         return this.dce
@@ -64,12 +76,21 @@ class BattleSkillDotIndicatorItem extends UiPanelBase_1.UiPanelBase {
     SetComponentActive(t) {
         this.dce !== t && this.SetUiActive(t), this.dce = t
     }
-    SetCount(e, i = !1) {
-        if ((this.HPt !== e || i) && (this.HPt = e, this.GetActive() || i))
-            for (let t = 0; t < this.uzu.length; t++) this.uzu[t].SetDotState(t < e, i)
+    SetCount(i, s = !1) {
+        if ((this.HPt !== i || s) && (this.HPt = i, this.GetActive() || s))
+            for (let t = 0; t < this.uzu.length; t++) this.uzu[t].SetDotState(t < i, s)
+    }
+    SetIconPath(s, t = !1) {
+        if ((this.xst !== s || t) && (this.xst = s, this.vq))
+            if (0 !== this.j7l && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.j7l), this.j7l = 0), StringUtils_1.StringUtils.IsEmpty(this.xst))
+                for (const i of this.uzu) i.SetIconResource(void 0);
+            else this.j7l = ResourceSystem_1.ResourceSystem.LoadAsync(this.xst, UE.Texture, t => {
+                if (this.vq && this.xst === s)
+                    for (const i of this.uzu) i.SetIconResource(t)
+            })
     }
     OnBeforeDestroy() {
-        this.uzu.length = 0
+        this.vq = !1, (this.uzu.length = 0) !== this.j7l && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.j7l), this.j7l = 0)
     }
 }
 exports.BattleSkillDotIndicatorItem = BattleSkillDotIndicatorItem;

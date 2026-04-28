@@ -12,11 +12,12 @@ const UE = require("ue"),
     LguiResourceManager_1 = require("../../../Ui/LguiResourceManager"),
     NumberSelectComponent_1 = require("../../Common/NumberSelect/NumberSelectComponent"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
+    CommonCurrencyItemListComponent_1 = require("../../Common/CommonCurrencyItemListComponent"),
     GameplayShopUtil_1 = require("./GameplayShopUtil"),
     COLOR = "FED12E";
 class GameplayExchangePopView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.ViewProxy = void 0, this.ResellTimerId = void 0, this.ShopItem = void 0, this.WGe = void 0, this.RefreshReSellText = () => {
+        super(...arguments), this.ViewProxy = void 0, this.ResellTimerId = void 0, this.ShopItem = void 0, this.WGe = void 0, this.Hgp = void 0, this.RefreshReSellText = () => {
             this.ViewProxy && (this.ViewProxy.OnResellTimeRefresh(), this.RefreshLockText())
         }, this.Pgi = () => {
             this.CloseMe()
@@ -103,14 +104,20 @@ class GameplayExchangePopView extends UiViewBase_1.UiViewBase {
     }
     RefreshCurrency() {
         var i;
-        this.ViewProxy && (i = new UiAsyncTask_1.UiAsyncTask("RefreshCurrency", async () => this.QDg()), this.RunAsyncTask(i))
+        this.ViewProxy && (i = new UiAsyncTask_1.UiAsyncTask("RefreshCurrency", async () => this.WDg()), this.RunAsyncTask(i))
     }
-    async QDg() {
+    async WDg() {
         if (this.ViewProxy) {
-            var i = this.ChildPopView.PopItem,
-                i = (await i.SetCurrencyItemList(this.ViewProxy.CurrencyIdList), i.GetCurrencyComponent().GetCurrencyItemList());
+            var t = this.ChildPopView.PopItem,
+                e = this.ViewProxy.CurrencyItemResourceId;
+            let i;
+            if (e) {
+                var s = t.GetCostParent();
+                if (!s) return;
+                this.Hgp || (this.Hgp = new CommonCurrencyItemListComponent_1.CommonCurrencyItemListComponent(s)), this.Hgp.SetResourceId(e), await this.Hgp.SetCurrencyItemList(this.ViewProxy.CurrencyIdList), i = this.Hgp.GetCurrencyItemList()
+            } else await t.SetCurrencyItemList(this.ViewProxy.CurrencyIdList), i = t.GetCurrencyComponent().GetCurrencyItemList();
             if (i)
-                for (const t of i) t.SetBeforeButtonFunction(this.Pgi), t.SetToPayShopFunction()
+                for (const h of i) h.SetBeforeButtonFunction(this.Pgi), h.SetToPayShopFunction()
         }
     }
     RefreshLockText() {

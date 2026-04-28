@@ -10,6 +10,7 @@ const CustomPromise_1 = require("../../../Core/Common/CustomPromise"),
     Net_1 = require("../../../Core/Net/Net"),
     VideoResUpdate_1 = require("../../../Launcher/DiffPatch/Update/VideoResUpdate"),
     NetworkDefine_1 = require("../../../Launcher/NetworkDefine"),
+    HotFixManager_1 = require("../../../Launcher/Ui/HotFix/HotFixManager"),
     AppUtil_1 = require("../../../Launcher/Update/AppUtil"),
     ResourceUpdateManager_1 = require("../../../Launcher/Update/ResourceDiffUpdate/ResourceUpdateManager"),
     LauncherTextLib_1 = require("../../../Launcher/Util/LauncherTextLib"),
@@ -119,10 +120,10 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase {
         this.PrioritySubPackageDownLoading([SubPackageDefine_1.KEY_SUBPACKAGE_ID]), ModelManager_1.ModelManager.PlayerInfoModel.GetId() && !(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadAgreeUseCellData) ?? !1) && ModelManager_1.ModelManager.SubPackageDownLoadModel.NetworkListener.GetNetworkType() === NetworkDefine_1.ENetworkType.Cell && (ModelManager_1.ModelManager.SubPackageDownLoadModel.SetSubPackageDownLoadItemStateMap(SubPackageDefine_1.KEY_SUBPACKAGE_ID, 2), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority))
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(18341, this.OFm), Net_1.Net.Register(20252, this.GFm), Net_1.Net.Register(20624, this.FFm), Net_1.Net.Register(15843, this.NFm)
+        Net_1.Net.Register(21855, this.OFm), Net_1.Net.Register(27945, this.GFm), Net_1.Net.Register(17838, this.FFm), Net_1.Net.Register(23301, this.NFm)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(18341), Net_1.Net.UnRegister(20252), Net_1.Net.UnRegister(20624), Net_1.Net.UnRegister(15843)
+        Net_1.Net.UnRegister(21855), Net_1.Net.UnRegister(27945), Net_1.Net.UnRegister(17838), Net_1.Net.UnRegister(23301)
     }
     static OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnterAreaNotify, this.l3m), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.p5a), ModelManager_1.ModelManager.SubPackageDownLoadModel.NetworkListener.NetworkChangeDelegate.Add(this.cso)
@@ -135,13 +136,13 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase {
             bDm: e,
             RDm: a
         });
-        Net_1.Net.Send(29435, e)
+        Net_1.Net.Send(26935, e)
     }
     static SceneBlockSplitClientLoginPush(e) {
         e = Protocol_1.Aki.Protocol.pDm.create({
             bDm: e
         });
-        Net_1.Net.Send(22831, e)
+        Net_1.Net.Send(19993, e)
     }
     static DownLoadFinish() {
         const a = ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId;
@@ -200,6 +201,40 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase {
         var a = new LogReportDefine_1.SubPackageClearSpaceFinishLogEvent;
         a.b_if_storage_alert = e, a.i_required_space = Number(ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageCanClearSpace()) / LauncherTextLib_1.NUMBER_MB, a.i_remaining_space = Number(VideoResUpdate_1.VideoResUpdate.GetFreeSpace()) / LauncherTextLib_1.NUMBER_MB, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(a)
     }
+    static ReportInitialMobileResCleanUpViewLogEvent(e, a) {
+        var o = new LogReportDefine_1.InitialMobileResCleanUpViewLogEvent;
+        o.i_remaining_space = e, o.i_type = a, o.s_trace_id = this.MobileResCleanUpTraceId.toString(), o.unique_id = ModelManager_1.ModelManager.LoginModel.GetLoginUid(), o.player_id = ModelManager_1.ModelManager.PlayerInfoModel.GetId()?.toString() ?? "", ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o)
+    }
+    static ReportMobileResCleanUpLogEvent(e, a, o) {
+        var r = new LogReportDefine_1.MobileResCleanUpLogEvent;
+        r.i_required_space = e, r.o_content = a, r.i_type = o, r.s_trace_id = this.MobileResCleanUpTraceId.toString(), r.unique_id = ModelManager_1.ModelManager.LoginModel.GetLoginUid(), r.player_id = ModelManager_1.ModelManager.PlayerInfoModel.GetId()?.toString() ?? "", ControllerHolder_1.ControllerHolder.LogReportController.LogReport(r)
+    }
+    static ReportMobileResCleanUpFinishLogEvent() {
+        var e = new LogReportDefine_1.MobileResCleanUpFinishLogEvent;
+        e.s_trace_id = this.MobileResCleanUpTraceId.toString(), e.unique_id = ModelManager_1.ModelManager.LoginModel.GetLoginUid(), e.player_id = ModelManager_1.ModelManager.PlayerInfoModel.GetId()?.toString() ?? "", ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)
+    }
+    static ClearSubPackage(e, a) {
+        let o = a ? Number(ModelManager_1.ModelManager.SubPackageDownLoadModel.GetCanCleanVideoSpace()) : 0;
+        for (const l of e) o += Number(ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageHaveDownLoadSpace(l));
+        var r = [],
+            n = new Set;
+        for (const i of e) {
+            this.CancelSubPackageDownLoading(i);
+            for (const g of ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(i).Area) {
+                var t = ResourceUpdateManager_1.ResourceDiffUpdaterManager.GetBlockPackName(g);
+                t && (n.add(t), (t = new LogReportDefine_1.MobileResCleanUpLogEventContentData).Type = 1, t.Id = g, r.push(t))
+            }
+        }
+        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "ClearSubPackage", ["sceneIdList", e], ["packNameSet", n]), ResourceUpdateManager_1.ResourceDiffUpdaterManager.DeleteBlocksByPakNames(n), a) {
+            e = ModelManager_1.ModelManager.QuestNewModel.GetFinishQuestList(), a = ResourceUpdateManager_1.ResourceDiffUpdaterManager.GetUnusedVideos(e);
+            for (const M of a) {
+                var _ = new LogReportDefine_1.MobileResCleanUpLogEventContentData;
+                _.Type = 2, _.Id = M, r.push(_)
+            }
+            ResourceUpdateManager_1.ResourceDiffUpdaterManager.DeleteVideos(a)
+        }
+        this.ReportMobileResCleanUpLogEvent(o, r, 2), this.ReportMobileResCleanUpFinishLogEvent()
+    }
 }
 exports.SubPackageController = SubPackageController, (_a = SubPackageController).Ugf = !1, SubPackageController.$Pg = !1, SubPackageController.cso = e => {
     const a = ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId;
@@ -227,11 +262,12 @@ exports.SubPackageController = SubPackageController, (_a = SubPackageController)
     ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && ControllerHolder_1.ControllerHolder.ResourceManagerController.UpdateServerQuestState()
 }, SubPackageController.p5a = () => {
     if (_a.DeleteUnneededResourceOnInit(), ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit()) {
+        HotFixManager_1.HotFixManager.HandleAutoClear && (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadClearOnLogin, !0), HotFixManager_1.HotFixManager.HandleAutoClear = !1);
         var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadLastDownLoadList);
         if (e && !(e.length <= 0)) {
             for (const a of e) 5 === ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemStateById(a) || a === ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId || a === ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId || ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.includes(a) || (ModelManager_1.ModelManager.SubPackageDownLoadModel.SubPackageDownLoadList.push(a), ModelManager_1.ModelManager.SubPackageDownLoadModel.SetSubPackageDownLoadItemStateMap(a, 3));
             ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId || _a.xFm(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority), _a.SaveLocalDownLoadList()
         }
     }
-};
+}, SubPackageController.MobileResCleanUpTraceId = -1;
 //# sourceMappingURL=SubPackageController.js.map

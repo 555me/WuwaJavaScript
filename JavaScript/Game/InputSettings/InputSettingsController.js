@@ -24,28 +24,28 @@ const Info_1 = require("../../Core/Common/Info"),
     LanguageKeyTransUtils_1 = require("./LanguageKeyTrans/LanguageKeyTransUtils");
 class InputSettingsController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return Net_1.Net.Register(19716, InputSettingsController.zih), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGetPlayerBasicInfo, this.Wvi), !0
+        return Net_1.Net.Register(25582, InputSettingsController.zih), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGetPlayerBasicInfo, this.Wvi), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(19716), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGetPlayerBasicInfo, this.Wvi), !0
+        return Net_1.Net.UnRegister(25582), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGetPlayerBasicInfo, this.Wvi), !0
     }
     static I1h() {
         ModelManager_1.ModelManager.SkillButtonUiModel.GamepadData?.AddChangeKeyReason(1), ModelManager_1.ModelManager.LoginModel.IsNewAccount ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "新号没有输入数据，还原至配置表配置"), InputSettingsManager_1.InputSettingsManager.ResetDefaultInputKey()) : Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "老号没有输入数据，默认本地存储按键"), ModelManager_1.ModelManager.SkillButtonUiModel.GamepadData?.RemoveChangeKeyReason(1)
     }
     static InputSettingRequest() {
         var t = new Protocol_1.Aki.Protocol.jf_;
-        Net_1.Net.Call(27553, Protocol_1.Aki.Protocol.jf_.create(t), this.Jih)
+        Net_1.Net.Call(23771, Protocol_1.Aki.Protocol.jf_.create(t), this.Jih)
     }
     static InputSettingUpdateRequest(t) {
         var e = new Protocol_1.Aki.Protocol.$f_;
-        e.Zih = this.Ttl(t), Net_1.Net.Call(27544, Protocol_1.Aki.Protocol.$f_.create(e), this.erh)
+        e.Zih = this.Ttl(t), Net_1.Net.Call(26547, Protocol_1.Aki.Protocol.$f_.create(e), this.erh)
     }
     static O_f(t) {
         for (var [e, n] of this.G_f)
             if (n === t) return e;
         return 0
     }
-    static B9g(t, e) {
+    static lHg(t, e) {
         var t = KeySettingById_1.configKeySettingById.GetConfig(t),
             n = e.ActionOrAxisName,
             a = 1 === e.ActionOrAxis,
@@ -100,7 +100,7 @@ class InputSettingsController extends ControllerBase_1.ControllerBase {
         for (const e of KeySettingAll_1.configKeySettingAll.GetConfigList()) {
             var t = e.ConnectedKeySettingIdList;
             if (!(t.length <= 0))
-                for (const n of t) this.B9g(n, e)
+                for (const n of t) this.lHg(n, e)
         }
     }
     static HandleBothActionSyncAllExclusiveKey() {
@@ -434,6 +434,6 @@ exports.InputSettingsController = InputSettingsController, (_a = InputSettingsCo
 }, InputSettingsController.Jih = t => {
     !t || !t.Zih || t.Zih.trh.length <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "服务端没有数据，使用本地配置并同步给服务端"), _a.I1h(), Platform_1.Platform.IsMobilePlatform() || _a.InputSettingUpdateRequest(!ModelManager_1.ModelManager.LoginModel.IsNewAccount)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "服务端有对应数据,使用服务端数据刷新本地输入数据"), _a.RefreshInputSettingsFromProtoData(t?.Zih), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInputSettingResponse))
 }, InputSettingsController.erh = t => {
-    t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 21568)
+    t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 15542)
 };
 //# sourceMappingURL=InputSettingsController.js.map

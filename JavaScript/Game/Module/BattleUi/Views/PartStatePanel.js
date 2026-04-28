@@ -15,7 +15,7 @@ class PartStatePanel {
             var r = EntitySystem_1.EntitySystem.Get(t);
             if (FNameUtil_1.FNameUtil.IsNothing(e)) r && (a ? this.ActivatePartStateByRole(r) : this.DestroyPartStateFromRole(r));
             else if (r) {
-                var i, s = r.GetComponent(74).Parts;
+                var i, s = r.GetComponent(76).Parts;
                 if (!(s.length <= 0))
                     for (const o of s) o.BoneName.op_Equality(e) && (a ? this.ActivatePartState(r, o) : (i = o.Index, this.DestroyPartState(t, i)))
             }
@@ -35,7 +35,7 @@ class PartStatePanel {
     }
     OnCreateEntity(t) {
         if (t) {
-            var e = t.GetComponent(74);
+            var e = t.GetComponent(76);
             if (e) {
                 e = e.Parts;
                 if (e && 0 !== e.length) {
@@ -47,7 +47,7 @@ class PartStatePanel {
     }
     ActivatePartStateByRole(t) {
         if (t) {
-            var e = t.GetComponent(74).Parts;
+            var e = t.GetComponent(76).Parts;
             if (0 !== e.length)
                 for (const a of e) this.ActivatePartState(t, a)
         }

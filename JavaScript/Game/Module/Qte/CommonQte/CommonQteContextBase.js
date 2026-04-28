@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.CommonQteContextBase = void 0;
 const Log_1 = require("../../../../Core/Common/Log"),
+    QteInputActionMappingByQteInputActionId_1 = require("../../../../Core/Define/ConfigQuery/QteInputActionMappingByQteInputActionId"),
     TimeUtil_1 = require("../../../Common/TimeUtil"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager");
@@ -103,6 +104,11 @@ class CommonQteContextBase {
     GetAttachConfig() {}
     GetAttachTarget() {
         return this.ExtraParams?.AttachTarget
+    }
+    static GetQteActionNameByActionId(t, i) {
+        var e = QteInputActionMappingByQteInputActionId_1.configQteInputActionMappingByQteInputActionId.GetConfig(t);
+        if (e) return e.QteInputActionName;
+        Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 102, "QTE输入行为映射不存在", ["action", t], ["QteId", i])
     }
 }
 exports.CommonQteContextBase = CommonQteContextBase;

@@ -34,7 +34,7 @@ let DangoPerformComponent = class DangoPerformComponent extends StackableChessCo
         return !!super.OnStart() && (this.ActorComp = this.Entity.CheckGetComponent(2), !0)
     }
     OnActivate() {
-        var t = this.Entity.GetComponent(188)?.MainAnimInstance,
+        var t = this.Entity.GetComponent(190)?.MainAnimInstance,
             t = (t && UE.KuroStaticLibrary.IsObjectClassByName(t, new UE.FName("ABP_TuanziNPC_C")) && (this.rRe = t), this.ActorComp?.Owner);
         t?.IsValid() && (this.cz.Set(SCALE_SIZE, SCALE_SIZE, SCALE_SIZE), t.D_SetActorScale3D(this.cz.ToUeVector()), t = t.GetComponentByClass(UE.CharacterMovementComponent.StaticClass())) && t.SetComponentTickEnabled(!1)
     }
@@ -63,12 +63,12 @@ let DangoPerformComponent = class DangoPerformComponent extends StackableChessCo
         var t;
         if (this.ActorComp?.Valid) return this.cz.DeepCopy(this.ActorComp.ActorLocationProxy), t = (t = ModelManager_1.ModelManager.DangoGlobalModel.Config) ? t.StackInterval : 0, this.cz.Z += t * SCALE_SIZE, this.cz
     }
-    OnPreviousMoveStateChange(t, e) {
-        e ? (this.JumpHeight = t.JumpHeight, this.JumpDistance = t.JumpDistance, this.kS1(this.JumpHeight, this.JumpDistance)) : (this.JumpHeight = 0, this.JumpDistance = 0, this.OS1())
+    OnPreviousMoveStateChange(t, e, i, s) {
+        e ? (this.JumpHeight = t.JumpHeight, this.JumpDistance = t.JumpDistance, (s ? i : !i) ? this.kS1(this.JumpHeight, this.JumpDistance) : this.abC(this.JumpHeight, this.JumpDistance)) : (this.JumpHeight = 0, this.JumpDistance = 0, this.OS1())
     }
-    Move(t, e, i) {
-        var s;
-        this.ActorComp?.Valid ? (s = ModelManager_1.ModelManager.DangoGlobalModel.Config) && (this.Asr.DeepCopy(this.ActorComp.ActorLocationProxy), this.Dpc.DeepCopy(t), this.Dpc.Z += this.ActorComp.HalfHeight * SCALE_SIZE, this.Upc.DeepCopy(e), this.Ppc = i, this.tu = 1, this.Apc = 0, t = this.Dpc.Z - this.Asr.Z, this.BDc = 0 <= t ? MathCommon_1.MathCommon.Clamp(t / s.MaxRiseHeightEdge, 0, 1) : MathCommon_1.MathCommon.Clamp(t / s.MaxFallHeightEdge, -1, 0), this.JumpHeight = t, this.JumpDistance = Vector_1.Vector.Distance(this.Dpc, this.Asr), this.kS1(t, Vector_1.Vector.Distance(this.Dpc, this.Asr))) : this.Bpc()
+    Move(t, e, i, s) {
+        var r;
+        this.ActorComp?.Valid ? (r = ModelManager_1.ModelManager.DangoGlobalModel.Config) && (this.Asr.DeepCopy(this.ActorComp.ActorLocationProxy), this.Dpc.DeepCopy(t), this.Dpc.Z += this.ActorComp.HalfHeight * SCALE_SIZE, this.Upc.DeepCopy(e), this.Ppc = s, this.tu = 1, this.Apc = 0, t = this.Dpc.Z - this.Asr.Z, this.BDc = 0 <= t ? MathCommon_1.MathCommon.Clamp(t / r.MaxRiseHeightEdge, 0, 1) : MathCommon_1.MathCommon.Clamp(t / r.MaxFallHeightEdge, -1, 0), this.JumpHeight = t, this.JumpDistance = Vector_1.Vector.Distance(this.Dpc, this.Asr), i ? this.kS1(this.JumpHeight, this.JumpDistance) : this.abC(this.JumpHeight, this.JumpDistance)) : this.Bpc()
     }
     Teleport(t, e) {
         this.ActorComp && (this.cz.DeepCopy(t), this.cz.Z += this.ActorComp.HalfHeight * SCALE_SIZE, this.ActorComp.SetActorLocationAndRotation(this.cz.ToUeVector(), e.ToUeRotator(), "ChessTeleport", !1))
@@ -108,6 +108,9 @@ let DangoPerformComponent = class DangoPerformComponent extends StackableChessCo
     kS1(t, e) {
         this.rRe?.IsValid() && this.rRe.StartJumpWithParams(t, e)
     }
+    abC(t, e) {
+        this.rRe?.IsValid() && this.rRe.StartJumpBackwardWithParams(t, e)
+    }
     qS1(t) {
         this.rRe?.IsValid() && this.rRe.StartActionPerform(t)
     }
@@ -122,5 +125,5 @@ let DangoPerformComponent = class DangoPerformComponent extends StackableChessCo
         s?.IsValid() && (t = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, new UE.TransformDouble(Rotator_1.Rotator.ZeroRotator, t.ToUeVector(), Vector_1.Vector.OneVectorDouble), e, "[DangoPerformComponent.SpawnEffect]", new EffectContext_1.EffectContext(this.Entity.Id)), FNameUtil_1.FNameUtil.IsNothing(i) || EffectSystem_1.EffectSystem.GetEffectActor(t)?.K2_AttachToComponent(s, i, 2, 2, 2, !1))
     }
 };
-DangoPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(314)], DangoPerformComponent), exports.DangoPerformComponent = DangoPerformComponent;
+DangoPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(318)], DangoPerformComponent), exports.DangoPerformComponent = DangoPerformComponent;
 //# sourceMappingURL=DangoPerformComponent.js.map

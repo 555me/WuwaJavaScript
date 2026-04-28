@@ -26,7 +26,7 @@ class UpdateRateOptimizeController extends ControllerBase_1.ControllerBase {
     }
     static OnTick(t) {
         if (this.IsEnableRayTraceReflection) {
-            this.TempEntities.length = 0, UE.KuroRenderingRuntimeBPPluginBPLibrary.GetDisableNPCOptAsRayTracing(GlobalData_1.GlobalData.World) && ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(RAYTRACING_URO_CHECK_DISTANCE, 248, this.TempEntities, !0, !1), this.EnableUpdateRateOptimizationForArray(!1, this.TempEntities, t => {
+            this.TempEntities.length = 0, UE.KuroRenderingRuntimeBPPluginBPLibrary.GetDisableNPCOptAsRayTracing(GlobalData_1.GlobalData.World) && ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(RAYTRACING_URO_CHECK_DISTANCE, 496, this.TempEntities, !0, !1), this.EnableUpdateRateOptimizationForArray(!1, this.TempEntities, t => {
                 this.CurFrameValidEntityHandles.add(t), this.LastFrameValidEntityHandles.delete(t), this.PendingEnableEntityHandles.delete(t)
             });
             for (const a of this.LastFrameValidEntityHandles) this.PendingEnableEntityHandles.set(a, 0);
@@ -47,21 +47,21 @@ class UpdateRateOptimizeController extends ControllerBase_1.ControllerBase {
     static EnableUpdateRateOptimizationForArray(t, e, i) {
         if (0 !== e.length)
             for (const r of e) {
-                var a = r.EntityType !== Protocol_1.Aki.Protocol.kks.HI_ ? r.Entity?.GetComponent(47) : r.Entity?.GetComponent(249);
+                var a = r.EntityType !== Protocol_1.Aki.Protocol.kks.HI_ ? r.Entity?.GetComponent(49) : r.Entity?.GetComponent(251);
                 a && (t ? a.CancelForceDisableAnimOptimization(5) : a.StartForceDisableAnimOptimization2(5), i?.call(this, r))
             }
     }
     static EnableUpdateRateOptimizationForSet(t, e, i) {
         if (0 !== e.size)
             for (const r of e) {
-                var a = r.EntityType !== Protocol_1.Aki.Protocol.kks.HI_ ? r.Entity?.GetComponent(47) : r.Entity?.GetComponent(249);
+                var a = r.EntityType !== Protocol_1.Aki.Protocol.kks.HI_ ? r.Entity?.GetComponent(49) : r.Entity?.GetComponent(251);
                 a && (t ? a.CancelForceDisableAnimOptimization(5) : a.StartForceDisableAnimOptimization2(5), i?.call(this, r))
             }
     }
     static EnableUpdateRateOptimizationForMap(t, e, i) {
         if (0 !== e.size)
             for (const r of e.keys()) {
-                var a = r.EntityType !== Protocol_1.Aki.Protocol.kks.HI_ ? r.Entity?.GetComponent(47) : r.Entity?.GetComponent(249);
+                var a = r.EntityType !== Protocol_1.Aki.Protocol.kks.HI_ ? r.Entity?.GetComponent(49) : r.Entity?.GetComponent(251);
                 a && (t ? a.CancelForceDisableAnimOptimization(5) : a.StartForceDisableAnimOptimization2(5), i?.call(this, r))
             }
     }

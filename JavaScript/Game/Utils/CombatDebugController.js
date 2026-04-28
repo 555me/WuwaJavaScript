@@ -2,9 +2,7 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.CombatDebugController = void 0;
-const cpp_1 = require("cpp"),
-    UE = require("ue"),
-    Info_1 = require("../../Core/Common/Info"),
+const Info_1 = require("../../Core/Common/Info"),
     Log_1 = require("../../Core/Common/Log"),
     Time_1 = require("../../Core/Common/Time"),
     EntitySystem_1 = require("../../Core/Entity/EntitySystem"),
@@ -13,18 +11,17 @@ const cpp_1 = require("cpp"),
     MathUtils_1 = require("../../Core/Utils/MathUtils"),
     ThinkDataLaunchReporter_1 = require("../../Launcher/ThinkDataReport/ThinkDataLaunchReporter"),
     ConfigManager_1 = require("../Manager/ConfigManager"),
-    ModelManager_1 = require("../Manager/ModelManager"),
     CharacterAttributeTypes_1 = require("../NewWorld/Character/Common/Component/Abilities/CharacterAttributeTypes"),
     CombatDebugHelper_1 = require("./CombatDebug/CombatDebugHelper"),
     CombatLog_1 = require("./CombatLog"),
     game = {},
     REFRESH_SERVER_INFO_PERIOD = 300;
 class CombatDebugController extends ControllerBase_1.ControllerBase {
-    static CombatInfoMessage(e, t, r) {
-        CombatLog_1.CombatLog.DebugCombatInfo.has(e) && this.lgr.get(t) && (r ? (r = `[Message][${e}][${t}][EntityId:${MathUtils_1.MathUtils.LongToBigInt(r.F4n)}][PlayerId:${MathUtils_1.MathUtils.LongToNumber(r.Y8n)}]`, Log_1.Log.CheckInfo() && Log_1.Log.Info("CombatInfo", 14, r)) : (r = `[Message][${e}][${t}]`, Log_1.Log.CheckInfo() && Log_1.Log.Info("CombatInfo", 14, r)))
+    static CombatInfoMessage(e, t, o) {
+        CombatLog_1.CombatLog.DebugCombatInfo.has(e) && this.lgr.get(t) && (o ? (o = `[Message][${e}][${t}][EntityId:${MathUtils_1.MathUtils.LongToBigInt(o.F4n)}][PlayerId:${MathUtils_1.MathUtils.LongToNumber(o.Y8n)}]`, Log_1.Log.CheckInfo() && Log_1.Log.Info("CombatInfo", 14, o)) : (o = `[Message][${e}][${t}]`, Log_1.Log.CheckInfo() && Log_1.Log.Info("CombatInfo", 14, o)))
     }
-    static CombatContextInfoMessage(e, t, r) {
-        CombatLog_1.CombatLog.DebugCombatInfo.has("Message") && this.lgr.get(t) && (r = r.K8n) && (e = `[Message][${e}][${t}][EntityId:${MathUtils_1.MathUtils.LongToBigInt(r.F4n)}][PlayerId:${MathUtils_1.MathUtils.LongToNumber(r.Y8n)}][MessageId:${MathUtils_1.MathUtils.LongToBigInt(r.$8n)}][PreMessageId:${MathUtils_1.MathUtils.LongToBigInt(r.X8n)}]`, Log_1.Log.CheckInfo()) && Log_1.Log.Info("CombatInfo", 50, e)
+    static CombatContextInfoMessage(e, t, o) {
+        CombatLog_1.CombatLog.DebugCombatInfo.has("Message") && this.lgr.get(t) && (o = o.K8n) && (e = `[Message][${e}][${t}][EntityId:${MathUtils_1.MathUtils.LongToBigInt(o.F4n)}][PlayerId:${MathUtils_1.MathUtils.LongToNumber(o.Y8n)}][MessageId:${MathUtils_1.MathUtils.LongToBigInt(o.$8n)}][PreMessageId:${MathUtils_1.MathUtils.LongToBigInt(o.X8n)}]`, Log_1.Log.CheckInfo()) && Log_1.Log.Info("CombatInfo", 50, e)
     }
     static FilterCmd(e) {
         return CombatDebugController.ScriptHelper.Init(), CombatDebugController.ScriptHelper.FilterCmd(e)
@@ -58,20 +55,16 @@ class CombatDebugController extends ControllerBase_1.ControllerBase {
 ` + error.stack) : (Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 19, "脚本执行异常", ["error", error]), String(error))
         }
     }
-    static _gr() {
-        var e;
-        UE.ThinkingAnalytics.HasInstanceInitialized(9) || (e = new UE.CreateInstanceParam(9, this.ugr, this.cgr, UE.ThinkingAnalytics.GetMachineID(), ModelManager_1.ModelManager.PlayerInfoModel.GetId().toString(), "CombatData", "", 1e3, 0, 0, 0, !0, !1, !1, !0, ThinkDataLaunchReporter_1.EXIT_WAIT_TIME, ThinkDataLaunchReporter_1.MAX_PENDING_LOG, ThinkDataLaunchReporter_1.SEND_HTTP_TIMEOUT, !0, ThinkDataLaunchReporter_1.CALIBRATE_INTERVAL, ThinkDataLaunchReporter_1.CALIBRATE_STOP_TIMER, !0), UE.ThinkingAnalytics.CreateSimpleInstance(e))
-    }
     static DataReport(e, t) {
-        ThinkDataLaunchReporter_1.ENABLE_THINKING_ANALYTICS && Info_1.Info.IsBuildDevelopmentOrDebug && (this._gr(), cpp_1.FThinkingAnalyticsForPuerts.Track(e, t, 9))
+        ThinkDataLaunchReporter_1.ENABLE_THINKING_ANALYTICS && Info_1.Info.IsBuildDevelopmentOrDebug && ThinkDataLaunchReporter_1.ThinkDataLaunchReporter.Report(e, t)
     }
     static ir1() {
         var e;
-        this.DebugEntityId && (e = EntitySystem_1.EntitySystem.Get(this.DebugEntityId)?.GetComponent(203)) && (e.GetFormationBuffComp()?.Entity.GetComponent(22))?.ServerDebugInfoRequest()
+        this.DebugEntityId && (e = EntitySystem_1.EntitySystem.Get(this.DebugEntityId)?.GetComponent(205)) && (e.GetFormationBuffComp()?.Entity.GetComponent(24))?.ServerDebugInfoRequest()
     }
     static RefreshServerDebugInfo() {
         var e;
-        !this.DebugEntityId || !(e = EntitySystem_1.EntitySystem.Get(this.DebugEntityId)?.GetComponent(22)) || Time_1.Time.Now - this.c4t < REFRESH_SERVER_INFO_PERIOD || (this.c4t = Time_1.Time.Now, e?.ServerDebugInfoRequest(), CombatDebugController.ir1())
+        !this.DebugEntityId || !(e = EntitySystem_1.EntitySystem.Get(this.DebugEntityId)?.GetComponent(24)) || Time_1.Time.Now - this.c4t < REFRESH_SERVER_INFO_PERIOD || (this.c4t = Time_1.Time.Now, e?.ServerDebugInfoRequest(), CombatDebugController.ir1())
     }
 }
 exports.CombatDebugController = CombatDebugController, CombatDebugController.DebugEntityId = 0, CombatDebugController.ScriptHelper = new CombatDebugHelper_1.CombatScriptHelper, CombatDebugController.lgr = new Map([
@@ -104,5 +97,5 @@ exports.CombatDebugController = CombatDebugController, CombatDebugController.Deb
     ["X3n", !0],
     ["x3n", !0],
     ["HFn", !0]
-]), CombatDebugController.cgr = "773a58b321b8462e8431e0b3010bb3d3", CombatDebugController.ugr = "https://ali-sh-datareceiver.kurogame.xyz", CombatDebugController.c4t = 0, CombatDebugController.yeh = new Map;
+]), CombatDebugController.c4t = 0, CombatDebugController.yeh = new Map;
 //# sourceMappingURL=CombatDebugController.js.map

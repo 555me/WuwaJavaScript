@@ -53,19 +53,19 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
             this.hun = !1
         }, this.xun = (t, i) => {
             var e, i = i.Entity;
-            i.GetComponent(167) && (i = i.GetComponent(1), e = this.yun.indexOf(i.Owner), t ? -1 === e && this.yun.push(i.Owner) : -1 !== e && this.yun.splice(e, 1), -1 !== (e = this.Sun.indexOf(i.Owner))) && this.Sun.splice(e, 1)
+            i.GetComponent(169) && (i = i.GetComponent(1), e = this.yun.indexOf(i.Owner), t ? -1 === e && this.yun.push(i.Owner) : -1 !== e && this.yun.splice(e, 1), -1 !== (e = this.Sun.indexOf(i.Owner))) && this.Sun.splice(e, 1)
         }, this.wun = t => {
             var i, e;
-            this.IsMovingOrTeleporting() && (e = void 0, i = Global_1.Global.BaseCharacter) && (e = i.CharacterActorComponent.Entity.GetComponent(185)) && (t ? (t = i.D_K2_GetActorLocation().Z, this.Hte.ActorLocationProxy.Z < t && (e.AddBuff(CharacterBuffIds_1.buffId.ElevatorBuff, {
+            this.IsMovingOrTeleporting() && (e = void 0, i = Global_1.Global.BaseCharacter) && (e = i.CharacterActorComponent.Entity.GetComponent(187)) && (t ? (t = i.D_K2_GetActorLocation().Z, this.Hte.ActorLocationProxy.Z < t && (e.AddBuff(CharacterBuffIds_1.buffId.ElevatorBuff, {
                 InstigatorId: e.CreatureDataId,
                 Duration: this.Bun(),
                 Reason: "电梯添加buff"
             }), EventSystem_1.EventSystem.EmitWithTarget(e.Entity, EventDefine_1.EEventName.ElevatorMove))) : e.RemoveBuff(CharacterBuffIds_1.buffId.ElevatorBuff, -1, "电梯移除buff"))
         }, this.bun = (t, i) => {
             var e = ActorUtils_1.ActorUtils.GetEntityByActor(i);
-            e && e.Entity.GetComponent(167) && -1 === this.Sun.indexOf(i) && (this.IsMovingOrTeleporting() && -1 !== this.yun.indexOf(i) && this.qun(i), this.Sun.push(i))
+            e && e.Entity.GetComponent(169) && -1 === this.Sun.indexOf(i) && (this.IsMovingOrTeleporting() && -1 !== this.yun.indexOf(i) && this.qun(i), this.Sun.push(i))
         }, this.OnSceneInteractionLoadCompleted = () => {
-            var t = this.Entity.GetComponent(215),
+            var t = this.Entity.GetComponent(217),
                 t = SceneInteractionManager_1.SceneInteractionManager.Get().GetMainCollisionActor(t.GetSceneInteractionLevelHandleId());
             this.Iun = t?.GetComponentByClass(UE.PrimitiveComponent.StaticClass()), this.Iun && (t.OnActorHit.Add(this.bun), this.Iun.SetNotifyRigidBodyCollision(!0))
         }, this.ytg = new Map, this.Stg = []
@@ -86,7 +86,7 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
         return this.dun = this.EIe.LiftFloor ?? 1, this.Cun = 0, this.Igo = Vector_1.Vector.Create(0, 0, 0), this.J_n = Vector_1.Vector.Create(0, 0, 0), this.W1u = Vector_1.Vector.Create(0, 0, 0), this.Q1u = Vector_1.Vector.Create(0, 0, 0), this.K1u = Vector_1.Vector.Create(0, 0, 0), this.tuu = !1, this.vun = void 0 !== t.AutoConfig, this.Mun = t.AutoConfig?.IsCircle ?? !1, this.Eun = !1, this.cun = t.AutoConfig?.Interval ?? 0, this.uun = 0, t.SafePoint && (this.aun = Vector_1.Vector.Create(t.SafePoint.X ?? 0, t.SafePoint.Y ?? 0, t.SafePoint.Z ?? 0)), this.Hte = this.Entity.GetComponent(1), !0
     }
     OnStart() {
-        return this.V6o(), this.vtn = this.Entity.GetComponent(91), this.vtn && (this.vtn.AddOnPlayerOverlapCallback(this.wun), this.vtn.AddOnEntityOverlapCallback(this.xun)), this._un = this.Entity.GetComponent(141), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.OnSceneInteractionLoadCompleted), !0
+        return this.V6o(), this.vtn = this.Entity.GetComponent(93), this.vtn && (this.vtn.AddOnPlayerOverlapCallback(this.wun), this.vtn.AddOnEntityOverlapCallback(this.xun)), this._un = this.Entity.GetComponent(143), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.OnSceneInteractionLoadCompleted), !0
     }
     OnClear() {
         return this.vtn && (this.vtn.RemoveOnPlayerOverlapCallback(this.wun), this.vtn.RemoveOnEntityOverlapCallback(this.xun)), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.OnSceneInteractionLoadCompleted) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.OnSceneInteractionLoadCompleted), void 0 !== this.xOi && TimerSystem_1.TimerSystem.Remove(this.xOi), !0
@@ -141,7 +141,7 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
         t !== i && (0 !== t && 3 !== t || 1 !== i && 2 !== i ? 1 !== t && 2 !== t || 0 !== i && 3 !== i || this.huu(!1) : this.huu(!0))
     }
     huu(t) {
-        var i = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(185);
+        var i = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(187);
         if (i && this.Kun() && (t ? (i.AddBuff(CharacterBuffIds_1.buffId.ElevatorBuff, {
                 InstigatorId: i.CreatureDataId,
                 Duration: this.Bun() + (this.tun ?? 0),
@@ -247,14 +247,14 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
         "CustomSpeed" !== this.Y1u && (this.cz.DeepCopy(this.iun), this.cz.Normalize(NORMALIZE), this.cz.Multiply(this.nun * CommonDefine_1.MTOCM, this.z_n), this.cz.Multiply(MIN_SPEED * CommonDefine_1.MTOCM, this.Z_n), this.eun ? this.oun.DeepCopy(this.Wun()) : this.run.DeepCopy(this.jun()))
     }
     Tun() {
-        return this.Entity.GetComponent(209).HasTag(-662723379)
+        return this.Entity.GetComponent(211).HasTag(-662723379)
     }
     Dun() {
         if (!this.vtn) return !1;
         var t, i, e, s, h = this.vtn.GetEntitiesInRangeLocal();
         if (!h) return !1;
         let o = !1;
-        for (const r of h.values()) r?.Valid && r.Entity !== this.Entity && (t = r.Entity.GetComponent(1)?.ActorLocationProxy, i = r.Entity.GetComponent(1)?.HasMesh(), e = void 0 !== (e = r.Entity.GetComponent(0)?.GetSummonerId()) && 0 !== e, s = this.Entity.GetComponent(1)?.ActorLocationProxy, i) && t && t.Z < s.Z - 100 && !e && (r.Entity === Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity && r.Entity?.GetComponent(70)?.StopManipulate(), this.Yun(r.Entity), o = !0);
+        for (const r of h.values()) r?.Valid && r.Entity !== this.Entity && (t = r.Entity.GetComponent(1)?.ActorLocationProxy, i = r.Entity.GetComponent(1)?.HasMesh(), e = void 0 !== (e = r.Entity.GetComponent(0)?.GetSummonerId()) && 0 !== e, s = this.Entity.GetComponent(1)?.ActorLocationProxy, i) && t && t.Z < s.Z - 100 && !e && (r.Entity === Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity && r.Entity?.GetComponent(72)?.StopManipulate(), this.Yun(r.Entity), o = !0);
         return o
     }
     Yun(i) {
@@ -277,7 +277,7 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
                         var a, r = ModelManager_1.ModelManager.TraceElementModel.CommonHitLocation,
                             n = (TraceElementCommon_1.TraceElementCommon.GetImpactPoint(n, 0, r), l.GetRadius()),
                             n = (r.Z += n, i.GetComponent(3));
-                        n ? (a = l.DisableCollision("[GamePlayElevatorComponent.SetEntitySafePos]"), n.TeleportAndFindStandLocation(r), l.EnableCollision(a)) : ((n = i.GetComponent(167)) && n.TryEnableTick(!0), l.SetActorLocation(r.ToUeVector(), this.constructor.name, !1));
+                        n ? (a = l.DisableCollision("[GamePlayElevatorComponent.SetEntitySafePos]"), n.TeleportAndFindStandLocation(r), l.EnableCollision(a)) : ((n = i.GetComponent(169)) && n.TryEnableTick(!0), l.SetActorLocation(r.ToUeVector(), this.constructor.name, !1));
                         break
                     }
                 }
@@ -303,12 +303,12 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
     }
     qun(t) {
         var i = ActorUtils_1.ActorUtils.GetEntityByActor(t);
-        i && (i = i.Entity.GetComponent(167)) && (i.TryDisableTick("[GamePlayElevator.AttachToElevator] 上电梯关闭Tick"), i = this.Entity.GetComponent(215), ControllerHolder_1.ControllerHolder.AttachToActorController.AttachToActor(t, i.Owner, 2, "GamePlayElevatorComponent.AttachToElevator", void 0, 1, 1, 1, !1))
+        i && (i = i.Entity.GetComponent(169)) && (i.TryDisableTick("[GamePlayElevator.AttachToElevator] 上电梯关闭Tick"), i = this.Entity.GetComponent(217), ControllerHolder_1.ControllerHolder.AttachToActorController.AttachToActor(t, i.Owner, 2, "GamePlayElevatorComponent.AttachToElevator", void 0, 1, 1, 1, !1))
     }
     Qun(t) {
         ControllerHolder_1.ControllerHolder.AttachToActorController.DetachActor(t, !1, "GamePlayElevatorComponent.DetachFromElevator", 1, 1, 1);
         var t = ActorUtils_1.ActorUtils.GetEntityByActor(t);
-        t && (t = t.Entity.GetComponent(167)) && t.TryEnableTick(!0)
+        t && (t = t.Entity.GetComponent(169)) && t.TryEnableTick(!0)
     }
     RegisterAfterElevatorTickHandler(t, i) {
         let e = this.ytg.get(t);
@@ -336,5 +336,5 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
         Info_1.Info.EnableForceTick || ComponentForceTickController_1.ComponentForceTickController.UnregisterPreMoveTick(this)
     }
 };
-GamePlayElevatorComponent = GamePlayElevatorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(150)], GamePlayElevatorComponent), exports.GamePlayElevatorComponent = GamePlayElevatorComponent;
+GamePlayElevatorComponent = GamePlayElevatorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(152)], GamePlayElevatorComponent), exports.GamePlayElevatorComponent = GamePlayElevatorComponent;
 //# sourceMappingURL=GamePlayElevatorComponent.js.map

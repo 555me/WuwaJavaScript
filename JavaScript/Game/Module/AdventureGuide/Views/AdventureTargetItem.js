@@ -39,7 +39,10 @@ class AdventureTargetItem extends GridProxyAbstract_1.GridProxyAbstract {
             [6, UE.UIScrollViewWithScrollbarComponent],
             [7, UE.UIItem],
             [8, UE.UIItem],
-            [9, UE.UIButtonComponent]
+            [9, UE.UIButtonComponent],
+            [10, UE.UIItem],
+            [11, UE.UIItem],
+            [12, UE.UIItem]
         ], this.BtnBindInfo = [
             [2, this.zVe],
             [9, this.qOe]
@@ -61,7 +64,7 @@ class AdventureTargetItem extends GridProxyAbstract_1.GridProxyAbstract {
             o = (this.AdventureId = t.AdventureTaskBase.Id, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.TaskText), this.GetItem(1).SetUIActive(!1), t.GetTotalNum()),
             s = ModelManager_1.ModelManager.AdventureGuideModel.GetRewardChaptersList().includes(t.AdventureTaskBase.ChapterId) ? o : t.Progress,
             a = this.GetText(5),
-            n = (0 !== o ? (a.SetUIActive(!0), a.SetText(`(${s}/${o})`)) : a.SetUIActive(!1), new Array),
+            n = (0 !== o ? (a.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(a, "Wandering_Log_Task_Prograss", s, o)) : a.SetUIActive(!1), new Array),
             l = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetDropShowInfo(i.DropIds);
         for (const _ of l.keys()) {
             var h = [{
@@ -73,7 +76,9 @@ class AdventureTargetItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.eGe.RefreshByDataAsync(n).then(() => {
             for (const e of this.eGe.GetLayoutItemList()) e.SetReceivedVisible(t.Status === Protocol_1.Aki.Protocol.Aks.Proto_Received);
             this.GetScrollViewWithScrollbar(6).ScrollTo(this.eGe.GetGrid(0))
-        }), this.RootItem.SetUIActive(!0), this.ZVe(t.Status, !this.Pe.AdventureTaskBase.JumpTo || 0 !== t.AdventureTaskBase.JumpTo?.size)
+        }), this.RootItem.SetUIActive(!0), this.ZVe(t.Status, !this.Pe.AdventureTaskBase.JumpTo || 0 !== t.AdventureTaskBase.JumpTo?.size);
+        s = t.Status === Protocol_1.Aki.Protocol.Aks.Proto_Received;
+        this.GetItem(10).SetUIActive(!s), this.GetItem(11).SetUIActive(s), this.GetItem(12).SetAlpha(s ? .5 : 1)
     }
     SetClickGetButtonCb(e) {
         this.B8u = e

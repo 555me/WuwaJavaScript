@@ -10,6 +10,8 @@ const UE = require("ue"),
     ObjectUtils_1 = require("../../../../Core/Utils/ObjectUtils"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
+    GameSettingsDefine_1 = require("../../../GameSettings/GameSettingsDefine"),
+    GameSettingsManager_1 = require("../../../GameSettings/GameSettingsManager"),
     Global_1 = require("../../../Global"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
@@ -24,7 +26,7 @@ const UE = require("ue"),
     SAFE_DISTANCE_SQAURED = 3e3;
 class FlowActionSetPlotMode extends FlowActionBase_1.FlowActionBase {
     constructor() {
-        super(...arguments), this.Y$i = !1, this.J$i = void 0, this.z$i = -1, this.Z$i = 0, this.eYi = void 0, this.w9s = void 0, this.tYi = e => {
+        super(...arguments), this.Y$i = !1, this.J$i = void 0, this.z$i = -1, this.Z$i = 0, this.eYi = void 0, this.w9s = void 0, this.TJC = void 0, this.tYi = e => {
             ModelManager_1.ModelManager.InteractionModel.IsInteractionTurning && this.Z$i < GUARANTEED_WAIT_TIME ? this.Z$i += e : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "C级剧情等待交互转身-结束", ["waitTime", this.Z$i]), ControllerHolder_1.ControllerHolder.PlotController.RemoveTick(this.z$i), this.Z$i = 0, this.z$i = -1, this.J$i.SetResult(), this.J$i = void 0)
         }, this.Ilt = () => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "剧情前保底传送 -结束");
@@ -35,9 +37,18 @@ class FlowActionSetPlotMode extends FlowActionBase_1.FlowActionBase {
     OnExecute() {
         this.Y$i = this.Context.HasAdjustCamera;
         var e = this.ActionInfo.Params;
-        ModelManager_1.ModelManager.PlotModel.PlotConfig.SetMode(e), ModelManager_1.ModelManager.PlotModel.ApplyPlotConfig(this.Y$i), this.eYi = e.FastFadeIn, this.Context.IsWaitRenderData = !e.NoUiEnterAnimation, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "SetPlotMode", ["Level", e.Mode], ["ChangeRole", e.IsSwitchMainRole], ["DisableAutoFadeOut", e.DisableAutoFadeOut]), this.Context?.UiParam?.ViewName && !UiManager_1.UiManager.IsViewShow(this.Context.UiParam.ViewName) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "剧情界面所依赖的界面未打开，本段剧情跳过", ["ViewName", this.Context.UiParam.ViewName]), this.Context.IsBackground = !0, this.FinishExecute(!0)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnExecuteAfterSetPlotMode), Promise.all([this.A31(), this.oYi(), this.nYi(), this.b9s(), this.tJ()]).finally(() => {
+        ModelManager_1.ModelManager.PlotModel.PlotConfig.SetMode(e), ModelManager_1.ModelManager.PlotModel.ApplyPlotConfig(this.Y$i), this.eYi = e.FastFadeIn, this.Context.IsWaitRenderData = !e.NoUiEnterAnimation, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "SetPlotMode", ["Level", e.Mode], ["ChangeRole", e.IsSwitchMainRole], ["DisableAutoFadeOut", e.DisableAutoFadeOut]), this.Context?.UiParam?.ViewName && !UiManager_1.UiManager.IsViewShow(this.Context.UiParam.ViewName) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "剧情界面所依赖的界面未打开，本段剧情跳过", ["ViewName", this.Context.UiParam.ViewName]), this.Context.IsBackground = !0, this.FinishExecute(!0)) : (this.TJC = this.Context?.NeedPreloadUiSequenceData, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnExecuteAfterSetPlotMode), e = [this.A31(), this.b9s(), this.tJ(), this.Ncp(e)], Promise.all(e).finally(() => {
             this.FinishExecute(!0)
         }))
+    }
+    async Ncp(e) {
+        var t = this.nYi(),
+            i = ModelManager_1.ModelManager.SequenceModel.SkipUiWaiting,
+            e = (e.FilmModeConfig?.IsAdaptFilmAspectRatio && (ModelManager_1.ModelManager.PlotModel.HasEnterMovieMode = !0, await t, e = ControllerHolder_1.ControllerHolder.MovieModeController.EnterMovieMode({
+                BlendTime: 0,
+                IsBanAdaptation: !GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.FlowAdaptation)
+            }), i || await e), this.oYi());
+        i ? await t : await Promise.all([t, e])
     }
     async tJ() {
         if (!ModelManager_1.ModelManager.PlotModel.HasLoadEventType) {
@@ -57,20 +68,20 @@ class FlowActionSetPlotMode extends FlowActionBase_1.FlowActionBase {
         }, this.Context.UiParam), await t.Promise, await this.SOu()
     }
     async SOu() {
-        const o = new Array;
-        if (this.Context.NeedPreloadUiSequenceData) {
-            for (const t of this.Context.NeedPreloadUiSequenceData) ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.GetAsset(t, UE.BP_SequenceData_C, e => {
+        const i = new Array;
+        if (this.TJC) {
+            for (const t of this.TJC) ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.GetAsset(t, UE.BP_SequenceData_C, e => {
                 if (e?.GeneratedData?.PreloadUiArray)
-                    for (const t of (0, ObjectUtils_1.ueArrayToArray)(e.GeneratedData.PreloadUiArray)) o.push(t)
+                    for (const t of (0, ObjectUtils_1.ueArrayToArray)(e.GeneratedData.PreloadUiArray)) i.push(t)
             });
-            this.Context.NeedPreloadUiSequenceData = void 0
+            this.TJC = void 0, this.Context && (this.Context.NeedPreloadUiSequenceData = void 0)
         }
         var e;
-        0 !== o.length && (e = PlotController_1.PlotController.GetCurrentViewName(), e = UiManager_1.UiManager.GetViewByName(e)) && e instanceof PlotSubtitleView_1.PlotSubtitleView && await e.PrePreloadOpenBackgroundUi(o)
+        0 !== i.length && (e = PlotController_1.PlotController.GetCurrentViewName(), e = UiManager_1.UiManager.GetViewByName(e)) && e instanceof PlotSubtitleView_1.PlotSubtitleView && await e.PrePreloadOpenBackgroundUi(i)
     }
     async nYi() {
         var e;
-        this.eYi && (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !0, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(0, 3, void 0 !== this.eYi?.Ease?.Duration ? this.eYi.Ease.Duration : DEFAULT_FADE_DURATION, this.eYi.ScreenType), e = {
+        this.eYi && (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !0, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(0, 3, "FlowActionSetPlotMode_WaitFadeIn", void 0 !== this.eYi?.Ease?.Duration ? this.eYi.Ease.Duration : DEFAULT_FADE_DURATION, this.eYi.ScreenType), e = {
             ActionInfo: {
                 Name: "FadeInScreen",
                 Params: this.eYi

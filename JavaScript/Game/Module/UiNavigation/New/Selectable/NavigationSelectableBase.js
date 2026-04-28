@@ -114,11 +114,13 @@ class NavigationSelectableBase {
         return n
     }
     OnFindMultiTemplateScrollViewNavigationComponent(t, i, e, r, n) {
-        let s = void 0,
-            o = !0,
-            a = -1;
-        var h, l;
-        return this.Listener.HasMultiTemplateScrollView() && (l = (h = this.Listener.ScrollProxy.ScrollView).GetGridIndexByChildComponent(this.Listener.GetSelectableComponent()), -1 !== (a = h.FindNavigationIndex(this.Listener.GetSelectableComponent(), t, i, e, r, n))) && (s = h.IsInDisplayRange(a) ? h.GetNavigationComponentByGridIndex(a) : void 0, o = this.Listener.ScrollProxy.GetMultiTemplateScrollPositiveFind(t, l, a), this.Listener.ScrollProxy.TryMultiTemplateScrollToGridIndex(l, a)), [s, o, a]
+        let s = void 0;
+        if (!this.Listener.HasMultiTemplateScrollView()) return [s, !0, -1];
+        var o = this.Listener.ScrollProxy.ScrollView;
+        if (-1 === (i = o.FindNavigationIndex(this.Listener.GetSelectableComponent(), t, i, e, r, n))) return [s, !0, i];
+        s = o.IsInDisplayRange(i) ? o.GetNavigationComponentByGridIndex(i) : void 0;
+        e = o.GetGridIndexByChildComponent(this.Listener.GetSelectableComponent()), r = this.Listener.ScrollProxy.GetMultiTemplateScrollPositiveFind(t, e, i), n = this.Listener.GetNavigationGroup();
+        return r || this.Listener.ScrollProxy.IsNeedReturnBestPick(t, n) ? (this.Listener.ScrollProxy.TryMultiTemplateScrollToGridIndex(e, i), this.Listener.ScrollProxy.IsNeedSlideToEdge(e, i, r, n) && this.Listener.ScrollProxy.SetScrollProgress(0 < t.X || t.Z < 0), [s, r, i]) : (this.Listener.ScrollProxy.SetScrollProgress(t.X < 0 || 0 < t.Z), [void 0, r, -1])
     }
     cBo() {
         var t, i;

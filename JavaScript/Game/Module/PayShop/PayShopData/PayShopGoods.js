@@ -45,11 +45,14 @@ class PayShopGoods {
     GetItemData() {
         var t = ConfigManager_1.ConfigManager.InventoryConfig,
             e = this.Pe.ItemId,
-            t = t.GetItemConfigData(e);
+            t = t.GetItemConfigData(e),
+            i = 0 < this.Pe.ShopItemQuality ? this.Pe.ShopItemQuality : t.QualityId,
+            r = 0 < this.Pe.ShopItemQuality ? 1 : 0;
         return {
-            Quality: t.QualityId,
+            Quality: i,
             ItemId: e,
-            Name: t.Name
+            Name: t.Name,
+            QualityType: r
         }
     }
     IfPayGift() {
@@ -420,6 +423,9 @@ class PayShopGoods {
     }
     GetIfShowTotalTopUpScore() {
         return 0 < (ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.GetGoodsScore(this.GetGoodsId()) ?? 0)
+    }
+    GetIfShowRecommendTag() {
+        return this.Pe.ShowRecommendTag
     }
 }
 exports.PayShopGoods = PayShopGoods;

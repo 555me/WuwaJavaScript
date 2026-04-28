@@ -12,7 +12,7 @@ const UE = require("ue"),
     WheelTowerModeTitleItem_1 = require("../Component/WheelTowerModeTitleItem");
 class WheelTowerLoadingView extends LoadingViewBase_1.LoadingViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.mYg = void 0, this.fYg = void 0, this.gYg = void 0, this.CYg = () => {
+        super(...arguments), this.lqe = void 0, this.rJg = void 0, this.oJg = void 0, this.nJg = void 0, this.sJg = () => {
             return new WheelTowerLoadingTeamRoleItem_1.WheelTowerLoadingTeamRoleItem
         }
     }
@@ -28,17 +28,17 @@ class WheelTowerLoadingView extends LoadingViewBase_1.LoadingViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetHelpBtnActive(!1), this.mYg = new WheelTowerModeTitleItem_1.WheelTowerModeTitleItem, this.fYg = new WheelTowerLoadingBuffInfoPanel_1.WheelTowerLoadingBuffInfoPanel, this.gYg = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.CYg);
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetHelpBtnActive(!1), this.rJg = new WheelTowerModeTitleItem_1.WheelTowerModeTitleItem, this.oJg = new WheelTowerLoadingBuffInfoPanel_1.WheelTowerLoadingBuffInfoPanel, this.nJg = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.sJg);
         var e = ModelManager_1.ModelManager.WheelTowerModel.SelectedBuff,
             o = ModelManager_1.ModelManager.WheelTowerModel.SelectedRoleList,
             i = ModelManager_1.ModelManager.WheelTowerModel.SelectedRound,
-            o = (await Promise.all([this.mYg.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.fYg.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.gYg.RefreshByDataAsync(o)]), this.gYg.GetLayoutItemList());
+            o = (await Promise.all([this.rJg.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.oJg.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.nJg.RefreshByDataAsync(o)]), this.nJg.GetLayoutItemList());
         const t = [];
         o.forEach(e => {
             e.SetUiActive(!1), t.push(e.RefreshRoleSkinAsync())
         }), await Promise.all(t), o.forEach(e => {
             e.SetUiActive(!0)
-        }), this.mYg.Refresh(ModelManager_1.ModelManager.WheelTowerModel.EndlessMode), this.fYg.Refresh(e, i)
+        }), this.rJg.Refresh(ModelManager_1.ModelManager.WheelTowerModel.EndlessMode), this.oJg.Refresh(e, i)
     }
     UpdateProgressRate(e) {
         this.GetSprite(5).SetFillAmount(e)

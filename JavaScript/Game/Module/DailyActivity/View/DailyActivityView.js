@@ -10,7 +10,9 @@ const UE = require("ue"),
     TimeUtil_1 = require("../../../Common/TimeUtil"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
+    UiAsyncTask_1 = require("../../../Ui/Base/UiAsyncTask"),
     UiTabViewBase_1 = require("../../../Ui/Base/UiTabViewBase"),
+    UiLayer_1 = require("../../../Ui/UiLayer"),
     CommonRewardPopup_1 = require("../../Common/CommonRewardPopup"),
     LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer"),
     ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine"),
@@ -33,8 +35,7 @@ class DailyActivityView extends UiTabViewBase_1.UiTabViewBase {
         }, this.VOe = () => {
             var e = new DailyActivityTaskItem_1.DailyActivityTaskItem;
             return e.SetClickReceiveCb(() => {
-                var e = this.qkt?.filter(e => 1 === e.TaskState).map(e => e.TaskId);
-                void 0 !== e && 0 < e.length && DailyActivityController_1.DailyActivityController.RequestDailyActivityTaskReward(e)
+                this.xmp()
             }), e
         }, this.x2t = () => {
             var e = ModelManager_1.ModelManager.DailyActivityModel.RewardData;
@@ -51,10 +52,10 @@ class DailyActivityView extends UiTabViewBase_1.UiTabViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await DailyActivityController_1.DailyActivityController.RequestDailyActivityData()
+        await DailyActivityController_1.DailyActivityController.RequestDailyActivityData(), this.E2t = new DailyActivityRewardPanel_1.DailyActivityRewardPanel, await this.E2t.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())
     }
     OnStart() {
-        this.E2t = new DailyActivityRewardPanel_1.DailyActivityRewardPanel(this.GetItem(4)), this.M2t = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.VOe), this.l8e = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.S2t = new CommonRewardPopup_1.CommonRewardPopup(this.RootItem)
+        this.M2t = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.VOe), this.l8e = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.S2t = new CommonRewardPopup_1.CommonRewardPopup(this.RootItem)
     }
     OnBeforeDestroy() {
         this.E2t.Destroy(), this.E2t = void 0, this.l8e?.Clear(), this.l8e = void 0, this.S2t && (this.S2t = void 0), this.qkt = []
@@ -75,19 +76,60 @@ class DailyActivityView extends UiTabViewBase_1.UiTabViewBase {
         this.E2t.OnTickRefresh(e), this.B2t()
     }
     B2t(t = !1) {
-        var r = ModelManager_1.ModelManager.DailyActivityModel.DayEndTime;
-        if (0 === r && "" !== this.y2t) this.y2t = "";
+        var s = ModelManager_1.ModelManager.DailyActivityModel.DayEndTime;
+        if (0 === s && "" !== this.y2t) this.y2t = "";
         else {
-            var s, n = TimeUtil_1.TimeUtil.GetServerTime(),
-                r = Math.max(r - n, 0);
+            var r, n = TimeUtil_1.TimeUtil.GetServerTime(),
+                s = Math.max(s - n, 0);
             let e = "",
                 i = "";
-            r = (i = r <= TimeUtil_1.TimeUtil.Minute ? "Text_RefreshText_Text01" : (n = r >= CommonDefine_1.SECOND_PER_HOUR ? 2 : 1, s = r >= CommonDefine_1.SECOND_PER_HOUR ? 1 : 0, e = TimeUtil_1.TimeUtil.GetCountDownDataFormat2(r, n, s).CountDownText ?? "", "Text_RefreshText_Text")) + "_" + e;
-            this.y2t === r && !t || (this.y2t = r, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DailyActivityCountDownUpdate, e, i))
+            s = (i = s <= TimeUtil_1.TimeUtil.Minute ? "Text_RefreshText_Text01" : (n = s >= CommonDefine_1.SECOND_PER_HOUR ? 2 : 1, r = s >= CommonDefine_1.SECOND_PER_HOUR ? 1 : 0, e = TimeUtil_1.TimeUtil.GetCountDownDataFormat2(s, n, r).CountDownText ?? "", "Text_RefreshText_Text")) + "_" + e;
+            this.y2t === s && !t || (this.y2t = s, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DailyActivityCountDownUpdate, e, i))
         }
     }
     D2t() {
-        this.qkt = ModelManager_1.ModelManager.DailyActivityModel.DailyActivityTaskList, this.M2t.RefreshByData(this.qkt)
+        var e = new UiAsyncTask_1.UiAsyncTask("Refresh", async () => {
+            await this.Bmp()
+        });
+        this.RunAsyncTask(e)
+    }
+    async Bmp() {
+        this.qkt = ModelManager_1.ModelManager.DailyActivityModel.DailyActivityTaskList, await this.M2t.RefreshByDataAsync(this.qkt, !1, !0)
+    }
+    xmp() {
+        var e = new UiAsyncTask_1.UiAsyncTask("Refresh", async () => {
+            await this.kmp()
+        });
+        this.RunAsyncTask(e)
+    }
+    async kmp() {
+        var i = [],
+            t = [];
+        for (let e = 0; e < this.qkt.length; e++) {
+            var s = this.qkt[e];
+            1 === s.TaskState && (i.push(e), t.push(s.TaskId))
+        }
+        if (void 0 !== t && 0 !== t.length) {
+            UiLayer_1.UiLayer.SetShowMaskLayer("DailyActivityView.TaskReward", !0);
+            try {
+                if (await DailyActivityController_1.DailyActivityController.RequestDailyActivityTaskRewardAsync(t)) {
+                    var e = [];
+                    for (const o of i) {
+                        var r = this.M2t.UnsafeGetGridProxy(o);
+                        r && e.push(r.PlayRewardAnimAsync())
+                    }
+                    await Promise.all(e);
+                    var n = [];
+                    for (const h of i) {
+                        var a = this.qkt[h];
+                        n.push(a)
+                    }
+                    await this.Bmp()
+                }
+            } finally {
+                UiLayer_1.UiLayer.SetShowMaskLayer("DailyActivityView.TaskReward", !1)
+            }
+        }
     }
     w2t() {
         this.GetText(3).SetText("0"), this.I2t = ModelManager_1.ModelManager.DailyActivityModel.ActivityValue, this.GetText(2).SetText(this.I2t.toString()), this.E2t.Init()
@@ -105,11 +147,11 @@ class DailyActivityView extends UiTabViewBase_1.UiTabViewBase {
             var i = String(e[0]),
                 t = Number(e[1]);
             if ("Task" === i) {
-                var r = this.M2t.GetGridByDisplayIndex(t);
-                if (r) return [r, r]
+                var s = this.M2t.GetGridByDisplayIndex(t);
+                if (s) return [s, s]
             } else if ("Gift" === i) {
-                r = this.E2t.GetRewardItemByIndex(t);
-                if (r) return [r, r]
+                s = this.E2t.GetRewardItemByIndex(t);
+                if (s) return [s, s]
             }
         }
         Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 53, "聚焦引导extraParam项配置有误", ["configParams", e])

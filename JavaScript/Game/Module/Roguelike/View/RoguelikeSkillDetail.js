@@ -9,12 +9,12 @@ const UE = require("ue"),
     RoleLevelUpSuccessController_1 = require("../../RoleUi/RoleLevel/RoleLevelUpSuccessController"),
     ScrollingTipsController_1 = require("../../ScrollingTips/ScrollingTipsController"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
-    RoguelikeDefine_1 = require("../Define/RoguelikeDefine"),
     RoguelikeController_1 = require("../RoguelikeController");
 class RoguelikeSkillDetail extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.Data = void 0, this.Ilo = () => {
-            var e = ModelManager_1.ModelManager.InventoryModel?.GetItemCountByConfigId(RoguelikeDefine_1.SKILL_POINT_ID),
+            var e = ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId().SkillPoint,
+                e = ModelManager_1.ModelManager.InventoryModel?.GetItemCountByConfigId(e),
                 i = ModelManager_1.ModelManager.RoguelikeModel.RoguelikeSkillDataMap.get(this.Data.Id);
             if (e < (this.Data?.Consule[i] ?? 0)) ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Roguelike_Skill_Point_Not_Enough");
             else {
@@ -26,7 +26,7 @@ class RoguelikeSkillDetail extends UiPanelBase_1.UiPanelBase {
                             Title: "Text_ResonanceUnlockSuccess_Text",
                             TextList: [{
                                 TextId: e.BaseDesc,
-                                Params: e.Args.map(String)
+                                Params: e.Params
                             }]
                         };
                     RoleLevelUpSuccessController_1.RoleLevelUpSuccessController.OpenSuccessEffectView(e)
@@ -52,7 +52,8 @@ class RoguelikeSkillDetail extends UiPanelBase_1.UiPanelBase {
             [13, UE.UIItem],
             [14, UE.UIItem],
             [15, UE.UIText],
-            [16, UE.UIItem]
+            [16, UE.UIItem],
+            [17, UE.UITexture]
         ], this.BtnBindInfo = [
             [9, this.Ilo]
         ]
@@ -62,14 +63,18 @@ class RoguelikeSkillDetail extends UiPanelBase_1.UiPanelBase {
         this.Data = e;
         var i = ModelManager_1.ModelManager.RoguelikeModel.RoguelikeSkillDataMap.get(e.Id),
             t = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueTalentTreeDescConfig(e.Describe),
-            l = i >= e.Consule.length,
-            t = (this.SetSpriteByPath(t.TalentIcon, this.GetSprite(1), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.TalentName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "Text_LevelNumber_Text", i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t.BaseDesc, t.Args[i]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "Text_LevelNumber_Text", i + 1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), t.BaseDesc, t.Args[l ? i : i + 1]), ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId()),
-            s = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueCurrencyConfig(t.SkillPoint),
-            t = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeCurrency(t.SkillPoint),
-            e = e.Consule[i],
-            t = e <= t,
+            s = i >= e.Consule.length,
+            l = t.TalentIcon,
+            r = l.includes("Atlas"),
+            o = this.GetTexture(17),
+            a = (o.SetUIActive(!r), this.GetSprite(1)),
+            r = (a.SetUIActive(r), r ? this.SetSpriteByPath(l, a, !1) : this.SetTextureByPath(l, o), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.TalentName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "Text_LevelNumber_Text", i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t.BaseDesc, ...t.Params), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "Text_LevelNumber_Text", i + 1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), t.BaseDesc, ...t.Params), ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId()),
+            a = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueCurrencyConfig(r.SkillPoint),
+            l = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeCurrency(r.SkillPoint),
+            o = e.Consule[i],
+            t = o <= l,
             r = this.GetText(8);
-        r.SetText(e?.toString()), t ? r.SetChangeColor(!1, r.changeColor) : r.SetChangeColor(!0, r.changeColor), this.SetTextureByPath(s.IconSmall, this.GetTexture(12)), this.UpdateDetail(i, l)
+        r.SetText(o?.toString()), t ? r.SetChangeColor(!1, r.changeColor) : r.SetChangeColor(!0, r.changeColor), this.SetTextureByPath(a.IconSmall, this.GetTexture(12)), this.UpdateDetail(i, s)
     }
     UpdateDetail(e, i) {
         e < 0 ? (this.GetItem(2).SetUIActive(!1), this.GetItem(5).SetUIActive(!1), this.GetItem(16).SetUIActive(!1), this.GetButton(9).RootUIComp.SetUIActive(!1), this.GetItem(14).SetUIActive(!0), this.GetItem(13).SetUIActive(!1)) : 0 === e ? (this.GetItem(2).SetUIActive(!1), this.GetItem(5).SetUIActive(!1), this.GetItem(16).SetUIActive(!0), this.GetButton(9).RootUIComp.SetUIActive(!0), this.GetItem(14).SetUIActive(!1), this.GetItem(13).SetUIActive(!1)) : (this.GetItem(2).SetUIActive(!i), this.GetItem(5).SetUIActive(!i), this.GetItem(16).SetUIActive(!i), this.GetButton(9).RootUIComp.SetUIActive(!i), this.GetItem(14).SetUIActive(!1), this.GetItem(13).SetUIActive(i))

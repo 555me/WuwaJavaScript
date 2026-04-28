@@ -23,7 +23,7 @@ class ElementItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     PKt() {
         var t;
-        this.kao.Name ? this.GetText(1).ShowTextNew(this.kao.Name) : ((t = this.GetText(1)).SetChangeColor(this.kao.IsPreview, t.changeColor), t.SetText(this.kao.Count.toString())), this.Zao || (this.Zao = new CommonSelectItem_1.CommonElementItem, this.Zao.Update(this.kao.ElementId), this.Zao.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()).then(() => {
+        this.kao.Name ? this.GetText(1).ShowTextNew(this.kao.Name) : ((t = this.GetText(1)).SetChangeColor(this.kao.IsPreview, t.changeColor), t.SetText(this.kao.Count.toString())), this.Zao ? (this.Zao.Update(this.kao.ElementId), this.Zao.RefreshPanel()) : (this.Zao = new CommonSelectItem_1.CommonElementItem, this.Zao.Update(this.kao.ElementId), this.Zao.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()).then(() => {
             this.Zao?.RefreshPanel()
         }))
     }

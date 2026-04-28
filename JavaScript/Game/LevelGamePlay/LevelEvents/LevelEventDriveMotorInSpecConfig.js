@@ -47,8 +47,8 @@ class LevelEventDriveMotorInSpecConfig extends LevelGeneralBase_1.LevelEventBase
     }
     async cQf(e, t) {
         if (this.hic?.Valid) {
-            var i = this.hic.CheckGetComponent(248);
-            if (this.Xte = this.hic.CheckGetComponent(218), i && this.Xte) {
+            var i = this.hic.CheckGetComponent(250);
+            if (this.Xte = this.hic.CheckGetComponent(220), i && this.Xte) {
                 var o = e;
                 if (o.Duration < MathCommon_1.MathCommon.KindaSmallNumber) Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, "[DriveMotorInSpecConfig] params 配置问题", ["Duration", o.Duration]), this.FinishExecute(!1);
                 else {
@@ -78,7 +78,7 @@ class LevelEventDriveMotorInSpecConfig extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteNew(e, t) {
         var i, o = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-        o ? (i = o.Entity.CheckGetComponent(243)) && i.VehicleEntity?.Valid ? "Motorcycle" !== i.VehicleType ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, `[DriveMotorInSpecConfig] EVehicleType ${i.VehicleType}不是Motorcycle`, ["context", t], ["param", e]), this.FinishExecute(!1)) : LevelEventDriveMotorInSpecConfig.P6f.has(i.VehicleEntity.Id) ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, `[DriveMotorInSpecConfig] 摩托实体${i.VehicleEntity.Id}正在执行行为中`, ["context", t], ["param", e]), this.FinishExecute(!1)) : (this.hic = i.VehicleEntity, this.cQf(e, t)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, "[DriveMotorInSpecConfig] driveComp或者VehicleEntity 无效", ["driveComp", i], ["vehicleEntity", i?.VehicleEntity], ["context", t], ["param", e]), this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, "[DriveMotorInSpecConfig] playerActorComp 无效", ["characterActorComp", o], ["context", t], ["param", e]), this.FinishExecute(!1))
+        o ? (i = o.Entity.CheckGetComponent(245)) && i.VehicleEntity?.Valid ? "Motorcycle" !== i.VehicleType ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, `[DriveMotorInSpecConfig] EVehicleType ${i.VehicleType}不是Motorcycle`, ["context", t], ["param", e]), this.FinishExecute(!1)) : LevelEventDriveMotorInSpecConfig.P6f.has(i.VehicleEntity.Id) ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, `[DriveMotorInSpecConfig] 摩托实体${i.VehicleEntity.Id}正在执行行为中`, ["context", t], ["param", e]), this.FinishExecute(!1)) : (this.hic = i.VehicleEntity, this.cQf(e, t)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, "[DriveMotorInSpecConfig] driveComp或者VehicleEntity 无效", ["driveComp", i], ["vehicleEntity", i?.VehicleEntity], ["context", t], ["param", e]), this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, "[DriveMotorInSpecConfig] playerActorComp 无效", ["characterActorComp", o], ["context", t], ["param", e]), this.FinishExecute(!1))
     }
 }(exports.LevelEventDriveMotorInSpecConfig = LevelEventDriveMotorInSpecConfig).P6f = new Set;
 //# sourceMappingURL=LevelEventDriveMotorInSpecConfig.js.map

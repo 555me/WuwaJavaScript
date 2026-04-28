@@ -8,6 +8,7 @@ class WeeklyRogueRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMediu
     OnRefresh(e, o, t) {
         var r = e.GetDataId(),
             d = ModelManager_1.ModelManager.RoleSelectModel.GetRoleIndex(r),
+            i = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIndexInCurrentGamePlay(r),
             d = {
                 Type: 2,
                 ItemConfigId: r,
@@ -17,9 +18,10 @@ class WeeklyRogueRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMediu
                 Index: 0 < d ? d : void 0,
                 ElementId: e.GetRoleConfig().ElementId,
                 IsDisable: e.IsTrialRole(),
-                Data: e
+                Data: e,
+                SkillBranchIndex: -1 < i ? i : void 0
             },
-            e = (this.Apply(d), ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(r));
+            e = (this.SetUseFixedAsync(!0), this.Apply(d), ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(r));
         this.SetSelected(e, !0)
     }
     OnSelected(e) {

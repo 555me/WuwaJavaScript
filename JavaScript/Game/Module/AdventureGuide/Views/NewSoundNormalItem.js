@@ -19,7 +19,8 @@ class NewSoundNormalItem extends UiPanelBase_1.UiPanelBase {
             [2, UE.UIText],
             [3, UE.UIVerticalLayout],
             [4, UE.UIItem],
-            [5, UE.UIItem]
+            [5, UE.UIItem],
+            [6, UE.UIItem]
         ]
     }
     OnStart() {
@@ -39,7 +40,7 @@ class NewSoundNormalItem extends UiPanelBase_1.UiPanelBase {
             if (i.IsLock && !t) return this.SetTextureShowUntilLoaded(i.Conf.LockBigIcon, a), LguiUtil_1.LguiUtil.SetLocalTextNew(r, i.Conf.AttributesDescriptionUnlock), void this.B8e?.SetActive(!1);
             this.SetTextureShowUntilLoaded(i.Conf.BigIcon, a), LguiUtil_1.LguiUtil.SetLocalTextNew(r, i.Conf.InstanceSubTypeDescription)
         }
-        22 === i.Conf.Secondary && i.Conf.PhantomId && 0 !== i.Conf.PhantomId.length ? (this.B8e?.SetActive(!0), this.B8e?.RefreshByData(i.Conf.PhantomId)) : this.B8e?.SetActive(!1)
+        this.GetItem(6)?.SetUIActive(0 === (r?.text?.length ?? 0)), 22 === i.Conf.Secondary && i.Conf.PhantomId && 0 !== i.Conf.PhantomId.length ? (this.B8e?.SetActive(!0), this.B8e?.RefreshByData(i.Conf.PhantomId)) : this.B8e?.SetActive(!1)
     }
     Co_(e) {
         e = e.TracingList?.includes(e.DetectRecordData.Conf.Id) ?? !1;

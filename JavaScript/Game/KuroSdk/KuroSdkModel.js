@@ -8,13 +8,13 @@ const UE = require("ue"),
     AchievementAll_1 = require("../../Core/Define/ConfigQuery/AchievementAll"),
     PlayStationActivityConfigAll_1 = require("../../Core/Define/ConfigQuery/PlayStationActivityConfigAll"),
     PlayStationStaticActivityAll_1 = require("../../Core/Define/ConfigQuery/PlayStationStaticActivityAll"),
+    Protocol_1 = require("../../Core/Define/Net/Protocol"),
     ModelBase_1 = require("../../Core/Framework/ModelBase"),
     BaseConfigController_1 = require("../../Launcher/BaseConfig/BaseConfigController"),
     Platform_1 = require("../../Launcher/Platform/Platform"),
     PlatformSdkManagerNew_1 = require("../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
     EventDefine_1 = require("../Common/Event/EventDefine"),
     EventSystem_1 = require("../Common/Event/EventSystem"),
-    LocalStorageDefine_1 = require("../Common/LocalStorageDefine"),
     PublicUtil_1 = require("../Common/PublicUtil"),
     TimeUtil_1 = require("../Common/TimeUtil"),
     GameSettingsDefine_1 = require("../GameSettings/GameSettingsDefine"),
@@ -22,7 +22,6 @@ const UE = require("ue"),
     ControllerHolder_1 = require("../Manager/ControllerHolder"),
     ModelManager_1 = require("../Manager/ModelManager"),
     UiNavigationGlobalData_1 = require("../Module/UiNavigation/New/UiNavigationGlobalData"),
-    ServerStorageUtil_1 = require("../ServerStorage/ServerStorageUtil"),
     KuroSdkDefine_1 = require("./KuroSdkDefine"),
     KuroSdkReport_1 = require("./KuroSdkReport"),
     LAGUSANSBOLD = "LaguSansBold.otf",
@@ -213,12 +212,11 @@ class KuroSdkModel extends ModelBase_1.ModelBase {
         return this.jrd
     }
     Hrd() {
-        ServerStorageUtil_1.ServerStorageUtil.OverrideLocalStringToServerString(LocalStorageDefine_1.ELocalStoragePlayerKey.IntroductionVersion, 18);
-        var e = ModelManager_1.ModelManager.ServerStorageModel.Get(18).Get() ?? "";
+        var e = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_IntroductionVersion).Get() ?? "";
         this.jrd && this.jrd.version.toString() !== e.toString() ? this.IntroductionNoticeState = !0 : this.IntroductionNoticeState = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkIntroductionRedPointRefresh)
     }
     SaveCurrentClickIntroductionVersion() {
-        ModelManager_1.ModelManager.ServerStorageModel.Get(18).Set(this.jrd ? this.jrd.version.toString() : ""), this.IntroductionNoticeState = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkIntroductionRedPointRefresh)
+        ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_IntroductionVersion).Set(this.jrd ? this.jrd.version.toString() : ""), this.IntroductionNoticeState = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkIntroductionRedPointRefresh)
     }
     GetNoticePlatformId() {
         return Platform_1.Platform.IsAndroidPlatform() ? 2 : Platform_1.Platform.IsIOSPlatform() ? 3 : Platform_1.Platform.IsPs5Platform() ? 4 : Platform_1.Platform.IsMacPlatform() ? 5 : 1

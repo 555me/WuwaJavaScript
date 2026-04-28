@@ -49,6 +49,12 @@ let UiModelTagComponent = class UiModelTagComponent extends UiModelComponentBase
     ContainsTagById(e) {
         return this.Xte.ContainsTagById(e)
     }
+    AddTagListener(e, t) {
+        this.Xte.AddListener(e, t)
+    }
+    RemoveTagListener(e, t) {
+        this.Xte.RemoveListener(e, t)
+    }
 };
 UiModelTagComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(7)], UiModelTagComponent), exports.UiModelTagComponent = UiModelTagComponent;
 //# sourceMappingURL=UiModelTagComponent.js.map

@@ -23,9 +23,10 @@ class WheelTowerExitHandler extends InstanceDungeonExitHandlerBase_1.InstanceDun
         } else {
             const n = new ConfirmBoxDefine_1.ConfirmBoxDataNew(410);
             n.IsEscViewTriggerCallBack = !1, n.FunctionMap.set(1, () => {
-                ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.SetBanTimeStop(!1);
-                var e = ModelManager_1.ModelManager.WheelTowerModel.SelectedRound;
-                UiManager_1.UiManager.OpenView("WheelTowerPrepareView", e)
+                ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.SetBanTimeStop(!1), ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestEndChallenge(() => {
+                    var e = ModelManager_1.ModelManager.WheelTowerModel.SelectedRound;
+                    UiManager_1.UiManager.OpenView("WheelTowerPrepareView", e)
+                })
             }), n.FunctionMap.set(2, () => {
                 ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestSelectedRoundChallenge()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(n)

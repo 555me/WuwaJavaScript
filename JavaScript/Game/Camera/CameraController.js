@@ -196,7 +196,7 @@ class CameraController extends ControllerBase_1.ControllerBase {
         if (!(Time_1.Time.Now < this.Model.NextFindStartHideDistanceTime)) {
             this.Model.NextFindStartHideDistanceTime = Time_1.Time.Now + CameraParams_1.FIND_DITHER_START_HIDE_DISTANCE_PERIOD;
             var e, t = [];
-            ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(CameraParams_1.DITHER_START_HIDE_DISTANCE_THRESHOLD, 248, t), this.Model.CameraDitherStartHideDistance = this.FightCamera.LogicComponent.StartHideDistance;
+            ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(CameraParams_1.DITHER_START_HIDE_DISTANCE_THRESHOLD, 496, t), this.Model.CameraDitherStartHideDistance = this.FightCamera.LogicComponent.StartHideDistance;
             for (const a of t) a.Entity?.Active && (!(e = a.Entity.GetComponent(3)) || e.StartHideDistance <= this.Model.CameraDitherStartHideDistance || (this.Model.CameraDitherStartHideDistance = e.StartHideDistance))
         }
     }
@@ -217,7 +217,7 @@ class CameraController extends ControllerBase_1.ControllerBase {
         return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BeforeLoadMap, CameraController.SMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLoadMap, CameraController.yMe), super.OnClear()
     }
 }(exports.CameraController = CameraController).IsInCameraModeBlending = !1, CameraController.xie = (e, t) => {
-    t?.Valid && (t = t.Entity.GetComponent(218))?.Valid && t.RemoveTagAddOrRemoveListener(constrainAspectRatioGameplayTag, CameraController.cml), e?.Valid && (t = e.Entity.GetComponent(218))?.Valid && (t.AddTagAddOrRemoveListener(constrainAspectRatioGameplayTag, CameraController.cml), CameraController.uml(t.HasTag(constrainAspectRatioGameplayTag)))
+    t?.Valid && (t = t.Entity.GetComponent(220))?.Valid && t.RemoveTagAddOrRemoveListener(constrainAspectRatioGameplayTag, CameraController.cml), e?.Valid && (t = e.Entity.GetComponent(220))?.Valid && (t.AddTagAddOrRemoveListener(constrainAspectRatioGameplayTag, CameraController.cml), CameraController.uml(t.HasTag(constrainAspectRatioGameplayTag)))
 }, CameraController.cml = (e, t) => {
     CameraController.uml(t)
 }, CameraController.SMe = () => {

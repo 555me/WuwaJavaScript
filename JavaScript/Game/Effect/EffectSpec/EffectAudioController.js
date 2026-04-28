@@ -115,20 +115,27 @@ class EffectAudioController extends ControllerBase_1.ControllerBase {
         return new(o instanceof EffectModelAudio_1.default ? EffectModelInfo : EventModelInfo)(o)
     }
     static AddPlayEffectAudio(o, t, e, r, f, i) {
-        var l, o = EffectAudioController.bYu(o);
-        return t instanceof UE.Actor && o instanceof EffectModelInfo && o.Model?.EnableOcclusion ? this.PostAudioEventFromEffectModel(t, o.Model, r) : !(l = o.GetAudioEvent()) || 0 === l.length || EffectAudioController.CheckSpecialInstanceDungeonEvent(l) || EffectAudioController.CheckHitEffectCooldownTime(e, l) || EffectAudioController.X81(l) ? 0 : (e = ++EffectAudioController.b2c, t = {
+        var l = EffectAudioController.bYu(o);
+        if (!Info_1.Info.IsBuildShipping)
+            if (i) {
+                var n = t;
+                if (!n || "function" != typeof n.GetLocation) return Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[EffectAudioCtrl] AddPlayEffectAudio异常，Transform没有GetLocation方法", ["effectActor", t], ["type", typeof t], ["param", o]), 0;
+                var n = n.GetLocation();
+                if (!n || "number" != typeof n.X) return Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[EffectAudioCtrl] AddPlayEffectAudio异常，Transform没有X", ["effectActor", t], ["type", typeof t], ["param", o]), 0
+            } else if ("function" != typeof t.IsValid || "function" != typeof t.D_K2_GetActorLocation) return Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[EffectAudioCtrl] AddPlayEffectAudio异常，Actor没有D_K2_GetActorLocation", ["effectActor", t], ["type", typeof t], ["param", o]), 0;
+        return t instanceof UE.Actor && l instanceof EffectModelInfo && l.Model?.EnableOcclusion ? this.PostAudioEventFromEffectModel(t, l.Model, r) : !(n = l.GetAudioEvent()) || 0 === n.length || EffectAudioController.CheckSpecialInstanceDungeonEvent(n) || EffectAudioController.CheckHitEffectCooldownTime(e, n) || EffectAudioController.X81(n) ? 0 : (o = ++EffectAudioController.b2c, e = {
             ActorUid: 0,
             EffectActor: t,
             IsTransform: i,
             Callback: f
-        }, EffectAudioController.L2c.set(e, t), EffectAudioController.w2c.set(e, {
-            EffectModel: o,
+        }, EffectAudioController.L2c.set(o, e), EffectAudioController.w2c.set(o, {
+            EffectModel: l,
             Priority: r
-        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[EffectAudioCtrl] 加入待处理列表", ["EffectUid", e], ["AudioEvent", l]), e)
+        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[EffectAudioCtrl] 加入待处理列表", ["EffectUid", o], ["AudioEvent", n]), o)
     }
     static OnStopEffectAudio(o, t, e = !0) {
         var r;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[EffectAudioCtrl] Stop", ["EffectUid", o], ["Context", t]), EffectAudioController.ocC.has(o) ? this.ncC(o) : EffectAudioController.L2c.has(o) ? (EffectAudioController.L2c.delete(o), EffectAudioController.w2c.delete(o), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 42, "[EffectAudioCtrl] Audio还在待处理列表中就Stop了", ["EffectUid", o])) : EffectAudioController.MQe.has(o) ? (t = EffectAudioController.MQe.get(o), e && t.Callback && t.Callback(), e = t.ActorUid, EffectAudioController.I2c.has(e) ? (r = EffectAudioController.I2c.get(e)).EffectModel?.IsValid() ? (r.EffectUidList.delete(o), this.scC(t, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[EffectAudioCtrl][维护AudioMap] - DeleteAudioItem", ["ActorUid", e], ["EffectUid", o], ["AudioEvent", r.EffectModel.GetAudioEvent()], ["AudioCount", EffectAudioController.MQe.size - 1]), 0 === r.EffectUidList.size && ((t = r.EffectModel.GetAudioEvent()) && EffectAudioController.K6.has(t) && EffectAudioController.K6.delete(t), EffectAudioController.gTt(r), EffectAudioController.R2c(r, r.Priority), EffectAudioController.I2c.delete(e)), EffectAudioController.MQe.delete(o)) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[EffectAudioCtrl] EffectModel无效", ["ActorUid", e], ["EffectUid", o]) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[EffectAudioCtrl] ActorInfoMap没有指定ActorUid", ["ActorUid", e], ["EffectUid", o])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[EffectAudioCtrl] AudioInfoMap中不存在指定的Uid", ["EffectUid", o])
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[EffectAudioCtrl] Stop", ["EffectUid", o], ["Context", t]), EffectAudioController.SdC.has(o) ? this.MdC(o) : EffectAudioController.L2c.has(o) ? (EffectAudioController.L2c.delete(o), EffectAudioController.w2c.delete(o), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 42, "[EffectAudioCtrl] Audio还在待处理列表中就Stop了", ["EffectUid", o])) : EffectAudioController.MQe.has(o) ? (t = EffectAudioController.MQe.get(o), e && t.Callback && t.Callback(), e = t.ActorUid, EffectAudioController.I2c.has(e) ? (r = EffectAudioController.I2c.get(e)).EffectModel?.IsValid() ? (r.EffectUidList.delete(o), this.EdC(t, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[EffectAudioCtrl][维护AudioMap] - DeleteAudioItem", ["ActorUid", e], ["EffectUid", o], ["AudioEvent", r.EffectModel.GetAudioEvent()], ["AudioCount", EffectAudioController.MQe.size - 1]), 0 === r.EffectUidList.size && ((t = r.EffectModel.GetAudioEvent()) && EffectAudioController.K6.has(t) && EffectAudioController.K6.delete(t), EffectAudioController.gTt(r), EffectAudioController.R2c(r, r.Priority), EffectAudioController.I2c.delete(e)), EffectAudioController.MQe.delete(o)) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[EffectAudioCtrl] EffectModel无效", ["ActorUid", e], ["EffectUid", o]) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[EffectAudioCtrl] ActorInfoMap没有指定ActorUid", ["ActorUid", e], ["EffectUid", o])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[EffectAudioCtrl] AudioInfoMap中不存在指定的Uid", ["EffectUid", o])
     }
     static CheckInSpecialInstanceDungeon() {
         return ModelManager_1.ModelManager.GameModeModel?.InstanceDungeon?.MapConfigId === SPECIAL_MAP_ID
@@ -211,7 +218,7 @@ class EffectAudioController extends ControllerBase_1.ControllerBase {
     }
     static PostAudioEventFromEffectModel(o, t, e) {
         const r = ++EffectAudioController.b2c;
-        EffectAudioController.ocC.set(r, {
+        EffectAudioController.SdC.set(r, {
             AudioHandle: 0,
             EffectModel: t
         });
@@ -223,21 +230,21 @@ class EffectAudioController extends ControllerBase_1.ControllerBase {
             StopWhenOwnerDestroyed: !Info_1.Info.IsGameRunning(),
             CallbackMask: 1,
             CallbackHandler: (o, t) => {
-                l && 0 === o && EffectAudioController.ncC(r)
+                l && 0 === o && EffectAudioController.MdC(r)
             }
         });
-        return EffectAudioController.ocC.set(r, {
+        return EffectAudioController.SdC.set(r, {
             AudioHandle: l,
             EffectModel: t,
             AkComponent: f
         }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[EffectAudioCtrl][Audio事件] ---------- PostEvent FromEffectModel", ["Uid", r], ["AudioHandle", l], ["AudioEvent", i], ["EffectModel", t?.GetName()], ["EffectActor", o?.GetName()]), r
     }
-    static ncC(o) {
-        var t, e, r, f, i = EffectAudioController.ocC.get(o);
+    static MdC(o) {
+        var t, e, r, f, i = EffectAudioController.SdC.get(o);
         i && (t = i.AudioHandle, e = i.AkComponent, i = i.EffectModel, t && !i?.KeepAlive && AudioSystem_1.AudioSystem.ExecuteAction(t, 0, {
             TransitionDuration: i?.FadeOutTime,
             TransitionFadeCurve: i?.FadeOutCurve
-        }), r = i?.TrailingAudioEvent?.GetName(), f = i?.TrailingAudioEvent, r && f?.IsValid() && e && (f = new UE.TransformDouble(e.D_K2_GetComponentLocation()), AudioSystem_1.AudioSystem.PostEvent(r, f), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[EffectAudioCtrl][Audio事件] ---------- PostEvent TrailingAudioEvent", ["Uid", o], ["AudioHandle", t], ["AudioEvent", r], ["EffectModel", i?.GetName()], ["Location", f.GetLocation()]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[EffectAudioCtrl][Audio事件] ---------- StopEvent FromEffectModel", ["Uid", o], ["AudioHandle", t], ["EffectModel", i?.GetName()]), EffectAudioController.ocC.delete(o))
+        }), r = i?.TrailingAudioEvent?.GetName(), f = i?.TrailingAudioEvent, r && f?.IsValid() && e && (f = new UE.TransformDouble(e.D_K2_GetComponentLocation()), AudioSystem_1.AudioSystem.PostEvent(r, f), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[EffectAudioCtrl][Audio事件] ---------- PostEvent TrailingAudioEvent", ["Uid", o], ["AudioHandle", t], ["AudioEvent", r], ["EffectModel", i?.GetName()], ["Location", f.GetLocation()]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[EffectAudioCtrl][Audio事件] ---------- StopEvent FromEffectModel", ["Uid", o], ["AudioHandle", t], ["EffectModel", i?.GetName()]), EffectAudioController.SdC.delete(o))
     }
     static gTt(o) {
         var t;
@@ -246,7 +253,7 @@ class EffectAudioController extends ControllerBase_1.ControllerBase {
             TransitionFadeCurve: t.Model?.FadeOutCurve
         }), o.AudioHandle = 0) : (AudioSystem_1.AudioSystem.ExecuteAction(o.AudioHandle, 0), o.AudioHandle = 0), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[EffectAudioCtrl][Audio事件] ---------- StopEvent", ["ActorUid", o.ActorUid], ["AudioHandle", o.AudioHandle], ["EffectModel", o.EffectModel?.GetName()], ["EffectActor", o.Actor?.GetName()])
     }
-    static scC(t, e) {
+    static EdC(t, e) {
         var r = e.EffectModel,
             f = r?.Model?.TrailingAudioEvent?.GetName(),
             o = r?.Model?.TrailingAudioEvent;
@@ -274,5 +281,5 @@ class EffectAudioController extends ControllerBase_1.ControllerBase {
                 return o.toString()
         }
     }
-}(exports.EffectAudioController = EffectAudioController).IsTickEvenPausedInternal = !0, EffectAudioController.F2c = 0, EffectAudioController.b2c = 0, EffectAudioController.mie = 0, EffectAudioController.S2c = Transform_1.Transform.Create(Quat_1.Quat.Identity, Vector_1.Vector.ZeroVector, Vector_1.Vector.ZeroVector), EffectAudioController.I2c = new Map, EffectAudioController.MQe = new Map, EffectAudioController.K6 = new Map, EffectAudioController.A2c = Stats_1.Stat.Create("EffectAudioController.HandlePendingMap"), EffectAudioController.T2c = Stats_1.Stat.Create("EffectAudioController.UpdateLocationOffsets"), EffectAudioController.L2c = new Map, EffectAudioController.w2c = new Map, EffectAudioController.Y81 = new Map, EffectAudioController.D2c = new Map, EffectAudioController.B2c = new Map, EffectAudioController.x2c = [], EffectAudioController.U2c = 0, EffectAudioController.ocC = new Map;
+}(exports.EffectAudioController = EffectAudioController).IsTickEvenPausedInternal = !0, EffectAudioController.F2c = 0, EffectAudioController.b2c = 0, EffectAudioController.mie = 0, EffectAudioController.S2c = Transform_1.Transform.Create(Quat_1.Quat.Identity, Vector_1.Vector.ZeroVector, Vector_1.Vector.ZeroVector), EffectAudioController.I2c = new Map, EffectAudioController.MQe = new Map, EffectAudioController.K6 = new Map, EffectAudioController.A2c = Stats_1.Stat.Create("EffectAudioController.HandlePendingMap"), EffectAudioController.T2c = Stats_1.Stat.Create("EffectAudioController.UpdateLocationOffsets"), EffectAudioController.L2c = new Map, EffectAudioController.w2c = new Map, EffectAudioController.Y81 = new Map, EffectAudioController.D2c = new Map, EffectAudioController.B2c = new Map, EffectAudioController.x2c = [], EffectAudioController.U2c = 0, EffectAudioController.SdC = new Map;
 //# sourceMappingURL=EffectAudioController.js.map

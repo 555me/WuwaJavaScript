@@ -54,61 +54,61 @@ class FilterSettingController extends UiControllerBase_1.UiControllerBase {
     }
     static $cu() {
         var e = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache;
-        const r = new FilterSettingViewModel_1.FilterSettingViewModel;
-        return r.InitFilterIndex = ModelManager_1.ModelManager.MenuModel.GetFilterIndexByConfigId(e), this.Btu(e, r), r.OnHideClick = () => {
-            r.IsHideByClick = !r.IsHideByClick
-        }, r.OnResetClick = () => {
-            const n = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache;
-            var e = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(n);
+        const n = new FilterSettingViewModel_1.FilterSettingViewModel;
+        return n.InitFilterIndex = ModelManager_1.ModelManager.MenuModel.GetFilterIndexByConfigId(e), this.Btu(e, n), n.OnHideClick = () => {
+            n.IsHideByClick = !n.IsHideByClick
+        }, n.OnResetClick = () => {
+            const r = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache;
+            var e = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(r);
             e && e.forEach((e, t, i) => {
-                i[t] = this.GetFilterDefaultValue(n, t)
-            }), r.IntensityNormalized = this.GetFilterDefaultValue(n, 2), r.HorizontalNormalized = this.GetFilterDefaultValue(n, 0), r.VerticalNormalized = this.GetFilterDefaultValue(n, 1), r.IsSeniorParamRefresh = !0, this.ANd(r, n, e[0], e[1], e[2], e[3], e[4], e[5], e[6], e[7], e[8], e[9], e[10], e[11], e[12]), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("GlobalFilterFeatureResetTips"), r.IsFilterChanged = !0
-        }, r.OnConfirmClick = () => {
-            LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.FilterSettingId, ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.FilterSettingValues, ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("GlobalFilterFeatureUseTips"), r.IsApplyClicked = !0, ModelManager_1.ModelManager.MenuModel.IsEdited = !0
-        }, r.OnCloseClick = () => {
+                i[t] = this.GetFilterDefaultValue(r, t)
+            }), n.IntensityNormalized = this.GetFilterDefaultValue(r, 2), n.HorizontalNormalized = this.GetFilterDefaultValue(r, 0), n.VerticalNormalized = this.GetFilterDefaultValue(r, 1), n.IsSeniorParamRefresh = !0, this.ANd(n, r, e[0], e[1], e[2], e[3], e[4], e[5], e[6], e[7], e[8], e[9], e[10], e[11], e[12]), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("GlobalFilterFeatureResetTips"), n.IsFilterChanged = !0
+        }, n.OnConfirmClick = () => {
+            LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.FilterSettingId, ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.FilterSettingValues, ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("GlobalFilterFeatureUseTips"), n.IsApplyClicked = !0, ModelManager_1.ModelManager.MenuModel.IsEdited = !0
+        }, n.OnCloseClick = () => {
             var e;
-            r.IsFilterChanged && !r.IsApplyClicked ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(324)).FunctionMap.set(2, () => {
+            n.IsFilterChanged && !n.IsApplyClicked ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(324)).FunctionMap.set(2, () => {
                 this.CloseViewAndReturnWorld()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : this.CloseViewAndReturnWorld()
-        }, r.OnPadChanged = () => {
+        }, n.OnPadChanged = () => {
             var e, t;
-            !r.PadLock && (e = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache, t = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(e)) && (t[0] = r.HorizontalNormalized, t[1] = r.VerticalNormalized, this.pmu(r, e, t[0], t[1], t[2]), r.IsHideByPad = !0, r.IsFilterChanged = !0)
-        }, r.OnPadChangeStop = () => {
-            Info_1.Info.IsInGamepad() || (r.IsHideByPad = !1)
-        }, r.OnSliderChanged = () => {
+            !n.PadLock && (e = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache, t = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(e)) && (t[0] = n.HorizontalNormalized, t[1] = n.VerticalNormalized, this.pmu(n, e, t[0], t[1], t[2]), n.IsHideByPad = !0, n.IsFilterChanged = !0)
+        }, n.OnPadChangeStop = () => {
+            Info_1.Info.IsInGamepad() || (n.IsHideByPad = !1)
+        }, n.OnSliderChanged = () => {
             var e = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache,
                 t = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(e);
-            t && (t[2] = r.IntensityNormalized, this.pmu(r, e, t[0], t[1], t[2]), r.IsFilterChanged = !0)
-        }, r.OnSeniorSliderChanged = (e, t) => {
+            t && (t[2] = n.IntensityNormalized, this.pmu(n, e, t[0], t[1], t[2]), n.IsFilterChanged = !0)
+        }, n.OnSeniorSliderChanged = (e, t) => {
             var i = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache,
-                n = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(i);
-            n && (n[e] = t, this.ANd(r, i, n[0], n[1], n[2], n[3], n[4], n[5], n[6], n[7], n[8], n[9], n[10], n[11], n[12]), r.IsFilterChanged = !0)
-        }, r.OnViewBeforeCreate = () => {}, r.OnViewBeforeStart = () => {}, r.OnViewBeforeShow = e => {}, r.OnViewAfterHide = e => {}, r.OnViewDestroy = () => {
+                r = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(i);
+            r && (r[e] = t, this.ANd(n, i, r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9], r[10], r[11], r[12]), n.IsFilterChanged = !0)
+        }, n.OnViewBeforeCreate = () => {}, n.OnViewBeforeStart = () => {}, n.OnViewBeforeShow = e => {}, n.OnViewAfterHide = e => {}, n.OnViewDestroy = () => {
             ModelManager_1.ModelManager.MenuModel.CleanFilterCache()
-        }, r.OnDragBegin = () => {
+        }, n.OnDragBegin = () => {
             this.CameraComponent?.OnDragBegin()
-        }, r.OnDragEnded = () => {
+        }, n.OnDragEnded = () => {
             this.CameraComponent?.OnDragEnded()
-        }, r.OnDragMoved = e => {
+        }, n.OnDragMoved = e => {
             this.CameraComponent?.OnDragMoved(e)
-        }, r.OnInputUiMoveForward = (e, t) => {
+        }, n.OnInputUiMoveForward = (e, t) => {
             var i;
-            !Info_1.Info.IsInGamepad() || MathUtils_1.MathUtils.InRangeArray(t, [-this.Wgu, this.Wgu]) || void 0 === r.VerticalReal || r.IsHideByClick || r.IsOtherViewOpen ? (r.IsLeftStickVerticalMoved = !1, r.IsHideByPad = r.IsLeftStickHorizontalMoved) : (r.VerticalReal += t * this.Qgu, t = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache, (i = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(t)) && (i[1] = r.VerticalNormalized, this.pmu(r, t, i[0], i[1], i[2]), r.IsFilterChanged = !0), r.IsHideByPad = !0, r.IsLeftStickVerticalMoved = !0)
-        }, r.OnInputUiMoveRight = (e, t) => {
+            !Info_1.Info.IsInGamepad() || MathUtils_1.MathUtils.InRangeArray(t, [-this.Wgu, this.Wgu]) || void 0 === n.VerticalReal || n.IsHideByClick || n.IsOtherViewOpen ? (n.IsLeftStickVerticalMoved = !1, n.IsHideByPad = n.IsLeftStickHorizontalMoved) : (n.VerticalReal += t * this.Qgu, t = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache, (i = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(t)) && (i[1] = n.VerticalNormalized, this.pmu(n, t, i[0], i[1], i[2]), n.IsFilterChanged = !0), n.IsHideByPad = !0, n.IsLeftStickVerticalMoved = !0)
+        }, n.OnInputUiMoveRight = (e, t) => {
             var i;
-            !Info_1.Info.IsInGamepad() || MathUtils_1.MathUtils.InRangeArray(t, [-this.Wgu, this.Wgu]) || void 0 === r.HorizontalReal || r.IsHideByClick || r.IsOtherViewOpen ? (r.IsLeftStickHorizontalMoved = !1, r.IsHideByPad = r.IsLeftStickVerticalMoved) : (r.HorizontalReal += t * this.Qgu, t = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache, (i = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(t)) && (i[0] = r.HorizontalNormalized, this.pmu(r, t, i[0], i[1], i[2]), r.IsFilterChanged = !0), r.IsHideByPad = !0, r.IsLeftStickHorizontalMoved = !0)
-        }, r.OnInputUiLookUp = (e, t) => {
+            !Info_1.Info.IsInGamepad() || MathUtils_1.MathUtils.InRangeArray(t, [-this.Wgu, this.Wgu]) || void 0 === n.HorizontalReal || n.IsHideByClick || n.IsOtherViewOpen ? (n.IsLeftStickHorizontalMoved = !1, n.IsHideByPad = n.IsLeftStickVerticalMoved) : (n.HorizontalReal += t * this.Qgu, t = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache, (i = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(t)) && (i[0] = n.HorizontalNormalized, this.pmu(n, t, i[0], i[1], i[2]), n.IsFilterChanged = !0), n.IsHideByPad = !0, n.IsLeftStickHorizontalMoved = !0)
+        }, n.OnInputUiLookUp = (e, t) => {
             this.CameraComponent?.OnInputUiLookUp(e, t)
-        }, r.OnInputUiTurn = (e, t) => {
+        }, n.OnInputUiTurn = (e, t) => {
             this.CameraComponent?.OnInputUiTurn(e, t)
-        }, r.OnIndexChanged = e => {
+        }, n.OnIndexChanged = e => {
             e = ModelManager_1.ModelManager.MenuModel.GetFilterConfigIdByIndex(e);
-            this.Btu(e, r)
-        }, r.OnLeftArrowClick = () => {
-            r.IsFilterChanged = !0
-        }, r.OnRightArrowClick = () => {
-            r.IsFilterChanged = !0
-        }, r
+            this.Btu(e, n)
+        }, n.OnLeftArrowClick = () => {
+            n.IsFilterChanged = !0
+        }, n.OnRightArrowClick = () => {
+            n.IsFilterChanged = !0
+        }, n
     }
     static Btu(e, t) {
         ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache = e;
@@ -123,12 +123,12 @@ class FilterSettingController extends UiControllerBase_1.UiControllerBase {
     static SetDefaultFilterSetting() {
         UE.KuroGISystem.SetKuroAdvancedModeScreenFilter(GlobalData_1.GlobalData.World, FilterSettingById_1.configFilterSettingById.GetConfig(MenuDefine_1.FILTER_SETTING_DEFAULT_FILTER_ID).LogicIndex, MenuDefine_1.DEFAULT_FILTER_SETTING_VALUE, MenuDefine_1.DEFAULT_FILTER_SETTING_VALUE, MenuDefine_1.DEFAULT_FILTER_SETTING_INTENSITY_VALUE, MenuDefine_1.DEFAULT_FILTER_SENIOR_SETTING_VALUE, MenuDefine_1.DEFAULT_FILTER_SENIOR_SETTING_VALUE, MenuDefine_1.DEFAULT_FILTER_SENIOR_SETTING_VALUE, MenuDefine_1.DEFAULT_FILTER_SENIOR_SETTING_VALUE, MenuDefine_1.DEFAULT_FILTER_SENIOR_SETTING_VALUE, MenuDefine_1.DEFAULT_FILTER_SENIOR_SETTING_VALUE, MenuDefine_1.DEFAULT_FILTER_SENIOR_SETTING_VALUE, MenuDefine_1.DEFAULT_FILTER_SENIOR_SETTING_VALUE, MenuDefine_1.DEFAULT_FILTER_SENIOR_SETTING_VALUE, MenuDefine_1.DEFAULT_FILTER_SENIOR_SETTING_VALUE)
     }
-    static pmu(e, t, i, n, r) {
+    static pmu(e, t, i, r, n) {
         var a = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(t);
-        a ? this.ANd(e, t, i, n, r, a[3], a[4], a[5], a[6], a[7], a[8], a[9], a[10], a[11], a[12]) : Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 71, "未找到当前滤镜id相关的参数值", ["filterId", t])
+        a ? this.ANd(e, t, i, r, n, a[3], a[4], a[5], a[6], a[7], a[8], a[9], a[10], a[11], a[12]) : Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 71, "未找到当前滤镜id相关的参数值", ["filterId", t])
     }
-    static ANd(e, t, i, n, r, a, o, l, _, s, g, M, u, S, f) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 71, "设置全局滤镜值", ["filterId", t], ["horizontalNormalized", i], ["verticalNormalized", n], ["intensityNormalized", r], ["sharpenIntensity", a], ["brightness", o], ["contrast", l], ["colorTemperature", _], ["saturation", s], ["bloom", g], ["gamma", M], ["shadowIntensity", u], ["noiseIntensity", S], ["halation", f]), UE.KuroGISystem.SetKuroAdvancedModeScreenFilter(GlobalData_1.GlobalData.World, FilterSettingById_1.configFilterSettingById.GetConfig(t).LogicIndex, i, n, r, a, o, l, _, s, g, M, u, S, f)
+    static ANd(e, t, i, r, n, a, l, o, _, s, g, M, u, S, f) {
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 71, "设置全局滤镜值", ["filterId", t], ["horizontalNormalized", i], ["verticalNormalized", r], ["intensityNormalized", n], ["sharpenIntensity", a], ["brightness", l], ["contrast", o], ["colorTemperature", _], ["saturation", s], ["bloom", g], ["gamma", M], ["shadowIntensity", u], ["noiseIntensity", S], ["halation", f]), UE.KuroGISystem.SetKuroAdvancedModeScreenFilter(GlobalData_1.GlobalData.World, FilterSettingById_1.configFilterSettingById.GetConfig(t).LogicIndex, i, r, n, a, l, o, _, s, g, M, u, S, f)
     }
     static async CloseViewAndReturnWorld() {
         await this.OpenBlackScreen();
@@ -136,10 +136,10 @@ class FilterSettingController extends UiControllerBase_1.UiControllerBase {
         await UiManager_1.UiManager.NormalResetToViewAsync(e), await this.CloseBlackScreen()
     }
     static async OpenBlackScreen() {
-        await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(11, 3, .5)
+        await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(11, 3, "GraphicFilter", .5)
     }
     static async CloseBlackScreen() {
-        await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitCloseLoading(11, .5), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0)
+        await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitCloseLoading(11, "GraphicFilter", .5), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "GraphicFilter")
     }
     static GetFilterDefaultValue(e, t) {
         return 1 === e && 2 === t ? 1 : t <= 2 ? MenuDefine_1.DEFAULT_FILTER_SETTING_VALUE : MenuDefine_1.DEFAULT_FILTER_SENIOR_SETTING_VALUE
@@ -155,8 +155,8 @@ class FilterSettingController extends UiControllerBase_1.UiControllerBase {
             if (t) {
                 var i = t.get(e);
                 if (i)
-                    for (const n of MenuDefine_1.filterSettingParams)
-                        if (i[n] && i[n] !== this.GetFilterDefaultValue(e, n)) return !0
+                    for (const r of MenuDefine_1.filterSettingParams)
+                        if (i[r] && i[r] !== this.GetFilterDefaultValue(e, r)) return !0
             }
         }
         return !1

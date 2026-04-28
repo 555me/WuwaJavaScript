@@ -12,17 +12,17 @@ const EventDefine_1 = require("../../../../../../Common/Event/EventDefine"),
     ExtraEffectBase_1 = require("./ExtraEffectBase");
 class ConvertShieldAttribute extends ExtraEffectBase_1.BuffEffect {
     constructor() {
-        super(...arguments), this.UXo = void 0, this.AXo = 0, this.ine = CharacterAttributeTypes_1.EAttributeId.Proto_EAttributeType_None, this.PXo = 0, this.xXo = 0, this.wXo = 0, this.BXo = 0, this.bXo = 0, this.LHg = new Map, this.wHg = new Map, this.u$e = (t, e) => {
+        super(...arguments), this.UXo = void 0, this.AXo = 0, this.ine = CharacterAttributeTypes_1.EAttributeId.Proto_EAttributeType_None, this.PXo = 0, this.xXo = 0, this.wXo = 0, this.BXo = 0, this.bXo = 0, this.ijg = new Map, this.rjg = new Map, this.u$e = (t, e) => {
             this.qXo(t), this.GXo(t)
         }, this.yvi = () => {
-            var t = Array.from(this.wHg.keys()).map(t => t.Id);
+            var t = Array.from(this.rjg.keys()).map(t => t.Id);
             for (const r of BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(t, !0)) {
                 var e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(r)?.Entity;
-                e && this.PHg(e)
+                e && this.ojg(e)
             }
             for (const h of BaseBuffComponent_1.BaseBuffComponent.GetNewOrRemoveTeamEntityIds(t, !1)) {
                 var i, s = ModelManager_1.ModelManager.CharacterModel?.GetHandle(h)?.Entity;
-                s && ((i = this.wHg.get(s)) && EventSystem_1.EventSystem.RemoveWithTarget(s, EventDefine_1.EEventName.CharShieldChange, i), this.qXo(s), this.wHg.delete(s))
+                s && ((i = this.rjg.get(s)) && EventSystem_1.EventSystem.RemoveWithTarget(s, EventDefine_1.EEventName.CharShieldChange, i), this.qXo(s), this.rjg.delete(s))
             }
         }
     }
@@ -32,21 +32,21 @@ class ConvertShieldAttribute extends ExtraEffectBase_1.BuffEffect {
     }
     OnExecute() {}
     OnCreated() {
-        var t = this.ExactOwnerEntity.CheckGetComponent(223);
-        for (const e of t?.GetTargetComponents(80) ?? []) this.PHg(e.Entity);
+        var t = this.ExactOwnerEntity.CheckGetComponent(225);
+        for (const e of t?.GetTargetComponents(82) ?? []) this.ojg(e.Entity);
         t?.IsTeamBuffComponent() && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi)
     }
-    PHg(e) {
+    ojg(e) {
         var t = t => {
             this.u$e(e, t)
         };
-        EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharShieldChange, t), this.wHg.set(e, t), this.GXo(e)
+        EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharShieldChange, t), this.rjg.set(e, t), this.GXo(e)
     }
     GXo(i) {
         var s = this.UXo ? this.InstigatorEntity?.Entity : i;
         if (s) {
-            var s = s.CheckGetComponent(80),
-                r = i?.CheckGetComponent(184),
+            var s = s.CheckGetComponent(82),
+                r = i?.CheckGetComponent(186),
                 s = s?.GetShieldValue(this.AXo) ?? 0;
             let t = s >= this.xXo,
                 e = s;
@@ -55,25 +55,25 @@ class ConvertShieldAttribute extends ExtraEffectBase_1.BuffEffect {
             t && 0 !== s && (h = r?.AddModifier(this.ine ?? 0, {
                 Type: 0,
                 Value1: s
-            }) ?? 0, this.LHg.set(i, h))
+            }) ?? 0, this.ijg.set(i, h))
         }
     }
     qXo(t) {
-        var e = this.LHg.get(t);
-        e && t && (t.CheckGetComponent(184)?.RemoveModifier(this.ine ?? 0, e), this.LHg.delete(t))
+        var e = this.ijg.get(t);
+        e && t && (t.CheckGetComponent(186)?.RemoveModifier(this.ine ?? 0, e), this.ijg.delete(t))
     }
     OnRemoved() {
-        var t = this.ExactOwnerEntity.CheckGetComponent(223);
-        for (const h of t?.GetTargetComponents(80) ?? []) {
+        var t = this.ExactOwnerEntity.CheckGetComponent(225);
+        for (const h of t?.GetTargetComponents(82) ?? []) {
             var e = h.Entity,
-                i = this.wHg.get(e);
-            i && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.CharShieldChange, i), this.qXo(e), this.wHg.delete(e)
+                i = this.rjg.get(e);
+            i && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.CharShieldChange, i), this.qXo(e), this.rjg.delete(e)
         }
-        if (0 < this.wHg.size) {
+        if (0 < this.rjg.size) {
             CombatLog_1.CombatLog.Error("Buff", t?.Entity, "额外效果ConvertShieldAttribute有遗留的监听未释放");
-            for (var [s, r] of this.wHg) r && EventSystem_1.EventSystem.RemoveWithTarget(s, EventDefine_1.EEventName.CharShieldChange, r)
+            for (var [s, r] of this.rjg) r && EventSystem_1.EventSystem.RemoveWithTarget(s, EventDefine_1.EEventName.CharShieldChange, r)
         }
-        this.wHg.clear(), this.LHg.clear(), t?.IsTeamBuffComponent() && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi)
+        this.rjg.clear(), this.ijg.clear(), t?.IsTeamBuffComponent() && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi)
     }
 }
 exports.ConvertShieldAttribute = ConvertShieldAttribute;

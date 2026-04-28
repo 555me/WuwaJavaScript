@@ -5,8 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const Log_1 = require("../../../../../Core/Common/Log"),
     Quat_1 = require("../../../../../Core/Utils/Math/Quat"),
     Rotator_1 = require("../../../../../Core/Utils/Math/Rotator"),
-    Vector_1 = require("../../../../../Core/Utils/Math/Vector"),
     Transform_1 = require("../../../../../Core/Utils/Math/Transform"),
+    Vector_1 = require("../../../../../Core/Utils/Math/Vector"),
     MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
     MotorcycleRailMoveConfigs_1 = require("./MotorcycleRailMoveConfigs"),
     MotorcycleRailMoveDataBase_1 = require("./MotorcycleRailMoveDataBase"),
@@ -14,7 +14,7 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     MotorcycleRailMoveUtils_1 = require("./MotorcycleRailMoveUtils");
 class MotorcycleSimpleMoveToRailMoveData extends MotorcycleRailMoveDataBase_1.MotorcycleRailMoveDataBase {
     constructor(t, i) {
-        super("SimpleMoveToRail", t, i), this.MoveConfig = new MotorcycleRailMoveConfigs_1.MotorcycleRailMoveConfig, this.TargetSpline = void 0, this.MoveUpdater = void 0, this.MoveGetter = void 0, this._ae = Vector_1.Vector.Create(), this.Due = Vector_1.Vector.Create(), this.Anr = Vector_1.Vector.Create(), this.lwm = Quat_1.Quat.Create(), this._wm = Quat_1.Quat.Create(), this.Ql = 0, this.Cce = 0, this.I1e = Vector_1.Vector.Create(), this.cce = Rotator_1.Rotator.Create(), this.NCg = new MotorcycleRailMoveDefine_1.RailMoveContext, this.dHo = Vector_1.Vector.Create(), this.j1g = Rotator_1.Rotator.Create(), this.Xxg = Transform_1.Transform.Create(), this.UEf = !1, this.I8f = 0
+        super("SimpleMoveToRail", t, i), this.MoveConfig = new MotorcycleRailMoveConfigs_1.MotorcycleRailMoveConfig, this.TargetSpline = void 0, this.MoveUpdater = void 0, this.MoveGetter = void 0, this._ae = Vector_1.Vector.Create(), this.Due = Vector_1.Vector.Create(), this.Anr = Vector_1.Vector.Create(), this.lwm = Quat_1.Quat.Create(), this._wm = Quat_1.Quat.Create(), this.Ql = 0, this.Cce = 0, this.I1e = Vector_1.Vector.Create(), this.cce = Rotator_1.Rotator.Create(), this.NCg = new MotorcycleRailMoveDefine_1.RailMoveContext, this.dHo = Vector_1.Vector.Create(), this.j1g = Rotator_1.Rotator.Create(), this.Yxg = Transform_1.Transform.Create(), this.UEf = !1, this.I8f = 0
     }
     get zRf() {
         return this.MoveConfig.DirectlyEnterRailConfig
@@ -44,16 +44,16 @@ class MotorcycleSimpleMoveToRailMoveData extends MotorcycleRailMoveDataBase_1.Mo
             let t = this.NCg.SourceVel.DotProduct(i);
             (MathUtils_1.MathUtils.IsNearlyZero(t) || t < 0) && (t = this.T8f.DefaultMoveSpeed), t = MathUtils_1.MathUtils.Clamp(t, this.QRf.MinSpeed, this.QRf.MaxSpeed), i.Multiply(t, this.Anr), this.Ql = o / t
         }
-        var e, s, h = this.OwnerEntity.GetComponent(218);
+        var e, s, h = this.OwnerEntity.GetComponent(220);
         for ([e, s] of this.zRf.CommonConfig.ModifyVehicleTagsOnEnter) s ? h?.AddTag(e) : h?.RemoveTag(e);
         return !0
     }
     OnExit() {
-        var t, i, o = this.OwnerEntity.GetComponent(218);
+        var t, i, o = this.OwnerEntity.GetComponent(220);
         for ([t, i] of this.zRf.CommonConfig.ModifyVehicleTagsOnExit) i ? o?.AddTag(t) : o?.RemoveTag(t)
     }
     OnTick(t) {
-        this.TickUpdateMove(t), this.b8f(t), this.Yxg(), this.FRm()
+        this.TickUpdateMove(t), this.b8f(t), this.Jxg(), this.FRm()
     }
     GetVelocity(t) {
         return t.DeepCopy(this.Anr), !0
@@ -62,7 +62,7 @@ class MotorcycleSimpleMoveToRailMoveData extends MotorcycleRailMoveDataBase_1.Mo
         t = Math.min(this.Ql - this.Cce, t, this.T8f.MaxDeltaTimeForMoveUpdate);
         this.Cce += t, this.Anr.Multiply(this.Cce, this.I1e), this.I1e.AdditionEqual(this._ae), Quat_1.Quat.Slerp(this.lwm, this._wm, this.Cce / this.Ql, MathUtils_1.MathUtils.CommonTempQuat), MathUtils_1.MathUtils.CommonTempQuat.Rotator(this.cce)
     }
-    Yxg() {
+    Jxg() {
         var t, i;
         this.ojo.EnableBlockingCheck && this.UEf ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 39, "[MotorcycleSimpleMoveToRailMoveData] 检测到阻挡，不应用位移更新", ["BlockingTime", this.I8f], ["CurrentLocation", this.I1e]) : (t = this.dHo, i = this.GetVelocity(t), this.MoveUpdater?.(this.I1e, this.cce, i ? t : void 0, this.ojo.EnableBlockingCheck))
     }
@@ -71,7 +71,7 @@ class MotorcycleSimpleMoveToRailMoveData extends MotorcycleRailMoveDataBase_1.Mo
     }
     b8f(t) {
         var i, o;
-        this.ojo.EnableBlockingCheck && !this.IsFinishMove && (i = this.OwnerEntity.GetComponent(248), o = this.OwnerEntity.GetComponent(250), i && o && o.VehicleMovement) && (i = this.UEf, this.Xxg.Set(this.I1e, this.cce.Quaternion(), Vector_1.Vector.OneVectorProxy), this.UEf = !o.VehicleMovement.IsValidTransform(this.Xxg.ToUeTransform(), void 0), this.UEf ? (o = i ? Math.min(t, this.T8f.MaxDeltaTimeForMoveUpdate) : 0, this.I8f += o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 39, "[MotorcycleSimpleMoveToRailMoveData] Blocked", ["BlockingTime", this.I8f])) : this.I8f = 0)
+        this.ojo.EnableBlockingCheck && !this.IsFinishMove && (i = this.OwnerEntity.GetComponent(250), o = this.OwnerEntity.GetComponent(252), i && o && o.VehicleMovement) && (i = this.UEf, this.Yxg.Set(this.I1e, this.cce.Quaternion(), Vector_1.Vector.OneVectorProxy), this.UEf = !o.VehicleMovement.IsValidTransform(this.Yxg.ToUeTransform(), void 0), this.UEf ? (o = i ? Math.min(t, this.T8f.MaxDeltaTimeForMoveUpdate) : 0, this.I8f += o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 39, "[MotorcycleSimpleMoveToRailMoveData] Blocked", ["BlockingTime", this.I8f])) : this.I8f = 0)
     }
 }
 exports.MotorcycleSimpleMoveToRailMoveData = MotorcycleSimpleMoveToRailMoveData;

@@ -1,11 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(t, e, o, a) {
-    var i, n = arguments.length,
-        h = n < 3 ? e : null === a ? a = Object.getOwnPropertyDescriptor(e, o) : a;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(t, e, o, a);
+var __decorate = this && this.__decorate || function(t, e, a, o) {
+    var i, h = arguments.length,
+        n = h < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, a) : o;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, e, a, o);
     else
-        for (var s = t.length - 1; 0 <= s; s--)(i = t[s]) && (h = (n < 3 ? i(h) : 3 < n ? i(e, o, h) : i(e, o)) || h);
-    return 3 < n && h && Object.defineProperty(e, o, h), h
+        for (var s = t.length - 1; 0 <= s; s--)(i = t[s]) && (n = (h < 3 ? i(n) : 3 < h ? i(e, a, n) : i(e, a)) || n);
+    return 3 < h && n && Object.defineProperty(e, a, n), n
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
@@ -22,10 +22,10 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     ]);
 let BaseDeathComponent = class BaseDeathComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.IsDeadInternal = !1, this.MontageComponent = void 0, this.TimeScaleComponent = void 0, this.c2c = new Map, this.AOr = 0, this.u2c = new Map
+        super(...arguments), this.IsDeadInternal = !1, this.MontageComponent = void 0, this.TimeScaleComponent = void 0, this.c2c = new Map, this.AOr = 0, this.u2c = new Map, this.ymC = new Map, this.SmC = 0
     }
     OnStart() {
-        return this.MontageComponent = this.Entity.GetComponent(24), this.TimeScaleComponent = this.Entity.GetComponent(133), this.d2c(), !0
+        return this.MontageComponent = this.Entity.GetComponent(26), this.TimeScaleComponent = this.Entity.GetComponent(135), this.d2c(), !0
     }
     IsDead() {
         return this.IsDeadInternal
@@ -42,25 +42,58 @@ let BaseDeathComponent = class BaseDeathComponent extends EntityComponent_1.Enti
     GetDeathMontageName(t) {
         return deathMontagePathMap.get(t)
     }
-    PlayDeathMontageWithType(t, e, o, a) {
+    PlayDeathMontageWithType(t, e, a, o) {
         let i = void 0;
-        var n = this.u2c.get(t);
-        if (n && 0 < n.size) {
+        var h = this.u2c.get(t);
+        if (h && 0 < h.size) {
             let t = void 0;
-            for (t of n.values());
+            for (t of h.values());
             t && (i = this.MontageComponent?.CreateTaskWithName(t, void 0, e))
         } else {
-            var n = this.GetDeathMontage(t);
-            n && (i = this.MontageComponent?.CreateTaskWithMontage(n, void 0, e))
+            var h = this.GetDeathMontage(t);
+            h && (i = this.MontageComponent?.CreateTaskWithMontage(h, void 0, e))
         }
-        void 0 === i ? (n = deathMontagePathMap.get(t), CombatLog_1.CombatLog.Warn("Animation", this.Entity, "蒙太奇播放失败", ["montageType", t], ["path", n]), e?.(!0)) : (a && this.Entity.GetComponent(47)?.StartForceDisableAnimOptimization(6, !1), this.MontageComponent?.PlayMontageTaskWhenReady(i, 0, o))
+        void 0 === i ? (h = deathMontagePathMap.get(t), CombatLog_1.CombatLog.Warn("Animation", this.Entity, "蒙太奇播放失败", ["montageType", t], ["path", h]), e?.(!0)) : (o && this.Entity.GetComponent(49)?.StartForceDisableAnimOptimization(6, !1), this.MontageComponent?.PlayMontageTaskWhenReady(i, 0, a))
+    }
+    TryPlayDeathMontageWithTag(t, e, a) {
+        let o = void 0;
+        var i = this.Entity.GetComponent(220);
+        if (i && 0 < this.ymC.size)
+            for (const h of this.ymC.values())
+                if (i.HasTag(h.TagId)) {
+                    o = this.MontageComponent?.CreateTaskWithName(h.MontageName, void 0, t);
+                    break
+                } return void 0 !== o && (a && this.Entity.GetComponent(49)?.StartForceDisableAnimOptimization(6, !1), this.MontageComponent?.PlayMontageTaskWhenReady(o, 0, e), !0)
     }
     ReplaceDeathMontage(t, e) {
-        let o = this.u2c.get(t);
-        return o || this.u2c.set(t, o = new Map), o.set(++this.AOr, e), this.AOr
+        let a = this.u2c.get(t);
+        return a || this.u2c.set(t, a = new Map), a.set(++this.AOr, e), this.AOr
     }
     ResetDeathMontage(t) {
         for (const e of this.u2c.values()) e?.delete(t)
+    }
+    RegisterTagDeathMontage(t, e, a) {
+        var o = ++this.SmC;
+        return this.ymC.set(o, {
+            TagId: t,
+            TagName: e,
+            MontageName: a
+        }), o
+    }
+    UnregisterTagDeathMontage(t, e) {
+        for (var [a, o] of this.ymC.entries())
+            if (o.TagId === t && o.MontageName === e) {
+                this.ymC.delete(a);
+                break
+            } if (0 < this.ymC.size) {
+            var i = Array.from(this.ymC.values());
+            CombatLog_1.CombatLog.Error("StateMachine", this.Entity, "[DeathComponent]标签蒙太奇配置Map未正确清空,可能同时激活了多个状态机BindState:替换死亡动画_Tag", ["剩余数量", this.ymC.size.toString()]);
+            for (let t = 0; t < i.length; t++) {
+                var h = i[t];
+                CombatLog_1.CombatLog.Error("StateMachine", this.Entity, `[剩余配置${t+1}]`, ["TagId", h.TagId.toString()], ["TagName", h.TagName], ["MontageName", h.MontageName])
+            }
+            this.ymC.clear()
+        }
     }
     d2c() {
         for (var [t, e] of deathMontagePathMap.entries()) {
@@ -69,5 +102,5 @@ let BaseDeathComponent = class BaseDeathComponent extends EntityComponent_1.Enti
         }
     }
 };
-BaseDeathComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(15)], BaseDeathComponent), exports.BaseDeathComponent = BaseDeathComponent;
+BaseDeathComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(17)], BaseDeathComponent), exports.BaseDeathComponent = BaseDeathComponent;
 //# sourceMappingURL=BaseDeathComponent.js.map

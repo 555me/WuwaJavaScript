@@ -80,10 +80,10 @@ class TeleportController extends ControllerBase_1.ControllerBase {
         return !(e !== Protocol_1.Aki.Protocol.v4s.SL_ && e !== Protocol_1.Aki.Protocol.v4s.Xvs && e !== Protocol_1.Aki.Protocol.v4s.Proto_Fall || !ModelManager_1.ModelManager.AutoRunModel.IsInLogicTreeGmMode()) || !(e !== Protocol_1.Aki.Protocol.v4s.cVu || !ModelManager_1.ModelManager.PlotModel.IsInHighLevelPlot())
     }
     static OnInit() {
-        return Net_1.Net.Register(20975, this.AIo), Net_1.Net.Register(28782, this.Nkl), Net_1.Net.Register(18844, this.P$_), !0
+        return Net_1.Net.Register(19037, this.AIo), Net_1.Net.Register(27980, this.Nkl), Net_1.Net.Register(15793, this.P$_), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(20975), Net_1.Net.UnRegister(28782), Net_1.Net.UnRegister(18844), !0
+        return Net_1.Net.UnRegister(19037), Net_1.Net.UnRegister(27980), Net_1.Net.UnRegister(15793), !0
     }
     static OnTick(e) {
         var o = ModelManager_1.ModelManager.TeleportModel.TeleportContext;
@@ -94,7 +94,7 @@ class TeleportController extends ControllerBase_1.ControllerBase {
     }
     static async TeleportToPositionNoLoading(e, o, r, t = !0) {
         var a;
-        return Global_1.Global.BaseCharacter?.IsValid() ? ((a = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(243)?.IsDriver) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 79, "无加载传送: 传送时正在驾驶载具, 切换为载具传送接口", ["Reason", r]), e = {
+        return Global_1.Global.BaseCharacter?.IsValid() ? ((a = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(245)?.IsDriver) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 79, "无加载传送: 传送时正在驾驶载具, 切换为载具传送接口", ["Reason", r]), e = {
             ClientReason: r,
             TargetPosition: e,
             TargetRotation: o,
@@ -104,11 +104,11 @@ class TeleportController extends ControllerBase_1.ControllerBase {
     }
     static eNf() {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(1);
-        return !!e && !!e.Entity.CheckGetComponent(243).VehicleEntity
+        return !!e && !!e.Entity.CheckGetComponent(245).VehicleEntity
     }
     static Fkl(e, o, r, t) {
         var a, l = ModelManager_1.ModelManager.CreatureModel.GetEntity(e);
-        l?.Valid ? ((a = ControllerHolder_1.ControllerHolder.CharacterController.GetActorComponent(l)).SetActorRotation(r.ToUeRotator(), "ResetLocationForZRangeNotify"), a.MoveComp?.SetGravityDirectWithoutRotate(t), r = Vector_1.Vector.Create(o), (t = l.Entity.GetComponent(3)) ? t.FixBornLocation("ResetLocationForZRangeNotify", !0, r, !1, !0) : a.SetActorLocation(r.ToUeVector(), "ResetLocationForZRangeNotify", !1), a.MoveComp?.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy), l.Entity.GetComponent(72)?.ClearReplaySamples(), EventSystem_1.EventSystem.EmitWithTarget(l.Entity, EventDefine_1.EEventName.TeleportChangeLocation), Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 79, "传送载具：设置载具实体位置", ["CreatureDataId", l.CreatureDataId], ["PbDataId", l.PbDataId], ["EntityId", l.Entity.Id], ["Location", r.ToString()])) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 48, "传送载具：实体已无效", ["CreatureDataId", e])
+        l?.Valid ? ((a = ControllerHolder_1.ControllerHolder.CharacterController.GetActorComponent(l)).SetActorRotation(r.ToUeRotator(), "ResetLocationForZRangeNotify"), a.MoveComp?.SetGravityDirectWithoutRotate(t), r = Vector_1.Vector.Create(o), (t = l.Entity.GetComponent(3)) ? t.FixBornLocation("ResetLocationForZRangeNotify", !0, r, !1, !0) : a.SetActorLocation(r.ToUeVector(), "ResetLocationForZRangeNotify", !1), a.MoveComp?.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy), l.Entity.GetComponent(74)?.ClearReplaySamples(), EventSystem_1.EventSystem.EmitWithTarget(l.Entity, EventDefine_1.EEventName.TeleportChangeLocation), Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 79, "传送载具：设置载具实体位置", ["CreatureDataId", l.CreatureDataId], ["PbDataId", l.PbDataId], ["EntityId", l.Entity.Id], ["Location", r.ToString()])) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 48, "传送载具：实体已无效", ["CreatureDataId", e])
     }
     static OnLeaveLevel() {
         var e = ModelManager_1.ModelManager.TeleportModel.TeleportContext;
@@ -132,9 +132,9 @@ exports.TeleportController = TeleportController, (_a = TeleportController).JFf =
         GameCtx: e.cvs
     }))
 }, TeleportController.P$_ = o => {
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 45, "收到上线播放CG请求", ["Name", o.x$_]), LevelLoadingController_1.LevelLoadingController.OpenLoading(7, 2), ModelManager_1.ModelManager.GameModeModel.PlayTravelMp4 = !0, LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(18, 5, o.x$_, () => {
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 45, "收到上线播放CG请求", ["Name", o.x$_]), LevelLoadingController_1.LevelLoadingController.OpenLoading(7, 2), ModelManager_1.ModelManager.GameModeModel.PlayTravelMp4 = !0, LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(18, 5, void 0, o.x$_, () => {
         var e = Protocol_1.Aki.Protocol.D$_.create();
-        e.x$_ = o.x$_, o.x$_ || Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 45, "收到的CG名称不存在", ["Name", o.x$_]), Net_1.Net.Call(27769, e, e => {
+        e.x$_ = o.x$_, o.x$_ || Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 45, "收到的CG名称不存在", ["Name", o.x$_]), Net_1.Net.Call(21095, e, e => {
             e && e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 45, "播放CG完成请求失败", ["ErrorCode", e.Cvs]), ModelManager_1.ModelManager.TeleportModel.TeleportContext?.CgTeleportCompleted?.SetResult(!0), ModelManager_1.ModelManager.GameModeModel.VideoStartPromise?.SetResult(!0), LevelLoadingController_1.LevelLoadingController.CloseLoading(18), LevelLoadingController_1.LevelLoadingController.CloseLoading(7)
         })
     }, !1)

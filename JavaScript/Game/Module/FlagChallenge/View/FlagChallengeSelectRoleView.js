@@ -22,13 +22,13 @@ const UE = require("ue"),
     FlagChallengeStrongholdPanel_1 = require("./FlagChallengeStrongholdPanel");
 class FlagChallengeSelectRoleView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.OpenParam = void 0, this.LOe = 0, this.yq = 0, this.KsC = 0, this.zJa = void 0, this.QsC = void 0, this.adi = void 0, this.dsC = void 0, this.m0o = [], this.tFe = void 0, this.Hlo = (e, t) => {
+        super(...arguments), this.OpenParam = void 0, this.LOe = 0, this.yq = 0, this.faC = 0, this.zJa = void 0, this.gaC = void 0, this.adi = void 0, this.BsC = void 0, this.m0o = [], this.tFe = void 0, this.Hlo = (e, t) => {
             var i, r = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap,
                 o = new Array;
             for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++) !r.has(e) || (i = r.get(e)).IsTrialRole() || o.push(i);
             for (const a of e) o.includes(a) || o.push(a);
             this.Esi(o)
-        }, this.XsC = () => {
+        }, this.CaC = () => {
             return new FlagChallengeRoleCategoryItem_1.FlagChallengeRoleCategoryItem
         }, this.lPe = () => {
             this.CloseMe()
@@ -36,19 +36,19 @@ class FlagChallengeSelectRoleView extends UiViewBase_1.UiViewBase {
             var e = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetFormationHelpId();
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
         }, this.tWt = () => {
-            const e = this.lRC();
+            const e = this.Lsp();
             if (0 === e.length) ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("AtLeastOnePlayer");
             else {
                 const i = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetLevelConfig(this.yq);
                 var t;
                 e.length < EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(452)).FunctionMap.set(2, () => {
-                    ControllerHolder_1.ControllerHolder.FlagChallengeController.RequestChallenge(i.InstId, this.KsC, e)
-                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : ControllerHolder_1.ControllerHolder.FlagChallengeController.RequestChallenge(i.InstId, this.KsC, e)
+                    ControllerHolder_1.ControllerHolder.FlagChallengeController.RequestChallenge(i.InstId, this.faC, e)
+                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : ControllerHolder_1.ControllerHolder.FlagChallengeController.RequestChallenge(i.InstId, this.faC, e)
             }
         }, this.AYm = () => {
-            var e = [...this.A_C(), ...ModelManager_1.ModelManager.RoleModel.GetRoleIdList()];
+            var e = [...this.FuC(), ...ModelManager_1.ModelManager.RoleModel.GetRoleIdList()];
             const t = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet;
-            e = e.filter(e => !t.has(e)), e = [...this.lRC(), ...e];
+            e = e.filter(e => !t.has(e)), e = [...this.Lsp(), ...e];
             ControllerHolder_1.ControllerHolder.RoleController.OpenRoleMainViewByParam({
                 AgentType: 0,
                 RoleIdList: e,
@@ -74,11 +74,11 @@ class FlagChallengeSelectRoleView extends UiViewBase_1.UiViewBase {
                         break
                     }
             }
-            this.YsC()
-        }, this.JsC = () => {
+            this.paC()
+        }, this.vaC = () => {
             var e = new FlagChallengeFormationRoleItem_1.FlagChallengeFormationRoleItem;
-            return e.SetClickCallback(this.fmC), e
-        }, this.fmC = e => {
+            return e.SetClickCallback(this.CCC), e
+        }, this.CCC = e => {
             ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(e) && (this.b5t(e, 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeRoleSelectCategoryUpdate, e))
         }
     }
@@ -105,30 +105,30 @@ class FlagChallengeSelectRoleView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.vsC(), this.dsC = new FlagChallengeStrongholdPanel_1.FlagChallengeStrongholdPanel(this.LOe, this.KsC), await this.dsC.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())
+        this.NsC(), this.BsC = new FlagChallengeStrongholdPanel_1.FlagChallengeStrongholdPanel(this.LOe, this.faC), await this.BsC.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())
     }
     OnStart() {
         this.zJa = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.zJa.SetCloseCallBack(this.lPe);
-        ConfigManager_1.ConfigManager.FlagChallengeConfig.GetFormationHelpId() ? (this.zJa.SetHelpBtnActive(!0), this.zJa.SetHelpCallBack(this._ti)) : this.zJa.SetHelpBtnActive(!1), this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(12), this.JsC), this.YsC();
+        ConfigManager_1.ConfigManager.FlagChallengeConfig.GetFormationHelpId() ? (this.zJa.SetHelpBtnActive(!0), this.zJa.SetHelpCallBack(this._ti)) : this.zJa.SetHelpBtnActive(!1), this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(12), this.vaC), this.paC();
         var e = this.GetScrollViewWithScrollbar(1),
             t = this.GetItem(3).GetOwner(),
-            e = (this.QsC = new GenericScrollViewNew_1.GenericScrollViewNew(e, this.XsC, t), this.Esi(this.m0o), this.GetItem(4)),
+            e = (this.gaC = new GenericScrollViewNew_1.GenericScrollViewNew(e, this.CaC, t), this.Esi(this.m0o), this.GetItem(4)),
             t = (this.adi = new FilterSortEntrance_1.FilterSortEntrance(e, this.Hlo), this.adi.UpdateData(5, this.m0o), ModelManager_1.ModelManager.FlagChallengeModel.GetFixedLevel(this.LOe)),
             e = (this.GetArtText(11).SetText(t.toString()), ConfigManager_1.ConfigManager.FlagChallengeConfig.GetLevelConfig(this.yq)),
-            t = (this.GetText(7).ShowTextNew(e.Name), ConfigManager_1.ConfigManager.FlagChallengeConfig.GetStrongholdConfig(this.KsC));
+            t = (this.GetText(7).ShowTextNew(e.Name), ConfigManager_1.ConfigManager.FlagChallengeConfig.GetStrongholdConfig(this.faC));
         this.GetText(8).ShowTextNew(t.Name), this.GetText(10).ShowTextNew(t.MonsterDesc);
-        var e = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe).GetStrongholdData(this.KsC),
+        var e = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe).GetStrongholdData(this.faC),
             i = ModelManager_1.ModelManager.FlagChallengeModel.GetTotalLevel(this.LOe);
         this.GetItem(14).SetUIActive(!e.IsPass && i < t.RecommendLevel)
     }
     OnBeforeDestroy() {
-        var e = this.lRC();
+        var e = this.Lsp();
         ModelManager_1.ModelManager.FlagChallengeModel.SaveFormationInfo(this.LOe, new Set(e)), ModelManager_1.ModelManager.RoleSelectModel.ClearData()
     }
-    vsC() {
+    NsC() {
         var e = this.OpenParam;
-        this.LOe = e.ActivityId, this.yq = e.LevelId, this.KsC = e.StrongholdId, this.m0o = ModelManager_1.ModelManager.RoleModel.GetRoleDataList(), this.m0o.sort((e, t) => t.GetRoleConfig().Priority - e.GetRoleConfig().Priority);
-        const i = this.zsC(),
+        this.LOe = e.ActivityId, this.yq = e.LevelId, this.faC = e.StrongholdId, this.m0o = ModelManager_1.ModelManager.RoleModel.GetRoleDataList(), this.m0o.sort((e, t) => t.GetRoleConfig().Priority - e.GetRoleConfig().Priority);
+        const i = this.yaC(),
             r = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe).GetFormationInfo();
         r.forEach(t => {
             var e = this.m0o.find(e => e.GetRoleId() === t);
@@ -141,29 +141,29 @@ class FlagChallengeSelectRoleView extends UiViewBase_1.UiViewBase {
     }
     Esi(e) {
         var t = [];
-        const i = this.zsC();
+        const i = this.yaC();
         0 < i.length && ((r = new FlagChallengeRoleCategoryItem_1.FlagChallengeRoleCategoryItemData).CategoryType = 1, r.TitleKey = "Morale_32_Role_TempRole_Title", r.RoleList = i, r.CanSelectRole = this.nJf, r.OnSelectRole = this.b5t, t.push(r));
         var r = new FlagChallengeRoleCategoryItem_1.FlagChallengeRoleCategoryItemData;
-        r.CategoryType = 0, r.TitleKey = "Morale_32_Role_MyRole_Title", r.RoleList = e, r.CanSelectRole = this.nJf, r.OnSelectRole = this.b5t, t.push(r), this.QsC.RefreshByData(t, () => {
+        r.CategoryType = 0, r.TitleKey = "Morale_32_Role_MyRole_Title", r.RoleList = e, r.CanSelectRole = this.nJf, r.OnSelectRole = this.b5t, t.push(r), this.gaC.RefreshByData(t, () => {
             var e = 0 < i.length ? 1 : 0,
-                e = this.QsC.GetItemByKey(e);
-            e && this.QsC.ScrollTo(e)
+                e = this.gaC.GetItemByKey(e);
+            e && this.gaC.ScrollTo(e)
         })
     }
-    zsC() {
+    yaC() {
         const t = [];
-        var e = this.A_C();
+        var e = this.FuC();
         return e && e.forEach(e => {
             e = ConfigManager_1.ConfigManager.RoleConfig?.GetTrialRoleConfigByGroupId(e), e = ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(e.Id);
             e && t.push(e)
         }), t
     }
-    A_C() {
+    FuC() {
         var e = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetLevelConfig(this.yq).InstId,
             e = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(e);
         return (e = e && ConfigManager_1.ConfigManager.EditBattleTeamConfig?.GetFightFormationConfig(e.FightFormationId)) ? e.TrialRole : []
     }
-    YsC() {
+    paC() {
         var t = ModelManager_1.ModelManager.RoleSelectModel,
             i = [];
         for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++) {
@@ -176,7 +176,7 @@ class FlagChallengeSelectRoleView extends UiViewBase_1.UiViewBase {
         }
         this.tFe.RefreshByData(i)
     }
-    lRC() {
+    Lsp() {
         var t = [];
         for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++) {
             var i = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.get(e);

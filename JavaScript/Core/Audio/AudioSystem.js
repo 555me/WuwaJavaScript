@@ -12,7 +12,7 @@ const puerts_1 = require("puerts"),
     INVALID_PLAYING_ID = 0;
 
 function instanceOf(t, e) {
-    return t.IsValid() && "function" != typeof t.IsA && Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 56, "[Core.AudioSystem] 排查 Object.IsA 失效问题", ["object", t]), t.IsValid() && t.IsA(e.StaticClass()) && t.GetWorld()?.IsValid()
+    return t.IsValid() && "function" != typeof t.IsA && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 56, "[Core.AudioSystem] 排查 Object.IsA 失效问题", ["object", t]), t.IsValid() && t.IsA(e.StaticClass()) && t.GetWorld()?.IsValid()
 }
 
 function parseAudioEventPathInConfig(t) {
@@ -116,6 +116,11 @@ class AudioSystem {
         var o, t = this._8.get(t);
         if (t) return -1 === (o = UE.KuroAudioStatics.GetSourcePlayPosition(t)) && e && Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 31, "[Core.AudioSystem] GetSourcePlayPosition", ["playingId", t], ["position", o]), -1 === o ? void 0 : o;
         e && Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 31, "[Core.AudioSystem] GetSourcePlayPosition", ["playingId", t])
+    }
+    static GetSourcePlayPositionWithExtrapolation(t, e = !1) {
+        var o, t = this._8.get(t);
+        if (t) return -1 === (o = UE.AkGameplayStatics.GetSourcePlayPosition(t)) && e && Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 31, "[Core.AudioSystem] GetSourcePlayPosition", ["playingId", t], ["position", o]), -1 === o ? void 0 : o;
+        e && Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 31, "[Core.AudioSystem] GetSourcePlayPositionWithExtrapolation", ["playingId", t])
     }
     static SetSwitch(t, e, o) {
         this.h8.Enqueue(() => {

@@ -38,20 +38,20 @@ class ServerNotifyAssistant extends ControllerAssistantBase_1.ControllerAssistan
                 r = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(r);
             r ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 18, "服务器通知客户端做回退准备", ["treeConfigId", r.TreeConfigId]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreePrepareRollback, r.TreeConfigId), r.PrepareRollback(e.NEs, e.kEs)) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "服务器通知回退准备时：行为树不存在，1.检查本地配置是否正确 2.服务端检查协议下发顺序", ["treeId", e.C9n])
         }, this.z$t = e => {
-            (e.FEs || e.VEs) && (e = new DelayTask_1.DelayTask("OnBtRollbackStartNotify", void 0, () => (ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(2, 3), !0)), TaskSystem_1.TaskSystem.AddTask(e), TaskSystem_1.TaskSystem.Run())
+            (e.FEs || e.VEs) && (e = new DelayTask_1.DelayTask("OnBtRollbackStartNotify", void 0, () => (ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(2, 3, "BehaviorTreeRollbackNotify"), !0)), TaskSystem_1.TaskSystem.AddTask(e), TaskSystem_1.TaskSystem.Run())
         }, this.Z$t = e => {
             var r = MathUtils_1.MathUtils.LongToBigInt(e.C9n),
                 o = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(r);
             if (o) {
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 18, "服务器通知行为树回退", ["treeConfigId", o.TreeConfigId]);
                 var t = ModelManager_1.ModelManager.GeneralLogicTreeModel,
-                    n = o.IsTracking();
+                    i = o.IsTracking();
                 t.RemoveBehaviorTree(r, 1);
-                const i = t.CreateBehaviorTree(e.$Es);
-                n && (o.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay ? ModelManager_1.ModelManager.LevelPlayModel.SetTrackLevelPlayId(0) : i.SetTrack(!0));
-                t = new ActionTask_1.ActionTask("OnRollbackInfoNotify", () => (ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(2), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreePrepareRollbackFinish, i?.TreeConfigId ?? 0), !0));
+                const n = t.CreateBehaviorTree(e.$Es);
+                i && (o.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay ? ModelManager_1.ModelManager.LevelPlayModel.SetTrackLevelPlayId(0) : n.SetTrack(!0));
+                t = new ActionTask_1.ActionTask("OnRollbackInfoNotify", () => (ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(2, "BehaviorTreeRollbackNotify"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreePrepareRollbackFinish, n?.TreeConfigId ?? 0), !0));
                 TaskSystem_1.TaskSystem.AddTask(t), TaskSystem_1.TaskSystem.Run()
-            } else Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "收到服务器回退通知时：行为树不存在，1.检查本地配置是否正确 2.服务端检查协议下发顺序", ["treeId", r]), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(2)
+            } else Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "收到服务器回退通知时：行为树不存在，1.检查本地配置是否正确 2.服务端检查协议下发顺序", ["treeId", r]), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(2, "BehaviorTreeRollbackNotify")
         }, this.Ahl = e => {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnQuestRedDotStateChange, e.B5n)
         }, this.eYt = e => {
@@ -125,10 +125,10 @@ class ServerNotifyAssistant extends ControllerAssistantBase_1.ControllerAssistan
     }
     OnDestroy() {}
     OnRegisterNetEvent() {
-        Net_1.Net.Register(15582, this.X$t), Net_1.Net.Register(16899, this.$$t), Net_1.Net.Register(19876, this.Y$t), Net_1.Net.Register(16853, this.J$t), Net_1.Net.Register(27198, this.z$t), Net_1.Net.Register(26107, this.Z$t), Net_1.Net.Register(22761, this.eYt), Net_1.Net.Register(16820, this.iYt), Net_1.Net.Register(22515, this.oYt), Net_1.Net.Register(29401, this.rYt), Net_1.Net.Register(24196, this.nYt), Net_1.Net.Register(22508, this.sYt), Net_1.Net.Register(29058, this.uMa), Net_1.Net.Register(26988, this.Ahl)
+        Net_1.Net.Register(26330, this.X$t), Net_1.Net.Register(17363, this.$$t), Net_1.Net.Register(24634, this.Y$t), Net_1.Net.Register(19132, this.J$t), Net_1.Net.Register(22434, this.z$t), Net_1.Net.Register(15869, this.Z$t), Net_1.Net.Register(22661, this.eYt), Net_1.Net.Register(16264, this.iYt), Net_1.Net.Register(20574, this.oYt), Net_1.Net.Register(18798, this.rYt), Net_1.Net.Register(21397, this.nYt), Net_1.Net.Register(16512, this.sYt), Net_1.Net.Register(23779, this.uMa), Net_1.Net.Register(20449, this.Ahl)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(15582), Net_1.Net.UnRegister(16899), Net_1.Net.UnRegister(19876), Net_1.Net.UnRegister(16853), Net_1.Net.UnRegister(26107), Net_1.Net.UnRegister(22761), Net_1.Net.UnRegister(16820), Net_1.Net.UnRegister(22515), Net_1.Net.UnRegister(29401), Net_1.Net.UnRegister(24196), Net_1.Net.UnRegister(22508), Net_1.Net.UnRegister(29058), Net_1.Net.UnRegister(26988)
+        Net_1.Net.UnRegister(26330), Net_1.Net.UnRegister(17363), Net_1.Net.UnRegister(24634), Net_1.Net.UnRegister(19132), Net_1.Net.UnRegister(15869), Net_1.Net.UnRegister(22661), Net_1.Net.UnRegister(16264), Net_1.Net.UnRegister(20574), Net_1.Net.UnRegister(18798), Net_1.Net.UnRegister(21397), Net_1.Net.UnRegister(16512), Net_1.Net.UnRegister(23779), Net_1.Net.UnRegister(20449)
     }
     OpenSystemBoardResultRequest(e, r) {
         var o = ModelManager_1.ModelManager.PlayerInfoModel.GetId(),
@@ -137,8 +137,8 @@ class ServerNotifyAssistant extends ControllerAssistantBase_1.ControllerAssistan
                 j7n: e,
                 w5n: r
             });
-        Net_1.Net.Call(24916, o, e => {
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 26867, void 0, !1)
+        Net_1.Net.Call(28481, o, e => {
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 26157, void 0, !1)
         })
     }
 }

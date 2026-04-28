@@ -8,7 +8,6 @@ const UE = require("ue"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
-    LguiUtil_1 = require("../../Util/LguiUtil"),
     DynScrollView_1 = require("../../Util/ScrollView/DynScrollView"),
     StrengthUpgradeBarItem_1 = require("./StrengthUpgradeBarItem");
 class RoleLevelUpSuccessAttributeView extends UiViewBase_1.UiViewBase {
@@ -104,14 +103,13 @@ exports.RoleLevelUpSuccessAttributeView = RoleLevelUpSuccessAttributeView;
 class LevelShowItem extends UiPanelBase_1.UiPanelBase {
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
-            [0, UE.UIText],
-            [1, UE.UIText],
+            [0, UE.UIArtText],
+            [1, UE.UIArtText],
             [2, UE.UIItem]
         ]
     }
     Refresh(t, e, i, s) {
-        i = i ?? "Text_AddExp_Text";
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i, t.toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i, e.toString()), this.GetItem(2).SetUIActive(s ?? !1)
+        this.GetArtText(0).SetText(t.toString()), this.GetArtText(1).SetText(e.toString()), this.GetItem(2).SetUIActive(s ?? !1)
     }
 }
 class AttributeDynScrollItem extends UiPanelBase_1.UiPanelBase {

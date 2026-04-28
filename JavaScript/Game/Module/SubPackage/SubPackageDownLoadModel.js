@@ -45,51 +45,50 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase {
     }
     async InitSubPackageDownLoadItemUpdater() {
         if (!this.QFm && ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit()) {
-            this.GTf(), this.QFm = !0;
-            var n = [];
-            let o = [],
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "Start InitSubPackageDownLoadItemUpdater"), this.GTf(), this.QFm = !0;
+            var o = [],
+                e = [],
                 t = [];
-            for (const f of ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageList() ?? []) {
-                var i = f.Id;
-                let e = [];
-                if (this.jFm.has(i)) return void(e = this.jFm.get(i));
-                let r = !1;
-                var s = ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(i);
-                switch (s.Type) {
+            for (const u of ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageList() ?? []) {
+                var n = u.Id;
+                let r = [];
+                if (this.jFm.has(n)) return void(r = this.jFm.get(n));
+                let a = !1;
+                var i = ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(n);
+                switch (i.Type) {
                     case 1:
-                        [e, o, t] = await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateLoginPrepareUpdaters(), this.jFm.set(i, e);
                         break;
                     case 2:
-                        e.push(await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateMapBlockUpdater(i.toString(), s.Area, i)), this.jFm.set(i, e);
-                        for (const c of s.Area)
-                            if (o.includes(c)) {
-                                r = !0;
+                        r.push(await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateMapBlockUpdater(n.toString(), i.Area, n)), this.jFm.set(n, r);
+                        for (const c of i.Area)
+                            if (e.includes(c)) {
+                                a = !0;
                                 break
                             } break;
                     case 3:
                         if (VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo()) {
-                            var u = [];
-                            for (const d of ConfigManager_1.ConfigManager.SubPackageConfig.GetVideoDataByBranch(s.BelongBranch) ?? []) t.includes(d.CgId) || u.push(d.CgId);
-                            u.length <= 0 && (r = !0), e.push(await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateVideoUpdater(i.toString(), i, 6, u)), this.jFm.set(i, e)
+                            var s = [];
+                            for (const d of ConfigManager_1.ConfigManager.SubPackageConfig.GetVideoDataByBranch(i.BelongBranch) ?? []) t.includes(d.CgId) || s.push(d.CgId);
+                            s.length <= 0 && (a = !0), r.push(await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateVideoUpdater(n.toString(), n, 6, s)), this.jFm.set(n, r)
                         }
                         break;
                     case 4:
-                        VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() && (ModelManager_1.ModelManager.QuestResourceModel.CalcPrepareResource(), 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? e.push(await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateVideoUpdater(i.toString(), i, 3, [])) : e.push(await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateVideoUpdater(i.toString(), i, 4, [])), this.jFm.set(i, e));
+                        VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() && (ModelManager_1.ModelManager.QuestResourceModel.CalcPrepareResource(), 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? r.push(await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateVideoUpdater(n.toString(), n, 3, [])) : r.push(await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateVideoUpdater(n.toString(), n, 4, [])), this.jFm.set(n, r));
                         break;
                     default:
                         return
                 }
-                let a = !0;
-                for (const l of e)
-                    if (l.AddOnDownloadFinish(e => {
-                            this.OnDownloadFinish(e, l)
-                        }), !l.IsCompleteDownloaded()) {
-                        a = !1;
-                        break
-                    } var g = r || a ? 5 : 4;
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "SubPackage-InitSubPackageDownLoadItemUpdater", ["Id", s?.Id], ["isFinish", a], ["isKeyHave", r], ["state", g]), 1 === s.Type && (a || r) ? (this.KeyPackageState = g, n.push(...s.Area)) : 2 === s.Type && (a || r) && n.push(...s.Area), this.SetSubPackageDownLoadItemStateMap(i, g), r && this.KeyIncludeSubPackageList.push(s.Id)
+                if (1 === i.Type) this.KeyPackageState = 5;
+                else {
+                    let e = !0;
+                    for (const f of r) f.AddOnDownloadFinish(e => {
+                        this.OnDownloadFinish(e, f)
+                    }), f.IsCompleteDownloaded() || (e = !1);
+                    var g = a || e ? 5 : 4;
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "SubPackage-InitSubPackageDownLoadItemUpdater", ["Id", i?.Id], ["isFinish", e], ["isKeyHave", a], ["state", g]), 2 === i.Type && (e || a) && o.push(...i.Area), this.SetSubPackageDownLoadItemStateMap(n, g), a && this.KeyIncludeSubPackageList.push(i.Id)
+                }
             }
-            ControllerHolder_1.ControllerHolder.SubPackageController.SceneBlockSplitClientLoginPush(n)
+            ControllerHolder_1.ControllerHolder.SubPackageController.SceneBlockSplitClientLoginPush(o), Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 5, "Finish InitSubPackageDownLoadItemUpdater")
         }
     }
     GTf() {
@@ -98,13 +97,10 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase {
     async InitGameCoreUpdater() {
         var e = await ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateCoreUpdaters();
         let r = !0;
-        for (const a of e)
-            if (a.AddOnDownloadFinish(e => {
-                    this.OnDownloadFinish(e, a)
-                }), !a.IsCompleteDownloaded()) {
-                r = !1;
-                break
-            } this.jFm.set(SubPackageDefine_1.KEY_SUBPACKAGE_ID, e), this.KeyPackageState = r ? 5 : 4, this.SetSubPackageDownLoadItemStateMap(SubPackageDefine_1.KEY_SUBPACKAGE_ID, this.KeyPackageState)
+        for (const a of e) a.AddOnDownloadFinish(e => {
+            this.OnDownloadFinish(e, a)
+        }), a.IsCompleteDownloaded() || (r = !1);
+        this.jFm.set(SubPackageDefine_1.KEY_SUBPACKAGE_ID, e), this.KeyPackageState = r ? 5 : 4, this.SetSubPackageDownLoadItemStateMap(SubPackageDefine_1.KEY_SUBPACKAGE_ID, this.KeyPackageState)
     }
     GetSubPackageDownLoadItemUpdater(e) {
         var r = this.jFm.get(e);
@@ -301,6 +297,7 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase {
     }
     CheckGenderHaveSubPackage() {
         if (!ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit()) return !0;
+        this.UpdaterDownLoadSize(), this.UpdaterFinishState();
         var e, r, a, o = [];
         for ([e, r] of this.VFm) 5 !== r && ((a = ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(e)) && 4 === a.Type) && o.push(e);
         var t = o.length < 1;
@@ -353,6 +350,25 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase {
         e.FunctionMap.set(2, () => {
             ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView(), ControllerHolder_1.ControllerHolder.ReConnectController.Logout(ReconnectDefine_1.ELogoutReason.SubPackageNeedReLogin)
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(e)
+    }
+    GetCanCleanSceneIdList() {
+        if (!ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit()) return [];
+        var e = [];
+        const [r] = ResourceUpdateManager_1.ResourceDiffUpdaterManager.CheckCoreBlockAndVideo();
+        for (const a of ResourceUpdateManager_1.ResourceDiffUpdaterManager.GetDownLoadSubPackageTableAll() ?? []) 2 !== a.Type || a.Area.some(e => r.has(e)) || e.push(a.Id);
+        return e
+    }
+    GetCanCleanVideoSpace() {
+        var e = ModelManager_1.ModelManager.QuestNewModel.GetFinishQuestList(),
+            e = ResourceUpdateManager_1.ResourceDiffUpdaterManager.GetUnusedVideos(e);
+        return ResourceUpdateManager_1.ResourceDiffUpdaterManager.GetVideoResLocalSize(e)
+    }
+    GetAllCanClearSpace() {
+        var e = this.GetCanCleanSceneIdList();
+        let r = BigInt(0);
+        for (const a of e) r += this.GetSubPackageHaveDownLoadSpace(a);
+        e = this.GetCanCleanVideoSpace();
+        return r += e
     }
 }
 exports.SubPackageDownLoadModel = SubPackageDownLoadModel;

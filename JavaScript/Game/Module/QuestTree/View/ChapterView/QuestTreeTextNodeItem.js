@@ -13,7 +13,7 @@ const UE = require("ue"),
 class QuestTreeTextNodeItem extends QuestTreeNodeItemLoader_1.QuestTreeNodeItemBase {
     constructor() {
         super(...arguments), this.Pe = void 0, this.Loader = void 0, this.VDd = void 0, this.Type = 2, this.HierarchyIndex = 0, this.Hea = void 0, this.kqe = () => {
-            ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.SelectData(this.Pe), ControllerHolder_1.ControllerHolder.QuestTreeController.OpenNodeDetailView(this.Pe)
+            ModelManager_1.ModelManager.QuestTreeModel.ViewModelChapter.SelectData(this.Pe), ControllerHolder_1.ControllerHolder.QuestTreeController.ReportClickNode(this.Pe), ControllerHolder_1.ControllerHolder.QuestTreeController.OpenNodeDetailView(this.Pe)
         }, this.jDd = t => {
             t !== this.Pe ? this.GetExtendToggle(0).SetToggleState(0) : (this.GetExtendToggle(0).SetToggleState(1), this.LocateSelf())
         }, this.AOe = t => {
@@ -87,16 +87,16 @@ class QuestTreeTextNodeItem extends QuestTreeNodeItemLoader_1.QuestTreeNodeItemB
     owd(t) {
         this.nwd();
         var e = 1 === t.PreQuestNodes[0]?.Config.QuestType || 0 === t.PreQuestNodes.length;
-        this.GetItem(9).SetUIActive(!0), this.GetItem(10).SetUIActive(t.Config.SortOrder < 0), this.GetItem(11).SetUIActive(0 < t.Config.SortOrder && e && !t.BelongedNode), this.GetItem(12).SetUIActive(!!t.BelongedNode), this.GetItem(24).SetUIActive(t.IsInPredecessorUnion() && t.IsLastNodeOfPredecessorUnion() && 4 === t.State), this.GetItem(23).SetUIActive(t.IsInPredecessorUnion() && !t.IsFirstNodeOfPredecessorUnion() && !t.IsLastNodeOfPredecessorUnion() && 4 === t.State)
+        this.GetItem(9).SetUIActive(!0), this.GetItem(10).SetUIActive(t.Config.SortOrder < 0), this.GetItem(11).SetUIActive(0 < t.Config.SortOrder && e && !t.BelongedNode), this.GetItem(12).SetUIActive(!!t.BelongedNode), this.GetItem(24).SetUIActive(t.IsInPredecessorUnion() && t.IsLastNodeOfPredecessorUnion() && 0 !== t.NextQuestNode?.State && 4 === t.State), this.GetItem(23).SetUIActive(t.IsInPredecessorUnion() && !t.IsFirstNodeOfPredecessorUnion() && !t.IsLastNodeOfPredecessorUnion() && 0 !== t.NextQuestNode?.State && 4 === t.State)
     }
     async twd(t) {
-        var e = 1 === t.Config.NodeType ? this.GetItem(20) : this.GetItem(22);
-        return (1 === t.Config.NodeType ? this.GetItem(19) : this.GetItem(21)).SetUIActive(!0), e.SetUIActive(!0), this.Loader.LoadNodeItem(t, e)
+        var e;
+        if (0 !== t.State) return e = 1 === t.Config.NodeType ? this.GetItem(20) : this.GetItem(22), (1 === t.Config.NodeType ? this.GetItem(19) : this.GetItem(21)).SetUIActive(!0), e.SetUIActive(!0), this.Loader.LoadNodeItem(t, e)
     }
     async ewd(t) {
         let e = void 0,
             i = void 0;
-        return e = 1 === t.Config.NodeType ? (i = this.GetItem(15), this.GetItem(16)) : 2 === t.Config.NodeType ? (i = this.GetItem(17), this.GetItem(18)) : (i = this.GetItem(13), this.GetItem(14)), i.SetUIActive(!0), e.SetUIActive(!0), this.Loader.LoadNodeItem(t, e)
+        if (0 !== t.State) return e = 1 === t.Config.NodeType ? (i = this.GetItem(15), this.GetItem(16)) : 2 === t.Config.NodeType ? (i = this.GetItem(17), this.GetItem(18)) : (i = this.GetItem(13), this.GetItem(14)), i.SetUIActive(!0), e.SetUIActive(!0), this.Loader.LoadNodeItem(t, e)
     }
     nwd() {
         this.GetItem(10).SetUIActive(!1), this.GetItem(11).SetUIActive(!1), this.GetItem(12).SetUIActive(!1), this.GetItem(24).SetUIActive(!1), this.GetItem(23).SetUIActive(!1), this.GetItem(15).SetUIActive(!1), this.GetItem(16).SetUIActive(!1), this.GetItem(17).SetUIActive(!1), this.GetItem(18).SetUIActive(!1), this.GetItem(13).SetUIActive(!1), this.GetItem(14).SetUIActive(!1), this.GetItem(19).SetUIActive(!1), this.GetItem(20).SetUIActive(!1), this.GetItem(21).SetUIActive(!1), this.GetItem(22).SetUIActive(!1)

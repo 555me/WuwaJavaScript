@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.MenuScrollSettingButtonItem = void 0;
 const UE = require("ue"),
+    Log_1 = require("../../../../Core/Common/Log"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
     GameSettingsDefine_1 = require("../../../GameSettings/GameSettingsDefine"),
     GameSettingsDeviceRender_1 = require("../../../GameSettings/GameSettingsDeviceRender"),
@@ -47,8 +48,11 @@ class MenuScrollSettingButtonItem extends MenuScrollSettingBaseItem_1.MenuScroll
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), this.Data.FunctionName, ...this.Data.CustomTitleArgs ?? [])
     }
     ZGe() {
-        this.GetRootItem().SetUIActive(!0);
-        var t = MenuController_1.MenuController.GetTargetConfig(this.Data.FunctionId);
+        if (this.GetRootItem().SetUIActive(!0), !this.Data.GetEnable()) {
+            var t = this.Data.GetDisableOverrideText();
+            if (void 0 !== t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 95, "按钮使用禁用覆写文本", ["functionId", this.Data.FunctionId], ["overrideText", t]), void this.GetText(2).ShowTextNew(t)
+        }
+        t = MenuController_1.MenuController.GetTargetConfig(this.Data.FunctionId);
         this.Data.FunctionId === GameSettingsDefine_1.EFunction.RESOLUTION ? this.XBi(t) : this.SetButtonText(this.Data.OptionsNameList[t], t)
     }
     sxi() {
@@ -68,8 +72,8 @@ class MenuScrollSettingButtonItem extends MenuScrollSettingBaseItem_1.MenuScroll
     }
     SetButtonText(t, e, i = !1) {
         var s = this.Data.ButtonTextId,
-            n = this.GetText(2);
-        s ? n.ShowTextNew(s) : n.ShowTextNew(t ?? ""), i && this.FireSaveMenuChange(e)
+            r = this.GetText(2);
+        s ? r.ShowTextNew(s) : r.ShowTextNew(t ?? ""), i && this.FireSaveMenuChange(e)
     }
     SetInteractionActive(t) {
         this.p4e.SetEnableClick(t && this.Data.GetButtonEnable())

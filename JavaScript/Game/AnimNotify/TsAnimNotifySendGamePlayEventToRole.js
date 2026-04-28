@@ -11,7 +11,7 @@ class TsAnimNotifySendGamePlayEventToRole extends UE.KuroAnimNotify {
     Constructor() {}
     K2_Notify(e, t) {
         var r = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity;
-        return !!r && !!(r = r.GetComponent(17))?.Valid && (r.SendGameplayEventToActor(this.事件Tag), !0)
+        return !!r && !!(r = r.GetComponent(19))?.Valid && (r.SendGameplayEventToActor(this.事件Tag), !0)
     }
     GetNotifyName() {
         return "发送动画通知广播给主控角色"

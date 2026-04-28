@@ -1,11 +1,11 @@
 "use strict";
 var SceneItemDamageComponent_1, __decorate = this && this.__decorate || function(e, t, i, n) {
-    var o, s = arguments.length,
-        r = s < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, i) : n;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(e, t, i, n);
+    var o, r = arguments.length,
+        s = r < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, i) : n;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(e, t, i, n);
     else
-        for (var h = e.length - 1; 0 <= h; h--)(o = e[h]) && (r = (s < 3 ? o(r) : 3 < s ? o(t, i, r) : o(t, i)) || r);
-    return 3 < s && r && Object.defineProperty(t, i, r), r
+        for (var h = e.length - 1; 0 <= h; h--)(o = e[h]) && (s = (r < 3 ? o(s) : 3 < r ? o(t, i, s) : o(t, i)) || s);
+    return 3 < r && s && Object.defineProperty(t, i, s), s
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
@@ -14,6 +14,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     EntityComponent_1 = require("../../../Core/Entity/EntityComponent"),
     RegisterComponent_1 = require("../../../Core/Entity/RegisterComponent"),
     Vector_1 = require("../../../Core/Utils/Math/Vector"),
+    IComponent_1 = require("../../../UniverseEditor/Interface/IComponent"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../Common/Event/EventSystem"),
     LevelGamePlayController_1 = require("../../LevelGamePlay/LevelGamePlayController"),
@@ -31,7 +32,7 @@ let SceneItemDamageComponent = SceneItemDamageComponent_1 = class SceneItemDamag
         return this.Qdn = t || 100, this.Xdn = e.GetDurabilityValue(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 17, "初始化破坏组件完成", ["最大耐久度", this.Qdn], ["当前耐久度", this.Xdn], ["PbDataId", e.GetPbDataId()]), !0
     }
     OnStart() {
-        return this.Xln = this.Entity.GetComponent(165), this.Xln.RegisterComponent(this, this.Lo), this.$dn = e => {
+        return this.Xln = this.Entity.GetComponent(167), this.Xln.RegisterComponent(this, this.Lo), this.$dn = e => {
             this.Zln(e)
         }, EventSystem_1.EventSystem.AddWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData, this.$dn), this.Qlt = e => {
             this.Xdn !== e && (this.Xdn = e)
@@ -46,7 +47,7 @@ let SceneItemDamageComponent = SceneItemDamageComponent_1 = class SceneItemDamag
         } else if (ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam) return;
         var t = e.Attacker.GetComponent(1),
             i = SceneItemHitUtils_1.SceneItemHitUtils.CheckHitDataMatchPlayerAttack(e);
-        t?.Valid && i && (this.Xdn <= 0 || e.DamageId <= 0 || 0 < this.Xdn && ((t = this.Entity.GetComponent(0).GetBaseInfo()?.Category?.ControlMatchType) && "关卡.Common.被控物.爆裂鸣晶" === t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 31, "[爆裂鸣晶] ThrowDamageChangeRequest", ["Entity.Valid", this.Entity.Valid]), LevelGamePlayController_1.LevelGamePlayController.ThrowDamageChangeRequest(this.Entity.Id, e.DamageId)))
+        !t?.Valid || !i && !this.qmp() || this.Lo?.HitBullet && !SceneItemHitUtils_1.SceneItemHitUtils.CheckHitDataMatchBulletType(this.Lo.HitBullet, e, this.Entity) || this.Xdn <= 0 || e.DamageId <= 0 || 0 < this.Xdn && ((t = this.Entity.GetComponent(0).GetBaseInfo()?.Category?.ControlMatchType) && "关卡.Common.被控物.爆裂鸣晶" === t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 31, "[爆裂鸣晶] ThrowDamageChangeRequest", ["Entity.Valid", this.Entity.Valid]), LevelGamePlayController_1.LevelGamePlayController.ThrowDamageChangeRequest(this.Entity.Id, e.DamageId))
     }
     GetHitPoint() {
         var e = Vector_1.Vector.Create(this.Ydn),
@@ -57,6 +58,9 @@ let SceneItemDamageComponent = SceneItemDamageComponent_1 = class SceneItemDamag
     GetMaxDurablePoint() {
         return this.Qdn
     }
+    qmp() {
+        return this.Lo?.HitBullet?.Type === IComponent_1.EHitBulletType.PlayerOrThrenodianAttack
+    }
 };
-SceneItemDamageComponent = SceneItemDamageComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(159)], SceneItemDamageComponent), exports.SceneItemDamageComponent = SceneItemDamageComponent;
+SceneItemDamageComponent = SceneItemDamageComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(161)], SceneItemDamageComponent), exports.SceneItemDamageComponent = SceneItemDamageComponent;
 //# sourceMappingURL=SceneItemDamageComponent.js.map

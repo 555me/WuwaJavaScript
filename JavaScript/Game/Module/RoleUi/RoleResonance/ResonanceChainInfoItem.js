@@ -42,7 +42,8 @@ class ResonanceChainInfoItem extends UiPanelBase_1.UiPanelBase {
             [6, UE.UIItem],
             [7, UE.UIItem],
             [8, UE.UIText],
-            [9, UE.UIButtonComponent]
+            [9, UE.UIButtonComponent],
+            [11, UE.UISprite]
         ], this.BtnBindInfo = [
             [9, this.xpt]
         ]
@@ -61,7 +62,7 @@ class ResonanceChainInfoItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e = !1) {
         var t, i = ConfigManager_1.ConfigManager.RoleResonanceConfig.GetRoleResonanceById(this.Aco);
-        i && (t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.dFe), t = ModelManager_1.ModelManager.RoleModel.GetRoleResonanceState(t, i.GroupIndex), this.GetItem(5).SetUIActive(1 === t && !e), this.GetItem(6).SetUIActive(2 === t && !e), this.GetItem(7).SetUIActive(0 === t && !e), this.Pco.GetRootItem().SetUIActive(2 !== t && !e), this.GetItem(10).SetUIActive(2 !== t && !e), this.GetText(0).ShowTextNew(i.NodeName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.AttributesDescription, ...i.AttributesDescriptionParams), this.GetText(8).ShowTextNew(i.BgDescription), t = ModelManager_1.ModelManager.RoleModel.RedDotResonanceTabHoleCondition(this.dFe, i.GroupIndex), this.p9t.SetRedDotVisible(t), e || i.ActivateConsume.forEach((e, t) => {
+        i && (t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.dFe), t = ModelManager_1.ModelManager.RoleModel.GetRoleResonanceState(t, i.GroupIndex), this.Rpp(i.GroupIndex), this.GetItem(5).SetUIActive(1 === t && !e), this.GetItem(6).SetUIActive(2 === t && !e), this.GetItem(7).SetUIActive(0 === t && !e), this.Pco.GetRootItem().SetUIActive(2 !== t && !e), this.GetItem(10).SetUIActive(2 !== t && !e), this.GetText(0).ShowTextNew(i.NodeName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.AttributesDescription, ...i.AttributesDescriptionParams), this.GetText(8).ShowTextNew(i.BgDescription), t = ModelManager_1.ModelManager.RoleModel.RedDotResonanceTabHoleCondition(this.dFe, i.GroupIndex), this.p9t.SetRedDotVisible(t), e || i.ActivateConsume.forEach((e, t) => {
             var i = {
                     Type: 4,
                     ItemConfigId: t
@@ -74,6 +75,10 @@ class ResonanceChainInfoItem extends UiPanelBase_1.UiPanelBase {
     }
     Update(e, t, i = !1) {
         this.dFe = e, this.Aco = t, this.Refresh(i)
+    }
+    Rpp(e) {
+        e = "SP_DeviceNum" + e, e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);
+        this.SetSpriteByPath(e, this.GetSprite(11), !0)
     }
     GetResonanceId() {
         return this.Aco

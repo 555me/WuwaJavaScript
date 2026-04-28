@@ -82,7 +82,7 @@ class FightPhotoOptionPanel extends UiPanelBase_1.UiPanelBase {
     }
     Jzd(e) {
         var i, t;
-        0 === this.Xzd.length && (i = CommonParamById_1.configCommonParamById.GetIntConfig("FightPhotoHideMonsterDistance"), ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(i, 96, this.Xzd));
+        0 === this.Xzd.length && (i = CommonParamById_1.configCommonParamById.GetIntConfig("FightPhotoHideMonsterDistance"), ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(i, 192, this.Xzd));
         for (const o of this.Xzd) o.Valid && o.Entity?.Valid && o.Entity.Active !== e && (e ? (t = this.Yzd.get(o)) && (o.Entity.Enable(t, "FightPhotoOptionPanel.OnHideMonsterToggleClick"), this.Yzd.delete(o)) : (t = o.Entity.Disable("[FightPhotoOptionPanel.OnHideMonsterToggleClick] state为false"), this.Yzd.set(o, t)))
     }
     GetGuideUiItemAndUiItemForShowEx(e) {

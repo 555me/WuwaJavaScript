@@ -9,7 +9,7 @@ class EntityHeadIconItem extends UiPanelBase_1.UiPanelBase {
         super(...arguments), this.EntityId = 0, this.EntityHandle = void 0, this.PawnHeadInfoComponent = void 0, this.HeadDialogVisible = !1
     }
     InitEntityId(e) {
-        this.EntityId = e, this.EntityHandle = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e), this.PawnHeadInfoComponent = this.EntityHandle?.Entity?.GetComponent(87)
+        this.EntityId = e, this.EntityHandle = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e), this.PawnHeadInfoComponent = this.EntityHandle?.Entity?.GetComponent(89)
     }
     Update() {
         this.RefreshAlpha()

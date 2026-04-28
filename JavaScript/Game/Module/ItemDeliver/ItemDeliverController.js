@@ -16,16 +16,16 @@ const Protocol_1 = require("../../../Core/Define/Net/Protocol"),
 class ItemDeliverController extends UiControllerBase_1.UiControllerBase {
     static HandInItemRequest(e, r, t) {
         var o, a;
-        6 !== e.Type ? t && t(!1) : (o = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeOwnerId(e.TreeIncId), (a = Protocol_1.Aki.Protocol.nJn.create()).d9n = o, a.C9n = MathUtils_1.MathUtils.BigIntToLong(e.TreeIncId), a.b5n = e.NodeId, a.k9n = r, Net_1.Net.Call(23866, a, e => {
-            e ? e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 22019), t && t(!1)) : t && t(!0) : t && t(!1)
+        6 !== e.Type ? t && t(!1) : (o = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeOwnerId(e.TreeIncId), (a = Protocol_1.Aki.Protocol.nJn.create()).d9n = o, a.C9n = MathUtils_1.MathUtils.BigIntToLong(e.TreeIncId), a.b5n = e.NodeId, a.k9n = r, Net_1.Net.Call(22209, a, e => {
+            e ? e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 24584), t && t(!1)) : t && t(!0) : t && t(!1)
         }))
     }
     static ItemUseRequest(e, r, t, o) {
         if (1 !== e.Type) o && o(!1);
         else {
             const a = Protocol_1.Aki.Protocol._ns.create();
-            a.m9n = 1, a.L8n = r, a.m9n = t, Net_1.Net.Call(28810, a, e => {
-                e ? e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 28732), o && o(!1)) : (o && o(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDeliveryProps, a.L8n)) : o && o(!1)
+            a.m9n = 1, a.L8n = r, a.m9n = t, Net_1.Net.Call(17046, a, e => {
+                e ? e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 24455), o && o(!1)) : (o && o(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDeliveryProps, a.L8n)) : o && o(!1)
             })
         }
     }

@@ -30,8 +30,8 @@ class ActivityRoleGiveController extends ActivityControllerBase_1.ActivityContro
     }
     static TrackMoonActivityRewardRequest() {
         var e = new Protocol_1.Aki.Protocol.Im_;
-        e.w6n = ActivityRoleGiveController.CurrentActivityId, Log_1.Log.CheckInfo() && Log_1.Log.Info("MoonChasing", 34, "TrackMoonActivityRewardRequest", ["ActivityId:", ActivityRoleGiveController.CurrentActivityId]), Net_1.Net.Call(20173, e, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27266) : (e = ActivityRoleGiveController.GetCurrentActivityData()) && (e.IsGetReward = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ActivityRoleGiveController.CurrentActivityId), Log_1.Log.CheckInfo()) && Log_1.Log.Info("MoonChasing", 34, "TrackMoonActivityRewardResponse", ["ActivityId:", ActivityRoleGiveController.CurrentActivityId])
+        e.w6n = ActivityRoleGiveController.CurrentActivityId, Log_1.Log.CheckInfo() && Log_1.Log.Info("MoonChasing", 34, "TrackMoonActivityRewardRequest", ["ActivityId:", ActivityRoleGiveController.CurrentActivityId]), Net_1.Net.Call(17124, e, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17740) : (e = ActivityRoleGiveController.GetCurrentActivityData()) && (e.IsGetReward = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ActivityRoleGiveController.CurrentActivityId), Log_1.Log.CheckInfo()) && Log_1.Log.Info("MoonChasing", 34, "TrackMoonActivityRewardResponse", ["ActivityId:", ActivityRoleGiveController.CurrentActivityId])
         })
     }
     static GetCurrentActivityData() {

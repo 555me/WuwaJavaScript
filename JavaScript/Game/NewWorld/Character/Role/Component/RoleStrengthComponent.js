@@ -30,14 +30,14 @@ let RoleStrengthComponent = class RoleStrengthComponent extends EntityComponent_
                     return void this.EmptyStrengthPunish();
                 case CharacterUnifiedStateTypes_1.ECharPositionState.Air:
                     var i;
-                    return this.HBr.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Glide && (i = this.Entity.GetComponent(64)).Valid && i.ExitGlideState("Strength"), void this.EmptyStrengthPunish();
+                    return this.HBr.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Glide && (i = this.Entity.GetComponent(66)).Valid && i.ExitGlideState("Strength"), void this.EmptyStrengthPunish();
                 case CharacterUnifiedStateTypes_1.ECharPositionState.Water:
                     this.Qhc()
             }
         }, this.Qhc = () => {
-            this.HBr.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Water || this.Xte?.HasTag(400631093) || ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Id !== this.Entity.Id || FormationAttributeController_1.FormationAttributeController.GetValue(1) < exports.STRENGTH_TOLERANCE && this.Entity.CheckGetComponent(204)?.Drowning()
+            this.HBr.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Water || this.Xte?.HasTag(400631093) || ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Id !== this.Entity.Id || FormationAttributeController_1.FormationAttributeController.GetValue(1) < exports.STRENGTH_TOLERANCE && this.Entity.CheckGetComponent(206)?.Drowning()
         }, this.QTl = (t, e) => {
-            this.u1t?.GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() && e && this.HBr?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar && this.Entity.GetComponent(64)?.ExitSoarState(3, "Strength")
+            this.u1t?.GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() && e && this.HBr?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar && this.Entity.GetComponent(66)?.ExitSoarState(3, "Strength")
         }, this.Wqr = (t, e) => {
             this.HBr.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Water && this.Hte.IsMoveAutonomousProxy && this.NewMoveStateStrengthDecrease(e)
         }, this.frn = t => {
@@ -61,7 +61,7 @@ let RoleStrengthComponent = class RoleStrengthComponent extends EntityComponent_
         }, this.Nkr = t => {}
     }
     OnStart() {
-        return this.Hte = this.Entity.CheckGetComponent(3), this.$zo = this.Entity.CheckGetComponent(185), this.Xte = this.Entity.CheckGetComponent(218), this.HBr = this.Entity.CheckGetComponent(186), this.u1t = this.Entity.CheckGetComponent(0), this.Crn = -1, this.vrn(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.Wqr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.Kqr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharSwimStrengthChanged, this.frn), FormationAttributeController_1.FormationAttributeController.AddThresholdListener(1, this.grn, 0, 0, "Strength.RoleStrengthComponent"), FormationAttributeController_1.FormationAttributeController.AddThresholdListener(10, this.QTl, 0, 0, "Strength.RoleStrengthComponent"), this.Xte?.AddTagAddOrRemoveListener(400631093, this.Qhc), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.Nkr), !0
+        return this.Hte = this.Entity.CheckGetComponent(3), this.$zo = this.Entity.CheckGetComponent(187), this.Xte = this.Entity.CheckGetComponent(220), this.HBr = this.Entity.CheckGetComponent(188), this.u1t = this.Entity.CheckGetComponent(0), this.Crn = -1, this.vrn(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.Wqr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.Kqr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharSwimStrengthChanged, this.frn), FormationAttributeController_1.FormationAttributeController.AddThresholdListener(1, this.grn, 0, 0, "Strength.RoleStrengthComponent"), FormationAttributeController_1.FormationAttributeController.AddThresholdListener(10, this.QTl, 0, 0, "Strength.RoleStrengthComponent"), this.Xte?.AddTagAddOrRemoveListener(400631093, this.Qhc), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.Nkr), !0
     }
     OnEnd() {
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.Wqr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.Kqr), FormationAttributeController_1.FormationAttributeController.RemoveThresholdListener(1, this.grn), FormationAttributeController_1.FormationAttributeController.RemoveThresholdListener(10, this.QTl), this.Xte?.RemoveTagAddOrRemoveListener(400631093, this.Qhc), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.Nkr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharSwimStrengthChanged, this.frn), !0
@@ -103,5 +103,5 @@ let RoleStrengthComponent = class RoleStrengthComponent extends EntityComponent_
         }
     }
 };
-RoleStrengthComponent.ForbidStrengthRecoveryTimeExtra = .5, RoleStrengthComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(108)], RoleStrengthComponent), exports.RoleStrengthComponent = RoleStrengthComponent;
+RoleStrengthComponent.ForbidStrengthRecoveryTimeExtra = .5, RoleStrengthComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(110)], RoleStrengthComponent), exports.RoleStrengthComponent = RoleStrengthComponent;
 //# sourceMappingURL=RoleStrengthComponent.js.map

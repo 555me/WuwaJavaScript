@@ -48,6 +48,7 @@ class UiViewBase extends UiPanelBase_1.UiPanelBase {
     OnAfterPlayStartSequence() {}
     OnBeforePlayCloseSequence() {}
     async OnPlayingCloseSequenceAsync() {}
+    async OnPlayingHideSequenceAsync() {}
     OnCheckIfNeedScene() {
         return !0
     }
@@ -186,7 +187,7 @@ class UiViewBase extends UiPanelBase_1.UiPanelBase {
         this.Hur && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "界面在首次打开时已经执行了Hide逻辑,Show逻辑不生效", ["ViewName", this.Info.Name], ["ComponentId", this.ComponentId]), this.OpenPromise?.SetResult(!0))
     }
     async OnHideAsyncImplementImplement() {
-        GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelPerformanceSeqLimit(this.Info.Name), this.Info.IsFullScreen && UE.LGUIBPLibrary.SetIsFullScreenUIRendering(this.GetRootActor(), this.jur), this.WaitToDestroy || (this.LastHide ? (this.LastHide = !1, this.OnBeforePlayCloseSequence(), await Promise.all([this.icr(), this.OnPlayingCloseSequenceAsync()])) : await this.zur(this.UiViewSequence.HideSequenceName)), await this.ReleaseScene()
+        GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelPerformanceSeqLimit(this.Info.Name), this.Info.IsFullScreen && UE.LGUIBPLibrary.SetIsFullScreenUIRendering(this.GetRootActor(), this.jur), this.WaitToDestroy || (this.LastHide ? (this.LastHide = !1, this.OnBeforePlayCloseSequence(), await Promise.all([this.icr(), this.OnPlayingCloseSequenceAsync()])) : await Promise.all([this.OCp(), this.OnPlayingHideSequenceAsync()])), await this.ReleaseScene()
     }
     OnHideAsyncImplementImplementCompatible() {
         GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelPerformanceSeqLimit(this.Info.Name), this.Info.IsFullScreen && UE.LGUIBPLibrary.SetIsFullScreenUIRendering(this.GetRootActor(), this.jur), this.LastHide ? (this.LastHide = !1, this.OnBeforePlayCloseSequence(), this.Jur(this.UiViewSequence.CloseSequenceName)) : this.Jur(this.UiViewSequence.HideSequenceName), this.ReleaseScene()
@@ -209,6 +210,10 @@ class UiViewBase extends UiPanelBase_1.UiPanelBase {
     }
     async icr() {
         var e = this.UiViewSequence.CloseSequenceName;
+        e && await this.zur(e)
+    }
+    async OCp() {
+        var e = this.UiViewSequence.HideSequenceName;
         e && await this.zur(e)
     }
     DeleteCloseSequence() {

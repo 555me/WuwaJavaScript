@@ -6,7 +6,7 @@ const LevelGamePlayUtils_1 = require("../../LevelGamePlayUtils"),
     LevelGeneralBase_1 = require("../../LevelGeneralBase");
 class LevelEventModifyActorMaterialParamBySplineProgress extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, l) {
-        l = LevelGamePlayUtils_1.LevelGamePlayUtils.GetEntityHandle(void 0, l)?.Entity?.CheckGetComponent(174);
+        l = LevelGamePlayUtils_1.LevelGamePlayUtils.GetEntityHandle(void 0, l)?.Entity?.CheckGetComponent(176);
         l && l.HandleModifyActorMaterialParamBySplineProgress(e)
     }
 }

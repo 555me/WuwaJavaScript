@@ -254,7 +254,7 @@ class PlotTextCommonLogic {
     }
     SZi() {
         var t;
-        this.PlotItem.SetUIActive(!0), this.CurrentContent.Type && "Talk" !== this.CurrentContent.Type || "InnerVoice" === this.CurrentContent.Style?.Type ? (this.LineItem.SetUIActive(!1), this.NpcName.SetUIActive(!1), this.NpcTitle.SetUIActive(!1)) : (this.LineItem.SetUIActive(!0), t = PublicUtil_1.PublicUtil.GetConfigTextByTable(0, this.uZi.Id), StringUtils_1.StringUtils.IsEmpty(t) ? this.NpcName.SetUIActive(!1) : (this.NpcName.SetUIActive(!0), this.NpcName.SetText(t)), t = PublicUtil_1.PublicUtil.GetConfigTextByTable(1, this.uZi.Id), StringUtils_1.StringUtils.IsEmpty(t) ? this.NpcTitle.SetUIActive(!1) : (this.NpcTitle.SetUIActive(!0), this.NpcTitle.SetText(t)))
+        this.PlotItem.SetUIActive(!0), "LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.SubtitleLevel && ModelManager_1.ModelManager.PlotModel.IsUsingNewLevelBStyle() ? (this.NpcName.SetUIActive(!1), this.NpcTitle.SetUIActive(!1), this.LineItem.SetUIActive(!1)) : this.CurrentContent.Type && "Talk" !== this.CurrentContent.Type || "InnerVoice" === this.CurrentContent.Style?.Type ? (this.LineItem.SetUIActive(!1), this.NpcName.SetUIActive(!1), this.NpcTitle.SetUIActive(!1)) : (this.LineItem.SetUIActive(!0), t = PublicUtil_1.PublicUtil.GetConfigTextByTable(0, this.uZi.Id), StringUtils_1.StringUtils.IsEmpty(t) ? this.NpcName.SetUIActive(!1) : (this.NpcName.SetUIActive(!0), this.NpcName.SetText(t)), t = PublicUtil_1.PublicUtil.GetConfigTextByTable(1, this.uZi.Id), StringUtils_1.StringUtils.IsEmpty(t) ? this.NpcTitle.SetUIActive(!1) : (this.NpcTitle.SetUIActive(!0), this.NpcTitle.SetText(t)))
     }
     yZi() {
         if ("NoTextItem" === this.CurrentContent.Type) this.PlotContent.SetUIActive(!1);

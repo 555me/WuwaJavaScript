@@ -29,12 +29,12 @@ const UE = require("ue"),
     UiTimeDilation_1 = require("../../../../Ui/Base/UiTimeDilation");
 class GuessJokerGamePlayView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.xUf = 0, this.lqe = void 0, this.pLf = void 0, this.vLf = void 0, this.yLf = void 0, this.SLf = void 0, this.MLf = void 0, this.X$f = void 0, this.Y$f = void 0, this.ELf = new Map, this.zuu = new Map, this.Txg = void 0, this.OXg = void 0, this.TLf = void 0, this.bLf = void 0, this.Qvg = 0, this.EDg = void 0, this.IDg = new Map, this.TDg = new Map, this.zOg = void 0, this.O5g = void 0, this.bDg = e => {
+        super(...arguments), this.xUf = 0, this.lqe = void 0, this.pLf = void 0, this.vLf = void 0, this.yLf = void 0, this.SLf = void 0, this.MLf = void 0, this.X$f = void 0, this.Y$f = void 0, this.ELf = new Map, this.zuu = new Map, this.Txg = void 0, this.EYg = void 0, this.TLf = void 0, this.bLf = void 0, this.Qvg = 0, this.EDg = void 0, this.IDg = new Map, this.TDg = new Map, this.zOg = void 0, this.l8g = void 0, this.bDg = e => {
             var i = this.IDg.get(e);
             i && (i(), this.IDg.delete(e))
         }, this.Wpu = (e, i) => {
             "LevelChange" === e && "LevelChange" === i && this.UpdateRoundNumber()
-        }, this.xNg = () => {
+        }, this.XNg = () => {
             this.Y$f?.SetClickEnable(!1), this.ShowFlipCoinEffect(!1, () => {
                 this.ShowInitialRoundTip(!0, () => {
                     ModelManager_1.ModelManager.GuessJokerGamePlayModel.ChangeState(4)
@@ -130,7 +130,7 @@ class GuessJokerGamePlayView extends UiViewBase_1.UiViewBase {
         this.xUf = this.OpenParam;
         var e = [],
             i = this.GetItem(0);
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, e.push(this.lqe.CreateThenShowByActorAsync(i.GetOwner())), this.lqe.SetCloseCallBack(this.dV1), this.pLf = new GuessJokerHeadItem_1.GuessJokerHeadItem, e.push(this.pLf.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), this.vLf = new GuessJokerHeadItem_1.GuessJokerHeadItem, e.push(this.vLf.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), this.SLf = new GuessJokerSkillItem_1.GuessJokerSkillItem, this.SLf?.BindClickCallback(this.xLf), e.push(this.SLf.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())), this.MLf = new GuessJokerSkillItem_1.GuessJokerSkillItem, this.MLf?.BindClickCallback(this.BLf), e.push(this.MLf.CreateThenShowByActorAsync(this.GetItem(13).GetOwner())), this.X$f = new GuessJokerSkillActivateItem_1.GuessJokerSkillActivateItem, e.push(this.X$f.CreateByActorAsync(this.GetItem(17).GetOwner())), this.Y$f = new GuessJokerCoinFlipItem_1.GuessJokerCoinFlipItem, this.Y$f.SetClickCallback(this.xNg), this.Y$f.SetClickEnable(!1), e.push(this.Y$f.CreateByActorAsync(this.GetItem(18).GetOwner())), await Promise.all(e), await this.kLf(), await this.qLf(), this.EDg = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.EDg.BindSequenceCloseEvent(this.bDg), this.RootActor.OnSequencePlayEvent.Bind(this.Wpu), this.zOg = new GuessJokerDialogLogic_1.GuessJokerDialogLogic, this.zOg.InitData({
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, e.push(this.lqe.CreateThenShowByActorAsync(i.GetOwner())), this.lqe.SetCloseCallBack(this.dV1), this.pLf = new GuessJokerHeadItem_1.GuessJokerHeadItem, e.push(this.pLf.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), this.vLf = new GuessJokerHeadItem_1.GuessJokerHeadItem, e.push(this.vLf.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), this.SLf = new GuessJokerSkillItem_1.GuessJokerSkillItem, this.SLf?.BindClickCallback(this.xLf), e.push(this.SLf.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())), this.MLf = new GuessJokerSkillItem_1.GuessJokerSkillItem, this.MLf?.BindClickCallback(this.BLf), e.push(this.MLf.CreateThenShowByActorAsync(this.GetItem(13).GetOwner())), this.X$f = new GuessJokerSkillActivateItem_1.GuessJokerSkillActivateItem, e.push(this.X$f.CreateByActorAsync(this.GetItem(17).GetOwner())), this.Y$f = new GuessJokerCoinFlipItem_1.GuessJokerCoinFlipItem, this.Y$f.SetClickCallback(this.XNg), this.Y$f.SetClickEnable(!1), e.push(this.Y$f.CreateByActorAsync(this.GetItem(18).GetOwner())), await Promise.all(e), await this.kLf(), await this.qLf(), this.EDg = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.EDg.BindSequenceCloseEvent(this.bDg), this.RootActor.OnSequencePlayEvent.Bind(this.Wpu), this.zOg = new GuessJokerDialogLogic_1.GuessJokerDialogLogic, this.zOg.InitData({
             GetDialogText: e => {
                 if (1 === e) return this.GetText(34)
             },
@@ -244,7 +244,7 @@ class GuessJokerGamePlayView extends UiViewBase_1.UiViewBase {
         this.Y$f?.SetClickEnable(!0)
     }
     SetPlayerSkillRequestCallback(e) {
-        this.O5g = e
+        this.l8g = e
     }
     UpdateRoundNumber() {
         var e = ModelManager_1.ModelManager.GuessJokerGamePlayModel.RoundNumber;
@@ -255,7 +255,7 @@ class GuessJokerGamePlayView extends UiViewBase_1.UiViewBase {
     }
     SetSkillProgress(e, i) {
         let t = void 0;
-        (t = 1 === e ? ((e = this.GetSprite(31)).SetFillAmount(1 - i), e) : (this.GetSlider(14).SetValue(1 - i), this.GetSprite(47))) && (e = 1 - i > GuessJokerDefine_1.GUESS_JOKER_SKILL_PROGRESS_THRESHOLD, this.OXg !== e) && (i = e ? UE.Color.FromHex("#98edf2") : UE.Color.FromHex("#ec435f"), t.SetColor(i), this.OXg = e)
+        (t = 1 === e ? ((e = this.GetSprite(31)).SetFillAmount(1 - i), e) : (this.GetSlider(14).SetValue(1 - i), this.GetSprite(47))) && (e = 1 - i > GuessJokerDefine_1.GUESS_JOKER_SKILL_PROGRESS_THRESHOLD, this.EYg !== e) && (i = e ? UE.Color.FromHex("#98edf2") : UE.Color.FromHex("#ec435f"), t.SetColor(i), this.EYg = e)
     }
     ShowAiSkillProgress(e) {
         this.wDg(e, 30)
@@ -274,7 +274,7 @@ class GuessJokerGamePlayView extends UiViewBase_1.UiViewBase {
     ShowSkillInteractivePanel(e) {
         var i = e ? "SkillShow" : "SkillHide";
         e ? (this.GetItem(11).SetUIActive(!0), this.PlayGamePlayViewSequence(i)) : this.PlayGamePlayViewSequence(i, () => {
-            this.GetItem(11).SetUIActive(!1), this.O5g = void 0
+            this.GetItem(11).SetUIActive(!1), this.l8g = void 0
         })
     }
     UpdateCurrentPlayer(e) {
@@ -352,7 +352,7 @@ class GuessJokerGamePlayView extends UiViewBase_1.UiViewBase {
         e && e.SetSkillUnlock(!0)
     }
     HRr(e) {
-        this.O5g?.(e)
+        this.l8g?.(e)
     }
     SetCardChoose(e, i) {
         e = this.GetCardItemById(e);

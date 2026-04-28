@@ -4,16 +4,17 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.RoguelikeSettleRecordItem = exports.RoguelikeSettleView = void 0;
 const UE = require("ue"),
     AudioSystem_1 = require("../../../../Core/Audio/AudioSystem"),
-    CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamById"),
+    CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
     TimeUtil_1 = require("../../../Common/TimeUtil"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
     UiManager_1 = require("../../../Ui/UiManager"),
+    LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer"),
     InstanceDungeonEntranceController_1 = require("../../InstanceDungeon/InstanceDungeonEntranceController"),
-    LguiUtil_1 = require("../../Util/LguiUtil"),
-    RoguelikeDefine_1 = require("../Define/RoguelikeDefine");
+    ScrollingNumberTool_1 = require("../../SurvivorsRogue/ScrollingNumberTool"),
+    LguiUtil_1 = require("../../Util/LguiUtil");
 class RoguelikeSettleView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.RecordItemList = [], this.SkillPointRewardItem = void 0, this.OutSideRewardItem = void 0, this.plo = () => {
@@ -29,8 +30,8 @@ class RoguelikeSettleView extends UiViewBase_1.UiViewBase {
             [2, UE.UIText],
             [3, UE.UITexture],
             [4, UE.UIText],
-            [5, UE.UISprite],
-            [6, UE.UIItem],
+            [5, UE.UITexture],
+            [6, UE.UIText],
             [7, UE.UIText],
             [8, UE.UIText],
             [9, UE.UIText],
@@ -38,20 +39,24 @@ class RoguelikeSettleView extends UiViewBase_1.UiViewBase {
             [11, UE.UIItem],
             [12, UE.UIItem],
             [13, UE.UIText],
-            [14, UE.UISprite],
+            [14, UE.UIText],
             [15, UE.UIItem],
             [16, UE.UIItem],
             [17, UE.UIButtonComponent],
             [18, UE.UIItem],
             [19, UE.UITexture],
             [20, UE.UIText],
-            [21, UE.UIText]
+            [21, UE.UIText],
+            [22, UE.UIText]
         ], this.BtnBindInfo = [
             [17, this.plo]
         ]
     }
     async OnBeforeStartAsync() {
         this.SkillPointRewardItem = new RoguelikeSettleCurrencyItem, await this.SkillPointRewardItem.CreateThenShowByActorAsync(this.GetItem(18).GetOwner()), this.OutSideRewardItem = new RoguelikeSettleCurrencyItem, await this.OutSideRewardItem.CreateThenShowByActorAsync(this.GetItem(16).GetOwner())
+    }
+    OnAfterShow() {
+        this.SkillPointRewardItem.StartAnim(), this.OutSideRewardItem.StartAnim()
     }
     OnStart() {
         this.pie()
@@ -63,43 +68,34 @@ class RoguelikeSettleView extends UiViewBase_1.UiViewBase {
     }
     pie() {
         var e = this.OpenParam,
-            t = (this.GetItem(6).SetUIActive(e.Yxs), ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueCharacterConfig(e.H2s.v9n)),
-            i = ConfigManager_1.ConfigManager.RoleConfig?.GetRoleConfig(t.RoleId),
-            s = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguePhantomConfig(e.j2s.v9n),
-            o = TimeUtil_1.TimeUtil.GetTimeString(e.uqs),
-            o = (this.GetText(21).SetText(o), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Name), ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t.RoleId));
-        if (o) {
-            let e = o.FormationRoleCard;
-            i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t.RoleId).GetRoleSkinId(); - 1 !== i && (o = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(i), e = o.FormationRoleCard), this.SetTextureByPath(e, this.GetTexture(1))
-        }
-        s ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), s.PokemonName), this.SetTextureByPath(s.PokemonSettleIcon, this.GetTexture(3))) : (this.GetText(4).SetUIActive(!1), this.GetTexture(3).SetUIActive(!1));
-        var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e.r6n),
-            i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), t.MapName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), 0 < t.difficultydescLength() ? t.DifficultyDesc[0] : ""), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "RoguelikeSettlePlayerName", ModelManager_1.ModelManager.FunctionModel.GetPlayerName()), TimeUtil_1.TimeUtil.DateFormatString(e.aqs)),
-            o = (this.GetText(9).SetText(i), Math.floor(e.iqs / e.rqs * 100)),
-            s = (this.GetSprite(14).SetFillAmount(o / 100), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), "RoguelikeSettleProgress", o), ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId()),
-            t = this.GetItem(0),
-            i = this.GetSprite(5),
-            r = this.GetSprite(14),
-            a = this.GetTexture(19),
-            t = (o >= s.RoguelikeSettleS ? (t.SetUIActive(!0), this.SetSpriteByPath(CommonParamById_1.configCommonParamById.GetStringConfig("RoguelikeSettle_S_Sprite"), i, !1), this.SetSpriteByPath(CommonParamById_1.configCommonParamById.GetStringConfig("RoguelikeSettle_S_Bar_Sprite"), r, !1), this.SetTextureByPath(s.RoguelikeSettleBgS, a)) : (o >= s.RoguelikeSettleA ? (t.SetUIActive(!1), this.SetSpriteByPath(CommonParamById_1.configCommonParamById.GetStringConfig("RoguelikeSettle_A_Sprite"), i, !1), this.SetSpriteByPath(CommonParamById_1.configCommonParamById.GetStringConfig("RoguelikeSettle_A_Bar_Sprite"), r, !1)) : o >= s.RoguelikeSettleB ? (t.SetUIActive(!1), this.SetSpriteByPath(CommonParamById_1.configCommonParamById.GetStringConfig("RoguelikeSettle_B_Sprite"), i, !1), this.SetSpriteByPath(CommonParamById_1.configCommonParamById.GetStringConfig("RoguelikeSettle_B_Bar_Sprite"), r, !1)) : (t.SetUIActive(!1), this.SetSpriteByPath(CommonParamById_1.configCommonParamById.GetStringConfig("RoguelikeSettle_C_Sprite"), i, !1), this.SetSpriteByPath(CommonParamById_1.configCommonParamById.GetStringConfig("RoguelikeSettle_C_Bar_Sprite"), r, !1)), this.SetTextureByPath(s.RoguelikeSettleBgNormal, a)), o >= s.RoguelikeSettleS ? AudioSystem_1.AudioSystem.SetState("ui_rogue_settle", "settle_s") : o >= s.RoguelikeSettleA ? AudioSystem_1.AudioSystem.SetState("ui_rogue_settle", "settle_a") : o >= s.RoguelikeSettleB ? AudioSystem_1.AudioSystem.SetState("ui_rogue_settle", "settle_b") : AudioSystem_1.AudioSystem.SetState("ui_rogue_settle", "settle_c"), LguiUtil_1.LguiUtil.CopyItem(this.GetItem(12), this.GetItem(11))),
+            t = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeRoleData(e.H2s.v9n).GetRoleConfig(),
+            i = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguePhantomConfig(e.j2s.v9n),
+            s = TimeUtil_1.TimeUtil.GetTimeString(e.uqs),
+            t = (this.GetText(21).SetText(s), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.Name), t && (s = t.FormationRoleCard, this.SetTextureByPath(s, this.GetTexture(1))), i ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.PokemonName), this.SetTextureByPath(i.PokemonSettleIcon, this.GetTexture(3))) : (this.GetText(4).SetUIActive(!1), this.GetTexture(3).SetUIActive(!1)), ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e.r6n)),
+            s = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), t.MapName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), 0 < t.difficultydescLength() ? t.DifficultyDesc[0] : ""), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "RoguelikeSettlePlayerName", ModelManager_1.ModelManager.FunctionModel.GetPlayerName()), TimeUtil_1.TimeUtil.DateFormatString(e.aqs)),
+            i = (this.GetText(9).SetText(s), Math.floor(e.iqs / e.rqs * 100)),
+            t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), "RoguelikeSettleProgress", i), ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId()),
+            s = this.GetItem(0),
+            r = this.GetTexture(19),
+            i = (i >= t.RoguelikeSettleS ? (s.SetUIActive(!0), this.SetTextureByPath(t.RoguelikeSettleBgS, r)) : (i >= t.RoguelikeSettleA || t.RoguelikeSettleB, s.SetUIActive(!1), this.SetTextureByPath(t.RoguelikeSettleBgNormal, r)), this.GetTexture(5)),
+            s = e.xPC,
+            t = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueHotEntryGroupConfig(s),
+            s = (t && (this.SetTextureByPath(t.SettleIcon, i), this.GetText(6).SetColor(UE.Color.FromHex(t.SettleTextColor)), this.GetText(22).SetColor(UE.Color.FromHex(t.SettleTextColor)), this.GetText(14).SetText((t.Rate / 100).toString() + "%"), 1 === (r = t.SettleAudioState) ? AudioSystem_1.AudioSystem.SetState("ui_rogue_settle", "settle_s") : 2 === r ? AudioSystem_1.AudioSystem.SetState("ui_rogue_settle", "settle_a") : 3 === r ? AudioSystem_1.AudioSystem.SetState("ui_rogue_settle", "settle_b") : 4 === r && AudioSystem_1.AudioSystem.SetState("ui_rogue_settle", "settle_c")), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(22), "RogueEnd_Progress", e.iqs, e.rqs), LguiUtil_1.LguiUtil.CopyItem(this.GetItem(12), this.GetItem(11))),
             i = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(12), this.GetItem(11)),
-            r = Object.keys(e.nBs);
-        let n = 0,
-            l = 0,
-            g = 0;
-        var _ = ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId();
-        for (const u of r) Number(u) === _.SkillPoint ? n = e.nBs[u] : Number(u) === _.TokenItem ? l = e.nBs[u] : Number(u) === _.InsideCurrency && (g = e.nBs[u]);
-        a = new RoguelikeSettleRecordItem(0, e.hqs), a.CreateThenShowByActorAsync(this.GetItem(12).GetOwner()), o = new RoguelikeSettleRecordItem(1, e.lqs), o.CreateThenShowByActorAsync(t.GetOwner()), s = new RoguelikeSettleRecordItem(2, g);
-        s.CreateThenShowByActorAsync(i.GetOwner());
-        let h = !(this.RecordItemList = [a, o, s]);
-        for (const U of ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguelikePopularEntries()) U.Insts.includes(e.r6n) && (h = !0);
-        this.SkillPointRewardItem.Refresh(_.SkillPoint, n, e.cqs, h), this.OutSideRewardItem.Refresh(_.TokenItem, l, e.cqs, h)
+            t = Object.keys(e.nBs);
+        let o = 0,
+            n = 0,
+            h = 0;
+        var l = ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId();
+        for (const a of t) Number(a) === l.SkillPoint ? o = e.nBs[a] : Number(a) === l.TokenItem ? n = e.nBs[a] : Number(a) === l.InsideCurrency && (h = e.nBs[a]);
+        r = new RoguelikeSettleRecordItem(0, e.hqs), r.CreateThenShowByActorAsync(this.GetItem(12).GetOwner()), t = new RoguelikeSettleRecordItem(1, e.lqs), t.CreateThenShowByActorAsync(s.GetOwner()), s = new RoguelikeSettleRecordItem(2, h);
+        s.CreateThenShowByActorAsync(i.GetOwner()), this.RecordItemList = [r, t, s], this.SkillPointRewardItem.Refresh(l.SkillPoint, o, e.cqs), this.OutSideRewardItem.Refresh(l.TokenItem, n, e.cqs)
     }
 }
 exports.RoguelikeSettleView = RoguelikeSettleView;
 class RoguelikeSettleCurrencyItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.CurrencyId = 0, this.Count = 0
+        super(...arguments), this.CurrencyId = 0, this.InitCount = 0, this.Count = 0, this.rHd = void 0, this.SPe = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -108,13 +104,25 @@ class RoguelikeSettleCurrencyItem extends UiPanelBase_1.UiPanelBase {
             [2, UE.UIText],
             [3, UE.UIItem],
             [5, UE.UIText],
-            [4, UE.UITexture]
+            [4, UE.UITexture],
+            [6, UE.UIText]
         ]
     }
-    Refresh(e, t, i, s = !1) {
+    async OnBeforeStartAsync() {
+        this.rHd = new ScrollingNumberTool_1.ScrollingNumberTool, await this.rHd.InitCurve(), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetText(6)), this.GetItem(3).SetUIActive(!1)
+    }
+    OnBeforeDestroy() {
+        this.rHd && (this.rHd.Clear(), this.rHd = void 0)
+    }
+    Refresh(e, t, i) {
         this.CurrencyId = e, this.Count = t;
-        var e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueCurrencyConfig(this.CurrencyId);
-        this.SetTextureByPath(e.Icon, this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Title), this.GetText(2).SetText(this.Count.toString()), this.GetText(5).SetText(`x${i/100}%`), i >= RoguelikeDefine_1.DEFAULT_ROGUELIKE_ENTRY_RATE ? (e = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("RoguelikeSettleRateRedBg"), this.SetTextureByPath(e, this.GetTexture(4))) : i === RoguelikeDefine_1.DEFAULT_ROGUELIKE_ENTRY_RATE ? (e = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("RoguelikeSettleRateGrayBg"), this.SetTextureByPath(e, this.GetTexture(4))) : (i = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("RoguelikeSettleRateGreenBg"), this.SetTextureByPath(i, this.GetTexture(4))), this.GetItem(3).SetUIActive(s), this.RootItem?.SetUIActive(0 < t)
+        e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueCurrencyConfig(this.CurrencyId);
+        this.SetTextureByPath(e.Icon, this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Title), this.InitCount = Math.round(t / (i / 1e4)), this.GetText(2).SetText(this.InitCount.toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "Rogue_Result_Bonus", i / 100), this.RootItem?.SetUIActive(0 < t)
+    }
+    async StartAnim() {
+        0 !== this.Count && (this.GetText(6)?.SetUIActive(!0), await this.SPe?.PlaySequenceAsync("Start", new CustomPromise_1.CustomPromise), await this.SPe?.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise), this.GetText(6)?.SetUIActive(!1), this.rHd?.Init(this.InitCount, this.Count, e => {
+            this.GetText(2).SetText(Math.round(e).toString()), e === this.Count && this.GetText(6).SetUIActive(!1)
+        }), this.rHd?.StartScrolling())
     }
 }
 class RoguelikeSettleRecordItem extends UiPanelBase_1.UiPanelBase {

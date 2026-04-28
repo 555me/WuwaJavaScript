@@ -22,21 +22,21 @@ const UE = require("ue"),
     RogueBattleTokenElement_1 = require("./RogueBattleTokenElement");
 class RogueBattleTeamEditSlot extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.OnPointDown = void 0, this.OnDragStart = void 0, this.OnDragMove = void 0, this.OnDragEnd = void 0, this.OnGamePadDown = void 0, this.BIl = void 0, this.XLg = void 0, this.x3_ = void 0, this._fe = !1, this.vlm = !1, this.JLg = 0, this.SPe = void 0, this.P9g = void 0, this.A9g = void 0, this.ConfigId = 0, this.Index = 0, this.ElementItem = void 0, this.FetterLayout = void 0, this.OnClickCallBack = void 0, this.rV_ = () => {
+        super(), this.OnPointDown = void 0, this.OnDragStart = void 0, this.OnDragMove = void 0, this.OnDragEnd = void 0, this.OnGamePadDown = void 0, this.BIl = void 0, this.NLg = void 0, this.x3_ = void 0, this._fe = !1, this.vlm = !1, this.HLg = 0, this.SPe = void 0, this.oHg = void 0, this.nHg = void 0, this.ConfigId = 0, this.Index = 0, this.ElementItem = void 0, this.FetterLayout = void 0, this.OnClickCallBack = void 0, this.rV_ = () => {
             this.OnClickCallBack?.(this.Index)
         }, this.GFo = t => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "RogueBattleTeamEditSlot-OnPointerUp"), ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex === this.Index + 1 && (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex = 0, this._fe = !1, this.EndShowDragItem(), this.zLg())
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "RogueBattleTeamEditSlot-OnPointerUp"), ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex === this.Index + 1 && (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex = 0, this._fe = !1, this.EndShowDragItem(), this.jLg())
         }, this.Ngo = t => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "RogueBattleTeamEditSlot-OnPointerDown"), this.ConfigId && (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "RogueBattleTeamEditSlot-CanDragStart-false") : (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex = this.Index + 1, this._fe = !0, this.JLg = 0, this.OnPointDown?.(t, this.ConfigId ?? 0, this.BIl ?? 0, this.Index + 1)))
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "RogueBattleTeamEditSlot-OnPointerDown"), this.ConfigId && (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "RogueBattleTeamEditSlot-CanDragStart-false") : (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex = this.Index + 1, this._fe = !0, this.HLg = 0, this.OnPointDown?.(t, this.ConfigId ?? 0, this.BIl ?? 0, this.Index + 1)))
         }, this.vKe = t => {
             t && this.vlm && this.OnDragMove?.(t)
-        }, this.A1C = !1, this.GamePadUp = t => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "RogueBattleTeamEditSlot-GamePadUp"), this.ConfigId && ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex === this.Index + 1 && (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex = 0, this._fe = !1, this.EndShowDragItem(), this.zLg(t))
+        }, this.j_C = !1, this.GamePadUp = t => {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "RogueBattleTeamEditSlot-GamePadUp"), this.ConfigId && ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex === this.Index + 1 && (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex = 0, this._fe = !1, this.EndShowDragItem(), this.jLg(t))
         }, this.GamePadPress = () => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "RogueBattleTeamEditSlot-OnGamePadDown"), this.ConfigId && (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "FormationRoleView-CanDragStart-false") : (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex = this.Index + 1, this._fe = !0, this.JLg = 0, this.OnGamePadDown?.(this.RootItem, this.ConfigId ?? 0, this.BIl ?? 0, this.Index + 1)))
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "RogueBattleTeamEditSlot-OnGamePadDown"), this.ConfigId && (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "FormationRoleView-CanDragStart-false") : (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex = this.Index + 1, this._fe = !0, this.HLg = 0, this.OnGamePadDown?.(this.RootItem, this.ConfigId ?? 0, this.BIl ?? 0, this.Index + 1)))
         }, this.GamePadRelease = () => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "RogueBattleTeamEditSlot-GamePadRelease"), this.vlm ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "RogueBattleTeamEditSlot-GamePad-DragLogic") : (this.OnClickCallBack && this.OnClickCallBack(this.Index + 1), this.GamePadUp())
-        }, this.D9g = !1, this.rAt = (t, e) => {
+        }, this.sHg = !1, this.rAt = (t, e) => {
             this.vlm && t && !Info_1.Info.IsInGamepad() && this.MouseCancelDrag()
         }, this.BNe = () => {
             var t = 0 === this.Index,
@@ -67,7 +67,7 @@ class RogueBattleTeamEditSlot extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.ElementItem = new RogueBattleTokenElement_1.RogueBattleTokenElement, await this.ElementItem.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()), this.XLg = new FormationRoleDragStateItem_1.FormationRoleDragStateItem, await this.XLg.CreateThenShowByActorAsync(this.GetItem(18).GetOwner()), this.FetterLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(7), () => new RogueBattleTeamEditFetterIconItem_1.RogueBattleTeamEditFetterIconItem), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.P9g = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.A9g = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+        this.ElementItem = new RogueBattleTokenElement_1.RogueBattleTokenElement, await this.ElementItem.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()), this.NLg = new FormationRoleDragStateItem_1.FormationRoleDragStateItem, await this.NLg.CreateThenShowByActorAsync(this.GetItem(18).GetOwner()), this.FetterLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(7), () => new RogueBattleTeamEditFetterIconItem_1.RogueBattleTeamEditFetterIconItem), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.oHg = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.nHg = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnStart() {
         var t = this.GetDraggable(17);
@@ -80,29 +80,29 @@ class RogueBattleTeamEditSlot extends UiPanelBase_1.UiPanelBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RogueResNewRoleFlagChange, this.BNe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputAnyKey, this.rAt)
     }
     OnTick(t) {
-        this._fe && (this.JLg += t, this.JLg > EditFormationDefine_1.FORMATION_DRAG_START_MOVE_TIME ? this.ZLg() : this.JLg > EditFormationDefine_1.FORMATION_DRAG_START_SHOW_TIME && this.ewg())
+        this._fe && (this.HLg += t, this.HLg > EditFormationDefine_1.FORMATION_DRAG_START_MOVE_TIME ? this.$Lg() : this.HLg > EditFormationDefine_1.FORMATION_DRAG_START_SHOW_TIME && this.WLg())
     }
     Reset() {}
     GetConfigId() {
         return this.ConfigId
     }
-    ewg() {
-        this.D9g && (this.P9g?.StopCurrentSequence(), this.A9g?.PlaySequencePurely("CircleOut"), this.D9g = !1), this.A1C || (ControllerHolder_1.ControllerHolder.FormationDragController.SetCustomShield(!1), this.A1C = !0), this.GetItem(20).SetUIActive(!1), this.XLg?.SetBarFill((this.JLg - EditFormationDefine_1.FORMATION_DRAG_START_SHOW_TIME) / (EditFormationDefine_1.FORMATION_DRAG_START_MOVE_TIME - EditFormationDefine_1.FORMATION_DRAG_START_SHOW_TIME))
+    WLg() {
+        this.sHg && (this.oHg?.StopCurrentSequence(), this.nHg?.PlaySequencePurely("CircleOut"), this.sHg = !1), this.j_C || (ControllerHolder_1.ControllerHolder.FormationDragController.SetCustomShield(!1), this.j_C = !0), this.GetItem(20).SetUIActive(!1), this.NLg?.SetBarFill((this.HLg - EditFormationDefine_1.FORMATION_DRAG_START_SHOW_TIME) / (EditFormationDefine_1.FORMATION_DRAG_START_MOVE_TIME - EditFormationDefine_1.FORMATION_DRAG_START_SHOW_TIME))
     }
     EndShowDragItem() {
-        this.D9g && (this.P9g?.StopCurrentSequence(), this.A9g?.PlaySequencePurely("CircleOut"), this.D9g = !1), this.A1C && (ControllerHolder_1.ControllerHolder.FormationDragController.SetCustomShield(!0), this.A1C = !1), this.GetItem(20).SetUIActive(!1), this.XLg?.SetBarFill(0)
+        this.sHg && (this.oHg?.StopCurrentSequence(), this.nHg?.PlaySequencePurely("CircleOut"), this.sHg = !1), this.j_C && (ControllerHolder_1.ControllerHolder.FormationDragController.SetCustomShield(!0), this.j_C = !1), this.GetItem(20).SetUIActive(!1), this.NLg?.SetBarFill(0)
     }
     MouseCancelDrag() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "RogueBattleTeamEditSlot-MouseCancelDrag"), this.ConfigId && ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex === this.Index + 1 && (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex = 0, this._fe = !1, this.EndShowDragItem(), this.zLg(!0))
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "RogueBattleTeamEditSlot-MouseCancelDrag"), this.ConfigId && ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex === this.Index + 1 && (ControllerHolder_1.ControllerHolder.FormationDragController.DraggingIndex = 0, this._fe = !1, this.EndShowDragItem(), this.jLg(!0))
     }
-    ZLg() {
+    $Lg() {
         this.vlm || (this.vlm = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "RogueBattleTeamEditSlot-StartMove"), this.EndShowDragItem(), this.OnDragStart?.(), this.x3_.SetUIActive(!1))
     }
-    zLg(t) {
+    jLg(t) {
         this.ConfigId && this.vlm && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "RogueBattleTeamEditSlot-StopMove"), this.vlm = !1, this.x3_.SetUIActive(!0), this.OnDragEnd?.(t))
     }
     ShowOtherItemUpState() {
-        this.D9g || this.vlm || (this.P9g?.PlaySequencePurely("CircleIn"), this.D9g = !0, this.GetItem(20).SetUIActive(!0))
+        this.sHg || this.vlm || (this.oHg?.PlaySequencePurely("CircleIn"), this.sHg = !0, this.GetItem(20).SetUIActive(!0))
     }
     RefreshLockItemState(t) {
         t ? (this.ConfigId ?? 0) <= 0 && (this.GetItem(19).SetUIActive(!0), this.GetItem(21).SetUIActive(!1)) : (this.GetItem(19).SetUIActive(!1), this.GetItem(21).SetUIActive(!0))

@@ -49,7 +49,7 @@ class RoleStateView extends BattleVisibleChildView_1.BattleVisibleChildView {
         ]
     }
     Initialize(t) {
-        super.Initialize(t), this.InitChildType(43), this.Xrt = CommonParamById_1.configCommonParamById.GetIntConfig("PlayerHPAttenuateBufferSpeed"), this.mmt = this.GetItem(8).GetOwner().GetComponentByClass(UE.LGUICanvas.StaticClass()), this.Cmt = this.GetText(1).GetWidth(), this.gmt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetSprite(5)), this.Ore()
+        super.Initialize(t), this.InitChildType(44), this.Xrt = CommonParamById_1.configCommonParamById.GetIntConfig("PlayerHPAttenuateBufferSpeed"), this.mmt = this.GetItem(8).GetOwner().GetComponentByClass(UE.LGUICanvas.StaticClass()), this.Cmt = this.GetText(1).GetWidth(), this.gmt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetSprite(5)), this.Ore()
     }
     OnBeforeDestroy() {
         this.Refresh(void 0), this.hlf && (this.hlf.ExistShieldChanged = void 0, this.hlf.Destroy(), this.hlf = void 0)
@@ -58,7 +58,7 @@ class RoleStateView extends BattleVisibleChildView_1.BattleVisibleChildView {
         this.kre(), super.Reset()
     }
     Refresh(t) {
-        t ? (this.Wst = t, this.E0 = t?.EntityHandle?.Id, this.$te = t.AttributeComponent, this.l1t = t?.EntityHandle?.Entity?.GetComponent(80), this.RefreshRoleState()) : (this.Wst = void 0, this.E0 = void 0, this.$te = void 0, this.l1t = void 0, this.Mmt())
+        t ? (this.Wst = t, this.E0 = t?.EntityHandle?.Id, this.$te = t.AttributeComponent, this.l1t = t?.EntityHandle?.Entity?.GetComponent(82), this.RefreshRoleState()) : (this.Wst = void 0, this.E0 = void 0, this.$te = void 0, this.l1t = void 0, this.Mmt())
     }
     IsValid() {
         return void 0 !== this.Wst?.EntityHandle

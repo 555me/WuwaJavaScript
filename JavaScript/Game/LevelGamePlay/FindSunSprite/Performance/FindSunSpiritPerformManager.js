@@ -19,17 +19,17 @@ const CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
     NIAGARA_SCALE_SIZE = .185;
 class FindSunSpiritPerformManager {
     constructor() {
-        this.gJf = !1, this.CJf = "", this.pJf = "", this.I9f = "", this.T9f = "", this.b9f = 0, this.vJf = 0, this.yJf = 0, this.v4f = void 0, this.y4f = new Map, this.R9f = new Map, this.t4g = void 0, this.SunSpiritEntityHandleList = [], this.S4f = void 0, this.M4f = [], this.E4f = new Map, this.dMg = new Set, this.L9f = []
+        this.gJf = !1, this.CJf = "", this.pJf = "", this.I9f = "", this.T9f = "", this.b9f = 0, this.vJf = 0, this.yJf = 0, this.v4f = void 0, this.y4f = new Map, this.R9f = new Map, this.v4g = void 0, this.SunSpiritEntityHandleList = [], this.S4f = void 0, this.M4f = [], this.E4f = new Map, this.dMg = new Set, this.L9f = []
     }
     async RefreshPerformAsync(i, t) {
-        t && await this.mMg(!0), this.fMg(), this.t4g || (this.t4g = new FindSunSpiritShootEffect_1.FindSunSpiritShootEffect), this.Vi(), await this.T4f(), await this.tKf(i), this.w9f(), await this.R4f(), await this.L4f(), t && await this.mMg(!1)
+        t && await this.mMg(!0), this.fMg(), this.v4g || (this.v4g = new FindSunSpiritShootEffect_1.FindSunSpiritShootEffect), this.Vi(), await this.T4f(), await this.tKf(i), this.w9f(), await this.R4f(), await this.L4f(), t && await this.mMg(!1)
     }
     async mMg(i) {
         const t = new CustomPromise_1.CustomPromise;
         var e = () => {
             t.SetResult()
         };
-        i ? ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(23, 3, e) : ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(23, e), await t.Promise
+        i ? ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(23, 3, "FindSunSpirit", e) : ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(23, "FindSunSpirit", e), await t.Promise
     }
     fMg() {
         var i = this.S4f;
@@ -42,7 +42,7 @@ class FindSunSpiritPerformManager {
     }
     Vi() {
         var i, t;
-        this.gJf || (i = ModelManager_1.ModelManager.FindSunSpiritModel.GlobalConfig)?.IsValid() && (this.gJf = !0, this.b9f = i.导航线持续时间, this.I9f = i.成功导航线特效.ToAssetPathName(), this.T9f = i.失败导航线特效.ToAssetPathName(), this.vJf = i.关卡地板单位大小, this.yJf = i.扩散触发持续时间, this.CJf = i.关卡地板Niagara.ToAssetPathName(), t = i.扩散装置路径, this.t4g?.InitConfig(i.射击轨迹特效.ToAssetPathName(), i.射击终点特效.ToAssetPathName()), ObjectUtils_1.ObjectUtils.SoftObjectPathIsValid(t)) && (this.pJf = t.AssetPathName.toString())
+        this.gJf || (i = ModelManager_1.ModelManager.FindSunSpiritModel.GlobalConfig)?.IsValid() && (this.gJf = !0, this.b9f = i.导航线持续时间, this.I9f = i.成功导航线特效.ToAssetPathName(), this.T9f = i.失败导航线特效.ToAssetPathName(), this.vJf = i.关卡地板单位大小, this.yJf = i.扩散触发持续时间, this.CJf = i.关卡地板Niagara.ToAssetPathName(), t = i.扩散装置路径, this.v4g?.InitConfig(i.射击轨迹特效.ToAssetPathName(), i.射击终点特效.ToAssetPathName()), ObjectUtils_1.ObjectUtils.SoftObjectPathIsValid(t)) && (this.pJf = t.AssetPathName.toString())
     }
     async T4f() {
         var i, t, e;
@@ -81,8 +81,8 @@ class FindSunSpiritPerformManager {
             var _, f = h.Entity,
                 l = f.GetComponent(1),
                 v = l.ScaledHalfHeight,
-                c = Vector_1.Vector.Create();
-            this.w4f(d, v, c), s ? (v = Transform_1.Transform.Create(l.Owner.D_GetTransform()), _ = f.GetComponent(48)?.Disable("虚影找日灵固定位置") ?? 0, f = f.GetComponent(124)?.Disable("虚影找日灵固定位置") ?? 0, this.M4f.push({
+                S = Vector_1.Vector.Create();
+            this.w4f(d, v, S), s ? (v = Transform_1.Transform.Create(l.Owner.D_GetTransform()), _ = f.GetComponent(50)?.Disable("虚影找日灵固定位置") ?? 0, f = f.GetComponent(126)?.Disable("虚影找日灵固定位置") ?? 0, this.M4f.push({
                 EntityHandle: h,
                 Transform: v,
                 DisableMoveHandle: _,
@@ -90,15 +90,15 @@ class FindSunSpiritPerformManager {
             }), a.push({
                 MoveTarget: h,
                 PerformType: 0,
-                TargetLocation: c,
+                TargetLocation: S,
                 TargetRotator: e
-            })) : l.SetActorLocationAndRotation(c.ToUeVector(), e.ToUeRotator(), "RefreshSunSpirit"), this.E4f.set(d, h), n++
+            })) : l.SetActorLocationAndRotation(S.ToUeVector(), e.ToUeRotator(), "RefreshSunSpirit"), this.E4f.set(d, h), n++
         }
         if (0 < a.length) {
-            const M = new CustomPromise_1.CustomPromise;
+            const c = new CustomPromise_1.CustomPromise;
             o.ExecuteSunSpiritMove(a, () => {
-                M.SetResult()
-            }), await M.Promise
+                c.SetResult()
+            }), await c.Promise
         }
     }
     async tKf(i) {
@@ -116,15 +116,15 @@ class FindSunSpiritPerformManager {
                 l = Vector_1.Vector.Create(),
                 v = [];
             for (let i = 0; i < n; i++) {
-                var c = a[i].GridIndex,
-                    d = this.y4f.get(c);
-                d ? (this.P4f(c, l), v.push(d.RefreshAsync(o, c === g, l, s)), _.set(c, d), this.y4f.delete(c)) : f.push(i)
+                var S = a[i].GridIndex,
+                    d = this.y4f.get(S);
+                d ? (this.P4f(S, l), v.push(d.RefreshAsync(o, S === g, l, s)), _.set(S, d), this.y4f.delete(S)) : f.push(i)
             }
             for (const L of this.y4f.values()) f.length <= 0 ? L.Clear() : (h = a[f.pop()].GridIndex, this.P4f(h, l), v.push(L.RefreshAsync(o, h === g, l, s)), _.set(h, L));
             for (const m of f) {
-                var M = a[m].GridIndex,
-                    S = new FindSunSpiritLevelModifier_1.FindSunSpiritLevelModifier;
-                this.P4f(M, l), v.push(S.RefreshAsync(o, M === g, l, s)), _.set(M, S)
+                var c = a[m].GridIndex,
+                    M = new FindSunSpiritLevelModifier_1.FindSunSpiritLevelModifier;
+                this.P4f(c, l), v.push(M.RefreshAsync(o, c === g, l, s)), _.set(c, M)
             }
             this.y4f = _, await Promise.all(v)
         } else {
@@ -149,7 +149,7 @@ class FindSunSpiritPerformManager {
     TriggerModifier(i) {
         this.y4f.get(i)?.Trigger(this.yJf);
         let t = void 0;
-        0 < this.L9f.length ? t = this.L9f[0] : (t = Vector_1.Vector.Create(), this.L9f.push(t)), this.P4f(i, t), this.t4g?.SpawnEffect(t), this.v4f?.RefreshFloor()
+        0 < this.L9f.length ? t = this.L9f[0] : (t = Vector_1.Vector.Create(), this.L9f.push(t)), this.P4f(i, t), this.v4g?.SpawnEffect(t), this.v4f?.RefreshFloor()
     }
     ShowGuideLine(o, i) {
         var t = o[0],
@@ -187,29 +187,29 @@ class FindSunSpiritPerformManager {
                     var l = L[0],
                         v = this.E4f.get(l);
                     if (v?.IsInit) {
-                        var c, d, M = [],
-                            S = v.Entity.GetComponent(1).ScaledHalfHeight;
+                        var S, d, c = [],
+                            M = v.Entity.GetComponent(1).ScaledHalfHeight;
                         for (let i = 1; i < L.length; i++) {
                             var u = L[i - 1],
                                 p = L[i],
                                 u = Math.floor(u / n) === Math.floor(p / n) ? 1 : 0,
                                 g = Vector_1.Vector.Create();
-                            this.w4f(p, S, g), M.push({
+                            this.w4f(p, M, g), c.push({
                                 MoveTarget: v,
                                 PerformType: u,
                                 TargetLocation: g,
                                 TargetRotator: a
                             })
                         }
-                        if (i < f && (c = _[i], (d = Vector_1.Vector.Create()).DeepCopy(c.TargetLocation), d.Z += S, M.push({
+                        if (i < f && (S = _[i], (d = Vector_1.Vector.Create()).DeepCopy(S.TargetLocation), d.Z += M, c.push({
                                 MoveTarget: v,
                                 PerformType: 0,
                                 TargetLocation: d,
-                                TargetRotator: c.TargetRotator,
+                                TargetRotator: S.TargetRotator,
                                 SuccessPerform: !0
-                            }), this.dMg.add(l), i++), 0 < M.length) {
+                            }), this.dMg.add(l), i++), 0 < c.length) {
                             const m = new CustomPromise_1.CustomPromise;
-                            e.ExecuteSunSpiritMove(M, () => {
+                            e.ExecuteSunSpiritMove(c, () => {
                                 m.SetResult()
                             }), o.push(m.Promise)
                         }
@@ -229,7 +229,7 @@ class FindSunSpiritPerformManager {
         if (i && this.fMg(), this.v4f?.ClearFloor(), this.v4f = void 0, this.S4f?.Clear(), this.S4f = void 0, !i)
             for (const e of this.M4f) {
                 var t = e.EntityHandle;
-                t.Valid && ((t = t.Entity).GetComponent(48)?.Enable(e.DisableMoveHandle, "虚影找日灵固定位置"), t.GetComponent(124)?.Enable(e.DisableMoveTickHandle, "虚影找日灵固定位置"))
+                t.Valid && ((t = t.Entity).GetComponent(50)?.Enable(e.DisableMoveHandle, "虚影找日灵固定位置"), t.GetComponent(126)?.Enable(e.DisableMoveTickHandle, "虚影找日灵固定位置"))
             }
         for (const r of this.R9f.values()) r.Clear();
         for (const o of this.y4f.values()) o.Clear();

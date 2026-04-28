@@ -33,8 +33,8 @@ class SignalDeviceView extends UiViewBase_1.UiViewBase {
         }, this.DPe = () => {
             var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(105);
             e.FunctionMap.set(2, () => {
-                ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(13, 3, () => {
-                    SignalDeviceController_1.SignalDeviceController.ResetAll(), this.GetButton(0).SetSelfInteractive(!1), this.TPe = !1, ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(13)
+                ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(13, 3, "SignalDeviceReset", () => {
+                    SignalDeviceController_1.SignalDeviceController.ResetAll(), this.GetButton(0).SetSelfInteractive(!1), this.TPe = !1, ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(13, "SignalDeviceReset")
                 })
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
         }, this.RPe = () => {

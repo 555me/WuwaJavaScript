@@ -102,7 +102,7 @@ class CharacterBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         return CharacterStatisticsComponent_1.CharacterStatisticsComponent.GetItemListViewCount()
     }
     static TestLeaveSplineMove(t) {
-        t.GetEntityNoBlueprint().GetComponent(118).EndSplineMove(1), CameraController_1.CameraController.FightCamera.LogicComponent.ExitCameraSpline()
+        t.GetEntityNoBlueprint().GetComponent(120).EndSplineMove(1), CameraController_1.CameraController.FightCamera.LogicComponent.ExitCameraSpline()
     }
     static GetBaseCharacterTransform() {
         var t = Global_1.Global.BaseCharacter?.CharacterActorComponent;
@@ -117,7 +117,7 @@ class CharacterBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static DetachFromHost(t, e, r) {
         var t = EntitySystem_1.EntitySystem.Get(t);
-        t?.Valid && (t = t.GetComponent(191))?.Valid && t.DetachFromHost(e, r, !0)
+        t?.Valid && (t = t.GetComponent(193))?.Valid && t.DetachFromHost(e, r, !0)
     }
     static GetCharacterGravityDirect() {
         return GravityUtils_1.GravityUtils.GetGravityDirectForActor(Global_1.Global.BaseCharacter?.CharacterActorComponent).ToUeVector()
@@ -127,7 +127,7 @@ class CharacterBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static SetGravityDirect(t, e) {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t);
-        t?.Valid && (t = t.Entity.GetComponent(189))?.Valid && t.SetGravityDirectByNumber(e.X, e.Y, e.Z)
+        t?.Valid && (t = t.Entity.GetComponent(191))?.Valid && t.SetGravityDirectByNumber(e.X, e.Y, e.Z)
     }
     static EnableSelfCentered(t, e, r) {
         CharacterBlueprintFunctionLibrary.ResumeTimeHandle?.Valid() && (CharacterBlueprintFunctionLibrary.ResumeTimeHandle.Remove(), CharacterBlueprintFunctionLibrary.ResumeTimeHandle = void 0);
@@ -147,7 +147,7 @@ class CharacterBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static GetEntityForeverTimeDilation(t) {
         CharacterBlueprintFunctionLibrary.EntityTimeDilation || (CharacterBlueprintFunctionLibrary.EntityTimeDilation = new UE.SEntityTimeDilation), CharacterBlueprintFunctionLibrary.EntityTimeDilation.SourceType = -1;
-        var t = EntitySystem_1.EntitySystem.GetComponent(t, 133);
+        var t = EntitySystem_1.EntitySystem.GetComponent(t, 135);
         return t?.Valid && (t = t.GetTopForeverTimeScaleConfig()) && (CharacterBlueprintFunctionLibrary.EntityTimeDilation.SourceType = t.SourceType, CharacterBlueprintFunctionLibrary.EntityTimeDilation.TimeDilation = t.TimeDilation), CharacterBlueprintFunctionLibrary.EntityTimeDilation
     }
     static GetSelfCenteredMode() {
@@ -167,23 +167,23 @@ class CharacterBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static SetCharacterDirectlySightLockEnableState(t, e) {
         t = EntitySystem_1.EntitySystem.Get(t);
-        t?.Valid && t.GetComponent(188)?.SetDirectlySightEnableState(e, "通过蓝图接口设置")
+        t?.Valid && t.GetComponent(190)?.SetDirectlySightEnableState(e, "通过蓝图接口设置")
     }
     static SetCharacterSightLockBoneLimit(t, e = -23, r = 23, a = -10, i = 13, n = 5, o = new UE.Vector(.3, -1, 0), c = new UE.Vector(.3, -1, 0)) {
         t = EntitySystem_1.EntitySystem.Get(t);
-        t?.Valid && t.GetComponent(188)?.SetSightBoneLimit(e, r, a, i, n, o, c)
+        t?.Valid && t.GetComponent(190)?.SetSightBoneLimit(e, r, a, i, n, o, c)
     }
     static RestoreSightLockBoneLimit(t) {
         t = EntitySystem_1.EntitySystem.Get(t);
-        t?.Valid && t.GetComponent(188)?.RestoreSightBoneLimit()
+        t?.Valid && t.GetComponent(190)?.RestoreSightBoneLimit()
     }
     static GetCharacterMovementModeInfo(t) {
         var e, t = EntitySystem_1.EntitySystem.Get(t);
-        return t?.Valid && (e = t.GetComponent(189)?.CharacterMovement)?.IsValid() && t.GetComponent(186)?.Valid ? "Mode: " + CharacterUtils_1.CharacterUtils.GetMovementModeName(e.MovementMode) + ", CustomMode: " + CharacterUtils_1.CharacterUtils.GetCustomMovementModeName(e.CustomMovementMode) : ""
+        return t?.Valid && (e = t.GetComponent(191)?.CharacterMovement)?.IsValid() && t.GetComponent(188)?.Valid ? "Mode: " + CharacterUtils_1.CharacterUtils.GetMovementModeName(e.MovementMode) + ", CustomMode: " + CharacterUtils_1.CharacterUtils.GetCustomMovementModeName(e.CustomMovementMode) : ""
     }
     static GetCharacterMovementStateInfo(t) {
         var t = EntitySystem_1.EntitySystem.Get(t);
-        return t?.Valid && (t.GetComponent(189)?.CharacterMovement)?.IsValid() && (t = t.GetComponent(186))?.Valid ? "PositionState: " + CharacterUnifiedStateTypes_1.ECharPositionState[t.PositionState] + ", MoveState: " + CharacterUnifiedStateTypes_1.ECharMoveState[t.MoveState] : ""
+        return t?.Valid && (t.GetComponent(191)?.CharacterMovement)?.IsValid() && (t = t.GetComponent(188))?.Valid ? "PositionState: " + CharacterUnifiedStateTypes_1.ECharPositionState[t.PositionState] + ", MoveState: " + CharacterUnifiedStateTypes_1.ECharMoveState[t.MoveState] : ""
     }
 }
 CharacterBlueprintFunctionLibrary.ResumeTimeHandle = void 0, CharacterBlueprintFunctionLibrary.EntityTimeDilation = void 0, exports.default = CharacterBlueprintFunctionLibrary;

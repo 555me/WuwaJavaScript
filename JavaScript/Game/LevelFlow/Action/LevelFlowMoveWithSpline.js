@@ -46,7 +46,7 @@ class LevelFlowMoveWithSpline extends LevelFlowActionBase_1.LevelFlowActionBase 
     }
     ExecuteWhenEntitiesReady() {
         var e, t, i, o, n;
-        this.YLe ? this.sDe = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity : this.sDe = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.E0), this.sDe && !EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this.zpe) && EventSystem_1.EventSystem.AddWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this.zpe), this.sDe?.IsInit ? (e = this.sDe.Entity.GetComponent(50), i = this.sDe.Entity.GetComponent(1), e?.IsAiDriver ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 7, "当前实体正在由行为树AI驱动，请检查需求设计是否合理（沿着样条移动）", ["PbDataId", this.E0], ["Name", i.Owner.GetName()]), this.FinishExecute(!1)) : (e = this.OPt.SplineEntityId, (i = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e)) ? (t = (0, IComponent_1.getComponent)(i.ComponentsData, "SplineComponent")) ? (i = Vector_1.Vector.Create(i.Transform?.Pos.X ?? 0, i.Transform?.Pos.Y ?? 0, i.Transform?.Pos.Z ?? 0), t.Option.Type !== IComponent_1.ESplineType.Patrol && t.Option.Type !== IComponent_1.ESplineType.ContinuesVariableSpeedMovement ? (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "[LevelEventMoveWithSpline.ExecuteWhenEntitiesReady] SplineComponent配置类型不是patrol或ContinuesVariableSpeedMovement", ["SplineEntityId", e]), this.FinishExecute(!1)) : (this.wDe = this.sDe.Entity.GetComponent(0).GetPbDataId(), o = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(e, this.wDe), (n = ModelManager_1.ModelManager.GameSplineModel.GetSplineActorBySplineId(e))?.IsValid() ? (n.D_K2_SetActorLocation(i.ToUeVector(), !1, void 0, !1), this.NDe(o, t.Option)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "[LevelEventMoveWithSpline.ExecuteWhenEntitiesReady] 获取的spline actor非法", ["SplineEntityId", e]), this.FinishExecute(!1)))) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[LevelEventMoveWithSpline.ExecuteWhenEntitiesReady] 无法找到SplineComponent配置", ["SplineEntityId", e]), this.FinishExecute(!1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[LevelEventMoveWithSpline.ExecuteWhenEntitiesReady] 无法找到Spline Entity", ["SplineEntityId", e]), this.FinishExecute(!1)))) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 7, "[MoveWithSpline]实体无效", ["PbDataId", this.E0]), this.FinishExecute(!1))
+        this.YLe ? this.sDe = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity : this.sDe = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.E0), this.sDe && !EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this.zpe) && EventSystem_1.EventSystem.AddWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this.zpe), this.sDe?.IsInit ? (e = this.sDe.Entity.GetComponent(52), i = this.sDe.Entity.GetComponent(1), e?.IsAiDriver ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 7, "当前实体正在由行为树AI驱动，请检查需求设计是否合理（沿着样条移动）", ["PbDataId", this.E0], ["Name", i.Owner.GetName()]), this.FinishExecute(!1)) : (e = this.OPt.SplineEntityId, (i = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e)) ? (t = (0, IComponent_1.getComponent)(i.ComponentsData, "SplineComponent")) ? (i = Vector_1.Vector.Create(i.Transform?.Pos.X ?? 0, i.Transform?.Pos.Y ?? 0, i.Transform?.Pos.Z ?? 0), t.Option.Type !== IComponent_1.ESplineType.Patrol && t.Option.Type !== IComponent_1.ESplineType.ContinuesVariableSpeedMovement ? (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "[LevelEventMoveWithSpline.ExecuteWhenEntitiesReady] SplineComponent配置类型不是patrol或ContinuesVariableSpeedMovement", ["SplineEntityId", e]), this.FinishExecute(!1)) : (this.wDe = this.sDe.Entity.GetComponent(0).GetPbDataId(), o = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(e, this.wDe), (n = ModelManager_1.ModelManager.GameSplineModel.GetSplineActorBySplineId(e))?.IsValid() ? (n.D_K2_SetActorLocation(i.ToUeVector(), !1, void 0, !1), this.NDe(o, t.Option)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "[LevelEventMoveWithSpline.ExecuteWhenEntitiesReady] 获取的spline actor非法", ["SplineEntityId", e]), this.FinishExecute(!1)))) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[LevelEventMoveWithSpline.ExecuteWhenEntitiesReady] 无法找到SplineComponent配置", ["SplineEntityId", e]), this.FinishExecute(!1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[LevelEventMoveWithSpline.ExecuteWhenEntitiesReady] 无法找到Spline Entity", ["SplineEntityId", e]), this.FinishExecute(!1)))) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 7, "[MoveWithSpline]实体无效", ["PbDataId", this.E0]), this.FinishExecute(!1))
     }
     NDe(t, e) {
         var i = t.GetNumberOfSplinePoints(),
@@ -64,7 +64,7 @@ class LevelFlowMoveWithSpline extends LevelFlowActionBase_1.LevelFlowActionBase 
                 },
                 Type: IAction_1.ETeleportType.FixedPos
             }
-        }, (o = new LevelGameplayActionsDefine_1.CommonActionInfo).Name = "SetPlayerPos", o.Params = i, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Level", 31, "[LevelEventMoveWithSpline.SetMoveAction] SetPlayerPos已为服务端行为，无法执行", ["ActionInfo", o]), this.YLe && (this.sDe.Entity.GetComponent(3).ClearInput(), (i = this.sDe.Entity.GetComponent(67)).ClearMoveVectorCache(), i.SetActive(!1), o = this.sDe.Entity.GetComponent(43)) && o.EndOwnerAndFollowSkills(), this.ODe(t, e)
+        }, (o = new LevelGameplayActionsDefine_1.CommonActionInfo).Name = "SetPlayerPos", o.Params = i, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Level", 31, "[LevelEventMoveWithSpline.SetMoveAction] SetPlayerPos已为服务端行为，无法执行", ["ActionInfo", o]), this.YLe && (this.sDe.Entity.GetComponent(3).ClearInput(), (i = this.sDe.Entity.GetComponent(69)).ClearMoveVectorCache(), i.SetActive(!1), o = this.sDe.Entity.GetComponent(45)) && o.EndOwnerAndFollowSkills(), this.ODe(t, e)
     }
     ODe(e, t) {
         switch (this.sDe.Entity.GetComponent(0)?.GetEntityType()) {
@@ -79,7 +79,7 @@ class LevelFlowMoveWithSpline extends LevelFlowActionBase_1.LevelFlowActionBase 
         }
     }
     SceneItemMoveAlongPath(e, t) {
-        var i = this.sDe?.Entity?.GetComponent(139);
+        var i = this.sDe?.Entity?.GetComponent(141);
         if (i) switch (t?.Type) {
             case IComponent_1.ESplineType.Patrol:
             case IComponent_1.ESplineType.ContinuesVariableSpeedMovement:
@@ -114,7 +114,7 @@ class LevelFlowMoveWithSpline extends LevelFlowActionBase_1.LevelFlowActionBase 
     VehicleMoveAlongPath(e, t) {
         var i = this.OPt?.SplineEntityId,
             o = this.sDe?.Entity;
-        i && (o = o && o.GetComponent(250)) ? (o.MoveAlongPath({
+        i && (o = o && o.GetComponent(252)) ? (o.MoveAlongPath({
             SplineId: i,
             SimulateRotation: this.OPt?.IsFollowStrictly,
             ForceToFirstPoint: !!this.OPt?.IsForceToFirstPoint,
@@ -126,8 +126,8 @@ class LevelFlowMoveWithSpline extends LevelFlowActionBase_1.LevelFlowActionBase 
     OnComplete() {
         this.sDe && EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this.zpe) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this.zpe);
         var e, t = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataIdByPbDataId(this.E0);
-        !this.YLe && t && ((e = Protocol_1.Aki.Protocol.f1s.create()).F4n = MathUtils_1.MathUtils.NumberToLong(t), Net_1.Net.Call(22584, e, e => {
-            e && e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 17020)
+        !this.YLe && t && ((e = Protocol_1.Aki.Protocol.f1s.create()).F4n = MathUtils_1.MathUtils.NumberToLong(t), Net_1.Net.Call(29732, e, e => {
+            e && e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 27638)
         }))
     }
     LogExecuteInfo() {

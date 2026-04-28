@@ -74,7 +74,10 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
                 this.CharRenderingComponent.AddComponentByCase(7, this.MainMeshComponent);
                 break;
             case 6:
-                this.CharRenderingComponent.AddComponent("CharacterMesh0", this.MainMeshComponent)
+                this.CharRenderingComponent.AddComponent("CharacterMesh0", this.MainMeshComponent);
+                break;
+            case 8:
+                this.CharRenderingComponent.AddComponent("OtherCase0", this.MainMeshComponent)
         }
     }
     ChangeMesh(e, t, i, s, o = 0) {
@@ -90,6 +93,7 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
             case 4:
             case 5:
             case 7:
+            case 8:
                 this.xwr(e, t, void 0, o);
                 break;
             case 6:
@@ -106,7 +110,7 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
         this.Awr()
     }
     ChangeRoleMainMeshAnimation(e) {
-        this.MainMeshComponent?.SetAnimation(e), this.MainMeshComponent?.SetAnimationMode(1)
+        this.MainMeshComponent?.PlayAnimation(e, !0), this.MainMeshComponent?.SetAnimationMode(1)
     }
     QN1(e, t, i = 0) {
         e.SetSkeletalMesh(t), e.SetForcedLOD(i)

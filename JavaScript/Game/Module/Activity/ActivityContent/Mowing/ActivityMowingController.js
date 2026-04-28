@@ -26,8 +26,8 @@ class ActivityMowingController extends ActivityControllerBase_1.ActivityControll
             ModelManager_1.ModelManager.InstanceDungeonEntranceModel.IsMowingInstanceDungeon() && ActivityMowingController.RequestExitDungeon()
         }, this.RequestGetLevelReward = (t, n, e) => {
             var o = Protocol_1.Aki.Protocol.P$n.create();
-            o.w6n = t, o.r6n = n, Net_1.Net.Call(28126, o, e => {
-                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19222) : ((e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(t)).SetLevelRewardStateToGot(n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t), UiManager_1.UiManager.IsViewOpen("ActivityRewardPopUpView") && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView, e.GetRewardViewData()))
+            o.w6n = t, o.r6n = n, Net_1.Net.Call(19679, o, e => {
+                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19755) : ((e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(t)).SetLevelRewardStateToGot(n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t), UiManager_1.UiManager.IsViewOpen("ActivityRewardPopUpView") && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView, e.GetRewardViewData()))
             })
         }, this.d2e = e => {
             ModelManager_1.ModelManager.ActivityModel.GetActivityById(e.w6n).UpdatePointRewards(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, e.w6n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.w6n)
@@ -35,7 +35,7 @@ class ActivityMowingController extends ActivityControllerBase_1.ActivityControll
             ModelManager_1.ModelManager.ActivityModel.GetActivityById(e.w6n).UpdateLevelRewards(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, e.w6n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.w6n)
         }, this.g2e = e => {
             var t = e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs,
-                n = (t && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24374), {
+                n = (t && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26718), {
                     ButtonTextId: "ConfirmBox_133_ButtonText_0",
                     DescriptionTextId: void 0,
                     IsTimeDownCloseView: !1,
@@ -63,10 +63,10 @@ class ActivityMowingController extends ActivityControllerBase_1.ActivityControll
         }
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(17529, this.d2e), Net_1.Net.Register(18676, this.C2e), Net_1.Net.Register(24374, this.g2e)
+        Net_1.Net.Register(19022, this.d2e), Net_1.Net.Register(18791, this.C2e), Net_1.Net.Register(26718, this.g2e)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(17529), Net_1.Net.UnRegister(18676), Net_1.Net.UnRegister(24374)
+        Net_1.Net.UnRegister(19022), Net_1.Net.UnRegister(18791), Net_1.Net.UnRegister(26718)
     }
     OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange, this.DSe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LeaveInstanceDungeonConfirm, this.fSn)
@@ -89,8 +89,8 @@ class ActivityMowingController extends ActivityControllerBase_1.ActivityControll
     }
     RequestGetPointReward(t, n) {
         var e = Protocol_1.Aki.Protocol.D$n.create();
-        e.w6n = t, e.s5n = n, Net_1.Net.Call(23297, e, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22785) : ((e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(t)).SetPointRewardState(n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t), UiManager_1.UiManager.IsViewOpen("ActivityRewardPopUpView") && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView, e.GetRewardViewData()))
+        e.w6n = t, e.s5n = n, Net_1.Net.Call(22216, e, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16501) : ((e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(t)).SetPointRewardState(n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t), UiManager_1.UiManager.IsViewOpen("ActivityRewardPopUpView") && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView, e.GetRewardViewData()))
         })
     }
     static RequestSetDifficultyAll(e, t) {
@@ -98,7 +98,7 @@ class ActivityMowingController extends ActivityControllerBase_1.ActivityControll
     }
     static RequestExitDungeon() {
         var e = new Protocol_1.Aki.Protocol.q$n;
-        Net_1.Net.Call(26845, e, e => {
+        Net_1.Net.Call(28159, e, e => {
             e || InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest()
         })
     }
@@ -114,9 +114,9 @@ class ActivityMowingController extends ActivityControllerBase_1.ActivityControll
     }
 }(exports.ActivityMowingController = ActivityMowingController).CurrentActivityId = 0, ActivityMowingController.RequestSetDifficulty = (n, o) => {
     var e = Protocol_1.Aki.Protocol.w$n.create();
-    e.w6n = n, e.z6n = o, Net_1.Net.Call(22518, e, e => {
+    e.w6n = n, e.z6n = o, Net_1.Net.Call(15456, e, e => {
         var t;
-        e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25053);
+        e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16475);
         for ([, t] of ModelManager_1.ModelManager.ActivityModel.GetActivityById(n).MowingLevelInfoDict) t.z6n = o;
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshInstancedRecommendLevel)
     })

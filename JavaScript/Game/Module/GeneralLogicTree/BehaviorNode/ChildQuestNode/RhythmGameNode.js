@@ -8,18 +8,18 @@ const IQuest_1 = require("../../../../../UniverseEditor/Interface/IQuest"),
     ChildQuestNodeBase_1 = require("./ChildQuestNodeBase");
 class RhythmGameNode extends ChildQuestNodeBase_1.ChildQuestNodeBase {
     constructor() {
-        super(...arguments), this.$1C = () => {
+        super(...arguments), this.GfC = () => {
             this.SubmitNode()
         }, this.OnAfterSubmit = e => {
-            super.OnAfterSubmit(e), e && EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnRhythmGameFinish, this.$1C) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRhythmGameFinish, this.$1C)
+            super.OnAfterSubmit(e), e && EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnRhythmGameFinish, this.GfC) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRhythmGameFinish, this.GfC)
         }
     }
     get CorrelativeEntities() {}
     OnCreate(e) {
-        return !!super.OnCreate(e) && e.Condition.Type === IQuest_1.EChildQuest.FinishRhythmSpaceship && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRhythmGameFinish, this.$1C), !0)
+        return !!super.OnCreate(e) && e.Condition.Type === IQuest_1.EChildQuest.FinishRhythmSpaceship && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRhythmGameFinish, this.GfC), !0)
     }
     OnDestroy() {
-        super.OnDestroy(), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnRhythmGameFinish, this.$1C) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRhythmGameFinish, this.$1C)
+        super.OnDestroy(), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnRhythmGameFinish, this.GfC) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRhythmGameFinish, this.GfC)
     }
 }
 exports.RhythmGameNode = RhythmGameNode;

@@ -56,5 +56,5 @@ let CharacterCombatMessageComponent = class CharacterCombatMessageComponent exte
         }
     }
 };
-CharacterCombatMessageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(56)], CharacterCombatMessageComponent), exports.CharacterCombatMessageComponent = CharacterCombatMessageComponent;
+CharacterCombatMessageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(58)], CharacterCombatMessageComponent), exports.CharacterCombatMessageComponent = CharacterCombatMessageComponent;
 //# sourceMappingURL=CharacterCombatMessageComponent.js.map

@@ -11,7 +11,8 @@ const UE = require("ue"),
     GenericLayout_1 = require("../../Util/Layout/GenericLayout"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
     RacingBetsRewardItem_1 = require("./Item/RacingBetsRewardItem"),
-    RacingBetsRewardTabItem_1 = require("./Item/RacingBetsRewardTabItem");
+    RacingBetsRewardTabItem_1 = require("./Item/RacingBetsRewardTabItem"),
+    RacingBetsController_1 = require("../RacingBetsController");
 class RacingBetsRewardView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
         super(...arguments), this.HTc = void 0, this.$Tc = void 0, this.B7t = void 0, this.H3e = void 0, this.Og = () => {
@@ -23,12 +24,19 @@ class RacingBetsRewardView extends UiTickViewBase_1.UiTickViewBase {
         }, this.sSt = () => {
             var i, e = this.GetText(4);
             this.HTc ? (i = TimeUtil_1.TimeUtil.SetTimeSecond(TimeUtil_1.TimeUtil.GetNextDayTimeStamp()) - TimeUtil_1.TimeUtil.GetServerTime(), LguiUtil_1.LguiUtil.SetLocalTextNew(e, "Dango_DailyTask_Countdown", TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(i)?.CountDownText ?? ""), e.SetUIActive(!0)) : e.SetUIActive(!1)
-        }, this.WTc = () => new RacingBetsRewardItem_1.RacingBetsRewardItem, this.fqe = () => {
+        }, this.WTc = () => {
+            var i = new RacingBetsRewardItem_1.RacingBetsRewardItem;
+            return i.BindClickGetButtonCallBack(this.qOe), i
+        }, this.fqe = () => {
             var i = new RacingBetsRewardTabItem_1.RacingBetsRewardTabItem;
             return i.BindClickToggleCallBack(this.onl), i
         }, this.onl = e => {
             var i;
             this.HTc !== e && (this.HTc = e, i = this.$Tc.findIndex(i => i === e), this.B7t.SelectGridProxy(i), i = e.GetRewardDataList(), this.H3e.RefreshByData(i), this.sSt())
+        }, this.qOe = () => {
+            var i = [];
+            for (const e of this.HTc?.GetRewardDataList() ?? []) e.CanReceiveReward() && i.push(e.Id);
+            RacingBetsController_1.RacingBetsController.RacingBetsRepeatedTaskRewardRequest(i)
         }, this.Jvt = () => {
             this.CloseMe()
         }

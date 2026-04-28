@@ -8,7 +8,7 @@ const UE = require("ue"),
     GameplayShopBaseItem_1 = require("./GameplayShopBaseItem");
 class GameplayShopItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ItemProxy = void 0, this.BaseItem = void 0, this.XDg = () => {
+        super(...arguments), this.ItemProxy = void 0, this.BaseItem = void 0, this.KDg = () => {
             this.ItemProxy && this.ItemProxy.OnBuyButtonClick()
         }
     }
@@ -33,7 +33,7 @@ class GameplayShopItem extends UiPanelBase_1.UiPanelBase {
             [16, UE.UIText],
             [17, UE.UIItem]
         ], this.BtnBindInfo = [
-            [8, this.XDg]
+            [8, this.KDg]
         ]
     }
     OnStart() {

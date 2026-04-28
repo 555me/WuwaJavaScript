@@ -29,7 +29,7 @@ const UE = require("ue"),
     SkinRootViewModel_1 = require("./SkinRootViewModel");
 class SkinRootView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.TabViewComponent = void 0, this.TabComponent = void 0, this.TabDataList = [], this.C0t = void 0, this.yil = void 0, this.k9m = void 0, this.mrC = !1, this.L6e = 0, this.Nlo = 0, this.$Oe = () => {
+        super(...arguments), this.TabViewComponent = void 0, this.TabComponent = void 0, this.TabDataList = [], this.C0t = void 0, this.yil = void 0, this.k9m = void 0, this.HrC = !1, this.L6e = 0, this.Nlo = 0, this.$Oe = () => {
             const e = this.yil.NeedLoadRole;
             e && BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", "CloseRoleSkinView"), this.CloseMe(() => {
                 e && BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", "CloseRoleSkinView")
@@ -46,7 +46,10 @@ class SkinRootView extends UiViewBase_1.UiViewBase {
                     this.RefreshGamePadKeyTip();
                     break;
                 case 4:
-                    this.k9m?.ChangeModelState(this.yil.GetModelState())
+                    this.k9m?.ChangeModelState(this.yil.GetModelState()), 0 !== this.yil.GetModelState() && 1 !== this.yil.GetModelState() || this.yil.TryShowRoleSystemRoleActor();
+                    break;
+                case 5:
+                    this.i2C(this.yil.GetSelectTabViewName())
             }
         }, this.R6e = e => new SkinTabItem_1.SkinTabItem, this.pqe = e => {
             this.L6e = Time_1.Time.Now;
@@ -81,41 +84,45 @@ class SkinRootView extends UiViewBase_1.UiViewBase {
     }
     OnHandleLoadScene() {
         var e;
-        UiSceneManager_1.UiSceneManager.ShowRoleSystemRoleActor(), (this.yil.NeedLoadRole || this.mrC) && (e = UiSceneManager_1.UiSceneManager.GetActorByTag("RoleFloorCase")) && (this.Nlo = EffectUtil_1.EffectUtil.SpawnUiEffect("RoleSystemFloorEffect", "[RoleRootView.LoadFloorEffect]", e.D_GetTransform(), new EffectContext_1.EffectContext(void 0, e)))
+        UiSceneManager_1.UiSceneManager.ShowRoleSystemRoleActor(), (this.yil.NeedLoadRole || this.HrC) && (e = UiSceneManager_1.UiSceneManager.GetActorByTag("RoleFloorCase")) && (this.Nlo = EffectUtil_1.EffectUtil.SpawnUiEffect("RoleSystemFloorEffect", "[RoleRootView.LoadFloorEffect]", e.D_GetTransform(), new EffectContext_1.EffectContext(void 0, e)))
     }
     async OnHandlePostLoadSceneAsync(e) {
         var t;
-        this.yil.TsUiSceneRoleActor || (this.yil.NeedLoadRole || this.mrC ? (await this.Jjd(), this.mrC = !1) : (t = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor(), this.yil.TsUiSceneRoleActor = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor(), this.k9m.TsUiSceneRoleActor = t))
+        this.yil.TsUiSceneRoleActor || (this.yil.NeedLoadRole || this.HrC ? (await this.Jjd(), this.HrC = !1) : (t = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor(), this.yil.TsUiSceneRoleActor = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor(), this.k9m.TsUiSceneRoleActor = t))
     }
     async Jjd() {
         var e = UiSceneManager_1.UiSceneManager.InitRoleSystemRoleActor(1),
             t = (this.yil.TsUiSceneRoleActor = e, this.k9m.TsUiSceneRoleActor = e, ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.yil.RoleId)),
             t = (await RoleController_1.RoleController.RefreshUiSceneRoleActorAsync(this.yil.TsUiSceneRoleActor, this.yil.RoleId, t.GetRoleSkinId()), UiSceneManager_1.UiSceneManager.GetActorByTag("RoleCase"));
-        t && e.Model.CheckGetComponent(1)?.SetTransformByTag("RoleCase"), this.mrC && (0 === this.yil.GetModelState() || 1 === this.yil.GetModelState() ? UiSceneManager_1.UiSceneManager.ShowRoleSystemRoleActor() : UiSceneManager_1.UiSceneManager.HideRoleSystemRoleActor())
+        t && e.Model.CheckGetComponent(1)?.SetTransformByTag("RoleCase"), this.HrC && (0 === this.yil.GetModelState() || 1 === this.yil.GetModelState() ? UiSceneManager_1.UiSceneManager.ShowRoleSystemRoleActor() : UiSceneManager_1.UiSceneManager.HideRoleSystemRoleActor())
     }
     OnHandleReleaseScene() {
-        UiSceneManager_1.UiSceneManager.HideRoleSystemRoleActor(), EffectSystem_1.EffectSystem.IsValid(this.Nlo) && EffectSystem_1.EffectSystem.StopEffectById(this.Nlo, "[RoleRootView.HandleReleaseScene]", !1), this.mrC = !0, this.m8l()
+        UiSceneManager_1.UiSceneManager.HideRoleSystemRoleActor(), EffectSystem_1.EffectSystem.IsValid(this.Nlo) && EffectSystem_1.EffectSystem.StopEffectById(this.Nlo, "[RoleRootView.HandleReleaseScene]", !1), this.HrC = !0, this.m8l()
     }
     OnBeforeShow() {
         this.UpdateDynamicTabComponent(), this.RefreshGamePadKeyTip()
     }
     UpdateDynamicTabComponent() {
-        this.TabDataList = ModelManager_1.ModelManager.RoleSkinModel.GetSkinTabList(this.yil.IsMainRole);
+        this.TabDataList = ModelManager_1.ModelManager.RoleSkinModel.GetSkinTabList(this.yil.IsMainRole, this.yil.RoleId);
         var t = this.TabDataList.length,
             i = this.TabComponent.CreateTabItemDataByLength(t);
         for (let e = 0; e < t; e++) {
             var o = this.TabDataList[e].ChildViewName,
-                o = this.yil.GetTabRedDotName(o);
-            i[e].RedDotName = o
+                n = this.yil.GetTabRedDotName(o),
+                o = this.yil.GetTabRedDotUid(o);
+            i[e].RedDotName = n, i[e].RedDotUid = o
         }
         this.TabComponent.RefreshTabItem(i, () => {
-            let t = 0;
-            for (let e = 0; e < this.TabDataList.length; e++)
-                if (this.TabDataList[e].ChildViewName === this.yil.GetCurSelectTabViewName()) {
-                    t = e;
-                    break
-                } this.TabComponent.SelectToggleByIndex(t, !0)
+            this.i2C(this.yil.GetCurSelectTabViewName())
         })
+    }
+    i2C(t) {
+        let i = 0;
+        for (let e = 0; e < this.TabDataList.length; e++)
+            if (this.TabDataList[e].ChildViewName === t) {
+                i = e;
+                break
+            } this.TabComponent.SelectToggleByIndex(i, !0)
     }
     OnBeforeHide() {
         this.TabViewComponent.HideCurrentTabView(), this.LastHide && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkinRootViewDestroy), this.yil.SetModelState(0))
@@ -135,7 +142,7 @@ class SkinRootView extends UiViewBase_1.UiViewBase {
     RefreshGamePadKeyTip() {
         this.GetItem(3)?.SetUIActive(!1), this.GetItem(4)?.SetUIActive(!1);
         var e = this.yil.GetCurSelectTabViewName();
-        "RoleSkinTabView" === e ? this.GetItem(3)?.SetUIActive(!0) : "FlySkinTabView" === e && (e = !this.TabComponent.IsUiActiveInHierarchy(), this.GetItem(4)?.SetUIActive(e))
+        "RoleSkinTabView" === e || "RoleOrnamentTabView" === e ? this.GetItem(3)?.SetUIActive(!0) : "FlySkinTabView" === e && (e = !this.TabComponent.IsUiActiveInHierarchy(), this.GetItem(4)?.SetUIActive(e))
     }
     SetMoveGamepadKeyTipActive(e) {
         this.GetItem(4)?.SetUIActive(e)

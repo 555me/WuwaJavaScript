@@ -24,7 +24,7 @@ const UE = require("ue"),
     ScreenEffectSystem_1 = require("../../../Render/Effect/ScreenEffectSystem/ScreenEffectSystem");
 class SubLevelVisibleAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
     constructor() {
-        super(...arguments), this.lW_ = void 0, this.ap1 = void 0, this.cW_ = 0, this.xe = 0, this._Dt = 0, this.nx = void 0
+        super(...arguments), this.lW_ = void 0, this.cW_ = 0, this.xe = 0, this._Dt = 0, this.nx = void 0
     }
     OnDestroy() {
         this.gW_()
@@ -36,10 +36,10 @@ class SubLevelVisibleAssistant extends ControllerAssistantBase_1.ControllerAssis
         return this.xe = e.ActionId, this._Dt = e.GroupId, this.nx = e.Context, this.qSr(), this.wsm(e.ActionParams), await this.dW_(e.ActionParams), this.Lsm(e.ActionParams), this.gW_(), this.xe = 0, this._Dt = 0, !(this.nx = void 0)
     }
     qSr() {
-        this.lW_ = new CustomPromise_1.CustomPromise, this.ap1 = new CustomPromise_1.CustomPromise
+        this.lW_ = new CustomPromise_1.CustomPromise
     }
     gW_() {
-        this.lW_ = void 0, this.ap1 = void 0
+        this.lW_ = void 0
     }
     wsm(e) {
         e = e.TransitionOption;
@@ -49,20 +49,26 @@ class SubLevelVisibleAssistant extends ControllerAssistantBase_1.ControllerAssis
     Lsm(e) {
         ModelManager_1.ModelManager.SubLevelModel.UnsetSubLevelSwitching(), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()
     }
-    async dW_(t) {
+    async dW_(i) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 开始", ["ActionId", this.xe], ["GroupId", this._Dt]);
-        var i, s = t.TransitionOption;
-        if (s) {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 开始执行转换表现", ["ActionId", this.xe], ["GroupId", this._Dt]), s.SceneCaptureEffect && !StringUtils_1.StringUtils.IsBlank(s.SceneCaptureEffect) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 开始播放SceneCaptureEffect(场景特效)", ["Path", s.SceneCaptureEffect], ["ActionId", this.xe], ["GroupId", this._Dt]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.KuroCaptureSceneColor.Release"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.KuroCaptureSceneColor.ImmediateCapture 5"), this.cW_ = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, Global_1.Global.BaseCharacter?.D_GetTransform(), s.SceneCaptureEffect, "[LevelEventSetSubLevelsVisible]", void 0, 3, void 0, e => {
+        var s, l = i.TransitionOption;
+        if (l) {
+            const o = new CustomPromise_1.CustomPromise,
+                r = UE.KuroCaptureEventManager.Get();
+            let e = !1;
+            const n = () => {
+                o.SetResult(), r && r.OnSceneColorCaptured.Remove(n)
+            };
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 开始执行转换表现", ["ActionId", this.xe], ["GroupId", this._Dt]), l.SceneCaptureEffect && !StringUtils_1.StringUtils.IsBlank(l.SceneCaptureEffect) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 开始播放SceneCaptureEffect(场景特效)", ["Path", l.SceneCaptureEffect], ["ActionId", this.xe], ["GroupId", this._Dt]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.KuroCaptureSceneColor.Release"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.KuroCaptureSceneColor.ImmediateCapture 5"), r ? (r.OnSceneColorCaptured.Add(n), e = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "获取 KuroCaptureEventManager 失败！"), this.cW_ = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, Global_1.Global.BaseCharacter?.D_GetTransform(), l.SceneCaptureEffect, "[LevelEventSetSubLevelsVisible]", void 0, 3, void 0, e => {
                 this.lW_.SetResult(e)
-            }), EffectSystem_1.EffectSystem.GetEffectActor(this.cW_)?.K2_AttachToActor(Global_1.Global.BaseCharacter, void 0, 2, 2, 2, !1), 5 !== (i = await this.lW_.Promise) && Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 加载SceneCaptureEffect错误", ["loadResult", i], ["Path", s.SceneCaptureEffect], ["ActionId", this.xe], ["GroupId", this._Dt]), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible SceneCaptureEffect播放成功", ["Path", s.SceneCaptureEffect], ["ActionId", this.xe], ["GroupId", this._Dt]);
-            let e = void 0;
-            s.ScreenEffectLoop && !StringUtils_1.StringUtils.IsBlank(s.ScreenEffectLoop) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 准备开始播放ScreenEffectLoop(屏幕特效)", ["Path", s.ScreenEffectLoop], ["ActionId", this.xe], ["GroupId", this._Dt]), e = await this.mW_(s.ScreenEffectLoop), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible ScreenEffectLoop已经打开", ["Path", s.ScreenEffectLoop], ["ActionId", this.xe], ["GroupId", this._Dt]), TimerSystem_1.GameplayTimerSystem.Next(() => {
-                this.ap1.SetResult()
-            }), await this.ap1.Promise, s.DelayTime && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 39, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 等待指定时间后(再处理子关卡): 开始", ["ActionId", this.xe], ["GroupId", this._Dt], ["DelayTime", s.DelayTime]), (i = s.DelayTime * CommonDefine_1.MILLIONSECOND_PER_SECOND) >= TimerSystem_1.MIN_TIME && i <= TimerSystem_1.MAX_TIME ? await TimerSystem_1.GameplayTimerSystem.Wait(i) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 等待指定时间配置过长或过短，跳过等待", ["ActionId", this.xe], ["GroupId", this._Dt], ["DelayTime", s.DelayTime]), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelEvent", 39, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 等待指定时间(再处理子关卡): 完成", ["ActionId", this.xe], ["GroupId", this._Dt], ["DelayTime", s.DelayTime]), TimerSystem_1.GameplayTimerSystem.Next(async () => {
-                await this.fW_(t)
-            }), s.ScreenEffect && !StringUtils_1.StringUtils.IsBlank(s.ScreenEffect) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 生成ScreenEffect(屏幕特效)", ["Path", s.ScreenEffect], ["ActionId", this.xe], ["GroupId", this._Dt]), await this.mW_(s.ScreenEffect), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 生成ScreenEffect结束", ["Path", s.ScreenEffect], ["ActionId", this.xe], ["GroupId", this._Dt]), e?.IsValid() && (ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().EndScreenEffect(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 关闭ScreenEffectLoop", ["Path", s.ScreenEffectLoop], ["ActionId", this.xe], ["GroupId", this._Dt]), EffectSystem_1.EffectSystem.IsValid(this.cW_) && (EffectSystem_1.EffectSystem.StopEffectById(this.cW_, "[SubLevelVisibleAssistant.StopScreenCaptureEffect]", !1), this.cW_ = 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 关闭ScreenCaptureEffect", ["Path", s.SceneCaptureEffect], ["ActionId", this.xe], ["GroupId", this._Dt])
-        } else await this.fW_(t);
+            }), EffectSystem_1.EffectSystem.GetEffectActor(this.cW_)?.K2_AttachToActor(Global_1.Global.BaseCharacter, void 0, 2, 2, 2, !1), 5 !== (s = await this.lW_.Promise) && Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 加载SceneCaptureEffect错误", ["loadResult", s], ["Path", l.SceneCaptureEffect], ["ActionId", this.xe], ["GroupId", this._Dt]), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible SceneCaptureEffect播放成功", ["Path", l.SceneCaptureEffect], ["ActionId", this.xe], ["GroupId", this._Dt]);
+            let t = void 0;
+            l.ScreenEffectLoop && !StringUtils_1.StringUtils.IsBlank(l.ScreenEffectLoop) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 准备开始播放ScreenEffectLoop(屏幕特效)", ["Path", l.ScreenEffectLoop], ["ActionId", this.xe], ["GroupId", this._Dt]), t = await this.mW_(l.ScreenEffectLoop), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible ScreenEffectLoop已经打开", ["Path", l.ScreenEffectLoop], ["ActionId", this.xe], ["GroupId", this._Dt]), e || TimerSystem_1.GameplayTimerSystem.Next(() => {
+                o.SetResult()
+            }), await o.Promise, l.DelayTime && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 39, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 等待指定时间后(再处理子关卡): 开始", ["ActionId", this.xe], ["GroupId", this._Dt], ["DelayTime", l.DelayTime]), (s = l.DelayTime * CommonDefine_1.MILLIONSECOND_PER_SECOND) >= TimerSystem_1.MIN_TIME && s <= TimerSystem_1.MAX_TIME ? await TimerSystem_1.GameplayTimerSystem.Wait(s) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 等待指定时间配置过长或过短，跳过等待", ["ActionId", this.xe], ["GroupId", this._Dt], ["DelayTime", l.DelayTime]), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelEvent", 39, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 等待指定时间(再处理子关卡): 完成", ["ActionId", this.xe], ["GroupId", this._Dt], ["DelayTime", l.DelayTime]), TimerSystem_1.GameplayTimerSystem.Next(async () => {
+                await this.fW_(i)
+            }), l.ScreenEffect && !StringUtils_1.StringUtils.IsBlank(l.ScreenEffect) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 生成ScreenEffect(屏幕特效)", ["Path", l.ScreenEffect], ["ActionId", this.xe], ["GroupId", this._Dt]), await this.mW_(l.ScreenEffect), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 生成ScreenEffect结束", ["Path", l.ScreenEffect], ["ActionId", this.xe], ["GroupId", this._Dt]), t?.IsValid() && (ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().EndScreenEffect(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 关闭ScreenEffectLoop", ["Path", l.ScreenEffectLoop], ["ActionId", this.xe], ["GroupId", this._Dt]), EffectSystem_1.EffectSystem.IsValid(this.cW_) && (EffectSystem_1.EffectSystem.StopEffectById(this.cW_, "[SubLevelVisibleAssistant.StopScreenCaptureEffect]", !1), this.cW_ = 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 关闭ScreenCaptureEffect", ["Path", l.SceneCaptureEffect], ["ActionId", this.xe], ["GroupId", this._Dt])
+        } else await this.fW_(i);
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 切换流程结束", ["ActionId", this.xe], ["GroupId", this._Dt])
     }
     async fW_(e) {
@@ -109,7 +115,7 @@ class SubLevelVisibleAssistant extends ControllerAssistantBase_1.ControllerAssis
             $$_: e,
             j$_: t
         });
-        Net_1.Net.Call(18614, e, e => {})
+        Net_1.Net.Call(29408, e, e => {})
     }
 }
 exports.SubLevelVisibleAssistant = SubLevelVisibleAssistant;

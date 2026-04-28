@@ -13,14 +13,14 @@ const Log_1 = require("../../../Core/Common/Log"),
     FlagChallengeData_1 = require("./Data/FlagChallengeData");
 class FlagChallengeModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this._sC = new Map, this.NW1 = new Map, this.M_C = new Map, this.E_C = new Map, this.qfC = new Set
+        super(...arguments), this.DsC = new Map, this.NW1 = new Map, this.AuC = new Map, this.DuC = new Map, this.CvC = new Set
     }
     ParseActivityData(e, t) {
-        let r = this._sC.get(e);
-        r || ((r = new FlagChallengeData_1.FlagChallengeData).ActivityId = e, this._sC.set(e, r)), r.ParseActivityData(t), this.UpdateTeleportData(t.JdC)
+        let r = this.DsC.get(e);
+        r || ((r = new FlagChallengeData_1.FlagChallengeData).ActivityId = e, this.DsC.set(e, r)), r.ParseActivityData(t), this.UpdateTeleportData(t.KfC)
     }
     GetFlagChallengeData(e) {
-        return this._sC.get(e)
+        return this.DsC.get(e)
     }
     UpdateTaskData(e) {
         e.forEach(e => {
@@ -142,14 +142,14 @@ class FlagChallengeModel extends ModelBase_1.ModelBase {
         return void 0 !== a ? a : (a = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetRoleLevelConfigByActivityIdAndLevel(e, t), r.set(t, a.Experience), a.Experience)
     }
     GetMaxLevel(e) {
-        let t = this.M_C.get(e);
+        let t = this.AuC.get(e);
         var r;
-        return void 0 === t && (r = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetRoleLevelConfigListByActivityId(e), t = r.length - 1, this.M_C.set(e, t)), t
+        return void 0 === t && (r = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetRoleLevelConfigListByActivityId(e), t = r.length - 1, this.AuC.set(e, t)), t
     }
     GetMaxLevelExp(e) {
-        let t = this.E_C.get(e);
+        let t = this.DuC.get(e);
         var r;
-        return void 0 === t && (r = this.GetMaxLevel(e), r = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetRoleLevelConfigByActivityIdAndLevel(e, r), t = r.Experience, this.E_C.set(e, t)), t
+        return void 0 === t && (r = this.GetMaxLevel(e), r = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetRoleLevelConfigByActivityIdAndLevel(e, r), t = r.Experience, this.DuC.set(e, t)), t
     }
     GetTargetLevelUpExp(e, t) {
         let r = t ?? this.GetFixedLevel(e);
@@ -169,11 +169,11 @@ class FlagChallengeModel extends ModelBase_1.ModelBase {
     }
     UpdateTeleportData(e) {
         e.forEach(e => {
-            this.qfC.add(e)
+            this.CvC.add(e)
         })
     }
     IsTeleportUnlock(e) {
-        return this.qfC.has(e)
+        return this.CvC.has(e)
     }
     GetAllRoleAttrAddList(e) {
         var t, r, a = this.GetTotalLevel(e),

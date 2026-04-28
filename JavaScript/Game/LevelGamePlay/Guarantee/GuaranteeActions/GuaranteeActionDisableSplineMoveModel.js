@@ -20,7 +20,7 @@ class GuaranteeActionDisableSplineMoveModel extends GuaranteeActionBase_1.Guaran
                 default:
                     return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 6, "EnableSplineMoveModel不接受此对象类型", ["Type", a.Target.Type]))
             }
-            o = e?.GetComponent(117);
+            o = e?.GetComponent(119);
             o?.Valid && o.EndSplineMove(a.SplineEntityId)
         } else Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 18, "EnableSplineMoveModel保底行为执行失败，参数错误")
     }

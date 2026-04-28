@@ -33,7 +33,7 @@ class GamePingController extends UiControllerBase_1.UiControllerBase {
     }
     static gTo() {
         var e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
-        return 0 === e || !(e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)) || 1 !== e.WorldDungeonSubType
+        return 0 === e || !(e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)) || 1 !== e.WorldDungeonSubType && 54 !== e.InstSubType
     }
     static P3e() {
         GamePingController.qKt = TimerSystem_1.GameplayTimerSystem.Forever(GamePingController.GKt, REFRESH_PING_INTERVAL_MS)

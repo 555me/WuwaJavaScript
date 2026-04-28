@@ -31,8 +31,8 @@ class SceneItemManipulableTrackTargetCastToTargetState extends SceneItemManipula
     OnTick(t) {
         super.OnTick(t), this.Timer += t;
         let e = this.Gsr,
-            i = (this.Nsr?.IsValid && (e *= this.Nsr.GetFloatValue(this.Timer)), this.Ist);
-        this.qsr?.IsValid && (i *= this.qsr.GetFloatValue(this.Timer)), this.Knr.Normalize();
+            i = (this.Nsr?.IsValid() && (e *= this.Nsr.GetFloatValue(this.Timer)), this.Ist);
+        this.qsr?.IsValid() && (i *= this.qsr.GetFloatValue(this.Timer)), this.Knr.Normalize();
         var r = Vector_1.Vector.Create(),
             s = (void 0 !== this.Yoi ? r.DeepCopy(this.$oi.D_GetSocketLocation(this.Yoi)) : r.DeepCopy(this.FPo.ActorLocationProxy), Vector_1.Vector.Create(this.SceneItem.ActorComp.ActorLocationProxy)),
             r = Vector_1.Vector.Create(r),

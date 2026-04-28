@@ -30,13 +30,13 @@ const UE = require("ue"),
 let MonsterDeathComponent = class MonsterDeathComponent extends BaseDeathComponent_1.BaseDeathComponent {
     constructor() {
         super(...arguments), this.Xte = void 0, this.sDe = void 0, this.s7r = void 0, this.Sim = void 0, this.DeathTagTask = void 0, this.DeathTimerTask = void 0, this.OnDeathEnded = () => {
-            this.ClearDeathTasks(), this.Xte?.Valid && (this.Xte.AddTag(1963731483), this.Xte.AddTag(-208062360)), this.Entity.Disable("[DeathComponent.SetActive] 死亡隐藏"), this.Entity.GetComponent(47)?.CancelForceDisableAnimOptimization(6), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DropItemStarted, this.Entity?.Id), ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(this.Entity)
+            this.ClearDeathTasks(), this.Xte?.Valid && (this.Xte.AddTag(1963731483), this.Xte.AddTag(-208062360)), this.Entity.Disable("[DeathComponent.SetActive] 死亡隐藏"), this.Entity.GetComponent(49)?.CancelForceDisableAnimOptimization(6), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DropItemStarted, this.Entity?.Id), ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(this.Entity)
         }, this.zpe = () => {
             this.IsDeadInternal || this.Bml()
         }
     }
     OnInit() {
-        return this.Xte = this.Entity.CheckGetComponent(218), !0
+        return this.Xte = this.Entity.CheckGetComponent(220), !0
     }
     OnStart() {
         var e, t;
@@ -46,12 +46,12 @@ let MonsterDeathComponent = class MonsterDeathComponent extends BaseDeathCompone
         return this.ClearDeathTasks(), this.sDe && (EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this.zpe) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this.zpe), this.sDe = void 0), this.Sim && (this.Sim.Clear(), this.Sim = void 0), !0
     }
     ExecuteDeath(e) {
-        return !!super.ExecuteDeath(e) && (SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadBefore), this.Entity.GetComponent(185)?.RemoveBuffByEffectType(36, "实体死亡移除冰冻buff"), this.Xte.AddTag(1008164187), this.Entity.GetComponent(191)?.DetachFromHost(!0, !1, !1), this.Entity.GetComponent(43)?.StopAllSkills("MonsterDeathComponent.ExecuteDeath"), this.Entity.GetComponent(111)?.ResetCharState(), this.Entity.GetComponent(185)?.RemoveAllDurationBuffs("实体死亡清理持续型buff"), this.PlayDeathAnimation(e), this.Bml(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnRoleDead, this.Entity.Id), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf), !0)
+        return !!super.ExecuteDeath(e) && (SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadBefore), this.Entity.GetComponent(187)?.RemoveBuffByEffectType(36, "实体死亡移除冰冻buff"), this.Xte.AddTag(1008164187), this.Entity.GetComponent(193)?.DetachFromHost(!0, !1, !1), this.Entity.GetComponent(45)?.StopAllSkills("MonsterDeathComponent.ExecuteDeath"), this.Entity.GetComponent(113)?.ResetCharState(), this.Entity.GetComponent(187)?.RemoveAllDurationBuffs("实体死亡清理持续型buff"), this.PlayDeathAnimation(e), this.Bml(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnRoleDead, this.Entity.Id), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf), !0)
     }
     PlayDeathAnimation(i) {
         if (!ModelManager_1.ModelManager.DeadReviveModel.SkipDeathAnim && !this.Xte?.HasTag(-1943786195) && this.MontageComponent?.Valid && this.Entity.IsInit && this.Entity.Active) {
-            if (!this.xzd()) {
-                var e = this.Entity.GetComponent(111)?.PositionState;
+            if (!this.xzd() && !this.TryPlayDeathMontageWithTag(this.OnDeathEnded, i, !0)) {
+                var e = this.Entity.GetComponent(113)?.PositionState;
                 if (e === CharacterUnifiedStateTypes_1.ECharPositionState.Water) this.PlayDeathMontageWithType(1, this.OnDeathEnded, i, !0);
                 else {
                     if (e === CharacterUnifiedStateTypes_1.ECharPositionState.Air) {
@@ -96,5 +96,5 @@ let MonsterDeathComponent = class MonsterDeathComponent extends BaseDeathCompone
         }
     }
 };
-MonsterDeathComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(194)], MonsterDeathComponent), exports.MonsterDeathComponent = MonsterDeathComponent;
+MonsterDeathComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(196)], MonsterDeathComponent), exports.MonsterDeathComponent = MonsterDeathComponent;
 //# sourceMappingURL=MonsterDeathComponent.js.map

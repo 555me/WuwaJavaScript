@@ -13,6 +13,7 @@ const UE = require("ue"),
     ControllerHolder_1 = require("../../../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../../../Manager/ModelManager"),
     FormationAttributeController_1 = require("../../../../../../Module/Abilities/FormationAttributeController"),
+    FormationDataController_1 = require("../../../../../../Module/Abilities/FormationDataController"),
     SceneTeamEvent_1 = require("../../../../../../Module/SceneTeam/SceneTeamEvent"),
     ActorUtils_1 = require("../../../../../../Utils/ActorUtils"),
     CombatLog_1 = require("../../../../../../Utils/CombatLog"),
@@ -38,8 +39,9 @@ function getTarget(t, e) {
 }
 class Trigger {
     constructor(t, e, i, s, r, n) {
-        if (this.Config = t, this.Handle = e, this.OwnerTriggerComp = i, this.Callback = r, this.Checker = n, this.Rgr = void 0, this.TriggerType = void 0, this.dce = !1, this.fYo = 0, this.DebugName = void 0, this.IterationLock = -1, !t) throw new Error("找不到对应的Trigger配置");
+        if (this.Config = t, this.Handle = e, this.OwnerTriggerComp = i, this.Callback = r, this.Checker = n, this.Rgr = void 0, this.TriggerType = void 0, this.dce = !1, this.ExecuteType = TriggerType_1.EExecuteType.Default, this.z_C = !1, this.fYo = 0, this.DebugName = void 0, this.IterationLock = -1, !t) throw new Error("找不到对应的Trigger配置");
         if (this.TriggerType = TriggerType_1.ETriggerEvent[t.Type], void 0 === this.TriggerType) throw new Error("找不到对应的Trigger触发器类型");
+        this.ExecuteType = t.ExecuteType ?? TriggerType_1.EExecuteType.Default, this.z_C = !1;
         e = t.Formula, r = t.Params?.length ? JSON.parse(t.Params) : {};
         r.Owner = i?.Entity, this.Rgr = new ConditionFormula_1.Formula(e).SetBuiltinFunctions(s).AddBuiltinFunction("Accumulate", (t, e, i = !0) => !!i && (this.fYo += t, this.fYo >= e) && !(this.fYo = 0)).SetDefaultParams(r)
     }
@@ -48,7 +50,7 @@ class Trigger {
         this.dce !== t && ((this.dce = t) ? this.OnActive() : this.OnInactive())
     }
     Destroy() {
-        this.SetActive(!1), this.OwnerTriggerComp = void 0, this.Config = void 0, this.Callback = void 0
+        this.SetActive(!1), this.OwnerTriggerComp = void 0, this.Config = void 0, this.ExecuteType = TriggerType_1.EExecuteType.Default, this.z_C = !1, this.Callback = void 0
     }
     static GetClass(t) {
         switch (t) {
@@ -103,15 +105,27 @@ class Trigger {
             case TriggerType_1.ETriggerEvent.RegionDetectTrigger:
                 return RegionDetectTrigger;
             case TriggerType_1.ETriggerEvent.BreakWeaknessTrigger:
-                return BreakWeaknessTrigger
+                return BreakWeaknessTrigger;
+            case TriggerType_1.ETriggerEvent.EnterBattleTrigger:
+                return EnterBattleTrigger;
+            case TriggerType_1.ETriggerEvent.LeaveBattleTrigger:
+                return LeaveBattleTrigger
         }
     }
+    CanContinuousTrigger() {
+        return this.ExecuteType !== TriggerType_1.EExecuteType.DisableContinuousTrigger
+    }
     EvaluateAndExecute(t) {
-        if (this.Rgr.Evaluate(t)) try {
-            this.TryLock() ? (this.Callback?.(this.Rgr.Params, t), this.Unlock()) : CombatLog_1.CombatLog.Error("PassiveSkill", this.OwnerTriggerComp?.Entity, "被动技能不能在同一个调用栈中递归触发", ["触发器", ""], ["Formula", ""])
-        } catch (t) {
-            this.Unlock(), t instanceof Error ? CombatLog_1.CombatLog.ErrorWithStack("PassiveSkill", this.OwnerTriggerComp?.Entity, "触发器回调函数执行错误", t, ["触发器", ""], ["Formula", ""], ["错误信息", t.message]) : CombatLog_1.CombatLog.Error("PassiveSkill", this.OwnerTriggerComp?.Entity, "触发器回调函数执行错误", ["触发器", ""], ["Formula", ""], ["错误信息", t])
-        } else;
+        if (this.Rgr.Evaluate(t)) {
+            if (this.CanContinuousTrigger() || !this.z_C) {
+                this.z_C = !0;
+                try {
+                    this.TryLock() ? (this.Callback?.(this.Rgr.Params, t), this.Unlock()) : CombatLog_1.CombatLog.Error("PassiveSkill", this.OwnerTriggerComp?.Entity, "被动技能不能在同一个调用栈中递归触发", ["触发器", ""], ["Formula", ""])
+                } catch (t) {
+                    this.Unlock(), t instanceof Error ? CombatLog_1.CombatLog.ErrorWithStack("PassiveSkill", this.OwnerTriggerComp?.Entity, "触发器回调函数执行错误", t, ["触发器", ""], ["Formula", ""], ["错误信息", t.message]) : CombatLog_1.CombatLog.Error("PassiveSkill", this.OwnerTriggerComp?.Entity, "触发器回调函数执行错误", ["触发器", ""], ["Formula", ""], ["错误信息", t])
+                }
+            }
+        } else this.z_C = !1
     }
     TryLock() {
         return this.IterationLock !== Time_1.Time.Frame && (this.IterationLock = Time_1.Time.Frame, !0)
@@ -247,7 +261,7 @@ class AttributeChangedTrigger extends Trigger {
         t && AbilityEvent_1.AbilityEvent.Remove(t, 5, this.AttributeId, this.OnEvent)
     }
     BPm(t) {
-        var e = t?.GetComponent(184);
+        var e = t?.GetComponent(186);
         e && (e = e.GetCurrentValue(this.AttributeId), this.OnEvent(this.AttributeId, t, e, e))
     }
 }
@@ -275,7 +289,7 @@ class TeamAttributeChangedTrigger extends Trigger {
 class TagTrigger extends Trigger {
     constructor() {
         super(...arguments), this.CheckRemove = !1, this.TargetType = 0, this.InitBehavior = 0, this.TagIds = [], this.LogicRelation = 0, this.OnEvent = (t, e) => {
-            this.CheckRemove === e || this.Checker && !this.Checker() || (e = this.OwnerTriggerComp?.Entity.GetComponent(218)) && this.CheckTagCondition(e, !1) && this.EvaluateAndExecute({})
+            this.CheckRemove === e || this.Checker && !this.Checker() || (e = this.OwnerTriggerComp?.Entity.GetComponent(220)) && this.CheckTagCondition(e, !1) && this.EvaluateAndExecute({})
         }
     }
     OnInitParams(t) {
@@ -292,7 +306,7 @@ class TagTrigger extends Trigger {
     }
     OnActive() {
         if (0 !== this.TagIds.length) {
-            var e = this.OwnerTriggerComp?.Entity.GetComponent(218);
+            var e = this.OwnerTriggerComp?.Entity.GetComponent(220);
             if (e) {
                 let t = !1;
                 switch (this.InitBehavior) {
@@ -312,7 +326,7 @@ class TagTrigger extends Trigger {
     }
     OnInactive() {
         if (0 !== this.TagIds.length) {
-            var t = this.OwnerTriggerComp?.Entity.GetComponent(218);
+            var t = this.OwnerTriggerComp?.Entity.GetComponent(220);
             if (t)
                 for (const e of this.TagIds) t.RemoveTagAddOrRemoveListener(e, this.OnEvent)
         }
@@ -333,7 +347,7 @@ class TagStackTrigger extends Trigger {
     }
     OnActive() {
         if (void 0 !== this.TagId) {
-            var t = this.OwnerTriggerComp?.Entity.GetComponent(218);
+            var t = this.OwnerTriggerComp?.Entity.GetComponent(220);
             if (t) {
                 var e = t.GetTagCount(this.TagId);
                 switch (this.InitBehavior) {
@@ -348,41 +362,41 @@ class TagStackTrigger extends Trigger {
         }
     }
     OnInactive() {
-        void 0 !== this.TagId && (this.OwnerTriggerComp?.Entity.GetComponent(218))?.RemoveTagChangedListener(this.TagId, this.OnEvent)
+        void 0 !== this.TagId && (this.OwnerTriggerComp?.Entity.GetComponent(220))?.RemoveTagChangedListener(this.TagId, this.OnEvent)
     }
 }
 class LimitDodgeTrigger extends Trigger {
     constructor() {
-        super(...arguments), this.TargetType = 0, this.IlC = 0, this.OnEvent = (t, e, i, s) => {
-            this.TlC(t, e, i, s)
+        super(...arguments), this.TargetType = 0, this.M1C = 0, this.OnEvent = (t, e, i, s) => {
+            this.E1C(t, e, i, s)
         }, this.OnHitLocal = (t, e) => {
-            this.RlC(e.Attacker, e.Target, e.SkillId, BigInt(e.BulletId))
+            this.I1C(e.Attacker, e.Target, e.SkillId, BigInt(e.BulletId))
         }, this.OnHitRemote = t => {
-            this.RlC(t.Attacker, t.Target, t.SkillId, BigInt(t.BulletId))
+            this.I1C(t.Attacker, t.Target, t.SkillId, BigInt(t.BulletId))
         }
     }
     OnInitParams(t) {
-        this.TargetType = Number(t[0] ?? 0), this.IlC = Number(t[1] ?? 1)
+        this.TargetType = Number(t[0] ?? 0), this.M1C = Number(t[1] ?? 1)
     }
     OnActive() {
         var t = getTarget(this.OwnerTriggerComp?.Entity, this.TargetType);
-        0 < (1 & this.IlC) && t && !EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CharLimitDodge, this.OnEvent) && EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharLimitDodge, this.OnEvent), 0 < (2 & this.IlC) && t && (EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CharBeHitLocal, this.OnHitLocal) || EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharBeHitLocal, this.OnHitLocal), EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CharBeHitRemote, this.OnHitRemote) || EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharBeHitRemote, this.OnHitRemote))
+        0 < (1 & this.M1C) && t && !EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CharLimitDodge, this.OnEvent) && EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharLimitDodge, this.OnEvent), 0 < (2 & this.M1C) && t && (EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CharBeHitLocal, this.OnHitLocal) || EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharBeHitLocal, this.OnHitLocal), EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CharBeHitRemote, this.OnHitRemote) || EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharBeHitRemote, this.OnHitRemote))
     }
     OnInactive() {
         var t = getTarget(this.OwnerTriggerComp?.Entity, this.TargetType);
-        0 < (1 & this.IlC) && t && EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CharLimitDodge, this.OnEvent) && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharLimitDodge, this.OnEvent), 0 < (2 & this.IlC) && t && (EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CharBeHitLocal, this.OnHitLocal) && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharBeHitLocal, this.OnHitLocal), EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CharBeHitRemote, this.OnHitRemote)) && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharBeHitRemote, this.OnHitRemote)
+        0 < (1 & this.M1C) && t && EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CharLimitDodge, this.OnEvent) && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharLimitDodge, this.OnEvent), 0 < (2 & this.M1C) && t && (EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CharBeHitLocal, this.OnHitLocal) && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharBeHitLocal, this.OnHitLocal), EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CharBeHitRemote, this.OnHitRemote)) && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharBeHitRemote, this.OnHitRemote)
     }
-    TlC(t, e, i, s) {
+    E1C(t, e, i, s) {
         this.Checker && !this.Checker() || (e = {
             Attacker: t,
             Victim: e,
             SkillID: i,
-            SkillType: (EntitySystem_1.EntitySystem.Get(t.Id)?.GetComponent(43)?.GetSkillInfo(i))?.SkillGenre,
+            SkillType: (EntitySystem_1.EntitySystem.Get(t.Id)?.GetComponent(45)?.GetSkillInfo(i))?.SkillGenre,
             BulletID: s
         }, this.EvaluateAndExecute(e))
     }
-    RlC(t, e, i, s) {
-        e.GetComponent(218)?.HasTag(-1221493771) && this.TlC(t, e, i, s)
+    I1C(t, e, i, s) {
+        e.GetComponent(220)?.HasTag(-1221493771) && this.E1C(t, e, i, s)
     }
 }
 class SkillTrigger extends Trigger {
@@ -390,7 +404,7 @@ class SkillTrigger extends Trigger {
         super(...arguments), this.TargetType = 0, this.SkillIds = [], this.AllSKill = !1, this.CheckEnd = !1, this.OnSelfEvent = (e, i) => {
             if ((!this.Checker || this.Checker()) && (this.AllSKill || this.SkillIds.includes(i))) {
                 let t = EntitySystem_1.EntitySystem.Get(e);
-                var e = (t = FollowUtils_1.FollowUtils.IsFollowShooterByEntity(t) ? FollowUtils_1.FollowUtils.ShouldForwardToFrontChar(t) : t)?.GetComponent(43),
+                var e = (t = FollowUtils_1.FollowUtils.IsFollowShooterByEntity(t) ? FollowUtils_1.FollowUtils.ShouldForwardToFrontChar(t) : t)?.GetComponent(45),
                     s = e?.GetSkillInfo(i);
                 if (e && s) {
                     var r = [];
@@ -565,19 +579,19 @@ class DeathTrigger extends Trigger {
 class KillTrigger extends Trigger {
     constructor() {
         super(...arguments), this.TargetType = 0, this.OnEvent = (t, e, i, s) => {
-            var r, n;
-            this.Checker && !this.Checker() || (r = s.Damage, n = s.DamageData, i.IsTargetKilled && (t = {
+            var r;
+            this.Checker && !this.Checker() || (r = s.Damage, e = {
                 Attacker: t,
                 Victim: e,
-                DamageID: n.Id,
+                DamageID: (t = s.DamageData).Id,
                 SkillID: i?.SkillId ?? 0,
                 SkillType: i?.SkillGenre,
-                DamageType: n.Type,
-                DamageSubType: n.SubType,
+                DamageType: t.Type,
+                DamageSubType: t.SubType,
                 ElementType: s.Element,
                 DamageValue: -r,
                 IsCritical: i.IsCritical
-            }, this.EvaluateAndExecute(t)))
+            }, this.EvaluateAndExecute(e))
         }
     }
     OnInitParams(t) {
@@ -585,11 +599,11 @@ class KillTrigger extends Trigger {
     }
     OnActive() {
         var t = getTarget(this.OwnerTriggerComp?.Entity, this.TargetType);
-        t && !EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CharDamage, this.OnEvent) && EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharDamage, this.OnEvent)
+        t && !EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CharKillTarget, this.OnEvent) && EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharKillTarget, this.OnEvent)
     }
     OnInactive() {
         var t = getTarget(this.OwnerTriggerComp?.Entity, this.TargetType);
-        t && EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CharDamage, this.OnEvent) && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharDamage, this.OnEvent)
+        t && EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CharKillTarget, this.OnEvent) && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharKillTarget, this.OnEvent)
     }
 }
 class GameplayEventTrigger extends Trigger {
@@ -604,10 +618,10 @@ class GameplayEventTrigger extends Trigger {
         this.TagId = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t[0].trim()), void 0 === this.TagId && CombatLog_1.CombatLog.Error("PassiveSkill", this.OwnerTriggerComp?.Entity, "被动技能的GameplayEvent找不到对应的tagId", ["GameplayEvent", t[1]])
     }
     OnActive() {
-        void 0 !== this.TagId && (this.OwnerTriggerComp?.Entity.GetComponent(17))?.AddGameplayEventListener(this.TagId, this.OnEvent)
+        void 0 !== this.TagId && (this.OwnerTriggerComp?.Entity.GetComponent(19))?.AddGameplayEventListener(this.TagId, this.OnEvent)
     }
     OnInactive() {
-        void 0 !== this.TagId && (this.OwnerTriggerComp?.Entity.GetComponent(17))?.RemoveGameplayEventListener(this.TagId, this.OnEvent)
+        void 0 !== this.TagId && (this.OwnerTriggerComp?.Entity.GetComponent(19))?.RemoveGameplayEventListener(this.TagId, this.OnEvent)
     }
 }
 class QteGoBattleTrigger extends Trigger {
@@ -691,13 +705,19 @@ class BuffInstigatorTrigger extends Trigger {
     OnInitParams(t) {
         this.TargetType = Number(t[0] ?? 0);
         var e = t[1]?.split("#");
-        if (e) {
-            for (const s of e) {
-                var i = Number(s);
+        if (e)
+            for (const r of e) {
+                var i = Number(r);
                 Number.isInteger(i) && 0 < i && this.ListenBuffIds.add(i)
             }
-            this.NotIncludeBornBuff = "1" === t[2]
-        }
+        this.NotIncludeBornBuff = "1" === t[2];
+        e = t[3]?.split("#");
+        if (e)
+            for (const n of e) {
+                var s = Number(n);
+                if (Number.isInteger(s) && 0 < s)
+                    for (const h of ControllerHolder_1.ControllerHolder.BuffController.GetBuffIdsByGroup(s)) this.ListenBuffIds.add(h)
+            }
     }
     OnActive() {
         var t = getTarget(this.OwnerTriggerComp?.Entity, this.TargetType);
@@ -738,12 +758,18 @@ class BuffVictimTrigger extends Trigger {
             if (i) {
                 var s = Number(i[0]),
                     r = Number(i[1]),
-                    i = Number(i[2]);
-                if (!Number.isInteger(r) || !Number.isInteger(i) || !Number.isInteger(s)) return void CombatLog_1.CombatLog.Error("PassiveSkill", this.OwnerTriggerComp?.Entity, "BuffVictimTrigger参数错误", ["triggerName", ""], ["params", e]);
-                let t = this.ListenBuffIds.get(r);
-                t || this.ListenBuffIds.set(r, t = []), t.push([s, i])
+                    n = Number(i[2]),
+                    i = Number(i[3] ?? 0);
+                if (!Number.isInteger(r) || !Number.isInteger(n) || !Number.isInteger(s)) return void CombatLog_1.CombatLog.Error("PassiveSkill", this.OwnerTriggerComp?.Entity, "BuffVictimTrigger参数错误", ["triggerName", ""], ["params", e]);
+                if (0 === i) this.wHC(r, s, n);
+                else
+                    for (const h of ControllerHolder_1.ControllerHolder.BuffController.GetBuffIdsByGroup(r)) this.wHC(h, s, n)
             }
         }
+    }
+    wHC(t, e, i) {
+        let s = this.ListenBuffIds.get(t);
+        s || this.ListenBuffIds.set(t, s = []), s.push([e, i])
     }
     OnActive() {
         var t = getTarget(this.OwnerTriggerComp?.Entity, this.TargetType);
@@ -961,6 +987,38 @@ class BreakWeaknessTrigger extends Trigger {
     OnInactive() {
         var t = getTarget(this.OwnerTriggerComp?.Entity, this.TargetType);
         t && EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.TriggerBreakWeakness, this.OnEvent) && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.TriggerBreakWeakness, this.OnEvent)
+    }
+}
+class EnterBattleTrigger extends Trigger {
+    constructor() {
+        super(...arguments), this.N1p = !1, this.OnEvent = t => {
+            this.Checker && !this.Checker() || t && this.EvaluateAndExecute({})
+        }
+    }
+    OnInitParams(t) {
+        this.N1p = 1 === Number(t[1] ?? 0)
+    }
+    OnActive() {
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnBattleStateChanged, this.OnEvent) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.OnEvent), !this.N1p && FormationDataController_1.FormationDataController.GlobalIsInFight && this.OnEvent(!0)
+    }
+    OnInactive() {
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnBattleStateChanged, this.OnEvent) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.OnEvent)
+    }
+}
+class LeaveBattleTrigger extends Trigger {
+    constructor() {
+        super(...arguments), this.N1p = !1, this.OnEvent = t => {
+            this.Checker && !this.Checker() || t || this.EvaluateAndExecute({})
+        }
+    }
+    OnInitParams(t) {
+        this.N1p = 1 === Number(t[1] ?? 0)
+    }
+    OnActive() {
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnBattleStateChanged, this.OnEvent) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.OnEvent), this.N1p || FormationDataController_1.FormationDataController.GlobalIsInFight || this.OnEvent(!1)
+    }
+    OnInactive() {
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnBattleStateChanged, this.OnEvent) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.OnEvent)
     }
 }
 //# sourceMappingURL=Trigger.js.map

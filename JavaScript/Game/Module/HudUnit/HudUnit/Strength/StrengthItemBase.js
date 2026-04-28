@@ -40,8 +40,8 @@ class StrengthItemBase extends UiPanelBase_1.UiPanelBase {
     }
     OnAddEvents() {}
     OnRemoveEvents() {}
-    SetEnableStrengthItem(t) {
-        this.IsEnableStrengthItem !== t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("HudUnit", 96, "体力条 SetEnableStrengthItem", ["", this.constructor.name], ["", t]), this.IsEnableStrengthItem = t, this.IsAfterStart) && this.OnEnableStrengthItem(t)
+    SetEnableStrengthItem(t, e = !1) {
+        (this.IsEnableStrengthItem !== t || e) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("HudUnit", 96, "体力条 SetEnableStrengthItem", ["", this.constructor.name], ["", t]), this.IsEnableStrengthItem = t, this.IsAfterStart) && this.OnEnableStrengthItem(t)
     }
     OnEnableStrengthItem(t) {}
     OnAddEntityEvents() {}

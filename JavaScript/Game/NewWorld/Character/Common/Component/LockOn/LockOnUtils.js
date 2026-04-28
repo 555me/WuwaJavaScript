@@ -14,7 +14,7 @@ class LockOnUtils {
         var o = r.Entity.GetComponent(0);
         if (o?.GetRemoveState()) return !1;
         if (!o?.GetVisible()) return !1;
-        var s = r.Entity.GetComponent(218);
+        var s = r.Entity.GetComponent(220);
         if (!s && i) return !1;
         if (s) {
             var n = t ? t.GameplayTags.Num() : 0;
@@ -41,7 +41,7 @@ class LockOnUtils {
     static GetLockOnTargetLocation(r) {
         let t = void 0;
         var e, i;
-        return r?.IsValid() && (e = ActorUtils_1.ActorUtils.GetEntityByActor(r, !1), t = e ? (i = e.Entity?.GetComponent(215), (t = i && (i = i.GetInteractionMainActor()) && (i = i.GetActorByKey(SCENE_ITEM_ACTOR_KEY)) ? i.D_K2_GetActorLocation() : t) || e.Entity.GetComponent(1).ActorLocation) : r.D_K2_GetActorLocation()), t
+        return r?.IsValid() && (e = ActorUtils_1.ActorUtils.GetEntityByActor(r, !1), t = e ? (i = e.Entity?.GetComponent(217), (t = i && (i = i.GetInteractionMainActor()) && (i = i.GetActorByKey(SCENE_ITEM_ACTOR_KEY)) ? i.D_K2_GetActorLocation() : t) || e.Entity.GetComponent(1).ActorLocation) : r.D_K2_GetActorLocation()), t
     }
 }
 exports.LockOnUtils = LockOnUtils;

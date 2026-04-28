@@ -4,12 +4,13 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.QuestTreeCollectBtnItem = void 0;
 const UE = require("ue"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
-    UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
+    UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
+    LogReportDefine_1 = require("../../../LogReport/LogReportDefine");
 class QuestTreeCollectBtnItem extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
         super(), this.Pe = e, this.aKd = () => {
             var e = this.Pe.GetAcceptableNodeList();
-            0 !== e.length && (ControllerHolder_1.ControllerHolder.QuestTreeController.OpenAvailableListView(e), this.GetItem(2).SetUIActive(!1))
+            0 !== e.length && (ControllerHolder_1.ControllerHolder.QuestTreeController.OpenAvailableListView(e), this.GetItem(2).SetUIActive(!1), (e = new LogReportDefine_1.QuestTreeClickAcceptableLogEvent).i_chapter_id = this.Pe.Id, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e))
         }
     }
     OnRegisterComponent() {

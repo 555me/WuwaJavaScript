@@ -35,9 +35,9 @@ class FishingShipData {
             var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.Wpo),
                 i = t?.Entity;
             if (t?.Valid && i?.IsStart && t.Id !== this.sDe?.Id) {
-                this.gh_(), this.sDe = t, this.osn = i.GetComponent(183);
+                this.gh_(), this.sDe = t, this.osn = i.GetComponent(185);
                 var r = i.GetComponent(1)?.Owner,
-                    r = (r?.IsValid() && GlobalData_1.GlobalData.BpEventManager.当捕鱼船创建时.Broadcast(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FishingShipDataRefresh), i.GetComponent(247)),
+                    r = (r?.IsValid() && GlobalData_1.GlobalData.BpEventManager.当捕鱼船创建时.Broadcast(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FishingShipDataRefresh), i.GetComponent(249)),
                     n = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity;
                 let e = !1;
                 r && n && (e = r.IsDriver(n)), this.Sx_(e), EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.RemoveEntity, this.gh_), EventSystem_1.EventSystem.AddWithTarget(i, EventDefine_1.EEventName.OnVehicleBeenEntered, this.M6l), EventSystem_1.EventSystem.AddWithTarget(i, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.E6l), this.$cc(this.sDe)

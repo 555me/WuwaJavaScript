@@ -37,8 +37,8 @@ let SceneItemMonsterGachaItemComponent = SceneItemMonsterGachaItemComponent_1 = 
         return this.Lo = e, !0
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(215), EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn), !0
+        return this.Hte = this.Entity.GetComponent(217), EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn), !0
     }
 };
-SceneItemMonsterGachaItemComponent = SceneItemMonsterGachaItemComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(168)], SceneItemMonsterGachaItemComponent), exports.SceneItemMonsterGachaItemComponent = SceneItemMonsterGachaItemComponent;
+SceneItemMonsterGachaItemComponent = SceneItemMonsterGachaItemComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(170)], SceneItemMonsterGachaItemComponent), exports.SceneItemMonsterGachaItemComponent = SceneItemMonsterGachaItemComponent;
 //# sourceMappingURL=SceneItemMonsterGachaItemComponent.js.map

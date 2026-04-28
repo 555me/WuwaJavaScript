@@ -26,7 +26,7 @@ class RoleFavorData extends RoleModuleDataBase_1.RoleModuleDataBase {
         this.Exp = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoleFavorExpChange)
     }
     UpdateRoleFavorData(e, t) {
-        this.K1o.set(e, this.Q1o(t)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateRoleFavorData, this.RoleId)
+        this.K1o.set(e, this.Q1o(t))
     }
     UpdateUnlockId(e, t, r) {
         var e = this.GetClientFavorTabType(e),

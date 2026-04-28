@@ -40,7 +40,7 @@ class BulletConfig extends ConfigBase_1.ConfigBase {
         BulletConfig.O9o.clear(), BulletConfig.k9o.clear(), BulletConfig.N9o.clear()
     }
     GetBulletData(t, e, l = !0, o = -1) {
-        var a = t.GetComponent(42),
+        var a = t.GetComponent(44),
             i = t.Id;
         let n = BulletConfig.N9o.get(i),
             r = !0,
@@ -101,7 +101,7 @@ class BulletConfig extends ConfigBase_1.ConfigBase {
     }
     GetBulletHitData(e, l) {
         if (!FNameUtil_1.FNameUtil.IsNothing(l)) {
-            var e = e.GetComponent(42),
+            var e = e.GetComponent(44),
                 o = l.toString();
             let t = void 0;
             if (e && !(t = DataTableUtil_1.DataTableUtil.GetDataTableRow(e.DtHitEffect, o)) && e.DtHitEffectExtraList)
@@ -124,7 +124,7 @@ class BulletConfig extends ConfigBase_1.ConfigBase {
     }
     PreloadBulletData(t) {
         var e, l;
-        t?.GetComponent(0)?.IsRole() && (BulletConfig.j9o.Start(), e = t.CheckGetComponent(42), l = t.CheckGetComponent(0).GetModelId(), this.W9o(e.DtBulletInfo, e.DtBulletInfoExtraList, l, t.Id), BulletConfig.j9o.Stop())
+        t?.GetComponent(0)?.IsRole() && (BulletConfig.j9o.Start(), e = t.CheckGetComponent(44), l = t.CheckGetComponent(0).GetModelId(), this.W9o(e.DtBulletInfo, e.DtBulletInfoExtraList, l, t.Id), BulletConfig.j9o.Stop())
     }
     W9o(e, l, o, a, i = void 0) {
         if (!GlobalData_1.GlobalData.IsPlayInEditor && e && void 0 !== o && !BulletConfig.O9o.has(o)) {

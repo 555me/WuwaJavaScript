@@ -124,7 +124,7 @@ class AdviceModel extends ModelBase_1.ModelBase {
     }
     GetCreateAdvicePreConditionState() {
         var e;
-        return this.Q9e() ? ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "IsInInstance"), !1) : ModelManager_1.ModelManager.CreatureModel.IsMyWorld() ? AdviceController_1.AdviceController.CheckIfStandAndInValidActor() ? !((e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(218)).HasTag(1996802261) || !e.HasTag(248240472) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "行为状态.动作状态.站立Tag"), 1)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "CheckIfStandAndInValidActor"), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "IsMyWorld"), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "CheckIfSystemOpen"), !1)
+        return this.Q9e() ? ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "IsInInstance"), !1) : ModelManager_1.ModelManager.CreatureModel.IsMyWorld() ? AdviceController_1.AdviceController.CheckIfStandAndInValidActor() ? !((e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(220)).HasTag(1996802261) || !e.HasTag(248240472) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "行为状态.动作状态.站立Tag"), 1)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "CheckIfStandAndInValidActor"), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "IsMyWorld"), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "CheckIfSystemOpen"), !1)
     }
     GetCreateConditionState() {
         return AdviceController_1.AdviceController.CheckBehindAdviceActor() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "CheckBehindAdviceActor"), !1) : AdviceController_1.AdviceController.CheckInInValidArea() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "CheckInInValidArea"), !1) : !this.CheckIfMaxAdvice()
@@ -135,7 +135,7 @@ class AdviceModel extends ModelBase_1.ModelBase {
     }
     GetCreatePreConditionFailText() {
         var e;
-        return ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? "CannotPutAdviceInInstanceDungeon" : this.Q9e() ? ModelManager_1.ModelManager.CreatureModel.IsMyWorld() ? AdviceController_1.AdviceController.CheckIfStandAndInValidActor() ? (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(218)).HasTag(1996802261) ? "AdviceCannotOpenOnBattle" : e.HasTag(248240472) ? "CurrentStateCannotPutAdvice" : "AdviceJustCanPutWhenStand" : "CurrentStateCannotPutAdvice" : "CannotPutAdviceWhenInOtherWorld" : "FunctionDisable"
+        return ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? "CannotPutAdviceInInstanceDungeon" : this.Q9e() ? ModelManager_1.ModelManager.CreatureModel.IsMyWorld() ? AdviceController_1.AdviceController.CheckIfStandAndInValidActor() ? (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(220)).HasTag(1996802261) ? "AdviceCannotOpenOnBattle" : e.HasTag(248240472) ? "CurrentStateCannotPutAdvice" : "AdviceJustCanPutWhenStand" : "CurrentStateCannotPutAdvice" : "CannotPutAdviceWhenInOtherWorld" : "FunctionDisable"
     }
     GetCreateConditionFailText() {
         var e;

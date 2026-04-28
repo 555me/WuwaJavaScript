@@ -3,7 +3,8 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.TimePointRewardActivity = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt");
+    DicIntInt_1 = require("./SubType/DicIntInt"),
+    IntPair_1 = require("./SubType/IntPair");
 class TimePointRewardActivity {
     constructor() {
         this.J7 = null, this.z7 = 0
@@ -22,6 +23,9 @@ class TimePointRewardActivity {
     }
     rewarditemValue(t) {
         return this.rewarditem(t)?.value()
+    }
+    get Rewards() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.rewardsLength(), this.rewards, this)
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
@@ -46,6 +50,17 @@ class TimePointRewardActivity {
     }
     rewarditemLength() {
         var t = this.J7.__offset(this.z7, 8);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    GetRewardsAt(t, i) {
+        return this.rewards(t)
+    }
+    rewards(t, i) {
+        var e = this.J7.__offset(this.z7, 10);
+        return e ? (i || new IntPair_1.IntPair).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+    }
+    rewardsLength() {
+        var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
 }

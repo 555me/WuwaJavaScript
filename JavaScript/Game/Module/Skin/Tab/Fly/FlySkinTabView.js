@@ -29,7 +29,7 @@ const UE = require("ue"),
     FlySkinTabViewModel_1 = require("./FlySkinTabViewModel");
 class FlySkinTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.L9m = void 0, this.Nkc = void 0, this.GridLayout = void 0, this.ObtainLayout = void 0, this.ucc = void 0, this.c3c = void 0, this.u3c = void 0, this.d3c = void 0, this.A11 = 0, this.P11 = !1, this.m3c = !1, this.x01 = void 0, this.U01 = !1, this.GliderObserver = void 0, this.D01 = () => {
+        super(...arguments), this.L9m = void 0, this.Nkc = void 0, this.GridLayout = void 0, this.ObtainLayout = void 0, this.ucc = void 0, this.c3c = void 0, this.u3c = void 0, this.d3c = void 0, this.A11 = 0, this.P11 = !1, this.x01 = void 0, this.U01 = !1, this.GliderObserver = void 0, this.D01 = () => {
             this.Tt1()
         }, this.CanTabToggleChange = () => {
             var i;
@@ -137,7 +137,7 @@ class FlySkinTabView extends UiTabViewBase_1.UiTabViewBase {
         this.Tt1()
     }
     Tt1() {
-        this.x01 = void 0, this.U01 = !1, this.P11 = !1, this.B01(), this.D11()
+        this.x01 = void 0, this.U01 = !1, this.P11 = !1, this.B01(), this.L9m.EndCameraInput()
     }
     AddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleFlySkinChange, this.Ykc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlySkinEquipResponse, this.vGc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlySkinUnLoadResponse, this.yGc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlySkinEquipToAllRoleResponse, this.SGc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlySkinAllUnLoadResponse, this.f3c), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivateUiCameraAnimationHandle, this.mmo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkinRootViewDestroy, this.D01)
@@ -200,7 +200,7 @@ class FlySkinTabView extends UiTabViewBase_1.UiTabViewBase {
     UpdateUiShowState(i, t) {
         this.Nkc.SetUiShowState(i);
         var e = i ? 1 : 0;
-        this.GetExtendToggle(3).SetToggleState(e, !1), this.GetItem(0)?.SetUIActive(i), this.L9m.SetCaptionItemActive(i), this.L9m.NotifyGamePadKeyTipRefresh(), this.L9m.CameraInputComponent.CanCameraInput = !i, i && t && this.x11()
+        this.GetExtendToggle(3).SetToggleState(e, !1), this.GetItem(0)?.SetUIActive(i), this.L9m.SetCaptionItemActive(i), this.L9m.NotifyGamePadKeyTipRefresh(), this.L9m.SetCameraInputCanInput(!i), i && t && this.x11()
     }
     UpdateIsApplyToAll(i) {
         this.Nkc.SetIsApplyToAll(i);
@@ -216,15 +216,9 @@ class FlySkinTabView extends UiTabViewBase_1.UiTabViewBase {
         var i;
         this.P11 && (i = ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinModelCameraId(this.Nkc.SelectedFlySkinType), this.x01 = i, UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(i, !0, !0, "10010"))
     }
-    Y9m() {
-        var i;
-        this.GliderObserver?.Model && (i = this.Nkc.GetFlySkinTabCameraInputData(this.L9m.GetDragItem()), this.L9m.CameraInputComponent.InitData(i))
-    }
     U11() {
-        this.m3c || (this.Y9m(), this.L9m.CameraInputComponent.Start(), this.L9m.CameraInputComponent.TryActivate(), this.m3c = !0)
-    }
-    D11() {
-        this.m3c && (this.L9m.CameraInputComponent.End(), this.m3c = !1)
+        var i;
+        this.GliderObserver?.Model && (i = this.Nkc.GetFlySkinTabCameraInputData(this.L9m.GetDragItem()), this.L9m.StartCameraInput(i))
     }
     ChangeSelectedTab(i) {
         var t = ModelManager_1.ModelManager.FlySkinModel.GetRoleEquipFlySkinId(this.Nkc.RoleDataId, FlySkinDefine_1.flySkinTabToType[i]);

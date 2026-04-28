@@ -45,7 +45,7 @@ class TakePicturesWithTimeScaleChildQuestNode extends TickBehaviorNode_1.TickBeh
         ControllerHolder_1.ControllerHolder.PhotographController.CheckIfInFightPhotographCamera() ? this.i6d && (this.i6d = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNeedShowFightPhotoFocus, !1)) : 0 !== this.TipType && (this.CheckRoleInCamera() && this.CheckPhotographCondition() ? !this.FBm && this.i6d || (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNeedShowFightPhotoFocus, !0), this.r6d(!0), this.i6d = !0, this.FBm = !1, 2 === this.TipType && (ModelManager_1.ModelManager.PhotographModel.SetPhotographTimeDilation(ModelManager_1.ModelManager.BattleUiModel.TimeDilationSkillRatio), this.YQd = !0, this.G6d())) : (this.FBm || this.i6d) && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNeedShowFightPhotoFocus, !1), this.r6d(!1), this.i6d = !1, this.FBm = !1, 2 === this.TipType) && (ModelManager_1.ModelManager.PhotographModel.SetPhotographTimeDilation(1), AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "none"), this.YQd = !1, this.G6d()))
     }
     r6d(e) {
-        var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(58);
+        var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(60);
         t && (e ? t.ShowHighlightExploreSkill(1029, -1, !1, "系统.活动.拍照活动.时停技能高亮") : t.HideHighlightExploreSkill())
     }
     GetTargetRoleId() {

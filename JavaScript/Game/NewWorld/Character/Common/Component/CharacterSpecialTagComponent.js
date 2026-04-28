@@ -75,7 +75,7 @@ let CharacterSpecialTagComponent = class CharacterSpecialTagComponent extends En
         super(...arguments), this.Nsg = 0, this.Vsg = new Map, this.Lie = void 0
     }
     OnStart() {
-        return this.Lie = this.Entity.GetComponent(218), !0
+        return this.Lie = this.Entity.GetComponent(220), !0
     }
     OnTick(t) {
         if (this.Vsg.size)
@@ -98,5 +98,5 @@ let CharacterSpecialTagComponent = class CharacterSpecialTagComponent extends En
         this.Vsg.has(t) && (this.Vsg.get(t).Clear(), this.Vsg.delete(t))
     }
 };
-CharacterSpecialTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(219)], CharacterSpecialTagComponent), exports.CharacterSpecialTagComponent = CharacterSpecialTagComponent;
+CharacterSpecialTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(221)], CharacterSpecialTagComponent), exports.CharacterSpecialTagComponent = CharacterSpecialTagComponent;
 //# sourceMappingURL=CharacterSpecialTagComponent.js.map

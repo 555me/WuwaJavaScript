@@ -32,7 +32,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
         return !!ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_KEY)
     }
     static OnInit() {
-        return Net_1.Net.Register(15948, this.Xnm), Net_1.Net.Register(15109, this.Ynm), Net_1.Net.Register(16488, this.znm), Net_1.Net.Register(24854, this.Jnm), Info_1.Info.IsBuildDevelopmentOrDebug && ModelManager_1.ModelManager.SundryModel?.ChangeModuleDebugLevel(DEBUG_KEY, 1), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone, this.nye) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), !0
+        return Net_1.Net.Register(29686, this.Xnm), Net_1.Net.Register(27345, this.Ynm), Net_1.Net.Register(19844, this.znm), Net_1.Net.Register(21050, this.Jnm), Info_1.Info.IsBuildDevelopmentOrDebug && ModelManager_1.ModelManager.SundryModel?.ChangeModuleDebugLevel(DEBUG_KEY, 1), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone, this.nye) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), !0
     }
     static SQm() {
         const i = ModelManager_1.ModelManager.SunSpiritModel.GetIsSunSpiritEnable();
@@ -41,10 +41,10 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
         }) : (ControllerHolder_1.ControllerHolder.CrowdAiController.DisableCrowdAiSystem(), ModelManager_1.ModelManager.SunSpiritModel?.ClearAndReleaseSunSpiritConfig(), this.MQm(!0), this.j0f(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSunSpiritEnableUpdated, i))
     }
     static H0f() {
-        this.ZNg || (this.ZNg = new SunSpiritHintView_1.SunSpiritHintView, this.ZNg.CreateByResourceIdAsync("UiItem_LaHaiLuoRiLing", UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.HUD))), this.e3g || (this.e3g = new SunSpiritLauncherHintView_1.SunSpiritLauncherHintView, this.e3g.CreateByResourceIdAsync("UiItem_LaHaiLuoRiLing", UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.HUD)))
+        this.C3g || (this.C3g = new SunSpiritHintView_1.SunSpiritHintView, this.C3g.CreateByResourceIdAsync("UiItem_LaHaiLuoRiLing", UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.HUD))), this.p3g || (this.p3g = new SunSpiritLauncherHintView_1.SunSpiritLauncherHintView, this.p3g.CreateByResourceIdAsync("UiItem_LaHaiLuoRiLing", UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.HUD)))
     }
     static j0f() {
-        this.ZNg && (this.ZNg.Destroy(), this.ZNg = void 0), this.e3g && (this.e3g.Destroy(), this.e3g = void 0)
+        this.C3g && (this.C3g.Destroy(), this.C3g = void 0), this.p3g && (this.p3g.Destroy(), this.p3g = void 0)
     }
     static EQm() {
         var i = ModelManager_1.ModelManager.CreatureModel?.GetPlayerId();
@@ -76,15 +76,15 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
         this.IQm.length = 0
     }
     static OnClear() {
-        Net_1.Net.UnRegister(15948), Net_1.Net.UnRegister(15109), Net_1.Net.UnRegister(16488), Net_1.Net.UnRegister(24854), this.j0f(), this.IQm.length = 0, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone, this.nye) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe);
+        Net_1.Net.UnRegister(29686), Net_1.Net.UnRegister(27345), Net_1.Net.UnRegister(19844), Net_1.Net.UnRegister(21050), this.j0f(), this.IQm.length = 0, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone, this.nye) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe);
         for (const e of this.Cer) e.EndTask();
         return !(this.Cer.length = 0)
     }
     static OnTick(e) {
-        this.tsm(e), this.t3g(e)
+        this.tsm(e), this.v3g(e)
     }
-    static t3g(e) {
-        this.ZNg && this.ZNg.Tick(e), this.e3g && this.e3g.Tick(e)
+    static v3g(e) {
+        this.C3g && this.C3g.Tick(e), this.p3g && this.p3g.Tick(e)
     }
     static tsm(e) {
         if (this.esm += e, !(this.esm < TICK_INTERVAL)) {
@@ -112,7 +112,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
                     var i = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(c[0]),
                         t = Vector_1.Vector.Create();
                     let r = !1;
-                    i?.Valid && (r = !!i.Entity?.GetComponent(338)?.GetSunSpiritSocketLocAndRot(0, t, void 0));
+                    i?.Valid && (r = !!i.Entity?.GetComponent(344)?.GetSunSpiritSocketLocAndRot(0, t, void 0));
                     const o = e = r && (i = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) && (t = Vector_1.Vector.Dist(t, i), 0 < (i = M.FlyFromPlayerToGearSpeedForCalc)) ? t / i : e;
                     var n = new Map,
                         a = [];
@@ -150,7 +150,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
                     var i = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(c[0]),
                         t = Vector_1.Vector.Create();
                     let r = !1;
-                    i?.Valid && (r = !!i.Entity?.GetComponent(338)?.GetSunSpiritSocketLocAndRot(0, t, void 0));
+                    i?.Valid && (r = !!i.Entity?.GetComponent(344)?.GetSunSpiritSocketLocAndRot(0, t, void 0));
                     const o = e = r && (i = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) && (t = Vector_1.Vector.Dist(t, i), 0 < (i = M.FlyFromGearToPlayerSpeedForCalc)) ? t / i : e;
                     var n = new Map,
                         a = [];
@@ -189,7 +189,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
     static ism(e) {
         this.Knm ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 执行操作完成", ["RelatedSceneItemId", e.F4n], ["OperationType", e.aom], ["SpiritConfigs", e.nom]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 执行操作完成", ["OperationType", e.aom]);
         var i = Protocol_1.Aki.Protocol.eom.create();
-        i.w5n = e.w5n, i.c5n = e.c5n, i.W5n = e.W5n, Net_1.Net.Send(20390, i)
+        i.w5n = e.w5n, i.c5n = e.c5n, i.W5n = e.W5n, Net_1.Net.Send(22183, i)
     }
     static TQm(e, i) {
         var t = this.bQm.get(e);
@@ -207,7 +207,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
 exports.SunSpiritController = SunSpiritController, (_a = SunSpiritController).nye = () => {
     var e = ModelManager_1.ModelManager.CreatureModel?.GetPlayerId();
     if (e) {
-        var i = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(218);
+        var i = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(220);
         if (i) {
             for (const r of ENABLE_TAGS) {
                 var t = i.ListenForTagAddOrRemove(r, _a.RQm);
@@ -216,7 +216,7 @@ exports.SunSpiritController = SunSpiritController, (_a = SunSpiritController).ny
             _a.EQm()
         }
     }
-}, SunSpiritController.ZNg = void 0, SunSpiritController.e3g = void 0, SunSpiritController.Cer = [], SunSpiritController.RQm = () => {
+}, SunSpiritController.C3g = void 0, SunSpiritController.p3g = void 0, SunSpiritController.Cer = [], SunSpiritController.RQm = () => {
     _a.EQm()
 }, SunSpiritController.esm = 0, SunSpiritController.IQm = [], SunSpiritController.Xnm = e => {
     _a.Knm ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 列表初始化", ["SpiritConfigs", e.som]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 列表初始化");

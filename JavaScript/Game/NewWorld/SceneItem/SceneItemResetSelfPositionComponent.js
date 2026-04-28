@@ -36,7 +36,7 @@ let SceneItemResetSelfPositionComponent = SceneItemResetSelfPositionComponent_1 
         return this.Lo = e, void 0 !== this.Lo.ResetRadius && (this.EMn = this.Lo.ResetRadius * this.Lo.ResetRadius), this.j6 = TICK_CHECK_INTERVAL, !0
     }
     OnStart() {
-        return this.Hte = this.Entity.CheckGetComponent(215), this.tVr = this.Entity.CheckGetComponent(169), this.Entity.CheckGetComponent(167) ? (this.DMn("[SceneItemResetSelfPositionComponent] 初始关闭检查距离Tick"), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatableItemStateModified, this.TMn), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemResetSelfPositionComponent] OnStart失败，实体不是可被控物", ["PbDataID", this.Hte.CreatureData.GetPbDataId()]), !1)
+        return this.Hte = this.Entity.CheckGetComponent(217), this.tVr = this.Entity.CheckGetComponent(171), this.Entity.CheckGetComponent(169) ? (this.DMn("[SceneItemResetSelfPositionComponent] 初始关闭检查距离Tick"), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatableItemStateModified, this.TMn), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemResetSelfPositionComponent] OnStart失败，实体不是可被控物", ["PbDataID", this.Hte.CreatureData.GetPbDataId()]), !1)
     }
     OnActivate() {
         -1 !== this.EMn && (this.LDe = TimerSystem_1.TimerSystem.Forever(() => {
@@ -73,5 +73,5 @@ let SceneItemResetSelfPositionComponent = SceneItemResetSelfPositionComponent_1 
         void 0 !== this.TDe && (TimerSystem_1.TimerSystem.Remove(this.TDe), this.TDe = void 0)
     }
 };
-SceneItemResetSelfPositionComponent = SceneItemResetSelfPositionComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(177)], SceneItemResetSelfPositionComponent), exports.SceneItemResetSelfPositionComponent = SceneItemResetSelfPositionComponent;
+SceneItemResetSelfPositionComponent = SceneItemResetSelfPositionComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(179)], SceneItemResetSelfPositionComponent), exports.SceneItemResetSelfPositionComponent = SceneItemResetSelfPositionComponent;
 //# sourceMappingURL=SceneItemResetSelfPositionComponent.js.map

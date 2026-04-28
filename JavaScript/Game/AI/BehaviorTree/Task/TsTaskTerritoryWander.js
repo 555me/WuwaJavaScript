@@ -35,7 +35,7 @@ class TsTaskTerritoryWander extends TsTaskAbortImmediatelyBase_1.default {
             if (this.ActorComp = s.CharActorComp, this.ActorComp?.Valid) {
                 var s = this.ActorComp.Entity,
                     h = s.GetComponent(0);
-                if (this.MoveComp = s.GetComponent(189), this.UnifiedStateComp = s.GetComponent(111), !this.RangeCenter)
+                if (this.MoveComp = s.GetComponent(191), this.UnifiedStateComp = s.GetComponent(113), !this.RangeCenter)
                     if (this.TsRangeCenterKey) {
                         s = s.Id, s = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(s, this.TsRangeCenterKey);
                         if (!s) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "不存在Blackboard Value", ["Key", this.TsRangeCenterKey]), void this.Finish(!1);

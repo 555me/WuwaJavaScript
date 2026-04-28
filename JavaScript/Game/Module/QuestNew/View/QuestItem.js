@@ -43,7 +43,9 @@ class QuestItem extends UiPanelBase_1.UiPanelBase {
             [11, UE.UIItem],
             [12, UE.UISprite],
             [13, UE.UIText],
-            [14, UE.UISprite]
+            [14, UE.UISprite],
+            [15, UE.UISprite],
+            [16, UE.UISprite]
         ]
     }
     OnStart() {
@@ -55,7 +57,7 @@ class QuestItem extends UiPanelBase_1.UiPanelBase {
     UpdateItem(e, t) {
         this.QuestId = e, this.QuestType = t, this.gno(), this.UpdateTrackIconActive();
         e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.QuestId);
-        e ? (this.TreeId = e.TreeId ?? BigInt(0), this.Eno(e), this.Sno(), this.yno(e), this.lct(e), this.Ino(e), this.UpdateFunctionIcon(e), this.Tno(e), this.kfa(e), t = ModelManager_1.ModelManager.QuestNewModel.IsInFocusOnQuest(this.QuestId), this.GetSprite(14)?.SetUIActive(t), RedDotController_1.RedDotController.BindRedDot("QuestViewItem", this.GetItem(6), void 0, this.QuestId)) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "任务界面任务Item更新时找不到任务", ["任务Id", this.QuestId])
+        e ? (this.TreeId = e.TreeId ?? BigInt(0), this.Eno(e), this.tGC(e), this.Sno(), this.yno(e), this.lct(e), this.Ino(e), this.UpdateFunctionIcon(e), this.Tno(e), this.kfa(e), t = ModelManager_1.ModelManager.QuestNewModel.IsInFocusOnQuest(this.QuestId), this.GetSprite(14)?.SetUIActive(t), RedDotController_1.RedDotController.BindRedDot("QuestViewItem", this.GetItem(6), void 0, this.QuestId)) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "任务界面任务Item更新时找不到任务", ["任务Id", this.QuestId])
     }
     SetActiveItem(e) {
         this.SetActive(e), e || RedDotController_1.RedDotController.UnBindRedDot("QuestViewItem")
@@ -65,6 +67,10 @@ class QuestItem extends UiPanelBase_1.UiPanelBase {
             t = this.GetSprite(5);
         StringUtils_1.StringUtils.IsEmpty(e) ? t.SetUIActive(!1) : (t.SetUIActive(!0), t.SetColor(UE.Color.FromHex(e)))
     }
+    tGC(e) {
+        var t = this.GetSprite(15);
+        !ModelManager_1.ModelManager.QuestNewModel.IsQuestUnlock(this.QuestId) || (e = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestMainTypeCircleColor(e.Type), StringUtils_1.StringUtils.IsEmpty(e)) ? t.SetUIActive(!1) : (t.SetUIActive(!0), t.SetColor(UE.Color.FromHex(e)))
+    }
     Sno() {
         var e = ModelManager_1.ModelManager.QuestNewModel.GetQuestLockIconPath(this.QuestId),
             t = this.GetSprite(1);
@@ -73,9 +79,15 @@ class QuestItem extends UiPanelBase_1.UiPanelBase {
     yno(e) {
         this.SetSpriteByPath(ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeMark(e.QuestMarkId), this.GetSprite(0), !1)
     }
+    iGC() {
+        var e = this.GetSprite(16),
+            t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.QuestId);
+        !t || (t = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestMainTypeTrackBgColor(t.Type), StringUtils_1.StringUtils.IsEmpty(t)) ? e.SetUIActive(!1) : (e.SetUIActive(!0), e.SetColor(UE.Color.FromHex(t)))
+    }
     UpdateTrackIconActive() {
-        var e = this.GetExtendToggle(4).ToggleState;
-        this.Lno(e), this.GetSprite(0).SetUIActive(this.QuestId === ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()?.Id)
+        var e = this.GetExtendToggle(4).ToggleState,
+            t = this.QuestId === ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()?.Id;
+        this.Lno(e), this.GetSprite(0).SetUIActive(t), this.iGC()
     }
     gno() {
         var e = this.GetExtendToggle(4);
@@ -115,9 +127,9 @@ class QuestItem extends UiPanelBase_1.UiPanelBase {
                 r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("DownloadResource") ?? "DownloadResource", a = CommonParamById_1.configCommonParamById.GetStringConfig("TaskUnableColor") ?? "";
                 break;
             case 6: {
-                var o = t.GetRecommendPreQuest();
+                var s = t.GetRecommendPreQuest();
                 let e = "";
-                o?.length && (e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(o[0])?.Name ?? ""), LguiUtil_1.LguiUtil.SetLocalText(i, "QuestRecommendTip", e), a = CommonParamById_1.configCommonParamById.GetStringConfig("TaskRemindColor") ?? "";
+                s?.length && (e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(s[0])?.Name ?? ""), LguiUtil_1.LguiUtil.SetLocalText(i, "QuestRecommendTip", e), a = CommonParamById_1.configCommonParamById.GetStringConfig("TaskRemindColor") ?? "";
                 break
             }
             case 8:
@@ -138,8 +150,8 @@ class QuestItem extends UiPanelBase_1.UiPanelBase {
                 if (0 === (e = ModelManager_1.ModelManager.QuestNewModel.GetQuestBindingActivityId(i))) {
                     if (e = ModelManager_1.ModelManager.QuestNewModel.GetQuestActivityId(i), !(t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)) || !ModelManager_1.ModelManager.QuestNewModel.GetQuestShowQuestLeftTime(i)) return void a.SetUIActive(!1)
                 } else if (!(t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)) || !t.LocalConfig?.IfShowQuestLeftTime) return void a.SetUIActive(!1);
-                var o, s = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime");
-                s ? t.CheckIfInOpenTime() ? t.EndOpenTime ? (o = TimeUtil_1.TimeUtil.GetServerTime(), o = t.EndOpenTime - o, o = ModelManager_1.ModelManager.QuestNewModel.GetActivityGuideQuestRemainTimeText(o, s), a.SetText(o)) : a.SetUIActive(!1) : r && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityQuestCountdownEnd, i), this.qGn = !1) : a.SetUIActive(!1)
+                var s, o = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime");
+                o ? t.CheckIfInOpenTime() ? t.EndOpenTime ? (s = TimeUtil_1.TimeUtil.GetServerTime(), s = t.EndOpenTime - s, s = ModelManager_1.ModelManager.QuestNewModel.GetActivityGuideQuestRemainTimeText(s, o), a.SetText(s)) : a.SetUIActive(!1) : r && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityQuestCountdownEnd, i), this.qGn = !1) : a.SetUIActive(!1)
             } else r && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityQuestCountdownEnd, i), this.qGn = !1)
     }
     kfa(e) {

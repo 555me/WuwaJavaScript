@@ -47,7 +47,7 @@ class PlotBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static ExecuteEntitySequenceEvents(e, t) {
         var r = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
-        r?.IsInit ? r.Entity?.GetComponent(175)?.ExecuteEvent(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 26, "场景引用Sequence帧事件找不到实体", ["key", e], ["id", t])
+        r?.IsInit ? r.Entity?.GetComponent(177)?.ExecuteEvent(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 26, "场景引用Sequence帧事件找不到实体", ["key", e], ["id", t])
     }
     static TriggerCutChange() {
         SequenceController_1.SequenceController.TriggerCutChange()
@@ -58,24 +58,24 @@ class PlotBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     static ShowLogo(e) {
         SequenceController_1.SequenceController.ShowLogo(e)
     }
-    static OpenUiView(e, t, r, a, n = !0) {
+    static OpenUiView(e, t, r, a, n = !0, o = !1) {
         switch (ModelManager_1.ModelManager.WorldLevelModel.Sex) {
             case 0:
-                SequenceController_1.SequenceController.OpenUiView(t, a, n);
+                SequenceController_1.SequenceController.OpenUiView(t, a, n, o);
                 break;
             case 1:
-                SequenceController_1.SequenceController.OpenUiView(e, r, n)
+                SequenceController_1.SequenceController.OpenUiView(e, r, n, o)
         }
     }
-    static OpenUiViewInArray(e, t, r, a) {
+    static OpenUiViewInArray(e, t, r, a, n = !1) {
         switch (ModelManager_1.ModelManager.WorldLevelModel.Sex) {
             case 0:
-                var n = (0, puerts_1.$unref)(a);
-                SequenceController_1.SequenceController.OpenUiViewForArray(t, n);
+                var o = (0, puerts_1.$unref)(a);
+                SequenceController_1.SequenceController.OpenUiViewForArray(t, o, n);
                 break;
             case 1:
-                n = (0, puerts_1.$unref)(r);
-                SequenceController_1.SequenceController.OpenUiViewForArray(e, n)
+                o = (0, puerts_1.$unref)(r);
+                SequenceController_1.SequenceController.OpenUiViewForArray(e, o, n)
         }
     }
     static PlayUiLevelSequence(e) {
@@ -136,7 +136,7 @@ class PlotBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         ModelManager_1.ModelManager.GravityFlipModel.GravityFlipComp?.RemoveInteractTag()
     }
     static TriggerTagToInteractingGravityMachine(e) {
-        var t = ModelManager_1.ModelManager.GravityFlipModel.GravityFlipEntity?.GetComponent(218),
+        var t = ModelManager_1.ModelManager.GravityFlipModel.GravityFlipEntity?.GetComponent(220),
             e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.TagName);
         t?.HasTag(e) && t?.RemoveTag(e), t?.AddTag(e)
     }

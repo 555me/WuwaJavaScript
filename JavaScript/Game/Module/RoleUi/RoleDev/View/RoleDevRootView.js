@@ -32,7 +32,7 @@ const UE = require("ue"),
     RoleDevViewModel_1 = require("./RoleDevViewModel");
 class RoleDevRootView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.WEd = void 0, this.cyd = void 0, this.Tnd = void 0, this.J1d = void 0, this.Z1d = void 0, this.eud = void 0, this.tud = void 0, this.dqc = void 0, this.adi = void 0, this.yvt = void 0, this.GEo = [], this.Pnd = new RoleDevViewModel_1.RoleDevViewModel, this.oTd = void 0, this.Hsd = void 0, this.sud = 0, this.dLd = 0, this.Ryd = 0, this.mLd = !0, this.AWd = 0, this.gpm = !1, this.S9d = () => {
+        super(...arguments), this.WEd = void 0, this.cyd = void 0, this.Tnd = void 0, this.J1d = void 0, this.Z1d = void 0, this.eud = void 0, this.tud = void 0, this.dqc = void 0, this.adi = void 0, this.yvt = void 0, this.GEo = [], this.Pnd = new RoleDevViewModel_1.RoleDevViewModel, this.oTd = void 0, this.Hsd = void 0, this.sud = 0, this.dLd = void 0, this.Ryd = 0, this.mLd = !0, this.AWd = 0, this.gpm = !1, this.S9d = () => {
             var e = ModelManager_1.ModelManager.RoleDevModel.DevTargetRoleId,
                 t = this.TempRoleMarkRoleId;
             0 !== e && t !== e ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("RoleProject_Tips11") : 0 === e && 0 !== t && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("RoleProject_Tips13"), this.DWd(e), this.eVd(this.CurSelectRoleId), this.WEd.RefreshWithoutDataSync()
@@ -73,10 +73,10 @@ class RoleDevRootView extends UiViewBase_1.UiViewBase {
             return !(1 === i && 1 === this.CurSelectRoleListType && this.CurSelectRoleId === e)
         }, this.C5e = () => {
             var e = new RoleDevRootTabItem_1.RoleDevRootTabItem;
-            return e.OnClickToggleCallBack = this.etc, this.GEo.push(e), e
+            return e.OnClickToggleCallBack = this.etc, e.CanClickCallBack = this.Bnd, this.GEo.push(e), e
         }, this.etc = e => {
             this.dMm(e), this.Cxd(e)
-        }, this.Z4d = () => {
+        }, this.Bnd = (e, t) => e !== this.dLd || 1 !== t, this.Z4d = () => {
             var t = this.CurSelectRoleId;
             if (ModelManager_1.ModelManager.RoleModel.IsRoleOwned(t)) {
                 var i = this.TempRoleMarkRoleId;
@@ -188,20 +188,20 @@ class RoleDevRootView extends UiViewBase_1.UiViewBase {
             t = this.Pnd.RoleDevWeaponViewItemData,
             i = this.Pnd.RoleDevSkillViewItemData,
             s = 0 === RoleDevUtils_1.RoleDevUtils.GetRoleTypeTagByRoleId(this.CurSelectRoleId),
-            r = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(this.CurSelectRoleId),
-            h = s || !r;
+            h = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(this.CurSelectRoleId),
+            r = s || !h;
         for (const a of this.yvt) switch (a.TabIndex) {
             case 0:
-                a.TabIsUpgrade = !h && e.IsAllMaterialEnough, a.TabIsFinish = !h && e.IsFinish;
+                a.TabIsUpgrade = !r && e.IsAllMaterialEnough, a.TabIsFinish = !r && e.IsFinish;
                 break;
             case 1:
-                a.TabIsUpgrade = !h && t.DevItemData.IsAllMaterialEnough && t.IsWeaponHighQuality, a.TabIsFinish = !h && t.DevItemData.IsFinish;
+                a.TabIsUpgrade = !r && t.DevItemData.IsAllMaterialEnough && t.IsWeaponHighQuality, a.TabIsFinish = !r && t.DevItemData.IsFinish;
                 break;
             case 2:
                 a.TabIsUpgrade = !1, a.TabIsFinish = !1;
                 break;
             case 3:
-                a.TabIsUpgrade = !h && i.IsCurrentPlanAllMaterialEnough, a.TabIsFinish = !h && i.IsPerfectPlanFinished
+                a.TabIsUpgrade = !r && i.IsCurrentPlanAllMaterialEnough, a.TabIsFinish = !r && i.IsPerfectPlanFinished
         }
         this.Tnd.RefreshWithoutDataSync()
     }
@@ -210,7 +210,7 @@ class RoleDevRootView extends UiViewBase_1.UiViewBase {
         if (0 === t) return e;
         var i = [],
             s = [];
-        for (const r of e)(r.GetRoleId() === t ? i : s).push(r);
+        for (const h of e)(h.GetRoleId() === t ? i : s).push(h);
         return [...i, ...s]
     }
     Cyd(e, t, i) {
@@ -373,7 +373,7 @@ class RoleDevRootView extends UiViewBase_1.UiViewBase {
         return this.AWd
     }
     ClearCache() {
-        this.sud = 0, this.dLd = 0, this.AWd = 0
+        this.sud = 0, this.dLd = void 0, this.AWd = 0
     }
     OnBeforeDestroy() {
         this.gLd(), this.ClearCache()

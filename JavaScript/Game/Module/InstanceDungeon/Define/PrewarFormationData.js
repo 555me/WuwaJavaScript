@@ -5,25 +5,25 @@ Object.defineProperty(exports, "__esModule", {
 const ModelManager_1 = require("../../../Manager/ModelManager");
 class PrewarFormationData {
     constructor() {
-        this.j8 = 0, this.Mne = 0, this.BIl = 0, this.B8 = 0, this.Uai = !1, this.Aai = -1, this.Pai = 0, this.xai = 1, this.Xy = 0
+        this.j8 = 0, this.Mne = 0, this.BIl = 0, this.B8 = 0, this.Uai = !1, this.Aai = -1, this.Pai = 0, this.xai = 1, this.Xy = 0, this.dHC = 0
     }
     GetPlayerId() {
         return this.j8
     }
-    SetPlayerId(e) {
-        this.j8 = e
+    SetPlayerId(t) {
+        this.j8 = t
     }
     GetConfigId() {
         return this.Mne
     }
-    SetConfigId(e) {
-        this.Mne = e
+    SetConfigId(t) {
+        this.Mne = t
     }
     GetSkinId() {
         return this.BIl
     }
-    SetSkinId(e) {
-        this.BIl = e
+    SetSkinId(t) {
+        this.BIl = t
     }
     IsEmpty() {
         return 0 === this.Mne
@@ -37,14 +37,14 @@ class PrewarFormationData {
     GetLevel() {
         return this.B8
     }
-    SetLevel(e) {
-        this.B8 = e
+    SetLevel(t) {
+        this.B8 = t
     }
     GetIsReady() {
         return this.Uai
     }
-    SetIsReady(e) {
-        this.Uai = e
+    SetIsReady(t) {
+        this.Uai = t
     }
     GetPlayerName() {
         return ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamName(this.j8) ?? ""
@@ -52,8 +52,8 @@ class PrewarFormationData {
     GetPlayerOnlineId() {
         return ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamOnlineId(this.j8) ?? ""
     }
-    SetOnlineNumber(e) {
-        this.Aai = e
+    SetOnlineNumber(t) {
+        this.Aai = t
     }
     GetOnlineNumber() {
         return this.Aai
@@ -61,20 +61,26 @@ class PrewarFormationData {
     GetLife() {
         return this.Pai
     }
-    SetLife(e) {
-        this.Pai = e
+    SetLife(t) {
+        this.Pai = t
     }
     GetMaxLife() {
         return this.xai
     }
-    SetMaxLife(e) {
-        this.xai = e
+    SetMaxLife(t) {
+        this.xai = t
     }
     GetIndex() {
         return this.Xy
     }
-    SetIndex(e) {
-        this.Xy = e
+    SetIndex(t) {
+        this.Xy = t
+    }
+    GetMultiSkillBranchId() {
+        return this.dHC
+    }
+    SetMultiSkillBranchId(t) {
+        this.dHC = t
     }
 }
 exports.PrewarFormationData = PrewarFormationData;

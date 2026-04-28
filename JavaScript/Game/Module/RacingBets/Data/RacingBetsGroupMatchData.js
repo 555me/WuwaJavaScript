@@ -8,19 +8,27 @@ const Log_1 = require("../../../../Core/Common/Log"),
     RacingBetsLegMatchData_1 = require("./RacingBetsLegMatchData");
 class RacingBetsGroupMatchData {
     constructor() {
-        this.Id = 0, this.HIc = void 0, this.$Ic = [], this.kxh = 1, this.Dxc = []
+        this.Id = 0, this.HIc = void 0, this.$Ic = [], this.kxh = 1, this.BbC = [], this.Dxc = [], this.Cdp = [], this.ifp = [], this.rfp = []
     }
     Init(t) {
-        this.Id = t.ZZ_, this.HIc = ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetsGroupMatch(this.Id), this.kxh = this.HIc.Type, this.QIc(t.tJ_), this.Dxc = t.iJ_
+        this.Id = t.ZZ_, this.HIc = ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetsGroupMatch(this.Id), this.kxh = this.HIc.Type, this.QIc(t.tJ_), this.Dxc = t.iJ_, this.sZC(t.ISC)
     }
     Refresh(t) {
-        this.Dxc = t.iJ_
+        this.Dxc = t.iJ_, this.sZC(t.ISC)
+    }
+    sZC(t) {
+        this.BbC = [];
+        for (const e of t) 1 !== (ConfigManager_1.ConfigManager.DangoConfig?.GetDangoById(e))?.Type && this.BbC.push(e);
+        if (0 < this.Dxc.length) {
+            const s = new Set(this.Dxc);
+            this.Cdp = this.BbC.filter(t => !s.has(t))
+        }
     }
     QIc(t) {
         this.$Ic = [];
-        for (const r of t) {
+        for (const s of t) {
             var e = new RacingBetsLegMatchData_1.RacingBetsLegMatchData;
-            e.Init(r, this), this.$Ic.push(e)
+            e.Init(s, this), this.$Ic.push(e)
         }
     }
     RefreshGroupMatchResult(t) {
@@ -32,41 +40,68 @@ class RacingBetsGroupMatchData {
     GetPromoteDangoList() {
         return this.Dxc
     }
-    SetPromoteDangoList(t) {
-        this.Dxc = t
-    }
-    GetCellRoleList() {
-        return this.HIc.DangoList
-    }
-    IsBasicGroupMatch() {
-        return 0 < this.HIc.DangoList.length
+    GetLossDangoList() {
+        return this.Cdp
     }
     get MatchType() {
         return this.kxh
     }
-    IsGroupMatchFinished() {
-        return this.Dxc && 0 < this.Dxc.length
+    get Name() {
+        return this.HIc.Name
     }
-    GetLastGroupMatchIdList() {
-        var t = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData();
-        return t ? t.GetLastGroupMatchIdList(this.Id) : []
+    get ShortName() {
+        return this.HIc.ShortName
+    }
+    get ResultShowType() {
+        return this.HIc.ResultShowType
+    }
+    get AdvancedNextGroupMatchId() {
+        return this.HIc.AdvancedGroupId
+    }
+    get LoserNextGroupMatchId() {
+        return this.HIc.LoseGroupId
+    }
+    IsGroupMatchFinished() {
+        for (const t of this.$Ic)
+            if (!t.IsLegMatchFinished()) return !1;
+        return !0
     }
     GetInGameDangoList() {
-        var t = this.GetCellRoleList();
-        if (0 < t.length) return t;
-        t = this.GetLegMatchList();
-        if (0 < t.length) {
-            t = t[0].GetDangoActorDataList();
-            if (0 < t.length) return t.map(t => t.DangoId)
+        if (0 !== this.BbC.length || this.HIc.DangoIsOnlyReadServerData) return this.BbC;
+        if (0 < this.HIc.DangoList.length) return this.HIc.DangoList;
+        if (0 !== this.HIc.DangoSourceMatchScheduleId) return this.GetMatchDangoListByLastScheduleAdvanced();
+        var t = [];
+        for (const r of this.ifp) {
+            var e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsGroupMatchData(r);
+            t.push(...e.GetPromoteDangoList())
         }
-        t = this.GetLastGroupMatchIdList();
-        if (0 === t.length) return Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "获取上一场小组赛Id列表为空", ["groupMatchId", this.Id]), [];
-        var e = [];
-        for (const i of t) {
-            var r = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsGroupMatchData(i);
-            r ? e.push(...r.GetPromoteDangoList()) : Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "获取上一场小组赛数据失败", ["groupMatchId", i])
+        for (const i of this.rfp) {
+            var s = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsGroupMatchData(i);
+            t.push(...s.GetLossDangoList())
         }
-        return e
+        return t
+    }
+    GetMatchDangoListByLastScheduleAdvanced() {
+        var t = ConfigManager_1.ConfigManager.RacingBetsConfig.GetMatchTableConfigById(this.HIc.DangoSourceMatchScheduleId),
+            e = t.AdvancedDangoIdTargetGroupMatchList.find(t => t !== this.Id);
+        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 71, "上一赛程晋级的团子去向配置错误", ["groupMatchId", this.Id], ["scheduleId", t.Id]), [];
+        const s = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsGroupMatchData(e).GetInGameDangoList();
+        return 0 === s.length ? [] : ModelManager_1.ModelManager.RacingBetsModel.GetAdvanceMatchDangoList(this.HIc.DangoSourceMatchScheduleId).filter(t => !s.includes(t))
+    }
+    GetTimeRange() {
+        let t = 0,
+            e = 0;
+        for (const r of this.$Ic) {
+            var s = r.MatchStartTime;
+            (0 === t || s < t) && (t = s), (0 === e || s > e) && (e = s)
+        }
+        return [t, e]
+    }
+    PushSourceAdvancedGroupMatchId(t) {
+        this.ifp.push(t)
+    }
+    PushSourceLossGroupMatchId(t) {
+        this.rfp.push(t)
     }
 }
 exports.RacingBetsGroupMatchData = RacingBetsGroupMatchData;

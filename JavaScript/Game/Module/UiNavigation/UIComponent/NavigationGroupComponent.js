@@ -68,7 +68,7 @@ class NavigationGroupPrevComponentBase extends HotKeyComponent_1.HotKeyComponent
             t === this.GetDirection() && ControllerHolder_1.ControllerHolder.UiNavigationNewController.JumpNavigationGroup(6)
         }
     }
-    OnPress() {
+    OnRelease() {
         ControllerHolder_1.ControllerHolder.UiNavigationNewController.JumpNavigationGroup(6)
     }
     OnStartInputAxis(t) {

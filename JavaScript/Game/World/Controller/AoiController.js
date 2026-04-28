@@ -19,10 +19,10 @@ const UE = require("ue"),
     ModelManager_1 = require("../../Manager/ModelManager");
 class AoiController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return Net_1.Net.Register(15449, AoiController.Jgr), Net_1.Net.Register(29974, AoiController.zgr), Net_1.Net.Register(25451, AoiController.Zgr), Net_1.Net.Register(15030, AoiController.e0r), Net_1.Net.Register(24758, AoiController.t0r), Net_1.Net.Register(15273, AoiController.i0r), Net_1.Net.Register(19384, AoiController.o0r), !0
+        return Net_1.Net.Register(28925, AoiController.Jgr), Net_1.Net.Register(22570, AoiController.zgr), Net_1.Net.Register(29341, AoiController.Zgr), Net_1.Net.Register(17356, AoiController.e0r), Net_1.Net.Register(20583, AoiController.t0r), Net_1.Net.Register(15155, AoiController.i0r), Net_1.Net.Register(26649, AoiController.o0r), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(15449), Net_1.Net.UnRegister(29974), Net_1.Net.UnRegister(25451), Net_1.Net.UnRegister(15030), Net_1.Net.UnRegister(24758), Net_1.Net.UnRegister(15273), Net_1.Net.UnRegister(19384), !0
+        return Net_1.Net.UnRegister(28925), Net_1.Net.UnRegister(22570), Net_1.Net.UnRegister(29341), Net_1.Net.UnRegister(17356), Net_1.Net.UnRegister(20583), Net_1.Net.UnRegister(15155), Net_1.Net.UnRegister(26649), !0
     }
     static r0r(e, o, r) {
         let t = 0;
@@ -57,7 +57,7 @@ class AoiController extends ControllerBase_1.ControllerBase {
     }
     static AddMonsterSizeTag(e) {
         var o = e.GetComponent(0)?.GetMonsterComponent()?.FightConfigId;
-        const r = e.GetComponent(218);
+        const r = e.GetComponent(220);
         o && r?.Valid && (e = MonsterBattleConfById_1.configMonsterBattleConfById?.GetConfig(o)) && (o = MonsterSizeIdById_1.configMonsterSizeIdById?.GetConfig(e.MonsterSizeId)) && o.MonsterSizeTag?.forEach(e => {
             r.AddTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))
         })

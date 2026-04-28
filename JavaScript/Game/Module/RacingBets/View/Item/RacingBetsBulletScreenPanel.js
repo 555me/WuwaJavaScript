@@ -10,7 +10,7 @@ const UE = require("ue"),
     RacingBetsBulletScreenItem_1 = require("./RacingBetsBulletScreenItem");
 class RacingBetsBulletScreenPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Ue1 = 0, this.Be1 = 0, this.ke1 = 80, this.Oe1 = 200, this.qe1 = .2, this.Ge1 = 5, this.Fe1 = 0, this.TDe = void 0, this.Ne1 = new Map, this.Ve1 = 0, this.je1 = [], this.He1 = [], this.$e1 = [], this.Q01 = [], this.fGo = void 0, this.J_ = t => {
+        super(...arguments), this.Ue1 = 0, this.Be1 = 0, this.ke1 = 80, this.Oe1 = 200, this.qe1 = .2, this.Ge1 = 5, this.Fe1 = 0, this.TDe = void 0, this.Ne1 = new Map, this.Ve1 = 0, this.je1 = new Set, this.He1 = [], this.$e1 = [], this.Q01 = [], this.W9C = [], this.fGo = void 0, this.J_ = t => {
             this.We1(t), this.Fe1 += t, this.Fe1 < this.Oe1 || this.Qe1() && (this.Fe1 %= this.Oe1, this.Ke1())
         }
     }
@@ -24,7 +24,17 @@ class RacingBetsBulletScreenPanel extends UiPanelBase_1.UiPanelBase {
         this.TDe = TimerSystem_1.FlowTimeTimerSystem.Forever(this.J_, TimerSystem_1.MIN_TIME, 1, void 0, void 0, !1), this.fGo = this.GetRootItem().GetAttachUIChild(0)?.GetOwner(), this.fGo && (t = this.GetItem(0), this.Ue1 = t.GetHeight(), this.Be1 = t.GetWidth(), this.Ve1 = Math.floor(this.Ue1 / this.ke1), this.fGo.GetUIItem().SetUIActive(!1))
     }
     We1(t) {
-        for (const e of this.je1) e.MoveLeft(t * this.qe1), e.GetRootItem().GetAnchorOffsetX() < -e.GetBulletScreenItemWidth() && this.Xe1(e)
+        var e = t * this.qe1;
+        for (const r of this.je1) {
+            var i = r.GetRootItem(),
+                s = i.GetAnchorOffsetX() - e,
+                i = (i.SetAnchorOffsetX(s), -r.GetBulletScreenItemWidth());
+            s < i && this.W9C.push(r)
+        }
+        if (0 < this.W9C.length) {
+            for (const h of this.W9C) this.Xe1(h);
+            this.W9C.length = 0
+        }
     }
     async Ke1() {
         if (!(this.$e1.length <= 0 && this.Q01.length <= 0)) {
@@ -32,24 +42,26 @@ class RacingBetsBulletScreenPanel extends UiPanelBase_1.UiPanelBase {
                 e = !1;
             0 < this.Q01.length ? (t = this.Q01.shift(), e = !0) : t = this.$e1.shift();
             var i = await this.Ye1();
-            i.RefreshUi(t, e), this.ze1(t, i), i.GetRootItem().SetUIActive(!0), this.je1.push(i)
+            i.RefreshUi(t, e), this.ze1(t, i), i.GetRootItem().SetUIActive(!0), this.je1.add(i)
         }
     }
     Xe1(t) {
-        this.je1.splice(this.je1.indexOf(t), 1), t.GetRootItem().SetUIActive(!1), this.He1.push(t);
-        for (var [e, i] of this.Ne1)
-            if (i === t) {
-                this.Ne1.delete(e);
-                break
-            }
+        this.je1.delete(t), t.GetRootItem().SetUIActive(!1), this.He1.push(t);
+        for (const e of t.OccupiedTracks) this.Ne1.delete(e);
+        t.OccupiedTracks.length = 0
     }
     ze1(t, e) {
         var i = this.K01(t),
             s = this.Je1(i),
             t = this.ke1 * i - e.GetBulletScreenItemHeight();
         let r = 0;
-        r = t <= 0 ? 0 : Math.random() * t - t / 2, e.GetRootItem().SetAnchorOffsetX(this.Be1), e.GetRootItem().SetAnchorOffsetY(-s * this.ke1 - r);
-        for (let t = 0; t < i; t++) this.Ne1.set(s + t, e)
+        r = t <= 0 ? 0 : Math.random() * t - t / 2;
+        t = e.GetRootItem();
+        t.SetAnchorOffsetX(this.Be1), t.SetAnchorOffsetY(-s * this.ke1 - r);
+        for (let t = e.OccupiedTracks.length = 0; t < i; t++) {
+            var h = s + t;
+            this.Ne1.set(h, e), e.OccupiedTracks.push(h)
+        }
     }
     OnBeforeDestroy() {
         this.TDe && (TimerSystem_1.FlowTimeTimerSystem.Remove(this.TDe), this.TDe = void 0)

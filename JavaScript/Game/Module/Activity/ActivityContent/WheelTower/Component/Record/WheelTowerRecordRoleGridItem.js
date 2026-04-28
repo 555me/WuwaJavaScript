@@ -12,28 +12,30 @@ class WheelTowerRecordRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScroll
         this.BindOnCanExecuteChange(() => !1), this.SetToggleInteractive(!1)
     }
     OnRefresh(e, r, o) {
-        var a = ModelManager_1.ModelManager.WheelTowerModel.TryGetRealRoleId(e),
-            t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(a),
-            i = ModelManager_1.ModelManager.WheelTowerModel.SelectedEnergyInfo.GetRoleEnergy(e),
-            l = ModelManager_1.ModelManager.WheelTowerModel.GetRoleCost(e),
-            d = ModelManager_1.ModelManager.WheelTowerModel.IsTemplateRole(e);
-        let n = 0;
-        n = d ? ConfigManager_1.ConfigManager.TrialRoleConfig.GetTrialRoleConfig(e)?.Level ?? WheelTowerDefine_1.TEMPLATE_ROLE_LEVEL : t.GetLevelData().GetLevel();
-        e = {
+        var a = e.RoleId,
+            t = ModelManager_1.ModelManager.WheelTowerModel.TryGetRealRoleId(a),
+            i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t),
+            l = ModelManager_1.ModelManager.WheelTowerModel.SelectedEnergyInfo.GetRoleEnergy(a),
+            d = ModelManager_1.ModelManager.WheelTowerModel.GetRoleCost(a),
+            n = ModelManager_1.ModelManager.WheelTowerModel.IsTemplateRole(a);
+        let M = 0;
+        M = n ? ConfigManager_1.ConfigManager.TrialRoleConfig.GetTrialRoleConfig(a)?.Level ?? WheelTowerDefine_1.TEMPLATE_ROLE_LEVEL : i.GetLevelData().GetLevel();
+        a = {
             Type: 2,
-            Data: t,
-            ItemConfigId: a,
-            SkinId: t.GetRoleConfig().SkinId,
+            Data: i,
+            ItemConfigId: t,
+            SkinId: i.GetRoleConfig().SkinId,
             BottomTextId: "Text_LevelShow_Text",
-            BottomTextParameter: [n],
-            ElementId: t.GetRoleConfig().ElementId,
+            BottomTextParameter: [M],
+            ElementId: i.GetRoleConfig().ElementId,
             ShowCostData: {
-                Cost: i,
+                Cost: l,
                 Color: TowerData_1.highColor,
-                Text: i - l + `(-${l})`
-            }
-        }, this.SetUseFixedAsync(!0), this.Apply(e), this.SetTemplateIcon(d), t = ModelManager_1.ModelManager.WheelTowerModel.IsEnhanceRole(a);
-        this.SetUpgradeArrow(t)
+                Text: l - d + `(-${d})`
+            },
+            SkillBranchIndex: -1 < e.SkillBranchIndex ? e.SkillBranchIndex : void 0
+        }, this.SetUseFixedAsync(!0), this.Apply(a), this.SetTemplateIcon(n), i = ModelManager_1.ModelManager.WheelTowerModel.IsEnhanceRole(t);
+        this.SetUpgradeArrow(i)
     }
 }
 exports.WheelTowerRecordRoleGridItem = WheelTowerRecordRoleGridItem;

@@ -23,7 +23,7 @@ class TsAnimNotifyReSkillEvent extends UE.KuroAnimNotify {
         if (n instanceof TsBaseCharacter_1.default || n instanceof TsBaseVehicle_1.default) {
             let s = n.GetEntityNoBlueprint();
             if (!s?.Valid) return !1;
-            var o = s.GetComponent(223)?.CreateAnimNotifyContent(r.GetName(), this.exportIndex),
+            var o = s.GetComponent(225)?.CreateAnimNotifyContent(r.GetName(), this.exportIndex),
                 l = this.GetInitTransform(n);
             if (this.使用召唤者子弹) {
                 var i = s.GetComponent(0).GetSummonerId();
@@ -31,7 +31,7 @@ class TsAnimNotifyReSkillEvent extends UE.KuroAnimNotify {
                 if (s = ModelManager_1.ModelManager.CreatureModel.GetEntity(i)?.Entity, n = s.GetComponent(3).Actor, !s?.Valid) return !1;
                 if (!(n instanceof TsBaseCharacter_1.default)) return !1
             }
-            i = s.GetComponent(42);
+            i = s.GetComponent(44);
             if (!i?.Valid) return !1;
             var h = i.GetCurrentMontageCorrespondingSkillId(),
                 a = 0 !== h ? h : i.GetSkillIdWithGroupId(BaseSkillComponent_1.SKILL_GROUP_MAIN),

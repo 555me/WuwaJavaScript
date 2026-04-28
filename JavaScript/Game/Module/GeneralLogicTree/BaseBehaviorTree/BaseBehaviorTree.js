@@ -336,7 +336,7 @@ class BaseBehaviorTree {
         this.Expression?.CreateMapMarks()
     }
     GetCurrentNodeCustomTrackBoard() {
-        for (const e of this.GetCurrentActiveChildQuestNodes())
+        for (const e of this.GetCurrentActiveChildQuestNodes() ?? [])
             if ("ChildQuest" === e.NodeType && e.TrackCustomBoard) return e.TrackCustomBoard
     }
     DoAction(t, i, r, s, o, n, h) {
@@ -459,7 +459,7 @@ class DynamicFlowInfo {
     ClearDynamicFlowNpcList() {
         for (const t of this.hQt) {
             var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
-            e && (e = e.Entity.GetComponent(197)) && e.PlayDynamicFlowEnd()
+            e && (e = e.Entity.GetComponent(199)) && e.PlayDynamicFlowEnd()
         }
         this.hQt.splice(0, this.hQt.length)
     }

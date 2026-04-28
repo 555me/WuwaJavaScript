@@ -19,11 +19,11 @@ class GameplayCueHitEffect extends GameplayCueBase_1.GameplayCueBase {
     }
     Uoa(e) {
         var t;
-        return !!e && !!this.EntityHandle.Valid && !!(t = this.EntityHandle.Entity.GetComponent(66)) && t.ReplaceHitEffect(e)
+        return !!e && !!this.EntityHandle.Valid && !!(t = this.EntityHandle.Entity.GetComponent(68)) && t.ReplaceHitEffect(e)
     }
     Kgl() {
         var e;
-        this.EntityHandle.Valid && (e = this.EntityHandle.Entity.GetComponent(66)) && e.RemoveHitEffectReplaced()
+        this.EntityHandle.Valid && (e = this.EntityHandle.Entity.GetComponent(68)) && e.RemoveHitEffectReplaced()
     }
 }
 exports.GameplayCueHitEffect = GameplayCueHitEffect;

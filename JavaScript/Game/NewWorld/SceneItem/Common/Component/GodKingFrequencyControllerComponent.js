@@ -56,7 +56,7 @@ let GodKingFrequencyControllerComponent = class GodKingFrequencyControllerCompon
     }
     gld(e) {
         var t;
-        ModelManager_1.ModelManager.AvoidanceModel.UseRVOAvoidance && (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)?.Valid && t.Entity?.Valid && (t = t.Entity.CheckGetComponent(189)) && t.CharacterMovement && (t.CharacterMovement.SetAvoidanceGroupMask(ModelManager_1.ModelManager.AvoidanceModel.PlayerAvoidanceGroupMask), t.CharacterMovement.GetCharacterOwner() ? t.CharacterMovement.SetAvoidanceEnabled(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 72, "[GodKingFrequencyControllerComponent.SetAvoidanceEnabled] OnStart调用的时机太早了"))
+        ModelManager_1.ModelManager.AvoidanceModel.UseRVOAvoidance && (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)?.Valid && t.Entity?.Valid && (t = t.Entity.CheckGetComponent(191)) && t.CharacterMovement && (t.CharacterMovement.SetAvoidanceGroupMask(ModelManager_1.ModelManager.AvoidanceModel.PlayerAvoidanceGroupMask), t.CharacterMovement.GetCharacterOwner() ? t.CharacterMovement.SetAvoidanceEnabled(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 72, "[GodKingFrequencyControllerComponent.SetAvoidanceEnabled] OnStart调用的时机太早了"))
     }
     Sld(e) {
         e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
@@ -67,17 +67,17 @@ let GodKingFrequencyControllerComponent = class GodKingFrequencyControllerCompon
     }
     Mld(n) {
         if (!this.Cld?.Valid) return !1;
-        const o = this.Cld.Entity?.CheckGetComponent(139);
+        const o = this.Cld.Entity?.CheckGetComponent(141);
         var e;
         return !!o && !!(e = this.Sld(n)) && (e = new SceneItemMoveComponent_1.MoveTarget(e, this.Lo.MaxFlyTime), o.AddStopMoveCallback(() => {
             o.ClearStopMoveCallback();
             var e, t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(n);
-            t?.Valid && this.Eld(n, IAction_1.entityStateConfig.呓语雕像状态.破坏阶段4) ? (e = (this.fld = t).Entity?.CheckGetComponent(91)) && e.IsOverlappingPlayer() && this.Ild(t, !0) : Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 72, "[GodKingFrequencyControllerComponent.TryMoveToStatue] 目标雕塑实体已经无了")
+            t?.Valid && this.Eld(n, IAction_1.entityStateConfig.呓语雕像状态.破坏阶段4) ? (e = (this.fld = t).Entity?.CheckGetComponent(93)) && e.IsOverlappingPlayer() && this.Ild(t, !0) : Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 72, "[GodKingFrequencyControllerComponent.TryMoveToStatue] 目标雕塑实体已经无了")
         }), this.fld = void 0, o.AddMoveTarget(e), !0)
     }
     Eld(e, t) {
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
-        return !!(e?.Valid && e.Entity?.Valid && (e = (e = e.Entity.CheckGetComponent(144)) && GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e.StateTagId)) && e !== t)
+        return !!(e?.Valid && e.Entity?.Valid && (e = (e = e.Entity.CheckGetComponent(146)) && GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e.StateTagId)) && e !== t)
     }
     Ild(e, t) {
         if (t && e === this.fld) {
@@ -118,5 +118,5 @@ let GodKingFrequencyControllerComponent = class GodKingFrequencyControllerCompon
         }, EACH_WAIT_ENTITY_OVER_TIME * t.length, !1)
     }
 };
-GodKingFrequencyControllerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(318)], GodKingFrequencyControllerComponent), exports.GodKingFrequencyControllerComponent = GodKingFrequencyControllerComponent;
+GodKingFrequencyControllerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(322)], GodKingFrequencyControllerComponent), exports.GodKingFrequencyControllerComponent = GodKingFrequencyControllerComponent;
 //# sourceMappingURL=GodKingFrequencyControllerComponent.js.map

@@ -17,18 +17,18 @@ const UE = require("ue"),
     PRELOAD_SINGLE_STRENGTH_ITEM_COUNT = 3;
 class FlyStrengthItem extends StrengthItemBase_1.StrengthItemBase {
     constructor() {
-        super(...arguments), this.mii = !0, this.uRl = !0, this.cRl = !1, this._3a = !1, this.Rjt = !1, this.bld = !1, this.yni = 0, this.Eii = 0, this.Sii = 1, this.mRl = .1, this.dii = [], this.Mni = 0, this.Sni = 0, this.dRl = 0, this.gii = new UE.Rotator(0, 0, 0), this.xii = void 0, this.uAl = void 0, this.Pni = (t, i, s) => {
+        super(...arguments), this.StrengthAttributeId = 10, this.mii = !0, this.uRl = !0, this.IsFlying = !1, this.IsSpeedUp = !1, this.IsLock = !1, this.IsHideTag = !1, this.yni = 0, this.Eii = 0, this.Sii = 1, this.mRl = .1, this.dii = [], this.Mni = 0, this.Sni = 0, this.dRl = 0, this.gii = new UE.Rotator(0, 0, 0), this.xii = void 0, this.uAl = void 0, this.Pni = (t, i, s) => {
             this.xni()
         }, this.bni = (t, i, s) => {
             this.xni()
-        }, this.CRl = (t, i) => {
-            this.cRl !== i && (this.cRl = i, this.Lri())
-        }, this.jGa = (t, i) => {
-            this._3a !== i && (this._3a = i, this.gRl())
-        }, this.YAl = (t, i) => {
-            this.Rjt !== i && (this.Rjt = i, this.wke())
-        }, this.Yst = (t, i) => {
-            this.bld !== i && (this.bld = i, this.Lri())
+        }, this.OnFlyTagChanged = (t, i) => {
+            this.IsFlying !== i && (this.IsFlying = i, this.RefreshVisible())
+        }, this.OnSpeedUpTagChanged = (t, i) => {
+            this.IsSpeedUp !== i && (this.IsSpeedUp = i, this.RefreshSpeedUp())
+        }, this.OnLockTagChanged = (t, i) => {
+            this.IsLock !== i && (this.IsLock = i, this.RefreshLockState())
+        }, this.OnHideTagChanged = (t, i) => {
+            this.IsHideTag !== i && (this.IsHideTag = i, this.RefreshVisible())
         }
     }
     GetResourceId() {
@@ -66,17 +66,20 @@ class FlyStrengthItem extends StrengthItemBase_1.StrengthItemBase {
         !this.GetUiVisible() || this.dRl <= this.Mni || (this.dRl -= t * this.mRl, this.pRl())
     }
     OnAddEvents() {
-        FormationAttributeController_1.FormationAttributeController.AddValueListener(10, this.Pni), FormationAttributeController_1.FormationAttributeController.AddMaxListener(10, this.bni)
+        FormationAttributeController_1.FormationAttributeController.AddValueListener(this.StrengthAttributeId, this.Pni), FormationAttributeController_1.FormationAttributeController.AddMaxListener(this.StrengthAttributeId, this.bni)
     }
     OnRemoveEvents() {
-        FormationAttributeController_1.FormationAttributeController.RemoveValueListener(10, this.Pni), FormationAttributeController_1.FormationAttributeController.RemoveMaxListener(10, this.bni)
+        FormationAttributeController_1.FormationAttributeController.RemoveValueListener(this.StrengthAttributeId, this.Pni), FormationAttributeController_1.FormationAttributeController.RemoveMaxListener(this.StrengthAttributeId, this.bni)
     }
     OnAddEntityEvents() {
         var t;
-        this.RoleData && (t = this.RoleData.GameplayTagComponent) && (this.ListenForTagAddOrRemove(t, -2027866845, this.CRl), this.ListenForTagAddOrRemove(t, -54528961, this.jGa), this.ListenForTagAddOrRemove(t, 1745099302, this.YAl), this.ListenForTagAddOrRemove(t, 649220293, this.Yst))
+        this.RoleData && (t = this.RoleData.GameplayTagComponent) && (this.ListenForTagAddOrRemove(t, -2027866845, this.OnFlyTagChanged), this.ListenForTagAddOrRemove(t, -54528961, this.OnSpeedUpTagChanged), this.ListenForTagAddOrRemove(t, 1745099302, this.OnLockTagChanged), this.ListenForTagAddOrRemove(t, 649220293, this.OnHideTagChanged))
     }
     OnRefreshRoleData() {
-        this.RoleData && (this.cRl = this.RoleData?.GameplayTagComponent?.HasTag(-2027866845) ?? !1, this._3a = this.RoleData?.GameplayTagComponent?.HasTag(-54528961) ?? !1, this.Rjt = this.RoleData?.GameplayTagComponent?.HasTag(1745099302) ?? !1, this.bld = this.RoleData?.GameplayTagComponent?.HasTag(649220293) ?? !1, this.gRl(), this.wke(), this.Lri())
+        this.RoleData && (this.IsFlying = this.RoleData?.GameplayTagComponent?.HasTag(-2027866845) ?? !1, this.IsSpeedUp = this.RoleData?.GameplayTagComponent?.HasTag(-54528961) ?? !1, this.IsLock = this.RoleData?.GameplayTagComponent?.HasTag(1745099302) ?? !1, this.IsHideTag = this.RoleData?.GameplayTagComponent?.HasTag(649220293) ?? !1, this.RefreshSpeedUp(), this.RefreshLockState(), this.RefreshVisible())
+    }
+    OnEnableStrengthItem(t) {
+        this.RefreshVisible()
     }
     bii(t = !1) {
         var i = this.GetItem(3),
@@ -85,8 +88,8 @@ class FlyStrengthItem extends StrengthItemBase_1.StrengthItemBase {
         return e = t ? s : LguiUtil_1.LguiUtil.DuplicateActor(s.GetOwner(), i).GetComponentByClass(UE.UIItem.StaticClass()), this.dii.push(e), e
     }
     xni(t = !1) {
-        var i = FormationAttributeController_1.FormationAttributeController.GetValue(10),
-            s = FormationAttributeController_1.FormationAttributeController.GetMax(10);
+        var i = FormationAttributeController_1.FormationAttributeController.GetValue(this.StrengthAttributeId),
+            s = FormationAttributeController_1.FormationAttributeController.GetMax(this.StrengthAttributeId);
         let e = i !== this.Mni;
         e && (this.Mni = i), s !== this.Sni && (e = !0, this.Sni = s, this.kii(s)), e && this.GetSprite(1).SetFillAmount(i / s), this.Bni(t)
     }
@@ -114,27 +117,27 @@ class FlyStrengthItem extends StrengthItemBase_1.StrengthItemBase {
             s = this.Sni,
             e = i / s > this.yni,
             e = (this.fRl(e, t), s <= i);
-        this.uRl === e && !t || (this.uRl = e, this.Lri())
+        this.uRl === e && !t || (this.uRl = e, this.RefreshVisible())
     }
     fRl(t, i = !1) {
         this.mii === t && !i || (this.mii = t, (i = this.GetSprite(1)).SetChangeColor(!t, i.changeColor), (i = this.GetSprite(2)).SetChangeColor(!t, i.changeColor))
     }
-    Lri() {
-        var t = !this.bld && (this.cRl || !this.uRl);
+    RefreshVisible() {
+        var t = !this.IsHideTag && (this.IsFlying || !this.uRl) && this.IsEnableStrengthItem;
         this.SetActive(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "翱翔体力条显隐", ["visible", t])
     }
-    gRl() {
+    RefreshSpeedUp() {
         var t = this.GetSprite(0),
             i = this.GetItem(5);
-        this._3a ? (0 === this.dRl && (this.dRl = this.Mni), this.pRl(), t.SetUIActive(!0), i.SetUIActive(!0)) : (this.dRl = 0, t.SetUIActive(!1), i.SetUIActive(!1))
+        this.IsSpeedUp ? (0 === this.dRl && (this.dRl = this.Mni), this.pRl(), t.SetUIActive(!0), i.SetUIActive(!0)) : (this.dRl = 0, t.SetUIActive(!1), i.SetUIActive(!1))
     }
     pRl() {
         var t = this.GetSprite(0),
             i = this.GetItem(5);
         t.SetFillAmount(this.dRl / this.Sni), this.gii.Yaw = this.Mni / this.Sni * 360, i.SetUIRelativeRotation(this.gii)
     }
-    wke() {
-        this.GetItem(6)?.SetUIActive(this.Rjt)
+    RefreshLockState() {
+        this.GetItem(6)?.SetUIActive(this.IsLock)
     }
     Gii() {
         this.xii && (TimerSystem_1.TimerSystem.Remove(this.xii), this.xii = void 0), this.uAl && (this.uAl.SetResult(), this.uAl = void 0)

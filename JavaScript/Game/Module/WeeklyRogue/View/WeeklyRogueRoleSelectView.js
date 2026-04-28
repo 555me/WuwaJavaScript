@@ -3,6 +3,8 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.WeeklyRogueRoleSelectView = void 0;
 const UE = require("ue"),
+    EventDefine_1 = require("../../../Common/Event/EventDefine"),
+    EventSystem_1 = require("../../../Common/Event/EventSystem"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
@@ -32,16 +34,27 @@ class WeeklyRogueRoleSelectView extends UiViewBase_1.UiViewBase {
             if (this.NLu) {
                 var t = this.NLu.IsTrialRole(),
                     i = this.NLu.GetDataId();
-                const r = this.VLu();
+                const o = this.VLu();
                 let e = [i];
                 i = {
                     AgentType: 0,
                     SelectRoleId: i,
-                    RoleIdList: e = t ? e : r.concat(this.Vlo.filter(e => !e.IsTrialRole() && !r.includes(e.GetDataId())).map(e => e.GetDataId())),
+                    RoleIdList: e = t ? e : o.concat(this.Vlo.filter(e => !e.IsTrialRole() && !o.includes(e.GetDataId())).map(e => e.GetDataId())),
                     TeamPositionType: 2
                 };
-                ControllerHolder_1.ControllerHolder.RoleController.OpenRoleMainViewByParam(i)
+                ControllerHolder_1.ControllerHolder.RoleController.OpenRoleMainViewByParam(i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge), ModelManager_1.ModelManager.RoleModel.StartRecordRoleSkillBranchChangeRequest()
             } else ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("CharacterDetailsTip")
+        }, this.$Ge = e => {
+            if ("RoleRootView" === e) {
+                EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge);
+                e = ModelManager_1.ModelManager.RoleModel.StopRecordRoleSkillBranchChangeRequest();
+                if (!(e.length <= 0)) {
+                    for (const t of e) this.DynamicRoleGroupLayout?.GetScrollItemItems().forEach(e => {
+                        e.RefreshRoleByRoleId(t)
+                    });
+                    this.rFu()
+                }
+            }
         }, this.oV_ = () => {
             UiManager_1.UiManager.OpenView("WeeklyRogueRewardPreviewView", void 0, (e, t) => {
                 e && UiManager_1.UiManager.IsViewShow("WeeklyRogueActivityView") && UiManager_1.UiManager.GetViewByName("WeeklyRogueActivityView")?.AddChildViewById(t)
@@ -53,7 +66,7 @@ class WeeklyRogueRoleSelectView extends UiViewBase_1.UiViewBase {
             var t = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap,
                 i = new Array;
             for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++) t.has(e) && i.push(t.get(e));
-            for (const r of e) i.includes(r) || i.push(r);
+            for (const o of e) i.includes(o) || i.push(o);
             this.DynamicRoleGroupLayout.RefreshByData(this.eFu(i))
         }, this.tFu = () => {
             var e = new WeeklyRogueRoleDynamicContainer_1.WeeklyRogueRoleDynamicContainer;
@@ -67,9 +80,9 @@ class WeeklyRogueRoleSelectView extends UiViewBase_1.UiViewBase {
             if (e) {
                 var t = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap,
                     i = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet;
-                for (const r of t)
-                    if (r[1] === e) {
-                        t.delete(r[0]), i.delete(e.GetDataId());
+                for (const o of t)
+                    if (o[1] === e) {
+                        t.delete(o[0]), i.delete(e.GetDataId());
                         break
                     } this.DynamicRoleGroupLayout.GetScrollItemItems().forEach(e => {
                     e.Refresh()
@@ -114,11 +127,11 @@ class WeeklyRogueRoleSelectView extends UiViewBase_1.UiViewBase {
         var e = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityDataNew,
             t = e.GetCycleConfig(),
             i = e.FreeCount,
-            r = e.FreeCountMax;
-        0 < i ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(18), "Text_WeeklyRogue_FreeTime_Select", i, r), this.GetText(7).SetText("0")) : (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(18), "PrefabTextItem_2775660132_Text"), this.GetText(7).SetText(e.GetCycleBlackFlowerCost().toString())), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.BuffDesc, ...t.BuffDescParam), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "WeRougeFormationMonsterLevel", e.GetLvInfo()), this.SetItemIcon(this.GetTexture(6), ItemDefines_1.EItemId.Power), this.adi.UpdateData(39, this.Vlo)
+            o = e.FreeCountMax;
+        0 < i ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(18), "Text_WeeklyRogue_FreeTime_Select", i, o), this.GetText(7).SetText("0")) : (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(18), "PrefabTextItem_2775660132_Text"), this.GetText(7).SetText(e.GetCycleBlackFlowerCost().toString())), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.BuffDesc, ...t.BuffDescParam), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "WeRougeFormationMonsterLevel", e.GetLvInfo()), this.SetItemIcon(this.GetTexture(6), ItemDefines_1.EItemId.Power), this.adi.UpdateData(39, this.Vlo)
     }
     OnBeforeDestroy() {
-        ModelManager_1.ModelManager.WeeklyRogueModel.SelectRoleIdList.length = 0, this.adi?.Destroy(), this.adi = void 0
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), ModelManager_1.ModelManager.WeeklyRogueModel.SelectRoleIdList.length = 0, this.adi?.Destroy(), this.adi = void 0
     }
     async sFu() {
         ModelManager_1.ModelManager.RoleSelectModel.ClearData(), this.Vlo = ModelManager_1.ModelManager.RoleModel.GetRoleList();
@@ -128,36 +141,36 @@ class WeeklyRogueRoleSelectView extends UiViewBase_1.UiViewBase {
     eFu(e = this.Vlo) {
         var t = [],
             i = this.aFu(e, !0),
-            r = 0 === i.length,
-            o = {
+            o = 0 === i.length,
+            r = {
                 TitleId: "WeRougeFormationRecommendedRole",
                 IsUp: !0,
                 ScoreRate: ModelManager_1.ModelManager.WeeklyRogueModel.ActivityDataNew?.GetScoreRate(),
                 IsEmpty: 0 === i.length
             },
-            o = (t.push({
+            r = (t.push({
                 IsTitleType: !0,
-                TitleInfo: o
-            }), r || t.push({
+                TitleInfo: r
+            }), o || t.push({
                 IsTitleType: !1,
                 DataList: i
             }), this.aFu(e, !1)),
-            r = 0 === o.length;
+            o = 0 === r.length;
         return t.push({
             IsTitleType: !0,
             TitleInfo: {
                 TitleId: "WeRougeFormationOtherRole",
                 IsUp: !1,
-                IsEmpty: r
+                IsEmpty: o
             }
-        }), r || t.push({
+        }), o || t.push({
             IsTitleType: !1,
-            DataList: o
+            DataList: r
         }), t
     }
     aFu(e, t) {
         var i = new Array;
-        for (const r of e) t === ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsRecommendRole(r.GetDataId()) && i.push(r);
+        for (const o of e) t === ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsRecommendRole(o.GetDataId()) && i.push(o);
         return i.sort((e, t) => {
             return (e.IsTrialRole() ? 1 : 0) - (t.IsTrialRole() ? 1 : 0)
         })
@@ -166,24 +179,24 @@ class WeeklyRogueRoleSelectView extends UiViewBase_1.UiViewBase {
         var t = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap,
             i = new Array;
         for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++) {
-            var r = t.get(e);
-            r && (r = r.GetDataId(), i.push(r))
+            var o = t.get(e);
+            o && (o = o.GetDataId(), i.push(o))
         }
         return i
     }
     rFu() {
         var t = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
         let i = !1;
-        var r = new Array;
+        var o = new Array;
         for (let e = 1; e <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++) {
-            var o = {};
-            t.has(e) && (o.Data = t.get(e), o.IsRecommend = ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsRecommendRole(o.Data.GetDataId()), !i) && o.IsRecommend && (i = !0), r.push(o)
+            var r = {};
+            t.has(e) && (r.Data = t.get(e), r.IsRecommend = ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsRecommendRole(r.Data.GetDataId()), !i) && r.IsRecommend && (i = !0), o.push(r)
         }
-        this.ZGu.RefreshByData(r), this.hFu(i)
+        this.ZGu.RefreshByData(o), this.hFu(i)
     }
     hFu(e) {
-        var t, i, r = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityDataNew;
-        r && (t = r.GetCycleConfig()) && (r = r.GetScoreRate(), t = e ? t.MaxScore : t.BaseScore, this.GetItem(12).SetUIActive(!0), (i = this.GetSprite(13)).SetChangeColor(e, i.changeColor), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "WeRougeFormationIntegralMultiplier", r), (i = this.GetText(3)).SetText(t.toString()), i.SetChangeColor(e, i.changeColor), this.GetItem(4).SetUIActive(e))
+        var t, i, o = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityDataNew;
+        o && (t = o.GetCycleConfig()) && (o = o.GetScoreRate(), t = e ? t.MaxScore : t.BaseScore, this.GetItem(12).SetUIActive(!0), (i = this.GetSprite(13)).SetChangeColor(e, i.changeColor), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "WeRougeFormationIntegralMultiplier", o), (i = this.GetText(3)).SetText(t.toString()), i.SetChangeColor(e, i.changeColor), this.GetItem(4).SetUIActive(e))
     }
 }
 exports.WeeklyRogueRoleSelectView = WeeklyRogueRoleSelectView;

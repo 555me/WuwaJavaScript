@@ -16,7 +16,7 @@ class BattleUiChildViewData {
         this.uD1.delete(t), this.SetChildrenVisible(0, battleUiChildren, 0 < this.uD1.size)
     }
     Init() {
-        for (let t = this.EQe.length = 0; t < 43; t++) this.EQe.push(1);
+        for (let t = this.EQe.length = 0; t < 44; t++) this.EQe.push(1);
         this.EQe.push(0)
     }
     OnLeaveLevel() {}
@@ -33,13 +33,13 @@ class BattleUiChildViewData {
         for (const s of i) this.SetChildVisible(t, s, e, l)
     }
     HideBattleView(i, t) {
-        for (let t = 0; t < 43; t++) this.SetChildVisible(i, t, !1, !1);
+        for (let t = 0; t < 44; t++) this.SetChildVisible(i, t, !1, !1);
         if (t)
             for (const e of t) this.SetChildVisible(i, e, !0, !1);
         this.IQe()
     }
     ShowBattleView(i) {
-        for (let t = 0; t < 43; t++) this.SetChildVisible(i, t, !0, !1);
+        for (let t = 0; t < 44; t++) this.SetChildVisible(i, t, !0, !1);
         this.IQe()
     }
     AddCallback(t, i) {
@@ -64,9 +64,9 @@ class BattleUiChildViewData {
         }
     }
     DebugLogAllChildState() {
-        for (let i = 0; i < 44; i++)
+        for (let i = 0; i < 45; i++)
             if (0 !== this.EQe[i])
-                for (let t = 0; t < 18; t++) VisibleStateUtil_1.VisibleStateUtil.GetVisibleByType(this.EQe[i], t) || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "界面被隐藏", ["编号", i], ["原因", t])
+                for (let t = 0; t < 19; t++) VisibleStateUtil_1.VisibleStateUtil.GetVisibleByType(this.EQe[i], t) || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "界面被隐藏", ["编号", i], ["原因", t])
     }
 }
 exports.BattleUiChildViewData = BattleUiChildViewData;

@@ -12,7 +12,7 @@ const UE = require("ue"),
     RoleSkillBranchTipsItem_1 = require("./RoleSkillBranchTipsItem");
 class RoleSkillBranchItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.dFe = 0, this.y9f = !1, this.v9f = void 0, this.VVg = new Set, this.S9f = e => {
+        super(...arguments), this.dFe = 0, this.y9f = !1, this.v9f = void 0, this.g7g = new Set, this.S9f = e => {
             e = 0 === e ? 0 : 1, e = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIdByIndex(this.dFe, e);
             e !== ModelManager_1.ModelManager.RoleModel.GetRoleCurrentBranchId(this.dFe) && ControllerHolder_1.ControllerHolder.RoleController.RequestRoleSkillBranchModify(this.dFe, e)
         }, this.M9f = () => {
@@ -45,15 +45,15 @@ class RoleSkillBranchItem extends UiPanelBase_1.UiPanelBase {
         this.v9f = new RoleSkillBranchTipsItem_1.RoleSkillBranchTipsItem, await this.v9f.CreateByResourceIdAsync("UiItem_RoleTagTip", this.GetItem(3))
     }
     SetSkillBranchVisible(e, i) {
-        i ? this.VVg.delete(e) : this.VVg.add(e);
-        i = this.HVg();
+        i ? this.g7g.delete(e) : this.g7g.add(e);
+        i = this.C7g();
         return this.GetRootItem().SetUIActive(i), i
     }
     SetSkillBranchTipsVisible(e) {
         this.v9f.SetTipsVisible(e), this.GetButton(6).RootUIComp.SetUIActive(e)
     }
-    HVg() {
-        return 0 === this.VVg.size
+    C7g() {
+        return 0 === this.g7g.size
     }
     Refresh(e, i) {
         this.dFe = e, this.y9f = i;

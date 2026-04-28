@@ -108,7 +108,7 @@ class BattleSkillItem extends BattleChildView_1.BattleChildView {
         Info_1.Info.IsInTouch() || (this.CombinePressTipSprite = this.GetSprite(13), t = this.GetItem(14), this.KeyItem = new InputMultiKeyItem_1.InputMultiKeyItem(!0), this.sit = this.RootItem.GetParentAsUIItem(), await this.KeyItem.CreateByActorAsync(t.GetOwner()))
     }
     Refresh(t) {
-        this.SkillButtonData !== t && (this.TryReleaseButton(), this.ClickEffect?.Stop(), this.ExtraEffectComponent?.Stop(), ModelManager_1.ModelManager.BattleUiModel.SlideControlData.OnRelease(this.RootItem)), t && (this.SkillButtonData = t, this.InitVehicleHandle(), this.RefreshVisible(), this.RefreshSkillIcon(), this.RefreshSkillName(), this.RefreshCdCompletedEffect(), this.RefreshDynamicEffect(), this.RefreshKey(), this.RefreshTimeDilation(), this.RefreshSkillCoolDown(), this.RefreshLimitCount(!0), this.f8g(), this.RefreshAttribute(!1), this.Fit() && this.RefreshEquipExplore(), this.RefreshSkillButtonLongPress(), this.RefreshConfigLongPress(), this.RefreshSlideControl(), this.Qel) && this.RefreshLinkStatus(this.ZKa)
+        this.SkillButtonData !== t && (this.TryReleaseButton(), this.ClickEffect?.Stop(), this.ExtraEffectComponent?.Stop(), ModelManager_1.ModelManager.BattleUiModel.SlideControlData.OnRelease(this.RootItem)), t && (this.SkillButtonData = t, this.InitVehicleHandle(), this.RefreshVisible(), this.RefreshSkillIcon(), this.RefreshSkillName(), this.RefreshCdCompletedEffect(), this.RefreshDynamicEffect(), this.RefreshKey(), this.RefreshTimeDilation(), this.RefreshSkillCoolDown(), this.RefreshLimitCount(!0), this.L6g(), this.RefreshConfigLongPress(), this.RefreshAttribute(!1), this.Fit() && this.RefreshEquipExplore(), this.RefreshSkillButtonLongPress(), this.RefreshSlideControl(), this.Qel) && this.RefreshLinkStatus(this.ZKa)
     }
     Deactivate() {
         this.TryReleaseButton(), this.ResetSkillCoolDown(), this.Vit(), this.jit(), ModelManager_1.ModelManager.BattleUiModel.SlideControlData.OnRelease(this.RootItem), this.SkillButtonData = void 0, this.SetTextureHandleId = 0, this.OnCoolDownFinishedCallback = void 0, this.KeyItem?.SetActive(!1), this.KeyItem?.ResetLongPress(), this.KeyActionName = void 0, this.KeyOperationType = void 0, this.PressActionType = InputEnums_1.EInputAction.None, this.ClickEffect.Stop(), this.ZKa = 0, this.lKm?.Reset(), this.CancelLoadCdCompletedNiagara(), this.HideAndClearSkillSprite("休眠技能按钮"), this.HideAndClearSkillTexture(), this.Mit = void 0, this.UltraComponent && (this.UltraComponent.Destroy(), this.UltraComponent = void 0), this.NumComponent && (this.NumComponent.Destroy(), this.NumComponent = void 0), this.DotIndicatorComponent && (this.DotIndicatorComponent.Destroy(), this.DotIndicatorComponent = void 0), this.SwitchComponent && (this.SwitchComponent.Destroy(), this.SwitchComponent = void 0), this.LongPressComponent && (this.LongPressComponent.Destroy(), this.LongPressComponent = void 0), this.ExtraEffectComponent && (this.ExtraEffectComponent.Stop(), this.ExtraEffectComponent.Destroy(), this.ExtraEffectComponent = void 0), this.OnRefreshVisible(!1), this.OnDeactivate()
@@ -241,10 +241,10 @@ class BattleSkillItem extends BattleChildView_1.BattleChildView {
     }
     Zit(t, i, s) {
         const e = this.SkillButtonData?.GetSkillId();
-        this.HasListenAttribute() && this.tot(!0, void 0, !0), this.PlaySkillTimeDown(t, i, () => {
+        this.f1p() && this.tot(!0, void 0, !0), this.PlaySkillTimeDown(t, i, () => {
             this.SkillButtonData.IsMultiStageSkill() && this.TryRefreshMultiSkillCoolDown();
             var t = e === this.SkillButtonData?.GetSkillId();
-            this.SkillButtonData.RefreshIsEnable(), this.HasListenAttribute() ? (this.oot(!1), this.tot(t, void 0, !1)) : t && this.rot(), this.SkillButtonData.IsVehicleSkillInCd() && this.j6l(), s?.()
+            this.SkillButtonData.RefreshIsEnable(), this.f1p() ? (this.oot(!1), this.tot(t, void 0, !1)) : t && this.rot(), this.SkillButtonData.IsVehicleSkillInCd() && this.j6l(), s?.()
         })
     }
     eot(t) {
@@ -345,16 +345,15 @@ class BattleSkillItem extends BattleChildView_1.BattleChildView {
         return (this.SwitchComponent || t) && this.GetSwitchComponent.SetComponentActive(t), t
     }
     RefreshAttribute(t = !0) {
-        var i = this.HasListenAttribute(),
-            s = this.UltraComponent?.Visible;
-        s !== i && (this._ot(i, 0), s) && this.uot(), i && (this.RefreshFrameSprite(), this.cot(), this.mot(), this.oot(t)), this.RefreshEnable()
+        var i, s;
+        1 === this.SkillButtonData?.AttributeUsageMode ? this.ConfigLongPressComponent?.RefreshAttributeValue(this.SkillButtonData.GetAttribute()) : (i = this.HasListenAttribute(), (s = this.UltraComponent?.Visible) !== i && (this._ot(i, 0), s) && this.uot(), i && (this.RefreshFrameSprite(), this.cot(), this.mot(), this.oot(t)), this.RefreshEnable())
     }
     _ot(t, i) {
         this.UltraComponentVisibleState = VisibleStateUtil_1.VisibleStateUtil.SetVisible(this.UltraComponentVisibleState, t, i), t = VisibleStateUtil_1.VisibleStateUtil.GetVisible(this.UltraComponentVisibleState), (this.UltraComponent || t) && this.GetUltraComponent.SetComponentActive(t)
     }
     RefreshFrameSprite() {
         var t;
-        this.HasListenAttribute() && (t = this.SkillButtonData.GetFrameSpriteColor(), this.GetUltraComponent.SetFrameSprite(t))
+        this.f1p() && (t = this.SkillButtonData.GetFrameSpriteColor(), this.GetUltraComponent.SetFrameSprite(t))
     }
     oot(t = !0) {
         var i = this.SkillButtonData.GetAttribute(),
@@ -426,7 +425,7 @@ class BattleSkillItem extends BattleChildView_1.BattleChildView {
     }
     cot() {
         var t;
-        this.HasListenAttribute() && (t = this.SkillButtonData.GetMaxAttributeEffectPath(), StringUtils_1.StringUtils.IsEmpty(t) || this.GetUltraComponent.RefreshUltraEffect(t, this.SkillButtonData.GetMaxAttributeColor()), ModelManager_1.ModelManager.BattleLinkModel?.CheckInDreamLink() ? this.GetUltraComponent.RefreshUltraDynamicEffect(BattleLinkDefine_1.SKILL_BUTTON_EFFECT_PATH) : this.GetUltraComponent.StopUltraDynamicEffect())
+        this.f1p() && (t = this.SkillButtonData.GetMaxAttributeEffectPath(), StringUtils_1.StringUtils.IsEmpty(t) || this.GetUltraComponent.RefreshUltraEffect(t, this.SkillButtonData.GetMaxAttributeColor()), ModelManager_1.ModelManager.BattleLinkModel?.CheckInDreamLink() ? this.GetUltraComponent.RefreshUltraDynamicEffect(BattleLinkDefine_1.SKILL_BUTTON_EFFECT_PATH) : this.GetUltraComponent.StopUltraDynamicEffect())
     }
     mot() {
         var t;
@@ -448,18 +447,26 @@ class BattleSkillItem extends BattleChildView_1.BattleChildView {
         var t, i;
         this.SkillButtonData && ((t = this.SkillButtonData.IsShowLongPress()) ? ((i = this.GetLongPressComponent).SetComponentActive(t), i.SetAction(this.SkillButtonData.GetActionType()), this.SkillButtonData.RefreshLongPressDuration(), i.SetDuration(this.SkillButtonData.GetLongPressDuration()), this.SkillButtonData.GetIsLongPressing() && i.StartProgress()) : this.LongPressComponent?.SetComponentActive(!1))
     }
-    f8g(t = !0) {
-        this.SkillButtonData && ((t = this.SkillButtonData.IsEnableDotIndicator && t) !== (this.DotIndicatorComponent?.IsComponentActive ?? !1) && (this.DotIndicatorComponent ? this.DotIndicatorComponent.SetComponentActive(t) : this.GetDotIndicatorComponent?.SetComponentActive(t)), t) && this.DotIndicatorComponent && this.DotIndicatorComponent.SetCount(this.SkillButtonData.DotIndicatorCount)
+    L6g(t = !0) {
+        this.SkillButtonData && ((t = this.SkillButtonData.IsEnableDotIndicator && t) !== (this.DotIndicatorComponent?.IsComponentActive ?? !1) && (this.DotIndicatorComponent ? this.DotIndicatorComponent.SetComponentActive(t) : this.GetDotIndicatorComponent?.SetComponentActive(t)), t) && this.DotIndicatorComponent && (this.DotIndicatorComponent.SetCount(this.SkillButtonData.DotIndicatorCount), t = this.SkillButtonData.DotIndicatorIconPath ?? "", this.DotIndicatorComponent.SetIconPath(t))
     }
-    RefreshCustomHdData(t = -1) {
-        5 === t && this.f8g()
+    RefreshCustomHdData(t = -1, i = 0) {
+        if (100 < t) 101 === t && this.RefreshConfigLongPress(t, i);
+        else switch (t) {
+            case 5:
+                this.L6g();
+                break;
+            case 6:
+            case 7:
+                this.RefreshConfigLongPress(t, i)
+        }
     }
     InitVehicleHandle() {
         this.SkillButtonData?.InitVehicleHandle()
     }
-    RefreshConfigLongPress() {
-        var t;
-        this.SkillButtonData && (this.SkillButtonData.GetIsConfigShowLongPress() ? ((t = this.GetConfigLongPressComponent).SetComponentActive(!0), t.SetAction(this.SkillButtonData.GetActionType()), t.SetDuration(this.SkillButtonData.GetLongPressTime())) : this.ConfigLongPressComponent?.SetComponentActive(!1))
+    RefreshConfigLongPress(t = -1, i = 0) {
+        var s;
+        this.SkillButtonData && (this.SkillButtonData.GetIsConfigShowLongPress() ? ((s = this.GetConfigLongPressComponent).SetComponentActive(!0), s.SetAction(this.SkillButtonData.GetActionType()), s.SetDuration(this.SkillButtonData.GetLongPressTime()), s.SetSharedFxActions(this.SkillButtonData.GetValidSharedHoldRingFxActions()), s.SetCustomLogicParam(this.SkillButtonData, t, i)) : this.ConfigLongPressComponent?.SetComponentActive(!1))
     }
     RefreshExtraEffect() {
         if (this.SkillButtonData) {
@@ -487,6 +494,9 @@ class BattleSkillItem extends BattleChildView_1.BattleChildView {
     }
     HasListenAttribute() {
         return !!this.SkillButtonData && this.SkillButtonData.HasAttribute()
+    }
+    f1p() {
+        return void 0 !== this.SkillButtonData && this.SkillButtonData.HasAttribute() && 0 === this.SkillButtonData.AttributeUsageMode
     }
     GetSkillButtonData() {
         return this.SkillButtonData

@@ -170,7 +170,7 @@ class TsPhotographer extends UE.Actor {
         t.Normalize(MathCommon_1.MathCommon.SmallNumber), t.op_Multiply(this.CameraCollisionRadius), this.CameraLocation.Addition(this.TmpVector, this.CameraCollisionLocation)
     }
     IsCharacterIgnoreNpcDither(t) {
-        return !!t.GetEntityNoBlueprint()?.GetComponent(218)?.HasTag(-1151151013)
+        return !!t.GetEntityNoBlueprint()?.GetComponent(220)?.HasTag(-1151151013)
     }
     UpdateDitheredNpcDistance(i) {
         var h = i.GetHitCount();

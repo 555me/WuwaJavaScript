@@ -11,7 +11,7 @@ const UE = require("ue"),
     WheelTowerScoreLevelTargetItem_1 = require("../Component/RoundSelect/WheelTowerScoreLevelTargetItem");
 class WheelTowerScoreLevelRuleView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.DlC = void 0, this.AMo = () => {
+        super(...arguments), this.lqe = void 0, this.P1C = void 0, this.AMo = () => {
             this.CloseMe()
         }
     }
@@ -24,9 +24,9 @@ class WheelTowerScoreLevelRuleView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.AMo), this.DlC = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2), this.GetItem(3).GetOwner(), () => new WheelTowerScoreLevelTargetItem_1.WheelTowerScoreLevelTargetItem);
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.AMo), this.P1C = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2), this.GetItem(3).GetOwner(), () => new WheelTowerScoreLevelTargetItem_1.WheelTowerScoreLevelTargetItem);
         var e = ModelManager_1.ModelManager.WheelTowerModel.GetScoreLevelList(),
-            e = (await this.DlC.RefreshByDataAsync(e), ModelManager_1.ModelManager.WheelTowerModel.EndlessMode ? "WheelTowerModeTitle_Endless" : "WheelTowerModeTitle_Normal");
+            e = (await this.P1C.RefreshByDataAsync(e), ModelManager_1.ModelManager.WheelTowerModel.EndlessMode ? "WheelTowerModeTitle_Endless" : "WheelTowerModeTitle_Normal");
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e)
     }
 }

@@ -10,19 +10,20 @@ const UE = require("ue"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
     HelpController_1 = require("../../../Help/HelpController"),
+    LguiUtil_1 = require("../../../Util/LguiUtil"),
     PayShopGoods_1 = require("../../PayShopData/PayShopGoods"),
     PayShopDefine_1 = require("../../PayShopDefine"),
-    NORMALCOLOR = "000000FF",
+    NORMALCOLOR = "F9FFFFFF",
     REDCOLOR = "BA5C59FF";
 class PayShopItemBaseSt {
     constructor() {
-        this.Id = 0, this.Quality = 0, this.ItemId = 0, this.ItemCount = 0, this.ItemName = "", this.IsDirect = !1, this.PriceData = void 0, this.IfRechargeItem = !1, this.StageImage = "", this.ShowStageImage = "", this.GachaAverageCount = void 0, this.GachaPrice = void 0, this.GetShopTipsText = void 0, this.GetIfNeedShowDownTipsText = void 0, this.GetDownTipsText = void 0, this.GetSpriteTextBgColor = void 0, this.GetTextTipsColor = void 0, this.RedDotExistFunc = void 0, this.GetDirectPriceTextFunc = void 0, this.xrr = ""
+        this.Id = 0, this.Quality = 0, this.QualityType = 0, this.ItemId = 0, this.ItemCount = 0, this.ItemName = "", this.IsDirect = !1, this.PriceData = void 0, this.IfRechargeItem = !1, this.StageImage = "", this.ShowStageImage = "", this.OnceBuyLimitCount = 0, this.GachaAverageCount = void 0, this.GachaPrice = void 0, this.GetShopTipsText = void 0, this.GetIfNeedShowDownTipsText = void 0, this.GetDownTipsText = void 0, this.GetSpriteTextBgColor = void 0, this.GetTextTipsColor = void 0, this.RedDotExistFunc = void 0, this.GetDirectPriceTextFunc = void 0, this.xrr = ""
     }
     Refresh(t) {
         this.xrr !== LanguageSystem_1.LanguageSystem.PackageLanguage && (t instanceof PayShopGoods_1.PayShopGoods ? this.PhraseFromPayItemData(t) : this.PhrasePromPayItemData(t))
     }
     PhraseFromPayItemData(t) {
-        this.Quality = t.GetItemData().Quality, this.ItemId = t.GetItemData().ItemId, this.ItemCount = t.GetGoodsData().ItemCount, this.ItemName = t.GetGoodsData().GetGoodsName(LanguageSystem_1.LanguageSystem.PackageLanguage), this.IsDirect = t.IsDirect(), this.Id = t.GetGoodsData().Id, this.StageImage = t.GetGoodsData().StageImage, this.ShowStageImage = t.GetGoodsData().ShowStageImage, this.PriceData = t.GetPriceData();
+        this.Quality = t.GetItemData().Quality, this.QualityType = t.GetItemData().QualityType, this.ItemId = t.GetItemData().ItemId, this.OnceBuyLimitCount = t.GetGoodsData().OnceBuyLimit, this.ItemCount = t.GetGoodsData().ItemCount, this.ItemName = t.GetGoodsData().GetGoodsName(LanguageSystem_1.LanguageSystem.PackageLanguage), this.IsDirect = t.IsDirect(), this.Id = t.GetGoodsData().Id, this.StageImage = t.GetGoodsData().StageImage, this.ShowStageImage = t.GetGoodsData().ShowStageImage, this.PriceData = t.GetPriceData();
         this.GetShopTipsText = () => t.GetShopTipsText(), this.GetIfNeedShowDownTipsText = () => t.GetIfNeedShowDownTipsText(), this.GetDownTipsText = () => t.GetDownTipsText(), this.GetTextTipsColor = () => t.GetTextTipsColor(), this.GetSpriteTextBgColor = () => t.GetSpriteTextBgColor(), this.GetDirectPriceTextFunc = () => t.GetDirectPriceText();
         this.RedDotExistFunc = () => t.GetIfNeedRemind(), this.xrr = LanguageSystem_1.LanguageSystem.PackageLanguage
     }
@@ -37,7 +38,7 @@ class PayShopItemBase extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
         super(), this.Pe = void 0, this.wqe = void 0, this.q3i = !1, this.hJ = ResourceSystem_1.ResourceSystem.InvalidId, this.G3i = void 0, this.ckn = "", this.Gsi = () => {
             HelpController_1.HelpController.OpenHelpById(PayShopDefine_1.MONTH_CARD_HELP_ID)
-        }, this.N3i = !0, this.RefreshRedDotState = !0, this.wqe = t
+        }, this.CYC = !1, this.N3i = !0, this.RefreshRedDotState = !0, this.wqe = t
     }
     Init() {
         this.SetRootActor(this.wqe.GetOwner(), !0)
@@ -124,11 +125,16 @@ class PayShopItemBase extends UiPanelBase_1.UiPanelBase {
         !this.Pe.IsDirect && this.Pe.PriceData.OwnNumber() < this.Pe.PriceData.NowPrice && (t = REDCOLOR), this.G3i && this.G3i === this.Pe.PriceData && this.ckn === t || (this.ckn = t, this.G3i = this.Pe?.PriceData, i = this.GetText(8), this.Pe.IsDirect ? (s = this.Pe.GetDirectPriceTextFunc?.()) && (i.SetText(s), i.SetColor(UE.Color.FromHex(t))) : (0 === (s = this.Pe.PriceData).NowPrice ? i.ShowTextNew("ShopDiscountLabel_4") : i.SetText(s.NowPrice.toString()), s = t, i.SetColor(UE.Color.FromHex(s))))
     }
     K3i() {
-        var t, i = this.Pe.GetShopTipsText?.();
-        this.N3i && !StringUtils_1.StringUtils.IsEmpty(i) ? ((t = this.GetText(4)).SetUIActive(!0), t.SetText(i)) : this.GetText(4).SetUIActive(!1)
+        var t = this.Pe.GetShopTipsText?.(),
+            i = this.GetText(4);
+        this.CYC && 0 < this.Pe.OnceBuyLimitCount ? (i.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "SingleBuyLimit", this.Pe.OnceBuyLimitCount)) : this.N3i && !StringUtils_1.StringUtils.IsEmpty(t) ? (i.SetUIActive(!0), i.SetText(t)) : i.SetUIActive(!1)
+    }
+    SetLeftTimeTextShowOnceBuy(t) {
+        var i;
+        this.CYC = t, this.Pe && (t = this.Pe.OnceBuyLimitCount, (i = this.GetText(4)).SetUIActive(this.CYC && 0 < t), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "SingleBuyLimit", t))
     }
     SetLeftTimeTextShowState(t) {
-        this.N3i = t, this.Pe && (t = this.Pe.GetShopTipsText?.(), this.GetText(4).SetUIActive(this.N3i && !StringUtils_1.StringUtils.IsEmpty(t)))
+        this.N3i = t, this.Pe && !this.CYC && (t = this.Pe.GetShopTipsText?.(), this.GetText(4).SetUIActive(this.N3i && !StringUtils_1.StringUtils.IsEmpty(t)))
     }
     SetNameTextShowState(t) {
         this.GetText(5).SetUIActive(t)

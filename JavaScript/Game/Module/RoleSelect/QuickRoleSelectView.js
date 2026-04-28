@@ -45,10 +45,18 @@ class QuickRoleSelectView extends UiViewBase_1.UiViewBase {
             var e = Array.from(ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet),
                 e = (i = 0 < e.length ? e[e.length - 1] : i) >= RoleDefine_1.ROBOT_DATA_MIN_ID ? [i] : ModelManager_1.ModelManager.RoleModel.GetRoleIdList();
             ControllerHolder_1.ControllerHolder.RoleController.OpenRoleMainView(0, i, e, void 0, i => {
-                i && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge))
+                i && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge), ModelManager_1.ModelManager.RoleModel.StartRecordRoleSkillBranchChangeRequest())
             })
         }, this.$Ge = i => {
-            "RoleRootView" === i && (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CloseView, this.$Ge) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo)) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo)
+            if ("RoleRootView" === i) {
+                EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CloseView, this.$Ge) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo);
+                i = ModelManager_1.ModelManager.RoleModel.StopRecordRoleSkillBranchChangeRequest();
+                if (0 < i.length && this.RoleScrollView && this.RoleList)
+                    for (const t of i) {
+                        var e = this.RoleList.findIndex(i => i.GetDataId() === t);
+                        0 <= e && this.RoleScrollView.RefreshGridProxy(e)
+                    }
+            }
         }, this.Ylo = () => {
             this.CloseMe()
         }, this.cHe = () => {

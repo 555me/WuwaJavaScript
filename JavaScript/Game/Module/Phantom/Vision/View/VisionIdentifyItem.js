@@ -13,10 +13,10 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract"),
     LguiUtil_1 = require("../../../Util/LguiUtil"),
     VisionIntensifyView_1 = require("./VisionIntensifyView"),
-    NORMALCOLOR = "EBE5D7FF",
-    GREENCOLOR = "63FF9CFF",
-    WHITECOLOR = "FFFFFFFF",
-    GRAYCOLOR = "ADADADFF";
+    NORMALCOLOR = "F9FFFFFF",
+    GREENCOLOR = "E0D799FF",
+    WHITECOLOR = "E5F8F8FF",
+    GRAYCOLOR = "E5F8F87F";
 class VisionIdentifyItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.THi = "", this.$8i = void 0, this.bPe = void 0, this.DHi = void 0, this.oMt = void 0, this.C0t = void 0, this.nqe = () => {
@@ -43,7 +43,8 @@ class VisionIdentifyItem extends GridProxyAbstract_1.GridProxyAbstract {
             [6, UE.UITextTransition],
             [7, UE.UISpriteTransition],
             [8, UE.UITextTransition],
-            [9, UE.UIItem]
+            [9, UE.UIItem],
+            [10, UE.UISpriteTransition]
         ], this.BtnBindInfo = [
             [5, this.nqe]
         ]
@@ -78,14 +79,14 @@ class VisionIdentifyItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     RHi(e) {
         e = UE.Color.FromHex(this.Rh(e));
-        this.GetText(0).SetColor(e), this.GetText(4).SetColor(e), this.GetItem(2).SetColor(e)
+        this.GetText(0).SetColor(e), this.GetItem(2).SetColor(e)
     }
     xHi(e) {
         var e = UE.Color.FromHex(this.Rh(e)),
             i = this.GetUiSpriteTransition(7).TransitionInfo,
-            i = (i.HighlightedTransition.Color = e, i.NormalTransition.Color = e, i.DisabledTransition.Color = e, this.GetUITextTransition(6).TransitionInfo),
-            i = (i.HighlightedTransition.FontColor = e, i.DisabledTransition.FontColor = e, i.NormalTransition.FontColor = e, this.GetUITextTransition(8).TransitionInfo);
-        i.HighlightedTransition.FontColor = e, i.DisabledTransition.FontColor = e, i.NormalTransition.FontColor = e
+            i = (i.HighlightedTransition.Color = e, i.NormalTransition.Color = e, i.DisabledTransition.Color = e, this.GetUITextTransition(8).TransitionInfo),
+            i = (i.HighlightedTransition.FontColor = e, i.DisabledTransition.FontColor = e, i.NormalTransition.FontColor = e, this.GetUiSpriteTransition(10).TransitionInfo);
+        i.HighlightedTransition.Color = e, i.DisabledTransition.Color = e, i.NormalTransition.Color = e
     }
     UHi(e) {
         var i = 1 === ModelManager_1.ModelManager.PhantomBattleModel.GetVisionLevelUpIdentify(),

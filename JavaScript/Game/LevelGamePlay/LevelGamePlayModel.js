@@ -10,7 +10,7 @@ const Queue_1 = require("../../Core/Container/Queue"),
     UiLayer_1 = require("../Ui/UiLayer");
 class LevelGamePlayModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.pUe = !1, this.vUe = !1, this.MUe = void 0, this.LevelRestrictOperationBlockAll = !1, this.EUe = () => {
+        super(...arguments), this.pUe = !1, this.vUe = !1, this.MUe = void 0, this.LevelRestrictOperationBlockAll = !1, this.FlowerPollutionManager = void 0, this.EUe = () => {
             this.SetWorldLoad(!0)
         }, this.ZDe = () => {
             this.LevelRestrictOperationBlockAll && UiLayer_1.UiLayer.SetShowMaskLayer("LevelEventSetPlayerOperation", !1)

@@ -27,7 +27,7 @@ class LevelFlowFadeInScreen extends LevelFlowActionBase_1.LevelFlowActionBase {
                     case IAction_1.EFadeInScreenShowType.Black:
                         ModelManager_1.ModelManager.LoadingModel.ScreenEffect = 1
                 }
-                ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, () => {
+                ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, "LevelFlowFadeInScreen", () => {
                     this.FinishExecute(!0)
                 }, this.jwu.Ease?.Duration, this.jwu.ScreenType, !0, !0, void 0)
             } else EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewBgFadeBlackScreen, !0, this.yDe)

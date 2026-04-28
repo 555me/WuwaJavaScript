@@ -169,7 +169,7 @@ class RailData {
 }
 let CharacterRailSlideComponent = CharacterRailSlideComponent_1 = class CharacterRailSlideComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Hte = void 0, this.Lie = void 0, this.mBe = void 0, this.oRe = void 0, this.aeu = void 0, this.Tb1 = !1, this.jsu = !1, this.hYu = !1, this.bb1 = !1, this.Rb1 = !1, this.RPg = !1, this.Uj1 = void 0, this.Ab1 = void 0, this.Pb1 = new Map, this.Shf = [], this.Wnr = Vector_1.Vector.Create(), this.Lz = Vector_1.Vector.Create(), this.Tz = Vector_1.Vector.Create(), this.fHo = Vector_1.Vector.Create(), this.pHo = Vector_1.Vector.Create(), this.vHo = Vector_1.Vector.Create(), this.Z_e = Transform_1.Transform.Create(), this.az = Quat_1.Quat.Create(), this.Gue = Rotator_1.Rotator.Create(), this.EPn = Rotator_1.Rotator.Create(), this.YUg = void 0, this.LPg = (t, i) => {
+        super(...arguments), this.Hte = void 0, this.Lie = void 0, this.mBe = void 0, this.oRe = void 0, this.aeu = void 0, this.Tb1 = !1, this.jsu = !1, this.hYu = !1, this.bb1 = !1, this.Rb1 = !1, this.RPg = !1, this.Uj1 = void 0, this.Ab1 = void 0, this.Pb1 = new Map, this.Shf = [], this.Wnr = Vector_1.Vector.Create(), this.Lz = Vector_1.Vector.Create(), this.Tz = Vector_1.Vector.Create(), this.fHo = Vector_1.Vector.Create(), this.pHo = Vector_1.Vector.Create(), this.vHo = Vector_1.Vector.Create(), this.Z_e = Transform_1.Transform.Create(), this.az = Quat_1.Quat.Create(), this.Gue = Rotator_1.Rotator.Create(), this.EPn = Rotator_1.Rotator.Create(), this.tUg = void 0, this.LPg = (t, i) => {
             this.Ab1 && (t ? (t = this.wPg(), this.Bb1(t, "定点抛物线跳跃")) : (t = this._z1(i, !0), this.Bb1(t, "轨道自由抛物线跳跃")), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 42, "[RailSlide] 轨道自由/定点起跳", ["railId", i], ["JumpBlendTime", this.Uj1.JumpBlendTime])
         }, this.xb1 = 0, this.ffu = 0, this.w91 = 0, this.spu = new Map, this.ero = (t, i, e) => {
             var s = this.Uj1?.InterruptSkillList.includes(i);
@@ -181,10 +181,10 @@ let CharacterRailSlideComponent = CharacterRailSlideComponent_1 = class Characte
         }, this.heu = !1, this.leu = 0
     }
     static get Dependencies() {
-        return [3, 189, 186]
+        return [3, 191, 188]
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(3), this.Lie = this.Entity.GetComponent(218), this.mBe = this.Entity.GetComponent(186), this.oRe = this.Entity.GetComponent(188), this.aeu = this.Entity.GetComponent(239), !0
+        return this.Hte = this.Entity.GetComponent(3), this.Lie = this.Entity.GetComponent(220), this.mBe = this.Entity.GetComponent(188), this.oRe = this.Entity.GetComponent(190), this.aeu = this.Entity.GetComponent(241), !0
     }
     OnEnd() {
         return this.Ob1(), !0
@@ -198,8 +198,8 @@ let CharacterRailSlideComponent = CharacterRailSlideComponent_1 = class Characte
             this.Hte?.Actor.KuroSetMovementMode({
                 Mode: 3,
                 Context: "[CharacterRailSlideComponent.StartRailSlide] Reset MovementMode"
-            }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, "CharacterRailSlideComponent.StartRailSlide"), this.jsu = !1, this.hYu = !1, this.Tb1 = !0, this.xb1 = 0, this.mCu(), this.Lie.AddTag(-1697149502), this.Entity.GetComponent(48)?.SetLockedRotation(!0), this.Wnr.DeepCopy(this.Hte.ActorLocationProxy), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 42, "[RailSlide] 开始轨道滑行");
-            i = this.Entity?.GetComponent(42);
+            }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, "CharacterRailSlideComponent.StartRailSlide"), this.jsu = !1, this.hYu = !1, this.Tb1 = !0, this.xb1 = 0, this.mCu(), this.Lie.AddTag(-1697149502), this.Entity.GetComponent(50)?.SetLockedRotation(!0), this.Wnr.DeepCopy(this.Hte.ActorLocationProxy), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 42, "[RailSlide] 开始轨道滑行");
+            i = this.Entity?.GetComponent(44);
             i && this.Ab1.RailInfo && i.StopAllSkills("开始轨道移动"), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseSkill, this.ero), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart, this.OnTeleportStart), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.hJl);
             for (const s of this.Uj1.TagList) this.Lie?.AddTag(s);
             e && this.Shf.push(e)
@@ -212,7 +212,7 @@ let CharacterRailSlideComponent = CharacterRailSlideComponent_1 = class Characte
         if (this.Tb1) {
             if (this._eu(!0), this.Uj1?.TagList)
                 for (const t of this.Uj1.TagList) this.Lie?.RemoveTag(t);
-            this.Uj1 = void 0, this.Ab1 = void 0, this.bb1 = !1, this.Tb1 = !1, this.xb1 = 0, this.mCu(), this.JUg(), this.Entity?.GetComponent(48)?.SetLockedRotation(!1), this.Hte && this.mBe?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.RailSlide && (this.IJr() ? (this.Hte?.Actor.KuroSetMovementMode({
+            this.Uj1 = void 0, this.Ab1 = void 0, this.bb1 = !1, this.Tb1 = !1, this.xb1 = 0, this.mCu(), this.iUg(), this.Entity?.GetComponent(50)?.SetLockedRotation(!1), this.Hte && this.mBe?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.RailSlide && (this.IJr() ? (this.Hte?.Actor.KuroSetMovementMode({
                 Mode: 1,
                 Context: "[CharacterRailSlideComponent.ExitSplineRailSlide] Walking"
             }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 退出轨道滑行，Walking")) : (this.Hte?.Actor.KuroSetMovementMode({
@@ -223,7 +223,7 @@ let CharacterRailSlideComponent = CharacterRailSlideComponent_1 = class Characte
             this.Shf = [], this.jsu = !1, this.hYu = !1
         }
     }
-    JUg() {
+    iUg() {
         this.Lie?.RemoveTag(-1697149502), this.Lie?.RemoveTag(-1254507003), this.Lie?.RemoveTag(-814414577), this.Lie?.RemoveTag(-148867349)
     }
     qb1() {
@@ -232,7 +232,7 @@ let CharacterRailSlideComponent = CharacterRailSlideComponent_1 = class Characte
             Mode: 6,
             CustomMode: CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_RAIL_SLIDE,
             Context: "[CharacterRailSlideComponent.EnterSplineRailSlide]"
-        }), this.bb1 = !0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 42, "[RailSlide] 进入轨道"), this.Ab1 && (!this.Rb1 && this.Ab1.InAir ? (t = this.YUg ?? this.Ab1.GetDefualtTriggerKey(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 滑轨跳跃", ["Key", t]), this.Rb1 = !0, this.u_g(-814414577, !1, "滑轨跳跃"), "Jump" === t ? this.u_g(1442654313, !1, "滑轨跳跃.前向") : "Right" === t ? this.u_g(-1810035083, !1, "滑轨跳跃.右侧") : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 左侧滑轨跳跃 [没有tag]")) : this.Rb1 && !this.Ab1.InAir && (this.Rb1 = !1, this.YUg = void 0, this.u_g(-814414577, !0, "滑轨跳跃"), this.u_g(1442654313, !0, "滑轨跳跃.前向"), this.u_g(-1810035083, !0, "滑轨跳跃.右侧")))
+        }), this.bb1 = !0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 42, "[RailSlide] 进入轨道"), this.Ab1 && (!this.Rb1 && this.Ab1.InAir ? (t = this.tUg ?? this.Ab1.GetDefualtTriggerKey(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 滑轨跳跃", ["Key", t]), this.Rb1 = !0, this.u_g(-814414577, !1, "滑轨跳跃"), "Jump" === t ? this.u_g(1442654313, !1, "滑轨跳跃.前向") : "Right" === t ? this.u_g(-1810035083, !1, "滑轨跳跃.右侧") : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 左侧滑轨跳跃 [没有tag]")) : this.Rb1 && !this.Ab1.InAir && (this.Rb1 = !1, this.tUg = void 0, this.u_g(-814414577, !0, "滑轨跳跃"), this.u_g(1442654313, !0, "滑轨跳跃.前向"), this.u_g(-1810035083, !0, "滑轨跳跃.右侧")))
     }
     lz1(t) {
         var i = this.Gb1(t);
@@ -331,12 +331,12 @@ let CharacterRailSlideComponent = CharacterRailSlideComponent_1 = class Characte
     }
     OnJump() {
         if (4 === this.Ab1?.Params?.RailType) this.SetExitSplineRailSlide("跳跃输入退出轨道滑行"), this.Shf.push(() => {
-            this.Entity.GetComponent(189).TrySetGlide()
+            this.Entity.GetComponent(191).TrySetGlide()
         });
         else if (0 === this.Ab1?.Params?.RailType && this.Ab1.RailInfo?.SlidePerformConfig?.IsAllowJump && !(Time_1.Time.Now - (this.Ab1?.ChangeJumpTime ?? 0) < (this.Uj1?.JumpBlendTime ?? 0))) {
             var i = this.Ab1.Params.RailId;
             let t = this.APg(i);
-            (t = !t && this.Pb1.has("Jump") ? this.APg(this.Pb1.get("Jump")[0]) : t) && (this.YUg = "Jump")
+            (t = !t && this.Pb1.has("Jump") ? this.APg(this.Pb1.get("Jump")[0]) : t) && (this.tUg = "Jump")
         }
     }
     APg(t) {
@@ -378,7 +378,7 @@ let CharacterRailSlideComponent = CharacterRailSlideComponent_1 = class Characte
                 this.u_g(11899082, !i, "滑轨.能够前跳")
             }
             var e, i = (ModelManager_1.ModelManager.InputModel?.GetAxisValues())?.get(InputEnums_1.EInputAxis.MoveRight);
-            i && 0 !== i && this.Pb1.has(i = 0 < i ? "Right" : "Left") && ((e = this.Ab1.LastDistance + this.Uj1.JumpBlendTime * this.Ab1.Speed * MS_TO_SECOUND) < this.Ab1.Spline.GetSplineLength() && (this.Ab1.EndDistance = e), t.DefaultNextRailId = this.Pb1.get(i)[0], t.DefaultTriggerKey = i, this.YUg = i)
+            i && 0 !== i && this.Pb1.has(i = 0 < i ? "Right" : "Left") && ((e = this.Ab1.LastDistance + this.Uj1.JumpBlendTime * this.Ab1.Speed * MS_TO_SECOUND) < this.Ab1.Spline.GetSplineLength() && (this.Ab1.EndDistance = e), t.DefaultNextRailId = this.Pb1.get(i)[0], t.DefaultTriggerKey = i, this.tUg = i)
         }
     }
     zou(t) {
@@ -579,7 +579,7 @@ let CharacterRailSlideComponent = CharacterRailSlideComponent_1 = class Characte
                 this.Uj1.LandBlendTime && this.Ab1.InAir && e < this.Uj1.LandBlendTime && (this.Ab1.InAir = !1, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 42, "[RailSlide] 提前切换抛物线落地状态", ["remainingTime", e], ["JumpBlendTime", this.Uj1.LandBlendTime]);
                 break;
             case 3:
-                this.YUg = "Jump";
+                this.tUg = "Jump";
                 break;
             case 1:
                 h = (this.Ab1.EndDistance - t) / this.Ab1.Speed * SECOUND_TO_MS;
@@ -645,5 +645,5 @@ let CharacterRailSlideComponent = CharacterRailSlideComponent_1 = class Characte
         i || this.Lie?.HasTag(t) ? i && this.Lie?.HasTag(t) && (this.Lie.RemoveTag(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 42, "[RailSlide] RemoveTag", ["context", e]) : (this.Lie.AddTag(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] AddTag", ["context", e]))
     }
 };
-CharacterRailSlideComponent.DebugLog = !1, CharacterRailSlideComponent = CharacterRailSlideComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(38)], CharacterRailSlideComponent), exports.CharacterRailSlideComponent = CharacterRailSlideComponent;
+CharacterRailSlideComponent.DebugLog = !1, CharacterRailSlideComponent = CharacterRailSlideComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(40)], CharacterRailSlideComponent), exports.CharacterRailSlideComponent = CharacterRailSlideComponent;
 //# sourceMappingURL=CharacterRailSlideComponent.js.map

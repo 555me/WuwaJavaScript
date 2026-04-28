@@ -87,6 +87,9 @@ class WeaponConf {
     get IconSmall() {
         return this.iconsmall()
     }
+    get IconBig() {
+        return this.iconbig()
+    }
     get Mesh() {
         return this.mesh()
     }
@@ -281,70 +284,75 @@ class WeaponConf {
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    mesh(t) {
+    iconbig(t) {
         var i = this.J7.__offset(this.z7, 56),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
+    mesh(t) {
+        var i = this.J7.__offset(this.z7, 58),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
     maxcapcity() {
-        var t = this.J7.__offset(this.z7, 58);
+        var t = this.J7.__offset(this.z7, 60);
         return t ? this.J7.readInt32(this.z7 + t) : 999999999
     }
     GetItemaccessAt(t) {
         return this.itemaccess(t)
     }
     itemaccess(t) {
-        var i = this.J7.__offset(this.z7, 60);
+        var i = this.J7.__offset(this.z7, 62);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     itemaccessLength() {
-        var t = this.J7.__offset(this.z7, 60);
+        var t = this.J7.__offset(this.z7, 62);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     itemaccessArray() {
-        var t = this.J7.__offset(this.z7, 60);
+        var t = this.J7.__offset(this.z7, 62);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     obtainedshow() {
-        var t = this.J7.__offset(this.z7, 62);
+        var t = this.J7.__offset(this.z7, 64);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     obtainedshowdescription(t) {
-        var i = this.J7.__offset(this.z7, 64),
+        var i = this.J7.__offset(this.z7, 66),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     numlimit() {
-        var t = this.J7.__offset(this.z7, 66);
+        var t = this.J7.__offset(this.z7, 68);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     showinbag() {
-        var t = this.J7.__offset(this.z7, 68);
+        var t = this.J7.__offset(this.z7, 70);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
     sortindex() {
-        var t = this.J7.__offset(this.z7, 70);
+        var t = this.J7.__offset(this.z7, 72);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     resonanceicon(t) {
-        var i = this.J7.__offset(this.z7, 72),
+        var i = this.J7.__offset(this.z7, 74),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     hiddentime() {
-        var t = this.J7.__offset(this.z7, 74);
+        var t = this.J7.__offset(this.z7, 76);
         return t ? this.J7.readFloat32(this.z7 + t) : 10
     }
     destructible() {
-        var t = this.J7.__offset(this.z7, 76);
+        var t = this.J7.__offset(this.z7, 78);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     reddotdisablerule() {
-        var t = this.J7.__offset(this.z7, 78);
+        var t = this.J7.__offset(this.z7, 80);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     handbooktrialid() {
-        var t = this.J7.__offset(this.z7, 80);
+        var t = this.J7.__offset(this.z7, 82);
         return t ? this.J7.readInt32(this.z7 + t) : 21110501
     }
 }

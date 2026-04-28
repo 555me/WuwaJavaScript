@@ -42,7 +42,7 @@ class EffectUtil {
     }
     static SetAdditionalEffectTimeScaleByEntity(e, t) {
         var f;
-        e?.Valid && (f = e.Entity.GetComponent(133))?.Valid && EffectUtil.SetEffectTimeScale(t, f, e.Entity.TimeDilation)
+        e?.Valid && (f = e.Entity.GetComponent(135))?.Valid && EffectUtil.SetEffectTimeScale(t, f, e.Entity.TimeDilation)
     }
     static ListenForeverTimeScale(e, t) {
         const f = () => {

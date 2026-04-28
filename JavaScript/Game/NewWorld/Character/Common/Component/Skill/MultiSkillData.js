@@ -10,7 +10,7 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     TimeUtil_1 = require("../../../../../Common/TimeUtil");
 class MultiSkillInfo {
     constructor() {
-        this.FirstSkillId = 0, this.CurSkillId = 0, this.NextSkillId = void 0, this.StartTime = -0, this.MultiSkillStartStamp = 0, this.StopTime = -0, this.MultiSkillStopStamp = 0, this.IsReset = !1, this.IsResetOnChangeRole = !1
+        this.FirstSkillId = 0, this.CurSkillId = 0, this.NextSkillId = void 0, this.StartTime = -0, this.MultiSkillStartStamp = 0, this.StopTime = -0, this.MultiSkillStopStamp = 0, this.IsReset = !1, this.IsResetOnChangeRole = !1, this.StartTimerHandle = void 0, this.StopTimerHandle = void 0
     }
     get RemainingStartTime() {
         return 0 === this.MultiSkillStartStamp ? 0 : (this.MultiSkillStartStamp - Time_1.Time.FlowTime) * TimeUtil_1.TimeUtil.Millisecond
@@ -22,7 +22,7 @@ class MultiSkillInfo {
 exports.MultiSkillInfo = MultiSkillInfo;
 class MultiSkillData {
     constructor() {
-        this.MultiSkillInfoMap = new Map, this.MultiSkillInfos = [], this.EntityId = 0, this.VisionEntityId = 0, this.MultiSkillStartTimer = void 0, this.MultiSkillStopTimer = void 0
+        this.MultiSkillInfoMap = new Map, this.MultiSkillInfos = [], this.EntityId = 0, this.VisionEntityId = 0
     }
     Init(t, i = 0) {
         this.EntityId = t, this.VisionEntityId = i
@@ -55,23 +55,28 @@ class MultiSkillData {
                         i = l.SectionCount - 1;
                     for (; 0 < i;) {
                         i--;
-                        var h = e.get(t);
-                        if (!h) break;
-                        if (this.MultiSkillInfoMap.set(t, r), !(t = h?.SkillInfo?.CooldownConfig.NextSkillId ? Number(h?.SkillInfo?.CooldownConfig.NextSkillId) : 0)) break
+                        var o = e.get(t);
+                        if (!o) break;
+                        if (this.MultiSkillInfoMap.set(t, r), !(t = o?.SkillInfo?.CooldownConfig.NextSkillId ? Number(o?.SkillInfo?.CooldownConfig.NextSkillId) : 0)) break
                     }
                 }
             }
         }
     }
     V5_(t) {
-        this.MultiSkillStartTimer && TimerSystem_1.FlowTimeTimerSystem.Remove(this.MultiSkillStartTimer), this.MultiSkillStopTimer && TimerSystem_1.FlowTimeTimerSystem.Remove(this.MultiSkillStopTimer), 0 < t.StartTime && (this.MultiSkillStartTimer = TimerSystem_1.FlowTimeTimerSystem.Delay(() => {
-            t.MultiSkillStartStamp = 0, this.Lzo(t), this.MultiSkillStartTimer = void 0
-        }, t.StartTime * TimeUtil_1.TimeUtil.InverseMillisecond)), 0 < t.StopTime && (this.MultiSkillStopTimer = TimerSystem_1.FlowTimeTimerSystem.Delay(() => {
-            t.MultiSkillStopStamp = 0, t.NextSkillId = 0, this.Tzo(t), this.MultiSkillStopTimer = void 0
+        this.Zfp(t), 0 < t.StartTime && (t.StartTimerHandle = TimerSystem_1.FlowTimeTimerSystem.Delay(() => {
+            t.MultiSkillStartStamp = 0, this.Lzo(t), t.StartTimerHandle = void 0
+        }, t.StartTime * TimeUtil_1.TimeUtil.InverseMillisecond)), 0 < t.StopTime && (t.StopTimerHandle = TimerSystem_1.FlowTimeTimerSystem.Delay(() => {
+            t.MultiSkillStopStamp = 0, t.NextSkillId = 0, this.Tzo(t), t.StopTimerHandle = void 0
         }, t.StopTime * TimeUtil_1.TimeUtil.InverseMillisecond))
     }
+    Zfp(t) {
+        var i = t.StartTimerHandle,
+            i = (i && (TimerSystem_1.FlowTimeTimerSystem.Remove(i), t.StartTimerHandle = void 0), t.StopTimerHandle);
+        i && (TimerSystem_1.FlowTimeTimerSystem.Remove(i), t.StopTimerHandle = void 0)
+    }
     j5_(t, i) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "提前结束多段技能", ["技能Id", t.CurSkillId], ["reason", i], ["entity", this.EntityId], ["vision", this.VisionEntityId]), t.NextSkillId = 0, t.MultiSkillStartStamp = 0, t.MultiSkillStopStamp = 0, this.Tzo(t), this.MultiSkillStartTimer && (TimerSystem_1.FlowTimeTimerSystem.Remove(this.MultiSkillStartTimer), this.MultiSkillStartTimer = void 0), this.MultiSkillStopTimer && (TimerSystem_1.FlowTimeTimerSystem.Remove(this.MultiSkillStopTimer), this.MultiSkillStopTimer = void 0)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "提前结束多段技能", ["技能Id", t.CurSkillId], ["reason", i], ["entity", this.EntityId], ["vision", this.VisionEntityId]), t.NextSkillId = 0, t.MultiSkillStartStamp = 0, t.MultiSkillStopStamp = 0, this.Tzo(t), this.Zfp(t)
     }
     ResetMultiSkills(t, i = !1) {
         var e = this.MultiSkillInfoMap.get(t);

@@ -65,9 +65,9 @@ class SnapModifyBuffEffect extends ExtraEffectBase_1.BuffEffect {
     WXo(t, s) {
         switch (s) {
             case 1:
-                return this.OwnerEntity?.CheckGetComponent(184);
+                return this.OwnerEntity?.CheckGetComponent(186);
             case 0:
-                return this.InstigatorEntity?.Entity?.CheckGetComponent(184);
+                return this.InstigatorEntity?.Entity?.CheckGetComponent(186);
             case 2:
                 return t.AttackerSnapshot;
             case 3:
@@ -136,7 +136,7 @@ class ShieldSnapshotModify extends SnapModifyBuffEffect {
         var r = i.get(this.AttributeId) ?? 0,
             h = this.BuffHolderType ? this.InstigatorEntity?.Entity : this.OwnerEntity;
         if (h) {
-            var a, h = h.CheckGetComponent(80)?.GetShieldValue(this.ShieldId) ?? 0;
+            var a, h = h.CheckGetComponent(82)?.GetShieldValue(this.ShieldId) ?? 0;
             let t = h >= this.ConvertThreshold,
                 s = h;
             0 < this.ConvertLimit && (s = Math.min(s, this.ConvertLimit)), 0 < this.CompareFactor && (a = 0 === this.BuffHolderType ? 1 : 0, e = this.GetAttrValue(e, this.CompareFactor, 1, a), t = h >= e * this.ConvertThreshold * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND, 0 < this.ConvertLimit) && (s = Math.min(h, e * this.ConvertLimit * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND)), t && (a = s * this.ConvertRatio * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND + this.ConvertMagnitude, i.set(this.AttributeId, r + a))

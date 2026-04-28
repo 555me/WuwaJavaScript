@@ -26,7 +26,7 @@ let BasePerformComponent = class BasePerformComponent extends EntityComponent_1.
         return this.IsInPlotInternal
     }
     OnStart() {
-        return this.AnimComp = this.Entity.GetComponent(47), this.gj_ = new PerformMachine_1.PerformMachine(this), this.gj_.Init(), !0
+        return this.AnimComp = this.Entity.GetComponent(49), this.gj_ = new PerformMachine_1.PerformMachine(this), this.gj_.Init(), !0
     }
     OnClear() {
         return this.gj_?.Clear(), !(this.gj_ = void 0)
@@ -52,25 +52,26 @@ let BasePerformComponent = class BasePerformComponent extends EntityComponent_1.
             Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 42, "当前MontageId无效,找不到相关蒙太奇配置,请检查注册蒙太奇csv表格", ["EntityId", this.AnimComp.Actor.EntityId], ["MontageId", t.MontageId], ["IsABP", t.IsAbp])
         }
     }
-    VolatileMontagePlayByLoad(t, e, o, r, n, i = 0, s = 0, a = !1) {
+    VolatileMontagePlayByLoad(t, e, o, r, n, i = 0, s = 0, a = !1, h = !1) {
         return this.pj_ = -1, this.Cj_ = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.AnimMontage, e => {
-            this.VolatileMontagePlay(t, e, r, n, o, i, s, a)
+            this.VolatileMontagePlay(t, e, r, n, o, i, s, a, h)
         }), this.Cj_
     }
-    VolatileMontagePlay(e, t, o, r, n, i = 0, s = 0, a = !1) {
-        var h = t.CompositeSections.Num();
-        let l = 0,
-            m = !0;
-        return 1 === h ? 0 < s ? l = s * t.SequenceLength * CommonDefine_1.MILLIONSECOND_PER_SECOND : 0 === s && (m = !1) : 3 === h && (0 < i ? l = i * CommonDefine_1.MILLIONSECOND_PER_SECOND : 0 === i && (m = !1)), this.vj_ = -1, this.pj_ = this.PlayPerformMontage(e, {
+    VolatileMontagePlay(e, t, o, r, n, i = 0, s = 0, a = !1, h = !1) {
+        var l = t.CompositeSections.Num();
+        let m = 0,
+            u = !0;
+        return 1 === l ? 0 < s ? m = s * t.SequenceLength * CommonDefine_1.MILLIONSECOND_PER_SECOND : 0 === s && (u = !1) : 3 === l && (0 < i ? m = i * CommonDefine_1.MILLIONSECOND_PER_SECOND : 0 === i && (u = !1)), this.vj_ = -1, this.pj_ = this.PlayPerformMontage(e, {
             MontageAsset: t,
-            IsLoop: m,
+            IsLoop: u,
             OnStartCallback: e => {
                 this.vj_ = e
             },
             OnPlayCallback: o,
             OnEndCallback: r,
-            Duration: 0 < l ? l : void 0,
-            AnimStateParam: n
+            Duration: 0 < m ? m : void 0,
+            AnimStateParam: n,
+            KeepOtherMontage: h
         }, void 0, void 0, a), this.pj_
     }
     VolatileMontageStopByLoad(e, t, o) {
@@ -109,5 +110,5 @@ let BasePerformComponent = class BasePerformComponent extends EntityComponent_1.
         this.gj_?.CleanAction()
     }
 };
-BasePerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(49)], BasePerformComponent), exports.BasePerformComponent = BasePerformComponent;
+BasePerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(51)], BasePerformComponent), exports.BasePerformComponent = BasePerformComponent;
 //# sourceMappingURL=BasePerformComponent.js.map

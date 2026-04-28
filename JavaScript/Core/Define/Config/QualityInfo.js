@@ -19,6 +19,9 @@ class QualityInfo {
     get DropColor() {
         return this.dropcolor()
     }
+    get TypeADropColor() {
+        return this.typeadropcolor()
+    }
     get FrameIconColor() {
         return this.frameiconcolor()
     }
@@ -82,6 +85,9 @@ class QualityInfo {
     get MediumItemGridQualitySpritePath() {
         return this.mediumitemgridqualityspritepath()
     }
+    get TypeAGridQualitySpritePath() {
+        return this.typeagridqualityspritepath()
+    }
     get QualityColor() {
         return this.qualitycolor()
     }
@@ -139,6 +145,36 @@ class QualityInfo {
     get PayShopQualityTexture() {
         return this.payshopqualitytexture()
     }
+    get PayShopQualityLightTexture() {
+        return this.payshopqualitylighttexture()
+    }
+    get PayShopLineColor() {
+        return this.payshoplinecolor()
+    }
+    get VisionGridQualitySpritePath() {
+        return this.visiongridqualityspritepath()
+    }
+    get PayShopItemQualityTexture() {
+        return this.payshopitemqualitytexture()
+    }
+    get PayShopItemQualityLightTexture() {
+        return this.payshopitemqualitylighttexture()
+    }
+    get PayShopItemLineColor() {
+        return this.payshopitemlinecolor()
+    }
+    get VisionNameColor() {
+        return this.visionnamecolor()
+    }
+    get VisionGetTipsBgPath() {
+        return this.visiongettipsbgpath()
+    }
+    get ItemTipsEffectColor() {
+        return this.itemtipseffectcolor()
+    }
+    get TypeAItemTipsEffectColor() {
+        return this.typeaitemtipseffectcolor()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -164,202 +200,262 @@ class QualityInfo {
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    frameiconcolor(t) {
+    typeadropcolor(t) {
         var i = this.J7.__offset(this.z7, 12),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    backgroundcolor(t) {
+    frameiconcolor(t) {
         var i = this.J7.__offset(this.z7, 14),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    phantomcolor(t) {
+    backgroundcolor(t) {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    interactionhintcolor(t) {
+    phantomcolor(t) {
         var i = this.J7.__offset(this.z7, 18),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    gachaqualityniagara(t) {
+    interactionhintcolor(t) {
         var i = this.J7.__offset(this.z7, 20),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    tipqualitytexture(t) {
+    gachaqualityniagara(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    gachaqualitytexture(t) {
+    tipqualitytexture(t) {
         var i = this.J7.__offset(this.z7, 24),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    gachabgtexture(t) {
+    gachaqualitytexture(t) {
         var i = this.J7.__offset(this.z7, 26),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    backgroundsprite(t) {
+    gachabgtexture(t) {
         var i = this.J7.__offset(this.z7, 28),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    verticalgradientsprite(t) {
+    backgroundsprite(t) {
         var i = this.J7.__offset(this.z7, 30),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    tipssprite(t) {
+    verticalgradientsprite(t) {
         var i = this.J7.__offset(this.z7, 32),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    specialeffects(t) {
+    tipssprite(t) {
         var i = this.J7.__offset(this.z7, 34),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    dissipateeffects(t) {
+    specialeffects(t) {
         var i = this.J7.__offset(this.z7, 36),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    newitemgeteffects(t) {
+    dissipateeffects(t) {
         var i = this.J7.__offset(this.z7, 38),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    consumefiltertext(t) {
+    newitemgeteffects(t) {
         var i = this.J7.__offset(this.z7, 40),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    payshoptexture(t) {
+    consumefiltertext(t) {
         var i = this.J7.__offset(this.z7, 42),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    newpayshoptexture(t) {
+    payshoptexture(t) {
         var i = this.J7.__offset(this.z7, 44),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    payshopqualitysprite(t) {
+    newpayshoptexture(t) {
         var i = this.J7.__offset(this.z7, 46),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    phantomsprite(t) {
+    payshopqualitysprite(t) {
         var i = this.J7.__offset(this.z7, 48),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    dropitemqualityniagarapath(t) {
+    phantomsprite(t) {
         var i = this.J7.__offset(this.z7, 50),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    mediumitemgridqualityspritepath(t) {
+    dropitemqualityniagarapath(t) {
         var i = this.J7.__offset(this.z7, 52),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    qualitycolor(t) {
+    mediumitemgridqualityspritepath(t) {
         var i = this.J7.__offset(this.z7, 54),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    roulettetipsqualitytexpath(t) {
+    typeagridqualityspritepath(t) {
         var i = this.J7.__offset(this.z7, 56),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    acquirequalitytexpath(t) {
+    qualitycolor(t) {
         var i = this.J7.__offset(this.z7, 58),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    acquirenewitemqualitytexpath(t) {
+    roulettetipsqualitytexpath(t) {
         var i = this.J7.__offset(this.z7, 60),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    acquirequalityspritepath(t) {
+    acquirequalitytexpath(t) {
         var i = this.J7.__offset(this.z7, 62),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    filtericonpath(t) {
+    acquirenewitemqualitytexpath(t) {
         var i = this.J7.__offset(this.z7, 64),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    calabashlevelupviewshowtext(t) {
+    acquirequalityspritepath(t) {
         var i = this.J7.__offset(this.z7, 66),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    unlockvisionquality(t) {
+    filtericonpath(t) {
         var i = this.J7.__offset(this.z7, 68),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    unlockvisionqualitycolor(t) {
+    calabashlevelupviewshowtext(t) {
         var i = this.J7.__offset(this.z7, 70),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    trainingweight() {
-        var t = this.J7.__offset(this.z7, 72);
-        return t ? this.J7.readInt32(this.z7 + t) : 1
+    unlockvisionquality(t) {
+        var i = this.J7.__offset(this.z7, 72),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    roletrialqualitycolor(t) {
+    unlockvisionqualitycolor(t) {
         var i = this.J7.__offset(this.z7, 74),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    skinquality(t) {
-        var i = this.J7.__offset(this.z7, 76),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    trainingweight() {
+        var t = this.J7.__offset(this.z7, 76);
+        return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    skinqualityitema(t) {
+    roletrialqualitycolor(t) {
         var i = this.J7.__offset(this.z7, 78),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    skinitemcolor(t) {
+    skinquality(t) {
         var i = this.J7.__offset(this.z7, 80),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    skinitembg(t) {
+    skinqualityitema(t) {
         var i = this.J7.__offset(this.z7, 82),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    roleskinqualitybg(t) {
+    skinitemcolor(t) {
         var i = this.J7.__offset(this.z7, 84),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    weaponskinqualitybg(t) {
+    skinitembg(t) {
         var i = this.J7.__offset(this.z7, 86),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    composequalitybg(t) {
+    roleskinqualitybg(t) {
         var i = this.J7.__offset(this.z7, 88),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    payshopqualitytexture(t) {
+    weaponskinqualitybg(t) {
         var i = this.J7.__offset(this.z7, 90),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    composequalitybg(t) {
+        var i = this.J7.__offset(this.z7, 92),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    payshopqualitytexture(t) {
+        var i = this.J7.__offset(this.z7, 94),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    payshopqualitylighttexture(t) {
+        var i = this.J7.__offset(this.z7, 96),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    payshoplinecolor(t) {
+        var i = this.J7.__offset(this.z7, 98),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    visiongridqualityspritepath(t) {
+        var i = this.J7.__offset(this.z7, 100),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    payshopitemqualitytexture(t) {
+        var i = this.J7.__offset(this.z7, 102),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    payshopitemqualitylighttexture(t) {
+        var i = this.J7.__offset(this.z7, 104),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    payshopitemlinecolor(t) {
+        var i = this.J7.__offset(this.z7, 106),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    visionnamecolor(t) {
+        var i = this.J7.__offset(this.z7, 108),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    visiongettipsbgpath(t) {
+        var i = this.J7.__offset(this.z7, 110),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    itemtipseffectcolor(t) {
+        var i = this.J7.__offset(this.z7, 112),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    typeaitemtipseffectcolor(t) {
+        var i = this.J7.__offset(this.z7, 114),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }

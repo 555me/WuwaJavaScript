@@ -6,7 +6,6 @@ Object.defineProperty(exports, "__esModule", {
 const puerts_1 = require("puerts"),
     UE = require("ue"),
     Log_1 = require("../Common/Log"),
-    ConfigDefine_1 = require("../Define/ConfigDefine"),
     MultiTextLang_1 = require("../Define/ConfigQuery/MultiTextLang"),
     PrefabRichTextDataById_1 = require("../Define/ConfigQuery/PrefabRichTextDataById"),
     PrefabTextItemByItemId_1 = require("../Define/ConfigQuery/PrefabTextItemByItemId"),
@@ -20,10 +19,10 @@ class UiTextTranslationUtils {
         e && (e.IsIncludeGameText ? (t.SetGameRichText(!0), t.SetRichText(!0)) : e.IsIncludeRichText && t.SetRichText(!0))
     }
     static Initialize() {
-        UE.UIText.SetTextTranslateDelegate((0, puerts_1.toManualReleaseDelegate)(UiTextTranslationUtils.TranslateText)), UE.UIText.SetLocalTextDelegate((0, puerts_1.toManualReleaseDelegate)(UiTextTranslationUtils.iIr)), UE.UIText.SetLocalTextNewDelegate((0, puerts_1.toManualReleaseDelegate)(UiTextTranslationUtils.Ylc))
+        UE.UIText.SetTextTranslateDelegate((0, puerts_1.toManualReleaseDelegate)(UiTextTranslationUtils.TranslateText)), UE.UIText.SetLocalTextNewDelegate((0, puerts_1.toManualReleaseDelegate)(UiTextTranslationUtils.Ylc))
     }
     static Destroy() {
-        UE.UIText.SetTextTranslateDelegate(void 0), UE.UIText.SetLocalTextDelegate(void 0), UE.UIText.SetLocalTextNewDelegate(void 0), (0, puerts_1.releaseManualReleaseDelegate)(UiTextTranslationUtils.TranslateText), (0, puerts_1.releaseManualReleaseDelegate)(UiTextTranslationUtils.iIr), (0, puerts_1.releaseManualReleaseDelegate)(UiTextTranslationUtils.Ylc)
+        UE.UIText.SetTextTranslateDelegate(void 0), UE.UIText.SetLocalTextDelegate(void 0), UE.UIText.SetLocalTextNewDelegate(void 0), (0, puerts_1.releaseManualReleaseDelegate)(UiTextTranslationUtils.TranslateText), (0, puerts_1.releaseManualReleaseDelegate)(UiTextTranslationUtils.Ylc)
     }
 }
 exports.UiTextTranslationUtils = UiTextTranslationUtils, (_a = UiTextTranslationUtils).AkiFontData = void 0, UiTextTranslationUtils.TranslateText = t => {
@@ -31,9 +30,6 @@ exports.UiTextTranslationUtils = UiTextTranslationUtils, (_a = UiTextTranslation
         let e = void 0;
         (e = 0 !== t.TranslateId ? PrefabTextItemByItemId_1.configPrefabTextItemByItemId.GetConfig(BigInt(t.TranslateId)) : e) && (UiTextTranslationUtils.Kz(t), t.ShowTextNew(e.Text))
     } else t.text = ""
-}, UiTextTranslationUtils.iIr = (e, t, i) => {
-    let a = void 0;
-    return a = (0, ConfigDefine_1.getLangInterface)(e)?.GetLocalText(t), i ? (void 0 === a && (a = i.GetText(), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("TextLanguageSearch", 10, "[GetLocalText]配置表文本获取失败，文本控件显示自身文本", ["控件Id", i.TranslateId], ["控件自身文本", a]), a !== i.GetText() && UiTextTranslationUtils.Kz(i)) : void 0 === a && Log_1.Log.CheckError() && Log_1.Log.Error("TextLanguageSearch", 10, "[GetLocalText]格式化字符串传入的表名与文本id无效", ["表名", e], ["文本id", t]), a
 }, UiTextTranslationUtils.TextShowTranslateId = !1, UiTextTranslationUtils.Ylc = (e, t, i) => {
     if (_a.TextShowTranslateId) return t.TranslateId.toString();
     _a.Xlc(e, t);

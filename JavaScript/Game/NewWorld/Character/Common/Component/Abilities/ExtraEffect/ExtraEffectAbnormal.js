@@ -38,25 +38,17 @@ class AbnormalIce extends ExtraEffectBase_1.BuffEffect {
             }
     }
     OnExecute() {}
-    OnCreated() {
-        this.RefreshModifier(this.Buff?.StackCount ?? 0)
-    }
-    OnRemoved() {
-        this.ClearModifier()
-    }
-    OnStackIncreased(t, e, r) {
-        this.RefreshModifier(t)
-    }
-    OnStackDecreased(t, e, r) {
-        this.RefreshModifier(t)
-    }
+    OnCreated() {}
+    OnRemoved() {}
+    OnStackIncreased(t, e, r) {}
+    OnStackDecreased(t, e, r) {}
     ClearModifier() {
-        var t = this.ExactOwnerEntity?.GetComponent(183);
+        var t = this.ExactOwnerEntity?.GetComponent(185);
         this.OQo && (t?.RemoveModifier(CharacterAttributeTypes_1.EAttributeId.vVn, this.OQo), this.OQo = 0)
     }
     RefreshModifier(r) {
         this.ClearModifier();
-        var t = this.ExactOwnerEntity?.GetComponent(183);
+        var t = this.ExactOwnerEntity?.GetComponent(185);
         if (t) {
             let e = 0;
             for (let t = this.HQo.length - 1; 0 <= t; t--) {
@@ -111,21 +103,21 @@ class ConvertAbnormalLight extends ExtraExecutionEffect_1.PeriodExecution {
             let r = 0;
             var s = t.GetBuffHandleByEffectId(this.Sx1);
             if (s) {
-                for (const o of s) {
-                    var i = t.GetBuffByHandle(o);
+                for (const h of s) {
+                    var i = t.GetBuffByHandle(h);
                     if (i) {
                         if (!((r += i.StackCount) <= this.Mx1 || 0 === this.Mx1)) {
-                            t.RemoveBuffByHandle(o, i.StackCount - (r - this.Mx1), ConvertAbnormalLight.pLe), r = this.Mx1;
+                            t.RemoveBuffByHandle(h, i.StackCount - (r - this.Mx1), ConvertAbnormalLight.pLe), r = this.Mx1;
                             break
                         }
-                        t.RemoveBuffByHandle(o, -1, ConvertAbnormalLight.pLe)
+                        t.RemoveBuffByHandle(h, -1, ConvertAbnormalLight.pLe)
                     }
                 }
                 let e = 0;
                 for (let t = this.Id_.length - 1; 0 <= t; t--) {
-                    var [a, h] = this.Id_[t];
+                    var [a, o] = this.Id_[t];
                     if (r >= a) {
-                        e = h;
+                        e = o;
                         break
                     }
                 }

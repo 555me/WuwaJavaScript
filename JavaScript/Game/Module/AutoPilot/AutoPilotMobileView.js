@@ -3,7 +3,6 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.AutoPilotMobileView = void 0;
 const UE = require("ue"),
-    Vector2D_1 = require("../../../Core/Utils/Math/Vector2D"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../Manager/ModelManager"),
@@ -48,27 +47,6 @@ class AutoPilotMobileView extends AutoPilotView_1.AutoPilotView {
     }
     InitUi() {
         super.InitUi(), this.Wkf()
-    }
-    InitUiItemAspectOffsetConfig() {
-        var e = this.GetButton(0),
-            e = (ModelManager_1.ModelManager.AutoPilotModel.GetIsCanShowSkipBtn() && e && this.UiItemOffsetConfig.push({
-                UiItem: e.RootUIComp,
-                OriginalOffset: Vector2D_1.Vector2D.Create(e.RootUIComp.GetAnchorOffsetX(), e.RootUIComp.GetAnchorOffsetY()),
-                OffsetWidthDirection: -1,
-                OffsetHeightDirection: -1
-            }), this.GetItem(7)),
-            e = (e && this.UiItemOffsetConfig.push({
-                UiItem: e,
-                OriginalOffset: Vector2D_1.Vector2D.Create(e.GetAnchorOffsetX(), e.GetAnchorOffsetY()),
-                OffsetWidthDirection: -1,
-                OffsetHeightDirection: 1
-            }), this.GetButton(1));
-        e && this.UiItemOffsetConfig.push({
-            UiItem: e.RootUIComp,
-            OriginalOffset: Vector2D_1.Vector2D.Create(e.RootUIComp.GetAnchorOffsetX(), e.RootUIComp.GetAnchorOffsetY()),
-            OffsetWidthDirection: -1,
-            OffsetHeightDirection: -1
-        })
     }
     HandleClickSkipBtn() {
         var e;

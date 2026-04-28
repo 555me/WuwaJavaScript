@@ -14,12 +14,12 @@ const UE = require("ue"),
     GuessJokerHpItem_1 = require("./GuessJokerHpItem");
 class GuessJokerHeadItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.RoleData = void 0, this.K2f = void 0, this.gQl = !1, this.wmo = -1, this.d9g = !1, this.$pt = void 0, this.rXg = void 0, this.IDg = new Map, this.Mxe = e => {
+        super(...arguments), this.RoleData = void 0, this.K2f = void 0, this.gQl = !1, this.wmo = -1, this.N9g = !1, this.$pt = void 0, this.VXg = void 0, this.IDg = new Map, this.Mxe = e => {
             var i = this.IDg.get(e);
             i && (i(), this.IDg.delete(e))
         }, this.X2f = () => new GuessJokerHpItem_1.GuessJokerHpItem, this._Cu = () => {
             var e;
-            this.gQl || this.YLe ? (e = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerSkill(this.wmo)) && (e = e.HelpId) && ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e) : this.d9g || (e = !this.GetItem(13).bIsUIActive, this.ShowLockSkillTips(e))
+            this.gQl || this.YLe ? (e = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerSkill(this.wmo)) && (e = e.HelpId) && ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e) : this.N9g || (e = !this.GetItem(13).bIsUIActive, this.ShowLockSkillTips(e))
         }
     }
     OnRegisterComponent() {
@@ -43,7 +43,7 @@ class GuessJokerHeadItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.K2f = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.X2f, this.GetItem(3).GetOwner()), this.GetItem(6).SetUIActive(!1), this.GetItem(8).SetUIActive(!1), this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.rXg = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetButton(10).RootUIComp), this.$pt.BindSequenceCloseEvent(this.Mxe), this.rXg.BindSequenceCloseEvent(this.Mxe)
+        this.K2f = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.X2f, this.GetItem(3).GetOwner()), this.GetItem(6).SetUIActive(!1), this.GetItem(8).SetUIActive(!1), this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.VXg = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetButton(10).RootUIComp), this.$pt.BindSequenceCloseEvent(this.Mxe), this.VXg.BindSequenceCloseEvent(this.Mxe)
     }
     SetRoleData(e) {
         this.RoleData = e, this.InitView()
@@ -75,9 +75,9 @@ class GuessJokerHeadItem extends UiPanelBase_1.UiPanelBase {
     }
     SetSkillUnlock(e) {
         e = (this.gQl = e) || this.YLe;
-        e && this.k3g(), this.GetSprite(11).SetUIActive(!e), this.GetTexture(12).SetUIActive(e), e && this.ShowLockSkillTips(!1)
+        e && this.e4g(), this.GetSprite(11).SetUIActive(!e), this.GetTexture(12).SetUIActive(e), e && this.ShowLockSkillTips(!1)
     }
-    k3g() {
+    e4g() {
         if (this.RoleData) {
             var i = this.RoleData.GetPlayerType();
             let e = -1;
@@ -99,8 +99,8 @@ class GuessJokerHeadItem extends UiPanelBase_1.UiPanelBase {
             this.GetItem(5).SetUIActive(!1)
         })
     }
-    oXg(e, i) {
-        this.rXg?.PlaySequencePurely(e), i && this.IDg.set(e, i)
+    HXg(e, i) {
+        this.VXg?.PlaySequencePurely(e), i && this.IDg.set(e, i)
     }
     SetDialogueText(e) {
         this.YLe && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), e)
@@ -111,7 +111,7 @@ class GuessJokerHeadItem extends UiPanelBase_1.UiPanelBase {
         }))
     }
     ShowLockSkillTips(e) {
-        this.d9g || (this.d9g = !0, e ? (this.GetItem(13).SetUIActive(!0), this.d9g = !1, this.oXg("TipsShow")) : (this.d9g = !1, this.oXg("TipsHide", () => {
+        this.N9g || (this.N9g = !0, e ? (this.GetItem(13).SetUIActive(!0), this.N9g = !1, this.HXg("TipsShow")) : (this.N9g = !1, this.HXg("TipsHide", () => {
             this.GetItem(13).SetUIActive(!1)
         })))
     }

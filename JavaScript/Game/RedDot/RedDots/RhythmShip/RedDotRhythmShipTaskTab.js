@@ -14,7 +14,7 @@ class RedDotRhythmShipTaskTab extends RedDotBase_1.RedDotBase {
         return [EventDefine_1.EEventName.OnRhythmShipTaskTabRefresh]
     }
     OnCheck(e) {
-        return ModelManager_1.ModelManager.RhythmShipModel.GetCanTaskTabGetReward(e, Protocol_1.Aki.Protocol.wzg.Proto_Resident)
+        return ModelManager_1.ModelManager.RhythmShipModel.GetCanTaskTabGetReward(e, Protocol_1.Aki.Protocol.eZg.Proto_Resident)
     }
 }
 exports.RedDotRhythmShipTaskTab = RedDotRhythmShipTaskTab;

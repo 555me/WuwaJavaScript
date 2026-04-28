@@ -14,7 +14,7 @@ class FindSunSpiritView extends UiViewBase_1.UiViewBase {
         super(...arguments), this.yRn = !1, this.lqe = void 0, this.jCg = () => {
             this.p4f()
         }, this.Ndf = () => {
-            this.yRn || this.c8g()
+            this.yRn || this.A6g()
         }, this.dV1 = () => {
             this.yRn || (FindSunSpiritController_1.FindSunSpiritController.FinishFindSunSpirit(), this.CloseMe())
         }, this.OW1 = () => {
@@ -52,13 +52,13 @@ class FindSunSpiritView extends UiViewBase_1.UiViewBase {
             this.yRn = !0;
             var i, e = ModelManager_1.ModelManager.FindSunSpiritModel,
                 r = FindSunSpiritController_1.FindSunSpiritController.TriggerModifierAndFindPaths();
-            if (FindSunSpiritController_1.FindSunSpiritController.StartTriggerCooldown(), this.QWf(), e.IsGameFinish && !e.GameFinishResult) return ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("LevelPlay_ShootTimesRunOutTip"), (i = e.FailResetDelayTime) <= 0 ? void this.c8g() : void TimerSystem_1.GameplayTimerSystem.Delay(() => {
-                this.c8g()
+            if (FindSunSpiritController_1.FindSunSpiritController.StartTriggerCooldown(), this.QWf(), e.IsGameFinish && !e.GameFinishResult) return ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("LevelPlay_ShootTimesRunOutTip"), (i = e.FailResetDelayTime) <= 0 ? void this.A6g() : void TimerSystem_1.GameplayTimerSystem.Delay(() => {
+                this.A6g()
             }, i);
             e.GameFinishResult ? (await FindSunSpiritController_1.FindSunSpiritController.PlaySunSpiritPerformAsync(r), FindSunSpiritController_1.FindSunSpiritController.FinishFindSunSpirit(), this.CloseMe()) : (FindSunSpiritController_1.FindSunSpiritController.PlaySunSpiritPerformAsync(r), this.yRn = !1)
         }
     }
-    c8g() {
+    A6g() {
         FindSunSpiritController_1.FindSunSpiritController.ResetFindSunSpirit(() => {
             this.yRn = !1, this.QWf()
         })

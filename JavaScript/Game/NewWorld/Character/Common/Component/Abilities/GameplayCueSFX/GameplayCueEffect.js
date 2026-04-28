@@ -56,10 +56,10 @@ class GameplayCueEffect extends GameplayCueMagnitude_1.GameplayCueMagnitude {
             case 2:
                 EffectSystem_1.EffectSystem.FreezeHandle(this.EffectViewHandle, !1), this.kBu(), EffectSystem_1.EffectSystem.StopEffectById(this.EffectViewHandle, "[GameplayCueEffect.OnDestroy]", this.IsForceRecycle)
         }
-        2 === this.CueConfig.Comp && (this.gRa?.RemoveBuffEffect(this.EffectViewHandle), this.fmd()), this.IsListenScaleChanged && this.XKg()
+        2 === this.CueConfig.Comp && (this.gRa?.RemoveBuffEffect(this.EffectViewHandle), this.fmd()), this.IsListenScaleChanged && this.xQg()
     }
     kBu() {
-        var t = this.EntityHandle.Entity?.GetComponent(133);
+        var t = this.EntityHandle.Entity?.GetComponent(135);
         t && 0 === this.EffectTimeScaleType && EffectUtil_1.EffectUtil.ListenForeverTimeScale(this.EffectViewHandle, t)
     }
     OnSetMagnitude(t) {
@@ -88,7 +88,7 @@ class GameplayCueEffect extends GameplayCueMagnitude_1.GameplayCueMagnitude {
     }
     M$o() {
         var t;
-        return this.ActorInternal?.IsValid() && 2 === this.CueConfig.Comp && (t = this.EntityHandle.Entity?.GetComponent(86))?.Valid ? t : void 0
+        return this.ActorInternal?.IsValid() && 2 === this.CueConfig.Comp && (t = this.EntityHandle.Entity?.GetComponent(88))?.Valid ? t : void 0
     }
     E$o() {
         if (this.ActorInternal?.IsValid() && 2 === this.CueConfig.Comp) {
@@ -105,7 +105,7 @@ class GameplayCueEffect extends GameplayCueMagnitude_1.GameplayCueMagnitude {
     T$o(t) {
         var e, s = this.CueConfig.TargetScaleUp[0],
             i = this.CueConfig.TargetScaleUp[1];
-        i <= s || (this.IsInitScaleEffect || (this.IsInitScaleEffect = !0, this.OriginScale = Vector_1.Vector.Create(t.D_GetActorScale3D()), this.EntityHandle.Entity?.GetComponent(310)?.IsEnableMorph() && (this.IsListenScaleChanged = !0, this.YKg())), e = (0, puerts_1.$ref)(new UE.Vector), UE.KismetSystemLibrary.GetComponentBounds(this.TargetMesh, (0, puerts_1.$ref)(new UE.Vector), e, (0, puerts_1.$ref)(0)), e = (e = (0, puerts_1.$unref)(e)).X / RATE * e.Y / RATE * e.Z / RATE, e = ((e = MathUtils_1.MathUtils.Clamp(e, VOLUME_MIN, VOLUME_MAX)) - VOLUME_MIN) / (VOLUME_MAX - VOLUME_MIN) * (i - s) + s, t.D_SetActorScale3D(this.OriginScale.ToUeVector().op_Multiply(e)))
+        i <= s || (this.IsInitScaleEffect || (this.IsInitScaleEffect = !0, this.OriginScale = Vector_1.Vector.Create(t.D_GetActorScale3D()), this.EntityHandle.Entity?.GetComponent(314)?.IsEnableMorph() && (this.IsListenScaleChanged = !0, this.BQg())), e = (0, puerts_1.$ref)(new UE.Vector), UE.KismetSystemLibrary.GetComponentBounds(this.TargetMesh, (0, puerts_1.$ref)(new UE.Vector), e, (0, puerts_1.$ref)(0)), e = (e = (0, puerts_1.$unref)(e)).X / RATE * e.Y / RATE * e.Z / RATE, e = ((e = MathUtils_1.MathUtils.Clamp(e, VOLUME_MIN, VOLUME_MAX)) - VOLUME_MIN) / (VOLUME_MAX - VOLUME_MIN) * (i - s) + s, t.D_SetActorScale3D(this.OriginScale.ToUeVector().op_Multiply(e)))
     }
     y$o() {
         var t;
@@ -122,7 +122,7 @@ class GameplayCueEffect extends GameplayCueMagnitude_1.GameplayCueMagnitude {
     }
     D9u() {
         var t;
-        return 0 < this.BuffHandleId && (t = (this.EntityHandle.Entity?.GetComponent(223))?.GetBuffByHandle(this.BuffHandleId)) && t.GetInstigator()?.GetComponent(0)?.IsRole() ? 1 : 0
+        return 0 < this.BuffHandleId && (t = (this.EntityHandle.Entity?.GetComponent(225))?.GetBuffByHandle(this.BuffHandleId)) && t.GetInstigator()?.GetComponent(0)?.IsRole() ? 1 : 0
     }
     gmd() {
         var t;
@@ -132,11 +132,11 @@ class GameplayCueEffect extends GameplayCueMagnitude_1.GameplayCueMagnitude {
         var t = this.EntityHandle.Entity;
         t && EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CharacterWeaponLoaded, this.mmd) && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharacterWeaponLoaded, this.mmd)
     }
-    YKg() {
+    BQg() {
         var t;
         this.IsInstant || !(t = this.EntityHandle.Entity)?.Valid || EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.OnCharacterMorphTypeChanged, this._7_) || EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.OnCharacterMorphTypeChanged, this._7_)
     }
-    XKg() {
+    xQg() {
         var t = this.EntityHandle.Entity;
         t && EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.OnCharacterMorphTypeChanged, this._7_) && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.OnCharacterMorphTypeChanged, this._7_)
     }

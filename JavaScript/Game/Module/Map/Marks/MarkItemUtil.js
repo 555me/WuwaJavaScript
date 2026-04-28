@@ -40,7 +40,9 @@ const Vector_1 = require("../../../../Core/Utils/Math/Vector"),
     TemporaryTeleportMarkItem_1 = require("./MarkItem/TemporaryTeleportMarkItem"),
     TraceExploreEntityMarkItem_1 = require("./MarkItem/TraceExploreEntityMarkItem"),
     TreasureBoxDetectorMarkItem_1 = require("./MarkItem/TreasureBoxDetectorMarkItem"),
-    TreasureBoxMarkItem_1 = require("./MarkItem/TreasureBoxMarkItem");
+    TreasureBoxMarkItem_1 = require("./MarkItem/TreasureBoxMarkItem"),
+    VillageInfrMarkItem_1 = require("./MarkItem/VillageInfrMarkItem"),
+    VillageInfrTreeMarkItem_1 = require("./MarkItem/VillageInfrTreeMarkItem");
 class MarkItemUtil {
     static Create(r, a, t, k) {
         if (r) {
@@ -122,6 +124,12 @@ class MarkItemUtil {
                     break;
                 case 46:
                     e = new FloatLightForestMarkItem_1.FloatLightForestMarkItem(r, a, M, t, k);
+                    break;
+                case 47:
+                    e = new VillageInfrMarkItem_1.VillageInfrMarkItem(r, a, M, t, k);
+                    break;
+                case 48:
+                    e = new VillageInfrTreeMarkItem_1.VillageInfrTreeMarkItem(r, a, M, t, k);
                     break;
                 default:
                     e = new ConfigMarkItem_1.ConfigMarkItem(r, a, M, t, k)

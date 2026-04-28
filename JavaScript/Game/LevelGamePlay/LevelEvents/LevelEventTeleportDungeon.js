@@ -72,7 +72,7 @@ class LevelEventTeleportDungeon extends LevelGeneralBase_1.LevelEventBase {
     XRe(e) {
         var e = e.TransitionOption,
             r = TeleportTransitionHelper_1.TeleportTransitionHelper.ParseTeleportTransitionOptionToPb(e);
-        return e?.Type === IAction_1.ETeleportTransitionType.PlayMp4 && e.IsFadeInScreenAfterTeleport && ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, void 0, 1), r
+        return e?.Type === IAction_1.ETeleportTransitionType.PlayMp4 && e.IsFadeInScreenAfterTeleport && ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, "FadeInScreenAfterTeleport", void 0, 1), r
     }
 }
 exports.LevelEventTeleportDungeon = LevelEventTeleportDungeon;

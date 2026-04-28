@@ -24,7 +24,8 @@ class QuestChapterItem extends UiPanelBase_1.UiPanelBase {
             [3, UE.UIItem],
             [4, UE.UIExtendToggle],
             [5, UE.UISprite],
-            [6, UE.UISprite]
+            [6, UE.UISprite],
+            [7, UE.UITexture]
         ], this.BtnBindInfo = []
     }
     OnStart() {
@@ -37,7 +38,7 @@ class QuestChapterItem extends UiPanelBase_1.UiPanelBase {
     UpdateItem(t, i, s) {
         this.dno = t;
         var r, t = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestMainTypeConfig(i);
-        StringUtils_1.StringUtils.IsEmpty(t?.QuestChapterBg) || this.SetSpriteByPath(t.QuestChapterBg, this.GetSprite(5), !1);
+        this.GetTexture(7)?.SetColor(UE.Color.FromHex(t?.TypeColor ?? "")), StringUtils_1.StringUtils.IsEmpty(t?.QuestChapterBg) || this.SetSpriteByPath(t.QuestChapterBg, this.GetSprite(5), !1);
         {
             let e = 0;
             for (const h of s) {

@@ -1,11 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.SkillButtonCustomHandleDotIndicator = exports.SkillButtonCustomHandleAimisiMobileUpDown = exports.SkillButtonCustomHandleZanNiUltimate = exports.SkillButtonCustomHandleHackFollowAttach = exports.SkillButtonCustomHandleKeLaiTaUltimate = exports.SkillButtonCustomHandleBase = void 0;
+}), exports.SkillButtonCustomHandleHoldRingFxSimulateRestore = exports.SkillButtonCustomHandleSharedHoldRingFx = exports.SkillButtonCustomHandleDotIndicator = exports.SkillButtonCustomHandleAimisiMobileUpDown = exports.SkillButtonCustomHandleZanNiUltimate = exports.SkillButtonCustomHandleHackFollowAttach = exports.SkillButtonCustomHandleKeLaiTaUltimate = exports.SkillButtonCustomHandleBase = void 0;
 const Info_1 = require("../../../../Core/Common/Info");
 class SkillButtonCustomHandleBase {
     constructor() {
-        this.SkillButtonData = void 0, this.TagIds = [], this.BuffIds = [], this.Params = [], this.ForceEnable = !1, this.SkillCdModifyMark = !1, this.EnableModifyMark = !1, this.CustomHdModifyMark = !1, this.CustomHdMarkFrom = -1
+        this.HandleType = 0, this.SkillButtonData = void 0, this.TagIds = [], this.BuffIds = [], this.Params = [], this.ForceEnable = !1, this.SkillCdModifyMark = !1, this.EnableModifyMark = !1, this.CustomHdModifyMark = !1, this.CustomHdMarkFrom = -1
     }
     Init(t) {
         this.SkillButtonData = t, this.OnInit()
@@ -45,7 +45,7 @@ class SkillButtonCustomHandleHackFollowAttach extends SkillButtonCustomHandleBas
         super(...arguments), this.P2_ = void 0
     }
     OnInit() {
-        this.SkillButtonData && (this.P2_ = this.SkillButtonData.GetEntityHandle()?.Entity?.GetComponent(308))
+        this.SkillButtonData && (this.P2_ = this.SkillButtonData.GetEntityHandle()?.Entity?.GetComponent(312))
     }
     Refresh() {
         var t;
@@ -96,9 +96,18 @@ class SkillButtonCustomHandleAimisiMobileUpDown extends SkillButtonCustomHandleB
 }
 exports.SkillButtonCustomHandleAimisiMobileUpDown = SkillButtonCustomHandleAimisiMobileUpDown;
 class SkillButtonCustomHandleDotIndicator extends SkillButtonCustomHandleBase {
+    constructor() {
+        super(...arguments), this.RO = 0, this.xst = ""
+    }
+    OnInit() {
+        this.Params.length < 1 || "" === this.Params[0] ? this.RO = 0 : this.RO = Number(this.Params[0]), 2 <= this.Params.length && (this.xst = this.Params[1])
+    }
     Refresh() {
         var t;
-        !this.SkillButtonData || this.TagIds.length < 2 || (this.Params.length < 1 || "" === this.Params[0] || this.SkillButtonData.GetActionType() === Number(this.Params[0])) && (t = this.SkillButtonData.GameplayTagComponent, this.SkillButtonData.IsEnableDotIndicator = t?.HasTag(this.TagIds[0]) ?? !1, this.SkillButtonData.DotIndicatorCount = t?.GetTagCount(this.TagIds[1]) ?? 0, this.CustomHdModifyMark = !0, this.CustomHdMarkFrom = 5)
+        this.SkillButtonData && (!(this.TagIds.length < 2 || 0 !== this.RO && this.SkillButtonData.GetActionType() !== this.RO) ? (t = this.SkillButtonData.GameplayTagComponent, this.SkillButtonData.IsEnableDotIndicator = t?.HasTag(this.TagIds[0]) ?? !1, this.SkillButtonData.DotIndicatorCount = t?.GetTagCount(this.TagIds[1]) ?? 0, this.SkillButtonData.DotIndicatorIconPath = this.xst, this.CustomHdModifyMark = !0, this.CustomHdMarkFrom = 5) : this.ydp())
+    }
+    ydp() {
+        this.SkillButtonData && (this.SkillButtonData.IsEnableDotIndicator = !1, this.SkillButtonData.DotIndicatorCount = 0, this.SkillButtonData.DotIndicatorIconPath = void 0)
     }
     RefreshByTagChanged() {
         this.Refresh()
@@ -108,4 +117,24 @@ class SkillButtonCustomHandleDotIndicator extends SkillButtonCustomHandleBase {
     }
 }
 exports.SkillButtonCustomHandleDotIndicator = SkillButtonCustomHandleDotIndicator;
+class SkillButtonCustomHandleSharedHoldRingFx extends SkillButtonCustomHandleBase {
+    Refresh() {
+        if (this.SkillButtonData && !(this.Params.length < 2)) {
+            this.SkillButtonData.SharedHoldRingFxActions = [];
+            for (const t of this.Params) this.SkillButtonData.SharedHoldRingFxActions.push(Number(t));
+            this.CustomHdModifyMark = !0, this.CustomHdMarkFrom = 6
+        }
+    }
+}
+exports.SkillButtonCustomHandleSharedHoldRingFx = SkillButtonCustomHandleSharedHoldRingFx;
+class SkillButtonCustomHandleHoldRingFxSimulateRestore extends SkillButtonCustomHandleBase {
+    Refresh() {
+        if (this.SkillButtonData && !(this.Params.length < 1 || this.Params.length !== this.TagIds.length)) {
+            this.SkillButtonData.HoldRingFxRestoreMap = new Map;
+            for (let t = 0; t < this.Params.length; t++) this.SkillButtonData.HoldRingFxRestoreMap.set(this.TagIds[t], Number(this.Params[t]));
+            this.CustomHdModifyMark = !0, this.CustomHdMarkFrom = 7
+        }
+    }
+}
+exports.SkillButtonCustomHandleHoldRingFxSimulateRestore = SkillButtonCustomHandleHoldRingFxSimulateRestore;
 //# sourceMappingURL=SkillButtonCustomHandle.js.map

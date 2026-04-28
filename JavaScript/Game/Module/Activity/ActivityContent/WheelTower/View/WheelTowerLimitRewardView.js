@@ -15,14 +15,14 @@ const UE = require("ue"),
     wheelTowerDiffList = [0, 1];
 class WheelTowerLimitRewardView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.Qyi = void 0, this.cYg = void 0, this.dYg = void 0, this.T8e = void 0, this.Lhd = void 0, this.ouf = !1, this.pqe = (e, i) => {
+        super(...arguments), this.Qyi = void 0, this.tJg = void 0, this.iJg = void 0, this.T8e = void 0, this.Lhd = void 0, this.ouf = !1, this.pqe = (e, i) => {
             this.Lhd && this.Lhd.SetToggleStateForce(0), this.Lhd = i, this.Lhd.SetToggleStateForce(1), this.ouf = 1 === e, this.nuf()
         }, this.rOe = () => {
             var e = new WheelTowerLimitRewardItem_1.WheelTowerLimitRewardItem;
             return e.SetOnClickReceiveCallback(this.suf), e
         }, this.suf = () => {
             ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestTaskReceive(this.ouf).then(() => {
-                this.cYg.Refresh(wheelTowerDiffList[0]), this.dYg.Refresh(wheelTowerDiffList[1]), this.nuf()
+                this.tJg.Refresh(wheelTowerDiffList[0]), this.iJg.Refresh(wheelTowerDiffList[1]), this.nuf()
             })
         }
     }
@@ -38,10 +38,10 @@ class WheelTowerLimitRewardView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, this.cYg = new WheelTowerLimitRewardTabItem_1.WheelTowerLimitRewardTabItem, this.dYg = new WheelTowerLimitRewardTabItem_1.WheelTowerLimitRewardTabItem, await Promise.all([this.Qyi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.cYg.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.dYg.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())]), this.cYg.SetToggleClickCallback(this.pqe), this.dYg.SetToggleClickCallback(this.pqe), this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4), this.rOe, void 0)
+        this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, this.tJg = new WheelTowerLimitRewardTabItem_1.WheelTowerLimitRewardTabItem, this.iJg = new WheelTowerLimitRewardTabItem_1.WheelTowerLimitRewardTabItem, await Promise.all([this.Qyi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.tJg.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.iJg.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())]), this.tJg.SetToggleClickCallback(this.pqe), this.iJg.SetToggleClickCallback(this.pqe), this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4), this.rOe, void 0)
     }
     OnStart() {
-        this.cYg.Refresh(wheelTowerDiffList[0]), this.dYg.Refresh(wheelTowerDiffList[1]), this.cYg.SetToggleStateForce(!0, !0), this.Qyi.SetCloseCallBack(() => {
+        this.tJg.Refresh(wheelTowerDiffList[0]), this.iJg.Refresh(wheelTowerDiffList[1]), this.tJg.SetToggleStateForce(!0, !0), this.Qyi.SetCloseCallBack(() => {
             this.CloseMe()
         })
     }
@@ -66,7 +66,7 @@ class WheelTowerLimitRewardView extends UiTickViewBase_1.UiTickViewBase {
         e = [...e].sort((e, i) => {
             var t = s(e.Id),
                 r = s(i.Id);
-            return t !== r ? t - r : e.Id - i.Id
+            return t !== r ? t - r : e.Index - i.Index
         });
         this.T8e?.RefreshByData(e.map(e => e.Id), void 0, !0)
     }

@@ -16,7 +16,7 @@ class ActivityEncircleData extends ActivityData_1.ActivityBaseData {
         super(...arguments), this.qTg = new Map, this.CPg = new Map
     }
     PhraseEx(e) {
-        e = e.tyg?.mps;
+        e = e.eyg?.mps;
         if (e)
             for (const t of e) this.qTg.set(t.e8n, t)
     }
@@ -68,7 +68,7 @@ class ActivityEncircleData extends ActivityData_1.ActivityBaseData {
         return e.length
     }
     GetChallengeRecord(e) {
-        return this.qTg.get(e) ? this.qTg.get(e).iyg : 0
+        return this.qTg.get(e) ? this.qTg.get(e).tyg : 0
     }
     UpdateChallengeInfo(e) {
         this.CPg.get(e.e8n) || this.CheckChallengeComplete(e.e8n) || 0 !== ConfigManager_1.ConfigManager.ActivityEncircleConfig.GetEncircleChallengeConfig(e.e8n).Difficulty || this.CPg.set(e.e8n, !0), this.qTg.set(e.e8n, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EncircleDataUpdate, e)

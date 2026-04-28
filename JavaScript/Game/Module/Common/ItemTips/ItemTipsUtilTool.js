@@ -38,7 +38,9 @@ class ItemTipsComponentUtilTool {
     5: ItemTipsDefine_1.TipsCardData,
     6: ItemTipsDefine_1.TipsAbyssDangoData,
     7: ItemTipsDefine_1.TipsHonamiStoryData,
-    8: ItemTipsDefine_1.TipsFurnitureData
+    8: ItemTipsDefine_1.TipsFurnitureData,
+    9: ItemTipsDefine_1.TipsRoleSkinData,
+    10: ItemTipsDefine_1.TipsPinballItemData
 }, ItemTipsComponentUtilTool.UDl = {
     [0]: "ItemTipsComponent",
     1: "ItemTipsComponent",
@@ -48,7 +50,9 @@ class ItemTipsComponentUtilTool {
     5: "PersonalCardPreviewComponent",
     6: "ItemTipsComponent",
     7: "HonamiStoryTipsItem",
-    8: "FurnitureTipsItem"
+    8: "FurnitureTipsItem",
+    9: "ItemTipsComponent",
+    10: "PinballTipsItem"
 }, ItemTipsComponentUtilTool.fxt = new Map([
     [3, 2],
     [2, 1],
@@ -56,7 +60,10 @@ class ItemTipsComponentUtilTool {
     [6, 5],
     [13, 6],
     [17, 7],
-    [24, 8]
+    [24, 8],
+    [11, 9],
+    [30, 10],
+    [29, 10]
 ]), ItemTipsComponentUtilTool.OXs = new Map([
     [ItemDefines_1.EItemId.OverPower, 4]
 ]);

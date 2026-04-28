@@ -3,7 +3,6 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 });
 const UE = require("ue"),
-    ActorSystem_1 = require("../../../Core/Actor/ActorSystem"),
     Vector_1 = require("../../../Core/Utils/Math/Vector"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     UiModelSystem_1 = require("../UiModel/UiModel/UiModelSystem");
@@ -24,7 +23,7 @@ class TsUiSceneRoleActor extends UE.Actor {
         return this.RoleActorIndex
     }
     Destroy() {
-        this.Model?.End(), this.Model?.Clear(), this.Model = void 0, this.RoleActorIndex = 0, ActorSystem_1.ActorSystem.Put("TsUiSceneRoleActor.Destroy", this)
+        this.Model?.End(), this.Model?.Clear(), this.Model = void 0, this.RoleActorIndex = 0, UE.KuroActorManager.DestroyActor(this)
     }
     IsShowUiWepaonEffect() {
         return !0

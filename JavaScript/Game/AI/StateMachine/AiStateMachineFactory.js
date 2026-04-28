@@ -5,11 +5,14 @@ Object.defineProperty(exports, "__esModule", {
 const AiStateMachineAction_1 = require("./Action/AiStateMachineAction"),
     AiStateMachineActionActivateSkillGroup_1 = require("./Action/AiStateMachineActionActivateSkillGroup"),
     AiStateMachineActionAddBuff_1 = require("./Action/AiStateMachineActionAddBuff"),
+    AiStateMachineActionAddTagCount_1 = require("./Action/AiStateMachineActionAddTagCount"),
     AiStateMachineActionChangeInstState_1 = require("./Action/AiStateMachineActionChangeInstState"),
     AiStateMachineActionCue_1 = require("./Action/AiStateMachineActionCue"),
+    AiStateMachineActionDispatchGameEvent_1 = require("./Action/AiStateMachineActionDispatchGameEvent"),
     AiStateMachineActionEnterFight_1 = require("./Action/AiStateMachineActionEnterFight"),
     AiStateMachineActionExitHit_1 = require("./Action/AiStateMachineActionExitHit"),
     AiStateMachineActionRemoveBuff_1 = require("./Action/AiStateMachineActionRemoveBuff"),
+    AiStateMachineActionRemoveTagCount_1 = require("./Action/AiStateMachineActionRemoveTagCount"),
     AiStateMachineActionResetPart_1 = require("./Action/AiStateMachineActionResetPart"),
     AiStateMachineActionResetStatus_1 = require("./Action/AiStateMachineActionResetStatus"),
     AiStateMachineActionSendGameplayEvent_1 = require("./Action/AiStateMachineActionSendGameplayEvent"),
@@ -45,6 +48,7 @@ const AiStateMachineAction_1 = require("./Action/AiStateMachineAction"),
     AiStateMachineStateCollisionChannel_1 = require("./State/AiStateMachineStateCollisionChannel"),
     AiStateMachineStateCue_1 = require("./State/AiStateMachineStateCue"),
     AiStateMachineStateDeathMontage_1 = require("./State/AiStateMachineStateDeathMontage"),
+    AiStateMachineStateDeathMontageByTag_1 = require("./State/AiStateMachineStateDeathMontageByTag"),
     AiStateMachineStateDisableActor_1 = require("./State/AiStateMachineStateDisableActor"),
     AiStateMachineStateDisableCollision_1 = require("./State/AiStateMachineStateDisableCollision"),
     AiStateMachineStateMeshVisible_1 = require("./State/AiStateMachineStateMeshVisible"),
@@ -146,6 +150,9 @@ error:` + t)
                 case 115:
                     t = new AiStateMachineStateDisableCollision_1.AiStateMachineStateDisableCollision(i, e);
                     break;
+                case 116:
+                    t = new AiStateMachineStateDeathMontageByTag_1.AiStateMachineStateDeathMontageByTag(i, e);
+                    break;
                 default:
                     t = new AiStateMachineState_1.AiStateMachineState(i, e)
             }
@@ -195,6 +202,15 @@ error:` + t)
                     break;
                 case 19:
                     t = new AiStateMachineActionSetRageFullAttribute_1.AiStateMachineActionSetRageFullAttribute(i, e);
+                    break;
+                case 20:
+                    t = new AiStateMachineActionAddTagCount_1.AiStateMachineActionAddTagCount(i, e);
+                    break;
+                case 21:
+                    t = new AiStateMachineActionRemoveTagCount_1.AiStateMachineActionRemoveTagCount(i, e);
+                    break;
+                case 22:
+                    t = new AiStateMachineActionDispatchGameEvent_1.AiStateMachineActionDispatchGameEvent(i, e);
                     break;
                 default:
                     t = new AiStateMachineAction_1.AiStateMachineAction(i, e)

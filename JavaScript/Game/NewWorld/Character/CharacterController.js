@@ -25,7 +25,7 @@ class CharacterController extends ControllerBase_1.ControllerBase {
     }
     static async Rqn() {
         var t, e = new Date;
-        3 <= (e.getTime() - this.Uqn.getTime()) / 1e3 / 60 && (this.Uqn = e, 0 < (e = cpp_1.FuncOpenLibrary.GetEBuffer()).byteLength) && (t = new Uint8Array(e), t = new Uint8Array(t), cpp_1.FuncOpenLibrary.FreeArrayBuffer(e), (e = new Protocol_1.Aki.Protocol.CombatMessage.Hfs).Ujn = t, t = await Net_1.Net.CallAsync(15279, e), cpp_1.FuncOpenLibrary.SetIsCheckEncrypt(t?.JLs ?? ""))
+        3 <= (e.getTime() - this.Uqn.getTime()) / 1e3 / 60 && (this.Uqn = e, 0 < (e = cpp_1.FuncOpenLibrary.GetEBuffer()).byteLength) && (t = new Uint8Array(e), t = new Uint8Array(t), cpp_1.FuncOpenLibrary.FreeArrayBuffer(e), (e = new Protocol_1.Aki.Protocol.CombatMessage.Hfs).Ujn = t, t = await Net_1.Net.CallAsync(27023, e), cpp_1.FuncOpenLibrary.SetIsCheckEncrypt(t?.JLs ?? ""))
     }
     static InitData(t, e, r) {
         return !!EntitySystem_1.EntitySystem.InitData(e, r) || (ModelManager_1.ModelManager.CharacterModel.ClearHandle(t), !1)
@@ -98,8 +98,8 @@ class CharacterController extends ControllerBase_1.ControllerBase {
         return t?.Valid && (t = t.GetComponent(1)) ? t.Owner : void 0
     }
     static GetActorComponent(t) {
-        let e = t.Entity.GetComponent(215);
-        return e = (e = e || t.Entity.GetComponent(2)) || t.Entity.GetComponent(248)
+        let e = t.Entity.GetComponent(217);
+        return e = (e = e || t.Entity.GetComponent(2)) || t.Entity.GetComponent(250)
     }
     static GetTsBaseCharacterByEntity(t) {
         return t.Entity.GetComponent(3)?.Actor
@@ -134,7 +134,7 @@ class CharacterController extends ControllerBase_1.ControllerBase {
     }
     static OnChangeMode() {
         if (!ModelManager_1.ModelManager.GameModeModel.IsMulti)
-            for (const t of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) t.Entity.GetComponent(50)?.SwitchControl(!0);
+            for (const t of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) t.Entity.GetComponent(52)?.SwitchControl(!0);
         return !0
     }
     static EnterSelfCenteredMode(t, e, r = -1) {

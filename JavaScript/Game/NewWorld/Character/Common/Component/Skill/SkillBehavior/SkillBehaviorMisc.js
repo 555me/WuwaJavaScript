@@ -8,7 +8,8 @@ const UE = require("ue"),
     TraceElementCommon_1 = require("../../../../../../../Core/Utils/TraceElementCommon"),
     ColorUtils_1 = require("../../../../../../Utils/ColorUtils"),
     CharacterSwimComponent_1 = require("../../CharacterSwimComponent"),
-    DELTA_HEIGHT = (exports.angles = [0, 270, 90, 180], exports.paramMap = new Map, exports.CONTEXT = "SkillBehaviorAction.SetLocation", 2500);
+    DELTA_HEIGHT = (exports.angles = [0, 270, 90, 180], exports.paramMap = new Map, exports.CONTEXT = "SkillBehaviorAction.SetLocation", 2500),
+    WATER_DETECT_HEIGHT = 500;
 let lineTraceStatic = void 0,
     lineTraceWater = void 0;
 
@@ -56,18 +57,24 @@ function traceWater(e, r, t, o) {
 }
 
 function traceGroundWithGravity(e, r, t, o = DELTA_HEIGHT) {
-    var n = e.Entity.GetComponent(189),
-        a = e.Entity.GetComponent(82),
+    var n = e.Entity.GetComponent(191),
+        a = e.Entity.GetComponent(84),
         i = Vector_1.Vector.Create(),
         c = i,
         o = (n.GravityUp.Multiply(o, c), r.Subtraction(c, i), getLineTrace(e.Actor, t, 0)),
-        r = (TraceElementCommon_1.TraceElementCommon.SetStartLocation(o, r), TraceElementCommon_1.TraceElementCommon.SetEndLocation(o, i), TraceElementCommon_1.TraceElementCommon.LineTrace(o, exports.CONTEXT + ".traceGround")),
-        i = o.HitResult;
-    if (r && i.bBlockingHit) {
-        o = Vector_1.Vector.Create(), r = Vector_1.Vector.Create(), i = (TraceElementCommon_1.TraceElementCommon.GetHitLocation(i, 0, o), n.GravityUp.Multiply(e.ScaledHalfHeight, c), e.ActorLocationProxy.Addition(c, r), traceWater(e, r, o, t));
-        if (i[0])
-            if (i[1].Subtraction(o, r).DotProduct(n.GravityUp) >= 2 * e.ScaledHalfHeight * CharacterSwimComponent_1.LEAVE_SWIM_LESS_THAN_THIS) return [!1, void 0];
-        return a?.CheckUpWaterSurface() ? [!1, void 0] : (o.AdditionEqual(c), [!0, o])
+        i = (TraceElementCommon_1.TraceElementCommon.SetStartLocation(o, r), TraceElementCommon_1.TraceElementCommon.SetEndLocation(o, i), TraceElementCommon_1.TraceElementCommon.LineTrace(o, exports.CONTEXT + ".traceGround")),
+        o = o.HitResult;
+    if (i && o.bBlockingHit) {
+        var i = Vector_1.Vector.Create(),
+            m = Vector_1.Vector.Create(),
+            o = (TraceElementCommon_1.TraceElementCommon.GetHitLocation(o, 0, i), n.GravityUp.Multiply(e.ScaledHalfHeight, c), r.Addition(c, m), traceWater(e, m, i, t));
+        if (o[0])
+            if (o[1].Subtraction(i, m).DotProduct(n.GravityUp) >= 2 * e.ScaledHalfHeight * CharacterSwimComponent_1.LEAVE_SWIM_LESS_THAN_THIS) return [!1, void 0];
+        if (a) {
+            o = Vector_1.Vector.Create(), m = (r.Addition(c, o), Vector_1.Vector.Create()), a = (n.GravityUp.Multiply(WATER_DETECT_HEIGHT, m), m.AdditionEqual(o), traceWater(e, m, o, t));
+            if (a[0]) return [!1, void 0]
+        }
+        return i.AdditionEqual(c), [!0, i]
     }
     return [!1, void 0]
 }

@@ -13,14 +13,13 @@ const Log_1 = require("../../../Core/Common/Log"),
     UiControllerBase_1 = require("../../Ui/Base/UiControllerBase"),
     UiManager_1 = require("../../Ui/UiManager"),
     ErrorCodeController_1 = require("../ErrorCode/ErrorCodeController"),
-    WeatherController_1 = require("../Weather/WeatherController"),
-    WeatherModel_1 = require("../Weather/WeatherModel");
+    WeatherController_1 = require("../Weather/WeatherController");
 class RogueBattleController extends UiControllerBase_1.UiControllerBase {
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(19628, RogueBattleController.OnRogueRoomInfoNotify), Net_1.Net.Register(24269, RogueBattleController.OnRogueResInstOptionsUpdateNotify), Net_1.Net.Register(27810, RogueBattleController.OnRogueResGainDataUpdateNotify), Net_1.Net.Register(20922, RogueBattleController.OnRogueResElementUpdateNotify), Net_1.Net.Register(28146, RogueBattleController.OnRogueResRoleBondUpdateNotify), Net_1.Net.Register(27485, RogueBattleController.OnRogueResFormationUpdateNotify)
+        Net_1.Net.Register(25238, RogueBattleController.OnRogueRoomInfoNotify), Net_1.Net.Register(28851, RogueBattleController.OnRogueResInstOptionsUpdateNotify), Net_1.Net.Register(24110, RogueBattleController.OnRogueResGainDataUpdateNotify), Net_1.Net.Register(23904, RogueBattleController.OnRogueResElementUpdateNotify), Net_1.Net.Register(20099, RogueBattleController.OnRogueResRoleBondUpdateNotify), Net_1.Net.Register(19607, RogueBattleController.OnRogueResFormationUpdateNotify)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(19628), Net_1.Net.UnRegister(24269), Net_1.Net.UnRegister(27810), Net_1.Net.UnRegister(20922), Net_1.Net.UnRegister(28146), Net_1.Net.UnRegister(27485)
+        Net_1.Net.UnRegister(25238), Net_1.Net.UnRegister(28851), Net_1.Net.UnRegister(24110), Net_1.Net.UnRegister(23904), Net_1.Net.UnRegister(20099), Net_1.Net.UnRegister(19607)
     }
     static OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LeaveInstanceDungeon, this.OnLeaveInstanceDungeon)
@@ -30,28 +29,28 @@ class RogueBattleController extends UiControllerBase_1.UiControllerBase {
     }
     static async GotoNextRoomRequest() {
         var e = new Protocol_1.Aki.Protocol.UBc,
-            e = await Net_1.Net.CallAsync(28878, e);
-        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21246) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("RogueBattle", 34, "进入下一层成功"))
+            e = await Net_1.Net.CallAsync(24228, e);
+        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24361) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("RogueBattle", 34, "进入下一层成功"))
     }
     static async SwitchFormationRequest(e) {
         var o = new Protocol_1.Aki.Protocol.El1,
-            e = (o.c5n = e, await Net_1.Net.CallAsync(25962, o));
-        e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrUpdateFightRoleRepeated && ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25962)
+            e = (o.c5n = e, await Net_1.Net.CallAsync(22675, o));
+        e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrUpdateFightRoleRepeated && ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22675)
     }
     static async ChangeFormationAllListRequest(e, o) {
         var t = new Protocol_1.Aki.Protocol.Kr1,
-            o = (t.do1 = new Protocol_1.Aki.Protocol.do1, t.do1.Q6n = o.filter(e => 0 !== e), t.c5n = e, await Net_1.Net.CallAsync(18988, t));
-        o && (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && o.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrUpdateFightRoleRepeated ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 18988) : ModelManager_1.ModelManager.RogueBattleModel.UpdateFormationData(e, o.do1))
+            o = (t.do1 = new Protocol_1.Aki.Protocol.do1, t.do1.Q6n = o.filter(e => 0 !== e), t.c5n = e, await Net_1.Net.CallAsync(21516, t));
+        o && (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && o.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrUpdateFightRoleRepeated ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 21516) : ModelManager_1.ModelManager.RogueBattleModel.UpdateFormationData(e, o.do1))
     }
     static async ChangeFormationRequest(e, o, t) {
         var r = new Protocol_1.Aki.Protocol.Kr1,
             a = ModelManager_1.ModelManager.RogueBattleModel.GetFormationDataByIndex(e);
-        a ? (a.Q6n[o] === t ? a.Q6n[o] = 0 : a.Q6n[o] = t, a.Q6n = a.Q6n.filter(e => 0 !== e).concat(a.Q6n.filter(e => 0 === e)), r.do1 = new Protocol_1.Aki.Protocol.do1, r.do1.Q6n = a.Q6n.filter(e => 0 !== e), r.c5n = e, (o = await Net_1.Net.CallAsync(18988, r)) && (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && o.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrUpdateFightRoleRepeated ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 18988) : ModelManager_1.ModelManager.RogueBattleModel.UpdateFormationData(e, o.do1))) : Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 34, "没有找到阵型数据", ["Index:", e])
+        a ? (a.Q6n[o] === t ? a.Q6n[o] = 0 : a.Q6n[o] = t, a.Q6n = a.Q6n.filter(e => 0 !== e).concat(a.Q6n.filter(e => 0 === e)), r.do1 = new Protocol_1.Aki.Protocol.do1, r.do1.Q6n = a.Q6n.filter(e => 0 !== e), r.c5n = e, (o = await Net_1.Net.CallAsync(21516, r)) && (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && o.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrUpdateFightRoleRepeated ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 21516) : ModelManager_1.ModelManager.RogueBattleModel.UpdateFormationData(e, o.do1))) : Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 34, "没有找到阵型数据", ["Index:", e])
     }
     static async SelectTokenRequest(e) {
         var o = new Protocol_1.Aki.Protocol.yEc,
-            e = (o.VB1 = e, await Net_1.Net.CallAsync(18673, o));
-        e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 18673), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueBattleSelectOption))
+            e = (o.VB1 = e, await Net_1.Net.CallAsync(24814, o));
+        e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 24814), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueBattleSelectOption))
     }
     static async OpenBuffSelectViewById(e) {
         var o, t = ModelManager_1.ModelManager.RogueBattleModel.GetOptionDataById(e);
@@ -81,7 +80,7 @@ class RogueBattleController extends UiControllerBase_1.UiControllerBase {
 }, RogueBattleController.OnRogueRoomInfoNotify = e => {
     var o = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRoomPoolConfig(e.CL_),
         t = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueRoomType(e.vqs);
-    ModelManager_1.ModelManager.RogueBattleModel.CurrentRoomTypeId = t.RoomType, ModelManager_1.ModelManager.RogueBattleModel.CurrentRoomId = e.CL_, StringUtils_1.StringUtils.IsEmpty(o?.RoomsMusicState) ? ModelManager_1.ModelManager.RogueBattleModel.CurrentRoomMusicState = t.RoomsMusicState : ModelManager_1.ModelManager.RogueBattleModel.CurrentRoomMusicState = o.RoomsMusicState, 0 !== e.pqs ? WeatherModel_1.WeatherModel.GetWorldWeatherActor().ChangeWeather(e.pqs, 0) : WeatherController_1.WeatherController.StopWeather()
+    ModelManager_1.ModelManager.RogueBattleModel.CurrentRoomTypeId = t.RoomType, ModelManager_1.ModelManager.RogueBattleModel.CurrentRoomId = e.CL_, StringUtils_1.StringUtils.IsEmpty(o?.RoomsMusicState) ? ModelManager_1.ModelManager.RogueBattleModel.CurrentRoomMusicState = t.RoomsMusicState : ModelManager_1.ModelManager.RogueBattleModel.CurrentRoomMusicState = o.RoomsMusicState, 0 !== e.pqs ? ModelManager_1.ModelManager.WeatherModel.GetWorldWeatherActor().ChangeWeather(e.pqs, 0) : WeatherController_1.WeatherController.StopWeather()
 }, RogueBattleController.OnRogueResInstOptionsUpdateNotify = e => {
     ModelManager_1.ModelManager.RogueBattleModel.UpdateOptionData(e)
 }, RogueBattleController.OnRogueResFormationUpdateNotify = o => {

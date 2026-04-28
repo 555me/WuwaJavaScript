@@ -81,7 +81,7 @@ class StalkAlertMark extends EntityHeadIconItem_1.EntityHeadIconItem {
     }
     get AiComponent() {
         var t;
-        return this.bre || (t = ActorUtils_1.ActorUtils.GetEntityByActor(this.E$e), this.bre = t.Entity.GetComponent(50)), this.bre
+        return this.bre || (t = ActorUtils_1.ActorUtils.GetEntityByActor(this.E$e), this.bre = t.Entity.GetComponent(52)), this.bre
     }
 }
 exports.StalkAlertMark = StalkAlertMark;

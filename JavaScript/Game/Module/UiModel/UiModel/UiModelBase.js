@@ -5,66 +5,76 @@ Object.defineProperty(exports, "__esModule", {
 const Log_1 = require("../../../../Core/Common/Log"),
     UiModelComponentInterface_1 = require("../UiModelComponent/UiModelComponentInterface");
 class UiModelBase {
-    constructor(t, e) {
-        this.Id = t, this.xxo = new Array, this.ajm = new Map, this.UseWay = void 0, this.UseWay = e
+    constructor(e, t) {
+        this.Id = e, this.xxo = new Array, this.ajm = new Map, this.UseWay = void 0, this.UseWay = t
     }
-    GetComponent(t) {
-        return this.xxo[t]
+    GetComponent(e) {
+        return this.xxo[e]
     }
-    GetComponentByCtor(t) {
-        for (const e of this.xxo)
-            if (e instanceof t) return e
+    GetComponentByCtor(e) {
+        for (const t of this.xxo)
+            if (t instanceof e) return t
     }
-    CheckGetComponent(t) {
-        var e = this.GetComponent(t);
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "获取组件失败", ["Id", this.Id], ["uiModelName", this.constructor.name], ["component", t]), e
+    CheckGetComponent(e) {
+        var t = this.GetComponent(e);
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "获取组件失败", ["Id", this.Id], ["uiModelName", this.constructor.name], ["component", e]), t
     }
-    AddComponent(t) {
-        var e = t.Id;
-        if (e < 0) Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 43, "组件未注册, 请检查是否使用装饰器RegisterUiModelComponent注册", ["uiModelName", this.constructor.name], ["componentName", t.name]);
+    AddComponent(e) {
+        var t = e.Id;
+        if (t < 0) Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 43, "组件未注册, 请检查是否使用装饰器RegisterUiModelComponent注册", ["uiModelName", this.constructor.name], ["componentName", e.name]);
         else {
-            if (e >= this.xxo.length)
-                for (let t = this.xxo.length; t <= e; t++) this.xxo.push(void 0);
-            if (this.xxo[e]) Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 43, "添加组件失败：组件已存在，请勿重复添加！", ["uiModelName", this.constructor.name], ["componentName", t.name]);
+            if (t >= this.xxo.length)
+                for (let e = this.xxo.length; e <= t; e++) this.xxo.push(void 0);
+            if (this.xxo[t]) Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 43, "添加组件失败：组件已存在，请勿重复添加！", ["uiModelName", this.constructor.name], ["componentName", e.name]);
             else {
-                var o = new t,
-                    t = (o.Create(this), this.xxo[e] = o, (0, UiModelComponentInterface_1.getImplementedInterfaces)(o));
-                for (const i of t) this.ajm.has(i) || this.ajm.set(i, []), this.ajm.get(i).push(o)
+                var o = new e,
+                    e = (o.Create(this), this.xxo[t] = o, (0, UiModelComponentInterface_1.getImplementedInterfaces)(o));
+                for (const i of e) this.ajm.has(i) || this.ajm.set(i, []), this.ajm.get(i).push(o)
             }
         }
     }
     Init() {
-        for (const t of this.xxo) t?.Init()
+        for (const e of this.xxo) e?.Init()
     }
     Start() {
-        for (const t of this.xxo) t?.Start()
+        for (const e of this.xxo) e?.Start()
     }
-    Tick(t) {
-        for (const e of this.xxo) e && e.NeedTick && e.Tick(t)
+    Tick(e) {
+        for (const t of this.xxo) t && t.NeedTick && t.Tick(e)
     }
     End() {
-        for (const t of this.xxo) t?.End()
+        for (const e of this.xxo) e?.End()
     }
     Clear() {
-        for (const t of this.xxo) t?.Clear();
+        for (const e of this.xxo) e?.Clear();
         this.ajm.clear()
     }
-    OnVisibleChange(e) {
-        this.hjm(0, t => {
-            t.OnModelVisibleChange(e)
+    OnVisibleChange(t) {
+        this.hjm(0, e => {
+            e.OnModelVisibleChange(t)
         })
     }
-    OnSetDitherEffect(e) {
-        this.hjm(1, t => {
-            t.OnModelDitherEffectChange(e)
+    OnSetDitherEffect(t) {
+        this.hjm(1, e => {
+            e.OnModelDitherEffectChange(t)
         })
     }
-    ljm(t) {
-        return this.ajm.get(t) ?? []
+    OnRenderingMaterialAdd(t, o, i, n) {
+        this.hjm(2, e => {
+            e.OnRenderingMaterialAdd(t, o, i, n)
+        })
     }
-    hjm(t, e) {
-        t = this.ljm(t);
-        t && t.forEach(e)
+    OnRenderingMaterialRemove(t, o, i) {
+        this.hjm(2, e => {
+            e.OnRenderingMaterialRemove(t, o, i)
+        })
+    }
+    ljm(e) {
+        return this.ajm.get(e) ?? []
+    }
+    hjm(e, t) {
+        e = this.ljm(e);
+        e && e.forEach(t)
     }
 }
 exports.UiModelBase = UiModelBase;

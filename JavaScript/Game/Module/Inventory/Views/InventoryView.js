@@ -177,9 +177,9 @@ class InventoryView extends UiViewBase_1.UiViewBase {
         }, this.Kqu = () => {
             let t = this.Kci?.GetUniqueId() ?? 0;
             3 !== this.Kci?.GetItemDataType() && (t = 0), UiManager_1.UiManager.OpenView("PhantomManageView", t)
-        }, this.hlC = () => {
+        }, this.s1C = () => {
             ControllerHolder_1.ControllerHolder.CalabashController.JumpToCalabashRootView("VisionRecoveryTabView")
-        }, this.W1C = () => {
+        }, this.luC = () => {
             ControllerHolder_1.ControllerHolder.InventoryController.OpenManageConfigNewView()
         }, this.SortViewDataSelectOn = (t, e) => {
             t = t.GetSelectOn() ? 1 : 0;
@@ -224,8 +224,8 @@ class InventoryView extends UiViewBase_1.UiViewBase {
             [20, this.OnClickedDestroyExecuteButton],
             [18, this.eCi],
             [21, this.Kqu],
-            [22, this.hlC],
-            [23, this.W1C]
+            [22, this.s1C],
+            [23, this.luC]
         ]
     }
     iCi() {
@@ -307,7 +307,7 @@ class InventoryView extends UiViewBase_1.UiViewBase {
         var t = [];
         for (const s of this.ldi.values()) {
             var e, i = s.ItemConfigId;
-            for (let t = 0; t < this.cdi.length; t++) this.cdi[t].GetConfigId() === i && (e = this.JPt.UnsafeGetGridProxy(t)) && e.RefreshCoolDown();
+            for (let t = 0; t < this.cdi.length; t++) this.cdi[t].GetConfigId() === i && this.JPt.IsGridDisplaying(t) && (e = this.JPt.UnsafeGetGridProxy(t)) && e.RefreshCoolDown();
             s.GetBuffItemRemainCdTime() <= 0 && t.push(i)
         }
         for (const r of t) this.ldi.delete(r), r === this.Kci.GetConfigId() && this.kdi(0, !0)
@@ -483,7 +483,7 @@ class InventoryView extends UiViewBase_1.UiViewBase {
     Qdi(t) {
         this.pdi = !0;
         t = this.ddi[t].Id;
-        this.vCi(t), this.NJu(t), this.Odi(), this.kcC()
+        this.vCi(t), this.NJu(t), this.Odi(), this.RmC()
     }
     MCi(t) {
         this._Ci();
@@ -503,7 +503,7 @@ class InventoryView extends UiViewBase_1.UiViewBase {
                     s = i.PackageId;
                 ConfigManager_1.ConfigManager.InventoryConfig.GetPackageConfig(s).Capacity <= e && 3 !== h.Id && (s = i.Name, e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(s) + " ", t.push(e))
             }
-            if (this.kcC(), !ControllerHolder_1.ControllerHolder.InventoryController.CheckAndShowPhantomTips())
+            if (this.RmC(), !ControllerHolder_1.ControllerHolder.InventoryController.CheckAndShowPhantomTips())
                 if (!this.vdi && 0 < t.length) {
                     var r = new StringBuilder_1.StringBuilder;
                     for (const o of t) r.Append(o);
@@ -514,7 +514,7 @@ class InventoryView extends UiViewBase_1.UiViewBase {
                 }
         }
     }
-    kcC() {
+    RmC() {
         var t = ModelManager_1.ModelManager.InventoryModel.GetSelectedTypeIndex(),
             t = this.ddi[t],
             e = ModelManager_1.ModelManager.InventoryModel.GetInventoryItemGridCountByMainType(t.Id),

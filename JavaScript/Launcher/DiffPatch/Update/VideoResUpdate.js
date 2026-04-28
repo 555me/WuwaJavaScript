@@ -164,7 +164,7 @@ class VideoResUpdate {
         return [e, t, i, o, a, s, r, d]
     }
     static CheckVideoManifestsData() {
-        UE.KuroLauncherLibrary.NeedHotPatch() && 0 === VideoResUpdate.ZF1.size && VideoResUpdate._uC()
+        UE.KuroLauncherLibrary.NeedHotPatch() && 0 === VideoResUpdate.ZF1.size && VideoResUpdate.LcC()
     }
     static GetPreDownloadRequireFiles() {
         let e = [],
@@ -223,15 +223,15 @@ class VideoResUpdate {
         }
     }
     static async UpdateVideoSource() {
-        return await VideoResUpdate.uuC(), !!await VideoResUpdate.cuC() && VideoResUpdate._uC()
+        return await VideoResUpdate.bcC(), !!await VideoResUpdate.wcC() && VideoResUpdate.LcC()
     }
-    static async uuC() {
+    static async bcC() {
         VideoResUpdate.qN1 = await this.RequestVideoCfgForPath(BaseConfigController_1.BaseConfigController.GetMixUri() + "/" + this.KSr.GetPlatform())
     }
-    static async cuC() {
+    static async wcC() {
         return !!VideoResUpdate.qN1 && this.DownloadVideoCfgManifestForConfig(VideoResUpdate.qN1, BaseConfigController_1.BaseConfigController.GetMixUri(), AppUtil_1.AppUtil.GetAppVersion())
     }
-    static _uC() {
+    static LcC() {
         var e, t = this.ResolveVideoManifestsFromPath(VideoResUpdate.ZF1, BaseConfigController_1.BaseConfigController.GetMixUri(), BaseConfigController_1.BaseConfigController.GetResUri(), AppUtil_1.AppUtil.GetAppVersion());
         for ([e] of VideoResUpdate.ZF1) {
             var i = Number(e.split("_")[0]);
@@ -253,40 +253,40 @@ class VideoResUpdate {
     }
     static async DownloadVideoCfgManifestForConfig(e, t, i) {
         if (!e) return !1;
-        var o = this.duC(i);
+        var o = this.PcC(i);
         if (UE.BlueprintPathsLibrary.FileExists(o)) {
             if (UE.KuroLauncherLibrary.CheckFileSha1(o, e.IndexSha1)) return LauncherLog_1.LauncherLog.Info("已下载过清单文件", ["manifest", o]), !0;
             UE.KuroLauncherLibrary.DeleteFile(o)
         }
         var a = UrlPrefixDownload_1.UrlPrefixSelector.GetAllPrefixList(),
-            t = this.muC(t, i),
+            t = this.AcC(t, i),
             i = new UrlPrefixDownload_1.UrlPrefixDownload,
             s = new UrlPrefixDownload_1.RequestFileInfo,
             e = (s.HashString = e.IndexSha1, s.Size = 0n, s.bUseDownloadCache = !1, s.Url = t, s.SavePath = o, new Array);
         return e.push(s), i.RequestFilesWithPrefix(e, a, DOWNLOAD_TRY_COUNT)
     }
-    static duC(e) {
+    static PcC(e) {
         return ResPackageInfo_1.ResPackageInfo.GetResSaveDir() + `Video/${e}/VideoManifest.json`
     }
-    static muC(e, t) {
+    static AcC(e, t) {
         return `${e}/${this.KSr.GetPlatform()}/${t}/Video/VideoManifest.json`
     }
-    static fuC() {
+    static DcC() {
         return ResPackageInfo_1.ResPackageInfo.GetResSaveDir() + "Video/Paks"
     }
-    static guC(e, t) {
+    static UcC(e, t) {
         return `${e}/${this.KSr.GetPlatform()}/${t}/Video`
     }
     static ResolveVideoManifestsFromPath(i, e, t, o) {
-        var a = this.duC(o),
+        var a = this.PcC(o),
             s = (0, puerts_1.$ref)(void 0);
         if (!UE.KuroStaticLibrary.LoadFileToString(s, a)) return !1;
         a = (0, puerts_1.$ref)(void 0);
         if (!UE.KuroLauncherLibrary.Decrypt((0, puerts_1.$unref)(s), a)) return !1;
         s = LauncherSerialize_1.LauncherJson.Parse((0, puerts_1.$unref)(a));
         if (!s) return LauncherLog_1.LauncherLog.Error("VideoCfg is not exist."), !1;
-        const r = this.guC(t, o),
-            d = this.fuC();
+        const r = this.UcC(t, o),
+            d = this.DcC();
         return s.VideoInfos.PakMap.forEach((e, t) => {
             e = new VideoResourceInfo(r, d + "/" + t, e.PakName, e.PakSize, e.PakHash, e.SigName, e.SigSize, e.SigHash);
             i.set(t, e)
@@ -312,7 +312,7 @@ class VideoPreDownload {
     static AnalyzePreDownloadRequireFiles() {
         let e = [],
             t = [];
-        var i, o, a, s, r = ResourceUpdateManager_1.ResourceDiffUpdaterManager.GetFinishedVideos();
+        var i, o, a, s, r = ResourceUpdateManager_1.ResourceDiffUpdaterManager.GetUnusedVideos();
         for ([i, o] of this.ZF1) VideoResUpdate.VideoMap.has(i) || (a = Number(i.split("_")[0]), r.has(a)) || ([a, s] = VideoResUpdate.AnalyzeSingle(o), e = e.concat(a), t = t.concat(s));
         return [e, t]
     }

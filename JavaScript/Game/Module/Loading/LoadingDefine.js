@@ -30,6 +30,14 @@ Object.defineProperty(exports, "__esModule", {
     [47, {
         View: "WheelTowerLoadingView",
         IgnoreExitLoading: !0
+    }],
+    [54, {
+        View: "TetrisGameLoading",
+        IgnoreExitLoading: !0
+    }],
+    [45, {
+        View: "PinballLoadingView",
+        IgnoreExitLoading: !0
     }]
 ]);
 //# sourceMappingURL=LoadingDefine.js.map

@@ -54,17 +54,17 @@ class GenericScrollViewNew {
     GetScrollItemList() {
         return this.Sui.GetLayoutItemList()
     }
-    ScrollTo(t) {
-        this.cNo.ScrollTo(t)
+    ScrollTo(t, e = !1) {
+        this.cNo.ScrollTo(t, e)
     }
     ScrollToItemByKey(t) {
         t = this.Sui.GetItemByKey(t);
         t && this.cNo.ScrollTo(t)
     }
-    LateScrollTo(e, i) {
+    LateScrollTo(e, i, r = !1) {
         this.BindLateUpdate(t => {
             TimerSystem_1.GameplayTimerSystem.Next(() => {
-                this.ScrollTo(e), i?.()
+                this.ScrollTo(e, r), i?.()
             }), this.UnBindLateUpdate()
         })
     }
@@ -86,6 +86,10 @@ class GenericScrollViewNew {
     ScrollToTop(t) {
         t = this.Sui.GetItemByKey(t);
         this.cNo.ScrollToTop((0, puerts_1.$ref)(new UE.Vector2D(this.cNo.ContentUIItem.RelativeLocation)), t)
+    }
+    ScrollToTopByIndex(t) {
+        t = this.Sui.GetItemByIndex(t);
+        t && this.cNo.ScrollToTop((0, puerts_1.$ref)(new UE.Vector2D(this.cNo.ContentUIItem.RelativeLocation)), t)
     }
     ScrollToBottom(t) {
         t = this.Sui.GetItemByKey(t);

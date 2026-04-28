@@ -48,7 +48,7 @@ class RoleSideEnergyHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
     }
     Mic() {
         if (this.Wst)
-            for (const t of this.Wst.EntityHandle.Entity.GetComponent(21).GetAllCurrentCueRef()) {
+            for (const t of this.Wst.EntityHandle.Entity.GetComponent(23).GetAllCurrentCueRef()) {
                 var e = t.CueConfig;
                 20 === e.CueType && this.vic(e, t.BuffHandleId)
             }

@@ -72,9 +72,9 @@ class FurniturePresetItem extends UiPanelBase_1.UiPanelBase {
                 IsLock: e,
                 IsFinished: !e
             }), e && this.RTg++);
-        this.nBg()
+        this.sBg()
     }
-    nBg() {
+    sBg() {
         this.l1g.sort((t, i) => t.IsLock === i.IsLock ? t.FurnitureConfig.Id - i.FurnitureConfig.Id : t.IsLock ? -1 : 1)
     }
     Wvg() {

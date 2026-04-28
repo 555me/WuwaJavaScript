@@ -19,10 +19,10 @@ const Log_1 = require("../../../Core/Common/Log"),
     VehicleStreamDefine_1 = require("./VehicleStreamDefine");
 class VehicleStreamController extends ControllerWithAssistantBase_1.ControllerWithAssistantBase {
     static OnRegisterNetEvent() {
-        super.OnRegisterNetEvent(), Net_1.Net.Register(29128, VehicleStreamController.nxm)
+        super.OnRegisterNetEvent(), Net_1.Net.Register(28523, VehicleStreamController.nxm)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(29128), super.OnUnRegisterNetEvent()
+        Net_1.Net.UnRegister(28523), super.OnUnRegisterNetEvent()
     }
     static OnAddEvents() {
         super.OnAddEvents(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TransportSystemInitDone, VehicleStreamController.kMf)
@@ -32,7 +32,7 @@ class VehicleStreamController extends ControllerWithAssistantBase_1.ControllerWi
     }
     static sxm(e, t) {
         var r = e.Entity.GetComponent(1),
-            o = e.Entity.GetComponent(342);
+            o = e.Entity.GetComponent(348);
         VehicleStreamController.RegisterVehicleAndLaunch(e.CreatureDataId, e.PbDataId, t.dAm, t.mAm, t.fom, t.gom, r.ActorLocationProxy, r.ActorRotationProxy, o.GetConfig().BasicConfig, "RoadNetworkEntityStartNavNotifyImp Enable")
     }
     static UnRegisterVehicleTeamMember(e) {
@@ -40,7 +40,7 @@ class VehicleStreamController extends ControllerWithAssistantBase_1.ControllerWi
     }
     static RegisterVehicleAndLaunch(e, t, r, o, a, i, n, l, c, m) {
         var s = ModelManager_1.ModelManager.CreatureModel.GetEntity(e);
-        return s?.Valid ? !!VehicleStreamController.RegisterVehicleTeamMember(e, t, r, o, a, i, n, l, c) && !!(t = s.Entity.GetComponent(342))?.LaunchVehicle() && (t.GetMoveSyncComponent()?.SetEnableMovementSync(!0, m), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "无法获取对应实体", ["creatureDataId", e], ["enableMoveSyncReason", m]), !1)
+        return s?.Valid ? !!VehicleStreamController.RegisterVehicleTeamMember(e, t, r, o, a, i, n, l, c) && !!(t = s.Entity.GetComponent(348))?.LaunchVehicle() && (t.GetMoveSyncComponent()?.SetEnableMovementSync(!0, m), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "无法获取对应实体", ["creatureDataId", e], ["enableMoveSyncReason", m]), !1)
     }
     static RegisterVehicleTeamMember(e, t, r, o, a, i, n, l, c) {
         var m = ModelManager_1.ModelManager.VehicleStreamModel;
@@ -82,7 +82,7 @@ class VehicleStreamController extends ControllerWithAssistantBase_1.ControllerWi
     }
     static RequestNetworkEntityUpdateCurRoadPush(e, t, r) {
         var o = Protocol_1.Aki.Protocol.lPm.create();
-        o.F4n = e, o.dPm = t, o.mPm = r, Net_1.Net.Send(22793, o)
+        o.F4n = e, o.dPm = t, o.mPm = r, Net_1.Net.Send(26844, o)
     }
 }(exports.VehicleStreamController = VehicleStreamController).kMf = () => {
     var e, t, r = ModelManager_1.ModelManager.VehicleStreamModel,

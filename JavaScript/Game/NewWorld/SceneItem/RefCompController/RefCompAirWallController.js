@@ -36,13 +36,15 @@ const UE = require("ue"),
     WALL_ONLY_MONSTER_COLLISION_NAME = new UE.FName("InvisibleWallMonsterOnly"),
     WALL_ONLY_BLOCK_PLAYER_COLLISION_NAME = new UE.FName("InvisibleWallBlockPlayer"),
     WALL_OVERLAP_PLAYER_COLLISION_NAME = new UE.FName("InvisibleWallOverlapPlayer"),
+    WALL_OVERLAP_PLAYER_BLOCK_PAWN_MONSTER_COLLISION_NAME = new UE.FName("InvisibleWallOverlapPlayerBlockPawnMonster"),
     AirWallCollisionPresetToFName = new Map([
         [IAction_1.EAirWallCollisionPreset.HugeBoss, WALL_HUGE_BOSS_COLLISION_NAME],
         [IAction_1.EAirWallCollisionPreset.Normal, WALL_COMMON_COLLISION_NAME],
         [IAction_1.EAirWallCollisionPreset.OnlyBlockPlayer, WALL_ONLY_BLOCK_PLAYER_COLLISION_NAME],
         [IAction_1.EAirWallCollisionPreset.OnlyBullet, WALL_ONLY_BULLET_COLLISION_NAME],
         [IAction_1.EAirWallCollisionPreset.OnlyMonster, WALL_ONLY_MONSTER_COLLISION_NAME],
-        [IAction_1.EAirWallCollisionPreset.PlayerOverlap, WALL_OVERLAP_PLAYER_COLLISION_NAME]
+        [IAction_1.EAirWallCollisionPreset.PlayerOverlap, WALL_OVERLAP_PLAYER_COLLISION_NAME],
+        [IAction_1.EAirWallCollisionPreset.OnlyPlayer, WALL_OVERLAP_PLAYER_BLOCK_PAWN_MONSTER_COLLISION_NAME]
     ]),
     PLANEWIDTH = (exports.AIR_WALL = new UE.FName("AirWall"), new UE.FName("PlaneWidth")),
     CIRCLERADIUS = new UE.FName("CircleRadius"),
@@ -193,7 +195,7 @@ class RefCompAirWallController extends RefCompControllerBase_1.RefCompController
                             if (!a.IsControl()) {
                                 var r = a.EntityHandle?.Entity;
                                 if (r) {
-                                    var l = r.GetComponent(101);
+                                    var l = r.GetComponent(103);
                                     if (l && 1 === l.GetTeamState()) {
                                         l = r.GetComponent(1).ActorLocationProxy;
                                         if (!MathUtils_1.MathUtils.IsInsideBoxSphereBounds(t, l.ToUeVectorOld()) || this.Lkd(e, l)) {

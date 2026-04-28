@@ -12,6 +12,7 @@ const MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang"
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     ActivityControllerHolder_1 = require("../../Module/Activity/ActivityControllerHolder"),
+    TaskEndTipsView_1 = require("../../Module/GenericPrompt/View/TaskEndTipsView"),
     LguiUtil_1 = require("../../Module/Util/LguiUtil"),
     UiManager_1 = require("../../Ui/UiManager"),
     LevelGeneralBase_1 = require("../LevelGeneralBase");
@@ -49,6 +50,10 @@ class LevelEventPrompt extends LevelGeneralBase_1.LevelEventBase {
                     case IAction_1.ECommonTipType.MissionComplete:
                         e = t.TidMainText, i = t.TidSubText, r = 7;
                         break;
+                    case IAction_1.ECommonTipType.MissionCompleteNew:
+                        var l = t,
+                            _ = new TaskEndTipsView_1.TaskEndTipsViewData;
+                        return _.QuestType = l.QuestType, _.TipTextKey = l.TipTextKey, _.Duration = o.Duration, void UiManager_1.UiManager.OpenView("TaskEndTips", _);
                     case IAction_1.ECommonTipType.ReachChallenge:
                         e = t.TidMainText, r = 5;
                         break;
@@ -59,7 +64,7 @@ class LevelEventPrompt extends LevelGeneralBase_1.LevelEventBase {
                         r = 13;
                         break;
                     case IAction_1.ECommonTipType.EnterInRange:
-                        var l = t.TidText;
+                        l = t.TidText;
                         return l ? ((_ = new GameplayViewDefine_1.GameplayEnterViewData).InfoId = "GameplayEnter", _.TitleId = l, void UiManager_1.UiManager.OpenView("GameplayEnterView", _)) : void 0;
                     case IAction_1.ECommonTipType.FirstComplete:
                         l = t.TidText;
@@ -71,7 +76,7 @@ class LevelEventPrompt extends LevelGeneralBase_1.LevelEventBase {
                         break;
                     case IAction_1.ECommonTipType.DreamlessWarning:
                         r = 20;
-                        var _ = t.WarningText;
+                        _ = t.WarningText;
                         n = new LguiUtil_1.TableTextArgNew(_);
                         break;
                     case IAction_1.ECommonTipType.PunishReport:

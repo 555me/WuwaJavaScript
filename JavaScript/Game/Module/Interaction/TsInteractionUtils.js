@@ -39,7 +39,7 @@ class TsInteractionUtils {
     }
     static HandleInteractionOptionNew(t, n) {
         if (this.q_i) n.OnInteractActionEnd && n.OnInteractActionEnd(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "当前正在等待交互协议返回，无法继续发送交互请求");
-        else switch (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DynamicInteractServerResponse, t.Guid), 3 !== t.OptionType && Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity?.GetComponent(73)?.CollectSampleAndSend(!0), t.DelayRemove ? 3 : t.OptionType) {
+        else switch (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DynamicInteractServerResponse, t.Guid), 3 !== t.OptionType && Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity?.GetComponent(75)?.CollectSampleAndSend(!0), t.DelayRemove ? 3 : t.OptionType) {
             case 0:
                 this.q_i = !0, n.HandleInteractRequest();
                 var e = t.InstanceId - 1;
@@ -127,7 +127,7 @@ class TsInteractionUtils {
             if (t) {
                 t = ModelManager_1.ModelManager.CreatureModel.GetEntity(o);
                 if (t) {
-                    t = t.Entity.GetComponent(210);
+                    t = t.Entity.GetComponent(212);
                     if (t) {
                         t = t.GetInteractController();
                         if (t) {

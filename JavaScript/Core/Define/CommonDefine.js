@@ -11,5 +11,5 @@ Object.defineProperty(exports, "__esModule", {
     2: "ShopHourText2",
     1: "ShopMinuteText2",
     0: "ShopSecondText"
-}, exports.RATE_10000 = 1e4, exports.MATERIAL_NOT_ENOUGHT_TEXT_PATTERN = "<color=#dc0300>{0}</color>/{1}", exports.MATERIAL_ENOUGHT_TEXT_PATTERN = "<color=#ffffff>{0}</color>/{1}", exports.MATERIAL_NEED_SELECT_TEXT_PATTERN = "--/{0}", exports.INDEX_NONE = -1, exports.NEGATIVEONE = -1, exports.ZERO = 0, exports.ONE = 1, exports.TWO = 2, exports.THREE = 3, exports.FOUR = 4, exports.THOUSAND = 1e3, exports.MILLION = 1e6, exports.BILLION = 1e9, exports.TRILLION = 1e12;
+}, exports.RATE_10000 = 1e4, exports.MATERIAL_NOT_ENOUGHT_TEXT_PATTERN = "<color=#f55e66>{0}</color>/{1}", exports.MATERIAL_ENOUGHT_TEXT_PATTERN = "<color=#f7eba6>{0}</color>/{1}", exports.MATERIAL_NEED_SELECT_TEXT_PATTERN = "--/{0}", exports.INDEX_NONE = -1, exports.NEGATIVEONE = -1, exports.ZERO = 0, exports.ONE = 1, exports.TWO = 2, exports.THREE = 3, exports.FOUR = 4, exports.THOUSAND = 1e3, exports.MILLION = 1e6, exports.BILLION = 1e9, exports.TRILLION = 1e12;
 //# sourceMappingURL=CommonDefine.js.map

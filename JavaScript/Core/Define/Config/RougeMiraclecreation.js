@@ -31,11 +31,20 @@ class RougeMiraclecreation {
     get BriefDescribe() {
         return this.briefdescribe()
     }
+    get BriefDescParam() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.briefdescparamLength(), this.briefdescparam, this)
+    }
     get Describe() {
         return this.describe()
     }
+    get DescParam() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.descparamLength(), this.descparam, this)
+    }
     get StoryDescribe() {
         return this.storydescribe()
+    }
+    get ColorType() {
+        return this.colortype()
     }
     __init(t, e) {
         return this.z7 = t, this.J7 = e, this
@@ -78,15 +87,43 @@ class RougeMiraclecreation {
             e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    describe(t) {
-        var e = this.J7.__offset(this.z7, 20),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    GetBriefdescparamAt(t) {
+        return this.briefdescparam(t)
     }
-    storydescribe(t) {
+    briefdescparam(t, e) {
+        var i = this.J7.__offset(this.z7, 20),
+            i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, e) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    briefdescparamLength() {
+        var t = this.J7.__offset(this.z7, 20);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    describe(t) {
         var e = this.J7.__offset(this.z7, 22),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    GetDescparamAt(t) {
+        return this.descparam(t)
+    }
+    descparam(t, e) {
+        var i = this.J7.__offset(this.z7, 24),
+            i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, e) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    descparamLength() {
+        var t = this.J7.__offset(this.z7, 24);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    storydescribe(t) {
+        var e = this.J7.__offset(this.z7, 26),
+            e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    colortype() {
+        var t = this.J7.__offset(this.z7, 28);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }
 exports.RougeMiraclecreation = RougeMiraclecreation;

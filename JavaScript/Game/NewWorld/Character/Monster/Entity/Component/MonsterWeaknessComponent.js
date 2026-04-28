@@ -31,7 +31,7 @@ let MonsterWeaknessComponent = class MonsterWeaknessComponent extends EntityComp
         return this.udg
     }
     OnStart() {
-        return this.vzi = this.Entity.GetComponent(210)?.GetInteractController(), !0
+        return this.vzi = this.Entity.GetComponent(212)?.GetInteractController(), !0
     }
     OnEnd() {
         return !0
@@ -46,5 +46,5 @@ let MonsterWeaknessComponent = class MonsterWeaknessComponent extends EntityComp
         this.Itn && (CombatLog_1.CombatLog.Info("Skill", this.Entity, "移除破弱按钮"), this.vzi?.RemoveClientInteractOption(this.Itn), this.Itn = 0, this.hdg = "", this.ldg = 0, this._dg = 0, this.udg = 0)
     }
 };
-MonsterWeaknessComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(94)], MonsterWeaknessComponent), exports.MonsterWeaknessComponent = MonsterWeaknessComponent;
+MonsterWeaknessComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(96)], MonsterWeaknessComponent), exports.MonsterWeaknessComponent = MonsterWeaknessComponent;
 //# sourceMappingURL=MonsterWeaknessComponent.js.map

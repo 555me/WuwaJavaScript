@@ -4,7 +4,7 @@ var CharacterSplineMoveComponent_1, __decorate = this && this.__decorate || func
         r = a < 3 ? i : null === h ? h = Object.getOwnPropertyDescriptor(i, s) : h;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, i, s, h);
     else
-        for (var n = t.length - 1; 0 <= n; n--)(e = t[n]) && (r = (a < 3 ? e(r) : 3 < a ? e(i, s, r) : e(i, s)) || r);
+        for (var o = t.length - 1; 0 <= o; o--)(e = t[o]) && (r = (a < 3 ? e(r) : 3 < a ? e(i, s, r) : e(i, s)) || r);
     return 3 < a && r && Object.defineProperty(i, s, r), r
 };
 Object.defineProperty(exports, "__esModule", {
@@ -35,7 +35,7 @@ const UE = require("ue"),
 let CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = class CharacterSplineMoveComponent extends BaseSplineMoveComponent_1.BaseSplineMoveComponent {
     constructor() {
         super(...arguments), this.isn = void 0, this.rJo = void 0, this.Gce = void 0, this.oRe = void 0, this.osn = void 0, this.LastRightSpeed = 0, this.LastForward = !0, this.MinTurnAngle = 0, this.MaxTurnAngle = 0, this.CurMaxWidth = 0, this.CurMaxHeight = 0, this.CurLongLen = 0, this.CurShortLen = 0, this.LocalOffset = Vector_1.Vector.Create(), this.LocalQuat = Quat_1.Quat.Create(), this.DebugMode = !1, this.I3r = (t, i) => {
-            var s = t.GetComponent(118);
+            var s = t.GetComponent(120);
             if (s?.Active) {
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 50, "[CharacterSplineMoveComp] 轨道模式继承", ["LastEntity", t.Id], ["CurEntity", this.Entity.Id]), this.InheritThisFrame = !0;
                 for (const e of s.SplineStack) {
@@ -52,7 +52,7 @@ let CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = class Charac
         return this.msn || (this.msn = ResourceSystem_1.ResourceSystem.GetLoadedAsset(this.DaPath, UE.Object)), this.msn
     }
     OnStart() {
-        return super.OnStart(), (0, RegisterComponent_1.isComponentInstance)(this.ActorComp, 3) && (this.isn = this.ActorComp), this.Gce = this.Entity.GetComponent(189), this.oRe = this.Entity.GetComponent(188), this.rJo = this.Entity.GetComponent(186), this.osn = this.Entity.GetComponent(184), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), !0
+        return super.OnStart(), (0, RegisterComponent_1.isComponentInstance)(this.ActorComp, 3) && (this.isn = this.ActorComp), this.Gce = this.Entity.GetComponent(191), this.oRe = this.Entity.GetComponent(190), this.rJo = this.Entity.GetComponent(188), this.osn = this.Entity.GetComponent(186), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), !0
     }
     OnEnd() {
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), super.OnEnd()
@@ -71,7 +71,7 @@ let CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = class Charac
         }
     }
     B_c(t, i) {
-        this.TargetLocation.DeepCopy(this.ActorComp.ActorLocationProxy), this.gsn(i), !this.CheckAndLimitOnlyForwardMove() && this.LastSplineDirection.Normalize() && (this.k_c(), this.q_c()), this.LimitRightAxisMove(), this.MoveToTargetLocation(i)
+        this.TargetLocation.DeepCopy(this.ActorComp.ActorLocationProxy), this.gsn(i), !this.CheckAndLimitOnlyForwardMove() && this.LastSplineDirection.Normalize() && (this.k_c(), this.q_c()), this.LimitMaxMove(), this.MoveToTargetLocation(i)
     }
     PositionAdjustAirPassage(t, i) {
         this.CurrentSplineMoveParamsInternal.NeedLimitSoarTransform && this.rJo?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar && !this.SplineDirection.Equals(Vector_1.Vector.ZeroVectorProxy) && (this.TargetLocation.DeepCopy(this.ActorComp.ActorLocationProxy), this.CheckAndLimitOnlyForwardMove(), this.TargetLocation.Subtraction(this.SplineLocation, this.OffsetVector), this.UpdateCrossSectionParamsAirPassage(), this.RotationAndVelocityAdjustAirPassage(), this.LimitCircleAxisMove(), this.MoveToTargetLocation(i))
@@ -87,16 +87,16 @@ let CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = class Charac
             r = t.InputLimitAngle;
         this.LocalOffset.Y < 0 ? h *= 1 - s : e *= 1 - s, this.TmpVector1.DeepCopy(this.ActorComp.ActorForwardProxy), GravityUtils_1.GravityUtils.GetBaseQuatInGravityForActor(this.ActorComp, this.TmpQuat), this.TmpQuat.Inverse(this.TmpQuat1), this.TmpQuat1.RotateVector(this.ActorComp.ActorForwardProxy, this.TmpVector1);
         var t = this.TmpVector1.HeadingAngle() * MathUtils_1.MathUtils.RadToDeg,
-            n = (this.TmpQuat1.RotateVector(this.SplineDirection, this.TmpVector1), this.TmpVector1.HeadingAngle() * MathUtils_1.MathUtils.RadToDeg),
-            o = n + h,
-            _ = n + e,
-            t = (this.InAngleRange(t, o, _) || (o = this.ClampAngle(t, o, _), _ = this.LerpAngle(t, o, s), _ = MathUtils_1.MathUtils.WrapAngle(_ - t), this.TmpRotator.Set(0, _, 0), this.ActorComp?.AddActorLocalRotation(this.TmpRotator.ToUeRotator(), "轨道模式修正", !0), this.TmpQuat1.RotateVector(this.isn.ActorVelocityProxy, this.TmpVector1), this.TmpRotator.Quaternion().RotateVector(this.TmpVector1, this.TmpVector), this.TmpQuat.RotateVector(this.TmpVector, this.TmpVector1), this.ActorComp?.MoveComp?.SetForceSpeed(this.TmpVector1), this.DebugMode && (this.TmpQuat1.RotateVector(this.ActorComp.ActorForwardProxy, this.TmpVector1), l = this.TmpVector1.HeadingAngle() * MathUtils_1.MathUtils.RadToDeg, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Test", 50, "[CharSplineMoveComp] 修改Yaw", ["cur", t], ["target", o], ["Spline", n], ["add", _], ["after", l], ["min", h], ["max", e], ["rate", s])), this.LocalOffset.Z < 0 ? a *= 1 - i : r *= 1 - i, this.isn.ActorVelocityProxy.GetSafeNormal(this.TmpVector1), GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.ActorComp, this.TmpVector1)),
-            o = Math.asin(MathUtils_1.MathUtils.Clamp(t, -1, 1)) * MathUtils_1.MathUtils.RadToDeg,
-            n = GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.ActorComp, this.SplineDirection),
-            _ = Math.asin(MathUtils_1.MathUtils.Clamp(n, -1, 1)) * MathUtils_1.MathUtils.RadToDeg,
+            o = (this.TmpQuat1.RotateVector(this.SplineDirection, this.TmpVector1), this.TmpVector1.HeadingAngle() * MathUtils_1.MathUtils.RadToDeg),
+            n = o + h,
+            _ = o + e,
+            t = (this.InAngleRange(t, n, _) || (n = this.ClampAngle(t, n, _), _ = this.LerpAngle(t, n, s), _ = MathUtils_1.MathUtils.WrapAngle(_ - t), this.TmpRotator.Set(0, _, 0), this.ActorComp?.AddActorLocalRotation(this.TmpRotator.ToUeRotator(), "轨道模式修正", !0), this.TmpQuat1.RotateVector(this.isn.ActorVelocityProxy, this.TmpVector1), this.TmpRotator.Quaternion().RotateVector(this.TmpVector1, this.TmpVector), this.TmpQuat.RotateVector(this.TmpVector, this.TmpVector1), this.ActorComp?.MoveComp?.SetForceSpeed(this.TmpVector1), this.DebugMode && (this.TmpQuat1.RotateVector(this.ActorComp.ActorForwardProxy, this.TmpVector1), l = this.TmpVector1.HeadingAngle() * MathUtils_1.MathUtils.RadToDeg, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Test", 50, "[CharSplineMoveComp] 修改Yaw", ["cur", t], ["target", n], ["Spline", o], ["add", _], ["after", l], ["min", h], ["max", e], ["rate", s])), this.LocalOffset.Z < 0 ? a *= 1 - i : r *= 1 - i, this.isn.ActorVelocityProxy.GetSafeNormal(this.TmpVector1), GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.ActorComp, this.TmpVector1)),
+            n = Math.asin(MathUtils_1.MathUtils.Clamp(t, -1, 1)) * MathUtils_1.MathUtils.RadToDeg,
+            o = GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.ActorComp, this.SplineDirection),
+            _ = Math.asin(MathUtils_1.MathUtils.Clamp(o, -1, 1)) * MathUtils_1.MathUtils.RadToDeg,
             l = _ + a,
             s = _ + r;
-        this.InAngleRange(o, l, s) || (t = this.ClampAngle(o, l, s), n = this.LerpAngle(o, t, i), l = MathUtils_1.MathUtils.WrapAngle(n - o), s = this.isn.ActorVelocityProxy.Size(), this.TmpRotator.Set(n, 0, 0), this.ActorComp.ActorQuatProxy.Multiply(this.TmpRotator.Quaternion(), this.TmpQuat1), this.TmpQuat1.GetForwardVector(this.TmpVector1), this.TmpVector1.MultiplyEqual(s), this.ActorComp.MoveComp.SetForceSpeed(this.TmpVector1), this.DebugMode && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 50, "[CharSplineMoveComp] 修改Pitch", ["cur", o], ["target", t], ["Spline", _], ["add", l], ["after", this.TmpQuat1.Rotator().Pitch], ["min", a], ["max", r], ["rate", i]))
+        this.InAngleRange(n, l, s) || (t = this.ClampAngle(n, l, s), o = this.LerpAngle(n, t, i), l = MathUtils_1.MathUtils.WrapAngle(o - n), s = this.isn.ActorVelocityProxy.Size(), this.TmpRotator.Set(o, 0, 0), this.ActorComp.ActorQuatProxy.Multiply(this.TmpRotator.Quaternion(), this.TmpQuat1), this.TmpQuat1.GetForwardVector(this.TmpVector1), this.TmpVector1.MultiplyEqual(s), this.ActorComp.MoveComp.SetForceSpeed(this.TmpVector1), this.DebugMode && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 50, "[CharSplineMoveComp] 修改Pitch", ["cur", n], ["target", t], ["Spline", _], ["add", l], ["after", this.TmpQuat1.Rotator().Pitch], ["min", a], ["max", r], ["rate", i]))
     }
     UpdateCrossSectionParamsAirPassage() {
         MathUtils_1.MathUtils.LookRotationUpFirst(this.SplineDirection, this.ActorComp.MoveComp.GravityUp, this.LocalQuat), this.LocalQuat.GetForwardVector(this.TmpVector), this.TmpVector.Multiply(this.OffsetVector.DotProduct(this.TmpVector), this.TmpVector1), this.OffsetVector.SubtractionEqual(this.TmpVector1), this.LocalQuat.Inverse(this.TmpQuat1), this.TmpQuat1.RotateVector(this.OffsetVector, this.LocalOffset);
@@ -115,7 +115,7 @@ let CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = class Charac
         return !MathUtils_1.MathUtils.IsNearlyZero(s) && !MathUtils_1.MathUtils.IsNearlyZero(h) && t * t / (s * s) + i * i / (h * h) <= 1
     }
     PositionAdjustCommon(t, i) {
-        this.TargetLocation.DeepCopy(this.ActorComp.ActorLocationProxy), !this.CheckAndLimitOnlyForwardMove() && this.LastSplineDirection.Normalize() && this.k_c(), this.LimitRightAxisMove(), this.MoveToTargetLocation(i)
+        this.TargetLocation.DeepCopy(this.ActorComp.ActorLocationProxy), !this.CheckAndLimitOnlyForwardMove() && this.LastSplineDirection.Normalize() && this.k_c(), this.LimitMaxMove(), this.MoveToTargetLocation(i)
     }
     MoveToTargetLocation(t) {
         Vector_1.Vector.DistSquared(this.ActorComp.ActorLocationProxy, this.TargetLocation) <= MathUtils_1.MathUtils.SmallNumber || (this.Gce ? (this.TargetLocation.Subtraction(this.ActorComp.ActorLocationProxy, this.OffsetVector), this.Gce.MoveCharacter(this.OffsetVector, t)) : this.ActorComp.SetActorLocation(this.TargetLocation.ToUeVector(), "样条移动", !1))
@@ -145,8 +145,8 @@ let CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = class Charac
         this.isn && "AirPassage" !== this.CurrentSplineMoveType && (this.rJo?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb ? this.O_c() : this.G_c(this.isn.InputDirectProxy))
     }
     O_c() {
-        var t = this.isn.InputDirectProxy;
-        ModelManager_1.ModelManager.CameraModel.CameraRotator.Quaternion(this.TmpQuat), this.TmpQuat.RotateVector(t, this.TmpVector), this.isn.SetInputDirect(this.TmpVector), this.G_c(t), this.ActorComp.ActorQuatProxy.Inverse(this.TmpQuat), this.TmpQuat.RotateVector(t, this.TmpVector), this.TmpVector.Z = 0, this.isn.SetInputDirect(this.TmpVector)
+        var t, i = this.isn.InputDirectProxy;
+        this.CurrentSplineMoveParams?.IsAdaptiveClimbInput ? (this.TmpVector.Z = i.X, this.TmpVector.Y = i.Y, this.TmpVector.X = 0, ModelManager_1.ModelManager.CameraModel.CameraRotator.Quaternion(this.TmpQuat), this.TmpQuat.RotateVector(this.TmpVector, this.TmpVector), this.ActorComp.ActorQuatProxy.UnRotateVector(this.TmpVector, this.TmpVector), MathUtils_1.MathUtils.IsNearlyZero(this.TmpVector.Y) && MathUtils_1.MathUtils.IsNearlyZero(this.TmpVector.Z) ? this.isn.SetInputDirect(this.TmpVector) : -30 < (t = Math.atan2(this.TmpVector.X, this.TmpVector.Z) * MathUtils_1.MathUtils.RadToDeg) && t < 150 ? this.isn.SetInputDirect(Vector_1.Vector.ForwardVectorProxy) : this.isn.SetInputDirect(Vector_1.Vector.BackwardVectorProxy)) : (ModelManager_1.ModelManager.CameraModel.CameraRotator.Quaternion(this.TmpQuat), this.TmpQuat.RotateVector(i, this.TmpVector), this.isn.SetInputDirect(this.TmpVector), this.G_c(i), this.ActorComp.ActorQuatProxy.Inverse(this.TmpQuat), this.TmpQuat.RotateVector(i, this.TmpVector), this.TmpVector.Z = 0, this.isn.SetInputDirect(this.TmpVector))
     }
     G_c(t) {
         switch (this.CurrentSplineMoveParamsInternal.Type) {
@@ -218,13 +218,22 @@ let CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = class Charac
         return "AirPassage" !== this.CurrentSplineMoveType
     }
     ApplySplineMoveDaConfig(t) {
-        "SlideTrack" !== t.Type && "AirPassage" !== t.Type && this.nIm(!0)
+        "PathLine" === t.Type && this.nIm(!0, t)
     }
     ResetSplineMoveDaConfig() {
         this.nIm(!1)
     }
-    nIm(t) {
-        t ? (this.Gce?.SetTurnRate(CharacterSplineMoveComponent_1.SplineMoveConfig.TurnRate), this.Gce?.SetAirControl(CharacterSplineMoveComponent_1.SplineMoveConfig.AirControl), this.Gce?.SetOverrideMaxFallingSpeed(CharacterSplineMoveComponent_1.SplineMoveConfig.MaxFlySpeed), this.TagComp?.AddTag(-451106150), this.osn?.SetBaseValue(Protocol_1.Aki.Protocol.Vks.jIm, CharacterAttributeTypes_1.PER_TEN_THOUSAND * CharacterSplineMoveComponent_1.SplineMoveConfig.JumpHeightRate), t = this.oRe?.MainAnimInstance, UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) && t.设置跳跃速率(CharacterSplineMoveComponent_1.SplineMoveConfig.JumpTimeScale)) : (this.Gce?.ResetTurnRate(), this.Gce?.ResetAirControl(), this.Gce?.ResetOverrideMaxFallingSpeed(), this.TagComp?.RemoveTag(-451106150), this.osn?.SetBaseValue(Protocol_1.Aki.Protocol.Vks.jIm, CharacterAttributeTypes_1.PER_TEN_THOUSAND), t = this.oRe?.MainAnimInstance, UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) && t.设置跳跃速率(1))
+    nIm(i, s = void 0) {
+        if (i) {
+            let t = void 0;
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "CharacterSplineMove.UseDaConfig1", ["ConfigDaPath", s?.ConfigDaPath]), t = (t = s?.ConfigDaPath ? ResourceSystem_1.ResourceSystem.Load(s.ConfigDaPath, UE.BP_SplineMoveConfig_C) : t) || CharacterSplineMoveComponent_1.SplineMoveConfig, this.Gce?.SetTurnRate(t.TurnRate), this.Gce?.SetAirControl(t.AirControl), this.Gce?.SetOverrideMaxFallingSpeed(t.MaxFlySpeed), this.TagComp?.AddTag(-451106150), this.osn?.SetBaseValue(Protocol_1.Aki.Protocol.Vks.jIm, CharacterAttributeTypes_1.PER_TEN_THOUSAND * t.JumpHeightRate);
+            i = this.oRe?.MainAnimInstance;
+            UE.KuroStaticLibrary.IsObjectClassByName(i, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) && i.设置跳跃速率(t.JumpTimeScale)
+        } else {
+            this.Gce?.ResetTurnRate(), this.Gce?.ResetAirControl(), this.Gce?.ResetOverrideMaxFallingSpeed(), this.TagComp?.RemoveTag(-451106150), this.osn?.SetBaseValue(Protocol_1.Aki.Protocol.Vks.jIm, CharacterAttributeTypes_1.PER_TEN_THOUSAND);
+            s = this.oRe?.MainAnimInstance;
+            UE.KuroStaticLibrary.IsObjectClassByName(s, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) && s.设置跳跃速率(1)
+        }
     }
     OnSplineMoveEnable(t, i) {
         super.OnSplineMoveEnable(t, i), this.ApplySplineMoveDaConfig(i)
@@ -233,11 +242,11 @@ let CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = class Charac
         super.OnSplineMoveDisable(), this.ResetSplineMoveDaConfig()
     }
     OnSelectNextSplineMoveEnd() {
-        this.InheritThisFrame || (this.isn?.ClearInput(), this.Wzl()), super.OnSelectNextSplineMoveEnd()
+        this.InheritThisFrame || (this.isn?.ClearInput(), this.Wzl()), this.Entity.GetComponent(104)?.SetDisableStopAnim(this.CurrentSplineMoveParams?.IsDisableStopAnim ?? !1), super.OnSelectNextSplineMoveEnd()
     }
     Wzl() {
         this.CurrentSplineMoveParamsInternal && (this.MinTurnAngle = -this.CurrentSplineMoveParamsInternal.InputLimitAngle, this.MaxTurnAngle = this.CurrentSplineMoveParamsInternal.InputLimitAngle)
     }
 };
-CharacterSplineMoveComponent.DaPath = "/Game/Aki/Data/Fight/DA_SplineMoveConfig.DA_SplineMoveConfig", CharacterSplineMoveComponent.msn = void 0, CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(118)], CharacterSplineMoveComponent), exports.CharacterSplineMoveComponent = CharacterSplineMoveComponent;
+CharacterSplineMoveComponent.DaPath = "/Game/Aki/Data/Fight/DA_SplineMoveConfig.DA_SplineMoveConfig", CharacterSplineMoveComponent.msn = void 0, CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(120)], CharacterSplineMoveComponent), exports.CharacterSplineMoveComponent = CharacterSplineMoveComponent;
 //# sourceMappingURL=CharacterSplineMoveComponent.js.map

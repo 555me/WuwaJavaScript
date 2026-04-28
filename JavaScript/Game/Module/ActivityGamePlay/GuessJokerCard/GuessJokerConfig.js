@@ -17,7 +17,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     ModelManager_1 = require("../../../Manager/ModelManager");
 class GuessJokerConfig extends ConfigBase_1.ConfigBase {
     constructor() {
-        super(...arguments), this.Y6g = []
+        super(...arguments), this.dVg = []
     }
     GetJokerLevelById(e) {
         var r = GuessJokerLevelById_1.configGuessJokerLevelById.GetConfig(e);
@@ -29,7 +29,7 @@ class GuessJokerConfig extends ConfigBase_1.ConfigBase {
         return void 0 === e ? [] : e
     }
     GetNpcAndChairMatchInfo() {
-        if (!(0 < this.Y6g.length)) {
+        if (!(0 < this.dVg.length)) {
             var e = [],
                 r = GuessJokerAiConfigAll_1.configGuessJokerAiConfigAll.GetConfigList();
             if (void 0 === r) return [];
@@ -37,9 +37,9 @@ class GuessJokerConfig extends ConfigBase_1.ConfigBase {
                 NpcId: o.NpcId,
                 ChairId: o.ChairId
             });
-            this.Y6g = e
+            this.dVg = e
         }
-        return this.Y6g
+        return this.dVg
     }
     GetJokerDeck(e) {
         var r = JokerDeckById_1.configJokerDeckById.GetConfig(e);

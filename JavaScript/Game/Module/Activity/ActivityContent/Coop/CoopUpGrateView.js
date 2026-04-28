@@ -10,7 +10,7 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class CoopUpGrateView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.OpenParam = void 0, this.CNe = void 0, this.dFe = void 0, this.NfC = void 0, this.VfC = void 0, this.HfC = void 0, this.jfC = void 0, this.$fC = void 0, this.WfC = [], this.OnClickGoBtn = () => {
+        super(...arguments), this.OpenParam = void 0, this.CNe = void 0, this.dFe = void 0, this.SvC = void 0, this.MvC = void 0, this.EvC = void 0, this.IvC = void 0, this.TvC = void 0, this.RvC = [], this.OnClickGoBtn = () => {
             var i = this.CNe?.GetRoleCurCoopLevel(this.dFe),
                 t = this.CNe?.GetRoleCurCoopLevelId(this.dFe),
                 i = {
@@ -40,7 +40,7 @@ class CoopUpGrateView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var i = [];
-        this.NfC = new CoopUpLevelTogItem, this.VfC = new CoopUpLevelTogItem, this.HfC = new CoopUpLevelTogItem, this.jfC = new CoopUpLevelTogItem, this.$fC = new CoopUpLevelTogItem, this.WfC = [this.NfC, this.VfC, this.HfC, this.jfC, this.$fC], i.push(this.NfC.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), i.push(this.VfC.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), i.push(this.HfC.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), i.push(this.jfC.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), i.push(this.$fC.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())), await Promise.all(i)
+        this.SvC = new CoopUpLevelTogItem, this.MvC = new CoopUpLevelTogItem, this.EvC = new CoopUpLevelTogItem, this.IvC = new CoopUpLevelTogItem, this.TvC = new CoopUpLevelTogItem, this.RvC = [this.SvC, this.MvC, this.EvC, this.IvC, this.TvC], i.push(this.SvC.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), i.push(this.MvC.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), i.push(this.EvC.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), i.push(this.IvC.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), i.push(this.TvC.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())), await Promise.all(i)
     }
     OnStart() {
         if (this.CNe = this.OpenParam.ActivityData, this.dFe = this.OpenParam.RoleId, this.dFe) {
@@ -50,30 +50,30 @@ class CoopUpGrateView extends UiViewBase_1.UiViewBase {
             i = ConfigManager_1.ConfigManager.CoopConfig?.GetCoopConfigById(i);
             i?.LevelUpText && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), i.LevelUpText), i?.LevelUpTitleText && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), i.LevelUpTitleText)
         }
-        this.KfC()
+        this.LvC()
     }
-    KfC() {
+    LvC() {
         var i = this.CNe?.GetRoleData(this.dFe);
         if (i) {
             var t = i.LevelUpViewShowType,
                 e = i.GetCoopLevelDataList();
             switch (t) {
                 case 1:
-                    this.QfC(e);
+                    this.bvC(e);
                     break;
                 case 5:
-                    this.XfC(e)
+                    this.wvC(e)
             }
         }
     }
-    QfC(i) {
-        this.GetItem(2).SetUIActive(!1), this.GetItem(3).SetUIActive(!1), this.GetItem(4).SetUIActive(!0), this.GetItem(5).SetUIActive(!1), this.GetItem(6).SetUIActive(!1), 0 < i.length && this.HfC.RefreshView(i[0])
+    bvC(i) {
+        this.GetItem(2).SetUIActive(!1), this.GetItem(3).SetUIActive(!1), this.GetItem(4).SetUIActive(!0), this.GetItem(5).SetUIActive(!1), this.GetItem(6).SetUIActive(!1), 0 < i.length && this.EvC.RefreshView(i[0])
     }
-    XfC(t) {
+    wvC(t) {
         this.GetItem(2).SetUIActive(!0), this.GetItem(3).SetUIActive(!0), this.GetItem(4).SetUIActive(!0), this.GetItem(5).SetUIActive(!0), this.GetItem(6).SetUIActive(!0);
         for (let i = 0; i < t.length; i++) {
             var e = t[i];
-            this.WfC[i].RefreshView(e)
+            this.RvC[i].RefreshView(e)
         }
     }
 }

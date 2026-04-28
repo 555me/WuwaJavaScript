@@ -12,12 +12,12 @@ const UE = require("ue"),
 class VisionDirectionalFusionSelectTargetView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.Qc_ = void 0, this.HSg = 0, this.ebl = void 0, this.jSg = () => {
-            var e = new SelectTargetItem;
-            return e.OnClickToggleCallBack = this.$Sg, e
+            var i = new SelectTargetItem;
+            return i.OnClickToggleCallBack = this.$Sg, i
         }, this.Pwe = () => {
             ModelManager_1.ModelManager.CalabashModel.SetDirectionalFusionTargetFetter(this.HSg), this.CloseMe()
-        }, this.$Sg = (e, i) => {
-            e <= 0 ? (this.HSg = e, this.ZGe()) : this.HSg !== e && (this.ebl?.SetToggleStateForce(0), this.ebl = i, this.HSg = e, this.ZGe())
+        }, this.$Sg = (i, e) => {
+            i <= 0 ? (this.HSg = i, this.ebl = void 0, this.ZGe()) : this.HSg !== i && (this.ebl?.SetToggleStateForce(0), this.ebl = e, this.HSg = i, this.ZGe())
         }
     }
     OnRegisterComponent() {
@@ -30,15 +30,15 @@ class VisionDirectionalFusionSelectTargetView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         this.Qc_ = new GenericLayout_1.GenericLayout(this.GetGridLayout(2), this.jSg);
-        var e = [];
-        for (const i of ConfigManager_1.ConfigManager.CalabashConfig.GetPhantomDirectRefiningAll() ?? []) e.push(i.FetterGroup);
-        e.sort((e, i) => {
-            var t = ModelManager_1.ModelManager.PhantomBattleModel.GetFetterGroupMonsterIdArray(e),
+        var i = [];
+        for (const e of ConfigManager_1.ConfigManager.CalabashConfig.GetPhantomDirectRefiningAll() ?? []) i.push(e.FetterGroup);
+        i.sort((i, e) => {
+            var t = ModelManager_1.ModelManager.PhantomBattleModel.GetFetterGroupMonsterIdArray(i),
                 t = ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterFindCountByMonsterIdArrayWithoutCost4(t) <= 0 ? 0 : 1,
-                s = ModelManager_1.ModelManager.PhantomBattleModel.GetFetterGroupMonsterIdArray(i),
+                s = ModelManager_1.ModelManager.PhantomBattleModel.GetFetterGroupMonsterIdArray(e),
                 s = ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterFindCountByMonsterIdArrayWithoutCost4(s) <= 0 ? 0 : 1;
-            return t != s ? s - t : i - e
-        }), this.Qc_.RefreshByData(e, () => {
+            return t != s ? s - t : e - i
+        }), this.Qc_.RefreshByData(i, () => {
             this.ZGe()
         })
     }
@@ -49,8 +49,8 @@ class VisionDirectionalFusionSelectTargetView extends UiViewBase_1.UiViewBase {
 exports.VisionDirectionalFusionSelectTargetView = VisionDirectionalFusionSelectTargetView;
 class SelectTargetItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.WSg = 0, this.OnClickToggleCallBack = void 0, this.kqe = e => {
-            1 === e ? this.OnClickToggleCallBack?.(this.WSg, this.GetExtendToggle(1)) : this.OnClickToggleCallBack?.(0, this.GetExtendToggle(1))
+        super(...arguments), this.WSg = 0, this.OnClickToggleCallBack = void 0, this.kqe = i => {
+            1 === i ? this.OnClickToggleCallBack?.(this.WSg, this.GetExtendToggle(1)) : this.OnClickToggleCallBack?.(0, this.GetExtendToggle(1))
         }
     }
     OnRegisterComponent() {
@@ -62,13 +62,13 @@ class SelectTargetItem extends GridProxyAbstract_1.GridProxyAbstract {
             [1, this.kqe]
         ]
     }
-    Refresh(e, i, t) {
-        this.WSg = e;
-        var e = ModelManager_1.ModelManager.PhantomBattleModel.GetFetterGroupMonsterIdArray(this.WSg),
-            e = ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterFindCountByMonsterIdArrayWithoutCost4(e),
+    Refresh(i, e, t) {
+        this.WSg = i;
+        var i = ModelManager_1.ModelManager.PhantomBattleModel.GetFetterGroupMonsterIdArray(this.WSg),
+            i = ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterFindCountByMonsterIdArrayWithoutCost4(i),
             s = this.WSg === ModelManager_1.ModelManager.CalabashModel.DirectionalFusionTargetFetterGroup,
-            e = (e <= 0 ? this.GetExtendToggle(1).SetToggleState(2) : this.GetExtendToggle(1).SetToggleState(s ? 1 : 0, !0), ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(this.WSg));
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.FetterGroupName), this.SetTextureByPath(e.FetterElementPath, this.GetTexture(2))
+            i = (i <= 0 ? this.GetExtendToggle(1).SetToggleState(2) : this.GetExtendToggle(1).SetToggleState(s ? 1 : 0, !0), ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(this.WSg));
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.FetterGroupName), this.SetTextureByPath(i.FetterElementPath, this.GetTexture(2))
     }
 }
 //# sourceMappingURL=VisionDirectionalFusionSelectTargetView.js.map

@@ -24,7 +24,7 @@ class TableReader {
             var t = (0, puerts_1.$ref)(void 0);
             if (r.GetBytes("BinData", t)) return t = new DataView((0, puerts_1.$unref)(t).slice(0)), (t = this.Parse(new byte_buffer_1.ByteBuffer(new Uint8Array(t.buffer)))) && this.RowMap.set(e, t), r.Release(), t;
             LauncherLog_1.LauncherLog.Error(`获取${this.GetTableName()}数据字段失败，没有BinData字段`)
-        } else LauncherLog_1.LauncherLog.Error(`查询${this.GetTableName()}失败`, ["id", e])
+        } else LauncherLog_1.LauncherLog.Warn(`查询${this.GetTableName()}失败`, ["id", e])
     }
     LoadFromDb() {
         var e = `SELECT BinData FROM \`${this.GetTableName()}\``,

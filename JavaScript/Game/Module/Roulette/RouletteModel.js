@@ -34,7 +34,7 @@ class RouletteModel extends ModelBase_1.ModelBase {
         }
     }
     IsExploreRouletteOpen(e = !1) {
-        return !(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(218))?.HasAnyTag(this.GetExploreRouletteBanTagIds()) && ModelManager_1.ModelManager.LevelFuncFlagModel.GetFuncFlagEnable(1) ? ModelManager_1.ModelManager.FunctionModel.IsOpen(10026) : (e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ExploreToolCantOpen"), !1)
+        return !(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(220))?.HasAnyTag(this.GetExploreRouletteBanTagIds()) && ModelManager_1.ModelManager.LevelFuncFlagModel.GetFuncFlagEnable(1) ? ModelManager_1.ModelManager.FunctionModel.IsOpen(10026) : (e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ExploreToolCantOpen"), !1)
     }
     IsFunctionRouletteOpen() {
         return ModelManager_1.ModelManager.FunctionModel.IsOpen(10056)
@@ -215,7 +215,7 @@ class RouletteModel extends ModelBase_1.ModelBase {
     }
     UpdateRouletteDataByType(e, t) {
         var o = this.RouletteListDataMap.get(e);
-        o && (o.UpdateData(t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Phantom", 37, "轮盘列表数据", ["Type", e], ["List", o.RouletteIdListServer], ["ItemId", o.ExtraItemIdServer], ["EquipId", o.EquipExploreSkillIdServer]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRouletteSaveDataChange), this.oFm()
+        o && (o.UpdateData(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "轮盘列表数据", ["Type", e], ["List", o.RouletteIdListServer], ["ItemId", o.ExtraItemIdServer], ["EquipId", o.EquipExploreSkillIdServer]), this.GetCurrentExploreRouletteListData().RouletteType === e) && ControllerHolder_1.ControllerHolder.RouletteController.RefreshExploreSkillButton(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRouletteSaveDataChange), this.oFm()
     }
     oFm() {
         var e = this.GetCurrentExploreRouletteListData(),
@@ -253,12 +253,12 @@ class RouletteModel extends ModelBase_1.ModelBase {
         }), t.o_authorization = r, t.i_explore_tool_id = e, LogReportController_1.LogReportController.LogReport(t)
     }
     SendExploreToolEquipLogData(e, t, o, r) {
-        var a = new LogReportDefine_1.ExploreToolEquipLogData,
-            n = ConfigManager_1.ConfigManager.RouletteConfig.GetExploreConfigById(e);
+        var n = new LogReportDefine_1.ExploreToolEquipLogData,
+            a = ConfigManager_1.ConfigManager.RouletteConfig.GetExploreConfigById(e);
         const i = [];
-        n.Authorization.forEach((e, t) => {
+        a.Authorization.forEach((e, t) => {
             0 < ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e) && i.push([t, e])
-        }), a.o_authorization = i, a.i_explore_tool_id = e, a.i_operation = t, a.i_roulette_id = o, void 0 !== r && (a.i_item_id = r), LogReportController_1.LogReportController.LogReport(a)
+        }), n.o_authorization = i, n.i_explore_tool_id = e, n.i_operation = t, n.i_roulette_id = o, void 0 !== r && (n.i_item_id = r), LogReportController_1.LogReportController.LogReport(n)
     }
     SendExploreToolItemUseLogData(e) {
         var t = new LogReportDefine_1.ExploreToolItemUseLogData,
@@ -266,8 +266,8 @@ class RouletteModel extends ModelBase_1.ModelBase {
         t.i_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId, t.i_father_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.Father, t.f_pos_x = o.X, t.f_pos_y = o.Y, t.f_pos_z = o.Z, t.i_item_id = e, LogReportController_1.LogReportController.LogReport(t)
     }
     TrySendExploreToolGeneralUseLogData(e, t = 0, o = 0) {
-        var r, a, n = ConfigManager_1.ConfigManager.RouletteConfig.GetExploreConfigById(e);
-        n && n.InputLogReport && (n = "1026_" + e, r = new LogReportDefine_1.ExploreToolGeneralUseLogData, a = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy, r.event_id = n, r.i_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId, r.i_father_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.Father, r.f_pos_x = a.X, r.f_pos_y = a.Y, r.f_pos_z = a.Z, r.i_skill_id = t, r.i_entity_configId = o, ModelManager_1.ModelManager.LogReportModel.GetTimerAssemblyLogData(n) || ModelManager_1.ModelManager.LogReportModel.SetTimerAssemblyLogData(n, new LogReportDefine_1.ExploreToolAssemblyLogData(e.toString())), LogReportController_1.LogReportController.UnitLogReport(r), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LogReport", 37, "上报通用探索技能使用埋点", ["Id", e])
+        var r, n, a = ConfigManager_1.ConfigManager.RouletteConfig.GetExploreConfigById(e);
+        a && a.InputLogReport && (a = "1026_" + e, r = new LogReportDefine_1.ExploreToolGeneralUseLogData, n = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy, r.event_id = a, r.i_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId, r.i_father_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.Father, r.f_pos_x = n.X, r.f_pos_y = n.Y, r.f_pos_z = n.Z, r.i_skill_id = t, r.i_entity_configId = o, ModelManager_1.ModelManager.LogReportModel.GetTimerAssemblyLogData(a) || ModelManager_1.ModelManager.LogReportModel.SetTimerAssemblyLogData(a, new LogReportDefine_1.ExploreToolAssemblyLogData(e.toString())), LogReportController_1.LogReportController.UnitLogReport(r), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LogReport", 37, "上报通用探索技能使用埋点", ["Id", e])
     }
 }
 exports.RouletteModel = RouletteModel;

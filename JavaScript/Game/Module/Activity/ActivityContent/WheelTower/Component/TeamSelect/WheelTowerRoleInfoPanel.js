@@ -9,13 +9,14 @@ const UE = require("ue"),
     ControllerHolder_1 = require("../../../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../../../../Ui/Base/UiPanelBase"),
+    TeamRoleSelectSkillBranchItem_1 = require("../../../../../RoleSelect/TeamRoleSelectSkillBranchItem"),
     RoleTagMediumIconItem_1 = require("../../../../../RoleUi/RoleTag/RoleTagMediumIconItem"),
     GridProxyAbstract_1 = require("../../../../../Util/Grid/GridProxyAbstract"),
     GenericLayout_1 = require("../../../../../Util/Layout/GenericLayout"),
     LguiUtil_1 = require("../../../../../Util/LguiUtil");
 class WheelTowerRoleInfoPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.OnClickConfirm = void 0, this.ESc = void 0, this.jlo = void 0, this.nmf = void 0, this.dFe = 0, this.mqu = () => {
+        super(...arguments), this.OnClickConfirm = void 0, this.ESc = void 0, this.jlo = void 0, this.nmf = void 0, this.eAC = void 0, this.dFe = 0, this.mqu = () => {
             var e = new RoleSkillItem;
             return e.SetToggleCallback(this.Rrf), e
         }, this.Rrf = e => {
@@ -33,6 +34,9 @@ class WheelTowerRoleInfoPanel extends UiPanelBase_1.UiPanelBase {
                 RoleIdList: e,
                 Source: 1
             }, ControllerHolder_1.ControllerHolder.RoleController.OpenRoleMainViewByParam(e))
+        }, this.zPC = e => {
+            e = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIdByIndex(this.dFe, e);
+            ModelManager_1.ModelManager.RoleModel.IsInGamePlayRoleEdit ? ControllerHolder_1.ControllerHolder.RoleController.ModifyRoleSkillBranchInCurrentGamePlay(this.dFe, e) : ControllerHolder_1.ControllerHolder.RoleController.RequestRoleSkillBranchModify(this.dFe, e)
         }
     }
     OnRegisterComponent() {
@@ -56,21 +60,25 @@ class WheelTowerRoleInfoPanel extends UiPanelBase_1.UiPanelBase {
             [16, UE.UIItem],
             [17, UE.UIButtonComponent],
             [18, UE.UIButtonComponent],
-            [19, UE.UIItem]
+            [19, UE.UIItem],
+            [20, UE.UIItem],
+            [21, UE.UIItem]
         ], this.BtnBindInfo = [
             [17, () => this.OnClickConfirm?.()],
             [18, this.$lo]
         ]
     }
     async OnBeforeStartAsync() {
-        this.ESc = new GenericLayout_1.GenericLayout(this.GetMultiTemplateLayout(1), () => new RoleTagMediumIconItem_1.RoleTagMediumIconItem), this.jlo = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.mqu), this.nmf = new WarningTips, await this.nmf.CreateByActorAsync(this.GetItem(19).GetOwner())
+        this.ESc = new GenericLayout_1.GenericLayout(this.GetMultiTemplateLayout(1), () => new RoleTagMediumIconItem_1.RoleTagMediumIconItem), this.jlo = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.mqu);
+        var e = [];
+        this.nmf = new WarningTips, e.push(this.nmf.CreateByActorAsync(this.GetItem(19).GetOwner())), this.eAC = new TeamRoleSelectSkillBranchItem_1.TeamRoleSelectSkillBranchItem, this.eAC.SwitchBranchHandler = this.zPC, e.push(this.eAC.CreateByActorAsync(this.GetItem(21).GetOwner())), await Promise.all(e)
     }
     OnStart() {
         this.GetItem(16)?.SetUIActive(!1)
     }
     Refresh(e) {
         var t;
-        0 !== e && (this.dFe = e, ModelManager_1.ModelManager.WheelTowerModel.TmpSelectRoleId = e, t = ModelManager_1.ModelManager.WheelTowerModel.TryGetRealRoleId(e), t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t), this.GetText(0)?.ShowTextNew(t.Name), this.qSo(t), this.Twc(t), this.Prf(e), this.Arf(e), this.RefreshLeftBtn())
+        0 !== e && (this.dFe = e, ModelManager_1.ModelManager.WheelTowerModel.TmpSelectRoleId = e, t = ModelManager_1.ModelManager.WheelTowerModel.TryGetRealRoleId(e), t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t), this.GetText(0)?.ShowTextNew(t.Name), this.qSo(t), this.Twc(t), this.Prf(e), this.Arf(e), this.RefreshLeftBtn(), this.C9f())
     }
     RefreshLeftBtn() {
         var e = 0 !== ModelManager_1.ModelManager.WheelTowerModel.TmpSelectedRoleMap.size;
@@ -116,15 +124,25 @@ class WheelTowerRoleInfoPanel extends UiPanelBase_1.UiPanelBase {
         i = CommonParamById_1.configCommonParamById.GetIntArrayConfig("DisplaySkillTypes");
         let n = -1;
         for (const h of i)
-            for (const g of r)
-                if (g.SkillType === h) {
-                    s.push(g.Id);
-                    var l = ModelManager_1.ModelManager.WheelTowerModel.IsEnhanceSkill(e.Id, g.Id); - 1 === n && l && (n = s.length - 1);
+            for (const _ of r)
+                if (_.SkillType === h) {
+                    s.push(_.Id);
+                    var l = ModelManager_1.ModelManager.WheelTowerModel.IsEnhanceSkill(e.Id, _.Id); - 1 === n && l && (n = s.length - 1);
                     break
                 } this.jlo?.RefreshByData(s, () => {
             var e = -1 === n ? 0 : n;
             this.jlo.GetLayoutItemByIndex(e)?.SetSelected(!0, !0), this.Rrf(s[e])
         })
+    }
+    C9f() {
+        var e = this.dFe,
+            t = ModelManager_1.ModelManager.RoleModel.IsRoleHasBranch(e);
+        this.eAC?.SetUiActive(t), t ? (this.GetItem(20).SetUIActive(!0), this.eAC?.SetActiveBranchIndex(ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIndexInCurrentGamePlay(e)), this.eAC?.RefreshIcon(e => {
+            var t = this.dFe,
+                t = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIdByIndex(t, e),
+                e = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchConfigById(t);
+            return e ? e.Icon : ""
+        })) : this.GetItem(20).SetUIActive(!1)
     }
 }
 exports.WheelTowerRoleInfoPanel = WheelTowerRoleInfoPanel;

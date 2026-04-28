@@ -94,6 +94,9 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
         var a = this.GetCurrentNavigationFocusListener();
         return !!a && (i ? this.zBo(a, !0, t, this.DefaultPivot) : this.zBo(a, !1, t, this.DefaultPivot))
     }
+    static InteractRelease(i, t) {
+        return !!t && this.zBo(t, !1, i, this.DefaultPivot)
+    }
     static InteractClick() {
         var i = this.GetCurrentNavigationFocusListener();
         this.InteractClickByListener(i)
@@ -122,21 +125,17 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
         t && (t = t.GetCurrentScrollbar(), this.unm(t, i))
     }
     static BookMarkNavigation(e, i) {
-        const n = this.GetCurrentNavigationActiveListenerByTag(i);
+        var n = this.GetCurrentNavigationActiveListenerByTag(i);
         if (n) {
-            var r = n.GetNavigationGroup();
-            if (r) {
-                let a = void 0;
-                for (let i = 0, t = r.ListenerList.length; i < t; ++i) {
-                    const n = r.ListenerList[i];
-                    if (n.IsCanFocus() && n.IsSelectedToggle()) {
-                        a = n.GetSelectableComponent();
-                        break
-                    }
-                }
-                const o = UiNavigationLogic_1.UiNavigationLogic.TryFindNavigationDelegate(e, a);
-                let t = o?.GetOwner()?.GetComponentByClass(UE.UIExtendToggle.StaticClass());
-                if (!t || a === t) {
+            n = n.GetNavigationGroup();
+            if (n) {
+                let t = void 0;
+                const s = n.ListenerList.filter(i => i.IsCanFocus());
+                var r, o = s.filter(i => i.IsSelectedToggle());
+                1 === o.length ? t = o[0].GetSelectableComponent() : 1 < o.length && (r = (o = o.map(i => s.indexOf(i)).sort((i, t) => i - t)).every((i, t, a) => 0 === t || i === a[t - 1] + 1), t = (r ? (r = 2 === e || 4 === e || 5 === e ? o[o.length - 1] : o[0], s[r]) : s[o[o.length - 1]]).GetSelectableComponent());
+                const g = UiNavigationLogic_1.UiNavigationLogic.TryFindNavigationDelegate(e, t);
+                let a = g?.GetOwner()?.GetComponentByClass(UE.UIExtendToggle.StaticClass());
+                if (!a || t === a) {
                     let i = void 0;
                     switch (e) {
                         case 3:
@@ -154,10 +153,10 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
                         default:
                             i = 0
                     }
-                    const o = UiNavigationLogic_1.UiNavigationLogic.TryFindNavigationDelegate(i, a);
-                    t = o?.GetOwner()?.GetComponentByClass(UE.UIExtendToggle.StaticClass())
+                    const g = UiNavigationLogic_1.UiNavigationLogic.TryFindNavigationDelegate(i, t);
+                    a = g?.GetOwner()?.GetComponentByClass(UE.UIExtendToggle.StaticClass())
                 }
-                t && (e = t.GetOwner().GetComponentByClass(UE.TsUiNavigationBehaviorListener_C.StaticClass()), t?.bAutoScrollOnSelected && e?.ScrollProxy?.ScrollView?.IsValid() && this.ebo(e), this.Dje(e), r.RefreshNavigation) && this.MarkViewHandleRefreshNavigationDirty()
+                a && (r = a.GetOwner().GetComponentByClass(UE.TsUiNavigationBehaviorListener_C.StaticClass()), a?.bAutoScrollOnSelected && r?.ScrollProxy?.ScrollView?.IsValid() && this.ebo(r), this.Dje(r), n.RefreshNavigation) && this.MarkViewHandleRefreshNavigationDirty()
             } else Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "[BookMarkNavigation]查找不到对应的导航组", ["Tag", i])
         }
     }
@@ -211,7 +210,7 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
     static obo(t) {
         if (t.DefaultListener) {
             let i = t.DefaultListener;
-            if (i.IsIgnoreScrollOrLayoutCheckInSwitchGroup()) return this.kiC(t);
+            if (i.IsIgnoreScrollOrLayoutCheckInSwitchGroup()) return this.nrC(t);
             var a;
             if (!(i = i.GetNavigationGroup()?.SuitableListenerByNoDynamic && (a = this.FindSuitableListenerWithoutLayout(t)) ? a : i).IsScrollOrLayoutActor() && i.IsCanFocus()) return i
         }
@@ -223,7 +222,7 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
             t = this.nbo(i, t);
             if (t) return t
         }
-        return this.kiC(i)
+        return this.nrC(i)
     }
     static sFf(a, i) {
         let e = void 0;
@@ -239,7 +238,7 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
         }
         return e
     }
-    static qiC(i, t) {
+    static srC(i, t) {
         let a = void 0;
         var e = t.GetScrollOrLayoutActor(),
             n = i.MultiTemplateScrollSortListenerList;
@@ -250,9 +249,9 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
         return a
     }
     static rbo(i, t) {
-        return t.HasDynamicScrollView() ? UiNavigationNewController.sFf(i, t) : t.HasMultiTemplateScrollView() ? UiNavigationNewController.qiC(i, t) : t.IsInScrollOrLayoutCanFocus() ? t : void 0
+        return t.HasDynamicScrollView() ? UiNavigationNewController.sFf(i, t) : t.HasMultiTemplateScrollView() ? UiNavigationNewController.srC(i, t) : t.IsInScrollOrLayoutCanFocus() ? t : void 0
     }
-    static kiC(a) {
+    static nrC(a) {
         let e = void 0;
         for (let i = 0, t = a.ListenerList.length; i < t; ++i) {
             var n = a.ListenerList[i],
@@ -357,9 +356,8 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
             }
         }
     }
-    static SimulationPointUpInside(i, t) {
-        var a = this.GetCurrentNavigationFocusListener();
-        a && ((a = a.GetChildListenerByTag(i)) ? this.zBo(a, !1, t, this.DefaultPivot) : Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "[SimulationPointUpInside]查找不到对应的热键按钮", ["Tag", i]))
+    static SimulationPointUpInside(i, t, a) {
+        a ? this.zBo(a, !1, t, this.DefaultPivot) : (a = this.GetCurrentNavigationFocusListener()) && ((a = a.GetChildListenerByTag(i)) ? this.zBo(a, !1, t, this.DefaultPivot) : Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "[SimulationPointUpInside]查找不到对应的热键按钮", ["Tag", i]))
     }
     static zBo(i, t, a, e) {
         if (this.yMd()) return !1;
@@ -382,7 +380,11 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
     }
     static SimulationPointDownInside(i, t) {
         var a = this.GetCurrentNavigationFocusListener();
-        a && ((a = a.GetChildListenerByTag(i)) ? this.zBo(a, !0, t, this.DefaultPivot) : Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "[SimulationPointDownInside]查找不到对应的热键按钮", ["Tag", i]))
+        if (a) {
+            a = a.GetChildListenerByTag(i);
+            if (a) return this.zBo(a, !0, t, this.DefaultPivot), a;
+            Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "[SimulationPointDownInside]查找不到对应的热键按钮", ["Tag", i])
+        }
     }
     static FindTarget(i) {
         var t = this.GetCurrentNavigationFocusListener();

@@ -12,6 +12,9 @@ class SplashScreen {
     get Type() {
         return this.type()
     }
+    get InLongTaskQueue() {
+        return this.inlongtaskqueue()
+    }
     get Priority() {
         return this.priority()
     }
@@ -29,8 +32,12 @@ class SplashScreen {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    priority() {
+    inlongtaskqueue() {
         var t = this.J7.__offset(this.z7, 8);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
+    }
+    priority() {
+        var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

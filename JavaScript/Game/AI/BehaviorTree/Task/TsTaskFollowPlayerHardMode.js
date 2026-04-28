@@ -28,7 +28,7 @@ class TsTaskFollowPlayerHardMode extends TsTaskAbortImmediatelyBase_1.default {
         if (s) {
             var h = s.CharActorComp;
             if (h?.Valid) {
-                if (this.InitTsVariables(), this.MoveComp = h.Entity?.GetComponent(48), s.CharActorComp?.Actor.KuroSetMovementMode({
+                if (this.InitTsVariables(), this.MoveComp = h.Entity?.GetComponent(50), s.CharActorComp?.Actor.KuroSetMovementMode({
                         Mode: 5,
                         Context: "[TsTaskFollowPlayerHardMode.ReceiveExecuteAI]"
                     }), this.UpdateRotateOffsetTime = 0, this.RotateOffset.Reset(), this.TraceElement || (this.TraceElement = UE.NewObject(UE.TraceCapsuleElement.StaticClass()), this.TraceElement.bIsSingle = !0, this.TraceElement.bIgnoreSelf = !0, this.TraceElement.WorldContextObject = h.Owner, this.TraceElement.HalfHeight = h.DefaultHalfHeight, this.TraceElement.Radius = h.DefaultRadius, this.TraceElement.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic), this.TraceElement.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStaticIgnoreBullet)), this.TsLookAtTarget && !this.LineElement && this.DetectTargetTypes && 0 < this.DetectTargetTypes.Num()) {

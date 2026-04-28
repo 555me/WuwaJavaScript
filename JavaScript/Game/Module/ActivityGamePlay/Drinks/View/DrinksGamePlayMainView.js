@@ -48,7 +48,7 @@ class DrinksGamePlayMainView extends UiTickViewBase_1.UiTickViewBase {
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.NotifyGuideBreakFocus)
         }, this.oyg = e => {
             "RigthUIout" === e ? UiLayer_1.UiLayer.SetShowMaskLayer("DrinksGameplayView", !1) : "Qteout" === e && this.QTEPanel.OnFadeSequenceEnd()
-        }, this.i9g = e => {
+        }, this.P9g = e => {
             "HelpView" === e && (this.StopTickOnClickClose = !1)
         }
     }
@@ -78,10 +78,10 @@ class DrinksGamePlayMainView extends UiTickViewBase_1.UiTickViewBase {
         e.push(i.InitOnGameStart()), await Promise.all(e), this.DialogBubble.SetUiActive(!1), this.MaskPanel.SetUiActive(!1)
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.i9g)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.P9g)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.i9g)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.P9g)
     }
     OnStart() {
         this.QTELevelSequence = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.QTELevelSequence.BindSequenceCloseEvent(this.oyg), this.OnGameCurrentStepStart()

@@ -3,7 +3,6 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.QuestTreeNodeDetailView = void 0;
 const UE = require("ue"),
-    TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
@@ -20,11 +19,11 @@ const UE = require("ue"),
 class QuestTreeNodeDetailView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.Pe = void 0, this.z$1 = void 0, this.WDd = void 0, this.QDd = void 0, this.K8u = void 0, this.KDd = void 0, this.XDd = void 0, this._U1 = void 0, this.rTm = !1, this.YDd = () => {
-            ControllerHolder_1.ControllerHolder.QuestTreeController.CancelTrackNode(this.Pe)
+            ControllerHolder_1.ControllerHolder.QuestTreeController.ReportJump(this.Pe, 3), ControllerHolder_1.ControllerHolder.QuestTreeController.CancelTrackNode(this.Pe)
         }, this.zDd = () => {
             var e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.Pe.QuestId),
                 e = e ? ModelManager_1.ModelManager.QuestNewModel.GetQuestSpecialState(e) : 0;
-            2 === this.Pe.State && 2 !== e ? this.Pe.GetOnAcceptGoto()?.() && this.CloseMe() : ControllerHolder_1.ControllerHolder.QuestTreeController.TrackOrGotoNode(this.Pe)
+            2 === this.Pe.State && 2 !== e ? (this.Pe.GetOnAcceptGoto()?.() && this.CloseMe(), ControllerHolder_1.ControllerHolder.QuestTreeController.ReportJump(this.Pe, 1)) : (ControllerHolder_1.ControllerHolder.QuestTreeController.ReportJump(this.Pe, 2), ControllerHolder_1.ControllerHolder.QuestTreeController.TrackOrGotoNode(this.Pe))
         }, this.AOe = e => {
             e === this.Pe && this.oTm()
         }
@@ -91,7 +90,7 @@ class QuestTreeNodeDetailView extends UiViewBase_1.UiViewBase {
         var e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.Pe.QuestId),
             t = [],
             i = (t.push(this.SetSpriteAsync(this.Pe.TypeIconPath, this.GetSprite(0), !1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), this.Pe.Config.Name), ModelManager_1.ModelManager.QuestTreeModel.GetChapterDataById(this.Pe.ChapterId));
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Config.RegionName), this.z$1.SetUiActive(2 <= this.Pe.State && 1 === this.Pe.Config.NodeType), this.z$1.RefreshInfo(this.Pe), await TimerSystem_1.TimerSystem.Wait(TimerSystem_1.MIN_TIME), this.GetItem(7).SetUIActive(this.Pe.State <= 2), this.WDd.RefreshByData(this.Pe.GetTargetDataList()), 2 === this.Pe.State ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "QuestTree_AcceptCondition") : 1 === this.Pe.State && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "QuestTree_UnlockCondition");
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Config.RegionName), this.z$1.SetUiActive(2 <= this.Pe.State && 1 === this.Pe.Config.NodeType), await this.z$1.RefreshInfoAsync(this.Pe), this.GetItem(7).SetUIActive(this.Pe.State <= 2), this.WDd.RefreshByData(this.Pe.GetTargetDataList()), 2 === this.Pe.State ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "QuestTree_AcceptCondition") : 1 === this.Pe.State && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "QuestTree_UnlockCondition");
         this.GetScrollViewWithScrollbar(24).SetScrollProgress(0), this.GetText(11).SetUIActive(3 <= this.Pe.State), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), this.Pe.Desc), this.QDd.RefreshByData(this.Pe.RewardList);
         i = e?.IsSuspend() && 2 === e.GetSuspendType();
         this.GetItem(19).SetUIActive(4 === this.Pe.State), this.GetItem(20).SetUIActive(1 === this.Pe.State && !i && !this.nTm()), this.beu(), this.GetItem(15).SetUIActive(this.Pe.IsTracking && !i), this.KDd.SetActive(this.nTm()), this.GetItem(5).SetUIActive(!1), this._U1.SetActive(e?.IsSuspend() ?? !1), this._U1.UpdateData(this.Pe), await Promise.all(t), this.K8u.SetLocalTextNew("QuestTree_Status_Ongoing_CancelTrack"), this.sTm(), this.XDd.SetLocalTextNew("QuestTree_Status_Ongoing_Track"), 1 === this.Pe.State ? this._U1.SetLocalText("QuestTree_Status_Locked") : 4 === this.Pe.State && this._U1.SetLocalText("QuestTree_Status_Complete"), i ? this._U1.SetLocalText("QuestTree_OnlineRestriction") : this._U1.SetLocalText("QuestTree_Status_Occupied"), this._U1.SetBtnActive(!i)
@@ -106,22 +105,25 @@ class QuestTreeNodeDetailView extends UiViewBase_1.UiViewBase {
     }
     nTm() {
         var e;
-        return !this.Pe.IsTracking && !(!(e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.Pe.QuestId)) || e.IsSuspend() && 2 === e.GetSuspendType()) && (2 === (e = ModelManager_1.ModelManager.QuestNewModel.GetQuestSpecialState(e)) || 3 === e || 9 === e ? this.rTm = !0 : 2 === this.Pe.State || 3 === this.Pe.State)
+        return !this.Pe.IsTracking && (2 === this.Pe.State || !(!(e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.Pe.QuestId)) || e.IsSuspend() && 2 === e.GetSuspendType()) && (2 === (e = ModelManager_1.ModelManager.QuestNewModel.GetQuestSpecialState(e)) || 3 === e || 9 === e ? this.rTm = !0 : 3 === this.Pe.State))
     }
     sTm() {
-        var e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.Pe.QuestId);
-        if (e) switch (ModelManager_1.ModelManager.QuestNewModel.GetQuestSpecialState(e)) {
-            case 2:
-                this.KDd.SetLocalTextNew("GoToDownload");
-                break;
-            case 3:
-                this.KDd.SetLocalTextNew("GoOnTask");
-                break;
-            case 9:
-                this.KDd.SetLocalTextNew("Task_Focus_Tips02");
-                break;
-            default:
-                this.KDd.SetLocalTextNew("QuestTree_Status_Ongoing_Go")
+        if (2 === this.Pe.State) this.KDd.SetLocalTextNew("QuestTree_Status_Acceptable_Go");
+        else {
+            var e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.Pe.QuestId);
+            if (e) switch (ModelManager_1.ModelManager.QuestNewModel.GetQuestSpecialState(e)) {
+                case 2:
+                    this.KDd.SetLocalTextNew("GoToDownload");
+                    break;
+                case 3:
+                    this.KDd.SetLocalTextNew("GoOnTask");
+                    break;
+                case 9:
+                    this.KDd.SetLocalTextNew("Task_Focus_Tips02");
+                    break;
+                default:
+                    this.KDd.SetLocalTextNew("QuestTree_Status_Ongoing_Go")
+            }
         }
     }
     beu() {

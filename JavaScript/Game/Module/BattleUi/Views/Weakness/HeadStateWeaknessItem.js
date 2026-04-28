@@ -24,7 +24,7 @@ const UE = require("ue"),
     CD_BUFF_ID = 3199;
 class HeadStateWeaknessItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Ymg = 0, this.kG = 1, this.OLm = void 0, this.ac = 0, this.E0 = 0, this.$te = void 0, this.Xte = void 0, this.m1t = void 0, this.SPe = void 0, this.Pst = void 0, this.a2d = void 0, this.yst = -1, this.zpm = 0, this.BY = 0, this.Axf = 0, this.Rjt = !1, this.DP_ = !1, this.eEc = !1, this.Dxf = !1, this.bst = void 0, this.p2a = 0, this.HLm = !1, this.K7f = !1, this.X7f = !1, this.Lti = !1, this.ldt = [], this.jgg = !1, this.$gg = void 0, this.zHu = (t, i) => {
+        super(...arguments), this.Ymg = 0, this.kG = 1, this.OLm = void 0, this.ac = 0, this.E0 = 0, this.$te = void 0, this.Xte = void 0, this.m1t = void 0, this.SPe = void 0, this.Pst = void 0, this.a2d = void 0, this.yst = -1, this.zpm = 0, this.BY = 0, this.Axf = 0, this.Rjt = !1, this.DP_ = !1, this.eEc = !1, this.Dxf = !1, this.bst = void 0, this.p2a = 0, this.HLm = !1, this.K7f = !1, this.X7f = !1, this.Lti = !1, this.ldt = [], this.jgg = !1, this.$gg = void 0, this.Q7C = !1, this.zHu = (t, i) => {
             4 === t && (this.X7f = i, this.WLm())
         }, this._yo = (t, i, s) => {
             t === CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUp ? this.zpm = i : t === CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUpMax && (this.BY = i), this.Gdl(), this.WLm()
@@ -49,8 +49,11 @@ class HeadStateWeaknessItem extends UiPanelBase_1.UiPanelBase {
         i = BattleUiControl_1.BattleUiControl.Pool.GetWeaknessItem(t);
         await this.CreateByActorAsync(i)
     }
+    DisableRecycleItem() {
+        this.Q7C = !0
+    }
     DestroyOverride() {
-        return this.RootActor && (1 !== this.kG && this.RootItem?.SetUIItemScale(Vector_1.Vector.OneVector), this.RootActor.IsValid()) && BattleUiControl_1.BattleUiControl.Pool.RecycleWeaknessItem(this.RootActor), !0
+        return this.RootActor && (1 !== this.kG && this.RootItem?.SetUIItemScale(Vector_1.Vector.OneVector), this.RootActor.IsValid()) && !this.Q7C && BattleUiControl_1.BattleUiControl.Pool.RecycleWeaknessItem(this.RootActor), !0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -81,7 +84,7 @@ class HeadStateWeaknessItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(t) {
         var i = t?.Id ?? 0;
-        i !== this.E0 && (this.YLm(), this.E0 = i, this.$te = t?.CheckGetComponent(184), this.Xte = t?.CheckGetComponent(218), this.m1t = t?.CheckGetComponent(223), i = (t?.CheckGetComponent(0))?.GetBaseInfo()?.Category.MonsterMatchType ?? 3, this.Ymg = HeadStateWeaknessItem.zmg.get(i) ?? CD_BUFF_ID, this.jgg = !1), t && this.$te && this.Xte ? (this.zLm(), this.Rjt = this.Xte.HasTag(lockTag), this.DP_ = this.Xte.HasTag(fullTag), this.eEc = this.Xte.HasTag(cdTag), this.Dxf = this.Xte.HasTag(deBuffTag), this.K7f = this.Xte.HasTag(forbidTag), this.zpm = this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUp), this.BY = this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUpMax), this.Gdl(), this.WLm(), this.GetItem(8).SetUIActive(this.eEc), this.xxf()) : (this.Rjt = !1, this.DP_ = !1, this.eEc = !1, this.Dxf = !1, this.K7f = !1, this.zpm = 0, this.BY = 0, this.OLm = void 0, this.WLm()), this.Lri()
+        i !== this.E0 && (this.YLm(), this.E0 = i, this.$te = t?.CheckGetComponent(186), this.Xte = t?.CheckGetComponent(220), this.m1t = t?.CheckGetComponent(225), i = (t?.CheckGetComponent(0))?.GetBaseInfo()?.Category.MonsterMatchType ?? 3, this.Ymg = HeadStateWeaknessItem.zmg.get(i) ?? CD_BUFF_ID, this.jgg = !1), t && this.$te && this.Xte ? (this.zLm(), this.Rjt = this.Xte.HasTag(lockTag), this.DP_ = this.Xte.HasTag(fullTag), this.eEc = this.Xte.HasTag(cdTag), this.Dxf = this.Xte.HasTag(deBuffTag), this.K7f = this.Xte.HasTag(forbidTag), this.zpm = this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUp), this.BY = this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUpMax), this.Gdl(), this.WLm(), this.GetItem(8).SetUIActive(this.eEc), this.xxf()) : (this.Rjt = !1, this.DP_ = !1, this.eEc = !1, this.Dxf = !1, this.K7f = !1, this.zpm = 0, this.BY = 0, this.OLm = void 0, this.WLm()), this.Lri()
     }
     zLm() {
         this.$te && (this.$te.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUp, this._yo), this.$te.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_WeaknessBuildUpMax, this._yo)), this.mdt(lockTag, this.YAl), this.mdt(fullTag, this.lNu), this.mdt(breakTag, this.QLm), this.mdt(cdTag, this.Uxf), this.mdt(deBuffTag, this.Bxf), this.mdt(forbidTag, this.Y7f)

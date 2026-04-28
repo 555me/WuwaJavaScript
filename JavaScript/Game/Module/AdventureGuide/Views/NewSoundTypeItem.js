@@ -23,7 +23,8 @@ class NewSoundTypeItem extends GridProxyAbstract_1.GridProxyAbstract {
             [0, UE.UISprite],
             [3, UE.UIExtendToggle],
             [4, UE.UIItem],
-            [5, UE.UIItem]
+            [5, UE.UIItem],
+            [6, UE.UISprite]
         ], this.BtnBindInfo = [
             [3, this.N8e]
         ]
@@ -44,7 +45,7 @@ class NewSoundTypeItem extends GridProxyAbstract_1.GridProxyAbstract {
         var t = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataConf(this.q8e),
             s = this.GetText(1),
             s = (LguiUtil_1.LguiUtil.SetLocalTextNew(s, t.Text), this.GetText(2));
-        LguiUtil_1.LguiUtil.TrySetLocalTextNew(s, t.SubText), this.SetSpriteByPath(t.Icon, this.GetSprite(0), !1), this.H5e.SetToggleState(0, !1), this.RefreshDoubleIcon(), this.RefreshRedDotState()
+        LguiUtil_1.LguiUtil.TrySetLocalTextNew(s, t.SubText), this.SetSpriteByPath(t.Icon, this.GetSprite(0), !1), this.SetSpriteByPath(t.Icon, this.GetSprite(6), !1), this.H5e.SetToggleState(0, !1), this.RefreshDoubleIcon(), this.RefreshRedDotState()
     }
     RefreshDoubleIcon() {
         var t = ActivityDoubleRewardController_1.ActivityDoubleRewardController.GetAdventureUpActivity(this.q8e),
@@ -64,7 +65,7 @@ class NewSoundTypeItem extends GridProxyAbstract_1.GridProxyAbstract {
         t && this.SetSelectToggle(1)
     }
     SetSelectToggle(t = 1) {
-        this.GetExtendToggle(3).SetToggleStateForce(t, !1, !0), this.G8e(this.q8e, this.H5e)
+        this.GetExtendToggle(3).SetToggleStateForce(t, !1, !1, !0), this.G8e(this.q8e, this.H5e)
     }
     GetSelfToggle() {
         return this.GetExtendToggle(3)

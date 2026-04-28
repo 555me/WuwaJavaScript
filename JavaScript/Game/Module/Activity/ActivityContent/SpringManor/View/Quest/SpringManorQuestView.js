@@ -24,9 +24,9 @@ const UE = require("ue"),
     SpringManorQuestItem_1 = require("./SpringManorQuestItem");
 class SpringManorQuestView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.kno = 0, this.Y0g = 0, this.lqe = void 0, this.z0g = void 0, this.J0g = void 0, this.Z0g = void 0, this.Ofm = void 0, this.Gfm = void 0, this.Fmi = void 0, this.Vmi = void 0, this.l6g = 0, this.Og = () => {
+        super(...arguments), this.kno = 0, this.Y0g = 0, this.lqe = void 0, this.z0g = void 0, this.J0g = void 0, this.Z0g = void 0, this.Ofm = void 0, this.Gfm = void 0, this.Fmi = void 0, this.Vmi = void 0, this.k8g = 0, this.Og = () => {
             this.apg(!1)
-        }, this.y4g = () => {
+        }, this.O4g = () => {
             var e = new SpringManorQuestItem_1.SpringManorQuestItem;
             return e.ToggleClickCallback = this.ipg, e
         }, this.epg = () => {
@@ -73,7 +73,7 @@ class SpringManorQuestView extends UiTickViewBase_1.UiTickViewBase {
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, e.push(this.lqe?.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.J0g = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, e.push(this.J0g.CreateByActorAsync(this.GetItem(13).GetOwner())), this.Fmi = new ButtonItem_1.ButtonItem, this.Fmi.SetFunction(this.qLn), e.push(this.Fmi.CreateByActorAsync(this.GetItem(14).GetOwner())), this.Vmi = new ButtonItem_1.ButtonItem, this.Vmi.SetFunction(this.GLn), e.push(this.Vmi.CreateByActorAsync(this.GetItem(15).GetOwner())), await Promise.all(e)
     }
     OnStart() {
-        this.zDn(), this.Z0g = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(10), () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid), this.J0g?.SetButtonVisible(!1), this.Ofm = new GenericLayout_1.GenericLayout(this.GetLayoutBase(19), this.y4g), this.Gfm = new GenericLayout_1.GenericLayout(this.GetLayoutBase(4), this.epg);
+        this.zDn(), this.Z0g = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(10), () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid), this.J0g?.SetButtonVisible(!1), this.Ofm = new GenericLayout_1.GenericLayout(this.GetLayoutBase(19), this.O4g), this.Gfm = new GenericLayout_1.GenericLayout(this.GetLayoutBase(4), this.epg);
         var e = this.OpenParam;
         e && (this.kno = e)
     }
@@ -93,7 +93,7 @@ class SpringManorQuestView extends UiTickViewBase_1.UiTickViewBase {
         0 !== this.kno && (0 <= (e = i.indexOf(this.kno)) ? (r = e, n = this.kno, h = this.Ofm) : 0 <= (e = t.indexOf(this.kno)) && (r = e, n = this.kno, h = this.Gfm)), r < 0 && (0 < i.length ? (r = 0, n = i[r], h = this.Ofm) : 0 < t.length && (r = 0, n = t[r], h = this.Gfm)), r < 0 || (h?.SelectGridProxy(r), this.Xno(n), (s = h?.GetLayoutItemByIndex(r))?.SetToggleSelect(!0, !1), s?.RefreshRedDot())
     }
     OnTick(e) {
-        0 < this.l6g ? this.l6g -= e : (this.l6g = CommonDefine_1.MILLIONSECOND_PER_SECOND, this.J0g?.IsUiActiveInHierarchy() && this.hwg())
+        0 < this.k8g ? this.k8g -= e : (this.k8g = CommonDefine_1.MILLIONSECOND_PER_SECOND, this.J0g?.IsUiActiveInHierarchy() && this.hwg())
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, this.Og), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange, this.Og)

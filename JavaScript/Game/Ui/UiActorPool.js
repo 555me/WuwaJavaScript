@@ -165,7 +165,7 @@ class UiActorFactory {
     }
     async GetAsync(o, e, t = "js_undefined") {
         var r = this.mp.Empty ? this.a7() : this.mp.Pop(),
-            t = (r.IsValid || (r.Actor = await this.Zdr(t)), r.UiItem);
+            t = (r.IsValid || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pool", 16, "获取UiPoolActor对象失败, 未成功加载Actor", ["资源路径", o]), r.Actor = await this.Zdr(t)), r.UiItem);
         if (t) return e && t?.SetUIParent(e), t?.SetUIActive(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pool", 16, "获取UiPoolActor对象", ["资源路径", o]), r;
         Log_1.Log.CheckError() && Log_1.Log.Error("Pool", 16, "获取UiPoolActor对象失败, 未成功加载Actor", ["资源路径", o])
     }

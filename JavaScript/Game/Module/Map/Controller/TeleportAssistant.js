@@ -21,7 +21,7 @@ class TeleportAssistant extends ControllerAssistantBase_1.ControllerAssistantBas
         super(...arguments), this._Di = void 0, this.uDi = "", this.cDi = 0, this.mDi = !1, this.xK = !1, this.dDi = e => {
             ModelManager_1.ModelManager.MapModel.UnlockTeleports(e.BVn), ModelManager_1.ModelManager.GameModeModel.IsMulti && ModelManager_1.ModelManager.PlayerInfoModel.GetId() !== ModelManager_1.ModelManager.CreatureModel.GetWorldOwner() || this.CDi(e.BVn)
         }, this.gDi = () => {
-            LevelLoadingController_1.LevelLoadingController.CloseLoading(0, () => {
+            LevelLoadingController_1.LevelLoadingController.CloseLoading(0, "BlackScreenFadeOnPlotToWorldMap", () => {
                 EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BlackScreenFadeOnPlotToWorldMap)
             }, 1)
         }, this.hWe = e => {
@@ -29,7 +29,7 @@ class TeleportAssistant extends ControllerAssistantBase_1.ControllerAssistantBas
                 MarkType: 0,
                 MarkId: 0,
                 OpenFogId: this._Di.FogId
-            }, this._Di.ShowWorldMap ? (EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.WorldMapViewOpened, this.gDi), WorldMapController_1.WorldMapController.OpenView(2, !1, e)) : LevelLoadingController_1.LevelLoadingController.CloseLoading(0, () => {}, 1), this.uDi = void 0, this.cDi = void 0)
+            }, this._Di.ShowWorldMap ? (EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.WorldMapViewOpened, this.gDi), WorldMapController_1.WorldMapController.OpenView(2, !1, e)) : LevelLoadingController_1.LevelLoadingController.CloseLoading(0, "TeleportAssistant_PlotEnd", () => {}, 1), this.uDi = void 0, this.cDi = void 0)
         }, this.fDi = e => {
             e.toLowerCase() === GM_UNLOCK_ALL_TELEPORT && (this.mDi = !0)
         }
@@ -38,10 +38,10 @@ class TeleportAssistant extends ControllerAssistantBase_1.ControllerAssistantBas
         this._Di = void 0, this.uDi = void 0, this.cDi = void 0, this.mDi = void 0, this.xK = void 0
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(16609, this.dDi)
+        Net_1.Net.Register(16418, this.dDi)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(16609)
+        Net_1.Net.UnRegister(16418)
     }
     OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd, this.hWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnExecuteServerGm, this.fDi)
@@ -55,8 +55,8 @@ class TeleportAssistant extends ControllerAssistantBase_1.ControllerAssistantBas
     }
     async RequestTeleportData() {
         var e = Protocol_1.Aki.Protocol.cCs.create(),
-            e = await Net_1.Net.CallAsync(20939, e);
-        e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 21826) : ModelManager_1.ModelManager.MapModel.UnlockTeleports(e.BVn, !0))
+            e = await Net_1.Net.CallAsync(23502, e);
+        e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 15936) : ModelManager_1.ModelManager.MapModel.UnlockTeleports(e.BVn, !0))
     }
 }
 exports.TeleportAssistant = TeleportAssistant;

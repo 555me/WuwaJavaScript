@@ -22,7 +22,7 @@ const UE = require("ue"),
     MONTH_CARD_HELP_ID = 9;
 class MonthCardView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.z2i = void 0, this.Z2i = void 0, this.eFi = void 0, this.m3g = void 0, this.tFi = !1, this.dtt = () => {
+        super(...arguments), this.z2i = void 0, this.Z2i = void 0, this.eFi = void 0, this.D3g = void 0, this.tFi = !1, this.dtt = () => {
             HelpController_1.HelpController.OpenHelpById(MONTH_CARD_HELP_ID)
         }, this.oFi = () => {
             var e;
@@ -53,12 +53,12 @@ class MonthCardView extends UiTabViewBase_1.UiTabViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.m3g = new TotalTopUpPayAdditiveTagItem_1.TotalTopUpPayAdditiveTagItem;
-        var e = this.m3g.CreateByResourceIdAsync("UiItem_CumulativeRechargeScoreTag", this.GetItem(12)),
-            e = (this.G3a(), await Promise.all([ControllerHolder_1.ControllerHolder.PayGiftController.SendPayGiftInfoRequestAsync(), ControllerHolder_1.ControllerHolder.MonthCardController.RequestMonthCardData(), this.f3g(), e]), PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetIfNeedQueryProductInfoForce());
+        this.D3g = new TotalTopUpPayAdditiveTagItem_1.TotalTopUpPayAdditiveTagItem;
+        var e = this.D3g.CreateByResourceIdAsync("UiItem_CumulativeRechargeScoreTag", this.GetItem(12)),
+            e = (this.G3a(), await Promise.all([ControllerHolder_1.ControllerHolder.PayGiftController.SendPayGiftInfoRequestAsync(), ControllerHolder_1.ControllerHolder.MonthCardController.RequestMonthCardData(), this.U3g(), e]), PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetIfNeedQueryProductInfoForce());
         e && await ControllerHolder_1.ControllerHolder.PayGiftController.QueryPayGiftInfoAsync()
     }
-    async f3g() {
+    async U3g() {
         this.Z2i = new GetItemPanel, await this.Z2i.CreateByActorAsync(this.GetItem(5).GetOwner()), this.AddChild(this.Z2i), this.eFi = new GetItemPanel, await this.eFi.CreateByActorAsync(this.GetItem(6).GetOwner()), this.AddChild(this.eFi)
     }
     OnBeforeShow() {
@@ -68,7 +68,7 @@ class MonthCardView extends UiTabViewBase_1.UiTabViewBase {
         this.z2i = new ButtonAndTextItem_1.ButtonAndTextItem(this.GetItem(4)), this.z2i.BindCallback(this.oFi);
         var e = ModelManager_1.ModelManager.MonthCardModel.LocalOnceReward,
             t = ModelManager_1.ModelManager.MonthCardModel.LocalDailyReward;
-        this.Z2i.Refresh(e[0].ItemId, e[1]), this.eFi.Refresh(t[0].ItemId, t[1]), this.rFi(), this.iFi(), this.BV_(), this.GetText(9).ShowTextNew("MonthCardDes_1"), (this.GetTabBehavior(UiTabSequence_1.UiTabSequence)?.GetLevelSequencePlayer()).PlayLevelSequenceByName("Loop"), this.m3g.RefreshByGoodsId(PayShopDefine_1.MONTH_CARD_SHOP_ID)
+        this.Z2i.Refresh(e[0].ItemId, e[1]), this.eFi.Refresh(t[0].ItemId, t[1]), this.rFi(), this.iFi(), this.BV_(), this.GetText(9).ShowTextNew("MonthCardDes_1"), (this.GetTabBehavior(UiTabSequence_1.UiTabSequence)?.GetLevelSequencePlayer()).PlayLevelSequenceByName("Loop"), this.D3g.RefreshByGoodsId(PayShopDefine_1.MONTH_CARD_SHOP_ID)
     }
     G3a() {
         var e;
@@ -111,13 +111,13 @@ class MonthCardView extends UiTabViewBase_1.UiTabViewBase {
     }
     nFi() {
         var e = 0 <= ModelManager_1.ModelManager.MonthCardModel.GetRemainDays();
-        this.GetItem(0).SetUIActive(e), this.GetText(1).SetUIActive(e), e && this.GetText(1)?.SetText(ModelManager_1.ModelManager.MonthCardModel.GetRemainDayText("ec7172"))
+        this.GetItem(0).SetUIActive(e), this.GetText(1).SetUIActive(e), e && this.GetText(1)?.SetText(ModelManager_1.ModelManager.MonthCardModel.GetRemainDayText("f55e66"))
     }
     sFi() {
         var e = ModelManager_1.ModelManager.MonthCardModel.IsRemainDayInMaxLimit(),
             t = this.GetItem(8),
             i = this.GetItem(7);
-        e ? (this.tFi = !0, this.z2i.RefreshEnable(!0), this.z2i.SetActive(!0), i.SetUIActive(!0), t.SetUIActive(!1), this.m3g?.RefreshByGoodsId(PayShopDefine_1.MONTH_CARD_SHOP_ID)) : (this.tFi = !1, this.z2i.RefreshEnable(!1), this.z2i.SetActive(!1), i.SetUIActive(!1), t.SetUIActive(!0), this.m3g?.SetUiActive(!1))
+        e ? (this.tFi = !0, this.z2i.RefreshEnable(!0), this.z2i.SetActive(!0), i.SetUIActive(!0), t.SetUIActive(!1), this.D3g?.RefreshByGoodsId(PayShopDefine_1.MONTH_CARD_SHOP_ID)) : (this.tFi = !1, this.z2i.RefreshEnable(!1), this.z2i.SetActive(!1), i.SetUIActive(!1), t.SetUIActive(!0), this.D3g?.SetUiActive(!1))
     }
 }
 exports.MonthCardView = MonthCardView;

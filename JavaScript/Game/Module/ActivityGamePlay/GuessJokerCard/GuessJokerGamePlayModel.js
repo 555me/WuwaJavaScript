@@ -27,29 +27,29 @@ const Log_1 = require("../../../../Core/Common/Log"),
     GuessJokerUtils_1 = require("./GuessJokerUtils");
 class GuessJokerGamePlayModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.CLf = void 0, this.C_u = !1, this.IsExit = !1, this.nLf = void 0, this.m6g = void 0, this.f6g = void 0, this.yq = -1, this.Uzg = "", this.dFe = -1, this.IsFinish = !1, this.W2f = void 0, this.Q2f = void 0, this.rnu = new Map, this.RoundNumber = 0, this.qkt = [], this.FirstPlayerTurn = 1, this._Lf = 1, this.Q9o = void 0, this.Llg = void 0, this.ShowInitialNoPairTip = !0, this.pTg = new Map, this.YOg = void 0, this.hGg = void 0, this.lGg = void 0, this.L7g = new Map, this.IsShowAiCards = !1, this.OnPlotSequenceEnd = () => {
+        super(...arguments), this.CLf = void 0, this.C_u = !1, this.IsExit = !1, this.nLf = void 0, this.N8g = void 0, this.V8g = void 0, this.yq = -1, this.uzg = "", this.dFe = -1, this.IsFinish = !1, this.W2f = void 0, this.Q2f = void 0, this.rnu = new Map, this.RoundNumber = 0, this.qkt = [], this.FirstPlayerTurn = 1, this._Lf = 1, this.Q9o = void 0, this.Llg = void 0, this.ShowInitialNoPairTip = !0, this.pTg = new Map, this.YOg = void 0, this.hGg = void 0, this.lGg = void 0, this.i9g = new Map, this.IsShowAiCards = !1, this.OnPlotSequenceEnd = () => {
             this.GetGamePlayView() && this.OpenGamePlayView()
-        }, this.g6g = e => {
+        }, this.H8g = e => {
             this.CLf.Tick(e), this.Q9o?.Tick(e), this.Llg?.Tick(e)
-        }, this.C6g = e => {
-            this.p6g()
-        }, this.UNg = new Set, this.v6g = new Set
+        }, this.j8g = e => {
+            this.$8g()
+        }, this.KNg = new Set, this.W8g = new Set
     }
     OnInit() {
         var e = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerLevelList();
         return 0 === e.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJoker初始化失败：关卡配置表为空"), !1) : (this.yq = e[0].Id, !0)
     }
     OnClear() {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotSequenceEnd, this.OnPlotSequenceEnd), this.v6g.clear(), !0
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotSequenceEnd, this.OnPlotSequenceEnd), this.W8g.clear(), !0
     }
     InitGame() {
-        this.C_u = !0, this.rnu.clear(), this.L7g.clear()
+        this.C_u = !0, this.rnu.clear(), this.i9g.clear()
     }
     EnterGame(e, t, r) {
         ModelManager_1.ModelManager.SpringManorModel.ActivityData ? this.C_u ? Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJoker进入游戏失败：游戏已经开始") : (this.InitGame(), this.InitData(e, t, r), this.InitStateMachine(), this.ChangeState(1), this.EVu()) : Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJoker进入游戏失败：活动数据不存在")
     }
     NextRound() {
-        this.RoundNumber++, this.L7g.clear()
+        this.RoundNumber++, this.i9g.clear()
     }
     async RematchGame(e, t, r) {
         this.nLf && await this.CloseGamePlayViewAsync(), this.ClearData(), this.EnterGame(e, t, r)
@@ -67,7 +67,7 @@ class GuessJokerGamePlayModel extends ModelBase_1.ModelBase {
         return this.C_u
     }
     InitData(e, t, r) {
-        this.yq = t, this.Uzg = r;
+        this.yq = t, this.uzg = r;
         r = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerLevelById(t);
         if (r) {
             if (this.dFe = r.AiRole, Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "GuessJoker初始化Npc roleId", ["levelId", t], ["RoleId", this.dFe]), e.xXm && e.xXm.Yru) {
@@ -88,7 +88,7 @@ class GuessJokerGamePlayModel extends ModelBase_1.ModelBase {
             e = r.InitHP;
             this.W2f = new GuessJokerRoleData_1.GuessJokerRoleData(1, e), this.Q2f = new GuessJokerRoleData_1.GuessJokerRoleData(0, e);
             r = ModelManager_1.ModelManager.SpringManorModel.ActivityData.GetGuessJokerGameData(this.yq);
-            this.IsFinish = r?.FirstPass ?? !1, this.ShowInitialNoPairTip = !this.w7g(1) || !this.w7g(0)
+            this.IsFinish = r?.FirstPass ?? !1, this.ShowInitialNoPairTip = !this.r9g(1) || !this.r9g(0)
         } else Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJoker初始化数据失败：关卡配置不存在", ["levelId", t])
     }
     GetBlankCardData() {
@@ -104,13 +104,13 @@ class GuessJokerGamePlayModel extends ModelBase_1.ModelBase {
         for (const t of e) this.rnu.get(t) && this.rnu.delete(t)
     }
     ClearData() {
-        this.C_u = !1, this.IsExit = !1, this.rnu.clear(), this.Q9o?.Destroy(), this.Q9o = void 0, this.Llg?.Destroy(), this.Llg = void 0, this._1o(), this.W2f = void 0, this.Q2f = void 0, this.ShowInitialNoPairTip = !0, this.dFe = -1, this.Uzg = "", this.pTg.clear(), this.YOg?.Clear(), this.YOg = void 0, this.hGg = void 0, this.lGg = void 0, this.CLf = void 0
+        this.C_u = !1, this.IsExit = !1, this.rnu.clear(), this.Q9o?.Destroy(), this.Q9o = void 0, this.Llg?.Destroy(), this.Llg = void 0, this._1o(), this.W2f = void 0, this.Q2f = void 0, this.ShowInitialNoPairTip = !0, this.dFe = -1, this.uzg = "", this.pTg.clear(), this.YOg?.Clear(), this.YOg = void 0, this.hGg = void 0, this.lGg = void 0, this.CLf = void 0
     }
     EVu() {
-        this.m6g && this._1o(), this.m6g = TimerSystem_1.GameplayTimerSystem.Forever(this.g6g, TimerSystem_1.MIN_TIME)
+        this.N8g && this._1o(), this.N8g = TimerSystem_1.GameplayTimerSystem.Forever(this.H8g, TimerSystem_1.MIN_TIME)
     }
     _1o() {
-        TimerSystem_1.GameplayTimerSystem.Has(this.m6g) && (TimerSystem_1.GameplayTimerSystem.Remove(this.m6g), this.m6g = void 0), TimerSystem_1.GameplayTimerSystem.Has(this.f6g) && (TimerSystem_1.GameplayTimerSystem.Remove(this.f6g), this.f6g = void 0)
+        TimerSystem_1.GameplayTimerSystem.Has(this.N8g) && (TimerSystem_1.GameplayTimerSystem.Remove(this.N8g), this.N8g = void 0), TimerSystem_1.GameplayTimerSystem.Has(this.V8g) && (TimerSystem_1.GameplayTimerSystem.Remove(this.V8g), this.V8g = void 0)
     }
     InitStateMachine() {
         this.CLf = new GuessJokerStageFsm_1.GuessJokerStageFsm, this.CLf.Init()
@@ -152,7 +152,7 @@ class GuessJokerGamePlayModel extends ModelBase_1.ModelBase {
         var e = [...this.qkt];
         return this.qkt.length = 0, e
     }
-    w7g(e) {
+    r9g(e) {
         var e = this.GetHandCardsByPlayer(e),
             t = new Set;
         for (const s of e) {
@@ -241,10 +241,10 @@ class GuessJokerGamePlayModel extends ModelBase_1.ModelBase {
         return e ? e.AiCardSkill : -1
     }
     MarkRoundStartTipShown(e) {
-        this.L7g.set(e, !0)
+        this.i9g.set(e, !0)
     }
     HasShownRoundStartTip(e) {
-        return !0 === this.L7g.get(e)
+        return !0 === this.i9g.get(e)
     }
     IsInFirstTutorial() {
         var e;
@@ -256,8 +256,8 @@ class GuessJokerGamePlayModel extends ModelBase_1.ModelBase {
     EnterNpcPokerState(e) {
         e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
         if (!e || !e.Entity) return !1;
-        e.Entity.GetComponent(110)?.SyncLinkGameplayAnimBlueprint(2);
-        var t = e.Entity.GetComponent(48);
+        e.Entity.GetComponent(112)?.SyncLinkGameplayAnimBlueprint(2);
+        var t = e.Entity.GetComponent(50);
         if (!t) return !1;
         t.IsRegionMoveMode = !0;
         t = e.Entity.GetComponent(3)?.Actor?.Mesh;
@@ -333,28 +333,28 @@ class GuessJokerGamePlayModel extends ModelBase_1.ModelBase {
             if (s.NpcId === e || s.ChairId === e) {
                 t = s.ChairId, r = s.NpcId;
                 break
-            } 0 === t || 0 === r || (this.v6g.add(r), this.f6g) || (this.f6g = TimerSystem_1.GameplayTimerSystem.Forever(this.C6g, TimerSystem_1.MIN_TIME))
+            } 0 === t || 0 === r || (this.W8g.add(r), this.V8g) || (this.V8g = TimerSystem_1.GameplayTimerSystem.Forever(this.j8g, TimerSystem_1.MIN_TIME))
     }
-    p6g() {
-        if (0 !== this.v6g.size) {
-            for (const t of this.v6g) {
+    $8g() {
+        if (0 !== this.W8g.size) {
+            for (const t of this.W8g) {
                 var e = ConfigManager_1.ConfigManager.GuessJokerConfig.GetNpcAndChairMatchInfo().find(e => e.NpcId === t)?.ChairId ?? 0;
-                e ? this.y6g(t) && this.S6g(e) && (this.GuessJokerDoSitDown(t, e), this.v6g.delete(t)) : this.v6g.delete(t)
+                e ? this.K8g(t) && this.Q8g(e) && (this.GuessJokerDoSitDown(t, e), this.W8g.delete(t)) : this.W8g.delete(t)
             }
-            0 === this.v6g.size && this.f6g && TimerSystem_1.GameplayTimerSystem.Has(this.f6g) && (TimerSystem_1.GameplayTimerSystem.Remove(this.f6g), this.f6g = void 0)
+            0 === this.W8g.size && this.V8g && TimerSystem_1.GameplayTimerSystem.Has(this.V8g) && (TimerSystem_1.GameplayTimerSystem.Remove(this.V8g), this.V8g = void 0)
         }
     }
-    y6g(e) {
+    K8g(e) {
         e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)?.Entity;
-        return !!e && !!e?.GetComponent(98)
+        return !!e && !!e?.GetComponent(100)
     }
-    S6g(e) {
+    Q8g(e) {
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)?.Entity;
-        return !!e && !!(e = e.GetComponent(210)) && !(!(e = e.GetSubEntityInteractLogicController()) || !e.IsSceneInteractionLoadCompleted())
+        return !!e && !!(e = e.GetComponent(212)) && !(!(e = e.GetSubEntityInteractLogicController()) || !e.IsSceneInteractionLoadCompleted())
     }
     GuessJokerDoSitDown(e, t) {
         var r, s, i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)?.Entity;
-        i && (r = i?.GetComponent(98), t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)?.Entity, r) && t && (s = t.GetComponent(210)?.GetSubEntityInteractLogicController()) && s.IsSceneInteractionLoadCompleted() && (s?.Possess(i), s?.IgnoreCollision(), r.DoSitDownAction(t), (s = i.GetComponent(188)?.MainAnimInstance)?.LogicParams && (s.LogicParams.SitDownType = 1, s.LogicParams.bSitDown = !0), this.EnterNpcPokerState(e))
+        i && (r = i?.GetComponent(100), t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)?.Entity, r) && t && (s = t.GetComponent(212)?.GetSubEntityInteractLogicController()) && s.IsSceneInteractionLoadCompleted() && (s?.Possess(i), s?.IgnoreCollision(), r.DoSitDownAction(t), (s = i.GetComponent(190)?.MainAnimInstance)?.LogicParams && (s.LogicParams.SitDownType = 1, s.LogicParams.bSitDown = !0), this.EnterNpcPokerState(e))
     }
     GetAllGuessJokerNpcIds() {
         var e = [];
@@ -376,21 +376,21 @@ class GuessJokerGamePlayModel extends ModelBase_1.ModelBase {
         for (const e of this.GetAllGuessJokerNpcIds()) this.HideGuessJokerNpc(e)
     }
     ShowAllGuessJokerNpc() {
-        for (const e of this.GetAllGuessJokerNpcIds()) this.wFg(e)
+        for (const e of this.GetAllGuessJokerNpcIds()) this.jFg(e)
     }
     ShowOnlyGuessJokerNpc(e) {
-        for (const t of this.GetAllGuessJokerNpcIds()) t === e ? this.wFg(t) : this.HideGuessJokerNpc(t)
+        for (const t of this.GetAllGuessJokerNpcIds()) t === e ? this.jFg(t) : this.HideGuessJokerNpc(t)
     }
     HideGuessJokerNpc(e) {
         var t;
-        this.UNg.has(e) || this.GetAllGuessJokerNpcIds().includes(e) && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e))?.Valid && t.Entity && (CreatureController_1.CreatureController.SetEntityEnable(t.Entity, !1, "[GuessJoker] 隐藏猜鬼牌NPC"), this.UNg.add(e))
+        this.KNg.has(e) || this.GetAllGuessJokerNpcIds().includes(e) && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e))?.Valid && t.Entity && (CreatureController_1.CreatureController.SetEntityEnable(t.Entity, !1, "[GuessJoker] 隐藏猜鬼牌NPC"), this.KNg.add(e))
     }
-    wFg(e) {
+    jFg(e) {
         var t;
-        this.UNg.has(e) && ((t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e))?.Valid && t.Entity && CreatureController_1.CreatureController.SetEntityEnable(t.Entity, !0, "[GuessJoker] 显示猜鬼牌NPC"), this.UNg.delete(e))
+        this.KNg.has(e) && ((t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e))?.Valid && t.Entity && CreatureController_1.CreatureController.SetEntityEnable(t.Entity, !0, "[GuessJoker] 显示猜鬼牌NPC"), this.KNg.delete(e))
     }
     ClearHideJokerNpcRecord(e) {
-        this.UNg.delete(e)
+        this.KNg.delete(e)
     }
     async OpenSelectRoleView(e = 0) {
         ModelManager_1.ModelManager.SpringManorModel.ActivityData && (await UiManager_1.UiManager.OpenViewAsync("GuessJokerSelectRoleView", 0 === e ? this.yq : e), this.ShowAllGuessJokerNpc())
@@ -437,7 +437,7 @@ class GuessJokerGamePlayModel extends ModelBase_1.ModelBase {
     }
     GuessJokerExitSaveReport() {
         var e, t, r;
-        this.C_u && ((e = new LogReportDefine_1.GuessJokerExitSaveReport).i_level_id = this.yq, e.s_trace_id = this.Uzg, e.i_turn_id = this.RoundNumber, t = this.GetRoleData(0)?.GetHp() ?? 0, r = this.GetRoleData(1)?.GetHp() ?? 0, e.i_role_hp = t, e.i_enemy_hp = r, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e))
+        this.C_u && ((e = new LogReportDefine_1.GuessJokerExitSaveReport).i_level_id = this.yq, e.s_trace_id = this.uzg, e.i_turn_id = this.RoundNumber, t = this.GetRoleData(0)?.GetHp() ?? 0, r = this.GetRoleData(1)?.GetHp() ?? 0, e.i_role_hp = t, e.i_enemy_hp = r, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e))
     }
 }
 exports.GuessJokerGamePlayModel = GuessJokerGamePlayModel;

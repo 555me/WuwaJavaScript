@@ -38,7 +38,7 @@ exports.RouletteExploreSkillController = RouletteExploreSkillController, (_a = R
     ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.OpenMusicPlayerView()
 }, RouletteExploreSkillController.IGf = (l, e) => {
     PhantomInteractController_1.PhantomInteractController.OpenPhantomVisionSummonView(l, e)
-}, RouletteExploreSkillController.sPg = () => {
+}, RouletteExploreSkillController.oPg = () => {
     ControllerHolder_1.ControllerHolder.MotorcycleDevelopController.OpenMotorTechTreeSwitchView()
 }, RouletteExploreSkillController.XGm = new Map([
     [210013, _a.YGm],
@@ -54,6 +54,6 @@ exports.RouletteExploreSkillController = RouletteExploreSkillController, (_a = R
     [800003, _a.cBf],
     [2100081, _a.IGf],
     [10001012, _a.IGf],
-    [10001100, _a.sPg]
+    [10001100, _a.oPg]
 ]);
 //# sourceMappingURL=RouletteExploreSkillController.js.map

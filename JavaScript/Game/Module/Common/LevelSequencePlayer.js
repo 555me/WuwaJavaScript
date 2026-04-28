@@ -15,7 +15,9 @@ class SequenceData {
 }
 class LevelSequencePlayer {
     constructor(e) {
-        this.Kxt = new Map, this.Qxt = void 0, this.Xxt = void 0, this.$xt = void 0, this.Yxt = void 0, this.Jxt = void 0, this.zxt = new Map, this.Xxt = e, this.Qxt = e.GetOwner()
+        this.Kxt = new Map, this.Qxt = void 0, this.Xxt = void 0, this.$xt = void 0, this.Yxt = void 0, this.Jxt = void 0, this.zxt = new Map, this.H_r = () => {
+            this.Clear()
+        }, this.Xxt = e, this.Qxt = e.GetOwner(), this.Qxt.OnPreDestroyed.Add(this.H_r)
     }
     BindSequenceCloseEvent(e, t = !1) {
         t && this.$xt && (this.$xt.length = 0), this.$xt || (this.$xt = new Array), this.$xt.push(e)
@@ -27,17 +29,15 @@ class LevelSequencePlayer {
         this.Jxt && (this.StopSequenceByKey(this.Jxt, e, t), this.Jxt = void 0)
     }
     StopSequenceByKey(e, t = !1, i = !1) {
-        i && this.EndSequenceLastFrame(e);
-        i = this.zxt.get(e), i && (i.NeedFinishEvent = t), i = this.Kxt.get(e);
-        i?.IsValid() ? i.TryStop() : this.vxe(e)
+        this.IsValid() && (i && this.EndSequenceLastFrame(e), (i = this.zxt.get(e)) && (i.NeedFinishEvent = t), (i = this.Kxt.get(e))?.IsValid() ? i.TryStop() : this.vxe(e))
     }
     ReplaySequenceByKey(e) {
-        var t, i = this.zxt.get(e);
-        i && this.Kxt.get(e) && (t = this.Qxt.GetSequencePlayerByKey(e))?.IsValid() && (t = t.SequencePlayer)?.IsValid() && (t.IsStopped() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 10, "UI动画播放重播时已结束,重新调用播放逻辑", ["节点", this.Xxt.GetDisplayName()], ["关卡序列", e]), this.PlayLevelSequenceByName(e, i.IsBlock)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 10, "UI动画播放重播时在持续,修改播放帧", ["节点", this.Xxt.GetDisplayName()], ["关卡序列", e]), this.Qxt.SequenceJumpToSecondByKey(e, new UE.FrameTime)))
+        var t, i;
+        this.IsValid() && (t = this.zxt.get(e)) && this.Kxt.get(e) && (i = this.Qxt.GetSequencePlayerByKey(e))?.IsValid() && (i = i.SequencePlayer)?.IsValid() && (i.IsStopped() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 10, "UI动画播放重播时已结束,重新调用播放逻辑", ["节点", this.Xxt.GetDisplayName()], ["关卡序列", e]), this.PlayLevelSequenceByName(e, t.IsBlock)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 10, "UI动画播放重播时在持续,修改播放帧", ["节点", this.Xxt.GetDisplayName()], ["关卡序列", e]), this.Qxt.SequenceJumpToSecondByKey(e, new UE.FrameTime)))
     }
     SequenceJumpToStartWhenPlaying(e) {
-        var t = this.Qxt.GetSequencePlayerByKey(e);
-        t?.IsValid() && (t = t.SequencePlayer)?.IsValid() && !t.IsStopped() && this.Qxt.SequenceJumpToSecondByKey(e, new UE.FrameTime)
+        var t;
+        this.IsValid() && (t = this.Qxt.GetSequencePlayerByKey(e))?.IsValid() && (t = t.SequencePlayer)?.IsValid() && !t.IsStopped() && this.Qxt.SequenceJumpToSecondByKey(e, new UE.FrameTime)
     }
     ChangePlaybackDirection(e) {
         this.zxt.get(e) && this.Kxt.get(e) && void 0 !== (e = this.Qxt.GetSequencePlayerByKey(e)) && e.IsValid() && void 0 !== (e = e.GetSequencePlayer()) && e.IsValid() && e.ChangePlaybackDirection()
@@ -47,17 +47,17 @@ class LevelSequencePlayer {
     }
     PauseSequence() {
         var e;
-        this.Jxt && ((e = this.Zxt(this.Jxt)) ? e.SequencePlayer.Pause() : (e = this.Kxt.get(this.Jxt)) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "异步加载暂停关卡序列", ["停止节点", this.Xxt.GetDisplayName()], ["关卡序列", this.Jxt]), e.TryStop()))
+        this.IsValid() && this.Jxt && ((e = this.Zxt(this.Jxt)) ? e.SequencePlayer.Pause() : (e = this.Kxt.get(this.Jxt)) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "异步加载暂停关卡序列", ["停止节点", this.Xxt.GetDisplayName()], ["关卡序列", this.Jxt]), e.TryStop()))
     }
     ResumeSequence() {
         var e;
-        this.Jxt && ((e = this.Zxt(this.Jxt)) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "恢复关卡序列动画", ["停止节点", this.Xxt.GetDisplayName()], ["关卡序列", this.Jxt]), e.SequencePlayer.Play()) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "异步恢复关卡序列动画", ["停止节点", this.Xxt.GetDisplayName()], ["关卡序列", this.Jxt]), this.Kxt.get(this.Jxt).ExecutePlay()))
+        this.IsValid() && this.Jxt && ((e = this.Zxt(this.Jxt)) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "恢复关卡序列动画", ["停止节点", this.Xxt.GetDisplayName()], ["关卡序列", this.Jxt]), e.SequencePlayer.Play()) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "异步恢复关卡序列动画", ["停止节点", this.Xxt.GetDisplayName()], ["关卡序列", this.Jxt]), this.Kxt.get(this.Jxt).ExecutePlay()))
     }
     Clear() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 10, "关卡序列动画 Clear", ["节点名称", this.Xxt.GetDisplayName()]);
+        this.Xxt && Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 10, "关卡序列动画 Clear", ["节点名称", this.Xxt.GetDisplayName()]);
         for (const e of this.Kxt.values()) e.OnStop.Unbind();
         for (const t of this.zxt.keys()) this.vxe(t);
-        this.Kxt.clear(), this.zxt.clear(), LevelSequencePlayer.ewt.delete(this), this.Qxt?.ClearAllSequence(), this.Qxt = void 0, this.Xxt = void 0
+        this.Kxt.clear(), this.zxt.clear(), LevelSequencePlayer.ewt.delete(this), this.Qxt?.ClearAllSequence(), this.Qxt?.OnPreDestroyed.Remove(this.H_r), this.Qxt = void 0, this.Xxt = void 0
     }
     StopPlayingSequence(e = !1, t = !0) {
         for (const i of this.zxt.keys()) this.StopSequenceByKey(i, e, t)
@@ -67,7 +67,7 @@ class LevelSequencePlayer {
     }
     EndSequenceLastFrame(e) {
         var t;
-        this.Qxt.GetUIItem().LevelSequences.Get(e) && (t = this.Zxt(e)) && this.Qxt.SequenceJumpToSecondByKey(e, t.SequencePlayer.GetDuration().Time)
+        this.IsValid() && this.Qxt.GetUIItem().LevelSequences.Get(e) && (t = this.Zxt(e)) && this.Qxt.SequenceJumpToSecondByKey(e, t.SequencePlayer.GetDuration().Time)
     }
     CheckSeqActorIsSeqPlaying(e) {
         e = this.Zxt(e);
@@ -95,20 +95,20 @@ class LevelSequencePlayer {
         this.PlaySequencePurely(e, i, s, t, h, r), await t?.Promise
     }
     PlaySequencePurely(e, t = !1, i = !1, s = void 0, h = void 0, r = !1) {
-        var n = this.GetSequencePlayContext(e),
-            o = this.Xxt.displayName,
-            t = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 10, "播放的关卡序列", ["播放节点", o], ["关卡序列", e]), this.Jxt = e, new SequenceData(e, t, o, s));
-        this.zxt.set(e, t), LevelSequencePlayer.ewt.add(this), LevelSequencePlayer.iwt ? (this.owt(e), this.vxe(e)) : n ? (n.bReverse = i, void 0 !== h && (n.PlayInfo.PlaySetting.PlayRate = h), n.bJumpToLastFrame = r, n.ExecutePlay(), this.owt(e)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 10, "关卡序列不存在", ["播放节点", o], ["关卡序列", e]), this.vxe(e))
+        var n, o;
+        this.IsValid() ? (n = this.GetSequencePlayContext(e), o = this.Xxt.displayName, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 10, "播放的关卡序列", ["播放节点", o], ["关卡序列", e]), this.Jxt = e, t = new SequenceData(e, t, o, s), this.zxt.set(e, t), LevelSequencePlayer.ewt.add(this), LevelSequencePlayer.iwt ? (this.owt(e), this.vxe(e)) : n ? (n.bReverse = i, void 0 !== h && (n.PlayInfo.PlaySetting.PlayRate = h), n.bJumpToLastFrame = r, n.ExecutePlay(), this.owt(e)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 10, "关卡序列不存在", ["播放节点", o], ["关卡序列", e]), this.vxe(e))) : s?.SetResult(!1)
     }
-    GetSequencePlayContext(e) {
-        let t = this.Kxt.get(e);
-        if (!t) {
-            if (!(t = this.Qxt.GetSequencePlayContextOfKey(e))) return;
-            t.bIsAsync = !1, t.OnStop.Bind(() => {
-                this.vxe(e)
-            }), this.Kxt.set(e, t)
+    GetSequencePlayContext(t) {
+        if (this.IsValid()) {
+            let e = this.Kxt.get(t);
+            if (!e) {
+                if (!(e = this.Qxt.GetSequencePlayContextOfKey(t))) return;
+                e.bIsAsync = !1, e.OnStop.Bind(() => {
+                    this.vxe(t)
+                }), this.Kxt.set(t, e)
+            }
+            return e
         }
-        return t
     }
     GetCurrentStopPromise(e) {
         return this.zxt.get(e)?.StopPromise

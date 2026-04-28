@@ -37,14 +37,14 @@ class PatrolMovePointsLogic {
     GetNextPoint() {
         let t = 0;
         var i;
-        return this.szo ? this.azo ? t = (this.TargetIndex + 1) % this.MovePoint.length : this.ooe ? 0 === this.TargetIndex ? (this.ooe = !1, t = 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 50, "往返式巡逻：回到起点", ["PbDataID", this.Hte.CreatureData.GetPbDataId()]), (i = Protocol_1.Aki.Protocol.Jes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), i.V4n = !0, Net_1.Net.Call(20671, i, () => {})) : t = this.TargetIndex - 1 : this.TargetIndex === this.MovePoint.length - 1 ? (this.ooe = !0, t = this.MovePoint.length - 2, Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 50, "往返式巡逻：走到终点", ["PbDataID", this.Hte.CreatureData.GetPbDataId()]), (i = Protocol_1.Aki.Protocol.Jes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), i.V4n = !1, Net_1.Net.Call(20671, i, () => {})) : t = this.TargetIndex + 1 : t = this.TargetIndex + 1, t
+        return this.szo ? this.azo ? t = (this.TargetIndex + 1) % this.MovePoint.length : this.ooe ? 0 === this.TargetIndex ? (this.ooe = !1, t = 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 50, "往返式巡逻：回到起点", ["PbDataID", this.Hte.CreatureData.GetPbDataId()]), (i = Protocol_1.Aki.Protocol.Jes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), i.V4n = !0, Net_1.Net.Call(16211, i, () => {})) : t = this.TargetIndex - 1 : this.TargetIndex === this.MovePoint.length - 1 ? (this.ooe = !0, t = this.MovePoint.length - 2, Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 50, "往返式巡逻：走到终点", ["PbDataID", this.Hte.CreatureData.GetPbDataId()]), (i = Protocol_1.Aki.Protocol.Jes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), i.V4n = !1, Net_1.Net.Call(16211, i, () => {})) : t = this.TargetIndex + 1 : t = this.TargetIndex + 1, t
     }
     OnArriveMovePoint() {
         var t = this.TargetPoint; - 1 !== t?.Index && (t?.Actions && 0 < t.Actions.length && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(t.Actions, LevelGeneralContextDefine_1.EntityContext.Create(this.Hte.Entity.Id)), t?.Callback && t.Callback(), t?.IsHide) && this.czo(t)
     }
     czo(t) {
         this.Hte.SkeletalMesh?.SetVisibility(!t.IsHide);
-        var i, e = this.Hte.Entity.GetComponent(218);
+        var i, e = this.Hte.Entity.GetComponent(220);
         e && (i = -841499802, t.IsHide ? e.HasTag(i) || e.AddTag(i) : e.HasTag(i) && e.RemoveTag(i))
     }
     UpdatePreIndex() {

@@ -28,7 +28,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     QuestTypeDefine_1 = require("./Quest/QuestTypeDefine");
 class QuestNewModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.eno = void 0, this.tno = void 0, this.ino = void 0, this.FinishedMainQuests = [], this.nVa = void 0, this.OF1 = void 0, this.j7u = new Set, this.TH1 = void 0, this.ono = void 0, this.rno = void 0, this.sno = void 0, this.CurShowUpdateTipsQuest = void 0, this.bH1 = 0, this.ano = void 0, this.ActivityIdsByQuestId = void 0, this.ActivityStatesByQuestId = new Map, this.IsServerNotifyEnd = !1, this.ServerNotifyEndQuestId = 0, this.IsLackQuestVideoResource = !1, this.QuestVideoResourceDownloadFinished = !1, this.Zpi = e => {
+        super(...arguments), this.eno = void 0, this.tno = void 0, this.ino = void 0, this.FinishedMainQuests = [], this.nVa = void 0, this.OF1 = void 0, this.j7u = new Set, this.TH1 = void 0, this.ono = void 0, this.rno = void 0, this.sno = void 0, this.CurShowUpdateTipsQuest = void 0, this.bH1 = 0, this.ano = void 0, this.ActivityIdsByQuestId = void 0, this.ActivityStatesByQuestId = new Map, this.IsServerNotifyEnd = !1, this.ServerNotifyEndQuestId = 0, this.IsLackQuestVideoResource = !1, this.QuestVideoResourceDownloadFinished = !1, this.QuestIdToExternalAddedQuestMarkId = void 0, this.Zpi = e => {
             for (const t of JSON.parse(e).Quests) this.ono.set(t.Id, t), t.Tree && GeneralLogicTreeConfigUtil_1.GeneralLogicTreeConfigUtil.InitBehaviorNodeConfig(this.rno, t.Id, t.Tree)
         }, this.SortQuestInView = (e, t) => {
             var i = [];
@@ -43,14 +43,14 @@ class QuestNewModel extends ModelBase_1.ModelBase {
         }, this.OKm = new Map
     }
     OnInit() {
-        return this.eno = new Map, this.tno = new Map, this.ino = new Map, this.nVa = new Map, this.OF1 = new Map, this.TH1 = new Map, this.ono = new Map, this.rno = new Map, this.ano = new Map, this.ActivityIdsByQuestId = new Map, this.ActivityStatesByQuestId = new Map, this.FinishedMainQuests = [], this.InitQuestConfig(), this.SetActivityStates(), PublicUtil_1.PublicUtil.RegisterEditorLocalConfig(), !0
+        return this.eno = new Map, this.tno = new Map, this.ino = new Map, this.nVa = new Map, this.OF1 = new Map, this.TH1 = new Map, this.ono = new Map, this.rno = new Map, this.ano = new Map, this.ActivityIdsByQuestId = new Map, this.ActivityStatesByQuestId = new Map, this.FinishedMainQuests = [], this.QuestIdToExternalAddedQuestMarkId = new Map, this.InitQuestConfig(), this.SetActivityStates(), PublicUtil_1.PublicUtil.RegisterEditorLocalConfig(), !0
     }
     OnClear() {
         if (this.eno) {
             for (var [, e] of this.eno) e.Destroy();
             this.eno.clear(), this.eno = void 0
         }
-        return this.sno = void 0, this.ono?.clear(), this.ono = void 0, this.rno?.clear(), this.rno = void 0, this.tno?.clear(), this.tno = void 0, this.ino?.clear(), this.ino = void 0, this.nVa?.clear(), this.nVa = void 0, this.OF1?.clear(), this.OF1 = void 0, this.TH1?.clear(), this.TH1 = void 0, this.ActivityIdsByQuestId?.clear(), this.ActivityIdsByQuestId = void 0, this.ActivityStatesByQuestId?.clear(), this.IsServerNotifyEnd = !1, this.ServerNotifyEndQuestId = 0, this.FinishedMainQuests = [], !0
+        return this.sno = void 0, this.ono?.clear(), this.ono = void 0, this.rno?.clear(), this.rno = void 0, this.tno?.clear(), this.tno = void 0, this.ino?.clear(), this.ino = void 0, this.nVa?.clear(), this.nVa = void 0, this.OF1?.clear(), this.OF1 = void 0, this.TH1?.clear(), this.TH1 = void 0, this.ActivityIdsByQuestId?.clear(), this.ActivityIdsByQuestId = void 0, this.ActivityStatesByQuestId?.clear(), this.IsServerNotifyEnd = !1, this.ServerNotifyEndQuestId = 0, this.FinishedMainQuests = [], this.QuestIdToExternalAddedQuestMarkId?.clear(), !0
     }
     OnLeaveLevel() {
         return !0
@@ -205,6 +205,11 @@ class QuestNewModel extends ModelBase_1.ModelBase {
         for ([, t] of this.eno) t.Type === e && i.push(t);
         return i
     }
+    GetQuestsByState(e) {
+        var t, i = [];
+        for ([, t] of this.eno) this.GetQuestState(t.Id) === e && i.push(t);
+        return i
+    }
     GetQuestsByTypeAndSubType(e, t) {
         var i, r = [];
         for ([, i] of this.eno) i.Type === e && i.SubType === t && r.push(i);
@@ -219,6 +224,10 @@ class QuestNewModel extends ModelBase_1.ModelBase {
     GetQuestName(e) {
         e = this.GetQuest(e);
         return e ? e.Name : ""
+    }
+    GetQuestNameFromConfig(e) {
+        e = this.GetQuestConfig(e);
+        return e ? PublicUtil_1.PublicUtil.GetConfigTextByKey(e.TidName) : ""
     }
     SetQuestStageName(e, t) {
         e = this.GetQuest(e);
@@ -235,6 +244,10 @@ class QuestNewModel extends ModelBase_1.ModelBase {
     GetQuestDetails(e) {
         e = this.GetQuest(e);
         return e ? e.QuestDescribe : ""
+    }
+    GetQuestDetailsFromConfig(e) {
+        e = this.GetQuestConfig(e);
+        return e ? PublicUtil_1.PublicUtil.GetConfigTextByKey(e.TidDesc) : ""
     }
     GetShowQuestConditionDescribe(e) {
         e = this.GetQuest(e);
@@ -312,6 +325,10 @@ class QuestNewModel extends ModelBase_1.ModelBase {
             let e = void 0;
             return t.IsSuspend() ? e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_IconOccupy") : t.IsQuestCanPreShow() ? e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_FuncLock") : t.IsQuestHasRecommendPreQuest() ? e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_ComExclamation") : t.HasRefOccupiedEntity() && (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_IconOccupy")), e
         }
+    }
+    IsQuestUnlock(e) {
+        e = this.GetQuest(e);
+        return !!e && !(e.IsSuspend() || e.IsQuestCanPreShow() || e.IsQuestHasRecommendPreQuest() || e.HasRefOccupiedEntity())
     }
     GetQuestSpecialState(e) {
         let t = void 0;

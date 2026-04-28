@@ -71,7 +71,7 @@ class DigitalScreenaView extends UiTickViewBase_1.UiTickViewBase {
         this.GetText(1)?.SetText(this.xpa), this.GetText(2)?.SetText(this.wpa), this.wZi = this.wZi + 1, this.wZi >= ModelManager_1.ModelManager.DigitalScreenModel.Size || (this.Apa = 0 === ModelManager_1.ModelManager.DigitalScreenModel.ContentPos[this.wZi] ? 0 : 1, this.bpa = this.xXt, this.v6t = this.xpa, this.E6t = this.wpa, this.qpa = "<size=" + ModelManager_1.ModelManager.DigitalScreenModel.Font[this.wZi].toString() + ">", this.VZi(this.Dga, this.Dga + ModelManager_1.ModelManager.DigitalScreenModel.TextLength[this.wZi], ModelManager_1.ModelManager.DigitalScreenModel.DuringTimes[this.wZi], 0), this.oeo())
     }
     async OnBeforeHideAsync() {
-        this.OpenParam?.FadeBeforeHide && await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(0, 3)
+        this.OpenParam?.FadeBeforeHide && await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(0, 3, "DigitalScreenaView_OnBeforeHide")
     }
     OnBeforeDestroy() {
         this.Uv1 && ((0, puerts_1.releaseManualReleaseDelegate)(this.Dv1), this.Uv1 = void 0)

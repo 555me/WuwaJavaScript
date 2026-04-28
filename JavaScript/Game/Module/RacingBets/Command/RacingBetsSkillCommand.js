@@ -15,8 +15,15 @@ class RacingBetsSkillCommand extends RacingBetsCommandBase_1.RacingBetsCommandBa
         this.zFc = e
     }
     async OnExecute() {
-        var e = new CustomPromise_1.CustomPromise;
-        UiManager_1.UiManager.OpenView("RacingBetsDangoSkillTip", [this.zFc.Kz_, e]), 2 !== DangoManager_1.DangoManager.GetDangoData(this.zFc.Kz_).GetSkillEffectConfig()?.TrigggerPerformance && await ChessController_1.ChessController.ChessItemPerformAsync(this.zFc.Kz_, 2), await e.Promise
+        var e = new CustomPromise_1.CustomPromise,
+            i = DangoManager_1.DangoManager.GetDangoData(this.zFc.Kz_),
+            i = (1 === i.DangoConfig.Type ? UiManager_1.UiManager.OpenView("RacingBetsSpecialTip", [this.zFc.Kz_, this.zFc.r5n, e]) : UiManager_1.UiManager.OpenView("RacingBetsDangoSkillTip", [this.zFc.Kz_, e]), i.GetSkillEffectConfig());
+        if (i?.NeedPerformance && this.zFc.Mws) {
+            i = i.PerformanceType;
+            if (0 === i) return;
+            await ChessController_1.ChessController.ChessItemPerformAsync(this.zFc.Kz_, i)
+        }
+        await e.Promise
     }
     LogInfo() {
         return "RacingBetsSkillCommand"

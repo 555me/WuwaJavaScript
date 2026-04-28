@@ -28,7 +28,7 @@ const UE = require("ue"),
     childType = 17;
 class BreakWeaknessPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.SPe = void 0, this.jma = new Vector2D_1.Vector2D, this.Wvf = void 0, this.rdg = void 0, this.Xte = void 0, this.ldt = [], this.Qvf = void 0, this.Qtt = void 0, this._at = void 0, this.uat = void 0, this.cat = void 0, this.mat = !0, this.Kvf = !0, this.Xvf = void 0, this.uxn = !1, this.Mit = void 0, this.Yvf = 0, this.Bit = !1, this.Htf = !1, this.czf = void 0, this.yCg = void 0, this.brg = void 0, this.pHg = 0, this.dat = () => {
+        super(...arguments), this.SPe = void 0, this.jma = new Vector2D_1.Vector2D, this.Wvf = void 0, this.rdg = void 0, this.Xte = void 0, this.ldt = [], this.Qvf = void 0, this.Qtt = void 0, this._at = void 0, this.uat = void 0, this.cat = void 0, this.mat = !0, this.Kvf = !0, this.Xvf = void 0, this.uxn = !1, this.Mit = void 0, this.Yvf = 0, this.Bit = !1, this.Htf = !1, this.czf = void 0, this.yCg = void 0, this.brg = void 0, this.WHg = 0, this.dat = () => {
             this._at = void 0, this.uat.SetResult(), this.uat = void 0
         }, this.bMe = (i, t) => {
             1 === t && this.Cat()
@@ -61,7 +61,7 @@ class BreakWeaknessPanel extends UiPanelBase_1.UiPanelBase {
         }
     }
     Init(i, t) {
-        this.zvf = !1, this.Lti = !1, this.cat = ModelManager_1.ModelManager.BattleUiModel.ChildViewData, this.mat = this.cat.GetChildVisible(childType), this.Xvf = ConfigManager_1.ConfigManager.SkillButtonConfig.GetBehaviorCommonButtonConfig(RoleBreakWeaknessComponent_1.BREAK_WEAKNESS_BUTTON_CONFIG_ID), this.pHg = CommonParamById_1.configCommonParamById.GetFloatConfig("WeaknessInteractionShowDelay"), this.Initialize(i, t)
+        this.zvf = !1, this.Lti = !1, this.cat = ModelManager_1.ModelManager.BattleUiModel.ChildViewData, this.mat = this.cat.GetChildVisible(childType), this.Xvf = ConfigManager_1.ConfigManager.SkillButtonConfig.GetBehaviorCommonButtonConfig(RoleBreakWeaknessComponent_1.BREAK_WEAKNESS_BUTTON_CONFIG_ID), this.WHg = CommonParamById_1.configCommonParamById.GetFloatConfig("WeaknessInteractionShowDelay"), this.Initialize(i, t)
     }
     async Initialize(i, t) {
         t ? await this.CreateByActorAsync(t.GetOwner()) : await this.CreateByResourceIdAsync("UiItem_FightSkillDeathBoss", i, !0), this.Lri()
@@ -119,17 +119,17 @@ class BreakWeaknessPanel extends UiPanelBase_1.UiPanelBase {
     }
     Cat() {
         var i;
-        this.Wvf?.Valid ? (this.NGf(), this.FGf ? (i = this.Wvf.Entity.GetComponent(129))?.IsPawnInteractive() && (i.InteractPawn(), this.uxn = !0) : this.Lri()) : this.fat()
+        this.Wvf?.Valid ? (this.NGf(), this.FGf ? (i = this.Wvf.Entity.GetComponent(131))?.IsPawnInteractive() && (i.InteractPawn(), this.uxn = !0) : this.Lri()) : this.fat()
     }
     ShowByEntity(i, t) {
-        this.Wvf?.Id !== i && ((i = ModelManager_1.ModelManager.CreatureModel.GetEntityById(i)) ? (this.m$e(), this.Wvf = i, this.rdg = this.Wvf.Entity.GetComponent(94), this._o(), this.Kbe()) : this.fat())
+        this.Wvf?.Id !== i && ((i = ModelManager_1.ModelManager.CreatureModel.GetEntityById(i)) ? (this.m$e(), this.Wvf = i, this.rdg = this.Wvf.Entity.GetComponent(96), this._o(), this.Kbe()) : this.fat())
     }
     HideByEntity(i) {
         this.Wvf?.Id === i && this.fat()
     }
     _o() {
         var i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        i?.Valid && (this.Xte = i.Entity.GetComponent(218), this.Sri(0, !1), this.Jrt(0, !1)), this.c$e(), this.NGf(), this.kot(), this.Lri(), this.Rrg(), ModelManager_1.ModelManager.BattleUiModel.SetExecutionInteractEnable(!0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(7, 19, !1, !0)
+        i?.Valid && (this.Xte = i.Entity.GetComponent(220), this.Sri(0, !1), this.Jrt(0, !1)), this.c$e(), this.NGf(), this.kot(), this.Lri(), this.Rrg(), ModelManager_1.ModelManager.BattleUiModel.SetExecutionInteractEnable(!0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(7, 19, !1, !0)
     }
     fat() {
         var i;
@@ -200,7 +200,7 @@ class BreakWeaknessPanel extends UiPanelBase_1.UiPanelBase {
     Lrg() {
         this.Rrg(), this.brg = TimerSystem_1.TimerSystem.Delay(() => {
             ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(7, 19, !0, !0), this.brg = void 0
-        }, this.pHg)
+        }, this.WHg)
     }
     Rrg(i = !1) {
         this.brg && (TimerSystem_1.TimerSystem.Remove(this.brg), this.brg = void 0, i) && ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(7, 19, !0, !0)

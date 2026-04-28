@@ -80,9 +80,9 @@ class HonamiStoryUtil {
     static GetHonamiStoryItemDataInRange(e) {
         var o = [],
             r = [],
-            n = (ControllerHolder_1.ControllerHolder.WorldController.GetEntitiesInRange(e, 7, o, !0, !1), new Set);
+            n = (ControllerHolder_1.ControllerHolder.WorldController.GetEntitiesInRange(e, 15, o, !0, !1), new Set);
         for (const i of o) {
-            var t = i.Entity.CheckGetComponent(210);
+            var t = i.Entity.CheckGetComponent(212);
             t && !t.GetClientCanInteraction() && ModelManager_1.ModelManager.HonamiStoryModel.PickedEntityId.has(i.Entity.Id) || (t = i.Entity.GetComponent(0), !n.has(t) && t && t.HonamiStoryItemInfo && (n.add(t), ModelManager_1.ModelManager.HonamiStoryModel.CheckItemPlayerAlreadyPick(t.HonamiStoryItemInfo.b9n) || (t = ModelManager_1.ModelManager.HonamiStoryModel.CreateHonamiStoryItemData(t.HonamiStoryItemInfo), r.push(t))))
         }
         return r

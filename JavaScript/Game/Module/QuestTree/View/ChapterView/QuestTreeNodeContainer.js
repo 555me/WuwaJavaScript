@@ -78,7 +78,7 @@ class QuestTreeNodeContainer extends QuestTreeNodeItemLoader_1.QuestTreeNodeItem
     async RefreshAsync(t) {
         this.Pe = t, await this.XRd.RefreshByData(t);
         var s = t[0];
-        let e = 1 < t.length && !!s.NextQuestNode;
+        let e = 1 < t.length && !!s.NextQuestNode && 0 !== s.NextQuestNode.State;
         for (const i of t)
             if (4 !== i.State) {
                 e = !1;

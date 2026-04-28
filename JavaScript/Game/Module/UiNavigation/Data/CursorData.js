@@ -6,18 +6,21 @@ const UE = require("ue"),
     ActorSystem_1 = require("../../../../Core/Actor/ActorSystem"),
     Log_1 = require("../../../../Core/Common/Log"),
     TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
+    Rotator_1 = require("../../../../Core/Utils/Math/Rotator"),
     Vector_1 = require("../../../../Core/Utils/Math/Vector"),
     MathUtils_1 = require("../../../../Core/Utils/MathUtils"),
+    TimeUtil_1 = require("../../../Common/TimeUtil"),
     UiLayerType_1 = require("../../../Ui/Define/UiLayerType"),
     LguiResourceManager_1 = require("../../../Ui/LguiResourceManager"),
     UiLayer_1 = require("../../../Ui/UiLayer"),
     UiManager_1 = require("../../../Ui/UiManager"),
+    UiNavigationDefine_1 = require("../../UiNavigation/New/UiNavigationDefine"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
     SPEED = .05,
     ALLOW_MOVE_TICK_LIMIT = 2e3;
 class Cursor {
     constructor() {
-        this.Bxo = void 0, this.bxo = void 0, this.qxo = void 0, this.Gxo = void 0, this.Nxo = void 0, this.Oxo = LguiResourceManager_1.LguiResourceManager.InvalidId, this.kxo = 0, this.Fxo = !1, this.Vxo = !0, this.Hxo = !1, this.pX1 = !1, this.IsMoveInstantly = !1, this.jxo = 0, this.Wxo = void 0, this.Kxo = !1, this.Qxo = 0
+        this.Bxo = void 0, this.bxo = void 0, this.qxo = void 0, this.Gxo = void 0, this.Nxo = void 0, this.Oxo = LguiResourceManager_1.LguiResourceManager.InvalidId, this.kxo = 0, this.Fxo = !1, this.Vxo = !0, this.Hxo = !1, this.pX1 = !1, this.IsMoveInstantly = !1, this.Lop = 0, this.bop = 0, this.jxo = 0, this.Wxo = void 0, this.Kxo = !1, this.Qxo = 0
     }
     Xxo() {
         this.Bxo && this.Bxo.IsValid() || this.Oxo === LguiResourceManager_1.LguiResourceManager.InvalidId && (this.Oxo = LguiResourceManager_1.LguiResourceManager.LoadPrefabByResourceId("UiItem_Cursor_Prefab", UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Pool), i => {
@@ -26,12 +29,12 @@ class Cursor {
     }
     RefreshUseItem() {
         var i;
-        this.qxo && this.qxo.IsValid() || (this.Xxo(), this.Bxo?.IsValid() && (this.bxo?.IsValid() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiNavigation", 10, "拷贝一份新的光标"), this.qxo = LguiUtil_1.LguiUtil.CopyItem(this.bxo, this.Bxo), LguiUtil_1.LguiUtil.SetActorIsPermanent(this.qxo.GetOwner(), !0, !0), this.pX1 = !1, this.vX1(), this.Kxo = this.qxo.IsUIActiveSelf(), i = void 0 !== this.Gxo, this.TrySetUseItemUiActive(i), Cursor.kRe.Set(0, 0, 0)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "光标原始节点出现问题")))
+        this.qxo && this.qxo.IsValid() || (this.Xxo(), this.Bxo?.IsValid() && (this.bxo?.IsValid() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiNavigation", 10, "拷贝一份新的光标"), this.qxo = LguiUtil_1.LguiUtil.CopyItem(this.bxo, this.Bxo), LguiUtil_1.LguiUtil.SetActorIsPermanent(this.qxo.GetOwner(), !0, !0), this.pX1 = !1, this.vX1(), this.Kxo = this.qxo.IsUIActiveSelf(), i = void 0 !== this.Gxo, this.TrySetUseItemUiActive(i), Cursor.kRe.Set(0, 0, 0), Cursor.cie.Set(0, 0, 0), i = this.qxo.GetOwner().K2_GetActorRotation(), Cursor.wop.Set(i.Pitch, i.Yaw, i.Roll)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "光标原始节点出现问题")))
     }
     Yxo() {
         var i = this.Gxo.D_K2_GetComponentLocation(),
             t = this.Gxo.D_K2_GetComponentScale();
-        Cursor.Jxo.Set(i.X + Cursor.zxo * t.X, 0, i.Z + Cursor.Zxo * t.Y), Cursor.ewo.DeepCopy(Cursor.Jxo), Cursor.kRe.DeepCopy(Cursor.Jxo), this.qxo.GetOwner().D_K2_SetActorLocation(Cursor.Jxo.ToUeVector(), !1, void 0, !1)
+        Cursor.Jxo.Set(i.X + Cursor.zxo * t.X, 0, i.Z + Cursor.Zxo * t.Y), Cursor.ewo.DeepCopy(Cursor.Jxo), Cursor.kRe.DeepCopy(Cursor.Jxo), Cursor.cie.DeepCopy(Cursor.wop), Cursor.cie.Pitch += Cursor.g11, this.bop = Cursor.g11, this.Lop = 0, this.qxo.GetOwner().D_K2_SetActorLocationAndRotation(Cursor.Jxo.ToUeVector(), Cursor.cie.ToUeRotator(), !1, void 0, !1)
     }
     vX1() {
         this.qxo && (UiManager_1.UiManager.IsViewOpen("VideoView") || UiManager_1.UiManager.IsViewOpen("NetWorkConfirmBoxView") || UiManager_1.UiManager.IsViewOpen("SubPackageDownLoadView") ? this.pX1 && (this.qxo.SetUIParent(UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Mask)), this.pX1 = !1) : this.pX1 || (this.qxo.SetUIParent(UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Float)), this.pX1 = !0))
@@ -44,8 +47,9 @@ class Cursor {
     }
     two() {
         var i, t, s, r, e = this.Gxo.GetWidth(),
-            h = this.Gxo.GetHeight();
-        Cursor.C2n === e && Cursor.g2n === h || (i = this.Gxo.GetPivot(), r = this.Nxo.GetCursorOffset(), t = this.Nxo.GetBoundOffset(), s = r.X - MathUtils_1.MathUtils.Clamp(i.X, 0, 1), r = r.Y - MathUtils_1.MathUtils.Clamp(i.Y, 0, 1), Cursor.zxo = s * e + t.X, Cursor.Zxo = r * h + t.Y, Cursor.C2n = e, Cursor.g2n = h)
+            h = this.Gxo.GetHeight(),
+            o = this.Nxo.GetCursorRotation();
+        Cursor.C2n === e && Cursor.g2n === h && Cursor.g11 === o || (i = this.Gxo.GetPivot(), r = this.Nxo.GetCursorOffset(), t = this.Nxo.GetBoundOffset(), s = r.X - MathUtils_1.MathUtils.Clamp(i.X, 0, 1), r = r.Y - MathUtils_1.MathUtils.Clamp(i.Y, 0, 1), Cursor.zxo = s * e + t.X, Cursor.Zxo = r * h + t.Y, Cursor.g11 = o, Cursor.C2n = e, Cursor.g2n = h)
     }
     v6l() {
         this.Kxo && this.qxo.SetAlpha(this.Gxo.GetCalculatedParentAlpha())
@@ -60,16 +64,28 @@ class Cursor {
     owo() {
         return !(!UiManager_1.UiManager.IsInited || (this.RefreshUseItem(), !this.Bxo) || !this.Gxo?.IsValid() || (this.Nxo ? !this.Fxo : (Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "光标, 找不到导航对象"), 1)))
     }
-    rwo() {
-        var i = this.Gxo.D_K2_GetComponentLocation(),
-            t = this.Gxo.D_K2_GetComponentScale();
-        Cursor.Jxo.Set(i.X + Cursor.zxo * t.X, 0, i.Z + Cursor.Zxo * t.Y), Vector_1.Vector.Lerp(Cursor.kRe, Cursor.Jxo, this.kxo, Cursor.ewo), this.kxo += SPEED, Vector_1.Vector.PointsAreSame(Cursor.ewo, Cursor.Jxo) && (Cursor.ewo.DeepCopy(Cursor.Jxo), this.nwo()), Cursor.kRe.DeepCopy(Cursor.ewo), this.qxo.GetOwner().D_K2_SetActorLocation(Cursor.ewo.ToUeVector(), !1, void 0, !1), this.two(), this.v6l()
+    rwo(i) {
+        var t = this.Gxo.D_K2_GetComponentLocation(),
+            s = this.Gxo.D_K2_GetComponentScale(),
+            t = (Cursor.Jxo.Set(t.X + Cursor.zxo * s.X, 0, t.Z + Cursor.Zxo * s.Y), Vector_1.Vector.Lerp(Cursor.kRe, Cursor.Jxo, this.kxo, Cursor.ewo), this.kxo += SPEED, Vector_1.Vector.PointsAreSame(Cursor.ewo, Cursor.Jxo) && (Cursor.ewo.DeepCopy(Cursor.Jxo), this.nwo()), Cursor.kRe.DeepCopy(Cursor.ewo), this.two(), this.qxo.GetOwner());
+        t.D_K2_SetActorLocation(Cursor.ewo.ToUeVector(), !1, void 0, !1), this.Aop(i, t)
+    }
+    Aop(i, t) {
+        var s = Cursor.g11,
+            r = this.Gxo.GetCalculatedParentAlpha();
+        if (0 === this.Lop) {
+            if (!(1 < Math.abs(s - this.bop))) return void this.v6l();
+            this.Lop = 2 * UiNavigationDefine_1.CURSOR_ROTATION_TRANSITION_TIME
+        }
+        this.Lop -= i / TimeUtil_1.TimeUtil.InverseMillisecond;
+        var e, i = UiNavigationDefine_1.CURSOR_ROTATION_TRANSITION_TIME;
+        this.Lop > i ? (e = (2 * i - this.Lop) / i, this.qxo.SetAlpha(r * (1 - e))) : (1 < Math.abs(s - this.bop) && (this.bop = s, Cursor.cie.DeepCopy(Cursor.wop), Cursor.cie.Pitch += s, t.K2_SetActorRotation(Cursor.cie.ToUeRotator(), !1)), 0 < this.Lop ? (e = (i - this.Lop) / i, this.qxo.SetAlpha(r * e)) : (this.qxo.SetAlpha(r), this.Lop = 0))
     }
     Tick(i) {
-        this.owo() && (this.rwo(), this.swo(i))
+        this.owo() && (this.rwo(i), this.swo(i))
     }
     Clear() {
-        LguiResourceManager_1.LguiResourceManager.CancelLoadPrefab(this.Oxo), this.Bxo?.IsValid() && ActorSystem_1.ActorSystem.Put("Cursor.Clear1", this.Bxo.GetOwner()), this.qxo?.IsValid() && ActorSystem_1.ActorSystem.Put("Cursor.Clear2", this.qxo.GetOwner()), this.awo(), this.Oxo = LguiResourceManager_1.LguiResourceManager.InvalidId, this.Qxo = 0, this.Bxo = void 0, this.bxo = void 0, this.qxo = void 0, this.Gxo = void 0, this.Nxo = void 0, this.Fxo = !1, this.kxo = 0
+        LguiResourceManager_1.LguiResourceManager.CancelLoadPrefab(this.Oxo), this.Bxo?.IsValid() && ActorSystem_1.ActorSystem.Put("Cursor.Clear1", this.Bxo.GetOwner()), this.qxo?.IsValid() && ActorSystem_1.ActorSystem.Put("Cursor.Clear2", this.qxo.GetOwner()), this.awo(), this.Oxo = LguiResourceManager_1.LguiResourceManager.InvalidId, this.Qxo = 0, this.Bxo = void 0, this.bxo = void 0, this.qxo = void 0, this.Gxo = void 0, this.Nxo = void 0, this.Fxo = !1, this.kxo = 0, this.Lop = 0, this.bop = 0
     }
     nwo() {
         this.jxo <= 0 && (this.jxo = ALLOW_MOVE_TICK_LIMIT)
@@ -97,5 +113,5 @@ class Cursor {
     RefreshCursorActive() {
         this.Nxo && (this.Vxo = this.Nxo.Cursor.Switch, this.TrySetUseItemUiActive(!0))
     }
-}(exports.Cursor = Cursor).kRe = Vector_1.Vector.Create(), Cursor.Jxo = Vector_1.Vector.Create(), Cursor.zxo = 0, Cursor.Zxo = 0, Cursor.ewo = Vector_1.Vector.Create(), Cursor.C2n = 0, Cursor.g2n = 0;
+}(exports.Cursor = Cursor).kRe = Vector_1.Vector.Create(), Cursor.wop = Rotator_1.Rotator.Create(), Cursor.cie = Rotator_1.Rotator.Create(), Cursor.Jxo = Vector_1.Vector.Create(), Cursor.zxo = 0, Cursor.Zxo = 0, Cursor.g11 = 0, Cursor.ewo = Vector_1.Vector.Create(), Cursor.C2n = 0, Cursor.g2n = 0;
 //# sourceMappingURL=CursorData.js.map

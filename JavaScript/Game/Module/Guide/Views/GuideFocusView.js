@@ -22,10 +22,10 @@ class GuideFocusView extends GuideBaseView_1.GuideBaseView {
             this.SetActive(t), this.IsAttachItemsReady !== t && (this.IsAttachItemsReady = t) && (this.GetRootItem().SetAlpha(0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "[聚焦引导界面:CheckAttachedItemVisible 附着UI对象可见性检查通过]", ["引导步骤", this.GuideStepInfo.Id]), this.uZt())
         }, this.cZt = () => {
             this.UiViewSequence.PlaySequence("AutoLoopManual")
-        }, this.mZt = (t, e) => {
-            this.RootItem && !this.RootItem.bIsUIActive || t && (this.CombineInputMap.set(t, e), !this.IsAllCombineInputPass()) || (e = this.Config.InputEnums, this.UnbindInput(this.Config.InputEnums, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 53, "聚焦监听按键完成引导", ["最后按键", t]), this.DoCloseByFinished())
-        }, this.JJc = (t, e) => {
-            e.Info?.GetContainerLayerType() === UiLayerType_1.ELayerType.Pop && this.Config?.ViewName !== t && (this.zJc = t)
+        }, this.mZt = (t, i) => {
+            this.RootItem && !this.RootItem.bIsUIActive || t && (this.CombineInputMap.set(t, i), !this.IsAllCombineInputPass()) || (i = this.Config.InputEnums, this.UnbindInput(this.Config.InputEnums, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 53, "聚焦监听按键完成引导", ["最后按键", t]), this.DoCloseByFinished())
+        }, this.JJc = (t, i) => {
+            i.Info?.GetContainerLayerType() === UiLayerType_1.ELayerType.Pop && this.Config?.ViewName !== t && (this.zJc = t)
         }, this.ZJc = t => {
             this.zJc === t && (this.zJc = void 0)
         }, this.JAm = t => {
@@ -79,20 +79,26 @@ class GuideFocusView extends GuideBaseView_1.GuideBaseView {
     }
     _Zt() {
         var t = this.GuideStepInfo.ViewData.GetAttachedView();
-        if (!t || !t.GetRootActor() || !t.IsUiActiveInHierarchy() || !t.IsShow || this.HasConflictView() || !this.CheckTickCondition() || void 0 !== this.zJc) return this.oZt = !1;
+        if (!t) return this.oZt = !1;
+        if (!t.GetRootActor()) return this.oZt = !1;
+        if (!t.IsUiActiveInHierarchy()) return this.oZt = !1;
+        if (!(!0 === this.Config?.CheckShowByIsShowOrShowing ? t.IsShowOrShowing : t.IsShow)) return this.oZt = !1;
+        if (this.HasConflictView()) return this.oZt = !1;
+        if (!this.CheckTickCondition()) return this.oZt = !1;
+        if (void 0 !== this.zJc) return this.oZt = !1;
         if (this.oZt = !0, this.GuideStepInfo.ViewData.IsMultiAttach) {
             t = this.GuideStepInfo.ViewData.GetMultiAttachItems();
             if (!t || 0 === t.length) return !1;
-            for (const e of t)
-                if (!ObjectUtils_1.ObjectUtils.IsValid(e) || !e.IsUIActiveInHierarchy()) return !1;
+            for (const i of t)
+                if (!ObjectUtils_1.ObjectUtils.IsValid(i) || !i.IsUIActiveInHierarchy()) return !1;
             return !0
         }
-        const e = this.GuideStepInfo.ViewData.GetAttachedUiItemForShow();
-        return !(!ObjectUtils_1.ObjectUtils.IsValid(e) || !e.IsUIActiveInHierarchy())
+        const i = this.GuideStepInfo.ViewData.GetAttachedUiItemForShow();
+        return !(!ObjectUtils_1.ObjectUtils.IsValid(i) || !i.IsUIActiveInHierarchy())
     }
     uZt() {
-        var t, e = this.GuideStepInfo.ViewData.GetAttachedUiItem();
-        e?.IsValid() && (t = this.GuideStepInfo.ViewData.GetAttachedUiItemForShow(), this.nZt = this.CZt(e, t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Guide", 16, "[聚焦引导界面:InitFocusItem 初始化附着UI对象管理类成功]", ["引导步骤", this.GuideStepInfo.Id], ["框住的按钮名称", e.GetDisplayName()], ["框住的显示节点名称", t.GetDisplayName()])
+        var t, i = this.GuideStepInfo.ViewData.GetAttachedUiItem();
+        i?.IsValid() && (t = this.GuideStepInfo.ViewData.GetAttachedUiItemForShow(), this.nZt = this.CZt(i, t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Guide", 16, "[聚焦引导界面:InitFocusItem 初始化附着UI对象管理类成功]", ["引导步骤", this.GuideStepInfo.Id], ["框住的按钮名称", i.GetDisplayName()], ["框住的显示节点名称", t.GetDisplayName()])
     }
     dZt() {
         this.GetActive() && this.ReadyToShow && (this.ReadyToShow = !1, this.GetRootItem().SetAlpha(1), this.sZt ? this.UiViewSequence.PlaySequence(this.sZt) : this.cZt(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Guide", 16, "[聚焦引导界面:ShowInner 真正显示]", ["引导步骤", this.GuideStepInfo.Id])
@@ -115,10 +121,10 @@ class GuideFocusView extends GuideBaseView_1.GuideBaseView {
     OnGuideViewCloseWhenFinish() {
         this.UiViewSequence?.HasSequenceNameInPlaying("Start") && this.UiViewSequence.StopPrevSequence(!1, !0), this.nZt?.OnBaseViewCloseWhenFinish()
     }
-    CZt(t, e) {
-        var i = this.GetItem(0),
-            t = (i.SetActive(!1), new GuideFocusItem_1.GuideFocusItem(t, e, this));
-        return t.Init(i), t
+    CZt(t, i) {
+        var e = this.GetItem(0),
+            t = (e.SetActive(!1), new GuideFocusItem_1.GuideFocusItem(t, i, this));
+        return t.Init(e), t
     }
 }
 exports.GuideFocusView = GuideFocusView;

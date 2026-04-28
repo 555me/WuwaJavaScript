@@ -8,6 +8,7 @@ const UE = require("ue"),
     Stats_1 = require("../../../../../../Core/Common/Stats"),
     BuffById_1 = require("../../../../../../Core/Define/ConfigQuery/BuffById"),
     BuffGetAll_1 = require("../../../../../../Core/Define/ConfigQuery/BuffGetAll"),
+    BuffGroupById_1 = require("../../../../../../Core/Define/ConfigQuery/BuffGroupById"),
     ControllerBase_1 = require("../../../../../../Core/Framework/ControllerBase"),
     TimeLimit_1 = require("../../../../../../Core/Performance/TimeLimit"),
     Macro_1 = require("../../../../../../Core/Preprocessor/Macro"),
@@ -31,17 +32,17 @@ class BuffController extends ControllerBase_1.ControllerBase {
         return super.OnInit()
     }
     static OnClear() {
-        return this.j8g.clear(), super.OnClear()
+        return this.C8g.clear(), super.OnClear()
     }
     static RegisterBuffComponent(e) {
-        this.j8g.add(e)
+        this.C8g.add(e)
     }
     static UnregisterBuffComponent(e) {
-        this.j8g.delete(e)
+        this.C8g.delete(e)
     }
     static OnTick(e) {
         this.CueTimeLimit.ResetCost();
-        for (const f of this.j8g)
+        for (const f of this.C8g)
             if (f.ProcessPendingCues(), this.CueTimeLimit.IsTimeLimitExceeded()) break
     }
     static SetHandlePrefix(e, f) {
@@ -55,55 +56,70 @@ class BuffController extends ControllerBase_1.ControllerBase {
     }
     static GetBuffDefinition(e, f) {
         var t = ModelManager_1.ModelManager.BuffModel.Get(e);
-        return t || ((t = BuffById_1.configBuffById.GetConfig(e)) ? BuffController.AddBuffRef(t) : void CombatLog_1.CombatLog.Error("Buff", void 0, "无法查找到对应编号的Buff。", ["BuffId", e], ["原因", f]))
+        if (t) return t;
+        if (e !== ActiveBuffConfigs_1.DYNAMIC_BUFF_ID) {
+            t = BuffById_1.configBuffById.GetConfig(e);
+            if (t) return BuffController.AddBuffRef(t);
+            CombatLog_1.CombatLog.Error("Buff", void 0, "无法查找到对应编号的Buff。", ["BuffId", e], ["原因", f])
+        }
     }
     static ParseExtraEffect(e, f) {
-        var t, a, r;
-        if (e && e.ExtraEffectID) return (t = new ExtraEffectBaseTypes_1.ExtraEffectParameters).ExtraEffectId = e.ExtraEffectID, t.ExtraEffectParameters = e.ExtraEffectParameters, t.ExtraEffectGrowParameters1 = e.ExtraEffectParametersGrow1, t.ExtraEffectGrowParameters2 = e.ExtraEffectParametersGrow2, t.ExtraEffectRequirement = e.ExtraEffectRequirements, t.ExtraEffectRequirementPara = e.ExtraEffectReqPara, t.ExtraEffectRequirementSetting = e.ExtraEffectReqSetting, t.ExtraEffectCd = e.ExtraEffectCD, t.ExtraEffectRemoveStackNum = e.ExtraEffectRemoveStackNum, t.ExtraEffectProbability = e.ExtraEffectProbability, a = ExtraEffectLibrary_1.BuffExtraEffectLibrary.ResolveRequireAndLimits(e.Id, t, 1), (r = (0, ExtraEffectDefine_1.getBuffExecutionClass)(e.ExtraEffectID)) && (r = r.Create(e.Id, f, a, t), t.ExecutionEffect = r), t
+        var t, r, a;
+        if (e && e.ExtraEffectID) return (t = new ExtraEffectBaseTypes_1.ExtraEffectParameters).ExtraEffectId = e.ExtraEffectID, t.ExtraEffectParameters = e.ExtraEffectParameters, t.ExtraEffectGrowParameters1 = e.ExtraEffectParametersGrow1, t.ExtraEffectGrowParameters2 = e.ExtraEffectParametersGrow2, t.ExtraEffectRequirement = e.ExtraEffectRequirements, t.ExtraEffectRequirementPara = e.ExtraEffectReqPara, t.ExtraEffectRequirementSetting = e.ExtraEffectReqSetting, t.ExtraEffectCd = e.ExtraEffectCD, t.ExtraEffectRemoveStackNum = e.ExtraEffectRemoveStackNum, t.ExtraEffectProbability = e.ExtraEffectProbability, r = ExtraEffectLibrary_1.BuffExtraEffectLibrary.ResolveRequireAndLimits(e.Id, t, 1), (a = (0, ExtraEffectDefine_1.getBuffExecutionClass)(e.ExtraEffectID)) && (a = a.Create(e.Id, f, r, t), t.ExecutionEffect = a), t
     }
     static vQo(e) {
         var f = [e];
-        for (const a of e.RelatedExtraEffectBuffId) {
-            var t = BuffById_1.configBuffById.GetConfig(a);
+        for (const r of e.RelatedExtraEffectBuffId) {
+            var t = BuffById_1.configBuffById.GetConfig(r);
             t && f.push(t)
         }
         return f
     }
-    static AddBuffRef(e) {
+    static MmC(e) {
+        var f = [e];
+        for (const r of e.RelatedAttributeBuffId) {
+            var t = BuffById_1.configBuffById.GetConfig(r);
+            t && f.push(t)
+        }
+        return f
+    }
+    static AddBuffRef(f) {
         this.MQo.Start();
-        var f, t, a = new BuffTypes_1.BuffDefinition;
-        a.Id = e.Id, Info_1.Info.IsBuildShipping || (a.Desc = ""), a.StackLimitCount = e.StackLimitCount, a.FormationPolicy = e.FormationPolicy, a.StackingType = e.StackingType, a.DefaultStackCount = e.DefaultStackCount, a.StackAppendCount = e.StackAppendCount, a.Probability = e.Probability, a.DurationMagnitude = e.DurationMagnitude, a.DurationPolicy = e.DurationPolicy, a.DurationMagnitude2 = e.DurationMagnitude2, a.DurationCalculationPolicy = e.DurationCalculationPolicy, a.DurationAffectedByBulletTime = e.bDurationAffectedByBulletTime, a.Period = e.Period, a.PeriodicInhibitionPolicy = e.PeriodicInhibitionPolicy, a.ExecutePeriodicOnAdd = e.bExecutePeriodicEffectOnApplication, a.StackDurationRefreshPolicy = e.StackDurationRefreshPolicy, a.StackPeriodResetPolicy = e.StackPeriodResetPolicy, a.StackExpirationRemoveNumber = e.StackExpirationRemoveNumber, a.DenyOverflowAdd = e.bDenyOverflowApplication, a.ClearStackOnOverflow = e.bClearStackOnOverflow, e.bOnlyLocalAdd && (0 === e.GameAttributeID && 0 === e.GrantedTags.length && 0 === e.OverflowEffects.length && 0 === e.RoutineExpirationEffects.length && 0 === e.PrematureExpirationEffects.length && 0 === e.RelatedExtraEffectBuffId.length && 0 === e.ExtraEffectID && 0 === e.BuffAction.length ? a.OnlyLocalAdd = e.bOnlyLocalAdd : CombatLog_1.CombatLog.Error("Buff", void 0, '非"纯特效"Buff，被标记为"仅本地添加"，请检查Buff配置', ["BuffId", e.Id], ["BuffDesc", e.GeDesc])), 0 < e.GameAttributeID && a.Modifiers.push({
-            AttributeId: e.GameAttributeID,
-            Value1: e.ModifierMagnitude,
-            Value2: e.ModifierMagnitude2,
-            CalculationPolicy: e.CalculationPolicy
-        }), a.PrematureExpirationEffects = e.PrematureExpirationEffects, a.RoutineExpirationEffects = e.RoutineExpirationEffects, a.OverflowEffects = e.OverflowEffects, a.GameplayCueIds = e.GameplayCueIds, a.DeadRemove = e.DeadRemove, 0 < e.RemoveBuffWithTags.length && (a.RemoveBuffWithTags = e.RemoveBuffWithTags.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < e.GrantedTags.length && (a.GrantedTags = e.GrantedTags.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < e.ApplicationSourceTagRequirements.length && (a.AddInstigatorTagRequirements = e.ApplicationSourceTagRequirements.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < e.ApplicationSourceTagIgnores.length && (a.AddInstigatorTagIgnores = e.ApplicationSourceTagIgnores.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < e.ApplicationTagRequirements.length && (a.AddTagRequirements = e.ApplicationTagRequirements.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < e.ApplicationTagIgnores.length && (a.AddTagIgnores = e.ApplicationTagIgnores.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < e.OngoingTagRequirements.length && (a.ActivateTagRequirements = e.OngoingTagRequirements.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < e.OngoingTagIgnores.length && (a.ActivateTagIgnores = e.OngoingTagIgnores.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < e.RemovalTagRequirements.length && (a.RemoveTagExistAll = e.RemovalTagRequirements.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < e.RemovalTagIgnores.length && (a.RemoveTagIgnores = e.RemovalTagIgnores.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < e.GrantedApplicationImmunityTags.length && (a.ImmuneTags = e.GrantedApplicationImmunityTags.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < e.GrantedApplicationImmunityTagIgnores.length && (a.ImmuneTagIgnores = e.GrantedApplicationImmunityTagIgnores.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e));
-        for ([f, t] of this.vQo(e).entries())
+        var e, t, r = new BuffTypes_1.BuffDefinition,
+            a = (r.Id = f.Id, Info_1.Info.IsBuildShipping || (r.Desc = ""), r.StackLimitCount = f.StackLimitCount, r.FormationPolicy = f.FormationPolicy, r.StackingType = f.StackingType, r.DefaultStackCount = f.DefaultStackCount, r.StackAppendCount = f.StackAppendCount, r.Probability = f.Probability, r.DurationMagnitude = f.DurationMagnitude, r.DurationPolicy = f.DurationPolicy, r.DurationMagnitude2 = f.DurationMagnitude2, r.DurationCalculationPolicy = f.DurationCalculationPolicy, r.DurationAffectedByBulletTime = f.bDurationAffectedByBulletTime, r.Period = f.Period, r.PeriodicInhibitionPolicy = f.PeriodicInhibitionPolicy, r.ExecutePeriodicOnAdd = f.bExecutePeriodicEffectOnApplication, r.StackDurationRefreshPolicy = f.StackDurationRefreshPolicy, r.StackPeriodResetPolicy = f.StackPeriodResetPolicy, r.StackExpirationRemoveNumber = f.StackExpirationRemoveNumber, r.DenyOverflowAdd = f.bDenyOverflowApplication, r.ClearStackOnOverflow = f.bClearStackOnOverflow, f.bOnlyLocalAdd && (0 === f.GameAttributeID && 0 === f.RelatedAttributeBuffId.length && 0 === f.GrantedTags.length && 0 === f.OverflowEffects.length && 0 === f.RoutineExpirationEffects.length && 0 === f.PrematureExpirationEffects.length && 0 === f.RelatedExtraEffectBuffId.length && 0 === f.ExtraEffectID && 0 === f.BuffAction.length ? r.OnlyLocalAdd = f.bOnlyLocalAdd : CombatLog_1.CombatLog.Error("Buff", void 0, '非"纯特效"Buff，被标记为"仅本地添加"，请检查Buff配置', ["BuffId", f.Id], ["BuffDesc", f.GeDesc])), this.MmC(f));
+        for (const d of a) d && 0 < d.GameAttributeID && r.Modifiers.push({
+            AttributeId: d.GameAttributeID,
+            Value1: d.ModifierMagnitude,
+            Value2: d.ModifierMagnitude2,
+            CalculationPolicy: d.CalculationPolicy
+        });
+        r.PrematureExpirationEffects = f.PrematureExpirationEffects, r.RoutineExpirationEffects = f.RoutineExpirationEffects, r.OverflowEffects = f.OverflowEffects, r.GameplayCueIds = f.GameplayCueIds, r.DeadRemove = f.DeadRemove, 0 < f.RemoveBuffWithTags.length && (r.RemoveBuffWithTags = f.RemoveBuffWithTags.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.GrantedTags.length && (r.GrantedTags = f.GrantedTags.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.ApplicationSourceTagRequirements.length && (r.AddInstigatorTagRequirements = f.ApplicationSourceTagRequirements.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.ApplicationSourceTagIgnores.length && (r.AddInstigatorTagIgnores = f.ApplicationSourceTagIgnores.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.ApplicationTagRequirements.length && (r.AddTagRequirements = f.ApplicationTagRequirements.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.ApplicationTagIgnores.length && (r.AddTagIgnores = f.ApplicationTagIgnores.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.OngoingTagRequirements.length && (r.ActivateTagRequirements = f.OngoingTagRequirements.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.OngoingTagIgnores.length && (r.ActivateTagIgnores = f.OngoingTagIgnores.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.RemovalTagRequirements.length && (r.RemoveTagExistAll = f.RemovalTagRequirements.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.RemovalTagIgnores.length && (r.RemoveTagIgnores = f.RemovalTagIgnores.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.GrantedApplicationImmunityTags.length && (r.ImmuneTags = f.GrantedApplicationImmunityTags.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e)), 0 < f.GrantedApplicationImmunityTagIgnores.length && (r.ImmuneTagIgnores = f.GrantedApplicationImmunityTagIgnores.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)).filter(e => void 0 !== e));
+        for ([e, t] of this.vQo(f).entries())
             if (t && this.EQo(t)) {
                 switch (t.ExtraEffectID) {
                     case 43:
-                        a.RemoveTagExistAny = a.RemoveTagExistAny ?? [];
-                        for (const s of t.ExtraEffectParameters[0].split("#").map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e?.trim())).filter(e => void 0 !== e)) a.RemoveTagExistAny.push(s);
+                        r.RemoveTagExistAny = r.RemoveTagExistAny ?? [];
+                        for (const C of t.ExtraEffectParameters[0].split("#").map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e?.trim())).filter(e => void 0 !== e)) r.RemoveTagExistAny.push(C);
                         continue;
                     case 57:
-                        a.BuffsAddedByStackCountOnRemoved = a.BuffsAddedByStackCountOnRemoved ?? [];
-                        for (const u of t.ExtraEffectParameters[0].split("#").map(e => Number(e)) ?? []) a.BuffsAddedByStackCountOnRemoved.push(u);
+                        r.BuffsAddedByStackCountOnRemoved = r.BuffsAddedByStackCountOnRemoved ?? [];
+                        for (const g of t.ExtraEffectParameters[0].split("#").map(e => Number(e)) ?? []) r.BuffsAddedByStackCountOnRemoved.push(g);
                         continue
                 }
-                var r = this.ParseExtraEffect(t, f);
-                r && a.EffectInfos.push(r)
-            } if (e.BuffAction) {
-            a.BuffAction = [];
-            for (const c of e.BuffAction ?? []) {
-                var i = c.split("#").map(e => e.trim());
-                const n = [
-                    ["BuffId", e.Id],
-                    ["Action", c]
+                var i = this.ParseExtraEffect(t, e);
+                i && r.EffectInfos.push(i)
+            } if (f.BuffAction) {
+            r.BuffAction = [];
+            for (const v of f.BuffAction ?? []) {
+                var o = v.split("#").map(e => e.trim());
+                const m = [
+                    ["BuffId", f.Id],
+                    ["Action", v]
                 ];
-                if (i.length < 2) CombatLog_1.CombatLog.Error("Buff", void 0, "BuffAction参数过少", ...n);
+                if (o.length < 2) CombatLog_1.CombatLog.Error("Buff", void 0, "BuffAction参数过少", ...m);
                 else {
-                    var o = Number(i[0]);
-                    switch (o) {
+                    var s = Number(o[0]);
+                    switch (s) {
                         case 9:
                         case 10:
                         case 11:
@@ -121,12 +137,12 @@ class BuffController extends ControllerBase_1.ControllerBase {
                         case 115:
                         case 116:
                             try {
-                                a.BuffAction.push({
-                                    Type: o,
-                                    Buffs: i.slice(1).map(e => Number(e))
+                                r.BuffAction.push({
+                                    Type: s,
+                                    Buffs: o.slice(1).map(e => Number(e))
                                 })
                             } catch (e) {
-                                CombatLog_1.CombatLog.ErrorWithStack("Buff", void 0, "BuffAction参数解析失败", e, ...n)
+                                CombatLog_1.CombatLog.ErrorWithStack("Buff", void 0, "BuffAction参数解析失败", e, ...m)
                             }
                             continue;
                         case 1:
@@ -145,22 +161,40 @@ class BuffController extends ControllerBase_1.ControllerBase {
                         case 106:
                         case 107:
                         case 108:
-                            a.BuffAction.push({
-                                Type: o,
-                                Tags: i.slice(1).map(e => {
+                            r.BuffAction.push({
+                                Type: s,
+                                Tags: o.slice(1).map(e => {
                                     e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e);
-                                    return void 0 === e && CombatLog_1.CombatLog.Error("Buff", void 0, "BuffAction找不到对应的Tag", ...n), e
+                                    return void 0 === e && CombatLog_1.CombatLog.Error("Buff", void 0, "BuffAction找不到对应的Tag", ...m), e
                                 }).filter(e => void 0 !== e)
                             });
                             continue;
                         default:
-                            CombatLog_1.CombatLog.Error("Buff", void 0, "BuffAction参数不合法", ...n);
+                            CombatLog_1.CombatLog.Error("Buff", void 0, "BuffAction参数不合法", ...m);
                             continue
                     }
                 }
             }
         }
-        return a.HasBuffEffect = this.HasBuffEffects(a.EffectInfos), a.HasBuffPeriodExecution = this.HasBuffPeriodExecutions(a.EffectInfos), ModelManager_1.ModelManager.BuffModel.Add(e.Id, a), this.MQo.Stop(), a
+        r.HasBuffEffect = this.HasBuffEffects(r.EffectInfos), r.HasBuffPeriodExecution = this.HasBuffPeriodExecutions(r.EffectInfos);
+        var u = f.ReplaceBuffIds,
+            n = f.ReplaceConditions;
+        if (0 < u.length)
+            if (n.length !== u.length) CombatLog_1.CombatLog.Error("Buff", void 0, "ConfigOverride配置错误：ReplaceBuffIds和ReplaceConditions长度不一致", ["BuffId", f.Id], ["ReplaceBuffIds长度", u.length], ["ReplaceConditions长度", n.length]);
+            else {
+                var c = [];
+                for (let e = 0; e < u.length; e++) {
+                    var l = u[e],
+                        B = n[e],
+                        _ = B.split("#");
+                    _.length < 1 ? CombatLog_1.CombatLog.Error("Buff", void 0, "ConfigOverride条件字符串格式错误", ["BuffId", f.Id], ["Condition", B]) : 0 !== (_ = Number(_[0])) && c.push({
+                        OverrideConfigId: l,
+                        ConditionType: _,
+                        ConditionString: B
+                    })
+                }
+                r.ConfigOverrides = c
+            } return ModelManager_1.ModelManager.BuffModel.Add(f.Id, r), this.MQo.Stop(), r
     }
     static CreateDynamicBuffRef() {
         var e = new BuffTypes_1.BuffDefinition;
@@ -196,6 +230,10 @@ class BuffController extends ControllerBase_1.ControllerBase {
             if (ExtraEffectBaseTypes_1.periodExecutionIds.has(f.ExtraEffectId)) return !0;
         return !1
     }
+    static GetBuffIdsByGroup(e) {
+        e = BuffGroupById_1.configBuffGroupById.GetConfig(e);
+        return e ? e.Buffs.map(e => Number(e)) : []
+    }
 }
-BuffController.uoh = !0, BuffController.j8g = new Set, BuffController.CueTimeLimit = new TimeLimit_1.TimeLimit(TIME_LIMIT_MICRO_SECOND), BuffController.MQo = Stats_1.Stat.Create("BuffController.AddBuffRef"), exports.default = BuffController;
+BuffController.uoh = !0, BuffController.C8g = new Set, BuffController.CueTimeLimit = new TimeLimit_1.TimeLimit(TIME_LIMIT_MICRO_SECOND), BuffController.MQo = Stats_1.Stat.Create("BuffController.AddBuffRef"), exports.default = BuffController;
 //# sourceMappingURL=CharacterBuffController.js.map

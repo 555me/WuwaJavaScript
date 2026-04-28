@@ -23,6 +23,8 @@ const puerts_1 = require("puerts"),
     UiLayer_1 = require("../../Ui/UiLayer"),
     BattleUiDefine_1 = require("../BattleUi/BattleUiDefine"),
     LguiUtil_1 = require("../Util/LguiUtil"),
+    DamageNumFormatRuleDefine_1 = require("./DamageNumFormatRule/DamageNumFormatRuleDefine"),
+    DamageUiDefine_1 = require("./DamageUiDefine"),
     DamageViewData_1 = require("./DamageViewData"),
     DamageView_1 = require("./View/DamageView"),
     PRELOAD_DAMAGE_VIEW_COUNT = 21,
@@ -57,22 +59,22 @@ class DamageUiManager {
             e.Init(), this.TotalDamageViewNum++, this.V2t.push(e)
         }
     }
-    static ApplyDamage(e, i, t, r, s, g, o = -1, n = "", m = 0) {
-        if (DamageUiManager.H2t && r.Active && !(o < 0 || 1 === o && g && 0 === e)) {
+    static ApplyDamage(e, i, t, r, s, g, n = -1, o = "", m = 0) {
+        if (DamageUiManager.H2t && r.Active && !(n < 0 || 1 === n && g && 0 === e)) {
             var D = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
             if (D) {
                 var h = D.Id === r.Id;
-                if (this.EnableOptimization || 2 === o) {
+                if (this.EnableOptimization || 2 === n) {
                     if (this.nXd) {
                         var _, U = Math.floor(Math.abs(e)),
-                            l = DamageUiManager.Q2t(i, g, e, o);
-                        let a = n;
-                        return StringUtils_1.StringUtils.IsEmpty(n) || (_ = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById(n), a = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(_) ?? " "), void this.nXd.AddDamageInfo(new UE.DamageInfo(U, l, t, h, s, g, a))
+                            l = DamageUiManager.Q2t(i, g, e, n);
+                        let a = o;
+                        return StringUtils_1.StringUtils.IsEmpty(o) || (_ = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById(o), a = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(_) ?? " "), void this.nXd.AddDamageInfo(new UE.DamageInfo(U, l, t, h, s, g, a))
                     }
                     Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 17, "产生性能伤害飘字时，缺少ueDamageUiManager")
                 }
                 let a = void 0;
-                (a = 0 < this.j2t.length ? this.j2t.pop() : new DamageInfo).Damage = e, a.ElementId = i, a.DamagePosition = t, a.IsOwnPlayer = h, a.IsCritical = s, a.IsCure = g, a.DamageTextId = o, a.DamageText = n, a.DamageTextAreaId = m, a.EntityId = r.Id, a.EnableOptimization = !1, a.Valid = !0, h && ((_ = D.Entity.GetComponent(3).ActorLocationProxy) ? a.BaseLocation.FromUeVector(_) : a.BaseLocation.Reset()), this.W2t.Push(a)
+                (a = 0 < this.j2t.length ? this.j2t.pop() : new DamageInfo).Damage = e, a.ElementId = i, a.DamagePosition = t, a.IsOwnPlayer = h, a.IsCritical = s, a.IsCure = g, a.DamageTextId = n, a.DamageText = o, a.DamageTextAreaId = m, a.EntityId = r.Id, a.EnableOptimization = !1, a.Valid = !0, h && ((_ = D.Entity.GetComponent(3).ActorLocationProxy) ? a.BaseLocation.FromUeVector(_) : a.BaseLocation.Reset()), this.W2t.Push(a)
             }
         }
     }
@@ -98,12 +100,12 @@ class DamageUiManager {
         if (this.YFa) {
             var i = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity;
             if (i?.Valid) {
-                var t = i.Entity?.GetComponent(190)?.CurrentTimeScale ?? 1;
-                for (const o of DamageUiManager.$2t) o.SetTimeScale(t)
+                var t = i.Entity?.GetComponent(192)?.CurrentTimeScale ?? 1;
+                for (const n of DamageUiManager.$2t) n.SetTimeScale(t)
             }
         }
         DamageUiManager.Z81.Start();
-        for (const n of DamageUiManager.$2t) n.Tick(e);
+        for (const o of DamageUiManager.$2t) o.Tick(e);
         DamageUiManager.Z81.Stop();
         for (let a = 0; a < MAX_DAMAGE_PER_FRAME && !this.W2t.Empty; a++) {
             var r = this.W2t.Pop();
@@ -182,11 +184,11 @@ class DamageUiManager {
     }
     static InitUeDamageUiManager(a) {
         this.Bem && a.InitDamageConfig(this.Bem), a.InitAllRes(UiLayer_1.UiLayer.GetBattleViewUnit(0), this.aXd, this.hXd, this.HideDamageCritEffect ? 1 : 20, Info_1.Info.IsMobilePlatform());
-        for (const i of this.k2t) {
-            var e;
-            i.UseForOptimization && (e = i.Id, e = this.F2t.get(e)) && (e = new UE.DamageViewData(e.ConfigId, e.MinRandomOffsetX, e.MinRandomOffsetY, e.MaxRandomOffsetX, e.MaxRandomOffsetY, e.TextColor, e.CriticalTextColor, this.HideDamageCritEffect ? -1 : e.CriticalNiagaraId, this.LFt.get(e.DamageTextConfig.OwnDamageSequence) ?? 0, this.LFt.get(e.DamageTextConfig.OwnCriticalDamageSequence) ?? 0, this.LFt.get(e.DamageTextConfig.MonsterDamageSequence) ?? 0, this.LFt.get(e.DamageTextConfig.MonsterCriticalDamageSequence) ?? 0, this.LFt.get(e.DamageTextConfig.DamageTextSequence) ?? 0), a.AddDamageViewData(e))
+        for (const t of this.k2t) {
+            var e, i;
+            t.UseForOptimization && (e = t.Id, e = this.F2t.get(e)) && ((i = new UE.DamageViewData).ConfigId = e.ConfigId, i.MinRandomOffsetX = e.MinRandomOffsetX, i.MinRandomOffsetY = e.MinRandomOffsetY, i.MaxRandomOffsetX = e.MaxRandomOffsetX, i.MaxRandomOffsetY = e.MaxRandomOffsetY, i.TextColor = e.TextColor, i.CritTextColor = e.CriticalTextColor, i.OutlineColor = e.StrokeColor, i.CritOutlineColor = e.CriticalStrokeColor, i.CritNiagaraType = this.HideDamageCritEffect ? -1 : e.CriticalNiagaraId, i.OwnDamageAnimType = this.LFt.get(e.DamageTextConfig.OwnDamageSequence) ?? 0, i.OwnCritDamageAnimType = this.LFt.get(e.DamageTextConfig.OwnCriticalDamageSequence) ?? 0, i.MonsterDamageAnimType = this.LFt.get(e.DamageTextConfig.MonsterDamageSequence) ?? 0, i.MonsterCritDamageAnimType = this.LFt.get(e.DamageTextConfig.MonsterCriticalDamageSequence) ?? 0, i.TextDamageAnimType = this.LFt.get(e.DamageTextConfig.DamageTextSequence) ?? 0, i.IconPath = e.DamageTextConfig.Icon, i.IconScale = e.DamageTextConfig.IconScale, a.AddDamageViewData(i))
         }
-        for (const t of this.sXd) a.AddCritNiagara(t);
+        for (const r of this.sXd) a.AddCritNiagara(r);
         a.bDamageViewVisible = this.H2t
     }
     static async PreloadAsync() {
@@ -201,10 +203,31 @@ class DamageUiManager {
         }), t.Promise
     }
     static async uXd() {
-        this.aXd = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_DamageView_Num_Prefab", UiLayer_1.UiLayer.GetBattleViewUnit(0), GlobalData_1.GlobalData.World, 100, "Ui.DamageUi")
+        this.aXd = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync(this.IHC(), UiLayer_1.UiLayer.GetBattleViewUnit(0), GlobalData_1.GlobalData.World, 100, "Ui.DamageUi")
     }
     static async cXd() {
-        this.hXd = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_DamageView_Sim_Prefab", UiLayer_1.UiLayer.GetBattleViewUnit(0), GlobalData_1.GlobalData.World, 100, "Ui.HeadStateUi")
+        this.hXd = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync(this.THC(), UiLayer_1.UiLayer.GetBattleViewUnit(0), GlobalData_1.GlobalData.World, 100, "Ui.HeadStateUi")
+    }
+    static IHC() {
+        var a = this.RHC();
+        return a ? DamageUiDefine_1.inst2DamageDynamicBatch.get(a) ?? DamageUiDefine_1.DEFAULT_DAMAGE_DYNAMIC_BATCH : DamageUiDefine_1.DEFAULT_DAMAGE_DYNAMIC_BATCH
+    }
+    static THC() {
+        var a = this.RHC();
+        return a ? DamageUiDefine_1.inst2DamageView.get(a) ?? DamageUiDefine_1.DEFAULT_DAMAGE_VIEW : DamageUiDefine_1.DEFAULT_DAMAGE_VIEW
+    }
+    static RHC() {
+        var a = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
+            a = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(a);
+        if (a) return a.InstSubType
+    }
+    static FormatDamageNumber(a) {
+        var e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
+        if (0 === e) return a.toString();
+        if (e === this.QrC) return this.OYg?.FormatNumber(a) ?? a.toString();
+        this.QrC = e, this.OYg = void 0;
+        var e = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(e);
+        return e && (e = e.InstSubType, e = DamageNumFormatRuleDefine_1.damageNumFormatRuleMap.get(e)) ? (this.OYg = e).FormatNumber(a) : a.toString()
     }
     static get UeDamageUiManager() {
         return this.nXd
@@ -228,5 +251,5 @@ class DamageUiManager {
     ["Ani_SpecialDamage", 6],
     ["Ani_SpecialCriticalDamage", 7],
     ["Ani_SpecialPathDamage", 8]
-]), DamageUiManager.Z81 = Stats_1.Stat.Create("DamageUiManager.TickStat1"), DamageUiManager.nXd = void 0, DamageUiManager.Bem = void 0, DamageUiManager.HideDamageCritEffect = !1;
+]), DamageUiManager.Z81 = Stats_1.Stat.Create("DamageUiManager.TickStat1"), DamageUiManager.QrC = 0, DamageUiManager.OYg = void 0, DamageUiManager.nXd = void 0, DamageUiManager.Bem = void 0, DamageUiManager.HideDamageCritEffect = !1;
 //# sourceMappingURL=DamageUiManager.js.map

@@ -22,7 +22,8 @@ class ShipTowerTeamData {
                 TeamIndex: t,
                 TeamId: 0,
                 PositionIndex: e,
-                BelongTo: 0 === t ? 0 : 1
+                BelongTo: 0 === t ? 0 : 1,
+                SkillBranchId: 0
             };
             this.RoleList.push(o)
         }
@@ -132,6 +133,10 @@ class ShipTowerTeamData {
         e = ModelManager_1.ModelManager.ShipTowerModel.GetBuffDataByBuffId(e);
         this.MA_(e), this.vA_(e)
     }
+    ProtoSetSkillBranch(e, t) {
+        var i = this.RoleList[t];
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] ProtoSetSkillBranch", ["roleId", i.RoleId], ["skillBranchId", e], ["index", t]), i && (i.SkillBranchId = e)
+    }
     UpdateCurrentScore(e) {
         this.CurrentScore = e
     }
@@ -174,7 +179,9 @@ class ShipTowerTeamData {
     ProtoTeamEditFromResult(e) {
         e?.RL_.forEach((e, t) => {
             this.pA_(this.RoleList[t], e)
-        }), this.UpdateBuffIdEdit(e?.AL_)
+        }), this.UpdateBuffIdEdit(e?.AL_), e?.E8C.forEach((e, t) => {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] ProtoTeamEditFromResult", ["roleId", this.RoleList[t].RoleId], ["skillBranchId", e], ["index", t]), this.RoleList[t].SkillBranchId = e
+        })
     }
     ProtoSetNewChallengeScore(e) {
         this.NewChallengeScore = e
@@ -230,13 +237,13 @@ class ShipTowerTeamData {
         var e = this.InstId,
             t = this.GetShipTowerStageCfg(),
             o = ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel;
-        const a = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(e, o);
+        const r = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetRecommendLevel(e, o);
         return t?.MonsterId.forEach(e => {
             var t = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterInfoConfig(e),
                 e = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterIcon(e),
                 e = {
                     Title: t?.Name ?? "",
-                    Level: a,
+                    Level: r,
                     MonsterIcon: e,
                     ElementList: t?.ElementIdArray ?? []
                 };

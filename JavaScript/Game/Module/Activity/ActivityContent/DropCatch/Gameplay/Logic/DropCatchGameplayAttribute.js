@@ -4,22 +4,22 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.DropCatchGameplayAttribute = void 0;
 class DropCatchGameplayAttribute {
     constructor(t, e) {
-        this.Z$g = t, this.rDa = e, this.eWg = 0, this.eWg = this.rDa
+        this.OWg = t, this.rDa = e, this.GWg = 0, this.GWg = this.rDa
     }
     GetBaseValue() {
         return this.rDa
     }
     GetFinalValue() {
-        return this.eWg
+        return this.GWg
     }
     SetFinalValue(t) {
-        this.eWg = t
+        this.GWg = t
     }
     GetAttrName() {
-        return this.Z$g
+        return this.OWg
     }
     Reset() {
-        this.eWg = this.rDa
+        this.GWg = this.rDa
     }
 }
 exports.DropCatchGameplayAttribute = DropCatchGameplayAttribute;

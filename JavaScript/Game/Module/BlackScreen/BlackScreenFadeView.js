@@ -34,10 +34,12 @@ class BlackScreenFadeView extends UiPanelBase_1.UiPanelBase {
         }, this.M0t = () => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 45, "开始隐藏黑屏"), this.SetActive(!0), this.v0t(this.m0t), this.yAl(), ModelManager_1.ModelManager.PlotModel.LastPlotColor = PlotModel_1.INVALID_NUM
         }, this.E0t = e => {
-            var i, t, s;
-            0 < this.Iii && (i = MathUtils_1.MathUtils.GetRangePct(0, this.$Cl, this.$Cl - this.Iii), t = ModelManager_1.ModelManager.PlotModel.BlackScreenLastAspect, s = ModelManager_1.ModelManager.PlotModel.BlackScreenNowAspect, this.ZCl(t + (s - t) * i), this.SetFadeTime(0), this.Iii -= e), 0 < this.u0t && (this.u0t -= e, this.u0t <= 0 && (this.u0t = 0), this.y0t()), this.u0t <= 0 && (this.u0t = 0), this.Iii <= 0 && (this.Iii = 0), 0 === this.u0t && 0 === this.Iii && (this.a1e && (Global_1.Global.CharacterCameraManager.FadeAmount = 0), this.f0t(), this.S0t(this.m0t))
+            var t, i, s;
+            0 < this.Iii && (t = MathUtils_1.MathUtils.GetRangePct(0, this.$Cl, this.$Cl - this.Iii), i = ModelManager_1.ModelManager.PlotModel.BlackScreenLastAspect, s = ModelManager_1.ModelManager.PlotModel.BlackScreenNowAspect, this.ZCl(i + (s - i) * t), this.SetFadeTime(0), this.Iii -= e), 0 < this.u0t && (this.u0t -= e, this.u0t <= 0 && (this.u0t = 0), this.y0t()), this.u0t <= 0 && (this.u0t = 0), this.Iii <= 0 && (this.Iii = 0), 0 === this.u0t && 0 === this.Iii && (this.a1e && (Global_1.Global.CharacterCameraManager.FadeAmount = 0), this.f0t(), this.S0t(this.m0t))
         }, this.I0t = e => {
             this._0t += e, this._0t > GUARANTEED_TIME && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 45, "触发保底机制,内部隐藏黑屏"), this.HideItem())
+        }, this.$ug = () => {
+            this.ZCl(ModelManager_1.ModelManager.PlotModel.BlackScreenNowAspect)
         }
     }
     OnRegisterComponent() {
@@ -47,10 +49,10 @@ class BlackScreenFadeView extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.C0t.RegisterStateDelegate(2, this.p0t), this.C0t.RegisterStateDelegate(4, this.M0t), this.g0t = this.GetTexture(1), this.XCl = this.GetTexture(0), LguiUtil_1.LguiUtil.SetActorIsPermanent(this.RootActor, !0, !0), this.C0t.TriggerCurrentStateDelegate()
+        this.C0t.RegisterStateDelegate(2, this.p0t), this.C0t.RegisterStateDelegate(4, this.M0t), this.g0t = this.GetTexture(1), this.XCl = this.GetTexture(0), LguiUtil_1.LguiUtil.SetActorIsPermanent(this.RootActor, !0, !0), this.C0t.TriggerCurrentStateDelegate(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UIViewPortSizeChanged, this.$ug)
     }
     OnBeforeDestroy() {
-        ModelManager_1.ModelManager.LevelLoadingModel.CameraFadeShowPromise = void 0, ModelManager_1.ModelManager.LevelLoadingModel.CameraFadeHidePromise = void 0, this.a1e = !0, this.c0t = 0, this.u0t = 0, this.g0t = void 0, this.XCl = void 0, this.S0t(this.m0t), this.S0t(this.d0t)
+        ModelManager_1.ModelManager.LevelLoadingModel.CameraFadeShowPromise = void 0, ModelManager_1.ModelManager.LevelLoadingModel.CameraFadeHidePromise = void 0, this.a1e = !0, this.c0t = 0, this.u0t = 0, this.g0t = void 0, this.XCl = void 0, this.S0t(this.m0t), this.S0t(this.d0t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UIViewPortSizeChanged, this.$ug)
     }
     yAl() {
         ModelManager_1.ModelManager.PlotModel.LastPlotColor === PlotModel_1.COLOR_BLACK ? this.g0t?.SetUIActive(!1) : this.g0t?.SetUIActive(!0)
@@ -88,12 +90,12 @@ class BlackScreenFadeView extends UiPanelBase_1.UiPanelBase {
         }
         this.XCl?.SetColor(ColorUtils_1.ColorUtils.ColorBlack), this.yAl()
     }
-    ChangeAspect(e, i) {
-        var t = UiLayer_1.UiLayer.UiRootItem.GetWidth() / UiLayer_1.UiLayer.UiRootItem.GetHeight();
-        if (!(t < 1)) {
-            if (i) ModelManager_1.ModelManager.PlotModel.BlackScreenLastAspect = ModelManager_1.ModelManager.PlotModel.BlackScreenNowAspect;
-            else if (2.3 < ModelManager_1.ModelManager.PlotModel.BlackScreenNowAspect != 2.3 < e && ModelManager_1.ModelManager.PlotModel.LastPlotAspect !== PlotModel_1.INVALID_NUM && ModelManager_1.ModelManager.PlotModel.LastPlotColor === PlotModel_1.COLOR_WHITE) return ModelManager_1.ModelManager.PlotModel.BlackScreenLastAspect = ModelManager_1.ModelManager.PlotModel.BlackScreenNowAspect, ModelManager_1.ModelManager.PlotModel.BlackScreenNowAspect = 2.3 < e ? e : t, i = CommonParamById_1.configCommonParamById.GetIntConfig("BlackScreenFadeLerpFullTime") ?? 3, this.Iii = 1e3 * i, this.$Cl = 1e3 * i, this.g0t?.SetUIActive(!0), !0;
-            ModelManager_1.ModelManager.PlotModel.BlackScreenNowAspect = 2.3 < e ? e : t, this.ZCl(ModelManager_1.ModelManager.PlotModel.BlackScreenNowAspect)
+    ChangeAspect(e, t) {
+        var i = UiLayer_1.UiLayer.UiRootItem.GetWidth() / UiLayer_1.UiLayer.UiRootItem.GetHeight();
+        if (!(i < 1)) {
+            if (t) ModelManager_1.ModelManager.PlotModel.BlackScreenLastAspect = ModelManager_1.ModelManager.PlotModel.BlackScreenNowAspect;
+            else if (2.3 < ModelManager_1.ModelManager.PlotModel.BlackScreenNowAspect != 2.3 < e && ModelManager_1.ModelManager.PlotModel.LastPlotAspect !== PlotModel_1.INVALID_NUM && ModelManager_1.ModelManager.PlotModel.LastPlotColor === PlotModel_1.COLOR_WHITE) return ModelManager_1.ModelManager.PlotModel.BlackScreenLastAspect = ModelManager_1.ModelManager.PlotModel.BlackScreenNowAspect, ModelManager_1.ModelManager.PlotModel.BlackScreenNowAspect = 2.3 < e ? e : i, t = CommonParamById_1.configCommonParamById.GetIntConfig("BlackScreenFadeLerpFullTime") ?? 3, this.Iii = 1e3 * t, this.$Cl = 1e3 * t, this.g0t?.SetUIActive(!0), !0;
+            ModelManager_1.ModelManager.PlotModel.BlackScreenNowAspect = 2.3 < e ? e : i, this.ZCl(ModelManager_1.ModelManager.PlotModel.BlackScreenNowAspect)
         }
         return !1
     }

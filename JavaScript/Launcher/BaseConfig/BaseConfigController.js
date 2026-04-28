@@ -153,8 +153,8 @@ class BaseConfigController {
                         var i = UE.KuroStaticLibrary.HashStringWithSHA1(r);
                         if (!i) return LauncherLog_1.LauncherLog.Error("灰度检查: deviceId的SHA1值不合法", ["Name", e], ["DeviceId", r], ["SHA1", i ?? ""]), !1;
                         i = BigInt("0x" + i.substring(0, 8)), i = Number(i % BigInt(t.Divisor));
-                        if (i >= t.Left && i < t.Right) return BaseConfigModel_1.BaseConfigModel.BoxResultMap.set(e, 1), LauncherLog_1.LauncherLog.Info("灰度检查: 命中", ["Name", e], ["DeviceId", r], ["Mod", i], ["Range", [t.Left, t.Right]]), !0;
-                        LauncherLog_1.LauncherLog.Info("灰度检查: 未命中", ["Name", e], ["DeviceId", r], ["Mod", i], ["Range", [t.Left, t.Right]])
+                        if (i >= t.Left && i < t.Right) return BaseConfigModel_1.BaseConfigModel.BoxResultMap.set(e, 1), LauncherLog_1.LauncherLog.Info("灰度检查: 命中", ["Name", e], ["DeviceId", r], ["Mod", i], ["Range", [t.Left, t.Right]], ["Percent", (t.Right - t.Left) / t.Divisor * 100 + "%"]), !0;
+                        LauncherLog_1.LauncherLog.Info("灰度检查: 未命中", ["Name", e], ["DeviceId", r], ["Mod", i], ["Range", [t.Left, t.Right]], ["Percent", (t.Right - t.Left) / t.Divisor * 100 + "%"])
                     }
                     BaseConfigModel_1.BaseConfigModel.BoxResultMap.set(e, 2)
                 } else LauncherLog_1.LauncherLog.Warn("灰度检查: 不存在GrayBox数据", ["Name", e])

@@ -36,7 +36,7 @@ class EditFormationView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
         super(...arguments), this.l5t = [], this.Ivt = void 0, this.u4t = [10, 11, 12], this._5t = 0, this.u5t = 0, this.c5t = -1, this.m5t = !1, this.d5t = void 0, this.C5t = void 0, this.Dad = !0, this.DOf = !0, this.aPg = !0, this.g5t = e => {
             this.IsDestroyOrDestroying || (this.M3e(), this.f5t(this._5t, e))
-        }, this.QLg = (e, i, t, o) => {
+        }, this.GLg = (e, i, t, o) => {
             var r = ModelManager_1.ModelManager.EditFormationModel;
             r.SetEditingRoleId(this._5t, e, t), r.SetEditingRoleId(this._5t, i, o), this.g5t([e, i])
         }, this.oZe = (e, i) => {
@@ -162,9 +162,12 @@ class EditFormationView extends UiTickViewBase_1.UiTickViewBase {
                 var r = new FormationRoleView_1.FormationRoleView(e);
                 r.BindOnSelectRole(this.L5t), r.OnPointDown = ControllerHolder_1.ControllerHolder.FormationDragController.OnFormationRoleViewPointDown, r.OnGamePadDown = ControllerHolder_1.ControllerHolder.FormationDragController.OnFormationRoleViewGamePadDown, r.OnDragStart = ControllerHolder_1.ControllerHolder.FormationDragController.OnFormationRoleViewStartDrag, r.OnDragMove = ControllerHolder_1.ControllerHolder.FormationDragController.OnFormationRoleViewMoveDrag, r.OnDragEnd = ControllerHolder_1.ControllerHolder.FormationDragController.OnFormationRoleViewEndDrag, o.push(r.CreateThenShowByActorAsync(a.GetOwner())), this.l5t.push(r), e++
             }
-            t = new FormationRoleDragItem_1.FormationRoleDragItem, i = (o.push(t.CreateByActorAsync(this.GetItem(16).GetOwner())), await Promise.all(o), new FormationDragController_1.FormationDragData), t = (i.DragRoleItem = t, i.FormationRoleViewList = this.l5t, i.ExchangeRoleCallBack = this.QLg, ControllerHolder_1.ControllerHolder.FormationDragController.InitDragData(i), this.M3e(), ModelManager_1.ModelManager.GameModeModel.IsMulti);
+            t = new FormationRoleDragItem_1.FormationRoleDragItem, i = (o.push(t.CreateByActorAsync(this.GetItem(16).GetOwner())), await Promise.all(o), new FormationDragController_1.FormationDragData), t = (i.DragRoleItem = t, i.FormationRoleViewList = this.l5t, i.ExchangeRoleCallBack = this.GLg, ControllerHolder_1.ControllerHolder.FormationDragController.InitDragData(i), this.M3e(), ModelManager_1.ModelManager.GameModeModel.IsMulti);
             this.GetButton(6).RootUIComp.SetUIActive(!t), this.GetButton(9).RootUIComp.SetUIActive(!t), this.GetItem(13).SetUIActive(!1), this.k4t(!0)
         }
+    }
+    OnStart() {
+        ModelManager_1.ModelManager.RoleModel.StartGamePlayRoleEdit("Normal")
     }
     OnBeforeShow() {
         var e;

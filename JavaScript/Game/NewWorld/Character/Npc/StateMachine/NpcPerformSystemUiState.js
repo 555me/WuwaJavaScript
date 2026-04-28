@@ -37,10 +37,10 @@ class MontageInfo {
 }
 class NpcShopPerformParams {
     constructor() {
-        this.EnterMontageInfo = void 0, this.StandByMontageInfo = void 0, this.ShopSuccessMontageInfo = void 0, this.SwitchMusicMontageInfo = void 0, this.ExitMontageInfo = void 0, this.EnterFlow = void 0, this.ShopSuccessFlow = void 0, this.ShopFailedFlow = void 0, this.UpgradeFlow = void 0, this.UpgradeSequencePath = void 0, this.FinishDeliverySequence = "", this.ShowNpcWhilePlayingSequence = !1
+        this.EnterMontageInfo = void 0, this.StandByMontageInfo = void 0, this.ShopSuccessMontageInfo = void 0, this.SwitchMusicMontageInfo = void 0, this.ExitMontageInfo = void 0, this.DeliverSuccessMontageInfo = void 0, this.CompleteMontageInfo = void 0, this.EnterFlow = void 0, this.ShopSuccessFlow = void 0, this.ShopFailedFlow = void 0, this.UpgradeFlow = void 0, this.DeliverSuccessFlow = void 0, this.CompleteFlow = void 0, this.UpgradeSequencePath = void 0, this.FinishDeliverySequence = "", this.ShowNpcWhilePlayingSequence = !1
     }
     TryLoadAllMontage() {
-        this.EnterMontageInfo?.TryLoadAsset(), this.StandByMontageInfo?.TryLoadAsset(), this.ShopSuccessMontageInfo?.TryLoadAsset(), this.SwitchMusicMontageInfo?.TryLoadAsset(), this.ExitMontageInfo?.TryLoadAsset()
+        this.EnterMontageInfo?.TryLoadAsset(), this.StandByMontageInfo?.TryLoadAsset(), this.ShopSuccessMontageInfo?.TryLoadAsset(), this.SwitchMusicMontageInfo?.TryLoadAsset(), this.ExitMontageInfo?.TryLoadAsset(), this.CompleteMontageInfo?.TryLoadAsset(), this.DeliverSuccessMontageInfo?.TryLoadAsset()
     }
 }
 class NpcPerformSystemUiState extends NpcPerformBaseState_1.NpcPerformBaseState {
@@ -63,6 +63,10 @@ class NpcPerformSystemUiState extends NpcPerformBaseState_1.NpcPerformBaseState 
                 IsLoop: !1,
                 AnimStateParam: this.o7f.ExitMontageInfo.State
             })
+        }, this.Zrp = () => {
+            this.uKo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 86, "[CollectionItemDisplay]当提交物品成功时,播放提交成功剧情 EnterFlow,播放提交成功动作 ShopSuccessMontage", ["EntityId", this.Owner.Id], ["FlowId", this.o7f?.DeliverSuccessFlow?.FlowId]), this.o7f?.DeliverSuccessFlow && (ControllerHolder_1.ControllerHolder.FlowController.StartFlow(this.o7f.DeliverSuccessFlow.FlowListName, this.o7f.DeliverSuccessFlow.FlowId, this.o7f.DeliverSuccessFlow.StateId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAntiqueShopUpgradeSequenceFinished)), this.eop())
+        }, this.iop = () => {
+            this.uKo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 86, "[CollectionItemDisplay]当提交物品成功时,播放提交成功剧情 EnterFlow,播放提交成功动作 ShopSuccessMontage", ["EntityId", this.Owner.Id], ["FlowId", this.o7f?.CompleteFlow?.FlowId]), this.o7f?.CompleteFlow && (ControllerHolder_1.ControllerHolder.FlowController.StartFlow(this.o7f.CompleteFlow.FlowListName, this.o7f.CompleteFlow.FlowId, this.o7f.CompleteFlow.StateId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAntiqueShopUpgradeSequenceFinished)), this.rop())
         }, this.cir = () => {
             this.uKo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[CollectionItemDisplay]当提交物品成功时,播放提交成功剧情 EnterFlow,播放提交成功动作 ShopSuccessMontage", ["EntityId", this.Owner.Id], ["FlowId", this.o7f?.ShopSuccessFlow?.FlowId]), this._ir(this.o7f?.ShopSuccessFlow, this.uKo, !0), this.uir())
         }, this.mir = () => {
@@ -139,7 +143,10 @@ class NpcPerformSystemUiState extends NpcPerformBaseState_1.NpcPerformBaseState 
                 break;
             case IComponent_1.ENpcUiInteractType.SoundBox3:
             case IComponent_1.ENpcUiInteractType.SunSpirit:
-                this.o7f.EnterMontageInfo = new MontageInfo(t.EnterMontage), this.o7f.StandByMontageInfo = new MontageInfo(t.StandByMontage), this.o7f.ShopSuccessMontageInfo = new MontageInfo(t.ShopSuccessMontage), this.o7f.EnterFlow = t.EnterFlow, this.o7f.ShopSuccessFlow = t.ShopSuccessFlow, this.o7f.ShopFailedFlow = t.ShopFailedFlow, this.o7f.UpgradeFlow = t.UpgradeFlow, this.o7f.UpgradeSequencePath = t.UpgradeSequence, this.o7f.ShowNpcWhilePlayingSequence = !1, "Asset" === t.ExitMontage?.Type && (this.o7f.ExitMontageInfo = new MontageInfo(t.ExitMontage.Asset))
+                this.o7f.EnterMontageInfo = new MontageInfo(t.EnterMontage), this.o7f.StandByMontageInfo = new MontageInfo(t.StandByMontage), this.o7f.ShopSuccessMontageInfo = new MontageInfo(t.ShopSuccessMontage), this.o7f.EnterFlow = t.EnterFlow, this.o7f.ShopSuccessFlow = t.ShopSuccessFlow, this.o7f.ShopFailedFlow = t.ShopFailedFlow, this.o7f.UpgradeFlow = t.UpgradeFlow, this.o7f.UpgradeSequencePath = t.UpgradeSequence, this.o7f.ShowNpcWhilePlayingSequence = !1, "Asset" === t.ExitMontage?.Type && (this.o7f.ExitMontageInfo = new MontageInfo(t.ExitMontage.Asset));
+                break;
+            case IComponent_1.ENpcUiInteractType.VillageInfr:
+                this.o7f.EnterMontageInfo = new MontageInfo(t.EnterMontage), this.o7f.DeliverSuccessMontageInfo = new MontageInfo(t.DeliverSuccessMontage), this.o7f.CompleteMontageInfo = new MontageInfo(t.CompleteMontage), this.o7f.EnterFlow = t.EnterFlow, this.o7f.DeliverSuccessFlow = t.DeliverSuccessFlow, this.o7f.CompleteFlow = t.CompleteFlow
         }
     }
     n7f() {
@@ -172,10 +179,24 @@ class NpcPerformSystemUiState extends NpcPerformBaseState_1.NpcPerformBaseState 
         }), this.SetNpcAndChildEnable(), this._Ko = !1, this.uKo = void 0, this.d7f(), this.kre()
     }
     Ore() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BoughtItem, this.xdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSubmitItemSuccess, this.cir), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSubmitItemFail, this.mir), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSubmitItemLevelUp, this.Ybi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSubmitItemLevelMax, this.YUn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhonographSwitchMusic, this.UPl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnExitNpcInteract, this.APl)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BoughtItem, this.xdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSubmitItemSuccess, this.cir), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSubmitItemFail, this.mir), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSubmitItemLevelUp, this.Ybi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSubmitItemLevelMax, this.YUn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhonographSwitchMusic, this.UPl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnExitNpcInteract, this.APl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VillageDeliverySuccess, this.Zrp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VillageCompleteDelivery, this.iop)
     }
     kre() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BoughtItem, this.xdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSubmitItemSuccess, this.cir), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSubmitItemFail, this.mir), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSubmitItemLevelUp, this.Ybi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSubmitItemLevelMax, this.YUn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhonographSwitchMusic, this.UPl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnExitNpcInteract, this.APl)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BoughtItem, this.xdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSubmitItemSuccess, this.cir), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSubmitItemFail, this.mir), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSubmitItemLevelUp, this.Ybi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSubmitItemLevelMax, this.YUn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhonographSwitchMusic, this.UPl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnExitNpcInteract, this.APl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VillageDeliverySuccess, this.Zrp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VillageCompleteDelivery, this.iop)
+    }
+    eop() {
+        this.Htr === IComponent_1.ENpcUiInteractType.VillageInfr && this.o7f?.DeliverSuccessMontageInfo?.Asset?.IsValid() && this.PlayMontage({
+            MontageAsset: this.o7f.DeliverSuccessMontageInfo.Asset,
+            IsLoop: !1,
+            AnimStateParam: this.o7f.DeliverSuccessMontageInfo.State
+        })
+    }
+    rop() {
+        this.Htr === IComponent_1.ENpcUiInteractType.VillageInfr && this.o7f?.CompleteMontageInfo?.Asset?.IsValid() && this.PlayMontage({
+            MontageAsset: this.o7f.CompleteMontageInfo.Asset,
+            IsLoop: !1,
+            AnimStateParam: this.o7f.CompleteMontageInfo.State
+        })
     }
     Cir() {
         if (this.jtr) {

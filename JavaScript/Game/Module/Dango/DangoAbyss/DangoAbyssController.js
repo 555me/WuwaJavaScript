@@ -49,10 +49,10 @@ class DangoAbyssController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData, DangoAbyssController.sZs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAbyssDangoSelect, DangoAbyssController.X2c), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LeaveInstanceDungeonConfirm, DangoAbyssController.Ja1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, DangoAbyssController.p5a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete, DangoAbyssController.Ilt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowBadDangoTip, DangoAbyssController.gy1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAbyssFirstRoomEnter, DangoAbyssController.PreloadRoomMonsterEntitiesOnEnter)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(19847, this.Vvc), Net_1.Net.Register(20034, this.jvc), Net_1.Net.Register(25614, this.Hvc), Net_1.Net.Register(24330, this.$vc), Net_1.Net.Register(18499, this.Wvc), Net_1.Net.Register(27670, this.gvc)
+        Net_1.Net.Register(29345, this.Vvc), Net_1.Net.Register(19933, this.jvc), Net_1.Net.Register(15846, this.Hvc), Net_1.Net.Register(17703, this.$vc), Net_1.Net.Register(23008, this.Wvc), Net_1.Net.Register(21479, this.gvc)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(19847), Net_1.Net.UnRegister(20034), Net_1.Net.UnRegister(25614), Net_1.Net.UnRegister(24330), Net_1.Net.UnRegister(18499), Net_1.Net.UnRegister(27670)
+        Net_1.Net.UnRegister(29345), Net_1.Net.UnRegister(19933), Net_1.Net.UnRegister(15846), Net_1.Net.UnRegister(17703), Net_1.Net.UnRegister(23008), Net_1.Net.UnRegister(21479)
     }
     static OpenAbyssSelectViewByActivityId(e) {
         var n = new DangoAbyssData_1.DangoAbyssInsSelectViewData,
@@ -67,7 +67,7 @@ class DangoAbyssController extends UiControllerBase_1.UiControllerBase {
     static OpenGetDangoView(e) {
         if (ModelManager_1.ModelManager.GameModeModel.Loading) Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 27, "当前处于loading状态，不打开团子解锁界面");
         else {
-            const a = new Array;
+            const o = new Array;
             e.forEach((e, n) => {
                 var t = ModelManager_1.ModelManager.DangoAbyssModel.GetDangoAbyssRoleData(n).GetName(),
                     n = {
@@ -79,10 +79,10 @@ class DangoAbyssController extends UiControllerBase_1.UiControllerBase {
                         DetailName: ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(t, t),
                         DetailDialog: ""
                     };
-                a.push(n)
+                o.push(n)
             });
             e = {
-                DataList: a,
+                DataList: o,
                 ShowTime: 1e3
             };
             UiManager_1.UiManager.OpenView("DangoAbyssGetDangoView", e)
@@ -142,21 +142,21 @@ class DangoAbyssController extends UiControllerBase_1.UiControllerBase {
         if (t) {
             n = n.GetLevelPlayAllEntities(t);
             const r = new Set,
-                i = e => {
+                s = e => {
                     e = BlueprintConfigByBlueprintType_1.configBlueprintConfigByBlueprintType.GetConfig(e.BlueprintType);
                     return !(!e || e.EntityType !== S_ENTITY_TYPE_MONSTER)
                 };
             n.forEach(e => {
                 var n = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e);
                 if (n)
-                    if (i(n)) r.add(e);
+                    if (s(n)) r.add(e);
                     else {
                         e = n.ComponentsData, n = (0, IComponent_1.getComponent)(e, "SpawnMonsterComponent");
                         if (n && n.SpawnMonsterConfigs)
-                            for (const a of n.SpawnMonsterConfigs)
-                                for (const o of a.TargetsToAwake ?? []) {
-                                    var t = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(o);
-                                    t && i(t) && r.add(o)
+                            for (const o of n.SpawnMonsterConfigs)
+                                for (const a of o.TargetsToAwake ?? []) {
+                                    var t = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(a);
+                                    t && s(t) && r.add(a)
                                 }
                     } return !0
             }), await PreloadControllerNew_1.PreloadControllerNew.PreLoadLevelEntityByPbDataIds(Array.from(r))
@@ -176,23 +176,23 @@ class DangoAbyssController extends UiControllerBase_1.UiControllerBase {
         var e = new AsyncTask_1.AsyncTask("AbyssSubLevelController", async () => {
             ModelManager_1.ModelManager.SubLevelLoadingModel.ScreenEffect = 1;
             const [n, t] = this.UWa(r);
-            if (0 === n.length && 0 === t.length) await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(17, 3);
+            if (0 === n.length && 0 === t.length) await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(17, 3, "DangoAbyssController_HandleSubLevelNotify");
             else {
                 var e = Vector_1.Vector.Create(r.iPs, r.rPs, r.gqs),
-                    a = new UE.Rotator(0, r.fqs, 0);
-                await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(17, 3);
-                const o = new CustomPromise_1.CustomPromise;
-                ControllerHolder_1.ControllerHolder.SubLevelController.ChangeSubLevel(n, t, 0, e, a, e => {
-                    e ? o.SetResult(!0) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 27, "团子深渊子关卡加载失败", ["unloads", n], ["newLoads", t])
-                }), await o.Promise
+                    o = new UE.Rotator(0, r.fqs, 0);
+                await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(17, 3, "DangoAbyssController_HandleSubLevelNotify");
+                const a = new CustomPromise_1.CustomPromise;
+                ControllerHolder_1.ControllerHolder.SubLevelController.ChangeSubLevel(n, t, 0, e, o, e => {
+                    e ? a.SetResult(!0) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 27, "团子深渊子关卡加载失败", ["unloads", n], ["newLoads", t])
+                }), await a.Promise
             }
-            return await this.Qvc(r.Vy_), await this.PreloadRoomMonsterEntities(), await LevelLoadingController_1.LevelLoadingController.WaitCloseLoading(17, 1), !0
+            return await this.Qvc(r.Vy_), await this.PreloadRoomMonsterEntities(), await LevelLoadingController_1.LevelLoadingController.WaitCloseLoading(17, "DangoAbyssController_HandleSubLevelNotify", 1), !0
         });
         TaskSystem_1.TaskSystem.AddTask(e), await TaskSystem_1.TaskSystem.Run()
     }
     static async Qvc(e) {
         var n = Protocol_1.Aki.Protocol.v0c.create(),
-            e = (n.Vy_ = e, await Net_1.Net.CallAsync(17925, n));
+            e = (n.Vy_ = e, await Net_1.Net.CallAsync(24334, n));
         e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 27, "团子深渊进入下个房间失败")
     }
     static UWa(n) {
@@ -210,8 +210,8 @@ class DangoAbyssController extends UiControllerBase_1.UiControllerBase {
             },
             t = ModelManager_1.ModelManager.DangoAbyssModel.GetCurrentChallengeId(),
             t = !ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoAbyssInstById(t).IfStoryChallenge,
-            a = [];
-        a.push(n), t && a.push({
+            o = [];
+        o.push(n), t && o.push({
             ButtonTextId: "ConfirmBox_133_ButtonText_1",
             IsTimeDownCloseView: !1,
             IsClickedCloseView: !1,
@@ -220,18 +220,18 @@ class DangoAbyssController extends UiControllerBase_1.UiControllerBase {
             },
             DescriptionTextId: void 0
         });
-        const o = [];
+        const a = [];
         e.j7n.gws.forEach(e => {
             e = new RewardItemData_1.RewardItemData(e.s5n, e.m9n, void 0);
-            o.push(e)
+            a.push(e)
         });
         n = ModelManager_1.ModelManager.DangoAbyssModel.GetInstanceProgress(), t = {
-            RewardItemData: o,
+            RewardItemData: a,
             Progress: n
         }, e = {
             ConfigId: ItemRewardDefine_1.ABYSS_SUCCESS,
             IsSuccess: !0,
-            ButtonInfoList: a,
+            ButtonInfoList: o,
             DangoAbyssSuccessData: t,
             IsBagFull: !1
         };
@@ -239,24 +239,24 @@ class DangoAbyssController extends UiControllerBase_1.UiControllerBase {
     }
     static AbyssLikePlayer(e) {
         var n = new Protocol_1.Aki.Protocol.f0c;
-        n.W5n = e, Net_1.Net.Call(23562, n, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19393)
+        n.W5n = e, Net_1.Net.Call(19416, n, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22161)
         })
     }
     static async RequestAbyssRankList(e) {
         var n = new Protocol_1.Aki.Protocol.A0c,
-            e = (n.s5n = e, await Net_1.Net.CallAsync(16077, n));
-        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrAbyssRankListCd && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16702), ModelManager_1.ModelManager.DangoAbyssModel.OnAbyssChallegenRankUpdate(e))
+            e = (n.s5n = e, await Net_1.Net.CallAsync(27812, n));
+        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrAbyssRankListCd && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17988), ModelManager_1.ModelManager.DangoAbyssModel.OnAbyssChallegenRankUpdate(e))
     }
     static async RequestAbyssSelfRank(e) {
         var n = new Protocol_1.Aki.Protocol.B0c,
-            e = (n.s5n = e, await Net_1.Net.CallAsync(27182, n));
+            e = (n.s5n = e, await Net_1.Net.CallAsync(21442, n));
         ModelManager_1.ModelManager.DangoAbyssModel.OnAbyssChallengeSelfRankUpdate(e)
     }
     static async RequestSetAbyssShowName(e, n) {
         var t = new Protocol_1.Aki.Protocol.x0c,
-            t = (t.e8n = e, t.lnc = n, await Net_1.Net.CallAsync(20870, t));
-        return !!t && (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 23062), !1) : (ModelManager_1.ModelManager.DangoAbyssModel.OnAnonymousNameStateChange(e, n), !0))
+            t = (t.e8n = e, t.lnc = n, await Net_1.Net.CallAsync(15417, t));
+        return !!t && (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 25594), !1) : (ModelManager_1.ModelManager.DangoAbyssModel.OnAnonymousNameStateChange(e, n), !0))
     }
     static StartAbyssChallenge(e) {
         e = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoAbyssInstById(e);
@@ -275,33 +275,33 @@ class DangoAbyssController extends UiControllerBase_1.UiControllerBase {
     static RefreshAbyssDangoAnimation(e, n, t) {
         DangoAbyssActorManager_1.DangoAbyssActorManager.RefreshSkeletalObserverAnimation(e, n, t)
     }
-    static RefreshAbyssDangoModel(e, n, t, a) {
-        let o = void 0,
+    static RefreshAbyssDangoModel(e, n, t, o) {
+        let a = void 0,
             r = 0,
-            i = "";
-        n === DangoAbyssDefine_1.BADDANGOID ? (o = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetBadDangoTransform(), r = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetBadDangoMeshId(), i = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetBadDangoStandAni()) : (l = (s = ModelManager_1.ModelManager.DangoAbyssModel.GetDangoAbyssRoleData(n)).GetPhantomId(), o = ModelManager_1.ModelManager.PhantomBattleModel.GetMeshTransform(l), i = ModelManager_1.ModelManager.PhantomBattleModel.GetStandAnim(l), r = s.GetMeshId());
-        var s, l = {
+            s = "";
+        n === DangoAbyssDefine_1.BADDANGOID ? (a = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetBadDangoTransform(), r = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetBadDangoMeshId(), s = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetBadDangoStandAni()) : (l = (i = ModelManager_1.ModelManager.DangoAbyssModel.GetDangoAbyssRoleData(n)).GetPhantomId(), a = ModelManager_1.ModelManager.PhantomBattleModel.GetMeshTransform(l), s = ModelManager_1.ModelManager.PhantomBattleModel.GetStandAnim(l), r = i.GetMeshId());
+        var i, l = {
             DangoId: n,
             MeshId: r,
             DangoPointCase: t,
-            Transform: o,
-            StandAnimationName: i
+            Transform: a,
+            StandAnimationName: s
         };
-        DangoAbyssActorManager_1.DangoAbyssActorManager.RefreshDangoSkeletalObserverHandle(e, l, a)
+        DangoAbyssActorManager_1.DangoAbyssActorManager.RefreshDangoSkeletalObserverHandle(e, l, o)
     }
     static DestroyAbyssDangoObserver(e) {
         DangoAbyssActorManager_1.DangoAbyssActorManager.DestroyDangoSkeletalObserverHandle(e)
     }
     static RequestQuitChallenge() {
         var e = new Protocol_1.Aki.Protocol.u0c;
-        Net_1.Net.Call(29554, e, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15633)
+        Net_1.Net.Call(23162, e, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22535)
         })
     }
     static RequestChallengeUnlock(e) {
         var n = new Protocol_1.Aki.Protocol._0c;
-        n.e8n = e, Net_1.Net.Call(23068, n, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22542)
+        n.e8n = e, Net_1.Net.Call(24005, n, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28919)
         })
     }
 }
@@ -317,20 +317,20 @@ exports.DangoAbyssController = DangoAbyssController, (_a = DangoAbyssController)
         var e = ModelManager_1.ModelManager.GameModeModel.IsMulti;
         if (ModelManager_1.ModelManager.DangoAbyssModel.OnAbyssChallengeResultNotify(n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAbyssChallengeResult), e) {
             var t = [],
-                a = n.j7n.TRs.length;
-            for (let e = 0; e < a; e++) {
-                var o = n.j7n.TRs[e],
-                    r = o.W5n,
-                    i = ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamListById(r),
-                    s = i?.PlayerTitleId ?? 0,
-                    l = i?.PlayerTitleStarLevel ?? 0,
-                    _ = i?.Sex ?? 0,
-                    g = i?.IsSelf ?? !1;
+                o = n.j7n.TRs.length;
+            for (let e = 0; e < o; e++) {
+                var a = n.j7n.TRs[e],
+                    r = a.W5n,
+                    s = ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamListById(r),
+                    i = s?.PlayerTitleId ?? 0,
+                    l = s?.PlayerTitleStarLevel ?? 0,
+                    _ = s?.Sex ?? 0,
+                    g = s?.IsSelf ?? !1;
                 const M = [];
                 var y = [],
-                    d = 0 < o.dUs.length ? 1 : 0;
+                    d = 0 < a.dUs.length ? 1 : 0;
                 for (let e = 0; e < d; e++) {
-                    var D = o.dUs[e],
+                    var D = a.dUs[e],
                         c = {
                             Id: D.K0c?.h5n ?? 0,
                             Count: D.K0c?.e5n ?? 0
@@ -353,17 +353,17 @@ exports.DangoAbyssController = DangoAbyssController, (_a = DangoAbyssController)
                         MedalColorHex: SolarSpeedDefine_1.medalColorHex[v],
                         FxColorHex: SolarSpeedDefine_1.fxColorHex[v],
                         PlayerIndexIconPath: (g ? SolarSpeedDefine_1.playerIndexSelfIconMap : SolarSpeedDefine_1.playerIndexIconMap)[e],
-                        NameText: i?.PlayerName ?? "",
+                        NameText: s?.PlayerName ?? "",
                         IconData: {
-                            IconPath: void 0 === i ? "" : ModelManager_1.ModelManager.PersonalModel.GetPlayerHeadData(i.HeadId, !1).GetRoleHeadIconCircle()
+                            IconPath: void 0 === s ? "" : ModelManager_1.ModelManager.PersonalModel.GetPlayerHeadData(s.HeadId, !1).GetRoleHeadIconCircle()
                         },
-                        LikeCount: o.V0c,
+                        LikeCount: a.V0c,
                         SubDescData: M,
                         MainDescData: y,
                         AvatarTexturePath: SolarSpeedDefine_1.avatarPattern[v],
                         LineTexturePath: SolarSpeedDefine_1.linePattern[v],
                         BgTexturePath: SolarSpeedDefine_1.bgPattern[v],
-                        PlayerTitle: s,
+                        PlayerTitle: i,
                         PlayerTitleStarLevel: l,
                         Sex: _
                     };

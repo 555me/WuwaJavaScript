@@ -42,7 +42,7 @@ class LevelEventCaptureRequest extends LevelGeneralBase_1.LevelEventBase {
                         o = (i(this.E0), ModelManager_1.ModelManager.VisionCaptureModel?.AllVisionEntityIds);
                     if (o)
                         for (const h of o.keys()) i(h);
-                    var o = EntitySystem_1.EntitySystem.Get(this.E0).GetComponent(215).ActorLocationProxy,
+                    var o = EntitySystem_1.EntitySystem.Get(this.E0).GetComponent(217).ActorLocationProxy,
                         s = Vector_1.Vector.Distance(o, l),
                         s = MathUtils_1.MathUtils.Clamp(s, e, p);
                     let n = MathUtils_1.MathUtils.GetNextPointWithDistance(l, o, s);
@@ -59,7 +59,7 @@ class LevelEventCaptureRequest extends LevelGeneralBase_1.LevelEventBase {
                             let e = !0;
                             for (const o of t) {
                                 var r = EntitySystem_1.EntitySystem.Get(o);
-                                r?.Valid && (this.kLe(a, o), r = r.GetComponent(157)) && (e ? (e = !1, r.ExecuteCapture(this.NLe, n)) : r.AfterCapture())
+                                r?.Valid && (this.kLe(a, o), r = r.GetComponent(159)) && (e ? (e = !1, r.ExecuteCapture(this.NLe, n)) : r.AfterCapture())
                             }
                             this.FinishExecute(!0)
                         } else this.FinishExecute(!1)
@@ -77,7 +77,7 @@ class LevelEventCaptureRequest extends LevelGeneralBase_1.LevelEventBase {
     }
     OLe(e) {
         var e = EntitySystem_1.EntitySystem.Get(e);
-        e && (e = e.GetComponent(157)) && e.ExecuteCapture(this.NLe)
+        e && (e = e.GetComponent(159)) && e.ExecuteCapture(this.NLe)
     }
     OnReset() {
         this.NLe = void 0, this.E0 = 0

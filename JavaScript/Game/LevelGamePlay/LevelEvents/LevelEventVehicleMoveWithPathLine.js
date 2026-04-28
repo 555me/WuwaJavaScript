@@ -28,7 +28,7 @@ class LevelEventVehicleMoveWithPathLine extends LevelGeneralBase_1.LevelEventBas
                 this.CreateWaitEntityTask(this.OPt.TargetVehicle.VehicleId);
                 break;
             case "Triggered":
-                this.Jh = this.N1C(t), this.Cuc();
+                this.Jh = this.tuC(t), this.Cuc();
                 break;
             default:
                 Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "不支持的目标类型", ["Type", this.OPt.TargetVehicle.Type]), this.FinishExecute(!1)
@@ -51,12 +51,12 @@ class LevelEventVehicleMoveWithPathLine extends LevelGeneralBase_1.LevelEventBas
     }
     guc() {
         if (Global_1.Global.BaseCharacter) {
-            var e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(243)?.VehicleEntity;
+            var e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(245)?.VehicleEntity;
             if (e) return e;
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 50, "获取玩家载具失败，玩家当前表现上并未乘坐载具")
         } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "获取玩家载具失败，找不到全局玩家角色")
     }
-    N1C(e) {
+    tuC(e) {
         if (5 !== e.Type) Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "获取载具失败，尝试从非触发器获取触发实体对象", ["Type", e.Type], ["SubType", e.SubType]);
         else {
             var t;
@@ -69,11 +69,11 @@ class LevelEventVehicleMoveWithPathLine extends LevelGeneralBase_1.LevelEventBas
             switch (this.OPt.ControlType.Type) {
                 case "EnterPathMoving":
                     var e = this.OPt.SplineEntityId,
-                        t = this.Jh.GetComponent(119);
+                        t = this.Jh.GetComponent(121);
                     t?.SetExtraMoveParams(this.OPt.ControlType.ControlParams), t?.StartSplineMove(e, this.OPt.ControlType.Pattern);
                     break;
                 case "ExitPathMoving":
-                    t = this.OPt.SplineEntityId, e = this.Jh.GetComponent(119);
+                    t = this.OPt.SplineEntityId, e = this.Jh.GetComponent(121);
                     e?.ResetExtraMoveParams(), e?.EndSplineMove(t);
                     break;
                 default:

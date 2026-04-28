@@ -5,7 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 const InputEnums_1 = require("../../../Input/InputEnums");
 class BattleSkillDataBase {
     constructor() {
-        this.ZMe = "", this.npo = !1, this.IsExploreAsFight = !1, this.AttributeId = 0, this.MaxAttributeId = 0, this.IsShowLongPressInternal = !1, this.LongPressDuration = 0, this.IsConfigShowLongPress = !1, this.IsVisibleInternal = !0, this.IsEnableSlideControl = !1, this.IsLimitCountCustom = !1, this.RemainingCountCustom = 0, this.TotalCoolDownCustom = 0, this.HideCoolDownTextCustom = !1, this.IsLimitCountVehicleSkill = !1, this.RemainingCountVehicleSkill = 0, this.IsEnableDotIndicator = !1, this.DotIndicatorCount = 0
+        this.ZMe = "", this.npo = !1, this.IsExploreAsFight = !1, this.AttributeUsageMode = 0, this.AttributeUsageParams = void 0, this.AttributeId = 0, this.MaxAttributeId = 0, this.IsShowLongPressInternal = !1, this.LongPressDuration = 0, this.IsConfigShowLongPress = !1, this.IsVisibleInternal = !0, this.IsEnableSlideControl = !1, this.IsLimitCountCustom = !1, this.RemainingCountCustom = 0, this.TotalCoolDownCustom = 0, this.HideCoolDownTextCustom = !1, this.IsLimitCountVehicleSkill = !1, this.RemainingCountVehicleSkill = 0, this.IsEnableDotIndicator = !1, this.DotIndicatorCount = 0, this.SharedHoldRingFxActions = void 0
     }
     InitData(t) {
         this.ZMe = t, this.OnInitData()
@@ -150,6 +150,7 @@ class BattleSkillDataBase {
     IsSkillIdChangeByTag() {
         return !1
     }
+    GetValidSharedHoldRingFxActions() {}
 }
 exports.BattleSkillDataBase = BattleSkillDataBase;
 //# sourceMappingURL=BattleSkillDataBase.js.map

@@ -22,8 +22,10 @@ const UE = require("ue"),
     NewSoundDetectRewardItem_1 = require("./NewSoundDetectRewardItem"),
     NewSoundLordItem_1 = require("./NewSoundLordItem"),
     NewSoundNormalItem_1 = require("./NewSoundNormalItem"),
+    NewSoundNoSoundAreaItem_1 = require("./NewSoundNoSoundAreaItem"),
     NewSoundTeachItem_1 = require("./NewSoundTeachItem"),
     NewSoundTowerItem_1 = require("./NewSoundTowerItem"),
+    NewSoundVisionItem_1 = require("./NewSoundVisionItem"),
     NewSoundWeeklyRogueItem_1 = require("./NewSoundWeeklyRogueItem");
 class NewSoundDetectItemData {
     constructor() {
@@ -33,7 +35,7 @@ class NewSoundDetectItemData {
 exports.NewSoundDetectItemData = NewSoundDetectItemData;
 class NewSoundDetectItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.T8e = void 0, this.Pe = void 0, this.ZAt = void 0, this.L8e = void 0, this.D8e = void 0, this.R8e = void 0, this.U8e = void 0, this.A8e = void 0, this.Z4_ = void 0, this.oO_ = void 0, this.YVe = () => {
+        super(...arguments), this.T8e = void 0, this.Pe = void 0, this.ZAt = void 0, this.L8e = void 0, this.D8e = void 0, this.R8e = void 0, this.U8e = void 0, this.A8e = void 0, this.Z4_ = void 0, this.ccp = void 0, this.dcp = void 0, this.oO_ = void 0, this.YVe = () => {
             return new NewSoundDetectRewardItem_1.NewSoundDetectRewardItem
         }, this.P8e = () => {
             if (ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("DungeonDetection");
@@ -65,13 +67,13 @@ class NewSoundDetectItem extends GridProxyAbstract_1.GridProxyAbstract {
                 var t = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetShowReward(this.Pe.Conf.ShowRewardMap, e),
                     i = ModelManager_1.ModelManager.AdventureGuideModel.IsDetectionFinished(this.Pe),
                     o = new Array;
-                for (const n of t.keys()) {
-                    var r = [{
+                for (const r of t.keys()) {
+                    var n = [{
                         IncId: 0,
-                        ItemId: n
-                    }, t.get(n)];
+                        ItemId: r
+                    }, t.get(r)];
                     o.push({
-                        ItemData: r,
+                        ItemData: n,
                         HaveFinish: i
                     })
                 }
@@ -81,21 +83,21 @@ class NewSoundDetectItem extends GridProxyAbstract_1.GridProxyAbstract {
             this.T8e?.ContentItem && this.T8e?.ScrollToLeft(0)
         }, this.ru_ = () => {
             var t = [];
-            for (const n of ConfigManager_1.ConfigManager.ConditionConfig.GetGroupConditionIds(this.Pe.Conf.LockCon)) {
-                var i, o = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionConfig(n);
+            for (const r of ConfigManager_1.ConfigManager.ConditionConfig.GetGroupConditionIds(this.Pe.Conf.LockCon)) {
+                var i, o = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionConfig(r);
                 let e = -1;
                 o.AccessId && (i = ConfigManager_1.ConfigManager.GetWayConfig.GetConfigById(o.AccessId), e = i.SkipName);
-                const r = {
-                    ConditionId: n,
+                const n = {
+                    ConditionId: r,
                     ConditionTextId: o.Description,
                     IsFinished: !1,
                     AccessId: o.AccessId,
                     AccessType: e
                 };
-                t.push(r)
+                t.push(n)
             }
-            const r = new ConditionGroupData_1.ConditionGroupData(this.Pe.Conf.LockCon, t);
-            UiManager_1.UiManager.OpenView("CommonConditionView", r)
+            const n = new ConditionGroupData_1.ConditionGroupData(this.Pe.Conf.LockCon, t);
+            UiManager_1.UiManager.OpenView("CommonConditionView", n)
         }
     }
     OnRegisterComponent() {
@@ -112,16 +114,18 @@ class NewSoundDetectItem extends GridProxyAbstract_1.GridProxyAbstract {
             [9, UE.UIItem],
             [10, UE.UIItem],
             [11, UE.UIItem],
-            [12, UE.UIButtonComponent]
+            [12, UE.UIButtonComponent],
+            [13, UE.UIItem],
+            [14, UE.UIItem]
         ], this.BtnBindInfo = [
             [12, this.ru_]
         ]
     }
     async OnBeforeStartAsync() {
-        this.ZAt = new ButtonItem_1.ButtonItem, await this.ZAt.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.ZAt.SetFunction(this.P8e), this.oO_ = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.YVe), this.D8e = new NewSoundLordItem_1.NewSoundLordItem, this.R8e = new NewSoundNormalItem_1.NewSoundNormalItem, this.U8e = new NewSoundTeachItem_1.NewSoundTeachItem, this.A8e = new NewSoundTowerItem_1.NewSoundTowerItem, this.Z4_ = new NewSoundWeeklyRogueItem_1.NewSoundWeeklyRogueItem, await Promise.all([this.D8e.CreateByActorAsync(this.GetItem(2).GetOwner()), this.R8e.CreateByActorAsync(this.GetItem(5).GetOwner()), this.U8e.CreateByActorAsync(this.GetItem(4).GetOwner()), this.A8e.CreateByActorAsync(this.GetItem(3).GetOwner()), this.Z4_.CreateByActorAsync(this.GetItem(10).GetOwner())])
+        this.ZAt = new ButtonItem_1.ButtonItem, await this.ZAt.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.ZAt.SetFunction(this.P8e), this.oO_ = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.YVe), this.D8e = new NewSoundLordItem_1.NewSoundLordItem, this.R8e = new NewSoundNormalItem_1.NewSoundNormalItem, this.U8e = new NewSoundTeachItem_1.NewSoundTeachItem, this.A8e = new NewSoundTowerItem_1.NewSoundTowerItem, this.Z4_ = new NewSoundWeeklyRogueItem_1.NewSoundWeeklyRogueItem, this.ccp = new NewSoundVisionItem_1.NewSoundVisionItem, this.dcp = new NewSoundNoSoundAreaItem_1.NewSoundNoSoundAreaItem, await Promise.all([this.D8e.CreateByActorAsync(this.GetItem(2).GetOwner()), this.R8e.CreateByActorAsync(this.GetItem(5).GetOwner()), this.U8e.CreateByActorAsync(this.GetItem(4).GetOwner()), this.A8e.CreateByActorAsync(this.GetItem(3).GetOwner()), this.Z4_.CreateByActorAsync(this.GetItem(10).GetOwner()), this.ccp.CreateByActorAsync(this.GetItem(13).GetOwner()), this.dcp.CreateByActorAsync(this.GetItem(14).GetOwner())])
     }
     SyncStart() {
-        this.ZAt = new ButtonItem_1.ButtonItem, this.ZAt.CreateThenShowByActor(this.GetItem(1).GetOwner()), this.ZAt.SetFunction(this.P8e), this.oO_ = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.YVe), this.D8e = new NewSoundLordItem_1.NewSoundLordItem, this.R8e = new NewSoundNormalItem_1.NewSoundNormalItem, this.U8e = new NewSoundTeachItem_1.NewSoundTeachItem, this.A8e = new NewSoundTowerItem_1.NewSoundTowerItem, this.Z4_ = new NewSoundWeeklyRogueItem_1.NewSoundWeeklyRogueItem, this.D8e.CreateByActor(this.GetItem(2).GetOwner()), this.R8e.CreateByActor(this.GetItem(5).GetOwner()), this.U8e.CreateByActor(this.GetItem(4).GetOwner()), this.A8e.CreateByActor(this.GetItem(3).GetOwner()), this.Z4_.CreateByActor(this.GetItem(10).GetOwner())
+        this.ZAt = new ButtonItem_1.ButtonItem, this.ZAt.CreateThenShowByActor(this.GetItem(1).GetOwner()), this.ZAt.SetFunction(this.P8e), this.oO_ = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.YVe), this.D8e = new NewSoundLordItem_1.NewSoundLordItem, this.R8e = new NewSoundNormalItem_1.NewSoundNormalItem, this.U8e = new NewSoundTeachItem_1.NewSoundTeachItem, this.A8e = new NewSoundTowerItem_1.NewSoundTowerItem, this.Z4_ = new NewSoundWeeklyRogueItem_1.NewSoundWeeklyRogueItem, this.ccp = new NewSoundVisionItem_1.NewSoundVisionItem, this.dcp = new NewSoundNoSoundAreaItem_1.NewSoundNoSoundAreaItem, this.D8e.CreateByActor(this.GetItem(2).GetOwner()), this.R8e.CreateByActor(this.GetItem(5).GetOwner()), this.U8e.CreateByActor(this.GetItem(4).GetOwner()), this.A8e.CreateByActor(this.GetItem(3).GetOwner()), this.Z4_.CreateByActor(this.GetItem(10).GetOwner()), this.ccp.CreateByActor(this.GetItem(13).GetOwner()), this.dcp.CreateByActor(this.GetItem(14).GetOwner())
     }
     OnStart() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NewSoundAreaRefreshReward, this.x8e)
@@ -132,8 +136,8 @@ class NewSoundDetectItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, t, i) {
         const o = e.DetectRecordData;
         this.Pe = o, this.L8e?.SetUiActive(!1);
-        var r = o.Conf.Secondary;
-        switch (r) {
+        var n = o.Conf.Secondary;
+        switch (n) {
             case 61:
                 this.D8e?.SetUiActive(!0), this.L8e = this.D8e;
                 break;
@@ -147,34 +151,41 @@ class NewSoundDetectItem extends GridProxyAbstract_1.GridProxyAbstract {
             case 29:
                 this.Z4_?.SetUiActive(!0), this.L8e = this.Z4_;
                 break;
+            case 7:
+            case 21:
+                this.ccp?.SetUiActive(!0), this.L8e = this.ccp;
+                break;
+            case 22:
+                this.dcp?.SetUiActive(!0), this.L8e = this.dcp;
+                break;
             default:
                 this.R8e?.SetUiActive(!0), this.L8e = this.R8e
         }
         this.L8e?.Update(e);
-        var n = ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByData(o),
-            s = n || !o.IsLock,
+        var r = ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByData(o),
+            s = r || !o.IsLock,
             a = ModelManager_1.ModelManager.AdventureGuideModel.IsDetectionNewContentOpen(o);
-        this.GetItem(7).SetUIActive(n), this.ZAt?.SetUiActive(s), 63 === this.Pe.Conf.Secondary || 64 === this.Pe.Conf.Secondary ? (this.GetItem(6).SetUIActive(!1), this.GetItem(11).SetUIActive(!s)) : (this.GetItem(6).SetUIActive(!s), this.GetItem(11).SetUIActive(!1)), 6 === r || 62 === r ? (s = ModelManager_1.ModelManager.AdventureGuideModel.IsRoleTutorialNew(o.Conf.Id) && !ModelManager_1.ModelManager.AdventureGuideModel.IsDetectionFinished(this.Pe), this.GetItem(9).SetUIActive(s)) : (r = !n && a, this.GetItem(9).SetUIActive(r));
+        this.GetItem(7).SetUIActive(r), this.ZAt?.SetUiActive(s), 63 === this.Pe.Conf.Secondary || 64 === this.Pe.Conf.Secondary ? (this.GetItem(6).SetUIActive(!1), this.GetItem(11).SetUIActive(!s)) : (this.GetItem(6).SetUIActive(!s), this.GetItem(11).SetUIActive(!1)), 6 === n || 62 === n ? (s = ModelManager_1.ModelManager.AdventureGuideModel.IsRoleTutorialNew(o.Conf.Id) && !ModelManager_1.ModelManager.AdventureGuideModel.IsDetectionFinished(this.Pe), this.GetItem(9).SetUIActive(s)) : (n = !r && a, this.GetItem(9).SetUIActive(n));
         let h = 0;
         if (0 === o.Type) {
             s = o.Conf;
             if (s.SubDungeonId && !ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(s.SubDungeonId) && 6 === o.Conf.Secondary) return
         } else {
-            n = o.Conf;
-            61 === o.Conf.Secondary && (h = n.AdditionalId)
+            r = o.Conf;
+            61 === o.Conf.Secondary && (h = r.AdditionalId)
         }
-        let l = 0;
-        h && (a = ModelManager_1.ModelManager.LordGymModel.GetHasFinishLord(h), l = a + 1), l = 0 !== l ? l : ModelManager_1.ModelManager.AdventureGuideModel.CurrentShowLevel;
-        var d = 63 === this.Pe.Conf.Secondary || 64 === this.Pe.Conf.Secondary ? ConfigManager_1.ConfigManager.AdventureModuleConfig.GetNightMareShowReward(this.Pe.Conf.ShowRewardMapCalabash) : ConfigManager_1.ConfigManager.AdventureModuleConfig.GetShowReward(o.Conf.ShowRewardMap, l);
-        if (d) {
+        let d = 0;
+        h && (a = ModelManager_1.ModelManager.LordGymModel.GetHasFinishLord(h), d = a + 1), d = 0 !== d ? d : ModelManager_1.ModelManager.AdventureGuideModel.CurrentShowLevel;
+        var l = 63 === this.Pe.Conf.Secondary || 64 === this.Pe.Conf.Secondary ? ConfigManager_1.ConfigManager.AdventureModuleConfig.GetNightMareShowReward(this.Pe.Conf.ShowRewardMapCalabash) : ConfigManager_1.ConfigManager.AdventureModuleConfig.GetShowReward(o.Conf.ShowRewardMap, d);
+        if (l) {
             var _ = ModelManager_1.ModelManager.AdventureGuideModel.IsDetectionFinished(this.Pe),
                 u = new Array;
-            for (const c of d.keys()) {
+            for (const c of l.keys()) {
                 const o = {
                     ItemData: [{
                         IncId: 0,
                         ItemId: c
-                    }, d.get(c)],
+                    }, l.get(c)],
                     HaveFinish: _
                 };
                 u.push(o)

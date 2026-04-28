@@ -23,7 +23,7 @@ class LoadAsyncPromise {
         }, t, "Ui.LoadAsync")
     }
     CancelAsyncLoad() {
-        this.HandleId !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.HandleId)
+        this.HandleId !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.HandleId), this.YPo = ResourceSystem_1.ResourceSystem.InvalidId, this.CustomPromise.SetResult(void 0))
     }
 }
 exports.LoadAsyncPromise = LoadAsyncPromise;

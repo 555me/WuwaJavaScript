@@ -30,11 +30,11 @@ class QuickNavigateItemPanelA extends UiPanelBase_1.UiPanelBase {
             t = this.GetText(1),
             t = (LguiUtil_1.LguiUtil.SetLocalTextNew(t, e.Title), this.GetTexture(2)),
             e = (this.SetTextureByPath(e.Logo, t), this.RYa.HasState);
-        4 === this.RYa.RefreshType && this.Ilh(), this.GetItem(3).SetUIActive(e)
+        this.Ilh(), this.GetItem(3).SetUIActive(e)
     }
     Ilh() {
         var e = this.GetExtendToggle(0);
-        this.RYa.IsSelected ? e.SetToggleState(1) : e.SetToggleState(0)
+        this.RYa.HasState ? e.SetToggleState(this.RYa.IsExpand ? 1 : 0) : e.SetToggleState(this.RYa.IsSelected ? 1 : 0)
     }
 }
 exports.QuickNavigateItemPanelA = QuickNavigateItemPanelA;

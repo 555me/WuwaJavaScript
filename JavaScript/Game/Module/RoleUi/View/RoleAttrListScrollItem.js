@@ -25,7 +25,8 @@ class RoleAttrListScrollItem extends UiPanelBase_1.UiPanelBase {
             [5, UE.UIText],
             [6, UE.UIItem],
             [7, UE.UIItem],
-            [8, UE.UIText]
+            [8, UE.UIText],
+            [9, UE.UIItem]
         ], this.BtnBindInfo = [
             [0, this.ToggleEvent]
         ]
@@ -38,7 +39,7 @@ class RoleAttrListScrollItem extends UiPanelBase_1.UiPanelBase {
         this.SPe && (this.SPe.Clear(), this.SPe = void 0)
     }
     ShowTemp(e, i) {
-        this.GetSprite(1).useChangeColor = i % 2 == 1;
+        this.GetSprite(1).SetUIActive(i % 2 == 1), this.GetItem(9).SetUIActive(i % 2 == 0);
         i = e, this.Pe = i, this.SetAttrValue(i), this.GetText(3).ShowTextNew(i.GetName()), this.SetTextureByPath(i.GetIcon(), this.GetTexture(2)), e = i.GetDesc();
         e ? (this.GetItem(6).SetUIActive(!0), this.GetText(8).ShowTextNew(e)) : this.GetItem(6).SetUIActive(!1)
     }

@@ -19,7 +19,7 @@ class TsTaskPlayWalkingOverlayMontage extends TsTaskAbortImmediatelyBase_1.defau
     ReceiveExecuteAI(t, s) {
         this.InitTsVariables();
         var i = t.AiController;
-        i ? (this.AnimComp = i.CharActorComp.Entity?.GetComponent(188), this.AnimComp && (i = new PlayMontageUtils_1.PlayMontageConfig(this.TsRepeatTimes, this.TsLoopDuration), this.PlayingMontageId && PlayMontageUtils_1.PlayMontageUtils.ClearAndEndMontage(this.PlayingMontageId), this.PlayingMontageId = PlayMontageUtils_1.PlayMontageUtils.LoadAndPlayMontageByOverlapId(this.AnimComp, this.TsMontageId, i))) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "错误的Controller类型", ["Type", t.GetClass().GetName()]), this.FinishExecute(!0)
+        i ? (this.AnimComp = i.CharActorComp.Entity?.GetComponent(190), this.AnimComp && (i = new PlayMontageUtils_1.PlayMontageConfig(this.TsRepeatTimes, this.TsLoopDuration), this.PlayingMontageId && PlayMontageUtils_1.PlayMontageUtils.ClearAndEndMontage(this.PlayingMontageId), this.PlayingMontageId = PlayMontageUtils_1.PlayMontageUtils.LoadAndPlayMontageByOverlapId(this.AnimComp, this.TsMontageId, i))) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "错误的Controller类型", ["Type", t.GetClass().GetName()]), this.FinishExecute(!0)
     }
 }
 exports.default = TsTaskPlayWalkingOverlayMontage;

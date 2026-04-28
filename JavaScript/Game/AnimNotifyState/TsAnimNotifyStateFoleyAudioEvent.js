@@ -22,13 +22,13 @@ class TsAnimNotifyStateFoleyAudioEvent extends UE.KuroAnimNotifyState {
         this.InitVariables || (this.InitVariables = !0, this.HandleMap = new Map);
         t = t.GetOwner();
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
-        if ((t.GetEntityNoBlueprint()?.GetComponent(218))?.HasTag(1654452863)) return !1;
+        if ((t.GetEntityNoBlueprint()?.GetComponent(220))?.HasTag(1654452863)) return !1;
         var i = t.CharacterActorComponent,
-            t = t.GetEntityNoBlueprint()?.GetComponent(202);
+            t = t.GetEntityNoBlueprint()?.GetComponent(204);
         if (!i || !t) return !1;
         t.ChangeFoleyVariant(this.Variant);
         var r = t?.GetAkComponent(),
-            t = t.Config?.FoleyEvent;
+            t = t.GetFoleyEvent();
         return r && t && (r = AudioSystem_1.AudioSystem.PostEvent(t, r), this.HandleMap.set(i.Entity.Id, new FoleyEventHandle(r, t))), !0
     }
     K2_NotifyEnd(t, e) {

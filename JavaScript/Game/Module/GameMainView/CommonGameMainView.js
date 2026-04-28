@@ -60,6 +60,9 @@ class CommonGameMainView extends UiTickViewBase_1.UiTickViewBase {
     GetGuideUiItemAndUiItemForShowEx(e) {
         return this.ts1?.GetGuideUiItemAndUiItemForShowEx(e)
     }
+    async OnPlayingHideSequenceAsync() {
+        await this.ts1?.PlayHideSequenceAsync()
+    }
 }
 exports.CommonGameMainView = CommonGameMainView;
 //# sourceMappingURL=CommonGameMainView.js.map

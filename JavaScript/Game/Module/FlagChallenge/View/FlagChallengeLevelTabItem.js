@@ -17,12 +17,12 @@ const UE = require("ue"),
     FlagChallengeUtils_1 = require("../FlagChallengeUtils");
 class FlagChallengeLevelTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.WYl = void 0, this.xsC = void 0, this.CdC = !1, this.TimerHandle = void 0, this.kqe = e => {
+        super(...arguments), this.Pe = void 0, this.WYl = void 0, this.iaC = void 0, this.rfC = !1, this.TimerHandle = void 0, this.kqe = e => {
             this.WYl?.(this.Pe.Id)
-        }, this.gke = () => !this.Pe.IsLocked() && (this.xsC?.(this.Pe.Id) ?? !0), this.yMa = () => {
+        }, this.gke = () => !this.Pe.IsLocked() && (this.iaC?.(this.Pe.Id) ?? !0), this.yMa = () => {
             var e;
             this.Pe.IsLocked() && (this.Pe.IsReachUnlockTime() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Morale_32_Main_TimeLocked_Tips", this.Pe.GetUnlockLevel()) : (e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat7(this.Pe.GetRemainTime() * MathUtils_1.MathUtils.MillisecondToSecond).CountDownText, ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Morale_32_Main_LvLocked_Tips", e)))
-        }, this.OTC = () => {
+        }, this.GKC = () => {
             var e;
             this.Pe && (e = this.GetExtendToggle(0), this.Og(1 === e.GetToggleState()))
         }
@@ -47,10 +47,10 @@ class FlagChallengeLevelTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     OnStart() {
         var e = this.GetExtendToggle(0);
-        e.CanExecuteChange.Bind(this.gke), e.OnUndeterminedClicked.Add(this.yMa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeUpdateLevelData, this.OTC)
+        e.CanExecuteChange.Bind(this.gke), e.OnUndeterminedClicked.Add(this.yMa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeUpdateLevelData, this.GKC)
     }
     OnBeforeDestroy() {
-        this.CdC && this.Pe && (RedDotController_1.RedDotController.UnBindGivenUi("RedDotFlagChallengeActivityLevelNewlyUnlocked", this.GetItem(10), this.Pe.Id), this.CdC = !1), this.xHe(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeUpdateLevelData, this.OTC)
+        this.rfC && this.Pe && (RedDotController_1.RedDotController.UnBindGivenUi("RedDotFlagChallengeActivityLevelNewlyUnlocked", this.GetItem(10), this.Pe.Id), this.rfC = !1), this.xHe(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeUpdateLevelData, this.GKC)
     }
     Refresh(e, t, i) {
         this.Pe = e, this.Og(t)
@@ -59,7 +59,7 @@ class FlagChallengeLevelTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         return e.Id
     }
     Og(e) {
-        this.xHe(), this.CdC || (RedDotController_1.RedDotController.BindRedDot("RedDotFlagChallengeActivityLevelNewlyUnlocked", this.GetItem(10), void 0, this.Pe.Id), this.CdC = !0);
+        this.xHe(), this.rfC || (RedDotController_1.RedDotController.BindRedDot("RedDotFlagChallengeActivityLevelNewlyUnlocked", this.GetItem(10), void 0, this.Pe.Id), this.rfC = !0);
         var t = this.GetArtText(7),
             i = this.GetSprite(9),
             i = (this.Pe.IsHiddenLevel() ? (i.SetUIActive(!0), t.SetUIActive(!1)) : (i.SetUIActive(!1), t.SetUIActive(!0), t.SetText(this.Pe.Index.toString().padStart(2, "0"))), this.GetSprite(8).SetUIActive(this.Pe.IsCompleted()), this.GetExtendToggle(0)),
@@ -70,13 +70,13 @@ class FlagChallengeLevelTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     kot() {
         this.TimerHandle = TimerSystem_1.GameplayTimerSystem.Forever(() => {
-            this.OfC()
+            this.pvC()
         }, TimeUtil_1.TimeUtil.InverseMillisecond)
     }
     xHe() {
         void 0 !== this.TimerHandle && (TimerSystem_1.GameplayTimerSystem.Remove(this.TimerHandle), this.TimerHandle = void 0)
     }
-    OfC() {
+    pvC() {
         var e = this.Pe.GetRemainTime();
         e <= 0 ? this.Og(!1) : (e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat7(e * MathUtils_1.MathUtils.MillisecondToSecond).CountDownText, this.GetText(6)?.SetText(e))
     }
@@ -95,7 +95,7 @@ class FlagChallengeLevelTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.WYl = e
     }
     SetCanExecuteCallback(e) {
-        this.xsC = e
+        this.iaC = e
     }
 }
 exports.FlagChallengeLevelTabItem = FlagChallengeLevelTabItem;

@@ -8,6 +8,7 @@ const UE = require("ue"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
     UiInteractLogReport_1 = require("../../../Ui/LogReport/UiInteractLogReport"),
+    PinballItemTipComponent_1 = require("../../Activity/ActivityContent/Pinball/View/Item/PinballItemTipComponent"),
     FurnitureDetailTipItem_1 = require("../../ActivityGamePlay/Furniture/View/FurnitureDetailTipItem"),
     ItemTipsComponent_1 = require("../../Common/ItemTips/ItemTipsComponent"),
     ItemTipsUtilTool_1 = require("../../Common/ItemTips/ItemTipsUtilTool"),
@@ -52,7 +53,10 @@ class ItemTipsView extends UiViewBase_1.UiViewBase {
                     await this.bhm(i);
                     break;
                 case "FurnitureTipsItem":
-                    await this.Ncg(i)
+                    await this.Ncg(i);
+                    break;
+                case "PinballTipsItem":
+                    await this._Cp(i)
             }
         }
     }
@@ -81,6 +85,10 @@ class ItemTipsView extends UiViewBase_1.UiViewBase {
         await i.CreateByResourceIdAsync("UiItem_FurnitureTips", this.GetItem(1)), i.GetRootItem().SetAnchorOffsetX(0), i.TipViewCloseDelegate = () => {
             this.CloseMe()
         }, (this.TipsProxy = i).Refresh(e)
+    }
+    async _Cp(e) {
+        var i = new PinballItemTipComponent_1.PinballItemTipComponent;
+        await i.CreateByResourceIdAsync("UiItem_TipsScreenTips", this.GetItem(1)), (this.TipsProxy = i).Refresh(e)
     }
     OnBeforeShow() {
         this.TipsProxy?.SetActive(!0)

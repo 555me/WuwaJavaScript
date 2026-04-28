@@ -99,6 +99,15 @@ class MenuConfig {
     get DisableFunction() {
         return GameUtils_1.GameUtils.ConvertToArray(this.disablefunctionLength(), this.disablefunction, this)
     }
+    get DisableOverrideText() {
+        return GameUtils_1.GameUtils.ConvertToMap(this.disableoverridetextLength(), this.disableoverridetextKey, this.disableoverridetextValue, this)
+    }
+    disableoverridetextKey(t) {
+        return this.disableoverridetext(t)?.key()
+    }
+    disableoverridetextValue(t) {
+        return this.disableoverridetext(t)?.value()
+    }
     get AffectedValue() {
         return GameUtils_1.GameUtils.ConvertToArray(this.affectedvalueLength(), this.affectedvalue, this)
     }
@@ -359,82 +368,93 @@ class MenuConfig {
         var t = this.J7.__offset(this.z7, 62);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
+    GetDisableoverridetextAt(t, i) {
+        return this.disableoverridetext(t)
+    }
+    disableoverridetext(t, i) {
+        var s = this.J7.__offset(this.z7, 64);
+        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+    }
+    disableoverridetextLength() {
+        var t = this.J7.__offset(this.z7, 64);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
     GetAffectedvalueAt(t) {
         return this.affectedvalue(t)
     }
     affectedvalue(t) {
-        var i = this.J7.__offset(this.z7, 64);
+        var i = this.J7.__offset(this.z7, 66);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     affectedvalueLength() {
-        var t = this.J7.__offset(this.z7, 64);
+        var t = this.J7.__offset(this.z7, 66);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     affectedvalueArray() {
-        var t = this.J7.__offset(this.z7, 64);
+        var t = this.J7.__offset(this.z7, 66);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetAffectedfunctionAt(t, i) {
         return this.affectedfunction(t)
     }
     affectedfunction(t, i) {
-        var s = this.J7.__offset(this.z7, 66);
+        var s = this.J7.__offset(this.z7, 68);
         return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     affectedfunctionLength() {
-        var t = this.J7.__offset(this.z7, 66);
+        var t = this.J7.__offset(this.z7, 68);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetValuetipsmapAt(t, i) {
         return this.valuetipsmap(t)
     }
     valuetipsmap(t, i) {
-        var s = this.J7.__offset(this.z7, 68);
+        var s = this.J7.__offset(this.z7, 70);
         return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     valuetipsmapLength() {
-        var t = this.J7.__offset(this.z7, 68);
+        var t = this.J7.__offset(this.z7, 70);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetClickedtipsmapAt(t, i) {
         return this.clickedtipsmap(t)
     }
     clickedtipsmap(t, i) {
-        var s = this.J7.__offset(this.z7, 70);
+        var s = this.J7.__offset(this.z7, 72);
         return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     clickedtipsmapLength() {
-        var t = this.J7.__offset(this.z7, 70);
+        var t = this.J7.__offset(this.z7, 72);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     clickedtips(t) {
-        var i = this.J7.__offset(this.z7, 72),
+        var i = this.J7.__offset(this.z7, 74),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     blockonioscheckserver() {
-        var t = this.J7.__offset(this.z7, 74);
+        var t = this.J7.__offset(this.z7, 76);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     detailtext(t) {
-        var i = this.J7.__offset(this.z7, 76),
+        var i = this.J7.__offset(this.z7, 78),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     detailpop() {
-        var t = this.J7.__offset(this.z7, 78);
+        var t = this.J7.__offset(this.z7, 80);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     candisabledetailshow() {
-        var t = this.J7.__offset(this.z7, 80);
+        var t = this.J7.__offset(this.z7, 82);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     conditiongroup() {
-        var t = this.J7.__offset(this.z7, 82);
+        var t = this.J7.__offset(this.z7, 84);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     ps5hide() {
-        var t = this.J7.__offset(this.z7, 84);
+        var t = this.J7.__offset(this.z7, 86);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

@@ -29,7 +29,7 @@ class SpecificScanEffectData {
             var i = SpecificScanEffectData.bsr.HitResult.Actors;
             for (let e = 0; e < i.Num(); e++) {
                 var a = i.Get(e);
-                void 0 === a || a === t || this.aQ1.has(a) || (ControllerHolder_1.ControllerHolder.LevelGamePlayController.HandleScanResponse(a, this.Ejd) && this.aQ1.add(a), !a.IsA(TsBaseCharacter_1.default.StaticClass())) || 0 === (a = a).Camp || this.hQ1.has(a) || (this.hQ1.add(a), (a = EntitySystem_1.EntitySystem.GetComponent(a.EntityId, 218))?.Valid && a.AddTag(184255089))
+                void 0 === a || a === t || this.aQ1.has(a) || (ControllerHolder_1.ControllerHolder.LevelGamePlayController.HandleScanResponse(a, this.Ejd) && this.aQ1.add(a), !a.IsA(TsBaseCharacter_1.default.StaticClass())) || 0 === (a = a).Camp || this.hQ1.has(a) || (this.hQ1.add(a), (a = EntitySystem_1.EntitySystem.GetComponent(a.EntityId, 220))?.Valid && a.AddTag(184255089))
             }
         }
         return !0

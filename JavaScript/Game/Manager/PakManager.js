@@ -7,15 +7,17 @@ const puerts_1 = require("puerts"),
     Log_1 = require("../../Core/Common/Log"),
     MultiTextLang_1 = require("../../Core/Define/ConfigQuery/MultiTextLang"),
     TimerSystem_1 = require("../../Core/Timer/TimerSystem"),
+    Platform_1 = require("../../Launcher/Platform/Platform"),
     AppUtil_1 = require("../../Launcher/Update/AppUtil"),
     PakKeyUpdate_1 = require("../../Launcher/Update/PakKeyUpdate"),
     ConfirmBoxDefine_1 = require("../Module/ConfirmBox/ConfirmBoxDefine"),
     LoginDefine_1 = require("../Module/Login/Data/LoginDefine"),
     LoginController_1 = require("../Module/Login/LoginController"),
-    ControllerHolder_1 = require("./ControllerHolder");
+    ControllerHolder_1 = require("./ControllerHolder"),
+    VideoResUpdate_1 = require("../../Launcher/DiffPatch/Update/VideoResUpdate");
 class PakManager {
     static Init() {
-        void 0 !== PakManager.xBe && (TimerSystem_1.GameplayTimerSystem.Remove(PakManager.xBe), PakManager.xBe = void 0), UE.KuroPakKeyLibrary.BindPakMountedCallback((0, puerts_1.toManualReleaseDelegate)(PakManager.Upm)), PakManager.vih(), PakManager.Mih()
+        void 0 !== PakManager.xBe && (TimerSystem_1.GameplayTimerSystem.Remove(PakManager.xBe), PakManager.xBe = void 0), UE.KuroPakKeyLibrary.BindPakMountedCallback((0, puerts_1.toManualReleaseDelegate)(PakManager.Upm)), PakManager.vih(), Platform_1.Platform.IsCloudGame() || UE.KuroPakMountStatic.StartSha1Check(), PakManager.Mih()
     }
     static TestPakMounted() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 21, "测试Pak挂载");
@@ -25,7 +27,7 @@ class PakManager {
     static vih() {
         var e;
         PakKeyUpdate_1.PakKeyUpdate.NeedExtPakKeys && 0 < PakKeyUpdate_1.PakKeyUpdate.UpdateCheckInterval && (e = 1e3 * PakKeyUpdate_1.PakKeyUpdate.UpdateCheckInterval, PakManager.xBe = TimerSystem_1.GameplayTimerSystem.Forever(() => {
-            PakKeyUpdate_1.PakKeyUpdate.CheckPakKey(void 0, void 0).catch(e => {})
+            PakKeyUpdate_1.PakKeyUpdate.CheckPakKey(void 0, void 0).catch(e => {}), VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() && PakKeyUpdate_1.PakKeyUpdate.CheckVideoPakKey(void 0, void 0).catch(e => {})
         }, e, 1, void 0, void 0, !1))
     }
     static Mih() {

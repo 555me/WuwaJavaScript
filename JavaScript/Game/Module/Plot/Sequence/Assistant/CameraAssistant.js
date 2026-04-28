@@ -10,6 +10,8 @@ const puerts_1 = require("puerts"),
     ResourceSystem_1 = require("../../../../../Core/Resource/ResourceSystem"),
     CameraBlueprintFunctionLibrary_1 = require("../../../../Camera/CameraBlueprintFunctionLibrary"),
     CameraController_1 = require("../../../../Camera/CameraController"),
+    GameSettingsDefine_1 = require("../../../../GameSettings/GameSettingsDefine"),
+    GameSettingsManager_1 = require("../../../../GameSettings/GameSettingsManager"),
     Global_1 = require("../../../../Global"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
@@ -23,8 +25,24 @@ class CameraAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
         super(...arguments), this.aio = !1, this.dYs = void 0, this.CYs = void 0, this.pYi = new Map, this.mZm = void 0
     }
     PreAllPlay() {
-        var e, r, o, t;
-        this.Model.IsViewTargetControl && (0 < (e = this.Model.SequenceData.相机过渡时间) && (t = ModelManager_1.ModelManager.CameraModel.SequenceCamera.DisplayComponent.CineCamera.GetCineCameraComponent(), this.Model.SequenceData.约束宽高比 ? t.bConstrainAspectRatio || (o = (0, puerts_1.$ref)(0), r = (0, puerts_1.$ref)(0), Global_1.Global.CharacterController.GetViewportSize(o, r), o = (0, puerts_1.$unref)(o) / (0, puerts_1.$unref)(r), t.bConstrainAspectRatio = !0, t.Filmback.SensorWidth = t.Filmback.SensorHeight * o) : t.bConstrainAspectRatio && ControllerHolder_1.ControllerHolder.PlotController.ManualAdaptAspectRatio(e * CommonDefine_1.MILLIONSECOND_PER_SECOND)), r = this.Model.SequenceData.CameraBlendInTime, (o = CameraController_1.CameraController.SequenceCamera.GetComponent(10))?.GetIsInCinematic() && o?.GetIfNeedWaitInPlot() && o.StopSequence(), CameraController_1.CameraController.EnterCameraMode(1, r), this.aio = !0, this.Model.SequenceData.IsEnableDynamicStreamingSource && (this.mZm = ActorSystem_1.ActorSystem.Spawn(UE.BP_KuroStreamingSourceProxy_Seq_C.StaticClass(), new UE.TransformDouble, void 0), ControllerHolder_1.ControllerHolder.GameModeController?.SwitchStreamingSource(this.mZm, !1, !1, 2)), ModelManager_1.ModelManager.PlotModel.PlotConfig.IsPreStreaming) && (this.dYs || (this.dYs = ActorSystem_1.ActorSystem.Spawn(UE.BP_StreamingSourceActor_C.StaticClass(), new UE.TransformDouble, void 0)), this.CYs || (this.CYs = ActorSystem_1.ActorSystem.Spawn(UE.BP_StreamingSourceActor_C.StaticClass(), new UE.TransformDouble, void 0), t = ModelManager_1.ModelManager.CameraModel.SequenceCamera.DisplayComponent.CineCamera, this.CYs.K2_AttachToActor(t, void 0, 2, 1, 1, !1)))
+        if (this.Model.IsViewTargetControl) {
+            var e = this.Model.SequenceData.相机过渡时间;
+            const a = ModelManager_1.ModelManager.CameraModel.SequenceCamera.DisplayComponent.CineCamera;
+            var r = a.GetCineCameraComponent(),
+                t = (0 < e && (this.Model.SequenceData.约束宽高比 ? r.bConstrainAspectRatio || (o = (0, puerts_1.$ref)(0), t = (0, puerts_1.$ref)(0), Global_1.Global.CharacterController.GetViewportSize(o, t), o = (0, puerts_1.$unref)(o) / (0, puerts_1.$unref)(t), r.bConstrainAspectRatio = !0, r.Filmback.SensorWidth = r.Filmback.SensorHeight * o) : r.bConstrainAspectRatio && ControllerHolder_1.ControllerHolder.PlotController.ManualAdaptAspectRatio(e * CommonDefine_1.MILLIONSECOND_PER_SECOND)), this.Model.SequenceData.CameraBlendInTime),
+                o = CameraController_1.CameraController.SequenceCamera.GetComponent(10),
+                e = (o?.GetIsInCinematic() && o?.GetIfNeedWaitInPlot() && o.StopSequence(), this.Model.SequenceData.使用UI黑边),
+                o = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.FlowAdaptation);
+            if (e && 0 < t && o && (this.Model.EnablingUiBlend = !0, r.bConstrainAspectRatio = !1, ControllerHolder_1.ControllerHolder.MovieModeController.EnterMovieMode({
+                    BlendTime: t
+                }, e => {
+                    e || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 74, "进入UI黑边失败"), this.Model.EnablingUiBlend = !1)
+                })), CameraController_1.CameraController.EnterCameraMode(1, t), this.aio = !0, this.Model.SequenceData.IsEnableDynamicStreamingSource && (this.mZm = ActorSystem_1.ActorSystem.Spawn(UE.BP_KuroStreamingSourceProxy_Seq_C.StaticClass(), new UE.TransformDouble, void 0), ControllerHolder_1.ControllerHolder.GameModeController?.SwitchStreamingSource(this.mZm, !1, !1, 2)), ModelManager_1.ModelManager.PlotModel.PlotConfig.IsPreStreaming && (this.dYs || (this.dYs = ActorSystem_1.ActorSystem.Spawn(UE.BP_StreamingSourceActor_C.StaticClass(), new UE.TransformDouble, void 0)), !this.CYs)) {
+                this.CYs = ActorSystem_1.ActorSystem.Spawn(UE.BP_StreamingSourceActor_C.StaticClass(), new UE.TransformDouble, void 0);
+                const a = ModelManager_1.ModelManager.CameraModel.SequenceCamera.DisplayComponent.CineCamera;
+                this.CYs.K2_AttachToActor(a, void 0, 2, 1, 1, !1)
+            }
+        }
     }
     PreEachPlay() {
         var e = UE.NewArray(UE.Actor),
@@ -33,8 +51,12 @@ class CameraAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
     }
     EachStop() {}
     AllStop() {
-        var e, r, o;
-        this.Model.IsViewTargetControl && !this.Model.IsSeamless && (this.Model.Config.KeepCamera ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "剧情Seq结束时相机状态: KeepCamera"), this.aio = !1, (o = ModelManager_1.ModelManager.CameraModel).SaveSeqCamera(), (o = o.GetSavedSeqCameraThings()) || Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "读取Sequence相机信息时，信息不存在"), (e = UiCameraManager_1.UiCameraManager.Get()).SetWorldLocation(o.CameraLocation), e.SetWorldRotation(o.CameraRotation), (r = e.GetUiCameraComponent(UiCameraPostEffectComponent_1.UiCameraPostEffectComponent)).SetCameraAperture(o.CurrentAperture), r.SetCameraFocalDistance(o.FocusSettings.ManualFocusDistance), r.SetCameraFieldOfView(o.FieldOfView), CameraController_1.CameraController.ExitCameraMode(1), e.Enter()) : (ModelManager_1.ModelManager.CameraModel.SequenceCamera.DisplayComponent.CineCamera.LookatTrackingSettings.bEnableLookAtTracking = !1, this.Model.Config.ResetCamera ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "剧情Seq结束时相机状态: ResetCamera"), CameraBlueprintFunctionLibrary_1.default.ResetFightCameraPitchAndArmLength()) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "剧情Seq结束时相机状态: 继承seq相机"), (r = CameraController_1.CameraController.SequenceCamera.DisplayComponent.CineCamera.K2_GetActorRotation()).Roll = 0, CameraController_1.CameraController.FightCamera.LogicComponent.SetRotation(r)), o = this.Model.SequenceData.CameraBlendOutTime, this.aio = !1, 0 === o && ControllerHolder_1.ControllerHolder.SequenceController.DisableMotionBlurAwhile(), CameraController_1.CameraController.ExitCameraMode(1, o, 0, 0)))
+        var e, r, t;
+        this.Model.IsViewTargetControl && !this.Model.IsSeamless && (this.Model.Config.KeepCamera ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "剧情Seq结束时相机状态: KeepCamera"), this.aio = !1, this.Model.EnablingUiBlend && (ControllerHolder_1.ControllerHolder.MovieModeController.ExitMovieMode({
+            BlendTime: 0
+        }), this.Model.EnablingUiBlend = !1), (t = ModelManager_1.ModelManager.CameraModel).SaveSeqCamera(), (t = t.GetSavedSeqCameraThings()) || Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "读取Sequence相机信息时，信息不存在"), (e = UiCameraManager_1.UiCameraManager.Get()).SetWorldLocation(t.CameraLocation), e.SetWorldRotation(t.CameraRotation), (r = e.GetUiCameraComponent(UiCameraPostEffectComponent_1.UiCameraPostEffectComponent)).SetCameraAperture(t.CurrentAperture), r.SetCameraFocalDistance(t.FocusSettings.ManualFocusDistance), r.SetCameraFieldOfView(t.FieldOfView), CameraController_1.CameraController.ExitCameraMode(1), e.Enter()) : (ModelManager_1.ModelManager.CameraModel.SequenceCamera.DisplayComponent.CineCamera.LookatTrackingSettings.bEnableLookAtTracking = !1, this.Model.Config.ResetCamera ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "剧情Seq结束时相机状态: ResetCamera"), CameraBlueprintFunctionLibrary_1.default.ResetFightCameraPitchAndArmLength()) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "剧情Seq结束时相机状态: 继承seq相机"), (r = CameraController_1.CameraController.SequenceCamera.DisplayComponent.CineCamera.K2_GetActorRotation()).Roll = 0, CameraController_1.CameraController.FightCamera.LogicComponent.SetRotation(r)), t = this.Model.SequenceData.CameraBlendOutTime, this.aio = !1, 0 === t && ControllerHolder_1.ControllerHolder.SequenceController.DisableMotionBlurAwhile(), this.Model.EnablingUiBlend && (ControllerHolder_1.ControllerHolder.MovieModeController.ExitMovieMode({
+            BlendTime: t
+        }), this.Model.EnablingUiBlend = !1), CameraController_1.CameraController.ExitCameraMode(1, t, 0, 0)))
     }
     async AllStopPromise() {
         return this.mZm && 2 === MovementLockController_1.MovementLockController.LockMode && await ControllerHolder_1.ControllerHolder.GameModeController?.ResetStreamingSourceAttachment(), !0
@@ -44,7 +66,9 @@ class CameraAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
             var e, r;
             this.aio && CameraController_1.CameraController.ExitCameraMode(1), ModelManager_1.ModelManager.CameraModel.SequenceCamera.DisplayComponent.CineCamera.LookatTrackingSettings.bEnableLookAtTracking = !1;
             for ([e, r] of this.pYi) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "清理相机震动", ["path", e]), Global_1.Global.CharacterCameraManager.StopCameraShake(r);
-            this.pYi.clear()
+            this.pYi.clear(), this.Model.EnablingUiBlend && (ControllerHolder_1.ControllerHolder.MovieModeController.ExitMovieMode({
+                BlendTime: 0
+            }), this.Model.EnablingUiBlend = !1)
         }
     }
     CalcPreloadLocation() {}

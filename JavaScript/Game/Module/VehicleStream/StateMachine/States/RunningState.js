@@ -48,12 +48,12 @@ class RunningState extends VehicleStateBase_1.VehicleStateBase {
         return this.BlackBoard.CheckArrivedDestination() ? 4 : this.BlackBoard.CurrentSpeed <= 0 ? 3 : 0
     }
     S9m(e) {
-        return this.e3m(), this.z7g(), this.BlackBoard.WaitingModelBuffer ? (this.QSf = 4, Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "RunningState.WaitingModelBuffer", ["CreatureDataId", this.BlackBoard.CreatureDataId], ["currentSpeed", this.BlackBoard.CurrentSpeed], ["IsComponentTickEnabled", this.BlackBoard.RoadNetworkNavigationComponent.IsModelBufferCompTickEnabled()]), !1) : 0 !== this.QSf && (this.BYm(e), 0 !== this.BlackBoard.CurrentSpeed) && (e = this.Z7g(e), this.YSf(), ModelManager_1.ModelManager.VehicleStreamModel.EnableDebug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "RunningState.实时信息", ["CreatureDataId", this.BlackBoard.CreatureDataId], ["CurrentRootDistance", this.BlackBoard.CurrentRootDistance], ["CurrentMeshCenterDistance", this.BlackBoard.CurrentMeshCenterDistance], ["currentSpeed", this.BlackBoard.CurrentSpeed], ["CurrentAcceleratedSpeed", this.BlackBoard.CurrentAcceleratedSpeed]), e)
+        return this.e3m(), this.R9g(), this.BlackBoard.WaitingModelBuffer ? (this.QSf = 4, Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "RunningState.WaitingModelBuffer", ["CreatureDataId", this.BlackBoard.CreatureDataId], ["currentSpeed", this.BlackBoard.CurrentSpeed], ["IsComponentTickEnabled", this.BlackBoard.RoadNetworkNavigationComponent.IsModelBufferCompTickEnabled()]), !1) : 0 !== this.QSf && (this.BYm(e), 0 !== this.BlackBoard.CurrentSpeed) && (e = this.b9g(e), this.YSf(), ModelManager_1.ModelManager.VehicleStreamModel.EnableDebug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "RunningState.实时信息", ["CreatureDataId", this.BlackBoard.CreatureDataId], ["CurrentRootDistance", this.BlackBoard.CurrentRootDistance], ["CurrentMeshCenterDistance", this.BlackBoard.CurrentMeshCenterDistance], ["currentSpeed", this.BlackBoard.CurrentSpeed], ["CurrentAcceleratedSpeed", this.BlackBoard.CurrentAcceleratedSpeed]), e)
     }
     e3m() {
         return !(10 < this.BlackBoard.CurrentSplineLength - this.BlackBoard.CurrentRootDistance || (this.EnterNextRoadway(), 0))
     }
-    z7g() {
+    R9g() {
         var e = this.KSf.BeforeMoveCheckResult,
             t = (this.KSf.Reset(), this.zSf(this.BlackBoard.CurrentRootDistance));
         this.cFf(e, t)
@@ -62,7 +62,7 @@ class RunningState extends VehicleStateBase_1.VehicleStateBase {
         e = MathCommon_1.MathCommon.Clamp(this.BlackBoard.CurrentSpeed + this.BlackBoard.CurrentAcceleratedSpeed * e * TimeUtil_1.TimeUtil.Millisecond, 0, this.BlackBoard.NormalSpeed);
         this.BlackBoard.CurrentSpeed = e
     }
-    Z7g(e) {
+    b9g(e) {
         var t = this.BlackBoard.CurrentRootDistance,
             e = e * TimeUtil_1.TimeUtil.Millisecond * this.BlackBoard.CurrentSpeed * VehicleStreamDefine_1.METER_TO_CENTIMETER,
             e = Math.min(t + e, this.BlackBoard.CurrentSplineLength);
@@ -104,9 +104,9 @@ class RunningState extends VehicleStateBase_1.VehicleStateBase {
         (s || "TraceBlock" === e && "TraceBlock" !== t) && EventSystem_1.EventSystem.EmitWithTarget(this.BlackBoard.RoadNetworkNavigationComponent, EventDefine_1.EEventName.VehicleMemberBlockByTraceTarget, s)
     }
     ZSf(e, t) {
-        return this.e9g(e, t), this.r3m(e, t), this.G3f(e, t), this.o3m(t), this.KSf.AfterMoveCheckInfo.Result
+        return this.L9g(e, t), this.r3m(e, t), this.G3f(e, t), this.o3m(t), this.KSf.AfterMoveCheckInfo.Result
     }
-    e9g(t, i) {
+    L9g(t, i) {
         var s = Global_1.Global.BaseCharacter?.CharacterActorComponent;
         if (this.BlackBoard.IsInPlayerRange && !this.BlackBoard.RoadNetworkNavigationComponent.WasRecentlyRenderedOnScreen() && s) {
             var h = this.BlackBoard.BlockTarget === Protocol_1.Aki.Protocol.kks.Proto_Player;

@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.CameraModel = exports.CameraSpecificLocLocation = exports.CameraSpecificLockEntity = exports.CameraSpecificLockTarget = exports.SeqCameraThings = exports.cameraModeFree = exports.cameraModeOrbital = exports.cameraModeScene = exports.cameraModeSequence = exports.cameraModeWidget = exports.cameraModeLockOn = exports.cameraModeDefault = exports.EHideHeadDisabledEnum = exports.CAMER_DEFAULT_NEAR_CLIP = void 0;
+}), exports.CameraModel = exports.CameraSpecificLocLocation = exports.CameraSpecificLockEntity = exports.CameraSpecificLockTarget = exports.SeqCameraThings = exports.EHideHeadDisabledEnum = exports.CAMER_DEFAULT_NEAR_CLIP = void 0;
 const UE = require("ue"),
     Log_1 = require("../../Core/Common/Log"),
     Time_1 = require("../../Core/Common/Time"),
@@ -46,7 +46,7 @@ const UE = require("ue"),
     CAMERA_SHAKE_MODIFIER_MIN = 0,
     CAMERA_SHAKE_MODIFIER_MAX = 2;
 var EHideHeadDisabledEnum;
-exports.CAMER_DEFAULT_NEAR_CLIP = 10, (EHideHeadDisabledEnum = exports.EHideHeadDisabledEnum || (exports.EHideHeadDisabledEnum = {})).UI = "UI", exports.cameraModeDefault = new UE.FName("KuroDefault"), exports.cameraModeLockOn = new UE.FName("KuroLockOn"), exports.cameraModeWidget = new UE.FName("KuroWidget"), exports.cameraModeSequence = new UE.FName("KuroSequence"), exports.cameraModeScene = new UE.FName("KuroScene"), exports.cameraModeOrbital = new UE.FName("KuroOrbital"), exports.cameraModeFree = new UE.FName("KuroFree");
+exports.CAMER_DEFAULT_NEAR_CLIP = 10, (EHideHeadDisabledEnum = exports.EHideHeadDisabledEnum || (exports.EHideHeadDisabledEnum = {})).UI = "UI";
 class SeqCameraThings {
     constructor() {
         this.CameraLocation = Vector_1.Vector.Create().ToUeVector(), this.CameraRotation = Rotator_1.Rotator.Create().ToUeRotator(), this.CameraScale = Vector_1.Vector.Create().ToUeVector(), this.OriginRootTransform = void 0, this.ConstrainAspectRatio = !1, this.CurrentAperture = 0, this.CurrentFocalLength = 0, this.FocusSettings = void 0, this.LensSettings = void 0, this.FieldOfView = 0
@@ -54,16 +54,16 @@ class SeqCameraThings {
 }
 exports.SeqCameraThings = SeqCameraThings;
 class CameraSpecificLockTarget {
-    constructor(t, e, i) {
-        this.Type = t, this.Id = e, this.Priority = i, this.MarkDelete = !1
+    constructor(t, i, e) {
+        this.Type = t, this.Id = i, this.Priority = e, this.MarkDelete = !1
     }
     IsValid() {
         return !0
     }
 }
 class CameraSpecificLockEntity extends(exports.CameraSpecificLockTarget = CameraSpecificLockTarget) {
-    constructor(t, e, i) {
-        super(0, i, e), this.EntityId = t, this.Priority = e, this.Id = i
+    constructor(t, i, e) {
+        super(0, e, i), this.EntityId = t, this.Priority = i, this.Id = e
     }
     IsValid() {
         return ModelManager_1.ModelManager.CharacterModel.GetHandle(this.EntityId)?.Valid ?? !1
@@ -71,14 +71,14 @@ class CameraSpecificLockEntity extends(exports.CameraSpecificLockTarget = Camera
 }
 exports.CameraSpecificLockEntity = CameraSpecificLockEntity;
 class CameraSpecificLocLocation extends CameraSpecificLockTarget {
-    constructor(t, e, i) {
-        super(1, i, e), this.Location = t, this.Priority = e, this.Id = i
+    constructor(t, i, e) {
+        super(1, e, i), this.Location = t, this.Priority = i, this.Id = e
     }
 }
 exports.CameraSpecificLocLocation = CameraSpecificLocLocation;
 class CameraModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.AimAssistDebugDraw = !1, this.CameraDebugToolEnabled = !1, this.CameraDebugToolDrawRotator = !1, this.CameraDebugToolDrawCameraCollision = !1, this.CameraDebugToolDrawSpringArm = !1, this.CameraDebugToolDrawFocusTargetLine = !1, this.CameraDebugToolDrawSpringArmEdgeRange = !1, this.CameraDebugToolDrawLockCameraMoveLine = !1, this.CameraDebugToolDrawSettlementCamera = !1, this.CameraDebugToolDrawCameraZone = !1, this.CameraDebugToolDrawCameraRotator = !1, this.UiCameraDebugToolEnabled = !1, this.CurrentCameraActor = void 0, this.CameraLocation = Vector_1.Vector.Create(), this.CameraRotator = Rotator_1.Rotator.Create(), this.CameraTransform = void 0, this.CameraDitherStartHideDistance = 0, this.NextFindStartHideDistanceTime = 0, this.dhe = void 0, this.Che = void 0, this.ghe = 0, this.fhe = void 0, this.phe = void 0, this.vhe = void 0, this.ei1 = void 0, this.Mhe = void 0, this.Ehe = new Array, this.She = new Array, this.yhe = new Array, this.CameraMovieModeController = void 0, this.Ihe = !1, this.The = void 0, this.Lhe = 1, this.rwa = 1, this.owa = new Map, this.nwa = this.rwa, this.CameraShakeInstanceId = -1, this.CameraShakeMap = new Map, this.Rhe = CAMERA_DEFAULT_SENSITIVITY, this.Uhe = CAMERA_DEFAULT_SENSITIVITY, this.Ahe = CAMERA_DEFAULT_SENSITIVITY, this.Phe = CAMERA_DEFAULT_SENSITIVITY, this.IsEnableSpecificCameraSensitivity = !1, this.SpecificCameraBaseYawSensitivity = 1, this.SpecificCameraBasePitchSensitivity = 1, this.SpecificCameraAimingYawSensitivity = 1, this.SpecificCameraAimingPitchSensitivity = 1, this.xhe = CAMERA_DEFAULT_REVERSE, this.whe = CAMERA_DEFAULT_REVERSE, this.Bhe = CAMERA_DEFAULT_REVERSE, this.bhe = CAMERA_DEFAULT_REVERSE, this.qhe = !0, this.Ghe = MOTION_BLUR_DEFAULT_VALUE, this.IsEnableResetFocus = !0, this.IsEnableSidestepCamera = !0, this.h6a = !0, this.CameraSettingFightAdditionArmLength = CAMERA_ADDITION_ARM_LENGTH_VALUE_DEFAULT, this.CameraSettingNormalAdditionArmLength = CAMERA_ADDITION_ARM_LENGTH_VALUE_DEFAULT, this.Nhe = void 0, this.Ohe = !0, this.l6a = new Set, this.WWu = 0, this.qQd = new Map, this.GQd = new PriorityQueue_1.PriorityQueue(CameraModel.CompareCameraSpecificLockIdPriority), this.DitherEntityGroups = new DisjointSet_1.DisjointSet, this.sZc = new Set, this.Ptg = new Set, this.GQf = -1, this.JmC = 0, this.OnCameraViewTargetChanged = () => {
+        super(...arguments), this.AimAssistDebugDraw = !1, this.CameraDebugToolEnabled = !1, this.CameraDebugToolDrawRotator = !1, this.CameraDebugToolDrawCameraCollision = !1, this.CameraDebugToolDrawSpringArm = !1, this.CameraDebugToolDrawFocusTargetLine = !1, this.CameraDebugToolDrawSpringArmEdgeRange = !1, this.CameraDebugToolDrawLockCameraMoveLine = !1, this.CameraDebugToolDrawSettlementCamera = !1, this.CameraDebugToolDrawCameraZone = !1, this.CameraDebugToolDrawCameraRotator = !1, this.UiCameraDebugToolEnabled = !1, this.CurrentCameraActor = void 0, this.CameraLocation = Vector_1.Vector.Create(), this.CameraRotator = Rotator_1.Rotator.Create(), this.CameraTransform = void 0, this.CameraDitherStartHideDistance = 0, this.NextFindStartHideDistanceTime = 0, this.dhe = void 0, this.Che = void 0, this.ghe = 0, this.fhe = void 0, this.phe = void 0, this.vhe = void 0, this.ei1 = void 0, this.Mhe = void 0, this.Ehe = new Array, this.She = new Array, this.yhe = new Array, this.CameraMovieModeController = void 0, this.Ihe = !1, this.The = void 0, this.Lhe = 1, this.rwa = 1, this.owa = new Map, this.nwa = this.rwa, this.CameraShakeInstanceId = -1, this.CameraShakeMap = new Map, this.Rhe = CAMERA_DEFAULT_SENSITIVITY, this.Uhe = CAMERA_DEFAULT_SENSITIVITY, this.Ahe = CAMERA_DEFAULT_SENSITIVITY, this.Phe = CAMERA_DEFAULT_SENSITIVITY, this.IsEnableSpecificCameraSensitivity = !1, this.SpecificCameraBaseYawSensitivity = 1, this.SpecificCameraBasePitchSensitivity = 1, this.SpecificCameraAimingYawSensitivity = 1, this.SpecificCameraAimingPitchSensitivity = 1, this.xhe = CAMERA_DEFAULT_REVERSE, this.whe = CAMERA_DEFAULT_REVERSE, this.Bhe = CAMERA_DEFAULT_REVERSE, this.bhe = CAMERA_DEFAULT_REVERSE, this.qhe = !0, this.Ghe = MOTION_BLUR_DEFAULT_VALUE, this.IsEnableResetFocus = !0, this.IsEnableSidestepCamera = !0, this.h6a = !0, this.CameraSettingFightAdditionArmLength = CAMERA_ADDITION_ARM_LENGTH_VALUE_DEFAULT, this.CameraSettingNormalAdditionArmLength = CAMERA_ADDITION_ARM_LENGTH_VALUE_DEFAULT, this.Nhe = void 0, this.Ohe = !0, this.l6a = new Set, this.WWu = 0, this.qQd = new Map, this.GQd = new PriorityQueue_1.PriorityQueue(CameraModel.CompareCameraSpecificLockIdPriority), this.DitherEntityGroups = new DisjointSet_1.DisjointSet, this.sZc = new Set, this.Ptg = new Set, this.GQf = -1, this.zCC = 0, this.OnCameraViewTargetChanged = () => {
             this.LogicHideHeadEnabled && (2 === this.CameraMode ? this.SetHideHeadDisabled(!0, EHideHeadDisabledEnum.UI) : this.SetHideHeadDisabled(!1, EHideHeadDisabledEnum.UI), this.FightCamera?.LogicComponent?.ForceTickOutSide(), this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.UpdateMaterialEffectsOnly())
         }
     }
@@ -97,8 +97,8 @@ class CameraModel extends ModelBase_1.ModelBase {
     get IsEnableSoftLockCameraExternal() {
         return this.h6a
     }
-    static CompareCameraSpecificLockIdPriority(t, e) {
-        return t.Priority === e.Priority ? -1 : e.Priority - t.Priority
+    static CompareCameraSpecificLockIdPriority(t, i) {
+        return t.Priority === i.Priority ? -1 : i.Priority - t.Priority
     }
     get CameraBaseYawSensitivityInputModifier() {
         var t;
@@ -164,21 +164,21 @@ class CameraModel extends ModelBase_1.ModelBase {
     get LogicHideHeadEnabled() {
         return 0 < this.sZc.size
     }
-    SetHideHeadEnabled(t, e) {
-        var i = this.sZc.has(e);
-        t && i || !t && !i || (t ? this.sZc.add(e) : (this.sZc.delete(e), Object.values(EHideHeadDisabledEnum).forEach(t => {
+    SetHideHeadEnabled(t, i) {
+        var e = this.sZc.has(i);
+        t && e || !t && !e || (t ? this.sZc.add(i) : (this.sZc.delete(i), Object.values(EHideHeadDisabledEnum).forEach(t => {
             this.SetHideHeadDisabled(!1, t)
         })), this.Atg())
     }
-    SetHideHeadDisabled(t, e) {
-        var i = this.Ptg.has(e);
-        t && i || !t && !i || (t ? this.Ptg.add(e) : this.Ptg.delete(e), this.Atg())
+    SetHideHeadDisabled(t, i) {
+        var e = this.Ptg.has(i);
+        t && e || !t && !e || (t ? this.Ptg.add(i) : this.Ptg.delete(i), this.Atg())
     }
     Atg() {
         this.ViewHideHeadEnabled ? (this.FightCamera?.LogicComponent?.ContainsTag(1325052483) ? (this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.SetDitherUseHeadMaskHideEffect(!0), UE.KuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Int("r.Shadow.EnableCSMStable", 0)) : this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.SetDitherApplyHeadsOnly(), this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.SetDitherEffect(0, 1), this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.UpdateMaterialEffectsOnly(), this.FightCamera?.LogicComponent?.VehicleActorComponent?.EnterFirstPersonMode()) : (this.FightCamera?.LogicComponent?.ContainsTag(1325052483) ? (this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.SetDitherUseHeadMaskHideEffect(!1), UE.KuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Int("r.Shadow.EnableCSMStable", 1)) : this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.SetDitherApplyAll(), this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.SetDitherEffect(1, 1), this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.UpdateMaterialEffectsOnly(), this.FightCamera?.LogicComponent?.VehicleActorComponent?.ExitFirstPersonMode())
     }
     SetHidePlayer(t) {
-        t ? 0 !== this.JmC ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 26, "[CameraHidePlayer] 隐藏玩家失败，已经隐藏过一次") : Global_1.Global.BaseCharacter ? (this.JmC = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), this.GQf = Global_1.Global.BaseCharacter.CharacterActorComponent.DisableActor("LevelEventAdjustPlayerCamera.HidePlayer"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 26, "[CameraHidePlayer] 第一人称隐藏玩家", ["Id", this.JmC], ["Handle", this.GQf])) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 26, "[CameraHidePlayer] 显隐玩家失败，BaseCharacter不存在") : (-1 !== this.GQf && 0 !== this.JmC && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.JmC)) && (t.Entity?.GetComponent(3)?.EnableActor(this.GQf), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 26, "[CameraHidePlayer] 恢复第一人称隐藏玩家", ["Id", this.JmC], ["Handle", this.GQf]), this.GQf = -1, this.JmC = 0)
+        t ? 0 !== this.zCC ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 26, "[CameraHidePlayer] 隐藏玩家失败，已经隐藏过一次") : Global_1.Global.BaseCharacter ? (this.zCC = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), this.GQf = Global_1.Global.BaseCharacter.CharacterActorComponent.DisableActor("LevelEventAdjustPlayerCamera.HidePlayer"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 26, "[CameraHidePlayer] 第一人称隐藏玩家", ["Id", this.zCC], ["Handle", this.GQf])) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 26, "[CameraHidePlayer] 显隐玩家失败，BaseCharacter不存在") : (-1 !== this.GQf && 0 !== this.zCC && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.zCC)) && (t.Entity?.GetComponent(3)?.EnableActor(this.GQf), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 26, "[CameraHidePlayer] 恢复第一人称隐藏玩家", ["Id", this.zCC], ["Handle", this.GQf]), this.GQf = -1, this.zCC = 0)
     }
     SetCameraShakeModify(t) {
         this.Lhe = MathUtils_1.MathUtils.Clamp(t, CAMERA_SHAKE_MODIFIER_MIN, CAMERA_SHAKE_MODIFIER_MAX)
@@ -196,8 +196,8 @@ class CameraModel extends ModelBase_1.ModelBase {
     SetAimAssistMode(t) {
         this.rwa = t, this.RefreshAimAssetMode()
     }
-    SetAimAssistModeWithKey(t, e) {
-        this.owa.set(t, e), this.RefreshAimAssetMode()
+    SetAimAssistModeWithKey(t, i) {
+        this.owa.set(t, i), this.RefreshAimAssetMode()
     }
     ClearAimAssistModeWithKey(t) {
         this.owa.delete(t), this.RefreshAimAssetMode()
@@ -270,8 +270,8 @@ class CameraModel extends ModelBase_1.ModelBase {
     EnableSoftLock(t) {
         return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "开启软锁状态", ["reason", t]), this.l6a.add(++CameraModel._6a), CameraModel._6a
     }
-    DisableSoftLock(t, e) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "关闭软锁状态", ["reason", e]), this.l6a.has(t) && this.l6a.delete(t)
+    DisableSoftLock(t, i) {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "关闭软锁状态", ["reason", i]), this.l6a.has(t) && this.l6a.delete(t)
     }
     SetSettingSoftLockState(t) {
         this.h6a = t
@@ -279,12 +279,12 @@ class CameraModel extends ModelBase_1.ModelBase {
     IsSoftLockEnable() {
         return this.h6a || 0 < this.l6a.size
     }
-    EnableCameraSpecificLockEntity(t, e) {
-        t = new CameraSpecificLockEntity(t, e, ++this.WWu);
+    EnableCameraSpecificLockEntity(t, i) {
+        t = new CameraSpecificLockEntity(t, i, ++this.WWu);
         return this.GQd.Push(t), this.qQd.set(t.Id, t), t.Id
     }
-    EnableCameraSpecificLockLocation(t, e) {
-        t = new CameraSpecificLocLocation(t, e, ++this.WWu);
+    EnableCameraSpecificLockLocation(t, i) {
+        t = new CameraSpecificLocLocation(t, i, ++this.WWu);
         return this.GQd.Push(t), this.qQd.set(t.Id, t), t.Id
     }
     DisableCameraSpecificLockTarget(t) {
@@ -299,14 +299,14 @@ class CameraModel extends ModelBase_1.ModelBase {
             this.GQd.Pop(), this.qQd.delete(t.Id)
         }
     }
-    PlaySpecialMovieCamera(t, e = void 0) {
-        this.CameraMovieModeController && this.CameraMovieModeController.PlaySpecialMovieCamera(t, e)
+    PlaySpecialMovieCamera(t, i = void 0) {
+        this.CameraMovieModeController && this.CameraMovieModeController.PlaySpecialMovieCamera(t, i)
     }
     IsPlayingSpecialMovieCamera(t) {
         return !!this.CameraMovieModeController && this.CameraMovieModeController.IsPlayingSpecialMovieCamera(t)
     }
-    PlayMovieCamera(t, e = -1, i = void 0) {
-        this.CameraMovieModeController && this.CameraMovieModeController.PlayMovieCamera(t, e, i)
+    PlayMovieCamera(t, i = -1, e = void 0) {
+        this.CameraMovieModeController && this.CameraMovieModeController.PlayMovieCamera(t, i, e)
     }
     PauseMovieCamera() {
         this.CameraMovieModeController && this.CameraMovieModeController.PauseMovieCamera()
@@ -314,8 +314,8 @@ class CameraModel extends ModelBase_1.ModelBase {
     ResumeMovieCamera() {
         this.CameraMovieModeController && this.CameraMovieModeController.ResumeMovieCamera()
     }
-    StopMovieCamera(t = void 0, e = "外部调用,停止播放") {
-        this.CameraMovieModeController && this.CameraMovieModeController.StopMovieCamera(t, e)
+    StopMovieCamera(t = void 0, i = "外部调用,停止播放") {
+        this.CameraMovieModeController && this.CameraMovieModeController.StopMovieCamera(t, i)
     }
     HasLockTarget() {
         return !!this.FightCamera?.LogicComponent && !!this.FightCamera.LogicComponent.TargetEntity?.Valid && this.FightCamera.LogicComponent.IsTargetLocationValid

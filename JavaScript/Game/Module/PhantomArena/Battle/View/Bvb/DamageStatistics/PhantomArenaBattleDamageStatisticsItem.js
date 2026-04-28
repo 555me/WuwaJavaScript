@@ -20,7 +20,7 @@ class PhantomArenaBattleDamageStatisticsItem extends UiPanelBase_1.UiPanelBase {
             var h = this.AttributeComp.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n);
             this.NotifyValueChange(this.EntityId, Math.abs(s.Damage), h, 2)
         }, this.y4m = (t, e, i, s) => {
-            s.DamageData.Id !== BURN_BLOOD_BUFF_RESULT_ID && 0 === s.DamageData.CalculateType && (e = e.GetComponent(183).GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n), this.NotifyValueChange(this.EntityId, Math.abs(s.Damage), e, 1))
+            s.DamageData.Id !== BURN_BLOOD_BUFF_RESULT_ID && 0 === s.DamageData.CalculateType && (e = e.GetComponent(185).GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n), this.NotifyValueChange(this.EntityId, Math.abs(s.Damage), e, 1))
         }, this.S4m = t => {
             this.ValueSprite.SetFillAmount(t)
         }, this.M4m = t => {
@@ -59,7 +59,7 @@ class PhantomArenaBattleDamageStatisticsItem extends UiPanelBase_1.UiPanelBase {
         this.GetItem(0).SetUIActive(!t.IsNpcCard), this.GetItem(1).SetUIActive(t.IsNpcCard), this.ValueSprite.SetChangeColor(t.IsNpcCard, this.ValueSprite.changeColor)
     }
     Init(t, e, i) {
-        this.m$e(this.Entity), this.LerpCurve = e, this.EntityId = t, this.Entity = ModelManager_1.ModelManager.CreatureModel.GetEntity(t)?.Entity, this.AttributeComp = this.Entity?.GetComponent(183), this.c$e(this.Entity), this.GetOriginalItem().SetAnchorOffsetY(i), this.Kbe(), this.P5e(), this.WNe()
+        this.m$e(this.Entity), this.LerpCurve = e, this.EntityId = t, this.Entity = ModelManager_1.ModelManager.CreatureModel.GetEntity(t)?.Entity, this.AttributeComp = this.Entity?.GetComponent(185), this.c$e(this.Entity), this.GetOriginalItem().SetAnchorOffsetY(i), this.Kbe(), this.P5e(), this.WNe()
     }
     RefreshOffsetY(t) {
         var e = this.GetOriginalItem().GetAnchorOffsetY();

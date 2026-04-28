@@ -37,5 +37,5 @@ let UiMotorStickerComponent = class UiMotorStickerComponent extends UiModelCompo
         })
     }
 };
-UiMotorStickerComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(38)], UiMotorStickerComponent), exports.UiMotorStickerComponent = UiMotorStickerComponent;
+UiMotorStickerComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(39)], UiMotorStickerComponent), exports.UiMotorStickerComponent = UiMotorStickerComponent;
 //# sourceMappingURL=UiMotorStickerComponent.js.map

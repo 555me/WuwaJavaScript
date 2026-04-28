@@ -49,10 +49,10 @@ class RailSlideView extends UiTickViewBase_1.UiTickViewBase {
         super.OnStart(), this.Hwc(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiCurRoleDataChanged, this.lgu)
     }
     OnBeforeShow() {
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(13, 12, !1)
+        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(14, 12, !1)
     }
     OnAfterHide() {
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(13, 12, !0)
+        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(14, 12, !0)
     }
     async NewAllSkillItems() {
         var t = [this.GetItem(0).GetOwner(), this.GetItem(1).GetOwner()];

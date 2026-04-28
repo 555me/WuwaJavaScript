@@ -41,13 +41,13 @@ class PreloadSkillSaveData extends PreloadSaveData {
 exports.PreloadSkillSaveData = PreloadSkillSaveData;
 class PreloadModelNew extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.EnablePreloadLog = !1, this.ProjectPath = void 0, this.JsonExportRootPath = void 0, this.ModelConfigJsonExportPath = void 0, this.SkillJsonExportPath = void 0, this.CommonSkillJsonExportPath = void 0, this.BulletJsonExportPath = void 0, this.StateMachineJsonExportPath = void 0, this.PreCreateEffect = new PreCreateEffect_1.PreCreateEffect, this.CommonAssetElement = new PreloadDefine_1.CommonAssetElement(void 0), this.PreloadAssetMap = new Map, this.PbDataPreloadDataMap = new Map, this.AllEntityAssetMap = new Map, this.AllPbEntityAssetMap = new Map, this.PlotAssetManager = new PreloadDefine_1.PlotAssetManager, this.PEr = new Map, this.REr = void 0, this.BulletPreloadDataMap = new Map, this.CommonSkillPreloadDataMap = [], this.ModelConfigPreloadDataMap = new Map, this.StateMachinePreloadDataMap = new Map, this.TemplatePreloadDataMap = new Map, this.SkillPreloadDataMap = new Map, this.LoadingNeedWaitEntitySet = new Set
+        super(...arguments), this.EnablePreloadLog = !1, this.ProjectPath = void 0, this.JsonExportRootPath = void 0, this.ModelConfigJsonExportPath = void 0, this.SkillJsonExportPath = void 0, this.CommonSkillJsonExportPath = void 0, this.BulletJsonExportPath = void 0, this.StateMachineJsonExportPath = void 0, this.PreCreateEffect = new PreCreateEffect_1.PreCreateEffect, this.CommonAssetElement = new PreloadDefine_1.CommonAssetElement(void 0), this.PreloadAssetMap = new Map, this.PbDataPreloadDataMap = new Map, this.AllEntityAssetMap = new Map, this.AllPbEntityAssetMap = new Map, this.PlotAssetManager = new PreloadDefine_1.PlotAssetManager, this.PlotUiAssetManager = new PreloadDefine_1.PlotUiAssetManager, this.PEr = new Map, this.REr = void 0, this.BulletPreloadDataMap = new Map, this.CommonSkillPreloadDataMap = [], this.ModelConfigPreloadDataMap = new Map, this.StateMachinePreloadDataMap = new Map, this.TemplatePreloadDataMap = new Map, this.SkillPreloadDataMap = new Map, this.LoadingNeedWaitEntitySet = new Set
     }
     get HoldPreloadObject() {
         return this.REr
     }
     OnInit() {
-        return this.ProjectPath = UE.KismetSystemLibrary.ConvertToAbsolutePath(UE.BlueprintPathsLibrary.ProjectDir()), this.JsonExportRootPath = UE.KismetSystemLibrary.ConvertToAbsolutePath(this.ProjectPath + "../Config/Client/Preload/"), this.ModelConfigJsonExportPath = this.JsonExportRootPath + "ModelConfig/", this.SkillJsonExportPath = this.JsonExportRootPath + "SkillInfo/", this.CommonSkillJsonExportPath = this.JsonExportRootPath + "CommonSkillInfo/", this.BulletJsonExportPath = this.JsonExportRootPath + "BulletInfo/", this.StateMachineJsonExportPath = this.JsonExportRootPath + "EntityFsm/", this.REr = UE.NewObject(UE.HoldPreloadObject.StaticClass(), GlobalData_1.GlobalData.GameInstance), this.PreCreateEffect.RegisterTick(), this.PreCreateEffect.Init(), (Info_1.Info.IsPs5Platform() || CloudGameManager_1.CloudGameManager.IsCloudGame) && (PreloadDefine_1.PreloadSetting.LoadAllPreloadData = !0), this.G4a(), this.yFl(), PreloadDefine_1.PreloadSetting.LoadAllPreloadData && (this.EFl(), this.IFl(), this.TFl(), this.LFl(), this.UFl()), this.PlotAssetManager.Init(), !0
+        return this.ProjectPath = UE.KismetSystemLibrary.ConvertToAbsolutePath(UE.BlueprintPathsLibrary.ProjectDir()), this.JsonExportRootPath = UE.KismetSystemLibrary.ConvertToAbsolutePath(this.ProjectPath + "../Config/Client/Preload/"), this.ModelConfigJsonExportPath = this.JsonExportRootPath + "ModelConfig/", this.SkillJsonExportPath = this.JsonExportRootPath + "SkillInfo/", this.CommonSkillJsonExportPath = this.JsonExportRootPath + "CommonSkillInfo/", this.BulletJsonExportPath = this.JsonExportRootPath + "BulletInfo/", this.StateMachineJsonExportPath = this.JsonExportRootPath + "EntityFsm/", this.REr = UE.NewObject(UE.HoldPreloadObject.StaticClass(), GlobalData_1.GlobalData.GameInstance), this.PreCreateEffect.RegisterTick(), this.PreCreateEffect.Init(), (Info_1.Info.IsPs5Platform() || CloudGameManager_1.CloudGameManager.IsCloudGame) && (PreloadDefine_1.PreloadSetting.LoadAllPreloadData = !0), this.G4a(), this.yFl(), PreloadDefine_1.PreloadSetting.LoadAllPreloadData && (this.EFl(), this.IFl(), this.TFl(), this.LFl(), this.UFl()), this.PlotAssetManager.Init(), this.PlotUiAssetManager.Init(), !0
     }
     G4a() {
         for (const e of PbDataPreloadAll_1.configPbDataPreloadAll.GetConfigList()) this.PbDataPreloadDataMap.has(e.MapId) || this.PbDataPreloadDataMap.set(e.MapId, new Map), this.PbDataPreloadDataMap.get(e.MapId)?.set(e.PbDataId, e)
@@ -99,7 +99,7 @@ class PreloadModelNew extends ModelBase_1.ModelBase {
         return 0 < e.ActorClass.length && (t.Others = t.Others?.concat(Array.from(e.ActorClass))), 0 < e.Animations.length && (t.Animations = Array.from(e.Animations)), 0 < e.Effects.length && (t.Others = t.Others?.concat(Array.from(e.Effects))), 0 < e.Audios.length && (t.Others = t.Others?.concat(Array.from(e.Audios))), 0 < e.Materials.length && (t.Others = t.Others?.concat(Array.from(e.Materials))), 0 < e.Meshes.length && (t.Others = t.Others?.concat(Array.from(e.Meshes))), 0 < e.AnimationBlueprints.length && (t.Others = t.Others?.concat(Array.from(e.AnimationBlueprints))), 0 < e.Others.length && (t.Others = t.Others?.concat(Array.from(e.Others))), t
     }
     OnClear() {
-        return this.REr.Clear(), this.REr?.IsValid() && this.REr.Clear(), this.REr = void 0, this.PreCreateEffect.UnregisterTick(), this.PreCreateEffect.Clear(), this.PEr.clear(), this.PlotAssetManager.Clear(), !0
+        return this.REr.Clear(), this.REr?.IsValid() && this.REr.Clear(), this.REr = void 0, this.PreCreateEffect.UnregisterTick(), this.PreCreateEffect.Clear(), this.PEr.clear(), this.PlotAssetManager.Clear(), this.PlotUiAssetManager.Clear(), !0
     }
     AddPreloadResource(e) {
         var t;
@@ -154,8 +154,8 @@ class PreloadModelNew extends ModelBase_1.ModelBase {
     RemoveNeedWaitEntity(e) {
         this.LoadingNeedWaitEntitySet.delete(e)
     }
-    AddCommonSkill(e, t, r) {
-        return this.PEr.has(e) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 重复添加技能", ["SkillId", e]), !1) : (this.PEr.set(e, [t, r]), !0)
+    AddCommonSkill(e, t, i) {
+        return this.PEr.has(e) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 重复添加技能", ["SkillId", e]), !1) : (this.PEr.set(e, [t, i]), !0)
     }
     IsCommonSkill(e) {
         return this.PEr.has(e)

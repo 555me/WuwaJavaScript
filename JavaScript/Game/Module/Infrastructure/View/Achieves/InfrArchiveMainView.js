@@ -134,6 +134,7 @@ class InfrArchiveMainView extends UiViewBase_1.UiViewBase {
         ModelManager_1.ModelManager.PhoneMsgModel.IsPhoneMsgUnlock(e.MsgId) && (e = {
             ShortMessage: ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(e.MsgId),
             NeedShowTips: !1,
+            NeedForceReadAllMsg: !1,
             OpenWay: Number(5),
             ViewType: Number(1)
         }, UiManager_1.UiManager.OpenView("PhoneMsgPanelViewBig", e))

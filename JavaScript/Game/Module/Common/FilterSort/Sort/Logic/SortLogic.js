@@ -17,6 +17,10 @@ const ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
     ItemSort_1 = require("./Rule/ItemSort"),
     MonsterHandBookSort_1 = require("./Rule/MonsterHandBookSort"),
     PhantomSort_1 = require("./Rule/PhantomSort"),
+    PinballFormation_1 = require("./Rule/PinballFormation"),
+    PinballRoleSelectSort_1 = require("./Rule/PinballRoleSelectSort"),
+    PinballWeaponEquipSort_1 = require("./Rule/PinballWeaponEquipSort"),
+    PinballWeaponSort_1 = require("./Rule/PinballWeaponSort"),
     RoleSort_1 = require("./Rule/RoleSort"),
     VisionFetterSort_1 = require("./Rule/VisionFetterSort"),
     WeaponHandBookSort_1 = require("./Rule/WeaponHandBookSort"),
@@ -44,21 +48,25 @@ class SortLogic {
             17: new DangoAbyssPluginItemSort_1.DangoAbyssPluginItemSort,
             18: new MonsterHandBookSort_1.MonsterHandBookSort,
             19: new WeaponHandBookSort_1.WeaponHandBookSort,
-            20: new WeaponSkinHandBookSort_1.WeaponSkinHandBookSort
+            20: new WeaponSkinHandBookSort_1.WeaponSkinHandBookSort,
+            21: new PinballFormation_1.PinballFormationSort,
+            22: new PinballWeaponSort_1.PinballWeaponSort,
+            23: new PinballRoleSelectSort_1.PinballRoleSelectSort,
+            24: new PinballWeaponEquipSort_1.PinballWeaponEquipSort
         }
     }
-    SortDataList(o, e, r, ...t) {
-        var e = ConfigManager_1.ConfigManager.SortConfig.GetSortConfig(e),
+    SortDataList(e, o, r, ...t) {
+        var o = ConfigManager_1.ConfigManager.SortConfig.GetSortConfig(o),
             n = r.GetAllSelectRuleSet(),
             r = r.GetIsAscending(),
-            e = e.DataId;
-        this.SortDataByData(o, e, n, r, ...t)
+            o = o.DataId;
+        this.SortDataByData(e, o, n, r, ...t)
     }
-    SortDataByData(o, e, n, i, ...S) {
-        const u = this.VLt[e];
-        u.InitSortMap(), o.sort((o, e) => {
+    SortDataByData(e, o, n, i, ...S) {
+        const a = this.VLt[o];
+        a.InitSortMap(), e.sort((e, o) => {
             for (const t of n.values()) {
-                var r = u.GetSortFunctionByRuleId(t)(o, e, i, ...S);
+                var r = a.GetSortFunctionByRuleId(t)(e, o, i, ...S);
                 if (r) return r
             }
             return 0

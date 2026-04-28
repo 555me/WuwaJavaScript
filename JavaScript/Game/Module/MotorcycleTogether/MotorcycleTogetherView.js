@@ -88,7 +88,7 @@ class MotorcycleTogetherView extends UiViewBase_1.UiViewBase {
         this.DLu.SetLocalTextNew(e ? "MotorSharingRide_Button01" : "MotorSharingRide_Button02")
     }
     async M0f() {
-        await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(0, 3, ModelManager_1.ModelManager.ShipTogetherModel?.MotorSharingRideBlackScreenLoad), ModelManager_1.ModelManager.ShipTogetherModel?.RiderSharingState && (this.S0f = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMovieMotorRideSharingModeChangeRequest, !1, !1), await this.S0f.Promise, await TimerSystem_1.GameplayTimerSystem.Wait(ModelManager_1.ModelManager.ShipTogetherModel.MotorSharingRideBlackScreenQuit * MathUtils_1.MathUtils.SecondToMillisecond)), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0)
+        await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(0, 3, "ExitRideShareMode", ModelManager_1.ModelManager.ShipTogetherModel?.MotorSharingRideBlackScreenLoad), ModelManager_1.ModelManager.ShipTogetherModel?.RiderSharingState && (this.S0f = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMovieMotorRideSharingModeChangeRequest, !1, !1), await this.S0f.Promise, await TimerSystem_1.GameplayTimerSystem.Wait(ModelManager_1.ModelManager.ShipTogetherModel.MotorSharingRideBlackScreenQuit * MathUtils_1.MathUtils.SecondToMillisecond)), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "ExitRideShareMode")
     }
 }
 exports.MotorcycleTogetherView = MotorcycleTogetherView;

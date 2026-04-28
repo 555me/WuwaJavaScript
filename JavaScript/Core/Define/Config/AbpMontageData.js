@@ -22,35 +22,42 @@ class AbpMontageData {
     get EndState() {
         return this.endstate()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    get DisableBlinkCurve() {
+        return this.disableblinkcurve()
     }
-    static getRootAsAbpMontageData(t, s) {
-        return (s || new AbpMontageData).__init(t.readInt32(t.position()) + t.position(), t)
+    __init(t, i) {
+        return this.z7 = t, this.J7 = i, this
+    }
+    static getRootAsAbpMontageData(t, i) {
+        return (i || new AbpMontageData).__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     montage(t) {
-        var s = this.J7.__offset(this.z7, 6),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        var i = this.J7.__offset(this.z7, 6),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     malevariant(t) {
-        var s = this.J7.__offset(this.z7, 8),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        var i = this.J7.__offset(this.z7, 8),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     initstate(t) {
-        var s = this.J7.__offset(this.z7, 10),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        var i = this.J7.__offset(this.z7, 10),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     endstate(t) {
-        var s = this.J7.__offset(this.z7, 12),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        var i = this.J7.__offset(this.z7, 12),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    disableblinkcurve() {
+        var t = this.J7.__offset(this.z7, 14);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
     }
 }
 exports.AbpMontageData = AbpMontageData;

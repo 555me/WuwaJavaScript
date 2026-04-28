@@ -40,7 +40,7 @@ class MovieModeController extends UiControllerBase_1.UiControllerBase {
         2 === this.G2e ? (this.i_f(), i?.(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 87, "进入电影模式,还在取消进入的过程中,黑边反向")) : 0 !== this.G2e ? (i?.(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 87, "进入电影模式失败,非电影模式空闲态", ["CurrentState", this.G2e])) : (this.G2e = 1, await this.r_f(e), 1 !== this.G2e ? (this.ClearViews(), i?.(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 87, "进入电影模式失败,已经不在进入状态", ["CurrentState", this.G2e])) : (this.Zdg = e.IsAutoExitInFlowSequence ?? !1, this.G2e = 3, this.E0f(e), this.ResetMovieModeHideUi(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MovieModeAspectOffsetApply, !0, this.GetAspectOffset()), i?.(!0)))
     }
     static async r_f(e) {
-        await this.CreateAspectView(e), 1 !== this.G2e ? Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 87, "进入电影模式失败,已经不在进入状态", ["CurrentState", this.G2e]) : await this.CreateUiView(e)
+        await Promise.all([this.CreateAspectView(e), this.CreateUiView(e)])
     }
     static async ExitMovieMode(e, i) {
         1 === this.G2e ? (0 === e.BlendTime ? this.ClearViews() : this.n_f(), i?.(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 87, "退出电影模式,还在进入的过程中,黑边反向")) : 3 !== this.G2e ? (i?.(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 87, "退出电影模式失败,非电影模式激活态", ["CurrentState", this.G2e])) : (this.G2e = 4, this.ResetMovieModeHideUi(!0), ModelManager_1.ModelManager.MovieModeModel?.FreezeUi("ExitMovieMode"), await this.s_f(e), ModelManager_1.ModelManager.MovieModeModel?.UnFreezeUi("ExitMovieMode"), this.G2e = 0, this.ResetMovieModeHideUi(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MovieModeAspectOffsetApply, !1, this.GetAspectOffset()), i?.(!0))
@@ -48,19 +48,21 @@ class MovieModeController extends UiControllerBase_1.UiControllerBase {
     static async s_f(e) {
         this.ResetMovieModeHideUi(!0);
         var i = [];
-        e.BlackFadeInTime && i.push(ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(0, 3, e.BlackFadeInTime)), i.push(this.RemoveAspectView(e)), await Promise.all(i), await e.AfterBlackFadeInCallbackAsync?.(), this.RemoveUiView(), await this.T0f(), e.BlackFadeInTime && ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0)
+        e.BlackFadeInTime && i.push(ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(0, 3, "ExitMovieMode", e.BlackFadeInTime)), i.push(this.RemoveAspectView(e)), await Promise.all(i), await e.AfterBlackFadeInCallbackAsync?.(), this.RemoveUiView(), await this.T0f(), e.BlackFadeInTime && ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "ExitMovieMode")
     }
     static async CreateAspectView(e) {
         var i;
         this.a_f ? Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 87, "执行黑边淡入逻辑失败,黑边已存在", ["CurrentState", this.G2e]) : (this.a_f = new MovieModeAspectView_1.MovieModeAspectView, e.Parent?.AddChild(this.a_f), i = {
-            IsBanAdaptation: e.IsBanAdaptation ?? !1
-        }, this.a_f.OpenParam = i, await this.a_f.CreateThenShowByResourceIdAsync("UiView_BlackFadeScreen_Prefab", UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Pop)), 1 !== this.G2e ? Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 87, "执行黑边淡入逻辑失败,已经不在进入状态", ["CurrentState", this.G2e]) : (await this.a_f.Fade(!0, e.BlendTime * CommonDefine_1.MILLIONSECOND_PER_SECOND), Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 87, "电影模式黑边动画完成")))
+            IsBanAdaptation: e.IsBanAdaptation ?? !1,
+            AdaptUiLayers: e.AdaptUiLayers,
+            IsIgnoreUiLayerVisible: e.IsIgnoreUiLayerVisible
+        }, this.a_f.OpenParam = i, await this.a_f.CreateThenShowByResourceIdAsync("UiView_BlackFadeScreen_Prefab", UiLayer_1.UiLayer.GetLayerRootUiItem(e.UiLayer ?? UiLayerType_1.ELayerType.Loading)), 1 !== this.G2e ? Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 87, "执行黑边淡入逻辑失败,已经不在进入状态", ["CurrentState", this.G2e]) : (await this.a_f.Fade(!0, e.BlendTime * CommonDefine_1.MILLIONSECOND_PER_SECOND), Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 87, "电影模式黑边动画完成")))
     }
     static async RemoveAspectView(e) {
         this.a_f && (0 !== e.BlendTime && (await this.a_f.Fade(!1, e.BlendTime * CommonDefine_1.MILLIONSECOND_PER_SECOND), Log_1.Log.CheckInfo()) && Log_1.Log.Info("MovieMode", 87, "电影模式黑边淡出完成"), this.a_f?.Destroy(), this.a_f = void 0)
     }
     static async CreateUiView(e) {
-        this.h_f ? Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 87, "打开电影模式UI界面失败,界面已存在", ["CurrentState", this.G2e]) : (this.h_f = new MovieModeUiView_1.MovieModeUiView, e.Parent?.AddChild(this.h_f), this.h_f.OpenParam = e, await this.h_f.CreateThenShowByResourceIdAsync("UiView_MotorcycleMovieMode", UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Pop)))
+        this.h_f ? Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 87, "打开电影模式UI界面失败,界面已存在", ["CurrentState", this.G2e]) : (this.h_f = new MovieModeUiView_1.MovieModeUiView, e.Parent?.AddChild(this.h_f), this.h_f.OpenParam = e, await this.h_f.CreateThenShowByResourceIdAsync("UiView_MotorcycleMovieMode", UiLayer_1.UiLayer.GetLayerRootUiItem(e.UiLayer ?? UiLayerType_1.ELayerType.Loading)))
     }
     static RemoveUiView() {
         this.h_f?.Destroy(), this.h_f = void 0
@@ -113,6 +115,9 @@ class MovieModeController extends UiControllerBase_1.UiControllerBase {
     }
     static ClearViews() {
         this.a_f && (this.a_f.Destroy(), this.a_f = void 0), this.h_f && (this.h_f.Destroy(), this.h_f = void 0), this.G2e = 0
+    }
+    static IsInMovieMode() {
+        return 0 !== this.G2e
     }
     static OnClear() {
         return this.ClearViews(), this.PYi.clear(), !0

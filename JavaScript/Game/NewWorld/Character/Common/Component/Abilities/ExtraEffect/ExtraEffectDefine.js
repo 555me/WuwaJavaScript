@@ -160,6 +160,14 @@ function getBuffEffectClass(e) {
             return ExtraEffectMisc_1.DynamicModifyBuffStackEffect;
         case 91:
             return ExtraEffectMisc_1.BindBuffToVehicleEffect;
+        case 93:
+            return ExtraEffectMisc_1.AddSkillLevelEffect;
+        case 129:
+            return ExtraEffectMisc_1.ReplaceBuffOnAddEffect;
+        case 130:
+            return ExtraEffectMisc_1.SyncMaxStackFromAnotherBuffEffect;
+        case 131:
+            return ExtraEffectMisc_1.ReplaceAbnormalCueEffect;
         default:
             return
     }

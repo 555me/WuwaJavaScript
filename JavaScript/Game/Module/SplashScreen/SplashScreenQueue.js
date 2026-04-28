@@ -3,20 +3,24 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.SplashScreenQueue = void 0;
 const Log_1 = require("../../../Core/Common/Log"),
-    SplashScreenById_1 = require("../../../Core/Define/ConfigQuery/SplashScreenById");
+    CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById"),
+    SplashScreenById_1 = require("../../../Core/Define/ConfigQuery/SplashScreenById"),
+    Macro_1 = require("../../../Core/Preprocessor/Macro"),
+    ModelManager_1 = require("../../Manager/ModelManager");
 class SplashScreenQueue {
     constructor() {
-        this.TaskQueue = [], this.Pk_ = void 0, this.XI1 = !1
+        this.TaskQueue = [], this.Pk_ = void 0, this.XI1 = !1, this.B8C = void 0, this.k8C = 0
     }
     EnQueue(s) {
-        this.IsTaskInQueue(s) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SplashScreenTask", 71, "[SplashScreenTask] 任务重复添加", ["TaskSourceModule", s.SourceModule], ["Status", s.Status]) : (this.TaskQueue.push(s), Log_1.Log.CheckInfo() && Log_1.Log.Info("SplashScreenTask", 71, "[SplashScreenTask] 添加任务", ["TaskSourceModule", s.SourceModule], ["Status", s.Status]))
+        this.Pk_ && this.Pk_.SourceModule === s.SourceModule || this.IsTaskInQueue(s) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SplashScreenTask", 71, "[SplashScreenTask] 任务重复添加", ["TaskSourceModule", s.SourceModule], ["Status", s.Status]) : (this.TaskQueue.push(s), Log_1.Log.CheckInfo() && Log_1.Log.Info("SplashScreenTask", 71, "[SplashScreenTask] 添加任务", ["TaskSourceModule", s.SourceModule], ["Status", s.Status]))
     }
     ProcessQueueSingle() {
         if (this.IsSplashScreenTaskRunning()) Log_1.Log.CheckInfo() && Log_1.Log.Info("SplashScreenTask", 71, "有其他开屏任务正在进行中");
         else if (this.TaskQueue && 0 !== this.TaskQueue.length) {
-            if (this.Pk_ = this.TaskQueue.shift(), 1 === this.Pk_?.SplashScreenTimeType) {
-                if (this.XI1) return this.Pk_ = void 0, void this.ProcessQueueSingle();
-                this.XI1 = !0
+            if (this.B8C || (this.B8C = CommonParamById_1.configCommonParamById.GetIntConfig("LongTaskMaxNum") ?? 1), this.Pk_ = this.TaskQueue.shift(), 1 === this.Pk_?.SplashScreenTimeType) {
+                var s = this.Pk_.NeedInLongQueue;
+                if (s && this.k8C >= this.B8C || !s && this.XI1) return this.Pk_ = void 0, void this.ProcessQueueSingle();
+                s && this.k8C++, this.XI1 = !0
             }
             this.Pk_ && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SplashScreenTask", 71, "[SplashScreenTask] 任务开始执行", ["TaskSourceModule", this.Pk_.SourceModule], ["Status", this.Pk_.Status]), this.Pk_.Run())
         } else Log_1.Log.CheckInfo() && Log_1.Log.Info("SplashScreenTask", 71, "开屏任务队列为空")
@@ -26,7 +30,7 @@ class SplashScreenQueue {
     }
     ProcessQueue() {
         this.TaskQueue.sort((s, e) => {
-            return 1 === s.Type || 1 === e.Type ? 1 === s.Type ? 1 : -1 : (s = SplashScreenById_1.configSplashScreenById.GetConfig(s.SourceModule), SplashScreenById_1.configSplashScreenById.GetConfig(e.SourceModule).Priority - s.Priority)
+            return 1 === s.Type || 1 === e.Type || (s = SplashScreenById_1.configSplashScreenById.GetConfig(s.SourceModule), e = SplashScreenById_1.configSplashScreenById.GetConfig(e.SourceModule), s.Type !== e.Type) ? 1 === s.Type ? 1 : -1 : s.InLongTaskQueue !== e.InLongTaskQueue ? e.InLongTaskQueue ? 1 : -1 : e.Priority - s.Priority
         }), this.ProcessQueueSingle()
     }
     IsSplashScreenTaskRunning() {

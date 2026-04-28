@@ -18,6 +18,7 @@ const puerts_1 = require("puerts"),
     CharacterNameDefines_1 = require("../../NewWorld/Character/Common/CharacterNameDefines"),
     UiLayer_1 = require("../../Ui/UiLayer"),
     EffectUtil_1 = require("../../Utils/EffectUtil"),
+    RoleUtils_1 = require("../RoleUi/RoleUtils"),
     WorldMapUtil_1 = require("../WorldMap/WorldMapUtil");
 class UiModelUtil {
     static PlayEffectOnRootByPath(e, t) {
@@ -66,7 +67,7 @@ class UiModelUtil {
         e.CheckGetComponent(1)?.SetTransformByTag("MonsterCase")
     }
     static SelectDangoActor(e, t) {
-        e.Model.CheckGetComponent(32)?.ReplaceSelectMaterial(t)
+        e.Model.CheckGetComponent(33)?.ReplaceSelectMaterial(t)
     }
     static DangoFadeIn(e, t = "RoleFadeInCurve", r) {
         var e = e.Model.CheckGetComponent(8),
@@ -140,6 +141,28 @@ class UiModelUtil {
     }
     static IsSkeletalObserver(e) {
         return e.IsA(UE.TsSkeletalObserver_C.StaticClass())
+    }
+    static BuildOrnamentModelContext(e, t) {
+        var r = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(t);
+        return {
+            ModelId: RoleUtils_1.RoleUtils.GetSkinOrnamentModelId(e, t),
+            HideInUi: r.HideInUi,
+            OrnamentUiBuff: [...r.OrnamentUiBuff]
+        }
+    }
+    static GetSkinWearingOrnamentContexts(e, t) {
+        e = ModelManager_1.ModelManager.RoleOrnamentModel.GetRoleSkinAllWearingOrnaments(e, t);
+        if (0 === e.length) return [];
+        var r = [];
+        for (const a of e) r.push(UiModelUtil.BuildOrnamentModelContext(t, a));
+        return r
+    }
+    static RefreshRoleOrnaments(e, t, r = !1) {
+        e.CheckGetComponent(24)?.RefreshModels(t, r)
+    }
+    static LoadRoleModelWithOrnaments(e, t, r, a, o = !1, i) {
+        var n = e.CheckGetComponent(24);
+        a && n?.SetPendingContexts(a), e.CheckGetComponent(15)?.LoadModelByRoleDataId(t, r, o, i), n?.HasPendingContexts() && n.RefreshModels(n.ConsumePendingContexts())
     }
 }
 exports.UiModelUtil = UiModelUtil;

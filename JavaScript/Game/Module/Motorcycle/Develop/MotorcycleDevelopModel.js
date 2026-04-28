@@ -92,7 +92,10 @@ class MotorcycleDevelopModel extends ModelBase_1.ModelBase {
                     r = o.MotorShieldRecoverRate;
                     break;
                 case 11:
-                    r = o.MotorShieldCoolDown
+                    r = o.MotorShieldCoolDown;
+                    break;
+                case 12:
+                    r = o.SoaringEnergy
             }
         }
         return r
@@ -257,7 +260,7 @@ class MotorcycleDevelopModel extends ModelBase_1.ModelBase {
         for (const t of e) this.UnlockTechTree(t.fcf), this.UpdateOneTechTree(t)
     }
     UpdateTechTreeNewUnlocked(e, t) {
-        var r = ModelManager_1.ModelManager.ServerStorageModel.Get(25);
+        var r = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_MotorDevelopNewUnlockTree);
         t ? r.Add(e) : r.Remove(e)
     }
     UnlockTechNode(e) {
@@ -376,7 +379,7 @@ class MotorcycleDevelopModel extends ModelBase_1.ModelBase {
         return !1
     }
     RedDotHasNewTechTree(e) {
-        return ModelManager_1.ModelManager.ServerStorageModel.Get(25).Has(e)
+        return ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_MotorDevelopNewUnlockTree).Has(e)
     }
     RedDotHasUpgradableTechNode(e) {
         for (const o of this.TechNodeMap.values()) {
@@ -481,7 +484,7 @@ class MotorcycleDevelopModel extends ModelBase_1.ModelBase {
         return void 0 !== this.FAg
     }
     IsSwitchTechTreePlayerLocked() {
-        var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(218);
+        var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(220);
         return e.HasTag(-1371021686) || e.HasTag(1996802261) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_ForbiddenActionInFight_Text"), !0) : !!(e.HasTag(40422668) || e.HasTag(-1330336472) || e.HasTag(1566606455)) && (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_ForbiddenActionMidair_Text"), !0)
     }
 }

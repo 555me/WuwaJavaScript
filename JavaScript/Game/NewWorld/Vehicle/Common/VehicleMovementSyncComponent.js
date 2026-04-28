@@ -24,7 +24,7 @@ let VehicleMovementSyncComponent = VehicleMovementSyncComponent_1 = class Vehicl
         super(...arguments), this.InputComp = void 0, this.VehicleMoveComp = void 0, this.PerformComp = void 0, this.Li_ = 0
     }
     OnStart() {
-        return !!super.OnStart() && (this.InputComp = this.Entity.GetComponent(254), this.VehicleMoveComp = this.Entity.GetComponent(250), this.PerformComp = this.Entity.GetComponent(247), this.SingleModeSendInterval = this.GetSingleModeMoveSyncInterval(), !0)
+        return !!super.OnStart() && (this.InputComp = this.Entity.GetComponent(256), this.VehicleMoveComp = this.Entity.GetComponent(252), this.PerformComp = this.Entity.GetComponent(249), this.SingleModeSendInterval = this.GetSingleModeMoveSyncInterval(), !0)
     }
     DefaultEnableMovementSync() {
         return !0
@@ -38,7 +38,7 @@ let VehicleMovementSyncComponent = VehicleMovementSyncComponent_1 = class Vehicl
         }), t
     }
     ApplyMoveSample(e, t, o, n, r, i, l, s, c, h, m) {
-        super.ApplyMoveSample(e, t, o, n, r, i, l, s, c, h, m), this.VehicleMoveComp?.SetForceSpeed(n)
+        super.ApplyMoveSample(e, t, o, n, r, i, l, s, c, h, m), this.MoveComp?.SetForceSpeed(n), this.VehicleMoveComp?.SetForceSpeed(n)
     }
     CustomAfterTickInternal(e) {
         var t, o = VehiclePathMoveController_1.VehiclePathMoveController.GetEntitySplineMoveInfo(this.Entity);
@@ -46,7 +46,7 @@ let VehicleMovementSyncComponent = VehicleMovementSyncComponent_1 = class Vehicl
             X: this.ActorComp.ActorLocationProxy.X,
             Y: this.ActorComp.ActorLocationProxy.Y,
             Z: this.ActorComp.ActorLocationProxy.Z
-        }, CombatLog_1.CombatLog.Info("Move", this.Entity, "SendSplineMove", ["Ratio", o.State.PathRatio]), this.Li_ = Time_1.Time.NowSeconds, Net_1.Net.Call(28406, t, () => {})) : super.CustomAfterTickInternal(e)
+        }, CombatLog_1.CombatLog.Info("Move", this.Entity, "SendSplineMove", ["Ratio", o.State.PathRatio]), this.Li_ = Time_1.Time.NowSeconds, Net_1.Net.Call(25328, t, () => {})) : this.ActorComp?.CreatureData.IsVehicle() && super.CustomAfterTickInternal(e)
     }
     HandleSplineMoveNotify(e, t) {
         VehiclePathMoveController_1.VehiclePathMoveController.GetEntitySplineMoveInfo(this.Entity) && (CombatLog_1.CombatLog.Info("Move", this.Entity, "ReceiveSplineMove", ["Ratio", 1e-4 * t]), VehiclePathMoveController_1.VehiclePathMoveController.SyncEntityPathRatio(this.Entity, e, 1e-4 * t))
@@ -58,5 +58,5 @@ let VehicleMovementSyncComponent = VehicleMovementSyncComponent_1 = class Vehicl
         return "Motorcycle" !== this.PerformComp?.VehicleType ? 1 : MOTORCYCLE_MOVE_SYNC_INTERVAL
     }
 };
-VehicleMovementSyncComponent.VehiclePathRatioSyncInterval = 2, VehicleMovementSyncComponent = VehicleMovementSyncComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(257)], VehicleMovementSyncComponent), exports.VehicleMovementSyncComponent = VehicleMovementSyncComponent;
+VehicleMovementSyncComponent.VehiclePathRatioSyncInterval = 2, VehicleMovementSyncComponent = VehicleMovementSyncComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(259)], VehicleMovementSyncComponent), exports.VehicleMovementSyncComponent = VehicleMovementSyncComponent;
 //# sourceMappingURL=VehicleMovementSyncComponent.js.map

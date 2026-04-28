@@ -26,6 +26,12 @@ class ItemInfo {
     get BgDescription() {
         return this.bgdescription()
     }
+    get ObtainedShowDescription() {
+        return this.obtainedshowdescription()
+    }
+    get ObtainedShow() {
+        return this.obtainedshow()
+    }
     get Icon() {
         return this.icon()
     }
@@ -91,12 +97,6 @@ class ItemInfo {
     }
     get ShowUseButton() {
         return this.showusebutton()
-    }
-    get ObtainedShow() {
-        return this.obtainedshow()
-    }
-    get ObtainedShowDescription() {
-        return this.obtainedshowdescription()
     }
     get CompositeItem() {
         return GameUtils_1.GameUtils.ConvertToArray(this.compositeitemLength(), this.compositeitem, this)
@@ -169,115 +169,115 @@ class ItemInfo {
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    icon(t) {
+    obtainedshowdescription(t) {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    iconmiddle(t) {
-        var i = this.J7.__offset(this.z7, 18),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    obtainedshow() {
+        var t = this.J7.__offset(this.z7, 18);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    iconsmall(t) {
+    icon(t) {
         var i = this.J7.__offset(this.z7, 20),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    mesh(t) {
+    iconmiddle(t) {
         var i = this.J7.__offset(this.z7, 22),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
+    iconsmall(t) {
+        var i = this.J7.__offset(this.z7, 24),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    mesh(t) {
+        var i = this.J7.__offset(this.z7, 26),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
     qualityid() {
-        var t = this.J7.__offset(this.z7, 24);
-        return t ? this.J7.readInt32(this.z7 + t) : 0
-    }
-    maintypeid() {
-        var t = this.J7.__offset(this.z7, 26);
-        return t ? this.J7.readInt32(this.z7 + t) : 0
-    }
-    reddotdisablerule() {
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    usecountlimit() {
+    maintypeid() {
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    sortindex() {
+    reddotdisablerule() {
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    maxcapcity() {
+    usecountlimit() {
         var t = this.J7.__offset(this.z7, 34);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    sortindex() {
+        var t = this.J7.__offset(this.z7, 36);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    maxcapcity() {
+        var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.readInt32(this.z7 + t) : 999999999
     }
     maxstackablenum() {
-        var t = this.J7.__offset(this.z7, 36);
+        var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.readInt32(this.z7 + t) : 99999999
     }
     GetDecomposeinfoAt(t, i) {
         return this.decomposeinfo(t)
     }
     decomposeinfo(t, i) {
-        var s = this.J7.__offset(this.z7, 38);
+        var s = this.J7.__offset(this.z7, 42);
         return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     decomposeinfoLength() {
-        var t = this.J7.__offset(this.z7, 38);
+        var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     uselevel() {
-        var t = this.J7.__offset(this.z7, 40);
+        var t = this.J7.__offset(this.z7, 44);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     begintimestamp() {
-        var t = this.J7.__offset(this.z7, 42);
+        var t = this.J7.__offset(this.z7, 46);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     durationstamp() {
-        var t = this.J7.__offset(this.z7, 44);
+        var t = this.J7.__offset(this.z7, 48);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetItemaccessAt(t) {
         return this.itemaccess(t)
     }
     itemaccess(t) {
-        var i = this.J7.__offset(this.z7, 46);
+        var i = this.J7.__offset(this.z7, 50);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     itemaccessLength() {
-        var t = this.J7.__offset(this.z7, 46);
+        var t = this.J7.__offset(this.z7, 50);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     itemaccessArray() {
-        var t = this.J7.__offset(this.z7, 46);
+        var t = this.J7.__offset(this.z7, 50);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetParametersAt(t, i) {
         return this.parameters(t)
     }
     parameters(t, i) {
-        var s = this.J7.__offset(this.z7, 48);
+        var s = this.J7.__offset(this.z7, 52);
         return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     parametersLength() {
-        var t = this.J7.__offset(this.z7, 48);
+        var t = this.J7.__offset(this.z7, 52);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     showusebutton() {
-        var t = this.J7.__offset(this.z7, 50);
+        var t = this.J7.__offset(this.z7, 54);
         return !!t && !!this.J7.readInt8(this.z7 + t)
-    }
-    obtainedshow() {
-        var t = this.J7.__offset(this.z7, 52);
-        return t ? this.J7.readInt32(this.z7 + t) : 0
-    }
-    obtainedshowdescription(t) {
-        var i = this.J7.__offset(this.z7, 54),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     GetCompositeitemAt(t) {
         return this.compositeitem(t)

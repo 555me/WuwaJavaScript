@@ -98,7 +98,7 @@ class ShopView extends UiTickViewBase_1.UiTickViewBase {
     yMo(e) {
         let t = "";
         var i = EntitySystem_1.EntitySystem.Get(ModelManager_1.ModelManager.ShopModel.InteractTarget);
-        i && (t = i.GetComponent(128)?.PawnName ?? ""), this.GetText(2).SetText(t)
+        i && (t = i.GetComponent(130)?.PawnName ?? ""), this.GetText(2).SetText(t)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenItemInfo, this.vMo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseItemInfo, this.MMo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BoughtItem, this.pMo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShopUpdate, this.aoo)

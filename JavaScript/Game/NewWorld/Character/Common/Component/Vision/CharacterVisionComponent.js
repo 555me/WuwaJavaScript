@@ -1,11 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(e, t, i, o) {
-    var n, r = arguments.length,
-        s = r < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, i) : o;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(e, t, i, o);
+var __decorate = this && this.__decorate || function(t, e, i, o) {
+    var n, s = arguments.length,
+        r = s < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, e, i, o);
     else
-        for (var a = e.length - 1; 0 <= a; a--)(n = e[a]) && (s = (r < 3 ? n(s) : 3 < r ? n(t, i, s) : n(t, i)) || s);
-    return 3 < r && s && Object.defineProperty(t, i, s), s
+        for (var a = t.length - 1; 0 <= a; a--)(n = t[a]) && (r = (s < 3 ? n(r) : 3 < s ? n(e, i, r) : n(e, i)) || r);
+    return 3 < s && r && Object.defineProperty(e, i, r), r
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
@@ -43,80 +43,85 @@ const SummonCfgById_1 = require("../../../../../../Core/Define/ConfigQuery/Summo
     });
 let CharacterVisionComponent = class CharacterVisionComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.VJm = void 0, this.aen = new Map, this.HJm = [], this.Bhh = void 0, this.YTc = void 0, this.cC = -1, this.bpr = e => {
-            for (const t of this.aen.values()) t.TeleportStart();
-            e && this.VJm?.forEach(e => {
-                e = e.Z5n, e = ModelManager_1.ModelManager.CreatureModel.GetEntity(MathUtils_1.MathUtils.LongToNumber(e));
-                e?.Valid && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e.Entity, !1, "OnTeleportStart.SetVisionEnable")
+        super(...arguments), this.VJm = void 0, this.Ygp = void 0, this.aen = new Map, this.HJm = [], this.Bhh = void 0, this.YTc = void 0, this.cC = -1, this.bpr = t => {
+            for (const e of this.aen.values()) e.TeleportStart();
+            t && this.VJm?.forEach(t => {
+                t = t.Z5n, t = ModelManager_1.ModelManager.CreatureModel.GetEntity(MathUtils_1.MathUtils.LongToNumber(t));
+                t?.Valid && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t.Entity, !1, "OnTeleportStart.SetVisionEnable")
             })
         }, this.Ilt = () => {
-            this.VJm?.forEach(e => {
-                var t = e.r5n,
-                    t = PhantomUtil_1.PhantomUtil.GetVisionData(t);
-                t && 4 === t.类型 && (t = e.Z5n, (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(MathUtils_1.MathUtils.LongToNumber(t)))?.Valid) && (t = e?.Entity?.GetComponent(0)) && SummonCfgById_1.configSummonCfgById.GetConfig(t.SummonCfgId)?.InitVisiable && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e.Entity, !0, "OnTeleportComplete.SetVisionEnable")
+            this.VJm?.forEach(t => {
+                var e = t.r5n,
+                    e = PhantomUtil_1.PhantomUtil.GetVisionData(e);
+                e && 4 === e.类型 && (e = t.Z5n, (t = ModelManager_1.ModelManager.CreatureModel.GetEntity(MathUtils_1.MathUtils.LongToNumber(e)))?.Valid) && (e = t?.Entity?.GetComponent(0)) && SummonCfgById_1.configSummonCfgById.GetConfig(e.SummonCfgId)?.InitVisiable && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t.Entity, !0, "OnTeleportComplete.SetVisionEnable")
             })
-        }, this.Nca = (e, t) => {
-            var i = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision)?.Entity?.GetComponent(43);
-            i?.Valid && (i.SkillTarget = e, i.SkillTargetSocket = t)
+        }, this.Nca = (t, e) => {
+            var i = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision)?.Entity?.GetComponent(45);
+            i?.Valid && (i.SkillTarget = t, i.SkillTargetSocket = e)
         }
     }
     OnStart() {
-        var e = this.Entity.GetComponent(0).ComponentDataMap.get("uys")?.uys?.CIs,
-            e = (this.VJm || (this.VJm = e ? [...e] : []), this.jJm(), this.Entity.GetComponent(218));
-        e && (this.YTc = e.ListenForTagAnyCountChanged(exports.visionTriggerTag, (e, t, i, o) => {
-            o < e && SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.ActivateAbilityVision, i)
+        var t = this.Entity.GetComponent(0).ComponentDataMap.get("uys"),
+            e = t?.uys?.CIs,
+            t = t?.uys?.Zmp,
+            e = (this.VJm || (this.VJm = e ? [...e] : []), this.Ygp || (this.Ygp = t), this.jJm(), this.Entity.GetComponent(220));
+        e && (this.YTc = e.ListenForTagAnyCountChanged(exports.visionTriggerTag, (t, e, i, o) => {
+            o < t && SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.ActivateAbilityVision, i)
         }));
-        for (const i of Object.keys(visionTypes)) {
-            var t = Number(i);
-            7 !== t && this.aen.set(t, visionTypes[t].Spawn(this))
+        for (const o of Object.keys(visionTypes)) {
+            var i = Number(o);
+            7 !== i && this.aen.set(i, visionTypes[i].Spawn(this))
         }
         return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart, this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, this.Ilt), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharSkillTargetChanged, this.Nca), this.Fhh(), !0
     }
     OnEnd() {
-        for (const e of this.aen.values()) e.Destroy();
+        for (const t of this.aen.values()) t.Destroy();
         return this.YTc && this.YTc.EndTask(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart, this.bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete, this.Ilt), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharSkillTargetChanged, this.Nca), this.khh(), !0
     }
-    OnTick(e) {
-        for (const t of this.aen.values()) t.Tick(e)
+    OnTick(t) {
+        for (const e of this.aen.values()) e.Tick(t)
     }
-    SetVisionData(e) {
-        this.VJm = [...e.CIs], this.jJm()
+    SetVisionData(t) {
+        this.VJm = [...t.CIs], this.Ygp = t.Zmp, this.jJm()
     }
     GetVisionLevel() {
         return (this.VJm?.[this.GetCurrentPosition()])?.ATs ?? 0
     }
-    GetVisionLevelByBuffId(e) {
-        for (const t of this.VJm ?? [])
-            if (0 < t.ATs)
-                if (PhantomUtil_1.PhantomUtil.GetSkillBuffIds(t.r5n).includes(e)) return t.ATs;
+    GetVisionLevelByBuffId(t) {
+        for (const e of this.VJm ?? [])
+            if (0 < e.ATs)
+                if (PhantomUtil_1.PhantomUtil.GetSkillBuffIds(e.r5n).includes(t)) return e.ATs;
         return BaseAbilityComponent_1.DEFAULT_SOURCE_SKILL_LEVEL_NOT_FOUND
     }
-    GetVisionLevelByDamageId(e) {
-        for (const t of this.VJm ?? [])
-            if (0 < t.ATs)
-                if (PhantomUtil_1.PhantomUtil.GetSkillSettleIds(t.r5n).includes(e)) return t.ATs;
+    GetVisionLevelByDamageId(t) {
+        for (const e of this.VJm ?? [])
+            if (0 < e.ATs)
+                if (PhantomUtil_1.PhantomUtil.GetSkillSettleIds(e.r5n).includes(t)) return e.ATs;
         return BaseAbilityComponent_1.DEFAULT_SOURCE_SKILL_LEVEL_NOT_FOUND
     }
-    GetVisionData(e) {
-        if (this.HJm.includes(e)) return PhantomUtil_1.PhantomUtil.GetVisionData(e)
+    GetVisionData(t) {
+        if (this.HJm.includes(t)) return PhantomUtil_1.PhantomUtil.GetVisionData(t)
     }
-    ActivateAbilityVision(e) {
-        var t = this.aen.get(e)?.ActivateAbility() ?? !1;
-        return t && [0, 1, 4].includes(e) && (SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.ActivateAbilityVision, this.GetVisionId(0)), this.fmm(this.GetVisionId(0))), t
+    ActivateAbilityVision(t) {
+        var e = this.aen.get(t)?.ActivateAbility() ?? !1;
+        return e && [0, 1, 4].includes(t) && (SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.ActivateAbilityVision, this.GetVisionId(0)), this.fmm(this.GetVisionId(0))), e
     }
-    EndAbilityVision(e) {
-        return this.aen.get(e)?.EndAbility() ?? !1
+    EndAbilityVision(t) {
+        return this.aen.get(t)?.EndAbility() ?? !1
     }
-    GetVisionId(e) {
-        return this.HJm[e ?? this.GetCurrentPosition()] || 0
+    GetVisionId(t) {
+        return this.HJm[t ?? this.GetCurrentPosition()] || 0
     }
-    HandlePress(e, t) {
+    GetVisionControlSkillId() {
+        return this.Ygp?.r5n ?? 0
+    }
+    HandlePress(t, e) {
         for (const i of this.aen.values())
-            if (i.HandlePress(e, t)) return !0;
+            if (i.HandlePress(t, e)) return !0;
         return !1
     }
-    SetCurrentPosition(e) {
-        this.cC !== e && (this.cC = e, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.EntityVisionPosChanged, e))
+    SetCurrentPosition(t) {
+        this.cC !== t && (this.cC = t, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.EntityVisionPosChanged, t))
     }
     GetCurrentPosition() {
         return this.cC
@@ -125,34 +130,34 @@ let CharacterVisionComponent = class CharacterVisionComponent extends EntityComp
         return MathUtils_1.MathUtils.LongToNumber(this.VJm?.[this.GetCurrentPosition()]?.Z5n ?? 0)
     }
     jJm() {
-        let t = void 0,
+        let e = void 0,
             i = -1;
         if (this.VJm) {
-            for (let e = 0; e < this.VJm.length; e++) {
-                var o = this.VJm[e];
+            for (let t = 0; t < this.VJm.length; t++) {
+                var o = this.VJm[t];
                 if (0 === o.c5n) {
-                    t = o, i = e;
+                    e = o, i = t;
                     break
                 }
             }
-            this.HJm = this.VJm.map(e => e.r5n)
+            this.HJm = this.VJm.map(t => t.r5n)
         } else this.HJm = [];
-        t ? (this.SetCurrentPosition(i), this.Entity.GetComponent(221)?.ModifyCdInfo(PhantomUtil_1.PhantomUtil.GetSkillGroupId(t.r5n), PhantomUtil_1.PhantomUtil.GetSkillCd(t.r5n))) : this.SetCurrentPosition(-1)
+        e ? (this.SetCurrentPosition(i), this.Entity.GetComponent(223)?.ModifyCdInfo(PhantomUtil_1.PhantomUtil.GetSkillGroupId(e.r5n), PhantomUtil_1.PhantomUtil.GetSkillCd(e.r5n))) : this.SetCurrentPosition(-1)
     }
     Fhh() {
-        var e;
-        this.Bhh = InputController_1.InputController.CreateInputLayer(3), this.Bhh && (e = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(this.Entity)) && (this.Bhh.Init(e), InputController_1.InputController.AddInputLayer(this.Entity.Id, this.Bhh))
+        var t;
+        this.Bhh = InputController_1.InputController.CreateInputLayer(3), this.Bhh && (t = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(this.Entity)) && (this.Bhh.Init(t), InputController_1.InputController.AddInputLayer(this.Entity.Id, this.Bhh))
     }
     khh() {
         this.Bhh && (InputController_1.InputController.RemoveInputLayer(this.Bhh), this.Bhh.Clear(), this.Bhh = void 0)
     }
-    fmm(e) {
-        var t = Protocol_1.Aki.Protocol.Ddm.create();
-        t.Udm = e, CombatMessage_1.CombatNet.Send(18933, this.Entity, t)
+    fmm(t) {
+        var e = Protocol_1.Aki.Protocol.Ddm.create();
+        e.Udm = t, CombatMessage_1.CombatNet.Send(28349, this.Entity, e)
     }
-    static VisionTriggerNotify(e, t) {
-        e && (t = MathUtils_1.MathUtils.LongToNumber(t.Udm), SceneTeamController_1.SceneTeamController.EmitEvent(e, EventDefine_1.EEventName.ActivateAbilityVision, t))
+    static VisionTriggerNotify(t, e) {
+        t && (e = MathUtils_1.MathUtils.LongToNumber(e.Udm), SceneTeamController_1.SceneTeamController.EmitEvent(t, EventDefine_1.EEventName.ActivateAbilityVision, e))
     }
 };
-__decorate([CombatMessage_1.CombatNet.Listen("Adm", !0)], CharacterVisionComponent, "VisionTriggerNotify", null), CharacterVisionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(46)], CharacterVisionComponent), exports.CharacterVisionComponent = CharacterVisionComponent;
+__decorate([CombatMessage_1.CombatNet.Listen("Adm", !0)], CharacterVisionComponent, "VisionTriggerNotify", null), CharacterVisionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(48)], CharacterVisionComponent), exports.CharacterVisionComponent = CharacterVisionComponent;
 //# sourceMappingURL=CharacterVisionComponent.js.map

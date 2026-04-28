@@ -16,7 +16,7 @@ class RoleDevModel extends ModelBase_1.ModelBase {
     }
     UpdateRoleDevConfig(e) {
         var t = e.omd,
-            t = (t && 0 < t.length && ConfigManager_1.ConfigManager.RoleDevConfig.UpdateDevProsListConfig(t), e.RFd && this.UpdateDevTargetRoleId(e.RFd), e.bIg);
+            t = (t && 0 < t.length && ConfigManager_1.ConfigManager.RoleDevConfig.UpdateDevProsListConfig(t), e.RFd && this.UpdateDevTargetRoleId(e.RFd), e.TIg);
         t && 0 < t.length && ConfigManager_1.ConfigManager.RoleDevConfig.UpdateDevPropsProjectConfig(t), e.K7n && (this.STg = e.K7n)
     }
     UpdateDevTargetRoleId(e) {

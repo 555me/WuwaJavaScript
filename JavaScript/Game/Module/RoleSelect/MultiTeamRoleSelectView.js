@@ -1,8 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.MultiTeamRoleSelectView = exports.MultiTeamRoleSelectData = exports.MultiTeamRoleData = exports.MultiTeamRoleGridData = void 0;
+}), exports.MultiTeamRoleSelectView = exports.MultiTeamRoleSelectData = exports.MultiTeamTagDataItem = exports.MultiTeamRoleData = exports.MultiTeamRoleGridData = void 0;
 const UE = require("ue"),
+    CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById"),
     StringUtils_1 = require("../../../Core/Utils/StringUtils"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../Common/Event/EventSystem"),
@@ -20,8 +21,8 @@ const UE = require("ue"),
     GenericLayout_1 = require("../Util/Layout/GenericLayout"),
     LguiUtil_1 = require("../Util/LguiUtil"),
     MultiTeamRoleGrid_1 = require("./MultiTeamRoleGrid"),
-    TeamRoleSkillItem_1 = require("./TeamRoleSkillItem"),
-    displaySkillTypes = [11, 2, 3, 6];
+    TeamRoleSelectSkillBranchItem_1 = require("./TeamRoleSelectSkillBranchItem"),
+    TeamRoleSkillItem_1 = require("./TeamRoleSkillItem");
 class MultiTeamRoleGridData {
     constructor() {
         this.BB_ = void 0, this.kB_ = !1, this.qB_ = !1, this.Rjt = !1, this.WQ1 = !1
@@ -84,9 +85,19 @@ class MultiTeamRoleData {
     }
 }
 exports.MultiTeamRoleData = MultiTeamRoleData;
+class MultiTeamTagDataItem {
+    constructor() {
+        this.InitSelectedTagList = [], this.GamePlayType = "BossPiling"
+    }
+    static Phrase(t, e) {
+        var i = new MultiTeamTagDataItem;
+        return i.InitSelectedTagList = t, i.GamePlayType = e, i
+    }
+}
+exports.MultiTeamTagDataItem = MultiTeamTagDataItem;
 class MultiTeamRoleSelectData {
     constructor() {
-        this.UseWay = void 0, this.BackCallBack = void 0, this.CanConfirmFunc = void 0, this.ConfirmCallBack = void 0, this.IsNeedRevive = void 0, this.IfCanSelectCheck = void 0, this.TeamLength = 0, this.InitSelectRoleList = [], this.NB_ = [], this.UnRecommendRole = [], this.Tips = ""
+        this.UseWay = void 0, this.BackCallBack = void 0, this.CanConfirmFunc = void 0, this.ConfirmCallBack = void 0, this.IsNeedRevive = void 0, this.IfCanSelectCheck = void 0, this.TeamLength = 0, this.InitSelectRoleList = [], this.NB_ = [], this.UnRecommendRole = [], this.MultiTeamTagData = void 0, this.NeedShowTag = !1, this.Tips = ""
     }
     GetSourceRoleList() {
         var t = [];
@@ -96,15 +107,18 @@ class MultiTeamRoleSelectData {
     GetMultiTeamRoleDataList() {
         return this.NB_
     }
-    static Phrase(t, e, i, s, r, h, o, a, l = [], n = "") {
+    static Phrase(t, e, i, s, r, h, o, a, n = [], l = "") {
         var _ = new MultiTeamRoleSelectData;
-        return _.UseWay = t, _.TeamLength = e, _.InitSelectRoleList.push(...i), _.BackCallBack = s, _.CanConfirmFunc = r, _.ConfirmCallBack = h, _.IsNeedRevive = o, _.NB_.push(...a), _.UnRecommendRole = l, _.Tips = n, _
+        return _.UseWay = t, _.TeamLength = e, _.InitSelectRoleList.push(...i), _.BackCallBack = s, _.CanConfirmFunc = r, _.ConfirmCallBack = h, _.IsNeedRevive = o, _.NB_.push(...a), _.UnRecommendRole = n, _.Tips = l, _
+    }
+    SetMultiTeamTagData(t) {
+        this.MultiTeamTagData = t, this.NeedShowTag = !0
     }
 }
 exports.MultiTeamRoleSelectData = MultiTeamRoleSelectData;
 class MultiTeamRoleSelectView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.CurrentSelectRoleId = 0, this.OO_ = 0, this.VB_ = [], this.Pe = void 0, this.CaptionItem = void 0, this.Klo = void 0, this.jlo = void 0, this.tFe = void 0, this.adi = void 0, this.Wlo = void 0, this.Dcl = 0, this.SPe = void 0, this.jB_ = [], this.s6_ = !1, this.HB_ = () => {
+        super(...arguments), this.CurrentSelectRoleId = 0, this.OO_ = 0, this.VB_ = [], this.lfp = new Map, this.Pe = void 0, this.CaptionItem = void 0, this.Klo = void 0, this.jlo = void 0, this.tFe = void 0, this.adi = void 0, this.eAC = void 0, this.Wlo = void 0, this.Dcl = 0, this.SPe = void 0, this.jB_ = [], this.s6_ = !1, this.HB_ = () => {
             return new MultiTeamRoleGrid_1.MultiTeamRoleGrid
         }, this.t1o = () => {
             var t = new TeamRoleSkillItem_1.TeamRoleSkillItem;
@@ -120,7 +134,14 @@ class MultiTeamRoleSelectView extends UiViewBase_1.UiViewBase {
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(t)
         }, this.qAt = () => {
             var t = this.Pe?.CanConfirmFunc;
-            t && !t(this.VB_) || (this.Pe?.ConfirmCallBack?.(this.VB_), this.CloseMe())
+            if (!t || t(this.VB_)) {
+                var e = [];
+                for (const s of this.VB_) {
+                    var i = this.lfp.get(s);
+                    i ? e.push(i) : ModelManager_1.ModelManager.RoleModel.IsRoleHasBranch(s) ? e.push(ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIdInCurrentGamePlay(s)) : e.push(0)
+                }
+                this.Pe?.ConfirmCallBack?.(this.VB_, e), this.CloseMe()
+            }
         }, this.BackClick = () => {
             this.Pe?.BackCallBack?.(), this.CloseMe()
         }, this.i1o = (t, e) => {
@@ -129,12 +150,14 @@ class MultiTeamRoleSelectView extends UiViewBase_1.UiViewBase {
             var t = this.OO_,
                 e = t >= RoleDefine_1.ROBOT_DATA_MIN_ID ? [t] : ModelManager_1.ModelManager.RoleModel.GetRoleIdList();
             ControllerHolder_1.ControllerHolder.RoleController.OpenRoleMainView(0, t, e, void 0, t => {
-                t && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge))
+                t && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.rCp))
             })
         }, this.$Ge = t => {
-            "RoleRootView" === t && (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CloseView, this.$Ge) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo)) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo)
+            "RoleRootView" === t && (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CloseView, this.$Ge) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.rCp) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.rCp), this._fp(this.OO_), this.KB_())
         }, this.Ylo = () => {
             this.CloseMe()
+        }, this.rCp = t => {
+            this.lfp.has(t) && this.lfp.set(t, ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIdInCurrentGamePlay(t))
         }, this.Hlo = (t, e, i) => {
             var s = this.Pe.GetMultiTeamRoleDataList();
             this.jB_ = t;
@@ -156,6 +179,9 @@ class MultiTeamRoleSelectView extends UiViewBase_1.UiViewBase {
             var t = t.GetRole().GetDataId(),
                 s = this.Pe?.IfCanSelectCheck;
             return !(s && !s(t, this.VB_) || !this.VB_.includes(t) && this.VB_.filter(t => 0 !== t).length >= this.Pe.TeamLength && (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("BossRushMaxLength"), 1))
+        }, this.zPC = t => {
+            t = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIdByIndex(this.OO_, t);
+            this.lfp.set(this.OO_, t), this.KB_(), ModelManager_1.ModelManager.RoleModel.IsInGamePlayRoleEdit ? ControllerHolder_1.ControllerHolder.RoleController.ModifyRoleSkillBranchInCurrentGamePlay(this.OO_, t) : ControllerHolder_1.ControllerHolder.RoleController.RequestRoleSkillBranchModify(this.OO_, t)
         }
     }
     OnRegisterComponent() {
@@ -184,7 +210,10 @@ class MultiTeamRoleSelectView extends UiViewBase_1.UiViewBase {
             [22, UE.UIItem],
             [23, UE.UIItem],
             [24, UE.UIButtonComponent],
-            [25, UE.UIText]
+            [25, UE.UIText],
+            [26, UE.UIItem],
+            [27, UE.UIItem],
+            [28, UE.UIItem]
         ], this.BtnBindInfo = [
             [14, this.qAt],
             [15, this.$lo],
@@ -197,11 +226,11 @@ class MultiTeamRoleSelectView extends UiViewBase_1.UiViewBase {
         var t = [];
         for (const i of this.Pe.GetSourceRoleList()) i.GetDataId() > RoleDefine_1.ROBOT_DATA_MIN_ID && t.push(i.GetDataId());
         var e = [],
-            e = (0 < t.length && e.push(ControllerHolder_1.ControllerHolder.RoleController.RobotRolePropRequest(t)), this.tFe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.HB_), await Promise.all(e), this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.CaptionItem.SetCloseCallBack(() => {
+            e = (0 < t.length && e.push(ControllerHolder_1.ControllerHolder.RoleController.RobotRolePropRequest(t)), this.tFe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.HB_), this.eAC = new TeamRoleSelectSkillBranchItem_1.TeamRoleSelectSkillBranchItem, this.eAC.SwitchBranchHandler = this.zPC, e.push(this.eAC.CreateThenShowByActorAsync(this.GetItem(28).GetOwner())), await Promise.all(e), this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.CaptionItem.SetCloseCallBack(() => {
                 this.BackClick()
             }), this.Klo = new GenericLayout_1.GenericLayout(this.GetMultiTemplateLayout(5), () => new RoleTagMediumIconItem_1.RoleTagMediumIconItem), this.jlo = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7), this.t1o), this.GetItem(13));
-        this.adi = new FilterSortEntrance_1.FilterSortEntrance(e, this.Hlo), this.xcl();
-        for (let t = 0; t < this.Pe.TeamLength; t++) this.VB_.push(0), this.Pe.InitSelectRoleList.length > t && (this.VB_[t] = this.Pe.InitSelectRoleList[t]);
+        this.adi = new FilterSortEntrance_1.FilterSortEntrance(e, this.Hlo), this.xcl(), this.Pe.NeedShowTag && ModelManager_1.ModelManager.RoleModel.StartGamePlayRoleEdit(this.Pe.MultiTeamTagData.GamePlayType);
+        for (let t = 0; t < this.Pe.TeamLength; t++) this.VB_.push(0), this.Pe.InitSelectRoleList.length > t && (this.VB_[t] = this.Pe.InitSelectRoleList[t], this.Pe.NeedShowTag) && 0 !== this.Pe.MultiTeamTagData.InitSelectedTagList[t] && this.lfp.set(this.Pe.InitSelectRoleList[t], this.Pe.MultiTeamTagData.InitSelectedTagList[t]);
         e = UiModel_1.UiModel.NormalStack.Peek();
         e && e.AddChild(this)
     }
@@ -215,7 +244,7 @@ class MultiTeamRoleSelectView extends UiViewBase_1.UiViewBase {
     KB_() {
         var t, e = this.Pe.GetMultiTeamRoleDataList(),
             i = new Array;
-        for (const s of e) 0 !== s.GetShowMultiTeamRoleGridDataList().length && ((t = new MultiTeamRoleGrid_1.MultiTeamRoleGridContentData).Data = s, t.CurrentSelectedRoleList = this.VB_, t.OnToggleCallBack = this.XB_, t.CanExecuteChangeCallBack = this.YB_, t.ShowGridAnimation = this.s6_, i.push(t));
+        for (const s of e) 0 !== s.GetShowMultiTeamRoleGridDataList().length && ((t = new MultiTeamRoleGrid_1.MultiTeamRoleGridContentData).Data = s, t.CurrentSelectedRoleList = this.VB_, t.CurrentSelectTagMap = this.lfp, t.OnToggleCallBack = this.XB_, t.CanExecuteChangeCallBack = this.YB_, t.ShowGridAnimation = this.s6_, i.push(t));
         this.tFe?.RefreshByData(i), this.s6_ = !1
     }
     OnBeforeShow() {
@@ -223,7 +252,7 @@ class MultiTeamRoleSelectView extends UiViewBase_1.UiViewBase {
     }
     QB_() {
         let t = 0;
-        0 !== this.jB_.length && (t = this.OO_), this.Zlo(t), this.U5t(t), this.zB_(t), this.JB_(t), this.ZB_(t), this.ek_(t), this.jFi(t)
+        0 !== this.jB_.length && (t = this.OO_), this.Zlo(t), this.U5t(t), this.zB_(t), this.JB_(t), this.ZB_(t), this.ek_(t), this.jFi(t), this._fp(t)
     }
     zB_(t) {
         t = 0 !== t;
@@ -280,7 +309,7 @@ class MultiTeamRoleSelectView extends UiViewBase_1.UiViewBase {
                     }
                     e = e || i;
                     const h = new Array;
-                    for (const o of displaySkillTypes)
+                    for (const o of CommonParamById_1.configCommonParamById.GetIntArrayConfig("DisplaySkillTypes"))
                         for (const a of e)
                             if (a.SkillType === o) {
                                 var r = new TeamRoleSkillItem_1.TeamRoleSkillData;
@@ -299,6 +328,19 @@ class MultiTeamRoleSelectView extends UiViewBase_1.UiViewBase {
     }
     QQ1(t) {
         0 !== t && this.GetItem(23).SetUIActive(this.Pe?.UnRecommendRole.includes(t) ?? !1)
+    }
+    _fp(e) {
+        if (0 !== e)
+            if (this.Pe?.NeedShowTag)
+                if (ModelManager_1.ModelManager.RoleModel.IsRoleHasBranch(e)) {
+                    this.GetItem(27).SetUIActive(!0);
+                    let t = -1;
+                    t = this.lfp.has(e) ? this.lfp.get(e) : ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIdInCurrentGamePlay(e), this.eAC?.SetActiveBranchIndex(ModelManager_1.ModelManager.RoleModel.GetRoleBranchIndexById(e, t)), this.eAC?.RefreshIcon(t => {
+                        t = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIdByIndex(e, t), t = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchConfigById(t);
+                        return t ? t.Icon : ""
+                    })
+                } else this.GetItem(27).SetUIActive(!1);
+        else this.GetItem(27).SetUIActive(!1)
     }
     Zlo(t) {
         var e = this.GetText(16);

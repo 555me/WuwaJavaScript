@@ -16,10 +16,10 @@ const Log_1 = require("../../../../Core/Common/Log"),
     PhantomInteractModel_1 = require("./PhantomInteractModel");
 class PhantomInteractController extends UiControllerBase_1.UiControllerBase {
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(26781, PhantomInteractController.oMf), Net_1.Net.Register(28856, PhantomInteractController.nMf)
+        Net_1.Net.Register(16336, PhantomInteractController.oMf), Net_1.Net.Register(17725, PhantomInteractController.nMf)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(26781), Net_1.Net.UnRegister(28856)
+        Net_1.Net.UnRegister(16336), Net_1.Net.UnRegister(17725)
     }
     static OpenPhantomVisionSummonView(e, t) {
         var n = ModelManager_1.ModelManager.PhantomInteractModel;
@@ -33,7 +33,7 @@ class PhantomInteractController extends UiControllerBase_1.UiControllerBase {
     static BeginVisionSkill(e) {
         var t, n, o = ModelManager_1.ModelManager.PhantomInteractModel,
             r = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity;
-        r && (t = r.GetComponent(43), n = r.GetComponent(221), t) && n && (n = PhantomUtil_1.PhantomUtil.BeforeVisionSkillExecute(r, e), o.SetSummonMonsterId(e), t.BeginSkillAsync(InputDefine_1.SKILL_ID_SHOW_VISION, n))
+        r && (t = r.GetComponent(45), n = r.GetComponent(223), t) && n && (n = PhantomUtil_1.PhantomUtil.BeforeVisionSkillExecute(r, e), o.SetSummonMonsterId(e), t.BeginSkillAsync(InputDefine_1.SKILL_ID_SHOW_VISION, n))
     }
     static UpdateEquippedPhantom() {
         var t = ModelManager_1.ModelManager.PhantomInteractModel,
@@ -42,14 +42,14 @@ class PhantomInteractController extends UiControllerBase_1.UiControllerBase {
             var o = t.InteractInfoData.EquippedVisionData[e];
             n.hvf[e] = o.MonsterId
         }
-        Net_1.Net.CallAsync(18942, n)
+        Net_1.Net.CallAsync(27822, n)
     }
     static UpdateEquippedPhantomSkin(e, t) {
         var n = Protocol_1.Aki.Protocol.tvf.create();
         n._vf = [{
             TIs: e,
             Z7n: t
-        }], Net_1.Net.CallAsync(18845, n)
+        }], Net_1.Net.CallAsync(28492, n)
     }
 }(exports.PhantomInteractController = PhantomInteractController).oMf = e => {
     Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, "收到声骸互动全量信息"), ModelManager_1.ModelManager.PhantomInteractModel.InteractInfoData.LoadFromProto(e)

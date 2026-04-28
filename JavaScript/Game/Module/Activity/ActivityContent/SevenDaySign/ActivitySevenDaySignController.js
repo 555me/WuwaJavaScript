@@ -21,10 +21,10 @@ class ActivitySevenDaySignController extends ActivityControllerBase_1.ActivityCo
         }
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(24571, this.w3e)
+        Net_1.Net.Register(17773, this.w3e)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(24571)
+        Net_1.Net.UnRegister(17773)
     }
     OnOpenView(e) {}
     OnGetActivityResource(e) {
@@ -59,8 +59,8 @@ class ActivitySevenDaySignController extends ActivityControllerBase_1.ActivityCo
     }
     static GetRewardByDay(t, i) {
         var e = Protocol_1.Aki.Protocol.I$n.create();
-        e.w6n = t, e.c5n = i, Net_1.Net.Call(25933, e, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27641) : (ModelManager_1.ModelManager.ActivityModel.GetActivityById(t).SetRewardToGotState(i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t))
+        e.w6n = t, e.c5n = i, Net_1.Net.Call(15011, e, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15905) : (ModelManager_1.ModelManager.ActivityModel.GetActivityById(t).SetRewardToGotState(i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t))
         })
     }
 }

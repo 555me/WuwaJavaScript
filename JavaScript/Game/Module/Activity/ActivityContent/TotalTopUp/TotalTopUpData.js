@@ -78,7 +78,7 @@ class TotalTopUpRewardData {
 exports.TotalTopUpRewardData = TotalTopUpRewardData;
 class TotalTopUpProgressData {
     constructor() {
-        this.Score = 0, this.Level = [], this.lBg = 0
+        this.Score = 0, this.Level = [], this._Bg = 0
     }
     Reset() {
         this.Score = 0, this.Level.length = 0
@@ -87,13 +87,13 @@ class TotalTopUpProgressData {
         this.Level.push(t)
     }
     SortLevel() {
-        this.Level.sort((t, e) => t - e), 0 < this.Level.length && (this.lBg = this.Level[this.Level.length - 1])
+        this.Level.sort((t, e) => t - e), 0 < this.Level.length && (this._Bg = this.Level[this.Level.length - 1])
     }
     SetScore(t) {
         this.Score = t
     }
     get CurrentScore() {
-        return Math.min(this.Score, this.lBg)
+        return Math.min(this.Score, this._Bg)
     }
     get NextScore() {
         for (const t of this.Level)
@@ -114,12 +114,12 @@ class TotalTopUpRolePackageData {
                 if (e && e.Type === GiftType_1.GiftType.TotalTopUpRole) {
                     var o, i, s, r = new TotalTopUpRolePackageData;
                     for ([o, i] of e.Content) 1 === (ConfigManager_1.ConfigManager.InventoryConfig?.GetItemConfigData(o))?.ItemDataType ? (s = ConfigManager_1.ConfigManager.RoleConfig?.GetRoleConfig(o), r.RoleList.push(s ? o : 0)) : 0 < r.ItemId ? TotalTopUpDefine_1.TotalTopUpUtil.Error("TotalTopUpRolePackageData解析错误，包含多个非角色道具", ["GiftBagId", a]) : (r.ItemId = o, r.ItemCount = i);
-                    return r.GiftBagItemId = t, r.RoleTrialIdList = r.RoleList.map(t => this._kg(t)), TotalTopUpDefine_1.TotalTopUpUtil.Debug("TotalTopUpRolePackageData解析成功"), r
+                    return r.GiftBagItemId = t, r.RoleTrialIdList = r.RoleList.map(t => this.ukg(t)), TotalTopUpDefine_1.TotalTopUpUtil.Debug("TotalTopUpRolePackageData解析成功"), r
                 }
             }
         }
     }
-    static _kg(t) {
+    static ukg(t) {
         return (ConfigManager_1.ConfigManager.GachaConfig?.GetGachaTextureInfo(t))?.TrialId ?? 0
     }
 }

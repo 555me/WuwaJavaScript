@@ -5,7 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 const LevelGeneralContextDefine_1 = require("../../../../../LevelGamePlay/LevelGeneralContextDefine"),
     LevelGeneralController_1 = require("../../../../../LevelGamePlay/LevelGeneralController");
 class FixHookClientLevelEventExecutor {
-    static h4g(e, t) {
+    static b4g(e, t) {
         switch (e) {
             case 0:
                 return t?.ClientHookActionConfig?.HookActions;
@@ -17,7 +17,7 @@ class FixHookClientLevelEventExecutor {
     }
     static ExecuteHookActions(e, t) {
         var l = t.GetHookInteractConfig(),
-            e = FixHookClientLevelEventExecutor.h4g(e, l);
+            e = FixHookClientLevelEventExecutor.b4g(e, l);
         e && 0 !== e.length && (l = t.Entity.Id, LevelGeneralController_1.LevelGeneralController.ExecuteActionsNew(e, LevelGeneralContextDefine_1.EntityContext.Create(l)))
     }
 }

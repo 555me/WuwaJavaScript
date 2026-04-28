@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.ActivityRougeData = void 0;
 const Log_1 = require("../../../../../Core/Common/Log"),
+    Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
@@ -32,6 +33,9 @@ class ActivityRougeData extends ActivityData_1.ActivityBaseData {
     get ReceiveEndOpenTime() {
         return this.LFe
     }
+    get ReceiveStartOpenTime() {
+        return this.TFe
+    }
     get RedPointShowState() {
         return 2 !== this.GetRogueActivityState() && (!!this.GetIfFirstOpen() || !!this.IsUnLock() && !!this.GetExDataRedPointShowState())
     }
@@ -39,10 +43,13 @@ class ActivityRougeData extends ActivityData_1.ActivityBaseData {
         return ConfigManager_1.ConfigManager.ActivityRogueConfig.GetActivityUniversalConfig(this.Id)
     }
     GetExDataRedPointShowState() {
-        return this.qra || ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeAchievementRedDot() || ModelManager_1.ModelManager.RoguelikeModel.CheckHasCanUnlockSkill() || ModelManager_1.ModelManager.RoguelikeModel.CheckRoguelikeShopRedDot()
+        return !!this.GetPreGuideQuestFinishState() && (this.qra || ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeAchievementRedDot() || ModelManager_1.ModelManager.RoguelikeModel.CheckHasCanUnlockSkill() || ModelManager_1.ModelManager.RoguelikeModel.CheckRoguelikeShopRedDot())
     }
     GetRogueActivityState() {
         return this.CheckIfInOpenTime() ? 0 : this.CheckIfInTimeInterval(this.TFe, this.LFe) ? 1 : 2
+    }
+    OnQuestStateChange(t, e) {
+        this.LocalConfig.PreShowGuideQuest.includes(t) && e === Protocol_1.Aki.Protocol.hTs.a3_ && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
 }
 exports.ActivityRougeData = ActivityRougeData;

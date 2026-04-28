@@ -1,17 +1,16 @@
 "use strict";
 var __decorate = this && this.__decorate || function(t, e, i, s) {
-    var o, r = arguments.length,
-        h = r < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(t, e, i, s);
+    var r, h = arguments.length,
+        o = h < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(t, e, i, s);
     else
-        for (var n = t.length - 1; 0 <= n; n--)(o = t[n]) && (h = (r < 3 ? o(h) : 3 < r ? o(e, i, h) : o(e, i)) || h);
-    return 3 < r && h && Object.defineProperty(e, i, h), h
+        for (var n = t.length - 1; 0 <= n; n--)(r = t[n]) && (o = (h < 3 ? r(o) : 3 < h ? r(e, i, o) : r(e, i)) || o);
+    return 3 < h && o && Object.defineProperty(e, i, o), o
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.MotorcycleMoveComponent = void 0;
 const puerts_1 = require("puerts"),
-    Info_1 = require("../../../../Core/Common/Info"),
     Log_1 = require("../../../../Core/Common/Log"),
     Stats_1 = require("../../../../Core/Common/Stats"),
     Time_1 = require("../../../../Core/Common/Time"),
@@ -30,6 +29,7 @@ const puerts_1 = require("puerts"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     LogReportController_1 = require("../../../Module/LogReport/LogReportController"),
     LogReportDefine_1 = require("../../../Module/LogReport/LogReportDefine"),
+    GravityUtils_1 = require("../../../Utils/GravityUtils"),
     CharacterDriveVehicleComponent_1 = require("../../Character/Common/Component/CharacterDriveVehicleComponent"),
     VehicleMoveComponent_1 = require("../Common/VehicleMoveComponent"),
     VehiclePathMoveController_1 = require("../Controller/VehiclePathMoveController"),
@@ -39,6 +39,9 @@ const puerts_1 = require("puerts"),
     DRIFT_INPUT_X_THRESHOLD = -MathUtils_1.MathUtils.SmallNumber,
     DRIFT_INPUT_Y_THRESHOLD = .5,
     DRIFT_SPEED_THRESHOLD = 500,
+    CHECK_ALLOW_SOAR_PERIOD = 200,
+    CHECK_ALLOW_SOAR_HEIGHT_THRESHOLD = 100,
+    ALLOW_SOAR_HEIGHT = 800,
     tmpTrans = Transform_1.Transform.Create(),
     tmpQuat = Quat_1.Quat.Create(),
     tmpQuat2 = Quat_1.Quat.Create(),
@@ -46,18 +49,19 @@ const puerts_1 = require("puerts"),
     leftTurn90 = Rotator_1.Rotator.Create(0, -90, 0).Quaternion(),
     motorSubStateTagMap = new Map([
         [0, 902684215],
-        [2, -1024257441],
-        [1, -1024257441],
-        [4, -1024257441],
-        [3, -1330336472]
+        [2, -841206964],
+        [1, 1312234607],
+        [4, 208160357],
+        [3, -936354967],
+        [5, -1809415382]
     ]);
 let MotorcycleMoveComponent = class MotorcycleMoveComponent extends VehicleMoveComponent_1.VehicleMoveComponent {
     constructor() {
-        super(...arguments), this.Nce = void 0, this.$zo = void 0, this.ph_ = void 0, this.Ydl = Vector_1.Vector.Create(), this.XQf = Transform_1.Transform.Create(), this.iig = (0, puerts_1.$ref)(void 0), this.rig = new Set, this.oig = new Set, this.iCu = 0, this.rCu = !1, this.S2f = !1, this.DBf = 0, this.UBf = 0, this.xBf = Vector_1.Vector.Create(), this.M2f = !1, this.E2f = !1, this.Aom = 1, this.ahf = 0, this.hhf = 0, this.lhf = !1, this._hf = new Array, this.uhf = new Array, this.chf = 0, this.yvg = void 0, this.OnSkill = t => {
+        super(...arguments), this.$zo = void 0, this.ph_ = void 0, this.Ydl = Vector_1.Vector.Create(), this.XQf = Transform_1.Transform.Create(), this.iig = (0, puerts_1.$ref)(void 0), this.rig = new Set, this.oig = new Set, this.iCu = 0, this.rCu = !1, this.S2f = !1, this.DBf = 0, this.UBf = 0, this.xBf = Vector_1.Vector.Create(), this.M2f = !1, this.E2f = !1, this.Aom = 1, this.OYC = 0, this.Gmp = Vector_1.Vector.Create(), this.FYC = !1, this.ahf = 0, this.hhf = 0, this.lhf = !1, this._hf = new Array, this.uhf = new Array, this.NYC = new Array, this.chf = 0, this.yvg = void 0, this.OnSkill = t => {
             var e;
             this.ActorComp?.IsAutonomousProxy && ((e = new LogReportDefine_1.MotorSkillLogEvent).i_skill_id = t.toString(), LogReportController_1.LogReportController.LogReport(e))
-        }, this.OnSprintTagChange = (t, e) => {
-            e && this.ph_?.Driver?.GetComponent(3)?.IsRoleAndCtrlByMe && (this.TagComponent?.HasTag(-1636232993) ? ControllerHolder_1.ControllerHolder.CameraController.PlayForceFeedbackFromCameraShake(this.yvg) : ControllerHolder_1.ControllerHolder.CameraController.PlayCameraShake(this.yvg, void 0, void 0, void 0, !0))
+        }, this.sop = 0, this.OnSprintTagChange = (t, e) => {
+            e ? this.sop + 1 >= Time_1.Time.Frame || (this.sop = Time_1.Time.Frame, this.ph_?.Driver?.GetComponent(3)?.IsRoleAndCtrlByMe && (this.TagComponent?.HasTag(-1636232993) ? ControllerHolder_1.ControllerHolder.CameraController.PlayForceFeedbackFromCameraShake(this.yvg) : ControllerHolder_1.ControllerHolder.CameraController.PlayCameraShake(this.yvg, void 0, void 0, void 0, !0))) : this.sop = Time_1.Time.Frame
         }, this.qz = Stats_1.Stat.Create("BackingMotor"), this.wz = Stats_1.Stat.Create("super.OnTick"), this.Bz = Stats_1.Stat.Create("UpdateMoveState"), this.bz = Stats_1.Stat.Create("UpdateMoveBuff"), this.nig = Stats_1.Stat.Create("UpdateBaseMovement")
     }
     get BackBraking() {
@@ -92,7 +96,13 @@ let MotorcycleMoveComponent = class MotorcycleMoveComponent extends VehicleMoveC
     }
     set MotorSubState(t) {
         var e, i;
-        this.Aom !== t && (this.TagComponent && (e = motorSubStateTagMap.get(this.Aom)) !== (i = motorSubStateTagMap.get(t)) && (this.TagComponent.RemoveTag(e), this.TagComponent.AddTag(i)), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.MotorSubStateModeChange, t, this.Aom), this.Aom = t)
+        this.Aom !== t && (this.TagComponent && (e = motorSubStateTagMap.get(this.Aom)) !== (i = motorSubStateTagMap.get(t) ?? 960465471) && (this.TagComponent.RemoveTag(e), this.TagComponent.AddTag(i)), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.MotorSubStateModeChange, t, this.Aom), this.Aom = t, this.CheckAllowSoar())
+    }
+    get AllowSoar() {
+        return this.FYC
+    }
+    set AllowSoar(t) {
+        this.FYC !== t && ((this.FYC = t) ? this.TagComponent?.AddTag(-5631575) : this.TagComponent?.RemoveTag(-5631575))
     }
     get dhf() {
         return this.lhf
@@ -112,9 +122,12 @@ let MotorcycleMoveComponent = class MotorcycleMoveComponent extends VehicleMoveC
             Reason: "摩托移动buff"
         }), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Test", 6, "MotorMoveBuff AddBuff " + this.chf)
     }
+    OnLeaveVehicle(t, e) {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "OnLeaveVehicle", ["byChangeRole", e]), e || this.SetMotorSubState(1), super.OnLeaveVehicle(t, e)
+    }
     OnStart() {
         var t = super.OnStart(),
-            i = (this.Nce = this.Entity.GetComponent(265), this.$zo = this.Entity.GetComponent(258), this.VehicleMovement?.ResetMotorcycle(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "Motorcycle Move OnStart", ["Result", t]), this.MotorSubState = 3, this.ph_ = this.Entity.GetComponent(247), this.ph_?.Config?.Asset);
+            i = (this.$zo = this.Entity.GetComponent(260), this.VehicleMovement?.ResetMotorcycle(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "Motorcycle Move OnStart", ["Result", t]), this.MotorSubState = 3, this.ph_ = this.Entity.GetComponent(249), this.ph_?.Config?.Asset);
         if (i) {
             let e = i.非加速状态buff.Num();
             for (let t = this._hf.length = 0; t < e; ++t) {
@@ -123,16 +136,21 @@ let MotorcycleMoveComponent = class MotorcycleMoveComponent extends VehicleMoveC
             }
             e = i.加速状态buff.Num();
             for (let t = this.uhf.length = 0; t < e; ++t) {
-                var o = i.加速状态buff.Get(t);
-                this.uhf.push([o.Threshold, Number(o.BuffId)])
+                var r = i.加速状态buff.Get(t);
+                this.uhf.push([r.Threshold, Number(r.BuffId)])
             }
-            this.ahf = Number(i.漂移buff), this.hhf = Number(i.倒车buff), this.yvg = i.冲刺震屏, this.YQf(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget, this.OnSkill), this.yvg && this.TagComponent?.AddTagAddOrRemoveListener(-595765206, this.OnSprintTagChange)
+            e = i.翱翔加速状态buff.Num();
+            for (let t = this.NYC.length = 0; t < e; ++t) {
+                var h = i.翱翔加速状态buff.Get(t);
+                this.NYC.push([h.Threshold, Number(h.BuffId)])
+            }
+            this.ahf = Number(i.漂移buff), this.hhf = Number(i.倒车buff), this.yvg = i.冲刺震屏, this.YQf(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget, this.OnSkill), this.yvg && (this.TagComponent?.AddTagAddOrRemoveListener(-595765206, this.OnSprintTagChange), this.TagComponent?.AddTagAddOrRemoveListener(-605460490, this.OnSprintTagChange))
         }
         return t
     }
     OnEnd() {
         var t = super.OnEnd();
-        return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget, this.OnSkill), this.yvg && this.TagComponent?.RemoveTagAddOrRemoveListener(-595765206, this.OnSprintTagChange), this.Mlg(), t
+        return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget, this.OnSkill), this.yvg && (this.TagComponent?.RemoveTagAddOrRemoveListener(-595765206, this.OnSprintTagChange), this.TagComponent?.RemoveTagAddOrRemoveListener(-605460490, this.OnSprintTagChange)), this.Mlg(), t
     }
     OnDisable(t) {
         super.OnDisable(t), this.Mlg()
@@ -146,12 +164,12 @@ let MotorcycleMoveComponent = class MotorcycleMoveComponent extends VehicleMoveC
             this.Ydl.DeepCopy(this.ActorComp.InputDirectProxy);
             let t = 0,
                 e = this.BackBraking ? 1 : 0;
-            this.TagComponent?.HasTag(-595765206) && (this.Ydl.X = 1), this.Ydl.X < 0 && !this.dhf && (t = -this.Ydl.X, this.Ydl.X = 0), this.TagComponent?.HasTag(1325228559) && (this.Ydl.X = 0, t = 1, e = 1), (.99 <= t && .99 <= e || this.TagComponent?.HasTag(-2030050217)) && (this.Ydl.Y = 0), this.Nce ? (this.TmpVector.DeepCopy(this.Nce.MotorInputCache), !Info_1.Info.IsPcInputModel() || Info_1.Info.IsInTouch() || Info_1.Info.IsInGamepad() || (this.TmpVector.X = Math.min(0, this.TmpVector.X) + this.Nce.AirRotateInput), i.SetMotorInput(this.Ydl.ToUeVectorOld(), t, e, this.TmpVector.ToUeVectorOld())) : i.SetMotorInput(this.Ydl.ToUeVectorOld(), t, e, this.Ydl.ToUeVectorOld())
+            this.TagComponent?.HasTag(-595765206) && (this.Ydl.X = 1), 5 === this.MotorSubState ? (t = 0, e = 0) : (this.Ydl.X < 0 && !this.dhf && (t = -this.Ydl.X, this.Ydl.X = 0), this.TagComponent?.HasTag(1325228559) && (this.Ydl.X = 0, t = 1, e = 1)), (.99 <= t && .99 <= e || this.TagComponent?.HasTag(-2030050217)) && (this.Ydl.Y = 0), i.SetMotorInput(this.Ydl.ToUeVectorOld(), t, e, this.ActorComp.AirRotateInputProxy.ToUeVectorOld())
         }
     }
     OnTick(t) {
         var e, i;
-        this.qz.Start(), this.Ydl.DeepCopy(this.ActorComp.InputDirectProxy), 0 <= this.Ydl.X || this.BackBraking ? (this.iCu = 0, this.dhf = !1) : this.iCu < BACK_TIME_THRESHOLD ? (e = this.ActorComp.ActorVelocityProxy.DotProduct(this.ActorComp.ActorForwardProxy), i = this.ActorComp.ActorVelocityProxy.DotProduct(this.ActorComp.ActorRightProxy), Math.abs(i) > BRAKE_RIGHT_SPEED_THRESHOLD || e > BRAKE_FORWARD_SPEED_THRESHOLD ? this.iCu = 0 : this.iCu += Time_1.Time.DeltaTime, this.dhf = this.iCu >= BACK_TIME_THRESHOLD) : this.dhf = !0, this.qz.Stop(), this.wz.Start(), super.OnTick(t), this.wz.Stop(), this.Bz.Start(), this.XFr(), this.Bz.Stop(), this.bz.Start(), this.UpdateMoveBuff(), this.bz.Stop(), this.nig.Start(), this.sig(), this.nig.Stop()
+        this.ActorComp?.IsAutonomousProxy && (this.qz.Start(), this.Ydl.DeepCopy(this.ActorComp.InputDirectProxy), 0 <= this.Ydl.X || this.BackBraking ? (this.iCu = 0, this.dhf = !1) : this.iCu < BACK_TIME_THRESHOLD ? (e = this.ActorComp.ActorVelocityProxy.DotProduct(this.ActorComp.ActorForwardProxy), i = this.ActorComp.ActorVelocityProxy.DotProduct(this.ActorComp.ActorRightProxy), Math.abs(i) > BRAKE_RIGHT_SPEED_THRESHOLD || e > BRAKE_FORWARD_SPEED_THRESHOLD ? this.iCu = 0 : this.iCu += Time_1.Time.DeltaTime, this.dhf = this.iCu >= BACK_TIME_THRESHOLD) : this.dhf = !0, this.qz.Stop(), this.wz.Start(), super.OnTick(t), this.wz.Stop(), this.Bz.Start(), this.XFr(), this.Bz.Stop(), this.bz.Start(), this.UpdateMoveBuff(), this.bz.Stop(), this.nig.Start(), this.sig(), this.nig.Stop(), this.CheckAllowSoar())
     }
     MoveAlongPath(e) {
         const i = VehiclePathMoveController_1.VehiclePathMoveController.CreateMotorcycleMoveTaskFromSplineId(this.Entity, e.SplineId);
@@ -167,12 +185,12 @@ let MotorcycleMoveComponent = class MotorcycleMoveComponent extends VehicleMoveC
     UpdateMoveBuff() {
         var t, e, i = this.VehicleMovement.MotorAccelConfig.MaxSpeed,
             s = this.ActorComp.ActorVelocityProxy.DotProduct(this.ActorComp.ActorForwardProxy) / i;
-        let o = !1;
-        for ([t, e] of this.TagComponent?.HasTag(-595765206) ? this.uhf : this._hf)
+        let r = !1;
+        for ([t, e] of this.TagComponent?.HasTag(-595765206) ? this.uhf : this.TagComponent?.HasTag(-605460490) ? this.NYC : this._hf)
             if (s < t) {
-                this.CurrentMoveBuff = e, o = !0;
+                this.CurrentMoveBuff = e, r = !0;
                 break
-            } o || (this.CurrentMoveBuff = 0)
+            } r || (this.CurrentMoveBuff = 0)
     }
     XFr() {
         this.MotorSubState = this.VehicleMovement.MotorSubState, this.DriftingState = this.BackBraking && this.ActorComp.InputDirectProxy.X > DRIFT_INPUT_X_THRESHOLD && Math.abs(this.ActorComp.InputDirectProxy.Y) > DRIFT_INPUT_Y_THRESHOLD && this.Speed > DRIFT_SPEED_THRESHOLD && 1 === this.MotorSubState, this.DriftingState && (this.DBf += Vector_1.Vector.Dist(this.ActorComp.ActorLocationProxy, this.xBf), this.xBf.DeepCopy(this.ActorComp.ActorLocationProxy));
@@ -186,8 +204,8 @@ let MotorcycleMoveComponent = class MotorcycleMoveComponent extends VehicleMoveC
         let s = !0;
         this.oig.clear();
         for (let t = 0; t < i; ++t) {
-            var o = e.Get(t);
-            this.oig.add(o), s &&= this.rig.has(o)
+            var r = e.Get(t);
+            this.oig.add(r), s &&= this.rig.has(r)
         }(s &&= this.rig.size === this.oig.size) || (t = this.rig, this.rig = this.oig, this.oig = t, this.oig.clear(), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.MotorcycleBaseMovementChanged, this.rig))
     }
     YQf() {
@@ -208,6 +226,12 @@ let MotorcycleMoveComponent = class MotorcycleMoveComponent extends VehicleMoveC
     UpdateUeMovementDisableState(t) {
         0 < this.rig.size ? (this.StopMoveContinuousTime = 0, this.EnableUeMovementTick("CurrentBaseMovement不为空")) : super.UpdateUeMovementDisableState(t)
     }
+    CheckAllowSoar() {
+        5 === this.MotorSubState ? this.AllowSoar = !0 : !ModelManager_1.ModelManager.FunctionModel?.IsOpen(10154) || ModelManager_1.ModelManager.FunctionModel?.IsLimit(10154) || this.TagComponent?.HasTag(2131842839) || 3 !== this.MotorSubState ? this.AllowSoar = !1 : Time_1.Time.Now < this.OYC && (this.Gmp.Subtraction(this.ActorComp.ActorLocationProxy, this.TmpVector), GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.ActorComp, this.TmpVector) < CHECK_ALLOW_SOAR_HEIGHT_THRESHOLD) || (this.OYC = Time_1.Time.Now + CHECK_ALLOW_SOAR_PERIOD, this.Gmp.DeepCopy(this.ActorComp.ActorLocationProxy), this.AllowSoar = this.GetHeightAboveGround(ALLOW_SOAR_HEIGHT + 100) > ALLOW_SOAR_HEIGHT)
+    }
+    SetMotorSubState(t) {
+        super.SetMotorSubState(t), this.MotorSubState = this.VehicleMovement.MotorSubState
+    }
 };
-MotorcycleMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(266)], MotorcycleMoveComponent), exports.MotorcycleMoveComponent = MotorcycleMoveComponent;
+MotorcycleMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(268)], MotorcycleMoveComponent), exports.MotorcycleMoveComponent = MotorcycleMoveComponent;
 //# sourceMappingURL=MotorcycleMoveComponent.js.map

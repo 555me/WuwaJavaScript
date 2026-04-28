@@ -9,6 +9,12 @@ class ConsumptiveActivity {
     get Id() {
         return this.id()
     }
+    get ScoreItemId() {
+        return this.scoreitemid()
+    }
+    get ShopId() {
+        return this.shopid()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -17,6 +23,14 @@ class ConsumptiveActivity {
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    scoreitemid() {
+        var t = this.J7.__offset(this.z7, 6);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    shopid() {
+        var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

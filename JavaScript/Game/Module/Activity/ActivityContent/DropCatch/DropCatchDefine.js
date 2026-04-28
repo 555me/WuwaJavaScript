@@ -21,7 +21,9 @@ exports.commandClass = {
     ShowLeftMsg: new DropCatchGameplayCommand_1.ShowLeftMsgCommand,
     ShowFloatEff: new DropCatchGameplayCommand_1.ShowFloatEffCommand,
     ChangeRoleColor: new DropCatchGameplayCommand_1.ChangeRoleColorCommand,
-    PostAudioEvent: new DropCatchGameplayCommand_1.PostAudioEventCommand
+    PostAudioEvent: new DropCatchGameplayCommand_1.PostAudioEventCommand,
+    PlayFlow: new DropCatchGameplayCommand_1.PlayFlowCommand,
+    SetInputEnabled: new DropCatchGameplayCommand_1.SetInputEnabledCommand
 };
 class CommandData extends Json_1.JsonObjBase {
     constructor() {
@@ -34,5 +36,5 @@ class TimeCommands extends Json_1.JsonObjBase {
         super(...arguments), this.Time = void 0, this.Commands = void 0
     }
 }
-exports.TimeCommands = TimeCommands, exports.inputPriority = [2, 0, 1];
+exports.TimeCommands = TimeCommands, exports.inputPriority = [1, 0];
 //# sourceMappingURL=DropCatchDefine.js.map

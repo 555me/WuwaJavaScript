@@ -17,6 +17,7 @@ const UE = require("ue"),
     NoCircleAttachView_1 = require("../../../../AutoAttach/NoCircleAttachView"),
     LevelSequencePlayer_1 = require("../../../../Common/LevelSequencePlayer"),
     ConfirmBoxDefine_1 = require("../../../../ConfirmBox/ConfirmBoxDefine"),
+    RoleDefine_1 = require("../../../../RoleUi/RoleDefine"),
     LguiUtil_1 = require("../../../../Util/LguiUtil"),
     GenericScrollViewNew_1 = require("../../../../Util/ScrollView/GenericScrollViewNew"),
     ActivityControllerHolder_1 = require("../../../ActivityControllerHolder"),
@@ -154,11 +155,12 @@ class WheelTowerRoundSelectView extends UiViewBase_1.UiViewBase {
     }
     lof() {
         var e = ModelManager_1.ModelManager.WheelTowerModel.SelectedRoleList;
-        const i = [];
-        for (let e = 0; e < ModelManager_1.ModelManager.WheelTowerModel.GetTeamMaxRoleCount(); e++) i.push(0);
+        const r = [];
+        for (let e = 0; e < ModelManager_1.ModelManager.WheelTowerModel.GetTeamMaxRoleCount(); e++) r.push(new RoleDefine_1.RoleDataWithBranch(0, 0));
         e.forEach((e, t) => {
-            i[t] = e
-        }), this.fDo?.Refresh(ModelManager_1.ModelManager.WheelTowerModel.SelectedBuff), this.d8t?.Refresh(i);
+            var i = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIdInCurrentGamePlay(e);
+            r[t] = new RoleDefine_1.RoleDataWithBranch(e, i)
+        }), this.fDo?.Refresh(ModelManager_1.ModelManager.WheelTowerModel.SelectedBuff), this.d8t?.Refresh(r);
         var e = ModelManager_1.ModelManager.WheelTowerModel.CheckSelectTeamIsFull(),
             t = ModelManager_1.ModelManager.WheelTowerModel.CheckSelectedIsConflict();
         this.GetButton(15)?.SetSelfInteractive(e && !t)
@@ -168,14 +170,14 @@ class WheelTowerRoundSelectView extends UiViewBase_1.UiViewBase {
         let i = t.findIndex(e => 0 < e.HpPercentage);
         i < 0 && (i = t.length - 1);
         const r = ModelManager_1.ModelManager.WheelTowerModel.GetPrevRoundBossInfo(e),
-            s = [];
+            o = [];
         t.forEach((e, t) => {
             t = r[t];
-            s.push({
+            o.push({
                 BossInfo: e,
                 StartPercent: t.HpPercentage
             })
-        }), this.rof?.RefreshByData(s, () => {
+        }), this.rof?.RefreshByData(o, () => {
             this.rof?.GetScrollItemByIndex(i)?.SetCurrentChallenge(!0), this.rof?.ScrollToItemByKey(i), this.D0f(i, t[i].WaveConfigId)
         })
     }

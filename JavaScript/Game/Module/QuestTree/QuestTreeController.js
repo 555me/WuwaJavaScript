@@ -10,12 +10,16 @@ const puerts_1 = require("puerts"),
     EventCSharpBridge_1 = require("../../Common/Event/EventCSharpBridge"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../Common/Event/EventSystem"),
+    ConfigManager_1 = require("../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     UiLayer_1 = require("../../Ui/UiLayer"),
     UiManager_1 = require("../../Ui/UiManager"),
     ConfirmBoxDefine_1 = require("../ConfirmBox/ConfirmBoxDefine"),
-    MapUtil_1 = require("../Map/MapUtil");
+    LogReportDefine_1 = require("../LogReport/LogReportDefine"),
+    MapDefine_1 = require("../Map/MapDefine"),
+    MapUtil_1 = require("../Map/MapUtil"),
+    QuestUtil_1 = require("../QuestNew/QuestUtil");
 class QuestTreeController extends ControllerBase_1.ControllerBase {
     static get IsGmSetAllNodeFinish() {
         var e = (0, puerts_1.$ref)(!1);
@@ -70,8 +74,8 @@ class QuestTreeController extends ControllerBase_1.ControllerBase {
         if (r) {
             e = r.GetCurrentActiveChildQuestNodes();
             if (e && 0 !== e.length) {
-                for (const n of e) {
-                    var t = r.GetDefaultMark(n.NodeId);
+                for (const a of e) {
+                    var t = r.GetDefaultMark(a.NodeId);
                     if (t) {
                         var o = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
                         if (1 === MapUtil_1.MapUtil.GetDungeonsRelation(o, r.DungeonId)) {
@@ -79,17 +83,17 @@ class QuestTreeController extends ControllerBase_1.ControllerBase {
                             if (!o) continue;
                             if (o < (CommonParamById_1.configCommonParamById.GetIntConfig("QuestTrackNeedOpenWordMapDistance") ?? 50)) return UiManager_1.UiManager.ResetToBattleView(), !0
                         }
-                        const i = {
+                        const n = {
                             MarkType: 12,
                             MarkId: t,
                             IsNotFocusTween: !0,
                             OpenFogId: 0
                         };
                         return UiLayer_1.UiLayer.SetShowMaskLayer("QuestNodeGoto", !0), UiManager_1.UiManager.GetViewByName("WorldMapView") ? UiManager_1.UiManager.CloseViewAsync("WorldMapView").then(() => {
-                            UiManager_1.UiManager.OpenView("WorldMapView", i, () => {
+                            UiManager_1.UiManager.OpenView("WorldMapView", n, () => {
                                 UiLayer_1.UiLayer.SetShowMaskLayer("QuestNodeGoto", !1)
                             })
-                        }) : UiManager_1.UiManager.OpenView("WorldMapView", i, () => {
+                        }) : UiManager_1.UiManager.OpenView("WorldMapView", n, () => {
                             UiLayer_1.UiLayer.SetShowMaskLayer("QuestNodeGoto", !1)
                         }), UiManager_1.UiManager.CloseView("QuestTreeNodeDetailView"), !0
                     }
@@ -110,18 +114,18 @@ class QuestTreeController extends ControllerBase_1.ControllerBase {
         const o = e.GetQuest(t);
         if (o) switch (e.GetQuestSpecialState(o)) {
             case 4:
-                e.IsInFocusMode() && !e.IsInFocusOnQuest(t) ? ((n = new ConfirmBoxDefine_1.ConfirmBoxDataNew(322)).FunctionMap.set(2, () => {
+                e.IsInFocusMode() && !e.IsInFocusOnQuest(t) ? ((a = new ConfirmBoxDefine_1.ConfirmBoxDataNew(322)).FunctionMap.set(2, () => {
                     var e = ModelManager_1.ModelManager.QuestNewModel.GetCurFocusQuestId();
                     ControllerHolder_1.ControllerHolder.QuestNewController.RequestCancelQuestFocusMode(e, () => {
                         ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.RequestForcedOccupation(o.TreeId, () => {
                             this.TrackNode(r), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsHandleQuestTreeNodeResponse, 1, r.Id)
                         })
                     })
-                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(n)) : ((n = new ConfirmBoxDefine_1.ConfirmBoxDataNew(162)).FunctionMap.set(2, () => {
+                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(a)) : ((a = new ConfirmBoxDefine_1.ConfirmBoxDataNew(162)).FunctionMap.set(2, () => {
                     ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.RequestForcedOccupation(o.TreeId, () => {
                         this.TrackNode(r), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsHandleQuestTreeNodeResponse, 1, r.Id)
                     })
-                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(n));
+                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(a));
                 break;
             case 2:
                 ControllerHolder_1.ControllerHolder.QuestNewController.SetVideoResourceDownloadTriggerId(o.Id), ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenSubPackageByQuest(o.Id);
@@ -132,26 +136,28 @@ class QuestTreeController extends ControllerBase_1.ControllerBase {
                 });
                 break;
             case 8:
-                var n = new ConfirmBoxDefine_1.ConfirmBoxDataNew(311);
-                n.FunctionMap.set(2, () => {
-                    ControllerHolder_1.ControllerHolder.QuestNewController.RequestSetQuestFocusMode(o.Id, () => {
-                        this.GotoNode(r)
+                var a = new ConfirmBoxDefine_1.ConfirmBoxDataNew(322);
+                a.FunctionMap.set(2, () => {
+                    var e = ModelManager_1.ModelManager.QuestNewModel.GetCurFocusQuestId();
+                    ControllerHolder_1.ControllerHolder.QuestNewController.RequestCancelQuestFocusMode(e, () => {
+                        ControllerHolder_1.ControllerHolder.QuestNewController.RequestAcceptFocusWaitQuest(o.Id, () => {
+                            this.GotoNode(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.QuestTreeNodeDataUpdate, r)
+                        })
                     })
-                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(n);
+                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(a);
                 break;
             case 9:
                 ControllerHolder_1.ControllerHolder.QuestNewController.RequestAcceptFocusWaitQuest(o.Id, () => {
-                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.QuestTreeNodeDataUpdate, r), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsHandleQuestTreeNodeResponse, 2, r.Id), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsHandleQuestTreeNodeResponse, 3, r.Id)
+                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.QuestTreeNodeDataUpdate, r)
                 });
                 break;
             case 10:
-                n = new ConfirmBoxDefine_1.ConfirmBoxDataNew(322);
-                n.FunctionMap.set(2, () => {
-                    var e = ModelManager_1.ModelManager.QuestNewModel.GetCurFocusQuestId();
-                    ControllerHolder_1.ControllerHolder.QuestNewController.RequestCancelQuestFocusMode(e, () => {
-                        this.TrackNode(r), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsHandleQuestTreeNodeResponse, 1, r.Id)
+                a = new ConfirmBoxDefine_1.ConfirmBoxDataNew(311);
+                a.FunctionMap.set(2, () => {
+                    ControllerHolder_1.ControllerHolder.QuestNewController.RequestSetQuestFocusMode(o.Id, () => {
+                        this.TrackNode(r)
                     })
-                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(n);
+                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(a);
                 break;
             default:
                 r.IsTracking ? this.GotoNode(r) : (this.TrackNode(r), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsHandleQuestTreeNodeResponse, 1, r.Id))
@@ -163,6 +169,28 @@ class QuestTreeController extends ControllerBase_1.ControllerBase {
             ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("QuestTree_NotTreeNode_Unavailable")
         }), UiManager_1.UiManager.CloseView("QuestTreeNodeDetailView"))
     }
+    static TryAddMapMarkForNode(e) {
+        var r = ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(e.QuestId);
+        if (r) {
+            var t = r.AddInteractOption,
+                o = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeConfig(r.Type);
+            if (t && o) {
+                var o = QuestUtil_1.QuestUtil.GetQuestMarkId(o.MainId, e.QuestId);
+                if (o) return ModelManager_1.ModelManager.QuestNewModel.QuestIdToExternalAddedQuestMarkId?.get(e.QuestId) || (o = new MapDefine_1.QuestMarkCreateInfo({
+                    TrackTarget: t.EntityId,
+                    MarkConfigId: o,
+                    MarkType: 12,
+                    TrackSource: 5,
+                    TreeId: e.QuestId,
+                    NodeId: 0,
+                    EntityConfigId: t.EntityId,
+                    MapAndDungeonInfo: {
+                        DungeonId: r.DungeonId
+                    }
+                }), t = ModelManager_1.ModelManager.MapModel.CreateMapMark(o), ModelManager_1.ModelManager.QuestNewModel?.QuestIdToExternalAddedQuestMarkId?.set(e.QuestId, t), t)
+            }
+        }
+    }
     static async SBm(e) {
         UiLayer_1.UiLayer.SetShowMaskLayer("QuestNodeGoto", !0), this.CloseNodeDetailView();
         var r = ModelManager_1.ModelManager.QuestTreeModel.GetChapterDataById(e.ChapterId);
@@ -173,6 +201,14 @@ class QuestTreeController extends ControllerBase_1.ControllerBase {
     }
     static GmResetAllNodeFinish() {
         UE.KuroVariableFunctionLibrary.RemoveBoolValue("Gm_QuestTreeNode_Finish"), UE.KuroVariableFunctionLibrary.SetBoolValue("Gm_QuestTreeNode_Finish", !1)
+    }
+    static ReportClickNode(e) {
+        var r = new LogReportDefine_1.QuestTreeClickLogEvent;
+        r.i_chapter_id = e.ChapterId, r.i_quest_id = e.QuestId, r.i_quest_status = e.State, r.i_quest_type = e.Config.QuestType, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(r)
+    }
+    static ReportJump(e, r) {
+        var t = new LogReportDefine_1.QuestTreeJumpLogEvent;
+        t.i_chapter_id = e.ChapterId, t.i_quest_id = e.QuestId, t.i_quest_status = e.State, t.i_quest_type = e.Config.QuestType, t.i_motion = r, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t)
     }
 }
 exports.QuestTreeController = QuestTreeController, (_a = QuestTreeController).eTm = (e, r, t, o) => {

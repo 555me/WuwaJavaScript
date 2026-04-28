@@ -118,10 +118,12 @@ class ActivityPageSelectContent extends GridProxyAbstract_1.GridProxyAbstract {
         }
     }
     AM1() {
-        var t = this.Pe.LocalConfig.TabTagIcon,
-            e = this.GetSprite(7),
-            i = !!t;
-        e.SetUIActive(i), i && this.SetSpriteByPath(t, e, !0)
+        var t = this.Pe.LocalConfig.TabTagIcon;
+        const e = this.GetSprite(7);
+        var i = !!t;
+        e.SetUIActive(i), i && this.SetSpriteByPath(t, e, !0, void 0, () => {
+            e.GetOwner().GetComponentByClass(UE.UIExtendToggleSpriteTransition.StaticClass())?.SetAllStateSprite(e.GetSprite())
+        })
     }
     Fkm() {
         var t = this.Pe.FinishShowState;

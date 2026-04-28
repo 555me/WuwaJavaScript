@@ -97,7 +97,7 @@ class HonamiStoryRoleTipItem extends UiPanelBase_1.UiPanelBase {
         }
     }
     o0m() {
-        var e = this.$Yd.GetPluginList(),
+        var e = this.$Yd ? this.$Yd.GetPluginList() : [],
             t = e && e.some(e => void 0 !== e);
         if (t) {
             var i = new Map,

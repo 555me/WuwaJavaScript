@@ -60,29 +60,29 @@ const UE = require("ue"),
     };
 class FlagChallengeAreaDetailView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.OpenParam = void 0, this.lqe = void 0, this.LOe = void 0, this.yq = void 0, this.L9e = void 0, this.usC = void 0, this.Pe = void 0, this.zOl = void 0, this.csC = void 0, this.dsC = void 0, this.msC = void 0, this.I_C = new Map, this.mwn = void 0, this.$pt = void 0, this.T_C = () => new FlagChallengeAreaPageDotItem_1.FlagChallengeAreaPageDotItem, this.lPe = () => {
+        super(...arguments), this.OpenParam = void 0, this.lqe = void 0, this.LOe = void 0, this.yq = void 0, this.L9e = void 0, this.UsC = void 0, this.Pe = void 0, this.zOl = void 0, this.xsC = void 0, this.BsC = void 0, this.ksC = void 0, this.UuC = new Map, this.mwn = void 0, this.$pt = void 0, this.xuC = () => new FlagChallengeAreaPageDotItem_1.FlagChallengeAreaPageDotItem, this.lPe = () => {
             this.CloseMe()
         }, this._ti = () => {
             var e = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetAreaDetailViewHelpId();
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
-        }, this.fsC = () => {
+        }, this.qsC = () => {
             ControllerHolder_1.ControllerHolder.FlagChallengeController.OpenFlagChallengeBuffView(this.LOe)
-        }, this.gsC = () => {
+        }, this.OsC = () => {
             ControllerHolder_1.ControllerHolder.FlagChallengeController.OpenFlagChallengeTaskView(this.LOe)
-        }, this.R_C = () => {
+        }, this.BuC = () => {
             var e = this.zOl,
                 t = e.length,
                 i = e.findIndex(e => e.Id === this.L9e),
                 e = e[(i - 1 + t) % t].Id;
-            this.QCC(e)
-        }, this.w_C = () => {
+            this.RyC(e)
+        }, this.OuC = () => {
             var e = this.zOl,
                 t = e.length,
                 i = e.findIndex(e => e.Id === this.L9e),
                 e = e[(i + 1) % t].Id;
-            this.QCC(e)
-        }, this.CsC = e => {
-            this.psC(e)
+            this.RyC(e)
+        }, this.GsC = e => {
+            this.FsC(e)
         }
     }
     OnRegisterComponent() {
@@ -116,14 +116,14 @@ class FlagChallengeAreaDetailView extends UiViewBase_1.UiViewBase {
             [26, UE.UIItem],
             [27, UE.UIItem]
         ], this.BtnBindInfo = [
-            [11, this.fsC],
-            [12, this.gsC],
-            [17, this.R_C],
-            [18, this.w_C]
+            [11, this.qsC],
+            [12, this.OsC],
+            [17, this.BuC],
+            [18, this.OuC]
         ]
     }
     async OnBeforeStartAsync() {
-        this.vsC(), this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.csC = new FlagChallengeLevelInfoItem_1.FlagChallengeLevelInfoItem(this.LOe), await this.csC.CreateThenShowByActorAsync(this.GetItem(10).GetOwner()), this.dsC = new FlagChallengeAreaStrongholdPanel_1.FlagChallengeAreaStrongholdPanel(this.LOe), await this.dsC.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.ksd(), await this.P_C(), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.lPe);
+        this.NsC(), this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.xsC = new FlagChallengeLevelInfoItem_1.FlagChallengeLevelInfoItem(this.LOe), await this.xsC.CreateThenShowByActorAsync(this.GetItem(10).GetOwner()), this.BsC = new FlagChallengeAreaStrongholdPanel_1.FlagChallengeAreaStrongholdPanel(this.LOe), await this.BsC.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.ksd(), await this.GuC(), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.lPe);
         ConfigManager_1.ConfigManager.FlagChallengeConfig.GetAreaDetailViewHelpId() ? (this.lqe.SetHelpBtnActive(!0), this.lqe.SetHelpCallBack(this._ti)) : this.lqe.SetHelpBtnActive(!1);
         var e = void 0 !== UiManager_1.UiManager.GetViewByName("FlagChallengeSettleView");
         ModelManager_1.ModelManager.FlagChallengeBattleModel.IsInFlagChallengeDungeon && e && this.UiBehaviourHomeBtn?.AddExtraCallback(() => {
@@ -133,39 +133,39 @@ class FlagChallengeAreaDetailView extends UiViewBase_1.UiViewBase {
     OnStart() {
         var e = this.Pe.GetLevelData(this.yq).GetUiStyle(),
             e = (this.GetTexture(9).SetColor(UE.Color.FromHex(gridColor[e])), this.GetTexture(8).SetColor(UE.Color.FromHex(centerBgColor[e])), this.GetTexture(14).SetColor(UE.Color.FromHex(bgColor[e])), FlagChallengeDefine_1.flagChallengeStyleRes[e]);
-        this.SetTextureByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e.LevelSetOffLight), this.GetTexture(15)), this.SetTextureByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e.MaskBg), this.GetTexture(1)), this.L_C(this.usC), this.csC.RefreshView(), this.Yqf(), RedDotController_1.RedDotController.BindRedDot("RedDotFlagChallengeActivityReward", this.GetItem(26), void 0, this.LOe), RedDotController_1.RedDotController.BindRedDot("RedDotFlagChallengeActivityBuffNewlyUnlocked", this.GetItem(27), void 0, this.LOe)
+        this.SetTextureByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e.LevelSetOffLight), this.GetTexture(15)), this.SetTextureByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e.MaskBg), this.GetTexture(1)), this.kuC(this.UsC), this.xsC.RefreshView(), this.Yqf(), RedDotController_1.RedDotController.BindRedDot("RedDotFlagChallengeActivityReward", this.GetItem(26), void 0, this.LOe), RedDotController_1.RedDotController.BindRedDot("RedDotFlagChallengeActivityBuffNewlyUnlocked", this.GetItem(27), void 0, this.LOe)
     }
     OnBeforeDestroy() {
         RedDotController_1.RedDotController.UnBindGivenUi("RedDotFlagChallengeActivityReward", this.GetItem(26), this.LOe), RedDotController_1.RedDotController.UnBindGivenUi("RedDotFlagChallengeActivityBuffNewlyUnlocked", this.GetItem(27), this.LOe)
     }
-    vsC() {
-        this.LOe = this.OpenParam.ActivityId, this.yq = this.OpenParam.LevelId, this.L9e = this.OpenParam.AreaId, this.Pe = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe), this.zOl = this.Pe.GetLevelAreaDataList(this.yq), this.usC = this.OpenParam.StrongholdId
+    NsC() {
+        this.LOe = this.OpenParam.ActivityId, this.yq = this.OpenParam.LevelId, this.L9e = this.OpenParam.AreaId, this.Pe = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe), this.zOl = this.Pe.GetLevelAreaDataList(this.yq), this.UsC = this.OpenParam.StrongholdId
     }
-    async P_C() {
-        1 < this.zOl.length ? await this.QCC(this.L9e) : await this.b_C(this.L9e)
+    async GuC() {
+        1 < this.zOl.length ? await this.RyC(this.L9e) : await this.quC(this.L9e)
     }
     ksd() {
-        this.zOl.length <= 1 ? this.GetItem(16).SetUIActive(!1) : (this.GetItem(16).SetUIActive(!0), this.mwn = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(19), this.T_C))
+        this.zOl.length <= 1 ? this.GetItem(16).SetUIActive(!1) : (this.GetItem(16).SetUIActive(!0), this.mwn = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(19), this.xuC))
     }
     Yqf() {
         this.GetText(25)?.SetText(this.Pe.GetTaskProgressText())
     }
-    psC(e) {
-        this.dsC.SetUiActive(!0), this.dsC.RefreshView(e);
+    FsC(e) {
+        this.BsC.SetUiActive(!0), this.BsC.RefreshView(e);
         var e = ModelManager_1.ModelManager.FlagChallengeModel.GetStrongholdData(e),
             t = ModelManager_1.ModelManager.FlagChallengeModel.GetTotalLevel(this.LOe);
         this.GetItem(13).SetUIActive(!e.IsPass && t < e.StrongholdConfig.RecommendLevel), this.$pt.StopCurrentSequenceByName("Switch", !1, !0), this.$pt.PlayOrReplaySequenceByName("Switch")
     }
-    L_C(e) {
-        e ? this.msC.SetItemSelect(e) : this.dsC.SetUiActive(!1), this.usC = e
+    kuC(e) {
+        e ? this.ksC.SetItemSelect(e) : this.BsC.SetUiActive(!1), this.UsC = e
     }
-    async b_C(e) {
+    async quC(e) {
         this.L9e = e;
         const i = this.Pe.GetAreaData(this.L9e).Config.UiPos;
-        let t = this.I_C.get(e);
-        t || (await (t = new FlagChallengeAreaStrongholdContainer_1.FlagChallengeAreaStrongholdContainer(this.LOe, this.yq, this.L9e)).CreateThenShowByResourceIdAsync("UiItem_MapDetail", this.GetItem(strongholdItemList[i - 1])), t.SetItemSelectChangeCallback(this.CsC), this.I_C.set(e, t)), strongholdItemList.forEach((e, t) => {
+        let t = this.UuC.get(e);
+        t || (await (t = new FlagChallengeAreaStrongholdContainer_1.FlagChallengeAreaStrongholdContainer(this.LOe, this.yq, this.L9e)).CreateThenShowByResourceIdAsync("UiItem_MapDetail", this.GetItem(strongholdItemList[i - 1])), t.SetItemSelectChangeCallback(this.GsC), this.UuC.set(e, t)), strongholdItemList.forEach((e, t) => {
             this.GetItem(e).SetUIActive(t === i - 1)
-        }), this.msC = t, this.SetTextureByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_MoraleLevel" + i), this.GetTexture(8));
+        }), this.ksC = t, this.SetTextureByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_MoraleLevel" + i), this.GetTexture(8));
         var e = this.GetTexture(9),
             h = frameBgStretch[i],
             h = (h ? (e.SetStretchLeft(h.Left), e.SetStretchTop(h.Top)) : (e.SetStretchLeft(0), e.SetStretchTop(0)), e.SetStretchRight(0), e.SetStretchBottom(0), ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(1 === i ? "T_GridLine1" : "T_GridLine0"));
@@ -183,13 +183,13 @@ class FlagChallengeAreaDetailView extends UiViewBase_1.UiViewBase {
             }), this.mwn.RefreshByData(i)
         }
     }
-    async QCC(e) {
+    async RyC(e) {
         var t = this.Pe.GetAreaData(e),
             i = ModelManager_1.ModelManager.FlagChallengeModel.GetAreaRecommendStrongholdId(this.LOe, e);
-        this.SetSpriteByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_MoraleRome" + t.Config.UiPos), this.GetSprite(21), !1), await this.b_C(e), this.L_C(i), this.QRo(e), this.$pt.StopCurrentSequenceByName("SwitchZ", !1), this.$pt.PlayOrReplaySequenceByName("SwitchZ")
+        this.SetSpriteByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_MoraleRome" + t.Config.UiPos), this.GetSprite(21), !1), await this.quC(e), this.kuC(i), this.QRo(e), this.$pt.StopCurrentSequenceByName("SwitchZ", !1), this.$pt.PlayOrReplaySequenceByName("SwitchZ")
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
-        return "Boss" === e[0] && (e = this.msC?.GetBossStrongholdItem()?.GetRootItem()) ? [e, e] : void 0
+        return "Boss" === e[0] && (e = this.ksC?.GetBossStrongholdItem()?.GetRootItem()) ? [e, e] : void 0
     }
 }
 exports.FlagChallengeAreaDetailView = FlagChallengeAreaDetailView;

@@ -112,7 +112,7 @@ class AiPerception {
         let a = 0,
             f = 0;
         (this.Uoe || this.Aoe) && (this.Lz.FromUeVector(this.Bte.CharActorComp.ActorRotation.UnrotateVectorDouble(this.Lz.ToUeVector())), this.Uoe && (a = MathUtils_1.MathUtils.RadToDeg * Math.atan2(this.Lz.Y, this.Lz.X)), this.Aoe) && (f = MathUtils_1.MathUtils.RadToDeg * Math.asin(this.Lz.Z / Math.sqrt(o)));
-        var e = t.GetComponent(111),
+        var e = t.GetComponent(113),
             _ = e?.Valid ? e.PositionState : CharacterUnifiedStateTypes_1.ECharPositionState.Ground,
             c = e?.Valid ? e.MoveState : CharacterUnifiedStateTypes_1.ECharMoveState.Other;
         TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.uoe, h), this.Toe.clear();
@@ -139,7 +139,7 @@ class AiPerception {
             if (0 !== s.size) {
                 let t = 0;
                 for (const h of s) t = Math.max(t, h.AiSense.SenseDistanceRange.Min);
-                0 === i ? ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(e, t, 248, this.Ioe) : ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(e, t, 7, this.Ioe);
+                0 === i ? ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(e, t, 496, this.Ioe) : ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(e, t, 15, this.Ioe);
                 for (const r of this.Ioe) r.Entity?.Valid && r.Entity.Active && (this.EntitiesInSense.has(r.Entity.Id) || this.Qoe(r.Entity, !1, i) && this.EntitiesToAdd.set(r.Entity.Id, i))
             } this.woe.Stop()
     }
@@ -178,9 +178,9 @@ class AiPerception {
         if (!(this.AiSenseGroup.ShareDis <= 0)) {
             this.qoe.Start();
             var t, i, s = this.Bte.CharActorComp.ActorLocationProxy,
-                e = (ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(s, this.AiSenseGroup.ShareDis, 248, this.Ioe), this.voe.clear(), this.voe.add(this.E0), this.Bte.CharActorComp.Actor.Camp);
-            for (const r of this.Ioe) !r.Entity?.Active || this.voe.has(r.Entity.Id) || !(t = r.Entity.GetComponent(3))?.Valid || e !== t.Actor.Camp || Vector_1.Vector.DistSquared(s, t.ActorLocationProxy) > this.Ooe || (this.voe.add(r.Entity.Id), this.ShareAllyLink.has(r.Entity.Id)) || (t = r.Entity.GetComponent(50))?.Valid && t.AiController.AiPerception?.Moe.add(this.E0);
-            for (const n of this.ShareAllyLink) this.voe.has(n) || (i = EntitySystem_1.EntitySystem.Get(n))?.Valid && (i = i.GetComponent(50))?.Valid && i.AiController.AiPerception?.Moe.delete(this.E0);
+                e = (ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(s, this.AiSenseGroup.ShareDis, 496, this.Ioe), this.voe.clear(), this.voe.add(this.E0), this.Bte.CharActorComp.Actor.Camp);
+            for (const r of this.Ioe) !r.Entity?.Active || this.voe.has(r.Entity.Id) || !(t = r.Entity.GetComponent(3))?.Valid || e !== t.Actor.Camp || Vector_1.Vector.DistSquared(s, t.ActorLocationProxy) > this.Ooe || (this.voe.add(r.Entity.Id), this.ShareAllyLink.has(r.Entity.Id)) || (t = r.Entity.GetComponent(52))?.Valid && t.AiController.AiPerception?.Moe.add(this.E0);
+            for (const n of this.ShareAllyLink) this.voe.has(n) || (i = EntitySystem_1.EntitySystem.Get(n))?.Valid && (i = i.GetComponent(52))?.Valid && i.AiController.AiPerception?.Moe.delete(this.E0);
             var h = this.voe;
             this.voe = this.ShareAllyLink, this.ShareAllyLink = h, this.qoe.Stop()
         }
@@ -194,7 +194,7 @@ class AiPerception {
             var t = this.f6.pop(),
                 t = EntitySystem_1.EntitySystem.Get(t);
             if (t?.Valid) {
-                t = t.GetComponent(50);
+                t = t.GetComponent(52);
                 if (t?.Valid && t.AiController.AiPerception) {
                     for (const e of t.AiController.AiPerception.Enemies) this.AllEnemies.add(e);
                     for (const h of t.AiController.AiPerception.Moe) this.Eoe.has(h) || (this.Eoe.add(h), this.f6.push(h))

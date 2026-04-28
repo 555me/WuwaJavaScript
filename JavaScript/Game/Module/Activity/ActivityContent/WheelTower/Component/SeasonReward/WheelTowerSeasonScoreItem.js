@@ -11,8 +11,10 @@ class WheelTowerSeasonScoreItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.Pe = void 0, this.gOe = void 0, this.qsi = void 0, this.OnClickToGet = void 0, this.hJs = () => {
             var e = this.Pe.Score > this.Pe.CurScore,
-                t = this.Pe.Score <= this.Pe.CurScore;
-            this.Pe.IsReceived || e ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.qsi[0].ItemId) : t && this.OnClickToGet?.()
+                t = this.Pe.Score <= this.Pe.CurScore,
+                i = this.Pe.IsReceived,
+                s = this.Pe.MotorPreviewId;
+            i || e ? 0 < s ? ControllerHolder_1.ControllerHolder.MotorcycleDiyController.OpenMotorGeneralPreviewView(s) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.qsi[0].ItemId) : t && this.OnClickToGet?.()
         }
     }
     OnRegisterComponent() {

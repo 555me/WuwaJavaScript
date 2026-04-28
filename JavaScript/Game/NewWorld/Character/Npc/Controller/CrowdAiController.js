@@ -75,7 +75,7 @@ class CrowdAiController extends ControllerBase_1.ControllerBase {
         this.RoleParams = new RoleBoidParams, this.RoleParams.MinRadius = t.玩家移动半径, this.RoleParams.MaxRadius = t.玩家待机半径, this.RoleParams.MaxRadiusChangeTime = t.玩家半径变化时间
     }
     static InitBoidActorSystem(t, i) {
-        return t.Radius = i.半径, t.HalfHeight = i.半高, t.RelativeTrans = i.相对变换, t.MaxSpeed = i.最大速度, t.MaxAccel = i.最大加速度, t.GroundFriction = i.地面转向摩擦力, t.MovingRadiusFactor = i.移动半径缩放系数, t.TurnThresholdSpeed = i.转向触发阈值速度, t.TurnInterpSpeed = i.转向插值速度, t.IdlePerformMinCD = i.待机表演最小冷却时间, t.IdlePerformMaxCD = i.待机表演最大冷却时间, t.IdlePerformMaxPortion = i.待机表演最大比例, t.FleeRadius = i.斥力额外半径, t.MovingFleeRadiusFactor = i.移动斥力额外半径缩放系数, t.ArrivalRadius = i.临近目标减速距离, t.MinDistToNavEdge = i.边界空气墙距离, t.ExtraQueryOffset = i.额外探测距离, t.AnimSequenceConfig = i.动画配置, t.AnimStateConfig = i.状态配置, t.MaterialEffectWithTextureConfig = i.材质贴图DA配置, t.Data = i.GpuNpcDa, t.InitGpuNpc()
+        return t.Radius = i.半径, t.HalfHeight = i.半高, t.RelativeTrans = i.相对变换, t.MaxSpeed = i.最大速度, t.MaxAccel = i.最大加速度, t.GroundFriction = i.地面转向摩擦力, t.MovingRadiusFactor = i.移动半径缩放系数, t.WalkMinSpeed = i.移动表现阈值速度, t.IdleMaxSpeed = i.待机表现阈值速度, t.TurnInterpSpeed = i.转向插值速度, t.IdlePerformMinCD = i.待机表演最小冷却时间, t.IdlePerformMaxCD = i.待机表演最大冷却时间, t.IdlePerformMaxPortion = i.待机表演最大比例, t.FleeRadius = i.斥力额外半径, t.MovingFleeRadiusFactor = i.移动斥力额外半径缩放系数, t.ArrivalRadius = i.临近目标减速距离, t.MinDistToNavEdge = i.边界空气墙距离, t.ExtraQueryOffset = i.额外探测距离, t.AnimSequenceConfig = i.动画配置, t.AnimStateConfig = i.状态配置, t.MaterialEffectWithTextureConfig = i.材质贴图DA配置, t.Data = i.GpuNpcDa, t.InitGpuNpc()
     }
     static EnableCrowdAiSystemByConfigPath(t = SUN_SPIRIT_CONFIG_PATH) {
         this.CrowdAiSwitch || (this.CrowdAiSwitch = !0, this.BoundsOrigin.Reset(), Global_1.Global.BaseCharacter?.IsValid() && (this.BoundsOrigin.DeepCopy(Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy), this.ToWorldRelativeLocation(this.BoundsOrigin)), this.InitCrowdAiConfigByPath(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[KuroCrowdAi] 启用CrowdAiSystem"), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.OnChangeRole), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity, this.OnRemoveEntity), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld, this.OnClearWorld), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnableCrowdAiSystem, !0))
@@ -100,7 +100,7 @@ class CrowdAiController extends ControllerBase_1.ControllerBase {
         }
     }
     static SpawnCrowdAiBoid(t, i, s = !0) {
-        return this.IsCrowdAiEnable && !(t >= this.BoidActorSystemPool.length) && (t = this.BoidActorSystemPool[t].SpawnBoidActor(i.ToUeTransformOld(), s) ?? 0) ? (this.CrowdAiBoidIdSet.add(t), Global_1.Global.BaseCharacter?.IsValid() && (s = (((i = Global_1.Global.BaseCharacter.CharacterActorComponent)?.Entity.GetComponent(337))?.BoidComponent)?.BoidId ?? 0) && (this.CurPlayerEntityId = i.Entity.Id, this.CrowdAiSubsystem?.SetWatchingBoidAndJoinGroup(t, s)), t) : 0
+        return this.IsCrowdAiEnable && !(t >= this.BoidActorSystemPool.length) && (t = this.BoidActorSystemPool[t].SpawnBoidActor(i.ToUeTransformOld(), s) ?? 0) ? (this.CrowdAiBoidIdSet.add(t), Global_1.Global.BaseCharacter?.IsValid() && (s = (((i = Global_1.Global.BaseCharacter.CharacterActorComponent)?.Entity.GetComponent(341))?.BoidComponent)?.BoidId ?? 0) && (this.CurPlayerEntityId = i.Entity.Id, this.CrowdAiSubsystem?.SetWatchingBoidAndJoinGroup(t, s)), t) : 0
     }
     static GetRandomExistBoidId() {
         var t;
@@ -162,7 +162,7 @@ class CrowdAiController extends ControllerBase_1.ControllerBase {
 }
 exports.CrowdAiController = CrowdAiController, (_a = CrowdAiController).CrowdAiSubsystem = void 0, CrowdAiController.UseParallelUpdate = !1, CrowdAiController.ProxyActor = void 0, CrowdAiController.BoidActorSystemPool = new Array, CrowdAiController.CrowdAiBoidIdSet = new Set, CrowdAiController.CrowdAiSwitch = !1, CrowdAiController.RoleParams = void 0, CrowdAiController.CurPlayerEntityId = 0, CrowdAiController.BoundsUpdateCounter = 0, CrowdAiController.BoundsOrigin = Vector_1.Vector.Create(), CrowdAiController.DelayRemovedProxyActorInfo = void 0, CrowdAiController.DelayRemovedItemSet = new Set, CrowdAiController.TmpVector1 = Vector_1.Vector.Create(), CrowdAiController.OnChangeRole = (t, i) => {
     if (_a.IsCrowdAiEnable && _a.CrowdAiBoidIdSet.size) {
-        var s = (t.Entity?.GetComponent(337))?.BoidComponent;
+        var s = (t.Entity?.GetComponent(341))?.BoidComponent;
         if (s) {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[KuroCrowdAi] 切换玩家实体，更换跟随对象", ["oldEntityId", i?.Id], ["newEntityId", t.Id]), _a.CurPlayerEntityId = t.Id;
             var e = s.BoidId,

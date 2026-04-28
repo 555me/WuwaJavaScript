@@ -191,7 +191,7 @@ class VisionRefineTabView extends UiTabViewBase_1.UiTabViewBase {
             e.LeftAttrList = this.$Rg(), e.RightAttrList = this.WRg(i), e.OnClickCancel = async () => {
                 await ControllerHolder_1.ControllerHolder.CalabashController.RequestPhantomVicePolishAckRequest(t, !1)
             }, e.OnClickConfirm = async () => {
-                await ControllerHolder_1.ControllerHolder.CalabashController.RequestPhantomVicePolishAckRequest(t, !0), this.ERg?.clear()
+                await ControllerHolder_1.ControllerHolder.CalabashController.RequestPhantomVicePolishAckRequest(t, !0)
             }, e.UniqueId = t, UiManager_1.UiManager.OpenView("VisionRefineSubResultView", e)
         }, this.QRg = (i, t) => {
             t && this.ERg.clear()

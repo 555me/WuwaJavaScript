@@ -31,7 +31,7 @@ let FreeCameraLogicComponent = FreeCameraLogicComponent_1 = class FreeCameraLogi
         return this.ZPr?.CameraActor
     }
     OnInit() {
-        return this.ZPr = this.Entity.GetComponent(319), !0
+        return this.ZPr = this.Entity.GetComponent(323), !0
     }
     InitConfig(t) {
         var i = Info_1.Info.IsMobileInputModel();
@@ -45,14 +45,14 @@ let FreeCameraLogicComponent = FreeCameraLogicComponent_1 = class FreeCameraLogi
     ResetToInit(t = 0, i, s) {
         this.ApplyCameraBlend(this.qne, this.jCn, 0, t, i, this.cn1, s)
     }
-    ReceiveCameraInput(t, i, s, h, e, r, o = 0, a) {
-        this.HandleCameraInput(t, i, s, h, e, r, o, a)
+    ReceiveCameraInput(t, i, s, h, e, r, o = 0, a, _ = !1) {
+        this.HandleCameraInput(t, i, s, h, e, r, o, a, _)
     }
-    HandleCameraInput(t, i, s, h, e, r, o, a, _) {
+    HandleCameraInput(t, i, s, h, e, r, o, a, _ = !1, n) {
         1 === this.n7i && this.li1();
-        var n = this.Ic,
-            c = n?.CameraComponent;
-        n?.IsValid() && c?.IsValid() ? (this.ZHa.Quaternion(this.e7o), (t.IsMoveBySelf ? this.e7o : (this.TLn.DeepCopy(this.ZHa), this.TLn.Pitch = 0, this.TLn.Quaternion(this.k6r), this.k6r)).RotateVector(Vector_1.Vector.ForwardVectorProxy, this.LYe), (i.IsMoveBySelf ? this.e7o : (this.TLn.DeepCopy(this.ZHa), this.TLn.Roll = 0, this.TLn.Quaternion(this.k6r), this.k6r)).RotateVector(Vector_1.Vector.RightVectorProxy, this.Bon), (s.IsMoveBySelf ? this.e7o : (this.TLn.DeepCopy(this.ZHa), this.TLn.Yaw = 0, this.TLn.Quaternion(this.k6r), this.k6r)).RotateVector(Vector_1.Vector.UpVectorProxy, this.bon), this.LYe.Multiply(t.Distance, this.DB1), this.Bon.Multiply(i.Distance, this.UB1), this.bon.Multiply(s.Distance, this.Ok1), this.Kxr.Addition(this.DB1, this.hi1), this.hi1.Addition(this.UB1, this.hi1), this.hi1.Addition(this.Ok1, this.hi1), this.cie.Set(h, e, 0), this.cie.AdditionEqual(this.ZHa), n = this.cie, t = this.CorrectFOV(this.E_e - r), this.sL1.DeepCopy(n), 0 === o ? (this.CorrectLocation(this.hi1), this.CorrectRotation(n), this.Kxr.DeepCopy(this.hi1), this.ZHa.DeepCopy(n), 0 < t && (c.FieldOfView = t, this.E_e = t), _?.()) : (this.cwr = o, this.ii1 = 0, this.ri1 = a || CurveUtils_1.CurveUtils.CreateCurve(0), this.si1 = c.FieldOfView, 0 < t && (this.ai1 = t, this.ni1 = !0), this.CorrectLocation(this.Kxr), this.CorrectRotation(this.ZHa), this.oi1 = _, this.Usr.DeepCopy(this.Kxr), this.nL1.DeepCopy(this.ZHa), this.n7i = 1)) : _?.()
+        var c = this.Ic,
+            C = c?.CameraComponent;
+        c?.IsValid() && C?.IsValid() ? (this.ZHa.Quaternion(this.e7o), (t.IsMoveBySelf ? this.e7o : (this.TLn.DeepCopy(this.ZHa), this.TLn.Pitch = 0, this.TLn.Quaternion(this.k6r), this.k6r)).RotateVector(Vector_1.Vector.ForwardVectorProxy, this.LYe), (i.IsMoveBySelf ? this.e7o : (this.TLn.DeepCopy(this.ZHa), this.TLn.Roll = 0, this.TLn.Quaternion(this.k6r), this.k6r)).RotateVector(Vector_1.Vector.RightVectorProxy, this.Bon), (s.IsMoveBySelf ? this.e7o : (this.TLn.DeepCopy(this.ZHa), this.TLn.Yaw = 0, this.TLn.Quaternion(this.k6r), this.k6r)).RotateVector(Vector_1.Vector.UpVectorProxy, this.bon), this.LYe.Multiply(t.Distance, this.DB1), this.Bon.Multiply(i.Distance, this.UB1), this.bon.Multiply(s.Distance, this.Ok1), this.Kxr.Addition(this.DB1, this.hi1), this.hi1.Addition(this.UB1, this.hi1), this.hi1.Addition(this.Ok1, this.hi1), this.cie.Set(h, e, 0), this.cie.AdditionEqual(this.ZHa), c = this.cie, t = this.CorrectFOV(this.E_e - r), this.sL1.DeepCopy(c), 0 === o ? (this.CorrectLocation(this.hi1), this.CorrectRotation(c), this.Kxr.DeepCopy(this.hi1), this.ZHa.DeepCopy(c), 0 < t && (C.FieldOfView = t, this.E_e = t), n?.()) : (this.cwr = o, this.ii1 = 0, this.ri1 = a || CurveUtils_1.CurveUtils.CreateCurve(0), this.si1 = C.FieldOfView, 0 < t && (this.ai1 = t, this.ni1 = !0), i = this.CorrectLocation(this.Kxr), this.CorrectRotation(this.ZHa), this.oi1 = n, this.Usr.DeepCopy(this.Kxr), this.nL1.DeepCopy(this.ZHa), this.n7i = !_ || i ? 1 : 0)) : n?.()
     }
     ApplyCameraBlend(i, s, h, e, r, o = -1, a) {
         1 === this.n7i && this.li1();
@@ -87,8 +87,9 @@ let FreeCameraLogicComponent = FreeCameraLogicComponent_1 = class FreeCameraLogi
         return s
     }
     CorrectLocation(t) {
-        var i;
-        this.LimitConfigs.has(1) && (i = this.qne.X + this.LimitConfigs.get(1), t.X = Math.min(i, t.X)), this.LimitConfigs.has(2) && (i = this.qne.X + this.LimitConfigs.get(2), t.X = Math.max(i, t.X)), this.LimitConfigs.has(3) && (i = this.qne.Y + this.LimitConfigs.get(3), t.Y = Math.min(i, t.Y)), this.LimitConfigs.has(4) && (i = this.qne.Y + this.LimitConfigs.get(4), t.Y = Math.max(i, t.Y)), this.LimitConfigs.has(5) && (i = this.qne.Z + this.LimitConfigs.get(5), t.Z = Math.min(i, t.Z)), this.LimitConfigs.has(6) && (i = this.qne.Z + this.LimitConfigs.get(6), t.Z = Math.max(i, t.Z))
+        let i = !1;
+        var s;
+        return this.LimitConfigs.has(1) && (s = this.qne.X + this.LimitConfigs.get(1), t.X = Math.min(s, t.X), i = i || t.X === s), this.LimitConfigs.has(2) && (s = this.qne.X + this.LimitConfigs.get(2), t.X = Math.max(s, t.X), i = i || t.X === s), this.LimitConfigs.has(3) && (s = this.qne.Y + this.LimitConfigs.get(3), t.Y = Math.min(s, t.Y), i = i || t.Y === s), this.LimitConfigs.has(4) && (s = this.qne.Y + this.LimitConfigs.get(4), t.Y = Math.max(s, t.Y), i = i || t.Y === s), this.LimitConfigs.has(5) && (s = this.qne.Z + this.LimitConfigs.get(5), t.Z = Math.min(s, t.Z), i = i || t.Z === s), this.LimitConfigs.has(6) && (s = this.qne.Z + this.LimitConfigs.get(6), t.Z = Math.max(s, t.Z), i = i || t.Z === s), i
     }
     CorrectRotation(t) {
         var i = this.LimitConfigs.has(10) ? MathUtils_1.MathUtils.WrapAngle(this.LimitConfigs.get(10)) : YAW_MAX,
@@ -103,5 +104,5 @@ let FreeCameraLogicComponent = FreeCameraLogicComponent_1 = class FreeCameraLogi
         return MathUtils_1.MathUtils.Clamp(t, i, s)
     }
 };
-FreeCameraLogicComponent = FreeCameraLogicComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(320)], FreeCameraLogicComponent), exports.FreeCameraLogicComponent = FreeCameraLogicComponent;
+FreeCameraLogicComponent = FreeCameraLogicComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(324)], FreeCameraLogicComponent), exports.FreeCameraLogicComponent = FreeCameraLogicComponent;
 //# sourceMappingURL=FreeCameraLogicComponent.js.map

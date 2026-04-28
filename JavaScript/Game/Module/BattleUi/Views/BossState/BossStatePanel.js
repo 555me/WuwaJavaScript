@@ -17,19 +17,21 @@ const UE = require("ue"),
     BattleUiDefine_1 = require("../../BattleUiDefine"),
     BattleChildViewPanel_1 = require("../BattleChildViewPanel/BattleChildViewPanel"),
     CommonBossStateDoubleView_1 = require("./CommonBossStateDoubleView"),
+    CommonBossStateMultiLayerView_1 = require("./CommonBossStateMultiLayerView"),
     CommonBossStateView_1 = require("./CommonBossStateView"),
     MergeMonsterHeadStateView_1 = require("./MergeMonsterHeadStateView"),
     bossStateViewClassMap = new Map([
         [1, CommonBossStateView_1.CommonBossStateView],
-        [2, CommonBossStateDoubleView_1.CommonBossStateDoubleView]
+        [2, CommonBossStateDoubleView_1.CommonBossStateDoubleView],
+        [3, CommonBossStateMultiLayerView_1.CommonBossStateMultiLayerView]
     ]);
 class BossStatePanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     constructor() {
-        super(...arguments), this.yrC = new Set, this.SrC = new Map, this.jvh = -1, this.Urt = void 0, this.Art = void 0, this.Prt = void 0, this.xrt = 0, this.wrt = 0, this.MrC = [], this.zpe = (t, e) => {
+        super(...arguments), this.YrC = new Set, this.JrC = new Map, this.jvh = -1, this.Urt = void 0, this.Art = void 0, this.Prt = void 0, this.xrt = 0, this.wrt = 0, this.zrC = [], this.zpe = (t, e) => {
             var i, s;
-            e?.Valid && (i = e.Id, this.yrC.has(i)) && (this.yrC.delete(i), this.SrC.delete(i), -1 < (s = this.MrC.indexOf(i)) && this.MrC.splice(s, 1), EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, e, EventDefine_1.EEventName.RemoveEntity, this.zpe), i === this.jvh) && this.IsTargetExist() && (this.qrt(!1), this.ErC())
+            e?.Valid && (i = e.Id, this.YrC.has(i)) && (this.YrC.delete(i), this.JrC.delete(i), -1 < (s = this.zrC.indexOf(i)) && this.zrC.splice(s, 1), EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, e, EventDefine_1.EEventName.RemoveEntity, this.zpe), i === this.jvh) && this.IsTargetExist() && (this.qrt(!1), this.ZrC())
         }, this.AQe = (t, e, i, s) => {
-            this.jvh !== t && !this.IrC(this.jvh, t) || 2 !== e.CueType && 14 !== e.CueType || this.Art?.ChangeBuff(e, i, s, t)
+            this.jvh !== t && !this.eoC(this.jvh, t) || 2 !== e.CueType && 14 !== e.CueType || this.Art?.ChangeBuff(e, i, s, t)
         }, this.Nrt = t => {
             var e;
             ModelManager_1.ModelManager.BattleUiModel.UpdateBossStateArea(1, t.IsVisible), t.IsVisible ? this.Prt ? (this.Prt.Refresh(t), this.Prt.IsShowOrShowing || this.Prt.Show()) : (this.Prt = new MergeMonsterHeadStateView_1.MergeMonsterHeadStateView, this.Prt.Refresh(t), t = this.GetItem(0), e = BattleUiControl_1.BattleUiControl.Pool.GetSrcActor(this.Prt.GetResourceId()), e = LguiUtil_1.LguiUtil.DuplicateActor(e, t), this.Prt.NewByRootActorAsync(e).finally(() => {
@@ -52,15 +54,15 @@ class BossStatePanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         this.xrt = CommonParamById_1.configCommonParamById.GetIntConfig("BossStateShowDistance"), this.wrt = CommonParamById_1.configCommonParamById.GetIntConfig("BossStateShowMaxDistance")
     }
     async InitializeAsync() {
-        await this.Frt(), this.RrC()
+        await this.Frt(), this.ioC()
     }
     Reset() {
-        this.qrt(), this.ErC(), this.Hrt(), this.Art = void 0, ModelManager_1.ModelManager.BattleUiModel.UpdateBossStateArea(0, !1), ModelManager_1.ModelManager.BattleUiModel.UpdateBossStateArea(1, !1), super.Reset()
+        this.qrt(), this.ZrC(), this.Hrt(), this.Art = void 0, ModelManager_1.ModelManager.BattleUiModel.UpdateBossStateArea(0, !1), ModelManager_1.ModelManager.BattleUiModel.UpdateBossStateArea(1, !1), super.Reset()
     }
     InitializeBossBarList() {
         var t = ModelManager_1.ModelManager.CreatureModel.GetAllEntities();
         if (t)
-            for (const e of t) e.IsInit && this.LrC(e) && EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, e, EventDefine_1.EEventName.RemoveEntity, this.zpe)
+            for (const e of t) e.IsInit && this.roC(e) && EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, e, EventDefine_1.EEventName.RemoveEntity, this.zpe)
     }
     async Frt() {
         this.Urt = new Map;
@@ -81,50 +83,51 @@ class BossStatePanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     }
     qrt(t = !0) {
         var e;
-        this.Art && (e = EntitySystem_1.EntitySystem.Get(this.jvh), this.Art.Deactivate(e), t ? this.Art.Hide() : this.Art.HideWithAnim(), this.Art instanceof CommonBossStateDoubleView_1.CommonBossStateDoubleView && (this.MrC.length = 0, this.Urt.delete(2)), this.Art = void 0, ModelManager_1.ModelManager.BattleUiModel.ExploreModeData.UpdateBossState(!1), ModelManager_1.ModelManager.BattleUiModel.UpdateBossStateArea(0, !1))
+        this.Art && (e = EntitySystem_1.EntitySystem.Get(this.jvh), this.Art.Deactivate(e), t ? this.Art.Hide() : this.Art.HideWithAnim(), this.Art instanceof CommonBossStateDoubleView_1.CommonBossStateDoubleView ? (this.zrC.length = 0, this.Urt.delete(2)) : this.Art instanceof CommonBossStateMultiLayerView_1.CommonBossStateMultiLayerView && this.Urt.delete(3), this.Art = void 0, ModelManager_1.ModelManager.BattleUiModel.ExploreModeData.UpdateBossState(!1), ModelManager_1.ModelManager.BattleUiModel.UpdateBossStateArea(0, !1))
     }
     OnTickBattleChildViewPanel(t) {
-        BossStatePanel.vJe.Start(), this.RrC(), this.Art?.Tick(t), this.Prt?.Tick(t), BossStatePanel.vJe.Stop()
+        BossStatePanel.vJe.Start(), this.ioC(), this.Art?.Tick(t), this.Prt?.Tick(t), BossStatePanel.vJe.Stop()
     }
     OnChangeBossBar(t) {
-        this.Art && (this.qrt(), this.ErC()), this.jvh = t;
-        let e = this.brC()?.BossViewConfig?.BossStateViewType ?? 0;
-        var t = this.brC()?.BossViewConfig?.BossStateViewStyle ?? void 0,
-            i = (void 0 !== t && (e = 2), bossStateViewClassMap.get(Number(e)));
-        i && ((i = EntitySystem_1.EntitySystem.Get(this.jvh)) ? this.jrt(i, e, t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 17, "显示Boss状态条时找不到对应Boss实体"))
+        this.Art && (this.qrt(), this.ZrC()), this.jvh = t;
+        t = this.ooC();
+        let e = t?.BossViewConfig?.BossStateViewType ?? 0;
+        var i = t?.BossViewConfig?.BossStateViewStyle ?? void 0,
+            t = (t?.LifeMaxCustomizationId ? e = 3 : void 0 !== i && "DoubleView" === i.Type && (e = 2), bossStateViewClassMap.get(Number(e)));
+        t && ((t = EntitySystem_1.EntitySystem.Get(this.jvh)) ? this.jrt(t, e, i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 17, "显示Boss状态条时找不到对应Boss实体"))
     }
-    RrC() {
-        var t = this.wrC(); - 1 === t ? this.IsTargetExist() && (this.qrt(!1), this.ErC()) : this.jvh === t || this.IrC(this.jvh, t) || this.OnChangeBossBar(t)
+    ioC() {
+        var t = this.noC(); - 1 === t ? this.IsTargetExist() && (this.qrt(!1), this.ZrC()) : this.jvh === t || this.eoC(this.jvh, t) || this.OnChangeBossBar(t)
     }
-    IrC(t, e) {
+    eoC(t, e) {
         if (this.Art instanceof CommonBossStateDoubleView_1.CommonBossStateDoubleView) {
-            if (this.MrC.includes(t) && this.MrC.includes(e)) return !0;
+            if (this.zrC.includes(t) && this.zrC.includes(e)) return !0;
             var i = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(0),
                 s = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(0),
                 n = i?.GetSummonerId() ?? 0;
-            if (0 < n && i && s?.CustomServerEntityIds.includes(i.GetCreatureDataId())) return this.MrC.push(t, e), !0;
+            if (0 < n && i && s?.CustomServerEntityIds.includes(i.GetCreatureDataId())) return this.zrC.push(t, e), !0;
             n = s?.GetSummonerId() ?? 0;
-            if (0 < n && s && i?.CustomServerEntityIds.includes(s.GetCreatureDataId())) return this.MrC.push(t, e), !0;
-            this.MrC.length = 0
+            if (0 < n && s && i?.CustomServerEntityIds.includes(s.GetCreatureDataId())) return this.zrC.push(t, e), !0;
+            this.zrC.length = 0
         }
         return !1
     }
-    ErC() {
+    ZrC() {
         this.jvh = -1
     }
-    wrC() {
+    noC() {
         var t = Global_1.Global.BaseCharacter;
         if (!t) return -1;
-        if (0 === this.yrC.size) return -1;
+        if (0 === this.YrC.size) return -1;
         let e = -1,
             i = MathUtils_1.MathUtils.Int32Max;
-        for (const a of this.yrC) {
+        for (const a of this.YrC) {
             var s, n = EntitySystem_1.EntitySystem.Get(a);
-            n && (n = n.GetComponent(3)) && (n = n.Owner.GetSquaredDistanceTo(t), (s = this.SrC.get(a)) ? n <= s && n < i && (i = n, e = a) : n > this.wrt || (n <= this.xrt && n < i && (i = n, e = a), n > this.xrt && n <= this.wrt && -1 !== this.jvh && n < i && (i = n, e = a)))
+            n && (n = n.GetComponent(3)) && (n = n.Owner.GetSquaredDistanceTo(t), (s = this.JrC.get(a)) ? n <= s && n < i && (i = n, e = a) : n > this.wrt || (n <= this.xrt && n < i && (i = n, e = a), n > this.xrt && n <= this.wrt && -1 !== this.jvh && n < i && (i = n, e = a)))
         }
         return e
     }
-    brC() {
+    ooC() {
         if (this.jvh) return this.Qrt(this.jvh)
     }
     Qrt(t) {
@@ -133,7 +136,7 @@ class BossStatePanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     IsTargetExist() {
         return -1 !== this.jvh
     }
-    LrC(t) {
+    roC(t) {
         if (!t?.Valid) return !1;
         var e = t.Entity.GetComponent(0);
         if (!e) return !1;
@@ -141,7 +144,7 @@ class BossStatePanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         if (!e) return !1;
         let i = 0;
         var e = e.BossViewConfig;
-        return 0 !== (i = e ? e.BossStateViewType : i) && !this.yrC.has(t.Id) && (this.yrC.add(t.Id), e?.ShowDistance && (e = e.ShowDistance * e.ShowDistance, this.SrC.set(t.Id, e)), !0)
+        return 0 !== (i = e ? e.BossStateViewType : i) && !this.YrC.has(t.Id) && (this.YrC.add(t.Id), e?.ShowDistance && (e = e.ShowDistance * e.ShowDistance, this.JrC.set(t.Id, e)), !0)
     }
     AddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnBuffAddUITexture, this.AQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMergeHeadStateVisibleChanged, this.Nrt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMergeHeadStateHealthChanged, this.Ort), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TextLanguageChange, this.OnLanguageChange), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GmHideMissionAndBossName, this.cF_)
@@ -150,7 +153,7 @@ class BossStatePanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnBuffAddUITexture, this.AQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMergeHeadStateVisibleChanged, this.Nrt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMergeHeadStateHealthChanged, this.Ort), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TextLanguageChange, this.OnLanguageChange), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GmHideMissionAndBossName, this.cF_)
     }
     OnCreateEntity(t) {
-        t && this.LrC(t) && EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t, EventDefine_1.EEventName.RemoveEntity, this.zpe)
+        t && this.roC(t) && EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t, EventDefine_1.EEventName.RemoveEntity, this.zpe)
     }
     GetUiActorForGuide() {
         return this.Art?.GetRootActor()

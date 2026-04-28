@@ -36,11 +36,11 @@ let PawnSensoryComponent = class PawnSensoryComponent extends EntityComponent_1.
         this.Uhn !== t && (this.Uhn = t)
     }
     OnTick(t) {
-        this.Hte && this.Ahn && 0 !== this.Ahn.SensoryInfoType && (this.Ahn.Tick(t), this.Phn += t, this.Phn < TICK_INTERVAL_TIME || (this.Phn = 0, this.Ioe && (this.Wnr.Equals(this.Hte.ActorLocationProxy) || this.Wnr.DeepCopy(this.Hte.ActorLocationProxy), ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(this.Hte.ActorLocationProxy, this.Uhn, 255, this.Ioe), this.Ahn.HandleEntities(this.Ioe, this.Hte.ActorLocationProxy, this.Entity.Id))))
+        this.Hte && this.Ahn && 0 !== this.Ahn.SensoryInfoType && (this.Ahn.Tick(t), this.Phn += t, this.Phn < TICK_INTERVAL_TIME || (this.Phn = 0, this.Ioe && (this.Wnr.Equals(this.Hte.ActorLocationProxy) || this.Wnr.DeepCopy(this.Hte.ActorLocationProxy), ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(this.Hte.ActorLocationProxy, this.Uhn, 511, this.Ioe), this.Ahn.HandleEntities(this.Ioe, this.Hte.ActorLocationProxy, this.Entity.Id))))
     }
     OnClear() {
         return this.Ioe.length = 0, this.Ahn?.Clear(), !0
     }
 };
-PawnSensoryComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(131)], PawnSensoryComponent), exports.PawnSensoryComponent = PawnSensoryComponent;
+PawnSensoryComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(133)], PawnSensoryComponent), exports.PawnSensoryComponent = PawnSensoryComponent;
 //# sourceMappingURL=PawnSensoryComponent.js.map

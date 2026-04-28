@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.PostAudioEventCommand = exports.ChangeRoleColorCommand = exports.ShowFloatEffCommand = exports.ShowLeftMsgCommand = exports.ModifyEnergyGetRateCommand = exports.ModifyAddScoreRateCommand = exports.ModifyDropPoolTimeIntervalCommand = exports.ModifyRoleSpeedCommand = exports.MoveRoleCommand = exports.ConvertDropItemCommand = exports.AddShieldCommand = exports.AddTimeCommand = exports.CrazyModeCommand = exports.AddScoreCommand = exports.FullEnergyCommand = exports.AddEnergyCommand = exports.SpawnDropItemCommand = void 0;
+}), exports.SetInputEnabledCommand = exports.PlayFlowCommand = exports.PostAudioEventCommand = exports.ChangeRoleColorCommand = exports.ShowFloatEffCommand = exports.ShowLeftMsgCommand = exports.ModifyEnergyGetRateCommand = exports.ModifyAddScoreRateCommand = exports.ModifyDropPoolTimeIntervalCommand = exports.ModifyRoleSpeedCommand = exports.MoveRoleCommand = exports.ConvertDropItemCommand = exports.AddShieldCommand = exports.AddTimeCommand = exports.CrazyModeCommand = exports.AddScoreCommand = exports.FullEnergyCommand = exports.AddEnergyCommand = exports.SpawnDropItemCommand = void 0;
 const AudioSystem_1 = require("../../../../../../../Core/Audio/AudioSystem"),
     Log_1 = require("../../../../../../../Core/Common/Log");
 class SpawnDropItemCommand {
@@ -60,21 +60,21 @@ class MoveRoleCommand {
 exports.MoveRoleCommand = MoveRoleCommand;
 class ModifyRoleSpeedCommand {
     Execute(o, e) {
-        var t, r = o.GetLogicContext().GetGameplayRoleMgr().GetRole()?.GetSpeedAttr();
-        r ? (t = (o = o.GetLogicContext().GetGameplayModifierMgr()).AddModifierToAttr(r, e.Type, e.Value, e.Duration), "Skill" === e.Source && o.AddSkillModifier(r, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DropCatch", 87, "执行指令:ModifyRoleSpeed", ["Type", e.Type], ["Value", e.Value], ["Duration", e.Duration], ["Source", e.Source])) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "角色速度属性不存在")
+        var t, a = o.GetLogicContext().GetGameplayRoleMgr().GetRole()?.GetSpeedAttr();
+        a ? (t = (o = o.GetLogicContext().GetGameplayModifierMgr()).AddModifierToAttr(a, e.Type, e.Value, e.Duration), "Skill" === e.Source && o.AddSkillModifier(a, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DropCatch", 87, "执行指令:ModifyRoleSpeed", ["Type", e.Type], ["Value", e.Value], ["Duration", e.Duration], ["Source", e.Source])) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "角色速度属性不存在")
     }
 }
 exports.ModifyRoleSpeedCommand = ModifyRoleSpeedCommand;
 class ModifyDropPoolTimeIntervalCommand {
     Execute(o, e) {
-        for (const a of e.Modifiers)
-            if (void 0 === a.PoolId)
+        for (const r of e.Modifiers)
+            if (void 0 === r.PoolId)
                 for (const d of o.GetLogicContext().GetGameplayDropItemMgr().GetDropPools().values()) {
                     var t = d.SpawnTimeInterval;
-                    t ? o.GetLogicContext().GetGameplayModifierMgr().AddModifierToAttr(t, a.Type, a.Value, a.Duration) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "掉落池时间间隔属性不存在", ["PoolId", a.PoolId])
+                    t ? o.GetLogicContext().GetGameplayModifierMgr().AddModifierToAttr(t, r.Type, r.Value, r.Duration) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "掉落池时间间隔属性不存在", ["PoolId", r.PoolId])
                 } else {
-                    var r = o.GetLogicContext().GetGameplayDropItemMgr().GetSpawnTimeIntervalAttrByPoolId(a.PoolId);
-                    r ? o.GetLogicContext().GetGameplayModifierMgr().AddModifierToAttr(r, a.Type, a.Value, a.Duration) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "掉落池时间间隔属性不存在", ["PoolId", a.PoolId])
+                    var a = o.GetLogicContext().GetGameplayDropItemMgr().GetSpawnTimeIntervalAttrByPoolId(r.PoolId);
+                    a ? o.GetLogicContext().GetGameplayModifierMgr().AddModifierToAttr(a, r.Type, r.Value, r.Duration) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "掉落池时间间隔属性不存在", ["PoolId", r.PoolId])
                 }
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("DropCatch", 87, "执行指令:ModifyDropPoolTimeInterval", ["Modifiers", JSON.stringify(e.Modifiers)])
     }
@@ -84,8 +84,8 @@ class ModifyAddScoreRateCommand {
     Execute(o, e) {
         var t = o.GetLogicContext().GetAddScoreRateAttr(),
             o = o.GetLogicContext().GetGameplayModifierMgr(),
-            r = o.AddModifierToAttr(t, e.Type, e.Value, e.Duration);
-        "Skill" === e.Source && o.AddSkillModifier(t, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DropCatch", 87, "执行指令:ModifyAddScoreRate", ["Type", e.Type], ["Value", e.Value], ["Duration", e.Duration], ["Source", e.Source])
+            a = o.AddModifierToAttr(t, e.Type, e.Value, e.Duration);
+        "Skill" === e.Source && o.AddSkillModifier(t, a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DropCatch", 87, "执行指令:ModifyAddScoreRate", ["Type", e.Type], ["Value", e.Value], ["Duration", e.Duration], ["Source", e.Source])
     }
 }
 exports.ModifyAddScoreRateCommand = ModifyAddScoreRateCommand;
@@ -125,4 +125,16 @@ class PostAudioEventCommand {
     }
 }
 exports.PostAudioEventCommand = PostAudioEventCommand;
+class PlayFlowCommand {
+    Execute(o, e) {
+        o.GetLogicContext().GetProxy().PlayFlow(e.FlowId.split(",")), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DropCatch", 87, "执行指令:PlayFlow", ["FlowId", e.FlowId])
+    }
+}
+exports.PlayFlowCommand = PlayFlowCommand;
+class SetInputEnabledCommand {
+    Execute(o, e) {
+        o.GetLogicContext().GetProxy().GetGameplayView()?.GetJoystickView()?.SetInputEnabled(e.Enabled), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DropCatch", 87, "执行指令:SetInputEnabled", ["Enabled", e.Enabled])
+    }
+}
+exports.SetInputEnabledCommand = SetInputEnabledCommand;
 //# sourceMappingURL=DropCatchGameplayCommand.js.map

@@ -24,7 +24,7 @@ class TsTaskFindNearestInteractiveTarget extends TsTaskAbortImmediatelyBase_1.de
         this.InitTsVariables(), t instanceof TsAiController_1.default && (this.TmpHandles || (this.TmpHandles = []), t = t.AiController.CharActorComp, this.NowLocation = t.ActorLocationProxy, r = t.Entity.Id, t = this.GetNearestInteractiveEntity(t, this.TsSearchRange)) ? (ControllerHolder_1.ControllerHolder.BlackboardController.SetEntityIdByEntity(r, this.TsSaveTargetBlackboardKey, t), this.FinishExecute(!0)) : this.FinishExecute(!1)
     }
     GetNearestInteractiveEntity(e, t) {
-        ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(this.NowLocation, this.TsSearchRange, 255, this.TmpHandles);
+        ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(this.NowLocation, this.TsSearchRange, 511, this.TmpHandles);
         let r = Number.MAX_VALUE,
             s = void 0;
         for (const o of this.TmpHandles)
@@ -39,7 +39,7 @@ class TsTaskFindNearestInteractiveTarget extends TsTaskAbortImmediatelyBase_1.de
                     default:
                         t = !1
                 }
-                t && i.Entity.GetComponent(113)?.IsInit && (i = Vector_1.Vector.Dist(e.ActorLocationProxy, i.ActorLocationProxy)) < r && (r = i, s = o.Id)
+                t && i.Entity.GetComponent(115)?.IsInit && (i = Vector_1.Vector.Dist(e.ActorLocationProxy, i.ActorLocationProxy)) < r && (r = i, s = o.Id)
             } return s
     }
 }

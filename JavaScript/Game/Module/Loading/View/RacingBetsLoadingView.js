@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.RacingBetsLoadingView = void 0;
 const UE = require("ue"),
+    GameAudioController_1 = require("../../Audio/GameAudioController"),
     LoadingViewBase_1 = require("./LoadingViewBase");
 class RacingBetsLoadingView extends LoadingViewBase_1.LoadingViewBase {
     constructor() {
@@ -10,6 +11,12 @@ class RacingBetsLoadingView extends LoadingViewBase_1.LoadingViewBase {
     }
     OnStart() {
         super.OnStart(), this.wt1 = this.GetItem(1)?.Width ?? 0
+    }
+    OnBeforeShow() {
+        GameAudioController_1.GameAudioController.UpdateLoadingType(1)
+    }
+    OnBeforeHide() {
+        GameAudioController_1.GameAudioController.UpdateLoadingType(void 0)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [

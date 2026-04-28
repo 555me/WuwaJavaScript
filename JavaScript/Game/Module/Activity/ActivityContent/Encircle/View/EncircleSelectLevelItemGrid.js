@@ -16,13 +16,13 @@ const UE = require("ue"),
     LOCK_COLOR = "C2D1DD";
 class EncircleSelectLevelItemGrid extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.m_i = void 0, this.Xy = 0, this.jFe = !1, this.D4g = !1, this.sKe = TickSystem_1.TickSystem.InvalidId, this.X6g = void 0, this.FTg = i => {
+        super(...arguments), this.m_i = void 0, this.Xy = 0, this.jFe = !1, this.n5g = !1, this.sKe = TickSystem_1.TickSystem.InvalidId, this.cVg = void 0, this.FTg = i => {
             this.m_i && this.RefreshView(this.m_i)
         }, this.Qbg = () => {
             var i;
-            if (this.jFe) return this.D4g ? (i = {
+            if (this.jFe) return this.n5g ? (i = {
                 GroupId: this.m_i.GroupId
-            }, void UiManager_1.UiManager.OpenView("EncircleLevelDetailView", i)) : (i = ConfigManager_1.ConfigManager.ActivityEncircleConfig.GetEncircleChallengeConfig(this.X6g.Challenges[0]), (i = ConfigManager_1.ConfigManager.ActivityEncircleConfig.GetEncircleChallengeConfig(i.PreId)) ? (i = i.LevelTitle, i = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(i, i), void ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Encirle_DifficultyLockTips_Text", i)) : void 0);
+            }, void UiManager_1.UiManager.OpenView("EncircleLevelDetailView", i)) : (i = ConfigManager_1.ConfigManager.ActivityEncircleConfig.GetEncircleChallengeConfig(this.cVg.Challenges[0]), (i = ConfigManager_1.ConfigManager.ActivityEncircleConfig.GetEncircleChallengeConfig(i.PreId)) ? (i = i.LevelTitle, i = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(i, i), void ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Encirle_DifficultyLockTips_Text", i)) : void 0);
             ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Encirle_LevelLockTips_Text")
         }, this.RefreshTimeTick = i => {
             this.Kbg()
@@ -62,22 +62,22 @@ class EncircleSelectLevelItemGrid extends GridProxyAbstract_1.GridProxyAbstract 
         this.sKe !== TickSystem_1.TickSystem.InvalidId && TickSystem_1.TickSystem.Resume(this.sKe)
     }
     RefreshView(i) {
-        this.m_i = i, this.X6g = ConfigManager_1.ConfigManager.ActivityEncircleConfig.GetEncircleGroup(this.m_i.GroupId), this.Kbg(), this.Pqe(), this.wbg(), this._Ge()
+        this.m_i = i, this.cVg = ConfigManager_1.ConfigManager.ActivityEncircleConfig.GetEncircleGroup(this.m_i.GroupId), this.Kbg(), this.Pqe(), this.wbg(), this._Ge()
     }
     Kbg() {
         var i = ActivityEncircleController_1.ActivityEncircleController.GetEncircleData();
-        i && (this.jFe = i.CheckChallengeIsOpen(this.X6g.Challenges[0]), this.D4g = i.CheckPreChallengeComplete(this.X6g.Challenges[0]), this.GetItem(1)?.SetUIActive(this.jFe && this.D4g), this.GetItem(2)?.SetUIActive(!this.jFe || !this.D4g), this.GetItem(5)?.SetUIActive(!this.jFe), this.GetSprite(11)?.SetUIActive(this.jFe), this.jFe || this.GetText(6)?.SetText(i.GetUnlockDesc(this.X6g.Challenges[0])), this.jFe && this.D4g ? (this.GetText(4)?.SetColor(UE.Color.FromHex(NORMAL_COLOR)), this.GetSprite(11)?.SetColor(UE.Color.FromHex(NORMAL_COLOR))) : (this.GetText(4)?.SetColor(UE.Color.FromHex(LOCK_COLOR)), this.GetSprite(11)?.SetColor(UE.Color.FromHex(LOCK_COLOR))))
+        i && (this.jFe = i.CheckChallengeIsOpen(this.cVg.Challenges[0]), this.n5g = i.CheckPreChallengeComplete(this.cVg.Challenges[0]), this.GetItem(1)?.SetUIActive(this.jFe && this.n5g), this.GetItem(2)?.SetUIActive(!this.jFe || !this.n5g), this.GetItem(5)?.SetUIActive(!this.jFe), this.GetSprite(11)?.SetUIActive(this.jFe), this.jFe || this.GetText(6)?.SetText(i.GetUnlockDesc(this.cVg.Challenges[0])), this.jFe && this.n5g ? (this.GetText(4)?.SetColor(UE.Color.FromHex(NORMAL_COLOR)), this.GetSprite(11)?.SetColor(UE.Color.FromHex(NORMAL_COLOR))) : (this.GetText(4)?.SetColor(UE.Color.FromHex(LOCK_COLOR)), this.GetSprite(11)?.SetColor(UE.Color.FromHex(LOCK_COLOR))))
     }
     _Ge() {
         var i = ActivityEncircleController_1.ActivityEncircleController.GetEncircleData();
-        i && (i = i.CheckGroupRedPointShow(this.X6g.Id), this.GetItem(10)?.SetUIActive(i))
+        i && (i = i.CheckGroupRedPointShow(this.cVg.Id), this.GetItem(10)?.SetUIActive(i))
     }
     Pqe() {
-        this.GetArtText(3)?.SetText((this.Xy + 1).toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), this.X6g.LevelTitle)
+        this.GetArtText(3)?.SetText((this.Xy + 1).toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), this.cVg.LevelTitle)
     }
     wbg() {
         var i, t = ActivityEncircleController_1.ActivityEncircleController.GetEncircleData();
-        t && (i = t.CheckChallengeComplete(this.X6g.Challenges[0]), this.GetItem(7)?.SetUIActive(i), i = t.CheckChallengeComplete(this.X6g.Challenges[1]), this.GetItem(8)?.SetUIActive(i), this.GetItem(9)?.SetUIActive(i))
+        t && (i = t.CheckChallengeComplete(this.cVg.Challenges[0]), this.GetItem(7)?.SetUIActive(i), i = t.CheckChallengeComplete(this.cVg.Challenges[1]), this.GetItem(8)?.SetUIActive(i), this.GetItem(9)?.SetUIActive(i))
     }
     SetIndex(i) {
         this.Xy = i

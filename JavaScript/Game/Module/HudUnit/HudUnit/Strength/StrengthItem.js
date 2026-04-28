@@ -299,7 +299,7 @@ class StrengthItem extends StrengthItemBase_1.StrengthItemBase {
     }
     Buc() {
         var t;
-        this.wuc && (t = this.RoleData?.EntityHandle?.Entity?.GetComponent(67)) && (this.$Sc ? this.kuc(2, 1) : (t = t.GetAutoMovingConfig(), (t = Math.max(0, t.GetDuration() - t.GetCurrentTime())) > this.HSc ? this.kuc(0, 0) : (t = 1 - t / this.HSc, this.kuc(1, t))))
+        this.wuc && (t = this.RoleData?.EntityHandle?.Entity?.GetComponent(69)) && (this.$Sc ? this.kuc(2, 1) : (t = t.GetAutoMovingConfig(), (t = Math.max(0, t.GetDuration() - t.GetCurrentTime())) > this.HSc ? this.kuc(0, 0) : (t = 1 - t / this.HSc, this.kuc(1, t))))
     }
     kuc(t, i = 0) {
         this.Ruc && (this.Auc === t ? 1 === this.Auc && this.Ruc.SetPercent(i) : (this.Auc = t, this.Ruc.SetVisible(0 !== t), this.Ruc.SetPercent(i), 2 === t ? this.Ruc.SetChangeColor(!0) : this.Ruc.SetChangeColor(!1)))

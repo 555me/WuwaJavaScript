@@ -25,13 +25,13 @@ class DropCatchGameplayRoleFxView extends UiPanelBase_1.UiPanelBase {
         this.ResetView(), this.uGo = (0, puerts_1.toManualReleaseDelegate)(this.YFo)
     }
     PlayShield() {
-        this.GetUiNiagara(0)?.SetUIActive(!0), this.WSC(0, 1, TWEENTIME, 12)
+        this.GetUiNiagara(0)?.SetUIActive(!0), this.gxC(0, 1, TWEENTIME, 12)
     }
     PlayAdd() {
         this.GetUiNiagara(1)?.SetUIActive(!0), this.GetUiNiagara(1)?.ActivateSystem(!0)
     }
     PlayShieldEnd() {
-        this.WSC(1, 0, TWEENTIME, 12, () => {
+        this.gxC(1, 0, TWEENTIME, 12, () => {
             this.GetUiNiagara(0)?.SetUIActive(!1)
         })
     }
@@ -41,16 +41,16 @@ class DropCatchGameplayRoleFxView extends UiPanelBase_1.UiPanelBase {
     HideSpeedUp() {
         this.GetUiNiagara(3)?.SetUIActive(!1)
     }
-    WSC(e, t, i, s, h) {
-        this.KSC(), this.Jna = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World, this.uGo, e, t, i, 0, s), this.Jna.OnCompleteCallBack.Bind(() => {
+    gxC(e, t, i, s, h) {
+        this.fxC(), this.Jna = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World, this.uGo, e, t, i, 0, s), this.Jna.OnCompleteCallBack.Bind(() => {
             h?.()
         })
     }
-    KSC() {
+    fxC() {
         this.Jna && (this.Jna.Kill(), this.Jna = void 0)
     }
     OnBeforeDestroy() {
-        this.KSC(), (0, puerts_1.releaseManualReleaseDelegate)(this.YFo)
+        this.fxC(), (0, puerts_1.releaseManualReleaseDelegate)(this.YFo)
     }
     ResetView() {
         this.GetUiNiagara(0)?.SetUIActive(!1), this.GetUiNiagara(1)?.SetUIActive(!1), this.GetUiNiagara(2)?.SetUIActive(!1), this.GetUiNiagara(3)?.SetUIActive(!1)

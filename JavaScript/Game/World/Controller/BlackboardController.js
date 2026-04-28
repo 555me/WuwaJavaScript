@@ -16,14 +16,14 @@ const Log_1 = require("../../../Core/Common/Log"),
     BlackboardMap_1 = require("../Define/BlackboardMap");
 class BlackboardController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return Net_1.Net.Register(24193, BlackboardController.g0r), Net_1.Net.Register(24379, BlackboardController.f0r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveCreatureDataComponentCache, this.p0r), !0
+        return Net_1.Net.Register(15061, BlackboardController.g0r), Net_1.Net.Register(27653, BlackboardController.f0r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveCreatureDataComponentCache, this.p0r), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(24193), Net_1.Net.UnRegister(24379), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveCreatureDataComponentCache, this.p0r), !0
+        return Net_1.Net.UnRegister(15061), Net_1.Net.UnRegister(27653), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveCreatureDataComponentCache, this.p0r), !0
     }
     static v0r(t) {
         var o = Protocol_1.Aki.Protocol.OJn.create();
-        o.C6n = t, Net_1.Net.Call(29784, o, t => {})
+        o.C6n = t, Net_1.Net.Call(26748, o, t => {})
     }
     static M0r(t, o) {
         var r;

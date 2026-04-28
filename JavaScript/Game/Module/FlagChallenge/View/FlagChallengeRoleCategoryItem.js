@@ -22,7 +22,7 @@ class FlagChallengeRoleCategoryItem extends GridProxyAbstract_1.GridProxyAbstrac
             return e.SetOnSelectRole(this.b5t), e.SetCanSelectRole(this.nJf), e
         }, this.nJf = (e, t) => !this.Pe || !this.Pe.CanSelectRole || this.Pe.CanSelectRole(e, t), this.b5t = (e, t) => {
             this.Pe && this.Pe.OnSelectRole && this.Pe.OnSelectRole(e, t), this.tFe.RefreshWithoutDataSync()
-        }, this.mmC = t => {
+        }, this.fCC = t => {
             this.Pe && this.Pe.RoleList && this.Pe.RoleList.find(e => e.GetDataId() === t) && this.tFe.RefreshWithoutDataSync()
         }
     }
@@ -35,10 +35,10 @@ class FlagChallengeRoleCategoryItem extends GridProxyAbstract_1.GridProxyAbstrac
     }
     OnStart() {
         var e = this.GetGridLayout(1);
-        this.tFe = new GenericLayout_1.GenericLayout(e, this.uyi), this.Xva = e.GetOwner().GetComponentByClass(UE.UIInturnAnimController.StaticClass()), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeRoleSelectCategoryUpdate, this.mmC)
+        this.tFe = new GenericLayout_1.GenericLayout(e, this.uyi), this.Xva = e.GetOwner().GetComponentByClass(UE.UIInturnAnimController.StaticClass()), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeRoleSelectCategoryUpdate, this.fCC)
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeRoleSelectCategoryUpdate, this.mmC)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeRoleSelectCategoryUpdate, this.fCC)
     }
     Refresh(e, t, i) {
         this.Pe = e;

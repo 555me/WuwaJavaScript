@@ -13,11 +13,11 @@ const UE = require("ue"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiTabViewBase_1 = require("../../../Ui/Base/UiTabViewBase"),
     TabComponent_1 = require("../../Common/TabComponent/TabComponent"),
+    LogReportDefine_1 = require("../../LogReport/LogReportDefine"),
     LoopScrollView_1 = require("../../Util/ScrollView/LoopScrollView"),
     PayShopGoods_1 = require("../PayShopData/PayShopGoods"),
     PayShopItem_1 = require("./TabItem/PayShopItem"),
     PayShopSwitchItem_1 = require("./TabItem/PayShopSwitchItem"),
-    LogReportDefine_1 = require("../../LogReport/LogReportDefine"),
     TIMEGAP = 1e3;
 class DiscountShopView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
@@ -97,7 +97,7 @@ class DiscountShopView extends UiTabViewBase_1.UiTabViewBase {
     }
     TryRefreshTabs() {
         var e = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabIdList(this.CurrentShopId);
-        this.CurTabNum !== e.length && (e = e.findIndex(e => e === this.CurTabNum), this.UpdateTabs(-1 === e ? 0 : e))
+        this.CurTabNum !== e.length && (e = e.findIndex(e => e === this.CurrentSelectTabId), this.UpdateTabs(-1 === e ? 0 : e))
     }
     UpdateTabs(i) {
         const s = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabIdList(this.CurrentShopId);

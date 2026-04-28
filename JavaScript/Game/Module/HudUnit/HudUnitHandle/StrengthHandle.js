@@ -10,6 +10,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     StrengthUnit_1 = require("../HudUnit/StrengthUnit"),
     HudUnitHandleBase_1 = require("./HudUnitHandleBase"),
     flyTag = -2027866845,
+    motorcycleFlyTag = 1528726395,
     motorcycleTag = 346080557,
     mechanicalTag = 225676701;
 class StrengthHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
@@ -18,15 +19,20 @@ class StrengthHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
             StrengthHandle.kQe.Start();
             var t = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData();
             this.X9e ? this.HDr(this.X9e) : this.vni.SetVisible(!0), this.c$e(t), this.vni && (this.vni.RefreshRoleData(t), this.zAl(t)), StrengthHandle.kQe.Stop()
-        }, this.zpe = (t, e) => {
-            this.HDr(e)
-        }, this.UWi = (t, e) => {
-            var i;
-            this.vni && (i = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData(), this.zAl(i))
-        }, this.VQ_ = (t, e) => {
-            this.vni && this.vni.SetVisible(!e, 1)
-        }, this.gHg = (t, e) => {
-            this.vni && this.vni.SetFirstPersonState(e)
+        }, this.zpe = (t, i) => {
+            this.HDr(i)
+        }, this.UWi = (t, i) => {
+            var e;
+            this.vni && (e = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData(), this.zAl(e), t === motorcycleTag) && (this.vni.SetDriving(i), i || (this.vni.UpdateMotorBarState(!1), this.vni.SetStandardBarMode(!0, !0), this.vni.SwapPlace(!1)))
+        }, this.VQ_ = (t, i) => {
+            this.vni && this.vni.SetVisible(!i, 1)
+        }, this.jHg = (t, i) => {
+            this.vni && this.vni.SetFirstPersonState(i)
+        }, this.A_p = (t, i) => {
+            this.vni && this.vni.SetOverShoulderState(i)
+        }, this.qop = (t, i) => {
+            var e;
+            i && (e = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData(), this.zAl(e)), this.vni && this.vni.UpdateMotorBarState(i)
         }
     }
     OnInitialize() {
@@ -48,23 +54,23 @@ class StrengthHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
         this.m$e(t), this.Rni = 0, this.X9e = void 0
     }
     c$e(t) {
-        var e;
-        t && (e = t.EntityHandle.Id, this.Rni !== e) && (this.Rni = e, this.X9e = t.EntityHandle, EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t.EntityHandle, EventDefine_1.EEventName.RemoveEntity, this.zpe), e = t.GameplayTagComponent) && (this.mdt(e, flyTag, this.UWi), this.mdt(e, motorcycleTag, this.UWi), this.mdt(e, mechanicalTag, this.UWi), this.mdt(e, -689911122, this.VQ_, !0), this.mdt(e, 591434694, this.gHg, !0))
+        var i;
+        t && (i = t.EntityHandle.Id, this.Rni !== i) && (this.Rni = i, this.X9e = t.EntityHandle, EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t.EntityHandle, EventDefine_1.EEventName.RemoveEntity, this.zpe), i = t.GameplayTagComponent) && (this.mdt(i, flyTag, this.UWi), this.mdt(i, motorcycleTag, this.UWi), this.mdt(i, mechanicalTag, this.UWi), this.mdt(i, -689911122, this.VQ_, !0), this.mdt(i, 591434694, this.jHg, !0), this.mdt(i, -967083046, this.A_p, !0), this.mdt(i, motorcycleFlyTag, this.qop, !0), this.vni?.SetDriving(i.HasTag(motorcycleTag)))
     }
     m$e(t) {
         if (t?.Valid && this.Rni === t.Id) {
             EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, t, EventDefine_1.EEventName.RemoveEntity, this.zpe);
-            for (const e of this.ldt) e.EndTask();
+            for (const i of this.ldt) i.EndTask();
             this.ldt.length = 0
         }
     }
-    mdt(t, e, i, s = !1) {
-        s && t.HasTag(e) && i(e, !0);
-        s = t.ListenForTagAddOrRemove(e, i, StrengthHandle.SYe);
+    mdt(t, i, e, s = !1) {
+        s && t.HasTag(i) && e(i, !0);
+        s = t.ListenForTagAddOrRemove(i, e, StrengthHandle.SYe);
         s && this.ldt.push(s)
     }
     zAl(t) {
-        this.vni && (t = t?.GameplayTagComponent) && (t.HasTag(mechanicalTag) ? (this.vni.AddStrengthItem(4, 2), this.vni.SetStandardBarMode(!1), this.vni.SwapPlace(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 96, "增加Aimisi机甲体力条")) : this.vni.SetStandardBarMode(!0), t.HasTag(flyTag) ? (this.vni.AddStrengthItem(2, 1), this.vni.SwapPlace(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "增加飞行体力条")) : t.HasTag(motorcycleTag) ? (this.vni.AddStrengthItem(3, 1), this.vni.SwapPlace(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "增加摩托车体力条")) : this.vni.SwapPlace(!1))
+        this.vni && (t = t?.GameplayTagComponent) && (t.HasTag(mechanicalTag) ? (this.vni.AddStrengthItem(5, 2), this.vni.SetStandardBarMode(!1), this.vni.SwapPlace(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 96, "增加Aimisi机甲体力条")) : this.vni.SetStandardBarMode(!0), t.HasTag(flyTag) ? (this.vni.AddStrengthItem(2, 1), this.vni.SwapPlace(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "增加飞行体力条")) : (t.HasTag(motorcycleFlyTag) && (this.vni.AddStrengthItem(3, 3), this.vni.SwapPlace(!0), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("HudUnit", 96, "增加摩托车飞行体力条"), t.HasTag(motorcycleTag) ? (this.vni.AddStrengthItem(4, 1), this.vni.SwapPlace(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "增加摩托车体力条")) : this.vni.SwapPlace(!1)))
     }
 }(exports.StrengthHandle = StrengthHandle).kQe = Stats_1.Stat.Create("[ChangeRole]StrengthHandle"), StrengthHandle.SYe = Stats_1.Stat.Create("[StrengthHandle]ListenTag");
 //# sourceMappingURL=StrengthHandle.js.map

@@ -10,10 +10,10 @@ const ControllerBase_1 = require("../../../Core/Framework/ControllerBase"),
     VisibleStateUtil_1 = require("../BattleUi/VisibleStateUtil");
 class SkillCdController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return Net_1.Net.Register(15539, this.uQe), Net_1.Net.Register(21463, this.cQe), !0
+        return Net_1.Net.Register(23693, this.uQe), Net_1.Net.Register(20429, this.cQe), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(15539), Net_1.Net.UnRegister(21463), !0
+        return Net_1.Net.UnRegister(23693), Net_1.Net.UnRegister(20429), !0
     }
     static OnTick(e) {}
     static Pause(e, t) {

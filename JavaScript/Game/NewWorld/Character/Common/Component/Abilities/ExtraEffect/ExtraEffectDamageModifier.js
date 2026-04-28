@@ -33,7 +33,7 @@ class DamageModifier extends ExtraEffectSnapModifier_1.ModifierCalculator {
         var r = e.Attacker.OwnerBuffComponent,
             s = e.Target.OwnerBuffComponent,
             s = this.Rhf(s, r, t),
-            a = FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(212),
+            a = FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(214),
             a = this.Rhf(a, r, t),
             r = this.whf(s, a);
         return r && 0 <= (t = r.Execute(e, i)) ? t : i

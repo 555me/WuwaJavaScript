@@ -12,15 +12,14 @@ class TowerCostItem extends UiPanelBase_1.UiPanelBase {
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
             [0, UE.UIText],
-            [1, UE.UIItem],
-            [2, UE.UIItem]
+            [1, UE.UIItem]
         ]
     }
     Update(e) {
         var t = this.GetText(0),
             a = (t.SetText("" + e), e >= TowerData_1.HIGH_COST),
             a = a ? TowerData_1.highColor : 0 === e ? TowerData_1.noneColor : TowerData_1.lowColor;
-        t.SetColor(a), this.GetItem(1).SetColor(a), this.GetItem(2).SetColor(a)
+        t.SetColor(a), this.GetItem(1).SetColor(a)
     }
 }
 exports.TowerCostItem = TowerCostItem;

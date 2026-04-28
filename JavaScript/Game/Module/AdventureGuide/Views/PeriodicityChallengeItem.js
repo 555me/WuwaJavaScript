@@ -46,7 +46,7 @@ class PeriodicityChallengeItem extends GridProxyAbstract_1.GridProxyAbstract {
 exports.PeriodicityChallengeItem = PeriodicityChallengeItem;
 class PeriodicityChallengeTitleItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.E9 = 0, this.T8e = void 0, this.YVe = () => {
+        super(...arguments), this.Pe = void 0, this.E9 = 0, this.T8e = void 0, this.Yfp = void 0, this.YVe = () => {
             return new NewSoundDetectRewardItem_1.NewSoundDetectRewardItem
         }
     }
@@ -84,8 +84,8 @@ class PeriodicityChallengeTitleItem extends UiPanelBase_1.UiPanelBase {
     jqe() {
         var e = new Array,
             i = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetShowReward(this.Pe.Conf.ShowRewardMap);
-        if (i) {
-            for (const r of i.keys()) {
+        if (i && !this.zfp(this.Yfp, i)) {
+            for (const r of (this.Yfp = i).keys()) {
                 var t = [{
                     IncId: 0,
                     ItemId: r
@@ -100,13 +100,20 @@ class PeriodicityChallengeTitleItem extends UiPanelBase_1.UiPanelBase {
             })
         }
     }
+    zfp(e, i) {
+        if (!e || !i) return e === i;
+        if (e.size !== i.size) return !1;
+        for (var [t, r] of e)
+            if (!i.has(t) || i.get(t) !== r) return !1;
+        return !0
+    }
     Bam() {
         return 3 === this.E9 || 6 === this.E9 || 7 === this.E9 || 8 === this.E9 || 9 === this.E9
     }
 }
 class PeriodicityChallengeDetectionItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.E9 = 0, this.Oam = void 0, this.Gam = void 0, this.Fam = void 0, this.auC = void 0, this.Nam = () => {
+        super(...arguments), this.Pe = void 0, this.E9 = 0, this.Oam = void 0, this.Gam = void 0, this.Fam = void 0, this.IcC = void 0, this.Nam = () => {
             return new TowerItem
         }, this.Vam = () => {
             return new ShipTowerItem
@@ -158,7 +165,9 @@ class PeriodicityChallengeDetectionItem extends UiPanelBase_1.UiPanelBase {
             [15, UE.UIItem],
             [16, UE.UIItem],
             [17, UE.UIButtonComponent],
-            [18, UE.UIItem]
+            [18, UE.UIItem],
+            [19, UE.UITexture],
+            [20, UE.UIText]
         ], this.BtnBindInfo = [
             [5, this.kQa],
             [17, this.ru_]
@@ -166,7 +175,7 @@ class PeriodicityChallengeDetectionItem extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e = [];
-        this.Fam = new ShipTowerItem, e.push(this.Fam.CreateByActorAsync(this.GetItem(16).GetOwner())), this.auC = new WheelTowerInfoPanel_1.WheelTowerInfoPanel, e.push(this.auC.CreateThenShowByActorAsync(this.GetItem(18).GetOwner())), await Promise.all(e)
+        this.Fam = new ShipTowerItem, e.push(this.Fam.CreateByActorAsync(this.GetItem(16).GetOwner())), this.IcC = new WheelTowerInfoPanel_1.WheelTowerInfoPanel, e.push(this.IcC.CreateThenShowByActorAsync(this.GetItem(18).GetOwner())), await Promise.all(e)
     }
     OnStart() {
         this.GetItem(4).SetUIActive(!1), this.GetItem(8).SetUIActive(!1), this.GetSprite(2).SetUIActive(!1), this.Oam = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(7), this.Nam), this.Gam = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(13), this.Vam)
@@ -175,8 +184,9 @@ class PeriodicityChallengeDetectionItem extends UiPanelBase_1.UiPanelBase {
         this.Pe = e, this.E9 = this.Pe.Conf.PeriodicityChallengeType, this.mGe(), this.jam(), this.Ham()
     }
     mGe() {
-        var e, i = this.Pe.Conf;
-        this.SetSpriteByPath(i.LeftBgSprite, this.GetSprite(0), !1), this.SetSpriteByPath(i.RightBgSprite, this.GetSprite(1), !1), ModelManager_1.ModelManager.AdventureGuideModel.IsWeeklyRogueType(this.E9) ? (e = (ModelManager_1.ModelManager.WeeklyRogueModel?.ActivityData)?.GetCycleConfig()?.CycleName ?? "", LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.Name)
+        var e = this.Pe.Conf,
+            i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e.LeftBgTexture);
+        this.SetTextureByPath(i, this.GetTexture(19)), this.SetSpriteByPath(e.LeftBgSprite, this.GetSprite(0), !1), this.SetSpriteByPath(e.RightBgSprite, this.GetSprite(1), !1), ModelManager_1.ModelManager.AdventureGuideModel.IsWeeklyRogueType(this.E9) ? (i = (ModelManager_1.ModelManager.WeeklyRogueModel?.ActivityData)?.GetCycleConfig()?.CycleName ?? "", LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.Name)
     }
     jam() {
         var e = ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByData(this.Pe) || !this.Pe.IsLock;
@@ -187,11 +197,11 @@ class PeriodicityChallengeDetectionItem extends UiPanelBase_1.UiPanelBase {
             t = ModelManager_1.ModelManager.AdventureGuideModel.IsShipTowerType(this.E9),
             r = ModelManager_1.ModelManager.AdventureGuideModel.IsWeeklyRogueType(this.E9),
             s = ModelManager_1.ModelManager.AdventureGuideModel.IsWheelTowerType(this.E9);
-        this.GetVerticalLayout(7).RootUIComp.SetUIActive(i), this.GetScrollViewWithScrollbar(13).RootUIComp.SetUIActive(t), this.Fam.SetUiActive(t), this.GetItem(9).SetUIActive(r), this.auC?.SetUiActive(s), i ? (i = AdventureDefine_1.periodicityChallengeTypeToTarget[this.E9], e = ModelManager_1.ModelManager.TowerModel.GetDifficultyAllAreaFirstFloor(i), this.Oam.RefreshByData(e), e = ModelManager_1.ModelManager.TowerModel.GetMaxDifficulty(), this.GetItem(4).SetUIActive(e === i)) : t ? (e = ModelManager_1.ModelManager.AdventureGuideModel.GetShipTowerStateListByType(this.E9), 5 === this.E9 ? this.Fam.SetUiActive(!1) : (i = e.pop(), this.Fam.SetUiActive(!0), this.Fam.Refresh(i ?? 1)), this.Gam?.RefreshByData(e, () => {
+        this.GetVerticalLayout(7).RootUIComp.SetUIActive(i), this.GetScrollViewWithScrollbar(13).RootUIComp.SetUIActive(t), this.Fam.SetUiActive(t), this.GetItem(9).SetUIActive(r), this.IcC?.SetUiActive(s), i ? (i = AdventureDefine_1.periodicityChallengeTypeToTarget[this.E9], e = ModelManager_1.ModelManager.TowerModel.GetDifficultyAllAreaFirstFloor(i), this.Oam.RefreshByData(e), e = ModelManager_1.ModelManager.TowerModel.GetMaxDifficulty(), this.GetItem(4).SetUIActive(e === i)) : t ? (e = ModelManager_1.ModelManager.AdventureGuideModel.GetShipTowerStateListByType(this.E9), 5 === this.E9 ? this.Fam.SetUiActive(!1) : (i = e.pop(), this.Fam.SetUiActive(!0), this.Fam.Refresh(i ?? 1)), this.Gam?.RefreshByData(e, () => {
             var i = this.Gam.GetScrollItemList();
             for (let e = i.length - 1; 0 <= e; e--) i[e].GetRootItem().SetHierarchyIndex(0);
             5 === this.E9 && i[i.length - 1].SetNextItemClose()
-        }), ModelManager_1.ModelManager.ShipTowerModel.GetCurrentStage()?.BelongToSeason === ShipTowerDefine_1.SHIP_TOWER_ZERO_SEASON ? this.GetItem(4).SetUIActive(5 === this.E9) : this.GetItem(4).SetUIActive(6 === this.E9)) : r ? (t = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.GetCycleConfig(), i = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.Score, this.GetText(12)?.SetText(i + "/" + t.MaxScore), this.GetItem(10).SetUIActive(i < t.MaxScore), this.GetItem(11).SetUIActive(i >= t.MaxScore), this.GetItem(4).SetUIActive(!1)) : s && this.auC?.Refresh(9 === this.E9)
+        }), ModelManager_1.ModelManager.ShipTowerModel.GetCurrentStage()?.BelongToSeason === ShipTowerDefine_1.SHIP_TOWER_ZERO_SEASON ? this.GetItem(4).SetUIActive(5 === this.E9) : this.GetItem(4).SetUIActive(6 === this.E9)) : r ? (t = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.GetCycleConfig(), i = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.Score, this.GetText(12)?.SetText(i.toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(20), "PeriodicityChallengeItem_MaxScoreText", t.MaxScore.toString()), this.GetItem(10).SetUIActive(i < t.MaxScore), this.GetItem(11).SetUIActive(i >= t.MaxScore), this.GetItem(4).SetUIActive(!1)) : s && (e = 9 === this.E9, this.IcC?.Refresh(e), r = ModelManager_1.ModelManager.WheelTowerModel.ActivityData.IsLevelUnlocked(!0), this.GetItem(4).SetUIActive(!e && !r || e && r))
     }
     iql() {
         var e = ModelManager_1.ModelManager.AdventureGuideModel.GetSoundAreaDetectData(this.Pe.Conf.Id),
@@ -214,7 +224,7 @@ class TowerItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, i, t) {
         var r, e = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(e);
-        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.AreaName), r = ModelManager_1.ModelManager.TowerModel.GetAreaAllStars(e.Difficulty, e.AreaNum), e = ModelManager_1.ModelManager.TowerModel.GetAreaStars(e.Difficulty, e.AreaNum), this.GetText(3).SetText(e + "/" + r), this.GetItem(0).SetUIActive(e < r), this.GetItem(1).SetUIActive(r <= e))
+        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.AreaName), r = ModelManager_1.ModelManager.TowerModel.GetAreaAllStars(e.Difficulty, e.AreaNum), e = ModelManager_1.ModelManager.TowerModel.GetAreaStars(e.Difficulty, e.AreaNum), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "PeriodicityChallenge_ScoreText", e.toString(), r.toString()), this.GetItem(0).SetUIActive(e < r), this.GetItem(1).SetUIActive(r <= e))
     }
 }
 class ShipTowerItem extends GridProxyAbstract_1.GridProxyAbstract {

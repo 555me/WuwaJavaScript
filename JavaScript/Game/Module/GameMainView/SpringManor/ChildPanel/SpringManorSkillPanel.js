@@ -11,7 +11,7 @@ const UE = require("ue"),
     InputMultiKeyItem_1 = require("../../../Common/InputKey/InputMultiKeyItem");
 class SpringManorSkillPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     constructor() {
-        super(...arguments), this.T4g = void 0, this.R4g = void 0, this.Tpg = () => {
+        super(...arguments), this.H4g = void 0, this.j4g = void 0, this.Tpg = () => {
             ControllerHolder_1.ControllerHolder.InputController.InputAction(InputEnums_1.EInputAction.跳跃, 1)
         }, this.bpg = () => {
             ControllerHolder_1.ControllerHolder.InputController.InputAction(InputEnums_1.EInputAction.跳跃, 2)
@@ -33,16 +33,16 @@ class SpringManorSkillPanel extends BattleChildViewPanel_1.BattleChildViewPanel 
     }
     async OnBeforeStartAsync() {
         var t;
-        await super.OnBeforeStartAsync(), Info_1.Info.IsInTouch() || (t = [], this.T4g = new InputMultiKeyItem_1.InputMultiKeyItem(!0), t.push(this.T4g.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), this.R4g = new InputMultiKeyItem_1.InputMultiKeyItem(!0), t.push(this.R4g.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), await Promise.all(t))
+        await super.OnBeforeStartAsync(), Info_1.Info.IsInTouch() || (t = [], this.H4g = new InputMultiKeyItem_1.InputMultiKeyItem(!0), t.push(this.H4g.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), this.j4g = new InputMultiKeyItem_1.InputMultiKeyItem(!0), t.push(this.j4g.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), await Promise.all(t))
     }
     OnStart() {
         var t = this.GetButton(0),
             t = (t.OnPointDownCallBack.Bind(this.Tpg), t.OnPointUpCallBack.Bind(this.Rpg), t.OnPointCancelCallBack.Bind(this.bpg), this.GetButton(1));
-        t.OnPointDownCallBack.Bind(this.Lpg), t.OnPointUpCallBack.Bind(this.Ppg), t.OnPointCancelCallBack.Bind(this.wpg), this.T4g?.RefreshByActionOrAxis({
+        t.OnPointDownCallBack.Bind(this.Lpg), t.OnPointUpCallBack.Bind(this.Ppg), t.OnPointCancelCallBack.Bind(this.wpg), this.H4g?.RefreshByActionOrAxis({
             ActionOrAxisName: InputMappingsDefine_1.actionMappings.跳跃
-        }), this.T4g?.SetUiActive(!0), this.R4g?.RefreshByActionOrAxis({
+        }), this.H4g?.SetUiActive(!0), this.j4g?.RefreshByActionOrAxis({
             ActionOrAxisName: InputMappingsDefine_1.actionMappings.闪避
-        }), this.R4g?.SetUiActive(!0)
+        }), this.j4g?.SetUiActive(!0)
     }
 }
 exports.SpringManorSkillPanel = SpringManorSkillPanel;

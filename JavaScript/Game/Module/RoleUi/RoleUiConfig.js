@@ -2,12 +2,15 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.RoleConfig = void 0;
-const CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById"),
+const Log_1 = require("../../../Core/Common/Log"),
+    CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById"),
     AutoRoleById_1 = require("../../../Core/Define/ConfigQuery/AutoRoleById"),
     MainRoleConfigAll_1 = require("../../../Core/Define/ConfigQuery/MainRoleConfigAll"),
     MainRoleConfigByGender_1 = require("../../../Core/Define/ConfigQuery/MainRoleConfigByGender"),
     MainRoleConfigById_1 = require("../../../Core/Define/ConfigQuery/MainRoleConfigById"),
     MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang"),
+    OrnamentAll_1 = require("../../../Core/Define/ConfigQuery/OrnamentAll"),
+    OrnamentById_1 = require("../../../Core/Define/ConfigQuery/OrnamentById"),
     RoleAnimAudioByRoleId_1 = require("../../../Core/Define/ConfigQuery/RoleAnimAudioByRoleId"),
     RoleBodyById_1 = require("../../../Core/Define/ConfigQuery/RoleBodyById"),
     RoleBreachByBreachGroupId_1 = require("../../../Core/Define/ConfigQuery/RoleBreachByBreachGroupId"),
@@ -243,6 +246,13 @@ class RoleConfig extends ConfigBase_1.ConfigBase {
     }
     GetSkillBranchActivatedDescKey() {
         return CommonParamById_1.configCommonParamById.GetStringConfig("SkillBranchActivatedDescKey")
+    }
+    GetOrnamentConfig(e) {
+        var r = OrnamentById_1.configOrnamentById.GetConfig(e);
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("RoleOrnament", 97, "饰品配置为空", ["Id", e]), r
+    }
+    GetAllOrnamentConfig() {
+        return OrnamentAll_1.configOrnamentAll.GetConfigList() ?? []
     }
     ar1() {
         var e = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();

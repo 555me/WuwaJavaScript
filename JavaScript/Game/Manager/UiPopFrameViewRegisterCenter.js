@@ -23,7 +23,10 @@ const FullScreenViewItem_1 = require("../Ui/Common/FullScreenViewItem"),
         9: ["UiView_SoundRemnantArenaPopupM", PopupTypeMiddleItem_1.PopupTypeMiddleItem],
         10: ["UiView_SoundRemnantArenaPopupS", PopupTypeSmallItem_1.PopupTypeSmallItem],
         11: ["UiView_PasturePopupHelp", PopupTypeMiddleItem_1.PopupTypeMiddleItem],
-        12: ["UiView_PopupR", PopupTypeRightItem_1.PopupTypeRightItem]
+        12: ["UiView_PopupR", PopupTypeRightItem_1.PopupTypeRightItem],
+        13: ["UiView_CatapultStoryPopupB", PopupTypeBigItem_1.PopupTypeBigItem],
+        14: ["UiView_CatapultStoryPopupM", PopupTypeMiddleItem_1.PopupTypeMiddleItem],
+        15: ["UiView_CatapultStoryPopupS", PopupTypeSmallItem_1.PopupTypeSmallItem]
     };
 class UiPopFrameViewRegisterCenter {
     static Init() {

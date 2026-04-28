@@ -25,7 +25,7 @@ class PhantomUtil {
         if (t === VISION_MORPH_SKILL_ID) {
             e = this.GetSummonedEntityByOwnerId(e, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision);
             if (e?.Valid) {
-                e = e.Entity.GetComponent(45);
+                e = e.Entity.GetComponent(47);
                 if (e?.IsInMultiSkill()) return e?.CanSummonerStartNextMultiSkill() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "幻象可以使用下一段技能,SkillId返回200003"), VISION_MORPH_MULTI_SKILL_ID) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "幻象还不能使用下一段技能,但是已经进入多段技能状态,SkillId返回0"), 0)
             }
         }
@@ -57,7 +57,7 @@ class PhantomUtil {
                 n = a[r - 1];
                 break;
             case ESummonType.Proto_ESummonTypeConcomitantVision:
-                a = e.GetComponent(46)?.GetCurrentPosition() ?? 0;
+                a = e.GetComponent(48)?.GetCurrentPosition() ?? 0;
                 n = o.VisionServerEntityIds[a];
                 break;
             case ESummonType.Proto_ESummonTypeConcomitantPhantomRole:
@@ -80,7 +80,7 @@ class PhantomUtil {
     }
     static SetVisionEnable(e, t, r, o = !0) {
         var n = e.GetComponent(0),
-            e = e.GetComponent(46);
+            e = e.GetComponent(48);
         n && e && (e = e.GetCurrentPosition(), n = n.VisionServerEntityIds[e]) && (e = ModelManager_1.ModelManager.CreatureModel?.GetEntity(n)) && (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e.Entity, t, r, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhantomEnableStateChange, t))
     }
     static OpenVisionEquipmentView(e, t = -1, r) {
@@ -99,7 +99,7 @@ class PhantomUtil {
         UiManager_1.UiManager.CloseAndOpenView(e, "VisionEquipmentView", t)
     }
     static IsInVisionSkill() {
-        var e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.GetComponent(218);
+        var e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.GetComponent(220);
         return !!e && (e.HasTag(-2100129479) || e.HasTag(-1369542279))
     }
     static BeforeVisionSkillExecute(e, t) {

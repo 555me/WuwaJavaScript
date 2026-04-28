@@ -125,6 +125,9 @@ class SilentAreaDetection {
     get RightBgSprite() {
         return this.rightbgsprite()
     }
+    get LeftBgTexture() {
+        return this.leftbgtexture()
+    }
     get DungeonId() {
         return this.dungeonid()
     }
@@ -333,8 +336,13 @@ class SilentAreaDetection {
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
+    leftbgtexture(t) {
+        var i = this.J7.__offset(this.z7, 74),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
     dungeonid() {
-        var t = this.J7.__offset(this.z7, 74);
+        var t = this.J7.__offset(this.z7, 76);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

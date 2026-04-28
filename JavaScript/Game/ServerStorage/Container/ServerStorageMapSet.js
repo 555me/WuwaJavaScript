@@ -10,11 +10,11 @@ class ServerStorageMapSet extends ServerStorageContainerEntry_1.ServerStorageCon
         return new Map
     }
     Serialize(e) {
-        if (e.XHg) {
+        if (e.Ljg) {
             var r = this.GetContainer();
             r.clear();
-            for (const o of Object.keys(e.XHg.R5n)) {
-                var t = e.XHg.R5n[o];
+            for (const o of Object.keys(e.Ljg.R5n)) {
+                var t = e.Ljg.R5n[o];
                 t.R5n && r.set(Number(o), new Set(t.R5n))
             }
         } else Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 58, "ServerStorageMapSet Serialize error, Proto_MapListData is null", ["key", this.Key], ["info", e])
@@ -26,7 +26,7 @@ class ServerStorageMapSet extends ServerStorageContainerEntry_1.ServerStorageCon
         for ([e, r] of t.entries()) a[String(e)] = {
             R5n: Array.from(r)
         };
-        return o.XHg = {
+        return o.Ljg = {
             R5n: a
         }, o
     }

@@ -26,7 +26,7 @@ class PhoneSystemChatPanel extends UiPanelBase_1.UiPanelBase {
             this.yzf && (this.GetScrollViewWithScrollbar(4).ScrollToEnd(), this.yzf = !1, this._Uf = !1, this.uUf = !1), this._Uf && (this.uUf = !0, this._Uf = !1), this.pWf && this.vWf() && (this.GetVerticalLayout(5)?.SetHeightFitToChildren(!0), this.pWf = !1)
         }, this.nFf = () => {
             var t = ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatBgId,
-                t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(t).BgPath;
+                t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(t).ChatBgPathBig;
             this.SetTextureByPath(t, this.GetTexture(6))
         }, this.zrf = () => {
             this.xkf()
@@ -78,9 +78,9 @@ class PhoneSystemChatPanel extends UiPanelBase_1.UiPanelBase {
             this.jAf.push(t), this.nyf.RefreshByData(this.jAf), await this.zAf()
         }, this.$Vf = t => {
             1 === t && this.WVf()
-        }, this.oDf = async () => (this.GetItem(14)?.SetUIActive(!0), this.sye = !0, Promise.resolve()), this.QVf = t => {
+        }, this.oDf = async () => (this.GetItem(14)?.SetUIActive(!0), this.sye = !0, this.GetItem(16)?.SetUIActive(!0), Promise.resolve()), this.QVf = t => {
             this.GetItem(14)?.SetUIActive(!1), this.sye = !1
-        }, this.nDf = async () => (this.GetItem(14)?.SetUIActive(!1), this.sye = !1, Promise.resolve()), this.KVf = t => {
+        }, this.nDf = async () => (this.GetItem(14)?.SetUIActive(!1), this.sye = !1, this.Ccp(), Promise.resolve()), this.KVf = t => {
             1 === t && (this.GetItem(14)?.SetUIActive(!1), this.sye = !1)
         }, this.aDf = async t => {
             await this.hDf(t)
@@ -93,7 +93,7 @@ class PhoneSystemChatPanel extends UiPanelBase_1.UiPanelBase {
             1 === t && (this.nyf.GetProxyByDisplayIndex(i)?.StopOptionHideAnimation(), this.pWf = !1, this.GetVerticalLayout(5)?.SetHeightFitToChildren(!0))
         }, this.EWf = async t => {
             var i, s = this.nyf.GetProxyByDisplayIndex(t);
-            s && void 0 !== (i = this.HAf.ChatDataList[t]) && (s = s, this.jAf[t].Data = i, s.Refresh(i), this.OnAfterOneMsgShow && (t = ModelManager_1.ModelManager.PhoneMsgModel.GetLastChatTextByDisplayData(this.HAf), this.OnAfterOneMsgShow(t)), await s.PlayChatContentAnimationAsync(!0))
+            s && void 0 !== (i = this.HAf.ChatDataList[t]) && (s = s, this.jAf[t].Data = i, s.Refresh(i, !0), this.OnAfterOneMsgShow && (t = ModelManager_1.ModelManager.PhoneMsgModel.GetLastChatTextByDisplayData(this.HAf), this.OnAfterOneMsgShow(t)), await s.PlayChatContentAnimationAsync(!0))
         }, this.IWf = (t, i) => {
             1 === t && (t = this.nyf.GetProxyByDisplayIndex(i)) && t?.StopChatContentAnimation(!0)
         }, this.XVf = async t => (this.TWf(t), this.bWf(t), this.QAf(), this.KAf(), Promise.resolve()), this.YVf = (t, i) => {
@@ -132,7 +132,9 @@ class PhoneSystemChatPanel extends UiPanelBase_1.UiPanelBase {
             [11, UE.UIItem],
             [12, UE.UIItem],
             [13, UE.UIItem],
-            [14, UE.UIItem]
+            [14, UE.UIItem],
+            [15, UE.UITexture],
+            [16, UE.UIItem]
         ]
     }
     OnStart() {
@@ -194,10 +196,14 @@ class PhoneSystemChatPanel extends UiPanelBase_1.UiPanelBase {
     }
     d1f() {
         var t = this.HAf?.ChatBgId ?? 0;
-        t <= 0 || (t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(t)) && this.SetTextureByPath(t.BgPath, this.GetTexture(6))
+        t <= 0 || (t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(t)) && this.SetTextureByPath(t.ChatBgPathBig, this.GetTexture(6))
     }
     RefreshByData(t) {
-        this.HAf && this.gng(), this.Reset(), this.HAf = t, this.y1f(), this.UpdateChatScrollViewData(), this.v1f(), this.GetVerticalLayout(5)?.SetHeightFitToChildren(!0), this.hDf(this.HAf), this.HAf.IsAllChatRead() || (this.$Af(), this.QAf(), this.KAf())
+        this.HAf && this.gng(), this.Reset(), this.HAf = t, this.y1f(), this.UpdateChatScrollViewData(), this.v1f(), this.GetVerticalLayout(5)?.SetHeightFitToChildren(!0), this.hDf(this.HAf), this.HAf.IsAllChatRead() ? this.Ccp() : (this.$Af(), this.QAf(), this.KAf())
+    }
+    Ccp() {
+        var t;
+        this.HAf.ChatDataList.length <= 0 || this.HAf.ChatDataList[this.HAf.ChatDataList.length - 1] && (t = !this.HAf.IsLastFocusableItem(), this.GetItem(16)?.SetUIActive(t))
     }
     async Gkf() {
         this.HAf && await this.hDf(this.HAf)

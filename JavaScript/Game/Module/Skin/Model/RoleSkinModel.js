@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.RoleSkinModel = void 0;
 const Log_1 = require("../../../../Core/Common/Log"),
+    Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     ModelBase_1 = require("../../../../Core/Framework/ModelBase"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
@@ -13,7 +14,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     RoleSkinData_1 = require("../Data/RoleSkinData");
 class RoleSkinModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.tMl = new Map, this.Vjg = !1
+        super(...arguments), this.tMl = new Map, this.g$g = !1
     }
     UpdateUnlockRoleSkin(e) {
         for (const r of e) {
@@ -68,15 +69,22 @@ class RoleSkinModel extends ModelBase_1.ModelBase {
         e = this.GetRoleSkinData(e);
         return void 0 === e ? -1 : e.GetItemCount()
     }
-    GetSkinTabList(o) {
-        var r = ConfigManager_1.ConfigManager.DynamicTabConfig.GetViewTabList("SkinRootView"),
-            a = r.length,
-            t = [];
-        for (let e = 0; e < a; e++) {
-            var i = r[e];
-            !ModelManager_1.ModelManager.FunctionModel.IsOpen(i.FunctionId) || "CalabashSkinTabView" === i.ChildViewName && !o || t.push(i)
+    GetSkinTabList(o, r) {
+        var a = ConfigManager_1.ConfigManager.DynamicTabConfig.GetViewTabList("SkinRootView"),
+            t = a.length,
+            n = [];
+        for (let e = 0; e < t; e++) {
+            var i = a[e];
+            !ModelManager_1.ModelManager.FunctionModel.IsOpen(i.FunctionId) || "CalabashSkinTabView" === i.ChildViewName && !o || "RoleOrnamentTabView" === i.ChildViewName && !this.JBC(r) || n.push(i)
         }
-        return t
+        return n
+    }
+    JBC(e) {
+        e = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfigList(e);
+        if (void 0 !== e)
+            for (const o of e)
+                if (0 < ModelManager_1.ModelManager.RoleOrnamentModel.GetSkinAllOrnaments(o.Id).length) return !0;
+        return !1
     }
     GetRoleSkinDataList(e) {
         e = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfigList(e);
@@ -98,21 +106,21 @@ class RoleSkinModel extends ModelBase_1.ModelBase {
         return !1
     }
     CheckSuitWeaponFirstWear(e) {
-        return this.Hjg(), ModelManager_1.ModelManager.ServerStorageModel.Get(11).Has(e)
+        return this.C$g(), ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_SuitWeaponFirstWearRecord).Has(e)
     }
-    Hjg() {
-        if (!this.Vjg) {
-            this.Vjg = !0;
+    C$g() {
+        if (!this.g$g) {
+            this.g$g = !0;
             var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SuitWeaponFirstWearRecord);
             if (e) {
-                var o, r, a = ModelManager_1.ModelManager.ServerStorageModel.Get(11);
+                var o, r, a = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_SuitWeaponFirstWearRecord);
                 for ([o, r] of e) r && a.Add(o)
             }
         }
     }
     RecordSuitWeaponFirstWear(e, o) {
-        this.Hjg();
-        var r = ModelManager_1.ModelManager.ServerStorageModel.Get(11),
+        this.C$g();
+        var r = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_SuitWeaponFirstWearRecord),
             r = (o ? r.Add(e) : r.Remove(e), LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SuitWeaponFirstWearRecord) ?? new Map);
         r.set(e, o), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SuitWeaponFirstWearRecord, r)
     }

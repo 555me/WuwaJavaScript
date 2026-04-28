@@ -39,8 +39,10 @@ const SkipTaskActivity_1 = require("./SkipTask/SkipTaskActivity"),
     SkipToInfrastructureMainView_1 = require("./SkipTask/SkipToInfrastructureMainView"),
     SkipToMapTempMark_1 = require("./SkipTask/SkipToMapTempMark"),
     SkipToMapWithPhantomAreaChallenge_1 = require("./SkipTask/SkipToMapWithPhantomAreaChallenge"),
+    SkipToShopRecommendId_1 = require("./SkipTask/SkipToShopRecommendId"),
     SkipToTaskView_1 = require("./SkipTask/SkipToTaskView"),
-    SkipToTaskViewDirect_1 = require("./SkipTask/SkipToTaskViewDirect");
+    SkipToTaskViewDirect_1 = require("./SkipTask/SkipToTaskViewDirect"),
+    SkipToVillageInfrMainView_1 = require("./SkipTask/SkipToVillageInfrMainView");
 let skipClassMap = void 0;
 const getSkipClassMap = () => skipClassMap = skipClassMap || new Map([
     [0, SkipTaskWorldMap_1.SkipTaskWorldMap],
@@ -81,7 +83,9 @@ const getSkipClassMap = () => skipClassMap = skipClassMap || new Map([
     [35, SkipToInfrastructureMainView_1.SkipToInfrastructureMainView],
     [36, SkipTaskMotorcycleView_1.SkipTaskMotorcycleView],
     [37, SkipTaskDetectionMaterial_1.SkipTaskDetectionMaterial],
-    [38, SkipTaskCommonView_1.SkipTaskCommonView]
+    [38, SkipTaskCommonView_1.SkipTaskCommonView],
+    [39, SkipToVillageInfrMainView_1.SkipToVillageInfrMainView],
+    [41, SkipToShopRecommendId_1.SkipToShopRecommendId]
 ]);
 exports.getSkipClassMap = getSkipClassMap;
 //# sourceMappingURL=SkipInterfaceDefine.js.map

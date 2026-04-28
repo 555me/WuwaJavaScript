@@ -27,7 +27,7 @@ class UiInteractRouletteData {
         return t && t.Tree && (t = t.Tree.GetTreeVarByKey(IQuest_1.EGradingSystemVarType.Wave)) ? MathUtils_1.MathUtils.LongToNumber(t.oTs) : 0
     }
     vam() {
-        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(42);
+        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(44);
         return t && t.CurrentSkill ? t.CurrentSkill.SkillId : 0
     }
 }

@@ -28,7 +28,7 @@ class NpcFacialExpressionController {
             t?.IsValid() && this.HOc === t && !this.oRe?.MainAnimInstance?.Montage_IsActive(t) && (this.HOc = void 0, this.oRe?.MainAnimInstance?.OnMontageEnded.Remove(this.WOc), this.X7a("表情Montage结束"), this.QOc("表情Montage结束"))
         }, this.KOc = (t, i) => {
             t?.IsValid() && this.$Oc === t && !this.oRe?.MainAnimInstance?.Montage_IsActive(t) && (t = this.Hte?.Actor.CharRenderingComponent, this.AYu && t && (t.CanUpdate = !0), this.$Oc = void 0, this.oRe?.MainAnimInstance?.OnMontageEnded.Remove(this.KOc), this.QOc("说话Montage结束"))
-        }, this.E0 = t, this.wDe = EntitySystem_1.EntitySystem.GetComponent(t, 0)?.GetPbDataId(), this.oRe = EntitySystem_1.EntitySystem.GetComponent(t, 47), this.Hte = EntitySystem_1.EntitySystem.GetComponent(t, 2)
+        }, this.E0 = t, this.wDe = EntitySystem_1.EntitySystem.GetComponent(t, 0)?.GetPbDataId(), this.oRe = EntitySystem_1.EntitySystem.GetComponent(t, 49), this.Hte = EntitySystem_1.EntitySystem.GetComponent(t, 2)
     }
     Init() {
         var t = EntitySystem_1.EntitySystem.GetComponent(this.E0, 0)?.GetPbEntityInitData();
@@ -72,7 +72,7 @@ class NpcFacialExpressionController {
             case "AnimSequence":
                 this.nZc(t)
         }
-        var e = EntitySystem_1.EntitySystem.Get(this.E0)?.GetComponent(47);
+        var e = EntitySystem_1.EntitySystem.Get(this.E0)?.GetComponent(49);
         return e?.Valid && (e.DisableBlink = t.DisableBlink), !0
     }
     Rer(t) {
@@ -190,7 +190,7 @@ class NpcFacialExpressionController {
                 case "AnimSequence":
                     this.uJc?.IsValid() && this.nZc(this.uJc)
             }
-            var e = EntitySystem_1.EntitySystem.Get(this.E0)?.GetComponent(47);
+            var e = EntitySystem_1.EntitySystem.Get(this.E0)?.GetComponent(49);
             e?.Valid && (e.DisableBlink = !1), this._Jc = void 0, this.HOc = void 0, this.dJc(t)
         }
     }

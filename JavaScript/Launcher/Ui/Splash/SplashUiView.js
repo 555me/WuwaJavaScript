@@ -38,7 +38,7 @@ class SplashUiView extends LaunchComponentsAction_1.LaunchComponentsAction {
         this.eIr(), this.tIr()
     }
     eIr() {
-        this.GetTexture(3).SetTexture(this.$yr), this.GetTexture(3).SetSizeFromTexture()
+        this.GetTexture(3).SetTexture(this.$yr), this.GetTexture(3).SetSizeFromTexture(), this.szs() && this.GetTexture(3).SetUIActive(!0)
     }
     szs() {
         return "CN" !== BaseConfigController_1.BaseConfigController.GetPublicValue("SdkArea")
@@ -54,7 +54,7 @@ class SplashUiView extends LaunchComponentsAction_1.LaunchComponentsAction {
         i || "" !== (a = this.iIr(this.Kyr, "SplashCopyrightInformation")) && void 0 !== a || (a = this.iIr(this.Qyr, "SplashCopyrightInformation")), this.GetText(1).SetText(a)
     }
     PlayAnimationLogo(i) {
-        this.oIr("LogoAnimation", i)
+        this.szs() ? this.oIr("LogoAnimation", i) : this.oIr("LogoAnimationMain", i)
     }
     PlayWuthering(i) {
         this.oIr("WutheringWaveAnimation", i)

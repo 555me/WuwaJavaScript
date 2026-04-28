@@ -23,7 +23,7 @@ class WeeklyRogueTeamInfoPanel extends UiPanelBase_1.UiPanelBase {
             t.length <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 34, "肉鸽属性展示面板, 找不到主控角色实体!") : (t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t[e].GetConfigId), RoleController_1.RoleController.OnSelectedRoleChange(t.GetRoleConfig().Id, t.GetRoleSkinId()), this.RoleListLayout?.SelectGridProxy(e, !1), this.UpdateAttribute())
         }, this.nlo = () => {
             var e = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems();
-            e.length <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 34, "肉鸽属性展示面板, 找不到主控角色实体!") : (e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e[this.RoleListLayout.GetSelectedGridIndex()].GetConfigId), UiManager_1.UiManager.OpenView("RogueAttributeDetailView", e.GetShowAttrList()))
+            e.length <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 34, "肉鸽属性展示面板, 找不到主控角色实体!") : (e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e[this.RoleListLayout.GetSelectedGridIndex()].GetConfigId), UiManager_1.UiManager.OpenView("WeeklyRogueAttributeDetailView", e.GetShowAttrList()))
         }
     }
     OnRegisterComponent() {
@@ -48,22 +48,22 @@ class WeeklyRogueTeamInfoPanel extends UiPanelBase_1.UiPanelBase {
             o = this.GetItem(1),
             r = this.GetItem(2),
             a = [];
-        const n = i.length;
-        for (let t = 0; t < n; ++t) {
+        const l = i.length;
+        for (let t = 0; t < l; ++t) {
             let e = void 0;
             e = 0 === t ? r : LguiUtil_1.LguiUtil.CopyItem(r, o);
             const s = i[t],
                 u = new AttributeItem_1.AttributeItem;
-            var l = u.CreateThenShowByActorAsync(e.GetOwner()).then(() => {
+            var n = u.CreateThenShowByActorAsync(e.GetOwner()).then(() => {
                 var e = {
                     Id: s,
                     IsRatio: !1,
                     CurValue: 0,
-                    BgActive: 2 < n && t % 2 == 0
+                    BgActive: 2 < l && t % 2 == 0
                 };
                 u.Refresh(e, !1, t)
             });
-            this.AttributeItemList.push(u), a.push(l)
+            this.AttributeItemList.push(u), a.push(n)
         }
         await Promise.all(a)
     }

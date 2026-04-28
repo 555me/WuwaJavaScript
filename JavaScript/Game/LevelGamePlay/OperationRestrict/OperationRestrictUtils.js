@@ -104,9 +104,9 @@ class OperationRestrictUtils {
     static SetBattleUiRestrictByEnableSectionalUiOption(t) {
         var e = new Set,
             i = new Set;
-        if (t.ShowEsc ? e.add(1) : (i.add(1), LevelEventLockInputState_1.LevelEventLockInputState.InputLimitEsc = !0), t.ShowMiniMap ? e.add(4) : (i.add(4), this.SetInputLimitView("WorldMapView", !0)), (t.ShowQuestTrack ? (e.add(5), e) : (i.add(5), i)).add(17), (t.ShowScreenEffect ? e : i).add(23), (t.ShowPositionOfficial ? e : i).add(25), t.ShowSystem) e.add(3), e.add(2);
+        if (t.ShowEsc ? e.add(1) : (i.add(1), LevelEventLockInputState_1.LevelEventLockInputState.InputLimitEsc = !0), t.ShowMiniMap ? e.add(4) : (i.add(4), this.SetInputLimitView("WorldMapView", !0)), (t.ShowQuestTrack ? (e.add(5), e) : (i.add(5), i)).add(17), (t.ShowScreenEffect ? e : i).add(23), (t.ShowPositionOfficial ? e : i).add(25), t.ShowSystem) e.add(3), e.add(2), e.add(6);
         else {
-            i.add(3), i.add(2);
+            i.add(3), i.add(2), i.add(6);
             for (const a of InputManager_1.InputManager.GetAllViewHotKeyHandle()) {
                 var n = a.ViewName;
                 n && "WorldMapView" !== n && this.SetInputLimitView(n, !0)
@@ -114,12 +114,15 @@ class OperationRestrictUtils {
         }
         if (t.ShowOther)
             for (const o of this.sYc) i.has(o) || e.has(o) || e.add(o);
-        else {
+        else if (!1 === t.ShowOther) {
             for (const l of this.sYc) i.has(l) || e.has(l) || i.add(l);
             i.add(26)
+        } else {
+            (t.ShowRoleFormation ? (e.add(7), e) : (i.add(7), i)).add(8), (t.ShowRoleStatus ? e : i).add(11), (t.ShowBossStatus ? e : i).add(13), (t.ShowMonsterHpBar ? e : i).add(14), (t.ShowDamageText ? e : i).add(16), (t.ShowGuideLayer ? e : i).add(26);
+            for (const s of this.sYc) i.has(s) || e.has(s) || i.add(s)
         }
         if (t.AlwaysShowUiSections)
-            for (const s of t.AlwaysShowUiSections) s === IAction_1.EUiElement.Guide && (i.delete(26), e.add(26));
+            for (const r of t.AlwaysShowUiSections) r === IAction_1.EUiElement.Guide && (i.delete(26), e.add(26));
         ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(1, Array.from(i), !1), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(1, Array.from(e), !0)
     }
     static SetBattleUiRestrictByUiChildType(t, e) {
@@ -128,7 +131,7 @@ class OperationRestrictUtils {
     static get sYc() {
         if (!this.aYc) {
             this.aYc = [];
-            for (let t = 0; t < 43; t++) 12 !== t && 18 !== t && 19 !== t && 9 !== t && 10 !== t && 38 !== t && 39 !== t && this.aYc.push(t)
+            for (let t = 0; t < 44; t++) 12 !== t && 18 !== t && 19 !== t && 9 !== t && 10 !== t && 38 !== t && 39 !== t && 20 !== t && this.aYc.push(t)
         }
         return this.aYc
     }

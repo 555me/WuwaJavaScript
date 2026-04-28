@@ -8,6 +8,7 @@ const Log_1 = require("../../Core/Common/Log"),
     MathUtils_1 = require("../../Core/Utils/MathUtils"),
     VehicleAnimationComponent_1 = require("../NewWorld/Vehicle/Common/VehicleAnimationComponent"),
     MOTORCYCLE_BUFFER_OUT_TIME = 1,
+    PLAYER_SOCKET_BUFFER_TIME = .5,
     lerpTimeTagList = [1878618325];
 class MotorCycleTransformBuffer {
     constructor() {
@@ -42,14 +43,17 @@ class MotorCycleTransformBuffer {
         var s = this.aXf();
         if (!this.aXf() && !this.oXf) return !1;
         s && (this.oXf = !0, this.LGf = 0, this.iXf = this.Camera.LastFrameCameraArmLocationSocketName, this.rXf = this.Camera.CameraArmLocationSocketName), this.Camera.VehicleAnimationComponent.GetCameraPosition(this.cz, this.iXf), this.Camera.VehicleAnimationComponent.GetCameraPosition(this.fz, this.rXf), this.LGf += t;
-        s = MathUtils_1.MathUtils.Clamp(this.LGf / Math.max(.5), 0, 1);
-        return this.oXf = s < 1, Vector_1.Vector.Lerp(this.cz, this.fz, s, i), !0
+        s = this.r1p(), t = 0 < s ? MathUtils_1.MathUtils.Clamp(this.LGf / s, 0, 1) : 1;
+        return this.oXf = t < 1, Vector_1.Vector.Lerp(this.cz, this.fz, t, i), !0
     }
     StopBufferPlayerLocation() {
         this.RGf = !1
     }
     Q1g() {
         return this.Camera.ContainsAnyTag(lerpTimeTagList) && this.Camera.Fading ? this.Camera.FadeDuration : MOTORCYCLE_BUFFER_OUT_TIME
+    }
+    r1p() {
+        return this.Camera.ContainsAnyTag(lerpTimeTagList) && this.Camera.Fading ? this.Camera.FadeDuration : PLAYER_SOCKET_BUFFER_TIME
     }
 }
 exports.MotorCycleTransformBuffer = MotorCycleTransformBuffer;

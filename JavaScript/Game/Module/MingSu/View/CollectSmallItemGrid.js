@@ -6,21 +6,21 @@ const ModelManager_1 = require("../../../Manager/ModelManager"),
     LoopScrollSmallItemGrid_1 = require("../../Common/SmallItemGrid/LoopScrollSmallItemGrid");
 class CollectSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGrid {
     OnRefresh(e, l, o) {
-        var e = {
+        let t = !1;
+        var r = ModelManager_1.ModelManager.MingSuModel,
+            a = r.GetCurrentDragonPoolId(),
+            i = r.CurrentPreviewLevel,
+            m = r.GetTargetDragonPoolLevelById(a),
+            s = r.GetTargetDragonPoolMaxLevelById(a),
+            s = (i === m + 1 || i === m && i === s ? 2 === r.GetTargetDragonPoolActiveById(a) && (t = !0) : i <= m && (this.SetReceivedVisible(!0), t = !0), e.ItemInfo),
+            r = {
                 Type: 4,
                 Data: e,
-                ItemConfigId: e.ItemInfo.Id,
-                BottomText: e.Count.toString()
-            },
-            e = (this.Apply(e), ModelManager_1.ModelManager.MingSuModel),
-            r = e.GetCurrentDragonPoolId(),
-            t = e.CurrentPreviewLevel,
-            i = e.GetTargetDragonPoolLevelById(r),
-            a = e.GetTargetDragonPoolMaxLevelById(r);
-        if (t === i + 1 || t === i && t === a) {
-            if (2 === e.GetTargetDragonPoolActiveById(r)) return void this.SetReceivedVisible(!0)
-        } else if (t <= i) return void this.SetReceivedVisible(!0);
-        this.SetReceivedVisible(!1)
+                ItemConfigId: s.Id,
+                BottomText: e.Count.toString(),
+                IsReceivedVisible: t
+            };
+        this.Apply(r)
     }
 }
 exports.CollectSmallItemGrid = CollectSmallItemGrid;

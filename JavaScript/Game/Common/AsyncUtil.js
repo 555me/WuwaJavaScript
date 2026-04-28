@@ -14,7 +14,7 @@ class AsyncUtil {
             if (JsModelManager_1.JsModelManager.InitializeEnvironment(), AiConfig_1.AiConfig.AsyncAiPerception = !0, AiConfig_1.AiConfig.CppAsyncAiPerception = !0, AiConfig_1.AiConfig.CppAsyncAiPerception) {
                 var e = UE.NewArray(UE.BuiltinName);
                 for (const t of EntityHelper_1.globalEntityTypeQueryName) e.Add(new UE.FName(t));
-                cpp_1.FKuroAIPerceptionUtils.Initialize(e, 248, 7, 8, CharacterUnifiedStateTypes_1.ECharMoveState.Other, CharacterUnifiedStateTypes_1.ECharMoveState.Stand, CharacterUnifiedStateTypes_1.ECharMoveState.Walk, CharacterUnifiedStateTypes_1.ECharMoveState.WalkStop, CharacterUnifiedStateTypes_1.ECharMoveState.Glide, CharacterUnifiedStateTypes_1.ECharPositionState.Ground, 0)
+                cpp_1.FKuroAIPerceptionUtils.Initialize(e, 496, 15, 9, CharacterUnifiedStateTypes_1.ECharMoveState.Other, CharacterUnifiedStateTypes_1.ECharMoveState.Stand, CharacterUnifiedStateTypes_1.ECharMoveState.Walk, CharacterUnifiedStateTypes_1.ECharMoveState.WalkStop, CharacterUnifiedStateTypes_1.ECharMoveState.Glide, CharacterUnifiedStateTypes_1.ECharPositionState.Ground, 0)
             }
             this.Sq_ = !0
         }

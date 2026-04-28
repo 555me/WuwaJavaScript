@@ -18,6 +18,7 @@ const CustomPromise_1 = require("../../../Core/Common/CustomPromise"),
     InputDistributeDefine_1 = require("../../Ui/InputDistribute/InputDistributeDefine"),
     UiManager_1 = require("../../Ui/UiManager"),
     UiModel_1 = require("../../Ui/UiModel"),
+    VillageInfrController_1 = require("../VillageInfr/VillageInfrController"),
     ActivityDirectTrainHelper_1 = require("../Activity/ActivityContent/DirectTrain/ActivityDirectTrainHelper"),
     EditFormationController_1 = require("../EditFormation/EditFormationController"),
     HonamiStoryController_1 = require("../HonamiStory/HonamiStoryController"),
@@ -26,7 +27,7 @@ const CustomPromise_1 = require("../../../Core/Common/CustomPromise"),
     TutorialController_1 = require("../Tutorial/TutorialController");
 class FunctionController extends UiControllerBase_1.UiControllerBase {
     static OnInit() {
-        return this.K9t.set(10001, FunctionController.Q9t), this.K9t.set(10002, FunctionController.X9t), this.K9t.set(10003, FunctionController.$9t), this.K9t.set(10004, FunctionController.Y9t), this.K9t.set(10020, FunctionController.J9t), this.K9t.set(10018, FunctionController.z9t), this.K9t.set(10015, FunctionController.Fut), this.K9t.set(10019, FunctionController.Z9t), this.K9t.set(10007, EditFormationController_1.EditFormationController.OpenEditFormationView), this.K9t.set(10011, FunctionController.t7t), this.K9t.set(10010, FunctionController.i7t), this.K9t.set(10009, FunctionController.o7t), this.K9t.set(10022, TutorialController_1.TutorialController.OpenTutorialView), this.K9t.set(10023, ControllerHolder_1.ControllerHolder.AdventureGuideController.OpenGuideView), this.K9t.set(10026, FunctionController.r7t), this.K9t.set(10029, FunctionController.n7t), this.K9t.set(10028, FunctionController.s7t), this.K9t.set(10034, FunctionController.a7t), this.K9t.set(10035, FunctionController.h7t), this.K9t.set(10040, FunctionController.l7t), this.K9t.set(10041, FunctionController._7t), this.K9t.set(10051, FunctionController.u7t), this.K9t.set(10049, FunctionController.c7t), this.K9t.set(10013, FunctionController.m7t), this.K9t.set(10053, FunctionController.d7t), this.K9t.set(10028, FunctionController.C7t), this.K9t.set(10058, FunctionController.g7t), this.K9t.set(10021, FunctionController.f7t), this.K9t.set(10072, FunctionController.jtl), this.K9t.set(10086, FunctionController.D71), this.K9t.set(10095, FunctionController.Fvu), this.K9t.set(10102, FunctionController.i2m), this.K9t.set(10130, FunctionController.Jqm), this.K9t.set(10132, FunctionController.Tsf), this.K9t.set(10098, FunctionController.Tyf), this.K9t.set(10131, FunctionController.gEf), this.K9t.set(10133, FunctionController.KPf), !0
+        return this.K9t.set(10001, FunctionController.Q9t), this.K9t.set(10002, FunctionController.X9t), this.K9t.set(10003, FunctionController.$9t), this.K9t.set(10004, FunctionController.Y9t), this.K9t.set(10020, FunctionController.J9t), this.K9t.set(10018, FunctionController.z9t), this.K9t.set(10015, FunctionController.Fut), this.K9t.set(10019, FunctionController.Z9t), this.K9t.set(10007, EditFormationController_1.EditFormationController.OpenEditFormationView), this.K9t.set(10011, FunctionController.t7t), this.K9t.set(10010, FunctionController.i7t), this.K9t.set(10009, FunctionController.o7t), this.K9t.set(10022, TutorialController_1.TutorialController.OpenTutorialView), this.K9t.set(10023, ControllerHolder_1.ControllerHolder.AdventureGuideController.OpenGuideView), this.K9t.set(10026, FunctionController.r7t), this.K9t.set(10029, FunctionController.n7t), this.K9t.set(10028, FunctionController.s7t), this.K9t.set(10034, FunctionController.a7t), this.K9t.set(10035, FunctionController.h7t), this.K9t.set(10040, FunctionController.l7t), this.K9t.set(10041, FunctionController._7t), this.K9t.set(10051, FunctionController.u7t), this.K9t.set(10049, FunctionController.c7t), this.K9t.set(10013, FunctionController.m7t), this.K9t.set(10053, FunctionController.d7t), this.K9t.set(10028, FunctionController.C7t), this.K9t.set(10058, FunctionController.g7t), this.K9t.set(10021, FunctionController.f7t), this.K9t.set(10072, FunctionController.jtl), this.K9t.set(10086, FunctionController.D71), this.K9t.set(10095, FunctionController.Fvu), this.K9t.set(10102, FunctionController.i2m), this.K9t.set(10130, FunctionController.Jqm), this.K9t.set(10132, FunctionController.Tsf), this.K9t.set(10098, FunctionController.Tyf), this.K9t.set(10131, FunctionController.gEf), this.K9t.set(10150, FunctionController.kGC), this.K9t.set(10133, FunctionController.KPf), !0
     }
     static InitFunctionOpenViewLimit() {
         var o = FunctionOpenViewLimitAll_1.configFunctionOpenViewLimitAll.GetConfigList(),
@@ -56,8 +57,8 @@ class FunctionController extends UiControllerBase_1.UiControllerBase {
     }
     static async E7t(n) {
         var o = Protocol_1.Aki.Protocol.Krs.create(),
-            o = (o.d6n = n, await Net_1.Net.CallAsync(27183, o));
-        return o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 17930), !1) : (ModelManager_1.ModelManager.FunctionModel.RefreshInfoManualState(n), this.TryOpenFunctionOpenView())
+            o = (o.d6n = n, await Net_1.Net.CallAsync(26755, o));
+        return o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 16107), !1) : (ModelManager_1.ModelManager.FunctionModel.RefreshInfoManualState(n), this.TryOpenFunctionOpenView())
     }
     static M7t() {
         if (!ModelManager_1.ModelManager.FunctionModel.IsExistNewOpenFunction()) return !1;
@@ -75,14 +76,14 @@ class FunctionController extends UiControllerBase_1.UiControllerBase {
         return this.y7t || (this.InitFunctionOpenViewLimit(), this.y7t = !0), this.p7t.has(n)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(22370, n => {
+        Net_1.Net.Register(18552, n => {
             ModelManager_1.ModelManager.FunctionModel.SetFunctionOpenInfo(n)
-        }), Net_1.Net.Register(16795, n => {
+        }), Net_1.Net.Register(28921, n => {
             ModelManager_1.ModelManager.FunctionModel.UpdateFunctionOpenInfo(n), FunctionController.TryOpenFunctionOpenView()
         })
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(22370), Net_1.Net.UnRegister(16795)
+        Net_1.Net.UnRegister(18552), Net_1.Net.UnRegister(28921)
     }
     static async mXa() {
         1 === await PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetCommunicationRestrictedAsync(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId()) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 27, "通信受限，拒绝申请"), this.O3a()) : UiManager_1.UiManager.OpenView("FriendView")
@@ -170,6 +171,7 @@ exports.FunctionController = FunctionController, (_a = FunctionController).y7t =
     var n = {
         ShortMessage: void 0,
         NeedShowTips: !1,
+        NeedForceReadAllMsg: !1,
         OpenWay: Number(2),
         ViewType: Number(1)
     };
@@ -178,6 +180,8 @@ exports.FunctionController = FunctionController, (_a = FunctionController).y7t =
     ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.OpenPhantomArenaMapEntrance()
 }, FunctionController.gEf = () => {
     InfrastructureController_1.InfrastructureController.OpenInfrastructureMainView()
+}, FunctionController.kGC = () => {
+    VillageInfrController_1.VillageInfrController.OpenVillageInfrMainView()
 }, FunctionController.Tyf = () => {
     ControllerHolder_1.ControllerHolder.MotorcycleDevelopController.OpenRootView()
 }, FunctionController.KPf = () => {

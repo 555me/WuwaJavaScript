@@ -20,20 +20,20 @@ let VisionBuffComponent = class VisionBuffComponent extends CharacterBuffCompone
     }
     h2r() {
         var t;
-        return void 0 !== this.a2r ? this.a2r : !!(t = this.Entity.GetComponent(61)?.GetAttributeHolder()) && t !== this.Entity && ((t = this.CreatureDataComponent.GetVisionComponent()) && (t = t.VisionId, t = PhantomUtil_1.PhantomUtil.GetVisionData(t), this.a2r = !0 === t?.buff是否转移), this.a2r ?? !1)
+        return void 0 !== this.a2r ? this.a2r : !!(t = this.Entity.GetComponent(63)?.GetAttributeHolder()) && t !== this.Entity && ((t = this.CreatureDataComponent.GetVisionComponent()) && (t = t.VisionId, t = PhantomUtil_1.PhantomUtil.GetVisionData(t), this.a2r = !0 === t?.buff是否转移), this.a2r ?? !1)
     }
     AddBuff(t, e) {
         var o;
-        !(this.CreatureDataId === e.InstigatorId) && this.h2r() ? (o = (this.Entity.GetComponent(61)?.GetAttributeHolder())?.GetComponent(185)) && o !== this ? o.AddBuff(t, e) : CombatLog_1.CombatLog.Error("Buff", this.Entity, "添加幻象buff时无法获取到合法的召唤者", ["buffId", t], ["reason", e?.Reason]) : super.AddBuff(t, e)
+        !(this.CreatureDataId === e.InstigatorId) && this.h2r() ? (o = (this.Entity.GetComponent(63)?.GetAttributeHolder())?.GetComponent(187)) && o !== this ? o.AddBuff(t, e) : CombatLog_1.CombatLog.Error("Buff", this.Entity, "添加幻象buff时无法获取到合法的召唤者", ["buffId", t], ["reason", e?.Reason]) : super.AddBuff(t, e)
     }
     RemoveBuff(t, e, o) {
         var i;
-        this.h2r() && ((i = (this.Entity.GetComponent(61)?.GetAttributeHolder())?.GetComponent(185)) && i !== this ? i.RemoveBuff(t, e, o) : CombatLog_1.CombatLog.Error("Buff", this.Entity, "移除幻象buff时无法获取到合法的召唤者", ["buffId", t], ["reason", o])), super.RemoveBuff(t, e, o)
+        this.h2r() && ((i = (this.Entity.GetComponent(63)?.GetAttributeHolder())?.GetComponent(187)) && i !== this ? i.RemoveBuff(t, e, o) : CombatLog_1.CombatLog.Error("Buff", this.Entity, "移除幻象buff时无法获取到合法的召唤者", ["buffId", t], ["reason", o])), super.RemoveBuff(t, e, o)
     }
     GetBuffApplyTarget(t, e) {
         var o;
-        return this.CreatureDataId === e || !this.h2r() ? this : (o = (this.Entity.GetComponent(61)?.GetAttributeHolder())?.GetComponent(185)) && o !== this ? o.GetBuffApplyTarget(t, e) : void 0
+        return this.CreatureDataId === e || !this.h2r() ? this : (o = (this.Entity.GetComponent(63)?.GetAttributeHolder())?.GetComponent(187)) && o !== this ? o.GetBuffApplyTarget(t, e) : void 0
     }
 };
-VisionBuffComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(187)], VisionBuffComponent), exports.VisionBuffComponent = VisionBuffComponent;
+VisionBuffComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(189)], VisionBuffComponent), exports.VisionBuffComponent = VisionBuffComponent;
 //# sourceMappingURL=VisionBuffComponent.js.map

@@ -41,6 +41,7 @@ const UE = require("ue"),
     GenericLayout_1 = require("../Util/Layout/GenericLayout"),
     LguiUtil_1 = require("../Util/LguiUtil"),
     LongPressButton_1 = require("../Util/LongPressButton"),
+    VillageInfrController_1 = require("../VillageInfr/VillageInfrController"),
     RegionalTerminalBarItem_1 = require("./RegionalTerminal/View/RegionalTerminalBarItem"),
     ExploreInfoItem_1 = require("./SubItems/ExploreInfoItem"),
     HandleCursorButton_1 = require("./SubItems/HandleCursorButton"),
@@ -89,25 +90,25 @@ class WorldMapView extends UiTickViewBase_1.UiTickViewBase {
                 const _ = Vector2D_1.Vector2D.Create(t.X, t.Y);
                 if (!Info_1.Info.IsBuildShipping && (n = MapUtil_1.MapUtil.UiPosition2WorldPosition(Vector_1.Vector.Create(t.X, t.Y, 0)), e = MapController_1.MapController.GetMarkPosition(t.X, -t.Y)) && (n.Set(e.X * MapDefine_1.UNIT, e.Y * MapDefine_1.UNIT, e.Z * MapDefine_1.UNIT), WorldNavigation_1.WorldNavigation.TestFindPath(n, t => {
                         t ? UiManager_1.UiManager.IsViewOpen("WorldMapView") && UiManager_1.UiManager.CloseViewAsync("WorldMapView") : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 61, "大世界寻路失败")
-                    })), this.WorldMapUiEntity.IsInPlayerMap && this.WorldMapUiEntity.PlayerComponent.PlayerOutOfBound && this.C4o(_, this.v3o.SelfPlayerNode, !0)[0]) this.WorldMapUiEntity.MoveComponent.FocusPlayer(this.WorldMapUiEntity.PlayerComponent.PlayerUiPosition, !0, 1);
+                    })), this.WorldMapUiEntity.IsInPlayerMap && this.WorldMapUiEntity.PlayerComponent.PlayerOutOfBound && this.C4o(_, this.v3o.SelfPlayerNode, !0)[0]) this.u2l();
                 else {
                     const l = [];
                     var e = Vector_1.Vector.Create(t.X, t.Y, t.Z),
                         s = [],
-                        h = [],
-                        r = async t => {
+                        r = [],
+                        h = async t => {
                             var e = await t.GetRootItemAsync();
                             return [t, e]
                         };
-                    for (const M of this.v3o.GetMarkItemsByClickPosition(e)) M.View && M.GetInteractiveFlag() && !M.IsOutOfBound && s.push(r(M));
+                    for (const M of this.v3o.GetMarkItemsByClickPosition(e)) M.View && M.GetInteractiveFlag() && !M.IsOutOfBound && s.push(h(M));
                     let i = s.length <= 1;
                     var a, n = Promise.all(s).then(t => {
                         for (const e of t) this.C4o(_, e[1], i)[0] && l.push(e[0])
                     });
                     for ([, a] of this.v3o.GetAllMarkItems())
-                        for (var [, o] of a) o.IsOutOfBound && h.push(r(o));
-                    i = h.length <= 1;
-                    t = Promise.all(h).then(t => {
+                        for (var [, o] of a) o.IsOutOfBound && r.push(h(o));
+                    i = r.length <= 1;
+                    t = Promise.all(r).then(t => {
                         for (const e of t) this.C4o(_, e[1], i)[0] && l.push(e[0])
                     });
                     Promise.all([t, n]).then(() => {
@@ -117,33 +118,33 @@ class WorldMapView extends UiTickViewBase_1.UiTickViewBase {
             }
         }, this.f4o = (t, e) => {
             this.WorldMapUiEntity.QuickNavigateComponent.NavigateTo(t.MarkId, t.MarkType, !0)
-        }, this.viu = (s, h) => {
+        }, this.viu = (s, r) => {
             if (!this.WorldMapUiEntity.ClickedItem || this.WorldMapUiEntity.ClickedItem.MarkId !== s.MarkId) {
                 var t = ModelManager_1.ModelManager.WorldMapModel;
                 if (t.CurrentFocalMarkId && t.CurrentFocalMarkType && this.v3o.SetMarkUnFocal(t.CurrentFocalMarkType, t.CurrentFocalMarkId), this.v3o.SetMarkFocal(s.MarkType, s.MarkId), t.CurrentFocalMarkType = s.MarkType, t.CurrentFocalMarkId = s.MarkId, t.EnableDebug && MapDebugger_1.MapDebugger.PrintMarkItemDumpInfo(this.WorldMapUiEntity.Map, s), this.WorldMapUiEntity?.WorldMapExtraUiPanelComponent.IsExtraUiViewOpened) this.WorldMapUiEntity?.WorldMapExtraUiPanelComponent.ClickSingleMark(s);
                 else {
                     let t = !0;
-                    this.WorldMapUiEntity.SecondaryUiComponent.IsInternalSecondaryUiOpen() && (!s.IsOutOfBound || h ? this.z3o = !0 : this.z3o = !1, t = !1), this.u4o(() => {
+                    this.WorldMapUiEntity.SecondaryUiComponent.IsInternalSecondaryUiOpen() && (!s.IsOutOfBound || r ? this.z3o = !0 : this.z3o = !1, t = !1), this.u4o(() => {
                         var t, e, i;
-                        s.IsOutOfBound && (this.WorldMapUiEntity.MoveComponent.SetMapPosition(s, !0, 1, void 0, void 0, !0, !0), !h) || (this.R3o && !this.R3o.IsDestroy && this.R3o.GetRootItemAsync().then(t => {
+                        s.IsOutOfBound && (this.WorldMapUiEntity.MoveComponent.SetMapPosition(s, !0, 1, void 0, void 0, !0, !0), !r) || (this.R3o && !this.R3o.IsDestroy && this.R3o.GetRootItemAsync().then(t => {
                             t && this.v4o(t).StopSequenceByKey("Dianji")
                         }), this.R3o = s, this.WorldMapUiEntity.ClickedItem = s, this.WorldMapUiEntity.ClickedItem?.SetSelected(!0), this.WorldMapUiEntity.UpdateSingleMarkItem(s, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 63, "点击图标", ["追踪状态:", s.IsTracked], ["MarkId:", s.MarkId], ["IsMultiMap:", s.IsMultiMap()]), this.WorldMapUiEntity.ClickedItem.IsMultiMap() ? (i = this.WorldMapUiEntity.ClickedItem.GetMultiMapId(), (i = ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigById(i)) && (t = 0 < i.Area.length ? i.Area[0] : this.WorldMapUiEntity.Map.GetWorldMapCenterAreaId(), e = i.GroupId, i = i.Floor, this.WorldMapUiEntity.MultiFloorComponent.SelectMultiMapFloor(t, e, i, !0))) : this.WorldMapUiEntity.MultiFloorComponent.DeSelectMultiMapFloor(), this.M4o(s))
                     }, t)
                 }
             }
         }, this.E4o = async (i, s) => {
-            var h = i.filter(t => t.IsOutOfBound);
-            if (0 === h.length) this.WorldMapUiEntity.SecondaryUiComponent.ShowMarkMenu(this.RootItem, i), this.v3o.SetClickRangeVisible(!0, s);
+            var r = i.filter(t => t.IsOutOfBound);
+            if (0 === r.length) this.WorldMapUiEntity.SecondaryUiComponent.ShowMarkMenu(this.RootItem, i), this.v3o.SetClickRangeVisible(!0, s);
             else {
-                let t = h[0];
+                let t = r[0];
                 i = await t.GetRootItemAsync();
                 let e = Vector2D_1.Vector2D.Distance(s, Vector2D_1.Vector2D.Create(i.GetAnchorOffset()));
-                var r = [];
-                for (const o of h) o.View && r.push((async t => {
+                var h = [];
+                for (const o of r) o.View && h.push((async t => {
                     var e = await t.GetRootItemAsync();
                     return [t, e]
                 })(o));
-                for (const _ of await Promise.all(r)) {
+                for (const _ of await Promise.all(h)) {
                     var a = _[0],
                         n = _[1],
                         n = Vector2D_1.Vector2D.Distance(s, Vector2D_1.Vector2D.Create(n.GetAnchorOffset()));
@@ -162,10 +163,10 @@ class WorldMapView extends UiTickViewBase_1.UiTickViewBase {
             i && this.WorldMapUiEntity.UpdateSingleMarkItem(i, !0), this.WorldMapUiEntity.ClickedItem?.MarkType === t && this.WorldMapUiEntity.ClickedItem?.MarkId === e && (this.WorldMapUiEntity.ClickedItem.IsIgnoreScaleShow = !1, this.WorldMapUiEntity.ClickedItem = void 0)
         }, this.R4o = (t, e) => {
             this.WorldMapUiEntity.QuickNavigateComponent.NavigateTo(e, t, !0)
-        }, this.XYa = (t, e, i, s, h) => {
-            h && !this.v3o.GetMarkItem(e, t) && ModelManager_1.ModelManager.MapModel.CreateTempMapMark(t);
-            h = this.v3o.GetMarkItem(e, t);
-            h ? (this.WorldMapUiEntity.MoveComponent.PushMap(h, s), i && 1 !== h.MarkType && this.U4o(h.MarkType, t)) : MapLogger_1.MapLogger.Warn(63, "聚焦了不存在的标记", ["地图标记类型:", e], ["地图标记Id", t])
+        }, this.XYa = (t, e, i, s, r) => {
+            r && !this.v3o.GetMarkItem(e, t) && ModelManager_1.ModelManager.MapModel.CreateTempMapMark(t);
+            r = this.v3o.GetMarkItem(e, t);
+            r ? (this.WorldMapUiEntity.MoveComponent.PushMap(r, s), i && 1 !== r.MarkType && this.U4o(r.MarkType, t)) : MapLogger_1.MapLogger.Warn(63, "聚焦了不存在的标记", ["地图标记类型:", e], ["地图标记Id", t])
         }, this.eZa = t => {
             this.i2l(t)
         }, this.r2l = t => {
@@ -196,7 +197,10 @@ class WorldMapView extends UiTickViewBase_1.UiTickViewBase {
         }, this._2l = () => {
             this.WorldMapUiEntity?.IsInPlayerMap && this.WorldMapUiEntity?.IsInPlayerGravity ? this.u2l() : this.c2l()
         }, this.u2l = () => {
-            this.$lh(), this.WorldMapUiEntity?.MoveComponent.FocusPlayer(this.WorldMapUiEntity.PlayerComponent.PlayerUiPosition, !0, 1)
+            this.$lh();
+            var t, e = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId(),
+                i = ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigByAreaId(e);
+            i && (t = i.GroupId, i = i.Floor, this.WorldMapUiEntity.MultiFloorComponent.SelectMultiMapFloor(e, t, i, !0)), this.WorldMapUiEntity?.MoveComponent.FocusPlayer(this.WorldMapUiEntity.PlayerComponent.PlayerUiPosition, !0, 1)
         }, this.m2l = () => {
             const t = this.d2l();
             t.length <= 0 ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Tracking_List_Empty_Text") : (this.WorldMapUiEntity.SecondaryUiComponent.IsSecondaryUiOpening && (this.z3o = !0), this.u4o(() => {
@@ -228,8 +232,8 @@ class WorldMapView extends UiTickViewBase_1.UiTickViewBase {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 63, "服务端通知绘制寻路点->世界地图");
             var e = ModelManager_1.ModelManager.WorldMapModel.GetDebugMapPath(),
                 i = (e.Empty(), new Vector2D_1.Vector2D);
-            for (const h of t.rS_) {
-                var s = Vector_1.Vector.Create(h);
+            for (const r of t.rS_) {
+                var s = Vector_1.Vector.Create(r);
                 MapUtil_1.MapUtil.WorldPosition2UiPosition2D(Vector2D_1.Vector2D.Create(s.X, s.Y), i), e.Add(i.ToUeVector2D())
             }
             this.WorldMapUiEntity.Map.SetDebugPath(e)
@@ -283,8 +287,8 @@ class WorldMapView extends UiTickViewBase_1.UiTickViewBase {
         ModelManager_1.ModelManager.ExploreProgressModel.LoadLocalShowNoteIdMap(), this.M3o = this.OpenParam, this.iZa(), this.Zvm(), this.BFo = this.GetItem(12).GetOwner().GetComponentByClass(UE.KuroWorldMapUIParams.StaticClass()), await this.tDd() || this.CloseMe()
     }
     Zvm() {
-        var t = ConfigManager_1.ConfigManager.WorldMapConfig.GetAkiMapConfig(this.$Ya);
-        this.zAd = t.ShowMode, ModelManager_1.ModelManager.FlagChallengeBattleModel.IsInFlagChallengeDungeon && (this.zAd = 1), this.NXs.SetWorldMapSelfShow(this.zAd), this.fea.SetWorldMapSelfShow(this.zAd), this.aMd.SetWorldMapSelfShow(this.zAd), this.ZAd.SetWorldMapSelfShow(this.zAd), this.DJm.SetWorldMapSelfShow(this.zAd)
+        var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(ModelManager_1.ModelManager.CreatureModel.GetInstanceId());
+        this.zAd = t.MapShowMode, ModelManager_1.ModelManager.FlagChallengeBattleModel.IsInFlagChallengeDungeon && (this.zAd = 1), this.NXs.SetWorldMapSelfShow(this.zAd), this.fea.SetWorldMapSelfShow(this.zAd), this.aMd.SetWorldMapSelfShow(this.zAd), this.ZAd.SetWorldMapSelfShow(this.zAd), this.DJm.SetWorldMapSelfShow(this.zAd)
     }
     iZa() {
         var t, e;
@@ -298,8 +302,11 @@ class WorldMapView extends UiTickViewBase_1.UiTickViewBase {
         !ConfigManager_1.ConfigManager.WorldMapConfig.IsMapInWorld(i) && t.LastHighLevelArea && (t = e.GetLevelOneAreaId(t.LastHighLevelArea), i = e.GetAreaInfo(t)?.MapConfigId ?? i), this.$Ya = i, ConfigManager_1.ConfigManager.WorldMapConfig.IsMapInWorld(i) || (this.$Ya = MapDefine_1.BIG_WORLD_MAP_ID, MapLogger_1.MapLogger.Error(63, "[地图系统]->获取上一次大世界区域配置失败", ["MapId:", this.$Ya], ["lastBigSceneMiniMapInfo", s]))
     }
     async tDd() {
-        var t = await Promise.all([ControllerHolder_1.ControllerHolder.ExploreProgressController.AllExploreProgressAsyncRequest(UiDefine_1.UI_REQUEST_TIMEOUT), ControllerHolder_1.ControllerHolder.LordGymController.LordGymInfoRequest(UiDefine_1.UI_REQUEST_TIMEOUT), ControllerHolder_1.ControllerHolder.TowerController.RefreshTower(UiDefine_1.UI_REQUEST_TIMEOUT), ControllerHolder_1.ControllerHolder.MingSuController.SendDarkCoastDeliveryRequestAsync(), ControllerHolder_1.ControllerHolder.LevelPlayReportController.RequestSimpleTrackReportAsync()]);
+        var t = await Promise.all([ControllerHolder_1.ControllerHolder.ExploreProgressController.AllExploreProgressAsyncRequest(UiDefine_1.UI_REQUEST_TIMEOUT), ControllerHolder_1.ControllerHolder.LordGymController.LordGymInfoRequest(UiDefine_1.UI_REQUEST_TIMEOUT), ControllerHolder_1.ControllerHolder.TowerController.RefreshTower(UiDefine_1.UI_REQUEST_TIMEOUT), ControllerHolder_1.ControllerHolder.MingSuController.SendDarkCoastDeliveryRequestAsync(), ControllerHolder_1.ControllerHolder.LevelPlayReportController.RequestSimpleTrackReportAsync(), this.oWC()]);
         return ControllerHolder_1.ControllerHolder.PowerController.SendUpdatePowerRequest([ItemDefines_1.EItemId.Power, ItemDefines_1.EItemId.OverPower]), await Promise.all([this.Gkn(), this.Q4o(), this.X4o(), this.iDd(), this.rYs(), this.Y4o(), this.J4o(), this.rDd(), this.oDd(), this.eym(), this.UJm()]), this.z4o(), this.nDd(), await this.W3o.OnWorldMapBeforeStartAsync(), t.every(t => t)
+    }
+    async oWC() {
+        return !ModelManager_1.ModelManager.FunctionModel.IsOpen(10150) || VillageInfrController_1.VillageInfrController.RequestInfrV2Info()
     }
     async Gkn() {
         var t = ModelManager_1.ModelManager.MapModel.GetInstanceIdByWorldMapId(this.$Ya);
@@ -363,10 +370,10 @@ class WorldMapView extends UiTickViewBase_1.UiTickViewBase {
         this.DJm.OpenParam = this.M3o?.RegionalTerminalBarItemParams, await this.DJm.CreateByActorAsync(this.GetItem(24).GetOwner())
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MarkMenuClickItem, this.f4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenViewBegined, this.yhl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapPointerDrag, this.vKe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapFingerExpandClose, this.x4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapWheelAxisInput, this.x4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapHandleTriggerAxisInput, this.x4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapZoomBtnInput, this.x4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapPointerUp, this.GFo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSecondaryUiClosed, this._4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSecondaryUiOpened, this.d4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.XBo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapFocusPlayer, this._2l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapShowTrackList, this.m2l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TrackMenuClickItem, this.C2l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GetAreaProgress, this.eDd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWorldMapTrackMarkItem, this.R4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CreateMapMark, this.I4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddMapMark, this.mdl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveMapMark, this.T4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BlackScreenFadeOnPlotToWorldMap, this.e4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapFocalMarkItem, this.XYa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeWorldMap, this.eZa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ToggleShowCustomMark, this.r2l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ToggleShowCompletedPlayMark, this.o2l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NavigateMarkAndShowRange, this.s2l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenExploreAreaDetailViewFromMap, this.A8l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenExtraUiFromMap, this._af), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MapOpenFogChange, this.Vhl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapActivityListDataUpdate, this.hMd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetWorldMapCursorButtonVisible, this.l9f), Info_1.Info.IsBuildShipping || (InputDistributeController_1.InputDistributeController.BindKey(InputMappingsDefine_1.keyMappings.C, this.V61), Net_1.Net.Register(28961, this.F61))
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MarkMenuClickItem, this.f4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenViewBegined, this.yhl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapPointerDrag, this.vKe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapFingerExpandClose, this.x4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapWheelAxisInput, this.x4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapHandleTriggerAxisInput, this.x4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapZoomBtnInput, this.x4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapPointerUp, this.GFo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSecondaryUiClosed, this._4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSecondaryUiOpened, this.d4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.XBo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapFocusPlayer, this._2l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapShowTrackList, this.m2l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TrackMenuClickItem, this.C2l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GetAreaProgress, this.eDd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWorldMapTrackMarkItem, this.R4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CreateMapMark, this.I4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddMapMark, this.mdl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveMapMark, this.T4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BlackScreenFadeOnPlotToWorldMap, this.e4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapFocalMarkItem, this.XYa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeWorldMap, this.eZa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ToggleShowCustomMark, this.r2l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ToggleShowCompletedPlayMark, this.o2l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NavigateMarkAndShowRange, this.s2l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenExploreAreaDetailViewFromMap, this.A8l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenExtraUiFromMap, this._af), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MapOpenFogChange, this.Vhl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapActivityListDataUpdate, this.hMd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetWorldMapCursorButtonVisible, this.l9f), Info_1.Info.IsBuildShipping || (InputDistributeController_1.InputDistributeController.BindKey(InputMappingsDefine_1.keyMappings.C, this.V61), Net_1.Net.Register(19366, this.F61))
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MarkMenuClickItem, this.f4o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenViewBegined, this.yhl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapPointerDrag, this.vKe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapFingerExpandClose, this.x4o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapWheelAxisInput, this.x4o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapHandleTriggerAxisInput, this.x4o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapZoomBtnInput, this.x4o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapPointerUp, this.GFo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSecondaryUiClosed, this._4o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSecondaryUiOpened, this.d4o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.XBo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapFocusPlayer, this._2l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapShowTrackList, this.m2l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrackMenuClickItem, this.C2l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GetAreaProgress, this.eDd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWorldMapTrackMarkItem, this.R4o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CreateMapMark, this.I4o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddMapMark, this.mdl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveMapMark, this.T4o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BlackScreenFadeOnPlotToWorldMap, this.e4o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapFocalMarkItem, this.XYa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeWorldMap, this.eZa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ToggleShowCustomMark, this.r2l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ToggleShowCompletedPlayMark, this.o2l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NavigateMarkAndShowRange, this.s2l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenExploreAreaDetailViewFromMap, this.A8l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenExtraUiFromMap, this._af), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MapOpenFogChange, this.Vhl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapActivityListDataUpdate, this.hMd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetWorldMapCursorButtonVisible, this.l9f), Info_1.Info.IsBuildShipping || (InputDistributeController_1.InputDistributeController.UnBindKey(InputMappingsDefine_1.keyMappings.C, this.V61), Net_1.Net.UnRegister(28961))
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MarkMenuClickItem, this.f4o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenViewBegined, this.yhl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapPointerDrag, this.vKe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapFingerExpandClose, this.x4o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapWheelAxisInput, this.x4o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapHandleTriggerAxisInput, this.x4o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapZoomBtnInput, this.x4o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapPointerUp, this.GFo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSecondaryUiClosed, this._4o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSecondaryUiOpened, this.d4o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.XBo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapFocusPlayer, this._2l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapShowTrackList, this.m2l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrackMenuClickItem, this.C2l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GetAreaProgress, this.eDd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWorldMapTrackMarkItem, this.R4o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CreateMapMark, this.I4o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddMapMark, this.mdl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveMapMark, this.T4o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BlackScreenFadeOnPlotToWorldMap, this.e4o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapFocalMarkItem, this.XYa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeWorldMap, this.eZa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ToggleShowCustomMark, this.r2l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ToggleShowCompletedPlayMark, this.o2l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NavigateMarkAndShowRange, this.s2l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenExploreAreaDetailViewFromMap, this.A8l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenExtraUiFromMap, this._af), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MapOpenFogChange, this.Vhl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapActivityListDataUpdate, this.hMd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetWorldMapCursorButtonVisible, this.l9f), Info_1.Info.IsBuildShipping || (InputDistributeController_1.InputDistributeController.UnBindKey(InputMappingsDefine_1.keyMappings.C, this.V61), Net_1.Net.UnRegister(19366))
     }
     OnStart() {
         this.i5o(), this.Tka(), this.K3o = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(14)), this.K3o.BindSequenceCloseEvent(this.Ceh), this.GetText(18).ShowTextNew("ChangeMapBtn_Text"), this.ZAd.SetInfo(this.WorldMapUiEntity, this.u4o), this.ZAd.UpdateBtnRedOrNew(!1, !1), this.GetText(21).SetUIActive(ModelManager_1.ModelManager.WorldMapModel.EnableDebug), this.sDd()
@@ -410,14 +417,14 @@ class WorldMapView extends UiTickViewBase_1.UiTickViewBase {
                 i = Vector2D_1.Vector2D.Create(0, 0),
                 s = (LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiCenterPosition(UE.KuroStaticLibrary.GetViewPortMousePosition(), i), ModelManager_1.ModelManager.WorldMapModel.MapScale),
                 e = Vector_1.Vector.Create((i.X - e.X) / s * MapDefine_1.UNIT, -(i.Y - e.Y) / s * MapDefine_1.UNIT, 0),
-                h = (ModelManager_1.ModelManager.WorldMapModel.LastWorldMapPointerWorldPosition = e, this.WorldMapUiEntity.ClickedItem);
+                r = (ModelManager_1.ModelManager.WorldMapModel.LastWorldMapPointerWorldPosition = e, this.WorldMapUiEntity.ClickedItem);
             let t = `地图调试信息(编辑器下默认打开)                    
 输入GM EnableMapDebugMode#0 可关闭                    
 地图Id:${ModelManager_1.ModelManager.WorldMapModel.CurrentWorldMapConfigId},重力:${ModelManager_1.ModelManager.WorldMapModel.WorldMapGravity},副本Id:${ModelManager_1.ModelManager.CreatureModel.GetInstanceId()},一级区域Id:${MapUtil_1.MapUtil.GetWorldMapLevelOneAreaId()}                    
 指针Ui坐标(米): X:${i.X.toFixed(2)},Y:${i.Y.toFixed(2)}                    
 指针世界坐标(厘米): X:${Math.floor(e.X)},Y:${Math.floor(e.Y)},Z:${Math.floor(e.Z)}                    
 地图缩放:${s},最小缩放:${ModelManager_1.ModelManager.WorldMapModel.MapScaleMin},最大缩放:${ModelManager_1.ModelManager.WorldMapModel.MapScaleMax}                    `;
-            void 0 !== h && (i = MapDebugger_1.MapDebugger.DumpMarkItemForUi(this.v3o, h), t = t + `
+            void 0 !== r && (i = MapDebugger_1.MapDebugger.DumpMarkItemForUi(this.v3o, r), t = t + `
 ` + i), this.GetText(21).SetText(t)
         }
     }
@@ -429,9 +436,9 @@ class WorldMapView extends UiTickViewBase_1.UiTickViewBase {
                 e = (this.B3o.Set(i.X, i.Y), this.G3o[0] = MAX_INT32_NUMBER, this.w3o.splice(0), this.v3o.GetAllMarkItems()),
                 s = e.size <= 1;
             for ([, t] of e)
-                for (var [, h] of t) {
-                    var [r, a] = this.y2l(this.B3o, Vector2D_1.Vector2D.Create(h.UiPosition.X, h.UiPosition.Y), s, !0), n = h.GetInteractiveFlag();
-                    r && n && (this.G3o[0] > a && (this.G3o[0] = a, this.G3o[1] = h), this.w3o.push(h))
+                for (var [, r] of t) {
+                    var [h, a] = this.y2l(this.B3o, Vector2D_1.Vector2D.Create(r.UiPosition.X, r.UiPosition.Y), s, !0), n = r.GetInteractiveFlag();
+                    h && n && (this.G3o[0] > a && (this.G3o[0] = a, this.G3o[1] = r), this.w3o.push(r))
                 }
             this.JAd.SetSelected(!1)
         }
@@ -509,8 +516,8 @@ class WorldMapView extends UiTickViewBase_1.UiTickViewBase {
     }
     y2l(t, e, i, s) {
         t = Vector2D_1.Vector2D.Distance(t, e);
-        let h = i ? WorldMapDefine_1.MARK_CLICK_RANGE : this.BFo.MarkMenuRectSize;
-        return s && (h *= ModelManager_1.ModelManager.WorldMapModel.JoystickClickMultiplier), [t * this.MapScale <= h, t]
+        let r = i ? WorldMapDefine_1.MARK_CLICK_RANGE : this.BFo.MarkMenuRectSize;
+        return s && (r *= ModelManager_1.ModelManager.WorldMapModel.JoystickClickMultiplier), [t * this.MapScale <= r, t]
     }
     g4o(t) {
         this.WorldMapUiEntity.MoveComponent.IsTweeningMove && this.WorldMapUiEntity.MoveComponent.KillTweening(), this.WorldMapUiEntity?.WorldMapExtraUiPanelComponent.IsExtraUiViewOpened ? this.WorldMapUiEntity?.WorldMapExtraUiPanelComponent.ClickEmpty(t) : (ModelManager_1.ModelManager.WorldMapModel.CurrentFocalMarkId && ModelManager_1.ModelManager.WorldMapModel.CurrentFocalMarkType && this.v3o.SetMarkUnFocal(ModelManager_1.ModelManager.WorldMapModel.CurrentFocalMarkType, ModelManager_1.ModelManager.WorldMapModel.CurrentFocalMarkId), WorldMapController_1.WorldMapController.ClearFocalMarkItem(), this.WorldMapUiEntity.SecondaryUiComponent.IsSecondaryUiOpening ? (this.z3o = !1, this.WorldMapUiEntity.UpdateMarkItems(), this.u4o()) : ModelManager_1.ModelManager.MapModel.GetMarkCountByType(9) === ModelManager_1.ModelManager.WorldMapModel.CustomMarkSize ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("WorldMapTagFull") : ModelManager_1.ModelManager.WorldMapModel.CustomMarksIsShow && !ModelManager_1.ModelManager.WorldMapModel.EnableInstanceDungeonFilterMark && (this.WorldMapUiEntity.ClickedItem = this._5o(t), this.WorldMapUiEntity.ClickedItem && (this.WorldMapUiEntity.ClickedItem.IsIgnoreScaleShow = !0, this.WorldMapUiEntity.ClickedItem.IsCanShowView = !0, this.M4o(this.WorldMapUiEntity.ClickedItem, 0)), AudioSystem_1.AudioSystem.PostEvent("play_ui_ia_spl_map_click_com")))
@@ -572,18 +579,18 @@ class WorldMapView extends UiTickViewBase_1.UiTickViewBase {
         }
         var e = this.v3o.GetMarkItem(t.MarkType, t.MarkId),
             s = t.FocusTween ?? !0,
-            h = Vector2D_1.Vector2D.Create(i);
-        e ? this.WorldMapUiEntity.MoveComponent.PushMap(e, s) : this.WorldMapUiEntity.MoveComponent.PushMapByUiPosition(i, s), await this.WorldMapUiEntity?.Map?.MapRangePanel.SetRangeComponentShow(h, t.Width, t.Height), t.Tips && ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(t.Tips)
+            r = Vector2D_1.Vector2D.Create(i);
+        e ? this.WorldMapUiEntity.MoveComponent.PushMap(e, s) : this.WorldMapUiEntity.MoveComponent.PushMapByUiPosition(i, s), await this.WorldMapUiEntity?.Map?.MapRangePanel.SetRangeComponentShow(r, t.Width, t.Height), t.Tips && ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(t.Tips)
     }
     U4o(t, e) {
         var i = this.v3o.GetMarkItem(t, e);
         if (i) {
             if (i.GetIsStrictConfigMark()) {
-                var s, h = i;
-                if (!h.IsFogUnlock) return s = h.MarkConfig.FogHide, s = ConfigManager_1.ConfigManager.WorldMapConfig.GetMapFogConfig(s), void this.u7c(s?.UnlockCondition ?? 0);
-                if (!h.IsConditionShouldShow && !i.MarkItemEntity.IsTempMapMark) {
-                    if (29 !== h.MarkType && 28 !== h.MarkType) return void this.u7c(h.MarkConfig.ShowCondition);
-                    if (!h.IsConditionShouldShowWithoutServerState && !i.MarkItemEntity.IsTempMapMark) return void this.u7c(h.MarkConfig.ShowCondition)
+                var s, r = i;
+                if (!r.IsFogUnlock) return s = r.MarkConfig.FogHide, s = ConfigManager_1.ConfigManager.WorldMapConfig.GetMapFogConfig(s), void this.u7c(s?.UnlockCondition ?? 0);
+                if (!r.IsConditionShouldShow && !i.MarkItemEntity.IsTempMapMark) {
+                    if (29 !== r.MarkType && 28 !== r.MarkType) return void this.u7c(r.MarkConfig.ShowCondition);
+                    if (!r.IsConditionShouldShowWithoutServerState && !i.MarkItemEntity.IsTempMapMark) return void this.u7c(r.MarkConfig.ShowCondition)
                 }
             }
             i.IsCanShowView = !0, i.IsIgnoreScaleShow = !0, i.GetInteractiveFlag() && this.viu(i, !0)
@@ -610,19 +617,19 @@ class WorldMapView extends UiTickViewBase_1.UiTickViewBase {
     GetGuideUiItemAndUiItemForShowEx(t) {
         let e = void 0;
         var i = t[0];
-        if ("BVB_Level" === i) return h = Number(t[1]), (s = this.v3o?.GetMarkItem(45, h)) ? (s = s.GetRootItemSync()) ? [s, s] : void 0 : void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 95, "聚焦引导的额外参数配置有误, 找不到对应的卡牌NPC标记", ["markId", h]));
+        if ("BVB_Level" === i) return r = Number(t[1]), (s = this.v3o?.GetMarkItem(45, r)) ? (s = s.GetRootItemSync()) ? [s, s] : void 0 : void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 95, "聚焦引导的额外参数配置有误, 找不到对应的卡牌NPC标记", ["markId", r]));
         if ("BarItem" === i) return this.DJm?.GetGuideUiItemAndUiItemForShowEx(t);
         if ("PanelIndex" === t[0]) {
             var s = Number(t[1]);
             e = this.WorldMapUiEntity.SecondaryUiComponent.GetSecondaryPanelGuideFocusUiItem(s)
         } else {
-            var h = Number(t[0]),
-                i = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(h)?.ObjectType;
-            if (!i) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "聚焦引导的额外参数配置有误, 找不到地图标记", ["markId", h]));
-            const r = this.v3o.GetMarkItem(i, h);
-            if (this.WorldMapUiEntity.MoveComponent.SetMapPosition(r, !0, 1, void 0, void 0, !0, !0), void 0 === (e = r?.View?.GetIconItem())) return;
+            var r = Number(t[0]),
+                i = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(r)?.ObjectType;
+            if (!i) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "聚焦引导的额外参数配置有误, 找不到地图标记", ["markId", r]));
+            const h = this.v3o.GetMarkItem(i, r);
+            if (this.WorldMapUiEntity.MoveComponent.SetMapPosition(h, !0, 1, void 0, void 0, !0, !0), void 0 === (e = h?.View?.GetIconItem())) return;
             e.GetOwner().AddComponentByClass(UE.UIButtonComponent.StaticClass(), !1, new UE.Transform, !1).OnClickCallBack.Bind(() => {
-                this.f4o(r)
+                this.f4o(h)
             })
         }
         return void 0 !== e ? [e, e] : void 0

@@ -103,6 +103,9 @@ class GuideFocusNew {
     get HideWhenOtherPopViewOccur() {
         return this.hidewhenotherpopviewoccur()
     }
+    get CheckShowByIsShowOrShowing() {
+        return this.checkshowbyisshoworshowing()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -297,6 +300,10 @@ class GuideFocusNew {
     }
     hidewhenotherpopviewoccur() {
         var t = this.J7.__offset(this.z7, 66);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
+    }
+    checkshowbyisshoworshowing() {
+        var t = this.J7.__offset(this.z7, 68);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
 }

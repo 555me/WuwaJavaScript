@@ -7,10 +7,13 @@ const UiManager_1 = require("../../../Ui/UiManager"),
     RacingBetsCommandBase_1 = require("./RacingBetsCommandBase");
 class OpenRacingBetsGamePlayPreviewViewCommand extends RacingBetsCommandBase_1.RacingBetsCommandBase {
     constructor() {
-        super(...arguments), this.CommandType = 52
+        super(...arguments), this.CommandType = 52, this.U8i = !1
+    }
+    Init(e = !1) {
+        this.U8i = e
     }
     async OnExecute() {
-        await UiManager_1.UiManager.OpenViewAsync("RacingBetsGamePlayPreviewView"), UiSceneDangoActorManager_1.UiSceneDangoActorManager.SetAllActorVisible(!1)
+        await UiManager_1.UiManager.OpenViewAsync("RacingBetsGamePlayPreviewView", this.U8i), UiSceneDangoActorManager_1.UiSceneDangoActorManager.SetAllActorVisible(!1)
     }
     LogInfo() {
         return "RacingBetsGamePlayPreviewView"

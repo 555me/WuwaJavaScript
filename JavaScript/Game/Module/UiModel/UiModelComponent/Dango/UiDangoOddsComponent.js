@@ -42,7 +42,7 @@ let UiDangoOddsComponent = class UiDangoOddsComponent extends UiModelComponentBa
         this.UiModelActorComponent && (e = this.UiModelActorComponent.GetActor(), t = this.UiModelActorComponent.Actor.GetActorScale3D().Z, this.bDc.Multiply(t, this.xzi), t = UiModelUtil_1.UiModelUtil.GetActorLguiPos(e, this.xzi), this.UiOddsItem.SetItemOffset(t))
     }
     SetOffset(e) {
-        this.bDc.Z = e
+        0 !== e && (this.bDc.Z = e)
     }
     Refresh(e, t, i) {
         this.UiOddsItem.RefreshUi(e, t, i)
@@ -51,5 +51,5 @@ let UiDangoOddsComponent = class UiDangoOddsComponent extends UiModelComponentBa
         this.UiOddsItem.SetVisible(e)
     }
 };
-UiDangoOddsComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(28)], UiDangoOddsComponent), exports.UiDangoOddsComponent = UiDangoOddsComponent;
+UiDangoOddsComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(29)], UiDangoOddsComponent), exports.UiDangoOddsComponent = UiDangoOddsComponent;
 //# sourceMappingURL=UiDangoOddsComponent.js.map

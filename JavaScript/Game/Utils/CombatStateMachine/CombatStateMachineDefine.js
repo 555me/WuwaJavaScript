@@ -129,237 +129,253 @@ Object.defineProperty(exports, "__esModule", {
             }
         };
         s.ActionSetRageFullAttribute = class z {};
-        s.State = class A {
+        s.ActionAddTagCount = class A {
+            constructor() {
+                this.TagId = 0, this.Count = 0
+            }
+        };
+        s.ActionRemoveTagCount = class B {
+            constructor() {
+                this.TagId = 0, this.Count = 0
+            }
+        };
+        s.ActionDispatchGameEvent = class C {};
+        s.State = class D {
             constructor() {
                 this.Type = 0, this.Name = void 0
             }
         };
-        s.BindBuff = class B {
+        s.BindBuff = class E {
             constructor() {
                 this.BuffId = 0
             }
         };
-        s.BindSkill = class C {
+        s.BindSkill = class G {
             constructor() {
                 this.SkillId = 0
             }
         };
-        s.BindTag = class D {
+        s.BindTag = class H {
             constructor() {
                 this.TagId = 0
             }
         };
-        s.BindSkillByName = class E {
+        s.BindSkillByName = class I {
             constructor() {
                 this.SkillName = ""
             }
         };
-        s.BindSkillCounter = class G {
+        s.BindSkillCounter = class J {
             constructor() {
                 this.SkillIds = void 0, this.BlackboardKey = "", this.AddValueMin = 0, this.AddValueMax = 0, this.Reset = !1
             }
         };
-        s.BindDelaySuicide = class H {
+        s.BindDelaySuicide = class K {
             constructor() {
                 this.SuicideDelay = 0, this.DestroyDelay = 0
             }
         };
-        s.BindActivateSkillGroup = class I {
+        s.BindActivateSkillGroup = class L {
             constructor() {
                 this.ConfigId = 0
             }
         };
-        s.BindAiHateConfig = class J {
+        s.BindAiHateConfig = class N {
             constructor() {
                 this.ConfigId = 0
             }
         };
-        s.BindAiSenseEnable = class K {
+        s.BindAiSenseEnable = class P {
             constructor() {
                 this.ConfigId = 0
             }
         };
-        s.BindCue = class L {
+        s.BindCue = class Q {
             constructor() {
                 this.CueIds = void 0, this.HideOnLoading = !1
             }
         };
-        s.BindDisableActor = class N {};
-        s.BindLeaveFight = class P {
+        s.BindDisableActor = class R {};
+        s.BindLeaveFight = class S {
             constructor() {
                 this.RandomRadius = 0, this.MinWanderDistance = 0, this.MaxNavigationMillisecond = 0, this.MoveStateForWanderOrReset = !1, this.MaxStopTime = 0, this.BlinkTime = 0, this.UsePatrolPointPriority = !1
             }
         };
-        s.BindMontage = class Q {
+        s.BindMontage = class T {
             constructor() {
                 this.MontageName = "", this.HideOnLoading = !1
             }
         };
-        s.BindBoneVisible = class R {
+        s.BindBoneVisible = class U {
             constructor() {
                 this.BoneName = "", this.Visible = !1
             }
         };
-        s.BindMeshVisible = class S {
+        s.BindMeshVisible = class V {
             constructor() {
                 this.Tag = "", this.Visible = !1, this.PropagateToChildren = !1
             }
         };
-        s.BindBoneCollision = class T {
+        s.BindBoneCollision = class W {
             constructor() {
                 this.BoneName = "", this.IsBlockPawn = !1, this.IsBulletDetect = !1, this.IsBlockCamera = !1, this.IsBlockPawnOnExit = !1, this.IsBulletDetectOnExit = !1, this.IsBlockCameraOnExit = !1
             }
         };
-        s.BindPartPanelVisible = class U {
+        s.BindPartPanelVisible = class X {
             constructor() {
                 this.PartName = "", this.Visible = !1
             }
         };
-        s.BindDeathMontage = class V {
+        s.BindDeathMontage = class Y {
             constructor() {
                 this.DeathType = 0, this.MontageName = ""
             }
         };
-        s.BindPalsy = class W {
+        s.BindDeathMontageByTag = class Z {
+            constructor() {
+                this.MontageTagIds = void 0, this.MontageTagNames = void 0, this.TagMontageNames = void 0
+            }
+        };
+        s.BindPalsy = class $ {
             constructor() {
                 this.CounterAttackEffect = "", this.CounterAttackCamera = ""
             }
         };
-        s.BindCollisionChannel = class X {
+        s.BindCollisionChannel = class ss {
             constructor() {
                 this.IgnoreChannels = void 0
             }
         };
-        s.BindDisableCollision = class Y {};
-        s.Condition = class Z {
+        s.BindDisableCollision = class ts {};
+        s.Condition = class cs {
             constructor() {
                 this.Type = 0, this.Reverse = !1, this.Index = 0, this.Name = void 0
             }
         };
-        s.CondAnd = class $ {
+        s.CondAnd = class is {
             constructor() {
                 this.Conditions = void 0
             }
         };
-        s.CondOr = class ss {
+        s.CondOr = class os {
             constructor() {
                 this.Conditions = void 0
             }
         };
-        s.CondTrue = class ts {};
-        s.CondHpLessThan = class cs {
+        s.CondTrue = class hs {};
+        s.CondHpLessThan = class rs {
             constructor() {
                 this.HpRatio = 0
             }
         };
-        s.CondSkillEnd = class is {};
-        s.CondTag = class os {
+        s.CondSkillEnd = class as {};
+        s.CondTag = class ls {
             constructor() {
                 this.TagId = 0, this.TagName = ""
             }
         };
-        s.CondBBValueCompare = class hs {
+        s.CondBBValueCompare = class us {
             constructor() {
                 this.Key1 = 0, this.Key2 = 0, this.Compare = 0
             }
         };
-        s.CondAttrCompare = class rs {
+        s.CondAttrCompare = class ns {
             constructor() {
                 this.Attr1 = 0, this.Attr2 = 0, this.Compare = 0
             }
         };
-        s.CondAttribute = class as {
+        s.CondAttribute = class vs {
             constructor() {
                 this.AttributeId = 0, this.Min = 0, this.Max = 0
             }
         };
-        s.CondAttributeRate = class ls {
+        s.CondAttributeRate = class ds {
             constructor() {
                 this.AttributeId = 0, this.Denominator = 0, this.Min = 0, this.Max = 0
             }
         };
-        s.CondCheckState = class us {
+        s.CondCheckState = class es {
             constructor() {
                 this.TargetState = 0
             }
         };
-        s.CondHate = class ns {};
-        s.CondTimer = class vs {
+        s.CondHate = class ps {};
+        s.CondTimer = class xs {
             constructor() {
                 this.MinTime = 0, this.MaxTime = 0
             }
         };
-        s.CondWaitClient = class ds {};
-        s.CondCheckStateByName = class es {
+        s.CondWaitClient = class ms {};
+        s.CondCheckStateByName = class Fs {
             constructor() {
                 this.TargetStateName = ""
             }
         };
-        s.CondInstStateChange = class ps {
+        s.CondInstStateChange = class _s {
             constructor() {
                 this.TagId = 0
             }
         };
-        s.CondBuffStack = class xs {
+        s.CondBuffStack = class bs {
             constructor() {
                 this.BuffId = 0, this.MinStack = 0, this.MaxStack = 0
             }
         };
-        s.CondPartLife = class ms {
+        s.CondPartLife = class fs {
             constructor() {
                 this.PartName = "", this.CheckRate = !1, this.Min = 0, this.Max = 0
             }
         };
-        s.CondCheckPartActivated = class Fs {
+        s.CondCheckPartActivated = class js {
             constructor() {
                 this.PartName = ""
             }
         };
-        s.CondListenEvent = class _s {
+        s.CondListenEvent = class Ms {
             constructor() {
                 this.Event = ""
             }
         };
-        s.CondCheckPositionState = class bs {
+        s.CondCheckPositionState = class Os {
             constructor() {
                 this.PositionState = 0
             }
         };
-        s.CondTaskFinish = class fs {};
-        s.CondMontageTimeRemaining = class js {
+        s.CondTaskFinish = class gs {};
+        s.CondMontageTimeRemaining = class ks {
             constructor() {
                 this.Time = 0
             }
         };
-        s.CondListenBeHit = class Ms {
+        s.CondListenBeHit = class qs {
             constructor() {
                 this.NoHitAnimation = !1, this.SoftKnock = !1, this.HeavyKnock = !1, this.KnockUp = !1, this.KnockDown = !1, this.Parry = !1, this.BreakWeakness = !1, this.VisionCounterAttackId = 0
             }
         };
-        s.CondHasMoveInput = class Os {};
-        s.CondCheckGroupPatrol = class gs {};
-        s.CondMontageTimeElapsing = class ks {
+        s.CondHasMoveInput = class ws {};
+        s.CondCheckGroupPatrol = class ys {};
+        s.CondMontageTimeElapsing = class zs {
             constructor() {
                 this.Time = 0
             }
         };
-        s.CondCheckLastState = class qs {
+        s.CondCheckLastState = class As {
             constructor() {
                 this.TargetStateName = ""
             }
         };
-        s.CondCheckDissolveCombine = class ws {};
-        s.Transition = class ys {
+        s.CondCheckDissolveCombine = class Bs {};
+        s.Transition = class Cs {
             constructor() {
                 this.From = 0, this.To = 0, this.TransitionPredictionType = void 0, this.Weight = 0, this.Conditions = void 0
             }
         };
-        s.Node = class zs {
+        s.Node = class Ds {
             constructor() {
                 this.Uuid = 0, this.ReferenceUuid = void 0, this.OverrideCommonUuid = void 0, this.IsAnimStateMachine = !1, this.IsConduitNode = !1, this.IsAnyState = !1, this.Name = "", this.TakeControlType = 0, this.TransitionRule = 0
             }
         };
-        s.StateMachineGroup = class As {
+        s.StateMachineGroup = class Es {
             constructor() {
                 this.Version = void 0, this.StateMachines = void 0, this.Nodes = void 0
             }

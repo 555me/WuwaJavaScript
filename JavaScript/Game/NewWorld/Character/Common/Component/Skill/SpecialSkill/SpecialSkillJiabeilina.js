@@ -35,7 +35,7 @@ class SpecialSkillJiabeilina extends SpecialSkillBase_1.SpecialSkillBase {
     }
     OnStart() {
         var e = this.SpecialSkillComponent.Entity;
-        this.Hte = e.GetComponent(3), this.cBe = e.GetComponent(42), this.Hte?.IsRoleAndCtrlByMe && SpecialSkillJiabeilina.nSm && (this.YIm = new Map, this.oSm(), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharBeforeSkillWithTarget, this.tTu), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnSkillEnd, this.bJe))
+        this.Hte = e.GetComponent(3), this.cBe = e.GetComponent(44), this.Hte?.IsRoleAndCtrlByMe && SpecialSkillJiabeilina.nSm && (this.YIm = new Map, this.oSm(), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharBeforeSkillWithTarget, this.tTu), EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnSkillEnd, this.bJe))
     }
     OnEnd() {
         this.rSm?.clear();
@@ -44,7 +44,7 @@ class SpecialSkillJiabeilina extends SpecialSkillBase_1.SpecialSkillBase {
     }
     OnActivate() {
         var e = this.SpecialSkillComponent.Entity;
-        this.oRe = e.GetComponent(188), this.rSm && this.oRe?.SetNoUpdateMeshes(this.rSm)
+        this.oRe = e.GetComponent(190), this.rSm && this.oRe?.SetNoUpdateMeshes(this.rSm)
     }
     oSm() {
         if (this.Hte) {

@@ -34,8 +34,8 @@ class SpecialSkillFuLuoLuo extends SpecialSkillBase_1.SpecialSkillBase {
         }
     }
     OnStart() {
-        this.Jh = this.SpecialSkillComponent.Entity, this.$te = this.Jh.GetComponent(183), this.Xte = this.Jh.GetComponent(206), this.n$t = this.Jh.CheckGetComponent(3);
-        this.Jh.GetComponent(100)?.SetEnableRefreshStarScarByEnergy(!1);
+        this.Jh = this.SpecialSkillComponent.Entity, this.$te = this.Jh.GetComponent(185), this.Xte = this.Jh.GetComponent(208), this.n$t = this.Jh.CheckGetComponent(3);
+        this.Jh.GetComponent(102)?.SetEnableRefreshStarScarByEnergy(!1);
         var t = this.Jh.GetComponent(0);
         this.aO1 = ModelManager_1.ModelManager.CreatureModel.GetPlayerId() === t.GetPlayerId(), this.fwu(), this.RefreshStarScarMaterial(), this.aO1 ? (EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharUseSkill, this.Zre), EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.OnSkillEnd, this.ene), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeChangeRole, this.lF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeUpdateSceneTeam, this.uF1), this.$te && (this.$te.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy1, this._yo), this.$te?.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy2, this.Qin))) : this.$te && this.$te?.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy2, this.Qin)
     }
@@ -72,18 +72,18 @@ class SpecialSkillFuLuoLuo extends SpecialSkillBase_1.SpecialSkillBase {
     }
     OnTick(t) {
         var e, i, s;
-        this.pKu && this.Gin && this.Jh && (e = this.Jh.GetComponent(1).ActorLocationProxy, s = (i = this.Gin.GetComponent(1)).ActorLocationProxy, Vector_1.Vector.DistSquaredXY(e, s) > DISTANCE_XY * DISTANCE_XY && (s.Subtraction(e, this.Lz), this.Lz.Normalize(), this.Lz.MultiplyEqual(DISTANCE_XY), this.Lz.AdditionEqual(e), i?.SetActorLocation(this.Lz.ToUeVector(), "弗洛洛大招移动范围限制", !1)), Math.abs(e.Z - s.Z) > DISTANCE_Z) && (this.Lz.X = e.X, this.Lz.Y = e.Y, this.Lz.Z = e.Z - DISTANCE_Z_DELTA, i?.SetActorLocation(this.Lz.ToUeVector(), "弗洛洛大招Z超范围", !1), this.Gin.GetComponent(43)?.BeginSkill(RESET_SKILL))
+        this.pKu && this.Gin && this.Jh && (e = this.Jh.GetComponent(1).ActorLocationProxy, s = (i = this.Gin.GetComponent(1)).ActorLocationProxy, Vector_1.Vector.DistSquaredXY(e, s) > DISTANCE_XY * DISTANCE_XY && (s.Subtraction(e, this.Lz), this.Lz.Normalize(), this.Lz.MultiplyEqual(DISTANCE_XY), this.Lz.AdditionEqual(e), i?.SetActorLocation(this.Lz.ToUeVector(), "弗洛洛大招移动范围限制", !1)), Math.abs(e.Z - s.Z) > DISTANCE_Z) && (this.Lz.X = e.X, this.Lz.Y = e.Y, this.Lz.Z = e.Z - DISTANCE_Z_DELTA, i?.SetActorLocation(this.Lz.ToUeVector(), "弗洛洛大招Z超范围", !1), this.Gin.GetComponent(45)?.BeginSkill(RESET_SKILL))
     }
     QQu(t) {
         var e = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Jh, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, 2)?.Entity;
-        e ? (((this.Gin = e)?.GetComponent(189))?.SetWalkOffLedgeRecord(!t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 35, "弗洛洛大招边缘保护", ["开关", t]), this.pKu = t) : this.Gin = void 0
+        e ? (((this.Gin = e)?.GetComponent(191))?.SetWalkOffLedgeRecord(!t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 35, "弗洛洛大招边缘保护", ["开关", t]), this.pKu = t) : this.Gin = void 0
     }
     RefreshStarScarMaterial() {
         var t, e;
         this.$te && (t = this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy2), e = this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy2Max), this.n$t?.Actor?.CharRenderingComponent.SetStarScarEnergy(t / e))
     }
     _F1(t) {
-        this.pKu && t?.Entity === this.Jh && this.Jh?.GetComponent(101)?.DisableRoleWithoutEffect()
+        this.pKu && t?.Entity === this.Jh && this.Jh?.GetComponent(103)?.DisableRoleWithoutEffect()
     }
 }
 exports.SpecialSkillFuLuoLuo = SpecialSkillFuLuoLuo;

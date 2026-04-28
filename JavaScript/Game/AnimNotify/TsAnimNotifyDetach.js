@@ -11,7 +11,7 @@ class TsAnimNotifyDetach extends UE.KuroAnimNotify {
     Constructor() {}
     K2_Notify(t, e) {
         var s, r, t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !(!(s = t.CharacterActorComponent)?.Valid || !s.IsAutonomousProxy || !(r = s.Entity.GetComponent(43))?.Valid || !r.SkillTarget?.Entity || !(r = t.GetEntityNoBlueprint()?.GetComponent(191))?.Valid || (t = s.Entity.GetComponent(223).CreateAnimNotifyContent(e.GetName(), this.exportIndex), r.DetachFromHost(this.IsDetachFollower, this.IsRecursion, !0, t), 0))
+        return t instanceof TsBaseCharacter_1.default && !(!(s = t.CharacterActorComponent)?.Valid || !s.IsAutonomousProxy || !(r = s.Entity.GetComponent(45))?.Valid || !r.SkillTarget?.Entity || !(r = t.GetEntityNoBlueprint()?.GetComponent(193))?.Valid || (t = s.Entity.GetComponent(225).CreateAnimNotifyContent(e.GetName(), this.exportIndex), r.DetachFromHost(this.IsDetachFollower, this.IsRecursion, !0, t), 0))
     }
     GetNotifyName() {
         return "从目标身上解绑"

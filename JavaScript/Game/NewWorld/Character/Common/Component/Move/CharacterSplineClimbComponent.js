@@ -64,7 +64,7 @@ let CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = class Char
         return CharacterSplineClimbComponent_1.k2u || (CharacterSplineClimbComponent_1.k2u = CharacterSplineClimbComponent_1.wX1()), CharacterSplineClimbComponent_1.k2u
     }
     OnStart() {
-        return this.Hte = this.Entity.CheckGetComponent(3), this.RWr = this.Entity.CheckGetComponent(36), this.oRe = this.Entity.CheckGetComponent(188), this.Lie = this.Entity.CheckGetComponent(218), this.Gce = this.Entity.CheckGetComponent(189), this.rRe = this.oRe?.MainAnimInstance, !0
+        return this.Hte = this.Entity.CheckGetComponent(3), this.RWr = this.Entity.CheckGetComponent(38), this.oRe = this.Entity.CheckGetComponent(190), this.Lie = this.Entity.CheckGetComponent(220), this.Gce = this.Entity.CheckGetComponent(191), this.rRe = this.oRe?.MainAnimInstance, !0
     }
     OnEnd() {
         return this.kre(), !0
@@ -80,12 +80,12 @@ let CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = class Char
         });
         for (const s of this.OPt.Tags) this.Lie?.AddTag(s);
         this.Ore();
-        i = this.Entity?.GetComponent(42);
+        i = this.Entity?.GetComponent(44);
         i && i.StopAllSkills("开始样条跑墙"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, "[CharacterSplineClimbComponent] 开始样条跑墙"), this.D2d = e, this.k2d = !0, GlobalData_1.GlobalData.IsPlayInEditor && CharacterSplineClimbComponent_1.wX1(), this.nz1() && this.Gce?.SetLockedRotation(!1), this.RWr && (this.kKd = this.RWr.Disable("样条跑墙开始")), this.Due.DeepCopy(this.Hte.ActorLocationProxy), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 82, "开始样条跑墙", ["SourceLength", this.U2d?.SourceSpline.GetSplineLength()], ["DistanceInSource", this.U2d?.DistanceInSource], ["SourceLengthUe", this.U2d?.SourceSplineUe?.GetSplineLength()], ["SplineLocation", this.U2d?.SourceSpline.SplineTransform.GetLocation()])
     }
     ExitSplineClimb(t, i = !0, e = !0) {
         this.kre(), this.RWr && (this.RWr.Enable(this.kKd, "样条跑墙结束"), this.kKd = 0);
-        var s, h = this.Entity.GetComponent(186).PositionState,
+        var s, h = this.Entity.GetComponent(188).PositionState,
             e = !e || this.nz1(),
             n = i && e && (h === CharacterUnifiedStateTypes_1.ECharPositionState.Air || h === CharacterUnifiedStateTypes_1.ECharPositionState.Climb),
             i = i && h === CharacterUnifiedStateTypes_1.ECharPositionState.Climb;
@@ -199,5 +199,5 @@ let CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = class Char
         return void 0 !== this.Lie && this.Lie.HasTag(-869438579)
     }
 };
-CharacterSplineClimbComponent.k2u = void 0, CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(330)], CharacterSplineClimbComponent), exports.CharacterSplineClimbComponent = CharacterSplineClimbComponent;
+CharacterSplineClimbComponent.k2u = void 0, CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(334)], CharacterSplineClimbComponent), exports.CharacterSplineClimbComponent = CharacterSplineClimbComponent;
 //# sourceMappingURL=CharacterSplineClimbComponent.js.map

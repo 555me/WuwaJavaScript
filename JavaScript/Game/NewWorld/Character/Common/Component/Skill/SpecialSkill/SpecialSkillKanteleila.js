@@ -11,7 +11,7 @@ class SpecialSkillKanteleila extends SpecialSkillBase_1.SpecialSkillBase {
     }
     OnTick(t) {
         var i, s, h;
-        this.zcc && (t *= TimeUtil_1.TimeUtil.Millisecond, h = this.SpecialSkillComponent.Entity.GetComponent(3), i = this.SpecialSkillComponent.Entity.GetComponent(48), s = this.SpecialSkillComponent.Entity.GetComponent(67).GetMoveDirectionCache(), (h = this.e1c(h.InputDirectProxy, s, t)).IsNearlyZero() || i?.MoveCharacter(h, t, "SpecialSkillKanteleila"))
+        this.zcc && (t *= TimeUtil_1.TimeUtil.Millisecond, h = this.SpecialSkillComponent.Entity.GetComponent(3), i = this.SpecialSkillComponent.Entity.GetComponent(50), s = this.SpecialSkillComponent.Entity.GetComponent(69).GetMoveDirectionCache(), (h = this.e1c(h.InputDirectProxy, s, t)).IsNearlyZero() || i?.MoveCharacter(h, t, "SpecialSkillKanteleila"))
     }
     BeginAddMoveByInputDirect(t, i, s, h) {
         this.zcc = !0, this.lLo = 0, this.oUe = 0, this.rbt = h, this.Zcc.Reset(), this._$r.Reset(), this.nun = 0 < t ? t : 0, this.qsn = 0 < i ? this.nun / i : 0, this.Jcc = 0 < s ? this.nun / s : 0

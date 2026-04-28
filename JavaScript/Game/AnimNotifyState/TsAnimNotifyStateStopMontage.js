@@ -9,7 +9,7 @@ class TsAnimNotifyStateStopMontage extends UE.KuroAnimNotifyState {
     Constructor() {}
     K2_NotifyTick(e, t, r) {
         var e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent?.Entity) && (e.GetComponent(189)?.HasMoveInput && (e = e.GetComponent(188)) && e.MainAnimInstance.Montage_Stop(QUIT_BLEND_TIME), !0)
+        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent?.Entity) && (e.GetComponent(191)?.HasMoveInput && (e = e.GetComponent(190)) && e.MainAnimInstance.Montage_Stop(QUIT_BLEND_TIME), !0)
     }
 }
 exports.default = TsAnimNotifyStateStopMontage;

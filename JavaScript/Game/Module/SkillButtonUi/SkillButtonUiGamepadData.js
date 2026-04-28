@@ -194,7 +194,7 @@ class SkillButtonUiGamepadData extends SkillButtonUiGamepadDataBase_1.SkillButto
             }
         }
         var t;
-        return this.Climbing && -1 !== (t = this.CurButtonTypeList.indexOf(4)) && (this.CurButtonTypeList[t] = 2), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "RefreshGamepadButton", ["", this.CurButtonTypeList]), !0
+        return this.Climbing && -1 !== (t = this.CurButtonTypeList.indexOf(4)) && (this.CurButtonTypeList[t] = 2), ModelManager_1.ModelManager.SkillButtonUiModel.GetButtonTypeList().includes(12) && 0 <= (t = this.CurButtonTypeList.indexOf(101)) && (this.CurButtonTypeList[t] = 12), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "RefreshGamepadButton", ["", this.CurButtonTypeList]), !0
     }
     $Wa(t, i, e = !1) {
         t = t[i];
@@ -213,7 +213,7 @@ class SkillButtonUiGamepadData extends SkillButtonUiGamepadDataBase_1.SkillButto
     rIo() {
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         if (t?.Valid) {
-            var i = t.Entity.CheckGetComponent(218),
+            var i = t.Entity.CheckGetComponent(220),
                 t = (this.Climbing = i.HasTag(504239013), this.CurStateTagId = 0, this.StateButtonTypeList = void 0, ModelManager_1.ModelManager.SkillButtonUiModel?.CurSkillButtonIndexData?.ButtonIndexConfig?.GamepadButtonTypeMap);
             if (t)
                 for (var [e, s] of t)

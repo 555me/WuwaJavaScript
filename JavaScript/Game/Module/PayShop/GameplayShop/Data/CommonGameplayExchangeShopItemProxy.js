@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.CommonGameplayExchangeShopItemProxy = void 0;
 const LanguageSystem_1 = require("../../../../../Core/Common/LanguageSystem"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
+    LguiUtil_1 = require("../../../Util/LguiUtil"),
     AbstractGameplayShopItemProxy_1 = require("./AbstractGameplayShopItemProxy");
 class CommonGameplayExchangeShopItemProxy extends AbstractGameplayShopItemProxy_1.AbstractGameplayShopItemProxy {
     constructor() {
@@ -35,7 +36,7 @@ class CommonGameplayExchangeShopItemProxy extends AbstractGameplayShopItemProxy_
         this.GoodsData && (this.ItemId = this.GoodsData.GetGoodsData().ItemId)
     }
     UpdateSoldOutData() {
-        this.GoodsData && (this.SoldOutItemVisible = this.GoodsData.IsLimitGoods() && this.GoodsData.IsSoldOut(), this.SoldOutItemVisible) && this.SoldOutTextData.SetContent(this.GoodsData.GetDownTipsText())
+        this.GoodsData && (this.SoldOutItemVisible = this.GoodsData.IsLimitGoods() && this.GoodsData.IsSoldOut(), this.SoldOutItemVisible) && (this.GoodsData.CheckIfMonthCardItem() ? this.SoldOutTextData.SetData(new LguiUtil_1.TableTextArgNew("MonthlyCardMax")) : this.SoldOutTextData.SetData(new LguiUtil_1.TableTextArgNew("SoldOut")))
     }
 }
 exports.CommonGameplayExchangeShopItemProxy = CommonGameplayExchangeShopItemProxy;

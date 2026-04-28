@@ -45,13 +45,13 @@ class TeleportTransitionHelper extends TeleportContextHolder_1.TeleportContextHo
                 await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(6, 2);
                 break;
             case Protocol_1.Aki.Protocol.v4s.Proto_Fall:
-                await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(6, 3);
+                await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(6, 3, "Proto_Fall");
                 break;
             case Protocol_1.Aki.Protocol.v4s.Proto_FlowStart:
                 await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(6, 2);
                 break;
             case Protocol_1.Aki.Protocol.v4s.Proto_BtRollbackFailed:
-                o?.p5n === Protocol_1.Aki.Protocol.p5n.Proto_FadeInScreen ? await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(6, 3) : await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(6, this.KIo());
+                o?.p5n === Protocol_1.Aki.Protocol.p5n.Proto_FadeInScreen ? await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(6, 3, "Proto_BtRollbackFailed") : await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(6, this.KIo());
                 break;
             default:
                 o && 0 !== o.p5n ? await this.$lm() : await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(6, 1)
@@ -61,7 +61,7 @@ class TeleportTransitionHelper extends TeleportContextHolder_1.TeleportContextHo
     async WaitTeleportTransition() {
         switch (this.TeleportContext.ServerReason) {
             case Protocol_1.Aki.Protocol.v4s.Proto_Fall:
-                await LevelLoadingController_1.LevelLoadingController.WaitCloseLoading(6);
+                await LevelLoadingController_1.LevelLoadingController.WaitCloseLoading(6, "Proto_Fall");
                 break;
             case Protocol_1.Aki.Protocol.v4s.SL_:
             case Protocol_1.Aki.Protocol.v4s.Xvs:
@@ -140,9 +140,9 @@ class TeleportTransitionHelper extends TeleportContextHolder_1.TeleportContextHo
         this.TeleportContext.DisableAutoFade && 3 === o || await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(6, o)
     }
     async PlayTransitionMp4(e) {
-        ControllerHolder_1.ControllerHolder.BlackScreenFadeController.NeedGuarantee = !1, e.WNc ? (ModelManager_1.ModelManager.GameModeModel.Mp4FadeOutScreenColor = e.QNc?.$Nc === Protocol_1.Aki.Protocol.QNc.Proto_Mp4BackgroundColorWhite ? IAction_1.EMovieBackgroundType.White : IAction_1.EMovieBackgroundType.Black, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(6, 3, 1, e.QNc?.HNc === Protocol_1.Aki.Protocol.QNc.Proto_Mp4BackgroundColorWhite ? IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType.Black, !1, !1, void 0, !0), ModelManager_1.ModelManager.GameModeModel.NeedOpenBlackScreenWhenTeleportDungeon = !0) : ModelManager_1.ModelManager.GameModeModel.NeedOpenBlackScreenWhenTeleportDungeon = !1, ModelManager_1.ModelManager.GameModeModel.PlayTravelMp4 = !0, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(18, 5, e.y5n, () => {
+        ControllerHolder_1.ControllerHolder.BlackScreenFadeController.NeedGuarantee = !1, e.WNc ? (ModelManager_1.ModelManager.GameModeModel.Mp4FadeOutScreenColor = e.QNc?.$Nc === Protocol_1.Aki.Protocol.QNc.Proto_Mp4BackgroundColorWhite ? IAction_1.EMovieBackgroundType.White : IAction_1.EMovieBackgroundType.Black, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(6, 3, "Teleport_PlayMp4_" + e.y5n, 1, e.QNc?.HNc === Protocol_1.Aki.Protocol.QNc.Proto_Mp4BackgroundColorWhite ? IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType.Black, !1, !1, void 0, !0), ModelManager_1.ModelManager.GameModeModel.NeedOpenBlackScreenWhenTeleportDungeon = !0) : ModelManager_1.ModelManager.GameModeModel.NeedOpenBlackScreenWhenTeleportDungeon = !1, ModelManager_1.ModelManager.GameModeModel.PlayTravelMp4 = !0, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(18, 5, void 0, e.y5n, () => {
             var o = Protocol_1.Aki.Protocol.D$_.create();
-            o.x$_ = e.y5n, Net_1.Net.Call(27769, o, o => {
+            o.x$_ = e.y5n, Net_1.Net.Call(21095, o, o => {
                 o && o.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 45, "播放CG完成请求失败", ["ErrorCode", o.Cvs]), this.TeleportContext.CgTeleportCompleted?.SetResult(!0)
             })
         }, this.TeleportContext.ServerReason === Protocol_1.Aki.Protocol.v4s.Xvs)
@@ -154,7 +154,7 @@ class TeleportTransitionHelper extends TeleportContextHolder_1.TeleportContextHo
         "" !== o.y5n && ModelManager_1.ModelManager.ScreenEffectModel?.PlayScreenEffect(o.y5n, "Teleport")
     }
     static async PlayTransitionFadeInScreen(o) {
-        ModelManager_1.ModelManager.GameModeModel.UseAsBlackScreen = !0, ControllerHolder_1.ControllerHolder.BlackScreenFadeController.NeedGuarantee = !1, ModelManager_1.ModelManager.GameModeModel.BlackScreenColor = 0 === o ? IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType.Black, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(7, 3, 1, ModelManager_1.ModelManager.GameModeModel.BlackScreenColor, !1, !1, void 0, !0)
+        ModelManager_1.ModelManager.GameModeModel.UseAsBlackScreen = !0, ControllerHolder_1.ControllerHolder.BlackScreenFadeController.NeedGuarantee = !1, ModelManager_1.ModelManager.GameModeModel.BlackScreenColor = 0 === o ? IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType.Black, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(7, 3, "Teleport_FadeInScreen", 1, ModelManager_1.ModelManager.GameModeModel.BlackScreenColor, !1, !1, void 0, !0)
     }
     static async PlayTransitionCharacterDisplay(o) {
         ModelManager_1.ModelManager.LoadingModel?.SetRoleLoadingConfig(o), await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(6, 1)

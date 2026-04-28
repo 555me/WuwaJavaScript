@@ -13,16 +13,16 @@ const Log_1 = require("../../Core/Common/Log"),
 class ServerStorageUtil {
     static CreateDefaultStorageInfo(e) {
         return {
-            QHg: e,
-            KHg: void 0,
-            XHg: void 0,
-            YHg: void 0,
-            JHg: void 0,
-            zHg: void 0,
-            ZHg: void 0,
-            ejg: void 0,
-            tjg: void 0,
-            ijg: void 0
+            Rjg: e,
+            bjg: void 0,
+            Ljg: void 0,
+            wjg: void 0,
+            Pjg: void 0,
+            Ajg: void 0,
+            Djg: void 0,
+            Ujg: void 0,
+            xjg: void 0,
+            Bjg: void 0
         }
     }
     static OverrideLocalNumberToServerNumber(e, r) {

@@ -52,14 +52,14 @@ class FlowActionRunner extends ControllerAssistantBase_1.ControllerAssistantBase
     GetInteractPoint() {
         let t = void 0;
         if (t = this.nx?.Context && 1 === this.nx.Context.Type ? EntitySystem_1.EntitySystem.Get(this.nx.Context.EntityId) : t) {
-            var i = t.GetComponent(210);
+            var i = t.GetComponent(212);
             if (i) return i.GetInteractController()?.GetInteractPoint()
         }
     }
     GetCameraOffsetConfig() {
         let t = void 0;
         if (t = this.nx?.Context && 1 === this.nx.Context.Type ? EntitySystem_1.EntitySystem.Get(this.nx.Context.EntityId) : t) {
-            var i = t.GetComponent(210);
+            var i = t.GetComponent(212);
             if (i) return i.GetInteractController()?.GetCameraOffsetConfig()
         }
     }
@@ -97,7 +97,7 @@ class FlowActionRunner extends ControllerAssistantBase_1.ControllerAssistantBase
         })
     }
     KXi(t) {
-        this.nx.IsFadeSkip && !ModelManager_1.ModelManager.PlotModel.IsFadeIn || !ModelManager_1.ModelManager.PlotModel.PlotConfig.SkipHiddenBlackScreenAtEnd ? (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !1, LevelLoadingController_1.LevelLoadingController.CloseLoading(0, t, exports.SKIP_FADE_TIME)) : t()
+        this.nx.IsFadeSkip && !ModelManager_1.ModelManager.PlotModel.IsFadeIn || !ModelManager_1.ModelManager.PlotModel.PlotConfig.SkipHiddenBlackScreenAtEnd ? (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !1, LevelLoadingController_1.LevelLoadingController.CloseLoading(0, "SkipPlot_" + (this.nx?.FormatId ?? ""), t, exports.SKIP_FADE_TIME)) : t()
     }
     QXi() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 38, "剧情选项", ["选项", this.nx.OptionsCollection]), KuroSdkReport_1.KuroSdkReport.OnPlotFinish(this.nx), this.nx.IsServerEnd || !this.nx.IsServerNotify || this.nx.IsAsync || (this.QTn.set(this.nx.FlowIncId, [...this.nx.RollbackRecord]), FlowNetworks_1.FlowNetworks.RequestFlowEnd(this.nx.FlowIncId, this.nx.IsBackground, this.nx.OptionsCollection, this.NXi))
@@ -144,7 +144,7 @@ class FlowActionRunner extends ControllerAssistantBase_1.ControllerAssistantBase
         }) : t()
     }
     BackgroundActions(t, i = !0, e = !1) {
-        this.nx && (this.nx.IsServerEnd = e, this.nx.IsBackground || (!this.nx.CanSkip && ModelManager_1.ModelManager.SequenceModel.IsPlaying ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "当前状态不可跳过") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "跳过剧情", ["原因", t], ["Id", this.nx.FormatId], ["ServerNotify", this.nx.IsServerNotify], ["ServerEnd", this.nx.IsServerEnd]), this.wXi?.Remove(), this.wXi = void 0, this.nx.IsBackground = !0, this.nx.IsServerEnd = e, this.nx.IsFadeSkip = i, PlotController_1.PlotController.ClearUi(), PlotController_1.PlotController.HideUi(!0), i ? (LevelLoadingController_1.LevelLoadingController.OpenLoading(0, 3, void 0, exports.SKIP_FADE_TIME), this.wXi = TimerSystem_1.TimerSystem.Delay(this.FXi, exports.SKIP_FADE_TIME * CommonDefine_1.MILLIONSECOND_PER_SECOND)) : this.FXi())))
+        this.nx && (this.nx.IsServerEnd = e, this.nx.IsBackground || (!this.nx.CanSkip && ModelManager_1.ModelManager.SequenceModel.IsPlaying ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "当前状态不可跳过") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "跳过剧情", ["原因", t], ["Id", this.nx.FormatId], ["ServerNotify", this.nx.IsServerNotify], ["ServerEnd", this.nx.IsServerEnd]), this.wXi?.Remove(), this.wXi = void 0, this.nx.IsBackground = !0, this.nx.IsServerEnd = e, this.nx.IsFadeSkip = i, PlotController_1.PlotController.ClearUi(), PlotController_1.PlotController.HideUi(!0), i ? (LevelLoadingController_1.LevelLoadingController.OpenLoading(0, 3, "SkipPlot_" + this.nx.FormatId, void 0, exports.SKIP_FADE_TIME), this.wXi = TimerSystem_1.TimerSystem.Delay(this.FXi, exports.SKIP_FADE_TIME * CommonDefine_1.MILLIONSECOND_PER_SECOND)) : this.FXi())))
     }
     VXi() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "跳过剧情: 演出对话"), this.FlowSequence.Skip()

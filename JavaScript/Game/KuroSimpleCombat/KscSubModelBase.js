@@ -8,7 +8,7 @@ const EventDefine_1 = require("../Common/Event/EventDefine"),
     KscHeadStateData_1 = require("./UI/KscHeadStateData");
 class KscSubModelBase {
     constructor() {
-        this.KscGameplayType = 0, this.PropertyConfigs = new Map, this.SkillDataDt = new Map, this.EntityDataDt = new Map, this.dRu = new Map, this.EntityProcessMgr = new UiAsyncTaskManager_1.UiAsyncTaskManager(!0), this.KscEntities = new Map, this.DamageIds = new Map, this.KscPlayerEntity = void 0, this.KscPlayerCreatureDataId = 0, this.KscPlayerEntityId = 0, this.KscPlayerHeadStateData = void 0, this.NextPlayerHpSyncTime = 0, this.IsHpModify = !1, this.KscInitState = 0
+        this.KscGameplayType = 0, this.PropertyConfigs = new Map, this.SkillDataDt = new Map, this.EntityDataDt = new Map, this.dRu = new Map, this.EntityProcessMgr = new UiAsyncTaskManager_1.UiAsyncTaskManager(!0), this.KscEntities = new Map, this.DamageIds = new Map, this.KscPlayerEntity = void 0, this.KscPlayerCreatureDataId = 0, this.KscPlayerEntityId = 0, this.KscPlayerHeadStateData = void 0, this.NextPlayerHpSyncTime = 0, this.IsHpModify = !1, this.KscInitState = 0, this.KfcAlgorithm = void 0
     }
     GetSkillDtPath() {
         return ""

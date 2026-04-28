@@ -26,7 +26,7 @@ class FlowServerNotifyCenter extends ControllerAssistantBase_1.ControllerAssista
         ControllerHolder_1.ControllerHolder.FlowController.FinishFlow("服务器剧情通知打断剧情", e, !0)
     }
     HandleFlowSkipBlackScreenNotify(e) {
-        e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "服务器跳过剧情，检查是否有黑幕", ["FlowListName", e.v5n], ["FlowId", e.M5n], ["StateId", e.S5n], ["FadeOutScreen", e.EUs]), LevelLoadingController_1.LevelLoadingController.CloseLoading(0))
+        e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "服务器跳过剧情，检查是否有黑幕", ["FlowListName", e.v5n], ["FlowId", e.M5n], ["StateId", e.S5n], ["FadeOutScreen", e.EUs]), LevelLoadingController_1.LevelLoadingController.CloseLoading(0, `ServerNotifySkipFlow_${e.M5n}_` + e.S5n))
     }
 }
 exports.FlowServerNotifyCenter = FlowServerNotifyCenter;

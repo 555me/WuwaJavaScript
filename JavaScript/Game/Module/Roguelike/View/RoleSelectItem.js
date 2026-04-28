@@ -78,18 +78,8 @@ class RoleSelectItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.Ake(), this.Sho(), this.WTt()
     }
     Ake() {
-        var e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueCharacterConfig(this.mho.ConfigId);
-        if (e) {
-            var i = Math.min(5, this.mho.AffixEntryList.length + 1),
-                r = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(i),
-                i = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueQualityConfigByQualityId(i),
-                i = (r && (r = UE.Color.FromHex(r.DropColor), this.GetTexture(0).SetColor(r), this.GetTexture(2).SetColor(r), this.GetSprite(3).SetColor(r)), i && (r = new UE.LinearColor(UE.Color.FromHex(i.RoleNiagaraColor)), this.GetUiNiagara(9).SetNiagaraVarLinearColor("Color", r)), ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.RoleId));
-            if (i) {
-                this.GetText(4).ShowTextNew(i.Name);
-                let t = i.FormationRoleCard;
-                r = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e.RoleId).GetRoleSkinId(); - 1 !== r && (i = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(r), t = i.FormationRoleCard), this.SetTextureByPath(t, this.GetTexture(1))
-            }
-        }
+        var t, e;
+        ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueCharacterConfig(this.mho.ConfigId) && (t = Math.min(5, this.mho.AffixEntryList.length + 1), e = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(t), t = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueQualityConfigByQualityId(t), e && (e = UE.Color.FromHex(e.DropColor), this.GetTexture(0).SetColor(e), this.GetTexture(2).SetColor(e), this.GetSprite(3).SetColor(e)), t && (e = new UE.LinearColor(UE.Color.FromHex(t.RoleNiagaraColor)), this.GetUiNiagara(9).SetNiagaraVarLinearColor("Color", e)), t = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeRoleData(this.mho.ConfigId).GetRoleConfig()) && (this.GetText(4).ShowTextNew(t.Name), e = t.FormationRoleCard, this.SetTextureByPath(e, this.GetTexture(1)))
     }
     Sho() {
         this.Rlo.RefreshByDataAsync(this.mho.AffixEntryList ?? []).then(() => {
@@ -97,15 +87,15 @@ class RoleSelectItem extends GridProxyAbstract_1.GridProxyAbstract {
                 let o = void 0;
                 for (const t of this.Rlo.GetLayoutItemList()) this.Ulo?.has(t.AffixEntry.Id) && (t.SetSecondColor(), t.RefreshPanel(), o = t);
                 if (void 0 !== o) {
-                    const a = this.GetScrollViewWithScrollbar(13);
+                    const h = this.GetScrollViewWithScrollbar(13);
                     let s = 0;
-                    a.OnLateUpdate.Bind(t => {
+                    h.OnLateUpdate.Bind(t => {
                         if (2 === ++s) {
                             let t = 0;
                             var e = o.GetRootItem().GetHeight(),
-                                i = a.GetViewport().GetUIItem().GetHeight(),
-                                r = a.ContentUIItem.GetHeight();
-                            t = i < e ? r - i * Math.trunc(e / i) - e % i - 10 : r - i, t = Math.max(t, 0), a.ContentUIItem.SetAnchorOffsetY(t), a.OnLateUpdate.Unbind()
+                                i = h.GetViewport().GetUIItem().GetHeight(),
+                                r = h.ContentUIItem.GetHeight();
+                            t = i < e ? r - i * Math.trunc(e / i) - e % i - 10 : r - i, t = Math.max(t, 0), h.ContentUIItem.SetAnchorOffsetY(t), h.OnLateUpdate.Unbind()
                         }
                     })
                 }

@@ -63,7 +63,7 @@ class GeneralContext {
 }(exports.GeneralContext = GeneralContext).RUe = new Map;
 class EntityContext extends GeneralContext {
     constructor() {
-        super(), this.EntityId = 0, this.ClientExecuteActions = !1, this.Type = 1
+        super(), this.EntityId = 0, this.ClientExecuteActions = !1, this.SequencePath = void 0, this.Type = 1
     }
     Reset() {
         this.EntityId = 0

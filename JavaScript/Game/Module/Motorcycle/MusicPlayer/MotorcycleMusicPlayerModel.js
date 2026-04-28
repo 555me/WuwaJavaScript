@@ -17,10 +17,10 @@ class MotorcycleMusicPlayerModel extends ModelBase_1.ModelBase {
         return VisibleStateUtil_1.VisibleStateUtil.GetVisible(this.qo1)
     }
     IncreaseDisableCount() {
-        this.vW++, this.EHg()
+        this.vW++, this.JHg()
     }
     DecreaseDisableCount() {
-        this.vW = this.vW - 1, this.EHg()
+        this.vW = this.vW - 1, this.JHg()
     }
     SetFunctionEnable(e) {
         this.qo1 = VisibleStateUtil_1.VisibleStateUtil.SetVisible(this.qo1, e, 0)
@@ -28,7 +28,7 @@ class MotorcycleMusicPlayerModel extends ModelBase_1.ModelBase {
     SetFightMusicEnable(e) {
         this.qo1 = VisibleStateUtil_1.VisibleStateUtil.SetVisible(this.qo1, e, 2)
     }
-    EHg() {
+    JHg() {
         var e = 0 === this.vW;
         this.qo1 = VisibleStateUtil_1.VisibleStateUtil.SetVisible(this.qo1, e, 1)
     }

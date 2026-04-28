@@ -23,13 +23,13 @@ class TransportNetworkController extends ControllerBase_1.ControllerBase {
         return UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroTransportNetworkSubsystem.StaticClass())
     }
     static OnInit() {
-        return Net_1.Net.Register(17876, TransportNetworkController.nhm), Net_1.Net.Register(25954, TransportNetworkController.shm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InitStaticEntity, this.SfC), !0
+        return Net_1.Net.Register(28043, TransportNetworkController.nhm), Net_1.Net.Register(16749, TransportNetworkController.shm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InitStaticEntity, this.RpC), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(17876), Net_1.Net.UnRegister(25954), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InitStaticEntity, this.SfC), !0
+        return Net_1.Net.UnRegister(28043), Net_1.Net.UnRegister(16749), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InitStaticEntity, this.RpC), !0
     }
     static OnLeaveLevel() {
-        return TransportNetworkController.GetTransportSystem().CleanUpTransportNetwork(), this.MfC = !1, !(this.EfC = !1)
+        return TransportNetworkController.GetTransportSystem().CleanUpTransportNetwork(), this.LpC = !1, !(this.bpC = !1)
     }
     static SetKuroRoadwayEnable(r, t) {
         if (!(r.length <= 0)) {
@@ -57,7 +57,7 @@ class TransportNetworkController extends ControllerBase_1.ControllerBase {
         if (a && void 0 !== n) {
             a = a.Option;
             let r = !1;
-            for (const i of this.IfC)
+            for (const i of this.wpC)
                 if (n === i) {
                     r = !0;
                     break
@@ -133,12 +133,12 @@ class TransportNetworkController extends ControllerBase_1.ControllerBase {
         }
     }
 }
-exports.TransportNetworkController = TransportNetworkController, (_a = TransportNetworkController).MfC = !1, TransportNetworkController.EfC = !1, TransportNetworkController.TfC = [], TransportNetworkController.IfC = [], TransportNetworkController.SfC = r => {
-    _a.EfC = !0, _a.RYf(r.d5n)
+exports.TransportNetworkController = TransportNetworkController, (_a = TransportNetworkController).LpC = !1, TransportNetworkController.bpC = !1, TransportNetworkController.PpC = [], TransportNetworkController.wpC = [], TransportNetworkController.RpC = r => {
+    _a.bpC = !0, _a.RYf(r.d5n)
 }, TransportNetworkController.RYf = r => {
-    _a.EfC && !_a.MfC && 0 !== _a.TfC.length && ((r = InstanceDungeonById_1.configInstanceDungeonById.GetConfig(r)) && r.MapConfigId && (_a.IfC = r.EntityLevelIds, 1 <= (r = (0, TransportDefine_1.getRoadZoneData)(r.MapConfigId)).length) && TransportNetworkController.SetKuroRoadwayEnable(r, !1), _a.MfC = !0, TransportNetworkController.SetKuroRoadwayEnable(_a.TfC, !0), _a.TfC = [], EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TransportSystemInitDone))
+    _a.bpC && !_a.LpC && 0 !== _a.PpC.length && ((r = InstanceDungeonById_1.configInstanceDungeonById.GetConfig(r)) && r.MapConfigId && (_a.wpC = r.EntityLevelIds, 1 <= (r = (0, TransportDefine_1.getRoadZoneData)(r.MapConfigId)).length) && TransportNetworkController.SetKuroRoadwayEnable(r, !1), _a.LpC = !0, TransportNetworkController.SetKuroRoadwayEnable(_a.PpC, !0), _a.PpC = [], EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TransportSystemInitDone))
 }, TransportNetworkController.shm = r => {
-    _a.MfC ? TransportNetworkController.SetKuroRoadwayEnable(r.Hnm, !0) : (_a.TfC = r.Hnm, _a.RYf(r.d5n))
+    _a.LpC ? TransportNetworkController.SetKuroRoadwayEnable(r.Hnm, !0) : (_a.PpC = r.Hnm, _a.RYf(r.d5n))
 }, TransportNetworkController.nhm = r => {
     TransportNetworkController.SetKuroRoadwayEnable(r.Hnm, r.yIs)
 };

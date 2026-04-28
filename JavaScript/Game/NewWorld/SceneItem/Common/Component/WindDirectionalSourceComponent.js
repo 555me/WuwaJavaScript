@@ -58,5 +58,5 @@ let WindDirectionalSourceComponent = class WindDirectionalSourceComponent extend
         return this.v8c?.Activate(), !0
     }
 };
-WindDirectionalSourceComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(317)], WindDirectionalSourceComponent), exports.WindDirectionalSourceComponent = WindDirectionalSourceComponent;
+WindDirectionalSourceComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(321)], WindDirectionalSourceComponent), exports.WindDirectionalSourceComponent = WindDirectionalSourceComponent;
 //# sourceMappingURL=WindDirectionalSourceComponent.js.map

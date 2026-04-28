@@ -27,7 +27,7 @@ class CameraNofityStateFocusInput extends UE.KuroAnimNotifyState {
                     n = o.Entity.GetComponent(1)?.ActorLocationProxy,
                     s = Vector_1.Vector.Dist(s, n);
                 if (s < this.MinDistance || s > this.MaxDistance) return !1;
-                n = o?.Entity?.GetComponent(34);
+                n = o?.Entity?.GetComponent(36);
                 n && ((s = new BaseLockOnComponent_1.LockOnInfo).EntityHandle = a, s.SocketName = "None" === this.LockOnPart ? "" : this.LockOnPart, this.LockOnMap.set(e.EntityId, s), n.ForceLookAt(s, !0))
             }
         }
@@ -35,7 +35,7 @@ class CameraNofityStateFocusInput extends UE.KuroAnimNotifyState {
     }
     K2_NotifyEnd(e, t) {
         var r, a, e = e?.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && !(!(r = this.LockOnMap.get(e.EntityId)) || !e?.IsValid() || !(a = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) || ((a = a.Entity?.GetComponent(34)) && a.ForceLookAt(r, !1), this.LockOnMap.delete(e.EntityId), 0))
+        return e instanceof TsBaseCharacter_1.default && !(!(r = this.LockOnMap.get(e.EntityId)) || !e?.IsValid() || !(a = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) || ((a = a.Entity?.GetComponent(36)) && a.ForceLookAt(r, !1), this.LockOnMap.delete(e.EntityId), 0))
     }
     GetNotifyName() {
         return "强制锁定目标"

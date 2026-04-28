@@ -19,7 +19,7 @@ let CharacterFightStateComponent = class CharacterFightStateComponent extends En
         super(...arguments), this._Xe = 0, this.rJo = void 0, this.CurrentState = 0, this.SubStatePriority = 0, this.IsLocal = !1, this.WaitConfirm = !1, this.CurrentHandle = 0
     }
     OnStart() {
-        return this.rJo = this.Entity.GetComponent(186), !0
+        return this.rJo = this.Entity.GetComponent(188), !0
     }
     PreSwitchRemoteFightState(t) {
         var e = t >> 8,
@@ -144,5 +144,5 @@ let CharacterFightStateComponent = class CharacterFightStateComponent extends En
         return i
     }
 };
-CharacterFightStateComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(60)], CharacterFightStateComponent), exports.CharacterFightStateComponent = CharacterFightStateComponent;
+CharacterFightStateComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(62)], CharacterFightStateComponent), exports.CharacterFightStateComponent = CharacterFightStateComponent;
 //# sourceMappingURL=CharacterFightStateComponent.js.map

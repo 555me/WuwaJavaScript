@@ -31,7 +31,8 @@ class ShipTowerRecordItem extends GridProxyAbstract_1.GridProxyAbstract {
         e = [...this.fGt.TeamList, {
             Id: this.fGt.BuffId,
             Count: 1,
-            IsBuff: !0
+            IsBuff: !0,
+            SkillBranchId: 0
         }];
         this.H3e?.RefreshByData(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "ShipTowerRecordItem", ["Refresh", this.fGt])
     }

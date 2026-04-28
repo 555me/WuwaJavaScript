@@ -10,16 +10,16 @@ class ServerStorageSet extends ServerStorageContainerEntry_1.ServerStorageContai
         return new Set
     }
     Serialize(e) {
-        if (e.zHg) {
+        if (e.Ajg) {
             var r = this.GetContainer();
             r.clear();
-            for (const t of e.zHg.R5n) r.add(t)
+            for (const t of e.Ajg.R5n) r.add(t)
         } else Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 58, "ServerStorageSet Serialize error, Proto_SetData is null", ["key", this.Key], ["info", e])
     }
     Deserialize() {
         var e = this.GetContainer(),
             r = ServerStorageUtil_1.ServerStorageUtil.CreateDefaultStorageInfo(this.Key);
-        return r.zHg = {
+        return r.Ajg = {
             R5n: [...e]
         }, r
     }

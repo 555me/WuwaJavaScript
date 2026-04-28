@@ -41,17 +41,17 @@ let PawnAdsorbComponent = PawnAdsorbComponent_1 = class PawnAdsorbComponent exte
     }
     OnInitData(t) {
         t = t.GetParam(PawnAdsorbComponent_1)[0];
-        return this.Bsn = t.Range, this.bsn = t.StartVelocity, this.qsn = t.Acceleration, this.rzr = this.Entity.GetComponent(132), this.rzr.SetLogicRange(SENSORY_RANGE), this.Ore(), !0
+        return this.Bsn = t.Range, this.bsn = t.StartVelocity, this.qsn = t.Acceleration, this.rzr = this.Entity.GetComponent(134), this.rzr.SetLogicRange(SENSORY_RANGE), this.Ore(), !0
     }
     OnStart() {
         if (this.Hte = this.Entity.GetComponent(1), !this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 29, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Actor Component Undefined"), !1;
-        if (this.xsn = this.Entity.GetComponent(129), !this.xsn) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 29, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Pawn Interact Component Undefined"), !1;
+        if (this.xsn = this.Entity.GetComponent(131), !this.xsn) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 29, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Pawn Interact Component Undefined"), !1;
         var t = this.Hte.CreatureData,
             i = t.GetPbEntityInitData();
         if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 29, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Config Invalid", ["CreatureGenID:", t.GetOwnerId()], ["PbDataId:", t.GetPbDataId()]), !1;
         this.Mne = t.GetPbDataId();
         t = t.GetBaseInfo();
-        if (this.Qsn = t.OnlineInteractType ?? 0, this.wsn = this.Entity.GetComponent(209), !this.wsn) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 29, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 LevelTagComponent Undefined", ["EntityConfigID:", this.Mne]), !1;
+        if (this.Qsn = t.OnlineInteractType ?? 0, this.wsn = this.Entity.GetComponent(211), !this.wsn) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 29, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 LevelTagComponent Undefined", ["EntityConfigID:", this.Mne]), !1;
         this.wsn.HasTag(-662723379) && (this.Rjt = !0);
         t = (this.Ksn = 0, IComponent_1.getComponent)(i.ComponentsData, "InteractComponent");
         return t && (this.Ksn = t.Range * t.Range), this.fgt = Vector_1.Vector.Create(), this.Fsn = Vector_1.Vector.Create(), this.LHo = Vector_1.Vector.Create(), this.Vsn = Vector_1.Vector.Create(), this.Hsn = 0, !(this.jsn = 0)
@@ -64,7 +64,7 @@ let PawnAdsorbComponent = PawnAdsorbComponent_1 = class PawnAdsorbComponent exte
             i = (t.iVn = new Array, Protocol_1.Aki.Protocol.o4s.create()),
             e = (i.P5n = Protocol_1.Aki.Protocol.Gks.create(), i.g8n = Protocol_1.Aki.Protocol.D2s.create(), this.Hte.ActorLocationProxy),
             s = this.Hte.ActorRotationProxy;
-        i.P5n.X = e.X, i.P5n.Y = e.Y, i.P5n.Z = e.Z, i.g8n.Pitch = s.Pitch, i.g8n.Roll = s.Roll, i.g8n.Yaw = s.Yaw, i.J8n = Time_1.Time.NowSeconds, t.iVn.push(i), CombatMessage_1.CombatNet.Send(19508, this.Entity, t)
+        i.P5n.X = e.X, i.P5n.Y = e.Y, i.P5n.Z = e.Z, i.g8n.Pitch = s.Pitch, i.g8n.Roll = s.Roll, i.g8n.Yaw = s.Yaw, i.J8n = Time_1.Time.NowSeconds, t.iVn.push(i), CombatMessage_1.CombatNet.Send(16654, this.Entity, t)
     }
     OnEnd() {
         return this.kre(), !0
@@ -106,7 +106,7 @@ let PawnAdsorbComponent = PawnAdsorbComponent_1 = class PawnAdsorbComponent exte
     }
     ian(t) {
         var i;
-        this.Nsn && !this.ksn && Global_1.Global.BaseCharacter && (this.Gsn = Global_1.Global.BaseCharacter.CharacterActorComponent, this.Hte.Owner.IsValid()) && this.Gsn.Owner.IsValid() && (i = this.Hte.ActorLocationProxy, this.Gsn.ActorLocationProxy.Subtraction(i, this.fgt), this.fgt.Normalize(NORMALIZE), i = t * MathUtils_1.MathUtils.MillisecondToSecond, this.jsn = this.qsn * i, this.Hsn += this.jsn, this.Vsn.DeepCopy(this.fgt), this.Hsn > MAX_SPEED ? (this.Hsn = MAX_SPEED, this.Vsn.MultiplyEqual(MAX_SPEED)) : this.Vsn.MultiplyEqual(this.Hsn), this.Vsn.Multiply(i, this.Fsn), (t = this.Entity.GetComponent(48)) ? t.MoveCharacter(this.Fsn, i, "Pawn吸附更新") : this.Hte.AddActorWorldOffset(this.Fsn.ToUeVector(), "Pawn吸附更新", !0))
+        this.Nsn && !this.ksn && Global_1.Global.BaseCharacter && (this.Gsn = Global_1.Global.BaseCharacter.CharacterActorComponent, this.Hte.Owner.IsValid()) && this.Gsn.Owner.IsValid() && (i = this.Hte.ActorLocationProxy, this.Gsn.ActorLocationProxy.Subtraction(i, this.fgt), this.fgt.Normalize(NORMALIZE), i = t * MathUtils_1.MathUtils.MillisecondToSecond, this.jsn = this.qsn * i, this.Hsn += this.jsn, this.Vsn.DeepCopy(this.fgt), this.Hsn > MAX_SPEED ? (this.Hsn = MAX_SPEED, this.Vsn.MultiplyEqual(MAX_SPEED)) : this.Vsn.MultiplyEqual(this.Hsn), this.Vsn.Multiply(i, this.Fsn), (t = this.Entity.GetComponent(50)) ? t.MoveCharacter(this.Fsn, i, "Pawn吸附更新") : this.Hte.AddActorWorldOffset(this.Fsn.ToUeVector(), "Pawn吸附更新", !0))
     }
     ran() {
         this.Osn || (this.wsn?.AddTag(1286772724), this.Osn = !0)
@@ -124,5 +124,5 @@ let PawnAdsorbComponent = PawnAdsorbComponent_1 = class PawnAdsorbComponent exte
         this.fgt.DeepCopy(Vector_1.Vector.ZeroVectorProxy), this.Fsn.DeepCopy(Vector_1.Vector.ZeroVectorProxy), this.LHo.DeepCopy(Vector_1.Vector.ZeroVectorProxy), this.Vsn.DeepCopy(Vector_1.Vector.ZeroVectorProxy), this.Hsn = 0, this.jsn = 0
     }
 };
-PawnAdsorbComponent = PawnAdsorbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(126)], PawnAdsorbComponent), exports.PawnAdsorbComponent = PawnAdsorbComponent;
+PawnAdsorbComponent = PawnAdsorbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(128)], PawnAdsorbComponent), exports.PawnAdsorbComponent = PawnAdsorbComponent;
 //# sourceMappingURL=PawnAdsorbComponent.js.map

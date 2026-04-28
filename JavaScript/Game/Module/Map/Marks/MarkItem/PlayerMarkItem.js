@@ -42,9 +42,6 @@ class PlayerMarkItem extends MarkItem_1.MarkItem {
     CreateView() {
         return new PlayerMarkItemView_1.PlayerMarkItemView(this)
     }
-    SetMarkData(e) {
-        this.PlayerId = e.PlayerId, this.PlayerIndex = e.PlayerIndex
-    }
     UpdateVisibleRelativeState() {
         var e = !this.IsInConsistentDistrict(),
             t = this.CheckCanShowInGravityLayer();
@@ -58,7 +55,7 @@ class PlayerMarkItem extends MarkItem_1.MarkItem {
     }
     PDc() {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetTeamPlayerData(this.PlayerId)?.GetCurrentGroup()?.GetCurrentRole()?.CreatureDataId;
-        e ? (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(e)?.Entity?.GetComponent(48)?.IsStandardGravity, this.MarkItemEntity.GamePlay.Gravity = e ? 1 : 2) : (e = ModelManager_1.ModelManager.WorldMapModel.IsGravityMap(this.MapId), this.MarkItemEntity.GamePlay.Gravity = e ? 1 : 0)
+        e ? (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(e)?.Entity?.GetComponent(50)?.IsStandardGravity, this.MarkItemEntity.GamePlay.Gravity = e ? 1 : 2) : (e = ModelManager_1.ModelManager.WorldMapModel.IsGravityMap(this.MapId), this.MarkItemEntity.GamePlay.Gravity = e ? 1 : 0)
     }
     CheckCanShowView() {
         return !0
@@ -69,6 +66,16 @@ class PlayerMarkItem extends MarkItem_1.MarkItem {
     SetTitleText(e) {
         var t = ModelManager_1.ModelManager.OnlineModel.GetWorldTeamPlayerFightInfo(this.PlayerId)?.Name ?? this.PlayerId.toString();
         e.SetText(t)
+    }
+    IsMultiMap() {
+        return 0 !== this.GetMultiMapId()
+    }
+    GetMultiMapId() {
+        var e = ModelManager_1.ModelManager.CreatureModel.GetScenePlayerData(this.PlayerId);
+        return e ? ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigByAreaId(e.GetAreaId())?.Id ?? 0 : (e = ModelManager_1.ModelManager.OnlineModel.GetOtherScenePlayerDataByPlayerId(this.PlayerId)) ? ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigByAreaId(e.Area)?.Id ?? 0 : 0
+    }
+    LocateInGround() {
+        return 0 === this.GetMultiMapId()
     }
 }
 exports.PlayerMarkItem = PlayerMarkItem;

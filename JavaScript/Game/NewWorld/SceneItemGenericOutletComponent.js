@@ -37,7 +37,7 @@ let SceneItemGenericOutletComponent = SceneItemGenericOutletComponent_1 = class 
         return this.Lo = e, this.Wal.clear(), !0
     }
     OnStart() {
-        this.Hte = this.Entity.GetComponent(215), this.Oln = this.Entity.GetComponent(141), this.Lie = this.Entity.GetComponent(209);
+        this.Hte = this.Entity.GetComponent(217), this.Oln = this.Entity.GetComponent(143), this.Lie = this.Entity.GetComponent(211);
         var e = this.Hte?.CreatureData.PbPullingFoundationEntityId;
         return void 0 !== e && 0 !== e && this.InitMatch(e), !0
     }
@@ -47,14 +47,14 @@ let SceneItemGenericOutletComponent = SceneItemGenericOutletComponent_1 = class 
     InitMatch(e) {
         this.Qal = e;
         var t, i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
-        void 0 === i || void 0 === i.Entity ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.GUe) : (this.EntityInSocket = i.Entity, void 0 === (i = this.EntityInSocket.GetComponent(215)) ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "雕像交互点的雕像没有ActorComponent", ["relationId", e]) : (this.$al(this.EntityInSocket), void 0 === (t = this.GetMatchLocation(this.EntityInSocket)) ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "雕像交互点的雕像没有匹配位置", ["relationId", e]) : i.SetActorLocation(t.ToUeVector(), "[SceneItemGenericOutletComponent.InitMatch]", !1)))
+        void 0 === i || void 0 === i.Entity ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.GUe) : (this.EntityInSocket = i.Entity, void 0 === (i = this.EntityInSocket.GetComponent(217)) ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "雕像交互点的雕像没有ActorComponent", ["relationId", e]) : (this.$al(this.EntityInSocket), void 0 === (t = this.GetMatchLocation(this.EntityInSocket)) ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "雕像交互点的雕像没有匹配位置", ["relationId", e]) : i.SetActorLocation(t.ToUeVector(), "[SceneItemGenericOutletComponent.InitMatch]", !1)))
     }
     TryMatch(e) {
         return void 0 !== this.Lo && !this.Oln?.IsLocked && !this.Lie?.HasTag(-709838471) && this.Lo.Config.Type === IComponent_1.EPullingFoundation.CategoryMatching && this.$al(e)
     }
     $al(t) {
         var i = t.GetComponent(0)?.GetBaseInfo(),
-            o = t.GetComponent(218);
+            o = t.GetComponent(220);
         if (void 0 !== i && void 0 !== o)
             for (let e = 0; e < this.Lo.Config.MatchingConfigs.length; e++) {
                 var r = this.Lo.Config.MatchingConfigs[e];
@@ -83,10 +83,10 @@ let SceneItemGenericOutletComponent = SceneItemGenericOutletComponent_1 = class 
             r = (void 0 !== o && void 0 !== e || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "拉取雕像请求匹配雕像交互点时出错", ["outletCreatureId", o], ["selfCreatureId", e]), Protocol_1.Aki.Protocol.NC_.create()),
             o = (r.F4n = MathUtils_1.MathUtils.NumberToLong(o), r._Kn = MathUtils_1.MathUtils.NumberToLong(e), Protocol_1.Aki.Protocol.Gks.create()),
             e = (o.X = t.X, o.Y = t.Y, o.Z = t.Z, Protocol_1.Aki.Protocol.D2s.create());
-        e.Pitch = i.Pitch, e.Yaw = i.Yaw, e.Roll = i.Roll, r.l8n = o, r._8n = e, Net_1.Net.Call(21743, r, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20543)
+        e.Pitch = i.Pitch, e.Yaw = i.Yaw, e.Roll = i.Roll, r.l8n = o, r._8n = e, Net_1.Net.Call(18272, r, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28377)
         })
     }
 };
-SceneItemGenericOutletComponent = SceneItemGenericOutletComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(294)], SceneItemGenericOutletComponent), exports.SceneItemGenericOutletComponent = SceneItemGenericOutletComponent;
+SceneItemGenericOutletComponent = SceneItemGenericOutletComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(298)], SceneItemGenericOutletComponent), exports.SceneItemGenericOutletComponent = SceneItemGenericOutletComponent;
 //# sourceMappingURL=SceneItemGenericOutletComponent.js.map

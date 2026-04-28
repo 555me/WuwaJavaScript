@@ -20,7 +20,7 @@ class ScratchTicketActivityView extends ActivitySubViewBase_1.ActivitySubViewBas
     constructor() {
         super(...arguments), this.gLt = void 0, this.nnl = void 0, this.snl = void 0, this.anl = void 0, this.lnl = void 0, this.o8a = void 0, this.Lol = void 0, this.DFe = () => {
             var i;
-            this.Lol.ActivityHasClick() || this.Lol.ClickRedDot(), this.Lol.GetPreGuideQuestFinishState() ? (i = this.Lol.GetScratchCardActivityConfig(), SkipTaskManager_1.SkipTaskManager.RunByConfigId(i.JumpId)) : UiManager_1.UiManager.OpenView("QuestView", this.Lol.GetUnFinishPreGuideQuestId())
+            this.Lol.ActivityHasClick() || this.Lol.ClickRedDot(), this.Lol.GetPreGuideQuestFinishState() ? 0 === (i = this.Lol.GetScratchCardActivityConfig()).JumpId ? UiManager_1.UiManager.OpenView("ScratchTicketMainView", this.Lol) : SkipTaskManager_1.SkipTaskManager.RunByConfigId(i.JumpId) : UiManager_1.UiManager.OpenView("QuestView", this.Lol.GetUnFinishPreGuideQuestId())
         }, this.hnl = () => new ScratchTicketProgressItem_1.ScratchTicketProgressItem, this.n8a = () => new ScratchTicketConditionItem_1.ScratchTicketConditionItem
     }
     OnSetData() {

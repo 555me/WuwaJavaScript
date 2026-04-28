@@ -19,10 +19,11 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../../Util/LguiUtil"),
     ActivityControllerHolder_1 = require("../../../ActivityControllerHolder"),
     ConditionGroupData_1 = require("../../../ConditionGroupData"),
-    ActivityRegressMainSubViewBase_1 = require("../Base/ActivityRegressMainSubViewBase");
+    ActivityRegressMainSubViewBase_1 = require("../Base/ActivityRegressMainSubViewBase"),
+    ActivityRegressHelper_1 = require("../Misc/ActivityRegressHelper");
 class ActivityRegressAdventureView extends ActivityRegressMainSubViewBase_1.ActivityRegressMainSubViewBase {
     constructor() {
-        super(...arguments), this.zo_ = 0, this.ebl = void 0, this.tFe = void 0, this.Fjf = void 0, this.Njf = void 0, this.sNg = () => {
+        super(...arguments), this.zo_ = 0, this.ebl = void 0, this.tFe = void 0, this.Fjf = void 0, this.Njf = void 0, this.SNg = () => {
             const t = ModelManager_1.ModelManager.ActivityRegressModel.GetGachaPoolUpRole();
             var e = 0 < t.length;
             this.GetItem(5).SetUIActive(e), this.GetItem(6).SetUIActive(!e), e ? this.tFe?.RefreshByData(t, () => {
@@ -34,9 +35,9 @@ class ActivityRegressAdventureView extends ActivityRegressMainSubViewBase_1.Acti
             return e.OnClickToggleCallBack = this.Vjf, e
         }, this.Hjf = () => {
             var e = new ActivityRegressAdventureAdventureItem;
-            return e.OnClickJumpToCallBack = this.sNg, e
+            return e.OnClickJumpToCallBack = this.SNg, e
         }, this.Vjf = (e, t) => {
-            if (this.sNg(), this.zo_ !== e) {
+            if (this.SNg(), this.zo_ !== e) {
                 this.zo_ = e, this.ebl?.SetToggleState(0), this.ebl = t;
                 var i = [],
                     r = [];
@@ -64,7 +65,7 @@ class ActivityRegressAdventureView extends ActivityRegressMainSubViewBase_1.Acti
         i.push(ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.NewTrialRoleGetNightmarePhantomInstInfoRequest()), await Promise.all(i)
     }
     OnStart() {
-        super.OnStart(), this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.nFe), this.Fjf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.Hjf, this.GetItem(3).GetOwner()), this.Njf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(4), this.Hjf, this.GetItem(3).GetOwner()), this.sNg()
+        super.OnStart(), this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.nFe), this.Fjf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.Hjf, this.GetItem(3).GetOwner()), this.Njf = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(4), this.Hjf, this.GetItem(3).GetOwner()), this.SNg()
     }
 }
 exports.ActivityRegressAdventureView = ActivityRegressAdventureView;
@@ -117,7 +118,7 @@ class ActivityRegressAdventureAdventureItem extends GridProxyAbstract_1.GridProx
             }
         }, this.Ykt = () => {
             var e, t;
-            this.OnClickJumpToCallBack?.(), ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("DungeonDetection") : (e = ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByRecord(this.Pe), t = ModelManager_1.ModelManager.GameModeModel.IsMulti, 22 === this.Pe.Conf.Secondary && e && t ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_2000015_Text") : this.Pe instanceof AdventureDefine_1.DungeonDetectionRecord ? this.iql() : this.rql())
+            this.OnClickJumpToCallBack?.(), ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("DungeonDetection") : (e = ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByRecord(this.Pe), t = ModelManager_1.ModelManager.GameModeModel.IsMulti, 22 === this.Pe.Conf.Secondary && e && t ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_2000015_Text") : (ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1024New(1, this.Pe.Conf.Id), this.Pe instanceof AdventureDefine_1.DungeonDetectionRecord ? this.iql() : this.rql()))
         }
     }
     OnRegisterComponent() {

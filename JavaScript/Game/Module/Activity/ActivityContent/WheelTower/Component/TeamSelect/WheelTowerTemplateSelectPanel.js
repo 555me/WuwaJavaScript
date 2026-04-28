@@ -6,6 +6,7 @@ const UE = require("ue"),
     ModelManager_1 = require("../../../../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../../../../Ui/Base/UiPanelBase"),
     FilterSortEntrance_1 = require("../../../../../Common/FilterSort/FilterSortEntrance"),
+    RoleDefine_1 = require("../../../../../RoleUi/RoleDefine"),
     GenericScrollViewNew_1 = require("../../../../../Util/ScrollView/GenericScrollViewNew"),
     WheelTowerRoleGridItem_1 = require("./WheelTowerRoleGridItem");
 class WheelTowerTemplateSelectPanel extends UiPanelBase_1.UiPanelBase {
@@ -23,14 +24,14 @@ class WheelTowerTemplateSelectPanel extends UiPanelBase_1.UiPanelBase {
                 l && t.push(l)
             }
             var o = ModelManager_1.ModelManager.WheelTowerModel.SelectedEnergyInfo,
-                s = [];
+                a = [];
             for (const h of e) {
-                var a, n = ModelManager_1.ModelManager.WheelTowerModel.GetTemplateRoleId(h.GetRoleId());
-                0 === n || t.includes(n) || (a = o.GetRoleEnergy(h.GetRoleId())) < 0 || (0 === a ? s : t).push(n)
+                var n, s = ModelManager_1.ModelManager.WheelTowerModel.GetTemplateRoleId(h.GetRoleId());
+                0 === s || t.includes(s) || (n = o.GetRoleEnergy(h.GetRoleId())) < 0 || (0 === n ? a : t).push(s)
             }
-            t.push(...s);
-            e = 0 < t.length;
-            this.xqe?.ContentItem?.SetUIActive(e), e && (this.Syf = t[0], this.xqe.RefreshByData(t))
+            t.push(...a);
+            var e = 0 < t.length;
+            this.xqe?.ContentItem?.SetUIActive(e), e && (e = t.map(e => new RoleDefine_1.RoleDataWithBranch(e, ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIdInCurrentGamePlay(e))), this.Syf = e[0].RoleId, this.xqe.RefreshByData(e))
         }
     }
     OnRegisterComponent() {
@@ -53,6 +54,10 @@ class WheelTowerTemplateSelectPanel extends UiPanelBase_1.UiPanelBase {
     }
     OnlyRefreshScroll() {
         this.xqe.GetGenericLayout()?.RefreshWithoutDataSync()
+    }
+    RefreshRoleSkillBranch(r) {
+        var e, t, i;
+        r <= 0 || !(t = this.xqe?.GetGenericLayout()?.GetDatas()) || (e = t.findIndex(e => e.RoleId === r)) < 0 || (t = t[e], i = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIdInCurrentGamePlay(r), t.SkillBranchId = i, t.SkillBranchIndex = 0 < t.RoleId && 0 < i ? ModelManager_1.ModelManager.RoleModel.GetRoleBranchIndexById(r, i) : -1, this.xqe?.GetScrollItemByIndex(e)?.Refresh(t, !1, e))
     }
 }
 exports.WheelTowerTemplateSelectPanel = WheelTowerTemplateSelectPanel;

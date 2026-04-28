@@ -7,12 +7,12 @@ class EncircleUtils {
         return this.HexPosToKey(this.PlanePosToHexPos(s, o))
     }
     static HexPosToKey(s) {
-        return s.PosY * this.x6g + s.PosX
+        return s.PosY * this.sVg + s.PosX
     }
     static GetPosFromKey(s) {
         return {
-            PosX: s % this.x6g,
-            PosY: Math.floor(s / this.x6g)
+            PosX: s % this.sVg,
+            PosY: Math.floor(s / this.sVg)
         }
     }
     static PlanePosToHexPos(s, o) {
@@ -28,7 +28,7 @@ class EncircleUtils {
             PosY: o
         }
     }
-}(exports.EncircleUtils = EncircleUtils).x6g = 100, EncircleUtils.Directions = [{
+}(exports.EncircleUtils = EncircleUtils).sVg = 100, EncircleUtils.Directions = [{
     PosX: 2,
     PosY: 0
 }, {

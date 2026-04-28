@@ -25,6 +25,7 @@ Object.defineProperty(exports, "__esModule", {
     [8, -800147974]
 ]), exports.bossStateViewResourceIdMap = new Map([
     [1, "UiItem_BossState_Prefab"],
-    [2, "UiItem_BossStateDouble_Prefab"]
+    [2, "UiItem_BossStateDouble_Prefab"],
+    [3, "UiItem_BossStateMultiLayer_Prefab"]
 ]), exports.DELAY_REFRESH_ELEMENT_BALL = 3e3, exports.BUFF_END_REMAINING_TIME = 2;
 //# sourceMappingURL=BattleUiDefine.js.map

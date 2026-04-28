@@ -11,7 +11,9 @@ const puerts_1 = require("puerts"),
     Rotator_1 = require("../../../Core/Utils/Math/Rotator"),
     Vector_1 = require("../../../Core/Utils/Math/Vector"),
     MathUtils_1 = require("../../../Core/Utils/MathUtils"),
+    ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../Manager/ModelManager"),
+    CampUtils_1 = require("../Character/Common/Blueprint/Utils/CampUtils"),
     CharacterBuffIds_1 = require("../Character/Common/Component/Abilities/CharacterBuffIds"),
     BulletController_1 = require("./BulletController"),
     BulletUtil_1 = require("./BulletUtil");
@@ -30,12 +32,12 @@ class BulletBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
             SkillContextId: i,
             SyncType: a ? 1 : 0,
             InitTargetLocation: o,
-            BattleContext: t.GetEntityNoBlueprint()?.GetComponent(42)?.GetSkill(Number(l))?.BattleContext
+            BattleContext: t.GetEntityNoBlueprint()?.GetComponent(44)?.GetSkill(Number(l))?.BattleContext
         }, i, 1)) ? e.Id : -1)
     }
     static GetBulletActorById(t) {
         t = EntitySystem_1.EntitySystem.Get(t);
-        if (t?.Valid) return t.GetComponent(180).Owner
+        if (t?.Valid) return t.GetComponent(182).Owner
     }
     static DestroyBullet(t, e, r = !1) {
         return BulletController_1.BulletController.DestroyBullet(t, e, 0, r), !0
@@ -142,10 +144,10 @@ class BulletBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         BulletBlueprintFunctionLibrary.CalSectorPoints(s.ToUeVectorOld(), e, r, 360, l, i, o);
         for (let t = 0; t < _ - 1; t++) {
             var M = C + t,
-                b = C + t + 1,
+                p = C + t + 1,
                 y = m + t,
-                h = m + t + 1;
-            BulletBlueprintFunctionLibrary.RectangleTriangles(M, y, b, h, B), M = 0 + t + 1, b = 0 + t, y = _ + t + 1, h = _ + t, BulletBlueprintFunctionLibrary.RectangleTriangles(M, y, b, h, B), M = 0 + t, b = 0 + t + 1, y = C + t, h = C + t + 1, BulletBlueprintFunctionLibrary.RectangleTriangles(M, y, b, h, B), M = _ + t + 1, b = _ + t, y = m + t + 1, h = m + t, BulletBlueprintFunctionLibrary.RectangleTriangles(M, y, b, h, B)
+                b = m + t + 1;
+            BulletBlueprintFunctionLibrary.RectangleTriangles(M, y, p, b, B), M = 0 + t + 1, p = 0 + t, y = _ + t + 1, b = _ + t, BulletBlueprintFunctionLibrary.RectangleTriangles(M, y, p, b, B), M = 0 + t, p = 0 + t + 1, y = C + t, b = C + t + 1, BulletBlueprintFunctionLibrary.RectangleTriangles(M, y, p, b, B), M = _ + t + 1, p = _ + t, y = m + t + 1, b = m + t, BulletBlueprintFunctionLibrary.RectangleTriangles(M, y, p, b, B)
         }
     }
     static CircleTriangles(e, r, l, a, o) {
@@ -261,6 +263,20 @@ class BulletBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static CalcBulletLocation(t, e, r) {
         return e.D_K2_GetActorLocation().op_Addition(e.D_GetActorForwardVector().op_Multiply(t.移动设置.移动速度 * r))
+    }
+    static GetCampRelationship(t, e) {
+        return CampUtils_1.CampUtils.GetCampRelationship(t, e)
+    }
+    static GetCamp(t) {
+        let e = -1;
+        var t = ModelManager_1.ModelManager.CharacterModel.GetHandle(t);
+        return e = t?.Valid && (t = t.Entity.GetComponent(0)) ? t.GetEntityCamp() : e
+    }
+    static NotifyProcessKuroBulletOperationList() {
+        ControllerHolder_1.ControllerHolder.BulletController.ProcessKuroBulletOperationList()
+    }
+    static NotifyExistedImmediatelyOperation(t) {
+        ControllerHolder_1.ControllerHolder.BulletController.ProcessKuroBulletOperation(t)
     }
 }
 exports.default = BulletBlueprintFunctionLibrary;

@@ -31,17 +31,18 @@ class RacingBetsDiceCommand extends RacingBetsCommandBase_1.RacingBetsCommandBas
     async OnExecute() {
         this.WFc = await ModelManager_1.ModelManager.RacingBetsModel.LoadDiceMaterialParameterCollection(), this.YFc(this.$Fc), await this.OG1(), await this.qG1(), await this.eb1()
     }
-    YFc(i) {
-        this.KFc = FNameUtil_1.FNameUtil.GetDynamicFName("Ani_Process"), UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.WFc, this.KFc, 0), UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("DiceNub"), i.length);
-        var e = Math.floor(Math.random() * RacingBetsDefine_1.racingBetsDiceIndexList.length);
+    YFc(e) {
+        const i = ConfigManager_1.ConfigManager.RacingBetsConfig.GetDangoIdByType(1)[0];
+        var t = [...e.filter(e => e.Kz_ !== i), ...e.filter(e => e.Kz_ === i)],
+            e = (this.KFc = FNameUtil_1.FNameUtil.GetDynamicFName("Ani_Process"), UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.WFc, this.KFc, 0), UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("DiceNub"), t.length), Math.floor(Math.random() * RacingBetsDefine_1.racingBetsDiceIndexList.length));
         UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("Ani_Num"), RacingBetsDefine_1.racingBetsDiceIndexList[e]);
-        for (let e = 0; e < i.length; e++) {
-            UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("DicePoints_" + (e + 1)), i[e].D8n);
-            var t = ConfigManager_1.ConfigManager.DangoConfig.GetDiceById(i[e].pJ_),
-                a = this.hL1(t.DiceColor),
-                a = (UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("DiceColor_" + (e + 1)), a), this.hL1(t.DiceNumColor)),
-                a = (UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("NumColor_" + (e + 1)), a), this.hL1(t.DiceHighLightColor));
-            UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("HeighLightColor_" + (e + 1)), a)
+        for (let e = 0; e < t.length; e++) {
+            UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("DicePoints_" + (e + 1)), t[e].D8n);
+            var a = ConfigManager_1.ConfigManager.DangoConfig.GetDiceById(t[e].pJ_),
+                r = this.hL1(a.DiceColor),
+                r = (UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("DiceColor_" + (e + 1)), r), this.hL1(a.DiceNumColor)),
+                r = (UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("NumColor_" + (e + 1)), r), this.hL1(a.DiceHighLightColor));
+            UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), this.WFc, FNameUtil_1.FNameUtil.GetDynamicFName("HeighLightColor_" + (e + 1)), r)
         }
     }
     async OG1() {

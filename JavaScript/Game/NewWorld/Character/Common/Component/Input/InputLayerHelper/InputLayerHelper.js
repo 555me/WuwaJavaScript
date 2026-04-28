@@ -36,7 +36,7 @@ class InputLayerHelper {
             if (this.vq) {
                 var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
                 let e = t?.Id;
-                t = t?.Entity?.CheckGetComponent(243);
+                t = t?.Entity?.CheckGetComponent(245);
                 (e = (e = t && t.VehicleEntity?.Valid ? t.VehicleEntity?.Id : e) ?? 0) !== this.yhf && (this.yhf = e, ControllerHolder_1.ControllerHolder.InputController.RemoveInputLayer(this.Bhh), e) && ControllerHolder_1.ControllerHolder.InputController.AddInputLayer(e, this.Bhh)
             } else 0 !== this.yhf && (this.yhf = 0, ControllerHolder_1.ControllerHolder.InputController.RemoveInputLayer(this.Bhh))
     }

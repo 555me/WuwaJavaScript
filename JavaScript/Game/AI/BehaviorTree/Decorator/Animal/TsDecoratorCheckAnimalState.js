@@ -19,7 +19,7 @@ class TsDecoratorCheckAnimalState extends UE.BTDecorator_BlueprintBase {
         var s = t.AiController;
         if (!s) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "错误的Controller类型", ["Type", t.GetClass().GetName()]), !1;
         this.InitTsVariables();
-        t = s.CharActorComp.Entity.GetComponent(14);
+        t = s.CharActorComp.Entity.GetComponent(16);
         return this.TsInverse ? t.CurrentState() !== this.TsState : t.CurrentState() === this.TsState
     }
 }

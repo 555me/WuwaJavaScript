@@ -9,6 +9,11 @@ const ElementLevelByLevel_1 = require("../../../Core/Define/ConfigQuery/ElementL
     RogueCharacterById_1 = require("../../../Core/Define/ConfigQuery/RogueCharacterById"),
     RogueCurrencyById_1 = require("../../../Core/Define/ConfigQuery/RogueCurrencyById"),
     RogueEventById_1 = require("../../../Core/Define/ConfigQuery/RogueEventById"),
+    RogueHotEntryById_1 = require("../../../Core/Define/ConfigQuery/RogueHotEntryById"),
+    RogueHotEntryGroupByGroupId_1 = require("../../../Core/Define/ConfigQuery/RogueHotEntryGroupByGroupId"),
+    RogueHotEntryOverviewById_1 = require("../../../Core/Define/ConfigQuery/RogueHotEntryOverviewById"),
+    RogueHotEntryTypeById_1 = require("../../../Core/Define/ConfigQuery/RogueHotEntryTypeById"),
+    RogueInstByInstId_1 = require("../../../Core/Define/ConfigQuery/RogueInstByInstId"),
     RogueParamById_1 = require("../../../Core/Define/ConfigQuery/RogueParamById"),
     RoguePokemonById_1 = require("../../../Core/Define/ConfigQuery/RoguePokemonById"),
     RoguePopularEntrieArgBySeasonIdAndInstId_1 = require("../../../Core/Define/ConfigQuery/RoguePopularEntrieArgBySeasonIdAndInstId"),
@@ -19,11 +24,13 @@ const ElementLevelByLevel_1 = require("../../../Core/Define/ConfigQuery/ElementL
     RogueSeasonAll_1 = require("../../../Core/Define/ConfigQuery/RogueSeasonAll"),
     RogueSeasonById_1 = require("../../../Core/Define/ConfigQuery/RogueSeasonById"),
     RogueSeasonRewardBySeasonId_1 = require("../../../Core/Define/ConfigQuery/RogueSeasonRewardBySeasonId"),
+    RogueSkillById_1 = require("../../../Core/Define/ConfigQuery/RogueSkillById"),
     RogueTalentTreeAll_1 = require("../../../Core/Define/ConfigQuery/RogueTalentTreeAll"),
     RogueTalentTreeById_1 = require("../../../Core/Define/ConfigQuery/RogueTalentTreeById"),
     RogueTalentTreeDescById_1 = require("../../../Core/Define/ConfigQuery/RogueTalentTreeDescById"),
     RogueTokenBySeasonId_1 = require("../../../Core/Define/ConfigQuery/RogueTokenBySeasonId"),
     RougeMiraclecreationById_1 = require("../../../Core/Define/ConfigQuery/RougeMiraclecreationById"),
+    RougeMiraclecreationColorById_1 = require("../../../Core/Define/ConfigQuery/RougeMiraclecreationColorById"),
     RougePopularEntrieAll_1 = require("../../../Core/Define/ConfigQuery/RougePopularEntrieAll"),
     RougePopularEntrieById_1 = require("../../../Core/Define/ConfigQuery/RougePopularEntrieById"),
     ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
@@ -91,6 +98,9 @@ class RoguelikeConfig extends ConfigBase_1.ConfigBase {
     GetRoguelikeSpecialConfig(e) {
         return RougeMiraclecreationById_1.configRougeMiraclecreationById.GetConfig(e)
     }
+    GetRoguelikeMiraclecreationColorConfig(e) {
+        return RougeMiraclecreationColorById_1.configRougeMiraclecreationColorById.GetConfig(e)
+    }
     GetRoguePopularEntrieArg(e, o) {
         return RoguePopularEntrieArgBySeasonIdAndInstId_1.configRoguePopularEntrieArgBySeasonIdAndInstId.GetConfig(e, o)
     }
@@ -99,6 +109,24 @@ class RoguelikeConfig extends ConfigBase_1.ConfigBase {
     }
     GetRoguelikeRoomPoolConfig(e) {
         return RogueRoomPoolById_1.configRogueRoomPoolById.GetConfig(e)
+    }
+    GetRogueInstConfig(e) {
+        return RogueInstByInstId_1.configRogueInstByInstId.GetConfig(e)
+    }
+    GetRogueHotEntryGroupConfig(e) {
+        return RogueHotEntryGroupByGroupId_1.configRogueHotEntryGroupByGroupId.GetConfig(e)
+    }
+    GetRogueHotEntryConfig(e) {
+        return RogueHotEntryById_1.configRogueHotEntryById.GetConfig(e)
+    }
+    GetRogueHotEntryOverviewConfig(e) {
+        return RogueHotEntryOverviewById_1.configRogueHotEntryOverviewById.GetConfig(e)
+    }
+    GetRogueHotEntryTypeConfig(e) {
+        return RogueHotEntryTypeById_1.configRogueHotEntryTypeById.GetConfig(e)
+    }
+    GetRogueSkillConfig(e) {
+        return RogueSkillById_1.configRogueSkillById.GetConfig(e)
     }
 }
 exports.RoguelikeConfig = RoguelikeConfig;

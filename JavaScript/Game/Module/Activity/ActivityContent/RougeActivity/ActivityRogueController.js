@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.ActivityRogueController = void 0;
 const Log_1 = require("../../../../../Core/Common/Log"),
+    Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
@@ -15,6 +16,13 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     ActivityRogueData_1 = require("./ActivityRogueData"),
     ActivitySubViewRogue_1 = require("./ActivitySubViewRogue");
 class ActivityRogueController extends ActivityControllerBase_1.ActivityControllerBase {
+    constructor() {
+        super(...arguments), this.DSe = (t, r) => {
+            ModelManager_1.ModelManager.ActivityModel.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_RougeActivity).forEach(e => {
+                e.OnQuestStateChange(t, r)
+            })
+        }
+    }
     OnGetIsOpeningActivityRelativeView() {
         return !1
     }
@@ -41,6 +49,12 @@ class ActivityRogueController extends ActivityControllerBase_1.ActivityControlle
     OnClear() {
         return ActivityRogueController.OpenViewFuncMap.clear(), !0
     }
+    OnAddEvents() {
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange, this.DSe)
+    }
+    OnRemoveEvents() {
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange, this.DSe)
+    }
     static GetCurrentActivityData() {
         var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(ActivityRogueController.ActivityId);
         if (e) return e
@@ -51,27 +65,27 @@ class ActivityRogueController extends ActivityControllerBase_1.ActivityControlle
     static ActivityFunctionExecute(e) {
         e = ConfigManager_1.ConfigManager.ActivityRogueConfig?.GetActivityUniversalConfig(e);
         if (e) {
-            var t, i, r = e.FunctionParams;
+            var t, r, i = e.FunctionParams;
             switch (e.FunctionType) {
                 case 0:
                     break;
                 case 1: {
                     let e = void 0;
-                    r && 1 <= r.length && (e = Number(r[0])), this.EFe(e);
+                    i && 1 <= i.length && (e = Number(i[0])), this.EFe(e);
                     break
                 }
                 case 2:
-                    r.length < 1 || (t = r[0], i = r.slice(1), this.SFe(t, i))
+                    i.length < 1 || (t = i[0], r = i.slice(1), this.SFe(t, r))
             }
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 37, "肉鸽活动功能触发", ["Type", e.FunctionType], ["Params", r])
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 37, "肉鸽活动功能触发", ["Type", e.FunctionType], ["Params", i])
         }
     }
     static EFe(e) {
         UiManager_1.UiManager.OpenView("QuestView", e)
     }
     static SFe(e, t) {
-        var i = ActivityRogueController.OpenViewFuncMap.get(e);
-        i ? i(t) : UiManager_1.UiManager.OpenView(e, t)
+        var r = ActivityRogueController.OpenViewFuncMap.get(e);
+        r ? r(t) : UiManager_1.UiManager.OpenView(e, t)
     }
     static MFe() {
         this.OpenViewFuncMap.set("WorldMapView", this.yFe), this.OpenViewFuncMap.set("RoguelikeActivityView", this.IFe)

@@ -74,21 +74,21 @@ class LevelAimLineController extends ControllerBase_1.ControllerBase {
             var t = ItemMaterialManager_1.ItemMaterialManager.AddMaterialData(e, this.rye);
             this.dye.set(e, t)
         }), this.cye = this.mye, this.mye = [], this.Cye.filter(e => !this.gye.includes(e)).forEach(e => {
-            e?.Valid && e.Entity.GetComponent(141).SetIsBeingTargeted(!1)
+            e?.Valid && e.Entity.GetComponent(143).SetIsBeingTargeted(!1)
         }), this.gye.filter(e => !this.Cye.includes(e)).forEach(e => {
-            e?.Valid && e.Entity.GetComponent(141).SetIsBeingTargeted(!0)
+            e?.Valid && e.Entity.GetComponent(143).SetIsBeingTargeted(!0)
         }), this.Cye = this.gye, this.gye = []
     }
     static lye() {
         this.Cye.forEach(e => {
-            e?.Valid && e.Entity.GetComponent(141).SetIsBeingTargeted(!1)
+            e?.Valid && e.Entity.GetComponent(143).SetIsBeingTargeted(!1)
         }), this.cye.forEach(e => {
             ItemMaterialManager_1.ItemMaterialManager.DisableActorData(this.dye.get(e)), this.dye.delete(e)
         })
     }
 }
 exports.LevelAimLineController = LevelAimLineController, (_a = LevelAimLineController).aye = void 0, LevelAimLineController.sye = !1, LevelAimLineController.hye = !1, LevelAimLineController._ye = 0, LevelAimLineController.cye = [], LevelAimLineController.mye = [], LevelAimLineController.dye = new Map, LevelAimLineController.Cye = [], LevelAimLineController.gye = [], LevelAimLineController.oye = (e, t) => {
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 31, "111", ["otherActor", t.ActorLabel]), t.Tags.Contains(sightingTag) ? _a.mye.includes(t) || _a.mye.push(t) : (t = ModelManager_1.ModelManager.SceneInteractionModel.GetEntityByActor(t)) && t.Entity.GetComponent(165)?.Valid && !_a.gye.includes(t) && _a.gye.push(t)
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 31, "111", ["otherActor", t.ActorLabel]), t.Tags.Contains(sightingTag) ? _a.mye.includes(t) || _a.mye.push(t) : (t = ModelManager_1.ModelManager.SceneInteractionModel.GetEntityByActor(t)) && t.Entity.GetComponent(167)?.Valid && !_a.gye.includes(t) && _a.gye.push(t)
 }, LevelAimLineController.nye = () => {
     _a.OC?.IsValid() || (_a.OC = ActorSystem_1.ActorSystem.Get(UE.BP_Miaozhunxian_C.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble, void 0), _a.zie = _a.OC.GetComponentByClass(UE.SplineComponent.StaticClass()), _a.OC.Init()), _a.iye?.IsValid() || (_a.iye = ActorSystem_1.ActorSystem.Get(UE.BP_Miaozhunxian_Bullet_C.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble, void 0), _a.iye.OnActorBeginOverlap.Add(_a.oye)), GlobalData_1.GlobalData.IsPlayInEditor && (_a.OC.ActorLabel = "AimLineController", _a.iye.ActorLabel = "AimLineBullet")
 };

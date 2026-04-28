@@ -20,7 +20,7 @@ class VisionRefineAttributeItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(i, t, s) {
         var e = this.GetExtendToggle(0);
-        e.SetSelfInteractive(i.CanInteractive), e.SetToggleState(i.IsChosen ? 1 : 0, !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.NameTextId), this.GetText(3)?.SetText(i.NumberText ?? ""), void 0 !== i.ForceCheckboxActive && this.GetUiExtendToggleSpriteTransition(4)?.RootUIComp.SetUIActive(i.ForceCheckboxActive), void 0 === i.HasNewIcon ? this.GetItem(5)?.SetUIActive(!1) : (this.GetItem(5)?.SetUIActive(!0), this.GetItem(5)?.SetAlpha(i.HasNewIcon ? 1 : 0)), this.GetItem(6)?.SetUIActive(!1), this.GetTexture(1)?.SetUIActive(i.IsRecommend), i.HasNewIcon && this.GetItem(6)?.SetUIActive(!0)
+        e.SetSelfInteractive(i.CanInteractive), e.SetToggleState(i.IsChosen ? 1 : 0, !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.NameTextId), this.GetText(3)?.SetText(i.NumberText ?? ""), void 0 !== i.ForceCheckboxActive && this.GetSprite(4)?.SetUIActive(i.ForceCheckboxActive), void 0 === i.HasNewIcon ? this.GetItem(5)?.SetUIActive(!1) : (this.GetItem(5)?.SetUIActive(!0), this.GetItem(5)?.SetAlpha(i.HasNewIcon ? 1 : 0)), this.GetItem(6)?.SetUIActive(!1), this.GetTexture(1)?.SetUIActive(i.IsRecommend), i.HasNewIcon && this.GetItem(6)?.SetUIActive(!0)
     }
     Clear() {}
     OnSelected(i) {
@@ -38,7 +38,7 @@ class VisionRefineAttributeItem extends UiPanelBase_1.UiPanelBase {
             [1, UE.UITexture],
             [2, UE.UIText],
             [3, UE.UIText],
-            [4, UE.UIExtendToggleSpriteTransition],
+            [4, UE.UISprite],
             [5, UE.UIItem],
             [6, UE.UIItem]
         ], this.BtnBindInfo = [

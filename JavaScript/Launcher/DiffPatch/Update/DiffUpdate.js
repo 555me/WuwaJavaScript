@@ -27,7 +27,7 @@ function(e) {
 }(EUpdateMode = exports.EUpdateMode || (exports.EUpdateMode = {}));
 class DiffUpdate {
     constructor(e, t, i, a, o = !1, s = EUpdateType.NormalUpdate) {
-        this.Lgc = e, this.wgc = t, this.Rgc = i, this.Agc = a, this.T1a = o, this.sOc = s, this.ZSr = !1, this.eyr = !1, this.zSr = NetworkDefine_1.ENetworkType.None, this.oyr = !1, this.JSr = void 0, this.kso = void 0, this.tyr = void 0, this.iyr = void 0, this.Pgc = !1, this.b2f = [], this.R2f = [], this.aXg = []
+        this.Lgc = e, this.wgc = t, this.Rgc = i, this.Agc = a, this.T1a = o, this.sOc = s, this.ZSr = !1, this.eyr = !1, this.zSr = NetworkDefine_1.ENetworkType.None, this.oyr = !1, this.JSr = void 0, this.kso = void 0, this.tyr = void 0, this.iyr = void 0, this.Pgc = !1, this.b2f = [], this.R2f = [], this.WXg = []
     }
     get NetworkListener() {
         return this.kso || (this.kso = new UE.KuroNetworkChange), this.kso
@@ -256,7 +256,7 @@ class DiffUpdate {
                 var e, t, i, [a, o] = s.GetMountInfos();
                 for (const r of a) UE.KuroPakMountStatic.UnmountPak(r);
                 for ([e, t, i] of o) UE.KuroPakMountStatic.MountPak(e, i), Platform_1.Platform.IsCloudGame() || UE.KuroPakMountStatic.AddSha1Check(e, t)
-            } Platform_1.Platform.IsCloudGame() || UE.KuroPakMountStatic.StartSha1Check()
+            }
     }
     CalcNeedSizeInfo() {
         let e = 0n,
@@ -520,10 +520,10 @@ class DiffUpdate {
         for (const t of e) this.Lgc.includes(t) || this.Lgc.push(t)
     }
     AddSpaceNotEnoughHandler(e) {
-        this.aXg.push(e)
+        this.WXg.push(e)
     }
     InvokeSpaceNotEnoughHandlers(e, t, i) {
-        for (const a of this.aXg) a(e, t, i)
+        for (const a of this.WXg) a(e, t, i)
     }
 }
 exports.DiffUpdate = DiffUpdate;

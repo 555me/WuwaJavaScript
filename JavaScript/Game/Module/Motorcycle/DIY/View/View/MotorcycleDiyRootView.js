@@ -28,7 +28,7 @@ const UE = require("ue"),
     MotorcycleDiyDefine_1 = require("../../MotorcycleDiyDefine");
 class MotorcycleDiyRootView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.yvt = [], this.Ivt = void 0, this.Tvt = void 0, this.L6e = void 0, this.TDe = void 0, this.rSf = void 0, this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent, this.dIf = !0, this.mIf = !0, this.rmo = void 0, this.lIg = 0, this._Ig = 0, this.Q9g = !1, this.WXg = !1, this.R6e = (e, t) => {
+        super(...arguments), this.yvt = [], this.Ivt = void 0, this.Tvt = void 0, this.L6e = void 0, this.TDe = void 0, this.rSf = void 0, this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent, this.dIf = !0, this.mIf = !0, this.rmo = void 0, this.lIg = 0, this._Ig = 0, this.SHg = !1, this.AYg = !1, this.R6e = (e, t) => {
             var i = new MotorcycleTabItem_1.MotorcycleTabItem;
             return i.OnRegisterViewCallback = e => {
                 e && (e.OnTabCameraClick = this.uPg)
@@ -63,7 +63,7 @@ class MotorcycleDiyRootView extends UiViewBase_1.UiViewBase {
                 this.GetItem(0).SetUIActive(e)
             }, !0), this.CameraInputComponent.Start(), this.CameraInputComponent.TryActivate()), this.fIf(this.lIg)
         }, this.CloseClick = () => {
-            this.Q9g ? (ModelManager_1.ModelManager.MotorcycleDiyModel.ResetSelectedItemInfo(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadEquippedMotor(() => {
+            this.SHg ? (ModelManager_1.ModelManager.MotorcycleDiyModel.ResetSelectedItemInfo(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadEquippedMotor(() => {
                 this.CloseMe()
             })) : this.CloseMe()
         }
@@ -84,7 +84,7 @@ class MotorcycleDiyRootView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = this.OpenParam;
-        e && (this.rmo = e.OpenTabView, this._Ig = e.PartTabIndex ?? 0, this.Q9g = e.IsNeedResetMotor ?? !1), this.InitTabComponent(), this.rSf = new ButtonItem_1.ButtonItem, await this.rSf.CreateThenShowByActorAsync(this.GetButton(4).RootUIComp.GetOwner()), this.rSf.SetFunction(this.sSf), this.rSf.SetUiActive(!1)
+        e && (this.rmo = e.OpenTabView, this._Ig = e.PartTabIndex ?? 0, this.SHg = e.IsNeedResetMotor ?? !1), this.InitTabComponent(), this.rSf = new ButtonItem_1.ButtonItem, await this.rSf.CreateThenShowByActorAsync(this.GetButton(4).RootUIComp.GetOwner()), this.rSf.SetFunction(this.sSf), this.rSf.SetUiActive(!1)
     }
     OnHandleLoadScene() {
         var e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedFrameId(),
@@ -126,11 +126,11 @@ class MotorcycleDiyRootView extends UiViewBase_1.UiViewBase {
     }
     F3f() {
         var e, t;
-        this.WXg || (t = ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraConfig(MotorcycleDiyDefine_1.MOTORCYCLE_DIY_ROOT_VIEW_CAMERA_CONFIG_ID), e = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("RoleCase"), 1).D_K2_GetActorLocation(), t = {
+        this.AYg || (t = ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraConfig(MotorcycleDiyDefine_1.MOTORCYCLE_DIY_ROOT_VIEW_CAMERA_CONFIG_ID), e = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("RoleCase"), 1).D_K2_GetActorLocation(), t = {
             DragComponent: this.GetDraggable(6),
             CameraSettingConfig: t,
             SourceLocation: e
-        }, this.CameraInputComponent.InitData(t), this.WXg = !0)
+        }, this.CameraInputComponent.InitData(t), this.AYg = !0)
     }
     async RefreshTabListAsync() {
         UiLayer_1.UiLayer.SetShowMaskLayer("RefreshTabListAsync", !0);

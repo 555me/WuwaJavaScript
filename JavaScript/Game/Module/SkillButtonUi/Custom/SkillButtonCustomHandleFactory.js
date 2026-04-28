@@ -20,14 +20,16 @@ class SkillButtonCustomHandleFactory {
         }
     }
     static GetSkillButtonCustomHandleByType(t) {
-        t = SkillButtonCustomHandleFactory.Map.get(t);
-        if (t) return new t
+        var o = SkillButtonCustomHandleFactory.Map.get(t);
+        if (o) return (o = new o).HandleType = t, o
     }
 }(exports.SkillButtonCustomHandleFactory = SkillButtonCustomHandleFactory).Map = new Map([
     [1, SkillButtonCustomHandle_1.SkillButtonCustomHandleKeLaiTaUltimate],
     [2, SkillButtonCustomHandle_1.SkillButtonCustomHandleHackFollowAttach],
     [3, SkillButtonCustomHandle_1.SkillButtonCustomHandleZanNiUltimate],
     [4, SkillButtonCustomHandle_1.SkillButtonCustomHandleAimisiMobileUpDown],
-    [5, SkillButtonCustomHandle_1.SkillButtonCustomHandleDotIndicator]
+    [5, SkillButtonCustomHandle_1.SkillButtonCustomHandleDotIndicator],
+    [6, SkillButtonCustomHandle_1.SkillButtonCustomHandleSharedHoldRingFx],
+    [7, SkillButtonCustomHandle_1.SkillButtonCustomHandleHoldRingFxSimulateRestore]
 ]);
 //# sourceMappingURL=SkillButtonCustomHandleFactory.js.map

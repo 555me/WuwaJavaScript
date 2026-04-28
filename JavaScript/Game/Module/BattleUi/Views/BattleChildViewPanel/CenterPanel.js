@@ -53,9 +53,9 @@ class CenterPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
             0 === t && this.Qef()
         }, this.Xqg = void 0, this.Yqg = t => {
             this.zqg()
-        }, this.u7g = () => {
+        }, this.G7g = () => {
             this.lxg()
-        }, this.ciC = t => {
+        }, this.BiC = t => {
             this.GetItem(0).SetUIActive(t)
         }
     }
@@ -90,10 +90,10 @@ class CenterPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         this.MJe = void 0, this.H7m = void 0, this.SJe = void 0, this.TJe = void 0, this.Blg?.Destroy(), this.Blg = void 0, this.UJe?.Destroy(), this.UJe = void 0, this.$vf?.Destroy(), this.$vf = void 0, this.jef && (this.jef.Destroy(), this.jef = void 0), this.$ef && (this.$ef.Destroy(), this.$ef = void 0), this.t3f && (this.t3f.Destroy(), this.t3f = void 0), this.Xqg && (this.Xqg.Destroy(), this.Xqg = void 0, ModelManager_1.ModelManager.BattleUiModel.SlideControlData.ForceStop()), this.yJe.length = 0, super.Reset()
     }
     AddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiCurRoleDataChanged, this.fHe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ExploreComponentTargetChanged, this.Ttg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRouletteViewVisibleChanged, this.FJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterOrExitExecutionRange, this.VJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GmOnlyShowJoyStick, this.HJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.Wef), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnableGrapplingHookMark, this.m_g), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetBattleUiChildCacheState, this.Clg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiSlideControlVisibleChanged, this.Yqg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMotorcycleRoundJoystickChanged, this.u7g), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAutoPilotTrackMarkVisibleChanged, this.ciC), this.ChildViewData.AddCallback(17, this.kJe)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiCurRoleDataChanged, this.fHe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ExploreComponentTargetChanged, this.Ttg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRouletteViewVisibleChanged, this.FJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterOrExitExecutionRange, this.VJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GmOnlyShowJoyStick, this.HJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.Wef), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnableGrapplingHookMark, this.m_g), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetBattleUiChildCacheState, this.Clg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiSlideControlVisibleChanged, this.Yqg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMotorcycleRoundJoystickChanged, this.G7g), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAutoPilotTrackMarkVisibleChanged, this.BiC), this.ChildViewData.AddCallback(17, this.kJe)
     }
     RemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiCurRoleDataChanged, this.fHe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ExploreComponentTargetChanged, this.Ttg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRouletteViewVisibleChanged, this.FJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterOrExitExecutionRange, this.VJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GmOnlyShowJoyStick, this.HJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.Wef), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnableGrapplingHookMark, this.m_g), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetBattleUiChildCacheState, this.Clg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiSlideControlVisibleChanged, this.Yqg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorcycleRoundJoystickChanged, this.u7g), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAutoPilotTrackMarkVisibleChanged, this.ciC), this.ChildViewData.RemoveCallback(17, this.kJe)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiCurRoleDataChanged, this.fHe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ExploreComponentTargetChanged, this.Ttg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRouletteViewVisibleChanged, this.FJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterOrExitExecutionRange, this.VJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GmOnlyShowJoyStick, this.HJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.Wef), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnableGrapplingHookMark, this.m_g), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetBattleUiChildCacheState, this.Clg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiSlideControlVisibleChanged, this.Yqg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorcycleRoundJoystickChanged, this.G7g), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAutoPilotTrackMarkVisibleChanged, this.BiC), this.ChildViewData.RemoveCallback(17, this.kJe)
     }
     OnTickBattleChildViewPanel(t) {
         CenterPanel.$Je.Start(), this.TJe?.Tick(t), this.LJe?.Tick(t), this.jef?.Tick(t), this.$ef?.Tick(t), this.t3f?.Tick(t), this.Xqg?.Tick(t), CenterPanel.$Je.Stop(), CenterPanel.YJe.Start(), this.SJe.Update(t), this.qlg(), this.$vf?.Tick(t), CenterPanel.YJe.Stop()
@@ -172,9 +172,9 @@ class CenterPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         e ? (this.jef && !this.jef.IsCreateOrCreating && this.jef.ShowBattleVisibleChildView(), this.$ef && !this.$ef.IsCreateOrCreating && this.$ef.ShowBattleVisibleChildView(), this.t3f && !this.t3f.IsCreateOrCreating && this.t3f.ShowBattleVisibleChildView()) : (this.jef && (i ? this.jef.HideBattleVisibleChildView() : (this.jef.Destroy(), this.jef = void 0)), this.$ef && (i ? this.$ef.HideBattleVisibleChildView() : (this.$ef.Destroy(), this.$ef = void 0)), this.t3f && (i ? this.t3f.HideBattleVisibleChildView() : (this.t3f.Destroy(), this.t3f = void 0)))
     }
     GetGuideUiItemAndUiItemForShowEx(t) {
-        if ("MotorMobile" === t[0]) return this.FDg(this.jef, t) ?? this.FDg(this.$ef, t) ?? this.FDg(AutoPilotController_1.AutoPilotController.AutoPilotViewInstance, t)
+        if ("MotorMobile" === t[0]) return this.GDg(this.jef, t) ?? this.GDg(this.$ef, t) ?? this.GDg(AutoPilotController_1.AutoPilotController.AutoPilotViewInstance, t)
     }
-    FDg(t, e) {
+    GDg(t, e) {
         var i;
         if (t) return i = e[1], e = e[2], i = i ? t.GetGuideUiItem(i) : void 0, t = e ? t.GetGuideUiItem(e) : void 0, i && t ? [i, t] : i ? [i, i] : void 0
     }

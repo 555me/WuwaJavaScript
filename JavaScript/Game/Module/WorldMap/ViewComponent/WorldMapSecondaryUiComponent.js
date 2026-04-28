@@ -41,6 +41,8 @@ const MapComponent_1 = require("../../Map/Base/MapComponent"),
     TemporaryTeleportPanel_1 = require("../SubViews/TemporaryTeleportPanel/TemporaryTeleportPanel"),
     TraceExploreEntityPanel_1 = require("../SubViews/TraceExploreEntityPanel/TraceExploreEntityPanel"),
     TrackMenuPanel_1 = require("../SubViews/TrackMenu/TrackMenuPanel"),
+    VillageInfrPanel_1 = require("../SubViews/VillageInfrPanel/VillageInfrPanel"),
+    VillageInfrTreePanel_1 = require("../SubViews/VillageInfrPanel/VillageInfrTreePanel"),
     WorldMapNotePanel_1 = require("../SubViews/WorldMapNote/WorldMapNotePanel"),
     WorldMapQuickNavigatePanel_1 = require("../SubViews/WorldMapQuickNavigate/WorldMapQuickNavigatePanel"),
     WorldMapDefine_1 = require("../WorldMapDefine"),
@@ -85,7 +87,9 @@ const MapComponent_1 = require("../../Map/Base/MapComponent"),
         [WorldMapDefine_1.ESecondaryPanel.InfrRoadPanel, InfrastructureRoadPanel_1.InfrastructureRoadPanel],
         [WorldMapDefine_1.ESecondaryPanel.InfrObservatoryPanel, InfrastructureObservatoryPanel_1.InfrastructureObservatoryPanel],
         [WorldMapDefine_1.ESecondaryPanel.PhantomArenaNpcPanel, PhantomArenaNpcPanel_1.PhantomArenaNpcPanel],
-        [WorldMapDefine_1.ESecondaryPanel.WheelTowerEntrancePanel, WheelTowerEntrancePanel_1.WheelTowerEntrancePanel]
+        [WorldMapDefine_1.ESecondaryPanel.WheelTowerEntrancePanel, WheelTowerEntrancePanel_1.WheelTowerEntrancePanel],
+        [WorldMapDefine_1.ESecondaryPanel.VillageInfrPanel, VillageInfrPanel_1.VillageInfrPanel],
+        [WorldMapDefine_1.ESecondaryPanel.VillageInfrTreePanel, VillageInfrTreePanel_1.VillageInfrTreePanel]
     ]);
 class WorldMapSecondaryUiComponent extends MapComponent_1.MapComponent {
     constructor() {
@@ -140,9 +144,9 @@ class WorldMapSecondaryUiComponent extends MapComponent_1.MapComponent {
     }
     async EFo(e, n, ...a) {
         var r = WorldMapDefine_1.ESecondaryPanel[e];
-        let i = this.vFo.get(r);
-        i ? i.MarkForOpen() : (e = worldMapSecondaryPanelCtorMap.get(e), i = new e, this.vFo.set(r, i), i.MarkForOpen(), await i.CreateByResourceIdAsync(i.GetResourceId(), n));
-        e = i, r = this.NYa.Map;
+        let l = this.vFo.get(r);
+        l ? l.MarkForOpen() : (e = worldMapSecondaryPanelCtorMap.get(e), l = new e, this.vFo.set(r, l), l.MarkForOpen(), await l.CreateByResourceIdAsync(l.GetResourceId(), n));
+        e = l, r = this.NYa.Map;
         await e.ShowPanel(r, ...a)
     }
     CloseUi(e, n = !0) {

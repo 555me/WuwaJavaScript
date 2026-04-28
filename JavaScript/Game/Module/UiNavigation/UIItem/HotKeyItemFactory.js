@@ -132,6 +132,8 @@ class HotKeyItemFactory {
     ["InteractRelease", InteractReleaseComponent_1.InteractReleaseComponent],
     ["ClickButtonRelease", ClickBtnReleaseComponent_1.ClickBtnReleaseComponent],
     ["ClickButtonInsideRelease", ClickBtnInsideReleaseComponent_1.ClickBtnInsideReleaseComponent],
+    ["MarkBookNextRelease", MarkBookComponent_1.MarkBookNextReleaseComponent],
+    ["MarkBookPrevRelease", MarkBookComponent_1.MarkBookPrevReleaseComponent],
     ["LongPress", LongPressComponent_1.LongPressComponent],
     ["LongPressInside", LongPressInsideComponent_1.LongPressInsideComponent],
     ["InteractWheel", InteractWheelComponent_1.InteractWheelComponent],

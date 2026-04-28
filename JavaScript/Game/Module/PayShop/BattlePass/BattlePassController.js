@@ -30,8 +30,8 @@ class BattlePassController extends UiControllerBase_1.UiControllerBase {
     }
     static RequestBattlePassDataForTask() {
         var e = Protocol_1.Aki.Protocol.bYn.create();
-        Net_1.Net.Call(29763, e, e => {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.BattlePassModel.SetDataFromBattlePassResponse(e), ModelManager_1.ModelManager.BattlePassModel.GetInTimeRange() && BattlePassController.RequestBattlePassTask(), this.mki()) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20238))
+        Net_1.Net.Call(19709, e, e => {
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.BattlePassModel.SetDataFromBattlePassResponse(e), ModelManager_1.ModelManager.BattlePassModel.GetInTimeRange() && BattlePassController.RequestBattlePassTask(), this.mki()) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22837))
         })
     }
     static OpenBattlePassView() {
@@ -42,15 +42,15 @@ class BattlePassController extends UiControllerBase_1.UiControllerBase {
     static async dki() {
         ModelManager_1.ModelManager.BattlePassModel.IsRequiringViewData = !0;
         var e = Protocol_1.Aki.Protocol.bYn.create(),
-            e = await Net_1.Net.CallAsync(29763, e);
+            e = await Net_1.Net.CallAsync(19709, e);
         if (e)
-            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20238);
+            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22837);
             else if (ModelManager_1.ModelManager.BattlePassModel.SetDataFromBattlePassResponse(e), ModelManager_1.ModelManager.BattlePassModel.GetInTimeRange()) {
             var t = Protocol_1.Aki.Protocol.HYn.create(),
-                t = await Net_1.Net.CallAsync(15232, t);
+                t = await Net_1.Net.CallAsync(23e3, t);
             if (t)
                 if (ModelManager_1.ModelManager.LoadingModel?.IsLoading) Log_1.Log.CheckInfo() && Log_1.Log.Info("Pay", 27, "[BattlePassController.DoOpenBattlePassView] 在Loading中,打开界面取消");
-                else if (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 19e3);
+                else if (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 29245);
             else {
                 ModelManager_1.ModelManager.BattlePassModel.BattlePassTaskMap.clear();
                 for (const a of t.cMs) ModelManager_1.ModelManager.BattlePassModel.AddTaskDataFromProtocol(a);
@@ -60,30 +60,30 @@ class BattlePassController extends UiControllerBase_1.UiControllerBase {
     }
     static SetBattlePassEnter() {
         var e = Protocol_1.Aki.Protocol.XYn.create();
-        Net_1.Net.Send(24344, e), ModelManager_1.ModelManager.BattlePassModel.HadEnter = !0
+        Net_1.Net.Send(17664, e), ModelManager_1.ModelManager.BattlePassModel.HadEnter = !0
     }
     static RequestTakeBattlePassReward(t, a, r, o) {
         var e = Protocol_1.Aki.Protocol.GYn.create();
-        e.h5n = t, e.F6n = a, e.L8n = r, Net_1.Net.Call(26060, e, e => {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.BattlePassModel.OnResponseTakeReward(t, a, r, o) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18229))
+        e.h5n = t, e.F6n = a, e.L8n = r, Net_1.Net.Call(25358, e, e => {
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.BattlePassModel.OnResponseTakeReward(t, a, r, o) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22048))
         }), ModelManager_1.ModelManager.BattlePassModel?.TryAssignRemindLevel(a)
     }
     static RequestTakeAllRewardResponse() {
         var e = Protocol_1.Aki.Protocol.FYn.create();
-        Net_1.Net.Call(17237, e, e => {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.BattlePassModel.UpdateRewardDataFromBattlePassTakeAllRewardResponse(e) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16847))
+        Net_1.Net.Call(29512, e, e => {
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.BattlePassModel.UpdateRewardDataFromBattlePassTakeAllRewardResponse(e) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20775))
         }), ModelManager_1.ModelManager.BattlePassModel?.TryAssignRemindLevel()
     }
     static RequestBattlePassTask() {
         var e = Protocol_1.Aki.Protocol.HYn.create();
-        Net_1.Net.Call(15232, e, e => {
+        Net_1.Net.Call(23e3, e, e => {
             if (e)
                 if (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) {
                     ModelManager_1.ModelManager.BattlePassModel.BattlePassTaskMap.clear();
                     for (const a of e.cMs) ModelManager_1.ModelManager.BattlePassModel.AddTaskDataFromProtocol(a);
                     var t = ModelManager_1.ModelManager.BattlePassModel.GetWeekEndTime() !== e.oEs;
                     ModelManager_1.ModelManager.BattlePassModel.SetWeekEndTime(e.oEs), ModelManager_1.ModelManager.BattlePassModel.SetDayEndTime(e.rEs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ReceiveBattlePassTaskEvent, t)
-                } else ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19e3)
+                } else ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29245)
         })
     }
     static TryRequestTaskList(e) {
@@ -91,19 +91,19 @@ class BattlePassController extends UiControllerBase_1.UiControllerBase {
     }
     static RequestBattlePassTaskTake(e) {
         var t = Protocol_1.Aki.Protocol.KYn.create();
-        t.BVn = e, Net_1.Net.Call(19082, t, e => {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.BattlePassModel.UpdateTaskDataFromBattlePassTaskTakeResponse(e.BVn) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24495))
+        t.BVn = e, Net_1.Net.Call(25696, t, e => {
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.BattlePassModel.UpdateTaskDataFromBattlePassTaskTakeResponse(e.BVn) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29576))
         })
     }
     static RequestBuyBattlePassLevel(e) {
         var t = Protocol_1.Aki.Protocol.YYn.create();
-        t.F6n = e, Net_1.Net.Call(15689, t, () => {})
+        t.F6n = e, Net_1.Net.Call(21156, t, () => {})
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(16892, BattlePassController.Cki), Net_1.Net.Register(18867, BattlePassController.gki), Net_1.Net.Register(19853, BattlePassController.fki)
+        Net_1.Net.Register(23410, BattlePassController.Cki), Net_1.Net.Register(25283, BattlePassController.gki), Net_1.Net.Register(19084, BattlePassController.fki)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(16892), Net_1.Net.UnRegister(18867), Net_1.Net.UnRegister(19853)
+        Net_1.Net.UnRegister(23410), Net_1.Net.UnRegister(25283), Net_1.Net.UnRegister(19084)
     }
     static mki() {
         BattlePassController.pki || (BattlePassController.pki = TimerSystem_1.GameplayTimerSystem.Forever(() => {

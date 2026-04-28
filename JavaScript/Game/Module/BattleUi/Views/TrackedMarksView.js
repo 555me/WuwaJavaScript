@@ -15,36 +15,47 @@ const UE = require("ue"),
     TrackedMarkForTower_1 = require("./TrackedMarkForTower");
 class TrackedMarksView extends BattleChildView_1.BattleChildView {
     constructor() {
-        super(...arguments), this.wmt = new Map, this.rgt = !1, this.ngt = i => {
-            if (MarkItemUtil_1.MarkItemUtil.CanShowTrackMark(i)) {
-                if (!(i.TrackTarget instanceof UE.Actor) || i.TrackTarget.IsValid()) {
-                    let r = this.wmt.get(i.TrackSource);
-                    if (r || (r = new Map, this.wmt.set(i.TrackSource, r)), !r.has(i.Id)) {
+        super(...arguments), this.wmt = new Map, this.rgt = !1, this.ngt = n => {
+            if (MarkItemUtil_1.MarkItemUtil.CanShowTrackMark(n)) {
+                if (!(n.TrackTarget instanceof UE.Actor) || n.TrackTarget.IsValid()) {
+                    let i = this.wmt.get(n.TrackSource);
+                    if (i || (i = new Map, this.wmt.set(n.TrackSource, i)), !i.has(n.Id)) {
                         let e = void 0,
-                            t = (e = new(TowerDefenceController_1.TowerDefenseController.CheckIsTowerEntity(i) ? TrackedMarkForTower_1.TrackedMarkForTower : TrackedMark_1.TrackedMark)(i), r.set(i.Id, e), e.Initialize(this.RootItem), ModelManager_1.ModelManager.BattleUiModel.TrackDatas.get(i.TrackSource));
-                        t || (t = new Map, ModelManager_1.ModelManager.BattleUiModel.TrackDatas.set(i.TrackSource, t)), t.set(i.Id, i)
+                            t = (e = new(TowerDefenceController_1.TowerDefenseController.CheckIsTowerEntity(n) ? TrackedMarkForTower_1.TrackedMarkForTower : TrackedMark_1.TrackedMark)(n), i.set(n.Id, e), e.Initialize(this.RootItem), ModelManager_1.ModelManager.BattleUiModel.TrackDatas.get(n.TrackSource));
+                        t || (t = new Map, ModelManager_1.ModelManager.BattleUiModel.TrackDatas.set(n.TrackSource, t)), t.set(n.Id, n)
                     }
                     this.rgt = !0
                 }
-            } else MapLogger_1.MapLogger.Debug(63, "标记系统-追踪->TackedMarksView.TrackMark,追踪标记不满足显示条件", ["trackData", i])
+            } else MapLogger_1.MapLogger.Debug(63, "标记系统-追踪->TackedMarksView.TrackMark,追踪标记不满足显示条件", ["trackData", n])
         }, this.sgt = e => {
-            var t, r = this.wmt.get(e.TrackSource);
-            r && ((t = r.get(e.Id)) && (t.Destroy(), r.delete(e.Id), t = ModelManager_1.ModelManager.BattleUiModel.TrackDatas.get(e.TrackSource)) && t.delete(e.Id), this.rgt = !0)
-        }, this.agt = (e, t, r) => {
+            var t, i = this.wmt.get(e.TrackSource);
+            i && ((t = i.get(e.Id)) && (t.Destroy(), i.delete(e.Id), t = ModelManager_1.ModelManager.BattleUiModel.TrackDatas.get(e.TrackSource)) && t.delete(e.Id), this.rgt = !0)
+        }, this.agt = (e, t, i) => {
             var e = this.wmt.get(e);
-            e && (e = e.get(t)) && e.UpdateTrackTarget(r)
-        }, this.hgt = (e, t, r) => {
+            e && (e = e.get(t)) && e.UpdateTrackTarget(i)
+        }, this.hgt = (e, t, i) => {
             var e = this.wmt.get(e);
-            e && (e = e.get(t)) && e.SetVisibleByOccupied(r)
-        }, this.Yq1 = (e, t, r) => {
+            e && (e = e.get(t)) && e.SetVisibleByOccupied(i)
+        }, this.Yq1 = (e, t, i) => {
             var e = this.wmt.get(e);
-            e && (e = e.get(t)) && e.SetVisibleByInteractionSpotOccupied(r)
+            e && (e = e.get(t)) && e.SetVisibleByInteractionSpotOccupied(i)
+        }, this.oCC = () => {
+            for (const e of this.wmt.values())
+                for (const t of e.values()) t.UpdateDownStateSprite()
+        }, this.nCC = e => {
+            for (const t of this.wmt.values()) t.get(e)?.UpdateUpStateSprite()
+        }, this.sCC = () => {
+            for (const e of this.wmt.values())
+                for (const t of e.values()) t.UpdateUpStateSprite()
+        }, this.ppp = () => {
+            for (const e of this.wmt.values())
+                for (const t of e.values()) t.UpdateUpStateSprite()
         }
     }
     Initialize(e) {
         if (super.Initialize(e), this.yWe(), ModelManager_1.ModelManager.BattleUiModel.TrackDatas)
             for (var [, t] of ModelManager_1.ModelManager.BattleUiModel.TrackDatas)
-                for (var [, r] of t) this.ngt(r)
+                for (var [, i] of t) this.ngt(i)
     }
     Reset() {
         super.Reset(), this.Nmt();
@@ -58,17 +69,17 @@ class TrackedMarksView extends BattleChildView_1.BattleChildView {
     }
     Update(e) {
         TrackedMarksView.Ult.Start(), ModelManager_1.ModelManager.TrackModel.ClearGroupMinDistance();
-        for (const i of this.wmt.values())
-            for (const s of i.values()) s.UpdateTrackDistance();
+        for (const n of this.wmt.values())
+            for (const s of n.values()) s.UpdateTrackDistance();
         TrackedMarksView.Ult.Stop();
-        for (var [t, r] of this.wmt)
-            for (const a of r.values()) this.rgt && (this.IsTrackTargetRepeat(a, t) ? a.ShouldShowTrackMark = !1 : a.ShouldShowTrackMark = !0), a.Update(e);
+        for (var [t, i] of this.wmt)
+            for (const r of i.values()) this.rgt && (this.IsTrackTargetRepeat(r, t) ? r.ShouldShowTrackMark = !1 : r.ShouldShowTrackMark = !0), r.Update(e);
         this.rgt = !1
     }
     IsTrackTargetRepeat(e, t) {
-        for (var [r, i] of this.wmt)
-            for (const s of i.values())
-                if (e.TrackTarget === s.TrackTarget && t < r) return !0;
+        for (var [i, n] of this.wmt)
+            for (const s of n.values())
+                if (e.TrackTarget === s.TrackTarget && t < i) return !0;
         return !1
     }
     OnHideBattleChildViewPanel() {
@@ -76,10 +87,10 @@ class TrackedMarksView extends BattleChildView_1.BattleChildView {
             for (const t of e.values()) t.OnUiHide()
     }
     yWe() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TrackMark, this.ngt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UnTrackMark, this.sgt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdateTrackTarget, this.agt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetTrackMarkOccupied, this.hgt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetInteractSpotOccupied, this.Yq1)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TrackMark, this.ngt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UnTrackMark, this.sgt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdateTrackTarget, this.agt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetTrackMarkOccupied, this.hgt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetInteractSpotOccupied, this.Yq1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSubMapChanged, this.oCC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMarkItemShowStateChange, this.nCC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMarkItemUpdateMarkHideInfo, this.sCC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LevelPlayStateDetailUpdate, this.ppp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLevelPlayStateChange, this.ppp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LevelPlayRewardDetailUpdate, this.ppp)
     }
     Nmt() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrackMark, this.ngt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnTrackMark, this.sgt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateTrackTarget, this.agt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetTrackMarkOccupied, this.hgt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetInteractSpotOccupied, this.Yq1)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrackMark, this.ngt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnTrackMark, this.sgt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateTrackTarget, this.agt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetTrackMarkOccupied, this.hgt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetInteractSpotOccupied, this.Yq1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSubMapChanged, this.oCC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMarkItemShowStateChange, this.nCC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMarkItemUpdateMarkHideInfo, this.sCC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelPlayStateDetailUpdate, this.ppp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLevelPlayStateChange, this.ppp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelPlayRewardDetailUpdate, this.ppp)
     }
     DestroyOverride() {
         return !0

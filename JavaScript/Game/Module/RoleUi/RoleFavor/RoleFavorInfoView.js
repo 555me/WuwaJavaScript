@@ -96,10 +96,10 @@ class RoleFavorInfoView extends UiViewBase_1.UiViewBase {
                     i.StartPlay(), AudioController_1.AudioController.PostEventByUi(t, o, r, i.CloseAudioDelegate)
                 }, this.J_o)
             }
-        }, this.i51 = (t, e) => {
+        }, this.i51 = (o, e) => {
             ResourceSystem_1.ResourceSystem.LoadAsync(e.AniMontage, UE.AnimMontage, e => {
-                var i;
-                e?.IsValid() && (i = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor()) && (i = i.Model, UiModelUtil_1.UiModelUtil.SetVisible(i, !0), i = i.CheckGetComponent(1)?.MainMeshComponent) && (t.StartPlay(), (i = i.GetAnimInstance().GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_BASE)).Montage_Play(e), i.OnMontageEnded.Add(t.OnMontageCompleted))
+                var i, t;
+                e?.IsValid() && (t = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor()) && (t = t.Model, UiModelUtil_1.UiModelUtil.SetVisible(t, !0), i = (t = t.CheckGetComponent(1))?.MainMeshComponent) && (o.StartPlay(), (t = t.GetAnimInstanceFromSkeletalMesh(i)) && t.IsValid() ? (t.TryForceEnterLoop(), t.Montage_Play(e), t.OnMontageEnded.Add(o.OnMontageCompleted)) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "获取动画实例失败"))
             }, 100, this.MemoryTag)
         }, this.euo = () => {
             switch (this.vcd) {

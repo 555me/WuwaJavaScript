@@ -35,7 +35,7 @@ class MotorSkinItemContent extends UiPanelBase_1.UiPanelBase {
 exports.MotorSkinItemContent = MotorSkinItemContent;
 class MotorSkinRecommendItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Kyl = void 0, this.A6i = void 0, this.s4e = void 0, this.m3g = void 0, this.zSl = () => {
+        super(...arguments), this.Kyl = void 0, this.A6i = void 0, this.s4e = void 0, this.D3g = void 0, this.zSl = () => {
             var t = MotorSkinBuyDetailViewData_1.MotorSkinBuyDetailViewData.Create([this.Kyl]),
                 t = (t.SetIndex(0), t.SetPreviewTitle("MotorSkinShopTitle_Text"), UiManager_1.UiManager.OpenView("MotorSkinBuyDetailView", t), new LogReportDefine_1.OnClickRecommendSkinButtonLogEvent);
             t.i_operation_type = 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t)
@@ -70,7 +70,7 @@ class MotorSkinRecommendItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.m3g = new TotalTopUpPayAdditiveTagItem_1.TotalTopUpPayAdditiveTagItem, await this.m3g.CreateByResourceIdAsync("UiItem_CumulativeRechargeScoreTag", this.GetItem(15))
+        this.D3g = new TotalTopUpPayAdditiveTagItem_1.TotalTopUpPayAdditiveTagItem, await this.D3g.CreateByResourceIdAsync("UiItem_CumulativeRechargeScoreTag", this.GetItem(15))
     }
     OnStart() {
         this.s4e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.W2e)
@@ -78,7 +78,7 @@ class MotorSkinRecommendItem extends UiPanelBase_1.UiPanelBase {
     Refresh(t) {
         this.A6i = ModelManager_1.ModelManager.PayShopModel.GetRecommendDataById(t);
         var e = ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsById(this.A6i.RecommendId);
-        e ? (this.Kyl = ShopMotorSkinData_1.ShopMotorSkinData.Create(e), this.m3g?.RefreshByGoodsId(e.GetGoodsId())) : Log_1.Log.CheckError() && Log_1.Log.Error("Shop", 5, "PayShopData is null", ["id", t]), this.Og()
+        e ? (this.Kyl = ShopMotorSkinData_1.ShopMotorSkinData.Create(e), this.D3g?.RefreshByGoodsId(e.GetGoodsId())) : Log_1.Log.CheckError() && Log_1.Log.Error("Shop", 5, "PayShopData is null", ["id", t]), this.Og()
     }
     Og() {
         this.sSt(this.Kyl), this.$yl(this.Kyl), this.jyl(this.Kyl), this.syl(this.Kyl), this.ryl(this.Kyl), this.iyl(this.Kyl), this.Oyl(this.Kyl), this.Ywn(this.Kyl), this.v4e(this.Kyl), this.MK1(this.Kyl)

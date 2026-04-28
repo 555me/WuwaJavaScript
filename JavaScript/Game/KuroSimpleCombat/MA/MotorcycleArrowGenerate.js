@@ -189,7 +189,7 @@ class MotorcycleArrowGenerate {
     }
     SendBossBornNotify(t) {
         var s;
-        2 !== t.GenerateType && 4 !== t.GenerateType || ((s = Protocol_1.Aki.Protocol.iHg.create()).vjf = this.CurGenerateGroupIndex, s.Y9g = t.RefreshId, s.yjf = this.SubController.GetModel().SubLevelIndex, Net_1.Net.Send(29806, s))
+        2 !== t.GenerateType && 4 !== t.GenerateType || ((s = Protocol_1.Aki.Protocol.PHg.create()).vjf = this.CurGenerateGroupIndex, s.THg = t.RefreshId, s.yjf = this.SubController.GetModel().SubLevelIndex, Net_1.Net.Send(21439, s))
     }
     MultiplyStringValues(t, e) {
         return 1 === (e *= KscSubControllerBase_1.DIVIDED_TEN_THOUSAND) ? t : t.map(t => {
@@ -203,7 +203,7 @@ class MotorcycleArrowGenerate {
     NotifyFightRefreshNextWaveGroup() {
         if (!this.IsGenerateFinish()) {
             const s = Protocol_1.Aki.Protocol.djf.create();
-            s.vjf = this.CurGenerateGroupIndex, Net_1.Net.Call(19001, s, t => {
+            s.vjf = this.CurGenerateGroupIndex, Net_1.Net.Call(17997, s, t => {
                 t && t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]通知服务端刷新下一波次组失败", ["ErrCode", t.G9n], ["GroupIndex", s.vjf])
             })
         }
@@ -227,7 +227,7 @@ class MotorcycleArrowGenerate {
         var o = Protocol_1.Aki.Protocol._Pf.create(),
             r = (o.F4n = s, o.vjf = t.WaveGroupIndex, o.Xsg = e, o.Ysg = r, this.SubController.GetModel().SubLevelIndex),
             r = this.GenerateUniqueId(r, t.WaveGroupIndex, s);
-        this.EntityDeadLocationMap.set(r, Vector_1.Vector.Create(i)), e && this.WaitCollectionSelect.add(r), Net_1.Net.Call(24301, o, t => {
+        this.EntityDeadLocationMap.set(r, Vector_1.Vector.Create(i)), e && this.WaitCollectionSelect.add(r), Net_1.Net.Call(23214, o, t => {
             t && t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]通知服务端怪物死亡失败", ["ErrCode", t.G9n])
         })
     }
@@ -239,7 +239,7 @@ class MotorcycleArrowGenerate {
                 this.BuffGateBornGroup.add(o)
             }
             var r = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetBuffGateByRefreshId(e);
-            r ? (KscLog_1.KscLog.Info("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]请求选择buff门", ["buffGateId", e]), o = r.buffEffect, (r = Protocol_1.Aki.Protocol.kZf.create()).vjf = t, r.$As = o, r.FZf = e, r.yjf = i, Net_1.Net.Call(21922, r, t => {
+            r ? (KscLog_1.KscLog.Info("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]请求选择buff门", ["buffGateId", e]), o = r.buffEffect, (r = Protocol_1.Aki.Protocol.kZf.create()).vjf = t, r.$As = o, r.FZf = e, r.yjf = i, Net_1.Net.Call(16546, r, t => {
                 t && (t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]请求选择buff门失败", ["ErrCode", t.G9n], ["buffGateId", e]) : (KscLog_1.KscLog.Info("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]请求选择buff门成功", ["buffGateId", e]), this.SubModel?.HeadStateManager.CreateMotorcycleBuffItem(s)))
             })) : KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]buff门刷新配置不存在", ["BuffGateId", e])
         }

@@ -33,9 +33,11 @@ class RoguelikeShop extends UiViewBase_1.UiViewBase {
         }, this.Mlo = () => {
             RoguelikeController_1.RoguelikeController.OpenRogueInfoView()
         }, this.Elo = (e, i, t) => {
-            this.Slo(this.ShopIndex), this.ElementPanel?.Refresh(), this.CaptionItem?.SetCurrencyItemList([RoguelikeDefine_1.INSIDE_CURRENCY_ID]), UiManager_1.UiManager.OpenView("CommonSelectResultView", new RogueSelectResult_1.RogueSelectResult(ModelManager_1.ModelManager.RoguelikeModel.RogueInfo?.PhantomEntry, i, e, !0))
+            this.Slo(this.ShopIndex), this.CaptionItem?.SetCurrencyItemList([RoguelikeDefine_1.INSIDE_CURRENCY_ID]), UiManager_1.UiManager.OpenView("CommonSelectResultView", new RogueSelectResult_1.RogueSelectResult(ModelManager_1.ModelManager.RoguelikeModel.RogueInfo.PhantomEntry, i, e, !0))
         }, this.bho = (e, i) => {
-            ModelManager_1.ModelManager.RoguelikeModel.CurrentRogueGainEntry = e, this.LoopScrollView.SelectGridProxy(i, !1), this.ShopDetailPanel.Refresh(e)
+            ModelManager_1.ModelManager.RoguelikeModel.CurrentRogueGainEntry = e, this.LoopScrollView.SelectGridProxy(i, !1), this.ShopDetailPanel.Refresh(e);
+            i = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e.ShopItemCoinId) >= e.CurrentPrice;
+            !e.IsSell && i ? this.ElementPanel.Refresh(e) : this.ElementPanel.Refresh()
         }, this.Slo = e => {
             this.ShopIndex = e, this.Data = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeChooseDataById(e), this.UpdateItemList(), this.DDn()
         }, this.Oho = () => {
@@ -71,8 +73,8 @@ class RoguelikeShop extends UiViewBase_1.UiViewBase {
         this.ElementPanel.Refresh(), this.LoopScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(5), this.GetItem(6).GetOwner(), this.Oho), this.Data = this.OpenParam, this.ShopIndex = this.Data.Index, this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.UpdateItemList(), this.DDn()
     }
     UpdateItemList() {
-        var e = this.Data.RogueGainEntryList;
-        e.sort((e, i) => e.IsSell !== i.IsSell ? e.IsSell ? 1 : -1 : e.IsDiscounted() !== i.IsDiscounted() ? e.IsDiscounted() ? -1 : 1 : e.IsDiscounted() && i.IsDiscounted() ? e.CurrentPrice - i.CurrentPrice : e.IsDiscounted() || i.IsDiscounted() ? e.Index - i.Index : e.OriginalPrice - i.OriginalPrice), this.LoopScrollView.RefreshByData(e), 0 < this.Data.RogueGainEntryList.length && (ModelManager_1.ModelManager.RoguelikeModel.CurrentRogueGainEntry = this.Data.RogueGainEntryList[0], this.LoopScrollView.SelectGridProxy(0, !1), this.ShopDetailPanel.Refresh(this.Data.RogueGainEntryList[0]))
+        var e, i = this.Data.RogueGainEntryList;
+        i.sort((e, i) => e.IsSell !== i.IsSell ? e.IsSell ? 1 : -1 : e.IsDiscounted() !== i.IsDiscounted() ? e.IsDiscounted() ? -1 : 1 : e.IsDiscounted() && i.IsDiscounted() ? e.CurrentPrice - i.CurrentPrice : e.IsDiscounted() || i.IsDiscounted() ? e.Index - i.Index : e.OriginalPrice - i.OriginalPrice), this.LoopScrollView.RefreshByData(i), 0 < this.Data.RogueGainEntryList.length && (i = this.Data.RogueGainEntryList[0], ModelManager_1.ModelManager.RoguelikeModel.CurrentRogueGainEntry = i, this.LoopScrollView.SelectGridProxy(0, !1), this.ShopDetailPanel.Refresh(i), e = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(i.ShopItemCoinId) >= i.CurrentPrice, !i.IsSell && e ? this.ElementPanel.Refresh(i) : this.ElementPanel.Refresh())
     }
     DDn() {
         var e = this.Data.UseTime,

@@ -59,11 +59,13 @@ class MoonCelebrationAwardSubView extends ActivitySubViewBase_1.ActivitySubViewB
         this.GetText(10).SetText(this.ActivityBaseData.GetTitle()), this.gxl(), this.sqe(), this.Nda()
     }
     sqe() {
-        var e, i, t = this.ActivityTimePointRewardData.GetRewardDataList();
-        let r = !1;
-        for ([e, i] of ConfigManager_1.ConfigManager.ActivityTimePointRewardConfig.GetTimePointRewardById(t[0].Id).RewardItem) {
-            var o = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(e);
-            o && (r ? (this.SetTextureByPath(o.Icon, this.GetTexture(9)), this.GetText(7).SetText("X" + i), this.nrm = e) : (this.SetTextureByPath(o.Icon, this.GetTexture(8)), this.GetText(5).SetText("X" + i), r = !0, this.orm = e))
+        var e = this.ActivityTimePointRewardData.GetRewardDataList();
+        let i = !1;
+        for (const s of ConfigManager_1.ConfigManager.ActivityTimePointRewardConfig.GetTimePointRewardById(e[0].Id).Rewards) {
+            var t = s.Item1,
+                r = s.Item2,
+                o = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(t);
+            o && (i ? (this.SetTextureByPath(o.Icon, this.GetTexture(9)), this.GetText(7).SetText("X" + r), this.nrm = t) : (this.SetTextureByPath(o.Icon, this.GetTexture(8)), this.GetText(5).SetText("X" + r), i = !0, this.orm = t))
         }
     }
     Nda() {

@@ -19,9 +19,11 @@ class FlowActionServerAction extends FlowActionBase_1.FlowActionBase {
         this.OnExecute()
     }
     RequestServerAction(t = !1) {
-        FlowNetworks_1.FlowNetworks.RequestAction(this.Context.FlowIncId, this.ActionInfo.ActionId, () => {
+        var o = this.Context?.FlowIncId,
+            e = this.ActionInfo?.ActionId;
+        o && e ? FlowNetworks_1.FlowNetworks.RequestAction(o, e, () => {
             t && this.FinishExecute(!0)
-        })
+        }) : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 79, "服务器行为请求参数异常！", ["Context", this.Context], ["ActionInfo", this.ActionInfo])
     }
 }
 exports.FlowActionServerAction = FlowActionServerAction;

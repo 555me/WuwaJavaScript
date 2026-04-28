@@ -30,7 +30,9 @@ class RoguelikeSelectSpecialItem extends GridProxyAbstract_1.GridProxyAbstract {
             [9, UE.UIExtendToggle],
             [10, UE.UINiagara],
             [11, UE.UINiagara],
-            [12, UE.UIItem]
+            [12, UE.UIItem],
+            [13, UE.UINiagara],
+            [14, UE.UINiagara]
         ], this.BtnBindInfo = [
             [9, this.hlo]
         ]
@@ -42,15 +44,17 @@ class RoguelikeSelectSpecialItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.mho = e;
         var r = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRoguelikeSpecialConfig(e.ConfigId);
         if (void 0 !== r) {
-            const o = this.GetTexture(1);
-            o.SetUIActive(!1), this.SetTextureByPath(r.Icon, o, void 0, () => {
-                o.SetUIActive(!0)
+            const a = this.GetTexture(1);
+            a.SetUIActive(!1), this.SetTextureByPath(r.Icon, a, void 0, () => {
+                a.SetUIActive(!0)
             });
-            var s = 0 === ModelManager_1.ModelManager.RoguelikeModel?.GetDescModel() ? r.BriefDescribe : r.Describe,
-                s = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), s), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), r.Name), this.GetText(7)),
-                s = (LguiUtil_1.LguiUtil.SetLocalTextNew(s, "RogueSpecialRemainTime", e.RestCount), s.SetUIActive(0 !== e.RestCount), this.GetItem(12).SetUIActive(e.IsNew), 0 < r.Level ? (this.GetItem(2).SetUIActive(!0), this.GetItem(3).SetUIActive(!1), this.Zbe(r.Level, r.MaxLevel)) : (this.GetItem(2).SetUIActive(!1), this.GetItem(3).SetUIActive(!0)), e.IsValid ? (this.GetItem(8).SetUIActive(!1), this.GetTexture(0).SetAlpha(RoguelikeDefine_1.ROGUELIKE_SPECIAL_ITEM_UNLOCK_ALPHA)) : (this.GetItem(8).SetUIActive(!0), this.GetTexture(0).SetAlpha(RoguelikeDefine_1.ROGUELIKE_SPECIAL_ITEM_LOCK_ALPHA)), 1 === r.Category ? "FFFFFF" : "FFC3CC"),
-                e = 1 === r.Category ? "FFFFFF" : "FFEEF4";
-            this.GetUiNiagara(10).SetColor(UE.Color.FromHex(s)), this.GetUiNiagara(11).SetColor(UE.Color.FromHex(e))
+            var s = ModelManager_1.ModelManager.RoguelikeModel?.GetDescModel(),
+                o = 0 === s ? r.BriefDescribe : r.Describe,
+                s = 0 === s ? r.BriefDescParam : r.DescParam,
+                o = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), o, ...s), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), r.Name), this.GetText(7)),
+                s = (LguiUtil_1.LguiUtil.SetLocalTextNew(o, "RogueSpecialRemainTime", e.RestCount), o.SetUIActive(0 !== e.RestCount), this.GetItem(12).SetUIActive(e.IsNew), 0 < r.Level ? (this.GetItem(2).SetUIActive(!0), this.GetItem(3).SetUIActive(!1), this.Zbe(r.Level, r.MaxLevel)) : (this.GetItem(2).SetUIActive(!1), this.GetItem(3).SetUIActive(!0)), e.IsValid ? (this.GetItem(8).SetUIActive(!1), this.GetTexture(0).SetAlpha(RoguelikeDefine_1.ROGUELIKE_SPECIAL_ITEM_UNLOCK_ALPHA)) : (this.GetItem(8).SetUIActive(!0), this.GetTexture(0).SetAlpha(RoguelikeDefine_1.ROGUELIKE_SPECIAL_ITEM_LOCK_ALPHA)), r.ColorType),
+                o = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguelikeMiraclecreationColorConfig(s);
+            this.GetUiNiagara(10).ColorParameter.Get("Color").Constant = UE.LinearColor.FromSRGBColor(UE.Color.FromHex(o.NiaColor)), this.GetUiNiagara(11).ColorParameter.Get("Color").Constant = UE.LinearColor.FromSRGBColor(UE.Color.FromHex(o.NiaNorColor)), this.GetUiNiagara(13).ColorParameter.Get("Color").Constant = UE.LinearColor.FromSRGBColor(UE.Color.FromHex(o.NiaSelectColor)), this.GetUiNiagara(14).ColorParameter.Get("Color").Constant = UE.LinearColor.FromSRGBColor(UE.Color.FromHex(o.NiaSelect1Color))
         }
     }
     Zbe(i, t) {

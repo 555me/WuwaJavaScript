@@ -31,8 +31,8 @@ var ESequenceEventName;
     e[e.UpdateSeqSubtitle = 0] = "UpdateSeqSubtitle", e[e.HandlePlotOptionSelected = 1] = "HandlePlotOptionSelected", e[e.HandleSeqSubtitleEnd = 2] = "HandleSeqSubtitleEnd", e[e.HandleSubSequenceStop = 3] = "HandleSubSequenceStop", e[e.HandleIndependentSeqAudio = 4] = "HandleIndependentSeqAudio"
 }(ESequenceEventName = exports.ESequenceEventName || (exports.ESequenceEventName = {}));
 class CacheDialogueData {
-    constructor(e, t, o, r, i, l, n) {
-        this.Show = e, this.DialogueId = t, this.GuardTime = o, this.AudioDelay = r, this.AudioTransitionDuration = i, this.LanguageAudio = l, this.AutoPlayDelay = n
+    constructor(e, t, o, r, i, l, n, s) {
+        this.Show = e, this.DialogueId = t, this.GuardTime = o, this.AudioDelay = r, this.AudioTransitionDuration = i, this.LanguageAudio = l, this.AutoPlayDelay = n, this.UnisonIdList = s
     }
 }
 class QteManger {
@@ -70,15 +70,15 @@ class UiAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
             this.itd.StartSequenceQte(e)
         }, this.OnQteAnimEnd = e => {
             this.itd.OnSequenceAnimFinished(e)
-        }, this.OnShowDialogue = (e, t, o, r, i, l, n) => {
-            3 === this.Model.State && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "字幕事件触发", ["bShow", e], ["id", t], ["language", l]), o = o / SequenceDefine_1.FRAME_PER_MILLISECOND, this.qio.Push(new CacheDialogueData(e, t, o, r, i, l, n)))
+        }, this.OnShowDialogue = (e, t, o, r, i, l, n, s) => {
+            3 === this.Model.State && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "字幕事件触发", ["bShow", e], ["id", t], ["language", l]), o = o / SequenceDefine_1.FRAME_PER_MILLISECOND, this.qio.Push(new CacheDialogueData(e, t, o, r, i, l, n, s)))
         }
     }
     get std() {
         return this.itd.PendingOptionResult
     }
     async LoadPromise() {
-        return this.Promise = new CustomPromise_1.CustomPromise, ControllerHolder_1.ControllerHolder.PlotController.WaitViewCallback(this.bZe), await this.svc(), this.Promise && await this.Promise.Promise, this.Model.IsSeamless && await ControllerHolder_1.ControllerHolder.PlotController.CreateAspectTransformView(), UiManager_1.UiManager.IsViewShow("PlotSubtitleView")
+        return ModelManager_1.ModelManager.SequenceModel.SkipUiWaiting ? (ControllerHolder_1.ControllerHolder.PlotController.CreateAspectTransformView(), !0) : (this.Promise = new CustomPromise_1.CustomPromise, ControllerHolder_1.ControllerHolder.PlotController.WaitViewCallback(this.bZe), this.Promise && await this.Promise.Promise, this.Model.IsSeamless && await ControllerHolder_1.ControllerHolder.PlotController.CreateAspectTransformView(), UiManager_1.UiManager.IsViewShow("PlotSubtitleView"))
     }
     PreAllPlay() {
         if (this.Model.IsSubtitleUiUse && this.Nio(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotDoingTextShow, this.Model.SequenceData.标识为演出制作中), 0 === this.Model.GetType()) switch (LanguageSystem_1.LanguageSystem.PackageAudio) {
@@ -103,44 +103,44 @@ class UiAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
         this.Event.Emit(ESequenceEventName.HandleSubSequenceStop)
     }
     AllStop() {
-        this.Model.GetLastFadeEnd() && (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !0, ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, void 0, 0, ControllerHolder_1.ControllerHolder.LevelLoadingController.CameraFade.ColorSearch()))
+        this.Model.GetLastFadeEnd() && (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !0, ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, "Plot_LastFadeEnd", void 0, 0, ControllerHolder_1.ControllerHolder.LevelLoadingController.CameraFade.ColorSearch()))
     }
     End() {
         this.Model.IsSubtitleUiUse && this.Oio(), ControllerHolder_1.ControllerHolder.PlotController.RemoveViewCallback(this.bZe), this.vkl.StopQte(), this.itd.Clear(), this.Promise && (this.Promise.SetResult(!1), this.Promise = void 0), ControllerHolder_1.ControllerHolder.CommonQteController.ClearPreloadQteRes(), this.Model.IsSeamless || ControllerHolder_1.ControllerHolder.PlotController.RemoveAspectTransformView()
     }
     Nio() {
         var e, t;
-        this.Gio || (this.Gio = !0, t = (e = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.MovieSceneDialogueSubsystem.StaticClass())).GetQteManager(), e.OnShowDialogue.Add(this.OnShowDialogue), t.OnQteStart.Add(this.OnQteStart), t.OnQteAnimEnd.Add(this.OnQteAnimEnd))
+        this.Gio || (this.Gio = !0, t = (e = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.MovieSceneDialogueSubsystem.StaticClass())).GetQteManager(), e.OnShowDialogueWithUnison.Add(this.OnShowDialogue), t.OnQteStart.Add(this.OnQteStart), t.OnQteAnimEnd.Add(this.OnQteAnimEnd))
     }
     Oio() {
         var e, t;
-        this.Gio && (this.Gio = !1, t = (e = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.MovieSceneDialogueSubsystem.StaticClass())).GetQteManager(), e.OnShowDialogue.Remove(this.OnShowDialogue), t.OnQteStart.Remove(this.OnQteStart), t.OnQteAnimEnd.Remove(this.OnQteAnimEnd))
+        this.Gio && (this.Gio = !1, t = (e = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.MovieSceneDialogueSubsystem.StaticClass())).GetQteManager(), e.OnShowDialogueWithUnison.Remove(this.OnShowDialogue), t.OnQteStart.Remove(this.OnQteStart), t.OnQteAnimEnd.Remove(this.OnQteAnimEnd))
     }
     TriggerAllSubtitle() {
         if (!this.Model.IsPaused)
             for (; 0 < this.qio.Size;) {
                 var e = this.qio.Pop();
-                e && this.kio(e?.Show, e?.DialogueId, e?.GuardTime, e?.AudioDelay, e?.AudioTransitionDuration, e?.LanguageAudio, e?.AutoPlayDelay)
+                e && this.kio(e?.Show, e?.DialogueId, e?.GuardTime, e?.AudioDelay, e?.AudioTransitionDuration, e?.LanguageAudio, e?.AutoPlayDelay, e?.UnisonIdList)
             }
     }
-    kio(e, t, o, r, i, l, n) {
-        0 !== l && l !== this.Model.CurLanguageAudio || (e ? this.Fio(t, o, r, i, n) : this.Vio(t))
+    kio(e, t, o, r, i, l, n, s) {
+        0 !== l && l !== this.Model.CurLanguageAudio || (e ? this.Fio(t, o, r, i, n, s) : this.Vio(t))
     }
-    Fio(e, t, o, r, i) {
+    Fio(e, t, o, r, i, l) {
         if ("None" !== e) {
             var e = parseInt(e),
-                l = ControllerHolder_1.ControllerHolder.FlowController.FlowSequence.CreateSubtitleFromTalkItem(e);
-            if (l)
-                if (this.std.has(l.Id)) ControllerHolder_1.ControllerHolder.FlowController.FlowSequence.OnSubtitleStart(l.Id);
-                else switch (l.Type) {
+                n = ControllerHolder_1.ControllerHolder.FlowController.FlowSequence.CreateSubtitleFromTalkItem(e);
+            if (n)
+                if (this.std.has(n.Id)) ControllerHolder_1.ControllerHolder.FlowController.FlowSequence.OnSubtitleStart(n.Id);
+                else switch (n.Type) {
                     case "QTE":
-                        this.vkl.HandlePlotQte(l);
+                        this.vkl.HandlePlotQte(n);
                         break;
                     case "NoTextItem":
-                        this.Skl(l);
+                        this.Skl(n);
                         break;
                     default:
-                        this.HandlePlotSubtitle(l, t, o, r, i)
+                        this.HandlePlotSubtitle(n, t, o, r, i, l)
                 }
         }
     }
@@ -165,10 +165,18 @@ class UiAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
     Hio() {
         this.Model.DefaultGuardTime = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.GuardTime, this.Model.DefaultAudioDelay = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.AudioDelay, this.Model.DefaultAudioTransitionDuration = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.AudioTransitionDuration, this.Model.IsSubtitleConfigInit = !0
     }
-    HandlePlotSubtitle(e, t, o, r, i) {
+    HandlePlotSubtitle(e, t, o, r, i, l) {
         this.Model.IsSubtitleConfigInit || this.Hio(), this.Model.CurSubtitle.Subtitles = e, this.Model.CurSubtitle.GuardTime = t < 0 ? 0 : 0 === t ? this.Model.DefaultGuardTime * TimeUtil_1.TimeUtil.InverseMillisecond : t, this.Model.CurSubtitle.AudioDelay = o < 0 ? 0 : 0 === o ? this.Model.DefaultAudioDelay * TimeUtil_1.TimeUtil.InverseMillisecond : o, this.Model.CurSubtitle.AudioTransitionDuration = r < 0 ? 0 : 0 === r ? this.Model.DefaultAudioTransitionDuration * TimeUtil_1.TimeUtil.InverseMillisecond : r, this.Model.CurSubtitle.AutoPlayDelay = i <= 0 ? 0 : i * TimeUtil_1.TimeUtil.InverseMillisecond;
-        e = this.Model.CurSubtitle;
-        ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.OnUpdateSubtitle(e.Subtitles), ControllerHolder_1.ControllerHolder.FlowController.FlowSequence.OnSubtitleStart(e.Subtitles.Id), this.Event.Emit(ESequenceEventName.UpdateSeqSubtitle, e), e.Subtitles?.PlayVoice && "InnerVoice" !== (t = e.Subtitles).Style?.Type && !t.NoMouthAnim && SequenceController_1.SequenceController.TryApplyMouthAnim(e.Subtitles.PlotLineKey, e.Subtitles.WhoId)
+        var n = this.Model.CurSubtitle;
+        if (ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.OnUpdateSubtitle(n.Subtitles), ControllerHolder_1.ControllerHolder.FlowController.FlowSequence.OnSubtitleStart(n.Subtitles.Id), this.Event.Emit(ESequenceEventName.UpdateSeqSubtitle, n), n.Subtitles?.PlayVoice) {
+            e = n.Subtitles;
+            if ("InnerVoice" !== e.Style?.Type && !e.NoMouthAnim) {
+                var s = [n.Subtitles.WhoId];
+                if (l)
+                    for (let e = 0; e < l.Num(); e++) l.Get(e) !== n.Subtitles.WhoId && s.push(l.Get(e));
+                SequenceController_1.SequenceController.TryApplyMouthAnim(n.Subtitles.PlotLineKey, s)
+            }
+        }
     }
     async HandlePlotSubtitleEnd(e, t = !1) {
         var o;
@@ -186,13 +194,22 @@ class UiAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
         ControllerHolder_1.ControllerHolder.FlowController.FlowSequence.OnSubtitleEnd(e)
     }
     async svc() {
-        await ControllerHolder_1.ControllerHolder.CommonQteController.PreloadQteRes(ControllerHolder_1.ControllerHolder.FlowController.FlowSequence.GetAllQte())
+        var t = ControllerHolder_1.ControllerHolder.FlowController.FlowSequence.GetAllQte(),
+            o = this.Model.SequenceData?.GeneratedData?.QteId;
+        if (o && 0 < o.Num())
+            for (let e = 0; e < o.Num(); e++) {
+                var r = o.Get(e);
+                t.push(r)
+            }
+        ModelManager_1.ModelManager.PreloadModelNew.PlotUiAssetManager.HasPreloadQte(t) || await ControllerHolder_1.ControllerHolder.CommonQteController.PreloadQteRes(t)
     }
     PreloadUi(e) {
-        var t = PlotController_1.PlotController.GetCurrentViewName();
-        t && this.Model.SequenceData?.GeneratedData?.PreloadUiArray && !(this.Model.SequenceData?.GeneratedData?.PreloadUiArray?.Num() <= 0) && (t = UiManager_1.UiManager.GetViewByName(t)) && t instanceof PlotSubtitleView_1.PlotSubtitleView ? t.PreloadOpenBackgroundUi(this.Model.SequenceData?.GeneratedData?.PreloadUiArray).finally(() => {
-            e.SetResult(!0)
-        }) : e.SetResult(!0)
+        var t, o = ModelManager_1.ModelManager.PlotModel.PlotResult.FormatId,
+            r = () => {
+                e.SetResult(!0)
+            },
+            i = PlotController_1.PlotController.GetCurrentViewName();
+        !i || !this.Model.SequenceData?.GeneratedData?.PreloadUiArray || this.Model.SequenceData?.GeneratedData?.PreloadUiArray?.Num() <= 0 ? r() : (t = [], ModelManager_1.ModelManager.PreloadModelNew.PlotUiAssetManager.IsLoading(o) ? t.push(ModelManager_1.ModelManager.PreloadModelNew.PlotUiAssetManager.WaitForPlotUiAsset(o)) : (t.push(this.svc()), (o = UiManager_1.UiManager.GetViewByName(i)) && o instanceof PlotSubtitleView_1.PlotSubtitleView && t.push(o.PreloadOpenBackgroundUi(this.Model.SequenceData?.GeneratedData?.PreloadUiArray))), ModelManager_1.ModelManager.SequenceModel.SkipUiWaiting ? (Promise.all(t), r()) : Promise.all(t).then(r))
     }
 }
 exports.UiAssistant = UiAssistant;

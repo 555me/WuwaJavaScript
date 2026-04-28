@@ -10,11 +10,11 @@ class ServerStorageMap extends ServerStorageContainerEntry_1.ServerStorageContai
         return new Map
     }
     Serialize(e) {
-        if (e.YHg) {
+        if (e.wjg) {
             var r = this.GetContainer();
             r.clear();
-            for (const o of Object.keys(e.YHg.R5n)) {
-                var t = e.YHg.R5n[o];
+            for (const o of Object.keys(e.wjg.R5n)) {
+                var t = e.wjg.R5n[o];
                 r.set(Number(o), t)
             }
         } else Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 58, "ServerStorageMapData Serialize error, Proto_MapData is null", ["key", this.Key], ["info", e])
@@ -22,7 +22,7 @@ class ServerStorageMap extends ServerStorageContainerEntry_1.ServerStorageContai
     Deserialize() {
         var e = this.GetContainer(),
             r = ServerStorageUtil_1.ServerStorageUtil.CreateDefaultStorageInfo(this.Key);
-        return r.YHg = {
+        return r.wjg = {
             R5n: Object.fromEntries(e)
         }, r
     }

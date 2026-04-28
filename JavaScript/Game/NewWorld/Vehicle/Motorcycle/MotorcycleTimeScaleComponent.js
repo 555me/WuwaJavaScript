@@ -22,7 +22,7 @@ let MotorcycleTimeScaleComponent = class MotorcycleTimeScaleComponent extends Pa
         super(...arguments), this.dKr = 1, this.CKr = 1, this.VehiclePerformComp = void 0, this.J81 = !1
     }
     OnStart() {
-        return !!super.OnStart() && (this.J81 = ControllerHolder_1.ControllerHolder.EffectAudioController.CheckInSpecialInstanceDungeon(), this.VehiclePerformComp = this.Entity.GetComponent(251), !0)
+        return !!super.OnStart() && (this.J81 = ControllerHolder_1.ControllerHolder.EffectAudioController.CheckInSpecialInstanceDungeon(), this.VehiclePerformComp = this.Entity.GetComponent(253), !0)
     }
     OnEnd() {
         return !0
@@ -45,7 +45,7 @@ let MotorcycleTimeScaleComponent = class MotorcycleTimeScaleComponent extends Pa
             i = 0,
             o = 1,
             r = 1;
-        var s = this.VehiclePerformComp?.Driver?.GetComponent(190);
+        var s = this.VehiclePerformComp?.Driver?.GetComponent(192);
         if (s) this.FreezeTimeScaleInternal = s.FreezeTimeScale, t = s.CurrentTimeScale, o = s.LastAkCompTimeScale;
         else {
             for (; !this.TimeScaleList.Empty;) {
@@ -65,5 +65,5 @@ let MotorcycleTimeScaleComponent = class MotorcycleTimeScaleComponent extends Pa
         }), r < AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && this.dKr >= AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD ? AudioSystem_1.AudioSystem.PostEvent("time_scale_pause", s) : r >= AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && this.dKr < AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && AudioSystem_1.AudioSystem.PostEvent("time_scale_resume", s)), this.dKr = r, this.CKr = o, t !== this.TimeScaleInternal && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 6, "摩托时间流速变化", ["entityId", this.Entity.Id], ["newScale", t], ["oldScale", this.TimeScaleInternal], ["sourceType", i]), this.TimeScaleInternal = t, this.Entity.SetTimeDilation(this.TimeDilation))
     }
 };
-MotorcycleTimeScaleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(276)], MotorcycleTimeScaleComponent), exports.MotorcycleTimeScaleComponent = MotorcycleTimeScaleComponent;
+MotorcycleTimeScaleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(278)], MotorcycleTimeScaleComponent), exports.MotorcycleTimeScaleComponent = MotorcycleTimeScaleComponent;
 //# sourceMappingURL=MotorcycleTimeScaleComponent.js.map

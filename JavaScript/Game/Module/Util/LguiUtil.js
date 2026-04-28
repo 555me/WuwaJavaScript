@@ -15,6 +15,7 @@ const puerts_1 = require("puerts"),
     Vector2D_1 = require("../../../Core/Utils/Math/Vector2D"),
     StringBuilder_1 = require("../../../Core/Utils/StringBuilder"),
     StringUtils_1 = require("../../../Core/Utils/StringUtils"),
+    IAction_1 = require("../../../UniverseEditor/Interface/IAction"),
     GlobalData_1 = require("../../GlobalData"),
     InputKeyUtils_1 = require("../../InputSettings/InputKeyUtils"),
     InputSettingsManager_1 = require("../../InputSettings/InputSettingsManager"),
@@ -65,11 +66,11 @@ class LguiUtil {
     }
     static async LoadPrefabByAsync(t, r, i = GlobalData_1.GlobalData.World, e = 100, o = "js_undefined") {
         const a = LguiUtil.GetRootActorMemoryTag(r, o),
-            _ = new CustomPromise_1.CustomPromise;
+            n = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.PrefabAsset, (t, e) => {
             t = UE.LGUIBPLibrary.LoadPrefabWithAsset(i, t, r);
-            LguiUtil.SetRootActorMemoryTag(t, a), _.SetResult(t)
-        }, e, a), _.Promise
+            LguiUtil.SetRootActorMemoryTag(t, a), n.SetResult(t)
+        }, e, a), n.Promise
     }
     static CopyItem(t, e) {
         return this.DuplicateActor(t.GetOwner(), e).GetComponentByClass(UE.UIItem.StaticClass())
@@ -141,10 +142,10 @@ class LguiUtil {
         if (!e) return t;
         var r = Info_1.Info.IsInTouch();
         let i = t;
-        for (const _ of e) {
-            var o = this.qGo(_, actionIdFormatRegex),
-                a = this.qGo(_, skillIdFormatRegex);
-            i = r ? this.kGo(i, _, a) : this.OGo(i, _, o)
+        for (const n of e) {
+            var o = this.qGo(n, actionIdFormatRegex),
+                a = this.qGo(n, skillIdFormatRegex);
+            i = r ? this.kGo(i, n, a) : this.OGo(i, n, o)
         }
         return i
     }
@@ -153,10 +154,10 @@ class LguiUtil {
         if (!e) return t;
         var r = Info_1.Info.IsInTouch();
         let i = t;
-        for (const _ of e) {
-            var o = this.qGo(_, actionIdFormatRegex),
-                a = this.qGo(_, exploreIdFormatRegex);
-            i = r ? this.FGo(i, _, a) : this.OGo(i, _, o)
+        for (const n of e) {
+            var o = this.qGo(n, actionIdFormatRegex),
+                a = this.qGo(n, exploreIdFormatRegex);
+            i = r ? this.FGo(i, n, a) : this.OGo(i, n, o)
         }
         return i
     }
@@ -165,10 +166,10 @@ class LguiUtil {
         if (!e) return t;
         var r = Info_1.Info.IsInTouch();
         let i = t;
-        for (const _ of e) {
-            var o = this.qGo(_, actionIdFormatRegex),
-                a = this.qGo(_, phantomIdFormatRegex);
-            i = r ? this.VGo(i, _, a) : this.OGo(i, _, o)
+        for (const n of e) {
+            var o = this.qGo(n, actionIdFormatRegex),
+                a = this.qGo(n, phantomIdFormatRegex);
+            i = r ? this.VGo(i, n, a) : this.OGo(i, n, o)
         }
         return i
     }
@@ -257,19 +258,19 @@ class LguiUtil {
     static ClearAttachChildren(e) {
         for (let t = e.AttachChildren.Num() - 1; 0 <= t; t--) UE.LGUIBPLibrary.DeleteActor(e.AttachChildren.Get(t).GetOwner())
     }
-    static LoadAndSetText(o, a, _, n, e = "js_undefined") {
+    static LoadAndSetText(o, a, n, _, e = "js_undefined") {
         LguiUtil.ClearAttachChildren(o);
-        const g = new Array(_.length),
-            s = new Array(_.length);
-        let l = 0;
-        _.forEach((t, r) => {
+        const g = new Array(n.length),
+            s = new Array(n.length);
+        let c = 0;
+        n.forEach((t, r) => {
             const i = LguiUtil.GetRootActorMemoryTag(o, e);
             ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.PrefabAsset, (t, e) => {
-                s[r] = t, (++l >= _.length || l >= _.length) && (s.forEach((t, e) => {
+                s[r] = t, (++c >= n.length || c >= n.length) && (s.forEach((t, e) => {
                     var t = UE.LGUIBPLibrary.LoadPrefabWithAsset(GlobalData_1.GlobalData.World, t, o),
                         r = (LguiUtil.SetRootActorMemoryTag(t, i), t.GetComponentByClass(UE.UIItem.StaticClass()));
                     r && (r.SetPivot(Vector2D_1.Vector2D.ZeroVector), g[e] = t)
-                }), o.SetText(a), n) && n(g)
+                }), o.SetText(a), _) && _(g)
             }, 100, i)
         })
     }
@@ -305,14 +306,27 @@ class LguiUtil {
             r = 0 === r ? e.Width : r,
             e = e.Height,
             a = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World),
-            _ = UE.WidgetLayoutLibrary.GetViewportScale(GlobalData_1.GlobalData.World),
-            n = a.X / _,
-            a = a.Y / _ / 2,
-            _ = i.X + t.Width / 2,
+            n = UE.WidgetLayoutLibrary.GetViewportScale(GlobalData_1.GlobalData.World),
+            _ = a.X / n,
+            a = a.Y / n / 2,
+            n = i.X + t.Width / 2,
             g = i.Z;
         let s = 0,
-            l = 0;
-        return s = _ + r < n / 2 ? _ + r / 2 : i.X - t.Width / 2 - r / 2, l = 10 - a < g - e ? g : -a + e, Vector_1.Vector.Create(s, o.Y, l)
+            c = 0;
+        return s = n + r < _ / 2 ? n + r / 2 : i.X - t.Width / 2 - r / 2, c = 10 - a < g - e ? g : -a + e, Vector_1.Vector.Create(s, o.Y, c)
+    }
+    static CoverEaseTypeToTweenEase(t) {
+        switch (t) {
+            case IAction_1.EEaseType.Linear:
+                return 0;
+            case IAction_1.EEaseType.InOutCubic:
+                return 6;
+            case IAction_1.EEaseType.OutSine:
+                return 11;
+            case IAction_1.EEaseType.OutQuart:
+                return 8
+        }
+        return 0
     }
 }(exports.LguiUtil = LguiUtil).__m = new StringBuilder_1.StringBuilder;
 //# sourceMappingURL=LguiUtil.js.map

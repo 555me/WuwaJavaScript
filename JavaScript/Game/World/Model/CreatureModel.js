@@ -40,7 +40,7 @@ const puerts_1 = require("puerts"),
     ComponentReadHelper_1 = require("../EntityReadCode/Component/ComponentReadHelper"),
     zero = 0n,
     ONE_HUNDRED = 100;
-exports.DISABLE_KAWAII_MASK = 1, exports.DISABLE_ON_ELEVATOR_KAWAII_MASK = 2, exports.ENABLE_KAWAII_MASK = ~exports.DISABLE_KAWAII_MASK, exports.DISABLE_KAWAII_MOBLIE_MASK = 4, exports.globalEntityTypePerceptionType = [1, 1, 1, 2, 2, 2, 2, 4];
+exports.DISABLE_KAWAII_MASK = 1, exports.DISABLE_ON_ELEVATOR_KAWAII_MASK = 2, exports.ENABLE_KAWAII_MASK = ~exports.DISABLE_KAWAII_MASK, exports.DISABLE_KAWAII_MOBLIE_MASK = 4, exports.globalEntityTypePerceptionType = [1, 1, 1, 1, 2, 2, 2, 2, 4];
 class CreatureModel extends ModelBase_1.ModelBase {
     constructor() {
         super(...arguments), this.EnableEntityLog = !0, this.UseFbEntityConfig = !1, this._Mr = 0, this.uMr = void 0, this.qrl = void 0, this.Ypr = void 0, this.NUe = 0, this.ScenePlayerDataMap = new Map, this.cMr = zero, this.hPr = new EntityContainer_1.EntityContainer, this.mMr = new Map, this.dMr = new Map, this.NCa = new Map, this.CMr = !1, this.RemoveCreaturePendingSet = new Set, this.Lvl = void 0, this.fMr = void 0, this.pMr = void 0, this.vMr = void 0, this.MMr = void 0, this.EMr = void 0, this.SMr = void 0, this.DelayRemoveContainer = new EntityContainer_1.EntityContainer, this.lPr = new EntityContainer_1.EntityContainer, this.uYs = new CreatureDensityContainer_1.CreatureDensityContainer, this.LMr = !1, this.DMr = void 0, this.RMr = new Map, this.UMr = void 0, this.ActorMovableHandleMap = new Map, this.LeavingLevel = !1, this.ifl = 0, this.AMr = () => {
@@ -57,7 +57,7 @@ class CreatureModel extends ModelBase_1.ModelBase {
             if (t) {
                 for (const i of this.GetAllEntities()) {
                     var e;
-                    Global_1.Global.BaseCharacter?.IsValid() && Global_1.Global.BaseCharacter.EntityId === i.Id || i.Entity.GetComponent(0).GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_SceneItem || this.dMr.has(i.Id) || this.NCa.has(i.Id) || (i.IsInit ? ((e = i.Entity.GetComponent(122)) && (e = e.DisableTickWithLog("CreatureModel.OnTeleportStart"), this.NCa.set(i.Id, e)), (e = i.Entity.GetComponent(124)) && (e.TeleportLock = !0)) : this.dMr.set(i.Id, i.Entity.Disable("CreatureModel.OnTeleportStart")))
+                    Global_1.Global.BaseCharacter?.IsValid() && Global_1.Global.BaseCharacter.EntityId === i.Id || i.Entity.GetComponent(0).GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_SceneItem || this.dMr.has(i.Id) || this.NCa.has(i.Id) || (i.IsInit ? ((e = i.Entity.GetComponent(124)) && (e = e.DisableTickWithLog("CreatureModel.OnTeleportStart"), this.NCa.set(i.Id, e)), (e = i.Entity.GetComponent(126)) && (e.TeleportLock = !0)) : this.dMr.set(i.Id, i.Entity.Disable("CreatureModel.OnTeleportStart")))
                 }
                 this.CMr = !0
             }
@@ -70,7 +70,7 @@ class CreatureModel extends ModelBase_1.ModelBase {
                 }
                 for (var [i, r] of this.NCa) {
                     i = ModelManager_1.ModelManager.CreatureModel.GetEntityById(i);
-                    i?.Valid && (i.Entity.GetComponent(122).EnableTickWithLog(r, "CreatureModel.OnTeleportComplete"), r = i.Entity.GetComponent(124)) && (r.OnEntityBudgetTickEnableChange(!0), r.TeleportLock = !1)
+                    i?.Valid && (i.Entity.GetComponent(124).EnableTickWithLog(r, "CreatureModel.OnTeleportComplete"), r = i.Entity.GetComponent(126)) && (r.OnEntityBudgetTickEnableChange(!0), r.TeleportLock = !1)
                 }
                 this.dMr.clear(), this.NCa.clear()
             }
@@ -212,6 +212,10 @@ class CreatureModel extends ModelBase_1.ModelBase {
     RemoveScenePlayerData(t) {
         var e = this.ScenePlayerDataMap.get(t);
         return e && e.Clear(), this.ScenePlayerDataMap.delete(t)
+    }
+    SetScenePlayerArea(t, e) {
+        t = this.ScenePlayerDataMap.get(t);
+        t && t.SetAreaId(e)
     }
     GetGameplayTagHash() {
         return this.cMr

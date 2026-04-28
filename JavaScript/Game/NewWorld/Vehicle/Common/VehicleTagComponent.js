@@ -19,37 +19,37 @@ const Log_1 = require("../../../../Core/Common/Log"),
 let VehicleTagComponent = class VehicleTagComponent extends BaseTagComponent_1.BaseTagComponent {
     constructor() {
         super(...arguments), this.BaseActorComp = void 0, this.VehicleActorComp = void 0, this.PerformComp = void 0, this.VehicleBuffComp = void 0, this.PassengerTagMap = new Map, this.ListenedTags = new Set, this.DriverListenTags = new Set, this.DriverListenLoopLock = -1, this.VehicleTagChanged = (t, i) => {
-            if (this.PerformComp?.Driver) {
+            if (this.PerformComp?.Driver && !this.PerformComp?.PassengerInfoMap.get(this.PerformComp.Driver.Id)?.IsLeaving) {
                 var s = this.VehicleToDriverTagIdMap.get(t);
                 if (s)
                     if (i)
-                        for (const e of s) this.PerformComp.Driver.GetComponent(218)?.AddTag(e);
+                        for (const e of s) this.PerformComp.Driver.GetComponent(220)?.AddTag(e);
                     else
-                        for (const o of s) this.PerformComp.Driver.GetComponent(218)?.RemoveTag(o);
+                        for (const o of s) this.PerformComp.Driver.GetComponent(220)?.RemoveTag(o);
                 s = this.VehicleToDriverBuffIdMap.get(t);
                 if (s)
                     if (i)
-                        for (const h of s) this.PerformComp.Driver.GetComponent(223)?.AddBuff(h, {
+                        for (const h of s) this.PerformComp.Driver.GetComponent(225)?.AddBuff(h, {
                             InstigatorId: this.BaseActorComp.CreatureData.GetCreatureDataId(),
                             PreMessageId: this.VehicleBuffComp?.MotorContextId,
                             Reason: "MotorTag.Buff"
                         });
                     else
-                        for (const r of s) this.PerformComp.Driver.GetComponent(223)?.RemoveBuff(r, -1, "MotorTag.Buff")
+                        for (const r of s) this.PerformComp.Driver.GetComponent(225)?.RemoveBuff(r, -1, "MotorTag.Buff")
             }
         }, this.OnEnterVehicle = t => {
             var i;
             if (t.PassengerEntity)
                 if (this.ListenDriverTagChange(t), this.PassengerTagMap.has(t.PassengerEntity)) i = t.PassengerEntity.GetComponent(0)?.GetPbDataId(), Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "上次离开载具时Tag未清理", ["VehiclePbDataId", this.BaseActorComp?.CreatureData.GetPbDataId()], ["PassengerId", i], ["Tags", this.PassengerTagMap.get(t.PassengerEntity)]), this.RemoveAllTagsForPassenger(t.PassengerEntity);
                 else if (this.PassengerTagMap.size || this.AddEnterVehicleTagsForVehicle(), this.PassengerTagMap.set(t.PassengerEntity, new Set), this.AddEnterVehicleTagsForPassenger(t.PassengerEntity), t.Seat === this.PerformComp?.DriverSeat) {
-                var s = t.PassengerEntity.GetComponent(218);
+                var s = t.PassengerEntity.GetComponent(220);
                 if (s)
                     for (var [e, o] of this.VehicleToDriverTagIdMap)
                         if (this.HasTag(e))
                             for (const n of o) s.AddTag(n);
                         else
                             for (const a of o) s.RemoveTag(a);
-                var h = t.PassengerEntity.GetComponent(223);
+                var h = t.PassengerEntity.GetComponent(225);
                 if (h)
                     for (var [r, f] of this.VehicleToDriverBuffIdMap)
                         if (this.HasTag(r))
@@ -64,12 +64,12 @@ let VehicleTagComponent = class VehicleTagComponent extends BaseTagComponent_1.B
         }, this.OnLeaveVehicle = t => {
             if (t.PassengerEntity) {
                 if (this.RemoveListenDriverTagChange(t), t.Seat === this.PerformComp?.DriverSeat) {
-                    var i = t.PassengerEntity.GetComponent(218);
+                    var i = t.PassengerEntity.GetComponent(220);
                     if (i)
                         for (var [s, e] of this.VehicleToDriverTagIdMap)
                             if (this.HasTag(s))
                                 for (const f of e) i.RemoveTag(f);
-                    var o = t.PassengerEntity.GetComponent(223);
+                    var o = t.PassengerEntity.GetComponent(225);
                     if (o)
                         for (var [h, r] of this.VehicleToDriverBuffIdMap)
                             if (this.HasTag(h))
@@ -102,7 +102,7 @@ let VehicleTagComponent = class VehicleTagComponent extends BaseTagComponent_1.B
         return this.PerformComp.Config.VehicleToDriverBuffMap
     }
     OnStart() {
-        return super.OnStart(), this.BaseActorComp = this.Entity.GetComponent(1), this.VehicleActorComp = this.Entity.GetComponent(248), this.PerformComp = this.Entity.GetComponent(247), this.VehicleBuffComp = this.Entity.GetComponent(258), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.OnEnterVehicle), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.OnLeaveVehicle), !0
+        return super.OnStart(), this.BaseActorComp = this.Entity.GetComponent(1), this.VehicleActorComp = this.Entity.GetComponent(250), this.PerformComp = this.Entity.GetComponent(249), this.VehicleBuffComp = this.Entity.GetComponent(260), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.OnEnterVehicle), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.OnLeaveVehicle), !0
     }
     OnActivate() {
         super.OnActivate();
@@ -117,7 +117,7 @@ let VehicleTagComponent = class VehicleTagComponent extends BaseTagComponent_1.B
     OnEnd() {
         for (const i of this.ListenedTags) this.RemoveTagAddOrRemoveListener(i, this.VehicleTagChanged);
         this.ListenedTags.clear();
-        var t = this.PerformComp?.Driver?.GetComponent(218);
+        var t = this.PerformComp?.Driver?.GetComponent(220);
         if (t)
             for (const s of this.DriverListenTags) t.RemoveTagAddOrRemoveListener(s, this.DriverTagChanged);
         this.DriverListenTags.clear();
@@ -140,14 +140,14 @@ let VehicleTagComponent = class VehicleTagComponent extends BaseTagComponent_1.B
             for (const t of this.PerformComp.Config.VehicleEnterTags) this.RemoveTag(t)
     }
     AddTagForPassenger(t, i, s) {
-        t && this.PassengerTagMap.has(t) && (t.GetComponent(218)?.TagContainer.AddExactTag(i, s), this.PassengerTagMap.get(t).add(s))
+        t && this.PassengerTagMap.has(t) && (t.GetComponent(220)?.TagContainer.AddExactTag(i, s), this.PassengerTagMap.get(t).add(s))
     }
     RemoveTagForPassenger(t, i, s) {
-        t && this.PassengerTagMap.get(t)?.has(s) && (t.GetComponent(218)?.TagContainer.RemoveExactTag(i, s), this.PassengerTagMap.get(t).delete(s))
+        t && this.PassengerTagMap.get(t)?.has(s) && (t.GetComponent(220)?.TagContainer.RemoveExactTag(i, s), this.PassengerTagMap.get(t).delete(s))
     }
     RemoveAllTagsForPassenger(t) {
         if (t) {
-            const s = t.GetComponent(218);
+            const s = t.GetComponent(220);
             var i = this.PassengerTagMap.get(t);
             i && s && (i.forEach(t => {
                 s.RemoveTag(t)
@@ -156,7 +156,7 @@ let VehicleTagComponent = class VehicleTagComponent extends BaseTagComponent_1.B
     }
     ListenDriverTagChange(t) {
         if (t.IsDriver && t.PassengerEntity) {
-            var i = t.PassengerEntity.GetComponent(218);
+            var i = t.PassengerEntity.GetComponent(220);
             if (i) {
                 t = this.PerformComp?.Config?.DriverToVehicleTagMap;
                 if (t)
@@ -168,7 +168,7 @@ let VehicleTagComponent = class VehicleTagComponent extends BaseTagComponent_1.B
     }
     RemoveListenDriverTagChange(t) {
         if (t.IsDriver && t.PassengerEntity) {
-            var i = t.PassengerEntity.GetComponent(218);
+            var i = t.PassengerEntity.GetComponent(220);
             if (i) {
                 t = this.PerformComp?.Config?.DriverToVehicleTagMap;
                 if (t)
@@ -180,5 +180,5 @@ let VehicleTagComponent = class VehicleTagComponent extends BaseTagComponent_1.B
         }
     }
 };
-VehicleTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(255)], VehicleTagComponent), exports.VehicleTagComponent = VehicleTagComponent;
+VehicleTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(257)], VehicleTagComponent), exports.VehicleTagComponent = VehicleTagComponent;
 //# sourceMappingURL=VehicleTagComponent.js.map

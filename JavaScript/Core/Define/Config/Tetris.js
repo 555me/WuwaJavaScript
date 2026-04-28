@@ -63,11 +63,17 @@ class Tetris {
     get HelpId() {
         return this.helpid()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    get FlowId() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.flowidLength(), this.flowid, this)
     }
-    static getRootAsTetris(t, s) {
-        return (s || new Tetris).__init(t.readInt32(t.position()) + t.position(), t)
+    get ConditionGroup() {
+        return this.conditiongroup()
+    }
+    __init(t, i) {
+        return this.z7 = t, this.J7 = i, this
+    }
+    static getRootAsTetris(t, i) {
+        return (i || new Tetris).__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -89,23 +95,23 @@ class Tetris {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetTargetresultAt(t, s) {
+    GetTargetresultAt(t, i) {
         return this.targetresult(t)
     }
-    targetresult(t, s) {
-        var i = this.J7.__offset(this.z7, 14);
-        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+    targetresult(t, i) {
+        var s = this.J7.__offset(this.z7, 14);
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     targetresultLength() {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetTargetresultsAt(t, s) {
+    GetTargetresultsAt(t, i) {
         return this.targetresults(t)
     }
-    targetresults(t, s) {
-        var i = this.J7.__offset(this.z7, 16);
-        return i ? (s || new IntIntMap_1.IntIntMap).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+    targetresults(t, i) {
+        var s = this.J7.__offset(this.z7, 16);
+        return s ? (i || new IntIntMap_1.IntIntMap).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     targetresultsLength() {
         var t = this.J7.__offset(this.z7, 16);
@@ -124,26 +130,26 @@ class Tetris {
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     totallevelname(t) {
-        var s = this.J7.__offset(this.z7, 24),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        var i = this.J7.__offset(this.z7, 24),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     levelname(t) {
-        var s = this.J7.__offset(this.z7, 26),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        var i = this.J7.__offset(this.z7, 26),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     leveldes(t) {
-        var s = this.J7.__offset(this.z7, 28),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        var i = this.J7.__offset(this.z7, 28),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     GetReducediffcntAt(t) {
         return this.reducediffcnt(t)
     }
     reducediffcnt(t) {
-        var s = this.J7.__offset(this.z7, 30);
-        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
+        var i = this.J7.__offset(this.z7, 30);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     reducediffcntLength() {
         var t = this.J7.__offset(this.z7, 30);
@@ -159,6 +165,22 @@ class Tetris {
     }
     helpid() {
         var t = this.J7.__offset(this.z7, 34);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    GetFlowidAt(t) {
+        return this.flowid(t)
+    }
+    flowid(t, i) {
+        var s = this.J7.__offset(this.z7, 36),
+            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    flowidLength() {
+        var t = this.J7.__offset(this.z7, 36);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    conditiongroup() {
+        var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

@@ -58,7 +58,7 @@ class WorldMapModel extends ModelBase_1.ModelBase {
                 MarkType: ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e.MarkId).ObjectType,
                 Focal: !0
             })
-        }, this.luC = () => {
+        }, this.RcC = () => {
             var e = ConfigManager_1.ConfigManager.MapConfig.GetMapPeriodicActivityConfig(4);
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate, {
                 MarkId: e.MarkId,
@@ -228,7 +228,7 @@ class WorldMapModel extends ModelBase_1.ModelBase {
             r = this.rMd(),
             r = (r && t.push(r), this.oMd()),
             r = (r && t.push(r), this.nMd()),
-            r = (r && t.push(r), this.huC());
+            r = (r && t.push(r), this.TcC());
         if (r && t.push(r), e) t.sort(this.iMd);
         else {
             const a = new Map;
@@ -302,7 +302,7 @@ class WorldMapModel extends ModelBase_1.ModelBase {
             }
         }
     }
-    huC() {
+    TcC() {
         const t = ModelManager_1.ModelManager.WheelTowerModel.ActivityData;
         if (t && t.IsUnLock() && t.IsInCycle()) return {
             Id: 4,
@@ -312,7 +312,7 @@ class WorldMapModel extends ModelBase_1.ModelBase {
             TotalNum: t.GetTotalRewardProgress(),
             IsFinish: t.GetExDataFinishShowState(),
             RedPoint: t.GetExDataRedPointShowState(),
-            OnClickCb: this.luC,
+            OnClickCb: this.RcC,
             OnLeftTimeRefreshCb: e => {
                 e.LeftTime = t.GetCycleRemainTime(), e.LeftTimeText = t.GetCycleCountDownData().CountDownText ?? ""
             }

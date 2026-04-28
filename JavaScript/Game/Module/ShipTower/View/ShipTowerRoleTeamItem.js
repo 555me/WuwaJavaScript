@@ -35,29 +35,30 @@ class ShipTowerRoleTeamItem extends GridProxyAbstract_1.GridProxyAbstract {
     qA_() {
         return this.GetExtendToggle(0)
     }
-    Refresh(s) {
-        this.fGt = s;
-        let o = !0;
-        const h = s.GetRoleIdListWithTrial(!1);
+    Refresh(o) {
+        this.fGt = o;
+        let a = !0;
+        const d = o.GetRoleIdListWithTrial(!1);
         if (this.Vlo.forEach((e, t) => {
-                var i, r, t = h[t];
-                t ? (i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t), r = ModelManager_1.ModelManager.ShipTowerModel.GetAllTeamRoleData(t), t = {
+                var i, r, s, t = d[t];
+                t ? (i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t), r = ModelManager_1.ModelManager.ShipTowerModel.GetAllTeamRoleData(t), s = ModelManager_1.ModelManager.RoleModel.GetRoleCurrentBranchIndex(t), t = {
                     Type: 2,
                     ItemConfigId: t,
-                    SkinId: s.GetRoleDataById(t)?.RoleSkinId ?? 0,
+                    SkinId: o.GetRoleDataById(t)?.RoleSkinId ?? 0,
                     BottomTextId: "Text_LevelShow_Text",
                     BottomTextParameter: [i.GetLevelData().GetLevel()],
                     ElementId: i.GetRoleConfig().ElementId,
                     HalfAreaInfo: r,
-                    IsTrialRoleVisible: i.IsTrialRole()
-                }, e.Apply(t), r || (o = !1)) : (o = !1, e.Apply({
+                    IsTrialRoleVisible: i.IsTrialRole(),
+                    SkillBranchIndex: -1 < s ? s : void 0
+                }, e.Apply(t), r || (a = !1)) : (a = !1, e.Apply({
                     Type: 6
                 }))
-            }), this.GetText(1).SetText(s.FormationId.toString()), o) {
-            const i = this.Vlo.map((e, t) => s.GetRoleIdList[t]);
-            o = this.StageData.TeamDataList.some(e => e.GetRoleIdListEdit().every((e, t) => e === i[t]))
+            }), this.GetText(1).SetText(o.FormationId.toString()), a) {
+            const i = this.Vlo.map((e, t) => o.GetRoleIdList[t]);
+            a = this.StageData.TeamDataList.some(e => e.GetRoleIdListEdit().every((e, t) => e === i[t]))
         }
-        this.GetSprite(5)?.SetUIActive(o)
+        this.GetSprite(5)?.SetUIActive(a)
     }
     OnSelected(e) {
         this.qA_()?.SetToggleStateForce(1), this.OnClickCallback?.(this.fGt)

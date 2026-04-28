@@ -57,7 +57,7 @@ class Platform {
     }
     static IsRedMagicDeviceLow() {
         var t = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetMobileDeviceModel();
-        return t.includes("NX789J") || t.includes("NP05J") || t.includes("NX799J") || t.includes("NX809J")
+        return t.includes("NX789J") || t.includes("NP05J") || t.includes("NX799J") || t.includes("NX809J") || t.includes("NP06J")
     }
     static IsRedMagicDeviceHigh() {
         return !1

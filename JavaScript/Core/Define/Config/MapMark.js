@@ -138,6 +138,12 @@ class MapMark {
     get IsDisableGameplayFinishIcon() {
         return this.isdisablegameplayfinishicon()
     }
+    get MultiFloorShowCondition() {
+        return this.multifloorshowcondition()
+    }
+    get IsDisableBtnGoto() {
+        return this.isdisablebtngoto()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -359,6 +365,14 @@ class MapMark {
     }
     isdisablegameplayfinishicon() {
         var t = this.J7.__offset(this.z7, 84);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
+    }
+    multifloorshowcondition() {
+        var t = this.J7.__offset(this.z7, 86);
+        return t ? this.J7.readInt32(this.z7 + t) : 1
+    }
+    isdisablebtngoto() {
+        var t = this.J7.__offset(this.z7, 88);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
 }

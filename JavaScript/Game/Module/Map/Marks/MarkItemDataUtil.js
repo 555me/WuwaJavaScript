@@ -4,23 +4,51 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.MarkItemDataUtil = void 0;
 const Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../../Manager/ModelManager");
+    ModelManager_1 = require("../../../Manager/ModelManager"),
+    WorldMapDefine_1 = require("../../WorldMap/WorldMapDefine"),
+    MapDefine_1 = require("../MapDefine");
 class MarkItemDataUtil {
-    static TransformMarkTypeToClient(o) {
-        return this.pNa.get(o) ?? 0
+    static TransformMarkTypeToClient(r) {
+        return this.pNa.get(r) ?? 0
     }
-    static GetMarkIcon(o) {
-        var r = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(o);
-        if (r) switch (r.ObjectType) {
+    static GetMarkIcon(r) {
+        var e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(r);
+        if (e) switch (e.ObjectType) {
             case 10:
             case 19:
-                var e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(r.RelativeId);
-                return !e || e.IsClose ? r.LockMarkPic : r.UnlockMarkPic;
+                var o = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(e.RelativeId);
+                return !o || o.IsClose ? e.LockMarkPic : e.UnlockMarkPic;
             case 39:
             case 40:
-                return ModelManager_1.ModelManager.MapModel.IsConfigMarkIdUnlock(o) ? r.UnlockMarkPic : r.LockMarkPic;
+                return ModelManager_1.ModelManager.MapModel.IsConfigMarkIdUnlock(r) ? e.UnlockMarkPic : e.LockMarkPic;
             default:
-                return r.LockMarkPic
+                return e.LockMarkPic
+        }
+    }
+    static GetMarkTopRightIconPath(r, e, o, a) {
+        if (o) return ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(WorldMapDefine_1.BLOCK_MARK_ICON_PATH);
+        if (ModelManager_1.ModelManager.MapModel.IsCompleteMark(r)) return ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_ComIconFinish");
+        var o = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(r),
+            n = MapDefine_1.canDisableGameplayFinishMarkType.has(e) && o?.IsDisableGameplayFinishIcon;
+        if (a && !n) return ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_ComIconFinish");
+        if (o) {
+            if (9 === o.RelativeSubType || 10 === o.RelativeSubType) {
+                a = ModelManager_1.ModelManager.AdventureGuideModel.GetNightMareTarget(o.MapId, o.RelativeId);
+                if (a[0] === a[1] && 0 < a[1]) return ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_MarkTimeLimit")
+            }
+            if (7 === o.RelativeSubType) {
+                n = ModelManager_1.ModelManager.FlagChallengeBattleModel.ActivityId;
+                if ((ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(n)?.GetStrongholdDataByMarkId(r))?.IsPass) return ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_ComIconFinish")
+            }
+        }
+        if (43 === e) {
+            a = ConfigManager_1.ConfigManager.InfrastructureConfig.GetRoadConfigByMarkId(r);
+            if (ModelManager_1.ModelManager.InfrastructureModel.GetRoadMaterialEnough(a.Id)) return ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_InfrastructureUpgradeIcon")
+        }
+        if (47 === e && ModelManager_1.ModelManager.VillageInfrModel.GetCanVillageLevelUp()) return ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_InfrastructureUpgradeIcon");
+        if (48 === e) {
+            o = ConfigManager_1.ConfigManager.VillageInfrConfig.GetTreeConfigByMarkId(r);
+            if (ModelManager_1.ModelManager.VillageInfrModel.GetCanTreeLevelUp(o.Id)) return ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_InfrastructureUpgradeIcon")
         }
     }
 }(exports.MarkItemDataUtil = MarkItemDataUtil).pNa = new Map([

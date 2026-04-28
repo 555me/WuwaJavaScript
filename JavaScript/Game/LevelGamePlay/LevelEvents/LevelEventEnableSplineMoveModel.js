@@ -42,7 +42,7 @@ class LevelEventEnableSplineMoveModel extends LevelGeneralBase_1.LevelEventBase 
                 default:
                     return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 6, "EnableSplineMoveModel不接受此对象类型", ["Type", o.Target.Type]), void this.FinishExecute(!1)
             }
-            var r = e?.GetComponent(117);
+            var r = e?.GetComponent(119);
             r?.Valid ? ("Open" === o.Type ? r.StartSplineMove(o.SplineEntityId, o.Pattern, t) : r.EndSplineMove(o.SplineEntityId), this.FinishExecute(!0)) : this.FinishExecute(!1)
         } else this.FinishExecute(!1)
     }

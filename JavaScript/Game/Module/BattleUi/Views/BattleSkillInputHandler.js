@@ -13,6 +13,10 @@ class BattleSkillInputHandler {
     SetActionType(t) {
         this.InputFilter.Actions.clear(), this.InputFilter.Actions.add(t)
     }
+    AddActionTypes(t) {
+        if (t)
+            for (const e of t) this.InputFilter.Actions.add(e)
+    }
     GetPriority() {
         return 1
     }

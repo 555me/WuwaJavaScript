@@ -91,13 +91,9 @@ class RoleFavorActionClassifyData extends RoleFavorClassifyDataBase {
         this.ContentDataList.length = 0;
         var t = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.RoleId);
         if (t) {
-            var t = t.GetRoleSkinId(),
-                a = ConfigManager_1.ConfigManager.MotionConfig.GetRoleMotionByRoleSkinId(t),
-                e = a.length;
-            for (let t = 0; t < e; t++) {
-                var s = a[t];
-                this.ContentDataList.push(this.ucd(s))
-            }
+            t = t.GetRoleSkinId(), t = ConfigManager_1.ConfigManager.MotionConfig.GetRoleMotionByRoleSkinId(t);
+            if (t?.length)
+                for (const a of [...t].sort((t, a) => t.Sort !== a.Sort ? t.Sort - a.Sort : t.Id - a.Id)) this.ContentDataList.push(this.ucd(a))
         }
     }
     ucd(t) {

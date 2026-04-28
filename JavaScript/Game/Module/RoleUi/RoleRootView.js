@@ -69,7 +69,7 @@ class RoleRootView extends UiViewBase_1.UiViewBase {
             })
         }, this.CanToggleChange = (e, t) => {
             return !!t || (this.Ckd(e) ? (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Text_RoleInformalTrialTips_Text"), !1) : !!Info_1.Info.IsInGamepad() || (t = CommonParamById_1.configCommonParamById.GetIntConfig("panel_interval_time"), !this.L6e) || Time_1.Time.Now - this.L6e >= t)
-        }, this.lmC = e => {
+        }, this.uCC = e => {
             if (1 === this.d1o.Source) {
                 var t = this.d1o.GetCurSelectRoleId(),
                     t = ModelManager_1.ModelManager.WheelTowerModel.CheckConflict(t);
@@ -79,7 +79,7 @@ class RoleRootView extends UiViewBase_1.UiViewBase {
             return !1
         }, this.R6e = (e, t) => {
             var i = new RoleTabItem_1.RoleTabItem;
-            return i.IsConflict = this.lmC, i
+            return i.IsConflict = this.uCC, i
         }, this.pqe = e => {
             this.nmo++, this.L6e = Time_1.Time.Now;
             var t = this.TabDataList[e],
@@ -101,7 +101,7 @@ class RoleRootView extends UiViewBase_1.UiViewBase {
             e = this.TabDataList[e];
             return new CommonTabData_1.CommonTabData(e.Icon, new CommonTabTitleData_1.CommonTabTitleData(e.TabName))
         }, this.CloseClick = () => {
-            1 === this.d1o.Source && this.RIC(), this.CloseMe()
+            1 === this.d1o.Source && this.P6C(), this.CloseMe()
         }, this.OnInternalViewQuit = () => {
             this.d1o.RoleViewState = 0, this._Vi(), this.TabComponent.ShowItem()
         }, this.OnInternalViewEnter = () => {
@@ -197,15 +197,15 @@ class RoleRootView extends UiViewBase_1.UiViewBase {
     async zug() {
         var e = [];
         for (const t of this.d1o.GetRoleIdList()) RoleUtils_1.RoleUtils.IsTrialRole(t) && e.push(t);
-        0 < e.length && await ControllerHolder_1.ControllerHolder.RoleController.RobotRolePropRequest(e), 1 === this.d1o.Source && this.LIC(e)
+        0 < e.length && await ControllerHolder_1.ControllerHolder.RoleController.RobotRolePropRequest(e), 1 === this.d1o.Source && this.A6C(e)
     }
-    LIC(e) {
+    A6C(e) {
         for (const s of e) {
             var t, i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(s);
             i ? (t = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(s).ParentId, t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t), i.GetResonanceData().CopyFrom(t.GetResonanceData())) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 71, "角色数据不存在", ["角色Id", s])
         }
     }
-    RIC() {
+    P6C() {
         var e = [];
         for (const i of this.d1o.GetRoleIdList()) RoleUtils_1.RoleUtils.IsTrialRole(i) && e.push(i);
         for (const s of e) {

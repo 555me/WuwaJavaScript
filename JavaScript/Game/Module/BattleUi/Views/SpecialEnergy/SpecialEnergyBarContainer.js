@@ -18,7 +18,7 @@ class SpecialEnergyBarContainer extends BattleVisibleChildView_1.BattleVisibleCh
         }
     }
     Initialize(e) {
-        super.Initialize(e), this.InitChildType(43), this.Mdt = e, this.E0 = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Id ?? 0, this.ydt(), this.KBf.Init(this.RootItem, this.XBf), this.Idt(), this.Ore()
+        super.Initialize(e), this.InitChildType(44), this.Mdt = e, this.E0 = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Id ?? 0, this.ydt(), this.KBf.Init(this.RootItem, this.XBf), this.Idt(), this.Ore()
     }
     OnBeforeDestroy() {
         this.Edt = void 0;

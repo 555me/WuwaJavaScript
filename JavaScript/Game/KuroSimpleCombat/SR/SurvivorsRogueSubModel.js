@@ -32,5 +32,5 @@ class SurvivorsRogueSubModel extends KscSubModelBase_1.KscSubModelBase {
     OnClear() {
         return this.HNu.clear(), this.WeaponKscEntities.length = 0, this.GoldNum = 0, !(this.KillComboStage = 0)
     }
-}(exports.SurvivorsRogueSubModel = SurvivorsRogueSubModel).SkillDtPath = "/Game/Aki/Data/SimpleCombat/2_7XingCunZhe/Player/DT_KscSkill.DT_KscSkill", SurvivorsRogueSubModel.EntityDtPath = "/Game/Aki/Data/SimpleCombat/2_7XingCunZhe/Player/DT_KscEntity.DT_KscEntity", SurvivorsRogueSubModel.BulletDtPath = "/Game/Aki/Data/SimpleCombat/2_7XingCunZhe/CDT_KuroBulletData_XCZ.CDT_KuroBulletData_XCZ";
+}(exports.SurvivorsRogueSubModel = SurvivorsRogueSubModel).SkillDtPath = "/Game/Aki/Data/SimpleCombat/2_7XingCunZhe/Player/DT_KscSkill.DT_KscSkill", SurvivorsRogueSubModel.EntityDtPath = "/Game/Aki/Data/SimpleCombat/2_7XingCunZhe/Player/DT_KscEntity.DT_KscEntity", SurvivorsRogueSubModel.BulletDtPath = "/Game/Aki/Data/SimpleCombat/2_7XingCunZhe/CDT_KuroBulletData_XCZ_New.CDT_KuroBulletData_XCZ_New";
 //# sourceMappingURL=SurvivorsRogueSubModel.js.map

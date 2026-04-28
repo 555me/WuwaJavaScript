@@ -28,6 +28,12 @@ class DangoBroadcast {
     get AdvanceStageChampText() {
         return this.advancestagechamptext()
     }
+    get ShowMatchText() {
+        return this.showmatchtext()
+    }
+    get ShowMatchChampText() {
+        return this.showmatchchamptext()
+    }
     get FinalStageCheerText1() {
         return this.finalstagecheertext1()
     }
@@ -77,18 +83,28 @@ class DangoBroadcast {
             e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    finalstagecheertext1(t) {
+    showmatchtext(t) {
         var e = this.J7.__offset(this.z7, 18),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    finalstagecheertext2(t) {
+    showmatchchamptext(t) {
         var e = this.J7.__offset(this.z7, 20),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    finalstagechamptext(t) {
+    finalstagecheertext1(t) {
         var e = this.J7.__offset(this.z7, 22),
+            e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    finalstagecheertext2(t) {
+        var e = this.J7.__offset(this.z7, 24),
+            e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    finalstagechamptext(t) {
+        var e = this.J7.__offset(this.z7, 26),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }

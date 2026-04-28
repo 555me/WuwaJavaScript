@@ -13,7 +13,7 @@ class NpcPlayMontageAction extends GameplayAction_1.GameplayAction {
     }
     OnExecuteAction() {
         var t, e, i = this.H4f;
-        i?.IsValid() && (t = this.sDe)?.IsInit && (t = t.Entity.GetComponent(49)) ? (e = this.IsLoopInner, t.PlayPerformMontage(2, {
+        i?.IsValid() && (t = this.sDe)?.IsInit && (t = t.Entity.GetComponent(51)) ? (e = this.IsLoopInner, t.PlayPerformMontage(2, {
             MontageAsset: i,
             IsLoop: e
         }, void 0, e ? void 0 : () => {
@@ -24,7 +24,7 @@ class NpcPlayMontageAction extends GameplayAction_1.GameplayAction {
     }
     OnInterruptAction() {
         var t, e;
-        this.uMg && (t = this.H4f)?.IsValid() && (e = this.sDe)?.IsInit && (e = e.Entity.GetComponent(49)) && e.StopPerformMontage(2, {
+        this.uMg && (t = this.H4f)?.IsValid() && (e = this.sDe)?.IsInit && (e = e.Entity.GetComponent(51)) && e.StopPerformMontage(2, {
             Method: 0,
             Montage: t,
             BlendOutTime: .1

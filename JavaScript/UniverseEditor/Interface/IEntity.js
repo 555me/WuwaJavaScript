@@ -253,13 +253,13 @@ exports.entityDetailsAki = {
         Components: ["BaseInfoComponent", "SplineComponent"]
     },
     Item: {
-        Category: "",
+        Category: "场景交互物类",
         Owner: 0,
         Status: "",
         Description: "",
         EntityLogic: "Item",
-        EntityType: "Item",
-        Components: ["BaseInfoComponent", "ModelComponent", "InteractComponent", "AdsorbComponent", "RewardComponent"]
+        EntityType: "普通物件(Item)",
+        Components: ["BaseInfoComponent", "ModelComponent", "InteractComponent"]
     },
     Drop: {
         Category: "场景交互物类",
@@ -658,7 +658,7 @@ exports.entityDetailsAki = {
         Owner: 3,
         Status: "可使用",
         Description: "该类型为幻象宝箱专用，靠近后触发器触发自动展开为常态，再由玩家交互领取奖励",
-        EntityType: "幻象宝箱(TreasureBox)",
+        EntityType: "幻象宝箱(VisionTreasureBox)",
         EntityLogic: "Item",
         Components: ["BaseInfoComponent", "ModelComponent", "RewardComponent", "TreasureBoxComponent", "InteractComponent", "RangeComponent", "TriggerComponent", "EntityStateComponent", "NearbyTrackingComponent", "SceneItemLifeCycleComponent", "AttachTargetComponent"]
     },
@@ -1687,7 +1687,7 @@ exports.entityDetailsAki = {
         Description: `
 该类型的实体用于便捷配置实体的AoiZ数值，详情点击跳转👉https://kurogame.feishu.cn/wiki/DYLOwjtgliYYbzkEkYzcmL9vn7f`,
         EntityType: "自定义AOI编辑(CustomAoiEditor)",
-        Components: ["BaseInfoComponent", "ModelComponent", "EditCustomAoiComponent"]
+        Components: ["BaseInfoComponent", "EditCustomAoiComponent"]
     },
     CombinedVisibleGroup: {
         Category: "",
@@ -1733,7 +1733,17 @@ exports.entityDetailsAki = {
         Description: "带触发器的场景子弹，支持移动旋转",
         EntityType: "场景子弹触发器(SceneBulletTrigger)",
         EntityLogic: "Item",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "SceneItemAttributeComponent", "TriggerComponent", "RangeComponent", "SceneItemMovementComponent", "RotatorComponent2", "SceneBulletComponent", "SceneItemLifeCycleComponent", "ConditionListenerComponent", "ClientConditionListenerComponent", "HitComponent", "AttachTargetComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "DestructibleItem", "SceneItemAttributeComponent", "TriggerComponent", "ClientTriggerComponent", "RangeComponent", "SceneItemMovementComponent", "RotatorComponent2", "SceneBulletComponent", "SceneItemLifeCycleComponent", "ConditionListenerComponent", "ClientConditionListenerComponent", "HitComponent", "AttachTargetComponent"],
+        DefaultDisabledComponents: ["ClientTriggerComponent", "DestructibleItem"]
+    },
+    DestructibleListenerSceneBullet: {
+        Category: "机关玩法类",
+        Owner: 11,
+        Status: "可使用",
+        Description: "带监听器和触发器的场景子弹，支持破坏",
+        EntityType: "可破坏监听器场景子弹(DestructibleListenerSceneBullet)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "DestructibleItem", "SceneItemAttributeComponent", "TriggerComponent", "ClientTriggerComponent", "RangeComponent", "SceneItemMovementComponent", "SceneBulletComponent", "SceneItemLifeCycleComponent", "ConditionListenerComponent", "ClientConditionListenerComponent"]
     },
     TurntableController: {
         Category: "机关玩法类",
@@ -2733,7 +2743,79 @@ exports.entityDetailsAki = {
         Description: "3.3解冻玩法的雕像机关，根据镜像旋转的朝向解冻",
         EntityType: "解冻玩法雕像(OrientationUnlockStatue)",
         EntityLogic: "Item",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ProceduralVisualComponent", "ClientConditionListenerComponent", "SceneItemLifeCycleComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ProceduralVisualComponent", "RotatorComponent2", "ConditionListenerComponent", "ClientConditionListenerComponent", "SceneItemLifeCycleComponent", "SceneItemMovementComponent"]
+    },
+    FlowerPollutionManager: {
+        Category: "机关玩法类",
+        Owner: 11,
+        Status: "开发中",
+        Description: "3.3污染植物玩法用",
+        EntityType: "污染植物中心管理器(FlowerPollutionManager)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "FlowerPollutionComponent"]
+    },
+    QuickHack: {
+        Category: "机关玩法类",
+        Owner: 12,
+        Status: "开发中",
+        Description: "3.4快速骇入机关，骇入成功后执行相应行为",
+        EntityType: "快速骇入机关(QuickHack)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "QuickHackComponent"]
+    },
+    DollGrabMachine: {
+        Category: "机关玩法类",
+        Owner: 4,
+        Status: "开发中",
+        Description: "3.5夹娃娃机功能",
+        EntityType: "夹娃娃机(DollGrabMachine)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "DollGrabMachineComponent"]
+    },
+    DollGrabShowcase: {
+        Category: "机关玩法类",
+        Owner: 4,
+        Status: "开发中",
+        Description: "3.5娃娃机展示柜功能",
+        EntityType: "娃娃机展示柜(DollGrabShowcase)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "DollGrabShowcaseComponent"]
+    },
+    WuWaGoEntity: {
+        Category: "机关玩法类",
+        Owner: 15,
+        Status: "开发中",
+        Description: "3.5鸣潮Go机关",
+        EntityType: "鸣潮Go机关(WuWaGoEntity)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "WuWaGoComponent", "InteractComponent", "RangeComponent", "TriggerComponent", "SceneItemMovementComponent"]
+    },
+    DragActorPlayEntity: {
+        Category: "机关玩法类",
+        Owner: 16,
+        Status: "开发中",
+        Description: "3.5拖动场景物件玩法机关",
+        EntityType: "拖动场景物件机关(DragActorPlayEntity)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "DragActorPlayComponent", "InteractComponent", "ConditionListenerComponent"]
+    },
+    PathDrivenActorSpawner: {
+        Category: "机关玩法类",
+        Owner: 17,
+        Status: "开发中",
+        Description: "动态生成Actor，并按照预设模式移动",
+        EntityType: "路径驱动Actor生成器(PathDrivenActorSpawner)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "PathDrivenActorSpawnerComponent"]
+    },
+    SwordRiderRail: {
+        Category: "御剑飞行滑轨",
+        Owner: 20,
+        Status: "开发中",
+        Description: "御剑飞行滑轨，用于实现御剑飞行玩法",
+        EntityLogic: "Item",
+        EntityType: "御剑飞行滑轨(SwordRiderRail)",
+        Components: ["BaseInfoComponent", "ModelComponent", "SlideRailComponent"]
     }
 }, exports.entityDetails = {
     ...exports.entityDetailsUe5,

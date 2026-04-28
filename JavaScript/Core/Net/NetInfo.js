@@ -23,16 +23,16 @@ class NetInfo {
         NetInfo.svu = t
     }
     static get UdpHosts() {
-        return NetInfo._pC
+        return NetInfo.zIC
     }
     static set UdpHosts(t) {
-        NetInfo._pC = t
+        NetInfo.zIC = t
     }
     static get TcpHosts() {
-        return NetInfo.upC
+        return NetInfo.JIC
     }
     static set TcpHosts(t) {
-        NetInfo.upC = t
+        NetInfo.JIC = t
     }
     static get DeviceId() {
         return NetInfo.hvu
@@ -58,5 +58,5 @@ class NetInfo {
     static set DisableCrc(t) {
         this.TGd = t
     }
-}(exports.NetInfo = NetInfo).iY = 0, NetInfo.CEi = void 0, NetInfo.svu = void 0, NetInfo._pC = void 0, NetInfo.upC = void 0, NetInfo.hvu = void 0, NetInfo._vu = 0, NetInfo.uvu = 0, NetInfo.TGd = !1, NetInfo.TcpMaxRetry = 1;
+}(exports.NetInfo = NetInfo).iY = 0, NetInfo.CEi = void 0, NetInfo.svu = void 0, NetInfo.zIC = void 0, NetInfo.JIC = void 0, NetInfo.hvu = void 0, NetInfo._vu = 0, NetInfo.uvu = 0, NetInfo.TGd = !1, NetInfo.TcpMaxRetry = 1;
 //# sourceMappingURL=NetInfo.js.map

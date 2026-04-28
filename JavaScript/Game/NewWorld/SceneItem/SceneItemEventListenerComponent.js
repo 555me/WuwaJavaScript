@@ -51,7 +51,7 @@ let SceneItemEventListenerComponent = SceneItemEventListenerComponent_1 = class 
                     }
                     this.Xjc.set(r.SeqPath, i), this.Jjc.set(r.SeqGuid, n)
                 }
-        this.Xte = this.Entity.GetComponent(209), this.n$t = this.Entity.GetComponent(1), this.u1t = this.Entity.GetComponent(0);
+        this.Xte = this.Entity.GetComponent(211), this.n$t = this.Entity.GetComponent(1), this.u1t = this.Entity.GetComponent(0);
         e = this.u1t?.ComponentDataMap.get(SERVER_DATA)?.BXc;
         return e && (this.RYc = MathUtils_1.MathUtils.LongToBigInt(e._Vn)), !0
     }
@@ -175,5 +175,5 @@ let SceneItemEventListenerComponent = SceneItemEventListenerComponent_1 = class 
         ControllerHolder_1.ControllerHolder.BulletController.DestroyBullet(e, !1)
     }
 };
-SceneItemEventListenerComponent = SceneItemEventListenerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(328)], SceneItemEventListenerComponent), exports.SceneItemEventListenerComponent = SceneItemEventListenerComponent;
+SceneItemEventListenerComponent = SceneItemEventListenerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(332)], SceneItemEventListenerComponent), exports.SceneItemEventListenerComponent = SceneItemEventListenerComponent;
 //# sourceMappingURL=SceneItemEventListenerComponent.js.map

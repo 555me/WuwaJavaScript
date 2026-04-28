@@ -27,7 +27,7 @@ class ConcertoResponseItem extends BattleVisibleChildView_1.BattleVisibleChildVi
         ]
     }
     Initialize(t) {
-        super.Initialize(t), this.InitChildType(43), this.Ore()
+        super.Initialize(t), this.InitChildType(44), this.Ore()
     }
     OnBeforeDestroy() {
         this.Refresh(void 0)

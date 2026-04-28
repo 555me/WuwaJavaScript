@@ -2,18 +2,25 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.InteractReleaseComponent = void 0;
-const UiNavigationNewController_1 = require("../New/UiNavigationNewController"),
+const ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     HotKeyComponent_1 = require("./HotKeyComponent");
 class InteractReleaseComponent extends HotKeyComponent_1.HotKeyComponent {
+    constructor() {
+        super(...arguments), this.xcp = void 0
+    }
     OnPress(e) {
-        UiNavigationNewController_1.UiNavigationNewController.Interact(!0, e.Id)
+        this.xcp = ControllerHolder_1.ControllerHolder.UiNavigationNewController.GetCurrentNavigationFocusListener(), ControllerHolder_1.ControllerHolder.UiNavigationNewController.Interact(!0, e.Id)
     }
     OnRelease(e) {
-        UiNavigationNewController_1.UiNavigationNewController.Interact(!1, e.Id)
+        ControllerHolder_1.ControllerHolder.UiNavigationNewController.InteractRelease(e.Id, this.xcp), this.xcp = void 0
     }
     OnRefreshSelfHotKeyState(e) {
         e = e.GetFocusListener();
         this.SetVisibleMode(2, void 0 !== e)
+    }
+    HandleLogicAfterRefresh(e) {
+        e = e.GetFocusListener();
+        this.xcp && this.xcp !== e && this.OnRelease(this.GetHotKeyConfig())
     }
     OnRefreshHotKeyText(e) {
         e = e.GetFocusListener()?.GetTextChangeComponent();

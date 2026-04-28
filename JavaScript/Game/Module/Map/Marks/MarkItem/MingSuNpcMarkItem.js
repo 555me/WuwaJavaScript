@@ -7,8 +7,8 @@ const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     MingSuNpcMarkItemView_1 = require("../MarkItemView/MingSuNpcMarkItemView"),
     ConfigMarkItem_1 = require("./ConfigMarkItem");
 class MingSuNpcMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
-    constructor(e, r, t, a, i, n = 1) {
-        super(e, r, t, a, i, n), this.InnerView = void 0
+    constructor(e, r, a, t, n, i = 1) {
+        super(e, r, a, t, n, i), this.InnerView = void 0
     }
     GetMarkItemViewType() {
         return 17
@@ -24,6 +24,13 @@ class MingSuNpcMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
             r = e.RelativeType;
         if (1 === r && 5 === this.MarkConfig.RelativeSubType) return r = e.RelativeId, 4 === ModelManager_1.ModelManager.MingSuModel.GetDarkCoastDeliveryDataByLevelPlayId(r).GetDarkCoastDeliveryGuardState();
         return !1
+    }
+    InitIcon() {
+        this.UpdateIconPath()
+    }
+    UpdateIconPath() {
+        var e;
+        11 !== this.MarkConfig.RelativeSubType ? this.IconPath = this.MarkConfig.LockMarkPic : (e = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender(), this.IconPath = 1 === e ? ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_IconMapNpc009") : ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_IconMapNpc010"))
     }
 }
 exports.MingSuNpcMarkItem = MingSuNpcMarkItem;

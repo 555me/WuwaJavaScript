@@ -25,7 +25,7 @@ let SceneItemTimeScaleComponent = class SceneItemTimeScaleComponent extends Pawn
         return !!super.OnInit() && (this.EIe = this.Entity.GetComponent(0), !0)
     }
     OnStart() {
-        return !!super.OnStart() && (this.TimeScaleList.Empty && this.SetTimeScaleTicking(!1, "[SceneItemTimeScaleComponent] OnStart, 初始关闭时间缩放"), this.Xte = this.Entity.GetComponent(209), !0)
+        return !!super.OnStart() && (this.TimeScaleList.Empty && this.SetTimeScaleTicking(!1, "[SceneItemTimeScaleComponent] OnStart, 初始关闭时间缩放"), this.Xte = this.Entity.GetComponent(211), !0)
     }
     SetTimeScaleTicking(e, t) {
         e && void 0 !== this.DisableHandle ? this.Enable(this.DisableHandle, t ?? "[SceneItemTimeScaleComponent] 开启Tick") && (this.DisableHandle = void 0) : e || void 0 !== this.DisableHandle || (this.DisableHandle = this.Disable(t ?? "[SceneItemTimeScaleComponent] 关闭Tick"), this.bla())
@@ -45,7 +45,7 @@ let SceneItemTimeScaleComponent = class SceneItemTimeScaleComponent extends Pawn
         }
         this.FreezeTimeScaleInternal = t;
         var o = this.GetTopForeverTimeScale();
-        t *= o, i *= o, t !== this.TimeScaleInternal && (this.bla(), s && 1 !== t && this.Xte?.AddTag(1 < t ? upsizeTag : downsizeTag), this.TimeScaleInternal = t, this.Entity.SetTimeDilation(this.TimeDilation)), i *= this.TimeDilation * (ModelManager_1.ModelManager.CharacterModel?.SelfCenteredTimeDilation ?? 1), this.Entity.GetComponent(215)?.UpdateAkFinalTimeScale(i), this.TimeScaleList.Empty && this.SetTimeScaleTicking(!1, "[PawnTimeScaleComponent] 时间缩放结束")
+        t *= o, i *= o, t !== this.TimeScaleInternal && (this.bla(), s && 1 !== t && this.Xte?.AddTag(1 < t ? upsizeTag : downsizeTag), this.TimeScaleInternal = t, this.Entity.SetTimeDilation(this.TimeDilation)), i *= this.TimeDilation * (ModelManager_1.ModelManager.CharacterModel?.SelfCenteredTimeDilation ?? 1), this.Entity.GetComponent(217)?.UpdateAkFinalTimeScale(i), this.TimeScaleList.Empty && this.SetTimeScaleTicking(!1, "[PawnTimeScaleComponent] 时间缩放结束")
     }
     SetTimeScale(e, t, i, s, n, o = !1) {
         e = super.SetTimeScale(e, t, i, s, n, o);
@@ -67,10 +67,10 @@ let SceneItemTimeScaleComponent = class SceneItemTimeScaleComponent extends Pawn
     OnChangeTimeDilation(t) {
         if (super.OnChangeTimeDilation(t), this.EIe && LevelGeneralNetworks_1.LevelGeneralNetworks.CheckEntityCanPushTimeDilation(this.EIe.GetEntityTimeScaleModifyStrategy())) {
             let e = this.CurrentTimeScale * t;
-            t = this.Entity.GetComponent(315);
+            t = this.Entity.GetComponent(319);
             t && 0 !== t?.ExtraTimeDilationInSelfCenteredMode && (e /= t.ExtraTimeDilationInSelfCenteredMode), LevelGeneralNetworks_1.LevelGeneralNetworks.PushEntityTimeDilation(this.EIe.GetCreatureDataId(), e)
         }
     }
 };
-SceneItemTimeScaleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(217)], SceneItemTimeScaleComponent), exports.SceneItemTimeScaleComponent = SceneItemTimeScaleComponent;
+SceneItemTimeScaleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(219)], SceneItemTimeScaleComponent), exports.SceneItemTimeScaleComponent = SceneItemTimeScaleComponent;
 //# sourceMappingURL=SceneItemTimeScaleComponent.js.map

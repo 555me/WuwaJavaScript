@@ -30,8 +30,8 @@ class SpringMonorRewardView extends UiTickViewBase_1.UiTickViewBase {
             this.fVl = e, this.B7t?.SelectGridProxy(e), this.apg(!1)
         }, this.Ffm = () => {
             var e = new SpringManorRewardQuestItem_1.SpringManorRewardQuestItem;
-            return e.SetReceiveClickCallback(this.hpg), e.OnSkipClick = this.S4g, e
-        }, this.S4g = e => {
+            return e.SetReceiveClickCallback(this.hpg), e.OnSkipClick = this.G4g, e
+        }, this.G4g = e => {
             2 === e && this.CloseMe()
         }, this.hpg = () => {
             ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController.RequestTaskRewardReceive(this.fVl, this.Og)

@@ -49,8 +49,8 @@ class ActivityNewPlayerSupportTrialRoleView extends UiViewBase_1.UiViewBase {
             this.zgg || ModelManager_1.ModelManager.TrialRoleModel.CheckCanOperateTrialRole() && (this.hNf?.CanUpgrade() ?? !1) && (e = this.hNf?.TrialRoleId) && this.yil.GetRequestTrialRoleLvUpFunc()?.(e)
         }, this.vOf = () => {
             var e;
-            this.zgg || ModelManager_1.ModelManager.TrialRoleModel.CheckCanOperateTrialRole() && (e = this.hNf?.TrialRoleId) && this.yil.GetRequestSetCurUseTrialRoleFunc()?.(e, this._4g)
-        }, this._4g = e => {
+            this.zgg || ModelManager_1.ModelManager.TrialRoleModel.CheckCanOperateTrialRole() && (e = this.hNf?.TrialRoleId) && this.yil.GetRequestSetCurUseTrialRoleFunc()?.(e, this.L4g)
+        }, this.L4g = e => {
             var i = this.hNf.TrialRoleId;
             (ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationData?.GetRoleIdList ?? []).includes(i) || ControllerHolder_1.ControllerHolder.ConfirmBoxController.CheckIsConfirmBoxOpen() || ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(426)).FunctionMap.set(2, () => {
                 ControllerHolder_1.ControllerHolder.EditFormationController.OpenEditFormationView()

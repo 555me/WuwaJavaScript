@@ -38,14 +38,14 @@ let CharacterKiteComponent = class CharacterKiteComponent extends EntityComponen
         }
     }
     static get Dependencies() {
-        return [189]
+        return [191]
     }
     KiteMove(t) {
         var e, i;
-        ModelManager_1.ModelManager.SeamlessTravelModel?.GetIsKeepingCurrentMovementMode() || ModelManager_1.ModelManager.TeleportModel?.GetIsKeepingCurrentMovementMode() ? (this.znr.DeepCopy(this.Gce.ActorComp.ActorLocationProxy), this.G91 = 0, this.Nau = 0) : this.Die?.Valid && this.Nul === this.Die.SplineMoveEndCount ? (Vector_1.Vector.DistSquared(this.znr, this.Gce.ActorComp.ActorLocationProxy) < BLOCK_DIST_THRESHOLD_SQUARED ? (this.G91 > KITE_MAX_BLOCK && ++this.Nau >= KITE_BLOCK_COUNT && (this.Entity.GetComponent(107)?.SetIsHookEndByInterrupt(!0), this.Gce?.ActorComp?.Actor.KuroSetMovementMode({
+        ModelManager_1.ModelManager.SeamlessTravelModel?.GetIsKeepingCurrentMovementMode() || ModelManager_1.ModelManager.TeleportModel?.GetIsKeepingCurrentMovementMode() ? (this.znr.DeepCopy(this.Gce.ActorComp.ActorLocationProxy), this.G91 = 0, this.Nau = 0) : this.Die?.Valid && this.Nul === this.Die.SplineMoveEndCount ? (Vector_1.Vector.DistSquared(this.znr, this.Gce.ActorComp.ActorLocationProxy) < BLOCK_DIST_THRESHOLD_SQUARED ? (this.G91 > KITE_MAX_BLOCK && ++this.Nau >= KITE_BLOCK_COUNT && (this.Entity.GetComponent(109)?.SetIsHookEndByInterrupt(!0), this.Gce?.ActorComp?.Actor.KuroSetMovementMode({
             Mode: 3,
             Context: "[CharacterKiteComponent.KiteMove.Block]"
-        })), this.G91 += t) : (this.znr.DeepCopy(this.Gce.ActorComp.ActorLocationProxy), this.G91 = 0, this.Nau = 0), e = UE.KismetMathLibrary.WD_WorldToLocal(GlobalData_1.GlobalData.World, this.M1l.ToUeVector()), i = UE.KismetMathLibrary.WD_WorldToLocal(GlobalData_1.GlobalData.World, this.Die.HookLocation.ToUeVector()), UE.KuroMovementBPLibrary.KuroKite(t, this.Gce.CharacterMovement, e, i, KITE_MIN_ACCEL_DIST, KITE_MAX_ACCEL_DIST, KITE_MIN_ACCEL, KITE_MAX_ACCEL, KITE_FRICTION, this.S1l, KITE_FACING_LERP_SPEED, KITE_FACING_LERP_RATE), this.M1l.DeepCopy(this.Die.HookLocation)) : (this.Cgl !== this.Die?.SplineMoveBrokenCount && this.Entity.GetComponent(107)?.SetIsHookEndByInterrupt(!0), this.Gce?.ActorComp?.Actor.KuroSetMovementMode({
+        })), this.G91 += t) : (this.znr.DeepCopy(this.Gce.ActorComp.ActorLocationProxy), this.G91 = 0, this.Nau = 0), e = UE.KismetMathLibrary.WD_WorldToLocal(GlobalData_1.GlobalData.World, this.M1l.ToUeVector()), i = UE.KismetMathLibrary.WD_WorldToLocal(GlobalData_1.GlobalData.World, this.Die.HookLocation.ToUeVector()), UE.KuroMovementBPLibrary.KuroKite(t, this.Gce.CharacterMovement, e, i, KITE_MIN_ACCEL_DIST, KITE_MAX_ACCEL_DIST, KITE_MIN_ACCEL, KITE_MAX_ACCEL, KITE_FRICTION, this.S1l, KITE_FACING_LERP_SPEED, KITE_FACING_LERP_RATE), this.M1l.DeepCopy(this.Die.HookLocation)) : (this.Cgl !== this.Die?.SplineMoveBrokenCount && this.Entity.GetComponent(109)?.SetIsHookEndByInterrupt(!0), this.Gce?.ActorComp?.Actor.KuroSetMovementMode({
             Mode: 3,
             Context: "[CharacterKiteComponent.KiteMove.End]"
         }))
@@ -54,7 +54,7 @@ let CharacterKiteComponent = class CharacterKiteComponent extends EntityComponen
         return !0
     }
     OnStart() {
-        return this.Gce = this.Entity.GetComponent(189), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.OnMoveStateChanged), !0
+        return this.Gce = this.Entity.GetComponent(191), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.OnMoveStateChanged), !0
     }
     OnEnd() {
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.OnMoveStateChanged), !0
@@ -67,5 +67,5 @@ let CharacterKiteComponent = class CharacterKiteComponent extends EntityComponen
         }), this.M1l.DeepCopy(this.Die.HookLocation), this.G91 = 0, this.znr.DeepCopy(this.Gce.ActorComp.ActorLocationProxy), 0))
     }
 };
-CharacterKiteComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(41)], CharacterKiteComponent), exports.CharacterKiteComponent = CharacterKiteComponent;
+CharacterKiteComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(43)], CharacterKiteComponent), exports.CharacterKiteComponent = CharacterKiteComponent;
 //# sourceMappingURL=CharacterKiteComponent.js.map

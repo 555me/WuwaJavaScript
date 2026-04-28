@@ -16,13 +16,19 @@ const MultiTextLang_1 = require("../../../../../Core/Define/ConfigQuery/MultiTex
 class QuestPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayoutA {
     constructor() {
         super(...arguments), this.sOe = void 0, this.Wno = void 0, this.Fno = !1, this.FRe = 0, this.Z2o = 0, this.u2o = void 0, this.eFo = void 0, this.tFo = void 0, this.OnTrackBtnClick = () => {
-            this.CheckAndShowCrossMapTips(this.u2o), 0 !== this.Z2o ? QuestController_1.QuestNewController.RequestTrackQuest(this.FRe, !this.Fno, 1, 0, () => {
-                this.Zno(), this.Close()
-            }) : (MapController_1.MapController.RequestTrackMapMark({
+            this.CheckAndShowCrossMapTips(this.u2o);
+            var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(this.u2o?.InstanceDungeonId ?? 0);
+            if (0 !== this.Z2o) {
+                let e = this.FRe;
+                t = t?.RelatedQuestId ?? 0;
+                0 !== t && (e = t), QuestController_1.QuestNewController.RequestTrackQuest(e, !this.Fno, 1, 0, () => {
+                    this.Zno(), this.Close()
+                })
+            } else MapController_1.MapController.RequestTrackMapMark({
                 MarkType: 12,
                 MarkId: this.u2o.MarkId,
                 Track: !this.Fno
-            }), this.Fno = !this.Fno, this.Close())
+            }), this.Fno = !this.Fno, this.Close()
         }
     }
     GetResourceId() {
@@ -54,8 +60,12 @@ class QuestPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayoutA
         if (void 0 !== e) return e
     }
     iFo() {
-        var e = ModelManager_1.ModelManager.QuestNewModel;
-        this.GetText(1).SetText(e.GetQuestName(this.FRe)), this.GetText(4).SetText(e.GetQuestDetails(this.FRe)), 0 === this.Z2o ? this.eFo.SetActive(!1) : (this.eFo.SetActive(!0), this.oFo(this.FRe, this.Z2o), this.rso())
+        var e = ModelManager_1.ModelManager.QuestNewModel,
+            t = e.GetQuest(this.FRe),
+            i = e.GetQuestName(this.FRe),
+            r = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(this.u2o?.InstanceDungeonId ?? 0),
+            r = e.GetQuestConfig(r?.RelatedQuestId ?? 0);
+        t && i ? (this.GetText(1).SetText(i), this.GetText(4).SetText(e.GetQuestDetails(this.FRe))) : r ? (this.GetText(1).ShowTextNew(r.TidName), this.GetText(4).ShowTextNew(r.TidDesc)) : (this.GetText(1).SetText(e.GetQuestNameFromConfig(this.FRe)), this.GetText(4).SetText(e.GetQuestDetailsFromConfig(this.FRe))), 0 === this.Z2o ? this.eFo.SetUiActive(!1) : (this.eFo.SetUiActive(!0), this.oFo(this.FRe, this.Z2o), this.rso())
     }
     oFo(e, t) {
         var e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
@@ -63,11 +73,12 @@ class QuestPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayoutA
     }
     rso() {
         this.Wno.length = 0;
-        var e = ModelManager_1.ModelManager.QuestNewModel.GetDisplayRewardCommonInfo(this.FRe);
+        var e = ModelManager_1.ModelManager.QuestNewModel,
+            e = e.GetDisplayRewardCommonInfo(this.FRe) ?? e.GetDisplayRewardCommonInfoFromQuestConfig(this.FRe);
         e ? (this.Wno = e, this.GetVerticalLayout(7).RootUIComp.SetUIActive(!0), this.eFo.RebuildRewardsByData(this.Wno)) : this.GetVerticalLayout(7).RootUIComp.SetUIActive(!1)
     }
     Zno() {
-        0 !== this.Z2o ? this.Fno = ModelManager_1.ModelManager.QuestNewModel.IsTrackingQuest(this.FRe) : (e = this.u2o.MarkId, t = ModelManager_1.ModelManager.MapModel.GetCurTrackMark(), this.Fno = !!t && t.MarkId === e);
+        0 !== this.Z2o ? (e = (ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(this.u2o?.InstanceDungeonId ?? 0))?.RelatedQuestId ?? 0, this.Fno = 0 !== e ? ModelManager_1.ModelManager.QuestNewModel.IsTrackingQuest(e) : ModelManager_1.ModelManager.QuestNewModel.IsTrackingQuest(this.FRe)) : (e = this.u2o.MarkId, t = ModelManager_1.ModelManager.MapModel.GetCurTrackMark(), this.Fno = !!t && t.MarkId === e);
         var e, t = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById(this.Fno ? "InstanceDungeonEntranceCancelTrack" : "InstanceDungeonEntranceTrack");
         this.LayoutContext?.SetConfirmBtnText(t), this.TrackBtn.SetLocalText(this.Fno ? "InstanceDungeonEntranceCancelTrack" : "InstanceDungeonEntranceTrack")
     }

@@ -19,7 +19,7 @@ let SafetyLocationComponent = SafetyLocationComponent_1 = class SafetyLocationCo
     constructor() {
         super(...arguments), this.R0n = void 0, this.Rya = !1, this.Aya = t => {
             this.Rya = t;
-            var e = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(105);
+            var e = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(107);
             e && (t ? e.AddSafetyLocationConfig(this.Entity, this.R0n) : e.RemoveSafetyLocationConfig(this.Entity))
         }
     }
@@ -34,5 +34,5 @@ let SafetyLocationComponent = SafetyLocationComponent_1 = class SafetyLocationCo
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal, this.Aya), this.Rya && this.Aya(!1), !0
     }
 };
-SafetyLocationComponent = SafetyLocationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(278)], SafetyLocationComponent), exports.SafetyLocationComponent = SafetyLocationComponent;
+SafetyLocationComponent = SafetyLocationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(282)], SafetyLocationComponent), exports.SafetyLocationComponent = SafetyLocationComponent;
 //# sourceMappingURL=SafetyLocationComponent.js.map

@@ -75,7 +75,7 @@ class LevelEventCharacterMove extends LevelGeneralBase_1.LevelEventBase {
     }
     tDe() {
         if (this.YLe = !0, this.$Le = ModelManager_1.ModelManager.CharacterModel?.GetHandleByEntity(Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()), !this.$Le?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventCharacterMove] 找不到玩家目标"), !1;
-        var e = this.$Le.Entity.GetComponent(189);
+        var e = this.$Le.Entity.GetComponent(191);
         if (e.IsMovingToLocation() && e.MoveToLocationEnd(1), LevelEventCharacterMove.rDe(!1), this.IsAsync) {
             const t = this.$Le,
                 r = this.zLe;
@@ -87,7 +87,7 @@ class LevelEventCharacterMove extends LevelGeneralBase_1.LevelEventBase {
     }
     iDe() {
         if (!this.$Le?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventCharacterMove] 找不到有效目标实体"), !1;
-        var e = this.$Le.Entity.GetComponent(48);
+        var e = this.$Le.Entity.GetComponent(50);
         if (!this.$Le.Entity.GetComponent(0)?.IsCharacter() || !e) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventCharacterMove] 目标实体非可移动角色"), !1;
         if (this.$Le.Entity.Id === Global_1.Global.BaseCharacter?.GetEntityIdNoBlueprint()) return this.tDe();
         if (e.IsMovingToLocation() && e.MoveToLocationEnd(1), this.IsAsync) {
@@ -104,7 +104,7 @@ class LevelEventCharacterMove extends LevelGeneralBase_1.LevelEventBase {
     }
     static rDe(e) {
         var t, r, i, a, o, n = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint();
-        n?.Valid && (t = n.GetComponent(186), r = n.GetComponent(43), i = n.GetComponent(3), a = n.GetComponent(67), o = n.GetComponent(218), n = n.GetComponent(189), e ? (n?.StopMove(!1), n?.ResetMaxSpeed(t?.MoveState), i?.ClearInput(), a?.ClearMoveVectorCache(), a?.SetActive(!0), o?.RemoveTag(-1697149502), o?.RemoveTag(-541178966), o?.RemoveTag(-542518289), o?.RemoveTag(-2140742267), o?.RemoveTag(-1013832153)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, "LevelEventCharacterMove"), t?.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection && t?.ExitAimStatus(), r?.CurrentSkill && r.EndOwnerAndFollowSkills(), i?.ClearInput(), a?.ClearMoveVectorCache(), a?.SetActive(!1), o?.AddTag(-1697149502), o?.AddTag(-541178966), o?.AddTag(-542518289), o?.AddTag(-2140742267), o?.AddTag(-1013832153)), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag())
+        n?.Valid && (t = n.GetComponent(188), r = n.GetComponent(45), i = n.GetComponent(3), a = n.GetComponent(69), o = n.GetComponent(220), n = n.GetComponent(191), e ? (n?.StopMove(!1), n?.ResetMaxSpeed(t?.MoveState), i?.ClearInput(), a?.ClearMoveVectorCache(), a?.SetActive(!0), o?.RemoveTag(-1697149502), o?.RemoveTag(-541178966), o?.RemoveTag(-542518289), o?.RemoveTag(-2140742267), o?.RemoveTag(-1013832153)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, "LevelEventCharacterMove"), t?.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection && t?.ExitAimStatus(), r?.CurrentSkill && r.EndOwnerAndFollowSkills(), i?.ClearInput(), a?.ClearMoveVectorCache(), a?.SetActive(!1), o?.AddTag(-1697149502), o?.AddTag(-541178966), o?.AddTag(-542518289), o?.AddTag(-2140742267), o?.AddTag(-1013832153)), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag())
     }
 }(exports.LevelEventCharacterMove = LevelEventCharacterMove).eDe = (e, t, r, i, a) => {
     1 !== e ? (e = t?.Entity?.GetComponent(3), r ? ControllerHolder_1.ControllerHolder.TeleportController.TeleportToPositionNoLoading(i.ToUeVector(), e?.ActorRotation, "[LevelEventCharacterMove] 移动失败或超时，传送到目标位置").finally(() => {

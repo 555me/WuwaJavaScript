@@ -38,11 +38,11 @@ class LevelEventVehicleSprint extends LevelGeneralBase_1.LevelEventBase {
         }
     }
     guc() {
-        if (Global_1.Global.BaseCharacter) return Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(243)?.VehicleEntity
+        if (Global_1.Global.BaseCharacter) return Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(245)?.VehicleEntity
     }
     vuc() {
         if (this.Jh) {
-            var e = this.Jh?.GetComponent(247);
+            var e = this.Jh?.GetComponent(249);
             if (e) switch (e.VehicleType) {
                 case "Gongduola":
                 case "FishingBoat":

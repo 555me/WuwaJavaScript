@@ -14,9 +14,15 @@ class RacingBetsDangoOrderItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e) {
-        var r = DangoManager_1.DangoManager.GetDangoData(e.Kz_),
-            r = (this.SetTextureShowUntilLoaded(r.Icon, this.GetTexture(0)), ConfigManager_1.ConfigManager.DangoConfig.GetDiceById(e.pJ_));
-        this.SetTextureShowUntilLoaded(r.RollDiceBackgroundIcon, this.GetTexture(1))
+        var r = DangoManager_1.DangoManager.GetDangoData(e.Kz_);
+        const a = this.GetTexture(0);
+        this.SetTextureShowUntilLoaded(r.Icon, a, () => {
+            a.SetSizeFromTexture()
+        });
+        r = ConfigManager_1.ConfigManager.DangoConfig.GetDiceById(e.pJ_);
+        this.SetTextureShowUntilLoaded(r.RollDiceBackgroundIcon, this.GetTexture(1), () => {
+            a.SetSizeFromTexture()
+        })
     }
 }
 exports.RacingBetsDangoOrderItem = RacingBetsDangoOrderItem;

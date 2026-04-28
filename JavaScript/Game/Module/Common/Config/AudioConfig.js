@@ -4,17 +4,31 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.AudioConfig = void 0;
 const AudioById_1 = require("../../../../Core/Define/ConfigQuery/AudioById"),
     MapAudioById_1 = require("../../../../Core/Define/ConfigQuery/MapAudioById"),
-    RoleAudioById_1 = require("../../../../Core/Define/ConfigQuery/RoleAudioById"),
+    RoleInfoAudioAll_1 = require("../../../../Core/Define/ConfigQuery/RoleInfoAudioAll"),
+    RoleInfoAudioByRoleId_1 = require("../../../../Core/Define/ConfigQuery/RoleInfoAudioByRoleId"),
+    RoleSkinAudioById_1 = require("../../../../Core/Define/ConfigQuery/RoleSkinAudioById"),
     ConfigBase_1 = require("../../../../Core/Framework/ConfigBase");
 class AudioConfig extends ConfigBase_1.ConfigBase {
-    GetAudioPath(e) {
-        return AudioById_1.configAudioById.GetConfig(e)
+    constructor() {
+        super(...arguments), this.BYC = void 0
     }
-    GetMapConfig(e) {
-        return MapAudioById_1.configMapAudioById.GetConfig(e)
+    GetAudioPath(o) {
+        return AudioById_1.configAudioById.GetConfig(o)
     }
-    GetRoleConfig(e) {
-        return RoleAudioById_1.configRoleAudioById.GetConfig(e)
+    GetMapConfig(o) {
+        return MapAudioById_1.configMapAudioById.GetConfig(o)
+    }
+    GetRoleConfig(o) {
+        return RoleSkinAudioById_1.configRoleSkinAudioById.GetConfig(o)
+    }
+    GetRoleInfoConfig(o) {
+        if (!this.BYC) {
+            this.BYC = [];
+            var e = RoleInfoAudioAll_1.configRoleInfoAudioAll.GetConfigList();
+            if (e)
+                for (const i of e) this.BYC.push(i.RoleId)
+        }
+        if (this.BYC.includes(o)) return RoleInfoAudioByRoleId_1.configRoleInfoAudioByRoleId.GetConfig(o)
     }
 }
 exports.AudioConfig = AudioConfig;

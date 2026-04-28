@@ -16,14 +16,14 @@ const UE = require("ue"),
     PhoneSystemDefine_1 = require("../PhoneSystemDefine");
 class PhoneSystemChatPartnerTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.I1f = void 0, this.T1f = void 0, this.ySf = void 0, this.Nji = void 0, this.b1f = void 0, this.Hea = void 0, this.Epf = (t, e, i) => {
+        super(...arguments), this.I1f = void 0, this.T1f = void 0, this.ySf = void 0, this.Nji = void 0, this.OnSetSelectCallBack = void 0, this.b1f = void 0, this.Hea = void 0, this.Epf = (t, e, i) => {
             this.b1f && this.b1f(e, i)
         }, this.Bpt = t => this.T1f.GetSelectedGridIndex() !== t, this.R1f = () => {
             var t = new TogChatTalkItem;
             return t.SetOnTogClickCallBack(this.Epf), t.SetCanExecuteChange(this.Bpt), t
         }, this.OnClickThisItem = () => {
             this.Nji && this.Nji(this.GridIndex)
-        }
+        }, this.c_u = !0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -48,7 +48,7 @@ class PhoneSystemChatPartnerTabItem extends GridProxyAbstract_1.GridProxyAbstrac
         this.I1f.GetTogglePartner().SetToggleState(e), this.I1f.SetSelected(t)
     }
     OnSelected(t) {
-        this.SetToggleState(!0), this.ExpandChatTabItem()
+        this.SetToggleState(!0), this.ExpandChatTabItem(), this.OnSetSelectCallBack && this.OnSetSelectCallBack()
     }
     OnDeselected(t) {
         this.SetToggleState(!1), this.w1f()
@@ -75,10 +75,10 @@ class PhoneSystemChatPartnerTabItem extends GridProxyAbstract_1.GridProxyAbstrac
         this.Nji = t
     }
     ExpandChatTabItem() {
-        this.T1f?.SetActive(!0), this.Hea?.StopSequenceByKey("Switch_In"), this.Hea?.PlayLevelSequenceByName("Switch_In")
+        this.c_u = !0, this.T1f?.SetActive(!0), this.Hea?.StopSequenceByKey("Switch_In"), this.Hea?.PlayLevelSequenceByName("Switch_In")
     }
     w1f() {
-        this.T1f?.SetActive(!1)
+        this.c_u && (this.T1f?.SetActive(!1), this.c_u = !1)
     }
     RefreshShowChatText(t) {
         t = this.T1f?.GetLayoutItemByKey(t);
@@ -86,6 +86,10 @@ class PhoneSystemChatPartnerTabItem extends GridProxyAbstract_1.GridProxyAbstrac
     }
     GetKey(t, e) {
         return t.ChatPartnerId
+    }
+    SetChangeAlpha(t) {
+        this.I1f.SetChangeAlpha(t);
+        for (const e of this.T1f.GetLayoutItemList()) e.SetChangeAlpha(t)
     }
 }
 exports.PhoneSystemChatPartnerTabItem = PhoneSystemChatPartnerTabItem;
@@ -107,10 +111,14 @@ class TogChatPartner extends UiPanelBase_1.UiPanelBase {
             [5, UE.UIItem],
             [6, UE.UISprite],
             [7, UE.UISprite],
-            [8, UE.UIText]
+            [8, UE.UIText],
+            [9, UE.UIItem]
         ], this.BtnBindInfo = [
             [0, this.A1f]
         ]
+    }
+    SetChangeAlpha(t) {
+        this.GetItem(9).SetAlpha(t ? PhoneSystemDefine_1.ALPHA_ENABLE : PhoneSystemDefine_1.ALPHA_DISABLE)
     }
     ADf(t) {
         this.PDf || (RedDotController_1.RedDotController.BindRedDot("PhoneMsgChatPartnerRedDot", this.GetItem(3), void 0, t), RedDotController_1.RedDotController.BindRedDot("PhoneMsgChatPartnerRedDotGiftIcon", this.GetItem(5), void 0, t), this.PDf = !0)
@@ -172,7 +180,8 @@ class TogChatTalkItem extends GridProxyAbstract_1.GridProxyAbstract {
             [1, UE.UISprite],
             [2, UE.UISprite],
             [3, UE.UIText],
-            [4, UE.UIItem]
+            [4, UE.UIItem],
+            [5, UE.UIItem]
         ], this.BtnBindInfo = [
             [0, this.A1f]
         ]
@@ -185,6 +194,9 @@ class TogChatTalkItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     ADf(t) {
         this.PDf || (RedDotController_1.RedDotController.BindRedDot("PhoneMsgChatItemRedDot", this.GetItem(4), void 0, t), this.PDf = !0)
+    }
+    SetChangeAlpha(t) {
+        this.GetItem(5).SetAlpha(t ? PhoneSystemDefine_1.ALPHA_ENABLE : PhoneSystemDefine_1.ALPHA_DISABLE)
     }
     W9f() {
         this.Hea?.StopSequenceByKey("Switch"), this.Hea?.PlayLevelSequenceByName("Switch")

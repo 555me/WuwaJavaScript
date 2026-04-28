@@ -18,6 +18,7 @@ const UE = require("ue"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer"),
     WorldMapDefine_1 = require("../../../WorldMap/WorldMapDefine"),
     MarkSpritePool_1 = require("../../Container/MarkSpritePool"),
+    MapLogger_1 = require("../../Misc/MapLogger"),
     MarkItemAutoPilotTrackHandle_1 = require("./Handles/MarkItemAutoPilotTrackHandle"),
     MarkItemChildIconHandle_1 = require("./Handles/MarkItemChildIconHandle"),
     MarkItemGravityReverseIconHandle_1 = require("./Handles/MarkItemGravityReverseIconHandle"),
@@ -29,7 +30,6 @@ const UE = require("ue"),
     MarkItemTrackHandle_1 = require("./Handles/MarkItemTrackHandle"),
     MarkItemVerticlePointerHandle_1 = require("./Handles/MarkItemVerticlePointerHandle"),
     MarkPanelBase_1 = require("./MarkPanelBase"),
-    MapLogger_1 = require("../../Misc/MapLogger"),
     SCALE_TWEEN_DURATION = .2;
 class MarkItemView extends MarkPanelBase_1.MarkPanelBase {
     constructor(e) {

@@ -57,12 +57,27 @@ class GameplayTagUtils {
     static ConvertFromUeContainer(t) {
         if (!t) return [];
         var e = [],
-            i = t.GameplayTags.Num();
-        for (let a = 0; a < i; a++) e.push(t.GameplayTags.Get(a).TagId);
+            r = t.GameplayTags.Num();
+        for (let a = 0; a < r; a++) e.push(t.GameplayTags.Get(a).TagId);
         return e
     }
     static IsValidTag(a) {
         return !!a && "None" !== a.TagName
+    }
+    static GameplayTagsToTagIds(t) {
+        var e = [];
+        if (t && 0 < t.Num())
+            for (let a = 0; a < t.Num(); a++) e.push(t.Get(a).TagId);
+        return e
+    }
+    static GameplayTagsToTagNames(t) {
+        var e = [];
+        if (t && 0 < t.Num())
+            for (let a = 0; a < t.Num(); a++) {
+                var r = t.Get(a);
+                e.push(r.TagName.toString())
+            }
+        return e
     }
 }(exports.GameplayTagUtils = GameplayTagUtils).GJ = new Set, GameplayTagUtils.MJ = Stats_1.Stat.Create("GameplayTagUtils.FnvHash"), GameplayTagUtils.qJ = new Map;
 //# sourceMappingURL=GameplayTagUtils.js.map

@@ -10,6 +10,9 @@ class UiNavigationCursorModule {
     GetCursorOffset() {
         return 0 === this.yBo.OffsetType ? new UE.Vector2D(0, .5) : 1 === this.yBo.OffsetType ? new UE.Vector2D(.5, 1) : 2 === this.yBo.OffsetType ? new UE.Vector2D(1, .5) : 3 === this.yBo.OffsetType ? new UE.Vector2D(.5, 0) : new UE.Vector2D(0, 0)
     }
+    GetCursorRotation() {
+        return 0 === this.yBo.OffsetType ? 0 : 1 === this.yBo.OffsetType ? 270 : 2 === this.yBo.OffsetType ? 180 : 3 === this.yBo.OffsetType ? 90 : 0
+    }
     GetBoundOffset() {
         return 0 === this.yBo.OffsetType ? new UE.Vector2D(-this.yBo.BoundOffset, 0) : 1 === this.yBo.OffsetType ? new UE.Vector2D(0, this.yBo.BoundOffset) : 2 === this.yBo.OffsetType ? new UE.Vector2D(this.yBo.BoundOffset, 0) : 3 === this.yBo.OffsetType ? new UE.Vector2D(0, -this.yBo.BoundOffset) : new UE.Vector2D(0, 0)
     }

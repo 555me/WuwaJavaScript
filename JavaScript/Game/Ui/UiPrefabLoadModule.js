@@ -15,12 +15,12 @@ class UiPrefabLoadModule {
     async LoadPrefabAsync(e, r, o = "js_undefined") {
         if (GlobalData_1.GlobalData.World) {
             const s = LguiUtil_1.LguiUtil.GetRootActorMemoryTag(r, o),
-                t = new CustomPromise_1.CustomPromise;
+                a = new CustomPromise_1.CustomPromise;
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiPrefabLoad", 10, "资源加载开始", ["路径", e]);
             o = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.PrefabAsset, (e, o) => {
                 e = UE.LGUIBPLibrary.LoadPrefabWithAsset(GlobalData_1.GlobalData.World, e, r);
-                LguiUtil_1.LguiUtil.SetRootActorMemoryTag(e, s), t.SetResult(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiPrefabLoad", 10, "资源加载完成", ["路径", o])
-            }, 102, s), e = (o !== ResourceSystem_1.ResourceSystem.InvalidId && this.ogr.set(o, e), await t.Promise);
+                LguiUtil_1.LguiUtil.SetRootActorMemoryTag(e, s), a.SetResult(e), r && !r.IsValid() && Log_1.Log.CheckError() && Log_1.Log.Error("UiPrefabLoad", 10, "资源加载完成，父节点之前存在但现在已无效", ["路径", o]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiPrefabLoad", 10, "资源加载完成", ["路径", o])
+            }, 102, s), e = (o !== ResourceSystem_1.ResourceSystem.InvalidId && this.ogr.set(o, e), await a.Promise);
             return this.ogr.delete(o), e
         }
     }

@@ -222,7 +222,7 @@ class UiBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
                     if (r) {
                         ModelManager_1.ModelManager.LoginModel.FixLoginFailInfo();
                         let e = UiBlueprintFunctionLibrary.TestSceneLoadServerIp();
-                        StringUtils_1.StringUtils.IsEmpty(e) && (e = LoginModel_1.DEFAULT_SERVER_IP), ModelManager_1.ModelManager.LoginModel.SetServerIp(e, 0), ModelManager_1.ModelManager.LoginModel.SetAccount(UiBlueprintFunctionLibrary.TestSceneLoadAccount()), ModelManager_1.ModelManager.LoginModel.SetPlayerSex(UiBlueprintFunctionLibrary.TestSceneLoadGender() ? LoginDefine_1.ELoginSex.Boy : LoginDefine_1.ELoginSex.Girl), ModelManager_1.ModelManager.LoginModel.SetPlayerName("关卡测试");
+                        StringUtils_1.StringUtils.IsEmpty(e) && (e = LoginModel_1.DEFAULT_SERVER_IP), ModelManager_1.ModelManager.LoginModel.SetServerIp(e, 0), ModelManager_1.ModelManager.LoginModel.SetAccount(UiBlueprintFunctionLibrary.TestSceneLoadAccount()), ModelManager_1.ModelManager.LoginModel.SetPlayerSex(UiBlueprintFunctionLibrary.TestSceneLoadGender() ? LoginDefine_1.ELoginSex.Boy : LoginDefine_1.ELoginSex.Girl), ModelManager_1.ModelManager.LoginModel.SetPlayerName(UiBlueprintFunctionLibrary.TestSceneLoadPlayer());
                         var i = UiBlueprintFunctionLibrary.TestLoadSceneData()?.DungeonId ?? 0,
                             i = (ModelManager_1.ModelManager.LoginModel.SetSingleMapId(0 < i ? i : r.Id), ModelManager_1.ModelManager.LoginModel.SetMultiMapId(9), ModelManager_1.ModelManager.LoginModel.BornMode = UiBlueprintFunctionLibrary.TestSceneLoadNetMode() ? 0 : 1, new Protocol_1.Aki.Protocol.Gks),
                             i = (i.X = UiBlueprintFunctionLibrary.TempLocation.X, i.Y = UiBlueprintFunctionLibrary.TempLocation.Y, i.Z = UiBlueprintFunctionLibrary.TempLocation.Z, ModelManager_1.ModelManager.LoginModel.BornLocation = i, GlobalData_1.GlobalData.IsRunWithEditorStartConfig() || ((r = Global_1.Global.CharacterController).ClearInputBinding(), r.InitInputHandle(), r.ReceiveSetupInputComponent()), ModelManager_1.ModelManager.GameModeModel.IsSilentLogin = !0, ModelManager_1.ModelManager.LoginModel.GetSingleMapId()),
@@ -267,6 +267,9 @@ class UiBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         var e = UiBlueprintFunctionLibrary.TestLoadSceneData(),
             t = new UE.Vector;
         return t.X = e.Location.X ?? 0, t.Y = e.Location.Y ?? 0, t.Z = e.Location.Z ?? 0, t
+    }
+    static TestSceneLoadPlayer() {
+        return UiBlueprintFunctionLibrary.TestLoadSceneData().CustomPlayerName
     }
     static TestSceneLoadGender() {
         return UiBlueprintFunctionLibrary.TestLoadSceneData().IsMale

@@ -8,7 +8,7 @@ const UE = require("ue"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     CommonTouchUiEditDataFacade_1 = require("./Common/CommonTouchUiEditDataFacade");
 class TouchUiEditApplyHelper {
-    static nmC(o, t, i, a) {
+    static tCC(o, t, i, a) {
         var r = o.GetRootActor();
         if (r && r.IsValid()) {
             var l = r.GetComponentByClass(UE.LGUIComponentsRegistry.StaticClass());
@@ -24,7 +24,7 @@ class TouchUiEditApplyHelper {
     }
     static ApplyCommonTouchUiEditData(o, e, a) {
         var t;
-        Info_1.Info.IsInTouch() && (t = ControllerHolder_1.ControllerHolder.TouchUiEditController.GetDataFacade(CommonTouchUiEditDataFacade_1.CommonTouchUiEditDataFacade)) && (t.SetGroup(o), this.nmC(e, a, t, (o, e, t, i) => {
+        Info_1.Info.IsInTouch() && (t = ControllerHolder_1.ControllerHolder.TouchUiEditController.GetDataFacade(CommonTouchUiEditDataFacade_1.CommonTouchUiEditDataFacade)) && (t.SetGroup(o), this.tCC(e, a, t, (o, e, t, i) => {
             this.bCd.has(t) || this.bCd.set(t, [o.GetAnchorOffsetX(), o.GetAnchorOffsetY()]);
             e = e.GetData(a, i);
             e.Editable && (o.SetUIItemScale(new UE.Vector(e.Scale, e.Scale, e.Scale)), o.SetAnchorOffsetX(this.bCd.get(t)[0] + e.OffsetX), o.SetAnchorOffsetY(this.bCd.get(t)[1] + e.OffsetY), o.SetUIItemAlpha(e.Alpha), o.SetHierarchyIndex(e.HierarchyIndex))
@@ -32,7 +32,7 @@ class TouchUiEditApplyHelper {
     }
     static CacheTouchUiEditInitData(o, e, t) {
         var i;
-        Info_1.Info.IsInTouch() && (i = ControllerHolder_1.ControllerHolder.TouchUiEditController.GetDataFacade(CommonTouchUiEditDataFacade_1.CommonTouchUiEditDataFacade)) && (i.SetGroup(o), this.nmC(e, t, i, (o, e, t, i) => {
+        Info_1.Info.IsInTouch() && (i = ControllerHolder_1.ControllerHolder.TouchUiEditController.GetDataFacade(CommonTouchUiEditDataFacade_1.CommonTouchUiEditDataFacade)) && (i.SetGroup(o), this.tCC(e, t, i, (o, e, t, i) => {
             this.bCd.has(t) || this.bCd.set(t, [o.GetAnchorOffsetX(), o.GetAnchorOffsetY()])
         }))
     }

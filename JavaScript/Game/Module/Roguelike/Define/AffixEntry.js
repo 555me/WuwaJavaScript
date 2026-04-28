@@ -7,16 +7,16 @@ const ConfigManager_1 = require("../../../Manager/ConfigManager"),
     RoguelikeDefine_1 = require("./RoguelikeDefine");
 class AffixEntry {
     constructor(e) {
-        this.Id = e.s5n ?? void 0, this.IsUnlock = e.K6n ?? void 0, this.ElementDict = new Map;
-        for (const n of Object.keys(e.x2s ?? {})) {
-            var r = e.x2s[n] ?? 0;
-            r && this.ElementDict.set(Number(n), r)
+        this.Id = 0, this.IsUnlock = !1, this.ElementDict = new Map, this.Id = e.s5n ?? 0, this.IsUnlock = e.K6n ?? !1;
+        for (const t of Object.keys(e.x2s ?? {})) {
+            var r = e.x2s[t] ?? 0;
+            r && this.ElementDict.set(Number(t), r)
         }
     }
     GetSortElementInfoArrayByCount(e = !1) {
-        var r, n, o = new Array;
-        for ([r, n] of this.ElementDict) e && 9 === r || o.push(new RoguelikeDefine_1.ElementInfo(r, n));
-        return o.sort((e, r) => r.Count - e.Count), o
+        var r, t, n = new Array;
+        for ([r, t] of this.ElementDict) e && 9 === r || n.push(new RoguelikeDefine_1.ElementInfo(r, t));
+        return n.sort((e, r) => r.Count - e.Count), n
     }
     GetAffixDesc() {
         var e = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueAffixConfig(this.Id);

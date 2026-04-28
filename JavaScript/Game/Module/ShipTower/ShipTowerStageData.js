@@ -174,15 +174,19 @@ class ShipTowerStageData {
     pD_() {
         this.Cs_(), this.SaveLastData()
     }
-    ProtoUpdateDataBase(e) {
-        this.IsHaveProtoData = !0, this.ProtoIsUnLocked = e.MT_, this.ProtoIsPassed = e.nA_;
-        const i = this.TeamDataList[0],
-            s = this.TeamDataList[1];
-        this.IsQuickPass = e.EKc, e.UL_?.RL_.forEach((e, t) => {
-            i.ProtoSetRole(e, t)
-        }), i.ProtoSetBuff(e.UL_?.AL_), i.UpdateCurrentScore(e.PL_), e.DL_?.RL_.forEach((e, t) => {
-            s.ProtoSetRole(e, t)
-        }), s.ProtoSetBuff(e.DL_?.AL_), s.UpdateCurrentScore(e.xL_)
+    ProtoUpdateDataBase(i) {
+        this.IsHaveProtoData = !0, this.ProtoIsUnLocked = i.MT_, this.ProtoIsPassed = i.nA_;
+        const s = this.TeamDataList[0],
+            r = this.TeamDataList[1];
+        this.IsQuickPass = i.EKc, i.UL_?.RL_.forEach((e, t) => {
+            s.ProtoSetRole(e, t);
+            e = i.UL_?.E8C?.[t] ?? 0;
+            s.ProtoSetSkillBranch(e, t)
+        }), s.ProtoSetBuff(i.UL_?.AL_), s.UpdateCurrentScore(i.PL_), i.DL_?.RL_.forEach((e, t) => {
+            r.ProtoSetRole(e, t);
+            e = i.DL_?.E8C?.[t] ?? 0;
+            r.ProtoSetSkillBranch(e, t)
+        }), r.ProtoSetBuff(i.DL_?.AL_), r.UpdateCurrentScore(i.xL_)
     }
     ProtoNotifyInitData(e) {
         this.ProtoUpdateDataBase(e), this.Cs_(), this.SaveLastData(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerStageUpdate, this.Id)
@@ -264,16 +268,20 @@ class ShipTowerStageData {
     ProtoUpdateTeamRecommendList(e) {
         this.TeamRecommendList.length = 0, e.Iuc.forEach((e, t) => {
             const i = [],
-                s = [];
-            e.Muc?.RL_.forEach(e => {
+                s = [],
+                r = e.Muc?.E8C ?? [],
+                a = e.Euc?.E8C ?? [];
+            e.Muc?.RL_.forEach((e, t) => {
                 i.push({
                     Id: e,
-                    Count: 0
+                    Count: 0,
+                    SkillBranchId: r[t]
                 })
-            }), e.Euc?.RL_.forEach(e => {
+            }), e.Euc?.RL_.forEach((e, t) => {
                 s.push({
                     Id: e,
-                    Count: 0
+                    Count: 0,
+                    SkillBranchId: a[t]
                 })
             });
             t = {
@@ -291,7 +299,11 @@ class ShipTowerStageData {
     UseTeamRecommend(e) {
         var t = this.TeamDataList[0],
             i = this.TeamDataList[1];
-        return t.CopyIdsToEdit(e.RoleIdList1.map(e => e.Id)), i.CopyIdsToEdit(e.RoleIdList2.map(e => e.Id)), t.CopyBuffIdToEdit(e.Buff1, this.Id), i.CopyBuffIdToEdit(e.Buff2, this.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerTeamRecommendApplyFinish, this.Id), !0
+        return t.CopyIdsToEdit(e.RoleIdList1.map(e => e.Id)), i.CopyIdsToEdit(e.RoleIdList2.map(e => e.Id)), t.CopyBuffIdToEdit(e.Buff1, this.Id), i.CopyBuffIdToEdit(e.Buff2, this.Id), e.RoleIdList1.forEach(e => {
+            ModelManager_1.ModelManager.RoleModel.SetRoleSkillBranchGamePlayCache(e.Id, e.SkillBranchId, "ShipTower")
+        }), e.RoleIdList2.forEach(e => {
+            ModelManager_1.ModelManager.RoleModel.SetRoleSkillBranchGamePlayCache(e.Id, e.SkillBranchId, "ShipTower")
+        }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerTeamRecommendApplyFinish, this.Id), !0
     }
     IsCanApplyTeamRecommend(e) {
         return !!ModelManager_1.ModelManager.ShipTowerModel.GetBuffDataByBuffId(e.Buff1)?.IsCanUse(this.Id) || !!ModelManager_1.ModelManager.ShipTowerModel.GetBuffDataByBuffId(e.Buff2)?.IsCanUse(this.Id) || !!e.RoleIdList1.some(e => ModelManager_1.ModelManager.ShipTowerModel.IsCanUseRole(e.Id)) || e.RoleIdList2.some(e => ModelManager_1.ModelManager.ShipTowerModel.IsCanUseRole(e.Id))

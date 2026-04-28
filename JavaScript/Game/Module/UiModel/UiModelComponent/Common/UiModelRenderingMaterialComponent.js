@@ -24,7 +24,7 @@ let UiModelRenderingMaterialComponent = class UiModelRenderingMaterialComponent 
         }
     }
     get rKt() {
-        return this.iBr++
+        return ++this.iBr
     }
     OnInit() {
         this.ActorComponent = this.Owner.CheckGetComponent(1), this.UiModelDataComponent = this.Owner.CheckGetComponent(0)
@@ -94,25 +94,25 @@ let UiModelRenderingMaterialComponent = class UiModelRenderingMaterialComponent 
             this.oBr.clear()
         }
     }
-    rBr(e) {
-        const t = this.tBr.get(e),
-            i = this.ActorComponent.CharRenderingComponent;
-        if (t.EffectId || t.EffectPath) {
-            e = t.EffectId ? EffectUtil_1.EffectUtil.GetEffectPath(t.EffectId) : t.EffectPath;
+    rBr(t) {
+        const i = this.tBr.get(t),
+            s = this.ActorComponent.CharRenderingComponent;
+        if (i.EffectId || i.EffectPath) {
+            var e = i.EffectId ? EffectUtil_1.EffectUtil.GetEffectPath(i.EffectId) : i.EffectPath;
             if (!e) return;
-            t.HandleId = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Object, e => {
-                t.RenderingId = i.AddMaterialControllerData(e)
+            i.HandleId = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Object, e => {
+                i.RenderingId = s.AddMaterialControllerData(e), e && this.Owner.OnRenderingMaterialAdd(t, e, !1, !1)
             }, 100, "Ui.UiSceneModel")
         }
-        t.MaterialAssetData && (t.WithAnimObject ? t.RenderingId = i.AddMaterialControllerDataWithAnimObject(t.MaterialAssetData, t.AnimMeshComp, void 0) : t.IsGroup ? t.RenderingId = i.AddMaterialControllerDataGroup(t.MaterialAssetData) : t.RenderingId = i.AddMaterialControllerData(t.MaterialAssetData))
+        i.MaterialAssetData && (i.WithAnimObject ? (i.RenderingId = s.AddMaterialControllerDataWithAnimObject(i.MaterialAssetData, i.AnimMeshComp, void 0), this.Owner.OnRenderingMaterialAdd(t, i.MaterialAssetData, !1, !0)) : i.IsGroup ? (i.RenderingId = s.AddMaterialControllerDataGroup(i.MaterialAssetData), this.Owner.OnRenderingMaterialAdd(t, i.MaterialAssetData, !0, !1)) : (i.RenderingId = s.AddMaterialControllerData(i.MaterialAssetData), this.Owner.OnRenderingMaterialAdd(t, i.MaterialAssetData, !1, !1)))
     }
     RemoveRenderingMaterial(e) {
-        var t, i = this.tBr.get(e);
-        i && ((t = i.HandleId) && t !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(t), (t = i.RenderingId) && t !== ResourceSystem_1.ResourceSystem.InvalidId ? i.IsGroup ? this.ActorComponent.CharRenderingComponent.RemoveMaterialControllerDataGroup(t) : this.ActorComponent.CharRenderingComponent.RemoveMaterialControllerData(t) : this.oBr.delete(e), this.tBr.delete(e))
+        var t, i, s = this.tBr.get(e);
+        s && (t = !!s.IsGroup, (i = s.HandleId) && i !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(i), (i = s.RenderingId) && i !== ResourceSystem_1.ResourceSystem.InvalidId ? (t ? this.ActorComponent.CharRenderingComponent.RemoveMaterialControllerDataGroup(i) : this.ActorComponent.CharRenderingComponent.RemoveMaterialControllerData(i), this.Owner.OnRenderingMaterialRemove(e, t, !1)) : this.oBr.delete(e), this.tBr.delete(e))
     }
     RemoveRenderingMaterialWithEnding(e) {
         var t, i, s = this.tBr.get(e);
-        s && ((t = s.HandleId) && t !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(t), t = s.RenderingId, i = this.ActorComponent.CharRenderingComponent, t && t !== ResourceSystem_1.ResourceSystem.InvalidId && (s.IsGroup ? i.RemoveMaterialControllerDataGroupWithEnding(t) : i.RemoveMaterialControllerDataWithEnding(t)), this.tBr.delete(e))
+        s && (t = !!s.IsGroup, (i = s.HandleId) && i !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(i), i = s.RenderingId, s = this.ActorComponent.CharRenderingComponent, i && i !== ResourceSystem_1.ResourceSystem.InvalidId && (t ? s.RemoveMaterialControllerDataGroupWithEnding(i) : s.RemoveMaterialControllerDataWithEnding(i), this.Owner.OnRenderingMaterialRemove(e, t, !0)), this.tBr.delete(e))
     }
 };
 UiModelRenderingMaterialComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(5)], UiModelRenderingMaterialComponent), exports.UiModelRenderingMaterialComponent = UiModelRenderingMaterialComponent;

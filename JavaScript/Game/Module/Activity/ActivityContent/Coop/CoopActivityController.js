@@ -24,23 +24,23 @@ class CoopActivityController extends ActivityControllerBase_1.ActivityController
                 NextLevel: t,
                 IsMaxLevel: r.IsRoleCurCoopLevelMax(o),
                 IsNew: 1 === t
-            }, UiModel_1.UiModel.IsInMainView ? UiManager_1.UiManager.OpenView("CoopUpGrateView", o) : CoopActivityController.ETC = o), e.MmC && r?.UpdateOneRoleLevelSubConditionData(e.MmC), e.EmC && r?.UpdatePreCompleteLevelIdSet([e.EmC]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCoopLevelUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, r.Id)
+            }, UiModel_1.UiModel.IsInMainView ? UiManager_1.UiManager.OpenView("CoopUpGrateView", o) : CoopActivityController._$C = o), e.ICC && r?.UpdateOneRoleLevelSubConditionData(e.ICC), e.TCC && r?.UpdatePreCompleteLevelIdSet([e.TCC]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCoopLevelUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, r.Id)
         }
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(16701, this.d2m)
+        Net_1.Net.Register(26098, this.d2m)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(16701)
+        Net_1.Net.UnRegister(26098)
     }
     OnOpenView(e) {
         UiManager_1.UiManager.OpenView("CoopEntranceView", e)
     }
     OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, CoopActivityController.ITC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShowFloatTips, CoopActivityController.ITC)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, CoopActivityController.u$C), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShowFloatTips, CoopActivityController.u$C)
     }
     OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, CoopActivityController.ITC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowFloatTips, CoopActivityController.ITC)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, CoopActivityController.u$C), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowFloatTips, CoopActivityController.u$C)
     }
     OnGetActivityResource(e) {
         return "UiItem_ActivityCoopMain"
@@ -56,19 +56,19 @@ class CoopActivityController extends ActivityControllerBase_1.ActivityController
     }
     RequestCoopRoleReward(t, o) {
         var e = Protocol_1.Aki.Protocol.CEm.create();
-        e.REm = o, Net_1.Net.Call(25003, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18476) : (t.UpdateCoopRoleReward(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCoopLevelUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id)))
+        e.REm = o, Net_1.Net.Call(23921, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15834) : (t.UpdateCoopRoleReward(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCoopLevelUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id)))
         })
     }
     RequestCoopSpReward(t) {
         var e = Protocol_1.Aki.Protocol.vEm.create();
         const o = [];
         for (const r of t.CoopSpRewardDataList) 1 === r.State && o.push(r.Id);
-        e.cOl = o, Net_1.Net.Call(15313, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15749) : (t.UpdateCoopSpRewardClaimed(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCoopSpUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id)))
+        e.cOl = o, Net_1.Net.Call(15310, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23336) : (t.UpdateCoopSpRewardClaimed(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCoopSpUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id)))
         })
     }
-}(exports.CoopActivityController = CoopActivityController).ETC = void 0, CoopActivityController.ITC = () => {
-    CoopActivityController.ETC && (UiManager_1.UiManager.OpenView("CoopUpGrateView", CoopActivityController.ETC), CoopActivityController.ETC = void 0)
+}(exports.CoopActivityController = CoopActivityController)._$C = void 0, CoopActivityController.u$C = () => {
+    CoopActivityController._$C && (UiManager_1.UiManager.OpenView("CoopUpGrateView", CoopActivityController._$C), CoopActivityController._$C = void 0)
 };
 //# sourceMappingURL=CoopActivityController.js.map

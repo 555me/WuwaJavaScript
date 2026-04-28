@@ -20,21 +20,21 @@ const UE = require("ue"),
 class ActivityRegress30MainView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
         super(...arguments), this.LNe = void 0, this.GJf = void 0, this.y$f = void 0, this.S$f = () => {
-            UiManager_1.UiManager.OpenView("ActivityRegressMainView", {
+            ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1023New(2), UiManager_1.UiManager.OpenView("ActivityRegressMainView", {
                 SubView: 0,
                 OpenType: 0
             })
         }, this.M$f = () => {
-            ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.OpenTrialRoleView(), ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.SetTrialRoleRedDotChecked(!0)
+            ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1023New(4), ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.OpenTrialRoleView(), ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.SetTrialRoleRedDotChecked(!0)
         }, this.E$f = () => {
-            UiManager_1.UiManager.OpenView("ActivityRegressMainView", {
+            ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1023New(0), UiManager_1.UiManager.OpenView("ActivityRegressMainView", {
                 SubView: 6,
                 OpenType: 0
             })
         }, this.I$f = () => {
-            UiManager_1.UiManager.OpenView("ActivityRegressNewVersionMainView")
+            ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1023New(3), UiManager_1.UiManager.OpenView("ActivityRegressNewVersionMainView")
         }, this.T$f = () => {
-            UiManager_1.UiManager.OpenView("ActivityRegressMainView", {
+            ActivityRegressHelper_1.ActivityRegressHelper.ReportRecallLog1023New(1), UiManager_1.UiManager.OpenView("ActivityRegressMainView", {
                 SubView: 3,
                 OpenType: 0
             })
@@ -78,7 +78,7 @@ class ActivityRegress30MainView extends ActivitySubViewBase_1.ActivitySubViewBas
         ]
     }
     async OnBeforeStartAsync() {
-        this.y$f = new ActivityRegressRoleItem, await this.y$f.CreateThenShowByActorAsync(this.GetItem(9).GetOwner()), this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.LNe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.GJf = new SignItem, await this.GJf.CreateThenShowByActorAsync(this.GetButton(2).RootUIComp.GetOwner())
+        this.y$f = new ActivityRegressRoleItem, await this.y$f.CreateThenShowByActorAsync(this.GetItem(9).GetOwner()), this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.LNe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.GJf = new SignItem, await this.GJf.CreateThenShowByActorAsync(this.GetButton(2).RootUIComp.GetOwner()), ModelManager_1.ModelManager.ActivityRegressModel.DisposableReward || ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.RegressDisposableRewardRequest()
     }
     OnTimer(e) {
         this.mGe()

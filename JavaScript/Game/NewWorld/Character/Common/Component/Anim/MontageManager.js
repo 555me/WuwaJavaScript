@@ -16,12 +16,15 @@ const UE = require("ue"),
     LOADING_ID = -2;
 class MontageManager {
     constructor() {
-        this.hJ = 1, this.oRe = void 0, this.sDe = void 0, this.j7l = ResourceSystem_1.ResourceSystem.InvalidId, this.r1t = 0, this.VG1 = void 0, this.nj_ = void 0, this.ej_ = void 0, this.sj_ = void 0, this.aj_ = void 0, this.hj_ = !1, this.w31 = void 0, this.lj_ = new Queue_1.Queue, this._j_ = (t, e) => {
+        this.hJ = 1, this.oRe = void 0, this.sDe = void 0, this.j7l = ResourceSystem_1.ResourceSystem.InvalidId, this.r1t = 0, this.VG1 = void 0, this.nj_ = void 0, this.ej_ = void 0, this.sj_ = void 0, this.aj_ = void 0, this.hj_ = !1, this.w31 = void 0, this.tmp = void 0, this.lj_ = new Queue_1.Queue, this._j_ = (t, e) => {
             this.cj_.Montage_IsActive(t) || t === this.sj_ && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[Montage] 实体播放蒙太奇结束", ["pbDataId", this.sDe.PbDataId], ["handle", this.hJ], ["bInterrupted", e], ["path", this.aj_]), this.cj_.OnMontageEnded.Remove(this._j_.bind(this)), this.uj_(e))
         }
     }
     get cj_() {
         return this.oRe.MainAnimInstance
+    }
+    GetPlayingMontage() {
+        return this.sj_
     }
     Init(t) {
         this.oRe = t, this.sDe = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t.Entity.Id)
@@ -30,13 +33,13 @@ class MontageManager {
         return this.Clear(), !0
     }
     Clear() {
-        this.oRe = void 0, this.sDe = void 0, this.j7l !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.j7l), this.j7l = ResourceSystem_1.ResourceSystem.InvalidId, this.r1t = 0, this.sj_ = void 0, this.aj_ = void 0, this.nj_ = void 0, this.ej_ = void 0, this.lj_.Clear()
+        this.hj_ && (Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 26, "[Montage] NeedQueue true when clear", ["pbDataId", this.sDe?.PbDataId]), this.hj_ = !1), this.oRe && (this.oRe.IgnoreMontageBlinkCurve = !1), this.oRe = void 0, this.sDe = void 0, this.j7l !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.j7l), this.j7l = ResourceSystem_1.ResourceSystem.InvalidId, this.r1t = 0, this.sj_ = void 0, this.aj_ = void 0, this.nj_ = void 0, this.ej_ = void 0, this.tmp = void 0, this.lj_.Clear()
     }
     IsMontagePlaying(t) {
         return void 0 !== t ? this.hJ === t : this.j7l !== ResourceSystem_1.ResourceSystem.InvalidId || ObjectUtils_1.ObjectUtils.IsValid(this.sj_)
     }
     PlayMontage(a) {
-        if (this.hj_) return Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 26, "[Montage] 播放蒙太奇嵌套"), -1;
+        if (this.hj_) return a.OnEndCallback?.(void 0, !0), Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 26, "[Montage] 播放蒙太奇嵌套", ["pbDataId", this.sDe.PbDataId], ["EntityId", this.sDe.Entity.Id]), -1;
         this.hj_ = !0;
         let r = void 0,
             o = void 0;
@@ -63,7 +66,7 @@ class MontageManager {
                     }
                     void 0 === e && Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[Montage] PlayMontage找不到片段", ["montage", t.GetName()], ["section", a.InSectionToStartMontageAt])
                 }
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[Montage] 实体播放蒙太奇", ["pbDataId", this.sDe.PbDataId], ["handle", n], ["startTime", e], ["isLoop", a.IsLoop], ["path", this.aj_]), this.cj_.Montage_Play(this.sj_, void 0, void 0, e, !a.KeepOtherMontage) ? (this.mj_(a.Duration), this.fj_(a.IsLoop), o || this.cj_.OnMontageEnded.Add(this._j_.bind(this)), this.nj_?.(this.sj_)) : (this.nj_?.(this.sj_), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[Montage] 蒙太奇播放失败", ["pbDataId", this.sDe.PbDataId], ["handle", n], ["startTime", e], ["isLoop", a.IsLoop], ["path", this.aj_]), this._j_(this.sj_, !0))
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[Montage] 实体播放蒙太奇", ["pbDataId", this.sDe.PbDataId], ["handle", n], ["startTime", e], ["isLoop", a.IsLoop], ["path", this.aj_]), this.cj_.Montage_Play(this.sj_, void 0, void 0, e, !a.KeepOtherMontage) ? (this.mj_(a.Duration), this.fj_(a.IsLoop), o || this.cj_.OnMontageEnded.Add(this._j_.bind(this)), this.imp(n, a.DisableBlinkCurve ?? !1), this.nj_?.(this.sj_)) : (this.nj_?.(this.sj_), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[Montage] 蒙太奇播放失败", ["pbDataId", this.sDe.PbDataId], ["handle", n], ["startTime", e], ["isLoop", a.IsLoop], ["path", this.aj_]), this._j_(this.sj_, !0))
             } else this.uj_()
         };
         for (a.MontageAsset || o ? t(a.MontageAsset ?? o) : (this.j7l = LOADING_ID, t = ResourceSystem_1.ResourceSystem.LoadAsync(a.MontagePath, UE.AnimMontage, t), this.j7l === LOADING_ID && (this.j7l = t)), this.hj_ = !1; !this.lj_.Empty;) this.lj_.Pop()?.();
@@ -146,8 +149,14 @@ class MontageManager {
         this.nj_ = void 0, this.ej_ = void 0, s || (i || (this.hj_ ? this.lj_.Push(() => {
             h?.(void 0)
         }) : h?.(void 0)), this.hj_ ? this.lj_.Push(() => {
-            a?.(i, t), EventSystem_1.EventSystem.EmitWithTarget(this.sDe, EventDefine_1.EEventName.PerformMontageStop, e)
-        }) : (a?.(i, t), EventSystem_1.EventSystem.EmitWithTarget(this.sDe, EventDefine_1.EEventName.PerformMontageStop, e)))
+            this.rmp(e), a?.(i, t), EventSystem_1.EventSystem.EmitWithTarget(this.sDe, EventDefine_1.EEventName.PerformMontageStop, e)
+        }) : (this.rmp(e), a?.(i, t), EventSystem_1.EventSystem.EmitWithTarget(this.sDe, EventDefine_1.EEventName.PerformMontageStop, e)))
+    }
+    imp(t, e) {
+        e ? (this.tmp = t, this.oRe.IgnoreMontageBlinkCurve = !0) : (this.tmp = void 0, this.oRe.IgnoreMontageBlinkCurve = !1)
+    }
+    rmp(t) {
+        this.tmp === t && (this.tmp = void 0, this.oRe.IgnoreMontageBlinkCurve = !1)
     }
     dj_(e) {
         var i = e.SlotAnimTracks,
@@ -164,6 +173,9 @@ class MontageManager {
     }
     GetCurrentMontage() {
         return ObjectUtils_1.ObjectUtils.IsValid(this.sj_) ? this.sj_ : void 0
+    }
+    GetCurrentMontagePath() {
+        return this.aj_ || (this.sj_ ? UE.KismetSystemLibrary.GetPathName(this.sj_) : void 0)
     }
 }
 exports.MontageManager = MontageManager;

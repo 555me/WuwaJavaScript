@@ -17,11 +17,11 @@ let VehicleMontageComponent = class VehicleMontageComponent extends BaseMontageC
         super(...arguments), this.AnimationComponent = void 0
     }
     OnStart() {
-        return this.AnimationComponent = this.Entity.CheckGetComponent(249), !!super.OnStart()
+        return this.AnimationComponent = this.Entity.CheckGetComponent(251), !!super.OnStart()
     }
     GetMainAnimInstance() {
         return this.AnimationComponent.MainAnimInstance
     }
 };
-VehicleMontageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(306)], VehicleMontageComponent), exports.VehicleMontageComponent = VehicleMontageComponent;
+VehicleMontageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(310)], VehicleMontageComponent), exports.VehicleMontageComponent = VehicleMontageComponent;
 //# sourceMappingURL=VehicleMontageComponent.js.map

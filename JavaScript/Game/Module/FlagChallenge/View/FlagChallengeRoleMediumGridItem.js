@@ -7,7 +7,7 @@ const ModelManager_1 = require("../../../Manager/ModelManager"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 class FlagChallengeRoleMediumGridItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.UB_ = void 0, this.b5t = void 0, this.nJf = void 0, this.WsC = (e, t, i) => this.nJf?.(e.GetDataId(), i) ?? !0, this.RFe = e => {
+        super(...arguments), this.Pe = void 0, this.UB_ = void 0, this.b5t = void 0, this.nJf = void 0, this.maC = (e, t, i) => this.nJf?.(e.GetDataId(), i) ?? !0, this.RFe = e => {
             this.b5t?.(this.Pe.GetDataId(), e.State)
         }
     }
@@ -18,7 +18,7 @@ class FlagChallengeRoleMediumGridItem extends GridProxyAbstract_1.GridProxyAbstr
         this.b5t = e
     }
     async OnBeforeStartAsync() {
-        this.UB_ = new MediumItemGrid_1.MediumItemGrid, this.UB_.BindOnExtendToggleStateChanged(this.RFe), this.UB_.BindOnCanExecuteChange(this.WsC), await this.UB_.CreateByActorAsync(this.GetRootItem().GetOwner())
+        this.UB_ = new MediumItemGrid_1.MediumItemGrid, this.UB_.BindOnExtendToggleStateChanged(this.RFe), this.UB_.BindOnCanExecuteChange(this.maC), await this.UB_.CreateByActorAsync(this.GetRootItem().GetOwner())
     }
     Refresh(e, t, i) {
         this.Pe = e, this.Og(e)

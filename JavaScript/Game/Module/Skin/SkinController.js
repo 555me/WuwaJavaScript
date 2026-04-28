@@ -80,23 +80,23 @@ class SkinController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, this.xkt)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(17245, e => {
+        Net_1.Net.Register(15955, e => {
             ModelManager_1.ModelManager.RoleSkinModel.UpdateUnlockRoleSkin(e.bBs), ModelManager_1.ModelManager.RoleSkinModel.UpdateWeaponSkinFirstWearRecord(e.bBs), ModelManager_1.ModelManager.RoleSkinModel.AddRoleSkinNewFlag(e.bBs)
-        }), Net_1.Net.Register(15458, e => {
+        }), Net_1.Net.Register(22578, e => {
             ModelManager_1.ModelManager.RoleSkinModel.UpdateUnlockRoleSkinDataFull(e.bBs), ModelManager_1.ModelManager.RoleSkinModel.UpdateWeaponSkinFirstWearRecord(e.bBs)
         })
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(17245), Net_1.Net.UnRegister(15458)
+        Net_1.Net.UnRegister(15955), Net_1.Net.UnRegister(22578)
     }
     static nTl() {
         var e = new Protocol_1.Aki.Protocol.ep_;
-        Net_1.Net.Call(25814, Protocol_1.Aki.Protocol.ep_.create(e), e => {
+        Net_1.Net.Call(22393, Protocol_1.Aki.Protocol.ep_.create(e), e => {
             e && ModelManager_1.ModelManager.RoleSkinModel.UpdateUnlockRoleSkin(e.bBs)
         })
     }
     static CheckCanWearSkinAndShowTip() {
-        var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(218);
+        var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(220);
         return e.HasTag(-1371021686) || e.HasTag(1996802261) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_ForbiddenActionInFight_Text"), !1) : e.HasTag(-1504358738) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_ForbiddenActionInSwimming_Text"), !1) : e.HasTag(504239013) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_ForbiddenActionInClimbing_Text"), !1) : !e.HasTag(40422668) || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_ForbiddenActionMidair_Text"), !1)
     }
 }(exports.SkinController = SkinController).xkt = () => {

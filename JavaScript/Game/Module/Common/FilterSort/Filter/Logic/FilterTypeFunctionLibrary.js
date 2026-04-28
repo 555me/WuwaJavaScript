@@ -272,5 +272,41 @@ exports.FilterTypeFunctionLibrary = FilterTypeFunctionLibrary, (_a = FilterTypeF
         a.push(n)
     }
     return a
+}, FilterTypeFunctionLibrary.GetPinballRoleBdData = r => {
+    var a = new Array;
+    for (const t of r) {
+        var n = ConfigManager_1.ConfigManager.PinballConfig.GetPinballBdConfigById(t),
+            e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(n.BdName),
+            e = new FilterData_1.FilterItemData(t, e, n?.Icon);
+        a.push(e)
+    }
+    return a
+}, FilterTypeFunctionLibrary.GetPinballRoleClassData = r => {
+    var a = new Array;
+    for (const t of r) {
+        var n = ConfigManager_1.ConfigManager.PinballConfig.GetPinballClassConfigById(t),
+            e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(n.PinballClassName),
+            e = new FilterData_1.FilterItemData(t, e, n?.Icon);
+        a.push(e)
+    }
+    return a
+}, FilterTypeFunctionLibrary.GetPinballWeaponTypeData = r => {
+    var a = new Array;
+    for (const t of r) {
+        var n = ConfigManager_1.ConfigManager.PinballConfig.GetPinballWeaponTypeConfigById(t),
+            e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(n.Name),
+            e = new FilterData_1.FilterItemData(t, e, n?.Icon3);
+        a.push(e)
+    }
+    return a
+}, FilterTypeFunctionLibrary.GetPinballWeaponQualityData = r => {
+    var a = new Array;
+    for (const t of r) {
+        var n = ConfigManager_1.ConfigManager.PinballConfig.GetPinballWeaponQualityConfigById(t),
+            e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(n.Name),
+            e = new FilterData_1.FilterItemData(t, e);
+        e.ChangeColor = n?.Color, a.push(e)
+    }
+    return a
 };
 //# sourceMappingURL=FilterTypeFunctionLibrary.js.map

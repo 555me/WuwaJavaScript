@@ -11,69 +11,69 @@ const Log_1 = require("../../../../Core/Common/Log"),
     TrainingDegreeModel_1 = require("../../TrainingDegree/TrainingDegreeModel");
 class FlagChallengeBattleModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.qoC = 0, this.OoC = 0, this.GoC = 0, this.FoC = 0, this.NoC = 0, this.QIC = !1, this.hTC = void 0, this.VoC = void 0, this.HoC = void 0, this.joC = void 0, this.f_C = 0, this.g_C = void 0, this.C_C = void 0, this.$oC = void 0, this.WoC = void 0, this.VW1 = new Map, this.KoC = !1, this.VH1 = void 0
+        super(...arguments), this.nnC = 0, this.snC = 0, this.anC = 0, this.hnC = 0, this.lnC = 0, this._VC = !1, this.Y9C = void 0, this._nC = void 0, this.unC = void 0, this.cnC = void 0, this.IuC = 0, this.TuC = void 0, this.RuC = void 0, this.dnC = void 0, this.mnC = void 0, this.VW1 = new Map, this.fnC = !1, this.VH1 = void 0
     }
     OnInit() {
-        return this.YoC(), !0
+        return this.pnC(), !0
     }
     get ActivityId() {
-        return this.qoC
+        return this.nnC
     }
     get LevelId() {
-        return this.OoC
+        return this.snC
     }
     get InstanceId() {
-        return this.GoC
+        return this.anC
     }
     get IsInFlagChallengeDungeon() {
-        return 0 < this.GoC
+        return 0 < this.anC
     }
     get StrongholdId() {
-        return this.NoC
+        return this.lnC
     }
     set StrongholdId(e) {
-        this.NoC = e
+        this.lnC = e
     }
     get AreaId() {
-        return this.FoC
+        return this.hnC
     }
     set AreaId(e) {
-        this.FoC = e
+        this.hnC = e
     }
     get IsNeedShowMainView() {
-        return this.QIC
+        return this._VC
     }
     set IsNeedShowMainView(e) {
-        this.QIC = e
+        this._VC = e
     }
     get SettleInfo() {
-        return this.hTC
+        return this.Y9C
     }
     HandleInstNotify(e) {
-        var t = e._qg,
+        var t = e.V2g,
             i = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetLevelConfig(t),
-            t = (this.OoC = t, this.qoC = i.ActivityId, this.GoC = i.InstId, e.uqg),
-            i = (t && (this.HoC.Level = t.hqg, this.HoC.Exp = t.lqg, this.VoC.Level = t.hqg, this.VoC.Exp = t.lqg), e.cqg);
-        i && (this.joC.Level = i.hqg, this.joC.Exp = i.lqg), this.f_C = e.HrC, this.p_C(), this.v_C(this.GetCalculatedLevel(), this.GetCalculatedLevelExp()), this.JoC(this.GetFixedLevel(), this.GetFixedLevelExp()), this.zoC(this.GetTempLevel(), this.GetTempLevelExp()), this.OnEnterInstance()
+            t = (this.snC = t, this.nnC = i.ActivityId, this.anC = i.InstId, e.H2g),
+            i = (t && (this.unC.Level = t.F2g, this.unC.Exp = t.N2g, this._nC.Level = t.F2g, this._nC.Exp = t.N2g), e.j2g);
+        i && (this.cnC.Level = i.F2g, this.cnC.Exp = i.N2g), this.IuC = e.voC, this.LuC(), this.buC(this.GetCalculatedLevel(), this.GetCalculatedLevelExp()), this.vnC(this.GetFixedLevel(), this.GetFixedLevelExp()), this.ynC(this.GetTempLevel(), this.GetTempLevelExp()), this.OnEnterInstance()
     }
     OnEnterInstance() {
         this.SetFlagChallengeBattleActive(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeDungeonActiveChanged, !0)
     }
     HandleSettleNotify(e) {
-        this.hTC = {
+        this.Y9C = {
             Level: this.GetFixedLevel(),
             CacheLevel: this.GetCacheLevel(),
             BoxLevel: this.GetBoxLevel()
         }, this.UpdateRoleTempLevelData(0, 0), this.UpdateBoxExp(0)
     }
     OnLeaveInstance() {
-        this.f_C = 0, this.VW1.clear(), this.VH1 = void 0, this.OoC = 0, this.qoC = 0, this.GoC = 0, this.SetFlagChallengeBattleActive(!1)
+        this.IuC = 0, this.VW1.clear(), this.VH1 = void 0, this.snC = 0, this.nnC = 0, this.anC = 0, this.SetFlagChallengeBattleActive(!1)
     }
     IsFlagChallengeBattleActive() {
-        return this.KoC
+        return this.fnC
     }
     SetFlagChallengeBattleActive(e) {
-        e !== this.KoC && (this.KoC = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeDungeonActiveChanged, e))
+        e !== this.fnC && (this.fnC = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeDungeonActiveChanged, e))
     }
     GetTempFlagChallengeMaxLevel() {
         var e = this.jW1();
@@ -83,29 +83,29 @@ class FlagChallengeBattleModel extends ModelBase_1.ModelBase {
         var e;
         return !this.VH1 && (e = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetActivityConfig(this.ActivityId)?.BattleScoreId ?? 0, e = ConfigManager_1.ConfigManager.BattleScoreConfig.GetBattleScoreConfig(e)) && (this.VH1 = ConfigManager_1.ConfigManager.BattleScoreConfig.GetBattleScoreActionConfigByGroupId(e.LevelGroupId)), this.VH1
     }
-    YoC() {
-        this.VoC = {
+    pnC() {
+        this._nC = {
             Level: 0,
             Exp: 0
-        }, this.HoC = {
+        }, this.unC = {
             Level: 0,
             Exp: 0
-        }, this.joC = {
+        }, this.cnC = {
             Level: 0,
             Exp: 0
-        }, this.g_C = {
+        }, this.TuC = {
             Level: 0,
             Exp: 0
-        }, this.C_C = {
+        }, this.RuC = {
             Level: 0,
             Exp: 0
-        }, this.$oC = {
+        }, this.dnC = {
             Level: 0,
             Exp: 0
-        }, this.WoC = {
+        }, this.mnC = {
             Level: 0,
             Exp: 0
-        }, this.f_C = 0
+        }, this.IuC = 0
     }
     GetTrainingDataList() {
         var e = new TrainingDegreeModel_1.TrainingData,
@@ -113,73 +113,73 @@ class FlagChallengeBattleModel extends ModelBase_1.ModelBase {
         return e.Icon = "SP_IconDeathKillEnemy", e.NameId = "Morale_32_Fail_ElimatePath", t.Icon = "SP_IconDeathCapturePoint", t.NameId = "Morale_32_Fail_OccupyPath", [t, e]
     }
     UpdateRoleLevelData(e, t) {
-        this.JoC(this.GetFixedLevel(), this.GetFixedLevelExp()), this.HoC.Level = e, this.HoC.Exp = t, this.p_C();
+        this.vnC(this.GetFixedLevel(), this.GetFixedLevelExp()), this.unC.Level = e, this.unC.Exp = t, this.LuC();
         var e = this.GetPreCalculatedLevelExp(),
             t = this.GetCalculatedLevelExp(),
             i = this.GetPreCalculatedLevel(),
             s = this.GetCalculatedLevel();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 97, "局内绩效等级更新", ["PreExp", e], ["CurExp", t], ["PreLevel", i], ["CurLevel", s]), e === t && i === s || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeExpChanged, e, t, i, s), this.ZoC()
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 97, "局内绩效等级更新", ["PreExp", e], ["CurExp", t], ["PreLevel", i], ["CurLevel", s]), e === t && i === s || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeExpChanged, e, t, i, s), this.SnC()
     }
     UpdateRoleTempLevelData(e, t) {
-        this.zoC(this.GetTempLevel(), this.GetTempLevelExp()), this.joC.Level = e, this.joC.Exp = t;
+        this.ynC(this.GetTempLevel(), this.GetTempLevelExp()), this.cnC.Level = e, this.cnC.Exp = t;
         e = this.GetPreTempLevelExp(), t = this.GetTempLevelExp();
-        e !== t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeTempExpChanged, e, t, this.GetPreTempLevel(), this.GetTempLevel()), this.ZoC()
+        e !== t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeTempExpChanged, e, t, this.GetPreTempLevel(), this.GetTempLevel()), this.SnC()
     }
     UpdateBoxExp(e) {
-        this.f_C = e, this.p_C();
+        this.IuC = e, this.LuC();
         var e = this.GetPreCalculatedLevelExp(),
             t = this.GetCalculatedLevelExp(),
             i = this.GetPreCalculatedLevel(),
             s = this.GetCalculatedLevel();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 97, "局内宝箱经验更新", ["PreExp", e], ["CurExp", t], ["PreLevel", i], ["CurLevel", s]), e === t && i === s || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeExpChanged, e, t, i, s), this.ZoC()
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 97, "局内宝箱经验更新", ["PreExp", e], ["CurExp", t], ["PreLevel", i], ["CurLevel", s]), e === t && i === s || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeExpChanged, e, t, i, s), this.SnC()
     }
-    ZoC() {
+    SnC() {
         this.GetPreTotalLevel() !== this.GetTotalLevel() && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeTotalLevelChanged, this.GetPreCalculatedLevel(), this.GetCalculatedLevel(), this.GetPreTempLevel(), this.GetTempLevel())
     }
-    v_C(e, t) {
-        this.C_C.Level = e, this.C_C.Exp = t
+    buC(e, t) {
+        this.RuC.Level = e, this.RuC.Exp = t
     }
-    JoC(e, t) {
-        this.$oC.Level = e, this.$oC.Exp = t
+    vnC(e, t) {
+        this.dnC.Level = e, this.dnC.Exp = t
     }
-    zoC(e, t) {
-        this.WoC.Level = e, this.WoC.Exp = t
+    ynC(e, t) {
+        this.mnC.Level = e, this.mnC.Exp = t
     }
     GetFixedLevel() {
-        return this.HoC.Level
+        return this.unC.Level
     }
     GetFixedLevelExp() {
-        return this.HoC.Exp
+        return this.unC.Exp
     }
     GetTempLevel() {
-        return this.joC.Level
+        return this.cnC.Level
     }
     GetTempLevelExp() {
-        return this.joC.Exp
+        return this.cnC.Exp
     }
     GetBoxLevel() {
         return this.GetCalculatedLevel() - this.GetFixedLevel()
     }
     GetBoxExp() {
-        return this.f_C
+        return this.IuC
     }
     GetCalculatedLevel() {
-        return this.g_C.Level
+        return this.TuC.Level
     }
     GetCalculatedLevelExp() {
-        return this.g_C.Exp
+        return this.TuC.Exp
     }
     GetPreCalculatedLevel() {
-        return this.C_C.Level
+        return this.RuC.Level
     }
     GetPreCalculatedLevelExp() {
-        return this.C_C.Exp
+        return this.RuC.Exp
     }
-    p_C() {
-        this.v_C(this.GetCalculatedLevel(), this.GetCalculatedLevelExp());
+    LuC() {
+        this.buC(this.GetCalculatedLevel(), this.GetCalculatedLevelExp());
         let e = this.GetFixedLevel();
         for (var t = this.GetFixedLevelExp() + this.GetBoxExp(), i = ModelManager_1.ModelManager.FlagChallengeModel.GetMaxLevel(this.ActivityId); e < i && !(t < ModelManager_1.ModelManager.FlagChallengeModel.GetLevelExp(this.ActivityId, e + 1));) e++;
-        this.g_C.Level = e, this.g_C.Exp = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeCalculatedLevelUpdate, this.GetCalculatedLevel())
+        this.TuC.Level = e, this.TuC.Exp = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeCalculatedLevelUpdate, this.GetCalculatedLevel())
     }
     GetTotalLevel() {
         return this.GetCalculatedLevel() + this.GetTempLevel()
@@ -188,16 +188,16 @@ class FlagChallengeBattleModel extends ModelBase_1.ModelBase {
         return this.GetCalculatedLevelExp()
     }
     GetPreFixedLevel() {
-        return this.$oC.Level
+        return this.dnC.Level
     }
     GetPreFixedLevelExp() {
-        return this.$oC.Exp
+        return this.dnC.Exp
     }
     GetPreTempLevel() {
-        return this.WoC.Level
+        return this.mnC.Level
     }
     GetPreTempLevelExp() {
-        return this.WoC.Exp
+        return this.mnC.Exp
     }
     GetPreTotalLevel() {
         return this.GetPreCalculatedLevel() + this.GetPreTempLevel()
@@ -206,10 +206,10 @@ class FlagChallengeBattleModel extends ModelBase_1.ModelBase {
         return this.GetPreCalculatedLevelExp()
     }
     GetCacheLevel() {
-        return this.VoC.Level
+        return this._nC.Level
     }
     GetCacheLevelExp() {
-        return this.VoC.Exp
+        return this._nC.Exp
     }
     GetTempLevelUpExp(e) {
         e = e ?? this.GetTempLevel(), e = this.GetTempLevelExpRange(e);

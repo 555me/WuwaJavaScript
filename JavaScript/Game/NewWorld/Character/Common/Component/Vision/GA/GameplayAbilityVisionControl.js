@@ -13,7 +13,7 @@ const Log_1 = require("../../../../../../../Core/Common/Log"),
     GameplayAbilityVisionMisc_1 = require("./GameplayAbilityVisionMisc");
 class GameplayAbilityVisionControl extends GameplayAbilityVisionBase_1.GameplayAbilityVisionBase {
     constructor() {
-        super(...arguments), this.wZo = void 0, this.BZo = void 0, this.kQo = 0, this.ota = void 0, this._yo = (i, t, e) => {
+        super(...arguments), this.wZo = void 0, this.BZo = void 0, this.kQo = 0, this.ota = void 0, this.ACp = !1, this._yo = (i, t, e) => {
             t < Number.EPSILON && (this.TeamComponent?.SetTeamTag(1), this.GameplayTagComponent.HasTag(GameplayAbilityVisionMisc_1.skillTag) ? this.wZo || (this.wZo = this.GameplayTagComponent.ListenForTagAddOrRemove(GameplayAbilityVisionMisc_1.skillTag, (i, t) => {
                 t || (this.wZo?.EndTask(), this.wZo = void 0, this.bZo())
             })) : this.bZo())
@@ -39,12 +39,12 @@ class GameplayAbilityVisionControl extends GameplayAbilityVisionBase_1.GameplayA
         if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 28, "GameplayAbilityVisionControl.OnActivateAbility"), GameplayAbilityVisionControl.VisionControlHandle) return !1;
         var i = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantPhantomRole);
         if (!i) return !1;
-        i.Entity.CheckGetComponent(101)?.SetTeamTag(2), GameplayAbilityVisionControl.VisionControlHandle = i, this.GZo(i), this.BZo = ModelManager_1.ModelManager.SceneTeamModel.CurrentGroupType;
+        i.Entity.CheckGetComponent(103)?.SetTeamTag(2), GameplayAbilityVisionControl.VisionControlHandle = i, this.GZo(i), this.BZo = ModelManager_1.ModelManager.SceneTeamModel.CurrentGroupType;
         i = ModelManager_1.ModelManager.PlayerInfoModel.GetId() ?? 0;
         return ModelManager_1.ModelManager.SceneTeamModel.SwitchGroup(i, -1, !0), !0
     }
     OnEndAbility() {
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 28, "GameplayAbilityVisionControl.OnEndAbility"), !!GameplayAbilityVisionControl.VisionControlHandle && (this.NZo(), !0)
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 28, "GameplayAbilityVisionControl.OnEndAbility"), !(!GameplayAbilityVisionControl.VisionControlHandle || this.ACp || (this.ACp = !0, this.NZo(), 0))
     }
     qZo(i) {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.CreatureDataComponent.GetSummonerId());
@@ -52,10 +52,10 @@ class GameplayAbilityVisionControl extends GameplayAbilityVisionBase_1.GameplayA
     }
     bZo() {
         var i = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.CreatureDataComponent.GetSummonerId());
-        i?.Valid ? i.Entity.GetComponent(46).EndAbilityVision(3) : GameplayAbilityVisionControl.VisionControlHandle = void 0
+        i?.Valid ? i.Entity.GetComponent(48).EndAbilityVision(3) : GameplayAbilityVisionControl.VisionControlHandle = void 0
     }
     GZo(i) {
-        i.Valid && (i = i.Entity.GetComponent(185)).AddBuff(CharacterBuffIds_1.buffId.VisionControl, {
+        i.Valid && (i = i.Entity.GetComponent(187)).AddBuff(CharacterBuffIds_1.buffId.VisionControl, {
             InstigatorId: i.CreatureDataId,
             Reason: "操控幻象回满能量"
         })
@@ -64,7 +64,7 @@ class GameplayAbilityVisionControl extends GameplayAbilityVisionBase_1.GameplayA
         this.ota = TimerSystem_1.TimerSystem.Delay(() => {
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 28, "幻象消失材质没有正常结束，被保底"), this.Cga()
         }, GameplayAbilityVisionMisc_1.VISION_HIDDEN_DELAY);
-        var i = GameplayAbilityVisionControl.VisionControlHandle.Entity.GetComponent(21);
+        var i = GameplayAbilityVisionControl.VisionControlHandle.Entity.GetComponent(23);
         i?.AddCue(GameplayAbilityVisionMisc_1.MORPH_PARTICLE_CUE_ID, {
             Sync: !0,
             Instant: !0
@@ -76,12 +76,12 @@ class GameplayAbilityVisionControl extends GameplayAbilityVisionBase_1.GameplayA
         })
     }
     Cga() {
-        this.ota = void 0, this.CueComponent.AddCue(GameplayAbilityVisionMisc_1.ROLE_APPEAR_CUE_ID, {
+        this.ota = void 0, this.ACp = !1, this.CueComponent.AddCue(GameplayAbilityVisionMisc_1.ROLE_APPEAR_CUE_ID, {
             Sync: !0,
             Instant: !0
         });
         var i = ModelManager_1.ModelManager.PlayerInfoModel.GetId() ?? 0;
-        ModelManager_1.ModelManager.SceneTeamModel.SwitchGroup(i, this.BZo ?? 1), this.BZo = void 0, (GameplayAbilityVisionControl.VisionControlHandle?.Entity?.GetComponent(21))?.RemoveCueByHandle(this.kQo), GameplayAbilityVisionControl.VisionControlHandle = void 0
+        ModelManager_1.ModelManager.SceneTeamModel.SwitchGroup(i, this.BZo ?? 1), this.BZo = void 0, (GameplayAbilityVisionControl.VisionControlHandle?.Entity?.GetComponent(23))?.RemoveCueByHandle(this.kQo), GameplayAbilityVisionControl.VisionControlHandle = void 0
     }
 }(exports.GameplayAbilityVisionControl = GameplayAbilityVisionControl).VisionControlHandle = void 0;
 //# sourceMappingURL=GameplayAbilityVisionControl.js.map

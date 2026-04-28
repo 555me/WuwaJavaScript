@@ -44,7 +44,8 @@ class PhantomManageViewModel extends ViewModelBase {
         s.has(t) ? s.delete(t) : s.add(t), this.SSd(s, e)
     }
     GetSelectSet() {
-        return this.GetData(0)
+        var t = this.GetData(0);
+        return void 0 === t ? new Set : t
     }
     SSd(t, e) {
         this.SetData(0, t, e), ModelManager_1.ModelManager.InventoryModel.SetPhantomManageSelectSet(t)

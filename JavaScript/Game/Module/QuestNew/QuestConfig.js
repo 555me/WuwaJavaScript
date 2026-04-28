@@ -135,6 +135,16 @@ class QuestNewConfig extends ConfigBase_1.ConfigBase {
         if (r) return r.TypeColor;
         Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "任务类型表：id = 的配置找不到", ["questType", e])
     }
+    GetQuestMainTypeCircleColor(e) {
+        var r = this.GetQuestTypeConfig(e);
+        if (r) return this.GetQuestMainTypeConfig(r.MainId).CircleColor;
+        Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "任务类型表：id = 的配置找不到", ["questType", e])
+    }
+    GetQuestMainTypeTrackBgColor(e) {
+        var r = this.GetQuestTypeConfig(e);
+        if (r) return this.GetQuestMainTypeConfig(r.MainId).TrackBgColor;
+        Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "任务类型表：id = 的配置找不到", ["questType", e])
+    }
     GetQuestTypeTextColor(e) {
         var r = this.GetQuestTypeConfig(e);
         if (r) return r.TextColor;
@@ -149,8 +159,8 @@ class QuestNewConfig extends ConfigBase_1.ConfigBase {
         return e ? e.QuestUpdateTipsTime : 0
     }
     GetQuestNodeAreaInfo(e, r) {
-        var t, o = e + "_" + r;
-        return PublicUtil_1.PublicUtil.UseDbConfig() ? (t = AreaQuestTrackingById_1.configAreaQuestTrackingById.GetConfig(o)) ? t.AreaList : void(Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到任务节点所在的区域信息", ["questId", e], ["nodeId", r])) : this.W1_.get(o)
+        var t, i = e + "_" + r;
+        return PublicUtil_1.PublicUtil.UseDbConfig() ? (t = AreaQuestTrackingById_1.configAreaQuestTrackingById.GetConfig(i)) ? t.AreaList : void(Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到任务节点所在的区域信息", ["questId", e], ["nodeId", r])) : this.W1_.get(i)
     }
 }
 exports.QuestNewConfig = QuestNewConfig;

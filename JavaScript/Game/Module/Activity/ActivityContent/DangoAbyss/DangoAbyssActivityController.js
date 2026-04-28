@@ -63,10 +63,10 @@ class DangoAbyssActivityController extends ActivityControllerBase_1.ActivityCont
         return !1
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(18641, this.Io_), Net_1.Net.Register(20594, this.uvc), Net_1.Net.Register(20977, this.dvc), Net_1.Net.Register(21861, this.mvc), Net_1.Net.Register(24849, this.fvc), Net_1.Net.Register(27664, this.VNc)
+        Net_1.Net.Register(27714, this.Io_), Net_1.Net.Register(15160, this.uvc), Net_1.Net.Register(19640, this.dvc), Net_1.Net.Register(21657, this.mvc), Net_1.Net.Register(28957, this.fvc), Net_1.Net.Register(26144, this.VNc)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(18641), Net_1.Net.UnRegister(20594), Net_1.Net.UnRegister(20977), Net_1.Net.UnRegister(21861), Net_1.Net.UnRegister(24849), Net_1.Net.UnRegister(27664)
+        Net_1.Net.UnRegister(27714), Net_1.Net.UnRegister(15160), Net_1.Net.UnRegister(19640), Net_1.Net.UnRegister(21657), Net_1.Net.UnRegister(28957), Net_1.Net.UnRegister(26144)
     }
     cvc() {
         for (const e of ModelManager_1.ModelManager.ActivityModel.GetAllActivityMap())
@@ -81,26 +81,26 @@ class DangoAbyssActivityController extends ActivityControllerBase_1.ActivityCont
     }
     static RequestGetAbyssRewardList(e) {
         var t = new Protocol_1.Aki.Protocol.M0c;
-        t.BVn = e, Net_1.Net.Call(20534, t, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20099)
+        t.BVn = e, Net_1.Net.Call(17902, t, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28720)
         })
     }
     static RequestAbyssDangoLevelUp(t, o) {
         var e = new Protocol_1.Aki.Protocol.I0c;
-        e.s5n = t, e.F6n = o, Net_1.Net.Call(22676, e, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15991) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAbyssDangoLevelUp, t, o)
+        e.s5n = t, e.F6n = o, Net_1.Net.Call(25915, e, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15867) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAbyssDangoLevelUp, t, o)
         })
     }
     static RequestPutPluginOnDango(e, t, o) {
         var i = new Protocol_1.Aki.Protocol.b0c;
-        i.Q0c = e, i.j0c = t, Net_1.Net.Call(15229, i, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18401) : this.ShowEquipTipsByState(o)
+        i.Q0c = e, i.j0c = t, Net_1.Net.Call(20162, i, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22896) : this.ShowEquipTipsByState(o)
         })
     }
     static RequestPluginRecovery(e) {
         var t = new Protocol_1.Aki.Protocol.w0c;
-        t.cPc = e, Net_1.Net.Call(25007, t, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21075) : (e = e.uPc, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAbyssPluginRecovery, e))
+        t.cPc = e, Net_1.Net.Call(18586, t, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22754) : (e = e.uPc, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAbyssPluginRecovery, e))
         })
     }
     static GetAbyssChallengeByActivityId(e) {

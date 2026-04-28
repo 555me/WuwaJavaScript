@@ -91,12 +91,12 @@ class BulletStaticFunction {
         let r = void 0;
         var s = o.BulletInitParams.Owner.GetComponent(1),
             s = (s && (r = s.GetReplaceEffect(e)), EffectSystem_1.EffectSystem.SpawnEffect(t, i, r || e, a, l, 0)),
-            t = (EffectSystem_1.EffectSystem.SetAdditionTimeScale(14, s, o.Attacker?.GetComponent(133)?.GetTopForeverTimeScale(0) ?? ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation), EffectSystem_1.EffectSystem.GetNiagaraComponent(s));
+            t = (EffectSystem_1.EffectSystem.SetAdditionTimeScale(14, s, o.Attacker?.GetComponent(135)?.GetTopForeverTimeScale(0) ?? ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation), EffectSystem_1.EffectSystem.GetNiagaraComponent(s));
         return o.AttackerActorComp?.Valid && (i = o.AttackerActorComp.Owner, e = o.Attacker ? o.Attacker.Id : void 0, i) && e && (a = i.GetComponentByClass(UE.KuroEnviInteractionComponent.StaticClass())) && a.IsValid() && a.bUseSPModelShiftColor && (t instanceof UE.NiagaraComponent ? a.SetNiagaraCompShiftColor(t) : t instanceof NiagaraComponentHandle_1.NiagaraComponentHandle && t.SetEnviInteractionComp(a)), s
     }
     static DestroyEffect(t, e = !0) {
         var i, o = t.EffectInfo;
-        o.HandOver || o.IsEffectDestroy || (o.IsEffectDestroy = !0, EffectSystem_1.EffectSystem.IsValid(o.Effect) && ((i = EffectSystem_1.EffectSystem.GetSureEffectActor(o.Effect))?.IsValid() && i.K2_DetachFromActor(1, 1, 1), o.IsFinishAuto ? (e && (EffectSystem_1.EffectSystem.SetTimeScale(o.Effect, 1), i = t.Attacker?.GetComponent(133)?.GetTopForeverTimeScale(0) ?? ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation, EffectSystem_1.EffectSystem.SetAdditionTimeScale(14, o.Effect, i)), EffectSystem_1.EffectSystem.StopEffectById(o.Effect, "[BulletStaticFunction.DestroyEffect] IsFinishAuto=true", !1)) : EffectSystem_1.EffectSystem.StopEffectById(o.Effect, "[BulletStaticFunction.DestroyEffect] IsFinishAuto=false", !0)))
+        o.HandOver || o.IsEffectDestroy || (o.IsEffectDestroy = !0, EffectSystem_1.EffectSystem.IsValid(o.Effect) && ((i = EffectSystem_1.EffectSystem.GetSureEffectActor(o.Effect))?.IsValid() && i.K2_DetachFromActor(1, 1, 1), o.IsFinishAuto ? (e && (EffectSystem_1.EffectSystem.SetTimeScale(o.Effect, 1), i = t.Attacker?.GetComponent(135)?.GetTopForeverTimeScale(0) ?? ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation, EffectSystem_1.EffectSystem.SetAdditionTimeScale(14, o.Effect, i)), EffectSystem_1.EffectSystem.StopEffectById(o.Effect, "[BulletStaticFunction.DestroyEffect] IsFinishAuto=true", !1)) : EffectSystem_1.EffectSystem.StopEffectById(o.Effect, "[BulletStaticFunction.DestroyEffect] IsFinishAuto=false", !0)))
     }
     static SetBulletEffectTimeScale(t, e, i = !1) {
         EffectSystem_1.EffectSystem.IsValid(t.Effect) && EffectSystem_1.EffectSystem.SetTimeScale(t.Effect, e, i)
@@ -130,7 +130,7 @@ class HitStaticFunction {
     }
     static CreateEffectContext(e, i) {
         if (e) {
-            var o, a = e.GetComponent(54),
+            var o, a = e.GetComponent(56),
                 l = e.GetComponent(1);
             let t = void 0;
             return l?.Valid && ((t = a ? ((o = new EffectAudioContext_1.EffectAudioContext).FromPrimaryRole = 0 === a.CurrentPriority, o) : new EffectContext_1.EffectContext).SourceObject = l?.Owner, t.EntityId = e.Id, t.DisablePostProcess = i), t

@@ -87,7 +87,7 @@ class MotorcycleTaskTabView extends UiTabViewBase_1.UiTabViewBase {
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
         var t, i;
-        if (e[0].includes("Reward")) return e = Number(e[1]), t = (e = this.Xmf?.UnsafeGetGridProxy(e))?.GetBtnGet(), i = e?.GetNavigationItem(), e ? [t, i] : void 0
+        if (0 !== e.length) return "Tab" === (t = e[0]) ? (i = Number(e[1]), (i = (this.Ivt?.GetTabItemByIndex(i))?.GetRootItem()) ? [i, i] : void 0) : t.includes("Reward") && (i = Number(e[1]), e = (t = this.Xmf?.UnsafeGetGridProxy(i))?.GetBtnGet(), i = t?.GetNavigationItem(), t) ? [e, i] : void 0
     }
 }
 exports.MotorcycleTaskTabView = MotorcycleTaskTabView;

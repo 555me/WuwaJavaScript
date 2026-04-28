@@ -37,7 +37,7 @@ class BattlePassRewardView extends UiTabViewBase_1.UiTabViewBase {
         }, this.R2i = () => {
             var e = this.vVt.NCi,
                 e = this.vVt.TryGetCachedData(e);
-            e && (e = e.Level - 1, 0 !== (e = ModelManager_1.ModelManager.BattlePassModel.GetNextStageLevel(e))) && this.E2i.Refresh(ModelManager_1.ModelManager.BattlePassModel.GetRewardData(e), !1, 0)
+            e && (e = e.Level - 1, 0 !== (e = ModelManager_1.ModelManager.BattlePassModel.GetNextStageLevel(e))) && this.E2i.GetGirdLevel() !== e && this.E2i.Refresh(ModelManager_1.ModelManager.BattlePassModel.GetRewardData(e), !1, 0)
         }
     }
     OnRegisterComponent() {

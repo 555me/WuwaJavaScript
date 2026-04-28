@@ -2,8 +2,7 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.MenuModel = void 0;
-const UE = require("ue"),
-    Application_1 = require("../../../Core/Application/Application"),
+const Application_1 = require("../../../Core/Application/Application"),
     CustomPromise_1 = require("../../../Core/Common/CustomPromise"),
     Info_1 = require("../../../Core/Common/Info"),
     Log_1 = require("../../../Core/Common/Log"),
@@ -30,42 +29,13 @@ const UE = require("ue"),
     MenuVersionCheckData_1 = require("./Views/MenuVersionCheckData");
 class MenuModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.YNa = new Map, this.zNa = new Map, this.Yhm = new Map, this.ywi = void 0, this.zhm = new Map, this.IsEdited = !1, this.Cac = void 0, this.KeySettingInputControllerType = 0, this.IsWaitForKeyInput = !1, this.LowShake = 0, this.MiddleShake = 0, this.HighShake = 0, this.SimulatedPlatform = -1, this.AllowResolutionList = void 0, this.QualityInfoPercentage = 0, this.IsOpenedImageOverloadConfirmBox = !1, this.IsRayTracingOpenChecked = void 0, this.NeedRayTracingSubChange = void 0, this.IsVulkanOpenChecked = !1, this.pNn = new Map([
+        super(...arguments), this.YNa = new Map, this.zNa = new Map, this.Yhm = new Map, this.ywi = void 0, this.zhm = new Map, this.IsEdited = !1, this.Cac = void 0, this.KeySettingInputControllerType = 0, this.IsWaitForKeyInput = !1, this.LowShake = 0, this.MiddleShake = 0, this.HighShake = 0, this.SimulatedPlatform = -1, this.AllowResolutionList = void 0, this.QualityInfoPercentage = 0, this.IsOpenedImageOverloadConfirmBox = !1, this.IsRayTracingOpenChecked = void 0, this.NeedRayTracingSubChange = void 0, this.IsVulkanOpenChecked = !1, this.IsAnisoLevelOpenChecked = !1, this.pNn = new Map([
             [GameSettingsDefine_1.EFunction.CdKey, FeatureRestrictionTemplate_1.FeatureRestrictionTemplate.TemplateForPioneerClient]
-        ]), this.FilterSettingViewModel = void 0, this.ktu = void 0, this.Otu = void 0
+        ]), this.FilterSettingViewModel = void 0, this.ktu = void 0, this.Otu = void 0, this.HasApplyRecommendData = !1
     }
     get IsImageQualityCustom() {
-        if (void 0 === this.Cac) {
-            this.Cac = !1;
-            var e, t, i = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.IMAGEQUALITY),
-                i = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(i);
-            for ([e, t] of GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetOtherChangedValue(i))
-                if ((e !== GameSettingsDefine_1.EFunction.MOBILERESOLUTION || Info_1.Info.IsMobilePlatform()) && (e !== GameSettingsDefine_1.EFunction.PCVSYNC || Info_1.Info.IsPcOrGamepadPlatform()) && !(e === GameSettingsDefine_1.EFunction.VOLUMEFOG && Info_1.Info.IsMacPlatform() || e === GameSettingsDefine_1.EFunction.NPCDENSITY && UE.KuroStaticLibrary.IsLowMemoryDevice() || e === GameSettingsDefine_1.EFunction.RayTracing))
-                    if (e === GameSettingsDefine_1.EFunction.SUPERRESOLUTION) {
-                        if (Info_1.Info.IsWindowsPlatform()) {
-                            var n = GameSettingsDefine_1.EFunction.SUPERRESOLUTION,
-                                a = GameSettingsDefine_1.EFunction.SUPERRESOLUTION,
-                                r = t,
-                                s = ([n, a, r] = GameSettingsDeviceRender_1.GameSettingsDeviceRender.MapSuperResolutionRecommendValue(n, a, r), this.GetDataCacheOrCurValue(n) ?? 0);
-                            if (0 === s) {
-                                Log_1.Log.CheckInfo() && Log_1.Log.Info("Menu", 92, "画质相关项被手动修改过：未开启超级分辨率", ["superResolutionId", n]), this.Cac = !0;
-                                break
-                            }
-                            s = this.GetDataCacheOrCurValue(a) ?? 0;
-                            if (r !== s) {
-                                Log_1.Log.CheckInfo() && Log_1.Log.Info("Menu", 92, "画质相关项被手动修改过：超级分辨率质量档位", ["superResolutionId", n], ["qualityId", a], ["target value", r], ["current value", s]), this.Cac = !0;
-                                break
-                            }
-                        }
-                    } else {
-                        n = this.GetDataCacheOrCurValue(e);
-                        if (void 0 !== n && t !== n) {
-                            Log_1.Log.CheckInfo() && Log_1.Log.Info("Menu", 64, "画质相关项被手动修改过", ["functionId", e], ["target value", t]), this.Cac = !0;
-                            break
-                        }
-                    }
-        }
-        return this.Cac
+        var e;
+        return void 0 === this.Cac && (e = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.IMAGEQUALITY), this.Cac = !GameSettingsManager_1.GameSettingsManager.CheckIsMatchQualityRecommend(e, e => this.GetDataCacheOrCurValue(e))), this.Cac
     }
     set IsImageQualityCustom(e) {
         this.Cac = e
@@ -231,6 +201,10 @@ class MenuModel extends ModelBase_1.ModelBase {
                 FunctionId: GameSettingsDefine_1.EFunction.LOADINGRANGESCALELEVEL,
                 Key: "LoadingRangeScaleLevel",
                 ScoreTable: MenuDefine_1.pcLoadingRangeScores
+            }, {
+                FunctionId: GameSettingsDefine_1.EFunction.AnisoLevel,
+                Key: "AnisoLevel",
+                ScoreTable: MenuDefine_1.anisotropyScores
             }],
             i = {
                 ShadowQuality: 0,
@@ -248,7 +222,8 @@ class MenuModel extends ModelBase_1.ModelBase {
                 RayTracingGI: 0,
                 RayTracingReflection: 0,
                 RayTracedShadow: 0,
-                LoadingRangeScaleLevel: 0
+                LoadingRangeScaleLevel: 0,
+                AnisoLevel: 0
             };
         for (const [a, r] of e) {
             var n = t.find(e => e.FunctionId === a);
@@ -270,11 +245,11 @@ class MenuModel extends ModelBase_1.ModelBase {
                 fieldMappings: e
             } = this.DJd(e);
         let n = 0;
-        for (const g of e) {
-            var a, r, s, o, _ = g.FunctionId;
-            let e = i[g.Key],
-                t = this.GetDataCacheOrCurValue(g.FunctionId) ?? 0;
-            _ === GameSettingsDefine_1.EFunction.SUPERRESOLUTION && (r = a = _, [a, r, e] = GameSettingsDeviceRender_1.GameSettingsDeviceRender.MapSuperResolutionRecommendValue(a, r, e), s = this.GetDataCacheOrCurValue(a) ?? 0, r = this.GetDataCacheOrCurValue(r) ?? 0, a === GameSettingsDefine_1.EFunction.FSR ? (e = MenuDefine_1.superResolutionScores.length - 2, 1 === s && (t = MenuDefine_1.superResolutionScores.length - 2)) : (99 === e ? e = 2 : e += 2, t = 99 === r ? 2 : r + 2), 0 === s) && (t = MenuDefine_1.superResolutionScores.length - 1), (_ === GameSettingsDefine_1.EFunction.RayTracedGI || _ === GameSettingsDefine_1.EFunction.RayTracedReflection || _ === GameSettingsDefine_1.EFunction.RayTracedShadow) && 0 < t ? (t = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.RayTracing) ?? 0, a = 4e3 / GameSettingsDeviceRender_1.GameSettingsDeviceRender.DeviceScore, r = MathUtils_1.MathUtils.Clamp(a, .6, 3), s = this.GId(t, e, g.ScoreTable) * r, n += s, this.zhm?.set(_, s)) : (o = this.GId(t, e, g.ScoreTable), n += o, this.zhm?.set(_, o))
+        for (const u of e) {
+            var a, r, s, o, _ = u.FunctionId;
+            let e = i[u.Key],
+                t = this.GetDataCacheOrCurValue(u.FunctionId) ?? 0;
+            _ === GameSettingsDefine_1.EFunction.SUPERRESOLUTION && (s = a = _, [a, s, e] = GameSettingsDeviceRender_1.GameSettingsDeviceRender.MapSuperResolutionRecommendValue(a, s, e), r = this.GetDataCacheOrCurValue(a) ?? 0, s = this.GetDataCacheOrCurValue(s) ?? 0, a === GameSettingsDefine_1.EFunction.FSR ? (e = MenuDefine_1.superResolutionScores.length - 2, 1 === r && (t = MenuDefine_1.superResolutionScores.length - 2)) : (99 === e ? e = 2 : e += 2, t = 99 === s ? 2 : s + 2), s = a === GameSettingsDefine_1.EFunction.NVIDIADLSS ? MenuDefine_1.nvidiaSuperResolutionScores : MenuDefine_1.superResolutionScores, u.ScoreTable = s, 0 === r) && (t = s.length - 1), (_ === GameSettingsDefine_1.EFunction.RayTracedGI || _ === GameSettingsDefine_1.EFunction.RayTracedReflection || _ === GameSettingsDefine_1.EFunction.RayTracedShadow) && 0 < t ? (t = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.RayTracing) ?? 0, a = 4e3 / GameSettingsDeviceRender_1.GameSettingsDeviceRender.DeviceScore, r = MathUtils_1.MathUtils.Clamp(a, .6, 3), s = this.GId(t, e, u.ScoreTable) * r, n += s, this.zhm?.set(_, s)) : (o = this.GId(t, e, u.ScoreTable), n += o, this.zhm?.set(_, o))
         }
         var e = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.IMAGEQUALITY) ?? 0,
             t = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetRecommendQualityLv() ?? 0,
@@ -299,11 +274,11 @@ class MenuModel extends ModelBase_1.ModelBase {
             o = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.VOLUMEFOG) ?? 0,
             _ = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.VOLUMELIGHT) ?? 0,
             f = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.MOTIONBLUR) ?? 0,
-            g = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.FSR) ?? 0,
-            u = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.METALFX) ?? 0,
-            m = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.BLOOM) ?? 0,
-            D = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.NPCDENSITY) ?? 0,
-            h = MenuDefine_1.qualityLevelScores[GameSettingsDeviceRender_1.GameSettingsDeviceRender.GameQualitySettingLevel],
+            u = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.FSR) ?? 0,
+            g = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.METALFX) ?? 0,
+            h = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.BLOOM) ?? 0,
+            m = this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.NPCDENSITY) ?? 0,
+            D = MenuDefine_1.qualityLevelScores[GameSettingsDeviceRender_1.GameSettingsDeviceRender.GameQualitySettingLevel],
             i = MenuDefine_1.shadowQualityScores[MathUtils_1.MathUtils.Clamp(i, 0, MenuDefine_1.shadowQualityScores.length - 1)],
             n = (this.zhm.set(GameSettingsDefine_1.EFunction.SHADOWQUALITY, i), MenuDefine_1.niagaraQualityScores[MathUtils_1.MathUtils.Clamp(n, 0, MenuDefine_1.niagaraQualityScores.length - 1)]),
             a = (this.zhm.set(GameSettingsDefine_1.EFunction.NIAGARAQUALITY, n), MenuDefine_1.imageDetailScores[MathUtils_1.MathUtils.Clamp(a, 0, MenuDefine_1.imageDetailScores.length - 1)]),
@@ -312,15 +287,17 @@ class MenuModel extends ModelBase_1.ModelBase {
             o = (this.zhm.set(GameSettingsDefine_1.EFunction.ANTIALISING, s), MenuDefine_1.volumeFogScores[MathUtils_1.MathUtils.Clamp(o, 0, MenuDefine_1.volumeFogScores.length - 1)]),
             _ = (this.zhm.set(GameSettingsDefine_1.EFunction.VOLUMEFOG, o), MenuDefine_1.volumeLightScores[MathUtils_1.MathUtils.Clamp(_, 0, MenuDefine_1.volumeLightScores.length - 1)]),
             f = (this.zhm.set(GameSettingsDefine_1.EFunction.VOLUMELIGHT, _), MenuDefine_1.motionBlurScores[MathUtils_1.MathUtils.Clamp(f, 0, MenuDefine_1.motionBlurScores.length - 1)]),
-            g = (this.zhm.set(GameSettingsDefine_1.EFunction.MOTIONBLUR, f), MenuDefine_1.amdFsrScores[MathUtils_1.MathUtils.Clamp(g, 0, MenuDefine_1.amdFsrScores.length - 1)]),
-            u = (this.zhm.set(GameSettingsDefine_1.EFunction.FSR, g), MenuDefine_1.metalFxScores[MathUtils_1.MathUtils.Clamp(u, 0, MenuDefine_1.metalFxScores.length - 1)]),
-            m = (this.zhm.set(GameSettingsDefine_1.EFunction.METALFX, u), MenuDefine_1.bloomScores[MathUtils_1.MathUtils.Clamp(m, 0, MenuDefine_1.bloomScores.length - 1)]),
-            l = (this.zhm.set(GameSettingsDefine_1.EFunction.BLOOM, m), MenuDefine_1.npcDensityScores[MathUtils_1.MathUtils.Clamp(D, 0, MenuDefine_1.npcDensityScores.length - 1)]),
-            D = (this.zhm.set(GameSettingsDefine_1.EFunction.NPCDENSITY, l), MenuDefine_1.vegetationDensityScores[MathUtils_1.MathUtils.Clamp(D, 0, MenuDefine_1.vegetationDensityScores.length - 1)]),
-            D = (this.zhm.set(GameSettingsDefine_1.EFunction.VegetationDensity, D), this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.LOADINGRANGESCALELEVEL) ?? 0),
-            D = MenuDefine_1.mobileLoadingRangeScores[MathUtils_1.MathUtils.Clamp(D, 0, MenuDefine_1.mobileLoadingRangeScores.length - 1)],
-            h = (this.zhm.set(GameSettingsDefine_1.EFunction.LOADINGRANGESCALELEVEL, D), h + i + n + a + r + s + o + _ + f + g + u + m + l + D);
-        return h * e * t
+            u = (this.zhm.set(GameSettingsDefine_1.EFunction.MOTIONBLUR, f), MenuDefine_1.amdFsrScores[MathUtils_1.MathUtils.Clamp(u, 0, MenuDefine_1.amdFsrScores.length - 1)]),
+            g = (this.zhm.set(GameSettingsDefine_1.EFunction.FSR, u), MenuDefine_1.metalFxScores[MathUtils_1.MathUtils.Clamp(g, 0, MenuDefine_1.metalFxScores.length - 1)]),
+            h = (this.zhm.set(GameSettingsDefine_1.EFunction.METALFX, g), MenuDefine_1.bloomScores[MathUtils_1.MathUtils.Clamp(h, 0, MenuDefine_1.bloomScores.length - 1)]),
+            l = (this.zhm.set(GameSettingsDefine_1.EFunction.BLOOM, h), MenuDefine_1.npcDensityScores[MathUtils_1.MathUtils.Clamp(m, 0, MenuDefine_1.npcDensityScores.length - 1)]),
+            m = (this.zhm.set(GameSettingsDefine_1.EFunction.NPCDENSITY, l), MenuDefine_1.vegetationDensityScores[MathUtils_1.MathUtils.Clamp(m, 0, MenuDefine_1.vegetationDensityScores.length - 1)]),
+            m = (this.zhm.set(GameSettingsDefine_1.EFunction.VegetationDensity, m), this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.LOADINGRANGESCALELEVEL) ?? 0),
+            m = MenuDefine_1.mobileLoadingRangeScores[MathUtils_1.MathUtils.Clamp(m, 0, MenuDefine_1.mobileLoadingRangeScores.length - 1)],
+            S = (this.zhm.set(GameSettingsDefine_1.EFunction.LOADINGRANGESCALELEVEL, m), this.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.AnisoLevel) ?? 0),
+            S = MenuDefine_1.anisotropyScores[MathUtils_1.MathUtils.Clamp(S, 0, MenuDefine_1.anisotropyScores.length - 1)],
+            D = (this.zhm.set(GameSettingsDefine_1.EFunction.AnisoLevel, S), D + i + n + a + r + s + o + _ + f + u + g + h + l + m + S);
+        return D * e * t
     }
     GetLoadPercentage() {
         if (Info_1.Info.IsMobilePlatform()) return 100 * this.GetQualitySettingScoreMobilePlatform() / GameSettingsDeviceRender_1.GameSettingsDeviceRender.DeviceScore;

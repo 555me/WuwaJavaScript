@@ -55,8 +55,12 @@ class MenuScrollSettingSwitchItem extends MenuScrollSettingBaseItem_1.MenuScroll
         this.RefreshInteractionGroup(i, t)
     }
     Sbi(t) {
-        let i = this.Data.OptionsNameList[t];
-        this.Sac() && (i = MenuDefine_1.CUSTOM_TEXT_ID), this.GetText(1).ShowTextNew(i), this.GetSprite(7).SetUIActive(this.Data.IsRecommendIndex(t))
+        if (!this.Data.GetEnable()) {
+            var i = this.Data.GetDisableOverrideText();
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 95, "选项被禁用", ["functionId", this.Data.FunctionId], ["overrideText", i]), void 0 !== i) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 95, "选项使用禁用覆写文本", ["functionId", this.Data.FunctionId], ["overrideText", i]), void this.GetText(1).ShowTextNew(i)
+        }
+        let e = this.Data.OptionsNameList[t];
+        this.Sac() && (e = MenuDefine_1.CUSTOM_TEXT_ID), this.GetText(1).ShowTextNew(e), this.GetSprite(7).SetUIActive(this.Data.IsRecommendIndex(t))
     }
     RefreshInteractionGroup(t, i = !0) {
         i ? (this.GetButton(3).SetSelfInteractive(this.Sac() || t !== this.Data.OptionsNameList.length - 1), this.GetButton(2).SetSelfInteractive(this.Sac() || 0 !== t)) : (this.GetButton(3).SetSelfInteractive(!1), this.GetButton(2).SetSelfInteractive(!1))

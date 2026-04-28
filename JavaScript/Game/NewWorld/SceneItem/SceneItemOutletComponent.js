@@ -51,7 +51,7 @@ let SceneItemOutletComponent = SceneItemOutletComponent_1 = class SceneItemOutle
                                 var i = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t.Condition.SelfState);
                                 if (!this.Lie || !this.Lie.HasTag(i)) return
                             }
-                            e.GetComponent(1) && (i = e.GetComponent(167)) && (i.CurrentState instanceof SceneItemManipulableCastState_1.SceneItemManipulableCastState || i.CurrentState instanceof SceneItemManipulableDropState_1.SceneItemManipulableDropState || i.CurrentState instanceof SceneItemManipulableResetState_1.SceneItemManipulableResetState ? this.NSa(e, t) : EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnManipulatableItemStateModified, this.FSa))
+                            e.GetComponent(1) && (i = e.GetComponent(169)) && (i.CurrentState instanceof SceneItemManipulableCastState_1.SceneItemManipulableCastState || i.CurrentState instanceof SceneItemManipulableDropState_1.SceneItemManipulableDropState || i.CurrentState instanceof SceneItemManipulableResetState_1.SceneItemManipulableResetState ? this.NSa(e, t) : EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnManipulatableItemStateModified, this.FSa))
                         }
                     }
                 } else EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.OnManipulatableItemStateModified, this.FSa) && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.OnManipulatableItemStateModified, this.FSa)
@@ -123,7 +123,7 @@ let SceneItemOutletComponent = SceneItemOutletComponent_1 = class SceneItemOutle
                 break;
             case IComponent_1.EItemFoundation.BuildingBlock:
             case IComponent_1.EItemFoundation.PulseDevice:
-                var e = t.GetComponent(149);
+                var e = t.GetComponent(151);
                 this.bvn.AimBlockByIndex(this.qvn, e)
         }
     }
@@ -133,7 +133,7 @@ let SceneItemOutletComponent = SceneItemOutletComponent_1 = class SceneItemOutle
                 return !1;
             case IComponent_1.EItemFoundation.BuildingBlock:
             case IComponent_1.EItemFoundation.PulseDevice:
-                var e = t.GetComponent(149);
+                var e = t.GetComponent(151);
                 return this.bvn.CheckJigsawBlockIllegal(e, this.qvn);
             default:
                 return !1
@@ -145,7 +145,7 @@ let SceneItemOutletComponent = SceneItemOutletComponent_1 = class SceneItemOutle
                 return !0;
             case IComponent_1.EItemFoundation.BuildingBlock:
             case IComponent_1.EItemFoundation.PulseDevice:
-                var i = t.GetComponent(149);
+                var i = t.GetComponent(151);
                 return this.bvn.CheckJigsawBlockCorrect(i, e ?? this.qvn);
             default:
                 return !0
@@ -176,7 +176,7 @@ let SceneItemOutletComponent = SceneItemOutletComponent_1 = class SceneItemOutle
                 return Rotator_1.Rotator.Create(e.Y ?? 0, e.Z ?? 0, e.X ?? 0);
             case IComponent_1.EItemFoundation.BuildingBlock:
             case IComponent_1.EItemFoundation.PulseDevice:
-                e = t.GetComponent(149);
+                e = t.GetComponent(151);
                 return Rotator_1.Rotator.Create(0, -e.Rotation, 0);
             default:
                 return Rotator_1.Rotator.ZeroRotatorProxy
@@ -217,21 +217,21 @@ let SceneItemOutletComponent = SceneItemOutletComponent_1 = class SceneItemOutle
     }
     OnInitData(t) {
         t = t.GetParam(SceneItemOutletComponent_1)[0];
-        if (this.n$t = this.Entity.GetComponent(215), this.Lie = this.Entity.GetComponent(218), this.Config = t, this.Config.Config.Type === IComponent_1.EItemFoundation.CategoryMatching)
+        if (this.n$t = this.Entity.GetComponent(217), this.Lie = this.Entity.GetComponent(220), this.Config = t, this.Config.Config.Type === IComponent_1.EItemFoundation.CategoryMatching)
             for (const i of this.Config.Config.MatchingConfigs) {
                 var e = i.Condition.EntityMatch;
                 this.Bvn.set(e, i)
             }
-        return this.xvn = void 0, this.wvn = -1, this.Entity.GetComponent(132).SetLogicRange(ConfigManager_1.ConfigManager.ManipulateConfig.SearchRange), !0
+        return this.xvn = void 0, this.wvn = -1, this.Entity.GetComponent(134).SetLogicRange(ConfigManager_1.ConfigManager.ManipulateConfig.SearchRange), !0
     }
     OnStart() {
         this.n$t.Owner.Tags.Add(SCENE_ITEM_OUTLET_TAG), this.Lie?.AddTagAddOrRemoveListener(-662723379, this.BJa), this.Lie?.AddTagAddOrRemoveListener(-709838471, this.BJa), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.oFe);
-        var t = this.Entity.GetComponent(209);
+        var t = this.Entity.GetComponent(211);
         return t.HasTag(-662723379) || t.HasTag(-709838471) ? t.AddTag(-1381638598) : t.HasTag(-3775711) && t.AddTag(-171146886), !0
     }
     OnActivate() {
         if (this.Config.Config.Type === IComponent_1.EItemFoundation.BuildingBlock || this.Config.Config.Type === IComponent_1.EItemFoundation.PulseDevice) {
-            if (this.bvn = this.Entity.GetComponent(148), !this.bvn) return !1
+            if (this.bvn = this.Entity.GetComponent(150), !this.bvn) return !1
         } else this.Config.Config.Type === IComponent_1.EItemFoundation.RangeAdsorption && (EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal, this.H0n), StringUtils_1.StringUtils.IsEmpty(this.Config.Config.Animation.MoveCurve) || ResourceSystem_1.ResourceSystem.LoadAsync(this.Config.Config.Animation.MoveCurve, UE.CurveFloat, t => {
             t && (this.IVs = t)
         }));
@@ -256,7 +256,7 @@ let SceneItemOutletComponent = SceneItemOutletComponent_1 = class SceneItemOutle
         }
     }
     CheckCategoryMatchingMatchManipulatable(t) {
-        var e, i, n = this.Entity.GetComponent(209);
+        var e, i, n = this.Entity.GetComponent(211);
         for ([e, i] of this.Bvn)
             if (this.YCa(e, t)) {
                 if (i.Condition.SelfState) {
@@ -271,7 +271,7 @@ let SceneItemOutletComponent = SceneItemOutletComponent_1 = class SceneItemOutle
         if (e.Condition.EntityMatch) {
             if (!(0, IUtil_1.isEntitiyMatch)(e.Condition.EntityMatch, t.Category)) return !1;
             if (e.Condition.SelfState) {
-                t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.Condition.SelfState), e = this.Entity.GetComponent(209);
+                t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.Condition.SelfState), e = this.Entity.GetComponent(211);
                 if (!e) return !1;
                 if (!e.HasTag(t)) return !1
             }
@@ -279,14 +279,14 @@ let SceneItemOutletComponent = SceneItemOutletComponent_1 = class SceneItemOutle
         return !0
     }
     ChangeSilentTag() {
-        var t = this.Entity.GetComponent(209);
+        var t = this.Entity.GetComponent(211);
         t.HasTag(-1381638598) && (t.RemoveTag(-1381638598), t.AddTag(-1603486396)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 31, "[底座] ChangeSilentTag", ["State", t.GetTagNames()])
     }
     GetOutletMatchType() {
         return this.Entity.GetComponent(0).GetBaseInfo()?.Category?.ItemFoundation
     }
     IsLockOrSlient() {
-        var t = this.Entity.GetComponent(209);
+        var t = this.Entity.GetComponent(211);
         return t.HasTag(-662723379) || t.HasTag(-709838471)
     }
     MultiplayerLimitTypeCheck() {
@@ -313,14 +313,14 @@ let SceneItemOutletComponent = SceneItemOutletComponent_1 = class SceneItemOutle
             i = (this.GVs.DeepCopy(i.ActorLocationProxy), this.NVs.DeepCopy(i.ActorRotationProxy), this.n$t.ActorTransform),
             n = Vector_1.Vector.Create(e.Animation.MatchPos.X ?? 0, e.Animation.MatchPos.Y ?? 0, e.Animation.MatchPos.Z ?? 0),
             n = (this.OVs.DeepCopy(i.TransformPosition(n.ToUeVector())), Rotator_1.Rotator.Create(e.Animation.MatchRot.Y ?? 0, e.Animation.MatchRot.Z ?? 0, e.Animation.MatchRot.X ?? 0)),
-            e = (this.kVs.DeepCopy(i.TransformRotation(n.Quaternion().ToUeQuat()).Rotator()), t.GetComponent(167));
+            e = (this.kVs.DeepCopy(i.TransformRotation(n.Quaternion().ToUeQuat()).Rotator()), t.GetComponent(169));
         e.AdsorbedState?.InitAdsorptionConfig(this.IVs, this.OVs, this.kVs), e.SetState(12, "ChangeToAdsorbState"), e.TargetOutletComponent = this
     }
     YCa(t, e) {
         var i = e.GetComponent(0).GetBaseInfo();
         if (!i) return !1;
         if (!(0, IUtil_1.isEntitiyMatch)(t, i.Category)) return !1;
-        if (t.State?.State && !e.GetComponent(209)?.ContainsTagByName(t.State.State)) return !1;
+        if (t.State?.State && !e.GetComponent(211)?.ContainsTagByName(t.State.State)) return !1;
         if (t.EntityIds?.length) {
             i = e.GetComponent(0).GetPbDataId();
             if (!i || !t.EntityIds.includes(i)) return !1
@@ -341,11 +341,11 @@ let SceneItemOutletComponent = SceneItemOutletComponent_1 = class SceneItemOutle
     Kpn(t) {
         var e = this.Entity.GetComponent(0).GetCreatureDataId(),
             i = t.GetComponent(0).GetCreatureDataId(),
-            n = t.GetComponent(215);
-        const r = t.GetComponent(167);
+            n = t.GetComponent(217);
+        const r = t.GetComponent(169);
         t = Protocol_1.Aki.Protocol.Sds.create(), t.F4n = MathUtils_1.MathUtils.NumberToLong(e), t._Kn = MathUtils_1.MathUtils.NumberToLong(i), t.uKn = 1, e = Protocol_1.Aki.Protocol.Gks.create(), i = n.ActorLocationProxy, e.X = i.X, e.Y = i.Y, e.Z = i.Z, i = Protocol_1.Aki.Protocol.D2s.create(), n = n.ActorRotationProxy;
-        i.Pitch = n.Pitch, i.Roll = n.Roll, i.Yaw = n.Yaw, t.l8n = e, t._8n = i, Net_1.Net.Call(25584, t, t => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 31, "[Manipulate] Match outlet net response!", ["active", t.uKn]), t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 29756) : r.AfterRequestMatch(1 === t.uKn, this.Entity)
+        i.Pitch = n.Pitch, i.Roll = n.Roll, i.Yaw = n.Yaw, t.l8n = e, t._8n = i, Net_1.Net.Call(29464, t, t => {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 31, "[Manipulate] Match outlet net response!", ["active", t.uKn]), t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 17880) : r.AfterRequestMatch(1 === t.uKn, this.Entity)
         })
     }
     fza(t) {
@@ -354,17 +354,17 @@ let SceneItemOutletComponent = SceneItemOutletComponent_1 = class SceneItemOutle
             n = Protocol_1.Aki.Protocol.LFs.create(),
             r = Protocol_1.Aki.Protocol.Gks.create(),
             o = Protocol_1.Aki.Protocol.D2s.create(),
-            s = t.GetComponent(149),
-            a = t.GetComponent(215),
+            s = t.GetComponent(151),
+            a = t.GetComponent(217),
             h = a.ActorLocationProxy,
             a = a.ActorRotationProxy;
-        i.N5n = this.qvn.Row, i.F5n = this.qvn.Col, i.V5n = s.Rotation, r.X = h.X, r.Y = h.Y, r.Z = h.Z, o.Pitch = a.Pitch, o.Roll = a.Roll, o.Yaw = a.Yaw, n.l8n = r, n._8n = o, e.G5n = MathUtils_1.MathUtils.NumberToLong(this.Entity.GetComponent(0).GetCreatureDataId()), e.O5n = MathUtils_1.MathUtils.NumberToLong(t.GetComponent(0).GetCreatureDataId()), e.H5n = 1, e.k5n = i, e.sKn = n, Net_1.Net.Call(18420, e, t => {
-            t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 29756)
+        i.N5n = this.qvn.Row, i.F5n = this.qvn.Col, i.V5n = s.Rotation, r.X = h.X, r.Y = h.Y, r.Z = h.Z, o.Pitch = a.Pitch, o.Roll = a.Roll, o.Yaw = a.Yaw, n.l8n = r, n._8n = o, e.G5n = MathUtils_1.MathUtils.NumberToLong(this.Entity.GetComponent(0).GetCreatureDataId()), e.O5n = MathUtils_1.MathUtils.NumberToLong(t.GetComponent(0).GetCreatureDataId()), e.H5n = 1, e.k5n = i, e.sKn = n, Net_1.Net.Call(28082, e, t => {
+            t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 17880)
         })
     }
     GetType() {
         return this.Config.Config.Type
     }
 };
-SceneItemOutletComponent = SceneItemOutletComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(172)], SceneItemOutletComponent), exports.SceneItemOutletComponent = SceneItemOutletComponent;
+SceneItemOutletComponent = SceneItemOutletComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(174)], SceneItemOutletComponent), exports.SceneItemOutletComponent = SceneItemOutletComponent;
 //# sourceMappingURL=SceneItemOutletComponent.js.map

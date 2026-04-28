@@ -32,7 +32,7 @@ class GachaButton extends UiPanelBase_1.UiPanelBase {
                         if (5 === e.Id && o <= 0) i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(195), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i);
                         else {
                             var i = this.rjt - o;
-                            if (i <= 0) GachaController_1.GachaController.GachaRequest(e.Id, this.Times), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 34, "needTokenCount <= 0");
+                            if (i <= 0) GachaController_1.GachaController.GachaRequest(e.Id, this.Times, this.ojt.PoolInfo.Id), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 34, "needTokenCount <= 0");
                             else {
                                 const n = ModelManager_1.ModelManager.ItemExchangeModel.CalculateConsume(e.ItemId, i, 0, !0);
                                 if (n) {
@@ -65,7 +65,7 @@ class GachaButton extends UiPanelBase_1.UiPanelBase {
         var r = ModelManager_1.ModelManager.InventoryModel.GetCommonItemCount(i.GetSrcItemId());
         if (e <= r) ControllerHolder_1.ControllerHolder.ItemExchangeController.ItemExchangeRequest(i.GetDestItemId(), n, !1, (e, r) => {
             var o = ModelManager_1.ModelManager.InventoryModel.GetCommonItemCount(i.GetDestItemId());
-            n <= o && GachaController_1.GachaController.GachaRequest(this.ojt.GachaInfo.Id, this.Times)
+            n <= o && GachaController_1.GachaController.GachaRequest(this.ojt.GachaInfo.Id, this.Times, this.ojt.PoolInfo.Id)
         });
         else {
             const o = ModelManager_1.ModelManager.ItemExchangeModel.CalculateConsume(i.GetSrcItemId(), e - r, 0, !0);

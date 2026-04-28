@@ -11,14 +11,14 @@ const AudioSystem_1 = require("../../../../Core/Audio/AudioSystem"),
     CommonQteContextBase_1 = require("./CommonQteContextBase");
 class CommonQteContinuousClickContext extends CommonQteContextBase_1.CommonQteContextBase {
     constructor() {
-        super(), this.CurrentEnergyPercent = 0, this.TargetEnergyPercent = -1, this.DeltaEnergyPercentPerResponse = 0, this.DeltaEnergyPercentPerMs = 0, this.Type = 1
+        super(), this.CurrentEnergyPercent = 0, this.TargetEnergyPercent = -1, this.DeltaEnergyPercentPerResponse = 0, this.DeltaEnergyPercentPerMs = 0, this.EnergyInterpSpeedPerMs = 0, this.Jfp = 0, this.MaxComboInterval = 0, this.ProgressOnBegin = !1, this.Nmp = !1, this.Vmp = 0, this.Type = 1
     }
     OnSetConfig(t) {
         t = t.BaseConfig.ContinuousClickConfig;
-        this.CurrentEnergyPercent = t.InitialEnergyPercent, this.TargetEnergyPercent = t.TargetEnergyPercent, this.DeltaEnergyPercentPerMs = t.DeltaEnergyPercentPerSecond * TimeUtil_1.TimeUtil.Millisecond, this.DeltaEnergyPercentPerResponse = t.DeltaEnergyPercentPerClick
+        this.CurrentEnergyPercent = t.InitialEnergyPercent, this.Jfp = this.CurrentEnergyPercent, this.TargetEnergyPercent = t.TargetEnergyPercent, this.DeltaEnergyPercentPerMs = t.DeltaEnergyPercentPerSecond * TimeUtil_1.TimeUtil.Millisecond, this.EnergyInterpSpeedPerMs = t.InterpSpeedForEnergyPercent * TimeUtil_1.TimeUtil.Millisecond, this.DeltaEnergyPercentPerResponse = t.DeltaEnergyPercentPerClick, this.MaxComboInterval = t.MaxComboInterval < 0 ? t.MaxComboInterval : Math.max(0, t.MaxComboInterval * TimeUtil_1.TimeUtil.InverseMillisecond), this.ProgressOnBegin = t.ProgressOnBegin, this.Nmp = !1, this.Vmp = 0
     }
     OnResponse() {
-        this.Config && (this.IsPending() || this.IsPendingSuccess() ? (this.IsPending() && (this.CurrentEnergyPercent = MathUtils_1.MathUtils.Clamp(this.CurrentEnergyPercent + this.DeltaEnergyPercentPerResponse, 0, 100), ControllerHolder_1.ControllerHolder.CommonQteController.PlayExtraEffect(this.HandleId), ControllerHolder_1.ControllerHolder.CommonQteController.PlayQteAudio(this.Config.AudioConfig.AudioEventResponse, this.UiActor), AudioSystem_1.AudioSystem.SetRtpcValue(QteDefine_1.QTE_PROGRESS_RTPC, this.GetProgress(), {
+        this.Config && (this.IsPending() || this.IsPendingSuccess() ? (this.IsPending() && (this.Nmp && (this.Vmp = 0), this.Jfp = MathUtils_1.MathUtils.Clamp(this.Jfp + this.DeltaEnergyPercentPerResponse, 0, 100), ControllerHolder_1.ControllerHolder.CommonQteController.PlayExtraEffect(this.HandleId), ControllerHolder_1.ControllerHolder.CommonQteController.PlayQteAudio(this.Config.AudioConfig.AudioEventResponse, this.UiActor), AudioSystem_1.AudioSystem.SetRtpcValue(QteDefine_1.QTE_PROGRESS_RTPC, this.GetProgress(), {
             Actor: this.UiActor
         })), this.CheckQteConditionAndDoSuccess()) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "Qte无法接收响应", ["HandleId", this.HandleId], ["QteId", this.QteId], ["State", this.State]))
     }
@@ -27,18 +27,18 @@ class CommonQteContinuousClickContext extends CommonQteContextBase_1.CommonQteCo
     }
     CheckQteConditionMatch() {
         var t = 0 < this.DeltaEnergyPercentPerResponse && this.CurrentEnergyPercent >= this.TargetEnergyPercent,
-            e = this.DeltaEnergyPercentPerResponse < 0 && this.CurrentEnergyPercent <= this.TargetEnergyPercent;
-        return t || e
+            i = this.DeltaEnergyPercentPerResponse < 0 && this.CurrentEnergyPercent <= this.TargetEnergyPercent;
+        return t || i
     }
     OnUpdateTime(t) {
-        var e;
-        this.Config ? (this.PassTime += t, e = this.CurrentEnergyPercent, this.IsPending() && (this.CurrentEnergyPercent = MathUtils_1.MathUtils.Clamp(this.CurrentEnergyPercent + this.DeltaEnergyPercentPerMs * t, 0, 100)), t = e !== this.CurrentEnergyPercent, this.CheckQteConditionAndDoSuccess() || (!this.IsPermanent && this.PassTime > this.Duration && this.QteFail(), this.IsPending() && t && AudioSystem_1.AudioSystem.SetRtpcValue(QteDefine_1.QTE_PROGRESS_RTPC, this.GetProgress(), {
+        var i;
+        this.Config ? (this.PassTime += t, this.IsPending() && this.Nmp && 0 <= this.MaxComboInterval && (this.Vmp += t, this.Vmp > this.MaxComboInterval) ? this.QteFail() : (i = this.CurrentEnergyPercent, this.IsPending() && (this.Jfp = MathUtils_1.MathUtils.Clamp(this.Jfp + this.DeltaEnergyPercentPerMs * t, 0, 100)), 0 < this.EnergyInterpSpeedPerMs ? this.CurrentEnergyPercent = MathUtils_1.MathUtils.InterpConstantTo(this.CurrentEnergyPercent, this.Jfp, t, this.EnergyInterpSpeedPerMs) : this.CurrentEnergyPercent = this.Jfp, t = i !== this.CurrentEnergyPercent, this.CheckQteConditionAndDoSuccess() || (!this.IsPermanent && this.PassTime > this.Duration && this.QteFail(), this.IsPending() && t && AudioSystem_1.AudioSystem.SetRtpcValue(QteDefine_1.QTE_PROGRESS_RTPC, this.GetProgress(), {
             Actor: this.UiActor
-        }))) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 67, "Context中获取不到Config", ["QteId", this.QteId]), ControllerHolder_1.ControllerHolder.CommonQteController.StopCurrentQte())
+        })))) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 67, "Context中获取不到Config", ["QteId", this.QteId]), ControllerHolder_1.ControllerHolder.CommonQteController.StopCurrentQte())
     }
     OnGetAction() {
         var t;
-        return this.Config && 0 < (t = this.Config.BaseConfig.ContinuousClickConfig.UIConfig.Action) && t < QteDefine_1.qteInputActions.length ? QteDefine_1.qteInputActions[t] : void 0
+        if (this.Config) return t = 0 < (t = this.Config.BaseConfig.ContinuousClickConfig.UIConfig).ActionId ? t.ActionId : t.Action, CommonQteContextBase_1.CommonQteContextBase.GetQteActionNameByActionId(t, this.QteId)
     }
     OnGetUiConfig() {
         if (this.Config) return this.Config.BaseConfig.ContinuousClickConfig
@@ -51,6 +51,9 @@ class CommonQteContinuousClickContext extends CommonQteContextBase_1.CommonQteCo
     }
     GetProgress() {
         return 0 < this.TargetEnergyPercent ? this.CurrentEnergyPercent / this.TargetEnergyPercent : 0
+    }
+    StartComboTiming() {
+        this.Nmp = !0, this.Vmp = 0
     }
 }
 exports.CommonQteContinuousClickContext = CommonQteContinuousClickContext;

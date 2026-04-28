@@ -23,7 +23,7 @@ class RefCompLevelSequenceController extends RefCompControllerBase_1.RefCompCont
         super(...arguments), this.Type = 0, this.aRl = void 0, this.SimpleSequenceActor = void 0, this.NextSequenceJumpToEnd = !0, this.O2_ = void 0
     }
     OnStart() {
-        this.aRl = this.Entity.GetComponent(175)
+        this.aRl = this.Entity.GetComponent(177)
     }
     OnEnd() {
         for (; this.O2_ && !this.O2_.Empty;) {
@@ -62,7 +62,7 @@ class RefCompLevelSequenceController extends RefCompControllerBase_1.RefCompCont
         }
         this.G2_(t.LevelSequencePath, UE.LevelSequence, e => {
             if (e?.IsValid()) {
-                switch (this.SimpleSequenceActor ? this.SimpleSequenceActor.SetSequenceData(e) : this.SimpleSequenceActor = new SimpleLevelSequenceActor_1.default(e), this.SimpleSequenceActor.UpdateSettings(t.KeepUI), t.IsEnableCenterOffset && this.SimpleSequenceActor.SetOriginTransform(), t.Mark && 0 < t.Mark.length ? (this.aRl?.OnSequencePlayToMark(t.Mark, this.SimpleSequenceActor.GetCurrentFrame(), o), this.SimpleSequenceActor.AddOnPauseCallback(this.aRl?.OnSequencePaused)) : t.LoopRange?.LeftMark && this.SimpleSequenceActor.PlayToMark(t.LoopRange.LeftMark, i, s, n, o), RefCompLevelSequenceController.MJ.Start(), RefCompDefine_1.PrePhysicsSequenceConfig.Check(t.LevelSequencePath) && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 0"), t.PlayMode) {
+                switch (this.SimpleSequenceActor ? this.SimpleSequenceActor.SetSequenceData(e) : this.SimpleSequenceActor = new SimpleLevelSequenceActor_1.default(e), this.SimpleSequenceActor.UpdateSettings(t.KeepUI), t.IsEnableCenterOffset && this.SimpleSequenceActor.SetOriginTransform(), t.Mark && 0 < t.Mark.length ? (this.aRl?.OnSequencePlayToMark(t.Mark, this.SimpleSequenceActor.GetCurrentFrame(), o, t.LevelSequencePath), this.SimpleSequenceActor.AddOnPauseCallback(this.aRl?.OnSequencePaused)) : t.LoopRange?.LeftMark && this.SimpleSequenceActor.PlayToMark(t.LoopRange.LeftMark, i, s, n, o), RefCompLevelSequenceController.MJ.Start(), RefCompDefine_1.PrePhysicsSequenceConfig.Check(t.LevelSequencePath) && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 0"), t.PlayMode) {
                     case "shortestPath":
                         this.SimpleSequenceActor.PlayToMarkByCheckWay(t.Mark, i, s, n, o);
                         break;

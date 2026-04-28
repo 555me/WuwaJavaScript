@@ -72,7 +72,7 @@ class RoleSkillTreeSkillItemBase extends UiPanelBase_1.UiPanelBase {
             t = this.GetSkillNodeId(),
             e = ModelManager_1.ModelManager.RoleModel.GetRoleSkillTreeNodeLevel(e, t),
             i = this.GetLevelText();
-        i && (t = ConfigManager_1.ConfigManager.RoleSkillConfig.GetRoleSkillMaxLevelBySkillNodeId(t), LguiUtil_1.LguiUtil.SetLocalText(i, "LevelRichText", e, t))
+        i && (t = ConfigManager_1.ConfigManager.RoleSkillConfig.GetRoleSkillMaxLevelBySkillNodeId(t), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "RoleSkillTreeLevelText", e, t))
     }
     SetToggleCallBack(e) {
         this.pdo.SetToggleCallBack(e)
@@ -110,9 +110,9 @@ class RoleSkillTreeSkillItemBase extends UiPanelBase_1.UiPanelBase {
     RefreshSkillBranch(e = !1) {
         var t, i, s, h = this.GetLeftBranchItem(),
             r = this.GetRightBranchItem();
-        this.dug() ? (s = this.GetRoleId(), t = this.GetSkillNodeId(), i = ModelManager_1.ModelManager.RoleModel.GetRoleCurrentBranchIndex(s), e && this.y_g && this.S_g ? (h?.SetUIActive(!0), r?.SetUIActive(!0), this.y_g.StopCurrentSequence(!1, !0), this.S_g.StopCurrentSequence(!1, !0), this.y_g.PlayLevelSequenceByName(0 === i ? "Start" : "Close", !0), this.S_g.PlayLevelSequenceByName(0 !== i ? "Start" : "Close", !0)) : (this.P$g(), h?.SetUIActive(0 === i), r?.SetUIActive(0 !== i)), (e = 0 === i ? this.GetLeftBranchIcon() : this.GetRightBranchIcon()) && (i = ModelManager_1.ModelManager.RoleModel.GetSkillNodeCurrentBranchId(s, t), s = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchConfigById(i), this.SetSpriteByPath(s.Icon, e, !1))) : (h?.SetUIActive(!1), r?.SetUIActive(!1))
+        this.dug() ? (s = this.GetRoleId(), t = this.GetSkillNodeId(), i = ModelManager_1.ModelManager.RoleModel.GetRoleCurrentBranchIndex(s), e && this.y_g && this.S_g ? (h?.SetUIActive(!0), r?.SetUIActive(!0), this.y_g.StopCurrentSequence(!1, !0), this.S_g.StopCurrentSequence(!1, !0), this.y_g.PlayLevelSequenceByName(0 === i ? "Start" : "Close", !0), this.S_g.PlayLevelSequenceByName(0 !== i ? "Start" : "Close", !0)) : (this.oWg(), h?.SetUIActive(0 === i), r?.SetUIActive(0 !== i)), (e = 0 === i ? this.GetLeftBranchIcon() : this.GetRightBranchIcon()) && (i = ModelManager_1.ModelManager.RoleModel.GetSkillNodeCurrentBranchId(s, t), s = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchConfigById(i), this.SetSpriteByPath(s.Icon, e, !1))) : (h?.SetUIActive(!1), r?.SetUIActive(!1))
     }
-    P$g() {
+    oWg() {
         this.y_g?.PlayLevelSequenceByName("Start"), this.y_g?.EndSequenceLastFrame("Start"), this.S_g?.PlayLevelSequenceByName("Start"), this.S_g?.EndSequenceLastFrame("Start")
     }
     dug() {

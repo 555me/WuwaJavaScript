@@ -29,7 +29,8 @@ class FlowActionAwakeEntity extends FlowActionServerAction_1.FlowActionServerAct
                 let t = !1;
                 var e = [];
                 for (const i of o.EntityIds) FlowActionUtils_1.FlowActionUtils.CheckEntityInAoi(i) ? e.push(i) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "剧情中唤醒实体过远，请检查配置", ["pbDataId", i], ["flow", this.Context.FormatId], ["id", this.ActionInfo.ActionId]), t = !0);
-                t ? (this.Frd(e), this.RequestServerAction(!1), this.FinishExecute(!0)) : this.Frd(o.EntityIds)
+                if (t) return this.RequestServerAction(!1), e.length <= 0 ? void this.FinishExecute(!0) : void this.Frd(e);
+                this.Frd(o.EntityIds)
             } else this.FinishExecute(!0)
         } else this.FinishExecute(!0)
     }

@@ -28,9 +28,9 @@ class DropCatchGameplayRole {
     }
     set Energy(t) {
         var i;
-        this.EnergyInner !== t && (0 === t && "InSkill" === this.SkillState && this.aKg(), (i = this.xyC(t, this.MaxEnergy)) !== this.SkillState && (this.SkillState = i, this.Context.GetProxy().GetGameplayView()?.UpdateRoleSkillState()), this.EnergyInner = t, this.Context.GetProxy().GetGameplayView()?.UpdateRoleEnergy())
+        this.EnergyInner !== t && (0 === t && "InSkill" === this.SkillState && this.WKg(), (i = this.AAC(t, this.MaxEnergy)) !== this.SkillState && (this.SkillState = i, this.Context.GetProxy().GetGameplayView()?.UpdateRoleSkillState()), this.EnergyInner = t, this.Context.GetProxy().GetGameplayView()?.UpdateRoleEnergy())
     }
-    xyC(t, i) {
+    AAC(t, i) {
         return 0 === t ? "Disable" : t === i ? "InSkill" === this.SkillState ? "InSkill" : "Enable" : "InSkill" === this.SkillState ? "InSkill" : "Disable"
     }
     Init(t) {
@@ -82,7 +82,7 @@ class DropCatchGameplayRole {
         this.SkillStartTime = this.Context.GetGameplayTimeMgr().GetTime(), this.SkillState = "InSkill", this.Context.GetProxy().GetGameplayView()?.UpdateRoleSkillState(), this.OnSkillStart()
     }
     OnSkillStart() {}
-    aKg() {
+    WKg() {
         "InSkill" === this.SkillState && (this.SkillStartTime = 0, this.SkillState = "Disable", this.Context.GetProxy().GetGameplayView()?.UpdateRoleSkillState(), this.Context.GetGameplayModifierMgr().ClearAllSkillModifiers(), this.OnSkillEnd())
     }
     OnSkillEnd() {}

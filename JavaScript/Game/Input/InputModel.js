@@ -7,6 +7,7 @@ const ModelBase_1 = require("../../Core/Framework/ModelBase"),
     Switcher_1 = require("../Utils/Switcher"),
     NormalWorldInputData_1 = require("./BattleInputData/NormalWorldInputData"),
     NormalWorldMotorInputData_1 = require("./BattleInputData/NormalWorldMotorInputData"),
+    PinballBattleInputData_1 = require("./BattleInputData/PinballBattleInputData"),
     SpringManorInputData_1 = require("./BattleInputData/SpringManorInputData"),
     SurvivorsRogueInputData_1 = require("./BattleInputData/SurvivorsRogueInputData"),
     TrapDefenseInputData_1 = require("./BattleInputData/TrapDefenseInputData"),
@@ -28,7 +29,7 @@ class InputModel extends ModelBase_1.ModelBase {
         ]), this.WMe = new Array, this.KMe = new Map, this.ZPu = new Map, this.QMe = new Map, this.whh = new Map, this.OnlyMoveForward = new Switcher_1.Switcher(!1), this.IsOpenInputAxisLog = !1, this.Ze_ = void 0, this.et_ = !1, this.fYu = new Map, this.gYu = 0, this.eKa = !1
     }
     OnInit() {
-        return this.fYu.set(0, new NormalWorldInputData_1.NormalWorldInputData(0)), this.fYu.set(1, new TrapDefenseInputData_1.TrapDefenseInputData(1)), this.fYu.set(2, new SurvivorsRogueInputData_1.SurvivorsRogueInputData(2)), this.fYu.set(3, new NormalWorldMotorInputData_1.NormalWorldMotorInputData(3, 1)), this.fYu.set(4, new SpringManorInputData_1.SpringManorInputData(4)), !0
+        return this.fYu.set(0, new NormalWorldInputData_1.NormalWorldInputData(0)), this.fYu.set(1, new TrapDefenseInputData_1.TrapDefenseInputData(1)), this.fYu.set(2, new SurvivorsRogueInputData_1.SurvivorsRogueInputData(2)), this.fYu.set(3, new NormalWorldMotorInputData_1.NormalWorldMotorInputData(3, 1)), this.fYu.set(4, new SpringManorInputData_1.SpringManorInputData(4)), this.fYu.set(6, new PinballBattleInputData_1.PinballBattleInputData(6)), !0
     }
     SetCurrentInputDataType(t) {
         this.gYu = t
@@ -92,8 +93,8 @@ class InputModel extends ModelBase_1.ModelBase {
         return this.whh.clear(), !0
     }
     AddInputLayer(t, e) {
-        let r = this.whh.get(t);
-        r || (r = new InputLayer_1.InputLayerUnit, this.whh.set(t, r)), r.Add(e)
+        let a = this.whh.get(t);
+        a || (a = new InputLayer_1.InputLayerUnit, this.whh.set(t, a)), a.Add(e)
     }
     RemoveInputLayer(t) {
         var e = this.whh.get(t.UnitId);
@@ -112,7 +113,7 @@ class InputModel extends ModelBase_1.ModelBase {
         if (!this.et_) {
             this.et_ = !0;
             var t, e = new Map;
-            for (const r of DataTableUtil_1.DataTableUtil.GetDataTableAllRow(24)) 0 !== r.Action && 0 !== r.State && "None" !== r.Tag.TagName && (e.has(r.Action) || e.set(r.Action, new Map), (t = e.get(r.Action)).has(r.State) ? t.get(r.State).push(r) : t.set(r.State, [r]));
+            for (const a of DataTableUtil_1.DataTableUtil.GetDataTableAllRow(24)) 0 !== a.Action && 0 !== a.State && "None" !== a.Tag.TagName && (e.has(a.Action) || e.set(a.Action, new Map), (t = e.get(a.Action)).has(a.State) ? t.get(a.State).push(a) : t.set(a.State, [a]));
             this.Ze_ = e
         }
     }

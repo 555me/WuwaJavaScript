@@ -65,7 +65,7 @@ class SimpleLevelSequenceActor {
                 this.PlayLevelSequence()
             }))
         }, this.B_e = () => {
-            this.exe = void 0, ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.CameraInputController.Unlock(this), this.rxe = !1, ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(8), this.Wnf !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.Wnf), this.Wnf = TickSystem_1.TickSystem.InvalidId), this.$nf && this.$nf.BindSetting.IsBindToTarget() && this.Oxr?.K2_DetachFromActor(1, 1, 1), this.$nf = void 0, this.JPe || ModelManager_1.ModelManager.StaticSceneModel.IsForceKeepUi || ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.DisplayComponent.SetUiActive(!0)
+            this.exe = void 0, ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.CameraInputController.Unlock(this), this.rxe = !1, ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(8, "SimpleLevelSequenceProcess"), this.Wnf !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.Wnf), this.Wnf = TickSystem_1.TickSystem.InvalidId), this.$nf && this.$nf.BindSetting.IsBindToTarget() && this.Oxr?.K2_DetachFromActor(1, 1, 1), this.$nf = void 0, this.JPe || ModelManager_1.ModelManager.StaticSceneModel.IsForceKeepUi || ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.DisplayComponent.SetUiActive(!0)
         }, this.Qnf = i => {
             if (this.qPe?.IsValid() && (!this.X2n || this.jNf)) {
                 this.jNf = !1, this.qPe.bOverrideInstanceData = !0;
@@ -297,9 +297,9 @@ class SimpleLevelSequenceActor {
         }) : (this.exe.FadeOut = 0 !== this.FPe ? this.FPe : this.HPe, ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.PlayerComponent.ExitSceneSubCamera(this.exe, this.B_e, this.WPe)) : 1 === this.WPe ? this.B_e() : ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.PlayerComponent.ExitSceneSubCamera(this.exe, this.B_e, this.WPe) : this.B_e()
     }
     lxe(t, i, s, h, e = () => {}, r = () => {}) {
-        ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.CameraInputController.Lock(this), this.rxe = !0, ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(8, 3, () => {
-            e && e(), i <= 0 ? (r && r(), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(8, void 0, h ?? 0)) : TimerSystem_1.TimerSystem.Delay(() => {
-                r && r(), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(8, void 0, h ?? 0)
+        ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.CameraInputController.Lock(this), this.rxe = !0, ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(8, 3, "SimpleLevelSequenceProcess", () => {
+            e && e(), i <= 0 ? (r && r(), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(8, "SimpleLevelSequenceProcess", void 0, h ?? 0)) : TimerSystem_1.TimerSystem.Delay(() => {
+                r && r(), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(8, "SimpleLevelSequenceProcess", void 0, h ?? 0)
             }, (i ?? 0) * MathUtils_1.MathUtils.SecondToMillisecond)
         }, s ?? 0, 0 === t ? IAction_1.EFadeInScreenShowType.Black : IAction_1.EFadeInScreenShowType.White)
     }

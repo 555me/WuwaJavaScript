@@ -15,31 +15,31 @@ const UE = require("ue"),
     RhythmShipDefine_1 = require("../RhythmShipDefine");
 class RhythmShipCalibrationView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.DZg = 0, this.UZg = !0, this.CuC = 0, this.puC = void 0, this.Vwt = void 0, this.Fwt = void 0, this.Jvt = () => {
+        super(...arguments), this.lqe = void 0, this.seC = 0, this.aeC = !0, this.xcC = 0, this.BcC = void 0, this.Vwt = void 0, this.Fwt = void 0, this.Jvt = () => {
             var i;
-            ModelManager_1.ModelManager.RhythmShipModel.LocalCalibrationValue === this.DZg ? this.CloseMe() : ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(480)).FunctionMap.set(1, () => {
+            ModelManager_1.ModelManager.RhythmShipModel.LocalCalibrationValue === this.seC ? this.CloseMe() : ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(480)).FunctionMap.set(1, () => {
                 this.CloseMe()
             }), i.FunctionMap.set(2, () => {
                 this.L3e()
             }), i.IsEscViewTriggerCallBack = !1, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i))
-        }, this.VMC = "", this.kZg = !1, this.J7o = 0, this.vuC = 0, this.qZg = i => {
-            1 === i ? (this.UZg = !0, this.GetItem(11).SetAlpha(1)) : (this.UZg = !1, this.GetItem(11).SetAlpha(0))
-        }, this.OZg = () => {
-            this.DZg <= -RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MAX_VALUE || (this.DZg--, this.Og())
+        }, this.bBC = "", this._eC = !1, this.J7o = 0, this.kcC = 0, this.ueC = i => {
+            1 === i ? (this.aeC = !0, this.GetItem(11).SetAlpha(1)) : (this.aeC = !1, this.GetItem(11).SetAlpha(0))
+        }, this.ceC = () => {
+            this.seC <= -RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MAX_VALUE || (this.seC--, this.Og())
         }, this.L8t = () => {
-            this.DZg >= RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MAX_VALUE || (this.DZg++, this.Og())
-        }, this.GZg = () => {
-            this.kZg ? this.FZg() : this.NZg()
+            this.seC >= RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MAX_VALUE || (this.seC++, this.Og())
+        }, this.deC = () => {
+            this._eC ? this.meC() : this.feC()
         }, this.L3e = () => {
-            ModelManager_1.ModelManager.RhythmShipModel.SetLocalCalibrationValue(this.DZg), this.CloseMe()
-        }, this.yuC = !1, this.SuC = () => {
-            this.yuC = !0
-        }, this.MuC = () => {
-            this.yuC = !1, this.vuC = 0
-        }, this.EuC = !1, this.IuC = () => {
-            this.EuC = !0
-        }, this.TuC = () => {
-            this.EuC = !1, this.vuC = 0
+            ModelManager_1.ModelManager.RhythmShipModel.SetLocalCalibrationValue(this.seC), this.CloseMe()
+        }, this.qcC = !1, this.OcC = () => {
+            this.qcC = !0
+        }, this.GcC = () => {
+            this.qcC = !1, this.kcC = 0
+        }, this.FcC = !1, this.NcC = () => {
+            this.FcC = !0
+        }, this.VcC = () => {
+            this.FcC = !1, this.kcC = 0
         }
     }
     OnRegisterComponent() {
@@ -58,42 +58,42 @@ class RhythmShipCalibrationView extends UiTickViewBase_1.UiTickViewBase {
             [11, UE.UIItem],
             [12, UE.UIItem]
         ], this.BtnBindInfo = [
-            [1, this.qZg],
-            [5, this.OZg],
+            [1, this.ueC],
+            [5, this.ceC],
             [6, this.L8t],
-            [7, this.GZg],
+            [7, this.deC],
             [9, this.L3e]
         ]
     }
     async OnBeforeStartAsync() {
         var i = this.GetItem(0);
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(i.GetOwner()), this.lqe.SetCloseCallBack(this.Jvt), this.Vwt = new LongPressButtonItem_1.LongPressButtonItem(void 0, 1, void 0), this.Vwt.Initialize(this.GetButton(6), void 0, this.SuC, this.MuC, this.MuC), this.Fwt = new LongPressButtonItem_1.LongPressButtonItem(void 0, 1, void 0), this.Fwt.Initialize(this.GetButton(5), void 0, this.IuC, this.TuC, this.TuC)
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(i.GetOwner()), this.lqe.SetCloseCallBack(this.Jvt), this.Vwt = new LongPressButtonItem_1.LongPressButtonItem(void 0, 1, void 0), this.Vwt.Initialize(this.GetButton(6), void 0, this.OcC, this.GcC, this.GcC), this.Fwt = new LongPressButtonItem_1.LongPressButtonItem(void 0, 1, void 0), this.Fwt.Initialize(this.GetButton(5), void 0, this.NcC, this.VcC, this.VcC)
     }
     OnStart() {
-        this.VMC = RhythmShipController_1.RhythmShipController.LastLoopAudio, this.DZg = ModelManager_1.ModelManager.RhythmShipModel.LocalCalibrationValue ?? 0, this.GetExtendToggle(1).SetToggleState(1, !1), this.GetItem(12).SetAlpha(0), this.GetItem(12).SetUIActive(!0), this.CuC = this.GetItem(3).GetWidth(), this.puC = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(12)), this.puC.BindSequenceCloseEvent(i => {
+        this.bBC = RhythmShipController_1.RhythmShipController.LastLoopAudio, this.seC = ModelManager_1.ModelManager.RhythmShipModel.LocalCalibrationValue ?? 0, this.GetExtendToggle(1).SetToggleState(1, !1), this.GetItem(12).SetAlpha(0), this.GetItem(12).SetUIActive(!0), this.xcC = this.GetItem(3).GetWidth(), this.BcC = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(12)), this.BcC.BindSequenceCloseEvent(i => {
             "Click" === i && this.GetItem(12).SetAlpha(0)
         }), this.Og()
     }
     OnBeforeDestroy() {
-        StringUtils_1.StringUtils.IsEmpty(this.VMC) ? RhythmShipController_1.RhythmShipController.StopLoopAudioEvent() : RhythmShipController_1.RhythmShipController.PlayLoopAudioEvent(this.VMC)
+        StringUtils_1.StringUtils.IsEmpty(this.bBC) ? RhythmShipController_1.RhythmShipController.StopLoopAudioEvent() : RhythmShipController_1.RhythmShipController.PlayLoopAudioEvent(this.bBC)
     }
     Og() {
-        this.GetText(4).SetText(this.DZg.toString()), this.GetItem(10).SetAnchorOffsetX(this.DZg / RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MAX_VALUE * (this.CuC / 2)), this.GetButton(5).SetSelfInteractive(this.DZg > -RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MAX_VALUE), this.GetButton(6).SetSelfInteractive(this.DZg < RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MAX_VALUE)
+        this.GetText(4).SetText(this.seC.toString()), this.GetItem(10).SetAnchorOffsetX(this.seC / RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MAX_VALUE * (this.xcC / 2)), this.GetButton(5).SetSelfInteractive(this.seC > -RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MAX_VALUE), this.GetButton(6).SetSelfInteractive(this.seC < RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MAX_VALUE)
     }
-    NZg() {
-        this.GetItem(11).SetAnchorOffsetX(0), RhythmShipController_1.RhythmShipController.PlayLoopAudioEvent("play_ui_rhythmship_rhythm_set"), this.kZg = !0
+    feC() {
+        this.GetItem(11).SetAnchorOffsetX(0), RhythmShipController_1.RhythmShipController.PlayLoopAudioEvent("play_ui_rhythmship_rhythm_set"), this._eC = !0
     }
-    FZg() {
-        this.GetItem(11).SetAlpha(0), this.VZg()
+    meC() {
+        this.GetItem(11).SetAlpha(0), this.geC()
     }
-    VZg() {
-        this.GetItem(12).SetAlpha(1), this.GetItem(12).SetAnchorOffsetX(this.GetItem(11).GetAnchorOffsetX()), this.puC?.IsPlayingSequence("Click") ? this.puC?.ReplaySequenceByKey("Click") : this.puC?.PlayLevelSequenceByName("Click")
+    geC() {
+        this.GetItem(12).SetAlpha(1), this.GetItem(12).SetAnchorOffsetX(this.GetItem(11).GetAnchorOffsetX()), this.BcC?.IsPlayingSequence("Click") ? this.BcC?.ReplaySequenceByKey("Click") : this.BcC?.PlayLevelSequenceByName("Click")
     }
     OnTick(t) {
-        if (this.yuC ? (this.vuC > RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_LONG_CLICK_CHANGE_TIME && (this.L8t(), this.vuC = 0), this.vuC += t) : this.EuC && (this.vuC > RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_LONG_CLICK_CHANGE_TIME && (this.OZg(), this.vuC = 0), this.vuC += t), this.kZg) {
+        if (this.qcC ? (this.kcC > RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_LONG_CLICK_CHANGE_TIME && (this.L8t(), this.kcC = 0), this.kcC += t) : this.FcC && (this.kcC > RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_LONG_CLICK_CHANGE_TIME && (this.ceC(), this.kcC = 0), this.kcC += t), this._eC) {
             this.J7o += t;
-            let i = this.J7o / RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MOVE_TIME * this.CuC;
-            i > this.CuC && (i = 0), this.GetItem(11).SetAlpha(this.UZg ? 1 : 0), this.GetItem(11).SetAnchorOffsetX(i), this.J7o >= RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MOVE_TIME && (this.J7o -= RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MOVE_TIME)
+            let i = this.J7o / RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MOVE_TIME * this.xcC;
+            i > this.xcC && (i = 0), this.GetItem(11).SetAlpha(this.aeC ? 1 : 0), this.GetItem(11).SetAnchorOffsetX(i), this.J7o >= RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MOVE_TIME && (this.J7o -= RhythmShipDefine_1.RHYTHMSHIP_CAILBRATION_MOVE_TIME)
         }
     }
 }

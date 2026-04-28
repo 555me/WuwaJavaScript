@@ -59,21 +59,25 @@ class DamageView extends UiPanelBase_1.UiPanelBase {
     InitializeData(h, a, r, _, o = !1, l = !1, n = !1, E = "", U = 0, g) {
         if (_) {
             DamageView.MFt.Start(), this.TOm = n, this.gFt = _, this.uFt.FromUeVector(a), this.MOm.FromUeVector(r), this.gX1.Set(this.uFt.X, this.uFt.Y, this.uFt.Z);
-            var a = DamageUiManager_1.DamageUiManager.GetDamageTextAreaById(U),
+            var S, a = DamageUiManager_1.DamageUiManager.GetDamageTextAreaById(U),
                 r = UE.LGUIBPLibrary.ConvertWorldPosToLGUIPos(Global_1.Global.CharacterController, this.gX1);
             let i = 0,
                 t = 0,
                 s = 0,
                 e = 0;
             if (e = a ? (i = a.MinDeviationX, t = a.MaxDeviationX, s = a.MinDeviationY, a.MaxDeviationY) : (i = _.MinRandomOffsetX, t = _.MaxRandomOffsetX, s = _.MinRandomOffsetY, _.MaxRandomOffsetY), o && (i *= CRITICAL_OFFSET_SCALE, s *= CRITICAL_OFFSET_SCALE, t *= CRITICAL_OFFSET_SCALE, e *= CRITICAL_OFFSET_SCALE), this.EOm.X = MathUtils_1.MathUtils.GetRandomFloatNumber(i, t), this.EOm.Y = MathUtils_1.MathUtils.GetRandomFloatNumber(s, e), this.RFt(r.X + this.EOm.X, r.Y + this.EOm.Y), this.r7c.length = 0, g) {
-                StringUtils_1.StringUtils.IsEmpty(E) && (U = l ? "+" + h : h.toString(), this.r7c.push(U));
+                StringUtils_1.StringUtils.IsEmpty(E) && (U = this.FYg(h), this.r7c.push(l ? "+" + U : U));
                 let i = 0,
                     t = 1;
-                for (const S of g) StringUtils_1.StringUtils.IsEmpty(E) && (S.Damage = Math.floor(Math.abs(S.Damage)), ++t < MERGE_NUM ? this.r7c.push(S.IsCure ? "+" + S.Damage : S.Damage.toString()) : l ? i += S.Damage : i -= S.Damage);
-                0 < i ? this.r7c.push("+" + i) : i < 0 && this.r7c.push("" + -i)
+                for (const C of g) StringUtils_1.StringUtils.IsEmpty(E) && (C.Damage = Math.floor(Math.abs(C.Damage)), ++t < MERGE_NUM ? (S = this.FYg(C.Damage), this.r7c.push(C.IsCure ? "+" + S : S.toString())) : l ? i += C.Damage : i -= C.Damage);
+                a = this.FYg(i);
+                0 < i ? this.r7c.push("+" + a) : i < 0 && this.r7c.push(a)
             }
-            0 < this.r7c.length ? (this.IOm = 0, this.SFt(n, !1, !1), this.yFt(!1), this.IFt(this.r7c[0], !1, !1)) : (this.IOm = -1, _ = (a = !StringUtils_1.StringUtils.IsEmpty(E)) ? E : l ? "+" + h : h.toString(), this.SFt(n, o, a), this.yFt(o), this.IFt(_, o, a)), this.TFt(), this.SetActive(!0), this.dFt.SetAlpha(0), DamageView.MFt.Stop()
+            0 < this.r7c.length ? (this.IOm = 0, this.SFt(n, !1, !1), this.yFt(!1), this.IFt(this.r7c[0], !1, !1)) : (this.IOm = -1, _ = !StringUtils_1.StringUtils.IsEmpty(E), r = this.FYg(h), U = _ ? E : l ? "+" + r : r, this.SFt(n, o, _), this.yFt(o), this.IFt(U, o, _)), this.TFt(), this.SetActive(!0), this.dFt.SetAlpha(0), DamageView.MFt.Stop()
         }
+    }
+    FYg(i) {
+        return DamageUiManager_1.DamageUiManager.FormatDamageNumber(i)
     }
     ClearData() {
         this.gFt = void 0, this.Ejs(), this.SetActive(!1), this.SetCriticalNiagaraVisible(!1)

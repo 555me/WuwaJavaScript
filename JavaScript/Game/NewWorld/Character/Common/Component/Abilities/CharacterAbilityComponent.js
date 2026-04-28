@@ -18,5 +18,5 @@ let CharacterAbilityComponent = class CharacterAbilityComponent extends BaseAbil
         if (e) return e.Actor.TryAddTsAbilitySystemComponent(), e.Actor.AbilitySystemComponent
     }
 };
-CharacterAbilityComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(18)], CharacterAbilityComponent), exports.CharacterAbilityComponent = CharacterAbilityComponent;
+CharacterAbilityComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(20)], CharacterAbilityComponent), exports.CharacterAbilityComponent = CharacterAbilityComponent;
 //# sourceMappingURL=CharacterAbilityComponent.js.map

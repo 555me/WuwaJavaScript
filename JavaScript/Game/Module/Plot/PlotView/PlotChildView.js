@@ -59,7 +59,7 @@ class PlotChildView extends UiPanelBase_1.UiPanelBase {
     }
     async OpenAsync(e, t, i, s = !0, o = !1) {
         if (t) {
-            o ? await this.ShowAsync() : await this.CreateThenShowByResourceIdAsync(t, e, !1);
+            o ? (this.SetUiParent(e), await this.ShowAsync()) : await this.CreateThenShowByResourceIdAsync(t, e, !1);
             var o = (0, puerts_1.$ref)(void 0),
                 r = (this.RootItem?.GetAllAttachUIChildren(o), (0, puerts_1.$unref)(o));
             for (let e = 0; e < r.Num(); e++) {
@@ -97,6 +97,9 @@ class PlotChildView extends UiPanelBase_1.UiPanelBase {
             for (const r of s) i.delete(r);
             0 === i.size && (this.slm.delete(e), this.FiniteSpineEndCallback?.(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FiniteSpineEnd, e))
         } else this.FiniteSpineEndCallback?.(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FiniteSpineEnd, e)
+    }
+    SetUiParent(e) {
+        this.ParentUiItem !== e && (this.ParentUiItem = e, this.GetOriginalItem().SetUIParent(e))
     }
 }
 exports.PlotChildView = PlotChildView;

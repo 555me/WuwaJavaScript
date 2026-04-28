@@ -46,7 +46,7 @@ class TsAiController extends UE.KuroAIController {
         return this.BehaviorTree !== t && (this.BehaviorTree = t, this.RunBehaviorTree(t), !0)
     }
     InitAiController(t) {
-        this.CharAiDesignComp = t, this.AiController = t.AiController, this.CharBuffComp = t.Entity.GetComponent(185), this.CharTagComp = t.Entity.GetComponent(218), this.CharStateMachineComp = t.Entity.GetComponent(81)
+        this.CharAiDesignComp = t, this.AiController = t.AiController, this.CharBuffComp = t.Entity.GetComponent(187), this.CharTagComp = t.Entity.GetComponent(220), this.CharStateMachineComp = t.Entity.GetComponent(83)
     }
     DrawDebugLines(t) {
         var e, i, r, o;
@@ -75,6 +75,7 @@ class TsAiController extends UE.KuroAIController {
     OnStart() {}
     "获取控制权时"() {}
     "状态切换时"(t, e, i) {}
+    "渲染状态改变时"(t) {}
     AddComplicatedEventBinder(t, e) {
         this.AiController ? this.AiController.AiConditionEvents.AddConditionEvent(t, e) : Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "Error Call AddComplicatedEventBinder", ["AIC", this.GetName()])
     }
@@ -112,7 +113,7 @@ class TsAiController extends UE.KuroAIController {
         })
     }
     AicApplyBuffToTarget(t, e) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 223);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 225);
         t && this.CharBuffComp?.Valid && t.AddBuffFromAi(this.AiController.AiCombatMessageId, Number(e), {
             InstigatorId: this.CharBuffComp.CreatureDataId,
             Reason: "AIC蓝图添加buff(AicApplyBuffToTarget)"
@@ -217,7 +218,7 @@ ${this.AiController.AiHateList.GetHatredMapDebugText()}
 等待切换主控：${this.AiController.IsWaitingSwitchControl()}
 感知：${this.AiController.AiPerception?.GetEnableAiSenseDebug()}
 怪物仇恨组： ${this.AiController.HatredGroupId}
-部位血量: ${this.CharBuffComp?.Entity?.GetComponent(74)?.GetDebugText()}
+部位血量: ${this.CharBuffComp?.Entity?.GetComponent(76)?.GetDebugText()}
 集群Id：${this.AiController.GetTeamLevelId()}
 阵营: ${this.GetEntity()?.GetComponent(0)?.GetEntityCamp()}
 `

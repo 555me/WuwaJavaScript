@@ -101,7 +101,8 @@ class PublicUtil {
                     return t + `?${r}&channelId=` + ControllerHolder_1.ControllerHolder.KuroSdkController.GetChannelId();
                 case 1:
                 case 3:
-                    return this.Z4f(t);
+                case 4:
+                    return this.Z4f(t, e);
                 case 2:
                     var i = PublicUtil.OverridePackageId ?? ControllerHolder_1.ControllerHolder.KuroSdkController.GetPackageId(),
                         o = ControllerHolder_1.ControllerHolder.KuroSdkController.GetChannelId(),
@@ -113,13 +114,16 @@ class PublicUtil {
             }
         }
     }
-    static Z4f(t) {
-        var e = this.GetPublicInfo(),
-            r = PublicUtil.OverridePackageId ?? ControllerHolder_1.ControllerHolder.KuroSdkController.GetPackageId(),
-            i = ControllerHolder_1.ControllerHolder.KuroSdkController.GetChannelId(),
-            o = ModelManager_1.ModelManager.KuroSdkModel.GetPlatformStr(),
-            a = LanguageSystem_1.LanguageSystem.PackageLanguage;
-        return t + `?login_info=${UE.KuroStaticLibrary.Base64Encode(e)}&packageId=${r}&channelId=${i}&platform=${o}&lang=${a}&entryType=game&svr_area=` + (ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() ? "global" : "cn")
+    static Z4f(t, e) {
+        var r = this.GetPublicInfo(),
+            i = PublicUtil.OverridePackageId ?? ControllerHolder_1.ControllerHolder.KuroSdkController.GetPackageId(),
+            o = ControllerHolder_1.ControllerHolder.KuroSdkController.GetChannelId(),
+            a = ModelManager_1.ModelManager.KuroSdkModel.GetPlatformStr(),
+            l = LanguageSystem_1.LanguageSystem.PackageLanguage,
+            r = UE.KuroStaticLibrary.Base64Encode(r),
+            n = ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() ? "global" : "cn";
+        let s = 4 === e ? "mail" : "game";
+        return (t.includes("?") ? t + "&" : t + "?") + `login_info=${r}&packageId=${i}&channelId=${o}&platform=${a}&lang=${l}&entryType=${s}&svr_area=` + n
     }
     static GetExtendExternalUrl(t, e = !0) {
         return StringUtils_1.StringUtils.IsEmpty(t) || StringUtils_1.StringUtils.IsBlank(t) ? "" : t + "&isInternalBrowser=" + (e ? 1 : 0)

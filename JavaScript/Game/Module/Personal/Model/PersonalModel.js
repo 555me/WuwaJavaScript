@@ -23,7 +23,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     PersonalDefine_1 = require("./PersonalDefine");
 class PersonalModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.UiCachePersonalData = void 0, this.p5i = void 0, this.C3l = new Map, this.bfC = new Map, this.Qac = new Map, this.CurrentNewUnLockTitleArray = new Array, this.e6l = (e, t) => {
+        super(...arguments), this.UiCachePersonalData = void 0, this.p5i = void 0, this.C3l = new Map, this.hvC = new Map, this.Qac = new Map, this.CurrentNewUnLockTitleArray = new Array, this.e6l = (e, t) => {
             var r = e.Lock ? 1 : 0,
                 a = t.Lock ? 1 : 0;
             return r != a ? r - a : t.Config.SortIndex !== e.Config.SortIndex ? t.Config.SortIndex - e.Config.SortIndex : t.Config.Id - e.Config.Id
@@ -40,14 +40,14 @@ class PersonalModel extends ModelBase_1.ModelBase {
                 var r = new PlayerHeadData_1.PlayerHeadData(a);
                 this.C3l.set(r.Id, r)
             }
-            this.wfC(), this.UpdatePlayerHeadData(e)
+            this.lvC(), this.UpdatePlayerHeadData(e)
         }
     }
-    wfC() {
-        this.bfC.clear();
+    lvC() {
+        this.hvC.clear();
         for (var [, e] of this.C3l) {
             var t = e.Config.RoleSkinId;
-            t <= 0 || (t = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(t)) && ModelManager_1.ModelManager.RoleModel.IsMainRole(t.GetRoleId()) && this.bfC.set(e.Id, t.GetRoleId())
+            t <= 0 || (t = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(t)) && ModelManager_1.ModelManager.RoleModel.IsMainRole(t.GetRoleId()) && this.hvC.set(e.Id, t.GetRoleId())
         }
     }
     UpdatePlayerHeadData(e) {
@@ -207,7 +207,7 @@ class PersonalModel extends ModelBase_1.ModelBase {
     GetPlayerShowHeadDataList() {
         var e, t = [],
             r = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId();
-        for ([, e] of this.C3l) this.bfC.has(e.Id) && r !== this.bfC.get(e.Id) || t.push(e);
+        for ([, e] of this.C3l) this.hvC.has(e.Id) && r !== this.hvC.get(e.Id) || t.push(e);
         return t.sort(this.e6l), t
     }
     GetUnlockHeadNum() {

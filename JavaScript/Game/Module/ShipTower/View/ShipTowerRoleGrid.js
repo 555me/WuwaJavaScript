@@ -8,23 +8,25 @@ class ShipTowerRoleGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemG
     constructor() {
         super(...arguments), this.IsHighlightIndex = void 0
     }
-    OnRefresh(e, o, t) {
-        var r = e.GetLevelData(),
+    OnRefresh(e, o, r) {
+        var t = e.GetLevelData(),
             i = e.GetDataId(),
-            r = {
+            d = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIndexInCurrentGamePlay(i),
+            t = {
                 Type: 2,
                 ItemConfigId: i,
                 SkinId: e.GetRoleSkinId(),
                 IsTrialRoleVisible: e.IsTrialRole(),
                 BottomTextId: "Text_LevelShow_Text",
-                BottomTextParameter: [r.GetLevel()],
+                BottomTextParameter: [t.GetLevel()],
                 ElementId: e.GetRoleConfig().ElementId,
                 Data: e,
                 IsRecommendVisible: !1,
-                HalfAreaInfo: ModelManager_1.ModelManager.ShipTowerModel.GetAllTeamRoleData(i)
+                HalfAreaInfo: ModelManager_1.ModelManager.ShipTowerModel.GetAllTeamRoleData(i),
+                SkillBranchIndex: -1 < d ? d : void 0
             },
-            e = (this.Apply(r), e.IsTrialRole() ? this.SetLevelAndLock() : (r = !e || !ModelManager_1.ModelManager.EditBattleTeamModel.CanAddRoleToEditTeam(i), this.SetLevelAndLock(void 0, r)), ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(i));
-        this.SetSelected(e, !0)
+            t = (this.Apply(t), e.IsTrialRole() ? this.SetLevelAndLock() : (d = !e || !ModelManager_1.ModelManager.EditBattleTeamModel.CanAddRoleToEditTeam(i), this.SetLevelAndLock(void 0, d)), ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(i));
+        this.SetSelected(t, !0)
     }
     OnForceSelected() {
         this.SetSelected(!0, !0)

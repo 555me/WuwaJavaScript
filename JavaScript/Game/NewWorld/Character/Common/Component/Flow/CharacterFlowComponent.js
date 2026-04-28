@@ -25,7 +25,7 @@ let CharacterFlowComponent = class CharacterFlowComponent extends EntityComponen
         super(...arguments), this.ActorComp = void 0, this.HeadInfoComp = void 0, this.FlowLogic = void 0, this.IsInit = !1, this.IsEnter = !1, this.FlowData = void 0, this.IsPlayDynamicFlow = !1, this.FlowRange = new DynamicFlowController_1.FlowTriggerRange, this.TmpVector = Vector_1.Vector.Create()
     }
     OnStart() {
-        this.ActorComp = this.Entity.GetComponent(1), this.HeadInfoComp = this.Entity.GetComponent(87);
+        this.ActorComp = this.Entity.GetComponent(1), this.HeadInfoComp = this.Entity.GetComponent(89);
         var t = this.ActorComp?.CreatureData.GetPbEntityInitData();
         return t && (this.FlowData = (0, IComponent_1.getComponent)(t.ComponentsData, "BubbleComponent"), this.InitFlowLogic(this.FlowData), this.InitCachedDynamicFlow(), this.HeadInfoComp?.UpdateDialogScale(this.FlowData?.Scale ?? .5)), !0
     }
@@ -83,5 +83,5 @@ let CharacterFlowComponent = class CharacterFlowComponent extends EntityComponen
         this.IsPlayDynamicFlow && (this.ForceStopFlow(), this.IsPlayDynamicFlow = !1, this.InitFlowLogicRange(this.FlowData?.EnterRange, this.FlowData?.LeaveRange, this.FlowData?.TriggerCylinderConfig))
     }
 };
-CharacterFlowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(32)], CharacterFlowComponent), exports.CharacterFlowComponent = CharacterFlowComponent;
+CharacterFlowComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(34)], CharacterFlowComponent), exports.CharacterFlowComponent = CharacterFlowComponent;
 //# sourceMappingURL=CharacterFlowComponent.js.map

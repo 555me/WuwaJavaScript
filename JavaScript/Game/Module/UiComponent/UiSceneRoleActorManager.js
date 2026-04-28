@@ -3,11 +3,12 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.UiSceneRoleActorManager = void 0;
 const UE = require("ue"),
-    ActorSystem_1 = require("../../../Core/Actor/ActorSystem");
+    ActorSystem_1 = require("../../../Core/Actor/ActorSystem"),
+    MathUtils_1 = require("../../../Core/Utils/MathUtils");
 class UiSceneRoleActorManager {
     static CreateUiSceneRoleActor(e) {
         this.DKe++;
-        var t = ActorSystem_1.ActorSystem.Get(UE.TsUiSceneRoleActor_C.StaticClass(), new UE.TransformDouble, void 0);
+        var t = ActorSystem_1.ActorSystem.Spawn(UE.TsUiSceneRoleActor_C.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble, void 0);
         return t.Init(this.DKe, e), this.Dxo.set(this.DKe, t), t
     }
     static DestroyUiSceneRoleActor(e) {

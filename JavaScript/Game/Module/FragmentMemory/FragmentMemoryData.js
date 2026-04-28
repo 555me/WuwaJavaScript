@@ -133,9 +133,11 @@ class FragmentMemoryTopicData {
         return ModelManager_1.ModelManager.FragmentMemoryModel.GetTopicFirstOpenRedDotState(this.xe)
     }
     GetRedDotState() {
-        if (this.GetFirstOpen()) return !0;
-        for (const t of this.nwn)
-            if (t.GetIfCanGetReward()) return !0;
+        if (this.swn) {
+            if (this.GetFirstOpen()) return !0;
+            for (const t of this.nwn)
+                if (t.GetIfCanGetReward()) return !0
+        }
         return !1
     }
     GetCollectRedDotState() {

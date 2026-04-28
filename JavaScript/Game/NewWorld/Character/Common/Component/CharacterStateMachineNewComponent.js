@@ -36,21 +36,21 @@ let CharacterStateMachineNewComponent = class CharacterStateMachineNewComponent 
     }
     static ChangeStateNotify(t, e, a) {
         a = MathUtils_1.MathUtils.LongToBigInt(a.$8n);
-        (t?.GetComponent(81))?.StateMachineGroup.HandleSwitch(e.$4n, e.J4n, e.z4n, a)
+        (t?.GetComponent(83))?.StateMachineGroup.HandleSwitch(e.$4n, e.J4n, e.z4n, a)
     }
     static ChangeStateConfirmNotify(t, e) {
-        (t?.GetComponent(81))?.StateMachineGroup.HandleChangeStateConfirm(e.$4n, e.Y4n)
+        (t?.GetComponent(83))?.StateMachineGroup.HandleChangeStateConfirm(e.$4n, e.Y4n)
     }
     static FsmResetNotify(t, e, a) {
         a = MathUtils_1.MathUtils.LongToBigInt(a.$8n);
-        (t?.GetComponent(81))?.StateMachineGroup.ResetStateMachine(e.Uys, a)
+        (t?.GetComponent(83))?.StateMachineGroup.ResetStateMachine(e.Uys, a)
     }
     static FsmBlackboardNotify(t, e) {
-        (t?.GetComponent(81))?.StateMachineGroup.HandleBlackboard(e)
+        (t?.GetComponent(83))?.StateMachineGroup.HandleBlackboard(e)
     }
     static FsmCustomBlackboardNotify(t, e) {
-        (t?.GetComponent(81))?.StateMachineGroup.HandleCustomBlackboard(e)
+        (t?.GetComponent(83))?.StateMachineGroup.HandleCustomBlackboard(e)
     }
 };
-CharacterStateMachineNewComponent.EventDrivenOn = !0, __decorate([CombatMessage_1.CombatNet.Listen("e3n", !0)], CharacterStateMachineNewComponent, "ChangeStateNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("t3n", !0)], CharacterStateMachineNewComponent, "ChangeStateConfirmNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("n3n", !0)], CharacterStateMachineNewComponent, "FsmResetNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("h3n", !0)], CharacterStateMachineNewComponent, "FsmBlackboardNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("I3n", !0)], CharacterStateMachineNewComponent, "FsmCustomBlackboardNotify", null), CharacterStateMachineNewComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(81)], CharacterStateMachineNewComponent), exports.CharacterStateMachineNewComponent = CharacterStateMachineNewComponent;
+CharacterStateMachineNewComponent.EventDrivenOn = !0, __decorate([CombatMessage_1.CombatNet.Listen("e3n", !0)], CharacterStateMachineNewComponent, "ChangeStateNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("t3n", !0)], CharacterStateMachineNewComponent, "ChangeStateConfirmNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("n3n", !0)], CharacterStateMachineNewComponent, "FsmResetNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("h3n", !0)], CharacterStateMachineNewComponent, "FsmBlackboardNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("I3n", !0)], CharacterStateMachineNewComponent, "FsmCustomBlackboardNotify", null), CharacterStateMachineNewComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(83)], CharacterStateMachineNewComponent), exports.CharacterStateMachineNewComponent = CharacterStateMachineNewComponent;
 //# sourceMappingURL=CharacterStateMachineNewComponent.js.map

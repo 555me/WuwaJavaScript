@@ -33,10 +33,11 @@ const UE = require("ue"),
     LguiUtil_1 = require("../Util/LguiUtil"),
     LoopScrollView_1 = require("../Util/ScrollView/LoopScrollView"),
     TeamRoleGrid_1 = require("./TeamRoleGrid"),
+    TeamRoleSelectSkillBranchItem_1 = require("./TeamRoleSelectSkillBranchItem"),
     TeamRoleSkillItem_1 = require("./TeamRoleSkillItem");
 class TeamRoleSelectViewData extends UiPopViewData_1.UiPopViewData {
     constructor(i, t, e, s, h, o, r) {
-        super(), this.UseWay = void 0, this.CurrentRoleId = 0, this.RoleList = void 0, this.EditBattleRoleSlotDataList = void 0, this.Position = 0, this.ForFunction = 0, this.FormationRoleList = void 0, this.CanUseSpecialTrialRole = !1, this.ConfirmCallBack = void 0, this.OnHideFinishCallBack = void 0, this.BackCallBack = void 0, this.GetConfirmButtonTextCallBack = void 0, this.GetConfirmButtonEnableCallBack = void 0, this.IsNeedRevive = void 0, this.CanConfirmFunc = void 0, this.CanJoinTeam = void 0, this.OnRoleSelect = void 0, this.GetCustomSkillShowData = void 0, this.DetailCallback = void 0, this.ShowLockPanel = void 0, this.GetLockTextCallBack = void 0, this.UseWay = i, this.CurrentRoleId = t, this.RoleList = e, this.BackCallBack = h, this.ConfirmCallBack = s, this.Position = o, this.ForFunction = r ?? 0
+        super(), this.UseWay = void 0, this.CurrentRoleId = 0, this.RoleList = void 0, this.EditBattleRoleSlotDataList = void 0, this.Position = 0, this.ForFunction = 0, this.FormationRoleList = void 0, this.CanUseSpecialTrialRole = !1, this.ConfirmCallBack = void 0, this.OnHideFinishCallBack = void 0, this.BackCallBack = void 0, this.GetConfirmButtonTextCallBack = void 0, this.GetConfirmButtonEnableCallBack = void 0, this.IsNeedRevive = void 0, this.CanConfirmFunc = void 0, this.CanJoinTeam = void 0, this.OnRoleSelect = void 0, this.GetCustomSkillShowData = void 0, this.DetailCallback = void 0, this.ShowLockPanel = void 0, this.GetLockTextCallBack = void 0, this.GetDetailButtonVisible = void 0, this.OverrideGridProxyCreate = void 0, this.UseWay = i, this.CurrentRoleId = t, this.RoleList = e, this.BackCallBack = h, this.ConfirmCallBack = s, this.Position = o, this.ForFunction = r ?? 0
     }
     SetHideFinishCallBack(i) {
         this.OnHideFinishCallBack = i
@@ -57,7 +58,7 @@ class TeamRoleSelectViewData extends UiPopViewData_1.UiPopViewData {
 exports.TeamRoleSelectViewData = TeamRoleSelectViewData;
 class TeamRoleSelectView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.adi = void 0, this.CurSelectRole = void 0, this.Flo = void 0, this.Vlo = void 0, this.jlo = void 0, this.Wlo = void 0, this.Klo = void 0, this.Qlo = void 0, this.Xlo = void 0, this.SPe = void 0, this.Dcl = 0, this.IsNeedRefreshTeamList = !1, this.szd = void 0, this.wVl = void 0, this.UOf = void 0, this.Hlo = (i, t, e) => {
+        super(...arguments), this.Pe = void 0, this.adi = void 0, this.CurSelectRole = void 0, this.Flo = void 0, this.Vlo = void 0, this.jlo = void 0, this.Wlo = void 0, this.Klo = void 0, this.Qlo = void 0, this.Xlo = void 0, this.SPe = void 0, this.Dcl = 0, this.IsNeedRefreshTeamList = !1, this.szd = void 0, this.wVl = void 0, this.UOf = void 0, this.eAC = void 0, this.Hlo = (i, t, e) => {
             this.Vlo = i;
             i = 0 < this.Vlo.length;
             if (this.GetItem(8).SetUIActive(!i), this.GetLoopScrollViewComponent(1).RootUIComp.SetUIActive(i), this.GetItem(24).SetUIActive(i), this.GetItem(10).SetUIActive(i), i) {
@@ -77,8 +78,8 @@ class TeamRoleSelectView extends UiViewBase_1.UiViewBase {
                 this.zlo()
             } else this.GetButton(3).RootUIComp.SetUIActive(!1), this.GetButton(9).RootUIComp.SetUIActive(!1)
         }, this.cHe = () => {
-            var i = new TeamRoleGrid_1.TeamRoleGrid;
-            return i.IsHighlightIndex = this.IsHighlightIndex, i.IsShowGray = this.IsShowGray, i.BindOnExtendToggleStateChanged(this.ToggleFunction), i.BindOnCanExecuteChange(this.CanExecuteChangeFunction), i
+            let i = void 0;
+            return (i = void 0 !== this.Pe?.OverrideGridProxyCreate ? this.Pe.OverrideGridProxyCreate() : new TeamRoleGrid_1.TeamRoleGrid).IsHighlightIndex = this.IsHighlightIndex, i.IsShowGray = this.IsShowGray, i.BindOnExtendToggleStateChanged(this.ToggleFunction), i.BindOnCanExecuteChange(this.CanExecuteChangeFunction), i
         }, this.IsHighlightIndex = i => i === this.Pe?.Position, this.IsShowGray = i => !this.Pe?.CanUseSpecialTrialRole && RoleUtils_1.RoleUtils.IsSpecialTrialRole(i), this.ToggleFunction = i => {
             var t;
             1 === i.State && ((t = this.CurSelectRole?.GetDataId()) && ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.delete(t), t = i.Data, this.CurSelectRole = t, this.Zlo(), i = this.Vlo.indexOf(t), this.Flo.SelectGridProxy(i), t = this.CurSelectRole.GetDataId(), ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.add(t), this.e1o(t), this.F8t(t), this.U5t(t), this.Pe?.OnRoleSelect?.(t))
@@ -89,6 +90,12 @@ class TeamRoleSelectView extends UiViewBase_1.UiViewBase {
                     if ((this.Pe?.FormationRoleList ?? []).indexOf(s) < 0) return ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("PrefabTextItem_1024721374_Text"), !1
             }
             return 1 !== e || this.CurSelectRole !== i
+        }, this.zPC = i => {
+            i = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIdByIndex(this.CurSelectRole.GetDataId(), i);
+            ModelManager_1.ModelManager.RoleModel.IsInGamePlayRoleEdit ? ControllerHolder_1.ControllerHolder.RoleController.ModifyRoleSkillBranchInCurrentGamePlay(this.CurSelectRole.GetDataId(), i) : ControllerHolder_1.ControllerHolder.RoleController.RequestRoleSkillBranchModify(this.CurSelectRole.GetDataId(), i)
+        }, this.f9f = t => {
+            var i = this.Vlo.findIndex(i => i.GetDataId() === t);
+            i < 0 || this.Flo.RefreshGridProxy(i)
         }, this.t1o = () => {
             var i = new TeamRoleSkillItem_1.TeamRoleSkillItem;
             return i.BindOnSkillStateChange(this.i1o), i
@@ -118,9 +125,16 @@ class TeamRoleSelectView extends UiViewBase_1.UiViewBase {
             this.Pe?.BackCallBack?.(), UiManager_1.UiManager.CloseView(this.Info.Name)
         }, this.$lo = () => {
             var i, t;
-            this.Pe?.DetailCallback ? this.Pe.DetailCallback(this.CurSelectRole.GetDataId()) : (t = (i = this.CurSelectRole.GetDataId()) >= RoleDefine_1.ROBOT_DATA_MIN_ID ? [i] : [], RoleController_1.RoleController.OpenRoleMainView(0, i, t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge))
+            this.Pe?.DetailCallback ? this.Pe.DetailCallback(this.CurSelectRole.GetDataId()) : (t = (i = this.CurSelectRole.GetDataId()) >= RoleDefine_1.ROBOT_DATA_MIN_ID ? [i] : [], RoleController_1.RoleController.OpenRoleMainView(0, i, t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge), ModelManager_1.ModelManager.RoleModel.StartRecordRoleSkillBranchChangeRequest())
         }, this.$Ge = i => {
-            "RoleRootView" === i && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge))
+            if ("RoleRootView" === i) {
+                EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge);
+                i = ModelManager_1.ModelManager.RoleModel.StopRecordRoleSkillBranchChangeRequest();
+                if (0 < i.length) {
+                    this.C9f();
+                    for (const t of i) this.f9f(t)
+                }
+            }
         }, this.Acl = i => {
             1 === this.Dcl ? ModelManager_1.ModelManager.RoleModel.IsShowMultiSkillDesc = i : ModelManager_1.ModelManager.RoleModel.IsShowSkillResume = i;
             i = this.jlo.GetSelectedGridIndex();
@@ -159,7 +173,9 @@ class TeamRoleSelectView extends UiViewBase_1.UiViewBase {
             [27, UE.UIItem],
             [28, UE.UIItem],
             [29, UE.UIItem],
-            [30, UE.UIItem]
+            [30, UE.UIItem],
+            [31, UE.UIItem],
+            [32, UE.UIItem]
         ], this.BtnBindInfo = [
             [3, this.qAt],
             [4, this.W7t],
@@ -172,8 +188,9 @@ class TeamRoleSelectView extends UiViewBase_1.UiViewBase {
         var i = [];
         for (const e of this.Pe.RoleList) e.GetDataId() > RoleDefine_1.ROBOT_DATA_MIN_ID && i.push(e.GetDataId());
         0 < i.length && await RoleController_1.RoleController.RobotRolePropRequest(i);
-        var t = 1 === this.Pe.ForFunction;
-        t && await this.d1m(), this.wVl = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, await this.wVl.CreateThenShowByActorAsync(this.GetItem(29).GetOwner()), this.GetItem(26).SetUIActive(t), this.GetItem(27).SetUIActive(!t), this.GetItem(28).SetUIActive(t), await this.xOf()
+        var t = 1 === this.Pe.ForFunction,
+            t = (t && await this.d1m(), this.wVl = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, await this.wVl.CreateThenShowByActorAsync(this.GetItem(29).GetOwner()), this.GetItem(26).SetUIActive(t), this.GetItem(27).SetUIActive(!t), this.GetItem(28).SetUIActive(t), []);
+        t.push(this.xOf()), this.eAC = new TeamRoleSelectSkillBranchItem_1.TeamRoleSelectSkillBranchItem, this.eAC.SwitchBranchHandler = this.zPC, t.push(this.eAC.CreateThenShowByActorAsync(this.GetItem(32).GetOwner())), await Promise.all(t)
     }
     OnStart() {
         this.Flo = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(7).GetOwner(), this.cHe);
@@ -213,12 +230,12 @@ class TeamRoleSelectView extends UiViewBase_1.UiViewBase {
         this.Pe?.OnHideFinishCallBack?.(), this.adi?.Destroy(), this.Pe = void 0, this.CurSelectRole = void 0, this.adi?.Destroy(), this.adi = void 0, this.Flo?.ClearGridProxies(), this.Flo = void 0, this.Vlo?.splice(0, this.Vlo.length), this.Vlo = void 0, this.Qlo?.Destroy(), this.Qlo = void 0, this.Xlo?.Destroy(), this.Xlo = void 0, this.jlo?.ClearChildren(), this.jlo = void 0, this.Wlo?.splice(0, this.Wlo.length), this.Wlo = void 0, this.Klo?.ClearChildren(), this.Klo = void 0
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData, this.C4t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleRefreshAttribute, this.o1o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRevive, this.o1o);
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData, this.C4t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleRefreshAttribute, this.o1o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRevive, this.o1o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchChanged, this.f9f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.f9f);
         var i = CommonParamById_1.configCommonParamById.GetFloatConfig("TermExplanationViewOffsetOnTeamView") ?? 0;
         ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlink(this.GetText(18), 1, 6, 1, void 0, void 0, [i, 0])
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData, this.C4t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleRefreshAttribute, this.o1o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRevive, this.o1o), ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(18))
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData, this.C4t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleRefreshAttribute, this.o1o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRevive, this.o1o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchChanged, this.f9f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.f9f), ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(18))
     }
     zlo() {
         this.Zlo();
@@ -245,11 +262,27 @@ class TeamRoleSelectView extends UiViewBase_1.UiViewBase {
         1 === this.Pe?.ForFunction ? (i = HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon(), t = ModelManager_1.ModelManager.FunctionModel.IsOpen(10111), this.GetButton(3).RootUIComp.SetUIActive(!i && t)) : this.GetButton(3).RootUIComp.SetUIActive(!0)
     }
     gFm() {
-        1 === this.Pe?.ForFunction ? this.GetButton(9).RootUIComp.SetUIActive(!1) : this.GetButton(9).RootUIComp.SetUIActive(!0)
+        var i, t;
+        1 === this.Pe?.ForFunction ? this.GetButton(9).RootUIComp.SetUIActive(!1) : (i = this.CurSelectRole?.GetDataId(), (t = this.Pe?.GetDetailButtonVisible) ? this.GetButton(9).RootUIComp.SetUIActive(t(i)) : this.GetButton(9).RootUIComp.SetUIActive(!0))
     }
     Kdf() {
         var i = this.Pe?.ShowLockPanel?.(this.CurSelectRole.GetDataId()) ?? !1;
         this.wVl.SetActive(i), i && (i = this.Pe?.GetLockTextCallBack?.(this.CurSelectRole.GetDataId()) ?? "", this.wVl.SetTextByTextId(i))
+    }
+    C9f() {
+        var i = this.CurSelectRole.GetDataId();
+        if (ModelManager_1.ModelManager.RoleModel.IsRoleHasBranch(i)) {
+            if (UiManager_1.UiManager.IsViewOpen("EditBattleTeamView") || UiManager_1.UiManager.IsViewHide("EditBattleTeamView")) {
+                var t = ModelManager_1.ModelManager.EditBattleTeamModel.GetCurrentDungeonConfig?.InstSubType;
+                if (void 0 !== t && ModelManager_1.ModelManager.RoleModel.IsInHideSkillBranchInstSubTypeList(t)) return this.eAC?.SetUiActive(!1), void this.GetItem(31).SetUIActive(!1)
+            }
+            this.eAC?.SetUiActive(!0), this.GetItem(31).SetUIActive(!0), this.eAC?.SetActiveBranchIndex(ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIndexInCurrentGamePlay(i)), this.eAC?.RefreshIcon(i => {
+                var t = this.CurSelectRole.GetDataId(),
+                    t = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIdByIndex(t, i),
+                    i = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchConfigById(t);
+                return i ? i.Icon : ""
+            })
+        } else this.eAC?.SetUiActive(!1), this.GetItem(31).SetUIActive(!1)
     }
     F8t(i) {
         this.Pe?.GetConfirmButtonEnableCallBack && (i = this.Pe.GetConfirmButtonEnableCallBack(i), this.GetInteractionGroup(0)?.SetInteractable(i))
@@ -287,7 +320,7 @@ class TeamRoleSelectView extends UiViewBase_1.UiViewBase {
                                 break
                             } r.length <= 0 || (this.Wlo = r, this.jlo.DeselectCurrentGridProxy(), this.jlo.RefreshByData(r, () => {
                     this.jlo.SelectGridProxy(0), this.i1o(1, r[0])
-                }), s = void 0 !== (i = ModelManager_1.ModelManager.RoleModel.GetRoleTagByRoleInfo(e)) && 0 < i.length, this.GetMultiTemplateLayout(16).RootUIComp.SetUIActive(s), s && this.Klo?.RefreshByData(i), this.N2m(), this.gFm(), this.Kdf())
+                }), s = void 0 !== (i = ModelManager_1.ModelManager.RoleModel.GetRoleTagByRoleInfo(e)) && 0 < i.length, this.GetMultiTemplateLayout(16).RootUIComp.SetUIActive(s), s && this.Klo?.RefreshByData(i), this.N2m(), this.gFm(), this.Kdf(), this.C9f())
             }
         }
     }

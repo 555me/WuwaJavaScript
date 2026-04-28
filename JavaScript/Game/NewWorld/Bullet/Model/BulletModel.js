@@ -2,17 +2,22 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.BulletPersistentTimeScale = exports.BulletModel = exports.BulletInitParams = void 0;
-const UE = require("ue"),
+const cpp_1 = require("cpp"),
+    puerts_1 = require("puerts"),
+    UE = require("ue"),
     CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
     Info_1 = require("../../../../Core/Common/Info"),
     Log_1 = require("../../../../Core/Common/Log"),
     Stats_1 = require("../../../../Core/Common/Stats"),
     Time_1 = require("../../../../Core/Common/Time"),
+    Queue_1 = require("../../../../Core/Container/Queue"),
     Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     EntitySystem_1 = require("../../../../Core/Entity/EntitySystem"),
     ModelBase_1 = require("../../../../Core/Framework/ModelBase"),
+    TimeLimit_1 = require("../../../../Core/Performance/TimeLimit"),
     ResourceSystem_1 = require("../../../../Core/Resource/ResourceSystem"),
     FNameUtil_1 = require("../../../../Core/Utils/FNameUtil"),
+    GameplayTagUtils_1 = require("../../../../Core/Utils/GameplayTagUtils"),
     Vector_1 = require("../../../../Core/Utils/Math/Vector"),
     MathUtils_1 = require("../../../../Core/Utils/MathUtils"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
@@ -21,10 +26,12 @@ const UE = require("ue"),
     EffectSystem_1 = require("../../../Effect/EffectSystem"),
     GlobalData_1 = require("../../../GlobalData"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     CombatMessage_1 = require("../../../Module/CombatMessage/CombatMessage"),
     CombatLog_1 = require("../../../Utils/CombatLog"),
     WaitEntityTask_1 = require("../../../World/Define/WaitEntityTask"),
+    ExtraEffectMisc_1 = require("../../Character/Common/Component/Abilities/ExtraEffect/ExtraEffectMisc"),
     EntityHandle_1 = require("../../Character/EntityHandle"),
     BulletActorPool_1 = require("../BulletActorPool"),
     BulletConstant_1 = require("../BulletConstant"),
@@ -34,21 +41,20 @@ const UE = require("ue"),
     BulletInfo_1 = require("./BulletInfo"),
     BulletMoveInfo_1 = require("./BulletMoveInfo"),
     BulletPool_1 = require("./BulletPool"),
-    BulletTraceElementPool_1 = require("./BulletTraceElementPool"),
-    ExtraEffectMisc_1 = require("../../Character/Common/Component/Abilities/ExtraEffect/ExtraEffectMisc");
+    BulletTraceElementPool_1 = require("./BulletTraceElementPool");
 class BulletInitParams {
-    constructor(t, e, l, i, o = 0, s = 0, r = 0, n = 0, u = 0, a = void 0, h = !1, _ = 0, B = void 0, d = void 0, v = Protocol_1.Aki.Protocol.E4s.Proto_NormalSource, f = void 0, c = void 0, m = -1, g = void 0, M = 0) {
-        this.Owner = t, this.BulletRowName = e, this.InitialTransform = l, this.InitTargetLocation = i, this.SkillId = o, this.ParentId = s, this.TargetId = r, this.BaseTransformId = n, this.BaseVelocityId = u, this.Size = a, this.FromRemote = h, this.SyncType = _, this.ContextId = B, this.SkillContextId = d, this.Source = v, this.LocationOffset = f, this.BeginRotatorOffset = c, this.DtType = m, this.BattleContext = g, this.CreateSource = M
+    constructor(t, e, l, i, o = 0, s = 0, r = 0, n = 0, u = 0, a = void 0, h = !1, _ = 0, B = void 0, d = void 0, v = Protocol_1.Aki.Protocol.E4s.Proto_NormalSource, f = void 0, g = void 0, c = -1, m = void 0, M = 0) {
+        this.Owner = t, this.BulletRowName = e, this.InitialTransform = l, this.InitTargetLocation = i, this.SkillId = o, this.ParentId = s, this.TargetId = r, this.BaseTransformId = n, this.BaseVelocityId = u, this.Size = a, this.FromRemote = h, this.SyncType = _, this.ContextId = B, this.SkillContextId = d, this.Source = v, this.LocationOffset = f, this.BeginRotatorOffset = g, this.DtType = c, this.BattleContext = m, this.CreateSource = M
     }
 }
 exports.BulletInitParams = BulletInitParams;
 class BulletModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.ZHo = new Map, this.ejo = new Array, this.tjo = new Map, this.ijo = new Set, this.ojo = void 0, this.Y$s = 0, this.nSa = !0, this.nye = () => {
+        super(...arguments), this.ZHo = new Map, this.ejo = new Array, this.tjo = new Map, this.ijo = new Set, this.ojo = void 0, this.PatternHandleIdGen = 0, this.Y$s = 0, this.nSa = !0, this.nye = () => {
             BulletModel.rjo.Start(), ConfigManager_1.ConfigManager.BulletConfig.PreloadCommonBulletData(), BulletActorPool_1.BulletActorPool.Preload(), BulletModel.rjo.Stop()
         }, this.njo = new Map, this.sjo = t => {
             this.njo.set(t.BulletEntityId, !0)
-        }, this.ajo = new Map, this.hjo = new Map, this.ljo = new Map, this.Wng = new Map, this.wNg = new Set, this._jo = new Map, this.ujo = new Map, this.SelfAdaptBeHitAnim = void 0, this.HeavyHitAnim = void 0, this.Index2LightHitAnimMap = void 0, this.Index2HeavyHitAnimMap = void 0, this.cjo = new Set, this.mjo = !1, this.djo = t => {
+        }, this.ajo = new Map, this.hjo = new Map, this.ljo = new Map, this.Wng = new Map, this.jNg = new Set, this._jo = new Map, this.ujo = new Map, this.SelfAdaptBeHitAnim = void 0, this.HeavyHitAnim = void 0, this.Index2LightHitAnimMap = void 0, this.Index2HeavyHitAnimMap = void 0, this.cjo = new Set, this.mjo = !1, this.djo = t => {
             if ("LevelA" === t.PlotLevel || "LevelB" === t.PlotLevel || "LevelC" === t.PlotLevel) {
                 this.mjo = !0;
                 for (const e of this.cjo) this.DestroyBullet(e, !1, 0);
@@ -62,11 +68,13 @@ class BulletModel extends ModelBase_1.ModelBase {
                 var i = this.tjo.get(l);
                 if (i && 0 < i.size)
                     for (const o of i) BulletController_1.BulletController.DestroyBullet(o.Id, !1, 0);
-                this.wNg.has(l) && this.DestroyPatternsByOwner(e)
+                this.jNg.has(l) && this.DestroyPatternsByOwner(e)
             }
             i = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e.Id);
             this.Gsm.has(i) && (l = this.Gsm.get(i), this.Gsm.delete(i), this.Osm.has(l)) && this.Osm.get(l).delete(i)
-        }
+        }, this.zNg = void 0, this.f7g = void 0, this.$uC = void 0, this.WuC = void 0, this.qAd = (t, e, l) => {
+            ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.ModifyBuffAsync(t, l, Number(e))
+        }, this.t31 = new TimeLimit_1.TimeLimit(1e3), this.KuC = (0, puerts_1.$ref)(UE.NewArray(UE.BulletHitWorldEntityOperation)), this.QuC = new Queue_1.Queue
     }
     GetBulletEntityMap() {
         return this.ZHo
@@ -96,7 +104,7 @@ class BulletModel extends ModelBase_1.ModelBase {
         ResourceSystem_1.ResourceSystem.LoadAsync("/Game/Aki/Data/Fight/BulletDataAsset/DA_CommonBullet.DA_CommonBullet", UE.BulletCommonDataAsset_C, t => {
             this.ojo = t, this.Y$s = t.OnHitMaterialDelay * MathUtils_1.MathUtils.SecondToMillisecond
         }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 5, "BulletManagerTs Init Finish");
-        for (let t = 0; t < BulletModel.PNg; t++) this.ejo.push(new Set);
+        for (let t = 0; t < BulletModel.$Ng; t++) this.ejo.push(new Set);
         return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart, this.djo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd, this.Cjo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity, this.zpe), Info_1.Info.IsBuildDevelopmentOrDebug && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BulletHit, this.sjo), this.gjo(), this.Osm = new Map, this.Gsm = new Map, !0
     }
     IsBulletHit(t) {
@@ -109,50 +117,50 @@ class BulletModel extends ModelBase_1.ModelBase {
         this.tjo.clear(), this.ajo.clear(), this.hjo.clear()
     }
     OnLeaveLevel() {
-        return this.Hk_(), BulletActorPool_1.BulletActorPool.Clear(), BulletTraceElementPool_1.BulletTraceElementPool.Clear(), BulletMoveInfo_1.BulletMoveInfo.StickGroundLineTrace = void 0, BulletMoveInfo_1.BulletMoveInfo.StickWaterLineTrace = void 0, BulletMoveInfo_1.BulletMoveInfo.StickWaterSphereTrace = void 0, this.fjo(), this.SceneBulletOwnerId = 0, this.hla(), !0
+        return this.Hk_(), BulletActorPool_1.BulletActorPool.Clear(), BulletTraceElementPool_1.BulletTraceElementPool.Clear(), BulletMoveInfo_1.BulletMoveInfo.StickGroundLineTrace = void 0, BulletMoveInfo_1.BulletMoveInfo.StickWaterLineTrace = void 0, BulletMoveInfo_1.BulletMoveInfo.StickWaterSphereTrace = void 0, this.fjo(), this.SceneBulletOwnerId = 0, this.hla(), this.ZNg(), this.StopKscBullet(), !0
     }
     OnChangeMode() {
         return this.Hk_(), !0
     }
     OnClear() {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkStart, this.djo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkEnd, this.Cjo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity, this.zpe), Info_1.Info.IsBuildDevelopmentOrDebug && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BulletHit, this.sjo), BulletModel.DefaultBulletSceneInteraction = void 0, this.ojo = void 0, BulletActorPool_1.BulletActorPool.Clear(), BulletTraceElementPool_1.BulletTraceElementPool.Clear(), this.ljo.clear(), this.Wng.clear(), this.wNg.clear(), this.ejo.length = 0, this.pjo(), this.SceneBulletOwnerId = 0, this.hla(), this.Osm?.clear(), this.Osm = void 0, this.Gsm?.clear(), !(this.Gsm = void 0)
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkStart, this.djo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkEnd, this.Cjo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity, this.zpe), Info_1.Info.IsBuildDevelopmentOrDebug && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BulletHit, this.sjo), BulletModel.DefaultBulletSceneInteraction = void 0, this.ojo = void 0, BulletActorPool_1.BulletActorPool.Clear(), BulletTraceElementPool_1.BulletTraceElementPool.Clear(), this.ljo.clear(), this.Wng.clear(), this.jNg.clear(), this.ejo.length = 0, this.pjo(), this.SceneBulletOwnerId = 0, this.hla(), this.Osm?.clear(), this.Osm = void 0, this.Gsm?.clear(), this.Gsm = void 0, this.PatternHandleIdGen = 0, this.ZNg(), this.StopKscBullet(), !0
     }
-    CreateBullet(t, e, l, i, o = 0, s, r = !1, n = 0, u, a, h, _, B = 0, d = void 0, v = void 0, f = Protocol_1.Aki.Protocol.E4s.Proto_NormalSource, c = void 0, m = void 0, g = -1, M = void 0, y = void 0, C = void 0, E = void 0, S = 0) {
-        var L = this.vjo(e);
-        if (!this.mjo || !L)
+    CreateBullet(t, e, l, i, o = 0, s, r = !1, n = 0, u, a, h, _, B = 0, d = void 0, v = void 0, f = Protocol_1.Aki.Protocol.E4s.Proto_NormalSource, g = void 0, c = void 0, m = -1, M = void 0, E = void 0, y = void 0, C = void 0, L = 0) {
+        var S = this.vjo(e);
+        if (!this.mjo || !S)
             if (t?.Valid) {
-                _ = _ ?? ConfigManager_1.ConfigManager.BulletConfig.GetBulletData(t, e, !0, g);
+                _ = _ ?? ConfigManager_1.ConfigManager.BulletConfig.GetBulletData(t, e, !0, m);
                 if (_) {
                     if (!r) {
-                        var I = t.GetComponent(218),
-                            D = _.Base.BornForbidTagIds;
-                        if (D)
-                            for (const w of D)
-                                if (I.HasTag(w)) return void BulletLog_1.BulletLog.Debug(t, "BulletModel.InitBullet中止 攻击者存在该子弹禁止生成Tag ", ["子弹名称:", e]);
-                        D = _.Base.BornRequireTagIds;
-                        if (D)
-                            for (const P of D)
-                                if (!I.HasTag(P)) return void BulletLog_1.BulletLog.Debug(t, "BulletModel.InitBullet中止 攻击者不存在该子弹生成所需Tag", ["子弹名称:", e])
+                        var p = t.GetComponent(220),
+                            I = _.Base.BornForbidTagIds;
+                        if (I)
+                            for (const P of I)
+                                if (p.HasTag(P)) return void BulletLog_1.BulletLog.Debug(t, "BulletModel.InitBullet中止 攻击者存在该子弹禁止生成Tag ", ["子弹名称:", e]);
+                        I = _.Base.BornRequireTagIds;
+                        if (I)
+                            for (const w of I)
+                                if (!p.HasTag(w)) return void BulletLog_1.BulletLog.Debug(t, "BulletModel.InitBullet中止 攻击者不存在该子弹生成所需Tag", ["子弹名称:", e])
                     }
-                    D = new BulletInitParams(t, e, l, i, o, s, n, 3 !== _.Base.BornPositionStandard && 2 !== _.Base.BornPositionStandard ? u : 0, a, h, r, B, d, v, f, c, m, g, C, S), l = (BulletModel.Mjo.Start(), BulletPool_1.BulletPool.CreateBulletEntity());
+                    I = new BulletInitParams(t, e, l, i, o, s, n, 3 !== _.Base.BornPositionStandard && 2 !== _.Base.BornPositionStandard ? u : 0, a, h, r, B, d, v, f, g, c, m, y, L), l = (BulletModel.Mjo.Start(), BulletPool_1.BulletPool.CreateBulletEntity());
                     if (l?.Valid) {
-                        var p = l.GetBulletInfo();
-                        if (E) {
-                            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "打印父子弹链", ["", Array.from(E).join(",")], ["当前子弹", e]), E.has(e)) return CombatLog_1.CombatLog.Error("Bullet", t, "父子弹链中存在当前子弹ID", ["父子弹链", Array.from(E).join(",")], ["当前子弹", e]), void BulletModel.Mjo.Stop();
-                            if (p.ParentIds)
-                                for (const s of E) p.ParentIds.add(s);
-                            else p.ParentIds = E
+                        var D = l.GetBulletInfo();
+                        if (C) {
+                            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "打印父子弹链", ["", Array.from(C).join(",")], ["当前子弹", e]), C.has(e)) return CombatLog_1.CombatLog.Error("Bullet", t, "父子弹链中存在当前子弹ID", ["父子弹链", Array.from(C).join(",")], ["当前子弹", e]), void BulletModel.Mjo.Stop();
+                            if (D.ParentIds)
+                                for (const s of C) D.ParentIds.add(s);
+                            else D.ParentIds = C
                         }
-                        r && (M && p.RandomPosOffset.FromUeVector(M), y) && p.RandomInitSpeedOffset.FromUeVector(y), p.Init(D, _), p.InitEntity(l), this.ZHo.set(l.Id, l), BulletConstant_1.BulletConstant.OpenCreateLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 17, "创建子弹", ...BulletLog_1.BulletLog.ToPairs(p));
-                        i = p.AttackerId, o = this.tjo.get(i);
-                        return (o || (s = this.ejo.pop() ?? new Set, this.tjo.set(i, s), s)).add(l), this.rMc(t, e, p), EntitySystem_1.EntitySystem.Start(l), EntitySystem_1.EntitySystem.Activate(l), EntitySystem_1.EntitySystem.PostActive(l), BulletModel.Mjo.Stop(), BulletController_1.BulletController.AddSimpleAction(p, 1), L && this.cjo.add(l.Id), l
+                        r && (M && D.RandomPosOffset.FromUeVector(M), E) && D.RandomInitSpeedOffset.FromUeVector(E), D.Init(I, _), D.InitEntity(l), this.ZHo.set(l.Id, l), BulletConstant_1.BulletConstant.OpenCreateLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 17, "创建子弹", ...BulletLog_1.BulletLog.ToPairs(D));
+                        i = D.AttackerId, o = this.tjo.get(i);
+                        return (o || (s = this.ejo.pop() ?? new Set, this.tjo.set(i, s), s)).add(l), this.rMc(t, e, D), EntitySystem_1.EntitySystem.Start(l), EntitySystem_1.EntitySystem.Activate(l), EntitySystem_1.EntitySystem.PostActive(l), BulletModel.Mjo.Stop(), BulletController_1.BulletController.AddSimpleAction(D, 1), S && this.cjo.add(l.Id), l
                     }
                     Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 5, "BulletModel.InitBullet error, 子弹创建 失败!", ["子弹创建者:", t.GetComponent(1)?.Owner.GetName()], ["子弹名称:", e]), BulletModel.Mjo.Stop()
                 }
             } else Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 5, "BulletModel.InitBullet 中止，攻击者已不存在", ["子弹名称:", e])
     }
     rMc(o, s, r) {
-        var n = o.GetComponent(223)?.BuffEffectManager;
+        var n = o.GetComponent(225)?.BuffEffectManager;
         if (n) {
             let t = 0,
                 e = 0,
@@ -180,7 +188,7 @@ class BulletModel extends ModelBase_1.ModelBase {
         BulletModel.Ejo.Start();
         for (const o of this.ijo) {
             var t, e, l, i = this.ZHo.get(o);
-            i && (l = (t = i.GetBulletInfo()).AttackerId, (e = this.tjo.get(l)) ? (e.delete(i), e.size || (this.tjo.delete(l), this.ejo.push(e))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Bullet", 5, "BulletModel.DestroyBullet Warn, 获取被销毁子弹所在集合 失败！ ", ["子弹创建者Id:", l], ["子弹:", i]), (e = this.GetBulletHandleById(o)) && ((l = Protocol_1.Aki.Protocol.te_.create()).uVn = e, CombatMessage_1.CombatNet.Send(23084, t.Attacker, l), BulletConstant_1.BulletConstant.OpenCreateLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "销毁子弹 发送协议", ...BulletLog_1.BulletLog.ToPairs(t)), this.DeregisterBullet(e)), BulletConstant_1.BulletConstant.OpenCreateLog && BulletLog_1.BulletLog.Debug(t.Attacker, "销毁子弹完成", ["BulletId", t.BulletRowName], ["EntityId", t.BulletEntityId]), this.ZHo.delete(o), BulletModel.Sjo.Start(), BulletPool_1.BulletPool.RecycleBulletEntity(i), BulletModel.Sjo.Stop())
+            i && (l = (t = i.GetBulletInfo()).AttackerId, (e = this.tjo.get(l)) ? (e.delete(i), e.size || (this.tjo.delete(l), this.ejo.push(e))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Bullet", 5, "BulletModel.DestroyBullet Warn, 获取被销毁子弹所在集合 失败！ ", ["子弹创建者Id:", l], ["子弹:", i]), (e = this.GetBulletHandleById(o)) && ((l = Protocol_1.Aki.Protocol.te_.create()).uVn = e, CombatMessage_1.CombatNet.Send(17125, t.Attacker, l), BulletConstant_1.BulletConstant.OpenCreateLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "销毁子弹 发送协议", ...BulletLog_1.BulletLog.ToPairs(t)), this.DeregisterBullet(e)), BulletConstant_1.BulletConstant.OpenCreateLog && BulletLog_1.BulletLog.Debug(t.Attacker, "销毁子弹完成", ["BulletId", t.BulletRowName], ["EntityId", t.BulletEntityId]), this.ZHo.delete(o), BulletModel.Sjo.Start(), BulletPool_1.BulletPool.RecycleBulletEntity(i), BulletModel.Sjo.Stop())
         }
         this.ijo.clear(), BulletModel.Ejo.Stop()
     }
@@ -350,9 +358,9 @@ class BulletModel extends ModelBase_1.ModelBase {
             e ? l.push(e) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 72, "[BulletModel] 不存在实体Id", ["CreatureDataId", t])
         }), l
     }
-    SpawnPattern(t, e) {
-        var l, i, o, s;
-        return t?.Valid && e?.IsValid() && (l = t.GetComponent(1)?.Owner, o = t.GetComponent(0), l) && o ? ((i = UE.NewObject(UE.CustomBulletContext.StaticClass(), GlobalData_1.GlobalData.World)).OwnerActor = l, i.BulletDataTable = e.BulletDataTable, i.Camp = o.GetEntityCamp(), (o = t.GetComponent(42))?.Valid && (s = o.SkillTarget)?.Valid && (s = s.Entity?.GetComponent(1), i.TargetActor = s?.Owner, s = o.SkillTargetSocket) && (o = FNameUtil_1.FNameUtil.GetDynamicFName(s)) && (i.TargetSocket = o), 0 < (s = UE.KuroBulletFunctionLibrary.SpawnPattern(i, e)) && this.wNg.add(t.Id), BulletConstant_1.BulletConstant.OpenCreateLog && (0 < s ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 28, "创建弹幕", ["弹幕Id", s], ["弹幕DA", e.GetName()], ["拥有者实体ID", t.Id], ["拥有者名称", l?.GetName()]) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 28, "创建弹幕失败", ["弹幕DA", e.GetName()], ["拥有者实体ID", t.Id], ["拥有者名称", l?.GetName()])), s) : 0
+    SpawnPattern(t, e, l) {
+        var i, o, s, r;
+        return t?.Valid && e?.IsValid() && (i = t.GetComponent(1)?.Owner, s = t.GetComponent(0), r = t.GetComponent(44), i) && s && r ? t.GetComponent(14)?.HasBulletPatternSkill ? ((o = UE.NewObject(UE.WorldEntityBulletContext.StaticClass(), GlobalData_1.GlobalData.World)).ExtraParam = l, o.OwnerActor = i, o.OwnerEntityId = t.Id, o.BulletDataTable = r?.DtKuroBulletInfo, o.Camp = s.GetEntityCamp(), (l = r.SkillTarget)?.Valid && (s = l.Entity?.GetComponent(1), o.TargetActor = s?.Owner, l = r.SkillTargetSocket) && (s = FNameUtil_1.FNameUtil.GetDynamicFName(l)) && (o.TargetSocket = s), 0 < (r = UE.KuroBulletFunctionLibrary.SpawnPattern(o, e)) && this.jNg.add(t.Id), BulletConstant_1.BulletConstant.OpenCreateLog && (0 < r ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 28, "创建弹幕", ["弹幕Id", r], ["弹幕DA", e.GetName()], ["拥有者实体ID", t.Id], ["拥有者名称", i?.GetName()]) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 28, "创建弹幕失败", ["弹幕DA", e.GetName()], ["拥有者实体ID", t.Id], ["拥有者名称", i?.GetName()])), r) : (CombatLog_1.CombatLog.Error("Bullet", t, "SpawnPattern失败，该实体没有弹幕子弹能力"), 0) : 0
     }
     DestroyPatternById(t) {
         t <= 0 || (BulletConstant_1.BulletConstant.OpenDestroyLog ? Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 28, "销毁弹幕开始", ["弹幕Id", t]) : BulletConstant_1.BulletConstant.OpenCreateLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 28, "销毁弹幕开始", ["弹幕Id", t]), UE.KuroBulletFunctionLibrary.DestroyPattern(t), BulletConstant_1.BulletConstant.OpenCreateLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 28, "销毁弹幕完成", ["弹幕Id", t]))
@@ -361,10 +369,71 @@ class BulletModel extends ModelBase_1.ModelBase {
         if (l) {
             let t = void 0,
                 e = 0;
-            (t = l instanceof EntityHandle_1.EntityHandle ? (e = l.Id, l.Entity?.GetComponent(1)?.Owner) : l) && (UE.KuroBulletFunctionLibrary.DestroyPatternsByOwner(t), 0 !== e && this.wNg.delete(e), BulletConstant_1.BulletConstant.OpenCreateLog) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 28, "销毁弹幕(按Owner)", ["拥有者实体ID", e], ["拥有者名称", t.GetName()])
+            (t = l instanceof EntityHandle_1.EntityHandle ? (e = l.Id, l.Entity?.GetComponent(1)?.Owner) : l) && (UE.KuroBulletFunctionLibrary.DestroyPatternsByOwner(t), 0 !== e && this.jNg.delete(e), BulletConstant_1.BulletConstant.OpenCreateLog) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 28, "销毁弹幕(按Owner)", ["拥有者实体ID", e], ["拥有者名称", t.GetName()])
         }
     }
-}(exports.BulletModel = BulletModel).PNg = 20, BulletModel.DefaultBulletSceneInteraction = void 0, BulletModel.rjo = Stats_1.Stat.Create("BulletPreload"), BulletModel.Mjo = Stats_1.Stat.Create("BulletCreateEntity"), BulletModel.Ejo = Stats_1.Stat.Create("BulletClearDestroyed"), BulletModel.Sjo = Stats_1.Stat.Create("BulletRecycleBulletEntity");
+    GetKuroBulletWorld() {
+        return this.zNg
+    }
+    GetBulletHitWorldEntityManager() {
+        return this.$uC
+    }
+    StartKuroBulletWorld(t, e = !1) {
+        var l = UE.SubsystemBlueprintLibrary.GetGameInstanceSubsystem(GlobalData_1.GlobalData.GameInstance, UE.KuroBulletCoreSubsystem.StaticClass());
+        this.zNg = l.GetBulletWorld(), this.zNg || (this.zNg = l.CreateWorld()), this.zNg ? (this.zNg.ForceUpdateOverlap = !0, this.zNg.OnBulletModifyBuff.Add(this.qAd), this.zNg.SetKFCAlgorithm(t), e && (this.zNg.MaxBulletCountPerSecond = 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 28, "KuroBulletWorld创建成功")) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 28, "KuroBulletWorld创建失败"), e && !this.$uC && (this.$uC = UE.BulletHitWorldEntityManager.CreateInstance(GlobalData_1.GlobalData.World), this.WuC = UE.NewObject(UE.BP_BulletHitWorldEntityBridge_C.StaticClass(), GlobalData_1.GlobalData.GameInstance), this.$uC.SetBulletHitWorldEntityBridge(this.WuC))
+    }
+    StopKuroBulletWorld() {
+        this.WuC && (this.WuC = void 0), this.$uC && (UE.BulletHitWorldEntityManager.DestroyInstance(), (this.$uC = void 0, puerts_1.$unref)(this.KuC).Empty()), this.zNg && (this.zNg.OnBulletModifyBuff.Clear(), UE.SubsystemBlueprintLibrary.GetGameInstanceSubsystem(GlobalData_1.GlobalData.GameInstance, UE.KuroBulletCoreSubsystem.StaticClass()).DestroyWorld(), this.zNg = void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Bullet", 28, "KuroBulletWorld销毁成功")
+    }
+    ZNg() {
+        this.StopKuroBulletWorld(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 28, "KuroBulletWorld强制销毁完成")
+    }
+    StartKscBullet() {
+        this.f7g || (this.f7g = UE.KscBulletManager.CreateInstance(GlobalData_1.GlobalData.World))
+    }
+    StopKscBullet() {
+        this.f7g && (UE.KscBulletManager.DestroyInstance(), this.f7g = void 0)
+    }
+    ProcessKuroBulletOperationList() {
+        if (this.$uC) {
+            this.$uC.GetOperationList(this.KuC);
+            var e = (0, puerts_1.$unref)(this.KuC),
+                l = e.Num();
+            for (let t = 0; t < l; t++) this.QuC.Push(e.Get(t))
+        }
+    }
+    ProcessKuroBulletPendingOperation() {
+        for (this.t31.ResetCost(); !this.QuC.Empty;) {
+            var t = cpp_1.KuroTime.GetMicroseconds64(),
+                e = this.QuC.Pop();
+            if (!e) break;
+            this.ProcessKuroBulletOperation(e);
+            e = cpp_1.KuroTime.GetMicroseconds64();
+            if (this.t31.AddCost(e - t), this.t31.IsTimeLimitExceeded()) break
+        }
+    }
+    ProcessKuroBulletOperation(t) {
+        var e = t.OperationType;
+        0 === e ? this.XuC(t) : 1 === e ? this.YuC(t) : 2 === e && this.N5C(t)
+    }
+    XuC(t) {
+        var e, l = ModelManager_1.ModelManager.CharacterModel.GetHandle(t.CasterEntityId);
+        l?.Valid && (l = l.Entity.GetComponent(0)) && (e = ModelManager_1.ModelManager.CharacterModel.GetHandle(t.EntityId))?.Valid && (e = e.Entity.GetComponent(225)) && e.AddBuff(Number(t.LongParam1), {
+            InstigatorId: l.GetCreatureDataId(),
+            PreMessageId: t.ExtraParam.MessageId,
+            Reason: "KuroBullet命中",
+            BulletMessageId: t.ExtraParam.MessageId
+        })
+    }
+    YuC(t) {
+        var e = ModelManager_1.ModelManager.CharacterModel.GetHandle(t.EntityId);
+        e?.Valid && (e = e.Entity.GetComponent(68)) && e.OnHitByKuroBullet(t.CasterEntityId, Number(t.LongParam1), t.Location, t.ExtraParam)
+    }
+    N5C(t) {
+        var e, l = ModelManager_1.ModelManager.CharacterModel.GetHandle(t.EntityId);
+        l?.Valid && (e = l.Entity.GetComponent(360)) && e.CanDodge() && (e = l.Entity.GetComponent(3)) && (UE.AbilitySystemBlueprintLibrary.SendGameplayEventToActor(e.Actor, GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(-63529668), void 0), (e = ModelManager_1.ModelManager.CharacterModel.GetHandle(t.CasterEntityId))?.Valid) && (e = [e.Entity, l.Entity, t.ExtraParam.SkillId, t.LongParam1], ControllerHolder_1.ControllerHolder.SceneTeamController.EmitEvent(l.Entity, EventDefine_1.EEventName.CharLimitDodge, ...e))
+    }
+}(exports.BulletModel = BulletModel).$Ng = 20, BulletModel.DefaultBulletSceneInteraction = void 0, BulletModel.rjo = Stats_1.Stat.Create("BulletPreload"), BulletModel.Mjo = Stats_1.Stat.Create("BulletCreateEntity"), BulletModel.Ejo = Stats_1.Stat.Create("BulletClearDestroyed"), BulletModel.Sjo = Stats_1.Stat.Create("BulletRecycleBulletEntity");
 class BulletPersistentTimeScale {
     constructor(t, e, l, i, o, s, r, n, u) {
         this.CenterLocation = t, this.Radius = e, this.StartTime = l, this.Priority = i, this.TimeDilation = o, this.Curve = s, this.Duration = r, this.SourceType = n, this.TimeScaleId = u

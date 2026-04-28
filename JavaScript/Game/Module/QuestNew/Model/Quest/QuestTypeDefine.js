@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.SpringFestivalInvitationQuest = exports.DangoActivityQuest = exports.HiddenQuest = exports.ActivityQuest = exports.PoiQuest = exports.GuideQuest = exports.RoleQuest = exports.TestQuest = exports.BranchQuest = exports.MainQuest = exports.createQuestObj = void 0;
+}), exports.RecallQuest = exports.SpringFestivalInvitationQuest = exports.DangoActivityQuest = exports.HiddenQuest = exports.ActivityQuest = exports.PoiQuest = exports.GuideQuest = exports.RoleQuest = exports.TestQuest = exports.BranchQuest = exports.MainQuest = exports.createQuestObj = void 0;
 const DailyQuest_1 = require("./DailyQuest"),
     Quest_1 = require("./Quest");
 
@@ -42,6 +42,9 @@ function createQuestObj(s) {
             case 14:
                 e = new SpringFestivalInvitationQuest(14, s);
                 break;
+            case 15:
+                e = new RecallQuest(15, s);
+                break;
             default:
                 e = new Quest_1.Quest(s.Type, s)
         }
@@ -73,4 +76,6 @@ class DangoActivityQuest extends Quest_1.Quest {}
 exports.DangoActivityQuest = DangoActivityQuest;
 class SpringFestivalInvitationQuest extends Quest_1.Quest {}
 exports.SpringFestivalInvitationQuest = SpringFestivalInvitationQuest;
+class RecallQuest extends Quest_1.Quest {}
+exports.RecallQuest = RecallQuest;
 //# sourceMappingURL=QuestTypeDefine.js.map

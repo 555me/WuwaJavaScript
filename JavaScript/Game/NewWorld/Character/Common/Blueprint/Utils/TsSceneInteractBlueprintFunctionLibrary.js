@@ -8,41 +8,41 @@ const UE = require("ue"),
 class TsSceneInteractBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     Constructor() {}
     static GetSitDownState(t) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 29)?.GetSitDownState() ?? !1
+        return EntitySystem_1.EntitySystem.GetComponent(t, 31)?.GetSitDownState() ?? !1
     }
     static GetEnterSitDownIndex(t) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 29)?.EnterSitDownIndex
+        return EntitySystem_1.EntitySystem.GetComponent(t, 31)?.EnterSitDownIndex
     }
     static GetLeaveSitDownIndex(t) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 29)?.LeaveSitDownIndex
+        return EntitySystem_1.EntitySystem.GetComponent(t, 31)?.LeaveSitDownIndex
     }
     static PreLeaveSitDownAction(t) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 29)?.PreLeaveSitDownAction()
+        EntitySystem_1.EntitySystem.GetComponent(t, 31)?.PreLeaveSitDownAction()
     }
     static LeaveSitDownAction(t) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 29)?.LeaveSitDownAction()
+        EntitySystem_1.EntitySystem.GetComponent(t, 31)?.LeaveSitDownAction()
     }
     static GetGiantActor(t) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 29)?.Giant
+        return EntitySystem_1.EntitySystem.GetComponent(t, 31)?.Giant
     }
     static EndCatapult(t) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 29)?.EndCatapult()
+        EntitySystem_1.EntitySystem.GetComponent(t, 31)?.EndCatapult()
     }
     static EndBounce(t) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 29)?.EndBounce()
+        EntitySystem_1.EntitySystem.GetComponent(t, 31)?.EndBounce()
     }
     static IsAiDriver(t) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 50)?.IsAiDriver ?? !1
+        return EntitySystem_1.EntitySystem.GetComponent(t, 52)?.IsAiDriver ?? !1
     }
     static IsDropItem(t) {
-        return void 0 !== EntitySystem_1.EntitySystem.GetComponent(t, 160)
+        return void 0 !== EntitySystem_1.EntitySystem.GetComponent(t, 162)
     }
     static PickUpDropItem(t, e) {
         e = EntitySystem_1.EntitySystem.Get(e).GetComponent(0);
         RewardController_1.RewardController.PickUpFightDrop(e.GetCreatureDataId(), e.GetPbDataId())
     }
     static InteractSceneItem(t, e) {
-        EntitySystem_1.EntitySystem.GetComponent(e, 210)?.ExecuteInteractFromVision(t)
+        EntitySystem_1.EntitySystem.GetComponent(e, 212)?.ExecuteInteractFromVision(t)
     }
 }
 exports.default = TsSceneInteractBlueprintFunctionLibrary;

@@ -86,7 +86,7 @@ class CombatDataBase {
     }
     static GetSkillConfigName(t, i) {
         t = EntitySystem_1.EntitySystem.Get(t);
-        if (t) return t.GetComponent(43).GetSkillInfo(i).SkillName.toString()
+        if (t) return t.GetComponent(45).GetSkillInfo(i).SkillName.toString()
     }
     static GetEntityConfigNameAndSkillName(t, i, e) {
         t = EntitySystem_1.EntitySystem.Get(t);
@@ -108,7 +108,7 @@ class CombatDataBase {
                             break
                         } return t < 0 && 5 === (ModelManager_1.ModelManager.DamageModel?.GetDamageConfigById(i)).Type && (s = "幻象技能"), [a, s]
             }
-            if (n === Protocol_1.Aki.Protocol.kks.Proto_Monster) return a = PublicUtil_1.PublicUtil.GetConfigTextByKey(r.GetEntityTidName() ?? ""), o = t.GetComponent(43).GetSkillInfo(e), s = o.SkillName.toString(), [a, s]
+            if (n === Protocol_1.Aki.Protocol.kks.Proto_Monster) return a = PublicUtil_1.PublicUtil.GetConfigTextByKey(r.GetEntityTidName() ?? ""), o = t.GetComponent(45).GetSkillInfo(e), s = o.SkillName.toString(), [a, s]
         }
         return [void 0, void 0]
     }
@@ -118,7 +118,7 @@ class CombatDataDamage extends CombatDataBase {
         super(t, s), this.DamageId = i, this.DamageValue = e, this.SkillId = a
     }
     ParseToString() {
-        var [t, i] = CombatDataBase.GetEntityConfigNameAndSkillName(this.AttackerId, this.DamageId, this.SkillId), e = CombatDataBase.GetEntityConfigName(this.TargetId), a = 0, a = EntitySystem_1.EntitySystem.Get(this.TargetId).GetComponent(184).GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_Life);
+        var [t, i] = CombatDataBase.GetEntityConfigNameAndSkillName(this.AttackerId, this.DamageId, this.SkillId), e = CombatDataBase.GetEntityConfigName(this.TargetId), a = 0, a = EntitySystem_1.EntitySystem.Get(this.TargetId).GetComponent(186).GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_Life);
         return StringUtils_1.StringUtils.Format("<Date>[{0}]</><Atk>{1}</>施放了<Skill>{2}</>对<Victim>{3}</>造成<NumDmg>{4}</>点伤害<Change>{5}</>", this.DateCreate, t ?? "", i ?? "", e ?? "", this.DamageValue.toString(), a <= 0 ? "(死亡)" : StringUtils_1.StringUtils.Format("({0}->{1})", (a + this.DamageValue).toString(), a.toString()))
     }
 }
@@ -127,7 +127,7 @@ class CombatDataHeal extends CombatDataBase {
         super(t, s), this.HealId = i, this.HealValue = e, this.SkillId = a
     }
     ParseToString() {
-        var [t, i] = CombatDataBase.GetEntityConfigNameAndSkillName(this.AttackerId, this.HealId, this.SkillId), e = CombatDataBase.GetEntityConfigName(this.TargetId), a = 0, s = EntitySystem_1.EntitySystem.Get(this.TargetId).GetComponent(184), a = s.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_Life), s = s.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.l5n);
+        var [t, i] = CombatDataBase.GetEntityConfigNameAndSkillName(this.AttackerId, this.HealId, this.SkillId), e = CombatDataBase.GetEntityConfigName(this.TargetId), a = 0, s = EntitySystem_1.EntitySystem.Get(this.TargetId).GetComponent(186), a = s.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_Life), s = s.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.l5n);
         return StringUtils_1.StringUtils.Format("<Date>[{0}]</><Atk>{1}</>施放了<Skill>{2}</>使<Victim>{3}</>恢复<NumDmg>{4}</>点生命<Change>{5}</>", this.DateCreate, t ?? "", i ?? "", e ?? "", this.HealValue.toString(), a === s ? "(满血)" : StringUtils_1.StringUtils.Format("({0}->{1})", a.toString(), (a - this.HealValue).toString()))
     }
 }
@@ -196,7 +196,7 @@ let CharacterStatisticsComponent = CharacterStatisticsComponent_1 = class Charac
             if (CharacterStatisticsComponent_1.$Or && this.Entity.GetComponent(0).IsRole()) {
                 let t = CharacterStatisticsComponent_1.ekr.get(e);
                 t || (r = this.Entity.GetComponent(0).GetRoleConfig(), s = ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(r.Name), t = new CharacterOperationRecord(s, e, r.Id), CharacterStatisticsComponent_1.ekr.set(e, t));
-                var s = this.Entity.GetComponent(43).GetSkillInfo(a).SkillGenre;
+                var s = this.Entity.GetComponent(45).GetSkillInfo(a).SkillGenre;
                 let i = t.SkillOperationMap.get(s);
                 i || (i = new SkillOperationRecord(CharacterStatisticsComponent_1.tkr[s]), t.SkillOperationMap.set(s, i));
                 var r = this.jOr.get(a);
@@ -245,11 +245,11 @@ let CharacterStatisticsComponent = CharacterStatisticsComponent_1 = class Charac
     static SetStatisticsEnable(t) {
         if (t) {
             var i;
-            for (const a of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) CharacterStatisticsComponent_1.IsInRecordArea(a.Entity) && (i = a.Entity.GetComponent(27))?.Valid && (i.GOr = !0, this.ckr.push(a.Id))
+            for (const a of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) CharacterStatisticsComponent_1.IsInRecordArea(a.Entity) && (i = a.Entity.GetComponent(29))?.Valid && (i.GOr = !0, this.ckr.push(a.Id))
         } else {
             for (const s of this.ckr) {
                 var e = EntitySystem_1.EntitySystem.Get(s);
-                e?.Valid && (e.GetComponent(27).GOr = !1)
+                e?.Valid && (e.GetComponent(29).GOr = !1)
             }
             this.ckr.length = 0
         }
@@ -355,12 +355,12 @@ let CharacterStatisticsComponent = CharacterStatisticsComponent_1 = class Charac
     Ekr() {
         if (this.jOr.clear(), this.KOr.clear(), this.WOr.clear(), this.Entity.GetComponent(0).IsRole()) {
             CharacterStatisticsComponent_1.Skr.push(this.Entity.Id), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill, this.zOr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.ZOr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.XOr);
-            var t, i = this.Entity.GetComponent(186),
-                e = (i?.Valid && (i = i.MoveState, this.JOr(i)), this.Entity.CheckGetComponent(218));
+            var t, i = this.Entity.GetComponent(188),
+                e = (i?.Valid && (i = i.MoveState, this.JOr(i)), this.Entity.CheckGetComponent(220));
             e?.Valid && this.QOr.push(e.ListenForTagAddOrRemove(-2044964178, this.UWi));
             for ([t] of CharacterStatisticsComponent_1.ykr) e.HasTag(t) && this.WOr.set(t, Time_1.Time.NowSeconds)
         } else {
-            var a = this.Entity.CheckGetComponent(218);
+            var a = this.Entity.CheckGetComponent(220);
             if (a?.Valid) {
                 CharacterStatisticsComponent_1.Skr.push(this.Entity.Id), this.QOr.push(a.ListenForTagAddOrRemove(-1112841587, this.UWi)), this.QOr.push(a.ListenForTagAddOrRemove(-1109506297, this.UWi)), this.QOr.push(a.ListenForTagAddOrRemove(-1838149281, this.UWi)), this.QOr.push(a.ListenForTagAddOrRemove(1922078392, this.UWi));
                 for (var [s] of CharacterStatisticsComponent_1.Ikr) a.HasTag(s) && this.WOr.set(s, Time_1.Time.NowSeconds)
@@ -391,7 +391,7 @@ let CharacterStatisticsComponent = CharacterStatisticsComponent_1 = class Charac
     }
     akr() {
         if (CharacterStatisticsComponent_1.$Or) {
-            var t = this.Entity.GetComponent(218);
+            var t = this.Entity.GetComponent(220);
             if (t) {
                 var i = this.Entity.GetComponent(0).GetEntityType(),
                     i = CharacterStatisticsComponent_1.StageInfo(i);
@@ -403,12 +403,12 @@ let CharacterStatisticsComponent = CharacterStatisticsComponent_1 = class Charac
     static OperationRecord(t) {
         if (this.$Or = t)
             for (const a of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) {
-                var i = a.Entity.GetComponent(27);
-                i && a.Entity.GetComponent(18)?.Valid && this.IsInRecordArea(a.Entity) && (i.GOr = !0, i.Ekr())
+                var i = a.Entity.GetComponent(29);
+                i && a.Entity.GetComponent(20)?.Valid && this.IsInRecordArea(a.Entity) && (i.GOr = !0, i.Ekr())
             } else {
                 for (const s of this.Skr) {
                     var e = EntitySystem_1.EntitySystem.Get(s);
-                    e?.Valid && (e = e.GetComponent(27)) && (e.GOr = !1, e.lkr())
+                    e?.Valid && (e = e.GetComponent(29)) && (e.GOr = !1, e.lkr())
                 }
                 this.Skr.length = 0
             }
@@ -546,7 +546,7 @@ CharacterStatisticsComponent.ckr = new Array, CharacterStatisticsComponent.Ckr =
     [-1112841587, "脆弱时间"]
 ]), CharacterStatisticsComponent.ykr = new Map([
     [-2044964178, "受击硬直"]
-]), CharacterStatisticsComponent.Skr = new Array, CharacterStatisticsComponent.Lkr = "角色ID,角色名称,配置ID,技能/阶段,时间,次数\n", CharacterStatisticsComponent.okr = !1, CharacterStatisticsComponent.Akr = new Map, CharacterStatisticsComponent.Dkr = new Array, CharacterStatisticsComponent.Rkr = new Array, CharacterStatisticsComponent.Pkr = 0, CharacterStatisticsComponent.xkr = 0, CharacterStatisticsComponent.Ukr = !1, CharacterStatisticsComponent.skr = new Array, CharacterStatisticsComponent.rkr = new Array, CharacterStatisticsComponent = CharacterStatisticsComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(27)], CharacterStatisticsComponent), exports.CharacterStatisticsComponent = CharacterStatisticsComponent;
+]), CharacterStatisticsComponent.Skr = new Array, CharacterStatisticsComponent.Lkr = "角色ID,角色名称,配置ID,技能/阶段,时间,次数\n", CharacterStatisticsComponent.okr = !1, CharacterStatisticsComponent.Akr = new Map, CharacterStatisticsComponent.Dkr = new Array, CharacterStatisticsComponent.Rkr = new Array, CharacterStatisticsComponent.Pkr = 0, CharacterStatisticsComponent.xkr = 0, CharacterStatisticsComponent.Ukr = !1, CharacterStatisticsComponent.skr = new Array, CharacterStatisticsComponent.rkr = new Array, CharacterStatisticsComponent = CharacterStatisticsComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(29)], CharacterStatisticsComponent), exports.CharacterStatisticsComponent = CharacterStatisticsComponent;
 const SKILL_RECORD_FMT = "{0},{1},{2}";
 class SkillOperationRecord {
     constructor(t) {

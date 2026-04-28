@@ -32,14 +32,14 @@ const puerts_1 = require("puerts"),
     DEFAULT_DELAY_CHAR_NUM = 25;
 class AstrologyItemInspectView extends ItemInspectViewBase_1.ItemInspectViewBase {
     constructor() {
-        super(...arguments), this.$pt = void 0, this._zu = [], this.uzu = [], this.Ead = [], this.czu = !1, this.Iad = new Set, this.Tad = new Set, this.mzu = (0, puerts_1.$ref)(void 0), this.fzu = (0, puerts_1.$ref)(void 0), this.gzu = (0, puerts_1.$ref)(void 0), this.cz = Vector_1.Vector.Create(), this.fz = Vector_1.Vector.Create(), this.cie = Rotator_1.Rotator.Create(), this.Czu = Vector2D_1.Vector2D.Create(), this.A$e = Vector2D_1.Vector2D.Create(1, -1), this.ZWc = Vector2D_1.Vector2D.Create(), this.ZZu = !1, this.X7c = 0, this.Y7c = 0, this.z7c = void 0, this.J7c = void 0, this.pzu = new Queue_1.Queue, this.vzu = void 0, this.bad = !1, this.$_d = !1, this.NMd = "", this.VMd = !1, this.X9d = void 0, this.J4g = 0, this.ACC = void 0, this.DCC = void 0, this.UCC = 0, this.xCC = 1, this.BCC = void 0, this.kCC = 0, this.Rad = () => {
+        super(...arguments), this.$pt = void 0, this._zu = [], this.uzu = [], this.Ead = [], this.czu = !1, this.Iad = new Set, this.Tad = new Set, this.mzu = (0, puerts_1.$ref)(void 0), this.fzu = (0, puerts_1.$ref)(void 0), this.gzu = (0, puerts_1.$ref)(void 0), this.cz = Vector_1.Vector.Create(), this.fz = Vector_1.Vector.Create(), this.cie = Rotator_1.Rotator.Create(), this.Czu = Vector2D_1.Vector2D.Create(), this.A$e = Vector2D_1.Vector2D.Create(1, -1), this.ZWc = Vector2D_1.Vector2D.Create(), this.ZZu = !1, this.X7c = 0, this.Y7c = 0, this.z7c = void 0, this.J7c = void 0, this.pzu = new Queue_1.Queue, this.vzu = void 0, this.bad = !1, this.$_d = !1, this.NMd = "", this.VMd = !1, this.X9d = void 0, this.M5g = 0, this.lyC = void 0, this._yC = void 0, this.uyC = 0, this.cyC = 1, this.dyC = void 0, this.myC = 0, this.Rad = () => {
             this.eQc(!1), this.GetButton(12).RootUIComp.SetUIActive(!1)
         }, this.xzu = t => {
             this.R_d(!1), ControllerHolder_1.ControllerHolder.ItemInspectController.InteractPoint(t, () => {
                 this.Mzu()
             })
         }, this.w_d = () => this.bad, this.Ezu = () => {
-            this.ACC?.IsValid() ? this.qCC(() => {
+            this.lyC?.IsValid() ? this.gyC(() => {
                 this.CloseMe(), ControllerHolder_1.ControllerHolder.ItemInspectController.FinishItemInspect(!0)
             }) : (this.CloseMe(), ControllerHolder_1.ControllerHolder.ItemInspectController.FinishItemInspect(!0))
         }, this.Izu = () => {
@@ -50,7 +50,7 @@ class AstrologyItemInspectView extends ItemInspectViewBase_1.ItemInspectViewBase
             }))
         }, this.jMd = () => {
             var t;
-            ModelManager_1.ModelManager.ItemInspectModel.CloseSkipConfirmBox ? this.Ezu() : (this.VMd = !1, (t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(this.J4g)).HasToggle = !0, t.ToggleText = this.NMd, t.SetToggleFunction(this.HMd), t.FunctionMap.set(2, () => {
+            ModelManager_1.ModelManager.ItemInspectModel.CloseSkipConfirmBox ? this.Ezu() : (this.VMd = !1, (t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(this.M5g)).HasToggle = !0, t.ToggleText = this.NMd, t.SetToggleFunction(this.HMd), t.FunctionMap.set(2, () => {
                 ModelManager_1.ModelManager.ItemInspectModel.CloseSkipConfirmBox = this.VMd, this.Ezu()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t))
         }, this.HMd = t => {
@@ -148,7 +148,7 @@ class AstrologyItemInspectView extends ItemInspectViewBase_1.ItemInspectViewBase
         this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.NMd = ConfigManager_1.ConfigManager.TextConfig?.GetTextById("PlotSkipConfirmToggle") ?? "", this.InitDrag(this.GetDraggable(0)), this.Mzu();
         var t = this.OpenParam,
             i = t.SkipConfirmBoxId ?? 0,
-            i = (this.J4g = 0 < i ? i : 369, t.ProgressTipText),
+            i = (this.M5g = 0 < i ? i : 369, t.ProgressTipText),
             i = (i && this.GetText(16).SetText(this.iIr(i)), t.FinishText),
             i = (i && this.GetText(23).SetText(this.iIr(i)), t.SkipText),
             i = (i && this.GetText(24).SetText(this.iIr(i)), this.GetItem(22).SetUIActive(!1), this.GetItem(21).SetUIActive(!1), this.z7c = this.GetText(15).GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), this.J7c = this.GetText(15).GetOwner().GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()), this.GetScrollView(17)),
@@ -159,7 +159,7 @@ class AstrologyItemInspectView extends ItemInspectViewBase_1.ItemInspectViewBase
         t && 0 < t.length ? (this.R_d(!1), this.Rzu(t, i)) : i()
     }
     OnBeforeDestroy() {
-        this.ClearDrag(), this.Kbn(), this.X9d?.Remove(), this.X9d = void 0, this.qCC(void 0, !0)
+        this.ClearDrag(), this.Kbn(), this.X9d?.Remove(), this.X9d = void 0, this.gyC(void 0, !0)
     }
     OnTick(t) {
         if (super.OnTick(t), this.czu) {
@@ -230,18 +230,18 @@ class AstrologyItemInspectView extends ItemInspectViewBase_1.ItemInspectViewBase
     }
     ExecuteTriggerDialogues(t, i) {
         const s = t.FocusObject;
-        this.BCC = s?.LeaveIndex, s?.RotationConfig ? this.OCC(s.RotationConfig, () => {
-            s?.CameraConfig ? this.GCC(s.CameraConfig, () => {
+        this.dyC = s?.LeaveIndex, s?.RotationConfig ? this.fyC(s.RotationConfig, () => {
+            s?.CameraConfig ? this.CyC(s.CameraConfig, () => {
                 this.Rzu(t.Talks, i)
             }) : this.Rzu(t.Talks, i)
-        }) : s?.CameraConfig ? this.GCC(s.CameraConfig, () => {
+        }) : s?.CameraConfig ? this.CyC(s.CameraConfig, () => {
             this.Rzu(t.Talks, i)
         }) : this.Rzu(t.Talks, i)
     }
     Rzu(t, i) {
         if (t.length <= 0 || this.$_d) Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "物品检视，对话框效果无对话或重复执行"), i();
         else {
-            this.$_d = !0, this.kCC = 0;
+            this.$_d = !0, this.myC = 0;
             for (const s of t) this.pzu.Push(s);
             this.vzu = i, this.GetItem(13).SetUIActive(!0), this.Tzu()
         }
@@ -250,18 +250,18 @@ class AstrologyItemInspectView extends ItemInspectViewBase_1.ItemInspectViewBase
         var t, i;
         this.X7c > TimeUtil_1.TimeUtil.GetServerTimeStamp() || (!(this.pzu.Size <= 0) && (t = this.pzu.Pop()) ? (this.ZZu = !1, (i = this.GetText(15)).SetGameRichText(!0), i.SetText(this.iIr(t)), t = i.GetDisplayCharLength(), this.z7c && (i = t / ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TextAnimSpeedSeq, this.J7c.SetSelectorOffset(1), this.z7c.GetPlayTween().duration = i, this.z7c.Play(), this.GetItem(22).SetUIActive(!1), this.GetItem(21).SetUIActive(!0), this.X9d?.Remove(), this.X9d = TimerSystem_1.TimerSystem.Delay(() => {
             this.GetItem(22).SetUIActive(!0), this.GetItem(21).SetUIActive(!1), this.X9d = void 0
-        }, i * MathUtils_1.MathUtils.SecondToMillisecond)), TimerSystem_1.TimerSystem.Next(this.ojc), this.kCC++, void 0 !== this.BCC && this.kCC > this.BCC && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 7, "物品检视，对话下标结束，恢复原始相机", ["完成的对话下标", this.BCC], ["当前对话下标", this.kCC]), this.qCC(), this.BCC = void 0)) : this.Pzu())
+        }, i * MathUtils_1.MathUtils.SecondToMillisecond)), TimerSystem_1.TimerSystem.Next(this.ojc), this.myC++, void 0 !== this.dyC && this.myC > this.dyC && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 7, "物品检视，对话下标结束，恢复原始相机", ["完成的对话下标", this.dyC], ["当前对话下标", this.myC]), this.gyC(), this.dyC = void 0)) : this.Pzu())
     }
     Z7c() {
         this.Kbn(), this.z7c.Stop(), this.J7c.SetSelectorOffset(0), this.X7c = TimeUtil_1.TimeUtil.GetServerTimeStamp() + NEXT_PAGE_DELAY_TIME, this.ZZu = !0, this.GetItem(22).SetUIActive(!0), this.GetItem(21).SetUIActive(!1), this.X9d?.Remove(), this.X9d = void 0
     }
     Pzu() {
-        if (this.GetItem(22).SetUIActive(!1), this.GetItem(21).SetUIActive(!1), this.GetItem(13).SetUIActive(!1), this.pzu.Clear(), this.$_d = !1, void(this.kCC = 0) === this.BCC && this.ACC?.IsValid()) {
+        if (this.GetItem(22).SetUIActive(!1), this.GetItem(21).SetUIActive(!1), this.GetItem(13).SetUIActive(!1), this.pzu.Clear(), this.$_d = !1, void(this.myC = 0) === this.dyC && this.lyC?.IsValid()) {
             const t = this.vzu;
-            this.vzu = void 0, this.BCC = void 0, this.qCC(() => {
+            this.vzu = void 0, this.dyC = void 0, this.gyC(() => {
                 t?.()
             })
-        } else this.vzu?.(), this.vzu = void 0, this.BCC = void 0
+        } else this.vzu?.(), this.vzu = void 0, this.dyC = void 0
     }
     Kbn() {
         TimerSystem_1.TimerSystem.Has(this.Hbn) && TimerSystem_1.TimerSystem.Remove(this.Hbn), TimerSystem_1.TimerSystem.Has(this.jbn) && TimerSystem_1.TimerSystem.Remove(this.jbn)
@@ -269,23 +269,23 @@ class AstrologyItemInspectView extends ItemInspectViewBase_1.ItemInspectViewBase
     iIr(t) {
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t) ?? ""
     }
-    OCC(t, i) {
+    fyC(t, i) {
         ControllerHolder_1.ControllerHolder.ItemInspectController.ExecuteFocusRotation(t.TargetRotation, t.SpeedCurve, i)
     }
-    GCC(t, i) {
+    CyC(t, i) {
         var s, e, h, r, o;
-        1 === CameraController_1.CameraController.Model.CameraMode ? (this.DCC = CameraController_1.CameraController.Model.CurrentCameraActor, this.ACC = CameraController_1.CameraController.SpawnCineCamera(), this.ACC?.IsValid() ? (s = t.CameraConfig, (e = this.ACC.GetCineCameraComponent())?.IsValid() ? ((h = (h = CameraController_1.CameraController.SequenceCamera?.DisplayComponent?.CineCamera)?.IsValid() ? h.GetCineCameraComponent() : void 0)?.IsValid() && (e.Filmback = h.Filmback, e.LensSettings = h.LensSettings, e.FocusSettings = h.FocusSettings, e.CurrentAperture = h.CurrentAperture, e.CurrentFocalLength = h.CurrentFocalLength, e.CurrentFocalRegion = h.CurrentFocalRegion, e.FieldOfView = h.FieldOfView, e.AspectRatio = h.AspectRatio, e.bConstrainAspectRatio = h.bConstrainAspectRatio, e.PostProcessSettings = h.PostProcessSettings, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelPlay", 7, "物品检视，复制SequenceCamera参数到聚焦相机", ["光圈", e.CurrentAperture], ["焦距", e.CurrentFocalLength]), (h = s.Pos) && (r = Vector_1.Vector.Create(h.X ?? 0, h.Y ?? 0, h.Z ?? 0), this.ACC.D_K2_SetActorLocation(r.ToUeVector(), !1, void 0, !1)), (r = s.Rot) && ((o = Rotator_1.Rotator.Create()).Set(r.Y ?? 0, r.Z ?? 0, r.X ?? 0), this.ACC.K2_SetActorRotation(o.ToUeRotator(), !1)), void 0 !== s.Aperture && (e.CurrentAperture = s.Aperture), void 0 !== s.FocalLength && (e.CurrentFocalLength = s.FocalLength), void 0 !== s.FocusDistance && (e.FocusSettings.ManualFocusDistance = s.FocusDistance), void 0 !== s.FocalRegion && (e.CurrentFocalRegion = s.FocalRegion), void 0 !== s.Fov && (e.FieldOfView = s.Fov), this.UCC = t.BlendInTime ?? 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 7, "物品检视，设置聚焦相机", ["位置", `(${h?.X}, ${h?.Y}, ${h?.Z})`], ["旋转", `(${r?.X}, ${r?.Y}, ${r?.Z})`], ["混入时间", this.UCC]), CameraController_1.CameraController.SetViewTarget(this.ACC, "ItemInspect.ExecuteFocusCamera", this.UCC, this.xCC), 0 < this.UCC ? TimerSystem_1.TimerSystem.Delay(() => {
+        1 === CameraController_1.CameraController.Model.CameraMode ? (this._yC = CameraController_1.CameraController.Model.CurrentCameraActor, this.lyC = CameraController_1.CameraController.SpawnCineCamera(), this.lyC?.IsValid() ? (s = t.CameraConfig, (e = this.lyC.GetCineCameraComponent())?.IsValid() ? ((h = (h = CameraController_1.CameraController.SequenceCamera?.DisplayComponent?.CineCamera)?.IsValid() ? h.GetCineCameraComponent() : void 0)?.IsValid() && (e.Filmback = h.Filmback, e.LensSettings = h.LensSettings, e.FocusSettings = h.FocusSettings, e.CurrentAperture = h.CurrentAperture, e.CurrentFocalLength = h.CurrentFocalLength, e.CurrentFocalRegion = h.CurrentFocalRegion, e.FieldOfView = h.FieldOfView, e.AspectRatio = h.AspectRatio, e.bConstrainAspectRatio = h.bConstrainAspectRatio, e.PostProcessSettings = h.PostProcessSettings, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelPlay", 7, "物品检视，复制SequenceCamera参数到聚焦相机", ["光圈", e.CurrentAperture], ["焦距", e.CurrentFocalLength]), (h = s.Pos) && (r = Vector_1.Vector.Create(h.X ?? 0, h.Y ?? 0, h.Z ?? 0), this.lyC.D_K2_SetActorLocation(r.ToUeVector(), !1, void 0, !1)), (r = s.Rot) && ((o = Rotator_1.Rotator.Create()).Set(r.Y ?? 0, r.Z ?? 0, r.X ?? 0), this.lyC.K2_SetActorRotation(o.ToUeRotator(), !1)), void 0 !== s.Aperture && (e.CurrentAperture = s.Aperture), void 0 !== s.FocalLength && (e.CurrentFocalLength = s.FocalLength), void 0 !== s.FocusDistance && (e.FocusSettings.ManualFocusDistance = s.FocusDistance), void 0 !== s.FocalRegion && (e.CurrentFocalRegion = s.FocalRegion), void 0 !== s.Fov && (e.FieldOfView = s.Fov), this.uyC = t.BlendInTime ?? 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 7, "物品检视，设置聚焦相机", ["位置", `(${h?.X}, ${h?.Y}, ${h?.Z})`], ["旋转", `(${r?.X}, ${r?.Y}, ${r?.Z})`], ["混入时间", this.uyC]), CameraController_1.CameraController.SetViewTarget(this.lyC, "ItemInspect.ExecuteFocusCamera", this.uyC, this.cyC), 0 < this.uyC ? TimerSystem_1.TimerSystem.Delay(() => {
             i()
-        }, this.UCC * MathUtils_1.MathUtils.SecondToMillisecond) : i()) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 7, "物品检视，获取聚焦相机组件失败"), i())) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 7, "物品检视，创建聚焦相机失败"), i())) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 7, "物品检视，当前不在Sequence相机模式，跳过聚焦相机设置"), i())
+        }, this.uyC * MathUtils_1.MathUtils.SecondToMillisecond) : i()) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 7, "物品检视，获取聚焦相机组件失败"), i())) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 7, "物品检视，创建聚焦相机失败"), i())) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 7, "物品检视，当前不在Sequence相机模式，跳过聚焦相机设置"), i())
     }
-    qCC(t, i = !1) {
+    gyC(t, i = !1) {
         var s;
-        !this.DCC?.IsValid() || (s = i ? 0 : this.UCC, CameraController_1.CameraController.SetViewTarget(this.DCC, "ItemInspect.ClearFocusCamera", s, this.xCC), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 7, "物品检视，恢复原始相机", ["混出时间", s], ["跳过混合", i]), this.DCC = void 0, i) || s <= 0 ? this.FCC(t) : TimerSystem_1.TimerSystem.Delay(() => {
-            this.FCC(t)
+        !this._yC?.IsValid() || (s = i ? 0 : this.uyC, CameraController_1.CameraController.SetViewTarget(this._yC, "ItemInspect.ClearFocusCamera", s, this.cyC), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 7, "物品检视，恢复原始相机", ["混出时间", s], ["跳过混合", i]), this._yC = void 0, i) || s <= 0 ? this.pyC(t) : TimerSystem_1.TimerSystem.Delay(() => {
+            this.pyC(t)
         }, s * MathUtils_1.MathUtils.SecondToMillisecond)
     }
-    FCC(t) {
-        this.ACC?.IsValid() && (ActorSystem_1.ActorSystem.Put("AstrologyItemInspectView.ClearFocusCamera", this.ACC), this.ACC = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelPlay", 7, "物品检视，清理聚焦相机"), this.UCC = 0, t?.()
+    pyC(t) {
+        this.lyC?.IsValid() && (ActorSystem_1.ActorSystem.Put("AstrologyItemInspectView.ClearFocusCamera", this.lyC), this.lyC = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelPlay", 7, "物品检视，清理聚焦相机"), this.uyC = 0, t?.()
     }
 }
 exports.AstrologyItemInspectView = AstrologyItemInspectView;

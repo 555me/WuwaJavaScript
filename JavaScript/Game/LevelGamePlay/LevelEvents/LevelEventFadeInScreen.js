@@ -27,7 +27,7 @@ class LevelEventFadeInScreen extends LevelGeneralBase_1.LevelEventBase {
                     case IAction_1.EFadeInScreenShowType.Black:
                         ModelManager_1.ModelManager.LoadingModel.ScreenEffect = 1
                 }
-                ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, () => {
+                ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, void 0, () => {
                     this.FinishExecute(!0)
                 }, t?.Ease?.Duration, t.ScreenType, !0, !0, e)
             } else EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewBgFadeBlackScreen, !0, this.yDe)

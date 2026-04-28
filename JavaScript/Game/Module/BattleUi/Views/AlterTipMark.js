@@ -32,18 +32,11 @@ class AlterTipMark extends UiPanelBase_1.UiPanelBase {
         GlobalData_1.GlobalData.World && this.RootItem && (this.qYe(), this.BYe || this.N$e())
     }
     qYe() {
-        var t = UiLayer_1.UiLayer.UiRootItem,
-            i = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation(),
-            e = Global_1.Global.CharacterController,
-            s = (this.T$e = Vector_1.Vector.Create(this.E$e.D_K2_GetActorLocation()), UE.GameplayStatics.D_ProjectWorldToScreen(e, this.T$e.ToUeVector(), this.S$e)),
-            s = (s || (this.T$e.Subtraction(i, this.yB), s = Global_1.Global.CharacterCameraManager, Rotator_1.Rotator.Create(s.GetCameraRotation()).Vector(this.LYe), s = UE.KismetMathLibrary.D_ProjectVectorOnToVector(this.yB.ToUeVector(), this.LYe.ToUeVector()).op_Multiply(2), this.DYe.Set(s.X, s.Y, s.Z), this.yB.SubtractionEqual(this.DYe), i.Addition(this.yB, this.T$e), UE.GameplayStatics.D_ProjectWorldToScreen(e, this.T$e.ToUeVector(), this.S$e)), (0, puerts_1.$unref)(this.S$e)),
-            e = (e.GetViewportSize(this.RYe, this.UYe), (0, puerts_1.$unref)(this.RYe)),
-            s = (this.AYe.Set(s.X, s.Y), this.PYe.Set(.5 * t.GetWidth(), .5 * t.GetHeight()), this.AYe.MultiplyEqual(t.GetWidth() / e).SubtractionEqual(this.PYe).MultiplyEqual(this.A$e), this.AYe.AdditionEqual(center)),
-            t = Vector_1.Vector.Distance(i, this.T$e);
-        s.AdditionEqual(Vector2D_1.Vector2D.Create(0, this.bYe(t))), this.RootItem.SetAnchorOffset(s.ToUeVector2D())
+        var t, i, e, s;
+        this.E$e && (s = UiLayer_1.UiLayer.UiRootItem, t = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation(), i = Global_1.Global.CharacterController, this.T$e = Vector_1.Vector.Create(this.E$e.D_K2_GetActorLocation()), UE.GameplayStatics.D_ProjectWorldToScreen(i, this.T$e.ToUeVector(), this.S$e) || (this.T$e.Subtraction(t, this.yB), e = Global_1.Global.CharacterCameraManager, Rotator_1.Rotator.Create(e.GetCameraRotation()).Vector(this.LYe), e = UE.KismetMathLibrary.D_ProjectVectorOnToVector(this.yB.ToUeVector(), this.LYe.ToUeVector()).op_Multiply(2), this.DYe.Set(e.X, e.Y, e.Z), this.yB.SubtractionEqual(this.DYe), t.Addition(this.yB, this.T$e), UE.GameplayStatics.D_ProjectWorldToScreen(i, this.T$e.ToUeVector(), this.S$e)), e = (0, puerts_1.$unref)(this.S$e), i.GetViewportSize(this.RYe, this.UYe), i = (0, puerts_1.$unref)(this.RYe), this.AYe.Set(e.X, e.Y), this.PYe.Set(.5 * s.GetWidth(), .5 * s.GetHeight()), this.AYe.MultiplyEqual(s.GetWidth() / i).SubtractionEqual(this.PYe).MultiplyEqual(this.A$e), e = this.AYe.AdditionEqual(center), s = Vector_1.Vector.Distance(t, this.T$e), e.AdditionEqual(Vector2D_1.Vector2D.Create(0, this.bYe(s))), this.RootItem.SetAnchorOffset(e.ToUeVector2D()))
     }
     N$e() {
-        var t = ActorUtils_1.ActorUtils.GetEntityByActor(this.E$e).Entity.GetComponent(50).AiController.AiAlert.AlertValue;
+        var t = ActorUtils_1.ActorUtils.GetEntityByActor(this.E$e).Entity.GetComponent(52).AiController.AiAlert.AlertValue;
         if (0 < t) {
             if (0 < this.B$e) return;
             this.wYe.SetUIActive(!0)

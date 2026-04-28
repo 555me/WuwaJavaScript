@@ -29,14 +29,14 @@ class MotorcycleDiyDecorationTabView extends UiTabViewBase_1.UiTabViewBase {
             var e = new MotorcycleDiyStickerDecoItem_1.MotorcycleDiyStickerDecoItem;
             return e.OnClickToggleBack = this.OEg, e
         }, this.GEg = (e, t) => {
-            var i = ModelManager_1.ModelManager.MotorcycleDiyModel.GetDecorationState(e.ItemId),
-                o = ModelManager_1.ModelManager.MotorcycleDiyModel.GetDecorationState(t.ItemId);
-            return i !== o ? i - o : (i = ModelManager_1.ModelManager.MotorcycleDiyModel.CheckRedDotInViewOpenCache(e.ItemId) ? 1 : 0) != (o = ModelManager_1.ModelManager.MotorcycleDiyModel.CheckRedDotInViewOpenCache(t.ItemId) ? 1 : 0) ? o - i : (o = e.QualityId) !== (i = t.QualityId) ? i - o : (i = e.SortIndex, t.SortIndex - i)
+            var i = this.Lfp(e),
+                o = this.Lfp(t);
+            return i !== o ? i - o : (i = e.QualityId) !== (o = t.QualityId) ? o - i : (o = e.SortIndex, t.SortIndex - o)
         }, this.FEg = () => {
             ModelManager_1.ModelManager.MotorcycleDiyModel.CollectRedDotOnViewOpen(3), this.kfo(this.BEg, !1)
         }, this.OEg = (e, t, i) => {
-            var o, r, a, s, n, h, l, M = ModelManager_1.ModelManager.MotorcycleDiyModel.GetDecorationState(e);
-            4 === M ? (t.SetToggleState(0), (o = ModelManager_1.ModelManager.MotorcycleDiyModel.GetBanTips(3, e)) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorDIYWarning01", o[0], o[1])) : (this.ebl && this.ebl.SetToggleState(0), this.ebl = t, this.ebl.SetToggleState(1), this.UiViewSequence.StopSequenceByKey("Switch"), this.UiViewSequence.PlaySequencePurely("Switch"), 0 === e ? MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.SetEmptyDecoration(this.BEg) : MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.AddDecoration(e), o = ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipDefaultDecoration(this.BEg), t = 0 === e && !o, ModelManager_1.ModelManager.MotorcycleDiyModel.SetSelectDecorationInfo(this.BEg, e), 2 !== M && !t || (o = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedDecorationIdList(!0), ControllerHolder_1.ControllerHolder.MotorcycleDiyController.EquipMotorDecorationRequest(o)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDiyOnSelectToggleClick, 3, this.BEg, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDiyInfoRedDotUpdate), this.kfo(this.BEg, !1), t = this.GetItem(7), o = this.GetItem(10), r = this.GetItem(12), a = this.GetText(11), s = this.GetButton(9), n = this.GetText(13), l = this.GetText(6), h = this.GetText(8), t.SetUIActive(!1), o.SetUIActive(!1), r.SetUIActive(!1), s.RootUIComp.SetUIActive(!1), e <= 0 ? (t = CommonParamById_1.configCommonParamById.GetStringConfig("MotorEmptyDecorationName"), h.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(l, t)) : (h.SetUIActive(!0), t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(e), LguiUtil_1.LguiUtil.SetLocalTextNew(h, t.SubTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(l, t.Title), this.GetItem(7).SetUIActive(3 === M), (e = t.ItemAccess[0]) && (h = ConfigManager_1.ConfigManager.SkipInterfaceConfig.GetAccessPathConfig(e), this.Uou = e, l = h.SkipName, s.RootUIComp.SetUIActive(-1 !== l && 3 === M), r.SetUIActive(3 === M), o.SetUIActive(-1 === l && 3 === M), LguiUtil_1.LguiUtil.SetLocalTextNew(a, h.Description), LguiUtil_1.LguiUtil.SetLocalTextNew(n, h.Description))))
+            var o, r, a, s, n, h, l, c = ModelManager_1.ModelManager.MotorcycleDiyModel.GetDecorationState(e);
+            4 === c ? (t.SetToggleState(0), (o = ModelManager_1.ModelManager.MotorcycleDiyModel.GetBanTips(3, e)) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorDIYWarning01", o[0], o[1])) : (this.ebl && this.ebl.SetToggleState(0), this.ebl = t, this.ebl.SetToggleState(1), this.UiViewSequence.StopSequenceByKey("Switch"), this.UiViewSequence.PlaySequencePurely("Switch"), 0 === e ? MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.SetEmptyDecoration(this.BEg) : MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.AddDecoration(e), o = ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipDefaultDecoration(this.BEg), t = 0 === e && !o, ModelManager_1.ModelManager.MotorcycleDiyModel.SetSelectDecorationInfo(this.BEg, e), 2 !== c && !t || (o = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedDecorationIdList(!0), ControllerHolder_1.ControllerHolder.MotorcycleDiyController.EquipMotorDecorationRequest(o)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDiyOnSelectToggleClick, 3, this.BEg, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDiyInfoRedDotUpdate), this.kfo(this.BEg, !1), t = this.GetItem(7), o = this.GetItem(10), r = this.GetItem(12), a = this.GetText(11), s = this.GetButton(9), n = this.GetText(13), l = this.GetText(6), h = this.GetText(8), t.SetUIActive(!1), o.SetUIActive(!1), r.SetUIActive(!1), s.RootUIComp.SetUIActive(!1), e <= 0 ? (t = CommonParamById_1.configCommonParamById.GetStringConfig("MotorEmptyDecorationName"), h.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(l, t)) : (h.SetUIActive(!0), t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(e), LguiUtil_1.LguiUtil.SetLocalTextNew(h, t.SubTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(l, t.Title), this.GetItem(7).SetUIActive(3 === c), (e = t.ItemAccess[0]) && (h = ConfigManager_1.ConfigManager.SkipInterfaceConfig.GetAccessPathConfig(e), this.Uou = e, l = h.SkipName, s.RootUIComp.SetUIActive(-1 !== l && 3 === c), r.SetUIActive(3 === c), o.SetUIActive(-1 === l && 3 === c), LguiUtil_1.LguiUtil.SetLocalTextNew(a, h.Description), LguiUtil_1.LguiUtil.SetLocalTextNew(n, h.Description))))
         }, this.pmf = () => {
             this.Uou <= 0 || SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.Uou)
         }
@@ -70,7 +70,7 @@ class MotorcycleDiyDecorationTabView extends UiTabViewBase_1.UiTabViewBase {
             i.OutlookType = 3, i.PartId = e, i.IsShowLine = t !== MotorcycleDiyDefine_1.MOTORCYCLE_DIY_DECORATION_PART.length - 1, this.Fyf.push(i)
         }), await this.Oyf.RefreshTabItemAsync(this.Fyf);
         for ([e, t] of this.Oyf.GetTabItemMap()) t.BindRedDot("MotorcycleDiyDecorationPartTab", this.Fyf[e].PartId), t.BindPreviewRedDot("MotorcycleDiyDecorationPrePartTab", this.Fyf[e].PartId);
-        this.GetButton(14).RootUIComp.SetUIActive(!1), this.GetItem(16).SetUIActive(!0), this.GetItem(15).SetUIActive(!1)
+        this.GetButton(14).RootUIComp.SetUIActive(!1), this.GetItem(16).SetUIActive(!1), this.GetItem(15).SetUIActive(!0)
     }
     OnBeforeShow() {
         var e = 0 < this.BEg ? this.BEg - 1 : 0;
@@ -95,6 +95,10 @@ class MotorcycleDiyDecorationTabView extends UiTabViewBase_1.UiTabViewBase {
             s && s.PartId === e && 0 !== (a = ModelManager_1.ModelManager.MotorcycleDiyModel.GetDecorationState(n)) && 1 !== a && ((a = new MotorcycleDiyDefine_1.MotorcycleDiyStickerDecoItemData).Part = e, a.ItemId = n, a.QualityId = s.QualityId, a.SortIndex = s.SortIndex, o.push(a))
         }
         return o
+    }
+    Lfp(e) {
+        var t;
+        return 0 === e.ItemId ? 0 : 1 === (t = ModelManager_1.ModelManager.MotorcycleDiyModel.GetDecorationState(e.ItemId)) ? 1 : ModelManager_1.ModelManager.MotorcycleDiyModel.CheckRedDotInViewOpenCache(e.ItemId) ? 2 : 2 === t ? 3 : 3 === t ? 4 : 4 === t ? 5 : 6
     }
     kfo(e, t) {
         if (t) {

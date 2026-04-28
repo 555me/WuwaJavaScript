@@ -21,7 +21,7 @@ const UE = require("ue"),
     FilterData_1 = require("../Model/FilterData");
 class QualityToggleGridProxy extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.j5e = void 0, this.Data = void 0, this.lhC = t => {
+        super(...arguments), this.j5e = void 0, this.Data = void 0, this.alC = t => {
             var i, t = 1 === t;
             this.ScrollViewDelegate && this.j5e && (i = this.ScrollViewDelegate.TryGetCachedData(this.GridIndex)) && this.j5e(t, i.FilterId, i.Content ?? "")
         }
@@ -31,7 +31,7 @@ class QualityToggleGridProxy extends GridProxyAbstract_1.GridProxyAbstract {
             [0, UE.UIExtendToggle],
             [1, UE.UIText]
         ], this.BtnBindInfo = [
-            [0, this.lhC]
+            [0, this.alC]
         ]
     }
     Refresh(t, i, e) {
@@ -51,7 +51,7 @@ class QualityToggleGridProxy extends GridProxyAbstract_1.GridProxyAbstract {
 exports.QualityToggleGridProxy = QualityToggleGridProxy;
 class StateToggleGridProxy extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.j5e = void 0, this.Data = void 0, this.lhC = t => {
+        super(...arguments), this.j5e = void 0, this.Data = void 0, this.alC = t => {
             this.j5e && this.j5e(1 === t, this.Data.FilterId, this.Data.Content ?? "")
         }
     }
@@ -60,7 +60,7 @@ class StateToggleGridProxy extends GridProxyAbstract_1.GridProxyAbstract {
             [0, UE.UIExtendToggle],
             [1, UE.UIText]
         ], this.BtnBindInfo = [
-            [0, this.lhC]
+            [0, this.alC]
         ]
     }
     Refresh(t, i, e) {
@@ -119,35 +119,35 @@ class MainPropertyItem extends GridProxyAbstract_1.GridProxyAbstract {
 exports.MainPropertyItem = MainPropertyItem;
 class PhantomFilterPopupView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.C0t = void 0, this._hC = void 0, this.hql = void 0, this.uhC = void 0, this.h8e = void 0, this.i7i = new Array, this.uZf = new Map, this.Z9i = 0, this.chC = void 0, this.dhC = void 0, this.CaptionItem = void 0, this.Ife = !1, this.mhC = !1, this.fhC = 26, this.I5t = () => {
+        super(...arguments), this.C0t = void 0, this.hlC = void 0, this.hql = void 0, this.llC = void 0, this.h8e = void 0, this.i7i = new Array, this.uZf = new Map, this.Z9i = 0, this._lC = void 0, this.ulC = void 0, this.CaptionItem = void 0, this.Ife = !1, this.clC = !1, this.dlC = 26, this.I5t = () => {
             this.C0t.OnFilterViewClose?.(), UiManager_1.UiManager.CloseView(this.Info.Name)
-        }, this.ghC = () => {
-            this.C0t.ConfirmFunction?.(), this.phC(), this.vhC() || this.ChC()
-        }, this.yhC = () => {
+        }, this.mlC = () => {
+            this.C0t.ConfirmFunction?.(), this.glC(), this.ClC() || this.flC()
+        }, this.plC = () => {
             var t = ModelManager_1.ModelManager.FilterModel.GetFilterResultData(this.C0t.UniqueId);
-            t && (t.ClearSelectRuleData(), this.ShC(), this.MhC(), 0 !== this.Z9i ? (this.Z9i = 0, this.h8e?.SetSelectedIndex(0)) : this.C0t.ConfirmFunction?.(), this.phC(), this.vhC())
-        }, this.EhC = () => {
+            t && (t.ClearSelectRuleData(), this.vlC(), this.ylC(), 0 !== this.Z9i ? (this.Z9i = 0, this.h8e?.SetSelectedIndex(0)) : this.C0t.ConfirmFunction?.(), this.glC(), this.ClC())
+        }, this.SlC = () => {
             var t = new QualityToggleGridProxy;
-            return t.SetToggleFunction(this.IhC), t
-        }, this.ThC = () => {
+            return t.SetToggleFunction(this.MlC), t
+        }, this.ElC = () => {
             var t = new StateToggleGridProxy;
-            return t.SetToggleFunction(this.RhC), t
-        }, this.LhC = () => {
+            return t.SetToggleFunction(this.IlC), t
+        }, this.TlC = () => {
             var t = new MainPropertyItem;
-            return t.SetDeleteCallback(this.bhC), t
-        }, this.IhC = (t, i, e) => {
+            return t.SetDeleteCallback(this.RlC), t
+        }, this.MlC = (t, i, e) => {
             var s = ModelManager_1.ModelManager.FilterModel?.GetFilterResultData(this.C0t.UniqueId),
                 r = s.GetSelectRuleDataById(24) ?? new Map;
-            t ? r.set(i, e) : r.delete(i), s.SetSelectRuleData(24, r), this.ghC()
-        }, this.RhC = (t, i, e) => {
+            t ? r.set(i, e) : r.delete(i), s.SetSelectRuleData(24, r), this.mlC()
+        }, this.IlC = (t, i, e) => {
             var s = ModelManager_1.ModelManager.FilterModel?.GetFilterResultData(this.C0t.UniqueId),
                 r = s?.GetSelectRuleDataById(28) ?? new Map;
             if (r.clear(), t && r.set(i, e), s.SetSelectRuleData(28, r), this.hql)
                 for (const a of this.hql.GetLayoutItemList()) a.Data?.FilterId === i && t ? a.SetSelectedState(!0) : a.SetSelectedState(!1);
-            this.ghC()
+            this.mlC()
         }, this.AIf = (t, i) => {
-            "Sequence_Change_Number" === i && this.ChC()
-        }, this.whC = () => {
+            "Sequence_Change_Number" === i && this.flC()
+        }, this.LlC = () => {
             let t = 4;
             switch (this.C0t?.GroupId) {
                 case 54:
@@ -161,47 +161,47 @@ class PhantomFilterPopupView extends UiViewBase_1.UiViewBase {
                     UniqueId: this.C0t.UniqueId,
                     DefaultSelectCostTab: t,
                     ConfirmFunction: () => {
-                        this.MhC(), this.ghC()
+                        this.ylC(), this.mlC()
                     },
                     CurrentFetterId: 0 === i ? void 0 : i
                 };
             UiManager_1.UiManager.OpenView("PhantomMainPropertyPopupView", i)
-        }, this.bhC = t => {
+        }, this.RlC = t => {
             var i = ModelManager_1.ModelManager.FilterModel?.GetFilterResultData(this.C0t.UniqueId),
-                e = i?.GetSelectRuleDataById(this.fhC) ?? new Map;
-            e.delete(t), i.SetSelectRuleData(this.fhC, e), this.MhC(), this.ghC()
+                e = i?.GetSelectRuleDataById(this.dlC) ?? new Map;
+            e.delete(t), i.SetSelectRuleData(this.dlC, e), this.ylC(), this.mlC()
         }, this.C8e = t => {
-            this.Z9i = t, this.Ife && (this.PhC(), this.ghC())
+            this.Z9i = t, this.Ife && (this.blC(), this.mlC())
         }, this.g8e = t => {
             return Number(t)
         }, this.m8e = t => {
             return new VisionEquipmentDropDownItem_1.VisionEquipmentDropDownItem(t)
-        }, this.c8e = t => new VisionEquipmentDropDownTitleItem_1.VisionEquipmentDropDownTitleItem(t), this.AhC = () => {
+        }, this.c8e = t => new VisionEquipmentDropDownTitleItem_1.VisionEquipmentDropDownTitleItem(t), this.wlC = () => {
             var t;
             const i = 2 === this.i4u(),
-                e = this.DhC();
+                e = this.PlC();
             0 !== e.length && (t = {
                 Title: i ? "PhantomFilterCancelDiscardConfirmTitle" : "PhantomFilterDiscardConfirmTitle",
                 SubTitle: i ? "PhantomFilterCancelDiscardDisplayTips" : "PhantomFilterDiscardDisplayTips",
                 PhantomUniqueIdList: e.map(t => t.GetUniqueId()),
                 OnLeft: () => {},
                 OnMiddle: () => {
-                    this.UhC(e.map(t => t.GetUniqueId()), !i).then(this.ghC)
+                    this.AlC(e.map(t => t.GetUniqueId()), !i).then(this.mlC)
                 },
                 LeftTxtKey: "PhantomFilterButtonText_Cancel",
                 MiddleTxtKey: "PhantomFilterButtonText_Confirm"
             }, UiManager_1.UiManager.OpenView("PhantomBatchConfirmPopupView", t))
-        }, this.xhC = () => {
+        }, this.DlC = () => {
             var t;
             const i = 1 === this.i4u(),
-                e = this.DhC();
+                e = this.PlC();
             0 !== e.length && (t = {
                 Title: i ? "PhantomFilterCancelLockConfirmTitle" : "PhantomFilterLockConfirmTitle",
                 SubTitle: i ? "PhantomFilterCancelLockDisplayTips" : "PhantomFilterLockDisplayTips",
                 PhantomUniqueIdList: e.map(t => t.GetUniqueId()),
                 OnLeft: () => {},
                 OnMiddle: () => {
-                    this.BhC(e.map(t => t.GetUniqueId()), !i).then(this.ghC)
+                    this.UlC(e.map(t => t.GetUniqueId()), !i).then(this.mlC)
                 },
                 LeftTxtKey: "PhantomFilterButtonText_Cancel",
                 MiddleTxtKey: "PhantomFilterButtonText_Confirm"
@@ -223,25 +223,25 @@ class PhantomFilterPopupView extends UiViewBase_1.UiViewBase {
             [11, UE.UIItem],
             [12, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
-            [5, this.whC],
-            [9, this.yhC],
+            [5, this.LlC],
+            [9, this.plC],
             [12, this.I5t]
         ]
     }
     async OnBeforeStartAsync() {
         var t = [];
-        this.C0t = this.OpenParam, this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.CaptionItem.SetHelpBtnActive(!1), this.CaptionItem.SetCloseCallBack(this.I5t), t.push(this.khC()), this.chC = new ButtonItem_1.ButtonItem, t.push(this.chC.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())), this.dhC = new ButtonItem_1.ButtonItem, t.push(this.dhC.CreateThenShowByActorAsync(this.GetItem(11).GetOwner())), this.chC?.SetFunction(this.AhC), this.dhC?.SetFunction(this.xhC), this.qhC(), this.OhC(), this.GhC(), await Promise.all(t)
+        this.C0t = this.OpenParam, this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.CaptionItem.SetHelpBtnActive(!1), this.CaptionItem.SetCloseCallBack(this.I5t), t.push(this.xlC()), this._lC = new ButtonItem_1.ButtonItem, t.push(this._lC.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())), this.ulC = new ButtonItem_1.ButtonItem, t.push(this.ulC.CreateThenShowByActorAsync(this.GetItem(11).GetOwner())), this._lC?.SetFunction(this.wlC), this.ulC?.SetFunction(this.DlC), this.BlC(), this.klC(), this.qlC(), await Promise.all(t)
     }
     OnStart() {
-        this.RootActor.OnSequencePlayEvent.Bind(this.AIf), this.aHi(), this.ShC();
+        this.RootActor.OnSequencePlayEvent.Bind(this.AIf), this.aHi(), this.vlC();
         var t = ModelManager_1.ModelManager.FilterModel.GetFilterResultData(this.C0t.UniqueId)?.GetSelectRuleDataById(41);
-        t && 0 < t.size && (this.fhC = 41), this.MhC(), this.phC(), this.ChC(), this.Ife = !0
+        t && 0 < t.size && (this.dlC = 41), this.ylC(), this.glC(), this.flC(), this.Ife = !0
     }
     OnBeforeShow() {
-        this.vhC()
+        this.ClC()
     }
-    ChC() {
-        var t = this.DhC(),
+    flC() {
+        var t = this.PlC(),
             i = this.GetText(8);
         i && LguiUtil_1.LguiUtil.SetLocalTextNew(i, "PhantomFilterCount", t.length)
     }
@@ -252,32 +252,32 @@ class PhantomFilterPopupView extends UiViewBase_1.UiViewBase {
                 if (0 < i.size) return !0;
         return !1
     }
-    vhC() {
+    ClC() {
         var t = this.v();
-        if (t !== this.mhC) {
-            if (!(this.mhC = t)) return this.UiViewSequence?.PlaySequence("filtrate_Out"), !0;
+        if (t !== this.clC) {
+            if (!(this.clC = t)) return this.UiViewSequence?.PlaySequence("filtrate_Out"), !0;
             this.UiViewSequence?.PlaySequence("filtrate_In")
         }
         return !1
     }
-    qhC() {
+    BlC() {
         var t = this.GetHorizontalLayout(2);
-        t && (this._hC = new GenericLayout_1.GenericLayout(t, this.EhC))
+        t && (this.hlC = new GenericLayout_1.GenericLayout(t, this.SlC))
     }
-    OhC() {
+    klC() {
         var t = this.GetHorizontalLayout(1);
-        t && (this.hql = new GenericLayout_1.GenericLayout(t, this.ThC))
+        t && (this.hql = new GenericLayout_1.GenericLayout(t, this.ElC))
     }
-    GhC() {
+    qlC() {
         var t = this.GetVerticalLayout(6);
-        t && (this.uhC = new GenericLayout_1.GenericLayout(t, this.LhC))
+        t && (this.llC = new GenericLayout_1.GenericLayout(t, this.TlC))
     }
-    ShC() {
+    vlC() {
         const s = ModelManager_1.ModelManager.FilterModel.GetFilterResultData(this.C0t.UniqueId);
         var t, i;
-        s && (i = ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(s.ConfigId)) && ((t = (i = i.RuleList).find(t => 24 === ConfigManager_1.ConfigManager.FilterConfig.GetFilterRuleConfig(t).FilterType)) && (t = ModelManager_1.ModelManager.FilterModel.GetFilterItemDataList(t, s.ConfigId)) && 0 < t.length && this._hC?.RefreshByData(t, () => {
+        s && (i = ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(s.ConfigId)) && ((t = (i = i.RuleList).find(t => 24 === ConfigManager_1.ConfigManager.FilterConfig.GetFilterRuleConfig(t).FilterType)) && (t = ModelManager_1.ModelManager.FilterModel.GetFilterItemDataList(t, s.ConfigId)) && 0 < t.length && this.hlC?.RefreshByData(t, () => {
             var t = s.GetSelectRuleDataById(24),
-                i = this._hC?.GetLayoutItemList();
+                i = this.hlC?.GetLayoutItemList();
             if (i)
                 for (const e of i) t?.has(e.Data?.FilterId ?? 0) ? e.SetSelectedState(!0) : e.SetSelectedState(!1)
         }), t = i.find(t => 28 === ConfigManager_1.ConfigManager.FilterConfig.GetFilterRuleConfig(t).FilterType)) && (i = ModelManager_1.ModelManager.FilterModel.GetFilterItemDataList(t, s.ConfigId)) && 0 < i.length && this.hql?.RefreshByData(i, () => {
@@ -287,17 +287,17 @@ class PhantomFilterPopupView extends UiViewBase_1.UiViewBase {
                 for (const e of i) t?.has(e.Data?.FilterId ?? 0) ? e.SetSelectedState(!0) : e.SetSelectedState(!1)
         })
     }
-    MhC() {
+    ylC() {
         var t = ModelManager_1.ModelManager.FilterModel.GetFilterResultData(this.C0t.UniqueId);
         if (t) {
-            t = t.GetSelectRuleDataById(this.fhC);
+            t = t.GetSelectRuleDataById(this.dlC);
             const e = [];
             t?.forEach((t, i) => {
                 e.push(new FilterData_1.FilterItemData(i, t))
-            }), this.uhC?.RefreshByData(e)
+            }), this.llC?.RefreshByData(e)
         }
     }
-    async khC() {
+    async xlC() {
         this.h8e = new CommonDropDown_1.CommonDropDown(this.GetItem(4), this.m8e, this.c8e), await this.h8e.Init()
     }
     aHi() {
@@ -312,14 +312,14 @@ class PhantomFilterPopupView extends UiViewBase_1.UiViewBase {
         } else this.Z9i = 0;
         this.h8e.SetOnSelectCall(this.C8e), this.h8e.SetShowType(0), this.h8e.InitScroll(this.i7i, this.g8e, this.Z9i)
     }
-    PhC() {
+    blC() {
         var t, i = this.i7i[this.Z9i],
             e = ModelManager_1.ModelManager.FilterModel?.GetFilterResultData(this.C0t.UniqueId),
             s = e?.GetSelectRuleDataById(25) ?? new Map;
         s.clear(), 0 < i && (t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(i), t = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(t?.FetterGroupName, ""), s.set(i, t)), e.SetSelectRuleData(25, s)
     }
     i4u() {
-        var i = this.DhC();
+        var i = this.PlC();
         if (0 !== i.length) {
             let t = void 0;
             for (const s of i) {
@@ -333,20 +333,20 @@ class PhantomFilterPopupView extends UiViewBase_1.UiViewBase {
             return t
         }
     }
-    phC() {
+    glC() {
         var t = this.i4u();
-        2 === t ? this.chC?.SetShowText("PhantomFilterQuickCancelDiscard") : this.chC?.SetShowText("PhantomFilterQuickDiscard"), 1 === t ? this.dhC?.SetShowText("PhantomFilterQuickCancelLock") : this.dhC?.SetShowText("PhantomFilterQuickLock")
+        2 === t ? this._lC?.SetShowText("PhantomFilterQuickCancelDiscard") : this._lC?.SetShowText("PhantomFilterQuickDiscard"), 1 === t ? this.ulC?.SetShowText("PhantomFilterQuickCancelLock") : this.ulC?.SetShowText("PhantomFilterQuickLock")
     }
-    DhC() {
+    PlC() {
         return this.C0t?.GetFilteredDataListFunc ? this.C0t.GetFilteredDataListFunc() : []
     }
-    async UhC(t, i) {
-        i = i ? Protocol_1.Aki.Protocol.Fxu.Proto_Disuse : Protocol_1.Aki.Protocol.Fxu.UTs;
-        await ControllerHolder_1.ControllerHolder.InventoryController.PhantomFuncValueBatchRequest(t, i)
+    async AlC(t, i) {
+        var e = i ? Protocol_1.Aki.Protocol.Fxu.Proto_Disuse : Protocol_1.Aki.Protocol.Fxu.UTs;
+        await ControllerHolder_1.ControllerHolder.InventoryController.PhantomFuncValueBatchRequest(t, e) && (t = i ? "PhantomProject_Warning07" : "PhantomProject_Warning08", ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(t))
     }
-    async BhC(t, i) {
-        i = i ? Protocol_1.Aki.Protocol.Fxu.Z6n : Protocol_1.Aki.Protocol.Fxu.UTs;
-        await ControllerHolder_1.ControllerHolder.InventoryController.PhantomFuncValueBatchRequest(t, i)
+    async UlC(t, i) {
+        var e = i ? Protocol_1.Aki.Protocol.Fxu.Z6n : Protocol_1.Aki.Protocol.Fxu.UTs;
+        await ControllerHolder_1.ControllerHolder.InventoryController.PhantomFuncValueBatchRequest(t, e) && (t = i ? "PhantomProject_Warning05" : "PhantomProject_Warning06", ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(t))
     }
 }
 exports.PhantomFilterPopupView = PhantomFilterPopupView;

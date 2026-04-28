@@ -45,17 +45,17 @@ class PhotographEntityPanel extends UiPanelBase_1.UiPanelBase {
         this.GetVerticalLayout(1).RootUIComp.SetUIActive(t)
     }
     UpdateIcons(t, i) {
-        t.length <= 0 && this.yKi.forEach(t => {
-            this.Move(t, new UE.Vector2D(0, 0), !0, !1, !1, i)
-        });
-        for (const h of t) {
-            var e, s;
-            this.yKi.has(h.Id) ? (e = this.yKi.get(h.Id), this.Move(e, h.Vector, h.NotShow, h.IsOptional, h.IsOptionalFinished, i)) : ((e = new EntityIconItem(LguiUtil_1.LguiUtil.CopyItem(this.EKi, this.GetItem(0)))).CreateByActorAsync(e.GetItsItem().GetOwner()), e ? (e.SetUiActive(!0), e.InitSpr(), this.yKi.set(h.Id, e), this.Uh1.has(i) ? (s = this.Uh1.get(i)) && !s.includes(e) && (s.push(e), this.Uh1.set(i, s)) : ((s = new Array).push(e), this.Uh1.set(i, s)), this.Move(e, h.Vector, !0, h.IsOptional, h.IsOptionalFinished, i)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 45, "tempUiItem为空", ["名称：", h.Id]))
+        var e, s, h = new Set(t.map(t => t.Id));
+        for (const a of t) this.yKi.has(a.Id) ? (e = this.yKi.get(a.Id), this.Move(e, a.Vector, a.NotShow, a.IsOptional, a.IsOptionalFinished, i)) : ((e = new EntityIconItem(LguiUtil_1.LguiUtil.CopyItem(this.EKi, this.GetItem(0)))).CreateByActorAsync(e.GetItsItem().GetOwner()), e ? (e.SetUiActive(!0), e.InitSpr(), this.yKi.set(a.Id, e), this.Uh1.has(i) ? (s = this.Uh1.get(i)) && !s.includes(e) && (s.push(e), this.Uh1.set(i, s)) : ((s = new Array).push(e), this.Uh1.set(i, s)), this.Move(e, a.Vector, !0, a.IsOptional, a.IsOptionalFinished, i)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 45, "tempUiItem为空", ["名称：", a.Id]));
+        if (i) {
+            var o = this.Uh1.get(i);
+            if (o)
+                for (var [r, n] of this.yKi) o.includes(n) && !h.has(r) && this.Move(n, void 0, !0, !1, !1, i)
         }
     }
     Move(t, i, e, s, h, o) {
         var r = t.GetItsItem();
-        r.SetUIActive(!0), r.SetAnchorOffset(new UE.Vector2D(i.X, i.Y)), h || e ? t.UpdateNowIcon(0) : s ? t.UpdateNowIcon(2) : t.UpdateNowIcon(PhotographController_1.PhotographController.PhotoMissionFinishMap.get(o.TakePlace.RangeEntity) ? 2 : 1)
+        r.SetUIActive(!0), i && r.SetAnchorOffset(i), h || e ? t.UpdateNowIcon(0) : s ? t.UpdateNowIcon(2) : t.UpdateNowIcon(PhotographController_1.PhotographController.PhotoMissionFinishMap.get(o.RangeEntity) ? 2 : 1)
     }
     GetInfoItemByDesc(t) {
         t = this.SKi.get(t);

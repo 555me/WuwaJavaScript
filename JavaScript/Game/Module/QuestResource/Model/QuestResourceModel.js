@@ -16,17 +16,20 @@ const CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiManager_1 = require("../../../Ui/UiManager"),
     ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine"),
-    LogReportDefine_1 = require("../../LogReport/LogReportDefine");
+    LogReportDefine_1 = require("../../LogReport/LogReportDefine"),
+    ResourceUpdateManager_1 = require("../../../../Launcher/Update/ResourceDiffUpdate/ResourceUpdateManager"),
+    Net_1 = require("../../../../Core/Net/Net"),
+    Protocol_1 = require("../../../../Core/Define/Net/Protocol");
 class QuestResourceUpdateProxy {
-    async ShowNotEnoughSpaceConfirmation(i) {
+    async ShowNotEnoughSpaceConfirmation(r) {
         var e = new LogReportDefine_1.DownloadVideoResNotEnoughSpaceLogData,
-            o = (e.i_popup_type = 2, e.b_if_storage_alert = !0, e.i_required_space = Number(i) / LauncherTextLib_1.NUMBER_MB, VideoResUpdate_1.VideoResUpdate.GetFreeSpace());
+            o = (e.i_popup_type = 2, e.b_if_storage_alert = !0, e.i_required_space = Number(r) / LauncherTextLib_1.NUMBER_MB, VideoResUpdate_1.VideoResUpdate.GetFreeSpace());
         return e.i_remaining_space = Number(o) / LauncherTextLib_1.NUMBER_MB, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e), ModelManager_1.ModelManager.QuestResourceModel.SetIsReportDownloadNotEnoughSpace(!0), ModelManager_1.ModelManager.QuestResourceModel.SetIsDownloadNotEnoughSpaceError(!0), new Promise(e => {
             var o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(321),
                 t = () => {
                     e(!1), AppUtil_1.AppUtil.QuitGame("DownloadVideo")
                 },
-                s = LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(i);
+                s = LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(r);
             o.SetTextArgs(s), o.FunctionMap.set(2, () => {
                 e(!0)
             }), o.FunctionMap.set(1, t), o.FunctionMap.set(0, t), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(o)
@@ -36,7 +39,7 @@ class QuestResourceUpdateProxy {
 }
 class QuestResourceModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.GF1 = new Map, this.FF1 = new Map, this.Zqm = new Map, this.KQ1 = !1, this.f1u = 0, this.UserClickPromise = void 0, this.UserDownloadSucPromise = void 0, this.UserClickOutOfMemoryViewPromise = void 0, this.UserClickNetWorkErrorPromise = void 0, this.LoginQuests = new Set, this.LoginFinishedQuests = new Set, this.Qeu = void 0, this.RIm = 0, this.wIm = void 0, this.Keu = !1, this.Ypu = void 0
+        super(...arguments), this.GF1 = new Map, this.FF1 = new Map, this.Zqm = new Map, this.KQ1 = !1, this.f1u = 0, this.UserClickPromise = void 0, this.UserDownloadSucPromise = void 0, this.UserClickOutOfMemoryViewPromise = void 0, this.UserClickNetWorkErrorPromise = void 0, this.LoginQuests = new Set, this.LoginFinishedQuests = new Set, this.zdp = !1, this.Jdp = !1, this.Qeu = void 0, this.RIm = 0, this.wIm = void 0, this.Keu = !1, this.Ypu = void 0
     }
     get IsSeparateVideo() {
         return VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo()
@@ -50,8 +53,8 @@ class QuestResourceModel extends ModelBase_1.ModelBase {
                 t = new Set;
             for (const a of e) {
                 0 === a.GirlOrBoy ? (this.FF1.has(a.QuestId) ? this.FF1.get(a.QuestId).push(a.PakName) : ((s = new Array).push(a.PakName), this.FF1.set(a.QuestId, s)), a.PakName.endsWith("2") || t.add(a.PakName)) : 1 === a.GirlOrBoy && (this.GF1.has(a.QuestId) ? this.GF1.get(a.QuestId).push(a.PakName) : ((s = new Array).push(a.PakName), this.GF1.set(a.QuestId, s)), a.PakName.endsWith("2") || o.add(a.PakName));
-                var s, i, r = Number(a.PakName.split("_")[0]);
-                isNaN(r) || (this.Zqm.has(a.QuestId) ? this.Zqm.get(a.QuestId).add(r) : ((i = new Set).add(r), this.Zqm.set(a.QuestId, i)))
+                var s, r, i = Number(a.PakName.split("_")[0]);
+                isNaN(i) || (this.Zqm.has(a.QuestId) ? this.Zqm.get(a.QuestId).add(i) : ((r = new Set).add(i), this.Zqm.set(a.QuestId, r)))
             }
             VideoResUpdate_1.VideoResUpdate.SetAllSpecialVideoResPak(3, [...t]), VideoResUpdate_1.VideoResUpdate.SetAllSpecialVideoResPak(4, [...o]), VideoResUpdate_1.VideoResUpdate.CheckVideoManifestsData(), this.f1u = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.UserFirstSelectedVideoUpdate, 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "用户最初选择任务资源状态", ["state", this.f1u])
         }
@@ -75,58 +78,49 @@ class QuestResourceModel extends ModelBase_1.ModelBase {
     FillCheckQuests(e) {
         this.LoginQuests.clear(), e.forEach(e => {
             this.LoginQuests.add(e)
-        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "收到登录任务通知，填充任务视频检查数据", ["questIds", this.LoginQuests])
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "收到登录任务通知，填充任务视频检查数据", ["questIds", this.LoginQuests]), this.zdp = !0
     }
     FillFinishedQuests(e) {
         this.LoginFinishedQuests.clear(), e.forEach(e => {
             this.LoginFinishedQuests.add(e)
-        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "收到登录任务通知，填充已完成任务视频检查数据", ["questIds", this.LoginFinishedQuests])
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "收到登录任务通知，填充已完成任务视频检查数据", ["questIds", this.LoginFinishedQuests]), this.Jdp = !0
     }
-    n9g(e = 2) {
+    U9g(e = 2) {
         var o = new Set;
         if (0 === e || 2 === e)
             for (var [t, s] of this.FF1)
                 if (!this.LoginFinishedQuests.has(t))
                     for (const a of s) o.add(a);
         if (1 === e || 2 === e)
-            for (var [i, r] of this.GF1)
-                if (!this.LoginFinishedQuests.has(i))
-                    for (const n of r) o.add(n);
+            for (var [r, i] of this.GF1)
+                if (!this.LoginFinishedQuests.has(r))
+                    for (const u of i) o.add(u);
         return 0 < o.size ? [...o] : []
     }
     D51() {
+        if (0 === this.LoginQuests.size) return [];
         var e = new Set,
             o = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
         if (0 === o)
-            for (const i of this.LoginQuests) {
-                var t = this.FF1.get(i);
+            for (const r of this.LoginQuests) {
+                var t = this.FF1.get(r);
                 if (t)
-                    for (const r of t) e.add(r)
+                    for (const i of t) e.add(i)
             } else if (1 === o)
                 for (const a of this.LoginQuests) {
                     var s = this.GF1.get(a);
                     if (s)
-                        for (const n of s) e.add(n)
+                        for (const u of s) e.add(u)
                 }
         return 0 < e.size ? [...e] : []
     }
-    GetLoginQuestsMp4Ids() {
-        var e = this.D51(),
-            o = new Set;
-        for (const s of e) {
-            var t = Number(s.split("_")[0]);
-            isNaN(t) || o.add(t)
-        }
-        return [...o]
-    }
     NeedCheckQuestResource() {
-        var e, o;
-        return 0 < this.LoginQuests.size && (e = this.D51(), [, e, o] = VideoResUpdate_1.VideoResUpdate.AnalyzeRequireFilesByNames(e), e !== o)
-    }
-    NeedCheckQuestResourceWithoutFinishedQuest() {
-        var e = this.n9g(),
+        var e = this.GetLoginNeedDownloadPakNames(),
             [, e, o] = VideoResUpdate_1.VideoResUpdate.AnalyzeRequireFilesByNames(e);
         return e !== o
+    }
+    GetLoginNeedDownloadPakNames() {
+        return ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() ? this.D51() : this.U9g()
     }
     UserClicked() {
         this.UserClickPromise ? this.UserClickPromise.SetResult() : Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 38, "检查任务数据点击回调错误")
@@ -182,14 +176,14 @@ class QuestResourceModel extends ModelBase_1.ModelBase {
     }
     async TryCheckQuestResource() {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("QuestResource", 38, "尝试检查任务数据，开始检查");
-        const a = this.n9g();
-        if (0 === a.length) Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "没有任务需要检查");
+        const a = this.GetLoginNeedDownloadPakNames();
+        if (0 === a.length) Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "没有任务需要检查"), this.UserDownloadSuc();
         else {
             VideoResUpdate_1.VideoResUpdate.SetVideoResPak(5, [...a]);
-            const n = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender(),
-                u = VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(5),
+            const u = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender(),
+                n = VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(5),
                 d = () => {
-                    this.wIm?.IsPending() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "检查网络：已有开启中的蜂窝网络下载同意弹窗，再次检测"), VideoResUpdate_1.VideoResUpdate.GetIsCellNetworkType() && !VideoResUpdate_1.VideoResUpdate.GetIsAllowCellDownload() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "检查网络：再次检测后可以继续下载，关闭蜂窝网络下载同意弹窗"), this.PIm(!0))) : VideoResUpdate_1.VideoResUpdate.GetIsCellNetworkType() && !VideoResUpdate_1.VideoResUpdate.GetIsAllowCellDownload() && (this.LIm(), u?.Pause())
+                    this.wIm?.IsPending() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "检查网络：已有开启中的蜂窝网络下载同意弹窗，再次检测"), VideoResUpdate_1.VideoResUpdate.GetIsCellNetworkType() && !VideoResUpdate_1.VideoResUpdate.GetIsAllowCellDownload() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "检查网络：再次检测后可以继续下载，关闭蜂窝网络下载同意弹窗"), this.PIm(!0))) : VideoResUpdate_1.VideoResUpdate.GetIsCellNetworkType() && !VideoResUpdate_1.VideoResUpdate.GetIsAllowCellDownload() && (this.LIm(), n?.Pause())
                 };
             Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "开始 下载缺失视频"), void 0 === this.Qeu && (this.Qeu = new QuestResourceUpdateProxy), this.SetIsDownloadNotEnoughSpaceError(!1), await (0, ProcedureUtil_1.whetherRepeatDoOnFailedAsync)(async () => {
                 var [, e, o] = VideoResUpdate_1.VideoResUpdate.AnalyzeRequireFilesByNames([...a]);
@@ -197,10 +191,10 @@ class QuestResourceModel extends ModelBase_1.ModelBase {
                     Success: !1
                 };
                 VideoResUpdate_1.VideoResUpdate.ResetNetworkTypeRecord(), VideoResUpdate_1.VideoResUpdate.SetCallbackOnNetworkTypeChange(d);
-                var o = await u.Update(5, this.Qeu),
+                var o = await n.Update(5, this.Qeu),
                     e = new LogReportDefine_1.DownloadVideoResLogData,
-                    [t, s, i, r] = (e.i_task_id = 0, e.b_if_storage_alert = this.Ypu || !1, 0 === n ? (e.i_role_id = 2, e.i_resource_type = 2) : (e.i_role_id = 1, e.i_resource_type = 1), VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(5).GetReportLogData());
-                return e.i_peak_speed = t, e.i_resource_size = s, e.i_download_time = i, e.b_if_storage_alert = r, e.i_download_status = 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e), VideoResUpdate_1.VideoResUpdate.ResetNetworkTypeRecord(), u.ResetDownLoadState(), o && this.UserDownloadSuc(), {
+                    [t, s, r, i] = (e.i_task_id = 0, e.b_if_storage_alert = this.Ypu || !1, 0 === u ? (e.i_role_id = 2, e.i_resource_type = 2) : (e.i_role_id = 1, e.i_resource_type = 1), VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(5).GetReportLogData());
+                return e.i_peak_speed = t, e.i_resource_size = s, e.i_download_time = r, e.b_if_storage_alert = i, e.i_download_status = 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e), VideoResUpdate_1.VideoResUpdate.ResetNetworkTypeRecord(), n.ResetDownLoadState(), o && this.UserDownloadSuc(), {
                     Success: o
                 }
             }, async (e, o) => {
@@ -223,6 +217,15 @@ class QuestResourceModel extends ModelBase_1.ModelBase {
             }), this.Qeu = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "结束 下载缺失视频")
         }
     }
+    async CheckQuestData() {
+        var e;
+        return this.zdp && this.Jdp ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "检查任务数据，登录任务数据已经准备好"), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuestResource", 70, "检查任务数据，登录任务数据还没有准备好"), e = Protocol_1.Aki.Protocol.bcp.create({
+            Pcp: !0
+        }), e = await Net_1.Net.CallAsync(15325, e), this.Zdp(e))
+    }
+    Zdp(e) {
+        return e ? e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 70, "检查任务数据，拉取登录任务数据失败", ["errCode", e.BEs]), !1) : (this.FillCheckQuests(e.Ucp), this.FillFinishedQuests(e.Acp), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 70, "检查任务数据，拉取登录任务数据失败，response为空"), !1)
+    }
     CalcPrepareResource() {
         if (VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo()) {
             var e = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
@@ -234,15 +237,15 @@ class QuestResourceModel extends ModelBase_1.ModelBase {
                     if (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "CalcPrepareResource Female", ["questId", d[0]], ["isQuestFinished", t], ["isLoginFinished", s]), !t && !s)
                         for (const _ of d[1]) o.add(_)
                 }
-                var [, i, r] = VideoResUpdate_1.VideoResUpdate.AnalyzeRequireFilesByNames([...o]), a = (VideoResUpdate_1.VideoResUpdate.SetVideoResSize(3, i), VideoResUpdate_1.VideoResUpdate.SetVideoResSavedSize(3, r), VideoResUpdate_1.VideoResUpdate.SetVideoResPak(3, [...o]), 0 === VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(3).GetDownLoadState() && VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(3).SetDownLoadProgress(r, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "VideoDown CalcPrepareRes Female", ["needSize", i], ["savedSize", r]), new Set);
+                var [, r, i] = VideoResUpdate_1.VideoResUpdate.AnalyzeRequireFilesByNames([...o]), a = (VideoResUpdate_1.VideoResUpdate.SetVideoResSize(3, r), VideoResUpdate_1.VideoResUpdate.SetVideoResSavedSize(3, i), VideoResUpdate_1.VideoResUpdate.SetVideoResPak(3, [...o]), 0 === VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(3).GetDownLoadState() && VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(3).SetDownLoadProgress(i, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "VideoDown CalcPrepareRes Female", ["needSize", r], ["savedSize", i]), new Set);
                 for (const h of this.GF1) {
-                    var n = ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(h[0]),
-                        u = 1 === e && this.LoginQuests.has(h[0]);
-                    if (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "CalcPrepareResource Male", ["questId", h[0]], ["isQuestFinished", n], ["isLoginFinished", u]), !n && !u)
+                    var u = ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(h[0]),
+                        n = 1 === e && this.LoginQuests.has(h[0]);
+                    if (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "CalcPrepareResource Male", ["questId", h[0]], ["isQuestFinished", u], ["isLoginFinished", n]), !u && !n)
                         for (const c of h[1]) a.add(c)
                 }
-                var [, i, r] = VideoResUpdate_1.VideoResUpdate.AnalyzeRequireFilesByNames([...a]);
-                VideoResUpdate_1.VideoResUpdate.SetVideoResSize(4, i), VideoResUpdate_1.VideoResUpdate.SetVideoResSavedSize(4, r), VideoResUpdate_1.VideoResUpdate.SetVideoResPak(4, [...a]), 0 === VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(4).GetDownLoadState() && VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(4).SetDownLoadProgress(r, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "VideoDown CalcPrepareRes Male", ["needSize", i], ["savedSize", r]), this.KQ1 = !0
+                var [, r, i] = VideoResUpdate_1.VideoResUpdate.AnalyzeRequireFilesByNames([...a]);
+                VideoResUpdate_1.VideoResUpdate.SetVideoResSize(4, r), VideoResUpdate_1.VideoResUpdate.SetVideoResSavedSize(4, i), VideoResUpdate_1.VideoResUpdate.SetVideoResPak(4, [...a]), 0 === VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(4).GetDownLoadState() && VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(4).SetDownLoadProgress(i, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "VideoDown CalcPrepareRes Male", ["needSize", r], ["savedSize", i]), this.KQ1 = !0
             }
         }
     }
@@ -260,11 +263,11 @@ class QuestResourceModel extends ModelBase_1.ModelBase {
     }
     FilterVideoByFinishedQuest(e) {
         var o, t, s = [],
-            i = new Set;
+            r = new Set;
         for ([o, t] of this.Zqm)
             if (ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(o))
-                for (const r of t) i.add(r);
-        for (const a of e) i.has(a) || s.push(a);
+                for (const i of t) r.add(i);
+        for (const a of e) r.has(a) || s.push(a);
         return Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "过滤已完成任务视频", ["inputVideos", e], ["outputVideos", s]), s
     }
 }

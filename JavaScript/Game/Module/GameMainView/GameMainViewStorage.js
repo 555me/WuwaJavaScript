@@ -3,17 +3,20 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.GameMainViewStorage = void 0;
 class GameMainViewStorage {
-    static RegisterMainViewInfo(e, t) {
-        this.fHu.set(e, t)
+    static RegisterMainViewInfo(e, i) {
+        this.fHu.set(e, i)
     }
-    static RegisterMainViewInfoWorldInstance(e, t) {
-        this.dpg.set(e, t)
+    static RegisterMainViewInfoWorldInstance(e, i) {
+        this.dpg.set(e, i)
     }
-    static GetMainViewInfo(e, t) {
-        return 12 === e ? this.dpg.get(t) : this.fHu.get(e)
+    static RegisterOtherMainViewInfo(e, i) {
+        this.I_p.set(e, i)
     }
-    static HasRegisterMainViewInfo(e, t) {
-        return 12 === e ? this.dpg.has(t) : this.fHu.has(e)
+    static GetMainViewInfo(e, i) {
+        return 12 === e ? this.dpg.get(i) : this.fHu.get(e)
     }
-}(exports.GameMainViewStorage = GameMainViewStorage).fHu = new Map, GameMainViewStorage.dpg = new Map;
+    static GetMainViewName(e, i) {
+        return 12 === e && this.dpg.has(i) ? "CommonGameMainView" : void 0 !== (i = this.I_p.get(e)) ? i : this.fHu.has(e) ? "CommonGameMainView" : "BattleView"
+    }
+}(exports.GameMainViewStorage = GameMainViewStorage).fHu = new Map, GameMainViewStorage.dpg = new Map, GameMainViewStorage.I_p = new Map;
 //# sourceMappingURL=GameMainViewStorage.js.map

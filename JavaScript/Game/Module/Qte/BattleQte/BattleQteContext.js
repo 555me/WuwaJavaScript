@@ -34,7 +34,7 @@ class BattleQteContext {
     }
     jUe(a, t) {
         if (this.MessageId) {
-            var r = a.GetComponent(218);
+            var r = a.GetComponent(220);
             let e = !0,
                 o = void 0;
             if (r) {
@@ -59,7 +59,7 @@ class BattleQteContext {
                 let e = void 0;
                 var h = t.AddBuffs,
                     v = h.Num();
-                if (0 < v && (e = e ?? a.GetComponent(185)))
+                if (0 < v && (e = e ?? a.GetComponent(187)))
                     for (let t = 0; t < v; t++) {
                         var g = Number(h.Get(t));
                         e.AddBuff(g, {
@@ -70,7 +70,7 @@ class BattleQteContext {
                     }
                 var m = t.RemoveBuffs,
                     I = m.Num();
-                if (0 < I && (e = e ?? a.GetComponent(185)))
+                if (0 < I && (e = e ?? a.GetComponent(187)))
                     for (let t = 0; t < I; t++) {
                         var C = Number(m.Get(t));
                         e.RemoveBuff(C, -1, "战斗Qte结束时移除buff", this.MessageId)
@@ -82,7 +82,7 @@ class BattleQteContext {
                     ControllerHolder_1.ControllerHolder.BulletController.CreateBulletCustomTarget(a, u.toString(), void 0, {}, this.MessageId)
                 }
                 var L, B = t.UseSkillId,
-                    A = (B && (L = a.GetComponent(43)) && (-1 !== t.ChangeMainSkillPriority && (A = L?.CurrentSkill) && 3 !== A.SkillInfo?.SkillGenre && L.SetSkillPriority(A.SkillId, t.ChangeMainSkillPriority), L.BeginSkill(B, {
+                    A = (B && (L = a.GetComponent(45)) && (-1 !== t.ChangeMainSkillPriority && (A = L?.CurrentSkill) && 3 !== A.SkillInfo?.SkillGenre && L.SetSkillPriority(A.SkillId, t.ChangeMainSkillPriority), L.BeginSkill(B, {
                         Reason: "BattleQteContext.HandleActionInternal"
                     })), t.CustomAction);
                 if (0 < A) switch (A) {

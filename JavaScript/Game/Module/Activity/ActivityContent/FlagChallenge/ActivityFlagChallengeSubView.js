@@ -14,10 +14,10 @@ const UE = require("ue"),
     RecommendQuestTipsSubPanel_1 = require("../DirectTrain/SubView/RecommendQuestTipsSubPanel");
 class ActivityFlagChallengeSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.t4f = void 0, this.IoC = void 0, this.ToC = void 0, this.FcC = "", this.RoC = () => {
+        super(...arguments), this.t4f = void 0, this.WoC = void 0, this.KoC = void 0, this.PmC = "", this.QoC = () => {
             ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityContentView(this.ActivityBaseData)
-        }, this.dfC = () => {
-            this.woC(), this.GOl()
+        }, this.upC = () => {
+            this.JoC(), this.GOl()
         }
     }
     OnRegisterComponent() {
@@ -36,21 +36,21 @@ class ActivityFlagChallengeSubView extends ActivitySubViewBase_1.ActivitySubView
     }
     async OnBeforeStartAsync() {
         var e = this.ActivityBaseData.Id;
-        this.t4f = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.t4f.SetData(this.ActivityBaseData), this.t4f.SetClickFunc(this.RoC), await this.t4f.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.t4f.SetBtnText("Morale_32_Activity_EnterButt"), this.IoC = new FlagChallengeActivityRewardEntranceItem_1.FlagChallengeActivityRewardEntranceItem(e), await this.IoC.CreateThenShowByActorAsync(this.GetItem(8).GetOwner()), this.ToC = new RecommendQuestTipsSubPanel_1.RecommendQuestTipsSubPanel, await this.ToC.CreateByActorAsync(this.GetItem(5).GetOwner()), this.ToC.SetTipsTxtByTextId("Morale_32_Activity_NewLevelv"), this.ToC.SetBtnActive(!1), this.GetItem(4).SetUIActive(!1), this.GetItem(3).SetUIActive(!1), this.FcC = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime")
+        this.t4f = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.t4f.SetData(this.ActivityBaseData), this.t4f.SetClickFunc(this.QoC), await this.t4f.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.t4f.SetBtnText("Morale_32_Activity_EnterButt"), this.WoC = new FlagChallengeActivityRewardEntranceItem_1.FlagChallengeActivityRewardEntranceItem(e), await this.WoC.CreateThenShowByActorAsync(this.GetItem(8).GetOwner()), this.KoC = new RecommendQuestTipsSubPanel_1.RecommendQuestTipsSubPanel, await this.KoC.CreateByActorAsync(this.GetItem(5).GetOwner()), this.KoC.SetTipsTxtByTextId("Morale_32_Activity_NewLevelv"), this.KoC.SetBtnActive(!1), this.GetItem(4).SetUIActive(!1), this.GetItem(3).SetUIActive(!1), this.PmC = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime")
     }
     OnRefreshView() {
-        this.GetText(2).ShowTextNew("Morale_32_Activity_DifficultTip"), this.LoC(), this.boC(), this.woC(), this.VG_(), this.GOl()
+        this.GetText(2).ShowTextNew("Morale_32_Activity_DifficultTip"), this.XoC(), this.YoC(), this.JoC(), this.VG_(), this.GOl()
     }
     OnTimer(e) {
         this.VG_()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeLevelNewlyUnlock, this.dfC)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeLevelNewlyUnlock, this.upC)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeLevelNewlyUnlock, this.dfC)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeLevelNewlyUnlock, this.upC)
     }
-    boC() {
+    YoC() {
         var e = this.ActivityBaseData.Id,
             t = ModelManager_1.ModelManager.FlagChallengeModel.GetFixedLevel(e),
             t = (this.GetArtText(7).SetText(t.toString()), ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(e)),
@@ -58,24 +58,24 @@ class ActivityFlagChallengeSubView extends ActivitySubViewBase_1.ActivitySubView
             t = t.GetLevelData(e).LevelConfig;
         this.GetText(6).ShowTextNew(t.Name)
     }
-    LoC() {
+    XoC() {
         var e, t = this.t4f.GetFunctional();
         this.ActivityBaseData.IsUnLock() ? (e = this.ActivityBaseData.GetPreGuideQuestFinishState(), t?.SetPanelConditionVisible(!1), e ? this.t4f.SetBtnText("Morale_32_Activity_EnterButt") : (this.t4f.SetBtnText("Morale_title_36"), e = this.ActivityBaseData.GetPreShowGuideQuestName(), t?.FunctionButton?.SetUiActive(!0), t?.SetPanelConditionVisible(!0), t?.SetLockSpriteVisible(!1), t?.SetLockConditionButtonVisible(!1), t?.SetLockTextByTextId("Morale_title_35", e))) : (t.FunctionButton?.SetUiActive(!1), t.SetPerformanceConditionLock(this.ActivityBaseData.ConditionGroupId, this.ActivityBaseData.Id))
     }
-    woC() {
-        var e = this.PoC();
-        this.ToC.SetActive(e)
+    JoC() {
+        var e = this.zoC();
+        this.KoC.SetActive(e)
     }
-    PoC() {
+    zoC() {
         var e = this.ActivityBaseData;
         return !!e.IsUnLock() && !!e.GetPreGuideQuestFinishState() && ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(e.Id).HasLevelNewlyUnlocked()
     }
     VG_() {
-        var e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.ActivityBaseData.EndShowTime, this.FcC);
+        var e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.ActivityBaseData.EndShowTime, this.PmC);
         this.GetText(9)?.SetText(e)
     }
     GOl() {
-        (this.t4f?.GetFunctional())?.SetFunctionRedDotVisible(this.PoC())
+        (this.t4f?.GetFunctional())?.SetFunctionRedDotVisible(this.zoC())
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
         return "Chaqi_ConfirmBtn" === e[0] && (e = this.t4f.GetFunctionalButtonItem()) ? [e, e] : void 0

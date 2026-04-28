@@ -317,7 +317,7 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
         ControllerHolder_1.ControllerHolder.AdventureGuideController.GetDetectionLabelInfoRequest()
     }
     UpdateByAdventureManualResponse(e) {
-        if (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 19545);
+        if (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 15603);
         else {
             this.P4l = !0, this.hK1 = e.NMs.sK1, this.lK1 = e.NMs.aK1;
             for (const i of e.NMs.UMs) this.WVe(i);
@@ -796,18 +796,18 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
         return this.IsTowerType(e) ? !!this.CheckTargetDungeonTypeCanShow(5) && ModelManager_1.ModelManager.TowerModel.GetLoopTowerIsClickSeason() < t : this.IsShipTowerType(e) ? !!this.CheckTargetDungeonTypeCanShow(28) && ((ActivityControllerHolder_1.ActivityControllerHolder.ActivityShipTowerController?.Data)?.HasNewCycle() ?? !1) : this.IsWeeklyRogueType(e) ? !!this.CheckTargetDungeonTypeCanShow(29) && !(void 0 === (t = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityDataNew) || !t.CheckIfInShowTime() || !t.CycleId) && t.HasNewCycle() : !!this.IsWheelTowerType(e) && !!this.CheckTargetDungeonTypeCanShow(30) && ModelManager_1.ModelManager.WheelTowerModel.ActivityData.CheckFirstOpenPage()
     }
     SetPeriodicityRedDot(e, t) {
-        this.IsTowerType(e) && ModelManager_1.ModelManager.ServerStorageModel.Get(17).Set(t), this.IsShipTowerType(e) && ModelManager_1.ModelManager.ServerStorageModel.Get(15).Set(t), this.IsWeeklyRogueType(e) && ModelManager_1.ModelManager.ServerStorageModel.Get(16).Set(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotAdventurePeriodicityTabUpdate)
+        this.IsTowerType(e) && ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_AdventrueTower).Set(t), this.IsShipTowerType(e) && ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_AdventrueShipTowerSeason).Set(t), this.IsWeeklyRogueType(e) && ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_AdventrueWeeklyRogue).Set(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotAdventurePeriodicityTabUpdate)
     }
     GetRecordById(e) {
         return this.AllDungeonDetectionRecord.get(e) ?? this.AllSilentAreaDetectionRecord.get(e)
     }
     GetRedDotAdventureNewSoundAreaTabLastUpdateTime() {
-        return ServerStorageUtil_1.ServerStorageUtil.OverrideLocalNumberToServerLong(LocalStorageDefine_1.ELocalStoragePlayerKey.RedDotAdventureNewSoundAreaTabLastUpdateTime, 10), ModelManager_1.ModelManager.ServerStorageModel.Get(10).Get()
+        return ServerStorageUtil_1.ServerStorageUtil.OverrideLocalNumberToServerLong(LocalStorageDefine_1.ELocalStoragePlayerKey.RedDotAdventureNewSoundAreaTabLastUpdateTime, Protocol_1.Aki.Protocol.Wjg.Proto_RedDotAdventureNewSoundAreaTabLastUpdateTime), ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_RedDotAdventureNewSoundAreaTabLastUpdateTime).Get()
     }
     SetRedDotAdventureNewSoundAreaTabLastUpdateTime(e) {
-        ModelManager_1.ModelManager.ServerStorageModel.Get(10).Set(e)
+        ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_RedDotAdventureNewSoundAreaTabLastUpdateTime).Set(e)
     }
-    tpC(e) {
+    yIC(e) {
         let t = 0,
             r = 0;
         switch (e) {
@@ -831,7 +831,7 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
             Round: t
         }
     }
-    ipC(e, t) {
+    SIC(e, t) {
         switch (e) {
             case 9:
                 return ModelManager_1.ModelManager.TowerModel.GetRewardIdsByDifficulties(TowerData_1.VARIATION_RISK_DIFFICULTY, t);
@@ -843,7 +843,7 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
                 return
         }
     }
-    MvC(e) {
+    oLC(e) {
         switch (e) {
             case 9:
                 var t = ModelManager_1.ModelManager.TowerModel.GetDifficultyReward(TowerData_1.VARIATION_RISK_DIFFICULTY);
@@ -863,7 +863,7 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
                 return
         }
     }
-    rpC(e) {
+    MIC(e) {
         switch (e) {
             case 9:
                 return !0;
@@ -875,13 +875,13 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
                 return !1
         }
     }
-    EvC(e, t) {
+    nLC(e, t) {
         var r = t - PERIODIC_ACTIVITY_CLEAR_ROUND_COUNT;
         if (!(r <= 0)) {
-            var i = ModelManager_1.ModelManager.ServerStorageModel.Get(31),
+            var i = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_PeriodicActivityRedLogReport),
                 t = generatePeriodicActivityRedLogKey(e, r, 1, 0),
                 t = (i.Remove(t), generatePeriodicActivityRedLogKey(e, r, 2, 0)),
-                t = (i.Remove(t), this.MvC(e));
+                t = (i.Remove(t), this.oLC(e));
             if (t)
                 for (const n of t) {
                     var o = generatePeriodicActivityRedLogKey(e, r, 3, n),
@@ -891,18 +891,18 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
         }
     }
     ReportPeriodicActivityRedAppear(e) {
-        var t, r, i = this.tpC(e);
-        i && (r = ModelManager_1.ModelManager.ServerStorageModel.Get(31), t = generatePeriodicActivityRedLogKey(e, i.Round, 1), r.Has(t) || (r.Add(t), this.EvC(e, i.Round), (r = new LogReportDefine_1.PeriodicActivityRedAppearReport).i_activity_id = i.ActivityId, r.i_round = i.Round, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(r)))
+        var t, r, i = this.yIC(e);
+        i && (r = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_PeriodicActivityRedLogReport), t = generatePeriodicActivityRedLogKey(e, i.Round, 1), r.Has(t) || (r.Add(t), this.nLC(e, i.Round), (r = new LogReportDefine_1.PeriodicActivityRedAppearReport).i_activity_id = i.ActivityId, r.i_round = i.Round, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(r)))
     }
     ReportPeriodicActivityRedClear(e, t) {
-        var r, i, o, n = this.tpC(e);
-        n && (r = ModelManager_1.ModelManager.ServerStorageModel.Get(31), o = generatePeriodicActivityRedLogKey(e, n.Round, 1), i = generatePeriodicActivityRedLogKey(e, n.Round, 2), r.Has(o)) && !r.Has(i) && (r.Add(i), (o = new LogReportDefine_1.PeriodicActivityRedClearReport).i_activity_id = n.ActivityId, o.i_round = n.Round, o.i_result = t ? 2 : 1, o.i_way = this.rpC(e) ? 2 : 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o))
+        var r, i, o, n = this.yIC(e);
+        n && (r = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_PeriodicActivityRedLogReport), o = generatePeriodicActivityRedLogKey(e, n.Round, 1), i = generatePeriodicActivityRedLogKey(e, n.Round, 2), r.Has(o)) && !r.Has(i) && (r.Add(i), (o = new LogReportDefine_1.PeriodicActivityRedClearReport).i_activity_id = n.ActivityId, o.i_round = n.Round, o.i_result = t ? 2 : 1, o.i_way = this.MIC(e) ? 2 : 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o))
     }
     ReportPeriodicActivityRewardAppear(e) {
-        var t = this.tpC(e);
+        var t = this.yIC(e);
         if (t) {
-            var r = ModelManager_1.ModelManager.ServerStorageModel.Get(31),
-                i = this.ipC(e, !0);
+            var r = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_PeriodicActivityRedLogReport),
+                i = this.SIC(e, !0);
             if (i)
                 for (const n of i) {
                     var o = generatePeriodicActivityRedLogKey(e, t.Round, 3, n);
@@ -911,15 +911,15 @@ class AdventureGuideModel extends ModelBase_1.ModelBase {
         }
     }
     ReportPeriodicActivityRewardClear(e) {
-        var t = this.tpC(e);
+        var t = this.yIC(e);
         if (t) {
-            var r = ModelManager_1.ModelManager.ServerStorageModel.Get(31),
-                i = this.ipC(e, !1);
+            var r = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_PeriodicActivityRedLogReport),
+                i = this.SIC(e, !1);
             if (i)
                 for (const a of i) {
                     var o = generatePeriodicActivityRedLogKey(e, t.Round, 3, a),
                         n = generatePeriodicActivityRedLogKey(e, t.Round, 4, a);
-                    r.Has(o) && !r.Has(n) && (r.Add(n), (o = new LogReportDefine_1.PeriodicActivityRewardClearReport).i_activity_id = t.ActivityId, o.i_round = t.Round, o.i_step_id = a, o.i_way = this.rpC(e) ? 2 : 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o))
+                    r.Has(o) && !r.Has(n) && (r.Add(n), (o = new LogReportDefine_1.PeriodicActivityRewardClearReport).i_activity_id = t.ActivityId, o.i_round = t.Round, o.i_step_id = a, o.i_way = this.MIC(e) ? 2 : 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o))
                 }
         }
     }

@@ -17,26 +17,26 @@ const UE = require("ue"),
     RhythmShipDefine_1 = require("../RhythmShipDefine");
 class RhythmShipLevelDetailPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.yq = 0, this.heC = 0, this.ebl = void 0, this.leC = void 0, this._eC = void 0, this.ueC = void 0, this.ceC = void 0, this.$be = void 0, this.vke = () => {
+        super(...arguments), this.yq = 0, this.keC = 0, this.ebl = void 0, this.qeC = void 0, this.OeC = void 0, this.GeC = void 0, this.FeC = void 0, this.$be = void 0, this.vke = () => {
             return new StarItem
         }, this.Qt1 = () => {
             var i = ModelManager_1.ModelManager.RhythmShipModel.ActivityData;
             i && ((i = i.CurrentRole) ? (i = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmRoleById(i)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), i.RoleNameText), this.SetTextureByPath(i.RoleHeadTexture, this.GetTexture(13))) : this.GetItem(11).SetUIActive(!1))
-        }, this.deC = () => {
+        }, this.NeC = () => {
             var i = {
                 LevelId: this.yq,
-                SubLevelId: this.heC
+                SubLevelId: this.keC
             };
             UiManager_1.UiManager.OpenView("RhythmShipRatingView", i)
         }, this.tNm = () => {
             var i;
-            ModelManager_1.ModelManager.RhythmShipModel.GetSubLevelIsUnlock(this.heC) ? (i = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelById(this.yq)) && (i = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipPlanetById(i.Planet), ModelManager_1.ModelManager.LoadingModel.SetSpecifiedLoadingConfigId(i?.LoadingId), RhythmShipController_1.RhythmShipController.StartRequest(this.heC, this.yq)) : (i = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelById(this.heC), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(i?.LockTips ?? "RhythmShipLevelLockTips"))
-        }, this.meC = () => {
+            ModelManager_1.ModelManager.RhythmShipModel.GetSubLevelIsUnlock(this.keC) ? (i = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelById(this.yq)) && (i = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipPlanetById(i.Planet), ModelManager_1.ModelManager.LoadingModel.SetSpecifiedLoadingConfigId(i?.LoadingId), RhythmShipController_1.RhythmShipController.StartRequest(this.keC, this.yq)) : (i = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelById(this.keC), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(i?.LockTips ?? "RhythmShipLevelLockTips"))
+        }, this.VeC = () => {
             UiManager_1.UiManager.OpenView("RhythmShipChoseRoleView")
-        }, this.feC = (i, t) => {
-            this.heC !== i && (this.heC = i, t !== this.ebl && 2 !== this.ebl?.ToggleState && this.ebl?.SetToggleState(0), this.ebl = t, this.geC())
-        }, this.ieC = (i, t, e) => {
-            e && this.CeC()
+        }, this.HeC = (i, t) => {
+            this.keC !== i && (this.keC = i, t !== this.ebl && 2 !== this.ebl?.ToggleState && this.ebl?.SetToggleState(0), this.ebl = t, this.jeC())
+        }, this.PeC = (i, t, e) => {
+            e && this.$eC()
         }
     }
     OnRegisterComponent() {
@@ -57,64 +57,64 @@ class RhythmShipLevelDetailPanel extends UiPanelBase_1.UiPanelBase {
             [14, UE.UIButtonComponent],
             [15, UE.UIItem]
         ], this.BtnBindInfo = [
-            [9, this.deC],
+            [9, this.NeC],
             [10, this.tNm],
-            [14, this.meC]
+            [14, this.VeC]
         ]
     }
     async OnBeforeStartAsync() {
         var i = [];
-        this.leC = new SongDetailPanel, i.push(this.leC.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this._eC = new DifficultyItem, i.push(this._eC.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), this.ueC = new DifficultyItem, i.push(this.ueC.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), this.ceC = new DifficultyItem, i.push(this.ceC.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), await Promise.all(i), this._eC.OnClickToggleCallBack = this.feC, this.ueC.OnClickToggleCallBack = this.feC, this.ceC.OnClickToggleCallBack = this.feC
+        this.qeC = new SongDetailPanel, i.push(this.qeC.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.OeC = new DifficultyItem, i.push(this.OeC.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), this.GeC = new DifficultyItem, i.push(this.GeC.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), this.FeC = new DifficultyItem, i.push(this.FeC.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), await Promise.all(i), this.OeC.OnClickToggleCallBack = this.HeC, this.GeC.OnClickToggleCallBack = this.HeC, this.FeC.OnClickToggleCallBack = this.HeC
     }
     OnStart() {
-        this.$be = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.vke, this.GetItem(5).GetOwner()), this.Qt1(), this.CeC(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRhythmShipSelectRoleRefresh, this.Qt1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRhythmShipRedDotRefresh, this.ieC)
+        this.$be = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.vke, this.GetItem(5).GetOwner()), this.Qt1(), this.$eC(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRhythmShipSelectRoleRefresh, this.Qt1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRhythmShipRedDotRefresh, this.PeC)
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRhythmShipSelectRoleRefresh, this.Qt1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRhythmShipRedDotRefresh, this.ieC)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRhythmShipSelectRoleRefresh, this.Qt1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRhythmShipRedDotRefresh, this.PeC)
     }
     RefreshPanelByLevelId(i, t) {
         this.yq = i;
         var e, i = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelById(i);
-        i && (this.leC?.RefreshPanelByLevelId(this.yq), e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipPlanetById(i.Planet), this.GetItem(11).SetUIActive(2 !== e?.Type), e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelByLevelId(this.yq), RhythmShipController_1.RhythmShipController.PlayLoopAudioEvent(i.BgmEvent), this._eC?.RefreshPanel(e?.find(i => 1 === i.Difficulty)?.Id ?? 0), this.ueC?.RefreshPanel(e?.find(i => 2 === i.Difficulty)?.Id ?? 0), this.ceC?.RefreshPanel(e?.find(i => 3 === i.Difficulty)?.Id ?? 0), this.PTC(e, t))
+        i && (this.qeC?.RefreshPanelByLevelId(this.yq), e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipPlanetById(i.Planet), this.GetItem(11).SetUIActive(2 !== e?.Type), e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelByLevelId(this.yq), RhythmShipController_1.RhythmShipController.PlayLoopAudioEvent(i.BgmEvent), this.OeC?.RefreshPanel(e?.find(i => 1 === i.Difficulty)?.Id ?? 0), this.GeC?.RefreshPanel(e?.find(i => 2 === i.Difficulty)?.Id ?? 0), this.FeC?.RefreshPanel(e?.find(i => 3 === i.Difficulty)?.Id ?? 0), this.aWC(e, t))
     }
-    PTC(i, t) {
+    aWC(i, t) {
         let e = 0;
         if (t && ModelManager_1.ModelManager.RhythmShipModel.GetSubLevelIsUnlock(t)) e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelById(t)?.Difficulty ?? 0;
         else if (i)
             for (const s of i) ModelManager_1.ModelManager.RhythmShipModel.GetSubLevelIsUnlock(s.Id) && !ModelManager_1.ModelManager.RhythmShipModel.GetSubLevelInfoMapBySubLevelId(s.Id)?.get(s.Id)?.uxf && e < s.Difficulty && (e = s.Difficulty);
         switch (e) {
             case 1:
-                this._eC?.SelectToggle();
+                this.OeC?.SelectToggle();
                 break;
             case 2:
-                this.ueC?.SelectToggle();
+                this.GeC?.SelectToggle();
                 break;
             case 3:
-                this.ceC?.SelectToggle();
+                this.FeC?.SelectToggle();
                 break;
             default:
-                this._eC?.SelectToggle()
+                this.OeC?.SelectToggle()
         }
-        this.ATC()
+        this.hWC()
     }
-    ATC() {
+    hWC() {
         var i = [];
-        this.DTC(this._eC) && i.push(this._eC.SubLevelId), this.DTC(this.ueC) && i.push(this.ueC.SubLevelId), this.DTC(this.ceC) && i.push(this.ceC.SubLevelId), i.length <= 0 || RhythmShipController_1.RhythmShipController.RhythmSetRedDotRequest(void 0, i, void 0)
+        this.lWC(this.OeC) && i.push(this.OeC.SubLevelId), this.lWC(this.GeC) && i.push(this.GeC.SubLevelId), this.lWC(this.FeC) && i.push(this.FeC.SubLevelId), i.length <= 0 || RhythmShipController_1.RhythmShipController.RhythmSetRedDotRequest(void 0, i, void 0)
     }
-    DTC(i) {
+    lWC(i) {
         return !!i && i.IsUnLock && i.HaveRedDotItem
     }
-    geC() {
+    jeC() {
         let t = 0;
-        for (const s of ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelByLevelId(this.yq) ?? []) s.Id === this.heC && (t = s.StarLevel);
+        for (const s of ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelByLevelId(this.yq) ?? []) s.Id === this.keC && (t = s.StarLevel);
         var e = [];
         for (let i = 1; i <= RhythmShipDefine_1.RHYTHMSHIP_MAX_DIFFICUTY_STAR; i++) i <= t ? e.push(!0) : e.push(!1);
         this.$be?.RefreshByData(e);
-        var i = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelById(this.heC),
-            i = (this.GetButton(9).RootUIComp.SetUIActive(3 === i?.Difficulty), ModelManager_1.ModelManager.RhythmShipModel.GetSubLevelInfoMapBySubLevelId(this.heC)?.get(this.heC));
-        i && 0 !== i.cxf ? (this.GetText(6).SetText(i.cxf.toString()), this.GetText(7).SetText(i.dzg / 100 + "%"), i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(RhythmShipDefine_1.rhythmShipLevelRatingSettlementTexture[i.mzg]), this.GetTexture(8).SetUIActive(!0), this.SetTextureByPath(i, this.GetTexture(8))) : (this.GetText(6).SetText("----"), this.GetText(7).SetText("----"), this.GetTexture(8).SetUIActive(!1))
+        var i = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelById(this.keC),
+            i = (this.GetButton(9).RootUIComp.SetUIActive(3 === i?.Difficulty), ModelManager_1.ModelManager.RhythmShipModel.GetSubLevelInfoMapBySubLevelId(this.keC)?.get(this.keC));
+        i && 0 !== i.cxf ? (this.GetText(6).SetText(i.cxf.toString()), this.GetText(7).SetText(i.Ozg / 100 + "%"), i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(RhythmShipDefine_1.rhythmShipLevelRatingSettlementTexture[i.Gzg]), this.GetTexture(8).SetUIActive(!0), this.SetTextureByPath(i, this.GetTexture(8))) : (this.GetText(6).SetText("----"), this.GetText(7).SetText("----"), this.GetTexture(8).SetUIActive(!1))
     }
-    CeC() {
+    $eC() {
         this.GetItem(15).SetUIActive(ModelManager_1.ModelManager.RhythmShipModel.GetAnyRoleRedDotActive())
     }
 }
@@ -139,10 +139,10 @@ class DifficultyItem extends UiPanelBase_1.UiPanelBase {
         super(...arguments), this.SubLevelId = 0, this.IsUnLock = !1, this.HaveRedDotItem = !1, this.OnClickToggleCallBack = void 0, this.kqe = () => {
             var i;
             this.IsUnLock || (i = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelById(this.SubLevelId), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(i?.LockTips ?? "RhythmShipLevelLockTips")), this.OnClickToggleCallBack?.(this.SubLevelId, this.GetExtendToggle(0))
-        }, this.cyC = () => {
+        }, this.mPC = () => {
             var i = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelById(this.SubLevelId);
             ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(i?.LockTips ?? "RhythmShipLevelLockTips")
-        }, this.ieC = (i, t, e) => {
+        }, this.PeC = (i, t, e) => {
             t?.includes(this.SubLevelId) && (this.HaveRedDotItem = !1, this.GetItem(1).SetUIActive(!1))
         }
     }
@@ -157,10 +157,10 @@ class DifficultyItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRhythmShipRedDotRefresh, this.ieC), this.GetExtendToggle(0).OnUndeterminedClicked.Add(this.cyC)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRhythmShipRedDotRefresh, this.PeC), this.GetExtendToggle(0).OnUndeterminedClicked.Add(this.mPC)
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRhythmShipRedDotRefresh, this.ieC)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRhythmShipRedDotRefresh, this.PeC)
     }
     RefreshPanel(i) {
         var t;

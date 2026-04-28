@@ -96,5 +96,5 @@ let PlayerFollowableComponent = PlayerFollowableComponent_1 = class PlayerFollow
 PlayerFollowableComponent.rzf = new Map([
     [IFollow_1.EPlayerFollowerHandlerType.FollowShooter, PlayerFollowerFollowShooterHandler_1.playerFollowerFollowShooterHandlerFactory],
     [IFollow_1.EPlayerFollowerHandlerType.Vehicle, PlayerFollowerVehicleHandler_1.playerFollowerVehicleHandlerFactory]
-]), PlayerFollowableComponent = PlayerFollowableComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(238)], PlayerFollowableComponent), exports.PlayerFollowableComponent = PlayerFollowableComponent;
+]), PlayerFollowableComponent = PlayerFollowableComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(240)], PlayerFollowableComponent), exports.PlayerFollowableComponent = PlayerFollowableComponent;
 //# sourceMappingURL=PlayerFollowableComponent.js.map

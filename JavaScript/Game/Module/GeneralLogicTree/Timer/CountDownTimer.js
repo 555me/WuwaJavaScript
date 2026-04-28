@@ -3,7 +3,6 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.CountDownTimer = void 0;
 const Log_1 = require("../../../../Core/Common/Log"),
-    Time_1 = require("../../../../Core/Common/Time"),
     Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
@@ -18,31 +17,40 @@ const Log_1 = require("../../../../Core/Common/Log"),
     GENERAL_TIP_ID = 19,
     ONE_HUNDRED = 100;
 class CountDownTimer extends LogicTreeTimerBase_1.LogicTreeTimerBase {
-    constructor(e, i, t, r, n) {
-        super(e, i, !0, n), this.MYt = -0, this.GP_ = -0, this.EYt = -0, this.SYt = -0, this.yYt = !1, this.IYt = 0, this.I$t = 0, this.wqa = void 0, this.bJd = !1, this.DYt = (e, i, t, r) => {
+    constructor(e, i, t, r, o, n) {
+        super(e, t, !0, n), this.MYt = -0, this.GP_ = -0, this.EYt = -0, this.SYt = -0, this.yYt = !1, this.IYt = 0, this.I$t = 0, this.Jut = 0, this.wqa = void 0, this.bJd = !1, this.DYt = (e, i, t, r) => {
             if (e && e === this.TreeId && this.InnerTimerType === i) {
-                var n = 1e3 * r;
+                var o = 1e3 * r;
                 switch (t) {
                     case Protocol_1.Aki.Protocol.s3s.H3m:
-                        this.MYt += n;
+                        this.MYt += o;
                         break;
                     case Protocol_1.Aki.Protocol.s3s.Proto_Sub:
-                        this.MYt -= n;
+                        this.MYt -= o;
                         break;
                     case Protocol_1.Aki.Protocol.s3s.Proto_Set:
-                        this.MYt = TimeUtil_1.TimeUtil.GetServerTimeStamp() + n
+                        this.MYt = TimeUtil_1.TimeUtil.GetServerTimeStamp() + o
                 }
                 this.LYt(this.GetRemainTime())
             }
         }, this.OnTick = e => {
-            var i = TimeUtil_1.TimeUtil.GetServerTimeStamp(),
-                t = i - this.IYt;
-            this.IYt = i, 0 !== Time_1.Time.FlowTimeDilation && (this.SYt += t * Time_1.Time.TimeDilation, (i = this.GetRemainTime()) < 0 ? this.TYt() : 2 !== this.I$t && this.LYt(i))
+            var i = TimeUtil_1.TimeUtil.GetServerStopTimeStamp(),
+                t = i - this.IYt,
+                i = (this.IYt = i, this.SYt += t, this.GetRemainTime());
+            i < 0 ? this.TYt() : 2 !== this.I$t && this.LYt(i)
+        }, this.MZC = () => {
+            var e = ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownTimerViewMap?.get(this.I$t);
+            if (void 0 === e) this.Bqa();
+            else if (e === this.Jut) this.LYt(this.GetRemainTime());
+            else {
+                let e = ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownTimerFuncMap?.get(this.I$t);
+                void 0 === e && (e = [], ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownTimerFuncMap?.set(this.I$t, e)), e.push([this.Jut, this.MZC])
+            }
         }, this.GKa = () => {
-            this.LYt(0)
+            this.EZC()
         }, this.kKa = () => {
-            this.Bqa()
-        }, this.I$t = t, this.wqa = r, this.MYt = 0
+            this.MZC()
+        }, this.Jut = i, this.I$t = r, this.wqa = o, this.MYt = 0
     }
     Destroy() {
         this.EndShowTimer(), this.bJd = !1, super.Destroy()
@@ -57,15 +65,35 @@ class CountDownTimer extends LogicTreeTimerBase_1.LogicTreeTimerBase {
         this.yYt || (this.yYt = !0, this.EndShowTimer(), GeneralLogicTreeController_1.GeneralLogicTreeController.RequestTimerEnd(this.TreeId, this.TimerType))
     }
     StartShowTimer(e, i) {
-        e && (this.MYt = e, this.GP_ = i, this.EYt = TimeUtil_1.TimeUtil.GetServerStopTimeStamp(), this.SYt = 0, this.IYt = TimeUtil_1.TimeUtil.GetServerTimeStamp(), ModelManager_1.ModelManager.GeneralLogicTreeModel.SetTimerUiOwnerId(this.TreeId), 2 !== this.I$t && this.Bqa(), this.OnAddEvents())
+        e && (this.MYt = e, this.GP_ = i, this.EYt = TimeUtil_1.TimeUtil.GetServerStopTimeStamp(), this.SYt = 0, this.IYt = this.EYt, ModelManager_1.ModelManager.GeneralLogicTreeModel.SetTimerUiOwnerId(this.TreeId), 2 !== this.I$t && this.MZC(), this.OnAddEvents())
     }
     EndShowTimer() {
-        this.OnRemoveEvents(), this.LYt(0)
+        this.OnRemoveEvents(), this.EZC()
+    }
+    EZC() {
+        var e = ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownTimerViewMap?.get(this.I$t);
+        if (void 0 !== e)
+            if (e === this.Jut) this.LYt(0);
+            else {
+                var i = ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownTimerFuncMap?.get(this.I$t);
+                if (void 0 !== i && 0 !== i.length) {
+                    for (const t of i)
+                        if (t[0] === this.Jut) {
+                            i.splice(i.indexOf(t), 1);
+                            break
+                        } 0 === i.length && ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownTimerFuncMap?.delete(this.I$t)
+                }
+            }
+    }
+    IZC() {
+        ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownTimerViewMap?.delete(this.I$t);
+        var e, i = ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownTimerFuncMap?.get(this.I$t);
+        void 0 !== i && 0 !== i.length && ((e = i.pop()) && e[1](), 0 === i.length) && ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownTimerFuncMap?.delete(this.I$t)
     }
     Bqa() {
         var e = this.GetRemainTime();
         if (e <= 0) Log_1.Log.CheckInfo() && Log_1.Log.Info("GamePlayTimer", 18, "倒计时剩余时间不足", ["开始时间", this.EYt], ["结束时间", this.MYt], ["treeIncId", this.TreeId]);
-        else switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("GamePlayTimer", 18, "倒计时开始", ["开始时间", this.EYt], ["结束时间", this.MYt], ["treeIncId", this.TreeId]), this.I$t) {
+        else switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("GamePlayTimer", 18, "倒计时开始", ["开始时间", this.EYt], ["结束时间", this.MYt], ["treeIncId", this.TreeId]), ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownTimerViewMap?.set(this.I$t, this.Jut), this.I$t) {
             case 0:
                 this.bqa(e);
                 break;
@@ -86,9 +114,9 @@ class CountDownTimer extends LogicTreeTimerBase_1.LogicTreeTimerBase {
         var i = ConfigManager_1.ConfigManager.GenericPromptConfig.GetPromptInfo(GENERAL_TIP_ID),
             t = [],
             r = Math.floor(e % TimeUtil_1.TimeUtil.Hour / TimeUtil_1.TimeUtil.Minute),
-            n = Math.floor(e % TimeUtil_1.TimeUtil.Minute),
-            o = Math.floor((e - Math.floor(e)) * ONE_HUNDRED),
-            r = (t.push((r < 10 ? "0" : "") + r), t.push((n < 10 ? "0" : "") + n), t.push((o < 10 ? "0" : "") + o), UiManager_1.UiManager.GetViewByName("CountDownFloatTips"));
+            o = Math.floor(e % TimeUtil_1.TimeUtil.Minute),
+            n = Math.floor((e - Math.floor(e)) * ONE_HUNDRED),
+            r = (t.push((r < 10 ? "0" : "") + r), t.push((o < 10 ? "0" : "") + o), t.push((n < 10 ? "0" : "") + n), UiManager_1.UiManager.GetViewByName("CountDownFloatTips"));
         r && !ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownViewClosing || ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(i.TypeId, void 0, void 0, void 0, t, GENERAL_TIP_ID), this.LYt(e)
     }
     qqa(e) {
@@ -131,9 +159,10 @@ class CountDownTimer extends LogicTreeTimerBase_1.LogicTreeTimerBase {
                 case 5:
                     e = "MotorcycleCountDownView"
             }
-            UiManager_1.UiManager.GetViewByName(e) && !ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownViewClosing && (i ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGamePlayCdChanged, i, this.MYt) : (ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownViewClosing = !0, UiManager_1.UiManager.CloseView(e, e => {
-                e && (ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownViewClosing = !1)
-            })))
+            var t = UiManager_1.UiManager.GetViewByName(e);
+            t ? i ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGamePlayCdChanged, i, this.MYt) : void 0 !== t.ClosePromise ? this.IZC() : (ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownViewClosing = !0, UiManager_1.UiManager.CloseView(e, e => {
+                e && (ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownViewClosing = !1, this.IZC())
+            })) : this.IZC()
         }
     }
 }

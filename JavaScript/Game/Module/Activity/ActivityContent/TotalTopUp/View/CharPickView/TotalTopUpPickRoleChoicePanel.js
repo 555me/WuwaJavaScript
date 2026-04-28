@@ -9,7 +9,7 @@ const UE = require("ue"),
     posNodeList = [0, 1, 2, 3];
 class TotalTopUpPickRoleChoicePanel extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
-        super(), this.avt = e, this.vQa = [], this.Smm = void 0, this.fBg = e => {
+        super(), this.avt = e, this.vQa = [], this.Smm = void 0, this.gBg = e => {
             this.SelectItem(e.Index)
         }
     }
@@ -26,7 +26,7 @@ class TotalTopUpPickRoleChoicePanel extends UiPanelBase_1.UiPanelBase {
             var o = this.avt[e],
                 i = posNodeList[e];
             if (void 0 === i) return void TotalTopUpDefine_1.TotalTopUpUtil.Error("角色试用奖励位置节点不存在", ["Index", e], ["DataLength", this.avt.length]);
-            o = new TotalTopUpPickRoleRewardItem_1.TotalTopUpPickRoleRewardItem(o), o = (o.SetSelectCallback(this.fBg), this.vQa.push(o), o.CreateByResourceIdAsync("UiItem_TotalTopUpTogRoleTrial", this.GetItem(i)));
+            o = new TotalTopUpPickRoleRewardItem_1.TotalTopUpPickRoleRewardItem(o), o = (o.SetSelectCallback(this.gBg), this.vQa.push(o), o.CreateByResourceIdAsync("UiItem_TotalTopUpTogRoleTrial", this.GetItem(i)));
             t.push(o)
         }
         await Promise.all(t);

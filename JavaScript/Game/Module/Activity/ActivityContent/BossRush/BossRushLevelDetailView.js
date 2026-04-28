@@ -177,7 +177,7 @@ class TeamItem extends UiPanelBase_1.UiPanelBase {
         }
         var s = MultiTeamRoleSelectView_1.MultiTeamRoleData.Phrase("BossRushNormalRole", t),
             o = new Array,
-            h = (0 < i.length && (h = MultiTeamRoleSelectView_1.MultiTeamRoleData.Phrase("BossRushTrailRole", i), o.push(h)), o.push(s), MultiTeamRoleSelectView_1.MultiTeamRoleSelectData.Phrase(5, 3, this.CurrentTeamData.GetCurrentTeamMembers(), void 0, void 0, t => {
+            h = (0 < i.length && (h = MultiTeamRoleSelectView_1.MultiTeamRoleData.Phrase("BossRushTrailRole", i), o.push(h)), o.push(s), MultiTeamRoleSelectView_1.MultiTeamRoleSelectData.Phrase(5, 3, this.CurrentTeamData.GetCurrentTeamMembers(), void 0, void 0, (t, e) => {
                 for (let e = 0; e < t.length; e++) {
                     var i = t[e];
                     this.CurrentTeamData.SetIndexTeamMembers(e, i)

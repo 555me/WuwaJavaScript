@@ -42,13 +42,13 @@ class RewardSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemG
         let n = !0;
         switch (t.ItemDataType) {
             case 1: {
-                var m = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(o);
+                var s = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(o);
                 const d = {
                     Data: e,
                     Type: 2,
                     ItemConfigId: o,
-                    BottomTextId: m.Name,
-                    QualityId: m.QualityId,
+                    BottomTextId: s.Name,
+                    QualityId: s.QualityId,
                     TopRightTextId: a,
                     TopRightTextBgColor: r,
                     TopRightTextColor: i
@@ -57,23 +57,26 @@ class RewardSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemG
             }
             case 3: {
                 if (0 !== ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(o).ParentMonsterId) break;
-                var m = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(e.UniqueId),
-                    s = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e.UniqueId);
+                var s = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(e.UniqueId),
+                    m = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e.UniqueId);
                 const d = {
                     Data: e,
                     Type: 3,
-                    ItemConfigId: s.GetConfigId(!0),
-                    QualityId: s.GetQuality(),
+                    ItemConfigId: m.GetConfigId(!0),
+                    QualityId: m.GetQuality(),
                     TopRightTextId: a,
                     TopRightTextBgColor: r,
                     TopRightTextColor: i,
-                    FetterGroupId: s.GetFetterGroupId(),
-                    IsPhantomLock: m.GetIsLock(),
-                    IsPhantomDeprecate: m.GetIsDeprecated()
+                    FetterGroupId: m.GetFetterGroupId(),
+                    IsPhantomLock: s.GetIsLock(),
+                    IsPhantomDeprecate: s.GetIsDeprecated()
                 };
                 return void this.Apply(d)
             }
             case 21:
+            case 26:
+            case 25:
+            case 27:
                 n = !1
         }
         const d = {

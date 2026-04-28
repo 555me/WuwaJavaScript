@@ -12,13 +12,6 @@ const VideoResUpdate_1 = require("../../../Launcher/DiffPatch/Update/VideoResUpd
     LauncherStorageLib_1 = require("../../../Launcher/Util/LauncherStorageLib"),
     Log_1 = require("../../../Core/Common/Log");
 class ResourceDiffUpdaterFactory {
-    static async CreateLoginPrepareUpdaters() {
-        var e = [],
-            r = ControllerHolder_1.ControllerHolder.ResourceManagerController.GetCoreMapBlocks(),
-            a = (0 < r.length && (a = await this.CreateMapBlockUpdater("LoginPrepare_MapBlock", r, 100)) && e.push(a), ModelManager_1.ModelManager.QuestResourceModel.GetLoginQuestsMp4Ids()),
-            t = await this.CreateVideoUpdater("LoginPrepare_QuestVideo", 100, 6, a);
-        return e.push(t), [e, r, a]
-    }
     static async CreateCoreUpdaters() {
         var e = [],
             [r, a] = ResourceUpdateManager_1.ResourceDiffUpdaterManager.CheckCoreBlockAndVideo();
@@ -37,9 +30,9 @@ class ResourceDiffUpdaterFactory {
     static async CreateVideoUpdater(e, r, a, t) {
         VideoResUpdate_1.VideoResUpdate.ManifestInited || await VideoResUpdate_1.VideoResUpdate.AnalyzeVideoManifests();
         var o = VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdaterWithName(a, e),
-            i = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender(),
+            d = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender(),
             t = ModelManager_1.ModelManager.QuestResourceModel.FilterVideoByFinishedQuest(this.NXf(t)),
-            e = new VideoUpdateWrapper_1.VideoUpdateWrapper(e, r, a, o, t, i);
+            e = new VideoUpdateWrapper_1.VideoUpdateWrapper(e, r, a, o, t, d);
         return await e.Init(), e
     }
     static NXf(e) {
