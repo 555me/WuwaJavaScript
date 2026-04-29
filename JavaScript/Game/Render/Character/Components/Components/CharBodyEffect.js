@@ -21,7 +21,7 @@ class CharBodyEffect extends CharRenderBase_1.CharRenderBase {
             this.Entity && t !== this.Entity.Id || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 25, "BodyEffect OnSetActorVisible", ["Actor", this.GetRenderingComponent()?.GetCachedOwnerName()], ["Entity", this.Entity], ["visible", e]), this.ehr(e))
         }, this.yvi = () => {
             for (const t of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems())
-                if (t.IsControl() && t.EntityHandle?.Entity === this.Entity) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 25, "BodyEffect OnChangeTeam", ["Actor", this.GetRenderingComponent()?.GetCachedOwnerName()], ["Entity", this.Entity], ["visible", !0]));
+                if (t.IsControl() && t.EntityHandle?.Entity === this.Entity) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 25, "BodyEffect OnChangeTeam", ["Actor", this.GetRenderingComponent()?.GetCachedOwnerName()], ["Entity", this.Entity], ["visible", !0]), void this.ehr(!0);
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 25, "BodyEffect OnChangeTeam", ["Actor", this.GetRenderingComponent()?.GetCachedOwnerName()], ["Entity", this.Entity], ["visible", !1]), this.ehr(!1)
         }, this.xie = (t, e) => {
             t.Entity === this.Entity && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 25, "BodyEffect OnChangeRole", ["Actor", this.GetRenderingComponent()?.GetCachedOwnerName()], ["Entity", this.Entity], ["visible", !0])

@@ -47,7 +47,7 @@ class PinballBattlePauseView extends UiViewBase_1.UiViewBase {
                 LevelId: this.OpenParam.LevelId,
                 IsRestart: !0,
                 IfReturnToPinballMainView: !0
-            }, UiManager_1.UiManager.OpenView("PinballFormationView", i), t.ClearGame()) : t.Restart(), this.CloseMe()
+            }, UiManager_1.UiManager.OpenView("PinballFormationView", i), t.ClearGame(!0)) : t.Restart(), this.CloseMe()
         }
     }
     OnRegisterComponent() {

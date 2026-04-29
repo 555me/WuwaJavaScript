@@ -35,7 +35,7 @@ const UE = require("ue"),
     QUARTER_PI_DEGREE = 45;
 class BulletUtil {
     static GetTargetLocation(t, e, o) {
-        return 10 === o.BulletDataMain.Move.TrackTarget ? o.BulletInitParams.InitTargetLocation : o.Target?.Valid ? t.GetSocketLocation(e) : void 0
+        return 10 === o.BulletDataMain.Move.TrackTarget ? o.BulletInitParams.InitTargetLocation : t?.Valid ? t.GetSocketLocation(e) : void 0
     }
     static VictimInValid(t) {
         return !t?.Valid || this.DoesEntityContainsTag(t, 1008164187) || this.DoesEntityContainsTag(t, -208062360)

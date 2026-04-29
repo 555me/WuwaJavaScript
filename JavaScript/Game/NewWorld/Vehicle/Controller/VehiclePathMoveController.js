@@ -177,8 +177,8 @@ class VehiclePathMoveController extends ControllerBase_1.ControllerBase {
         t && !this.VehicleMoveDisableHandleMap.has(t) && (e = (t.GetComponent(262) ?? t.GetComponent(126)).Disable("VehiclePathMoveController.PreAddMoveTask"), this.VehicleMoveDisableHandleMap.set(t, e), (e = t.GetComponent(50)) && (e.IsSpecialMove = !0), e = t.GetComponent(252)) && (e.IsMovePath = !0)
     }
     static PostRemoveMoveTask(t) {
-        var e = t.VehicleEntity;
-        e && (this.VehicleMoveDisableHandleMap.delete(e), e.Valid) && (t.ActorComp.SimulatedVelocity.Reset(), t = this.VehicleMoveDisableHandleMap.get(e), (e.GetComponent(262) ?? e.GetComponent(126)).Enable(t, "VehiclePathMoveController.PostRemoveMoveTask"), (t = e.GetComponent(50)) && (t.IsSpecialMove = !1), t = e.GetComponent(252)) && (t.IsMovePath = !1)
+        var e, i = t.VehicleEntity;
+        i && (e = this.VehicleMoveDisableHandleMap.get(i), this.VehicleMoveDisableHandleMap.delete(i), i.Valid) && (t.ActorComp.SimulatedVelocity.Reset(), (i.GetComponent(262) ?? i.GetComponent(126)).Enable(e, "VehiclePathMoveController.PostRemoveMoveTask"), (t = i.GetComponent(50)) && (t.IsSpecialMove = !1), e = i.GetComponent(252)) && (e.IsMovePath = !1)
     }
     static PreUpdateTask(t, e) {
         e.ActorComp?.LastActorLocation.DeepCopy(e.ActorComp.ActorLocationProxy), e.ActorComp?.LastActorRotation.DeepCopy(e.ActorComp.ActorRotationProxy)
