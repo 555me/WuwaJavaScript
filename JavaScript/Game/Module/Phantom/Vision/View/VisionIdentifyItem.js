@@ -13,10 +13,10 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract"),
     LguiUtil_1 = require("../../../Util/LguiUtil"),
     VisionIntensifyView_1 = require("./VisionIntensifyView"),
-    NORMALCOLOR = "F9FFFFFF",
-    GREENCOLOR = "E0D799FF",
-    WHITECOLOR = "E5F8F8FF",
-    GRAYCOLOR = "E5F8F87F";
+    NORMALCOLOR = "F9FFFFCC",
+    GREENCOLOR = "F7EBA6FF",
+    WHITECOLOR = "F9FFFFCC",
+    GRAYCOLOR = "F9FFFF66";
 class VisionIdentifyItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.THi = "", this.$8i = void 0, this.bPe = void 0, this.DHi = void 0, this.oMt = void 0, this.C0t = void 0, this.nqe = () => {
@@ -40,11 +40,11 @@ class VisionIdentifyItem extends GridProxyAbstract_1.GridProxyAbstract {
             [3, UE.UIItem],
             [4, UE.UIText],
             [5, UE.UIButtonComponent],
-            [6, UE.UITextTransition],
-            [7, UE.UISpriteTransition],
-            [8, UE.UITextTransition],
+            [6, UE.UIItem],
+            [7, UE.UIItem],
+            [8, UE.UIItem],
             [9, UE.UIItem],
-            [10, UE.UISpriteTransition]
+            [10, UE.UIItem]
         ], this.BtnBindInfo = [
             [5, this.nqe]
         ]
@@ -59,11 +59,11 @@ class VisionIdentifyItem extends GridProxyAbstract_1.GridProxyAbstract {
             this.DHi?.SetResult()
         }, e + i), await this.DHi.Promise;
         e = this.$8i;
-        e && (this.RHi(e), this.UHi(e), this.AHi(e), this.PHi(e), this.qwt(e), this.xHi(e), this.Yo_(this.C0t))
+        e && (this.UHi(e), this.AHi(e), this.PHi(e), this.qwt(e), this.xHi(e), this.Yo_(this.C0t), this.RHi(e))
     }
     Update(e, i) {
         var t = (this.C0t = e).Data;
-        this.THi = i, this.oMt = e.CurrentVisionData, this.$8i = t, e.IfPreCache || (this.RHi(t), this.UHi(t), this.AHi(t), this.PHi(t), this.qwt(t), this.xHi(t), this.Yo_(e))
+        this.THi = i, this.oMt = e.CurrentVisionData, this.$8i = t, e.IfPreCache || (this.UHi(t), this.AHi(t), this.PHi(t), this.qwt(t), this.xHi(t), this.Yo_(e), this.RHi(t))
     }
     PHi(e) {
         e = 1 === e.SlotState && this.zDu();
@@ -79,14 +79,17 @@ class VisionIdentifyItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     RHi(e) {
         e = UE.Color.FromHex(this.Rh(e));
-        this.GetText(0).SetColor(e), this.GetItem(2).SetColor(e)
+        this.GetText(0).SetColor(e), this.GetText(1).SetColor(e), this.GetItem(2).SetColor(e)
     }
     xHi(e) {
         var e = UE.Color.FromHex(this.Rh(e)),
-            i = this.GetUiSpriteTransition(7).TransitionInfo,
-            i = (i.HighlightedTransition.Color = e, i.NormalTransition.Color = e, i.DisabledTransition.Color = e, this.GetUITextTransition(8).TransitionInfo),
-            i = (i.HighlightedTransition.FontColor = e, i.DisabledTransition.FontColor = e, i.NormalTransition.FontColor = e, this.GetUiSpriteTransition(10).TransitionInfo);
-        i.HighlightedTransition.Color = e, i.DisabledTransition.Color = e, i.NormalTransition.Color = e
+            i = this.GetItem(7),
+            t = i.GetOwner().GetComponentByClass(UE.UISpriteTransition.StaticClass()).TransitionInfo,
+            t = (t.HighlightedTransition.Color = e, t.NormalTransition.Color = e, t.DisabledTransition.Color = e, i.SetColor(e), this.GetItem(8)),
+            i = t.GetOwner().GetComponentByClass(UE.UITextTransition.StaticClass()).TransitionInfo,
+            i = (i.HighlightedTransition.FontColor = e, i.DisabledTransition.FontColor = e, i.NormalTransition.FontColor = e, t.SetColor(e), this.GetItem(10)),
+            t = i.GetOwner().GetComponentByClass(UE.UISpriteTransition.StaticClass()).TransitionInfo;
+        t.HighlightedTransition.Color = e, t.DisabledTransition.Color = e, t.NormalTransition.Color = e, i.SetColor(e)
     }
     UHi(e) {
         var i = 1 === ModelManager_1.ModelManager.PhantomBattleModel.GetVisionLevelUpIdentify(),

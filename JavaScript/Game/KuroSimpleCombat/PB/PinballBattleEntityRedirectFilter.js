@@ -61,9 +61,9 @@ class PinballBattleEntityRedirectFilter extends KscSubControllerBase_1.KscEntity
             (e = e || PinballBattleEntityRedirectFilter.TYc.Create()).Uid = r.Uid, e.CombatId = r.CombatId, e.PropertyId = r.PropertyId, e.AssetPath = r.AssetPath, e.SplineId = r.SplineId, e.BuffIdLayers = r.BuffIdLayers, e.AttributeMap = r.AttributeMap, this.IYc.set(r.Uid, e)
         }
         let s = void 0;
-        r.SplineId && (s = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(r.SplineId, r.Uid, 2)), 850001 === n.EntityType && (a = ConfigManager_1.ConfigManager.PinballConfig.GetPinballMonsterConfigById(n.ConfigId), r.PropertyId = a.Prop, t = KscUtil_1.KscUtil.ToBuffParam(a.InitBuffs), r.BuffIdLayers ? Object.assign(r.BuffIdLayers, t) : r.BuffIdLayers = t, r.AttributeMap || (r.AttributeMap = {}), (t = o.GetModel().PinballMonsterAttrConfigs.get(a.Prop)) && t.forEach((e, t) => {
+        r.SplineId && (s = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(r.SplineId, r.Uid, 2)), 850001 === n.EntityType ? (a = ConfigManager_1.ConfigManager.PinballConfig.GetPinballMonsterConfigById(n.ConfigId), r.PropertyId = a.Prop, t = KscUtil_1.KscUtil.ToBuffParam(a.InitBuffs), r.BuffIdLayers ? Object.assign(r.BuffIdLayers, t) : r.BuffIdLayers = t, r.AttributeMap || (r.AttributeMap = {}), (t = o.GetModel().PinballMonsterAttrConfigs.get(a.Prop)) && t.forEach((e, t) => {
             r.AttributeMap[t] = e
-        }), a = o.GetModel().MonsterAttrRate, r.AttributeMap[2] *= a.get(3) ?? 1, r.AttributeMap[13] = r.AttributeMap[2], r.AttributeMap[3] *= r.AttributeMap[2], r.AttributeMap[7] *= a.get(7) ?? 1, r.AttributeMap[10] *= a.get(10) ?? 1, l.IsFirstWaveMonsterDataAllReceived || l.FirstWaveMonsterCreatureId.add(i)), void 0 !== n.AssetPath && (t = ResourceSystem_1.ResourceSystem.Load(n.AssetPath, UE.KSC_DA_Shape2D_Entity, "PinballBattle")) && t.IsA(UE.KSC_DA_Shape2D_Entity.StaticClass()) && (a = t.SceneComp) && (t = a.Pivot, a = new UE.VectorDouble(t.X, t.Y, 0), t = e.TransformVector(a), a = e.GetLocation(), a = new UE.VectorDouble(a.X + t.X, a.Y + t.Y, a.Z - t.Z), e.SetTranslation(a)), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.AsyncAddEntity({
+        }), a = o.GetModel().MonsterAttrRate, r.AttributeMap[2] *= a.get(3) ?? 1, r.AttributeMap[13] = r.AttributeMap[2], r.AttributeMap[3] *= r.AttributeMap[2], r.AttributeMap[7] *= a.get(7) ?? 1, r.AttributeMap[10] *= a.get(10) ?? 1, l.FirstWaveMonsterTracker.Add(i)) : 850002 === n.EntityType && l.CurWaveMachineTracker.Add(i), void 0 !== n.AssetPath && (t = ResourceSystem_1.ResourceSystem.Load(n.AssetPath, UE.KSC_DA_Shape2D_Entity, "PinballBattle")) && t.IsA(UE.KSC_DA_Shape2D_Entity.StaticClass()) && (a = t.SceneComp) && (t = a.Pivot, a = new UE.VectorDouble(t.X, t.Y, 0), t = e.TransformVector(a), a = e.GetLocation(), a = new UE.VectorDouble(a.X + t.X, a.Y + t.Y, a.Z - t.Z), e.SetTranslation(a)), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.AsyncAddEntity({
             CreatureId: r.Uid,
             SimpleCombatId: r.CombatId,
             AssetPath: r.AssetPath,
@@ -76,7 +76,7 @@ class PinballBattleEntityRedirectFilter extends KscSubControllerBase_1.KscEntity
             RenderActor: void 0,
             FinishCallback: e => {
                 var t;
-                i === r.Uid && (e.IsA(UE.KSC_Shape2D_Entity_Bar.StaticClass()) ? o.OnAddKscBar(e) : e.IsA(UE.KSC_Shape2D_Entity_Enemy.StaticClass()) && (4 === e.DaEntity_?.EntityType && (t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballMonsterConfigById(n.ConfigId), ActivityControllerHolder_1.ActivityControllerHolder.PinballController?.ShowBossTips(t.MonsterType), o.BindBossSkillStateChangeDelegate(e)), l.FirstWaveMonsterCreatureId.delete(i), 0 === l.FirstWaveMonsterCreatureId.size) && l.IsFirstWaveMonsterDataAllReceived && (l.ResetFirstWaveMonsterData(), o.FirstStartLaunch()))
+                i === r.Uid && (e.IsA(UE.KSC_Shape2D_Entity_Bar.StaticClass()) ? (o.OnAddKscBar(e), l.CurWaveMachineTracker.Complete(i, e)) : e.IsA(UE.KSC_Shape2D_Entity_Enemy.StaticClass()) ? (4 === e.DaEntity_?.EntityType && (t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballMonsterConfigById(n.ConfigId), ActivityControllerHolder_1.ActivityControllerHolder.PinballController?.ShowBossTips(t.MonsterType), o.BindBossSkillStateChangeDelegate(e)), l.FirstWaveMonsterTracker.Complete(i, e), (t = e.GetComponentByClass(UE.SpineSkeletonAnimationComponent.StaticClass())) && t.IsValid() && t.SetTimeScale(1), 4 !== e.DaEntity_?.EntityType && 3 !== e.DaEntity_?.EntityType || (t = e.DaEntity_.Anim) && t.IsValid() && t.RemoveOnDeathAnimComplete && o.BindMonsterLifeChangeDelegate(e), o.SetSpineCompTickEnabled(e, !0)) : e.IsA(UE.KSC_Shape2D_Entity_Machine.StaticClass()) && (o.SetSpineCompTickEnabled(e, !0), l.CurWaveMachineTracker.Complete(i, e)))
             }
         })
     }
@@ -88,12 +88,25 @@ class PinballBattleEntityRedirectFilter extends KscSubControllerBase_1.KscEntity
         var r = this.IYc.get(e.Uid);
         r && (this.IYc.delete(e.Uid), PinballBattleEntityRedirectFilter.TYc.Put(r), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.RemoveEntityByReasonType(e.Uid, t), r.SplineId) && ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(r.SplineId, e.Uid, 2)
     }
+    Y0p(e, t) {
+        e = e.GetKscEntityHandle(t)?.KscEntity;
+        return !0 === e?.IsA(UE.KSC_Shape2D_Entity_Bar.StaticClass()) || !0 === e?.IsA(UE.KSC_Shape2D_Entity_Player.StaticClass()) || !0 === e?.IsA(UE.KSC_Shape2D_Entity_TeamPlayer.StaticClass())
+    }
     Reset() {
         ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.GetSubModel(3).GetAllEntities(this.JNu);
         for (const e of this.JNu) this.TryRemoveEntity(e.Uid);
         this.JNu.length = 0, PinballBattleEntityModel_1.PinballBattleEntityModelBuilder.Clear(), super.Reset();
         for (const t of this.IYc.values()) PinballBattleEntityRedirectFilter.TYc.Put(t);
         this.IYc.clear(), PinballBattleEntityRedirectFilter.TYc.Clear(), this.Bed.length = 0
+    }
+    PreReset() {
+        var e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.GetSubModel(3);
+        e.GetAllEntities(this.JNu);
+        for (const o of this.JNu) this.Y0p(e, o.Uid) || this.TryRemoveEntity(o.Uid);
+        this.JNu.length = 0;
+        var t, r, i = [];
+        for ([t, r] of this.IYc) this.Y0p(e, t) || (PinballBattleEntityRedirectFilter.TYc.Put(r), i.push(t));
+        for (const l of i) this.IYc.delete(l)
     }
     FillUpModelInfo(e) {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(e.TemplateId);

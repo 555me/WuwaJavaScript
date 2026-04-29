@@ -37,7 +37,7 @@ class Cursor {
         Cursor.Jxo.Set(i.X + Cursor.zxo * t.X, 0, i.Z + Cursor.Zxo * t.Y), Cursor.ewo.DeepCopy(Cursor.Jxo), Cursor.kRe.DeepCopy(Cursor.Jxo), Cursor.cie.DeepCopy(Cursor.wop), Cursor.cie.Pitch += Cursor.g11, this.bop = Cursor.g11, this.Lop = 0, this.qxo.GetOwner().D_K2_SetActorLocationAndRotation(Cursor.Jxo.ToUeVector(), Cursor.cie.ToUeRotator(), !1, void 0, !1)
     }
     vX1() {
-        this.qxo && (UiManager_1.UiManager.IsViewOpen("VideoView") || UiManager_1.UiManager.IsViewOpen("NetWorkConfirmBoxView") || UiManager_1.UiManager.IsViewOpen("SubPackageDownLoadView") ? this.pX1 && (this.qxo.SetUIParent(UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Mask)), this.pX1 = !1) : this.pX1 || (this.qxo.SetUIParent(UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Float)), this.pX1 = !0))
+        this.qxo && (UiManager_1.UiManager.IsViewOpen("VideoView") || UiManager_1.UiManager.IsViewOpen("NetWorkConfirmBoxView") || UiManager_1.UiManager.IsViewOpen("SubPackageDownLoadView") || UiManager_1.UiManager.IsViewOpen("SubPackageDownLoadFreeSpaceTipsView") || UiManager_1.UiManager.IsViewOpen("SubPackageDownLoadMobileClearPopView") ? this.pX1 && (this.qxo.SetUIParent(UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Mask)), this.pX1 = !1) : this.pX1 || (this.qxo.SetUIParent(UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Float)), this.pX1 = !0))
     }
     SetFollowItem(i) {
         this.Nxo = i, this.Gxo = i?.RootUIComp, this.kxo = 0, this.jxo = 0, Cursor.C2n = 0, Cursor.g2n = 0, i ? (this.Fxo = !0, this.Vxo = i.Cursor.Switch, this.two(), this.TrySetUseItemUiActive(!0), this.iwo()) : this.TrySetUseItemUiActive(!1), this.vX1()

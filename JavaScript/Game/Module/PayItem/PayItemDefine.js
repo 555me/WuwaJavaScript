@@ -51,6 +51,13 @@ class PayItemData {
     GetIfShowTotalTopUpScore() {
         return 0 < (ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.GetRechargeItemScore(this.PayItemId) ?? 0)
     }
+    GetQuality() {
+        var t;
+        return 0 < this.ShopItemQuality ? this.ShopItemQuality : (t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.ItemId)) ? t.QualityId : 0
+    }
+    GetQualityType() {
+        return 0 < this.ShopItemQuality ? 1 : 0
+    }
 }
 exports.PayItemData = PayItemData;
 //# sourceMappingURL=PayItemDefine.js.map

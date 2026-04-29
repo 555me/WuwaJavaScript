@@ -233,6 +233,7 @@ const Log_1 = require("../Common/Log"),
         BP_MotorAssistInputConfig_C: ["/Game/Aki/Character/Vehicle/Motor/Data/BP_MotorAssistInputConfig.BP_MotorAssistInputConfig_C", 1],
         BP_SpecialTagConfig_C: ["/Game/Aki/Character/Role/Common/Data/Structure/BP_SpecialTagConfig.BP_SpecialTagConfig_C", 1],
         BP_SplineClimbConfig_C: ["/Game/Aki/Data/Level/SplineClimb/BP_SplineClimbConfig.BP_SplineClimbConfig_C", 0],
+        BP_SplineMoveConfig_C: ["/Game/Aki/Data/Fight/AssestStruct/BP_SplineMoveConfig.BP_SplineMoveConfig_C", 0],
         TsUiHomeHelper_C: ["/Game/Aki/TypeScript/Game/Module/UiComponent/UiHomeButton/TsUiHomeHelper.TsUiHomeHelper_C", 0],
         BP_RoleSwingConfig_C: ["/Game/Aki/Data/Level/Swing/BP_RoleSwingConfig.BP_RoleSwingConfig_C", 1],
         BP_CharacterSwingConfig_C: ["/Game/Aki/Data/Level/Swing/BP_CharacterSwingConfig.BP_CharacterSwingConfig_C", 1],
@@ -264,7 +265,7 @@ const Log_1 = require("../Common/Log"),
         BP_MotorExtraComponent_C: ["/Game/Aki/Character/Vehicle/Motor/Diy/HeadLight/Common/Component/BP_MotorExtraComponent.BP_MotorExtraComponent_C", 0],
         PD_MotorExtraComponentData_C: ["/Game/Aki/Render/RuntimeBP/Character/Npc/PD_MotorExtraComponentData.PD_MotorExtraComponentData_C", 0],
         BP_QiuQian_C: ["/Game/Aki/Render/RuntimeBP/SwingInteraction/BP_QiuQian.BP_QiuQian_C", 2],
-        BP_InteractFoliageActor_C: ["/Game/Aki/Render/RuntimeBP/Scene/InteractFoliage/Blueprint/BP_InteractFoliageActor.BP_InteractFoliageActor_C", 2]
+        BP_InteractFoliageActor_Base_C: ["/Game/Aki/Render/RuntimeBP/Scene/InteractFoliage/Blueprint/BP_InteractFoliageActor_Base.BP_InteractFoliageActor_Base_C", 2]
     },
     structDefined = {
         SModelConfig: ["/Game/Aki/Data/Entity/Struct/SModelConfig.SModelConfig", 0],

@@ -53,32 +53,31 @@ class PinballMonsterDetailView extends UiViewBase_1.UiViewBase {
         this.UiViewSequence?.PlayOrReplaySequenceByName("Switch01")
     }
     UpdateGridDataList() {
-        var i = ModelManager_1.ModelManager.PinballModel.CollectMonsterIdsByLevel(this.LevelId),
+        var i = ModelManager_1.ModelManager.PinballModel.CollectMonsterTypesByLevel(this.LevelId),
             t = this.SelectedGridData?.Data.ItemData.Id ?? 0;
         for (const l of i) {
-            var e = ConfigManager_1.ConfigManager.PinballConfig.GetPinballMonsterConfigById(l).MonsterType,
-                s = ConfigManager_1.ConfigManager.PinballConfig.GetPinballMonsterTypeConfigById(e).RiskType;
-            this.TitleDataMap.has(s) || (h = ConfigManager_1.ConfigManager.PinballConfig.GetPinballMonsterRiskTypeConfigById(s), h = new PinballMonsterRiskTypeTitleItem_1.PinballMonsterRiskTypeTitleGridData(h), this.TitleDataMap.set(s, h));
-            let i = this.MonsterDataMap.get(s);
-            i || (i = [], this.MonsterDataMap.set(s, i));
-            var h = {
+            var e = ConfigManager_1.ConfigManager.PinballConfig.GetPinballMonsterTypeConfigById(l).RiskType;
+            this.TitleDataMap.has(e) || (s = ConfigManager_1.ConfigManager.PinballConfig.GetPinballMonsterRiskTypeConfigById(e), s = new PinballMonsterRiskTypeTitleItem_1.PinballMonsterRiskTypeTitleGridData(s), this.TitleDataMap.set(e, s));
+            let i = this.MonsterDataMap.get(e);
+            i || (i = [], this.MonsterDataMap.set(e, i));
+            var s = {
                     ItemData: {
                         Type: 3,
-                        Id: e
+                        Id: l
                     },
-                    IsSelected: e === t,
+                    IsSelected: l === t,
                     OnStateChangeDelegate: this.sXC
                 },
-                s = new PinballItemSyncMonsterGridView_1.PinballMonsterMultiTemplateGridData(h);
-            i.push(s)
+                e = new PinballItemSyncMonsterGridView_1.PinballMonsterMultiTemplateGridData(s);
+            i.push(e)
         }
-        for (const n of this.MonsterDataMap.values()) n.sort((i, t) => i.Data.ItemData.Id - t.Data.ItemData.Id);
+        for (const r of this.MonsterDataMap.values()) r.sort((i, t) => i.Data.ItemData.Id - t.Data.ItemData.Id);
         i = Array.from(this.TitleDataMap.keys());
         i.sort((i, t) => t - i);
-        for (const o of i) {
-            var a = this.MonsterDataMap.get(o),
-                r = this.TitleDataMap.get(o);
-            this.GridDataList.push(r), this.GridDataList.push(...a)
+        for (const n of i) {
+            var h = this.MonsterDataMap.get(n),
+                a = this.TitleDataMap.get(n);
+            this.GridDataList.push(a), this.GridDataList.push(...h)
         }
     }
     SetSelectedGridData(i) {

@@ -42,7 +42,7 @@ class PrepareCountDownItem extends CommonMarkItem_1.CommonMarkItem {
     }
     V_p(e, t) {
         var i, s = e.GeometricCenterMino;
-        if (e.GetMinoCoordInGrid(s.Coord.X, s.Coord.Y, t), !(2 < t.Y))
+        if (s && (e.GetMinoCoordInGrid(s.Coord.X, s.Coord.Y, t), !(2 < t.Y)))
             for ([, i] of e.GetMinos()) e.GetMinoCoordInGrid(i.Coord.X, i.Coord.Y, this.Ffp), this.Ffp.X === t.X && this.Ffp.Y > t.Y && (t.Y = this.Ffp.Y)
     }
     N_p(e) {

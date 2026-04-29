@@ -14,7 +14,7 @@ const UE = require("ue"),
     PayShopGoods_1 = require("../../PayShopData/PayShopGoods"),
     PayShopDefine_1 = require("../../PayShopDefine"),
     NORMALCOLOR = "F9FFFFFF",
-    REDCOLOR = "BA5C59FF";
+    REDCOLOR = "F55E66FF";
 class PayShopItemBaseSt {
     constructor() {
         this.Id = 0, this.Quality = 0, this.QualityType = 0, this.ItemId = 0, this.ItemCount = 0, this.ItemName = "", this.IsDirect = !1, this.PriceData = void 0, this.IfRechargeItem = !1, this.StageImage = "", this.ShowStageImage = "", this.OnceBuyLimitCount = 0, this.GachaAverageCount = void 0, this.GachaPrice = void 0, this.GetShopTipsText = void 0, this.GetIfNeedShowDownTipsText = void 0, this.GetDownTipsText = void 0, this.GetSpriteTextBgColor = void 0, this.GetTextTipsColor = void 0, this.RedDotExistFunc = void 0, this.GetDirectPriceTextFunc = void 0, this.xrr = ""
@@ -28,8 +28,7 @@ class PayShopItemBaseSt {
         this.RedDotExistFunc = () => t.GetIfNeedRemind(), this.xrr = LanguageSystem_1.LanguageSystem.PackageLanguage
     }
     PhrasePromPayItemData(t) {
-        var i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.ItemId);
-        this.Quality = i.QualityId, this.ItemId = t.ItemId, this.ItemCount = t.ItemCount, this.StageImage = t.StageImage, this.ItemName = t.GetPayItemShowName(), this.IsDirect = !0, this.Id = t.PayItemId, this.IsDirect && (this.GetDirectPriceTextFunc = () => t.GetDirectPriceText()), this.IfRechargeItem = !0, this.xrr = LanguageSystem_1.LanguageSystem.PackageLanguage, this.GachaAverageCount = () => t.GetGachaAverageCount();
+        this.Quality = t.GetQuality(), this.QualityType = t.GetQualityType(), this.ItemId = t.ItemId, this.ItemCount = t.ItemCount, this.StageImage = t.StageImage, this.ItemName = t.GetPayItemShowName(), this.IsDirect = !0, this.Id = t.PayItemId, this.IsDirect && (this.GetDirectPriceTextFunc = () => t.GetDirectPriceText()), this.IfRechargeItem = !0, this.xrr = LanguageSystem_1.LanguageSystem.PackageLanguage, this.GachaAverageCount = () => t.GetGachaAverageCount();
         this.GachaPrice = () => t.GetGachaAveragePriceText()
     }
 }

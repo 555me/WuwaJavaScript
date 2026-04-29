@@ -6,6 +6,7 @@ const UE = require("ue"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     RedDotController_1 = require("../../../../RedDot/RedDotController"),
     UiViewBase_1 = require("../../../../Ui/Base/UiViewBase"),
     PopupCaptionItem_1 = require("../../../../Ui/Common/PopupCaptionItem"),
@@ -17,7 +18,10 @@ const UE = require("ue"),
     CumulativeShopTaskItem_1 = require("./CumulativeShopTaskItem");
 class CumulativeShopTaskView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Ny1 = void 0, this.Vy1 = void 0, this.jy1 = void 0, this.lqe = void 0, this.Hy1 = 0, this.C5e = () => {
+        super(...arguments), this.Ny1 = void 0, this.Vy1 = void 0, this.jy1 = void 0, this.lqe = void 0, this.Hy1 = 0, this.itt = () => {
+            var e = CumulativeShopController_1.CumulativeShopController.GetCumulativeShopData();
+            void 0 !== e && e.CheckIfInOpenTime() || ControllerHolder_1.ControllerHolder.ActivityController.ShowActivityRefreshAndBackToBattleView()
+        }, this.C5e = () => {
             var e = new CumulativeShopTaskTabItem;
             return e.OnClickBack = this.$y1, e
         }, this.ou_ = () => {
@@ -30,13 +34,13 @@ class CumulativeShopTaskView extends UiViewBase_1.UiViewBase {
             var e = CumulativeShopController_1.CumulativeShopController.GetCumulativeShopData().GetTabTaskList(this.Hy1);
             this.Vy1.RefreshByData(e ?? []), this.Vy1.GetUiAnimController()?.Play()
         }, this.NT1 = () => {
-            const r = Array.from(CumulativeShopController_1.CumulativeShopController.GetCumulativeShopData().TaskTabMap.keys());
-            r.sort((e, t) => e - t), this.Ny1.RefreshByData(r, () => {
+            const s = Array.from(CumulativeShopController_1.CumulativeShopController.GetCumulativeShopData().TaskTabMap.keys());
+            s.sort((e, t) => e - t), this.Ny1.RefreshByData(s, () => {
                 var t = CumulativeShopController_1.CumulativeShopController.GetCumulativeShopData();
                 let i = !1;
-                for (let e = 0; e < r.length; e++) {
-                    var s = r[e];
-                    if (t.GetTaskTabRedDot(s)) {
+                for (let e = 0; e < s.length; e++) {
+                    var r = s[e];
+                    if (t.GetTaskTabRedDot(r)) {
                         this.Ny1.SelectGridProxy(e), this.Hy1 - 1 === e && this.Wy1(), i = !0;
                         break
                     }
@@ -66,10 +70,10 @@ class CumulativeShopTaskView extends UiViewBase_1.UiViewBase {
         CumulativeShopController_1.CumulativeShopController.ConsumptiveActivityInfoRequest()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CumulativeShopTaskRefresh, this.Wy1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CumulativeShopTaskViewDataRefresh, this.NT1)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CumulativeShopTaskRefresh, this.Wy1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CumulativeShopTaskViewDataRefresh, this.NT1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityUpdate, this.itt)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CumulativeShopTaskRefresh, this.Wy1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CumulativeShopTaskViewDataRefresh, this.NT1)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CumulativeShopTaskRefresh, this.Wy1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CumulativeShopTaskViewDataRefresh, this.NT1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityUpdate, this.itt)
     }
 }
 exports.CumulativeShopTaskView = CumulativeShopTaskView;

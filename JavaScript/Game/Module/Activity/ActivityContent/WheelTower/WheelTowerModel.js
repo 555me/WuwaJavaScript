@@ -149,7 +149,7 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
         let n = void 0,
             s = r[0].Id,
             o = 0;
-        0 < e && (n = this.GetBossInfoByRound(e - 1, t), s = n.Xif, o = MathUtils_1.MathUtils.GetRoundToNDecimalPlaces(100 - this.GetBossHpPercentage(n), 2));
+        0 < e && (n = this.GetBossInfoByRound(e - 1, t), s = n.Xif, o = MathUtils_1.MathUtils.GetRoundToNDecimalPlaces(this.GetBossHpPercentage(n), 2));
         var h = [];
         let a = -1,
             l = -1,

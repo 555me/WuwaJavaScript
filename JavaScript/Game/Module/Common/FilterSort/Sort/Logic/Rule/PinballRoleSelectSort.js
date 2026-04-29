@@ -5,19 +5,23 @@ Object.defineProperty(exports, "__esModule", {
 const CommonSort_1 = require("./CommonSort");
 class PinballRoleSelectSort extends CommonSort_1.CommonSort {
     constructor() {
-        super(...arguments), this.iRt = (t, e, o) => {
-            t = t.RoleData.GetId(), e = e.RoleData.GetId();
-            return t !== e ? (t - e) * (o ? 1 : -1) : 0
-        }, this.oRt = (t, e, o) => {
-            t = t.RoleData.GetLevel(), e = e.RoleData.GetLevel();
-            return t !== e ? (t - e) * (o ? 1 : -1) : 0
-        }, this.zjC = (t, e, o) => {
+        super(...arguments), this.iRt = (t, r, s) => {
+            t = t.RoleData.GetId(), r = r.RoleData.GetId();
+            return t !== r ? (t - r) * (s ? 1 : -1) : 0
+        }, this.oRt = (t, r, s) => {
+            t = t.RoleData.GetLevel(), r = r.RoleData.GetLevel();
+            return t !== r ? (r - t) * (s ? 1 : -1) : 0
+        }, this.zjC = (t, r, s) => {
             t = t.RoleData.IsLocked();
-            return t !== e.RoleData.IsLocked() ? t ? 1 : -1 : 0
+            return t !== r.RoleData.IsLocked() ? t ? 1 : -1 : 0
+        }, this.Fpp = (t, r, s) => {
+            var e = 0 <= t.FormationIndex,
+                o = 0 <= r.FormationIndex;
+            return e != o ? e ? -1 : 1 : e && o ? t.FormationIndex - r.FormationIndex : 0
         }
     }
     OnInitSortMap() {
-        this.SortMap.set(1, this.iRt), this.SortMap.set(2, this.oRt), this.SortMap.set(3, this.zjC)
+        this.SortMap.set(1, this.iRt), this.SortMap.set(2, this.oRt), this.SortMap.set(3, this.zjC), this.SortMap.set(4, this.Fpp)
     }
 }
 exports.PinballRoleSelectSort = PinballRoleSelectSort;

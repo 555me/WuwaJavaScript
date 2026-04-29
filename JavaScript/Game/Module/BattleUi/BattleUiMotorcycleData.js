@@ -29,7 +29,9 @@ class BattleUiMotorcycleData {
         }, this.P_g = (t, i) => {
             this.w_g = i, this.SetHudVisible(!this.w_g, "HideHudTag")
         }, this.OnFlyTagChanged = (t, i) => {
-            !i && Info_1.Info.IsInGamepad() && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshInputData, "摩托车退出滑翔状态(手柄)", 2), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiMotorcycleFlyStrengthStateChanged, t, i)
+            !i && Info_1.Info.IsInGamepad() && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshInputData, "摩托车退出滑翔状态(手柄)", 2), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiMotorcycleFlyTagChanged, t, i)
+        }, this.OnMotorcycleTagChanged = (t, i) => {
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiMotorcycleFlyTagChanged, t, i)
         }, this.OnMotorcycleCannonTagChanged = (t, i) => {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiMotorcycleCannonTagChanged, t, i)
         }, this.IsMotorSoaring = !1, this._zf = (t, i) => {
@@ -57,7 +59,7 @@ class BattleUiMotorcycleData {
     EnterVehicle(t) {
         if (this.MotorcycleEntityId = t.VehicleEntity?.Id ?? 0, this.MotorcycleEntityHandle = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.MotorcycleEntityId), this.MotorcycleEntityHandle?.Valid && (this.MotorcycleTagComponent = this.MotorcycleEntityHandle.Entity.GetComponent(220)), this.H6f = ActivityControllerHolder_1.ActivityControllerHolder.MotorParkourController?.CheckInMotorParkourDungeon() ?? !1, this.MotorcycleTagComponent) {
             for (const i of nitrogenTagIds) this.mdt(this.MotorcycleTagComponent, i, this.$6f);
-            this.H6f && this.mdt(this.MotorcycleTagComponent, parkourTagId, this.Q6f), this.mdt(this.MotorcycleTagComponent, firstPersonTagId, this.e9f), this.mdt(this.MotorcycleTagComponent, hideHudTag, this.P_g), this.mdt(this.MotorcycleTagComponent, -1809415382, this.OnFlyTagChanged), this.mdt(this.MotorcycleTagComponent, 464309691, this.OnMotorcycleCannonTagChanged)
+            this.H6f && this.mdt(this.MotorcycleTagComponent, parkourTagId, this.Q6f), this.mdt(this.MotorcycleTagComponent, firstPersonTagId, this.e9f), this.mdt(this.MotorcycleTagComponent, hideHudTag, this.P_g), this.mdt(this.MotorcycleTagComponent, -1809415382, this.OnFlyTagChanged), this.mdt(this.MotorcycleTagComponent, -1330336472, this.OnMotorcycleTagChanged), this.mdt(this.MotorcycleTagComponent, 464309691, this.OnMotorcycleCannonTagChanged)
         }
         this.IsDriving = !0, this.R$C(t)
     }
@@ -136,7 +138,7 @@ class BattleUiMotorcycleData {
         t?.Valid && (EventSystem_1.EventSystem.AddWithTarget(t.Entity, EventDefine_1.EEventName.MotorSubStateModeChange, this._zf), t = t.Entity.GetComponent(268).MotorSubState, this.IsMotorSoaring = 5 === t)
     }
     L$C(t) {
-        this.IsMotorSoaring = !1, t && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t.VehicleEntity?.Id ?? 0))?.Valid && EventSystem_1.EventSystem.RemoveWithTarget(t.Entity, EventDefine_1.EEventName.MotorSubStateModeChange, this._zf)
+        this.IsMotorSoaring = !1, t && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t.VehicleEntity?.Id ?? 0))?.Valid && EventSystem_1.EventSystem.HasWithTarget(t.Entity, EventDefine_1.EEventName.MotorSubStateModeChange, this._zf) && EventSystem_1.EventSystem.RemoveWithTarget(t.Entity, EventDefine_1.EEventName.MotorSubStateModeChange, this._zf)
     }
 }(exports.BattleUiMotorcycleData = BattleUiMotorcycleData).jXe = Stats_1.Stat.Create("BattleUiMotorcycleDataNextTick");
 //# sourceMappingURL=BattleUiMotorcycleData.js.map

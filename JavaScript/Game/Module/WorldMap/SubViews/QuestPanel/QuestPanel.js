@@ -64,7 +64,7 @@ class QuestPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayoutA
             t = e.GetQuest(this.FRe),
             i = e.GetQuestName(this.FRe),
             r = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(this.u2o?.InstanceDungeonId ?? 0),
-            r = e.GetQuestConfig(r?.RelatedQuestId ?? 0);
+            r = r?.RelatedQuestId ? e.GetQuestConfig(r.RelatedQuestId) : void 0;
         t && i ? (this.GetText(1).SetText(i), this.GetText(4).SetText(e.GetQuestDetails(this.FRe))) : r ? (this.GetText(1).ShowTextNew(r.TidName), this.GetText(4).ShowTextNew(r.TidDesc)) : (this.GetText(1).SetText(e.GetQuestNameFromConfig(this.FRe)), this.GetText(4).SetText(e.GetQuestDetailsFromConfig(this.FRe))), 0 === this.Z2o ? this.eFo.SetUiActive(!1) : (this.eFo.SetUiActive(!0), this.oFo(this.FRe, this.Z2o), this.rso())
     }
     oFo(e, t) {

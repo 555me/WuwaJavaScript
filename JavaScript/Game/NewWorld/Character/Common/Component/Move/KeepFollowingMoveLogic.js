@@ -16,6 +16,7 @@ const UE = require("ue"),
     TraceElementCommon_1 = require("../../../../../../Core/Utils/TraceElementCommon"),
     IComponent_1 = require("../../../../../../UniverseEditor/Interface/IComponent"),
     AiContollerLibrary_1 = require("../../../../../AI/Controller/AiContollerLibrary"),
+    Global_1 = require("../../../../../Global"),
     GlobalData_1 = require("../../../../../GlobalData"),
     ModelManager_1 = require("../../../../../Manager/ModelManager"),
     BattleUiDefine_1 = require("../../../../../Module/BattleUi/BattleUiDefine"),
@@ -115,7 +116,10 @@ class KeepFollowingMoveLogic {
         this.aO1 = t === Protocol_1.Aki.Protocol.kks.Proto_Player || t === Protocol_1.Aki.Protocol.kks.Proto_Npc, this.CapsuleHeight = 2 * (this.Hte.ScaledHalfHeight - this.Hte.ScaledRadius)
     }
     UpdateMove(t) {
-        this.j5u && (this.$5u && !this.W5u ? this.MoveEnd(1) : (this.aO1 && (this.fKu < 0 ? (this.Gce?.MoveController.PushMoveInfo(), this.fKu = ASYNC_INTERVAL) : this.fKu -= t * Math.max(1, this.J5u * ASYNC_RATIO)), this.W5u && this.i6u(t), this.s9g?.SplineId && this.h9g(t), this.Gad(t)))
+        this.j5u && (this.$5u && !this.W5u ? this.MoveEnd(1) : this.J0p() ? (this.aO1 && (this.fKu < 0 ? (this.Gce?.MoveController.PushMoveInfo(), this.fKu = ASYNC_INTERVAL) : this.fKu -= t * Math.max(1, this.J5u * ASYNC_RATIO)), this.W5u && this.i6u(t), this.s9g?.SplineId && this.h9g(t), this.Gad(t)) : this.o6u())
+    }
+    J0p() {
+        return !!this.H5u && (!!this.H5u.Leader?.Active || (this.H5u.Leader = Global_1.Global.BaseCharacter?.CharacterActorComponent, this.H5u.Leader?.Active ?? !1))
     }
     IsMoving() {
         return this.j5u

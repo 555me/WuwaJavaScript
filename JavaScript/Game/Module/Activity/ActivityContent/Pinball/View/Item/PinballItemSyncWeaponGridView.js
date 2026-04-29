@@ -36,9 +36,12 @@ class PinballItemSyncWeaponGridView extends PinballItemView_1.PinballItemView {
                 IsUnavailable: !e.CanEquip,
                 RoleId: t.RoleId,
                 IsLocked: t.GetIsLock(),
-                IsRecommendedWeapon: t.Id === ModelManager_1.ModelManager.PinballModel.ActivityData.GetRoleWeaponMaxQualityWeaponId(e.RoleId)
+                IsRecommendedWeapon: e.CanEquip && this.D0p(t, e.RoleId)
             });
         this.fHC(t)
+    }
+    D0p(e, t) {
+        return 0 === e.RoleId && (t = ModelManager_1.ModelManager.PinballModel.ActivityData.GetRoleWeaponMaxQuality(t), e.Quality === t)
     }
     fHC(e) {
         var t = new UiAsyncTask_1.UiAsyncTask("PinballItemSyncWeaponGridView.Apply", async () => {

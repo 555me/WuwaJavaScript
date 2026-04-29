@@ -318,7 +318,7 @@ class CommonActivityView extends UiViewBase_1.UiViewBase {
                 s = s.GetActivityResource(t);
             this.H41 && (e.SetOpenParam(this.H41), this.H41 = void 0), e.SetData(t), await e.CreateByPathAsync(s, h)
         }
-        this.k4e === t.Id && (await this.WNe(t), this.s5e && (this.s5e.SetActive(!1), this.xpm.Put(this.s5e)), this.lqe.SetCurrencyItemVisible(!1), this.s5e = e, await Promise.all([this.s5e.BeforeShowSelfAsync(), this.ggp(t.Id)]), this.s5e.RefreshView(), this.GetTexture(5).SetUIActive(!0), this.s5e.SetActive(!0), i && (this.UiViewSequence.HasSequenceNameInPlaying("Switch") ? this.UiViewSequence.ReplaySequence("Switch") : this.UiViewSequence.PlaySequence("Switch")), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectActivityAndSubViewReady, this.k4e))
+        this.k4e === t.Id && (await this.WNe(t), this.s5e && (this.s5e.SetActive(!1), this.xpm.Put(this.s5e)), this.lqe.SetCurrencyItemVisible(!1), this.s5e = e, await Promise.all([this.s5e.BeforeShowSelfAsync(), this.ggp(t.Id)]), this.s5e.RefreshView(), this.GetTexture(5).SetUIActive(!0), this.s5e.SetActive(!0), i && (this.UiViewSequence.HasSequenceNameInPlaying("Switch") ? this.UiViewSequence.ReplaySequence("Switch") : this.UiViewSequence.PlaySequence("Switch")), this.GetItem(8).SetUIActive(!0), this.GetItem(9).SetUIActive(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectActivityAndSubViewReady, this.k4e))
     }
     RefreshTabIcon() {
         var t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.k4e).LocalConfig,

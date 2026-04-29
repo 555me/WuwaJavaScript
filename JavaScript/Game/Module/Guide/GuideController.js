@@ -47,9 +47,10 @@ class GuideController extends UiControllerBase_1.UiControllerBase {
         var o = ModelManager_1.ModelManager.GuideModel.TryGetGuideGroup(e);
         ModelManager_1.ModelManager.GuideModel.IsGmInvoke = !1, o ? (o.IsFake = t) ? 0 !== o.StateMachine.CurrentState ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "(GM)引导组  正在执行中, 不再重复执行", ["group.Id", o.Id]) : o.SwitchState(2) : GuideController.TryStartGuide(e) : Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "引导组  数据创建失败！", ["groupId", e])
     }
-    static FinishGuide(t, e) {
-        e ? GuideController.RJt(t) : ((e = Protocol_1.Aki.Protocol.uos.create()).S9n = t, Net_1.Net.Call(19558, e, e => {
-            e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "引导请求服务端完成失败", ["组Id", t]), GuideController.RJt(t)
+    static FinishGuide(o, e) {
+        e ? GuideController.RJt(o) : ((e = Protocol_1.Aki.Protocol.uos.create()).S9n = o, Net_1.Net.Call(19558, e, e => {
+            var t;
+            e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (t = e?.Q4n, e = void 0 === e, Log_1.Log.CheckError()) && Log_1.Log.Error("Guide", 16, "引导请求服务端完成失败", ["组Id", o], ["errorCode", t], ["responseNull", e]), GuideController.RJt(o)
         }))
     }
     static GmCleanGuideData() {

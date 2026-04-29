@@ -382,7 +382,7 @@ let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = cl
         this.hrC = this.Lo?.Control, this.c$l = (0, puerts_1.toManualReleaseDelegate)(this.grC), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.Nmn)
     }
     arC() {
-        (0, puerts_1.releaseManualReleaseDelegate)(this.grC), this.c$l = void 0, EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.Nmn), this.d1n("[SceneItemProgressControlComponent.OnEndByMatchTargetChargingDevice] 状态变为完成, 停止进度控制")
+        (0, puerts_1.releaseManualReleaseDelegate)(this.grC), this.c$l = void 0, EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.Nmn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.Nmn), this.d1n("[SceneItemProgressControlComponent.OnEndByMatchTargetChargingDevice] 状态变为完成, 停止进度控制")
     }
     WYr(t, e = []) {
         if (!this.mWi) {

@@ -104,10 +104,10 @@ class VillageInfrMainView extends UiViewBase_1.UiViewBase {
         await this.dFC.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())
     }
     OnStart() {
-        this.gFC(), this.fFC(), this.R7m(), this.lBf(), this.Ksp(), this.bCa(), RedDotController_1.RedDotController.BindRedDot("VillageInfrTask", this.GetItem(9))
+        this.R7m(), this.lBf(), this.Ksp(), this.bCa(), RedDotController_1.RedDotController.BindRedDot("VillageInfrTask", this.GetItem(9))
     }
     OnBeforeShow() {
-        this.eaf(), 1 === this.W1p && this._FC.find(e => e.Id === this.FinishId)?.PlayLevelSequenceByName(VillageInfrDefine_1.villageInfrNeedMoveTreeId.includes(this.KO1) ? "GetR" : "GetL")
+        this.gFC(), this.fFC(), this.eaf(), 1 === this.W1p && this._FC.find(e => e.Id === this.FinishId)?.PlayLevelSequenceByName(VillageInfrDefine_1.villageInfrNeedMoveTreeId.includes(this.KO1) ? "GetR" : "GetL")
     }
     lBf() {
         this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)

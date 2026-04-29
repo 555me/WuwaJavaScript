@@ -31,8 +31,8 @@ class RacingBetsGamePlayPreviewView extends UiViewBase_1.UiViewBase {
         }, this.nGC = (e, i) => {
             this.oGC?.SelectGridProxy(e);
             var i = ConfigManager_1.ConfigManager.RacingBetsConfig.GetOrganConfig(i),
-                r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), i.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(16), i.Description), 10 + e);
-            for (let e = 10; e <= 14; e++) this.GetSprite(e)?.SetUIActive(e === r)
+                t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), i.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(16), i.Description), 10 + e);
+            for (let e = 10; e <= 14; e++) this.GetSprite(e)?.SetUIActive(e === t)
         }, this.lyt = () => {
             ModelManager_1.ModelManager.RacingBetsModel.CloseDangoGamePlayPreviewView()
         }, this.N8e = e => {
@@ -42,7 +42,14 @@ class RacingBetsGamePlayPreviewView extends UiViewBase_1.UiViewBase {
                 this.GetItem(6)?.SetUIActive(!i)
             })
         }, this.sGC = () => {
-            UiManager_1.UiManager.OpenView("RacingBetsDangoSkillView", this.Ckc)
+            this.U8i && CameraController_1.CameraController.FreeCamera?.InputComponent?.UnBindAxes(), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward, this.OnUiMove), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight, this.OnUiMove);
+            var e = {
+                DangoList: this.Ckc,
+                CloseCallback: this.Vpp
+            };
+            UiManager_1.UiManager.OpenView("RacingBetsDangoSkillView", e)
+        }, this.Vpp = () => {
+            this.U8i && CameraController_1.CameraController.FreeCamera?.InputComponent?.BindAxes(this.GetDraggable(4)), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward, this.OnUiMove), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight, this.OnUiMove)
         }, this.aGC = () => {
             this.TDe?.Remove(), this.TDe = void 0, this.hZC && this.PlaySequence("DragTipsHide", () => {
                 this.GetItem(17)?.SetUIActive(!1)
@@ -86,24 +93,24 @@ class RacingBetsGamePlayPreviewView extends UiViewBase_1.UiViewBase {
         var e = ModelManager_1.ModelManager.RacingBetsModel.DungeonMatchId,
             i = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsLegMatchData(e),
             e = ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetsLegMatches(e).ShowOrganList,
-            r = [];
-        this.U8i && (this.oGC = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8), this.VJc), r.push(this.oGC.RefreshByDataAsync(e))), this.Ckc = ModelManager_1.ModelManager.RacingBetsModel.GetDungeonDangoListForGamePreview(i), this.LT1 = new RacingBetsDangoRankPanel_1.RacingBetsDangoRankPanel, r.push(this.LT1.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), await Promise.all(r), await this.LT1.InitAsync(this.Ckc, 2 === i.Type, 1 === i.Type), this.U8i && this.nGC(0, e[0])
+            t = [];
+        this.U8i && (this.oGC = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8), this.VJc), t.push(this.oGC.RefreshByDataAsync(e))), this.Ckc = ModelManager_1.ModelManager.RacingBetsModel.GetDungeonDangoListForGamePreview(i), this.LT1 = new RacingBetsDangoRankPanel_1.RacingBetsDangoRankPanel, t.push(this.LT1.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), await Promise.all(t), await this.LT1.InitAsync(this.Ckc, 2 === i.Type, 1 === i.Type), this.U8i && this.nGC(0, e[0])
     }
-    PushCameraHandle(e, i, r) {
+    PushCameraHandle(e, i, t) {
         UiCameraAnimationController_1.UiCameraAnimationController.PushCameraHandle(e, i, !0)
     }
     OnBeforeShow() {
         this.GetItem(17)?.SetUIActive(!0);
         var e = CommonParamById_1.configCommonParamById.GetIntConfig("RacingBetsPreviewViewIntervalTime") ?? 5e3;
         this.TDe = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            this.GetItem(17)?.SetUIActive(!0), this.PlaySequence("DragTipsShow"), this.hZC = !0
+            this.TDe = void 0, this.GetItem(17)?.SetUIActive(!0), this.PlaySequence("DragTipsShow"), this.hZC = !0
         }, e)
     }
     OnBeforeHide() {
         this.TDe?.Remove(), this.TDe = void 0
     }
-    PopCameraHandle(e, i, r, t) {
-        this.U8i && (CameraController_1.CameraController.FreeCamera?.InputComponent?.ResetInputData(), CameraController_1.CameraController.FreeCamera?.InputComponent?.UnBindAxes()), UiCameraAnimationController_1.UiCameraAnimationController.DeepCopyCamera(CameraController_1.CameraController.FreeCamera.DisplayComponent.CameraActor), CameraController_1.CameraController.SetViewTarget(UiCameraAnimationManager_1.UiCameraAnimationManager.UiCamera?.GetCameraActor(), "RacingBetsGamePlayPreviewView"), UiCameraAnimationController_1.UiCameraAnimationController.PopCameraHandle(e, i, r, t)
+    PopCameraHandle(e, i, t, r) {
+        this.U8i && (CameraController_1.CameraController.FreeCamera?.InputComponent?.ResetInputData(), CameraController_1.CameraController.FreeCamera?.InputComponent?.UnBindAxes()), UiCameraAnimationController_1.UiCameraAnimationController.DeepCopyCamera(CameraController_1.CameraController.FreeCamera.DisplayComponent.CameraActor), CameraController_1.CameraController.SetViewTarget(UiCameraAnimationManager_1.UiCameraAnimationManager.UiCamera?.GetCameraActor(), "RacingBetsGamePlayPreviewView"), UiCameraAnimationController_1.UiCameraAnimationController.PopCameraHandle(e, i, t, r)
     }
 }
 exports.RacingBetsGamePlayPreviewView = RacingBetsGamePlayPreviewView;

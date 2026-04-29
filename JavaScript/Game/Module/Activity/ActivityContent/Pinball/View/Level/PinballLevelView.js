@@ -76,7 +76,7 @@ class PinballLevelView extends PinballMainChildViewBase_1.PinballMainChildViewBa
         for (let i = 0; i < e.length; i++) {
             var a = e[i],
                 l = n[i];
-            l && (l.Refresh(a), a.LevelId === s.LevelId) && (l.SelectLevel(), Info_1.Info.IsInGamepad()) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(l.GetRootItem(), !0)
+            l && (l.Refresh(a), a.LevelId === s.LevelId) && (l.SelectLevel(), Info_1.Info.IsInGamepad()) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(l.GetRootItem(), !0, !0)
         }
     }
     wKC(i) {

@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 const UE = require("ue"),
     AudioSystem_1 = require("../../../../Core/Audio/AudioSystem"),
     Info_1 = require("../../../../Core/Common/Info"),
+    TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
@@ -38,7 +39,9 @@ const UE = require("ue"),
     RacingBetsLegMatchTabItem_1 = require("./Item/RacingBetsLegMatchTabItem");
 class RacingBetsMainView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.UOt = !0, this.mDc = StringUtils_1.EMPTY_STRING, this.fDc = 1, this.rt1 = 0, this.ETc = void 0, this.YbC = void 0, this.$r1 = void 0, this.zbC = !1, this.JbC = void 0, this.RTc = void 0, this.ATc = void 0, this.A3o = void 0, this.zxc = void 0, this.hM1 = void 0, this.$11 = void 0, this.ly1 = void 0, this.PTc = void 0, this.ot1 = [], this.tO1 = [], this.nt1 = [], this.Nd1 = void 0, this.Dtp = void 0, this.Pa1 = void 0, this.xa1 = void 0, this.Da1 = void 0, this.Ua1 = void 0, this.ka1 = void 0, this.Ba1 = void 0, this.ZbC = void 0, this.xTc = () => new RacingBetsLegMatchResultItem_1.RacingBetsLegMatchResultItem, this.lM1 = void 0, this.st1 = () => {
+        super(...arguments), this.UOt = !0, this.mDc = StringUtils_1.EMPTY_STRING, this.fDc = 1, this.rt1 = 0, this.ETc = void 0, this.YbC = void 0, this.$r1 = void 0, this.zbC = !1, this.JbC = void 0, this.Hpp = !1, this.jpp = void 0, this.RTc = void 0, this.ATc = void 0, this.A3o = void 0, this.zxc = void 0, this.hM1 = void 0, this.$11 = void 0, this.ly1 = void 0, this.PTc = void 0, this.ot1 = [], this.tO1 = [], this.nt1 = [], this.Nd1 = void 0, this.Dtp = void 0, this.Pa1 = void 0, this.xa1 = void 0, this.Da1 = void 0, this.Ua1 = void 0, this.ka1 = void 0, this.Ba1 = void 0, this.ZbC = void 0, this.xTc = () => new RacingBetsLegMatchResultItem_1.RacingBetsLegMatchResultItem, this.lM1 = void 0, this.$pp = () => {
+            this.jpp = void 0, this.ht1()
+        }, this.st1 = () => {
             this.CDc(this.ot1, this.YbC)
         }, this.hw1 = () => {
             AudioSystem_1.AudioSystem.PostEvent("play_ui_fx_spl_rsnt_weapon_cam_in")
@@ -237,7 +240,7 @@ class RacingBetsMainView extends UiTickViewBase_1.UiTickViewBase {
         this.lM1 && (UiModelUtil_1.UiModelUtil.SelectDangoActor(this.lM1, !1), this.lM1 = void 0)
     }
     OnBeforeDestroy() {
-        this.a3c()
+        this.jpp && (TimerSystem_1.RealTimeTimerSystem.Remove(this.jpp), this.jpp = void 0), this.a3c()
     }
     async gDc() {
         var t;
@@ -278,14 +281,19 @@ class RacingBetsMainView extends UiTickViewBase_1.UiTickViewBase {
         }
     }
     OnTick(t) {
-        this.jTc(this.YbC), this.ly1.OnTick(t), this._M1(), ModelManager_1.ModelManager.RacingBetsModel.UseGmState || (this.zbC ? (t = this.ETc.GetEndOfMatchLegMatchData()) && t.Id === this.YbC.Id || this.rwC() : !(t = this.ETc.GetCurLegMatchData()) || t.GetLegMatchState() === this.rt1 && t.Id === this.YbC.Id || this.ht1())
+        var i;
+        this.jTc(this.YbC), this.ly1.OnTick(t), this._M1(), ModelManager_1.ModelManager.RacingBetsModel.UseGmState || (this.zbC ? (t = this.ETc.GetEndOfMatchLegMatchData()) && t.Id === this.YbC.Id || this.rwC() : !(t = this.ETc.GetCurLegMatchData()) || t.GetLegMatchState() === this.rt1 && t.Id === this.YbC.Id || this.Hpp || (this.Hpp = !0, t = t.Id !== this.YbC.Id, i = void 0 !== this.ETc.GetEndOfMatchLegMatchData(), t && !i ? this.jpp = TimerSystem_1.RealTimeTimerSystem.Delay(this.$pp, 1e4) : this.ht1()))
     }
     _M1() {
         var t;
         Info_1.Info.IsInKeyBoard() && (t = this.YbC.GetLegMatchState(), this.IsShowOrShowing && 1 === t ? (t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventDataPosition(0)) && (t = UiSceneManager_1.UiSceneManager.RayTraceDangoActor(t)) !== this.lM1 && (t ? (this.lM1 && UiModelUtil_1.UiModelUtil.SelectDangoActor(this.lM1, !1), this.lM1 = t, UiModelUtil_1.UiModelUtil.SelectDangoActor(this.lM1, !0)) : (this.lM1 && UiModelUtil_1.UiModelUtil.SelectDangoActor(this.lM1, !1), this.lM1 = void 0)) : this.lM1 && (UiModelUtil_1.UiModelUtil.SelectDangoActor(this.lM1, !1), this.lM1 = void 0))
     }
     async ht1() {
-        await RacingBetsController_1.RacingBetsController.RacingBetsMatchInfoRequestAsync(this.ETc.Id), await this.ogp(), ModelManager_1.ModelManager.RacingBetsModel.IsFinalLegMatch(this.YbC.Id) && 4 === this.rt1 && this.PlaySequence("Champion")
+        try {
+            await RacingBetsController_1.RacingBetsController.RacingBetsMatchInfoRequestAsync(this.ETc.Id), await this.ogp(), ModelManager_1.ModelManager.RacingBetsModel.IsFinalLegMatch(this.YbC.Id) && 4 === this.rt1 && this.PlaySequence("Champion")
+        } finally {
+            this.Hpp = !1
+        }
     }
     async ogp() {
         var t = this.YbC.Id,

@@ -9,8 +9,8 @@ const LanguageSystem_1 = require("../../../../../Core/Common/LanguageSystem"),
     LguiUtil_1 = require("../../../Util/LguiUtil"),
     GameplayShopUtil_1 = require("../GameplayShopUtil"),
     AbstractGameplayShopItemProxy_1 = require("./AbstractGameplayShopItemProxy"),
-    NORMALCOLOR = "000000FF",
-    REDCOLOR = "BA5C59FF";
+    NORMALCOLOR = "FFEF6FFF",
+    REDCOLOR = "F55E66FF";
 class CommonGameplayShopItemProxy extends AbstractGameplayShopItemProxy_1.AbstractGameplayShopItemProxy {
     constructor() {
         super(...arguments), this.GoodsData = void 0

@@ -234,7 +234,7 @@ class SettingPanelChatItem extends UiPanelBase_1.UiPanelBase {
 exports.SettingPanelChatItem = SettingPanelChatItem;
 class SettingPanelChatRightItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.qup = void 0, this.Oup = void 0
+        super(...arguments), this.qup = void 0, this.Oup = void 0, this.uCp = ""
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -276,13 +276,16 @@ class SettingPanelChatRightItem extends UiPanelBase_1.UiPanelBase {
     }
     async Gup(t) {
         var i = this.GetItem(21);
-        i.SetUIActive(!1), t && (this.qup && (this.qup.K2_DestroyActor(), this.qup = void 0), i.SetUIActive(!0), this.qup = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(t, i), (t = this.qup.K2_GetComponentsByClass(UE.UIItem.StaticClass())) && 0 < t.Num() && (i = t.Get(0), this.Oup = new LevelSequencePlayer_1.LevelSequencePlayer(i)), this.Oup?.PlayLevelSequenceByName("Idle"))
+        i.SetUIActive(!1), t ? (i.SetUIActive(!0), this.uCp !== t && (this.uCp = t, this.cCp(), this.qup = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(t, i), (t = this.qup.K2_GetComponentsByClass(UE.UIItem.StaticClass())) && 0 < t.Num() && (i = t.Get(0), this.Oup = new LevelSequencePlayer_1.LevelSequencePlayer(i)), this.Oup.PlayLevelSequenceByName("Idle"))) : this.uCp = ""
+    }
+    cCp() {
+        this.qup && (this.qup.K2_DestroyActor(), this.qup = void 0)
     }
 }
 exports.SettingPanelChatRightItem = SettingPanelChatRightItem;
 class PhoneMsgDialogItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     constructor() {
-        super(...arguments), this.Hlf = void 0, this.qup = void 0, this.Oup = void 0, this.OnToggleCallBack = void 0, this.kqe = () => {
+        super(...arguments), this.Hlf = void 0, this.qup = void 0, this.Oup = void 0, this.OnToggleCallBack = void 0, this.uCp = "", this.kqe = () => {
             this.OnToggleCallBack && this.OnToggleCallBack(this.GridIndex, this.Hlf)
         }
     }
@@ -303,7 +306,10 @@ class PhoneMsgDialogItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     }
     async Gup(t) {
         var i = this.GetItem(5);
-        i.SetUIActive(!1), t && (this.qup && (this.qup.K2_DestroyActor(), this.qup = void 0), i.SetUIActive(!0), this.qup = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(t, i), (t = this.qup.K2_GetComponentsByClass(UE.UIItem.StaticClass())) && 0 < t.Num() && (i = t.Get(0), this.Oup = new LevelSequencePlayer_1.LevelSequencePlayer(i)), this.Oup?.PlayLevelSequenceByName("Idle"))
+        i.SetUIActive(!1), t ? (i.SetUIActive(!0), this.uCp !== t && (this.uCp = t, this.cCp(), this.qup = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(t, i), (t = this.qup.K2_GetComponentsByClass(UE.UIItem.StaticClass())) && 0 < t.Num() && (i = t.Get(0), this.Oup = new LevelSequencePlayer_1.LevelSequencePlayer(i)), this.Oup?.PlayLevelSequenceByName("Idle"))) : this.uCp = ""
+    }
+    cCp() {
+        this.qup && (this.qup.K2_DestroyActor(), this.qup = void 0)
     }
     SetToggleState(t, i = !1) {
         t = (this.Hlf.IsSelected = t) ? 1 : 0;

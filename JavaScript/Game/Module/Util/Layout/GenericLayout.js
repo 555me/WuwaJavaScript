@@ -229,6 +229,10 @@ class GenericLayout {
     PlayGridAnim() {
         this.cGo && this.cGo.PlayGridAnim(this.GetDisplayGridNum())
     }
+    RefreshGridProxyByKey(t) {
+        t = this.GetGridIndexByKey(t);
+        void 0 !== t && this.uGo.RefreshGridProxy(t, t)
+    }
 }
 exports.GenericLayout = GenericLayout;
 //# sourceMappingURL=GenericLayout.js.map

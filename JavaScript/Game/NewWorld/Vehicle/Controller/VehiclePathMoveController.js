@@ -18,7 +18,6 @@ const UE = require("ue"),
     IComponent_1 = require("../../../../UniverseEditor/Interface/IComponent"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     GravityUtils_1 = require("../../../Utils/GravityUtils"),
-    VehicleMoveComponent_1 = require("../Common/VehicleMoveComponent"),
     TEMPRORY_SPLINE_CURVE_ID = -1,
     BINARY_SEARCH_DEPTH = 40,
     MOVE_TO_TASK_POSITION_ADJUSTED_TIME = 2e3,
@@ -171,15 +170,15 @@ class VehiclePathMoveController extends ControllerBase_1.ControllerBase {
     }
     static RemoveSplineMoveTask(t) {
         var e;
-        t.GetComponent(250) && (e = this.SplineMoveTaskMap.get(t)) && (this.SplineMoveTaskMap.delete(t), this.PendingEndTaskSet.delete(e), this.PostRemoveMoveTask(e), e.OnMoveEndHandle) && e.OnMoveEndHandle(e.StateInfo.IsFinish)
+        t.GetComponent(1) && (e = this.SplineMoveTaskMap.get(t)) && (this.SplineMoveTaskMap.delete(t), this.PendingEndTaskSet.delete(e), this.PostRemoveMoveTask(e), e.OnMoveEndHandle) && e.OnMoveEndHandle(e.StateInfo.IsFinish)
     }
     static PreAddMoveTask(t) {
         var e, t = t.VehicleEntity;
-        t && !this.VehicleMoveDisableHandleMap.has(t) && (e = (t.GetComponent(262) ?? t.GetComponent(126)).Disable("VehiclePathMoveController.PreAddMoveTask"), this.VehicleMoveDisableHandleMap.set(t, e), (e = t.GetComponent(50)) && (e.IsSpecialMove = !0, e instanceof VehicleMoveComponent_1.VehicleMoveComponent)) && (e.IsMovePath = !0)
+        t && !this.VehicleMoveDisableHandleMap.has(t) && (e = (t.GetComponent(262) ?? t.GetComponent(126)).Disable("VehiclePathMoveController.PreAddMoveTask"), this.VehicleMoveDisableHandleMap.set(t, e), (e = t.GetComponent(50)) && (e.IsSpecialMove = !0), e = t.GetComponent(252)) && (e.IsMovePath = !0)
     }
     static PostRemoveMoveTask(t) {
         var e = t.VehicleEntity;
-        e && (t.ActorComp.SimulatedVelocity.Reset(), t = this.VehicleMoveDisableHandleMap.get(e), (e.GetComponent(262) ?? e.GetComponent(126)).Enable(t, "VehiclePathMoveController.PostRemoveMoveTask"), this.VehicleMoveDisableHandleMap.delete(e), t = e.GetComponent(50)) && (t.IsSpecialMove = !1, t instanceof VehicleMoveComponent_1.VehicleMoveComponent) && (t.IsMovePath = !1)
+        e && (this.VehicleMoveDisableHandleMap.delete(e), e.Valid) && (t.ActorComp.SimulatedVelocity.Reset(), t = this.VehicleMoveDisableHandleMap.get(e), (e.GetComponent(262) ?? e.GetComponent(126)).Enable(t, "VehiclePathMoveController.PostRemoveMoveTask"), (t = e.GetComponent(50)) && (t.IsSpecialMove = !1), t = e.GetComponent(252)) && (t.IsMovePath = !1)
     }
     static PreUpdateTask(t, e) {
         e.ActorComp?.LastActorLocation.DeepCopy(e.ActorComp.ActorLocationProxy), e.ActorComp?.LastActorRotation.DeepCopy(e.ActorComp.ActorRotationProxy)

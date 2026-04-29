@@ -242,7 +242,7 @@ let CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = class Charac
         super.OnSplineMoveDisable(), this.ResetSplineMoveDaConfig()
     }
     OnSelectNextSplineMoveEnd() {
-        this.InheritThisFrame || (this.isn?.ClearInput(), this.Wzl()), this.Entity.GetComponent(104)?.SetDisableStopAnim(this.CurrentSplineMoveParams?.IsDisableStopAnim ?? !1), super.OnSelectNextSplineMoveEnd()
+        this.InheritThisFrame || (this.isn?.ClearInput(), this.Wzl()), this.Entity.GetComponent(104)?.SetDisableStopAnim(this.CurrentSplineMoveParams?.IsDisableStopAnim ?? !1), this.Entity.GetComponent(38)?.SetIsAllowEarlyExitClimb(this.CurrentSplineMoveParams?.IsAllowEarlyExitClimb ?? !1), super.OnSelectNextSplineMoveEnd()
     }
     Wzl() {
         this.CurrentSplineMoveParamsInternal && (this.MinTurnAngle = -this.CurrentSplineMoveParamsInternal.InputLimitAngle, this.MaxTurnAngle = this.CurrentSplineMoveParamsInternal.InputLimitAngle)

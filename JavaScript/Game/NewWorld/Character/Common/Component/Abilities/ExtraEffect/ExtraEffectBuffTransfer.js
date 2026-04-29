@@ -57,32 +57,35 @@ class ExtraEffectBuffTransfer extends ExtraEffectBase_1.BuffEffect {
     }
     UpdateMaxBuffStack(e, t) {
         var s, i, r = t.BuffStack;
+        let n = !1;
         for ([s, i] of this.BuffIds.entries()) {
             var a = e.GetBuffTotalStackById(i);
-            a > r[s] && (r[s] = a)
+            a > r[s] && (r[s] = a, n = !0)
         }
+        return n
     }
     HandleDamageOrKillEvent(e, t, s, i) {
         if (this.CheckAuthority()) {
             const {
                 SkillMessageId: a,
-                BulletMessageId: n,
-                IsAbnormalDamage: h
+                BulletMessageId: h,
+                IsAbnormalDamage: o
             } = this.GetEffectiveMessageIds(s);
-            if (void 0 !== a && void 0 !== n) {
+            if (void 0 !== a && void 0 !== h) {
                 s = t.GetComponent(225);
                 if (s) {
-                    var t = this.BuffTransferRecords.findIndex(e => e.RecordSkillMessageId === a),
-                        r = this.BuffTransferRecords.findIndex(e => e.TargetSkillMessageId === a);
-                    if (-1 !== r) this.AddBuff(s, this.BuffTransferRecords[r]);
-                    else if (-1 === t) return !this.KillRecord || Time_1.Time.FlowTime > this.RecordValidTime ? !(this.NextExecutionTime > Time_1.Time.FlowTime) && i.IsTargetKilled && this.GetBuffStack(s) ? (this.KillRecord = {
-                        BulletMessageId: n,
+                    var r = this.BuffTransferRecords.findIndex(e => e.RecordSkillMessageId === a),
+                        n = this.BuffTransferRecords.findIndex(e => e.TargetSkillMessageId === a);
+                    if (-1 !== n && n === this.BuffTransferRecords.length - 1) this.AddBuff(s, this.BuffTransferRecords[n]);
+                    else if (-1 === r && -1 === n) return !this.KillRecord || Time_1.Time.FlowTime > this.RecordValidTime ? !(this.NextExecutionTime > Time_1.Time.FlowTime) && i.IsTargetKilled && this.GetBuffStack(s) ? (this.KillRecord = {
+                        BulletMessageId: h,
                         RecordSkillMessageId: a,
                         BuffStack: [...this.BuffStack],
                         TargetSkillMessageId: 0n,
                         TransferEntity: new Set,
-                        IsAbnormalDamage: h
-                    }, void(this.RecordValidTime = Time_1.Time.FlowTime + this.RecordDuration)) : void 0 : void(this.KillRecord.RecordSkillMessageId === a && this.KillRecord.BulletMessageId === n || h ? i.IsTargetKilled && (this.UpdateMaxBuffStack(s, this.KillRecord), this.KillRecord.IsAbnormalDamage = this.KillRecord.IsAbnormalDamage || h) : (this.AddBuff(s, this.KillRecord), this.NextExecutionTime = Time_1.Time.FlowTime + this.EffectInternal, this.KillRecord.TargetSkillMessageId = a, this.BuffTransferRecords.push(this.KillRecord), this.KillRecord.IsAbnormalDamage && (this.AbnormalMessageId = ModelManager_1.ModelManager.CombatMessageModel.GenMessageId()), this.KillRecord = void 0, this.BuffTransferRecords.length > ExtraEffectBuffTransfer.MaxRecordCount && this.BuffTransferRecords.shift()))
+                        IsAbnormalDamage: o,
+                        VictimEntityId: t.Id
+                    }, void(this.RecordValidTime = Time_1.Time.FlowTime + this.RecordDuration)) : void 0 : void(this.KillRecord.RecordSkillMessageId === a && this.KillRecord.BulletMessageId === h || o ? i.IsTargetKilled && (this.UpdateMaxBuffStack(s, this.KillRecord) && (this.RecordValidTime = Time_1.Time.FlowTime + this.RecordDuration), this.KillRecord.IsAbnormalDamage = this.KillRecord.IsAbnormalDamage || o) : this.KillRecord.VictimEntityId !== t.Id && (this.AddBuff(s, this.KillRecord), this.NextExecutionTime = Time_1.Time.FlowTime + this.EffectInternal, this.KillRecord.TargetSkillMessageId = a, this.BuffTransferRecords.push(this.KillRecord), this.KillRecord.IsAbnormalDamage && (this.AbnormalMessageId = ModelManager_1.ModelManager.CombatMessageModel.GenMessageId()), this.KillRecord = void 0, this.BuffTransferRecords.length > ExtraEffectBuffTransfer.MaxRecordCount) && this.BuffTransferRecords.shift())
                 }
             }
         }

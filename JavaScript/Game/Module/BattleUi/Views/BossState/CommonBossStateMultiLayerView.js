@@ -38,9 +38,9 @@ class ProgressPercentMachine {
 exports.ProgressPercentMachine = ProgressPercentMachine;
 class CommonBossStateMultiLayerView extends CommonBossStateView_1.CommonBossStateView {
     constructor() {
-        super(...arguments), this.e7C = 0, this.t7C = 1, this.i7C = 500, this.ICp = 100, this.r7C = 100, this.o7C = 0, this.n7C = !0, this.s7C = 0, this.a7C = [], this.h7C = [], this.l7C = [], this.k1p = 0, this._7C = 0, this.u7C = 0, this.c7C = new ProgressPercentMachine, this.d7C = 1, this.m7C = -1, this.g7C = void 0, this.f7C = void 0, this.b$a = !1, this.q1p = !1, this.OnBossHeathChanged = (t, s, i) => {
+        super(...arguments), this.e7C = 0, this.t7C = 1, this.i7C = 500, this.ICp = 100, this.r7C = 100, this.o7C = 0, this.n7C = !0, this.s7C = 0, this.a7C = [], this.h7C = [], this.l7C = [], this.k1p = 0, this._7C = 0, this.u7C = 0, this.c7C = new ProgressPercentMachine, this.d7C = 1, this.m7C = -1, this.kpp = !1, this.g7C = void 0, this.f7C = void 0, this.b$a = !1, this.q1p = !1, this.OnBossHeathChanged = (t, s, i) => {
             this.C7C(Math.ceil(s / this.t7C)), this.RefreshHpAndShield(!0)
-        }, this.TCp = 0, this.p7C = 0, this.v7C = 0
+        }, this.TCp = 0, this.qpp = 0, this.p7C = 0, this.v7C = 0
     }
     GetResourceId() {
         return "UiItem_BossStateMultiLayer_Prefab"
@@ -54,9 +54,9 @@ class CommonBossStateMultiLayerView extends CommonBossStateView_1.CommonBossStat
             s = CommonParamById_1.configCommonParamById.GetStringConfig("BossHpBarMultiLayer_WhiteBar"),
             h = (this.s7C = i.length, this.n7C = 0 < i.length && !i[0].startsWith("/Game/"), UE.Color.FromHex("ffffffff"));
         for (let s = 0; s < i.length; s++) this.n7C ? this.a7C.push(UE.Color.FromHex(i[s])) : (this.g7C.SetColor(h), this.SetHpBarColor(h), t = ResourceSystem_1.ResourceSystem.LoadAsync(i[s], UE.LGUISpriteData_BaseObject, t => {
-            this.l7C.splice(s, 1), t && t.IsValid() && (this.q1p || (this.h7C[s] = t, 0 === this.l7C.length && 0 !== this._7C && this.y7C()))
+            this.l7C.splice(s, 1), t && t.IsValid() && (this.q1p || (this.h7C[s] = t, 0 === this.l7C.length && 0 !== this._7C && (this.h7C.reverse(), this.y7C())))
         }), this.l7C[s] = t);
-        this.n7C && (this.k1p = ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.LGUISpriteData_BaseObject, t => {
+        this.n7C && (this.a7C.reverse(), this.k1p = ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.LGUISpriteData_BaseObject, t => {
             this.k1p = 0, t && t.IsValid() && (this.q1p || (this.g7C.SetSprite(t), this.g7C.SetHorizontalStretch(new UE.Vector2D(0, 0)), this.SetHpBarSprite(t), this.y7C()))
         }))
     }
@@ -108,7 +108,7 @@ class CommonBossStateMultiLayerView extends CommonBossStateView_1.CommonBossStat
     }
     SetBarBufferPercent(t, s) {
         var i;
-        1 === this.e7C ? (i = this.u7C < this._7C ? -1 : 1, super.SetBarBufferPercent(t, -1 == i ? 0 : 1)) : super.SetBarBufferPercent(t, s)
+        1 === this.e7C ? (i = -1 == (this.u7C < this._7C ? -1 : 1) ? 0 : 1, super.SetBarBufferPercent(Math.max(t, i), i)) : super.SetBarBufferPercent(t, s)
     }
     SetHpBarPercent(t) {
         1 !== this.e7C && ((t > this.CurrentBarPercent || this.u7C < this._7C) && this.M7C(), super.SetHpBarPercent(t))
@@ -136,11 +136,11 @@ class CommonBossStateMultiLayerView extends CommonBossStateView_1.CommonBossStat
         this.E7C(this._7C)
     }
     E7C(t) {
-        -1 === this.m7C && (this.m7C = t % this.s7C), this._7C !== t && ((i = t % this.s7C) === this.m7C ? (s = this.u7C < this._7C ? -1 : 1, this.m7C += s) : this.m7C = i);
-        var s = this.m7C,
-            i = s % this.s7C,
-            s = (s + 1) % this.s7C;
-        this.n7C ? (this.g7C.SetColor(this.a7C[i]), this.SetHpBarColor(this.a7C[s])) : (this.h7C[s] && this.h7C[s].IsValid() && (this.g7C.SetSprite(this.h7C[s]), this.g7C.SetHorizontalStretch(new UE.Vector2D(0, 0))), this.SetHpBarSprite(this.h7C[i])), this.g7C.SetUIActive(1 < t), this.g7C.SetFillAmount(1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.f7C, "BossPilingActivity_BossHpVesselNum", t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, `Boss多管血条:管数更新 [${t}] cur/next:${i}/` + s)
+        var s = this.u7C < this._7C ? -1 : 1,
+            i = (this.kpp ? this.qpp === s && this._7C !== t && (this.m7C += s, this.m7C < 0) && (this.m7C = this.s7C - 1) : (this.kpp = !0, this.m7C = this.s7C - 2), this.qpp = s, this.m7C),
+            i = i % this.s7C,
+            h = i + s < 0 ? this.s7C - 1 : (i + s) % this.s7C;
+        this.n7C ? (this.g7C.SetColor(this.a7C[-1 == s ? h : i]), this.SetHpBarColor(this.a7C[-1 == s ? i : h])) : (this.h7C[h] && this.h7C[h].IsValid() && (this.g7C.SetSprite(this.h7C[h]), this.g7C.SetHorizontalStretch(new UE.Vector2D(0, 0))), this.SetHpBarSprite(this.h7C[i])), this.g7C.SetUIActive(1 < t), this.g7C.SetFillAmount(1), 1 === this.e7C ? super.SetHpBarPercent(-1 == s ? 1 : 0) : super.SetHpBarPercent(this.CurrentBarPercent), LguiUtil_1.LguiUtil.SetLocalTextNew(this.f7C, "BossPilingActivity_BossHpVesselNum", t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, `Boss多管血条:管数更新 [${t}] ${s} cur/next:${i}/` + h)
     }
     I7C(t, s) {
         this.p7C !== t && 300 < Time_1.Time.Now - this.v7C && (this.p7C = t, this.v7C = Time_1.Time.Now, this.PlayTweenAnim(-1 === s ? 43 : 44))

@@ -27,7 +27,8 @@ const puerts_1 = require("puerts"),
     PlotView_1 = require("./PlotView"),
     MAX_LOAD_AUDIO_TIME = 3e3,
     BREAK_TIME = 1e3,
-    OPTIONHEIGHT_OFFSET = 265;
+    OPTIONHEIGHT_OFFSET = 265,
+    DEFAULT_AUTO_SCROLL_DELAY_CHAR_NUM = 25;
 exports.PLAY_FLAG = 8;
 class PlotAudioDelegate {
     constructor() {
@@ -50,8 +51,8 @@ class PlotAudioDelegate {
 }
 exports.PlotAudioDelegate = PlotAudioDelegate;
 class PlotTextCommonLogic {
-    constructor(t, i, s, e, o, h, r, n, l, a, _, d, m) {
-        this.PlotItem = t, this.NpcName = i, this.NpcTitle = s, this.PlotContent = e, this.LineItem = o, this.TextScrollView = h, this.Parent = r, this.LayOutBase = n, this.OptionItemBase = l, this.OptionLimitBar = a, this.UiViewSequence = _, this.BlockOption = d, this.OptionAdjustItem = m, this.CurrentContent = void 0, this.$bn = "", this.Nra = 0, this.znu = void 0, this.ceo = void 0, this.neo = void 0, this.meo = !1, this.CurOption = new Array, this.QMa = void 0, this.vxm = 0, this.yxm = 0, this.Sxm = -1, this.Mxm = !1, this.MuteTimeLimitedOption = !1, this.Exm = !1, this.TRn = () => {
+    constructor(t, i, s, e, o, h, r, n, a, l, _, d, m) {
+        this.PlotItem = t, this.NpcName = i, this.NpcTitle = s, this.PlotContent = e, this.LineItem = o, this.TextScrollView = h, this.Parent = r, this.LayOutBase = n, this.OptionItemBase = a, this.OptionLimitBar = l, this.UiViewSequence = _, this.BlockOption = d, this.OptionAdjustItem = m, this.CurrentContent = void 0, this.$bn = "", this.Nra = 0, this.znu = void 0, this.ceo = void 0, this.neo = void 0, this.meo = !1, this.CurOption = new Array, this.QMa = void 0, this.vxm = 0, this.yxm = 0, this.Sxm = -1, this.Mxm = !1, this.MuteTimeLimitedOption = !1, this.Exm = !1, this.TRn = () => {
             this.meo || (this.ceo?.SetActive(!1), this.OptionLimitBar?.GetRootComponent().SetUIActive(!1))
         }, this.beo = () => {
             var t = new PlotOptionItem_1.PlotOptionItem(this.Parent);
@@ -73,25 +74,15 @@ class PlotTextCommonLogic {
             this.bxm(!1)
         }, this.PlayDelayTime = void 0, this.K2n = void 0, this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, this.uZi = void 0, this.Q2n = 1, this.X2n = !1, this.y$t = !1, this.$2n = !1, this.Y2n = void 0, this.Fbn = 0, this.Vbn = 0, this.Hbn = void 0, this.jbn = void 0, this.Wbn = () => {
             if (this.Y2n = void 0, this.Kbn(), this.TextScrollView) {
-                var e = this.PlotContent.GetTextRenderSize().Y,
-                    o = this.TextScrollView.GetRootComponent();
-                if (e <= this.Nra) o.SetHeight(this.Nra), this.OptionAdjustItem?.SetHeight(this.Nra + OPTIONHEIGHT_OFFSET);
-                else {
-                    var h = this.PlotContent.GetRenderLineNum(),
-                        r = this.PlotContent.GetFontSpaceFinal().Y;
-                    if (h <= 6) o.SetHeight(e + r), this.OptionAdjustItem?.SetHeight(e + r + OPTIONHEIGHT_OFFSET);
-                    else {
-                        let i = 0;
-                        for (let t = 1; t <= 6; t++) i += this.PlotContent.GetRenderLineHeight(t) + r;
-                        o.SetHeight(i), this.OptionAdjustItem?.SetHeight(i + OPTIONHEIGHT_OFFSET);
-                        e = this.Qbn();
-                        let t = CommonParamById_1.configCommonParamById.GetIntConfig("PlotAutoScrollDelayCharNum") ?? 25;
-                        var o = this.PlotContent.GetDisplayCharLength(),
-                            n = (t = o <= t ? this.PlotContent.GetRenderLineCharNum(0) : t) / e * 1e3,
-                            o = o - t;
-                        let s = o;
-                        1 < h && (s = o - this.PlotContent.GetRenderLineCharNum(0)), this.Fbn = s / e * 1e3, this.jbn = TimerSystem_1.GameplayTimerSystem.Delay(this.Xbn, n)
-                    }
+                var i = this.PlotContent.GetTextRenderSize().Y,
+                    s = this.TextScrollView.RootUIComp?.GetHeight() ?? this.Nra;
+                if (this.OptionAdjustItem?.SetHeight(s + OPTIONHEIGHT_OFFSET), !(i <= s)) {
+                    i = this.Qbn();
+                    let t = CommonParamById_1.configCommonParamById.GetIntConfig("PlotAutoScrollDelayCharNum") ?? DEFAULT_AUTO_SCROLL_DELAY_CHAR_NUM;
+                    var s = this.PlotContent.GetDisplayCharLength(),
+                        e = (s <= t && (t = this.PlotContent.GetRenderLineCharNum(0)), (t = Math.min(t, Math.max(s - 1, 1))) / i * CommonDefine_1.MILLIONSECOND_PER_SECOND),
+                        s = Math.max(s - t, 1);
+                    this.Fbn = s / i * CommonDefine_1.MILLIONSECOND_PER_SECOND, this.jbn = TimerSystem_1.GameplayTimerSystem.Delay(this.Xbn, e)
                 }
             }
         }, this.Xbn = () => {
@@ -102,7 +93,7 @@ class PlotTextCommonLogic {
             }, 100)
         }, this.cZi = void 0, this.mZi = void 0, this.SubtitleAnimationTimer = void 0, this.IsInteraction = !1, this.IsTextAnimPlaying = !1, this.dZi = void 0, this.CZi = () => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotTextLogic] 打字机结束"), this.cZi.GetPlayTween().from = 1, this.gZi(), this.IsTextAnimPlaying = !1, this.y$t = !0, this.dZi?.()
-        }, this.fZi = void 0, this.PlotItem.SetUIActive(!1), this.LineItem.SetUIActive(!1), this.cZi = this.PlotContent.GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), this.mZi = this.PlotContent.GetOwner().GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()), this.$bn = LanguageSystem_1.LanguageSystem.PackageAudio, this.Nra = h?.GetRootComponent()?.GetHeight() ?? 174, this.meo = !1, this.OptionLimitBar?.GetRootComponent().SetUIActive(!1), this.BlockOption?.SetUIActive(!1), this.LayOutBase && this.OptionItemBase && (this.OptionItemBase.SetUIActive(!1), this.LayOutBase.RootUIComp.SetAlpha(1), this.ceo = new GenericLayout_1.GenericLayout(this.LayOutBase, this.beo, this.OptionItemBase.GetOwner()), this.ceo.SetActive(!1)), this.UiViewSequence?.AddSequenceFinishEvent("ChoiceClose", this.TRn), this.Exm = this.Parent instanceof PlotView_1.PlotView
+        }, this.fZi = void 0, this.PlotItem.SetUIActive(!1), this.LineItem.SetUIActive(!1), this.cZi = this.PlotContent.GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), this.mZi = this.PlotContent.GetOwner().GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()), this.$bn = LanguageSystem_1.LanguageSystem.PackageAudio, this.Nra = h?.RootUIComp?.GetHeight() ?? 174, this.meo = !1, this.OptionLimitBar?.GetRootComponent().SetUIActive(!1), this.BlockOption?.SetUIActive(!1), this.LayOutBase && this.OptionItemBase && (this.OptionItemBase.SetUIActive(!1), this.LayOutBase.RootUIComp.SetAlpha(1), this.ceo = new GenericLayout_1.GenericLayout(this.LayOutBase, this.beo, this.OptionItemBase.GetOwner()), this.ceo.SetActive(!1)), this.UiViewSequence?.AddSequenceFinishEvent("ChoiceClose", this.TRn), this.Exm = this.Parent instanceof PlotView_1.PlotView
     }
     get Options() {
         return this.ceo?.GetLayoutItemList()
@@ -162,7 +153,7 @@ class PlotTextCommonLogic {
         (i = "SystemOption" === t.Type ? t.OptionConfig.KeepPreTalkItem ?? !1 : i) || this.ClearPlotContent(), this.IsInteraction = !1, this.PlaySubtitle(t)
     }
     ClearPlotContent() {
-        this.b1u(!1), this.uZi = void 0, this.X2n = !1, this.y$t = !1, this.$2n = !1, this.Q2n = 1, this.gZi(), this.ClearCurPlayAudio(), this.Kbn(), this.Y2n?.Remove(), this.Y2n = void 0, this.CurrentContent = void 0
+        this.TextScrollView?.SetScrollProgress(0), this.b1u(!1), this.uZi = void 0, this.X2n = !1, this.y$t = !1, this.$2n = !1, this.Q2n = 1, this.gZi(), this.ClearCurPlayAudio(), this.Kbn(), this.Y2n?.Remove(), this.Y2n = void 0, this.CurrentContent = void 0
     }
     pZi(t = !0) {
         if (!this.$2n && this.CurrentContent.UniversalTone) {
@@ -250,7 +241,9 @@ class PlotTextCommonLogic {
         this.X2n = !1, this.PlaySubtitle(t)
     }
     hZi(t, i) {
-        this.SZi(), this.yZi(), this.IZi(t, i), this.Y2n = TimerSystem_1.GameplayTimerSystem.Next(this.Wbn)
+        this.SZi(), this.yZi(), this.IZi(t, i), this.Y2n = TimerSystem_1.GameplayTimerSystem.Next(() => {
+            this.Y2n = TimerSystem_1.GameplayTimerSystem.Next(this.Wbn)
+        })
     }
     SZi() {
         var t;
@@ -270,7 +263,7 @@ class PlotTextCommonLogic {
         return this.IsInteraction ? ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TextAnimSpeedInteraction : "LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel ? ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TextAnimSpeedLevelC : ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TextAnimSpeedLevelD
     }
     Kbn() {
-        TimerSystem_1.GameplayTimerSystem.Has(this.Hbn) && TimerSystem_1.GameplayTimerSystem.Remove(this.Hbn), TimerSystem_1.GameplayTimerSystem.Has(this.jbn) && TimerSystem_1.GameplayTimerSystem.Remove(this.jbn)
+        TimerSystem_1.GameplayTimerSystem.Has(this.Hbn) && TimerSystem_1.GameplayTimerSystem.Remove(this.Hbn), TimerSystem_1.GameplayTimerSystem.Has(this.jbn) && TimerSystem_1.GameplayTimerSystem.Remove(this.jbn), this.Hbn = void 0, this.jbn = void 0
     }
     IZi(i, s) {
         if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "CD级", ["字幕：", this.PlotContent.GetText()]), this.cZi)

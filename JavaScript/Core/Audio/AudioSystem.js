@@ -30,7 +30,7 @@ class AudioSystem {
         this.a8.Tick(t)
     }
     static PostEvent(o, i, s) {
-        return !o || o.length < 1 || "None" === o || "none" === o ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[Core.AudioSystem] 空的音频事件event参数", ["Event", o]), exports.INVALID_AUDIO_EVENT_VALUE) : i instanceof UE.Object && i.IsValid() && "function" != typeof i.IsA ? (Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Audio", 56, "[Core.AudioSystem] 排查 Object.IsA 失效问题", Error('target instanceof UE.Object && target.IsValid() && typeof target.IsA !== "function"'), ["target", i]), exports.INVALID_AUDIO_EVENT_VALUE) : this.h8.Enqueue(async t => {
+        return !o || o.length < 1 || "None" === o || "none" === o ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[Core.AudioSystem] 空的音频事件event参数", ["Event", o]), exports.INVALID_AUDIO_EVENT_VALUE) : i instanceof UE.Object && i.IsValid() && "function" != typeof i.IsA ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 56, "[Core.AudioSystem.PostEvent] 排查 Object.IsA 失效问题", ["target", i]), exports.INVALID_AUDIO_EVENT_VALUE) : this.h8.Enqueue(async t => {
             var e = await this.l8(o, i, s);
             e && (this._8.set(t, e), this.u8.set(e, t))
         })

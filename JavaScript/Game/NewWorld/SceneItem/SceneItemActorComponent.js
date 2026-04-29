@@ -194,7 +194,7 @@ let SceneItemActorComponent = SceneItemActorComponent_1 = class SceneItemActorCo
         EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemEntityHitByHitActorData, this.hxc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneInteractionAllEffectPlaying, this.TVu)
     }
     OnEnd() {
-        return void 0 !== this.nmn && (TimerSystem_1.TimerSystem.Remove(this.nmn), this.nmn = void 0), this.pJl(), this.sya(), !0
+        return void 0 !== this.nmn && (TimerSystem_1.TimerSystem.Remove(this.nmn), this.nmn = void 0), this.pJl(), this.sya(), UE.KuroDynamicGrassManager.GetInstance()?.SetGrassActorVisibleByEntity(this.CreatureData.GetPbDataId(), !0, this.ActorInternal), !0
     }
     OnEnable() {
         this.OnSetActorActive(!0);
@@ -273,11 +273,11 @@ let SceneItemActorComponent = SceneItemActorComponent_1 = class SceneItemActorCo
             e = this.Entity.TimeDilation * (ModelManager_1.ModelManager.CharacterModel?.SelfCenteredTimeDilation ?? 1) * (this.Entity.GetComponent(219)?.CurrentTimeScale ?? 1);
             this.UpdateAkFinalTimeScale(e, !0), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted), SceneInteractionManager_1.SceneInteractionManager.Get().EnableInteractionLevel(this.u9e), this.cca || (this.ToggleSceneInteractionVisible(!1, () => {
                 this.b4a()
-            }, "SetupSceneInteractionWhenLoadCompleted, IsShowInternal is " + this.cca), this.cca = !0)
+            }, "SetupSceneInteractionWhenLoadCompleted, IsShowInternal is " + this.cca), this.cca = !0), UE.KuroDynamicGrassManager.GetInstance()?.SetGrassActorVisibleByEntity(this.CreatureData.GetPbDataId(), !1, this.ActorInternal)
         }
     }
     b4a() {
-        this.omn = !1, this.YGa = !1, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionHideCompleted), SceneInteractionManager_1.SceneInteractionManager.Get().DisableInteractionLevel(this.u9e)
+        this.omn = !1, this.YGa = !1, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionHideCompleted), SceneInteractionManager_1.SceneInteractionManager.Get().DisableInteractionLevel(this.u9e), UE.KuroDynamicGrassManager.GetInstance()?.SetGrassActorVisibleByEntity(this.CreatureData.GetPbDataId(), !0, this.ActorInternal)
     }
     TryRefreshShowActor() {
         var t, e = this.CurLevelPrefabShowActor;

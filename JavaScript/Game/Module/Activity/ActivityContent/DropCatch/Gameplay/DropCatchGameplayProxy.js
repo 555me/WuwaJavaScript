@@ -151,7 +151,8 @@ class DropCatchGameplayProxy {
     }
     PlayFlow(e) {
         e = {
-            FlowId: e
+            FlowId: e,
+            ParentViewId: this.UWg?.GetViewId()
         };
         UiManager_1.UiManager.OpenView("DropCatchChatPopView", e)
     }

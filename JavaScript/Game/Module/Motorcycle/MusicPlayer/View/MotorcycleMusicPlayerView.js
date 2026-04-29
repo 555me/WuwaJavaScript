@@ -209,11 +209,11 @@ class MotorcycleMusicPlayerView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         this.hUm = (0, puerts_1.toManualReleaseDelegate)(this.wUm), await this.LoadCurveResource(), this.ZJm = this.GetItem(24)?.GetOwner()?.GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), this.eZm = this.GetItem(25)?.GetOwner()?.GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)).SetCloseCallBack(this.CloseMe.bind(this)), this.Jfo(), this.Lzf(), this.wzf();
-        let i = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetCurPlayAlbum(); - 1 === i && (ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.PlayDefaultMusic(), i = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetCurPlayAlbum()), this.sZm(i), this.Rzf = i, this.nUm.ReloadView(this.aUm.length, this.aUm);
-        var t = this.aUm.findIndex(t => t.Id === i),
-            t = (this.nUm.AttachToIndex(Math.max(t - START_SCROLL_COUNT, 0), !0), this.nUm.AttachToIndex(t, !1), this.TDe = TimerSystem_1.TimerSystem.Forever(this.mUm, TimerSystem_1.MIN_TIME), this.mCg = TimerSystem_1.TimerSystem.Forever(this.fCg, CommonDefine_1.MILLIONSECOND_PER_SECOND), this.kUm(), this.LUm(), this.gUm(), this.vUm(), this.oZm(), GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.MUSICVOLUMEFUNCTION)),
-            e = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.MASTERVOLUMEFUNCTION);
-        0 !== t && 0 !== e || ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorMusicTips01")
+        let i = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetCurPlayAlbum(),
+            t = (-1 === i && (ControllerHolder_1.ControllerHolder.MotorcycleMusicPlayerController.PlayDefaultMusic(), i = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetCurPlayAlbum()), this.sZm(i), this.nUm.ReloadView(this.aUm.length, this.aUm), this.aUm.findIndex(t => t.Id === i)); - 1 === t && (t = 0, i = this.aUm[0]?.Id ?? -1), this.Rzf = i, this.nUm.AttachToIndex(Math.max(t - START_SCROLL_COUNT, 0), !0), this.nUm.AttachToIndex(t, !1), this.TDe = TimerSystem_1.TimerSystem.Forever(this.mUm, TimerSystem_1.MIN_TIME), this.mCg = TimerSystem_1.TimerSystem.Forever(this.fCg, CommonDefine_1.MILLIONSECOND_PER_SECOND), this.kUm(), this.LUm(), this.gUm(), this.vUm(), this.oZm();
+        var e = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.MUSICVOLUMEFUNCTION),
+            s = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.MASTERVOLUMEFUNCTION);
+        0 !== e && 0 !== s || ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorMusicTips01")
     }
     Jfo() {
         this.nUm = new NoCircleAttachView_1.NoCircleAttachView(this.GetItem(2).GetOwner(), !0), this.GetItem(3)?.SetUIActive(!1), this.nUm.CreateItems(this.GetItem(3).GetOwner(), -(this.GetItem(3).GetWidth() - ITEM_SPACING), this.yUm, 0), this.nUm.SetShowItemNum(FORCE_SHOW_ALBUM_COUNT), this.nUm.SetMoveItemsCallback(this.BCf), this.nUm.SetMoveMultiFactor(ConfigManager_1.ConfigManager.MotorMusicPlayerConfig.GetAlbumVelocity());

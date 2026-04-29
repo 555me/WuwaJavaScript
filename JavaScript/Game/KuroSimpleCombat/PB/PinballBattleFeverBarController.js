@@ -15,14 +15,14 @@ class PinballBattleFeverBarController {
             this.itp = i, this.znp(), this.stp()
         }
     }
-    Init(t, i, s) {
+    Init(t, i, s, e) {
         this.etp = new UE.FName("Dissolve_Dissolve");
-        var e = t.K2_GetComponentsByClass(UE.StaticMeshComponent.StaticClass());
-        if (e)
-            for (let t = 0; t < e.Num(); t++) {
-                var h, r = e.Get(t),
-                    o = r.GetName();
-                "Mesh" === o ? (h = r.CreateDynamicMaterialInstance(0, r.GetMaterial(0))) && (h.SetScalarParameterValue(this.etp, 0), this.Zep = h) : "Bg" === o && r.SetScalarParameterValueOnMaterials(this.etp, 1)
+        var h = t.K2_GetComponentsByClass(UE.StaticMeshComponent.StaticClass());
+        if (h)
+            for (let t = 0; t < h.Num(); t++) {
+                var r, o = h.Get(t),
+                    v = o.GetName();
+                "Mesh" === v ? (r = o.CreateDynamicMaterialInstance(0, o.GetMaterial(0))) && (r.SetScalarParameterValue(this.etp, 0), this.Zep = r) : "Bg" === v && (e && o.SetMaterial(0, e), o.SetScalarParameterValueOnMaterials(this.etp, 1))
             }
         this.ftp = i, this.Ctp = s, this.ptp = this.Ctp - this.ftp
     }

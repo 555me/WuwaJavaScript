@@ -49,7 +49,7 @@ let VehicleInputComponent = VehicleInputComponent_1 = class VehicleInputComponen
             this.IsEnableLongPressLeave && (this.LongPressLeaveCondition = !0, this.InvalidHoldTime = 0, this.CheckIfCanLeave()) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SkillLongPressStart, t)
         }, this.W$a = new Set, this.OnEnterVehicle = t => {
             var e;
-            t.IsRolePassenger(!0) && (this.RegisterInputHandler(), this.SetVehicleRelatedInputEnable(t.PassengerEntity, !1), this.SetVehicleType(t.VehicleType), t.IsDriver || (this.SetVehicleRelatedInputEnable(this.Entity, !1), (e = this.Entity.GetComponent(220))?.RemoveTag(-469423249), e?.RemoveTag(-1802431900)), this.OnEnterOrLeaveVehicle(t, !0))
+            t.IsRolePassenger(!0) && (this.RegisterInputHandler(), this.SetVehicleRelatedInputEnable(t.PassengerEntity, !1), this.SetVehicleType(t.VehicleType), t.IsDriver || (this.SetVehicleRelatedInputEnable(this.Entity, !1), (e = this.Entity.GetComponent(220))?.RemoveTag(-469423249), e?.RemoveTag(-1802431900)), "Thunderbird" === t.VehicleType && (t.PassengerEntity?.GetComponent(220))?.RemoveTag(-469423249), this.OnEnterOrLeaveVehicle(t, !0))
         }, this.OnLeaveVehicle = t => {
             t.IsRolePassenger(!0) && (this.UnRegisterInputHandler(), this.SetVehicleRelatedInputEnable(t.PassengerEntity, !0), t.IsDriver ? this.ActorComp.ClearInput() : this.SetVehicleRelatedInputEnable(this.Entity, !0), this.OnEnterOrLeaveVehicle(t, !1))
         }, this.TestInputEvent = []
@@ -61,7 +61,7 @@ let VehicleInputComponent = VehicleInputComponent_1 = class VehicleInputComponen
         return !0
     }
     OnStart() {
-        this.PerformComp = this.Entity.GetComponent(249), this.TagComp = this.Entity.GetComponent(220), this.ActorComp = this.Entity.CheckGetComponent(250) ?? this.Entity.CheckGetComponent(3), this.pPm(), this.AddBlockEvents(), this.InitPassengerInputForbidTagInfo(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.OnEnterVehicle), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.OnLeaveVehicle);
+        this.PerformComp = this.Entity.GetComponent(249), this.TagComp = this.Entity.GetComponent(220), this.ActorComp = this.Entity.GetComponent(250) ?? this.Entity.GetComponent(3), this.pPm(), this.AddBlockEvents(), this.InitPassengerInputForbidTagInfo(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.OnEnterVehicle), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.OnLeaveVehicle);
         var t = this.Entity.GetComponent(249)?.Config?.Asset;
         return t && (this.ForwardInputCurve = t.前后输入映射曲线), !0
     }

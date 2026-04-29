@@ -9,7 +9,7 @@ const ModelBase_1 = require("../../../../../Core/Framework/ModelBase"),
     PinballDefine_1 = require("./PinballDefine");
 class PinballModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.yof = -1, this.CurLevelId = 0, this.blp = void 0, this.SelectRoleHandleList = [], this.CurrentFormationLevel = 0
+        super(...arguments), this.yof = -1, this.CurLevelConfigId = 0, this.CurLevelId = 0, this.blp = void 0, this.SelectRoleHandleList = [], this.CurrentFormationLevel = 0
     }
     SetActivityId(e) {
         this.yof = e
@@ -128,15 +128,18 @@ class PinballModel extends ModelBase_1.ModelBase {
         var r = this.GetActivityDataByActivityId(e);
         return !!r && !!(r = r.GetRoleData(t)) && !r.IsLocked() && (t = r.GetConfig().SubId, 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(e, 0, t, PinballDefine_1.PINBALL_ACTIVITY_CACHE_KEY2_ROLE_RED_DOT, PinballDefine_1.PINBALL_ACTIVITY_CACHE_KEY3_ROLE))
     }
-    CollectMonsterIdsByLevel(e) {
+    CollectMonsterTypesByLevel(e) {
         var t = new Set,
             e = ConfigManager_1.ConfigManager.PinballConfig.GetPinballWaveConfigListByLevel(e);
         if (e)
-            for (const n of e)
-                for (const a of n.MonsterSpawnGroup) {
-                    var r = ConfigManager_1.ConfigManager.PinballConfig.GetPinballSpawnConfigById(a);
+            for (const a of e)
+                for (const i of a.MonsterSpawnGroup) {
+                    var r = ConfigManager_1.ConfigManager.PinballConfig.GetPinballSpawnConfigById(i);
                     if (r)
-                        for (const i of r.MonsterIds) t.add(i)
+                        for (const o of r.MonsterIds) {
+                            var n = ConfigManager_1.ConfigManager.PinballConfig.GetPinballMonsterConfigById(o);
+                            t.add(n.MonsterType)
+                        }
                 }
         return t
     }

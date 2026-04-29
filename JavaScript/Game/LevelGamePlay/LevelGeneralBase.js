@@ -19,11 +19,8 @@ class LevelEventBase {
     ExecuteAction(e, t, i) {
         if (this.BaseContext = t, ControllerHolder_1.ControllerHolder.LevelGeneralController.LevelEventLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 18, "LevelEvent:开始执行行为", ["行为类型", this.Type]), ModelManager_1.ModelManager.AutoRunModel.IsInLogicTreeGmMode()) this.ExecuteInGm(e, t, i);
         else if (!LevelGeneralBaseFrameScheduler_1.LevelGeneralBaseFrameScheduler.PushActionToFrameScheduler(this, e, t, i)) {
-            if (t instanceof LevelGeneralContextDefine_1.CombinationContext) {
-                var n = t.GetContextByType(1);
-                if (!n) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "CombinationContext不合法, 内部必须包含EntityContext", ["InParams", e], ["Context", t], ["ActionId", i]));
-                this.ExecuteNew(e, n, i)
-            }
+            var n;
+            if (t instanceof LevelGeneralContextDefine_1.CombinationContext) return (n = t.GetContextByType(1)) ? void this.ExecuteNew(e, n, i) : void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "CombinationContext不合法, 内部必须包含EntityContext", ["InParams", e], ["Context", t], ["ActionId", i]));
             this.ExecuteNew(e, t, i)
         }
     }

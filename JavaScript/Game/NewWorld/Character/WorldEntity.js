@@ -67,7 +67,7 @@ class WorldEntity extends Entity_1.Entity {
     }
     static DgC(t) {
         var r = t.GetComponent(0)?.GetTemplateId();
-        return 14750008 === r || 34900001 === r || 122900013 === r || 143000034 === r || !(!(r = t.GetComponent(92)) || !r.PullCollectionWithProgress)
+        return 14750008 === r || 34900001 === r || 122900013 === r || 143000034 === r || 36000062 === r || !(!(r = t.GetComponent(92)) || !r.PullCollectionWithProgress)
     }
     OnRespawn(t) {
         return !0

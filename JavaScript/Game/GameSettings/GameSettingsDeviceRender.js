@@ -423,13 +423,13 @@ class GameSettingsDeviceRender {
     }
     static ApplyDLSSG(e) {
         try {
-            0 === e ? (this.ApplyFrameRate(this.BNa), UE.StreamlineLibraryDLSSG.SetDLSSGMode(0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 47, "EnableDLSSG 0")) : this.Xn_ && (this.ApplyFrameRate(0), this.IsRTX50() ? 1 === e ? UE.StreamlineLibraryDLSSG.SetDLSSGMode(17) : 2 === e ? UE.StreamlineLibraryDLSSG.SetDLSSGMode(23) : 3 === e && UE.StreamlineLibraryDLSSG.SetDLSSGMode(31) : UE.StreamlineLibraryDLSSG.SetDLSSGMode(251), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Game", 47, "EnableDLSSG", ["Mode", this.GAd])
+            0 === e ? (UE.StreamlineLibraryDLSSG.SetDLSSGMode(0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 47, "EnableDLSSG 0")) : this.Xn_ && (this.IsRTX50() ? 1 === e ? UE.StreamlineLibraryDLSSG.SetDLSSGMode(17) : 2 === e ? UE.StreamlineLibraryDLSSG.SetDLSSGMode(23) : 3 === e && UE.StreamlineLibraryDLSSG.SetDLSSGMode(31) : UE.StreamlineLibraryDLSSG.SetDLSSGMode(251), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Game", 47, "EnableDLSSG", ["Mode", this.GAd]), this.ApplyUnlimitedFrameRate(0 != e)
         } catch (e) {
             e instanceof Error ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Game", 47, "Module Streamline not found", ["error", e.message]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Game", 47, "Module Streamline not found", ["error", "Unknown"])
         }
     }
     static EnableDLSSG(e) {
-        this.Xn_ = 0 !== e, 0 === (this.GAd = e) ? (UE.StreamlineLibraryReflex.SetReflexMode(0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 47, "SetReflexMode 0")) : (UE.StreamlineLibraryReflex.SetReflexMode(3), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 47, "SetReflexMode 3"))
+        this.Xn_ = 0 !== e, 0 === (this.GAd = e) ? (UE.StreamlineLibraryReflex.SetReflexMode(0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 47, "SetReflexMode 0")) : (UE.StreamlineLibraryReflex.SetReflexMode(3), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 47, "SetReflexMode 3")), GameSettingsDeviceRender.ApplyUnlimitedFrameRate(this.Xn_)
     }
     static IsEnableDLSSG() {
         return this.Xn_

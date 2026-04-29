@@ -49,7 +49,7 @@ class QteManger {
             this.fkl.clear()
         }
         var t, o, r = ControllerHolder_1.ControllerHolder.FlowController.FlowSequence.OnQteStart(e.Id);
-        ModelManager_1.ModelManager.SequenceModel.IsMuteAllQte || ModelManager_1.ModelManager.SequenceModel.MuteQteList.has(r) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[FlowSequence][PlotQte] GM跳过QTE", ["QteId", r]), ControllerHolder_1.ControllerHolder.FlowController.FlowSequence.OnQteExecute(e.Id, !0)) : (t = ControllerHolder_1.ControllerHolder.CommonQteController.StartQte(r, this.$El, this.XEl, 2)) ? (o = t.Config?.BaseConfig.TimeDilation ?? 1, ModelManager_1.ModelManager.SequenceModel.CurLevelSeqActor?.SequencePlayer?.SetPlayRate(o), ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnableInteractPlot, !1), this.fkl.set(t.HandleId, e.Id), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[FlowSequence][PlotQte] Sequence Qte 开始", ["talkId", e.Id], ["QteId", r], ["handleId", t.HandleId])) : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 26, "[FlowSequence][PlotQte] Sequence Qte 失败", ["QteId", r])
+        ModelManager_1.ModelManager.SequenceModel.IsMuteAllQte || ModelManager_1.ModelManager.SequenceModel.MuteQteList.has(r) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[FlowSequence][PlotQte] GM跳过QTE", ["QteId", r]), ControllerHolder_1.ControllerHolder.FlowController.FlowSequence.OnQteExecute(e.Id, !0)) : (t = ControllerHolder_1.ControllerHolder.CommonQteController.StartQte(r, this.$El, this.XEl, 2)) ? (o = t.Config?.BaseConfig.TimeDilation ?? 1, ModelManager_1.ModelManager.SequenceModel.CurLevelSeqActor?.SequencePlayer?.SetPlayRate(o), ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnableInteractPlot, !1, !0, QteManger.N0p), this.fkl.set(t.HandleId, e.Id), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[FlowSequence][PlotQte] Sequence Qte 开始", ["talkId", e.Id], ["QteId", r], ["handleId", t.HandleId])) : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 26, "[FlowSequence][PlotQte] Sequence Qte 失败", ["QteId", r])
     }
     HandlePlotQteEnd(e) {
         ControllerHolder_1.ControllerHolder.FlowController.FlowSequence.OnQteEnd(e)
@@ -59,9 +59,10 @@ class QteManger {
         this.fkl.clear()
     }
     Ut1(e) {
-        ModelManager_1.ModelManager.SequenceModel.CurLevelSeqActor?.SequencePlayer?.SetPlayRate(1), AudioSystem_1.AudioSystem.SetRtpcValue("plot_seq_qte_time_scale", 1), ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnableInteractPlot, !0), this.fkl.delete(e.HandleId)
+        ModelManager_1.ModelManager.SequenceModel.CurLevelSeqActor?.SequencePlayer?.SetPlayRate(1), AudioSystem_1.AudioSystem.SetRtpcValue("plot_seq_qte_time_scale", 1), ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnableInteractPlot, !0, !0, QteManger.N0p), this.fkl.delete(e.HandleId)
     }
 }
+QteManger.N0p = "PlotQte";
 class UiAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
     constructor() {
         super(...arguments), this.Event = new Event_1.Event(ESequenceEventName, 8), this.qio = new Queue_1.Queue, this.Gio = !1, this.vkl = new QteManger, this.itd = new SequenceQteManager_1.SequenceQteManager, this.bZe = e => {

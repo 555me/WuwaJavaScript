@@ -11,7 +11,7 @@ const TimerSystem_1 = require("../../../../../../Core/Timer/TimerSystem"),
     PinballDefine_1 = require("../../../../Activity/ActivityContent/Pinball/PinballDefine");
 class PinballBattleTipsBase extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.mwC = void 0, this.tEt = PinballDefine_1.PINBALL_DEFAULT_TIPS_DURATION, this.PNo = void 0, this.ZCr = !1, this.FQe = e => {
+        super(...arguments), this.mwC = void 0, this.tEt = PinballDefine_1.PINBALL_DEFAULT_TIPS_DURATION, this.PNo = void 0, this.ZCr = !1, this.g0p = !1, this.FQe = e => {
             "PinballBattlePauseView" === e && this.mwC && !this.mwC.IsPause() && this.mwC.Pause()
         }, this.$Ge = e => {
             "PinballBattlePauseView" === e && this.mwC && this.mwC.IsPause() && this.mwC.Resume()
@@ -19,8 +19,8 @@ class PinballBattleTipsBase extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e = this.OpenParam,
-            i = ModelManager_1.ModelManager.PinballModel?.GetBattleCenterRootItem();
-        i && this.SetParentUiItem(i), this.PNo = e.CloseCallback, this.ZCr = e.AddMask ?? !1, this.ZCr && this.f_p(!0), this.tEt = e.CloseTime ?? PinballDefine_1.PINBALL_DEFAULT_TIPS_DURATION, this.lsp()
+            i = (this.g0p = e.MoveToBehind ?? !1, ModelManager_1.ModelManager.PinballModel?.GetBattleCenterRootItem());
+        i && (this.SetParentUiItem(i), this.g0p) && this.GetRootItem()?.SetAsFirstHierarchy(), this.PNo = e.CloseCallback, this.ZCr = e.AddMask ?? !1, this.ZCr && this.f_p(!0), this.tEt = e.CloseTime ?? PinballDefine_1.PINBALL_DEFAULT_TIPS_DURATION, this.lsp()
     }
     OnBeforeDestroy() {
         this.usp(), this.PNo?.(), this.ZCr && this.f_p(!1)

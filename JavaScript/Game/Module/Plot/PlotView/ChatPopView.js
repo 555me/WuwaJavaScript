@@ -15,6 +15,7 @@ const UE = require("ue"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
     UiManager_1 = require("../../../Ui/UiManager"),
+    CiacconaGalDefine_1 = require("../../CiacconaGal/CiacconaGalDefine"),
     LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract"),
     GenericLayout_1 = require("../../Util/Layout/GenericLayout"),
@@ -22,11 +23,12 @@ const UE = require("ue"),
     PlotDefine_1 = require("../PlotDefine"),
     MAX_CHAT_ITEM_COUNT = 2,
     ON_ALL_TALK_FINISHED_DELAY_MS = 2e3,
+    VOICE_CALLBACK_TIMEOUT_MS = 1e4,
     PROTAGONIST_ICON_FEMALE = "/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_5_a_UI.T_IconRoleHead256_5_a_UI",
     PROTAGONIST_ICON_MALE = "/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_4_a_UI.T_IconRoleHead256_4_a_UI";
 class ChatPopView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.yYC = void 0, this.SYC = [], this.MYC = [], this.EYC = 0, this.sye = !1, this.IYC = !1, this.TYC = void 0, this.RYC = 0, this.LYC = void 0, this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, this.Kjg = 0, this.Tap = void 0, this.SJd = () => {
+        super(...arguments), this.yYC = void 0, this.SYC = [], this.MYC = [], this.EYC = 0, this.sye = !1, this.IYC = !1, this.TYC = void 0, this.RYC = 0, this.LYC = void 0, this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, this.Kjg = 0, this.Tap = void 0, this.i0p = void 0, this.SJd = () => {
             this.IYC && (this.bYC(), this.eoo())
         }, this.oFC = () => new ChatItemGrid
     }
@@ -95,16 +97,16 @@ class ChatPopView extends UiViewBase_1.UiViewBase {
             if (e) {
                 const t = ++this.Kjg;
                 e = PlotAudioModel_1.PlotAudioModel.GetExternalSourcesMediaName(e);
-                this.lZi = AudioSystem_1.AudioSystem.PostEvent(PlotDefine_1.PLOT_REVIEW_LOG_AUDIO_EVENT, void 0, {
-                    ExternalSourceName: PlotDefine_1.PLOT_REVIEW_LOG_EXTERNAL_SOURCE_NAME,
+                this.lZi = AudioSystem_1.AudioSystem.PostEvent(CiacconaGalDefine_1.CIACCONA_VOICE_AUDIO_EVENT, void 0, {
+                    ExternalSourceName: CiacconaGalDefine_1.CIACCONA_VOICE_EXTN_SRC_NAME,
                     ExternalSourceMediaName: e,
                     CallbackMask: 1,
                     CallbackHandler: i => {
-                        t === this.Kjg && 0 === i && (this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, this.UYC())
+                        0 === i ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 99, "[ChatPopView] [Error_CALLBACK] EAkCallbackType.EndOfEvent", ["DialogVersion", this.Kjg]) : 3 === i && Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 99, "[ChatPopView] [Error_CALLBACK] EAkCallbackType.Duration", ["DialogVersion", this.Kjg]), t !== this.Kjg ? Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 99, "[ChatPopView] [Error_CALLBACK] DialogVersion Not Matched", ["DialogVersion", this.Kjg], ["currentVersion", t]) : 0 === i && (this.r0p(), this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, this.UYC())
                     }
-                })
-            } else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Log", 99, "[ChatPopView] 无语音配置，跳过语音", ["tidTalk", i]), this.UYC()
-        } else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Log", 99, "[ChatPopView] 无TidTalk，跳过语音"), this.UYC()
+                }), this.o0p(t)
+            } else Log_1.Log.CheckError() && Log_1.Log.Error("Log", 99, "[ChatPopView] 无语音配置，跳过语音", ["tidTalk", i]), this.UYC()
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("Log", 99, "[ChatPopView] 无TidTalk，跳过语音"), this.UYC()
     }
     UYC() {
         !this.sye || this.ShowNextTalk() || this.Rap()
@@ -124,15 +126,23 @@ class ChatPopView extends UiViewBase_1.UiViewBase {
         return this.SYC.length - this.EYC
     }
     AYC() {
-        this.Kjg++, AudioSystem_1.AudioSystem.ExecuteAction(this.lZi, 0, {
+        this.Kjg++, this.r0p(), AudioSystem_1.AudioSystem.ExecuteAction(this.lZi, 0, {
             TransitionDuration: 0
         }), this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE
     }
     OnBeforeDestroy() {
-        super.OnBeforeDestroy(), this.bYC(), this.AYC(), this.Lap()
+        super.OnBeforeDestroy(), this.bYC(), this.AYC(), this.Lap(), this.r0p()
     }
     Lap() {
         this.Tap && (TimerSystem_1.TimerSystem.Remove(this.Tap), this.Tap = void 0)
+    }
+    o0p(i) {
+        this.r0p(), this.i0p = TimerSystem_1.TimerSystem.Delay(() => {
+            this.i0p = void 0, i === this.Kjg && (Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 99, "[ChatPopView] [Error_CALLBACK] Voice callback timeout, auto continue", ["DialogVersion", this.Kjg]), this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, this.UYC())
+        }, VOICE_CALLBACK_TIMEOUT_MS)
+    }
+    r0p() {
+        this.i0p && (TimerSystem_1.TimerSystem.Remove(this.i0p), this.i0p = void 0)
     }
     fze() {
         var i, e, t = this.GetScrollViewWithScrollbar(0);

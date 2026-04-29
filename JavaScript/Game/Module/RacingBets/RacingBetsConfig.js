@@ -8,6 +8,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     DangoByType_1 = require("../../../Core/Define/ConfigQuery/DangoByType"),
     RacingBetConversionRateById_1 = require("../../../Core/Define/ConfigQuery/RacingBetConversionRateById"),
     RacingBetConversionRateBySeasonId_1 = require("../../../Core/Define/ConfigQuery/RacingBetConversionRateBySeasonId"),
+    RacingBetMapPointById_1 = require("../../../Core/Define/ConfigQuery/RacingBetMapPointById"),
     RacingBetMapPointBySeasonId_1 = require("../../../Core/Define/ConfigQuery/RacingBetMapPointBySeasonId"),
     RacingBetRankOpenTimeById_1 = require("../../../Core/Define/ConfigQuery/RacingBetRankOpenTimeById"),
     RacingBetsBulletScreenById_1 = require("../../../Core/Define/ConfigQuery/RacingBetsBulletScreenById"),
@@ -72,6 +73,11 @@ class RacingBetsConfig extends ConfigBase_1.ConfigBase {
         var n = RacingBetConversionRateBySeasonId_1.configRacingBetConversionRateBySeasonId.GetConfigList(e);
         if (void 0 !== n) return n;
         Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 58, "RacingBetConversionRate表无效seasonId", ["seasonId", e])
+    }
+    GetRacingBetMapPointConfig(e) {
+        var n = RacingBetMapPointById_1.configRacingBetMapPointById.GetConfig(e);
+        if (void 0 !== n) return n;
+        Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "RacingBetMapPoint表无效pointId", ["pointId", e])
     }
     GetRacingBetMapPointList(e) {
         var n = RacingBetMapPointBySeasonId_1.configRacingBetMapPointBySeasonId.GetConfigList(e);

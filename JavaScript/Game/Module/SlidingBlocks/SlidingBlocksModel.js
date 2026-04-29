@@ -159,7 +159,7 @@ class SlidingBlocksModel extends ModelBase_1.ModelBase {
         super(...arguments), this.EnableDebug = !1, this.BoxMeshCache = void 0, this.GameData = new SlidingBlocksGameData, this.GameStage = 0
     }
     get IsInGame() {
-        return 0 !== this.GameStage
+        return 0 < this.GameStage && this.GameStage <= 4
     }
     get IsGameRunning() {
         return 2 === this.GameStage

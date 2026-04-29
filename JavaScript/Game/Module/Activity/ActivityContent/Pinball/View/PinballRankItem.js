@@ -4,10 +4,13 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.PinballRankItem = void 0;
 const UE = require("ue"),
     TimeUtil_1 = require("../../../../../Common/TimeUtil"),
+    ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
     GridProxyAbstract_1 = require("../../../../Util/Grid/GridProxyAbstract"),
     GenericLayout_1 = require("../../../../Util/Layout/GenericLayout"),
     LguiUtil_1 = require("../../../../Util/LguiUtil"),
-    PinballRankRoleHeadItem_1 = require("./PinballRankRoleHeadItem");
+    PinballDefine_1 = require("../PinballDefine"),
+    PinballRankRoleHeadItem_1 = require("./PinballRankRoleHeadItem"),
+    TOP_RANK_COUNT = 3;
 class PinballRankItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.HJC = void 0, this.bqC = () => {
@@ -30,22 +33,29 @@ class PinballRankItem extends GridProxyAbstract_1.GridProxyAbstract {
     OnStart() {
         this.HJC = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(6), this.bqC, this.GetItem(8).GetOwner())
     }
-    Refresh(t, i, e) {
-        t.HasData ? this.jJC(e + 1) : (this.GetTexture(0)?.SetUIActive(!1), this.GetText(1)?.SetUIActive(!1)), this.$JC(t), this.kNC(t)
+    Refresh(i, e, t) {
+        i.HasData ? this.jJC(t + 1) : (this.GetTexture(0)?.SetUIActive(!1), this.GetText(1)?.SetUIActive(!1)), this.$JC(i), this.kNC(i)
     }
-    jJC(t) {
-        var i = this.GetTexture(0),
-            e = this.GetText(1),
+    jJC(i) {
+        var e, t = this.GetTexture(0),
+            r = this.GetText(1),
             s = this.GetText(2);
-        t <= 3 ? (i?.SetUIActive(!0), e?.SetUIActive(!1), s?.SetUIActive(!1), i && this.SetTextureByPath(`/Game/Aki/UI/UIResources/UIActivity/Image/Activity33/CatapultStory/RankList/T_RankListNo${t}.T_RankListNo` + t, i)) : (i?.SetUIActive(!1), e?.SetUIActive(!0), s?.SetUIActive(!1), e?.SetText(t.toString()))
+        i <= TOP_RANK_COUNT ? (t?.SetUIActive(!0), r?.SetUIActive(!1), s?.SetUIActive(!1), t && ((e = this.m0p(i)) ? this.SetTextureByPath(e, t) : (t.SetUIActive(!1), r?.SetUIActive(!0), r?.SetText(i.toString())))) : (t?.SetUIActive(!1), r?.SetUIActive(!0), s?.SetUIActive(!1), r?.SetText(i.toString()))
     }
-    $JC(t) {
-        var i;
-        t.HasData ? (this.GetText(3)?.SetUIActive(!0), this.GetText(2)?.SetUIActive(!1), this.GetText(3)?.SetText(t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "Pinball_Level_TowerLevelInfo", t.TowerLevel), i = Math.floor(t.CostTime), i = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat5(i), this.GetText(5)?.SetText(i)) : (this.GetText(3)?.SetUIActive(!0), this.GetText(2)?.SetUIActive(!0), this.GetText(3)?.SetText(t.Name), this.GetText(4)?.SetText(""), this.GetText(5)?.SetText(""), this.GetTexture(0)?.SetUIActive(!1), this.GetText(1)?.SetUIActive(!1))
+    m0p(i) {
+        i = PinballDefine_1.pinballRankTopIconResourceKeys[i];
+        if (i) {
+            i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i);
+            if (i) return i
+        }
     }
-    kNC(t) {
-        var i = t.Formation;
-        i && 0 < i.length ? (this.HJC?.GetRootUiItem()?.SetUIActive(!0), this.GetText(7)?.SetUIActive(!1), this.HJC?.RefreshByData(i)) : (this.HJC?.GetRootUiItem()?.SetUIActive(!1), t.IsMyRank && !t.HasData ? this.GetText(7)?.SetUIActive(!0) : this.GetText(7)?.SetUIActive(!1))
+    $JC(i) {
+        var e;
+        i.HasData ? (this.GetText(3)?.SetUIActive(!0), this.GetText(2)?.SetUIActive(!1), this.GetText(3)?.SetText(i.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "Pinball_Level_TowerLevelInfo", i.TowerLevel), e = TimeUtil_1.TimeUtil.GetTimeDataFormatWithHour(i.CostTime), this.GetText(5)?.SetText(e)) : (this.GetText(3)?.SetUIActive(!0), this.GetText(2)?.SetUIActive(!0), this.GetText(3)?.SetText(i.Name), this.GetText(4)?.SetText(""), this.GetText(5)?.SetText(""), this.GetTexture(0)?.SetUIActive(!1), this.GetText(1)?.SetUIActive(!1))
+    }
+    kNC(i) {
+        var e = i.Formation;
+        e && 0 < e.length ? (this.HJC?.GetRootUiItem()?.SetUIActive(!0), this.GetText(7)?.SetUIActive(!1), this.HJC?.RefreshByData(e)) : (this.HJC?.GetRootUiItem()?.SetUIActive(!1), i.IsMyRank && !i.HasData ? this.GetText(7)?.SetUIActive(!0) : this.GetText(7)?.SetUIActive(!1))
     }
 }
 exports.PinballRankItem = PinballRankItem;

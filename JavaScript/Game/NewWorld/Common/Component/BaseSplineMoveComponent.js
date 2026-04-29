@@ -31,7 +31,7 @@ const UE = require("ue"),
     AUTO_PILOT_ROUTE_ID = exports.INVALID_TIME_KEY = -1;
 class SplineMoveParams {
     constructor() {
-        this.Id = 0, this.Config = void 0, this.Entity = void 0, this.AllowInherit = !1, this.MarkInherited = !1, this.Spline = void 0, this.aHm = 0, this.hHm = 0, this.Type = "PathLine", this.MaxOffsetDist = 0, this.OnlyForward = !1, this.xbm = !1, this.InputLimitAngle = 0, this.InputLimitCos = 0, this.InputLimitSin = 0, this.LayerVerticalLimit = HEIGHT_LIMIT, this.AutoExitSplineDist = 0, this.UseSplineGravity = !1, this.AdjustFacingType = void 0, this.ConfigDaPath = void 0, this.IsAdaptiveClimbInput = !1, this.IsDisableStopAnim = !1, this.AdjustFacingLimit = 0, this.AdjustFacingLimitCurve = void 0, this.AdjustFacingLimitPitchSin = Math.sin(60 * MathUtils_1.MathUtils.DegToRad), this.EdgeLimitCurve = CurveUtils_1.CurveUtils.DefaultLinear, this.IsDelayClear = !1, this.EarliestLeaveTime = 0, this.NeedLimitSoarTransform = !1, this.MaxSoarSplineSpeed = 0, this.SoarFriction = 0, this.SoarSprintLimit = 0, this.PredictDist = 2e3, this.InputCorrectionBaseAngle = 30, this.InputCorrectionCurve = void 0, this.AutoDriveStandbyTime = 0, this.AutoSprint = !1, this.DisableAutoForward = !1, this.AutopilotRoute = void 0, this.CurrentRouteIndex = 0, this.KeyOfAutopilotRoute = new Array
+        this.Id = 0, this.Config = void 0, this.Entity = void 0, this.AllowInherit = !1, this.MarkInherited = !1, this.Spline = void 0, this.aHm = 0, this.hHm = 0, this.Type = "PathLine", this.MaxOffsetDist = 0, this.OnlyForward = !1, this.xbm = !1, this.InputLimitAngle = 0, this.InputLimitCos = 0, this.InputLimitSin = 0, this.LayerVerticalLimit = HEIGHT_LIMIT, this.AutoExitSplineDist = 0, this.UseSplineGravity = !1, this.AdjustFacingType = void 0, this.ConfigDaPath = void 0, this.IsAdaptiveClimbInput = !1, this.IsDisableStopAnim = !1, this.IsAllowEarlyExitClimb = !1, this.AdjustFacingLimit = 0, this.AdjustFacingLimitCurve = void 0, this.AdjustFacingLimitPitchSin = Math.sin(60 * MathUtils_1.MathUtils.DegToRad), this.EdgeLimitCurve = CurveUtils_1.CurveUtils.DefaultLinear, this.IsDelayClear = !1, this.EarliestLeaveTime = 0, this.NeedLimitSoarTransform = !1, this.MaxSoarSplineSpeed = 0, this.SoarFriction = 0, this.SoarSprintLimit = 0, this.PredictDist = 2e3, this.InputCorrectionBaseAngle = 30, this.InputCorrectionCurve = void 0, this.AutoDriveStandbyTime = 0, this.AutoSprint = !1, this.DisableAutoForward = !1, this.AutopilotRoute = void 0, this.CurrentRouteIndex = 0, this.KeyOfAutopilotRoute = new Array
     }
     get CurrentMaxOffset() {
         return this.aHm
@@ -61,7 +61,7 @@ class SplineMoveParams {
                     case 1:
                         this.AdjustFacingLimit = i.FacingConfig.Yaw ?? 0
                 }
-                this.ConfigDaPath = i.SplineMoveConfigDaPath, this.IsAdaptiveClimbInput = i.IsAdaptiveClimbInput ?? !1, this.IsDisableStopAnim = i.IsDisableStopAnim ?? !1;
+                this.ConfigDaPath = i.SplineMoveConfigDaPath, this.IsAdaptiveClimbInput = i.IsAdaptiveClimbInput ?? !1, this.IsDisableStopAnim = i.IsDisableStopAnim ?? !1, this.IsAllowEarlyExitClimb = i.IsAllowEarlyExitClimb ?? !1;
                 break;
             case "AirPassage":
                 var h = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)?.Entity?.GetComponent(294);

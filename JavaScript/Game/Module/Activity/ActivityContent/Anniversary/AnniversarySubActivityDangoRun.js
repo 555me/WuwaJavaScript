@@ -36,9 +36,9 @@ class AnniversarySubActivityDangoRun extends AnniversarySubActivityDataBase_1.An
             var n, s, o, v, r = this.ActivityData?.GetGroupRewardData(1),
                 c = this.ActivityData?.GetGroupRewardData(3);
             for (const A of r.GetRewardDataList())
-                for ([n, s] of A.RewardConfig.TargetReward) n === AnniversaryActivityData_1.PERSONAL_ITEM_CONFIG_ID && A.CanReceiveReward() && (i += s);
+                for ([n, s] of A.RewardConfig.TargetReward) n === AnniversaryActivityData_1.PERSONAL_ITEM_CONFIG_ID && A.IsTaskReceived() && (i += s);
             for (const u of c.GetRewardDataList())
-                for ([o, v] of u.RewardConfig.TargetReward) o === AnniversaryActivityData_1.PERSONAL_ITEM_CONFIG_ID && u.CanReceiveReward() && (i += v)
+                for ([o, v] of u.RewardConfig.TargetReward) o === AnniversaryActivityData_1.PERSONAL_ITEM_CONFIG_ID && u.IsTaskReceived() && (i += v)
         }
         return [i, t]
     }
@@ -58,7 +58,7 @@ class AnniversarySubActivityDangoRunUiItem extends AnniversaryActivityEnterItem_
     }
     L9C() {
         var t, i;
-        this.Data && (t = this.Data) && (t = t.GetCurrentDangoIconStr(), this.zCp !== t) && (i = void 0 !== (this.zCp = t) && 0 < t.length, this.GetItem(4)?.SetUIActive(i), this.TrySetTextureByPath(t, this.GetTexture(5)))
+        this.Data && (t = this.Data) && (i = void 0 !== (t = t.GetCurrentDangoIconStr()) && 0 < t.length, this.GetItem(4)?.SetUIActive(i), this.GetTexture(5)?.SetUIActive(i), this.zCp !== t) && (this.zCp = t, this.TrySetTextureByPath(t, this.GetTexture(5)))
     }
 }
 exports.AnniversarySubActivityDangoRunUiItem = AnniversarySubActivityDangoRunUiItem;

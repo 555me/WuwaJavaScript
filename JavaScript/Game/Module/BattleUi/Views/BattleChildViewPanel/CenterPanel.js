@@ -80,7 +80,7 @@ class CenterPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         await Promise.all([this.WJe(), this.KJe(), this.QJe(), this.$7m(), this.XJe()]), this.GetItem(2).SetUIActive(!1), Info_1.Info.IsInTouch() && this.GetItem(4).SetUIActive(!1), this.klg(), this.Qef()
     }
     OnShowBattleChildViewPanel() {
-        this.TJe?.ShowBattleVisibleChildView(), this.MJe?.OnShowBattleChildViewPanel(), this.H7m?.OnShowBattleChildViewPanel(), this.$ef?.OnShowBattleChildViewPanel()
+        this.TJe?.ShowBattleVisibleChildView(), this.lxg(), this.MJe?.OnShowBattleChildViewPanel(), this.H7m?.OnShowBattleChildViewPanel(), this.$ef?.OnShowBattleChildViewPanel()
     }
     OnHideBattleChildViewPanel() {
         this.TJe?.HideBattleVisibleChildView(), this.MJe?.OnHideBattleChildViewPanel(), this.H7m?.OnHideBattleChildViewPanel(), this.$ef?.OnHideBattleChildViewPanel()

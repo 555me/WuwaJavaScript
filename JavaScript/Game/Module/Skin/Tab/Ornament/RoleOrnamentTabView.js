@@ -47,7 +47,7 @@ class RoleOrnamentTabView extends UiTabViewBase_1.UiTabViewBase {
         }, this.D01 = () => {
             this.oTl(), this.YqC(), this.L9m.EndCameraInput()
         }, this.m2C = () => {
-            this.YqC(), this.u2C(!1), this.g2C()
+            this.YqC(!0), this.u2C(!1), this.g2C()
         }, this.f2C = () => {
             this.C2C(), this.p2C()
         }, this.h2C = () => this.yil.GetSelectedSkinId(), this.l2C = () => this.yil.GetSelectedOrnamentId()
@@ -102,14 +102,14 @@ class RoleOrnamentTabView extends UiTabViewBase_1.UiTabViewBase {
             s = t.GetRoleOrnamentData(i),
             s = (this.T2e(s.GetName(), s.GetBgDescription()), this.yil.GetSelectedSkinId()),
             n = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(s).IsLocked(),
-            r = t.IsOwnOrnament(i),
-            a = n && r,
-            h = (a && this.n2C.SetShowText("OrnamentUiText_04"), r && !n),
+            a = t.IsOwnOrnament(i),
+            r = n && a,
+            h = (r && this.n2C.SetShowText("OrnamentUiText_04"), a && !n),
             o = ModelManager_1.ModelManager.RoleOrnamentModel.IsSkinWearingOrnament(i, s),
-            _ = (h && this.ZAt.SetShowText(o ? "OrnamentUiText_02" : "OrnamentUiText_01"), !r),
+            _ = (h && this.ZAt.SetShowText(o ? "OrnamentUiText_02" : "OrnamentUiText_01"), !a),
             _ = (this.o2C.SetActive(_), _ && this.tTl(i), t.GetConflictOrnamentsOnSkin(i, s, !1)),
             t = !o && 0 < _.length,
-            s = (t && (i = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(_[0]), this.n2C.SetLocalText("OrnamentUiText_03", MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Name)), e) && (this.UiViewSequence.StopSequenceByKey("RedTips"), this.UiViewSequence.PlaySequence("RedTips")), this.n2C.SetActive(a || t), r && n);
+            s = (t && (i = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(_[0]), this.n2C.SetLocalText("OrnamentUiText_03", MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Name)), e) && (this.UiViewSequence.StopSequenceByKey("RedTips"), this.UiViewSequence.PlaySequence("RedTips")), this.n2C.SetActive(r || t), a && n);
         s && this.ZAt.SetShowText("OrnamentUiText_07"), this.ZAt.SetUiActive(h || s), e && (this.UiViewSequence.StopSequenceByKey("Switch"), this.UiViewSequence.PlaySequence("Switch"))
     }
     zqC() {
@@ -144,11 +144,14 @@ class RoleOrnamentTabView extends UiTabViewBase_1.UiTabViewBase {
         var e = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.L9m.RoleId);
         void 0 !== e && void 0 !== this.L9m.TsUiSceneRoleActor && RoleController_1.RoleController.RefreshUiSceneRoleActor(this.L9m.TsUiSceneRoleActor, this.L9m.RoleId, e.GetRoleSkinId())
     }
-    YqC() {
-        var e = this.yil.GetSelectedSkinId(),
-            t = [];
-        for (const i of ModelManager_1.ModelManager.RoleOrnamentModel.GetSkinAllWearingOrnaments(e)) t.push(UiModelUtil_1.UiModelUtil.BuildOrnamentModelContext(e, i));
-        UiModelUtil_1.UiModelUtil.RefreshRoleOrnaments(this.L9m.TsUiSceneRoleActor.Model, t)
+    YqC(e = !1) {
+        if (void 0 !== this.L9m.TsUiSceneRoleActor) {
+            var t = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.L9m.RoleId),
+                i = e ? this.yil.GetSelectedSkinId() : t.GetRoleSkinId(),
+                s = [];
+            for (const n of ModelManager_1.ModelManager.RoleOrnamentModel.GetSkinAllWearingOrnaments(i)) s.push(UiModelUtil_1.UiModelUtil.BuildOrnamentModelContext(i, n));
+            UiModelUtil_1.UiModelUtil.RefreshRoleOrnaments(this.L9m.TsUiSceneRoleActor.Model, s)
+        }
     }
     DKC() {
         var e = this.yil.GetSelectedOrnamentId();
@@ -172,11 +175,11 @@ class RoleOrnamentTabView extends UiTabViewBase_1.UiTabViewBase {
         var i = this.yil.GetSelectedOrnamentId(),
             s = this.yil.GetSelectedSkinId(),
             n = this.xKC(),
-            r = this.emp,
+            a = this.emp,
             e = (this.emp && (this.emp = !1), n ? "1001" : this.M2C(i, e)),
             i = this.E2C(i, s, n),
             s = UiCameraHandleData_1.UiCameraHandleData.NewByHandleName(i);
-        s.ViewName = i, UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandle(s, !r, !r, e, !1, () => {
+        s.ViewName = i, UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandle(s, !a, !a, e, !1, () => {
             t?.()
         })
     }

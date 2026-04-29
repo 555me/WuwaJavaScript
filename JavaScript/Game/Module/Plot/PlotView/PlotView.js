@@ -38,7 +38,11 @@ const puerts_1 = require("puerts"),
     ZOOM_RATE = 1.2,
     DEFAULT_PATH = "/Game/Aki/UI/UIResources/Common/Image/T_CommonDefault_UI.T_CommonDefault_UI",
     CLICK_AUDIO_EVENT = "play_ui_ia_spl_plot_next",
-    PLOT_AUTO_HIDE_MOUSE_DELAY = 3e3;
+    PLOT_AUTO_HIDE_MOUSE_DELAY = 3e3,
+    NEW_LEVEL_B_STYLE_TEXT_SCROLL_MIN_HEIGHT = 60,
+    NEW_LEVEL_B_STYLE_TEXT_SCROLL_MAX_HEIGHT = 194,
+    LEGACY_TEXT_SCROLL_MIN_HEIGHT = 174,
+    LEGACY_TEXT_SCROLL_MAX_HEIGHT = 340;
 class PlotView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
         super(...arguments), this.CurOption = new Array, this.seo = void 0, this.qZi = void 0, this.InteractController = void 0, this.aeo = void 0, this.heo = 0, this.leo = !1, this._eo = void 0, this.ueo = void 0, this.deo = void 0, this.Fuc = void 0, this.geo = void 0, this.BRC = !0, this.c$C = !1, this.d$C = void 0, this.Hnt = void 0, this.Mbn = !1, this.Sbn = !1, this.veo = void 0, this.Meo = void 0, this.Eeo = void 0, this.Seo = void 0, this.yeo = void 0, this.Ieo = void 0, this.Teo = void 0, this.Leo = void 0, this.Deo = void 0, this.Reo = 0, this.Ueo = 0, this.Aeo = !1, this.Peo = !1, this.Lrt = !0, this.xeo = !1, this.weo = void 0, this.Beo = !1, this.x8i = void 0, this.vya = void 0, this.Etl = (t, i) => {
@@ -300,7 +304,7 @@ class PlotView extends UiTickViewBase_1.UiTickViewBase {
         var t = ModelManager_1.ModelManager.PlotModel.PlotConfig.SubtitleLevel,
             e = this.GetItem(41),
             s = this.GetScrollView(25)?.GetRootComponent()?.GetOwner()?.GetComponentByClass(UE.UISizeControlByOther.StaticClass());
-        if ("LevelC" === t && ModelManager_1.ModelManager.PlotModel.IsUsingNewLevelBStyle() ? (this.gto(!1, !1), this.GetItem(3).SetAlpha(1), s && (s.MinHeight = 60), e && e.SetAnchorOffsetY(this.CCp(Info_1.Info.InputControllerMainType))) : (this.gto(!0), s && (s.MinHeight = 174), e && e.SetAnchorOffsetY(0)), this.geo.IsInteraction || !ModelManager_1.ModelManager.PlotModel.PlotConfig.CanInteractive) this.Yeo(!0), this.Cto(!1), this.leo = !0;
+        if ("LevelC" === t && ModelManager_1.ModelManager.PlotModel.IsUsingNewLevelBStyle() ? (this.gto(!1, !1), this.GetItem(3).SetAlpha(1), s && (s.MinHeight = NEW_LEVEL_B_STYLE_TEXT_SCROLL_MIN_HEIGHT, s.MaxHeight = NEW_LEVEL_B_STYLE_TEXT_SCROLL_MAX_HEIGHT), e && e.SetAnchorOffsetY(this.CCp(Info_1.Info.InputControllerMainType))) : (this.gto(!0), s && (s.MinHeight = LEGACY_TEXT_SCROLL_MIN_HEIGHT, s.MaxHeight = LEGACY_TEXT_SCROLL_MAX_HEIGHT), e && e.SetAnchorOffsetY(0)), this.geo.IsInteraction || !ModelManager_1.ModelManager.PlotModel.PlotConfig.CanInteractive) this.Yeo(!0), this.Cto(!1), this.leo = !0;
         else {
             let t = i.WaitTime;
             void 0 === t && (t = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.JumpWaitTime, i.WaitTime = t), t < ModelManager_1.ModelManager.PlotModel.PlotTemplate.MinWaitingTime && (t = ModelManager_1.ModelManager.PlotModel.PlotTemplate.MinWaitingTime, i.WaitTime = t), (t = TimeUtil_1.TimeUtil.SetTimeMillisecond(t)) < TimerSystem_1.MIN_TIME ? (this.Yeo(!0), this.Cto(!1), this.leo = !0) : (this.Yeo(!1), this.Cto(!0), this.qZi = TimerSystem_1.TimerSystem.Delay(t => {

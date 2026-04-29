@@ -35,15 +35,15 @@ class BossPilingNewBuffTipsView extends UiViewBase_1.UiViewBase {
     OnStart() {
         var e = this.OpenParam,
             [i, s] = ConfigManager_1.ConfigManager.BossPilingConfig.GetTipsPlayRate(),
-            s = (this.PlayRate = 1 < ModelManager_1.ModelManager.BossPilingModel.InstBuffAcquireCount ? s : i, ConfigManager_1.ConfigManager.BossPilingConfig.GetBuffInfo(e.BuffId)),
-            i = (this.EHC?.Refresh(e.OldValue, e.NewValue, Number(s.BuffId)), ConfigManager_1.ConfigManager.InventoryConfig.GetItemQualityConfig(s.Quality));
-        const t = UE.Color.FromHex(i.TextColor);
-        this.GetText(1).SetColor(t), this.rgi = 5 <= (i?.Id ?? 0);
-        var r = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(this.rgi ? "NS_Fx_LGUI_Item_Golden" : "NS_Fx_LGUI_Item_Other");
-        ResourceSystem_1.ResourceSystem.LoadAsync(r, UE.NiagaraSystem, e => {
+            s = (this.PlayRate = 1 < ModelManager_1.ModelManager.BossPilingModel.InstBuffAcquireCount ? s : i, ConfigManager_1.ConfigManager.BossPilingConfig.GetBuffInfo(e.BuffId));
+        this.EHC?.Refresh(e.OldValue, e.NewValue, Number(s.BuffId));
+        const t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemQualityConfig(s.Quality);
+        this.rgi = 5 <= (t?.Id ?? 0);
+        i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(this.rgi ? "NS_Fx_LGUI_Item_Golden" : "NS_Fx_LGUI_Item_Other");
+        ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.NiagaraSystem, e => {
             var i;
-            e && UiManager_1.UiManager.IsViewOpen("BossPilingNewBuffTipsView") && this.RootItem && ((i = this.GetUiNiagara(5)).SetNiagaraSystem(e), this.rgi || (i.ColorParameter.Get("Color").Constant = UE.LinearColor.FromSRGBColor(t)))
-        }, 100, this.MemoryTag), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), s.Desc, ...s.DescArgs), this.BuffItem.Refresh(e.BuffId, !1, 0), this.SetTextureByPath(i.AcquireNewItemQualityTexPath, this.GetTexture(4)), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe.BindSequenceCloseEvent(e => {
+            e && UiManager_1.UiManager.IsViewOpen("BossPilingNewBuffTipsView") && this.RootItem && ((i = this.GetUiNiagara(5)).SetNiagaraSystem(e), this.rgi || (e = UE.Color.FromHex(t.TextColor), i.ColorParameter.Get("Color").Constant = UE.LinearColor.FromSRGBColor(e)))
+        }, 100, this.MemoryTag), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), s.Desc, ...s.DescArgs), this.BuffItem.Refresh(e.BuffId, !1, 0), this.SetTextureByPath(t.AcquireNewItemQualityTexPath, this.GetTexture(4)), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe.BindSequenceCloseEvent(e => {
             "Golden" !== e && "Start01" !== e || this.CloseMe()
         }), this.GetItem(6)?.SetUIActive(0 === e.OldValue), this.GetTexture(0)?.SetUIActive(!1)
     }

@@ -310,7 +310,7 @@ let CharacterDriveVehicleComponent = class CharacterDriveVehicleComponent extend
         }
     }
     ShouldDisableMoveSync() {
-        return !!this.VehicleEntity?.GetComponent(0)?.IsVehicle()
+        return !!this.VehicleEntity?.GetComponent(0)?.IsVehicle() || "Thunderbird" === this.VehicleType
     }
     GetUeGameplayTypeFromVehicleType(e) {
         switch (e) {

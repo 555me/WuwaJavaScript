@@ -236,7 +236,7 @@ exports.MenuController = MenuController, (_a = MenuController).lWa = (e, t, n) =
 }, MenuController.UF1 = () => {
     UiManager_1.UiManager.OpenView("SubPackageDownLoadView")
 }, MenuController.AFm = () => {
-    Info_1.Info.IsMobilePlatform() ? UiManager_1.UiManager.OpenView("SubPackageDownLoadMobileClearPopView") : UiManager_1.UiManager.OpenView("SubPackageDownLoadClearTipsView")
+    Info_1.Info.IsMobilePlatform() ? ModelManager_1.ModelManager.GameModeModel.IsMulti ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ConnectBanCleanResource") : UiManager_1.UiManager.OpenView("SubPackageDownLoadMobileClearPopView") : UiManager_1.UiManager.OpenView("SubPackageDownLoadClearTipsView")
 }, MenuController.ita = e => {
     for (var [t, n] of e) 0 === t ? GameSettingsManager_1.GameSettingsManager.HandleValueChange(GameSettingsDefine_1.EFunction.KeyboardLockEnemyMode, n, 1) : 1 === t && GameSettingsManager_1.GameSettingsManager.HandleValueChange(GameSettingsDefine_1.EFunction.GamepadLockEnemyMode, n, 1)
 }, MenuController.OpenFilterSettingView = () => {

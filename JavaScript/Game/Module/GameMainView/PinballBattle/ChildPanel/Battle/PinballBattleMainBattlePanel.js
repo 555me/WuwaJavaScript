@@ -33,10 +33,11 @@ const puerts_1 = require("puerts"),
     DASH_SKILL_INDEX = 1,
     dashBarRange = [0, .75],
     PROGRESS_STAR_WIDTH = 50,
-    PROGRESS_BAR_WIDTH = 428;
+    PROGRESS_BAR_WIDTH = 428,
+    comboSeqNames = ["Combo_In", "Combo_Out", "Combo_Up"];
 class PinballBattleMainBattlePanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     constructor() {
-        super(...arguments), this.Qyi = void 0, this.duC = [], this.$be = void 0, this.m_C = void 0, this.TYe = void 0, this.xfC = void 0, this.aRd = void 0, this.AwC = void 0, this.Znp = void 0, this.Hea = void 0, this.Tup = void 0, this.xdC = void 0, this.esp = void 0, this.tsp = !1, this.k3C = 0, this.uwa = t => {
+        super(...arguments), this.Qyi = void 0, this.duC = [], this.$be = void 0, this.m_C = void 0, this.TYe = void 0, this.xfC = void 0, this.aRd = void 0, this.AwC = void 0, this.Znp = void 0, this.Hea = void 0, this.xdC = void 0, this.esp = void 0, this.Wpp = !0, this.tsp = !1, this.k3C = 0, this.HOu = void 0, this.uwa = t => {
             "Combo_Out" === t && this.AwC?.SetUIActive(!1)
         }, this.isp = t => {
             this.Hea?.PlayOrReplaySequenceByName(t ? "Fever_In" : "Fever_Out")
@@ -53,7 +54,7 @@ class PinballBattleMainBattlePanel extends BattleChildViewPanel_1.BattleChildVie
                 t.StartClickCooldown()
             })
         }, this.GCp = () => {
-            this.Hea?.PlayOrReplaySequenceByName("Switch_In")
+            this.f0p()
         }, this.DdC = t => {
             4 === t.HeadUiType && this.m_C?.Refresh(t)
         }, this.BpC = () => {
@@ -61,7 +62,7 @@ class PinballBattleMainBattlePanel extends BattleChildViewPanel_1.BattleChildVie
                 e = t.Score;
             this.xfC?.SetText(e.toString()), this.Nqe(t.LevelScoreTargetList, e)
         }, this.tRC = t => {
-            0 === this.k3C && 0 < t ? (this.Hea?.PlayOrReplaySequenceByName("Combo_In"), this.AwC?.SetUIActive(!0)) : 0 < this.k3C && 0 === t ? this.Hea?.PlayOrReplaySequenceByName("Combo_Out") : this.Hea?.PlayOrReplaySequenceByName("Combo_Up"), 0 !== (this.k3C = t) && this.aRd?.SetText(t.toString())
+            0 === this.k3C && 0 < t ? this.Kpp("Combo_In") : 0 < this.k3C && 0 === t ? this.Kpp("Combo_Out") : this.Kpp("Combo_Up"), 0 !== (this.k3C = t) && (this.AwC?.SetUIActive(!0), this.aRd?.SetText(t.toString()))
         }, this.nip = t => {
             var t = Math.floor(t / CommonDefine_1.MILLIONSECOND_PER_SECOND),
                 e = Math.floor(t % TimeUtil_1.TimeUtil.Hour / TimeUtil_1.TimeUtil.Minute),
@@ -76,7 +77,7 @@ class PinballBattleMainBattlePanel extends BattleChildViewPanel_1.BattleChildVie
             t && t.OnInputTriggerBar()
         }, this.Y8C = () => {
             var t = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController;
-            t.LaunchPhaseController?.IsActive() || t.HasAnyPlayerUseSkill() || 0 === Time_1.Time.TimeDilation || t.OnInputUseTeamSkill(DASH_SKILL_INDEX)
+            this.Qpp(t) && t.OnInputUseTeamSkill(DASH_SKILL_INDEX)
         }, this.Zs_ = () => {
             var t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(492);
             t.FunctionMap.set(2, () => {
@@ -87,14 +88,7 @@ class PinballBattleMainBattlePanel extends BattleChildViewPanel_1.BattleChildVie
             e ? (this.BindDashAttrDelegate(e), this.J8C()) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 90, "实体没有属性组件！EntityId：" + t.EntityId_)
         }, this.osp = (t, e) => {
             this.J8C()
-        }, this.nsp = 0, this.ssp = !1, this.k8g = 0, this.Rup = (t, e) => {
-            "Sequence_Change_In" === e && this.Lup.OnCutSceneSwitch()
-        }, this.bup = t => {
-            "Start" === t && this.Lup.OnCutSceneEnd(), this.GetItem(19)?.SetUIActive(!1)
-        }
-    }
-    get Lup() {
-        return ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController
+        }, this.nsp = 0, this.ssp = !1, this.k8g = 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -134,27 +128,25 @@ class PinballBattleMainBattlePanel extends BattleChildViewPanel_1.BattleChildVie
         this.sip(), this.asp(), this.zDn(), this.dQg(), this.FFf(), this.nit(), this.Z2f(), this.H8C(), ModelManager_1.ModelManager.PinballModel?.SetBattleCenterRootItem(this.GetItem(17))
     }
     OnBeforeDestroy() {
-        this.UnBindDashAttrDelegate(), ModelManager_1.ModelManager.PinballModel?.ClearBattleCenterRootItem(), this.Hea?.Clear(), this.Tup?.Clear()
+        this.UnBindDashAttrDelegate(), ModelManager_1.ModelManager.PinballModel?.ClearBattleCenterRootItem(), this.Hea?.Clear()
     }
     OnShowBattleChildViewPanel(t) {
-        this.RefreshRoleSkillItemList(), this.iHd(), this.QIg(!0), this.Hea?.PlayOrReplaySequenceByName("Switch_In")
+        this.RefreshRoleSkillItemList(), this.iHd(), this.QIg(!0), this.Ypp(), this.f0p()
     }
     OnHideBattleChildViewPanel() {
         this.QIg(!1)
     }
     OnTickBattleChildViewPanel(t) {
-        this.hsp(t * Time_1.Time.TimeDilation)
+        this.hsp(t * Time_1.Time.TimeDilation), this.Xpp()
     }
     QIg(t) {
         ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildVisible(0, 16, t, !0), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildVisible(0, 0, t, !0), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildVisible(0, 25, t, !0)
     }
     nit() {
-        this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Hea.BindSequenceCloseEvent(this.uwa);
-        var t = this.GetItem(19);
-        t.SetUIActive(!1), t.GetOwner().OnSequencePlayEvent.Bind(this.Rup), this.Tup = new LevelSequencePlayer_1.LevelSequencePlayer(t), this.Tup.BindSequenceCloseEvent(this.bup)
+        this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Hea.BindSequenceCloseEvent(this.uwa)
     }
     sip() {
-        this.TYe = this.GetText(8), this.xfC = this.GetArtText(9), this.aRd = this.GetArtText(15), this.Znp = this.GetTexture(11), this.AwC = this.GetItem(14)
+        this.TYe = this.GetText(8), this.xfC = this.GetArtText(9), this.aRd = this.GetArtText(15), this.Znp = this.GetTexture(11), this.AwC = this.GetItem(14), this.HOu = this.GetButton(6)
     }
     AddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballEntityHpChanged, this.DdC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballScoreChanged, this.BpC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballComboChanged, this.tRC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballEntityCreated, this.Ecu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnKscPlayerCreate, this.H6C), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballBattleViewSwitchIn, this.GCp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballFirstLaunch, this.rsp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballFeverChange, this.isp)
@@ -164,6 +156,13 @@ class PinballBattleMainBattlePanel extends BattleChildViewPanel_1.BattleChildVie
     }
     Z2f() {
         this.GetButton(5)?.OnPointDownCallBack.Bind(this.g_C), this.GetButton(6)?.OnPointDownCallBack.Bind(this.Y8C), this.GetButton(18)?.OnPointDownCallBack.Bind(this.c_p), this.GetButton(1)?.OnPointDownCallBack.Bind(this.Zs_)
+    }
+    f0p() {
+        this.Hea?.StopSequenceByKey("Switch_Out", !1, !0), this.Hea?.PlayOrReplaySequenceByName("Switch_In")
+    }
+    Kpp(t) {
+        for (const e of comboSeqNames) e !== t && this.Hea?.StopSequenceByKey(e, !1, !0);
+        this.Hea?.PlayOrReplaySequenceByName(t)
     }
     hq_(t) {
         return (t < 10 ? "0" : "") + t
@@ -175,7 +174,7 @@ class PinballBattleMainBattlePanel extends BattleChildViewPanel_1.BattleChildVie
                 LevelId: t.LevelId
             }, UiManager_1.UiManager.OpenView("PinballBattlePauseView", t))
         });
-        var t = ModelManager_1.ModelManager.PinballModel.CurLevelId,
+        var t = ModelManager_1.ModelManager.PinballModel.CurLevelConfigId,
             t = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballLevelConfigById(t);
         this.Qyi?.SetTitleLocalText(t?.Name ?? "")
     }
@@ -184,29 +183,32 @@ class PinballBattleMainBattlePanel extends BattleChildViewPanel_1.BattleChildVie
             t = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballLevelConfigById(t);
         this.tsp = 2 === t?.Type, this.GetItem(10)?.SetUIActive(this.tsp)
     }
-    Nqe(s, n) {
+    Nqe(s, r) {
         if (this.tsp) {
-            var r = s.length;
-            if (0 === r) this.Znp?.SetFillAmount(0);
+            var n = s.length;
+            if (0 === n) this.Znp?.SetFillAmount(0);
             else {
                 let e = 0,
                     i = 0;
-                for (let t = 0; t < r; t++) {
+                for (let t = 0; t < n; t++) {
                     var h = 0 === t ? 0 : s[t - 1],
                         o = s[t];
-                    if (o <= n) e += 1 / r;
-                    else if (h < n) {
-                        var a = PROGRESS_BAR_WIDTH / r - PROGRESS_STAR_WIDTH;
-                        i = a * ((n - h) / (o - h || 1)) / PROGRESS_BAR_WIDTH;
+                    if (o <= r) e += 1 / n;
+                    else if (h < r) {
+                        var a = PROGRESS_BAR_WIDTH / n - PROGRESS_STAR_WIDTH;
+                        i = a * ((r - h) / (o - h || 1)) / PROGRESS_BAR_WIDTH;
                         break
                     }
                 }
                 this.Znp?.SetFillAmount(e + i);
                 var l = [];
-                for (let t = 0; t < r; t++) l.push(n >= s[t]);
+                for (let t = 0; t < n; t++) l.push(r >= s[t]);
                 this.$be?.RefreshByData(l)
             }
         }
+    }
+    Ypp() {
+        this.Xpp(), this.J8C()
     }
     iHd() {
         var t = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController,
@@ -223,19 +225,32 @@ class PinballBattleMainBattlePanel extends BattleChildViewPanel_1.BattleChildVie
             e < i.length ? t.Refresh(i[e]) : t.Refresh(CommonDefine_1.INVALID_VALUE)
         })
     }
+    Qpp(t) {
+        return this.zpp(t) && 0 !== Time_1.Time.TimeDilation && !t.LaunchPhaseController?.IsActive()
+    }
+    zpp(t) {
+        var e;
+        return !(!this.xdC || !t) && void 0 !== (e = t.GetDashNeedCost()) && (this.xdC.Attrs_.Get(dashAttrType) ?? 0) >= e && !t.IsInDashCd()
+    }
     H8C() {
         var t = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController.KscTeamPlayer;
         t && this.z8C(t)
     }
     J8C() {
-        var t, e;
-        this.xdC && (t = this.xdC.Attrs_.Get(dashAttrType) ?? 0, e = this.xdC.Attrs_.Get(dashMaxAttrType) ?? 0, this.GetSprite(7)?.SetFillAmount(MathUtils_1.MathUtils.Lerp(dashBarRange[0], dashBarRange[1], t / e)))
+        var t = this.xdC?.Attrs_.Get(dashAttrType) ?? 0,
+            e = this.xdC?.Attrs_.Get(dashMaxAttrType) ?? 1;
+        this.GetSprite(7)?.SetFillAmount(MathUtils_1.MathUtils.Lerp(dashBarRange[0], dashBarRange[1], t / e))
     }
     BindDashAttrDelegate(t) {
         this.UnBindDashAttrDelegate(), this.esp = (0, puerts_1.toManualReleaseDelegate)(this.osp), t.AssignAttrListen(dashAttrType, this.esp), t.AssignAttrListen(dashMaxAttrType, this.esp), this.xdC = t
     }
     UnBindDashAttrDelegate() {
         void 0 !== this.xdC && (this.xdC.RemoveAttrListen(dashAttrType, this.esp), this.xdC.RemoveAttrListen(dashMaxAttrType, this.esp), (this.xdC = void 0, puerts_1.releaseManualReleaseDelegate)(this.osp), this.esp = void 0)
+    }
+    Xpp() {
+        var t = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController,
+            t = void 0 !== t && this.zpp(t);
+        t !== this.Wpp && (this.Wpp = t, this.HOu?.SetSelfInteractive(t))
     }
     asp() {
         var t = ModelManager_1.ModelManager.PinballModel.CurLevelId,
@@ -247,9 +262,6 @@ class PinballBattleMainBattlePanel extends BattleChildViewPanel_1.BattleChildVie
     }
     hsp(t) {
         0 !== t && this.ssp && (this.nsp -= t, this.k8g += t, this.k8g < CommonDefine_1.MILLIONSECOND_PER_SECOND || (this.k8g = 0, this.nsp <= 0 ? (this.ssp = !1, this.nip(0)) : this.nip(this.nsp)))
-    }
-    PlayCutSceneAnimation() {
-        this.GetItem(19)?.SetUIActive(!0), this.Tup?.PlayOrReplaySequenceByName("Start"), this.Lup.OnCutSceneStart()
     }
     PlaySequence(t) {
         this.Hea?.PlayOrReplaySequenceByName(t)

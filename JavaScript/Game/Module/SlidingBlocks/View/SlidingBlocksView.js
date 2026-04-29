@@ -3,7 +3,9 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.SlidingBlocksView = void 0;
 const UE = require("ue"),
+    CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
     Info_1 = require("../../../../Core/Common/Info"),
+    TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
     Vector_1 = require("../../../../Core/Utils/Math/Vector"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
@@ -14,6 +16,7 @@ const UE = require("ue"),
     InputDistributeDefine_1 = require("../../../Ui/InputDistribute/InputDistributeDefine"),
     UiProhibitFightInputCenter_1 = require("../../../Ui/InputDistribute/UiProhibit/UiProhibitFightInputCenter"),
     MissionViewItem_1 = require("../../BattleUi/Views/MissionView/MissionViewItem"),
+    MissionViewStepTextUtil_1 = require("../../BattleUi/Views/MissionView/MissionViewStepTextUtil"),
     CaptionItem_1 = require("./CaptionItem"),
     MobileControlItem_1 = require("./Control/MobileControlItem"),
     PcControlItem_1 = require("./Control/PcControlItem"),
@@ -23,7 +26,7 @@ const UE = require("ue"),
     PrepareCountDownItem_1 = require("./PrepareCountDownItem");
 class SlidingBlocksView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.eKC = void 0, this._fl = void 0, this.tKC = void 0, this.lqe = void 0, this.iKC = void 0, this.H_p = void 0, this.rKC = void 0, this.eUl = !1, this.j_p = () => {
+        super(...arguments), this.eKC = void 0, this._fl = void 0, this.tKC = void 0, this.lqe = void 0, this.iKC = void 0, this.H_p = void 0, this.rKC = void 0, this.eUl = !1, this.n0p = void 0, this.j_p = () => {
             this.$_p()
         }
     }
@@ -74,9 +77,20 @@ class SlidingBlocksView extends UiTickViewBase_1.UiTickViewBase {
         this._fl = new PrepareCountDownItem_1.PrepareCountDownItem(Vector_1.Vector.Create().ToUeVector()), await this._fl.CreateByResourceIdAsync("UiItem_CubeCountdown", this.GetItem(1))
     }
     async nKC() {
-        var i, t, e = this.GetItem(2),
-            s = "UiItem_MissionNormal";
-        "MainLine" === ModelManager_1.ModelManager.SlidingBlocksModel.GameData.PlayMode ? (this.rKC = [], await (t = new MissionViewItem_1.MissionViewItem).CreateByResourceIdAsync(s, e), (i = ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()) && (i = i.Tree?.GetBlackBoard()?.CreateShowData(!0)) && t.StartShow(0, i, !1), this.rKC.push(t), (i = new MissionViewItem_1.MissionViewItem).OpenParam = 1, await i.CreateByResourceIdAsync(s, e), (t = ModelManager_1.ModelManager.LevelPlayModel.GetTrackLevelPlayInfo()) && (t = t.Tree?.GetBlackBoard()?.CreateShowData(!0)) && i.StartShow(0, t, !1), this.rKC.push(i)) : (this.iKC = new MissionItem_1.MissionItem, await this.iKC.CreateByResourceIdAsync(s, e))
+        var i = this.GetItem(2),
+            e = "UiItem_MissionNormal";
+        if ("MainLine" === ModelManager_1.ModelManager.SlidingBlocksModel.GameData.PlayMode) {
+            this.rKC = [];
+            var s = new MissionViewItem_1.MissionViewItem;
+            s.OpenParam = 1, await s.CreateByResourceIdAsync(e, i);
+            let t = ModelManager_1.ModelManager.LevelPlayModel.GetTrackLevelPlayInfo();
+            t || (this.n0p = new CustomPromise_1.CustomPromise, n = TimerSystem_1.TimerSystem.Forever(() => {
+                var i;
+                (t = ModelManager_1.ModelManager.LevelPlayModel.GetTrackLevelPlayInfo()) && (i = t?.Tree?.GetBlackBoard()?.CreateShowData(!0)) && !MissionViewStepTextUtil_1.MissionViewStepTextUtil.CheckShowConfigEmpty(i) && this.n0p?.SetResult()
+            }, 1e3), await this.n0p.Promise, TimerSystem_1.TimerSystem.Remove(n));
+            var n = t?.Tree?.GetBlackBoard()?.CreateShowData(!0);
+            n && s.StartShow(0, n, !1), this.rKC.push(s)
+        } else this.iKC = new MissionItem_1.MissionItem, await this.iKC.CreateByResourceIdAsync(e, i)
     }
     async oKC() {
         this.tKC = new NextTetrominoItem_1.NextTetrominoItem, await this.tKC.CreateByActorAsync(this.GetItem(3).GetOwner())

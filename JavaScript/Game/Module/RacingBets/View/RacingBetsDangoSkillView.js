@@ -8,8 +8,8 @@ const UE = require("ue"),
     RacingBetsDangoSkillItem_1 = require("./Item/RacingBetsDangoSkillItem");
 class RacingBetsDangoSkillView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.aNc = void 0, this.lyt = () => {
-            this.CloseMe()
+        super(...arguments), this.aNc = void 0, this.PNo = void 0, this.lyt = () => {
+            this.PNo?.(), this.CloseMe()
         }, this.hNc = () => new RacingBetsDangoSkillItem_1.RacingBetsDangoSkillItem
     }
     OnRegisterComponent() {
@@ -25,8 +25,8 @@ class RacingBetsDangoSkillView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        var e = this.OpenParam;
-        void 0 !== e && (this.aNc = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.hNc), await this.aNc.RefreshByDataAsync(e), this.GetText(4)?.ShowTextNew("Dango_ActivityPage_SkillTitle"))
+        var i = this.OpenParam;
+        this.PNo = i?.CloseCallback, void 0 !== i?.DangoList && (this.aNc = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.hNc), await this.aNc.RefreshByDataAsync(i.DangoList), this.GetText(4)?.ShowTextNew("Dango_ActivityPage_SkillTitle"))
     }
 }
 exports.RacingBetsDangoSkillView = RacingBetsDangoSkillView;

@@ -95,7 +95,10 @@ class RacingBetsGamePlayView extends UiViewBase_1.UiViewBase {
                 ModelManager_1.ModelManager.RacingBetsModel.RacingBetsAbortDungeon(), this.vU1 = !0
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
         }, this.Dkc = () => {
-            UiManager_1.UiManager.OpenView("RacingBetsDangoSkillView", this.Ckc)
+            var e = {
+                DangoList: this.Ckc
+            };
+            UiManager_1.UiManager.OpenView("RacingBetsDangoSkillView", e)
         }, this.tp1 = e => {
             this.ep1 > TimeUtil_1.TimeUtil.GetServerTimeStamp() ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Dango_BulletChat_SendError") : (this.ep1 = TimeUtil_1.TimeUtil.GetServerTimeStamp() + this.Z01, RacingBetsController_1.RacingBetsController.RacingBetsBulletScreenRequest(e.Id))
         }

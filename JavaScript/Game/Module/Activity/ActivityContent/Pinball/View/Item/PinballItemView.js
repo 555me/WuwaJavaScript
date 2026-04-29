@@ -96,7 +96,8 @@ class PinballItemView extends UiPanelBase_1.UiPanelBase {
             [5, UE.UISprite],
             [6, UE.UITexture],
             [7, UE.UIText],
-            [8, UE.UIItem]
+            [8, UE.UIItem],
+            [9, UE.UIItem]
         ]
     }
     OnStart() {
@@ -162,19 +163,19 @@ class PinballItemView extends UiPanelBase_1.UiPanelBase {
                 this.RefreshTxtByTextId(e.Name)
             }
             this.TrySetSpriteByPath(ROLE_SPRITE_QUALITY_PATH, this.GetSprite(3), !1), this.RefreshColor(roleColorList);
-            var i = [],
-                e = t.IsRecommend ?? !1,
-                s = void 0 !== t.BdId && 0 < t.BdId,
-                a = void 0 !== t.ClassId && 0 < t.ClassId,
-                o = t.IsLocked ?? !1,
-                n = t.IsUnavailable ?? !1;
-            i.push(this.RefreshComponent(PinballItemGridRoleRecommendComponent_1.PinballItemGridRoleRecommendComponent, e, e)), i.push(this.RefreshComponent(PinballItemGridRoleBdComponent_1.PinballItemGridRoleBdComponent, s, t.BdId)), i.push(this.RefreshComponent(PinballItemGridRoleClassComponent_1.PinballItemGridRoleClassComponent, a, t.ClassId)), i.push(this.RefreshComponent(PinballItemGridLockComponent_1.PinballItemGridLockComponent, o, t.IsLocked)), i.push(this.RefreshComponent(PinballItemGridUnavailableWeaponComponent_1.PinballItemGridUnavailableWeaponComponent, n, n)), await Promise.all(i)
+            var i = t.IsRecommend ?? !1,
+                e = void 0 !== t.BdId && 0 < t.BdId,
+                s = void 0 !== t.ClassId && 0 < t.ClassId,
+                a = t.IsLocked ?? !1,
+                o = t.IsUnavailable ?? !1,
+                i = [this.RefreshComponent(PinballItemGridRoleRecommendComponent_1.PinballItemGridRoleRecommendComponent, i, 0, i), this.RefreshComponent(PinballItemGridRoleBdComponent_1.PinballItemGridRoleBdComponent, e, 0, t.BdId), this.RefreshComponent(PinballItemGridRoleClassComponent_1.PinballItemGridRoleClassComponent, s, 0, t.ClassId), this.RefreshComponent(PinballItemGridLockComponent_1.PinballItemGridLockComponent, a, 0, t.IsLocked), this.RefreshComponent(PinballItemGridUnavailableWeaponComponent_1.PinballItemGridUnavailableWeaponComponent, o, 1, o)];
+            await Promise.all(i)
         } else Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "星弹奇游角色配置不存在", ["RoleId", t.Id])
     }
     async ApplyTypeWeapon(t) {
         this.ApplyBase();
-        var i, e, s, a, o, n = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballWeaponConfigById(t.Id);
-        n ? (this.TrySetTextureByPath(n.Icon, this.GetTexture(6)), (e = qualityColorListMap.get(n.QualityId)) ? (this.TrySetTextureByPath(n.Icon, this.GetTexture(6)), this.RefreshColor(e), this.RefreshRainbow(n.QualityId === MAX_QUALITY_ID), this.RefreshTxtByTextId(n.Name), e = t.IsUnavailable ?? !1, s = t.IsLocked ?? !1, a = void 0 !== t.RoleId && 0 < t.RoleId, o = t.IsRecommendedWeapon ?? !1, (i = []).push(this.RefreshComponent(PinballItemGridUnavailableWeaponComponent_1.PinballItemGridUnavailableWeaponComponent, e, e)), i.push(this.RefreshComponent(PinballItemGridLockComponent_1.PinballItemGridLockComponent, s, s)), i.push(this.RefreshComponent(PinballItemGridRoleHeadComponent_1.PinballItemGridRoleHeadComponent, a, t.RoleId)), i.push(this.RefreshReduceBtnComponent(t.NeedReduceBtn ?? !1)), i.push(this.RefreshComponent(PinballItemGridWeaponReplaceComponent_1.PinballItemGridWeaponReplaceComponent, o, o)), await Promise.all(i)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "没有对应品质颜色列表", ["qualityId", n.QualityId])) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "没有对应武器配置", ["id", t.Id])
+        var i, e, s, a, o = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballWeaponConfigById(t.Id);
+        o ? (this.TrySetTextureByPath(o.Icon, this.GetTexture(6)), (a = qualityColorListMap.get(o.QualityId)) ? (this.TrySetTextureByPath(o.Icon, this.GetTexture(6)), this.RefreshColor(a), this.RefreshRainbow(o.QualityId === MAX_QUALITY_ID), this.RefreshTxtByTextId(o.Name), a = t.IsUnavailable ?? !1, i = t.IsLocked ?? !1, e = void 0 !== t.RoleId && 0 < t.RoleId, s = t.IsRecommendedWeapon ?? !1, a = [this.RefreshComponent(PinballItemGridUnavailableWeaponComponent_1.PinballItemGridUnavailableWeaponComponent, a, 1, a), this.RefreshComponent(PinballItemGridLockComponent_1.PinballItemGridLockComponent, i, 0, i), this.RefreshComponent(PinballItemGridRoleHeadComponent_1.PinballItemGridRoleHeadComponent, e, 0, t.RoleId), this.RefreshReduceBtnComponent(t.NeedReduceBtn ?? !1), this.RefreshComponent(PinballItemGridWeaponReplaceComponent_1.PinballItemGridWeaponReplaceComponent, s, 0, s)], await Promise.all(a)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "没有对应品质颜色列表", ["qualityId", o.QualityId])) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "没有对应武器配置", ["id", t.Id])
     }
     ApplyTypeMonster(t) {
         this.ApplyBase();
@@ -212,17 +213,27 @@ class PinballItemView extends UiPanelBase_1.UiPanelBase {
     RefreshTxtByTableTextArgNew(t) {
         LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(7), t.TextKey, ...t.Params)
     }
-    async RefreshComponent(t, i, ...e) {
-        let s = this.bPC(t);
-        return (s = !s && i ? await this.Pqo(t) : s) && s.Refresh(...e), s
+    async RefreshComponent(t, i, e, ...s) {
+        let a = this.bPC(t);
+        return (a = !a && i ? await this.Pqo(t, e) : a) && a.Refresh(...s), a
     }
     bPC(t) {
         t = this.mPt.get(t);
         if (t) return t
     }
-    async Pqo(t) {
-        var i = this.mPt.get(t);
-        return i || ((i = new t).OnComponentVisibleChanged = this.RYu, this.mPt.set(t, i), await i.CreateByResourceIdAsync(i.GetResourceId(), this.GetItem(8))), i
+    async Pqo(t, i = 0) {
+        var e = this.mPt.get(t);
+        return e || ((e = new t).OnComponentVisibleChanged = this.RYu, this.mPt.set(t, e), await e.CreateByResourceIdAsync(e.GetResourceId(), this.Wo1(i))), e
+    }
+    Wo1(t) {
+        switch (t) {
+            case 0:
+                return this.GetItem(8);
+            case 1:
+                return this.GetItem(9);
+            default:
+                return this.GetItem(8)
+        }
     }
     oEd() {
         this.CPt.clear()
@@ -231,11 +242,11 @@ class PinballItemView extends UiPanelBase_1.UiPanelBase {
         for (const t of this.mPt.values()) this.CPt.has(t) || t.SetActive(!1)
     }
     async RefreshReduceBtnComponent(t) {
-        var i = await this.RefreshComponent(PinballItemGridReduceBtnComponent_1.PinballItemGridReduceBtnComponent, t, t);
+        var i = await this.RefreshComponent(PinballItemGridReduceBtnComponent_1.PinballItemGridReduceBtnComponent, t, 0, t);
         i && (t ? (i.BindReduceButtonCallback(this.OnClickedReduceButton), i.BindLongPressCallback(this.lwt)) : (i.UnBindReduceButtonCallback(), i.UnBindLongPressCallback()))
     }
     async RefreshFormationNumberComponent(t, i = 0) {
-        await this.RefreshComponent(PinballItemGridRoleNumberComponent_1.PinballItemGridRoleNumberComponent, t, i)
+        await this.RefreshComponent(PinballItemGridRoleNumberComponent_1.PinballItemGridRoleNumberComponent, t, 0, i)
     }
     GetItemToggle() {
         return this.GetExtendToggle(0)

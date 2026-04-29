@@ -539,7 +539,7 @@ class PlotUiAsset {
                         r = ControllerHolder_1.ControllerHolder.PlotController.GetCurrentViewName(), o = UiManager_1.UiManager.GetViewByName(r);
                         o && o instanceof PlotSubtitleView_1.PlotSubtitleView && i.push(o.PrePreloadOpenBackgroundUi(u)), await Promise.all(i);
                         for (const A of n.QteIds) this.Xcp.add(A)
-                    } else Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 74, "[预加载][Plot] 不支持ui预加载的PlotMode", ["Plot", e])
+                    } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Preload", 74, "[预加载][Plot] 不支持ui预加载的PlotMode", ["Plot", e])
             }
             this.Hdp = !1, this.jdp = !0, this.TBt.SetResult()
         }

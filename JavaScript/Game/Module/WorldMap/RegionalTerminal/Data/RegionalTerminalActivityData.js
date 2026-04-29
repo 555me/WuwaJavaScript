@@ -11,7 +11,19 @@ class RegionalTerminalActivityData extends RegionalTerminalGameplayData_1.Region
         return ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.GameplayId)
     }
     TerminalFunction(e) {
-        this.b4c && this.GetShowState() ? (this.b4c.CanPreOpen() && !this.b4c.IsUnLock() ? ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(this.b4c.Id) : ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityContentView(this.b4c), e?.(!0)) : e?.(!1)
+        if (this.b4c)
+            if (this.GetShowState()) {
+                var t = this.b4c.CanPreOpen() && !this.b4c.IsUnLock();
+                if (t) ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(this.b4c.Id), e?.(!0);
+                else if (ModelManager_1.ModelManager.SubPackageDownLoadModel.CheckActivityTeleportHaveSubPackage(this.b4c.Id)) ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityContentView(this.b4c), e?.(!0);
+                else {
+                    t = this.b4c.LocalConfig.AreaList;
+                    for (const r of t)
+                        if (ControllerHolder_1.ControllerHolder.ResourceManagerController.IsNeedReOpenMap(r)) return void ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenBlockNeedReLoginConfirm();
+                    ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenSubPackageDownLoadConfirm(this.b4c.LocalConfig.AreaTips, t)
+                }
+            } else e?.(!1);
+        else e?.(!1)
     }
     BarFunction() {
         this.GetLockState() ? ControllerHolder_1.ControllerHolder.RegionalTerminalController.OpenTerminalOverviewView(this.Id) : this.TerminalFunction()

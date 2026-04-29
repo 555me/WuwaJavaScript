@@ -30,7 +30,7 @@ const UE = require("ue"),
     CHAPTER_ITEM_X_SPACING_SCALE = 1,
     CHAPTER_LAST_ITEM_X_GAP_RATIO = 1.125,
     CHAPTER_INITIAL_SCROLL_TWEEN_DURATION = 1,
-    CHAPTER_GAMEPAD_SCROLL_TWEEN_DURATION = .25,
+    CHAPTER_GAMEPAD_SCROLL_TWEEN_DURATION = .3,
     CHAPTER_LAST_ITEM_RIGHT_MARGIN = 80,
     AUTO_REFRESH_CHAPTER_ITEMS_INTERVAL = 1e3;
 class PinballMainView extends PinballMainChildViewBase_1.PinballMainChildViewBase {
@@ -40,7 +40,7 @@ class PinballMainView extends PinballMainChildViewBase_1.PinballMainChildViewBas
         }, this.tep = () => {
             this.YZC = !0, this.ViewMask.SetMask("PinballMainScrollMoveTween", !0)
         }, this.iep = i => {
-            this.zZC = i, this.TkC(this.zZC), this.YZC && this.rep(i)
+            this.zZC = i, this.YZC && this.rep(i), this.TkC(this.zZC)
         }, this.oep = () => {
             this.YZC = !1, this.ViewMask.SetMask("PinballMainScrollMoveTween", !1), this.XZC = !0, this.Eop?.()
         }, this.Ga_ = i => {
@@ -70,9 +70,10 @@ class PinballMainView extends PinballMainChildViewBase_1.PinballMainChildViewBas
             this.OpenChildView("PinballDailyLevelView")
         }, this.Rop = () => {
             this.fep(this.zZC, 1, CHAPTER_INITIAL_SCROLL_TWEEN_DURATION, () => {
+                Info_1.Info.IsInGamepad() && (i = this.vkC.GetChapterButtonUiItem()) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(i);
                 var i = this.CNe.GetTowerChapterData(),
                     t = i.LevelIds.map(i => this.CNe.GetLevelData(i));
-                this.ViewModel.SetLevelDataList(t), this.ViewModel.SetChapterData(i), this.OpenChildView("PinballTowerLevelView")
+                this.ViewModel.SetLevelDataList(t), this.ViewModel.SetChapterData(i), this.CNe?.CheckToSetChapterRedDotAsRead(i.ChapterId), this.OpenChildView("PinballTowerLevelView")
             })
         }, this.plo = () => {
             this.BackToLastView()
@@ -235,7 +236,7 @@ class PinballMainView extends PinballMainChildViewBase_1.PinballMainChildViewBas
             const s = this.dep();
             var i = this.mep(s),
                 t = this.gep();
-            this.zZC = t, this.TkC(t), this.fep(t, i, CHAPTER_INITIAL_SCROLL_TWEEN_DURATION, () => {
+            this.zZC = t, this.rep(t), this.TkC(t), this.fep(t, i, CHAPTER_INITIAL_SCROLL_TWEEN_DURATION, () => {
                 var i;
                 Info_1.Info.IsInGamepad() && (i = (s === this.pkC.length - 1 ? this.vkC : this.YMd[s]).GetChapterButtonUiItem()) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(i), this.fdp()
             })

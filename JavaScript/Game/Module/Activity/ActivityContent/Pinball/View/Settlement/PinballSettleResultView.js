@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.PinballSettleResultView = void 0;
 const UE = require("ue"),
+    AudioSystem_1 = require("../../../../../../../Core/Audio/AudioSystem"),
     Log_1 = require("../../../../../../../Core/Common/Log"),
     MathUtils_1 = require("../../../../../../../Core/Utils/MathUtils"),
     ConfigManager_1 = require("../../../../../../Manager/ConfigManager"),
@@ -112,7 +113,7 @@ class PinballSettleResultView extends UiViewBase_1.UiViewBase {
         this.Strategy?.GetIsNeedUnlockTipsView?.() ? (this.GetItem(13)?.SetUIActive(!0), this.UnlockTipsView = new PinballSettleUnlockTipsView_1.PinballSettleUnlockTipsView, await this.UnlockTipsView.CreateByActorAsync(this.GetItem(13).GetOwner())) : this.GetItem(13)?.SetUIActive(!1)
     }
     OnStart() {
-        this.UiViewSequence.StartSequenceName = this.OpenParam.IsWin ? "Victory_In" : "Failure_In", this.UiViewSequence.ShowSequenceName = this.OpenParam.IsWin ? "Victory_ShowView" : "Failure_ShowView", this.K8e(), this.dQg(), this.Saf()
+        this.UiViewSequence.StartSequenceName = this.OpenParam.IsWin ? "Victory_In" : "Failure_In", this.UiViewSequence.ShowSequenceName = this.OpenParam.IsWin ? "Victory_ShowView" : "Failure_ShowView", this.K8e(), this.dQg(), this.Saf(), AudioSystem_1.AudioSystem.PostEvent("stop_dungeon_huodong_danzhu_battle"), AudioSystem_1.AudioSystem.PostEvent("stop_dungeon_huodong_danzhu_boss")
     }
     OnDestroy() {
         this.Ovt()

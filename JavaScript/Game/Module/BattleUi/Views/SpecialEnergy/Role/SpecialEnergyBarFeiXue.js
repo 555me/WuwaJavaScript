@@ -80,7 +80,7 @@ class SpecialEnergyBarFeiXue extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
         await Promise.all(i)
     }
     async InitBarItem() {
-        this.pMc = new SpecialEnergyBarFeiXueSlot_1.SpecialEnergyBarFeiXueSlot, this.pMc.InitData(this.RoleData, this.fMc), this.pMc.FullStateChangedCallback = this.onp, this.pMc.ForceHideBottomLine = !0, await this.pMc.InitByActorAsync(this.GetItem(3).GetOwner())
+        this.pMc = new SpecialEnergyBarFeiXueSlot_1.SpecialEnergyBarFeiXueSlot, this.pMc.InitData(this.RoleData, this.fMc), this.pMc.FullStateChangedCallback = this.onp, this.pMc.ForceHideBottomLine = !0, this.pMc.ForceEffectBasePercent = .27, await this.pMc.InitByActorAsync(this.GetItem(3).GetOwner())
     }
     async InitKeyItemExtra(t) {
         Info_1.Info.IsInTouch() || this.ps1.KeyInfoList.length <= 0 || (this.Xop = new SpecialEnergyBarKeyItem_1.SpecialEnergyBarKeyItem, this.Xop.SetConfig(this.ps1), await this.Xop.CreateThenShowByResourceIdAsync("UiItem_EnergyBarHotKey", t))

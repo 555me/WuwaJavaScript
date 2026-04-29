@@ -38,8 +38,8 @@ class GamepadSkillButtonPanel extends BattleChildViewPanel_1.BattleChildViewPane
             var i;
             this.Visible && ((i = this.fZe(t))?.GetSkillButtonData() && i.RefreshEnable(), (i = this.Iah(t))?.GetSkillButtonData()) && i.RefreshEnable()
         }, this.pZe = t => {
-            var e = this.fZe(t);
-            e ? (e.RefreshVisible(), e.RefreshKey(), (e = this.Iah(t))?.GetSkillButtonData() && (e.RefreshVisible(), e.RefreshKey())) : (this._Ze.RefreshButtonData(), this.cZe())
+            var e, i = this.fZe(t);
+            i ? ((e = ModelManager_1.ModelManager.SkillButtonUiModel.GetSkillButtonDataByButton(t)) && this.Ylh(i, e), (i = this.Iah(t)) && (i.SrcBehaviorButtonData ? i.RefreshByBehaviorButtonData(i.SrcBehaviorButtonData) : i.BehaviorButtonData && i.RefreshByBehaviorButtonData(i.BehaviorButtonData))) : (this._Ze.RefreshButtonData(), this.cZe())
         }, this.vZe = t => {
             var e = this.fZe(t),
                 e = (e?.GetSkillButtonData() && e.RefreshDynamicEffect(), this.Iah(t));

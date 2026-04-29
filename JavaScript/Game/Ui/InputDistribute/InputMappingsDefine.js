@@ -178,7 +178,10 @@ Object.defineProperty(exports, "__esModule", {
     "载具音乐播放暂停": "载具音乐播放暂停",
     "载具锁定目标": "载具锁定目标",
     "载具辅助机攻击": "载具辅助机攻击",
-    "飞讯": "飞讯"
+    "飞讯": "飞讯",
+    "弹珠挡板": "弹珠挡板",
+    "弹珠冲刺": "弹珠冲刺",
+    "全量点击继续": "全量点击继续"
 }, exports.axisMappings = {
     LookUp: "LookUp",
     LookUpRate: "LookUpRate",

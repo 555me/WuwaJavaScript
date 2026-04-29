@@ -70,7 +70,7 @@ class PinballLimitedRewardView extends UiTickViewBase_1.UiTickViewBase {
         }, this.NJC = () => {
             var i = new UiAsyncTask_1.UiAsyncTask("PinballLimitedRewardView.RequestBigReward", async () => {
                 var i = this.CNe.GetTimeLimitTaskList().find(i => 2 === i.TaskTab);
-                i && i.IsUnclaimed && i.Data?.s5n && (await ActivityControllerHolder_1.ActivityControllerHolder.PinballController.RequestTaskReward(this.CNe, i.Data.s5n), this.Og())
+                i && i.IsUnclaimed && i.Data?.s5n && (await ActivityControllerHolder_1.ActivityControllerHolder.PinballController.RequestTaskReward(this.CNe, i.Data.s5n), this.Og(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.CNe.Id))
             });
             this.RunAsyncTask(i)
         }, this.AMo = () => {

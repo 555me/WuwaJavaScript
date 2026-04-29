@@ -27,6 +27,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     GuideEffectAssistant_1 = require("./GuideEffectAssistant"),
     GuideLineAssistant_1 = require("./GuideLineAssistant"),
     QuestTrackAssistant_1 = require("./QuestTrackAssistant"),
+    GameSettingsDeviceRender_1 = require("../../../GameSettings/GameSettingsDeviceRender"),
     TIPS_NAME = "QuestRangeFailWarning",
     assistantMap = {
         [0]: void 0,
@@ -175,9 +176,9 @@ exports.QuestNewController = QuestNewController, (_a = QuestNewController).Vro =
     var e = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId(),
         t = ConfigManager_1.ConfigManager.AreaConfig?.GetLevelOneAreaId(e);
     if (t) {
-        var o, r, a, n, l = QuestNewController.Fro(),
-            s = ModelManager_1.ModelManager.QuestNewModel;
-        for ([o, r] of s.GetCanAcceptQuest()) r && (a = s.GetQuestConfig(o)) && (n = a.AddInteractOption) && (n = ModelManager_1.ModelManager.WorldMapModel.GetEntityAreaId(n.EntityId, a?.DungeonId), ConfigManager_1.ConfigManager.AreaConfig?.GetLevelOneAreaId(n) === t || l === o ? s.GetQuest(o) || s.AddQuest(o)?.UpdateState(Protocol_1.Aki.Protocol.hTs.CTs, 0) : (s.RemoveQuest(o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 18, "AreaChanged.RemoveQuest", ["questId", o])))
+        var o, r, a, n, s = QuestNewController.Fro(),
+            l = ModelManager_1.ModelManager.QuestNewModel;
+        for ([o, r] of l.GetCanAcceptQuest()) r && (a = l.GetQuestConfig(o)) && (n = a.AddInteractOption) && (n = ModelManager_1.ModelManager.WorldMapModel.GetEntityAreaId(n.EntityId, a?.DungeonId), ConfigManager_1.ConfigManager.AreaConfig?.GetLevelOneAreaId(n) === t || s === o ? l.GetQuest(o) || l.AddQuest(o)?.UpdateState(Protocol_1.Aki.Protocol.hTs.CTs, 0) : (l.RemoveQuest(o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 18, "AreaChanged.RemoveQuest", ["questId", o])))
     }
 }, QuestNewController.bro = e => {
     var t;
@@ -260,11 +261,15 @@ exports.QuestNewController = QuestNewController, (_a = QuestNewController).Vro =
     4 !== e && 3 !== e || ((t = new LogReportDefine_1.DownloadVideoResLogData).i_task_id = _a.Xpu || 0, t.b_if_storage_alert = _a.Ypu || !1, t.i_role_id = 0 === n ? 2 : 1, 3 === e ? (t.i_resource_type = 2, [n, o, r, a] = VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(3).GetReportLogData(), t.i_peak_speed = n, t.i_resource_size = o, t.i_download_time = r, t.b_if_storage_alert = a) : (t.i_resource_type = 1, [n, o, r, a] = VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(4).GetReportLogData(), t.i_peak_speed = n, t.i_resource_size = o, t.i_download_time = r, t.b_if_storage_alert = a), t.i_download_status = 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t))
 }, QuestNewController.SH1 = e => {
     ModelManager_1.ModelManager.QuestNewModel.SetFocusQuestId(e.eH1), e.x9n !== Protocol_1.Aki.Protocol.iH1.Proto_Inherit && (LevelLoadingController_1.LevelLoadingController.OpenLoading(19, 0, void 0, void 0, "Task_Focus_EnterFocusMode"), _a.EH1 = TimerSystem_1.TimerSystem.Delay(() => {
-        LevelLoadingController_1.LevelLoadingController.CloseLoading(19)
+        LevelLoadingController_1.LevelLoadingController.CloseLoading(19, void 0, () => {
+            GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableAFME("QuestFocusMode")
+        })
     }, 5e3))
 }, QuestNewController.MH1 = e => {
     ModelManager_1.ModelManager.QuestNewModel.SetFocusQuestId(e.eH1), TimerSystem_1.TimerSystem.Has(_a.EH1) && TimerSystem_1.TimerSystem.Remove(_a.EH1), _a.EH1 = TimerSystem_1.TimerSystem.Delay(() => {
-        LevelLoadingController_1.LevelLoadingController.CloseLoading(19), e.eH1 && QuestNewController.RequestTrackQuest(e.eH1, !0, 2), TimerSystem_1.TimerSystem.Has(_a.EH1) && TimerSystem_1.TimerSystem.Remove(_a.EH1)
+        LevelLoadingController_1.LevelLoadingController.CloseLoading(19, void 0, () => {
+            GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableAFME("QuestFocusMode")
+        }), e.eH1 && QuestNewController.RequestTrackQuest(e.eH1, !0, 2), TimerSystem_1.TimerSystem.Has(_a.EH1) && TimerSystem_1.TimerSystem.Remove(_a.EH1)
     }, 2e3)
 }, QuestNewController._pu = e => {
     var t = ModelManager_1.ModelManager.QuestNewModel;

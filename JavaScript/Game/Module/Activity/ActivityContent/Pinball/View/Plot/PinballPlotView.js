@@ -37,7 +37,7 @@ class PinballPlotView extends UiTickViewBase_1.UiTickViewBase {
         }, this.Neo = () => {
             this.SkipComp.EnableSkipButton(!1);
             var t = ModelManager_1.ModelManager.PlotModel.PlotConfig.CanPause;
-            this.GetExtendToggle(1).RootUIComp.SetUIActive(t), this.Oeo()
+            this.AutoPlayComponent.SetToggleActive(t), this.AutoPlayComponent.UpdateAutoPlayToggle()
         }, this.Dvo = t => {
             this.SkipComp?.AddSummary(t.TalkOutline)
         }, this.bSC = t => {
@@ -133,10 +133,10 @@ class PinballPlotView extends UiTickViewBase_1.UiTickViewBase {
             this.SelectionItemDataList.push(i)
         }
         var t = ModelManager_1.ModelManager.PlotModel.PlotResult,
-            s = t.FlowListName,
-            o = t.FlowId,
+            o = t.FlowListName,
+            s = t.FlowId,
             t = t.StateId,
-            h = ModelManager_1.ModelManager.PlotModel.PlotAvg.CollectCharacters(s, o, t),
+            h = ModelManager_1.ModelManager.PlotModel.PlotAvg.CollectCharacters(o, s, t),
             r = [];
         r.push(this.GetItem(19));
         for (let t = 1; t < h.size; t++) r.push(LguiUtil_1.LguiUtil.CopyItem(r[0], this.GetItem(13)));
@@ -147,7 +147,7 @@ class PinballPlotView extends UiTickViewBase_1.UiTickViewBase {
                 p = r[l];
             e.push(a.CreateByActorAsync(p.GetOwner(), v)), _.Init(a), this.AvgCharacterMap.set(v, _), l++
         }
-        s = ModelManager_1.ModelManager.PinballModel.CurLevelId, o = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(s), t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballAvgStyleConfigById(o?.AvgStyle ?? 1);
+        o = ModelManager_1.ModelManager.PinballModel.CurLevelId, s = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(o), t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballAvgStyleConfigById(s?.AvgStyle ?? 1);
         e.push(this.SetTextureAsync(t.BgTexture, this.GetTexture(27))), e.push(this.SetTextureAsync(t.DecorationTexture, this.GetTexture(28))), await Promise.all(e);
         for (let t = 0; t < this.SelectionItemDataList.length; t++) this.SelectionItemList[t].Refresh(this.SelectionItemDataList[t]);
         this.PosItemMap.set("Left1", this.GetItem(14)), this.PosItemMap.set("Left2", this.GetItem(15)), this.PosItemMap.set("Center", this.GetItem(16)), this.PosItemMap.set("Right1", this.GetItem(18)), this.PosItemMap.set("Right2", this.GetItem(17)), ModelManager_1.ModelManager.PlotModel.PlotAvg.SetPerformHandler(this)
@@ -230,6 +230,8 @@ class PinballPlotView extends UiTickViewBase_1.UiTickViewBase {
         var t = {
             Toggle: this.GetExtendToggle(1),
             WaitTime: PlotComponentUtils_1.PlotComponentUtils.GetAutoPlayEndWaitTime(!1),
+            AutoInSeqName: "Auto_In",
+            AutoOutSeqName: "Auto_Out",
             CheckTalkFinishedDelegate: this.Unp,
             ContinueToNextTalkDelegate: this.Dnp
         };
@@ -248,8 +250,8 @@ class PinballPlotView extends UiTickViewBase_1.UiTickViewBase {
                 n = e.WhoId;
                 let t = void 0;
                 (t = n ? PlotAvgUtils_1.PlotAvgUtils.GetAvgTalkerConfigByTalkerId(n) : t) ? (this.GetItem(24).SetUIActive(!0), i = PublicUtil_1.PublicUtil.GetConfigIdByTable(0, n), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), i)) : this.GetItem(24).SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), e.TidTalk);
-                var s, o, i = this.DialogTextWriterComponent.GetTextComponent();
-                i && (s = PlotComponentUtils_1.PlotComponentUtils.GetTextWriterAnimSpeed(!1), o = PlotComponentUtils_1.PlotComponentUtils.GetTextScrollDelayCharNum(), i = PlotComponentUtils_1.PlotComponentUtils.GetTextWriterAnimDuration(e, i, s), this.DialogTextWriterComponent.SetPlayDuration(i), this.DialogTextWriterComponent.Play(), this.TextScrollComponent.SetDelayCharNum(o), this.TextScrollComponent.SetCharReadSpeed(s), this.TextScrollComponent.PlayNextFrame(), i = PlotComponentUtils_1.PlotComponentUtils.GetTalkWaitTime(e), this.WaitingProxyComponent.Wait(i), o = this.FzC(e, n, t), this.hMC(o), this.PlotTextAkComponent.PlayTalkItemStartEvent(e))
+                var o, s, i = this.DialogTextWriterComponent.GetTextComponent();
+                i && (o = PlotComponentUtils_1.PlotComponentUtils.GetTextWriterAnimSpeed(!1), s = PlotComponentUtils_1.PlotComponentUtils.GetTextScrollDelayCharNum(), i = PlotComponentUtils_1.PlotComponentUtils.GetTextWriterAnimDuration(e, i, o), this.DialogTextWriterComponent.SetPlayDuration(i), this.DialogTextWriterComponent.Play(), this.TextScrollComponent.SetDelayCharNum(s), this.TextScrollComponent.SetCharReadSpeed(o), this.TextScrollComponent.PlayNextFrame(), i = PlotComponentUtils_1.PlotComponentUtils.GetTalkWaitTime(e), this.WaitingProxyComponent.Wait(i), s = this.FzC(e, n, t), this.hMC(s), this.PlotTextAkComponent.PlayTalkItemStartEvent(e))
             }
         }
     }
@@ -272,30 +274,30 @@ class PinballPlotView extends UiTickViewBase_1.UiTickViewBase {
         return n
     }
     NzC(t, e, i, n) {
-        var s = t.PositionConfig;
-        e && i && s && (i.IsGroup ? this.jzC(t, n) : (t = (i = t.AvgRoleConfig).AnimationType, i = i.IsAnimationLoop ?? !0, this.$zC(e, s, t, i, n)))
+        var o = t.PositionConfig;
+        e && i && o && (i.IsGroup ? this.jzC(t, n) : (t = (i = t.AvgRoleConfig).AnimationType, i = i.IsAnimationLoop ?? !0, this.$zC(e, o, t, i, n)))
     }
     jzC(t, e) {
         var i, t = t.Actions;
         if (t && 0 !== t.length)
             for (const n of t)
                 if ("AvgPlayRoleAction" === n.Name)
-                    for (const s of n.Params.RoleActionList) "GroupDialog" === s.ActionType && (i = {
-                        CharacterId: s.RoleId,
-                        Position: s.PositionConfig,
-                        AnimationType: s.AnimationType,
-                        IsLoop: s.IsAnimationLoop ?? !0
-                    }, ModelManager_1.ModelManager.PlotModel.PlotAvg.AvgCharacterEnterOrChangeAnim(i), e.add(s.RoleId))
+                    for (const o of n.Params.RoleActionList) "GroupDialog" === o.ActionType && (i = {
+                        CharacterId: o.RoleId,
+                        Position: o.PositionConfig,
+                        AnimationType: o.AnimationType,
+                        IsLoop: o.IsAnimationLoop ?? !0
+                    }, ModelManager_1.ModelManager.PlotModel.PlotAvg.AvgCharacterEnterOrChangeAnim(i), e.add(o.RoleId))
     }
-    $zC(t, e, i, n, s) {
-        s.add(t);
-        s = {
+    $zC(t, e, i, n, o) {
+        o.add(t);
+        o = {
             CharacterId: t,
             Position: e,
             AnimationType: i,
             IsLoop: n
         };
-        ModelManager_1.ModelManager.PlotModel.PlotAvg.AvgCharacterEnterOrChangeAnim(s)
+        ModelManager_1.ModelManager.PlotModel.PlotAvg.AvgCharacterEnterOrChangeAnim(o)
     }
     VzC(t, e) {
         var i, n = t.WhoId;
@@ -346,12 +348,6 @@ class PinballPlotView extends UiTickViewBase_1.UiTickViewBase {
     }
     NSC() {
         this.GetItem(23).SetUIActive(!1), this.WaitingItemSeqPlayer.StopSequenceByKey("Progressing"), this.SetContinueArrowActive(!0)
-    }
-    Oeo() {
-        var t = ModelManager_1.ModelManager.PlotModel.PlotConfig,
-            e = this.GetExtendToggle(1),
-            t = t.IsAutoPlay ? 1 : 0;
-        e.SetToggleState(t)
     }
     async PlayCharacterEnterPerformAsync(t) {
         var e, i = this.AvgCharacterMap.get(t.CharacterId),

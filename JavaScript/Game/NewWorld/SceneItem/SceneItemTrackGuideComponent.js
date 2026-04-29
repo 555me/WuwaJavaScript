@@ -52,7 +52,7 @@ let SceneItemTrackGuideComponent = SceneItemTrackGuideComponent_1 = class SceneI
         }, this.DEn = () => {
             this.yEn = !0
         }, this.Jsn = () => {
-            ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam || (this.b1n = !0)
+            this.b1n = !0
         }, this.vzr = () => {
             this.b1n = !1
         }, this.zYe = () => {
@@ -148,7 +148,7 @@ let SceneItemTrackGuideComponent = SceneItemTrackGuideComponent_1 = class SceneI
     }
     AEn() {
         var t;
-        return !this.lEn?.IsValid() || this.Oln?.IsLocked ? this.pEn = !0 : this.b1n ? this.pEn = !1 : this.IEn ? (t = 0 === this.IAl ? 0 : this.IAl - 1, this.pEn = this.gEn[t], this.pEn) : this.pEn = !0
+        return !this.lEn?.IsValid() || this.Oln?.IsLocked ? this.pEn = !0 : this.b1n && !ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam ? this.pEn = !1 : this.IEn ? (t = 0 === this.IAl ? 0 : this.IAl - 1, this.pEn = this.gEn[t], this.pEn) : this.pEn = !0
     }
     wEn(t) {
         var i;

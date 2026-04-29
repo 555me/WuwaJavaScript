@@ -57,7 +57,7 @@ class WeaponRootView extends UiViewBase_1.UiViewBase {
         this.N2i || (this.N2i = UiSceneManager_1.UiSceneManager.InitWeaponObserver()), this.O2i || (this.O2i = UiSceneManager_1.UiSceneManager.InitWeaponScabbardObserver())
     }
     OnBeforeShow() {
-        UiLayer_1.UiLayer.SetShowMaskLayer("WeaponRootView", !0), this.UpdateDynamicTabComponent(), !UiCameraAnimationManager_1.UiCameraAnimationManager.IsPlayingAnimation() && this.DS1 && (WeaponController_1.WeaponController.OnSelectedWeaponChange(ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(this.DOo), this.N2i, this.O2i, this.nxl), this.DS1 = !1, UiLayer_1.UiLayer.SetShowMaskLayer("WeaponRootView", !1))
+        UiLayer_1.UiLayer.SetShowMaskLayer("WeaponRootView", !0), this.UpdateDynamicTabComponent(), UiCameraAnimationManager_1.UiCameraAnimationManager.IsPlayingAnimation() || (this.DS1 && (WeaponController_1.WeaponController.OnSelectedWeaponChange(ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(this.DOo), this.N2i, this.O2i, this.nxl), this.DS1 = !1), UiLayer_1.UiLayer.SetShowMaskLayer("WeaponRootView", !1))
     }
     OnAfterShow() {
         ModelManager_1.ModelManager.WeaponModel.SetCurSelectViewName(2)

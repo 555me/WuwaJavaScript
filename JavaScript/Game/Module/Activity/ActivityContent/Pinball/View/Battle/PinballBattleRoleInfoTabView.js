@@ -19,20 +19,20 @@ const puerts_1 = require("puerts"),
     PinballRoleHeadItem_1 = require("../Role/PinballRoleHeadItem");
 class PinballBattleRoleInfoView extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.OpenParam = void 0, this.tFe = void 0, this.xHC = void 0, this.BHC = void 0, this.kHC = void 0, this.RA_ = void 0, this.bqC = () => {
-            var e = new PinballRoleHeadItem_1.PinballRoleHeadItem;
-            return e.OnSelectCallBack = this.HOC, e
-        }, this.HOC = e => {
-            e.IsSelected = !0, this.Ake(e.RoleConfig);
-            var t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballBdConfigById(e.RoleConfig.Bd);
-            this.TrySetTextureByPath(t?.MiddleIcon, this.GetTexture(0)), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), ModelManager_1.ModelManager.PinballModel?.GetRoleNameByPinballRoleConfig(e.RoleConfig)), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(2), "Pinball_Character_List_01", e.RoleConfig.IsTrail ? e.RoleConfig.InitLevelId : ModelManager_1.ModelManager.PinballModel?.GetRoleLevel(e.RoleConfig.Id));
-            var i, r, s, t = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.GetKscEntityByRoleId(e.RoleConfig.Id);
-            t ? (t = t.KscEntity?.GetSkillComp()) ? (i = t.AttrSet_) ? (r = i.Attrs_.Get(3) ?? 0, s = i.Attrs_.Get(2) ?? 0, this.GetSprite(4)?.SetFillAmount(r / s), this.GetText(3)?.SetText(r + "/" + s), r = i.Attrs_.Get(4) ?? 0, s = i.Attrs_.Get(50) ?? 0, this.GetItem(19).SetUIActive(0 < r), this.GetSprite(6).SetUIActive(0 < r), 0 < r && (this.GetSprite(6).SetFillAmount(r / s), this.GetText(5).SetText(r + "/" + s)), r = e.RoleConfig.SkillDisplayList, this.BHC?.RefreshByData(r), s = this.qHC(i.Attrs_), this.kHC?.RefreshByData(s), this.GHC(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 90, "找不到角色id对应的技能属性组件！RoleId：" + e.RoleConfig.Id) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 90, "找不到角色id对应的技能组件！RoleId：" + e.RoleConfig.Id) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 90, "找不到角色id对应的KSC实体！RoleId：" + e.RoleConfig.Id)
+        super(...arguments), this.OpenParam = void 0, this.tFe = void 0, this.xHC = void 0, this.BHC = void 0, this.kHC = void 0, this.RA_ = void 0, this.c0p = 0, this.d0p = 0, this.b0p = void 0, this.bqC = () => {
+            var t = new PinballRoleHeadItem_1.PinballRoleHeadItem;
+            return t.OnSelectCallBack = this.HOC, t
+        }, this.HOC = t => {
+            this.w0p(t), this.Ake(t.RoleConfig);
+            var e = ConfigManager_1.ConfigManager.PinballConfig.GetPinballBdConfigById(t.RoleConfig.Bd);
+            this.TrySetTextureByPath(e?.MiddleIcon, this.GetTexture(0)), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), ModelManager_1.ModelManager.PinballModel?.GetRoleNameByPinballRoleConfig(t.RoleConfig)), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(2), "Pinball_Character_List_01", t.RoleConfig.IsTrail ? t.RoleConfig.InitLevelId : ModelManager_1.ModelManager.PinballModel?.GetRoleLevel(t.RoleConfig.Id));
+            var i, s, r, l, e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.GetKscEntityByRoleId(t.RoleConfig.Id);
+            e ? (e = e.KscEntity?.GetSkillComp()) ? (i = e.AttrSet_) ? (l = (s = i.Attrs_.Get(3) ?? 0) / (r = i.Attrs_.Get(2) ?? 0), this.GetSprite(4)?.SetWidth(l * this.c0p), this.GetText(3)?.SetText(s + "/" + r), l = i.Attrs_.Get(4) ?? 0, s = i.Attrs_.Get(50) ?? 0, this.GetItem(19).SetUIActive(0 < l), this.GetSprite(6).SetUIActive(0 < l), 0 < l && (r = l / s, this.GetSprite(6).SetWidth(r * this.d0p), this.GetText(5).SetText(l + "/" + s)), r = t.RoleConfig.SkillDisplayList, this.BHC?.RefreshByData(r), l = this.qHC(i.Attrs_), this.kHC?.RefreshByData(l), this.GHC(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 90, "找不到角色id对应的技能属性组件！RoleId：" + t.RoleConfig.Id) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 90, "找不到角色id对应的技能组件！RoleId：" + t.RoleConfig.Id) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 90, "找不到角色id对应的KSC实体！RoleId：" + t.RoleConfig.Id)
         }, this.OHC = () => {
-            var e = new PinballBattleRoleDetailTabItem;
-            return e.OnSelectCallBack = this.FHC, e
-        }, this.FHC = e => {
-            switch (e) {
+            var t = new PinballBattleRoleDetailTabItem;
+            return t.OnSelectCallBack = this.FHC, t
+        }, this.FHC = t => {
+            switch (t) {
                 case 0:
                     this.GetScrollViewWithScrollbar(14)?.RootUIComp.SetUIActive(!0), this.GetScrollViewWithScrollbar(12)?.RootUIComp.SetUIActive(!1), this.GetScrollViewWithScrollbar(10)?.RootUIComp.SetUIActive(!1);
                     break;
@@ -75,78 +75,80 @@ class PinballBattleRoleInfoView extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.aTd(), this.NHC(), this.wOC(), this.VHC(), this.qsp()
+        this.aTd(), this.NHC(), this.wOC(), this.VHC(), this.qsp(), this.c0p = this.GetSprite(4)?.GetWidth() ?? 0, this.d0p = this.GetSprite(6)?.GetWidth() ?? 0
     }
     OnBeforeShow() {
         var e = [];
-        for (const i of this.OpenParam.RoleList) {
-            var t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(i),
-                t = {
-                    RoleConfig: t,
-                    IsSelected: !1,
+        for (let t = 0; t < this.OpenParam.RoleList.length; t++) {
+            var i = this.OpenParam.RoleList[t],
+                i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(i),
+                i = {
+                    RoleConfig: i,
+                    IsSelected: 0 === t,
                     IsLocked: !1,
-                    IsTrail: t.IsTrail,
+                    IsTrail: i.IsTrail,
                     NeedRedDot: !1
                 };
-            e.push(t)
+            e.push(i)
         }
-        this.tFe?.RefreshByData(e, () => {
-            this.tFe?.SelectGridProxy(0, !0)
-        })
+        this.tFe?.RefreshByData(e), this.HOC(e[0])
     }
     aTd() {
         this.tFe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(17), this.bqC)
     }
-    GHC(e) {
-        var t = (0, puerts_1.$ref)(UE.NewMap(UE.KSC_DA_Buff, UE.BuiltinInt)),
-            i = (e.GetAllBuffs(t), (0, puerts_1.$unref)(t)),
-            r = [],
-            s = i.Num();
-        for (let e = 0; e < s; e++) {
-            var l = i.GetKey(e),
+    w0p(t) {
+        this.b0p && (this.b0p.IsSelected = !1, this.tFe?.RefreshGridProxyByKey(this.b0p.RoleConfig.Id)), t.IsSelected = !0, this.b0p = t, this.tFe?.RefreshGridProxyByKey(t.RoleConfig.Id)
+    }
+    GHC(t) {
+        var e = (0, puerts_1.$ref)(UE.NewMap(UE.KSC_DA_Buff, UE.BuiltinInt)),
+            i = (t.GetAllBuffs(e), (0, puerts_1.$unref)(e)),
+            s = [],
+            r = i.Num();
+        for (let t = 0; t < r; t++) {
+            var l = i.GetKey(t),
                 a = KscEnv_1.KscEnv.KscSubsystem?.GetKSCWorld()?.LoadedBuffDa.Get(l),
                 l = i.Get(l);
-            void 0 !== a && void 0 !== l && (a = ModelManager_1.ModelManager.PinballModel?.CreateBuffView(a, l)) && r.push(a)
+            void 0 !== a && void 0 !== l && (a = ModelManager_1.ModelManager.PinballModel?.CreateBuffView(a, l)) && s.push(a)
         }
-        0 < r.length ? (r.sort((e, t) => t.Sort - e.Sort), this.RA_?.RefreshByData(r), this.GetItem(9)?.SetUIActive(!1)) : (this.RA_?.RefreshByData(r), this.GetItem(9)?.SetUIActive(!0))
+        0 < s.length ? (s.sort((t, e) => e.Sort - t.Sort), this.RA_?.RefreshByData(s), this.GetItem(9)?.SetUIActive(!1)) : (this.RA_?.RefreshByData(s), this.GetItem(9)?.SetUIActive(!0))
     }
     qHC(i) {
-        var r = [],
-            e = ModelManager_1.ModelManager.PinballModel.ActivityData.Id,
-            e = ConfigManager_1.ConfigManager.PinballConfig.GetPinballActivityConfigByActivityId(e);
-        if (e) {
-            var s = e.BattleAttrShowList;
-            for (let t = 0; t < s.length; t++) {
-                var l = s[t],
+        var s = [],
+            t = ModelManager_1.ModelManager.PinballModel.ActivityData.Id,
+            t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballActivityConfigByActivityId(t);
+        if (t) {
+            var r = t.BattleAttrShowList;
+            for (let e = 0; e < r.length; e++) {
+                var l = r[e],
                     a = ConfigManager_1.ConfigManager.PinballConfig.GetPinballPropertyIndexConfigById(l);
                 if (a) {
-                    let e = 0;
+                    let t = 0;
                     switch (l) {
                         case 3:
                             var o = i.Get(7) ?? 0,
-                                n = i.Get(11) ?? 0,
-                                h = i.Get(54) ?? 0;
-                            e = Math.ceil(o * (1 + n * KscSubControllerBase_1.DIVIDED_TEN_THOUSAND) + h);
+                                h = i.Get(11) ?? 0,
+                                n = i.Get(54) ?? 0;
+                            t = Math.ceil(o * (1 + h * KscSubControllerBase_1.DIVIDED_TEN_THOUSAND) + n);
                             break;
                         case 7:
-                            e = (i.Get(9) ?? 0) + 1e4;
+                            t = (i.Get(9) ?? 0) + 1e4;
                             break;
                         default:
-                            e = i.Get(a.KscAttrType) ?? 0
+                            t = i.Get(a.KscAttrType) ?? 0
                     }
                     var _ = {
-                        IsBgShow: t % 2 == 1,
+                        IsBgShow: e % 2 == 1,
                         AttributeConfig: a,
-                        AttributeValue: e
+                        AttributeValue: t
                     };
-                    r.push(_)
+                    s.push(_)
                 } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Pinball", 87, "属性配置不存在", ["attrId", l])
             }
         }
-        return r
+        return s
     }
-    async Ake(e) {
-        await this.SetSpineAssetByPath(e.SpineAtlasPath, e.SpineSkeletonDataPath, this.GetSpine(16)), this.GetSpine(16)?.SetAnimation(0, "Idle_Fight", !0)
+    async Ake(t) {
+        await this.SetSpineAssetByPath(t.SpineAtlasPath, t.SpineSkeletonDataPath, this.GetSpine(16)), this.GetSpine(16)?.SetAnimation(0, "Idle_Fight", !0)
     }
     NHC() {
         this.xHC = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7), this.OHC);
@@ -167,8 +169,8 @@ class PinballBattleRoleInfoView extends UiPanelBase_1.UiPanelBase {
 exports.PinballBattleRoleInfoView = PinballBattleRoleInfoView;
 class PinballBattleRoleDetailTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.OnSelectCallBack = void 0, this.Yai = e => {
-            1 === e && this.ScrollViewDelegate?.SelectGridProxy(this.GridIndex, this.DisplayIndex, !0)
+        super(...arguments), this.Pe = void 0, this.OnSelectCallBack = void 0, this.Yai = t => {
+            1 === t && this.ScrollViewDelegate?.SelectGridProxy(this.GridIndex, this.DisplayIndex, !0)
         }
     }
     OnRegisterComponent() {
@@ -179,25 +181,25 @@ class PinballBattleRoleDetailTabItem extends GridProxyAbstract_1.GridProxyAbstra
             [0, this.Yai]
         ]
     }
-    Refresh(e, t, i) {
-        let r = void 0;
-        switch (this.Pe = e) {
+    Refresh(t, e, i) {
+        let s = void 0;
+        switch (this.Pe = t) {
             case 0:
-                r = "Pinaball_inside_State";
+                s = "Pinaball_inside_State";
                 break;
             case 1:
-                r = "Pinaball_inside_Attribute";
+                s = "Pinaball_inside_Attribute";
                 break;
             case 2:
-                r = "Pinaball_inside_Skill"
+                s = "Pinaball_inside_Skill"
         }
-        LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), r)
+        LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), s)
     }
-    OnSelected(e) {
-        this.GetExtendToggle(0)?.SetToggleState(1, e), this.OnSelectCallBack?.(this.Pe)
+    OnSelected(t) {
+        this.GetExtendToggle(0)?.SetToggleState(1, t), this.OnSelectCallBack?.(this.Pe)
     }
-    OnDeselected(e) {
-        this.GetExtendToggle(0)?.SetToggleState(0, e)
+    OnDeselected(t) {
+        this.GetExtendToggle(0)?.SetToggleState(0, t)
     }
 }
 class PinballBattleRoleDetailSkillItem extends GridProxyAbstract_1.GridProxyAbstract {
@@ -208,9 +210,9 @@ class PinballBattleRoleDetailSkillItem extends GridProxyAbstract_1.GridProxyAbst
             [2, UE.UISprite]
         ]
     }
-    Refresh(e) {
-        var t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballSkillDisplayConfigById(e);
-        t ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.Desc, ...t.ValueList)) : Log_1.Log.CheckError() && Log_1.Log.Error("Pinball", 87, "技能配置不存在", ["skillId", e])
+    Refresh(t) {
+        var e = ConfigManager_1.ConfigManager.PinballConfig.GetPinballSkillDisplayConfigById(t);
+        e ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Desc, ...e.ValueList)) : Log_1.Log.CheckError() && Log_1.Log.Error("Pinball", 87, "技能配置不存在", ["skillId", t])
     }
 }
 class PinballBattleRoleDetailBuffItem extends GridProxyAbstract_1.GridProxyAbstract {
@@ -222,9 +224,9 @@ class PinballBattleRoleDetailBuffItem extends GridProxyAbstract_1.GridProxyAbstr
             [3, UE.UIText]
         ]
     }
-    Refresh(e, t, i) {
-        var r = ConfigManager_1.ConfigManager.PinballConfig.GetPinballBuffConfigById(e.BuffId);
-        r ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), r.BuffName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), r.BuffDesc, ...r.BuffParam), 0 === e.BuffType ? this.TrySetSpriteByPath(r.BuffIcon, this.GetSprite(2), !1) : (r = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.WorldConfigCache?.CommonBuffIconMap.get(e.BuffType), this.TrySetSpriteByPath(r, this.GetSprite(2), !1)), this.GetText(3)?.SetText("x" + e.BuffCount)) : Log_1.Log.CheckError() && Log_1.Log.Error("Pinball", 87, "Buff配置不存在", ["buffId", e.BuffId])
+    Refresh(t, e, i) {
+        var s = ConfigManager_1.ConfigManager.PinballConfig.GetPinballBuffConfigById(t.BuffId);
+        s ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), s.BuffName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s.BuffDesc, ...s.BuffParam), 0 === t.BuffType ? this.TrySetSpriteByPath(s.BuffIcon, this.GetSprite(2), !1) : (s = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.WorldConfigCache?.CommonBuffIconMap.get(t.BuffType), this.TrySetSpriteByPath(s, this.GetSprite(2), !1)), this.GetText(3)?.SetText("x" + t.BuffCount)) : Log_1.Log.CheckError() && Log_1.Log.Error("Pinball", 87, "Buff配置不存在", ["buffId", t.BuffId])
     }
 }
 //# sourceMappingURL=PinballBattleRoleInfoTabView.js.map

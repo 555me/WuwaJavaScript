@@ -10,6 +10,7 @@ const UE = require("ue"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
+    UiManager_1 = require("../../../Ui/UiManager"),
     ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine"),
     ReconnectDefine_1 = require("../../ReConnect/ReconnectDefine"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract"),
@@ -30,8 +31,8 @@ class SubPackageDownLoadMobileClearPopView extends UiViewBase_1.UiViewBase {
         }, this.L3e = () => {
             var e;
             0 < this.Nep.size ? ModelManager_1.ModelManager.GameModeModel.IsMulti ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ConnectBanCleanResource") : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(488)).IsEscViewTriggerCallBack = !1, e.FunctionMap.set(2, () => {
-                ControllerHolder_1.ControllerHolder.SubPackageController.ClearSubPackage([...this.Nep], this.Vep), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ClearBlockFinishTips"), ControllerHolder_1.ControllerHolder.ReConnectController.Logout(ReconnectDefine_1.ELogoutReason.ClearBlockReLogin)
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : (ControllerHolder_1.ControllerHolder.SubPackageController.ClearSubPackage([...this.Nep], this.Vep), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ClearBlockFinishTips"), this.CloseMe())
+                ControllerHolder_1.ControllerHolder.SubPackageController.ClearSubPackage([...this.Nep], this.Vep), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ClearBlockFinishTips"), ControllerHolder_1.ControllerHolder.ReConnectController.Logout(ReconnectDefine_1.ELogoutReason.ClearBlockReLogin), this.CloseMe(), UiManager_1.UiManager.IsViewShow("SubPackageDownLoadFreeSpaceTipsView") && UiManager_1.UiManager.CloseView("SubPackageDownLoadFreeSpaceTipsView"), UiManager_1.UiManager.IsViewShow("SubPackageDownLoadView") && UiManager_1.UiManager.CloseView("SubPackageDownLoadView")
+            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(e)) : (ControllerHolder_1.ControllerHolder.SubPackageController.ClearSubPackage([...this.Nep], this.Vep), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ClearBlockFinishTips"), this.CloseMe())
         }, this.$ep = (e, i, t) => {
             1 === t ? e ? this.Nep.add(e) : i && (this.Vep = !0) : e ? this.Nep.delete(e) : i && (this.Vep = !1), this.ZGe()
         }, this.pcr = (e, i) => {
@@ -111,18 +112,18 @@ class SubPackageDownLoadMobileClearItem extends GridProxyAbstract_1.GridProxyAbs
         this.gLt?.RefreshItem(e.TitleId), this.gLt?.SetUiActive(!0);
         var r = [];
         if (3 === e.TitleId) {
-            var o = {
+            var a = {
                 Type: e.TitleId,
                 HaveVideoCanClear: e.HaveVideoCanClear
             };
-            r.push(o)
+            r.push(a)
         } else if (2 === e.TitleId)
             for (const s of e.SceneIdList ?? []) {
-                var a = {
+                var o = {
                     Type: e.TitleId,
                     SceneId: s
                 };
-                r.push(a)
+                r.push(o)
             }
         this.Lgp?.RefreshByData(r)
     }

@@ -222,7 +222,7 @@ class BaseHotPatchProcedure {
                     UE.KuroPakMountStatic.MountPak(r, a.MountOrder), Platform_1.Platform.IsCloudGame() || UE.KuroPakMountStatic.AddSha1Check(r, a.PakSha1)
                 }
         }
-        return !0
+        return Platform_1.Platform.IsCloudGame() || UE.KuroPakMountStatic.StartSha1Check(), !0
     }
     PreComplete() {
         RemoteConfig_1.RemoteInfo?.Config?.LauncherVersion && LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.LauncherPatchVersion, RemoteConfig_1.RemoteInfo?.Config?.LauncherVersion), RemoteConfig_1.RemoteInfo?.Config?.ResourceVersion && LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PatchVersion, RemoteConfig_1.RemoteInfo?.Config?.ResourceVersion), RemoteConfig_1.RemoteInfo?.Config?.ChangeList && 0 < RemoteConfig_1.RemoteInfo?.Config?.ChangeList.length && LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PatchP4Version, RemoteConfig_1.RemoteInfo?.Config?.ChangeList)

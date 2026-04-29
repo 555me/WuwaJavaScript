@@ -6,7 +6,6 @@ const UE = require("ue"),
     Info_1 = require("../../../../Core/Common/Info"),
     Log_1 = require("../../../../Core/Common/Log"),
     Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
-    ResourceSystem_1 = require("../../../../Core/Resource/ResourceSystem"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
     PlatformSdkManagerNew_1 = require("../../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
@@ -21,6 +20,7 @@ const UE = require("ue"),
     MiniElementItem_1 = require("../../Common/MiniElementItem"),
     RoleUtils_1 = require("../../RoleUi/RoleUtils"),
     RoleTrialLabelItem_1 = require("../../RoleUi/View/RoleTrialLabelItem"),
+    ScrollingTipsController_1 = require("../../ScrollingTips/ScrollingTipsController"),
     TowerDefenceController_1 = require("../../TowerDefence/TowerDefenceController"),
     TowerCostItem_1 = require("../../TowerDetailUi/View/TowerCostItem"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
@@ -47,7 +47,7 @@ class FormationRoleView extends UiPanelBase_1.UiPanelBase {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 5, "FormationRoleView-GamePadUp"), this.Mne && (this._fe = !1, this.EndShowDragItem(), this.jLg(i))
         }, this.vKe = i => {
             i && this.vlm && this.OnDragMove?.(i)
-        }, this.j_C = !1, this.sHg = !1, this.XQC = !1, this.kzs = () => {
+        }, this.j_C = !1, this.sHg = !1, this.kzs = () => {
             this.Fzs()
         }, this.Cwc = i => {
             var t = ModelManager_1.ModelManager.PlayerInfoModel.GetId(),
@@ -59,8 +59,13 @@ class FormationRoleView extends UiPanelBase_1.UiPanelBase {
         }, this.H1p = i => {
             i === this.Mne && this.C9f(this.Mne ?? 0, this.q5t ?? ModelManager_1.ModelManager.PlayerInfoModel.GetId())
         }, this.zPC = i => {
-            i = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIdByIndex(this.Mne, i);
-            ModelManager_1.ModelManager.RoleModel.IsInGamePlayRoleEdit ? ControllerHolder_1.ControllerHolder.RoleController.ModifyRoleSkillBranchInCurrentGamePlay(this.Mne, i) : ControllerHolder_1.ControllerHolder.RoleController.RequestRoleSkillBranchModify(this.Mne, i)
+            var t = ModelManager_1.ModelManager.InstanceDungeonModel;
+            if (t.GetMatchTeamInfo()) {
+                var e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
+                if (t.GetPrewarPlayerReadyState(e)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 95, "[玩法技能分支] [匹配] 玩家准备状态为true，不能切换技能形态", ["position", this.cC], ["playerId", e]), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ErrorCode_700039_Text"), t = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIndexById(this.Mne, i), void this.YPC?.SetActiveBranchIndex(0 === t ? 1 : 0)
+            }
+            e = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIdByIndex(this.Mne, i);
+            ModelManager_1.ModelManager.RoleModel.IsInGamePlayRoleEdit ? ControllerHolder_1.ControllerHolder.RoleController.ModifyRoleSkillBranchInCurrentGamePlay(this.Mne, e) : ControllerHolder_1.ControllerHolder.RoleController.RequestRoleSkillBranchModify(this.Mne, e)
         }, this.JPC = i => {
             i = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIdByIndex(this.Mne, i), i = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchConfigById(i);
             return i ? i.Icon : ""
@@ -193,22 +198,7 @@ class FormationRoleView extends UiPanelBase_1.UiPanelBase {
             });
             n = this.GetArtText(9), e = (n && n.SetText(s.toString()), this.GetItem(25).SetUIActive(!1), !ModelManager_1.ModelManager.GameModeModel.IsMulti && !ModelManager_1.ModelManager.EditBattleTeamModel.IsMultiInstanceDungeon && ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t).IsTrialRole());
             let i = !0;
-            (ModelManager_1.ModelManager.GameModeModel.IsMulti || ModelManager_1.ModelManager.EditBattleTeamModel.IsMultiInstanceDungeon) && (i = h === ModelManager_1.ModelManager.CreatureModel.GetPlayerId()), this.j5t = !1, !i || e || ModelManager_1.ModelManager.TowerModel.IsOpenFloorFormation() || ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon() || (this.j5t = ModelManager_1.ModelManager.EditFormationModel.IsRoleDead(t), this.j5t && (o = (ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t)?.GetAttributeData())?.GetAttrValueById(HEALTH_ID) ?? 0, this.j5t = o <= 0)), this.GetItem(24).SetUIActive(this.j5t), this.BOf(t), this.pZf(t, r), this.C9f(t, h), this.YQC()
-        }
-    }
-    YQC() {
-        if (this.XQC !== this.j5t) {
-            this.XQC = this.j5t;
-            const e = this.GetSpine(6).GetOwner().GetComponentByClass(UE.UISpineRenderable.StaticClass());
-            var i = this.j5t ? "MI_LGUI_Spine_TextureClip_Desaturate" : "MI_LGUI_Spine_TextureClip",
-                i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i),
-                t = this.j5t ? "MI_LGUI_Spine_TextureClip_Add_Desaturate" : "MI_LGUI_Spine_TextureClip_Add",
-                t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t);
-            ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.MaterialInterface, i => {
-                i && e.NormalBlendMaterials.Set(e.NormalBlendMaterials.Num() - 1, i)
-            }, 102, this.MemoryTag), ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.MaterialInterface, i => {
-                i && (e.AdditiveBlendMaterials.Set(e.AdditiveBlendMaterials.Num() - 1, i), e.MultiplyBlendMaterials.Set(e.MultiplyBlendMaterials.Num() - 1, i), e.ScreenBlendMaterials.Set(e.ScreenBlendMaterials.Num() - 1, i))
-            }, 102, this.MemoryTag)
+            (ModelManager_1.ModelManager.GameModeModel.IsMulti || ModelManager_1.ModelManager.EditBattleTeamModel.IsMultiInstanceDungeon) && (i = h === ModelManager_1.ModelManager.CreatureModel.GetPlayerId()), this.j5t = !1, !i || e || ModelManager_1.ModelManager.TowerModel.IsOpenFloorFormation() || ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon() || (this.j5t = ModelManager_1.ModelManager.EditFormationModel.IsRoleDead(t), this.j5t && (o = (ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t)?.GetAttributeData())?.GetAttrValueById(HEALTH_ID) ?? 0, this.j5t = o <= 0)), this.GetItem(24).SetUIActive(this.j5t), this.BOf(t), this.pZf(t, r), this.C9f(t, h)
         }
     }
     wyt(t, e) {

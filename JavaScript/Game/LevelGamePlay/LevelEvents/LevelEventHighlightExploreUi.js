@@ -32,7 +32,7 @@ class LevelEventHighlightExploreUi extends LevelGeneralBase_1.LevelEventBase {
                     break;
                 case "ToggleAndHighlightItem":
                     var l = o,
-                        l = (a.ShowHighlightExploreSkill(l.SkillType, -1, !0, o.HighlightType, l.ItemId, l.IsShowTips), leaveAreaItemInfoIds.get(l.ItemId));
+                        l = (a.ShowHighlightExploreSkill(l.SkillType, -1, l.IsSwitchBack ?? !1, l.HighlightType, l.ItemId, l.IsShowTips), leaveAreaItemInfoIds.get(l.ItemId));
                     l && LeaveAreaItemInfo.TryLeave(l);
                     break;
                 case "Hide":

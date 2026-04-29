@@ -10,7 +10,7 @@ class PinballRoleHeadItem extends GridProxyAbstract_1.GridProxyAbstract {
         super(...arguments), this.Pe = void 0, this.OnSelectCallBack = void 0, this.MUt = () => {
             return !(!this.Pe || 1 === this.GetExtendToggle(0).GetToggleState() && this.Pe.IsSelected)
         }, this.Yai = t => {
-            1 === t && this.ScrollViewDelegate?.SelectGridProxy(this.GridIndex, this.DisplayIndex, !0)
+            1 === t && this.OnSelectCallBack?.(this.Pe)
         }
     }
     OnRegisterComponent() {
@@ -52,14 +52,11 @@ class PinballRoleHeadItem extends GridProxyAbstract_1.GridProxyAbstract {
     UnBindRedDot() {
         this.Pe && RedDotController_1.RedDotController.UnBindGivenUi("RedDotPinballRole", this.GetItem(4))
     }
-    OnSelected(t) {
-        this.GetExtendToggle(0)?.SetToggleState(1, t), this.OnSelectCallBack?.(this.Pe)
-    }
-    OnDeselected(t) {
-        this.Pe.IsSelected = !1, this.GetExtendToggle(0)?.SetToggleState(0, t)
-    }
     OnDestroy() {
         this.UnBindRedDot()
+    }
+    GetKey(t, s) {
+        return t.RoleConfig.Id
     }
 }
 exports.PinballRoleHeadItem = PinballRoleHeadItem;

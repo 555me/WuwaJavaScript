@@ -86,7 +86,7 @@ class CommonQteContinuousClickView extends CommonQteViewBase_1.CommonQteViewBase
     }
     RefreshOnBattleUiVisibleChanged() {
         var t;
-        2 !== this.fS1?.Source && 3 !== this.fS1?.Source && (t = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(20), this.SetActive(t))
+        this.fS1 && 2 !== this.fS1.Source && 3 !== this.fS1.Source && (t = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(20), this.SetActive(t))
     }
     HQa() {
         var t;

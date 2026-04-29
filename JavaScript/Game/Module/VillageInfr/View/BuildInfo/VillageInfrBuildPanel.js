@@ -50,7 +50,7 @@ class VillageInfrBuildPanel extends UiPanelBase_1.UiPanelBase {
         this.GetText(1).ShowTextNew(this.eBn())
     }
     lFC() {
-        1 === this.tJl && this.GetSprite(2).SetUIActive(ModelManager_1.ModelManager.VillageInfrModel.GetTraceTreeId() === this.r_u)
+        1 === this.tJl ? this.GetSprite(2).SetUIActive(ModelManager_1.ModelManager.VillageInfrModel.GetTraceTreeId() === this.r_u) : this.GetSprite(2).SetUIActive(!1)
     }
     SetBottomBtnClickCb(e) {
         this.yda.SetBottomBtnClickCb(e)

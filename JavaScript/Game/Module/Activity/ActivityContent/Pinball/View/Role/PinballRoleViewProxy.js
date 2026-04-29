@@ -11,14 +11,21 @@ class PinballRoleViewProxy {
     SetActivityData(t) {
         this.CNe = t
     }
-    BuildRoleDataList() {
+    BuildRoleDataList(o) {
         if (this.m0o = [], this.CNe) {
             var t, e = this.CNe.Id;
             for (const i of ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigListByActivityId(e)) i.IsTrail || ((t = this.CNe.GetRoleData(i.Id)) ? this.m0o.push(t) : ((t = new PinballLockedRoleData_1.PinballLockedRoleData(i.Id)).SetLevel(1), this.m0o.push(t)));
             this.m0o.sort((t, e) => {
-                var i = t.IsLocked(),
-                    s = e.IsLocked();
-                return i && !s ? 1 : !i && s ? -1 : (i = t.GetLevel()) !== (s = e.GetLevel()) ? s - i : t.GetId() - e.GetId()
+                if (o && 0 < o.length) {
+                    var i = o.indexOf(t.GetId()),
+                        s = o.indexOf(e.GetId()),
+                        a = 0 <= i,
+                        r = 0 <= s;
+                    if (a != r) return a ? -1 : 1;
+                    if (a && r) return i - s
+                }
+                a = t.IsLocked();
+                return a !== e.IsLocked() ? a ? 1 : -1 : (r = t.GetLevel()) !== (i = e.GetLevel()) ? i - r : t.GetId() - e.GetId()
             })
         }
     }

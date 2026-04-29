@@ -17,7 +17,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     LevelPlayDefine_1 = require("./LevelPlayDefine");
 class LevelPlayInfo extends LogicTreeContainer_1.LogicTreeContainer {
     constructor(t) {
-        super(), this.u1i = 0, this.Lpi = !1, this.Dpi = 0, this.ac = 0, this.pJc = 0, this.Rpi = !1, this.TrackRadiusSquared = 0, this.CacheDistanceSquared = 0, this.c1i = "", this.KKm = "", this.m1i = 0, this.d1i = 0, this.C1i = 0, this.Upi = void 0, this.Api = void 0, this.Mpf = void 0, this.RQ1 = 0, this.p1i = 0, this.Ppi = 0, this.v1i = 0, this.M1i = void 0, this.E1i = void 0, this.xpi = void 0, this.wpi = void 0, this.Bpi = "Local", this.bpi = void 0, this.Children = void 0, this.RangeAbsorbPhantom = void 0, this.RewardConfig = void 0, this.xku = void 0, this.nsl = void 0, this.hoC = !1, this.u1i = t, this.Lpi = !1, this.Dpi = 0, this.ac = 0, this.CacheDistanceSquared = -1
+        super(), this.u1i = 0, this.Lpi = !1, this.Dpi = 0, this.ac = 0, this.pJc = 0, this.Rpi = !1, this.TrackRadiusSquared = 0, this.CacheDistanceSquared = 0, this.c1i = "", this.KKm = "", this.m1i = 0, this.d1i = 0, this.C1i = 0, this.Upi = void 0, this.Api = void 0, this.Mpf = void 0, this.RQ1 = 0, this.p1i = 0, this.Ppi = 0, this.v1i = 0, this.M1i = void 0, this.E1i = void 0, this.xpi = void 0, this.wpi = void 0, this.Bpi = "Local", this.bpi = void 0, this.Children = void 0, this.RangeAbsorbPhantom = void 0, this.RewardConfig = void 0, this.xku = void 0, this.z0p = void 0, this.hoC = !1, this.u1i = t, this.Lpi = !1, this.Dpi = 0, this.ac = 0, this.CacheDistanceSquared = -1
     }
     get Id() {
         return this.u1i
@@ -130,6 +130,9 @@ class LevelPlayInfo extends LogicTreeContainer_1.LogicTreeContainer {
     get LevelPlayTypeNumber() {
         return this.bpi ? LevelPlayDefine_1.levelPlayTypeToNumber[this.bpi] : -1
     }
+    get nsl() {
+        return this.z0p || (this.z0p = new RangeCheck_1.RangeCheck), this.z0p
+    }
     get RangeAbsorbPbDataIds() {
         return void 0 === this.xku && (this.xku = new Set), this.xku
     }
@@ -139,7 +142,7 @@ class LevelPlayInfo extends LogicTreeContainer_1.LogicTreeContainer {
     InitConfig() {
         var t = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(this.u1i);
         if (t) {
-            switch (this.d1i = t.LevelId, this.m1i = t.LevelPlayEntityId, this.C1i = t.InstanceId ?? 0, this.c1i = PublicUtil_1.PublicUtil.GetConfigTextByKey(t.TidName), this.KKm = t.TidName, this.Upi = t.LevelPlayMark, this.Api = t.LevelPlayTrack, this.Rpi = !0, this.E1i = t.LevelPlayOpenActions, this.wpi = t.EnterInRangeActions, this.Bpi = t.OnlineType, this.bpi = t.Type, this.RQ1 = t.CustomIcon ?? 0, this.RangeAbsorbPhantom = t.RangeAbsorbPhantom, this.RewardConfig = t.RewardConfig, this.Children = t.Children, this.hoC = t.IsTrackOnlyWhenQuestBind ?? !1, this.nsl = new RangeCheck_1.RangeCheck, t.LevelPlayRewardConfig.Type) {
+            switch (this.d1i = t.LevelId, this.m1i = t.LevelPlayEntityId, this.C1i = t.InstanceId ?? 0, this.c1i = PublicUtil_1.PublicUtil.GetConfigTextByKey(t.TidName), this.KKm = t.TidName, this.Upi = t.LevelPlayMark, this.Api = t.LevelPlayTrack, this.Rpi = !0, this.E1i = t.LevelPlayOpenActions, this.wpi = t.EnterInRangeActions, this.Bpi = t.OnlineType, this.bpi = t.Type, this.RQ1 = t.CustomIcon ?? 0, this.RangeAbsorbPhantom = t.RangeAbsorbPhantom, this.RewardConfig = t.RewardConfig, this.Children = t.Children, this.hoC = t.IsTrackOnlyWhenQuestBind ?? !1, this.z0p = new RangeCheck_1.RangeCheck, t.LevelPlayRewardConfig.Type) {
                 case "Interact":
                     this.p1i = t.LevelPlayRewardConfig.RewardId, this.Ppi = t.LevelPlayRewardConfig.FirstRewardId ?? 0, this.v1i = t.LevelPlayRewardConfig.RewardEntityId, this.M1i = t.LevelPlayRewardConfig.RewardCompleteActions, this.xpi = t.LevelPlayRewardConfig.FirstCompleteActions;
                     break;
@@ -150,7 +153,7 @@ class LevelPlayInfo extends LogicTreeContainer_1.LogicTreeContainer {
         } else Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 18, "创建玩法时找不到玩法配置", ["玩法id", this.u1i])
     }
     Destroy() {
-        super.Destroy(), this.nsl?.OnClear(), this.nsl = void 0
+        super.Destroy(), this.z0p?.OnClear(), this.z0p = void 0
     }
     UpdateFirstPass(t) {
         this.Lpi = t ?? !1

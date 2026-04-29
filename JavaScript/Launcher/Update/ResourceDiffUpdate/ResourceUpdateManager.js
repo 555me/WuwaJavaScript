@@ -94,17 +94,17 @@ class ResourceDiffUpdaterManager {
                     p ? u.add(p.PackName) : LauncherLog_1.LauncherLog.Warn("Optional package 地块ID不存在: " + B)
                 }
                 for ([c, f] of ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo) {
-                    var [_, , , , , , g, , l] = f.AnalyzeRequireFiles();
+                    var [g, , , , , , _, , l] = f.AnalyzeRequireFiles();
                     let e = 0n;
-                    for (const O of _) e += O.Size;
-                    (u.has(c) ? (t += e, n) : s).push(f), a += e, LauncherLog_1.LauncherLog.Info("Optional package.", ["地块资源包:", c], ["needSize:", Number(e / MB_SIZE) + " MB"], ["needSpace:", Number(g / MB_SIZE) + " MB"], ["space.count", l], ["requires.count", _.length])
+                    for (const O of g) e += O.Size;
+                    (u.has(c) ? (t += e, n) : s).push(f), a += e, LauncherLog_1.LauncherLog.Info("Optional package.", ["地块资源包:", c], ["needSize:", Number(e / MB_SIZE) + " MB"], ["needSpace:", Number(_ / MB_SIZE) + " MB"], ["space.count", l], ["requires.count", g.length])
                 }
                 const [D, w, v, S, b, P] = await this.CheckOldMp4Packs(h, !1, this.uup);
                 LauncherLog_1.LauncherLog.Info(`Optional package 视频资源大小: Max: ${Number(b/MB_SIZE)} MB, Min: ${Number(P/MB_SIZE)} MB`), a += b, t += P;
                 var [, , , , r] = e.CalcNeedSizeInfo(), h = (a += r, t += r, this.SetResSize(1, a), this.SetResSize(2, t), Number(a / MB_SIZE)), r = Number(t / MB_SIZE), d = (LauncherLog_1.LauncherLog.Info(`Optional package 全量包大小: ${h.toFixed(2)} MB, 精简包大小: ${r.toFixed(2)} MB`), LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.HasSelectedMaxOrMinPack, 0));
                 switch (0 === d ? (d = LauncherTable_1.TableReaderUtil.GetIntFromCommonConfig("DownloadDifference1", 2048), h - r < (h = LauncherTable_1.TableReaderUtil.GetIntFromCommonConfig("DownloadDifference2", 2048)) ? (this.ResUpdateState = 1, LauncherLog_1.LauncherLog.Info(`Optional package 选择下载全量包, 全量包与精简包大小差值小于阈值: ${h} MB`)) : r < d ? (this.ResUpdateState = 2, LauncherLog_1.LauncherLog.Info(`Optional package 选择下载精简包, 精简包大小小于阈值: ${d} MB`)) : (HotFixManager_1.HotFixManager.DownLoadViewChosePromise = new Promise(e => {
                         HotFixManager_1.HotFixManager.DownLoadViewChoseDoneCallBack = e
-                    }), o.SetDownLoadActive(!0), await HotFixManager_1.HotFixManager.DownLoadViewChosePromise, this.ResUpdateState = HotFixManager_1.HotFixManager.ResDownLoadType, this.KXg = 1, LauncherLog_1.LauncherLog.Info("Optional package 用户选择下载类型: " + this.ResUpdateState), this.ReportInitialResDownloadState(!1, !0)), LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.HasSelectedMaxOrMinPack, 1)) : (LauncherLog_1.LauncherLog.Info("Optional package 已经选择过下载选项, 直接使用精简包"), this.ResUpdateState = 2), this.ResUpdateState) {
+                    }), o.SetDownLoadActive(!0), await HotFixManager_1.HotFixManager.DownLoadViewChosePromise, this.ResUpdateState = HotFixManager_1.HotFixManager.ResDownLoadType, this.KXg = 1, LauncherLog_1.LauncherLog.Info("Optional package 用户选择下载类型: " + this.ResUpdateState), this.ReportInitialResDownloadState(!1, !0)), this.S0p = 1) : (LauncherLog_1.LauncherLog.Info("Optional package 已经选择过下载选项, 直接使用精简包"), this.ResUpdateState = 2), this.ResUpdateState) {
                     case 1:
                         e.AppendResPackageInfo(i), e.RegisterExtraRequireFiles(D, w);
                         break;
@@ -211,7 +211,7 @@ class ResourceDiffUpdaterManager {
         return !0
     }
     static ReportInitialResDownloadState(e, a = !1) {
-        new HotPatchLogReport_1.InitialResDownloadStateLog(this.ResUpdateState, this.GetSpendTime(), a ? 1 : e ? 0 : 2, HotFixManager_1.HotFixManager.LoginData?.Uid ?? "", "" + this.TraceId, this.KXg, Number(HotFixManager_1.HotFixManager.GetAllCanClearSpace() / MB_SIZE)).Report()
+        e && 1 === this.S0p && LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.HasSelectedMaxOrMinPack, 1), new HotPatchLogReport_1.InitialResDownloadStateLog(this.ResUpdateState, this.GetSpendTime(), a ? 1 : e ? 0 : 2, HotFixManager_1.HotFixManager.LoginData?.Uid ?? "", "" + this.TraceId, this.KXg, Number(HotFixManager_1.HotFixManager.GetAllCanClearSpace() / MB_SIZE)).Report()
     }
     static ReportResDownloadDeviceStorageState(e, a, t) {
         new HotPatchLogReport_1.ResDownloadDeviceStorageState(this.ResUpdateState, !t, Number(e / MB_SIZE), Number(a / MB_SIZE), HotFixManager_1.HotFixManager.LoginData?.Uid ?? "", "" + this.TraceId, this.KXg).Report()
@@ -238,8 +238,8 @@ class ResourceDiffUpdaterManager {
         var r = new Set,
             i = this.F2f.GetAll(),
             n = new Map;
-        for (const _ of i)
-            for (const g of _.Area) n.set(g, _);
+        for (const g of i)
+            for (const _ of g.Area) n.set(_, g);
         for (const l of e) {
             var s = n.get(l);
             if (s) {
@@ -374,5 +374,5 @@ class ResourceDiffUpdaterManager {
     static GetDownLoadSubPackageTableById(e) {
         return this.F2f.GetById(e)
     }
-}(exports.ResourceDiffUpdaterManager = ResourceDiffUpdaterManager).D2f = new MapBlockInfoTable_1.MapBlockInfoTable, ResourceDiffUpdaterManager.L2f = new QuestRefVideoConfigTable_1.QuestRefVideoConfigTable, ResourceDiffUpdaterManager.N2f = new RecommendPackTable_1.RecommendPackTable, ResourceDiffUpdaterManager.O2f = new QuestRefMapBlockTable_1.QuestRefMapBlockTable, ResourceDiffUpdaterManager.F2f = new DownLoadSubPackageTable_1.DownLoadSubPackageTable, ResourceDiffUpdaterManager.Gip = new QuestRefVideoConfigTable_1.RefResourceQuestListTable, ResourceDiffUpdaterManager.tZ = !1, ResourceDiffUpdaterManager.P2f = new Map, ResourceDiffUpdaterManager.A2f = new Map, ResourceDiffUpdaterManager.w2f = new Map, ResourceDiffUpdaterManager.k2f = new Map, ResourceDiffUpdaterManager.ResUpdateState = 0, ResourceDiffUpdaterManager.TraceId = -1, ResourceDiffUpdaterManager.StartTime = -1, ResourceDiffUpdaterManager.KXg = 2, ResourceDiffUpdaterManager.lup = [], ResourceDiffUpdaterManager.ino = new Set, ResourceDiffUpdaterManager._up = [], ResourceDiffUpdaterManager.uup = -1, ResourceDiffUpdaterManager.dup = [];
+}(exports.ResourceDiffUpdaterManager = ResourceDiffUpdaterManager).D2f = new MapBlockInfoTable_1.MapBlockInfoTable, ResourceDiffUpdaterManager.L2f = new QuestRefVideoConfigTable_1.QuestRefVideoConfigTable, ResourceDiffUpdaterManager.N2f = new RecommendPackTable_1.RecommendPackTable, ResourceDiffUpdaterManager.O2f = new QuestRefMapBlockTable_1.QuestRefMapBlockTable, ResourceDiffUpdaterManager.F2f = new DownLoadSubPackageTable_1.DownLoadSubPackageTable, ResourceDiffUpdaterManager.Gip = new QuestRefVideoConfigTable_1.RefResourceQuestListTable, ResourceDiffUpdaterManager.tZ = !1, ResourceDiffUpdaterManager.P2f = new Map, ResourceDiffUpdaterManager.A2f = new Map, ResourceDiffUpdaterManager.w2f = new Map, ResourceDiffUpdaterManager.k2f = new Map, ResourceDiffUpdaterManager.ResUpdateState = 0, ResourceDiffUpdaterManager.TraceId = -1, ResourceDiffUpdaterManager.StartTime = -1, ResourceDiffUpdaterManager.KXg = 2, ResourceDiffUpdaterManager.S0p = 0, ResourceDiffUpdaterManager.lup = [], ResourceDiffUpdaterManager.ino = new Set, ResourceDiffUpdaterManager._up = [], ResourceDiffUpdaterManager.uup = -1, ResourceDiffUpdaterManager.dup = [];
 //# sourceMappingURL=ResourceUpdateManager.js.map

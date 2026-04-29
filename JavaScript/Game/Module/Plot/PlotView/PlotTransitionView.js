@@ -21,8 +21,10 @@ const puerts_1 = require("puerts"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     TimeUtil_1 = require("../../../Common/TimeUtil"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
+    InputMappingsDefine_1 = require("../../../Ui/InputDistribute/InputMappingsDefine"),
     ColorUtils_1 = require("../../../Utils/ColorUtils"),
     PlotAudioModel_1 = require("../PlotAudioModel"),
     TYPEWRITERRANGE = .01,
@@ -31,7 +33,7 @@ const puerts_1 = require("puerts"),
     PLAY_FLAG = 8;
 class PlotTransitionView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.QYt = void 0, this.XYt = void 0, this.LZi = void 0, this.DZi = void 0, this.RZi = void 0, this.UZi = void 0, this.zNe = 0, this.AZi = void 0, this.B7 = void 0, this.lZi = new AudioController_1.PlayResult, this.PZi = 0, this.xZi = 0, this.W1e = 0, this.wZi = 1, this.BZi = 1, this.Ist = 0, this.bZi = void 0, this.qZi = void 0, this.GZi = void 0, this.NZi = void 0, this.Jnu = void 0, this.OZi = () => {
+        super(...arguments), this.QYt = void 0, this.XYt = void 0, this.LZi = void 0, this.DZi = void 0, this.RZi = void 0, this.UZi = void 0, this.zNe = 0, this.AZi = void 0, this.B7 = void 0, this.lZi = new AudioController_1.PlayResult, this.PZi = 0, this.xZi = 0, this.W1e = 0, this.wZi = 1, this.BZi = 1, this.Ist = 0, this.bZi = void 0, this.qZi = void 0, this.GZi = void 0, this.NZi = void 0, this.Jnu = void 0, this.K0p = !1, this.OZi = () => {
             var i;
             4 !== this.PZi && 3 !== this.PZi && (i = this.zNe || ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EndWaitTimeCenterText, this.kZi(i))
         }, this.FZi = () => {
@@ -44,9 +46,9 @@ class PlotTransitionView extends UiViewBase_1.UiViewBase {
             var i, t, e = ModelManager_1.ModelManager.PlotModel.CenterText;
             (this.AZi = e).Text ? (i = ModelManager_1.ModelManager.PlotModel.PlotTextReplacer.Replace(e.Text), (t = this.GetText(0)).SetText(i), t.SetUIActive(!0), this.gLu(), this.WZi(), this.KZi(), this.QZi(i.length)) : this.GetText(0)?.SetUIActive(!1), e.Config?.BgImageId && (t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e.Config.BgImageId), ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.Texture, i => {
                 i?.IsValid() && (this.GetTexture(2).SetTexture(i), this.GetTexture(2).SetUIActive(!0))
-            })), ModelManager_1.ModelManager.GameModeModel.UseShowCenterText ? (this.zNe = 999, this.XZi(), this.GetTexture(2).SetUIActive(!0), this.B7 = e.Callback, e.Config && e.Config.TotalTime ? (this.zNe = e.Config.TotalTime, this.OZi()) : this.ExecuteCallBack()) : (this.GetButton(3).GetRootComponent().SetUIActive(e.Config?.IsManualNext ?? !1), this.ExecuteCallBack(), this.B7 = e.Callback, e.AutoClose && (this.zNe || (this.zNe = e.Config?.TotalTime), this.OZi()), this.AZi.AudioId ? this.XZi() : this.pZi(), this.MZi(this.AZi.TalkAkEvent), this.Jnu = this.AZi.TalkEndAkEvent), ModelManager_1.ModelManager.PlotModel.CenterText.Clear()
-        }, this.$Zi = () => {
-            void 0 !== this.UZi || (this.qZi && (this.qZi = void 0, this.YZi()), !this.DZi) || 1 !== this.PZi && 2 !== this.PZi || (void 0 !== this.DZi && TimerSystem_1.TimerSystem.Remove(this.DZi), this.DZi = void 0, this.JZi(), this.GetText(0).SetUIActive(!1), this.GetTexture(2).SetUIActive(!1), this.ExecuteCallBack())
+            })), ModelManager_1.ModelManager.GameModeModel.UseShowCenterText ? (this.zNe = 999, this.XZi(), this.GetTexture(2).SetUIActive(!0), this.B7 = e.Callback, e.Config && e.Config.TotalTime ? (this.zNe = e.Config.TotalTime, this.OZi()) : this.ExecuteCallBack()) : (this.Q0p(e.Config?.IsManualNext ?? !1), this.ExecuteCallBack(), this.B7 = e.Callback, e.AutoClose && (this.zNe || (this.zNe = e.Config?.TotalTime), this.OZi()), this.AZi.AudioId ? this.XZi() : this.pZi(), this.MZi(this.AZi.TalkAkEvent), this.Jnu = this.AZi.TalkEndAkEvent), ModelManager_1.ModelManager.PlotModel.CenterText.Clear()
+        }, this.$Zi = (i, t, e) => {
+            void 0 !== t && 0 !== t || void 0 !== this.UZi || (this.qZi && (this.qZi = void 0, this.YZi()), !this.DZi) || 1 !== this.PZi && 2 !== this.PZi || (void 0 !== this.DZi && TimerSystem_1.TimerSystem.Remove(this.DZi), this.DZi = void 0, this.JZi(), this.GetText(0).SetUIActive(!1), this.GetTexture(2).SetUIActive(!1), this.ExecuteCallBack())
         }
     }
     OnRegisterComponent() {
@@ -63,7 +65,7 @@ class PlotTransitionView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var i, t = this.OpenParam;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "PlotTransitionView:OnStart"), this.XYt = this.GetText(0).GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), this.LZi = this.GetTexture(1).GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), this.QYt = this.GetText(0).GetOwner().GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()), this.GZi = (0, puerts_1.toManualReleaseDelegate)(this.FZi), this.NZi = this.XYt.GetPlayTween().RegisterOnComplete(this.GZi), this.GetTexture(2).SetUIActive(!1), (ModelManager_1.ModelManager.GameModeModel.UseShowCenterText ? (this.GetItem(5).SetUIActive(!0), this.GetButton(3).GetRootComponent()) : ModelManager_1.ModelManager.TeleportModel.IsTeleport || ModelManager_1.ModelManager.GameModeModel.PlayTravelMp4 ? (this.GetItem(5).SetUIActive(!0), this.GetButton(3).GetRootComponent().SetUIActive(!1), this.GetText(0)) : this.GetItem(5)).SetUIActive(!1), t && (t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t) ?? t, (i = this.GetText(0)).SetText(t), i.SetAnchorVAlign(2), i.SetPivot(Vector2D_1.Vector2D.Create(.5, .5).ToUeVector2D()), i.SetParagraphHorizontalAlignment(1), i.SetAnchorOffsetX(0), i.SetAnchorOffsetY(0), 0 < (t = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.CenterTextFontSizeMiddle) && i.SetFontSize(t), this.QYt.SetSelectorOffset(0), i.SetUIActive(!0), this.GetButton(3).GetRootComponent().SetUIActive(!1))
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 45, "PlotTransitionView:OnStart"), this.XYt = this.GetText(0).GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), this.LZi = this.GetTexture(1).GetOwner().GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), this.QYt = this.GetText(0).GetOwner().GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()), this.GZi = (0, puerts_1.toManualReleaseDelegate)(this.FZi), this.NZi = this.XYt.GetPlayTween().RegisterOnComplete(this.GZi), this.GetTexture(2).SetUIActive(!1), ModelManager_1.ModelManager.GameModeModel.UseShowCenterText ? (this.GetItem(5).SetUIActive(!0), this.Q0p(!1)) : (ModelManager_1.ModelManager.TeleportModel.IsTeleport || ModelManager_1.ModelManager.GameModeModel.PlayTravelMp4 ? (this.GetItem(5).SetUIActive(!0), this.Q0p(!1), this.GetText(0)) : this.GetItem(5)).SetUIActive(!1), t && (t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t) ?? t, (i = this.GetText(0)).SetText(t), i.SetAnchorVAlign(2), i.SetPivot(Vector2D_1.Vector2D.Create(.5, .5).ToUeVector2D()), i.SetParagraphHorizontalAlignment(1), i.SetAnchorOffsetX(0), i.SetAnchorOffsetY(0), 0 < (t = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.CenterTextFontSizeMiddle) && i.SetFontSize(t), this.QYt.SetSelectorOffset(0), i.SetUIActive(!0), this.Q0p(!1))
     }
     async OnPlayingStartSequenceAsync() {
         "FadeLoadingView" === this.Info?.Name && await this.PlaySequenceAsync("Start01")
@@ -86,6 +88,9 @@ class PlotTransitionView extends UiViewBase_1.UiViewBase {
     OnRemoveEventListener() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlotTransitionRemoveCallback, this.HZi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdatePlotCenterText, this.jZi)
     }
+    OnBeforeHide() {
+        this.Q0p(!1)
+    }
     pZi() {
         if (this.AZi.UniversalTone) {
             var i = this.AZi.UniversalTone.TimberId,
@@ -105,7 +110,7 @@ class PlotTransitionView extends UiViewBase_1.UiViewBase {
         i && (t = (0, AudioSystem_1.parseAudioEventPath)(i.AkEvent)) && (i.Type === IAction_1.EPostAkEvent.Global ? AudioSystem_1.AudioSystem.PostEvent(t) : i.Type === IAction_1.EPostAkEvent.Target && (i = i.EntityId, (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i)) || Log_1.Log.CheckError() && Log_1.Log.Error("Event", 26, "实体不存在", ["entityId", i]), (e = e.Entity.GetComponent(1)?.Owner)?.IsValid() ? AudioSystem_1.AudioSystem.PostEvent(t, e) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 26, "未能获取到该实体对应的有效Actor", ["entityId", i])))
     }
     OnBeforeDestroy() {
-        this.XYt.GetPlayTween().UnregisterOnComplete(this.NZi), (0, puerts_1.releaseManualReleaseDelegate)(this.FZi), (this.GZi = void 0) !== this.DZi && (TimerSystem_1.TimerSystem.Remove(this.DZi), this.DZi = void 0), void 0 !== this.RZi && (TimerSystem_1.TimerSystem.Remove(this.RZi), this.RZi = void 0), void 0 !== this.qZi && (TimerSystem_1.TimerSystem.Remove(this.qZi), this.qZi = void 0), this.ExecuteCallBack(), this.AZi = void 0, this.bZi = void 0, this.Jnu = void 0
+        this.Q0p(!1), this.XYt.GetPlayTween().UnregisterOnComplete(this.NZi), (0, puerts_1.releaseManualReleaseDelegate)(this.FZi), (this.GZi = void 0) !== this.DZi && (TimerSystem_1.TimerSystem.Remove(this.DZi), this.DZi = void 0), void 0 !== this.RZi && (TimerSystem_1.TimerSystem.Remove(this.RZi), this.RZi = void 0), void 0 !== this.qZi && (TimerSystem_1.TimerSystem.Remove(this.qZi), this.qZi = void 0), this.ExecuteCallBack(), this.AZi = void 0, this.bZi = void 0, this.Jnu = void 0
     }
     VZi(i, t) {
         var e = this.XYt.GetPlayTween();
@@ -160,29 +165,29 @@ class PlotTransitionView extends UiViewBase_1.UiViewBase {
         if (e) {
             this.zNe = void 0, this.QYt.SetSelectorOffset(1);
             var s = t.Config?.IsMulLine ?? !1,
-                h = this.QYt.GetSelector();
-            if (h.lineByLine = s && e.Type === IAction_1.ECenterTextShowAnim.FadeOut, h.flipDirection = !h.lineByLine, h.SetRange(e.Type === IAction_1.ECenterTextShowAnim.FadeOut ? FADEOUTRANGE : TYPEWRITERRANGE), s && e.Type === IAction_1.ECenterTextShowAnim.TypeWriter) {
+                r = this.QYt.GetSelector();
+            if (r.lineByLine = s && e.Type === IAction_1.ECenterTextShowAnim.FadeOut, r.flipDirection = !r.lineByLine, r.SetRange(e.Type === IAction_1.ECenterTextShowAnim.FadeOut ? FADEOUTRANGE : TYPEWRITERRANGE), s && e.Type === IAction_1.ECenterTextShowAnim.TypeWriter) {
                 this.PZi = 3;
-                var h = 0 < e.TextCountPerSecond ? e.TextCountPerSecond : ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TextAnimSpeedSeq,
-                    r = (this.VZi(!0, i / h), this.ieo());
-                this.Ist = h, 1 < r && (this.wZi = 1, this.xZi = this.bZi.Get(this.wZi - 1) / this.Ist, this.BZi = r, this.oeo())
+                var r = 0 < e.TextCountPerSecond ? e.TextCountPerSecond : ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TextAnimSpeedSeq,
+                    h = (this.VZi(!0, i / r), this.ieo());
+                this.Ist = r, 1 < h && (this.wZi = 1, this.xZi = this.bZi.Get(this.wZi - 1) / this.Ist, this.BZi = h, this.oeo())
             } else if (s && e.Type === IAction_1.ECenterTextShowAnim.FadeOut) {
                 this.QYt.SetSelectorOffset(0), this.PZi = 4;
-                h = e.FadeInTime, r = this.ieo();
-                this.VZi(!1, h * r), 1 < r && (this.wZi = 1, this.xZi = h, this.W1e = e.FadeOutTime, this.BZi = r, this.oeo())
+                r = e.FadeInTime, h = this.ieo();
+                this.VZi(!1, r * h), 1 < h && (this.wZi = 1, this.xZi = r, this.W1e = e.FadeOutTime, this.BZi = h, this.oeo())
             } else if (e.Type === IAction_1.ECenterTextShowAnim.TypeWriter) {
                 this.PZi = 1;
-                s = i / (0 < e.TextCountPerSecond ? e.TextCountPerSecond : ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TextAnimSpeedSeq), h = (this.VZi(!0, s), t.Config?.TotalTime ?? 0);
-                this.zNe = h + s
+                s = i / (0 < e.TextCountPerSecond ? e.TextCountPerSecond : ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.TextAnimSpeedSeq), r = (this.VZi(!0, s), t.Config?.TotalTime ?? 0);
+                this.zNe = r + s
             } else if (e.Type === IAction_1.ECenterTextShowAnim.FadeOut) {
                 this.PZi = 2;
-                r = e.FadeInTime;
+                h = e.FadeInTime;
                 const o = e.FadeOutTime;
-                this.VZi(!0, r);
+                this.VZi(!0, h);
                 i = t.Config?.TotalTime ?? 0;
                 this.RZi = TimerSystem_1.TimerSystem.Delay(() => {
                     this.VZi(!1, o), this.RZi = void 0
-                }, TimeUtil_1.TimeUtil.SetTimeMillisecond(r + i)), this.zNe = r + i + o
+                }, TimeUtil_1.TimeUtil.SetTimeMillisecond(h + i)), this.zNe = h + i + o
             } else this.QYt.SetSelectorOffset(0)
         } else this.QYt.SetSelectorOffset(0)
     }
@@ -190,6 +195,13 @@ class PlotTransitionView extends UiViewBase_1.UiViewBase {
         var i = this.AZi.Config?.IsCancelAutoLine ?? !1 ? 0 : 1,
             t = this.GetText(0);
         t && t.SetOverflowType(i)
+    }
+    Q0p(i) {
+        this.GetButton(3).GetRootComponent().SetUIActive(i), this.X0p(i)
+    }
+    X0p(i) {
+        if (i) return this.K0p ? void 0 : (ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.全量点击继续, this.$Zi), void(this.K0p = !0));
+        this.K0p && (ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.全量点击继续, this.$Zi), this.K0p = !1)
     }
     oeo() {
         this.wZi >= this.BZi || (this.RZi = TimerSystem_1.TimerSystem.Delay(() => {
@@ -217,14 +229,14 @@ class PlotTransitionView extends UiViewBase_1.UiViewBase {
         return this.bZi.Num()
     }
     FadeInScreen(i, t) {
-        this.GetButton(3).GetRootComponent().SetUIActive(!1);
+        this.Q0p(!1);
         var e = i?.Ease?.Duration ? MathUtils_1.MathUtils.Clamp(i.Ease.Duration, 0, FADEMAXTIME) : 1;
         i?.ScreenType === IAction_1.EFadeInScreenShowType.White && this.GetTexture(1).SetColor(ColorUtils_1.ColorUtils.ColorWhile), this.eeo(!1, e), this.ExecuteCallBack(), this.B7 = t, void 0 !== this.UZi && TimerSystem_1.TimerSystem.Remove(this.UZi), this.UZi = TimerSystem_1.TimerSystem.Delay(() => {
             this.ExecuteCallBack(), this.UZi = void 0
         }, TimeUtil_1.TimeUtil.SetTimeMillisecond(e))
     }
     FadeOutScreen(i, t) {
-        this.GetButton(3).GetRootComponent().SetUIActive(!1);
+        this.Q0p(!1);
         i = i?.Ease?.Duration ? MathUtils_1.MathUtils.Clamp(i.Ease.Duration, 0, FADEMAXTIME) : 1;
         this.eeo(!0, i), this.ExecuteCallBack(), this.B7 = t, void 0 !== this.UZi && TimerSystem_1.TimerSystem.Remove(this.UZi), this.UZi = TimerSystem_1.TimerSystem.Delay(() => {
             this.ExecuteCallBack(), this.UZi = void 0

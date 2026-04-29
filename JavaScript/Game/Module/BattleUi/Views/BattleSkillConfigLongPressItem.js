@@ -61,11 +61,11 @@ class BattleSkillConfigLongPressItem extends UiPanelBase_1.UiPanelBase {
         this.ae = Time_1.Time.WorldTime
     }
     l1p() {
-        this.ae = 0
+        this.ae = 0, this.a1p?.SetFillAmount(0)
     }
     Tick(t) {
         var i;
-        0 === this._ii ? this.ae <= 0 || this.r1t <= 0 || (i = Time_1.Time.WorldTime - this.ae, i = Math.min(1, i / this.r1t), this.a1p?.SetFillAmount(i), 1 === i && this.l1p()) : this.Zup(t)
+        0 === this._ii ? this.ae <= 0 || this.r1t <= 0 || (i = Time_1.Time.WorldTime - this.ae, 1 === (i = Math.min(1, i / this.r1t)) ? this.l1p() : this.a1p?.SetFillAmount(i)) : this.Zup(t)
     }
     Owt(t, i = !1) {
         var s;

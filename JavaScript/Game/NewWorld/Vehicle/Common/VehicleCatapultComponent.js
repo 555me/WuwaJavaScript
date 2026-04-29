@@ -37,14 +37,20 @@ let VehicleCatapultComponent = VehicleCatapultComponent_1 = class VehicleCatapul
     OnEnd() {
         return "Motorcycle" === this.Entity?.GetComponent(249)?.VehicleType && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.OnLeaveVehicleWrapper), !0
     }
+    OnEnable() {
+        super.OnEnable(), this.MoveComp?.VehicleMovement?.EnableFixFlyMode(!0, 1)
+    }
+    OnDisable(t) {
+        super.OnDisable(t), this.MoveComp?.VehicleMovement?.EnableFixFlyMode(!1, 1)
+    }
     OnTick(t) {
-        t < MathUtils_1.MathUtils.SmallNumber || (t = t * MathUtils_1.MathUtils.MillisecondToSecond, this.CatapultUnit.GetOffset(this.RunTime, t, VehicleCatapultComponent_1.TmpVector), this.ActorComp.AddActorWorldOffset(VehicleCatapultComponent_1.TmpVector.ToUeVector(), "VehicleCatapult", !0), this.Gop || (VehicleCatapultComponent_1.TmpVector.DeepCopy(this.ActorComp.SafeActorVelocityProxy), GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.ActorComp, VehicleCatapultComponent_1.TmpVector) < 0 && (GravityUtils_1.GravityUtils.SetZnInGravityForActor(this.ActorComp, VehicleCatapultComponent_1.TmpVector, 0), this.MoveComp.SetForceSpeed(VehicleCatapultComponent_1.TmpVector))), this.RunTime += t, this.RunTime > this.CatapultUnit.TimeLength && (this.MoveComp.VehicleMovement.EnableFixFlyMode(!1, 1), this.DisableKey = this.Disable("[VehicleCatapult.OnTick] Catapult结束"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Movement", 6, "StopCatapult", ["Actor", this.ActorComp.Actor.GetName()], ["CatapultUnit", this.CatapultUnit]))
+        t < MathUtils_1.MathUtils.SmallNumber || (t = t * MathUtils_1.MathUtils.MillisecondToSecond, this.CatapultUnit.GetOffset(this.RunTime, t, VehicleCatapultComponent_1.TmpVector), this.ActorComp.AddActorWorldOffset(VehicleCatapultComponent_1.TmpVector.ToUeVector(), "VehicleCatapult", !0), this.Gop || (VehicleCatapultComponent_1.TmpVector.DeepCopy(this.ActorComp.SafeActorVelocityProxy), GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.ActorComp, VehicleCatapultComponent_1.TmpVector) < 0 && (GravityUtils_1.GravityUtils.SetZnInGravityForActor(this.ActorComp, VehicleCatapultComponent_1.TmpVector, 0), this.MoveComp.SetForceSpeed(VehicleCatapultComponent_1.TmpVector))), this.RunTime += t, this.RunTime > this.CatapultUnit.TimeLength && (this.DisableKey = this.Disable("[VehicleCatapult.OnTick] Catapult结束"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Movement", 6, "StopCatapult", ["Actor", this.ActorComp.Actor.GetName()], ["CatapultUnit", this.CatapultUnit]))
     }
     SetConfig(t, e, i, n, o = "", s = BigJumpUnit_1.DEFAULT_GRAVITY, a = void 0, h, l) {
         this.CatapultUnit.SetAll(t, e, i, n, o, s, a, h)
     }
     StartCatapult(t = !1) {
-        this.Gop = t, this.CatapultUnit.SetStartPoint(this.ActorComp.ActorLocationProxy), this.CatapultUnit.Init(), this.RunTime = 0, this.DisableKey && (this.Enable(this.DisableKey, "VehicleCatapult.StartCatapult"), this.DisableKey = void 0), this.MoveComp.VehicleMovement.EnableFixFlyMode(!0, 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "StartCatapult", ["Actor", this.ActorComp.Actor.GetName()], ["CatapultUnit", this.CatapultUnit])
+        this.Gop = t, this.CatapultUnit.SetStartPoint(this.ActorComp.ActorLocationProxy), this.CatapultUnit.Init(), this.RunTime = 0, this.DisableKey && (this.Enable(this.DisableKey, "VehicleCatapult.StartCatapult"), this.DisableKey = void 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "StartCatapult", ["Actor", this.ActorComp.Actor.GetName()], ["CatapultUnit", this.CatapultUnit])
     }
     GetCatapultUnit() {
         return this.CatapultUnit

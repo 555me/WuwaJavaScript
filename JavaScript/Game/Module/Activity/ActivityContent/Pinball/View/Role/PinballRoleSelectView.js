@@ -53,22 +53,25 @@ class PinballRoleSelectView extends UiViewBase_1.UiViewBase {
         if (this.OpenData) {
             this.AllGridDataList.length = 0;
             var i = ModelManager_1.ModelManager.PinballModel;
-            for (const s of this.OpenData.RoleDataList) {
-                var t = s.GetConfig(),
-                    e = s.IsLocked() ? new LguiUtil_1.TableTextArgNew(i.GetRoleNameByPinballRoleConfig(t)) : new LguiUtil_1.TableTextArgNew("Pinball_Character_List_01", [s.GetLevel()]),
+            for (const h of this.OpenData.RoleDataList) {
+                var t = h.GetConfig(),
+                    e = h.IsLocked() ? new LguiUtil_1.TableTextArgNew(i.GetRoleNameByPinballRoleConfig(t)) : new LguiUtil_1.TableTextArgNew("Pinball_Character_List_01", [h.GetLevel()]),
                     e = {
                         Type: 1,
-                        Id: s.GetId(),
+                        Id: h.GetId(),
                         BdId: t.Bd,
-                        IsLocked: s.IsLocked(),
-                        IsUnavailable: s.IsLocked(),
+                        IsLocked: h.IsLocked(),
+                        IsUnavailable: h.IsLocked(),
                         BottomText: e
                     },
+                    s = this.OpenData.FormationRoleIds,
+                    s = s ? s.indexOf(h.GetId()) : -1,
                     e = {
-                        RoleData: s,
+                        RoleData: h,
                         ItemData: e,
                         ClassIdList: t.PinballClass,
-                        IsSelected: !1
+                        IsSelected: !1,
+                        FormationIndex: s
                     };
                 this.AllGridDataList.push(e)
             }

@@ -39,6 +39,7 @@ const UE = require("ue"),
     QuestTypeItem_1 = require("./QuestTypeItem"),
     QuestViewButton_1 = require("./QuestViewButton"),
     QuestViewStep_1 = require("./QuestViewStep"),
+    GameSettingsDeviceRender_1 = require("../../../GameSettings/GameSettingsDeviceRender"),
     ALL_QUEST_TYPE = 0,
     LEVEL_HELP = 49;
 class QuestView extends UiTickViewBase_1.UiTickViewBase {
@@ -129,7 +130,7 @@ class QuestView extends UiTickViewBase_1.UiTickViewBase {
                     t = ModelManager_1.ModelManager.QuestNewModel.IsInFocusMode() ? 311 : 312, t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(t);
                     t.FunctionMap.set(2, () => {
                         QuestController_1.QuestNewController.RequestSetQuestFocusMode(this.kno, () => {
-                            this.qF1(0)
+                            this.qF1(0), GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableAFME("QuestFocusMode")
                         })
                     }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)
             }

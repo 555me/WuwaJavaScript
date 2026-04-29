@@ -116,7 +116,7 @@ let CharacterClimbComponent = CharacterClimbComponent_1 = class CharacterClimbCo
                 Mode: 1,
                 Context: "[CharacterClimbComponent.OnUseSkill]"
             })
-        }, this.Hte = void 0, this.Gce = void 0, this.oRe = void 0, this.X$r = void 0, this.$$r = void 0, this.Y$r = void 0, this.J$r = void 0, this.z$r = void 0, this.Z$r = void 0, this.eYr = void 0, this.tYr = void 0, this.iYr = void 0, this.oYr = void 0, this.F$r = void 0, this.V$r = Vector_1.Vector.Create(), this.rYr = void 0, this.nYr = void 0, this.sYr = Vector_1.Vector.Create(), this.G$r = Vector2D_1.Vector2D.Create(), this.N$r = Vector2D_1.Vector2D.Create(), this.aYr = 0, this.k$r = !1, this.hYr = !1, this.O$r = !1, this.H$r = 0, this.W$r = 5, this.j$r = 0, this.K$r = 0, this.LastExitClimbTime = 0, this.LastExitClimbType = 5, this.lYr = !1, this._Yr = 0, this.uYr = void 0, this.cYr = void 0, this.y5a = Vector_1.Vector.Create(), this.DVr = (t, i) => {
+        }, this.Hte = void 0, this.Gce = void 0, this.oRe = void 0, this.X$r = void 0, this.$$r = void 0, this.Y$r = void 0, this.J$r = void 0, this.z$r = void 0, this.Z$r = void 0, this.eYr = void 0, this.tYr = void 0, this.iYr = void 0, this.oYr = void 0, this.F$r = void 0, this.V$r = Vector_1.Vector.Create(), this.rYr = void 0, this.nYr = void 0, this.sYr = Vector_1.Vector.Create(), this.G$r = Vector2D_1.Vector2D.Create(), this.N$r = Vector2D_1.Vector2D.Create(), this.aYr = 0, this.k$r = !1, this.hYr = !1, this.O$r = !1, this.H$r = 0, this.W$r = 5, this.j$r = 0, this.K$r = 0, this.LastExitClimbTime = 0, this.LastExitClimbType = 5, this.lYr = !1, this._Yr = 0, this.R0p = !1, this.uYr = void 0, this.cYr = void 0, this.y5a = Vector_1.Vector.Create(), this.DVr = (t, i) => {
             var s;
             if (t !== i)
                 if (t === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && i === CharacterUnifiedStateTypes_1.ECharPositionState.Air && 4 !== this.W$r && 10 !== this.W$r && 1 < (s = GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte, this.Hte.ActorVelocityProxy)) && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 6, "错误的退出攀爬", ["退出模式", this.W$r], ["速度", this.Hte.ActorVelocityProxy], ["动作", this.oRe.MainAnimInstance.GetMainAnimsDebugText()]), this.Lz.DeepCopy(this.Hte.ActorVelocityProxy), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte, this.Lz, -s), this.Gce.SetForceSpeed(this.Lz)), t === CharacterUnifiedStateTypes_1.ECharPositionState.Climb) {
@@ -142,6 +142,9 @@ let CharacterClimbComponent = CharacterClimbComponent_1 = class CharacterClimbCo
     }
     set ClimbBlocking(t) {
         this.lYr !== t && (this.lYr = t, this.lYr ? this.Xte.AddTag(-787153509) : this.Xte.RemoveTag(-787153509))
+    }
+    SetIsAllowEarlyExitClimb(t) {
+        this.R0p = t
     }
     UpdateClimbDebug() {
         var t;
@@ -229,7 +232,7 @@ let CharacterClimbComponent = CharacterClimbComponent_1 = class CharacterClimbCo
         })
     }
     ClimbPress(t) {
-        this.HBr.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && 2 === this.H$r && (this.TYr(), this.SYr = Time_1.Time.Now + CAN_ENTER_CLIMB_CD)
+        this.HBr.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && (2 === this.H$r || 1 === this.H$r && this.R0p) && (this.TYr(), this.SYr = Time_1.Time.Now + CAN_ENTER_CLIMB_CD)
     }
     rJr(t, i) {
         return this.Lz.DeepCopy(i), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.Hte, this.Lz), this.Lz.Normalize(), GravityUtils_1.GravityUtils.GetAngleOffsetInGravityForActor(this.Hte, i, t)

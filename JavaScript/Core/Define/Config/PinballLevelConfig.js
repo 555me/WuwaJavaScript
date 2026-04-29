@@ -89,6 +89,9 @@ class PinballLevelConfig {
     get AvgStyle() {
         return this.avgstyle()
     }
+    get FeverBarMaterialPath() {
+        return this.feverbarmaterialpath()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -251,6 +254,11 @@ class PinballLevelConfig {
     avgstyle() {
         var t = this.J7.__offset(this.z7, 52);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    feverbarmaterialpath(t) {
+        var i = this.J7.__offset(this.z7, 54),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }
 exports.PinballLevelConfig = PinballLevelConfig;

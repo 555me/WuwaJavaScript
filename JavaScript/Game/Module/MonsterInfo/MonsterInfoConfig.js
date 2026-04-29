@@ -24,9 +24,6 @@ class MonsterInfoConfig extends ConfigBase_1.ConfigBase {
     GetMonsterBigIcon(e) {
         return this.GetMonsterInfoConfig(e).BigIcon
     }
-    GetMonsterIconBig(e) {
-        return this.GetMonsterInfoConfig(e).IconBig
-    }
     GetMonsterName(e) {
         e = this.GetMonsterInfoConfig(e);
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Name)

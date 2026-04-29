@@ -126,8 +126,9 @@ class ActivityPageSelectContent extends GridProxyAbstract_1.GridProxyAbstract {
         })
     }
     Fkm() {
-        var t = this.Pe.FinishShowState;
-        this.GetSprite(9).SetUIActive(this.Pe.LocalConfig.IsTabEffectNotice && !t)
+        var t = this.Pe.FinishShowState,
+            e = 0 === this.Pe.TimeType;
+        this.GetSprite(9).SetUIActive(this.Pe.LocalConfig.IsTabEffectNotice && !t && e)
     }
     Nkm() {
         var t, e, i = this.Pe.LocalConfig.ShowTabTypeId,

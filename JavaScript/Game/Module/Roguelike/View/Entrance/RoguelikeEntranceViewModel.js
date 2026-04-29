@@ -64,7 +64,7 @@ class RoguelikeEntranceViewModel {
             e = e.GPC,
             e = (this.ZAC = [t.indexOf(e[0]), t.indexOf(e.at(-1))], LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoguelikeInstanceSelectGroupIndex)?.get(this.InstanceId));
         let i = this.ZAC[0],
-            o = (void 0 !== e && e >= this.ZAC[0] && e <= this.ZAC[1] && (i = e), -1),
+            o = (void 0 !== e && r.includes(t.at(e) ?? -1) && e >= this.ZAC[0] && e <= this.ZAC[1] && (i = e), -1),
             a = !1;
         this.eDC = i;
         for (let e = 0; e < t.length; e++) {

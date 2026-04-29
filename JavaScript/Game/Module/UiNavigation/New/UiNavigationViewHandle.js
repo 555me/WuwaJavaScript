@@ -217,7 +217,7 @@ class UiNavigationViewHandle {
     }
     UpdateFocus(i) {
         var t;
-        this.HasGamepadControlMouse() || (t = this.ubo === i, this.ubo && !t && this.ubo.ResetNavigationState(), !i && this.ubo && this.ubo.PanelConfig && !this.ubo.PanelConfig.Independent && UiNavigationViewHandle.wpp.has(this.ViewName) && this.Lpp.set(this.ubo.PanelConfig, this.ubo), (this.ubo = i) && (this.lbo = i.PanelConfig), this.cbo && (ModelManager_1.ModelManager.UiNavigationModel?.IsOpenLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "设置当前的导航对象", ["DisplayName", i?.RootUIComp.displayName], ["ViewName", this.ViewName], ["Path", i ? UiNavigationUtil_1.UiNavigationUtil.GetFullPathOfActor(i.GetOwner()) : ""]), UiNavigationLogic_1.UiNavigationLogic.UpdateNavigationListener(i), i) && (this.State = "HasNavigation", i.ActiveNavigationState(t)), this.MarkRefreshHotKeyDirty())
+        this.HasGamepadControlMouse() || (t = this.ubo === i, this.ubo && !t && this.ubo.ResetNavigationState(), this.ubo && this.ubo.PanelConfig && !this.ubo.PanelConfig.Independent && UiNavigationViewHandle.wpp.has(this.ViewName) && this.Lpp.set(this.ubo.PanelConfig, this.ubo), (this.ubo = i) && (this.lbo = i.PanelConfig), this.cbo && (ModelManager_1.ModelManager.UiNavigationModel?.IsOpenLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "设置当前的导航对象", ["DisplayName", i?.RootUIComp.displayName], ["ViewName", this.ViewName], ["Path", i ? UiNavigationUtil_1.UiNavigationUtil.GetFullPathOfActor(i.GetOwner()) : ""]), UiNavigationLogic_1.UiNavigationLogic.UpdateNavigationListener(i), i) && (this.State = "HasNavigation", i.ActiveNavigationState(t)), this.MarkRefreshHotKeyDirty())
     }
     ResetNavigationListener() {
         this.Sbo(), this.MarkResetCurrentPanelDirty(), this.ClearDynamicScrollViewNavigationContext()
@@ -336,5 +336,5 @@ class UiNavigationViewHandle {
     TickViewHandle(i) {
         this.fbo.Start(), this.wbo(), this.Pbo(), this.xbo(), this.Nfa(), this.Ffa(), this.GIa(i), this.fbo.Stop()
     }
-}(exports.UiNavigationViewHandle = UiNavigationViewHandle).wpp = new Set(["UiView_SelectLevelMain"]);
+}(exports.UiNavigationViewHandle = UiNavigationViewHandle).wpp = new Set(["UiView_SelectLevelMain", "UiView_RoleRoot_Prefab"]);
 //# sourceMappingURL=UiNavigationViewHandle.js.map

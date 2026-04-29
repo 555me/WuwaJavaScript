@@ -211,7 +211,7 @@ let CharacterCaughtNewComponent = class CharacterCaughtNewComponent extends Enti
     }
     CheckCaught(t, i) {
         var e, s, h, o, a = i.GetComponent(0);
-        return !(a.IsRole() || a.IsMonster() && 4 === a.GetMonsterMatchType()) || (a = this.Xte, e = i.GetComponent(220), s = i.GetComponent(57), e.HasTag(-1388400236)) || (h = e.HasTag(501201e3), o = e.HasTag(-1800191060), a = a.HasTag(1105662407), e.HasTag(-648310348)) || !this.M4r(t.TriggerInfo.CaughtTargetTag, i) || !this.E4r(t.TriggerInfo.CaughtAimTarget, i.Id) || e.HasTag(943579542) ? 2 : !(h && o && a) && (h || e.HasTag(627353781) || s.A4r(this.Entity) || t.TriggerInfo.CaughtLevel < s.r4r) ? 1 : 0
+        return !(a.IsRole() || a.IsMonster() && 4 === a.GetMonsterMatchType()) || (a = this.Xte, e = i.GetComponent(220), s = i.GetComponent(57), h = e.HasTag(501201e3), o = e.HasTag(-1800191060), a = a.HasTag(1105662407), e.HasTag(-648310348)) || !this.M4r(t.TriggerInfo.CaughtTargetTag, i) || !this.E4r(t.TriggerInfo.CaughtAimTarget, i.Id) || e.HasTag(943579542) ? 2 : !(h && o && a) && (h || e.HasTag(627353781) || s.A4r(this.Entity) || t.TriggerInfo.CaughtLevel < s.r4r) ? 1 : 0
     }
     SetCaughtTriggerAnsInfo(t) {
         this.CaughtTriggerAnsMessageId = t
@@ -290,7 +290,7 @@ let CharacterCaughtNewComponent = class CharacterCaughtNewComponent extends Enti
             Mode: 5,
             CustomMode: 0,
             Context: "[CharacterCaughtNewComponent.BeginBeCaughtInternal]"
-        }), this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Captured), this.XZu = i.GetComponent(0)?.GetPbDataId() === DISABLE_CORRECT_MONSTER_ID, this.Hte?.SetEnableVoxelDetection(!1, "被抓取者关闭体素检测，防止因为穿地导致误检测"), this.y4r(t.BindingInfo.CollisionResponseToChannel), this.T4r(), this.Xte.AddTag(-648310348), this.Xte.AddTag(-1697149502), this.Gce.EndWhirlpool("被抓取时终止位移吸附");
+        }), this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Captured), this.XZu = i.GetComponent(0)?.GetPbDataId() === DISABLE_CORRECT_MONSTER_ID, this.Hte?.SetEnableVoxelDetection(!1, "被抓取者关闭体素检测，防止因为穿地导致误检测"), this.Gce.EndWhirlpool("被抓取时终止位移吸附"), this.y4r(t.BindingInfo.CollisionResponseToChannel), this.T4r(), this.Xte.AddTag(-648310348), this.Xte.AddTag(-1697149502);
         var s, h, o, a, e = t.BulletEntity;
         e?.Valid ? (h = (s = t.BulletActorComponent.Owner).D_K2_GetActorLocation(), (o = BulletController_1.BulletController.GetActionCenter().CreateBulletActionInfo(14)).IsParentActor = !1, o.Actor = this.Hte.Actor, o.LocationRule = 2, o.RotationRule = 2, o.ScaleRule = 2, o.WeldSimulatedBodies = !0, o.RelativeRotation = e.GetBulletInfo().BulletDataMain?.Data.基础设置.初始旋转, t.BindingInfo.TargetBoneName && (a = this.Rkd(t.BindingInfo.TargetBoneName)) && (a = this.Hte.ActorTransform.InverseTransformPosition(a), o.RelativeLocation = a.op_Multiply(-1)), IS_DEBUG && (this.c1u(s, h, t.CaughtId.toString(), 16, new UE.LinearColor(1, 1, 0, 1)), this.m1u(t)), BulletController_1.BulletController.GetActionRunner().AddAction(e.GetBulletInfo(), o)) : CombatLog_1.CombatLog.Warn("Caught", this.Entity, "抓取绑定失败"), this.D4r(t), (0, RegisterComponent_1.isComponentInstance)(this.Hte, 3) && this.Hte.SetRadiusAndHalfHeight(this.Hte.Radius * ZOOM_PRECENTAGE, this.Hte.HalfHeight * ZOOM_PRECENTAGE, !1), GlobalData_1.GlobalData.BpEventManager.抓取目标成功时.Broadcast(i.Id, this.Entity.Id, t.CaughtId)
     }
@@ -335,7 +335,7 @@ let CharacterCaughtNewComponent = class CharacterCaughtNewComponent extends Enti
         t && t.Valid || this.aWl && this.EndBeCaught()
     }
     ewr() {
-        this.Fse = UE.NewObject(UE.TraceSphereElement.StaticClass()), this.Fse.bIsSingle = !0, this.Fse.bIgnoreSelf = !0, this.Fse.bTraceComplex = !0, (0, RegisterComponent_1.isComponentInstance)(this.Hte, 3) && (this.Fse.Radius = this.Hte.DefaultRadius), IS_DEBUG && (this.Fse.DrawTime = 5, this.Fse.SetDrawDebugTrace(1)), this.Fse.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic), this.Fse.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStaticIgnoreBullet)
+        this.Fse = UE.NewObject(UE.TraceSphereElement.StaticClass()), this.Fse.bIsSingle = !0, this.Fse.bIgnoreSelf = !0, this.Fse.bTraceComplex = !0, (0, RegisterComponent_1.isComponentInstance)(this.Hte, 3) && (this.Fse.Radius = this.Hte.DefaultRadius, this.Fse.ActorsToIgnore.Add(this.Hte.Actor)), IS_DEBUG && (this.Fse.DrawTime = 5, this.Fse.SetDrawDebugTrace(1)), this.Fse.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic), this.Fse.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStaticIgnoreBullet)
     }
     v4r() {
         this.Fse && (this.Fse.Dispose(), this.Fse = void 0)

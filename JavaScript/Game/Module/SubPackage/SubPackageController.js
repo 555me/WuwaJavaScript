@@ -233,7 +233,7 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase {
             }
             ResourceUpdateManager_1.ResourceDiffUpdaterManager.DeleteVideos(a)
         }
-        this.ReportMobileResCleanUpLogEvent(o, r, 2), this.ReportMobileResCleanUpFinishLogEvent()
+        this.ReportMobileResCleanUpLogEvent(o, r, 2), this.ReportMobileResCleanUpFinishLogEvent(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackClearData)
     }
 }
 exports.SubPackageController = SubPackageController, (_a = SubPackageController).Ugf = !1, SubPackageController.$Pg = !1, SubPackageController.cso = e => {

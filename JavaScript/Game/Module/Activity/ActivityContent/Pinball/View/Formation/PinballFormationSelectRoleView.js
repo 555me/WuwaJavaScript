@@ -30,7 +30,11 @@ class PinballFormationSelectRoleView extends UiViewBase_1.UiViewBase {
             var e = new PinballFormationSelectRoleItem_1.PinballFormationSelectRoleItem;
             return e.BindOnStateChangeCallback(this.m3f), e.BindOnCanExecuteChangeCallback(this.CanExecuteChange), e
         }, this.wwe = () => {
-            UiManager_1.UiManager.OpenView("PinballRoleView", 0 < this.n1p ? this.n1p : void 0)
+            var e = {
+                RoleId: 0 < this.n1p ? this.n1p : void 0,
+                FormationRoleIds: [...ModelManager_1.ModelManager.PinballModel.SelectRoleHandleList]
+            };
+            UiManager_1.UiManager.OpenView("PinballRoleView", e)
         }, this.Pwe = () => {
             this.Mke?.(ModelManager_1.ModelManager.PinballModel.SelectRoleHandleList), this.CloseMe()
         }, this.Jvt = () => {
@@ -124,18 +128,18 @@ class PinballFormationSelectRoleView extends UiViewBase_1.UiViewBase {
                         Type: 0,
                         ConfigId: t.Bd
                     });
-                    for (const a of t.PinballClass) o.push({
+                    for (const n of t.PinballClass) o.push({
                         Type: 1,
-                        ConfigId: a
+                        ConfigId: n
                     });
                     this.Klo?.RefreshByData(o);
-                    var n = [];
+                    var a = [];
                     let e = !0;
-                    for (const l of t.SkillDisplayList) n.push({
+                    for (const l of t.SkillDisplayList) a.push({
                         IsLeader: 1 === s && e,
                         ConfigId: l
                     }), e = !1;
-                    this.GetScrollViewWithScrollbar(7).RootUIComp.SetUIActive(!0), this.q9C?.RefreshByData(n)
+                    this.GetScrollViewWithScrollbar(7).RootUIComp.SetUIActive(!0), this.q9C?.RefreshByData(a)
                 }
             }
         } else this.GetText(12).SetUIActive(!1), this.GetSprite(4).SetUIActive(!1), this.GetItem(13).SetUIActive(!0)

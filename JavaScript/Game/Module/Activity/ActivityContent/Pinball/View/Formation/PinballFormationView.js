@@ -22,7 +22,8 @@ class PinballFormationView extends UiViewBase_1.UiViewBase {
         }, this.jNC = () => {
             this.GetItem(8).SetUIActive(!1)
         }, this.$NC = () => {
-            ActivityControllerHolder_1.ActivityControllerHolder.PinballController.OpenMonsterDetailView(this.yq)
+            let i = this.yq;
+            4 === ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(this.yq).Type && (i = ModelManager_1.ModelManager.PinballModel.ActivityData.GetDailyRandomLevelId()), ActivityControllerHolder_1.ActivityControllerHolder.PinballController.OpenMonsterDetailView(i)
         }, this.WNC = i => {
             this.VNC ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PinballFilterTrailClickTips") : (ModelManager_1.ModelManager.PinballModel.SelectRoleHandleList.push(...this.NNC), i = this.KNC(i), UiManager_1.UiManager.OpenView("PinballFormationSelectRoleView", i))
         }, this.QNC = i => {
@@ -115,7 +116,7 @@ class PinballFormationView extends UiViewBase_1.UiViewBase {
         this.u8C ? (i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(this.u8C)) && (t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballSkillDisplayConfigById(i.SkillDisplayList[0])) && (this.GetButton(6).RootUIComp.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), t.Desc, ...t.ValueList), this.SetTextureByPath(i.BigIcon, this.GetTexture(7))) : this.GetButton(6).RootUIComp.SetUIActive(!1)
     }
     async CloseMeAsync() {
-        return this.OpenParam.IfReturnToPinballMainView && await ActivityControllerHolder_1.ActivityControllerHolder.PinballController.OpenLevelView(this.yq, !0), super.CloseMeAsync()
+        return this.OpenParam.IfReturnToPinballMainView && await ActivityControllerHolder_1.ActivityControllerHolder.PinballController.OpenLevelViewByType(this.yq, !0), super.CloseMeAsync()
     }
 }
 exports.PinballFormationView = PinballFormationView;

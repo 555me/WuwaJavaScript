@@ -27,8 +27,8 @@ class HotFixDownLoadFreeSpaceTipsView extends LaunchComponentsAction_1.LaunchCom
     }
     OnShow() {
         this.Og(), this.Xnp = HotFixManager_1.HotFixManager.GetAllCanClearSpace();
-        var e = this.GetElement(3);
-        this.GetButton(3).SetSelfInteractive(0 < this.Xnp), 0 < this.Xnp && ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() ? (e.SetText("HotFixSubPackageClearButton_Out", HotFixManager_1.HotFixManager.ByteConverter(this.Xnp)), new HotPatchLogReport_1.StorageAlertLog(Number(this.Xnp / mbBytes), HotFixManager_1.HotFixManager.LoginData?.Uid ?? "").Report()) : e.SetText("HotFixSubPackageHaveNoSpaceClear")
+        var e = this.GetElement(2);
+        this.GetButton(2).SetSelfInteractive(0 < this.Xnp), 0 < this.Xnp && ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() ? (e.SetText("HotFixSubPackageClearButton_Out", HotFixManager_1.HotFixManager.ByteConverter(this.Xnp)), new HotPatchLogReport_1.StorageAlertLog(Number(this.Xnp / mbBytes), HotFixManager_1.HotFixManager.LoginData?.Uid ?? "").Report()) : e.SetText("HotFixSubPackageHaveNoSpaceClear")
     }
     Og() {
         HotFixManager_1.HotFixManager.SetLocalText(this.GetText(0), "DownLoadText_NeedSpace", HotFixManager_1.HotFixManager.ByteConverter(HotFixManager_1.HotFixManager.NeedDownLoadByte));

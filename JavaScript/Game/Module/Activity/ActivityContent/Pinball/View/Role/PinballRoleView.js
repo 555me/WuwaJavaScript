@@ -24,6 +24,7 @@ class PinballRoleView extends UiViewBase_1.UiViewBase {
                 ActivityData: this.Proxy.GetActivityData(),
                 SelectedRoleId: this.Proxy.GetSelectedRoleId(),
                 RoleDataList: this.Proxy.GetRoleDataList(),
+                FormationRoleIds: this.Opp()?.FormationRoleIds,
                 OnSelectConfirm: this.B6C
             }, UiManager_1.UiManager.OpenView("PinballRoleSelectView", e))
         }, this.B6C = e => {
@@ -63,7 +64,7 @@ class PinballRoleView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         this.Proxy = new PinballRoleViewProxy_1.PinballRoleViewProxy;
         var e = ModelManager_1.ModelManager.PinballModel.ActivityData;
-        e ? (this.Proxy.SetActivityData(e), this.Proxy.BuildRoleDataList(), this.FOC = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2).GetOwner(), this.bqC), this.RoleSpineItem = new PinballRoleSpineItem_1.PinballRoleSpineItem, this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.TabViewComponent = new TabViewComponent_1.TabViewComponent(this.GetItem(7)), this.NOC.push(this.GetExtendToggle(5)), this.NOC.push(this.GetExtendToggle(4)), this.VOC.push("PinballRoleAttributeTabView"), this.VOC.push("PinballRoleWeaponTabView"), await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.RoleSpineItem.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())]), e = e.Id, e = ModelManager_1.ModelManager.PinballModel.GetRoleLevelUpCostItemId(e), this.lqe.SetCurrencyItemResourceId("UiItem_CostBtn"), await this.lqe.SetCurrencyItemList([e]), this.lqe.SetCloseCallBack(this.AMo)) : Log_1.Log.CheckError() && Log_1.Log.Error("Pinball", 43, "[PinballRoleView] 不存在的活动数据")
+        e ? (this.Proxy.SetActivityData(e), this.Proxy.BuildRoleDataList(this.Opp()?.FormationRoleIds), this.FOC = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2).GetOwner(), this.bqC), this.RoleSpineItem = new PinballRoleSpineItem_1.PinballRoleSpineItem, this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.TabViewComponent = new TabViewComponent_1.TabViewComponent(this.GetItem(7)), this.NOC.push(this.GetExtendToggle(5)), this.NOC.push(this.GetExtendToggle(4)), this.VOC.push("PinballRoleAttributeTabView"), this.VOC.push("PinballRoleWeaponTabView"), await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.RoleSpineItem.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())]), e = e.Id, e = ModelManager_1.ModelManager.PinballModel.GetRoleLevelUpCostItemId(e), this.lqe.SetCurrencyItemResourceId("UiItem_CostBtn"), await this.lqe.SetCurrencyItemList([e]), this.lqe.SetCloseCallBack(this.AMo)) : Log_1.Log.CheckError() && Log_1.Log.Error("Pinball", 43, "[PinballRoleView] 不存在的活动数据")
     }
     OnBeforeShow() {
         var e; - 1 === this.fVl ? this.XN(0) : (e = this.TabViewComponent.GetCurrentTabView()) && e.RefreshView(), this.GetItem(8)?.SetUIActive(ModelManager_1.ModelManager.PinballModel.GetWeaponRedDot(this.Proxy.GetActivityData().Id, this.Proxy.GetSelectedRoleId()))
@@ -95,7 +96,7 @@ class PinballRoleView extends UiViewBase_1.UiViewBase {
     }
     KOC() {
         var e;
-        this.Proxy && 0 !== this.GOC.length && 0 === this.Proxy.GetSelectedRoleId() && (e = this.OpenParam || this.GOC[0].RoleConfig.Id, this.QOC(e))
+        this.Proxy && 0 !== this.GOC.length && 0 === this.Proxy.GetSelectedRoleId() && (e = this.Opp()?.RoleId ?? this.GOC[0].RoleConfig.Id, this.QOC(e))
     }
     QOC(e) {
         this.XOC(), this.Proxy.SetSelectedRoleDataById(e), this.GOC[this.Proxy.GetSelectedRoleIndex()].IsSelected = !0, ActivityControllerHolder_1.ActivityControllerHolder.PinballController?.CheckToSetRoleRedDotAsRead(this.Proxy.GetActivityData().Id, e), this.GetItem(8)?.SetUIActive(ModelManager_1.ModelManager.PinballModel.GetWeaponRedDot(this.Proxy.GetActivityData().Id, e))
@@ -110,6 +111,9 @@ class PinballRoleView extends UiViewBase_1.UiViewBase {
     XN(e) {
         var i;
         e !== this.fVl && (i = this.fVl, this.fVl = e, -1 !== i && this.NOC[i].SetToggleState(0), this.NOC[e].SetToggleState(1), this.TabViewComponent.ToggleCallBack(this.Proxy.GetSelectedRoleIndex(), this.VOC[e], void 0, this.Proxy))
+    }
+    Opp() {
+        return this.OpenParam
     }
 }
 exports.PinballRoleView = PinballRoleView;

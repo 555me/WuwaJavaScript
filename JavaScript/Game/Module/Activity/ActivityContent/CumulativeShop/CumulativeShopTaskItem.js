@@ -15,7 +15,8 @@ class CumulativeShopTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
         super(...arguments), this.BOe = 0, this.Gy1 = 0, this.bOe = void 0, this.JGe = () => {
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
         }, this.Fy1 = () => {
-            CumulativeShopController_1.CumulativeShopController.ConsumptiveRewardRequest()
+            var i = ConfigManager_1.ConfigManager.CumulativeShopConfig?.GetCumulativeShopTaskConfig(this.BOe);
+            i && CumulativeShopController_1.CumulativeShopController.ConsumptiveRewardRequest(i.TaskTab)
         }, this.Tu1 = () => {
             this.Gy1 <= 0 || SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.Gy1)
         }

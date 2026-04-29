@@ -42,12 +42,12 @@ class PinballBattlePauseView extends UiViewBase_1.UiViewBase {
         }, this.JFe = () => {
             this.CloseMe()
         }, this.k9C = () => {
-            var i;
+            var i, t = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController;
             1 === this.GetExtendToggle(6)?.GetToggleState() ? (i = {
                 LevelId: this.OpenParam.LevelId,
                 IsRestart: !0,
                 IfReturnToPinballMainView: !0
-            }, UiManager_1.UiManager.OpenView("PinballFormationView", i)) : ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController.Restart(), this.CloseMe()
+            }, UiManager_1.UiManager.OpenView("PinballFormationView", i), t.ClearGame()) : t.Restart(), this.CloseMe()
         }
     }
     OnRegisterComponent() {

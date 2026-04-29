@@ -130,6 +130,7 @@ class HotKeyItemFactory {
     ["HorizontalScrollBar", ScrollBarComponent_1.HorizontalScrollBarComponent],
     ["VerticalScrollBar", ScrollBarComponent_1.VerticalScrollBarComponent],
     ["InteractRelease", InteractReleaseComponent_1.InteractReleaseComponent],
+    ["InteractReleaseWithoutInterrupt", InteractReleaseComponent_1.InteractReleaseWithoutInterruptComponent],
     ["ClickButtonRelease", ClickBtnReleaseComponent_1.ClickBtnReleaseComponent],
     ["ClickButtonInsideRelease", ClickBtnInsideReleaseComponent_1.ClickBtnInsideReleaseComponent],
     ["MarkBookNextRelease", MarkBookComponent_1.MarkBookNextReleaseComponent],

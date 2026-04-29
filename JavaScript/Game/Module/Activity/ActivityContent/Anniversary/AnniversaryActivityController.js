@@ -28,6 +28,11 @@ class AnniversaryActivityController extends ActivityControllerBase_1.ActivityCon
                         break
                     }
             }
+        }, this.wNe = e => {
+            var t;
+            0 !== this.LOe && e !== this.LOe && (t = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(this.LOe)) && t.IsRelativeActivityId(e) && TimerSystem_1.GameplayTimerSystem.Delay(() => {
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.LOe)
+            }, TimerSystem_1.MIN_TIME)
         }
     }
     OnOpenView(e) {}
@@ -44,10 +49,10 @@ class AnniversaryActivityController extends ActivityControllerBase_1.ActivityCon
         return !1
     }
     OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.$5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityOpen, this.Bsp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.$5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityOpen, this.Bsp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.wNe)
     }
     OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.$5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityOpen, this.Bsp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.$5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityOpen, this.Bsp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.wNe)
     }
     RequestThemePersonalScore(t) {
         const r = t.GetPersonalCanReceiveRewardIds();
