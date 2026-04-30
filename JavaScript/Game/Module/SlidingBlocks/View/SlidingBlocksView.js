@@ -57,7 +57,7 @@ class SlidingBlocksView extends UiTickViewBase_1.UiTickViewBase {
             o = this.GetText(9),
             a = this.GetItem(3),
             h = (this.GetSprite(10)?.SetUIActive(!1), this.OpenParam),
-            _ = (this.eUl = void 0 !== h ? 1 === h : Info_1.Info.IsMobilePlatform(), ModelManager_1.ModelManager.SlidingBlocksModel.GameData);
+            _ = (this.eUl = void 0 !== h ? 1 === h : Info_1.Info.IsMobileInputModel(), ModelManager_1.ModelManager.SlidingBlocksModel.GameData);
         switch (_.PlayMode) {
             case "Normal":
                 r.SetUIActive(!1), s.SetUIActive(!1), t.SetUIActive(!0), e.SetText(_.Time?.toString() ?? ""), await this.oKC(), await this.Efl(), await this.nKC(), await this.U3e();

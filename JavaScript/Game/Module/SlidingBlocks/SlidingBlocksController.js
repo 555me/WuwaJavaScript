@@ -439,7 +439,7 @@ exports.SlidingBlocksController = SlidingBlocksController, (_a = SlidingBlocksCo
 }, SlidingBlocksController.var = e => {
     ModelManager_1.ModelManager.SlidingBlocksModel.GameData.CharacterOutlineEffectHandle === e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "溶解播完"), _a.Zcp?.SetResult())
 }, SlidingBlocksController.lEa = (e, o) => {
-    UiManager_1.UiManager.IsViewOpen("TetrisGameView") && !Info_1.Info.IsMobilePlatform() && UiManager_1.UiManager.CloseView("TetrisGameView", () => {
+    UiManager_1.UiManager.IsViewOpen("TetrisGameView") && !Info_1.Info.IsMobileInputModel() && UiManager_1.UiManager.CloseView("TetrisGameView", () => {
         UiManager_1.UiManager.OpenView("TetrisGameView", o)
     })
 }, SlidingBlocksController.TEC = () => {
