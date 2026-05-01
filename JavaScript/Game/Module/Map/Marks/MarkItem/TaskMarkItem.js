@@ -53,23 +53,30 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem {
     }
     OnInitialize() {
         super.OnInitialize();
-        var t = this.ServerMarkInfo;
-        if (this.SetTrackData(t.TrackTarget), this.EnableCachePosition = !1, this.rRi = ConfigManager_1.ConfigManager.MapConfig.GetTaskMarkConfig(this.ConfigId).IconDistant, this.NodeId = t.NodeId, this.NodeId) {
-            if (this.TreeIncId = t.TreeId, this.Tree = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.TreeIncId), this.Ywg = t.IsBoundToParentQuest, !this.Tree) return;
+        var e = this.ServerMarkInfo;
+        if (this.SetTrackData(e.TrackTarget), this.EnableCachePosition = !1, this.rRi = ConfigManager_1.ConfigManager.MapConfig.GetTaskMarkConfig(this.ConfigId).IconDistant, this.NodeId = e.NodeId, this.NodeId) {
+            if (this.TreeIncId = e.TreeId, this.Tree = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.TreeIncId), this.Ywg = e.IsBoundToParentQuest, !this.Tree) return;
             this.BtType = this.Tree.BtType, this.TreeConfigId = this.Tree.TreeConfigId;
-            var e = this.Tree.GetNode(this.NodeId),
-                e = (e?.TrackTarget && e.TrackTarget.ZaxisViewRange && (this.RangeMarkShowDisUp = e.TrackTarget.ZaxisViewRange.Up / ONE_HUNDRED, this.RangeMarkShowDisDown = -e.TrackTarget.ZaxisViewRange.Down / ONE_HUNDRED), this.Tree.GetRangeMarkSize(this.NodeId)),
-                e = (e && (this.MarkItemEntity.GetComponent(11).RangeSize = e / ONE_HUNDRED), this.Tree.GetRangeMarkShowDis(this.NodeId));
-            e ? (this.RangeMarkShowDis = e / ONE_HUNDRED, this.iRi = Math.pow(e, 2)) : (e = CommonParamById_1.configCommonParamById.GetIntConfig("dailyquest_trackinfo_mini"), this.iRi = Math.pow(e, 2))
-        } else this.BtType = Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest, this.TreeConfigId = t.TreeId;
-        var e = ConfigManager_1.ConfigManager.MapConfig.GetTaskMarkConfig(this.ConfigId),
-            t = (e && (t = 2 === ModelManager_1.ModelManager.QuestNewModel?.GetQuestState(this.TreeConfigId) ? e.MarkPic : e.MarkAcceptablePic, this.TrackFxScale = e.FxScale, this.OnAfterSetConfigId({
-                ShowRange: e.ShowRange,
-                MarkPic: t,
-                ShowPriority: e.ShowPriority,
-                Scale: e.Scale
-            })), ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity);
-        t && (e = t.Entity.GetComponent(3)) && (t = e.ActorLocationProxy, this.UpdateItemIsInDistance(t)), this.UpdateVisibleRelativeState()
+            var i = this.Tree.GetNode(this.NodeId),
+                i = (i?.TrackTarget && i.TrackTarget.ZaxisViewRange && (this.RangeMarkShowDisUp = i.TrackTarget.ZaxisViewRange.Up / ONE_HUNDRED, this.RangeMarkShowDisDown = -i.TrackTarget.ZaxisViewRange.Down / ONE_HUNDRED), this.Tree.GetRangeMarkSize(this.NodeId)),
+                i = (i && (this.MarkItemEntity.GetComponent(11).RangeSize = i / ONE_HUNDRED), this.Tree.GetRangeMarkShowDis(this.NodeId));
+            i ? (this.RangeMarkShowDis = i / ONE_HUNDRED, this.iRi = Math.pow(i, 2)) : (i = CommonParamById_1.configCommonParamById.GetIntConfig("dailyquest_trackinfo_mini"), this.iRi = Math.pow(i, 2))
+        } else this.BtType = Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest, this.TreeConfigId = e.TreeId;
+        i = ConfigManager_1.ConfigManager.MapConfig.GetTaskMarkConfig(this.ConfigId);
+        if (i) {
+            let t = this.TreeConfigId;
+            var e = this.InstanceDungeonId,
+                e = (121850004 === this.TreeConfigId && 1570 === e && ((e = (ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(e))?.RelatedQuestId ?? 0) ? ModelManager_1.ModelManager.QuestNewModel?.GetQuestConfig(e) : void 0) && (t = e), 2 === ModelManager_1.ModelManager.QuestNewModel?.GetQuestState(t)),
+                e = e ? i.MarkPic : i.MarkAcceptablePic;
+            this.TrackFxScale = i.FxScale, this.OnAfterSetConfigId({
+                ShowRange: i.ShowRange,
+                MarkPic: e,
+                ShowPriority: i.ShowPriority,
+                Scale: i.Scale
+            })
+        }
+        e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
+        e && (i = e.Entity.GetComponent(3)) && (e = i.ActorLocationProxy, this.UpdateItemIsInDistance(e)), this.UpdateVisibleRelativeState()
     }
     OnDestroy() {
         1 === this.MapType && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterDailyQuestNotifyRange, this.TreeConfigId, this.NodeId, 1)

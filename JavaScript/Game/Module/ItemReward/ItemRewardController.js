@@ -77,8 +77,8 @@ class ItemRewardController extends UiControllerBase_1.UiControllerBase {
         e = ModelManager_1.ModelManager.ItemRewardModel.RefreshCompositeRewardDataFromConfig(e, r, t, o);
         e && this.Open(e)
     }
-    static OpenExploreRewardView(e, r = !0, t, o, a, i, n, l, d, _, s, w, m, C, g, f, I) {
-        e = ModelManager_1.ModelManager.ItemRewardModel.RefreshExploreRewardDataFromConfig(e, r, t, o, a, i, n, l, d, _, w, m, C, g, f, I);
+    static OpenExploreRewardView(e, r = !0, t, o, a, i, n, l, d, _, s, w, m, C, g, I, f) {
+        e = ModelManager_1.ModelManager.ItemRewardModel.RefreshExploreRewardDataFromConfig(e, r, t, o, a, i, n, l, d, _, w, m, C, g, I, f);
         return !!e && (this.Open(e, s), !0)
     }
     static OpenExploreRewardViewNew(e) {
@@ -235,9 +235,8 @@ exports.ItemRewardController = ItemRewardController, (_a = ItemRewardController)
             }
             o = ModelManager_1.ModelManager.ItemRewardModel;
             if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 37, "[ItemRewardController]当掉落协议通知时", ["reasonId", a]), o.CurrentReasonId !== a && o.ClearCurrentRewardData(), o.CurrentReasonId = a, !ItemRewardDefine_1.blockReasonIdList.includes(a))
-                if (a === ItemRewardDefine_1.DAILY_ACTIVITY_REWARD_REASON) ModelManager_1.ModelManager.DailyActivityModel.ShowRewardList = n;
-                else if (a === ItemRewardDefine_1.EXPLORE_LEVEL_RESON) ItemRewardController.OpenExploreLevelRewardView(n);
-            else if (a === ItemRewardDefine_1.ENCIRCLE_REWARD_REASON) ItemRewardController.OpenEncircleRewardView(n);
+                if (a === ItemRewardDefine_1.EXPLORE_LEVEL_RESON) ItemRewardController.OpenExploreLevelRewardView(n);
+                else if (a === ItemRewardDefine_1.ENCIRCLE_REWARD_REASON) ItemRewardController.OpenEncircleRewardView(n);
             else if (a === ItemRewardDefine_1.ROGUE_INST_FIRST_REWARD) ModelManager_1.ModelManager.RoguelikeModel.ShowRewardList = n, KuroSdkReport_1.KuroSdkReport.OnRougeFinish();
             else if (a === ItemRewardDefine_1.BLACK_STONE_RESON) {
                 o = [];
@@ -257,8 +256,8 @@ exports.ItemRewardController = ItemRewardController, (_a = ItemRewardController)
                         e = ActivityDoubleRewardController_1.ActivityDoubleRewardController.GetDungeonUpActivityFullTip([3], !1);
                         break;
                     case Protocol_1.Aki.Protocol.Z1m.Proto_FromRegress:
-                        var C, g, f, I, M = ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId;
-                        0 !== M && (ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId = 0, [M, C, g, f, I] = ModelManager_1.ModelManager.ActivityRegressModel.GetLevelPlayDoubleDropTuple(M), M) && (M = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(I), I = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(f, C, g), e = "" + M + I)
+                        var C, g, I, f, M = ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId;
+                        0 !== M && (ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId = 0, [M, C, g, I, f] = ModelManager_1.ModelManager.ActivityRegressModel.GetLevelPlayDoubleDropTuple(M), M) && (M = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(f), f = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(I, C, g), e = "" + M + f)
                 }
                 void ItemRewardController.OpenExploreRewardView(ItemRewardDefine_1.BLACK_STONE_CONFIG, !0, n, void 0, void 0, o, void 0, void 0, void 0, e, void 0, void 0, void 0, void 0, !0)
             } else {

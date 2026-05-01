@@ -39,11 +39,10 @@ class DailyActivityController extends UiControllerBase_1.UiControllerBase {
         }
         return !1
     }
-    static RequestDailyActivityReward(e, r) {
-        var t = Protocol_1.Aki.Protocol.hss.create();
-        t.BVn = e, Net_1.Net.Call(27483, t, e => {
-            var t;
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ((t = ModelManager_1.ModelManager.DailyActivityModel).ShowRewardList && (ControllerHolder_1.ControllerHolder.ItemRewardController.OpenCommonRewardView(1009, t.ShowRewardList, r), t.ShowRewardList = void 0), t.RefreshActivityInfo(e.BVn)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16676))
+    static RequestDailyActivityReward(e, t) {
+        var r = Protocol_1.Aki.Protocol.hss.create();
+        r.BVn = e, Net_1.Net.Call(27483, r, e => {
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.DailyActivityModel.RefreshActivityInfo(e.BVn), t?.()) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16676))
         })
     }
 }(exports.DailyActivityController = DailyActivityController).xkt = () => {

@@ -406,22 +406,23 @@ class GameSettingsManager {
         return t ? t.LanguageCode : (Log_1.Log.CheckError() && Log_1.Log.Error("Menu", 10, "LanguageSystem 未定义此语种", ["非法值", e]), CommonDefine_1.ENGLISH_ISO639_1)
     }
     static CheckIsMatchQualityRecommend(e, t) {
-        var i, n, e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(e);
-        for ([i, n] of GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetOtherChangedValue(e))
+        var i, n, a = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(e);
+        if (void 0 === a) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 95, "[画质预设刷新] 当前机型未配置该画质等级，按未匹配预设处理", ["quality", e], ["deviceType", GameSettingsDeviceRender_1.GameSettingsDeviceRender.DeviceType]), !1;
+        for ([i, n] of GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetOtherChangedValue(a))
             if ((i !== GameSettingsDefine_1.EFunction.MOBILERESOLUTION || Info_1.Info.IsMobilePlatform()) && (i !== GameSettingsDefine_1.EFunction.PCVSYNC || Info_1.Info.IsPcOrGamepadPlatform()) && !(i === GameSettingsDefine_1.EFunction.VOLUMEFOG && Info_1.Info.IsMacPlatform() || i === GameSettingsDefine_1.EFunction.NPCDENSITY && UE.KuroStaticLibrary.IsLowMemoryDevice() || i === GameSettingsDefine_1.EFunction.RayTracing || i === GameSettingsDefine_1.EFunction.AnisoLevel))
                 if (i === GameSettingsDefine_1.EFunction.SUPERRESOLUTION) {
                     if (Info_1.Info.IsWindowsPlatform()) {
-                        var a = GameSettingsDefine_1.EFunction.SUPERRESOLUTION,
-                            s = GameSettingsDefine_1.EFunction.SUPERRESOLUTION,
-                            r = n,
-                            o = ([a, s, r] = GameSettingsDeviceRender_1.GameSettingsDeviceRender.MapSuperResolutionRecommendValue(a, s, r), t(a) ?? 0);
-                        if (0 === o) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "画质相关项被手动修改过：未开启超级分辨率", ["superResolutionId", a]), !1;
-                        o = t(s) ?? 0;
-                        if (r !== o) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "画质相关项被手动修改过：超级分辨率质量档位", ["superResolutionId", a], ["qualityId", s], ["target value", r], ["current value", o]), !1
+                        var s = GameSettingsDefine_1.EFunction.SUPERRESOLUTION,
+                            r = GameSettingsDefine_1.EFunction.SUPERRESOLUTION,
+                            o = n,
+                            g = ([s, r, o] = GameSettingsDeviceRender_1.GameSettingsDeviceRender.MapSuperResolutionRecommendValue(s, r, o), t(s) ?? 0);
+                        if (0 === g) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "画质相关项被手动修改过：未开启超级分辨率", ["superResolutionId", s]), !1;
+                        g = t(r) ?? 0;
+                        if (o !== g) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "画质相关项被手动修改过：超级分辨率质量档位", ["superResolutionId", s], ["qualityId", r], ["target value", o], ["current value", g]), !1
                     }
                 } else {
-                    a = t(i);
-                    if (void 0 !== a && n !== a) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "画质相关项被手动修改过", ["functionId", i], ["target value", n]), !1
+                    s = t(i);
+                    if (void 0 !== s && n !== s) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "画质相关项被手动修改过", ["functionId", i], ["target value", n]), !1
                 } return !0
     }
 }(exports.GameSettingsManager = GameSettingsManager).$sc = new Map, GameSettingsManager.Fsc = void 0;

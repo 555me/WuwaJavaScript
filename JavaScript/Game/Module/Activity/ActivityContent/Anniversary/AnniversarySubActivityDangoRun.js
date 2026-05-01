@@ -2,7 +2,9 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.AnniversarySubActivityDangoRunUiItem = exports.AnniversarySubActivityDangoRun = void 0;
-const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
+const Log_1 = require("../../../../../Core/Common/Log"),
+    Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
+    ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     RacingBetsSeasonData_1 = require("../../../RacingBets/Data/RacingBetsSeasonData"),
     AnniversaryActivityData_1 = require("./AnniversaryActivityData"),
@@ -18,29 +20,44 @@ class AnniversarySubActivityDangoRun extends AnniversarySubActivityDataBase_1.An
     GetCurrentDangoIconStr() {
         var t = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData();
         if (t) {
-            var i = t.GetCurLegMatchData();
-            if (i && i.HasBetting && 0 !== i.BetDangoId)
-                if (!(t.IsFinalLegMatch(i.Id) && 4 <= i.GetLegMatchState())) return (ConfigManager_1.ConfigManager.DangoConfig?.GetDangoById(i.BetDangoId))?.IconSmall
+            var r = t.GetCurLegMatchData();
+            if (r && r.HasBetting && 0 !== r.BetDangoId)
+                if (!(t.IsFinalLegMatch(r.Id) && 4 <= r.GetLegMatchState())) return (ConfigManager_1.ConfigManager.DangoConfig?.GetDangoById(r.BetDangoId))?.IconSmall
         }
     }
     GetCurrentProgress() {
         let t = 0,
-            i = 0;
-        var r = this.ActivityId,
-            r = ConfigManager_1.ConfigManager.RacingBetsConfig?.GetRacingBetsRewardList(r);
-        if (r)
-            for (const y of r)
-                if (1 === y.RewardType || 3 === y.RewardType)
-                    for (var [a, e] of y.TargetReward) a === AnniversaryActivityData_1.PERSONAL_ITEM_CONFIG_ID && (t += e);
-        if (this.ActivityData) {
-            var n, s, o, v, r = this.ActivityData?.GetGroupRewardData(1),
-                c = this.ActivityData?.GetGroupRewardData(3);
-            for (const A of r.GetRewardDataList())
-                for ([n, s] of A.RewardConfig.TargetReward) n === AnniversaryActivityData_1.PERSONAL_ITEM_CONFIG_ID && A.IsTaskReceived() && (i += s);
-            for (const u of c.GetRewardDataList())
-                for ([o, v] of u.RewardConfig.TargetReward) o === AnniversaryActivityData_1.PERSONAL_ITEM_CONFIG_ID && u.IsTaskReceived() && (i += v)
+            r = 0;
+        var i = this.ActivityId,
+            i = ConfigManager_1.ConfigManager.RacingBetsConfig?.GetRacingBetsRewardList(i);
+        if (i)
+            for (const u of i)
+                if (1 === u.RewardType || 3 === u.RewardType)
+                    for (var [e, a] of u.TargetReward) e === AnniversaryActivityData_1.PERSONAL_ITEM_CONFIG_ID && (t += a);
+        i = this.ActivityData;
+        if (!i || i.CheckIfClose()) c = this.tvp(), r = Math.max(0, Math.min(c, t)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[团子活动分数] 走兜底分支", ["hasActivityData", !!i], ["rawCount", c], ["curCount", r], ["totalCount", t]);
+        else {
+            var n, o, s, v, c = i.GetGroupRewardData(1),
+                i = i.GetGroupRewardData(3);
+            for (const y of c.GetRewardDataList())
+                for ([n, o] of y.RewardConfig.TargetReward) n === AnniversaryActivityData_1.PERSONAL_ITEM_CONFIG_ID && y.IsTaskReceived() && (r += o);
+            for (const A of i.GetRewardDataList())
+                for ([s, v] of A.RewardConfig.TargetReward) s === AnniversaryActivityData_1.PERSONAL_ITEM_CONFIG_ID && A.IsTaskReceived() && (r += v)
         }
-        return [i, t]
+        return [r, t]
+    }
+    tvp() {
+        var t = ModelManager_1.ModelManager.ActivityModel?.GetActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_AnniversaryTheme);
+        if (!t || 0 === t.length) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[团子活动分数] 找不到周年庆活动数据"), 0;
+        var r = t[0],
+            t = r.GetPersonalCurProgress();
+        let i = 0;
+        for (const n of [1, 2, 3]) {
+            var e = r.GetTargetSubActivityData(n);
+            e && ([e] = e.GetCurrentProgress(), i += e)
+        }
+        var a = t - i;
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[团子活动分数] 周年总分扣除其他子活动", ["totalScore", t], ["othersCount", i], ["remainder", a]), a
     }
 }
 exports.AnniversarySubActivityDangoRun = AnniversarySubActivityDangoRun;
@@ -53,12 +70,12 @@ class AnniversarySubActivityDangoRunUiItem extends AnniversaryActivityEnterItem_
     }
     ChildUpdateTips() {
         this.L9C();
-        var t, i = this.GetText(1);
-        i && (i.SetUIActive(!1), 1 === this.Data?.GetCurrentState()) && (t = this.Data, 0 !== (t = RacingBetsSeasonData_1.RacingBetsSeasonData.GetMatchStateDisplayTextForEntranceActivityId(t.GetActivityId())).length) && (i.SetUIActive(!0), i.SetText(t))
+        var t, r = this.GetText(1);
+        r && (r.SetUIActive(!1), 1 === this.Data?.GetCurrentState()) && (t = this.Data, 0 !== (t = RacingBetsSeasonData_1.RacingBetsSeasonData.GetMatchStateDisplayTextForEntranceActivityId(t.GetActivityId())).length) && (r.SetUIActive(!0), r.SetText(t))
     }
     L9C() {
-        var t, i;
-        this.Data && (t = this.Data) && (i = void 0 !== (t = t.GetCurrentDangoIconStr()) && 0 < t.length, this.GetItem(4)?.SetUIActive(i), this.GetTexture(5)?.SetUIActive(i), this.zCp !== t) && (this.zCp = t, this.TrySetTextureByPath(t, this.GetTexture(5)))
+        var t, r;
+        this.Data && (t = this.Data) && (r = void 0 !== (t = t.GetCurrentDangoIconStr()) && 0 < t.length, this.GetItem(4)?.SetUIActive(r), this.GetTexture(5)?.SetUIActive(r), this.zCp !== t) && (this.zCp = t, this.TrySetTextureByPath(t, this.GetTexture(5)))
     }
 }
 exports.AnniversarySubActivityDangoRunUiItem = AnniversarySubActivityDangoRunUiItem;
