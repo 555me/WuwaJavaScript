@@ -27480,30 +27480,6 @@
 				]
 			},
 			{
-				"ClassPathName": "/Script/EditorScriptingUtilities.EditorAssetLibrary",
-				"JsName": "EditorAssetLibrary",
-				"ObfuscationName": "EditorAssetLibrary",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/EditorScriptingUtilities.EditorDialogLibrary",
-				"JsName": "EditorDialogLibrary",
-				"ObfuscationName": "EditorDialogLibrary",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/EditorScriptingUtilities.EditorLevelLibrary",
-				"JsName": "EditorLevelLibrary",
-				"ObfuscationName": "EditorLevelLibrary",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
-			},
-			{
 				"ClassPathName": "/Script/KuroAI.BTComposite_Random",
 				"JsName": "BTComposite_Random",
 				"ObfuscationName": "BTComposite_Random",
@@ -32633,6 +32609,30 @@
 				]
 			},
 			{
+				"ClassPathName": "/Script/EditorScriptingUtilities.EditorAssetLibrary",
+				"JsName": "EditorAssetLibrary",
+				"ObfuscationName": "EditorAssetLibrary",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
+			},
+			{
+				"ClassPathName": "/Script/EditorScriptingUtilities.EditorDialogLibrary",
+				"JsName": "EditorDialogLibrary",
+				"ObfuscationName": "EditorDialogLibrary",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
+			},
+			{
+				"ClassPathName": "/Script/EditorScriptingUtilities.EditorLevelLibrary",
+				"JsName": "EditorLevelLibrary",
+				"ObfuscationName": "EditorLevelLibrary",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
+			},
+			{
 				"ClassPathName": "/Script/FunctionalTesting.AutomationBlueprintFunctionLibrary",
 				"JsName": "AutomationBlueprintFunctionLibrary",
 				"ObfuscationName": "AutomationBlueprintFunctionLibrary",
@@ -32666,6 +32666,27 @@
 				"IsWrapper": false,
 				"Properties": [],
 				"Functions": []
+			},
+			{
+				"ClassPathName": "/Script/TapUpdate.TapUpdateStaticLibrary",
+				"JsName": "TapUpdateStaticLibrary",
+				"ObfuscationName": "TapUpdateStaticLibrary",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "UpdateGame",
+						"ObfuscationName": "UpdateGame",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "Init",
+						"ObfuscationName": "Init",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
 			},
 			{
 				"ClassPathName": "/Script/KuroGameScreenshot.GameScreenshotTask",
@@ -33289,21 +33310,15 @@
 				]
 			},
 			{
-				"ClassPathName": "/Script/TapUpdate.TapUpdateStaticLibrary",
-				"JsName": "TapUpdateStaticLibrary",
-				"ObfuscationName": "TapUpdateStaticLibrary",
+				"ClassPathName": "/Script/KuroiOSDelegate.KuroiOSDelegateStaticLibrary",
+				"JsName": "KuroiOSDelegateStaticLibrary",
+				"ObfuscationName": "KuroiOSDelegateStaticLibrary",
 				"IsWrapper": true,
 				"Properties": [],
 				"Functions": [
 					{
-						"FunctionName": "UpdateGame",
-						"ObfuscationName": "UpdateGame",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "Init",
-						"ObfuscationName": "Init",
+						"FunctionName": "DispatchCacheMessage",
+						"ObfuscationName": "DispatchCacheMessage",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					}
@@ -33331,21 +33346,6 @@
 				"IsWrapper": false,
 				"Properties": [],
 				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/KuroiOSDelegate.KuroiOSDelegateStaticLibrary",
-				"JsName": "KuroiOSDelegateStaticLibrary",
-				"ObfuscationName": "KuroiOSDelegateStaticLibrary",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "DispatchCacheMessage",
-						"ObfuscationName": "DispatchCacheMessage",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
 			},
 			{
 				"ClassPathName": "/Script/SequenceDialogue.MovieSceneDialogueSection",
@@ -34745,14 +34745,6 @@
 				]
 			},
 			{
-				"ClassPathName": "/Script/MediaCompositing.MovieSceneMediaTrack",
-				"JsName": "MovieSceneMediaTrack",
-				"ObfuscationName": "MovieSceneMediaTrack",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
-			},
-			{
 				"ClassPathName": "/Script/SequencerScriptingEditor.SequencerToolsFunctionLibrary",
 				"JsName": "SequencerToolsFunctionLibrary",
 				"ObfuscationName": "SequencerToolsFunctionLibrary",
@@ -34795,6 +34787,14 @@
 						"IsReturnCache": false
 					}
 				]
+			},
+			{
+				"ClassPathName": "/Script/MediaCompositing.MovieSceneMediaTrack",
+				"JsName": "MovieSceneMediaTrack",
+				"ObfuscationName": "MovieSceneMediaTrack",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
 			},
 			{
 				"ClassPathName": "/Script/MobilePatchingUtils.MobilePatchingLibrary",
@@ -34980,6 +34980,21 @@
 				"IsWrapper": false,
 				"Properties": [],
 				"Functions": []
+			},
+			{
+				"ClassPathName": "/Script/KuroAutomationTool.KuroAutomationBlueprintLibrary",
+				"JsName": "KuroAutomationBlueprintLibrary",
+				"ObfuscationName": "KuroAutomationBlueprintLibrary",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "CallMemoryOverrun",
+						"ObfuscationName": "CallMemoryOverrun",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
 			},
 			{
 				"ClassPathName": "/Script/KuroPakKey.KuroPakKeyLibrary",
@@ -35222,33 +35237,6 @@
 					{
 						"FunctionName": "CheckLib",
 						"ObfuscationName": "CheckLib",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/KuroPuertsWrapper.KuroDataTableFunctionLibrary",
-				"JsName": "KuroDataTableFunctionLibrary",
-				"ObfuscationName": "KuroDataTableFunctionLibrary",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "RemoveOnDataTableChangedDelegate",
-						"ObfuscationName": "RemoveOnDataTableChangedDelegate",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetDataTableRowFromName",
-						"ObfuscationName": "GetDataTableRowFromName",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "AddOnDataTableChangedDelegate",
-						"ObfuscationName": "AddOnDataTableChangedDelegate",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					}
@@ -38071,15 +38059,27 @@
 				]
 			},
 			{
-				"ClassPathName": "/Script/KuroAutomationTool.KuroAutomationBlueprintLibrary",
-				"JsName": "KuroAutomationBlueprintLibrary",
-				"ObfuscationName": "KuroAutomationBlueprintLibrary",
+				"ClassPathName": "/Script/KuroPuertsWrapper.KuroDataTableFunctionLibrary",
+				"JsName": "KuroDataTableFunctionLibrary",
+				"ObfuscationName": "KuroDataTableFunctionLibrary",
 				"IsWrapper": true,
 				"Properties": [],
 				"Functions": [
 					{
-						"FunctionName": "CallMemoryOverrun",
-						"ObfuscationName": "CallMemoryOverrun",
+						"FunctionName": "RemoveOnDataTableChangedDelegate",
+						"ObfuscationName": "RemoveOnDataTableChangedDelegate",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetDataTableRowFromName",
+						"ObfuscationName": "GetDataTableRowFromName",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "AddOnDataTableChangedDelegate",
+						"ObfuscationName": "AddOnDataTableChangedDelegate",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					}
@@ -38120,6 +38120,14 @@
 						"IsReturnCache": false
 					}
 				]
+			},
+			{
+				"ClassPathName": "/Script/KuroAiEd.KuroAiEdLibrary",
+				"JsName": "KuroAiEdLibrary",
+				"ObfuscationName": "KuroAiEdLibrary",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
 			},
 			{
 				"ClassPathName": "/Script/KuroGameplayUI.DamageUiManager",
@@ -38223,14 +38231,6 @@
 						"IsReturnCache": false
 					}
 				]
-			},
-			{
-				"ClassPathName": "/Script/KuroAiEd.KuroAiEdLibrary",
-				"JsName": "KuroAiEdLibrary",
-				"ObfuscationName": "KuroAiEdLibrary",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
 			}
 		],
 		"ReflectionClassArray": [
