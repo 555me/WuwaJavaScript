@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.PhoneMsgPanelViewSmall = void 0;
 const UE = require("ue"),
     Log_1 = require("../../../../Core/Common/Log"),
+    GameSettingsDeviceRender_1 = require("../../../GameSettings/GameSettingsDeviceRender"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
@@ -37,6 +38,12 @@ class PhoneMsgPanelViewSmall extends UiViewBase_1.UiViewBase {
     OnStart() {
         var e, i;
         this.wlf.ShortMessage ? (i = ModelManager_1.ModelManager.PhoneMsgModel, e = this.wlf.ShortMessage.Id, (i = i.CreateShortMessageDisplayDataByShortMsgId(e)) ? (this.Mlf.RefreshByData(i), (i = new LogReportDefine_1.OnOpenPhoneViewLogEvent).i_open_way = 6, i.i_reason = 2, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(i), this.Mlf.LogReport(e, 2), this.wlf.NeedShowTips ? this.tbi("Start_Pop_Small") : this.tbi("Start_Small")) : (Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43, "PhoneMsgPanelViewSmall打开失败: 没有找到对应的ShortMessageDisplayData"), this.CloseMe())) : this.CloseMe()
+    }
+    OnBeforeShow() {
+        GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("PhoneMsgPanelViewSmall")
+    }
+    OnAfterHide() {
+        GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("PhoneMsgPanelViewSmall")
     }
     tbi(e) {
         this.Hea?.StopSequenceByKey(e), this.Hea?.PlayLevelSequenceByName(e)

@@ -374,7 +374,6 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
         return await this.qj1(t, i) ? (i.IsAsync = !0, e = this.BeginSkill(t, i)) : this.Valid && CombatLog_1.CombatLog.Error("Skill", this.Entity, "BeginSkill使用了不存在的技能", ["技能Id", t]), e
     }
     BeginSkill(t, i = {}) {
-        if (ModelManager_1.ModelManager.GameModeModel.IsTeleport) return !1;
         BaseSkillComponent_1.Ozr.Start(), this.un_(t).Start(), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.ConditionDrivenSMTickLock, !0, 0);
         i = this.Gj1(t, i);
         return EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.ConditionDrivenSMTickLock, !1, 0), this.un_(t).Stop(), BaseSkillComponent_1.Ozr.Stop(), i
