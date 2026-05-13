@@ -9,6 +9,7 @@ const puerts_1 = require("puerts"),
     Info_1 = require("../../../Core/Common/Info"),
     Log_1 = require("../../../Core/Common/Log"),
     Stats_1 = require("../../../Core/Common/Stats"),
+    Time_1 = require("../../../Core/Common/Time"),
     CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById"),
     KSCBuffById_1 = require("../../../Core/Define/ConfigQuery/KSCBuffById"),
     Protocol_1 = require("../../../Core/Define/Net/Protocol"),
@@ -55,6 +56,7 @@ const puerts_1 = require("puerts"),
     SCENE_BG_ACTOR_TAG = "Background",
     BG_MAT_TEX_PARAM_NAME = "Background",
     GAME_SYNC_INTERVAL = 1e4,
+    GAME_SYNC_REJECT_TIME = GAME_SYNC_INTERVAL / 2,
     LAUNCH_WAY_SPLINE_ID = 31985e4,
     entityHidePosition = new UE.VectorDouble(0, 0, 0),
     FORCE_SHOW_CURSOR_TAG = "PinballBattleInstanceForceShowCursor",
@@ -66,7 +68,7 @@ const puerts_1 = require("puerts"),
     ROLE_ID_FEIXUE = 80850019;
 class PinballBattleSubController extends KscSubControllerBase_1.KscSubControllerBase {
     constructor() {
-        super(...arguments), this.xem = new PinballBattlePlayerHpHandle_1.PinballBattlePlayerHpHandle, this.EYc = new PinballBattleEntityRedirectFilter_1.PinballBattleEntityRedirectFilter, this.pmC = 0, this.QGg = void 0, this.XGg = void 0, this.YGg = void 0, this.UQC = void 0, this.btp = void 0, this.wtp = void 0, this.Ptp = void 0, this.zGg = 0, this.JGg = Vector_1.Vector.Create(), this.SHC = Transform_1.Transform.Create(), this.ZGg = Transform_1.Transform.Create(), this.qne = Vector_1.Vector.Create(), this.g5C = !1, this.NCp = !1, this.KscTeamPlayer = void 0, this.f5C = [], this.C5C = [], this.p5C = 0, this.v5C = !1, this.y5C = !1, this.Qtp = !1, this.aop = void 0, this.glp = void 0, this.Jnp = !1, this.vfp = void 0, this.yfp = void 0, this.$LC = 0, this.e0p = 0, this.u0p = 0, this.hwC = void 0, this.Zep = void 0, this.gqC = void 0, this.MWC = void 0, this.EWC = void 0, this.IWC = void 0, this.oap = void 0, this.sap = void 0, this.ndp = !1, this.xCp = void 0, this.B0p = void 0, this.eFg = t => {
+        super(...arguments), this.xem = new PinballBattlePlayerHpHandle_1.PinballBattlePlayerHpHandle, this.EYc = new PinballBattleEntityRedirectFilter_1.PinballBattleEntityRedirectFilter, this.pmC = 0, this.QGg = void 0, this.XGg = void 0, this.YGg = void 0, this.UQC = void 0, this.btp = void 0, this.wtp = void 0, this.Ptp = void 0, this.zGg = 0, this.JGg = Vector_1.Vector.Create(), this.SHC = Transform_1.Transform.Create(), this.ZGg = Transform_1.Transform.Create(), this.qne = Vector_1.Vector.Create(), this.g5C = !1, this.NCp = !1, this.KscTeamPlayer = void 0, this.f5C = [], this.C5C = [], this.p5C = 0, this.v5C = !1, this.y5C = !1, this.Qtp = !1, this.aop = void 0, this.glp = void 0, this.Jnp = !1, this.vfp = void 0, this.yfp = void 0, this.$LC = 0, this.e0p = 0, this.u0p = 0, this.hwC = void 0, this.Zep = void 0, this.gqC = void 0, this.rvp = 0, this.MWC = void 0, this.EWC = void 0, this.IWC = void 0, this.oap = void 0, this.sap = void 0, this.ndp = !1, this.xCp = void 0, this.B0p = void 0, this.eFg = t => {
             t.IsA(UE.KSC_Shape2D_Entity_Bar.StaticClass()) && this.OnAddKscBar(t)
         }, this.jCp = t => {
             1 === t.AEs && this.GetModel().FirstWaveMonsterTracker.MarkServerDone()
@@ -170,7 +172,7 @@ class PinballBattleSubController extends KscSubControllerBase_1.KscSubController
         }), this.QGg?.SetBroadcastBuffIdList(e)
     }
     OnWorldReset() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 67, "PinballBattleSubController OnWorldReset"), this.ClearBulletWorld(), this.XGg = void 0, this.YGg = void 0, this.wtp?.Destroy(), this.Ptp?.Destroy(), this.wtp = void 0, this.Ptp = void 0, this.btp?.Destroy(), this.btp = void 0, this.UQC?.K2_DestroyActor(), this.UQC = void 0, this.Zep = void 0, this.KscTeamPlayer = void 0, this.C5C.length = 0, this.mFd(), this.xem.Clear(), this.aop = void 0, (this.yfp = void 0, puerts_1.releaseManualReleaseDelegate)(this.vmC), (0, puerts_1.releaseManualReleaseDelegate)(this.TXC), (0, puerts_1.releaseManualReleaseDelegate)(this.RXC), this.vfp && ((0, puerts_1.releaseManualReleaseDelegate)(this.Mfp), this.vfp = void 0), this.ylp(), this.QGg?.ClearDamageInfo(), this.QGg?.ClearDamageTotalInfo(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.KuroBloomEnable " + this.$LC), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenSizeCullRatioFactor " + this.e0p), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DefaultFeature.AntiAliasing " + this.u0p), this.vup(), this.y5C = !1, this.v5C = !1, this.g5C = !1, this.LaunchPhaseController?.Destroy(), this.LaunchPhaseController = void 0, this.IWC?.Destroy(), this.IWC = void 0, this.sap?.Destroy(), this.sap = void 0, this.oap?.Destroy(), this.oap = void 0, this.ndp = !1, this.NCp = !1, InputExtraShowCursorCenter_1.InputExtraShowCursorCenter.UnRegisterExtraRefreshData(FORCE_SHOW_CURSOR_TAG), UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag(PinballBattleEntityRedirectFilter_1.PINBALL_PRE_RESET_TAG)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 67, "PinballBattleSubController OnWorldReset"), this.ClearBulletWorld(), this.XGg = void 0, this.YGg = void 0, this.wtp?.Destroy(), this.Ptp?.Destroy(), this.wtp = void 0, this.Ptp = void 0, this.btp?.Destroy(), this.btp = void 0, this.UQC?.K2_DestroyActor(), this.UQC = void 0, this.Zep = void 0, this.KscTeamPlayer = void 0, this.C5C.length = 0, this.mFd(), this.xem.Clear(), this.aop = void 0, (this.yfp = void 0, puerts_1.releaseManualReleaseDelegate)(this.vmC), (0, puerts_1.releaseManualReleaseDelegate)(this.TXC), (0, puerts_1.releaseManualReleaseDelegate)(this.RXC), this.vfp && ((0, puerts_1.releaseManualReleaseDelegate)(this.Mfp), this.vfp = void 0), this.ylp(), this.QGg?.ClearDamageInfo(), this.QGg?.ClearDamageTotalInfo(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.KuroBloomEnable " + this.$LC), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenSizeCullRatioFactor " + this.e0p), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DefaultFeature.AntiAliasing " + this.u0p), this.vup(), this.rvp = 0, this.y5C = !1, this.v5C = !1, this.g5C = !1, this.LaunchPhaseController?.Destroy(), this.LaunchPhaseController = void 0, this.IWC?.Destroy(), this.IWC = void 0, this.sap?.Destroy(), this.sap = void 0, this.oap?.Destroy(), this.oap = void 0, this.ndp = !1, this.NCp = !1, InputExtraShowCursorCenter_1.InputExtraShowCursorCenter.UnRegisterExtraRefreshData(FORCE_SHOW_CURSOR_TAG), UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag(PinballBattleEntityRedirectFilter_1.PINBALL_PRE_RESET_TAG)
     }
     AddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UIViewPortSizeChanged, this.eRC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballScoreChanged, this.Gcp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge)
@@ -521,10 +523,10 @@ class PinballBattleSubController extends KscSubControllerBase_1.KscSubController
         ControllerHolder_1.ControllerHolder.ComicController.IsFadeBeforeHide && (this.xCp = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.OnBlackFadeScreenFinish, this.kCp), await this.xCp?.Promise, this.xCp = void 0), t ? ActivityControllerHolder_1.ActivityControllerHolder.PinballController?.ShowSuccessTips(e) : ActivityControllerHolder_1.ActivityControllerHolder.PinballController?.ShowFailureTips(e)
     }
     RequestGameDataSync() {
-        var t = new Protocol_1.Aki.Protocol.yLC;
-        t.YBs = this.GetModel().GetPayloadData(), Net_1.Net.Call(19796, t, t => {
+        var t;
+        Time_1.Time.Now - this.rvp < GAME_SYNC_REJECT_TIME || (this.rvp = Time_1.Time.Now, (t = new Protocol_1.Aki.Protocol.yLC).YBs = this.GetModel().GetPayloadData(), Net_1.Net.Call(19796, t, t => {
             t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckWarn() && Log_1.Log.Warn("PinballBattle", 90, "战斗数据定时同步返回错误", ["errorCode", t.Q4n], ["messageId", 23630])
-        })
+        }))
     }
     fqC() {
         this.gqC || (this.gqC = TimerSystem_1.GameplayTimerSystem.Forever(() => {
@@ -644,15 +646,15 @@ class PinballBattleSubController extends KscSubControllerBase_1.KscSubController
             r = i.GetDefaultAttrs(a),
             s = i.RoleBornBuffsMap.get(e.Q6n);
         if (s)
-            for (const f of s) {
-                var o = i.LoadedBuffDaMap.get(f);
-                o && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 67, "添加角色初始Buff", ["buffId", f], ["buffDa", o]), t.ApplyBuffSelf(o))
+            for (const C of s) {
+                var o = i.LoadedBuffDaMap.get(C);
+                o && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 67, "添加角色初始Buff", ["buffId", C], ["buffDa", o]), t.ApplyBuffSelf(o))
             }
         s = i.TeamBuffList;
         if (s)
-            for (const C of s) {
-                var l = i.LoadedBuffDaMap.get(C);
-                l && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 67, "添加角色初始TeamBuff", ["buffId", C], ["buffDa", l]), t.ApplyBuffSelf(l))
+            for (const f of s) {
+                var l = i.LoadedBuffDaMap.get(f);
+                l && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 67, "添加角色初始TeamBuff", ["buffId", f], ["buffDa", l]), t.ApplyBuffSelf(l))
             }
         var n = new Map;
         this.GetModel().GetRoleBornAttrs(e, n);

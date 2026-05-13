@@ -168,9 +168,9 @@ exports.RacingBetsController = RacingBetsController, (_a = RacingBetsController)
 }, RacingBetsController.STc = e => {
     ModelManager_1.ModelManager.RacingBetsModel.OnPlayerInfoUpdate(e.jRs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsPlayerInfoUpdate)
 }, RacingBetsController.MTc = e => {
-    ModelManager_1.ModelManager.RacingBetsModel.OnRacingBetsTaskNotify(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsRewardRefresh);
-    e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData().Id;
-    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e)
+    ModelManager_1.ModelManager.RacingBetsModel.OnRacingBetsTaskNotify(e);
+    e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData();
+    e && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsRewardRefresh), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.Id))
 }, RacingBetsController.Ae1 = e => {
     ModelManager_1.ModelManager.RacingBetsModel.OnRacingBetsMatchResultNotify(e)
 }, RacingBetsController.cx1 = e => {

@@ -36,10 +36,11 @@ class ShipTowerTeamData {
             this.pA_(e, e.RoleId)
         }), this.vA_(this.BuffData)
     }
-    CopyTeamRoleToEdit(i) {
+    CopyTeamRoleToEdit(o) {
         this.RoleList.forEach((e, t) => {
-            t = i.RoleList[t].RoleIdEdit;
-            this.pA_(e, t)
+            var t = o.RoleList[t],
+                i = t?.RoleIdEdit ?? 0;
+            this.pA_(e, i), e.SkillBranchId = t?.SkillBranchId ?? 0
         })
     }
     CopyIdsToEdit(i) {

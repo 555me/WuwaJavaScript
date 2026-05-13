@@ -49,24 +49,27 @@ class DeadEyeModeController extends ControllerBase_1.ControllerBase {
     static aCe() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDeadEyeModeStageChange, DeadEyeModeController.Mcm)
     }
-    static async EnterDeadEyeJumpPlatform(e, o) {
-        var r = ModelManager_1.ModelManager.CreatureModel.GetEntity(o),
-            r = ModelManager_1.ModelManager.CreatureModel.GetPbDataIdByEntity(r),
-            r = (r && ControllerHolder_1.ControllerHolder.LevelPlayController.LogReportMotorcycleLevelPlay(r, 5, !0), ModelManager_1.ModelManager.DeadEyeModeModel),
-            t = (!r.HighlightDataLockedAsset && e.EffectConfig?.TargetLockedMaterialDa && (r.HighlightDataLockedAsset = await this.tTf(e.EffectConfig?.TargetLockedMaterialDa)), !r.HighlightDataNotLockAsset && e.EffectConfig?.TargetIdleMaterialDa && (r.HighlightDataNotLockAsset = await this.tTf(e.EffectConfig?.TargetIdleMaterialDa)), await DeadEyeModeController.cnf(10001017)),
-            t = (this.mnf = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.OnceWithCondition(EventDefine_1.EEventName.OnDeadEyeModeTrigger, DeadEyeModeController.fnf, t), await this.mnf.Promise, 201122),
-            t = (0 === ModelManager_1.ModelManager.AchievementModel.GetAchievementData(t)?.GetFinishState() && ControllerHolder_1.ControllerHolder.AchievementController.RequestAchievementFinish(t), e.DefaultLookAt?.TransitionTime ?? .4),
-            a = e.TimeScaleTransitionTime ?? .4;
-        let l = e.EnergyConfig?.MaxEnergy ?? 0;
-        ModelManager_1.ModelManager.MotorcycleDevelopModel.IsLinkTimeNodeActivated() && (i = MotorEffectById_1.configMotorEffectById.GetConfig(100010)) && (l += Number(i.Param1)), r.StartDeadEyeMode(0, e.EnergyConfig, l, a, o, e.TimeScale ?? .02, e.DefaultLookAt?.SubLensTag, e.EffectConfig, e.FinishSendSelfEvent);
-        var i = ModelManager_1.ModelManager.CreatureModel.GetAllEntities();
-        if (i)
-            for (const n of i) this.Tcm(n, e.FocusRadius, e.FocusOnTags);
-        r.GetFocusEntities().length && (r.EnterNextStage(), r.FilterEffectPath && (DeadEyeModeController.Lod = ControllerHolder_1.ControllerHolder.DeadEyeModeController.PlayFilterEffect(r.FilterEffectPath)), UiManager_1.UiManager.OpenViewAsync("DeadEyeJumpRampView").then(() => {
-            ModelManager_1.ModelManager.DeadEyeModeModel.EnterNextStage()
-        }), EffectSystem_1.EffectSystem.SetAdditionTimeScaleEnable(16, !0), DeadEyeModeController.ImC(!1), DeadEyeModeController.vwm = TimerSystem_1.GameplayTimerSystem.Forever(DeadEyeModeController.ywm, TimerSystem_1.MIN_TIME), o = Vector_1.Vector.Create(), i = e.DefaultLookAt?.LookAtPointId, DeadEyeModeController.dA1(i, o) && DeadEyeModeController.gnf(o, t, r.SubCameraTag), TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            TimerSystem_1.GameplayTimerSystem.Has(DeadEyeModeController.vwm) && TimerSystem_1.GameplayTimerSystem.Remove(DeadEyeModeController.vwm)
-        }, a * TimeUtil_1.TimeUtil.InverseMillisecond))
+    static async EnterDeadEyeJumpPlatform(o, r) {
+        var t = UiManager_1.UiManager.GetViewByName("DeadEyeJumpRampView");
+        if (!t) {
+            var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(r),
+                t = ModelManager_1.ModelManager.CreatureModel.GetPbDataIdByEntity(t),
+                t = (t && ControllerHolder_1.ControllerHolder.LevelPlayController.LogReportMotorcycleLevelPlay(t, 5, !0), ModelManager_1.ModelManager.DeadEyeModeModel),
+                a = (!t.HighlightDataLockedAsset && o.EffectConfig?.TargetLockedMaterialDa && (t.HighlightDataLockedAsset = await this.tTf(o.EffectConfig?.TargetLockedMaterialDa)), !t.HighlightDataNotLockAsset && o.EffectConfig?.TargetIdleMaterialDa && (t.HighlightDataNotLockAsset = await this.tTf(o.EffectConfig?.TargetIdleMaterialDa)), await DeadEyeModeController.cnf(10001017)),
+                a = (this.mnf = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.OnceWithCondition(EventDefine_1.EEventName.OnDeadEyeModeTrigger, DeadEyeModeController.fnf, a), await this.mnf.Promise, 201122),
+                a = (0 === ModelManager_1.ModelManager.AchievementModel.GetAchievementData(a)?.GetFinishState() && ControllerHolder_1.ControllerHolder.AchievementController.RequestAchievementFinish(a), o.DefaultLookAt?.TransitionTime ?? .4),
+                l = o.TimeScaleTransitionTime ?? .4;
+            let e = o.EnergyConfig?.MaxEnergy ?? 0;
+            ModelManager_1.ModelManager.MotorcycleDevelopModel.IsLinkTimeNodeActivated() && (i = MotorEffectById_1.configMotorEffectById.GetConfig(100010)) && (e += Number(i.Param1)), t.StartDeadEyeMode(0, o.EnergyConfig, e, l, r, o.TimeScale ?? .02, o.DefaultLookAt?.SubLensTag, o.EffectConfig, o.FinishSendSelfEvent);
+            var i = ModelManager_1.ModelManager.CreatureModel.GetAllEntities();
+            if (i)
+                for (const n of i) this.Tcm(n, o.FocusRadius, o.FocusOnTags);
+            t.GetFocusEntities().length && (t.EnterNextStage(), t.FilterEffectPath && (DeadEyeModeController.Lod = ControllerHolder_1.ControllerHolder.DeadEyeModeController.PlayFilterEffect(t.FilterEffectPath)), UiManager_1.UiManager.OpenViewAsync("DeadEyeJumpRampView").then(() => {
+                ModelManager_1.ModelManager.DeadEyeModeModel.EnterNextStage()
+            }), EffectSystem_1.EffectSystem.SetAdditionTimeScaleEnable(16, !0), DeadEyeModeController.ImC(!1), DeadEyeModeController.vwm = TimerSystem_1.GameplayTimerSystem.Forever(DeadEyeModeController.ywm, TimerSystem_1.MIN_TIME), r = Vector_1.Vector.Create(), i = o.DefaultLookAt?.LookAtPointId, DeadEyeModeController.dA1(i, r) && DeadEyeModeController.gnf(r, a, t.SubCameraTag), TimerSystem_1.GameplayTimerSystem.Delay(() => {
+                TimerSystem_1.GameplayTimerSystem.Has(DeadEyeModeController.vwm) && TimerSystem_1.GameplayTimerSystem.Remove(DeadEyeModeController.vwm)
+            }, l * TimeUtil_1.TimeUtil.InverseMillisecond))
+        }
     }
     static async EnterDeadEyeModeWithoutEntity(e) {
         var o = e.DefaultLookAt?.TransitionTime ?? .4,

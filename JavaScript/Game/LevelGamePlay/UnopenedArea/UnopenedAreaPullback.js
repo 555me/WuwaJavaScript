@@ -25,7 +25,7 @@ const Log_1 = require("../../../Core/Common/Log"),
 class UnopenedAreaPullback {
     constructor() {
         this.pLe = "Input Limited Action", this.rBe = TOLERANCE_DISTANCE * DISTANCE_FACOR, this.nBe = !1, this.sBe = !1, this.aBe = !1, this.hBe = !1, this.lBe = void 0, this._Be = Vector_1.Vector.Create(), this.uBe = Vector_1.Vector.Create(), this.jye = Vector_1.Vector.Create(), this.RTe = Vector_1.Vector.Create(), this.Hte = void 0, this.cBe = void 0, this.mBe = void 0, this.dBe = void 0, this.xie = (t, e) => {
-            this.hBe && (this.CBe(t), this.sBe) && (e?.Valid && (e.Entity.GetComponent(191).StopMoveToLocation(), this.gBe(e, !1)), this.gBe(t, !0), this.fBe(t))
+            this.hBe && (this.CBe(t), this.sBe && (e?.Valid && (e.Entity.GetComponent(191).StopMoveToLocation(), this.gBe(e, !1)), this.gBe(t, !0), this.fBe(t)), e?.Valid && EventSystem_1.EventSystem.EmitWithTarget(e.Entity, EventDefine_1.EEventName.OnEnterOrExitUnopenedArea, !1), t?.Valid) && EventSystem_1.EventSystem.EmitWithTarget(t.Entity, EventDefine_1.EEventName.OnEnterOrExitUnopenedArea, !0)
         }
     }
     Tick(t) {

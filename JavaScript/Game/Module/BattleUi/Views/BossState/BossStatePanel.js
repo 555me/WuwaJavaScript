@@ -78,8 +78,20 @@ class BossStatePanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         this.Urt = void 0
     }
     async jrt(t, e, i) {
-        var s, n, a;
-        this.Art || (this.Art = this.Urt.get(e), this.Art || (s = BattleUiDefine_1.bossStateViewResourceIdMap.get(e), a = bossStateViewClassMap.get(e), n = this.GetItem(0), s && a && n && (a = new a, this.Urt.set(e, a), await a.NewByResourceId(n, s), this.Art = a)), this.Art || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 96, "显示Boss状态条时找不到对应View", ["type:", e]), i && this.Art.UpdateStyle(i), this.Art.Activate(t), ModelManager_1.ModelManager.BattleUiModel.ExploreModeData.UpdateBossState(!0), ModelManager_1.ModelManager.BattleUiModel.UpdateBossStateArea(0, !0))
+        if (!this.Art) {
+            if (this.Art = this.Urt.get(e), !this.Art) {
+                var s = BattleUiDefine_1.bossStateViewResourceIdMap.get(e),
+                    n = bossStateViewClassMap.get(e),
+                    a = this.GetItem(0);
+                if (s && n && a) {
+                    n = new n;
+                    if (n.SetCheckValidCallback(t => {
+                            Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 96, "Boss状态条 已无效"), t === this.Art && this.qrt()
+                        }), this.Urt.set(e, n), await n.NewByResourceId(a, s), this.Art = n, !this.IsTargetExist()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 96, "Boss状态条 目标已失效"), void this.qrt()
+                }
+            }
+            this.Art ? (i && this.Art.UpdateStyle(i), this.Art.Activate(t), ModelManager_1.ModelManager.BattleUiModel.ExploreModeData.UpdateBossState(!0), ModelManager_1.ModelManager.BattleUiModel.UpdateBossStateArea(0, !0)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 96, "显示Boss状态条时找不到对应View", ["type:", e])
+        }
     }
     qrt(t = !0) {
         var e;
