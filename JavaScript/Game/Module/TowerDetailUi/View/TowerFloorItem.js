@@ -47,7 +47,7 @@ class TowerFloorItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.$be.RefreshByData(s);
         var h = [];
         if (o)
-            for (const a of o.Formation) h.push(new RoleDefine_1.RoleDataWithBranch(a.Q6n, a.I8C));
+            for (const a of o.Formation) h.push(new RoleDefine_1.RoleDataWithBranch(a.Q6n, a.ajC));
         for (; h.length < TowerData_1.TOWER_TEAM_MAX_NUMBER;) h.push(new RoleDefine_1.RoleDataWithBranch(0, 0));
         this.tFe.RefreshByData(h), this.SetTextureByPath(r.ItemBgPath, this.GetTexture(1)), this.Rjt ? this.GetExtendToggle(5).SetToggleState(2) : this.GetExtendToggle(5).SetToggleState(0), ModelManager_1.ModelManager.TowerModel.DefaultFloor === e && this.SetToggleState(1), this.GetItem(6).SetUIActive(o?.IsQuickPass ?? !1)
     }

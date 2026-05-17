@@ -7,9 +7,10 @@ const ModelManager_1 = require("../../../../Manager/ModelManager"),
     FloroRanchStateBase_1 = require("../FloroRanchStateBase");
 class FloroRanchStageFailState extends FloroRanchStateBase_1.FloroRanchStateBase {
     OnEnter() {
-        var e = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(),
-            a = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId;
-        FloroRanchController_1.FloroRanchController.SendFloroRanchSettleDataRequest(e.Id, a, e => {
+        var e = ModelManager_1.ModelManager.FloroRanchGamePlayModel,
+            a = e.ActivityId,
+            e = e.SubInstanceId;
+        FloroRanchController_1.FloroRanchController.SendFloroRanchSettleDataRequest(a, e, e => {
             e?.yQu ? ModelManager_1.ModelManager.FloroRanchGamePlayModel.OpenAndRecordView("FloroRanchDungeonFailSettleView", e) : ModelManager_1.ModelManager.FloroRanchGamePlayModel.ExitGame(!0)
         })
     }

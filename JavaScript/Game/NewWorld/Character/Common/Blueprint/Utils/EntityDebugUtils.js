@@ -90,7 +90,7 @@ ${a} ` + "\n\n";
             i = (a && (s = (s += `Ai追逐信息:
 `) + a.GetDebugString() + "\n\n"), e.GetComponent(135)),
             r = (i && (s = (s += `TimeScale信息:
-`) + i.GetDebugString() + "\n\n"), e.GetComponent(344));
+`) + i.GetDebugString() + "\n\n"), e.GetComponent(345));
         return s = r ? (s += `日灵机关信息:
 `) + r.GetDebugString() + "\n\n" : s
     }

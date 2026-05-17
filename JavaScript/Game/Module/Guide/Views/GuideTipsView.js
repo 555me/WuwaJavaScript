@@ -63,7 +63,7 @@ class GuideTipsView extends GuideBaseView_1.GuideBaseView {
         this.UiViewSequence.StopSequenceByKey("Start"), e.SetUIActive(!1), this.C9s(), this.IsFinished && !this.TimeTicker && (this.GetItem(1).SetUIActive(!0), this.GetItem(5).SetUIActive(!0), await this.PlaySequenceAsync("TipsGuideFinished"))
     }
     OnGuideBaseViewTick(e) {
-        var i = this.wSd() && ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(26) && !this.HasConflictView();
+        var i = this.wSd() && ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(27) && !this.HasConflictView();
         this.IsBusy || i === this.gZt || (this.gZt = i, this.SetActive(i))
     }
     OnAfterPlayStartSequence() {

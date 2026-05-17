@@ -31,7 +31,7 @@ Object.defineProperty(exports, "__esModule", {
         };
         s.TaskMontage = class r {
             constructor() {
-                this.MontageName = "", this.HideOnLoading = !1, this.BlendInTime = 0
+                this.MontageName = "", this.HideOnLoading = !1, this.BlendInTime = 0, this.ForcePush2Server = !1
             }
         };
         s.TaskMoveToTarget = class a {

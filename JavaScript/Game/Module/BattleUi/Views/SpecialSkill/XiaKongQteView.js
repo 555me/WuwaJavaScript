@@ -87,7 +87,7 @@ class XiaKongQteView extends UiTickViewBase_1.UiTickViewBase {
         }
     }
     ehr(t) {
-        this.Lrt !== t && (this.Lrt = t, this.SetActive(t), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildrenVisible(12, [9, 10, 17], !t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 17, "夏空QTE界面可见性改变", ["visible", t])
+        this.Lrt !== t && (this.Lrt = t, this.SetActive(t), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildrenVisible(13, [9, 10, 17], !t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 17, "夏空QTE界面可见性改变", ["visible", t])
     }
     OnAddEventListener() {
         ControllerHolder_1.ControllerHolder.InputDistributeController.BindActions([InputMappingsDefine_1.actionMappings.向左移动, InputMappingsDefine_1.actionMappings.向右移动, InputMappingsDefine_1.actionMappings.大招], this.bMe)
@@ -100,7 +100,7 @@ class XiaKongQteView extends UiTickViewBase_1.UiTickViewBase {
         for (const t of this.VY1) t.Destroy();
         this.VY1.length = 0;
         for (const i of this.det) i.Destroy();
-        this.det.length = 0, this.Vwc && (this.Vwc.Destroy(), this.Vwc = void 0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildrenVisible(12, [9, 10, 17], !0)
+        this.det.length = 0, this.Vwc && (this.Vwc.Destroy(), this.Vwc = void 0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildrenVisible(13, [9, 10, 17], !0)
     }
     OnTick(t) {
         for (const i of this.VY1) i.Tick(t);

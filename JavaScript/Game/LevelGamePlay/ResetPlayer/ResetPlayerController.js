@@ -16,7 +16,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     ModelManager_1 = require("../../Manager/ModelManager");
 class ResetPlayerController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return Net_1.Net.Register(26918, ResetPlayerController.bag), !0
+        return Net_1.Net.Register(18099, ResetPlayerController.bag), !0
     }
     static OnLeaveLevel() {
         return this.agf(), !0
@@ -25,17 +25,17 @@ class ResetPlayerController extends ControllerBase_1.ControllerBase {
         return this.agf(), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(26918), !0
+        return Net_1.Net.UnRegister(18099), !0
     }
     static Rag(e) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "玩家重置请求中断");
         var r = new Protocol_1.Aki.Protocol.Psg;
-        r.Dsg = !1, r.W5n = e.PlayerId, r.w5n = e.IncId, r.c5n = e.Index, Net_1.Net.Call(24847, r, () => {})
+        r.Dsg = !1, r.W5n = e.PlayerId, r.w5n = e.IncId, r.c5n = e.Index, Net_1.Net.Call(18190, r, () => {})
     }
     static Lag(e) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "玩家重置开始请求传送");
         var r = new Protocol_1.Aki.Protocol.Psg;
-        r.Dsg = !0, r.W5n = e.PlayerId, r.w5n = e.IncId, r.c5n = e.Index, Net_1.Net.Call(24847, r, e => {
+        r.Dsg = !0, r.W5n = e.PlayerId, r.w5n = e.IncId, r.c5n = e.Index, Net_1.Net.Call(18190, r, e => {
             e && e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.TeleportModel.IsTeleport ? (ModelManager_1.ModelManager.GameModeModel.LoadingPhase < 4 ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportOpenLoadingEnd, this.Oul) : this.sgf(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, this.Ilt)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "玩家重置未在传送中"), this.agf()) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "玩家重置请求传送失败"), this.agf())
         })
     }

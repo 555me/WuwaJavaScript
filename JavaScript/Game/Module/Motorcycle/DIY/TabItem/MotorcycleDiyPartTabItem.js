@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.MotorcycleDiyPartTabItemData = exports.MotorcycleDiyPartTabItem = void 0;
+}), exports.MotorcycleDiyPartTabItemData = exports.MotorcycleDiyEditPartTabItem = exports.MotorcycleDiyPartTabItem = void 0;
 const UE = require("ue"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     RedDotController_1 = require("../../../../RedDot/RedDotController"),
@@ -20,7 +20,8 @@ class MotorcycleDiyPartTabItem extends CommonTabItemBase_1.CommonTabItemBase {
             [2, UE.UIItem],
             [3, UE.UIItem],
             [4, UE.UIItem],
-            [5, UE.UIItem]
+            [5, UE.UIItem],
+            [6, UE.UIItem]
         ], this.BtnBindInfo = [
             [1, this.kqe]
         ]
@@ -29,7 +30,7 @@ class MotorcycleDiyPartTabItem extends CommonTabItemBase_1.CommonTabItemBase {
         var o = t.OutlookType,
             s = t.PartId;
         let r = void 0;
-        2 === o ? r = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerPartConfig(s) : 3 === o && (r = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationPartConfig(s)), r && this.SetTextureByPath(r.Icon, this.GetTexture(0)), this.GetItem(4).SetUIActive(t.IsShowLine)
+        2 === o ? r = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerPartConfig(s) : 3 === o && (r = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationPartConfig(s)), r && this.SetTextureByPath(r.Icon, this.GetTexture(0)), this.GetItem(4).SetUIActive(t.IsShowLine), this.SetPresetRedDotVisible(!1)
     }
     OnUpdateTabIcon(t) {}
     OnSetToggleState(t, e) {
@@ -61,8 +62,19 @@ class MotorcycleDiyPartTabItem extends CommonTabItemBase_1.CommonTabItemBase {
     UnBindPreviewRedDot() {
         this.AEg && (RedDotController_1.RedDotController.UnBindGivenUi(this.AEg, this.GetItem(5), this.DEg), this.AEg = void 0, this.DEg = 0)
     }
+    SetPreviewRedDotVisible(t) {
+        this.GetItem(5).SetUIActive(t)
+    }
+    SetPresetRedDotVisible(t) {
+        this.GetItem(6).SetUIActive(t)
+    }
 }
-exports.MotorcycleDiyPartTabItem = MotorcycleDiyPartTabItem;
+class MotorcycleDiyEditPartTabItem extends(exports.MotorcycleDiyPartTabItem = MotorcycleDiyPartTabItem) {
+    OnRefresh(t, e, i) {
+        super.OnRefresh(t, e, i), this.SetPreviewRedDotVisible(!1)
+    }
+}
+exports.MotorcycleDiyEditPartTabItem = MotorcycleDiyEditPartTabItem;
 class MotorcycleDiyPartTabItemData extends CommonTabItemBase_1.CommonTabItemData {
     constructor() {
         super(...arguments), this.OutlookType = 0, this.PartId = 0, this.IsShowLine = !0

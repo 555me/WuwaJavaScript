@@ -31,6 +31,9 @@ let FloroRanchUiToyComponent = class FloroRanchUiToyComponent extends FloroRanch
     async PlayNormalAnim() {
         this.Ppu && await this.Ppu.PlayNormalAnim()
     }
+    async PlayToyLevelUpAnim() {
+        this.Ppu && await this.Ppu.PlayToyLevelUpAnim()
+    }
     GetUiItem() {
         return this.Ppu || Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "FloroRanchUiToyComponent GetUiItem 实体不存在", ["entityId", this.OwnerEntity.EntityId]), this.Ppu
     }

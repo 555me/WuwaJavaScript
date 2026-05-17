@@ -98,7 +98,7 @@ class PeriodicityChallengeView extends UiTabViewBase_1.UiTabViewBase {
     OnBeforeShow() {
         this.$8i = this.ExtraParams;
         var e = this.$8i,
-            e = "PeriodicityChallengeView" === e?.OpenTabViewName ? Number(e?.OpenParam) : this.a8e;
+            e = "PeriodicityChallengeView" === e?.OpenTabViewName ? e?.OpenParam : this.a8e;
         let i = 0;
         void 0 !== e && 0 <= (e = this.s8e.indexOf(Number(e))) && (i = e);
         e = this.ADg();

@@ -31,25 +31,25 @@ class PinballBattleHeadStateManager {
         switch (e.ActionType) {
             case 0:
             case 1:
-                this.IdC(e);
+                this.QgC(e);
                 break;
             case 2:
-                this.TdC(e)
+                this.XgC(e)
         }
     }
-    IdC(e) {
+    QgC(e) {
         let a = this.rlt.get(e.EntityId);
         if (!a) {
-            if (!(a = this.RdC(e))) return;
+            if (!(a = this.YgC(e))) return;
             this.rlt.set(e.EntityId, a)
         }
         a.UpdateByHeadInfo(e)
     }
-    TdC(e) {
+    XgC(e) {
         var a = this.rlt.get(e.EntityId);
         a && (a.DestroyAsync(), this.rlt.delete(e.EntityId))
     }
-    RdC(e) {
+    YgC(e) {
         var a, t = headUiTypeDefine.get(e.HeadUiType);
         if (t) return (a = new t.Class).InitScaleCurve(this.ult), t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t.ResourceId), a.CreateThenShowByPathAsync(t, UiLayer_1.UiLayer.WorldSpaceUiRootItem, !0), a;
         Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 90, `未注册的头部状态UI类型！EntityId: ${e.EntityId} HeadUiType: ` + e.HeadUiType)

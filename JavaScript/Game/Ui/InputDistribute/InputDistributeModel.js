@@ -20,7 +20,7 @@ const Info_1 = require("../../../Core/Common/Info"),
     EMIT_EVENT_AXIS_DELTA = .05;
 class InputDistributeModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Ymr = [], this.Z6a = [], this.Jmr = new Set, this.zmr = [], this.Zmr = new Map, this.edr = new Map, this.tdr = new Map, this.idr = new Map, this.odr = new Map, this.rdr = new Map, this.ndr = new Set, this.sdr = void 0, this.hdr = void 0, this.e8a = new Map, this.ldr = 0
+        super(...arguments), this.Ymr = [], this.Z6a = [], this.Jmr = new Set, this.zmr = [], this.Zmr = new Map, this.edr = new Map, this.tdr = new Map, this.idr = new Map, this.odr = new Map, this.rdr = new Map, this.ndr = new Set, this.sdr = void 0, this.hdr = void 0, this.e8a = new Map, this.ldr = 0, this.cGC = !1, this.dGC = new Set
     }
     OnInit() {
         return this._dr(), this.udr(), this.cdr(), this.mdr(), this.ddr(), this.Cdr(), this.SetInputDistributeTag(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRootTag), !0
@@ -87,7 +87,7 @@ class InputDistributeModel extends ModelBase_1.ModelBase {
             if (!this.IsActionInLimitSet(i)) return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GuideLimitActionInput, i, e), !1
         } else {
             n = t.GetInputDistributeTag();
-            if (n && !this.IsTagMatchAnyCurrentInputTag(n)) return t.InputActionIgnoreLimit(e), !1;
+            if (n && !this.IsTagMatchAnyCurrentInputTag(n)) return e || t.TryReleaseActionIfLimitInputDistributeTag(), t.InputActionIgnoreLimit(e), !1;
             if (!this.nNa(i, n)) return !1
         }
         return t.InputAction(e), t.InputActionIgnoreLimit(e), e ? this.sdr = i : this.sdr && (this.sdr = void 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInputChangeForCond), !0
@@ -158,6 +158,12 @@ class InputDistributeModel extends ModelBase_1.ModelBase {
     UnBindActionIgnoreLimit(t, i) {
         var e = this.Mdr(t);
         e ? e.UnBindActionIgnoreLimit(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Input", 10, "取消绑定Action回调时，没有对应的ActionHandle", ["actionName", t])
+    }
+    PreventIgnoredActionRelease(t, i) {
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 96, "PreventIgnoredActionRelease", ["", t]), t ? this.dGC.add(i) : this.dGC.delete(i), this.cGC = 0 < this.dGC.size
+    }
+    IsPreventIgnoredAction(t) {
+        return !!this.cGC && !!(t = this.Mdr(t)) && t.HasIgnoreLimit()
     }
     gdr(t, i) {
         var e = this.idr.get(t);

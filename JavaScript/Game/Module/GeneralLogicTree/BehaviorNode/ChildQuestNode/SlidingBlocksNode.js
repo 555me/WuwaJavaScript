@@ -17,7 +17,7 @@ class SlidingBlocksNode extends ChildQuestNodeBase_1.ChildQuestNodeBase {
         super.OnNodeActive(), ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(24, 3)
     }
     OnStart(e) {
-        super.OnStart(e), this._MC()
+        super.OnStart(e), this.iRC()
     }
     OnEnd(e) {
         ControllerHolder_1.ControllerHolder.SlidingBlocksController.OnGameEnd(e)
@@ -25,7 +25,7 @@ class SlidingBlocksNode extends ChildQuestNodeBase_1.ChildQuestNodeBase {
     OnDestroy() {
         ControllerHolder_1.ControllerHolder.SlidingBlocksController.DestroyGameplay()
     }
-    async _MC() {
+    async iRC() {
         await ControllerHolder_1.ControllerHolder.SlidingBlocksController.StartGame(this.Lo, this.Context) || ControllerHolder_1.ControllerHolder.SlidingBlocksController.SendGameEnd(1)
     }
 }

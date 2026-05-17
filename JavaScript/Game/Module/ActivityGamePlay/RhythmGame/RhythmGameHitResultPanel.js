@@ -9,13 +9,13 @@ const UE = require("ue"),
     RhythmGameModel_1 = require("./RhythmGameModel");
 class RhythmGameHitResultPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.$pt = void 0, this.Z3C = void 0
+        super(...arguments), this.$pt = void 0, this.UVC = void 0
     }
     OnBeforeCreate() {
-        this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.RootItem?.SetUIActive(!1), this.Z3C = this.RootItem?.GetOwner()?.GetComponentByClass(UE.UITexture.StaticClass())
+        this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.RootItem?.SetUIActive(!1), this.UVC = this.RootItem?.GetOwner()?.GetComponentByClass(UE.UITexture.StaticClass())
     }
     SetHitResult(e) {
-        void 0 !== e && (this.RootItem?.SetUIActive(!0), this.SetTextureByPath(UiResourceById_1.configUiResourceById.GetConfig(RhythmGameModel_1.rhythmGameHitResultTexture[e])?.Path ?? "", this.Z3C), this.$pt?.StopPlayingSequence(), this.$pt?.PlayLevelSequenceByName("Start"))
+        void 0 !== e && (this.RootItem?.SetUIActive(!0), this.SetTextureByPath(UiResourceById_1.configUiResourceById.GetConfig(RhythmGameModel_1.rhythmGameHitResultTexture[e])?.Path ?? "", this.UVC), this.$pt?.StopPlayingSequence(), this.$pt?.PlayLevelSequenceByName("Start"))
     }
 }
 exports.RhythmGameHitResultPanel = RhythmGameHitResultPanel;

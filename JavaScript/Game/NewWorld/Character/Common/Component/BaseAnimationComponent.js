@@ -1,11 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(t, e, i, s) {
-    var a, h = arguments.length,
-        r = h < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, e, i, s);
+var __decorate = this && this.__decorate || function(t, i, e, s) {
+    var h, a = arguments.length,
+        r = a < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, i, e, s);
     else
-        for (var n = t.length - 1; 0 <= n; n--)(a = t[n]) && (r = (h < 3 ? a(r) : 3 < h ? a(e, i, r) : a(e, i)) || r);
-    return 3 < h && r && Object.defineProperty(e, i, r), r
+        for (var n = t.length - 1; 0 <= n; n--)(h = t[n]) && (r = (a < 3 ? h(r) : 3 < a ? h(i, e, r) : h(i, e)) || r);
+    return 3 < a && r && Object.defineProperty(i, e, r), r
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
@@ -39,7 +39,7 @@ const puerts_1 = require("puerts"),
     yAngleLimits = [-18 * MathUtils_1.MathUtils.DegToRad, 31 * MathUtils_1.MathUtils.DegToRad];
 let BaseAnimationComponent = class BaseAnimationComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Actor = void 0, this.Mesh = void 0, this.ActorComp = void 0, this.SightTargetItemId = 0, this.SightTargetPoint = void 0, this.SightTargetActor = void 0, this.HeadBaseYaw = 0, this.HeadBaseYawBuffer = 0, this.EnableSightDirectInternal = !1, this.IgnoreMontageBlinkCurve = !1, this.DisableBlink = !1, this.DisableHumanIk = !1, this.R2r = [...xAngleLimits], this.U2r = [...yAngleLimits], this.SightDirect = Vector_1.Vector.Create(), this.LookAtBlendSpaceVector2D = Vector2D_1.Vector2D.Create(), this.EnableBlendSpaceLookAtInner = !1, this.SightDirect2 = Vector_1.Vector.Create(), this.SightDirectIsEqual = !0, this.MainAnimInstanceInternal = void 0, this.SpecialAnimInstanceInternal = void 0, this.IsPlayer = !1, this.ForceDisableAnimOptimizationSet = new Set, this.DefaultVisibilityBasedAnimTickOption = 3, this.MontageManager = new MontageManager_1.MontageManager, this.NoUpdateMeshes = void 0, this.CurMontageTimerHandle = void 0
+        super(...arguments), this.Actor = void 0, this.Mesh = void 0, this.ActorComp = void 0, this.SightTargetItemId = 0, this.SightTargetPoint = void 0, this.SightTargetActor = void 0, this.HeadBaseYaw = 0, this.HeadBaseYawBuffer = 0, this.EnableSightDirectInternal = !1, this.IgnoreMontageBlinkCurve = !1, this.DisableBlink = !1, this.DisableHumanIk = !1, this.R2r = [...xAngleLimits], this.U2r = [...yAngleLimits], this.bQp = [...xAngleLimits], this.PQp = [...yAngleLimits], this.NoLimitForXAngle = !1, this.SightDirect = Vector_1.Vector.Create(), this.LookAtBlendSpaceVector2D = Vector2D_1.Vector2D.Create(), this.EnableBlendSpaceLookAtInner = !1, this.SightDirect2 = Vector_1.Vector.Create(), this.SightDirectIsEqual = !0, this.MainAnimInstanceInternal = void 0, this.SpecialAnimInstanceInternal = void 0, this.IsPlayer = !1, this.ForceDisableAnimOptimizationSet = new Set, this.DefaultVisibilityBasedAnimTickOption = 3, this.MontageManager = new MontageManager_1.MontageManager, this.NoUpdateMeshes = void 0, this.CurMontageTimerHandle = void 0
     }
     static get Dependencies() {
         return [2, 0]
@@ -60,7 +60,7 @@ let BaseAnimationComponent = class BaseAnimationComponent extends EntityComponen
         return this.SpecialAnimInstanceInternal
     }
     OnInit() {
-        return this.R2r = [...xAngleLimits], this.U2r = [...yAngleLimits], this.MontageManager.Init(this), !0
+        return this.R2r = [...xAngleLimits], this.U2r = [...yAngleLimits], this.bQp = [...xAngleLimits], this.PQp = [...yAngleLimits], this.MontageManager.Init(this), !0
     }
     OnClear() {
         return this.MontageManager.Clear(), this.NoUpdateMeshes?.clear(), !0
@@ -71,11 +71,11 @@ let BaseAnimationComponent = class BaseAnimationComponent extends EntityComponen
     OnDisable(t) {
         EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.AnimCompActiveStateChange, !1)
     }
-    SetSightLimit(t, e) {
-        this.R2r = [t[0] * MathUtils_1.MathUtils.DegToRad, t[1] * MathUtils_1.MathUtils.DegToRad], this.U2r = [e[0] * MathUtils_1.MathUtils.DegToRad, e[1] * MathUtils_1.MathUtils.DegToRad]
+    SetSightLimit(t, i, e = !1) {
+        this.R2r = [t[0] * MathUtils_1.MathUtils.DegToRad, t[1] * MathUtils_1.MathUtils.DegToRad], this.U2r = [i[0] * MathUtils_1.MathUtils.DegToRad, i[1] * MathUtils_1.MathUtils.DegToRad], e && (this.bQp[0] = this.R2r[0], this.bQp[1] = this.R2r[1], this.PQp[0] = this.U2r[0], this.PQp[1] = this.U2r[1]), this.NoLimitForXAngle = this.R2r[0] <= -Math.PI && this.R2r[1] >= Math.PI
     }
     ResetSightLimit() {
-        this.R2r = [...xAngleLimits], this.U2r = [...yAngleLimits]
+        this.R2r[0] = this.bQp[0], this.R2r[1] = this.bQp[1], this.U2r[0] = this.PQp[0], this.U2r[1] = this.PQp[1]
     }
     SetHeadBaseYaw(t) {
         this.HeadBaseYaw = MathUtils_1.MathUtils.WrapAngle(t)
@@ -120,11 +120,11 @@ let BaseAnimationComponent = class BaseAnimationComponent extends EntityComponen
             var t = this.MainAnimInstance;
             if (t?.IsValid()) {
                 (0, puerts_1.$unref)(animAssetsSetRef).Empty(), UE.KuroStaticLibrary.GetAnimAssetsByAnimInstance(t, animAssetsSetRef);
-                var e = (0, puerts_1.$unref)(animAssetsSetRef);
-                if (0 !== e.Num())
-                    for (let t = 0; t < e.Num(); ++t) {
-                        var i, s = e.Get(t);
-                        s.IsA(UE.AnimSequence.StaticClass()) && ((i = (s = s).GetName()).includes(RUN_F) || i.includes(RUN_POSE_F) || i.includes(WALK_F) || i.includes(WALK_POSE_F)) && s.bEnableRootMotion && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Pawn", 29, "Npc移动相关动画资源错误使用了RootMotion", ["AssetName", this.ActorComp.Actor.GetName()], ["AnimName", i])
+                var i = (0, puerts_1.$unref)(animAssetsSetRef);
+                if (0 !== i.Num())
+                    for (let t = 0; t < i.Num(); ++t) {
+                        var e, s = i.Get(t);
+                        s.IsA(UE.AnimSequence.StaticClass()) && ((e = (s = s).GetName()).includes(RUN_F) || e.includes(RUN_POSE_F) || e.includes(WALK_F) || e.includes(WALK_POSE_F)) && s.bEnableRootMotion && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Pawn", 29, "Npc移动相关动画资源错误使用了RootMotion", ["AssetName", this.ActorComp.Actor.GetName()], ["AnimName", e])
                     }
             }
         }
@@ -135,57 +135,54 @@ let BaseAnimationComponent = class BaseAnimationComponent extends EntityComponen
     StartAnimInstance() {
         this.MainAnimInstanceInternal instanceof UE.KuroAnimInstance && this.MainAnimInstanceInternal.OnComponentStart(), this.SpecialAnimInstanceInternal && this.SpecialAnimInstanceInternal instanceof UE.KuroAnimInstance && this.SpecialAnimInstanceInternal.OnComponentStart(), this.A2r()
     }
-    ClampSightDirect(t, e) {
-        var i = t.Z / t.Size(),
-            s = MathUtils_1.MathUtils.Clamp(Math.asin(i), this.U2r[0], this.U2r[1]),
-            i = Math.sin(s),
+    ClampSightDirect(t, i) {
+        var e = t.Z / t.Size(),
+            s = MathUtils_1.MathUtils.Clamp(Math.asin(e), this.U2r[0], this.U2r[1]),
+            e = Math.sin(s),
             s = Math.cos(s),
-            a = t.Y,
+            h = t.Y,
             t = -t.X,
-            h = Math.abs(a) > MathUtils_1.MathUtils.KindaSmallNumber || Math.abs(t) > MathUtils_1.MathUtils.KindaSmallNumber ? MathUtils_1.MathUtils.Clamp(Math.atan2(t, a), this.R2r[0], this.R2r[1]) : 0,
-            a = Math.cos(h) * s,
-            t = Math.sin(h) * s;
-        e.X = -t, e.Y = a, e.Z = i
+            a = Math.abs(h) > MathUtils_1.MathUtils.KindaSmallNumber || Math.abs(t) > MathUtils_1.MathUtils.KindaSmallNumber ? MathUtils_1.MathUtils.Clamp(Math.atan2(t, h), this.R2r[0], this.R2r[1]) : 0,
+            h = Math.cos(a) * s,
+            t = Math.sin(a) * s;
+        i.X = -t, i.Y = h, i.Z = e
     }
     A2r() {
-        var e = this.ActorComp.Actor.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass());
-        for (let t = 0; t < e.Num(); ++t) {
-            var i, s = e.Get(t);
-            s instanceof UE.SkeletalMeshComponent && ((i = s.GetAnimInstance()) && i instanceof UE.KuroAnimInstance && i !== this.MainAnimInstance && i.OnComponentStart(), i = s.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_BASE)) && i instanceof UE.KuroAnimInstance && i !== this.MainAnimInstance && i.OnComponentStart()
+        var i = this.ActorComp.Actor.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass());
+        for (let t = 0; t < i.Num(); ++t) {
+            var e, s = i.Get(t);
+            s instanceof UE.SkeletalMeshComponent && ((e = s.GetAnimInstance()) && e instanceof UE.KuroAnimInstance && e !== this.MainAnimInstance && e.OnComponentStart(), e = s.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_BASE)) && e instanceof UE.KuroAnimInstance && e !== this.MainAnimInstance && e.OnComponentStart()
         }
     }
     Vwr() {
         this.Actor.Mesh.GetLinkedAnimGraphInstanceByTag(FNameUtil_1.FNameUtil.NONE) && Log_1.Log.CheckError() && Log_1.Log.Error("Character", 57, "检测出该Actor有空的动画LinkGraph节点,将会影响同步,GAS等功能,请找对应策划修复", ["Actor", this.ActorComp.Owner.GetName()], ["AnimInstance", this.Actor.Mesh.GetAnimInstance()?.GetName()])
     }
-    static LerpDirect2dByMaxAngle(t, e, i, s) {
+    static LerpDirect2dByMaxAngle(t, i, e, s, h = !1) {
         let a = MathUtils_1.MathUtils.GetAngleByVector2D(t),
-            h = (a < SPLIT_LINE && (a += 360), MathUtils_1.MathUtils.GetAngleByVector2D(e));
-        h < SPLIT_LINE && (h += 360);
-        t = Math.asin(t.Z) * MathUtils_1.MathUtils.RadToDeg, e = Math.asin(e.Z) * MathUtils_1.MathUtils.RadToDeg;
-        let r = h - a,
-            n = e - t;
-        e = Math.sqrt(r * r + n * n), i < e && (r *= i / e, n *= i / e), i = a + r, e = (t + n) * MathUtils_1.MathUtils.DegToRad, s.Z = Math.sin(e), t = Math.cos(e);
+            r = (a < SPLIT_LINE && (a += 360), MathUtils_1.MathUtils.GetAngleByVector2D(i));
+        r < SPLIT_LINE && (r += 360);
+        t = Math.asin(t.Z) * MathUtils_1.MathUtils.RadToDeg, i = Math.asin(i.Z) * MathUtils_1.MathUtils.RadToDeg;
+        let n = r - a,
+            o = (h && (180 < n ? n -= 360 : n < -180 && (n += 360)), i - t);
+        h = Math.sqrt(n * n + o * o), e < h && (n *= e / h, o *= e / h), i = a + n, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "AngleOffset Final", ["resultAngle", i]), e = t + o, h = e * MathUtils_1.MathUtils.DegToRad, s.Z = Math.sin(h), t = Math.cos(h);
         s.X = Math.cos(i * MathUtils_1.MathUtils.DegToRad) * t, s.Y = Math.sin(i * MathUtils_1.MathUtils.DegToRad) * t
     }
-    static LerpVector2dByAlpha(t, e, i, s) {
+    static LerpVector2dByAlpha(t, i, e, s, h = !1) {
         let a = MathUtils_1.MathUtils.GetAngleByVector2D(t),
-            h = (a < SPLIT_LINE && (a += 360), MathUtils_1.MathUtils.GetAngleByVector2D(e));
-        h < SPLIT_LINE && (h += 360);
-        var t = Math.asin(t.Z) * MathUtils_1.MathUtils.RadToDeg,
-            e = Math.asin(e.Z) * MathUtils_1.MathUtils.RadToDeg,
-            r = h - a,
-            e = e - t,
-            i = (r *= i, e *= i, a + r),
-            r = (t + e) * MathUtils_1.MathUtils.DegToRad,
-            t = (s.Z = Math.sin(r), Math.cos(r));
+            r = (a < SPLIT_LINE && (a += 360), MathUtils_1.MathUtils.GetAngleByVector2D(i));
+        r < SPLIT_LINE && (r += 360);
+        t = Math.asin(t.Z) * MathUtils_1.MathUtils.RadToDeg, i = Math.asin(i.Z) * MathUtils_1.MathUtils.RadToDeg;
+        let n = r - a;
+        h && (180 < n ? n -= 360 : n < -180 && (n += 360));
+        h = i - t, n *= e, h *= e, i = a + n, e = (t + h) * MathUtils_1.MathUtils.DegToRad, s.Z = Math.sin(e), t = Math.cos(e);
         s.X = Math.cos(i * MathUtils_1.MathUtils.DegToRad) * t, s.Y = Math.sin(i * MathUtils_1.MathUtils.DegToRad) * t
     }
     InitBaseInfo() {}
     GetAnimDefaultTickOption() {
         return this.DefaultVisibilityBasedAnimTickOption
     }
-    StartForceDisableAnimOptimization(t, e = !0) {
-        return this.ForceDisableAnimOptimizationSet.has(t) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 35, "动画优化强制关闭-重复", ["reason", t]), !1) : (this.ForceDisableAnimOptimizationSet.add(t), this.RefreshAnimOptimization(), e && TimerSystem_1.TimerSystem.Delay(() => {
+    StartForceDisableAnimOptimization(t, i = !0) {
+        return this.ForceDisableAnimOptimizationSet.has(t) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 35, "动画优化强制关闭-重复", ["reason", t]), !1) : (this.ForceDisableAnimOptimizationSet.add(t), this.RefreshAnimOptimization(), i && TimerSystem_1.TimerSystem.Delay(() => {
             this.CancelForceDisableAnimOptimization(t)
         }, FORCE_DISABLE_ANIM_OPTIMIZATION_TIME), !0)
     }
@@ -198,56 +195,56 @@ let BaseAnimationComponent = class BaseAnimationComponent extends EntityComponen
     RefreshAnimOptimization() {
         if (this.Actor) {
             var t = this.Entity.GetComponent(188)?.IsInFighting ?? !1,
-                e = 0 < this.ForceDisableAnimOptimizationSet.size,
-                i = e || t,
+                i = 0 < this.ForceDisableAnimOptimizationSet.size,
+                e = i || t,
                 s = this.Actor.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass()),
-                a = this.RefreshVisibilityBasedAnimTickOption(e, t);
+                h = this.RefreshVisibilityBasedAnimTickOption(i, t);
             for (let t = 0; t < s.Num(); t++) {
-                var h = s.Get(t);
-                h.bEnableUpdateRateOptimizations = !i, this.NoUpdateMeshes?.has(h) ? h.VisibilityBasedAnimTickOption = 3 : h.VisibilityBasedAnimTickOption = a
+                var a = s.Get(t);
+                a.bEnableUpdateRateOptimizations = !e, this.NoUpdateMeshes?.has(a) ? a.VisibilityBasedAnimTickOption = 3 : a.VisibilityBasedAnimTickOption = h
             }
         }
     }
     SetNoUpdateMeshes(t) {
         this.NoUpdateMeshes ? this.NoUpdateMeshes.clear() : this.NoUpdateMeshes = new Set;
-        for (const e of t) this.NoUpdateMeshes.add(e);
+        for (const i of t) this.NoUpdateMeshes.add(i);
         this.RefreshAnimOptimization()
     }
-    RefreshVisibilityBasedAnimTickOption(t, e) {
-        let i = this.DefaultVisibilityBasedAnimTickOption;
-        if (t || e) {
-            if (e) return 0;
-            for (const s of this.ForceDisableAnimOptimizationSet) i = Math.min(i, CharacterAnimOptimizationSetting_1.DisableAnimOptimizationTypeDefines[s])
+    RefreshVisibilityBasedAnimTickOption(t, i) {
+        let e = this.DefaultVisibilityBasedAnimTickOption;
+        if (t || i) {
+            if (i) return 0;
+            for (const s of this.ForceDisableAnimOptimizationSet) e = Math.min(e, CharacterAnimOptimizationSetting_1.DisableAnimOptimizationTypeDefines[s])
         }
-        return i
+        return e
     }
     UpdateLoopState(s, t) {
         if (void 0 !== t) {
-            let e = !1,
-                i = !1;
+            let i = !1,
+                e = !1;
             for (let t = 0; t < s.CompositeSections.Num(); t++) {
-                var a = s.CompositeSections.Get(t);
-                if (a.SectionName.op_Equality(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION)) {
-                    e = !0;
-                    break
-                }
-                if (a.SectionName.op_Equality(CharacterNameDefines_1.CharacterNameDefines.DEFAULT_SECTION_NAME)) {
+                var h = s.CompositeSections.Get(t);
+                if (h.SectionName.op_Equality(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION)) {
                     i = !0;
                     break
                 }
+                if (h.SectionName.op_Equality(CharacterNameDefines_1.CharacterNameDefines.DEFAULT_SECTION_NAME)) {
+                    e = !0;
+                    break
+                }
             }
-            t ? e ? this.MainAnimInstance.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION, CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION, s) : i && this.MainAnimInstance.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.DEFAULT_SECTION_NAME, CharacterNameDefines_1.CharacterNameDefines.DEFAULT_SECTION_NAME, s) : e ? this.MainAnimInstance.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION, CharacterNameDefines_1.CharacterNameDefines.END_SECTION, s) : i && this.MainAnimInstance.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.DEFAULT_SECTION_NAME, CharacterNameDefines_1.CharacterNameDefines.NULL_SECTION, s)
+            t ? i ? this.MainAnimInstance.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION, CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION, s) : e && this.MainAnimInstance.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.DEFAULT_SECTION_NAME, CharacterNameDefines_1.CharacterNameDefines.DEFAULT_SECTION_NAME, s) : i ? this.MainAnimInstance.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION, CharacterNameDefines_1.CharacterNameDefines.END_SECTION, s) : e && this.MainAnimInstance.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.DEFAULT_SECTION_NAME, CharacterNameDefines_1.CharacterNameDefines.NULL_SECTION, s)
         }
     }
-    StopMontageForLoopState(t, e = !0) {
-        var i = t.CompositeSections,
-            s = i.Num();
-        let a = !1;
+    StopMontageForLoopState(t, i = !0) {
+        var e = t.CompositeSections,
+            s = e.Num();
+        let h = !1;
         for (let t = 0; t < s; t++)
-            if (i.Get(t).SectionName.op_Equality(CharacterNameDefines_1.CharacterNameDefines.END_SECTION)) {
-                a = !0;
+            if (e.Get(t).SectionName.op_Equality(CharacterNameDefines_1.CharacterNameDefines.END_SECTION)) {
+                h = !0;
                 break
-            } a ? this.MainAnimInstance.Montage_GetCurrentSection().op_Equality(CharacterNameDefines_1.CharacterNameDefines.END_SECTION) || this.MainAnimInstance.Montage_JumpToSection(CharacterNameDefines_1.CharacterNameDefines.END_SECTION, t) : e ? this.MainAnimInstance.Montage_Stop(.5, t) : this.UpdateLoopState(t, !1)
+            } h ? this.MainAnimInstance.Montage_GetCurrentSection().op_Equality(CharacterNameDefines_1.CharacterNameDefines.END_SECTION) || this.MainAnimInstance.Montage_JumpToSection(CharacterNameDefines_1.CharacterNameDefines.END_SECTION, t) : i ? this.MainAnimInstance.Montage_Stop(.5, t) : this.UpdateLoopState(t, !1)
     }
     OnTick(t) {
         this.MontageManager.OnTick(t)

@@ -4,19 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FloroRanchRaceData = void 0;
 class FloroRanchRaceData {
     constructor(t) {
-        this.Lo = void 0, this.P4e = !0, this.Qmu = 0, this.Lo = t
-    }
-    UpdateUnLockState(t) {
-        this.P4e = t
-    }
-    get IsUnLock() {
-        return this.P4e
-    }
-    set ConditionId(t) {
-        this.Qmu = t
-    }
-    get ConditionId() {
-        return this.Qmu
+        this.Lo = void 0, this.Lo = t
     }
     get Id() {
         return this.Lo.Id

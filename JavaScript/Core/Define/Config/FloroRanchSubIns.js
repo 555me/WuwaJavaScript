@@ -81,11 +81,20 @@ class FloroRanchSubIns {
     get EndlessMode() {
         return this.endlessmode()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    get EnvironmentText() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.environmenttextLength(), this.environmenttext, this)
     }
-    static getRootAsFloroRanchSubIns(t, i) {
-        return (i || new FloroRanchSubIns).__init(t.readInt32(t.position()) + t.position(), t)
+    get RecommendCards() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.recommendcardsLength(), this.recommendcards, this)
+    }
+    get RecommendToys() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.recommendtoysLength(), this.recommendtoys, this)
+    }
+    __init(t, s) {
+        return this.z7 = t, this.J7 = s, this
+    }
+    static getRootAsFloroRanchSubIns(t, s) {
+        return (s || new FloroRanchSubIns).__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
@@ -107,8 +116,8 @@ class FloroRanchSubIns {
         return this.race(t)
     }
     race(t) {
-        var i = this.J7.__offset(this.z7, 12);
-        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+        var s = this.J7.__offset(this.z7, 12);
+        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     raceLength() {
         var t = this.J7.__offset(this.z7, 12);
@@ -126,8 +135,8 @@ class FloroRanchSubIns {
         return this.stagedays(t)
     }
     stagedays(t) {
-        var i = this.J7.__offset(this.z7, 16);
-        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+        var s = this.J7.__offset(this.z7, 16);
+        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     stagedaysLength() {
         var t = this.J7.__offset(this.z7, 16);
@@ -141,8 +150,8 @@ class FloroRanchSubIns {
         return this.goal(t)
     }
     goal(t) {
-        var i = this.J7.__offset(this.z7, 18);
-        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+        var s = this.J7.__offset(this.z7, 18);
+        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     goalLength() {
         var t = this.J7.__offset(this.z7, 18);
@@ -160,8 +169,8 @@ class FloroRanchSubIns {
         return this.techreward(t)
     }
     techreward(t) {
-        var i = this.J7.__offset(this.z7, 22);
-        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+        var s = this.J7.__offset(this.z7, 22);
+        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     techrewardLength() {
         var t = this.J7.__offset(this.z7, 22);
@@ -175,8 +184,8 @@ class FloroRanchSubIns {
         return this.toyreward(t)
     }
     toyreward(t) {
-        var i = this.J7.__offset(this.z7, 24);
-        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+        var s = this.J7.__offset(this.z7, 24);
+        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     toyrewardLength() {
         var t = this.J7.__offset(this.z7, 24);
@@ -186,23 +195,23 @@ class FloroRanchSubIns {
         var t = this.J7.__offset(this.z7, 24);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetFirstwinrewardAt(t, i) {
+    GetFirstwinrewardAt(t, s) {
         return this.firstwinreward(t)
     }
-    firstwinreward(t, i) {
-        var s = this.J7.__offset(this.z7, 26);
-        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+    firstwinreward(t, s) {
+        var i = this.J7.__offset(this.z7, 26);
+        return i ? (s || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     firstwinrewardLength() {
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetTerrainAt(t, i) {
+    GetTerrainAt(t, s) {
         return this.terrain(t)
     }
-    terrain(t, i) {
-        var s = this.J7.__offset(this.z7, 28);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+    terrain(t, s) {
+        var i = this.J7.__offset(this.z7, 28);
+        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     terrainLength() {
         var t = this.J7.__offset(this.z7, 28);
@@ -212,8 +221,8 @@ class FloroRanchSubIns {
         return this.cardbase(t)
     }
     cardbase(t) {
-        var i = this.J7.__offset(this.z7, 30);
-        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+        var s = this.J7.__offset(this.z7, 30);
+        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     cardbaseLength() {
         var t = this.J7.__offset(this.z7, 30);
@@ -223,12 +232,12 @@ class FloroRanchSubIns {
         var t = this.J7.__offset(this.z7, 30);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetCardAt(t, i) {
+    GetCardAt(t, s) {
         return this.card(t)
     }
-    card(t, i) {
-        var s = this.J7.__offset(this.z7, 32);
-        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+    card(t, s) {
+        var i = this.J7.__offset(this.z7, 32);
+        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
     }
     cardLength() {
         var t = this.J7.__offset(this.z7, 32);
@@ -238,8 +247,8 @@ class FloroRanchSubIns {
         return this.starttoy(t)
     }
     starttoy(t) {
-        var i = this.J7.__offset(this.z7, 34);
-        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+        var s = this.J7.__offset(this.z7, 34);
+        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     starttoyLength() {
         var t = this.J7.__offset(this.z7, 34);
@@ -256,6 +265,48 @@ class FloroRanchSubIns {
     endlessmode() {
         var t = this.J7.__offset(this.z7, 38);
         return !!t && !!this.J7.readInt8(this.z7 + t)
+    }
+    GetEnvironmenttextAt(t) {
+        return this.environmenttext(t)
+    }
+    environmenttext(t, s) {
+        var i = this.J7.__offset(this.z7, 40),
+            i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    environmenttextLength() {
+        var t = this.J7.__offset(this.z7, 40);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    GetRecommendcardsAt(t) {
+        return this.recommendcards(t)
+    }
+    recommendcards(t) {
+        var s = this.J7.__offset(this.z7, 42);
+        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
+    }
+    recommendcardsLength() {
+        var t = this.J7.__offset(this.z7, 42);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    recommendcardsArray() {
+        var t = this.J7.__offset(this.z7, 42);
+        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+    }
+    GetRecommendtoysAt(t) {
+        return this.recommendtoys(t)
+    }
+    recommendtoys(t) {
+        var s = this.J7.__offset(this.z7, 44);
+        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
+    }
+    recommendtoysLength() {
+        var t = this.J7.__offset(this.z7, 44);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    recommendtoysArray() {
+        var t = this.J7.__offset(this.z7, 44);
+        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.FloroRanchSubIns = FloroRanchSubIns;

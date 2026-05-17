@@ -91,9 +91,9 @@ class SceneItemCaptureUtility {
 }(exports.SceneItemCaptureUtility = SceneItemCaptureUtility).Jaf = 200, SceneItemCaptureUtility.Zaf = 220004, SceneItemCaptureUtility.qgg = 220006, SceneItemCaptureUtility.ehf = 800, SceneItemCaptureUtility.thf = 220005, SceneItemCaptureUtility.Ogg = 220007, SceneItemCaptureUtility.ihf = 5e3, SceneItemCaptureUtility.rhf = 350, SceneItemCaptureUtility.ohf = 750, SceneItemCaptureUtility.nhf = 300, SceneItemCaptureUtility.GCf = 50, SceneItemCaptureUtility.IC = !1, SceneItemCaptureUtility.Ggg = [1325052483, 346080557];
 let SceneItemCaptureComponent = class SceneItemCaptureComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.ydn = 3e3, this.Idn = 500, this.rvi = 0, this.Lz = Vector_1.Vector.Create(), this.az = Quat_1.Quat.Create(), this.Gue = Rotator_1.Rotator.Create(), this.l9e = void 0, this._9e = 0, this.Tdn = "", this.Ldn = 0, this.vzi = void 0, this.Mao = void 0, this.vao = void 0, this.Ddn = Vector_1.Vector.Create(), this.Rdn = Vector_1.Vector.Create(), this.i4o = void 0, this.Ora = !1, this.Ad_ = !1, this.OBu = () => {
+        super(...arguments), this.ydn = 3e3, this.Idn = 500, this.rvi = 0, this.Lz = Vector_1.Vector.Create(), this.az = Quat_1.Quat.Create(), this.Gue = Rotator_1.Rotator.Create(), this.l9e = void 0, this._9e = 0, this.Tdn = "", this.Ldn = 0, this.vzi = void 0, this.Mao = void 0, this.vao = void 0, this.Ddn = Vector_1.Vector.Create(), this.Rdn = Vector_1.Vector.Create(), this.i4o = void 0, this.Ora = !1, this.Ad_ = !1, this.MeshHalfHeight = 0, this.OBu = () => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "停止声骸掉落物材质控制器的Tick "), this.qBu = void 0, this.l9e.SetEffectGroupProgress(this.GOu, this._9e), this.l9e.UpdateMaterialEffectsOnly(), this.l9e && RenderModuleController_1.RenderModuleController.RemoveCharRenderShell(this.l9e)
-        }, this.qBu = void 0, this.GOu = 0, this.G0p = void 0, this.GBu = void 0, this.Udn = () => {
+        }, this.qBu = void 0, this.GOu = 0, this.GBu = void 0, this.Udn = () => {
             this.GBu = void 0, this.l9e.RemoveMaterialControllerDataGroupWithEnding(this._9e)
         }, this.FBu = void 0, this.Adn = () => {
             this.FBu = void 0, this.Entity.Disable("[SceneItemCaptureComponent.OnCaptureFinished] 捕获隐藏实体"), ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(this.Entity)
@@ -107,7 +107,7 @@ let SceneItemCaptureComponent = class SceneItemCaptureComponent extends EntityCo
         this.Ora || EffectSystem_1.EffectSystem.SetEffectHidden(this.rvi, !0)
     }
     OnClear() {
-        return this.qBu && (TimerSystem_1.TimerSystem.Remove(this.qBu), this.qBu = void 0), this.G0p && (TimerSystem_1.TimerSystem.Remove(this.G0p), this.G0p = void 0), this.GBu && (TimerSystem_1.TimerSystem.Remove(this.GBu), this.GBu = void 0), this.FBu && (TimerSystem_1.TimerSystem.Remove(this.FBu), this.FBu = void 0), !0
+        return this.qBu && (TimerSystem_1.TimerSystem.Remove(this.qBu), this.qBu = void 0), this.GBu && (TimerSystem_1.TimerSystem.Remove(this.GBu), this.GBu = void 0), this.FBu && (TimerSystem_1.TimerSystem.Remove(this.FBu), this.FBu = void 0), !0
     }
     OnEnable() {
         this.Ora || EffectSystem_1.EffectSystem.SetEffectHidden(this.rvi, !1)
@@ -162,7 +162,7 @@ let SceneItemCaptureComponent = class SceneItemCaptureComponent extends EntityCo
             if (t instanceof UE.SkeletalMesh) {
                 if (!i?.Valid) return;
                 if (!this.l9e?.IsValid()) return;
-                i.SkeletalMesh.SetSkeletalMesh(t), this.l9e.Init(2), this.l9e.AddComponentByCase(0, i.SkeletalMesh), i.SkeletalMesh.SetHiddenInGame(!0), i.SkeletalMesh.SetForcedLOD(MAX_LOD)
+                i.SkeletalMesh.SetSkeletalMesh(t), this.l9e.Init(2), this.l9e.AddComponentByCase(0, i.SkeletalMesh), i.SkeletalMesh.SetHiddenInGame(!0), i.SkeletalMesh.SetForcedLOD(MAX_LOD), this.MeshHalfHeight = t.GetBounds().BoxExtent.Z
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "模型加载失败！", ["ModelConfigId", e]);
             t = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(void 0);
             t.SkeletalMeshComp = i.SkeletalMesh, this.rvi = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, i.Owner.D_GetTransform(), AbsorbedStartEffectPath, "[SceneItemCapture.OnLoadAnimFinish]", t), 0 < o.子网格体.Num() ? ResourceSystem_1.ResourceSystem.LoadAsync(o.子网格体.Get(0).ToAssetPathName(), UE.SkeletalMesh, t => {
@@ -184,9 +184,9 @@ let SceneItemCaptureComponent = class SceneItemCaptureComponent extends EntityCo
         if (this.Entity.Valid)
             if (t) {
                 const e = this.Entity.GetComponent(217).SkeletalMesh;
-                e.PlayAnimation(t, !1), e.SetPosition(0), e.SetPlayRate(0), e.SetHiddenInGame(!1), this.G0p = TimerSystem_1.TimerSystem.Delay(() => {
-                    this.G0p = void 0, this.Entity.Valid && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 101, "延迟停止Tick，SceneItem动画已就绪", ["EntityId", this.Entity.Id]), e.SetComponentTickEnabled(!1))
-                }, 300, void 0, "SceneItemCapture DisableAnimTick"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "生成抓取幻象Item结束", ["EntityId", this.Entity.Id]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSceneItemVisionCaptureAddFinish, this.Ldn, this.Entity.Id)
+                e.PlayAnimation(t, !1), e.SetPosition(0), e.SetPlayRate(0), e.SetHiddenInGame(!1), TimerSystem_1.TimerSystem.Next(() => {
+                    e.SetComponentTickEnabled(!1)
+                }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "生成抓取幻象Item结束", ["EntityId", this.Entity.Id]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSceneItemVisionCaptureAddFinish, this.Ldn, this.Entity.Id)
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "无法找到收服动画Death_Shoufu", ["path", this.Tdn])
     }
     ExecuteCapture(t, e) {

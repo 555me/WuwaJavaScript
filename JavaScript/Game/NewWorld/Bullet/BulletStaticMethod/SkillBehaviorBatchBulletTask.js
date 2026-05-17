@@ -116,7 +116,7 @@ class BatchBulletPositionSpline {
     Y0d(t, i) {
         var s, e = StringUtils_1.StringUtils.IsBlank(t),
             r = StringUtils_1.StringUtils.IsBlank(i);
-        e && r || (s = this.zie?.D_GetTransformAtTime(this.r1t, 1, !0), e || (e = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, s, t, "样条批量子弹末尾特效"), EffectSystem_1.EffectSystem.SetAdditionTimeScale(14, e, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)), r) || (t = this.nx.GetOwner(), e = this.nx.GetSkillId(), r = (r = this.nx.GetSkillComponent()?.GetSkill(e))?.SkillBehaviorAnimNotifyMessageId || r?.MNc, BulletUtil_1.BulletUtil.CreateBulletFromAN(t, i, s, e, !1, r)), ActorSystem_1.ActorSystem.Put("样条曲线批量子弹", this.md), this.md = void 0, this.zie = void 0
+        e && r || (s = this.zie?.D_GetTransformAtTime(this.r1t, 1, !0), e || (e = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, s, t, "样条批量子弹末尾特效"), EffectSystem_1.EffectSystem.SetAdditionTimeScale(15, e, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)), r) || (t = this.nx.GetOwner(), e = this.nx.GetSkillId(), r = (r = this.nx.GetSkillComponent()?.GetSkill(e))?.SkillBehaviorAnimNotifyMessageId || r?.MNc, BulletUtil_1.BulletUtil.CreateBulletFromAN(t, i, s, e, !1, r)), ActorSystem_1.ActorSystem.Put("样条曲线批量子弹", this.md), this.md = void 0, this.zie = void 0
     }
     ToTransform(t) {
         t = this._cu + this.ucu * t, t = this.zie.D_GetTransformAtTime(t, 1, !0, !0);

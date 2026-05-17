@@ -125,10 +125,10 @@ class ServerNotifyAssistant extends ControllerAssistantBase_1.ControllerAssistan
     }
     OnDestroy() {}
     OnRegisterNetEvent() {
-        Net_1.Net.Register(26330, this.X$t), Net_1.Net.Register(17363, this.$$t), Net_1.Net.Register(24634, this.Y$t), Net_1.Net.Register(19132, this.J$t), Net_1.Net.Register(22434, this.z$t), Net_1.Net.Register(15869, this.Z$t), Net_1.Net.Register(22661, this.eYt), Net_1.Net.Register(16264, this.iYt), Net_1.Net.Register(20574, this.oYt), Net_1.Net.Register(18798, this.rYt), Net_1.Net.Register(21397, this.nYt), Net_1.Net.Register(16512, this.sYt), Net_1.Net.Register(23779, this.uMa), Net_1.Net.Register(20449, this.Ahl)
+        Net_1.Net.Register(18424, this.X$t), Net_1.Net.Register(18729, this.$$t), Net_1.Net.Register(29641, this.Y$t), Net_1.Net.Register(18166, this.J$t), Net_1.Net.Register(19525, this.z$t), Net_1.Net.Register(29840, this.Z$t), Net_1.Net.Register(25590, this.eYt), Net_1.Net.Register(21387, this.iYt), Net_1.Net.Register(21186, this.oYt), Net_1.Net.Register(27019, this.rYt), Net_1.Net.Register(28787, this.nYt), Net_1.Net.Register(28297, this.sYt), Net_1.Net.Register(20385, this.uMa), Net_1.Net.Register(25954, this.Ahl)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(26330), Net_1.Net.UnRegister(17363), Net_1.Net.UnRegister(24634), Net_1.Net.UnRegister(19132), Net_1.Net.UnRegister(15869), Net_1.Net.UnRegister(22661), Net_1.Net.UnRegister(16264), Net_1.Net.UnRegister(20574), Net_1.Net.UnRegister(18798), Net_1.Net.UnRegister(21397), Net_1.Net.UnRegister(16512), Net_1.Net.UnRegister(23779), Net_1.Net.UnRegister(20449)
+        Net_1.Net.UnRegister(18424), Net_1.Net.UnRegister(18729), Net_1.Net.UnRegister(29641), Net_1.Net.UnRegister(18166), Net_1.Net.UnRegister(29840), Net_1.Net.UnRegister(25590), Net_1.Net.UnRegister(21387), Net_1.Net.UnRegister(21186), Net_1.Net.UnRegister(27019), Net_1.Net.UnRegister(28787), Net_1.Net.UnRegister(28297), Net_1.Net.UnRegister(20385), Net_1.Net.UnRegister(25954)
     }
     OpenSystemBoardResultRequest(e, r) {
         var o = ModelManager_1.ModelManager.PlayerInfoModel.GetId(),
@@ -137,8 +137,8 @@ class ServerNotifyAssistant extends ControllerAssistantBase_1.ControllerAssistan
                 j7n: e,
                 w5n: r
             });
-        Net_1.Net.Call(28481, o, e => {
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 26157, void 0, !1)
+        Net_1.Net.Call(16596, o, e => {
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 20997, void 0, !1)
         })
     }
 }

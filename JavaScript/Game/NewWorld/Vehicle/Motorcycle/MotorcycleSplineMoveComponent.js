@@ -12,6 +12,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.MotorcycleSplineMoveComponent = void 0;
 const UE = require("ue"),
     Log_1 = require("../../../../Core/Common/Log"),
+    Stats_1 = require("../../../../Core/Common/Stats"),
     Time_1 = require("../../../../Core/Common/Time"),
     DoublyList_1 = require("../../../../Core/Container/DoublyList"),
     RegisterComponent_1 = require("../../../../Core/Entity/RegisterComponent"),
@@ -39,6 +40,8 @@ const UE = require("ue"),
     ROAD_BLOCK_NEW_PREDICT_DIST = 1e3,
     ROAD_BLOCK_DETECT_ADD_DIST_AT_END = 100,
     MAX_DETECT_TIMES_ONE_FRAME = 1,
+    PARTITION_SEARCH_RADIUS_MIN = 200,
+    PARTITION_SEARCH_RADIUS_MAX = 5e4,
     ROAD_BLOCK_DETECTE_MAX_CACHE_FRAME = 15,
     MIN_DETECT_DIST = ROAD_BLOCK_DETECT_DIS / ROAD_BLOCK_DETECTE_MAX_CACHE_FRAME,
     PROFILE_KEY = "Motor SplineMove RoadBlock";
@@ -49,7 +52,7 @@ class RoadBlockDetectRecord {
 }
 let MotorcycleSplineMoveComponent = class MotorcycleSplineMoveComponent extends VehicleSplineMoveComponent_1.VehicleSplineMoveComponent {
     constructor() {
-        super(...arguments), this.QuatDelta = Quat_1.Quat.Create(), this.MoveDelta = Vector_1.Vector.Create(), this.AutopilotBrakingInternal = !1, this.AutopilotSprintInternal = !1, this.YQg = void 0, this.IsDebug = !1
+        super(...arguments), this.ckp = Stats_1.Stat.Create("MotorcycleSplineMoveComponent Tick"), this.QuatDelta = Quat_1.Quat.Create(), this.MoveDelta = Vector_1.Vector.Create(), this.AutopilotBrakingInternal = !1, this.AutopilotSprintInternal = !1, this.YQg = void 0, this.IsDebug = !1
     }
     get AutopilotBraking() {
         return this.AutopilotBrakingInternal
@@ -98,9 +101,9 @@ let MotorcycleSplineMoveComponent = class MotorcycleSplineMoveComponent extends 
         this.CurrentSplineMoveParams && (this.CurrentSplineMoveParams.AutopilotRoute ? this.DYm() ? this.KSm(0, 0, !0, ROAD_BLOCK_RIGHT_OFFSET, ROAD_BLOCK_NEW_PREDICT_DIST) : this.KSm(0, 0, !0) : 0 <= this.CurrentSplineMoveParams.AutoDriveStandbyTime && this.Entity.GetComponent(267).LastInputSeconds + this.CurrentSplineMoveParams.AutoDriveStandbyTime <= Time_1.Time.NowSeconds ? this.KSm(0, 0) : (s = this.CurrentSplineMoveParams.InputCorrectionCurve) ? (this.TmpVector.DeepCopy(this.SplineDirection), this.IsPositiveMoving || this.TmpVector.MultiplyEqual(-1), this.ActorComp.ActorLocationProxy.Subtraction(this.SplineLocation, this.TmpVector1), this.SplineQuat.UnRotateVector(this.TmpVector1, this.TmpVector1), this.TmpVector1.X = 0, t = (this.Using3d ? this.TmpVector1.Size() : this.TmpVector1.Y) / this.CurrentSplineMoveParams.MaxOffsetDist, i = s.GetFloatValue(t), s = -s.GetFloatValue(-t), this.KSm(s, i)) : this.KSm(-1, 1))
     }
     KSm(t, i, s = !1, h = 0, e = 0) {
-        this.Using3d ? this.ovC(t, i, e) : this.nvC(t, i, s, h, e)
+        this.Using3d ? this.FMC(t, i, e) : this.NMC(t, i, s, h, e)
     }
-    nvC(t, i, s = !1, h = 0, e = 0) {
+    NMC(t, i, s = !1, h = 0, e = 0) {
         let o = 0 < e ? e : this.CurrentSplineMoveParams.PredictDist;
         this.IsPositiveMoving || (o *= -1);
         var e = this.CurrentSplineMoveParams.Spline,
@@ -109,7 +112,7 @@ let MotorcycleSplineMoveComponent = class MotorcycleSplineMoveComponent extends 
         let r = e / this.CurrentSplineMoveParams.InputCorrectionBaseAngle;
         r + i < this.VehicleActorComp.InputDirectProxy.Y ? r += i : r + t > this.VehicleActorComp.InputDirectProxy.Y ? r += t : r = this.VehicleActorComp.InputDirectProxy.Y, this.VehicleActorComp.SetInputDirectByNumber(this.CurrentSplineMoveParams?.DisableAutoForward ? this.VehicleActorComp.InputDirectProxy.X : 1, MathUtils_1.MathUtils.Clamp(r, -1, 1), 0), s ? (Math.abs(e) > (this.AutopilotBraking ? AUTOPILOT_BRAKING_THRESHOLD_MIN : AUTOPILOT_BRAKING_THRESHOLD_MAX) ? this.AutopilotBraking = !0 : this.AutopilotBraking = !1, this.AutopilotSprint = !this.AutopilotBraking && this.CurrentSplineMoveParams.AutoSprint && MathUtils_1.MathUtils.IsNearlyZero(h) && this.TagComp.HasTag(1909821484)) : (this.AutopilotBraking = !1, this.AutopilotSprint = !1)
     }
-    ovC(t, i, s = 0) {
+    FMC(t, i, s = 0) {
         this.ActorComp.ActorLocationProxy.Subtraction(this.SplineLocation, this.TmpVector1), this.SplineQuat.UnRotateVector(this.TmpVector1, this.TmpVector1), this.TmpVector1.Normalize() ? this.TmpVector1.MultiplyEqual(-(t + i) / 2) : this.TmpVector1.Reset();
         i = (i - t) / 2;
         let h = 0 < s ? s : this.CurrentSplineMoveParams.PredictDist;
@@ -129,17 +132,15 @@ let MotorcycleSplineMoveComponent = class MotorcycleSplineMoveComponent extends 
         t < i || (this.TmpVector.Set((e *= r = (t - i) / t) + _.AirRotateInputProxy.X, (o *= r) + _.AirRotateInputProxy.Y, 0), this.IsDebug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 6, "MotorSplineMove InputAdjust3D Step3", ["offsetSize", t], ["OX", e], ["OY", e], ["Final", this.TmpVector]), this.TmpVector.X = MathUtils_1.MathUtils.Clamp(this.TmpVector.X, -1, 1), this.TmpVector.Y = MathUtils_1.MathUtils.Clamp(this.TmpVector.Y, -1, 1), _.SetAirRotateInput(this.TmpVector))
     }
     UpdateSplineLocationAndDirection() {
-        this.Using3d = 5 === this.ActorComp.VehicleMoveComp.GetMotorSubState();
-        var s = this.CurrentSplineMoveParams.Spline;
-        let h = 0;
-        var e, o, _ = s.GetNumberOfSplinePoints() - 1;
-        if (this.LastTimeKey === BaseSplineMoveComponent_1.INVALID_TIME_KEY || _ < 5) h = this.CurrentSplineMoveParams.UseSplineGravity || this.Using3d ? s.D_FindInputKeyClosestToWorldLocation(this.ActorComp.ActorLocationProxy.ToUeVector()) : s.D_FindInputKeyClosestToWorldLocationInGravity(this.ActorComp.ActorLocationProxy.ToUeVector(), this.ActorComp.ActorGravityDirectProxy.ToUeVectorOld(), this.CurrentSplineMoveParams.LayerVerticalLimit), this.IsDebug && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "MotorSplineMove Start", ["ActorLocation", this.ActorComp?.ActorLocationProxy], ["timeKey", h]);
-        else {
-            let t = this.LastTimeKey,
-                i = this.LastTimeKey;
-            i = this.IsPositiveMoving ? (t = this.LastTimeKey - 1, this.LastTimeKey + 3) : (t = this.LastTimeKey - 3, this.LastTimeKey + 1), h = s.IsClosedLoop() ? t < 0 ? (o = s.D_FindInputKeyClosestToWorldLocationInRange(this.ActorComp.ActorLocation, t + _, _), e = s.D_FindInputKeyClosestToWorldLocationInRange(this.ActorComp.ActorLocation, 0, i), this.TmpVector.FromUeVector(s.D_GetLocationAtSplineInputKey(o, 1)), this.TmpVector1.FromUeVector(s.D_GetLocationAtSplineInputKey(e, 1)), Vector_1.Vector.DistSquared(this.ActorComp.ActorLocationProxy, this.TmpVector) < Vector_1.Vector.DistSquared(this.ActorComp.ActorLocationProxy, this.TmpVector1) ? o : e) : i > _ ? (o = s.D_FindInputKeyClosestToWorldLocationInRange(this.ActorComp.ActorLocation, 0, i - _), e = s.D_FindInputKeyClosestToWorldLocationInRange(this.ActorComp.ActorLocation, t, _), this.TmpVector.FromUeVector(s.D_GetLocationAtSplineInputKey(o, 1)), this.TmpVector1.FromUeVector(s.D_GetLocationAtSplineInputKey(e, 1)), Vector_1.Vector.DistSquared(this.ActorComp.ActorLocationProxy, this.TmpVector) < Vector_1.Vector.DistSquared(this.ActorComp.ActorLocationProxy, this.TmpVector1) ? o : e) : s.D_FindInputKeyClosestToWorldLocationInRange(this.ActorComp.ActorLocation, t, i) : s.D_FindInputKeyClosestToWorldLocationInRange(this.ActorComp.ActorLocation, t, i), this.IsDebug && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "MotorSplineMove Update", ["LastSplineLocation", this.LastSplineLocation], ["LastTimeKey", this.LastTimeKey], ["ActorLocation", this.ActorComp?.ActorLocationProxy], ["timeKey", h], ["Points", s.GetNumberOfSplinePoints()])
-        }
-        this.SplineTimeKey = h, this.SplineLocation.FromUeVector(s.D_GetLocationAtSplineInputKey(h, 1)), this.SplineDirection.DeepCopy(s.GetDirectionAtSplineInputKey(h, 1)), this.CurrentSplineMoveParams.OnlyForward || this.CurrentSplineMoveParams.OnlyPositiveMove ? this.IsPositiveMoving = !0 : (_ = this.ActorComp.ActorForwardProxy, o = this.SplineDirection.DotProduct(_), this.IsPositiveMoving = 0 <= o), this.IsPlannerMove() && GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.ActorComp, this.SplineDirection), this.SplineDirection.Normalize(), this.ActorComp.ActorGravityDirectProxy.UnaryNegation(this.TmpVector), this.IsPositiveMoving ? this.TmpVector1.DeepCopy(this.SplineDirection) : this.SplineDirection.UnaryNegation(this.TmpVector1), this.Using3d ? MathUtils_1.MathUtils.LookRotationForwardFirst(this.TmpVector1, this.TmpVector, this.SplineQuat) : MathUtils_1.MathUtils.LookRotationUpFirst(this.TmpVector1, this.TmpVector, this.SplineQuat), this.CurrentSplineMoveParams.UpdateParamsByTimeKey(this.SplineTimeKey)
+        this.ckp.Start(), this.Using3d = 5 === this.ActorComp.VehicleMoveComp.GetMotorSubState();
+        var t = this.CurrentSplineMoveParams.Spline,
+            i = this.CurrentSplineMoveParams.MaxOffsetDist,
+            i = MathUtils_1.MathUtils.Clamp(2 * i, PARTITION_SEARCH_RADIUS_MIN, PARTITION_SEARCH_RADIUS_MAX);
+        let s = this.dkp(t, i);
+        s < 0 && (s = this.dkp(t, PARTITION_SEARCH_RADIUS_MAX)), this.IsDebug && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 104, "MotorSplineMove Update (Partition)", ["ActorLocation", this.ActorComp?.ActorLocationProxy], ["timeKey", s], ["SearchRadius", i], ["Using3d", this.Using3d]), this.SplineTimeKey = s, this.SplineLocation.FromUeVector(t.D_GetLocationAtSplineInputKey(s, 1)), this.SplineDirection.DeepCopy(t.GetDirectionAtSplineInputKey(s, 1)), this.CurrentSplineMoveParams.OnlyForward || this.CurrentSplineMoveParams.OnlyPositiveMove ? this.IsPositiveMoving = !0 : (i = this.ActorComp.ActorForwardProxy, t = this.SplineDirection.DotProduct(i), this.IsPositiveMoving = 0 <= t), this.IsPlannerMove() && GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.ActorComp, this.SplineDirection), this.SplineDirection.Normalize(), this.ActorComp.ActorGravityDirectProxy.UnaryNegation(this.TmpVector), this.IsPositiveMoving ? this.TmpVector1.DeepCopy(this.SplineDirection) : this.SplineDirection.UnaryNegation(this.TmpVector1), this.Using3d ? MathUtils_1.MathUtils.LookRotationForwardFirst(this.TmpVector1, this.TmpVector, this.SplineQuat) : MathUtils_1.MathUtils.LookRotationUpFirst(this.TmpVector1, this.TmpVector, this.SplineQuat), this.CurrentSplineMoveParams.UpdateParamsByTimeKey(this.SplineTimeKey), this.ckp.Stop()
+    }
+    dkp(t, i) {
+        return this.CurrentSplineMoveParams.UseSplineGravity || this.Using3d ? t.D_FindInputKeyClosestToWorldLocationByPartition(this.ActorComp.ActorLocationProxy.ToUeVector(), i) : t.D_FindInputKeyClosestToWorldLocationByPartitionInGravity(this.ActorComp.ActorLocationProxy.ToUeVector(), this.ActorComp.ActorGravityDirectProxy.ToUeVectorOld(), i, this.CurrentSplineMoveParams.LayerVerticalLimit)
     }
     DYm(t = ROAD_BLOCK_DETECT_DIS) {
         let i = t;

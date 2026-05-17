@@ -7,7 +7,7 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../../../../Ui/Base/UiPanelBase");
 class PinballPlotSelectionItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.RSC = () => {
+        super(...arguments), this.Pe = void 0, this.CTC = () => {
             this.Pe && this.Pe.OptionDelegate(this.Pe.OptionIndex)
         }
     }
@@ -16,7 +16,7 @@ class PinballPlotSelectionItem extends UiPanelBase_1.UiPanelBase {
             [0, UE.UIButtonComponent],
             [1, UE.UIText]
         ], this.BtnBindInfo = [
-            [0, this.RSC]
+            [0, this.CTC]
         ]
     }
     Refresh(e) {

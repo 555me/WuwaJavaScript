@@ -10,8 +10,7 @@ var __decorate = this && this.__decorate || function(e, r, t, o) {
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.TeleportStreamingHelper = void 0;
-const puerts_1 = require("puerts"),
-    UE = require("ue"),
+const UE = require("ue"),
     Log_1 = require("../../../Core/Common/Log"),
     ResourceSystem_1 = require("../../../Core/Resource/ResourceSystem"),
     TimerSystem_1 = require("../../../Core/Timer/TimerSystem"),
@@ -38,7 +37,7 @@ class TeleportStreamingHelper extends TeleportContextHolder_1.TeleportContextHol
     zQs(e, r) {
         const t = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.WorldPartitionSubsystem.StaticClass()),
             o = (t.SetStreamingEnable(!0), this.$ml = 0, TimerSystem_1.GameplayTimerSystem.Forever(() => {
-                ModelManager_1.ModelManager.GameModeModel.StreamingSource?.IsValid() && (t && e.IsStreamingCompletedForLayers(void 0, !1, ResourceSystem_1.STREAMING_SOURCE_RADIUS, !1, void 0, !1) ? (TimerSystem_1.GameplayTimerSystem.Remove(o), r.SetResult(!0)) : this.Xml(e, ResourceSystem_1.CHECK_STREAMING_INTERVAL))
+                ModelManager_1.ModelManager.GameModeModel.StreamingSource?.IsValid() && (t && e.IsStreamingCompletedForLayers2(void 0, !1, ResourceSystem_1.STREAMING_SOURCE_RADIUS, !1, void 0, !1) ? (TimerSystem_1.GameplayTimerSystem.Remove(o), r.SetResult(!0)) : this.Xml(e, ResourceSystem_1.CHECK_STREAMING_INTERVAL))
             }, ResourceSystem_1.CHECK_STREAMING_INTERVAL));
         return o
     }
@@ -48,20 +47,15 @@ class TeleportStreamingHelper extends TeleportContextHolder_1.TeleportContextHol
             if (!e) {
                 r = UE.NewArray(UE.BuiltinName);
                 let e = ControllerHolder_1.ControllerHolder.WorldController.EnvironmentInfoUpdate(this.TeleportContext.TargetPosition, !0, !0);
-                if (e) {
-                    var t = (0, puerts_1.$ref)(void 0);
-                    UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldPartitionDataLayerNameByLabel(GlobalData_1.GlobalData.World, e, t), r.Add((0, puerts_1.$unref)(t))
-                } else
-                    for (const l of WorldDefine_1.dataLayerRuntimeHLOD) {
-                        var o = (0, puerts_1.$ref)(void 0);
-                        e = FNameUtil_1.FNameUtil.GetDynamicFName(l), UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldPartitionDataLayerNameByLabel(GlobalData_1.GlobalData.World, e, o), r.Add((0, puerts_1.$unref)(o))
-                    }
+                if (e) r.Add(e);
+                else
+                    for (const i of WorldDefine_1.dataLayerRuntimeHLOD)(e = FNameUtil_1.FNameUtil.GetDynamicFName(i)) && r.Add(e);
                 ControllerHolder_1.ControllerHolder.GameModeController.AppendAllBaseDatalayers(r)
             }
             var t = e ? ModelManager_1.ModelManager.GameModeModel.VoxelStreamingSource : ModelManager_1.ModelManager.GameModeModel.StreamingSource,
-                i = e ? this.TeleportContext.VoxelStreamingCompleted : this.TeleportContext.StreamingCompleted,
+                o = e ? this.TeleportContext.VoxelStreamingCompleted : this.TeleportContext.StreamingCompleted,
                 t = t.GetComponentByClass(UE.WorldPartitionStreamingSourceComponent.StaticClass());
-            this.TeleportContext.CheckStreamingCompletedTimerId = this.ZQs(t, i, r, !e), await i.Promise, this.TeleportContext.CheckStreamingCompletedTimerId = void 0
+            this.TeleportContext.CheckStreamingCompletedTimerId = this.ZQs(t, o, r, !e), await o.Promise, this.TeleportContext.CheckStreamingCompletedTimerId = void 0
         } else(e ? this.TeleportContext.VoxelStreamingCompleted : this.TeleportContext.StreamingCompleted).SetResult(!0)
     }
     ZQs(r, t, o, i = !1) {
@@ -77,12 +71,12 @@ class TeleportStreamingHelper extends TeleportContextHolder_1.TeleportContextHol
             };
             if (l) {
                 if (!a) {
-                    const t = r.IsStreamingCompletedForLayers(o, !1, ResourceSystem_1.STREAMING_SOURCE_RADIUS, !1, void 0, !1);
+                    const t = r.IsStreamingCompletedForLayers2(o, !1, ResourceSystem_1.STREAMING_SOURCE_RADIUS, !1, void 0, !1);
                     if (!t) return void e();
                     (a = i) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 60, "传送:检测场景物理体(开始)")
                 }
                 if (a) {
-                    const t = r.IsStreamingCompletedForLayers(o, !1, ResourceSystem_1.STREAMING_SOURCE_RADIUS, !1, void 0, !0);
+                    const t = r.IsStreamingCompletedForLayers2(o, !1, ResourceSystem_1.STREAMING_SOURCE_RADIUS, !1, void 0, !0);
                     if (!t) return void e();
                     Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 60, "传送:检测场景物理体(完成)")
                 }

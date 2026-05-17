@@ -39,5 +39,5 @@ let VehicleFrozenComponent = class VehicleFrozenComponent extends MonsterFrozenC
         0 < this.FrozenLockSet.size || (this.VehiclePerformComponent?.Driver)?.GetComponent(18)?.IsFrozen() ? this.SetFrozen(!0) : this.SetFrozen(!1)
     }
 };
-VehicleFrozenComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(349)], VehicleFrozenComponent), exports.VehicleFrozenComponent = VehicleFrozenComponent;
+VehicleFrozenComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(350)], VehicleFrozenComponent), exports.VehicleFrozenComponent = VehicleFrozenComponent;
 //# sourceMappingURL=VehicleFrozenComponent.js.map

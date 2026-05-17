@@ -180,8 +180,7 @@ Object.defineProperty(exports, "__esModule", {
     "载具辅助机攻击": "载具辅助机攻击",
     "飞讯": "飞讯",
     "弹珠挡板": "弹珠挡板",
-    "弹珠冲刺": "弹珠冲刺",
-    "全量点击继续": "全量点击继续"
+    "弹珠冲刺": "弹珠冲刺"
 }, exports.axisMappings = {
     LookUp: "LookUp",
     LookUpRate: "LookUpRate",
@@ -228,7 +227,8 @@ Object.defineProperty(exports, "__esModule", {
     TrapDefenseZoom: "TrapDefenseZoom",
     MotorMoveForward: "MotorMoveForward",
     MotorMoveRight: "MotorMoveRight",
-    MotorSoarMoveForward: "MotorSoarMoveForward"
+    MotorSoarMoveForward: "MotorSoarMoveForward",
+    UiLookInOut: "UiLookInOut"
 }, exports.touchIdMappings = {
     Touch1: 0,
     Touch2: 1,

@@ -463,7 +463,8 @@ class KuroEffectSystem {
         return (0 < i.LoopTime || i.NeedDisableWithActor) && (e && (t = e.GetOwner(), o = t?.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass())), o = o || n?.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass())), o || !i.NeedDisableWithActor || (o = r && r !== n ? r.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass()) : o) || (e = r?.GetOwner()) && e !== n && (o = e.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass())), o
     }
     static bmc(e, t, r, i, o) {
-        "DA_Fx_Group_Fuxue" !== o.GetName() && "DA_Fx_Fuxue_Decal01" !== o.GetName() && (t = KuroEffectSystem.Zba(t, r, i, o)) && t.RegisterBodyEffect(e)
+        t = KuroEffectSystem.Zba(t, r, i, o);
+        t && t.RegisterBodyEffect(e)
     }
     static Lmc(e, t, r, i, o) {
         t = KuroEffectSystem.Zba(t, r, i, o);

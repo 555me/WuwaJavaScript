@@ -171,21 +171,21 @@ class GameSettingsManager {
     static Wsc(e) {
         var t, i = GameSettingsDefine_1.function2GameSettings[e].GetCallbackOrGlobalKey,
             i = LocalStorage_1.LocalStorage.GetGlobal(i);
-        void 0 !== i && i < 50 && (t = Math.floor(22.22 + .555 * i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Menu", 64, "[ViewSensitivity]转化视角灵敏度", ["functionId", e], ["value", i], ["newValue", t]), this.$sc.get(e)?.CacheValue(t, 1))
+        void 0 !== i && i < 50 && (t = Math.floor(22.22 + .555 * i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Menu", 64, "[ViewSensitivity]转化视角灵敏度", ["functionId", e], ["value", i], ["newValue", t]), this.$sc.get(e)?.CacheValue(t, 2))
     }
     static Qsc(e, t, i) {
         e = e.get(t);
         void 0 !== e && this.$sc.get(t)?.CacheValue(e, i)
     }
     static Ksc() {
-        this.Xsc(), this.Ysc(), this.zsc(), this.Jsc(), this.MGc(), this.Pr1(), this.q5u(), this.Nfg(), this._pC(), this.EcC(), this.CacheOverrideForRecommendImageQualityRelated()
+        this.Xsc(), this.Ysc(), this.zsc(), this.Jsc(), this.MGc(), this.Pr1(), this.q5u(), this.Nfg(), this.WSC(), this.TfC(), this.CacheOverrideForRecommendImageQualityRelated()
     }
     static Xsc() {
         LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.IsConvertAllViewSensitivity, !1) || (Info_1.Info.IsPcPlatform() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Menu", 64, " [ViewSensitivity]转化Pc视角灵敏度"), this.Wsc(GameSettingsDefine_1.EFunction.HorizontalViewSensitivity), this.Wsc(GameSettingsDefine_1.EFunction.VerticalViewSensitivity), this.Wsc(GameSettingsDefine_1.EFunction.AimHorizontalViewSensitivity), this.Wsc(GameSettingsDefine_1.EFunction.AimVerticalViewSensitivity)), Info_1.Info.IsMobilePlatform() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Menu", 64, "[ViewSensitivity]转化Mobile视角灵敏度"), this.Wsc(GameSettingsDefine_1.EFunction.MobileHorizontalViewSensitivity), this.Wsc(GameSettingsDefine_1.EFunction.MobileVerticalViewSensitivity), this.Wsc(GameSettingsDefine_1.EFunction.MobileAimHorizontalViewSensitivity), this.Wsc(GameSettingsDefine_1.EFunction.MobileAimVerticalViewSensitivity)), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.IsConvertAllViewSensitivity, !0))
     }
     static Ysc() {
         var e = UE.KismetSystemLibrary.GetCommandLine();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 64, "根据命令行判断是否为全屏模式", ["commandLine", e]), e.includes("-windowed") && this.$sc.get(GameSettingsDefine_1.EFunction.DISPLAYMODE)?.CacheValue(1, 1)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 64, "根据命令行判断是否为全屏模式", ["commandLine", e]), e.includes("-windowed") && this.$sc.get(GameSettingsDefine_1.EFunction.DISPLAYMODE)?.CacheValue(1, 2)
     }
     static zsc() {
         var e;
@@ -198,16 +198,16 @@ class GameSettingsManager {
     static Jsc() {
         var e = this.ValidApplyConfigMap.get(GameSettingsDefine_1.EFunction.NVIDIADLSSQUALITY),
             t = this.$sc.get(GameSettingsDefine_1.EFunction.NVIDIADLSSQUALITY);
-        void 0 === e || void 0 === t || (e = e.OptionsDefault, LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.HasRefreshNvidiaDlssQuality)) || (t.CacheValue(e, 1), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.HasRefreshNvidiaDlssQuality, !0))
+        void 0 === e || void 0 === t || (e = e.OptionsDefault, LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.HasRefreshNvidiaDlssQuality)) || (t.CacheValue(e, 2), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.HasRefreshNvidiaDlssQuality, !0))
     }
     static MGc() {
         var e = this.ValidApplyConfigMap.get(GameSettingsDefine_1.EFunction.NVIDIADLSSFG),
             t = this.$sc.get(GameSettingsDefine_1.EFunction.NVIDIADLSSFG);
-        void 0 !== e && void 0 !== t && (e = e.OptionsDefault, GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsDlss3HardwareSchedulingDisabled() ? t.CacheValue(e, 1) : 0 === this.GetCurrentValue(GameSettingsDefine_1.EFunction.NVIDIADLSS, !1) && t.CacheValue(0, 1))
+        void 0 !== e && void 0 !== t && (e = e.OptionsDefault, GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsDlss3HardwareSchedulingDisabled() ? t.CacheValue(e, 2) : 0 === this.GetCurrentValue(GameSettingsDefine_1.EFunction.NVIDIADLSS, !1) && t.CacheValue(0, 2))
     }
     static Zsc() {
         var e, t;
-        ModelManager_1.ModelManager.RecommendQualityModel.IsNeedApply && (t = this.$sc.get(GameSettingsDefine_1.EFunction.IMAGEQUALITY), e = ModelManager_1.ModelManager.RecommendQualityModel.NeedApplyQuality, t?.CacheValue(e, 1), void 0 !== (t = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(e)) && this.Hsc(t, 1), ModelManager_1.ModelManager.RecommendQualityModel.IsNeedApply = !1)
+        ModelManager_1.ModelManager.RecommendQualityModel.IsNeedApply && (t = this.$sc.get(GameSettingsDefine_1.EFunction.IMAGEQUALITY), e = ModelManager_1.ModelManager.RecommendQualityModel.NeedApplyQuality, t?.CacheValue(e, 2), void 0 !== (t = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(e)) && this.Hsc(t, 2), ModelManager_1.ModelManager.RecommendQualityModel.IsNeedApply = !1)
     }
     static CacheOverrideForRecommendImageQualityRelated() {
         let e = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.IsUsingQualityPreset);
@@ -216,7 +216,7 @@ class GameSettingsManager {
             var t = GameSettingsDefine_1.function2GameSettings[e].GetCallbackOrGlobalKey;
             if ("number" == typeof t) return LocalStorage_1.LocalStorage.GetGlobal(t);
             Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 95, "[画质预设刷新] 画质预设判断逻辑不适用当前配置", ["functionId", e])
-        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "[画质预设刷新] 本地未保存是否使用画质预设，比较本地画质与推荐画质是否匹配", ["isMatchRecommendQuality", i]), this.SetIsUsingQualityPreset(i), e = i), e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "[画质预设刷新] 应用推荐画质"), void 0 === (i = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(t)) ? Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 95, "[画质预设刷新] 推荐画质对应的渲染Feature不存在", ["cachedQuality", t]) : this.Hsc(i, 1)))
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "[画质预设刷新] 本地未保存是否使用画质预设，比较本地画质与推荐画质是否匹配", ["isMatchRecommendQuality", i]), this.SetIsUsingQualityPreset(i), e = i), e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "[画质预设刷新] 应用推荐画质"), void 0 === (i = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(t)) ? Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 95, "[画质预设刷新] 推荐画质对应的渲染Feature不存在", ["cachedQuality", t]) : this.Hsc(i, 2)))
     }
     static SetIsUsingQualityPreset(e) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "[画质预设刷新] 设置是否使用画质预设", ["isUsingQualityPreset", e]), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.IsUsingQualityPreset, e)
@@ -226,30 +226,30 @@ class GameSettingsManager {
     }
     static Mud() {
         var e, t = this.$sc.get(GameSettingsDefine_1.EFunction.Vulkan);
-        void 0 !== t && void 0 !== (e = this.GetCurrentValue(GameSettingsDefine_1.EFunction.Vulkan, !1)) && t.CacheValue(e, 1)
+        void 0 !== t && void 0 !== (e = this.GetCurrentValue(GameSettingsDefine_1.EFunction.Vulkan, !1)) && t.CacheValue(e, 2)
     }
     static Pr1() {
         var e = this.ValidApplyConfigMap.get(GameSettingsDefine_1.EFunction.BRIGHTNESS),
             t = this.$sc.get(GameSettingsDefine_1.EFunction.BRIGHTNESS);
-        void 0 === e || void 0 === t || (e = e.OptionsDefault, LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.HasResetBrightness)) || (t.CacheValue(e, 1), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.HasResetBrightness, !0))
+        void 0 === e || void 0 === t || (e = e.OptionsDefault, LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.HasResetBrightness)) || (t.CacheValue(e, 2), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.HasResetBrightness, !0))
     }
     static q5u() {
         var e;
-        UE.KuroStaticLibrary.IsLowMemoryDevice() && void 0 !== (e = this.$sc.get(GameSettingsDefine_1.EFunction.NPCDENSITY)) && e.CacheValue(0, 1)
+        UE.KuroStaticLibrary.IsLowMemoryDevice() && void 0 !== (e = this.$sc.get(GameSettingsDefine_1.EFunction.NPCDENSITY)) && e.CacheValue(0, 2)
     }
     static Nfg() {
         var e;
-        UE.KuroGISystem.CheckWindowsSupportHDR() || void 0 !== (e = this.$sc.get(GameSettingsDefine_1.EFunction.HDR)) && e.CacheValue(0, 1)
+        UE.KuroGISystem.CheckWindowsSupportHDR() || void 0 !== (e = this.$sc.get(GameSettingsDefine_1.EFunction.HDR)) && e.CacheValue(0, 2)
     }
-    static _pC() {
+    static WSC() {
         var e = this.$sc.get(GameSettingsDefine_1.EFunction.MotorIsDynamicJoystick),
             t = this.$sc.get(GameSettingsDefine_1.EFunction.MotorMobileButtonLayout),
             i = this.$sc.get(GameSettingsDefine_1.EFunction.JoystickMode);
-        void 0 !== e && void 0 !== t && void 0 !== i && 1 !== LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.MotorMobileButtonLayout) && void 0 !== (t = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.JoystickMode)) && e.CacheValue(t, 1)
+        void 0 !== e && void 0 !== t && void 0 !== i && 1 !== LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.MotorMobileButtonLayout) && void 0 !== (t = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.JoystickMode)) && e.CacheValue(t, 2)
     }
-    static EcC() {
+    static TfC() {
         var e, t;
-        Info_1.Info.IsMobilePlatform() && (e = this.ValidApplyConfigMap.get(GameSettingsDefine_1.EFunction.SHADOWQUALITY), t = this.$sc.get(GameSettingsDefine_1.EFunction.SHADOWQUALITY), void 0 === e || void 0 === t || LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.HasResetMobileShadowQuality) || (e.OptionsValue.includes(2) && e.OptionsValue.includes(3) ? (3 === LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.ShadowQuality) && t.CacheValue(2, 1), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.HasResetMobileShadowQuality, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 95, "移动端阴影质量重置逻辑不适用当前配置")))
+        Info_1.Info.IsMobilePlatform() && (e = this.ValidApplyConfigMap.get(GameSettingsDefine_1.EFunction.SHADOWQUALITY), t = this.$sc.get(GameSettingsDefine_1.EFunction.SHADOWQUALITY), void 0 === e || void 0 === t || LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.HasResetMobileShadowQuality) || (e.OptionsValue.includes(2) && e.OptionsValue.includes(3) ? (3 === LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.ShadowQuality) && t.CacheValue(2, 2), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.HasResetMobileShadowQuality, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 95, "移动端阴影质量重置逻辑不适用当前配置")))
     }
     static eac() {
         for (var [t, i] of this.$sc) {
@@ -258,55 +258,72 @@ class GameSettingsManager {
                 n = LocalStorage_1.LocalStorage.GetGlobal(n), t = this.ValidApplyConfigMap.get(t);
                 if (void 0 !== n) {
                     let e = !0;
-                    (e = 2 === t?.SetType ? t.OptionsValue.includes(n) : e) && i.CacheValue(n, 2)
+                    (e = 2 === t?.SetType ? t.OptionsValue.includes(n) : e) && i.CacheValue(n, 3)
                 }
             }
         }
     }
+    static RefreshLoginOverrideCache() {
+        for (var [t, i] of this.$sc) {
+            var n = GameSettingsDefine_1.function2GameSettings[t].GetCallbackOrGlobalKey;
+            if ("number" == typeof n) {
+                n = LocalStorage_1.LocalStorage.GetGlobal(n), t = this.ValidApplyConfigMap.get(t);
+                if (void 0 !== n) {
+                    let e = !0;
+                    (e = 2 === t?.SetType ? t.OptionsValue.includes(n) : e) && i.RefreshCacheValue(n, 1)
+                }
+            }
+        }
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "已刷新LoginOverride")
+    }
+    static OverrideLoginCacheValue(e, t) {
+        e = this.$sc.get(e);
+        e && e.RefreshCacheValue(t, 1)
+    }
     static tac() {
         var e = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.TextLanguage);
-        void 0 !== e && this.$sc.get(GameSettingsDefine_1.EFunction.TEXTLANGUAGE)?.CacheValue(e, 3), void 0 !== (e = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.VoiceLanguage)) && this.$sc.get(GameSettingsDefine_1.EFunction.VOICELANGUAGE)?.CacheValue(e, 3)
+        void 0 !== e && this.$sc.get(GameSettingsDefine_1.EFunction.TEXTLANGUAGE)?.CacheValue(e, 4), void 0 !== (e = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.VoiceLanguage)) && this.$sc.get(GameSettingsDefine_1.EFunction.VOICELANGUAGE)?.CacheValue(e, 4)
     }
     static iac() {
         var e = LauncherGameSettingLib_1.LauncherGameSettingLib.LoadPlayMenuInfo();
-        void 0 !== e && (this.Qsc(e, GameSettingsDefine_1.EFunction.MASTERVOLUMEFUNCTION, 4), this.Qsc(e, GameSettingsDefine_1.EFunction.VOICEVOLUMEFUNCTION, 4), this.Qsc(e, GameSettingsDefine_1.EFunction.MUSICVOLUMEFUNCTION, 4), this.Qsc(e, GameSettingsDefine_1.EFunction.SFXVOLUMEFUNCTION, 4), this.Qsc(e, GameSettingsDefine_1.EFunction.AMBVOLUMEFUNCTION, 4), this.Qsc(e, GameSettingsDefine_1.EFunction.UIVOLUMEFUNCTION, 4), void 0 !== (e = this.GetCurrentValue(GameSettingsDefine_1.EFunction.HIGHESTFPS))) && 10 < e && this.$sc.get(GameSettingsDefine_1.EFunction.HIGHESTFPS)?.CacheValue(GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetFrameIndexByList(e), 4)
+        void 0 !== e && (this.Qsc(e, GameSettingsDefine_1.EFunction.MASTERVOLUMEFUNCTION, 5), this.Qsc(e, GameSettingsDefine_1.EFunction.VOICEVOLUMEFUNCTION, 5), this.Qsc(e, GameSettingsDefine_1.EFunction.MUSICVOLUMEFUNCTION, 5), this.Qsc(e, GameSettingsDefine_1.EFunction.SFXVOLUMEFUNCTION, 5), this.Qsc(e, GameSettingsDefine_1.EFunction.AMBVOLUMEFUNCTION, 5), this.Qsc(e, GameSettingsDefine_1.EFunction.UIVOLUMEFUNCTION, 5), void 0 !== (e = this.GetCurrentValue(GameSettingsDefine_1.EFunction.HIGHESTFPS))) && 10 < e && this.$sc.get(GameSettingsDefine_1.EFunction.HIGHESTFPS)?.CacheValue(GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetFrameIndexByList(e), 5)
     }
     static rac() {
         var e, t, i = new Map,
             n = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.GameQualitySetting),
             n = (void 0 !== n && (i.set(GameSettingsDefine_1.EFunction.IMAGEQUALITY, n.KeyQualityLevel), i.set(GameSettingsDefine_1.EFunction.DISPLAYMODE, n.KeyPcWindowMode), i.set(GameSettingsDefine_1.EFunction.BRIGHTNESS, n.KeyBrightness), i.set(GameSettingsDefine_1.EFunction.FSR, n.KeyFsrEnable), i.set(GameSettingsDefine_1.EFunction.XESS, n.KeyXessEnable ?? 1), i.set(GameSettingsDefine_1.EFunction.XESS_QUALITY, n.KeyXessQuality ?? 2), i.set(GameSettingsDefine_1.EFunction.METALFX, n.KeyMetalFxEnable), i.set(GameSettingsDefine_1.EFunction.IRX, n.KeyIrxEnable ?? 1), i.set(GameSettingsDefine_1.EFunction.HorizontalViewSensitivity, n.HorizontalViewSensitivity), i.set(GameSettingsDefine_1.EFunction.VerticalViewSensitivity, n.VerticalViewSensitivity), i.set(GameSettingsDefine_1.EFunction.AimHorizontalViewSensitivity, n.AimHorizontalViewSensitivity), i.set(GameSettingsDefine_1.EFunction.AimVerticalViewSensitivity, n.AimVerticalViewSensitivity), i.set(GameSettingsDefine_1.EFunction.MobileHorizontalViewSensitivity, n.MobileHorizontalViewSensitivity), i.set(GameSettingsDefine_1.EFunction.MobileVerticalViewSensitivity, n.MobileVerticalViewSensitivity), i.set(GameSettingsDefine_1.EFunction.MobileAimHorizontalViewSensitivity, n.MobileAimHorizontalViewSensitivity), i.set(GameSettingsDefine_1.EFunction.MobileAimVerticalViewSensitivity, n.MobileAimVerticalViewSensitivity), i.set(GameSettingsDefine_1.EFunction.CommonSpringArmLength, n.CommonSpringArmLength), i.set(GameSettingsDefine_1.EFunction.FightSpringArmLength, n.FightSpringArmLength), i.set(GameSettingsDefine_1.EFunction.ResetFocusEnable, n.IsResetFocusEnable), i.set(GameSettingsDefine_1.EFunction.IsSidestepCameraEnable, n.IsSidestepCameraEnable), i.set(GameSettingsDefine_1.EFunction.IsSoftLockCameraEnable, n.IsSoftLockCameraEnable), i.set(GameSettingsDefine_1.EFunction.JoystickShakeStrength, n.JoystickShakeStrength), i.set(GameSettingsDefine_1.EFunction.JoystickShakeType, n.JoystickShakeType), i.set(GameSettingsDefine_1.EFunction.JoystickMode, n.JoystickMode), i.set(GameSettingsDefine_1.EFunction.SkillButtonMode, n.IsAutoSwitchSkillButtonMode), i.set(GameSettingsDefine_1.EFunction.AimAssist, n.AimAssistEnable), i.set(GameSettingsDefine_1.EFunction.HorizontalViewRevert, n.HorizontalViewRevert), i.set(GameSettingsDefine_1.EFunction.VerticalViewRevert, n.VerticalViewRevert), i.set(GameSettingsDefine_1.EFunction.WalkOrRunRate, n.WalkOrRunRate), i.set(GameSettingsDefine_1.EFunction.CameraShakeStrength, LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.CameraShakeStrength))), LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.MenuData));
         void 0 !== n && (i.set(GameSettingsDefine_1.EFunction.CameraShakeStrength, n.get(GameSettingsDefine_1.EFunction.CameraShakeStrength)), i.set(GameSettingsDefine_1.EFunction.MASTERVOLUMEFUNCTION, n.get(GameSettingsDefine_1.EFunction.MASTERVOLUMEFUNCTION)), i.set(GameSettingsDefine_1.EFunction.VOICEVOLUMEFUNCTION, n.get(GameSettingsDefine_1.EFunction.VOICEVOLUMEFUNCTION)), i.set(GameSettingsDefine_1.EFunction.MUSICVOLUMEFUNCTION, n.get(GameSettingsDefine_1.EFunction.MUSICVOLUMEFUNCTION)), i.set(GameSettingsDefine_1.EFunction.SFXVOLUMEFUNCTION, n.get(GameSettingsDefine_1.EFunction.SFXVOLUMEFUNCTION)), i.set(GameSettingsDefine_1.EFunction.AMBVOLUMEFUNCTION, n.get(GameSettingsDefine_1.EFunction.AMBVOLUMEFUNCTION)), i.set(GameSettingsDefine_1.EFunction.UIVOLUMEFUNCTION, n.get(GameSettingsDefine_1.EFunction.UIVOLUMEFUNCTION)), i.set(GameSettingsDefine_1.EFunction.RESOLUTION, n.get(GameSettingsDefine_1.EFunction.RESOLUTION)), i.set(GameSettingsDefine_1.EFunction.TEXTLANGUAGE, n.get(GameSettingsDefine_1.EFunction.TEXTLANGUAGE)), i.set(GameSettingsDefine_1.EFunction.VOICELANGUAGE, n.get(GameSettingsDefine_1.EFunction.VOICELANGUAGE)), i.set(GameSettingsDefine_1.EFunction.ADVICESETTING, n.get(GameSettingsDefine_1.EFunction.ADVICESETTING)), i.set(GameSettingsDefine_1.EFunction.GENDERSETTING, n.get(GameSettingsDefine_1.EFunction.GENDERSETTING)));
-        for ([e, t] of i) void 0 !== t && this.$sc.get(e)?.CacheValue(t, 5)
+        for ([e, t] of i) void 0 !== t && this.$sc.get(e)?.CacheValue(t, 6)
     }
     static oac() {
         var e = LauncherGameSettingLib_1.LauncherGameSettingLib.LoadPlayMenuInfo();
-        void 0 !== e && (this.Qsc(e, GameSettingsDefine_1.EFunction.CameraShakeStrength, 6), this.Qsc(e, GameSettingsDefine_1.EFunction.MASTERVOLUMEFUNCTION, 6), this.Qsc(e, GameSettingsDefine_1.EFunction.VOICEVOLUMEFUNCTION, 6), this.Qsc(e, GameSettingsDefine_1.EFunction.MUSICVOLUMEFUNCTION, 6), this.Qsc(e, GameSettingsDefine_1.EFunction.SFXVOLUMEFUNCTION, 6), this.Qsc(e, GameSettingsDefine_1.EFunction.AMBVOLUMEFUNCTION, 6), this.Qsc(e, GameSettingsDefine_1.EFunction.UIVOLUMEFUNCTION, 6), this.Qsc(e, GameSettingsDefine_1.EFunction.RESOLUTION, 6), this.Qsc(e, GameSettingsDefine_1.EFunction.TEXTLANGUAGE, 6), this.Qsc(e, GameSettingsDefine_1.EFunction.VOICELANGUAGE, 6), this.Qsc(e, GameSettingsDefine_1.EFunction.ADVICESETTING, 6), this.Qsc(e, GameSettingsDefine_1.EFunction.GENDERSETTING, 6))
+        void 0 !== e && (this.Qsc(e, GameSettingsDefine_1.EFunction.CameraShakeStrength, 7), this.Qsc(e, GameSettingsDefine_1.EFunction.MASTERVOLUMEFUNCTION, 7), this.Qsc(e, GameSettingsDefine_1.EFunction.VOICEVOLUMEFUNCTION, 7), this.Qsc(e, GameSettingsDefine_1.EFunction.MUSICVOLUMEFUNCTION, 7), this.Qsc(e, GameSettingsDefine_1.EFunction.SFXVOLUMEFUNCTION, 7), this.Qsc(e, GameSettingsDefine_1.EFunction.AMBVOLUMEFUNCTION, 7), this.Qsc(e, GameSettingsDefine_1.EFunction.UIVOLUMEFUNCTION, 7), this.Qsc(e, GameSettingsDefine_1.EFunction.RESOLUTION, 7), this.Qsc(e, GameSettingsDefine_1.EFunction.TEXTLANGUAGE, 7), this.Qsc(e, GameSettingsDefine_1.EFunction.VOICELANGUAGE, 7), this.Qsc(e, GameSettingsDefine_1.EFunction.ADVICESETTING, 7), this.Qsc(e, GameSettingsDefine_1.EFunction.GENDERSETTING, 7))
     }
     static nac() {
         var e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDefaultDeviceRenderFeature();
-        void 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 64, "当前机型没有设置默认画质", ["当前机型", GameSettingsDeviceRender_1.GameSettingsDeviceRender.DeviceType]) : this.Hsc(e, 8)
+        void 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 64, "当前机型没有设置默认画质", ["当前机型", GameSettingsDeviceRender_1.GameSettingsDeviceRender.DeviceType]) : this.Hsc(e, 9)
     }
     static LJd() {
-        void 0 !== GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDefaultDeviceRenderFeature() && this.$sc.get(GameSettingsDefine_1.EFunction.RayTracing)?.CacheValue(0, 7)
+        void 0 !== GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDefaultDeviceRenderFeature() && this.$sc.get(GameSettingsDefine_1.EFunction.RayTracing)?.CacheValue(0, 8)
     }
     static sac() {
-        this.$sc.get(GameSettingsDefine_1.EFunction.KeyboardLockEnemyMode)?.CacheValue(1, 9), this.$sc.get(GameSettingsDefine_1.EFunction.GamepadLockEnemyMode)?.CacheValue(1, 9), this.$sc.get(GameSettingsDefine_1.EFunction.VegetationDither)?.CacheValue(GameSettingsDeviceRender_1.GameSettingsDeviceRender.ShouldOverrideVegetationDitherDefaultValue() ? 0 : this.ValidApplyConfigMap.get(GameSettingsDefine_1.EFunction.VegetationDither)?.OptionsDefault ?? 0, 9)
+        this.$sc.get(GameSettingsDefine_1.EFunction.KeyboardLockEnemyMode)?.CacheValue(1, 10), this.$sc.get(GameSettingsDefine_1.EFunction.GamepadLockEnemyMode)?.CacheValue(1, 10), this.$sc.get(GameSettingsDefine_1.EFunction.VegetationDither)?.CacheValue(GameSettingsDeviceRender_1.GameSettingsDeviceRender.ShouldOverrideVegetationDitherDefaultValue() ? 0 : this.ValidApplyConfigMap.get(GameSettingsDefine_1.EFunction.VegetationDither)?.OptionsDefault ?? 0, 10)
     }
     static aac() {
         var e = UE.GameUserSettings.GetGameUserSettings(),
             t = void 0 === e ? GameSettingsDefine_1.WINDOWS_RESOLUTION_INDEX : GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetResolutionIndexByList(e.GetScreenResolution()),
-            t = (this.$sc.get(GameSettingsDefine_1.EFunction.RESOLUTION)?.CacheValue(t, 11), e?.GetFullscreenMode());
+            t = (this.$sc.get(GameSettingsDefine_1.EFunction.RESOLUTION)?.CacheValue(t, 12), e?.GetFullscreenMode());
         if (void 0 !== t) switch (t) {
             case 0:
             case 1:
-                this.$sc.get(GameSettingsDefine_1.EFunction.DISPLAYMODE)?.CacheValue(0, 11);
+                this.$sc.get(GameSettingsDefine_1.EFunction.DISPLAYMODE)?.CacheValue(0, 12);
                 break;
             case 2:
-                this.$sc.get(GameSettingsDefine_1.EFunction.DISPLAYMODE)?.CacheValue(1, 11)
+                this.$sc.get(GameSettingsDefine_1.EFunction.DISPLAYMODE)?.CacheValue(1, 12)
         }
         LanguageSystem_1.LanguageSystem.FirstTimeSetLanguage(GlobalData_1.GlobalData.World);
         e = this.hac(LanguageSystem_1.LanguageSystem.PackageLanguage), t = this.lac(e);
-        this.$sc.get(GameSettingsDefine_1.EFunction.TEXTLANGUAGE)?.CacheValue(e, 11), this.$sc.get(GameSettingsDefine_1.EFunction.VOICELANGUAGE)?.CacheValue(t, 11), this.$sc.get(GameSettingsDefine_1.EFunction.Vulkan)?.CacheValue(0 < UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.Android.DisableVulkanSupport") ? 0 : 1, 11)
+        this.$sc.get(GameSettingsDefine_1.EFunction.TEXTLANGUAGE)?.CacheValue(e, 12), this.$sc.get(GameSettingsDefine_1.EFunction.VOICELANGUAGE)?.CacheValue(t, 12), this.$sc.get(GameSettingsDefine_1.EFunction.Vulkan)?.CacheValue(0 < UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.Android.DisableVulkanSupport") ? 0 : 1, 12)
     }
     static _ac() {
         for (var [t, i] of this.ValidApplyConfigMap) {
@@ -320,7 +337,7 @@ class GameSettingsManager {
                 case 5:
                     e = i.OptionsDefault
             }
-            void 0 !== e && this.$sc.get(t)?.CacheValue(e, 10)
+            void 0 !== e && this.$sc.get(t)?.CacheValue(e, 11)
         }
     }
     static hac(e) {
@@ -406,23 +423,22 @@ class GameSettingsManager {
         return t ? t.LanguageCode : (Log_1.Log.CheckError() && Log_1.Log.Error("Menu", 10, "LanguageSystem 未定义此语种", ["非法值", e]), CommonDefine_1.ENGLISH_ISO639_1)
     }
     static CheckIsMatchQualityRecommend(e, t) {
-        var i, n, a = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(e);
-        if (void 0 === a) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 95, "[画质预设刷新] 当前机型未配置该画质等级，按未匹配预设处理", ["quality", e], ["deviceType", GameSettingsDeviceRender_1.GameSettingsDeviceRender.DeviceType]), !1;
-        for ([i, n] of GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetOtherChangedValue(a))
+        var i, n, e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(e);
+        for ([i, n] of GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetOtherChangedValue(e))
             if ((i !== GameSettingsDefine_1.EFunction.MOBILERESOLUTION || Info_1.Info.IsMobilePlatform()) && (i !== GameSettingsDefine_1.EFunction.PCVSYNC || Info_1.Info.IsPcOrGamepadPlatform()) && !(i === GameSettingsDefine_1.EFunction.VOLUMEFOG && Info_1.Info.IsMacPlatform() || i === GameSettingsDefine_1.EFunction.NPCDENSITY && UE.KuroStaticLibrary.IsLowMemoryDevice() || i === GameSettingsDefine_1.EFunction.RayTracing || i === GameSettingsDefine_1.EFunction.AnisoLevel))
                 if (i === GameSettingsDefine_1.EFunction.SUPERRESOLUTION) {
                     if (Info_1.Info.IsWindowsPlatform()) {
-                        var s = GameSettingsDefine_1.EFunction.SUPERRESOLUTION,
-                            r = GameSettingsDefine_1.EFunction.SUPERRESOLUTION,
-                            o = n,
-                            g = ([s, r, o] = GameSettingsDeviceRender_1.GameSettingsDeviceRender.MapSuperResolutionRecommendValue(s, r, o), t(s) ?? 0);
-                        if (0 === g) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "画质相关项被手动修改过：未开启超级分辨率", ["superResolutionId", s]), !1;
-                        g = t(r) ?? 0;
-                        if (o !== g) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "画质相关项被手动修改过：超级分辨率质量档位", ["superResolutionId", s], ["qualityId", r], ["target value", o], ["current value", g]), !1
+                        var a = GameSettingsDefine_1.EFunction.SUPERRESOLUTION,
+                            s = GameSettingsDefine_1.EFunction.SUPERRESOLUTION,
+                            r = n,
+                            o = ([a, s, r] = GameSettingsDeviceRender_1.GameSettingsDeviceRender.MapSuperResolutionRecommendValue(a, s, r), t(a) ?? 0);
+                        if (0 === o) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "画质相关项被手动修改过：未开启超级分辨率", ["superResolutionId", a]), !1;
+                        o = t(s) ?? 0;
+                        if (r !== o) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "画质相关项被手动修改过：超级分辨率质量档位", ["superResolutionId", a], ["qualityId", s], ["target value", r], ["current value", o]), !1
                     }
                 } else {
-                    s = t(i);
-                    if (void 0 !== s && n !== s) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "画质相关项被手动修改过", ["functionId", i], ["target value", n]), !1
+                    a = t(i);
+                    if (void 0 !== a && n !== a) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "画质相关项被手动修改过", ["functionId", i], ["target value", n]), !1
                 } return !0
     }
 }(exports.GameSettingsManager = GameSettingsManager).$sc = new Map, GameSettingsManager.Fsc = void 0;

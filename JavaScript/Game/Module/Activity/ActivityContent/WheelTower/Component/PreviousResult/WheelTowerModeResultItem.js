@@ -44,11 +44,11 @@ class WheelTowerModeResultItem extends GridProxyAbstract_1.GridProxyAbstract {
             r = (this.SetTextureByPath(s, this.GetTexture(0)), o ? ENDLESS_TITLE_DECORATION : NORMAL_TITLE_DECORATION);
         this.SetTextureByPath(r, this.GetTexture(2)), this.GetSprite(3)?.SetChangeColor(o, this.GetSprite(3).changeColor);
         let a = 0;
-        e.vuC.forEach(e => {
+        e.mmC.forEach(e => {
             a += e.SMs
         }), this.GetText(4)?.SetText(a.toString());
         s = ModelManager_1.ModelManager.WheelTowerModel.GetTotalScoreLevel(a, o, e.gG_), r = ConfigManager_1.ConfigManager.WheelTowerConfig.GetScoreLevelConfigById(s);
-        this.SetTextureByPath(r.Icon, this.GetTexture(10)), this.GetTexture(9)?.SetColor(UE.Color.FromHex(r.BgColor)), this.GetSprite(5)?.SetColor(UE.Color.FromHex(r.SquareColor)), this.GetSprite(6)?.SetColor(UE.Color.FromHex(r.SquareColor)), this.GetSprite(7)?.SetColor(UE.Color.FromHex(r.SquareColor)), this.GetSprite(8)?.SetColor(UE.Color.FromHex(r.SquareColor)), await this.jSn.RefreshByDataAsync(e.vuC)
+        this.SetTextureByPath(r.Icon, this.GetTexture(10)), this.GetTexture(9)?.SetColor(UE.Color.FromHex(r.BgColor)), this.GetSprite(5)?.SetColor(UE.Color.FromHex(r.SquareColor)), this.GetSprite(6)?.SetColor(UE.Color.FromHex(r.SquareColor)), this.GetSprite(7)?.SetColor(UE.Color.FromHex(r.SquareColor)), this.GetSprite(8)?.SetColor(UE.Color.FromHex(r.SquareColor)), await this.jSn.RefreshByDataAsync(e.mmC)
     }
 }
 exports.WheelTowerModeResultItem = WheelTowerModeResultItem;

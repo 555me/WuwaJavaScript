@@ -50,8 +50,8 @@ class PinballPermanentRewardView extends UiTickViewBase_1.UiTickViewBase {
             e === this.CNe.Id && this.Ooh()
         }, this.VOe = () => {
             var e = new PinballTaskItem;
-            return e.OnTaskRewardClick = this.BNC, e
-        }, this.BNC = e => {
+            return e.OnTaskRewardClick = this.u6C, e
+        }, this.u6C = e => {
             var i = new UiAsyncTask_1.UiAsyncTask("PinballPermanentRewardView.RequestTaskReward", async () => {
                 var e = this.CNe.GetClaimablePermanentTaskIdList();
                 await ActivityControllerHolder_1.ActivityControllerHolder.PinballController.RequestTaskRewardByTaskIds(this.CNe, e), this.Ooh()

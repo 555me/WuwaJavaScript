@@ -42,14 +42,14 @@ class ActivityInviteNewbieController extends ActivityControllerBase_1.ActivityCo
         return !1
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(27900, this.g5c)
+        Net_1.Net.Register(21990, this.g5c)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(27900)
+        Net_1.Net.UnRegister(21990)
     }
     yuf() {
         var e = new Protocol_1.Aki.Protocol.U1f;
-        Net_1.Net.Call(15151, e, e => {})
+        Net_1.Net.Call(16100, e, e => {})
     }
     mIi() {
         let e = void 0;

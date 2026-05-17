@@ -184,7 +184,7 @@ class AutoPilotModel extends ModelBase_1.ModelBase {
         if (this.CheckCommonConditions()) {
             var t = this.MapIdToCirclePathMap.get(ModelManager_1.ModelManager.MapModel.CurrentWorldMapConfigId);
             if (t) {
-                var e = this.VehicleEntity?.GetComponent(357);
+                var e = this.VehicleEntity?.GetComponent(358);
                 if (e?.GetIsOnNearestRoadway()) {
                     var i = (e?.GetNearestRoadway())?.Roadway;
                     if (i) {

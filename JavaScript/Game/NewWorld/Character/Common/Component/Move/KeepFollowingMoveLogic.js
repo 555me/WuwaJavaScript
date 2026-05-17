@@ -16,7 +16,6 @@ const UE = require("ue"),
     TraceElementCommon_1 = require("../../../../../../Core/Utils/TraceElementCommon"),
     IComponent_1 = require("../../../../../../UniverseEditor/Interface/IComponent"),
     AiContollerLibrary_1 = require("../../../../../AI/Controller/AiContollerLibrary"),
-    Global_1 = require("../../../../../Global"),
     GlobalData_1 = require("../../../../../GlobalData"),
     ModelManager_1 = require("../../../../../Manager/ModelManager"),
     BattleUiDefine_1 = require("../../../../../Module/BattleUi/BattleUiDefine"),
@@ -108,7 +107,7 @@ class KeepFollowingParams {
 exports.KeepFollowingParams = KeepFollowingParams;
 class KeepFollowingMoveLogic {
     constructor() {
-        this.cz = Vector_1.Vector.Create(), this.fz = Vector_1.Vector.Create(), this.pz = Vector_1.Vector.Create(), this.tdc = Vector_1.Vector.Create(), this.hPd = Vector_1.Vector.Create(), this.jye = Vector_1.Vector.Create(), this.RTe = Vector_1.Vector.Create(), this.Jh = void 0, this.Hte = void 0, this.Gce = void 0, this.oRe = void 0, this.rJo = void 0, this.j5u = !1, this.H5u = void 0, this.$5u = !1, this.aO1 = !1, this.fKu = ASYNC_INTERVAL, this.CapsuleHeight = 0, this.W5u = !1, this.lJo = 0, this.K5u = 0, this.X5u = Vector_1.Vector.Create(), this.gKu = void 0, this.CKu = void 0, this.UvC = 0, this.xvC = !1, this.BvC = 0, this.J5u = 0, this.Z5u = CharacterUnifiedStateTypes_1.ECharMoveState.Walk, this.e6u = CharacterUnifiedStateTypes_1.ECharMoveState.Walk, this.t6u = 0, this.qad = 0, this.JQd = 0, this.kud = 0, this.kvC = CharacterUnifiedStateTypes_1.ECharMoveState.Walk, this.qvC = 0, this.xgd = Vector_1.Vector.Create(), this.ZQd = !1, this.OvC = [], this.GvC = 0, this.FvC = [], this.NvC = 0, this.WalkOffsetDistance = 0, this.RunOffsetDistance = 0, this.spu = new Map, this.n9g = !1, this.s9g = void 0, this.a9g = Vector_1.Vector.Create(), this.wxC = 0, this.PxC = 0
+        this.cz = Vector_1.Vector.Create(), this.fz = Vector_1.Vector.Create(), this.pz = Vector_1.Vector.Create(), this.tdc = Vector_1.Vector.Create(), this.hPd = Vector_1.Vector.Create(), this.jye = Vector_1.Vector.Create(), this.RTe = Vector_1.Vector.Create(), this.Jh = void 0, this.Hte = void 0, this.Gce = void 0, this.oRe = void 0, this.rJo = void 0, this.j5u = !1, this.H5u = void 0, this.$5u = !1, this.aO1 = !1, this.fKu = ASYNC_INTERVAL, this.CapsuleHeight = 0, this.W5u = !1, this.lJo = 0, this.K5u = 0, this.X5u = Vector_1.Vector.Create(), this.gKu = void 0, this.CKu = void 0, this.fEC = 0, this.CEC = !1, this.pEC = 0, this.J5u = 0, this.Z5u = CharacterUnifiedStateTypes_1.ECharMoveState.Walk, this.e6u = CharacterUnifiedStateTypes_1.ECharMoveState.Walk, this.t6u = 0, this.qad = 0, this.JQd = 0, this.kud = 0, this.vEC = CharacterUnifiedStateTypes_1.ECharMoveState.Walk, this.yEC = 0, this.xgd = Vector_1.Vector.Create(), this.ZQd = !1, this.SEC = [], this.MEC = 0, this.EEC = [], this.IEC = 0, this.WalkOffsetDistance = 0, this.RunOffsetDistance = 0, this.spu = new Map, this.n9g = !1, this.s9g = void 0, this.a9g = Vector_1.Vector.Create(), this.DqC = 0, this.xqC = 0
     }
     Init(t) {
         this.Jh = t, this.Hte = this.Jh.GetComponent(3), this.rJo = this.Jh.GetComponent(113), this.Gce = this.Jh.GetComponent(50), this.oRe = this.Jh.GetComponent(190);
@@ -116,10 +115,7 @@ class KeepFollowingMoveLogic {
         this.aO1 = t === Protocol_1.Aki.Protocol.kks.Proto_Player || t === Protocol_1.Aki.Protocol.kks.Proto_Npc, this.CapsuleHeight = 2 * (this.Hte.ScaledHalfHeight - this.Hte.ScaledRadius)
     }
     UpdateMove(t) {
-        this.j5u && (this.$5u && !this.W5u ? this.MoveEnd(1) : this.J0p() ? (this.aO1 && (this.fKu < 0 ? (this.Gce?.MoveController.PushMoveInfo(), this.fKu = ASYNC_INTERVAL) : this.fKu -= t * Math.max(1, this.J5u * ASYNC_RATIO)), this.W5u && this.i6u(t), this.s9g?.SplineId && this.h9g(t), this.Gad(t)) : this.o6u())
-    }
-    J0p() {
-        return !!this.H5u && (!!this.H5u.Leader?.Active || (this.H5u.Leader = Global_1.Global.BaseCharacter?.CharacterActorComponent, this.H5u.Leader?.Active ?? !1))
+        this.j5u && (this.$5u && !this.W5u ? this.MoveEnd(1) : (this.aO1 && (this.fKu < 0 ? (this.Gce?.MoveController.PushMoveInfo(), this.fKu = ASYNC_INTERVAL) : this.fKu -= t * Math.max(1, this.J5u * ASYNC_RATIO)), this.W5u && this.i6u(t), this.s9g?.SplineId && this.h9g(t), this.Gad(t)))
     }
     IsMoving() {
         return this.j5u
@@ -135,7 +131,7 @@ class KeepFollowingMoveLogic {
         this.StopMove()
     }
     StartKeepFollowing(t) {
-        this.Gce?.MoveController.StopMove(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[KeepFollowing] 开始跟随", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()]), this.j5u = !0, this.H5u = t, this.n9g = !1, this.VvC()
+        this.Gce?.MoveController.StopMove(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[KeepFollowing] 开始跟随", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()]), this.j5u = !0, this.H5u = t, this.n9g = !1, this.TEC()
     }
     StartKeepFollowingWithDataAssetPath(t, i, s, e = !1, h, o = void 0) {
         var a = ResourceSystem_1.ResourceSystem.Load(i, UE.BP_KeepFollowingConfig_C);
@@ -161,13 +157,13 @@ class KeepFollowingMoveLogic {
         }
     }
     n6u(t = !0) {
-        this.UvC = Time_1.Time.Now, this.W5u = !1, this.gKu = void 0, this.Hte && t && (this.Hte.SetOverrideTurnSpeed(0), this.Hte.SetInputFacing(this.Hte.ActorForwardProxy)), this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[KeepFollowing] 停止移动转向")
+        this.fEC = Time_1.Time.Now, this.W5u = !1, this.gKu = void 0, this.Hte && t && (this.Hte.SetOverrideTurnSpeed(0), this.Hte.SetInputFacing(this.Hte.ActorForwardProxy)), this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[KeepFollowing] 停止移动转向")
     }
     get Y5u() {
-        return this.xvC
+        return this.CEC
     }
     set Y5u(t) {
-        this.xvC !== t && (t ? (this.BvC = 0, this.HvC(++this.GvC), this.jvC(++this.NvC)) : this.BvC = this.H5u?.MoveParams.StartMoveDelayTime ?? 0, this.xvC = t)
+        this.CEC !== t && (t ? (this.pEC = 0, this.REC(++this.MEC), this.LEC(++this.IEC)) : this.pEC = this.H5u?.MoveParams.StartMoveDelayTime ?? 0, this.CEC = t)
     }
     Gad(t) {
         var i = this.H5u,
@@ -220,11 +216,11 @@ class KeepFollowingMoveLogic {
             a = o?.Leader;
         if (this.j5u && o && a && this.Hte && this.Gce) {
             a = t * BattleUiDefine_1.SECOND_TO_MILLISECOND;
-            if (0 < this.BvC) this.BvC -= a;
+            if (0 < this.pEC) this.pEC -= a;
             else {
                 this.Y5u = !0;
                 o = e > o.MoveParams.KeepStandDistanceWithTarget ? o.MoveParams.KeepStandDistanceWithTarget : 0, t = this.u9g(t, i, s, e - o), i = this.c9g(t, this.Z5u);
-                switch (this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[KeepFollowing] Modify前", ["Speed", t], ["state", i]), [t, i] = this.$vC(a, t, i), this.rJo?.SetMoveState(i), this.Z5u = i, this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[KeepFollowing] 最终速度变化", ["Speed", t], ["state", i]), this.Gce.SetMaxSpeed(t), this.tdc.Normalize(), this.Hte.SetInputDirect(this.tdc), this.J5u = t, h) {
+                switch (this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[KeepFollowing] Modify前", ["Speed", t], ["state", i]), [t, i] = this.bEC(a, t, i), this.rJo?.SetMoveState(i), this.Z5u = i, this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[KeepFollowing] 最终速度变化", ["Speed", t], ["state", i]), this.Gce.SetMaxSpeed(t), this.tdc.Normalize(), this.Hte.SetInputDirect(this.tdc), this.J5u = t, h) {
                     case CharacterUnifiedStateTypes_1.ECharMoveState.Walk:
                     case CharacterUnifiedStateTypes_1.ECharMoveState.Run:
                     case CharacterUnifiedStateTypes_1.ECharMoveState.Sprint:
@@ -234,10 +230,10 @@ class KeepFollowingMoveLogic {
         }
     }
     o6u(t = !0) {
-        this.Y5u && (this.Y5u = !1, this.J5u = 0, this.kvC = CharacterUnifiedStateTypes_1.ECharMoveState.Walk, this.Z5u = CharacterUnifiedStateTypes_1.ECharMoveState.Walk, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[KeepFollowing] StopFollowingMove"), this.Hte.ClearInput(), t) && this.rJo?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && this.rJo?.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand)
+        this.Y5u && (this.Y5u = !1, this.J5u = 0, this.vEC = CharacterUnifiedStateTypes_1.ECharMoveState.Walk, this.Z5u = CharacterUnifiedStateTypes_1.ECharMoveState.Walk, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[KeepFollowing] StopFollowingMove"), this.Hte.ClearInput(), t) && this.rJo?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && this.rJo?.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand)
     }
     Bgd(t, i, s, e) {
-        this.W5u || (this.o6u(e), this.H5u?.MoveParams?.NotKeepSync && Time_1.Time.Now - this.UvC < STAND_ROTATION_INTERVAL) || ((e = this.n9g || this.H5u?.MoveParams.NotKeepSync) ? (this.cz.DeepCopy(t.ActorLocationProxy), this.cz.SubtractionEqual(this.Hte.ActorLocationProxy), this.cz.Normalize(), this.s6u(this.cz, t.ActorLocationProxy, i, s, e)) : this.s6u(t.ActorForwardProxy, t.ActorLocationProxy, i, s, e))
+        this.W5u || (this.o6u(e), this.H5u?.MoveParams?.NotKeepSync && Time_1.Time.Now - this.fEC < STAND_ROTATION_INTERVAL) || ((e = this.n9g || this.H5u?.MoveParams.NotKeepSync) ? (this.cz.DeepCopy(t.ActorLocationProxy), this.cz.SubtractionEqual(this.Hte.ActorLocationProxy), this.cz.Normalize(), this.s6u(this.cz, t.ActorLocationProxy, i, s, e)) : this.s6u(t.ActorForwardProxy, t.ActorLocationProxy, i, s, e))
     }
     Ugd(t) {
         var i = this.H5u,
@@ -284,9 +280,9 @@ class KeepFollowingMoveLogic {
             o = Math.pow(Math.abs(o), 1.5) * s;
         let a = i < h.MoveParams.MinFollowingSpeed && !h.MoveParams.NotKeepSync ? e > h.MoveParams.StandardWalkSpeed ? h.MoveParams.StandardRunSpeed : h.MoveParams.StandardWalkSpeed : o + e + (h.MoveParams.NotKeepSync ? 0 : i);
         s = h.MoveParams.ChangeSpeedAcceleration * t;
-        return this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[KeepFollowing] 速度变化", ["Speed", a], ["change", o], ["leaderSpeed", i], ["changeSpeed", h.MoveParams.ChangeSpeedAcceleration], ["LastRecordSpeed", this.J5u]), h.MoveParams.UseStandardSpeed ? (e = this.c9g(a, this.Z5u), a = this.WvC(e, a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[KeepFollowing] 最终速度标准化", ["Speed", a])) : a = MathUtils_1.MathUtils.Clamp(a, Math.max(h.MoveParams.FollowingSpeedRange.X, this.J5u - s), Math.min(h.MoveParams.FollowingSpeedRange.Y, this.J5u + s)), a = Math.min(a, h.MoveParams.StandardSprintSpeed)
+        return this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[KeepFollowing] 速度变化", ["Speed", a], ["change", o], ["leaderSpeed", i], ["changeSpeed", h.MoveParams.ChangeSpeedAcceleration], ["LastRecordSpeed", this.J5u]), h.MoveParams.UseStandardSpeed ? (e = this.c9g(a, this.Z5u), a = this.wEC(e, a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[KeepFollowing] 最终速度标准化", ["Speed", a])) : a = MathUtils_1.MathUtils.Clamp(a, Math.max(h.MoveParams.FollowingSpeedRange.X, this.J5u - s), Math.min(h.MoveParams.FollowingSpeedRange.Y, this.J5u + s)), a = Math.min(a, h.MoveParams.StandardSprintSpeed)
     }
-    WvC(t, i) {
+    wEC(t, i) {
         var s = this.H5u.MoveParams;
         switch (t) {
             case CharacterUnifiedStateTypes_1.ECharMoveState.Walk:
@@ -300,12 +296,12 @@ class KeepFollowingMoveLogic {
         }
         return i
     }
-    $vC(t, i, s) {
+    bEC(t, i, s) {
         var e = this.H5u.MoveParams;
         let h = i,
             o = s,
             a = o = this.Z5u === CharacterUnifiedStateTypes_1.ECharMoveState.Walk && s === CharacterUnifiedStateTypes_1.ECharMoveState.Sprint ? CharacterUnifiedStateTypes_1.ECharMoveState.Run : o;
-        return s > this.Z5u && this.kvC !== o && (this.kvC = o, this.qvC = e.ChangeRunDelayTime), 0 < this.qvC && (this.Z5u === CharacterUnifiedStateTypes_1.ECharMoveState.Walk && (a = CharacterUnifiedStateTypes_1.ECharMoveState.Walk, h = e.StandardWalkSpeed + e.WalkRunDivideFloat), this.Z5u === CharacterUnifiedStateTypes_1.ECharMoveState.Run && (a = CharacterUnifiedStateTypes_1.ECharMoveState.Run, h = e.StandardRunSpeed + e.RunSprintDivideFloat), this.qvC -= t), [h, a]
+        return s > this.Z5u && this.vEC !== o && (this.vEC = o, this.yEC = e.ChangeRunDelayTime), 0 < this.yEC && (this.Z5u === CharacterUnifiedStateTypes_1.ECharMoveState.Walk && (a = CharacterUnifiedStateTypes_1.ECharMoveState.Walk, h = e.StandardWalkSpeed + e.WalkRunDivideFloat), this.Z5u === CharacterUnifiedStateTypes_1.ECharMoveState.Run && (a = CharacterUnifiedStateTypes_1.ECharMoveState.Run, h = e.StandardRunSpeed + e.RunSprintDivideFloat), this.yEC -= t), [h, a]
     }
     h6u(t, i, s, e) {
         var h = this.H5u;
@@ -340,22 +336,22 @@ class KeepFollowingMoveLogic {
             a && (t = this.oRe?.GetMeshTransform()), this.Hte.AddActorWorldOffset(this.fz.ToUeVector(), "KeepFollowingState." + o, !0), t && a && this.oRe?.SetModelBuffer(t, MODEL_BUFFER_TIME), this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[KeepFollowing] 跟随位移补偿", ["context", o], ["dist", r], ["maxCompensate", s], ["allDist", e], ["range", h])
         }
     }
-    KvC(t, i) {
-        t ? i.FromConfigVector(this.OvC[this.GvC]) : i.FromConfigVector(this.FvC[this.NvC])
+    PEC(t, i) {
+        t ? i.FromConfigVector(this.SEC[this.MEC]) : i.FromConfigVector(this.EEC[this.IEC])
     }
-    VvC() {
+    TEC() {
         var t = this.H5u;
-        this.OvC = [], this.FvC = [], this.OvC.push(t.MoveParams.WalkOffsetLocation), this.FvC.push(t.MoveParams.RunOffsetLocation), this.OvC.push(...t.MoveParams.WalkOffsetList), this.FvC.push(...t.MoveParams.RunOffsetList), this.HvC(0), this.jvC(0)
+        this.SEC = [], this.EEC = [], this.SEC.push(t.MoveParams.WalkOffsetLocation), this.EEC.push(t.MoveParams.RunOffsetLocation), this.SEC.push(...t.MoveParams.WalkOffsetList), this.EEC.push(...t.MoveParams.RunOffsetList), this.REC(0), this.LEC(0)
     }
-    HvC(t) {
-        this.GvC = t % this.OvC.length;
-        t = this.OvC[this.GvC];
-        this.WalkOffsetDistance = Math.sqrt(t.X * t.X + t.Y * t.Y), this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[KeepFollowing] 切换跟随目标点", ["walk", t], ["dist", this.WalkOffsetDistance], ["index", this.GvC])
+    REC(t) {
+        this.MEC = t % this.SEC.length;
+        t = this.SEC[this.MEC];
+        this.WalkOffsetDistance = Math.sqrt(t.X * t.X + t.Y * t.Y), this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[KeepFollowing] 切换跟随目标点", ["walk", t], ["dist", this.WalkOffsetDistance], ["index", this.MEC])
     }
-    jvC(t) {
-        this.NvC = t % this.OvC.length;
-        t = this.FvC[this.NvC];
-        this.RunOffsetDistance = Math.sqrt(t.X * t.X + t.Y * t.Y), this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[KeepFollowing] 切换跟随目标点", ["run", t], ["dist", this.RunOffsetDistance], ["index", this.NvC])
+    LEC(t) {
+        this.IEC = t % this.SEC.length;
+        t = this.EEC[this.IEC];
+        this.RunOffsetDistance = Math.sqrt(t.X * t.X + t.Y * t.Y), this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[KeepFollowing] 切换跟随目标点", ["run", t], ["dist", this.RunOffsetDistance], ["index", this.IEC])
     }
     GetTargetFollowingPosition(t, i) {
         var s = this.H5u,
@@ -365,7 +361,7 @@ class KeepFollowingMoveLogic {
             o = ModelManager_1.ModelManager.TraceElementModel.GetActorTrace();
         o.WorldContextObject = this.Hte.Actor, o.Radius = e, s.DebugDraw && o.SetDrawDebugTrace(1), o.ActorsToIgnore.Empty(), o.ActorsToIgnore.Add(i.Actor);
         for (const a of ModelManager_1.ModelManager.WorldModel.ActorsToIgnoreSet) o.ActorsToIgnore.Add(a);
-        return this.KvC(this.e6u === CharacterUnifiedStateTypes_1.ECharMoveState.Walk, this.hPd), 1 === s.HandType && 0 < this.hPd.Y && (this.hPd.Y *= -1), KeepFollowingMoveLogic.CalculateFollowingPosition(this.tdc, this.hPd, i), s.DebugDraw && KeepFollowingMoveLogic.cKr(this.tdc, ColorUtils_1.ColorUtils.LinearWhite), this.n9g ? !!this.d9g(t, o, this.tdc, e, h) || (t.DeepCopy(this.tdc), !1) : this.m9g(t, i, o, this.hPd, e, h)
+        return this.PEC(this.e6u === CharacterUnifiedStateTypes_1.ECharMoveState.Walk, this.hPd), 1 === s.HandType && 0 < this.hPd.Y && (this.hPd.Y *= -1), KeepFollowingMoveLogic.CalculateFollowingPosition(this.tdc, this.hPd, i), s.DebugDraw && KeepFollowingMoveLogic.cKr(this.tdc, ColorUtils_1.ColorUtils.LinearWhite), this.n9g ? !!this.d9g(t, o, this.tdc, e, h) || (t.DeepCopy(this.tdc), !1) : this.m9g(t, i, o, this.hPd, e, h)
     }
     f9g(t, i, s, e, h) {
         var o = this.H5u,
@@ -438,21 +434,21 @@ class KeepFollowingMoveLogic {
         this.spu.clear()
     }
     C9g(t, i, s, e) {
-        s = i.D_FindInputKeyClosestToWorldLocationInGravity(s.ActorLocationProxy.ToUeVector(), s.ActorGravityDirectProxy.ToUeVectorOld(), HEIGHT_LIMIT), s = Math.min(i.GetSplineLength() - 1, i.GetDistanceAlongSplineAtSplineInputKey(s)), s = MathUtils_1.MathUtils.Clamp(s - this.wxC, -2 * this.s9g.WaitingSplineDistanceRange, this.s9g.WaitingSplineDistanceRange) + this.wxC + this.s9g.WaitingSplineDistanceRange, t *= this.H5u.MoveParams.StandardSprintSpeed;
-        this.PxC = MathUtils_1.MathUtils.Clamp(s, this.PxC - t, this.PxC + t), e.FromUeVector(i.D_GetLocationAtDistanceAlongSpline(this.PxC, 1))
+        s = i.D_FindInputKeyClosestToWorldLocationInGravity(s.ActorLocationProxy.ToUeVector(), s.ActorGravityDirectProxy.ToUeVectorOld(), HEIGHT_LIMIT), s = Math.min(i.GetSplineLength() - 1, i.GetDistanceAlongSplineAtSplineInputKey(s)), s = MathUtils_1.MathUtils.Clamp(s - this.DqC, -2 * this.s9g.WaitingSplineDistanceRange, this.s9g.WaitingSplineDistanceRange) + this.DqC + this.s9g.WaitingSplineDistanceRange, t *= this.H5u.MoveParams.StandardSprintSpeed;
+        this.xqC = MathUtils_1.MathUtils.Clamp(s, this.xqC - t, this.xqC + t), e.FromUeVector(i.D_GetLocationAtDistanceAlongSpline(this.xqC, 1))
     }
     h9g(t) {
         var i, s;
-        this.Hte && this.H5u?.Leader && (this.s9g && !(this.s9g.SplineId <= 0) && (i = this.LoadSplineAsset(this.s9g.SplineId)) && i.IsValid() ? (s = i.D_FindInputKeyClosestToWorldLocationInGravity(this.Hte.ActorLocationProxy.ToUeVector(), this.Hte.ActorGravityDirectProxy.ToUeVectorOld(), HEIGHT_LIMIT), s = Math.min(i.GetSplineLength() - 1, i.GetDistanceAlongSplineAtSplineInputKey(s)), this.s9g?.SingleLane ? this.wxC = Math.max(s, this.wxC) : this.wxC = s, Math.abs(this.wxC - i.GetSplineLength()) < END_DISTANCE ? (this.LJC(t, i), this.MoveEnd(1)) : (s = this.H5u.Leader, this.C9g(t, i, s, this.a9g), this.H5u.DebugDraw && KeepFollowingMoveLogic.cKr(this.a9g, ColorUtils_1.ColorUtils.LinearYellow), t = Math.sqrt(GravityUtils_1.GravityUtils.GetDistSquared2dForActor(s, s.ActorLocationProxy, this.a9g)), !this.n9g && t > this.s9g.MaxSplineDistanceRange ? this.n9g = !0 : this.n9g && t < this.s9g.MinSplineDistanceRange && (this.n9g = !1))) : this.n9g = !1)
+        this.Hte && this.H5u?.Leader && (this.s9g && !(this.s9g.SplineId <= 0) && (i = this.LoadSplineAsset(this.s9g.SplineId)) && i.IsValid() ? (s = i.D_FindInputKeyClosestToWorldLocationInGravity(this.Hte.ActorLocationProxy.ToUeVector(), this.Hte.ActorGravityDirectProxy.ToUeVectorOld(), HEIGHT_LIMIT), s = Math.min(i.GetSplineLength() - 1, i.GetDistanceAlongSplineAtSplineInputKey(s)), this.s9g?.SingleLane ? this.DqC = Math.max(s, this.DqC) : this.DqC = s, Math.abs(this.DqC - i.GetSplineLength()) < END_DISTANCE ? (this.vsp(t, i), this.MoveEnd(1)) : (s = this.H5u.Leader, this.C9g(t, i, s, this.a9g), this.H5u.DebugDraw && KeepFollowingMoveLogic.cKr(this.a9g, ColorUtils_1.ColorUtils.LinearYellow), t = Math.sqrt(GravityUtils_1.GravityUtils.GetDistSquared2dForActor(s, s.ActorLocationProxy, this.a9g)), !this.n9g && t > this.s9g.MaxSplineDistanceRange ? this.n9g = !0 : this.n9g && t < this.s9g.MinSplineDistanceRange && (this.n9g = !1))) : this.n9g = !1)
     }
-    LJC(t, i) {
-        this.Hte.ClearInput(), this.a9g.FromUeVector(i.D_GetLocationAtDistanceAlongSpline(this.wxC, 1)), this.oRe && 1 < this.Jh.GetTickInterval() ? (i = this.oRe.GetMeshTransform(), this.Hte.FixBornLocation("拉回样条终点修正", !0, this.a9g, !1, !0), this.oRe.SetModelBuffer(i, t * CommonDefine_1.MILLIONSECOND_PER_SECOND * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)) : this.Hte.FixBornLocation("拉回样条终点修正", !0, this.a9g, !1, !0)
+    vsp(t, i) {
+        this.Hte.ClearInput(), this.a9g.FromUeVector(i.D_GetLocationAtDistanceAlongSpline(this.DqC, 1)), this.oRe && 1 < this.Jh.GetTickInterval() ? (i = this.oRe.GetMeshTransform(), this.Hte.FixBornLocation("拉回样条终点修正", !0, this.a9g, !1, !0), this.oRe.SetModelBuffer(i, t * CommonDefine_1.MILLIONSECOND_PER_SECOND * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)) : this.Hte.FixBornLocation("拉回样条终点修正", !0, this.a9g, !1, !0)
     }
     SetSplineDistanceParam(t) {
         this.s9g = t
     }
     l9g() {
-        this.n9g = !1, this.s9g = void 0, this.wxC = 0, this.PxC = 0
+        this.n9g = !1, this.s9g = void 0, this.DqC = 0, this.xqC = 0
     }
 }(exports.KeepFollowingMoveLogic = KeepFollowingMoveLogic).Lz = Vector_1.Vector.Create(), KeepFollowingMoveLogic.Z_e = Transform_1.Transform.Create();
 //# sourceMappingURL=KeepFollowingMoveLogic.js.map

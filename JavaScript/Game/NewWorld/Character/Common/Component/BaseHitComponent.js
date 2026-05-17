@@ -4,7 +4,7 @@ var __decorate = this && this.__decorate || function(t, e, i, o) {
         a = r < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(t, e, i, o);
     else
-        for (var n = t.length - 1; 0 <= n; n--)(s = t[n]) && (a = (r < 3 ? s(a) : 3 < r ? s(e, i, a) : s(e, i)) || a);
+        for (var l = t.length - 1; 0 <= l; l--)(s = t[l]) && (a = (r < 3 ? s(a) : 3 < r ? s(e, i, a) : s(e, i)) || a);
     return 3 < r && a && Object.defineProperty(e, i, a), a
 };
 Object.defineProperty(exports, "__esModule", {
@@ -31,6 +31,7 @@ const UE = require("ue"),
     SceneTeamController_1 = require("../../../../Module/SceneTeam/SceneTeamController"),
     CombatLog_1 = require("../../../../Utils/CombatLog"),
     WorldGlobal_1 = require("../../../../World/WorldGlobal"),
+    BulletHitCountUtil_1 = require("../../../Bullet/BulletStaticMethod/BulletHitCountUtil"),
     BulletTypes_1 = require("../../../Bullet/BulletTypes");
 class OnHitMaterialAction {
     constructor(t, e = void 0) {
@@ -82,26 +83,26 @@ class OnHitMaterialAction {
 }
 exports.OnHitMaterialAction = OnHitMaterialAction;
 let BaseHitComponent = class BaseHitComponent extends EntityComponent_1.EntityComponent {
-    HitRequest(t, e, i, o = 0, s = !1, r = !1, a = 0, n = void 0, l = !1, h = void 0, _ = void 0) {
-        var m = Protocol_1.Aki.Protocol.I4s.create(),
-            u = this.Entity.GetComponent(0).GetCreatureDataId(),
-            e = (m.s5n = MathUtils_1.MathUtils.NumberToLong(e), m.CVn = MathUtils_1.MathUtils.NumberToLong(u), m.Mjn = Long.fromNumber(i.BulletId), i.HitPosition),
-            u = (m.cWn = {
+    HitRequest(t, e, i, o = 0, s = !1, r = !1, a = 0, l = void 0, n = !1, h = void 0, _ = void 0) {
+        var u = Protocol_1.Aki.Protocol.I4s.create(),
+            m = this.Entity.GetComponent(0).GetCreatureDataId(),
+            e = (u.s5n = MathUtils_1.MathUtils.NumberToLong(e), u.CVn = MathUtils_1.MathUtils.NumberToLong(m), u.Mjn = Long.fromNumber(i.BulletId), i.HitPosition),
+            m = (u.cWn = {
                 X: e.X,
                 Y: e.Y,
                 Z: e.Z
-            }, m.mWn = {
+            }, u.mWn = {
                 Pitch: i.HitEffectRotation.Pitch,
                 Yaw: i.HitEffectRotation.Yaw,
                 Roll: i.HitEffectRotation.Roll
-            }, m.dWn = {
+            }, u.dWn = {
                 X: e.X,
                 Y: e.Y,
                 Z: e.Z
-            }, m.CWn = o, m.gWn = s, m.fWn = r, m.pWn = 1 === a, m.vWn = 2 === a, m.MWn = n, void 0 !== i.HitEffect),
-            e = (m.SWn = u, m.EWn = i.HitPart?.toString() ?? "", m.yWn = l, t.GetBulletInfo()),
-            o = (m.r5n = e.BulletInitParams.SkillId, m.IWn = e.BulletInitParams.Source, m.iVf = e.BulletInitParams.BattleContext?.VisionId ?? 0, void 0 !== h && (m.mVn = h), Protocol_1.Aki.Protocol.P3n.create());
-        o.TWn = m, e.BulletInitParams.SkillContextId && (o.ptc = MathUtils_1.MathUtils.BigIntToLong(e.BulletInitParams.SkillContextId)), this.lra(o), CombatMessage_1.CombatNet.Call(23154, this.Entity, o, t => {
+            }, u.CWn = o, u.gWn = s, u.fWn = r, u.pWn = 1 === a, u.vWn = 2 === a, u.MWn = l, void 0 !== i.HitEffect),
+            e = (u.SWn = m, u.EWn = i.HitPart?.toString() ?? "", u.yWn = n, t.GetBulletInfo()),
+            o = (u.r5n = e.BulletInitParams.SkillId, u.IWn = e.BulletInitParams.Source, u.iVf = e.BulletInitParams.BattleContext?.VisionId ?? 0, void 0 !== h && (u.mVn = h), Protocol_1.Aki.Protocol.P3n.create());
+        o.TWn = u, e.BulletInitParams.SkillContextId && (o.ptc = MathUtils_1.MathUtils.BigIntToLong(e.BulletInitParams.SkillContextId)), this.lra(o), CombatMessage_1.CombatNet.Call(17149, this.Entity, o, t => {
             _?.(t)
         }, t?.GetBulletInfo().ContextId)
     }
@@ -110,7 +111,7 @@ let BaseHitComponent = class BaseHitComponent extends EntityComponent_1.EntityCo
     }
     static HitEndRequest(t) {
         var e = Protocol_1.Aki.Protocol.oe_.create();
-        CombatMessage_1.CombatNet.Send(25504, t, e)
+        CombatMessage_1.CombatNet.Send(23508, t, e)
     }
     static PreHitNotify(t, e) {
         return e.TWn?.SWn && !e.TWn.gWn && (t = t.GetComponent(62)) && !t.PreSwitchRemoteFightState(e.TWn.mVn) && (e.TWn.gWn = !0, e.TWn.mVn = 0), !0
@@ -120,7 +121,7 @@ let BaseHitComponent = class BaseHitComponent extends EntityComponent_1.EntityCo
             a = ModelManager_1.ModelManager.CreatureModel.GetEntity(r);
         a?.Valid ? (a = a.Entity, i = e.TWn.Mjn ? MathUtils_1.MathUtils.LongToBigInt(e.TWn.Mjn).toString() : "", (o = ConfigManager_1.ConfigManager.BulletConfig.GetBulletData(a, i)) ? (o = new BulletTypes_1.HitInformation(a, t, void 0, 0, void 0, e.TWn.zDs ?? !1, void 0, void 0, 0, o, i, o.Base.DamageId, void 0, 0, 0, !1), e.TWn.mWn && o.HitEffectRotation.Set(e.TWn.mWn.Pitch, e.TWn.mWn.Yaw, e.TWn.mWn.Roll), e.TWn.dWn && o.HitPosition.Set(e.TWn.dWn.X, e.TWn.dWn.Y, e.TWn.dWn.Z), e.TWn.EWn && (o.HitPart = FNameUtil_1.FNameUtil.GetDynamicFName(e.TWn.EWn)), s = WorldGlobal_1.WorldGlobal.ToUeRotator(e.TWn.MWn), (t = t?.GetComponent(67))?.ReceiveOnHit(o, a, e.TWn.SWn ?? !1, e.TWn.yWn ?? !1, e.TWn.gWn ?? !1, e.TWn.fWn ?? !1, e.TWn.pWn ?? !1, e.TWn.vWn ?? !1, s, e.TWn.mVn, e.TWn.CWn), t?.BroadcastRemoteEvent(a, e.TWn)) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 14, `[ControllerHolder.CreatureController.HitNotify] 子弹数据不存在;${i}。`)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 14, "[ControllerHolder.CreatureController.HitNotify] 攻击者为空，不存在动态实体:" + r)
     }
-    ReceiveOnHit(t, e, i, o, s, r, a, n, l, h, _) {}
+    ReceiveOnHit(t, e, i, o, s, r, a, l, n, h, _) {}
     BroadcastEvent(t) {
         var e = EntitySystem_1.EntitySystem.Get(t.Attacker.Id),
             i = EntitySystem_1.EntitySystem.Get(t.BulletEntityId).GetBulletInfo(),
@@ -137,7 +138,9 @@ let BaseHitComponent = class BaseHitComponent extends EntityComponent_1.EntityCo
                 CounterAttackType: 0,
                 SkillId: o,
                 SkillHitCount: ModelManager_1.ModelManager.CombatMessageModel?.AddSkillHitCount(s),
+                SkillHitCountByVictim: ModelManager_1.ModelManager.CombatMessageModel?.AddSkillHitCountByVictim(s, MathUtils_1.MathUtils.LongToNumber(this.Entity.Id)),
                 BulletHitCount: i.HitNumberAll,
+                BulletHitCountByVictim: BulletHitCountUtil_1.BulletHitCountUtil.GetHitCountByVictim(i, MathUtils_1.MathUtils.LongToNumber(this.Entity.Id)),
                 SkillGenre: r?.GetSkillInfo(o)?.SkillGenre ?? -1,
                 BattleFlags: r?.GetSkill(o)?.BattleContext?.BattleFlags ?? []
             };
@@ -155,7 +158,9 @@ let BaseHitComponent = class BaseHitComponent extends EntityComponent_1.EntityCo
             CounterAttackType: e.vWn ? 2 : e.pWn ? 1 : 0,
             SkillId: i,
             SkillHitCount: void 0,
+            SkillHitCountByVictim: void 0,
             BulletHitCount: void 0,
+            BulletHitCountByVictim: void 0,
             SkillGenre: o?.GetSkillInfo(i)?.SkillGenre ?? -1,
             BattleFlags: o?.GetSkill(i)?.BattleContext?.BattleFlags ?? []
         }, SceneTeamController_1.SceneTeamController.EmitEvent(t, EventDefine_1.EEventName.CharHitRemote, e), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharBeHitRemote, e))

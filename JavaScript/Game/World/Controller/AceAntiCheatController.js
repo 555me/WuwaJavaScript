@@ -23,10 +23,10 @@ const Log_1 = require("../../../Core/Common/Log"),
     MINSPEEDINIT = 999999;
 class AceAntiCheatController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return Net_1.Net.Register(16760, AceAntiCheatController.PTa), !0
+        return Net_1.Net.Register(22605, AceAntiCheatController.PTa), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(16760), !0
+        return Net_1.Net.UnRegister(22605), !0
     }
     static OnTick(t) {
         var e;
@@ -45,14 +45,14 @@ class AceAntiCheatController extends ControllerBase_1.ControllerBase {
     }
     static NTa(t) {
         var e, o;
-        0 < this.FTa ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Net", 35, "StartSecFbRound repeat", ["logId", t]) : (this.FTa = t, this.VTa = Time_1.Time.WorldTime, (e = Protocol_1.Aki.Protocol.zd_.create()).HTa = MathUtils_1.MathUtils.BigIntToLong(t), e.jTa = TimeUtil_1.TimeUtil.DateFormat2(new Date), (o = this.YNr()) ? (e.WTa = o[0] ? this.QTa(o[0]) : void 0, e.KTa = o[1] ? this.QTa(o[1]) : void 0, e.$Ta = o[2] ? this.QTa(o[2]) : void 0, e.XTa = o[3] ? this.QTa(o[3]) : void 0, this.YTa(!0), Net_1.Net.Call(22215, e, () => {})) : Log_1.Log.CheckError() && Log_1.Log.Error("Net", 35, "StartSecFbRound roleList Error", ["logId", t]))
+        0 < this.FTa ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Net", 35, "StartSecFbRound repeat", ["logId", t]) : (this.FTa = t, this.VTa = Time_1.Time.WorldTime, (e = Protocol_1.Aki.Protocol.zd_.create()).HTa = MathUtils_1.MathUtils.BigIntToLong(t), e.jTa = TimeUtil_1.TimeUtil.DateFormat2(new Date), (o = this.YNr()) ? (e.WTa = o[0] ? this.QTa(o[0]) : void 0, e.KTa = o[1] ? this.QTa(o[1]) : void 0, e.$Ta = o[2] ? this.QTa(o[2]) : void 0, e.XTa = o[3] ? this.QTa(o[3]) : void 0, this.YTa(!0), Net_1.Net.Call(26535, e, () => {})) : Log_1.Log.CheckError() && Log_1.Log.Error("Net", 35, "StartSecFbRound roleList Error", ["logId", t]))
     }
     static QTa(t) {
         var e = Protocol_1.Aki.Protocol.ZL_.create(),
             o = ModelManager_1.ModelManager.RoleModel?.GetRoleInstanceById(t.RoleId),
             i = o?.GetLevelData();
         e.txs = i?.GetBreachLevel() ?? 0, e.F6n = i?.GetLevel() ?? 0, e.U8n = i?.GetExp() ?? 0, e.Q6n = t.RoleId;
-        var r = ModelManager_1.ModelManager.CreatureModel.GetEntity(t.CreatureDataId)?.Entity?.GetComponent(186);
+        var r = ModelManager_1.ModelManager.CreatureModel.GetEntity(t.CreatureDataId)?.Entity?.GetComponent(185);
         if (r) {
             var a = [];
             for (let t = 1; t < CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX; t++) {
@@ -78,7 +78,7 @@ class AceAntiCheatController extends ControllerBase_1.ControllerBase {
     }
     static ZTa(t) {
         var e;
-        this.FTa !== t ? Log_1.Log.CheckError() && Log_1.Log.Error("Net", 35, "EndSecFbRound logId Error", ["logId", t], ["SecFbRoundLogId", this.FTa]) : ((e = Protocol_1.Aki.Protocol.tm_.create()).HTa = MathUtils_1.MathUtils.BigIntToLong(t), e.eLa = TimeUtil_1.TimeUtil.DateFormat2(new Date), e.tLa = Time_1.Time.WorldTime - this.VTa, e.iLa = this.nun, e.rLa = this.qTa === MINSPEEDINIT ? 0 : this.qTa, e.oLa = this.BTa, this.YTa(!1), Net_1.Net.Call(27521, e, () => {}), this.FTa = -1n)
+        this.FTa !== t ? Log_1.Log.CheckError() && Log_1.Log.Error("Net", 35, "EndSecFbRound logId Error", ["logId", t], ["SecFbRoundLogId", this.FTa]) : ((e = Protocol_1.Aki.Protocol.tm_.create()).HTa = MathUtils_1.MathUtils.BigIntToLong(t), e.eLa = TimeUtil_1.TimeUtil.DateFormat2(new Date), e.tLa = Time_1.Time.WorldTime - this.VTa, e.iLa = this.nun, e.rLa = this.qTa === MINSPEEDINIT ? 0 : this.qTa, e.oLa = this.BTa, this.YTa(!1), Net_1.Net.Call(20680, e, () => {}), this.FTa = -1n)
     }
     static nLa(t) {
         0 < this.sLa ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Net", 35, "StartSecRoleFightFlowBigWorld repeat", ["logId", t]) : (this.aLa(), this.sLa = t)
@@ -108,7 +108,7 @@ class AceAntiCheatController extends ControllerBase_1.ControllerBase {
                 t = ModelManager_1.ModelManager.CharacterModel.GetHandle(Global_1.Global.BaseCharacter?.EntityId ?? 0)?.Entity?.GetComponent(0).GetCreatureDataId();
             t && this.OTa.get(t) && (o = MathUtils_1.MathUtils.LongToNumber(this.OTa.get(t).CLa), this.OTa.get(t).CLa = Time_1.Time.WorldTime - this.mLa + o);
             for (const l of this.OTa.values()) r.push(l);
-            i.gLa = r, i.fLa = e, Net_1.Net.Call(21841, i, () => {});
+            i.gLa = r, i.fLa = e, Net_1.Net.Call(24816, i, () => {});
             for (const s of this._La) {
                 var a = ModelManager_1.ModelManager.CreatureModel.GetEntity(s.CreatureDataId)?.Entity;
                 a ? (a.GetComponent(185)?.RemoveGeneralListener(this.qbr), EventSystem_1.EventSystem.RemoveWithTarget(a, EventDefine_1.EEventName.CharDamage, this.Uie), this.GTa = !1) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Net", 35, "StartColletRoleFightFlow roleEntity Error")
@@ -129,15 +129,15 @@ class AceAntiCheatController extends ControllerBase_1.ControllerBase {
     }
     static ILa(t) {
         var e;
-        this.ELa !== t ? Log_1.Log.CheckError() && Log_1.Log.Error("Net", 35, "EndSecWorldInfoFlow logId Error", ["logId", t], ["SecWorldInfoFlowLogId", this.ELa]) : (this.yLa && (TimerSystem_1.TimerSystem.Remove(this.yLa), this.yLa = void 0), (e = Protocol_1.Aki.Protocol.nm_.create()).HTa = MathUtils_1.MathUtils.BigIntToLong(t), e.D6n = TimeUtil_1.TimeUtil.DateFormat2(new Date), e.iLa = this.nun, e.rLa = this.qTa === MINSPEEDINIT ? 0 : this.qTa, e.oLa = this.BTa, this.YTa(!1), Net_1.Net.Call(16392, e, () => {}), this.ELa = -1n)
+        this.ELa !== t ? Log_1.Log.CheckError() && Log_1.Log.Error("Net", 35, "EndSecWorldInfoFlow logId Error", ["logId", t], ["SecWorldInfoFlowLogId", this.ELa]) : (this.yLa && (TimerSystem_1.TimerSystem.Remove(this.yLa), this.yLa = void 0), (e = Protocol_1.Aki.Protocol.nm_.create()).HTa = MathUtils_1.MathUtils.BigIntToLong(t), e.D6n = TimeUtil_1.TimeUtil.DateFormat2(new Date), e.iLa = this.nun, e.rLa = this.qTa === MINSPEEDINIT ? 0 : this.qTa, e.oLa = this.BTa, this.YTa(!1), Net_1.Net.Call(22945, e, () => {}), this.ELa = -1n)
     }
     static TLa(t) {
         var e, o;
-        0 < this.LLa ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Net", 35, "StartSecFbRound repeat", ["logId", t]) : (this.LLa = t, this.VTa = Time_1.Time.WorldTime, (e = Protocol_1.Aki.Protocol.am_.create()).HTa = MathUtils_1.MathUtils.BigIntToLong(t), e.jTa = TimeUtil_1.TimeUtil.DateFormat2(new Date), (o = this.YNr()) ? (e.WTa = o[0] ? this.QTa(o[0]) : void 0, e.KTa = o[1] ? this.QTa(o[1]) : void 0, e.$Ta = o[2] ? this.QTa(o[2]) : void 0, e.XTa = o[3] ? this.QTa(o[3]) : void 0, this.YTa(!0), Net_1.Net.Call(26310, e, () => {})) : Log_1.Log.CheckError() && Log_1.Log.Error("Net", 35, "StartSecWorldFlow roleList Error", ["logId", t]))
+        0 < this.LLa ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Net", 35, "StartSecFbRound repeat", ["logId", t]) : (this.LLa = t, this.VTa = Time_1.Time.WorldTime, (e = Protocol_1.Aki.Protocol.am_.create()).HTa = MathUtils_1.MathUtils.BigIntToLong(t), e.jTa = TimeUtil_1.TimeUtil.DateFormat2(new Date), (o = this.YNr()) ? (e.WTa = o[0] ? this.QTa(o[0]) : void 0, e.KTa = o[1] ? this.QTa(o[1]) : void 0, e.$Ta = o[2] ? this.QTa(o[2]) : void 0, e.XTa = o[3] ? this.QTa(o[3]) : void 0, this.YTa(!0), Net_1.Net.Call(26788, e, () => {})) : Log_1.Log.CheckError() && Log_1.Log.Error("Net", 35, "StartSecWorldFlow roleList Error", ["logId", t]))
     }
     static DLa(t) {
         var e;
-        this.LLa !== t ? Log_1.Log.CheckError() && Log_1.Log.Error("Net", 35, "EndSecWorldFlow logId Error", ["logId", t], ["SecWorldFlowLogId", this.LLa]) : (this.LLa = -1n, (e = Protocol_1.Aki.Protocol.lm_.create()).HTa = MathUtils_1.MathUtils.BigIntToLong(t), e.eLa = TimeUtil_1.TimeUtil.DateFormat2(new Date), e.tLa = Time_1.Time.WorldTime - this.VTa, e.iLa = this.nun, e.rLa = this.qTa === MINSPEEDINIT ? 0 : this.qTa, e.oLa = this.BTa, this.YTa(!1), Net_1.Net.Call(16406, e, () => {}))
+        this.LLa !== t ? Log_1.Log.CheckError() && Log_1.Log.Error("Net", 35, "EndSecWorldFlow logId Error", ["logId", t], ["SecWorldFlowLogId", this.LLa]) : (this.LLa = -1n, (e = Protocol_1.Aki.Protocol.lm_.create()).HTa = MathUtils_1.MathUtils.BigIntToLong(t), e.eLa = TimeUtil_1.TimeUtil.DateFormat2(new Date), e.tLa = Time_1.Time.WorldTime - this.VTa, e.iLa = this.nun, e.rLa = this.qTa === MINSPEEDINIT ? 0 : this.qTa, e.oLa = this.BTa, this.YTa(!1), Net_1.Net.Call(29993, e, () => {}))
     }
     static jhh(t) {
         var e = InputController_1.InputController.CreateInputLayer(99);

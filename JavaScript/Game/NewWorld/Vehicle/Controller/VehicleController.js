@@ -40,13 +40,13 @@ const UE = require("ue"),
     SOURCE_MIN_UPDATE_FIFO_BUDGET_TIME = 3;
 class VehicleController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return this.k3f = new Queue_1.Queue, Net_1.Net.Register(26670, this.VehicleUpdateNotify), Net_1.Net.Register(20273, this.VehiclePassengerUpdateNotify), Net_1.Net.Register(28795, this.VehicleUpdateEntityNotify), Net_1.Net.Register(15561, this.VehicleShareNotify), Net_1.Net.Register(17560, this.MotorOutlookChange), Net_1.Net.Register(25336, this.SwitchPositionStateNotify), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.OnChangeRole), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnOtherChangeRole, this.OnOtherChangeRole), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterVehicle, this.OnEnterVehicle), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveVehicle, this.OnLeaveVehicle), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRideSharingPassenger, this.OnChangeVehicleRideSharing), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemoveRideSharingPassenger, this.OnRemoveVehicleRideSharing), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenSet, this.WGf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.WGf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlayerEntityStarted, this.QGf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlayerEntityEnded, this.KGf), !0
+        return this.k3f = new Queue_1.Queue, Net_1.Net.Register(29073, this.VehicleUpdateNotify), Net_1.Net.Register(29170, this.VehiclePassengerUpdateNotify), Net_1.Net.Register(20089, this.VehicleUpdateEntityNotify), Net_1.Net.Register(21947, this.VehicleShareNotify), Net_1.Net.Register(28979, this.MotorOutlookChange), Net_1.Net.Register(23343, this.SwitchPositionStateNotify), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.OnChangeRole), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnOtherChangeRole, this.OnOtherChangeRole), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterVehicle, this.OnEnterVehicle), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveVehicle, this.OnLeaveVehicle), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRideSharingPassenger, this.OnChangeVehicleRideSharing), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemoveRideSharingPassenger, this.OnRemoveVehicleRideSharing), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenSet, this.WGf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.WGf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlayerEntityStarted, this.QGf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlayerEntityEnded, this.KGf), !0
     }
     static OnTick(e) {
         this.Kbl && (this.mie += e, this.mie > CHECK_DRIVE_INFO_INTERVAL) && (ModelManager_1.ModelManager.VehicleModel?.UpdateKeepDrivingInfo(this.mie, this.Kbl), this.mie = 0)
     }
     static OnClear() {
-        return this.k3f?.Clear(), this.k3f = void 0, Net_1.Net.UnRegister(26670), Net_1.Net.UnRegister(20273), Net_1.Net.UnRegister(28795), Net_1.Net.UnRegister(15561), Net_1.Net.UnRegister(17560), Net_1.Net.UnRegister(25336), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.OnChangeRole), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnOtherChangeRole, this.OnOtherChangeRole), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterVehicle, this.OnEnterVehicle), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveVehicle, this.OnLeaveVehicle), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRideSharingPassenger, this.OnChangeVehicleRideSharing), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveRideSharingPassenger, this.OnRemoveVehicleRideSharing), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenSet, this.WGf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.WGf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlayerEntityStarted, this.QGf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlayerEntityEnded, this.KGf), !0
+        return this.k3f?.Clear(), this.k3f = void 0, Net_1.Net.UnRegister(29073), Net_1.Net.UnRegister(29170), Net_1.Net.UnRegister(20089), Net_1.Net.UnRegister(21947), Net_1.Net.UnRegister(28979), Net_1.Net.UnRegister(23343), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.OnChangeRole), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnOtherChangeRole, this.OnOtherChangeRole), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterVehicle, this.OnEnterVehicle), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveVehicle, this.OnLeaveVehicle), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRideSharingPassenger, this.OnChangeVehicleRideSharing), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveRideSharingPassenger, this.OnRemoveVehicleRideSharing), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenSet, this.WGf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.WGf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlayerEntityStarted, this.QGf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlayerEntityEnded, this.KGf), !0
     }
     static MotorSummonAndRideNotify(e, t) {
         if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 6, "[VehicleController] MotorSummonAndRide", ["PlayerId", t.W5n], ["EntityId", t.F4n], ["VehicleId", t.Exg]), t.W5n === ModelManager_1.ModelManager.CreatureModel.GetPlayerId()) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 6, "[VehicleController] 收到自己的MotorSummonAndRide，直接跳过");
@@ -109,7 +109,7 @@ class VehicleController extends ControllerBase_1.ControllerBase {
     static SendVehiclePerformFinishRequest(e) {
         var e = e.VehicleEntity.GetComponent(0),
             t = Protocol_1.Aki.Protocol.KIg.create();
-        t.F4n = MathUtils_1.MathUtils.NumberToLong(e.GetCreatureDataId()), Net_1.Net.Call(22527, t, () => {})
+        t.F4n = MathUtils_1.MathUtils.NumberToLong(e.GetCreatureDataId()), Net_1.Net.Call(15601, t, () => {})
     }
     static TryEnterRideSharingMode(e) {
         var t, o;
@@ -138,6 +138,7 @@ class VehicleController extends ControllerBase_1.ControllerBase {
             case "Motorcycle":
                 return e.IsDriver;
             case "CoBathingEmptyVehicle":
+            case "CyberpunkShareEmptyVehicle":
                 return !0
         }
         return !1
@@ -200,7 +201,7 @@ class VehicleController extends ControllerBase_1.ControllerBase {
     }
     static async q3f(e) {
         var t;
-        e && !VehicleController.CheckMotorAllowed(!1) || (this.O3f ? this.k3f.Push(e) : (this.O3f = !0, (t = new Protocol_1.Aki.Protocol.rGf).oGf = e, e = await Net_1.Net.CallAsync(15025, t), this.O3f = !1, this.k3f.Empty || (t = this.k3f.Pop(), this.q3f(t)), e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && !ModelManager_1.ModelManager.FunctionModel.GetFunctionInstance(10098)?.GetIsOpen() && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 72, "MotorCreateRequest failed, motorcycle function is not set or open", ["errorCode", e.Q4n])))
+        e && !VehicleController.CheckMotorAllowed(!1) || (this.O3f ? this.k3f.Push(e) : (this.O3f = !0, (t = new Protocol_1.Aki.Protocol.rGf).oGf = e, e = await Net_1.Net.CallAsync(24832, t), this.O3f = !1, this.k3f.Empty || (t = this.k3f.Pop(), this.q3f(t)), e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && !ModelManager_1.ModelManager.FunctionModel.GetFunctionInstance(10098)?.GetIsOpen() && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 72, "MotorCreateRequest failed, motorcycle function is not set or open", ["errorCode", e.Q4n])))
     }
     static SDg(e, t = "") {
         var o = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.CheckGetComponent(245);
@@ -217,22 +218,29 @@ class VehicleController extends ControllerBase_1.ControllerBase {
 }, VehicleController.OnLeaveVehicle = e => {
     _a.TryExitRideSharingMode(e), _a.zbl(e), _a.ohg(!1, e)
 }, VehicleController.OnChangeVehicleRideSharing = (t, o) => {
-    var e, r = ((Global_1.Global.BaseCharacter?.CharacterActorComponent)?.Entity.GetComponent(246))?.VehicleEntity;
-    r && ModelManager_1.ModelManager.VehicleModel.IsReadyRiderSharing && !ModelManager_1.ModelManager.VehicleModel.IsForbidRiderSharing && (r = r.GetComponent(249), -1 !== (r = -1 !== o ? o : r.TryFindUsableSeat(!1))) && ((e = Protocol_1.Aki.Protocol.vp_.create()).Q6n = t, e.fhl = r, Net_1.Net.Call(19905, e, e => {
-        e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "共乘ChangeRole请求失败", ["ErrorCode", e.Q4n], ["RoleId", t], ["Seat", o])
-    }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Vehicle", 50, "发送共乘玩法Change通知", ["RoleId", t], ["Seat", o])
-}, VehicleController.OnRemoveVehicleRideSharing = (e, t) => {
-    var o = ModelManager_1.ModelManager.VehicleModel;
-    if (o.IsReadyRiderSharing && o.RideSharingInfoMap.size) {
-        o = o.RideSharingInfoMap.values().next().value;
+    var e = ((Global_1.Global.BaseCharacter?.CharacterActorComponent)?.Entity.GetComponent(246))?.VehicleEntity;
+    if (e && ModelManager_1.ModelManager.VehicleModel.IsReadyRiderSharing && !ModelManager_1.ModelManager.VehicleModel.IsForbidRiderSharing) {
+        e = e.GetComponent(249), e = -1 !== o ? o : e.TryFindUsableSeat(!1);
+        if (-1 !== e) {
+            const a = ModelManager_1.ModelManager.VehicleModel.RideSharingInfoMap.get(o)?.RoleId ?? 0;
+            var r = Protocol_1.Aki.Protocol.vp_.create();
+            r.Q6n = t, r.fhl = e, Net_1.Net.Call(27060, r, e => {
+                e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "共乘ChangeRole请求失败", ["ErrorCode", e.Q4n], ["RoleId", t], ["Seat", o]) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeRideSharingPassengerResponse, t, a, o))
+            }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 50, "发送共乘玩法Change通知", ["RoleId", t], ["Seat", o])
+        }
+    }
+}, VehicleController.OnRemoveVehicleRideSharing = (t, o) => {
+    var e = ModelManager_1.ModelManager.VehicleModel;
+    if (e.IsReadyRiderSharing && e.RideSharingInfoMap.size) {
+        e = e.RideSharingInfoMap.values().next().value;
         const r = Protocol_1.Aki.Protocol.Sp_.create();
-        r.Q6n = -1 === e ? o.RoleId : e, Net_1.Net.Call(16857, r, e => {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "共乘RemoveRole请求失败", ["ErrorCode", e.Q4n], ["RoleId", r.Q6n])
+        r.Q6n = -1 === t ? e.RoleId : t, Net_1.Net.Call(18575, r, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "共乘RemoveRole请求失败", ["ErrorCode", e.Q4n], ["RoleId", r.Q6n]) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRemoveRideSharingPassengerResponse, t, o))
         }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 50, "发送共乘玩法Remove通知", ["RoleId", r.Q6n])
     }
 }, VehicleController.VehiclePassengerUpdateNotify = e => {
     var t;
-    e.Q6n ? (t = new VehicleInfoDefines_1.VehicleRideSharingInfo(e), ModelManager_1.ModelManager.VehicleModel.RideSharingInfoMap.set(e.fhl, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeRideSharingPassengerResponse, t.RoleId, t.Seat)) : (t = ModelManager_1.ModelManager.VehicleModel.RideSharingInfoMap.get(e.fhl), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRemoveRideSharingPassengerResponse, t.RoleId, t.Seat), (t = ModelManager_1.ModelManager.VehicleModel.GetEntityVehicleData(t.RoleCreatureId)) && ((t = t.DeepCopy()).Seat = -1, ModelManager_1.ModelManager.VehicleModel.UpdateEntityVehicleData(t)), ModelManager_1.ModelManager.VehicleModel.RideSharingInfoMap.delete(e.fhl)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 50, "收到共乘玩法UpdateNotify", ["RoleId", e.Q6n], ["SeatId", e.fhl])
+    e.Q6n ? (t = new VehicleInfoDefines_1.VehicleRideSharingInfo(e), ModelManager_1.ModelManager.VehicleModel.RideSharingInfoMap.set(e.fhl, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeRideSharingPassengerNotify, t.RoleId, t.Seat)) : (t = ModelManager_1.ModelManager.VehicleModel.RideSharingInfoMap.get(e.fhl), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRemoveRideSharingPassengerNotify, t.RoleId, t.Seat), (t = ModelManager_1.ModelManager.VehicleModel.GetEntityVehicleData(t.RoleCreatureId)) && ((t = t.DeepCopy()).Seat = -1, ModelManager_1.ModelManager.VehicleModel.UpdateEntityVehicleData(t)), ModelManager_1.ModelManager.VehicleModel.RideSharingInfoMap.delete(e.fhl)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 50, "收到共乘玩法UpdateNotify", ["RoleId", e.Q6n], ["SeatId", e.fhl])
 }, VehicleController.VehicleShareNotify = e => {
     ModelManager_1.ModelManager.VehicleModel.GetPlayerVehicleData(e.W5n) ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSpecialVehicleShareNotify, e) : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[VehicleShareNotify] 无法找到对应的玩家载具信息", ["PlayerId", e.W5n])
 }, VehicleController.MotorOutlookChange = e => {

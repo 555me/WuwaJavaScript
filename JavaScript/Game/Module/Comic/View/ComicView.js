@@ -10,14 +10,14 @@ const UE = require("ue"),
     ComicPanel_1 = require("./ComicPanel");
 class ComicView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.OpenParam = void 0, this.UZC = void 0, this.fgp = void 0, this.aPe = () => {
-            this.fgp || this.NextPageAsync()
-        }, this.DZC = () => {
+        super(...arguments), this.OpenParam = void 0, this.ihp = void 0, this.Ykp = void 0, this.aPe = () => {
+            this.Ykp || this.NextPageAsync()
+        }, this.rhp = () => {
             this.CloseMe()
-        }, this.xZC = () => {
+        }, this.ohp = () => {
             this.CloseMe()
         }, this.Wpu = (e, i) => {
-            "Sequence_Comic_Switch" === i && this.fgp?.SetResult()
+            "Sequence_Comic_Switch" === i && this.Ykp?.SetResult()
         }
     }
     OnRegisterComponent() {
@@ -32,15 +32,15 @@ class ComicView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         this.RootActor.OnSequencePlayEvent.Bind(this.Wpu);
         var e = this.OpenParam.ComicId,
-            e = (this.UZC = new ComicPanel_1.ComicPanel, {
+            e = (this.ihp = new ComicPanel_1.ComicPanel, {
                 ComicConfigId: e,
-                OnSkip: this.DZC,
-                OnComplete: this.xZC
+                OnSkip: this.rhp,
+                OnComplete: this.ohp
             });
-        await this.UZC.CreateThenShowByActorAsync(this.GetItem(0).GetOwner(), e), this.UZC.NextPageDelegate = this.aPe
+        await this.ihp.CreateThenShowByActorAsync(this.GetItem(0).GetOwner(), e), this.ihp.NextPageDelegate = this.aPe
     }
     async NextPageAsync() {
-        this.fgp || (this.fgp = new CustomPromise_1.CustomPromise, this.UiViewSequence?.PlayOrReplaySequenceByName("Switch", !0), await this.fgp.Promise, this.fgp = void 0, this.UZC?.NextPage())
+        this.Ykp || (this.Ykp = new CustomPromise_1.CustomPromise, this.UiViewSequence?.PlayOrReplaySequenceByName("Switch", !0), await this.Ykp.Promise, this.Ykp = void 0, this.ihp?.NextPage())
     }
     async OnBeforeHideAsync() {
         this.OpenParam.FadeBeforeHide && (ControllerHolder_1.ControllerHolder.ComicController.IsFadeBeforeHide = !1, await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(0, 3, "ComicView_OnBeforeHide"))

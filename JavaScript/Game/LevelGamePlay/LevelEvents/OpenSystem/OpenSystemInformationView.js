@@ -20,7 +20,7 @@ class OpenSystemInformationView extends OpenSystemBase_1.OpenSystemBase {
     GetViewName(e) {
         let o = void 0;
         e = ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayType(e.BoardId);
-        return 1 === e ? o = "InfoDisplayTypeOneView" : 2 === e ? o = "InfoDisplayTypeTwoView" : 3 === e ? o = "InfoDisplayTypeThreeView" : 4 === e && (o = "InfoDisplayTypeFourNewView"), o
+        return 1 === e ? o = "InfoDisplayTypeOneView" : 2 === e ? o = "InfoDisplayTypeTwoView" : 3 === e ? o = "InfoDisplayTypeThreeView" : 4 === e ? o = "InfoDisplayTypeFourNewView" : 5 === e && (o = "InfoDisplayTypeFiveView"), o
     }
 }
 exports.OpenSystemInformationView = OpenSystemInformationView;

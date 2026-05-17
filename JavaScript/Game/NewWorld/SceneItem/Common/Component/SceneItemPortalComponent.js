@@ -355,7 +355,7 @@ let SceneItemPortalComponent = SceneItemPortalComponent_1 = class SceneItemPorta
                 var t = this.oQs.D_K2_GetActorLocation();
                 const i = this.Erl(t);
                 this.vrl = TimerSystem_1.TimerSystem.Forever(t => {
-                    e.IsStreamingCompletedForLayers(i, !1, ResourceSystem_1.STREAMING_SOURCE_RADIUS, !1, void 0, !0) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 39, "传送门: 独立流送源Streaming完成", ["CreatureDataId", this.Wpo], ["PbDataId", this.wDe]), this.Srl(), this.xka(), this.I6a())
+                    e.IsStreamingCompletedForLayers2(i, !1, ResourceSystem_1.STREAMING_SOURCE_RADIUS, !1, void 0, !0) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 39, "传送门: 独立流送源Streaming完成", ["CreatureDataId", this.Wpo], ["PbDataId", this.wDe]), this.Srl(), this.xka(), this.I6a())
                 }, ResourceSystem_1.CHECK_STREAMING_INTERVAL)
             }
         }
@@ -382,19 +382,15 @@ let SceneItemPortalComponent = SceneItemPortalComponent_1 = class SceneItemPorta
         }
         t = "" === i ? void 0 : FNameUtil_1.FNameUtil.GetDynamicFName(i);
         if (FNameUtil_1.FNameUtil.IsEmpty(t))
-            for (const o of WorldDefine_1.dataLayerRuntimeHLOD) {
-                var r = (0, puerts_1.$ref)(void 0),
-                    a = FNameUtil_1.FNameUtil.GetDynamicFName(o);
-                UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldPartitionDataLayerNameByLabel(GlobalData_1.GlobalData.World, a, r), e.Add((0, puerts_1.$unref)(r))
-            } else {
-                var s = (0, puerts_1.$ref)(void 0);
-                UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldPartitionDataLayerNameByLabel(GlobalData_1.GlobalData.World, t, s), e.Add((0, puerts_1.$unref)(s))
-            }
+            for (const a of WorldDefine_1.dataLayerRuntimeHLOD) {
+                var r = FNameUtil_1.FNameUtil.GetDynamicFName(a);
+                r && e.Add(r)
+            } else t && e.Add(t);
         return e
     }
     Mrl() {
         var t, e;
-        return !this.rQs || !ModelManager_1.ModelManager.GameModeModel.UseWorldPartition || !!this.oQs?.IsValid() && (t = this.oQs.GetComponentByClass(UE.WorldPartitionStreamingSourceComponent.StaticClass()), e = this.oQs.D_K2_GetActorLocation(), e = this.Erl(e), t.IsStreamingCompletedForLayers(e, !1, ResourceSystem_1.STREAMING_SOURCE_RADIUS, !1, void 0, !0))
+        return !this.rQs || !ModelManager_1.ModelManager.GameModeModel.UseWorldPartition || !!this.oQs?.IsValid() && (t = this.oQs.GetComponentByClass(UE.WorldPartitionStreamingSourceComponent.StaticClass()), e = this.oQs.D_K2_GetActorLocation(), e = this.Erl(e), t.IsStreamingCompletedForLayers2(e, !1, ResourceSystem_1.STREAMING_SOURCE_RADIUS, !1, void 0, !0))
     }
     GetTriggerActor() {
         if (this.Eel) return this.Eel;
@@ -485,7 +481,7 @@ let SceneItemPortalComponent = SceneItemPortalComponent_1 = class SceneItemPorta
                             n = Vector_1.Vector.Create(),
                             m = (MathUtils_1.MathUtils.CommonTempRotator.FromUeRotator(m.Rotator()), MathUtils_1.MathUtils.CommonTempRotator.Quaternion(MathUtils_1.MathUtils.CommonTempQuat).GetUpVector(n), Vector_1.Vector.Create()),
                             o = (MathUtils_1.MathUtils.CommonTempRotator.FromUeRotator(o.Rotator()), MathUtils_1.MathUtils.CommonTempRotator.Quaternion(MathUtils_1.MathUtils.CommonTempQuat).GetUpVector(m), n.Equals(m));
-                        _ && a && (n = ModelManager_1.ModelManager.CameraModel.CameraTransform.GetRelativeTransform(s).op_Multiply(r), _.Tick(0), m = _.PlayerLocation, m = s.InverseTransformPosition(m.ToUeVector()), r = r.TransformPosition(m), m = Vector_1.Vector.Create(r), r = Vector_1.Vector.Create(n.GetLocation()), n = Vector_1.Vector.Create(), o && this.rWa(m, r, n) && !n.Equals(r) && (t = !0, o = Vector_1.Vector.Dist(m, n), c.BeforeTeleportCameraSettings = new UE.SCameraModifier_Settings, c.BeforeTeleportCameraSettings.Priority = E, c.BeforeTeleportCameraSettings.IsModifiedArmLength = !0, c.BeforeTeleportCameraSettings.ArmLength = o, c.BeforeTeleportCameraSettings.IsLockInput = !0, a.ApplyCameraModify(void 0, 0, e * CommonDefine_1.SECOND_PER_MILLIONSECOND, 0, 0, c.BeforeTeleportCameraSettings, void 0, l?.FadeInCurve, l?.FadeOutCurve, void 0, "", void 0), a.Update(0)), CameraUtility_1.CameraUtility.GetCameraCharacterRotation(MathUtils_1.MathUtils.CommonTempRotator), c.AfterTeleportCameraSettings = new UE.SCameraModifier_Settings, c.BeforeTeleportCameraSettings?.IsModifiedArmLength && (c.AfterTeleportCameraSettings.IsModifiedArmLength = !0, c.AfterTeleportCameraSettings.ArmLength = c.BeforeTeleportCameraSettings.ArmLength), c.AfterTeleportCameraSettings.Priority = E, c.AfterTeleportCameraSettings.IsModifiedArmRotation = !0, c.AfterTeleportCameraSettings.IsModifiedArmRotationPitch = !0, c.AfterTeleportCameraSettings.IsModifiedArmRotationYaw = !0, c.AfterTeleportCameraSettings.IsModifiedArmRotationRoll = !0, c.AfterTeleportCameraSettings.ArmRotation = new UE.Rotator(_.CameraRotation.Pitch - MathUtils_1.MathUtils.CommonTempRotator.Pitch, _.CameraRotation.Yaw - MathUtils_1.MathUtils.CommonTempRotator.Yaw, _.CameraRotation.Roll - MathUtils_1.MathUtils.CommonTempRotator.Roll), c.AfterTeleportCameraSettings.ResetFinalArmRotation = !0, c.AfterTeleportCameraSettings.IsResetFinalArmRotationToSpecificPitch = !0, c.AfterTeleportCameraSettings.ResetFinalArmRotationToSpecificPitch = _.CameraRotation.Pitch, c.AfterTeleportCameraSettings.IsResetFinalArmRotationToSpecificYaw = !0, c.AfterTeleportCameraSettings.ResetFinalArmRotationToSpecificYaw = _.CameraRotation.Yaw - MathUtils_1.MathUtils.CommonTempRotator.Yaw, c.AfterTeleportCameraSettings.IsLockInput = !0), SceneItemPortalComponent_1.sKa(Math.max(ROLE_TELEPORT_SCREEN_EFFECT_INTERVAL, e)), !t || e < TimerSystem_1.MIN_TIME ? this.p4a(c) : (h.Entity.GetComponent(192).SetTimeScale(1 / 0, 0, void 0, e * CommonDefine_1.SECOND_PER_MILLIONSECOND, 11), TimerSystem_1.TimerSystem.Delay(() => {
+                        _ && a && (n = ModelManager_1.ModelManager.CameraModel.CameraTransform.GetRelativeTransform(s).op_Multiply(r), _.Tick(0), m = _.PlayerLocation, m = s.InverseTransformPosition(m.ToUeVector()), r = r.TransformPosition(m), m = Vector_1.Vector.Create(r), r = Vector_1.Vector.Create(n.GetLocation()), n = Vector_1.Vector.Create(), o && this.rWa(m, r, n) && !n.Equals(r) && (t = !0, o = Vector_1.Vector.Dist(m, n), c.BeforeTeleportCameraSettings = new UE.SCameraModifier_Settings, c.BeforeTeleportCameraSettings.Priority = E, c.BeforeTeleportCameraSettings.IsModifiedArmLength = !0, c.BeforeTeleportCameraSettings.ArmLength = o, c.BeforeTeleportCameraSettings.IsLockInput = !0, a.ApplyCameraModify(void 0, 0, e * CommonDefine_1.SECOND_PER_MILLIONSECOND, 0, 0, c.BeforeTeleportCameraSettings, void 0, l?.FadeInCurve, l?.FadeOutCurve, void 0, "", void 0), a.Update(0)), CameraUtility_1.CameraUtility.GetCameraCharacterRotation(MathUtils_1.MathUtils.CommonTempRotator), c.AfterTeleportCameraSettings = new UE.SCameraModifier_Settings, c.BeforeTeleportCameraSettings?.IsModifiedArmLength && (c.AfterTeleportCameraSettings.IsModifiedArmLength = !0, c.AfterTeleportCameraSettings.ArmLength = c.BeforeTeleportCameraSettings.ArmLength), c.AfterTeleportCameraSettings.Priority = E, c.AfterTeleportCameraSettings.IsModifiedArmRotation = !0, c.AfterTeleportCameraSettings.IsModifiedArmRotationPitch = !0, c.AfterTeleportCameraSettings.IsModifiedArmRotationYaw = !0, c.AfterTeleportCameraSettings.IsModifiedArmRotationRoll = !0, c.AfterTeleportCameraSettings.ArmRotation = new UE.Rotator(_.CameraRotation.Pitch - MathUtils_1.MathUtils.CommonTempRotator.Pitch, _.CameraRotation.Yaw - MathUtils_1.MathUtils.CommonTempRotator.Yaw, _.CameraRotation.Roll - MathUtils_1.MathUtils.CommonTempRotator.Roll), c.AfterTeleportCameraSettings.ResetFinalArmRotation = !0, c.AfterTeleportCameraSettings.IsResetFinalArmRotationToSpecificPitch = !0, c.AfterTeleportCameraSettings.ResetFinalArmRotationToSpecificPitch = _.CameraRotation.Pitch, c.AfterTeleportCameraSettings.IsResetFinalArmRotationToSpecificYaw = !0, c.AfterTeleportCameraSettings.ResetFinalArmRotationToSpecificYaw = _.CameraRotation.Yaw - MathUtils_1.MathUtils.CommonTempRotator.Yaw, c.AfterTeleportCameraSettings.IsLockInput = !0), SceneItemPortalComponent_1.sKa(Math.max(ROLE_TELEPORT_SCREEN_EFFECT_INTERVAL, e)), !t || e < TimerSystem_1.MIN_TIME ? this.p4a(c) : (h.Entity.GetComponent(192).SetTimeScale(1 / 0, 0, void 0, e * CommonDefine_1.SECOND_PER_MILLIONSECOND, 12), TimerSystem_1.TimerSystem.Delay(() => {
                             this.p4a(c)
                         }, e))
                     } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 7, "传送门: 失败,找不到当前玩家角色")
@@ -504,7 +500,7 @@ let SceneItemPortalComponent = SceneItemPortalComponent_1 = class SceneItemPorta
     }
     v4a(t) {
         var e, t = t.AfterTeleportTransform?.GetLocation();
-        t ? ((e = Protocol_1.Aki.Protocol.Km_.create()).F4n = this.Wpo, e.P5n = Vector_1.Vector.Create(t), Net_1.Net.Call(26663, e, t => {
+        t ? ((e = Protocol_1.Aki.Protocol.Km_.create()).F4n = this.Wpo, e.P5n = Vector_1.Vector.Create(t), Net_1.Net.Call(24908, e, t => {
             t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "PassPortalRequest返回错误", ["PortalEntityId", this.Wpo])
         })) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "PassPortalRequest获取新位置出错", ["PortalEntityId", this.Wpo])
     }

@@ -52,7 +52,7 @@ class SkinItemContentData {
 }
 class SkinItemContent extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.H3e = void 0, this.x7f = void 0, this.D3g = void 0, this.NOe = 0, this.Tpp = void 0, this.d2t = () => new RewardItemGrid, this.zSl = () => {
+        super(...arguments), this.H3e = void 0, this.x7f = void 0, this.D3g = void 0, this.NOe = 0, this.cHp = void 0, this.d2t = () => new RewardItemGrid, this.zSl = () => {
             if (this.x7f) {
                 var t = new Array;
                 for (const o of this.x7f.AllData) {
@@ -92,7 +92,7 @@ class SkinItemContent extends GridProxyAbstract_1.GridProxyAbstract {
     }
     OnStart() {
         this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8), this.d2t), this.D3g = new TotalTopUpPayAdditiveTagItem_1.TotalTopUpPayAdditiveTagItem, this.D3g.CreateByResourceIdAsync("UiItem_CumulativeRechargeScoreTag", this.GetItem(17)).then(() => {
-            void 0 !== this.Tpp && this.D3g?.RefreshByGoodsId(this.Tpp)
+            void 0 !== this.cHp && this.D3g?.RefreshByGoodsId(this.cHp)
         })
     }
     Refresh(t, i, e) {
@@ -107,7 +107,7 @@ class SkinItemContent extends GridProxyAbstract_1.GridProxyAbstract {
                         IconPath: i,
                         Count: t
                     })
-                }), this.H3e?.RefreshByData(s), this.Tpp = t?.ShopMotorSkinData?.GetPayShopGoods()?.GetGoodsId() ?? 0, this.D3g?.InAsyncLoading() || this.D3g?.RefreshByGoodsId(this.Tpp)
+                }), this.H3e?.RefreshByData(s), this.cHp = t?.ShopMotorSkinData?.GetPayShopGoods()?.GetGoodsId() ?? 0, this.D3g?.InAsyncLoading() || this.D3g?.RefreshByGoodsId(this.cHp)
             }
         }
     }

@@ -25,7 +25,7 @@ const Log_1 = require("../../../Core/Common/Log"),
 class UnopenedAreaPullback {
     constructor() {
         this.pLe = "Input Limited Action", this.rBe = TOLERANCE_DISTANCE * DISTANCE_FACOR, this.nBe = !1, this.sBe = !1, this.aBe = !1, this.hBe = !1, this.lBe = void 0, this._Be = Vector_1.Vector.Create(), this.uBe = Vector_1.Vector.Create(), this.jye = Vector_1.Vector.Create(), this.RTe = Vector_1.Vector.Create(), this.Hte = void 0, this.cBe = void 0, this.mBe = void 0, this.dBe = void 0, this.xie = (t, e) => {
-            this.hBe && (this.CBe(t), this.sBe && (e?.Valid && (e.Entity.GetComponent(191).StopMoveToLocation(), this.gBe(e, !1)), this.gBe(t, !0), this.fBe(t)), e?.Valid && EventSystem_1.EventSystem.EmitWithTarget(e.Entity, EventDefine_1.EEventName.OnEnterOrExitUnopenedArea, !1), t?.Valid) && EventSystem_1.EventSystem.EmitWithTarget(t.Entity, EventDefine_1.EEventName.OnEnterOrExitUnopenedArea, !0)
+            this.hBe && (this.CBe(t), this.sBe) && (e?.Valid && (e.Entity.GetComponent(191).StopMoveToLocation(), this.gBe(e, !1)), this.gBe(t, !0), this.fBe(t))
         }
     }
     Tick(t) {
@@ -85,8 +85,8 @@ class UnopenedAreaPullback {
         ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() || (this.sBe && this.EBe(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 42, "在未开放区域待太久，开始传送"), this.UBe())
     }
     UBe() {
-        Net_1.Net.Call(20616, Protocol_1.Aki.Protocol.ECs.create(), t => {
-            t.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 28944)
+        Net_1.Net.Call(16437, Protocol_1.Aki.Protocol.ECs.create(), t => {
+            t.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 26433)
         })
     }
     TBe(t) {
@@ -115,7 +115,7 @@ class UnopenedAreaPullback {
         })
     }
     yBe(t) {
-        t && this.nBe && (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(11), this.nBe = !1), t || this.nBe || (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(11, [18]), this.nBe = !0)
+        t && this.nBe && (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(12), this.nBe = !1), t || this.nBe || (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(12, [18]), this.nBe = !0)
     }
     LBe(t) {
         (this.aBe = t) || SceneEffectStateManager_1.default.SetSceneEffectState(0, 0)

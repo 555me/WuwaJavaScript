@@ -17,8 +17,8 @@ const UE = require("ue"),
     PinballLevelItem_1 = require("./PinballLevelItem");
 class PinballLevelView extends PinballMainChildViewBase_1.PinballMainChildViewBase {
     constructor() {
-        super(...arguments), this.ekC = void 0, this.skC = void 0, this.akC = void 0, this.hkC = void 0, this.lkC = void 0, this._kC = void 0, this.ukC = void 0, this.Jj1 = (i, e, t) => {
-            this.ukC && this.ukC.SetToggleState(0), this.ukC = t, this.ukC.SetToggleState(1), this.ekC.Refresh(e), this.ViewModel.SetSelectLevelData(i);
+        super(...arguments), this.yNC = void 0, this.RNC = void 0, this.LNC = void 0, this.bNC = void 0, this.wNC = void 0, this.PNC = void 0, this.ANC = void 0, this.Jj1 = (i, e, t) => {
+            this.ANC && this.ANC.SetToggleState(0), this.ANC = t, this.ANC.SetToggleState(1), this.yNC.Refresh(e), this.ViewModel.SetSelectLevelData(i);
             t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(i.LevelId);
             const s = 2 !== i.PassStatus,
                 n = 0 < t.ShowRoleId;
@@ -48,38 +48,38 @@ class PinballLevelView extends PinballMainChildViewBase_1.PinballMainChildViewBa
         ]
     }
     async OnBeforeStartAsync() {
-        this.ekC = new PinballLevelInfoPanel_1.PinballLevelInfoPanel, this.skC = new PinballMainChapterItem_1.PinballMainChapterItem, this.akC = new PinballLevelItem_1.PinballLevelItem, this.hkC = new PinballLevelItem_1.PinballLevelItem, this.lkC = new PinballLevelItem_1.PinballLevelItem, this._kC = new PinballCowLevelItem_1.PinballCowLevelItem, this.akC.OnTogLevelClick = this.Jj1, this.hkC.OnTogLevelClick = this.Jj1, this.lkC.OnTogLevelClick = this.Jj1, this._kC.OnTogLevelClick = this.Jj1, await Promise.all([this.ekC.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.skC.CreateThenShowByActorAsync(this.GetItem(9).GetOwner()), this.akC.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()), this.hkC.CreateThenShowByActorAsync(this.GetItem(6).GetOwner()), this.lkC.CreateThenShowByActorAsync(this.GetItem(7).GetOwner()), this._kC.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())]), this.dkC()
+        this.yNC = new PinballLevelInfoPanel_1.PinballLevelInfoPanel, this.RNC = new PinballMainChapterItem_1.PinballMainChapterItem, this.LNC = new PinballLevelItem_1.PinballLevelItem, this.bNC = new PinballLevelItem_1.PinballLevelItem, this.wNC = new PinballLevelItem_1.PinballLevelItem, this.PNC = new PinballCowLevelItem_1.PinballCowLevelItem, this.LNC.OnTogLevelClick = this.Jj1, this.bNC.OnTogLevelClick = this.Jj1, this.wNC.OnTogLevelClick = this.Jj1, this.PNC.OnTogLevelClick = this.Jj1, await Promise.all([this.yNC.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.RNC.CreateThenShowByActorAsync(this.GetItem(9).GetOwner()), this.LNC.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()), this.bNC.CreateThenShowByActorAsync(this.GetItem(6).GetOwner()), this.wNC.CreateThenShowByActorAsync(this.GetItem(7).GetOwner()), this.PNC.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())]), this.DNC()
     }
     async OnPlayingStartSequenceAsync() {
         await this.PlayRootSequenceAsync("PlanetMaskShow")
     }
     OnBeforeShow() {
-        this.zNC(), this.iHd()
+        this.P6C(), this.iHd()
     }
     async OnPlayingCloseSequenceAsync() {
         await this.PlayRootSequenceAsync("PlanetMaskHide")
     }
-    zNC() {
+    P6C() {
         var i;
         this.ViewModel && (i = this.ViewModel.GetChapterData(), i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballChapterConfigById(i.ChapterId), this.ViewModel.SetViewTitle?.(i.Name), this.ViewModel.SetViewHelpId?.(PinballDefine_1.PINBALL_MAIN_LEVEL_HELP), this.ViewModel.SetOverrideCloseFunc(this.plo), this.ViewModel.ChangePlanetTexture?.(i.PlanetBg), this.ViewModel.ChangePlanetMaskTexture?.(i.PlanetMaskBg), this.ViewModel.ChangePlanetSwitchTexture?.(i.PlanetBg))
     }
-    dkC() {
+    DNC() {
         var i = this.ViewModel.GetChapterData();
-        i && (this.skC.Refresh(i), this.skC.SetProgressActive(!1))
+        i && (this.RNC.Refresh(i), this.RNC.SetProgressActive(!1))
     }
     iHd() {
         var e = this.ViewModel.GetLevelDataList(),
             i = this.ViewModel.GetSelectLevelData(),
-            t = this.wKC(e),
+            t = this.XZC(e),
             s = i || t,
-            n = [this.akC, this.hkC, this.lkC, this._kC];
+            n = [this.LNC, this.bNC, this.wNC, this.PNC];
         for (let i = 0; i < e.length; i++) {
             var a = e[i],
                 l = n[i];
-            l && (l.Refresh(a), a.LevelId === s.LevelId) && (l.SelectLevel(), Info_1.Info.IsInGamepad()) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(l.GetRootItem(), !0, !0)
+            l && (l.Refresh(a), a.LevelId === s.LevelId) && (l.SelectLevel(), Info_1.Info.IsInGamepad()) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(l.GetRootItem(), !0)
         }
     }
-    wKC(i) {
+    XZC(i) {
         let e = void 0;
         for (const t of i) {
             if (2 === t.PassStatus) {
@@ -100,7 +100,7 @@ class PinballLevelView extends PinballMainChildViewBase_1.PinballMainChildViewBa
         }
     }
     GetGuideUiItemAndUiItemForShowEx(i) {
-        if ("Level" === i[0]) return this.ekC.GetGuideUiItemAndUiItemForShowEx(i.slice(1))
+        if ("Level" === i[0]) return this.yNC.GetGuideUiItemAndUiItemForShowEx(i.slice(1))
     }
 }
 exports.PinballLevelView = PinballLevelView;

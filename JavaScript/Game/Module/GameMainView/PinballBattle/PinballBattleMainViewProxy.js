@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.PinballBattleMainViewProxy = void 0;
 const CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
+    Info_1 = require("../../../../Core/Common/Info"),
     UiLayerType_1 = require("../../../Ui/Define/UiLayerType"),
     UiModel_1 = require("../../../Ui/UiModel"),
     ActivityControllerHolder_1 = require("../../Activity/ActivityControllerHolder"),
@@ -16,13 +17,13 @@ class PinballBattleMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy {
         return !1
     }
     async OnBeforeStartAsync() {
-        await Promise.all([this.NdC()])
+        await Promise.all([this.uCC()])
     }
     OnStart() {
-        this.BattlePanel.GetOriginalItem()?.SetAsFirstHierarchy()
+        Info_1.Info.IsBuildShipping || this.BattlePanel.GetOriginalItem()?.SetAsFirstHierarchy()
     }
-    async NdC() {
-        this.BattlePanel = await this.CreateChildPanel("UiItem_FlipperMainBattle", this.View.GetContentPanel(), PinballBattleMainBattlePanel_1.PinballBattleMainBattlePanel, !0, !0, 44)
+    async uCC() {
+        this.BattlePanel = await this.CreateChildPanel("UiItem_FlipperMainBattle", this.View.GetContentPanel(), PinballBattleMainBattlePanel_1.PinballBattleMainBattlePanel, !0, !0, 17)
     }
     async OnPlayingHideSequenceAsync() {
         var e;

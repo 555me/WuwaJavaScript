@@ -37,7 +37,7 @@ let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVi
         if (this.Lo)
             for (const e of this.Lo.Configs) e.Type === IComponent_1.EProceduralVisualType.LookAt && this.shf(t, e)
     }
-    _OC(t, e, o) {
+    b4C(t, e, o) {
         t && "KeepInitialPitchRoll" === t && (o.Pitch = e.Pitch, o.Roll = e.Roll)
     }
     shf(r, i) {
@@ -53,7 +53,7 @@ let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVi
                     n = Rotator_1.Rotator.Create();
                     this.pUf.Rotation(n), o !== this.Hte.Owner && this.pUf.DeepCopy(this.Hte.ActorForwardProxy);
                     const l = Rotator_1.Rotator.Create(o.K2_GetActorRotation());
-                    return (this._OC(i.RotateMode, l, n), l.Equals2(n)) ? void 0 : (MathUtils_1.MathUtils.RotatorInterpConstantTo(l, n, r, t, s), o.K2_SetActorRotation(s.ToUeRotator(), !0), void EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnEntitySelfDirectionUpdate))
+                    return (this.b4C(i.RotateMode, l, n), l.Equals2(n)) ? void 0 : (MathUtils_1.MathUtils.RotatorInterpConstantTo(l, n, r, t, s), o.K2_SetActorRotation(s.ToUeRotator(), !0), void EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnEntitySelfDirectionUpdate))
                 }
                 n = Vector_1.Vector.Create();
                 let e = void 0;
@@ -70,11 +70,11 @@ let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVi
                     const l = Rotator_1.Rotator.Create();
                     n.Rotation(l);
                     a = Rotator_1.Rotator.Create(o.K2_GetActorRotation());
-                    this._OC(i.RotateMode, a, l), a.Equals2(l) || (MathUtils_1.MathUtils.RotatorInterpConstantTo(a, l, r, t, s), o.K2_SetActorRotation(s.ToUeRotator(), !0), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnEntitySelfDirectionUpdate))
+                    this.b4C(i.RotateMode, a, l), a.Equals2(l) || (MathUtils_1.MathUtils.RotatorInterpConstantTo(a, l, r, t, s), o.K2_SetActorRotation(s.ToUeRotator(), !0), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnEntitySelfDirectionUpdate))
                 }
             }
         }
     }
 };
-ProceduralVisualComponent = ProceduralVisualComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(351)], ProceduralVisualComponent), exports.ProceduralVisualComponent = ProceduralVisualComponent;
+ProceduralVisualComponent = ProceduralVisualComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(352)], ProceduralVisualComponent), exports.ProceduralVisualComponent = ProceduralVisualComponent;
 //# sourceMappingURL=ProceduralVisualComponent.js.map

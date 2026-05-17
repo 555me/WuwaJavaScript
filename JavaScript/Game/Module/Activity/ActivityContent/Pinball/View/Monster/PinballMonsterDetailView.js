@@ -17,14 +17,14 @@ const UE = require("ue"),
     PinballMonsterSkillTabItem_1 = require("./PinballMonsterSkillTabItem");
 class PinballMonsterDetailView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.LevelId = 0, this.SelectedGridIndex = -1, this.SelectedGridData = void 0, this.SelectedMonsterTypeConfig = void 0, this.SelectedSkillIndex = -1, this.GridDataList = [], this.TitleDataMap = new Map, this.MonsterDataMap = new Map, this.SkillTabItemDataList = [], this.SkillConfigList = [], this.nXC = ["Pinball_Monster_SkillName01", "Pinball_Monster_SkillName02", "Pinball_Monster_SkillName03"], this.wNo = void 0, this.GridScrollView = void 0, this.SkillLayout = void 0, this.BdItem = void 0, this.CaptionItem = void 0, this.Yhp = !1, this.sXC = i => {
+        super(...arguments), this.LevelId = 0, this.SelectedGridIndex = -1, this.SelectedGridData = void 0, this.SelectedMonsterTypeConfig = void 0, this.SelectedSkillIndex = -1, this.GridDataList = [], this.TitleDataMap = new Map, this.MonsterDataMap = new Map, this.SkillTabItemDataList = [], this.SkillConfigList = [], this.Wtp = ["Pinball_Monster_SkillName01", "Pinball_Monster_SkillName02", "Pinball_Monster_SkillName03"], this.wNo = void 0, this.GridScrollView = void 0, this.SkillLayout = void 0, this.BdItem = void 0, this.CaptionItem = void 0, this.Xpp = !1, this.Ktp = i => {
             1 === i.State && (i = i.View, this.SelectGrid(i.GridIndex))
-        }, this.aXC = i => {
+        }, this.Qtp = i => {
             this.SelectSkill(i)
         }, this.vtu = () => new PinballMonsterSkillTabItem_1.PinballMonsterSkillTabItem, this.I5t = () => {
             this.CloseMe()
         }, this.Wpu = (i, t) => {
-            "Switch02" === i && "Switch02" === t && this.Yhp && (this.RefreshSkillInfo(), this.Yhp = !1)
+            "Switch02" === i && "Switch02" === t && this.Xpp && (this.RefreshSkillInfo(), this.Xpp = !1)
         }
     }
     OnRegisterComponent() {
@@ -66,7 +66,7 @@ class PinballMonsterDetailView extends UiViewBase_1.UiViewBase {
                         Id: l
                     },
                     IsSelected: l === t,
-                    OnStateChangeDelegate: this.sXC
+                    OnStateChangeDelegate: this.Ktp
                 },
                 e = new PinballItemSyncMonsterGridView_1.PinballMonsterMultiTemplateGridData(s);
             i.push(e)
@@ -94,8 +94,8 @@ class PinballMonsterDetailView extends UiViewBase_1.UiViewBase {
                         e = ConfigManager_1.ConfigManager.PinballConfig.GetPinballMonsterSkillDisplayConfigById(e),
                         e = (this.SkillConfigList.push(e), {
                             IsSelected: i === this.SelectedSkillIndex,
-                            Name: this.nXC[i],
-                            OnSelected: this.aXC
+                            Name: this.Wtp[i],
+                            OnSelected: this.Qtp
                         });
                     this.SkillTabItemDataList.push(e)
                 }
@@ -115,7 +115,7 @@ class PinballMonsterDetailView extends UiViewBase_1.UiViewBase {
     }
     SelectSkill(i) {
         var t;
-        i < 0 || i >= this.SkillConfigList.length || (t = this.SelectedSkillIndex, this.SetSelectedSkillIndex(i), -1 !== t && this.SkillLayout?.GetLayoutItemByIndex(t)?.RefreshToggle(!1), this.SkillLayout?.GetLayoutItemByIndex(i)?.RefreshToggle(!1), this.Yhp = !0, this.UiViewSequence?.PlayOrReplaySequenceByName("Switch02"))
+        i < 0 || i >= this.SkillConfigList.length || (t = this.SelectedSkillIndex, this.SetSelectedSkillIndex(i), -1 !== t && this.SkillLayout?.GetLayoutItemByIndex(t)?.RefreshToggle(!1), this.SkillLayout?.GetLayoutItemByIndex(i)?.RefreshToggle(!1), this.Xpp = !0, this.UiViewSequence?.PlayOrReplaySequenceByName("Switch02"))
     }
     RefreshMonsterInfo() {
         var i;

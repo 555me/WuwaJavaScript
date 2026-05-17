@@ -10,9 +10,9 @@ const UE = require("ue"),
     SlidingBlocksJoystick_1 = require("./SlidingBlocksJoystick");
 class MobileControlItem extends ControlItem_1.ControlItem {
     constructor() {
-        super(...arguments), this.TJe = void 0, this.Uip = void 0, this.Dip = void 0, this.xip = void 0, this.nIu = () => {
+        super(...arguments), this.TJe = void 0, this.N_p = void 0, this.V_p = void 0, this.H_p = void 0, this.nIu = () => {
             ControllerHolder_1.ControllerHolder.InputController.InputAction(InputEnums_1.EInputAction.跳跃, 1)
-        }, this.DWC = () => {
+        }, this.WJC = () => {
             ControllerHolder_1.ControllerHolder.InputController.InputAction(InputEnums_1.EInputAction.闪避, 1)
         }, this.OnClimbBtnClick = () => {
             super.OnClimbBtnClick()
@@ -35,19 +35,19 @@ class MobileControlItem extends ControlItem_1.ControlItem {
             [2, this.OnFallDownBtnClick],
             [3, this.OnClimbBtnClick],
             [4, this.nIu],
-            [5, this.DWC]
+            [5, this.WJC]
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.TJe = await this.xWC(), this.Uip = this.GetButton(1), this.Dip = this.GetButton(2), this.xip = this.GetButton(3);
-        var t = this.xip.GetOwner(),
+        await super.OnBeforeStartAsync(), this.TJe = await this.KJC(), this.N_p = this.GetButton(1), this.V_p = this.GetButton(2), this.H_p = this.GetButton(3);
+        var t = this.H_p.GetOwner(),
             t = (this.ClimbBtnItem = await this.NewButton(t), ModelManager_1.ModelManager.SlidingBlocksModel.GameData.PlayMode);
-        "MainLine" === t && (this.Uip?.RootUIComp.SetUIActive(!1), this.Dip?.RootUIComp.SetUIActive(!1))
+        "MainLine" === t && (this.N_p?.RootUIComp.SetUIActive(!1), this.V_p?.RootUIComp.SetUIActive(!1))
     }
     OnTick(t) {
         super.OnTick(t), this.TJe?.Tick(t)
     }
-    async xWC() {
+    async KJC() {
         var t = new SlidingBlocksJoystick_1.SlidingBlocksJoystick,
             i = this.GetItem(0);
         return await t.NewByRootActorAsync(i.GetOwner(), this.RootItem), t.SetEnable(!0), t.ShowBattleVisibleChildView(), t

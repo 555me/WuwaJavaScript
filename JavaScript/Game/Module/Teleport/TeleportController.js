@@ -80,10 +80,10 @@ class TeleportController extends ControllerBase_1.ControllerBase {
         return !(e !== Protocol_1.Aki.Protocol.v4s.SL_ && e !== Protocol_1.Aki.Protocol.v4s.Xvs && e !== Protocol_1.Aki.Protocol.v4s.Proto_Fall || !ModelManager_1.ModelManager.AutoRunModel.IsInLogicTreeGmMode()) || !(e !== Protocol_1.Aki.Protocol.v4s.cVu || !ModelManager_1.ModelManager.PlotModel.IsInHighLevelPlot())
     }
     static OnInit() {
-        return Net_1.Net.Register(19037, this.AIo), Net_1.Net.Register(27980, this.Nkl), Net_1.Net.Register(15793, this.P$_), !0
+        return Net_1.Net.Register(20412, this.AIo), Net_1.Net.Register(16809, this.Nkl), Net_1.Net.Register(21484, this.P$_), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(19037), Net_1.Net.UnRegister(27980), Net_1.Net.UnRegister(15793), !0
+        return Net_1.Net.UnRegister(20412), Net_1.Net.UnRegister(16809), Net_1.Net.UnRegister(21484), !0
     }
     static OnTick(e) {
         var o = ModelManager_1.ModelManager.TeleportModel.TeleportContext;
@@ -134,7 +134,7 @@ exports.TeleportController = TeleportController, (_a = TeleportController).JFf =
 }, TeleportController.P$_ = o => {
     Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 45, "收到上线播放CG请求", ["Name", o.x$_]), LevelLoadingController_1.LevelLoadingController.OpenLoading(7, 2), ModelManager_1.ModelManager.GameModeModel.PlayTravelMp4 = !0, LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(18, 5, void 0, o.x$_, () => {
         var e = Protocol_1.Aki.Protocol.D$_.create();
-        e.x$_ = o.x$_, o.x$_ || Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 45, "收到的CG名称不存在", ["Name", o.x$_]), Net_1.Net.Call(21095, e, e => {
+        e.x$_ = o.x$_, o.x$_ || Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 45, "收到的CG名称不存在", ["Name", o.x$_]), Net_1.Net.Call(17997, e, e => {
             e && e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 45, "播放CG完成请求失败", ["ErrorCode", e.Cvs]), ModelManager_1.ModelManager.TeleportModel.TeleportContext?.CgTeleportCompleted?.SetResult(!0), ModelManager_1.ModelManager.GameModeModel.VideoStartPromise?.SetResult(!0), LevelLoadingController_1.LevelLoadingController.CloseLoading(18), LevelLoadingController_1.LevelLoadingController.CloseLoading(7)
         })
     }, !1)

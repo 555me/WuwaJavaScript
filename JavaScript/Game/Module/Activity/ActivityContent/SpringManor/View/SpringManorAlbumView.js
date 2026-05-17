@@ -191,7 +191,7 @@ class SpringManorAlbumView extends UiViewBase_1.UiViewBase {
     Qyg(t) {
         this.Ybg = void 0;
         let i = t.State;
-        1 === t.State && this.QXg(t.ConfigId) && (i = 0), this.YtC(t.ConfigId, t.State), 0 === this.qyg ? this.Zbg(t, i) : this.eRg(t, i)
+        1 === t.State && this.QXg(t.ConfigId) && (i = 0), this.srC(t.ConfigId, t.State), 0 === this.qyg ? this.Zbg(t, i) : this.eRg(t, i)
     }
     eRg(t, i) {
         var e = 0 === i,
@@ -204,7 +204,7 @@ class SpringManorAlbumView extends UiViewBase_1.UiViewBase {
             t = (this.GetButton(8)?.RootUIComp?.SetUIActive(!i), this.GetItem(6)?.SetUIActive(!0), this.GetTexture(9)?.SetUIActive(!i), ConfigManager_1.ConfigManager.SpringManorConfig?.GetSpringManorBookItemById(t.ConfigId));
         t && (e = i && !StringUtils_1.StringUtils.IsBlank(t.IllustrationPath), this.GetTexture(7)?.SetUIActive(e), r = 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? t.PohtoPath : t.GirlPohtoPath, this.Ybg = i ? void 0 : r, e && this.SetTextureByPath(t.IllustrationPath, this.GetTexture(7)), this.SetTextureByPath(i ? this.Jbg : r, this.GetTexture(9)), this.SetTextureByPath(this.Jbg, this.GetTexture(17)))
     }
-    YtC(t, i) {
+    srC(t, i) {
         var e = 0 === i,
             r = 1 === i,
             s = 2 === i,

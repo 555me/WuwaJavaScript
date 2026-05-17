@@ -13,7 +13,7 @@ const Log_1 = require("../../../../../../../Core/Common/Log"),
     GameplayAbilityVisionMisc_1 = require("./GameplayAbilityVisionMisc");
 class GameplayAbilityVisionControl extends GameplayAbilityVisionBase_1.GameplayAbilityVisionBase {
     constructor() {
-        super(...arguments), this.wZo = void 0, this.BZo = void 0, this.kQo = 0, this.ota = void 0, this.ACp = !1, this._yo = (i, t, e) => {
+        super(...arguments), this.wZo = void 0, this.BZo = void 0, this.kQo = 0, this.ota = void 0, this.U6p = !1, this._yo = (i, t, e) => {
             t < Number.EPSILON && (this.TeamComponent?.SetTeamTag(1), this.GameplayTagComponent.HasTag(GameplayAbilityVisionMisc_1.skillTag) ? this.wZo || (this.wZo = this.GameplayTagComponent.ListenForTagAddOrRemove(GameplayAbilityVisionMisc_1.skillTag, (i, t) => {
                 t || (this.wZo?.EndTask(), this.wZo = void 0, this.bZo())
             })) : this.bZo())
@@ -44,7 +44,7 @@ class GameplayAbilityVisionControl extends GameplayAbilityVisionBase_1.GameplayA
         return ModelManager_1.ModelManager.SceneTeamModel.SwitchGroup(i, -1, !0), !0
     }
     OnEndAbility() {
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 28, "GameplayAbilityVisionControl.OnEndAbility"), !(!GameplayAbilityVisionControl.VisionControlHandle || this.ACp || (this.ACp = !0, this.NZo(), 0))
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 28, "GameplayAbilityVisionControl.OnEndAbility"), !(!GameplayAbilityVisionControl.VisionControlHandle || this.U6p || (this.U6p = !0, this.NZo(), 0))
     }
     qZo(i) {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.CreatureDataComponent.GetSummonerId());
@@ -76,7 +76,7 @@ class GameplayAbilityVisionControl extends GameplayAbilityVisionBase_1.GameplayA
         })
     }
     Cga() {
-        this.ota = void 0, this.ACp = !1, this.CueComponent.AddCue(GameplayAbilityVisionMisc_1.ROLE_APPEAR_CUE_ID, {
+        this.ota = void 0, this.U6p = !1, this.CueComponent.AddCue(GameplayAbilityVisionMisc_1.ROLE_APPEAR_CUE_ID, {
             Sync: !0,
             Instant: !0
         });

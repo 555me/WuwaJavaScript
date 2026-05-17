@@ -16,7 +16,7 @@ const UE = require("ue"),
     BossPilingBuffSimpleItem_1 = require("./Item/BossPilingBuffSimpleItem");
 class BossPilingNewBuffTipsView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.SPe = void 0, this.rgi = !1, this.EHC = void 0, this.BuffItem = void 0, this.PlayRate = 1
+        super(...arguments), this.SPe = void 0, this.rgi = !1, this.AXC = void 0, this.BuffItem = void 0, this.PlayRate = 1
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -30,13 +30,13 @@ class BossPilingNewBuffTipsView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.EHC = new BossPilingBuffCountPanel, await this.EHC.CreateThenShowByResourceIdAsync("UiItem_BossPilingGameLevel", this.GetRootItem()), this.BuffItem = new BossPilingBuffSimpleItem_1.BossPilingBuffSimpleItem, await this.BuffItem.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
+        this.AXC = new BossPilingBuffCountPanel, await this.AXC.CreateThenShowByResourceIdAsync("UiItem_BossPilingGameLevel", this.GetRootItem()), this.BuffItem = new BossPilingBuffSimpleItem_1.BossPilingBuffSimpleItem, await this.BuffItem.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
     }
     OnStart() {
         var e = this.OpenParam,
             [i, s] = ConfigManager_1.ConfigManager.BossPilingConfig.GetTipsPlayRate(),
             s = (this.PlayRate = 1 < ModelManager_1.ModelManager.BossPilingModel.InstBuffAcquireCount ? s : i, ConfigManager_1.ConfigManager.BossPilingConfig.GetBuffInfo(e.BuffId));
-        this.EHC?.Refresh(e.OldValue, e.NewValue, Number(s.BuffId));
+        this.AXC?.Refresh(e.OldValue, e.NewValue, Number(s.BuffId));
         const t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemQualityConfig(s.Quality);
         this.rgi = 5 <= (t?.Id ?? 0);
         i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(this.rgi ? "NS_Fx_LGUI_Item_Golden" : "NS_Fx_LGUI_Item_Other");
@@ -48,7 +48,7 @@ class BossPilingNewBuffTipsView extends UiViewBase_1.UiViewBase {
         }), this.GetItem(6)?.SetUIActive(0 === e.OldValue), this.GetTexture(0)?.SetUIActive(!1)
     }
     OnAfterShow() {
-        this.SPe?.PlayLevelSequenceByName(this.rgi ? "Golden" : "Start01", !1, this.PlayRate), this.EHC?.PlaySequence(this.PlayRate)
+        this.SPe?.PlayLevelSequenceByName(this.rgi ? "Golden" : "Start01", !1, this.PlayRate), this.AXC?.PlaySequence(this.PlayRate)
     }
     OnBeforeDestroy() {
         ModelManager_1.ModelManager.BossPilingModel.InstBuffAcquireCount--, ModelManager_1.ModelManager.ItemModel.LastCloseTimeStamp = TimeUtil_1.TimeUtil.GetServerTimeStamp()

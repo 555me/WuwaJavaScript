@@ -6,7 +6,7 @@ const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
     Stats_1 = require("../../Common/Stats"),
     ConfigCommon_1 = require("../../Config/ConfigCommon"),
     RegressSignReward_1 = require("../Config/RegressSignReward"),
-    DB = "db_activity.db",
+    DB = "db_regressactivity.db",
     FILE = "h.回流活动(新).xlsx",
     TABLE = "RegressSignReward",
     COMMAND = "select BinData from `RegressSignReward`",
@@ -28,19 +28,19 @@ exports.configRegressSignRewardAll = {
         var n;
         if (ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start(), n = ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair)) {
             if (o) {
-                var i = KEY_PREFIX + ")";
-                const t = ConfigCommon_1.ConfigCommon.GetConfig(i);
+                var e = KEY_PREFIX + ")";
+                const t = ConfigCommon_1.ConfigCommon.GetConfig(e);
                 if (t) return getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), t
             }
             const t = new Array;
             for (;;) {
                 if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair)) break;
-                var e = void 0;
-                if ([n, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair), !n) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                e = RegressSignReward_1.RegressSignReward.getRootAsRegressSignReward(new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
-                t.push(e)
+                var i = void 0;
+                if ([n, i] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair), !n) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
+                i = RegressSignReward_1.RegressSignReward.getRootAsRegressSignReward(new byte_buffer_1.ByteBuffer(new Uint8Array(i.buffer)));
+                t.push(i)
             }
-            return o && (i = KEY_PREFIX + ")", ConfigCommon_1.ConfigCommon.SaveConfig(i, t, t.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), t
+            return o && (e = KEY_PREFIX + ")", ConfigCommon_1.ConfigCommon.SaveConfig(e, t, t.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), t
         }
         getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop()
     }

@@ -130,7 +130,7 @@ class MonsterDetectView extends UiTabViewBase_1.UiTabViewBase {
     }
     Bnl() {
         var e = this.ExtraParams,
-            e = "MonsterDetectView" === e.OpenTabViewName ? Number(e.OpenParam) : void 0;
+            e = "MonsterDetectView" === e.OpenTabViewName ? e.OpenParam : void 0;
         void 0 !== e && 0 < e && (this.Anl = !0)
     }
     wnl() {
@@ -139,7 +139,7 @@ class MonsterDetectView extends UiTabViewBase_1.UiTabViewBase {
     }
     OnBeforeShow() {
         var e = this.ExtraParams,
-            e = "MonsterDetectView" === e.OpenTabViewName ? Number(e.OpenParam) : void 0;
+            e = "MonsterDetectView" === e.OpenTabViewName ? e.OpenParam : void 0;
         let i = void 0;
         void 0 !== e && (0 < e ? i = Number(e) : this.K6e = -Number(e)), this.W6e = i, ModelManager_1.ModelManager.AdventureGuideModel.CurrentMonsterId = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("AdventureGuide", 27, "当前拾音辑录默认选择怪物", ["id", i]), this.V6e.UpdateData(16, Array.from(ModelManager_1.ModelManager.AdventureGuideModel.GetAllDetectMonsters().values())), this.SPe?.StopCurrentSequence(), this.SPe?.PlayLevelSequenceByName("Start"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AdventureHelpBtn, MONSTER_HELP)
     }

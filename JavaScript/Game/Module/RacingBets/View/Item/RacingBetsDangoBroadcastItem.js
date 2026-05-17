@@ -9,8 +9,8 @@ const UE = require("ue"),
     RacingBetsDefine_1 = require("../../RacingBetsDefine");
 class RacingBetsDangoBroadcastItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Kv1 = 0, this.DMC = 0, this.Xv1 = 0, this.Yv1 = !1, this.Kxc = void 0, this.$pt = void 0, this.kYC = !1, this.sCp = !1, this.Mxe = i => {
-            "TipsHide" === i && this.kYC && (this.GetItem(0).SetUIActive(!1), this.kYC = !1)
+        super(...arguments), this.Kv1 = 0, this.IRC = 0, this.Xv1 = 0, this.Yv1 = !1, this.Kxc = void 0, this.$pt = void 0, this.Jrp = !1, this.EVp = !1, this.Mxe = i => {
+            "TipsHide" === i && this.Jrp && (this.GetItem(0).SetUIActive(!1), this.Jrp = !1)
         }
     }
     OnRegisterComponent() {
@@ -31,14 +31,14 @@ class RacingBetsDangoBroadcastItem extends UiPanelBase_1.UiPanelBase {
         this.Kxc = i
     }
     OnTick(i) {
-        this.Yv1 ? (this.zv1(i), this.Xv1 += i, this.Xv1 > this.DMC && !this.sCp && (this.sCp = !0, this.kYC = !0, this.$pt?.PlaySequencePurely("TipsHide")), this.Xv1 > this.Kv1 && (this.Xv1 = 0, this.Yv1 = !1)) : this.Jv1()
+        this.Yv1 ? (this.zv1(i), this.Xv1 += i, this.Xv1 > this.IRC && !this.EVp && (this.EVp = !0, this.Jrp = !0, this.$pt?.PlaySequencePurely("TipsHide")), this.Xv1 > this.Kv1 && (this.Xv1 = 0, this.Yv1 = !1)) : this.Jv1()
     }
     zv1(i) {
         var e = this.GetItem(3);
         e.SetAnchorOffsetX(e.GetAnchorOffsetX() - i * RacingBetsDefine_1.RACING_BETS_DANGO_BROADCAST_MOVE_SPEED)
     }
     Jv1() {
-        this.Yv1 = !0, this.kYC = !1, this.sCp = !1;
+        this.Yv1 = !0, this.Jrp = !1, this.EVp = !1;
         var i = this.GetText(1),
             e = this.GetItem(3),
             t = this.GetTexture(2),
@@ -48,7 +48,7 @@ class RacingBetsDangoBroadcastItem extends UiPanelBase_1.UiPanelBase {
                 DangoId: h
             } = this.Kxc.GetDangoBroadcastText(), i.ShowTextNew(s), s = ConfigManager_1.ConfigManager.DangoConfig.GetDangoById(h), this.SetTextureShowUntilLoaded(s.Icon, t), t.SetUIActive(!0)), this.GetItem(0).SetUIActive(!0), this.$pt?.PlaySequencePurely("TipsShow"), this.GetItem(0).Width),
             s = (e.SetAnchorOffsetX(h), i.GetTextRenderSize().X);
-        s += t.Width, this.DMC = (h + s) / RacingBetsDefine_1.RACING_BETS_DANGO_BROADCAST_MOVE_SPEED, this.Kv1 = this.DMC + RacingBetsDefine_1.RACING_BETS_DANGO_BROADCAST_INTERVAL
+        s += t.Width, this.IRC = (h + s) / RacingBetsDefine_1.RACING_BETS_DANGO_BROADCAST_MOVE_SPEED, this.Kv1 = this.IRC + RacingBetsDefine_1.RACING_BETS_DANGO_BROADCAST_INTERVAL
     }
 }
 exports.RacingBetsDangoBroadcastItem = RacingBetsDangoBroadcastItem;

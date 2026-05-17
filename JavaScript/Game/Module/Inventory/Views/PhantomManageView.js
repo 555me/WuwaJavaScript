@@ -24,7 +24,7 @@ const UE = require("ue"),
     EMPTY_SELECT_TIPS_TEXT_ID = "PhantomManage_Tips01";
 class PhantomManageView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Urd = 0, this.r_u = 0, this.z3u = void 0, this.w1c = [], this.yil = void 0, this.A1c = void 0, this.vpt = void 0, this.lqe = void 0, this.vxt = void 0, this.J3u = void 0, this.Z3u = void 0, this._uC = !1, this.fTu = t => {
+        super(...arguments), this.Urd = 0, this.r_u = 0, this.z3u = void 0, this.w1c = [], this.yil = void 0, this.A1c = void 0, this.vpt = void 0, this.lqe = void 0, this.vxt = void 0, this.J3u = void 0, this.Z3u = void 0, this.nmC = !1, this.fTu = t => {
             0 === t && this.zao()
         }, this.SortViewDataSelectOn = (t, i) => {
             t = this.vRu(t) ? 1 : 0;
@@ -75,15 +75,15 @@ class PhantomManageView extends UiViewBase_1.UiViewBase {
             UiManager_1.UiManager.IsViewOpen("PhantomManageConfigView") || UiManager_1.UiManager.IsViewHide("PhantomManageConfigView") ? UiManager_1.UiManager.CloseView("PhantomManageConfigView", this.$Gu) : this.$Gu(!0)
         }, this.$Gu = t => {
             t && ControllerHolder_1.ControllerHolder.InventoryController.OpenManageConfigView()
-        }, this.a1C = () => {
+        }, this.C_C = () => {
             ControllerHolder_1.ControllerHolder.CalabashController.JumpToCalabashRootView("VisionRecoveryTabView")
-        }, this.h1C = () => {
+        }, this.p_C = () => {
             UiManager_1.UiManager.OpenView("PhantomSmartDiscardPopupView", void 0, (t, i) => {
                 let e = void 0;
                 UiManager_1.UiManager.IsViewOpen("PhantomManageView") ? e = UiManager_1.UiManager.GetViewByName("PhantomManageView") : UiManager_1.UiManager.IsViewOpen("InventoryView") && (e = UiManager_1.UiManager.GetViewByName("InventoryView")), e && e.AddChildViewById(i)
             })
-        }, this.uuC = t => {
-            this._uC = 1 === t, this.d4e(), this.zao()
+        }, this.smC = t => {
+            this.nmC = 1 === t, this.d4e(), this.zao()
         }
     }
     OnRegisterComponent() {
@@ -113,9 +113,9 @@ class PhantomManageView extends UiViewBase_1.UiViewBase {
             [12, this.FGu],
             [13, this.NGu],
             [11, this.mGu],
-            [17, this.h1C],
-            [18, this.a1C],
-            [19, this.uuC]
+            [17, this.p_C],
+            [18, this.C_C],
+            [19, this.smC]
         ]
     }
     async OnBeforeStartAsync() {
@@ -128,9 +128,9 @@ class PhantomManageView extends UiViewBase_1.UiViewBase {
     OnBeforeShow() {
         this.Urd = this.OpenParam ?? 0;
         var t = 0 < this.Urd ? ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(this.Urd) : void 0;
-        this.r_u = t ? this.Urd : 0, this.SetButtonUiActive(11, !1), this.SCi(), this.zgC(), this.d4e(), this.zao()
+        this.r_u = t ? this.Urd : 0, this.SetButtonUiActive(11, !1), this.SCi(), this.MpC(), this.d4e(), this.zao()
     }
-    zgC() {
+    MpC() {
         for (const t of Array.from(this.yil.GetSelectSet()))
             if (!ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(t)) {
                 this.yil.GetSelectSet().clear();
@@ -151,7 +151,7 @@ class PhantomManageView extends UiViewBase_1.UiViewBase {
     d4e() {
         var t = ModelManager_1.ModelManager.InventoryModel.GetItemDataBaseByMainType(3);
         let i = Array.from(t);
-        this._uC || (i = i.filter(t => {
+        this.nmC || (i = i.filter(t => {
             t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(t.GetUniqueId());
             return !!t && t.GetVisionNoCultivated()
         })), this.vpt.UpdateDataWithConfig(43, 4, i)

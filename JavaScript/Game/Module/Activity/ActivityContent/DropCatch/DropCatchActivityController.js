@@ -15,16 +15,16 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     DropCatchSubView_1 = require("./DropCatchSubView");
 class DropCatchActivityController extends ActivityControllerBase_1.ActivityControllerBase {
     constructor() {
-        super(...arguments), this.dtC = e => {
+        super(...arguments), this.EiC = e => {
             var t;
-            e && e.WZg && (t = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(DropCatchActivityController.ActivityId)) && (t.OnLevelRewardUpdateNotify(e.WZg), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DropCatchActivityRewardUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, DropCatchActivityController.ActivityId))
+            e && e.rtC && (t = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(DropCatchActivityController.ActivityId)) && (t.OnLevelRewardUpdateNotify(e.rtC), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DropCatchActivityRewardUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, DropCatchActivityController.ActivityId))
         }
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(23240, this.dtC)
+        Net_1.Net.Register(28159, this.EiC)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(23240)
+        Net_1.Net.UnRegister(28159)
     }
     OnOpenView(e) {}
     OnGetActivityResource(e) {
@@ -42,13 +42,13 @@ class DropCatchActivityController extends ActivityControllerBase_1.ActivityContr
     static RequestLevelReward(e) {
         var t = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(DropCatchActivityController.ActivityId);
         if (t) {
-            var r = Protocol_1.Aki.Protocol.FZg.create(),
-                o = (r.KZg = e, t.GetLevelData(e));
+            var r = Protocol_1.Aki.Protocol.JeC.create(),
+                o = (r.otC = e, t.GetLevelData(e));
             if (o) {
                 var i = [];
                 for (let e = 0; e < o.RewardStates.length; e++) 1 === o.RewardStates[e] && i.push(e);
-                r.KIf = i, Net_1.Net.Call(29379, r, e => {
-                    e && e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 21199)
+                r.KIf = i, Net_1.Net.Call(25447, r, e => {
+                    e && e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 29007)
                 })
             }
         }

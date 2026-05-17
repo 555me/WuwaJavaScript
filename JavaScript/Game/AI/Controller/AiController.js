@@ -123,7 +123,7 @@ class AiController {
         this.AiCoolDownList.set(t, [e ?? 0, !0]), ModelManager_1.ModelManager.GameModeModel.IsMulti && ((o = (i = Protocol_1.Aki.Protocol.Ai).Ie_.create()).H4n = [i.iNs.create({
             j4n: t,
             W4n: !0
-        })], CombatMessage_1.CombatNet.Send(26753, this.CharAiDesignComp.Entity, o)), void 0 !== e && s && s.IsValid() && s.Callback.Broadcast(!0)
+        })], CombatMessage_1.CombatNet.Send(28235, this.CharAiDesignComp.Entity, o)), void 0 !== e && s && s.IsValid() && s.Callback.Broadcast(!0)
     }
     GetCoolDownReady(t) {
         return this.GetCoolDownRemainTime(t) <= 0
@@ -141,7 +141,7 @@ class AiController {
         })], e.H4n = [s.iNs.create({
             j4n: t,
             W4n: !1
-        })], CombatMessage_1.CombatNet.Send(26753, this.CharAiDesignComp.Entity, e)))
+        })], CombatMessage_1.CombatNet.Send(28235, this.CharAiDesignComp.Entity, e)))
     }
     InitCooldownTimer(t, i) {
         var o = ModelManager_1.ModelManager.GameModeModel.IsMulti ? Time_1.Time.ServerTimeStamp : Time_1.Time.WorldTime;
@@ -176,7 +176,7 @@ class AiController {
     AiControlSwitchRequest(t, i) {
         var o = Protocol_1.Aki.Protocol.Ai.zXn.create();
         const e = t.GetComponent(0).GetCreatureDataId();
-        o.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(18970, o, t => {
+        o.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(17770, o, t => {
             t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 14, "AiControlSwitchRequest返回错误", ["EntityId", e], ["ErrorCode", t.Q4n]), i.ResetSwitchControlState())
         })
     }

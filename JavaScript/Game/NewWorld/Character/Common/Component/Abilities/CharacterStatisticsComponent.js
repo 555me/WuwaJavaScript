@@ -118,7 +118,7 @@ class CombatDataDamage extends CombatDataBase {
         super(t, s), this.DamageId = i, this.DamageValue = e, this.SkillId = a
     }
     ParseToString() {
-        var [t, i] = CombatDataBase.GetEntityConfigNameAndSkillName(this.AttackerId, this.DamageId, this.SkillId), e = CombatDataBase.GetEntityConfigName(this.TargetId), a = 0, a = EntitySystem_1.EntitySystem.Get(this.TargetId).GetComponent(186).GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_Life);
+        var [t, i] = CombatDataBase.GetEntityConfigNameAndSkillName(this.AttackerId, this.DamageId, this.SkillId), e = CombatDataBase.GetEntityConfigName(this.TargetId), a = 0, a = EntitySystem_1.EntitySystem.Get(this.TargetId).GetComponent(185).GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_Life);
         return StringUtils_1.StringUtils.Format("<Date>[{0}]</><Atk>{1}</>施放了<Skill>{2}</>对<Victim>{3}</>造成<NumDmg>{4}</>点伤害<Change>{5}</>", this.DateCreate, t ?? "", i ?? "", e ?? "", this.DamageValue.toString(), a <= 0 ? "(死亡)" : StringUtils_1.StringUtils.Format("({0}->{1})", (a + this.DamageValue).toString(), a.toString()))
     }
 }
@@ -127,7 +127,7 @@ class CombatDataHeal extends CombatDataBase {
         super(t, s), this.HealId = i, this.HealValue = e, this.SkillId = a
     }
     ParseToString() {
-        var [t, i] = CombatDataBase.GetEntityConfigNameAndSkillName(this.AttackerId, this.HealId, this.SkillId), e = CombatDataBase.GetEntityConfigName(this.TargetId), a = 0, s = EntitySystem_1.EntitySystem.Get(this.TargetId).GetComponent(186), a = s.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_Life), s = s.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.l5n);
+        var [t, i] = CombatDataBase.GetEntityConfigNameAndSkillName(this.AttackerId, this.HealId, this.SkillId), e = CombatDataBase.GetEntityConfigName(this.TargetId), a = 0, s = EntitySystem_1.EntitySystem.Get(this.TargetId).GetComponent(185), a = s.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_Life), s = s.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.l5n);
         return StringUtils_1.StringUtils.Format("<Date>[{0}]</><Atk>{1}</>施放了<Skill>{2}</>使<Victim>{3}</>恢复<NumDmg>{4}</>点生命<Change>{5}</>", this.DateCreate, t ?? "", i ?? "", e ?? "", this.HealValue.toString(), a === s ? "(满血)" : StringUtils_1.StringUtils.Format("({0}->{1})", a.toString(), (a - this.HealValue).toString()))
     }
 }

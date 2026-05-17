@@ -46,7 +46,7 @@ class ConvertShieldAttribute extends ExtraEffectBase_1.BuffEffect {
         var s = this.UXo ? this.InstigatorEntity?.Entity : i;
         if (s) {
             var s = s.CheckGetComponent(82),
-                r = i?.CheckGetComponent(186),
+                r = i?.CheckGetComponent(185),
                 s = s?.GetShieldValue(this.AXo) ?? 0;
             let t = s >= this.xXo,
                 e = s;
@@ -60,7 +60,7 @@ class ConvertShieldAttribute extends ExtraEffectBase_1.BuffEffect {
     }
     qXo(t) {
         var e = this.ijg.get(t);
-        e && t && (t.CheckGetComponent(186)?.RemoveModifier(this.ine ?? 0, e), this.ijg.delete(t))
+        e && t && (t.CheckGetComponent(185)?.RemoveModifier(this.ine ?? 0, e), this.ijg.delete(t))
     }
     OnRemoved() {
         var t = this.ExactOwnerEntity.CheckGetComponent(225);

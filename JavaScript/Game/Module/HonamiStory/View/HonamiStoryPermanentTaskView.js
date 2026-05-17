@@ -3,17 +3,19 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.HonamiStoryPermanentTaskView = void 0;
 const UE = require("ue"),
+    EventDefine_1 = require("../../../Common/Event/EventDefine"),
+    EventSystem_1 = require("../../../Common/Event/EventSystem"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiAsyncTask_1 = require("../../../Ui/Base/UiAsyncTask"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
     PopupCaptionItem_1 = require("../../../Ui/Common/PopupCaptionItem"),
+    LguiUtil_1 = require("../../Util/LguiUtil"),
     GenericScrollViewNew_1 = require("../../Util/ScrollView/GenericScrollViewNew"),
     HonamiStoryController_1 = require("../HonamiStoryController"),
+    HonamiStoryDefine_1 = require("../HonamiStoryDefine"),
     HonamiStoryPermanentTaskItem_1 = require("./HonamiStoryPermanentTaskItem"),
-    HonamiStoryProfitPanel_1 = require("./Items/HonamiStoryProfitPanel"),
-    LguiUtil_1 = require("../../Util/LguiUtil"),
-    HonamiStoryDefine_1 = require("../HonamiStoryDefine");
+    HonamiStoryProfitPanel_1 = require("./Items/HonamiStoryProfitPanel");
 class HonamiStoryPermanentTaskView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.CNe = void 0, this.lqe = void 0, this.T8e = void 0, this.dLm = void 0, this.VOe = () => {
@@ -50,7 +52,7 @@ class HonamiStoryPermanentTaskView extends UiViewBase_1.UiViewBase {
     Oim() {
         new UiAsyncTask_1.UiAsyncTask("RefreshProgress", async () => {
             await this.Gim()
-        }).Run()
+        }).Run(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshActivityTab, this.CNe.Id)
     }
     async Gim() {
         var e = this.CNe.GetPermanentTaskDataList();

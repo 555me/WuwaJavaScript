@@ -15,9 +15,9 @@ class BossPilingBossTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.CurrentId = 0, this.CurrentData = void 0, this.IsSelectOnCb = void 0, this.OnToggleStateChangeFunction = void 0, this.Layout = void 0, this.z0d = () => new BossPilingBossAchievementStar, this.Yai = i => {
             this.OnToggleStateChangeFunction && (this.GetItem(6)?.SetUIActive(!1), this.OnToggleStateChangeFunction(this.CurrentId))
-        }, this.mPC = () => {
+        }, this.sxC = () => {
             var i;
-            this.jqC() || (i = PublicUtil_1.PublicUtil.GetConfigTextByKey("BossPilingActivity_Main03"), i = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.CurrentData.UnlockTime, i), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByText(i))
+            this.h4C() || (i = PublicUtil_1.PublicUtil.GetConfigTextByKey("BossPilingActivity_Main03"), i = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.CurrentData.UnlockTime, i), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByText(i))
         }
     }
     OnRegisterComponent() {
@@ -36,21 +36,21 @@ class BossPilingBossTabItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).OnStateChange.Add(this.Yai), this.GetExtendToggle(0).OnUndeterminedClicked.Add(this.mPC), this.Layout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.z0d)
+        this.GetExtendToggle(0).OnStateChange.Add(this.Yai), this.GetExtendToggle(0).OnUndeterminedClicked.Add(this.sxC), this.Layout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.z0d)
     }
     OnBeforeDestroy() {
-        this.GetExtendToggle(0).OnStateChange.Remove(this.Yai), this.GetExtendToggle(0).OnUndeterminedClicked.Remove(this.mPC)
+        this.GetExtendToggle(0).OnStateChange.Remove(this.Yai), this.GetExtendToggle(0).OnUndeterminedClicked.Remove(this.sxC)
     }
     Refresh(i, t, s) {
         this.CurrentData = i, this.UpdateInfo()
     }
     OnTick() {
-        return !(!this.CurrentData || this.CurrentData.IsUnlock || (this.jqC() ? (this.UpdateInfo(!0), 1) : (this.RefreshRemainTime(), 0)))
+        return !(!this.CurrentData || this.CurrentData.IsUnlock || (this.h4C() ? (this.UpdateInfo(!0), 1) : (this.RefreshRemainTime(), 0)))
     }
     UpdateInfo(i = !1) {
         var t = this.CurrentData.Id !== this.CurrentId,
             s = (this.CurrentId = this.CurrentData.Id, ConfigManager_1.ConfigManager.BossPilingConfig.GetLevelInfo(this.CurrentId)),
-            e = this.jqC();
+            e = this.h4C();
         if (this.GetItem(9)?.SetUIActive(!e), this.GetItem(8)?.SetUIActive(e), this.GetSprite(7)?.SetUIActive(e), e) {
             this.GetText(1)?.ShowTextNew(s.LevelName);
             var e = ModelManager_1.ModelManager.BossPilingModel.GetActivityData(),
@@ -72,7 +72,7 @@ class BossPilingBossTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     Oei(i, t = !1) {
         this.GetExtendToggle(0).SetToggleState(i ? 1 : 0, t)
     }
-    jqC() {
+    h4C() {
         var i;
         return !!this.CurrentData.IsUnlock || ((i = this.CurrentData.UnlockTime <= TimeUtil_1.TimeUtil.GetServerTime()) && (this.CurrentData.IsUnlock = !0), i)
     }

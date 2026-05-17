@@ -12,7 +12,7 @@ class PinballLevelItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.OnTogLevelClick = void 0, this.Pe = void 0, this.$be = void 0, this.vke = () => new PinballLevelStarItem, this.pfm = () => {
             var e, t;
-            this.Pe && (t = this.fop(this.Pe.LevelId), e = this.Cop(this.Pe.LevelId), t = {
+            this.Pe && (t = this.Jcp(this.Pe.LevelId), e = this.Zcp(this.Pe.LevelId), t = {
                 LevelId: this.Pe.LevelId,
                 RealLevelId: this.Pe.LevelId,
                 LevelStarConditionIds: this.Pe.LevelStarConditionIds,
@@ -37,10 +37,10 @@ class PinballLevelItem extends UiPanelBase_1.UiPanelBase {
     OnStart() {
         this.$be = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.vke)
     }
-    fop(e) {
+    Jcp(e) {
         return 1 !== ModelManager_1.ModelManager.PinballModel.ActivityData.GetLevelLockStatus(e)
     }
-    Cop(e) {
+    Zcp(e) {
         return ModelManager_1.ModelManager.PinballModel.ActivityData.GetLevelPreConditionLockTexts(e)
     }
     Refresh(t) {
@@ -57,7 +57,7 @@ class PinballLevelItem extends UiPanelBase_1.UiPanelBase {
             })
         }
         this.$be.RefreshByData(s);
-        var e = this.fop(t.LevelId);
+        var e = this.Jcp(t.LevelId);
         this.GetItem(3).SetUIActive(e), this.GetItem(4).SetUIActive(!e)
     }
     SelectLevel() {

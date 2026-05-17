@@ -28,7 +28,7 @@ class VillageInfrBuildPanel extends UiPanelBase_1.UiPanelBase {
         return 1 === this.tJl ? this.PLr().Name : 2 === this.tJl ? "VillageInfr_Name" : ""
     }
     async OnBeforeStartAsync() {
-        this.tPf(), await Promise.all([this.QVm(), this.hFC()])
+        this.tPf(), await Promise.all([this.QVm(), this.Z7C()])
     }
     tPf() {
         var e = this.OpenParam;
@@ -37,19 +37,19 @@ class VillageInfrBuildPanel extends UiPanelBase_1.UiPanelBase {
     async QVm() {
         await this.LSc.CreateThenShowByActorAsync(this.GetItem(3).GetOwner(), this.OpenParam)
     }
-    async hFC() {
+    async Z7C() {
         await this.yda.CreateThenShowByActorAsync(this.GetItem(4).GetOwner(), this.OpenParam)
     }
     OnStart() {
-        this.P5e(), this.lFC(), this.GetButton(0).RootUIComp.SetUIActive(!1)
+        this.P5e(), this.e9C(), this.GetButton(0).RootUIComp.SetUIActive(!1)
     }
     Refresh(e) {
-        e && (this.OpenParam = e, this.tPf()), this.LSc.Refresh(e), this.yda.Refresh(e), this.lFC(), this.P5e()
+        e && (this.OpenParam = e, this.tPf()), this.LSc.Refresh(e), this.yda.Refresh(e), this.e9C(), this.P5e()
     }
     P5e() {
         this.GetText(1).ShowTextNew(this.eBn())
     }
-    lFC() {
+    e9C() {
         1 === this.tJl ? this.GetSprite(2).SetUIActive(ModelManager_1.ModelManager.VillageInfrModel.GetTraceTreeId() === this.r_u) : this.GetSprite(2).SetUIActive(!1)
     }
     SetBottomBtnClickCb(e) {

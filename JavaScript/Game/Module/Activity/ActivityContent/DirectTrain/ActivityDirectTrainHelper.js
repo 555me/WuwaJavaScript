@@ -50,18 +50,18 @@ class ActivityDirectTrainHelper {
     }
     static async RequestDirectTrainInfoBeforeActivityOpen() {
         var e = Protocol_1.Aki.Protocol.$U1.create(),
-            e = await Net_1.Net.CallAsync(27593, e);
+            e = await Net_1.Net.CallAsync(28783, e);
         if (e) return e
     }
     static RequestThroughTrain(e, r) {
         const t = Protocol_1.Aki.Protocol.zp_.create();
-        t.w6n = e, Net_1.Net.Call(26818, t, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27617) : ((e = ModelManager_1.ModelManager.ActivityDirectTrainModel.GetSkipQuestId(t.w6n)) !== ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()?.Id && QuestController_1.QuestNewController.RequestTrackQuest(e, !0, 1), r?.()))
+        t.w6n = e, Net_1.Net.Call(21409, t, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15513) : ((e = ModelManager_1.ModelManager.ActivityDirectTrainModel.GetSkipQuestId(t.w6n)) !== ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()?.Id && QuestController_1.QuestNewController.RequestTrackQuest(e, !0, 1), r?.()))
         })
     }
     static async RequestThroughTrainFinishViewAsync(e) {
         var r;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[直通车活动] RequestThroughTrainFinishViewAsync()->", ["actId", e]), ((ActivityDirectTrainHelper.DirectTrainStartConditionMap.get(ActivityDirectTrainDefine_1.EDirectTrainStartCondition.ServerConditionDone) ?? !1) || this.IsProOpen) && ((r = Protocol_1.Aki.Protocol.Kx_.create()).w6n = e, await Net_1.Net.CallAsync(20117, r), this.DirectTrainStartConditionMap.set(ActivityDirectTrainDefine_1.EDirectTrainStartCondition.ServerConditionDone, !1))
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[直通车活动] RequestThroughTrainFinishViewAsync()->", ["actId", e]), ((ActivityDirectTrainHelper.DirectTrainStartConditionMap.get(ActivityDirectTrainDefine_1.EDirectTrainStartCondition.ServerConditionDone) ?? !1) || this.IsProOpen) && ((r = Protocol_1.Aki.Protocol.Kx_.create()).w6n = e, await Net_1.Net.CallAsync(26409, r), this.DirectTrainStartConditionMap.set(ActivityDirectTrainDefine_1.EDirectTrainStartCondition.ServerConditionDone, !1))
     }
     static EmitEventsForOther(e) {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityDirectTrainProSetActive, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDirectTrainRedDotUpdate, 0)

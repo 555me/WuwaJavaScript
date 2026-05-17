@@ -35,15 +35,8 @@ class InventoryGiftView extends UiViewBase_1.UiViewBase {
         }, this.idi = i => {
             return this.x5e[i]
         }, this.OnToggleStateChangeFunction = (i, t, e, s) => {
-            var r = this.Zmi.GiftPackage.AvailableNum;
-            if (e) {
-                if (this.zmi.length === r) return i.SetToggleState(0, !1), void t.RootUIComp.SetUIActive(!1);
-                this.zmi.push(s)
-            } else {
-                e = this.zmi.indexOf(s);
-                this.zmi.splice(e, 1)
-            }
-            this.RefreshSelectCountInfo()
+            var h = this.Zmi.GiftPackage.AvailableNum;
+            e ? (this.zmi.length === h && (e = this.zmi.shift()) && this.vVt?.UnsafeGetGridProxy(this.x5e.indexOf(e))?.RefreshSelectState(), this.zmi.push(s)) : (h = this.zmi.indexOf(s), this.zmi.splice(h, 1)), this.RefreshSelectCountInfo()
         }, this.OnReduceFunction = i => {
             i = this.zmi.indexOf(i); - 1 !== i && (this.zmi.splice(i, 1), this.RefreshSelectCountInfo())
         }, this.OnIsSelectOnFunction = i => this.zmi.includes(i), this.RefreshSelectCountInfo = () => {

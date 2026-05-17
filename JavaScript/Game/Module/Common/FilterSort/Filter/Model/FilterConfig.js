@@ -12,10 +12,10 @@ const CommonParamById_1 = require("../../../../../../Core/Define/ConfigCommon/Co
     COST_1C = 1;
 class FilterConfig extends ConfigBase_1.ConfigBase {
     constructor() {
-        super(...arguments), this.XcC = [], this.YcC = [], this.JcC = []
+        super(...arguments), this.pgC = [], this.vgC = [], this.ygC = []
     }
     OnInit() {
-        return this.XcC = CommonParamById_1.configCommonParamById.GetIntArrayConfig("Phantom4CMainProperty") ?? [], this.YcC = CommonParamById_1.configCommonParamById.GetIntArrayConfig("Phantom3CMainProperty") ?? [], this.JcC = CommonParamById_1.configCommonParamById.GetIntArrayConfig("Phantom1CMainProperty") ?? [], !0
+        return this.pgC = CommonParamById_1.configCommonParamById.GetIntArrayConfig("Phantom4CMainProperty") ?? [], this.vgC = CommonParamById_1.configCommonParamById.GetIntArrayConfig("Phantom3CMainProperty") ?? [], this.ygC = CommonParamById_1.configCommonParamById.GetIntArrayConfig("Phantom1CMainProperty") ?? [], !0
     }
     GetFilterConfig(e) {
         return FilterById_1.configFilterById.GetConfig(e)
@@ -28,16 +28,16 @@ class FilterConfig extends ConfigBase_1.ConfigBase {
     }
     GetCostByMainMainProp(e) {
         var r = [];
-        return this.XcC.includes(e) && r.push(COST_4C), this.YcC.includes(e) && r.push(COST_3C), this.JcC.includes(e) && r.push(COST_1C), r
+        return this.pgC.includes(e) && r.push(COST_4C), this.vgC.includes(e) && r.push(COST_3C), this.ygC.includes(e) && r.push(COST_1C), r
     }
     GetMainPropIdsByCost(e) {
         switch (e) {
             case COST_4C:
-                return this.XcC;
+                return this.pgC;
             case COST_3C:
-                return this.YcC;
+                return this.vgC;
             case COST_1C:
-                return this.JcC;
+                return this.ygC;
             default:
                 return []
         }

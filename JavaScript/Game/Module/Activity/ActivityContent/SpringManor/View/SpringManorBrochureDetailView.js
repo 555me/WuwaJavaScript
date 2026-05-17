@@ -21,7 +21,7 @@ const UE = require("ue"),
     SpringManorBrochureDetailPointItem_1 = require("./Item/SpringManorBrochureDetailPointItem");
 class SpringManorBrochureDetailView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.NGt = void 0, this.zyg = void 0, this.vef = !1, this.Jyg = 0, this.Zyg = [], this.LOe = 0, this.VYg = !1, this.$pt = void 0, this.AIf = (e, t) => {
+        super(...arguments), this.lqe = void 0, this.NGt = void 0, this.zyg = void 0, this.vef = !1, this.Jyg = 0, this.Zyg = [], this.LOe = 0, this.zJg = !1, this.$pt = void 0, this.AIf = (e, t) => {
             "Sequence_Switch_Left" !== t && "Sequence_Switch_Right" !== t || (this.zyg?.SelectGridProxy(this.Jyg), this.eSg())
         }, this.Fyg = () => {
             this.eSg()
@@ -80,7 +80,7 @@ class SpringManorBrochureDetailView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeShow() {
         var e = this.OpenParam,
-            e = (this.LOe = e?.ActivityId ?? 0, this.Jyg = e?.StartIndex ?? 0, this.VYg = e?.IsHideReward ?? !1, ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.LOe));
+            e = (this.LOe = e?.ActivityId ?? 0, this.Jyg = e?.StartIndex ?? 0, this.zJg = e?.IsHideReward ?? !1, ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.LOe));
         this.lqe?.SetTitle(e?.GetTitle()), this.lqe?.SetHelpCallBack(this.D3e), this.nSg(), this.eSg(), this.rSg()
     }
     OnAddEventListener() {
@@ -114,7 +114,7 @@ class SpringManorBrochureDetailView extends UiViewBase_1.UiViewBase {
         var i = ConfigManager_1.ConfigManager.SpringManorConfig?.GetSpringManorBookItemById(t);
         if (i) {
             let e = Protocol_1.Aki.Protocol.aug.Proto_BookItemRewarded;
-            if (!this.VYg) {
+            if (!this.zJg) {
                 t = ModelManager_1.ModelManager.SpringManorModel.ActivityData?.GetBookItemDataById(t);
                 if (!t) return;
                 e = t.aug
@@ -128,7 +128,7 @@ class SpringManorBrochureDetailView extends UiViewBase_1.UiViewBase {
     }
     SetRewardItems(e, t) {
         this.vef = t;
-        t = !this.VYg && !!(e && 0 < e.length);
+        t = !this.zJg && !!(e && 0 < e.length);
         this.NGt?.SetActive(t), t && this.NGt?.RefreshByData(e), this.GetItem(7)?.SetUIActive(t)
     }
     rSg() {

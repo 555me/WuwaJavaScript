@@ -37,6 +37,9 @@ class SecondaryGuideData {
     get TimeOutDay() {
         return this.timeoutday()
     }
+    get Shield() {
+        return this.shield()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -85,6 +88,10 @@ class SecondaryGuideData {
     timeoutday() {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    shield() {
+        var t = this.J7.__offset(this.z7, 24);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
     }
 }
 exports.SecondaryGuideData = SecondaryGuideData;

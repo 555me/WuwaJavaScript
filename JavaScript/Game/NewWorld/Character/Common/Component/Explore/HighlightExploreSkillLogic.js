@@ -39,9 +39,9 @@ class HighlightExploreSkillLogic {
     GetHighlightExploreToolId() {
         return this.Xng ? this.Kng : 0
     }
-    ShowHighlightExploreSkill(t, e, i, s, h, o) {
-        var l;
-        this.Xng ? Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 79, "上一次高亮探索技能未结束", ["当前ExploreToolId", this.Kng], ["高亮ExploreToolId", t]) : 1013 === t && ModelManager_1.ModelManager.GameModeModel.IsMulti || 3001 === t && !h || 3001 !== t && h || ((l = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(s ?? DEFAULT_HIGHLIGHT_TAG)) ? ModelManager_1.ModelManager.RouletteModel.GetCurrentExploreRouletteListData().IsExploreSkillIdAllowEquip(t) ? this.utg.CheckAllowLevelEventHighlightSkill() ? (this.Nlg = l, this.Kng = t, this.ETt = h ?? -1, this.Wlg = i ?? !1, this.r1t = 0 < e ? e * TimeUtil_1.TimeUtil.InverseMillisecond : -1, Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 79, "主动触发玩家探索技能高亮", ["Id", t]), this.Izo(o ?? !1)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 79, "尝试高亮技能失败, CheckAllowLevelEventHighlightSkill判定不通过", ["Id", t]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 79, "尝试高亮的探索技能禁止在当前轮盘类型装配", ["Id", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "高亮探索技能对应Tag未注册,请检查", ["tagName", s]))
+    ShowHighlightExploreSkill(t, e, i, s, h, o, l) {
+        var r;
+        this.Xng ? Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 79, "上一次高亮探索技能未结束", ["当前ExploreToolId", this.Kng], ["高亮ExploreToolId", t]) : 1013 === t && ModelManager_1.ModelManager.GameModeModel.IsMulti || 3001 === t && !h || 3001 !== t && h || ((r = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(s ?? DEFAULT_HIGHLIGHT_TAG)) ? ModelManager_1.ModelManager.RouletteModel.GetCurrentExploreRouletteListData().IsExploreSkillIdAllowEquip(t) ? this.utg.CheckAllowLevelEventHighlightSkill() ? (this.Nlg = r, this.Kng = t, this.ETt = h ?? -1, this.Wlg = i ?? !1, this.r1t = 0 < e ? e * TimeUtil_1.TimeUtil.InverseMillisecond : -1, Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 79, "主动触发玩家探索技能高亮", ["Id", t]), this.Izo(o ?? !1, l ?? !0)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 79, "尝试高亮技能失败, CheckAllowLevelEventHighlightSkill判定不通过", ["Id", t]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 79, "尝试高亮的探索技能禁止在当前轮盘类型装配", ["Id", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "高亮探索技能对应Tag未注册,请检查", ["tagName", s]))
     }
     HideHighlightExploreSkill() {
         this.Xng && (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 79, "主动触发玩家探索技能取消高亮", ["Id", this.Kng]), this.Ezo(this.Wlg))
@@ -52,17 +52,17 @@ class HighlightExploreSkillLogic {
     VDc() {
         this.Xte && this.Xte.HasTag(this.Nlg) && this.Xte.RemoveTag(this.Nlg)
     }
-    Izo(t) {
+    Izo(t, e) {
         this.Xng = !0, this.utg.OnLevelEventHighlightSkillUpdate(!0);
-        var e = this.Wlg ? 2 : 0;
-        3001 === this.Kng ? (ControllerHolder_1.ControllerHolder.SpecialItemController.EquipSpecialItem(this.ETt, !0, t, e), ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(this.Kng, e, "触发技能高亮")) : ModelManager_1.ModelManager.ExploreModel.CheckNeedChangeSkill(this.Kng, 2) && (RouletteController_1.RouletteController.ExploreSkillSetRequest(this.Kng), ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(this.Kng, e, "触发技能高亮")), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 79, "开始监听高亮事件", ["Id", this.Kng]), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseSkill, this.yzo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeSelectedExploreId, this.Szo), this.NDc(), this.tGo()
+        var i = this.Wlg ? 2 : 0;
+        3001 === this.Kng ? (ControllerHolder_1.ControllerHolder.SpecialItemController.EquipSpecialItem(this.ETt, !0, t, i), ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(this.Kng, i, "触发技能高亮")) : ModelManager_1.ModelManager.ExploreModel.CheckNeedChangeSkill(this.Kng, 2) && (RouletteController_1.RouletteController.ExploreSkillSetRequest(this.Kng), ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(this.Kng, i, "触发技能高亮")), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 79, "开始监听高亮事件", ["Id", this.Kng]), e && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseSkill, this.yzo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeSelectedExploreId, this.Szo), this.NDc(), this.tGo()
     }
     Ezo(e) {
         if (this.Xng = !1, this.utg.OnLevelEventHighlightSkillUpdate(!1), this.VDc(), e) {
             let t = !0;
             1013 === this.Kng && (e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), e = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(240)) && e.IsFollowerEnable() && (t = !1), ModelManager_1.ModelManager.ExploreModel.ResetExplodeSkillId(2, "OnHideHighlightExploreSkill"), t ? (e = ModelManager_1.ModelManager.ExploreModel.GetTopLayerExplodeSkillId(), RouletteController_1.RouletteController.ExploreSkillSetRequest(e)) : ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(this.Kng, 0, "取消技能高亮")
         }
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 79, "停止监听高亮事件", ["Id", this.Kng]), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUseSkill, this.yzo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeSelectedExploreId, this.Szo), this.TDe && TimerSystem_1.TimerSystem.Has(this.TDe) && (TimerSystem_1.TimerSystem.Remove(this.TDe), this.TDe = void 0), this.r1t = 0
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 79, "停止监听高亮事件", ["Id", this.Kng]), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CharUseSkill, this.yzo) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUseSkill, this.yzo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeSelectedExploreId, this.Szo), this.TDe && TimerSystem_1.TimerSystem.Has(this.TDe) && (TimerSystem_1.TimerSystem.Remove(this.TDe), this.TDe = void 0), this.r1t = 0
     }
 }
 exports.HighlightExploreSkillLogic = HighlightExploreSkillLogic;

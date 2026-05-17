@@ -9,6 +9,7 @@ const cpp_1 = require("cpp"),
     KSCBasePropertyById_1 = require("../../Core/Define/ConfigQuery/KSCBasePropertyById"),
     TrapDefenseAuxiliaryById_1 = require("../../Core/Define/ConfigQuery/TrapDefenseAuxiliaryById"),
     ResourceSystem_1 = require("../../Core/Resource/ResourceSystem"),
+    StringUtils_1 = require("../../Core/Utils/StringUtils"),
     GlobalData_1 = require("../GlobalData"),
     ControllerHolder_1 = require("../Manager/ControllerHolder"),
     KscLog_1 = require("./KscLog");
@@ -19,21 +20,23 @@ class KscUtil {
     static GetDtRows(e) {
         var r = new Array,
             t = (cpp_1.FKuroDataTableFunctionLibrary.GetDataTableAllRowNames(e, r), new Array);
-        for (const a of r) {
+        for (const i of r) {
             var o = (0, puerts_1.$ref)(void 0),
-                s = cpp_1.FKuroDataTableFunctionLibrary.GetDataTableRowFromName(e, a, o),
+                s = cpp_1.FKuroDataTableFunctionLibrary.GetDataTableRowFromName(e, i, o),
                 o = (0, puerts_1.$unref)(o);
             s && t.push(o)
         }
         return t
     }
     static LoadDt(e, r, t) {
-        r = ResourceSystem_1.ResourceSystem.Load(r, UE.DataTable);
-        if (r)
-            for (const s of KscUtil.GetDtRows(r)) {
-                var o = s.RuntimeDA.ToAssetPathName();
-                t?.set(s.Id, [s, o])
-            }
+        if (!StringUtils_1.StringUtils.IsEmpty(r)) {
+            r = ResourceSystem_1.ResourceSystem.Load(r, UE.DataTable);
+            if (r)
+                for (const s of KscUtil.GetDtRows(r)) {
+                    var o = s.RuntimeDA.ToAssetPathName();
+                    t?.set(s.Id, [s, o])
+                }
+        }
     }
     static AssetPath2Name(e) {
         if (e) return e.split(".").pop()
@@ -54,20 +57,20 @@ class KscUtil {
             else t = "[加载Ksc资产] 失败 " + s.Path, KscLog_1.KscLog.Error("Load", 84, s.Context, t), s.FailCallback?.(t)
         })
     }
-    static AsyncLoadKscAssetDt(a, e, i, r, l) {
+    static AsyncLoadKscAssetDt(i, e, a, r, l) {
         ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Object, (e, r) => {
             if (e?.IsValid())
                 for (const s of KscUtil.GetDtRows(e)) {
                     var t = s.Id,
                         o = s.RuntimeDA.ToAssetPathName();
-                    i && i.set(t, o), this.AsyncLoadKscAsset({
-                        Context: a,
+                    a && a.set(t, o), this.AsyncLoadKscAsset({
+                        Context: i,
                         Id: t,
                         Path: o,
                         NativeContainer: l,
                         KscWorldHandle: this.ujd
                     })
-                } else KscLog_1.KscLog.Error("Load", 84, a, "[DT加载] 失败", ["Path", r])
+                } else KscLog_1.KscLog.Error("Load", 84, i, "[DT加载] 失败", ["Path", r])
         }, 100)
     }
     static GetFollowerSkillIdsByProxies(e) {

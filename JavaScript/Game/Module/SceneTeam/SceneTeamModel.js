@@ -32,7 +32,7 @@ const puerts_1 = require("puerts"),
     SceneTeamItem_1 = require("./SceneTeamItem");
 class SceneTeamModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Xpo = void 0, this.$po = new Map, this.aPr = new Array, this.Jpo = new Set, this.bhl = new Set, this.CurrentGroupType = void 0, this.Vpo = void 0, this.zpo = void 0, this.VtC = 0, this.YBi = void 0, this.IsTeamReady = !1, this.IsPhantomTeam = !1, this.PanelQteHandleId = 0, this.PanelQteRoleIdSet = new Set, this.PanelQteShowTrialRoleTips = !1, this.Wtc = -0, this.Qtc = -0, this.Zpo = void 0, this.LastEntityIsOnGround = !0, this.LoadTeamPromise = void 0, this.vwa = void 0, this.BKl = 0, this.Kq1 = !1, this.IsSeamlessUpdateTeam = !1, this.SeamlessUpdateTeamStartTime = 0, this.IsSeamlessUpdateTeamBlockInput = !1, this.SeamlessDelayRemoveEntityHandle = void 0, this.SeamlessWaitUpdateTeamTimer = void 0, this.Mwa = e => {
+        super(...arguments), this.Xpo = void 0, this.$po = new Map, this.aPr = new Array, this.Jpo = new Set, this.bhl = new Set, this.CurrentGroupType = void 0, this.Vpo = void 0, this.zpo = void 0, this.ziC = 0, this.YBi = void 0, this.IsTeamReady = !1, this.IsPhantomTeam = !1, this.PanelQteHandleId = 0, this.PanelQteRoleIdSet = new Set, this.PanelQteShowTrialRoleTips = !1, this.Wtc = -0, this.Qtc = -0, this.Zpo = void 0, this.LastEntityIsOnGround = !0, this.LoadTeamPromise = void 0, this.vwa = void 0, this.BKl = 0, this.Kq1 = !1, this.IsSeamlessUpdateTeam = !1, this.SeamlessUpdateTeamStartTime = 0, this.IsSeamlessUpdateTeamBlockInput = !1, this.SeamlessDelayRemoveEntityHandle = void 0, this.SeamlessWaitUpdateTeamTimer = void 0, this.Mwa = e => {
             this.vwa !== e && (this.vwa = e)
         }
     }
@@ -138,7 +138,7 @@ class SceneTeamModel extends ModelBase_1.ModelBase {
             for (var [i, o] of t) r.GetGroup(i)?.UpdateLivingState(o)
     }
     tvo(a, n = !1) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "刷新出战编队，开始"), this._Mm(), this.RefreshLastTransform(), this.aPr.length = 0, this.Jpo.clear(), this.SeamlessWaitUpdateTeamTimer && (this.SeamlessWaitUpdateTeamTimer.Remove(), this.SeamlessWaitUpdateTeamTimer = void 0), this.Vpo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "刷新出战编队，中断等待"), this.Vpo.Cancel()), this.VtC = Date.now();
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "刷新出战编队，开始"), this._Mm(), this.RefreshLastTransform(), this.aPr.length = 0, this.Jpo.clear(), this.SeamlessWaitUpdateTeamTimer && (this.SeamlessWaitUpdateTeamTimer.Remove(), this.SeamlessWaitUpdateTeamTimer = void 0), this.Vpo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "刷新出战编队，中断等待"), this.Vpo.Cancel()), this.ziC = Date.now();
         let s = void 0,
             h = !1;
         var e = [];
@@ -193,7 +193,7 @@ class SceneTeamModel extends ModelBase_1.ModelBase {
         this.YBi && ((t = this.YBi.EntityHandle?.Entity) && Global_1.Global.BaseCharacter?.IsValid() ? e || (this.GetTeamPlayerData(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.IsRoleOnStageWithoutControl(this.YBi.GetCreatureDataId()) || (t.DisableByKey(1, !0), t.GetComponent(103)?.SetTeamTag(2)), this.YBi = void 0) : this.YBi = void 0)
     }
     pHs() {
-        0 < this.SeamlessUpdateTeamStartTime && this.VtC > this.SeamlessUpdateTeamStartTime && this.FinishSeamlessUpdateTeam(), this.Vpo = void 0, this.IsTeamReady = !0, this.LoadTeamPromise?.SetResult(!0), this.LoadTeamPromise = void 0, this.ivo(), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "刷新出战编队，结束")
+        0 < this.SeamlessUpdateTeamStartTime && this.ziC > this.SeamlessUpdateTeamStartTime && this.FinishSeamlessUpdateTeam(), this.Vpo = void 0, this.IsTeamReady = !0, this.LoadTeamPromise?.SetResult(!0), this.LoadTeamPromise = void 0, this.ivo(), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "刷新出战编队，结束")
     }
     ivo() {
         var e = this.CurrentGroupType;

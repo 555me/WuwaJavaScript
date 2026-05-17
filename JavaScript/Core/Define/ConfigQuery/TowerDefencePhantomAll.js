@@ -6,7 +6,7 @@ const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
     Stats_1 = require("../../Common/Stats"),
     ConfigCommon_1 = require("../../Config/ConfigCommon"),
     TowerDefencePhantom_1 = require("../Config/TowerDefencePhantom"),
-    DB = "db_activity.db",
+    DB = "db_towerdefense.db",
     FILE = "l.联机塔防活动.xlsx",
     TABLE = "TowerDefencePhantom",
     COMMAND = "select BinData from `TowerDefencePhantom`",
@@ -25,22 +25,22 @@ exports.configTowerDefencePhantomAll = {
         initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
     },
     GetConfigList: (o = !0) => {
-        var n;
-        if (ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start(), n = ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair)) {
+        var e;
+        if (ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start(), e = ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair)) {
             if (o) {
-                var e = KEY_PREFIX + ")";
-                const i = ConfigCommon_1.ConfigCommon.GetConfig(e);
+                var n = KEY_PREFIX + ")";
+                const i = ConfigCommon_1.ConfigCommon.GetConfig(n);
                 if (i) return getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i
             }
             const i = new Array;
             for (;;) {
                 if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair)) break;
                 var t = void 0;
-                if ([n, t] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair), !n) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
+                if ([e, t] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair), !e) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
                 t = TowerDefencePhantom_1.TowerDefencePhantom.getRootAsTowerDefencePhantom(new byte_buffer_1.ByteBuffer(new Uint8Array(t.buffer)));
                 i.push(t)
             }
-            return o && (e = KEY_PREFIX + ")", ConfigCommon_1.ConfigCommon.SaveConfig(e, i, i.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i
+            return o && (n = KEY_PREFIX + ")", ConfigCommon_1.ConfigCommon.SaveConfig(n, i, i.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i
         }
         getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop()
     }

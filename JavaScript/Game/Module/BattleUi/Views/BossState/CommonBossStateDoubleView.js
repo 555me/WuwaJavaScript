@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.CommonBossStateDoubleView = exports.CommonBossStateViewForDouble = void 0;
+}), exports.CommonBossStateDoubleView = void 0;
 const UE = require("ue"),
     Log_1 = require("../../../../../Core/Common/Log"),
     Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
@@ -18,12 +18,6 @@ const LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer"),
     VisibleAnimMachine_1 = require("../State/VisibleAnimMachine"),
     SHOW_LOCKED_ANIM_TIME = 167,
     CLOSE_LOCKED_ANIM_TIME = 167;
-class CommonBossStateViewForDouble extends CommonBossStateView_1.CommonBossStateView {
-    async InitializeAsync() {
-        await super.InitializeAsync(), this.WeaknessItem && (this.WeaknessItem.SkipDestroyActor = !0, this.WeaknessItem.DisableRecycleItem())
-    }
-}
-exports.CommonBossStateViewForDouble = CommonBossStateViewForDouble;
 class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase {
     constructor() {
         super(...arguments), this.QMf = void 0, this.KMf = void 0, this.TBf = void 0, this.bBf = void 0, this.B8f = void 0, this.k8f = void 0, this.q8f = void 0, this.O8f = void 0, this.G8f = void 0, this.XMf = !0, this.YMf = !0, this.zMf = !1, this.Ecu = (e, t, i) => {
@@ -48,7 +42,7 @@ class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase {
     async InitializeAsync(e) {
         let t = this.GetItem(0);
         var i = t.GetOwner();
-        i && (this.QMf = new CommonBossStateViewForDouble, this.QMf.SkipDestroyActor = !0, await this.QMf.NewByRootActorAsync(i), this.QMf?.Initialize(i)), (i = (t = this.GetItem(1)).GetOwner()) && (this.KMf = new CommonBossStateViewForDouble, this.KMf.SkipDestroyActor = !0, await this.KMf.NewByRootActorAsync(i), this.KMf?.Initialize(i)), this.B8f = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer, this.B8f.InitTweenAnim(4, this.GetItem(4), !0), this.B8f.InitTweenAnim(5, this.GetItem(5), !0), this.TBf = this.GetItem(2), this.bBf = this.GetItem(3), this.TBf.SetVisibility(!1), this.bBf.SetVisibility(!1), this.k8f = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.q8f = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.O8f = new VisibleAnimMachine_1.VisibleAnimMachine, this.O8f.InitCallback(e => {
+        i && (this.QMf = new CommonBossStateView_1.CommonBossStateView, this.QMf.SkipDestroyActor = !0, await this.QMf.NewByRootActorAsync(i), this.QMf?.Initialize(i)), (i = (t = this.GetItem(1)).GetOwner()) && (this.KMf = new CommonBossStateView_1.CommonBossStateView, this.KMf.SkipDestroyActor = !0, await this.KMf.NewByRootActorAsync(i), this.KMf?.Initialize(i)), this.B8f = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer, this.B8f.InitTweenAnim(4, this.GetItem(4), !0), this.B8f.InitTweenAnim(5, this.GetItem(5), !0), this.TBf = this.GetItem(2), this.bBf = this.GetItem(3), this.TBf.SetVisibility(!1), this.bBf.SetVisibility(!1), this.k8f = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.q8f = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.O8f = new VisibleAnimMachine_1.VisibleAnimMachine, this.O8f.InitCallback(e => {
             this.B8f.Active(4, e), this.TBf?.SetUIActive(e)
         }, e => {
             this.k8f.PlaySequencePurely(e ? "SleL" : "UnSleL")
@@ -83,8 +77,9 @@ class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase {
         this.YMf = !e || 0 === e.Slot
     }
     OnActivate() {
-        var e, t;
-        this.CheckEntityValid() && (super.OnActivate(), EventSystem_1.EventSystem.HasWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget, this.OnCharSetShowTarget) || (EventSystem_1.EventSystem.AddWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget, this.OnCharSetShowTarget), EventSystem_1.EventSystem.AddWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharEndShowTarget, this.OnCharSetShowTarget)), [e, t] = this.JMf(), e && this.QMf?.Activate(e), t && this.KMf?.Activate(t), this.Dst())
+        super.OnActivate(), EventSystem_1.EventSystem.HasWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget, this.OnCharSetShowTarget) || (EventSystem_1.EventSystem.AddWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget, this.OnCharSetShowTarget), EventSystem_1.EventSystem.AddWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharEndShowTarget, this.OnCharSetShowTarget));
+        var [e, t] = this.JMf();
+        e && this.QMf?.Activate(e), t && this.KMf?.Activate(t), this.Dst()
     }
     OnDeactivate() {
         this.zMf = !0, super.OnDeactivate(), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity, this.Ecu) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.Ecu);
@@ -93,7 +88,7 @@ class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase {
     }
     Reset() {}
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity, this.Ecu) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.Ecu), EventSystem_1.EventSystem.RemoveWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget, this.OnCharSetShowTarget), EventSystem_1.EventSystem.RemoveWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharEndShowTarget, this.OnCharSetShowTarget), this.B8f?.Clear(!0), this.B8f = void 0, this.k8f.Clear(), this.k8f = void 0, this.q8f.Clear(), this.q8f = void 0, this.O8f.Reset(), this.O8f = void 0, this.G8f.Reset(), this.G8f = void 0, this.QMf?.Reset(), this.KMf?.Reset(), this.QMf = void 0, this.KMf = void 0
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity, this.Ecu) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.Ecu), EventSystem_1.EventSystem.RemoveWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharSetShowTarget, this.OnCharSetShowTarget), EventSystem_1.EventSystem.RemoveWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharEndShowTarget, this.OnCharSetShowTarget), this.B8f?.Clear(!0), this.B8f = void 0, this.k8f.Clear(), this.k8f = void 0, this.q8f.Clear(), this.q8f = void 0, this.O8f.Reset(), this.O8f = void 0, this.G8f.Reset(), this.G8f = void 0
     }
     DestroyOverride() {
         return !1

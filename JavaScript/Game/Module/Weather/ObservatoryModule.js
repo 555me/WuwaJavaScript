@@ -20,7 +20,7 @@ const UE = require("ue"),
     TimeOfDayModel_1 = require("../TimeOfDay/TimeOfDayModel");
 class ObservatoryModule {
     constructor() {
-        this.bRf = !1, this.wRf = void 0, this.$vn = void 0, this.RRf = 0, this.LRf = 0, this.sxC = void 0, this.QEr = void 0, this.u6f = void 0, this.PRf = () => {
+        this.bRf = !1, this.wRf = void 0, this.$vn = void 0, this.RRf = 0, this.LRf = 0, this._qC = void 0, this.QEr = void 0, this.u6f = void 0, this.PRf = () => {
             this.ARf(this.RRf)
         }, this.Yht = () => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Weather", 79, "[天文台]监听到Sequence停止事件, 恢复正常时间流逝", ["AccelerationPassedTime", this.LRf], ["AccelerationDuration", this.RRf]), this.DRf()
@@ -35,7 +35,7 @@ class ObservatoryModule {
         }), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Weather", 79, "[天文台]天气剧情配置不存在", ["AreaId", e]), !1))
     }
     PlayWeatherControlSequence(e) {
-        this.QEr = e, this.sxC || (this.sxC = CommonParamById_1.configCommonParamById.GetStringConfig("ObservatorySequencePath")), this.sxC ? this.lwr(this.sxC) : Log_1.Log.CheckError() && Log_1.Log.Error("Weather", 79, "[天文台]天文台资源配置ObservatorySequencePath不存在, 检查c.参数.xlsx")
+        this.QEr = e, this._qC || (this._qC = CommonParamById_1.configCommonParamById.GetStringConfig("ObservatorySequencePath")), this._qC ? this.lwr(this._qC) : Log_1.Log.CheckError() && Log_1.Log.Error("Weather", 79, "[天文台]天文台资源配置ObservatorySequencePath不存在, 检查c.参数.xlsx")
     }
     ARf(e) {
         if (this.bRf) {

@@ -1,11 +1,11 @@
 "use strict";
 var CharacterAiComponent_1, __decorate = this && this.__decorate || function(t, e, i, o) {
-    var r, s = arguments.length,
-        n = s < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, e, i, o);
+    var s, r = arguments.length,
+        h = r < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(t, e, i, o);
     else
-        for (var h = t.length - 1; 0 <= h; h--)(r = t[h]) && (n = (s < 3 ? r(n) : 3 < s ? r(e, i, n) : r(e, i)) || n);
-    return 3 < s && n && Object.defineProperty(e, i, n), n
+        for (var n = t.length - 1; 0 <= n; n--)(s = t[n]) && (h = (r < 3 ? s(h) : 3 < r ? s(e, i, h) : s(e, i)) || h);
+    return 3 < r && h && Object.defineProperty(e, i, h), h
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
@@ -18,6 +18,7 @@ const UE = require("ue"),
     EntityComponent_1 = require("../../../../../Core/Entity/EntityComponent"),
     RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent"),
     ResourceSystem_1 = require("../../../../../Core/Resource/ResourceSystem"),
+    Vector_1 = require("../../../../../Core/Utils/Math/Vector"),
     MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
     ObjectUtils_1 = require("../../../../../Core/Utils/ObjectUtils"),
     IComponent_1 = require("../../../../../UniverseEditor/Interface/IComponent"),
@@ -34,10 +35,31 @@ const UE = require("ue"),
     CombatLog_1 = require("../../../../Utils/CombatLog"),
     BlackboardController_1 = require("../../../../World/Controller/BlackboardController"),
     BaseActorComponent_1 = require("../../../Common/Component/BaseActorComponent"),
-    DEFAULT_LEVELAI_AIC_PATH = "/Game/Aki/AI/AINPC/Common/AIC_CommonNPC.AIC_CommonNPC_C";
+    DEFAULT_LEVELAI_AIC_PATH = "/Game/Aki/AI/AINPC/Common/AIC_CommonNPC.AIC_CommonNPC_C",
+    tmpVector = Vector_1.Vector.Create();
+class PathLineSegment {
+    constructor(t, e) {
+        this.Start = Vector_1.Vector.Create(), this.Direct = Vector_1.Vector.Create(), this.Length = 0, this.one = [0, 0, 0], this.rne = [0, 0, 0], this.Start.DeepCopy(t), e.Subtraction(t, this.Direct), this.Length = this.Direct.Size(), this.Length > MathUtils_1.MathUtils.SmallNumber ? this.Direct.DivisionEqual(this.Length) : this.Direct.Reset();
+        t = t.Tuple, e = e.Tuple;
+        this.one[0] = Math.min(t[0], e[0]), this.one[1] = Math.min(t[1], e[1]), this.one[2] = Math.min(t[2], e[2]), this.rne[0] = Math.max(t[0], e[0]), this.rne[1] = Math.max(t[1], e[1]), this.rne[2] = Math.max(t[2], e[2])
+    }
+    FindNearestLocation(t, e, i) {
+        if (!this.PossibleInDistSquared(t, i)) return i;
+        t.Subtraction(this.Start, tmpVector);
+        var o = MathUtils_1.MathUtils.Clamp(tmpVector.DotProduct(this.Direct), 0, this.Length),
+            o = (this.Direct.Multiply(o, tmpVector), tmpVector.AdditionEqual(this.Start), Vector_1.Vector.DistSquared(tmpVector, t));
+        return i < o ? i : (e.DeepCopy(tmpVector), o)
+    }
+    PossibleInDistSquared(t, e) {
+        var i = t.Tuple;
+        let o = 0;
+        for (let t = 0; t < 3; ++t) i[t] < this.one[t] ? o += MathUtils_1.MathUtils.Square(this.one[t] - i[t]) : i[t] > this.rne[t] && (o += MathUtils_1.MathUtils.Square(this.rne[t] - i[t]));
+        return o < e
+    }
+}
 let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.vFr = void 0, this.MFr = void 0, this.sxr = void 0, this.DisableAiHandle = void 0, this.EFr = new Map, this.Hte = void 0, this.SFr = void 0, this.yFr = "", this.sW1 = new Map, this.aW1 = !0, this.IFr = !1, this.TFr = void 0, this.LFr = new Array, this.DFr = new Set, this.dbd = new Map, this.jht = !1, this.RFr = !1, this.Mne = 0, this.mRa = !1, this.bJe = () => {
+        super(...arguments), this.vFr = void 0, this.MFr = void 0, this.sxr = void 0, this.DisableAiHandle = void 0, this.EFr = new Map, this.Hte = void 0, this.SFr = void 0, this.yFr = "", this.sW1 = new Map, this.aW1 = !0, this.IFr = !1, this.TFr = void 0, this.LFr = new Array, this.DFr = new Set, this.dbd = new Map, this.jht = !1, this.RFr = !1, this.Mne = 0, this.HatredInitLocation = Vector_1.Vector.Create(), this.ydp = new Array, this.mRa = !1, this.bJe = () => {
             this.MFr?.OnSkillEnd()
         }, this.CurrentAiBehaviorTree = void 0, this.UFr = void 0, this.Nza = (t, e) => {
             if (this.Fza(t, e)) switch ((0, IVar_1.getVarTypeByIndex)(e.iTs)) {
@@ -82,7 +104,7 @@ let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent e
     }
     OnStart() {
         var t;
-        return this.MFr.SetAiDesignComp(this), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.bJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeMode, this.AiController.OnChangeMode), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EntityCampModify, this.AiController.OnEntityCampModified), ModelManager_1.ModelManager.GameModeModel.IsMulti && (t = this.Entity.GetComponent(0).GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Npc, this.Hte.SetAutonomous(!1, t)), this.xFr(), !0
+        return this.MFr.SetAiDesignComp(this), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.bJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeMode, this.AiController.OnChangeMode), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EntityCampModify, this.AiController.OnEntityCampModified), ModelManager_1.ModelManager.GameModeModel.IsMulti && (t = this.Entity.GetComponent(0).GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Npc, this.Hte.SetAutonomous(!1, t)), this.xFr(), this.HatredInitLocation.FromUeVector(this.Hte.GetInitLocation() ?? Vector_1.Vector.ZeroVectorProxy), !0
     }
     OnPostActivate() {
         this.jht = !0, this.wFr(), this.TsAiController && this.BFr(), this.EFr.size || this.MFr?.SetEnable(!0), ModelManager_1.ModelManager.CombatMessageModel.AnyHateChange = !0
@@ -212,17 +234,17 @@ let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent e
     FFr(e) {
         var i = e.W5n === ModelManager_1.ModelManager.CreatureModel.GetPlayerId(),
             t = (CombatLog_1.CombatLog.Info("Ai", this.Entity, "切换控制权", ["v", i]), this.Hte.CreatureData.SetBlackboardsByProtocol(e.tVn.eVn), this.MFr.AiHateList);
-        for (const n of e.tVn.ISs) {
-            var o = MathUtils_1.MathUtils.LongToNumber(n.F4n),
+        for (const h of e.tVn.ISs) {
+            var o = MathUtils_1.MathUtils.LongToNumber(h.F4n),
                 o = ModelManager_1.ModelManager.CreatureModel.GetEntity(o);
-            o && t.ChangeHatred(o.Id, 0, n.Z8n)
+            o && t.ChangeHatred(o.Id, 0, h.Z8n)
         }
-        for (const h of e.tVn.TSs) this.MFr.SetCoolDownTime(h.j4n, MathUtils_1.MathUtils.LongToNumber(h.W4n), !1, "切换控制权");
-        var r = this.Entity.GetComponent(3);
-        if (r.IsAutonomousProxy !== i) {
+        for (const n of e.tVn.TSs) this.MFr.SetCoolDownTime(n.j4n, MathUtils_1.MathUtils.LongToNumber(n.W4n), !1, "切换控制权");
+        var s = this.Entity.GetComponent(3);
+        if (s.IsAutonomousProxy !== i) {
             let t = i;
-            var s = this.Entity.GetComponent(62);
-            !s || 2 !== s.CurrentState && 4 !== s.CurrentState || (t = r.IsMoveAutonomousProxy), r.SetAutonomous(i, t), i && this.TsAiController?.获取控制权时(), this.MFr.OnSwitchControl(i, e.W5n), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharSwitchControl, i), i && this.SFr.OnControl()
+            var r = this.Entity.GetComponent(62);
+            !r || 2 !== r.CurrentState && 4 !== r.CurrentState || (t = s.IsMoveAutonomousProxy), s.SetAutonomous(i, t), i && this.TsAiController?.获取控制权时(), this.MFr.OnSwitchControl(i, e.W5n), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharSwitchControl, i), i && this.SFr.OnControl()
         } else this.MFr.SetControllerPlayerId(e.W5n)
     }
     SwitchControl(t) {
@@ -230,10 +252,10 @@ let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent e
     }
     static AiHateNotify(t, e) {
         var i = t.GetComponent(52).MFr.AiHateList;
-        for (const r of e.ISs) {
-            var o = MathUtils_1.MathUtils.LongToNumber(r.F4n),
+        for (const s of e.ISs) {
+            var o = MathUtils_1.MathUtils.LongToNumber(s.F4n),
                 o = ModelManager_1.ModelManager.CreatureModel.GetEntity(o);
-            o && i.ChangeHatred(o.Id, 0, r.Z8n)
+            o && i.ChangeHatred(o.Id, 0, s.Z8n)
         }
     }
     TrySetLevelAiController() {
@@ -281,8 +303,8 @@ let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent e
                 i = (0, IComponent_1.getComponent)(i.ComponentsData, "VarComponent");
                 if (i) {
                     var o = (0, IVar_1.getVarTypeByIndex)(e.iTs);
-                    for (const r of i.Vars)
-                        if (t === r.Name) return !!r.IsClient && r.Type === o
+                    for (const s of i.Vars)
+                        if (t === s.Name) return !!s.IsClient && s.Type === o
                 }
             }
         }
@@ -297,16 +319,16 @@ let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent e
     ResetRandomNodes(e, i) {
         var o = this.TFr;
         if (o && o instanceof UE.BehaviorTreeComponent) {
-            var r = UE.KuroAILibrary.GetCurrentRootNode(o);
-            if (r) {
-                let t = this.dbd.get(r);
-                if (t || (t = new Map, this.dbd.set(r, t), this.mbd(r, t)), void 0 === e)
-                    for (const s of t.values())
-                        for (const n of s) UE.KuroAILibrary.ResetRandomNode(o, n, i);
+            var s = UE.KuroAILibrary.GetCurrentRootNode(o);
+            if (s) {
+                let t = this.dbd.get(s);
+                if (t || (t = new Map, this.dbd.set(s, t), this.mbd(s, t)), void 0 === e)
+                    for (const r of t.values())
+                        for (const h of r) UE.KuroAILibrary.ResetRandomNode(o, h, i);
                 else {
-                    r = t.get(e);
-                    if (r)
-                        for (const h of r) UE.KuroAILibrary.ResetRandomNode(o, h, i)
+                    s = t.get(e);
+                    if (s)
+                        for (const n of s) UE.KuroAILibrary.ResetRandomNode(o, n, i)
                 }
             }
         }
@@ -319,9 +341,35 @@ let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent e
         }
         if (e instanceof UE.BTCompositeNode)
             for (let t = 0; t < e.Children.Num(); t++) {
-                var r = e.Children.Get(t);
-                r.ChildComposite && this.mbd(r.ChildComposite, i)
+                var s = e.Children.Get(t);
+                s.ChildComposite && this.mbd(s.ChildComposite, i)
             }
+    }
+    InitPathMovePoints(i) {
+        if (Array.isArray(i.Points))
+            if (1 === i.Points.length) this.HatredInitLocation.DeepCopy(i.Points[0].Position), this.ydp.length = 0;
+            else {
+                let e = i.CircleMove ? i.Points.length === this.ydp.length : i.Points.length === this.ydp.length + 1;
+                var o = i.Points.length - 1;
+                if (e) {
+                    for (let t = 0; t < o; ++t)
+                        if (!this.ydp[t].Start.Equals(i.Points[t].Position, MathUtils_1.MathUtils.KindaSmallNumber)) {
+                            e = !1;
+                            break
+                        } e && i.CircleMove && (e = this.ydp[o].Start.Equals(i.Points[o].Position, MathUtils_1.MathUtils.KindaSmallNumber))
+                }
+                if (!e) {
+                    for (let t = this.ydp.length = 0; t < o; ++t) this.ydp.push(new PathLineSegment(i.Points[t].Position, i.Points[t + 1].Position));
+                    i.CircleMove && this.ydp.push(new PathLineSegment(i.Points[o].Position, i.Points[0].Position))
+                }
+            }
+        else this.HatredInitLocation.DeepCopy(i.Points.Position), this.ydp.length = 0
+    }
+    FindNearestInPathLine(t, e) {
+        if (0 === this.ydp.length) return !1;
+        let i = MathUtils_1.MathUtils.LargeNumber;
+        for (const o of this.ydp) i = o.FindNearestLocation(t, e, i);
+        return !0
     }
 };
 CharacterAiComponent.NFr = Stats_1.Stat.Create("SetUeController"), CharacterAiComponent.kFr = Stats_1.Stat.Create("StartUeController"), __decorate([CombatMessage_1.CombatNet.Listen("a3n", !0)], CharacterAiComponent, "AiHateNotify", null), CharacterAiComponent = CharacterAiComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(52)], CharacterAiComponent), exports.CharacterAiComponent = CharacterAiComponent;

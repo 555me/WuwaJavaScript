@@ -57,13 +57,13 @@ class CalabashRootView extends UiViewBase_1.UiViewBase {
                 i = t.ChildViewName,
                 e = this.Ivt.GetTabItemByIndex(e),
                 a = i === this.Lvt?.TabViewName ? this.Lvt?.Param : void 0;
-            this.Tvt.ToggleCallBackNew(t, i, e, a), this.Lvt && (this.Lvt.Param = void 0), this.t5e = viewHelpId.get(i) ?? -1, this.Ivt.SetHelpButtonShowState(0 < this.t5e), this.HaC(i)
+            this.Tvt.ToggleCallBackNew(t, i, e, a), this.Lvt && (this.Lvt.Param = void 0), this.t5e = viewHelpId.get(i) ?? -1, this.Ivt.SetHelpButtonShowState(0 < this.t5e), this.ZhC(i), this.ShowCostItemCaption([])
         }, this.yqe = e => {
             e = this.yvt[e];
             return new CommonTabData_1.CommonTabData(e.Icon, new CommonTabTitleData_1.CommonTabTitleData(e.TabName))
         }, this.Bvt = e => {
             ModelManager_1.ModelManager.CalabashModel.SaveIfSimpleState(!e)
-        }, this.jaC = () => {
+        }, this.elC = () => {
             UiManager_1.UiManager.OpenView("PhantomManagerConfigSharePopItem")
         }, this.Pvt = () => {
             this.Ivt?.HideItem()
@@ -83,7 +83,7 @@ class CalabashRootView extends UiViewBase_1.UiViewBase {
             [5, UE.UIText]
         ], this.BtnBindInfo = [
             [2, this.Bvt],
-            [4, this.jaC]
+            [4, this.elC]
         ]
     }
     OnAddEventListener() {
@@ -106,7 +106,7 @@ class CalabashRootView extends UiViewBase_1.UiViewBase {
     bvt() {
         this.yvt = ModelManager_1.ModelManager.CalabashModel?.GetViewTabList()
     }
-    HaC(e) {
+    ZhC(e) {
         var t = "CalabashCollectTabView" === e || "PhantomManageConfigNewView" === e;
         this.GetItem(3)?.SetUIActive(t), t && (this.GetExtendToggle(2)?.RootUIComp.SetUIActive("CalabashCollectTabView" === e), this.GetText(5)?.SetUIActive("CalabashCollectTabView" === e), this.GetButton(4)?.RootUIComp.SetUIActive("PhantomManageConfigNewView" === e))
     }
@@ -161,6 +161,9 @@ class CalabashRootView extends UiViewBase_1.UiViewBase {
     GetIsVisionRecoveryTabViewOpen() {
         var e = this.Tvt.GetTabViewByTabKey("VisionRecoveryTabView");
         return void 0 !== e && e.GetRootItem().IsUIActiveSelf()
+    }
+    ShowCostItemCaption(e) {
+        this.Ivt?.SetCurrencyItemList(e)
     }
 }
 exports.CalabashRootView = CalabashRootView;

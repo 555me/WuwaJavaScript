@@ -194,7 +194,7 @@ let SceneItemActorComponent = SceneItemActorComponent_1 = class SceneItemActorCo
         EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemEntityHitByHitActorData, this.hxc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneInteractionAllEffectPlaying, this.TVu)
     }
     OnEnd() {
-        return void 0 !== this.nmn && (TimerSystem_1.TimerSystem.Remove(this.nmn), this.nmn = void 0), this.pJl(), this.sya(), UE.KuroDynamicGrassManager.GetInstance()?.SetGrassActorVisibleByEntity(this.CreatureData.GetPbDataId(), !0, this.ActorInternal), !0
+        return void 0 !== this.nmn && (TimerSystem_1.TimerSystem.Remove(this.nmn), this.nmn = void 0), this.pJl(), this.sya(), UE.KuroDynamicGrassManager.GetInstance()?.SetGrassActorVisibleByEntity(this.CreatureData.GetPbDataId(), !0, this.ActorInternal), super.OnEnd()
     }
     OnEnable() {
         this.OnSetActorActive(!0);

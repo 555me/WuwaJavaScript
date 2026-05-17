@@ -47,36 +47,36 @@ class LevelGamePlayController extends ControllerBase_1.ControllerBase {
         Time_1.Time.Now - this.lUe < SHOW_FAKE_ERROR_CODE_TIPS_INTERVAL || (this.lUe = Time_1.Time.Now, e = ConfigManager_1.ConfigManager.ErrorCodeConfig.GetTextByErrorId(e), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(9, void 0, void 0, [e]))
     }
     static OnInit() {
-        return Net_1.Net.Register(20813, LevelGamePlayController._Ue), Net_1.Net.Register(27438, LevelGamePlayController.uUe), Net_1.Net.Register(24502, LevelGamePlayController.cUe), Net_1.Net.Register(23286, LevelGamePlayController.dUe), Net_1.Net.Register(27951, LevelGamePlayController.OnEnableNearbyTrackingNotify), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneItemVisionCaptureAdd, this.Rku), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove, this.aXt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneItemVisionCaptureAddFinish, this.wku), this.fUe = new Map, this.InitTickOptimize(2, 4), !0
+        return Net_1.Net.Register(27083, LevelGamePlayController._Ue), Net_1.Net.Register(16532, LevelGamePlayController.uUe), Net_1.Net.Register(26965, LevelGamePlayController.cUe), Net_1.Net.Register(15456, LevelGamePlayController.dUe), Net_1.Net.Register(29213, LevelGamePlayController.OnEnableNearbyTrackingNotify), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneItemVisionCaptureAdd, this.Rku), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove, this.aXt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneItemVisionCaptureAddFinish, this.wku), this.fUe = new Map, this.InitTickOptimize(2, 4), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(20813), Net_1.Net.UnRegister(27438), Net_1.Net.UnRegister(24502), Net_1.Net.UnRegister(23286), Net_1.Net.UnRegister(27951), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemVisionCaptureAdd, this.Rku), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove, this.aXt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemVisionCaptureAddFinish, this.wku), !(this.fUe = void 0)
+        return Net_1.Net.UnRegister(27083), Net_1.Net.UnRegister(16532), Net_1.Net.UnRegister(26965), Net_1.Net.UnRegister(15456), Net_1.Net.UnRegister(29213), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemVisionCaptureAdd, this.Rku), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove, this.aXt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemVisionCaptureAddFinish, this.wku), !(this.fUe = void 0)
     }
-    static jup(e) {
+    static JRp(e) {
         1 < ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(LEVEL_GAME_PLAY_DEBUG_KEY) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 72, "UpdateFlowerPollution", ["Delta", e], ["flowerPollution", ModelManager_1.ModelManager.LevelGamePlayModel?.FlowerPollutionManager]), ModelManager_1.ModelManager.LevelGamePlayModel?.FlowerPollutionManager?.UpdateFlowerPollution(e)
     }
     static ThrowDamageChangeRequest(e, t) {
         var a = Protocol_1.Aki.Protocol.Dms.create();
-        a.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), a.I5n = MathUtils_1.MathUtils.NumberToLong(t), Net_1.Net.Call(26427, a, e => {
+        a.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), a.I5n = MathUtils_1.MathUtils.NumberToLong(t), Net_1.Net.Call(24784, a, e => {
             switch (e.Q4n) {
                 case Protocol_1.Aki.Protocol.Q4n.KRs:
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrThrowDamageEntityNotExit:
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrThrowDamageReqEntityIsAlreadyDead:
                     break;
                 default:
-                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29181)
+                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27580)
             }
         })
     }
     static ManipulatableBeCastOrDrop2Server(e, t) {
         var a = Protocol_1.Aki.Protocol.Uds.create();
-        a.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), a.vul = t, Net_1.Net.Call(21309, a, e => {
+        a.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), a.vul = t, Net_1.Net.Call(26442, a, e => {
             switch (e.Q4n) {
                 case Protocol_1.Aki.Protocol.Q4n.KRs:
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrBeControlledEntityNotExist:
                     break;
                 default:
-                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29181)
+                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27580)
             }
         })
     }
@@ -84,26 +84,26 @@ class LevelGamePlayController extends ControllerBase_1.ControllerBase {
         if (this.fUe?.get(e)) return !1;
         this.fUe.set(e, !0);
         var t = Protocol_1.Aki.Protocol.wms.create(),
-            a = (t.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), await Net_1.Net.CallAsync(15598, t));
+            a = (t.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), await Net_1.Net.CallAsync(20784, t));
         if (this.fUe.delete(e), !a) return !1;
         switch (a.Q4n) {
             case Protocol_1.Aki.Protocol.Q4n.KRs:
             case Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractRange:
                 break;
             default:
-                return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.Q4n, 20676), !1
+                return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.Q4n, 28868), !1
         }
         return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OpenTreasureBox, e), !0
     }
     static ElevatorStateChangeRequest(e, t, a, o) {
         var r = Protocol_1.Aki.Protocol.WZn.create();
-        r.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), r.L5n = t, r.Y4n = a, Net_1.Net.Call(24808, r, e => {
+        r.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), r.L5n = t, r.Y4n = a, Net_1.Net.Call(18123, r, e => {
             if (o(), e) switch (e.Q4n) {
                 case Protocol_1.Aki.Protocol.Q4n.KRs:
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrElevatorLocked:
                     break;
                 default:
-                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22485)
+                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25895)
             }
         })
     }
@@ -113,15 +113,15 @@ class LevelGamePlayController extends ControllerBase_1.ControllerBase {
     }
     static EntityFollowTrackRequest(e, t) {
         var a = Protocol_1.Aki.Protocol.Nds.create();
-        a.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(17222, a, t)
+        a.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(18201, a, t)
     }
     static EntityBuffProducerRequest(e, t) {
         var a = Protocol_1.Aki.Protocol._es.create();
-        a.D5n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(23192, a, t)
+        a.D5n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(20960, a, t)
     }
     static ShootTargetHitGearStateChangeRequest(e, t, a, o, r) {
         var l = Protocol_1.Aki.Protocol.Lms.create();
-        l.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), l.yX_ = t, l.Mjn = a, o && (l.Ced = o), Net_1.Net.Call(17517, l, r)
+        l.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), l.yX_ = t, l.Mjn = a, o && (l.Ced = o), Net_1.Net.Call(23053, l, r)
     }
     static OnEnableNearbyTrackingNotify(t) {
         for (const e of t.PSs) {
@@ -133,12 +133,12 @@ class LevelGamePlayController extends ControllerBase_1.ControllerBase {
     }
     static EntityAdsorbRequest(e, t) {
         var a = Protocol_1.Aki.Protocol.Fes.create();
-        a.F4n = e, Net_1.Net.Call(28539, a, t)
+        a.F4n = e, Net_1.Net.Call(21060, a, t)
     }
     static RequestChairSit(e, t, a) {
         var o = Protocol_1.Aki.Protocol.rms.create(),
             e = (o.F4n = MathUtils_1.MathUtils.NumberToLong(e), o.U5n = t, Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(0).GetCreatureDataId());
-        e && (o.R5n = CombatMessage_1.CombatNet.CreateCombatCommon(e)), o.x5n = a, Net_1.Net.Call(20736, o, e => {
+        e && (o.R5n = CombatMessage_1.CombatNet.CreateCombatCommon(e)), o.x5n = a, Net_1.Net.Call(23875, o, e => {
             (Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(31))?.OnResponseSit(t, e.Q4n)
         })
     }
@@ -177,7 +177,7 @@ class LevelGamePlayController extends ControllerBase_1.ControllerBase {
         ModelManager_1.ModelManager.LevelGamePlayModel.FlowerPollutionManager === e && (e.ClearFlowerPollution(), ModelManager_1.ModelManager.LevelGamePlayModel.FlowerPollutionManager = void 0, this.PauseTick())
     }
 }(exports.LevelGamePlayController = LevelGamePlayController).fUe = void 0, LevelGamePlayController.lUe = 0, LevelGamePlayController.UseNewScanSystem = !0, LevelGamePlayController.OnTick = e => {
-    LevelGamePlayController.jup(e)
+    LevelGamePlayController.JRp(e)
 }, LevelGamePlayController.cUe = e => {}, LevelGamePlayController.uUe = e => {
     Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 17, "服务端通知耐久度变化", ["CreatureDataId", e.F4n], ["耐久度", e.jqs]);
     var t, a, o = ModelManager_1.ModelManager.CreatureModel.GetEntity(MathUtils_1.MathUtils.LongToNumber(e.F4n));

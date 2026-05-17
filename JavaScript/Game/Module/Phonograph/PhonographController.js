@@ -17,17 +17,17 @@ const AudioSystem_1 = require("../../../Core/Audio/AudioSystem"),
     ScrollingTipsController_1 = require("../ScrollingTips/ScrollingTipsController");
 class PhonographController extends UiControllerBase_1.UiControllerBase {
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(19555, PhonographController.OnPhantomMusicNotify)
+        Net_1.Net.Register(25165, PhonographController.OnPhantomMusicNotify)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(19555)
+        Net_1.Net.UnRegister(25165)
     }
     static OnLeaveLevel() {
         return ModelManager_1.ModelManager.PhonographModel.GlobalMusicId = 0, this.StopMusic(), !0
     }
     static async UnlockMusicRequest(e) {
         var r = new Protocol_1.Aki.Protocol._p_,
-            e = (r.bMs = e, await Net_1.Net.CallAsync(19552, r));
+            e = (r.bMs = e, await Net_1.Net.CallAsync(19309, r));
         if (!e) return !1;
         if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) {
             const o = await UiManager_1.UiManager.OpenViewAsync("PhonographNewMusicView", {
@@ -45,21 +45,21 @@ class PhonographController extends UiControllerBase_1.UiControllerBase {
     }
     static SendMusicSaveRequest(e) {
         var r = new Protocol_1.Aki.Protocol.y0g;
-        r.E0g = e, Net_1.Net.Call(27577, r, e => {
-            e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 27577)
+        r.E0g = e, Net_1.Net.Call(29033, r, e => {
+            e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 29033)
         })
     }
     static SwitchMusicRequest(r, o) {
         var e = new Protocol_1.Aki.Protocol.mp_;
-        e.SPl = r, Net_1.Net.Call(19938, e, e => {
+        e.SPl = r, Net_1.Net.Call(17716, e, e => {
             e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PhonographSwitchMusicSuccess"), ModelManager_1.ModelManager.PhonographModel.RecordMusicId = r, o())
         })
     }
     static async GetMusicInfoRequest() {
         var e = new Protocol_1.Aki.Protocol.up_,
-            e = await Net_1.Net.CallAsync(27500, e);
+            e = await Net_1.Net.CallAsync(26661, e);
         if (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) return ModelManager_1.ModelManager.PhonographModel.UnlockMusicIds = e.tL_, e;
-        ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27500)
+        ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26661)
     }
     static PlayMusic(r, e = !1) {
         if (e) return this.PlayGlobalMusic(r);

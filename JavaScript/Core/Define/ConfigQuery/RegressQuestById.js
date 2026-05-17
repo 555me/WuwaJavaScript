@@ -6,7 +6,7 @@ const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
     Stats_1 = require("../../Common/Stats"),
     ConfigCommon_1 = require("../../Config/ConfigCommon"),
     RegressQuest_1 = require("../Config/RegressQuest"),
-    DB = "db_activity.db",
+    DB = "db_regressactivity.db",
     FILE = "h.回流活动(新).xlsx",
     TABLE = "RegressQuest",
     COMMAND = "select BinData from `RegressQuest` where Id=?",
@@ -25,21 +25,21 @@ exports.configRegressQuestById = {
     Init: () => {
         initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
     },
-    GetConfig: (o, e = !0) => {
+    GetConfig: (e, o = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
-        var t = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${o})`),
+        var t = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${e})`),
             n = (t?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
         if (n) {
-            if (e) {
-                var i = KEY_PREFIX + `#${o})`;
+            if (o) {
+                var i = KEY_PREFIX + `#${e})`;
                 const g = ConfigCommon_1.ConfigCommon.GetConfig(i);
                 if (g) return t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
             }
-            if (n = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", o])) {
+            if (n = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, e, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", e])) {
                 i = void 0;
-                if ([n, i] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", o]), n) {
+                if ([n, i] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", e]), n) {
                     const g = RegressQuest_1.RegressQuest.getRootAsRegressQuest(new byte_buffer_1.ByteBuffer(new Uint8Array(i.buffer)));
-                    return e && (n = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(n, g)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
+                    return o && (n = KEY_PREFIX + `#${e})`, ConfigCommon_1.ConfigCommon.SaveConfig(n, g)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

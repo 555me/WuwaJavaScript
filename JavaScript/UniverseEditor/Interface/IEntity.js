@@ -1108,7 +1108,7 @@ exports.entityDetailsAki = {
 该类型的实体用于踩踏机关机关的功能实现，详情点击跳转👉[踩踏机关组件](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-GjvFds0ctoi8m4xzXTUcNCyrnVe)。`,
         EntityType: "踩踏机关2(Trample2)",
         EntityLogic: "Item",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "RangeComponent", "TrampleComponent", "TriggerComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "RangeComponent", "TrampleComponent", "TriggerComponent", "ConditionListenerComponent"]
     },
     Trample3: {
         Category: "机关玩法类",
@@ -1211,6 +1211,15 @@ exports.entityDetailsAki = {
         EntityType: "电梯2(Lift2)",
         EntityLogic: "Item",
         Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "InteractComponent", "LiftComponent", "TriggerComponent", "RangeComponent", "ConditionListenerComponent", "ClientConditionListenerComponent"]
+    },
+    SequenceLift: {
+        Category: "机关玩法类",
+        Owner: 21,
+        Status: "开发中",
+        Description: "Sequence电梯，",
+        EntityType: "Sequence电梯(SequenceLift)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "SceneActorRefComponent", "LevelSequenceFrameEventComponent", "InteractComponent", "LiftComponent", "RangeComponent", "TriggerComponent", "AttachTargetComponent", "SceneItemMovementComponent", "VarComponent"]
     },
     SpawnMonster: {
         Category: "组功能类",
@@ -1543,6 +1552,15 @@ exports.entityDetailsAki = {
         EntityType: "生命点终端(LifePointCenter)",
         EntityLogic: "Item",
         Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "InteractComponent", "ConditionListenerComponent", "FightInteractComponent", "SceneItemLifeCycleComponent", "SceneActorRefComponent", "VarComponent", "LifePointCenterComponent", "RewardComponent"]
+    },
+    DaemonHack: {
+        Category: "机关玩法类",
+        Owner: 12,
+        Status: "可使用",
+        Description: "魔偶骇入，交互后打开魔偶骇入玩法界面",
+        EntityType: "魔偶骇入(DaemonHack)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "InteractComponent", "ConditionListenerComponent", "SceneItemLifeCycleComponent", "VarComponent", "RewardComponent", "NearbyTrackingComponent"]
     },
     Chair: {
         Category: "场景交互物类",
@@ -2757,11 +2775,12 @@ exports.entityDetailsAki = {
     QuickHack: {
         Category: "机关玩法类",
         Owner: 12,
-        Status: "开发中",
+        Status: "可使用",
         Description: "3.4快速骇入机关，骇入成功后执行相应行为",
         EntityType: "快速骇入机关(QuickHack)",
         EntityLogic: "Item",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "QuickHackComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "QuickHackComponent", "SceneItemMovementComponent", "SceneBulletComponent"],
+        DefaultDisabledComponents: ["SceneItemMovementComponent", "SceneBulletComponent"]
     },
     DollGrabMachine: {
         Category: "机关玩法类",
@@ -2797,7 +2816,8 @@ exports.entityDetailsAki = {
         Description: "3.5拖动场景物件玩法机关",
         EntityType: "拖动场景物件机关(DragActorPlayEntity)",
         EntityLogic: "Item",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "DragActorPlayComponent", "InteractComponent", "ConditionListenerComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "InteractComponent", "ConditionListenerComponent", "SceneActorRefComponent", "DragActorPlayComponent"],
+        DefaultDisabledComponents: ["SceneActorRefComponent"]
     },
     PathDrivenActorSpawner: {
         Category: "机关玩法类",
@@ -2816,6 +2836,15 @@ exports.entityDetailsAki = {
         EntityLogic: "Item",
         EntityType: "御剑飞行滑轨(SwordRiderRail)",
         Components: ["BaseInfoComponent", "ModelComponent", "SlideRailComponent"]
+    },
+    SequenceDrivenHook: {
+        Category: "场景交互物类",
+        Owner: 20,
+        Status: "开发中",
+        Description: "Sequence驱动的带有钩锁的Actor",
+        EntityType: "Sequence驱动的钩锁(SequenceDrivenHook)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "RangeComponent", "EntityStateComponent", "SceneActorRefComponent", "HookLockPoint", "AttachTargetComponent"]
     }
 }, exports.entityDetails = {
     ...exports.entityDetailsUe5,

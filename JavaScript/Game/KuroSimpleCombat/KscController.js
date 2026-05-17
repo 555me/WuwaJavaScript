@@ -30,6 +30,7 @@ const puerts_1 = require("puerts"),
     KscUtil_1 = require("./KscUtil"),
     MotorcycleArrowSubController_1 = require("./MA/MotorcycleArrowSubController"),
     PinballBattleSubController_1 = require("./PB/PinballBattleSubController"),
+    PotatoSubController_1 = require("./PTT/PotatoSubController"),
     SurvivorsRogueSubController_1 = require("./SR/SurvivorsRogueSubController"),
     TDPlayerController_1 = require("./TD/TDPlayer/TDPlayerController"),
     TowerDefenseSubController_1 = require("./TD/TowerDefenseSubController");
@@ -52,11 +53,11 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase {
     static OnInit() {
         this.PauseTick();
         for (var [t, e] of this.DSd) e.Init(t);
-        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.Register(15607, KuroSimpleCombatController.GKu), Net_1.Net.Register(20728, KuroSimpleCombatController.qSd), Net_1.Net.Register(26779, KuroSimpleCombatController.wId), !0
+        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.Register(25191, KuroSimpleCombatController.GKu), Net_1.Net.Register(26617, KuroSimpleCombatController.qSd), Net_1.Net.Register(28487, KuroSimpleCombatController.wId), Net_1.Net.Register(28757, KuroSimpleCombatController.Atp), !0
     }
     static OnClear() {
         for (const t of this.DSd.values()) t.Clear();
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.UnRegister(15607), Net_1.Net.UnRegister(20728), this.StopKscHeadStateManager(), !0
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.UnRegister(25191), Net_1.Net.UnRegister(26617), Net_1.Net.UnRegister(28757), this.StopKscHeadStateManager(), !0
     }
     static OnLeaveLevel() {
         return this.StopKscHeadStateManager(), !0
@@ -103,7 +104,7 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase {
     }
     static AddEntityImpl(t, e) {
         var o, r = KscEnv_1.KscEnv.KscWorld?.D_AddDaEntity(t, e.Transform, e.IsPreview, e.CreatureId ?? -1);
-        if (r) return void 0 !== e.Faction && r.SetFaction(e.Faction), t.IsA(UE.KSC_DA_Entity_Enemy.StaticClass()) && e.Spline && r.GetMoveComponent()?.SetSpline(e.Spline), t.IsA(UE.KSC_DA_Entity_Tower.StaticClass()) && e.RenderActor && r.SetRenderActor(e.RenderActor), o = new KscEntityHandle_1.KscEntityHandle(r, e.CreatureId), this.CurSubModel.KscEntities.set(r.EntityId_, o), e.PropertyId && this.CurSubController.SetAttrs(r, e.PropertyId, e.AttributeMap), this.CurSubModel.SetLogicProxy(e.CreatureId, r.EntityId_), r;
+        if (r) return void 0 !== e.Faction && r.SetFaction(e.Faction), t.IsA(UE.KSC_DA_Entity_Enemy.StaticClass()) && e.Spline && r.GetMoveComponent()?.SetSpline(e.Spline), t.IsA(UE.KSC_DA_Entity_Tower.StaticClass()) && e.RenderActor && r.SetRenderActor(e.RenderActor), o = new KscEntityHandle_1.KscEntityHandle(r, e.CreatureId), this.CurSubModel.KscEntities.set(r.EntityId_, o), this.CurSubController.SetAttrs(r, e.PropertyId, e.AttributeMap), this.CurSubModel.SetLogicProxy(e.CreatureId, r.EntityId_), r;
         KscLog_1.KscLog.Warn("Common", 84, KscEnv_1.KscEnv.KscWorld, "加入战斗实体失败", ["asset", t.GetName()])
     }
     static AsyncAddEntity(t) {
@@ -149,7 +150,7 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase {
     }
     static _Wu(e) {
         var t = Protocol_1.Aki.Protocol.Cwu.create();
-        t.pWc = e, Net_1.Net.Call(24428, t, t => {
+        t.pWc = e, Net_1.Net.Call(24110, t, t => {
             t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || KscLog_1.KscLog.Warn("Common", 84, KscEnv_1.KscEnv.KscWorld, "请求实体死亡异常", ["requestInfos", e], ["error", t?.Q4n])
         })
     }
@@ -192,7 +193,7 @@ class KuroSimpleCombatController extends ControllerBase_1.ControllerBase {
             i = {},
             s = Protocol_1.Aki.Protocol.MGd.create(),
             n = {};
-        n[3] = e, n[2] = o, s.vGd = n, i[t] = s, r.yGd = i, Net_1.Net.Send(20279, r)
+        n[3] = e, n[2] = o, s.vGd = n, i[t] = s, r.yGd = i, Net_1.Net.Send(28355, r)
     }
     static SetDebugOn(t) {
         this.IsDebug = t
@@ -245,7 +246,8 @@ exports.KuroSimpleCombatController = KuroSimpleCombatController, (_a = KuroSimpl
     [0, new TowerDefenseSubController_1.TowerDefenseSubController],
     [1, new SurvivorsRogueSubController_1.SurvivorsRogueSubController],
     [2, new MotorcycleArrowSubController_1.MotorcycleArrowSubController],
-    [3, new PinballBattleSubController_1.PinballBattleSubController]
+    [3, new PinballBattleSubController_1.PinballBattleSubController],
+    [4, new PotatoSubController_1.PotatoSubController]
 ]), KuroSimpleCombatController.CurSubController = void 0, KuroSimpleCombatController.vbd = (0, puerts_1.$ref)(UE.NewArray(UE.KSC_MiniMapContext)), KuroSimpleCombatController.ECd = !1, KuroSimpleCombatController.ICd = !1, KuroSimpleCombatController.dYc = () => {
     if (_a.CurSubController = void 0, ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()) {
         var t = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.InstSubType;
@@ -269,5 +271,42 @@ exports.KuroSimpleCombatController = KuroSimpleCombatController, (_a = KuroSimpl
 }, KuroSimpleCombatController.wId = t => {
     var e;
     t.F4n ? !(e = t.Uzc?.JHu) || Object.keys(e).length <= 0 || (e = new KscActionBuffsAdd_1.KscActionBuffsAdd(t), _a.CurSubModel?.EntityProcessMgr.RunTask(e.Task)) : KscLog_1.KscLog.Warn("Skill", 60, KscEnv_1.KscEnv.KscWorld, "实体子类型变更时 Id 为空")
+}, KuroSimpleCombatController.Atp = t => {
+    if (t.F4n) {
+        var e = MathUtils_1.MathUtils.LongToNumber(t.F4n),
+            o = _a.CurSubModel?.GetLogicProxy(e) ?? 0;
+        if (0 === o) KscLog_1.KscLog.Warn("Attr", 20, KscEnv_1.KscEnv.KscWorld, "实体属性更新时找不到实体", ["creatureId", e]);
+        else {
+            e = _a.CurSubModel.KscEntities.get(o);
+            if (e && e.Valid) {
+                t = t.tcC;
+                if (t) {
+                    var r = (e.KscEntity?.GetSkillComp())?.AttrSet_;
+                    if (r) {
+                        e.ApplyAttrDelta(t.vGd);
+                        var e = t.NIC ?? {},
+                            i = r.LockedAttrValues_,
+                            t = Object.keys(e).length,
+                            s = i?.Num() ?? 0;
+                        if (0 !== t || 0 !== s)
+                            if (0 === t) r.ClearAllLockedAttrValues();
+                            else {
+                                var n, a, l = new Set;
+                                for (const u of Object.keys(e)) l.add(Number(u));
+                                if (i && 0 < s)
+                                    for (let t = 0; t < s; t++) {
+                                        var c = i.GetKey(t);
+                                        l.has(c) || r.UnlockAttrValue(c)
+                                    }
+                                for ([n, a] of Object.entries(e)) {
+                                    var _ = Number(n);
+                                    r.LockAttrValue(_, a)
+                                }
+                            }
+                    } else KscLog_1.KscLog.Warn("Attr", 20, KscEnv_1.KscEnv.KscWorld, "实体属性更新时 AttrSet 为空", ["kscEntityId", o])
+                } else KscLog_1.KscLog.Warn("Attr", 20, KscEnv_1.KscEnv.KscWorld, "实体属性更新时 AttributePbInfo 为空", ["kscEntityId", o])
+            } else KscLog_1.KscLog.Warn("Attr", 20, KscEnv_1.KscEnv.KscWorld, "实体属性更新时实体无效", ["kscEntityId", o])
+        }
+    } else KscLog_1.KscLog.Warn("Attr", 20, KscEnv_1.KscEnv.KscWorld, "实体属性更新时 Id 为空")
 }, KuroSimpleCombatController.IsDebug = !1, KuroSimpleCombatController.zjd = void 0;
 //# sourceMappingURL=KscController.js.map

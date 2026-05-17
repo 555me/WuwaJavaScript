@@ -25,7 +25,8 @@ class FloroRanchGoodsItem extends GridProxyAbstract_1.GridProxyAbstract {
             [1, UE.UIItem],
             [9, UE.UIItem],
             [10, UE.UITexture],
-            [11, UE.UIItem]
+            [11, UE.UIItem],
+            [12, UE.UISprite]
         ], this.BtnBindInfo = [
             [0, this.oLu]
         ]
@@ -34,10 +35,11 @@ class FloroRanchGoodsItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.Data = t, this.SetTextureByPath(this.Data.GetIcon(), this.GetTexture(2));
         var e = this.Data.GetQualityData(),
             e = (this.SetSpriteByPath(e.GetRarityShopItemBg(), this.GetSprite(3), !0), this.GetItem(11)?.SetUIActive(this.Data.GetIsSpecialPhantom()), ModelManager_1.ModelManager.FloroRanchGamePlayModel.DiamondData),
-            r = (this.SetTextureByPath(e.ConfigData.GetSmallIcon(), this.GetTexture(4)), this.Data.Price),
-            e = e.GetAmount() >= r,
-            o = this.GetText(5);
-        o.SetText(r.toString()), o.SetChangeColor(!e, o.changeColor), this.GetText(6)?.SetUIActive(!1), this.GetItem(7)?.SetUIActive(!1), this.GetItem(9)?.SetUIActive(!1), t.Type === Protocol_1.Aki.Protocol.bou.Proto_ShopToy && (r = t.GetToyRaceData()) && (this.SetTextureByPath(r.SmallIcon, this.GetTexture(10)), this.GetItem(9)?.SetUIActive(!0)), this.GetItem(8)?.SetUIActive(this.Data.IsSold)
+            o = (this.SetTextureByPath(e.ConfigData.GetSmallIcon(), this.GetTexture(4)), this.Data.Price),
+            e = e.GetAmount() >= o,
+            r = this.GetText(5),
+            e = (r.SetText(o.toString()), r.SetChangeColor(!e, r.changeColor), this.GetText(6)?.SetUIActive(!1), this.GetItem(7)?.SetUIActive(!1), this.GetItem(9)?.SetUIActive(!1), t.Type === Protocol_1.Aki.Protocol.bou.Proto_ShopToy && (o = t.GetToyRaceData()) && (this.SetTextureByPath(o.SmallIcon, this.GetTexture(10)), this.GetItem(9)?.SetUIActive(!0)), this.GetItem(8)?.SetUIActive(this.Data.IsSold), ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurrentActivityData());
+        e && (r = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId, o = t.Type === Protocol_1.Aki.Protocol.bou.Proto_ShopToy, e = e.IsSubDungeonRecommendItem(r, t.Id, o), r = this.GetSprite(12), e ? r?.SetUIActive(!0) : r?.SetUIActive(!1))
     }
     BindClickCallback(t) {
         this.NTt = t

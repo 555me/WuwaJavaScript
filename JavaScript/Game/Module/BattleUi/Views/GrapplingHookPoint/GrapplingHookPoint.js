@@ -18,7 +18,7 @@ const puerts_1 = require("puerts"),
 class GrapplingHookPoint extends UiPanelBase_1.UiPanelBase {
     constructor(e, t) {
         super(), this.Due = new UE.VectorDouble, this.S$e = (0, puerts_1.$ref)(void 0), this.R$e = void 0, this.Flg = !0, this.SPe = void 0, this.Qtt = void 0, this.Wef = e => {
-            this._tC()
+            this.yiC()
         }, this.Xht = e => {
             e && "LevelD" !== e.PlotLevel && "Prompt" !== e.PlotLevel && this.DisableMarker()
         }, this.Yht = e => {
@@ -38,9 +38,9 @@ class GrapplingHookPoint extends UiPanelBase_1.UiPanelBase {
         Info_1.Info.IsInTouch() || ((e = this.GetItem(4)).SetUIActive(!1), this.Qtt = new CombineKeyItem_1.CombineKeyItem, this.Qtt.SkipDestroyActor = !0, await this.Qtt.CreateByActorAsync(e.GetOwner()))
     }
     OnStart() {
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetItem(0).SetUIActive(!1), this.GetItem(1).SetUIActive(!1), this.GetItem(2).SetUIActive(!1), this.Flg && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 79, "钩锁点可用状态变化, 显示交互提示"), this.Qtt?.GetRootItem().SetUIActive(!0)), this._tC(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.Wef), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart, this.Xht), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd, this.Yht)
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetItem(0).SetUIActive(!1), this.GetItem(1).SetUIActive(!1), this.GetItem(2).SetUIActive(!1), this.Flg && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 79, "钩锁点可用状态变化, 显示交互提示"), this.Qtt?.GetRootItem().SetUIActive(!0)), this.yiC(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.Wef), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart, this.Xht), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd, this.Yht)
     }
-    _tC() {
+    yiC() {
         this.Qtt && (ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving ? this.Qtt.RefreshAction(InputMappingsDefine_1.actionMappings.载具探索工具) : this.Qtt.RefreshAction(InputMappingsDefine_1.actionMappings.幻象1))
     }
     EnableMarker() {

@@ -19,13 +19,13 @@ const UE = require("ue"),
     scoreSpritePathList = ["/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity33/BossPiling/Game/SP_BossPilingGameScoreBGrey.SP_BossPilingGameScoreBGrey", "/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity33/BossPiling/Game/SP_BossPilingGameScoreB.SP_BossPilingGameScoreB", "/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity33/BossPiling/Game/SP_BossPilingGameScoreA.SP_BossPilingGameScoreA", "/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity33/BossPiling/Game/SP_BossPilingGameScoreS.SP_BossPilingGameScoreS", "/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity33/BossPiling/Game/SP_BossPilingGameScoreSS.SP_BossPilingGameScoreSS"];
 class BossPilingScoreItem extends BaseScoreItem_1.BaseScoreItem {
     constructor() {
-        super(...arguments), this.R7C = -1, this.L7C = -1, this.b7C = void 0, this.w7C = void 0, this.P7C = [], this.A7C = 0, this.U7C = 0, this.D7C = new RogueScoreMachine_1.RogueScoreMachine, this.Pst = void 0, this.x7C = void 0, this.B7C = void 0, this.Dmt = void 0, this.k7C = void 0, this.q7C = [], this.SPe = void 0, this.G7C = !1, this.hXC = void 0, this.FWe = () => {
+        super(...arguments), this.MKC = -1, this.EKC = -1, this.IKC = void 0, this.TKC = void 0, this.RKC = [], this.LKC = 0, this.bKC = 0, this.wKC = new RogueScoreMachine_1.RogueScoreMachine, this.Pst = void 0, this.PKC = void 0, this.AKC = void 0, this.Dmt = void 0, this.UKC = void 0, this.DKC = [], this.SPe = void 0, this.xKC = !1, this.Xtp = void 0, this.FWe = () => {
             this.dSe(), this.xHe();
-            var [i] = this.lXC();
+            var [i] = this.Ytp();
             0 === i ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "Boss打桩评分初始化: Loading结束时效评分数据已无效") : this.RootItem.IsUIActiveSelf() ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "Boss打桩评分初始化: 已激活") : (this.ShowScore(), this.OnTick(0))
         }, this.HIn = (e, t) => {
-            if (this.R7C !== e)
-                if (this.R7C = e, this.b7C !== t && (t && this.b7C && (this.SPe?.PlayLevelSequenceByName("GradeChange"), t.Level === this.U7C ? (this.G7C = !0, this.SPe?.PlayLevelSequenceByName("SS_In")) : this.G7C && (this.G7C = !1, this.SPe?.PlayLevelSequenceByName("SS_Out"))), this.b7C = t), this.W7C(e)) this.Fst(1);
+            if (this.MKC !== e)
+                if (this.MKC = e, this.IKC !== t && (t && this.IKC && (this.SPe?.PlayLevelSequenceByName("GradeChange"), t.Level === this.bKC ? (this.xKC = !0, this.SPe?.PlayLevelSequenceByName("SS_In")) : this.xKC && (this.xKC = !1, this.SPe?.PlayLevelSequenceByName("SS_Out"))), this.IKC = t), this.FKC(e)) this.Fst(1);
                 else if (t) {
                 var s = t.LowerUpperLimits[0],
                     t = t.LowerUpperLimits[1];
@@ -33,8 +33,8 @@ class BossPilingScoreItem extends BaseScoreItem_1.BaseScoreItem {
                 i = t === s ? 1 : (i = (e - s) / (t - s), Math.min(i, 1)), this.Fst(i)
             }
         }, this.AIf = (i, e) => {
-            "Sequence_Grade_Change" === e && this.O7C(this.w7C.Level)
-        }, this.yIn = () => {}, this.F7C = new UE.FName("MainTexRotate"), this.N7C = new UE.FName("MaskAngle"), this.V7C = new UE.LinearColor(.5, .5, .5, 1), this.H7C = -1, this.SX1 = void 0, this.j7C = void 0
+            "Sequence_Grade_Change" === e && this.BKC(this.TKC.Level)
+        }, this.yIn = () => {}, this.lGC = new UE.FName("MainTexRotate"), this._GC = new UE.FName("MaskAngle"), this.kKC = new UE.LinearColor(.5, .5, .5, 1), this.qKC = -1, this.SX1 = void 0, this.GKC = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -47,17 +47,17 @@ class BossPilingScoreItem extends BaseScoreItem_1.BaseScoreItem {
     }
     async OnCreateAsync() {
         var e = [];
-        for (let i = 0; i < scoreSpritePathList.length; i++) e.push(this.OBC(scoreSpritePathList[i], i, this.q7C));
+        for (let i = 0; i < scoreSpritePathList.length; i++) e.push(this.FGC(scoreSpritePathList[i], i, this.DKC));
         await Promise.all(e)
     }
-    async OBC(i, e, t) {
+    async FGC(i, e, t) {
         const s = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.LGUISpriteData_BaseObject, i => {
             t[e] = i, s.SetResult()
         }, 103), s.Promise
     }
     OnStart() {
-        super.OnStart(), this.Pst = this.GetSprite(0), this.x7C = this.GetSprite(1), this.B7C = this.GetTexture(2), this.Dmt = this.GetSprite(3), this.k7C = this.GetText(4), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.RootActor.OnSequencePlayEvent.Bind(this.AIf), this.Fst(0), this.D7C.SetUpdateCallback(this.HIn, this.yIn), this.oDu()
+        super.OnStart(), this.Pst = this.GetSprite(0), this.PKC = this.GetSprite(1), this.AKC = this.GetTexture(2), this.Dmt = this.GetSprite(3), this.UKC = this.GetText(4), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.RootActor.OnSequencePlayEvent.Bind(this.AIf), this.Fst(0), this.wKC.SetUpdateCallback(this.HIn, this.yIn), this.oDu()
     }
     OnBeforeDestroy() {
         this.SPe.Clear(), this.SPe = void 0, this.dSe(), this.xHe(), super.OnBeforeDestroy()
@@ -68,7 +68,7 @@ class BossPilingScoreItem extends BaseScoreItem_1.BaseScoreItem {
     async OnHideAsyncImplementImplement() {
         await this.SPe.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise)
     }
-    lXC() {
+    Ytp() {
         for (var [i, e] of ModelManager_1.ModelManager.BattleScoreModel.GetScoreMap())
             if (0 < e && this.IsValidScore(i)) return [i, e];
         for (var [t, s] of ModelManager_1.ModelManager.BattleScoreModel.GetScoreEnableMap())
@@ -76,14 +76,14 @@ class BossPilingScoreItem extends BaseScoreItem_1.BaseScoreItem {
         return [0, 0]
     }
     oDu() {
-        var [i, e] = this.lXC();
-        0 !== i && this.OnBattleScoreChanged(i, e), 0 === i ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.k7C, "BossPilingActivity_Dungeon20", "0") : ModelManager_1.ModelManager.GameModeModel.Loading ? this._XC() : (this.ShowScore(), this.OnTick(0))
+        var [i, e] = this.Ytp();
+        0 !== i && this.OnBattleScoreChanged(i, e), 0 === i ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.UKC, "BossPilingActivity_Dungeon20", "0") : ModelManager_1.ModelManager.GameModeModel.Loading ? this.ztp() : (this.ShowScore(), this.OnTick(0))
     }
     xHe() {
-        this.hXC && (TimerSystem_1.TimerSystem.Remove(this.hXC), this.hXC = void 0)
+        this.Xtp && (TimerSystem_1.TimerSystem.Remove(this.Xtp), this.Xtp = void 0)
     }
-    _XC() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe), this.hXC = TimerSystem_1.TimerSystem.Delay(() => {
+    ztp() {
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe), this.Xtp = TimerSystem_1.TimerSystem.Delay(() => {
             this.xHe(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "Boss打桩评分初始化: 超时尝试激活"), this.FWe()
         }, 5e3)
     }
@@ -91,66 +91,66 @@ class BossPilingScoreItem extends BaseScoreItem_1.BaseScoreItem {
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe)
     }
     OnBattleScoreChanged(i, e) {
-        this.IsHideOrHiding && this.ShowScore(), this.iUl(i, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "Boss打桩评分变化", ["id", i], ["score", e], ["nextLv", this.w7C?.Level]), this.w7C && (this.$7C(e, this.w7C), this.SetUiActive(!0))
+        this.IsHideOrHiding && this.ShowScore(), this.iUl(i, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "Boss打桩评分变化", ["id", i], ["score", e], ["nextLv", this.TKC?.Level]), this.TKC && (this.OKC(e, this.TKC), this.SetUiActive(!0))
     }
-    $7C(i, e) {
-        this.D7C.UpdateTargetScore(i, e), this.W7C(i) ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.k7C, "BossPilingActivity_Dungeon20", i) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.k7C, "BossPilingActivity_Dungeon19", i, this.K7C(e))
+    OKC(i, e) {
+        this.wKC.UpdateTargetScore(i, e), this.FKC(i) ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.UKC, "BossPilingActivity_Dungeon20", i) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.UKC, "BossPilingActivity_Dungeon19", i, this.NKC(e))
     }
-    W7C(i) {
-        return i >= this.A7C
+    FKC(i) {
+        return i >= this.LKC
     }
-    K7C(i) {
-        return i ? this.P7C[i.Level - 1] : 0
+    NKC(i) {
+        return i ? this.RKC[i.Level - 1] : 0
     }
-    O7C(i) {
-        i = this.q7C[i - 1];
+    BKC(i) {
+        i = this.DKC[i - 1];
         i && this.Dmt.SetSprite(i)
     }
     Fst(i) {
-        this.Pst.SetFillAmount(i), this.x7C.SetFillAmount(i), this.V7C.A = MathUtils_1.MathUtils.Lerp(.25, -.75, i), this.B7C.SetCustomMaterialVectorParameter(this.F7C, this.V7C);
+        this.Pst.SetFillAmount(i), this.PKC.SetFillAmount(i), this.kKC.A = MathUtils_1.MathUtils.Lerp(.25, -.75, i), this.AKC.SetCustomMaterialVectorParameter(this.lGC, this.kKC);
         i = .5 < i ? .5 : 0;
-        i !== this.H7C && (this.B7C.SetCustomMaterialScalarParameter(this.N7C, i), this.H7C = i)
+        i !== this.qKC && (this.AKC.SetCustomMaterialScalarParameter(this._GC, i), this.qKC = i)
     }
     OnTick(i) {
-        this.D7C.Tick(i)
+        this.wKC.Tick(i)
     }
     IsValidScore(i) {
         i = ModelManager_1.ModelManager.BattleScoreModel?.GetScoreConfig(i);
         return !(!i || 10 !== i.Type)
     }
     ShowScore() {
-        super.ShowScore(), this.O7C(1), this.Fst(0), this.Show()
+        super.ShowScore(), this.BKC(1), this.Fst(0), this.Show()
     }
     HideScore() {
-        super.HideScore(), this.Txl(), this.D7C?.ResetScore(), this.Hide()
+        super.HideScore(), this.Txl(), this.wKC?.ResetScore(), this.Hide()
     }
     OnShowFirstTime() {
-        this.IsScoreEnable && 0 < this.R7C && this.ShowScore()
+        this.IsScoreEnable && 0 < this.MKC && this.ShowScore()
     }
     iUl(e, i) {
         e = ModelManager_1.ModelManager.BattleScoreModel?.GetScoreConfig(e);
         if (e) {
             e = e.LevelGroupId;
-            if (this.L7C !== e) {
-                this.L7C = e;
+            if (this.EKC !== e) {
+                this.EKC = e;
                 e = ConfigManager_1.ConfigManager.BattleScoreConfig.GetBattleScoreActionConfigByGroupId(e);
                 if (!(this.SX1 = e) || 0 === e.length) return;
                 let i = void 0;
-                this.P7C.length = 0;
-                for (const t of e) this.P7C.push(t.LowerUpperLimits[1]), (!i || i.LowerUpperLimits[0] < t.LowerUpperLimits[0]) && (i = t);
-                this.P7C.sort((i, e) => i - e), (this.j7C = i) && (this.A7C = i.LowerUpperLimits[0], this.U7C = i.Level)
+                this.RKC.length = 0;
+                for (const t of e) this.RKC.push(t.LowerUpperLimits[1]), (!i || i.LowerUpperLimits[0] < t.LowerUpperLimits[0]) && (i = t);
+                this.RKC.sort((i, e) => i - e), (this.GKC = i) && (this.LKC = i.LowerUpperLimits[0], this.bKC = i.Level)
             }
             if (this.SX1) {
                 for (const s of this.SX1)
                     if (i >= s.LowerUpperLimits[0] && i < s.LowerUpperLimits[1]) {
-                        this.w7C = s;
+                        this.TKC = s;
                         break
-                    } this.j7C && i >= this.j7C.LowerUpperLimits[1] && (this.w7C = this.j7C)
+                    } this.GKC && i >= this.GKC.LowerUpperLimits[1] && (this.TKC = this.GKC)
             }
         }
     }
     Txl() {
-        this.R7C = -1, this.L7C = -1, this.w7C = void 0, this.b7C = void 0
+        this.MKC = -1, this.EKC = -1, this.TKC = void 0, this.IKC = void 0
     }
 }
 exports.BossPilingScoreItem = BossPilingScoreItem;

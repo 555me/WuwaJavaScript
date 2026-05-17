@@ -28,9 +28,9 @@ const UE = require("ue"),
     RoleSkinViewModel_1 = require("./RoleSkinViewModel");
 class RoleSkinTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.kIl = void 0, this.ObtainLayout = void 0, this.L9m = void 0, this.yil = void 0, this.OIl = void 0, this.ZBC = void 0, this.NIl = 0, this.gbl = 0, this.pbl = 0, this.SQl = !0, this.fTu = i => {
+        super(...arguments), this.kIl = void 0, this.ObtainLayout = void 0, this.L9m = void 0, this.yil = void 0, this.OIl = void 0, this.MFC = void 0, this.NIl = 0, this.gbl = 0, this.pbl = 0, this.SQl = !0, this.fTu = i => {
             var e;
-            0 === i ? (e = this.OIl[this.NIl], this.Hqe(e), this.t2C(e)) : 1 === i && (e = this.OIl[this.NIl], this.Hqe(e))
+            0 === i ? (e = this.OIl[this.NIl], this.Hqe(e), this.IFC(e)) : 1 === i && (e = this.OIl[this.NIl], this.Hqe(e))
         }, this.P4g = i => {
             0 === i && this.IsShowOrShowing && this.oTl()
         }, this.VIl = i => {
@@ -63,7 +63,7 @@ class RoleSkinTabView extends UiTabViewBase_1.UiTabViewBase {
         }, this.ZIl = (i, e) => {
             i = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(i);
             this.XIl(i, e), this.kIl.RefreshItems()
-        }, this.e2C = () => {
+        }, this.EFC = () => {
             this.L9m.SetTabViewParam({
                 SkinId: this.yil.GetSelectRoleSkinId()
             }), this.L9m.SetSelectTabViewName("RoleOrnamentTabView")
@@ -100,7 +100,7 @@ class RoleSkinTabView extends UiTabViewBase_1.UiTabViewBase {
             [10, this.$Il],
             [11, this.zIl],
             [14, this.JIl],
-            [18, this.e2C]
+            [18, this.EFC]
         ]
     }
     async OnBeforeStartAsync() {
@@ -198,20 +198,20 @@ class RoleSkinTabView extends UiTabViewBase_1.UiTabViewBase {
         var i = this.yil.GetRoleTabCameraInputData(this.L9m.GetDragItem(), this.L9m.TsUiSceneRoleActor);
         this.L9m.StartCameraInput(i, !0)
     }
-    t2C(r) {
+    IFC(r) {
         var i = ModelManager_1.ModelManager.RoleOrnamentModel.GetSkinAllOrnaments(r.GetItemId(), !0),
             e = this.GetItem(17);
         if (0 === i.length) e.SetUIActive(!1);
         else {
-            e.SetUIActive(!0), this.ZBC || (this.ZBC = new GenericLayout_1.GenericLayout(this.GetGridLayout(19), this.IXf, this.GetItem(20).GetOwner()));
+            e.SetUIActive(!0), this.MFC || (this.MFC = new GenericLayout_1.GenericLayout(this.GetGridLayout(19), this.IXf, this.GetItem(20).GetOwner()));
             const n = [];
             for (const t of i) n.push([{
                 ItemId: t,
                 IncId: 0
             }, 0]);
-            this.ZBC.RefreshByData(n, () => {
+            this.MFC.RefreshByData(n, () => {
                 for (let i = 0; i < n.length; i++) {
-                    var e, t, s = this.ZBC.GetLayoutItemByIndex(i);
+                    var e, t, s = this.MFC.GetLayoutItemByIndex(i);
                     s && (e = n[i][0].ItemId, t = ModelManager_1.ModelManager.RoleOrnamentModel.IsSkinWearingOrnament(e, r.GetItemId()), s.SetSelectVisible(t), s.SetLockBlackVisible(!ModelManager_1.ModelManager.RoleOrnamentModel.IsOwnOrnament(e)))
                 }
             })

@@ -48,24 +48,24 @@ class ActivityTrapDefenseController extends ActivityControllerBase_1.ActivityCon
         return this.Data = new ActivityTrapDefenseData_1.ActivityTrapDefenseData, this.Data
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(20547, e => {
+        Net_1.Net.Register(17461, e => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 69, "A9c", ["", e]), ModelManager_1.ModelManager.TrapDefenseModel?.ProtoChallengeUpdateNotify(e)
-        }), Net_1.Net.Register(26772, e => {
+        }), Net_1.Net.Register(23734, e => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 69, "P9c", ["", e]), ModelManager_1.ModelManager.TrapDefenseModel?.ProtoRewardUpdateNotify(e)
-        }), Net_1.Net.Register(19626, e => {
+        }), Net_1.Net.Register(15617, e => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 69, "D9c", ["", e]), ModelManager_1.ModelManager.TrapDefenseModel?.ProtoSpecialRewardUpdateNotify(e)
-        }), Net_1.Net.Register(25278, e => {
+        }), Net_1.Net.Register(25489, e => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 69, "U9c", ["", e]), ModelManager_1.ModelManager.TrapDefenseModel?.ProtoTechUpdateNotify(e)
-        }), Net_1.Net.Register(24949, e => {
+        }), Net_1.Net.Register(27803, e => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 69, "lHc", ["", e]), ModelManager_1.ModelManager.TrapDefenseModel?.ProtoBdUpdateNotify(e)
-        }), Net_1.Net.Register(21319, e => {
+        }), Net_1.Net.Register(20060, e => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 69, "fbd", ["", e]), ModelManager_1.ModelManager.TrapDefenseModel?.ProtoBdBuffUpdateNotify(e)
-        }), Net_1.Net.Register(23206, e => {
+        }), Net_1.Net.Register(26099, e => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 69, "yKc", ["", e]), ModelManager_1.ModelManager.TrapDefenseModel?.ProtoTechPointUpdateNotify(e)
         })
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(20547), Net_1.Net.UnRegister(26772), Net_1.Net.UnRegister(19626), Net_1.Net.UnRegister(25278), Net_1.Net.UnRegister(24949)
+        Net_1.Net.UnRegister(17461), Net_1.Net.UnRegister(23734), Net_1.Net.UnRegister(15617), Net_1.Net.UnRegister(25489), Net_1.Net.UnRegister(27803)
     }
     RefreshActivityRedDot() {
         var e = this.Data?.Id;

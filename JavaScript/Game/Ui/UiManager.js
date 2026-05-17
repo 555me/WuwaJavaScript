@@ -175,11 +175,11 @@ class UiManager {
         UiManager.bCr.set(UiLayerType_1.ELayerType.Normal, e), UiManager.bCr.set(UiLayerType_1.ELayerType.CG, e), UiManager.bCr.set(UiLayerType_1.ELayerType.Plot, new UiViewPlotStackContainer_1.UiViewPlotContainer(UiModel_1.UiModel.PlotNormalStack)), UiManager.bCr.set(UiLayerType_1.ELayerType.Pop, new UiViewListContainer_1.UiViewListContainer(UiModel_1.UiModel.PopList)), UiManager.bCr.set(UiLayerType_1.ELayerType.Float, new UiViewFloatContainer_1.UiViewFloatContainer(UiModel_1.UiModel.FloatQueueMap, UiModel_1.UiModel.ShowViewMap, UiModel_1.UiModel.HideViewMap)), UiManager.bCr.set(UiLayerType_1.ELayerType.Guide, new UiViewListContainer_1.UiViewListContainer(UiModel_1.UiModel.GuideList)), UiManager.bCr.set(UiLayerType_1.ELayerType.Loading, new UiViewSetContainer_1.UiViewSetContainer(UiModel_1.UiModel.LoadingMap)), UiManager.bCr.set(UiLayerType_1.ELayerType.NetWork, new UiViewListContainer_1.UiViewListContainer(UiModel_1.UiModel.NetWorkList)), Info_1.Info.IsBuildShipping || UiManager.bCr.set(UiLayerType_1.ELayerType.Debug, new UiViewSetContainer_1.UiViewSetContainer(UiModel_1.UiModel.DebugMap))
     }
     static dde() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ExitNormalQueueState, UiManager.FCr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveBattleView, UiManager.VCr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DisActiveBattleView, UiManager.HCr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenViewRedirectToTs, UiManager.CsNotifyOpenTsView), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseViewRedirectToTs, UiManager.CsNotifyCloseTsView), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.HideViewRedirectToTs, UiManager.CsNotifyHideTsView), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PreOpenViewAsyncRedirectToTs, UiManager.sEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsViewOnCreateAsync, UiManager.aEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsBeforeStartAsync, UiManager.hEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsOnBeforeHideAsync, UiManager.lEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsOnPlayingStartSequenceAsync, UiManager._Em), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsOnPlayingCloseSequenceAsync, UiManager.uEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsOnBeforeShowAsyncImplementImplement, UiManager.cEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestTsOpenView, this.dEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ResetToViewRedirectToTs, this.CsNotifyResetToView), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseAndOpenRedirectToTs, this.CloseAndOpenRedirectToTs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.StackOpenView, this.Bcp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.StackCloseView, this.kcp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ExitNormalQueueState, UiManager.FCr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveBattleView, UiManager.VCr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DisActiveBattleView, UiManager.HCr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenViewRedirectToTs, UiManager.CsNotifyOpenTsView), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseViewRedirectToTs, UiManager.CsNotifyCloseTsView), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.HideViewRedirectToTs, UiManager.CsNotifyHideTsView), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PreOpenViewAsyncRedirectToTs, UiManager.sEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsViewOnCreateAsync, UiManager.aEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsBeforeStartAsync, UiManager.hEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsOnBeforeHideAsync, UiManager.lEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsOnPlayingStartSequenceAsync, UiManager._Em), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsOnPlayingCloseSequenceAsync, UiManager.uEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsOnBeforeShowAsyncImplementImplement, UiManager.cEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestTsOpenView, this.dEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ResetToViewRedirectToTs, this.CsNotifyResetToView), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseAndOpenRedirectToTs, this.CloseAndOpenRedirectToTs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.StackOpenView, this.kbp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.StackCloseView, this.qbp)
     }
-    static qcp() {
+    static Gbp() {
         var e = UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Normal)?.Info?.Name;
-        void 0 !== e && UiManager.Ocp !== e && (UiManager.Ocp = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNormalTopViewChange, e))
+        void 0 !== e && UiManager.Obp !== e && (UiManager.Obp = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNormalTopViewChange, e))
     }
     static ResetToBattleView(e) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "重置回到主界面"), UiManager.bCr.get(UiLayerType_1.ELayerType.Pop).CloseAllView(), UiManager.NormalResetToView(UiModel_1.UiModel.MainViewName, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnResetToBattleView)
@@ -235,7 +235,7 @@ class UiManager {
             for (const i of e.values()) return i
     }
     static async Initialize() {
-        GlobalData_1.GlobalData.World ? 0 === UiManager.Ife && (UiManager.IsClear = !1, UiManager.Ife = 1, Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "[Initialize]初始化UiManager"), await Promise.all([UiLayer_1.UiLayer.Initialize(), LguiEventSystemManager_1.LguiEventSystemManager.Initialize()]), await UiActorPool_1.UiActorPool.Init(), UiManager.OCr(), UiNavigationViewManager_1.UiNavigationViewManager.Initialize(), await UIGlobalMaterialParam_1.UiGlobalMaterialParam.InitAsync(), UiManager.Ocp = UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Normal)?.Info?.Name, UiManager.dde(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiManagerInit), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.OnTsUiManagerInit), UiManager.Ife = 2) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "游戏世界不存在")
+        GlobalData_1.GlobalData.World ? 0 === UiManager.Ife && (UiManager.IsClear = !1, UiManager.Ife = 1, Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "[Initialize]初始化UiManager"), await Promise.all([UiLayer_1.UiLayer.Initialize(), LguiEventSystemManager_1.LguiEventSystemManager.Initialize()]), await UiActorPool_1.UiActorPool.Init(), UiManager.OCr(), UiNavigationViewManager_1.UiNavigationViewManager.Initialize(), await UIGlobalMaterialParam_1.UiGlobalMaterialParam.InitAsync(), UiManager.Obp = UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Normal)?.Info?.Name, UiManager.dde(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiManagerInit), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.OnTsUiManagerInit), UiManager.Ife = 2) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "游戏世界不存在")
     }
     static LockOpen() {
         LguiUtil_1.LguiUtil.SetActorIsPermanent(UiLayer_1.UiLayer.UiRoot, !0, !0), UiManager.QCr = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "[UIManager.UnLockOpen] 禁止打开界面")
@@ -359,7 +359,7 @@ class UiManager {
         return UiManager.bCr.get(UiLayerType_1.ELayerType.Normal).IsViewPendingListEmpty()
     }
 }
-exports.UiManager = UiManager, (_a = UiManager).Ife = 0, UiManager.IsClear = !1, UiManager.bCr = new Map, UiManager.$Cr = new Map, UiManager.fbo = Stats_1.Stat.Create("UiManger"), UiManager.qCr = new Map, UiManager.Ncr = new Map, UiManager.jCr = new Set, UiManager.NCr = new Map, UiManager.Ocp = void 0, UiManager.CsNotifyOpenTsView = e => {
+exports.UiManager = UiManager, (_a = UiManager).Ife = 0, UiManager.IsClear = !1, UiManager.bCr = new Map, UiManager.$Cr = new Map, UiManager.fbo = Stats_1.Stat.Create("UiManger"), UiManager.qCr = new Map, UiManager.Ncr = new Map, UiManager.jCr = new Set, UiManager.NCr = new Map, UiManager.Obp = void 0, UiManager.CsNotifyOpenTsView = e => {
     UiManager.pF_(e, void 0, void 0, void 0, !1)
 }, UiManager.sEm = e => {
     UiManager.PreOpenViewAsync(e, !1)
@@ -392,10 +392,10 @@ exports.UiManager = UiManager, (_a = UiManager).Ife = 0, UiManager.IsClear = !1,
     i && i.CsUiLife && (i.CsUiLife.OnBeforeShowAsyncImplementImplementPromise || (i.CsUiLife.OnBeforeShowAsyncImplementImplementPromise = new CustomPromise_1.CustomPromise), i.CsUiLife.OnBeforeShowAsyncImplementImplementPromise.SetResult())
 }, UiManager.dEm = (e, i, a) => {
     _a.pF_(e, void 0, void 0, void 0, !0, i, a)
-}, UiManager.Bcp = () => {
-    UiManager.qcp()
-}, UiManager.kcp = () => {
-    UiManager.qcp()
+}, UiManager.kbp = () => {
+    UiManager.Gbp()
+}, UiManager.qbp = () => {
+    UiManager.Gbp()
 }, UiManager.FCr = () => {
     Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "退出队列状态,重置回到主界面"), UiManager.KCr()
 }, UiManager.VCr = () => {

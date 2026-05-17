@@ -16,9 +16,9 @@ const UE = require("ue"),
     BOTTOM_OFFSET = 75;
 class CommonDropDown extends UiPanelBase_1.UiPanelBase {
     constructor(t, i, s) {
-        super(), this.SourceItem = t, this.CreateDropDownItem = i, this.CreateTitleItem = s, this.eGe = void 0, this.ypt = void 0, this.hLt = CommonDefine_1.INVALID_VALUE, this.lLt = void 0, this._Lt = void 0, this.Swu = void 0, this.uLt = 2, this.cLt = !1, this.mLt = Transform_1.Transform.Create(), this.JHC = Vector_1.Vector.Create(), this.dLt = Vector_1.Vector.Create(), this.CLt = void 0, this.gLt = void 0, this.rPr = void 0, this.ije = () => {
+        super(), this.SourceItem = t, this.CreateDropDownItem = i, this.CreateTitleItem = s, this.eGe = void 0, this.ypt = void 0, this.hLt = CommonDefine_1.INVALID_VALUE, this.lLt = void 0, this._Lt = void 0, this.Swu = void 0, this.z9p = void 0, this.uLt = 2, this.cLt = !1, this.mLt = Transform_1.Transform.Create(), this.ZXC = Vector_1.Vector.Create(), this.dLt = Vector_1.Vector.Create(), this.CLt = void 0, this.gLt = void 0, this.rPr = void 0, this.ije = () => {
             var t = this.GetItem(1);
-            t.bIsUIActive ? (this.vLt(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDropDownListVisibleChanged, !1)) : (t.SetUIActive(!0), this.cLt = !0, this.MLt().finally(void 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDropDownListVisibleChanged, !0))
+            t.bIsUIActive ? (this.vLt(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDropDownListVisibleChanged, !1)) : (t.SetUIActive(!0), this.cLt = !0, this.MLt().finally(void 0), this.z9p?.(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDropDownListVisibleChanged, !0))
         }, this.sGe = (t, i, s) => {
             i = this.CreateDropDownItem(i, t), t = this.CLt(t);
             return i.ShowDropDownItemBase(t, s), i.SetToggleFunction(this.ELt), i.SetCanExecuteFunction(this.SLt), {
@@ -32,7 +32,7 @@ class CommonDropDown extends UiPanelBase_1.UiPanelBase {
             this.GetItem(1).SetUIActive(!1), this.TLt()
         }, this.RLt = () => {
             var t, i, s;
-            this.rPr && this.cLt && (t = (s = this.GetButton(0).RootUIComp).GetRootCanvas(), i = UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Pop), i = Transform_1.Transform.Create(i.D_K2_GetComponentToWorld().Inverse()), this.mLt.FromUeTransform(this.rPr), this.mLt.ComposeTransforms(i, this.mLt), this.JHC.DeepCopy(s.RelativeLocation), this.JHC.Y -= s.GetHeight() / 2, i = this.JHC.Y - this.eGe.GetRootUiItem().GetHeight(), this.dLt.Y = i, this.mLt.TransformPosition(this.JHC, this.JHC), this.mLt.TransformPosition(this.dLt, this.dLt), s = t.GetClipRectMin(), 0 === this.uLt ? (this.ALt(), this.dLt.Y < s.Y + BOTTOM_OFFSET && this.svC(this.JHC.Y, s.Y)) : 1 === this.uLt || this.dLt.Y < s.Y ? this.ULt() : this.ALt(), this.cLt = !1)
+            this.rPr && this.cLt && (t = (s = this.GetButton(0).RootUIComp).GetRootCanvas(), i = UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Pop), i = Transform_1.Transform.Create(i.D_K2_GetComponentToWorld().Inverse()), this.mLt.FromUeTransform(this.rPr), this.mLt.ComposeTransforms(i, this.mLt), this.ZXC.DeepCopy(s.RelativeLocation), this.ZXC.Y -= s.GetHeight() / 2, i = this.ZXC.Y - this.eGe.GetRootUiItem().GetHeight(), this.dLt.Y = i, this.mLt.TransformPosition(this.ZXC, this.ZXC), this.mLt.TransformPosition(this.dLt, this.dLt), s = t.GetClipRectMin(), 0 === this.uLt ? (this.ALt(), this.dLt.Y < s.Y + BOTTOM_OFFSET && this.VMC(this.ZXC.Y, s.Y)) : 1 === this.uLt || this.dLt.Y < s.Y ? this.ULt() : this.ALt(), this.cLt = !1)
         }
     }
     async Init() {
@@ -85,7 +85,7 @@ class CommonDropDown extends UiPanelBase_1.UiPanelBase {
         var t = this.GetItem(1);
         t.SetAnchorVAlign(1), t.SetPivot(new UE.Vector2D(.5, 0)), t.SetAnchorOffsetX(0), t.SetAnchorOffsetY(0)
     }
-    svC(t, i) {
+    VMC(t, i) {
         var s = this.GetItem(1);
         s.GetOwner().GetComponentByClass(UE.UISizeControlByOther.StaticClass()).ControlHeight || (t = t - i - BOTTOM_OFFSET, s.SetHeight(t))
     }
@@ -100,6 +100,9 @@ class CommonDropDown extends UiPanelBase_1.UiPanelBase {
     }
     SetOnSelectCall(t) {
         this._Lt = t
+    }
+    SetOnOpenCall(t) {
+        this.z9p = t
     }
     GetDropDownItemObject(t) {
         return this.eGe.GetLayoutItemByIndex(t)

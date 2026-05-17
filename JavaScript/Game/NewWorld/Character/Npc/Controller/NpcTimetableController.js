@@ -58,10 +58,10 @@ class TimetableConfigData {
 exports.TimetableConfigData = TimetableConfigData;
 class NpcTimetableController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return Net_1.Net.Register(22839, this.OnTimeScheduleTriggerNotify), !0
+        return Net_1.Net.Register(16569, this.OnTimeScheduleTriggerNotify), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(22839), !0
+        return Net_1.Net.UnRegister(16569), !0
     }
     static GetTimeScheduleByCreatureId(e) {
         return this.TimeScheduleCache.get(e)
@@ -106,7 +106,7 @@ class NpcTimetableController extends ControllerBase_1.ControllerBase {
     }
 }
 exports.NpcTimetableController = NpcTimetableController, (_a = NpcTimetableController).TimetableSavedDataMap = new Map, NpcTimetableController.TimeScheduleConfigDataMap = new Map, NpcTimetableController.TimeScheduleCache = new Map, NpcTimetableController.OnTimeScheduleTriggerNotify = e => {
-    var t = _a.GetTimetableConfigData(e.PaC);
+    var t = _a.GetTimetableConfigData(e.FhC);
     if (t)
         for (const r of e.PSs) {
             var a = MathUtils_1.MathUtils.LongToNumber(r),

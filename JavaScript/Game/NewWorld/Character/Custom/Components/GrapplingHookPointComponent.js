@@ -295,7 +295,7 @@ let GrapplingHookPointComponent = GrapplingHookPointComponent_1 = class Grapplin
     }
     GetHighlightTagId() {
         var t = this.GetHookInteractType();
-        return t ? GrapplingHookPointComponent_1.fuC.get(t) ?? GrapplingHookPointComponent_1.guC : GrapplingHookPointComponent_1.guC
+        return t ? GrapplingHookPointComponent_1._mC.get(t) ?? GrapplingHookPointComponent_1.umC : GrapplingHookPointComponent_1.umC
     }
     GetHookInteractType() {
         if (this.Lo) return this.Lo.HookInteractConfig?.Type ?? "FixedPointHook"
@@ -376,7 +376,7 @@ let GrapplingHookPointComponent = GrapplingHookPointComponent_1 = class Grapplin
         this.ygf = !1, this.i4o?.SetInteractionState(!0, "摩托车采集物停止移动打开交互组件"), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 79, "停止拉取采集物并还原位置", ["EntityConfigId", this.EIe?.GetPbDataId()], ["Location", this.EIe.GetPbLocation()]), this.ActorComp.SetActorLocation(this.EIe.GetPbLocation()), this.B5g = void 0
     }
 };
-GrapplingHookPointComponent.PlayerDetectableHookPoints = [], GrapplingHookPointComponent.MotorcycleDetectableHookPoints = [], GrapplingHookPointComponent.guC = 1628786673, GrapplingHookPointComponent.fuC = new Map([
+GrapplingHookPointComponent.PlayerDetectableHookPoints = [], GrapplingHookPointComponent.MotorcycleDetectableHookPoints = [], GrapplingHookPointComponent.umC = 1628786673, GrapplingHookPointComponent._mC = new Map([
     ["SpaceStationEnergyCore", 0]
 ]), GrapplingHookPointComponent = GrapplingHookPointComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(92)], GrapplingHookPointComponent), exports.GrapplingHookPointComponent = GrapplingHookPointComponent;
 //# sourceMappingURL=GrapplingHookPointComponent.js.map

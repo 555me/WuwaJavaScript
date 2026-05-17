@@ -63,14 +63,14 @@ let CharacterAttributeComponent = class CharacterAttributeComponent extends Base
             }
     }
     static AttributeChangedNotify(t, e) {
-        var r = t?.GetComponent(186);
+        var r = t?.GetComponent(185);
         if (t && r) {
             for (const i of e.GSs) CharacterAttributeTypes_1.stateAttributeIds.has(i.tSs) && (i.y6n = i.eSs), i.tSs && r.SyncValueFromServer(i.tSs, i.eSs, i.y6n);
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnServerAttributeChange, t.Id, e)
         }
     }
     static RecoverPropChangedNotify(t, e) {
-        var r = t?.GetComponent(186);
+        var r = t?.GetComponent(185);
         if (r) {
             var i = Time_1.Time.ServerCombatStopTime - Number(MathUtils_1.MathUtils.LongToBigInt(e.S6n));
             for (const s of e.GSs) r.SyncRecoverPropFromServer(s.E6n, s.y6n, s.I6n, s.L6n, Number(i))

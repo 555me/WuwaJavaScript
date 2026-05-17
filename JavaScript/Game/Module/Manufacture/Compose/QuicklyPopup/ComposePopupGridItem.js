@@ -3,7 +3,6 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.ComposePopupGridItem = void 0;
 const UE = require("ue"),
-    Log_1 = require("../../../../../Core/Common/Log"),
     CommonParamById_1 = require("../../../../../Core/Define/ConfigCommon/CommonParamById"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
@@ -18,33 +17,35 @@ const UE = require("ue"),
 class ComposePopupGridItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.sft = void 0, this.egm = void 0, this.tgm = void 0, this.igm = void 0, this.bdm = void 0, this.rgm = 0, this.BelongView = void 0, this.ogm = () => {
-            var e = new ComposePopupScrollItemGrid;
-            return e.OnToggleCallback = e => {
-                this.ngm(e)
-            }, e
+            var t = new ComposePopupScrollItemGrid;
+            return t.OnToggleCallback = t => {
+                this.ngm(t)
+            }, t
         }, this.p5t = () => {
             if (this.bdm) switch (this.bdm.State) {
                 case 0: {
-                    const t = [];
-                    this.bdm.ComposeList?.forEach(e => {
-                        t.push({
-                            L8n: e.ItemId,
-                            UVn: e.Count
+                    const e = [];
+                    this.bdm.ComposeList?.forEach(t => {
+                        e.push({
+                            L8n: t.ItemId,
+                            UVn: t.Count
                         })
                     });
-                    var e = this.bdm.Item.Count - this.bdm.Item.SelectedCount;
-                    ControllerHolder_1.ControllerHolder.ComposeController.SendSynthesisItemRequestNew(this.bdm.Item.ItemId, e, t, () => {
+                    var t = this.bdm.Item.Count - this.bdm.Item.SelectedCount;
+                    ControllerHolder_1.ControllerHolder.ComposeController.SendSynthesisItemRequestNew(this.bdm.Item.ItemId, t, e, () => {
                         ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("AutoSynthesis_PurificationFinish_Tips")
                     }), this.fAm();
                     break
                 }
-                case 1:
-                    e = this.bdm.ComposeList?.[0];
-                    if (!e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Compose", 90, "置换材料列表为空，请检查数据！"));
-                    ControllerHolder_1.ControllerHolder.ComposeController.SendExchangeRequest(this.bdm.Item.ItemId, e.ItemId, e.Count, () => {
+                case 1: {
+                    const i = new Map;
+                    this.bdm.ComposeList?.forEach(t => {
+                        i.set(t.ItemId, t.Count)
+                    }), ControllerHolder_1.ControllerHolder.ComposeController.SendBatchMaterialReplaceRequest(this.bdm.Item.ItemId, i, () => {
                         ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("AutoSynthesis_SynthesizeFinish_Tips")
                     }), this.fAm();
-                    break;
+                    break
+                }
                 case 3:
                     0 === this.rgm ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SkipTask_Prevent") : SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.rgm, this.bdm.Item.ItemId)
             }
@@ -70,64 +71,63 @@ class ComposePopupGridItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     async OnBeforeStartAsync() {
-        var e = [];
-        this.sft = new ComposePopupMediumItemGrid, e.push(this.sft.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())), this.tgm = new ButtonItem_1.ButtonItem, e.push(this.tgm.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())), this.igm = new ButtonItem_1.ButtonItem, e.push(this.igm.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())), await Promise.all(e), this.egm = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.ogm)
+        var t = [];
+        this.sft = new ComposePopupMediumItemGrid, t.push(this.sft.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())), this.tgm = new ButtonItem_1.ButtonItem, t.push(this.tgm.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())), this.igm = new ButtonItem_1.ButtonItem, t.push(this.igm.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())), await Promise.all(t), this.egm = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.ogm)
     }
     OnStart() {
         this.sft?.BindOnCanExecuteChange(() => !1), this.sft.UseSelectedCoin = !1, this.tgm?.SetFunction(this.p5t), this.igm?.SetFunction(this.p5t)
     }
-    Refresh(e, t, i) {
-        if (this.bdm?.Item.ItemId !== e.Item.ItemId && this.StopNiagara(), this.bdm = e, this.$8d(e.State), this.sgm(e.Item), e.ComposeList) {
-            let t = void 0;
-            e.Item.ItemId === ItemDefines_1.EItemId.Gold ? ((t = []).push(e.Item), e.ComposeList.forEach(e => {
-                t?.push(e)
-            })) : t = e.ComposeList, 0 === e.State ? this.agm(t) : this.egm?.RefreshByData(t)
+    Refresh(t, e, i) {
+        if (this.bdm?.Item.ItemId !== t.Item.ItemId && this.StopNiagara(), this.bdm = t, this.$8d(t.State), this.sgm(t.Item), t.ComposeList) {
+            let e = void 0;
+            t.Item.ItemId === ItemDefines_1.EItemId.Gold ? ((e = []).push(t.Item), t.ComposeList.forEach(t => {
+                e?.push(t)
+            })) : e = t.ComposeList, 0 === t.State || 1 === t.State ? this.agm(e) : this.egm?.RefreshByData(e)
         }
     }
-    $8d(t) {
-        var e = 2 === t,
-            i = 2 !== t && 3 !== t,
-            s = 3 === t || 1 === t,
-            r = 0 === t || 1 === t || 3 === t,
-            o = 0 === t;
-        if (this.GetItem(0)?.SetUIActive(e), this.GetItem(11)?.SetUIActive(e), this.GetItem(6)?.SetUIActive(i), this.GetItem(12)?.SetUIActive(r), this.GetItem(13)?.SetUIActive(3 === t && this.bdm.Item.ItemId !== ItemDefines_1.EItemId.Gold), this.tgm?.SetUiActive(o), this.igm?.SetUiActive(r && !o), o) {
-            let e = void 0;
-            e = this.bdm.Item.ItemId === ItemDefines_1.EItemId.Gold ? "AutoSynthesis_GetCellCreditBtn_Text" : "PrefabTextItem_4115765186_Text", this.tgm?.SetShowText(e)
+    $8d(e) {
+        var t = 2 === e,
+            i = 2 !== e && 3 !== e,
+            s = 3 === e,
+            r = 0 === e || 1 === e || 3 === e,
+            o = 0 === e;
+        if (this.GetItem(0)?.SetUIActive(t), this.GetItem(11)?.SetUIActive(t), this.GetItem(6)?.SetUIActive(i), this.GetItem(12)?.SetUIActive(r), this.GetItem(13)?.SetUIActive(3 === e && this.bdm.Item.ItemId !== ItemDefines_1.EItemId.Gold), this.tgm?.SetUiActive(o), this.igm?.SetUiActive(r && !o), o) {
+            let t = void 0;
+            t = this.bdm.Item.ItemId === ItemDefines_1.EItemId.Gold ? "AutoSynthesis_GetCellCreditBtn_Text" : "PrefabTextItem_4115765186_Text", this.tgm?.SetShowText(t)
         } else if (r) {
-            let e = void 0;
-            e = 1 === t ? "AutoSynthesis_ConversionBtn_Text" : "AutoSynthesis_TrackBtn_Text", this.igm?.SetShowText(e)
+            let t = void 0;
+            t = 1 === e ? "AutoSynthesis_ConversionBtn_Text" : "AutoSynthesis_TrackBtn_Text", this.igm?.SetShowText(t)
         }
         let n = i;
-        e = this.GetText(5);
-        if (e?.SetUIActive(s), 1 === t) e?.ShowTextNew("AutoSynthesis_Conversion_Tips");
-        else if (3 === t) {
+        t = this.GetText(5);
+        if (t?.SetUIActive(s), 3 === e) {
             o = this.hgm(this.bdm.Item.ItemId);
-            if (!o) return e?.ShowTextNew("AutoSynthesis_Track_Tips"), void(this.rgm = 0);
-            this.bdm.Item.ItemId === ItemDefines_1.EItemId.Gold ? (e?.ShowTextNew("AutoSynthesis_CellCreditMissing_Tips"), n = !0, this.egm?.RefreshByData([this.bdm.Item])) : e?.ShowTextNew(o.Description), this.rgm = o.Id
+            if (!o) return t?.ShowTextNew("AutoSynthesis_Track_Tips"), void(this.rgm = 0);
+            this.bdm.Item.ItemId === ItemDefines_1.EItemId.Gold ? (t?.ShowTextNew("AutoSynthesis_CellCreditMissing_Tips"), n = !0, this.egm?.RefreshByData([this.bdm.Item])) : t?.ShowTextNew(o.Description), this.rgm = o.Id
         }
         this.GetScrollViewWithScrollbar(2)?.RootUIComp.SetUIActive(n)
     }
-    hgm(e) {
-        e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e)?.ItemAccess;
-        if (e && !(e.length <= 0)) {
-            var t = CommonParamById_1.configCommonParamById.GetIntArrayConfig("ComposePopupSkipBlackList");
-            for (const s of e)
-                if (void 0 === t.find(e => e === s))
+    hgm(t) {
+        t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t)?.ItemAccess;
+        if (t && !(t.length <= 0)) {
+            var e = CommonParamById_1.configCommonParamById.GetIntArrayConfig("ComposePopupSkipBlackList");
+            for (const s of t)
+                if (void 0 === e.find(t => t === s))
                     if (ModelManager_1.ModelManager.SkipInterfaceModel.CheckAccessPathCondition(s)) {
                         var i = ConfigManager_1.ConfigManager.GetWayConfig.GetConfigById(s);
                         if (i && 1 !== i.Type) return i
                     }
         }
     }
-    sgm(e) {
-        this.sft?.Refresh(e, !1, 0), this.sft?.BindOnExtendToggleClicked(() => {
-            this.ngm(e)
+    sgm(t) {
+        this.sft?.Refresh(t, !1, 0), this.sft?.BindOnExtendToggleClicked(() => {
+            this.ngm(t)
         })
     }
-    agm(t) {
+    agm(e) {
         var i = CommonParamById_1.configCommonParamById.GetIntConfig("CraftingMaterialTypeMax"),
-            s = [...t];
-        for (let e = t.length; e < i; e++) s.push({
+            s = [...e];
+        for (let t = e.length; t < i; t++) s.push({
             ItemId: ITEM_INVALID_ID,
             IncId: 0,
             Count: 0,
@@ -135,8 +135,8 @@ class ComposePopupGridItem extends GridProxyAbstract_1.GridProxyAbstract {
         });
         this.egm?.RefreshByData(s)
     }
-    ngm(e) {
-        ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e.ItemId, !0), ModelManager_1.ModelManager.ComposeModel.ComposeSelectItem = e, ModelManager_1.ModelManager.ComposeModel.ComposeSkipSourceView = this.BelongView, ModelManager_1.ModelManager.InventoryModel.SetItemNeedCount(e.Count - e.SelectedCount)
+    ngm(t) {
+        ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(t.ItemId, !0), ModelManager_1.ModelManager.ComposeModel.ComposeSelectItem = t, ModelManager_1.ModelManager.ComposeModel.ComposeSkipSourceView = this.BelongView, ModelManager_1.ModelManager.InventoryModel.SetItemNeedCount(t.Count - t.SelectedCount)
     }
     fAm() {
         this.GetUiNiagara(14)?.SetUIActive(!0)
@@ -162,9 +162,9 @@ class ComposePopupScrollItemGrid extends GridProxyAbstract_1.GridProxyAbstract {
     OnStart() {
         this.lgm?.BindOnCanExecuteChange(() => !1)
     }
-    Refresh(e, t, i) {
-        e.ItemId === ITEM_INVALID_ID ? (this.GetItem(1)?.SetUIActive(!0), this.GetItem(0)?.SetUIActive(!1)) : (this.GetItem(1)?.SetUIActive(!1), this.GetItem(0)?.SetUIActive(!0), this.lgm?.Refresh(e, t, i), this.lgm?.BindOnExtendToggleClicked(() => {
-            this.OnToggleCallback?.(e)
+    Refresh(t, e, i) {
+        t.ItemId === ITEM_INVALID_ID ? (this.GetItem(1)?.SetUIActive(!0), this.GetItem(0)?.SetUIActive(!1)) : (this.GetItem(1)?.SetUIActive(!1), this.GetItem(0)?.SetUIActive(!0), this.lgm?.Refresh(t, e, i), this.lgm?.BindOnExtendToggleClicked(() => {
+            this.OnToggleCallback?.(t)
         }))
     }
 }
@@ -172,19 +172,19 @@ class ComposePopupMediumItemGrid extends CostMediumItemGrid_1.CostMediumItemGrid
     constructor() {
         super(...arguments), this.UseSelectedCoin = !0
     }
-    OnRefresh(e, t, i) {
-        e.ItemId === ItemDefines_1.EItemId.Gold ? this._gm(e) : super.OnRefresh(e, t, i)
+    OnRefresh(t, e, i) {
+        t.ItemId === ItemDefines_1.EItemId.Gold ? this._gm(t) : super.OnRefresh(t, e, i)
     }
-    _gm(e) {
-        var t = e.ItemId,
-            i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t);
-        i && (t = {
+    _gm(t) {
+        var e = t.ItemId,
+            i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e);
+        i && (e = {
             Type: 4,
-            Data: e,
-            ItemConfigId: t,
+            Data: t,
+            ItemConfigId: e,
             StarLevel: i.QualityId,
             IsOmitBottomText: !1
-        }, i = e.SelectedCount >= e.Count, this.UseSelectedCoin ? (t.BottomTextId = i ? "AutoSynthesis_CellCreditEnough_Num" : "AutoSynthesis_CellCreditLack_Num", t.BottomTextParameter = [e.SelectedCount.toString()]) : i ? (t.BottomTextId = "AutoSynthesis_CellCreditEnough_Num", t.BottomTextParameter = [e.Count.toString()]) : t.BottomText = e.Count.toString(), this.Apply(t))
+        }, i = t.SelectedCount >= t.Count, this.UseSelectedCoin ? (e.BottomTextId = i ? "AutoSynthesis_CellCreditEnough_Num" : "AutoSynthesis_CellCreditLack_Num", e.BottomTextParameter = [t.SelectedCount.toString()]) : i ? (e.BottomTextId = "AutoSynthesis_CellCreditEnough_Num", e.BottomTextParameter = [t.Count.toString()]) : e.BottomText = t.Count.toString(), this.Apply(e))
     }
 }
 //# sourceMappingURL=ComposePopupGridItem.js.map

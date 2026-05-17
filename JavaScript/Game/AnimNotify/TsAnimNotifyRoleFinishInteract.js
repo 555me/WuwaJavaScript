@@ -2,23 +2,25 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 });
-const UE = require("ue"),
+const TsAnimNotifyBase_1 = require("./TsAnimNotifyBase"),
     TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifyRoleFinishInteract extends UE.KuroAnimNotify {
+class TsAnimNotifyRoleFinishInteract extends TsAnimNotifyBase_1.default {
     constructor() {
         super(...arguments), this.Type = 3
     }
-    Constructor() {}
-    K2_Notify(e, t) {
+    Constructor() {
+        super.Constructor()
+    }
+    K2_Notify(e, s) {
         e = e.GetOwner();
         if (e instanceof TsBaseCharacter_1.default) {
-            var r = e.CharacterActorComponent.Entity.GetComponent(31);
-            if (r) switch (this.Type) {
+            var t = e.CharacterActorComponent.Entity.GetComponent(31);
+            if (t) switch (this.Type) {
                 case 2:
-                    r.EndCatapult();
+                    t.EndCatapult();
                     break;
                 case 1:
-                    r.EndBounce()
+                    t.EndBounce()
             }
         }
         return !0

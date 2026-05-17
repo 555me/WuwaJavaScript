@@ -4,15 +4,16 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FloroRanchHandBookSmallSlotItem = void 0;
 const UE = require("ue"),
     AudioSystem_1 = require("../../../../../Core/Audio/AudioSystem"),
-    LocalStorage_1 = require("../../../../Common/LocalStorage"),
-    LocalStorageDefine_1 = require("../../../../Common/LocalStorageDefine"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract"),
-    FloroRanchCardData_1 = require("../../Data/FloroRanchCardData");
+    FloroRanchUnlockCardData_1 = require("../../Data/UnlockData/FloroRanchUnlockCardData"),
+    FloroRanchUnlockToyData_1 = require("../../Data/UnlockData/FloroRanchUnlockToyData"),
+    FloroRanchToyLevelItem_1 = require("./FloroRanchToyLevelItem");
 class FloroRanchHandBookSmallSlotItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Data = void 0, this.Zqe = t => {}, this.N8e = () => {
-            this.Data instanceof FloroRanchCardData_1.FloroRanchCardData && AudioSystem_1.AudioSystem.PostEvent(this.Data.Video), this.Zqe?.(this)
+        super(...arguments), this.Data = void 0, this.ewp = 0, this.Ueg = void 0, this.Zqe = t => {}, this.N8e = () => {
+            var t;
+            this.Data instanceof FloroRanchUnlockCardData_1.FloroRanchUnlockCardData && (t = this.Data.GetCardData()) && AudioSystem_1.AudioSystem.PostEvent(t.Video), this.Zqe?.(this)
         }
     }
     OnRegisterComponent() {
@@ -32,27 +33,34 @@ class FloroRanchHandBookSmallSlotItem extends GridProxyAbstract_1.GridProxyAbstr
             [12, UE.UIItem],
             [13, UE.UIItem],
             [14, UE.UIItem],
-            [15, UE.UITexture]
+            [15, UE.UITexture],
+            [16, UE.UIItem]
         ], this.BtnBindInfo = [
             [0, this.N8e]
         ]
     }
+    async OnBeforeStartAsync() {
+        this.Ueg = new FloroRanchToyLevelItem_1.FloroRanchToyLevelItem, await this.Ueg.CreateByActorAsync(this.GetItem(16).GetOwner())
+    }
     OnStart() {
         this.GetItem(3)?.SetUIActive(!1), this.GetItem(5)?.SetUIActive(!1), this.GetSprite(7)?.SetUIActive(!1), this.GetSprite(9)?.SetUIActive(!1)
     }
-    async RefreshAsync(t, e, a) {
-        this.Data = t;
-        var i, o = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRarity(t.GetRarity());
-        this.GetTexture(2)?.SetUIActive(t.IsUnLock), this.GetItem(11)?.SetUIActive(!t.IsUnLock);
-        let s = new Set;
-        t instanceof FloroRanchCardData_1.FloroRanchCardData ? (s = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchCardRedDot) ?? new Set, this.GetItem(12)?.SetUIActive(t.IsSpecialPhantom), this.GetItem(13)?.SetUIActive(!t.IsDefaultUnlock && t.IsUnLock && !s.has(t.Id)), this.GetItem(14)?.SetUIActive(!1)) : (s = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchToyRedDot) ?? new Set, this.GetItem(12)?.SetUIActive(!1), this.GetItem(13)?.SetUIActive(0 !== t.ConditionId && t.IsUnLock && !s.has(t.Id)), (i = t.GetToyRaceData()) && (this.GetItem(14)?.SetUIActive(!0), this.SetTextureShowUntilLoaded(i.SmallIcon, this.GetTexture(15)))), this.GetRootItem().SetAlpha(0), await this.SetSpriteAsync(o.GetRaritySmallBg(), this.GetSprite(1), !1), await this.SetTextureAsync(t.GetIcon(), this.GetTexture(2)), await this.SetTextureAsync(t.GetIcon(), this.GetTexture(10))
+    SetActivityDataType(t) {
+        this.ewp = t
+    }
+    async RefreshAsync(t, a, i) {
+        var s = (this.Data = t).IsUnLock;
+        let o = 0,
+            e = "";
+        var h, r = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.ewp),
+            t = (t instanceof FloroRanchUnlockCardData_1.FloroRanchUnlockCardData ? (h = t.GetCardData(), o = h.GetRarity(), e = h.GetIcon(), this.GetItem(12)?.SetUIActive(h.IsSpecialPhantom), this.GetItem(13)?.SetUIActive(r?.IsUnlockDataHasNewTag(t) ?? !1), this.GetItem(14)?.SetUIActive(!1), this.Ueg.SetActive(!1)) : t instanceof FloroRanchUnlockToyData_1.FloroRanchUnlockToyData && (h = t.GetToyData(), o = h.GetRarity(), e = h.GetIcon(), this.GetItem(12)?.SetUIActive(!1), this.GetItem(13)?.SetUIActive(r?.IsUnlockDataHasNewTag(t) ?? !1), (r = h.GetToyRaceData()) ? (this.GetItem(14)?.SetUIActive(!0), this.SetTextureShowUntilLoaded(r.SmallIcon, this.GetTexture(15))) : this.GetItem(14)?.SetUIActive(!1), this.Ueg.SetActive(!1)), ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRarity(o));
+        this.GetTexture(2)?.SetUIActive(s), this.GetItem(11)?.SetUIActive(!s), this.GetRootItem().SetAlpha(0), await this.SetSpriteAsync(t.GetRaritySmallBg(), this.GetSprite(1), !1), await this.SetTextureAsync(e, this.GetTexture(2)), await this.SetTextureAsync(e, this.GetTexture(10))
     }
     BindClickCallback(t) {
         this.Zqe = t
     }
     OnSelected() {
-        var t, e;
-        this.GetItem(13)?.SetUIActive(!1), this.GetExtendToggle(0).SetToggleStateForce(1), this.Data.IsUnLock && (t = this.Data instanceof FloroRanchCardData_1.FloroRanchCardData ? LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchCardRedDot : LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchToyRedDot, (e = LocalStorage_1.LocalStorage.GetPlayer(t) ?? new Set).has(this.Data.Id) || (e.add(this.Data.Id), LocalStorage_1.LocalStorage.SetPlayer(t, e)))
+        this.GetItem(13)?.SetUIActive(!1), this.GetExtendToggle(0).SetToggleStateForce(1), this.Data.IsUnLock && ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.ewp)?.MarkUnlockDataAsViewed(this.Data)
     }
     OnDeselected() {
         this.GetExtendToggle(0).SetToggleStateForce(0)

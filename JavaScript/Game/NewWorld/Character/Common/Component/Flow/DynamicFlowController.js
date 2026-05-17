@@ -75,10 +75,10 @@ class FlowTriggerRange {
 exports.FlowTriggerRange = FlowTriggerRange;
 class DynamicFlowController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return this.jYo(), Net_1.Net.Register(29458, DynamicFlowController.WYo), Net_1.Net.Register(25559, DynamicFlowController.KYo), !0
+        return this.jYo(), Net_1.Net.Register(19915, DynamicFlowController.WYo), Net_1.Net.Register(19899, DynamicFlowController.KYo), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(29458), Net_1.Net.UnRegister(25559), !0
+        return Net_1.Net.UnRegister(19915), Net_1.Net.UnRegister(19899), !0
     }
     static jYo() {
         this.DynamicFlowTypePriority.set(1, 5), this.DynamicFlowTypePriority.set(2, 20), this.DynamicFlowTypePriority.set(3, 20), this.DynamicFlowTypePriority.set(4, 20)

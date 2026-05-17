@@ -18,7 +18,7 @@ class CameraDialogueController extends CameraControllerBase_1.CameraControllerBa
         return "DialogueController"
     }
     OnInit() {
-        this.SetConfigMap(1, "FadeInExp"), this.SetConfigMap(2, "FadeInDuration"), this.SetConfigMap(3, "FadeOutInterpSpeed"), this.SetConfigMap(5, "CheckPitchMin"), this.SetConfigMap(4, "CheckYaw"), this.SetConfigMap(6, "CheckPitchMax"), this.SetConfigMap(7, "AdjustYaw"), this.SetConfigMap(8, "AdjustPitchMin"), this.SetConfigMap(9, "AdjustPitchMax"), this.SetConfigMap(10, "OffsetRate"), this.SetConfigMap(11, "OffsetLengthMax"), this.SetConfigMap(12, "DefaultArmLength"), this.State = 0
+        this.SetConfigMap(1, "FadeInExp"), this.SetConfigMap(2, "FadeInDuration"), this.SetConfigMap(3, "FadeOutInterpSpeed"), this.SetConfigMap(5, "CheckPitchMin"), this.SetConfigMap(4, "CheckYaw"), this.SetConfigMap(6, "CheckPitchMax"), this.SetConfigMap(7, "AdjustYaw"), this.SetConfigMap(8, "AdjustPitchMin"), this.SetConfigMap(9, "AdjustPitchMax"), this.SetConfigMap(10, "OffsetRate"), this.SetConfigMap(11, "OffsetLengthMax"), this.SetConfigMap(12, "DefaultArmLength"), this.RegisterPairConfigKey(5, 6), this.RegisterPairConfigKey(8, 9), this.State = 0
     }
     UpdateInternal(i) {
         var s = this.Camera.CharacterController;

@@ -159,6 +159,9 @@ class MenuConfig {
     get Ps5Hide() {
         return this.ps5hide()
     }
+    get CanShowInLogin() {
+        return this.canshowinlogin()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -456,6 +459,10 @@ class MenuConfig {
     ps5hide() {
         var t = this.J7.__offset(this.z7, 86);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    canshowinlogin() {
+        var t = this.J7.__offset(this.z7, 88);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
     }
 }
 exports.MenuConfig = MenuConfig;

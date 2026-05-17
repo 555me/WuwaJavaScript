@@ -10,9 +10,9 @@ class BattleEntranceRoleButton extends BattleEntranceButton_1.BattleEntranceButt
         super.OnRegisterComponent(), this.ComponentRegisterInfos.push([2, UE.UISprite])
     }
     Initialize(e) {
-        super.Initialize(e), this.vgp()
+        super.Initialize(e), this.Zkp()
     }
-    vgp() {
+    Zkp() {
         var e;
         10001 === this.FunctionType && (e = ConfigManager_1.ConfigManager.FunctionConfig.GetFightIconResonancePath(), this.SetSpriteByPath(e, this.GetSprite(2), !0))
     }

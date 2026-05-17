@@ -90,7 +90,7 @@ class SeamlessTravelController extends ControllerBase_1.ControllerBase {
             l.PostProcessAssetLoadedPromise?.SetResult(e)
         })), l.Config?.SceneEffectDaPath && (l.SeamlessTravelSceneEffect = new SeamlessTravelSceneEffect_1.SeamlessTravelSceneEffect, Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:场景特效资产加载(开始)]"), l.SeamlessTravelSceneEffect.Init(l.Config, e => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 39, "[无缝加载:场景特效资产加载(完成)]"), l.SceneEffectAssetLoadedPromise?.SetResult(e)
-        })), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(4, [12, 23]), this.ResumeTick(), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 29, "[无缝加载:开启无缝加载模式]"), !0
+        })), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(4, [12, 24]), this.ResumeTick(), Log_1.Log.CheckInfo() && Log_1.Log.Info("SeamlessTravel", 29, "[无缝加载:开启无缝加载模式]"), !0
     }
     static HMl(e) {
         var a = ModelManager_1.ModelManager.SeamlessTravelModel,
@@ -204,7 +204,7 @@ class SeamlessTravelController extends ControllerBase_1.ControllerBase {
         return !1
     }
     static SeamlessTravelingRefreshData(e) {
-        e.GetComponent(186)?.SeamlessTravelingRefresh(), e.GetComponent(225)?.SeamlessTravelingRefresh()
+        e.GetComponent(185)?.SeamlessTravelingRefresh(), e.GetComponent(225)?.SeamlessTravelingRefresh()
     }
 }(exports.SeamlessTravelController = SeamlessTravelController).qea = () => {
     var e = ModelManager_1.ModelManager.SeamlessTravelModel;

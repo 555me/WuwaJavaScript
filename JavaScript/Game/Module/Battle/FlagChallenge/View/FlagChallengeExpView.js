@@ -21,26 +21,26 @@ const UE = require("ue"),
     EXP_TEXT_STAY_DURATION = 2e3;
 class FlagChallengeExpView extends BattleVisibleChildView_1.BattleVisibleChildView {
     constructor() {
-        super(...arguments), this.TL1 = void 0, this.XN1 = void 0, this.RL1 = void 0, this.wL1 = void 0, this.AL1 = void 0, this.PL1 = void 0, this.MnC = void 0, this.EnC = void 0, this.InC = void 0, this.RnC = void 0, this.ZgC = void 0, this.LnC = void 0, this.SNC = 0, this.MNC = 0, this.sye = !1, this.Wft = 0, this.xL1 = 0, this.iki = 0, this.DL1 = 0, this.UL1 = 0, this.BL1 = !0, this.WMt = !1, this.UQ = 0, this.h0u = !1, this.bnC = !1, this.SPe = void 0, this.kL1 = void 0, this._cr = t => {
+        super(...arguments), this.TL1 = void 0, this.XN1 = void 0, this.RL1 = void 0, this.wL1 = void 0, this.AL1 = void 0, this.PL1 = void 0, this.DsC = void 0, this.UsC = void 0, this.xsC = void 0, this.ksC = void 0, this.IpC = void 0, this.qsC = void 0, this.z8C = 0, this.J8C = 0, this.sye = !1, this.Wft = 0, this.xL1 = 0, this.iki = 0, this.DL1 = 0, this.UL1 = 0, this.BL1 = !0, this.WMt = !1, this.UQ = 0, this.h0u = !1, this.OsC = !1, this.SPe = void 0, this.kL1 = void 0, this._cr = t => {
             "Close" !== t || ModelManager_1.ModelManager.FlagChallengeBattleModel?.IsInFlagChallengeDungeon || this.SetVisible(1, !1)
-        }, this.wnC = (i, s, h, e) => {
+        }, this.GsC = (i, s, h, e) => {
             if (this.GetVisible())
                 if (e < h || s < i) this.h0u = !0;
                 else {
-                    var a = this.sye ? this.MNC : h,
-                        l = this.sye ? this.SNC : i;
+                    var a = this.sye ? this.J8C : h,
+                        l = this.sye ? this.z8C : i;
                     let t = e - a;
                     0 !== t && (e === this.UQ ? --t : a === this.UQ && (t += 1));
                     var r = ModelManager_1.ModelManager.FlagChallengeBattleModel.ActivityId,
                         _ = ModelManager_1.ModelManager.FlagChallengeModel.GetTargetLevelExpProgress(r, e, s),
                         n = +t + _ - this.xL1,
-                        _ = (this.UL1 = n / PROGRESS_ANIM_DURATION, this.iki = e, this.DL1 = _, this.BL1 = 0 <= this.UL1, this.WMt = a < e, this.sye || (this.Wft = h, n = ModelManager_1.ModelManager.FlagChallengeModel.GetTargetLevelUpExp(r, h), this.PL1?.SetText(i + " / " + n), this.MNC = h, this.SNC = i), s - l);
-                    LguiUtil_1.LguiUtil.SetLocalTextNew(this.AL1, "PrefabTextItem_147616326_Text", Math.abs(_)), this.wL1?.SetUIActive(0 !== this.UL1), this.LnC?.SetUiActive(!1)
+                        _ = (this.UL1 = n / PROGRESS_ANIM_DURATION, this.iki = e, this.DL1 = _, this.BL1 = 0 <= this.UL1, this.WMt = a < e, this.sye || (this.Wft = h, n = ModelManager_1.ModelManager.FlagChallengeModel.GetTargetLevelUpExp(r, h), this.PL1?.SetText(i + " / " + n), this.J8C = h, this.z8C = i), s - l);
+                    LguiUtil_1.LguiUtil.SetLocalTextNew(this.AL1, "PrefabTextItem_147616326_Text", Math.abs(_)), this.wL1?.SetUIActive(0 !== this.UL1), this.qsC?.SetUiActive(!1)
                 }
         }, this.Zpe = t => {
-            this.bnC && (this.MnC?.SetUIActive(!t), this.TL1?.SetChangeColor(t, this.TL1.changeColor), this.RL1?.SetChangeColor(t, this.RL1.changeColor), this.RL1?.SetUIActive(!t), this.EnC?.SetChangeColor(t, this.EnC.changeColor), this.InC?.SetChangeColor(t, this.InC.changeColor), this.RnC?.SetChangeColor(t, this.RnC.changeColor), this.ZgC?.SetUIActive(t))
+            this.OsC && (this.DsC?.SetUIActive(!t), this.TL1?.SetChangeColor(t, this.TL1.changeColor), this.RL1?.SetChangeColor(t, this.RL1.changeColor), this.RL1?.SetUIActive(!t), this.UsC?.SetChangeColor(t, this.UsC.changeColor), this.xsC?.SetChangeColor(t, this.xsC.changeColor), this.ksC?.SetChangeColor(t, this.ksC.changeColor), this.IpC?.SetUIActive(t))
         }, this.byu = () => {
-            this.h0u && (this.PnC(), this.h0u = !1)
+            this.h0u && (this.FsC(), this.h0u = !1)
         }
     }
     OnRegisterComponent() {
@@ -64,10 +64,10 @@ class FlagChallengeExpView extends BattleVisibleChildView_1.BattleVisibleChildVi
     async OnBeforeStartAsync() {
         var t = new FlagChallengeAnimItem,
             i = this.GetItem(6);
-        i && (await t.CreateByActorAsync(i.GetOwner()), this.LnC = t)
+        i && (await t.CreateByActorAsync(i.GetOwner()), this.qsC = t)
     }
     OnStart() {
-        this.TL1 = this.GetSprite(0), this.XN1 = this.GetSprite(1), this.RL1 = this.GetArtText(2), this.wL1 = this.GetItem(3), this.AL1 = this.GetText(4), this.PL1 = this.GetText(5), this.MnC = this.GetTexture(8), this.EnC = this.GetTexture(9), this.InC = this.GetTexture(10), this.RnC = this.GetSprite(12), this.ZgC = this.GetItem(13), this.TL1?.SetFillAmount(0), this.XN1?.SetFillAmount(0), this.RL1?.SetText("1"), this.wL1?.SetUIActive(!1), this.XN1?.SetUIActive(!1), this.LnC?.SetUiActive(!1), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe?.BindSequenceCloseEvent(this._cr)
+        this.TL1 = this.GetSprite(0), this.XN1 = this.GetSprite(1), this.RL1 = this.GetArtText(2), this.wL1 = this.GetItem(3), this.AL1 = this.GetText(4), this.PL1 = this.GetText(5), this.DsC = this.GetTexture(8), this.UsC = this.GetTexture(9), this.xsC = this.GetTexture(10), this.ksC = this.GetSprite(12), this.IpC = this.GetItem(13), this.TL1?.SetFillAmount(0), this.XN1?.SetFillAmount(0), this.RL1?.SetText("1"), this.wL1?.SetUIActive(!1), this.XN1?.SetUIActive(!1), this.qsC?.SetUiActive(!1), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe?.BindSequenceCloseEvent(this._cr)
     }
     OnBeforeDestroy() {
         this.kL1 && (TimerSystem_1.GameplayTimerSystem.Remove(this.kL1), this.kL1 = void 0)
@@ -76,25 +76,25 @@ class FlagChallengeExpView extends BattleVisibleChildView_1.BattleVisibleChildVi
         super.Initialize(t), this.InitChildType(4), this.SetVisible(1, !1), this.Ore()
     }
     Reset() {
-        this.kre(), this.SPe?.Clear(), this.h0u = !1, this.LnC?.Clear(), super.Reset()
+        this.kre(), this.SPe?.Clear(), this.h0u = !1, this.qsC?.Clear(), super.Reset()
     }
     Ore() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeExpChanged, this.wnC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LoadingViewOnAfterShow, this.byu)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeExpChanged, this.GsC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LoadingViewOnAfterShow, this.byu)
     }
     kre() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeExpChanged, this.wnC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LoadingViewOnAfterShow, this.byu)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeExpChanged, this.GsC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LoadingViewOnAfterShow, this.byu)
     }
     StartShow() {
-        this.bnC = !0, this.PnC(), this.SetVisible(1, !0), this.m0u(), this.Zpe(FormationDataController_1.FormationDataController.GlobalIsInFight)
+        this.OsC = !0, this.FsC(), this.SetVisible(1, !0), this.m0u(), this.Zpe(FormationDataController_1.FormationDataController.GlobalIsInFight)
     }
     EndShow() {
-        this.bnC = !1, this.f0u()
+        this.OsC = !1, this.f0u()
     }
     m0u() {
-        this.SPe?.StopCurrentSequence(), this.SPe?.PlaySequencePurely("Start"), this.LnC?.PlayStartShowAnim(), this.LnC?.SetUiActive(!0)
+        this.SPe?.StopCurrentSequence(), this.SPe?.PlaySequencePurely("Start"), this.qsC?.PlayStartShowAnim(), this.qsC?.SetUiActive(!0)
     }
     f0u() {
-        this.SPe?.StopCurrentSequence(), this.SPe?.PlaySequencePurely("Close"), this.LnC?.PlayEndShowAnim(), this.LnC?.SetUiActive(!0)
+        this.SPe?.StopCurrentSequence(), this.SPe?.PlaySequencePurely("Close"), this.qsC?.PlayEndShowAnim(), this.qsC?.SetUiActive(!0)
     }
     FL1() {
         this.SPe?.IsPlayingSequence("Up") && this.SPe?.StopSequenceByKey("Up", !1, !0), this.SPe?.PlaySequencePurely("Up")
@@ -110,7 +110,7 @@ class FlagChallengeExpView extends BattleVisibleChildView_1.BattleVisibleChildVi
             this.PL1?.SetText(Math.floor(i * this.xL1) + " / " + i), FlagChallengeExpView.Ult.Stop()
         } else this.sye = !1
     }
-    PnC() {
+    FsC() {
         var t = ModelManager_1.ModelManager.FlagChallengeBattleModel.ActivityId,
             i = ModelManager_1.ModelManager.FlagChallengeModel.GetCalculatedLevel(t),
             s = ModelManager_1.ModelManager.FlagChallengeModel.GetCalculatedLevelExp(t),
@@ -120,7 +120,7 @@ class FlagChallengeExpView extends BattleVisibleChildView_1.BattleVisibleChildVi
     }
     qL1() {
         this.kL1 && TimerSystem_1.GameplayTimerSystem.Remove(this.kL1), this.kL1 = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            this.WMt && (this.LnC?.PlayLevelUpAnim(), this.LnC?.SetUiActive(!0)), this.wL1?.SetUIActive(!1), this.kL1 = void 0
+            this.WMt && (this.qsC?.PlayLevelUpAnim(), this.qsC?.SetUiActive(!0)), this.wL1?.SetUIActive(!1), this.kL1 = void 0
         }, EXP_TEXT_STAY_DURATION)
     }
     Reu() {

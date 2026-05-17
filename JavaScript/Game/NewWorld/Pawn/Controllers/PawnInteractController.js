@@ -420,14 +420,20 @@ class PawnInteractController {
         t >= this.prr.length || !(t = this.prr[t]).Disabled && this.Nrr(t) && (PlotController_1.PlotController.EndInteraction("Flow" === t.Type.Type), TsInteractionUtils_1.TsInteractionUtils.HandleInteractionOptionNew(t, this))
     }
     Nrr(i) {
-        if (i.ConditionCheck = ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(i.Condition, this.Hte.Owner, LevelGeneralContextDefine_1.EntityContext.Create(this.Hte.Entity.Id)), !i.ConditionCheck && !i.LockTips) return !1;
+        let t = !1;
+        if (6 === i.Context?.Type && i.Condition && 0 < i.Condition.Conditions.length)
+            for (const n of i.Condition.Conditions)
+                if ("CompareVar" === n.Type) {
+                    t = !0;
+                    break
+                } if (i.ConditionCheck = ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(i.Condition, this.Hte.Owner, t ? i.Context : LevelGeneralContextDefine_1.EntityContext.Create(this.Hte.Entity.Id)), !i.ConditionCheck && !i.LockTips) return !1;
         if (3 === i.OptionType && 1 === i.CustomOptionType) {
-            var t = this.Hte;
-            if (t) {
-                var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(3);
-                if (e) {
-                    e = e.ActorLocationProxy.Z - e.HalfHeight, t = t.ActorLocationProxy.Z - t.HalfHeight;
-                    if (Math.abs(e - t) > EXECUTION_MAX_HEIGHT_DIFF || this.jrr()) return !1
+            var e = this.Hte;
+            if (e) {
+                var r = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(3);
+                if (r) {
+                    r = r.ActorLocationProxy.Z - r.HalfHeight, e = e.ActorLocationProxy.Z - e.HalfHeight;
+                    if (Math.abs(r - e) > EXECUTION_MAX_HEIGHT_DIFF || this.jrr()) return !1
                 }
             }
         }
@@ -511,7 +517,7 @@ class PawnInteractController {
         this.frr?.Valid && (WorldFunctionLibrary_1.default.GetEntityTypeByEntity(this.frr.Entity.Id) === Protocol_1.Aki.Protocol.kks.Proto_Npc && (this.frr.Entity.GetComponent(50)?.MoveController)?.PushMoveInfo(), this.frr.SetInteractionState(!1, "发送交互请求"), InputDistributeController_1.InputDistributeController.RefreshInputTag()), this.OnInteractActionEnd && this.OnInteractActionEnd()
     }
     HandleInteractResponse(t, i) {
-        this.frr?.Valid && (this.frr.SetServerLockInteract(i, "Interaction Response"), this.frr.SetInteractionState(!0, "接收交互应答")), t !== Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 36, "交互失败", ["errorCode", t]), this.frr.SetServerLockInteract(!1, "交互失败"), t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneEntityNotExist && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractRange && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractCd && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPreCondition && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractOptionGuidInvalid && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractIsNotParticipant && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteracTreeSuspend && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrorBanInteractEntity && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t, 23767), !ModelManager_1.ModelManager.PlotModel.IsInPlot && UiManager_1.UiManager.IsViewShow("PlotView") && PlotController_1.PlotController.EndInteraction(!1, !0)) : ((i = this.Hte?.Entity?.GetComponent(154)) && i.CloseAllCollisions(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInteractDropItemSuccess))
+        this.frr?.Valid && (this.frr.SetServerLockInteract(i, "Interaction Response"), this.frr.SetInteractionState(!0, "接收交互应答")), t !== Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 36, "交互失败", ["errorCode", t]), this.frr.SetServerLockInteract(!1, "交互失败"), t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneEntityNotExist && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractRange && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractCd && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPreCondition && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractOptionGuidInvalid && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractIsNotParticipant && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteracTreeSuspend && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrorBanInteractEntity && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t, 21923), !ModelManager_1.ModelManager.PlotModel.IsInPlot && UiManager_1.UiManager.IsViewShow("PlotView") && PlotController_1.PlotController.EndInteraction(!1, !0)) : ((i = this.Hte?.Entity?.GetComponent(154)) && i.CloseAllCollisions(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInteractDropItemSuccess))
     }
     HandleInteractClientAction() {
         this.frr?.Valid && (this.frr.SetInteractionState(!1, "执行纯客户端行为"), InputDistributeController_1.InputDistributeController.RefreshInputTag())

@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 });
 const UE = require("ue"),
+    TsAnimNotifyBase_1 = require("./TsAnimNotifyBase"),
     AudioSystem_1 = require("../../Core/Audio/AudioSystem"),
     Info_1 = require("../../Core/Common/Info"),
     Log_1 = require("../../Core/Common/Log"),
@@ -11,11 +12,13 @@ const UE = require("ue"),
     ControllerHolder_1 = require("../Manager/ControllerHolder"),
     ModelManager_1 = require("../Manager/ModelManager"),
     EffectUtil_1 = require("../Utils/EffectUtil");
-class TsAnimNotifyAudioEvent extends UE.KuroAnimNotify {
+class TsAnimNotifyAudioEvent extends TsAnimNotifyBase_1.default {
     constructor() {
         super(...arguments), this.AudioEvent = void 0, this.SocketName = void 0, this.Follow = !0, this.TagProbabilityInfo = void 0
     }
-    Constructor() {}
+    Constructor() {
+        super.Constructor()
+    }
     GetNotifyName() {
         return this.AudioEvent ? "AudioEvent: " + (0, AudioSystem_1.parseAudioEventPath)(this.AudioEvent) : "AudioEvent"
     }

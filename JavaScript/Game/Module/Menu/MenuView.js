@@ -14,6 +14,7 @@ const UE = require("ue"),
     GameSettingsController_1 = require("../../GameSettings/GameSettingsController"),
     GameSettingsDefine_1 = require("../../GameSettings/GameSettingsDefine"),
     GameSettingsDeviceRender_1 = require("../../GameSettings/GameSettingsDeviceRender"),
+    GameSettingsManager_1 = require("../../GameSettings/GameSettingsManager"),
     CloudGameManager_1 = require("../../Manager/CloudGameManager"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
@@ -70,7 +71,7 @@ class MenuViewData {
 exports.MenuViewData = MenuViewData;
 class MenuView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Bwi = [], this.bwi = [], this.qwi = void 0, this.Gwi = new MenuViewData, this.Xpt = void 0, this.lHa = void 0, this.feh = void 0, this.Jum = void 0, this.kQ_ = !1, this.XUg = void 0, this.Ivt = void 0, this.xqe = void 0, this.Nwi = void 0, this.Owi = void 0, this.a7 = () => new MenuScrollItemData, this.kwi = () => {
+        super(...arguments), this.Bwi = [], this.bwi = [], this.qwi = void 0, this.Gwi = new MenuViewData, this.Xpt = void 0, this.lHa = void 0, this.feh = void 0, this.Jum = void 0, this.kQ_ = !1, this.XUg = void 0, this.Ivt = void 0, this.xqe = void 0, this.Nwi = void 0, this.Owi = void 0, this.Tfp = void 0, this.a7 = () => new MenuScrollItemData, this.kwi = () => {
             this.Fwi()
         }, this.JBi = e => {
             e === GameSettingsDefine_1.EFunction.IMAGEQUALITY && this.X6d()
@@ -130,13 +131,13 @@ class MenuView extends UiViewBase_1.UiViewBase {
             ["MenuConfig", this.IYa]
         ]), this.Wwi = (e, t, i) => {
             var n = new MenuScrollSettingContainerItem_1.MenuScrollSettingContainerItem;
-            return n.BindOnToggleStateChangedCallback(this._Ha), n.BindOnDetailPopOpenCallback(this.coC), n
+            return n.BindOnToggleStateChangedCallback(this._Ha), n.BindOnDetailPopOpenCallback(this.MnC), n
         }, this._Ha = (e, t) => {
             var i;
             0 !== e.Type && (i = e.GetMenuData()) && (0 === t ? this.uHa(e) : (this.peh(), this.Xpt?.GetMenuData()?.GetEnable() && this.Xpt?.SetSelected(!1), this.Xpt?.SetDetailVisible(!1), e.SetDetailVisible(!i.GetIsDetailTextVisible()), e.SetSelected(!0), this.Xpt = e, this.lHa = i, t = e.MenuScrollItemData, i.HasDetailText() && t && this.bwi.indexOf(t) >= this.bwi.length - 1 && (this.feh = TimerSystem_1.GameplayTimerSystem.Next(() => {
                 this.xqe.ScrollToBottom(e.GetRootItem())
             }))))
-        }, this.coC = e => {
+        }, this.MnC = e => {
             var e = e.GetMenuData();
             e && 0 < (e = e.GetDetailPopId()) && UiManager_1.UiManager.OpenView("MenuDetailPopView", e)
         }, this.R6e = (e, t) => {
@@ -205,8 +206,12 @@ class MenuView extends UiViewBase_1.UiViewBase {
         e.IsEdited && (MenuController_1.MenuController.ReportSettingMenuLogEvent(), e.IsEdited = !1), e.IsImageQualityCustom = void 0, this.peh(), e.ClearMenuDataMap(), e.HasApplyRecommendData = !1
     }
     async OnBeforeStartAsync() {
-        var e = ModelManager_1.ModelManager.MenuModel;
+        var e = this.OpenParam,
+            e = (this.Tfp = this.Rfp(e?.OpenScene), ModelManager_1.ModelManager.MenuModel);
         e.CreateConfigByBaseConfig(), e.InitDataCache(), this.Jum = new UiSequencePlayer_1.UiSequencePlayer(this.GetItem(7)), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(8), "Settings_Applied_Tips"), GameSettingsController_1.GameSettingsController.OnUEGameUserSettingsUpdate(), this.qwi = new MenuScrollSettingContainerDynItem_1.MenuScrollSettingContainerDynItem, this.xqe = new DynScrollView_1.DynamicScrollView(this.GetUIDynScrollViewComponent(0), this.GetItem(2), this.qwi, this.Wwi), await this.xqe.Init(), this.Nwi = new Pool_1.Pool(CAPACITY, this.a7), await this.Ywi()
+    }
+    Rfp(e) {
+        if (1 === (e ?? 0)) return e => e.CanShowInLogin
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDropDownListVisibleChanged, this.Lja), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TextLanguageChange, this.kwi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshMenuSetting, this.JBi), (Platform_1.Platform.IsMobilePlatform() || Platform_1.Platform.IsPcPlatform()) && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ConfigLoadChange, this.Vwi), UE.GameUserSettings.GetGameUserSettings()?.OnGameUserSettingsUINeedsUpdate.Add(GameSettingsController_1.GameSettingsController.OnGameUserSettingsUINeedsUpdate)
@@ -229,7 +234,7 @@ class MenuView extends UiViewBase_1.UiViewBase {
         (e !== this.Xpt ? (e?.SetDetailVisible(!1), e) : (this.Xpt?.SetDetailVisible(!1), this.Xpt))?.SetSelected(!1), this.lHa?.SetDetailTextVisible(!1), this.Xpt = void 0, this.lHa = void 0
     }
     async Ywi() {
-        this.Bwi = MenuController_1.MenuController.GetMainTypeList();
+        this.Bwi = MenuController_1.MenuController.GetMainTypeList(this.Tfp);
         var e = new CommonTabComponentData_1.CommonTabComponentData(this.R6e, this.Kwi, this.yqe);
         this.Ivt = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(1), e, this.$Ge), await this.Ivt.RefreshTabItemAsync(this.zKd())
     }
@@ -243,7 +248,7 @@ class MenuView extends UiViewBase_1.UiViewBase {
         }, () => {}))
     }
     Fwi() {
-        var e = MenuController_1.MenuController.GetTargetBaseConfigData(this.Gwi.MenuViewDataCurMainType);
+        var e = MenuController_1.MenuController.GetTargetBaseConfigData(this.Gwi.MenuViewDataCurMainType, this.Tfp);
         2 === this.Gwi.MenuViewDataCurMainType && (Platform_1.Platform.IsMobilePlatform() || Platform_1.Platform.IsPcPlatform()) ? (this.GetItem(3)?.SetUIActive(!0), this.Vwi()) : this.GetItem(3)?.SetUIActive(!1), this.Gwi.MenuViewDataLastSubType = 0, this.Jwi(), this.zwi(e)
     }
     jwi(e) {
@@ -303,7 +308,10 @@ class MenuView extends UiViewBase_1.UiViewBase {
     }
     async J6d() {
         var e;
-        ModelManager_1.ModelManager.MenuModel?.HasDataCache() ? (this.GetItem(7)?.SetUIActive(!0), this.Ivt?.SetCloseBtnShowState(!1), this.GetButton(6)?.RootUIComp.SetUIActive(!1), this.Jum?.PlaySequence("Progressing"), this.kQ_ || (this.kQ_ = !0, (e = await ModelManager_1.ModelManager.MenuModel.ApplyDataCache()) < 500 && await TimerSystem_1.GameplayTimerSystem.Wait(500 - e), MenuController_1.MenuController.BeforeViewClose(), UiManager_1.UiManager.CloseView("MenuView"))) : (MenuController_1.MenuController.BeforeViewClose(), UiManager_1.UiManager.CloseView("MenuView"))
+        ModelManager_1.ModelManager.MenuModel?.HasDataCache() ? (this.GetItem(7)?.SetUIActive(!0), this.Ivt?.SetCloseBtnShowState(!1), this.GetButton(6)?.RootUIComp.SetUIActive(!1), this.Jum?.PlaySequence("Progressing"), this.kQ_ || (this.kQ_ = !0, (e = await ModelManager_1.ModelManager.MenuModel.ApplyDataCache()) < 500 && await TimerSystem_1.GameplayTimerSystem.Wait(500 - e), this.eHp(), MenuController_1.MenuController.BeforeViewClose(), this.CloseMe())) : (this.eHp(), MenuController_1.MenuController.BeforeViewClose(), this.CloseMe())
+    }
+    eHp() {
+        GameSettingsController_1.GameSettingsController.IsGameSettingsAppliedOnOpenLoading || GameSettingsManager_1.GameSettingsManager.RefreshLoginOverrideCache()
     }
 }
 exports.MenuView = MenuView;

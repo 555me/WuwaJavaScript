@@ -1,11 +1,11 @@
 "use strict";
 var BaseMontageComponent_1, __decorate = this && this.__decorate || function(t, e, i, s) {
-    var o, n = arguments.length,
-        a = n < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(t, e, i, s);
+    var o, a = arguments.length,
+        n = a < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, e, i, s);
     else
-        for (var h = t.length - 1; 0 <= h; h--)(o = t[h]) && (a = (n < 3 ? o(a) : 3 < n ? o(e, i, a) : o(e, i)) || a);
-    return 3 < n && a && Object.defineProperty(e, i, a), a
+        for (var h = t.length - 1; 0 <= h; h--)(o = t[h]) && (n = (a < 3 ? o(n) : 3 < a ? o(e, i, n) : o(e, i)) || n);
+    return 3 < a && n && Object.defineProperty(e, i, n), n
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
@@ -65,14 +65,14 @@ class MontageTask {
 }
 let BaseMontageComponent = BaseMontageComponent_1 = class BaseMontageComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.MontageMapByName = new Map, this.MontagePathMapByName = new Map, this.P2l = new Map, this.DOr = new Array, this.ROr = 0, this.MontageTaskMessageId = void 0, this.UOr = new Map, this.G2a = new Queue_1.Queue
+        super(...arguments), this.MontageMapByName = new Map, this.MontagePathMapByName = new Map, this.P2l = new Map, this.SCp = new Set, this.DOr = new Array, this.ROr = 0, this.MontageTaskMessageId = void 0, this.UOr = new Map, this.G2a = new Queue_1.Queue
     }
     OnStart() {
         var t;
         return BaseMontageComponent_1.x2l || ((t = UE.NewSet(UE.BuiltinString)).Add("TsAnimNotifyAddBuff_C"), t.Add("TsAnimNotifyAddTag_C"), t.Add("TsAnimNotifySkillBehavior_C"), t.Add("TsAnimNotifyReSkillEvent_C"), t.Add("TsAnimNotifyChangeRoleQte_C"), t.Add("TsAnimNotifyPanelQte_C"), t.Add("TsAnimNotifyJoinTeamQte_C"), t.Add("TsAnimNotifyDetach_C"), t.Add("TsAnimNotifyStateAddBuff_C"), t.Add("TsAnimNotifyStateAddTag_C"), t.Add("TsAnimNotifyStateCounterAttack_C"), t.Add("TsAnimNotifyStateVisionCounterAttack_C"), t.Add("TsAnimNotifyStateBulletDuration_C"), t.Add("TsAnimNotifyStateCaughtBinding_C"), t.Add("TsAnimNotifyStateCaughtTrigger_C"), t.Add("TsAnimNotifyStateMontageSpeedChange_C"), t.Add("TsAnimNotifyStateAttach_C"), BaseMontageComponent_1.x2l = t), !0
     }
     OnEnd() {
-        this.MontageMapByName.clear(), this.MontagePathMapByName.clear(), this.P2l.clear();
+        this.MontageMapByName.clear(), this.MontagePathMapByName.clear(), this.P2l.clear(), this.SCp.clear();
         for (const e of this.DOr) e.EndTask();
         this.DOr.length = 0;
         for (var [, t] of this.UOr) t.EndTask();
@@ -90,8 +90,8 @@ let BaseMontageComponent = BaseMontageComponent_1 = class BaseMontageComponent e
         if (e.InitWithMontage(t, s), !e.Invalid) return this.UOr.set(o, e), o
     }
     PlayMontageTaskWhenReady(t, e, i, s = -1) {
-        var o, n = this.UOr.get(t);
-        n ? (n.MontageNeedPush2Server && (i ? ((o = Protocol_1.Aki.Protocol.Su_.create()).i5n = n.MontageName, o.V7s = n.MontagePathHash, o.vVn = 1, o.MVn = "", o.SVn = e, this.MontageTaskMessageId = CombatMessage_1.CombatNet.Send(21158, this.Entity, o, i)) : CombatLog_1.CombatLog.Error("Animation", this.Entity, "请求播Montage时找不到对应contextId", ["handle", t])), n.Play(e, s)) : CombatLog_1.CombatLog.Error("Animation", this.Entity, "请求播Montage失败，找不到对应task", ["handle", t])
+        var o, a = this.UOr.get(t);
+        a ? (a.MontageNeedPush2Server && (i ? ((o = Protocol_1.Aki.Protocol.Su_.create()).i5n = a.MontageName, o.V7s = a.MontagePathHash, o.vVn = 1, o.MVn = "", o.SVn = e, this.MontageTaskMessageId = CombatMessage_1.CombatNet.Send(20413, this.Entity, o, i)) : CombatLog_1.CombatLog.Error("Animation", this.Entity, "请求播Montage时找不到对应contextId", ["handle", t])), a.Play(e, s)) : CombatLog_1.CombatLog.Error("Animation", this.Entity, "请求播Montage失败，找不到对应task", ["handle", t])
     }
     EndMontageTask(t) {
         var e = this.UOr.get(t);
@@ -148,7 +148,14 @@ let BaseMontageComponent = BaseMontageComponent_1 = class BaseMontageComponent e
     }
     IsMontageNeedPush2Server(t) {
         var e, i = this.GetMontageByName(t);
-        return i ? void 0 === (e = this.P2l.get(t)) ? (i = UE.KuroStaticLibrary.IsMontageContainGivenAnimNotify(i, BaseMontageComponent_1.x2l), this.P2l.set(t, i), i) : e : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 35, "montage找不到", ["Name", t]), !1)
+        return i ? void 0 === (e = this.P2l.get(t)) ? this.SCp.has(t) ? (this.P2l.set(t, !0), !0) : (i = UE.KuroStaticLibrary.IsMontageContainGivenAnimNotify(i, BaseMontageComponent_1.x2l), this.P2l.set(t, i), i) : e : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 35, "montage找不到", ["Name", t]), !1)
+    }
+    AddForcePushMontage(t) {
+        this.GetMontageByName(t) ? (this.SCp.add(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 102, "添加强制同步蒙太奇", ["Name", t])) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 102, "montage找不到", ["Name", t])
+    }
+    RemoveForcePushMontage(t) {
+        var e;
+        return this.GetMontageByName(t) ? ((e = this.SCp.delete(t)) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 102, "移除强制同步蒙太奇", ["Name", t]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 102, "移除强制同步蒙太奇失败，不在强制同步列表中", ["Name", t]), e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 102, "移除强制同步蒙太奇失败，montage找不到", ["Name", t]), !1)
     }
 };
 BaseMontageComponent.x2l = void 0, BaseMontageComponent.RemainedTriggerOn = !0, BaseMontageComponent = BaseMontageComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(26)], BaseMontageComponent), exports.BaseMontageComponent = BaseMontageComponent;

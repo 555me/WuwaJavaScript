@@ -12,10 +12,10 @@ const UE = require("ue"),
     SKILL_COOLDOWN_LOOP_INTERVAL = .1;
 class ShowerSkillButton extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.rTt = void 0, this.WI = !1, this.lit = void 0, this._it = void 0, this.uit = void 0, this.cit = 0, this.mit = 0, this.dit = 0, this.hit = void 0, this.yit = void 0, this.KJ1 = 1, this.kit = i => {
+        super(...arguments), this.rTt = void 0, this.WI = !1, this.gQp = void 0, this.lit = void 0, this._it = void 0, this.uit = void 0, this.cit = 0, this.mit = 0, this.dit = 0, this.hit = void 0, this.yit = void 0, this.KJ1 = 1, this.kit = i => {
             this.cit -= SKILL_COOLDOWN_LOOP_INTERVAL, this.cit = Math.round(10 * this.cit) / 10, 0 < this.cit ? this._it.SetText(this.cit.toFixed(this.KJ1)) : this.FinishSkillCoolDown()
         }, this.Fr = () => {
-            this.WI && this.rTt?.()
+            this.WI && (this.gQp ? this.gQp() : this.rTt?.())
         }
     }
     OnRegisterComponent() {
@@ -64,6 +64,15 @@ class ShowerSkillButton extends UiPanelBase_1.UiPanelBase {
     }
     SetPressCallback(i) {
         this.rTt = i
+    }
+    SetSkillIconSprite(i) {
+        this.SetSpriteByPath(i, this.GetSprite(4), !0), this.SetSpriteTransitionByPath(i, this.GetSprite(4).GetOwner().GetComponentByClass(UE.UISpriteTransition.StaticClass()))
+    }
+    SetButtonInteractive(i) {
+        this.GetButton(0).SetSelfInteractive(i)
+    }
+    SetDisabledHint(i) {
+        this.gQp = i
     }
 }
 exports.ShowerSkillButton = ShowerSkillButton;

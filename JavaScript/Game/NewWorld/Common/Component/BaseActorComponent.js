@@ -10,11 +10,13 @@ var __decorate = this && this.__decorate || function(t, i, e, s) {
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.BaseActorComponent = exports.DisableEntityHandle = void 0;
-const Log_1 = require("../../../../Core/Common/Log"),
+const UE = require("ue"),
+    Log_1 = require("../../../../Core/Common/Log"),
     Time_1 = require("../../../../Core/Common/Time"),
     Entity_1 = require("../../../../Core/Entity/Entity"),
     EntityComponent_1 = require("../../../../Core/Entity/EntityComponent"),
     RegisterComponent_1 = require("../../../../Core/Entity/RegisterComponent"),
+    Macro_1 = require("../../../../Core/Preprocessor/Macro"),
     TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
     Quat_1 = require("../../../../Core/Utils/Math/Quat"),
     Rotator_1 = require("../../../../Core/Utils/Math/Rotator"),
@@ -92,6 +94,9 @@ let BaseActorComponent = class BaseActorComponent extends EntityComponent_1.Enti
     }
     OnActivate() {
         this.ActorInternal.Kuro_SetRole(this.Orn ? 2 : 1), this.LastActorLocation.DeepCopy(this.ActorLocationProxy), this.LastActorRotation.DeepCopy(this.ActorRotationProxy), this.ActorInternal.SetActorHiddenInGame(!this.DisableActorHandle.Empty), this.ActorInternal.SetActorEnableCollision(this.DisableCollisionHandle.Empty)
+    }
+    OnEnd() {
+        return !0
     }
     SetAutonomous(t, i = void 0) {
         this.Nrn = t, this.SetMoveAutonomous(void 0 === i ? t : i, "切换逻辑主控")
@@ -259,6 +264,9 @@ let BaseActorComponent = class BaseActorComponent extends EntityComponent_1.Enti
     }
     AddActorLocalRotation(t, i = "unknown", e = !1) {
         this.CheckIsForbidSettingLocAndRot(!1, !0) || (this.ActorInternal.K2_AddActorLocalRotation(t, e, void 0, !1), this.DebugMovementComp && this.DebugMovementComp.MarkDebugRecord(i + ".AddActorLocalRotation", 1), this.ResetRotationCachedTime())
+    }
+    AddActorWorldOffsetAndQuat(t, i, e = "unknown", s = !0) {
+        this.CheckIsForbidSettingLocAndRot(!0) || (this.ActorInternal.D_K2_AddActorWorldOffset(t, s, void 0, !1), this.ActorInternal.K2_AddActorWorldRotation(i.Rotator(), s, void 0, !1), this.DebugMovementComp && this.DebugMovementComp.MarkDebugRecord(e + ".AddActorWorldOffsetAndQuat", 1), this.ResetTransformCachedTime())
     }
     ResetTransformCachedTime() {
         this.CachedTransformTime = 0, this.CachedLocationTime = 0, this.CachedRotationTime = 0, this.CachedUpTime = 0, this.CachedRightTime = 0, this.CachedForwardTime = 0, this.CachedGravityDirectTime = 0, this.MoveComp?.ResetCharTraceHeight()

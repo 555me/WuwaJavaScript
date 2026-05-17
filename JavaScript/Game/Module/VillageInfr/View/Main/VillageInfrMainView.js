@@ -24,31 +24,31 @@ const puerts_1 = require("puerts"),
     VillageInfrDefine_1 = require("../../VillageInfrDefine");
 class VillageInfrMainView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.KO1 = 0, this.tJl = 0, this._FC = [], this.uFC = [2, 3, 4, 5], this.cFC = new Map, this.dFC = new VillageInfrTreeItem, this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, this.Xpt = void 0, this.Hea = void 0, this.W1p = 0, this.FinishId = 0, this.TCa = void 0, this.uGo = void 0, this.IsTween = !1, this.YKg = Vector2D_1.Vector2D.Create(), this.YFo = e => {
+        super(...arguments), this.KO1 = 0, this.tJl = 0, this.t9C = [], this.i9C = [2, 3, 4, 5], this.r9C = new Map, this.o9C = new VillageInfrTreeItem, this.Qyi = new PopupCaptionItem_1.PopupCaptionItem, this.Xpt = void 0, this.Hea = void 0, this.JSp = 0, this.FinishId = 0, this.TCa = void 0, this.uGo = void 0, this.IsTween = !1, this.zKg = Vector2D_1.Vector2D.Create(), this.YFo = e => {
             this.GetItem(1).SetAnchorOffset(e)
-        }, this.mFC = () => {
-            this.gFC(), this.fFC(), this.Ksp()
-        }, this.CFC = () => {
+        }, this.n9C = () => {
+            this.s9C(), this.a9C(), this.Mfp()
+        }, this.h9C = () => {
             this.eaf()
         }, this.R2e = () => {
             UiManager_1.UiManager.OpenView("VillageInfrTaskMainView")
-        }, this.ddp = () => {
+        }, this.EPp = () => {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CloseVillageInfrBuildInfoView)
-        }, this.pFC = (i, e) => {
-            this.Xpt?.SetSelected(!1), this.KO1 = i, this.tJl = e, this.Xpt = this._FC.find(e => e.Id === i), this.hlp({
+        }, this.l9C = (i, e) => {
+            this.Xpt?.SetSelected(!1), this.KO1 = i, this.tJl = e, this.Xpt = this.t9C.find(e => e.Id === i), this.N0p({
                 SelectType: this.tJl,
                 SelectId: this.KO1,
                 IsDelivery: !1,
-                CloseCb: this.n$C
+                CloseCb: this.jYC
             }), this.R7m()
-        }, this.vFC = (e, i) => {
-            this.Xpt?.SetSelected(!1), this.KO1 = e, this.tJl = i, this.Xpt = this.dFC, this.hlp({
+        }, this._9C = (e, i) => {
+            this.Xpt?.SetSelected(!1), this.KO1 = e, this.tJl = i, this.Xpt = this.o9C, this.N0p({
                 SelectType: this.tJl,
                 SelectId: ModelManager_1.ModelManager.VillageInfrModel.GetVillageLevel(),
                 IsDelivery: !1,
-                CloseCb: this.n$C
+                CloseCb: this.jYC
             }), this.R7m()
-        }, this.n$C = () => {
+        }, this.jYC = () => {
             this.Xpt?.SetSelected(!1), this.Xpt = void 0, this.tJl = 0, this.R7m()
         }
     }
@@ -68,21 +68,21 @@ class VillageInfrMainView extends UiViewBase_1.UiViewBase {
             [11, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
             [7, this.R2e],
-            [11, this.ddp]
+            [11, this.EPp]
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VillageInfrTreeDataUpdate, this.mFC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VillageInfrActivityTaskDataUpdate, this.CFC)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VillageInfrTreeDataUpdate, this.n9C), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VillageInfrActivityTaskDataUpdate, this.h9C)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VillageInfrTreeDataUpdate, this.mFC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VillageInfrActivityTaskDataUpdate, this.CFC)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VillageInfrTreeDataUpdate, this.n9C), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VillageInfrActivityTaskDataUpdate, this.h9C)
     }
     async OnBeforeStartAsync() {
-        this.tPf(), await Promise.all([this.e7a(), this.yFC(), this.SFC(), VillageInfrController_1.VillageInfrController.RequestInfrV2Info()])
+        this.tPf(), await Promise.all([this.e7a(), this.u9C(), this.c9C(), VillageInfrController_1.VillageInfrController.RequestInfrV2Info()])
     }
     tPf() {
         var e;
-        this.OpenParam && (e = this.OpenParam, this.W1p = e?.BuildFinishParam?.SelectType ?? 0, this.FinishId = e?.BuildFinishParam?.SelectId ?? 0)
+        this.OpenParam && (e = this.OpenParam, this.JSp = e?.BuildFinishParam?.SelectType ?? 0, this.FinishId = e?.BuildFinishParam?.SelectId ?? 0)
     }
     async e7a() {
         await this.Qyi.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.Qyi.SetCloseCallBack(() => {
@@ -92,46 +92,46 @@ class VillageInfrMainView extends UiViewBase_1.UiViewBase {
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
         })
     }
-    async yFC() {
+    async u9C() {
         var e = [];
-        for (const t of this.uFC) {
+        for (const t of this.i9C) {
             var i = new VillageInfrTreeItem;
-            e.push(i.CreateThenShowByActorAsync(this.GetItem(t).GetOwner())), this._FC.push(i)
+            e.push(i.CreateThenShowByActorAsync(this.GetItem(t).GetOwner())), this.t9C.push(i)
         }
         await Promise.all(e)
     }
-    async SFC() {
-        await this.dFC.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())
+    async c9C() {
+        await this.o9C.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())
     }
     OnStart() {
-        this.R7m(), this.lBf(), this.Ksp(), this.bCa(), RedDotController_1.RedDotController.BindRedDot("VillageInfrTask", this.GetItem(9))
+        this.R7m(), this.lBf(), this.Mfp(), this.bCa(), RedDotController_1.RedDotController.BindRedDot("VillageInfrTask", this.GetItem(9))
     }
     OnBeforeShow() {
-        this.gFC(), this.fFC(), this.eaf(), 1 === this.W1p && this._FC.find(e => e.Id === this.FinishId)?.PlayLevelSequenceByName(VillageInfrDefine_1.villageInfrNeedMoveTreeId.includes(this.KO1) ? "GetR" : "GetL")
+        this.s9C(), this.a9C(), this.eaf(), 1 === this.JSp && this.t9C.find(e => e.Id === this.FinishId)?.PlayLevelSequenceByName(VillageInfrDefine_1.villageInfrNeedMoveTreeId.includes(this.KO1) ? "GetR" : "GetL")
     }
     lBf() {
         this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
-    Ksp() {
-        var e = ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrTreeBuildAll().every(e => ModelManager_1.ModelManager.VillageInfrModel.GetTreeData(e.Id)?.Status === Protocol_1.Aki.Protocol.DGC.Proto_InfrV2StatusComplete);
+    Mfp() {
+        var e = ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrTreeBuildAll().every(e => ModelManager_1.ModelManager.VillageInfrModel.GetTreeData(e.Id)?.Status === Protocol_1.Aki.Protocol.d8C.Proto_InfrV2StatusComplete);
         this.GetItem(10).SetUIActive(e)
     }
     OnBeforeDestroy() {
-        this.K1p(), RedDotController_1.RedDotController.UnBindRedDot("VillageInfrTask")
+        this.ZSp(), RedDotController_1.RedDotController.UnBindRedDot("VillageInfrTask")
     }
-    gFC() {
-        this.cFC.clear();
+    s9C() {
+        this.r9C.clear();
         var i = ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrTreeBuildAll();
-        for (let e = 0; e < this._FC.length; e++) {
-            var t = this._FC[e],
-                s = this.uFC[e];
-            this.cFC.set(i[e].Id, s), t.Refresh(i[e].Id, 1, this.OpenParam?.BuildFinishParam), t.SetSelectCb(this.pFC), t.SetOnGetSeqEnd(() => {
-                0 !== this.W1p && (UiManager_1.UiManager.OpenView("VillageInfrBuildFinishTipView", this.OpenParam.BuildFinishParam), this.W1p = 0)
+        for (let e = 0; e < this.t9C.length; e++) {
+            var t = this.t9C[e],
+                s = this.i9C[e];
+            this.r9C.set(i[e].Id, s), t.Refresh(i[e].Id, 1, this.OpenParam?.BuildFinishParam), t.SetSelectCb(this.l9C), t.SetOnGetSeqEnd(() => {
+                0 !== this.JSp && (UiManager_1.UiManager.OpenView("VillageInfrBuildFinishTipView", this.OpenParam.BuildFinishParam), this.JSp = 0)
             })
         }
     }
-    fFC() {
-        this.dFC.Refresh(ModelManager_1.ModelManager.VillageInfrModel.GetVillageLevel(), 2), this.dFC.SetSelectCb(this.vFC)
+    a9C() {
+        this.o9C.Refresh(ModelManager_1.ModelManager.VillageInfrModel.GetVillageLevel(), 2), this.o9C.SetSelectCb(this._9C)
     }
     eaf() {
         var e = ModelManager_1.ModelManager.VillageInfrModel.GetActivityTaskDataList(),
@@ -140,14 +140,14 @@ class VillageInfrMainView extends UiViewBase_1.UiViewBase {
     }
     R7m() {
         var e;
-        this.Qyi.SetUiActive(0 === this.tJl), this.GetButton(7)?.RootUIComp.SetUIActive(0 === this.tJl), 0 === this.tJl ? this.Hea?.PlayLevelSequenceByName("Restore") : this.Hea?.PlayLevelSequenceByName("Switch"), 2 === this.tJl || 1 === this.tJl && VillageInfrDefine_1.villageInfrNeedMoveTreeId.includes(this.KO1) ? (e = CommonParamById_1.configCommonParamById.GetIntConfig("VillageInfrMainMoveOffset") ?? 0, this.MoveToTargetPosWithTween(new Vector2D_1.Vector2D(this.YKg.X - e, this.YKg.Y))) : this.MoveToTargetPosWithTween(new Vector2D_1.Vector2D(this.YKg.X, this.YKg.Y))
+        this.Qyi.SetUiActive(0 === this.tJl), this.GetButton(7)?.RootUIComp.SetUIActive(0 === this.tJl), 0 === this.tJl ? this.Hea?.PlayLevelSequenceByName("Restore") : this.Hea?.PlayLevelSequenceByName("Switch"), 2 === this.tJl || 1 === this.tJl && VillageInfrDefine_1.villageInfrNeedMoveTreeId.includes(this.KO1) ? (e = CommonParamById_1.configCommonParamById.GetIntConfig("VillageInfrMainMoveOffset") ?? 0, this.MoveToTargetPosWithTween(new Vector2D_1.Vector2D(this.zKg.X - e, this.zKg.Y))) : this.MoveToTargetPosWithTween(new Vector2D_1.Vector2D(this.zKg.X, this.zKg.Y))
     }
     bCa() {
         this.uGo = (0, puerts_1.toManualReleaseDelegate)(this.YFo);
         var e = this.GetItem(1).GetAnchorOffset();
-        this.YKg.Set(e.X, e.Y)
+        this.zKg.Set(e.X, e.Y)
     }
-    K1p() {
+    ZSp() {
         this.xCa(), (0, puerts_1.releaseManualReleaseDelegate)(this.YFo)
     }
     MoveToTargetPosWithTween(e, i = 12) {
@@ -160,7 +160,7 @@ class VillageInfrMainView extends UiViewBase_1.UiViewBase {
     xCa() {
         this.TCa && (this.TCa.Kill(), this.TCa = void 0)
     }
-    hlp(e) {
+    N0p(e) {
         UiManager_1.UiManager.IsViewOpen("VillageInfrBuildInfoView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VillageInfrMainViewOnSelect, e) : UiManager_1.UiManager.OpenView("VillageInfrBuildInfoView", e, (e, i) => {
             e && this.AddChildViewById(i)
         })
@@ -169,10 +169,10 @@ class VillageInfrMainView extends UiViewBase_1.UiViewBase {
 exports.VillageInfrMainView = VillageInfrMainView;
 class VillageInfrTreeItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Id = 0, this.SelectType = 0, this.aui = !1, this.MFC = void 0, this.Hea = void 0, this.Q1p = void 0, this.X1p = !1, this.yct = e => {
-            "GetL" !== e && "GetR" !== e || (this.X1p = !1, this.br_(), this.Q1p?.())
-        }, this.pFC = () => {
-            this.MFC?.(this.Id, this.SelectType), this.SetSelected(!0)
+        super(...arguments), this.Id = 0, this.SelectType = 0, this.aui = !1, this.d9C = void 0, this.Hea = void 0, this.eMp = void 0, this.tMp = !1, this.yct = e => {
+            "GetL" !== e && "GetR" !== e || (this.tMp = !1, this.br_(), this.eMp?.())
+        }, this.l9C = () => {
+            this.d9C?.(this.Id, this.SelectType), this.SetSelected(!0)
         }
     }
     OnRegisterComponent() {
@@ -190,7 +190,7 @@ class VillageInfrTreeItem extends UiPanelBase_1.UiPanelBase {
             [10, UE.UITexture],
             [11, UE.UISprite]
         ], this.BtnBindInfo = [
-            [0, this.pFC]
+            [0, this.l9C]
         ]
     }
     OnStart() {
@@ -200,7 +200,7 @@ class VillageInfrTreeItem extends UiPanelBase_1.UiPanelBase {
         this.Hea?.PlayLevelSequenceByName(e)
     }
     Refresh(e, i, t) {
-        this.Id = e, this.SelectType = i, this.X1p = !!t && 1 === t.SelectType && t.SelectId === e, this.P5e(), this.br_(), this.jea(), this.Rxt()
+        this.Id = e, this.SelectType = i, this.tMp = !!t && 1 === t.SelectType && t.SelectId === e, this.P5e(), this.br_(), this.jea(), this.Rxt()
     }
     P5e() {
         var e;
@@ -208,17 +208,17 @@ class VillageInfrTreeItem extends UiPanelBase_1.UiPanelBase {
     }
     r$t() {
         var e;
-        return 1 === this.SelectType ? ModelManager_1.ModelManager.VillageInfrModel.GetTreeData(this.Id)?.Status === Protocol_1.Aki.Protocol.DGC.Proto_InfrV2StatusComplete : (e = ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrMaxLevel(), this.Id >= e)
+        return 1 === this.SelectType ? ModelManager_1.ModelManager.VillageInfrModel.GetTreeData(this.Id)?.Status === Protocol_1.Aki.Protocol.d8C.Proto_InfrV2StatusComplete : (e = ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrMaxLevel(), this.Id >= e)
     }
     br_() {
         var e = this.r$t();
-        1 === this.SelectType ? this.GetItem(4).SetUIActive(e) : (this.GetItem(4).SetUIActive(e), this.GetSprite(6).SetChangeColor(e, this.GetSprite(6).changeColor)), this.Qsp()
+        1 === this.SelectType ? this.GetItem(4).SetUIActive(e) : (this.GetItem(4).SetUIActive(e), this.GetSprite(6).SetChangeColor(e, this.GetSprite(6).changeColor)), this.Efp()
     }
-    Qsp() {
+    Efp() {
         let e = this.r$t();
-        this.X1p && (e = !e);
+        this.tMp && (e = !e);
         var i = this.aui;
-        this.GetTexture(1).SetUIActive(!i && !e), this.GetTexture(2).SetUIActive(!i && e), this.GetTexture(8).SetUIActive(i && !e), this.GetTexture(9).SetUIActive(i && e), this.GetTexture(10).SetUIActive(this.X1p)
+        this.GetTexture(1).SetUIActive(!i && !e), this.GetTexture(2).SetUIActive(!i && e), this.GetTexture(8).SetUIActive(i && !e), this.GetTexture(9).SetUIActive(i && e), this.GetTexture(10).SetUIActive(this.tMp)
     }
     jea() {
         1 === this.SelectType ? this.GetSprite(5).SetUIActive(ModelManager_1.ModelManager.VillageInfrModel.GetCanTreeLevelUp(this.Id)) : this.GetSprite(5).SetUIActive(ModelManager_1.ModelManager.VillageInfrModel.GetCanVillageLevelUp())
@@ -227,13 +227,13 @@ class VillageInfrTreeItem extends UiPanelBase_1.UiPanelBase {
         1 === this.SelectType ? this.GetItem(3).SetUIActive(!ModelManager_1.ModelManager.VillageInfrModel.GetTreeIsUnlock(this.Id)) : this.GetItem(3).SetUIActive(!1)
     }
     SetSelectCb(e) {
-        this.MFC = e
+        this.d9C = e
     }
     SetOnGetSeqEnd(e) {
-        this.Q1p = e
+        this.eMp = e
     }
     SetSelected(e) {
-        this.aui = e, this.GetExtendToggle(0).SetToggleState(e ? 1 : 0), this.Qsp()
+        this.aui = e, this.GetExtendToggle(0).SetToggleState(e ? 1 : 0), this.Efp()
     }
 }
 //# sourceMappingURL=VillageInfrMainView.js.map

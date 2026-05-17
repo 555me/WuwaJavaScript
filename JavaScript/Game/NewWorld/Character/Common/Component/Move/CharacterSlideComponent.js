@@ -173,7 +173,7 @@ let CharacterSlideComponent = CharacterSlideComponent_1 = class CharacterSlideCo
         return i
     }
     OnStart() {
-        if (this.Hte = this.Entity.GetComponent(3), this.Gce = this.Entity.GetComponent(191), this.oRe = this.Entity.GetComponent(190), this.osn = this.Entity.GetComponent(186), this.Nce = this.Entity.GetComponent(69), this.I5r = this.Entity.GetComponent(188), this.cBe = this.Entity.GetComponent(45), this.Lie = this.Entity.GetComponent(220), this.Lz.Reset(), this.lJr.Reset(), this.Lie?.Valid)
+        if (this.Hte = this.Entity.GetComponent(3), this.Gce = this.Entity.GetComponent(191), this.oRe = this.Entity.GetComponent(190), this.osn = this.Entity.GetComponent(185), this.Nce = this.Entity.GetComponent(69), this.I5r = this.Entity.GetComponent(188), this.cBe = this.Entity.GetComponent(45), this.Lie = this.Entity.GetComponent(220), this.Lz.Reset(), this.lJr.Reset(), this.Lie?.Valid)
             for (const i of CharacterSlideComponent_1.I2r) this.Cer.push(this.Lie.ListenForTagAnyCountChanged(i, t => {
                 this.Sri(i, t)
             })), this.Lie.HasTag(i) && this.uJr.add(i);
@@ -302,13 +302,13 @@ let CharacterSlideComponent = CharacterSlideComponent_1 = class CharacterSlideCo
     }
     AKa() {
         var t = Protocol_1.Aki.Protocol.Lm_.create();
-        t.H8a = Protocol_1.Aki.Protocol.PR_.Proto_None, t.j8a = Protocol_1.Aki.Protocol.PR_.Proto_Ski, Net_1.Net.Call(26877, t, t => {
+        t.H8a = Protocol_1.Aki.Protocol.PR_.Proto_None, t.j8a = Protocol_1.Aki.Protocol.PR_.Proto_Ski, Net_1.Net.Call(24995, t, t => {
             t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 50, "请求切换滑雪模式失败"), this.ExitSkiMode(!1))
         })
     }
     RKa() {
         var t = Protocol_1.Aki.Protocol.Lm_.create();
-        t.H8a = Protocol_1.Aki.Protocol.PR_.Proto_Ski, t.j8a = Protocol_1.Aki.Protocol.PR_.Proto_None, Net_1.Net.Call(26877, t, () => {})
+        t.H8a = Protocol_1.Aki.Protocol.PR_.Proto_Ski, t.j8a = Protocol_1.Aki.Protocol.PR_.Proto_None, Net_1.Net.Call(24995, t, () => {})
     }
     LKa() {
         if (this.pJr) {

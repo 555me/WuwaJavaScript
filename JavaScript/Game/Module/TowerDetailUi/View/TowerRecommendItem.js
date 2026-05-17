@@ -19,7 +19,7 @@ class TowerRecommendItem extends GridProxyAbstract_1.GridProxyAbstract {
         super(), this.tFe = void 0, this.tRo = void 0, this.c9f = void 0, this.nFe = (e, t, r) => {
             var i = new MediumItemGrid_1.MediumItemGrid,
                 t = (i.Initialize(t.GetOwner()), ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.Q6n)),
-                o = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIndexById(e.Q6n, e.I8C),
+                o = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIndexById(e.Q6n, e.ajC),
                 t = {
                     Type: 2,
                     ItemConfigId: e.Q6n,
@@ -58,7 +58,7 @@ class TowerRecommendItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, t, r) {
         this.c9f.clear(), this.GetText(2).SetText("" + (r + 1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "Text_ExplorationDegree_Text", MathUtils_1.MathUtils.GetFloatPointFloorString(e.PGs * PERCENT, 2)), this.tFe = new GenericLayoutNew_1.GenericLayoutNew(this.GetHorizontalLayout(4), this.nFe);
         var i = [];
-        for (const o of e.ajn) i.push(o), this.c9f.set(o.Q6n, o.I8C);
+        for (const o of e.ajn) i.push(o), this.c9f.set(o.Q6n, o.ajC);
         i.sort((e, t) => {
             var r, i;
             return e.F6n === t.F6n ? (r = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.Q6n).QualityId) === (i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t.Q6n).QualityId) ? t.Q6n - e.Q6n : i - r : t.F6n - e.F6n

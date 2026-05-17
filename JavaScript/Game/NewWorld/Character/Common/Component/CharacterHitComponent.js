@@ -49,6 +49,7 @@ const UE = require("ue"),
     CombatLog_1 = require("../../../../Utils/CombatLog"),
     BulletConstant_1 = require("../../../Bullet/BulletConstant"),
     BulletCollisionUtil_1 = require("../../../Bullet/BulletStaticMethod/BulletCollisionUtil"),
+    BulletHitCountUtil_1 = require("../../../Bullet/BulletStaticMethod/BulletHitCountUtil"),
     BulletStaticFunction_1 = require("../../../Bullet/BulletStaticMethod/BulletStaticFunction"),
     BulletUtil_1 = require("../../../Bullet/BulletUtil"),
     RoleAudioController_1 = require("../../Role/RoleAudioController"),
@@ -109,7 +110,7 @@ let CharacterHitComponent = CharacterHitComponent_1 = class CharacterHitComponen
             this.MVr = this.MVr.filter(t => EffectSystem_1.EffectSystem.IsValid(t));
             var e = (this.vHr?.FreezeTimeScale ?? 1) * this.TimeDilation,
                 s = ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation;
-            for (const h of this.MVr) EffectSystem_1.EffectSystem.SetTimeScale(h, e), EffectSystem_1.EffectSystem.SetAdditionTimeScale(14, h, s)
+            for (const h of this.MVr) EffectSystem_1.EffectSystem.SetTimeScale(h, e), EffectSystem_1.EffectSystem.SetAdditionTimeScale(15, h, s)
         }), this.PVr = (t, i) => {
             t === CharacterUnifiedStateTypes_1.ECharPositionState.Air && i === CharacterUnifiedStateTypes_1.ECharPositionState.Water && this.DeActiveStiff("落水")
         }, this.lXs(), this.F1t && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitTimeScale, this.F1t), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.PVr), this.PY1(), !0
@@ -351,7 +352,7 @@ let CharacterHitComponent = CharacterHitComponent_1 = class CharacterHitComponen
                 _ = ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation;
             for ([o, a] of t) {
                 var l = EffectSystem_1.EffectSystem.SpawnUnloopedEffect(GlobalData_1.GlobalData.World, this.oHo.ToUeTransform(), o, "[CharacterHitComponent.ProcessHitEffect]", r, void 0, void 0, 1 === a ? n : void 0);
-                EffectSystem_1.EffectSystem.SetAdditionTimeScale(14, l, _)
+                EffectSystem_1.EffectSystem.SetAdditionTimeScale(15, l, _)
             }
             CharacterHitComponent_1.rHo.Stop()
         }
@@ -492,7 +493,9 @@ let CharacterHitComponent = CharacterHitComponent_1 = class CharacterHitComponen
                 CounterAttackType: this.cVr,
                 SkillId: s,
                 SkillHitCount: ModelManager_1.ModelManager.CombatMessageModel?.AddSkillHitCount(h),
+                SkillHitCountByVictim: ModelManager_1.ModelManager.CombatMessageModel?.AddSkillHitCountByVictim(h, MathUtils_1.MathUtils.LongToNumber(this.Entity.Id)),
                 BulletHitCount: e.HitNumberAll,
+                BulletHitCountByVictim: BulletHitCountUtil_1.BulletHitCountUtil.GetHitCountByVictim(e, MathUtils_1.MathUtils.LongToNumber(this.Entity.Id)),
                 SkillGenre: r?.GetSkillInfo(s)?.SkillGenre ?? -1,
                 BattleFlags: r?.GetSkill(s)?.BattleContext?.BattleFlags ?? []
             };
@@ -648,7 +651,7 @@ let CharacterHitComponent = CharacterHitComponent_1 = class CharacterHitComponen
     OnReboundSuccess(t, i, e) {
         var e = BulletStaticFunction_1.HitStaticFunction.CreateEffectContext(this.Entity, e),
             i = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, i, t.ToAssetPathName(), "[CharacterHitComponent.OnReboundSuccess]", e);
-        i && EffectSystem_1.EffectSystem.IsValid(i) && ((t = this.vHr) && (e = t.FreezeTimeScale, EffectSystem_1.EffectSystem.SetTimeScale(i, e * this.TimeDilation, !0), EffectSystem_1.EffectSystem.SetAdditionTimeScale(14, i, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)), this.MVr.push(i))
+        i && EffectSystem_1.EffectSystem.IsValid(i) && ((t = this.vHr) && (e = t.FreezeTimeScale, EffectSystem_1.EffectSystem.SetTimeScale(i, e * this.TimeDilation, !0), EffectSystem_1.EffectSystem.SetAdditionTimeScale(15, i, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)), this.MVr.push(i))
     }
     b6r(t, i) {
         var e = i.特效DA;
@@ -656,7 +659,7 @@ let CharacterHitComponent = CharacterHitComponent_1 = class CharacterHitComponen
     }
     PlayCounterAttackEffect(t, i, e) {
         var s;
-        i && (e = new UE.TransformDouble(t.HitEffectRotation.ToUeRotator(), t.HitPosition.ToUeVector(), e), s = ModelManager_1.ModelManager.BulletModel.GetBulletEntityById(t.BulletEntityId), t = BulletStaticFunction_1.HitStaticFunction.CreateEffectContext(t.Attacker, s?.GetBulletInfo().EffectInfo.DisablePostProcess ?? !1), s = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, e, i, "[CharacterHitComponent.BeCounterattack]", t), EffectSystem_1.EffectSystem.IsValid(s)) && ((e = this.vHr) && (i = e.FreezeTimeScale, EffectSystem_1.EffectSystem.SetTimeScale(s, i * this.TimeDilation, !0), EffectSystem_1.EffectSystem.SetAdditionTimeScale(14, s, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)), this.MVr.push(s))
+        i && (e = new UE.TransformDouble(t.HitEffectRotation.ToUeRotator(), t.HitPosition.ToUeVector(), e), s = ModelManager_1.ModelManager.BulletModel.GetBulletEntityById(t.BulletEntityId), t = BulletStaticFunction_1.HitStaticFunction.CreateEffectContext(t.Attacker, s?.GetBulletInfo().EffectInfo.DisablePostProcess ?? !1), s = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, e, i, "[CharacterHitComponent.BeCounterattack]", t), EffectSystem_1.EffectSystem.IsValid(s)) && ((e = this.vHr) && (i = e.FreezeTimeScale, EffectSystem_1.EffectSystem.SetTimeScale(s, i * this.TimeDilation, !0), EffectSystem_1.EffectSystem.SetAdditionTimeScale(15, s, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)), this.MVr.push(s))
     }
     q6r(t) {
         var i = t.被击者顿帧;
@@ -675,7 +678,7 @@ let CharacterHitComponent = CharacterHitComponent_1 = class CharacterHitComponen
     }
     cMc() {
         var t, i;
-        this.IsTriggerCounterAttack && (i = this.iVr.GetComponent(0).GetCreatureDataId(), (t = Protocol_1.Aki.Protocol.Fpc.create()).s5n = i, this.gVr && (t.mVn = this.oVr?.GetFightState() ?? 0), t.qpc = this.cVr, t.Gpc = this.BFa, (i = Protocol_1.Aki.Protocol.Opc.create()).Fpc = t, CombatMessage_1.CombatNet.Send(24347, this.Entity, i))
+        this.IsTriggerCounterAttack && (i = this.iVr.GetComponent(0).GetCreatureDataId(), (t = Protocol_1.Aki.Protocol.Fpc.create()).s5n = i, this.gVr && (t.mVn = this.oVr?.GetFightState() ?? 0), t.qpc = this.cVr, t.Gpc = this.BFa, (i = Protocol_1.Aki.Protocol.Opc.create()).Fpc = t, CombatMessage_1.CombatNet.Send(15136, this.Entity, i))
     }
     I6r() {
         var t;
@@ -748,7 +751,7 @@ let CharacterHitComponent = CharacterHitComponent_1 = class CharacterHitComponen
         }
     }
     OnHitByKuroBullet(t, i, e, s) {
-        CharacterHitComponent_1.JuC.Start(), this.rVr = void 0, this.LastHitData = void 0, this.iVr = EntitySystem_1.EntitySystem.Get(t), this.aVr = !1, this.hVr = void 0, this.lVr = void 0, this._Vr = void 0, this.IVr = !1, this.fVr = !1, this.ehl = !1, this.sVr = !1, this.AY1 = !!this.wY1?.IsInCooling(), this.t6r(), this.ProcessDamageByKuroBullet(i, e, s), CharacterHitComponent_1.JuC.Stop(), this.jVr()
+        CharacterHitComponent_1.yfC.Start(), this.rVr = void 0, this.LastHitData = void 0, this.iVr = EntitySystem_1.EntitySystem.Get(t), this.aVr = !1, this.hVr = void 0, this.lVr = void 0, this._Vr = void 0, this.IVr = !1, this.fVr = !1, this.ehl = !1, this.sVr = !1, this.AY1 = !!this.wY1?.IsInCooling(), this.t6r(), this.ProcessDamageByKuroBullet(i, e, s), CharacterHitComponent_1.yfC.Stop(), this.jVr()
     }
     ProcessDamageByKuroBullet(t, i, e) {
         var s = this.Entity.GetComponent(22);
@@ -767,5 +770,5 @@ let CharacterHitComponent = CharacterHitComponent_1 = class CharacterHitComponen
         }, e) : 0
     }
 };
-CharacterHitComponent.GVr = void 0, CharacterHitComponent.$Vr = Stats_1.Stat.Create("OnHit"), CharacterHitComponent.xY1 = Stats_1.Stat.Create("OnHit_CounterAttack"), CharacterHitComponent.UY1 = Stats_1.Stat.Create("OnHit_RemoveByTag"), CharacterHitComponent.DY1 = Stats_1.Stat.Create("OnHit_ProcessDamage"), CharacterHitComponent.BY1 = Stats_1.Stat.Create("OnHit_CameraEffect"), CharacterHitComponent.kY1 = Stats_1.Stat.Create("OnHit_ProcessMain"), CharacterHitComponent.qY1 = Stats_1.Stat.Create("OnHit_BroadcastEvent"), CharacterHitComponent.GY1 = Stats_1.Stat.Create("OnHit_OnHitMaterial"), CharacterHitComponent.OY1 = Stats_1.Stat.Create("OnHit_BeHitStateMachine"), CharacterHitComponent.JuC = Stats_1.Stat.Create("OnHitByKuroBullet"), CharacterHitComponent.rHo = Stats_1.Stat.Create("PlayHitEffect"), CharacterHitComponent.E6r = Stats_1.Stat.Create("ProcessMain1"), CharacterHitComponent.S6r = Stats_1.Stat.Create("ProcessMain2"), CharacterHitComponent.T6r = Stats_1.Stat.Create("ProcessMain3"), CharacterHitComponent.D91 = Vector_1.Vector.Create(), CharacterHitComponent.U91 = Vector_1.Vector.Create(), CharacterHitComponent = CharacterHitComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(68)], CharacterHitComponent), exports.CharacterHitComponent = CharacterHitComponent;
+CharacterHitComponent.GVr = void 0, CharacterHitComponent.$Vr = Stats_1.Stat.Create("OnHit"), CharacterHitComponent.xY1 = Stats_1.Stat.Create("OnHit_CounterAttack"), CharacterHitComponent.UY1 = Stats_1.Stat.Create("OnHit_RemoveByTag"), CharacterHitComponent.DY1 = Stats_1.Stat.Create("OnHit_ProcessDamage"), CharacterHitComponent.BY1 = Stats_1.Stat.Create("OnHit_CameraEffect"), CharacterHitComponent.kY1 = Stats_1.Stat.Create("OnHit_ProcessMain"), CharacterHitComponent.qY1 = Stats_1.Stat.Create("OnHit_BroadcastEvent"), CharacterHitComponent.GY1 = Stats_1.Stat.Create("OnHit_OnHitMaterial"), CharacterHitComponent.OY1 = Stats_1.Stat.Create("OnHit_BeHitStateMachine"), CharacterHitComponent.yfC = Stats_1.Stat.Create("OnHitByKuroBullet"), CharacterHitComponent.rHo = Stats_1.Stat.Create("PlayHitEffect"), CharacterHitComponent.E6r = Stats_1.Stat.Create("ProcessMain1"), CharacterHitComponent.S6r = Stats_1.Stat.Create("ProcessMain2"), CharacterHitComponent.T6r = Stats_1.Stat.Create("ProcessMain3"), CharacterHitComponent.D91 = Vector_1.Vector.Create(), CharacterHitComponent.U91 = Vector_1.Vector.Create(), CharacterHitComponent = CharacterHitComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(68)], CharacterHitComponent), exports.CharacterHitComponent = CharacterHitComponent;
 //# sourceMappingURL=CharacterHitComponent.js.map

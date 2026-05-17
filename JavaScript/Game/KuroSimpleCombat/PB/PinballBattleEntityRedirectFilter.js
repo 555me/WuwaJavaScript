@@ -1,25 +1,22 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.PinballBattleEntityRedirectFilter = exports.PINBALL_PRE_RESET_TAG = void 0;
+}), exports.PinballBattleEntityRedirectFilter = void 0;
 const UE = require("ue"),
     Log_1 = require("../../../Core/Common/Log"),
     Pool_1 = require("../../../Core/Container/Pool"),
     SimpleCombatDetailConfigBySimpleCombatIdAndSubTypeId_1 = require("../../../Core/Define/ConfigQuery/SimpleCombatDetailConfigBySimpleCombatIdAndSubTypeId"),
     ResourceSystem_1 = require("../../../Core/Resource/ResourceSystem"),
-    TimerSystem_1 = require("../../../Core/Timer/TimerSystem"),
     Vector_1 = require("../../../Core/Utils/Math/Vector"),
     IComponent_1 = require("../../../UniverseEditor/Interface/IComponent"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     ActivityControllerHolder_1 = require("../../Module/Activity/ActivityControllerHolder"),
-    UiTimeDilation_1 = require("../../Ui/Base/UiTimeDilation"),
     KscSubControllerBase_1 = require("../KscSubControllerBase"),
     KscUtil_1 = require("../KscUtil"),
     PinballBattleEntityModel_1 = require("./PinballBattleEntityModel"),
     ENTITY_POOL_SIZE = 100;
-exports.PINBALL_PRE_RESET_TAG = "PinballPreReset";
 class PinballBattleWorldEntityModel {
     constructor() {
         this.Uid = 0, this.CombatId = 0, this.PropertyId = 0, this.AssetPath = void 0, this.SplineId = void 0, this.BuffIdLayers = void 0, this.AttributeMap = void 0
@@ -91,31 +88,12 @@ class PinballBattleEntityRedirectFilter extends KscSubControllerBase_1.KscEntity
         var r = this.IYc.get(e.Uid);
         r && (this.IYc.delete(e.Uid), PinballBattleEntityRedirectFilter.TYc.Put(r), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.RemoveEntityByReasonType(e.Uid, t), r.SplineId) && ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(r.SplineId, e.Uid, 2)
     }
-    Y0p(e, t) {
-        e = e.GetKscEntityHandle(t)?.KscEntity;
-        return !0 === e?.IsA(UE.KSC_Shape2D_Entity_Bar.StaticClass()) || !0 === e?.IsA(UE.KSC_Shape2D_Entity_Player.StaticClass()) || !0 === e?.IsA(UE.KSC_Shape2D_Entity_TeamPlayer.StaticClass())
-    }
     Reset() {
         ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.GetSubModel(3).GetAllEntities(this.JNu);
         for (const e of this.JNu) this.TryRemoveEntity(e.Uid);
         this.JNu.length = 0, PinballBattleEntityModel_1.PinballBattleEntityModelBuilder.Clear(), super.Reset();
         for (const t of this.IYc.values()) PinballBattleEntityRedirectFilter.TYc.Put(t);
         this.IYc.clear(), PinballBattleEntityRedirectFilter.TYc.Clear(), this.Bed.length = 0
-    }
-    PreReset() {
-        UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag(exports.PINBALL_PRE_RESET_TAG);
-        var e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.GetSubModel(3);
-        e.GetAllEntities(this.JNu);
-        for (const o of this.JNu) this.Y0p(e, o.Uid) || this.TryRemoveEntity(o.Uid);
-        this.JNu.length = 0;
-        var t, r, i = [];
-        for ([t, r] of this.IYc) this.Y0p(e, t) || (PinballBattleEntityRedirectFilter.TYc.Put(r), i.push(t));
-        for (const l of i) this.IYc.delete(l);
-        TimerSystem_1.GameplayTimerSystem.Next(() => {
-            TimerSystem_1.GameplayTimerSystem.Next(() => {
-                UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag(exports.PINBALL_PRE_RESET_TAG)
-            })
-        })
     }
     FillUpModelInfo(e) {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(e.TemplateId);

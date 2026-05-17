@@ -9,7 +9,8 @@ const UE = require("ue"),
     LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     PlayerTitleItem_1 = require("../../Common/PlayerTitleItem"),
-    GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
+    GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract"),
+    LguiUtil_1 = require("../../Util/LguiUtil");
 class PersonalPlayerTitleItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.ihc = void 0, this.rhc = void 0, this.Yco = void 0, this.kqe = () => {
@@ -60,7 +61,7 @@ class PersonalPlayerTitleItem extends GridProxyAbstract_1.GridProxyAbstract {
             i = (i?.SetUIActive(e.PlayerTitleId === t?.CurPlayerTitleId), e.IsTimeLimitTitle()),
             t = this.GetItem(5),
             r = this.GetText(6);
-        t?.SetUIActive(i && !e.IsExpired()), i && !e.IsExpired() && r && (t = e.GetRemainingDays(), r.SetText("" + t))
+        t?.SetUIActive(i && !e.IsExpired()), i && !e.IsExpired() && r && (t = e.GetRemainingDays(), LguiUtil_1.LguiUtil.SetLocalTextNew(r, "LimitTimeTitleShowTime", t))
     }
 }
 exports.PersonalPlayerTitleItem = PersonalPlayerTitleItem;

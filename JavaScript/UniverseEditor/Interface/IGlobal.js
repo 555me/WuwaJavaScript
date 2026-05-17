@@ -12,6 +12,7 @@ function getGlobalConfig() {
         BlueprintConfigPath: "Content/Data/Json/Blueprint.json",
         EntityStateConfigPath: "Content/Data/Json/EntityState.json",
         EntityOwnerConfigPath: "Content/Data/Json/EntityOwner.json",
+        ChildEntityOwnerConfigPath: "Content/Data/Json/ChildEntityOwner.json",
         EntityFixProcessorPath: "Content/Data/Json/EntityFixProcessor.json",
         AlwaysLoadEntityConfigPath: "Content/Data/Json/AlwaysLoadEntity.json",
         LevelsConfigPath: "Content/Data/Json/Level.json",
@@ -27,7 +28,9 @@ function getGlobalConfig() {
         CsvFileDir: "Content/Data/Tables",
         FlowListDir: "Content/Data/FlowList",
         QuestListDir: "Content/Data/QuestList",
+        QuestListExportDir: "Content/Data/ExportQuestList",
         LevelPlayListDir: "Content/Data/LevelPlayList",
+        LevelPlayListExportDir: "Content/Data/ExportLevelPlayList",
         TwoDimensionLevelListDir: "Content/Data/TowDimensionLevelList",
         MarbleLevelConfigPath: "Content/Data/Json/MarbleLevel.json",
         FunctionalTestDir: "Content/Data/FunctionalTest",
@@ -97,6 +100,8 @@ function getGlobalConfig() {
         AreaQuestTracking: "../Config/Raw/Tables/k.可视化编辑/AreaQuestTracking.json",
         LevelBuildingGrids: "../Config/Raw/Tables/k.可视化编辑/LevelBuildingGrids.json",
         EntityCustomPrimitiveData: "../Config/Raw/Tables/k.可视化编辑/EntityCustomPrimitiveData.json",
+        QuestListExportDir: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Quest",
+        LevelPlayListExportDir: "../Config/Raw/Tables/k.可视化编辑/__Temp__/LevelPlay",
         LevelsConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Level.json",
         ActionConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Action.json",
         ComponentConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Component.json",
@@ -104,6 +109,7 @@ function getGlobalConfig() {
         BlueprintConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Blueprint.json",
         EntityStateConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/EntityState.json",
         EntityOwnerConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/EntityOwner.json",
+        ChildEntityOwnerConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/ChildEntityOwner.json",
         AlwaysLoadEntityConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/AlwaysLoadEntity.json",
         LevelsDataDir: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Levels",
         TemplateConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/Template.json",
@@ -164,6 +170,7 @@ exports.GLOBAL_CONFIG_PATH = (0, Init_1.isUe5)() ? "Content/Aki/Data/Json/Global
     BlueprintConfigPath: "Content/Aki/UniverseEditorConfig/Blueprint.json",
     EntityStateConfigPath: "Content/Aki/UniverseEditorConfig/EntityState.json",
     EntityOwnerConfigPath: "Content/Aki/UniverseEditorConfig/EntityOwner.json",
+    ChildEntityOwnerConfigPath: "Content/Aki/UniverseEditorConfig/ChildEntityOwner.json",
     EntityFixProcessorPath: "Content/Aki/UniverseEditorConfig/EntityFixProcessor.json",
     AlwaysLoadEntityConfigPath: "Content/Aki/UniverseEditorConfig/AlwaysLoadEntity.json",
     LevelsConfigPath: "Content/Aki/UniverseEditorConfig/Level.json",
@@ -231,6 +238,8 @@ exports.GLOBAL_CONFIG_PATH = (0, Init_1.isUe5)() ? "Content/Aki/Data/Json/Global
     UltraLeaveRadiusLevelPlayPath: "Content/Aki/UniverseEditorConfig/Json/UltraLeaveRadiusLevelPlay.json",
     AreaTeleportPath: "Content/Aki/UniverseEditorConfig/Json/AreaTeleportData.json",
     TimeSchedulePath: "Content/Aki/UniverseEditorConfig/Json/TimeSchedule.json",
-    AiBehaviorTreePath: "Content/Aki/UniverseEditorConfig/Json/AiBehaviorTree.json"
+    AiBehaviorTreePath: "Content/Aki/UniverseEditorConfig/Json/AiBehaviorTree.json",
+    QuestListExportDir: "Content/Aki/UniverseEditorConfig/Quest",
+    LevelPlayListExportDir: "Content/Aki/UniverseEditorConfig/LevelPlay"
 };
 //# sourceMappingURL=IGlobal.js.map

@@ -270,7 +270,7 @@ class MarkItem {
     IsInConsistentDistrict(t = !1) {
         let i = void 0;
         var e, s = ModelManager_1.ModelManager.WorldMapModel.CurrentWorldMapConfigId;
-        return (i = t || 1 === this.MapType ? ModelManager_1.ModelManager.MapModel.GetDungeonMapConfigId(this.InstanceDungeonOrMapConfigId) : ModelManager_1.ModelManager.MapModel.GetDungeonLocateWorldMapId(this.InstanceDungeonOrMapConfigId)) !== s || (t = ModelManager_1.ModelManager.WorldMapModel.IsPlayerInActivityInstanceDungeon(), s = ModelManager_1.ModelManager.MapModel.CurrentMapConfigId, e = ModelManager_1.ModelManager.WorldMapModel.EnableInstanceDungeonFilterMark, t && e && s === i && 1 !== this.MarkType ? this.Ecp() : ModelManager_1.ModelManager.WorldMapModel.IsPlayerInStoryInstanceDungeon() && 1 !== this.MarkType ? this.WMc() : (t = ConfigManager_1.ConfigManager.WorldMapConfig.IsMapInWorld(this.InstanceDungeonOrMapConfigId), 1 === this.MapType ? t ? this.AW_() : void 0 !== this.InstanceDungeonId && this.PW_() : ModelManager_1.ModelManager.WorldMapModel.IsPlayerInWorldInstanceDungeon() ? this.Klc(t) : this.AW_()))
+        return (i = t || 1 === this.MapType ? ModelManager_1.ModelManager.MapModel.GetDungeonMapConfigId(this.InstanceDungeonOrMapConfigId) : ModelManager_1.ModelManager.MapModel.GetDungeonLocateWorldMapId(this.InstanceDungeonOrMapConfigId)) !== s || (t = ModelManager_1.ModelManager.WorldMapModel.IsPlayerInActivityInstanceDungeon(), s = ModelManager_1.ModelManager.MapModel.CurrentMapConfigId, e = ModelManager_1.ModelManager.WorldMapModel.EnableInstanceDungeonFilterMark, t && e && s === i && 1 !== this.MarkType ? this.fbp() : ModelManager_1.ModelManager.WorldMapModel.IsPlayerInStoryInstanceDungeon() && 1 !== this.MarkType ? this.WMc() : (t = ConfigManager_1.ConfigManager.WorldMapConfig.IsMapInWorld(this.InstanceDungeonOrMapConfigId), 1 === this.MapType ? t ? this.AW_() : void 0 !== this.InstanceDungeonId && this.PW_() : ModelManager_1.ModelManager.WorldMapModel.IsPlayerInWorldInstanceDungeon() ? this.Klc(t) : this.AW_()))
     }
     AW_() {
         return 0 !== this.InstanceDungeonId && void 0 !== this.InstanceDungeonId && this.InstanceDungeonId !== ModelManager_1.ModelManager.WorldMapModel.CurrentWorldMapInstanceId
@@ -285,7 +285,7 @@ class MarkItem {
         var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(ModelManager_1.ModelManager.WorldMapModel.CurrentWorldMapInstanceId)?.MapMarkFilterRule ?? 0;
         return 0 !== t ? 1 === t && this.PW_() : (12 !== this.MarkType || 2 !== this.MapType) && (1 === this.MapType ? this.PW_() : this.AW_())
     }
-    Ecp() {
+    fbp() {
         var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(ModelManager_1.ModelManager.WorldMapModel.CurrentWorldMapInstanceId)?.MapMarkFilterRule ?? 0;
         return (0 === t || 1 !== t) && void 0 === this.InstanceDungeonId || this.PW_()
     }

@@ -97,10 +97,10 @@ class ExecutionPanel extends UiPanelBase_1.UiPanelBase {
         this.sDe?.Id === t && this.fat()
     }
     _o() {
-        this.c$e(), !this.IsShowOrShowing && this.mat && this.Show(), ModelManager_1.ModelManager.BattleUiModel.SetExecutionInteractEnable(!0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(7, 19, !1, !0)
+        this.c$e(), !this.IsShowOrShowing && this.mat && this.Show(), ModelManager_1.ModelManager.BattleUiModel.SetExecutionInteractEnable(!0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(8, 19, !1, !0)
     }
     fat() {
-        this.m$e(), this.sDe = void 0, this.IsHideOrHiding || this.Hide(), ModelManager_1.ModelManager.BattleUiModel.SetExecutionInteractEnable(!1), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(7, 19, !0, !0)
+        this.m$e(), this.sDe = void 0, this.IsHideOrHiding || this.Hide(), ModelManager_1.ModelManager.BattleUiModel.SetExecutionInteractEnable(!1), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(8, 19, !0, !0)
     }
     c$e() {
         this.sDe && EventSystem_1.EventSystem.AddWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity, this.zpe)

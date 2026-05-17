@@ -166,7 +166,7 @@ let BaseVehiclePerformComponent = BaseVehiclePerformComponent_1 = class BaseVehi
             o = this.Entity.GetComponent(0),
             e = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : e.GetPlayerId(),
             s = Protocol_1.Aki.Protocol.GC_.create();
-        s.F4n = MathUtils_1.MathUtils.NumberToLong(o.GetCreatureDataId()), s.ORs = e, s.phl = !0, s.fhl = t, s.Lxf = !!i, s.zpg = r, Net_1.Net.Call(28743, s, e => {
+        s.F4n = MathUtils_1.MathUtils.NumberToLong(o.GetCreatureDataId()), s.ORs = e, s.phl = !0, s.fhl = t, s.Lxf = !!i, s.zpg = r, Net_1.Net.Call(22092, s, e => {
             i && (e = e?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterVehicleAtOnceResponse, i, e))
         })
     }
@@ -177,7 +177,7 @@ let BaseVehiclePerformComponent = BaseVehiclePerformComponent_1 = class BaseVehi
             o = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : o.GetPlayerId(),
             t = ControllerHolder_1.ControllerHolder.VehicleController.ToServerExitVehicleType(t),
             n = Protocol_1.Aki.Protocol.GC_.create();
-        n.F4n = MathUtils_1.MathUtils.NumberToLong(s.GetCreatureDataId()), n.ORs = o, n.phl = !1, n.fhl = e.Seat, n.bI_ = t, n.Lxf = !!i, n.zpg = r, Net_1.Net.Call(28743, n, e => {
+        n.F4n = MathUtils_1.MathUtils.NumberToLong(s.GetCreatureDataId()), n.ORs = o, n.phl = !1, n.fhl = e.Seat, n.bI_ = t, n.Lxf = !!i, n.zpg = r, Net_1.Net.Call(22092, n, e => {
             i && (e = e?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLeaveVehicleAtOnceResponse, i, e))
         })
     }
@@ -186,7 +186,7 @@ let BaseVehiclePerformComponent = BaseVehiclePerformComponent_1 = class BaseVehi
             o = this.Entity.GetComponent(0),
             s = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : e.GetPlayerId(),
             n = Protocol_1.Aki.Protocol.Uzf.create();
-        n.F4n = MathUtils_1.MathUtils.NumberToLong(e.GetCreatureDataId()), n.TI_ = MathUtils_1.MathUtils.NumberToLong(o.GetCreatureDataId()), n.ORs = s, n.phl = !0, n.fhl = t, n.Lxf = !!i, n.zpg = r, Net_1.Net.Call(18883, n, e => {
+        n.F4n = MathUtils_1.MathUtils.NumberToLong(e.GetCreatureDataId()), n.TI_ = MathUtils_1.MathUtils.NumberToLong(o.GetCreatureDataId()), n.ORs = s, n.phl = !0, n.fhl = t, n.Lxf = !!i, n.zpg = r, Net_1.Net.Call(23707, n, e => {
             i && (e = e?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterVehicleAtOnceResponse, i, e))
         })
     }
@@ -197,7 +197,7 @@ let BaseVehiclePerformComponent = BaseVehiclePerformComponent_1 = class BaseVehi
             n = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : o.GetPlayerId(),
             t = ControllerHolder_1.ControllerHolder.VehicleController.ToServerExitVehicleType(t),
             h = Protocol_1.Aki.Protocol.Uzf.create();
-        h.F4n = MathUtils_1.MathUtils.NumberToLong(o.GetCreatureDataId()), h.TI_ = MathUtils_1.MathUtils.NumberToLong(s.GetCreatureDataId()), h.ORs = n, h.phl = !1, h.fhl = e.Seat, h.bI_ = t, h.Lxf = !!i, h.zpg = r, Net_1.Net.Call(18883, h, e => {
+        h.F4n = MathUtils_1.MathUtils.NumberToLong(o.GetCreatureDataId()), h.TI_ = MathUtils_1.MathUtils.NumberToLong(s.GetCreatureDataId()), h.ORs = n, h.phl = !1, h.fhl = e.Seat, h.bI_ = t, h.Lxf = !!i, h.zpg = r, Net_1.Net.Call(23707, h, e => {
             i && (e = e?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLeaveVehicleAtOnceResponse, i, e))
         })
     }

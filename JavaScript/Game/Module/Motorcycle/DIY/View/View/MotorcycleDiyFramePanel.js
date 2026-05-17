@@ -4,9 +4,9 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.MotorcycleDiyFramePanel = void 0;
 const UE = require("ue"),
     ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
+    ModelManager_1 = require("../../../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase"),
-    UiManager_1 = require("../../../../../Ui/UiManager"),
-    ModelManager_1 = require("../../../../../Manager/ModelManager");
+    UiManager_1 = require("../../../../../Ui/UiManager");
 class MotorcycleDiyFramePanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.Yyf = () => {

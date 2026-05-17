@@ -362,7 +362,7 @@ class EditBattleTeamView extends UiTickViewBase_1.UiTickViewBase {
             var i = ModelManager_1.ModelManager.TowerModel.CurrentSelectFloor,
                 i = ModelManager_1.ModelManager.TowerModel.GetFloorData(i);
             if (i)
-                for (const l of i.Formation) ModelManager_1.ModelManager.RoleModel.SetRoleSkillBranchGamePlayCache(l.Q6n, l.I8C, "Tower"), 0 < l.I8C && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 爬塔读取记录-RoleId", ["RoleId", l.Q6n], ["SkillBranchId", l.I8C])
+                for (const l of i.Formation) ModelManager_1.ModelManager.RoleModel.SetRoleSkillBranchGamePlayCache(l.Q6n, l.ajC, "Tower"), 0 < l.ajC && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 爬塔读取记录-RoleId", ["RoleId", l.Q6n], ["SkillBranchId", l.ajC])
         } else r ? ModelManager_1.ModelManager.RoleModel.StartGamePlayRoleEdit("Mowing") : ModelManager_1.ModelManager.RoleModel.StartGamePlayRoleEdit("Normal");
         t ? (this.GetItem(12).SetUIActive(!1), this.GetItem(9).SetUIActive(!1)) : o ? (this.GetItem(12).SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(19), "EditBattleTeamTitle")) : (this.d4t = !0, await this.Y4t()), this.k4t(!0), await this.Uua();
         var i = new FormationRoleDragItem_1.FormationRoleDragItem,

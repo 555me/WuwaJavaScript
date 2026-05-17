@@ -24,13 +24,15 @@ class PhoneMsgPanelViewBig extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.zdg = 0, this.lqe = void 0, this.Mlf = void 0, this.qNf = void 0, this.Elf = void 0, this.yEf = [], this.Hea = void 0, this.MSr = void 0, this.Etl = () => {
             this.SetChatSelectPanelBlackMarkEnable(!1)
+        }, this.BNe = () => {
+            this.GetItem(8).SetUIActive(ModelManager_1.ModelManager.PhoneMsgModel.IsChatShowHasRedDot())
         }, this.Ilf = () => {
             var e = new PhoneSystemChatPartnerTabItem_1.PhoneSystemChatPartnerTabItem;
-            return e.SetClickCallBack(this.SEf), e.OnSetSelectCallBack = this.oCp, e.SetRefreshMainPanelFunc(this.OnSelectUpdateChatPanel), e
+            return e.SetClickCallBack(this.SEf), e.OnSetSelectCallBack = this.SVp, e.SetRefreshMainPanelFunc(this.OnSelectUpdateChatPanel), e
         }, this.NOe = -1, this.SEf = e => {
             this.Elf.GetSelectedIndex() === e ? this.Elf.GetGenericLayout().DeselectCurrentGridProxy() : (this.NOe = e, this.Elf.SelectGridProxy(e))
-        }, this.oCp = () => {
-            this.nCp(this.NOe)
+        }, this.SVp = () => {
+            this.MVp(this.NOe)
         }, this.OnSelectUpdateChatPanel = (e, t) => {
             this.qNf = t, this.CheckAndCloseTips(e), this.zdg !== e && (this.zdg = e, this.UpdateChatPanel(e))
         }, this.OnHandleMessagesToDelete = () => {
@@ -57,7 +59,9 @@ class PhoneMsgPanelViewBig extends UiViewBase_1.UiViewBase {
             [3, UE.UIItem],
             [4, UE.UIItem],
             [5, UE.UIButtonComponent],
-            [6, UE.UIItem]
+            [6, UE.UIItem],
+            [7, UE.UIItem],
+            [8, UE.UIItem]
         ], this.BtnBindInfo = [
             [5, this.blf]
         ]
@@ -77,11 +81,14 @@ class PhoneMsgPanelViewBig extends UiViewBase_1.UiViewBase {
             }
         } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhoneSystem", 43, "打开手机界面PhoneMsgPanelViewBig时OpenParam未定义，埋点上报不生效！")
     }
+    OnBeforeShow() {
+        this.BNe()
+    }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneHaveMsgToRemove, this.OnHandleMessagesToDelete), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange, this.Etl)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneHaveMsgToRemove, this.OnHandleMessagesToDelete), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange, this.Etl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhoneMsgDialogAndBgRedDotUpdate, this.BNe)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneHaveMsgToRemove, this.OnHandleMessagesToDelete), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange, this.Etl)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneHaveMsgToRemove, this.OnHandleMessagesToDelete), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange, this.Etl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhoneMsgDialogAndBgRedDotUpdate, this.BNe)
     }
     OnBeforeDestroy() {
         this.Hea?.Clear(), this.Hea = void 0
@@ -97,7 +104,7 @@ class PhoneMsgPanelViewBig extends UiViewBase_1.UiViewBase {
     async G5f() {
         this.Elf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), this.Ilf, void 0, !0), await this.Elf.RefreshByDataAsync(this.yEf)
     }
-    nCp(t) {
+    MVp(t) {
         const i = this.Elf.GetItemByIndex(t);
         i && this.Elf.BindLateUpdate(e => {
             TimerSystem_1.GameplayTimerSystem.Next(() => {

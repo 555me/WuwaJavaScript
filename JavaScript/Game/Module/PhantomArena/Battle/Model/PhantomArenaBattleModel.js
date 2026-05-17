@@ -90,7 +90,7 @@ class PhantomArenaBattleModel extends ModelBase_1.ModelBase {
     ApplySpeedBuff(t) {
         var t = 1 / t,
             e = Global_1.Global.BaseCharacter;
-        void 0 !== e && UE.KismetSystemLibrary.IsValid(e) && (e = e.EntityId, e = EntitySystem_1.EntitySystem.GetComponent(e, 135)) && e.SetForeverTimeScale(13, t)
+        void 0 !== e && UE.KismetSystemLibrary.IsValid(e) && (e = e.EntityId, e = EntitySystem_1.EntitySystem.GetComponent(e, 135)) && e.SetForeverTimeScale(14, t)
     }
     SetIsInBattle(t) {
         (this.jhu = t) ? (this.SetTurnCountResultEnd(!1), this.SetDealCardNotify(void 0), this.SetPhantomBattleBoardSettleNotify(void 0), this.ApplySpeedUp()) : this.SetNormalSpeed()

@@ -20,7 +20,7 @@ const UE = require("ue"),
     PinballFormationSelectRoleItem_1 = require("./PinballFormationSelectRoleItem");
 class PinballFormationSelectRoleView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.Vlo = [], this.FNC = [], this.RoleScrollView = void 0, this.Mke = void 0, this.Klo = void 0, this.q9C = void 0, this.img = void 0, this.n1p = 0, this.ySc = () => {
+        super(...arguments), this.lqe = void 0, this.Vlo = [], this.v6C = [], this.RoleScrollView = void 0, this.Mke = void 0, this.Klo = void 0, this.UQC = void 0, this.img = void 0, this.Kvp = 0, this.ySc = () => {
             return new RoleTagItem
         }, this.vtu = () => {
             return new RoleSkillItem
@@ -31,7 +31,7 @@ class PinballFormationSelectRoleView extends UiViewBase_1.UiViewBase {
             return e.BindOnStateChangeCallback(this.m3f), e.BindOnCanExecuteChangeCallback(this.CanExecuteChange), e
         }, this.wwe = () => {
             var e = {
-                RoleId: 0 < this.n1p ? this.n1p : void 0,
+                RoleId: 0 < this.Kvp ? this.Kvp : void 0,
                 FormationRoleIds: [...ModelManager_1.ModelManager.PinballModel.SelectRoleHandleList]
             };
             UiManager_1.UiManager.OpenView("PinballRoleView", e)
@@ -77,7 +77,7 @@ class PinballFormationSelectRoleView extends UiViewBase_1.UiViewBase {
         var e = this.GetItem(0);
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(e.GetOwner()), this.lqe.SetCloseCallBack(() => {
             this.CloseMe()
-        }), this.RoleScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2).GetOwner(), this.cHe), this.Smg(), this.Klo = new GenericLayout_1.GenericLayout(this.GetMultiTemplateLayout(5), this.ySc), this.q9C = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(7), this.vtu), this.GetScrollViewWithScrollbar(7).RootUIComp.SetUIActive(!1)
+        }), this.RoleScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2).GetOwner(), this.cHe), this.Smg(), this.Klo = new GenericLayout_1.GenericLayout(this.GetMultiTemplateLayout(5), this.ySc), this.UQC = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(7), this.vtu), this.GetScrollViewWithScrollbar(7).RootUIComp.SetUIActive(!1)
     }
     Smg() {
         var e = this.GetItem(3);
@@ -94,7 +94,7 @@ class PinballFormationSelectRoleView extends UiViewBase_1.UiViewBase {
         this.GetButton(9).RootUIComp.SetUIActive(ModelManager_1.ModelManager.PinballModel.IsRoleFunctionOpen()), this.bNd()
     }
     HLu(e) {
-        this.Vlo = e, this.FNC = this.OpenParam.RecommendRoleList, this.bNd()
+        this.Vlo = e, this.v6C = this.OpenParam.RecommendRoleList, this.bNd()
     }
     bNd() {
         var e = [];
@@ -103,7 +103,7 @@ class PinballFormationSelectRoleView extends UiViewBase_1.UiViewBase {
                 i = {
                     Type: 1,
                     Id: t,
-                    IsRecommend: this.FNC.includes(t),
+                    IsRecommend: this.v6C.includes(t),
                     BdId: i.Bd,
                     BottomPlainText: "Lv." + ModelManager_1.ModelManager.PinballModel.GetRoleLevel(t),
                     ClassId: i.PinballClass[0]
@@ -113,7 +113,7 @@ class PinballFormationSelectRoleView extends UiViewBase_1.UiViewBase {
         this.RoleScrollView?.RefreshByDataAsync(e, !1, !0)
     }
     U5t(i) {
-        if (this.n1p = i) {
+        if (this.Kvp = i) {
             this.GetItem(13).SetUIActive(!1);
             var t = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballRoleConfigById(i);
             if (t) {
@@ -139,7 +139,7 @@ class PinballFormationSelectRoleView extends UiViewBase_1.UiViewBase {
                         IsLeader: 1 === s && e,
                         ConfigId: l
                     }), e = !1;
-                    this.GetScrollViewWithScrollbar(7).RootUIComp.SetUIActive(!0), this.q9C?.RefreshByData(a)
+                    this.GetScrollViewWithScrollbar(7).RootUIComp.SetUIActive(!0), this.UQC?.RefreshByData(a)
                 }
             }
         } else this.GetText(12).SetUIActive(!1), this.GetSprite(4).SetUIActive(!1), this.GetItem(13).SetUIActive(!0)
@@ -158,7 +158,7 @@ class PinballFormationSelectRoleView extends UiViewBase_1.UiViewBase {
 exports.PinballFormationSelectRoleView = PinballFormationSelectRoleView;
 class RoleTagItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.G9C = void 0
+        super(...arguments), this.DQC = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -167,11 +167,11 @@ class RoleTagItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     async OnBeforeStartAsync() {
-        this.G9C = new TagIconItem, await this.G9C.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.DQC = new TagIconItem, await this.DQC.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
     }
     Refresh(e, i, t) {
         var r;
-        0 === e.Type ? (r = ConfigManager_1.ConfigManager.PinballConfig.GetPinballBdConfigById(e.ConfigId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), r.BdName), this.G9C?.RefreshPanel(r.Icon, r.BgColor)) : 1 === e.Type && (r = ConfigManager_1.ConfigManager.PinballConfig.GetPinballClassConfigById(e.ConfigId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), r.PinballClassName), this.G9C?.RefreshPanel(r.Icon, r.BgColor))
+        0 === e.Type ? (r = ConfigManager_1.ConfigManager.PinballConfig.GetPinballBdConfigById(e.ConfigId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), r.BdName), this.DQC?.RefreshPanel(r.Icon, r.BgColor)) : 1 === e.Type && (r = ConfigManager_1.ConfigManager.PinballConfig.GetPinballClassConfigById(e.ConfigId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), r.PinballClassName), this.DQC?.RefreshPanel(r.Icon, r.BgColor))
     }
 }
 class TagIconItem extends UiPanelBase_1.UiPanelBase {

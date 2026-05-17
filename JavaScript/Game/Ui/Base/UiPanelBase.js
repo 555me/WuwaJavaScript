@@ -83,10 +83,6 @@ class UiPanelBase extends ComponentAction_1.ComponentAction {
             t.ShowCompatible()
         }), this.OnAfterShowImplement(), this.OnAfterShow()
     }
-    OnFinishShowImplement() {
-        this.OnFinishShowImplementImplement()
-    }
-    OnFinishShowImplementImplement() {}
     async OnHideAsyncImplement() {
         await this.OnBeforeHideAsync(), this.AfterOnBeforeHide(), this.OnBeforeHide(), this.OnBeforeHideImplement(), await Promise.all([...this.k_r.map(async t => t.HideAsync()), ...this.u9.map(async t => t.HideAsync()), this.OnHideAsyncImplementImplement()]), this.WaitToDestroy || this.SetUiActive(!1), this.OnAfterHide(), this.OnAfterHideImplement()
     }

@@ -15,7 +15,7 @@ const UE = require("ue"),
 class FloroRanchDungeonSettleItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.H3e = void 0, this.vKu = void 0, this.Ucu = e => {
-            "TagShow" === e && (this.vKu.q1u && new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(4)).PlayLevelSequenceByName("Start"), this.vKu.G1u && new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(6)).PlayLevelSequenceByName("Start"), this.vKu.k1u) && new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(9)).PlayLevelSequenceByName("Start")
+            "TagShow" === e && (this.vKu.q1u && new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(4)).PlayLevelSequenceByName("Start"), this.vKu.G1u && new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(6)).PlayLevelSequenceByName("Start"), this.vKu.k1u) && new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(10)).PlayLevelSequenceByName("Start")
         }, this.rOe = () => new FloroRanchDungeonSettleRewardItem_1.FloroRanchDungeonSettleRewardItem
     }
     OnRegisterComponent() {
@@ -28,14 +28,17 @@ class FloroRanchDungeonSettleItem extends UiPanelBase_1.UiPanelBase {
             [5, UE.UIText],
             [6, UE.UIItem],
             [7, UE.UIText],
-            [8, UE.UIText],
-            [9, UE.UIItem],
+            [8, UE.UIItem],
+            [9, UE.UIText],
             [10, UE.UIItem],
-            [11, UE.UIHorizontalLayout]
+            [11, UE.UIItem],
+            [12, UE.UIHorizontalLayout],
+            [13, UE.UIItem],
+            [14, UE.UIText]
         ]
     }
     OnBeforeShow() {
-        this.OnAddEventListener(), this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(11), this.rOe)
+        this.OnAddEventListener(), this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(12), this.rOe)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent, this.Ucu)
@@ -47,12 +50,14 @@ class FloroRanchDungeonSettleItem extends UiPanelBase_1.UiPanelBase {
         this.OnRemoveEventListener()
     }
     async RefreshAsync(e) {
-        this.vKu = e, this.GetItem(4).SetAlpha(0), this.GetItem(6).SetAlpha(0), this.GetItem(9).SetAlpha(0), this.GetText(3).SetText(e.O1u.toString());
+        this.vKu = e, this.GetItem(4).SetAlpha(0), this.GetItem(6).SetAlpha(0), this.GetItem(10).SetAlpha(0), this.GetText(3).SetText(e.O1u.toString());
         var t = Number(MathUtils_1.MathUtils.LongToBigInt(e.kru)),
-            t = (this.GetText(5).SetText(ModelManager_1.ModelManager.FloroRanchModel.GetCoinText(t)), Number(MathUtils_1.MathUtils.LongToBigInt(e.F1u)));
-        this.GetText(7).SetText(ModelManager_1.ModelManager.FloroRanchModel.GetCoinText(t)), this.GetText(8).SetText(e.B1u.toString());
-        t = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData().GetFloroRanchCardData(e.N1u), await this.SetSpineAssetByPath(t.GetSpineAtlas(), t.GetSpineData(), this.GetSpine(0)), this.GetSpine(0).SetAnimation(0, "idle", !0), this.GetText(1).ShowTextNew(t.GetName()), t = Number(MathUtils_1.MathUtils.LongToBigInt(e.V1u)), this.GetText(2).SetText(ModelManager_1.ModelManager.FloroRanchModel.GetCoinText(t)), this.GetItem(10).SetUIActive(0 < e.DS_.length), await this.H3e.RefreshByDataAsync(e.DS_), this.GetItem(4).SetUIActive(e.q1u), this.GetItem(6).SetUIActive(e.G1u), this.GetItem(9).SetUIActive(e.k1u), t = e.Jdd;
-        t && "" !== t && ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(t)
+            t = (this.GetText(5).SetText(ModelManager_1.ModelManager.FloroRanchModel.GetCoinText(t)), Number(MathUtils_1.MathUtils.LongToBigInt(e.F1u))),
+            t = (this.GetText(7).SetText(ModelManager_1.ModelManager.FloroRanchModel.GetCoinText(t)), this.GetText(9).SetText(e.B1u.toString()), ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCardData(e.N1u)),
+            t = (await this.SetSpineAssetByPath(t.GetSpineAtlas(), t.GetSpineData(), this.GetSpine(0)), this.GetSpine(0).SetAnimation(0, "idle", !0), this.GetText(1).ShowTextNew(t.GetName()), Number(MathUtils_1.MathUtils.LongToBigInt(e.V1u))),
+            t = (this.GetText(2).SetText(ModelManager_1.ModelManager.FloroRanchModel.GetCoinText(t)), this.GetItem(11).SetUIActive(0 < e.DS_.length), await this.H3e.RefreshByDataAsync(e.DS_), this.GetItem(4).SetUIActive(e.q1u), this.GetItem(6).SetUIActive(e.G1u), this.GetItem(10).SetUIActive(e.k1u), e.Jdd),
+            t = (t && "" !== t && ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(t), ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurrentActivityData());
+        t && (t = 1 === t.ActivityDataType, this.GetItem(13).SetUIActive(t), this.GetItem(8).SetUIActive(!t), t) && (t = e.iQp, e = e.rQp, t >= ModelManager_1.ModelManager.WeeklyChallengeModel.WeeklyMaxScore ? this.GetText(14).ShowTextNew("WeeklyFarm_ScoreMax") : this.GetText(14).SetText(t + e + "/" + ModelManager_1.ModelManager.WeeklyChallengeModel.WeeklyMaxScore.toString()))
     }
 }
 exports.FloroRanchDungeonSettleItem = FloroRanchDungeonSettleItem;

@@ -54,6 +54,8 @@ class PayShopRootView extends UiTickViewBase_1.UiTickViewBase {
         }, this.yqe = e => {
             e = this.TabShopList[e], e = ModelManager_1.ModelManager.PayShopModel.GetTabInfoByPayShopIdId(e);
             return new CommonTabData_1.CommonTabData(e.Icon, new CommonTabTitleData_1.CommonTabTitleData(e.TabName))
+        }, this.NNp = e => {
+            this.VNp(e)
         }, this.HFi = e => {
             this.jFi(this.TabShopList, 0)
         }, this.SwitchPayShopTabItem = (e, t) => {
@@ -63,7 +65,7 @@ class PayShopRootView extends UiTickViewBase_1.UiTickViewBase {
             t === this.PayShopId && this.TabViewComponent.GetCurrentTabView().RefreshView?.(i)
         }, this.QFi = e => {
             var t, i;
-            this.uah === e && (PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.HidePlayStationStoreIcon(), t = ModelManager_1.ModelManager.PayShopModel.GetPayShopInfoDynamicTabId(e), t = ConfigManager_1.ConfigManager.DynamicTabConfig.GetTabViewConfById(t).ChildViewName, Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:Root 切换界面", ["ViewName", t], ["Switch", this.PayShopViewData?.SwitchId]), this.TabComponent?.SetTitleIconVisible(!0), this.PayShopId = e, this.RefreshCurrency(e), i = this.TabShopList.indexOf(e), i = this.TabComponent.GetTabItemByIndex(i), 1 === e ? this.TabViewComponent.ToggleCallBack(e, t, i, this.PayShopViewData?.RecommendId) : this.TabViewComponent.ToggleCallBack(e, t, i, this.PayShopViewData?.SwitchId), this.UpdateGoodsList(), this.qsa(), this.UpdateInterval = 0, this.PayShopViewData && (this.PayShopViewData.SwitchId = void 0, this.PayShopViewData.RecommendId = void 0), 100 === e) && (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopRechargeRedDot, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshPayShopInstanceRedDot, e))
+            this.uah === e && (PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.HidePlayStationStoreIcon(), 100 !== e && (ModelManager_1.ModelManager.PayShopModel.RechargeInsufficientDeficit = 0, ModelManager_1.ModelManager.PayShopModel.RechargeInsufficientTargetPayItemId = 0), t = ModelManager_1.ModelManager.PayShopModel.GetPayShopInfoDynamicTabId(e), t = ConfigManager_1.ConfigManager.DynamicTabConfig.GetTabViewConfById(t).ChildViewName, Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:Root 切换界面", ["ViewName", t], ["Switch", this.PayShopViewData?.SwitchId]), this.TabComponent?.SetTitleIconVisible(!0), this.PayShopId = e, this.RefreshCurrency(e), i = this.TabShopList.indexOf(e), i = this.TabComponent.GetTabItemByIndex(i), 1 === e ? this.TabViewComponent.ToggleCallBack(e, t, i, this.PayShopViewData?.RecommendId) : this.TabViewComponent.ToggleCallBack(e, t, i, this.PayShopViewData?.SwitchId), this.UpdateGoodsList(), this.UpdateInterval = 0, this.PayShopViewData && (this.PayShopViewData.SwitchId = void 0, this.PayShopViewData.RecommendId = void 0), 100 === e) && (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopRechargeRedDot, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshPayShopInstanceRedDot, e))
         }, this.XFi = (e, t) => {
             t && ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(131)).FunctionMap.set(1, () => {
                 this.$Fi(), this.coh()
@@ -117,7 +119,7 @@ class PayShopRootView extends UiTickViewBase_1.UiTickViewBase {
     }
     OnStart() {
         var e = new CommonTabComponentData_1.CommonTabComponentData(this.fqe, this.pqe, this.yqe);
-        this.TabComponent = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(0), e, this.W7t), this.TabViewComponent = new TabViewComponent_1.TabViewComponent(this.GetItem(1)), this.zFi(), this.PayShopId = void 0, this.GetButton(6).RootUIComp.SetRaycastTarget(!0), this.CountDownText = this.GetText(3), this.CountDownTextActive = this.GetItem(2).bIsUIActive, this.TabComponent.SetTitle(""), this.TabComponent.SetTitleIconVisible(!1), this.ZFi(), this.qsa(), this.dVa(), this.SBg()
+        this.TabComponent = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(0), e, this.W7t), this.TabViewComponent = new TabViewComponent_1.TabViewComponent(this.GetItem(1)), this.zFi(), this.PayShopId = void 0, this.GetButton(6).RootUIComp.SetRaycastTarget(!0), this.CountDownText = this.GetText(3), this.CountDownTextActive = this.GetItem(2).bIsUIActive, this.TabComponent.SetTitle(""), this.TabComponent.SetTitleIconVisible(!1), this.ZFi(), this.dVa(), this.SBg()
     }
     ZFi() {
         RedDotController_1.RedDotController.BindRedDot("CustomerService", this.GetItem(7))
@@ -136,10 +138,10 @@ class PayShopRootView extends UiTickViewBase_1.UiTickViewBase {
         this.yBg?.SetUiActive(e && t)
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshAllPayShop, this.HFi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SwitchPayShopTabItem, this.SwitchPayShopTabItem), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoods, this.KFi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SwitchPayShopView, this.QFi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshPayShop, this.XFi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoodsList, this.YFi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UnLockGoods, this.JFi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShopVersionCodeChange, this.ekn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshShopAccumulateCurrency, this.qx1)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshAllPayShop, this.HFi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SwitchPayShopTabItem, this.SwitchPayShopTabItem), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoods, this.KFi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SwitchPayShopView, this.QFi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshPayShop, this.XFi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoodsList, this.YFi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UnLockGoods, this.JFi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShopVersionCodeChange, this.ekn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshShopAccumulateCurrency, this.qx1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TryRefreshRootShopMoney, this.NNp)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshAllPayShop, this.HFi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SwitchPayShopTabItem, this.SwitchPayShopTabItem), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods, this.KFi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SwitchPayShopView, this.QFi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshPayShop, this.XFi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoodsList, this.YFi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnLockGoods, this.JFi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShopVersionCodeChange, this.ekn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshShopAccumulateCurrency, this.qx1)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshAllPayShop, this.HFi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SwitchPayShopTabItem, this.SwitchPayShopTabItem), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods, this.KFi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SwitchPayShopView, this.QFi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshPayShop, this.XFi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoodsList, this.YFi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnLockGoods, this.JFi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShopVersionCodeChange, this.ekn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshShopAccumulateCurrency, this.qx1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TryRefreshRootShopMoney, this.NNp)
     }
     OnAfterShow() {
         this.PayShopId ? this.TabViewComponent.SetCurrentTabViewState(!0) : (this.SelectDefaultPayShop(), this.RefreshCountDownText())
@@ -155,10 +157,13 @@ class PayShopRootView extends UiTickViewBase_1.UiTickViewBase {
         this.TabViewComponent.SetCurrentTabViewState(!1), PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.HidePlayStationStoreIcon()
     }
     OnBeforeDestroy() {
-        this.e3i(), this.TabComponent && (this.TabComponent.Destroy(), this.TabComponent = void 0), this.TabViewComponent && (this.TabViewComponent.DestroyTabViewComponent(), this.TabViewComponent = void 0), this.TabShopList = []
+        ModelManager_1.ModelManager.PayShopModel.RechargeInsufficientDeficit = 0, ModelManager_1.ModelManager.PayShopModel.RechargeInsufficientTargetPayItemId = 0, this.e3i(), this.TabComponent && (this.TabComponent.Destroy(), this.TabComponent = void 0), this.TabViewComponent && (this.TabViewComponent.DestroyTabViewComponent(), this.TabViewComponent = void 0), this.TabShopList = []
     }
     async RefreshCurrency(e) {
         e = ModelManager_1.ModelManager.PayShopModel.GetPayShopInfoMoney(e);
+        await this.VNp(e)
+    }
+    async VNp(e) {
         await this.TabComponent.SetCurrencyItemList(e), this.Ox1?.RefreshCurrencyTex(e[0]), this.TabComponent.GetCurrencyItemList().forEach(e => {
             100 === this.PayShopId ? e.SetButtonActive(!1) : e.RefreshAddButtonActive(), e.SetToPayShopFunction()
         })
@@ -179,7 +184,7 @@ class PayShopRootView extends UiTickViewBase_1.UiTickViewBase {
                     i = this.TabShopList[e],
                     o = t.GetNameTextComponent(),
                     n = ModelManager_1.ModelManager.PayShopModel.GetTabInfoByPayShopIdId(i);
-                t.BindRedDot("PayShopInstance", i), LguiUtil_1.LguiUtil.SetLocalTextNew(o, n.TabName)
+                t.RefreshContentItem(i), t.BindRedDot("PayShopInstance", i), LguiUtil_1.LguiUtil.SetLocalTextNew(o, n.TabName)
             }
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:Root 选择页签", ["Index", s]), this.TabComponent?.SelectToggleByIndex(s)
         })
@@ -194,11 +199,6 @@ class PayShopRootView extends UiTickViewBase_1.UiTickViewBase {
     }
     UpdateTime(e) {
         void 0 !== this.UpdateInterval && (0 < this.UpdateInterval ? this.UpdateInterval -= e : (this.RefreshCountDownText(), (e = ModelManager_1.ModelManager.PayShopModel.GetPayShopCountDownData(this.PayShopId)) && (this.UpdateInterval = e.RemainingTime * CommonDefine_1.MILLIONSECOND_PER_SECOND)))
-    }
-    qsa() {
-        var e = this.GetItem(8),
-            t = 4 === this.PayShopId;
-        e.SetUIActive(t)
     }
     RefreshCountDownText() {
         var e = ModelManager_1.ModelManager.PayShopModel.GetPayShopCountDownData(this.PayShopId);

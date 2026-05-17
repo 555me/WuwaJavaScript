@@ -45,7 +45,7 @@ const UE = require("ue"),
     RoleInheritComponent_1 = require("./RoleInheritComponent");
 let RoleTeamComponent = class RoleTeamComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Hte = void 0, this.m1t = void 0, this.Xte = void 0, this.mBe = void 0, this.c8g = void 0, this.Mrn = void 0, this.cBe = void 0, this.Ern = void 0, this.Gce = void 0, this.Nce = void 0, this.cZr = void 0, this.xGl = void 0, this.wGl = void 0, this._du = void 0, this.BGl = void 0, this._pn = void 0, this.uwl = void 0, this.Srn = void 0, this.yrn = void 0, this.Irn = -1, this.wCl = void 0, this.GoBattleSkill = !1, this.Trn = void 0, this.Lrn = void 0, this.DSa = 0, this.Drn = void 0, this.X6u = !1, this.$tC = !1, this.cz = Vector_1.Vector.Create(), this.cie = Rotator_1.Rotator.Create(), this.e7o = Quat_1.Quat.Create(), this.E5g = () => {
+        super(...arguments), this.Hte = void 0, this.m1t = void 0, this.Xte = void 0, this.mBe = void 0, this.c8g = void 0, this.Mrn = void 0, this.cBe = void 0, this.Ern = void 0, this.Gce = void 0, this.Nce = void 0, this.cZr = void 0, this.xGl = void 0, this.wGl = void 0, this._du = void 0, this.BGl = void 0, this._pn = void 0, this.uwl = void 0, this.Srn = void 0, this.yrn = void 0, this.Irn = -1, this.wCl = void 0, this.GoBattleSkill = !1, this.Trn = void 0, this.Lrn = void 0, this.DSa = 0, this.Drn = void 0, this.X6u = !1, this.trC = !1, this.cz = Vector_1.Vector.Create(), this.cie = Rotator_1.Rotator.Create(), this.e7o = Quat_1.Quat.Create(), this.E5g = () => {
             TimerSystem_1.TimerSystem.Next(() => {
                 this.brn()
             })
@@ -64,7 +64,7 @@ let RoleTeamComponent = class RoleTeamComponent extends EntityComponent_1.Entity
         }), !0
     }
     OnPostActivate() {
-        this.WtC(), this.$tC && (this.$tC = !1, this.KtC())
+        this.irC(), this.trC && (this.trC = !1, this.rrC())
     }
     OnEnd() {
         return this.Rrn(), !0
@@ -136,7 +136,7 @@ let RoleTeamComponent = class RoleTeamComponent extends EntityComponent_1.Entity
     }
     brn() {
         var e, t;
-        this.Entity.Active && (3 === ModelManager_1.ModelManager.SceneTeamModel.CurrentGroupType ? (t = this.Entity.GetComponent(0).GetRoleId(), t = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(t), (e = ModelManager_1.ModelManager.PlotModel.GoBattleMaterial) && ModelManager_1.ModelManager.RoleModel.IsMainRole(t) && this.Hte.Actor.CharRenderingComponent.AddMaterialControllerData(e)) : (this.Srn && this.Hte.Actor.CharRenderingComponent.AddMaterialControllerDataGroup(this.Srn), t = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, this.Hte.ActorTransform, SceneTeamDefine_1.GO_BATTLE_EFFECT, "[RoleTeamComponent.SpawnGoBattleMaterial]", new EffectContext_1.EffectContext(this.Entity.Id)), EffectSystem_1.EffectSystem.SetAdditionTimeScale(14, t, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation), EffectSystem_1.EffectSystem.IsValid(t) && EffectSystem_1.EffectSystem.GetEffectActor(t).K2_AttachToComponent(this.Hte.SkeletalMesh, FNameUtil_1.FNameUtil.NONE, 2, 2, 2, !0)))
+        this.Entity.Active && (3 === ModelManager_1.ModelManager.SceneTeamModel.CurrentGroupType ? (t = this.Entity.GetComponent(0).GetRoleId(), t = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(t), (e = ModelManager_1.ModelManager.PlotModel.GoBattleMaterial) && ModelManager_1.ModelManager.RoleModel.IsMainRole(t) && this.Hte.Actor.CharRenderingComponent.AddMaterialControllerData(e)) : (this.Srn && this.Hte.Actor.CharRenderingComponent.AddMaterialControllerDataGroup(this.Srn), t = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, this.Hte.ActorTransform, SceneTeamDefine_1.GO_BATTLE_EFFECT, "[RoleTeamComponent.SpawnGoBattleMaterial]", new EffectContext_1.EffectContext(this.Entity.Id)), EffectSystem_1.EffectSystem.SetAdditionTimeScale(15, t, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation), EffectSystem_1.EffectSystem.IsValid(t) && EffectSystem_1.EffectSystem.GetEffectActor(t).K2_AttachToComponent(this.Hte.SkeletalMesh, FNameUtil_1.FNameUtil.NONE, 2, 2, 2, !0)))
     }
     Arn(e) {
         var t = this.Xte?.HasTag(1144073280),
@@ -179,9 +179,9 @@ let RoleTeamComponent = class RoleTeamComponent extends EntityComponent_1.Entity
         return 0 < this.Irn ? this.Irn - Time_1.Time.PlayerWorldTime : -1
     }
     SetTeamTag(e) {
-        this.wCl = e, this.Entity.IsInit && this.WtC()
+        this.wCl = e, this.Entity.IsInit && this.irC()
     }
-    WtC() {
+    irC() {
         if (void 0 !== this.wCl) switch (this.wCl) {
             case 0:
                 this.Xte.AddTag(-1384309247), this.QQa(!1), this.Xte.HasTag(-1207177910) && this.Xte.RemoveTag(-1207177910), this.Xte.HasTag(-1388400236) && this.Xte.RemoveTag(-1388400236);
@@ -200,9 +200,9 @@ let RoleTeamComponent = class RoleTeamComponent extends EntityComponent_1.Entity
         e ? this.Xte?.AddTag(85148660) : this.Xte?.RemoveTag(85148660)
     }
     OutOfControl() {
-        this.SetTeamTag(1), this.Entity.IsInit ? this.KtC() : this.$tC = !0
+        this.SetTeamTag(1), this.Entity.IsInit ? this.rrC() : this.trC = !0
     }
-    KtC() {
+    rrC() {
         this.cBe.StopAllSkills("RoleTeamComponent.OutOfControl"), this.Nce?.ClearMoveVectorCache(), this.Nce?.SetActive(!1), this.Hte.ClearInput(), this.Gce?.StopMove(!0), this.Hte.RestoreDefaultController(), this.Gce?.StopAllAddMove()
     }
     static OnSimulateChangeRole(e, t, i, s = void 0, o = void 0) {

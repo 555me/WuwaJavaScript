@@ -84,6 +84,7 @@ class RewardSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemG
             Type: 4,
             ItemConfigId: o,
             BottomText: n ? "x" + e.Count : "",
+            RoleDevelopStateTagType: e.GetRoleDevelopStateTagType(),
             TopRightTextId: a,
             TopRightTextBgColor: r,
             TopRightTextColor: i

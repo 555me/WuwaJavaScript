@@ -199,5 +199,5 @@ let CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = class Char
         return void 0 !== this.Lie && this.Lie.HasTag(-869438579)
     }
 };
-CharacterSplineClimbComponent.k2u = void 0, CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(334)], CharacterSplineClimbComponent), exports.CharacterSplineClimbComponent = CharacterSplineClimbComponent;
+CharacterSplineClimbComponent.k2u = void 0, CharacterSplineClimbComponent = CharacterSplineClimbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(335)], CharacterSplineClimbComponent), exports.CharacterSplineClimbComponent = CharacterSplineClimbComponent;
 //# sourceMappingURL=CharacterSplineClimbComponent.js.map

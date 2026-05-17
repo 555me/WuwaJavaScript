@@ -17,7 +17,7 @@ const UE = require("ue"),
     PhantomTipsAttributeItem_1 = require("../SpecialItem/PhantomTipsAttributeItem");
 class PhantomTipsView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.rgi = !1, this.poh = void 0, this.voh = void 0, this.bxt = void 0, this.WGu = void 0, this.tQC = void 0, this.Moh = () => {
+        super(...arguments), this.rgi = !1, this.poh = void 0, this.voh = void 0, this.bxt = void 0, this.WGu = void 0, this.Iep = void 0, this.Moh = () => {
             this.IsPendingDestroy || this.CloseMe()
         }
     }
@@ -36,13 +36,13 @@ class PhantomTipsView extends UiViewBase_1.UiViewBase {
             [10, UE.UIItem]
         ]
     }
-    async iQC() {
-        this.tQC = new VisionGridItem_1.VisionGridItem, await this.tQC.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
+    async Tep() {
+        this.Iep = new VisionGridItem_1.VisionGridItem, await this.Iep.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
     }
-    async rQC() {
+    async Rep() {
         this.poh = new PhantomTipsAttributeItem_1.PhantomTipsAttributeItem, await this.poh.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())
     }
-    async oQC() {
+    async Lep() {
         this.voh = new PhantomTipsAttributeItem_1.PhantomTipsAttributeItem, await this.voh.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())
     }
     async fpt() {
@@ -53,7 +53,7 @@ class PhantomTipsView extends UiViewBase_1.UiViewBase {
         this.WGu = new MediumItemGridLevelAndLockComponent_1.MediumItemGridLevelAndLockComponent, await this.WGu.CreateThenShowByActorAsync(this.GetItem(10).GetOwner()), this.WGu.SetLevel(void 0)
     }
     async OnBeforeStartAsync() {
-        await Promise.all([this.iQC(), this.fpt(), this.rQC(), this.oQC(), this._ql()]), this.GetButton(8).SetSelfInteractive(!1)
+        await Promise.all([this.Tep(), this.fpt(), this.Rep(), this.Lep(), this._ql()]), this.GetButton(8).SetSelfInteractive(!1)
     }
     OnStart() {
         var i, t = this.OpenParam;
@@ -62,7 +62,7 @@ class PhantomTipsView extends UiViewBase_1.UiViewBase {
     Hqe(i) {
         var t = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(i.GetQuality()),
             e = this.GetText(0),
-            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(e, i.GetMonsterName()), this.GetText(1).SetText(i.GetCost().toString()), this.tQC.RefreshByData(i.GetConfigId(!0)), this.SetTextureByPath(t.AcquireNewItemQualityTexPath, this.GetTexture(3)), this.rgi = 5 === t?.Id, ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(i.GetFetterGroupId()));
+            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(e, i.GetMonsterName()), this.GetText(1).SetText(i.GetCost().toString()), this.Iep.RefreshByData(i.GetConfigId(!0)), this.SetTextureByPath(t.AcquireNewItemQualityTexPath, this.GetTexture(3)), this.rgi = 5 === t?.Id, ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(i.GetFetterGroupId()));
         this.bxt.Update(e), this.fvt(i), this.Soh(t)
     }
     _Oe(i) {

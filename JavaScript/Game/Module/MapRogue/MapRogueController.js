@@ -19,10 +19,10 @@ class MapRogueController extends UiControllerBase_1.UiControllerBase {
         return !0
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(28893, this.VGc), Net_1.Net.Register(26169, this.jGc), Net_1.Net.Register(21168, this.HGc), Net_1.Net.Register(28888, this.$Gc), Net_1.Net.Register(15906, this.A3c), Net_1.Net.Register(21919, this.To1), Net_1.Net.Register(23115, this.$N1)
+        Net_1.Net.Register(17330, this.VGc), Net_1.Net.Register(26192, this.jGc), Net_1.Net.Register(17594, this.HGc), Net_1.Net.Register(28443, this.$Gc), Net_1.Net.Register(18046, this.A3c), Net_1.Net.Register(27295, this.To1), Net_1.Net.Register(29514, this.$N1)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(28893), Net_1.Net.UnRegister(26169), Net_1.Net.UnRegister(21168), Net_1.Net.UnRegister(28888), Net_1.Net.UnRegister(15906), Net_1.Net.UnRegister(21919), Net_1.Net.UnRegister(23115)
+        Net_1.Net.UnRegister(17330), Net_1.Net.UnRegister(26192), Net_1.Net.UnRegister(17594), Net_1.Net.UnRegister(28443), Net_1.Net.UnRegister(18046), Net_1.Net.UnRegister(27295), Net_1.Net.UnRegister(29514)
     }
     static OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe)
@@ -34,8 +34,8 @@ class MapRogueController extends UiControllerBase_1.UiControllerBase {
         var e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId,
             e = (0 !== e && ActivityPermanentRogueController_1.ActivityPermanentRogueController.SetReturnToWorld(e), ModelManager_1.ModelManager.MapRogueModel.GameInfo),
             o = (e && (e.IsEnd = !0), new Protocol_1.Aki.Protocol.TEc),
-            o = await Net_1.Net.CallAsync(26599, o);
-        o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 16467), e && (e.IsEnd = !1)) : (ModelManager_1.ModelManager.MapRogueModel.ResetGameInfo(), o?.ZEc && UiManager_1.UiManager.OpenView("RogueBattleSettleView", o.ZEc))
+            o = await Net_1.Net.CallAsync(21735, o);
+        o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 22972), e && (e.IsEnd = !1)) : (ModelManager_1.ModelManager.MapRogueModel.ResetGameInfo(), o?.ZEc && UiManager_1.UiManager.OpenView("RogueBattleSettleView", o.ZEc))
     }
     static RequestInstLeave() {
         var e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId;
@@ -47,8 +47,8 @@ class MapRogueController extends UiControllerBase_1.UiControllerBase {
     }
     static RequestBackToMap(o) {
         var e = new Protocol_1.Aki.Protocol.CEc;
-        Net_1.Net.Call(29355, e, e => {
-            e ? e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 19683), o?.(!1)) : o?.(!0) : o?.(!1)
+        Net_1.Net.Call(22268, e, e => {
+            e ? e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 25207), o?.(!1)) : o?.(!0) : o?.(!1)
         })
     }
     static RequestMove(e, o) {
@@ -56,20 +56,20 @@ class MapRogueController extends UiControllerBase_1.UiControllerBase {
         a.DEc = {
             NEc: e,
             VEc: []
-        }, Net_1.Net.Call(16204, a, e => {
-            e ? e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 22692), o?.(!1)) : o?.(!0) : o?.(!1)
+        }, Net_1.Net.Call(21753, a, e => {
+            e ? e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 29910), o?.(!1)) : o?.(!0) : o?.(!1)
         })
     }
     static RequestExecuteOp(e, o, a) {
         var r = new Protocol_1.Aki.Protocol.yEc;
-        r.w5n = e, r.VB1 = o, Net_1.Net.Call(24814, r, e => {
-            e ? (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 18926), a?.(!1)), a?.(!0), ModelManager_1.ModelManager.MapRogueModel.GameInfo?.SetInteractAvailable(3, !0)) : a?.(!1)
+        r.w5n = e, r.VB1 = o, Net_1.Net.Call(19869, r, e => {
+            e ? (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 19965), a?.(!1)), a?.(!0), ModelManager_1.ModelManager.MapRogueModel.GameInfo?.SetInteractAvailable(3, !0)) : a?.(!1)
         })
     }
     static RequestExecuteOpMultiSelect(e, o, a) {
         var r = new Protocol_1.Aki.Protocol.yEc;
-        r.w5n = e, r.iZu = o, Net_1.Net.Call(24814, r, e => {
-            e ? (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 18926), a?.(!1)), a?.(!0), ModelManager_1.ModelManager.MapRogueModel.GameInfo?.SetInteractAvailable(3, !0)) : a?.(!1)
+        r.w5n = e, r.iZu = o, Net_1.Net.Call(19869, r, e => {
+            e ? (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 19965), a?.(!1)), a?.(!0), ModelManager_1.ModelManager.MapRogueModel.GameInfo?.SetInteractAvailable(3, !0)) : a?.(!1)
         })
     }
     static CheckInMapRogueInstance() {

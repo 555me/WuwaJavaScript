@@ -32,9 +32,9 @@ class GameplayCueMotorcyclePullCollection extends GameplayCueBase_1.GameplayCueB
     }
     OnCreate() {
         var t = this.EntityHandle.Entity?.GetComponent(61);
-        t?.Valid ? (this.I5g = this.EntityHandle.Entity?.GetComponent(260), this.I5g?.Valid ? (t = t.PullingTarget)?.Valid && t.Active ? (this.CDg = t, this.b5g = !t.PullCollectionWithProgress, this.b5g && this.T5g.DeepCopy(this.CDg.TriggerLocation), this.$$o = GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(this.ActorInternal, FNameUtil_1.FNameUtil.GetDynamicFName(this.CueConfig.Socket), this.T5g.ToUeVector(), this.WrC())) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "GameplayCueMotorcyclePullCollection播放失败, 当前探索组件正在交互实体已失效") : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "GameplayCueMotorcyclePullCollection播放失败, 摩托车Buff组件已失效")) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "GameplayCueMotorcyclePullCollection播放失败, 摩托车探索组件已失效")
+        t?.Valid ? (this.I5g = this.EntityHandle.Entity?.GetComponent(260), this.I5g?.Valid ? (t = t.PullingTarget)?.Valid && t.Active ? (this.CDg = t, this.b5g = !t.PullCollectionWithProgress, this.b5g && this.T5g.DeepCopy(this.CDg.TriggerLocation), this.$$o = GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(this.ActorInternal, FNameUtil_1.FNameUtil.GetDynamicFName(this.CueConfig.Socket), this.T5g.ToUeVector(), this.inC())) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "GameplayCueMotorcyclePullCollection播放失败, 当前探索组件正在交互实体已失效") : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "GameplayCueMotorcyclePullCollection播放失败, 摩托车Buff组件已失效")) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "GameplayCueMotorcyclePullCollection播放失败, 摩托车探索组件已失效")
     }
-    WrC() {
+    inC() {
         var e = this.EntityHandle.Entity?.GetComponent(1),
             o = this.CueConfig.Resources;
         if (!e?.Valid) return o;

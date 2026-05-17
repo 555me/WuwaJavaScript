@@ -10,7 +10,7 @@ class PinballRankData {
         this.Ranking = 0, this.Name = "", this.TowerLevel = 0, this.CostTime = 0, this.HasData = !1, this.DisplayThreshold = 0, this.Formation = [], this.IsMyRank = !1, this.IsMyRank = t
     }
     static IsValidServerRankData(t) {
-        return !!t && 0 < t.VTC
+        return !!t && 0 < t.cPC
     }
     SetDataByConfig(t) {
         t = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballRankConfigByTower(t);
@@ -27,7 +27,7 @@ class PinballRankData {
         }
     }
     SetDataByServerInfo(t) {
-        PinballRankData.IsValidServerRankData(t) && (this.Name = (t = t).H8n, this.TowerLevel = t.VTC, this.CostTime = t.fAs, t.ajn && Array.isArray(t.ajn) && (this.Formation = t.ajn.map(t => ({
+        PinballRankData.IsValidServerRankData(t) && (this.Name = (t = t).H8n, this.TowerLevel = t.cPC, this.CostTime = t.fAs, t.ajn && Array.isArray(t.ajn) && (this.Formation = t.ajn.map(t => ({
             RoleId: t.v9n || 0,
             Level: t.Ebs || 0
         }))), this.HasData = !0)

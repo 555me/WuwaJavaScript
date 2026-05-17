@@ -101,7 +101,7 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
             var t = this.UnifiedStateComponent?.DirectionState,
                 t = (this.ResetMovementSetting(t), this.UnifiedStateComponent?.MoveState);
             this.ResetMaxSpeed(t), this.ResetCharacterMovementInfo(t)
-        }, this.JumpDelayTimer = void 0, this.GroundedTimeUe = 0, this.VelocityAdditionIncId = 1, this.VelocityAdditionMap = new Map, this.VelocityAdditionMapByMesh = new Map, this.AddMoveOffset = void 0, this.AddMoveRotation = Rotator_1.Rotator.Create(), this.CurrentGravityScale = void 0, this.gJg = !1, this.PauseLocks = new Map, this.MaxMoveDegree = 0, this.InputScale = 1
+        }, this.JumpDelayTimer = void 0, this.GroundedTimeUe = 0, this.VelocityAdditionIncId = 1, this.VelocityAdditionMap = new Map, this.VelocityAdditionMapByMesh = new Map, this.AddMoveOffset = void 0, this.AddMoveRotation = Rotator_1.Rotator.Create(), this.CurrentGravityScale = void 0, this.Rzg = !1, this.PauseLocks = new Map, this.MaxMoveDegree = 0, this.InputScale = 1
     }
     SetForceSpeed(t) {
         t.ContainsNaN() && Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "SetForceSpeed Contains NaN", ["speed", t]), this.ForceSpeed.DeepCopy(t), this.ActorComp && (this.ActorComp.SetActorVelocity(this.ForceSpeed), this.ActorComp.ResetCachedVelocityTime())
@@ -221,6 +221,9 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
     }
     StopMoveNew() {
         this.Speed = 0, this.ActorComp?.SetActorVelocity(Vector_1.Vector.ZeroVectorProxy), this.MoveController?.StopMove()
+    }
+    StopMoveByHandleId(t) {
+        this.Speed = 0, this.ActorComp?.SetActorVelocity(Vector_1.Vector.ZeroVectorProxy), this.MoveController?.StopMoveByHandleId(t)
     }
     SetHiddenMovementMode(t) {
         t !== this.IsHidden && (t ? (this.OldMovementMode = this.CharacterMovement?.MovementMode, this.ActorComp?.Actor.KuroSetMovementMode({
@@ -401,7 +404,7 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
     }
     UpdateGroundedRotation() {
         var t = GravityUtils_1.GravityUtils.GetAngleOffsetFromCurrentToInputAbs(this.ActorComp);
-        this.UnifiedStateComponent?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Stand && !this.gJg || this.SmoothCharacterRotation(this.ActorComp.InputRotatorProxy, this.b2r.GetSpeed(t), this.DeltaTimeSeconds, !1, "Movement.UpdateGroundedRotation.ROTATION_MEDIUM"), this.gJg = 1 < t
+        this.UnifiedStateComponent?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Stand && !this.Rzg || this.SmoothCharacterRotation(this.ActorComp.InputRotatorProxy, this.b2r.GetSpeed(t), this.DeltaTimeSeconds, !1, "Movement.UpdateGroundedRotation.ROTATION_MEDIUM"), this.Rzg = 1 < t
     }
     UpdateInAirRotation() {
         !this.UnifiedStateComponent || this.UnifiedStateComponent.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Glide && this.UnifiedStateComponent.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Slide || this.SmoothCharacterRotation(this.ActorComp.InputRotatorProxy, TsBaseRoleConfig_1.tsBaseRoleConfig.SmoothCharacterRotationSpeed, this.DeltaTimeSeconds, !1, "Movement.UpdateInAirRotation")
@@ -454,7 +457,7 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
         this.MoveController.StopMove()
     }
     MoveAlongPath(t) {
-        this.MoveController.IsMoving() && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 50, "[BaseMoveComponent.MoveAlongPath]正在移动中，停止当前移动", ["PbDataId", this.ActorComp?.CreatureData.GetPbDataId()], ["Actor", this.ActorComp?.Owner?.GetName()], ["IsRunning", this.MoveController.IsMovingAlongPath()]), this.MoveController.StopMove()), this.IsStopInternal = !1, this.MoveController.MoveAlongPath(t)
+        return this.IsStopInternal = !1, this.MoveController.MoveAlongPath(t)
     }
     get MoveController() {
         return this.MoveControllerInternal || (this.MoveControllerInternal = new MoveToLocationController_1.MoveToLocationController(this.Entity)), this.MoveControllerInternal

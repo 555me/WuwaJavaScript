@@ -404,7 +404,7 @@ let CommonConnectComponent = CommonConnectComponent_1 = class CommonConnectCompo
                 n = Protocol_1.Aki.Protocol.eR_.create();
             n.CVn = MathUtils_1.MathUtils.NumberToLong(o.GetCreatureDataId()), n.zQa = h.PortalsId, r.YQa.push(n), this.ServerProcessingEntities.add(h.Target.Id)
         }
-        r.C$s = i, s.g$s = r, Net_1.Net.Call(22459, s, t => {
+        r.C$s = i, s.g$s = r, Net_1.Net.Call(24657, s, t => {
             switch (e.forEach(t => {
                     this.ServerProcessingEntities.delete(t.Target.Id)
                 }), t?.Q4n) {
@@ -412,7 +412,7 @@ let CommonConnectComponent = CommonConnectComponent_1 = class CommonConnectCompo
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrConnectorEntityNoExist:
                     break;
                 default:
-                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 29582)
+                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 25874)
             }
         })
     }
@@ -463,8 +463,8 @@ let CommonConnectComponent = CommonConnectComponent_1 = class CommonConnectCompo
     kZa(t) {
         var e = Protocol_1.Aki.Protocol.Zf_.create(),
             i = MathUtils_1.MathUtils.NumberToLong(this.ActorComp.CreatureData.GetCreatureDataId());
-        e.F4n = i, e.SDs = t, Net_1.Net.Call(20233, e, t => {
-            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 17880)
+        e.F4n = i, e.SDs = t, Net_1.Net.Call(20902, e, t => {
+            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 21037)
         })
     }
     oXa() {

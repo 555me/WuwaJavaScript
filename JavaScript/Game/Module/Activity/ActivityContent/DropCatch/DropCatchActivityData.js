@@ -46,10 +46,10 @@ class DropCatchLevelData {
 exports.DropCatchLevelData = DropCatchLevelData;
 class DropCatchActivityData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.dTf = new Map, this.e8C = 0
+        super(...arguments), this.dTf = new Map, this.qHC = 0
     }
     PhraseEx(t) {
-        t && (t = t.$Zg) && (this.e8C = 0, this.OnLevelRewardUpdateNotify(t.WZg))
+        t && (t = t.itC) && (this.qHC = 0, this.OnLevelRewardUpdateNotify(t.rtC))
     }
     GetLevelData(t) {
         return this.dTf.get(t)
@@ -70,7 +70,7 @@ class DropCatchActivityData extends ActivityData_1.ActivityBaseData {
     GetDefaultOpenCfgId() {
         var e = ConfigManager_1.ConfigManager.DropCatchConfig.GetDropCatchGameplayByActivityId(this.Id);
         if (!e || 0 === e.length) return 0;
-        if (0 !== this.e8C) return t = this.e8C, this.e8C = 0, t;
+        if (0 !== this.qHC) return t = this.qHC, this.qHC = 0, t;
         var i = e.length,
             t = e[i - 1].Id;
         let r = 0,
@@ -96,7 +96,7 @@ class DropCatchActivityData extends ActivityData_1.ActivityBaseData {
         return 0 !== r ? r : a ? o || 0 === s ? t : s : 0 !== n ? n : e[0].Id
     }
     SetPreferredOpenLevel(t) {
-        this.e8C = t
+        this.qHC = t
     }
     GetCanReceive() {
         for (const t of this.dTf.values())
@@ -116,7 +116,7 @@ class DropCatchActivityData extends ActivityData_1.ActivityBaseData {
     }
     UpdateTargetLevelData(t) {
         var e, i;
-        t && (e = t.KZg, i = this.dTf.get(e) ?? new DropCatchLevelData) && (i.ConfigId = e, i.RewardStates = t.WIf, i.UnlockTime = MathUtils_1.MathUtils.LongToNumber(t.yzs), i.HighestScore = t.SMs, this.dTf.set(e, i))
+        t && (e = t.otC, i = this.dTf.get(e) ?? new DropCatchLevelData) && (i.ConfigId = e, i.RewardStates = t.WIf, i.UnlockTime = MathUtils_1.MathUtils.LongToNumber(t.yzs), i.HighestScore = t.SMs, this.dTf.set(e, i))
     }
     GetExDataRedPointShowState() {
         return this.GetCanReceive()

@@ -33,7 +33,7 @@ class BasePlatform {
     OnCharacterEnter(t, e) {}
     RequestEnterOrLeave(t) {
         var e, r;
-        this.EntityHandle?.Valid ? (e = Protocol_1.Aki.Protocol.sRu.create(), r = this.EntityHandle.CreatureDataId, e.F4n = MathUtils_1.MathUtils.NumberToLong(r), e.phl = t, Net_1.Net.Call(15249, e, t => {})) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 31, "[BasePlatform.RequestEnterOrLeave] EntityHandle无效")
+        this.EntityHandle?.Valid ? (e = Protocol_1.Aki.Protocol.sRu.create(), r = this.EntityHandle.CreatureDataId, e.F4n = MathUtils_1.MathUtils.NumberToLong(r), e.phl = t, Net_1.Net.Call(15139, e, t => {})) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 31, "[BasePlatform.RequestEnterOrLeave] EntityHandle无效")
     }
 }
 class CharacterBasePlatform extends(exports.BasePlatform = BasePlatform) {
@@ -96,7 +96,7 @@ class SceneItemBasePlatform extends BasePlatform {
                 this.RequestEnterOrLeave(!1)
             }
             this.W$o && ((a = e?.GetComponent(245)) && (a.IsAttachToMoveSceneItem = !1), a?.IsOnVehicle || ((h = e?.GetComponent(50)) && (h.NeedRootMotionWhenAttached = !1), e?.GetComponent(3)?.Owner?.K2_DetachFromActor(1, 1, 1), o && (o.bKuroStopUpdateBasedMovement = !1)), EventSystem_1.EventSystem.EmitWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.OnChangeBasedPlatform, e, !1));
-            i = this.EntityHandle.Entity?.GetComponent(348);
+            i = this.EntityHandle.Entity?.GetComponent(349);
             i && i.OnCharacterLeave(e.Id)
         }
         return !0
@@ -114,7 +114,7 @@ class SceneItemBasePlatform extends BasePlatform {
                 this.RequestEnterOrLeave(!0)
             }
             this.W$o && ((o = s?.GetComponent(50)) && (o.NeedRootMotionWhenAttached = !0), (o = s?.GetComponent(245)) && (o.IsAttachToMoveSceneItem = !0), s?.GetComponent(3)?.Owner?.K2_AttachToActor(r?.Owner, void 0, 1, 1, 1, !0), e.bKuroStopUpdateBasedMovement = !0, EventSystem_1.EventSystem.EmitWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.OnChangeBasedPlatform, t, !0));
-            var o = this.EntityHandle?.Entity?.GetComponent(348);
+            var o = this.EntityHandle?.Entity?.GetComponent(349);
             o && o.OnCharacterStandOn(t.Id)
         }
     }

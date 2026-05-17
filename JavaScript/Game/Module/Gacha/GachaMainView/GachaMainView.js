@@ -52,7 +52,10 @@ class OperationParam {
 }
 class GachaMainView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.ljt = new Map, this.Lwl = new Map, this._jt = void 0, this.ujt = void 0, this.cjt = void 0, this.mjt = void 0, this.lqe = void 0, this.djt = void 0, this.Cjt = void 0, this.KOm = void 0, this.gjt = void 0, this.Dvt = !1, this._Ma = 0, this.TDe = void 0, this.fjt = new Queue_1.Queue, this.pjt = !1, this.E5e = e => {
+        super(...arguments), this.ljt = new Map, this.Lwl = new Map, this._jt = void 0, this.ujt = void 0, this.cjt = void 0, this.mjt = void 0, this.lqe = void 0, this.djt = void 0, this.Cjt = void 0, this.KOm = void 0, this.gjt = void 0, this.Dvt = !1, this._Ma = 0, this.TDe = void 0, this.GNp = void 0, this.fjt = new Queue_1.Queue, this.pjt = !1, this.ONp = () => {
+            var e = this.vjt;
+            e && 0 !== (e = e.GetPoolEndTimeByPoolInfo(this.Mjt)) && (e = e - TimeUtil_1.TimeUtil.GetServerTime(), e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat9(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), "Text_GachaRemainingTime_Text", e.CountDownText))
+        }, this.E5e = e => {
             "ListAni" === e && this.GetUiInturnAnimController(30).Play()
         }, this._Mo = () => {
             var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(68);
@@ -63,8 +66,8 @@ class GachaMainView extends UiTickViewBase_1.UiTickViewBase {
             var e;
             this.vjt ? 0 === this.vjt.UsePoolId ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("SelfGacha_NoDetail_Tips") : (UiManager_1.UiManager.OpenView("GachaPoolDetailView", this.vjt.GetPoolInfo(this.vjt.UsePoolId)), (e = new LogReportDefine_1.OnClickGachaOperationLogEvent).i_gacha_id = this.vjt.Id, e.i_operation_type = 3, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 34, "OnHelpBtnClick CurGachaInfo is null")
         }, this.Sjt = () => {
-            ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopViewWithTab(4, 1);
-            var e = new LogReportDefine_1.OnClickGachaOperationLogEvent;
+            var e = ConfigManager_1.ConfigManager.CommonConfig.GetGachaJumpShopTabId(),
+                e = (ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopViewWithTab(4, e), new LogReportDefine_1.OnClickGachaOperationLogEvent);
             e.i_gacha_id = this.vjt.Id, e.i_operation_type = 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)
         }, this.yjt = () => {
             var e, i, t, a = new LogReportDefine_1.GachaRecordClickLogEvent,
@@ -115,7 +118,7 @@ class GachaMainView extends UiTickViewBase_1.UiTickViewBase {
             e && (GachaController_1.GachaController.OpenGachaSelectionView(e), this.fjm())
         }, this.RefreshLeftTime = () => {
             var e = this.vjt;
-            e && 0 !== (e = e.GetPoolEndTimeByPoolInfo(this.Mjt)) && ((e = e - TimeUtil_1.TimeUtil.GetServerTime()) <= 0 ? GachaController_1.GachaController.GachaInfoRequest(!1) : (e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), "Text_GachaRemainingTime_Text", e.CountDownText), 0 < (e = e.RemainingTime) && (e = e, this.TDe = TimerSystem_1.RealTimeTimerSystem.Delay(this.RefreshLeftTime, 1e3 * e, void 0, "GachaMainView.RefreshLeftTime", !1))))
+            e && 0 !== (e = e.GetPoolEndTimeByPoolInfo(this.Mjt)) && ((e = e - TimeUtil_1.TimeUtil.GetServerTime()) <= 0 ? GachaController_1.GachaController.GachaInfoRequest(!1) : (e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat9(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), "Text_GachaRemainingTime_Text", e.CountDownText), 0 < (e = e.RemainingTime) && (e = e, this.TDe = TimerSystem_1.RealTimeTimerSystem.Delay(this.RefreshLeftTime, 1e3 * e, void 0, "GachaMainView.RefreshLeftTime", !1))))
         }, this.zHt = () => {
             this.Ljt()
         }, this.Djt = () => {
@@ -259,7 +262,8 @@ class GachaMainView extends UiTickViewBase_1.UiTickViewBase {
             [27, UE.UIText],
             [28, UE.UIText],
             [29, UE.UIScrollViewWithScrollbarComponent],
-            [30, UE.UIInturnAnimController]
+            [30, UE.UIInturnAnimController],
+            [31, UE.UIItem]
         ], this.BtnBindInfo = [
             [3, this.dpt],
             [1, this.Sjt],
@@ -267,6 +271,9 @@ class GachaMainView extends UiTickViewBase_1.UiTickViewBase {
             [2, this.Ijt],
             [18, this.Tjt]
         ]
+    }
+    OnStart() {
+        this.GNp = TimerSystem_1.TimerSystem.Forever(this.ONp, 1e3)
     }
     async OnBeforeStartAsync() {
         this.Dvt = !0, this.mjt = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(17), this.qjt), this.djt = new GachaButton_1.GachaButton(GachaDefine_1.GACHA_ONE), this.Cjt = new GachaButton_1.GachaButton(GachaDefine_1.GACHA_TEN), await Promise.all([this.djt.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()), this.Cjt.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())]), this.KOm = new ButtonItem_1.ButtonItem(this.GetItem(23)), this.KOm.SetFunction(this.Tjt), this.cjt = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(14), this.bjt), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.B6e), this._jt = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(8), this.wjt), await this.Vjt(), this._Ma = Time_1.Time.ServerTimeStamp
@@ -357,7 +364,7 @@ class GachaMainView extends UiTickViewBase_1.UiTickViewBase {
         this.TDe && (TimerSystem_1.RealTimeTimerSystem.Remove(this.TDe), this.TDe = void 0)
     }
     OnBeforeDestroy() {
-        this.lqe?.Destroy()
+        this.GNp && (TimerSystem_1.TimerSystem.Remove(this.GNp), this.GNp = void 0), this.lqe?.Destroy()
     }
     SelectGachaTagById(i) {
         var e = this.ujt.findIndex(e => e.GachaInfo.Id === i);

@@ -2,14 +2,16 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 });
-const UE = require("ue"),
+const TsAnimNotifyBase_1 = require("./TsAnimNotifyBase"),
     TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifyResetSkillTarget extends UE.KuroAnimNotify {
+class TsAnimNotifyResetSkillTarget extends TsAnimNotifyBase_1.default {
     constructor() {
         super(...arguments), this.技能目标配置 = void 0
     }
-    Constructor() {}
-    K2_Notify(e, t) {
+    Constructor() {
+        super.Constructor()
+    }
+    K2_Notify(e, s) {
         var e = e.GetOwner();
         return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent.Entity.GetComponent(45)) && (e.LockOnTargetAndSetShow(this.技能目标配置), !0)
     }

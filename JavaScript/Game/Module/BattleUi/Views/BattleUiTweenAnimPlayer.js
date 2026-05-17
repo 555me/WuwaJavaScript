@@ -5,76 +5,85 @@ Object.defineProperty(exports, "__esModule", {
 const puerts_1 = require("puerts"),
     UE = require("ue"),
     Log_1 = require("../../../../Core/Common/Log"),
+    TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
     GlobalData_1 = require("../../../GlobalData");
 class BattleUiTweenAnimPlayer {
     constructor() {
         this.TweenAnimMap = new Map, this.TweenCallbackMap = new Map, this.TweenDelegateWrapperMap = new Map, this.EOg = !1
     }
-    Clear(t = !1) {
-        t && this.StopAll(), this.TweenAnimMap.clear();
-        for (var [e, i] of this.TweenDelegateWrapperMap) e.UnregisterOnComplete(i);
+    Clear(e = !1) {
+        e && this.StopAll(), this.TweenAnimMap.clear();
+        for (var [t, i] of this.TweenDelegateWrapperMap) t.UnregisterOnComplete(i);
         this.TweenDelegateWrapperMap.clear();
-        for (var [, o] of this.TweenCallbackMap)(0, puerts_1.releaseManualReleaseDelegate)(o);
+        for (var [, s] of this.TweenCallbackMap)(0, puerts_1.releaseManualReleaseDelegate)(s);
         this.TweenCallbackMap.clear()
     }
-    InitTweenAnim(t, e, i = !1) {
-        if (e) {
-            var o = [],
-                r = e.GetOwner().K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass()),
-                s = r.Num();
-            for (let t = 0; t < s; t++) o.push(r.Get(t));
-            this.TweenAnimMap || (this.TweenAnimMap = new Map), this.TweenAnimMap.set(t, o), i && this.StopTweenAnim(t)
+    InitTweenAnim(e, t, i = !1) {
+        if (t) {
+            var s = [],
+                r = t.GetOwner().K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass()),
+                o = r.Num();
+            for (let e = 0; e < o; e++) s.push(r.Get(e));
+            this.TweenAnimMap || (this.TweenAnimMap = new Map), this.TweenAnimMap.set(e, s), i && this.StopTweenAnim(e)
         } else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "BattleUiTweenAnimPlayer.InitTweenAnim : 参数item不能为空")
     }
-    PlayTweenAnim(t) {
-        var e, i = this.TweenAnimMap.get(t);
+    PlayTweenAnim(e) {
+        var t, i = this.TweenAnimMap.get(e);
         if (i && 0 < i.length) {
-            for (const o of i) o.Play();
-            this.EOg && (e = (i = i[0]?.GetOwner())?.GetComponentByClass(UE.UIItem.StaticClass())?.GetDisplayName(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 96, `PlayTweenAnim [${i?.GetName()}][${e}][${t}]`)
+            for (const s of i) s.Play();
+            this.EOg && (t = (i = i[0]?.GetOwner())?.GetComponentByClass(UE.UIItem.StaticClass())?.GetDisplayName(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 96, `PlayTweenAnim [${i?.GetName()}][${t}][${e}]`)
         }
     }
-    StopTweenAnim(t) {
-        t = this.TweenAnimMap.get(t);
-        if (t)
-            for (const e of t) e.Stop()
+    async PlayTweenAnimAsync(e) {
+        const t = this.GetDuration(e);
+        this.PlayTweenAnim(e), await new Promise(e => {
+            TimerSystem_1.TimerSystem.Delay(() => {
+                e(!0)
+            }, 1e3 * t)
+        })
+    }
+    StopTweenAnim(e) {
+        e = this.TweenAnimMap.get(e);
+        if (e)
+            for (const t of e) t.Stop()
     }
     StopAll() {
-        for (var [, t] of this.TweenAnimMap)
-            for (const e of t) e.Stop()
+        for (var [, e] of this.TweenAnimMap)
+            for (const t of e) t.Stop()
     }
-    StopAllBut(t) {
-        for (var [e, i] of this.TweenAnimMap)
-            if (!t || !t.includes(e))
-                for (const o of i) o.Stop()
+    StopAllBut(e) {
+        for (var [t, i] of this.TweenAnimMap)
+            if (!e || !e.includes(t))
+                for (const s of i) s.Stop()
     }
-    Active(t, e) {
-        e ? this.PlayTweenAnim(t) : this.StopTweenAnim(t)
+    Active(e, t) {
+        t ? this.PlayTweenAnim(e) : this.StopTweenAnim(e)
     }
-    CheckIsPlaying(t) {
-        t = this.TweenAnimMap.get(t);
-        if (t)
-            for (const e of t)
-                if (UE.LTweenBPLibrary.IsTweening(GlobalData_1.GlobalData.World, e.GetPlayTween()?.GetTweener())) return !0;
+    CheckIsPlaying(e) {
+        e = this.TweenAnimMap.get(e);
+        if (e)
+            for (const t of e)
+                if (UE.LTweenBPLibrary.IsTweening(GlobalData_1.GlobalData.World, t.GetPlayTween()?.GetTweener())) return !0;
         return !1
     }
-    GetDuration(t) {
-        let e = 0;
-        t = this.TweenAnimMap.get(t);
-        if (t)
-            for (const i of t) e = Math.max(i.playTween?.duration ?? 0, e);
-        return e
+    GetDuration(e) {
+        let t = 0;
+        e = this.TweenAnimMap.get(e);
+        if (e)
+            for (const i of e) t = Math.max(i.playTween?.duration ?? 0, t);
+        return t
     }
-    SetTweenTimeScale(t, e) {
-        t = this.TweenAnimMap.get(t);
-        if (t)
-            for (const o of t) {
-                var i = o.GetPlayTween()?.GetTweener();
-                i && i.SetSpeed(e)
+    SetTweenTimeScale(e, t) {
+        e = this.TweenAnimMap.get(e);
+        if (e)
+            for (const s of e) {
+                var i = s.GetPlayTween()?.GetTweener();
+                i && i.SetSpeed(t)
             }
     }
-    RegisterOnComplete(t, e) {
-        var i, o = this.TweenAnimMap.get(t);
-        o && (o = o[0].GetPlayTween()) && (i = (0, puerts_1.toManualReleaseDelegate)(e), i = o.RegisterOnComplete(i), this.TweenCallbackMap.set(t, e), this.TweenDelegateWrapperMap.set(o, i))
+    RegisterOnComplete(e, t) {
+        var i, s = this.TweenAnimMap.get(e);
+        s && (s = s[0].GetPlayTween()) && (i = (0, puerts_1.toManualReleaseDelegate)(t), i = s.RegisterOnComplete(i), this.TweenCallbackMap.set(e, t), this.TweenDelegateWrapperMap.set(s, i))
     }
 }
 exports.BattleUiTweenAnimPlayer = BattleUiTweenAnimPlayer;

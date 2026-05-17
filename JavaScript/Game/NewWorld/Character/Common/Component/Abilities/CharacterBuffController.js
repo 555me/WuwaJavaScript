@@ -75,7 +75,7 @@ class BuffController extends ControllerBase_1.ControllerBase {
         }
         return f
     }
-    static MmC(e) {
+    static WCC(e) {
         var f = [e];
         for (const r of e.RelatedAttributeBuffId) {
             var t = BuffById_1.configBuffById.GetConfig(r);
@@ -86,7 +86,7 @@ class BuffController extends ControllerBase_1.ControllerBase {
     static AddBuffRef(f) {
         this.MQo.Start();
         var e, t, r = new BuffTypes_1.BuffDefinition,
-            a = (r.Id = f.Id, Info_1.Info.IsBuildShipping || (r.Desc = ""), r.StackLimitCount = f.StackLimitCount, r.FormationPolicy = f.FormationPolicy, r.StackingType = f.StackingType, r.DefaultStackCount = f.DefaultStackCount, r.StackAppendCount = f.StackAppendCount, r.Probability = f.Probability, r.DurationMagnitude = f.DurationMagnitude, r.DurationPolicy = f.DurationPolicy, r.DurationMagnitude2 = f.DurationMagnitude2, r.DurationCalculationPolicy = f.DurationCalculationPolicy, r.DurationAffectedByBulletTime = f.bDurationAffectedByBulletTime, r.Period = f.Period, r.PeriodicInhibitionPolicy = f.PeriodicInhibitionPolicy, r.ExecutePeriodicOnAdd = f.bExecutePeriodicEffectOnApplication, r.StackDurationRefreshPolicy = f.StackDurationRefreshPolicy, r.StackPeriodResetPolicy = f.StackPeriodResetPolicy, r.StackExpirationRemoveNumber = f.StackExpirationRemoveNumber, r.DenyOverflowAdd = f.bDenyOverflowApplication, r.ClearStackOnOverflow = f.bClearStackOnOverflow, f.bOnlyLocalAdd && (0 === f.GameAttributeID && 0 === f.RelatedAttributeBuffId.length && 0 === f.GrantedTags.length && 0 === f.OverflowEffects.length && 0 === f.RoutineExpirationEffects.length && 0 === f.PrematureExpirationEffects.length && 0 === f.RelatedExtraEffectBuffId.length && 0 === f.ExtraEffectID && 0 === f.BuffAction.length ? r.OnlyLocalAdd = f.bOnlyLocalAdd : CombatLog_1.CombatLog.Error("Buff", void 0, '非"纯特效"Buff，被标记为"仅本地添加"，请检查Buff配置', ["BuffId", f.Id], ["BuffDesc", f.GeDesc])), this.MmC(f));
+            a = (r.Id = f.Id, Info_1.Info.IsBuildShipping || (r.Desc = ""), r.StackLimitCount = f.StackLimitCount, r.FormationPolicy = f.FormationPolicy, r.StackingType = f.StackingType, r.DefaultStackCount = f.DefaultStackCount, r.StackAppendCount = f.StackAppendCount, r.Probability = f.Probability, r.DurationMagnitude = f.DurationMagnitude, r.DurationPolicy = f.DurationPolicy, r.DurationMagnitude2 = f.DurationMagnitude2, r.DurationCalculationPolicy = f.DurationCalculationPolicy, r.DurationAffectedByBulletTime = f.bDurationAffectedByBulletTime, r.Period = f.Period, r.PeriodicInhibitionPolicy = f.PeriodicInhibitionPolicy, r.ExecutePeriodicOnAdd = f.bExecutePeriodicEffectOnApplication, r.StackDurationRefreshPolicy = f.StackDurationRefreshPolicy, r.StackPeriodResetPolicy = f.StackPeriodResetPolicy, r.StackExpirationRemoveNumber = f.StackExpirationRemoveNumber, r.DenyOverflowAdd = f.bDenyOverflowApplication, r.ClearStackOnOverflow = f.bClearStackOnOverflow, f.bOnlyLocalAdd && (0 === f.GameAttributeID && 0 === f.RelatedAttributeBuffId.length && 0 === f.GrantedTags.length && 0 === f.OverflowEffects.length && 0 === f.RoutineExpirationEffects.length && 0 === f.PrematureExpirationEffects.length && 0 === f.RelatedExtraEffectBuffId.length && 0 === f.ExtraEffectID && 0 === f.BuffAction.length ? r.OnlyLocalAdd = f.bOnlyLocalAdd : CombatLog_1.CombatLog.Error("Buff", void 0, '非"纯特效"Buff，被标记为"仅本地添加"，请检查Buff配置', ["BuffId", f.Id], ["BuffDesc", f.GeDesc])), this.WCC(f));
         for (const d of a) d && 0 < d.GameAttributeID && r.Modifiers.push({
             AttributeId: d.GameAttributeID,
             Value1: d.ModifierMagnitude,
@@ -142,7 +142,7 @@ class BuffController extends ControllerBase_1.ControllerBase {
                                     Buffs: o.slice(1).map(e => Number(e))
                                 })
                             } catch (e) {
-                                CombatLog_1.CombatLog.ErrorWithStack("Buff", void 0, "BuffAction参数解析失败", e, ...m)
+                                CombatLog_1.CombatLog.ErrorWithStack("Buff", void 0, "BuffAction参数BuffId解析失败", e, ...m)
                             }
                             continue;
                         case 1:
@@ -169,6 +169,16 @@ class BuffController extends ControllerBase_1.ControllerBase {
                                 }).filter(e => void 0 !== e)
                             });
                             continue;
+                        case 117:
+                            try {
+                                r.BuffAction.push({
+                                    Type: s,
+                                    CustomParams: o.slice(1).map(e => Number(e))
+                                })
+                            } catch (e) {
+                                CombatLog_1.CombatLog.ErrorWithStack("Buff", void 0, "BuffAction自定义参数解析失败", e, ...m)
+                            }
+                            continue;
                         default:
                             CombatLog_1.CombatLog.Error("Buff", void 0, "BuffAction参数不合法", ...m);
                             continue
@@ -178,22 +188,22 @@ class BuffController extends ControllerBase_1.ControllerBase {
         }
         r.HasBuffEffect = this.HasBuffEffects(r.EffectInfos), r.HasBuffPeriodExecution = this.HasBuffPeriodExecutions(r.EffectInfos);
         var u = f.ReplaceBuffIds,
-            n = f.ReplaceConditions;
+            c = f.ReplaceConditions;
         if (0 < u.length)
-            if (n.length !== u.length) CombatLog_1.CombatLog.Error("Buff", void 0, "ConfigOverride配置错误：ReplaceBuffIds和ReplaceConditions长度不一致", ["BuffId", f.Id], ["ReplaceBuffIds长度", u.length], ["ReplaceConditions长度", n.length]);
+            if (c.length !== u.length) CombatLog_1.CombatLog.Error("Buff", void 0, "ConfigOverride配置错误：ReplaceBuffIds和ReplaceConditions长度不一致", ["BuffId", f.Id], ["ReplaceBuffIds长度", u.length], ["ReplaceConditions长度", c.length]);
             else {
-                var c = [];
+                var n = [];
                 for (let e = 0; e < u.length; e++) {
-                    var l = u[e],
-                        B = n[e],
-                        _ = B.split("#");
-                    _.length < 1 ? CombatLog_1.CombatLog.Error("Buff", void 0, "ConfigOverride条件字符串格式错误", ["BuffId", f.Id], ["Condition", B]) : 0 !== (_ = Number(_[0])) && c.push({
-                        OverrideConfigId: l,
+                    var B = u[e],
+                        l = c[e],
+                        _ = l.split("#");
+                    _.length < 1 ? CombatLog_1.CombatLog.Error("Buff", void 0, "ConfigOverride条件字符串格式错误", ["BuffId", f.Id], ["Condition", l]) : 0 !== (_ = Number(_[0])) && n.push({
+                        OverrideConfigId: B,
                         ConditionType: _,
-                        ConditionString: B
+                        ConditionString: l
                     })
                 }
-                r.ConfigOverrides = c
+                r.ConfigOverrides = n
             } return ModelManager_1.ModelManager.BuffModel.Add(f.Id, r), this.MQo.Stop(), r
     }
     static CreateDynamicBuffRef() {

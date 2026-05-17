@@ -19,7 +19,7 @@ class CameraSidestepController extends CameraControllerBase_1.CameraControllerBa
         return "SidestepController"
     }
     OnInit() {
-        this.SetConfigMap(1, "YawInterpSpeed"), this.SetConfigMap(2, "PitchInterpSpeed"), this.SetConfigMap(7, "PitchAccelerate"), this.SetConfigMap(5, "MaxPitch"), this.SetConfigMap(4, "MinPitch"), this.SetConfigMap(3, "PitchOffset"), this.SetConfigMap(6, "MoveDurationThreshold"), this.SetConfigMap(8, "MaxYawSpeed"), this.SetConfigMap(9, "InputRecoverArmLengthMin"), this.SetConfigMap(10, "InputRecoverArmLengthMax"), this.SetConfigMap(11, "InputRecoverArmLengthSpeedMin"), this.SetConfigMap(12, "InputRecoverArmLengthSpeedMax"), this.SetConfigMap(13, "InputRecoverArmLengthLimit"), this.SetCurveConfigMap(13, "InputRecoverArmLengthCurve")
+        this.SetConfigMap(1, "YawInterpSpeed"), this.SetConfigMap(2, "PitchInterpSpeed"), this.SetConfigMap(7, "PitchAccelerate"), this.SetConfigMap(5, "MaxPitch"), this.SetConfigMap(4, "MinPitch"), this.SetConfigMap(3, "PitchOffset"), this.SetConfigMap(6, "MoveDurationThreshold"), this.SetConfigMap(8, "MaxYawSpeed"), this.SetConfigMap(9, "InputRecoverArmLengthMin"), this.SetConfigMap(10, "InputRecoverArmLengthMax"), this.SetConfigMap(11, "InputRecoverArmLengthSpeedMin"), this.SetConfigMap(12, "InputRecoverArmLengthSpeedMax"), this.SetConfigMap(13, "InputRecoverArmLengthLimit"), this.SetCurveConfigMap(13, "InputRecoverArmLengthCurve"), this.RegisterPairConfigKey(9, 10), this.RegisterPairConfigKey(11, 12)
     }
     UpdateInternal(t) {
         !ModelManager_1.ModelManager.CameraModel.IsEnableSidestepCamera || !this.Camera.Character || ModelManager_1.ModelManager.DeadEyeModeModel.IsInDeadEyeMode || (this.Uce(t), this.Lce <= 0) || (this.Ace(t), this.Pce(t), this.xce(t))

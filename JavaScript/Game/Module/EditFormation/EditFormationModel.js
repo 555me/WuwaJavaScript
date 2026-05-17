@@ -47,7 +47,7 @@ class EditFormationModel extends ModelBase_1.ModelBase {
                 var f = g[0],
                     d = g[1],
                     u = g[2];
-                l.AddRoleData(f.Q6n, f.eI_, f.F6n, d, u, f.I8C), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 编队角色更新Notify", ["formationId", s], ["roleId", f.Q6n], ["playerId", d], ["localPlayerId", ModelManager_1.ModelManager.PlayerInfoModel.GetId()], ["multiSkillBranchIndex", f.I8C])
+                l.AddRoleData(f.Q6n, f.eI_, f.F6n, d, u, f.ajC), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 编队角色更新Notify", ["formationId", s], ["roleId", f.Q6n], ["playerId", d], ["localPlayerId", ModelManager_1.ModelManager.PlayerInfoModel.GetId()], ["multiSkillBranchIndex", f.ajC])
             }
             s === r && (this.a5t = l)
         }
@@ -168,7 +168,7 @@ class EditFormationModel extends ModelBase_1.ModelBase {
         let t = 0,
             r = 0;
         for (const e of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities()) {
-            var o = e.Entity?.GetComponent(186);
+            var o = e.Entity?.GetComponent(185);
             o && (t += o.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Lv), r++)
         }
         return r ? t / r : 0

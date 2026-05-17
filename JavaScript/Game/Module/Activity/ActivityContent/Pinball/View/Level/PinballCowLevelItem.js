@@ -13,8 +13,8 @@ class PinballCowLevelItem extends UiPanelBase_1.UiPanelBase {
             this.Pe && (e = {
                 LevelId: this.Pe.LevelId,
                 RealLevelId: this.Pe.LevelId,
-                LevelLock: this.fop(this.Pe.LevelId),
-                LevelLockTexts: this.Cop(this.Pe.LevelId),
+                LevelLock: this.Jcp(this.Pe.LevelId),
+                LevelLockTexts: this.Zcp(this.Pe.LevelId),
                 LevelScore: this.Pe.LevelScore,
                 ShowScore: !0,
                 ShowDesc: !0
@@ -31,16 +31,16 @@ class PinballCowLevelItem extends UiPanelBase_1.UiPanelBase {
             [0, this.pfm]
         ]
     }
-    fop(e) {
+    Jcp(e) {
         return 1 !== ModelManager_1.ModelManager.PinballModel.ActivityData.GetLevelLockStatus(e)
     }
-    Cop(e) {
+    Zcp(e) {
         return ModelManager_1.ModelManager.PinballModel.ActivityData.GetLevelPreConditionLockTexts(e)
     }
     Refresh(e) {
         this.Pe = e;
         var s = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(e.LevelId),
-            t = this.fop(e.LevelId),
+            t = this.Jcp(e.LevelId),
             e = 0 === e.PassStatus;
         this.GetItem(1).SetUIActive(t), this.GetItem(3).SetUIActive(e), this.SetTextureByPath(s.Icon, this.GetTexture(2))
     }

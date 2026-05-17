@@ -35,45 +35,45 @@ const UE = require("ue"),
     AUTO_REFRESH_CHAPTER_ITEMS_INTERVAL = 1e3;
 class PinballMainView extends PinballMainChildViewBase_1.PinballMainChildViewBase {
     constructor() {
-        super(...arguments), this.CNe = void 0, this.CkC = [], this.$5d = new Map, this.YMd = [], this.Sop = new Map, this.vkC = void 0, this.pkC = [], this.yGe = void 0, this.Wzu = Vector2D_1.Vector2D.Create(), this.ykC = void 0, this.Mop = void 0, this.WZC = new LguiFloatTween_1.LguiFloatTween, this.ViewMask = new UiMask_1.UiMask, this.Eop = void 0, this.KZC = 0, this.SkC = 0, this.MkC = 0, this.Be1 = 0, this.QZC = 0, this.EkC = 0, this.IkC = 0, this.XZC = !1, this.YZC = !1, this.zZC = 0, this.lgp = -1, this.ZZC = TickSystem_1.TickSystem.InvalidId, this.mdp = 0, this.Mpp = 0, this.Iop = "", this.eep = i => {
-            this.Mpp += i, this.Mpp >= AUTO_REFRESH_CHAPTER_ITEMS_INTERVAL && (this.Mpp = 0, this.Epp()), !this.XZC || this.pkC.length <= 0 || this.gdp(i)
-        }, this.tep = () => {
-            this.YZC = !0, this.ViewMask.SetMask("PinballMainScrollMoveTween", !0)
-        }, this.iep = i => {
-            this.zZC = i, this.YZC && this.rep(i), this.TkC(this.zZC)
-        }, this.oep = () => {
-            this.YZC = !1, this.ViewMask.SetMask("PinballMainScrollMoveTween", !1), this.XZC = !0, this.Eop?.()
+        super(...arguments), this.CNe = void 0, this.qNC = [], this.$5d = new Map, this.YMd = [], this.idp = new Map, this.GNC = void 0, this.ONC = [], this.yGe = void 0, this.Wzu = Vector2D_1.Vector2D.Create(), this.FNC = void 0, this.rdp = void 0, this.Ehp = new LguiFloatTween_1.LguiFloatTween, this.ViewMask = new UiMask_1.UiMask, this.odp = void 0, this.Ihp = 0, this.NNC = 0, this.VNC = 0, this.Be1 = 0, this.Thp = 0, this.HNC = 0, this.jNC = 0, this.Rhp = !1, this.Lhp = !1, this.bhp = 0, this.Hkp = -1, this.Php = TickSystem_1.TickSystem.InvalidId, this.PPp = 0, this.lHp = 0, this.ndp = "", this.Ahp = i => {
+            this.lHp += i, this.lHp >= AUTO_REFRESH_CHAPTER_ITEMS_INTERVAL && (this.lHp = 0, this._Hp()), !this.Rhp || this.ONC.length <= 0 || this.APp(i)
+        }, this.Uhp = () => {
+            this.Lhp = !0, this.ViewMask.SetMask("PinballMainScrollMoveTween", !0)
+        }, this.Dhp = i => {
+            this.bhp = i, this.Lhp && this.xhp(i), this.$NC(this.bhp)
+        }, this.Bhp = () => {
+            this.Lhp = !1, this.ViewMask.SetMask("PinballMainScrollMoveTween", !1), this.Rhp = !0, this.odp?.()
         }, this.Ga_ = i => {
             var t;
-            !i || !this.ykC || this.pkC.length <= 0 || Info_1.Info.IsInGamepad() || (t = this.GetScrollViewWithScrollbar(0)) && (t = 1 - MathUtils_1.MathUtils.Clamp(t.Horizontal ? i.X : i.Y, 0, 1), this.zZC = t, this.TkC(t))
-        }, this.RkC = () => {
+            !i || !this.FNC || this.ONC.length <= 0 || Info_1.Info.IsInGamepad() || (t = this.GetScrollViewWithScrollbar(0)) && (t = 1 - MathUtils_1.MathUtils.Clamp(t.Horizontal ? i.X : i.Y, 0, 1), this.bhp = t, this.$NC(t))
+        }, this.WNC = () => {
             UiManager_1.UiManager.OpenView("PinballPermanentRewardView", this.CNe)
-        }, this.LkC = () => {
+        }, this.KNC = () => {
             UiManager_1.UiManager.OpenView("PinballLimitedRewardView", this.CNe)
         }, this.X5d = () => {
             UiManager_1.UiManager.OpenView("PinballShopView")
-        }, this.bkC = () => {
+        }, this.QNC = () => {
             UiManager_1.UiManager.OpenView("PinballRoleView")
-        }, this.DkC = i => {
+        }, this.JNC = i => {
             var [t, s] = this.CNe.GetPermanentTaskProgress();
             i?.SetText(t + "/" + s)
-        }, this.UkC = i => {
+        }, this.ZNC = i => {
             var [t, s] = this.CNe.GetTimeLimitTaskProgress();
             i?.SetText(t + "/" + s)
-        }, this.GJC = () => this.CNe.GetPermanentTaskList().some(i => i.IsUnclaimed), this.OJC = () => !!this.CNe.CheckIfInRewardTime() && this.CNe.GetTimeLimitTaskList().some(i => i.IsUnclaimed), this.Ipp = () => this.CNe?.CheckIfInRewardTime() ?? !1, this.Ogp = () => this.CNe?.IsShopEntranceHasRedDot() ?? !1, this.xkC = (i, t) => {
+        }, this.Psp = () => this.CNe.GetPermanentTaskList().some(i => i.IsUnclaimed), this.Asp = () => !!this.CNe.CheckIfInRewardTime() && this.CNe.GetTimeLimitTaskList().some(i => i.IsUnclaimed), this.uHp = () => this.CNe?.CheckIfInRewardTime() ?? !1, this.U2p = () => this.CNe?.IsShopEntranceHasRedDot() ?? !1, this.e3C = (i, t) => {
             this.CNe?.CheckToSetChapterRedDotAsRead(i.ChapterId), this.ViewModel.SetLevelDataList(t), this.ViewModel.SetChapterData(i), this.OpenChildView("PinballLevelView")
-        }, this.BkC = (i, t) => {
+        }, this.t3C = (i, t) => {
             this.CNe?.CheckToSetChapterRedDotAsRead(i.ChapterId), this.ViewModel.SetLevelDataList(t), this.ViewModel.SetChapterData(i), this.OpenChildView("PinballTowerLevelView")
-        }, this.nep = (i, t, s) => {
-            Info_1.Info.IsInGamepad() && this.ugp(s), this.Iop !== i && (this.ViewModel.ChangePlanetTexture?.(i), this.ViewModel.ChangePlanetMaskTexture?.(t), this.ViewModel.ChangePlanetSwitchTexture?.(i), this.PlayRootSequence("Switch"), this.Iop = i)
-        }, this.kkC = () => {
+        }, this.khp = (i, t, s) => {
+            Info_1.Info.IsInGamepad() && this.$kp(s), this.ndp !== i && (this.ViewModel.ChangePlanetTexture?.(i), this.ViewModel.ChangePlanetMaskTexture?.(t), this.ViewModel.ChangePlanetSwitchTexture?.(i), this.PlayRootSequence("Switch"), this.ndp = i)
+        }, this.i3C = () => {
             this.OpenChildView("PinballDailyLevelView")
-        }, this.Rop = () => {
-            this.fep(this.zZC, 1, CHAPTER_INITIAL_SCROLL_TWEEN_DURATION, () => {
-                Info_1.Info.IsInGamepad() && (i = this.vkC.GetChapterButtonUiItem()) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(i);
+        }, this.adp = () => {
+            this.Whp(this.bhp, 1, CHAPTER_INITIAL_SCROLL_TWEEN_DURATION, () => {
+                Info_1.Info.IsInGamepad() && (i = this.GNC.GetChapterButtonUiItem()) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(i);
                 var i = this.CNe.GetTowerChapterData(),
                     t = i.LevelIds.map(i => this.CNe.GetLevelData(i));
-                this.ViewModel.SetLevelDataList(t), this.ViewModel.SetChapterData(i), this.CNe?.CheckToSetChapterRedDotAsRead(i.ChapterId), this.OpenChildView("PinballTowerLevelView")
+                this.ViewModel.SetLevelDataList(t), this.ViewModel.SetChapterData(i), this.OpenChildView("PinballTowerLevelView")
             })
         }, this.plo = () => {
             this.BackToLastView()
@@ -95,8 +95,8 @@ class PinballMainView extends PinballMainChildViewBase_1.PinballMainChildViewBas
             [12, UE.UIButtonComponent],
             [13, UE.UIText]
         ], this.BtnBindInfo = [
-            [7, this.kkC],
-            [12, this.Rop]
+            [7, this.i3C],
+            [12, this.adp]
         ]
     }
     async OnBeforeStartAsync() {
@@ -104,94 +104,94 @@ class PinballMainView extends PinballMainChildViewBase_1.PinballMainChildViewBas
         var i = this.GetScrollViewWithScrollbar(0),
             t = i.Content?.GetUIItem(),
             s = (this.yGe = t).GetWidth(),
-            t = (this.SkC = s, this.MkC = t.GetHeight(), this.Be1 = i.GetViewport().GetUIItem().GetWidth(), this.KZC = i.GetViewport().GetUIItem().GetStretchLeft(), this.QZC = s + this.KZC, this.EkC = -this.KZC, this.IkC = this.MkC / 2, await this.Ykl(), await Promise.all([this.$Vd(), this.qkC()]), this._KC(), this.aep(), this.TkC(0), i.OnScrollValueChange.Bind(this.Ga_), this.hep(), i.Content.GetComponentByClass(UE.UIInturnAnimController.StaticClass()));
-        this.Mop = t
+            t = (this.NNC = s, this.VNC = t.GetHeight(), this.Be1 = i.GetViewport().GetUIItem().GetWidth(), this.Ihp = i.GetViewport().GetUIItem().GetStretchLeft(), this.Thp = s + this.Ihp, this.HNC = -this.Ihp, this.jNC = this.VNC / 2, await this.Ykl(), await Promise.all([this.$Vd(), this.r3C()]), this.EZC(), this.qhp(), this.$NC(0), i.OnScrollValueChange.Bind(this.Ga_), this.Ghp(), i.Content.GetComponentByClass(UE.UIInturnAnimController.StaticClass()));
+        this.rdp = t
     }
     OnBeforeShow() {
-        this.lgp = -1, this.zNC(), this.OkC(), this.fFm(), this.lep(), this.Mop?.Play(), this._ep()
+        this.Hkp = -1, this.P6C(), this.o3C(), this.fFm(), this.Ohp(), this.rdp?.Play(), this.Fhp()
     }
     OnBeforeHide() {
-        this.uep(), this.WZC.KillTween()
+        this.Nhp(), this.Ehp.KillTween()
     }
     OnBeforeDestroy() {
-        this.cep(), this.WZC.Destroy();
+        this.Vhp(), this.Ehp.Destroy();
         for (const i of this.$5d.values()) i.Clear();
-        this.$5d.clear(), this.CkC = []
+        this.$5d.clear(), this.qNC = []
     }
     HVd() {
         var i, t, s, e;
-        0 < this.CkC.length || (this.CkC = [], i = {
+        0 < this.qNC.length || (this.qNC = [], i = {
             Type: 3,
             UiRegisterId: 3,
-            OnClickCallback: this.RkC,
-            SetTextCallback: this.DkC,
-            ShowRedDot: this.GJC
+            OnClickCallback: this.WNC,
+            SetTextCallback: this.JNC,
+            ShowRedDot: this.Psp
         }, t = {
             Type: 4,
             UiRegisterId: 4,
-            OnClickCallback: this.LkC,
-            SetTextCallback: this.UkC,
-            ShowRedDot: this.OJC,
-            ShowCallback: this.Ipp
+            OnClickCallback: this.KNC,
+            SetTextCallback: this.ZNC,
+            ShowRedDot: this.Asp,
+            ShowCallback: this.uHp
         }, s = {
             FunctionId: 10153,
             Type: 1,
             UiRegisterId: 5,
             OnClickCallback: this.X5d,
-            ShowRedDot: this.Ogp
+            ShowRedDot: this.U2p
         }, e = {
             FunctionId: 10152,
             Type: 2,
             UiRegisterId: 6,
-            OnClickCallback: this.bkC,
+            OnClickCallback: this.QNC,
             RedDotName: "RedDotPinballRoleFunction"
-        }, this.CkC.push(i), this.CkC.push(t), this.CkC.push(s), this.CkC.push(e))
+        }, this.qNC.push(i), this.qNC.push(t), this.qNC.push(s), this.qNC.push(e))
     }
     async Ykl() {
         const t = new CustomPromise_1.CustomPromise;
         var i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("PinballChapterScrollCurve");
         ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.CurveFloat, i => {
-            this.ykC = i, t.SetResult(i)
+            this.FNC = i, t.SetResult(i)
         }), await t.Promise
     }
     async $Vd() {
         var i, t = [];
-        for (const s of this.CkC) this.$5d.has(s.Type) || ((i = new PinballMainButtonItem_1.PinballMainButtonItem).SetConfigData(s), this.$5d.set(s.Type, i), t.push(i.CreateThenShowByActorAsync(this.GetItem(s.UiRegisterId).GetOwner())));
+        for (const s of this.qNC) this.$5d.has(s.Type) || ((i = new PinballMainButtonItem_1.PinballMainButtonItem).SetConfigData(s), this.$5d.set(s.Type, i), t.push(i.CreateThenShowByActorAsync(this.GetItem(s.UiRegisterId).GetOwner())));
         await Promise.all(t)
     }
-    GkC(i = !1) {
+    n3C(i = !1) {
         var i = i ? this.GetItem(2) : this.GetItem(1),
             t = this.GetScrollViewWithScrollbar(0).Content.GetUIItem();
         return LguiUtil_1.LguiUtil.CopyItem(i, t)
     }
-    async qkC() {
+    async r3C() {
         var i = [],
             t = this.CNe.GetMainChapterList();
         let s = 0;
         for (; s < t.length; s++) {
-            var e = this.GkC(),
-                h = (this.pkC.push(e), new PinballMainChapterItem_1.PinballMainChapterItem);
-            h.OnClickChapterBack = this.xkC, h.OnPointerEnterChapterBack = this.nep, i.push(h.CreateThenShowByActorAsync(e.GetOwner())), this.YMd.push(h)
+            var e = this.n3C(),
+                h = (this.ONC.push(e), new PinballMainChapterItem_1.PinballMainChapterItem);
+            h.OnClickChapterBack = this.e3C, h.OnPointerEnterChapterBack = this.khp, i.push(h.CreateThenShowByActorAsync(e.GetOwner())), this.YMd.push(h)
         }
-        var r = this.GkC(!0),
-            a = (this.pkC.push(r), new PinballTowerChapterItem_1.PinballTowerChapterItem);
-        a.OnClickTowerBack = this.BkC, a.OnPointerEnterChapterBack = this.nep, i.push(a.CreateThenShowByActorAsync(r.GetOwner())), this.vkC = a, await Promise.all(i)
+        var r = this.n3C(!0),
+            a = (this.ONC.push(r), new PinballTowerChapterItem_1.PinballTowerChapterItem);
+        a.OnClickTowerBack = this.t3C, a.OnPointerEnterChapterBack = this.khp, i.push(a.CreateThenShowByActorAsync(r.GetOwner())), this.GNC = a, await Promise.all(i)
     }
-    FkC(i, t, s, e = 0, h = 0) {
+    s3C(i, t, s, e = 0, h = 0) {
         var s = s - 1,
             r = (CHAPTER_CURVE_PROGRESS_MAX - CHAPTER_CURVE_PROGRESS_MIN) / s,
-            a = this.EkC + ITEM_OFFSET_X,
+            a = this.HNC + ITEM_OFFSET_X,
             e = CHAPTER_CURVE_PROGRESS_MIN + (t - e) * r,
             t = e + (0 < s && t === s ? r * (CHAPTER_LAST_ITEM_X_GAP_RATIO - 1) : 0),
-            s = this.ykC.GetFloatValue(e),
-            r = a + t * this.QZC * CHAPTER_ITEM_X_SPACING_SCALE - h,
-            e = this.MkC * s - this.IkC - ITEM_OFFSET_Y;
+            s = this.FNC.GetFloatValue(e),
+            r = a + t * this.Thp * CHAPTER_ITEM_X_SPACING_SCALE - h,
+            e = this.VNC * s - this.jNC - ITEM_OFFSET_Y;
         this.Wzu.Set(r, e), i.SetAnchorOffset(this.Wzu.ToUeVector2D())
     }
-    zNC() {
+    P6C() {
         this.ViewModel && (this.ViewModel.SetViewTitle?.("Pinball_Main_Ttile"), this.ViewModel.SetViewHelpId?.(PinballDefine_1.PINBALL_MAIN_LEVEL_HELP), this.ViewModel.SetOverrideCloseFunc(this.plo))
     }
-    Epp() {
+    _Hp() {
         var i = this.$5d.get(4);
         i?.SetButtonState(), i?.SetProgressText(), i?.SetRedDot()
     }
@@ -202,22 +202,22 @@ class PinballMainView extends PinballMainChildViewBase_1.PinballMainChildViewBas
             i = (this.GetItem(11).SetUIActive(i), this.GetItem(9).SetUIActive(!1), this.GetText(10).SetUIActive(!1), this.CNe.GetDailyChapterData());
         i && (i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballChapterConfigById(i.ChapterId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), i.Name))
     }
-    _KC() {
+    EZC() {
         for (const i of this.$5d.values()) i.BindRedDot()
     }
-    OkC() {
-        this.Sop.clear();
+    o3C() {
+        this.idp.clear();
         var t = this.CNe.GetMainChapterList();
         for (let i = 0; i < t.length; i++) {
             var s = t[i],
                 e = this.YMd[i],
                 h = this.CNe.IsNewChapterUnlocked(s.ChapterId);
-            e.Refresh(s, h), h && this.Sop.set(e, s)
+            e.Refresh(s, h), h && this.idp.set(e, s)
         }
         var r = this.CNe.GetTowerChapterData();
         if (r) {
             var a = this.CNe.IsNewChapterUnlocked(r.ChapterId);
-            this.vkC.Refresh(r, a), a && this.Sop.set(this.vkC, r);
+            this.GNC.Refresh(r, a), a && this.idp.set(this.GNC, r);
             let i = !1;
             if (1 === this.CNe.GetChapterLockStatus(r.ChapterId))
                 for (const l of r.LevelIds) {
@@ -231,41 +231,41 @@ class PinballMainView extends PinballMainChildViewBase_1.PinballMainChildViewBas
             this.GetButton(12).RootUIComp.SetUIActive(i), i && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "PinballNewTowerLevelBtn")
         }
     }
-    lep() {
-        if (!(this.XZC || this.pkC.length <= 0) && this.GetScrollViewWithScrollbar(0)) {
-            const s = this.dep();
-            var i = this.mep(s),
-                t = this.gep();
-            this.zZC = t, this.rep(t), this.TkC(t), this.fep(t, i, CHAPTER_INITIAL_SCROLL_TWEEN_DURATION, () => {
+    Ohp() {
+        if (!(this.Rhp || this.ONC.length <= 0) && this.GetScrollViewWithScrollbar(0)) {
+            const s = this.Hhp();
+            var i = this.jhp(s),
+                t = this.$hp();
+            this.bhp = t, this.xhp(t), this.$NC(t), this.Whp(t, i, CHAPTER_INITIAL_SCROLL_TWEEN_DURATION, () => {
                 var i;
-                Info_1.Info.IsInGamepad() && (i = (s === this.pkC.length - 1 ? this.vkC : this.YMd[s]).GetChapterButtonUiItem()) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(i), this.fdp()
+                Info_1.Info.IsInGamepad() && (i = (s === this.ONC.length - 1 ? this.GNC : this.YMd[s]).GetChapterButtonUiItem()) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(i), this.UPp()
             })
         }
     }
-    fdp() {
-        if (!(this.Sop.size <= 0)) {
+    UPp() {
+        if (!(this.idp.size <= 0)) {
             const s = [];
-            this.Sop.forEach((i, t) => {
+            this.idp.forEach((i, t) => {
                 t.Refresh(i), s.push(t.PlayUnlockTweenAsync())
             }), Promise.all(s)
         }
     }
-    hep() {
-        this.ZZC = TickSystem_1.TickSystem.Add(this.eep, "PinballMainViewChapterScroll", 0, !0, void 0, !0).Id
+    Ghp() {
+        this.Php = TickSystem_1.TickSystem.Add(this.Ahp, "PinballMainViewChapterScroll", 0, !0, void 0, !0).Id
     }
-    _ep() {
-        this.ZZC !== TickSystem_1.TickSystem.InvalidId && TickSystem_1.TickSystem.Resume(this.ZZC)
+    Fhp() {
+        this.Php !== TickSystem_1.TickSystem.InvalidId && TickSystem_1.TickSystem.Resume(this.Php)
     }
-    uep() {
-        this.ZZC !== TickSystem_1.TickSystem.InvalidId && TickSystem_1.TickSystem.Pause(this.ZZC)
+    Nhp() {
+        this.Php !== TickSystem_1.TickSystem.InvalidId && TickSystem_1.TickSystem.Pause(this.Php)
     }
-    cep() {
-        this.ZZC !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.ZZC), this.ZZC = TickSystem_1.TickSystem.InvalidId)
+    Vhp() {
+        this.Php !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.Php), this.Php = TickSystem_1.TickSystem.InvalidId)
     }
-    gdp(i) {
-        this.mdp += i, this.mdp >= AUTO_REFRESH_CHAPTER_ITEMS_INTERVAL && (this.mdp = 0, this.OkC(), this.fdp())
+    APp(i) {
+        this.PPp += i, this.PPp >= AUTO_REFRESH_CHAPTER_ITEMS_INTERVAL && (this.PPp = 0, this.o3C(), this.UPp())
     }
-    dep() {
+    Hhp() {
         var i, t = this.CNe.GetMainChapterList(),
             s = this.CNe;
         let e = 0,
@@ -275,57 +275,57 @@ class PinballMainView extends PinballMainChildViewBase_1.PinballMainChildViewBas
             var r = s.IsChapterPassed(t[i].ChapterId);
             r || (h = !1)
         }
-        return e = h && (i = s.GetTowerChapterData(), 1 === s.GetChapterLockStatus(i.ChapterId)) ? this.pkC.length - 1 : e
+        return e = h && (i = s.GetTowerChapterData(), 1 === s.GetChapterLockStatus(i.ChapterId)) ? this.ONC.length - 1 : e
     }
-    gep() {
-        var i, t, s, e = this.pkC.length - 1;
-        return e <= 0 ? 0 : (i = this.Cep(e), t = this.EkC + ITEM_OFFSET_X, s = (s = this.pkC[0]) ? s.GetWidth() / 2 : 0, -e * ((this.Be1 / 2 + s - t) / (this.QZC * CHAPTER_ITEM_X_SPACING_SCALE)) / i)
+    $hp() {
+        var i, t, s, e = this.ONC.length - 1;
+        return e <= 0 ? 0 : (i = this.Khp(e), t = this.HNC + ITEM_OFFSET_X, s = (s = this.ONC[0]) ? s.GetWidth() / 2 : 0, -e * ((this.Be1 / 2 + s - t) / (this.Thp * CHAPTER_ITEM_X_SPACING_SCALE)) / i)
     }
-    mep(i) {
-        var t = this.pkC.length - 1,
-            i = i - t * (-(this.EkC + ITEM_OFFSET_X) / (this.QZC * CHAPTER_ITEM_X_SPACING_SCALE)),
-            t = this.Cep(t);
+    jhp(i) {
+        var t = this.ONC.length - 1,
+            i = i - t * (-(this.HNC + ITEM_OFFSET_X) / (this.Thp * CHAPTER_ITEM_X_SPACING_SCALE)),
+            t = this.Khp(t);
         return MathUtils_1.MathUtils.Clamp(i / t, 0, 1)
     }
-    Cep(i) {
+    Khp(i) {
         var t = (CHAPTER_CURVE_PROGRESS_MAX - CHAPTER_CURVE_PROGRESS_MIN) / i,
-            s = this.EkC + ITEM_OFFSET_X,
-            e = this.QZC * CHAPTER_ITEM_X_SPACING_SCALE,
-            h = this.pkC[this.pkC.length - 1].GetWidth() / 2,
-            r = Math.max(0, (this.SkC - this.Be1) / 2),
+            s = this.HNC + ITEM_OFFSET_X,
+            e = this.Thp * CHAPTER_ITEM_X_SPACING_SCALE,
+            h = this.ONC[this.ONC.length - 1].GetWidth() / 2,
+            r = Math.max(0, (this.NNC - this.Be1) / 2),
             h = (this.Be1 / 2 - h + CHAPTER_LAST_ITEM_RIGHT_MARGIN + r - s) / e,
             r = i - (MathUtils_1.MathUtils.Clamp(h, CHAPTER_CURVE_PROGRESS_MIN, 1) - (0 < i ? t * (CHAPTER_LAST_ITEM_X_GAP_RATIO - 1) : 0) - CHAPTER_CURVE_PROGRESS_MIN) / t;
         return MathUtils_1.MathUtils.Clamp(r, 0, i)
     }
-    fep(i, t, s, e) {
-        this.WZC.PlayTween(i, t, s), this.Eop = e
+    Whp(i, t, s, e) {
+        this.Ehp.PlayTween(i, t, s), this.odp = e
     }
-    aep() {
-        this.WZC.BindStartTween(this.tep), this.WZC.BindUpdateTween(this.iep), this.WZC.BindCompleteTween(this.oep)
+    qhp() {
+        this.Ehp.BindStartTween(this.Uhp), this.Ehp.BindUpdateTween(this.Dhp), this.Ehp.BindCompleteTween(this.Bhp)
     }
-    rep(i) {
+    xhp(i) {
         var t = this.GetScrollViewWithScrollbar(0);
         t && (i = MathUtils_1.MathUtils.Clamp(i, 0, 1), i = t.Horizontal ? 1 - i : i, t.SetScrollProgress(i))
     }
-    TkC(i) {
-        var t = this.pkC.length - 1,
-            t = this.Cep(t),
+    $NC(i) {
+        var t = this.ONC.length - 1,
+            t = this.Khp(t),
             s = i * Math.max(t, 0),
             e = this.yGe.GetAnchorOffsetX();
-        for (let i = 0; i < this.pkC.length; i++) {
-            var h = this.pkC[i];
-            this.FkC(h, i, this.pkC.length, s, e)
+        for (let i = 0; i < this.ONC.length; i++) {
+            var h = this.ONC[i];
+            this.s3C(h, i, this.ONC.length, s, e)
         }
     }
-    ugp(i) {
-        this.XZC && this.CNe && ((i = this.cgp(i)) < 0 || i === this.lgp || (this.lgp = i, i = this.mep(i), this.fep(this.zZC, i, CHAPTER_GAMEPAD_SCROLL_TWEEN_DURATION)))
+    $kp(i) {
+        this.Rhp && this.CNe && ((i = this.Wkp(i)) < 0 || i === this.Hkp || (this.Hkp = i, i = this.jhp(i), this.Whp(this.bhp, i, CHAPTER_GAMEPAD_SCROLL_TWEEN_DURATION)))
     }
-    cgp(t) {
+    Wkp(t) {
         var s = this.CNe.GetMainChapterList();
         for (let i = 0; i < s.length; i++)
             if (s[i].ChapterId === t) return i;
         var i = this.CNe.GetTowerChapterData();
-        return i && i.ChapterId === t ? this.pkC.length - 1 : -1
+        return i && i.ChapterId === t ? this.ONC.length - 1 : -1
     }
     GetGuideUiItemAndUiItemForShowEx(i) {
         if ("ChapterBtn" === i[0] && !(i.length < 2)) return i = Number.parseInt(i[1], 10), !(Number.isNaN(i) || i < 0 || i >= this.YMd.length) && (i = this.YMd[i]?.GetChapterButtonUiItem()) ? [i, i] : void 0

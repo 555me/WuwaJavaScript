@@ -15,12 +15,12 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     KeepFollowingMoveLogic_1 = require("./KeepFollowingMoveLogic"),
     MoveToLocationLogic_1 = require("./MoveToLocationLogic");
 class MoveToLocationController {
-    constructor(o) {
-        this.Y2l = new Queue_1.Queue, this.u6u = void 0, this.c6u = void 0, this.d6u = void 0, this.Jh = void 0, this.Hte = void 0, this.mBe = void 0, this.PushMoveInfo = () => {
-            var o = Protocol_1.Aki.Protocol.ecs.create(),
-                t = Protocol_1.Aki.Protocol.Zks.create();
-            t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), t.P5n = this.Hte.ActorLocationProxy, t.g8n = void 0, o.iVn = [t], Net_1.Net.Send(25287, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "向服务器同步NPC位置", ["EntityId", this.Jh.Id], ["PbDataId", this.Hte?.CreatureData.GetPbDataId()], ["X", t.P5n.X], ["Y", t.P5n.Y], ["Z", t.P5n.Z])
-        }, this.Jh = o, this.Hte = o.GetComponent(3), this.mBe = o.GetComponent(113)
+    constructor(t) {
+        this.Y2l = new Queue_1.Queue, this.u6u = void 0, this.c6u = void 0, this.d6u = void 0, this.Jh = void 0, this.Hte = void 0, this.mBe = void 0, this.uWp = 0, this.cWp = 0, this.dWp = 0, this.PushMoveInfo = () => {
+            var t = Protocol_1.Aki.Protocol.ecs.create(),
+                o = Protocol_1.Aki.Protocol.Zks.create();
+            o.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), o.P5n = this.Hte.ActorLocationProxy, o.g8n = void 0, t.iVn = [o], Net_1.Net.Send(27928, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "向服务器同步NPC位置", ["EntityId", this.Jh.Id], ["PbDataId", this.Hte?.CreatureData.GetPbDataId()], ["X", o.P5n.X], ["Y", o.P5n.Y], ["Z", o.P5n.Z])
+        }, this.Jh = t, this.Hte = t.GetComponent(3), this.mBe = t.GetComponent(113)
     }
     get oqn() {
         return this.c6u || (this.c6u = new BaseMoveCharacter_1.BaseMoveCharacter, this.c6u.Init(this.Hte.Entity)), this.c6u
@@ -31,92 +31,137 @@ class MoveToLocationController {
     get m6u() {
         return this.d6u || (this.d6u = new KeepFollowingMoveLogic_1.KeepFollowingMoveLogic, this.d6u.Init(this.Hte.Entity)), this.d6u
     }
-    UpdateMove(o) {
-        this.oqn?.IsRunning ? this.oqn?.UpdateMove(o) : void 0 !== this.rqn?.GetCurrentMoveToLocation() ? this.rqn?.UpdateMove(o) : this.m6u.IsMoving() && this.m6u.UpdateMove(o)
+    UpdateMove(t) {
+        this.oqn?.IsRunning ? this.oqn?.UpdateMove(t) : void 0 !== this.rqn?.GetCurrentMoveToLocation() ? this.rqn?.UpdateMove(t) : this.m6u.IsMoving() && this.m6u.UpdateMove(t)
     }
     IsMoving() {
         return this.m6u.IsMoving() || (this.oqn?.IsRunning ?? !1) || void 0 !== this.rqn?.GetCurrentMoveToLocation()
     }
-    MoveEnd(o) {
-        this.oqn?.IsRunning && this.oqn.MoveEnd(o), void 0 !== this.rqn?.GetCurrentMoveToLocation() && this.rqn.MoveEnd(o), this.m6u.IsMoving() && this.m6u.MoveEnd(o)
+    MoveEnd(t) {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[MoveHandle] MoveEnd", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()], ["EntityId", this.Jh?.Id], ["HandleId", this.cWp], ["MoveKind", this.mWp(this.dWp)], ["Result", t]), this.oqn?.IsRunning && this.oqn.MoveEnd(t), void 0 !== this.rqn?.GetCurrentMoveToLocation() && this.rqn.MoveEnd(t), this.m6u.IsMoving() && this.m6u.MoveEnd(t), this.gWp("MoveEnd")
     }
     StopMove() {
-        this.oqn?.IsRunning && this.oqn.StopMove(), void 0 !== this.rqn?.GetCurrentMoveToLocation() && this.rqn.StopMove(), this.m6u.IsMoving() && this.m6u.StopMove()
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[MoveHandle] StopMove", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()], ["EntityId", this.Jh?.Id], ["HandleId", this.cWp], ["MoveKind", this.mWp(this.dWp)], ["IsMovingAlongPath", this.oqn?.IsRunning ?? !1], ["IsMovingToLocation", void 0 !== this.rqn?.GetCurrentMoveToLocation()], ["IsKeepFollowing", this.m6u.IsMoving()]), this.oqn?.IsRunning && this.oqn.StopMove(), void 0 !== this.rqn?.GetCurrentMoveToLocation() && this.rqn.StopMove(), this.m6u.IsMoving() && this.m6u.StopMove(), this.gWp("StopMove")
     }
     Dispose() {
-        this.oqn?.Dispose(), this.rqn?.Dispose(), this.m6u?.Dispose()
+        this.oqn?.Dispose(), this.rqn?.Dispose(), this.m6u?.Dispose(), this.gWp("Dispose")
     }
     GetCurrentToLocation() {
         return this.oqn?.IsRunning ? this.oqn.CurrentToLocation : void 0 !== this.rqn?.GetLastMoveToLocation() ? this.rqn.GetLastMoveToLocation() : void 0
     }
-    GetFollowingPosition(o, t) {
-        this.m6u?.GetTargetFollowingPosition(o, t)
+    GetFollowingPosition(t, o) {
+        this.m6u?.GetTargetFollowingPosition(t, o)
     }
-    StartKeepFollowingWithDataAsset(o, t, i, e = !1, r, s = void 0) {
-        this.m6u.StartKeepFollowingWithDataAsset(o, t, i, e, r, s)
+    fWp(t) {
+        var o = this.cWp,
+            i = this.dWp;
+        return this.uWp += 1, this.cWp = this.uWp, this.dWp = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[MoveHandle] CreateMoveHandle", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()], ["EntityId", this.Jh?.Id], ["OldHandleId", o], ["oldMoveKind", this.mWp(i)], ["HandleId", this.cWp], ["MoveKind", this.mWp(this.dWp)]), this.cWp
     }
-    StartKeepFollowingWithDataAssetPath(o, t, i, e = !1, r, s = void 0) {
-        this.m6u.StartKeepFollowingWithDataAssetPath(o, t, i, e, r, s)
+    GetCurrentMoveHandleId() {
+        return this.cWp
     }
-    StartSplineKeepFollowingWithDataAssetPath(o, t, i, e) {
-        this.m6u.StartKeepFollowingWithDataAssetPath(o, t, void 0, void 0, e), this.m6u.SetSplineDistanceParam(i)
+    StopMoveByHandleId(t) {
+        return t <= 0 ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[MoveHandle] StopMoveByHandleId invalid", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()], ["EntityId", this.Jh?.Id], ["InputHandleId", t], ["HandleId", this.cWp], ["MoveKind", this.mWp(this.dWp)]), !1) : this.cWp !== t ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[MoveHandle] StopMoveByHandleId ignored", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()], ["EntityId", this.Jh?.Id], ["InputHandleId", t], ["HandleId", this.cWp], ["MoveKind", this.mWp(this.dWp)]), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[MoveHandle] StopMoveByHandleId matched", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()], ["EntityId", this.Jh?.Id], ["InputHandleId", t], ["HandleId", this.cWp], ["MoveKind", this.mWp(this.dWp)]), this.StopMove(), !0)
+    }
+    gWp(t) {
+        0 !== this.cWp && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[MoveHandle] ClearCurrentMoveHandle", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()], ["EntityId", this.Jh?.Id], ["Reason", t], ["HandleId", this.cWp], ["MoveKind", this.mWp(this.dWp)]), this.cWp = 0, this.dWp = 0)
+    }
+    StartKeepFollowingWithDataAsset(t, o, i, e = !1, s, n = void 0) {
+        var r = this.fWp(4);
+        return this.m6u.StartKeepFollowingWithDataAsset(t, o, i, e, s, n), r
+    }
+    StartKeepFollowingWithDataAssetPath(t, o, i, e = !1, s, n = void 0) {
+        var r = this.fWp(4);
+        return this.m6u.StartKeepFollowingWithDataAssetPath(t, o, i, e, s, n), r
+    }
+    StartSplineKeepFollowingWithDataAssetPath(t, o, i, e) {
+        var s = this.fWp(5);
+        return this.m6u.StartKeepFollowingWithDataAssetPath(t, o, void 0, void 0, e), this.m6u.SetSplineDistanceParam(i), s
     }
     StopKeepHoldingHands() {
-        this.m6u.StopMove()
+        this.m6u.StopMove(), 4 !== this.dWp && 5 !== this.dWp || this.gWp("StopKeepHoldingHands")
     }
-    MoveAlongPath(o) {
-        this.oqn.MoveAlongPath(o)
+    MoveAlongPath(t) {
+        this.IsMoving() && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 50, "[BaseMoveComponent.MoveAlongPath]正在移动中，停止当前移动", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()], ["Actor", this.Hte?.Owner?.GetName()], ["IsRunning", this.IsMovingAlongPath()]), this.StopMove());
+        var o = this.fWp(1);
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[MoveHandle] MoveAlongPath started", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()], ["EntityId", this.Jh?.Id], ["HandleId", o], ["Target", this.CWp(t.Points)]), this.oqn.MoveAlongPath(t), o
     }
     IsMovingAlongPath() {
         return this.oqn?.IsRunning ?? !1
     }
     StopMoveAlongPath() {
-        this.oqn?.StopMove()
+        this.oqn?.StopMove(), 1 === this.dWp && this.gWp("StopMoveAlongPath")
     }
     IsMovingToLocation() {
         return void 0 !== this.rqn?.GetCurrentMoveToLocation()
     }
     StopMoveToLocation() {
-        this.rqn.StopMove()
+        this.rqn.StopMove(), 2 !== this.dWp && 3 !== this.dWp || this.gWp("StopMoveToLocation")
     }
     GetMoveToLocationLogic() {
         if (this.rqn?.GetCurrentMoveToLocation()) return this.rqn
     }
-    MoveToLocation(o, t = !0) {
+    MoveToLocation(t, o = !0) {
         if (!this.rqn) return !1;
         var i = this.Hte.ActorLocationProxy,
-            e = o.Distance ?? MoveToLocationLogic_1.MoveToPointConfig.DefaultDistance;
-        if (GravityUtils_1.GravityUtils.GetDistSquared2dForActor(this.Hte, i, o.Position) < e * e) {
-            if (o.CallbackList && 0 !== o.CallbackList.length)
-                for (const r of o.CallbackList) r && r(1);
+            e = t.Distance ?? MoveToLocationLogic_1.MoveToPointConfig.DefaultDistance;
+        if (GravityUtils_1.GravityUtils.GetDistSquared2dForActor(this.Hte, i, t.Position) < e * e) {
+            if (t.CallbackList && 0 !== t.CallbackList.length)
+                for (const s of t.CallbackList) s && s(1);
             return !0
         }
-        return t && this.nqn(), this.rqn.SetMoveToLocation(o)
+        o && this.nqn();
+        i = this.rqn.SetMoveToLocation(t);
+        return i && (e = this.fWp(2), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 42, "[MoveHandle] MoveToLocation started", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()], ["EntityId", this.Jh?.Id], ["HandleId", e], ["Target", t.Position]), i
     }
-    NavigateMoveToLocation(o, t, i = !0) {
+    NavigateMoveToLocation(t, o, i = !0) {
         if (!this.rqn) return !1;
-        2 === this.Hte?.WanderDirectionType && (o.MoveState = CharacterUnifiedStateTypes_1.ECharMoveState.Walk);
+        2 === this.Hte?.WanderDirectionType && (t.MoveState = CharacterUnifiedStateTypes_1.ECharMoveState.Walk);
         var e = this.Hte.ActorLocationProxy,
-            r = o.Distance ?? MoveToLocationLogic_1.MoveToPointConfig.DefaultDistance;
-        if (GravityUtils_1.GravityUtils.GetDistSquared2dForActor(this.Hte, e, o.Position) < r * r) {
-            if (o.CallbackList && 0 !== o.CallbackList.length)
-                for (const s of o.CallbackList) s && s(1);
+            s = t.Distance ?? MoveToLocationLogic_1.MoveToPointConfig.DefaultDistance;
+        if (GravityUtils_1.GravityUtils.GetDistSquared2dForActor(this.Hte, e, t.Position) < s * s) {
+            if (t.CallbackList && 0 !== t.CallbackList.length)
+                for (const n of t.CallbackList) n && n(1);
             return !0
         }
         this.mBe?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground ? MoveToLocationController.jye.DeepCopy(this.Hte.FloorLocation) : MoveToLocationController.jye.DeepCopy(e);
-        e = MoveToLocationController.f6u(this.Hte, MoveToLocationController.jye, o.Position, this.Y2l, r);
-        return t && !e ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "寻路失败或起点终点不在NavMesh上。", ["PbDataId", this.Hte.CreatureData.GetPbDataId()], ["EntityId", this.Hte.Entity.Id]), !1) : (i && this.nqn(), this.Y2l.Empty || (o.Position.DeepCopy(this.Y2l.Pop()), o.NextMovePointConfig = this.Y2l), this.rqn.SetMoveToLocation(o))
+        e = MoveToLocationController.f6u(this.Hte, MoveToLocationController.jye, t.Position, this.Y2l, s);
+        if (o && !e) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "寻路失败或起点终点不在NavMesh上。", ["PbDataId", this.Hte.CreatureData.GetPbDataId()], ["EntityId", this.Hte.Entity.Id]), !1;
+        i && this.nqn(), this.Y2l.Empty || (t.Position.DeepCopy(this.Y2l.Pop()), t.NextMovePointConfig = this.Y2l);
+        s = this.rqn.SetMoveToLocation(t);
+        return s && (e = this.fWp(3), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 42, "[MoveHandle] NavigateMoveToLocation started", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()], ["EntityId", this.Jh?.Id], ["HandleId", e], ["Target", t.Position], ["NavFailReturn", o], ["Clear", i]), s
     }
     nqn() {
-        void 0 !== this.rqn?.GetCurrentMoveToLocation() && (this.rqn.StopMove(), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("AI", 42, "正在移动中，停止移动。", ["PbDataId", this.Hte.CreatureData.GetPbDataId()], ["EntityId", this.Hte.Entity.Id])
+        this.rqn?.GetCurrentMoveToLocation() && (this.rqn.StopMove(), Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "正在移动中，停止移动。", ["PbDataId", this.Hte.CreatureData.GetPbDataId()], ["EntityId", this.Hte.Entity.Id]), 2 !== this.dWp && 3 !== this.dWp || this.gWp("ClearLastMove"))
     }
-    static f6u(o, t, i, e, r) {
+    mWp(t) {
+        switch (t) {
+            case 0:
+                return "无";
+            case 1:
+                return "MoveAlongPath";
+            case 2:
+                return "MoveToLocation";
+            case 3:
+                return "NavigateMoveToLocation";
+            case 4:
+                return "KeepFollowing";
+            case 5:
+                return "KeepFollowingSpline"
+        }
+        return ""
+    }
+    CWp(t) {
+        let o = void 0;
+        return Array.isArray(t) ? 0 < t.length && (o = t[t.length - 1].Position) : o = t.Position, o?.ToString() ?? ""
+    }
+    static f6u(t, o, i, e, s) {
         e.Clear(), MoveToLocationController.Zxl.length = 0;
-        var s = o.ActorLocationProxy;
-        if (!AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(o.Owner.GetWorld(), t.ToUeVector(), i.ToUeVector(), MoveToLocationController.Zxl, !0, !0) || 0 === MoveToLocationController.Zxl.length) return !1;
+        var n = t.ActorLocationProxy;
+        if (!AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(t.Owner.GetWorld(), o.ToUeVector(), i.ToUeVector(), MoveToLocationController.Zxl, !0, !0) || 0 === MoveToLocationController.Zxl.length) return !1;
         if (0 < MoveToLocationController.Zxl.length) {
-            Vector_1.Vector.Dist2D(MoveToLocationController.Zxl[0], s) > r && e.Push(MoveToLocationController.Zxl[0]);
-            for (let o = 1; o < MoveToLocationController.Zxl.length; o++) e.Push(MoveToLocationController.Zxl[o])
+            Vector_1.Vector.Dist2D(MoveToLocationController.Zxl[0], n) > s && e.Push(MoveToLocationController.Zxl[0]);
+            for (let t = 1; t < MoveToLocationController.Zxl.length; t++) e.Push(MoveToLocationController.Zxl[t])
         }
         return !0
     }

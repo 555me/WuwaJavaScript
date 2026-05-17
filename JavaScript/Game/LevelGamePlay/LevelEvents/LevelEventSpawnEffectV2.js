@@ -73,27 +73,27 @@ class SpawnEffectImplementation {
     static CommonEffectHandler(e, t) {
         var n = SpawnEffectImplementation.VWc.get(e.Pos2.Type);
         if (n) {
-            const f = n(e, t),
-                a = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, f.Transform.ToUeTransform(), f.AssetPath, "[LevelEventSpawnEffect.ExecuteNew]");
+            const a = n(e, t),
+                o = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, a.Transform.ToUeTransform(), a.AssetPath, "[LevelEventSpawnEffect.ExecuteNew]");
             if (void 0 !== e.DestroyTime && TimerSystem_1.TimerSystem.Delay(() => {
-                    EffectSystem_1.EffectSystem.StopEffectById(a, "[SpawnEffectImplementation] 定时销毁特效", !0)
+                    EffectSystem_1.EffectSystem.StopEffectById(o, "[SpawnEffectImplementation] 定时销毁特效", !e.PlayEffectEnd)
                 }, e.DestroyTime * CommonDefine_1.MILLIONSECOND_PER_SECOND), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddGuaranteeAction, "LevelEventSpawnEffectV2", t, {
                     Name: "StopEffect",
                     Params: {
-                        EffectId: a
+                        EffectId: o
                     }
-                }, !0), f.EntityHandle?.Valid && f.EntityHandle.Entity?.Valid && (EventSystem_1.EventSystem.OnceWithTarget(f.EntityHandle, EventDefine_1.EEventName.RemoveEntity, () => {
-                    EffectSystem_1.EffectSystem.StopEffectById(a, `[SpawnEffectImplementation] 移除实体${f.EntityHandle}销毁特效`, !0)
-                }), f.ShouldAttachToEntity)) {
-                n = f.EntityHandle.Entity.GetComponent(1)?.Owner, e = EffectSystem_1.EffectSystem.GetEffectActor(a);
-                if (f.AttachSocket) {
-                    t = n?.GetComponentByClass(UE.SkeletalMeshComponent.StaticClass());
-                    if (!t?.IsValid) return f;
-                    e?.K2_AttachToComponent(t, f.AttachSocket, 2, 2, 2, !1)
-                } else EffectSystem_1.EffectSystem.GetEffectActor(a)?.K2_AttachToActor(n, f.AttachSocket, 2, 2, 2, !1);
-                f.AttachOffset && e?.D_K2_SetActorRelativeLocation(f.AttachOffset.ToUeVector(), !1, void 0, !1)
+                }, !0), a.EntityHandle?.Valid && a.EntityHandle.Entity?.Valid && (EventSystem_1.EventSystem.OnceWithTarget(a.EntityHandle, EventDefine_1.EEventName.RemoveEntity, () => {
+                    EffectSystem_1.EffectSystem.StopEffectById(o, `[SpawnEffectImplementation] 移除实体${a.EntityHandle}销毁特效`, !0)
+                }), a.ShouldAttachToEntity)) {
+                n = a.EntityHandle.Entity.GetComponent(1)?.Owner, t = EffectSystem_1.EffectSystem.GetEffectActor(o);
+                if (a.AttachSocket) {
+                    var f = n?.GetComponentByClass(UE.SkeletalMeshComponent.StaticClass());
+                    if (!f?.IsValid) return a;
+                    t?.K2_AttachToComponent(f, a.AttachSocket, 2, 2, 2, !1)
+                } else EffectSystem_1.EffectSystem.GetEffectActor(o)?.K2_AttachToActor(n, a.AttachSocket, 2, 2, 2, !1);
+                a.AttachOffset && t?.D_K2_SetActorRelativeLocation(a.AttachOffset.ToUeVector(), !1, void 0, !1)
             }
-            return f
+            return a
         }
     }
     static DissolveEffectHandler(e, t) {

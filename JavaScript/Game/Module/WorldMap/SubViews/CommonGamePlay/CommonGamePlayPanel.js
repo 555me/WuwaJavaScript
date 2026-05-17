@@ -23,7 +23,7 @@ class CommonGamePlayPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondary
         return "UiItem_GeneralPanel_Prefab"
     }
     async OnBeforeShowWorldMapSecondaryUiAsync(e) {
-        void 0 !== e.View && void 0 !== e.View.LoadingPromise && await e.View.LoadingPromise, await this.GJ1(e) || await this.NuC(e) || this.rmu(), this.UJc(e) || this.BJc();
+        void 0 !== e.View && void 0 !== e.View.LoadingPromise && await e.View.LoadingPromise, await this.GJ1(e) || await this.kmC(e) || this.rmu(), this.UJc(e) || this.BJc();
         var i = e.MarkConfig;
         1 === i.RelativeType && e.IsGameplayHasReward() && await Promise.all([ControllerHolder_1.ControllerHolder.LevelPlayReportController.RequestLevelPlayRewardsAsync(i.RelativeDungeonId, i.RelativeId), this.CreateRewardItemBar()])
     }
@@ -66,7 +66,7 @@ class CommonGamePlayPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondary
         var r;
         i ? ((r = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetNightMareShowReward(i.RewardIdCalabash)) ? (e.Refresh(r, t, !1, !1, a), e.SetUiActive(!0)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 5, "读取不到奖励配置", ["兑换奖励ID", i.Id]), e.SetUiActive(!1)), this.hDu(!0)) : e.SetUiActive(!1)
     }
-    async NuC(e) {
+    async kmC(e) {
         if (!e.IsFlagChallengeFlag()) return !1;
         var i = ModelManager_1.ModelManager.FlagChallengeModel?.GetFlagChallengeData(ModelManager_1.ModelManager.FlagChallengeBattleModel?.ActivityId ?? 0);
         if (!i) return !1;

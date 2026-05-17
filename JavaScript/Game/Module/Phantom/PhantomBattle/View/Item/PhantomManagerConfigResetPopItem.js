@@ -8,9 +8,9 @@ const UE = require("ue"),
     UiViewBase_1 = require("../../../../../Ui/Base/UiViewBase");
 class PhantomManagerConfigResetPopItem extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.CurrentSelectId = 0, this.OnSuccessCb = void 0, this.WaC = () => {
+        super(...arguments), this.CurrentSelectId = 0, this.OnSuccessCb = void 0, this.ilC = () => {
             this.GetExtendToggle(3).SetToggleState(0), this.CurrentSelectId = 0
-        }, this.KaC = () => {
+        }, this.rlC = () => {
             this.GetExtendToggle(2).SetToggleState(0), this.CurrentSelectId = 1
         }, this.jhm = () => {
             this.CloseMe()
@@ -29,8 +29,8 @@ class PhantomManagerConfigResetPopItem extends UiViewBase_1.UiViewBase {
         ], this.BtnBindInfo = [
             [0, this.jhm],
             [1, this.iGu],
-            [2, this.WaC],
-            [3, this.KaC]
+            [2, this.ilC],
+            [3, this.rlC]
         ]
     }
     OnStart() {

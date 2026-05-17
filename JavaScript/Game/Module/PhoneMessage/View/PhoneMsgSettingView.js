@@ -20,12 +20,16 @@ const UE = require("ue"),
     PhoneSystemDefine_1 = require("../PhoneSystemDefine");
 class PhoneMsgSettingView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.hfm = void 0, this.Llf = void 0, this.m8t = void 0, this.YOC = void 0, this.Plf = [], this.Alf = [], this.OAf = 0, this.S7f = -1, this.GAf = 0, this.M7f = -1, this.zOC = void 0, this.MEf = void 0, this.XAt = () => {
+        super(...arguments), this.lqe = void 0, this.hfm = void 0, this.Llf = void 0, this.m8t = void 0, this.g5C = void 0, this.Plf = [], this.Alf = [], this.OAf = 0, this.S7f = -1, this.GAf = 0, this.M7f = -1, this.f5C = void 0, this.MEf = void 0, this.XAt = () => {
             this.MEf.OnNameChange()
+        }, this.BNe = () => {
+            var t = this.Plf.some(t => t.Data.IsHasRedDot()),
+                t = (this.GetItem(18).SetUIActive(t), this.Alf.some(t => t.Data.IsHasRedDot()));
+            this.GetItem(19).SetUIActive(t)
         }, this.uBf = () => {
-            this.Flf(), this.Nlf(), this.klf(!0), this.JOC()
-        }, this.Icp = () => {
-            this.Flf(), this.Nlf(), this.klf(!1), this.JOC()
+            this.Flf(), this.Nlf(), this.klf(!0), this.C5C()
+        }, this.Cbp = () => {
+            this.Flf(), this.Nlf(), this.klf(!1), this.C5C()
         }, this.xlf = () => {
             0 !== this.hfm && this.dfm(0)
         }, this.Blf = () => {
@@ -58,7 +62,7 @@ class PhoneMsgSettingView extends UiViewBase_1.UiViewBase {
                     e = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.Alf);
                     this.Llf.RefreshByData(e)
             }
-            this.zOC.RefreshSpeakerNameTextColor(), this.MEf.RefreshSpeakerNameTextColor()
+            this.f5C.RefreshSpeakerNameTextColor(), this.MEf.RefreshSpeakerNameTextColor()
         }, this.qlf = (t, i) => {
             if (0 <= this.S7f) {
                 var e = this.S7f;
@@ -68,7 +72,7 @@ class PhoneMsgSettingView extends UiViewBase_1.UiViewBase {
             }
             this.S7f = t, this.OAf = i.DialogId, i.IsSelected = !0;
             const s = this.Llf.GetProxyByGridIndex(t);
-            s?.SetToggleState(!0), this.JOC(), this.Olf()
+            s?.SetToggleState(!0), this.C5C(), this.Olf()
         }, this.Glf = (t, i) => {
             if (0 <= this.M7f) {
                 var e = this.M7f;
@@ -78,7 +82,7 @@ class PhoneMsgSettingView extends UiViewBase_1.UiViewBase {
             }
             this.M7f = t, this.GAf = i.BgId, i.IsSelected = !0;
             const s = this.Llf.GetProxyByGridIndex(t);
-            s?.SetToggleState(!0), this.JOC(), this.WNe()
+            s?.SetToggleState(!0), this.C5C(), this.WNe()
         }, this.OnBtnConfirmClick = () => {
             var t = ModelManager_1.ModelManager.PhoneMsgModel;
             let i = t.CurrentUsingChatDialogId,
@@ -114,28 +118,33 @@ class PhoneMsgSettingView extends UiViewBase_1.UiViewBase {
             [14, UE.UITexture],
             [15, UE.UIItem],
             [16, UE.UIItem],
-            [17, UE.UIItem]
+            [17, UE.UIItem],
+            [18, UE.UIItem],
+            [19, UE.UIItem]
         ], this.BtnBindInfo = [
             [2, this.xlf],
             [3, this.Blf]
         ]
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.zOC = new SettingPanelChatItem, this.MEf = new SettingPanelChatRightItem, this.Llf = new MultiTemplateScrollView_1.MultiTemplateScrollView(this.GetMultiTemplateScrollViewComponent(4)), this.m8t = new ButtonItem_1.ButtonItem, this.YOC = new GetLinkBtn, await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.zOC.CreateThenShowByActorAsync(this.GetItem(17).GetOwner()), this.MEf.CreateThenShowByActorAsync(this.GetItem(13).GetOwner()), this.m8t.CreateThenShowByActorAsync(this.GetItem(8).GetOwner()), this.YOC.CreateThenShowByActorAsync(this.GetItem(16).GetOwner())]), this.m8t.SetFunction(this.OnBtnConfirmClick), this.zOC.RefreshSpeakerNameTextColor(), this.MEf.InitView(), this.lqe.SetHelpBtnActive(!1), this.lqe.SetCloseCallBack(this.Jvt), this.GetExtendToggle(2).CanExecuteChange.Bind(() => 0 !== this.hfm), this.GetExtendToggle(3).CanExecuteChange.Bind(() => 1 !== this.hfm);
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.f5C = new SettingPanelChatItem, this.MEf = new SettingPanelChatRightItem, this.Llf = new MultiTemplateScrollView_1.MultiTemplateScrollView(this.GetMultiTemplateScrollViewComponent(4)), this.m8t = new ButtonItem_1.ButtonItem, this.g5C = new GetLinkBtn, await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.f5C.CreateThenShowByActorAsync(this.GetItem(17).GetOwner()), this.MEf.CreateThenShowByActorAsync(this.GetItem(13).GetOwner()), this.m8t.CreateThenShowByActorAsync(this.GetItem(8).GetOwner()), this.g5C.CreateThenShowByActorAsync(this.GetItem(16).GetOwner())]), this.m8t.SetFunction(this.OnBtnConfirmClick), this.f5C.RefreshSpeakerNameTextColor(), this.MEf.InitView(), this.lqe.SetHelpBtnActive(!1), this.lqe.SetCloseCallBack(this.Jvt), this.GetExtendToggle(2).CanExecuteChange.Bind(() => 0 !== this.hfm), this.GetExtendToggle(3).CanExecuteChange.Bind(() => 1 !== this.hfm);
         var t = ModelManager_1.ModelManager.PhoneMsgModel;
-        this.OAf = t.CurrentUsingChatDialogId, this.GAf = t.CurrentUsingChatBgId, this.Flf(), this.Nlf(), this.Alf[0].Data.IsSelected = !0, this.Plf[0].Data.IsSelected = !0, this.S7f = 0, this.M7f = 0, this.xlf(), this.GetItem(7).SetUIActive(!1), this.GetItem(6).SetUIActive(!1), this.JOC()
+        this.OAf = t.CurrentUsingChatDialogId, this.GAf = t.CurrentUsingChatBgId, this.Flf(), this.Nlf(), this.Alf[0].Data.IsSelected = !0, this.Plf[0].Data.IsSelected = !0, this.S7f = 0, this.M7f = 0, this.xlf(), this.GetItem(7).SetUIActive(!1), this.GetItem(6).SetUIActive(!1), this.C5C()
     }
     OnStart() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhoneMsgDialogAndBgUpdate, this.Icp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhoneMsgDialogAndBgUpdate, this.Cbp)
+    }
+    OnBeforeShow() {
+        this.BNe()
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhoneMsgDialogAndBgUpdate, this.Icp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhoneMsgDialogAndBgUpdate, this.Cbp)
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this.uBf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnNameChange, this.XAt)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhoneMsgDialogAndBgRedDotUpdate, this.BNe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this.uBf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnNameChange, this.XAt)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this.uBf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnNameChange, this.XAt)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhoneMsgDialogAndBgRedDotUpdate, this.BNe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this.uBf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnNameChange, this.XAt)
     }
     dfm(t) {
         var i = this.GetExtendToggle(2),
@@ -149,7 +158,7 @@ class PhoneMsgSettingView extends UiViewBase_1.UiViewBase {
                 s = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.Alf);
                 this.Llf.RefreshByData(s), e.SetToggleState(1, !1), this.hfm = 1, i.SetToggleState(0, !1), this.WNe()
         }
-        this.JOC()
+        this.C5C()
     }
     Flf() {
         this.Plf.length = 0;
@@ -157,9 +166,9 @@ class PhoneMsgSettingView extends UiViewBase_1.UiViewBase {
         if (t) {
             var i = [],
                 e = [];
-            for (const a of t) {
+            for (const n of t) {
                 var s = new PhoneSystemDefine_1.PhoneMsgDialogItemData,
-                    h = (s.DialogId = a.Id, s.IsUnlocked = ModelManager_1.ModelManager.PhoneMsgModel.IsChatDialogUnlocked(a.Id), s.IsUsing = ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatDialogId === a.Id, s.IsSelected = !1, new SettingViewLeftDialogItemData(s));
+                    h = (s.DialogId = n.Id, s.IsUnlocked = ModelManager_1.ModelManager.PhoneMsgModel.IsChatDialogUnlocked(n.Id), s.IsUsing = ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatDialogId === n.Id, s.IsSelected = !1, new SettingViewLeftDialogItemData(s));
                 h.OnToggleCallBack = this.qlf, (s.IsUsing ? this.Plf : s.IsUnlocked ? i : e).push(h)
             }
             this.qig(i), this.qig(e), this.Plf.push(...i), this.Plf.push(...e)
@@ -171,9 +180,9 @@ class PhoneMsgSettingView extends UiViewBase_1.UiViewBase {
         if (t) {
             var i = [],
                 e = [];
-            for (const a of t) {
+            for (const n of t) {
                 var s = new PhoneSystemDefine_1.PhoneMsgBgItemData,
-                    h = (s.BgId = a.Id, s.IsUnlocked = ModelManager_1.ModelManager.PhoneMsgModel.IsChatBgUnlocked(a.Id), s.IsUsing = ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatBgId === a.Id, s.IsSelected = !1, new SettingViewLeftBgItemData(s));
+                    h = (s.BgId = n.Id, s.IsUnlocked = ModelManager_1.ModelManager.PhoneMsgModel.IsChatBgUnlocked(n.Id), s.IsUsing = ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatBgId === n.Id, s.IsSelected = !1, new SettingViewLeftBgItemData(s));
                 h.OnToggleCallBack = this.Glf, (s.IsUsing ? this.Alf : s.IsUnlocked ? i : e).push(h)
             }
             this.qig(i), this.qig(e), this.Alf.push(...i), this.Alf.push(...e)
@@ -191,22 +200,22 @@ class PhoneMsgSettingView extends UiViewBase_1.UiViewBase {
     }
     WNe() {
         var t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(this.GAf);
-        t && (this.SetTextureByPath(t.ChatBgPathBig, this.GetTexture(10)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), t.Desc), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), t.GetWay), this.zOC.RefreshSpeakerNameTextColor(ModelManager_1.ModelManager.PhoneMsgModel.IsDefaultChatBg(this.GAf)), this.MEf.RefreshSpeakerNameTextColor(ModelManager_1.ModelManager.PhoneMsgModel.IsDefaultChatBg(this.GAf)))
+        t && (this.SetTextureByPath(t.ChatBgPathBig, this.GetTexture(10)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), t.Desc), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), t.GetWay), this.f5C.RefreshSpeakerNameTextColor(ModelManager_1.ModelManager.PhoneMsgModel.IsDefaultChatBg(this.GAf)), this.MEf.RefreshSpeakerNameTextColor(ModelManager_1.ModelManager.PhoneMsgModel.IsDefaultChatBg(this.GAf)))
     }
-    JOC() {
+    C5C() {
         let t = !1,
             i = !1,
             e = !1,
             s = void 0;
-        var h, a = ModelManager_1.ModelManager.PhoneMsgModel;
+        var h, n = ModelManager_1.ModelManager.PhoneMsgModel;
         switch (this.hfm) {
             case 0:
-                t = a.IsChatDialogUnlocked(this.OAf), s = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatDialogConfig(this.OAf), i = t && a.CurrentUsingChatDialogId !== this.OAf, e = a.CurrentUsingChatDialogId === this.OAf;
+                t = n.IsChatDialogUnlocked(this.OAf), s = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatDialogConfig(this.OAf), i = t && n.CurrentUsingChatDialogId !== this.OAf, e = n.CurrentUsingChatDialogId === this.OAf;
                 break;
             case 1:
-                t = a.IsChatBgUnlocked(this.GAf), s = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(this.GAf), i = t && a.CurrentUsingChatBgId !== this.GAf, e = a.CurrentUsingChatBgId === this.GAf
+                t = n.IsChatBgUnlocked(this.GAf), s = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(this.GAf), i = t && n.CurrentUsingChatBgId !== this.GAf, e = n.CurrentUsingChatBgId === this.GAf
         }
-        s && (h = s.ItemAccess && 0 < s.ItemAccess.length, this.GetItem(8).SetUIActive(!1), this.GetItem(15).SetUIActive(!1), t || !h ? (this.GetItem(8).SetUIActive(!0), this.m8t.SetEnableClick(i), this.m8t.SetLocalTextNew(e ? "Text_InUse_Text" : "ChatBubble_SettingUse")) : (this.GetItem(15).SetUIActive(!0), this.YOC.RefreshByGetWayId(s.ItemAccess[0])))
+        s && (h = s.ItemAccess && 0 < s.ItemAccess.length, this.GetItem(8).SetUIActive(!1), this.GetItem(15).SetUIActive(!1), t || !h ? (this.GetItem(8).SetUIActive(!0), this.m8t.SetEnableClick(i), this.m8t.SetLocalTextNew(e ? "Text_InUse_Text" : "ChatBubble_SettingUse")) : (this.GetItem(15).SetUIActive(!0), this.g5C.RefreshByGetWayId(s.ItemAccess[0])))
     }
 }
 exports.PhoneMsgSettingView = PhoneMsgSettingView;
@@ -234,7 +243,7 @@ class SettingPanelChatItem extends UiPanelBase_1.UiPanelBase {
 exports.SettingPanelChatItem = SettingPanelChatItem;
 class SettingPanelChatRightItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.qup = void 0, this.Oup = void 0, this.uCp = ""
+        super(...arguments), this.$Tp = void 0, this.WTp = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -272,21 +281,20 @@ class SettingPanelChatRightItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshDialog(t) {
         t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatDialogConfig(t);
-        t && (this.SetSpriteByPath(t.BgPath, this.GetSprite(10), !1), this.Gup(t.SpineItemPath), this.GetText(4).SetColor(UE.Color.FromHex(t.TextColor)))
+        t && (this.SetSpriteByPath(t.BgPath, this.GetSprite(10), !1), this.KTp(t.SpineItemPath), this.GetText(4).SetColor(UE.Color.FromHex(t.TextColor)))
     }
-    async Gup(t) {
+    async KTp(t) {
         var i = this.GetItem(21);
-        i.SetUIActive(!1), t ? (i.SetUIActive(!0), this.uCp !== t && (this.uCp = t, this.cCp(), this.qup = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(t, i), (t = this.qup.K2_GetComponentsByClass(UE.UIItem.StaticClass())) && 0 < t.Num() && (i = t.Get(0), this.Oup = new LevelSequencePlayer_1.LevelSequencePlayer(i)), this.Oup.PlayLevelSequenceByName("Idle"))) : this.uCp = ""
-    }
-    cCp() {
-        this.qup && (this.qup.K2_DestroyActor(), this.qup = void 0)
+        i.SetUIActive(!1), t && (this.$Tp && (this.$Tp.K2_DestroyActor(), this.$Tp = void 0), i.SetUIActive(!0), this.$Tp = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(t, i), (t = this.$Tp.K2_GetComponentsByClass(UE.UIItem.StaticClass())) && 0 < t.Num() && (i = t.Get(0), this.WTp = new LevelSequencePlayer_1.LevelSequencePlayer(i)), this.WTp?.PlayLevelSequenceByName("Idle"))
     }
 }
 exports.SettingPanelChatRightItem = SettingPanelChatRightItem;
 class PhoneMsgDialogItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     constructor() {
-        super(...arguments), this.Hlf = void 0, this.qup = void 0, this.Oup = void 0, this.OnToggleCallBack = void 0, this.uCp = "", this.kqe = () => {
-            this.OnToggleCallBack && this.OnToggleCallBack(this.GridIndex, this.Hlf)
+        super(...arguments), this.Hlf = void 0, this.$Tp = void 0, this.WTp = void 0, this.OnToggleCallBack = void 0, this.RId = () => {
+            this.RefreshRedDot()
+        }, this.kqe = () => {
+            this.OnToggleCallBack && this.OnToggleCallBack(this.GridIndex, this.Hlf), this.Hlf?.IsHasRedDot() && (ModelManager_1.ModelManager.PhoneMsgModel.RemoveChatShowRedDotById(this.Hlf.DialogId), this.GetItem(6).SetUIActive(!1))
         }
     }
     OnRegisterComponent() {
@@ -296,20 +304,27 @@ class PhoneMsgDialogItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
             [2, UE.UISprite],
             [3, UE.UIItem],
             [4, UE.UIText],
-            [5, UE.UIItem]
+            [5, UE.UIItem],
+            [6, UE.UIItem]
         ], this.BtnBindInfo = [
             [0, this.kqe]
         ]
     }
+    OnStart() {
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhoneMsgDialogAndBgUpdate, this.RId)
+    }
+    OnBeforeDestroy() {
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhoneMsgDialogAndBgUpdate, this.RId)
+    }
     Refresh(t) {
-        t && (this.Hlf = t, this.SetSpriteByPath(t.GetConfig().BgPath, this.GetSprite(1), !1), this.Gup(t.GetConfig().SpineItemPath), this.GetText(4).SetColor(UE.Color.FromHex(t.GetConfig().TextColor)), this.GetSprite(2).SetUIActive(t.IsUsing), this.GetItem(3).SetUIActive(!t.IsUnlocked), this.SetToggleState(t.IsSelected, !0))
+        t && (this.Hlf = t, this.SetSpriteByPath(t.GetConfig().BgPath, this.GetSprite(1), !1), this.KTp(t.GetConfig().SpineItemPath), this.GetText(4).SetColor(UE.Color.FromHex(t.GetConfig().TextColor)), this.GetSprite(2).SetUIActive(t.IsUsing), this.GetItem(3).SetUIActive(!t.IsUnlocked), this.SetToggleState(t.IsSelected, !0), this.GetItem(6).SetUIActive(t.IsHasRedDot()))
     }
-    async Gup(t) {
+    async KTp(t) {
         var i = this.GetItem(5);
-        i.SetUIActive(!1), t ? (i.SetUIActive(!0), this.uCp !== t && (this.uCp = t, this.cCp(), this.qup = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(t, i), (t = this.qup.K2_GetComponentsByClass(UE.UIItem.StaticClass())) && 0 < t.Num() && (i = t.Get(0), this.Oup = new LevelSequencePlayer_1.LevelSequencePlayer(i)), this.Oup?.PlayLevelSequenceByName("Idle"))) : this.uCp = ""
+        i.SetUIActive(!1), t && (this.$Tp && (this.$Tp.K2_DestroyActor(), this.$Tp = void 0), i.SetUIActive(!0), this.$Tp = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(t, i), (t = this.$Tp.K2_GetComponentsByClass(UE.UIItem.StaticClass())) && 0 < t.Num() && (i = t.Get(0), this.WTp = new LevelSequencePlayer_1.LevelSequencePlayer(i)), this.WTp?.PlayLevelSequenceByName("Idle"))
     }
-    cCp() {
-        this.qup && (this.qup.K2_DestroyActor(), this.qup = void 0)
+    RefreshRedDot() {
+        this.GetItem(6).SetUIActive(this.Hlf?.IsHasRedDot() ?? !1)
     }
     SetToggleState(t, i = !1) {
         t = (this.Hlf.IsSelected = t) ? 1 : 0;
@@ -319,8 +334,10 @@ class PhoneMsgDialogItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
 exports.PhoneMsgDialogItem = PhoneMsgDialogItem;
 class PhoneMsgBgItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     constructor() {
-        super(...arguments), this.jlf = void 0, this.OnToggleCallBack = void 0, this.kqe = () => {
-            this.OnToggleCallBack && this.OnToggleCallBack(this.GridIndex, this.jlf)
+        super(...arguments), this.jlf = void 0, this.OnToggleCallBack = void 0, this.RId = () => {
+            this.RefreshRedDot()
+        }, this.kqe = () => {
+            this.OnToggleCallBack && this.OnToggleCallBack(this.GridIndex, this.jlf), this.jlf?.IsHasRedDot() && (ModelManager_1.ModelManager.PhoneMsgModel.RemoveChatShowRedDotById(this.jlf.BgId), this.GetItem(5).SetUIActive(!1))
         }
     }
     OnRegisterComponent() {
@@ -329,13 +346,23 @@ class PhoneMsgBgItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
             [1, UE.UIItem],
             [2, UE.UITexture],
             [3, UE.UISprite],
-            [4, UE.UIItem]
+            [4, UE.UIItem],
+            [5, UE.UIItem]
         ], this.BtnBindInfo = [
             [0, this.kqe]
         ]
     }
+    OnStart() {
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhoneMsgDialogAndBgUpdate, this.RId)
+    }
+    OnBeforeDestroy() {
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhoneMsgDialogAndBgUpdate, this.RId)
+    }
     Refresh(t) {
-        t && (this.jlf = t, this.SetTextureByPath(t.GetConfig().ChatBgPathSmall, this.GetTexture(2)), this.GetSprite(3).SetUIActive(t.IsUsing), this.GetItem(4).SetUIActive(!t.IsUnlocked), this.SetToggleState(t.IsSelected, !0))
+        t && (this.jlf = t, this.SetTextureByPath(t.GetConfig().ChatBgPathSmall, this.GetTexture(2)), this.GetSprite(3).SetUIActive(t.IsUsing), this.GetItem(4).SetUIActive(!t.IsUnlocked), this.SetToggleState(t.IsSelected, !0), this.GetItem(5).SetUIActive(t.IsHasRedDot()))
+    }
+    RefreshRedDot() {
+        this.GetItem(5).SetUIActive(this.jlf?.IsHasRedDot() ?? !1)
     }
     SetToggleState(t, i = !1) {
         t = (this.jlf.IsSelected = t) ? 1 : 0;
@@ -383,8 +410,8 @@ class SettingViewLeftBgItemData {
 exports.SettingViewLeftBgItemData = SettingViewLeftBgItemData;
 class GetLinkBtn extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ZOC = void 0, this.Lxt = () => {
-            this.ZOC && this.ZOC()
+        super(...arguments), this.p5C = void 0, this.Lxt = () => {
+            this.p5C && this.p5C()
         }
     }
     OnRegisterComponent() {
@@ -406,7 +433,7 @@ class GetLinkBtn extends UiPanelBase_1.UiPanelBase {
                 case 1:
                     this.GetButton(0).SetSelfInteractive(!1), this.GetSprite(1).SetUIActive(!1)
             }
-            this.SetLinkText(i.Description), this.ZOC = () => {
+            this.SetLinkText(i.Description), this.p5C = () => {
                 SkipTaskManager_1.SkipTaskManager.RunByConfigId(t)
             }
         }

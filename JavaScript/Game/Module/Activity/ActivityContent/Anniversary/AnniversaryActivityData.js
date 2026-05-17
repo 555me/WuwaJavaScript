@@ -20,14 +20,14 @@ const Log_1 = require("../../../../../Core/Common/Log"),
 exports.PERSONAL_ITEM_CONFIG_ID = 74;
 class AnniversaryActivityData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.VFC = new Map, this.HFC = [], this.jFC = [], this.M0p = new Set
+        super(...arguments), this.p8C = new Map, this.v8C = [], this.y8C = [], this.vQp = new Set
     }
     PhraseEx(e) {
-        e && e.YUC && (this.HFC = e.YUC?.JUC ?? [], this.jFC = e.YUC?.ZUC ?? []), this.$FC(), this.yup(e.YUC?.p_p ?? []), TimerSystem_1.GameplayTimerSystem.Delay(() => {
+        e && e.eqC && (this.v8C = e.eqC?.iqC ?? [], this.y8C = e.eqC?.rqC ?? []), this.S8C(), this.BTp(e.eqC?.OEp ?? []), TimerSystem_1.GameplayTimerSystem.Delay(() => {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
         }, TimerSystem_1.MIN_TIME)
     }
-    yup(e) {
+    BTp(e) {
         if (e && 0 !== e.length)
             for (const i of e) {
                 var r, t = i.s5n,
@@ -35,8 +35,8 @@ class AnniversaryActivityData extends ActivityData_1.ActivityBaseData {
                 t && (r = MathUtils_1.MathUtils.LongToNumber(i.cps), t.SetUnlockTime(r))
             }
     }
-    $FC() {
-        this.VFC?.clear();
+    S8C() {
+        this.p8C?.clear();
         var e = ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetAnniversaryEntranceAll();
         if (e) {
             for (const t of e) {
@@ -55,39 +55,39 @@ class AnniversaryActivityData extends ActivityData_1.ActivityBaseData {
                     case 3:
                         e = new AnniversarySubActivityWuWuPack_1.AnniversarySubActivityWuWuPack(r)
                 }
-                e && this.VFC.set(r, e)
+                e && this.p8C.set(r, e)
             }
-            this.E0p()
+            this.yQp()
         }
     }
     GetTargetSubActivityData(e) {
-        if (this.VFC?.has(e)) return this.VFC.get(e)
+        if (this.p8C?.has(e)) return this.p8C.get(e)
     }
-    E0p() {
-        if (this.M0p.clear(), this.VFC)
-            for (const t of this.VFC.values()) {
+    yQp() {
+        if (this.vQp.clear(), this.p8C)
+            for (const t of this.p8C.values()) {
                 var e = t.GetActivityId();
-                0 < e && this.M0p.add(e)
+                0 < e && this.vQp.add(e)
             }
         var r = CommonParamById_1.configCommonParamById.GetIntArrayConfig("AnniversaryRedDotRelativeActivityList");
         if (r)
-            for (const i of r) 0 < i && this.M0p.add(i);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[周年红点] 收集关联活动Id", ["ids", Array.from(this.M0p)])
+            for (const i of r) 0 < i && this.vQp.add(i);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[周年红点] 收集关联活动Id", ["ids", Array.from(this.vQp)])
     }
     IsRelativeActivityId(e) {
-        return this.M0p.has(e)
+        return this.vQp.has(e)
     }
     UpdatePersonalRewardIds(e) {
-        for (const r of e) this.HFC.includes(r) || this.HFC.push(r)
+        for (const r of e) this.v8C.includes(r) || this.v8C.push(r)
     }
     UpdateWorldRewardIds(e) {
-        for (const r of e) this.jFC.includes(r) || this.jFC.push(r)
+        for (const r of e) this.y8C.includes(r) || this.y8C.push(r)
     }
     GetWorldRewardIds() {
-        return this.jFC
+        return this.y8C
     }
     GetPersonalRewardIds() {
-        return this.HFC
+        return this.v8C
     }
     GetPersonalCurProgress() {
         return ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(exports.PERSONAL_ITEM_CONFIG_ID)
@@ -144,7 +144,7 @@ class AnniversaryActivityData extends ActivityData_1.ActivityBaseData {
         var e = ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetWorldProgressCurveHadReward(),
             r = [],
             t = this.GetWorldCurProgressId();
-        for (const i of e) t >= i.Id && !this.jFC.includes(i.Id) && r.push(i.Id);
+        for (const i of e) t >= i.Id && !this.y8C.includes(i.Id) && r.push(i.Id);
         return r
     }
     GetPersonalCanReceiveRewardIds() {
@@ -154,23 +154,23 @@ class AnniversaryActivityData extends ActivityData_1.ActivityBaseData {
     }
     TargetPersonalCanReceive(e) {
         var r, e = ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetPersonProgressCurveById(e);
-        return !!e && (r = this.GetPersonalCurProgress(), 0 < e.DropId) && r >= e.Progress && !this.HFC.includes(e.Id)
+        return !!e && (r = this.GetPersonalCurProgress(), 0 < e.DropId) && r >= e.Progress && !this.v8C.includes(e.Id)
     }
     GetExDataRedPointShowState() {
         var e = ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetWorldProgressCurveHadReward(),
             r = this.GetWorldCurProgressId();
         for (const t of e)
-            if (r >= t.Id && !this.jFC.includes(t.Id)) return !0;
+            if (r >= t.Id && !this.y8C.includes(t.Id)) return !0;
         for (const i of ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetPersonProgressCurveAll())
             if (this.TargetPersonalCanReceive(i.Id)) return !0;
-        for (const a of this.M0p)
+        for (const a of this.vQp)
             if (ModelManager_1.ModelManager.ActivityModel.GetActivityById(a)?.RedPointShowState) return !0;
         return !1
     }
     GetExDataFinishShowState() {
-        if (!this.VFC || 0 === this.VFC.size) return !1;
-        if (this.VFC)
-            for (const r of this.VFC.values()) {
+        if (!this.p8C || 0 === this.p8C.size) return !1;
+        if (this.p8C)
+            for (const r of this.p8C.values()) {
                 var e = r.GetActivityData();
                 return e && !e.FinishSinkState ? !1 : !0
             }

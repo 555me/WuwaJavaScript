@@ -15,7 +15,7 @@ class FloroRanchPermanentRewardView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.qoh = void 0, this.zja = e => {
             var t = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData();
-            t.Id === e && (e = t.GetPermanentTaskData(), this.qoh.RefreshByData(e, void 0, !0))
+            t.Id === e && (e = t.GetPermanentTaskData(), this.qoh.RefreshByData(e, void 0, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshActivityTab, t.Id))
         }, this.VOe = () => {
             var e = new FloroRanchTaskItem_1.FloroRanchTaskItem;
             return e.OnGetBtnClick = this.W9u, e

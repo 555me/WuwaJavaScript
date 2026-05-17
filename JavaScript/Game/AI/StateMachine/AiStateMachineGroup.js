@@ -26,7 +26,7 @@ const Time_1 = require("../../../Core/Common/Time"),
     COMMON_ROLE_STATE_MACHINE = "SM_RoleBeHit";
 class AiStateMachineGroup {
     constructor(t) {
-        this.Kre = 0, this.Qre = 0, this.Xre = 0, this.$re = 0, this.Entity = void 0, this.StateMachineComp = void 0, this.ActorComp = void 0, this.Yre = void 0, this.Jre = void 0, this.NodeMap = void 0, this.NodeMapByName = void 0, this.NodeDataMap = void 0, this.NodeReferenceMap = void 0, this.NodeOverrideMap = void 0, this.StateMachines = void 0, this.StateMachineMap = void 0, this.SwitchStateFrequencyMonitor = void 0, this.LastActivatedStates = void 0, this.Inited = !1, this.StateMachinesActivated = !1, this.AnyChange = !1, this.Rjd = 0, this.wjd = !1, this.zre = void 0, this.ErrorMessage = void 0, this.OnDeath = () => {
+        this.Kre = 0, this.Qre = 0, this.Xre = 0, this.$re = 0, this.Entity = void 0, this.StateMachineComp = void 0, this.ActorComp = void 0, this.Yre = void 0, this.Jre = void 0, this.mCp = -1, this.gCp = -1, this.NodeMap = void 0, this.NodeMapByName = void 0, this.NodeDataMap = void 0, this.NodeReferenceMap = void 0, this.NodeOverrideMap = void 0, this.StateMachines = void 0, this.StateMachineMap = void 0, this.SwitchStateFrequencyMonitor = void 0, this.LastActivatedStates = void 0, this.Inited = !1, this.StateMachinesActivated = !1, this.AnyChange = !1, this.Rjd = 0, this.wjd = !1, this.zre = void 0, this.ErrorMessage = void 0, this.OnDeath = () => {
             var t = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(this.Entity);
             if (t?.EntityType !== Protocol_1.Aki.Protocol.kks.Proto_Player && this.StateMachinesActivated) {
                 for (const i of this.StateMachines) i.Activated && i.Exit();
@@ -81,6 +81,21 @@ class AiStateMachineGroup {
     }
     GetCustomBlackboard(t) {
         return this.Jre?.get(t)
+    }
+    SetMontagePredictEndParams(t, i) {
+        this.mCp = t, this.gCp = i, CombatLog_1.CombatLog.Info("StateMachineNew", this.Entity, "设置MontageTask先行结束时间参数", ["montageHash", t], ["duration", i])
+    }
+    GetMontagePredictEndHash() {
+        return this.mCp
+    }
+    GetMontagePredictEndDuration() {
+        return this.gCp
+    }
+    HasValidMontagePredictEndParams() {
+        return -1 !== this.mCp && -1 !== this.gCp
+    }
+    ClearMontagePredictEndParams() {
+        CombatLog_1.CombatLog.Info("StateMachineNew", this.Entity, "清除MontageTask先行结束时间参数", ["montageHash", this.mCp]), this.mCp = -1, this.gCp = -1
     }
     RegisterNode(t) {
         var i;
@@ -157,7 +172,7 @@ class AiStateMachineGroup {
     Clear() {
         if (this.StateMachines)
             for (const t of this.StateMachines) t.Clear();
-        EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.OnDeath), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.ene), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill, this.Zre), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.TeleportStartEntity, this.OnTeleport), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnBeforeAttachVehicle, this.OnBeforeAttachVehicle), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.ConditionDrivenSMTickLock, this.Ljd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleGoDown, this.OnRoleGoDown), this.SwitchStateFrequencyMonitor = void 0, this.StateMachinesActivated = !1, this.Entity = void 0, this.StateMachineComp = void 0, this.ActorComp = void 0, this.Yre = void 0, this.Jre = void 0, this.NodeMap = void 0, this.NodeMapByName = void 0, this.NodeDataMap = void 0, this.NodeReferenceMap = void 0, this.StateMachines = void 0, this.StateMachineMap = void 0, this.ErrorMessage = void 0, this.zre = void 0, this.LastActivatedStates = void 0
+        EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.OnDeath), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.ene), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill, this.Zre), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.TeleportStartEntity, this.OnTeleport), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnBeforeAttachVehicle, this.OnBeforeAttachVehicle), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.ConditionDrivenSMTickLock, this.Ljd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleGoDown, this.OnRoleGoDown), this.SwitchStateFrequencyMonitor = void 0, this.StateMachinesActivated = !1, this.Entity = void 0, this.StateMachineComp = void 0, this.ActorComp = void 0, this.Yre = void 0, this.Jre = void 0, this.NodeMap = void 0, this.NodeMapByName = void 0, this.NodeDataMap = void 0, this.NodeReferenceMap = void 0, this.StateMachines = void 0, this.StateMachineMap = void 0, this.ErrorMessage = void 0, this.zre = void 0, this.LastActivatedStates = void 0, this.ClearMontagePredictEndParams()
     }
     RegisterBeHitEvent(t) {
         this.EF_.has(t) && CombatLog_1.CombatLog.Error("StateMachineNew", this.Entity, "状态机重复监听受击"), this.EF_.add(t)
@@ -208,7 +223,7 @@ class AiStateMachineGroup {
         return !1
     }
     RequestServerDebugInfo() {
-        Time_1.Time.NowSeconds < this.tne + 1 || (Net_1.Net.Call(26896, Protocol_1.Aki.Protocol.tes.create({
+        Time_1.Time.NowSeconds < this.tne + 1 || (Net_1.Net.Call(19535, Protocol_1.Aki.Protocol.tes.create({
             F4n: this.ActorComp.CreatureData.GetCreatureDataId()
         }), t => {
             this.HandleEntityFsmGroupInfo(t)
@@ -243,12 +258,12 @@ ${this.ErrorMessage.ToString()}
     }
     StartState(t, i, e) {
         var s = this.GetNodeByUuid(i);
-        s ? s.Activated || (CombatLog_1.CombatLog.Warn("StateMachineNew", this.Entity, `设置初始状态，激活状态 [${s.Name}|${s.Uuid}]`), s.Start(!1, e), this.ActorComp.IsAutonomousProxy && ((s = Protocol_1.Aki.Protocol.xe_.create()).$4n = t, s.Y4n = i, CombatMessage_1.CombatNet.Send(23992, this.Entity, s))) : CombatLog_1.CombatLog.Warn("StateMachineNew", this.Entity, `设置初始状态失败，目标节点不存在 [${t}][${i}]`)
+        s ? s.Activated || (CombatLog_1.CombatLog.Warn("StateMachineNew", this.Entity, `设置初始状态，激活状态 [${s.Name}|${s.Uuid}]`), s.Start(!1, e), this.ActorComp.IsAutonomousProxy && ((s = Protocol_1.Aki.Protocol.xe_.create()).$4n = t, s.Y4n = i, CombatMessage_1.CombatNet.Send(29644, this.Entity, s))) : CombatLog_1.CombatLog.Warn("StateMachineNew", this.Entity, `设置初始状态失败，目标节点不存在 [${t}][${i}]`)
     }
     HandleSwitch(t, i, e, s) {
         var o = this.GetNodeByUuid(t),
             h = this.GetNodeByUuid(e);
-        h ? o.IsAnimStateMachine ? this.ActorComp.IsMoveAutonomousProxy || h.ForceActive() : o.WaitSwitchState ? (o.RemoteSwitchPending = e, o.RemoteSwitchMessageId = s, CombatLog_1.CombatLog.Warn("StateMachineNew", this.Entity, `远端切换状态，目前处于等待切换结果状态，[${h.Name}|${h.Uuid}]`)) : h.Activated ? CombatLog_1.CombatLog.Warn("StateMachineNew", this.Entity, `远端切换状态，状态已激活 [${h.Name}|${h.Uuid}]`) : (CombatLog_1.CombatLog.Warn("StateMachineNew", this.Entity, `远端切换状态，root[${o.Name}|${o.Uuid}] 激活节点[${h.Name}|${h.Uuid}]`), o.CurrentMessageIdCache = s, h.ForceActive(), o.CurrentMessageIdCache = void 0, this.ActorComp.IsAutonomousProxy && ((s = Protocol_1.Aki.Protocol.xe_.create()).$4n = t, s.Y4n = e, CombatMessage_1.CombatNet.Send(23992, this.Entity, s))) : CombatLog_1.CombatLog.Warn("StateMachineNew", this.Entity, `远端切换状态失败，目标节点不存在 [${e}]`)
+        h ? o.IsAnimStateMachine ? this.ActorComp.IsMoveAutonomousProxy || h.ForceActive() : o.WaitSwitchState ? (o.RemoteSwitchPending = e, o.RemoteSwitchMessageId = s, CombatLog_1.CombatLog.Warn("StateMachineNew", this.Entity, `远端切换状态，目前处于等待切换结果状态，[${h.Name}|${h.Uuid}]`)) : h.Activated ? CombatLog_1.CombatLog.Warn("StateMachineNew", this.Entity, `远端切换状态，状态已激活 [${h.Name}|${h.Uuid}]`) : (CombatLog_1.CombatLog.Warn("StateMachineNew", this.Entity, `远端切换状态，root[${o.Name}|${o.Uuid}] 激活节点[${h.Name}|${h.Uuid}]`), o.CurrentMessageIdCache = s, h.ForceActive(), o.CurrentMessageIdCache = void 0, this.ActorComp.IsAutonomousProxy && ((s = Protocol_1.Aki.Protocol.xe_.create()).$4n = t, s.Y4n = e, CombatMessage_1.CombatNet.Send(29644, this.Entity, s))) : CombatLog_1.CombatLog.Warn("StateMachineNew", this.Entity, `远端切换状态失败，目标节点不存在 [${e}]`)
     }
     HandleChangeStateConfirm(t, i) {
         var e = this.GetNodeByUuid(i);

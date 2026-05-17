@@ -42,7 +42,7 @@ class GameSplineModel extends ModelBase_1.ModelBase {
     LoadAndGetSplineComponent(e, t, r = 0) {
         let s = this.Jye.get(e);
         var o;
-        return s || (o = ActorSystem_1.ActorSystem.Get(TsGameSplineActor_1.default.StaticClass(), new UE.TransformDouble), s = [o, GameSplineUtils_1.GameSplineUtils.InitGameSplineBySplineEntity(e, o), new Set], this.Jye.set(e, s), Info_1.Info.IsPlayInEditor && o.SetActorLabel("TsGameSplineActor_" + e), this.j3) || (this.j3 = TimerSystem_1.TimerSystem.Forever(this.zye, TIMER_PERIOD)), s[2].add(new ActorId(t, r)), s[1]
+        return s || (o = ActorSystem_1.ActorSystem.Get(TsGameSplineActor_1.default.StaticClass(), new UE.TransformDouble), Info_1.Info.IsPlayInEditor && o.SetActorLabel("TsGameSplineActor_" + e), s = [o, GameSplineUtils_1.GameSplineUtils.InitGameSplineBySplineEntity(e, o), new Set], this.Jye.set(e, s), this.j3) || (this.j3 = TimerSystem_1.TimerSystem.Forever(this.zye, TIMER_PERIOD)), s[2].add(new ActorId(t, r)), s[1]
     }
     GetSplineActorBySplineId(e) {
         e = this.Jye.get(e);

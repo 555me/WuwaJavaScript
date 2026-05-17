@@ -87,22 +87,22 @@ class TrapDefenseMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy {
         this.MissionPanel = await this.CreateChildPanel("DynActivityTowerMission", this.View.GetContentPanel(), TrapDefenseMissionPanel_1.TrapDefenseMissionPanel, !0, !0, 5)
     }
     async j6u() {
-        this.MachineSelectPanel = await this.CreateChildPanel("DynActivityTower", this.View.GetContentPanel(), TrapDefenseMachineSelectPanel_1.TrapDefenseMachineSelectPanel, !0, !0, 28), this.MachineSelectPanel.SetInterface(this.N6u)
+        this.MachineSelectPanel = await this.CreateChildPanel("DynActivityTower", this.View.GetContentPanel(), TrapDefenseMachineSelectPanel_1.TrapDefenseMachineSelectPanel, !0, !0, 29), this.MachineSelectPanel.SetInterface(this.N6u)
     }
     async H6u() {
-        this.PreparationPanel = await this.CreateChildPanel("DynActivityTowerEntrance", this.View.GetContentPanel(), TrapDefensePreparationPanel_1.TrapDefensePreparationPanel, !1, !1, 29)
+        this.PreparationPanel = await this.CreateChildPanel("DynActivityTowerEntrance", this.View.GetContentPanel(), TrapDefensePreparationPanel_1.TrapDefensePreparationPanel, !1, !1, 30)
     }
     async $6u() {
-        this.FunctionalPanel = await this.CreateChildPanel("DynTowerTop", this.View.GetContentPanel(), TrapDefenseFunctionalPanel_1.TrapDefenseFunctionalPanel, !0, !1, 30)
+        this.FunctionalPanel = await this.CreateChildPanel("DynTowerTop", this.View.GetContentPanel(), TrapDefenseFunctionalPanel_1.TrapDefenseFunctionalPanel, !0, !1, 31)
     }
     async c7u() {
-        this.CampsiteHpPanel = await this.CreateChildPanel("UiItem_TowerDefenseTips", this.View.GetContentPanel(), TrapDefenseCampsiteHpPanel_1.TrapDefenseCampsiteHpPanel, !0, !1, 31)
+        this.CampsiteHpPanel = await this.CreateChildPanel("UiItem_TowerDefenseTips", this.View.GetContentPanel(), TrapDefenseCampsiteHpPanel_1.TrapDefenseCampsiteHpPanel, !0, !1, 32)
     }
     async Q6u() {
-        this.BuildTipsPanel = await this.CreateChildPanel("DynActivityTowerOperate", this.View.GetContentPanel(), TrapDefenseBuildTipsPanel_1.TrapDefenseBuildTipsPanel, !0, !0, 32)
+        this.BuildTipsPanel = await this.CreateChildPanel("DynActivityTowerOperate", this.View.GetContentPanel(), TrapDefenseBuildTipsPanel_1.TrapDefenseBuildTipsPanel, !0, !0, 33)
     }
     async Sju() {
-        this.ComboPanel = await this.CreateChildPanel("UiItem_TowerDefenseCombo", this.View.GetContentPanel(), TrapDefenseComboPanel_1.TrapDefenseComboPanel, !1, !0, 33)
+        this.ComboPanel = await this.CreateChildPanel("UiItem_TowerDefenseCombo", this.View.GetContentPanel(), TrapDefenseComboPanel_1.TrapDefenseComboPanel, !1, !0, 34)
     }
     async rXc() {
         !Info_1.Info.IsInTouch() || this.MobileSkillPanel || await this.nXc()
@@ -111,13 +111,13 @@ class TrapDefenseMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy {
         Info_1.Info.IsInTouch() || this.DesktopSkillPanel || await this.sXc()
     }
     async nXc() {
-        this.MobileSkillPanel = await this.CreateChildPanel("DynTowerDefenseSkill", this.View.GetContentPanel(), TrapDefenseMobileSkillPanel_1.TrapDefenseMobileSkillPanel, !0, !0, 36)
+        this.MobileSkillPanel = await this.CreateChildPanel("DynTowerDefenseSkill", this.View.GetContentPanel(), TrapDefenseMobileSkillPanel_1.TrapDefenseMobileSkillPanel, !0, !0, 37)
     }
     async sXc() {
-        this.DesktopSkillPanel = await this.CreateChildPanel("DynTowerDefenseSkill", this.View.GetContentPanel(), TrapDefenseDesktopSkillPanel_1.TrapDefenseDesktopSkillPanel, !0, !0, 35)
+        this.DesktopSkillPanel = await this.CreateChildPanel("DynTowerDefenseSkill", this.View.GetContentPanel(), TrapDefenseDesktopSkillPanel_1.TrapDefenseDesktopSkillPanel, !0, !0, 36)
     }
     async Xud() {
-        this.MachineTipsPanel = await this.CreateChildPanel("UiItem_InsideIllustrationsPopup", this.View.GetContentPanel(), TrapDefenseMachineTipsPanel_1.TrapDefenseMachineTipsPanel, !1, !1, 34)
+        this.MachineTipsPanel = await this.CreateChildPanel("UiItem_InsideIllustrationsPopup", this.View.GetContentPanel(), TrapDefenseMachineTipsPanel_1.TrapDefenseMachineTipsPanel, !1, !1, 35)
     }
     VKu() {
         ModelManager_1.ModelManager.TrapDefenseModel.BattleData.IsShopOpen ? ControllerHolder_1.ControllerHolder.TrapDefenseController.OpenTrapDefenseShopOpenTips(() => {

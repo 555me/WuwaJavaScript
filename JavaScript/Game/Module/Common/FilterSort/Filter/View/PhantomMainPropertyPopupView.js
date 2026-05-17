@@ -21,7 +21,7 @@ exports.visionRefineCostTextIdRecord = {
 };
 class CostTabToggleGridProxy extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.j5e = void 0, this.Cost = 0, this.alC = t => {
+        super(...arguments), this.j5e = void 0, this.Cost = 0, this.C1C = t => {
             1 === t && this.j5e && this.j5e(this.Cost)
         }
     }
@@ -31,7 +31,7 @@ class CostTabToggleGridProxy extends GridProxyAbstract_1.GridProxyAbstract {
             [1, UE.UIText],
             [2, UE.UIItem]
         ], this.BtnBindInfo = [
-            [0, this.alC]
+            [0, this.C1C]
         ]
     }
     Refresh(t, i, e) {
@@ -55,7 +55,7 @@ class CostTabToggleGridProxy extends GridProxyAbstract_1.GridProxyAbstract {
 exports.CostTabToggleGridProxy = CostTabToggleGridProxy;
 class PropertyToggleGridProxy extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.j5e = void 0, this.Data = void 0, this.alC = t => {
+        super(...arguments), this.j5e = void 0, this.Data = void 0, this.C1C = t => {
             this.j5e && this.j5e(1 === t, this.Data.FilterId, this.Data.Content ?? "")
         }
     }
@@ -66,7 +66,7 @@ class PropertyToggleGridProxy extends GridProxyAbstract_1.GridProxyAbstract {
             [3, UE.UISprite],
             [4, UE.UIText]
         ], this.BtnBindInfo = [
-            [0, this.alC]
+            [0, this.C1C]
         ]
     }
     OnStart() {
@@ -90,32 +90,32 @@ class PropertyToggleGridProxy extends GridProxyAbstract_1.GridProxyAbstract {
 exports.PropertyToggleGridProxy = PropertyToggleGridProxy;
 class PhantomMainPropertyPopupView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.aho = void 0, this.C0t = void 0, this._Rg = void 0, this.Ihm = void 0, this.O5t = 4, this.OlC = new Map, this.GlC = [4, 3, 1], this.FlC = new Map, this.NlC = () => {
+        super(...arguments), this.aho = void 0, this.C0t = void 0, this._Rg = void 0, this.Ihm = void 0, this.O5t = 4, this.Q1C = new Map, this.X1C = [4, 3, 1], this.Y1C = new Map, this.J1C = () => {
             var t = new CostTabToggleGridProxy;
-            return t.SetToggleFunction(this.VlC), t
-        }, this.HlC = () => {
+            return t.SetToggleFunction(this.z1C), t
+        }, this.Z1C = () => {
             var t = new PropertyToggleGridProxy;
-            return t.SetToggleFunction(this.jlC), t
-        }, this.VlC = t => {
-            this.$lC(t)
-        }, this.jlC = (t, i, e) => {
-            this.zcC(i, t, e), this.WlC(), this.KlC()
-        }, this.QlC = t => {
+            return t.SetToggleFunction(this.e_C), t
+        }, this.z1C = t => {
+            this.t_C(t)
+        }, this.e_C = (t, i, e) => {
+            this.SgC(i, t, e), this.i_C(), this.r_C()
+        }, this.o_C = t => {
             var i = 1 === t,
                 t = this.Ihm?.GetScrollItemList();
             if (t) {
-                for (const e of t) this.zcC(e.Data.FilterId, i, e.Data.Content ?? ""), e.SetSelectedState(i);
-                this.KlC()
+                for (const e of t) this.SgC(e.Data.FilterId, i, e.Data.Content ?? ""), e.SetSelectedState(i);
+                this.r_C()
             }
         }, this.Fc_ = () => {
-            this.OlC.clear();
+            this.Q1C.clear();
             var t = this.Ihm?.GetScrollItemList();
             if (t)
                 for (const i of t) i.SetSelectedState(!1);
-            this.WlC(), this.KlC()
+            this.i_C(), this.r_C()
         }, this.p5t = () => {
             const e = new Map;
-            this.OlC.forEach(t => {
+            this.Q1C.forEach(t => {
                 t.forEach((t, i) => {
                     e.set(i, t)
                 })
@@ -137,56 +137,56 @@ class PhantomMainPropertyPopupView extends UiViewBase_1.UiViewBase {
             [8, UE.UIItem],
             [9, UE.UIText]
         ], this.BtnBindInfo = [
-            [3, this.QlC],
+            [3, this.o_C],
             [6, this.Fc_],
             [7, this.p5t]
         ]
     }
     async OnBeforeStartAsync() {
-        this.C0t = this.OpenParam, await this.XlC(), this.YlC(), this.aho = new PhantomManagerConfigNewFetterItem_1.PhantomManagerConfigNewElementItem, await this.aho.CreateThenShowByActorAsync(this.GetItem(8).GetOwner()), this.V0C()
+        this.C0t = this.OpenParam, await this.n_C(), this.s_C(), this.aho = new PhantomManagerConfigNewFetterItem_1.PhantomManagerConfigNewElementItem, await this.aho.CreateThenShowByActorAsync(this.GetItem(8).GetOwner()), this.CSC()
     }
     OnStart() {
-        this.JlC(), this.zlC();
+        this.a_C(), this.h_C();
         var t = this.C0t?.DefaultSelectCostTab ?? 4;
-        this.$lC(t)
+        this.t_C(t)
     }
-    async XlC() {
+    async n_C() {
         var t = this.GetHorizontalLayout(0);
-        t && (this._Rg = new GenericLayout_1.GenericLayout(t, this.NlC), await this._Rg.RefreshByDataAsync(this.GlC), this._Rg.SelectGridProxy(0))
+        t && (this._Rg = new GenericLayout_1.GenericLayout(t, this.J1C), await this._Rg.RefreshByDataAsync(this.X1C), this._Rg.SelectGridProxy(0))
     }
-    V0C() {
+    CSC() {
         var t;
         this.aho.SetUiActive(void 0 !== this.C0t?.CurrentFetterId), void 0 !== this.C0t?.CurrentFetterId ? (t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(this.C0t.CurrentFetterId), this.aho.Refresh(t.FetterElementPath), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "PhantomFilterSonataTips_1")) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "PhantomFilterSonataTips_2")
     }
-    YlC() {
+    s_C() {
         var t = this.GetScrollViewWithScrollbar(4);
-        t && (this.Ihm = new GenericScrollViewNew_1.GenericScrollViewNew(t, this.HlC))
+        t && (this.Ihm = new GenericScrollViewNew_1.GenericScrollViewNew(t, this.Z1C))
     }
-    $lC(t) {
-        this.O5t = t, this.ZlC(), this.e1C(), this.WlC(), this.KlC()
+    t_C(t) {
+        this.O5t = t, this.l_C(), this.__C(), this.i_C(), this.r_C()
     }
-    ZlC() {
+    l_C() {
         var t = this._Rg?.GetLayoutItemList();
         if (t)
             for (const i of t) i.SetSelectedState(i.Cost === this.O5t)
     }
-    zlC() {
+    h_C() {
         var t = ModelManager_1.ModelManager.FilterModel?.GetFilterResultData(this.C0t.UniqueId);
-        t && (t = t.GetSelectRuleDataById(26)) && (this.OlC.clear(), t.forEach((t, i) => {
-            for (const e of ConfigManager_1.ConfigManager.FilterConfig.GetCostByMainMainProp(i)) this.OlC.has(e) || this.OlC.set(e, new Map), this.OlC.get(e).set(i, t)
-        }), this.KlC())
+        t && (t = t.GetSelectRuleDataById(26)) && (this.Q1C.clear(), t.forEach((t, i) => {
+            for (const e of ConfigManager_1.ConfigManager.FilterConfig.GetCostByMainMainProp(i)) this.Q1C.has(e) || this.Q1C.set(e, new Map), this.Q1C.get(e).set(i, t)
+        }), this.r_C())
     }
-    KlC() {
+    r_C() {
         var t = this._Rg?.GetLayoutItemList();
         if (t)
             for (const e of t) {
-                var i = this.OlC.has(e.Cost) && 0 < this.OlC.get(e.Cost).size;
+                var i = this.Q1C.has(e.Cost) && 0 < this.Q1C.get(e.Cost).size;
                 e.SetMarkVisible(i)
             }
     }
-    JlC() {
-        for (const s of this.GlC)
-            if (!this.FlC.has(s)) {
+    a_C() {
+        for (const s of this.X1C)
+            if (!this.Y1C.has(s)) {
                 var t = [];
                 for (const r of ConfigManager_1.ConfigManager.FilterConfig.GetMainPropIdsByCost(s)) {
                     var i = ConfigManager_1.ConfigManager.SortConfig.GetSortRuleName(r, 4),
@@ -194,17 +194,17 @@ class PhantomMainPropertyPopupView extends UiViewBase_1.UiViewBase {
                         e = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexIcon(e);
                     t.push(new FilterData_1.FilterItemData(r, i, e))
                 }
-                this.FlC.set(s, t)
+                this.Y1C.set(s, t)
             }
     }
-    e1C() {
-        var t = this.FlC.get(this.O5t);
+    __C() {
+        var t = this.Y1C.get(this.O5t);
         t && this.Ihm?.RefreshByData(t, () => {
-            this.t1C()
+            this.u_C()
         })
     }
-    t1C() {
-        var t = this.OlC.get(this.O5t),
+    u_C() {
+        var t = this.Q1C.get(this.O5t),
             i = this.Ihm?.GetScrollItemList();
         if (i)
             for (const s of i) {
@@ -212,10 +212,10 @@ class PhantomMainPropertyPopupView extends UiViewBase_1.UiViewBase {
                 s.SetSelectedState(e)
             }
     }
-    WlC() {
-        var t = this.OlC.get(this.O5t);
+    i_C() {
+        var t = this.Q1C.get(this.O5t);
         let i = !0;
-        var e = this.FlC.get(this.O5t);
+        var e = this.Y1C.get(this.O5t);
         if (e)
             for (const s of e)
                 if (!t?.has(s.FilterId)) {
@@ -224,10 +224,10 @@ class PhantomMainPropertyPopupView extends UiViewBase_1.UiViewBase {
                 } e = this.GetExtendToggle(3);
         e && e.SetToggleState(i ? 1 : 0, !1)
     }
-    zcC(i, e, s) {
+    SgC(i, e, s) {
         for (const r of ConfigManager_1.ConfigManager.FilterConfig.GetCostByMainMainProp(i)) {
-            let t = this.OlC.get(r);
-            t || (t = new Map, this.OlC.set(r, t)), e ? t.set(i, s) : t.delete(i)
+            let t = this.Q1C.get(r);
+            t || (t = new Map, this.Q1C.set(r, t)), e ? t.set(i, s) : t.delete(i)
         }
     }
 }

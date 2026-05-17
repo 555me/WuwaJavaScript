@@ -18,7 +18,7 @@ class RequireAndLimits {
 exports.RequireAndLimits = RequireAndLimits, exports.DEFAULT_WEAPON_TYPE_NOT_PASS = -2;
 class RequirementPayload {
     constructor() {
-        this.SkillId = -1, this.SkillGenre = -1, this.BattleFlags = [], this.CalculateType = -1, this.DamageType = -1, this.DamageSubTypes = [], this.SmashType = -1, this.BulletId = void 0, this.BuffId = void 0, this.IsCritical = !1, this.IsImmune = !1, this.IsTargetKilled = !1, this.ElementType = 0, this.WeaponType = -1, this.PartId = -1, this.PartTag = 0, this.BulletTags = [], this.SkillDamageCount = void 0, this.BulletDamageCount = void 0, this.BulletMessageId = void 0, this.SkillMessageId = void 0, this.CounterType = void 0, this.SourceType = Protocol_1.Aki.Protocol.XAs.Proto_FromBullet, this.ChangeWeaknessType = void 0
+        this.SkillId = -1, this.SkillGenre = -1, this.BattleFlags = [], this.CalculateType = -1, this.DamageType = -1, this.DamageSubTypes = [], this.SmashType = -1, this.BulletId = void 0, this.BuffId = void 0, this.IsCritical = !1, this.IsImmune = !1, this.IsTargetKilled = !1, this.ElementType = 0, this.WeaponType = -1, this.PartId = -1, this.PartTag = 0, this.BulletTags = [], this.SkillDamageCount = void 0, this.SkillDamageCountByVictim = void 0, this.BulletDamageCount = void 0, this.BulletMessageId = void 0, this.SkillMessageId = void 0, this.CounterType = void 0, this.SourceType = Protocol_1.Aki.Protocol.XAs.Proto_FromBullet, this.ChangeWeaknessType = void 0
     }
     PartialAssign(t) {
         return Object.assign(this, t)

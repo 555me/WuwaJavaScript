@@ -26,7 +26,7 @@ const UE = require("ue"),
     SAFE_DISTANCE_SQAURED = 3e3;
 class FlowActionSetPlotMode extends FlowActionBase_1.FlowActionBase {
     constructor() {
-        super(...arguments), this.Y$i = !1, this.J$i = void 0, this.z$i = -1, this.Z$i = 0, this.eYi = void 0, this.w9s = void 0, this.TJC = void 0, this.tYi = e => {
+        super(...arguments), this.Y$i = !1, this.J$i = void 0, this.z$i = -1, this.Z$i = 0, this.eYi = void 0, this.w9s = void 0, this.Fnp = void 0, this.tYi = e => {
             ModelManager_1.ModelManager.InteractionModel.IsInteractionTurning && this.Z$i < GUARANTEED_WAIT_TIME ? this.Z$i += e : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "C级剧情等待交互转身-结束", ["waitTime", this.Z$i]), ControllerHolder_1.ControllerHolder.PlotController.RemoveTick(this.z$i), this.Z$i = 0, this.z$i = -1, this.J$i.SetResult(), this.J$i = void 0)
         }, this.Ilt = () => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "剧情前保底传送 -结束");
@@ -37,11 +37,11 @@ class FlowActionSetPlotMode extends FlowActionBase_1.FlowActionBase {
     OnExecute() {
         this.Y$i = this.Context.HasAdjustCamera;
         var e = this.ActionInfo.Params;
-        ModelManager_1.ModelManager.PlotModel.PlotConfig.SetMode(e), ModelManager_1.ModelManager.PlotModel.ApplyPlotConfig(this.Y$i), this.eYi = e.FastFadeIn, this.Context.IsWaitRenderData = !e.NoUiEnterAnimation, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "SetPlotMode", ["Level", e.Mode], ["ChangeRole", e.IsSwitchMainRole], ["DisableAutoFadeOut", e.DisableAutoFadeOut]), this.Context?.UiParam?.ViewName && !UiManager_1.UiManager.IsViewShow(this.Context.UiParam.ViewName) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "剧情界面所依赖的界面未打开，本段剧情跳过", ["ViewName", this.Context.UiParam.ViewName]), this.Context.IsBackground = !0, this.FinishExecute(!0)) : (this.TJC = this.Context?.NeedPreloadUiSequenceData, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnExecuteAfterSetPlotMode), e = [this.A31(), this.b9s(), this.tJ(), this.Ncp(e)], Promise.all(e).finally(() => {
+        ModelManager_1.ModelManager.PlotModel.PlotConfig.SetMode(e), ModelManager_1.ModelManager.PlotModel.ApplyPlotConfig(this.Y$i), this.eYi = e.FastFadeIn, this.Context.IsWaitRenderData = !e.NoUiEnterAnimation, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "SetPlotMode", ["Level", e.Mode], ["ChangeRole", e.IsSwitchMainRole], ["DisableAutoFadeOut", e.DisableAutoFadeOut]), this.Context?.UiParam?.ViewName && !UiManager_1.UiManager.IsViewShow(this.Context.UiParam.ViewName) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "剧情界面所依赖的界面未打开，本段剧情跳过", ["ViewName", this.Context.UiParam.ViewName]), this.Context.IsBackground = !0, this.FinishExecute(!0)) : (this.Fnp = this.Context?.NeedPreloadUiSequenceData, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnExecuteAfterSetPlotMode), e = [this.A31(), this.b9s(), this.tJ(), this.Vwp(e)], Promise.all(e).finally(() => {
             this.FinishExecute(!0)
         }))
     }
-    async Ncp(e) {
+    async Vwp(e) {
         var t = this.nYi(),
             i = ModelManager_1.ModelManager.SequenceModel.SkipUiWaiting,
             e = (e.FilmModeConfig?.IsAdaptFilmAspectRatio && (ModelManager_1.ModelManager.PlotModel.HasEnterMovieMode = !0, await t, e = ControllerHolder_1.ControllerHolder.MovieModeController.EnterMovieMode({
@@ -69,12 +69,12 @@ class FlowActionSetPlotMode extends FlowActionBase_1.FlowActionBase {
     }
     async SOu() {
         const i = new Array;
-        if (this.TJC) {
-            for (const t of this.TJC) ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.GetAsset(t, UE.BP_SequenceData_C, e => {
+        if (this.Fnp) {
+            for (const t of this.Fnp) ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.GetAsset(t, UE.BP_SequenceData_C, e => {
                 if (e?.GeneratedData?.PreloadUiArray)
                     for (const t of (0, ObjectUtils_1.ueArrayToArray)(e.GeneratedData.PreloadUiArray)) i.push(t)
             });
-            this.TJC = void 0, this.Context && (this.Context.NeedPreloadUiSequenceData = void 0)
+            this.Fnp = void 0, this.Context && (this.Context.NeedPreloadUiSequenceData = void 0)
         }
         var e;
         0 !== i.length && (e = PlotController_1.PlotController.GetCurrentViewName(), e = UiManager_1.UiManager.GetViewByName(e)) && e instanceof PlotSubtitleView_1.PlotSubtitleView && await e.PrePreloadOpenBackgroundUi(i)

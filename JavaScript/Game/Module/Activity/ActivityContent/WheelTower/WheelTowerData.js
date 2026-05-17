@@ -46,7 +46,7 @@ class EnergyInfo {
 exports.EnergyInfo = EnergyInfo;
 class WheelTowerData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.CycleId = -1, this.CycleBeginTime = -1, this.CycleEndTime = -1, this.x0f = new Map, this.B0f = new Map, this.QY = new Map, this.Y5c = 1, this.fcC = 0, this.UG_ = 0, this.gcC = new Map, this.CcC = [], this.A1C = new Map, this.IsRequestedRecommendLineUp = !1
+        super(...arguments), this.CycleId = -1, this.CycleBeginTime = -1, this.CycleEndTime = -1, this.x0f = new Map, this.B0f = new Map, this.QY = new Map, this.Y5c = 1, this.GfC = 0, this.UG_ = 0, this.FfC = new Map, this.NfC = [], this.N_C = new Map, this.IsRequestedRecommendLineUp = !1
     }
     PhraseEx(e) {
         ModelManager_1.ModelManager.WheelTowerModel.SetActivityId(this.Id);
@@ -151,7 +151,7 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData {
                 const t = ModelManager_1.ModelManager.WheelTowerModel.TryGetRealRoleId(e.Q6n);
                 0 !== e.Qtm && r.WeaponEnergyMap.set(e.Qtm, t), e.zif.forEach(e => {
                     0 !== e && r.PhantomEnergyMap.set(e, t)
-                }), r.SkillBranchMap.set(t, e.I8C), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] wheel tower energy", ["realRoleId", t], ["skillBranchId", e.I8C])
+                }), r.SkillBranchMap.set(t, e.ajC), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] wheel tower energy", ["realRoleId", t], ["skillBranchId", e.ajC])
             })
         }), r
     }
@@ -217,22 +217,22 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData {
         return e ? e.length : 0
     }
     ParseSeasonInfo(e) {
-        this.Y5c = e.UHn, this.fcC = MathUtils_1.MathUtils.LongToNumber(e.UoC), this.UG_ = MathUtils_1.MathUtils.LongToNumber(e.xoC), this.CcC = e.jif;
-        e = e.BoC;
+        this.Y5c = e.UHn, this.GfC = MathUtils_1.MathUtils.LongToNumber(e.HnC), this.UG_ = MathUtils_1.MathUtils.LongToNumber(e.jnC), this.NfC = e.jif;
+        e = e.$nC;
         this.UpdateSeasonTaskList(e)
     }
     UpdateSeasonTaskList(e) {
         e.forEach(e => {
-            this.pcC(e)
+            this.VfC(e)
         })
     }
     RemoveSeasonTaskList(e) {
         e.forEach(e => {
-            this.gcC.delete(e)
+            this.FfC.delete(e)
         })
     }
-    pcC(e) {
-        let t = this.gcC.get(e.s5n);
+    VfC(e) {
+        let t = this.FfC.get(e.s5n);
         switch ((t = t || new ActivityCommonDefine_1.ActivityTaskData).Id = e.s5n, t.Current = e.lMs, t.Target = e.j6n, e.H6n) {
             case Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning:
                 t.Status = 1;
@@ -243,34 +243,34 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData {
             case Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken:
                 t.Status = 2
         }
-        this.gcC.set(e.s5n, t)
+        this.FfC.set(e.s5n, t)
     }
     OnSeasonTaskClaim(e) {
         e.forEach(e => {
-            e = this.gcC.get(e);
+            e = this.FfC.get(e);
             e && (e.Status = 2)
         }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     OnSeasonScoreClaim(e) {
         e.forEach(e => {
-            this.CcC.includes(e) || this.CcC.push(e)
+            this.NfC.includes(e) || this.NfC.push(e)
         }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     GetCurrentSeasonId() {
         return this.Y5c
     }
     GetSeasonBeginTime() {
-        return this.fcC
+        return this.GfC
     }
     GetSeasonEndTime() {
         return this.UG_
     }
     GetSeasonTaskList() {
-        return [...this.gcC.values()]
+        return [...this.FfC.values()]
     }
     GetSeasonRewardIdsByState(e) {
         var t = [];
-        for (const r of this.gcC.values()) r.Status === e && t.push(r.Id);
+        for (const r of this.FfC.values()) r.Status === e && t.push(r.Id);
         return t
     }
     GetCanReceiveSeasonRewardIds() {
@@ -285,11 +285,11 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData {
         var t = CommonParamById_1.configCommonParamById.GetIntConfig("NewTowerScoreItem") ?? 0,
             r = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t),
             i = [];
-        for (const n of e) !this.CcC.includes(n.Id) && r >= n.Score && i.push(n.Id);
+        for (const n of e) !this.NfC.includes(n.Id) && r >= n.Score && i.push(n.Id);
         return i
     }
     IsSeasonScoreRewardReceived(e) {
-        return this.CcC.includes(e)
+        return this.NfC.includes(e)
     }
     OnAddNewRecord(e) {
         var t = e.gG_,
@@ -341,9 +341,9 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData {
         ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, 0, this.CycleId, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     ShouldShowSeasonRewardRedDot() {
-        return !!this.DVC() || this.HasAnySeasonRewardCanReceive()
+        return !!this.PWC() || this.HasAnySeasonRewardCanReceive()
     }
-    DVC() {
+    PWC() {
         return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 2, this.Y5c, 0)
     }
     RecordReadSeasonReward() {
@@ -373,9 +373,9 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData {
         ModelManager_1.ModelManager.ActivityModel?.SaveActivityData(this.Id, 1, this.CycleId, e, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     HasBossHandBookRedDot() {
-        return !!this.YfC()
+        return !!this.TvC()
     }
-    YfC() {
+    TvC() {
         return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 4, this.CycleId, 0)
     }
     RecordOpenBossHandBook() {
@@ -392,11 +392,11 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData {
         return !!this.IsInCycle() && (e = this.GetReceivedSeasonRewardIds().length >= this.GetSeasonTaskList().length, t = this.GetCurrentRewardProgress() >= this.GetTotalRewardProgress(), e) && t
     }
     UpdateRecommendLineUp(e) {
-        for (const t of e) this.A1C.has(t.gG_) || this.A1C.set(t.gG_, new Map), this.A1C.get(t.gG_).set(t.Nkd, t.FoC);
+        for (const t of e) this.N_C.has(t.gG_) || this.N_C.set(t.gG_, new Map), this.N_C.get(t.gG_).set(t.Nkd, t.YnC);
         this.IsRequestedRecommendLineUp = !0
     }
     GetLevelRecommendTeam(e, t) {
-        return this.A1C.get(e)?.get(t) ?? []
+        return this.N_C.get(e)?.get(t) ?? []
     }
 }
 exports.WheelTowerData = WheelTowerData;

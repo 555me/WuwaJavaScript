@@ -2,18 +2,20 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 });
-const UE = require("ue"),
+const TsAnimNotifyBase_1 = require("./TsAnimNotifyBase"),
     Info_1 = require("../../Core/Common/Info"),
     TsBaseCharacter_1 = require("../Character/TsBaseCharacter"),
     Global_1 = require("../Global"),
     ControllerHolder_1 = require("../Manager/ControllerHolder"),
     ModelManager_1 = require("../Manager/ModelManager"),
     CharacterUtils_1 = require("../NewWorld/Character/CharacterUtils");
-class TsAnimNotifyControllerShake extends UE.KuroAnimNotify {
+class TsAnimNotifyControllerShake extends TsAnimNotifyBase_1.default {
     constructor() {
         super(...arguments), this.Effect = void 0, this.Name = void 0, this.IsLooping = !1, this.IsIgnoreTimeDilation = !1, this.IsPlayWhilePaused = !1
     }
-    Constructor() {}
+    Constructor() {
+        super.Constructor()
+    }
     K2_Notify(r, e) {
         if (Info_1.Info.IsInGamepad()) {
             r = r.GetOwner();

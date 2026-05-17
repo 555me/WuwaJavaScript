@@ -42,6 +42,10 @@ class LoginOfficialView extends UiTickViewBase_1.UiTickViewBase {
             this.RefreshDownLoadState()
         }, this.OTf = !1, this.OnClickQRCodeLoginBtn = () => {
             ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfCanQRCodeLogin() ? ControllerHolder_1.ControllerHolder.KuroSdkController.DoQRCodeLogin() : Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "扫码登录未开启")
+        }, this.Ifp = () => {
+            UiManager_1.UiManager.OpenView("MenuViewPopView", {
+                OpenScene: 1
+            })
         }, this.HEi = () => {
             this.qMi(!0)
         }, this.jEi = () => {
@@ -152,7 +156,8 @@ class LoginOfficialView extends UiTickViewBase_1.UiTickViewBase {
             [23, UE.UISprite],
             [24, UE.UIText],
             [25, UE.UIText],
-            [26, UE.UIText]
+            [26, UE.UIText],
+            [27, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
             [0, this.HEi],
             [1, this.jEi],
@@ -166,7 +171,8 @@ class LoginOfficialView extends UiTickViewBase_1.UiTickViewBase {
             [11, this.YEi],
             [12, this.JEi],
             [14, this.zEi],
-            [20, this.OnClickQRCodeLoginBtn]
+            [20, this.OnClickQRCodeLoginBtn],
+            [27, this.Ifp]
         ]
     }
     async OnBeforeStartAsync() {

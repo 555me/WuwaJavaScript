@@ -13,7 +13,7 @@ const UE = require("ue"),
     CubeResultItem_1 = require("./CubeResultItem");
 class SlidingBlocksSettlementView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.JWC = void 0, this.Het = [], this.$It = !1
+        super(...arguments), this.uZC = void 0, this.Het = [], this.$It = !1
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -35,11 +35,11 @@ class SlidingBlocksSettlementView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         await super.OnBeforeStartAsync(), this.GetItem(5).SetUIActive(!1), this.GetText(1).ShowTextNew("GenericPromptTypes_3_GeneralText");
         var e = ModelManager_1.ModelManager.SlidingBlocksModel.GameData.ServerData;
-        this.$It = e.IsWin, await this.ZWC(e.HistoryScore, e.RewardList), this.GLf(e.InstanceId)
+        this.$It = e.IsWin, await this.cZC(e.HistoryScore, e.RewardList), this.GLf(e.InstanceId)
     }
-    async ZWC(e, t) {
+    async cZC(e, t) {
         var i, r = ModelManager_1.ModelManager.SlidingBlocksModel.GameData;
-        "MainLine" !== r.PlayMode && (i = this.GetItem(20), this.JWC = new CubeResultItem_1.CubeResultItem(r.Score, r.Score > e, t), await this.JWC.CreateThenShowByResourceIdAsync("UiItem_CubeResult", i))
+        "MainLine" !== r.PlayMode && (i = this.GetItem(20), this.uZC = new CubeResultItem_1.CubeResultItem(r.Score, r.Score > e, t), await this.uZC.CreateThenShowByResourceIdAsync("UiItem_CubeResult", i))
     }
     GLf(e) {
         var t = [],

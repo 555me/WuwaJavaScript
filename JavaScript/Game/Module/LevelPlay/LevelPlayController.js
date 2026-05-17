@@ -46,10 +46,10 @@ const UE = require("ue"),
     };
 class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAssistantBase {
     static OnRegisterNetEvent() {
-        super.OnRegisterNetEvent(), Net_1.Net.Register(25844, LevelPlayController.Opi), Net_1.Net.Register(28004, LevelPlayController.kpi), Net_1.Net.Register(27828, LevelPlayController.Fpi), Net_1.Net.Register(29565, LevelPlayController.Vpi), Net_1.Net.Register(21735, LevelPlayController.Hpi), Net_1.Net.Register(16318, LevelPlayController.jpi), Net_1.Net.Register(29133, LevelPlayController.oja)
+        super.OnRegisterNetEvent(), Net_1.Net.Register(28760, LevelPlayController.Opi), Net_1.Net.Register(16396, LevelPlayController.kpi), Net_1.Net.Register(29347, LevelPlayController.Fpi), Net_1.Net.Register(22425, LevelPlayController.Vpi), Net_1.Net.Register(21496, LevelPlayController.Hpi), Net_1.Net.Register(27813, LevelPlayController.jpi), Net_1.Net.Register(29366, LevelPlayController.oja)
     }
     static OnUnRegisterNetEvent() {
-        super.OnRegisterNetEvent(), Net_1.Net.UnRegister(25844), Net_1.Net.UnRegister(28004), Net_1.Net.UnRegister(27828), Net_1.Net.UnRegister(29565), Net_1.Net.UnRegister(21735), Net_1.Net.UnRegister(16318), Net_1.Net.UnRegister(29133)
+        super.OnRegisterNetEvent(), Net_1.Net.UnRegister(28760), Net_1.Net.UnRegister(16396), Net_1.Net.UnRegister(29347), Net_1.Net.UnRegister(22425), Net_1.Net.UnRegister(21496), Net_1.Net.UnRegister(27813), Net_1.Net.UnRegister(29366)
     }
     static OnAddEvents() {
         super.OnAddEvents(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AnyCharGravityDirectChanged, LevelPlayController.M6c), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, LevelPlayController.dLe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead, LevelPlayController.Uku), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, LevelPlayController.nye)
@@ -177,7 +177,7 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
             F4n: MathUtils_1.MathUtils.NumberToLong(e),
             Cal: r
         });
-        ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId = l.Id, Net_1.Net.Call(27485, e, e => {
+        ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId = l.Id, Net_1.Net.Call(29375, e, e => {
             ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId = 0, e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (e = ConfigManager_1.ConfigManager.ErrorCodeConfig.GetTextByErrorId(e.Q4n), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(e)) : l.UpdateCanGetReward(!1)
         })
     }

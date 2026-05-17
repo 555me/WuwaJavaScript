@@ -57,7 +57,7 @@ class QuestNewModel extends ModelBase_1.ModelBase {
     }
     InitQuestConfig() {
         var e;
-        PublicUtil_1.PublicUtil.UseDbConfig() || (this.ono.clear(), this.rno.clear(), e = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfig.QuestListDir), GeneralLogicTreeConfigUtil_1.GeneralLogicTreeConfigUtil.InitConfig(e, this.Zpi))
+        PublicUtil_1.PublicUtil.UseDbConfig() || (this.ono.clear(), this.rno.clear(), e = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfig.QuestListExportDir), GeneralLogicTreeConfigUtil_1.GeneralLogicTreeConfigUtil.InitConfig(e, this.Zpi))
     }
     AddQuest(e) {
         var t, i = this.GetQuestConfig(e);

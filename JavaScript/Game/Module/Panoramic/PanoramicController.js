@@ -24,8 +24,9 @@ class PanoramicController extends ControllerBase_1.ControllerBase {
     }
     static OnTick(e) {
         if (!this.Y6m || this.Y6m?.GetPointNum() <= 0) this.Y6m.SetCurrentPanoramic(void 0);
-        else if (this.CheckDisablePanoramic()) {
+        else if (this.IsInFight()) {
             var r;
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 45, "[环视]进入战斗");
             for ([, r] of this.Y6m.GetPoint() ?? []) this.vIg(r);
             this.Y6m.SetCurrentPanoramic(void 0, !0), this.Y6m.ChangeAllPanoramicType(2), this.RemoveInputLayer()
         } else ModelManager_1.ModelManager.PanoramicModel?.IsPanoramic || this.z6m()
@@ -53,17 +54,10 @@ class PanoramicController extends ControllerBase_1.ControllerBase {
     }
     static InteractPawn() {
         var e, r, a;
-        this.CheckDisablePanoramic() || (this.CheckCanEnterCameraGuide() ? (e = this.Y6m.GetCurrentPanoramic()) && e.Entity ? e.CheckCondition() ? (r = e.Entity.GetComponent(212)) && (a = r.GetInteractController()) && a.CurrentInteractOption && r.PanoramicInteract(a.CurrentInteractOption.InstanceId) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 45, "[环视] InteractPawn成功", ["currentPanoramic", e.GetId()]), e.ChangeSpotHidden(!0)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 45, "[环视] InteractPawn 检查未通过", ["currentPanoramic", e.GetId()]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 45, "[环视] InteractPawn 现在的Panoramic为空") : Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 74, "[环视] InteractPawn 当前无法进入CameraGuide"))
+        this.IsInFight() ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 45, "[环视] InteractPawn 在战斗中") : this.CheckCanEnterCameraGuide() ? (e = this.Y6m.GetCurrentPanoramic()) && e.Entity ? e.CheckCondition() ? (r = e.Entity.GetComponent(212)) && (a = r.GetInteractController()) && a.CurrentInteractOption && r.PanoramicInteract(a.CurrentInteractOption.InstanceId) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 45, "[环视] InteractPawn成功", ["currentPanoramic", e.GetId()]), e.ChangeSpotHidden(!0)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 45, "[环视] InteractPawn 检查未通过", ["currentPanoramic", e.GetId()]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 45, "[环视] InteractPawn 现在的Panoramic为空") : Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 74, "[环视] InteractPawn 当前无法进入CameraGuide")
     }
-    static wK() {
+    static IsInFight() {
         return Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(220)?.HasTag(1996802261) ?? !1
-    }
-    static Xb() {
-        var e;
-        return !!ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(50)?.IsInAir() || !(!(e = this.I_g()) || !(e = e.GetComponent(268)?.GetMotorSubState()) || 3 !== e && 5 !== e)
-    }
-    static CheckDisablePanoramic() {
-        return this.wK() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 74, "[环视] CheckDisablePanoramic 在战斗中"), !0) : !!this.Xb() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 74, "[环视] CheckDisablePanoramic 空中时禁用环视"), !0)
     }
     static CheckCanEnterCameraGuide() {
         var e = ControllerHolder_1.ControllerHolder.CameraController.FightCamera?.LogicComponent;

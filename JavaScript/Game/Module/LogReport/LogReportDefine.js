@@ -179,7 +179,7 @@ let InstFightStartRecord = class InstFightStartRecord extends PlayerCommonLogDat
     }),
     LoginProcessLink = (DeathRecord = __decorate([CheckEventIdUnique("102706")], DeathRecord), exports.DeathRecord = DeathRecord, class LoginProcessLink extends CommonLogData {
         constructor() {
-            super(...arguments), this.event_id = "18000", this.s_trace_id = "", this.s_user_id = "", this.s_user_name = "", this.s_login_step = "", this.s_app_version = "", this.s_launcher_version = "", this.s_resource_version = "", this.s_client_version = "", this.i_error_code = 0, this.s_cpu_info = "", this.s_device_info = "", this.s_driver_date = "", this.s_device_id = "", this.s_command_line = "", this.s_os = "", this.s_os_version = "", this.o_ini_info = []
+            super(...arguments), this.event_id = "18000", this.s_trace_id = "", this.s_user_id = "", this.s_user_name = "", this.s_login_step = "", this.s_app_version = "", this.s_launcher_version = "", this.s_resource_version = "", this.s_client_version = "", this.i_error_code = 0, this.s_cpu_info = "", this.s_device_info = "", this.s_driver_date = "", this.s_device_id = "", this.s_command_line = "", this.s_os = "", this.s_os_version = "", this.o_ini_info = [], this.s_selected_udp_host = "", this.b_udp_host_pick_by_detection = !1
         }
     }),
     ReconvProcessLink = (LoginProcessLink = __decorate([CheckEventIdUnique("18000")], LoginProcessLink), exports.LoginProcessLink = LoginProcessLink, class ReconvProcessLink extends CommonLogData {
@@ -445,10 +445,10 @@ let ActivityViewOpenLogData = class ActivityViewOpenLogData extends PlayerCommon
     }),
     SubPackageClearSpaceFinishLogEvent = (SubPackageClearSpaceLogEvent = __decorate([CheckEventIdUnique("1710")], SubPackageClearSpaceLogEvent), exports.SubPackageClearSpaceLogEvent = SubPackageClearSpaceLogEvent, class SubPackageClearSpaceFinishLogEvent extends CommonLogData {
         constructor() {
-            super(...arguments), this.event_id = "1709", this.i_task_id = 0, this.i_required_space = 0, this.i_remaining_space = 0, this.b_if_storage_alert = !1
+            super(...arguments), this.event_id = "1711", this.i_task_id = 0, this.i_required_space = 0, this.i_remaining_space = 0, this.b_if_storage_alert = !1
         }
     });
-SubPackageClearSpaceFinishLogEvent = __decorate([CheckEventIdUnique("1709")], SubPackageClearSpaceFinishLogEvent), exports.SubPackageClearSpaceFinishLogEvent = SubPackageClearSpaceFinishLogEvent;
+SubPackageClearSpaceFinishLogEvent = __decorate([CheckEventIdUnique("1711")], SubPackageClearSpaceFinishLogEvent), exports.SubPackageClearSpaceFinishLogEvent = SubPackageClearSpaceFinishLogEvent;
 class InitialMobileResCleanUpViewLogEvent extends CommonLogData {
     constructor() {
         super(...arguments), this.event_id = "1712", this.i_remaining_space = 0, this.i_type = 0, this.s_trace_id = "", this.unique_id = "", this.player_id = ""
@@ -594,7 +594,7 @@ let MobileResCleanUpFinishLogEvent = class MobileResCleanUpFinishLogEvent extend
     }),
     RoleDevLogEvent = (UiInteractChatLogEvent = __decorate([CheckEventIdUnique("1809")], UiInteractChatLogEvent), exports.UiInteractChatLogEvent = UiInteractChatLogEvent, class RoleDevLogEvent extends PlayerCommonLogData {
         constructor() {
-            super(...arguments), this.event_id = "1807", this.i_role_id = 0, this.i_role_type = 0, this.i_main_page = 0, this.i_sub_page = 0
+            super(...arguments), this.event_id = "1807", this.i_role_id = 0, this.i_role_type = 0, this.i_main_page = 0, this.i_sub_page = 0, this.i_type = 0
         }
     }),
     RoleSkillTreeLogEvent = (RoleDevLogEvent = __decorate([CheckEventIdUnique("1807")], RoleDevLogEvent), exports.RoleDevLogEvent = RoleDevLogEvent, class RoleSkillTreeLogEvent extends PlayerCommonLogData {

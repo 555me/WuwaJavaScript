@@ -18,7 +18,7 @@ const UE = require("ue"),
     SpringManorBrochureItem_1 = require("./Item/SpringManorBrochureItem");
 class SpringManorBrochureView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.Byg = void 0, this.LOe = 0, this.m5g = 0, this.VYg = !1, this.AIf = (e, r) => {
+        super(...arguments), this.lqe = void 0, this.Byg = void 0, this.LOe = 0, this.m5g = 0, this.zJg = !1, this.AIf = (e, r) => {
             var i;
             "Sequence_Content_In" === r ? (i = this.Byg?.GetItemByIndex(this.m5g)) && this.GetScrollViewWithScrollbar(1)?.ScrollTo(i, !0) : "Sequence_Brochure_Start_Unlock" === r && this.J8g()
         }, this.qoc = () => {
@@ -34,7 +34,7 @@ class SpringManorBrochureView extends UiViewBase_1.UiViewBase {
             e = {
                 ActivityId: this.LOe,
                 StartIndex: e?.Index,
-                IsHideReward: this.VYg
+                IsHideReward: this.zJg
             };
             UiManager_1.UiManager.OpenView("Spring26BrochureDetailView", e)
         }, this.Fyg = () => {
@@ -58,7 +58,7 @@ class SpringManorBrochureView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeShow() {
         var e = this.OpenParam;
-        this.VYg = e?.IsHideReward ?? !1, this.LOe = e?.ActivityId ?? ModelManager_1.ModelManager.SpringManorModel.ActivityData.Id, this.lqe?.SetTitleByTextIdAndArgNew("Brochure_ActivityName"), this.lqe?.SetHelpCallBack(this.D3e), this.Xyg()
+        this.zJg = e?.IsHideReward ?? !1, this.LOe = e?.ActivityId ?? ModelManager_1.ModelManager.SpringManorModel.ActivityData.Id, this.lqe?.SetTitleByTextIdAndArgNew("Brochure_ActivityName"), this.lqe?.SetHelpCallBack(this.D3e), this.Xyg()
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBrochureBookItemStateUpdate, this.Fyg)
@@ -75,7 +75,7 @@ class SpringManorBrochureView extends UiViewBase_1.UiViewBase {
                 t = -1;
             for (let e = 0; e < n.BookItemIds.length; e++) {
                 var s, a, h = n.BookItemIds[e];
-                ConfigManager_1.ConfigManager.SpringManorConfig.GetSpringManorBookItemById(h) && (s = new SpringManorBrochureItem_1.BrochureItemData, this.VYg ? s.State = 2 : (a = ModelManager_1.ModelManager.SpringManorModel.ActivityData, s.State = a.GetBookItemStateById(h)), 2 === s.State ? r++ : i < 0 && 0 === s.State ? i = e : t < 0 && 1 === s.State && (t = e), s.ConfigId = h, s.Index = e, o.push(s))
+                ConfigManager_1.ConfigManager.SpringManorConfig.GetSpringManorBookItemById(h) && (s = new SpringManorBrochureItem_1.BrochureItemData, this.zJg ? s.State = 2 : (a = ModelManager_1.ModelManager.SpringManorModel.ActivityData, s.State = a.GetBookItemStateById(h)), 2 === s.State ? r++ : i < 0 && 0 === s.State ? i = e : t < 0 && 1 === s.State && (t = e), s.ConfigId = h, s.Index = e, o.push(s))
             }
             LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "Brochure_ProgressStatus", r, n.BookItemIds.length), this.m5g = 0 <= t ? t : 0 <= i ? i : 0, this.Byg?.RefreshByData(o)
         }

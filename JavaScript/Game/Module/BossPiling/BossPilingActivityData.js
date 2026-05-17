@@ -17,17 +17,17 @@ const Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     BossPilingDefine_1 = require("./BossPilingDefine");
 class BossPilingActivityData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.TaskMap = new Map, this.TaskLevelGroup = new Map, this.LevelMap = new Map, this.CurLevelId = 0, this.CurBuffMap = new Map, this.PqC = (e, t) => {
+        super(...arguments), this.TaskMap = new Map, this.TaskLevelGroup = new Map, this.LevelMap = new Map, this.CurLevelId = 0, this.CurBuffMap = new Map, this.Q3C = (e, t) => {
             return e.Status === t.Status ? e.Id - t.Id : (e.Status === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken ? 2 : e.Status === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish ? 0 : 1) - (t.Status === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken ? 2 : t.Status === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish ? 0 : 1)
         }
     }
     OnInit(e) {
-        e = e.uUC;
-        void 0 !== e && (this.UpdateTaskData(e.nAu), this.UpdateLevelData(e.cUC), void 0 !== ActivityControllerHolder_1.ActivityControllerHolder.BossPilingController.CacheBuffMap) && (this.CurLevelId = ActivityControllerHolder_1.ActivityControllerHolder.BossPilingController.CacheLevelId, ActivityControllerHolder_1.ActivityControllerHolder.BossPilingController.CacheLevelId = 0, this.CurBuffMap = ActivityControllerHolder_1.ActivityControllerHolder.BossPilingController.CacheBuffMap, ActivityControllerHolder_1.ActivityControllerHolder.BossPilingController.CacheBuffMap = void 0)
+        e = e.bkC;
+        void 0 !== e && (this.UpdateTaskData(e.nAu), this.UpdateLevelData(e.wkC), void 0 !== ActivityControllerHolder_1.ActivityControllerHolder.BossPilingController.CacheBuffMap) && (this.CurLevelId = ActivityControllerHolder_1.ActivityControllerHolder.BossPilingController.CacheLevelId, ActivityControllerHolder_1.ActivityControllerHolder.BossPilingController.CacheLevelId = 0, this.CurBuffMap = ActivityControllerHolder_1.ActivityControllerHolder.BossPilingController.CacheBuffMap, ActivityControllerHolder_1.ActivityControllerHolder.BossPilingController.CacheBuffMap = void 0)
     }
     PhraseEx(e) {
-        e = e.uUC;
-        void 0 !== e && (this.UpdateTaskData(e.nAu), this.UpdateLevelData(e.cUC))
+        e = e.bkC;
+        void 0 !== e && (this.UpdateTaskData(e.nAu), this.UpdateLevelData(e.wkC))
     }
     get RedPointShowState() {
         return !!this.CheckIfInShowTime() && (!!this.GetIfFirstOpen() || this.CheckTaskRedDot() || this.CheckLevelRedDot())
@@ -56,7 +56,7 @@ class BossPilingActivityData extends ActivityData_1.ActivityBaseData {
     GetTaskGroupByLevel(e) {
         var t = this.TaskLevelGroup.get(e) ?? new Set,
             r = [];
-        for (const n of Array.from(t).sort(this.PqC)) {
+        for (const n of Array.from(t).sort(this.Q3C)) {
             var i = ConfigManager_1.ConfigManager.BossPilingConfig.GetTaskInfo(n.Id),
                 o = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(i.DropId),
                 a = this.GetLevelInfo(i.BelongLevel),
@@ -101,13 +101,13 @@ class BossPilingActivityData extends ActivityData_1.ActivityBaseData {
     UpdateLevelData(e) {
         for (const r of e) {
             var t;
-            this.LevelMap.has(r.s5n) ? ((t = this.LevelMap.get(r.s5n)).BossHp = r.dUC, t.UnlockTime = this.AqC(r.yzs), t.SelectedRoleIds = r.mUC, t.SelectedTagBranchIds = r.I8C, t.IsUnlock = this.UqC(t.UnlockTime)) : (t = {
+            this.LevelMap.has(r.s5n) ? ((t = this.LevelMap.get(r.s5n)).BossHp = r.PkC, t.UnlockTime = this.X3C(r.yzs), t.SelectedRoleIds = r.AkC, t.SelectedTagBranchIds = r.ajC, t.IsUnlock = this.Y3C(t.UnlockTime)) : (t = {
                 Id: r.s5n,
-                BossHp: r.dUC,
-                UnlockTime: this.AqC(r.yzs),
-                SelectedRoleIds: r.mUC,
-                SelectedTagBranchIds: r.I8C,
-                IsUnlock: this.UqC(this.AqC(r.yzs))
+                BossHp: r.PkC,
+                UnlockTime: this.X3C(r.yzs),
+                SelectedRoleIds: r.AkC,
+                SelectedTagBranchIds: r.ajC,
+                IsUnlock: this.Y3C(this.X3C(r.yzs))
             }, this.LevelMap.set(r.s5n, t))
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
@@ -125,7 +125,7 @@ class BossPilingActivityData extends ActivityData_1.ActivityBaseData {
         return [i, t.Achievement.length]
     }
     RefreshUnlockState() {
-        for (var [, e] of this.LevelMap) e.IsUnlock = this.UqC(e.UnlockTime)
+        for (var [, e] of this.LevelMap) e.IsUnlock = this.Y3C(e.UnlockTime)
     }
     GetFirstSelectLevel() {
         let e = 0;
@@ -143,10 +143,10 @@ class BossPilingActivityData extends ActivityData_1.ActivityBaseData {
     GetLevelInfo(e) {
         return this.LevelMap.get(e)
     }
-    AqC(e) {
+    X3C(e) {
         return MathUtils_1.MathUtils.LongToNumber(e) * TimeUtil_1.TimeUtil.Millisecond
     }
-    UqC(e) {
+    Y3C(e) {
         return e <= TimeUtil_1.TimeUtil.GetServerTime()
     }
     ClearDungeonInfo() {

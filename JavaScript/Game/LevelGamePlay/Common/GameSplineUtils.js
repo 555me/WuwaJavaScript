@@ -34,7 +34,7 @@ class GameSplineUtils {
     static InitGameSplineBySplineEntity(t, o) {
         if (o?.IsValid()) {
             let e = o.GetComponentByClass(UE.SplineComponent.StaticClass());
-            e = e || o.AddComponentByClass(UE.SplineComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1);
+            e?.IsValid() || (e = o.AddComponentByClass(UE.SplineComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1));
             var r = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(t);
             if (r) {
                 var i = Vector_1.Vector.Create(r.Transform?.Pos?.X ?? 0, r.Transform?.Pos?.Y ?? 0, r.Transform?.Pos?.Z ?? 0),

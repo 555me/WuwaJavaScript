@@ -12,6 +12,7 @@ const UE = require("ue"),
     ConfirmBoxDefine_1 = require("../../../ConfirmBox/ConfirmBoxDefine"),
     ItemDefines_1 = require("../../../Item/Data/ItemDefines"),
     GenericScrollViewNew_1 = require("../../../Util/ScrollView/GenericScrollViewNew"),
+    ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ComposePopupGridItem_1 = require("./ComposePopupGridItem");
 class ComposePopupView extends UiViewBase_1.UiViewBase {
     constructor() {
@@ -90,6 +91,7 @@ class ComposePopupView extends UiViewBase_1.UiViewBase {
         this.Esi(e.GridDataList), this.M3e(0 === e.Result), this.Egm()
     }
     Esi(e) {
+        e = this.eVp(e);
         this.ggm = e, this.JPt?.RefreshByData(e)
     }
     M3e(e) {
@@ -117,6 +119,15 @@ class ComposePopupView extends UiViewBase_1.UiViewBase {
             Result: 2,
             GridDataList: t.GridDataList
         }
+    }
+    eVp(e) {
+        var t = [],
+            i = [];
+        for (const s of e)(1 === s.State ? t : i).push(s);
+        return t.sort((e, t) => {
+            e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.Item.ItemId)?.QualityId ?? 0;
+            return (ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.Item.ItemId)?.QualityId ?? 0) - e
+        }), [...t, ...i]
     }
     pLm(e) {
         return e.sort((e, t) => {

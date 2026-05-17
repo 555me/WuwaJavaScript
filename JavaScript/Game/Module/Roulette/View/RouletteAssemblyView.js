@@ -41,7 +41,7 @@ class RouletteAssemblyView extends UiTickViewBase_1.UiTickViewBase {
         }, this.Bfo = (t, i) => {
             if (this.Sfo && 1 === i) return i = this.Sfo.GridIndex === t.GridIndex, Info_1.Info.IsInGamepad() && i && this.Ufo(), !i;
             return !0
-        }, this.SelectAssemblyGridIndex = 0, this.TempKeepSelect = !1, this.t0p = () => {
+        }, this.SelectAssemblyGridIndex = 0, this.TempKeepSelect = !1, this.T$p = () => {
             var t;
             this.Mfo.IsGridDisplaying(this.SelectAssemblyGridIndex) && (t = this.Mfo.UnsafeGetGridProxy(this.SelectAssemblyGridIndex)?.GetRootItem()) && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(t)
         }, this.cHe = () => {
@@ -84,7 +84,8 @@ class RouletteAssemblyView extends UiTickViewBase_1.UiTickViewBase {
             if (this.TempKeepSelect) s = this.Mfo.GetSelectedGridIndex(), this.TempKeepSelect = !1;
             else
                 for (let t = 0; t < e.length; t++) 2 === e[t].State && (s = t);
-            this.kfo(s, e)
+            const h = this.ts1.OpenParam.SelectGridId;
+            h && -1 !== (t = e.findIndex(t => t.Id === h)) && (s = t), this.kfo(s, e)
         }, this.Ffo = t => {
             this.OZt(1, t)
         }, this.Vfo = t => {
@@ -133,10 +134,10 @@ class RouletteAssemblyView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange, this.cEa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRouletteItemSelect, this.wfo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRouletteSaveDataChange, this.Hfo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRouletteItemUnlock, this.Ufo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RouletteNavigationComponentEmit, this.t0p)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange, this.cEa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRouletteItemSelect, this.wfo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRouletteSaveDataChange, this.Hfo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRouletteItemUnlock, this.Ufo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RouletteNavigationComponentEmit, this.T$p)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange, this.cEa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRouletteItemSelect, this.wfo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRouletteSaveDataChange, this.Hfo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRouletteItemUnlock, this.Ufo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RouletteNavigationComponentEmit, this.t0p)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange, this.cEa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRouletteItemSelect, this.wfo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRouletteSaveDataChange, this.Hfo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRouletteItemUnlock, this.Ufo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RouletteNavigationComponentEmit, this.T$p)
     }
     async OnBeforeStartAsync() {
         this.RouletteUiItem = this.GetItem(1), this.Dfo = new ButtonItem_1.ButtonItem(this.GetItem(7)), this.Dfo.SetFunction(this.Xpt), this.Dfo.SetActive(!1), this.bkf = new ButtonItem_1.ButtonItem(this.GetItem(16)), this.bkf.SetFunction(this.CUf), this.bkf.SetUiActive(!1), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.Wfo), this.ToggleLeft = this.GetExtendToggle(3), this.ToggleLeft.CanExecuteChange.Bind(() => this.$fo(this.ToggleLeft.ToggleState, 1)), this.ToggleRight = this.GetExtendToggle(4), this.ToggleRight.CanExecuteChange.Bind(() => this.$fo(this.ToggleRight.ToggleState, 13)), this.GetItem(9).SetUIActive(!1), this.Mpt = new SortEntrance_1.SortEntrance(this.GetItem(10), this.Ofo), this.Mpt.SetActive(!1), this.Jfo();
@@ -202,9 +203,9 @@ class RouletteAssemblyView extends UiTickViewBase_1.UiTickViewBase {
     }
     opo() {
         this.pfo.Reset();
-        var t = this.ts1.OpenParam.SelectGridIndex ?? 0,
-            t = (this.ts1.OpenParam.SelectGridIndex = 0, this.pfo.GetGridByIndex(t));
-        t.SetGridToggleState(!0, !1), t.SetGridEquipped(!0), this.wfo(t.Data), Info_1.Info.IsInGamepad() ? this.Afo = 0 : this.Afo = 1
+        let t = void 0;
+        var i;
+        void 0 === (t = this.ts1.OpenParam.SelectGridId ? this.pfo.GetGridByValidId(this.ts1.OpenParam.SelectGridId) : t) && (i = this.ts1.OpenParam.SelectGridIndex ?? 0, t = this.pfo.GetGridByIndex(i)), t.SetGridToggleState(!0, !1), t.SetGridEquipped(!0), this.wfo(t.Data), Info_1.Info.IsInGamepad() ? this.Afo = 0 : this.Afo = 1
     }
     Jfo() {
         this.Mfo = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(5), this.GetItem(6).GetOwner(), this.cHe)

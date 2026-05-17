@@ -84,7 +84,7 @@ class UeMovementTickController {
 }(exports.UeMovementTickController = UeMovementTickController).Managers = new Array, UeMovementTickController.PreTickedManagers = new Array, UeMovementTickController.ManageMode = 1, UeMovementTickController.dtc = !0;
 let UeMovementTickManageComponent = UeMovementTickManageComponent_1 = class UeMovementTickManageComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Hte = void 0, this.o4o = void 0, this.oRe = void 0, this.tr_ = void 0, this.Msn = void 0, this.Esn = void 0, this.SkelTickMgr = void 0, this.zQC = !1, this.JQC = 0, this.dzl = 0, this.mzl = 0, this.Dsn = 0, this.$k_ = !1, this.Qzl = 0, this.Kzl = void 0, this.$zl = Vector_1.Vector.Create(), this.Xzl = Rotator_1.Rotator.Create(), this.ysn = !1, this.prl = (0, puerts_1.$ref)(void 0), this.utl = !1, this.Frozen = !1, this.Isn = 0, this.OnEntityBudgetTickEnableChange = t => {
+        super(...arguments), this.Hte = void 0, this.o4o = void 0, this.oRe = void 0, this.tr_ = void 0, this.Msn = void 0, this.Esn = void 0, this.SkelTickMgr = void 0, this.Gtp = !1, this.Otp = 0, this.dzl = 0, this.mzl = 0, this.Dsn = 0, this.$k_ = !1, this.Qzl = 0, this.Kzl = void 0, this.$zl = Vector_1.Vector.Create(), this.Xzl = Rotator_1.Rotator.Create(), this.ysn = !1, this.prl = (0, puerts_1.$ref)(void 0), this.utl = !1, this.Frozen = !1, this.Isn = 0, this.OnEntityBudgetTickEnableChange = t => {
             this.oRe?.Valid && t && this.oRe.ConsumeRootMotion()
         }, this.EnableVelocityInfoCache = !1, this.VelocityInfoCacheArray = new Array, this.VelocityInfoFrameSize = 5, this.FrameCounter = 0, this.LastFrame = 0n, this.TmpVector = Vector_1.Vector.Create()
     }
@@ -181,14 +181,14 @@ let UeMovementTickManageComponent = UeMovementTickManageComponent_1 = class UeMo
                     var t = i.PassengerEntity?.GetComponent(33);
                     (i.PassengerEntity?.GetComponent(1))?.ResetAllCachedTime(), t?.MarkDebugRecord("载具移动组件更新后", void 0, !0)
                 }
-            this.zQC && (this.zQC = !1, MathUtils_1.MathUtils.CommonTempVector.DeepCopy(this.Hte.ActorVelocityProxy), MathUtils_1.MathUtils.CommonTempVector.Normalize()) && (this.Hte.SetInputFacing(MathUtils_1.MathUtils.CommonTempVector, !0), this.Hte.SetOverrideTurnSpeed(this.JQC))
+            this.Gtp && (this.Gtp = !1, MathUtils_1.MathUtils.CommonTempVector.DeepCopy(this.Hte.ActorVelocityProxy), MathUtils_1.MathUtils.CommonTempVector.Normalize()) && (this.Hte.SetInputFacing(MathUtils_1.MathUtils.CommonTempVector, !0), this.Hte.SetOverrideTurnSpeed(this.Otp))
         }
     }
     frl() {
         this.Hte?.IsRoleAndCtrlByMe && 1 < Time_1.Time.Frame - this.Isn && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 6, "[b1057126] 角色更新异常", ["DebugLastTickFrame", this.Isn], ["Current", Time_1.Time.Frame]), this.Isn = Time_1.Time.Frame
     }
     EnableFixFacingForVelocityOneFrame(t, i) {
-        this.zQC !== t && (this.zQC = t, this.JQC = i ?? this.Hte?.OverrideTurnSpeed ?? 180)
+        this.Gtp !== t && (this.Gtp = t, this.Otp = i ?? this.Hte?.OverrideTurnSpeed ?? 180)
     }
     SetVelocityInfoCacheEnable(t) {
         this.EnableVelocityInfoCache !== t && (this.Hte.Actor.CharacterMovement.bKuroVelocityDebug = t, this.Hte.Actor.Mesh.bRootMotionDebug = t, this.EnableVelocityInfoCache = t, this.VelocityInfoCacheArray.length = 0, this.FrameCounter = 0)

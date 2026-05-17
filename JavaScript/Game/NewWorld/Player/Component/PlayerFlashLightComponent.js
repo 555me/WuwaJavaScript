@@ -44,14 +44,14 @@ class FlashLightConfig {
 }
 let PlayerFlashLightComponent = class PlayerFlashLightComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.TagComp = void 0, this.sxr = void 0, this.oVC = void 0, this.Config = void 0, this.FlashLightActor = void 0, this.IsEnabled = !1, this.LastPitchRad = INVALID_PITCH_RAD, this.TmpVector1 = Vector_1.Vector.Create(), this.TmpVector2 = Vector_1.Vector.Create(), this.TmpRotator = Rotator_1.Rotator.Create(), this.TmpTrans1 = Transform_1.Transform.Create(), this.TmpTrans2 = Transform_1.Transform.Create(), this.TmpQuat1 = Quat_1.Quat.Create(), this.TmpQuat2 = Quat_1.Quat.Create(), this.OnClearWorld = () => {
+        super(...arguments), this.TagComp = void 0, this.sxr = void 0, this.tWC = void 0, this.Config = void 0, this.FlashLightActor = void 0, this.IsEnabled = !1, this.LastPitchRad = INVALID_PITCH_RAD, this.TmpVector1 = Vector_1.Vector.Create(), this.TmpVector2 = Vector_1.Vector.Create(), this.TmpRotator = Rotator_1.Rotator.Create(), this.TmpTrans1 = Transform_1.Transform.Create(), this.TmpTrans2 = Transform_1.Transform.Create(), this.TmpQuat1 = Quat_1.Quat.Create(), this.TmpQuat2 = Quat_1.Quat.Create(), this.OnClearWorld = () => {
             this.IsEnabled && this.FlashLightActor && (ActorSystem_1.ActorSystem.Put("FlashLightComp.OnClearWorld", this.FlashLightActor), this.FlashLightActor = void 0)
         }, this.OnWorldDone = () => {
             this.IsEnabled && (this.FlashLightActor && (ActorSystem_1.ActorSystem.Put("FlashLightComp.OnWorldDone", this.FlashLightActor), this.FlashLightActor = void 0), this.InitFlashLightParams(this.Config))
         }
     }
     OnStart() {
-        return this.TagComp = this.Entity.CheckGetComponent(215), this.sxr = this.Disable("OnStart"), this.oVC = this.TagComp.ListenForTagAddOrRemove(-1745505476, (t, i) => {
+        return this.TagComp = this.Entity.CheckGetComponent(215), this.sxr = this.Disable("OnStart"), this.tWC = this.TagComp.ListenForTagAddOrRemove(-1745505476, (t, i) => {
             this.EnableFlashLight(i)
         }), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld, this.OnClearWorld), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.OnWorldDone), !0
     }
@@ -59,7 +59,7 @@ let PlayerFlashLightComponent = class PlayerFlashLightComponent extends EntityCo
         this.IsEnabled && this.UpdateFlashLightTransform(t * MathUtils_1.MathUtils.MillisecondToSecond)
     }
     OnEnd() {
-        return this.oVC?.EndTask(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld, this.OnClearWorld), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.OnWorldDone), !0
+        return this.tWC?.EndTask(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld, this.OnClearWorld), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.OnWorldDone), !0
     }
     OnEnable() {
         this.EnableFlashLight(!0)
@@ -96,5 +96,5 @@ let PlayerFlashLightComponent = class PlayerFlashLightComponent extends EntityCo
         }
     }
 };
-PlayerFlashLightComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(362)], PlayerFlashLightComponent), exports.PlayerFlashLightComponent = PlayerFlashLightComponent;
+PlayerFlashLightComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(363)], PlayerFlashLightComponent), exports.PlayerFlashLightComponent = PlayerFlashLightComponent;
 //# sourceMappingURL=PlayerFlashLightComponent.js.map

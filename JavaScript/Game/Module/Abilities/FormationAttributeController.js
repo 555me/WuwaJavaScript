@@ -15,18 +15,18 @@ const Log_1 = require("../../../Core/Common/Log"),
     CharacterAttributeTypes_1 = require("../../NewWorld/Character/Common/Component/Abilities/CharacterAttributeTypes");
 class FormationAttributeController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return this.ConfigList = FormationPropertyAll_1.configFormationPropertyAll.GetConfigList(), Net_1.Net.Register(15274, FormationAttributeController.FormationAttrNotify), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie), !0
+        return this.ConfigList = FormationPropertyAll_1.configFormationPropertyAll.GetConfigList(), Net_1.Net.Register(18896, FormationAttributeController.FormationAttrNotify), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie), !0
     }
     static OnTick(t) {
         if (this.ConfigList)
             for (const e of this.ConfigList.values()) this.OBe(e.Id)
     }
     static OnClear() {
-        return this.kBe(), Net_1.Net.UnRegister(15274), !0
+        return this.kBe(), this.PauseLocks.clear(), this.PauseRateLocks.clear(), Net_1.Net.UnRegister(18896), !0
     }
     static OnFormationAttrChanged(t) {
         var e, r, i = this.Model?.GetData(t);
-        i && (e = Protocol_1.Aki.Protocol.t1s.create(), r = Protocol_1.Aki.Protocol.q4s.create(), e.M6n = [r], e.S6n = i.Timestamp, r.E6n = t, r.y6n = i.Value, r.I6n = i.Max, r.T6n = i.BaseMax, r.L6n = i.Speed, Net_1.Net.Call(29242, e, () => {}), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 19, "发送队伍属性变化push", ["clientTime", i.Timestamp], ["data", JSON.stringify(r)])
+        i && (e = Protocol_1.Aki.Protocol.t1s.create(), r = Protocol_1.Aki.Protocol.q4s.create(), e.M6n = [r], e.S6n = i.Timestamp, r.E6n = t, r.y6n = i.Value, r.I6n = i.Max, r.T6n = i.BaseMax, r.L6n = i.Speed, Net_1.Net.Call(27079, e, () => {}), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 19, "发送队伍属性变化push", ["clientTime", i.Timestamp], ["data", JSON.stringify(r)])
     }
     static SetValue(t, e) {
         var r;
@@ -63,8 +63,8 @@ class FormationAttributeController extends ControllerBase_1.ControllerBase {
         return this.GetValue(t) / this.GetMax(t) * CharacterAttributeTypes_1.PER_TEN_THOUSAND
     }
     static AddSpeedModifier(t, e, r, i, o = 100) {
-        let a = this.SpeedModifiers.get(e);
-        a || this.SpeedModifiers.set(e, a = new Map), a.set(t, {
+        let s = this.SpeedModifiers.get(e);
+        s || this.SpeedModifiers.set(e, s = new Map), s.set(t, {
             Type: r,
             Value: i,
             Priority: o
@@ -80,17 +80,22 @@ class FormationAttributeController extends ControllerBase_1.ControllerBase {
     static RemoveBoundsLocker(t, e) {
         return this.Model?.RemoveBoundsLocker(t, e) ?? !1
     }
-    static AddPauseLock(t) {
-        this.PauseLocks.add(t), this.RefreshAllSpeed()
+    static AddPauseLock(t, e = 0) {
+        e <= 0 ? (this.PauseLocks.add(t), this.PauseRateLocks.delete(t)) : (this.PauseLocks.delete(t), this.PauseRateLocks.set(t, MathUtils_1.MathUtils.Clamp(e, 0, 1))), this.RefreshAllSpeed()
     }
     static RemovePauseLock(t) {
-        this.PauseLocks.delete(t), this.RefreshAllSpeed()
+        this.PauseLocks.delete(t), this.PauseRateLocks.delete(t), this.RefreshAllSpeed()
     }
     static IsPaused() {
         return 0 < this.PauseLocks.size
     }
+    static GetPauseRate() {
+        let t = 1;
+        for (const e of this.PauseRateLocks.values()) t = Math.min(t, e);
+        return t
+    }
     static WBe(t) {
-        return 1 === t || 8 === t || 14 === t || 17 === t
+        return 1 === t || 8 === t || 14 === t || 17 === t || 18 === t
     }
     static QBe(r) {
         let t = this.XBe.get(r);
@@ -117,27 +122,27 @@ class FormationAttributeController extends ControllerBase_1.ControllerBase {
     static RefreshSpeed(t) {
         var i = this.SpeedModifiers.get(t);
         let o = this.Model.GetBaseRate(t),
-            a = o;
+            s = o;
         var e = this.Model.GetSpeed(t);
-        if (FormationAttributeController.IsPaused()) a = 0;
+        if (FormationAttributeController.IsPaused()) s = 0;
         else if (i) {
             let t = 0,
                 e = 0,
                 r = 0;
-            for (const s of i.values()) switch (s.Type) {
+            for (const a of i.values()) switch (a.Type) {
                 case 0:
-                    s.Priority >= r && (r = s.Priority, o = s.Value);
+                    a.Priority >= r && (r = a.Priority, o = a.Value);
                     break;
                 case 1:
-                    t += s.Value;
+                    t += a.Value;
                     break;
                 case 2:
-                    e += s.Value
+                    e += a.Value
             }
             i = Math.max(1 + (0 < o ? t : e) * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND, 0);
-            a = o * i
+            s = o * i
         }
-        a !== e && (this.Model.SetSpeed(t, a), this.OnFormationAttrChanged(t))
+        FormationAttributeController.IsPaused() || (s *= FormationAttributeController.GetPauseRate()), s !== e && (this.Model.SetSpeed(t, s), this.OnFormationAttrChanged(t))
     }
     static RefreshMax(t) {
         var r = this.MaxModifiers.get(t),
@@ -147,7 +152,7 @@ class FormationAttributeController extends ControllerBase_1.ControllerBase {
         if (r) {
             let t = 0,
                 e = 0;
-            for (const a of r.values()) t += a.Offset, e += a.Percent;
+            for (const s of r.values()) t += s.Offset, e += s.Percent;
             o = i + t + i * e * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND
         }
         e !== o && (this.Model.SetMax(t, o), this.OBe(t), this.OnSetMax(t, o, e), this.OnFormationAttrChanged(t))
@@ -171,20 +176,20 @@ class FormationAttributeController extends ControllerBase_1.ControllerBase {
                 }
             t = this.JBe.get(e);
             if (t) {
-                var a = this.GetRatio(e);
+                var s = this.GetRatio(e);
                 for (const h of t) {
-                    var s = a >= h.Min && a <= h.Max;
-                    if (s !== h.InInterval) {
-                        h.InInterval = s;
+                    var a = s >= h.Min && s <= h.Max;
+                    if (a !== h.InInterval) {
+                        h.InInterval = a;
                         try {
-                            h.Func(e, s, a)
+                            h.Func(e, a, s)
                         } catch (t) {
-                            s = [
+                            a = [
                                 ["attrId", e],
-                                ["inInterval", s],
-                                ["ratio", a]
+                                ["inInterval", a],
+                                ["ratio", s]
                             ];
-                            t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 19, "队伍属性回调异常", t, ...s) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "队伍属性回调异常", ...s)
+                            t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 19, "队伍属性回调异常", t, ...a) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "队伍属性回调异常", ...a)
                         }
                     }
                 }
@@ -232,13 +237,13 @@ exports.FormationAttributeController = FormationAttributeController, (_a = Forma
     for (const n of t.M6n) {
         var i = n.E6n ?? 0,
             o = _a.Model.GetMax(n.E6n ?? 0),
-            a = n.I6n ?? 0,
-            s = n.T6n ?? 0;
+            s = n.I6n ?? 0,
+            a = n.T6n ?? 0;
         let t = n.y6n ?? 0,
             e = n.L6n ?? 0;
-        _a.WBe(i) && (t = _a.GetValue(i) ?? 0, e = _a.GetSpeed(i) ?? 0), _a.Model.SetData(i, a, s, t, e, r), _a.OnSetMax(i, a, o)
+        _a.WBe(i) && (t = _a.GetValue(i) ?? 0, e = _a.GetSpeed(i) ?? 0), _a.Model.SetData(i, s, a, t, e, r), _a.OnSetMax(i, s, o)
     }
-}, FormationAttributeController.SpeedModifiers = new Map, FormationAttributeController.MaxModifiers = new Map, FormationAttributeController.PauseLocks = new Set, FormationAttributeController.XBe = new Map, FormationAttributeController.xie = (t, e) => {
+}, FormationAttributeController.SpeedModifiers = new Map, FormationAttributeController.MaxModifiers = new Map, FormationAttributeController.PauseLocks = new Set, FormationAttributeController.PauseRateLocks = new Map, FormationAttributeController.XBe = new Map, FormationAttributeController.xie = (t, e) => {
     if (_a.ConfigList)
         for (const n of _a.ConfigList.values()) {
             var r = n.Id,
@@ -246,12 +251,12 @@ exports.FormationAttributeController = FormationAttributeController, (_a = Forma
             if (i) {
                 var o = _a.Model.GetConfig(r);
                 for (const h of o?.ForbidIncreaseTags) {
-                    var a = _a.QBe(r);
-                    i.HasTagAddOrRemoveListener(h, a) || i.AddTagAddOrRemoveListener(h, a)
+                    var s = _a.QBe(r);
+                    i.HasTagAddOrRemoveListener(h, s) || i.AddTagAddOrRemoveListener(h, s)
                 }
                 for (const l of o?.ForbidDecreaseTags) {
-                    var s = _a.QBe(r);
-                    i.HasTagAddOrRemoveListener(l, s) || i.AddTagAddOrRemoveListener(l, s)
+                    var a = _a.QBe(r);
+                    i.HasTagAddOrRemoveListener(l, a) || i.AddTagAddOrRemoveListener(l, a)
                 }
             }
             _a.QBe(r)()

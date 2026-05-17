@@ -86,11 +86,10 @@ class InstanceDungeonInfoItem extends UiPanelBase_1.UiPanelBase {
         } else this.jzs?.SetActive(!1)
     }
     oD_(t) {
-        const e = 22 === t;
-        !e && this.eD_ ? this.eD_.SetUIActive(!1) : this.eD_ ? this.eD_.SetUIActive(!0) : this.ct_.push(async () => {
+        22 === t || !this.eD_ ? this.eD_ ? this.eD_.SetUIActive(!0) : this.ct_.push(async () => {
             var t = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_InstanceDungeon_Rline", this.GetItem(1));
-            this.eD_ = t.GetComponentByClass(ue_1.UIItem.StaticClass()), this.eD_.SetUIActive(e)
-        })
+            this.eD_ = t.GetComponentByClass(ue_1.UIItem.StaticClass()), this.eD_.SetUIActive(!0)
+        }) : this.eD_.SetUIActive(!1)
     }
     iih(e) {
         if (21 === e || 19 === e || 22 === e) {

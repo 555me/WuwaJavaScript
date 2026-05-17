@@ -25,14 +25,14 @@ const AudioSystem_1 = require("../../../../Core/Audio/AudioSystem"),
 class MotorcycleMusicPlayerController extends ControllerBase_1.ControllerBase {
     static async GetMusicInfoRequest() {
         var e = new Protocol_1.Aki.Protocol.up_,
-            e = await Net_1.Net.CallAsync(27500, e);
-        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27500) : (this.JJm = e.Lzm, ModelManager_1.ModelManager.PhonographModel.UnlockMusicIds = e.tL_, ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.SetFavoriteMusicList(e.Lzm))
+            e = await Net_1.Net.CallAsync(26661, e);
+        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26661) : (this.JJm = e.Lzm, ModelManager_1.ModelManager.PhonographModel.UnlockMusicIds = e.tL_, ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.SetFavoriteMusicList(e.Lzm))
     }
     static OnInit() {
         return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGetPlayerBasicInfo, this.Wvi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveVehicle, this.E6l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BackLoginView, this.loo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAggroAdd, this.lWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAggroRemoved, this.cWe), !0
     }
     static OnClear() {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGetPlayerBasicInfo, this.Wvi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveVehicle, this.E6l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BackLoginView, this.loo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAggroAdd, this.lWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAggroRemoved, this.cWe), this.Pef(), this.Izf(), this.tDg(), this.Q9C.clear(), !0
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGetPlayerBasicInfo, this.Wvi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveVehicle, this.E6l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BackLoginView, this.loo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAggroAdd, this.lWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAggroRemoved, this.cWe), this.Pef(), this.Izf(), this.tDg(), this.$QC.clear(), !0
     }
     static async LCf() {
         var e, t, r = ModelManager_1.ModelManager.PhonographModel.GetUnlockItemIds();
@@ -43,8 +43,8 @@ class MotorcycleMusicPlayerController extends ControllerBase_1.ControllerBase {
     }
     static async UnlockMusicRequest(e) {
         var t = new Protocol_1.Aki.Protocol._p_,
-            e = (t.bMs = e, await Net_1.Net.CallAsync(19552, t));
-        return e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18870), []) : (ModelManager_1.ModelManager.PhonographModel.NewMusicIds = e.eL_, e.eL_) : []
+            e = (t.bMs = e, await Net_1.Net.CallAsync(19309, t));
+        return e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15522), []) : (ModelManager_1.ModelManager.PhonographModel.NewMusicIds = e.eL_, e.eL_) : []
     }
     static CheckIsEnable(e = !1) {
         return !(!ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.IsEnable || !this.uSf) || (e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorMusicTips08"), !1)
@@ -137,8 +137,8 @@ class MotorcycleMusicPlayerController extends ControllerBase_1.ControllerBase {
     static SendFavoriteUpdateRequest() {
         const r = this.JJm;
         var e, t = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetFavoriteMusicList();
-        t.length === r.length && t.every((e, t) => e === r[t]) || ((e = Protocol_1.Aki.Protocol.bzm.create()).Lzm = Array.from(t), this.JJm = e.Lzm, Net_1.Net.Call(27823, e, e => {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23499)
+        t.length === r.length && t.every((e, t) => e === r[t]) || ((e = Protocol_1.Aki.Protocol.bzm.create()).Lzm = Array.from(t), this.JJm = e.Lzm, Net_1.Net.Call(26662, e, e => {
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20837)
         }))
     }
     static GSg(e, t) {
@@ -192,15 +192,15 @@ exports.MotorcycleMusicPlayerController = MotorcycleMusicPlayerController, (_a =
     _a.GetMusicInfoRequest(), ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.LoadLocalStorageData()
 }, MotorcycleMusicPlayerController.loo = () => {
     _a.StopMusic()
-}, MotorcycleMusicPlayerController.Q9C = new Set, MotorcycleMusicPlayerController.lWe = e => {
-    for (const t of e)(EntitySystem_1.EntitySystem.Get(t)?.GetComponent(0)?.GetAttributeComponent())?.FightMusicBanRadioMusic && _a.Q9C.add(t);
+}, MotorcycleMusicPlayerController.$QC = new Set, MotorcycleMusicPlayerController.lWe = e => {
+    for (const t of e)(EntitySystem_1.EntitySystem.Get(t)?.GetComponent(0)?.GetAttributeComponent())?.FightMusicBanRadioMusic && _a.$QC.add(t);
     _a.GSg(() => {
-        ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.SetFightMusicEnable(0 === _a.Q9C.size)
+        ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.SetFightMusicEnable(0 === _a.$QC.size)
     })
 }, MotorcycleMusicPlayerController.cWe = e => {
-    for (const t of e) _a.Q9C.has(t) && _a.Q9C.delete(t);
+    for (const t of e) _a.$QC.has(t) && _a.$QC.delete(t);
     _a.GSg(() => {
-        ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.SetFightMusicEnable(0 === _a.Q9C.size)
+        ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.SetFightMusicEnable(0 === _a.$QC.size)
     })
 };
 //# sourceMappingURL=MotorcycleMusicPlayerController.js.map

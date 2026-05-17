@@ -13,13 +13,12 @@ const UE = require("ue"),
 class FloroRanchDungeonSuccessSettleView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.mHu = void 0, this.Wuu = () => {
-            var e = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData().Id,
-                o = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId;
-            FloroRanchController_1.FloroRanchController.SendFloroRanchPlayUnlimitedModeRequest(e, o, e => {
+            var e, o = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurrentActivityData();
+            o && (o = o.Id, e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId, FloroRanchController_1.FloroRanchController.SendFloroRanchPlayUnlimitedModeRequest(o, e, e => {
                 void 0 !== e && this.CloseMe(e => {
                     e && ModelManager_1.ModelManager.FloroRanchGamePlayModel.ChangeState(2)
                 })
-            })
+            }))
         }, this.Huu = () => {
             ModelManager_1.ModelManager.FloroRanchGamePlayModel.ExitGame(!0)
         }

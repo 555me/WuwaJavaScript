@@ -16,11 +16,12 @@ const UE = require("ue"),
     UiManager_1 = require("../../../Ui/UiManager"),
     ButtonItem_1 = require("../../Common/Button/ButtonItem"),
     LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer"),
+    NumberSelectComponent_1 = require("../../Common/NumberSelect/NumberSelectComponent"),
     ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine"),
     ItemDefines_1 = require("../../Item/Data/ItemDefines"),
-    GenericLayout_1 = require("../../Util/Layout/GenericLayout"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
     GenericScrollView_1 = require("../../Util/ScrollView/GenericScrollView"),
+    GenericScrollViewNew_1 = require("../../Util/ScrollView/GenericScrollViewNew"),
     RoleBackgroundMusicSwitchItem_1 = require("../Component/RoleBackgroundMusicSwitchItem"),
     CostMediumItemGrid_1 = require("../RoleBreach/CostMediumItemGrid"),
     RoleController_1 = require("../RoleController"),
@@ -30,7 +31,7 @@ const UE = require("ue"),
     RoleSkillTreeInfoItemData_1 = require("./RoleSkillTreeInfoItemData");
 class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.GWd = new RoleSkillTreeInfoItemData_1.RoleSkillTreeInfoItemData, this.Bmo = void 0, this.bmo = void 0, this.wmo = 0, this.B9l = 0, this.G9l = 0, this.ESo = void 0, this.O9l = void 0, this.qmo = void 0, this.Gmo = void 0, this.lqe = void 0, this.p9t = void 0, this.Nmo = void 0, this.RoleBackgroundMusicSwitchItem = void 0, this.vmo = !1, this.Omo = !1, this.kmo = 1, this.Fmo = [], this.Vmo = [], this.SPe = void 0, this.OnBackBtnCallBack = void 0, this.Dcl = 0, this.Rif = void 0, this.g9f = !1, this.O$f = !1, this.yzi = void 0, this.hAC = void 0, this.OnCommonItemCountAnyChange = () => {
+        super(...arguments), this.GWd = new RoleSkillTreeInfoItemData_1.RoleSkillTreeInfoItemData, this.Bmo = void 0, this.bmo = void 0, this.wmo = 0, this.B9l = 0, this.G9l = 0, this.ESo = void 0, this.O9l = void 0, this.egm = void 0, this.Gmo = void 0, this.lqe = void 0, this.p9t = void 0, this.Nmo = void 0, this.RoleBackgroundMusicSwitchItem = void 0, this.vmo = !1, this.Omo = !1, this.kmo = 1, this.Fmo = [], this.Vmo = [], this.SPe = void 0, this.OnBackBtnCallBack = void 0, this.Dcl = 0, this.Rif = void 0, this.EMp = 0, this.g9f = !1, this.O$f = !1, this.yzi = void 0, this.cBC = void 0, this.LZc = void 0, this.iki = 0, this.IMp = 0, this.TMp = 0, this.RMp = 0, this.OnCommonItemCountAnyChange = () => {
             this.Refresh()
         }, this.pFe = () => {
             this.OnBackBtnCallBack?.()
@@ -47,20 +48,8 @@ class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase {
         }, this.Zmo = () => {
             this.kmo = 2, this.ShowLeftPanelByTabType(this.kmo)
         }, this.edo = () => {
-            var t = this.Bmo.GetSkillNodeLevel(this.bmo),
-                t = ConfigManager_1.ConfigManager.RoleSkillConfig.GetRoleSkillTreeConsume(this.GWd.SkillNodeId, t + 1);
-            if (t)
-                for (var [i, e] of t)
-                    if (ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(i) < e) return i = {
-                        SelectedItemList: this.Rgm(),
-                        ClickConfirm: () => {
-                            this.Pgm()
-                        },
-                        BelongView: "RoleSkillTreeInfoView"
-                    }, void UiManager_1.UiManager.OpenView("SynthesisTipsInfoView", i, (t, i) => {
-                        t && void 0 !== this.yzi && this.yzi.AddChildViewById(i)
-                    });
-            this.Pgm()
+            var t = this.bmo?.NodeType;
+            (2 === t || 1 === t) && this.iki > this.TMp + 1 ? this.LMp() : this.bMp()
         }, this.tdo = () => {
             var t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(172);
             const i = this.GWd.RoleId;
@@ -81,8 +70,10 @@ class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase {
                 Key: e,
                 Value: i
             }
-        }, this.lAC = () => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 95, "ClickBranchDetailBtn"), this.hAC && (this.hAC.IsShowOrShowing ? this.hAC.Hide() : this.hAC.Show())
+        }, this.wMp = t => {
+            this.iki = t, this.PMp(), this.AMp(), this.UMp(), this.DMp(), this.xMp(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(41), "QuickUpgrade_TargetLevel", [t])
+        }, this.dBC = () => {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 95, "ClickBranchDetailBtn"), this.cBC && (this.cBC.IsShowOrShowing ? this.cBC.Hide() : this.cBC.Show())
         }, this.OnRoleSkillBranchChanged = () => {
             this.C9f(), this.Refresh()
         }
@@ -100,7 +91,7 @@ class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase {
             [8, UE.UIScrollViewWithScrollbarComponent],
             [2, UE.UIText],
             [10, UE.UIText],
-            [11, UE.UIHorizontalLayout],
+            [11, UE.UIScrollViewWithScrollbarComponent],
             [12, UE.UITexture],
             [13, UE.UIText],
             [14, UE.UIItem],
@@ -127,7 +118,15 @@ class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase {
             [35, UE.UIItem],
             [36, UE.UIText],
             [37, UE.UIButtonComponent],
-            [38, UE.UIItem]
+            [38, UE.UIItem],
+            [39, UE.UIItem],
+            [40, UE.UIItem],
+            [41, UE.UIText],
+            [42, UE.UIItem],
+            [43, UE.UIItem],
+            [44, UE.UIHorizontalLayout],
+            [45, UE.UIItem],
+            [46, UE.UIText]
         ], this.BtnBindInfo = [
             [4, this.zmo],
             [5, this.Zmo],
@@ -137,20 +136,21 @@ class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase {
             [26, this.tdo],
             [29, this.Ymo],
             [30, this.Pcl],
-            [37, this.lAC]
+            [37, this.dBC]
         ]
     }
     async OnBeforeStartAsync() {
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.Nmo = new RoleSkillInputPanel_1.RoleSkillInputPanel;
         var t = this.GetItem(28).GetOwner(),
             i = (this.RoleBackgroundMusicSwitchItem = new RoleBackgroundMusicSwitchItem_1.RoleBackgroundMusicSwitchItem, this.GetItem(34).GetOwner()),
-            e = (this.hAC = new BranchDetailItem, this.GetItem(38));
-        await Promise.all([this.Nmo.CreateThenShowByActorAsync(t), this.RoleBackgroundMusicSwitchItem.CreateThenShowByActorAsync(i), this.hAC.CreateByResourceIdAsync("UiItem_RoleTagDetail", e)])
+            e = (this.cBC = new BranchDetailItem, this.GetItem(38));
+        await Promise.all([this.Nmo.CreateThenShowByActorAsync(t), this.RoleBackgroundMusicSwitchItem.CreateThenShowByActorAsync(i), this.cBC.CreateByResourceIdAsync("UiItem_RoleTagDetail", e)]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(46), "QuickUpgrade_SupplyChest"), this.GetItem(39).SetRaycastTarget(!1)
     }
     OnStart() {
-        this.qmo = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(11), this.ido), this.Gmo = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(8), this.OWe), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(21)), this.lqe.SetCurrencyItemList([ItemDefines_1.EItemId.Gold]), this.lqe.SetCurrencyItemVisible(!0), this.p9t = new ButtonItem_1.ButtonItem(this.GetItem(14)), this.p9t.SetFunction(this.edo), this.GetItem(20).SetUIActive(!1), this.SetItemIcon(this.GetTexture(12), ItemDefines_1.EItemId.Gold), this.xcl();
-        var t = this.OpenParam;
-        this.GWd = t, this.kmo = 1, ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlink(this.GetText(10), 1, 4, 2)
+        this.egm = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(11), this.ido), this.Gmo = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(8), this.OWe), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(21)), this.lqe.SetCurrencyItemList([ItemDefines_1.EItemId.Gold]), this.lqe.SetCurrencyItemVisible(!0), this.p9t = new ButtonItem_1.ButtonItem(this.GetItem(14)), this.p9t.SetFunction(this.edo), this.GetItem(20).SetUIActive(!1), this.SetItemIcon(this.GetTexture(12), ItemDefines_1.EItemId.Gold), this.xcl();
+        var t = this.OpenParam,
+            t = (this.GWd = t, this.kmo = 1, ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlink(this.GetText(10), 1, 4, 2), this.GetItem(42));
+        t && (this.LZc = new NumberSelectComponent_1.NumberSelectComponent(t), this.LZc.EnableUseCustomMinValue(!0), this.LZc.SetMaxBtnShowState(!1), this.GetItem(40)?.SetUIActive(!1))
     }
     OnBeforeDestroy() {
         ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(10))
@@ -159,12 +159,54 @@ class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase {
         var t;
         this.Dcl = ModelManager_1.ModelManager.RoleModel.GetRoleSkillDescType(), 1 === this.Dcl ? (t = ModelManager_1.ModelManager.RoleModel.IsShowMultiSkillDesc ? 1 : 0, this.GetExtendToggle(30).SetToggleState(t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(33), "MultiplayerSkillDescription_text")) : (t = ModelManager_1.ModelManager.RoleModel.IsShowSkillResume ? 1 : 0, this.GetExtendToggle(30).SetToggleState(t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(33), "SkillBriefDescription_text"))
     }
+    bMp() {
+        var t = this.Bmo.GetSkillNodeLevel(this.bmo),
+            t = ConfigManager_1.ConfigManager.RoleSkillConfig.GetRoleSkillTreeConsume(this.GWd.SkillNodeId, t + 1);
+        if (t)
+            for (var [i, e] of t)
+                if (ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(i) < e) return i = {
+                    SelectedItemList: this.Rgm(),
+                    ClickConfirm: () => {
+                        this.Pgm()
+                    },
+                    BelongView: "RoleSkillTreeInfoView"
+                }, void UiManager_1.UiManager.OpenView("SynthesisTipsInfoView", i, (t, i) => {
+                    t && void 0 !== this.yzi && this.yzi.AddChildViewById(i)
+                });
+        this.Pgm()
+    }
+    LMp() {
+        const i = this.iki;
+        var t, e, s, h = new Map;
+        for (let t = this.TMp + 1; t <= i; t++) {
+            var r = ConfigManager_1.ConfigManager.RoleSkillConfig.GetRoleSkillTreeConsume(this.GWd.SkillNodeId, t);
+            if (r)
+                for (var [a, o] of r) {
+                    var n = h.get(a) ?? 0;
+                    h.set(a, n + o)
+                }
+        }
+        for ([t, e] of h)
+            if (ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t) < e) return s = {
+                SelectedItemList: this.Rgm(),
+                ClickConfirm: () => {
+                    this.BMp(i)
+                },
+                BelongView: "RoleSkillTreeInfoView"
+            }, void UiManager_1.UiManager.OpenView("SynthesisTipsInfoView", s, (t, i) => {
+                t && void 0 !== this.yzi && this.yzi.AddChildViewById(i)
+            });
+        this.BMp(i)
+    }
     Pgm() {
         var t = this.bmo.NodeType;
         1 === t || 2 === t ? RoleController_1.RoleController.SendPbUpLevelSkillRequest(this.GWd.RoleId, this.GWd.SkillNodeId) : RoleController_1.RoleController.SendRoleActivateSkillRequest(this.GWd.RoleId, this.GWd.SkillNodeId)
     }
+    BMp(t) {
+        RoleController_1.RoleController.SendRoleSkillQuickLevelUpRequest(this.GWd.RoleId, this.GWd.SkillNodeId, t)
+    }
     Rgm() {
-        return this.Rif ?? []
+        return this.vBp(this.Rif ?? [])
     }
     Update(t) {
         this.GWd = t, this.bmo = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNode(this.GWd.SkillNodeId), this.wmo = this.bmo.SkillId, this.B9l = ModelManager_1.ModelManager.RoleModel.GetUpgradeSkillIdIfUpgraded(this.wmo, this.GWd.RoleId), this.G9l = 0 < this.B9l ? this.B9l : this.wmo, this.ESo = 0 < this.wmo ? ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConfigById(this.wmo) : void 0, this.O9l = 0 < this.G9l ? ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConfigById(this.G9l) : void 0;
@@ -208,7 +250,7 @@ class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase {
         this.GetText(3).SetUIActive(!0), this.GetItem(6).SetUIActive(!0);
         var t = ModelManager_1.ModelManager.RoleModel.GetRoleSkillTreeNodeLevel(this.GWd.RoleId, this.GWd.SkillNodeId),
             i = this.ESo.MaxSkillLevel;
-        LguiUtil_1.LguiUtil.SetLocalText(this.GetText(3), "RoleResonanceLevel", t), t === i ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(32), "PrefabTextItem_3463157315_Text") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(32), "PrefabTextItem_SkillNext_Text"), this.Jlo(), this.cdo()
+        this.TMp = t, this.RMp = i, LguiUtil_1.LguiUtil.SetLocalText(this.GetText(3), "RoleResonanceLevel", t), this.Jlo(), this.cdo(), this.xMp()
     }
     Jlo() {
         var t, i;
@@ -235,16 +277,23 @@ class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase {
             }, r.push(h));
             this.Rif = r.map(t => ({
                 ...t
-            })), 0 < t && this.Rif.push({
+            })), this.EMp = r.length, 0 < t && this.Rif.push({
                 ItemId: ItemDefines_1.EItemId.Gold,
                 IncId: 0,
                 Count: t,
                 SelectedCount: ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(ItemDefines_1.EItemId.Gold)
             });
             var i = this.GetText(13),
-                o = (i.SetText(t.toString()), ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(ItemDefines_1.EItemId.Gold));
-            i.SetChangeColor(o < t, i.changeColor), this.qmo.RefreshByData(r)
+                a = (i.SetText(t.toString()), ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(ItemDefines_1.EItemId.Gold));
+            i.SetChangeColor(a < t, i.changeColor), this.egm.RefreshByData(this.vBp(r))
         } else this.GetItem(22).SetUIActive(!1), this.GetItem(23).SetUIActive(!1)
+    }
+    vBp(t) {
+        return t.sort((t, i) => {
+            var e = t.SelectedCount >= t.Count ? 1 : 0,
+                s = i.SelectedCount >= i.Count ? 1 : 0;
+            return e != s ? e - s : (e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.ItemId)?.QualityId ?? 0, (ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i.ItemId)?.QualityId ?? 0) - e)
+        })
     }
     wgm(t) {
         var i = this.Bmo.GetSkillNodeLevel(this.bmo),
@@ -256,11 +305,167 @@ class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase {
     }
     ldo() {
         var t = this.Bmo.GetSkillTreeNodeState(this.bmo, this.GWd.RoleId);
-        this.p9t.SetActive(2 === t), this.GetItem(22).SetUIActive(2 === t), this.GetItem(23).SetUIActive(2 === t), this.GetItem(17).SetUIActive(1 === t), this.GetItem(15).SetUIActive(3 === t), 3 === t ? LguiUtil_1.LguiUtil.SetLocalText(this.GetText(16), "Actived") : (this.Pke(), 2 === t ? this.wgm("RoleResonActive") : 1 === t && (t = this.Bmo.GetUnlockConditionTextId(this.bmo), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(18), t)), t = this.Bmo.GetSkillTreeUnsatisfiedCondition(this.bmo), this.GetButton(26).RootUIComp.SetUIActive(!(2 === t?.ConditionType)))
+        this.p9t.SetActive(2 === t), this.GetItem(22).SetUIActive(2 === t), this.GetItem(23).SetUIActive(2 === t), this.GetItem(17).SetUIActive(1 === t), this.GetItem(15).SetUIActive(3 === t), 3 === t ? LguiUtil_1.LguiUtil.SetLocalText(this.GetText(16), "Actived") : (this.Pke(), 2 === t ? this.wgm("RoleResonActive") : 1 === t && (t = this.Bmo.GetUnlockConditionTextId(this.bmo), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(18), t)), t = this.Bmo.GetSkillTreeUnsatisfiedCondition(this.bmo), this.GetButton(26).RootUIComp.SetUIActive(!(2 === t?.ConditionType))), this.GetItem(40)?.SetUIActive(!1), this.iki = 0, this.TMp = 0, this.RMp = 0, this.kMp(!1)
     }
     cdo() {
         var t, i = this.Bmo.GetSkillTreeNodeState(this.bmo, this.GWd.RoleId);
-        this.p9t.SetActive(2 === i), this.GetItem(22).SetUIActive(3 !== i), this.GetItem(23).SetUIActive(3 !== i), this.GetItem(17).SetUIActive(1 === i), this.GetItem(15).SetUIActive(3 === i), this.GetExtendToggle(19).RootUIComp.SetUIActive(!0), this.mdo(), 3 === i ? LguiUtil_1.LguiUtil.SetLocalText(this.GetText(16), "RoleAlreadyMax") : (t = this.Bmo.GetSkillNodeLevel(this.bmo), this.Pke(t + 1), 2 === i ? this.wgm("RoleLevelUp") : 1 === i && (t = this.Bmo.GetUnlockConditionTextId(this.bmo), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(18), t)), i = this.Bmo.GetSkillTreeUnsatisfiedCondition(this.bmo), this.GetButton(26).RootUIComp.SetUIActive(!(2 === i?.ConditionType)))
+        this.p9t.SetActive(2 === i), this.GetItem(22).SetUIActive(3 !== i), this.GetItem(23).SetUIActive(3 !== i), this.GetItem(17).SetUIActive(1 === i), this.GetItem(15).SetUIActive(3 === i), this.GetExtendToggle(19).RootUIComp.SetUIActive(!0), this.mdo(), 3 === i ? LguiUtil_1.LguiUtil.SetLocalText(this.GetText(16), "RoleAlreadyMax") : (t = this.Bmo.GetSkillNodeLevel(this.bmo), this.Pke(t + 1), 2 === i ? this.wgm("RoleLevelUp") : 1 === i && (t = this.Bmo.GetUnlockConditionTextId(this.bmo), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(18), t)), t = this.Bmo.GetSkillTreeUnsatisfiedCondition(this.bmo), this.GetButton(26).RootUIComp.SetUIActive(!(2 === t?.ConditionType))), this.qMp(i), this.UMp()
+    }
+    xMp() {
+        var t, i = this.GetText(32),
+            e = this.GetItem(43);
+        i && (this.TMp >= this.RMp ? (LguiUtil_1.LguiUtil.SetLocalTextNew(i, "PrefabTextItem_3463157315_Text"), e?.SetUIActive(!0)) : this.IMp <= this.TMp ? (LguiUtil_1.LguiUtil.SetLocalTextNew(i, "PrefabTextItem_SkillNext_Text"), e?.SetUIActive(!1)) : (t = 0 < this.iki ? this.iki : this.TMp + 1, LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Text_LevelText_Text", [t]), e?.SetUIActive(t >= this.RMp)))
+    }
+    qMp(t) {
+        var i, e, s, h = this.GetItem(40);
+        h && (1 === t || 3 === t ? h.SetUIActive(!1) : (this.GMp(), t = this.IMp > this.TMp, h.SetUIActive(!0), h = t ? this.TMp + 1 : this.TMp, s = {
+            MaxNumber: i = t ? this.IMp : this.TMp + 1,
+            ValueChangeFunction: this.wMp
+        }, e = t && h !== i ? h : h - 1, this.LZc?.Init(s), this.LZc?.SetMinValue(e), this.LZc?.Refresh(i), t ? (this.LZc?.SetMinTextShowState(!(s = h === i)), this.iki = h, this.LZc?.ChangeValue(h, !1), s && (this.LZc?.SelectMax(), this.LZc?.SetSliderAndButtonInteractive(!1)), this.PMp()) : (this.LZc?.SetMinTextShowState(!1), this.LZc?.SelectMax(), this.LZc?.SetSliderAndButtonInteractive(!1), this.iki = h), this.xMp()))
+    }
+    GMp() {
+        var i = this.RMp;
+        let e = this.TMp;
+        for (let t = this.TMp + 1; t <= i; t++) {
+            if (!this.OMp(t)) break;
+            e = t
+        }
+        this.IMp = e
+    }
+    FMp(t) {
+        var i = this.bmo.SkillId;
+        if (!i || 0 === i) return !1;
+        i = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConfigById(i);
+        if (!i) return !1;
+        i = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillLevelConfigByGroupIdAndLevel(i.SkillLevelGroupId, t);
+        if (!i) return !1;
+        t = i.Condition;
+        if (t && 0 < t && !ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(t.toString(), void 0, !0, this.GWd.RoleId)) return !1;
+        return !0
+    }
+    OMp(i) {
+        if (!this.FMp(i)) return !1;
+        var e = new Map;
+        for (let t = this.TMp + 1; t <= i; t++) {
+            var s = ConfigManager_1.ConfigManager.RoleSkillConfig.GetRoleSkillTreeConsume(this.GWd.SkillNodeId, t);
+            if (s)
+                for (var [h, r] of s) {
+                    var a = e.get(h) ?? 0;
+                    e.set(h, a + r)
+                }
+        }
+        var t, o, n = [];
+        for ([t, o] of e) {
+            var l = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t);
+            l >= o || (l = {
+                ItemId: t,
+                IncId: 0,
+                Count: o,
+                SelectedCount: l
+            }, n.push(l))
+        }
+        var _ = ModelManager_1.ModelManager.ComposePopupModel.CheckComposeResult(n, !0, !1);
+        if (0 < n.length)
+            for (const v of _.GridDataList)
+                if (3 === v.State) return !1;
+        return !0
+    }
+    PMp() {
+        var i = new Map;
+        for (let t = this.TMp + 1; t <= this.iki; t++) {
+            var e = ConfigManager_1.ConfigManager.RoleSkillConfig.GetRoleSkillTreeConsume(this.GWd.SkillNodeId, t);
+            if (e)
+                for (var [s, h] of e) {
+                    var r = i.get(s) ?? 0;
+                    i.set(s, r + h)
+                }
+        }
+        if (0 === i.size) this.GetItem(22).SetUIActive(!1), this.GetItem(23).SetUIActive(!1);
+        else {
+            this.GetItem(22).SetUIActive(!0), this.GetItem(23).SetUIActive(!0);
+            var a, o, n, l = [];
+            let t = 0;
+            for ([a, o] of i) a === ItemDefines_1.EItemId.Gold ? t = o : (n = {
+                ItemId: a,
+                IncId: 0,
+                Count: o,
+                SelectedCount: ModelManager_1.ModelManager.InventoryModel.GetCommonItemCount(a)
+            }, l.push(n));
+            this.Rif = l.map(t => ({
+                ...t
+            })), this.EMp = l.length, 0 < t && this.Rif.push({
+                ItemId: ItemDefines_1.EItemId.Gold,
+                IncId: 0,
+                Count: t,
+                SelectedCount: ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(ItemDefines_1.EItemId.Gold)
+            });
+            var _ = this.GetText(13),
+                v = (_.SetText(t.toString()), ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(ItemDefines_1.EItemId.Gold));
+            _.SetChangeColor(v < t, _.changeColor), this.egm.RefreshByData(this.vBp(l))
+        }
+    }
+    AMp() {
+        var t, i, e, s = new Map;
+        for (let t = this.TMp + 1; t <= this.iki; t++) {
+            var h = ConfigManager_1.ConfigManager.RoleSkillConfig.GetRoleSkillTreeConsume(this.GWd.SkillNodeId, t);
+            if (h)
+                for (var [r, a] of h) {
+                    var o = s.get(r) ?? 0;
+                    s.set(r, o + a)
+                }
+        }
+        for ([t, i] of s)
+            if (ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t) < i) return e = this.Rgm(), (e = ModelManager_1.ModelManager.ComposePopupModel.CheckOpenResult(e)) ? this.p9t?.SetShowText("AutoSynthesis_MaterialReplenishBtn_Text") : this.p9t?.SetShowText("AutoSynthesis_MaterialMissingBtn_Text"), void this.p9t?.SetEnableClick(e);
+        this.p9t?.SetLocalText("RoleLevelUp"), this.p9t?.SetEnableClick(!0)
+    }
+    UMp() {
+        if (this.GetItem(39)) {
+            let i = !1;
+            for (let t = this.TMp + 1; t <= this.iki; t++) {
+                var e = ConfigManager_1.ConfigManager.RoleSkillConfig.GetRoleSkillTreeConsume(this.GWd.SkillNodeId, t);
+                if (e) {
+                    var s, h, r = [];
+                    for ([s, h] of e) {
+                        var a = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(s);
+                        a >= h || (a = {
+                            ItemId: s,
+                            IncId: 0,
+                            Count: h,
+                            SelectedCount: a
+                        }, r.push(a))
+                    }
+                    var e = ModelManager_1.ModelManager.ComposePopupModel.CheckComposeResult(r, !1, !1),
+                        o = ModelManager_1.ModelManager.ComposePopupModel.CheckComposeResult(r, !0, !1);
+                    0 < r.length && (e = e.GridDataList.some(t => 3 === t.State), o = o.GridDataList.some(t => 3 === t.State), e) && !o && (i = !0)
+                }
+            }
+            this.kMp(i)
+        }
+    }
+    kMp(i) {
+        var e = this.GetItem(39);
+        if (e) {
+            e.SetUIActive(i);
+            var s = this.GetScrollViewWithScrollbar(11),
+                h = this.GetItem(45),
+                r = this.GetHorizontalLayout(44);
+            let t = 0;
+            t = i ? this.GetItem(22).GetWidth() - e.GetWidth() : this.GetItem(22).GetWidth();
+            i = r.GetSpacing(), e = r.GetPadding().Left + r.GetPadding().Right, r = h.D_GetRelativeTransform().GetScale3D().X, h = (h.GetWidth() * r + i) * this.EMp - i + e;
+            h < t && (t = h), s?.RootUIComp.SetWidth(t)
+        }
+    }
+    DMp() {
+        this.Fmo.length = 0, this.Vmo.length = 0;
+        var i = this.NMp(this.TMp)?.EffectDescList ?? [],
+            e = this.NMp(this.iki)?.EffectDescList ?? [],
+            s = i.length;
+        for (let t = 0; t < s; t++) this.Fmo.push(this.ddo(i[t])), e[t] && this.Vmo.push(this.ddo(e[t]));
+        this.Gmo.RefreshByData(this.Fmo)
+    }
+    NMp(t) {
+        var i = this.bmo.SkillId;
+        if (i && 0 !== i) return ModelManager_1.ModelManager.RoleModel.GetRoleSkillEffect(i, t)
     }
     ddo(t) {
         var i = new CommonAttributeData_1.CommonAttributeData,
@@ -322,7 +527,7 @@ class RoleSkillTreeInfoItem extends UiPanelBase_1.UiPanelBase {
     }
     C9f() {
         var t, i, e, s = this.GWd.SkillNodeId;
-        ModelManager_1.ModelManager.RoleModel.IsSkillNodeHasBranch(s) ? (this.g9f = !0, e = this.GWd.RoleId, i = ModelManager_1.ModelManager.RoleModel.GetSkillNodeCurrentBranchId(e, s), i = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchConfigById(i), i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Name), t = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchActivatedDescKey(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(36), t, i), i = 0 < ((t = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNode(s))?.SkillBranchDescList?.length ?? 0), this.GetButton(37).RootUIComp.SetUIActive(i), i && (i = ModelManager_1.ModelManager.RoleModel.GetRoleCurrentBranchIndex(e), (e = t?.SkillBranchDescList?.[i]) ? this.hAC?.Refresh(e) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 95, "技能分支描述数量不匹配", ["RoleId", this.GWd.RoleId], ["SkillNodeId", s], ["BranchIndex", i]))) : this.g9f = !1
+        ModelManager_1.ModelManager.RoleModel.IsSkillNodeHasBranch(s) ? (this.g9f = !0, e = this.GWd.RoleId, i = ModelManager_1.ModelManager.RoleModel.GetSkillNodeCurrentBranchId(e, s), i = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchConfigById(i), i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Name), t = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchActivatedDescKey(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(36), t, i), i = 0 < ((t = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNode(s))?.SkillBranchDescList?.length ?? 0), this.GetButton(37).RootUIComp.SetUIActive(i), i && (i = ModelManager_1.ModelManager.RoleModel.GetRoleCurrentBranchIndex(e), (e = t?.SkillBranchDescList?.[i]) ? this.cBC?.Refresh(e) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 95, "技能分支描述数量不匹配", ["RoleId", this.GWd.RoleId], ["SkillNodeId", s], ["BranchIndex", i]))) : this.g9f = !1
     }
     p9f(t) {
         this.GetItem(35).SetUIActive(this.O$f && this.g9f && t)

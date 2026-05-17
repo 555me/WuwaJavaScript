@@ -35,7 +35,7 @@ const UE = require("ue"),
     QUARTER_PI_DEGREE = 45;
 class BulletUtil {
     static GetTargetLocation(t, e, o) {
-        return 10 === o.BulletDataMain.Move.TrackTarget ? o.BulletInitParams.InitTargetLocation : t?.Valid ? t.GetSocketLocation(e) : void 0
+        return 10 === o.BulletDataMain.Move.TrackTarget ? o.BulletInitParams.InitTargetLocation : o.Target?.Valid ? t.GetSocketLocation(e) : void 0
     }
     static VictimInValid(t) {
         return !t?.Valid || this.DoesEntityContainsTag(t, 1008164187) || this.DoesEntityContainsTag(t, -208062360)
@@ -125,6 +125,29 @@ class BulletUtil {
                 var o = l.GetBulletInfo();
                 !StringUtils_1.StringUtils.IsEmpty(e) && o.BulletDataMain.BulletName !== e || BulletUtil.BulletUnfrozen(o)
             }
+    }
+    static SetCharacterBulletTimeScale(t, e, o, l = 9) {
+        t = ModelManager_1.ModelManager.BulletModel.GetBulletSetByAttacker(t);
+        if (t) {
+            var r = new Set;
+            for (const n of t) {
+                var a = n.GetBulletInfo(),
+                    i = n.Id;
+                r.add(i), a.IsFrozen || o.has(i) || a.TimeScaleList && a.TimeScaleMap && 0 < (a = BulletUtil.SetTimeScale(a, 1 / 0, e, void 0, 1 / 0, l)) && o.set(i, a)
+            }
+            for (const _ of [...o.keys()]) r.has(_) || o.delete(_)
+        }
+    }
+    static RemoveCharacterBulletTimeScale(t, e) {
+        t = ModelManager_1.ModelManager.BulletModel.GetBulletSetByAttacker(t);
+        if (t)
+            for (const r of t) {
+                var o = r.GetBulletInfo(),
+                    l = r.Id,
+                    l = e.get(l);
+                void 0 !== l && o.TimeScaleMap && BulletUtil.RemoveTimeScale(o, l)
+            }
+        e.clear()
     }
     static SetTimeScale(t, e, o, l, r, a, i = 0, n = 0) {
         if (r <= 0 || t.BulletDataMain.TimeScale.TimeScaleWithAttacker) return 0;
@@ -249,11 +272,11 @@ class BulletUtil {
         var a = new UE.WorldEntityBulletParam;
         if (l) {
             var i = ++ModelManager_1.ModelManager.BulletModel.PatternHandleIdGen;
-            let t = this.nOC.get(r);
-            void 0 === t && (t = UE.GASBPLibrary.FnvHash(r), this.nOC.set(r, t));
+            let t = this.E4C.get(r);
+            void 0 === t && (t = UE.GASBPLibrary.FnvHash(r), this.E4C.set(r, t));
             var r = ModelManager_1.ModelManager.CombatMessageModel.GenMessageId(),
-                n = Protocol_1.Aki.Protocol.nwC.create();
-            n.swC = i, n.awC = t, CombatMessage_1.CombatNet.Send(21208, e, n, l, r), a.MessageId = r
+                n = Protocol_1.Aki.Protocol.kqC.create();
+            n.qqC = i, n.OqC = t, CombatMessage_1.CombatNet.Send(27454, e, n, l, r), a.MessageId = r
         } else Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "SpawnPatternFromAN 缺少上下文");
         a.SkillId = o;
         i = this.GetSkillContextId(e, o);
@@ -292,5 +315,5 @@ class BulletUtil {
                 return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "子弹数组Tag条件 格式错误! 不支持的操作符!"), !1
         }
     }
-}(exports.BulletUtil = BulletUtil).TmpRotator = Rotator_1.Rotator.Create(), BulletUtil.TmpRotator2 = Rotator_1.Rotator.Create(), BulletUtil.TmpQuat = Quat_1.Quat.Create(), BulletUtil.TmpQuat2 = Quat_1.Quat.Create(), BulletUtil.TmpVector = Vector_1.Vector.Create(), BulletUtil.Fh1 = Vector_1.Vector.Create(), BulletUtil.Nh1 = Rotator_1.Rotator.Create(), BulletUtil.nOC = new Map;
+}(exports.BulletUtil = BulletUtil).TmpRotator = Rotator_1.Rotator.Create(), BulletUtil.TmpRotator2 = Rotator_1.Rotator.Create(), BulletUtil.TmpQuat = Quat_1.Quat.Create(), BulletUtil.TmpQuat2 = Quat_1.Quat.Create(), BulletUtil.TmpVector = Vector_1.Vector.Create(), BulletUtil.Fh1 = Vector_1.Vector.Create(), BulletUtil.Nh1 = Rotator_1.Rotator.Create(), BulletUtil.E4C = new Map;
 //# sourceMappingURL=BulletUtil.js.map

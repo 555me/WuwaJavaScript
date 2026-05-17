@@ -37,7 +37,7 @@ const UE = require("ue"),
     ActivityTipsButton_1 = require("./SubView/ActivityTipsButton");
 class CommonActivityView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Dvt = !0, this.e5e = !0, this.lqe = void 0, this.t5e = 0, this.H41 = void 0, this.bel = void 0, this.i5e = void 0, this.XPd = void 0, this.qel = new Map, this.YPd = void 0, this.zPd = void 0, this.yvt = void 0, this.JPd = void 0, this.ZPd = ActivityCommonDefine_1.ACTIVITY_FILTER_ALL_ID, this.wLm = !1, this.ztp = !1, this.dgp = 0, this.mgp = new Map, this.s5e = void 0, this.xpm = void 0, this.SPe = void 0, this.h5e = [], this.Nel = new Map, this.PRn = [], this.FY_ = [void 0, void 0], this.XY_ = [void 0, void 0], this.eAd = (t, i, e) => {
+        super(...arguments), this.Dvt = !0, this.e5e = !0, this.lqe = void 0, this.t5e = 0, this.H41 = void 0, this.bel = void 0, this.i5e = void 0, this.XPd = void 0, this.qel = new Map, this.YPd = void 0, this.zPd = void 0, this.yvt = void 0, this.JPd = void 0, this.ZPd = ActivityCommonDefine_1.ACTIVITY_FILTER_ALL_ID, this.wLm = !1, this.a_p = !1, this.Kkp = 0, this.Qkp = new Map, this.s5e = void 0, this.xpm = void 0, this.SPe = void 0, this.h5e = [], this.Nel = new Map, this.PRn = [], this.FY_ = [void 0, void 0], this.XY_ = [void 0, void 0], this.eAd = (t, i, e) => {
             var s = new ActivitySwitchToggle_1.ActivitySwitchToggle;
             return s.InitData(t), s.SetOnToggleClicked(this.c5e), s
         }, this.tym = t => {
@@ -135,7 +135,7 @@ class CommonActivityView extends UiViewBase_1.UiViewBase {
     }
     bvt() {
         var t = [],
-            i = this._NC();
+            i = this.F8C();
         if (i) {
             var e = ModelManager_1.ModelManager.ActivityModel.GetCurrentShowingActivities();
             for (const n of i) {
@@ -153,7 +153,7 @@ class CommonActivityView extends UiViewBase_1.UiViewBase {
             this.yvt = t, this.YPd.RefreshByData(this.yvt)
         }
     }
-    _NC() {
+    F8C() {
         var t = ConfigManager_1.ConfigManager.ActivityConfig.GetAllActivityFilter();
         if (t) {
             var i = [];
@@ -201,8 +201,8 @@ class CommonActivityView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeDestroy() {
         ControllerHolder_1.ControllerHolder.ActivityController.DisableRefreshTimer(), this.i5e.UnBindScrollValueChange(), this.YPd && (this.YPd.ClearChildren(), this.YPd = void 0);
-        for (const t of this.mgp.values()) t.Destroy();
-        this.mgp.clear()
+        for (const t of this.Qkp.values()) t.Destroy();
+        this.Qkp.clear()
     }
     OnAfterDestroy() {
         this.s5e?.Destroy(), this.xpm.Enable = !1, this.xpm.Clear()
@@ -237,7 +237,7 @@ class CommonActivityView extends UiViewBase_1.UiViewBase {
             }
     }
     HY_() {
-        if (this.wLm || this.ztp) this.FY_ = [void 0, void 0];
+        if (this.wLm || this.a_p) this.FY_ = [void 0, void 0];
         else {
             var i = [];
             for (let t = 0; t < this.h5e.length; t++) {
@@ -283,20 +283,20 @@ class CommonActivityView extends UiViewBase_1.UiViewBase {
     D5e(t) {
         this.t5e = t.GetHelpId(), this.lqe.SetHelpBtnActive(0 !== this.t5e), this.bel.SetActive(t.LocalConfig.ShowPermanentTips);
         t = t.LocalConfig.HideTabSidebar;
-        this.GetScrollViewWithScrollbar(1).RootUIComp?.SetUIActive(!t), this.ztp = t, this.GetItem(17).SetUIActive(!t), this.RefreshTabIcon()
+        this.GetScrollViewWithScrollbar(1).RootUIComp?.SetUIActive(!t), this.a_p = t, this.GetItem(17).SetUIActive(!t), this.RefreshTabIcon()
     }
-    async ggp(i) {
+    async Xkp(i) {
         var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(i).LocalConfig.CaptionDecoFunc,
             e = ActivityDefine_1.captionDecorationFuncMap.has(e) ? e : 0;
-        if (0 !== this.dgp && this.dgp !== e && this.mgp.get(this.dgp)?.SetUiActive(!1), 0 !== (this.dgp = e)) {
-            let t = this.mgp.get(e);
+        if (0 !== this.Kkp && this.Kkp !== e && this.Qkp.get(this.Kkp)?.SetUiActive(!1), 0 !== (this.Kkp = e)) {
+            let t = this.Qkp.get(e);
             if (t) t.SetUiActive(!0);
             else {
                 var s = ActivityDefine_1.captionDecorationFuncMap.get(e),
                     h = this.GetCaptionItemTitleIconRootItem(),
                     n = ActivityDefine_1.captionDecorationResourceIdMap.get(e);
                 if (!s || !h || !n) return;
-                t = s(), this.mgp.set(e, t), await t.CreateThenShowByResourceIdAsync(n, h)
+                t = s(), this.Qkp.set(e, t), await t.CreateThenShowByResourceIdAsync(n, h)
             }
             await t.OnCaptionTagRefresh(i)
         }
@@ -318,7 +318,7 @@ class CommonActivityView extends UiViewBase_1.UiViewBase {
                 s = s.GetActivityResource(t);
             this.H41 && (e.SetOpenParam(this.H41), this.H41 = void 0), e.SetData(t), await e.CreateByPathAsync(s, h)
         }
-        this.k4e === t.Id && (await this.WNe(t), this.s5e && (this.s5e.SetActive(!1), this.xpm.Put(this.s5e)), this.lqe.SetCurrencyItemVisible(!1), this.s5e = e, await Promise.all([this.s5e.BeforeShowSelfAsync(), this.ggp(t.Id)]), this.s5e.RefreshView(), this.GetTexture(5).SetUIActive(!0), this.s5e.SetActive(!0), i && (this.UiViewSequence.HasSequenceNameInPlaying("Switch") ? this.UiViewSequence.ReplaySequence("Switch") : this.UiViewSequence.PlaySequence("Switch")), this.GetItem(8).SetUIActive(!0), this.GetItem(9).SetUIActive(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectActivityAndSubViewReady, this.k4e))
+        this.k4e === t.Id && (await this.WNe(t), this.s5e && (this.s5e.SetActive(!1), this.xpm.Put(this.s5e)), this.lqe.SetCurrencyItemVisible(!1), this.s5e = e, await Promise.all([this.s5e.BeforeShowSelfAsync(), this.Xkp(t.Id)]), this.s5e.RefreshView(), this.GetTexture(5).SetUIActive(!0), this.s5e.SetActive(!0), i && (this.UiViewSequence.HasSequenceNameInPlaying("Switch") ? this.UiViewSequence.ReplaySequence("Switch") : this.UiViewSequence.PlaySequence("Switch")), this.GetItem(8).SetUIActive(!0), this.GetItem(9).SetUIActive(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSelectActivityAndSubViewReady, this.k4e))
     }
     RefreshTabIcon() {
         var t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.k4e).LocalConfig,
@@ -352,7 +352,7 @@ class CommonActivityView extends UiViewBase_1.UiViewBase {
     }
     FilterActivitiesByTabId(t, i) {
         const e = this.IsPermanentTab(i);
-        return t.filter(t => !(t.Type && ActivityDefine_1.hideActivityTypeList.includes(t.Type) || (e ? 1 !== t.TimeType : 0 !== t.TimeType || t.LocalConfig?.FilterTabType !== i)))
+        return t.filter(t => e ? 1 === t.TimeType : 0 === t.TimeType && t.LocalConfig?.FilterTabType === i)
     }
     rAd(t, i) {
         this.ZPd = i.Id, this.IsPermanentTab(this.XPd) && (this.tAd(this.XPd, !1), ModelManager_1.ModelManager.ActivityModel?.SetActivityPermanentFilterId(this.ZPd))

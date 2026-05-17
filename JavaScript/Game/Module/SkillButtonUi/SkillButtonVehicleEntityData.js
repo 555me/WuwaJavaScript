@@ -12,7 +12,7 @@ const Stats_1 = require("../../../Core/Common/Stats"),
     SkillButtonMapping_1 = require("./SkillButtonMapping");
 class SkillButtonVehicleEntityData {
     constructor() {
-        this.EntityHandle = void 0, this.AttributeComponent = void 0, this.TagComponent = void 0, this.SkillComponent = void 0, this.SkillButtonConfigList = void 0, this.SkillButtonDataMap = new Map, this.AttributeIdSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.AttributeIdTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.EnableTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.DisableTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.DisableSkillIdTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.CustomHandleSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.ShowLongPressTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.DynamicEffectTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.SkillIconTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.SkillIdTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.XSo = new Set, this.GYe = new Map, this.wXe = void 0, this.$So = new Set, this.YSo = new Set, this.JSo = new Set, this.zSo = new Set, this.ZSo = new Set, this.w6g = new Set, this.Zhp = new Set, this.tyo = new Set, this.pdt = new Set, this.oyo = !1, this.ryo = 5, this.GXe = () => {
+        this.EntityHandle = void 0, this.AttributeComponent = void 0, this.TagComponent = void 0, this.SkillComponent = void 0, this.SkillButtonConfigList = void 0, this.SkillButtonDataMap = new Map, this.AttributeIdSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.AttributeIdTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.EnableTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.DisableTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.DisableSkillIdTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.CustomHandleSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.ShowLongPressTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.DynamicEffectTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.SkillIconTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.SkillIdTagSkillButtonMapping = new SkillButtonMapping_1.SkillButtonMapping, this.XSo = new Set, this.GYe = new Map, this.wXe = void 0, this.$So = new Set, this.YSo = new Set, this.JSo = new Set, this.zSo = new Set, this.ZSo = new Set, this.w6g = new Set, this.Zpp = new Set, this.tyo = new Set, this.pdt = new Set, this.oyo = !1, this.ryo = 5, this.GXe = () => {
             this.wXe = void 0;
             for (const t of this.$So) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonEnableRefresh, t.GetButtonType(), -1);
             this.$So.clear();
@@ -26,8 +26,8 @@ class SkillButtonVehicleEntityData {
             this.ZSo.clear();
             for (const e of this.w6g) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonCustomRefresh, e[0].GetButtonType(), e[1] ?? -1, e[2] ?? 0);
             this.w6g.clear();
-            for (const n of this.Zhp) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonCustomRefresh, n.GetButtonType(), 101);
-            this.Zhp.clear();
+            for (const n of this.Zpp) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonCustomRefresh, n.GetButtonType(), 101);
+            this.Zpp.clear();
             for (const r of this.tyo) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonCdRefresh, r.GetButtonType());
             this.tyo.clear();
             for (const f of this.pdt) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonAttributeRefresh, f.GetButtonType());
@@ -96,10 +96,10 @@ class SkillButtonVehicleEntityData {
                 for (const s of t)
                     for (const e of s.CustomHandleList) i(e, s)
             }
-        }, this.elp = (t, i) => {
+        }, this.e0p = (t, i) => {
             t = this.ShowLongPressTagSkillButtonMapping.Get(t);
             if (t) {
-                for (const s of t) s.RefreshConfigIsShowLongPress(), this.Zhp.add(s);
+                for (const s of t) s.RefreshConfigIsShowLongPress(), this.Zpp.add(s);
                 this.VXe()
             }
         }, this._yo = (t, i, s) => {
@@ -144,8 +144,8 @@ class SkillButtonVehicleEntityData {
                 for (const r of t.DynamicEffectTagIdMap.keys()) this.Tyo(r, this.Cyo);
                 for (const f of t.CustomHandleList)
                     for (const a of f.TagIds) this.Qpl(a, this.Wpl, !0);
-                for (const l of t.ConfigShowLongPressTagIds) this.Tyo(l, this.elp);
-                for (const v of t.ConfigHideLongPressTagIds) this.Tyo(v, this.elp)
+                for (const l of t.ConfigShowLongPressTagIds) this.Tyo(l, this.e0p);
+                for (const v of t.ConfigHideLongPressTagIds) this.Tyo(v, this.e0p)
             }
     }
     Iyo() {
@@ -181,7 +181,7 @@ class SkillButtonVehicleEntityData {
         this.wXe || (this.wXe = TimerSystem_1.TimerSystem.Next(this.GXe, SkillButtonVehicleEntityData.jXe))
     }
     OXe() {
-        this.wXe || (TimerSystem_1.TimerSystem.Has(this.wXe) && TimerSystem_1.TimerSystem.Remove(this.wXe), this.wXe = void 0, this.$So.clear(), this.w6g.clear(), this.Zhp.clear(), this.YSo.clear(), this.JSo.clear(), this.zSo.clear(), this.ZSo.clear(), this.tyo.clear(), this.pdt.clear())
+        this.wXe || (TimerSystem_1.TimerSystem.Has(this.wXe) && TimerSystem_1.TimerSystem.Remove(this.wXe), this.wXe = void 0, this.$So.clear(), this.w6g.clear(), this.Zpp.clear(), this.YSo.clear(), this.JSo.clear(), this.zSo.clear(), this.ZSo.clear(), this.tyo.clear(), this.pdt.clear())
     }
     RefreshSkillButtonEnableByAttributeId(t) {
         t = this.GetSkillButtonDataByAttributeId(t);

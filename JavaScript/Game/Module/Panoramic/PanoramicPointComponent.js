@@ -156,5 +156,5 @@ let PanoramicPointComponent = class PanoramicPointComponent extends EntityCompon
         this.DZs(), this.Yfe(), TickSystem_1.TickSystem.Has(this.sKe) && TickSystem_1.TickSystem.Remove(this.sKe), this.DestroyShowSpotEvent()
     }
 };
-PanoramicPointComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(350)], PanoramicPointComponent), exports.PanoramicPointComponent = PanoramicPointComponent;
+PanoramicPointComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(351)], PanoramicPointComponent), exports.PanoramicPointComponent = PanoramicPointComponent;
 //# sourceMappingURL=PanoramicPointComponent.js.map

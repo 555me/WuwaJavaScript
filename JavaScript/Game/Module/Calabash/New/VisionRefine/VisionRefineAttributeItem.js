@@ -52,7 +52,7 @@ class VisionRefineAttributeItem extends UiPanelBase_1.UiPanelBase {
 exports.VisionRefineAttributeItem = VisionRefineAttributeItem;
 class VisionRefineAttributeItemData {
     constructor() {
-        this.NameTextId = "", this.NumberText = void 0, this.ForceCheckboxActive = void 0, this.CanInteractive = !0, this.IsChosen = !1, this.HasNewIcon = void 0, this.IsRecommend = !1
+        this.NameTextId = "", this.NumberText = void 0, this.ForceCheckboxActive = void 0, this.CanInteractive = !0, this.IsChosen = !1, this.HasNewIcon = void 0, this.IsRecommend = !1, this.IconPath = void 0
     }
 }
 exports.VisionRefineAttributeItemData = VisionRefineAttributeItemData;

@@ -106,6 +106,7 @@ Object.defineProperty(exports, "__esModule", {
     101: ["TSL", !0],
     102: ["GHY", !0],
     103: ["LWW", !0],
-    104: ["ZJL", !0]
+    104: ["ZJL", !0],
+    105: ["HF", !0]
 };
 //# sourceMappingURL=LogDefine.js.map

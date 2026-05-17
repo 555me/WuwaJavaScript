@@ -77,7 +77,7 @@ class CommonQteContinuousClickView extends CommonQteViewBase_1.CommonQteViewBase
             this.SPe && this.$xt?.(t)
         }))
     }
-    Hmp(t) {
+    $Bp(t) {
         var i = (this.SPe?.GetSequencePlayContext(t)?.PlayInfo)?.LevelSequence.AssetPathName;
         i && !FNameUtil_1.FNameUtil.IsNothing(i) && i.toString().length && this.SPe?.StopSequenceByKey(t)
     }
@@ -86,7 +86,7 @@ class CommonQteContinuousClickView extends CommonQteViewBase_1.CommonQteViewBase
     }
     RefreshOnBattleUiVisibleChanged() {
         var t;
-        this.fS1 && 2 !== this.fS1.Source && 3 !== this.fS1.Source && (t = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(20), this.SetActive(t))
+        2 !== this.fS1?.Source && 3 !== this.fS1?.Source && (t = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(20), this.SetActive(t))
     }
     HQa() {
         var t;
@@ -102,7 +102,7 @@ class CommonQteContinuousClickView extends CommonQteViewBase_1.CommonQteViewBase
         this.dS1 && this.wOi?.SetUIActive(!1), this.fS1 && this.fS1.IsActive() && this.fS1.IsPending() && (this.lS1 && (this._S1 = this.cS1, this.CS1("Charge", this._S1)), this.SPe?.PlayLevelSequenceByName("Press"), this.fS1.Response())
     }
     HandleQteEnd() {
-        this.IsQteEnd || (this.IsQteEnd = !0, this.fS1 && this.lS1 && (this.cS1 = this.fS1.CurrentEnergyPercent / 100, this._S1 = this.cS1, this.CS1("Charge", this._S1)), this.SPe?.StopCurrentSequence(), this.fS1?.IsSuccess() ? this.pS1("Success") : this.pS1("Fail"), this.IsQteStart || this.Hmp("Start"), this._Mc && (this.lMc?.StopCurrentSequence(), this.lMc?.PlayLevelSequenceByName("Close")), this.jQa())
+        this.IsQteEnd || (this.IsQteEnd = !0, this.fS1 && this.lS1 && (this.cS1 = this.fS1.CurrentEnergyPercent / 100, this._S1 = this.cS1, this.CS1("Charge", this._S1)), this.SPe?.StopCurrentSequence(), this.fS1?.IsSuccess() ? this.pS1("Success") : this.pS1("Fail"), this.IsQteStart || this.$Bp("Start"), this._Mc && (this.lMc?.StopCurrentSequence(), this.lMc?.PlayLevelSequenceByName("Close")), this.jQa())
     }
     FOi(t, i) {
         this.OOi.GetOwner().GetSequencePlayerByKey(t)?.SequencePlayer?.SetPlayRate(i)

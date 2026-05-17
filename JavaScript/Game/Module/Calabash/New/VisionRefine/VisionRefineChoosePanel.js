@@ -206,7 +206,7 @@ class VisionRefineChoosePanel extends UiPanelBase_1.UiPanelBase {
         this.vpt.SetSortUniqueId(i)
     }
     ShowTipsComponent(i) {
-        i ? (i = ItemTipsUtilTool_1.ItemTipsComponentUtilTool.GetTipsDataById(i.GetConfigId(), i.GetUniqueId()), this.Vvt.Refresh(i), this.GetItem(2).SetUIActive(!0), this.GetButton(1).RootUIComp.SetUIActive(!0)) : (this.GetItem(2).SetUIActive(!1), this.GetButton(1).RootUIComp.SetUIActive(!1))
+        i && 1 !== this.CurrentRefineType ? (i = ItemTipsUtilTool_1.ItemTipsComponentUtilTool.GetTipsDataById(i.GetConfigId(), i.GetUniqueId()), this.Vvt.Refresh(i), this.GetItem(2).SetUIActive(!0), this.GetButton(1).RootUIComp.SetUIActive(!0)) : (this.GetItem(2).SetUIActive(!1), this.GetButton(1).RootUIComp.SetUIActive(!1))
     }
     RefreshCurrency(i) {
         void 0 === i ? this.lqe?.SetUiActive(!1) : (this.lqe?.SetUiActive(!0), this.lqe?.SetCurrencyItemList(i))

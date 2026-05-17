@@ -22,7 +22,7 @@ let FloroRanchCardDataComponent = class FloroRanchCardDataComponent extends Flor
     }
     RefreshEntityData(o) {
         var e;
-        o.h5n !== Protocol_1.Aki.Protocol.dou.hxs ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanchCardDataComponent刷新数据类型错误", ["EntityType", o.h5n]) : void 0 !== (e = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData()) && (e = e.GetFloroRanchCardData(o.s5n), this.CardData = e, this.RefreshEvolveData(o.rRu))
+        o.h5n !== Protocol_1.Aki.Protocol.dou.hxs ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanchCardDataComponent刷新数据类型错误", ["EntityType", o.h5n]) : (e = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCardData(o.s5n), this.CardData = e, this.RefreshEvolveData(o.rRu))
     }
     RefreshEvolveData(o) {
         this.EvolveData ? this.EvolveData.Refresh(o) : o && (this.EvolveData = new FloroRanchEvolveData_1.FloroRanchEvolveData(o))

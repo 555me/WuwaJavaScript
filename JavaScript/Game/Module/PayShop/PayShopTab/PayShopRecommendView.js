@@ -32,7 +32,7 @@ class PayShopRecommendView extends UiTabViewBase_1.UiTabViewBase {
                 n = i.Id,
                 t = (this.TabViewComponent.ToggleCallBack(e, t, o, n, e), new LogReportDefine_1.OnClickPayShopTabLogEvent);
             t.i_shop_id = 1, t.i_tab_id = i.Id, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t)
-        }, this.kQC = (e, i) => e.HasBought !== i.HasBought ? e.HasBought ? 1 : -1 : e.Sort - i.Sort
+        }, this.Mtp = (e, i) => e.HasBought !== i.HasBought ? e.HasBought ? 1 : -1 : e.Sort - i.Sort
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -87,7 +87,7 @@ class PayShopRecommendView extends UiTabViewBase_1.UiTabViewBase {
             var i = 4 === t.RecommendType || 2 === t.RecommendType ? t.RecommendId : void 0;
             e.HasBought = ModelManager_1.ModelManager.PayShopModel.CheckRecommendHasBought(t.RecommendType, i), e.TabName = t.TabName, e.TabImage = t.TabImage, e.Param = t.RecommendId, e.Id = t.Id, e.Sort = t.Sort, this.$Sl.push(e)
         }
-        this.$Sl.sort(this.kQC)
+        this.$Sl.sort(this.Mtp)
     }
     OnAfterShow() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:TabView 界面AfterShow", ["ViewName", this.GetViewName()])

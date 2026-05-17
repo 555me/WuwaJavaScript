@@ -1,11 +1,11 @@
 "use strict";
-var PawnTimeScaleComponent_1, __decorate = this && this.__decorate || function(e, t, i, r) {
-    var s, o = arguments.length,
-        n = o < 3 ? t : null === r ? r = Object.getOwnPropertyDescriptor(t, i) : r;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(e, t, i, r);
+var PawnTimeScaleComponent_1, __decorate = this && this.__decorate || function(e, t, i, s) {
+    var r, o = arguments.length,
+        h = o < 3 ? t : null === s ? s = Object.getOwnPropertyDescriptor(t, i) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(e, t, i, s);
     else
-        for (var h = e.length - 1; 0 <= h; h--)(s = e[h]) && (n = (o < 3 ? s(n) : 3 < o ? s(t, i, n) : s(t, i)) || n);
-    return 3 < o && n && Object.defineProperty(t, i, n), n
+        for (var n = e.length - 1; 0 <= n; n--)(r = e[n]) && (h = (o < 3 ? r(h) : 3 < o ? r(t, i, h) : r(t, i)) || h);
+    return 3 < o && h && Object.defineProperty(t, i, h), h
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
@@ -20,8 +20,8 @@ const puerts_1 = require("puerts"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     LIMIT_SCALE = 0,
     sourceEffectGroup = new Map([
-        [0, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14]],
-        [1, [15]]
+        [0, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15]],
+        [1, [16]]
     ]);
 
 function getSourceEffectGroup(e) {
@@ -31,9 +31,9 @@ function getSourceEffectGroup(e) {
 }
 exports.getSourceEffectGroup = getSourceEffectGroup;
 const sourceTypeGroup = new Map([
-    [1, [0, 1, 2, 3, 4, 6, 7, 8, 11, 12]],
-    [2, [14]],
-    [3, [15]],
+    [1, [0, 1, 2, 3, 4, 6, 7, 8, 12, 13]],
+    [2, [15]],
+    [3, [16, 11]],
     [4, [9, 10]],
     [5, [5]]
 ]);
@@ -45,8 +45,8 @@ function getSourceGroup(e) {
 }
 exports.getSourceGroup = getSourceGroup;
 class TimeScale {
-    constructor(e, t, i, r, s, o, n, h, a, u = !1, c = !1) {
-        this.StartTime = e, this.EndTime = t, this.Priority = i, this.TimeDilation = r, this.TimeCurveFloat = s, this.Duration = o, this.Id = n, this.SourceType = h, this.SourceTypeGroup = a, this.NeedAddSceneItemTag = u, this.ImmuneSelfCenter = c, this.MarkDelete = !1, this.rrr = void 0, this.nrr = void 0, this.srr = void 0, this.arr = void 0
+    constructor(e, t, i, s, r, o, h, n, a, u = !1, c = !1) {
+        this.StartTime = e, this.EndTime = t, this.Priority = i, this.TimeDilation = s, this.TimeCurveFloat = r, this.Duration = o, this.Id = h, this.SourceType = n, this.SourceTypeGroup = a, this.NeedAddSceneItemTag = u, this.ImmuneSelfCenter = c, this.MarkDelete = !1, this.rrr = void 0, this.nrr = void 0, this.srr = void 0, this.arr = void 0
     }
     hrr() {
         var e = (0, puerts_1.$ref)(0),
@@ -80,8 +80,8 @@ class TimeScale {
 }
 exports.TimeScale = TimeScale;
 class ForeverTimeScale {
-    constructor(e, t, i, r, s) {
-        this.Priority = e, this.TimeDilation = t, this.SourceType = i, this.SourceTypeGroup = r, this.Id = s, this.MarkDelete = !1
+    constructor(e, t, i, s, r) {
+        this.Priority = e, this.TimeDilation = t, this.SourceType = i, this.SourceTypeGroup = s, this.Id = r, this.MarkDelete = !1
     }
     get EndTime() {
         return -1
@@ -90,13 +90,13 @@ class ForeverTimeScale {
 exports.ForeverTimeScale = ForeverTimeScale;
 let PawnTimeScaleComponent = PawnTimeScaleComponent_1 = class PawnTimeScaleComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.ActorComp = void 0, this.Xln = void 0, this.TimeScaleInternal = 1, this.DisableHandle = void 0, this.FreezeTimeScaleInternal = 1, this.Vhn = 1, this.TimeScaleList = new PriorityQueue_1.PriorityQueue(PawnTimeScaleComponent_1.CompareScalePriority), this.TimeScaleMap = new Map, this.Hhn = 1, this.ForeverTimeScaleLogicView = new PriorityQueue_1.PriorityQueue(PawnTimeScaleComponent_1.CompareScalePriority), this.ForeverTimeScaleViewOnly = new PriorityQueue_1.PriorityQueue(PawnTimeScaleComponent_1.CompareScalePriority), this.ForeverTimeScaleMap = new Map, this.PauseLocks = new Map, this.DelayLocks = new Map
+        super(...arguments), this.ActorComp = void 0, this.Xln = void 0, this.TimeScaleInternal = 1, this.DisableHandle = void 0, this.FreezeTimeScaleInternal = 1, this.Vhn = 1, this.TimeScaleList = new PriorityQueue_1.PriorityQueue(PawnTimeScaleComponent_1.CompareScalePriority), this.TimeScaleMap = new Map, this.Hhn = 1, this.ForeverTimeScaleLogicView = new PriorityQueue_1.PriorityQueue(PawnTimeScaleComponent_1.CompareScalePriority), this.ForeverTimeScaleViewOnly = new PriorityQueue_1.PriorityQueue(PawnTimeScaleComponent_1.CompareScalePriority), this.ForeverTimeScaleMap = new Map, this.R8p = new Map, this.L8p = new Map, this.NormalizeTimeScaleLocks = new Map
     }
     static CompareScalePriority(e, t) {
         return e.SourceTypeGroup !== t.SourceTypeGroup ? t.SourceTypeGroup - e.SourceTypeGroup : e.Priority !== t.Priority ? t.Priority - e.Priority : e.TimeDilation !== t.TimeDilation ? e.TimeDilation - t.TimeDilation : t.EndTime - e.EndTime
     }
     OnInit() {
-        return this.TimeScaleList.Clear(), this.TimeScaleMap.clear(), this.ForeverTimeScaleLogicView.Clear(), this.ForeverTimeScaleViewOnly.Clear(), this.ForeverTimeScaleMap.clear(), this.Hhn = 1, !0
+        return this.TimeScaleList.Clear(), this.TimeScaleMap.clear(), this.ForeverTimeScaleLogicView.Clear(), this.ForeverTimeScaleViewOnly.Clear(), this.ForeverTimeScaleMap.clear(), this.Hhn = 1, this.R8p.clear(), !0
     }
     OnStart() {
         this.ActorComp = this.Entity.GetComponent(1), this.Xln = this.Entity.GetComponent(68);
@@ -107,9 +107,9 @@ let PawnTimeScaleComponent = PawnTimeScaleComponent_1 = class PawnTimeScaleCompo
         return e.EndTime > e.GetCurrentTime() && !e.MarkDelete
     }
     OnTick(e) {}
-    SetTimeScale(e, t, i, r, s, o = !1, n = !1) {
-        var h, a;
-        return 2 === s && (r *= this.Vhn), r <= 0 ? -1 : (h = (a = n ? Time_1.Time.PlayerWorldTimeSeconds : Time_1.Time.WorldTimeSeconds) + r, a = new TimeScale(a, h, e, Math.max(t, LIMIT_SCALE), i, r, this.Hhn++, s, getSourceGroup(s), o, n), this.TimeScaleList.Push(a), this.TimeScaleMap.set(a.Id, a), a.Id)
+    SetTimeScale(e, t, i, s, r, o = !1, h = !1) {
+        var n, a;
+        return 2 === r && (s *= this.Vhn), s <= 0 ? -1 : (n = (a = h ? Time_1.Time.PlayerWorldTimeSeconds : Time_1.Time.WorldTimeSeconds) + s, a = new TimeScale(a, n, e, Math.max(t, LIMIT_SCALE), i, s, this.Hhn++, r, getSourceGroup(r), o, h), this.TimeScaleList.Push(a), this.TimeScaleMap.set(a.Id, a), a.Id)
     }
     RemoveTimeScale(e) {
         e = this.TimeScaleMap.get(e);
@@ -118,9 +118,9 @@ let PawnTimeScaleComponent = PawnTimeScaleComponent_1 = class PawnTimeScaleCompo
     RemoveAllTimeScale() {
         for (const e of this.TimeScaleMap.values()) e.MarkDelete = !0
     }
-    SetForeverTimeScale(e, t, i = 0, r = !1) {
-        var s = new ForeverTimeScale(i, t, e, getSourceGroup(e), this.Hhn++);
-        return (1 === getSourceEffectGroup(e) ? this.ForeverTimeScaleViewOnly : this.ForeverTimeScaleLogicView).Push(s), this.ForeverTimeScaleMap.set(s.Id, s), r && this.OnTick(0), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnForeverTimeDilationAdd, e, t, i), s.Id
+    SetForeverTimeScale(e, t, i = 0, s = !1) {
+        var r = new ForeverTimeScale(i, t, e, getSourceGroup(e), this.Hhn++);
+        return (1 === getSourceEffectGroup(e) ? this.ForeverTimeScaleViewOnly : this.ForeverTimeScaleLogicView).Push(r), this.ForeverTimeScaleMap.set(r.Id, r), s && this.OnTick(0), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnForeverTimeDilationAdd, e, t, i), r.Id
     }
     RemoveForeverTimeScale(e, t = !1) {
         e = this.ForeverTimeScaleMap.get(e);
@@ -139,37 +139,52 @@ let PawnTimeScaleComponent = PawnTimeScaleComponent_1 = class PawnTimeScaleCompo
     get FreezeTimeScale() {
         return this.FreezeTimeScaleInternal
     }
+    w8p(t, i, s, r = !1, o = !1) {
+        var e = this.R8p.get(t);
+        if (!(e && 0 <= e.Handle && e.Scale === s && e.SourceType === i && e.NeedImmuneCheck === o)) {
+            this.b8p(t, !1);
+            let e = -1;
+            o && this.Xln?.IsImmuneTimeScaleEffect() || (e = this.SetTimeScale(1 / 0, s, void 0, 1 / 0, i)), this.R8p.set(t, {
+                Handle: e,
+                Scale: s,
+                SourceType: i,
+                NeedImmuneCheck: o
+            }), r && this.OnTick(0)
+        }
+    }
+    b8p(e, t = !1) {
+        var i = this.R8p.get(e);
+        i && (0 <= i.Handle && this.RemoveTimeScale(i.Handle), this.R8p.delete(e), t) && this.OnTick(0)
+    }
     AddPauseLock(e) {
-        this.PauseLocks.has(e) && this.RemovePauseLock(e);
-        let t = -1;
-        this.Xln?.IsImmuneTimeScaleEffect() || (t = this.SetTimeScale(1 / 0, 0, void 0, 1 / 0, 9)), this.PauseLocks.set(e, t)
+        this.w8p(e, 9, 0, !1, !0), this.L8p.set(e, this.R8p.get(e)?.Handle ?? -1)
     }
     RemovePauseLock(e) {
-        var t = this.PauseLocks.get(e);
-        void 0 !== t && this.RemoveTimeScale(t), this.PauseLocks.delete(e)
+        this.b8p(e), this.L8p.delete(e)
     }
     ImmunePauseLock() {
-        this.PauseLocks.forEach(e => {
-            this.RemoveTimeScale(e)
-        })
+        for (const t of this.L8p.keys()) {
+            var e = this.R8p.get(t);
+            e && 0 <= e.Handle && (this.RemoveTimeScale(e.Handle), e.Handle = -1, this.R8p.set(t, e), this.L8p.set(t, -1))
+        }
     }
     ResumePauseLock() {
-        this.PauseLocks.forEach((e, t) => {
-            var i = this.SetTimeScale(1 / 0, 0, void 0, 1 / 0, 9);
-            this.PauseLocks.set(t, i)
-        })
+        for (const e of this.L8p.keys()) this.w8p(e, 9, 0, !1, !0), this.L8p.set(e, this.R8p.get(e)?.Handle ?? -1)
     }
     HasPauseLock() {
-        return 0 < this.PauseLocks.size
+        return 0 < this.L8p.size
     }
-    AddDelayLock(e) {
-        this.DelayLocks.has(e) && this.RemoveDelayLock(e);
-        var t = this.SetTimeScale(1 / 0, 1, void 0, 1 / 0, 10);
-        this.DelayLocks.set(e, t)
+    AddNormalizeTimeScaleLock(e, t = !1) {
+        this.w8p(e, 10, 1, t), this.NormalizeTimeScaleLocks.set(e, this.R8p.get(e)?.Handle ?? -1)
     }
-    RemoveDelayLock(e) {
-        var t = this.DelayLocks.get(e);
-        void 0 !== t && this.RemoveTimeScale(t), this.DelayLocks.delete(e)
+    RemoveNormalizeTimeScaleLock(e, t = !1) {
+        this.b8p(e, t), this.NormalizeTimeScaleLocks.delete(e)
+    }
+    SetForceTimeScale(e, t, i = !1, s = 11) {
+        this.w8p(t, s, e, i)
+    }
+    RemoveForceTimeScale(e, t = !1) {
+        this.b8p(e, t)
     }
     GetTopForeverTimeScale(e) {
         e = this.GetTopForeverTimeScaleConfig(e);

@@ -22,66 +22,66 @@ const UE = require("ue"),
     PhantomManagerConfigNewSettingItem_1 = require("./Item/PhantomManagerConfigNewSettingItem");
 class PhantomManageConfigNewView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.sGu = void 0, this.aGu = void 0, this.R_p = !1, this.thC = new Map, this.ihC = [], this.vdC = [], this.uU1 = -1, this.ConfigData = void 0, this.FetterUseBtn = void 0, this.LevelSequence = void 0, this.rhC = !1, this.nhC = () => {
+        super(...arguments), this.sGu = void 0, this.aGu = void 0, this.WEp = !1, this.ulC = new Map, this.clC = [], this.HgC = [], this.uU1 = -1, this.ConfigData = void 0, this.FetterUseBtn = void 0, this.LevelSequence = void 0, this.dlC = !1, this.flC = () => {
             var t = this.ConfigData.DownFiveStarSwitch,
                 e = t ? 1 : 0;
             const i = new LogReportDefine_1.PhantomDiscardPlanAutoDiscardFiveReport;
-            i.i_type = e ? 2 : 1, this.GetExtendToggle(0)?.SetToggleState(e, !1, !1, !0), t ? (this.shC(), ControllerHolder_1.ControllerHolder.LogReportController.LogReport(i)) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(465)).FunctionMap.set(1, () => {
+            i.i_type = e ? 2 : 1, this.GetExtendToggle(0)?.SetToggleState(e, !1, !1, !0), t ? (this.glC(), ControllerHolder_1.ControllerHolder.LogReportController.LogReport(i)) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(465)).FunctionMap.set(1, () => {
                 this.GetExtendToggle(0)?.SetToggleState(0)
             }), e.FunctionMap.set(2, () => {
-                this.shC(), ControllerHolder_1.ControllerHolder.LogReportController.LogReport(i)
+                this.glC(), ControllerHolder_1.ControllerHolder.LogReportController.LogReport(i)
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
         }, this.PGu = () => {
             var t = new PhantomManagerConfigNewFetterItem_1.PhantomManagerConfigNewFetterItem;
             return t.IsSelectOnCb = this.gDf, t.OnToggleStateChangeFunction = this.Yai, t
         }, this.xGu = () => new PhantomManagerConfigNewSettingItem_1.PhantomManagerConfigNewSettingItem, this.gDf = t => this.uU1 === t, this.Yai = t => {
-            this.uU1 = t, this.sGu.RefreshByData(this.vdC), this.RefreshNormalState(!0)
-        }, this.ahC = () => {
-            this.GetLoopScrollViewComponent(1).StopMovement(), this.sGu.ScrollToGridIndex(this.ihC.indexOf(this.uU1)), this.GetItem(12)?.SetUIActive(!1);
+            this.uU1 = t, this.sGu.RefreshByData(this.HgC), this.RefreshNormalState(!0)
+        }, this.ClC = () => {
+            this.GetLoopScrollViewComponent(1).StopMovement(), this.sGu.ScrollToGridIndex(this.clC.indexOf(this.uU1)), this.GetItem(12)?.SetUIActive(!1);
             let t = 0;
-            for (const i of this.vdC)
+            for (const i of this.HgC)
                 if (i.FetterId === this.uU1) {
                     t = i.Count;
                     break
                 } var e = {
                 FetterId: this.uU1,
                 Count: t,
-                DataList: this.thC.get(this.uU1),
-                CloseCb: this.bmC
+                DataList: this.ulC.get(this.uU1),
+                CloseCb: this.e0C
             };
             UiManager_1.UiManager.OpenView("PhantomManagerConfigEditPopItem", e)
-        }, this.wmC = t => {
-            t && (this.uU1 = this.ihC[0], this.sGu.ScrollToGridIndex(0)), this.sGu.RefreshByData(this.vdC), this.RefreshNormalState()
-        }, this.dhC = () => {
-            UiManager_1.UiManager.OpenView("PhantomManagerConfigResetPopItem", this.mhC)
-        }, this.mhC = () => {
-            this.sGu.RefreshByData(this.vdC, void 0, void 0, !0), this.RefreshNormalState()
-        }, this.fhC = () => {
+        }, this.t0C = t => {
+            t && (this.uU1 = this.clC[0], this.sGu.ScrollToGridIndex(0)), this.sGu.RefreshByData(this.HgC), this.RefreshNormalState()
+        }, this.ElC = () => {
+            UiManager_1.UiManager.OpenView("PhantomManagerConfigResetPopItem", this.IlC)
+        }, this.IlC = () => {
+            this.sGu.RefreshByData(this.HgC, void 0, void 0, !0), this.RefreshNormalState()
+        }, this.TlC = () => {
             var t = this.ConfigData.GetPhantomPlanMatchApplyData();
             0 === t.DiscardList.length && 0 === t.LockList.length ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PhantomProject_Reorganize_Des_5") : UiManager_1.UiManager.OpenView("PhantomManagerConfigRemovePopItem", t), this.ConfigData.DoLogReport([this.uU1])
-        }, this.ghC = () => {
+        }, this.RlC = () => {
             let t = !1;
-            for (const s of this.ihC) t = this.ConfigData.SetFetterConfigRecommend(s) || t, t = !this.ConfigData.GetFetterConfigIsOpen(s) || t;
+            for (const s of this.clC) t = this.ConfigData.SetFetterConfigRecommend(s) || t, t = !this.ConfigData.GetFetterConfigIsOpen(s) || t;
             var e, i;
-            t ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(462)).HasToggle = !0, i = PublicUtil_1.PublicUtil.GetConfigTextByKey("PhantomProject_UsePreparatoryPlan_Des_3"), e.ToggleText = i, this.rhC = !1, e.SetToggleFunction(this.ChC), e.FunctionMap.set(1, () => {
+            t ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(462)).HasToggle = !0, i = PublicUtil_1.PublicUtil.GetConfigTextByKey("PhantomProject_UsePreparatoryPlan_Des_3"), e.ToggleText = i, this.dlC = !1, e.SetToggleFunction(this.LlC), e.FunctionMap.set(1, () => {
                 this.ConfigData.DoCacheDataUpdate(!1)
             }), e.FunctionMap.set(2, () => {
-                var t = new Set(this.ihC);
+                var t = new Set(this.clC);
                 ControllerHolder_1.ControllerHolder.PhantomBattleController.RequestPhBaPlanSaveUsePlan(!1, t).then(t => {
-                    t ? this.rhC && (t = this.ConfigData.GetPhantomPlanMatchApplyData(), this.ConfigData.DoApplyOpera(t)) : this.ConfigData.DoCacheDataUpdate(!1), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PhantomProject_UsePreparatoryPlan_Des_4"), ControllerHolder_1.ControllerHolder.PhantomBattleController.RequestPhBaPlanSetPlanStatus(this.ihC, !0).then(t => {
-                        this.RefreshNormalState(), this.sGu.RefreshByData(this.vdC), this.ConfigData.DoLogReport(this.ihC, !0)
+                    t ? this.dlC && (t = this.ConfigData.GetPhantomPlanMatchApplyData(), this.ConfigData.DoApplyOpera(t)) : this.ConfigData.DoCacheDataUpdate(!1), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PhantomProject_UsePreparatoryPlan_Des_4"), ControllerHolder_1.ControllerHolder.PhantomBattleController.RequestPhBaPlanSetPlanStatus(this.clC, !0).then(t => {
+                        this.RefreshNormalState(), this.sGu.RefreshByData(this.HgC), this.ConfigData.DoLogReport(this.clC, !0)
                     })
                 })
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : (this.ConfigData.DoCacheDataUpdate(!1), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PhantomProject_UsePreparatoryPlan_Des_1"))
-        }, this.ChC = t => {
-            this.rhC = t
-        }, this.bmC = () => {
+        }, this.LlC = t => {
+            this.dlC = t
+        }, this.e0C = () => {
             this.GetItem(12)?.SetUIActive(!0)
-        }, this.vhC = () => {
+        }, this.wlC = () => {
             const e = this.uU1;
             var t = this.ConfigData.GetFetterConfigIsOpen(e);
             ControllerHolder_1.ControllerHolder.PhantomBattleController.RequestPhBaPlanSetPlanStatus([e], !t).then(t => {
-                t && (t = this.ConfigData.GetFetterConfigIsOpen(e), e === this.uU1) && (this.sGu.RefreshByData(this.vdC), this.GetTexture(8)?.SetUIActive(!t), this.avC(t, !1), this.FetterUseBtn.SetLocalTextNew(t ? "PhantomProject_ClosePlan_Title" : "PhantomProject_StartPlan_Title"), t = t ? "PhantomProject_StartPlan_Des_1" : "PhantomProject_ClosePlan_Des_1", ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(t))
+                t && (t = this.ConfigData.GetFetterConfigIsOpen(e), e === this.uU1) && (this.sGu.RefreshByData(this.HgC), this.GetTexture(8)?.SetUIActive(!t), this.HMC(t, !1), this.FetterUseBtn.SetLocalTextNew(t ? "PhantomProject_ClosePlan_Title" : "PhantomProject_StartPlan_Title"), t = t ? "PhantomProject_StartPlan_Des_1" : "PhantomProject_ClosePlan_Des_1", ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(t))
             })
         }
     }
@@ -104,21 +104,21 @@ class PhantomManageConfigNewView extends UiTabViewBase_1.UiTabViewBase {
             [12, UE.UIItem],
             [15, UE.UIItem]
         ], this.BtnBindInfo = [
-            [0, this.nhC],
-            [3, this.fhC],
-            [4, this.ghC],
-            [13, this.ahC],
-            [5, this.dhC]
+            [0, this.flC],
+            [3, this.TlC],
+            [4, this.RlC],
+            [13, this.ClC],
+            [5, this.ElC]
         ]
     }
     AddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhantomConfigManagerDataUpdate, this.wmC)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhantomConfigManagerDataUpdate, this.t0C)
     }
     RemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhantomConfigManagerDataUpdate, this.wmC)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhantomConfigManagerDataUpdate, this.t0C)
     }
     async OnBeforeStartAsync() {
-        this.ConfigData = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomConfigData(), this.ConfigData.CheckHasInited() || await ControllerHolder_1.ControllerHolder.PhantomBattleController.RequestPhBaPlanUsePlan(), this.FetterUseBtn = new ButtonItem_1.ButtonItem(this.GetItem(14)), this.FetterUseBtn.SetFunction(this.vhC)
+        this.ConfigData = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomConfigData(), this.ConfigData.CheckHasInited() || await ControllerHolder_1.ControllerHolder.PhantomBattleController.RequestPhBaPlanUsePlan(), this.FetterUseBtn = new ButtonItem_1.ButtonItem(this.GetItem(14)), this.FetterUseBtn.SetFunction(this.wlC)
     }
     OnStart() {
         this.LevelSequence = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(14)), this.sGu = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2).GetOwner(), this.PGu, !0), this.aGu = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(10), this.xGu);
@@ -126,34 +126,34 @@ class PhantomManageConfigNewView extends UiTabViewBase_1.UiTabViewBase {
         this.GetExtendToggle(0)?.SetToggleState(t), this.InitElementList(), this.RefreshNormalState(!0)
     }
     OnBeforeShow() {
-        this.vdC.length = 0;
+        this.HgC.length = 0;
         var t = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataList(),
             e = new Map;
         for (const r of t) {
             var i = e.get(r.GetFetterGroupConfig().Id) ?? 0;
             e.set(r.GetFetterGroupConfig().Id, i + 1)
         }
-        for (const o of this.ihC) {
+        for (const o of this.clC) {
             var s = {
                 FetterId: o,
                 Count: e.get(o) ?? 0
             };
-            this.vdC.push(s)
+            this.HgC.push(s)
         }
-        this.sGu.RefreshByData(this.vdC, void 0, void 0, !0)
+        this.sGu.RefreshByData(this.HgC, void 0, void 0, !0)
     }
     InitElementList() {
         var t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomFetterGroupList();
         const i = new Map;
-        for (const e of t) this.ihC.push(e.Id), i.set(e.Id, e);
-        this.ihC.sort((t, e) => i.get(e).SortId - i.get(t).SortId), 0 < this.ihC.length && (this.uU1 = this.ihC[0])
+        for (const e of t) this.clC.push(e.Id), i.set(e.Id, e);
+        this.clC.sort((t, e) => i.get(e).SortId - i.get(t).SortId), 0 < this.clC.length && (this.uU1 = this.clC[0])
     }
     RefreshNormalState(t = !1) {
         var e;
-        this.uU1 < 0 || (this.GetItem(12)?.SetUIActive(!0), e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(this.uU1), this.SetTextureByPath(e.FetterElementPath, this.GetTexture(6)), e = PublicUtil_1.PublicUtil.GetConfigTextByKey(e.FetterGroupName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "PhantomProject_PlanName", e), e = this.GetDetailDataList(), this.aGu.RefreshByData(e, void 0, !0), e = this.ConfigData.GetFetterConfigIsOpen(this.uU1), this.GetTexture(8)?.SetUIActive(!e), this.avC(e, t), this.FetterUseBtn.SetLocalTextNew(e ? "PhantomProject_ClosePlan_Title" : "PhantomProject_StartPlan_Title"))
+        this.uU1 < 0 || (this.GetItem(12)?.SetUIActive(!0), e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(this.uU1), this.SetTextureByPath(e.FetterElementPath, this.GetTexture(6)), e = PublicUtil_1.PublicUtil.GetConfigTextByKey(e.FetterGroupName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "PhantomProject_PlanName", e), e = this.GetDetailDataList(), this.aGu.RefreshByData(e, void 0, !0), e = this.ConfigData.GetFetterConfigIsOpen(this.uU1), this.GetTexture(8)?.SetUIActive(!e), this.HMC(e, t), this.FetterUseBtn.SetLocalTextNew(e ? "PhantomProject_ClosePlan_Title" : "PhantomProject_StartPlan_Title"))
     }
     GetDetailDataList(t = !1) {
-        if (this.thC.has(this.uU1) && !t) return this.thC.get(this.uU1);
+        if (this.ulC.has(this.uU1) && !t) return this.ulC.get(this.uU1);
         var e, i = [],
             t = ModelManager_1.ModelManager.PhantomBattleModel.GetFetterGroupMonsterIdArray(this.uU1),
             s = new Set,
@@ -178,12 +178,12 @@ class PhantomManageConfigNewView extends UiTabViewBase_1.UiTabViewBase {
             };
             i.push(a)
         }
-        return this.thC.set(this.uU1, i), i
+        return this.ulC.set(this.uU1, i), i
     }
-    avC(t, e) {
-        t ? (this.LevelSequence.IsPlayingSequence("Off") && this.LevelSequence.StopSequenceByKey("Off", !1, !0), e ? (this.GetItem(9)?.SetUIActive(!1), this.GetItem(15)?.SetUIActive(!0)) : this.R_p !== t && (this.GetItem(15)?.SetUIActive(!1), this.LevelSequence.PlayOrReplaySequenceByName("Press"))) : (this.LevelSequence.IsPlayingSequence("Press") && this.LevelSequence.StopSequenceByKey("Press", !1, !0), e ? (this.GetItem(9).SetUIActive(!1), this.GetItem(15)?.SetUIActive(!1)) : this.R_p !== t && (this.GetItem(15)?.SetUIActive(!1), this.LevelSequence.PlayOrReplaySequenceByName("Off"))), this.R_p = t
+    HMC(t, e) {
+        t ? (this.LevelSequence.IsPlayingSequence("Off") && this.LevelSequence.StopSequenceByKey("Off", !1, !0), e ? (this.GetItem(9)?.SetUIActive(!1), this.GetItem(15)?.SetUIActive(!0)) : this.WEp !== t && (this.GetItem(15)?.SetUIActive(!1), this.LevelSequence.PlayOrReplaySequenceByName("Press"))) : (this.LevelSequence.IsPlayingSequence("Press") && this.LevelSequence.StopSequenceByKey("Press", !1, !0), e ? (this.GetItem(9).SetUIActive(!1), this.GetItem(15)?.SetUIActive(!1)) : this.WEp !== t && (this.GetItem(15)?.SetUIActive(!1), this.LevelSequence.PlayOrReplaySequenceByName("Off"))), this.WEp = t
     }
-    shC() {
+    glC() {
         ControllerHolder_1.ControllerHolder.PhantomBattleController.RequestPhBaPlanSetFiveStarSwitch().then(t => {
             t && (t = this.ConfigData.DownFiveStarSwitch ? 1 : 0, this.GetExtendToggle(0)?.SetToggleState(t))
         })

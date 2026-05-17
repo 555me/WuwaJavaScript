@@ -277,7 +277,7 @@ let CharacterCaughtNewComponent = class CharacterCaughtNewComponent extends Enti
             Reason: "被抓取者添加buff"
         });
         e = Protocol_1.Aki.Protocol.Le_.create();
-        e.YVn = Protocol_1.Aki.Protocol.L4s.create(), e.YVn.Zjn = MathUtils_1.MathUtils.NumberToLong(t.GetComponent(0).GetCreatureDataId()), e.YVn._Wn = MathUtils_1.MathUtils.BigIntToLong(BigInt(i.CaughtId)), e.YVn.uWn = !1, CombatMessage_1.CombatNet.Send(15311, this.Entity, e)
+        e.YVn = Protocol_1.Aki.Protocol.L4s.create(), e.YVn.Zjn = MathUtils_1.MathUtils.NumberToLong(t.GetComponent(0).GetCreatureDataId()), e.YVn._Wn = MathUtils_1.MathUtils.BigIntToLong(BigInt(i.CaughtId)), e.YVn.uWn = !1, CombatMessage_1.CombatNet.Send(22650, this.Entity, e)
     }
     Vh1(t, i) {
         CombatLog_1.CombatLog.Info("Caught", this.Entity, "远端被抓取");
@@ -290,13 +290,13 @@ let CharacterCaughtNewComponent = class CharacterCaughtNewComponent extends Enti
             Mode: 5,
             CustomMode: 0,
             Context: "[CharacterCaughtNewComponent.BeginBeCaughtInternal]"
-        }), this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Captured), this.XZu = i.GetComponent(0)?.GetPbDataId() === DISABLE_CORRECT_MONSTER_ID, this.Hte?.SetEnableVoxelDetection(!1, "被抓取者关闭体素检测，防止因为穿地导致误检测"), this.Gce.EndWhirlpool("被抓取时终止位移吸附"), this.y4r(t.BindingInfo.CollisionResponseToChannel), this.T4r(), this.Xte.AddTag(-648310348), this.Xte.AddTag(-1697149502);
+        }), this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Captured), this.XZu = i.GetComponent(0)?.GetPbDataId() === DISABLE_CORRECT_MONSTER_ID, this.Hte?.SetEnableVoxelDetection(!1, "被抓取者关闭体素检测，防止因为穿地导致误检测"), this.y4r(t.BindingInfo.CollisionResponseToChannel), this.T4r(), this.Xte.AddTag(-648310348), this.Xte.AddTag(-1697149502), this.Gce.EndWhirlpool("被抓取时终止位移吸附");
         var s, h, o, a, e = t.BulletEntity;
         e?.Valid ? (h = (s = t.BulletActorComponent.Owner).D_K2_GetActorLocation(), (o = BulletController_1.BulletController.GetActionCenter().CreateBulletActionInfo(14)).IsParentActor = !1, o.Actor = this.Hte.Actor, o.LocationRule = 2, o.RotationRule = 2, o.ScaleRule = 2, o.WeldSimulatedBodies = !0, o.RelativeRotation = e.GetBulletInfo().BulletDataMain?.Data.基础设置.初始旋转, t.BindingInfo.TargetBoneName && (a = this.Rkd(t.BindingInfo.TargetBoneName)) && (a = this.Hte.ActorTransform.InverseTransformPosition(a), o.RelativeLocation = a.op_Multiply(-1)), IS_DEBUG && (this.c1u(s, h, t.CaughtId.toString(), 16, new UE.LinearColor(1, 1, 0, 1)), this.m1u(t)), BulletController_1.BulletController.GetActionRunner().AddAction(e.GetBulletInfo(), o)) : CombatLog_1.CombatLog.Warn("Caught", this.Entity, "抓取绑定失败"), this.D4r(t), (0, RegisterComponent_1.isComponentInstance)(this.Hte, 3) && this.Hte.SetRadiusAndHalfHeight(this.Hte.Radius * ZOOM_PRECENTAGE, this.Hte.HalfHeight * ZOOM_PRECENTAGE, !1), GlobalData_1.GlobalData.BpEventManager.抓取目标成功时.Broadcast(i.Id, this.Entity.Id, t.CaughtId)
     }
     EndBeCaught() {
         var t;
-        CombatLog_1.CombatLog.Info("Caught", this.Entity, "结束被抓取"), this.EndBeCaughtInternal(), this.hWl || ((t = Protocol_1.Aki.Protocol.Le_.create()).YVn = Protocol_1.Aki.Protocol.L4s.create(), t.YVn.uWn = !0, CombatLog_1.CombatLog.Info("Caught", this.Entity, "此对象结束被抓取,若联机通知远端", ["CaughtId", this.o4r?.CaughtId]), CombatMessage_1.CombatNet.Send(15311, this.Entity, t))
+        CombatLog_1.CombatLog.Info("Caught", this.Entity, "结束被抓取"), this.EndBeCaughtInternal(), this.hWl || ((t = Protocol_1.Aki.Protocol.Le_.create()).YVn = Protocol_1.Aki.Protocol.L4s.create(), t.YVn.uWn = !0, CombatLog_1.CombatLog.Info("Caught", this.Entity, "此对象结束被抓取,若联机通知远端", ["CaughtId", this.o4r?.CaughtId]), CombatMessage_1.CombatNet.Send(22650, this.Entity, t))
     }
     EndBeCaughtHandle() {
         CombatLog_1.CombatLog.Info("Caught", this.Entity, "远端结束被抓取"), this.EndBeCaughtInternal()

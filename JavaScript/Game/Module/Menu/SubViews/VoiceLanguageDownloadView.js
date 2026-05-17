@@ -60,10 +60,10 @@ class VoiceLanguageDownloadView extends LanguageSettingViewBase_1.LanguageSettin
         super.OnRegisterComponent()
     }
     OnStart() {
-        super.OnStart(), this.CancelButton.SetFunction(this.bBi), this.ConfirmButton.SetFunction(this.GBi), CloudGameManager_1.CloudGameManager.IsCloudGame && this.ConfirmButton.SetUiActive(!1), this.ChildPopView?.PopItem?.OverrideBackBtnCallBack(this.bBi)
+        super.OnStart(), ControllerHolder_1.ControllerHolder.ResourceManagerController.ChangeHttpTickFrequency(), this.CancelButton.SetFunction(this.bBi), this.ConfirmButton.SetFunction(this.GBi), CloudGameManager_1.CloudGameManager.IsCloudGame && this.ConfirmButton.SetUiActive(!1), this.ChildPopView?.PopItem?.OverrideBackBtnCallBack(this.bBi)
     }
     OnBeforeDestroy() {
-        this.wBi = !0
+        this.wBi = !0, ControllerHolder_1.ControllerHolder.ResourceManagerController.RestoreHttpTickFrequency()
     }
     CreateToggle(e, t, i) {
         var a = new VoiceLanguageToggle;

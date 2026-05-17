@@ -16,7 +16,7 @@ class CoopLevelToggleItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.Data = void 0, this.P1f = void 0, this.x1_ = void 0, this.A1f = () => {
             this.P1f && this.P1f(this.Data)
-        }, this.Lke = () => !!this.x1_ && this.x1_(this.Data.Level), this.F0C = e => {
+        }, this.Lke = () => !!this.x1_ && this.x1_(this.Data.Level), this.gSC = e => {
             this.Data?.LevelId === e ? (this.fPi(), ControllerHolder_1.ControllerHolder.UiNavigationNewController?.SetNavigationFocusForView(this.RootItem, !0, !0)) : this.JVd()
         }
     }
@@ -38,10 +38,10 @@ class CoopLevelToggleItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).CanExecuteChange.Bind(this.Lke), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCoopLevelToggleClick, this.F0C)
+        this.GetExtendToggle(0).CanExecuteChange.Bind(this.Lke), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCoopLevelToggleClick, this.gSC)
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCoopLevelToggleClick, this.F0C)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCoopLevelToggleClick, this.gSC)
     }
     SetClickCallBack(e) {
         this.P1f = e

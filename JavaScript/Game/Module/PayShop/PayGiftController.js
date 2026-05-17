@@ -23,10 +23,10 @@ const Info_1 = require("../../../Core/Common/Info"),
     PayShopDefine_1 = require("./PayShopDefine");
 class PayGiftController extends UiControllerBase_1.UiControllerBase {
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(29097, PayGiftController.hFi)
+        Net_1.Net.Register(22027, PayGiftController.hFi)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(29097)
+        Net_1.Net.UnRegister(22027)
     }
     static OnShopInfoNotify(e) {
         ModelManager_1.ModelManager.PayGiftModel.Version = e.DBs.K7n, ModelManager_1.ModelManager.PayGiftModel.InitDataByServer(e.DBs.RBs)
@@ -42,13 +42,13 @@ class PayGiftController extends UiControllerBase_1.UiControllerBase {
     }
     static async SendPayGiftInfoRequestAsync() {
         var e = Protocol_1.Aki.Protocol.Yhs.create(),
-            e = (e.K7n = ModelManager_1.ModelManager.PayGiftModel.Version, await Net_1.Net.CallAsync(15121, e));
-        return !(!e || (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20931), !e.K7n) || !e.OUs || (ModelManager_1.ModelManager.PayGiftModel.Version = e.K7n, ModelManager_1.ModelManager.PayGiftModel.InitDataByServer(e.OUs), 0))
+            e = (e.K7n = ModelManager_1.ModelManager.PayGiftModel.Version, await Net_1.Net.CallAsync(15801, e));
+        return !(!e || (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16182), !e.K7n) || !e.OUs || (ModelManager_1.ModelManager.PayGiftModel.Version = e.K7n, ModelManager_1.ModelManager.PayGiftModel.InitDataByServer(e.OUs), 0))
     }
     static SendPayGiftInfoRequest(t = !1) {
         var e = Protocol_1.Aki.Protocol.Yhs.create();
-        e.K7n = ModelManager_1.ModelManager.PayGiftModel.Version, Net_1.Net.Call(15121, e, e => {
-            if (e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20931), e.K7n) && e.OUs) {
+        e.K7n = ModelManager_1.ModelManager.PayGiftModel.Version, Net_1.Net.Call(15801, e, e => {
+            if (e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16182), e.K7n) && e.OUs) {
                 ModelManager_1.ModelManager.PayGiftModel.Version = e.K7n, ModelManager_1.ModelManager.PayGiftModel.InitDataByServer(e.OUs, t);
                 var e = ModelManager_1.ModelManager.PayGiftModel.GetDataList(),
                     r = new Array;
@@ -59,9 +59,9 @@ class PayGiftController extends UiControllerBase_1.UiControllerBase {
     }
     static mFa(n) {
         var e = Protocol_1.Aki.Protocol.zhs.create();
-        e.s5n = n, e.K7n = ModelManager_1.ModelManager.PayGiftModel.Version, Net_1.Net.Call(24800, e, e => {
+        e.s5n = n, e.K7n = ModelManager_1.ModelManager.PayGiftModel.Version, Net_1.Net.Call(29878, e, e => {
             var r, o, t, a = ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsById(n);
-            e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (r = ConfigManager_1.ConfigManager.ItemConfig.GetItemName(a.GetGoodsData().ItemId), o = ConfigManager_1.ConfigManager.ItemConfig.GetItemDesc(a.GetGoodsData().ItemId), (t = new LogReportDefine_1.SdkPayGetServerBillEvent).s_sdk_pay_order = e.CBs, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t), ControllerHolder_1.ControllerHolder.KuroSdkController.SdkPay(a.GetGetPayGiftData().PayId, e.CBs, r, o, e.gBs)) : e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrPayShopDataChanged ? this.SendPayGiftInfoRequest() : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17298)
+            e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (r = ConfigManager_1.ConfigManager.ItemConfig.GetItemName(a.GetGoodsData().ItemId), o = ConfigManager_1.ConfigManager.ItemConfig.GetItemDesc(a.GetGoodsData().ItemId), (t = new LogReportDefine_1.SdkPayGetServerBillEvent).s_sdk_pay_order = e.CBs, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t), ControllerHolder_1.ControllerHolder.KuroSdkController.SdkPay(a.GetGetPayGiftData().PayId, e.CBs, r, o, e.gBs)) : e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrPayShopDataChanged ? this.SendPayGiftInfoRequest() : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25926)
         })
     }
     static SdkPay(e) {

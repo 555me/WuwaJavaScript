@@ -40,7 +40,7 @@ class PlatformController extends ControllerBase_1.ControllerBase {
     static SendClientBasicInfo() {
         var e = new Protocol_1.Aki.Protocol.fYn,
             r = PlatformController.PackageClientBasicInfo();
-        e.Z9n = r, Net_1.Net.Call(17099, e, () => {}), r && Log_1.Log.CheckInfo() && Log_1.Log.Info("Platform", 27, "客户端上报一些设备基础信息", ["CPU", r.rHn], ["DeviceId", r.oHn], ["Model", r.nHn], ["NetStatus", r.sHn], ["Platform", r.f7n])
+        e.Z9n = r, Net_1.Net.Call(18698, e, () => {}), r && Log_1.Log.CheckInfo() && Log_1.Log.Info("Platform", 27, "客户端上报一些设备基础信息", ["CPU", r.rHn], ["DeviceId", r.oHn], ["Model", r.nHn], ["NetStatus", r.sHn], ["Platform", r.f7n])
     }
     static PackageClientBasicInfo() {
         var e = new Protocol_1.Aki.Protocol.Z9n,

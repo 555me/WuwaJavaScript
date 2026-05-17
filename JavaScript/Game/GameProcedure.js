@@ -1,10 +1,8 @@
 "use strict";
-var _a;
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.GameProcedure = void 0;
-const puerts_1 = require("puerts"),
-    UE = require("ue"),
+const UE = require("ue"),
     Info_1 = require("../Core/Common/Info"),
     Log_1 = require("../Core/Common/Log"),
     LogAnalyzer_1 = require("../Core/Common/LogAnalyzer"),
@@ -17,21 +15,6 @@ const puerts_1 = require("puerts"),
     GlobalData_1 = require("./GlobalData");
 class GameProcedure {
     static Start(e) {
-        this.USr = e;
-        var r = UE.CSharpBlueprintFunctionLibrary.HasSharpherealModuleStartup();
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 63, "c#环境启动:", ["csEnvStartup", r]), r ? this.YSm() : (this.zSm = new UE.KuroTickManager(e, "GameProcedure"), this.zSm.AddTick(0, (0, puerts_1.toManualReleaseDelegate)(this.JSm)))
-    }
-    static YSm() {
-        var a = UE.CSharpBlueprintFunctionLibrary.HasSharpherealModuleGreyBoxHit();
-        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 63, "c#环境是否灰度命中:", ["hasSharpherealModuleGreyBoxHit", a]), a) {
-            let e = UE.CSharpBlueprintFunctionLibrary.HasCSharpEnvironmentInitialized();
-            a = (0, puerts_1.$ref)(!1);
-            UE.KuroVariableFunctionLibrary.GetBoolValue("hasCsEnvInited", a);
-            let r = (0, puerts_1.$unref)(a);
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 63, "c#环境是否已经初始化？:", ["hasCSharpEnvironmentInitialized", e], ["hasCsEnvInited", r]), e || r ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 63, "c#环境已经初始化，无需重复初始化:", ["hasCSharpEnvironmentInitialized", e], ["hasCsEnvInited", r]) : (UE.KuroVariableFunctionLibrary.SetBoolValue("hasCsEnvInited", !0), r = !0, UE.CSharpBlueprintFunctionLibrary.InitializeMonoEnvironment(), e = UE.CSharpBlueprintFunctionLibrary.HasCSharpEnvironmentInitialized()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 63, "c#环境是否初始化成功:", ["hasCSharpEnvironmentInitialized", e], ["hasCsEnvInited", r]), UE.CSharpBlueprintFunctionLibrary.CallCSharpFunction("CSharpScript.dll", "CSharpScript.Launcher", "Startup", "Main", 1, this.USr), void this.ZSm(this.USr)
-        } else this.ZSm(this.USr)
-    }
-    static ZSm(e) {
         Info_1.Info.Initialize(e);
         var r = BaseConfigController_1.BaseConfigController.GetPackageConfigOrDefault("JSDebugId");
         Log_1.Log.SetJsDebugId(r), LogAnalyzer_1.LogAnalyzer.Initialize(ThinkDataLaunchReporter_1.ENABLE_THINKING_ANALYTICS, BaseConfigController_1.BaseConfigController.GetPackageConfigOrDefault("Stream")), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 1, "GameProcedure：启动游戏初始化"), GameProcedure.Mve(e)
@@ -91,8 +74,5 @@ class GameProcedure {
     static async c2a() {
         return new Promise(e => this.Vgr = e)
     }
-}
-exports.GameProcedure = GameProcedure, (_a = GameProcedure).Inited = !1, GameProcedure.g2a = 200, GameProcedure.Vgr = void 0, GameProcedure.USr = void 0, GameProcedure.zSm = void 0, GameProcedure.JSm = () => {
-    UE.CSharpBlueprintFunctionLibrary.HasSharpherealModuleStartup() && ((0, puerts_1.releaseManualReleaseDelegate)(_a.JSm), _a.zSm.ClearTick(), _a.zSm = void 0, _a.YSm())
-};
+}(exports.GameProcedure = GameProcedure).Inited = !1, GameProcedure.g2a = 200, GameProcedure.Vgr = void 0;
 //# sourceMappingURL=GameProcedure.js.map

@@ -14,13 +14,13 @@ const puerts_1 = require("puerts"),
     BattleSkillDataBase_1 = require("../../Data/BattleSkillDataBase");
 class MotorcycleArrowBattleSkillData extends BattleSkillDataBase_1.BattleSkillDataBase {
     constructor(t) {
-        super(), this.bSo = !1, this.wmo = void 0, this.FUd = void 0, this.VNd = void 0, this.$Bg = void 0, this.WBg = 211, this.QBg = 210, this.Aot = void 0, this.xSo = void 0, this.wSo = "", this.aoC = "", this.DelegateAttrChange = void 0, this.DelegateMaxAttrChange = void 0, this.KBg = (t, i) => {
+        super(), this.bSo = !1, this.wmo = void 0, this.FUd = void 0, this.VNd = void 0, this.$Bg = void 0, this.WBg = 211, this.QBg = 210, this.Aot = void 0, this.xSo = void 0, this.wSo = "", this.CnC = "", this.DelegateAttrChange = void 0, this.DelegateMaxAttrChange = void 0, this.KBg = (t, i) => {
             this.UpdateAttrChange()
         }, this.XBg = (t, i) => {
             this.UpdateAttrChange()
         }, this.wmo = t, this.IsVisibleInternal = !1;
         t = CommonParamById_1.configCommonParamById.GetStringConfig("MotorArrowSkillColor"), t && (this.Aot = UE.Color.FromHex(t)), t = CommonParamById_1.configCommonParamById.GetStringConfig("MotorArrowSkillEffectColor"), t && (this.xSo = new UE.LinearColor(UE.Color.FromHex(t))), t = CommonParamById_1.configCommonParamById.GetStringConfig("MotorArrowSkillEffectPath"), t && (this.wSo = t), t = CommonParamById_1.configCommonParamById.GetStringConfig("MotorArrowSkillEffectPathPC");
-        t && (this.aoC = t)
+        t && (this.CnC = t)
     }
     OnInitData() {
         this.wmo && (this.FUd = this.VUd())
@@ -50,7 +50,7 @@ class MotorcycleArrowBattleSkillData extends BattleSkillDataBase_1.BattleSkillDa
         return this.xSo
     }
     GetMaxAttributeEffectPath() {
-        return Info_1.Info.IsInTouch() ? this.wSo : this.aoC
+        return Info_1.Info.IsInTouch() ? this.wSo : this.CnC
     }
     RefreshIsEnable() {
         var t = this.GetAttribute(),

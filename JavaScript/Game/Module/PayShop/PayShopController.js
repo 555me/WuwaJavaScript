@@ -26,10 +26,10 @@ const CustomPromise_1 = require("../../../Core/Common/CustomPromise"),
     ExchangePopData_1 = require("./PopView/Exchange/ExchangePopData");
 class PayShopController extends UiControllerBase_1.UiControllerBase {
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(29119, PayShopController.dFi), Net_1.Net.Register(15384, PayShopController.CFi), Net_1.Net.Register(24415, PayShopController.gFi), Net_1.Net.Register(28328, PayShopController.fFi)
+        Net_1.Net.Register(25838, PayShopController.dFi), Net_1.Net.Register(23510, PayShopController.CFi), Net_1.Net.Register(20734, PayShopController.gFi), Net_1.Net.Register(25411, PayShopController.fFi)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(29119), Net_1.Net.UnRegister(15384), Net_1.Net.UnRegister(24415), Net_1.Net.UnRegister(28328)
+        Net_1.Net.UnRegister(25838), Net_1.Net.UnRegister(23510), Net_1.Net.UnRegister(20734), Net_1.Net.UnRegister(25411)
     }
     static OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe)
@@ -40,10 +40,10 @@ class PayShopController extends UiControllerBase_1.UiControllerBase {
     static async SendRequestPayShopInfo(e = !0, o = 0) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 27, "PayShop:ShopItem 请求商品信息");
         var t = Protocol_1.Aki.Protocol.ils.create(),
-            t = (t.K7n = ModelManager_1.ModelManager.PayShopModel.Version, await Net_1.Net.CallAsync(24050, t, o));
+            t = (t.K7n = ModelManager_1.ModelManager.PayShopModel.Version, await Net_1.Net.CallAsync(15559, t, o));
         if (t) {
             if (t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) return ModelManager_1.ModelManager.PayShopModel.Version !== t.K7n && ModelManager_1.ModelManager.PayShopModel.ClearData(), o = t.OUs, ModelManager_1.ModelManager.PayShopModel.Version = t.K7n, ModelManager_1.ModelManager.PayShopModel.SetPayShopInfoList(o), ModelManager_1.ModelManager.PayShopModel.SetPayShopTabData(t.Okd), ModelManager_1.ModelManager.PayShopModel.SetPayShopRecommendData(t.qkd), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 27, "PayShop:ShopItem 请求商品信息结束", ["version", t.K7n], ["info", o]), ControllerHolder_1.ControllerHolder.PayGiftController.OnShopInfoReceive(t?.DBs), !0;
-            e && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 23430)
+            e && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 29049)
         }
         return !1
     }
@@ -56,7 +56,7 @@ class PayShopController extends UiControllerBase_1.UiControllerBase {
     static SendRequestPayShopUpdate(a, n, i) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:Root 请求刷新商城数据", ["ShopId", a], ["IsSwitch", n]);
         var e = Protocol_1.Aki.Protocol.ols.create();
-        e.s5n = a, Net_1.Net.Call(27436, e, e => {
+        e.s5n = a, Net_1.Net.Call(25460, e, e => {
             if (e)
                 if (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) {
                     const t = e.YVn;
@@ -68,7 +68,7 @@ class PayShopController extends UiControllerBase_1.UiControllerBase {
                     o && 0 < (o = this.pFi(a))?.length ? ControllerHolder_1.ControllerHolder.PayItemController.QueryProductInfoAsync(o).then(() => {
                         r()
                     }) : r()
-                } else ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23881), i?.(e);
+                } else ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17668), i?.(e);
             else i?.(void 0)
         })
     }
@@ -83,9 +83,9 @@ class PayShopController extends UiControllerBase_1.UiControllerBase {
     static SendRequestPayShopItemUpdate(e) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 27, "PayShop:ShopItem 请求刷新商品列表", ["goodsIdList", e]);
         var o = Protocol_1.Aki.Protocol.sls.create();
-        o.Q7n = e, Net_1.Net.Call(19362, o, e => {
+        o.Q7n = e, Net_1.Net.Call(21806, o, e => {
             var o;
-            e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (o = e.bMs, ModelManager_1.ModelManager.PayShopModel.SetPayShopGoodsList(o)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24105)
+            e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (o = e.bMs, ModelManager_1.ModelManager.PayShopModel.SetPayShopGoodsList(o)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28088)
         })
     }
     static SendRequestPayShopBuy(e, o = 1) {
@@ -95,8 +95,8 @@ class PayShopController extends UiControllerBase_1.UiControllerBase {
     }
     static SendRequestPayShopNormalBuy(o, t, r) {
         var e = Protocol_1.Aki.Protocol.hls.create();
-        e.s5n = o, e.m9n = t, e.K7n = ModelManager_1.ModelManager.PayShopModel.Version, Net_1.Net.Call(16951, e, e => {
-            e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:ShopItem 购买商品成功", ["Id", o], ["Count", t]), ModelManager_1.ModelManager.PayShopModel.UpdatePayShopGoodsCount(e.s5n, e.m9n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PayShopGoodsBuy)) : e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrPayShopDataChanged ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:ShopItem 商品数据不同步,通知versioncode变化", ["Id", o], ["Count", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshPayShop, r.ShopId, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShopVersionCodeChange)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21094)
+        e.s5n = o, e.m9n = t, e.K7n = ModelManager_1.ModelManager.PayShopModel.Version, Net_1.Net.Call(21567, e, e => {
+            e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:ShopItem 购买商品成功", ["Id", o], ["Count", t]), ModelManager_1.ModelManager.PayShopModel.UpdatePayShopGoodsCount(e.s5n, e.m9n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PayShopGoodsBuy)) : e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrPayShopDataChanged ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:ShopItem 商品数据不同步,通知versioncode变化", ["Id", o], ["Count", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshPayShop, r.ShopId, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShopVersionCodeChange)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26207)
         })
     }
     static ActivityPayShopBuyRequest(e, o) {
@@ -105,7 +105,7 @@ class PayShopController extends UiControllerBase_1.UiControllerBase {
     }
     static BTg(i, _, l) {
         var e = new Protocol_1.Aki.Protocol.SIg;
-        e.EIg = i, e.K7n = ModelManager_1.ModelManager.PayShopModel.Version, Net_1.Net.Call(23941, e, e => {
+        e.EIg = i, e.K7n = ModelManager_1.ModelManager.PayShopModel.Version, Net_1.Net.Call(15236, e, e => {
             if (e) {
                 var o = e.EIg,
                     t = o.length !== i.length;
@@ -116,7 +116,7 @@ class PayShopController extends UiControllerBase_1.UiControllerBase {
                     for (const n of i) o.some(e => e.s5n === n.s5n) || r.push(n);
                     l?.(!0, r)
                 } else l?.(!0);
-                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20582)
+                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21177)
             } else l?.(!1)
         })
     }

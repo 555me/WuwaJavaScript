@@ -6,13 +6,13 @@ const ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../Manager/ModelManager");
 class RoguelikeTalentTreeNodeData {
     constructor(e) {
-        this.Id = 0, this.TAe = void 0, this.GAC = void 0, this.SetNodeToggleState = void 0, this.Id = e
+        this.Id = 0, this.TAe = void 0, this.HBC = void 0, this.SetNodeToggleState = void 0, this.Id = e
     }
     get Config() {
         return void 0 === this.TAe && (this.TAe = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueTalentTreeById(this.Id)), this.TAe
     }
     get DescConfig() {
-        return void 0 === this.GAC && (this.GAC = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueTalentTreeDescConfig(this.Config.Describe)), this.GAC
+        return void 0 === this.HBC && (this.HBC = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueTalentTreeDescConfig(this.Config.Describe)), this.HBC
     }
     get Index() {
         return this.Col - 1

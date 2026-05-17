@@ -27,7 +27,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     ConfigManager_1 = require("../../Manager/ConfigManager");
 class RacingBetsConfig extends ConfigBase_1.ConfigBase {
     constructor() {
-        super(...arguments), this.FbC = new Map, this.NbC = 0
+        super(...arguments), this.kDC = new Map, this.qDC = 0
     }
     GetRacingBetsSeasonConfig(e) {
         var n = RacingBetsSeasonById_1.configRacingBetsSeasonById.GetConfig(e);
@@ -99,14 +99,14 @@ class RacingBetsConfig extends ConfigBase_1.ConfigBase {
         return void 0 === n ? (Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "RacingBetConversionRate表无效rank", ["rank", e]), 0) : n.ConversionRate
     }
     GetPointIdBySortId(e, n) {
-        if (!this.FbC.has(e)) {
+        if (!this.kDC.has(e)) {
             var a = this.GetRacingBetMapPointList(e);
             if (!a) return;
             var i = new Map;
             for (const t of a) i.set(t.SortId, t.Id);
-            this.FbC.set(e, i)
+            this.kDC.set(e, i)
         }
-        a = this.FbC.get(e);
+        a = this.kDC.get(e);
         if (a) {
             a = a.get(n);
             if (a) return a;
@@ -114,12 +114,12 @@ class RacingBetsConfig extends ConfigBase_1.ConfigBase {
         } else Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "GetPointIdBySortId seasonCache is undefined", ["seasonId", e], ["sortId", n])
     }
     GetPointTotal(e) {
-        if (0 === this.NbC) {
+        if (0 === this.qDC) {
             e = this.GetRacingBetMapPointList(e);
             if (!e) return 0;
-            this.NbC = e.length
+            this.qDC = e.length
         }
-        return this.NbC
+        return this.qDC
     }
     GetRandomRuleTextPool(e) {
         e = RacingBetsRuleTextPoolBySeasonId_1.configRacingBetsRuleTextPoolBySeasonId.GetConfigList(e);

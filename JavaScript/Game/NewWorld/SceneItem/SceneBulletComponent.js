@@ -53,7 +53,7 @@ let SceneBulletComponent = SceneBulletComponent_1 = class SceneBulletComponent e
             this.Ycn.has(e) || this.Ycn.set(e, []), this.Ycn.get(e).push(new BulletData(s, Transform_1.Transform.Create()))
         }
         var i = this.Entity.GetComponent(0)?.ComponentDataMap.get("Kys");
-        return this.JUn = MathUtils_1.MathUtils.LongToBigInt(i?.Kys?._Vn), this.V4l = t.DisableGenerateByRange ?? !1, this.zQf = this.Entity.GetComponent(348), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.m1n), !0
+        return this.JUn = MathUtils_1.MathUtils.LongToBigInt(i?.Kys?._Vn), this.V4l = t.DisableGenerateByRange ?? !1, this.zQf = this.Entity.GetComponent(349), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.m1n), !0
     }
     OnStart() {
         var t = this.Entity.GetComponent(93),

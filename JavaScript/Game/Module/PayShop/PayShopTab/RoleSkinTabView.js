@@ -25,7 +25,7 @@ class RoleShopSkinTabView extends UiTabViewBase_1.UiTabViewBase {
         ]
     }
     OnStart() {
-        this._3i = this.ExtraParams, this.bD = this.OpenParam, this.eGe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.oWi)
+        this._3i = this.ExtraParams, this.bD = this.Params, this.eGe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.oWi)
     }
     OnBeforeShow() {
         this.v4e()

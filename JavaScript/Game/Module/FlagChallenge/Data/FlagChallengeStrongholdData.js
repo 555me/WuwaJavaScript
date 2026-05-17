@@ -8,13 +8,13 @@ const UE = require("ue"),
     FlagChallengeUtils_1 = require("../FlagChallengeUtils");
 class FlagChallengeStrongholdData {
     constructor(e) {
-        this.Id = void 0, this.StrongholdConfig = void 0, this.bsC = !1, this.Id = e, this.StrongholdConfig = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetStrongholdConfig(e)
+        this.Id = void 0, this.StrongholdConfig = void 0, this.OaC = !1, this.Id = e, this.StrongholdConfig = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetStrongholdConfig(e)
     }
     get IsPass() {
-        return this.bsC
+        return this.OaC
     }
     Refresh(e) {
-        this.bsC = e.JX_
+        this.OaC = e.JX_
     }
     GetType() {
         return this.StrongholdConfig.Type
@@ -53,7 +53,7 @@ class FlagChallengeStrongholdData {
     }
     IsLowLevel() {
         var e, a;
-        return !this.bsC && (e = ModelManager_1.ModelManager.FlagChallengeModel, a = FlagChallengeUtils_1.FlagChallengeUtils.GetStrongholdActivityId(this.Id), !e.IsReachTargetLevel(a, this.StrongholdConfig.RecommendLevel)) && e.GetTotalLevel(a) < e.GetMaxLevel(a)
+        return !this.OaC && (e = ModelManager_1.ModelManager.FlagChallengeModel, a = FlagChallengeUtils_1.FlagChallengeUtils.GetStrongholdActivityId(this.Id), !e.IsReachTargetLevel(a, this.StrongholdConfig.RecommendLevel)) && e.GetTotalLevel(a) < e.GetMaxLevel(a)
     }
     GetMarkId() {
         return this.StrongholdConfig.MarkId

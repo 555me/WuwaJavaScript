@@ -9,7 +9,7 @@ const puerts_1 = require("puerts"),
     ERRORTOLERANCE = .001;
 class UiNavigationScrollProxy {
     constructor() {
-        this.ScrollView = void 0, this.Listener = void 0, this.sHC = -1
+        this.ScrollView = void 0, this.Listener = void 0, this.lXC = -1
     }
     RUf(t) {
         var i, r = this.Listener.RootUIComp.RelativeScale3D;
@@ -126,10 +126,10 @@ class UiNavigationScrollProxy {
     }
     RecordFocusListenerIndexInMultiTemplateScrollView() {
         var t;
-        this.HasMultiTemplateScrollView() && (t = this.ScrollView, this.sHC = t.GetGridIndexByChildComponent(this.Listener.GetSelectableComponent()))
+        this.HasMultiTemplateScrollView() && (t = this.ScrollView, this.lXC = t.GetGridIndexByChildComponent(this.Listener.GetSelectableComponent()))
     }
     GetCurrentFocusListenerInMultiTemplateScrollView() {
-        return this.HasMultiTemplateScrollView() && -1 !== this.sHC && this.ScrollView.GetNavigationComponentByGridIndex(this.sHC)?.GetOwner()?.GetComponentByClass(TsUiNavigationBehaviorListener_1.TsUiNavigationBehaviorListener.StaticClass()) || this.Listener
+        return this.HasMultiTemplateScrollView() && -1 !== this.lXC && this.ScrollView.GetNavigationComponentByGridIndex(this.lXC)?.GetOwner()?.GetComponentByClass(TsUiNavigationBehaviorListener_1.TsUiNavigationBehaviorListener.StaticClass()) || this.Listener
     }
 }
 exports.UiNavigationScrollProxy = UiNavigationScrollProxy;

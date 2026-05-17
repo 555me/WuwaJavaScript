@@ -118,18 +118,29 @@ class LordGymModel extends ModelBase_1.ModelBase {
             return e
         }
     }
+    GetGymCanFightMaxLevel(r) {
+        r = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymEntranceConfig(r);
+        if (r) {
+            let e = 1;
+            for (const i of r.LordGymList) {
+                var t = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(i);
+                1 < t.Difficulty && t.Difficulty > e && (e = t.Difficulty)
+            }
+            return e
+        }
+    }
     GetLordGymCurrencyRewardAndTotalCount(e) {
         e = LordGymEntranceSetById_1.configLordGymEntranceSetById.GetConfig(e).LordEntranceList;
         let r = 0,
             t = 0;
         var i = ConfigManager_1.ConfigManager.LordGymConfig,
             o = ConfigManager_1.ConfigManager.ExchangeRewardConfig;
-        for (const a of e)
-            for (const h of i.GetLordGymEntranceConfig(a).LordGymList) {
+        for (const s of e)
+            for (const h of i.GetLordGymEntranceConfig(s).LordGymList) {
                 var n = i.GetLordGymConfig(h).RewardId,
                     n = o.GetExchangeRewardPreviewRewardList(n),
-                    s = this.GetLordGymIsFinish(h);
-                for (const f of n) f[0].ItemId !== PayShopDefine_1.LORD_GYM_CURRENCY_ID && f[0].ItemId !== PayShopDefine_1.LORD_GYM_THIRD_CURRENCY_ID || (s && (r += f[1]), t += f[1])
+                    a = this.GetLordGymIsFinish(h);
+                for (const f of n) f[0].ItemId !== PayShopDefine_1.LORD_GYM_CURRENCY_ID && f[0].ItemId !== PayShopDefine_1.LORD_GYM_THIRD_CURRENCY_ID || (a && (r += f[1]), t += f[1])
             }
         return [r, t]
     }

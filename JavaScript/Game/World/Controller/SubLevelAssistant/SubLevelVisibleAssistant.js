@@ -72,13 +72,13 @@ class SubLevelVisibleAssistant extends ControllerAssistantBase_1.ControllerAssis
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 切换流程结束", ["ActionId", this.xe], ["GroupId", this._Dt])
     }
     async fW_(e) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible SetVisibleImp开始", ["ActionId", this.xe], ["GroupId", this._Dt]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.AllowPrecomputedVisibility 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.AllowOcclusionQueries 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.AllowHardwareOcclusion 0");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible SetVisibleImp开始", ["ActionId", this.xe], ["GroupId", this._Dt]);
         var t = new Array;
         if (e.EnableLevels)
             for (const i of e.EnableLevels) t.push(this.FCc(i));
         if (e.DisableLevels)
             for (const s of e.DisableLevels) t.push(this.NCc(s));
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLevelEnvChange, 4), this.fj1(e.EnableLevels, e.DisableLevels), await Promise.all(t), Global_1.Global.BaseCharacter?.CharacterActorComponent?.RefreshCurrentFloor(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible SetVisibleImp结束"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.AllowPrecomputedVisibility 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.AllowOcclusionQueries 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.AllowHardwareOcclusion 1")
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLevelEnvChange, 4), this.fj1(e.EnableLevels, e.DisableLevels), await Promise.all(t), Global_1.Global.BaseCharacter?.CharacterActorComponent?.RefreshCurrentFloor(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 18, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible SetVisibleImp结束")
     }
     async FCc(e) {
         var t, i;
@@ -115,7 +115,7 @@ class SubLevelVisibleAssistant extends ControllerAssistantBase_1.ControllerAssis
             $$_: e,
             j$_: t
         });
-        Net_1.Net.Call(29408, e, e => {})
+        Net_1.Net.Call(23994, e, e => {})
     }
 }
 exports.SubLevelVisibleAssistant = SubLevelVisibleAssistant;

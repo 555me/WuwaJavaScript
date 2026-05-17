@@ -8,8 +8,8 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class RacingBetsRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.$Tt = void 0, this.TTc = void 0, this.GQC = () => {}, this.qOe = () => {
-            this.GQC?.()
+        super(...arguments), this.$Tt = void 0, this.TTc = void 0, this.Itp = () => {}, this.qOe = () => {
+            this.Itp?.()
         }
     }
     OnRegisterComponent() {
@@ -40,7 +40,7 @@ class RacingBetsRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.GetButton(4).RootUIComp.SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_TaskFinish), this.GetButton(3).RootUIComp.SetUIActive(!1), this.GetText(5).SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_Undone), this.GetSprite(6).SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_Received), this.GetItem(9).SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_TaskFinish)
     }
     BindClickGetButtonCallBack(t) {
-        this.GQC = t
+        this.Itp = t
     }
 }
 exports.RacingBetsRewardItem = RacingBetsRewardItem;

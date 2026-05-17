@@ -12,7 +12,7 @@ class LuPaAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
     constructor() {
         super(...arguments), this.roi = !1, this.noi = void 0, this.rqo = void 0, this.oXe = !1, this.m1t = void 0, this.bst = void 0, this.p2a = 0, this.m7c = void 0, this.xie = () => {
             this.uoi()
-        }, this.f7c = t => {
+        }, this.f7c = (t, i) => {
             this.m7c = t, this.wke()
         }, this.xp1 = (t, i) => {
             this.oXe = i, this.oXe ? this.foi() : this.Up1()

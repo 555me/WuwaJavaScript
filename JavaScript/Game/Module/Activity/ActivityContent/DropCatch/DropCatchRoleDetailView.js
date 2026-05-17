@@ -19,13 +19,13 @@ const UE = require("ue"),
     ROME_ICON_PATH = "/Game/Aki/UI/UIResources/Common/Atlas/Num/Roman/RomanB/SP_RomanA0{0}.SP_RomanA0{1}";
 class DropCatchRoleDetailView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.tFe = void 0, this.btC = void 0, this.xBC = void 0, this.Xva = void 0, this.$pt = void 0, this.cxC = 0, this.CQg = void 0, this.t8C = !1, this.nFe = () => {
+        super(...arguments), this.lqe = void 0, this.tFe = void 0, this.OiC = void 0, this.BGC = void 0, this.Xva = void 0, this.$pt = void 0, this.fqC = 0, this.vQg = void 0, this.GHC = !1, this.nFe = () => {
             var t = new DropCatchRoleItem_1.DropCatchRoleItem;
             return t.SetClickCallback(this.T81), t
-        }, this.AtC = () => {
+        }, this.NiC = () => {
             return new DropCatchRoleInfoItem_1.DropCatchRoleInfoItem
         }, this.T81 = (t, e) => {
-            this.cxC = t, this.tFe.SelectGridProxy(e), this.DtC(), this.$pt.PlayLevelSequenceByName("Switch")
+            this.fqC = t, this.tFe.SelectGridProxy(e), this.ViC(), this.$pt.PlayLevelSequenceByName("Switch")
         }
     }
     OnRegisterComponent() {
@@ -46,26 +46,26 @@ class DropCatchRoleDetailView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.CQg = new DropCatchGameplayRoleView_1.DropCatchGameplayRoleView, await this.CQg.CreateThenShowByActorAsync(this.GetItem(9).GetOwner()), this.Xva = this.GetGridLayout(1).GetOwner().GetComponentByClass(UE.UIInturnAnimController.StaticClass()), this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.lqe.SetCloseCallBack(() => {
+        this.vQg = new DropCatchGameplayRoleView_1.DropCatchGameplayRoleView, await this.vQg.CreateThenShowByActorAsync(this.GetItem(9).GetOwner()), this.Xva = this.GetGridLayout(1).GetOwner().GetComponentByClass(UE.UIInturnAnimController.StaticClass()), this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.lqe.SetCloseCallBack(() => {
             this.CloseMe()
-        }), this.tFe = new GenericLayout_1.GenericLayout(this.GetGridLayout(1), this.nFe), this.btC = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(6), this.AtC)
+        }), this.tFe = new GenericLayout_1.GenericLayout(this.GetGridLayout(1), this.nFe), this.OiC = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(6), this.NiC)
     }
     OnBeforeShow() {
         const e = this.OpenParam;
         var t = ConfigManager_1.ConfigManager.DropCatchConfig.GetDropCatchRoleBookAll();
-        this.cxC = t?.find(t => t.RoleId === e?.OpenRoleConfigId)?.Id ?? 0, this.UtC(), this.DtC()
+        this.fqC = t?.find(t => t.RoleId === e?.OpenRoleConfigId)?.Id ?? 0, this.HiC(), this.ViC()
     }
     OnBeforeHide() {
-        this.BBC()
+        this.kGC()
     }
-    dxC() {
-        return ConfigManager_1.ConfigManager.DropCatchConfig.GetDropCatchRoleBookById(this.cxC)
+    CqC() {
+        return ConfigManager_1.ConfigManager.DropCatchConfig.GetDropCatchRoleBookById(this.fqC)
     }
-    mxC() {
-        var t = this.dxC();
+    pqC() {
+        var t = this.CqC();
         if (t) return ConfigManager_1.ConfigManager.DropCatchConfig.GetDropCatchRoleById(t?.RoleId)
     }
-    UtC() {
+    HiC() {
         var i = ConfigManager_1.ConfigManager.DropCatchConfig.GetDropCatchRoleBookAll(),
             r = [];
         let o = 0;
@@ -73,7 +73,7 @@ class DropCatchRoleDetailView extends UiViewBase_1.UiViewBase {
             var a = ModelManager_1.ModelManager.ActivityModel.GetActivityById(DropCatchActivityController_1.DropCatchActivityController.ActivityId);
             for (let e = 0; e < i.length; e++) {
                 var s = i[e];
-                0 === this.cxC && (this.cxC = s.Id), s.Id === this.cxC && (o = e);
+                0 === this.fqC && (this.fqC = s.Id), s.Id === this.fqC && (o = e);
                 let t = !1;
                 var h = ConfigManager_1.ConfigManager.DropCatchConfig.GetTargetRoleLevelInfo(a.Id, s.RoleId),
                     h = (a.GetLevelData(h.Id)?.IsUnlock && (!(0 < e) || (h = a.GetLastLevelData(h.Id)) && h.HasAnyStar) && (t = !0), {
@@ -85,46 +85,46 @@ class DropCatchRoleDetailView extends UiViewBase_1.UiViewBase {
             }
         }
         this.tFe.RefreshByData(r, () => {
-            this.tFe.SelectGridProxy(o), this.t8C || (this.Xva?.Play("Start"), this.t8C = !0)
+            this.tFe.SelectGridProxy(o), this.GHC || (this.Xva?.Play("Start"), this.GHC = !0)
         })
     }
-    DtC() {
-        this.BBC();
-        var t, e = this.tFe.GetDatas()?.find(t => t.BookCfgId === this.cxC);
-        e && ((t = e?.IsUnlock) && DropCatchActivityController_1.DropCatchActivityController.SetNewRoleClicked(e.RoleCfgId), this.GetItem(10)?.SetUIActive(!t), this.GetItem(8)?.SetUIActive(t), this.GetVerticalLayout(6)?.RootUIComp?.SetUIActive(t), (e = this.dxC()) && (e = e.Id.toString(), this.SetSpriteByPath(StringUtils_1.StringUtils.Format(ROME_ICON_PATH, e, e), this.GetSprite(3), !1)), t ? this.xtC() : (this.kBC(), this.BtC()))
+    ViC() {
+        this.kGC();
+        var t, e = this.tFe.GetDatas()?.find(t => t.BookCfgId === this.fqC);
+        e && ((t = e?.IsUnlock) && DropCatchActivityController_1.DropCatchActivityController.SetNewRoleClicked(e.RoleCfgId), this.GetItem(10)?.SetUIActive(!t), this.GetItem(8)?.SetUIActive(t), this.GetVerticalLayout(6)?.RootUIComp?.SetUIActive(t), (e = this.CqC()) && (e = e.Id.toString(), this.SetSpriteByPath(StringUtils_1.StringUtils.Format(ROME_ICON_PATH, e, e), this.GetSprite(3), !1)), t ? this.jiC() : (this.qGC(), this.$iC()))
     }
-    xtC() {
-        var t, e = this.mxC();
-        e && (this.GetText(4)?.ShowTextNew(e.Name), this.Hdo(), this.GetText(5)?.ShowTextNew(e.Desc), t = [], 0 < e.GuideMoveSpeed && t.push(e.GuideMoveSpeed), e.ReceiveRange && t.push(e.ReceiveRange), e.GuideEnergyGetRate && t.push(e.GuideEnergyGetRate), this.btC.RefreshByData(t))
+    jiC() {
+        var t, e = this.pqC();
+        e && (this.GetText(4)?.ShowTextNew(e.Name), this.Hdo(), this.GetText(5)?.ShowTextNew(e.Desc), t = [], 0 < e.GuideMoveSpeed && t.push(e.GuideMoveSpeed), e.ReceiveRange && t.push(e.ReceiveRange), e.GuideEnergyGetRate && t.push(e.GuideEnergyGetRate), this.OiC.RefreshByData(t))
     }
-    BtC() {
-        var t = this.mxC();
+    $iC() {
+        var t = this.pqC();
         t && this.SetTextureByPath(t.SilhouettePath, this.GetTexture(11)), this.GetText(4)?.ShowTextNew("CoinCatch_Character_UnlockName"), this.GetText(5)?.ShowTextNew("CoinCatch_Character_UnlockInfo")
     }
-    kBC() {
+    qGC() {
         var t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(DropCatchActivityController_1.DropCatchActivityController.ActivityId);
         if (t) {
-            var e = this.mxC();
+            var e = this.pqC();
             if (e) {
                 const i = ConfigManager_1.ConfigManager.DropCatchConfig.GetTargetRoleLevelInfo(t.Id, e.Id);
-                i && (e = t?.GetLevelData(i.Id)) && (t = TimeUtil_1.TimeUtil.GetServerTime(), e = e.UnlockTime - t, this.yNC(i.Id), 0 < e) && (this.xBC = TimerSystem_1.GameplayTimerSystem.Forever(() => {
-                    this.yNC(i.Id)
+                i && (e = t?.GetLevelData(i.Id)) && (t = TimeUtil_1.TimeUtil.GetServerTime(), e = e.UnlockTime - t, this.Y8C(i.Id), 0 < e) && (this.BGC = TimerSystem_1.GameplayTimerSystem.Forever(() => {
+                    this.Y8C(i.Id)
                 }, 1e3))
             }
         }
     }
-    yNC(t) {
+    Y8C(t) {
         t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(DropCatchActivityController_1.DropCatchActivityController.ActivityId).GetLevelUnlockHintText(t);
         t && this.GetText(12).SetText(t)
     }
-    BBC() {
-        TimerSystem_1.GameplayTimerSystem.Has(this.xBC) && TimerSystem_1.GameplayTimerSystem.Remove(this.xBC), this.xBC = void 0
+    kGC() {
+        TimerSystem_1.GameplayTimerSystem.Has(this.BGC) && TimerSystem_1.GameplayTimerSystem.Remove(this.BGC), this.BGC = void 0
     }
     async Hdo() {
         var t;
-        this.CQg && (t = this.mxC()) && (t = {
+        this.vQg && (t = this.pqC()) && (t = {
             RoleId: t.Id
-        }, this.CQg.OpenParam = t, await this.CQg.RefreshSpine(), this.CQg.PlayAnimation("idle_bowl_R"))
+        }, this.vQg.OpenParam = t, await this.vQg.RefreshSpine(), this.vQg.PlayAnimation("idle_bowl_R"))
     }
 }
 exports.DropCatchRoleDetailView = DropCatchRoleDetailView;

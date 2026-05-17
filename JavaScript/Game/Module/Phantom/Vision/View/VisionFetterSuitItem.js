@@ -28,7 +28,7 @@ class VisionFetterSuitItem extends GridProxyAbstract_1.GridProxyAbstract {
             s = "";
         s = t ? (i = t.FetterElementColor, t.FetterElementPath) : (i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionFetterDefaultColor(), ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionFetterDefaultTexture());
         t = UE.Color.FromHex(i);
-        this.GetSprite(0).SetColor(t), this.SetTextureByPath(s, this.GetTexture(1))
+        this.GetSprite(0)?.SetColor(t), this.SetTextureByPath(s, this.GetTexture(1))
     }
     Refresh(t, i, s) {
         this.Update(t)

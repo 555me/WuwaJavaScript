@@ -132,6 +132,16 @@ class CiacconaGalModel extends ModelBase_1.ModelBase {
     HasAnySubEndingRewardByChapterId(a) {
         return this.GetChapterDataById(a).SubEndingIds.map(a => this.GetSubEndingDataById(a)).some(a => a.IsFinished && !a.IsRewarded)
     }
+    HasAllRewardReceived() {
+        for (const t of this.GetAllEndingDataList())
+            if (!t.IsRewarded) return !1;
+        for (const i of this.ActivityData.SlotIds) {
+            var a = this.GetChapterSlotDataById(i);
+            for (const e of this.GetChapterDataById(a.ChapterId).SubEndingIds.map(a => this.GetSubEndingDataById(a)))
+                if (!e.IsRewarded) return !1
+        }
+        return !0
+    }
     GetEndingProgress() {
         var a = this.GetAllEndingDataList();
         return [a.filter(a => a.IsFinished).length, a.length]

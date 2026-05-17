@@ -32,26 +32,26 @@ class SRangeContainer {
             if (r) switch (this.RangeComponentShape = r.Shape, r.Shape.Type) {
                 case "Sphere":
                     var i = new SSphereRange;
-                    return this.SxC(i, t, r.Shape);
+                    return this.TqC(i, t, r.Shape);
                 case "Box":
                     i = new SBoxRange;
-                    return this.SxC(i, t, r.Shape);
+                    return this.TqC(i, t, r.Shape);
                 case "Cylinder":
                     i = new SCylinderRange;
-                    return this.SxC(i, t, r.Shape);
+                    return this.TqC(i, t, r.Shape);
                 case "Volume":
                     i = new SVolumeRange;
-                    return this.SxC(i, t, r.Shape);
+                    return this.TqC(i, t, r.Shape);
                 case "Combination": {
                     let e = !0;
                     for (const s of r.Shape.CombinationShapes) switch (s.Type) {
                         case "Sphere":
                             var o = new SSphereRange;
-                            e = e && this.SxC(o, t, s);
+                            e = e && this.TqC(o, t, s);
                             break;
                         case "Box":
                             o = new SBoxRange;
-                            e = e && this.SxC(o, t, s)
+                            e = e && this.TqC(o, t, s)
                     }
                     return e
                 }
@@ -59,7 +59,7 @@ class SRangeContainer {
         }
         return !1
     }
-    SxC(e, t, r) {
+    TqC(e, t, r) {
         return !(!e || !e.MakeRange(t, r) || (this.uWs.push(e), 0))
     }
 }
@@ -73,15 +73,15 @@ class SRange {
 }
 class SBoxRange extends SRange {
     constructor() {
-        super(...arguments), this.MxC = Vector_1.Vector.Create(0, 0, 0), this.ExC = Vector_1.Vector.Create(0, 0, 0), this.IxC = Vector_1.Vector.Create(0, 0, 0), this.TxC = Vector_1.Vector.Create(0, 0, 0), this.RxC = 0, this.LxC = 0
+        super(...arguments), this.RqC = Vector_1.Vector.Create(0, 0, 0), this.LqC = Vector_1.Vector.Create(0, 0, 0), this.bqC = Vector_1.Vector.Create(0, 0, 0), this.wqC = Vector_1.Vector.Create(0, 0, 0), this.PqC = 0, this.AqC = 0
     }
     CheckPositionReached(e) {
         var t, r, i, o;
-        return !!e && !(this.RxC < e.Z || this.LxC > e.Z) && (t = this.MxC, r = this.ExC, i = this.IxC, o = this.TxC, !!(t && r && i && o)) && 0 <= this.KGo(e, t, r) * this.KGo(e, o, i) && 0 <= this.KGo(e, r, o) * this.KGo(e, i, t)
+        return !!e && !(this.PqC < e.Z || this.AqC > e.Z) && (t = this.RqC, r = this.LqC, i = this.bqC, o = this.wqC, !!(t && r && i && o)) && 0 <= this.KGo(e, t, r) * this.KGo(e, o, i) && 0 <= this.KGo(e, r, o) * this.KGo(e, i, t)
     }
     MakeRange(e, t) {
         var r, i, o;
-        return "Box" === t.Type && (r = e.Transform.Pos, e = e.Transform.Rot, i = t.Center, o = t.Size, t = t.Rotator, e = Rotator_1.Rotator.Create(e?.Y ?? 0 + (t?.Y ?? 0), e?.Z ?? 0 + (t?.Z ?? 0), e?.X ?? 0 + (t?.X ?? 0)).Quaternion(), t = Vector_1.Vector.Create(r.X + (i?.X ?? 0), r.Y + (i?.Y ?? 0), r.Z + (i?.Z ?? 0)), r = Transform_1.Transform.Create(e, t, Vector_1.Vector.OneVector), i = Vector_1.Vector.Create(), e = Vector_1.Vector.Create(o.X, -o.Y, -o.Z), r.TransformPosition(e, i), this.MxC.Set(i.X, i.Y, i.Z), e.Set(-o.X, -o.Y, -o.Z), r.TransformPosition(e, i), this.ExC.Set(i.X, i.Y, i.Z), e.Set(o.X, o.Y, -o.Z), r.TransformPosition(e, i), this.IxC.Set(i.X, i.Y, i.Z), e.Set(-o.X, o.Y, -o.Z), r.TransformPosition(e, i), this.TxC.Set(i.X, i.Y, i.Z), e.Set(-o.X, o.Y, o.Z), r.TransformPosition(e, i), t = i.Z, e.Set(-o.X, o.Y, -o.Z), r.TransformPosition(e, i), o = i.Z, this.RxC = t, this.LxC = o, !0)
+        return "Box" === t.Type && (r = e.Transform.Pos, e = e.Transform.Rot, i = t.Center, o = t.Size, t = t.Rotator, e = Rotator_1.Rotator.Create(e?.Y ?? 0 + (t?.Y ?? 0), e?.Z ?? 0 + (t?.Z ?? 0), e?.X ?? 0 + (t?.X ?? 0)).Quaternion(), t = Vector_1.Vector.Create(r.X + (i?.X ?? 0), r.Y + (i?.Y ?? 0), r.Z + (i?.Z ?? 0)), r = Transform_1.Transform.Create(e, t, Vector_1.Vector.OneVector), i = Vector_1.Vector.Create(), e = Vector_1.Vector.Create(o.X, -o.Y, -o.Z), r.TransformPosition(e, i), this.RqC.Set(i.X, i.Y, i.Z), e.Set(-o.X, -o.Y, -o.Z), r.TransformPosition(e, i), this.LqC.Set(i.X, i.Y, i.Z), e.Set(o.X, o.Y, -o.Z), r.TransformPosition(e, i), this.bqC.Set(i.X, i.Y, i.Z), e.Set(-o.X, o.Y, -o.Z), r.TransformPosition(e, i), this.wqC.Set(i.X, i.Y, i.Z), e.Set(-o.X, o.Y, o.Z), r.TransformPosition(e, i), t = i.Z, e.Set(-o.X, o.Y, -o.Z), r.TransformPosition(e, i), o = i.Z, this.PqC = t, this.AqC = o, !0)
     }
     KGo(e, t, r) {
         return (r.X - t.X) * (e.Y - t.Y) - (e.X - t.X) * (r.Y - t.Y)
@@ -113,14 +113,14 @@ class SCylinderRange {
 }
 class SVolumeRange {
     constructor() {
-        this.VolumeKey = void 0, this.bxC = 0
+        this.VolumeKey = void 0, this.UqC = 0
     }
     CheckPositionReached(e) {
-        if (!this.VolumeKey) return Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 72, `[RangeCheck] CheckReachedPosition Volume 但是 entityPbId:${this.bxC} 没有配置VolumeKey`), !1;
+        if (!this.VolumeKey) return Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 72, `[RangeCheck] CheckReachedPosition Volume 但是 entityPbId:${this.UqC} 没有配置VolumeKey`), !1;
         var t = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroTriggerVolumeManager.StaticClass());
         if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 72, "[RangeCheck] CheckReachedPosition Volume 但是KuroTriggerVolumeManager无效"), !1;
         t = t.GetKuroTriggerVolume(FNameUtil_1.FNameUtil.GetDynamicFName(this.VolumeKey));
-        if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Controller", 72, `[RangeCheck] CheckReachedPosition Volume 但是${this.bxC}:${this.VolumeKey}不存在`), !1;
+        if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Controller", 72, `[RangeCheck] CheckReachedPosition Volume 但是${this.UqC}:${this.VolumeKey}不存在`), !1;
         e = ActorSystem_1.ActorSystem.Get(UE.TriggerSphere.StaticClass(), new UE.TransformDouble(e.ToUeVector()));
         if (!e) return !1;
         let r = !1;
@@ -128,7 +128,7 @@ class SVolumeRange {
         return t.GetOverlappingActors(i), -1 !== (0, puerts_1.$unref)(i).FindIndex(e) && (r = !0), ActorSystem_1.ActorSystem.Put("CheckReachedPosition Volume", e), r
     }
     MakeRange(e, t) {
-        return "Volume" === t.Type && (this.VolumeKey = t.VolumeKey, this.bxC = e.Id, !0)
+        return "Volume" === t.Type && (this.VolumeKey = t.VolumeKey, this.UqC = e.Id, !0)
     }
 }
 class RangeCheck {

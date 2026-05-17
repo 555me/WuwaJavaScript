@@ -48,7 +48,7 @@ class SunSpiritCrowdPerform extends SunSpiritBasePerform_1.SunSpiritBasePerform 
     UpdateCtrlByCrowdAi(r) {
         this.kvf = r;
         var i, r = ControllerHolder_1.ControllerHolder.CrowdAiController.CrowdAiSubsystem;
-        ControllerHolder_1.ControllerHolder.CrowdAiController.HasCrowdAiBoid(this.BQm) && r?.IsValid() && (r.WasBoidControlledByCrowdAi(this.BQm) !== this.kvf && r.SetBoidControlledByCrowdAi(this.BQm, this.kvf), this.kvf) && Global_1.Global.BaseCharacter?.IsValid() && (i = (Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(341))?.BoidComponent?.BoidId ?? 0) && r.SetWatchingBoidAndJoinGroup(this.BQm, i)
+        ControllerHolder_1.ControllerHolder.CrowdAiController.HasCrowdAiBoid(this.BQm) && r?.IsValid() && (r.WasBoidControlledByCrowdAi(this.BQm) !== this.kvf && r.SetBoidControlledByCrowdAi(this.BQm, this.kvf), this.kvf) && Global_1.Global.BaseCharacter?.IsValid() && (i = (Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(342))?.BoidComponent?.BoidId ?? 0) && r.SetWatchingBoidAndJoinGroup(this.BQm, i)
     }
     GetCtrlByCrowdAi(r = !1) {
         return r && (r = ControllerHolder_1.ControllerHolder.CrowdAiController.CrowdAiSubsystem, ControllerHolder_1.ControllerHolder.CrowdAiController.HasCrowdAiBoid(this.BQm)) && r?.IsValid() && (this.kvf = r.WasBoidControlledByCrowdAi(this.BQm)), this.kvf

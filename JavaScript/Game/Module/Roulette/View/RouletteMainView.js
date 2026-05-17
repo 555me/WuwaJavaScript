@@ -77,7 +77,7 @@ class RouletteMainView extends UiTickViewBase_1.UiTickViewBase {
         this.ts1.BeforeShow(), RenderModuleController_1.RenderModuleController.GlobalTimeDilation = .1
     }
     Spo() {
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(10, [19], !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRouletteViewVisibleChanged, !0)
+        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(11, [19], !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRouletteViewVisibleChanged, !0)
     }
     OnBeforeDestroy() {
         this.ts1.RemoveEventListenerByStart(), this.RouletteUiItem = void 0, this.ts1.Destroy(), this.vfo && (this.vfo.Destroy(), this.vfo = void 0)
@@ -86,7 +86,7 @@ class RouletteMainView extends UiTickViewBase_1.UiTickViewBase {
         RenderModuleController_1.RenderModuleController.GlobalTimeDilation = 1, this.Ipo(), UiInteractLogReport_1.UiInteractLogReport.RecordRouletteClose()
     }
     Ipo() {
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(10, [19], !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRouletteViewVisibleChanged, !1)
+        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(11, [19], !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRouletteViewVisibleChanged, !1)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange, this.cEa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputDistributeTagChanged, this.Epo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenRouletteSetView, this.WXa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RouletteSwitchToggleComponentEmit, this.fWg);

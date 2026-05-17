@@ -40,9 +40,14 @@ const AdvanceNoticeNewActivityTabView_1 = require("../Module/Activity/ActivityCo
     RolePreviewSkillTabView_1 = require("../Module/Gacha/PreviewView/RolePreviewSkillTabView"),
     HonamiStoryEquipTabView_1 = require("../Module/HonamiStory/View/HonamiStoryEquipTabView"),
     PhantomManageConfigView_1 = require("../Module/Inventory/Views/PhantomManageConfigView"),
+    KurotatoRoleOverviewTabView_1 = require("../Module/Kurotato/View/Overview/KurotatoRoleOverviewTabView"),
+    KurotatoWeaponOverviewTabView_1 = require("../Module/Kurotato/View/Overview/KurotatoWeaponOverviewTabView"),
     MotorcycleLevelInfoTabView_1 = require("../Module/Motorcycle/Develop/View/MotorcycleLevelInfoTabView"),
     MotorcycleTaskTabView_1 = require("../Module/Motorcycle/Develop/View/MotorcycleTaskTabView"),
     MotorcycleTechTreeTabView_1 = require("../Module/Motorcycle/Develop/View/MotorcycleTechTreeTabView"),
+    MotorcycleDiyEditDecorationTabView_1 = require("../Module/Motorcycle/DIY/View/EditTabView/MotorcycleDiyEditDecorationTabView"),
+    MotorcycleDiyEditFrameTabView_1 = require("../Module/Motorcycle/DIY/View/EditTabView/MotorcycleDiyEditFrameTabView"),
+    MotorcycleDiyEditStickerTabView_1 = require("../Module/Motorcycle/DIY/View/EditTabView/MotorcycleDiyEditStickerTabView"),
     MotorcycleDiyDecorationTabView_1 = require("../Module/Motorcycle/DIY/View/TabView/MotorcycleDiyDecorationTabView"),
     MotorcycleDiyFrameTabView_1 = require("../Module/Motorcycle/DIY/View/TabView/MotorcycleDiyFrameTabView"),
     MotorcycleDiyStickerTabView_1 = require("../Module/Motorcycle/DIY/View/TabView/MotorcycleDiyStickerTabView"),
@@ -59,6 +64,7 @@ const AdvanceNoticeNewActivityTabView_1 = require("../Module/Activity/ActivityCo
     PayShopRecommendView_1 = require("../Module/PayShop/PayShopTab/PayShopRecommendView"),
     PayShopSkinView_1 = require("../Module/PayShop/PayShopTab/PayShopSkinView"),
     RogueShopTabView_1 = require("../Module/PayShop/PayShopTab/RogueShopTabView"),
+    ShopRoleOrnamentTabView_1 = require("../Module/PayShop/PayShopTab/ShopRoleOrnamentTabView"),
     RoleSkinTabView_1 = require("../Module/PayShop/PayShopTab/RoleSkinTabView"),
     ShopFlySkinTabView_1 = require("../Module/PayShop/PayShopTab/ShopFlySkinTabView"),
     WeekCardView_1 = require("../Module/PayShop/WeekCard/WeekCardView"),
@@ -119,6 +125,7 @@ class UiTabViewManager {
             ["PayPackageShopView", PayPackageShopView_1.PayPackageShopView, "UiItem_Exchange1"],
             ["PayShopSkinView", PayShopSkinView_1.PayShopSkinView, "UiItem_Exchange1"],
             ["RoleShopSkinTabView", RoleSkinTabView_1.RoleShopSkinTabView, "UiItem_ShopSkinList"],
+            ["RoleShopOrnamentTabView", ShopRoleOrnamentTabView_1.ShopRoleOrnamentTabView, "UiItem_ShopSkinList"],
             ["ShopFlySkinTabView", ShopFlySkinTabView_1.ShopFlySkinTabView, "UiItem_ShopSkinList"],
             ["RolePreviewDescribeTabView", RolePreviewDescribeTabView_1.RolePreviewDescribeTabView, "UiTabView_RoleDescribe_Prefab"],
             ["RolePreviewSkillTabView", RolePreviewSkillTabView_1.RolePreviewSkillTabView, "UiTabView_RoleSkill_Prefab"],
@@ -194,11 +201,16 @@ class UiTabViewManager {
             ["MotorcycleDiyFrameTabView", MotorcycleDiyFrameTabView_1.MotorcycleDiyFrameTabView, "UiView_MotorcycleDiyFrame"],
             ["MotorcycleDiyStickerTabView", MotorcycleDiyStickerTabView_1.MotorcycleDiyStickerTabView, "UiView_MotorcycleDiySticker"],
             ["MotorcycleDiyDecorationTabView", MotorcycleDiyDecorationTabView_1.MotorcycleDiyDecorationTabView, "UiView_MotorcycleDiySticker"],
+            ["MotorcycleDiyEditFrameTabView", MotorcycleDiyEditFrameTabView_1.MotorcycleDiyEditFrameTabView, "UiView_MotorcycleDiyFrame"],
+            ["MotorcycleDiyEditStickerTabView", MotorcycleDiyEditStickerTabView_1.MotorcycleDiyEditStickerTabView, "UiView_MotorcycleDiySticker"],
+            ["MotorcycleDiyEditDecorationTabView", MotorcycleDiyEditDecorationTabView_1.MotorcycleDiyEditDecorationTabView, "UiView_MotorcycleDiySticker"],
             ["MotorSkinTabView", MotorSkinTabView_1.MotorSkinTabView, "UiItem_ShopMotoList"],
             ["PinballRoleAttributeTabView", PinballRoleAttributeTabView_1.PinballRoleAttributeTabView, "UiItem_RoleAttribute"],
             ["PinballRoleWeaponTabView", PinballRoleWeaponTabView_1.PinballRoleWeaponTabView, "UiItem_WeaponAttribute"],
             ["RegressBpTaskTabView", RegressBpTaskTabView_1.RegressBpTaskTabView, "UiItem_CircumfluenceMissionList"],
-            ["RegressBpRewardTabView", RegressBpRewardTabView_1.RegressBpRewardTabView, "UiItem_CircumfluenceCertificate"]
+            ["RegressBpRewardTabView", RegressBpRewardTabView_1.RegressBpRewardTabView, "UiItem_CircumfluenceCertificate"],
+            ["KurotatoRoleOverviewTabView", KurotatoRoleOverviewTabView_1.KurotatoRoleOverviewTabView, "UiItem_KurotatoRoleOverview"],
+            ["KurotatoWeaponOverviewTabView", KurotatoWeaponOverviewTabView_1.KurotatoWeaponOverviewTabView, "UiItem_KurotatoWeaponOverview"]
         ])
     }
 }

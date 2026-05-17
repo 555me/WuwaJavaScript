@@ -17,13 +17,13 @@ class CommonRoleSkillBranchSwitchFunction {
             this.SetActiveBranchIndex(t), this.SwitchBranchHandler?.(t)
         }
     }
-    rAC(t, i) {
+    aBC(t, i) {
         t = this.SkillItemGroups[t];
         t && t.ActiveIndexHandler?.(i)
     }
     SetActiveBranchIndex(i) {
         this.Toggle?.SetToggleState(1 === i ? 0 : 1, !1);
-        for (let t = 0; t < this.SkillItemGroups.length; t++) this.rAC(t, t === i)
+        for (let t = 0; t < this.SkillItemGroups.length; t++) this.aBC(t, t === i)
     }
     RefreshIcon(i) {
         for (let t = 0; t < this.SkillItemGroups.length; t++) {

@@ -6,7 +6,7 @@ const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
     Stats_1 = require("../../Common/Stats"),
     ConfigCommon_1 = require("../../Config/ConfigCommon"),
     DirectTrainActivity_1 = require("../Config/DirectTrainActivity"),
-    DB = "db_activity.db",
+    DB = "db_directtrain.db",
     FILE = "j.剧情直通车活动.xlsx",
     TABLE = "DirectTrainActivity",
     COMMAND = "select BinData from `DirectTrainActivity`",
@@ -28,19 +28,19 @@ exports.configDirectTrainActivityAll = {
         var t;
         if (ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start(), t = ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair)) {
             if (i) {
-                var o = KEY_PREFIX + ")";
-                const e = ConfigCommon_1.ConfigCommon.GetConfig(o);
+                var n = KEY_PREFIX + ")";
+                const e = ConfigCommon_1.ConfigCommon.GetConfig(n);
                 if (e) return getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
             }
             const e = new Array;
             for (;;) {
                 if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair)) break;
-                var n = void 0;
-                if ([t, n] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair), !t) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                n = DirectTrainActivity_1.DirectTrainActivity.getRootAsDirectTrainActivity(new byte_buffer_1.ByteBuffer(new Uint8Array(n.buffer)));
-                e.push(n)
+                var o = void 0;
+                if ([t, o] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair), !t) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
+                o = DirectTrainActivity_1.DirectTrainActivity.getRootAsDirectTrainActivity(new byte_buffer_1.ByteBuffer(new Uint8Array(o.buffer)));
+                e.push(o)
             }
-            return i && (o = KEY_PREFIX + ")", ConfigCommon_1.ConfigCommon.SaveConfig(o, e, e.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
+            return i && (n = KEY_PREFIX + ")", ConfigCommon_1.ConfigCommon.SaveConfig(n, e, e.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
         }
         getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop()
     }

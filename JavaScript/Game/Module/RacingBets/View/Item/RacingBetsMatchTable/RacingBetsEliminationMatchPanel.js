@@ -16,7 +16,7 @@ const UE = require("ue"),
     FAILURE_INDEX2 = 4;
 class RacingBetsEliminationMatchPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.UiLevelSequence = void 0, this.aZC = []
+        super(...arguments), this.UiLevelSequence = void 0, this.vap = []
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -49,7 +49,7 @@ class RacingBetsEliminationMatchPanel extends UiPanelBase_1.UiPanelBase {
             s = 5;
         for (let e = 0; e < GROUP_MATCH_NUM; e++) {
             var r, o, c = 5 + e;
-            e === ADVANCED_INDEX ? (r = new RacingBetsAdvanceItem_1.RacingBetsAdvanceItem, this.aZC.push(r), r.MatchTableType = 2, t.push(r.CreateThenShowByResourceIdAsync("PnlRaceTableItemB", this.GetItem(c)))) : (r = new RacingBetsMatchItem_1.RacingBetsMatchItem, o = (this.aZC.push(r), i[n]), r.SetMatchId(o), ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetsGroupMatch(o).LegMatches.includes(a) && (s = c), n++, e === GROUP_MATCH_NUM - 1 && (r.MatchType = 2), e !== FAILURE_INDEX1 && e !== FAILURE_INDEX2 || (r.MatchType = 1), t.push(r.CreateThenShowByResourceIdAsync("PnlRaceTableItemA", this.GetItem(c))))
+            e === ADVANCED_INDEX ? (r = new RacingBetsAdvanceItem_1.RacingBetsAdvanceItem, this.vap.push(r), r.MatchTableType = 2, t.push(r.CreateThenShowByResourceIdAsync("PnlRaceTableItemB", this.GetItem(c)))) : (r = new RacingBetsMatchItem_1.RacingBetsMatchItem, o = (this.vap.push(r), i[n]), r.SetMatchId(o), ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetsGroupMatch(o).LegMatches.includes(a) && (s = c), n++, e === GROUP_MATCH_NUM - 1 && (r.MatchType = 2), e !== FAILURE_INDEX1 && e !== FAILURE_INDEX2 || (r.MatchType = 1), t.push(r.CreateThenShowByResourceIdAsync("PnlRaceTableItemA", this.GetItem(c))))
         }
         await Promise.all(t), this.GetItem(14).SetUIActive(!1), this.GetItem(15).SetUIActive(!1), this.GetScrollViewWithScrollbar(12)?.ScrollToRightLater(this.GetItem(s))
     }
@@ -66,10 +66,10 @@ class RacingBetsEliminationMatchPanel extends UiPanelBase_1.UiPanelBase {
     }
     async PlayAnim() {
         this.UiLevelSequence?.PlaySequence("Start");
-        for (const e of this.aZC) e.PlayAnim(), await TimerSystem_1.GameplayTimerSystem.Wait(20)
+        for (const e of this.vap) e.PlayAnim(), await TimerSystem_1.GameplayTimerSystem.Wait(20)
     }
     ResetItemAlpha() {
-        for (const e of this.aZC) e.GetRootItem().Alpha = 0
+        for (const e of this.vap) e.GetRootItem().Alpha = 0
     }
 }
 exports.RacingBetsEliminationMatchPanel = RacingBetsEliminationMatchPanel;

@@ -38,7 +38,7 @@ class EffectUtil {
     }
     static SetEffectTimeScale(e, t, f, i = 0) {
         var n = t.FreezeTimeScale;
-        EffectSystem_1.EffectSystem.SetTimeScale(e, n * f, !0), 0 === i ? EffectUtil.RefreshAdditionTimeScale(e, t) : (n = ModelManager_1.ModelManager.CharacterModel?.InverseSelfCenteredTimeDilation ?? 1, EffectSystem_1.EffectSystem.SetAdditionTimeScale(14, e, n))
+        EffectSystem_1.EffectSystem.SetTimeScale(e, n * f, !0), 0 === i ? EffectUtil.RefreshAdditionTimeScale(e, t) : (n = ModelManager_1.ModelManager.CharacterModel?.InverseSelfCenteredTimeDilation ?? 1, EffectSystem_1.EffectSystem.SetAdditionTimeScale(15, e, n))
     }
     static SetAdditionalEffectTimeScaleByEntity(e, t) {
         var f;

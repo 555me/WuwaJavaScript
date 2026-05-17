@@ -4,14 +4,18 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.PhantomGridGridTemplateData = exports.PhantomGridItem = exports.PhantomGridRowTitleTemplateData = exports.PhantomGridRowTitleItem = exports.PhantomInteractEditView = void 0;
 const UE = require("ue"),
     Log_1 = require("../../../../../Core/Common/Log"),
+    EventDefine_1 = require("../../../../Common/Event/EventDefine"),
+    EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../../Ui/Base/UiViewBase"),
     PopupCaptionItem_1 = require("../../../../Ui/Common/PopupCaptionItem"),
+    UiManager_1 = require("../../../../Ui/UiManager"),
     ButtonItem_1 = require("../../../Common/Button/ButtonItem"),
     CommonDropDown_1 = require("../../../Common/DropDown/CommonDropDown"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer"),
     StaticTabComponent_1 = require("../../../Common/TabComponent/StaticTabComponent"),
+    SceneTeamEvent_1 = require("../../../SceneTeam/SceneTeamEvent"),
     SyncGridProxyAbstract_1 = require("../../../Util/Grid/SyncGridProxyAbstract"),
     LguiUtil_1 = require("../../../Util/LguiUtil"),
     MultiTemplateScrollView_1 = require("../../../Util/ScrollView/MultiTemplateScrollView"),
@@ -42,7 +46,7 @@ const UE = require("ue"),
     GRID_FOCUS_CLAMP_TO_TITLE_RANGE = 3;
 class PhantomInteractEditView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Kda = void 0, this.mMf = void 0, this.uQf = void 0, this.bs_ = void 0, this.uwf = void 0, this.cwf = void 0, this.dwf = [], this.JPd = void 0, this.Hea = void 0, this.MGf = 0, this.mwf = [], this.fwf = [], this.ASg = [], this.nWf = 0, this.X1g = !1, this.swf = (t, ...e) => {
+        super(...arguments), this.Kda = void 0, this.mMf = void 0, this.uQf = void 0, this.bs_ = void 0, this.uwf = void 0, this.cwf = void 0, this.dwf = [], this.JPd = void 0, this.Hea = void 0, this.MGf = 0, this.mwf = [], this.fwf = [], this.ASg = [], this.nWf = 0, this.X1g = !1, this.u1p = new Map, this.swf = (t, ...e) => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, t, ...e)
         }, this.g8e = t => {
             return Number(t)
@@ -90,6 +94,8 @@ class PhantomInteractEditView extends UiViewBase_1.UiViewBase {
             return new PhantomInteractDropDownItem_1.PhantomInteractDropDownItem(t)
         }, this.c8e = t => new PhantomInteractDropDownTitleItem_1.PhantomInteractDropDownTitleItem(t), this.ywf = (t, e) => {
             ModelManager_1.ModelManager.PhantomInteractModel.EditViewModel.SelectGrid(t.MonsterId), this.Refresh()
+        }, this.Lwe = () => {
+            this.prp(), UiManager_1.UiManager.ResetToBattleView()
         }
     }
     OnRegisterComponent() {
@@ -120,6 +126,12 @@ class PhantomInteractEditView extends UiViewBase_1.UiViewBase {
     OnDestroy() {
         this.Hea?.Clear(), this.Hea = void 0
     }
+    OnBeforeShow() {
+        this.c1p(!1)
+    }
+    OnAfterHide() {
+        this.c1p(!0)
+    }
     aHi() {
         this.JPd.SetOnSelectCall(this.C8e), this.JPd.SetShowType(1), this.JPd.InitScroll(allFilterOption, this.g8e, 0)
     }
@@ -130,6 +142,12 @@ class PhantomInteractEditView extends UiViewBase_1.UiViewBase {
         }), this.Kda.SetTitleByTextIdAndArgNew(CAPTION_TITLE_ID), this.Kda.SetTitleIcon(CAPTION_ICON_ID), this.Kda.SetHelpCallBack(() => {
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(CAPTION_HELP_ID)
         }), this.aHi(), this.mMf?.Refresh(e.InfoData.EquippedVisionData, !0), this.gwf(), t = t.FindGridIndexInMultiTemplate(t.SelectedItemData?.MonsterId ?? 0), this.Cwf(t), this.Refresh(), e.FromSummonView ? this.Hea?.PlayLevelSequenceByName("Start01") : this.Hea?.PlayLevelSequenceByName("Start02"), this.X1g = !0)
+    }
+    OnAddEventListener() {
+        EventSystem_1.EventSystem.HasWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharBeHitLocal, this.Lwe) || EventSystem_1.EventSystem.AddWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharBeHitLocal, this.Lwe)
+    }
+    OnRemoveEventListener() {
+        this.prp()
     }
     Refresh() {
         var t = ModelManager_1.ModelManager.PhantomInteractModel.InteractInfoData,
@@ -171,10 +189,10 @@ class PhantomInteractEditView extends UiViewBase_1.UiViewBase {
         let t = this.ASg.length = 0,
             e = 0;
         var i, s = ModelManager_1.ModelManager.PhantomInteractModel.EditViewModel;
-        for (const a of s.GridsDataList) {
-            0 !== a.TitleType && ((i = this.Swf(e++)).Data = a.TitleType, i.ClickRecommendBtnCb = this.pwf, this.ASg.push(this.dwf.length), this.dwf.push(i));
-            for (const h of a.MonsterIds) {
-                var r, o = s.GridViewModelMap.get(h);
+        for (const n of s.GridsDataList) {
+            0 !== n.TitleType && ((i = this.Swf(e++)).Data = n.TitleType, i.ClickRecommendBtnCb = this.pwf, this.ASg.push(this.dwf.length), this.dwf.push(i));
+            for (const a of n.MonsterIds) {
+                var r, o = s.GridViewModelMap.get(a);
                 o && ((r = this.Mwf(t++)).Data = o, r.OnClickCb = this.ywf, o.GridIndex = this.dwf.length, this.dwf.push(r))
             }
         }
@@ -207,6 +225,16 @@ class PhantomInteractEditView extends UiViewBase_1.UiViewBase {
     sWf(t) {
         var e;
         t < 0 || (e = this.dwf[t], (this.uwf?.GetProxyByGridIndex(t))?.Refresh(e.Data))
+    }
+    prp() {
+        EventSystem_1.EventSystem.HasWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharBeHitLocal, this.Lwe) && EventSystem_1.EventSystem.RemoveWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharBeHitLocal, this.Lwe)
+    }
+    c1p(t) {
+        for (const s of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities()) {
+            var e, i = s.Entity;
+            i && !i.GetComponent(3)?.IsAutonomousProxy && (t ? void 0 !== (e = this.u1p.get(i.Id)) && (i.Enable(e, "PhantomInteractEditView_Show"), this.u1p.delete(i.Id)) : (e = i.Disable("PhantomInteractEditView_Show"), this.u1p.set(i.Id, e)))
+        }
+        t && this.u1p.clear()
     }
 }
 exports.PhantomInteractEditView = PhantomInteractEditView;

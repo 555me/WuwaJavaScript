@@ -29,9 +29,9 @@ class PlotInfo {
             let t = "";
             for (const v of s) "SetPlotMode" === v.Name ? (n = v.Params, t = n.Mode) : "ShowTalk" !== v.Name || "LevelB" !== t && "LevelA" !== t || (i.EndSeamlessShowTalkId = v.ActionId, i.PreloadSequenceUiData.push(v.Params.SequenceDataAsset))
         }
-        i.PlotLevel = t, i.IsWaitAnim = e, i.UiParam.DisableAnim = h, i.FadeBegin = r, i.KeepMainRolePose = l, "LevelD" !== t && "Prompt" !== t || i.UiParam.ViewName || (i.UiParam.ViewName = this.fsp()), "Prompt" === t && (this.u3d(s, i), i.PromptStyle = o?.Type ?? IAction_1.EPromptStyle.Default)
+        i.PlotLevel = t, i.IsWaitAnim = e, i.UiParam.DisableAnim = h, i.FadeBegin = r, i.KeepMainRolePose = l, "LevelD" !== t && "Prompt" !== t || i.UiParam.ViewName || (i.UiParam.ViewName = this.Lgp()), "Prompt" === t && (this.u3d(s, i), i.PromptStyle = o?.Type ?? IAction_1.EPromptStyle.Default)
     }
-    static fsp() {
+    static Lgp() {
         return ModelManager_1.ModelManager.SlidingBlocksModel.IsInGame ? "TetrisGameView" : UiModel_1.UiModel.MainViewName
     }
     static u3d(t, i) {

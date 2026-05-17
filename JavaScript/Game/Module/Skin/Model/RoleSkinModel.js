@@ -75,11 +75,11 @@ class RoleSkinModel extends ModelBase_1.ModelBase {
             n = [];
         for (let e = 0; e < t; e++) {
             var i = a[e];
-            !ModelManager_1.ModelManager.FunctionModel.IsOpen(i.FunctionId) || "CalabashSkinTabView" === i.ChildViewName && !o || "RoleOrnamentTabView" === i.ChildViewName && !this.JBC(r) || n.push(i)
+            !ModelManager_1.ModelManager.FunctionModel.IsOpen(i.FunctionId) || "CalabashSkinTabView" === i.ChildViewName && !o || "RoleOrnamentTabView" === i.ChildViewName && !this.SFC(r) || n.push(i)
         }
         return n
     }
-    JBC(e) {
+    SFC(e) {
         e = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfigList(e);
         if (void 0 !== e)
             for (const o of e)

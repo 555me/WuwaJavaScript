@@ -44,7 +44,7 @@ class BulletActionTimeScale extends BulletActionBase_1.BulletActionBase {
         }
         this.BulletInfo.TimeScaleList.Empty ? this.OVo = 1 : this.OVo = this.BulletInfo.TimeScaleList.Top.CalculateTimeScale(), i *= this.OVo;
         var r = this.BulletInfo.Attacker?.GetComponent(135)?.GetTopForeverTimeScale(0) ?? ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation;
-        this.OVo *= r, this.FVo === i && this.zUu === r || (this.FVo = i, this.zUu = r, this.BulletInfo.Actor.CustomTimeDilation = this.OVo, BulletStaticFunction_1.BulletStaticFunction.SetBulletEffectTimeScale(this.BulletInfo.EffectInfo, i, !0), EffectSystem_1.EffectSystem.SetAdditionTimeScale(14, this.BulletInfo.EffectInfo.Effect, r))
+        this.OVo *= r, this.FVo === i && this.zUu === r || (this.FVo = i, this.zUu = r, this.BulletInfo.Actor.CustomTimeDilation = this.OVo, BulletStaticFunction_1.BulletStaticFunction.SetBulletEffectTimeScale(this.BulletInfo.EffectInfo, i, !0), EffectSystem_1.EffectSystem.SetAdditionTimeScale(15, this.BulletInfo.EffectInfo.Effect, r))
     }
     Clear() {
         super.Clear(), this.OVo = 0, this.kVo = void 0, this.FVo = 0, this.zUu = 0

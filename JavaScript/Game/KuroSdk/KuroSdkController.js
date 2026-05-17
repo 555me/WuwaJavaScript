@@ -88,10 +88,10 @@ class KuroSdkController extends ControllerBase_1.ControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetLoginServerId, this.CSe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LoginSuccess, this.gSe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, this.xkt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.lqt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SdkRefreshNoticeRedDot, this.b3l), Platform_1.Platform.IsPs5Platform() && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange, this.DSe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestFinishListNotify, this.Gro)), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestOpenSdkExternalUrl, this.kbm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestOpenSdkUrlWnd, this.qbm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestSdkBlockingUserData, this.Hig), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestSdkTargetRelationData, this.jig), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestCommunicationRestricted, this.$ig), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestCommunicationRestrictedSync, this.Wig), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestSdkPlayOnlyState, this.Qig), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestSdkFriendOnlyState, this.Kig), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestSaveSdkFriendOnlyState, this.Xig)
     }
     static Gpi() {
-        Net_1.Net.Register(18459, KuroSdkController._ja)
+        Net_1.Net.Register(15668, KuroSdkController._ja)
     }
     static Npi() {
-        Net_1.Net.UnRegister(18459)
+        Net_1.Net.UnRegister(15668)
     }
     static w3l() {
         var e = this.D3l();
@@ -298,13 +298,13 @@ class KuroSdkController extends ControllerBase_1.ControllerBase {
     }
     static RequestServerPlayStationPlayOnlyState() {
         var e = new Protocol_1.Aki.Protocol.Um_;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "RequestServerPlayStationPlayOnlyState"), Net_1.Net.Call(16132, e, e => {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "RequestServerPlayStationPlayOnlyState"), Net_1.Net.Call(23088, e, e => {
             ModelManager_1.ModelManager.KuroSdkModel.SetPlayStationPlayOnlyState(e.Oxa)
         })
     }
     static RequestWebSign() {
         var e = new Protocol_1.Aki.Protocol.yv_;
-        Net_1.Net.Call(16523, e, e => {
+        Net_1.Net.Call(27863, e, e => {
             ModelManager_1.ModelManager.KuroSdkModel.NoticeSign = e?.VE_ ?? "", this.q3l(0)
         })
     }
@@ -315,14 +315,14 @@ class KuroSdkController extends ControllerBase_1.ControllerBase {
             t.push(r)
         }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "上报屏蔽列表", ["length", t.length]);
         e = new Protocol_1.Aki.Protocol.mC_;
-        e.Srh = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "RequestServerPlayStationPlayOnlyState"), Net_1.Net.Call(16200, e, e => {
+        e.Srh = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "RequestServerPlayStationPlayOnlyState"), Net_1.Net.Call(19462, e, e => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "RequestUpdatePlayStationBlockAccount")
         })
     }
     static RequestChangeServerPlayStationPlayOnlyState(r) {
         var e = new Protocol_1.Aki.Protocol.Pm_;
-        e.Oxa = r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "RequestChangeServerPlayStationPlayOnlyState", ["state", r]), Net_1.Net.Call(26766, e, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19652) : ModelManager_1.ModelManager.KuroSdkModel.SetPlayStationPlayOnlyState(r)
+        e.Oxa = r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "RequestChangeServerPlayStationPlayOnlyState", ["state", r]), Net_1.Net.Call(18784, e, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19340) : ModelManager_1.ModelManager.KuroSdkModel.SetPlayStationPlayOnlyState(r)
         })
     }
     static uja() {

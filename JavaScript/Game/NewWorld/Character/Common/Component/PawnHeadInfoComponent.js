@@ -195,7 +195,7 @@ let PawnHeadInfoComponent = class PawnHeadInfoComponent extends EntityComponent_
     }
     GetAttachToMeshComponent() {
         var t;
-        return this.VJr() === Protocol_1.Aki.Protocol.kks.Proto_SceneItem ? (t = this.Entity.GetComponent(348)) ? t.GetSkeletalMeshComponent() : this.Hte.GetStaticMeshComponent() : this.Hte.SkeletalMesh
+        return this.VJr() === Protocol_1.Aki.Protocol.kks.Proto_SceneItem ? (t = this.Entity.GetComponent(349)) ? t.GetSkeletalMeshComponent() : this.Hte.GetStaticMeshComponent() : this.Hte.SkeletalMesh
     }
     GetAttachToSocketName() {
         return this.xJr?.GetHeadStateSocketName() ?? ConfigManager_1.ConfigManager.NpcIconConfig.GetNpcIconSocketName()

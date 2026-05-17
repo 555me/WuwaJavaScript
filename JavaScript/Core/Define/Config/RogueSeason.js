@@ -42,6 +42,12 @@ class RogueSeason {
     instancedungeontypenameValue(t) {
         return this.instancedungeontypename(t)?.value()
     }
+    get ChallengeInstanceId() {
+        return this.challengeinstanceid()
+    }
+    get SaveDataMaxNum() {
+        return this.savedatamaxnum()
+    }
     get TabIcon() {
         return this.tabicon()
     }
@@ -106,25 +112,33 @@ class RogueSeason {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
+    challengeinstanceid() {
+        var t = this.J7.__offset(this.z7, 18);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    savedatamaxnum() {
+        var t = this.J7.__offset(this.z7, 20);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
     tabicon(t) {
-        var e = this.J7.__offset(this.z7, 18),
+        var e = this.J7.__offset(this.z7, 22),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
     shopid() {
-        var t = this.J7.__offset(this.z7, 20);
-        return t ? this.J7.readInt32(this.z7 + t) : 0
-    }
-    achievement() {
-        var t = this.J7.__offset(this.z7, 22);
-        return t ? this.J7.readInt32(this.z7 + t) : 0
-    }
-    paramid() {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
+    achievement() {
+        var t = this.J7.__offset(this.z7, 26);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    paramid() {
+        var t = this.J7.__offset(this.z7, 28);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
     roguethemetype(t) {
-        var e = this.J7.__offset(this.z7, 26),
+        var e = this.J7.__offset(this.z7, 30),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }

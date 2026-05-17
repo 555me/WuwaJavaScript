@@ -42,20 +42,20 @@ class PhotoTargetCandidate {
 exports.PhotoTargetCandidate = PhotoTargetCandidate;
 class PhotographNodeChecker {
     constructor() {
-        this.D$C = [], this.x$C = [], this.B$C = new StringBuilder_1.StringBuilder, this.k$C = [t => this.q$C(t), t => this.G$C(t), t => this.O$C(t), t => this.F$C(t), t => this.N$C(t)]
+        this.WzC = [], this.KzC = [], this.QzC = new StringBuilder_1.StringBuilder, this.XzC = [t => this.YzC(t), t => this.zzC(t), t => this.JzC(t), t => this.ZzC(t), t => this.eJC(t)]
     }
-    V$C(...t) {
-        return this.B$C.Clear(), this.B$C.Append(...t), this.B$C.ToString()
+    tJC(...t) {
+        return this.QzC.Clear(), this.QzC.Append(...t), this.QzC.ToString()
     }
     CheckPhotographNode(t) {
-        this.D$C.length = 0;
+        this.WzC.length = 0;
         var r = t.OverrideConfig;
         if (r)
-            for (const e of this.k$C)
+            for (const e of this.XzC)
                 if (!e(r)) return !1;
         return !0
     }
-    q$C(t) {
+    YzC(t) {
         t = t.TimeCondition;
         if (!t) return !0;
         var r = ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Minute,
@@ -64,22 +64,22 @@ class PhotographNodeChecker {
         let a = !1;
         return (a = i < e ? e <= r || r <= i : e < i ? e <= r && r <= i : r === e) === ("Eq" === t.Compare)
     }
-    G$C(t) {
+    zzC(t) {
         return !0
     }
-    O$C(t) {
+    JzC(t) {
         var r, t = t.FovCondition;
         return !t || !(r = ModelManager_1.ModelManager.PhotographModel.GetPhotographerStructure()) || MathUtils_1.MathUtils.InRangeArray(r.GetFov(), [t.MinFov, t.MaxFov])
     }
-    F$C(t) {
+    ZzC(t) {
         t = t.SequenceCondition?.SequencePath;
         return !t || ModelManager_1.ModelManager.PhotographModel.SequenceInValidSectionSet.has(t)
     }
-    H$C(t, r) {
+    iJC(t, r) {
         var e, i = t.GetPosition();
-        return !!i && (e = this.j$C(t, r), this.$$C(i, r, e, t.GetActor()))
+        return !!i && (e = this.rJC(t, r), this.oJC(i, r, e, t.GetActor()))
     }
-    $$C(t, r, e, i) {
+    oJC(t, r, e, i) {
         var a = ModelManager_1.ModelManager.PhotographModel.CameraTransformProxy.GetLocation(),
             o = r.TargetCameraDistanceCondition?.MaxDistance;
         if (void 0 !== o) {
@@ -91,45 +91,45 @@ class PhotographNodeChecker {
         o = r.TargetPosCondition;
         return !(o?.Range && !this.IsInRange(t, o.Range) || !ControllerHolder_1.ControllerHolder.PhotographController.CheckInUi(t)) && (s = t.ToUeVectorOld(!0), ControllerHolder_1.ControllerHolder.PhotographController.CheckLineTrace(s, e, i))
     }
-    j$C(t, r) {
-        var e = this.x$C;
+    rJC(t, r) {
+        var e = this.KzC;
         return e.length = 0, r.Type === IQuest_1.ETakePhoto2TargetType.Entity ? e.push(r.EntityId) : r.Type === IQuest_1.ETakePhoto2TargetType.PhotoTargetEntity ? e.push(r.EntityId) : r.Type === IQuest_1.ETakePhoto2TargetType.TaggedEntity && void 0 !== (r = t.GetPbDataId()) && e.push(r), e
     }
-    W$C(t) {
+    nJC(t) {
         switch (t.Type) {
             case IQuest_1.ETakePhoto2TargetType.Entity:
-                return this.K$C(t);
+                return this.sJC(t);
             case IQuest_1.ETakePhoto2TargetType.PhotoTargetEntity:
-                return this.Q$C(t);
+                return this.aJC(t);
             case IQuest_1.ETakePhoto2TargetType.TaggedEntity:
-                return this.X$C(t);
+                return this.hJC(t);
             case IQuest_1.ETakePhoto2TargetType.TaggedActor:
-                return this.Y$C(t);
+                return this.lJC(t);
             default:
                 return !0
         }
     }
-    K$C(r) {
+    sJC(r) {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r.EntityId);
         if (!t?.Entity?.Valid) return !1;
-        if (!this.z$C(t, r.TargetPlayMontageCondition)) return !1;
-        if (!this.J$C(t, r.TargetAnsTagCondition)) return !1;
-        var e = this.Z$C(r);
+        if (!this._JC(t, r.TargetPlayMontageCondition)) return !1;
+        if (!this.uJC(t, r.TargetAnsTagCondition)) return !1;
+        var e = this.cJC(r);
         if (!e.Satisfied) return !1;
         var t = PhotoTargetCandidate.CreateFromEntity(t),
-            i = this.H$C(t, r);
+            i = this.iJC(t, r);
         if (i)
             if (0 < e.PartPositions.length)
                 for (let t = 0; t < e.PartPositions.length; t++) {
                     var a = e.PartPositions[t];
-                    a && this.D$C.push({
+                    a && this.WzC.push({
                         Position: a,
                         IsOptional: r.IsOptionalTarget ?? !1,
-                        Id: this.V$C(r.EntityId, PART, t)
+                        Id: this.tJC(r.EntityId, PART, t)
                     })
                 } else {
                     t = t.GetPosition();
-                    t && this.D$C.push({
+                    t && this.WzC.push({
                         Position: t,
                         IsOptional: r.IsOptionalTarget ?? !1,
                         Id: String(r.EntityId)
@@ -137,20 +137,20 @@ class PhotographNodeChecker {
                 }
         return i
     }
-    Q$C(t) {
+    aJC(t) {
         var r = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.EntityId);
         if (!r?.Entity?.Valid) return !1;
         var r = PhotoTargetCandidate.CreateFromEntity(r),
             e = ControllerHolder_1.ControllerHolder.PhotographController.GetAllCheckPoints(t.EntityId);
         if (!e || 0 === e.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Photograph", 26, "[PhotographNodeChecker] 获取拍照目标实体检查点失败", ["EntityId", t.EntityId]), !1;
-        var i = this.j$C(r, t),
+        var i = this.rJC(r, t),
             a = r.GetActor();
         let o = !0;
         var s = [];
-        for (const n of e) this.$$C(n, t, i, a) ? s.push(n) : o = !1;
-        return this.eWC(t, s, r, o), o
+        for (const n of e) this.oJC(n, t, i, a) ? s.push(n) : o = !1;
+        return this.dJC(t, s, r, o), o
     }
-    eWC(t, i, r, a) {
+    dJC(t, i, r, a) {
         var e = ControllerHolder_1.ControllerHolder.PhotographController.GetPointType(t.EntityId),
             o = e?.Type,
             s = t.IsOptionalTarget ?? !1,
@@ -158,7 +158,7 @@ class PhotographNodeChecker {
         switch (o) {
             case "EntityZero":
                 var h = r.GetPosition();
-                return void(h && a && this.D$C.push({
+                return void(h && a && this.WzC.push({
                     Position: h,
                     IsOptional: s,
                     Id: n
@@ -170,7 +170,7 @@ class PhotographNodeChecker {
                     e = 0;
                 for (const f of i) t += f.X, r += f.Y, e += f.Z;
                 h = i.length;
-                return void this.D$C.push({
+                return void this.WzC.push({
                     Position: Vector_1.Vector.Create(t / h, r / h, e / h),
                     IsOptional: s,
                     Id: n
@@ -186,22 +186,22 @@ class PhotographNodeChecker {
                         l = (u.X ?? 0) + (d?.X ?? 0),
                         v = (u.Y ?? 0) + (d?.Y ?? 0),
                         d = (u.Z ?? 0) + (d?.Z ?? 0);
-                    this.D$C.push({
+                    this.WzC.push({
                         Position: Vector_1.Vector.Create(l, v, d),
                         IsOptional: s,
-                        Id: this.V$C(n, CUSTOM, t)
+                        Id: this.tJC(n, CUSTOM, t)
                     })
                 }
                 return;
             default:
-                for (let t = 0; t < i.length; t++) this.D$C.push({
+                for (let t = 0; t < i.length; t++) this.WzC.push({
                     Position: i[t],
                     IsOptional: s,
-                    Id: this.V$C(n, REQUIRED, t)
+                    Id: this.tJC(n, REQUIRED, t)
                 })
         }
     }
-    X$C(r) {
+    hJC(r) {
         var e = ModelManager_1.ModelManager.CreatureModel.GetAllEntities();
         if (!e?.length) return r.TargetSatisfiedCount <= 0;
         var i = r.TargetSatisfiedCount;
@@ -210,14 +210,14 @@ class PhotographNodeChecker {
             var o = e[t];
             if (o?.Entity?.Valid) {
                 var s = o.Entity.GetComponent(0)?.GetBaseInfo()?.Category;
-                if (s && (0, IUtil_1.matchCategory)(r.EntityCategory, s) && this.z$C(o, r.TargetPlayMontageCondition) && this.J$C(o, r.TargetAnsTagCondition)) {
+                if (s && (0, IUtil_1.matchCategory)(r.EntityCategory, s) && this._JC(o, r.TargetPlayMontageCondition) && this.uJC(o, r.TargetAnsTagCondition)) {
                     s = PhotoTargetCandidate.CreateFromEntity(o);
-                    if (this.H$C(s, r)) {
+                    if (this.iJC(s, r)) {
                         s = s.GetPosition();
-                        if (s && this.D$C.push({
+                        if (s && this.WzC.push({
                                 Position: s,
                                 IsOptional: r.IsOptionalTarget ?? !1,
-                                Id: this.V$C(o.PbDataId, TAGGED, t)
+                                Id: this.tJC(o.PbDataId, TAGGED, t)
                             }), ++a >= i) return !0
                     }
                 }
@@ -225,7 +225,7 @@ class PhotographNodeChecker {
         }
         return a >= i
     }
-    Y$C(r) {
+    lJC(r) {
         var e = r.TargetSatisfiedCount;
         if (e <= 0) return !0;
         var i = UE.NewArray(UE.Actor),
@@ -236,25 +236,25 @@ class PhotographNodeChecker {
             var o = i.Get(t);
             if (o?.IsValid()) {
                 o = PhotoTargetCandidate.CreateFromActor(o);
-                if (this.H$C(o, r)) {
+                if (this.iJC(o, r)) {
                     o = o.GetPosition();
-                    if (o && this.D$C.push({
+                    if (o && this.WzC.push({
                             Position: o,
                             IsOptional: r.IsOptionalTarget ?? !1,
-                            Id: this.V$C(r.Tag, t)
+                            Id: this.tJC(r.Tag, t)
                         }), ++a >= e) return !0
                 }
             }
         }
         return !1
     }
-    z$C(t, r) {
+    _JC(t, r) {
         return !r?.MontagePath || !!(t = t.Entity?.GetComponent(49)) && t.MontageManager.GetCurrentMontagePath() === r.MontagePath
     }
-    J$C(t, r) {
+    uJC(t, r) {
         return !r?.MontageTag || !!(t = ModelManager_1.ModelManager.PhotographModel.MontageTagSet.get(t.PbDataId)) && t.has(r.MontageTag)
     }
-    Z$C(i) {
+    cJC(i) {
         var t = {
             Satisfied: !0,
             PartPositions: []
@@ -270,7 +270,7 @@ class PhotographNodeChecker {
                     var s = a.Get(t);
                     if (s?.IsValid()) {
                         s = PhotoTargetCandidate.CreateFromActor(s);
-                        if (this.H$C(s, i)) {
+                        if (this.iJC(s, i)) {
                             r = !0, e = s.GetPosition();
                             break
                         }
@@ -280,12 +280,12 @@ class PhotographNodeChecker {
             }
         return t
     }
-    N$C(t) {
+    eJC(t) {
         t = t.PhotoTargets;
         if (!t || 0 === t.length) return !0;
         let r = !0;
         for (const i of t) {
-            var e = this.W$C(i);
+            var e = this.nJC(i);
             i.IsOptionalTarget || (r = r && e)
         }
         return r
@@ -330,7 +330,7 @@ class PhotographNodeChecker {
         }
     }
     GetLastSatisfiedTrackingPoints() {
-        return this.D$C
+        return this.WzC
     }
 }
 exports.PhotographNodeChecker = PhotographNodeChecker;

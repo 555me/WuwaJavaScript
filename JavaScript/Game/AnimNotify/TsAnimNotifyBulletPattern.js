@@ -3,15 +3,18 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 });
 const UE = require("ue"),
+    TsAnimNotifyBase_1 = require("./TsAnimNotifyBase"),
     ResourceSystem_1 = require("../../Core/Resource/ResourceSystem"),
     TsBaseCharacter_1 = require("../Character/TsBaseCharacter"),
     BulletUtil_1 = require("../NewWorld/Bullet/BulletUtil"),
     BaseSkillComponent_1 = require("../NewWorld/Character/Common/Component/Skill/BaseSkillComponent");
-class TsAnimNotifyBulletPattern extends UE.KuroAnimNotify {
+class TsAnimNotifyBulletPattern extends TsAnimNotifyBase_1.default {
     constructor() {
         super(...arguments), this.弹幕数据 = void 0
     }
-    Constructor() {}
+    Constructor() {
+        super.Constructor()
+    }
     K2_Notify(e, t) {
         e = e.GetOwner();
         if (!(e instanceof TsBaseCharacter_1.default)) return !1;

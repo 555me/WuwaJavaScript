@@ -57,7 +57,7 @@ class QuestItem extends UiPanelBase_1.UiPanelBase {
     UpdateItem(e, t) {
         this.QuestId = e, this.QuestType = t, this.gno(), this.UpdateTrackIconActive();
         e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.QuestId);
-        e ? (this.TreeId = e.TreeId ?? BigInt(0), this.Eno(e), this.tGC(e), this.Sno(), this.yno(e), this.lct(e), this.Ino(e), this.UpdateFunctionIcon(e), this.Tno(e), this.kfa(e), t = ModelManager_1.ModelManager.QuestNewModel.IsInFocusOnQuest(this.QuestId), this.GetSprite(14)?.SetUIActive(t), RedDotController_1.RedDotController.BindRedDot("QuestViewItem", this.GetItem(6), void 0, this.QuestId)) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "任务界面任务Item更新时找不到任务", ["任务Id", this.QuestId])
+        e ? (this.TreeId = e.TreeId ?? BigInt(0), this.Eno(e), this.y5C(e), this.Sno(), this.yno(e), this.lct(e), this.Ino(e), this.UpdateFunctionIcon(e), this.Tno(e), this.kfa(e), t = ModelManager_1.ModelManager.QuestNewModel.IsInFocusOnQuest(this.QuestId), this.GetSprite(14)?.SetUIActive(t), RedDotController_1.RedDotController.BindRedDot("QuestViewItem", this.GetItem(6), void 0, this.QuestId)) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "任务界面任务Item更新时找不到任务", ["任务Id", this.QuestId])
     }
     SetActiveItem(e) {
         this.SetActive(e), e || RedDotController_1.RedDotController.UnBindRedDot("QuestViewItem")
@@ -67,7 +67,7 @@ class QuestItem extends UiPanelBase_1.UiPanelBase {
             t = this.GetSprite(5);
         StringUtils_1.StringUtils.IsEmpty(e) ? t.SetUIActive(!1) : (t.SetUIActive(!0), t.SetColor(UE.Color.FromHex(e)))
     }
-    tGC(e) {
+    y5C(e) {
         var t = this.GetSprite(15);
         !ModelManager_1.ModelManager.QuestNewModel.IsQuestUnlock(this.QuestId) || (e = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestMainTypeCircleColor(e.Type), StringUtils_1.StringUtils.IsEmpty(e)) ? t.SetUIActive(!1) : (t.SetUIActive(!0), t.SetColor(UE.Color.FromHex(e)))
     }
@@ -79,7 +79,7 @@ class QuestItem extends UiPanelBase_1.UiPanelBase {
     yno(e) {
         this.SetSpriteByPath(ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeMark(e.QuestMarkId), this.GetSprite(0), !1)
     }
-    iGC() {
+    S5C() {
         var e = this.GetSprite(16),
             t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.QuestId);
         !t || (t = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestMainTypeTrackBgColor(t.Type), StringUtils_1.StringUtils.IsEmpty(t)) ? e.SetUIActive(!1) : (e.SetUIActive(!0), e.SetColor(UE.Color.FromHex(t)))
@@ -87,7 +87,7 @@ class QuestItem extends UiPanelBase_1.UiPanelBase {
     UpdateTrackIconActive() {
         var e = this.GetExtendToggle(4).ToggleState,
             t = this.QuestId === ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()?.Id;
-        this.Lno(e), this.GetSprite(0).SetUIActive(t), this.iGC()
+        this.Lno(e), this.GetSprite(0).SetUIActive(t), this.S5C()
     }
     gno() {
         var e = this.GetExtendToggle(4);

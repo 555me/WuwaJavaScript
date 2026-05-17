@@ -28,11 +28,10 @@ const Info_1 = require("../../../../../../Core/Common/Info"),
     CharacterBuffController_1 = require("./CharacterBuffController"),
     ExtraEffectBaseTypes_1 = require("./ExtraEffect/ExtraEffectBaseTypes"),
     ExtraEffectManager_1 = require("./ExtraEffect/ExtraEffectManager"),
-    NO_BROADCAST_CD_THRESHOLD = 1e4,
-    pendingAddBuff = new Set([1210066003, 1210066004, 1210066005, 1210062004, 1210072004, 1210072005, 1108501122, 1108501142, 1108501811, 110048131, 110048132, 110048133, 110048134, 110048135]);
+    NO_BROADCAST_CD_THRESHOLD = 1e4;
 let CharacterBuffComponent = CharacterBuffComponent_1 = class CharacterBuffComponent extends BaseBuffComponent_1.BaseBuffComponent {
     constructor() {
-        super(...arguments), this.ActorComponent = void 0, this.AttributeComponent = void 0, this.DeathComponent = void 0, this.TagComponent = void 0, this.TimeScaleComponent = void 0, this.CueComponent = void 0, this.PauseLocks = new Set, this.Vbr = !1, this.Hbr = ActiveBuffConfigs_1.INVALID_BUFF_HANDLE
+        super(...arguments), this.ActorComponent = void 0, this.AttributeComponent = void 0, this.DeathComponent = void 0, this.TagComponent = void 0, this.TimeScaleComponent = void 0, this.CueComponent = void 0, this.PauseLocks = new Set, this.PauseRateLocks = new Map, this.Vbr = !1, this.Hbr = ActiveBuffConfigs_1.INVALID_BUFF_HANDLE
     }
     GetDebugName() {
         return (this.CreatureDataComponent?.GetCreatureDataId() ?? "非正常实体(entity id=" + this.Entity?.Id) + ""
@@ -40,20 +39,25 @@ let CharacterBuffComponent = CharacterBuffComponent_1 = class CharacterBuffCompo
     GetEntity() {
         return this.Entity
     }
-    AddPauseLock(t) {
-        this.PauseLocks.add(t), this.RefreshTimeScale()
+    AddPauseLock(t, e = 0) {
+        e <= 0 ? (this.PauseLocks.add(t), this.PauseRateLocks.delete(t)) : (this.PauseLocks.delete(t), this.PauseRateLocks.set(t, MathUtils_1.MathUtils.Clamp(e, 0, 1))), this.RefreshTimeScale()
     }
     RemovePauseLock(t) {
-        this.PauseLocks.delete(t), this.RefreshTimeScale()
+        this.PauseLocks.delete(t), this.PauseRateLocks.delete(t), this.RefreshTimeScale()
     }
     IsPaused() {
         return 0 < this.PauseLocks.size
     }
+    xmp() {
+        let t = 1;
+        for (const e of this.PauseRateLocks.values()) t = Math.min(t, e);
+        return t
+    }
     GetTimeScale() {
-        return this.Entity.TimeDilation * (this.TimeScaleComponent?.CurrentTimeScale ?? 1)
+        return this.Entity.TimeDilation * (this.TimeScaleComponent?.CurrentTimeScale ?? 1) * this.xmp()
     }
     GetLogicTimeScale() {
-        return this.Entity.TimeDilation * (this.TimeScaleComponent?.GetTopForeverTimeScale(0) ?? 1)
+        return this.Entity.TimeDilation * (this.TimeScaleComponent?.GetTopForeverTimeScale(0) ?? 1) * this.xmp()
     }
     GetAttributeComponent() {
         return this.AttributeComponent
@@ -74,7 +78,7 @@ let CharacterBuffComponent = CharacterBuffComponent_1 = class CharacterBuffCompo
         return this.BuffEffectManager = new ExtraEffectManager_1.ExtraEffectManager(this), !0
     }
     OnInit() {
-        return super.OnInit(), this.ActorComponent = this.Entity.CheckGetComponent(1), this.AttributeComponent = this.Entity.CheckGetComponent(186), this.TagComponent = this.Entity.CheckGetComponent(220), this.CueComponent = this.Entity.GetComponent(23), this.DeathComponent = this.Entity.GetComponent(17), this.TimeScaleComponent = this.Entity.GetComponent(135), !0
+        return super.OnInit(), this.ActorComponent = this.Entity.CheckGetComponent(1), this.AttributeComponent = this.Entity.CheckGetComponent(185), this.TagComponent = this.Entity.CheckGetComponent(220), this.CueComponent = this.Entity.GetComponent(23), this.DeathComponent = this.Entity.GetComponent(17), this.TimeScaleComponent = this.Entity.GetComponent(135), !0
     }
     OnStart() {
         return this.BuffEffectManager?.Clear(), !0
@@ -107,18 +111,18 @@ let CharacterBuffComponent = CharacterBuffComponent_1 = class CharacterBuffCompo
             var t = e.EIs,
                 i = e.SIs;
             if (t)
-                for (const B of t) {
-                    var a = MathUtils_1.MathUtils.LongToNumber(B.b6n);
-                    for (let t = 0; t < B.GTs.length; t++) this.SetBuffEffectCd(a, t, B.GTs[t] * CommonDefine_1.MILLIONSECOND_PER_SECOND)
+                for (const l of t) {
+                    var a = MathUtils_1.MathUtils.LongToNumber(l.b6n);
+                    for (let t = 0; t < l.GTs.length; t++) this.SetBuffEffectCd(a, t, l.GTs[t] * CommonDefine_1.MILLIONSECOND_PER_SECOND)
                 }
             if (i)
-                for (const l of i) {
-                    var s = l,
+                for (const B of i) {
+                    var s = B,
                         n = MathUtils_1.MathUtils.LongToNumber(s.b6n ?? -1),
                         h = MathUtils_1.MathUtils.LongToNumber(s.Rjn),
                         u = s.cVn ?? ActiveBuffConfigs_1.INVALID_BUFF_HANDLE;
                     let t = 0;
-                    0 !== MathUtils_1.MathUtils.LongToNumber(s.Htp) && (t = MathUtils_1.MathUtils.LongToNumber(s.Htp)), this.AddBuffRemote(n, u, t, {
+                    0 !== MathUtils_1.MathUtils.LongToNumber(s.Z1p) && (t = MathUtils_1.MathUtils.LongToNumber(s.Z1p)), this.AddBuffRemote(n, u, t, {
                         Level: s.F6n,
                         InstigatorId: h,
                         ApplyType: s.xjn,
@@ -149,7 +153,7 @@ let CharacterBuffComponent = CharacterBuffComponent_1 = class CharacterBuffCompo
     OnClear() {
         this.TriggerMap.clear();
         for (const t of [...this.BuffContainer.values()]) t.Destroy();
-        return this.PauseLocks.clear(), super.OnClear(), !0
+        return this.PauseLocks.clear(), this.PauseRateLocks.clear(), super.OnClear(), !0
     }
     OnActivate() {
         for (const t of this.GetAllBuffs()) this.CreateGameplayCueByBuff(t);
@@ -186,7 +190,7 @@ let CharacterBuffComponent = CharacterBuffComponent_1 = class CharacterBuffCompo
     }
     RemoveBuffByTag(r, f = void 0) {
         var t;
-        void 0 !== r && (this.HasBuffAuthority() ? this.RemoveBuffByTagLocal(r, f) : ((t = Protocol_1.Aki.Protocol.Y3n.create()).bjn = [r], CombatMessage_1.CombatNet.Call(24311, this.Entity, t, t => {
+        void 0 !== r && (this.HasBuffAuthority() ? this.RemoveBuffByTagLocal(r, f) : ((t = Protocol_1.Aki.Protocol.Y3n.create()).bjn = [r], CombatMessage_1.CombatNet.Call(17628, this.Entity, t, t => {
             if (t?.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneEntityNotExist) {
                 var e = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(r);
                 for (const o of this.BuffContainer.values()) o.Config.GrantedTags?.some(t => GameplayTagUtils_1.GameplayTagUtils.IsChildTag(t, r)) && this.RemoveBuffInner(o.Handle, -1, !0, f ?? "移除tag " + e)
@@ -247,8 +251,8 @@ let CharacterBuffComponent = CharacterBuffComponent_1 = class CharacterBuffCompo
     OnBuffRemoved(t, e, o, r, f) {
         t && (CharacterBuffComponent_1.b__.Start(), this.BroadcastRemoveBuff(t, e, r, f, o), super.OnBuffRemoved(t, e, o, r, f), this.Vbr && this.DestroyGameplayCueByBuff(t), Info_1.Info.IsBuildDevelopmentOrDebug && (this.Entity.GetComponent(29)?.OnBuffRemoved(t), this.Entity.GetComponent(24)?.OnBuffRemoved(t)), CharacterBuffComponent_1.b__.Stop())
     }
-    OnBuffStackIncreased(t, e, o, r, f, i, a, s, n, h, u, C, c, _ = 0, B = 0) {
-        t && (CharacterBuffComponent_1.L__.Start(), super.OnBuffStackIncreased(t, e, o, r, f, i, a, s, n, h, u, C, c, _, B), this.BroadcastBuffStackChanged(t, e, o, !1, _, B, c, r), this.HasBuffAuthority() && u && this.ShareApplyBuffInner(t, i, a, t.MessageId, n, h), CharacterBuffComponent_1.L__.Stop())
+    OnBuffStackIncreased(t, e, o, r, f, i, a, s, n, h, u, C, c, _ = 0, l = 0) {
+        t && (CharacterBuffComponent_1.L__.Start(), super.OnBuffStackIncreased(t, e, o, r, f, i, a, s, n, h, u, C, c, _, l), this.BroadcastBuffStackChanged(t, e, o, !1, _, l, c, r), this.HasBuffAuthority() && u && this.ShareApplyBuffInner(t, i, a, t.MessageId, n, h), CharacterBuffComponent_1.L__.Stop())
     }
     OnBuffStackDecreased(t, e, o, r, f, i = 0) {
         t && (CharacterBuffComponent_1.A__.Start(), super.OnBuffStackDecreased(t, e, o, r, f, i), this.BroadcastBuffStackChanged(t, e, o, r, 0, i, f), CharacterBuffComponent_1.A__.Stop())
@@ -257,23 +261,23 @@ let CharacterBuffComponent = CharacterBuffComponent_1 = class CharacterBuffCompo
         CharacterBuffComponent_1.x__.Start(), t && t.IsActive() !== e && (this.BroadcastActivateBuff(t, e), super.OnBuffActiveChanged(t, e)), CharacterBuffComponent_1.x__.Stop()
     }
     BroadcastAddBuff(t, e, o, r, f) {
-        !t || t.Id < 0 || !this.NeedBroadcastBuff(t, r) || !t.IsInstantBuff() && t.Handle < 0 || ((r = Protocol_1.Aki.Protocol.ie_.create()).uVn = t.Handle, r.s5n = MathUtils_1.MathUtils.NumberToLong(t.Id), r.F6n = t.Level, t.InstigatorId && (r.Rjn = MathUtils_1.MathUtils.NumberToLong(t.InstigatorId)), r.xjn = e, r.x9n = f, r.n5n = t.GetRemainDuration(), r.wjn = t.ServerId, r.Bjn = t.StackCount, r.Htp = MathUtils_1.MathUtils.NumberToLong(0), void 0 !== t.GetConfigOverrideListenerId() && void 0 !== (e = t.Config.Id) && e !== t.Id && (r.Htp = MathUtils_1.MathUtils.NumberToLong(e)), CombatMessage_1.CombatNet.Send(23218, this.Entity, Protocol_1.Aki.Protocol.ie_.create(r), t.PreMessageId, t.MessageId, o))
+        !t || t.Id < 0 || !this.NeedBroadcastBuff(t, r) || !t.IsInstantBuff() && t.Handle < 0 || ((r = Protocol_1.Aki.Protocol.ie_.create()).uVn = t.Handle, r.s5n = MathUtils_1.MathUtils.NumberToLong(t.Id), r.F6n = t.Level, t.InstigatorId && (r.Rjn = MathUtils_1.MathUtils.NumberToLong(t.InstigatorId)), r.xjn = e, r.x9n = f, r.n5n = t.GetRemainDuration(), r.wjn = t.ServerId, r.Bjn = t.StackCount, r.Z1p = MathUtils_1.MathUtils.NumberToLong(0), void 0 !== t.GetConfigOverrideListenerId() && void 0 !== (e = t.Config.Id) && e !== t.Id && (r.Z1p = MathUtils_1.MathUtils.NumberToLong(e)), CombatMessage_1.CombatNet.Send(29439, this.Entity, Protocol_1.Aki.Protocol.ie_.create(r), t.PreMessageId, t.MessageId, o))
     }
     BroadcastActivateBuff(t, e) {
         var o;
-        CharacterBuffComponent_1.R__.Start(), !t || t.Id < 0 || !this.NeedBroadcastBuff(t) || ((o = Protocol_1.Aki.Protocol.pe_.create()).uVn = t.Handle, o.qjn = e, CombatMessage_1.CombatNet.Send(17978, this.Entity, o)), CharacterBuffComponent_1.R__.Stop()
+        CharacterBuffComponent_1.R__.Start(), !t || t.Id < 0 || !this.NeedBroadcastBuff(t) || ((o = Protocol_1.Aki.Protocol.pe_.create()).uVn = t.Handle, o.qjn = e, CombatMessage_1.CombatNet.Send(28202, this.Entity, o)), CharacterBuffComponent_1.R__.Stop()
     }
     BroadcastBuffStackChanged(t, e, o, r, f, i, a, s) {
         var n;
-        !t || t.Id < 0 || !this.NeedBroadcastBuff(t) || ((n = Protocol_1.Aki.Protocol.Re_.create()).cVn = t.Handle, n.Gjn = o, n.Ojn = r, n.Rjn = s ?? 0, n.$L1 = 1 === f, n.WL1 = 1 === i, 0 < (o = t.GetRemainDuration()) && (n.n5n = o), n.x9n = a ?? "", CombatMessage_1.CombatNet.Send(16898, this.Entity, n))
+        !t || t.Id < 0 || !this.NeedBroadcastBuff(t) || ((n = Protocol_1.Aki.Protocol.Re_.create()).cVn = t.Handle, n.Gjn = o, n.Ojn = r, n.Rjn = s ?? 0, n.$L1 = 1 === f, n.WL1 = 1 === i, 0 < (o = t.GetRemainDuration()) && (n.n5n = o), n.x9n = a ?? "", CombatMessage_1.CombatNet.Send(20056, this.Entity, n))
     }
     BroadcastRemoveBuff(t, e, o, r, f) {
         var i;
-        !t || t.Id < 0 || !this.NeedBroadcastBuff(t) || ((i = Protocol_1.Aki.Protocol.re_.create()).uVn = t.Handle, i.F4n = MathUtils_1.MathUtils.NumberToLong(this.CreatureDataId), i.Ojn = e, i.x9n = f ?? "", CombatMessage_1.CombatNet.Send(23896, this.Entity, i, r, void 0, o))
+        !t || t.Id < 0 || !this.NeedBroadcastBuff(t) || ((i = Protocol_1.Aki.Protocol.re_.create()).uVn = t.Handle, i.F4n = MathUtils_1.MathUtils.NumberToLong(this.CreatureDataId), i.Ojn = e, i.x9n = f ?? "", CombatMessage_1.CombatNet.Send(29211, this.Entity, i, r, void 0, o))
     }
     RemoveBuffOrder(o, r, f) {
         var t;
-        o <= 0 || (CharacterBuffController_1.default.GetBuffDefinition(o, f), (t = Protocol_1.Aki.Protocol.X3n.create()).s5n = MathUtils_1.MathUtils.NumberToLong(o), t.Bjn = r, t.x9n = f ?? "", this.WaitRemoveBuffResponse.set(o, (this.WaitRemoveBuffResponse.get(o) ?? 0) + 1), CombatMessage_1.CombatNet.Call(17976, this.Entity, t, t => {
+        o <= 0 || (CharacterBuffController_1.default.GetBuffDefinition(o, f), (t = Protocol_1.Aki.Protocol.X3n.create()).s5n = MathUtils_1.MathUtils.NumberToLong(o), t.Bjn = r, t.x9n = f ?? "", this.WaitRemoveBuffResponse.set(o, (this.WaitRemoveBuffResponse.get(o) ?? 0) + 1), CombatMessage_1.CombatNet.Call(20643, this.Entity, t, t => {
             var e = (this.WaitRemoveBuffResponse.get(o) ?? 0) - 1;
             e <= 0 ? this.WaitRemoveBuffResponse.delete(o) : this.WaitRemoveBuffResponse.set(o, e), t?.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneEntityNotExist && (e = this.GetBuffById(o)) && this.RemoveBuffInner(e.Handle, r, !0, f, void 0, !1)
         }))
@@ -291,16 +295,16 @@ let CharacterBuffComponent = CharacterBuffComponent_1 = class CharacterBuffCompo
         BulletMessageId: c = void 0
     }) {
         var t;
-        o <= 0 || (pendingAddBuff.has(o) && this.PendingAddBuff.set(o, Time_1.Time.Now), (t = Protocol_1.Aki.Protocol.Q3n.create()).s5n = MathUtils_1.MathUtils.NumberToLong(o), t.F6n = f, t.Bjn = i, t.Rjn = MathUtils_1.MathUtils.NumberToLong(r), t.xjn = a, t.n5n = n, t.wjn = h ?? 0, t.Pjn = u, t.x9n = C, c && (t.ZG1 = {
+        o <= 0 || (this.PendingAddBuff.set(o, Time_1.Time.Now), (t = Protocol_1.Aki.Protocol.Q3n.create()).s5n = MathUtils_1.MathUtils.NumberToLong(o), t.F6n = f, t.Bjn = i, t.Rjn = MathUtils_1.MathUtils.NumberToLong(r), t.xjn = a, t.n5n = n, t.wjn = h ?? 0, t.Pjn = u, t.x9n = C, c && (t.ZG1 = {
             JG1: MathUtils_1.MathUtils.BigIntToLong(c)
-        }), CombatMessage_1.CombatNet.Call(21263, this.Entity, t, t => {
+        }), CombatMessage_1.CombatNet.Call(26161, this.Entity, t, t => {
             var e;
-            pendingAddBuff.has(o) && this.PendingAddBuff.delete(o), t?.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneEntityNotExist && this.AddBuffInner(o, CharacterBuffController_1.default.GetBuffDefinition(o, C), r, f, i, a, s, void 0, n, void 0, h ?? 0, C, u, !1, !1, void 0, c), t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && r !== ActiveBuffConfigs_1.NULL_INSTIGATOR_ID && (t = ModelManager_1.ModelManager.CreatureModel.GetEntity(r)?.Entity, e = CharacterBuffController_1.default.GetBuffDefinition(o, C), t) && e && SceneTeamController_1.SceneTeamController.EmitAbilityEvent(t, 2, o, o, this.Entity, t, i && 0 < i ? i : e.DefaultStackCount, c)
+            this.PendingAddBuff.delete(o), t?.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneEntityNotExist && this.AddBuffInner(o, CharacterBuffController_1.default.GetBuffDefinition(o, C), r, f, i, a, s, void 0, n, void 0, h ?? 0, C, u, !1, !1, void 0, c), t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && r !== ActiveBuffConfigs_1.NULL_INSTIGATOR_ID && (t = ModelManager_1.ModelManager.CreatureModel.GetEntity(r)?.Entity, e = CharacterBuffController_1.default.GetBuffDefinition(o, C), t) && e && SceneTeamController_1.SceneTeamController.EmitAbilityEvent(t, 2, o, o, this.Entity, t, i && 0 < i ? i : e.DefaultStackCount, c)
         }, s))
     }
     RefreshBuffDurationOrder(t, e) {
         var o = Protocol_1.Aki.Protocol.GG1.create();
-        o.$As = t, CombatMessage_1.CombatNet.Send(18957, this.Entity, o)
+        o.$As = t, CombatMessage_1.CombatNet.Send(18507, this.Entity, o)
     }
     UpdateSysGrowBuff(t) {
         CharacterBuffComponent_1.Kbr.Start(), 0 <= this.Hbr && this.RemoveBuffByHandleLocal(this.Hbr, -1, "更新系统成长值");
@@ -336,7 +340,7 @@ let CharacterBuffComponent = CharacterBuffComponent_1 = class CharacterBuffCompo
     SetBuffEffectCd(t, e, o) {
         super.SetBuffEffectCd(t, e, o);
         t = this.GetBuffById(t)?.Handle ?? ActiveBuffConfigs_1.INVALID_BUFF_HANDLE;
-        this.HasBuffAuthority() && t !== ActiveBuffConfigs_1.INVALID_BUFF_HANDLE && o > NO_BROADCAST_CD_THRESHOLD && ((o = Protocol_1.Aki.Protocol.Ge_.create()).cVn = t, o.c5n = e, CombatMessage_1.CombatNet.Send(16133, this.Entity, o))
+        this.HasBuffAuthority() && t !== ActiveBuffConfigs_1.INVALID_BUFF_HANDLE && o > NO_BROADCAST_CD_THRESHOLD && ((o = Protocol_1.Aki.Protocol.Ge_.create()).cVn = t, o.c5n = e, CombatMessage_1.CombatNet.Send(22201, this.Entity, o))
     }
     GetDebugBuffString(t = "") {
         let o = "";

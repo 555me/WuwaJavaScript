@@ -22,9 +22,6 @@ class PinballCreature {
     get SummonBuffId() {
         return this.summonbuffid()
     }
-    get SummonLifeInherit() {
-        return this.summonlifeinherit()
-    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -60,10 +57,6 @@ class PinballCreature {
     }
     summonbuffid() {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? this.J7.readInt32(this.z7 + t) : 0
-    }
-    summonlifeinherit() {
-        var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

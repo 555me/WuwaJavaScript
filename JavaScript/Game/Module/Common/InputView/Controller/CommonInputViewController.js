@@ -136,6 +136,23 @@ class CommonInputViewController extends UiControllerBase_1.UiControllerBase {
         };
         UiManager_1.UiManager.OpenView("PhantomManageConfigRenameInputView", e)
     }
+    static OpenMotorcycleDiyNameInputView(t, e = "") {
+        e = {
+            TitleTextArgs: new LguiUtil_1.TableTextArgNew("DIYProjectEditName"),
+            ConfirmFunc: async e => {
+                e = await t(e);
+                return UiManager_1.UiManager.CloseView("MotorcycleDiyNameInputView"), e
+            },
+            DefaultText: MultiTextLang_1.configMultiTextLang.GetLocalTextNew("DIYProjectDefaultName") ?? "",
+            InputText: e,
+            IsCheckNone: !0,
+            NeedFunctionButton: !1,
+            BottomTipsText: "",
+            BottomTipsColor: "000000",
+            NeedCheckBlank: !0
+        };
+        UiManager_1.UiManager.OpenView("MotorcycleDiyNameInputView", e)
+    }
 }
 exports.CommonInputViewController = CommonInputViewController;
 //# sourceMappingURL=CommonInputViewController.js.map

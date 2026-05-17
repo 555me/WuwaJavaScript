@@ -7,12 +7,12 @@ const Log_1 = require("../../../../Core/Common/Log"),
     CharacterBuffController_1 = require("../../../NewWorld/Character/Common/Component/Abilities/CharacterBuffController"),
     GameplayCueController_1 = require("../../../NewWorld/Character/Common/Component/Abilities/GameplayCueSFX/Controller/GameplayCueController"),
     BuffItemInfo_1 = require("../BuffItemInfo"),
-    BuffItem_1 = require("./BuffItem"),
+    BuffItemPool_1 = require("./BuffItemPool"),
     MAX_ITEM_COUNT = 6,
     TICK_INTERVAL_FRAME_AT_MORE = 2;
 class BuffItemSimpleContainer {
     constructor() {
-        this.dkn = [], this.gkn = new Map, this.fkn = [], this._nt = [], this.unt = [], this.pkn = void 0, this.aa = 0, this.rJl = !1, this.PGl = 0
+        this.dkn = [], this.gkn = new Map, this.fkn = [], this._nt = [], this.nQp = new BuffItemPool_1.BuffItemPool, this.pkn = void 0, this.aa = 0, this.rJl = !1, this.PGl = 0
     }
     Init(t, e = MAX_ITEM_COUNT, i = !1) {
         this.pkn = t, this.aa = e, this.rJl = i
@@ -21,14 +21,14 @@ class BuffItemSimpleContainer {
         var t = Time_1.Time.Frame;
         if (!(t < this.PGl)) {
             this.dkn.length > MAX_ITEM_COUNT && (this.PGl = t + TICK_INTERVAL_FRAME_AT_MORE);
-            for (const s of this.dkn) {
-                var i = s.BuffItem;
+            for (const f of this.dkn) {
+                var i = f.BuffItem;
                 if (!i) break;
                 i.Tick(e)
             }
             for (let t = this._nt.length - 1; 0 <= t; t--) {
                 var r = this._nt[t];
-                r.TickHiding(e) || (this._nt.splice(t, 1), r.GetRootItem().SetHierarchyIndex(this.dkn.length + this._nt.length), this.unt.push(r))
+                r.TickHiding(e) || (this._nt.splice(t, 1), r.GetRootItem().SetHierarchyIndex(this.dkn.length + this._nt.length), this.nQp.RecycleBuffItem(r))
             }
         }
     }
@@ -46,10 +46,10 @@ class BuffItemSimpleContainer {
     }
     AddBuffByCue(e, i, r = !1) {
         if (this.oJl(e)) {
-            var s = e.Id;
-            let t = this.gkn.get(s);
+            var f = e.Id;
+            let t = this.gkn.get(f);
             if (t) return t.BuffHandleSet.has(i) ? void 0 : void t.BuffHandleSet.add(i);
-            (t = this.Mkn(e)).BuffHandleSet.add(i), this.gkn.set(s, t), this.Ekn(t, r)
+            (t = this.Mkn(e)).BuffHandleSet.add(i), this.gkn.set(f, t), this.Ekn(t, r)
         }
     }
     oJl(t) {
@@ -77,7 +77,7 @@ class BuffItemSimpleContainer {
     }
     Ekn(t, e = !1) {
         var i = this.Tkn(t);
-        i < this.aa && (this.dkn.length > this.aa && this.DeactivateBuffItem(this.dkn[this.aa], !1), t.BuffItem = this.cst(), this.mst(t, i, e))
+        i < this.aa && (this.dkn.length > this.aa && this.DeactivateBuffItem(this.dkn[this.aa], !1), t.BuffItem = this.cst(t.BuffCueConfig), this.mst(t, i, e))
     }
     Tkn(e) {
         var i = this.dkn.length;
@@ -89,26 +89,24 @@ class BuffItemSimpleContainer {
     }
     ykn(t, e = !1) {
         var i = this.dkn.indexOf(t);
-        i < 0 || (this.dkn.splice(i, 1), i < this.aa && (this.DeactivateBuffItem(t, e), this.dkn.length >= this.aa) && ((i = this.dkn[this.aa - 1]).BuffItem && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "有残留的buffItem引用", ["cueId", i.BuffCueConfig?.Id]), i.BuffItem = this.cst(), this.mst(i, this.aa - 1, !1)), this.Ikn(t))
+        i < 0 || (this.dkn.splice(i, 1), i < this.aa && (this.DeactivateBuffItem(t, e), this.dkn.length >= this.aa) && ((i = this.dkn[this.aa - 1]).BuffItem && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "有残留的buffItem引用", ["cueId", i.BuffCueConfig?.Id]), i.BuffItem = this.cst(i.BuffCueConfig), this.mst(i, this.aa - 1, !1)), this.Ikn(t))
     }
-    cst() {
-        return 0 < this.unt.length ? this.unt.pop() : new BuffItem_1.BuffItem(this.pkn)
+    cst(t) {
+        return this.nQp.GetBuffItem(this.pkn, t)
     }
     mst(t, e, i = !1) {
         var r = t.BuffItem;
-        r.Activate(t.BuffCueConfig, t.SingleBuff, i), e <= 0 ? r.GetRootItem().SetHierarchyIndex(0) : (t = this.dkn[e - 1].BuffItem) ? r.GetRootItem().SetHierarchyIndex(t.GetRootItem().GetHierarchyIndex() + 1) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "要插入的buff图标前面的buff没有buffItem")
+        r.Activate(t.BuffCueConfig, t.SingleBuff, i, 0), e <= 0 ? r.GetRootItem().SetHierarchyIndex(0) : (t = this.dkn[e - 1].BuffItem) ? r.GetRootItem().SetHierarchyIndex(t.GetRootItem().GetHierarchyIndex() + 1) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "要插入的buff图标前面的buff没有buffItem")
     }
     DeactivateBuffItem(t, e = !1) {
         var i = t.BuffItem;
-        i && (t.BuffItem = void 0, (e ? (i.DeactivateWithCloseAnim(), this._nt) : (i.Deactivate(), i.GetRootItem().SetHierarchyIndex(this.dkn.length + this._nt.length), this.unt)).push(i))
+        i && (t.BuffItem = void 0, e ? (i.DeactivateWithCloseAnim(), this._nt.push(i)) : (i.Deactivate(), i.GetRootItem().SetHierarchyIndex(this.dkn.length + this._nt.length), this.nQp.RecycleBuffItem(i)))
     }
     ClearAll() {
         for (const t of this.dkn) t.BuffItem?.DestroyCompatible();
         this.dkn.length = 0, this.gkn.clear(), this.fkn.length = 0;
         for (const e of this._nt) e.Deactivate(), e.DestroyCompatible();
-        this._nt.length = 0;
-        for (const i of this.unt) i.DestroyCompatible();
-        this.unt.length = 0, this.PGl = 0
+        this._nt.length = 0, this.nQp.Clear(), this.PGl = 0
     }
 }
 exports.BuffItemSimpleContainer = BuffItemSimpleContainer;

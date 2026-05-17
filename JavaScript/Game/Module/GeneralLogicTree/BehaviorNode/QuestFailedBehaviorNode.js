@@ -107,7 +107,7 @@ class RangeFailedEffectRangeEntitiesHandler extends RangeFailedEffectHandler {
 }
 class RangeFailedEffectFixedPointHandler extends RangeFailedEffectHandler {
     static TN1(e) {
-        return void 0 !== e.IsValid() && void 0 !== e.RangeFailedEffectCenterPos && 0 < e.RangeFailedEffectRadius
+        return e.IsValid() && void 0 !== e.RangeFailedEffectCenterPos && 0 < e.RangeFailedEffectRadius
     }
     CanHandle(e) {
         return RangeFailedEffectFixedPointHandler.TN1(e)
@@ -130,14 +130,14 @@ class QuestFailedBehaviorNode extends BehaviorNodeBase_1.BehaviorNodeBase {
                 C9n: MathUtils_1.MathUtils.BigIntToLong(this.TreeIncId),
                 b5n: this.NodeId,
                 g9n: e
-            }), Net_1.Net.Call(19367, t, e => {
+            }), Net_1.Net.Call(19866, t, e => {
                 switch (e.BEs) {
                     case Protocol_1.Aki.Protocol.Q4n.KRs:
                     case Protocol_1.Aki.Protocol.Q4n.Proto_ErrNotInSneak:
                     case Protocol_1.Aki.Protocol.Q4n.Proto_ErrBehaviorTreeNotFound:
                         break;
                     default:
-                        ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 24258)
+                        ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 17878)
                 }
             }))
         }, this.vYe = e => {
@@ -152,8 +152,8 @@ class QuestFailedBehaviorNode extends BehaviorNodeBase_1.BehaviorNodeBase {
                     C9n: MathUtils_1.MathUtils.BigIntToLong(this.TreeIncId),
                     b5n: this.NodeId
                 });
-            Net_1.Net.Call(16796, e, e => {
-                e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 19484)
+            Net_1.Net.Call(19033, e, e => {
+                e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 24652)
             })
         }, this.NodeType = "QuestFailed"
     }
@@ -181,18 +181,18 @@ class QuestFailedBehaviorNode extends BehaviorNodeBase_1.BehaviorNodeBase {
     }
     G$t() {
         var e;
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), this.B$t(!0), this.A$t = !0, Net_1.Net.Register(28810, e => {
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), this.B$t(!0), this.A$t = !0, Net_1.Net.Register(20352, e => {
             e = Number(MathUtils_1.MathUtils.LongToBigInt(e.dps));
             this.R$t = 0 !== e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSneakFoundChange, this.R$t, e)
         }), this.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeInvalid && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SneakStart), e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeOwnerId(this.TreeIncId), e = Protocol_1.Aki.Protocol.LJn.create({
             d9n: e,
             C9n: MathUtils_1.MathUtils.BigIntToLong(this.TreeIncId)
-        }), Net_1.Net.Call(26944, e, e => {
-            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 22997)
+        }), Net_1.Net.Call(15202, e, e => {
+            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 22246)
         }))
     }
     O$t() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SneakEnd), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), this.A$t && (Net_1.Net.UnRegister(28810), this.A$t = !1)
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SneakEnd), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), this.A$t && (Net_1.Net.UnRegister(20352), this.A$t = !1)
     }
     N$t() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnStalkFound, this.vYe)

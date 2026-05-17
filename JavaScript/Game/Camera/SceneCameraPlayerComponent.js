@@ -1,11 +1,11 @@
 "use strict";
 var __decorate = this && this.__decorate || function(e, t, r, o) {
-    var i, n = arguments.length,
-        a = n < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, r) : o;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(e, t, r, o);
+    var i, a = arguments.length,
+        n = a < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, r) : o;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(e, t, r, o);
     else
-        for (var l = e.length - 1; 0 <= l; l--)(i = e[l]) && (a = (n < 3 ? i(a) : 3 < n ? i(t, r, a) : i(t, r)) || a);
-    return 3 < n && a && Object.defineProperty(t, r, a), a
+        for (var l = e.length - 1; 0 <= l; l--)(i = e[l]) && (n = (a < 3 ? i(n) : 3 < a ? i(t, r, n) : i(t, r)) || n);
+    return 3 < a && n && Object.defineProperty(t, r, n), n
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
@@ -15,16 +15,17 @@ const UE = require("ue"),
     RegisterComponent_1 = require("../../Core/Entity/RegisterComponent"),
     GlobalData_1 = require("../GlobalData"),
     ControllerHolder_1 = require("../Manager/ControllerHolder"),
-    ModelManager_1 = require("../Manager/ModelManager");
+    ModelManager_1 = require("../Manager/ModelManager"),
+    MathUtils_1 = require("../../Core/Utils/MathUtils");
 let SceneCameraPlayerComponent = class SceneCameraPlayerComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.ZPr = void 0, this.fxr = void 0
+        super(...arguments), this.ZPr = void 0, this.w0p = void 0, this.fxr = void 0
     }
     OnStart() {
-        return this.ZPr = this.Entity.GetComponent(7), this.fxr = new Array, this.ZPr.Valid
+        return this.ZPr = this.Entity.GetComponent(7), this.w0p = this.Entity.GetComponent(365), this.fxr = new Array, this.ZPr.Valid
     }
     OnEnd() {
-        return this.ZPr = void 0, !(this.fxr = void 0)
+        return this.ZPr = void 0, this.w0p = void 0, !(this.fxr = void 0)
     }
     ExitCameraMode(e = () => {}, t, r) {
         ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(3, r && 1 === r ? 0 : t ? t.FadeOut : 1, 0, 0, e) || e()
@@ -35,8 +36,8 @@ let SceneCameraPlayerComponent = class SceneCameraPlayerComponent extends Entity
     EnterSceneSubCamera(e) {
         e === this.ZPr.CurSceneSubCamera && this.ZPr.UpdateViewTarget()
     }
-    EnterFixSceneSubCamera(e, t, r, o, i, n, a, l = 0, s = 0, h = 0, d = 0, C = !1, _ = void 0) {
-        ModelManager_1.ModelManager.PlotModel.IsInHighLevelPlot() || (ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.SetIsDitherEffectEnable(!1), (n = this.ZPr.GetUnBoundSceneCamera(n)).FadeIn = o, n.FadeInFunc = l, n.FadeInExp = s, n.FadeOut = i, n.FadeOutFunc = h, n.FadeOutExp = d, n.Camera.GetCineCameraComponent().SetFieldOfView(r), n.Camera.CameraComponent.bConstrainAspectRatio = !1, n.IsCameraAberrationEnable = C, n.CameraAberrationView = _, n.Camera.D_K2_SetActorTransform(new UE.TransformDouble(t.ToUeRotator(), e.ToUeVector(), new UE.VectorDouble(1, 1, 1)), !1, void 0, !0), this.fxr.push(n), 3 === ModelManager_1.ModelManager.CameraModel.CameraMode ? this.EnterSceneSubCamera(n) : (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Shadow.EnableCSMStable 0"), ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(3, o, l, s, a), this.ZPr?.EnableExtraCameraAction()))
+    EnterFixSceneSubCamera(e, t, r, o, i, a, n, l = 0, s = 0, h = 0, d = 0, C = !1, _ = void 0, u = !1, c = void 0) {
+        ModelManager_1.ModelManager.PlotModel.IsInHighLevelPlot() || (ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.SetIsDitherEffectEnable(!1), (a = this.ZPr.GetUnBoundSceneCamera(a)).FadeIn = o, a.FadeInFunc = l, a.FadeInExp = s, a.FadeOut = i, a.FadeOutFunc = h, a.FadeOutExp = d, a.Camera.GetCineCameraComponent().SetFieldOfView(r), a.Camera.CameraComponent.bConstrainAspectRatio = !1, a.IsCameraAberrationEnable = C, a.CameraAberrationView = _, a.StartRotation = t, a.CanAcceptInput = u, a.FixInputData = c, a.Camera.D_K2_SetActorTransform(new UE.TransformDouble(t.ToUeRotator(), e.ToUeVector(), new UE.VectorDouble(1, 1, 1)), !1, void 0, !0), this.fxr.push(a), 3 === ModelManager_1.ModelManager.CameraModel.CameraMode ? this.EnterSceneSubCamera(a) : (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Shadow.EnableCSMStable 0"), ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(3, o, l, s, n), this.ZPr?.EnableExtraCameraAction()))
     }
     ExitFixSceneSubCamera(e = void 0, t = !0) {
         var r = () => {
@@ -61,6 +62,12 @@ let SceneCameraPlayerComponent = class SceneCameraPlayerComponent extends Entity
     }
     IsDefaultSubCameraValid() {
         return this.ZPr?.DefaultSceneSubCamera?.Camera?.IsValid() ?? !1
+    }
+    SetCameraFov(e, t, r) {
+        this.ZPr.CurSceneSubCamera && (t = Math.max(t, Math.min(r, e)), this.ZPr.CurSceneSubCamera.Camera.GetCineCameraComponent().SetFieldOfView(t))
+    }
+    SetCameraLookAtPosition(e, t = 1) {
+        this.w0p.SetLookAtTarget(e, t * MathUtils_1.MathUtils.SecondToMillisecond)
     }
 };
 SceneCameraPlayerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(8)], SceneCameraPlayerComponent), exports.SceneCameraPlayerComponent = SceneCameraPlayerComponent;

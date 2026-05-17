@@ -14,10 +14,10 @@ class DailyActivityController extends UiControllerBase_1.UiControllerBase {
         return !0
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(22354, DailyActivityController.Ukt), Net_1.Net.Register(21655, DailyActivityController.Akt), Net_1.Net.Register(17181, DailyActivityController.Pkt)
+        Net_1.Net.Register(25648, DailyActivityController.Ukt), Net_1.Net.Register(27748, DailyActivityController.Akt), Net_1.Net.Register(26861, DailyActivityController.Pkt)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(22354), Net_1.Net.UnRegister(21655), Net_1.Net.UnRegister(17181)
+        Net_1.Net.UnRegister(25648), Net_1.Net.UnRegister(27748), Net_1.Net.UnRegister(26861)
     }
     static OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLoadingNetDataDone, this.xkt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CrossDay, this._Mo)
@@ -27,22 +27,23 @@ class DailyActivityController extends UiControllerBase_1.UiControllerBase {
     }
     static async RequestDailyActivityData() {
         var e = Protocol_1.Aki.Protocol.tss.create(),
-            e = await Net_1.Net.CallAsync(19370, e);
+            e = await Net_1.Net.CallAsync(19777, e);
         return !!e && (ModelManager_1.ModelManager.DailyActivityModel.RefreshDailyActivityData(e.Bxs), !0)
     }
     static async RequestDailyActivityTaskRewardAsync(e) {
         var t = Protocol_1.Aki.Protocol.sss.create(),
-            e = (t.B6n = e, await Net_1.Net.CallAsync(21411, t));
+            e = (t.B6n = e, await Net_1.Net.CallAsync(19392, t));
         if (e) {
             if (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) return !0;
-            ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20454)
+            ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25004)
         }
         return !1
     }
-    static RequestDailyActivityReward(e, t) {
-        var r = Protocol_1.Aki.Protocol.hss.create();
-        r.BVn = e, Net_1.Net.Call(27483, r, e => {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.DailyActivityModel.RefreshActivityInfo(e.BVn), t?.()) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16676))
+    static RequestDailyActivityReward(e, r) {
+        var t = Protocol_1.Aki.Protocol.hss.create();
+        t.BVn = e, Net_1.Net.Call(15750, t, e => {
+            var t;
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ((t = ModelManager_1.ModelManager.DailyActivityModel).ShowRewardList && (ControllerHolder_1.ControllerHolder.ItemRewardController.OpenCommonRewardView(1009, t.ShowRewardList, r), t.ShowRewardList = void 0), t.RefreshActivityInfo(e.BVn)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24503))
         })
     }
 }(exports.DailyActivityController = DailyActivityController).xkt = () => {

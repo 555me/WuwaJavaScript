@@ -70,22 +70,22 @@ class PlotConfig {
     SetMode(t, e = !1) {
         switch (this.SkipHiddenBlackScreenAtEnd = t.DisableAutoFadeOut, this.IsGmPlayPlotOnce && (this.IsGmPlayPlotOnce = !1, this.SkipHiddenBlackScreenAtEnd = !1), t.Mode) {
             case "LevelA":
-                this.cMC(t);
+                this.oRC(t);
                 break;
             case "LevelB":
-                this.dMC(t);
+                this.nRC(t);
                 break;
             case "LevelC":
             case "Avg":
-                this.mMC(t, e);
+                this.sRC(t, e);
                 break;
             case "LevelD":
-                this.gMC(t);
+                this.aRC(t);
                 break;
             case "Prompt":
-                this.fMC(t)
+                this.hRC(t)
         }
-        if (this.CMC(t), t.SubtitleStyle) switch (this.SubtitleStyleType = t.SubtitleStyle.Type, t.SubtitleStyle.Type) {
+        if (this.lRC(t), t.SubtitleStyle) switch (this.SubtitleStyleType = t.SubtitleStyle.Type, t.SubtitleStyle.Type) {
             case IAction_1.ESubtitleStyle.LevelA:
                 this.SubtitleLevel = "LevelA";
                 break;
@@ -109,22 +109,22 @@ class PlotConfig {
                 return
         }
     }
-    CMC(t) {
+    lRC(t) {
         this.PlotViewName = this.GetPlotViewNameByMode(t)
     }
-    cMC(t) {
+    oRC(t) {
         this.CameraMode = 0, this.CanInteractive = !1, this.CanSkip = CAN_SKIP && !t.NoSkip || this.CanSkipDebug, this.DisableInput = !0, this.CanPause = !1, this.PlotLevel = "LevelA", this.IsAutoPlay = !0, this.ShouldSwitchMainRole = !1, this.PauseTime = !0, this.SkipTalkWhenFighting = !1, PlotController_1.PlotController.TogglePlotProtect(!0), PlotController_1.PlotController.EnableViewControl(!1)
     }
-    dMC(t) {
+    nRC(t) {
         this.CameraMode = 0, this.CanInteractive = !0, this.CanSkip = CAN_SKIP && !t.NoSkip || this.CanSkipDebug, this.DisableInput = !0, this.CanPause = !0, this.IsAutoPlay = this.IsAutoPlayCache, this.PlotLevel = "LevelB", this.ShouldSwitchMainRole = !1, this.PauseTime = !0, this.SkipTalkWhenFighting = !1, PlotController_1.PlotController.TogglePlotProtect(!0), PlotController_1.PlotController.EnableViewControl(!1)
     }
-    mMC(t, e = !1) {
+    sRC(t, e = !1) {
         void 0 === t.UseFlowCamera ? this.CameraMode = 2 : this.CameraMode = t.UseFlowCamera ? 2 : 1, this.CanInteractive = !0, this.CanSkip = CAN_SKIP && !t.NoSkip || this.CanSkipDebug, this.DisableInput = !0, this.CanPause = !e, this.IsAutoPlay = this.IsAutoPlayCache, this.PlotLevel = "LevelC", this.ShouldSwitchMainRole = t.IsSwitchMainRole, this.PauseTime = !e, this.SkipTalkWhenFighting = !1, this.ActivityGamePlayPlotConfig = t.SystemGameDialogConfigId, PlotController_1.PlotController.TogglePlotProtect(!0), PlotController_1.PlotController.EnableViewControl(ControllerHolder_1.ControllerHolder.FlowController.CheckViewControlBeginForC()), PlotController_1.PlotController.HideSummonedEntity()
     }
-    gMC(t) {
+    aRC(t) {
         this.CameraMode = 1, this.CanInteractive = !1, this.CanSkip = !1, this.DisableInput = !1, this.CanPause = !1, this.IsAutoPlay = !0, this.ShouldSwitchMainRole = !1, this.PlotLevel = "LevelD", this.PauseTime = !1, this.SkipTalkWhenFighting = t.Interruptible, this.SkipHiddenBlackScreenAtEnd = !0, PlotController_1.PlotController.EnableViewControl(!1)
     }
-    fMC(t) {
+    hRC(t) {
         this.CameraMode = 1, this.CanInteractive = !1, this.CanSkip = !1, this.DisableInput = !1, this.CanPause = !1, this.IsAutoPlay = this.IsAutoPlayCache, this.PlotLevel = "Prompt", this.PauseTime = !1, this.SkipTalkWhenFighting = t.Interruptible, this.SkipHiddenBlackScreenAtEnd = !0, PlotController_1.PlotController.EnableViewControl(!1)
     }
 }
@@ -137,15 +137,15 @@ class PlotModel extends ModelBase_1.ModelBase {
             ["LevelC", 3],
             ["LevelD", 4],
             ["Prompt", 5]
-        ]), this.PlotAspectTransformView = void 0, this.HasEnterMovieMode = !1, this.HasLoadEventType = !1, this.y6C = !0, this.SeamlessLockState = !1, this.AnsPreloadMark = !1, this.OnShowCenterTextFinished = () => {
+        ]), this.PlotAspectTransformView = void 0, this.HasEnterMovieMode = !1, this.HasLoadEventType = !1, this.o$C = !0, this.SeamlessLockState = !1, this.AnsPreloadMark = !1, this.OnShowCenterTextFinished = () => {
             this.PlayFlow = void 0, ModelManager_1.ModelManager.TeleportModel.TeleportContext?.CgTeleportCompleted && (ModelManager_1.ModelManager.TeleportModel.TeleportContext.CgTeleportCompleted.SetResult(!0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Teleport", 45, "ModelManager.TeleportModel!.CgTeleportCompleted!.SetResult(true)")
         }
     }
     get ShouldShowDebugInfoOnView() {
-        return this.y6C && !Info_1.Info.IsBuildShipping
+        return this.o$C && !Info_1.Info.IsBuildShipping
     }
     set ShouldShowDebugInfoOnView(t) {
-        this.y6C = t
+        this.o$C = t
     }
     OnInit() {
         return this.PlotConfig.IsAutoPlay = !0, this.IsInPlot = !1, this.IsInInteraction = !1, this.IsBackInteractionAfterFlow = !1, this.kYi = !1, this.SeamlessLockState = !1, this.AnsPreloadMark = !1, this.PlotGlobalConfig.Init(), this.PlotWeather.Init(), this.ResetAudioState(), this.ShouldShowDebugInfoOnView = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.ShowPlotDebugInfo, !1) ?? !1, !0
@@ -253,7 +253,7 @@ class PlotModel extends ModelBase_1.ModelBase {
     }
     HYi() {
         var t, e;
-        "LevelD" !== this.PlotConfig.PlotLevel && "Prompt" !== this.PlotConfig.PlotLevel && Global_1.Global.BaseCharacter && (t = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(45), (e = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(329)) && (e.CanSkillInterrupt = !1), t?.Valid && t.StopAllSkills("PlotModel.StopMainCharacterSkill"), e) && (e.CanSkillInterrupt = !0)
+        "LevelD" !== this.PlotConfig.PlotLevel && "Prompt" !== this.PlotConfig.PlotLevel && Global_1.Global.BaseCharacter && (t = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(45), (e = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(330)) && (e.CanSkillInterrupt = !1), t?.Valid && t.StopAllSkills("PlotModel.StopMainCharacterSkill"), e) && (e.CanSkillInterrupt = !0)
     }
     KYi() {
         InputDistributeController_1.InputDistributeController.RefreshInputTag()

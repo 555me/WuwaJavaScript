@@ -52,7 +52,7 @@ let CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = class Charac
         return this.msn || (this.msn = ResourceSystem_1.ResourceSystem.GetLoadedAsset(this.DaPath, UE.Object)), this.msn
     }
     OnStart() {
-        return super.OnStart(), (0, RegisterComponent_1.isComponentInstance)(this.ActorComp, 3) && (this.isn = this.ActorComp), this.Gce = this.Entity.GetComponent(191), this.oRe = this.Entity.GetComponent(190), this.rJo = this.Entity.GetComponent(188), this.osn = this.Entity.GetComponent(186), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), !0
+        return super.OnStart(), (0, RegisterComponent_1.isComponentInstance)(this.ActorComp, 3) && (this.isn = this.ActorComp), this.Gce = this.Entity.GetComponent(191), this.oRe = this.Entity.GetComponent(190), this.rJo = this.Entity.GetComponent(188), this.osn = this.Entity.GetComponent(185), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), !0
     }
     OnEnd() {
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), super.OnEnd()

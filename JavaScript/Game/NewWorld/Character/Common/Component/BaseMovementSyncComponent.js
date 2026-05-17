@@ -61,7 +61,7 @@ let BaseMovementSyncComponent = BaseMovementSyncComponent_1 = class BaseMovement
             this.CustomPreTickInternal(t)
         }, this.CustomAfterTick = t => {
             this.CustomAfterTickInternal(t)
-        }, this.q0p = 0, this.ZHr = new Deque_1.Deque, this.TmpLocation = Vector_1.Vector.Create(), this.TmpLocation2 = Vector_1.Vector.Create(), this.TmpRotation = Rotator_1.Rotator.Create()
+        }, this.ZHr = new Deque_1.Deque, this.TmpLocation = Vector_1.Vector.Create(), this.TmpLocation2 = Vector_1.Vector.Create(), this.TmpRotation = Rotator_1.Rotator.Create()
     }
     DefaultEnableMovementSync() {
         return !1
@@ -142,23 +142,12 @@ let BaseMovementSyncComponent = BaseMovementSyncComponent_1 = class BaseMovement
             new ReplaySample(s, ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), Time_1.Time.NowSeconds).J8n = Time_1.Time.NowSeconds, this.PendingMoveInfos.push(s), (Time_1.Time.NowSeconds >= this.PendingTime + BaseMovementSyncComponent_1.PendingMoveCacheTime || !t) && (ModelManager_1.ModelManager.CombatMessageModel.NeedPushMove = !0)
         }
     }
-    UpdateForcePushFlag(t) {
-        if (ModelManager_1.ModelManager.GameModeModel.IsMulti && this.ActorComp && this.ActorComp.IsAutonomousProxy)
-            for (const e of t.WRs)
-                for (const i of e.iVn) {
-                    if (1 !== this.q0p && 1 === i.qWn) {
-                        e.L0p = !0, this.q0p = 1;
-                        break
-                    }
-                    this.q0p = i.qWn
-                }
-    }
     CollectSampleAndSend(t = !1) {
         var e = this.GetCurrentMoveSample();
-        this.PendingMoveInfos.push(e), t ? ((e = Protocol_1.Aki.Protocol.Yus.create()).uhh = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), e.WRs.push(this.CollectPendingMoveInfos()), this.UpdateForcePushFlag(e), Net_1.Net.Send(29957, e), Info_1.Info.IsBuildDevelopmentOrDebug && (t = {
+        this.PendingMoveInfos.push(e), t ? ((e = Protocol_1.Aki.Protocol.Yus.create()).uhh = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), e.WRs.push(this.CollectPendingMoveInfos()), Net_1.Net.Send(18891, e), Info_1.Info.IsBuildDevelopmentOrDebug && (t = {
             scene_id: ModelManager_1.ModelManager.CreatureModel.GetSceneId(),
             instance_id: ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
-            msg_id: 29957,
+            msg_id: 18891,
             immediately: !0,
             sub_count: e.WRs.length,
             is_multi: ModelManager_1.ModelManager.GameModeModel.IsMulti,
@@ -176,10 +165,10 @@ let BaseMovementSyncComponent = BaseMovementSyncComponent_1 = class BaseMovement
             const e = this.GetCurrentMoveSample();
             this.PendingMoveInfos.push(e);
             var t = Protocol_1.Aki.Protocol.zus.create();
-            t.uhh = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), t.WRs.push(this.CollectPendingMoveInfos()), Net_1.Net.Send(28008, t), Info_1.Info.IsBuildDevelopmentOrDebug && (t = {
+            t.uhh = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), t.WRs.push(this.CollectPendingMoveInfos()), Net_1.Net.Send(29961, t), Info_1.Info.IsBuildDevelopmentOrDebug && (t = {
                 scene_id: ModelManager_1.ModelManager.CreatureModel.GetSceneId(),
                 instance_id: ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
-                msg_id: 28008,
+                msg_id: 29961,
                 immediately: !0,
                 is_multi: ModelManager_1.ModelManager.GameModeModel.IsMulti,
                 ed: IS_WITH_EDITOR,

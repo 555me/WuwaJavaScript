@@ -35,10 +35,10 @@ class AdviceController extends ControllerBase_1.ControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGetFriendInitData, AdviceController.RequestAdviceData), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemUse, this.e9e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OriginWorldLevelUp, AdviceController.t9e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerLevelChanged, this.x2e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CrossDay, this._Mo)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(28934, AdviceController.i9e), Net_1.Net.Register(19550, AdviceController.o9e), Net_1.Net.Register(24728, AdviceController.r9e), Net_1.Net.Register(27494, AdviceController.n9e)
+        Net_1.Net.Register(16802, AdviceController.i9e), Net_1.Net.Register(22836, AdviceController.o9e), Net_1.Net.Register(25284, AdviceController.r9e), Net_1.Net.Register(16364, AdviceController.n9e)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(28934), Net_1.Net.UnRegister(19550), Net_1.Net.UnRegister(27494), Net_1.Net.UnRegister(24728)
+        Net_1.Net.UnRegister(16802), Net_1.Net.UnRegister(22836), Net_1.Net.UnRegister(16364), Net_1.Net.UnRegister(25284)
     }
     static OpenAdviceConjunctionSelectView() {
         var e = ModelManager_1.ModelManager.AdviceModel;
@@ -107,34 +107,34 @@ class AdviceController extends ControllerBase_1.ControllerBase {
             Roll: r.Roll
         }, n.u8n = new Array, t.forEach(e => {
             n.u8n.push(e.ConvertToPb())
-        }), Net_1.Net.Call(22693, n, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24191) : (o && o(), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("HasPublishAdvice"), ModelManager_1.ModelManager.AdviceModel.PhraseAdviceCreateData(e))
+        }), Net_1.Net.Call(24907, n, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26616) : (o && o(), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("HasPublishAdvice"), ModelManager_1.ModelManager.AdviceModel.PhraseAdviceCreateData(e))
         })
     }
     static RequestModifyAdvice(r, t) {
         const o = new Protocol_1.Aki.Protocol.VXn;
         o.s5n = r, o.u8n = new Array, t.forEach(e => {
             o.u8n.push(e.ConvertToPb())
-        }), Net_1.Net.Call(20801, o, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25849) : ModelManager_1.ModelManager.AdviceModel.OnModifyAdvice(r, t)
+        }), Net_1.Net.Call(24806, o, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18021) : ModelManager_1.ModelManager.AdviceModel.OnModifyAdvice(r, t)
         })
     }
     static RequestDeleteAdvice(r) {
         var e = new Protocol_1.Aki.Protocol.HXn;
-        e.s5n = r, Net_1.Net.Call(28922, e, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27094) : ModelManager_1.ModelManager.AdviceModel.OnDeleteAdvice(r)
+        e.s5n = r, Net_1.Net.Call(20723, e, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19175) : ModelManager_1.ModelManager.AdviceModel.OnDeleteAdvice(r)
         })
     }
     static RequestVote(e, r, t) {
         var o = new Protocol_1.Aki.Protocol.WXn;
-        o.s5n = e, o.h5n = t, Net_1.Net.Call(28965, o, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16043), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAdviceVoteNotify)) : ModelManager_1.ModelManager.AdviceModel.OnRequestVote(r, t)
+        o.s5n = e, o.h5n = t, Net_1.Net.Call(24484, o, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21116), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAdviceVoteNotify)) : ModelManager_1.ModelManager.AdviceModel.OnRequestVote(r, t)
         })
     }
     static RequestSetAdviceShowState(e) {
         const r = new Protocol_1.Aki.Protocol.xXn;
-        r.q5n = e, Net_1.Net.Call(18538, r, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19652) : ModelManager_1.ModelManager.AdviceModel.SetAdviceShowSetting(r.q5n)
+        r.q5n = e, Net_1.Net.Call(15363, r, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19340) : ModelManager_1.ModelManager.AdviceModel.SetAdviceShowSetting(r.q5n)
         })
     }
     static CheckInInValidArea() {
@@ -192,8 +192,8 @@ class AdviceController extends ControllerBase_1.ControllerBase {
     ModelManager_1.ModelManager.AdviceModel.ResetVoteIds()
 }, AdviceController.RequestAdviceData = () => {
     var e = new Protocol_1.Aki.Protocol.GXn;
-    Net_1.Net.Call(25455, e, e => {
-        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18050) : ModelManager_1.ModelManager.AdviceModel.PhraseAdviceData(e)
+    Net_1.Net.Call(21228, e, e => {
+        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20543) : ModelManager_1.ModelManager.AdviceModel.PhraseAdviceData(e)
     })
 }, AdviceController.i9e = e => {
     var r = MathUtils_1.MathUtils.LongToBigInt(e.s5n),

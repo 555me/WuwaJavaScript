@@ -29,7 +29,10 @@ class FloroRanchMainView extends UiViewBase_1.UiViewBase {
         }, this.tfu = () => {
             UiManager_1.UiManager.OpenView("FloroRanchPermanentRewardView")
         }, this.WEu = () => {
-            UiManager_1.UiManager.OpenView("FloroRanchSkillView", !1)
+            UiManager_1.UiManager.OpenView("FloroRanchSkillView", {
+                CanSelect: !1,
+                ActivityDataType: 0
+            })
         }, this.QEu = () => {
             UiManager_1.UiManager.OpenView("FloroRanchHandBookView")
         }, this.KEu = () => {
@@ -37,19 +40,19 @@ class FloroRanchMainView extends UiViewBase_1.UiViewBase {
         }, this.XEu = () => {
             if (ModelManager_1.ModelManager.GameModeModel.IsMulti) ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_ConnectBan");
             else if (this.CNe.HasUnFinishedSubIns()) {
-                const n = this.CNe.GetUnFinishedSubDungeonData();
+                const s = this.CNe.GetUnFinishedSubDungeonData();
                 var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(334),
-                    i = this.CNe.GetFloroRanchDungeonData(n.InstanceId),
+                    i = this.CNe.GetFloroRanchDungeonData(s.InstanceId),
                     i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.GetDungeonName()),
-                    t = n.Difficulty,
+                    t = s.Difficulty,
                     t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(FloroRanchDefine_1.floroRanchDifficultyTextId[t]),
-                    s = this.CNe.GetSavedStage();
-                e.SetTextArgs(i, t, s.toString()), e.IsEscViewTriggerCallBack = !1, e.FunctionMap.set(1, () => {
-                    this.GetItem(10)?.SetUIActive(!0), FloroRanchController_1.FloroRanchController.SendFloroRanchSettleRequest(this.CNe.Id, n.Id, !0, () => {
+                    n = this.CNe.GetSavedStage();
+                e.SetTextArgs(i, t, n.toString()), e.IsEscViewTriggerCallBack = !1, e.FunctionMap.set(1, () => {
+                    this.GetItem(10)?.SetUIActive(!0), FloroRanchController_1.FloroRanchController.SendFloroRanchSettleRequest(this.CNe.Id, s.Id, !0, () => {
                         UiManager_1.UiManager.OpenView("FloroRanchDungeonSelectView"), this.GetItem(10)?.SetUIActive(!1)
                     })
                 }), e.FunctionMap.set(2, () => {
-                    this.GetItem(10)?.SetUIActive(!0), FloroRanchController_1.FloroRanchController.SendFloroRanchStartPlayRequest(this.CNe.Id, n.Id, void 0, void 0, () => {
+                    this.GetItem(10)?.SetUIActive(!0), FloroRanchController_1.FloroRanchController.SendFloroRanchStartPlayRequest(this.CNe.Id, s.Id, void 0, void 0, () => {
                         this.GetItem(10)?.SetUIActive(!1)
                     })
                 }), void ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)

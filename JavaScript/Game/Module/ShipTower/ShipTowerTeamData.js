@@ -36,11 +36,10 @@ class ShipTowerTeamData {
             this.pA_(e, e.RoleId)
         }), this.vA_(this.BuffData)
     }
-    CopyTeamRoleToEdit(o) {
+    CopyTeamRoleToEdit(i) {
         this.RoleList.forEach((e, t) => {
-            var t = o.RoleList[t],
-                i = t?.RoleIdEdit ?? 0;
-            this.pA_(e, i), e.SkillBranchId = t?.SkillBranchId ?? 0
+            t = i.RoleList[t].RoleIdEdit;
+            this.pA_(e, t)
         })
     }
     CopyIdsToEdit(i) {
@@ -180,7 +179,7 @@ class ShipTowerTeamData {
     ProtoTeamEditFromResult(e) {
         e?.RL_.forEach((e, t) => {
             this.pA_(this.RoleList[t], e)
-        }), this.UpdateBuffIdEdit(e?.AL_), e?.E8C.forEach((e, t) => {
+        }), this.UpdateBuffIdEdit(e?.AL_), e?.sjC.forEach((e, t) => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] ProtoTeamEditFromResult", ["roleId", this.RoleList[t].RoleId], ["skillBranchId", e], ["index", t]), this.RoleList[t].SkillBranchId = e
         })
     }

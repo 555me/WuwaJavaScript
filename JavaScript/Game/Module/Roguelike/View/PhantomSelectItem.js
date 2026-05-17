@@ -18,7 +18,7 @@ class PhantomSelectItem extends GridProxyAbstract_1.GridProxyAbstract {
             this.vho?.(this.RogueGainEntry.ConfigId)
         }, this.Eho = () => {
             return new PhantomAttrItem_1.PhantomAttrItem
-        }, this.SDC = () => {
+        }, this.T2C = () => {
             var t;
             return !this.CanToggleStateChange || (t = this.GetExtendToggle(5).GetToggleState(), this.CanToggleStateChange(1 === t))
         }, this.IsRaycastTarget = t
@@ -65,7 +65,7 @@ class PhantomSelectItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.PhantomAttrLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), this.Eho), this.SetToggleRaycastTarget(this.IsRaycastTarget), this.GetExtendToggle(5).CanExecuteChange.Bind(this.SDC), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+        this.PhantomAttrLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), this.Eho), this.SetToggleRaycastTarget(this.IsRaycastTarget), this.GetExtendToggle(5).CanExecuteChange.Bind(this.T2C), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnBeforeDestroy() {
         this.vho = void 0, this.GetExtendToggle(5).CanExecuteChange.Unbind()

@@ -20,6 +20,8 @@ const Log_1 = require("../../../../Core/Common/Log"),
     FloroRanchGroupActionData_1 = require("../Data/ActionData/FloroRanchGroupActionData"),
     FloroRanchResourceChangeActionData_1 = require("../Data/ActionData/FloroRanchResourceChangeActionData"),
     FloroRanchSacrificeActionData_1 = require("../Data/ActionData/FloroRanchSacrificeActionData"),
+    FloroRanchStageTributeChange_1 = require("../Data/ActionData/FloroRanchStageTributeChange"),
+    FloroRanchToyLevelUpActionData_1 = require("../Data/ActionData/FloroRanchToyLevelUpActionData"),
     FloroRanchWageSettleAction_1 = require("../Data/ActionData/FloroRanchWageSettleAction"),
     FloroRanchDefine_1 = require("../FloroRanchDefine");
 class FloroRanchEntityActionSystem {
@@ -71,6 +73,10 @@ class FloroRanchEntityActionSystem {
                 return new FloroRanchChangePointActionData_1.FloroRanchChangePointActionData(a);
             case Protocol_1.Aki.Protocol.kSu.q_d:
                 return new FloroRanchActionStopActionData_1.FloroRanchActionStopActionData(a);
+            case Protocol_1.Aki.Protocol.kSu.sfp:
+                return new FloroRanchToyLevelUpActionData_1.FloroRanchToyLevelUpActionData(a);
+            case Protocol_1.Aki.Protocol.kSu.Proto_StageTributeChange:
+                return new FloroRanchStageTributeChange_1.FloroRanchStageTributeChange(a);
             default:
                 return Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanchEntityActionSystem CreateActionData 未知的行为类型:" + a.ASu), new FloroRanchActionBase_1.FloroRanchActionDataBase(a)
         }

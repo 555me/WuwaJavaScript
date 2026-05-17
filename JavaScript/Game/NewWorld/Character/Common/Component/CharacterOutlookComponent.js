@@ -36,16 +36,16 @@ let CharacterOutlookComponent = class CharacterOutlookComponent extends BaseOutl
     }
     OnEntityDressOrnamentChangeNotify(e) {
         var t;
-        this.ActorComp && (e = e.mbC?.gbC ?? [], this.ActorComp.CreatureData.SetOrnamentIds(e), t = this.ActorComp.CreatureData.GetSkinId(), e = RoleUtils_1.RoleUtils.MergeDefaultOrnaments(e, t), this.EquipDecoration(e))
+        this.ActorComp && (e = e._DC?.uDC ?? [], this.ActorComp.CreatureData.SetOrnamentIds(e), t = this.ActorComp.CreatureData.GetSkinId(), e = RoleUtils_1.RoleUtils.MergeDefaultOrnaments(e, t), this.EquipDecoration(e))
     }
     GetDecorationModelId(e) {
         e = OrnamentById_1.configOrnamentById.GetConfig(e);
-        if (e?.ModelId) return this.rHC() && 1 < e.ModelId.length ? e.ModelId[1] : 0 < e.ModelId.length ? e.ModelId[0] : void 0
+        if (e?.ModelId) return this.JQC() && 1 < e.ModelId.length ? e.ModelId[1] : 0 < e.ModelId.length ? e.ModelId[0] : void 0
     }
-    rHC() {
+    JQC() {
         var e;
         return !!this.ActorComp && (e = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(this.ActorComp.CreatureData.GetPbDataId()), ModelManager_1.ModelManager.RoleModel.IsMainRole(e)) && 0 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender()
     }
 };
-CharacterOutlookComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(343)], CharacterOutlookComponent), exports.CharacterOutlookComponent = CharacterOutlookComponent;
+CharacterOutlookComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(344)], CharacterOutlookComponent), exports.CharacterOutlookComponent = CharacterOutlookComponent;
 //# sourceMappingURL=CharacterOutlookComponent.js.map

@@ -9,10 +9,10 @@ const UE = require("ue"),
     GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 class RacingBetsActivityRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.$Tt = void 0, this.H3e = void 0, this.GQC = void 0, this.WTc = () => {
+        super(...arguments), this.$Tt = void 0, this.H3e = void 0, this.Itp = void 0, this.WTc = () => {
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
         }, this.qOe = () => {
-            this.GQC?.()
+            this.Itp?.()
         }
     }
     OnRegisterComponent() {
@@ -44,7 +44,7 @@ class RacingBetsActivityRewardItem extends GridProxyAbstract_1.GridProxyAbstract
         this.GetButton(3).RootUIComp.SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_TaskFinish), this.GetButton(2).RootUIComp.SetUIActive(!1), this.GetText(4).SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_Undone), this.GetSprite(5).SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_Received), this.GetItem(10).SetUIActive(t === Protocol_1.Aki.Protocol.$J_.Proto_TaskFinish)
     }
     BindClickGetButtonCallBack(t) {
-        this.GQC = t
+        this.Itp = t
     }
 }
 exports.RacingBetsActivityRewardItem = RacingBetsActivityRewardItem;

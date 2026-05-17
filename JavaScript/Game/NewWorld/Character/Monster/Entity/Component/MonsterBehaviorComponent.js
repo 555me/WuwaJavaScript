@@ -31,7 +31,7 @@ let MonsterBehaviorComponent = class MonsterBehaviorComponent extends EntityComp
     constructor() {
         super(...arguments), this.Hte = void 0, this.Xte = void 0, this.N1t = void 0, this.S7a = void 0, this.Rne = 0, this.y7a = 0, this.tVr = void 0, this.Llt = !0, this.K1_ = !1, this.Kqr = (t, e) => {
             var i;
-            e !== CharacterUnifiedStateTypes_1.ECharPositionState.Water || this.Xte.HasTag(-1714966381) || (e = this.Hte.ActorLocationProxy, (i = Protocol_1.Aki.Protocol.Ve_.create()).l8n = e, CombatMessage_1.CombatNet.Send(25159, this.Entity, i))
+            e !== CharacterUnifiedStateTypes_1.ECharPositionState.Water || this.Xte.HasTag(-1714966381) || (e = this.Hte.ActorLocationProxy, (i = Protocol_1.Aki.Protocol.Ve_.create()).l8n = e, CombatMessage_1.CombatNet.Send(27582, this.Entity, i))
         }, this.qtn = () => {
             ModelManager_1.ModelManager.GameModeModel.IsMulti || this.tVr.SetEnableMovementSync(!1, "MonsterBehaviorComponent LeaveFight")
         }, this.Ntn = (t, e) => {

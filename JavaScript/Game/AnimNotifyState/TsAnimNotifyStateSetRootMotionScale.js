@@ -16,7 +16,7 @@ class TsAnimNotifyStateSetRootMotionScale extends UE.KuroAnimNotifyState {
     Constructor() {}
     K2_NotifyBegin(t, e, r) {
         var o, a, t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !!(o = t.CharacterActorComponent)?.Valid && !(o.GetSequenceBinding() || !o.IsAutonomousProxy || !o.Entity.GetComponent(220)?.HasTag(this.Tag.TagId) || (-451106150 === this.Tag?.TagId && (a = (a = o.Entity.GetComponent(186)) ? a.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.jIm) / CharacterAttributeTypes_1.PER_TEN_THOUSAND : 1, t.SetAnimRootMotionTranslationScale(a), t = o.Entity.GetComponent(191)) && (t.JumpUpRate = MathUtils_1.MathUtils.Clamp(MIN_JUMP_UP_RATE + 1 / a, MIN_JUMP_UP_RATE, MAX_JUMP_UP_RATE)), 0))
+        return t instanceof TsBaseCharacter_1.default && !!(o = t.CharacterActorComponent)?.Valid && !(o.GetSequenceBinding() || !o.IsAutonomousProxy || !o.Entity.GetComponent(220)?.HasTag(this.Tag.TagId) || (-451106150 === this.Tag?.TagId && (a = (a = o.Entity.GetComponent(185)) ? a.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.jIm) / CharacterAttributeTypes_1.PER_TEN_THOUSAND : 1, t.SetAnimRootMotionTranslationScale(a), t = o.Entity.GetComponent(191)) && (t.JumpUpRate = MathUtils_1.MathUtils.Clamp(MIN_JUMP_UP_RATE + 1 / a, MIN_JUMP_UP_RATE, MAX_JUMP_UP_RATE)), 0))
     }
     K2_NotifyEnd(t, e) {
         var r, t = t.GetOwner();

@@ -24,6 +24,7 @@ const cpp_1 = require("cpp"),
     ResourceSystem_1 = require("../../../../../Core/Resource/ResourceSystem"),
     DataTableUtil_1 = require("../../../../../Core/Utils/DataTableUtil"),
     ModelUtil_1 = require("../../../../../Core/Utils/ModelUtil"),
+    BaseConfigController_1 = require("../../../../../Launcher/BaseConfig/BaseConfigController"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     PreloadDefine_1 = require("../../../../Preload/PreloadDefine"),
@@ -109,10 +110,10 @@ let RolePreloadComponent = RolePreloadComponent_1 = class RolePreloadComponent e
         var r;
         return t ? t.Loading() ? (r = new CustomPromise_1.CustomPromise, t.AddPromise(r), r.Promise) : 3 : (RolePreloadComponent_1.o31.Start(), (t = this.kk_(o)) ? (r = new CustomPromise_1.CustomPromise, PreloadControllerNew_1.PreloadControllerNew.LoadAssetAsync(t, e || this.XJr.LoadPriority, !1, r, e => {
             e ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 4, "技能加载完毕", ["SkillId", o]) : Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "技能加载失败", ["SkillId", o])
-        }), RolePreloadComponent_1.o31.Stop(), r.Promise) : (RolePreloadComponent_1.o31.Stop(), 2))
+        }, BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip()), RolePreloadComponent_1.o31.Stop(), r.Promise) : (RolePreloadComponent_1.o31.Stop(), 2))
     }
     i31(e) {
-        this.XJr.FightAssetManager.BulletAssetManager.GetBullet(e) || (RolePreloadComponent_1.n31.Start(), (e = this.s31(e)) && PreloadControllerNew_1.PreloadControllerNew.LoadAssetAsync(e, this.XJr.LoadPriority, !1), RolePreloadComponent_1.n31.Stop())
+        this.XJr.FightAssetManager.BulletAssetManager.GetBullet(e) || (RolePreloadComponent_1.n31.Start(), (e = this.s31(e)) && PreloadControllerNew_1.PreloadControllerNew.LoadAssetAsync(e, this.XJr.LoadPriority, !1, void 0, void 0, BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip()), RolePreloadComponent_1.n31.Stop())
     }
     FlushSkill(e) {
         PreloadControllerNew_1.PreloadControllerNew.FlushSkill(this.XJr, e)
@@ -240,7 +241,7 @@ let RolePreloadComponent = RolePreloadComponent_1 = class RolePreloadComponent e
             if (o && 0 !== o.Num()) {
                 var t = [],
                     r = this.XJr;
-                const _ = this.u1t?.GetCreatureDataId() ?? 0;
+                const h = this.u1t?.GetCreatureDataId() ?? 0;
                 var e = r.BlueprintClassPath;
                 for (let e = 0; e < o.Num(); e++) {
                     var i, l, a = o.GetKey(e),
@@ -248,17 +249,18 @@ let RolePreloadComponent = RolePreloadComponent_1 = class RolePreloadComponent e
                     a && 0 !== a.ModelId && (l = this.Entity.GetComponent(3), i = ModelUtil_1.ModelUtil.GetModelConfig(a.ModelId), l?.SetupReplacement(i, r), RolePreloadComponent_1.yRc.Start(), l = new PreloadDefine_1.AssetElement(r), PreloadControllerNew_1.PreloadControllerNew.CollectAssetByModelId(r, a.ModelId, l) && t.push(l), RolePreloadComponent_1.yRc.Stop())
                 }
                 r.BlueprintClassPath = e, RolePreloadComponent_1.SRc.Start();
-                var n = [];
-                const h = ModelManager_1.ModelManager.PreloadModelNew;
-                for (const d of t) {
-                    d.AddObjectCallback = (e, o) => {
-                        var t = d.GetEntityAssetElement();
-                        t && 4 === t.LoadState || h.HoldPreloadObject.AddEntityAsset(_, e)
+                var n = BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip(),
+                    s = [];
+                const d = ModelManager_1.ModelManager.PreloadModelNew;
+                for (const C of t) {
+                    C.AddObjectCallback = (e, o) => {
+                        var t = C.GetEntityAssetElement();
+                        t && 4 === t.LoadState || d.HoldPreloadObject.AddEntityAsset(h, e)
                     };
-                    var s = new GameModePromise_1.GameModePromise;
-                    PreloadControllerNew_1.PreloadControllerNew.LoadAssetAsync(d, this.XJr.LoadPriority, !1, s), n.push(s)
+                    var _ = new GameModePromise_1.GameModePromise;
+                    PreloadControllerNew_1.PreloadControllerNew.LoadAssetAsync(C, this.XJr.LoadPriority, !1, _, void 0, n), s.push(_)
                 }
-                await Promise.all(n), RolePreloadComponent_1.SRc.Stop()
+                await Promise.all(s), RolePreloadComponent_1.SRc.Stop()
             }
         }
     }

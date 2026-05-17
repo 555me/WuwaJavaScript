@@ -23,7 +23,7 @@ class FishingStateView extends BattleVisibleChildView_1.BattleVisibleChildView {
         ]
     }
     OnStart() {
-        this.InitChildType(44), this.GetItem(1).SetUIActive(!1);
+        this.InitChildType(45), this.GetItem(1).SetUIActive(!1);
         var t = ModelManager_1.ModelManager.FishingModel.GetShipData();
         this.osn = t.GetEntityHandle()?.Entity?.GetComponent(185), this.Ore(), this.bNe()
     }

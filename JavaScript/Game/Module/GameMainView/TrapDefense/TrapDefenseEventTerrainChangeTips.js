@@ -10,7 +10,7 @@ class TrapDefenseEventTerrainChangeTips extends UiViewBase_1.UiViewBase {
     OnStart() {
         this.Data = this.OpenParam
     }
-    OnFinishShowImplementImplementImplement() {
+    OnFinishShow() {
         this.CloseMe()
     }
     OnBeforeDestroy() {

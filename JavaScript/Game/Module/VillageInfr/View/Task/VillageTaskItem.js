@@ -10,8 +10,8 @@ const UE = require("ue"),
     GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 class VillageTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.TFC = void 0, this.T8e = void 0, this.p5t = () => {
-            this.TFC?.(this.Pe)
+        super(...arguments), this.Pe = void 0, this.f9C = void 0, this.T8e = void 0, this.p5t = () => {
+            this.f9C?.(this.Pe)
         }
     }
     OnRegisterComponent() {
@@ -40,7 +40,7 @@ class VillageTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.GetButton(4).RootUIComp.SetUIActive(!1), this.GetText(5).SetUIActive(o === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskRunning), this.GetSprite(6).SetUIActive(o === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken), this.GetItem(7).SetUIActive(o === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish), this.GetButton(8).RootUIComp.SetUIActive(o === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish), this.GetText(0).ShowTextNew(r.Desc), this.GetText(1).SetText(this.Pe.Current + "/" + this.Pe.Target)
     }
     SetOnClickConfirm(t) {
-        this.TFC = t
+        this.f9C = t
     }
 }
 exports.VillageTaskItem = VillageTaskItem;

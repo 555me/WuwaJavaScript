@@ -15,7 +15,7 @@ const UE = require("ue"),
     RacingBetsMatchTableTabItem_1 = require("./Item/RacingBetsMatchTable/RacingBetsMatchTableTabItem");
 class RacingBetsMatchTableView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.sfp = 1, this.GUC = void 0, this.FUC = void 0, this.NUC = void 0, this.B7t = void 0, this.n81 = e => {
+        super(...arguments), this.uqp = 1, this.HkC = void 0, this.jkC = void 0, this.$kC = void 0, this.B7t = void 0, this.n81 = e => {
             this.B7t?.SelectGridProxyByKey(e), this.ShowContent(e)
         }, this.Hwn = () => {
             var e = new RacingBetsMatchTableTabItem_1.RacingBetsMatchTableTabItem;
@@ -45,10 +45,10 @@ class RacingBetsMatchTableView extends UiViewBase_1.UiViewBase {
         var e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData(),
             t = ConfigManager_1.ConfigManager.RacingBetsConfig.GetMatchTableConfigBySeasonId(e.Id).map(e => e.Id);
         let i = 1;
-        e = e.GetCurLegMatchData(), e && (i = this.lZC(t, e.Id)), e = [];
+        e = e.GetCurLegMatchData(), e && (i = this.Eap(t, e.Id)), e = [];
         e.push(this.B7t.RefreshByDataAsync(t)), e.push(this.ShowContent(i)), await Promise.all(e), this.B7t.SelectGridProxyByKey(i)
     }
-    lZC(e, t) {
+    Eap(e, t) {
         for (const n of e) {
             var i = [];
             for (const s of ConfigManager_1.ConfigManager.RacingBetsConfig.GetMatchTableConfigById(n).GroupMatchList) {
@@ -60,17 +60,17 @@ class RacingBetsMatchTableView extends UiViewBase_1.UiViewBase {
         return e[0]
     }
     async ShowContent(e) {
-        switch (this.sfp = e) {
+        switch (this.uqp = e) {
             case 1:
-                this.GUC || (this.GUC = new RacingBetsGroupMatchPanel_1.RacingBetsGroupMatchPanel, await this.GUC.CreateThenShowByResourceIdAsync("UiItem_MatchTableStateA", this.GetItem(4)));
+                this.HkC || (this.HkC = new RacingBetsGroupMatchPanel_1.RacingBetsGroupMatchPanel, await this.HkC.CreateThenShowByResourceIdAsync("UiItem_MatchTableStateA", this.GetItem(4)));
                 break;
             case 2:
-                this.FUC || (this.FUC = new RacingBetsEliminationMatchPanel_1.RacingBetsEliminationMatchPanel, await this.FUC.CreateThenShowByResourceIdAsync("UiItem_MatchTableStateB", this.GetItem(4)));
+                this.jkC || (this.jkC = new RacingBetsEliminationMatchPanel_1.RacingBetsEliminationMatchPanel, await this.jkC.CreateThenShowByResourceIdAsync("UiItem_MatchTableStateB", this.GetItem(4)));
                 break;
             case 3:
-                this.NUC || (this.NUC = new RacingBetsFinalMatchPanel_1.RacingBetsFinalMatchPanel, await this.NUC.CreateThenShowByResourceIdAsync("UiItem_MatchTableStateC", this.GetItem(4))), this.NUC?.PlayAnim()
+                this.$kC || (this.$kC = new RacingBetsFinalMatchPanel_1.RacingBetsFinalMatchPanel, await this.$kC.CreateThenShowByResourceIdAsync("UiItem_MatchTableStateC", this.GetItem(4))), this.$kC?.PlayAnim()
         }
-        this.GUC?.SetActive(1 === this.sfp), this.FUC?.SetActive(2 === this.sfp), this.NUC?.SetActive(3 === this.sfp), this.GetItem(1)?.SetUIActive(3 === this.sfp)
+        this.HkC?.SetActive(1 === this.uqp), this.jkC?.SetActive(2 === this.uqp), this.$kC?.SetActive(3 === this.uqp), this.GetItem(1)?.SetUIActive(3 === this.uqp)
     }
 }
 exports.RacingBetsMatchTableView = RacingBetsMatchTableView;

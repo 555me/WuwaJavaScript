@@ -24,6 +24,8 @@ const puerts_1 = require("puerts"),
     EventSystem_1 = require("../../Common/Event/EventSystem"),
     PublicUtil_1 = require("../../Common/PublicUtil"),
     InputModel_1 = require("../../Input/InputModel"),
+    IosAuditController_1 = require("../../IosAudit/IosAuditController"),
+    IosAuditDefine_1 = require("../../IosAudit/IosAuditDefine"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../Manager/ModelManager"),
@@ -41,7 +43,6 @@ const puerts_1 = require("puerts"),
     commonMajorPaths = ["/Game/Aki/Data/Fight/CDT_CommonBulletData.CDT_CommonBulletData", "/Game/Aki/Data/Fight/DT_CommonHitEffect.DT_CommonHitEffect", "/Game/Aki/Character/Vision/DT_Vision.DT_Vision", "/Game/Aki/Data/Fight/DT_Common_Role_SkillInfo.DT_Common_Role_SkillInfo", "/Game/Aki/Data/Fight/DT_Common_Monster_SkillInfo.DT_Common_Monster_SkillInfo", "/Game/Aki/Data/Fight/DT_Common_Vision_SkillInfo.DT_Common_Vision_SkillInfo", "/Game/Aki/Data/Fight/CDT_CharacterFightInfo.CDT_CharacterFightInfo", "/Game/Aki/Data/Fight/DT_CaughtInfo.DT_CaughtInfo", "/Game/Aki/Data/Fight/DA_DefaultBulletConfig.DA_DefaultBulletConfig", "/Game/Aki/Data/Fight/DT_QteTag.DT_QteTag"],
     commonOtherPaths = ["/Game/Aki/UI/UIResources/UiFight/Atlas/SP_FightPutong.SP_FightPutong", "/Game/Aki/Character/BaseCharacter/Abilities/GA/GA_Base.GA_Base_C", "/Game/Aki/Effect/UI/Niagaras/Common/NS_Fx_LGUI_FightQTE_001.NS_Fx_LGUI_FightQTE_001", "/Game/Aki/Effect/UI/Niagaras/Common/NS_Fx_LGUI_FightQTE_002.NS_Fx_LGUI_FightQTE_002", "/Game/Aki/Effect/MaterialController/Common/DA_Fx_Character_ChangeRole.DA_Fx_Character_ChangeRole", "/Game/Aki/Effect/BluePrint/BP_FX_Common/BP_Fx_Scanning.BP_Fx_Scanning_C", "/Game/Aki/Effect/BluePrint/BP_FX_Common/BP_Fx_Control_Obj.BP_Fx_Control_Obj_C", "/Game/Aki/Data/Fight/BulletCampAsset/DT_AllBulletCampAsset.DT_AllBulletCampAsset", "/Game/Aki/Data/Fight/BulletDataAsset/DT_AllBulletLogicTypeNew.DT_AllBulletLogicTypeNew", "/Game/Aki/Data/Fight/CommonGB/DT_AllKuroBpDataGroup.DT_AllKuroBpDataGroup", "/Game/Aki/Effect/Niagara/NI_Common/NS_Fx_Control_Obj_Beam.NS_Fx_Control_Obj_Beam", "/Game/Aki/Effect/MaterialController/Common/DA_Fx_HuluWarning.DA_Fx_HuluWarning", "/Game/Aki/Data/Fight/UI/DT_PanelQte.DT_PanelQte", "/Game/Aki/Data/Qte/DT_CommonQte.DT_CommonQte", "/Game/Aki/Data/Qte/DT_BattleQte.DT_BattleQte", "/Game/Aki/UI/Framework/PredefColor/DT_PredefColor.DT_PredefColor", "/Game/Aki/Effect/MaterialController/Common/DA_Fx_UIChangeRole.DA_Fx_UIChangeRole", "/Game/Aki/TypeScript/Game/Render/Scene/Item/SceneInteractionActor.SceneInteractionActor_C", RenderConfig_1.RenderConfig.CharMaterialContainerDataPath, RenderConfig_1.RenderConfig.EmptyMaterialPath, RoleDefine_1.UI_ABP_PATH, NpcIconDefine_1.HEADSTATE_SCALE_CURVE_PATH, NpcIconDefine_1.DIALOG_SCALE_CURVE_PATH, AutoAttachDefine_1.INERTIA_CURVE_PATH, AutoAttachDefine_1.VELOCITY_CURVE_PATH, AutoAttachDefine_1.BOUNDARY_CURVE_PATH, PreloadConstants_1.ACC_LERP_CURVE_PATH, PreloadConstants_1.SWIM_ACCELERATOR_CURVE_PATH, PreloadConstants_1.SWIM_ROTATOR_CURVE_PATH, PreloadConstants_1.BASE_MOVE_INHERIT_CURVE_PATH, CharacterSplineMoveComponent_1.CharacterSplineMoveComponent.DaPath, PreloadConstants_1.ANGLE_TO_STEP_FREQUENCY_CURVE_PATH, PreloadConstants_1.ANGLE_TO_STEP_LENGTH_CURVE_PATH, PreloadConstants_1.BATTLE_SETTLEMENT_TIME_SCALE_CURVE_PATH, CharacterGlideComponent_1.SOAR_CONFIG_BASE_PATH, CharacterGlideComponent_1.SOAR_CAMERA_SHAKE_PATH, CharacterGlideComponent_1.SOAR_CAMERA_SHAKE_CURVE_PATH, CharacterGlideComponent_1.SOAR_AUTO_FLIGHT_PATH, InputModel_1.INPUT_COMMAND_TRANSFORM_DT_PATH],
     commonEffectPaths = ["/Game/Aki/Data/Camera/DA_FightCameraConfig.DA_FightCameraConfig", "/Game/Aki/Data/Fight/BulletDataAsset/DA_CommonBullet.DA_CommonBullet", "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_WeaponEnd.DA_Fx_Group_WeaponEnd", "/Game/Aki/Effect/EffectGroup/R2T1JinxiMd20011/DA_Fx_Group_R1s_Shoudao.DA_Fx_Group_R1s_Shoudao", "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_ChangeRole.DA_Fx_Group_ChangeRole", "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_ChangeRoleStart.DA_Fx_Group_ChangeRoleStart", "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_Control_Obj_Hand.DA_Fx_Group_Control_Obj_Hand", "/Game/Aki/Effect/DataAsset/Niagara/BigWorld/DA_Fx_Animal_Vanish.DA_Fx_Animal_Vanish", "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_XieZou_Qidong00.DA_Fx_Group_XieZou_Qidong00", "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_XieZou_Gaowen00.DA_Fx_Group_XieZou_Gaowen00", "/Game/Aki/Effect/MaterialController/Common/DA_Fx_HuluStart.DA_Fx_HuluStart", "/Game/Aki/Effect/MaterialController/Common/DA_Fx_TimeFreeze_LimitDodge.DA_Fx_TimeFreeze_LimitDodge", "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_Press_Smoke.DA_Fx_Group_Press_Smoke", "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_Hook_Miaodian_Lock.DA_Fx_Group_Hook_Miaodian_Lock", "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_Hook_Miaodian_LockDown.DA_Fx_Group_Hook_Miaodian_LockDown", "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_ChangeRole_Play.DA_Fx_Group_ChangeRole_Play"],
-    iosAuditAppIgnoreAssets = new Set(["/Game/Aki/Sequence/Manager/DT_SequenceMember"]),
     NEED_PRELOAD_DISTANCE = 4e6,
     CHARACTER_PREFIX_PATH = "/Game/Aki/Character/",
     animSequenceBasesRef = (0, puerts_1.$ref)(UE.NewArray(UE.AnimSequenceBase)),
@@ -79,7 +80,7 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase {
     static async DoPreload(e) {
         let o = !1;
         var t = ModelManager_1.ModelManager.GameModeModel,
-            e = (t.PreloadCommonProfiler.Restart(), await this.Tpr(e)),
+            e = (t.PreloadCommonProfiler.Restart(), BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip() && await IosAuditController_1.IosAuditController.PreloadIosAudit(), await this.Tpr(e)),
             t = (t.PreloadCommonProfiler.Stop(), e || (o = !0), ModelManager_1.ModelManager.GameModeModel.PreloadEntitiesProfiler.Restart(), await this.Wfr(ModelManager_1.ModelManager.GameModeModel.PreloadEntitiesProfiler));
         return ModelManager_1.ModelManager.GameModeModel.PreloadEntitiesProfiler.Stop(), !(o = t ? o : !0)
     }
@@ -90,18 +91,20 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase {
         return t || (o = !0), ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 4, "[预加载] 预加载公共次要资源结果", ["Success", t]), e(o), !0
     }
     static async Kfr() {
-        var e = ModelManager_1.ModelManager.PreloadModelNew;
-        for (const t of commonMajorPaths) BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip() && iosAuditAppIgnoreAssets.has(t) || e.CommonAssetElement.AddOther(t);
-        for (const r of DataTableUtil_1.dataTablePaths.values()) BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip() && iosAuditAppIgnoreAssets.has(r) || e.CommonAssetElement.AddOther(r);
-        var o = new GameModePromise_1.GameModePromise;
+        var e = ModelManager_1.ModelManager.PreloadModelNew,
+            o = BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip();
+        for (const t of o ? IosAuditDefine_1.IosAuditDefine.CommonMajorPaths : commonMajorPaths) e.CommonAssetElement.AddOther(t);
+        for (const r of (o ? IosAuditDefine_1.IosAuditDefine.DataTablePaths : DataTableUtil_1.dataTablePaths).values()) e.CommonAssetElement.AddOther(r);
+        o = new GameModePromise_1.GameModePromise;
         return this.LoadAssetAsync(e.CommonAssetElement, 101, !0, o), o.Promise
     }
     static async Lpr() {
-        var e = ModelManager_1.ModelManager.PreloadModelNew;
-        for (const t of commonEffectPaths) e.CommonAssetElement.AddEffect(t);
-        for (const r of commonOtherPaths) e.CommonAssetElement.AddOther(r);
-        this.Dpr(e.CommonAssetElement, COMMON_STATE_MACHINE);
-        var o = new GameModePromise_1.GameModePromise;
+        var e = ModelManager_1.ModelManager.PreloadModelNew,
+            o = BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip();
+        for (const t of o ? IosAuditDefine_1.IosAuditDefine.CommonEffectPaths : commonEffectPaths) e.CommonAssetElement.AddEffect(t);
+        for (const r of o ? IosAuditDefine_1.IosAuditDefine.CommonOtherPaths : commonOtherPaths) e.CommonAssetElement.AddOther(r);
+        BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip() || this.Dpr(e.CommonAssetElement, COMMON_STATE_MACHINE);
+        o = new GameModePromise_1.GameModePromise;
         return this.LoadAssetAsync(e.CommonAssetElement, 101, !0, o), o.Promise
     }
     static async Wfr(e) {
@@ -155,61 +158,63 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase {
             if (o && (e = (0, IComponent_1.getComponent)(o.ComponentsData, "ModelComponent")), !this.Svl(u.MainAsset, e)) return t?.(2), l?.Stop(), n.Stop(), 2
         } else if (!this.CollectAssetByModelId(u, i.GetModelId())) return t?.(2), l?.Stop(), n.Stop(), 2;
         i.IsAutoRole() && (o = i.GetAutoRoleConfig()?.Id) && (t = CharacterPreloadById_1.configCharacterPreloadById.GetConfig(o)) && this.ypr(t, u.MainAsset), _?.Start();
-        o = new GameModePromise_1.GameModePromise, ModelManager_1.ModelManager.PreloadModelNew?.EnablePreloadLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 4, "[预加载] 开始预加载主要资源", ["CreatureDataId", u?.CreatureDataComponent?.GetCreatureDataId()], ["EntityId", e.Entity?.Id], ["ModelId", i?.GetModelId()], ["Dis", c?.描述], ["BP", c?.蓝图.ToAssetPathName()], ["\nAssets", "\n" + Array.from(u.MainAsset.AssetPathSet).map(e => "" + e).join("\n")]), this.LoadAssetAsync(u.MainAsset, u.LoadPriority, !1, o), t = await o.Promise;
+        var o = new GameModePromise_1.GameModePromise,
+            C = (ModelManager_1.ModelManager.PreloadModelNew?.EnablePreloadLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 4, "[预加载] 开始预加载主要资源", ["CreatureDataId", u?.CreatureDataComponent?.GetCreatureDataId()], ["EntityId", e.Entity?.Id], ["ModelId", i?.GetModelId()], ["Dis", c?.描述], ["BP", c?.蓝图.ToAssetPathName()], ["\nAssets", "\n" + Array.from(u.MainAsset.AssetPathSet).map(e => "" + e).join("\n")]), BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip()),
+            t = (this.LoadAssetAsync(u.MainAsset, u.LoadPriority, !1, o, void 0, C), await o.Promise);
         if (_?.Stop(), !t) return Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 预加载主要资源失败", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()]), u.DoCallback(2), l?.Stop(), n.Stop(), 2;
         if (!e?.Valid) return u.DoCallback(4), l?.Stop(), n.Stop(), 4;
         var c = e.Entity.GetComponent(235),
-            C = (c && (c.InitPreload(u), await c.InitMorph()), new Array);
+            m = (c && (c.InitPreload(u), await c.InitMorph()), new Array);
         switch (d?.Start(), i.GetEntityConfigType()) {
             case Protocol_1.Aki.Protocol.rLs.F6n:
-                var m = ModelManager_1.ModelManager.GameModeModel.MapId,
-                    g = i.GetPbDataId(),
-                    m = r.PbDataPreloadDataMap.get(m)?.get(g);
-                if (m) this.ypr(m, u.MainAsset);
+                var g = ModelManager_1.ModelManager.GameModeModel.MapId,
+                    P = i.GetPbDataId(),
+                    g = r.PbDataPreloadDataMap.get(g)?.get(P);
+                if (g) this.ypr(g, u.MainAsset);
                 else {
-                    g = i.GetTemplateId();
-                    if (!g) break;
-                    m = r.GetTemplatePreloadData(g);
-                    m && this.ypr(m, u.MainAsset)
+                    P = i.GetTemplateId();
+                    if (!P) break;
+                    g = r.GetTemplatePreloadData(P);
+                    g && this.ypr(g, u.MainAsset)
                 }
                 break;
             case Protocol_1.Aki.Protocol.rLs.lTs:
-                var g = i.GetPbEntityInitData()?.BlueprintType;
-                g && (m = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(g)) && (g = r.GetTemplatePreloadData(m.Id)) && this.ypr(g, u.MainAsset);
+                var P = i.GetPbEntityInitData()?.BlueprintType;
+                P && (g = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(P)) && (P = r.GetTemplatePreloadData(g.Id)) && this.ypr(P, u.MainAsset);
                 break;
             case Protocol_1.Aki.Protocol.rLs.Proto_Template:
-                m = i.GetPbDataId(), g = r.GetTemplatePreloadData(m);
-                g && this.ypr(g, u.MainAsset)
+                g = i.GetPbDataId(), P = r.GetTemplatePreloadData(g);
+                P && this.ypr(P, u.MainAsset)
         }
         o = new GameModePromise_1.GameModePromise;
         if (ModelManager_1.ModelManager.PreloadModelNew?.EnablePreloadLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 4, "[预加载] 开始预加载主体固定资源资源", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()], ["EntityConfigType", i.GetEntityConfigType()], ["\nAssets", "\n" + Array.from(u.MainAsset.AssetPathSet).map(e => "" + e).join("\n")]), this.LoadAssetAsync(u.MainAsset, u.LoadPriority, !1, o, e => {
                 e || Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 预加载固定资源失败", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()])
-            }), C.push(o.Promise), d?.Stop(), s?.Start(), u.FightAssetManager.SkillAssetManager.SkillAssetMap.size) {
+            }, C), m.push(o.Promise), d?.Stop(), s?.Start(), u.FightAssetManager.SkillAssetManager.SkillAssetMap.size) {
             let o = u.FightAssetManager.SkillAssetManager.SkillAssetMap.size;
-            for (const [p, E] of u.FightAssetManager.SkillAssetManager.SkillAssetMap) {
-                ModelManager_1.ModelManager.PreloadModelNew?.EnablePreloadLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 4, "[预加载] 开始预加载技能资源", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()], ["SkillId", p], ["\nAssets", "\n" + Array.from(E.AssetPathSet).map(e => "" + e).join("\n")]);
-                var P = new GameModePromise_1.GameModePromise;
-                this.LoadAssetAsync(E, u.LoadPriority, !1, P, e => {
-                    --o || s?.Stop(), e || Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 预加载技能失败", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()], ["SkillId", p])
-                }), C.push(P.Promise)
+            for (const [E, L] of u.FightAssetManager.SkillAssetManager.SkillAssetMap) {
+                ModelManager_1.ModelManager.PreloadModelNew?.EnablePreloadLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 4, "[预加载] 开始预加载技能资源", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()], ["SkillId", E], ["\nAssets", "\n" + Array.from(L.AssetPathSet).map(e => "" + e).join("\n")]);
+                var A = new GameModePromise_1.GameModePromise;
+                this.LoadAssetAsync(L, u.LoadPriority, !1, A, e => {
+                    --o || s?.Stop(), e || Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 预加载技能失败", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()], ["SkillId", E])
+                }, C), m.push(A.Promise)
             }
         } else s?.Stop();
         f?.Start();
-        const A = u.FightAssetManager.BulletAssetManager;
-        let M = A.BulletAssetMap.size;
-        if (M)
-            for (const [L, I] of A.BulletAssetMap) {
-                var v, D = new GameModePromise_1.GameModePromise;
-                ModelManager_1.ModelManager.PreloadModelNew?.EnablePreloadLog && (v = A.IndexMapping.get(L), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Preload", 4, "[预加载] 开始预加载子弹资源", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()], ["bulletId", v], ["\nAssets", "\n" + Array.from(I.AssetPathSet).map(e => "" + e).join("\n")]), this.LoadAssetAsync(I, u.LoadPriority, !1, D, e => {
-                    --M || f?.Stop(), e || (e = A.IndexMapping.get(L), Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 预加载子弹失败", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()], ["BulletId", e]))
-                }), C.push(D.Promise)
+        const v = u.FightAssetManager.BulletAssetManager;
+        let D = v.BulletAssetMap.size;
+        if (D)
+            for (const [I, B] of v.BulletAssetMap) {
+                var M, h = new GameModePromise_1.GameModePromise;
+                ModelManager_1.ModelManager.PreloadModelNew?.EnablePreloadLog && (M = v.IndexMapping.get(I), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Preload", 4, "[预加载] 开始预加载子弹资源", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()], ["bulletId", M], ["\nAssets", "\n" + Array.from(B.AssetPathSet).map(e => "" + e).join("\n")]), this.LoadAssetAsync(B, u.LoadPriority, !1, h, e => {
+                    --D || f?.Stop(), e || (e = v.IndexMapping.get(I), Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 预加载子弹失败", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()], ["BulletId", e]))
+                }, C), m.push(h.Promise)
             } else f?.Stop();
-        t = await Promise.all(C);
+        t = await Promise.all(m);
         if (!e.Valid) return u.DoCallback(4), l?.Stop(), n.Stop(), 4;
         if (i.GetRemoveState()) return u.DoCallback(4), l?.Stop(), n.Stop(), 4;
-        let h = !0;
-        for (const S of t) S || (h = !1);
-        return h ? (a.SetResult(3), i.SetPreloadFinished(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PreloadEntityFinished, e), u.DoCallback(3), l?.Stop(), n.Stop(), a.Promise) : (u.DoCallback(2), l?.Stop(), n.Stop(), 2)
+        let p = !0;
+        for (const S of t) S || (p = !1);
+        return p ? (a.SetResult(3), i.SetPreloadFinished(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PreloadEntityFinished, e), u.DoCallback(3), l?.Stop(), n.Stop(), a.Promise) : (u.DoCallback(2), l?.Stop(), n.Stop(), 2)
     }
     static RemoveEntity(e) {
         var o, t = ModelManager_1.ModelManager.PreloadModelNew,
@@ -240,10 +245,11 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase {
         var t = ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.AddPlotAssetElement(e);
         if (!t) return 2;
         var r = new PreloadDefine_1.PlotAssetExtra(e),
-            o = (this.hI1(o, t, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 26, "[预加载][Plot] 剧情预载资源 --- 开始", ["id", e], ["length", t.AssetPathSet.size]), new GameModePromise_1.GameModePromise);
-        this.LoadAssetAsync(t, 101, !1, o);
-        let a = await o.Promise;
-        return a && (this.zUg(e, t, r), o = new GameModePromise_1.GameModePromise, this.LoadAssetAsync(t, 101, !1, o), a = await o.Promise), a = await ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.LoadExtraAsset(r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 26, "[预加载][Plot] 剧情预载资源 --- 结束", ["id", e], ["result", a]), a ? 3 : 2
+            o = (this.hI1(o, t, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 26, "[预加载][Plot] 剧情预载资源 --- 开始", ["id", e], ["length", t.AssetPathSet.size]), new GameModePromise_1.GameModePromise),
+            a = BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip();
+        this.LoadAssetAsync(t, 101, !1, o, void 0, a);
+        let i = await o.Promise;
+        return i && (this.zUg(e, t, r), o = new GameModePromise_1.GameModePromise, this.LoadAssetAsync(t, 101, !1, o, void 0, a), i = await o.Promise), i = await ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.LoadExtraAsset(r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 26, "[预加载][Plot] 剧情预载资源 --- 结束", ["id", e], ["result", i]), i ? 3 : 2
     }
     static hI1(e, o, t) {
         var r, a, i = ModelManager_1.ModelManager.PreloadModelNew;
@@ -282,10 +288,10 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase {
     static async PreloadPlotUi(e, o, t) {
         await ModelManager_1.ModelManager.PreloadModelNew.PlotUiAssetManager.PreloadPlotUiAsset(e, o, t)
     }
-    static LoadAssetAsync(o, e, t, r, a) {
+    static LoadAssetAsync(o, e, t, r, a, i = !1) {
         o.AddPromise(r), this.Apr(o, e, e => {
             a?.(e), o.SetPromiseResult(e)
-        }, t)
+        }, t, i)
     }
     static async PreLoadLevelEntityByPbDataIds(e) {
         if (!ModelManager_1.ModelManager.CreatureModel) return !1;
@@ -314,9 +320,9 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase {
         (n = new PreloadDefine_1.PbEntityAssetElement(o)).LoadState = 0, n.Promise = r.Promise, n.AddCallback(e), t.AddPbEntityAsset(o, n);
         var i = (0, IComponent_1.getComponent)(i, "ModelComponent"),
             l = i?.ModelType;
-        return i && !0 === i.Disabled && "ModelId" === l?.Type && this.CollectAssetByModelId(n, l.ModelId ?? 0) && this.Svl(n.MainAsset, i) ? (e?.(2), 2) : (l = new GameModePromise_1.GameModePromise, this.LoadAssetAsync(n.MainAsset, n.LoadPriority, !1, l), await l.Promise ? (i = n.MainAsset, e = ModelManager_1.ModelManager.GameModeModel.MapId, (l = t.PbDataPreloadDataMap.get(e)?.get(o)) ? this.ypr(l, i) : (e = a.BlueprintType) && (l = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(e)) && (a = t.GetTemplatePreloadData(l.Id)) && this.ypr(a, i), e = new GameModePromise_1.GameModePromise, this.LoadAssetAsync(i, n.LoadPriority, !1, e, e => {
+        return i && !0 === i.Disabled && "ModelId" === l?.Type && this.CollectAssetByModelId(n, l.ModelId ?? 0) && this.Svl(n.MainAsset, i) ? (e?.(2), 2) : (l = BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip(), i = new GameModePromise_1.GameModePromise, this.LoadAssetAsync(n.MainAsset, n.LoadPriority, !1, i, void 0, l), await i.Promise ? (e = n.MainAsset, i = ModelManager_1.ModelManager.GameModeModel.MapId, (i = t.PbDataPreloadDataMap.get(i)?.get(o)) ? this.ypr(i, e) : (i = a.BlueprintType) && (a = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(i)) && (i = t.GetTemplatePreloadData(a.Id)) && this.ypr(i, e), t = new GameModePromise_1.GameModePromise, this.LoadAssetAsync(e, n.LoadPriority, !1, t, e => {
             e || Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 80, "[预加载] 预加载固定资源失败", ["pbDataId", o])
-        }), await e.Promise ? (r.SetResult(3), n.DoCallback(3), r.Promise) : (n.DoCallback(2), 2)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 80, "[预加载] 预加载主要资源失败", ["pbDataId", o]), n.DoCallback(2), 2))
+        }, l), await t.Promise ? (r.SetResult(3), n.DoCallback(3), r.Promise) : (n.DoCallback(2), 2)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 80, "[预加载] 预加载主要资源失败", ["pbDataId", o]), n.DoCallback(2), 2))
     }
     static ClearAllPbLevelEntityPb() {
         ModelManager_1.ModelManager.PreloadModelNew.ClearPbEntityAsset()
@@ -344,7 +350,7 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase {
         }
         return [o, i]
     }
-    static Apr(n, l, _, s) {
+    static Apr(n, l, _, s, f = !1) {
         if (n.NeedLoadAssets.length) {
             let r = void 0;
             var e = n.GetEntityAssetElement();
@@ -353,10 +359,10 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase {
                 i = 0;
             for (let e = 0; e < n.NeedLoadAssets.length; e++) {
                 var o = n.NeedLoadAssets[e];
-                const f = n.NeedLoadAssetTypes[e];
+                const d = n.NeedLoadAssetTypes[e];
                 n.AddLoading(o), this.xpr(o, l, (e, o, t) => {
                     if (a--, n.RemoveLoading(o), e) {
-                        if (1 === f && t.IsA(UE.AnimMontage.StaticClass()) && r && (e = UE.BlueprintPathsLibrary.GetBaseFilename(o), r.AddMontage(e, t, o)), n.AddObject(o, t), s) switch (f) {
+                        if (1 === d && t.IsA(UE.AnimMontage.StaticClass()) && r && (e = UE.BlueprintPathsLibrary.GetBaseFilename(o), r.AddMontage(e, t, o)), n.AddObject(o, t), s) switch (d) {
                             case 2:
                                 this.upr(n, t);
                                 break;
@@ -370,8 +376,8 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase {
                                 this.cpr(n, t)
                         }
                     } else i++;
-                    a || (s && n.NeedLoadCount() ? this.Apr(n, l, _, s) : _?.(0 === i))
-                })
+                    a || (s && n.NeedLoadCount() ? this.Apr(n, l, _, s, f) : _?.(0 === i))
+                }, f)
             }
             n.NeedLoadAssets.length = 0, n.NeedLoadAssetTypes.length = 0
         } else _?.(!0)
@@ -454,8 +460,8 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase {
             t.Stop()
         }
     }
-    static xpr(t, e, r) {
-        t?.length ? ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.Object, (e, o) => {
+    static xpr(t, e, r, o = !1) {
+        t?.length ? o ? (o = ResourceSystem_1.ResourceSystem.GetLoadedAsset(t, UE.Object))?.IsValid() ? r?.(!0, t, o) : (Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[IosAudit][预加载] 预加载资源失败", ["Path", t]), r?.(!1, t, void 0), Info_1.Info.IsBuildShipping || ((o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(386)).SetTitle("[IosAudit]预加载资源失败"), o.TextArgs = ["" + t], ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(o))) : ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.Object, (e, o) => {
             e?.IsValid() ? r?.(!0, t, e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 预加载资源失败", ["Path", o]), r?.(!1, t, void 0), Info_1.Info.IsBuildShipping || ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(386)).SetTitle("预加载资源失败"), e.TextArgs = ["" + o], ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(e)))
         }, e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] path路径为空"), r?.(!1, t, void 0))
     }

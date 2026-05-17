@@ -12,7 +12,7 @@ const UE = require("ue"),
     MODIFY_TIME_LENGTH = 100;
 class TsAnimNotifyStateCameraModify extends UE.KuroAnimNotifyState {
     constructor() {
-        super(...arguments), this.Tag = void 0, this.淡入时间 = -0, this.淡出时间 = -0, this.打断淡出时间 = -0, this.相机修改配置 = void 0, this.生效客户端类型 = 0, this.CameraAttachSocket = "CameraPosition", this.条件 = void 0, this.打断后继续 = !1, this.ModifyInstance = 0, this.IsStopByCharacterType = !1
+        super(...arguments), this.Tag = void 0, this.淡入时间 = -0, this.淡出时间 = -0, this.淡入曲线 = void 0, this.淡出曲线 = void 0, this.打断淡出时间 = -0, this.相机修改配置 = void 0, this.生效客户端类型 = 0, this.CameraAttachSocket = "CameraPosition", this.条件 = void 0, this.打断后继续 = !1, this.ModifyInstance = 0, this.IsStopByCharacterType = !1
     }
     Constructor() {
         this.ModifyInstance = 0, this.IsStopByCharacterType = !1
@@ -39,7 +39,7 @@ class TsAnimNotifyStateCameraModify extends UE.KuroAnimNotifyState {
         if (!r?.Valid) return !1;
         if (CameraUtility_1.CameraUtility.CheckApplyCameraModifyCondition(e, this.相机修改配置, this.生效客户端类型, this.条件)) {
             let e = void 0;
-            0 !== this.生效客户端类型 && 1 !== this.生效客户端类型 && 6 !== this.生效客户端类型 && 9 !== this.生效客户端类型 && 10 !== this.生效客户端类型 && (e = t, 7 !== this.生效客户端类型) && 8 !== this.生效客户端类型 && 11 !== this.生效客户端类型 && 12 !== this.生效客户端类型 && (this.相机修改配置.IsLockInput = !0, this.相机修改配置.OverrideCameraInput = !0), this.ModifyInstance = r.ApplyCameraModify(this.Tag, MODIFY_TIME_LENGTH, this.淡入时间, this.淡出时间, this.相机修改配置, i, this.打断淡出时间, void 0, void 0, e, this.CameraAttachSocket, t)
+            0 !== this.生效客户端类型 && 1 !== this.生效客户端类型 && 6 !== this.生效客户端类型 && 9 !== this.生效客户端类型 && 10 !== this.生效客户端类型 && (e = t, 7 !== this.生效客户端类型) && 8 !== this.生效客户端类型 && 11 !== this.生效客户端类型 && 12 !== this.生效客户端类型 && (this.相机修改配置.IsLockInput = !0, this.相机修改配置.OverrideCameraInput = !0), this.ModifyInstance = r.ApplyCameraModify(this.Tag, MODIFY_TIME_LENGTH, this.淡入时间, this.淡出时间, this.相机修改配置, i, this.打断淡出时间, this.淡入曲线, this.淡出曲线, e, this.CameraAttachSocket, t)
         }
         return !0
     }

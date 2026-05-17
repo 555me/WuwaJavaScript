@@ -48,14 +48,14 @@ class PendingVideoSound {
 }
 class VideoView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.xNo = void 0, this.wNo = void 0, this.BNo = void 0, this._hc = void 0, this.bNo = void 0, this.ONo = void 0, this.kNo = void 0, this.deo = void 0, this.MUe = ResourceSystem_1.ResourceSystem.InvalidId, this.RTn = !1, this.FNo = !1, this.VNo = !1, this.Qrp = [], this.Xrp = [], this.$ul = void 0, this.Xul = void 0, this.ngl = void 0, this.Pbn = !0, this.sgl = 4e3, this.agl = 1e3, this.lgl = 0, this.hgl = !1, this.YCl = 0, this.zCl = 0, this.b3c = IAction_1.EMovieBackgroundType.Black, this.fkl = new Set, this.Lxg = 0, this.Mp4FadeOutTime = 0, this.BlackBorderFadeOutTime = 0, this.GRf = !1, this.FRf = 0, this.j1p = !1, this.HNo = () => {
+        super(...arguments), this.xNo = void 0, this.wNo = void 0, this.BNo = void 0, this._hc = void 0, this.bNo = void 0, this.ONo = void 0, this.kNo = void 0, this.deo = void 0, this.MUe = ResourceSystem_1.ResourceSystem.InvalidId, this.RTn = !1, this.FNo = !1, this.VNo = !1, this.wcp = [], this.Pcp = [], this.$ul = void 0, this.Xul = void 0, this.ngl = void 0, this.Pbn = !0, this.sgl = 4e3, this.agl = 1e3, this.lgl = 0, this.hgl = !1, this.YCl = 0, this.zCl = 0, this.b3c = IAction_1.EMovieBackgroundType.Black, this.fkl = new Set, this.Lxg = 0, this.Mp4FadeOutTime = 0, this.BlackBorderFadeOutTime = 0, this.GRf = !1, this.FRf = 0, this.YSp = !1, this.HNo = () => {
             ControllerHolder_1.ControllerHolder.FlowController.BackgroundFlow("UI点击跳过(VideoView)")
         }, this.Bra = i => {
             this.OpenParam = i, this.OnStart(), this.Pbn = !1, this.XNo()
         }, this.jNo = () => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 27, "UE.EApplicationDelegate.ApplicationHasReactivatedDelegate", ["this.VideoPauseTime", this.kNo]), this.VNo = !0, this.kNo && (2 !== Info_1.Info.PlatformType && 8 !== Info_1.Info.PlatformType && this.wNo?.Seek(this.kNo), this.wNo?.Play(), this.kNo = void 0), this.ONo && this.kNo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 55, "[VideoView] ResumeVideo 当前只绑定返回应用，全部音频已在CPP的返回应用时处理，跳过此处的音频 Resume"), void 0 !== this.bNo) && TimerSystem_1.GameplayTimerSystem.IsPause(this.bNo) && TimerSystem_1.GameplayTimerSystem.Resume(this.bNo)
         }, this.WNo = () => {
-            this.kNo = this.wNo?.GetTime(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 27, "UE.EApplicationDelegate.ApplicationWillDeactivateDelegate", ["this.VideoPauseTime", this.kNo]), this.VNo = !1, 2 !== Info_1.Info.PlatformType && 8 !== Info_1.Info.PlatformType && this.wNo?.Pause(), this.ONo && 0 !== this.Qrp.length && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 55, "[VideoView] PauseVideo 当前只绑定切换后台，全部音频已在CPP的切换后台时处理，跳过此处的音频 Pause"), void 0 === this.bNo || TimerSystem_1.GameplayTimerSystem.IsPause(this.bNo) || TimerSystem_1.GameplayTimerSystem.Pause(this.bNo))
+            this.kNo = this.wNo?.GetTime(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 27, "UE.EApplicationDelegate.ApplicationWillDeactivateDelegate", ["this.VideoPauseTime", this.kNo]), this.VNo = !1, 2 !== Info_1.Info.PlatformType && 8 !== Info_1.Info.PlatformType && this.wNo?.Pause(), this.ONo && 0 !== this.wcp.length && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 55, "[VideoView] PauseVideo 当前只绑定切换后台，全部音频已在CPP的切换后台时处理，跳过此处的音频 Pause"), void 0 === this.bNo || TimerSystem_1.GameplayTimerSystem.IsPause(this.bNo) || TimerSystem_1.GameplayTimerSystem.Pause(this.bNo))
         }, this.wbn = () => {
             var i = this.OpenParam.RemainViewWhenEnd;
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Video", 38, "开始关闭VideoView", ["bRemain", i]), this.GRf || (this._jm(!1), this.wqg()), this.$ul && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Video", 38, "MediaPlayer还在倒计时检查状态中,提前移除TimeTimer"), this.$ul.Remove(), this.$ul = void 0), this.Xul && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Video", 38, "MediaPlayer还在倒计时检查状态中,提前移除FrameTimer"), this.Xul.Remove(), this.Xul = void 0), this.ngl && (this.ngl.Remove(), this.ngl = void 0), this.hVs(), i ? (this.bra(), (0, this.OpenParam?.VideoCloseCb)?.(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 16, "VideoView callback done")) : (this.Pbn || this.CloseMe(), this.Pbn = !0, LevelLoadingController_1.LevelLoadingController.CloseLoading(18))
@@ -90,9 +90,9 @@ class VideoView extends UiTickViewBase_1.UiTickViewBase {
                 } else Log_1.Log.CheckError() && Log_1.Log.Error("Video", 38, "mediaSource加载失败", ["配置名称", o.CgName], ["视频路径", o.CgFile]), this.wbn()
             }), this.MUe < 0 && (Log_1.Log.CheckError() && Log_1.Log.Error("Video", 38, "mediaSource加载失败", ["配置名称", o.CgName], ["视频路径", o.CgFile]), this.wbn())
         }, this.UVu = () => {
-            if (this.Qrp.length = 0, this.Xrp.length = 0, this.ONo) {
-                for (const i of ConfigManager_1.ConfigManager.VideoConfig.GetVideoSounds(this.ONo)) 0 === i.StartMoment ? this.Yrp(i) : (this.Xrp.push(new PendingVideoSound(i, i.StartMoment * CommonDefine_1.MILLIONSECOND_PER_SECOND)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 26, "添加视频音效", ["eventName", i.EventPath], ["startMomentMs", i.StartMoment * CommonDefine_1.MILLIONSECOND_PER_SECOND]));
-                this.Xrp.sort((i, e) => e.StartMomentMs - i.StartMomentMs)
+            if (this.wcp.length = 0, this.Pcp.length = 0, this.ONo) {
+                for (const i of ConfigManager_1.ConfigManager.VideoConfig.GetVideoSounds(this.ONo)) 0 === i.StartMoment ? this.Acp(i) : (this.Pcp.push(new PendingVideoSound(i, i.StartMoment * CommonDefine_1.MILLIONSECOND_PER_SECOND)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 26, "添加视频音效", ["eventName", i.EventPath], ["startMomentMs", i.StartMoment * CommonDefine_1.MILLIONSECOND_PER_SECOND]));
+                this.Pcp.sort((i, e) => e.StartMomentMs - i.StartMomentMs)
             }
             this.YNo(), this.Lxg = UE.KismetMathLibrary.GetTotalMilliseconds(this.wNo.GetDuration()), this.FRf = this.xNo.GetWidth() / this.xNo.GetHeight(), this.VNo = !0, this.wNo.Play(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Video", 27, "监听到Open回调，视频播放开始", ["视频名称", this.ONo])
         }, this.YNo = () => {
@@ -130,7 +130,7 @@ class VideoView extends UiTickViewBase_1.UiTickViewBase {
             e = (this.wNo = i?.GetMediaPlayer(), this.wNo || Log_1.Log.CheckError() && Log_1.Log.Error("Video", 38, "获取MediaPlayer异常！！"), this.GetText(2).SetUIActive(!1), this.b3c = void 0, this.OpenParam);
         this.Mp4FadeOutTime = (e?.Mp4FadeOutTime ?? 0) * CommonDefine_1.MILLIONSECOND_PER_SECOND, this.BlackBorderFadeOutTime = (e?.BlackBorderFadeOutTime ?? 0) * CommonDefine_1.MILLIONSECOND_PER_SECOND, e?.Mp4BlendAnim && ControllerHolder_1.ControllerHolder.PlotBlendController.SetupInfo(e.Mp4BlendAnim, e.VideoDataConf.CgName), ModelManager_1.ModelManager.GameModeModel.Mp4FadeInScreenColor ? this.b3c = ModelManager_1.ModelManager.GameModeModel.Mp4FadeInScreenColor : this.b3c = e?.BackgroundColor?.FadeInBackgroundType ?? IAction_1.EMovieBackgroundType.Black;
         let t = void 0;
-        t = this.b3c === IAction_1.EMovieBackgroundType.White ? new UE.LinearColor(1, 1, 1, 1) : (IAction_1.EMovieBackgroundType.Black, new UE.LinearColor(0, 0, 0, 1)), this.j1p = !i.ClearColor.op_Equality(t), i.ClearColor = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 26, "改变CG界面底色", ["color", this.b3c], ["HasChangeColor", this.j1p]);
+        t = this.b3c === IAction_1.EMovieBackgroundType.White ? new UE.LinearColor(1, 1, 1, 1) : (IAction_1.EMovieBackgroundType.Black, new UE.LinearColor(0, 0, 0, 1)), this.YSp = !i.ClearColor.op_Equality(t), i.ClearColor = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 26, "改变CG界面底色", ["color", this.b3c], ["HasChangeColor", this.YSp]);
         e = UiLayer_1.UiLayer.UiRootItem.GetWidth() / UiLayer_1.UiLayer.UiRootItem.GetHeight();
         ModelManager_1.ModelManager.PlotModel.LastPlotAspect !== PlotModel_1.INVALID_NUM && 1 < e && (this.zCl = ModelManager_1.ModelManager.PlotModel.LastPlotAspect, this.zCl < 2.3 && (this.zCl = e), this.ZCl(this.zCl)), this.sgl = CommonParamById_1.configCommonParamById.GetIntConfig("VideoViewLerpFullTime") ?? 4e3, this.agl = CommonParamById_1.configCommonParamById.GetIntConfig("VideoViewLerpWaitTime") ?? 1e3, this.fkl.clear(), this.GRf = !1
     }
@@ -139,7 +139,7 @@ class VideoView extends UiTickViewBase_1.UiTickViewBase {
         i < t ? (e = UiLayer_1.UiLayer.UiRootItem.GetHeight() * i, this.xNo.SetWidth(e), this.xNo.SetHeight(UiLayer_1.UiLayer.UiRootItem.GetHeight())) : t < i && (e = UiLayer_1.UiLayer.UiRootItem.GetWidth() / i, this.xNo.SetHeight(e), this.xNo.SetWidth(UiLayer_1.UiLayer.UiRootItem.GetWidth()))
     }
     async OnPlayingStartSequenceAsync() {
-        if (this.j1p) {
+        if (this.YSp) {
             const i = new CustomPromise_1.CustomPromise;
             this.SetUiActive(!1), TimerSystem_1.GameplayTimerSystem.Delay(() => {
                 this.SetUiActive(!0), i.SetResult()
@@ -151,10 +151,10 @@ class VideoView extends UiTickViewBase_1.UiTickViewBase {
     }
     bra() {
         if (void 0 !== this.bNo && (TimerSystem_1.GameplayTimerSystem.Remove(this.bNo), this.bNo = void 0), this.MUe !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.MUe), this.MUe = ResourceSystem_1.ResourceSystem.InvalidId), this.ONo = void 0, this.wNo?.OnEndReached.Remove(this.KNo), this.wNo?.OnMediaOpened.Remove(this.UVu), this.wNo?.OnMediaOpenFailed.Remove(this.QNo), this.wNo?.Close(), this.wNo = void 0, this.BNo = void 0, this.kNo = void 0, this.VNo = !1, !this.FNo)
-            for (const i of this.Qrp) AudioSystem_1.AudioSystem.ExecuteAction(i.Handle, 0, {
+            for (const i of this.wcp) AudioSystem_1.AudioSystem.ExecuteAction(i.Handle, 0, {
                 TransitionDuration: 0
             });
-        this.Qrp.length = 0, this.Xrp.length = 0, AudioSystem_1.AudioSystem.SetState(AudioDefine_1.PLOT_VIDEO_GROUP, AudioDefine_1.PLOT_NOT_VIDEO), this.RTn = !1, this.deo?.OnClear(), this.deo?.RemoveEventListener(), this.deo = void 0
+        this.wcp.length = 0, this.Pcp.length = 0, AudioSystem_1.AudioSystem.SetState(AudioDefine_1.PLOT_VIDEO_GROUP, AudioDefine_1.PLOT_NOT_VIDEO), this.RTn = !1, this.deo?.OnClear(), this.deo?.RemoveEventListener(), this.deo = void 0
     }
     OnBeforeHide() {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VideoViewHide, this.FNo), this.fkl.forEach(i => {
@@ -181,9 +181,9 @@ class VideoView extends UiTickViewBase_1.UiTickViewBase {
     OnRemoveEventListener() {
         Application_1.Application.RemoveApplicationHandler(1, this.jNo), Application_1.Application.RemoveApplicationHandler(0, this.WNo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlayVideo, this.Bra)
     }
-    Yrp(i) {
+    Acp(i) {
         var e, t = (0, AudioSystem_1.parseAudioEventPath)(i.EventPath);
-        t && (e = AudioSystem_1.AudioSystem.PostEvent(t, void 0)) !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (i = i.EndMoment < 0 ? -1 : i.EndMoment * CommonDefine_1.MILLIONSECOND_PER_SECOND, this.Qrp.push(new VideoSoundPlay(e, i)), this.Qrp.sort((i, e) => e.EndMomentMs - i.EndMomentMs), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Video", 26, "播放视频音效", ["eventName", t], ["endMomentMs", i])
+        t && (e = AudioSystem_1.AudioSystem.PostEvent(t, void 0)) !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (i = i.EndMoment < 0 ? -1 : i.EndMoment * CommonDefine_1.MILLIONSECOND_PER_SECOND, this.wcp.push(new VideoSoundPlay(e, i)), this.wcp.sort((i, e) => e.EndMomentMs - i.EndMomentMs), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Video", 26, "播放视频音效", ["eventName", t], ["endMomentMs", i])
     }
     JNo(e) {
         if (this.BNo?.length) {
@@ -225,17 +225,17 @@ class VideoView extends UiTickViewBase_1.UiTickViewBase {
     OnTick(i) {
         if (this.VNo) {
             var e = UE.KismetMathLibrary.GetTotalMilliseconds(this.wNo.GetTime());
-            for (this.JNo(e), this.chc(e); 0 < this.Xrp.length;) {
-                var t = this.Xrp[this.Xrp.length - 1];
+            for (this.JNo(e), this.chc(e); 0 < this.Pcp.length;) {
+                var t = this.Pcp[this.Pcp.length - 1];
                 if (!(e >= t.StartMomentMs)) break;
-                this.Xrp.pop(), this.Yrp(t.SoundConf)
+                this.Pcp.pop(), this.Acp(t.SoundConf)
             }
-            for (; 0 < this.Qrp.length;) {
-                var o = this.Qrp[this.Qrp.length - 1];
+            for (; 0 < this.wcp.length;) {
+                var o = this.wcp[this.wcp.length - 1];
                 if (!(0 <= o.EndMomentMs && e >= o.EndMomentMs)) break;
                 AudioSystem_1.AudioSystem.ExecuteAction(o.Handle, 0, {
                     TransitionDuration: 0
-                }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 26, "停止视频音效", ["eventName", o.Handle], ["endMomentMs", o.EndMomentMs]), this.Qrp.pop()
+                }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 26, "停止视频音效", ["eventName", o.Handle], ["endMomentMs", o.EndMomentMs]), this.wcp.pop()
             }
             0 < this.Mp4FadeOutTime && this.Lxg - e <= this.Mp4FadeOutTime && (this.NRf(), this.GetRootItem().SetAlpha(MathUtils_1.MathUtils.GetRangePct(0, this.Mp4FadeOutTime, this.Lxg - e))), VideoLauncher_1.VideoLauncher.OnCheckFrameEvent?.(e)
         }

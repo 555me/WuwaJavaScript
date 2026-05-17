@@ -7,7 +7,7 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class RoguelikePhantomSelectDragItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.OnSelectCallback = void 0, this.CanToggleStateChange = void 0, this.$8i = void 0, this.SDC = () => {
+        super(...arguments), this.OnSelectCallback = void 0, this.CanToggleStateChange = void 0, this.$8i = void 0, this.T2C = () => {
             var t;
             return !this.CanToggleStateChange || (t = this.GetExtendToggle(0).GetToggleState(), this.CanToggleStateChange(1 === t))
         }, this.kqe = t => {
@@ -24,7 +24,7 @@ class RoguelikePhantomSelectDragItem extends GridProxyAbstract_1.GridProxyAbstra
         ]
     }
     OnStart() {
-        this.GetExtendToggle(0).CanExecuteChange.Bind(this.SDC)
+        this.GetExtendToggle(0).CanExecuteChange.Bind(this.T2C)
     }
     SetToggleInteractive(t) {
         this.GetExtendToggle(0).SetSelfInteractive(t)

@@ -129,7 +129,7 @@ class RogueInfoViewTokenDetailGrid extends LoopScrollMediumItemGrid_1.LoopScroll
 exports.RogueInfoViewTokenDetailGrid = RogueInfoViewTokenDetailGrid;
 class RogueInfoViewTokenDetail extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.LoopScrollView = void 0, this.DetailItem = void 0, this.UiViewSequence = void 0, this._ZC = (e, t) => {
+        super(...arguments), this.LoopScrollView = void 0, this.DetailItem = void 0, this.UiViewSequence = void 0, this.Iap = (e, t) => {
             e = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueBuffConfig(e.ConfigId)?.Quality, t = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueBuffConfig(t.ConfigId)?.Quality;
             return void 0 === e || void 0 === t ? 0 : t - e
         }, this.Oho = () => {
@@ -149,7 +149,7 @@ class RogueInfoViewTokenDetail extends UiPanelBase_1.UiPanelBase {
     async OnBeforeStartAsync() {
         this.DetailItem = new CommonSelectItem_1.CommonSelectItem, await this.DetailItem.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.LoopScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.Oho);
         var e = ModelManager_1.ModelManager.RoguelikeModel.RogueInfo.BuffEntryList;
-        e.sort(this._ZC), await this.LoopScrollView.RefreshByDataAsync(e)
+        e.sort(this.Iap), await this.LoopScrollView.RefreshByDataAsync(e)
     }
     OnStart() {
         this.DetailItem.SetActive(!1)
@@ -158,7 +158,7 @@ class RogueInfoViewTokenDetail extends UiPanelBase_1.UiPanelBase {
         this.LoopScrollView.SelectGridProxy(0, !0)
     }
     Update(e) {
-        this.LoopScrollView?.ReloadData(e.sort(this._ZC))
+        this.LoopScrollView?.ReloadData(e.sort(this.Iap))
     }
     OnSelected(e, t) {
         var i = this.LoopScrollView.GetSelectedGridIndex();

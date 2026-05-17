@@ -459,6 +459,11 @@ class FishingModel extends ModelBase_1.ModelBase {
             if (e.IsFinished && !e.IsTaken) return !0;
         return !1
     }
+    IsAllHandBookRewardTaken() {
+        for (const e of this.FishingItemHandBookRewardMap.values())
+            if (!e.IsTaken) return !1;
+        return !0
+    }
 }
 exports.FishingModel = FishingModel;
 //# sourceMappingURL=FishingModel.js.map

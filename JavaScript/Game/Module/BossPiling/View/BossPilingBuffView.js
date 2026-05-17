@@ -15,7 +15,7 @@ class BossPilingBuffView extends UiViewBase_1.UiViewBase {
         super(...arguments), this.DataInfo = void 0, this.CaptionItem = void 0, this.DetailPanel = void 0, this.MultiScroll = void 0, this.CurSelect = -1, this.CurInfo = void 0, this.LevelSequence = void 0, this.Scg = [], this.OZt = i => {
             this.CurSelect = i.BuffId, this.CurInfo = i, this.RefreshTips();
             for (let i = 0; i < this.Scg.length; i++) this.MultiScroll.RefreshProxyDirectly(i)
-        }, this.qqC = i => i === this.CurSelect, this.J2i = () => {
+        }, this.t4C = i => i === this.CurSelect, this.J2i = () => {
             this.CloseMe()
         }
     }
@@ -45,7 +45,7 @@ class BossPilingBuffView extends UiViewBase_1.UiViewBase {
             for (const o of s) {
                 -1 === this.CurSelect && (this.CurSelect = o.BuffId, this.CurInfo = o);
                 var h = new BossPilingBuffItem_1.BossPilingBuffItemData;
-                h.Data = o, h.OnToggleClicked = this.OZt, h.IsSelectedCb = this.qqC, this.Scg.push(h)
+                h.Data = o, h.OnToggleClicked = this.OZt, h.IsSelectedCb = this.t4C, this.Scg.push(h)
             }
         }
     }

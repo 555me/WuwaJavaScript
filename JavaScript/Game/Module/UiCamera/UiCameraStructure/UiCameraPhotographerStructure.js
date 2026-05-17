@@ -71,11 +71,17 @@ class UiCameraPhotographerStructure extends UiCameraStructure_1.UiCameraStructur
     MoveRight(t) {
         this.$Uo.MoveRight(t)
     }
+    MoveForward(t) {
+        this.$Uo.MoveForward(t)
+    }
     AddCameraArmPitchInput(t) {
         this.$Uo.AddCameraArmPitchInput(t)
     }
     AddCameraArmYawInput(t) {
         this.$Uo.AddCameraArmYawInput(t)
+    }
+    SetCameraArmRoll(t) {
+        this.$Uo.SetCameraArmRoll(t)
     }
     SetFov(t) {
         this.$Uo.SetFov(t)

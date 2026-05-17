@@ -19,7 +19,7 @@ class InstanceDungeonMatchingCountDown extends UiPanelBase_1.UiPanelBase {
         }, this.yct = e => {
             "Close" !== e && "Finish" !== e || this.SetUiActive(!1), this.I1i?.(e)
         }, this.D1i = () => {
-            (UiManager_1.UiManager.IsViewShow("InstanceDungeonEntranceView") || UiManager_1.UiManager.IsViewShow("OnlineWorldHallView") || UiManager_1.UiManager.IsViewShow("EditBattleTeamView") || UiManager_1.UiManager.IsViewShow("DangoAbyssInsSelectView")) && this.GetText(5)?.SetText(TimeUtil_1.TimeUtil.GetTimeString(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.MatchingTime))
+            (UiManager_1.UiManager.IsViewShow("InstanceDungeonEntranceView") || UiManager_1.UiManager.IsViewShow("OnlineWorldHallView") || UiManager_1.UiManager.IsViewShow("EditBattleTeamView") || UiManager_1.UiManager.IsViewShow("DangoAbyssInsSelectView") || UiManager_1.UiManager.IsViewShow("MultiMotorChoseLevelView")) && this.GetText(5)?.SetText(TimeUtil_1.TimeUtil.GetTimeString(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.MatchingTime))
         }
     }
     OnRegisterComponent() {

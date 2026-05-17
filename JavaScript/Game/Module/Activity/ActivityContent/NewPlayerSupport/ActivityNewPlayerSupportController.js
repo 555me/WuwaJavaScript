@@ -37,7 +37,7 @@ class ActivityNewPlayerSupportController extends ActivityControllerBase_1.Activi
         }, this.eJf = () => {
             var e = ModelManager_1.ModelManager.GameModeModel.WorldDone,
                 e = (this.Jca.set(ActivityNewPlayerSupportDefine_1.ENewPlayerSupportStartCondition.WorldDone, e), this.X4c?.IsActivityFirstShow ?? !1);
-            this.Jca.set(ActivityNewPlayerSupportDefine_1.ENewPlayerSupportStartCondition.FirstShow, e), this.zca()
+            this.Jca.set(ActivityNewPlayerSupportDefine_1.ENewPlayerSupportStartCondition.FirstShow, e), this.zca(!0)
         }
     }
     get ActivityData() {
@@ -57,10 +57,10 @@ class ActivityNewPlayerSupportController extends ActivityControllerBase_1.Activi
         return this.Jca.clear(), !0
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(15389, this.Fqf), Net_1.Net.Register(25674, this.sNf)
+        Net_1.Net.Register(28009, this.Fqf), Net_1.Net.Register(18065, this.sNf)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(15389), Net_1.Net.UnRegister(25674)
+        Net_1.Net.UnRegister(28009), Net_1.Net.UnRegister(18065)
     }
     OnOpenView(e) {}
     OnGetActivityResource(e) {
@@ -77,22 +77,22 @@ class ActivityNewPlayerSupportController extends ActivityControllerBase_1.Activi
             if (UiManager_1.UiManager.IsViewOpen(e)) return !0;
         return !1
     }
-    zca() {
+    zca(t = !1) {
         if (PublicUtil_1.PublicUtil.GetIsSilentLogin() || this.X4c?.AlreadyStartView) this.Yig();
         else {
             let e = !0;
-            for (const i in ActivityNewPlayerSupportDefine_1.ENewPlayerSupportStartCondition) {
-                var t = Number(i);
-                if (!isNaN(t))
-                    if (!(this.Jca.get(t) ?? !1)) {
+            for (const o in ActivityNewPlayerSupportDefine_1.ENewPlayerSupportStartCondition) {
+                var r = Number(o);
+                if (!isNaN(r))
+                    if (!(this.Jca.get(r) ?? !1)) {
                         e = !1;
                         break
                     }
             }
-            var r;
-            e ? (r = new SplashScreenTask_1.SplashScreenTask(6, 0, () => {
+            var i;
+            e ? (i = new SplashScreenTask_1.SplashScreenTask(6, 0, () => {
                 UiManager_1.UiManager.OpenView("ActivityNewPlayerSupportStartupView")
-            }), ControllerHolder_1.ControllerHolder.SplashScreenController.PushSplashScreenTask(r)) : this.Yig()
+            }), ControllerHolder_1.ControllerHolder.SplashScreenController.PushSplashScreenTask(i, t)) : this.Yig()
         }
     }
     Yig() {
@@ -100,8 +100,8 @@ class ActivityNewPlayerSupportController extends ActivityControllerBase_1.Activi
     }
     RequestRewardTask(e, t = !1) {
         let v = [];
-        t ? v = this.ActivityData?.GetCanReceiveTaskIdList() ?? [] : v.push(e), !v || v.length <= 0 || ((t = Protocol_1.Aki.Protocol.rpf.create()).B6n = v, Net_1.Net.Call(28466, t, e => {
-            if (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 25292);
+        t ? v = this.ActivityData?.GetCanReceiveTaskIdList() ?? [] : v.push(e), !v || v.length <= 0 || ((t = Protocol_1.Aki.Protocol.rpf.create()).B6n = v, Net_1.Net.Call(27388, t, e => {
+            if (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 17339);
             else {
                 var t = new Map;
                 for (const l of v) {
@@ -123,15 +123,15 @@ class ActivityNewPlayerSupportController extends ActivityControllerBase_1.Activi
     }
     RequestTrialRoleLvUp(e) {
         var t = Protocol_1.Aki.Protocol.npf.create();
-        t._pf = e, Net_1.Net.Call(18825, t, e => {
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 16578) : (this.aNf(e.Q6n, e.l_g), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.ActivityData.Id))
+        t._pf = e, Net_1.Net.Call(20407, t, e => {
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 16830) : (this.aNf(e.Q6n, e.l_g), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.ActivityData.Id))
         })
     }
     RequestSetCurUseTrialRole(e, r) {
         var t;
-        2 === RoleUtils_1.RoleUtils.GetTrialRoleType(e) && ((t = Protocol_1.Aki.Protocol.Rwf.create())._pf = e, Net_1.Net.Call(20401, t, e => {
+        2 === RoleUtils_1.RoleUtils.GetTrialRoleType(e) && ((t = Protocol_1.Aki.Protocol.Rwf.create())._pf = e, Net_1.Net.Call(16492, t, e => {
             var t;
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 16731) : (t = e.Q6n, this.ActivityData?.UpdateCurUseTrialRole(t, e.l_g), r?.(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityNewPlayerSupportCurTrialRoleChange, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.X4c.Id))
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 16191) : (t = e.Q6n, this.ActivityData?.UpdateCurUseTrialRole(t, e.l_g), r?.(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityNewPlayerSupportCurTrialRoleChange, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.X4c.Id))
         }))
     }
     OpenTrialRoleView(e = void 0) {

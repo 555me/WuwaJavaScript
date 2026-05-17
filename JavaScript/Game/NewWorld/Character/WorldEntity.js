@@ -29,7 +29,7 @@ class WorldEntity extends Entity_1.Entity {
                     case Protocol_1.Aki.Protocol.kks.HI_:
                     case Protocol_1.Aki.Protocol.kks.Proto_SceneEntity:
                     case Protocol_1.Aki.Protocol.kks.Proto_ClientOnly:
-                        return this.DgC(t) ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsNormalEntityAlwaysTickConfig : GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsNormalEntityAlwaysTickWithoutNotRenderedConfig
+                        return this.opC(t) ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsNormalEntityAlwaysTickConfig : GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsNormalEntityAlwaysTickWithoutNotRenderedConfig
                 }
                 return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsAlwaysTickHotFixConfig
             }
@@ -37,7 +37,7 @@ class WorldEntity extends Entity_1.Entity {
             var i = t.GetComponent(141),
                 l = t.GetComponent(306);
             if (i && l) return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsMoveSceneItemEntityConfig;
-            l = t.GetComponent(348);
+            l = t.GetComponent(349);
             if (i && l) return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsMoveSceneItemEntityConfig;
             i = n.GetBaseInfo();
             i && void 0 !== i.Category.MonsterMatchType && (a = i?.Category.MonsterMatchType)
@@ -65,9 +65,9 @@ class WorldEntity extends Entity_1.Entity {
                 return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsNormalEntityGroupConfig
         }
     }
-    static DgC(t) {
+    static opC(t) {
         var r = t.GetComponent(0)?.GetTemplateId();
-        return 14750008 === r || 34900001 === r || 122900013 === r || 143000034 === r || 36000062 === r || !(!(r = t.GetComponent(92)) || !r.PullCollectionWithProgress)
+        return 14750008 === r || 34900001 === r || 122900013 === r || 143000034 === r || !(!(r = t.GetComponent(92)) || !r.PullCollectionWithProgress)
     }
     OnRespawn(t) {
         return !0

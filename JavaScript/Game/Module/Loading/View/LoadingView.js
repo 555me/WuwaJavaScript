@@ -7,7 +7,7 @@ const UE = require("ue"),
     LoadingViewBase_1 = require("./LoadingViewBase");
 class LoadingView extends LoadingViewBase_1.LoadingViewBase {
     constructor() {
-        super(...arguments), this.iPC = 0
+        super(...arguments), this.QUC = 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -26,7 +26,7 @@ class LoadingView extends LoadingViewBase_1.LoadingViewBase {
         ]
     }
     OnStart() {
-        this.iPC = this.GetItem(9).Width, super.OnStart(), this.GetButton(4).RootUIComp.SetUIActive(1 < this.ShowData.GetTipCount()), this.RootItem?.SetAlpha(1)
+        this.QUC = this.GetItem(9).Width, super.OnStart(), this.GetButton(4).RootUIComp.SetUIActive(1 < this.ShowData.GetTipCount()), this.RootItem?.SetAlpha(1)
     }
     OnAfterShow() {
         super.OnAfterShow(), this.Ovi()
@@ -42,7 +42,7 @@ class LoadingView extends LoadingViewBase_1.LoadingViewBase {
     }
     UpdateProgressRate(i) {
         this.SetTextureProgressRate(0, i);
-        i = this.iPC * i;
+        i = this.QUC * i;
         this.GetItem(8)?.SetAnchorOffsetX(i)
     }
     UpdateProgressValue(i) {

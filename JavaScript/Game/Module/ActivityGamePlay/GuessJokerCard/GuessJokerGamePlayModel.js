@@ -27,7 +27,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     GuessJokerUtils_1 = require("./GuessJokerUtils");
 class GuessJokerGamePlayModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.CLf = void 0, this.C_u = !1, this.IsExit = !1, this.nLf = void 0, this.N8g = void 0, this.V8g = void 0, this.yq = -1, this.uzg = "", this.dFe = -1, this.IsFinish = !1, this.W2f = void 0, this.Q2f = void 0, this.rnu = new Map, this.RoundNumber = 0, this.qkt = [], this.FirstPlayerTurn = 1, this._Lf = 1, this.Q9o = void 0, this.Llg = void 0, this.ShowInitialNoPairTip = !0, this.pTg = new Map, this.YOg = void 0, this.hGg = void 0, this.lGg = void 0, this.i9g = new Map, this.IsShowAiCards = !1, this.OnPlotSequenceEnd = () => {
+        super(...arguments), this.CLf = void 0, this.C_u = !1, this.IsExit = !1, this.nLf = void 0, this.N8g = void 0, this.V8g = void 0, this.yq = -1, this.SZg = "", this.dFe = -1, this.IsFinish = !1, this.W2f = void 0, this.Q2f = void 0, this.rnu = new Map, this.RoundNumber = 0, this.qkt = [], this.FirstPlayerTurn = 1, this._Lf = 1, this.Q9o = void 0, this.Llg = void 0, this.ShowInitialNoPairTip = !0, this.pTg = new Map, this.YOg = void 0, this.hGg = void 0, this.lGg = void 0, this.i9g = new Map, this.IsShowAiCards = !1, this.OnPlotSequenceEnd = () => {
             this.GetGamePlayView() && this.OpenGamePlayView()
         }, this.H8g = e => {
             this.CLf.Tick(e), this.Q9o?.Tick(e), this.Llg?.Tick(e)
@@ -67,7 +67,7 @@ class GuessJokerGamePlayModel extends ModelBase_1.ModelBase {
         return this.C_u
     }
     InitData(e, t, r) {
-        this.yq = t, this.uzg = r;
+        this.yq = t, this.SZg = r;
         r = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerLevelById(t);
         if (r) {
             if (this.dFe = r.AiRole, Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "GuessJoker初始化Npc roleId", ["levelId", t], ["RoleId", this.dFe]), e.xXm && e.xXm.Yru) {
@@ -104,7 +104,7 @@ class GuessJokerGamePlayModel extends ModelBase_1.ModelBase {
         for (const t of e) this.rnu.get(t) && this.rnu.delete(t)
     }
     ClearData() {
-        this.C_u = !1, this.IsExit = !1, this.rnu.clear(), this.Q9o?.Destroy(), this.Q9o = void 0, this.Llg?.Destroy(), this.Llg = void 0, this._1o(), this.W2f = void 0, this.Q2f = void 0, this.ShowInitialNoPairTip = !0, this.dFe = -1, this.uzg = "", this.pTg.clear(), this.YOg?.Clear(), this.YOg = void 0, this.hGg = void 0, this.lGg = void 0, this.CLf = void 0
+        this.C_u = !1, this.IsExit = !1, this.rnu.clear(), this.Q9o?.Destroy(), this.Q9o = void 0, this.Llg?.Destroy(), this.Llg = void 0, this._1o(), this.W2f = void 0, this.Q2f = void 0, this.ShowInitialNoPairTip = !0, this.dFe = -1, this.SZg = "", this.pTg.clear(), this.YOg?.Clear(), this.YOg = void 0, this.hGg = void 0, this.lGg = void 0, this.CLf = void 0
     }
     EVu() {
         this.N8g && this._1o(), this.N8g = TimerSystem_1.GameplayTimerSystem.Forever(this.H8g, TimerSystem_1.MIN_TIME)
@@ -437,7 +437,7 @@ class GuessJokerGamePlayModel extends ModelBase_1.ModelBase {
     }
     GuessJokerExitSaveReport() {
         var e, t, r;
-        this.C_u && ((e = new LogReportDefine_1.GuessJokerExitSaveReport).i_level_id = this.yq, e.s_trace_id = this.uzg, e.i_turn_id = this.RoundNumber, t = this.GetRoleData(0)?.GetHp() ?? 0, r = this.GetRoleData(1)?.GetHp() ?? 0, e.i_role_hp = t, e.i_enemy_hp = r, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e))
+        this.C_u && ((e = new LogReportDefine_1.GuessJokerExitSaveReport).i_level_id = this.yq, e.s_trace_id = this.SZg, e.i_turn_id = this.RoundNumber, t = this.GetRoleData(0)?.GetHp() ?? 0, r = this.GetRoleData(1)?.GetHp() ?? 0, e.i_role_hp = t, e.i_enemy_hp = r, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e))
     }
 }
 exports.GuessJokerGamePlayModel = GuessJokerGamePlayModel;

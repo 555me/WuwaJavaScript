@@ -76,6 +76,9 @@ class PatrolMoveLogic {
                 UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, i.ToUeVector(), 35, 10, t === this.NOe ? ColorUtils_1.ColorUtils.LinearRed : ColorUtils_1.ColorUtils.LinearGreen, 1)
             }
     }
+    ForceSetToLastPatrolPoint(t, i) {
+        this.KJo.DeepCopy(t), this.oRe?.MainAnimInstance?.ConsumeExtractedRootMotion(1), this.Hte.ClearInput(), this.oRe && 1 < this.Entity.GetTickInterval() ? (t = this.oRe.GetMeshTransform(), this.rzo(), this.oRe.SetModelBuffer(t, i * CommonDefine_1.MILLIONSECOND_PER_SECOND * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)) : this.rzo(), this.KJo.Set(0, 0, 0)
+    }
 }
 exports.PatrolMoveLogic = PatrolMoveLogic;
 //# sourceMappingURL=PatrolMoveLogic.js.map

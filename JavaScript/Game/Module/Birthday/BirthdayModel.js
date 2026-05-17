@@ -49,11 +49,11 @@ class BirthdayModel extends ModelBase_1.ModelBase {
         var e = [],
             t = Array.from(RoleBirthdayAll_1.configRoleBirthdayAll.GetConfigList() ?? []);
         t.sort((e, t) => {
-            var r, i, a = e.RoleId,
-                o = t.RoleId,
-                n = this.IsRoleSelected(a),
-                h = this.IsRoleSelected(o);
-            return n || h ? n ? 1 : -1 : (h = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(a), n = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(o), r = !h && 0 !== e.Priority, i = !n && 0 !== t.Priority, r && i ? t.Priority - e.Priority : r || i ? i ? 1 : -1 : h && n ? (t = h.GetFavorData().GetFavorLevel()) !== (e = n.GetFavorData().GetFavorLevel()) ? e - t : (r = h.GetFavorData().GetFavorExp()) !== (i = n.GetFavorData().GetFavorExp()) ? i - r : (e = h.GetRoleCreateTime(), n.GetRoleCreateTime() - e) : h || n ? n ? 1 : -1 : o - a)
+            var e = e.RoleId,
+                t = t.RoleId,
+                r = this.IsRoleSelected(e),
+                i = this.IsRoleSelected(t);
+            return r || i ? r ? 1 : -1 : t - e
         });
         for (const r of t) r && e.push(r.RoleId);
         return e

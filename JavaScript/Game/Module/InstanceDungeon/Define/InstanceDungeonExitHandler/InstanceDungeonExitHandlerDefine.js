@@ -2,7 +2,8 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.dungeonExitHandlerMap = void 0;
-const BattleBabelTowerExitHandler_1 = require("./BattleBabelTowerExitHandler"),
+const AdamSmasherExitHandler_1 = require("./AdamSmasherExitHandler"),
+    BattleBabelTowerExitHandler_1 = require("./BattleBabelTowerExitHandler"),
     BattleShipTowerExitHandler_1 = require("./BattleShipTowerExitHandler"),
     BossPilingExithandler_1 = require("./BossPilingExithandler"),
     FightPhotoExitHandler_1 = require("./FightPhotoExitHandler"),
@@ -37,6 +38,7 @@ exports.dungeonExitHandlerMap = new Map([
     [44, new MotorFightExitHandler_1.MotorFightExitHandler],
     [53, new RhythmShipExitHandler_1.RhythmShipExitHandler],
     [52, new FlagChallengeExitHandler_1.FlagChallengeExitHandler],
-    [55, new BossPilingExithandler_1.BossPilingExitHandler]
+    [55, new BossPilingExithandler_1.BossPilingExitHandler],
+    [56, new AdamSmasherExitHandler_1.AdamSmasherExitHandler]
 ]);
 //# sourceMappingURL=InstanceDungeonExitHandlerDefine.js.map

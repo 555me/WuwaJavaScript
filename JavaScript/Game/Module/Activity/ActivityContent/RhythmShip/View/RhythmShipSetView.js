@@ -19,7 +19,7 @@ const UE = require("ue"),
     RhythmShipSetGirdItem_1 = require("./RhythmShipSetGirdItem");
 class RhythmShipSetView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.TabComponent = void 0, this.z0C = void 0, this.Scg = [], this.seC = 0, this.J0C = !0, this.fqe = (e, t) => {
+        super(...arguments), this.TabComponent = void 0, this.RSC = void 0, this.Scg = [], this.gtC = 0, this.LSC = !0, this.fqe = (e, t) => {
             return new CommonTabItem_1.CommonTabItem
         }, this.pqe = e => {
             this.Esi()
@@ -27,11 +27,11 @@ class RhythmShipSetView extends UiViewBase_1.UiViewBase {
             var t = new CommonTabTitleData_1.CommonTabTitleData("RhythmRole_SetView_Title"),
                 i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_SETanjian");
             return new CommonTabData_1.CommonTabData(i, t)
-        }, this.Z0C = e => {
-            this.seC = e
-        }, this.X6C = () => {
-            this.tpC(), UiManager_1.UiManager.OpenView("RhythmShipCalibrationView")
-        }, this.Y6C = () => {
+        }, this.bSC = e => {
+            this.gtC = e
+        }, this.W$C = () => {
+            this.PSC(), UiManager_1.UiManager.OpenView("RhythmShipCalibrationView")
+        }, this.K$C = () => {
             var e;
             Info_1.Info.IsInTouch() ? ControllerHolder_1.ControllerHolder.TouchUiEditController.OpenCommonTouchUiEditView(4) : (e = {
                 Type: 3,
@@ -49,49 +49,49 @@ class RhythmShipSetView extends UiViewBase_1.UiViewBase {
         var e = new CommonTabComponentData_1.CommonTabComponentData(this.fqe, this.pqe, this.yqe);
         this.TabComponent = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(1), e, () => {
             this.CloseMe()
-        }), this.TabComponent.SetHelpButtonShowState(!1), this.z0C = new MultiTemplateScrollView_1.MultiTemplateScrollView(this.GetMultiTemplateScrollViewComponent(0)), this.TabComponent.RefreshTabItemByLength(1, () => {
+        }), this.TabComponent.SetHelpButtonShowState(!1), this.RSC = new MultiTemplateScrollView_1.MultiTemplateScrollView(this.GetMultiTemplateScrollViewComponent(0)), this.TabComponent.RefreshTabItemByLength(1, () => {
             this.TabComponent?.SelectToggleByIndex(0)
         })
     }
     OnBeforeShow() {
-        this.J0C ? this.J0C = !1 : this.QHC()
+        this.LSC ? this.LSC = !1 : this.XXC()
     }
     Esi() {
         this.Ecg();
         var e = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.Scg);
-        e.ScrollToGridIndex = 0, this.z0C?.RefreshByData(e)
+        e.ScrollToGridIndex = 0, this.RSC?.RefreshByData(e)
     }
-    QHC() {
+    XXC() {
         var e = this.Scg.findIndex(e => 3 === e.Data.Type);
-        this.z0C?.GetProxyByGridIndex(e)?.Refresh(this.Scg[e].Data)
+        this.RSC?.GetProxyByGridIndex(e)?.Refresh(this.Scg[e].Data)
     }
     Ecg() {
-        this.Scg = [], this.z6C("RhythmShipSetTitle_1", 0), this.J6C("RhythmShipSetItem_1", 2, this.Y6C), this.z6C("RhythmShipSetTitle_2", 0), this.J6C("RhythmShipSetItem_2", 2, this.X6C), this.Z6C("RhythmShipSetItem_3", 3, this.Z0C)
+        this.Scg = [], this.Q$C("RhythmShipSetTitle_1", 0), this.X$C("RhythmShipSetItem_1", 2, this.K$C), this.Q$C("RhythmShipSetTitle_2", 0), this.X$C("RhythmShipSetItem_2", 2, this.W$C), this.Y$C("RhythmShipSetItem_3", 3, this.bSC)
     }
-    z6C(e, t) {
+    Q$C(e, t) {
         var i = new RhythmShipDefine_1.RhythmShipSetData,
             e = (i.Text = e, i.Type = t, new RhythmShipSetGirdItem_1.RhythmShipSetTitleData(i));
         this.Scg.push(e)
     }
-    J6C(e, t, i) {
+    X$C(e, t, i) {
         var h = new RhythmShipDefine_1.RhythmShipSetData,
             e = (h.Text = e, h.Type = t, h.BtnCallBack = i, new RhythmShipSetGirdItem_1.RhythmShipSetItemBtnData(h));
         this.Scg.push(e)
     }
-    Z6C(e, t, i) {
+    Y$C(e, t, i) {
         var h = new RhythmShipDefine_1.RhythmShipSetData,
             e = (h.Text = e, h.Type = t, new RhythmShipSetGirdItem_1.RhythmShipSetItemSliderData(h));
         e.OnSliderValueChangeCallBack = i, this.Scg.push(e)
     }
     OnBeforeHide() {
-        this.tpC()
+        this.PSC()
     }
-    tpC() {
-        ModelManager_1.ModelManager.RhythmShipModel.SetLocalCalibrationValue(this.seC)
+    PSC() {
+        ModelManager_1.ModelManager.RhythmShipModel.SetLocalCalibrationValue(this.gtC)
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
         var t, i = e[0];
-        return "Tab" === i ? (t = Number(e[1]), (t = this.TabComponent?.GetTabItemByIndex(t)?.GetRootItem()) ? [t, t] : void 0) : i.includes("Btn") && (t = Number(e[1]), e = this.z0C.GetProxyByGridIndex(t)) ? (t = e.GetBtnItem(), "Btn" === i ? t ? [t, t] : void 0 : (i = e.GetNavigationItem(), t && i ? [t, i] : void 0)) : void 0
+        return "Tab" === i ? (t = Number(e[1]), (t = this.TabComponent?.GetTabItemByIndex(t)?.GetRootItem()) ? [t, t] : void 0) : i.includes("Btn") && (t = Number(e[1]), e = this.RSC.GetProxyByGridIndex(t)) ? (t = e.GetBtnItem(), "Btn" === i ? t ? [t, t] : void 0 : (i = e.GetNavigationItem(), t && i ? [t, i] : void 0)) : void 0
     }
 }
 exports.RhythmShipSetView = RhythmShipSetView;

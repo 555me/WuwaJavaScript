@@ -10,7 +10,7 @@ const UE = require("ue"),
     GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 class PinballBattleRevivePopupView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.LqC = void 0, this.pDe = void 0, this.bqC = () => {
+        super(...arguments), this.G5C = void 0, this.pDe = void 0, this.a5C = () => {
             return new PinballBattleReviveRoleHeadItem
         }, this.J$1 = () => {
             this.pDe?.CancelCallback?.(), this.CloseMe()
@@ -31,10 +31,10 @@ class PinballBattleRevivePopupView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.pDe = this.OpenParam, this.LqC = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.bqC, this.GetItem(1).GetOwner());
+        this.pDe = this.OpenParam, this.G5C = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.a5C, this.GetItem(1).GetOwner());
         var e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel,
             t = e.FormationData?.map(e => e.Q6n) ?? [],
-            t = (this.LqC?.RefreshByData(t), e.MaxReviveTime - e.UsedReviveTime);
+            t = (this.G5C?.RefreshByData(t), e.MaxReviveTime - e.UsedReviveTime);
         this.GetText(2)?.SetText(t + "/" + e.MaxReviveTime)
     }
     OnBeforeShow() {

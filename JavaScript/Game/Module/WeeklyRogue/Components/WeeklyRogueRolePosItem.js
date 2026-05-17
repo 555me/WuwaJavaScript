@@ -24,15 +24,15 @@ class WeeklyRogueRolePosItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, t, i) {
         var r, s;
-        this.LAe = e, this.GetItem(3)?.SetUIActive(!1), void 0 === e.Data ? (this.JGu(!1), this.GetItem(2).SetUIActive(!1)) : (s = (r = e.Data).GetRoleConfig(), s = r?.GetRoleSkinId() ?? s.SkinId, (s = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(s)) && (this.SetTextureShowUntilLoaded(s.RoleHeadIconCircle, this.GetTexture(1)), this.GetItem(2).SetUIActive(e.IsRecommend), s = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIndexInCurrentGamePlay(r.GetRoleId()), this.GetItem(3)?.SetUIActive(-1 < s), -1 < s) && this.$PC(0 === s))
+        this.LAe = e, this.GetItem(3)?.SetUIActive(!1), void 0 === e.Data ? (this.JGu(!1), this.GetItem(2).SetUIActive(!1)) : (s = (r = e.Data).GetRoleConfig(), s = r?.GetRoleSkinId() ?? s.SkinId, (s = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(s)) && (this.SetTextureShowUntilLoaded(s.RoleHeadIconCircle, this.GetTexture(1)), this.GetItem(2).SetUIActive(e.IsRecommend), s = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIndexInCurrentGamePlay(r.GetRoleId()), this.GetItem(3)?.SetUIActive(-1 < s), -1 < s) && this.XxC(0 === s))
     }
     JGu(e) {
         this.GetTexture(1).SetUIActive(e)
     }
-    $PC(e) {
+    XxC(e) {
         var t = this.GetItem(3),
             e = UE.Rotator.MakeFromEuler(new UE.Vector(0, e ? 0 : 180, 0));
-        t.SetUIRelativeRotation(e)
+        t?.SetUIRelativeRotation(e)
     }
 }
 exports.WeeklyRogueRolePosItem = WeeklyRogueRolePosItem;

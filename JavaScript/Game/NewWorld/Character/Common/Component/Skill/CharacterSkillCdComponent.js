@@ -143,7 +143,7 @@ let CharacterSkillCdComponent = class CharacterSkillCdComponent extends BaseSkil
     }
     ResetCdDelayTime(t) {
         var e = this.qzr.get(t);
-        return e ? (e.ResetDelayCd() && ((e = Protocol_1.Aki.Protocol.qe_.create()).r5n = t, CombatMessage_1.CombatNet.Send(15361, this.Entity, e), this.EZo?.ResetMultiSkills(t, !0)), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "修改CD不生效，该技能不记录CD", ["EntityId", this.Entity.Id], ["skillID", t]), !1)
+        return e ? (e.ResetDelayCd() && ((e = Protocol_1.Aki.Protocol.qe_.create()).r5n = t, CombatMessage_1.CombatNet.Send(29983, this.Entity, e), this.EZo?.ResetMultiSkills(t, !0)), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "修改CD不生效，该技能不记录CD", ["EntityId", this.Entity.Id], ["skillID", t]), !1)
     }
 };
 CharacterSkillCdComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(223)], CharacterSkillCdComponent), exports.CharacterSkillCdComponent = CharacterSkillCdComponent;

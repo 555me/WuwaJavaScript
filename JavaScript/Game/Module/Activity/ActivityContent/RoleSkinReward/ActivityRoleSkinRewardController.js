@@ -18,10 +18,10 @@ class ActivityRoleSkinRewardController extends ActivityControllerBase_1.Activity
     }
     OnOpenView(e) {}
     OnRegisterNetEvent() {
-        Net_1.Net.Register(27022, this.T1g)
+        Net_1.Net.Register(23184, this.T1g)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(27022)
+        Net_1.Net.UnRegister(23184)
     }
     OnGetActivityResource(e) {
         return "UiItem_ActivityRoverSkinMain"

@@ -38,7 +38,7 @@ const UE = require("ue"),
     ItemViewDefine_1 = require("./ItemViewDefine");
 class InventoryView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Kci = void 0, this.sdi = 0, this.xmi = [], this.JPt = void 0, this.adi = void 0, this.hdi = void 0, this.ldi = new Map, this._di = void 0, this.udi = void 0, this.cdi = [], this.mdi = new Map, this.Ivt = void 0, this.ddi = void 0, this.SPe = void 0, this.vxt = void 0, this.TipsButtonRelationMap = void 0, this.TipsButtonIndexMap = void 0, this.Cdi = void 0, this.gdi = 0, this.WGe = void 0, this.fdi = !1, this.pdi = !1, this.vdi = !1, this.Mdi = !1, this.InvalidItemTempList = [], this.IsInvalidItemViewShow = !1, this.Edi = () => {
+        super(...arguments), this.Kci = void 0, this.sdi = 0, this.xmi = [], this.JPt = void 0, this.adi = void 0, this.hdi = void 0, this.ldi = new Map, this._di = void 0, this.udi = void 0, this.cdi = [], this.mdi = new Map, this.Ivt = void 0, this.ddi = void 0, this.SPe = void 0, this.vxt = void 0, this.TipsButtonRelationMap = void 0, this.TipsButtonIndexMap = void 0, this.Cdi = void 0, this.gdi = 0, this.WGe = void 0, this.fdi = !1, this.pdi = !1, this.vdi = !1, this.Mdi = !1, this.InvalidItemTempList = [], this.IsInvalidItemViewShow = !1, this.IsExpireConvertItemViewShow = !1, this.Edi = () => {
             this.Sdi()
         }, this.ydi = t => {
             this.IsInvalidItemViewShow ? this.InvalidItemTempList.push(t) : this.Idi(t)
@@ -74,6 +74,8 @@ class InventoryView extends UiViewBase_1.UiViewBase {
             this.Bdi()
         }, this.qdi = () => {
             this.Bdi()
+        }, this.$8p = () => {
+            this.Bdi()
         }, this.Gdi = t => {
             this.Bdi()
         }, this.Ndi = t => {
@@ -104,13 +106,14 @@ class InventoryView extends UiViewBase_1.UiViewBase {
                 var s, r = this.cdi[t];
                 i.has(r.GetUniqueId()) && (s = e.GetAttributeItemData(r.GetUniqueId())) && (r.SetIsLock(s.GetIsLock()), r.SetIsDeprecate(s.GetIsDeprecated()), r.RemoveNewItem(), this.JPt.RefreshGridProxy(t))
             }
-        }, this.FNt = (e, t, i) => {
+        }, this.FNt = (t, e, i) => {
             this.fdi = !0;
-            if (1 === this.gdi && (e.sort(this.SortViewDataSelectOn), this.SetDestroyAllSelectedState(void 0, !1)), this.cdi = e, this.jNt(e), this.pdi) this.Eud(e), this.Xpt(this.Hdi());
-            else if (1 === i) this.Xpt(e[0]);
+            let s = t;
+            if (0 === this.gdi && (s = this.W8p(s)), 1 === this.gdi && (s.sort(this.SortViewDataSelectOn), this.SetDestroyAllSelectedState(void 0, !1)), this.cdi = s, this.jNt(s), this.pdi) this.Eud(s), this.Xpt(this.Hdi());
+            else if (1 === i) this.Xpt(s[0]);
             else {
                 let t = void 0;
-                this.Kci && this.cdi.includes(this.Kci) && (t = this.Kci), this.Xpt(t ?? e[0])
+                this.Kci && this.cdi.includes(this.Kci) && (t = this.Kci), this.Xpt(t ?? s[0])
             }
             this.fdi = !1, this.pdi = !1
         }, this.cHe = () => {
@@ -177,9 +180,9 @@ class InventoryView extends UiViewBase_1.UiViewBase {
         }, this.Kqu = () => {
             let t = this.Kci?.GetUniqueId() ?? 0;
             3 !== this.Kci?.GetItemDataType() && (t = 0), UiManager_1.UiManager.OpenView("PhantomManageView", t)
-        }, this.s1C = () => {
+        }, this.g_C = () => {
             ControllerHolder_1.ControllerHolder.CalabashController.JumpToCalabashRootView("VisionRecoveryTabView")
-        }, this.luC = () => {
+        }, this.omC = () => {
             ControllerHolder_1.ControllerHolder.InventoryController.OpenManageConfigNewView()
         }, this.SortViewDataSelectOn = (t, e) => {
             t = t.GetSelectOn() ? 1 : 0;
@@ -224,8 +227,8 @@ class InventoryView extends UiViewBase_1.UiViewBase {
             [20, this.OnClickedDestroyExecuteButton],
             [18, this.eCi],
             [21, this.Kqu],
-            [22, this.s1C],
-            [23, this.luC]
+            [22, this.g_C],
+            [23, this.omC]
         ]
     }
     iCi() {
@@ -292,10 +295,10 @@ class InventoryView extends UiViewBase_1.UiViewBase {
         t.SaveNewCommonItemConfigIdList(), t.SaveNewAttributeItemUniqueIdList(), t.SaveRedDotCommonItemConfigIdList(), t.SaveRedDotAttributeItemUniqueIdList()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddWeaponItemList, this.wdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddPhantomItemList, this.bdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemoveWeaponItem, this.Gdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemovePhantomItem, this.Ndi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueChange, this.I3a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueBatchChange, this.GGu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUseBuffItem, this.Uft), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEquipBuffItemUpdate, this.X4l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemUse, this.e9e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSpecialItemUpdate, this.$di), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NotifyInvalidItem, this.ydi)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddWeaponItemList, this.wdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddPhantomItemList, this.bdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemoveWeaponItem, this.Gdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemovePhantomItem, this.Ndi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueChange, this.I3a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueBatchChange, this.GGu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUseBuffItem, this.Uft), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEquipBuffItemUpdate, this.X4l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemUse, this.e9e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSpecialItemUpdate, this.$di), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NotifyInvalidItem, this.ydi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleDevTargetRoleIdChange, this.$8p), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleDevelopNeedItemsChanged, this.$8p)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddWeaponItemList, this.wdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddPhantomItemList, this.bdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveWeaponItem, this.Gdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemovePhantomItem, this.Ndi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueChange, this.I3a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueBatchChange, this.GGu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUseBuffItem, this.Uft), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEquipBuffItemUpdate, this.X4l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemUse, this.e9e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSpecialItemUpdate, this.$di), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NotifyInvalidItem, this.ydi)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddWeaponItemList, this.wdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddPhantomItemList, this.bdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveWeaponItem, this.Gdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemovePhantomItem, this.Ndi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueChange, this.I3a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueBatchChange, this.GGu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUseBuffItem, this.Uft), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEquipBuffItemUpdate, this.X4l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemUse, this.e9e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSpecialItemUpdate, this.$di), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NotifyInvalidItem, this.ydi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleDevTargetRoleIdChange, this.$8p), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleDevelopNeedItemsChanged, this.$8p)
     }
     Odi() {
         this.ldi.clear(), ModelManager_1.ModelManager.BuffItemModel.GetInCdBuffItemMap(this.ldi), this.ldi.size <= 0 ? this.lCi() : (this.Sdi(), TimerSystem_1.GameplayTimerSystem.Has(this.hdi) || (this.hdi = TimerSystem_1.GameplayTimerSystem.Forever(this.Edi, ItemViewDefine_1.REFRESH_CD_INTERVAL)), this.Fdi())
@@ -408,6 +411,18 @@ class InventoryView extends UiViewBase_1.UiViewBase {
         var i = 0 === this.gdi ? 1 : 2;
         this.adi.UpdateDataWithConfig(t, i, e)
     }
+    K8p() {
+        var t = ModelManager_1.ModelManager.RoleDevelopModel;
+        return !(!t || 0 === t.DevTargetRoleId) && ModelManager_1.ModelManager.InventoryModel.IsResourceOrMaterialTab()
+    }
+    W8p(t) {
+        if (!this.K8p()) return t;
+        var e = ModelManager_1.ModelManager.RoleDevelopModel,
+            i = [],
+            s = [];
+        for (const r of t)(0 < e.GetDevelopRoleNeedItemDeficitCount(r.GetConfigId()) ? i : s).push(r);
+        return i.push(...s), i
+    }
     Hdi() {
         var t = ModelManager_1.ModelManager.InventoryModel.GetSelectedTypeIndex(),
             t = this.Cdi[t];
@@ -483,7 +498,7 @@ class InventoryView extends UiViewBase_1.UiViewBase {
     Qdi(t) {
         this.pdi = !0;
         t = this.ddi[t].Id;
-        this.vCi(t), this.NJu(t), this.Odi(), this.RmC()
+        this.vCi(t), this.NJu(t), this.Odi(), this.JCC()
     }
     MCi(t) {
         this._Ci();
@@ -503,7 +518,7 @@ class InventoryView extends UiViewBase_1.UiViewBase {
                     s = i.PackageId;
                 ConfigManager_1.ConfigManager.InventoryConfig.GetPackageConfig(s).Capacity <= e && 3 !== h.Id && (s = i.Name, e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(s) + " ", t.push(e))
             }
-            if (this.RmC(), !ControllerHolder_1.ControllerHolder.InventoryController.CheckAndShowPhantomTips())
+            if (this.JCC(), !ControllerHolder_1.ControllerHolder.InventoryController.CheckAndShowPhantomTips())
                 if (!this.vdi && 0 < t.length) {
                     var r = new StringBuilder_1.StringBuilder;
                     for (const o of t) r.Append(o);
@@ -514,7 +529,7 @@ class InventoryView extends UiViewBase_1.UiViewBase {
                 }
         }
     }
-    RmC() {
+    JCC() {
         var t = ModelManager_1.ModelManager.InventoryModel.GetSelectedTypeIndex(),
             t = this.ddi[t],
             e = ModelManager_1.ModelManager.InventoryModel.GetInventoryItemGridCountByMainType(t.Id),
@@ -581,7 +596,7 @@ class InventoryView extends UiViewBase_1.UiViewBase {
     }
     Xpt(t) {
         var e, i;
-        t ? (e = t.GetRedDotDisableRule(), i = ModelManager_1.ModelManager.InventoryModel, this.Ddi(t), 1 === e && this.Rdi(t), 0 === t.GetItemDataType() ? (i.SaveNewCommonItemConfigIdList(), i.SaveRedDotCommonItemConfigIdList()) : (i.SaveNewAttributeItemUniqueIdList(), i.SaveRedDotAttributeItemUniqueIdList()), this.PCi(t), this.Adi(t), this.RefreshItemDescription(t), this.Kdi(), 1 === this.gdi && (this.xCi(t, this.fdi), this.fdi || this.Xdi(!t.GetSelectOn(), t))) : this.wCi()
+        t ? (e = t.GetRedDotDisableRule(), i = ModelManager_1.ModelManager.InventoryModel, this.Ddi(t), 1 !== e && 3 !== e || this.Rdi(t), 0 === t.GetItemDataType() ? (i.SaveNewCommonItemConfigIdList(), i.SaveRedDotCommonItemConfigIdList()) : (i.SaveNewAttributeItemUniqueIdList(), i.SaveRedDotAttributeItemUniqueIdList()), this.PCi(t), this.Adi(t), this.RefreshItemDescription(t), this.Kdi(), 1 === this.gdi && (this.xCi(t, this.fdi), this.fdi || this.Xdi(!t.GetSelectOn(), t))) : this.wCi()
     }
     SCi(t, e) {
         var i = ConfigManager_1.ConfigManager.InventoryConfig,

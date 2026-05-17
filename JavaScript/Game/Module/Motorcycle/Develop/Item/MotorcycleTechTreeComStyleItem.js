@@ -23,13 +23,13 @@ class MotorcycleTechTreeComStyleItem extends UiPanelBase_1.UiPanelBase {
     SetNodeClick(e) {
         this.nff.OnClickToggleBack = e, this.sff.OnClickToggleBack = e, this.aff.OnClickToggleBack = e
     }
-    async uNC(e, t) {
+    async N8C(e, t) {
         t = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(t);
         t && await e.RefreshNodeAsyncByData(t)
     }
     async RefreshCommonNodeItemAsync(e) {
         var t = [];
-        t.push(this.uNC(this.nff, e[0])), t.push(this.uNC(this.aff, e[1])), t.push(this.uNC(this.sff, e[2])), await Promise.all(t)
+        t.push(this.N8C(this.nff, e[0])), t.push(this.N8C(this.aff, e[1])), t.push(this.N8C(this.sff, e[2])), await Promise.all(t)
     }
     GetGuideNodeItem(e) {
         switch (e) {

@@ -30,7 +30,7 @@ const UE = require("ue"),
     ENDLESS_TEAM_BG_LIGHT_PATH = "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/MowingTower/LevelMode/Endless/T_LevelModeEndlessTeamBgLight.T_LevelModeEndlessTeamBgLight";
 class WheelTowerPrepareView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.QYg = void 0, this.nV_ = void 0, this.BossScrollView = void 0, this.BossHandBookButtonItem = void 0, this.BossBuffLayout = void 0, this.TeamFeatureLayout = void 0, this.AMo = () => {
+        super(...arguments), this.lqe = void 0, this.ozg = void 0, this.nV_ = void 0, this.BossScrollView = void 0, this.BossHandBookButtonItem = void 0, this.BossBuffLayout = void 0, this.TeamFeatureLayout = void 0, this.AMo = () => {
             ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && !UiManager_1.UiManager.IsViewHide("WheelTowerModeDetailView") ? UiManager_1.UiManager.CloseAndOpenView(this.Info.Name, "WheelTowerModeDetailView") : this.CloseMe()
         }, this.tPu = () => {
             var e = ModelManager_1.ModelManager.WheelTowerModel;
@@ -50,8 +50,8 @@ class WheelTowerPrepareView extends UiViewBase_1.UiViewBase {
         }, this.oof = () => {
             var e = new WheelTowerSmallBossItem_1.WheelTowerSmallBossItem;
             return e.SetClickCallback(this.gXg), e
-        }, this.WPC = () => {
-            var e = this.KPC();
+        }, this.YxC = () => {
+            var e = this.zxC();
             UiManager_1.UiManager.OpenView("RoleSkillBranchPopView", e)
         }
     }
@@ -87,7 +87,7 @@ class WheelTowerPrepareView extends UiViewBase_1.UiViewBase {
             [27, UE.UIItem]
         ], this.BtnBindInfo = [
             [13, this.tPu],
-            [23, this.WPC]
+            [23, this.YxC]
         ]
     }
     OnAddEventListener() {
@@ -97,7 +97,7 @@ class WheelTowerPrepareView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge)
     }
     async OnBeforeStartAsync() {
-        this.o6C();
+        this.NjC();
         var e = ModelManager_1.ModelManager.WheelTowerModel.EndlessMode,
             t = (this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.AMo), this.BossScrollView = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(8), this.oof), this.BossScrollView.BindLateUpdate(e => {
                 TimerSystem_1.GameplayTimerSystem.Next(() => {
@@ -105,7 +105,7 @@ class WheelTowerPrepareView extends UiViewBase_1.UiViewBase {
                 }), this.BossScrollView?.UnBindLateUpdate()
             }), this.BossBuffLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(10), () => new WheelTowerBossBuffSmallItem_1.WheelTowerBossBuffSmallItem), this.TeamFeatureLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(11), () => new WheelTowerTeamFeatureItem_1.WheelTowerTeamFeatureItem), []),
             i = new WheelTowerTitleItem_1.WheelTowerTitleItem,
-            i = (t.push(i.CreateThenShowByActorAsync(this.GetItem(2).GetOwner(), e)), this.QYg = new WheelTowerBossAttrItem_1.WheelTowerBossAttrItem, t.push(this.QYg.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())), this.nV_ = new WheelTowerTeamInfoPanel_1.WheelTowerTeamInfoPanel, this.nV_.ClickCallback = this.HOf, t.push(this.nV_.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())), this.BossHandBookButtonItem = new WheelTowerBossHandBookButtonItem_1.WheelTowerBossHandBookButtonItem, t.push(this.BossHandBookButtonItem.CreateThenShowByActorAsync(this.GetButton(14).RootUIComp.GetOwner())), ModelManager_1.ModelManager.WheelTowerModel.SelectedRound),
+            i = (t.push(i.CreateThenShowByActorAsync(this.GetItem(2).GetOwner(), e)), this.ozg = new WheelTowerBossAttrItem_1.WheelTowerBossAttrItem, t.push(this.ozg.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())), this.nV_ = new WheelTowerTeamInfoPanel_1.WheelTowerTeamInfoPanel, this.nV_.ClickCallback = this.HOf, t.push(this.nV_.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())), this.BossHandBookButtonItem = new WheelTowerBossHandBookButtonItem_1.WheelTowerBossHandBookButtonItem, t.push(this.BossHandBookButtonItem.CreateThenShowByActorAsync(this.GetButton(14).RootUIComp.GetOwner())), ModelManager_1.ModelManager.WheelTowerModel.SelectedRound),
             r = ModelManager_1.ModelManager.WheelTowerModel.GetRoundBossInfo(i);
         const o = ModelManager_1.ModelManager.WheelTowerModel.GetPrevRoundBossInfo(i),
             a = [];
@@ -119,7 +119,7 @@ class WheelTowerPrepareView extends UiViewBase_1.UiViewBase {
         i = e ? ENDLESS_TEAM_BG_LIGHT_PATH : NORMAL_TEAM_BG_LIGHT_PATH;
         this.SetTextureByPath(i, this.GetTexture(25)), this.GetSprite(26)?.SetChangeColor(e, this.GetSprite(26)?.changeColor)
     }
-    o6C() {
+    NjC() {
         ModelManager_1.ModelManager.RoleModel.StartGamePlayRoleEdit("WheelTower");
         var e = ModelManager_1.ModelManager.WheelTowerModel.SelectedEnergyInfo;
         for (const i of ModelManager_1.ModelManager.WheelTowerModel.SelectedRoleList) {
@@ -137,7 +137,7 @@ class WheelTowerPrepareView extends UiViewBase_1.UiViewBase {
         var e = ModelManager_1.ModelManager.WheelTowerModel,
             t = e.GetTotalScore(),
             t = (this.GetText(4)?.SetText(t.toString()), e.GetTotalScoreLevel(t)),
-            t = (this.hpC(t), e.SelectedRound),
+            t = (this.qSC(t), e.SelectedRound),
             i = e.GetRoundScore(t),
             i = (this.GetText(5)?.SetText(i.toString()), ModelManager_1.ModelManager.WheelTowerModel.EndlessMode),
             r = (this.GetText(6)?.SetUIActive(i), e.GetRoundBossRound(t)),
@@ -145,7 +145,7 @@ class WheelTowerPrepareView extends UiViewBase_1.UiViewBase {
             r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "WheelTower_Endless_CurProgress", r, e, t), i ? "WheelTower_BossListTitle_Endless" : "WheelTower_BossListTitle_Normal");
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), r), this.lof(), this.cof()
     }
-    hpC(e) {
+    qSC(e) {
         var t = ConfigManager_1.ConfigManager.WheelTowerConfig.GetScoreLevelConfigById(e),
             e = (this.SetTextureByPath(t.Icon, this.GetTexture(3)), this.GetTexture(15)?.SetColor(UE.Color.FromHex(t.CircleColor)), this.GetTexture(16)?.SetColor(UE.Color.FromHex(t.CircleColor)), this.GetTexture(17)?.SetColor(UE.Color.FromHex(t.BgColor)), this.GetTexture(18)?.SetColor(UE.Color.FromHex(t.BgLightColor)), 7 === e);
         this.GetTexture(18)?.SetUIActive(!e), this.GetTexture(19)?.SetUIActive(e), this.GetText(4)?.SetColor(UE.Color.FromHex(t.TextColor))
@@ -157,7 +157,7 @@ class WheelTowerPrepareView extends UiViewBase_1.UiViewBase {
         e.forEach((e, t) => {
             var i = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIdInCurrentGamePlay(e);
             r[t] = new RoleDefine_1.RoleDataWithBranch(e, i)
-        }), this.nV_?.RefreshRoleList(r), this.nV_?.RefreshBuff(ModelManager_1.ModelManager.WheelTowerModel.SelectedBuff), this.QPC();
+        }), this.nV_?.RefreshRoleList(r), this.nV_?.RefreshBuff(ModelManager_1.ModelManager.WheelTowerModel.SelectedBuff), this.JxC();
         var t = ModelManager_1.ModelManager.WheelTowerModel.CheckSelectTeamIsFull(),
             i = ModelManager_1.ModelManager.WheelTowerModel.CheckSelectedIsConflict(),
             t = (this.GetButton(13)?.SetSelfInteractive(t && !i), ModelManager_1.ModelManager.WheelTowerModel.GetRoleCost(e[0]));
@@ -189,7 +189,7 @@ class WheelTowerPrepareView extends UiViewBase_1.UiViewBase {
                 ElementId: e.ElementId,
                 TagIdList: e.TagIdList
             });
-        this.QYg.Refresh(t), this.BossBuffLayout?.RefreshByData(e.ShowBuffIds), this.TeamFeatureLayout?.RefreshByData(e.RecommendTeamFeature)
+        this.ozg.Refresh(t), this.BossBuffLayout?.RefreshByData(e.ShowBuffIds), this.TeamFeatureLayout?.RefreshByData(e.RecommendTeamFeature)
     }
     U0f() {
         ModelManager_1.ModelManager.RoleModel.ClearGamePlayRoleEdit("WheeTowerLoading");
@@ -204,15 +204,15 @@ class WheelTowerPrepareView extends UiViewBase_1.UiViewBase {
             ModelManager_1.ModelManager.WheelTowerModel.CheckInInstanceDungeon() && await ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest()
         })
     }
-    KPC() {
+    zxC() {
         var e = new FormationRoleSkillBranchPopView_1.RoleSkillBranchPopViewParams;
         return e.Load([ModelManager_1.ModelManager.WheelTowerModel.SelectedRoleList]), e
     }
-    XPC() {
+    ZxC() {
         return ModelManager_1.ModelManager.WheelTowerModel.SelectedRoleList.some(e => -1 < ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIndexInCurrentGamePlay(e))
     }
-    QPC() {
-        this.GetButton(23).RootUIComp.SetUIActive(this.XPC())
+    JxC() {
+        this.GetButton(23).RootUIComp.SetUIActive(this.ZxC())
     }
 }
 exports.WheelTowerPrepareView = WheelTowerPrepareView;

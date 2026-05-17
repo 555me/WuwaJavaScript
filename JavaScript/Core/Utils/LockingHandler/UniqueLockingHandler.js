@@ -4,25 +4,25 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.UniqueLockingHandler = void 0;
 class UniqueLockingHandler {
     constructor() {
-        this.e3C = new Set
+        this.D6C = new Set
     }
     Lock(s) {
-        this.e3C.has(s) || this.e3C.add(s)
+        this.D6C.has(s) || this.D6C.add(s)
     }
     Unlock(s) {
-        this.e3C.has(s) && this.e3C.delete(s)
+        this.D6C.has(s) && this.D6C.delete(s)
     }
     IsLocked() {
-        return 0 < this.e3C.size
+        return 0 < this.D6C.size
     }
     IsUnlocked() {
-        return this.e3C.size <= 0
+        return this.D6C.size <= 0
     }
     HasLock(s) {
-        return this.e3C.has(s)
+        return this.D6C.has(s)
     }
     Clear() {
-        this.e3C.clear()
+        this.D6C.clear()
     }
 }
 exports.UniqueLockingHandler = UniqueLockingHandler;

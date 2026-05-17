@@ -37,6 +37,8 @@ class DropCatchGameplayJoystickView extends UiPanelBase_1.UiPanelBase {
             this.mut(t)
         }), this.H_t?.OnPointerUpCallBack.Bind(t => {
             this.mut(t)
+        }), this.H_t?.OnPointerCancelCallBack.Bind(t => {
+            this.mut(t)
         })
     }
     lut(t) {
@@ -60,7 +62,7 @@ class DropCatchGameplayJoystickView extends UiPanelBase_1.UiPanelBase {
         MathUtils_1.MathUtils.IsNearlyZero(t) || t < MAX_OFFSET_X / 2 && t > -MAX_OFFSET_X / 2 ? this.MSr?.GetGameplayLogic()?.GetGameplayInputMgr()?.Delete(0, 0) : this.MSr?.GetGameplayLogic()?.GetGameplayInputMgr()?.Set(0, 0, 0 < t ? 1 : -1)
     }
     kre() {
-        this.H_t?.OnPointerDownCallBack.Unbind(), this.H_t?.OnPointerDragCallBack.Unbind(), this.H_t?.OnPointerEndDragCallBack.Unbind(), this.H_t?.OnPointerUpCallBack.Unbind()
+        this.H_t?.OnPointerDownCallBack.Unbind(), this.H_t?.OnPointerDragCallBack.Unbind(), this.H_t?.OnPointerEndDragCallBack.Unbind(), this.H_t?.OnPointerUpCallBack.Unbind(), this.H_t?.OnPointerCancelCallBack.Unbind()
     }
     SetInputEnabled(t) {
         this.H_t?.RootUIComp.SetRaycastTarget(t)

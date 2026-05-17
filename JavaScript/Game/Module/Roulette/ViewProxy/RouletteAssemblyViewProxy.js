@@ -24,7 +24,9 @@ class RouletteAssemblyViewProxy {
         }
     }
     Start() {}
-    BeforeShow() {}
+    BeforeShow() {
+        this.OpenParam.SelectGridId = void 0, this.OpenParam.SelectGridIndex = void 0
+    }
     OnRouletteTypeSwitch(t) {
         this.CurrentRouletteType = t, this.AssemblyGridDataMap = this.CurrentRouletteDataList.CreateAssemblyGridData();
         for (var [e, s] of this.sFm.entries()) e !== this.CurrentRouletteType && s.DeactivateGridToggleChangeEvent();

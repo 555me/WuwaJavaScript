@@ -17,13 +17,13 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     AnniversaryActivitySubView_1 = require("./AnniversaryActivitySubView");
 class AnniversaryActivityController extends ActivityControllerBase_1.ActivityControllerBase {
     constructor() {
-        super(...arguments), this.LOe = 0, this.Hoo = !1, this.Dsp = new Set, this.xsp = !1, this.$5e = () => {
+        super(...arguments), this.LOe = 0, this.Hoo = !1, this.hfp = new Set, this.lfp = !1, this.$5e = () => {
             this.Hoo = !0, this.CheckOpenActivity()
-        }, this.Bsp = e => {
+        }, this._fp = e => {
             if (0 !== this.LOe) {
-                0 === this.Dsp.size && this.ksp();
+                0 === this.hfp.size && this.ufp();
                 for (const t of e)
-                    if (this.Dsp.has(t)) {
+                    if (this.hfp.has(t)) {
                         this.CheckOpenActivity(!0);
                         break
                     }
@@ -49,36 +49,36 @@ class AnniversaryActivityController extends ActivityControllerBase_1.ActivityCon
         return !1
     }
     OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.$5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityOpen, this.Bsp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.wNe)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.$5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityOpen, this._fp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.wNe)
     }
     OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.$5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityOpen, this.Bsp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.wNe)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.$5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityOpen, this._fp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.wNe)
     }
     RequestThemePersonalScore(t) {
         const r = t.GetPersonalCanReceiveRewardIds();
         var e;
-        r && 0 !== r.length && ((e = Protocol_1.Aki.Protocol.VUC.create()).BVn = r, Net_1.Net.Call(18241, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22577) : (t.UpdatePersonalRewardIds(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAnniversaryActivityRewardUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id)))
+        r && 0 !== r.length && ((e = Protocol_1.Aki.Protocol.WkC.create()).BVn = r, Net_1.Net.Call(19632, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16471) : (t.UpdatePersonalRewardIds(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAnniversaryActivityRewardUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id)))
         }))
     }
     RequestThemeWorldScore(t) {
         const r = t.GetWorldCanReceiveRewardIds();
         var e;
-        r && 0 !== r.length && ((e = Protocol_1.Aki.Protocol.jUC.create()).BVn = r, Net_1.Net.Call(17158, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16926) : (t.UpdateWorldRewardIds(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAnniversaryActivityRewardUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id)))
+        r && 0 !== r.length && ((e = Protocol_1.Aki.Protocol.QkC.create()).BVn = r, Net_1.Net.Call(22167, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22206) : (t.UpdateWorldRewardIds(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAnniversaryActivityRewardUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id)))
         }))
     }
-    ksp() {
-        this.Dsp.clear();
+    ufp() {
+        this.hfp.clear();
         var e = ConfigManager_1.ConfigManager.AnniversaryActivityConfig?.GetAnniversaryEntranceAll();
         if (e)
-            for (const t of e) this.Dsp.add(t.ActivityId)
+            for (const t of e) this.hfp.add(t.ActivityId)
     }
     SetCheckedOpenActivity(e) {
-        this.xsp = e
+        this.lfp = e
     }
     CheckOpenActivity(t) {
-        if (!PublicUtil_1.PublicUtil.GetIsSilentLogin() && 0 !== this.LOe && this.Hoo && !ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && !this.xsp) {
+        if (!PublicUtil_1.PublicUtil.GetIsSilentLogin() && 0 !== this.LOe && this.Hoo && !ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && !this.lfp) {
             var r = ConfigManager_1.ConfigManager.AnniversaryActivityConfig?.GetAnniversaryEntranceAll();
             if (r) {
                 var i = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_AnniversaryActivityFirstClick);
@@ -90,8 +90,8 @@ class AnniversaryActivityController extends ActivityControllerBase_1.ActivityCon
                         break
                     }
                 }
-                e && (this.xsp = !0, r = new SplashScreenTask_1.SplashScreenTask(8, 0, () => {
-                    this.xsp = !1, TimerSystem_1.GameplayTimerSystem.Delay(() => {
+                e && (this.lfp = !0, r = new SplashScreenTask_1.SplashScreenTask(8, 0, () => {
+                    this.lfp = !1, TimerSystem_1.GameplayTimerSystem.Delay(() => {
                         ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(this.LOe)
                     }, 100)
                 }), ControllerHolder_1.ControllerHolder.SplashScreenController.PushSplashScreenTask(r, t))

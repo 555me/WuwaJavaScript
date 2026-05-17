@@ -36,7 +36,7 @@ class AiStateMachineCondition {
     }
     ReqFsmConditionPass() {
         var t = Protocol_1.Aki.Protocol.Rpd.create();
-        t.$4n = this.Node.RootNode.Uuid, t.J4n = this.Transition.From, t.z4n = this.Transition.To, t.t5n = this.Index, t.e5n = this.Result, CombatMessage_1.CombatNet.Send(18537, this.Node.Entity, t)
+        t.$4n = this.Node.RootNode.Uuid, t.J4n = this.Transition.From, t.z4n = this.Transition.To, t.t5n = this.Index, t.e5n = this.Result, CombatMessage_1.CombatNet.Send(22264, this.Node.Entity, t)
     }
     OnTick() {}
     Clear() {

@@ -8,7 +8,7 @@ const UE = require("ue"),
     TimeUtil_1 = require("../../../Common/TimeUtil"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
-    hideBattleUiChildren = [2, 3, 4, 37];
+    hideBattleUiChildren = [2, 3, 4, 38];
 class MotorcycleCountDownView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.dJu = !1, this.Rki = 10, this.AYt = void 0, this.KWc = (e, t) => {
@@ -25,10 +25,10 @@ class MotorcycleCountDownView extends UiViewBase_1.UiViewBase {
         this.AYt = this.GetText(0)
     }
     OnBeforeShow() {
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(7, hideBattleUiChildren, !1)
+        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(8, hideBattleUiChildren, !1)
     }
     OnAfterHide() {
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(7, hideBattleUiChildren, !0)
+        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(8, hideBattleUiChildren, !0)
     }
     OnAddEventListener() {
         super.OnAddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGamePlayCdChanged, this.KWc)

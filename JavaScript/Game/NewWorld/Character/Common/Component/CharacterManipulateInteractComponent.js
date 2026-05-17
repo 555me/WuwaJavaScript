@@ -171,8 +171,8 @@ let CharacterManipulateInteractComponent = CharacterManipulateInteractComponent_
     }
     wuf() {
         var t, e = this.J7r?.CreatureDataId;
-        void 0 !== e && (!(t = this.J7r?.InteractActions) || t.length <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 31, "[CharacterManipulateInteractComponent]请求执行的行为组为空", ["PbDataId", this.J7r?.Entity.GetComponent(0)?.GetPbDataId()]) : ((t = Protocol_1.Aki.Protocol.Jhf.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(27255, t, t => {
-            this.J7r = void 0, t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 28144)
+        void 0 !== e && (!(t = this.J7r?.InteractActions) || t.length <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 31, "[CharacterManipulateInteractComponent]请求执行的行为组为空", ["PbDataId", this.J7r?.Entity.GetComponent(0)?.GetPbDataId()]) : ((t = Protocol_1.Aki.Protocol.Jhf.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(16024, t, t => {
+            this.J7r = void 0, t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 19147)
         })))
     }
     GetTargetLocation() {

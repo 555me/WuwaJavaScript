@@ -58,5 +58,5 @@ let RbItemComponent = class RbItemComponent extends RbBaseComponent_1.RbBaseComp
         return this.vsg
     }
 };
-RbItemComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(339)], RbItemComponent), exports.RbItemComponent = RbItemComponent;
+RbItemComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(340)], RbItemComponent), exports.RbItemComponent = RbItemComponent;
 //# sourceMappingURL=RbItemComponent.js.map

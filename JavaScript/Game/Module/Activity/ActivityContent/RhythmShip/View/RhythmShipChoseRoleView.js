@@ -16,13 +16,13 @@ const UE = require("ue"),
     RhythmShipController_1 = require("../RhythmShipController");
 class RhythmShipChoseRoleView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.tFe = void 0, this.ebl = void 0, this.BeC = 0, this.nFe = () => {
+        super(...arguments), this.lqe = void 0, this.tFe = void 0, this.ebl = void 0, this.$tC = 0, this.nFe = () => {
             var t = new RhythmShipChoseRoleItem;
             return t.OnClickToggleCallBack = this.m3f, t
         }, this.m3f = (t, i) => {
-            this.ebl?.SetToggleState(0), this.ebl = i, this.BeC = t
+            this.ebl?.SetToggleState(0), this.ebl = i, this.$tC = t
         }, this.L3e = () => {
-            this.BeC && this.BeC !== ModelManager_1.ModelManager.RhythmShipModel.ActivityData?.CurrentRole && RhythmShipController_1.RhythmShipController.RhythmChangePartnerRoleRequest(this.BeC), this.CloseMe()
+            this.$tC && this.$tC !== ModelManager_1.ModelManager.RhythmShipModel.ActivityData?.CurrentRole && RhythmShipController_1.RhythmShipController.RhythmChangePartnerRoleRequest(this.$tC), this.CloseMe()
         }
     }
     OnRegisterComponent() {
@@ -44,8 +44,8 @@ class RhythmShipChoseRoleView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var t = ModelManager_1.ModelManager.RhythmShipModel.ActivityData;
-        t && (this.BeC = t.CurrentRole ?? 0, this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.nFe), t = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmRoleAll() ?? [], this.tFe.RefreshByData(t, () => {
-            for (const t of this.tFe?.GetLayoutItemList() ?? []) t.SetCurrentLevelSelectState(t.RoleId === this.BeC)
+        t && (this.$tC = t.CurrentRole ?? 0, this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.nFe), t = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmRoleAll() ?? [], this.tFe.RefreshByData(t, () => {
+            for (const t of this.tFe?.GetLayoutItemList() ?? []) t.SetCurrentLevelSelectState(t.RoleId === this.$tC)
         }, !0))
     }
     GetGuideUiItemAndUiItemForShowEx(t) {
@@ -58,11 +58,11 @@ class RhythmShipChoseRoleView extends UiViewBase_1.UiViewBase {
 exports.RhythmShipChoseRoleView = RhythmShipChoseRoleView;
 class RhythmShipChoseRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.RoleId = 0, this.DKi = !1, this.UeC = !1, this.OnClickToggleCallBack = void 0, this.kqe = t => {
+        super(...arguments), this.RoleId = 0, this.DKi = !1, this.HtC = !1, this.OnClickToggleCallBack = void 0, this.kqe = t => {
             var i;
-            this.DKi ? (this.OnClickToggleCallBack?.(this.RoleId, this.GetExtendToggle(6)), this.DKi && this.UeC && RhythmShipController_1.RhythmShipController.RhythmSetRedDotRequest(void 0, void 0, [this.RoleId])) : (i = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmRoleById(this.RoleId), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(i?.LockTips ?? "RhythmShipRoleLockTips"), this.OnClickToggleCallBack?.(0, this.GetExtendToggle(6)))
-        }, this.PeC = (t, i, e) => {
-            e?.includes(this.RoleId) && (this.UeC = !1, this.GetItem(9).SetUIActive(!1))
+            this.DKi ? (this.OnClickToggleCallBack?.(this.RoleId, this.GetExtendToggle(6)), this.DKi && this.HtC && RhythmShipController_1.RhythmShipController.RhythmSetRedDotRequest(void 0, void 0, [this.RoleId])) : (i = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmRoleById(this.RoleId), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(i?.LockTips ?? "RhythmShipRoleLockTips"), this.OnClickToggleCallBack?.(0, this.GetExtendToggle(6)))
+        }, this.FtC = (t, i, e) => {
+            e?.includes(this.RoleId) && (this.HtC = !1, this.GetItem(9).SetUIActive(!1))
         }
     }
     OnRegisterComponent() {
@@ -81,14 +81,14 @@ class RhythmShipChoseRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRhythmShipRedDotRefresh, this.PeC)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRhythmShipRedDotRefresh, this.FtC)
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRhythmShipRedDotRefresh, this.PeC)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRhythmShipRedDotRefresh, this.FtC)
     }
     Refresh(t, i, e) {
         var s = ModelManager_1.ModelManager.RhythmShipModel.ActivityData;
-        s && (this.RoleId = t, t = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmRoleById(this.RoleId)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.RoleNameText), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t.RoleDesText), this.SetTextureByPath(t.RoleHeadTexture, this.GetTexture(0)), t.SkillIcon ? (this.GetItem(1).SetUIActive(!0), this.SetTextureByPath(t.SkillIcon, this.GetTexture(2))) : this.GetItem(1).SetUIActive(!1), this.DKi = s.RoleUnlockList.includes(this.RoleId), this.GetItem(5).SetUIActive(!this.DKi), this.UeC = ModelManager_1.ModelManager.RhythmShipModel.GetRoleRedDotActive(this.RoleId), this.GetItem(9).SetUIActive(this.UeC))
+        s && (this.RoleId = t, t = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmRoleById(this.RoleId)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.RoleNameText), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t.RoleDesText), this.SetTextureByPath(t.RoleHeadTexture, this.GetTexture(0)), t.SkillIcon ? (this.GetItem(1).SetUIActive(!0), this.SetTextureByPath(t.SkillIcon, this.GetTexture(2))) : this.GetItem(1).SetUIActive(!1), this.DKi = s.RoleUnlockList.includes(this.RoleId), this.GetItem(5).SetUIActive(!this.DKi), this.HtC = ModelManager_1.ModelManager.RhythmShipModel.GetRoleRedDotActive(this.RoleId), this.GetItem(9).SetUIActive(this.HtC))
     }
     SetCurrentLevelSelectState(t) {
         this.GetItem(7).SetUIActive(t), this.GetExtendToggle(6).SetToggleState(t ? 1 : 0, !0)

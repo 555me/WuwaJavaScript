@@ -1000,5 +1000,5 @@ exports.function2GameSettings = {
     [EFunction.LOADINGRANGESCALELEVEL]: loadingRangeScaleLevel,
     [EFunction.MotorFlyControlMode]: motorFlyControlMode,
     [EFunction.AnisoLevel]: anisoLevel
-}, exports.WINDOWS_RESOLUTION_INDEX = 2, exports.NPC_DENSITY_THRESHOLD = 1, exports.NPC_DENSITY_PC_THRESHOLD = 1, exports.HEAVY_SCENEVULUME_INDEX_START = 30, exports.HEAVY_SCENEVULUME_INDEX_END = 39, exports.MAIN_TYPE_OF_KEY_SETTING = 3, exports.gameSettingsInitSourceTypePriority = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 10];
+}, exports.WINDOWS_RESOLUTION_INDEX = 2, exports.NPC_DENSITY_THRESHOLD = 1, exports.NPC_DENSITY_PC_THRESHOLD = 1, exports.HEAVY_SCENEVULUME_INDEX_START = 30, exports.HEAVY_SCENEVULUME_INDEX_END = 39, exports.MAIN_TYPE_OF_KEY_SETTING = 3, exports.gameSettingsInitSourceTypePriority = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 11];
 //# sourceMappingURL=GameSettingsDefine.js.map

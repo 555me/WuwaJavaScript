@@ -34,7 +34,8 @@ const Log_1 = require("../../../../../../../Core/Common/Log"),
     SECOND_CIRCLE_TIME = 1332,
     CIRCLE_INTERVAL = 23285.7,
     ULTRA_SKILL_TOTAL_TIME = 34e3,
-    INPUT_START_TIME = 3664;
+    INPUT_START_TIME = 3664,
+    FORCE_TIME_SCALE_LOCK_KEY = "SpecialSkillXiaKong.SummonedSync";
 class SpecialSkillXiaKongSummoned {
     constructor() {
         this.EntityHandle = void 0, this.AnimComp = void 0, this.zpe = () => {
@@ -128,7 +129,7 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase {
     OnTick(t) {
         this.l1c && this._1c !== Time_1.Time.Frame && this.oRc(t * this.u1c());
         t = this.Rx1();
-        t !== this.Tx1 && (this.Tx1?.Valid && this.Tx1.RemoveForceTimeScale(), this.Tx1 = t)
+        t !== this.Tx1 && (this.Tx1?.Valid && this.Tx1.RemoveForceTimeScale(FORCE_TIME_SCALE_LOCK_KEY), this.Tx1 = t)
     }
     Rx1() {
         if (this.bx1) {
@@ -140,7 +141,7 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase {
                     if (!e?.Valid) return;
                     (t = e.Entity?.GetComponent(192)) && (this.bx1[i] = t)
                 }
-                return t ? (t.SetForceTimeScale(this.a1c.CurrentTimeScale), t) : void 0
+                return t ? (t.SetForceTimeScale(this.a1c.CurrentTimeScale, FORCE_TIME_SCALE_LOCK_KEY), t) : void 0
             }
         }
     }

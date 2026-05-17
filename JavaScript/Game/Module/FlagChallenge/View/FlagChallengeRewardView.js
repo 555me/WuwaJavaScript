@@ -15,7 +15,7 @@ const UE = require("ue"),
     FlagChallengeRewardItem_1 = require("./FlagChallengeRewardItem");
 class FlagChallengeRewardView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.LOe = 0, this.zJa = void 0, this.T8e = void 0, this.TYe = void 0, this.CNe = void 0, this.PmC = "", this.V2i = () => {
+        super(...arguments), this.LOe = 0, this.zJa = void 0, this.T8e = void 0, this.TYe = void 0, this.CNe = void 0, this.i0C = "", this.V2i = () => {
             this.CloseMe()
         }, this.rOe = () => {
             var e = new FlagChallengeRewardItem_1.FlagChallengeRewardItem;
@@ -43,7 +43,7 @@ class FlagChallengeRewardView extends UiTickViewBase_1.UiTickViewBase {
         ConfigManager_1.ConfigManager.FlagChallengeConfig.GetRewardHelpId() ? (this.zJa.SetHelpBtnActive(!0), this.zJa.SetHelpCallBack(this.JGn)) : this.zJa.SetHelpBtnActive(!1);
         var e = this.GetScrollViewWithScrollbar(1),
             i = this.GetItem(2).GetOwner();
-        this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(e, this.rOe, i), this.Esi(), this.TYe = this.GetText(3), this.CNe = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.LOe), this.PmC = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime"), this.pvC()
+        this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(e, this.rOe, i), this.Esi(), this.TYe = this.GetText(3), this.CNe = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.LOe), this.i0C = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime"), this.tEC()
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeTaskUpdate, this.Ymf)
@@ -52,11 +52,11 @@ class FlagChallengeRewardView extends UiTickViewBase_1.UiTickViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeTaskUpdate, this.Ymf)
     }
     OnTick(e) {
-        this.pvC()
+        this.tEC()
     }
-    pvC() {
+    tEC() {
         var e;
-        this.TYe && this.CNe && (e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.CNe.EndShowTime, this.PmC), this.TYe.SetText(e))
+        this.TYe && this.CNe && (e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.CNe.EndShowTime, this.i0C), this.TYe.SetText(e))
     }
     Esi() {
         var e = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe).GetTaskDataList();

@@ -5,6 +5,9 @@ Object.defineProperty(exports, "__esModule", {
 const ActivityData_1 = require("../../ActivityData"),
     ModelManager_1 = require("../../../../Manager/ModelManager");
 class CiacconaActivityData extends ActivityData_1.ActivityBaseData {
+    GetExDataFinishShowState() {
+        return ModelManager_1.ModelManager.CiacconaGalModel.HasAllRewardReceived()
+    }
     PhraseEx(a) {
         ModelManager_1.ModelManager.CiacconaGalModel.UpdateByServerActivityData(a, this.Id)
     }

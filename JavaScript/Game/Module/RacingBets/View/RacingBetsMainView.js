@@ -5,7 +5,6 @@ Object.defineProperty(exports, "__esModule", {
 const UE = require("ue"),
     AudioSystem_1 = require("../../../../Core/Audio/AudioSystem"),
     Info_1 = require("../../../../Core/Common/Info"),
-    Log_1 = require("../../../../Core/Common/Log"),
     TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
@@ -40,23 +39,23 @@ const UE = require("ue"),
     RacingBetsLegMatchTabItem_1 = require("./Item/RacingBetsLegMatchTabItem");
 class RacingBetsMainView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.UOt = !0, this.mDc = StringUtils_1.EMPTY_STRING, this.fDc = 1, this.rt1 = 0, this.ETc = void 0, this.YbC = void 0, this.$r1 = void 0, this.zbC = !1, this.JbC = void 0, this.Hpp = !1, this.jpp = void 0, this.RTc = void 0, this.ATc = void 0, this.A3o = void 0, this.zxc = void 0, this.hM1 = void 0, this.$11 = void 0, this.ly1 = void 0, this.PTc = void 0, this.ot1 = [], this.tO1 = [], this.nt1 = [], this.Nd1 = void 0, this.Dtp = void 0, this.Pa1 = void 0, this.xa1 = void 0, this.Da1 = void 0, this.Ua1 = void 0, this.ka1 = void 0, this.Ba1 = void 0, this.ZbC = void 0, this.xTc = () => new RacingBetsLegMatchResultItem_1.RacingBetsLegMatchResultItem, this.lM1 = void 0, this.$pp = () => {
-            this.jpp = void 0, this.ht1()
+        super(...arguments), this.UOt = !0, this.mDc = StringUtils_1.EMPTY_STRING, this.fDc = 1, this.rt1 = 0, this.ETc = void 0, this.WDC = void 0, this.$r1 = void 0, this.KDC = !1, this.QDC = void 0, this.jHp = !1, this.$Hp = void 0, this.RTc = void 0, this.ATc = void 0, this.A3o = void 0, this.zxc = void 0, this.hM1 = void 0, this.$11 = void 0, this.ly1 = void 0, this.PTc = void 0, this.ot1 = [], this.tO1 = [], this.nt1 = [], this.Nd1 = void 0, this.a1p = void 0, this.Pa1 = void 0, this.xa1 = void 0, this.Da1 = void 0, this.Ua1 = void 0, this.ka1 = void 0, this.Ba1 = void 0, this.XDC = void 0, this.xTc = () => new RacingBetsLegMatchResultItem_1.RacingBetsLegMatchResultItem, this.lM1 = void 0, this.WHp = () => {
+            this.$Hp = void 0, this.ht1()
         }, this.st1 = () => {
-            this.CDc(this.ot1, this.YbC)
+            this.CDc(this.ot1, this.WDC)
         }, this.hw1 = () => {
             AudioSystem_1.AudioSystem.PostEvent("play_ui_fx_spl_rsnt_weapon_cam_in")
         }, this.mmo = t => {
-            t.HandleName === this.mDc && this.UOt && (RacingBetsController_1.RacingBetsController.TryStartRacingBetsGaming(this.YbC.Id), this.UOt = !1)
+            t.HandleName === this.mDc && this.UOt && (RacingBetsController_1.RacingBetsController.TryStartRacingBetsGaming(this.WDC.Id), this.UOt = !1)
         }, this.Vd1 = () => {
             this.ewa()
-        }, this.rgp = t => {
-            this.IsShowOrShowing && t && t.Id === this.ETc.Id && this.ogp()
+        }, this.JBp = t => {
+            this.IsShowOrShowing && t && t.Id === this.ETc.Id && this.ZBp()
         }, this.DTc = () => {
             var t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventDataPosition(0);
             t && (t = UiSceneManager_1.UiSceneManager.RayTraceDangoActor(t)) && (t = {
                 SelectDangoId: (t.Model?.CheckGetComponent(28)).DangoId,
-                LegMatchData: this.YbC,
+                LegMatchData: this.WDC,
                 DangoActorList: this.ot1
             }, AudioSystem_1.AudioSystem.PostEvent("play_ui_tuanzi_saima_click_large"), UiManager_1.UiManager.OpenView("RacingBetsBettingView", t))
         }, this.lyt = () => {
@@ -80,22 +79,21 @@ class RacingBetsMainView extends UiTickViewBase_1.UiTickViewBase {
         }, this.qTc = () => {
             ModelManager_1.ModelManager.RacingBetsModel.SetViewRedDotState(LocalStorageDefine_1.ELocalStoragePlayerKey.RacingBetsMatchViewRecord), UiManager_1.UiManager.OpenView("RacingBetsMatchView")
         }, this.GTc = () => {
-            RacingBetsController_1.RacingBetsController.RacingBetMatchActionRequest(this.ETc.Id, this.YbC.Id), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RacingBetsReplayGameRecord, this.YbC.Id)
+            RacingBetsController_1.RacingBetsController.RacingBetMatchActionRequest(this.ETc.Id, this.WDC.Id), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RacingBetsReplayGameRecord, this.WDC.Id)
         }, this.W11 = () => {
             var t = this.ETc.GetCurLegMatchData().Id;
             RacingBetsController_1.RacingBetsController.RacingBetMatchInfoRequest(this.ETc.Id, t)
         }, this.FTc = () => {
             var t;
-            0 === this.rt1 || 2 === this.rt1 ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Dango_MainPage_MatchNotStart") : 1 === this.rt1 ? (this.ngp(), t = {
+            0 === this.rt1 || 2 === this.rt1 ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Dango_MainPage_MatchNotStart") : 1 === this.rt1 ? (this.ekp(), t = {
                 SelectDangoId: (this.ot1[0].Model?.CheckGetComponent(28)).DangoId,
-                LegMatchData: this.YbC,
+                LegMatchData: this.WDC,
                 DangoActorList: this.ot1
-            }, UiManager_1.UiManager.OpenView("RacingBetsBettingView", t)) : (RacingBetsController_1.RacingBetsController.RacingBetMatchActionRequest(this.ETc.Id, this.YbC.Id), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RacingBetsWatchGameRecord, this.YbC.Id))
-        }, this.ewC = () => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "[OnClickViewPreviousResult]", ["IsViewingPrev", this.zbC], ["ShowLegId", this.YbC?.Id ?? -1]), this.zbC || this.twC()
-        }, this.iwC = () => {
-            var t, i, e;
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "[OnClickToBet] enter", ["IsViewingPrev", this.zbC], ["ShowLegId", this.YbC?.Id ?? -1], ["ActualLegId", this.JbC?.Id ?? -1], ["ActualLegState", this.JbC?.GetLegMatchState() ?? -1]), this.zbC && (i = (t = this.JbC)?.GetLegMatchState() ?? -1, e = t?.GetAllDangoActorDataList().length ?? 0, void 0 !== t && 1 === i && 0 < e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "[OnClickToBet] proceed switch back"), this.ngp(), this.rwC()) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "[OnClickToBet] block: data not ready", ["ActualLegState", i], ["DangoCount", e]), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Dango_MainPage_MatchNotOpen")))
+            }, UiManager_1.UiManager.OpenView("RacingBetsBettingView", t)) : (RacingBetsController_1.RacingBetsController.RacingBetMatchActionRequest(this.ETc.Id, this.WDC.Id), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RacingBetsWatchGameRecord, this.WDC.Id))
+        }, this.YDC = () => {
+            this.KDC || this.zDC()
+        }, this.JDC = () => {
+            this.KDC && (this.ekp(), this.ZDC())
         }
     }
     OnRegisterComponent() {
@@ -140,44 +138,44 @@ class RacingBetsMainView extends UiTickViewBase_1.UiTickViewBase {
             [0, this.DTc],
             [1, this.lyt],
             [32, this.W11],
-            [34, this.ewC]
+            [34, this.YDC]
         ]
     }
     async OnBeforeStartAsync() {
         this.ETc = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData(), await this.iqi(), this.Oa1()
     }
     async OnBeforeShowAsyncImplementImplement() {
-        this.sgp(), this.$r1 = this.ETc.GetNextLegMatchData(this.YbC.Id), this.rt1 = this.YbC.GetLegMatchState(), this.fDc = this.YbC.GetRacingBetsMainViewActorShowType(this.rt1), this.mDc = this.YbC.GetMainViewCameraHandleName(this.fDc), await this.gDc(), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(this.mDc, !0, !0, "1001")
+        this.tkp(), this.$r1 = this.ETc.GetNextLegMatchData(this.WDC.Id), this.rt1 = this.WDC.GetLegMatchState(), this.fDc = this.WDC.GetRacingBetsMainViewActorShowType(this.rt1), this.mDc = this.WDC.GetMainViewCameraHandleName(this.fDc), await this.gDc(), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(this.mDc, !0, !0, "1001")
     }
-    sgp() {
+    tkp() {
         var t = this.ETc.GetCurLegMatchDataIndex(),
             t = this.ETc.GetLegMatchDataByIndex(t),
             i = this.ETc.Id,
             e = this.ETc.GetEndOfMatchLegMatchData(),
             s = 1 === t.GetLegMatchState() ? t : void 0;
-        e && s && e.Id !== s.Id ? !ModelManager_1.ModelManager.RacingBetsModel.HasEnteredBettingMainView(i, e.Id) || this.zbC && this.YbC?.Id === e.Id ? (this.YbC = e, this.JbC = s, this.zbC = !0) : (this.YbC = s, this.JbC = s, this.zbC = !1) : (!e || 1 === (i = this.ETc.GetNextLegMatchData(e.Id))?.GetLegMatchState() ? (this.YbC = t, this.JbC = t) : (this.YbC = e, this.JbC = i ?? t), this.zbC = !1)
+        e && s && e.Id !== s.Id ? !ModelManager_1.ModelManager.RacingBetsModel.HasEnteredBettingMainView(i, e.Id) || this.KDC && this.WDC?.Id === e.Id ? (this.WDC = e, this.QDC = s, this.KDC = !0) : (this.WDC = s, this.QDC = s, this.KDC = !1) : (!e || 1 === (i = this.ETc.GetNextLegMatchData(e.Id))?.GetLegMatchState() ? (this.WDC = t, this.QDC = t) : (this.WDC = e, this.QDC = i ?? t), this.KDC = !1)
     }
     async iqi() {
         var t = [];
-        this.RTc = new RacingBetsLegMatchTabItem_1.RacingBetsLegMatchTabItem, t.push(this.RTc.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())), this.ATc = new RacingBetsLegMatchTabItem_1.RacingBetsLegMatchTabItem, t.push(this.ATc.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())), this.PTc = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(15), this.xTc), this.A3o = new CommonCurrencyItem_1.CommonCurrencyItem, t.push(this.A3o.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), this.zxc = new RacingBetsCostItem_1.RacingBetsCostItem, t.push(this.zxc.CreateThenShowByActorAsync(this.GetItem(23).GetOwner())), this.hM1 = new RacingBetsCostItem_1.RacingBetsCostItem, t.push(this.hM1.CreateThenShowByActorAsync(this.GetItem(33).GetOwner())), this.Nd1 = new RacingBetsButtonItem_1.RacingBetsButtonItem, t.push(this.Nd1.CreateThenShowByActorAsync(this.GetItem(16).GetOwner())), this.Dtp = new RacingBetsButtonItem_1.RacingBetsButtonItem, t.push(this.Dtp.CreateThenShowByActorAsync(this.GetItem(36).GetOwner())), this.Pa1 = new RacingBetsButtonItem_1.RacingBetsButtonItem, t.push(this.Pa1.CreateThenShowByActorAsync(this.GetItem(26).GetOwner())), this.xa1 = new RacingBetsButtonItem_1.RacingBetsButtonItem, t.push(this.xa1.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())), this.Da1 = new RacingBetsButtonItem_1.RacingBetsButtonItem, t.push(this.Da1.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())), this.Ua1 = new RacingBetsButtonItem_1.RacingBetsButtonItem, t.push(this.Ua1.CreateThenShowByActorAsync(this.GetItem(11).GetOwner())), this.ka1 = new RacingBetsButtonItem_1.RacingBetsButtonItem, t.push(this.ka1.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), this.Ba1 = new RacingBetsButtonItem_1.RacingBetsButtonItem, t.push(this.Ba1.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())), this.$11 = new RacingBetsChampionRewardItem_1.RacingBetsChampionRewardItem, t.push(this.$11.CreateThenShowByActorAsync(this.GetItem(29).GetOwner())), this.ly1 = new RacingBetsDangoBroadcastItem_1.RacingBetsDangoBroadcastItem, t.push(this.ly1.CreateThenShowByActorAsync(this.GetItem(17).GetOwner())), this.ZbC = new RacingBetsButtonItem_1.RacingBetsButtonItem, t.push(this.ZbC.CreateThenShowByActorAsync(this.GetItem(35).GetOwner())), await Promise.all(t)
+        this.RTc = new RacingBetsLegMatchTabItem_1.RacingBetsLegMatchTabItem, t.push(this.RTc.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())), this.ATc = new RacingBetsLegMatchTabItem_1.RacingBetsLegMatchTabItem, t.push(this.ATc.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())), this.PTc = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(15), this.xTc), this.A3o = new CommonCurrencyItem_1.CommonCurrencyItem, t.push(this.A3o.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), this.zxc = new RacingBetsCostItem_1.RacingBetsCostItem, t.push(this.zxc.CreateThenShowByActorAsync(this.GetItem(23).GetOwner())), this.hM1 = new RacingBetsCostItem_1.RacingBetsCostItem, t.push(this.hM1.CreateThenShowByActorAsync(this.GetItem(33).GetOwner())), this.Nd1 = new RacingBetsButtonItem_1.RacingBetsButtonItem, t.push(this.Nd1.CreateThenShowByActorAsync(this.GetItem(16).GetOwner())), this.a1p = new RacingBetsButtonItem_1.RacingBetsButtonItem, t.push(this.a1p.CreateThenShowByActorAsync(this.GetItem(36).GetOwner())), this.Pa1 = new RacingBetsButtonItem_1.RacingBetsButtonItem, t.push(this.Pa1.CreateThenShowByActorAsync(this.GetItem(26).GetOwner())), this.xa1 = new RacingBetsButtonItem_1.RacingBetsButtonItem, t.push(this.xa1.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())), this.Da1 = new RacingBetsButtonItem_1.RacingBetsButtonItem, t.push(this.Da1.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())), this.Ua1 = new RacingBetsButtonItem_1.RacingBetsButtonItem, t.push(this.Ua1.CreateThenShowByActorAsync(this.GetItem(11).GetOwner())), this.ka1 = new RacingBetsButtonItem_1.RacingBetsButtonItem, t.push(this.ka1.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), this.Ba1 = new RacingBetsButtonItem_1.RacingBetsButtonItem, t.push(this.Ba1.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())), this.$11 = new RacingBetsChampionRewardItem_1.RacingBetsChampionRewardItem, t.push(this.$11.CreateThenShowByActorAsync(this.GetItem(29).GetOwner())), this.ly1 = new RacingBetsDangoBroadcastItem_1.RacingBetsDangoBroadcastItem, t.push(this.ly1.CreateThenShowByActorAsync(this.GetItem(17).GetOwner())), this.XDC = new RacingBetsButtonItem_1.RacingBetsButtonItem, t.push(this.XDC.CreateThenShowByActorAsync(this.GetItem(35).GetOwner())), await Promise.all(t)
     }
     Oa1() {
-        this.ka1.BindRedDot("RedDotRacingBetsActivityInternalReward"), this.Ba1.BindRedDot("RedDotRacingBetsActivityReward"), this.Da1.SetRedDotVisible(!1), this.Nd1.SetFunction(this.GTc), this.Dtp.SetFunction(this.GTc), this.Pa1.SetFunction(this.FTc), this.xa1.SetFunction(this.OTc), this.Da1.SetFunction(this.kTc), this.Ua1.SetFunction(this.qTc), this.ka1.SetFunction(this.BTc), this.Ba1.SetFunction(this.UTc), this.ZbC.SetFunction(this.iwC)
+        this.ka1.BindRedDot("RedDotRacingBetsActivityInternalReward"), this.Ba1.BindRedDot("RedDotRacingBetsActivityReward"), this.Da1.SetRedDotVisible(!1), this.Nd1.SetFunction(this.GTc), this.a1p.SetFunction(this.GTc), this.Pa1.SetFunction(this.FTc), this.xa1.SetFunction(this.OTc), this.Da1.SetFunction(this.kTc), this.Ua1.SetFunction(this.qTc), this.ka1.SetFunction(this.BTc), this.Ba1.SetFunction(this.UTc), this.XDC.SetFunction(this.JDC)
     }
     PushCameraHandle(t, i, e) {
         UiCameraAnimationController_1.UiCameraAnimationController.PushCameraHandle(RacingBetsDefine_1.CAMERA_DANGO_PREVIEW_START, i, e)
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.hw1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRacingBetsDangoOddsUpdate, this.st1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRacingBetsDataRefresh, this.rgp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRacingBetsRedDotUpdate, this.Vd1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivateUiCameraAnimationHandle, this.mmo)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.hw1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRacingBetsDangoOddsUpdate, this.st1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRacingBetsDataRefresh, this.JBp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRacingBetsRedDotUpdate, this.Vd1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivateUiCameraAnimationHandle, this.mmo)
     }
     OnBeforeShow() {
-        ModelManager_1.ModelManager.RacingBetsModel.IsFinalLegMatch(this.YbC.Id) && 4 === this.rt1 && this.PlaySequence("Champion"), this.Hqe()
+        ModelManager_1.ModelManager.RacingBetsModel.IsFinalLegMatch(this.WDC.Id) && 4 === this.rt1 && this.PlaySequence("Champion"), this.Hqe()
     }
     OnAfterShow() {
-        this.hn1(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsViewAfterShow), RacingBetsController_1.RacingBetsController.TryOpenRacingBetsLegMatchResultView() || this.UOt || (RacingBetsController_1.RacingBetsController.TryStartRacingBetsGaming(this.YbC.Id), 1 === this.fDc ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "RacingBetsMainSixDango") : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "RacingBetsMainOneDango"))
+        this.hn1(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsViewAfterShow), RacingBetsController_1.RacingBetsController.TryOpenRacingBetsLegMatchResultView() || this.UOt || (RacingBetsController_1.RacingBetsController.TryStartRacingBetsGaming(this.WDC.Id), 1 === this.fDc ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "RacingBetsMainSixDango") : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "RacingBetsMainOneDango"))
     }
     Hqe() {
-        this.RTc.RefreshUi(this.YbC), this.ATc.RefreshUi(this.$r1), this.ly1.Init(this.YbC), this.tBa(this.ETc), this.NTc(this.YbC), this.VTc(this.YbC), this.jTc(this.YbC), this.np1(this.YbC), this.Lu1(this.YbC), this.ewa()
+        this.RTc.RefreshUi(this.WDC), this.ATc.RefreshUi(this.$r1), this.ly1.Init(this.WDC), this.tBa(this.ETc), this.NTc(this.WDC), this.VTc(this.WDC), this.jTc(this.WDC), this.np1(this.WDC), this.Lu1(this.WDC), this.ewa()
     }
     tBa(t) {
         this.A3o.RefreshTemp(t.GetCurrencyItemId(), t.GetCurrencyCount().toString()), this.A3o.SetButtonActive(!1)
@@ -189,12 +187,12 @@ class RacingBetsMainView extends UiTickViewBase_1.UiTickViewBase {
     }
     K11(t) {
         var i = t.GetLegMatchResultList();
-        this.GetText(14).ShowTextNew(t.Name), this.PTc.RefreshByData(i), this.Dtp.SetActive(!1), this.Nd1.SetActive(!0)
+        this.GetText(14).ShowTextNew(t.Name), this.PTc.RefreshByData(i), this.a1p.SetActive(!1), this.Nd1.SetActive(!0)
     }
     Q11(t) {
         this.$11.Refresh(this.ETc.GetSeasonConfig().EndReward);
         t = t.GetChampionDangoId(), t = DangoManager_1.DangoManager.GetDangoData(t);
-        this.GetText(31).ShowTextNew(t.NameKey), this.Dtp.SetActive(!0), this.Nd1.SetActive(!1)
+        this.GetText(31).ShowTextNew(t.NameKey), this.a1p.SetActive(!0), this.Nd1.SetActive(!1)
     }
     VTc(t) {
         var i = this.rt1;
@@ -212,25 +210,25 @@ class RacingBetsMainView extends UiTickViewBase_1.UiTickViewBase {
     Lu1(t) {
         var i, e = 1 === this.rt1,
             s = this.ETc.GetEndOfMatchLegMatchData(),
-            s = (this.zbC ? (i = void 0 !== s && s.Id === this.YbC.Id, this.GetButton(34).RootUIComp.SetUIActive(!1), this.ZbC.SetActive(i)) : (i = e && void 0 !== s, this.GetButton(34).RootUIComp.SetUIActive(i), this.ZbC.SetActive(!1)), this.GetButton(0).SetSelfInteractive(e && !this.zbC), this.ETc.GetCurLegMatchData().GetLegMatchState());
-        this.GetButton(32).RootUIComp.SetUIActive(5 !== s && 4 !== s && !this.zbC), this.Pa1.SetActive(5 !== s && 4 !== s && !this.zbC)
+            s = (this.KDC ? (i = void 0 !== s && s.Id === this.WDC.Id, this.GetButton(34).RootUIComp.SetUIActive(!1), this.XDC.SetActive(i)) : (i = e && void 0 !== s, this.GetButton(34).RootUIComp.SetUIActive(i), this.XDC.SetActive(!1)), this.GetButton(0).SetSelfInteractive(e && !this.KDC), this.ETc.GetCurLegMatchData().GetLegMatchState());
+        this.GetButton(32).RootUIComp.SetUIActive(5 !== s && 4 !== s && !this.KDC), this.Pa1.SetActive(5 !== s && 4 !== s && !this.KDC)
     }
     ewa() {
-        if (this.YbC) {
-            var i = this.YbC.GetLegMatchState(),
+        if (this.WDC) {
+            var i = this.WDC.GetLegMatchState(),
                 e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RacingBetsMatchViewRecord),
                 e = (this.Ua1.SetRedDotVisible(!(e?.HasViewed ?? !0)), LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RacingBetsRankViewRecord)),
                 s = this.ETc.CheckRankOpen(),
                 e = (this.xa1.SetRedDotVisible(!(e?.HasViewed ?? !0) && s), LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RacingBetsReplayGameRecord) ?? 0),
-                s = 4 === i && this.YbC.Id > e;
-            this.Nd1.SetRedDotVisible(s), this.Dtp.SetRedDotVisible(s);
+                s = 4 === i && this.WDC.Id > e;
+            this.Nd1.SetRedDotVisible(s), this.a1p.SetRedDotVisible(s);
             let t = !1;
-            e = this.YbC.BetDangoId, e = (1 === i ? t = 0 === e : 3 === i && (s = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RacingBetsWatchGameRecord) ?? 0, t = this.YbC.Id > s), this.Pa1.SetRedDotVisible(t), this.zbC && void 0 !== this.JbC && 1 === this.JbC.GetLegMatchState() && 0 === this.JbC.BetDangoId);
-            this.ZbC.SetRedDotVisible(e)
+            e = this.WDC.BetDangoId, e = (1 === i ? t = 0 === e : 3 === i && (s = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RacingBetsWatchGameRecord) ?? 0, t = this.WDC.Id > s), this.Pa1.SetRedDotVisible(t), this.KDC && void 0 !== this.QDC && 1 === this.QDC.GetLegMatchState() && 0 === this.QDC.BetDangoId);
+            this.XDC.SetRedDotVisible(e)
         }
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.hw1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsDangoOddsUpdate, this.st1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsDataRefresh, this.rgp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsRedDotUpdate, this.Vd1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivateUiCameraAnimationHandle, this.mmo)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.hw1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsDangoOddsUpdate, this.st1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsDataRefresh, this.JBp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsRedDotUpdate, this.Vd1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivateUiCameraAnimationHandle, this.mmo)
     }
     PopCameraHandle(t, i, e, s) {
         UiCameraAnimationController_1.UiCameraAnimationController.PopCameraHandle(RacingBetsDefine_1.CAMERA_DANGO_PREVIEW_START, i, e, s)
@@ -242,14 +240,14 @@ class RacingBetsMainView extends UiTickViewBase_1.UiTickViewBase {
         this.lM1 && (UiModelUtil_1.UiModelUtil.SelectDangoActor(this.lM1, !1), this.lM1 = void 0)
     }
     OnBeforeDestroy() {
-        this.jpp && (TimerSystem_1.RealTimeTimerSystem.Remove(this.jpp), this.jpp = void 0), this.a3c()
+        this.$Hp && (TimerSystem_1.RealTimeTimerSystem.Remove(this.$Hp), this.$Hp = void 0), this.a3c()
     }
     async gDc() {
         var t;
-        0 === this.fDc ? (this._t1(), this.tO1 = [], t = this.YbC.GetChampionDangoActorData(), this.lt1(), this.nt1 = await UiSceneManager_1.UiSceneManager.LoadDangoActorList([t])) : (this.lt1(), 0 < (t = this.YbC.GetAllDangoActorDataList()).length && this.tO1 === t && this.ot1.length === t.length || (this._t1(), this.tO1 = t, this.ot1 = await UiSceneManager_1.UiSceneManager.LoadDangoActorList(this.tO1)))
+        0 === this.fDc ? (this._t1(), this.tO1 = [], t = this.WDC.GetChampionDangoActorData(), this.lt1(), this.nt1 = await UiSceneManager_1.UiSceneManager.LoadDangoActorList([t])) : (this.lt1(), t = this.WDC.GetAllDangoActorDataList(), this.tO1 !== t && (this._t1(), this.tO1 = t, this.ot1 = await UiSceneManager_1.UiSceneManager.LoadDangoActorList(this.tO1)))
     }
     hn1() {
-        0 !== this.fDc ? (this.CDc(this.ot1, this.YbC), this.pDc(this.ot1, !this.zbC)) : this.pDc(this.ot1, !1)
+        0 !== this.fDc ? (this.CDc(this.ot1, this.WDC), this.pDc(this.ot1, !this.KDC)) : this.pDc(this.ot1, !1)
     }
     CDc(i, e) {
         var s = 2 === e.Type;
@@ -284,36 +282,35 @@ class RacingBetsMainView extends UiTickViewBase_1.UiTickViewBase {
     }
     OnTick(t) {
         var i;
-        this.jTc(this.YbC), this.ly1.OnTick(t), this._M1(), ModelManager_1.ModelManager.RacingBetsModel.UseGmState || (this.zbC ? (t = this.ETc.GetEndOfMatchLegMatchData()) && t.Id === this.YbC.Id || (Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "[OnTick] AutoSwitchBack triggered", ["endOfMatchLegId", t?.Id ?? -1], ["ShowLegId", this.YbC.Id]), this.rwC()) : !(t = this.ETc.GetCurLegMatchData()) || t.GetLegMatchState() === this.rt1 && t.Id === this.YbC.Id || this.Hpp || (this.Hpp = !0, t = t.Id !== this.YbC.Id, i = void 0 !== this.ETc.GetEndOfMatchLegMatchData(), t && !i ? this.jpp = TimerSystem_1.RealTimeTimerSystem.Delay(this.$pp, 1e4) : this.ht1()))
+        this.jTc(this.WDC), this.ly1.OnTick(t), this._M1(), ModelManager_1.ModelManager.RacingBetsModel.UseGmState || (this.KDC ? (t = this.ETc.GetEndOfMatchLegMatchData()) && t.Id === this.WDC.Id || this.ZDC() : !(t = this.ETc.GetCurLegMatchData()) || t.GetLegMatchState() === this.rt1 && t.Id === this.WDC.Id || this.jHp || (this.jHp = !0, t = t.Id !== this.WDC.Id, i = void 0 !== this.ETc.GetEndOfMatchLegMatchData(), t && !i ? this.$Hp = TimerSystem_1.RealTimeTimerSystem.Delay(this.WHp, 1e4) : this.ht1()))
     }
     _M1() {
         var t;
-        Info_1.Info.IsInKeyBoard() && (t = this.YbC.GetLegMatchState(), this.IsShowOrShowing && 1 === t ? (t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventDataPosition(0)) && (t = UiSceneManager_1.UiSceneManager.RayTraceDangoActor(t)) !== this.lM1 && (t ? (this.lM1 && UiModelUtil_1.UiModelUtil.SelectDangoActor(this.lM1, !1), this.lM1 = t, UiModelUtil_1.UiModelUtil.SelectDangoActor(this.lM1, !0)) : (this.lM1 && UiModelUtil_1.UiModelUtil.SelectDangoActor(this.lM1, !1), this.lM1 = void 0)) : this.lM1 && (UiModelUtil_1.UiModelUtil.SelectDangoActor(this.lM1, !1), this.lM1 = void 0))
+        Info_1.Info.IsInKeyBoard() && (t = this.WDC.GetLegMatchState(), this.IsShowOrShowing && 1 === t ? (t = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventDataPosition(0)) && (t = UiSceneManager_1.UiSceneManager.RayTraceDangoActor(t)) !== this.lM1 && (t ? (this.lM1 && UiModelUtil_1.UiModelUtil.SelectDangoActor(this.lM1, !1), this.lM1 = t, UiModelUtil_1.UiModelUtil.SelectDangoActor(this.lM1, !0)) : (this.lM1 && UiModelUtil_1.UiModelUtil.SelectDangoActor(this.lM1, !1), this.lM1 = void 0)) : this.lM1 && (UiModelUtil_1.UiModelUtil.SelectDangoActor(this.lM1, !1), this.lM1 = void 0))
     }
     async ht1() {
         try {
-            await RacingBetsController_1.RacingBetsController.RacingBetsMatchInfoRequestAsync(this.ETc.Id), await this.ogp(), ModelManager_1.ModelManager.RacingBetsModel.IsFinalLegMatch(this.YbC.Id) && 4 === this.rt1 && this.PlaySequence("Champion")
+            await RacingBetsController_1.RacingBetsController.RacingBetsMatchInfoRequestAsync(this.ETc.Id), await this.ZBp(), ModelManager_1.ModelManager.RacingBetsModel.IsFinalLegMatch(this.WDC.Id) && 4 === this.rt1 && this.PlaySequence("Champion")
         } finally {
-            this.Hpp = !1
+            this.jHp = !1
         }
     }
-    async ogp() {
-        var t = this.YbC.Id,
+    async ZBp() {
+        var t = this.WDC.Id,
             i = this.rt1,
             e = this.fDc,
-            s = this.zbC,
-            h = (this.sgp(), this.$r1 = this.ETc.GetNextLegMatchData(this.YbC.Id), this.rt1 = this.YbC.GetLegMatchState(), this.fDc = this.YbC.GetRacingBetsMainViewActorShowType(this.rt1), 0 === this.fDc ? 1 : this.YbC.GetAllDangoActorDataList().length),
-            a = (0 === this.fDc ? this.nt1 : this.ot1).length;
-        t === this.YbC.Id && i === this.rt1 && e === this.fDc && s === this.zbC ? (0 < h && h !== a && await this.gDc(), this.Hqe(), this.hn1()) : (UiLayer_1.UiLayer.SetShowMaskLayer("RacingBetsMainView", !0), await this.gDc(), this.Hqe(), this.hn1(), this.mDc = this.YbC.GetMainViewCameraHandleName(this.fDc), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(this.mDc, !0, !0, "1001"), UiLayer_1.UiLayer.SetShowMaskLayer("RacingBetsMainView", !1))
+            s = this.KDC,
+            t = (this.tkp(), this.$r1 = this.ETc.GetNextLegMatchData(this.WDC.Id), this.rt1 = this.WDC.GetLegMatchState(), this.fDc = this.WDC.GetRacingBetsMainViewActorShowType(this.rt1), t === this.WDC.Id && i === this.rt1 && e === this.fDc && s === this.KDC);
+        t ? (this.Hqe(), this.hn1()) : (UiLayer_1.UiLayer.SetShowMaskLayer("RacingBetsMainView", !0), await this.gDc(), this.Hqe(), this.hn1(), this.mDc = this.WDC.GetMainViewCameraHandleName(this.fDc), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(this.mDc, !0, !0, "1001"), UiLayer_1.UiLayer.SetShowMaskLayer("RacingBetsMainView", !1))
     }
-    async twC() {
+    async zDC() {
         var t = this.ETc.GetEndOfMatchLegMatchData();
-        t ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "[SwitchToViewPrev] begin", ["PrevShowLegId", this.YbC.Id], ["endOfMatchLegId", t.Id]), UiLayer_1.UiLayer.SetShowMaskLayer("RacingBetsMainView", !0), this.JbC = this.YbC, this.zbC = !0, this.YbC = t, this.$r1 = this.ETc.GetNextLegMatchData(this.YbC.Id), this.rt1 = t.GetLegMatchState(), this.fDc = this.YbC.GetRacingBetsMainViewActorShowType(this.rt1), await this.gDc(), this.Hqe(), this.hn1(), this.mDc = this.YbC.GetMainViewCameraHandleName(this.fDc), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(this.mDc, !0, !0, "1001"), UiLayer_1.UiLayer.SetShowMaskLayer("RacingBetsMainView", !1), Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "[SwitchToViewPrev] end", ["ShowLegId", this.YbC.Id], ["ActualLegId", this.JbC.Id], ["ActualLegState", this.JbC.GetLegMatchState()])) : Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "[SwitchToViewPrev] abort: no endOfMatchLeg")
+        t && (UiLayer_1.UiLayer.SetShowMaskLayer("RacingBetsMainView", !0), this.QDC = this.WDC, this.KDC = !0, this.WDC = t, this.$r1 = this.ETc.GetNextLegMatchData(this.WDC.Id), this.rt1 = t.GetLegMatchState(), this.fDc = this.WDC.GetRacingBetsMainViewActorShowType(this.rt1), await this.gDc(), this.Hqe(), this.hn1(), this.mDc = this.WDC.GetMainViewCameraHandleName(this.fDc), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(this.mDc, !0, !0, "1001"), UiLayer_1.UiLayer.SetShowMaskLayer("RacingBetsMainView", !1))
     }
-    async rwC() {
-        this.zbC ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "[SwitchBack] begin", ["PrevShowLegId", this.YbC.Id], ["ActualLegId", this.JbC?.Id ?? -1], ["ActualLegState", this.JbC?.GetLegMatchState() ?? -1]), UiLayer_1.UiLayer.SetShowMaskLayer("RacingBetsMainView", !0), this.ETc.CheckLegMatchIsCloseSettle(this.YbC.Id) || RacingBetsController_1.RacingBetsController.RacingBetsCloseSettleMenuRequest(this.YbC.Id), this.YbC = this.JbC, this.$r1 = this.ETc.GetNextLegMatchData(this.YbC.Id), this.zbC = !1, this.rt1 = this.YbC.GetLegMatchState(), this.fDc = this.YbC.GetRacingBetsMainViewActorShowType(this.rt1), await this.gDc(), this.Hqe(), this.hn1(), this.mDc = this.YbC.GetMainViewCameraHandleName(this.fDc), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(this.mDc, !0, !0, "1001"), UiLayer_1.UiLayer.SetShowMaskLayer("RacingBetsMainView", !1), Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "[SwitchBack] end", ["ShowLegId", this.YbC.Id], ["ShowLegState", this.rt1])) : Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "[SwitchBack] abort: not viewing prev")
+    async ZDC() {
+        this.KDC && (UiLayer_1.UiLayer.SetShowMaskLayer("RacingBetsMainView", !0), this.ETc.CheckLegMatchIsCloseSettle(this.WDC.Id) || RacingBetsController_1.RacingBetsController.RacingBetsCloseSettleMenuRequest(this.WDC.Id), this.WDC = this.QDC, this.$r1 = this.ETc.GetNextLegMatchData(this.WDC.Id), this.KDC = !1, this.rt1 = this.WDC.GetLegMatchState(), this.fDc = this.WDC.GetRacingBetsMainViewActorShowType(this.rt1), await this.gDc(), this.Hqe(), this.hn1(), this.mDc = this.WDC.GetMainViewCameraHandleName(this.fDc), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(this.mDc, !0, !0, "1001"), UiLayer_1.UiLayer.SetShowMaskLayer("RacingBetsMainView", !1))
     }
-    ngp() {
+    ekp() {
         var t = this.ETc.GetEndOfMatchLegMatchData();
         t && ModelManager_1.ModelManager.RacingBetsModel.MarkBettingMainViewEntered(this.ETc.Id, t.Id)
     }

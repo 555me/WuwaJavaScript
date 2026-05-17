@@ -109,6 +109,9 @@ class SimpleLevelSequenceActor {
     GetPlayer() {
         return this.qPe?.SequencePlayer
     }
+    SetTransformOriginActor(t) {
+        this.qPe && (this.qPe.bOverrideInstanceData = !0, this.jnf) && (this.jnf.TransformOriginActor = t)
+    }
     IsPlaying() {
         return !this.X2n && (0 === this.zPe || (this.GetPlayer()?.IsPlaying() ?? !1))
     }

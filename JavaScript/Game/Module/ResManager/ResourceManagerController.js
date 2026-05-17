@@ -68,7 +68,7 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase {
         o = Protocol_1.Aki.Protocol.nGf.create({
             sGf: e
         });
-        Net_1.Net.Send(22197, o)
+        Net_1.Net.Send(16548, o)
     }
     static GetMapBlockFromPosition(e, o) {
         var t = MapBlockInfoByMapId_1.configMapBlockInfoByMapId.GetConfigList(e, !0);
@@ -124,7 +124,7 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase {
             const _ = Protocol_1.Aki.Protocol.Y61.create({
                 l31: s
             });
-            Net_1.Net.Call(21191, _, e => {
+            Net_1.Net.Call(28715, _, e => {
                 e && Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "计算出新状态后通知服务器任务资源状态改变", ["新状态", s])
             })
         }
@@ -133,7 +133,7 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase {
         const _ = Protocol_1.Aki.Protocol.EDm.create({
             TDm: n
         });
-        Net_1.Net.Send(16148, _)
+        Net_1.Net.Send(20170, _)
     }
     static UpdateBlockDownloadState(e, o) {
         var t, r = ModelManager_1.ModelManager.ResourceManagerModel;
@@ -156,8 +156,8 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase {
             o = Protocol_1.Aki.Protocol.uau.create({
                 a2s: [...t]
             });
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "通知服务器登录任务下载完成", ["LoginQuests", t]), Net_1.Net.Call(23013, o, e => {
-                e && e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 27471)
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "通知服务器登录任务下载完成", ["LoginQuests", t]), Net_1.Net.Call(18651, o, e => {
+                e && e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 26131)
             })
         }
     }

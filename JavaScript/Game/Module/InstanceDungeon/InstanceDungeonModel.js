@@ -131,7 +131,7 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase {
         return t || !1
     }
     Kzs(t, e) {
-        t.SetLevel(e.Ebs), t.SetConfigId(e.Q6n), t.SetSkinId(e.eI_), t.SetMultiSkillBranchId(e.I8C)
+        t.SetLevel(e.Ebs), t.SetConfigId(e.Q6n), t.SetSkinId(e.eI_), t.SetMultiSkillBranchId(e.ajC)
     }
     SetPrewarFormationDataList() {
         this.ClearPrewarData();

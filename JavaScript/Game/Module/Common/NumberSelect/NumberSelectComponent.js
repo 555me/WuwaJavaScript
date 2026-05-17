@@ -10,7 +10,7 @@ const UE = require("ue"),
     MAX_VALUE = 9999;
 class NumberSelectComponent extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.Fwt = void 0, this.Vwt = void 0, this.Hwt = void 0, this.jwt = void 0, this.Pe = void 0, this.Wwt = 0, this.BY = 0, this.Kwt = MAX_VALUE, this.bY = 1, this.Qwt = () => {
+        super(), this.Fwt = void 0, this.Vwt = void 0, this.Hwt = void 0, this.jwt = void 0, this.Pe = void 0, this.Wwt = 0, this.BY = 0, this.Kwt = MAX_VALUE, this.bY = 1, this.MMp = !1, this.Qwt = () => {
             this.SelectMax()
         }, this.Xwt = t => {
             this.Wwt = t, this.Vwt.SetInteractive(t !== this.Hwt.MaxValue), this.Fwt.SetInteractive(t !== this.Hwt.MinValue), this.GetButton(7).SetSelfInteractive(t !== this.Hwt.MaxValue);
@@ -46,8 +46,9 @@ class NumberSelectComponent extends UiPanelBase_1.UiPanelBase {
         var t = this.GetText(2),
             i = this.GetText(3),
             s = this.GetIfLimit(),
-            e = s ? 0 : 1;
-        t.SetText(e.toString()), i.SetText(this.BY.toString()), this.Hwt.SetMaxValue(this.BY, !1), this.Hwt.SetMinValue(e, !1), this.Hwt.SetValue(1, !1), this.Xwt(1), this.SetComponentLimitState(s)
+            e = this.MMp ? this.bY : s ? 0 : 1,
+            h = this.MMp ? this.bY : 1;
+        t.SetText(e.toString()), i.SetText(this.BY.toString()), this.Hwt.SetMaxValue(this.BY, !1), this.Hwt.SetMinValue(e, !1), this.Hwt.SetValue(h, !1), this.Xwt(h), this.SetComponentLimitState(s)
     }
     SetMaxBtnShowState(t) {
         this.GetButton(7)?.RootUIComp.SetUIActive(t)
@@ -103,11 +104,17 @@ class NumberSelectComponent extends UiPanelBase_1.UiPanelBase {
     SetMinValue(t) {
         this.bY = t
     }
+    EnableUseCustomMinValue(t) {
+        this.MMp = t
+    }
     Refresh(t) {
         this.BY = MathUtils_1.MathUtils.Clamp(t, this.bY, this.Kwt), this.Jwt()
     }
     ChangeValue(t, i = !0) {
         !i && this.Wwt === t || (this.Hwt.SetValue(t, !1), this.Xwt(t))
+    }
+    SetSliderAndButtonInteractive(t) {
+        this.Fwt.SetInteractive(t), this.Vwt.SetInteractive(t), this.Hwt.SetSelfInteractive(t), this.GetItem(6).SetRaycastTarget(t)
     }
 }
 exports.NumberSelectComponent = NumberSelectComponent;

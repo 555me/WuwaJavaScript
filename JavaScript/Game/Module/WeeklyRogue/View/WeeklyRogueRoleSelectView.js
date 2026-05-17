@@ -10,11 +10,9 @@ const UE = require("ue"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
     PopupCaptionItem_1 = require("../../../Ui/Common/PopupCaptionItem"),
     UiLayer_1 = require("../../../Ui/UiLayer"),
-    UiManager_1 = require("../../../Ui/UiManager"),
     ButtonItem_1 = require("../../Common/Button/ButtonItem"),
     FilterSortEntrance_1 = require("../../Common/FilterSort/FilterSortEntrance"),
     EditFormationDefine_1 = require("../../EditFormation/EditFormationDefine"),
-    ItemDefines_1 = require("../../Item/Data/ItemDefines"),
     GenericLayout_1 = require("../../Util/Layout/GenericLayout"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
     DynScrollView_1 = require("../../Util/ScrollView/DynScrollView"),
@@ -55,10 +53,6 @@ class WeeklyRogueRoleSelectView extends UiViewBase_1.UiViewBase {
                     this.rFu()
                 }
             }
-        }, this.oV_ = () => {
-            UiManager_1.UiManager.OpenView("WeeklyRogueRewardPreviewView", void 0, (e, t) => {
-                e && UiManager_1.UiManager.IsViewShow("WeeklyRogueActivityView") && UiManager_1.UiManager.GetViewByName("WeeklyRogueActivityView")?.AddChildViewById(t)
-            })
         }, this.SY_ = () => {
             var e = ModelManager_1.ModelManager.WeeklyRogueModel?.ActivityDataNew?.GetCycleConfig();
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e.HelpId)
@@ -98,37 +92,27 @@ class WeeklyRogueRoleSelectView extends UiViewBase_1.UiViewBase {
             [3, UE.UIText],
             [4, UE.UIItem],
             [5, UE.UIText],
-            [6, UE.UITexture],
-            [7, UE.UIText],
-            [8, UE.UIButtonComponent],
-            [9, UE.UIText],
-            [10, UE.UIHorizontalLayout],
-            [11, UE.UIItem],
+            [6, UE.UIText],
+            [7, UE.UIHorizontalLayout],
+            [8, UE.UIItem],
+            [9, UE.UIItem],
+            [10, UE.UISprite],
+            [11, UE.UIText],
             [12, UE.UIItem],
-            [13, UE.UISprite],
-            [14, UE.UIText],
-            [15, UE.UIItem],
-            [16, UE.UIItem],
-            [17, UE.UIItem],
-            [18, UE.UIText]
-        ], this.BtnBindInfo = [
-            [8, this.oV_]
+            [13, UE.UIItem],
+            [14, UE.UIItem]
         ]
     }
     async OnBeforeStartAsync() {
         var e = [];
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.lqe.SetCloseCallBack(() => {
             this.CloseMe()
-        }), this.lqe.SetHelpCallBack(this.SY_), e.push(this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.DLu = new ButtonItem_1.ButtonItem, e.push(this.DLu.CreateThenShowByActorAsync(this.GetItem(16).GetOwner())), this.DLu.SetFunction(this.p5t), this.BLu = new ButtonItem_1.ButtonItem, e.push(this.BLu.CreateThenShowByActorAsync(this.GetItem(15).GetOwner())), this.BLu.SetFunction(this.jLu), this.adi = new FilterSortEntrance_1.FilterSortEntrance(this.GetItem(17), this.Hlo), e.push(this.sFu()), this.ZGu = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(10), this.oFu), this.rFu(), await Promise.all(e), await this.lqe.SetCurrencyItemList([ItemDefines_1.EItemId.Power]), this.lqe.SetCurrencyItemBtnFunction(ItemDefines_1.EItemId.Power, () => {
-            ControllerHolder_1.ControllerHolder.PowerController.OpenPowerView()
-        }), this.lqe.SetHelpBtnActive(!0)
+        }), this.lqe.SetHelpCallBack(this.SY_), e.push(this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.DLu = new ButtonItem_1.ButtonItem, e.push(this.DLu.CreateThenShowByActorAsync(this.GetItem(13).GetOwner())), this.DLu.SetFunction(this.p5t), this.BLu = new ButtonItem_1.ButtonItem, e.push(this.BLu.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())), this.BLu.SetFunction(this.jLu), this.adi = new FilterSortEntrance_1.FilterSortEntrance(this.GetItem(14), this.Hlo), e.push(this.sFu()), this.ZGu = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7), this.oFu), this.rFu(), await Promise.all(e), this.lqe.SetHelpBtnActive(!0)
     }
     OnStart() {
         var e = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityDataNew,
-            t = e.GetCycleConfig(),
-            i = e.FreeCount,
-            o = e.FreeCountMax;
-        0 < i ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(18), "Text_WeeklyRogue_FreeTime_Select", i, o), this.GetText(7).SetText("0")) : (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(18), "PrefabTextItem_2775660132_Text"), this.GetText(7).SetText(e.GetCycleBlackFlowerCost().toString())), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.BuffDesc, ...t.BuffDescParam), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "WeRougeFormationMonsterLevel", e.GetLvInfo()), this.SetItemIcon(this.GetTexture(6), ItemDefines_1.EItemId.Power), this.adi.UpdateData(39, this.Vlo)
+            t = e.GetCycleConfig();
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), t.BuffDesc, ...t.BuffDescParam), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "WeRougeFormationMonsterLevel", e.GetLvInfo()), this.adi.UpdateData(39, this.Vlo)
     }
     OnBeforeDestroy() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), ModelManager_1.ModelManager.WeeklyRogueModel.SelectRoleIdList.length = 0, this.adi?.Destroy(), this.adi = void 0
@@ -196,7 +180,7 @@ class WeeklyRogueRoleSelectView extends UiViewBase_1.UiViewBase {
     }
     hFu(e) {
         var t, i, o = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityDataNew;
-        o && (t = o.GetCycleConfig()) && (o = o.GetScoreRate(), t = e ? t.MaxScore : t.BaseScore, this.GetItem(12).SetUIActive(!0), (i = this.GetSprite(13)).SetChangeColor(e, i.changeColor), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "WeRougeFormationIntegralMultiplier", o), (i = this.GetText(3)).SetText(t.toString()), i.SetChangeColor(e, i.changeColor), this.GetItem(4).SetUIActive(e))
+        o && (t = o.GetCycleConfig()) && (o = o.GetScoreRate(), t = e ? t.MaxScore : t.BaseScore, this.GetItem(9).SetUIActive(!0), (i = this.GetSprite(10)).SetChangeColor(e, i.changeColor), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "WeRougeFormationIntegralMultiplier", o), (i = this.GetText(3)).SetText(t.toString()), i.SetChangeColor(e, i.changeColor), this.GetItem(4).SetUIActive(e))
     }
 }
 exports.WeeklyRogueRoleSelectView = WeeklyRogueRoleSelectView;

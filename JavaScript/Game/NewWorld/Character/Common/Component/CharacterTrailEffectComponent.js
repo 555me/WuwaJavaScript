@@ -52,5 +52,5 @@ let CharacterTrailEffectComponent = class CharacterTrailEffectComponent extends 
         }
     }
 };
-CharacterTrailEffectComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(356)], CharacterTrailEffectComponent), exports.CharacterTrailEffectComponent = CharacterTrailEffectComponent;
+CharacterTrailEffectComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(357)], CharacterTrailEffectComponent), exports.CharacterTrailEffectComponent = CharacterTrailEffectComponent;
 //# sourceMappingURL=CharacterTrailEffectComponent.js.map

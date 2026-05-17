@@ -15,10 +15,10 @@ class HudUnitController extends UiControllerBase_1.UiControllerBase {
         return !0
     }
     static OnClear() {
-        return HudUnitManager_1.HudUnitManager.Clear(), HudUnitController.nzg.clear(), !0
+        return HudUnitManager_1.HudUnitManager.Clear(), HudUnitController.fZg.clear(), !0
     }
     static OnLeaveLevel() {
-        return HudUnitManager_1.HudUnitManager.Clear(), HudUnitController.nzg.clear(), !0
+        return HudUnitManager_1.HudUnitManager.Clear(), HudUnitController.fZg.clear(), !0
     }
     static OnTick(e) {
         HudUnitManager_1.HudUnitManager.Tick(e)
@@ -34,24 +34,24 @@ class HudUnitController extends UiControllerBase_1.UiControllerBase {
     }
     static TryCreateHud(e) {
         var t;
-        ModelManager_1.ModelManager.GameModeModel.WorldDone ? (t = HudUnitManager_1.HudUnitManager.HudUnitHandleClassMap.get(e)) && HudUnitManager_1.HudUnitManager.TryNew(t) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "WorldDone前不允许打开hud, 缓存起来"), this.nzg.add(e))
+        ModelManager_1.ModelManager.GameModeModel.WorldDone ? (t = HudUnitManager_1.HudUnitManager.HudUnitHandleClassMap.get(e)) && HudUnitManager_1.HudUnitManager.TryNew(t) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "WorldDone前不允许打开hud, 缓存起来"), this.fZg.add(e))
     }
     static TryDestroyHud(e) {
-        this.nzg.delete(e) || (e = HudUnitManager_1.HudUnitManager.HudUnitHandleClassMap.get(e)) && HudUnitManager_1.HudUnitManager.Destroy(e)
+        this.fZg.delete(e) || (e = HudUnitManager_1.HudUnitManager.HudUnitHandleClassMap.get(e)) && HudUnitManager_1.HudUnitManager.Destroy(e)
     }
 }
-exports.HudUnitController = HudUnitController, (_a = HudUnitController).nzg = new Set, HudUnitController.iJe = () => {
+exports.HudUnitController = HudUnitController, (_a = HudUnitController).fZg = new Set, HudUnitController.iJe = () => {
     var e = UiLayer_1.UiLayer.GetBattleViewUnit(1),
         t = UiLayer_1.UiLayer.GetBattleViewUnit(3),
         n = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(17);
     if (e.SetUIActive(n), t.SetUIActive(n), n)
         if (ModelManager_1.ModelManager.GameModeModel.WorldDone) {
-            if (HudUnitManager_1.HudUnitManager.ShowHud(), 0 < HudUnitController.nzg.size) {
-                for (const a of HudUnitController.nzg) {
+            if (HudUnitManager_1.HudUnitManager.ShowHud(), 0 < HudUnitController.fZg.size) {
+                for (const a of HudUnitController.fZg) {
                     var r = HudUnitManager_1.HudUnitManager.HudUnitHandleClassMap.get(a);
                     r && HudUnitManager_1.HudUnitManager.TryNew(r)
                 }
-                HudUnitController.nzg.clear()
+                HudUnitController.fZg.clear()
             }
         } else Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "WorldDone前不允许打开hud");
     else HudUnitManager_1.HudUnitManager.HideHud()

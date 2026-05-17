@@ -59,6 +59,9 @@ class MenuData {
     get BtnDisableTipsEnable() {
         return this.rSl.BtnDisableTipsEnable
     }
+    get CanShowInLogin() {
+        return this.rSl.CanShowInLogin
+    }
     get OptionsNameListInternal() {
         return this.rSl.OptionsName
     }
@@ -130,8 +133,9 @@ class MenuData {
         return !0
     }
     RHg() {
-        var e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
-            e = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(e);
+        var e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
+        if (0 === e) return !1;
+        e = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(e);
         if (!e) return !1;
         let t = void 0;
         return !!(t = 12 !== e.InstSubType ? MenuDefine_1.disableSettingsInstMap.get(e.InstSubType) : MenuDefine_1.disableSettingsWorldInstMap.get(e.WorldDungeonSubType)) && t.includes(this.FunctionId)

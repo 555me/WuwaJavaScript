@@ -97,10 +97,10 @@ class CustomMoveToLocation extends CustomActionBase {
 exports.CustomMoveToLocation = CustomMoveToLocation;
 class CustomSetActorRotation extends CustomActionBase {
     constructor(t, i, s, o, e, h, n = MODEL_BUFFER_TIME) {
-        super(), this.Hte = t, this.Gsn = i, this.oRe = s, this.wco = o, this.utC = e, this.Callback = h, this.aHg = n, this.jye = Vector_1.Vector.Create(), this.RTe = Vector_1.Vector.Create(), this.Gco = Rotator_1.Rotator.Create(), this.mie = 0
+        super(), this.Hte = t, this.Gsn = i, this.oRe = s, this.wco = o, this.SiC = e, this.Callback = h, this.aHg = n, this.jye = Vector_1.Vector.Create(), this.RTe = Vector_1.Vector.Create(), this.Gco = Rotator_1.Rotator.Create(), this.mie = 0
     }
     OnRunAction() {
-        this.Hte && this.oRe && this.Gsn ? (this.mie = 0, this.RTe.DeepCopy(this.Hte.ActorGravityDirectProxy), this.RTe.UnaryNegation(this.RTe), this.RTe.Normalize(), 0 === this.utC ? (this.jye.DeepCopy(this.Gsn.ActorLocationProxy), this.jye.SubtractionEqual(this.Hte.ActorLocationProxy), this.wco && this.jye.RotateAngleAxis(this.wco, this.RTe, this.jye)) : 1 === this.utC && (this.jye.DeepCopy(this.Gsn.ActorForwardProxy), this.wco) && this.jye.RotateAngleAxis(this.wco, this.RTe, this.jye)) : this.Finish(!1)
+        this.Hte && this.oRe && this.Gsn ? (this.mie = 0, this.RTe.DeepCopy(this.Hte.ActorGravityDirectProxy), this.RTe.UnaryNegation(this.RTe), this.RTe.Normalize(), 0 === this.SiC ? (this.jye.DeepCopy(this.Gsn.ActorLocationProxy), this.jye.SubtractionEqual(this.Hte.ActorLocationProxy), this.wco && this.jye.RotateAngleAxis(this.wco, this.RTe, this.jye)) : 1 === this.SiC && (this.jye.DeepCopy(this.Gsn.ActorForwardProxy), this.wco) && this.jye.RotateAngleAxis(this.wco, this.RTe, this.jye)) : this.Finish(!1)
     }
     OnCheckFinish(t) {
         this.IsFinish || (this.mie += t, t = GravityUtils_1.GravityUtils.GetAngleOffsetInGravityForActor(this.Hte, this.Hte.ActorForwardProxy, this.jye), this.mie > MAX_ROTATION_TIME || this.jye.IsNearlyZero() || Math.abs(t) < ROTATION_ANGLE_TOLERANCE ? (this.jye.IsNearlyZero() ? this.Gco.DeepCopy(this.Hte.ActorRotationProxy) : MathUtils_1.MathUtils.LookRotationUpFirst(this.jye, this.RTe, this.Gco), (t = this.oRe?.GetMeshTransform?.()) && (this.Hte.SetActorRotation(this.Gco.ToUeRotator(), "[CharacterCustomActionComponent]", !1), this.Hte.ClearInput(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][CustomTurnToTarget]", ["EntityId", this.Hte.Entity.Id], ["currentLoc", this.Hte.ActorLocationProxy], ["targetLoc", this.Gsn.ActorLocationProxy], ["currentRot", t.GetRotation()], ["targetRot", this.Gco]), this.oRe?.SetModelBuffer?.(t, this.aHg)), this.Finish(!0)) : (this.Hte.SetInputFacing(this.jye, !0), this.Hte.SetOverrideTurnSpeed(180)))
@@ -133,58 +133,58 @@ class CustomPlayMontage extends CustomActionBase {
 exports.CustomPlayMontage = CustomPlayMontage;
 class CustomWaitMontageEnd extends CustomActionBase {
     constructor(t, i, s, o, e) {
-        super(), this.ph_ = t, this.oRe = i, this.wrp = s, this.Prp = o, this.Callback = e, this.eiC = !1
+        super(), this.ph_ = t, this.oRe = i, this.lcp = s, this._cp = o, this.Callback = e, this._rC = !1
     }
     OnRunAction() {
         if (this.oRe && this.ph_)
-            if (this.Prp || this.wrp) {
-                if (this.siC(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION)) {
-                    if (this.wrp) {
-                        const t = this.Arp();
+            if (this._cp || this.lcp) {
+                if (this.grC(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION)) {
+                    if (this.lcp) {
+                        const t = this.ucp();
                         return void(t || this.Finish(!0))
                     }
-                    if (this.Prp) {
-                        const t = this.Urp();
+                    if (this._cp) {
+                        const t = this.ccp();
                         return void(t || this.Finish(!0))
                     }
                 }
-                const t = this.Drp();
+                const t = this.dcp();
                 t || this.Finish(!0)
             } else this.Finish(!0);
         else this.Finish(!1)
     }
     OnCheckFinish(t) {
-        this.IsFinish || this.aiC()
+        this.IsFinish || this.CrC()
     }
     OnFinish(t) {
-        this.eiC = !1, this.oRe?.MainAnimInstance?.OnMontageEnded.Clear()
+        this._rC = !1, this.oRe?.MainAnimInstance?.OnMontageEnded.Clear()
     }
-    Drp() {
+    dcp() {
         return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][WaitMontageEnd] 等待播完当次循环后执行行为", ["EntityId", this.oRe.Entity.Id]), this.oRe?.MainAnimInstance?.OnMontageEnded.Add(() => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][WaitMontageEnd] WaitNextEndSection播完，Finish", ["EntityId", this.oRe.Entity.Id]), this.Finish(!0)
         }), 0 < (this.ph_?.StopPerformMontage(2, {
             Method: 1
         }) ?? 0)
     }
-    Arp() {
+    ucp() {
         return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][WaitMontageEnd] 等待播完当前End片段后执行行为", ["EntityId", this.oRe.Entity.Id]), this.oRe?.MainAnimInstance?.OnMontageEnded.Add(() => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][WaitMontageEnd] WaitLoopToEnd播完End，Finish", ["EntityId", this.oRe.Entity.Id]), this.Finish(!0)
         }), 0 < (this.ph_?.StopPerformMontage(2, {
             Method: 4
         }) ?? 0)
     }
-    Urp() {
+    ccp() {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][WaitMontageEnd] 等待播完当前Loop片段后执行行为", ["EntityId", this.oRe.Entity.Id]);
         var t = this.ph_?.StopPerformMontage(2, {
             Method: 4
         });
-        return !(!t || t <= 0) && (this.eiC = !0)
+        return !(!t || t <= 0) && (this._rC = !0)
     }
-    aiC() {
+    CrC() {
         var t, i;
-        this.eiC && ((t = this.oRe?.MainAnimInstance) && (i = t.GetCurrentActiveMontage()) && t.Montage_IsPlaying(i) ? t.Montage_GetCurrentSection(i).op_Equality(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][WaitMontageEnd] Loop播完了已进入End，Finish", ["EntityId", this.oRe.Entity.Id]), this.Finish(!0)) : this.Finish(!0))
+        this._rC && ((t = this.oRe?.MainAnimInstance) && (i = t.GetCurrentActiveMontage()) && t.Montage_IsPlaying(i) ? t.Montage_GetCurrentSection(i).op_Equality(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][WaitMontageEnd] Loop播完了已进入End，Finish", ["EntityId", this.oRe.Entity.Id]), this.Finish(!0)) : this.Finish(!0))
     }
-    siC(t) {
+    grC(t) {
         var i = this.oRe?.MainAnimInstance,
             s = i?.GetCurrentActiveMontage();
         return (i?.Montage_GetCurrentSection(s))?.op_Equality(t) ?? !1

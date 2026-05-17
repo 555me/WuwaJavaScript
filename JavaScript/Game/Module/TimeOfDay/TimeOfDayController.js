@@ -34,10 +34,10 @@ class TimeOfDayController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnterGameSuccess, this.nTo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PauseGame, this.LZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LoginSuccess, this.gSe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BeforeLoadMap, this.SYi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.FWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestSyncTsTimeModelParam, this.SLm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestAdjustTime, this.MLm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestSetTimeScale, this.ELm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestLockTimeRunStateClient, this.ILm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestLockTimeSyncLockStateClient, this.TLm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestTimeCanOpenViewState, this.bLm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestSyncServerGameTime, this.RLm)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(24723, TimeOfDayController.sTo), Net_1.Net.Register(15501, TimeOfDayController.aTo), Net_1.Net.Register(20887, TimeOfDayController.hTo), Net_1.Net.Register(16069, TimeOfDayController.Awa)
+        Net_1.Net.Register(20510, TimeOfDayController.sTo), Net_1.Net.Register(20598, TimeOfDayController.aTo), Net_1.Net.Register(18985, TimeOfDayController.hTo), Net_1.Net.Register(15912, TimeOfDayController.Awa)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(24723), Net_1.Net.UnRegister(15501), Net_1.Net.UnRegister(20887), Net_1.Net.UnRegister(16069)
+        Net_1.Net.UnRegister(20510), Net_1.Net.UnRegister(20598), Net_1.Net.UnRegister(18985), Net_1.Net.UnRegister(15912)
     }
     static OnTick(e) {
         !TimeOfDayController.lTo || !TimeOfDayController._To || TimeOfDayController.uTo || TimeOfDayController.cTo || ModelManager_1.ModelManager.TimeOfDayModel.TimeRunLockState || (this.mTo += e, this.dTo(this.mTo), this.mTo = 0)
@@ -121,8 +121,8 @@ class TimeOfDayController extends UiControllerBase_1.UiControllerBase {
     }
     static yTo(e, t, i, a) {
         var n;
-        !GlobalData_1.GlobalData.World || ModelManager_1.ModelManager.GameModeModel.IsMulti && !ModelManager_1.ModelManager.CreatureModel.IsMyWorld() || ((n = Protocol_1.Aki.Protocol.Qcs.create()).rjn = t, n.ojn = i, n.x9n = a, n.njn = e, Net_1.Net.Call(17362, n, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22664) : (ModelManager_1.ModelManager.TimeOfDayModel.SetCurrentDay(e.aDs), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsResponseSyncServerGameTime, e.aDs)))
+        !GlobalData_1.GlobalData.World || ModelManager_1.ModelManager.GameModeModel.IsMulti && !ModelManager_1.ModelManager.CreatureModel.IsMyWorld() || ((n = Protocol_1.Aki.Protocol.Qcs.create()).rjn = t, n.ojn = i, n.x9n = a, n.njn = e, Net_1.Net.Call(15890, n, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25511) : (ModelManager_1.ModelManager.TimeOfDayModel.SetCurrentDay(e.aDs), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsResponseSyncServerGameTime, e.aDs)))
         }))
     }
     static CheckInMinuteSpan(e, t) {

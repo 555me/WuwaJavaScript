@@ -41,8 +41,8 @@ exports.FLORO_RANCH_REWARD_POPUP_TIME = 500, exports.FLORO_RANCH_REWARD_POPUP_ST
     3: "Farm_Difficulty3"
 };
 class FloroRanchSelectRaceData {
-    constructor(e, t) {
-        this.RaceId = e, this.SubDungeonData = t
+    constructor(e, t, r) {
+        this.RaceId = e, this.SubDungeonData = t, this.ActivityDataType = r
     }
 }
 exports.FloroRanchSelectRaceData = FloroRanchSelectRaceData, exports.entityTypePriority = {

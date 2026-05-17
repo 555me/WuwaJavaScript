@@ -21,7 +21,7 @@ class CoopActivityData extends ActivityData_1.ActivityBaseData {
         return [...this.CoopRoleDataDict.values()]
     }
     PhraseEx(t) {
-        this.r0C(t.MEm.IEm), this.o0C(t.MEm.pCC), this.n0C(t.MEm.juC), this.UpdatePreCompleteLevelIdSet(t.MEm.vCC)
+        this.DyC(t.MEm.IEm), this.UyC(t.MEm.jvC), this.xyC(t.MEm.dfC), this.UpdatePreCompleteLevelIdSet(t.MEm.$vC)
     }
     GetExternalButtonRedPointState() {
         return this.IsAnyRoleHasRedDot() || this.IsHasCoopSpRewardRedDot()
@@ -29,18 +29,26 @@ class CoopActivityData extends ActivityData_1.ActivityBaseData {
     GetExDataRedPointShowState() {
         return this.IsAnyRoleHasRedDot() || this.IsHasCoopSpRewardRedDot()
     }
-    r0C(t) {
+    GetExDataFinishShowState() {
+        for (const t of this.CoopSpRewardDataList)
+            if (2 !== t.State) return !1;
+        for (const o of this.CoopRoleDataDict.values())
+            for (const e of o.CoopLevelDataDict.values())
+                if (3 !== e.State) return !1;
+        return !0
+    }
+    DyC(t) {
         this.CoopRoleDataDict.clear();
-        for (const s of t) {
-            var o = s.TEm,
+        for (const r of t) {
+            var o = r.TEm,
                 e = new CoopRoleData(o),
                 o = (this.CoopRoleDataDict.set(o, e), ConfigManager_1.ConfigManager.CoopConfig?.GetCoopConfigAllLevel(this.Id, o));
             if (o) {
-                for (const r of o) {
-                    var i = new CoopLevelData(r.Id);
-                    e.CoopLevelDataDict.set(r.Id, i), this.CoopLevelDataDict.set(r.Id, i)
+                for (const s of o) {
+                    var i = new CoopLevelData(s.Id);
+                    e.CoopLevelDataDict.set(s.Id, i), this.CoopLevelDataDict.set(s.Id, i)
                 }
-                e.UpdateCurLevel(s.Ebs, s.bEm), 0 !== s.rvs && e.SetMaxLevelTimeStamp(s.rvs)
+                e.UpdateCurLevel(r.Ebs, r.bEm), 0 !== r.rvs && e.SetMaxLevelTimeStamp(r.rvs)
             }
         }
         var t = [...this.CoopRoleDataDict.keys()].sort((t, o) => t - o),
@@ -48,19 +56,19 @@ class CoopActivityData extends ActivityData_1.ActivityBaseData {
         for (const n of t) a.set(n, this.CoopRoleDataDict.get(n));
         this.CoopRoleDataDict = a
     }
-    o0C(t) {
+    UyC(t) {
         for (const o of t) this.UpdateOneRoleLevelSubConditionData(o)
     }
-    n0C(t) {
+    xyC(t) {
         this.CoopSpRewardClaimedSet.clear();
         for (const o of t) this.CoopSpRewardClaimedSet.add(o);
-        this.s0C()
+        this.ByC()
     }
     UpdatePreCompleteLevelIdSet(t) {
         for (const o of t) this.PreCompleteLevelIdSet.add(o);
         this.UpdateAllCoopRoleLevelDataState()
     }
-    s0C() {
+    ByC() {
         var e = ConfigManager_1.ConfigManager.CoopConfig?.GetCoopSpRewardConfigByActivityId(this.Id);
         if (e) {
             var i = this.GetCurTotalCoopLevel();
@@ -82,10 +90,10 @@ class CoopActivityData extends ActivityData_1.ActivityBaseData {
     }
     UpdateOneRoleData(t) {
         var o, e = this.CoopRoleDataDict.get(t.TEm);
-        return !!e && (o = e.CurRoleLevel, e.UpdateCurLevel(t.Ebs, t.bEm), 0 !== t.rvs && e.SetMaxLevelTimeStamp(t.rvs), this.s0C(), o < t.Ebs)
+        return !!e && (o = e.CurRoleLevel, e.UpdateCurLevel(t.Ebs, t.bEm), 0 !== t.rvs && e.SetMaxLevelTimeStamp(t.rvs), this.ByC(), o < t.Ebs)
     }
     UpdateOneRoleLevelSubConditionData(t) {
-        var o = ConfigManager_1.ConfigManager.CoopConfig?.GetCoopTaskConfigById(t.yCC);
+        var o = ConfigManager_1.ConfigManager.CoopConfig?.GetCoopTaskConfigById(t.WvC);
         o && (o = o.CoopLevelId, o = this.CoopLevelDataDict.get(o)) && o.IsHaveSubCondition && o.UpdateSubConditionState(t)
     }
     UpdateCoopRoleReward(t) {
@@ -94,7 +102,7 @@ class CoopActivityData extends ActivityData_1.ActivityBaseData {
     }
     UpdateCoopSpRewardClaimed(t) {
         for (const o of t) this.CoopSpRewardClaimedSet.add(o);
-        this.s0C()
+        this.ByC()
     }
     GetRoleData(t) {
         if (this.CoopRoleDataDict.has(t)) return this.CoopRoleDataDict.get(t);
@@ -154,12 +162,12 @@ class CoopActivityData extends ActivityData_1.ActivityBaseData {
     }
     IsRoleHasRedDot(t) {
         var o = this.CoopRoleDataDict.get(t);
-        return !(!o || !o.IsUnLock || !this.IsRoleHasPhotoRedDot(t) && !this.h0C(t))
+        return !(!o || !o.IsUnLock || !this.IsRoleHasPhotoRedDot(t) && !this.qyC(t))
     }
     IsRoleHasPhotoRedDot(t) {
         return !!this.IsRoleCurCoopLevelMax(t) && !ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_CoopRolePhotoRedDot).Has(t)
     }
-    h0C(t) {
+    qyC(t) {
         for (const o of this.CoopRoleDataDict.get(t).CoopLevelDataDict.values()) {
             if (2 === o.State) return !0;
             if (o.IsShowDoingNew) return !0

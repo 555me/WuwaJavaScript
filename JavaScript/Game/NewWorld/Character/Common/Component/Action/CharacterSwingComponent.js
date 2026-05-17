@@ -45,21 +45,21 @@ class SwingConfig {
 }
 let CharacterSwingComponent = CharacterSwingComponent_1 = class CharacterSwingComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.jrm = Vector_1.Vector.Create(), this.cz = Vector_1.Vector.Create(), this.cie = Rotator_1.Rotator.Create(), this.Mme = Transform_1.Transform.Create(), this.Man = void 0, this.Hte = void 0, this.Gce = void 0, this.oRe = void 0, this.Lie = void 0, this.Hrm = void 0, this.rRe = void 0, this.elm = void 0, this.tlm = void 0, this.IsSwinging = !1, this.IsStartSwing = !1, this.SwingState = 0, this.IIC = !1, this.LastEndSwingTime = 0
+        super(...arguments), this.jrm = Vector_1.Vector.Create(), this.cz = Vector_1.Vector.Create(), this.cie = Rotator_1.Rotator.Create(), this.Mme = Transform_1.Transform.Create(), this.Man = void 0, this.Hte = void 0, this.Gce = void 0, this.oRe = void 0, this.Lie = void 0, this.Hrm = void 0, this.rRe = void 0, this.elm = void 0, this.tlm = void 0, this.IsSwinging = !1, this.IsStartSwing = !1, this.SwingState = 0, this.fbC = !1, this.LastEndSwingTime = 0
     }
     OnStart() {
         return this.Hte = this.Entity.GetComponent(3), this.Gce = this.Entity.GetComponent(50), this.oRe = this.Entity.GetComponent(190), this.Lie = this.Entity.GetComponent(220), !0
     }
     OnTick(t) {
-        this.IsStartSwing && this.elm && this.Man?.Entity?.GetComponent(217)?.GetIsSceneInteractionLoadCompleted() && (this.Hrm?.IsRole ? this.TIC() : this.RIC(), this.IsStartSwing = !1), 2 === this.SwingState && this.Gce?.HasMoveInput && this.ExitLoopSwing()
+        this.IsStartSwing && this.elm && this.Man?.Entity?.GetComponent(217)?.GetIsSceneInteractionLoadCompleted() && (this.Hrm?.IsRole ? this.CbC() : this.pbC(), this.IsStartSwing = !1), 2 === this.SwingState && this.Gce?.HasMoveInput && this.ExitLoopSwing()
     }
     StartSwing(t, i, e = !1) {
-        this.IsSwinging ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 42, "[CharacterSwing] 正在荡秋千", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()], ["Chair", i]) : this.LIC(i) && (this.IIC = e, this.Vi(t, t => {
+        this.IsSwinging ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 42, "[CharacterSwing] 正在荡秋千", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()], ["Chair", i]) : this.vbC(i) && (this.fbC = e, this.Vi(t, t => {
             t?.IsValid() && (this.elm = t, this.IsStartSwing = !0)
         }))
     }
     StartRoleSwing(t, i, e = !1) {
-        Time_1.Time.Now - this.LastEndSwingTime < SWING_INTERVAL_TIME || this.Hte && (this.IsSwinging ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 42, "[CharacterSwing] 正在荡秋千", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()], ["Chair", i]) : this.LIC(i) ? (this.IIC = e, e = this.Hte.CreatureData.GetPbDataId(), e = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(e), this.f0m(e, t, t => {
+        Time_1.Time.Now - this.LastEndSwingTime < SWING_INTERVAL_TIME || this.Hte && (this.IsSwinging ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 42, "[CharacterSwing] 正在荡秋千", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()], ["Chair", i]) : this.vbC(i) ? (this.fbC = e, e = this.Hte.CreatureData.GetPbDataId(), e = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(e), this.f0m(e, t, t => {
             t?.IsValid() && (this.elm = t, this.IsStartSwing = !0)
         })) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 42, "[CharacterSwing] 椅子Entity或ChairController无效", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()], ["Chair", i]))
     }
@@ -78,19 +78,19 @@ let CharacterSwingComponent = CharacterSwingComponent_1 = class CharacterSwingCo
     LeftEndSwing() {
         4 !== this.SwingState && 0 !== this.SwingState && this.LeftLoopSwing(), this.LastEndSwingTime = Time_1.Time.Now, this.ilm(0), this.elm = void 0, this.tlm = void 0, this.Hrm = void 0
     }
-    RIC() {
+    pbC() {
         this.rRe = this.oRe?.MainAnimInstance, this.rRe?.LogicParams ? (this.Hte?.Actor.KuroSetMovementMode({
             Mode: 6,
             CustomMode: CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SWING,
             Context: "[CharacterSwingComponent.StartSwing]"
-        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CharacterSwing] 开始荡秋千", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()]), this.$rm(), this.ilm(1), this.IIC && this.ilm(2)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 42, "[CharacterSwing] 开始荡秋千失败，AnimInstance异常")
+        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CharacterSwing] 开始荡秋千", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()]), this.$rm(), this.ilm(1), this.fbC && this.ilm(2)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 42, "[CharacterSwing] 开始荡秋千失败，AnimInstance异常")
     }
-    TIC() {
+    CbC() {
         this.rRe = this.oRe?.MainAnimInstance, this.rRe?.LogicParams ? (this.Hte?.Actor.KuroSetMovementMode({
             Mode: 6,
             CustomMode: CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SWING,
             Context: "[CharacterSwingComponent.StartSwing]"
-        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CharacterSwing] 开始荡秋千", ["Entity", this.Hte?.CreatureData.GetPbDataId()]), this.$rm(), this.ilm(1), this.IIC && this.ilm(2)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 42, "[CharacterSwing] 开始荡秋千失败，AnimInstance异常")
+        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CharacterSwing] 开始荡秋千", ["Entity", this.Hte?.CreatureData.GetPbDataId()]), this.$rm(), this.ilm(1), this.fbC && this.ilm(2)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 42, "[CharacterSwing] 开始荡秋千失败，AnimInstance异常")
     }
     $rm() {
         var t, i, e = this.Man?.Entity?.GetComponent(217);
@@ -171,7 +171,7 @@ let CharacterSwingComponent = CharacterSwingComponent_1 = class CharacterSwingCo
                     this.tlm.Montage_JumpToSection(CharacterNameDefines_1.CharacterNameDefines.END_SECTION, this.elm)
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 42, "[CharacterSwing] 秋千状态切换失败，AnimInstance异常")
     }
-    LIC(t) {
+    vbC(t) {
         var i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t),
             e = i?.Entity,
             r = e?.GetComponent(212),
@@ -196,5 +196,5 @@ let CharacterSwingComponent = CharacterSwingComponent_1 = class CharacterSwingCo
         return ""
     }
 };
-CharacterSwingComponent = CharacterSwingComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(333)], CharacterSwingComponent), exports.CharacterSwingComponent = CharacterSwingComponent;
+CharacterSwingComponent = CharacterSwingComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(334)], CharacterSwingComponent), exports.CharacterSwingComponent = CharacterSwingComponent;
 //# sourceMappingURL=CharacterSwingComponent.js.map

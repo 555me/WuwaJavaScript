@@ -63,11 +63,11 @@ class CheckEnergyCondition extends BaseCheckCondition {
     }
     CheckSuccess(t) {
         var e, i;
-        return !!this.SuccessParamsArray && (e = this.SuccessParamsArray[0], i = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), (i = EntitySystem_1.EntitySystem.Get(i).GetComponent(186).GetCurrentValue(CharacterAttributeTypes_1.energyAttrIds[Number(e[0])])) >= Number(e[1])) && i <= Number(e[2])
+        return !!this.SuccessParamsArray && (e = this.SuccessParamsArray[0], i = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), (i = EntitySystem_1.EntitySystem.Get(i).GetComponent(185).GetCurrentValue(CharacterAttributeTypes_1.energyAttrIds[Number(e[0])])) >= Number(e[1])) && i <= Number(e[2])
     }
     CheckFail(t) {
         var e;
-        return !!this.ParamsArray && (e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), (e = EntitySystem_1.EntitySystem.Get(e).GetComponent(186).GetCurrentValue(CharacterAttributeTypes_1.energyAttrIds[Number(this.ParamsArray[0])])) >= Number(this.ParamsArray[1])) && e <= Number(this.ParamsArray[2])
+        return !!this.ParamsArray && (e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), (e = EntitySystem_1.EntitySystem.Get(e).GetComponent(185).GetCurrentValue(CharacterAttributeTypes_1.energyAttrIds[Number(this.ParamsArray[0])])) >= Number(this.ParamsArray[1])) && e <= Number(this.ParamsArray[2])
     }
 }
 exports.CheckEnergyCondition = CheckEnergyCondition;

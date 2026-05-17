@@ -87,7 +87,7 @@ let CharacterHoldingHandsComponent = CharacterHoldingHandsComponent_1 = class Ch
             t === this.Entity.Id && listenSkillIds.has(i) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 82, "[CharacterHoldingHandsComponent.OnSillEndByInterrupt]", ["entityId", t], ["skillId", i]), this.CanSkillInterrupt) && this.ReleaseAllHands("邀请技能被打断")
         }, this.OnStateInherit = (t, i) => {
             if (t?.Valid && !i) {
-                var s = t.GetComponent(329);
+                var s = t.GetComponent(330);
                 if (s)
                     for (const r of this.zKu) {
                         var e = r[0],
@@ -119,7 +119,7 @@ let CharacterHoldingHandsComponent = CharacterHoldingHandsComponent_1 = class Ch
     }
     OnActivate() {
         var t, i = this.oRe?.MainAnimInstance;
-        UE.KuroStaticLibrary.IsObjectClassByName(i, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLENPC) || UE.KuroStaticLibrary.IsObjectClassByName(i, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) ? this.EIe?.HoldHandTargetEntityId && !this.EIe?.HoldHandIsFollow && (i = this.EIe.GetCreatureDataId().toString() + this.EIe?.HoldHandTargetEntityId.toString(), t = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.EIe?.HoldHandTargetEntityId))?.Entity?.GetComponent(329)) && (HoldingHandsController_1.HoldingHandsController.AddBinding(i, this, t, this.EIe.HoldHandType).NoLerpNextUpdate = !0) : this.Disable("[CharacterHoldingHandsComponent.OnActivate]")
+        UE.KuroStaticLibrary.IsObjectClassByName(i, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLENPC) || UE.KuroStaticLibrary.IsObjectClassByName(i, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) ? this.EIe?.HoldHandTargetEntityId && !this.EIe?.HoldHandIsFollow && (i = this.EIe.GetCreatureDataId().toString() + this.EIe?.HoldHandTargetEntityId.toString(), t = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.EIe?.HoldHandTargetEntityId))?.Entity?.GetComponent(330)) && (HoldingHandsController_1.HoldingHandsController.AddBinding(i, this, t, this.EIe.HoldHandType).NoLerpNextUpdate = !0) : this.Disable("[CharacterHoldingHandsComponent.OnActivate]")
     }
     OnEnd() {
         return this.ReleaseAllHands("实体销毁", !0, !1), this.TryRemoveEvents(), !0
@@ -457,5 +457,5 @@ let CharacterHoldingHandsComponent = CharacterHoldingHandsComponent_1 = class Ch
         }
     }
 };
-CharacterHoldingHandsComponent.k2u = void 0, CharacterHoldingHandsComponent = CharacterHoldingHandsComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(329)], CharacterHoldingHandsComponent), exports.CharacterHoldingHandsComponent = CharacterHoldingHandsComponent;
+CharacterHoldingHandsComponent.k2u = void 0, CharacterHoldingHandsComponent = CharacterHoldingHandsComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(330)], CharacterHoldingHandsComponent), exports.CharacterHoldingHandsComponent = CharacterHoldingHandsComponent;
 //# sourceMappingURL=CharacterHoldingHandsComponent.js.map

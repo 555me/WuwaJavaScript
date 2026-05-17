@@ -61,20 +61,20 @@ class RoleInstance extends RoleDataBase_1.RoleDataBase {
         this.SetRoleName(t.H8n), this.CreateTime = t.aws;
         var e = this.GetLevelData(),
             a = (e.SetLevel(t.F6n), e.SetExp(t.U8n), e.SetBreachLevel(t.txs), this.GetSkillData());
-        for (const l of t.axs) a.SetSkillLevel(l.Z4n, l.e5n), a.SetSkillReferenceMapBySkillId(l.Z4n);
+        for (const s of t.axs) a.SetSkillLevel(s.Z4n, s.e5n), a.SetSkillReferenceMapBySkillId(s.Z4n);
         var o = this.GetPhantomData();
         for (const f of t.hxs) o.RefreshPhantom(f.Z4n, f.e5n);
         var r = t.dxs.length,
             n = new Map;
         for (let e = 0; e < r; e++) {
             var i = t.dxs[e],
-                s = i.qHn,
-                i = new SkillNodeDataInfo_1.SkillNodeDataInfo(s, i.WHn, i.r5n);
-            n.set(s, i)
+                l = i.qHn,
+                i = new SkillNodeDataInfo_1.SkillNodeDataInfo(l, i.WHn, i.r5n);
+            n.set(l, i)
         }
         a.SetSkillNodeStateData(n), this.RefreshRoleAttr(t.bws, t.Bws);
         for (const _ of t._xs) this.RefreshResonance(_);
-        this.GetResonanceData().SetResonantChainGroupIndex(t.mxs), this.SetRoleSkinId(t.Z7n), this.SetBackgroundMusicEnabled(t.FWc)
+        this.GetResonanceData().SetResonantChainGroupIndex(t.mxs), this.SetRoleSkinId(t.Z7n), this.SetBackgroundMusicEnabled(t.FWc), ModelManager_1.ModelManager.RoleLangCustomModel.GetStartLoadingInited() && ModelManager_1.ModelManager.RoleLangCustomModel.ApplyPlayerVoice(t.Q6n)
     }
     RefreshResonance(e) {
         var t = this.GetResonanceData(),

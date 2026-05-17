@@ -185,7 +185,7 @@ class MapExploreDetailView extends UiTickViewBase_1.UiTickViewBase {
         if (!this.YOl) return !1;
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "UpdateAreaData", ["AreaId", this.YOl.AreaId], ["AreaName", ConfigManager_1.ConfigManager.TextConfig?.GetMultiTextByKey(this.YOl.GetNameId())]), this.GetButton(1)?.RootUIComp.SetUIActive(0 < this.JOl), this.GetButton(2)?.RootUIComp.SetUIActive(this.JOl < this.zOl.length - 1), this.YOl.CheckUpdatePlayPointData(), this.TNl(), this.ENl(), this.INl();
         var t = this.YOl.GetProgress();
-        return this.GetSprite(26)?.SetFillAmount(t / 100), this.LNl(), this.yNl(), this.BGC(), !0
+        return this.GetSprite(26)?.SetFillAmount(t / 100), this.LNl(), this.yNl(), this.R7C(), !0
     }
     TNl() {
         this.GetText(5)?.ShowTextNew(this.YOl.GetNameId());
@@ -211,7 +211,7 @@ class MapExploreDetailView extends UiTickViewBase_1.UiTickViewBase {
     }
     vNl() {
         var t, i = !!this.eNl?.IsUnlocked();
-        this.GetItem(21)?.SetUIActive(i), this.GetItem(22)?.SetUIActive(!i), i ? (this.GetItem(29).SetUIActive(!0), this.GetText(12).SetUIActive(!0), this.SetTextureByPath(this.eNl.DescBg, this.GetTexture(11)), this.GetText(12)?.ShowTextNew(this.eNl.DescId), i = this.eNl.IsCompleted(), t = this.eNl.HasPhantomSkill(), this.GetItem(24)?.SetUIActive(i), this.GetItem(13)?.SetUIActive(!i && t), t = this.$Sd(), this.UNl(), i = this.eNl.IsShowTrackBtn && !i && t, this.jjd.SetActive(i), this.jjd.SetLocalTextNew("ExploreButton_1"), t = this.GetText(14), (i = this.eNl.GetIsPhantomSkillUnlock() ? this.eNl.GetUnlockTextId() : this.eNl.GetLockTextId()) && t.ShowTextNew(i), t.SetUIActive(!!i), t = 6 === this.eNl.ExploreType, this.GetButton(10).RootUIComp.SetUIActive(t), this.BGC()) : this.$jd()
+        this.GetItem(21)?.SetUIActive(i), this.GetItem(22)?.SetUIActive(!i), i ? (this.GetItem(29).SetUIActive(!0), this.GetText(12).SetUIActive(!0), this.SetTextureByPath(this.eNl.DescBg, this.GetTexture(11)), this.GetText(12)?.ShowTextNew(this.eNl.DescId), i = this.eNl.IsCompleted(), t = this.eNl.HasPhantomSkill(), this.GetItem(24)?.SetUIActive(i), this.GetItem(13)?.SetUIActive(!i && t), t = this.$Sd(), this.UNl(), i = this.eNl.IsShowTrackBtn && !i && t, this.jjd.SetActive(i), this.jjd.SetLocalTextNew("ExploreButton_1"), t = this.GetText(14), (i = this.eNl.GetIsPhantomSkillUnlock() ? this.eNl.GetUnlockTextId() : this.eNl.GetLockTextId()) && t.ShowTextNew(i), t.SetUIActive(!!i), t = 6 === this.eNl.ExploreType, this.GetButton(10).RootUIComp.SetUIActive(t), this.R7C()) : this.$jd()
     }
     $jd() {
         this.GetItem(22)?.SetUIActive(!0), this.eNl.AccessPathId && (this.GetItem(21).SetUIActive(!0), this.GetItem(19).SetUIActive(!1), this.GetItem(29).SetUIActive(!1), this.GetText(12).SetUIActive(!1), this.GetItem(24).SetUIActive(!1), this.GetItem(13).SetUIActive(!1), this.NSd?.Reset(), this.jjd.SetActive(!0), this.jjd.SetLocalTextNew("ExploreButton_2"));
@@ -239,9 +239,9 @@ class MapExploreDetailView extends UiTickViewBase_1.UiTickViewBase {
     get IsShowProgressBar() {
         return this.eNl?.IsShowProgressBar
     }
-    BGC() {
+    R7C() {
         var t;
-        this.GetItem(30).SetUIActive(!1), this.eNl && this.jjd.IsShowOrShowing && (t = ConfigManager_1.ConfigManager.ExploreProgressConfig.GetExploreProgressConfigById(this.eNl.ConfigId)) && 1 === t.TagType && (t = ConfigManager_1.ConfigManager.VillageInfrConfig.GetTreeConfigByAreaId(this.eNl.AreaId)) && ModelManager_1.ModelManager.VillageInfrModel.GetTreeData(t.Id)?.Status !== Protocol_1.Aki.Protocol.DGC.Proto_InfrV2StatusComplete && this.GetItem(30).SetUIActive(!0)
+        this.GetItem(30).SetUIActive(!1), this.eNl && this.jjd.IsShowOrShowing && (t = ConfigManager_1.ConfigManager.ExploreProgressConfig.GetExploreProgressConfigById(this.eNl.ConfigId)) && 1 === t.TagType && (t = ConfigManager_1.ConfigManager.VillageInfrConfig.GetTreeConfigByAreaId(this.eNl.AreaId)) && ModelManager_1.ModelManager.VillageInfrModel.GetTreeData(t.Id)?.Status !== Protocol_1.Aki.Protocol.d8C.Proto_InfrV2StatusComplete && this.GetItem(30).SetUIActive(!0)
     }
 }
 exports.MapExploreDetailView = MapExploreDetailView;

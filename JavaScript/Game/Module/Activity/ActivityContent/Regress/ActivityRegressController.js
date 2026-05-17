@@ -46,7 +46,7 @@ class ActivityRegressController extends ActivityControllerBase_1.ActivityControl
                 e = (this.Jca.set(ActivityRegressDefine_1.ERecallStartCondition.RecallReady, e), ModelManager_1.ModelManager.ActivityRegressModel.IsActivityRecallSplashFirstShow()),
                 e = (this.Jca.set(ActivityRegressDefine_1.ERecallStartCondition.FirstShow, e), ModelManager_1.ModelManager.ActivityRegressModel.ActivityRecallForbidStart),
                 e = (this.Jca.set(ActivityRegressDefine_1.ERecallStartCondition.UnForbidStart, !e), ModelManager_1.ModelManager.ActivityRegressModel.IsActivityOpen);
-            this.Jca.set(ActivityRegressDefine_1.ERecallStartCondition.IsOpen, e), this.zca()
+            this.Jca.set(ActivityRegressDefine_1.ERecallStartCondition.IsOpen, e), this.zca(!0)
         }, this.TDa = (e, r) => {
             var t, a, o;
             ModelManager_1.ModelManager.ActivityRegressModel.ActivityData && ActivityRegressDefine_1.RECALL_SCORE_ITEM_ID === e && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.ActivityRegressModel.ActivityId), o = (e = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData).PrevBpExp, r = r, o = e.GetLevelProgressDataByScore(o), r = e.GetLevelProgressDataByScore(r), void 0 !== o) && void 0 !== r && (t = o.Level, a = r.Level, o = 0 < o.NeedScore ? o.CurScore / o.NeedScore : 0, r = 0 < r.NeedScore ? r.CurScore / r.NeedScore : 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RegressBpExpAnim, t, a, o, r), e.RefreshPrevBpExp())
@@ -65,10 +65,10 @@ class ActivityRegressController extends ActivityControllerBase_1.ActivityControl
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RecallActivityInfoUpdate, this.itt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.TDa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPayItemSuccess, this.USe)
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(15625, this.eQf), Net_1.Net.Register(15208, this.QXf)
+        Net_1.Net.Register(26686, this.eQf), Net_1.Net.Register(25252, this.QXf)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(15625), Net_1.Net.UnRegister(15208)
+        Net_1.Net.UnRegister(26686), Net_1.Net.UnRegister(25252)
     }
     OnClear() {
         return this.Jca.clear(), !0
@@ -97,8 +97,8 @@ class ActivityRegressController extends ActivityControllerBase_1.ActivityControl
     RequestClaimScoreReward(r) {
         var e = ModelManager_1.ModelManager.ActivityRegressModel.ActivityId,
             t = Protocol_1.Aki.Protocol.Xh1.create();
-        t.BVn = r, t.w6n = e, Net_1.Net.Call(18218, t, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27648) : (ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.SetRegressScoreRewardReached(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RecallActivityInfoUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.ActivityRegressModel.ActivityId)))
+        t.BVn = r, t.w6n = e, Net_1.Net.Call(27055, t, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28620) : (ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.SetRegressScoreRewardReached(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RecallActivityInfoUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.ActivityRegressModel.ActivityId)))
         })
     }
     RequestClaimTaskReward(e) {
@@ -107,8 +107,8 @@ class ActivityRegressController extends ActivityControllerBase_1.ActivityControl
     Wl1(e, r) {
         var t = ModelManager_1.ModelManager.ActivityRegressModel.ActivityId,
             a = Protocol_1.Aki.Protocol.zh1.create();
-        a.w6n = t, a.k6n = r, a.gps = e, Net_1.Net.Call(18048, a, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20816), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RecallActivityInfoUpdate))
+        a.w6n = t, a.k6n = r, a.gps = e, Net_1.Net.Call(21233, a, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28352), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RecallActivityInfoUpdate))
         })
     }
     RequestClaimAllTaskReward() {
@@ -118,19 +118,19 @@ class ActivityRegressController extends ActivityControllerBase_1.ActivityControl
             var o = i.Id;
             1 === ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.GetTaskRewardState(o) && a.push(o)
         }
-        0 !== a.length && (r = ModelManager_1.ModelManager.ActivityRegressModel.ActivityId, (t = Protocol_1.Aki.Protocol.qqf.create()).w6n = r, t.gps = a, Net_1.Net.Call(21383, t, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25184), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RecallActivityInfoUpdate))
+        0 !== a.length && (r = ModelManager_1.ModelManager.ActivityRegressModel.ActivityId, (t = Protocol_1.Aki.Protocol.qqf.create()).w6n = r, t.gps = a, Net_1.Net.Call(22329, t, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25158), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RecallActivityInfoUpdate))
         }))
     }
     async RequestGachaInfo() {
         var e = Protocol_1.Aki.Protocol.Xrs.create(),
-            e = (e.r9n = LanguageSystem_1.LanguageSystem.GetLanguageDefineByCode(LanguageSystem_1.LanguageSystem.PackageLanguage).LanguageType, await Net_1.Net.CallAsync(19326, e));
-        e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16838) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 63, "抽卡服务端数据:", ["Result", JSON.stringify(e)]), ModelManager_1.ModelManager.GachaModel.InitGachaInfoMap(e.zUs), ModelManager_1.ModelManager.GachaModel.TodayResultCount = e.ZUs, ModelManager_1.ModelManager.GachaModel.RecordId = e.ews) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 63, "回流活动->ActivityRegressController.RequestGachaInfo 请求抽卡数据失败")
+            e = (e.r9n = LanguageSystem_1.LanguageSystem.GetLanguageDefineByCode(LanguageSystem_1.LanguageSystem.PackageLanguage).LanguageType, await Net_1.Net.CallAsync(24476, e));
+        e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17163) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 63, "抽卡服务端数据:", ["Result", JSON.stringify(e)]), ModelManager_1.ModelManager.GachaModel.InitGachaInfoMap(e.zUs), ModelManager_1.ModelManager.GachaModel.TodayResultCount = e.ZUs, ModelManager_1.ModelManager.GachaModel.RecordId = e.ews) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 63, "回流活动->ActivityRegressController.RequestGachaInfo 请求抽卡数据失败")
     }
     RegressSetCurUseTrialRoleRequest(e, r) {
         var t = Protocol_1.Aki.Protocol.HGf.create();
-        t._pf = e, Net_1.Net.Call(24675, t, e => {
-            e && (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 25184), ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.CurrentUseTrialRole = e.Q6n, ModelManager_1.ModelManager.TrialRoleModel.SetCurUseTrialRole(e.Q6n, e.l_g), r?.(e.Q6n))
+        t._pf = e, Net_1.Net.Call(18117, t, e => {
+            e && (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 25158), ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.CurrentUseTrialRole = e.Q6n, ModelManager_1.ModelManager.TrialRoleModel.SetCurUseTrialRole(e.Q6n, e.l_g), r?.(e.Q6n))
         })
     }
     aNf(e, r) {
@@ -139,25 +139,25 @@ class ActivityRegressController extends ActivityControllerBase_1.ActivityControl
     }
     RegressTrialRoleLvUpRequest(e) {
         var r = Protocol_1.Aki.Protocol.Ebf.create();
-        r._pf = e, Net_1.Net.Call(29470, r, e => {
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 28744) : this.aNf(e.Q6n, e.l_g)
+        r._pf = e, Net_1.Net.Call(16141, r, e => {
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 28041) : this.aNf(e.Q6n, e.l_g)
         })
     }
-    zca() {
-        let e = !0,
-            r = void 0;
-        for (const o in ActivityRegressDefine_1.ERecallStartCondition) {
-            var t = Number(o);
-            if (!isNaN(t))
-                if (!(this.Jca.get(t) ?? !1)) {
-                    e = !1, r = ActivityRegressDefine_1.ERecallStartCondition[t];
+    zca(e = !1) {
+        let r = !0,
+            t = void 0;
+        for (const i in ActivityRegressDefine_1.ERecallStartCondition) {
+            var a = Number(i);
+            if (!isNaN(a))
+                if (!(this.Jca.get(a) ?? !1)) {
+                    r = !1, t = ActivityRegressDefine_1.ERecallStartCondition[a];
                     break
                 }
         }
-        var a;
-        e ? ModelManager_1.ModelManager.ActivityRegressModel.AlreadyStartView || (a = new SplashScreenTask_1.SplashScreenTask(4, 0, () => {
+        var o;
+        r ? ModelManager_1.ModelManager.ActivityRegressModel.AlreadyStartView || (o = new SplashScreenTask_1.SplashScreenTask(4, 0, () => {
             UiManager_1.UiManager.OpenView("ActivityRegressStartupView")
-        }), SplashScreenController_1.SplashScreenController.PushSplashScreenTask(a)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityRecall", 63, "[回流活动]不播放回流开场领奖,ActivityRecallController.CheckIfStart->", ["未满足启动的条件", r])
+        }), SplashScreenController_1.SplashScreenController.PushSplashScreenTask(o, e)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityRecall", 63, "[回流活动]不播放回流开场领奖,ActivityRecallController.CheckIfStart->", ["未满足启动的条件", t])
     }
     OpenQuestionnaire(e) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("ActivityRecall", 63, "回流活动->打开调查问卷", ["type", e]);
@@ -168,15 +168,15 @@ class ActivityRegressController extends ActivityControllerBase_1.ActivityControl
     RequestQuestionOpen(e) {
         const r = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetRegressQuestionnaireConfig(e);
         e = Protocol_1.Aki.Protocol.pI1.create();
-        e.SI1 = r.Id, Net_1.Net.Call(24227, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18794), ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.SetQuestionnaireReached(r.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RecallActivityInfoUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.ActivityRegressModel.ActivityId))
+        e.SI1 = r.Id, Net_1.Net.Call(17125, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24687), ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.SetQuestionnaireReached(r.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RecallActivityInfoUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.ActivityRegressModel.ActivityId))
         })
     }
     async NewTrialRoleGetNightmarePhantomInstInfoRequest() {
         var e = Protocol_1.Aki.Protocol.rkg.create(),
-            e = await Net_1.Net.CallAsync(21054, e);
+            e = await Net_1.Net.CallAsync(23027, e);
         if (e)
-            if (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 19544);
+            if (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 19341);
             else {
                 ModelManager_1.ModelManager.ActivityRegressModel.SaveInsIdList = e.skg, ModelManager_1.ModelManager.ActivityRegressModel.NightmarePhantomInstInfoMap.clear();
                 for (const r of e.nkg) ModelManager_1.ModelManager.ActivityRegressModel.NightmarePhantomInstInfoMap.set(r.aAu, MathUtils_1.MathUtils.LongToNumber(r.akg))
@@ -249,8 +249,8 @@ class ActivityRegressController extends ActivityControllerBase_1.ActivityControl
     }
     RegressDisposableRewardRequest() {
         var e = Protocol_1.Aki.Protocol.ybf.create();
-        Net_1.Net.Call(26592, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16070) : (ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.DisposableReward = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RecallActivityInfoUpdate)))
+        Net_1.Net.Call(25143, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24114) : (ModelManager_1.ModelManager.ActivityRegressModel.ActivityData.DisposableReward = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RecallActivityInfoUpdate)))
         })
     }
     IsNeedExtraRewardView() {
@@ -292,7 +292,7 @@ class ActivityRegressController extends ActivityControllerBase_1.ActivityControl
     }
     RequestBuyBattlePassLevel(e) {
         var r = Protocol_1.Aki.Protocol.$Of.create();
-        r.$Gf = e, Net_1.Net.Call(25470, r, () => EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RecallActivityInfoUpdate))
+        r.$Gf = e, Net_1.Net.Call(21401, r, () => EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RecallActivityInfoUpdate))
     }
     static OpenGameIntroductionByRoleId(e) {
         let r = ModelManager_1.ModelManager.ChannelModel.GameIntroductionUrl;

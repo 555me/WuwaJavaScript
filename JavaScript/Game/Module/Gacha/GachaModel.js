@@ -35,7 +35,7 @@ class GachaContentInfo {
 exports.GachaContentInfo = GachaContentInfo;
 class GachaModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.IsCacheShowNewNotify = !1, this.MWt = void 0, this.EWt = 0, this.SWt = void 0, this.yWt = void 0, this.IWt = void 0, this.TWt = !0, this.LWt = "", this.DWt = void 0, this.RWt = [], this.UWt = new Map, this.AWt = [], this.Jtp = 0
+        super(...arguments), this.IsCacheShowNewNotify = !1, this.MWt = void 0, this.EWt = 0, this.SWt = void 0, this.yWt = void 0, this.IWt = void 0, this.TWt = !0, this.LWt = "", this.DWt = void 0, this.RWt = [], this.UWt = new Map, this.AWt = [], this.h_p = 0
     }
     static IsLimit(e) {
         return 0 !== e.BeginTime || 0 !== e.EndTime
@@ -133,7 +133,7 @@ class GachaModel extends ModelBase_1.ModelBase {
         for (const e of this.yWt) this.IWt.add(e)
     }
     UpdateCount(e, o, r) {
-        this.Jtp = r, this.EWt -= o;
+        this.h_p = r, this.EWt -= o;
         for (const t of this.GachaInfoArray)
             if (t.Id === e) {
                 t.TodayTimes += o, t.TotalTimes += o;
@@ -172,14 +172,14 @@ class GachaModel extends ModelBase_1.ModelBase {
     GetGachaSequencePath(e) {
         var o = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(e);
         if (2 === ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e)) {
-            e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewType(this.Jtp), e = e ? ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(e) : void 0, e = void 0 === e || e.WeaponUseGachaAnim ? o.ShowSequence : WEAPON_DEFAULT_SEQID, e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaWeaponSeqConfigById(e);
+            e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewType(this.h_p), e = e ? ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(e) : void 0, e = void 0 === e || e.WeaponUseGachaAnim ? o.ShowSequence : WEAPON_DEFAULT_SEQID, e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaWeaponSeqConfigById(e);
             if (e) return e.SequencePath
         }
         return ConfigManager_1.ConfigManager.GachaConfig.GetGachaSequenceConfigById(o.ShowSequence).SequencePath
     }
     GetGachaSequenceEndFrame(e) {
         var o;
-        return 2 !== ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e) ? 190 : (e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(e), o = void 0 === (o = (o = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewType(this.Jtp)) ? ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(o) : void 0) || o.WeaponUseGachaAnim ? e.ShowSequence : WEAPON_DEFAULT_SEQID, ConfigManager_1.ConfigManager.GachaConfig.GetGachaWeaponSeqConfigById(o).BeforeEndFrame)
+        return 2 !== ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e) ? 190 : (e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(e), o = void 0 === (o = (o = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewType(this.h_p)) ? ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(o) : void 0) || o.WeaponUseGachaAnim ? e.ShowSequence : WEAPON_DEFAULT_SEQID, ConfigManager_1.ConfigManager.GachaConfig.GetGachaWeaponSeqConfigById(o).BeforeEndFrame)
     }
     ReleaseLoadGachaSequence() {
         for (const e of this.RWt) ResourceSystem_1.ResourceSystem.CancelAsyncLoad(e);

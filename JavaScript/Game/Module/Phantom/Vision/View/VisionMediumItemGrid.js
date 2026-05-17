@@ -49,7 +49,7 @@ class VisionMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumIt
             o = e.GetCurrentSlotData(),
             a = e.GetQuality(),
             n = !r && ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterSkinListHasNew(e.GetConfigId()),
-            h = this.lCC(e),
+            h = this.xvC(e),
             l = {
                 Type: 3,
                 Data: e,
@@ -86,7 +86,7 @@ class VisionMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumIt
             VisionUniqueId: s
         }, l.IsMainVisionVisible = n), this.Apply(l), 0 !== this.GetItemGridExtendToggle().ToggleState && this.SetSelected(!1, !0), this.Oji?.(this)
     }
-    lCC(e) {
+    xvC(e) {
         if (1 === this.Source) {
             var e = e.GetIncrId(),
                 i = ModelManager_1.ModelManager.WheelTowerModel.SelectedEnergyInfo;

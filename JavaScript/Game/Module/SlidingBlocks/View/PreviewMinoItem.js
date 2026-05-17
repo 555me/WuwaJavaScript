@@ -19,13 +19,13 @@ class PreviewMinoItem extends UiPanelBase_1.UiPanelBase {
     }
     async StartShow(e, t, s, i) {
         this.IsUse = !0;
-        t = TetrisStyleConfigByName_1.configTetrisStyleConfigByName.GetConfig(t), t && this.SetSpriteByPath(t.ImagePath, this.GetSprite(0), !1), t = this.RootItem.GetWidth(), e = this.zWC(e), s += e.X, i = -(i + e.Y) * t;
+        t = TetrisStyleConfigByName_1.configTetrisStyleConfigByName.GetConfig(t), t && this.SetSpriteByPath(t.ImagePath, this.GetSprite(0), !1), t = this.RootItem.GetWidth(), e = this._ZC(e), s += e.X, i = -(i + e.Y) * t;
         this.RootItem?.SetAnchorOffsetX(s * t), this.RootItem?.SetAnchorOffsetY(i), await this.ShowAsync()
     }
     async EndShow() {
         this.IsUse = !1, await this.HideAsync()
     }
-    zWC(e) {
+    _ZC(e) {
         var t = {
             X: 0,
             Y: 0

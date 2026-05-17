@@ -5,8 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const UE = require("ue"),
     Log_1 = require("../../../../Core/Common/Log"),
     GlobalData_1 = require("../../../GlobalData"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    ControllerHolder_1 = require("../../../Manager/ControllerHolder");
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
+    ModelManager_1 = require("../../../Manager/ModelManager");
 class TsDecoratorDistance extends UE.BTDecorator_BlueprintBase {
     constructor() {
         super(...arguments), this.Distance = 0, this.CompareType = 0, this.IsInitTsVariables = !1, this.TsDistance = 0, this.TsCompareType = 0

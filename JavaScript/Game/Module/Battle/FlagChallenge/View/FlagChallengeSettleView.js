@@ -16,7 +16,7 @@ const UE = require("ue"),
     SUCCESS_TEXT_COLOR = "f2efd5";
 class FlagChallengeSettleView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.ButtonMap = void 0, this.LevelPanel = void 0, this.$Fe = void 0, this.tYC = !1, this.GnC = () => {
+        super(...arguments), this.ButtonMap = void 0, this.LevelPanel = void 0, this.$Fe = void 0, this.rrp = !1, this.XsC = () => {
             var e = ModelManager_1.ModelManager.FlagChallengeBattleModel.ActivityId,
                 t = ModelManager_1.ModelManager.FlagChallengeModel.GetRecommendLevel(e, !1);
             t && ControllerHolder_1.ControllerHolder.FlagChallengeController.OpenFlagChallengeMainView(e, t)
@@ -35,16 +35,16 @@ class FlagChallengeSettleView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.ButtonMap = new Map, await this.ZFe(), await this.FnC(), this.mGe(), this.Fuo()
+        this.ButtonMap = new Map, await this.ZFe(), await this.YsC(), this.mGe(), this.Fuo()
     }
     OnBeforeShow() {
-        this.ENC(), this.iYC()
+        this.Z8C(), this.orp()
     }
     OnBeforeHide() {
         this.o3e()
     }
     OnBeforeDestroy() {
-        this.o3e(), this.tYC = !1
+        this.o3e(), this.rrp = !1
     }
     mGe() {
         var e = this.GetText(1);
@@ -52,14 +52,14 @@ class FlagChallengeSettleView extends UiViewBase_1.UiViewBase {
         var t = e.GetOwner().GetComponentByClass(UE.UIEffectOutline.StaticClass());
         e.outlineColor = UE.Color.FromHex(SUCCESS_OUTLINE_COLOR), this.GetTexture(2).SetColor(UE.Color.FromHex("8C754D7F")), t.SetOutlineColor(UE.Color.FromHex(SUCCESS_OUTLINE_COLOR)), e.SetColor(UE.Color.FromHex(SUCCESS_TEXT_COLOR))
     }
-    ENC() {
+    Z8C() {
         let e = FlagChallengeDefine_1.FLAG_CHALLENGE_SETTLE_AUTO_LEAVE_TIME + 1;
         this.$Fe = TimerSystem_1.GameplayTimerSystem.Forever(() => {
             e <= 0 ? (TimerSystem_1.GameplayTimerSystem.Remove(this.$Fe), this.dbf()) : this.ButtonMap.get(0).SetFloatText("InstanceDungeonLeftTimeToAutoLeave", (e--).toString())
         }, CommonDefine_1.MILLIONSECOND_PER_SECOND)
     }
-    iYC() {
-        this.tYC || (this.PlaySequence("Success"), this.tYC = !0)
+    orp() {
+        this.rrp || (this.PlaySequence("Success"), this.rrp = !0)
     }
     Fuo() {
         var e = ModelManager_1.ModelManager.FlagChallengeBattleModel.SettleInfo,
@@ -75,13 +75,13 @@ class FlagChallengeSettleView extends UiViewBase_1.UiViewBase {
     async ZFe() {
         this.GetItem(5)?.SetUIActive(!1);
         var e = this.i3e(this.GetItem(5), 0, this.dbf),
-            t = this.i3e(this.GetItem(5), 1, this.GnC),
+            t = this.i3e(this.GetItem(5), 1, this.XsC),
             e = (await Promise.all([e, t]), this.ButtonMap.get(0)),
             t = this.ButtonMap.get(1),
             e = (e.SetBtnTextNew("Morale_32_Victory_QuitButt"), t.SetBtnTextNew("Morale_32_Victory_NextButt"), ModelManager_1.ModelManager.FlagChallengeModel.GetRecommendLevel(ModelManager_1.ModelManager.FlagChallengeBattleModel.ActivityId, !1));
         e || t.SetUiActive(!1)
     }
-    async FnC() {
+    async YsC() {
         var e = new FlagChallengeResultLevelPanel,
             t = this.GetItem(20);
         await e.CreateThenShowByResourceIdAsync("UiItem_MoraleResult", t), this.LevelPanel = e

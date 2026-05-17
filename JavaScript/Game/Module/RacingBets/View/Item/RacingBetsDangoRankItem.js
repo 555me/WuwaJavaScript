@@ -13,7 +13,7 @@ const UE = require("ue"),
     RacingBetsDefine_1 = require("../../RacingBetsDefine");
 class RacingBetsDangoRankItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.UiLevelSequence = void 0, this.fT1 = void 0, this.gT1 = 0, this.LerpTime = RacingBetsDefine_1.RACING_BETS_DANGO_RANK_ITEM_LERP_INTERVAL, this.CT1 = 0, this.pT1 = 0, this.vT1 = 0, this.yT1 = void 0, this.TDe = void 0, this.ST1 = void 0, this.NeedRank = !0, this.MCp = !1, this.J_ = i => {
+        super(...arguments), this.UiLevelSequence = void 0, this.fT1 = void 0, this.gT1 = 0, this.LerpTime = RacingBetsDefine_1.RACING_BETS_DANGO_RANK_ITEM_LERP_INTERVAL, this.CT1 = 0, this.pT1 = 0, this.vT1 = 0, this.yT1 = void 0, this.TDe = void 0, this.ST1 = void 0, this.NeedRank = !0, this.S5p = !1, this.J_ = i => {
             this.CT1 += i;
             var i = this.LerpTime / Time_1.Time.TimeDilation;
             this.CT1 >= i ? (this.RootItem.SetAnchorOffsetY(this.vT1), this.MT1(), this.ReleaseHandle()) : (i = this.ST1.GetFloatValue(this.CT1 / i) * (this.vT1 - this.pT1) + this.pT1, this.RootItem.SetAnchorOffsetY(i))
@@ -38,7 +38,7 @@ class RacingBetsDangoRankItem extends UiPanelBase_1.UiPanelBase {
     }
     async RefreshAsync() {
         var i, e, s;
-        this.MCp || this.fT1.LastRank !== this.fT1.Rank && (this.ReleaseHandle(), this.MT1(), s = (i = this.fT1.Rank < this.fT1.LastRank) ? "RiseIn" : "DownIn", i = i ? "RiseOut" : "DownOut", e = new CustomPromise_1.CustomPromise, await this.UiLevelSequence.PlaySequenceAsync(s, e, !1, !1, Time_1.Time.TimeDilation), await this.LerpRankTargetPosition(), this.RootItem.SetHierarchyIndex(this.fT1.Rank), this.GetText(0).SetText(this.fT1.Rank.toString()), s = new CustomPromise_1.CustomPromise, await this.UiLevelSequence.PlaySequenceAsync(i, s, !1, !1, Time_1.Time.TimeDilation))
+        this.S5p || this.fT1.LastRank !== this.fT1.Rank && (this.ReleaseHandle(), this.MT1(), s = (i = this.fT1.Rank < this.fT1.LastRank) ? "RiseIn" : "DownIn", i = i ? "RiseOut" : "DownOut", e = new CustomPromise_1.CustomPromise, await this.UiLevelSequence.PlaySequenceAsync(s, e, !1, !1, Time_1.Time.TimeDilation), await this.LerpRankTargetPosition(), this.RootItem.SetHierarchyIndex(this.fT1.Rank), this.GetText(0).SetText(this.fT1.Rank.toString()), s = new CustomPromise_1.CustomPromise, await this.UiLevelSequence.PlaySequenceAsync(i, s, !1, !1, Time_1.Time.TimeDilation))
     }
     async LerpRankTargetPosition() {
         this.yT1 = new CustomPromise_1.CustomPromise, this.pT1 = this.ET1(this.fT1.LastRank), this.vT1 = this.ET1(this.fT1.Rank), this.CT1 = 0, this.TDe = TimerSystem_1.TimerSystem.Forever(this.J_, TimerSystem_1.MIN_TIME), await this.yT1.Promise

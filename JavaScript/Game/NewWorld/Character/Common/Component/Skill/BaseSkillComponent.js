@@ -374,6 +374,7 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
         return await this.qj1(t, i) ? (i.IsAsync = !0, e = this.BeginSkill(t, i)) : this.Valid && CombatLog_1.CombatLog.Error("Skill", this.Entity, "BeginSkill使用了不存在的技能", ["技能Id", t]), e
     }
     BeginSkill(t, i = {}) {
+        if (ModelManager_1.ModelManager.GameModeModel.IsTeleport) return !1;
         BaseSkillComponent_1.Ozr.Start(), this.un_(t).Start(), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.ConditionDrivenSMTickLock, !0, 0);
         i = this.Gj1(t, i);
         return EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.ConditionDrivenSMTickLock, !1, 0), this.un_(t).Stop(), BaseSkillComponent_1.Ozr.Stop(), i
@@ -385,7 +386,7 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
         if (!e && 0 < this.AbilityComp.GetAbilityScopeLockCount() && 1 === s.SkillMode) return this.BeginSkillAsync(i, t), BaseSkillComponent_1.kzr.Stop(), !1;
         const l = this.KZr(i);
         if (!l) return CombatLog_1.CombatLog.Error("Skill", this.Entity, "BeginSkill使用了不存在的技能", ["技能Id", i]), BaseSkillComponent_1.kzr.Stop(), !1;
-        if (l.ExtraTargetLocation = t.ExtraTargetLocation, this.Vh_(i)) return CombatLog_1.CombatLog.Error("Skill", this.Entity, "技能打断的过程中不能新开技能", ["技能Id", i], ["技能名", l.SkillName], ["原因", t.Reason]), BaseSkillComponent_1.kzr.Stop(), !1;
+        if (l.ExtraTargetLocation = t.ExtraTargetLocation, l.NeedPlayMontageIndex = t.MontageIndex ?? Skill_1.MONTAGE_INVALID_INDEX, this.Vh_(i)) return CombatLog_1.CombatLog.Error("Skill", this.Entity, "技能打断的过程中不能新开技能", ["技能Id", i], ["技能名", l.SkillName], ["原因", t.Reason]), BaseSkillComponent_1.kzr.Stop(), !1;
         SkillUtils_1.SkillUtils.Log(0, 0, this.Entity, "BaseSkillComponent." + (t.IsAsync ? "BeginSkillAsync" : "BeginSkill"), ["技能Id", i], ["技能名", l.SkillName], ["技能目标", (t.Target instanceof Entity_1.Entity ? t.Target.GetComponent(1)?.Owner : t.Target)?.GetName()], ["原因", t.Reason]);
         var e = [],
             n = this.WZr(l, e);
@@ -403,10 +404,14 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
             case 1:
                 if (this.lZr = l, this.AbilityComp.TryActivateAbilityByClass(l.AbilityClass, !0)) break;
                 return SkillUtils_1.SkillUtils.Log(3, 0, this.Entity, "BaseSkillComponent.执行GA失败!", ["技能Id", l.SkillId], ["技能名", l.SkillName], ["GaClass", l.AbilityClass?.GetName()]), this.lZr = void 0, this.SkillTarget = void 0, this.SkillTargetSocket = "", this.FightStateComp?.ExitState(l.FightStateHandle), BaseSkillComponent_1.jzr.Stop(), !1;
-            case 0:
-                this.XZr(l), l.GetMontageByIndex(Skill_1.MONTAGE_DEFAULT_INDEX) ? l.CurrentMontageIndex === Skill_1.MONTAGE_INVALID_INDEX && (l.SkillInfo?.MontageDelayOneFrame ? TimerSystem_1.TimerSystem.Next(() => {
-                    l.Active && this.PlaySkillMontageWithEndAbility(l, Skill_1.MONTAGE_DEFAULT_INDEX, "", 0)
-                }) : this.PlaySkillMontageWithEndAbility(l, Skill_1.MONTAGE_DEFAULT_INDEX, "", 0)) : this.DoSkillEnd(l)
+            case 0: {
+                this.XZr(l);
+                const o = t.MontageIndex ?? Skill_1.MONTAGE_DEFAULT_INDEX;
+                l.GetMontageByIndex(o) ? l.CurrentMontageIndex === Skill_1.MONTAGE_INVALID_INDEX && (l.SkillInfo?.MontageDelayOneFrame ? TimerSystem_1.TimerSystem.Next(() => {
+                    l.Active && this.PlaySkillMontageWithEndAbility(l, o, "", 0)
+                }) : this.PlaySkillMontageWithEndAbility(l, o, "", 0)) : this.DoSkillEnd(l);
+                break
+            }
         }
         return BaseSkillComponent_1.jzr.Stop(), BaseSkillComponent_1.nva.Start(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharUseSkill, this.Entity.Id, l.SkillId, n), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharUseSkill, this.Entity.Id, l.SkillId, n), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharRecordOperate, this.SkillTarget, l.SkillId, s.SkillGenre), this.BuffComp?.TriggerEvents(2, this.BuffComp, {
             SkillId: Number(l.SkillId),
@@ -565,6 +570,12 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
             t = this.LoadedSkills.get(t);
             if (t) return t.GetMontageByIndex(i)
         }
+    }
+    GetPlayingMontageIndex(t) {
+        return this.CheckIsLoaded() && (t = this.LoadedSkills.get(t)) ? t.GetPlayingMontageIndex() : Skill_1.MONTAGE_INVALID_INDEX
+    }
+    GetSkillNeedPlayMontageIndex(t) {
+        return this.CheckIsLoaded() && (t = this.LoadedSkills.get(t)) ? t.NeedPlayMontageIndex : Skill_1.MONTAGE_INVALID_INDEX
     }
     IsCanUseSkill(t) {
         var i;

@@ -1,16 +1,16 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.NewSoundTypeItem = void 0;
+}), exports.NewSoundTypeItemGridData = exports.NewSoundTypeItem = void 0;
 const UE = require("ue"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     ActivityDoubleRewardController_1 = require("../../Activity/ActivityContent/DoubleReward/ActivityDoubleRewardController"),
-    GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract"),
+    SyncGridProxyAbstract_1 = require("../../Util/Grid/SyncGridProxyAbstract"),
     LguiUtil_1 = require("../../Util/LguiUtil");
-class NewSoundTypeItem extends GridProxyAbstract_1.GridProxyAbstract {
+class NewSoundTypeItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     constructor() {
         super(...arguments), this.q8e = 4, this.md_ = void 0, this.G8e = void 0, this.W5e = void 0, this.H5e = void 0, this.D4l = !1, this.A5e = () => !this.W5e || this.W5e(this.q8e), this.N8e = t => {
             1 === t && this.G8e(this.q8e, this.H5e)
@@ -40,12 +40,12 @@ class NewSoundTypeItem extends GridProxyAbstract_1.GridProxyAbstract {
     BindCanToggleExecuteChange(t) {
         this.W5e = t
     }
-    Refresh(t, e, i) {
+    Refresh(t) {
         this.q8e = t.TypeId, this.md_ = t.FromTabViewName;
         var t = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataConf(this.q8e),
-            s = this.GetText(1),
-            s = (LguiUtil_1.LguiUtil.SetLocalTextNew(s, t.Text), this.GetText(2));
-        LguiUtil_1.LguiUtil.TrySetLocalTextNew(s, t.SubText), this.SetSpriteByPath(t.Icon, this.GetSprite(0), !1), this.SetSpriteByPath(t.Icon, this.GetSprite(6), !1), this.H5e.SetToggleState(0, !1), this.RefreshDoubleIcon(), this.RefreshRedDotState()
+            e = this.GetText(1),
+            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(e, t.Text), this.GetText(2));
+        LguiUtil_1.LguiUtil.TrySetLocalTextNew(e, t.SubText), this.SetSpriteByPath(t.Icon, this.GetSprite(0), !1), this.SetSpriteByPath(t.Icon, this.GetSprite(6), !1), this.H5e.SetToggleState(0, !1), this.RefreshDoubleIcon(), this.RefreshRedDotState()
     }
     RefreshDoubleIcon() {
         var t = ActivityDoubleRewardController_1.ActivityDoubleRewardController.GetAdventureUpActivity(this.q8e),
@@ -75,4 +75,13 @@ class NewSoundTypeItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
 }
 exports.NewSoundTypeItem = NewSoundTypeItem;
+class NewSoundTypeItemGridData {
+    constructor(t, e, i) {
+        this.Data = t, this.G8e = e, this.Bpt = i, this.GetTemplateIndex = () => 0, this.CreateProxy = () => {
+            var t = new NewSoundTypeItem;
+            return t.BindOnToggleFunc(this.G8e), t.BindCanToggleExecuteChange(this.Bpt), t
+        }
+    }
+}
+exports.NewSoundTypeItemGridData = NewSoundTypeItemGridData;
 //# sourceMappingURL=NewSoundTypeItem.js.map

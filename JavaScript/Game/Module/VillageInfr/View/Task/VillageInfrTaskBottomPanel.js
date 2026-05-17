@@ -25,12 +25,12 @@ class VillageInfrTaskBottomPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.EFC(), this.Refresh()
+        this.m9C(), this.Refresh()
     }
     Refresh() {
         this.RefreshReward()
     }
-    EFC() {
+    m9C() {
         this.H3e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), () => new RewardItem)
     }
     RefreshReward() {

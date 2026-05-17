@@ -65,7 +65,7 @@ class DamageAccumulation extends ExtraEffectBase_1.BuffEffect {
             case 0: {
                 let t = 0;
                 var e;
-                (t = this.ine ? (e = this.lXo * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND, this.OwnerEntity.GetComponent(186)?.GetBaseValue(this.ine) * e) : this.lXo) < this.rXo && this.mXo();
+                (t = this.ine ? (e = this.lXo * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND, this.OwnerEntity.GetComponent(185)?.GetBaseValue(this.ine) * e) : this.lXo) < this.rXo && this.mXo();
                 break
             }
             default:

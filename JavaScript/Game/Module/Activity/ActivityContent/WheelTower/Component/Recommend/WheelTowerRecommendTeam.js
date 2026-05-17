@@ -33,7 +33,7 @@ class WheelTowerRecommendTeam extends GridProxyAbstract_1.GridProxyAbstract {
         this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), () => new WheelTowerRecommendRoleGridItem_1.WheelTowerRecommendRoleGridItem), this.fDo = new WheelTowerBuffGridItem_1.WheelTowerBuffGridItem, await this.fDo.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())
     }
     Refresh(t, e, r) {
-        this.Pe = t, this.GetText(0)?.SetText("" + (r + 1)), this.tFe?.RefreshByData(t.C5n.map((e, r) => new RoleDefine_1.RoleDataWithBranch(e, t.E8C[r] ?? 0))), this.fDo?.Refresh(t.$As[0], !1, 0), this.GetText(1)?.SetText(MathUtils_1.MathUtils.GetFloatPointFloor(t.NoC / 100, 2) + "%");
+        this.Pe = t, this.GetText(0)?.SetText("" + (r + 1)), this.tFe?.RefreshByData(t.C5n.map((e, r) => new RoleDefine_1.RoleDataWithBranch(e, t.sjC[r] ?? 0))), this.fDo?.Refresh(t.$As[0], !1, 0), this.GetText(1)?.SetText(MathUtils_1.MathUtils.GetFloatPointFloor(t.JnC / 100, 2) + "%");
         let i = !0;
         for (const o of t.C5n)
             if (!ModelManager_1.ModelManager.RoleModel.IsHasRole(o)) {

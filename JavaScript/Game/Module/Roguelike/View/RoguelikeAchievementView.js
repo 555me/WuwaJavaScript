@@ -69,14 +69,14 @@ class RoguelikeAchievementItem extends GridProxyAbstract_1.GridProxyAbstract {
 exports.RoguelikeAchievementItem = RoguelikeAchievementItem;
 class RoguelikeAchievementView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.TabComponent = void 0, this.AchievementGroupDataList = [], this.TabDataList = [], this.AchievementScrollView = void 0, this.jrp = 0, this.OnAchievementDataWithIdNotify = e => {
+        super(...arguments), this.TabComponent = void 0, this.AchievementGroupDataList = [], this.TabDataList = [], this.AchievementScrollView = void 0, this.Tcp = 0, this.OnAchievementDataWithIdNotify = e => {
             this.pqe(this.TabComponent.GetSelectedIndex())
         }, this.kho = () => {
             var e = new RoguelikeAchievementItem;
             return e.OnBtnRewardClick = this.FKa, e
         }, this.FKa = () => {
             var e = [];
-            for (const t of ModelManager_1.ModelManager.AchievementModel.GetGroupAchievements(this.jrp)) 1 === t.GetFinishState() && 0 < t.GetRewards().length && e.push(t.GetId());
+            for (const t of ModelManager_1.ModelManager.AchievementModel.GetGroupAchievements(this.Tcp)) 1 === t.GetFinishState() && 0 < t.GetRewards().length && e.push(t.GetId());
             e.length <= 0 || AchievementController_1.AchievementController.RequestGetMultiAchievementReward(e, [])
         }, this.CloseClick = () => {
             UiManager_1.UiManager.CloseView(this.Info.Name)
@@ -125,8 +125,8 @@ class RoguelikeAchievementView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAchievementDataWithIdNotify, this.OnAchievementDataWithIdNotify)
     }
     RefreshAchievementList(e) {
-        this.jrp = e.GetId();
-        e = ModelManager_1.ModelManager.AchievementModel.GetGroupAchievements(this.jrp);
+        this.Tcp = e.GetId();
+        e = ModelManager_1.ModelManager.AchievementModel.GetGroupAchievements(this.Tcp);
         e.sort((e, t) => t.GetFinishSort() - e.GetFinishSort()), this.AchievementScrollView.RefreshByData(e, () => {
             var e = this.AchievementScrollView.GetScrollItemByIndex(0);
             e && this.AchievementScrollView.LateScrollTo(e.GetRootItem())

@@ -35,7 +35,7 @@ class PinballMainRootView extends PinballMainRootViewBase_1.PinballMainRootViewB
     }
     OnRegisterDefaultChildView() {
         var t = this.OpenParam;
-        this.DefaultChildViewName = t.ChildView, this.JNC(t)
+        this.DefaultChildViewName = t.ChildView, this.A6C(t)
     }
     OnRegisterContentItem() {
         this.ContentItem = this.GetItem(1)
@@ -43,7 +43,7 @@ class PinballMainRootView extends PinballMainRootViewBase_1.PinballMainRootViewB
     OnRegisterViewData() {
         this.ViewModel = new PinballMainViewModel_1.PinballMainViewModel, this.ViewModel.ChangePlanetTexture = this.ChangePlanetTexture, this.ViewModel.ChangePlanetMaskTexture = this.ChangePlanetMaskTexture, this.ViewModel.ChangePlanetSwitchTexture = this.ChangePlanetSwitchTexture, this.ViewModel.SetViewTitle = this.SetViewTitle, this.ViewModel.SetViewIcon = this.SetViewIcon, this.ViewModel.SetViewHelpId = this.SetViewHelpId, this.ViewModel.SetViewHelpBtnActive = this.SetViewHelpBtnActive
     }
-    JNC(t) {
+    A6C(t) {
         var e, i, s;
         t.LevelId && (t = t.LevelId, e = (s = ModelManager_1.ModelManager.PinballModel.ActivityData).GetChapterIdByLevel(t), e = s.GetChapterData(e), i = s.GetLevelData(t), s = s.GetLevelDataListInChapter(t), i && this.ViewModel.SetSelectLevelData(i), e && this.ViewModel.SetChapterData(e), 0 < s.length) && this.ViewModel.SetLevelDataList(s)
     }

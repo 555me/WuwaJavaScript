@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.PhotographConfig = void 0;
 const Log_1 = require("../../../Core/Common/Log"),
     FightPhotoOptionAll_1 = require("../../../Core/Define/ConfigQuery/FightPhotoOptionAll"),
+    PhotoDropDownBySetupType_1 = require("../../../Core/Define/ConfigQuery/PhotoDropDownBySetupType"),
     PhotoFilterAll_1 = require("../../../Core/Define/ConfigQuery/PhotoFilterAll"),
     PhotoFilterById_1 = require("../../../Core/Define/ConfigQuery/PhotoFilterById"),
     PhotoMontageById_1 = require("../../../Core/Define/ConfigQuery/PhotoMontageById"),
@@ -51,6 +52,9 @@ class PhotographConfig extends ConfigBase_1.ConfigBase {
         var o = DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(26, e);
         if (o) return o;
         Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "在UiCameraFightPhotographSettings表里未找到对应数据", ["handleName", e])
+    }
+    GetPhotoDropDownDataList(e) {
+        return PhotoDropDownBySetupType_1.configPhotoDropDownBySetupType.GetConfigList(e)
     }
 }
 exports.PhotographConfig = PhotographConfig;

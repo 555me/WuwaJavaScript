@@ -8,10 +8,10 @@ const ControllerBase_1 = require("../../../../../../Core/Framework/ControllerBas
     PerformActionCenter_1 = require("./Action/PerformActionCenter");
 class PerformController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return Net_1.Net.Register(27014, this.tX_), !0
+        return Net_1.Net.Register(27208, this.tX_), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(27014), !0
+        return Net_1.Net.UnRegister(27208), !0
     }
     static RecoverTreeInfo(e) {
         for (const r of e) ModelManager_1.ModelManager.PerformModel.SetSightTarget(r)

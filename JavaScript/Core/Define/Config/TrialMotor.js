@@ -18,6 +18,9 @@ class TrialMotor {
     get UseMotorTechTree() {
         return this.usemotortechtree()
     }
+    get TechTreeType() {
+        return this.techtreetype()
+    }
     __init(t, r) {
         return this.z7 = t, this.J7 = r, this
     }
@@ -39,6 +42,10 @@ class TrialMotor {
     usemotortechtree() {
         var t = this.J7.__offset(this.z7, 10);
         return !!t && !!this.J7.readInt8(this.z7 + t)
+    }
+    techtreetype() {
+        var t = this.J7.__offset(this.z7, 12);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }
 exports.TrialMotor = TrialMotor;

@@ -34,7 +34,7 @@ class TowerModel extends ModelBase_1.ModelBase {
         this.YLo(TowerData_1.LOW_RISK_DIFFICULTY, void 0), this.YLo(TowerData_1.HIGH_RISK_DIFFICULTY, void 0), this.YLo(TowerData_1.VARIATION_RISK_DIFFICULTY, void 0), this.YLo(TowerData_1.OVERLOCK_RISK_DIFFICULTY, void 0)
     }
     RefreshTowerInfo(e) {
-        this.TowerBeginTime = e.cps, this.TowerEndTime = e.dps, this.MaxUnlockDifficulty = e.wGs, this.QuickPassId = e.qod, this.CurrentSeason !== e.EGs && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, exports.TOWER_LOOP_ACTIVITY_ID), this.CurrentSeason = e.EGs, this.FGt(), this.DataSeason = e.yGs, this.RefreshTowerInfoByDifficulty(e.IGs), this.EIC()
+        this.TowerBeginTime = e.cps, this.TowerEndTime = e.dps, this.MaxUnlockDifficulty = e.wGs, this.QuickPassId = e.qod, this.CurrentSeason !== e.EGs && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, exports.TOWER_LOOP_ACTIVITY_ID), this.CurrentSeason = e.EGs, this.FGt(), this.DataSeason = e.yGs, this.RefreshTowerInfoByDifficulty(e.IGs), this.gbC()
     }
     RefreshTowerInfoByFloor(e) {
         for (const t of e) this.JLo(t)
@@ -289,7 +289,7 @@ class TowerModel extends ModelBase_1.ModelBase {
             return i
         }
     }
-    EIC() {
+    gbC() {
         ModelManager_1.ModelManager.ActivityModel.GetActivityById(exports.TOWER_LOOP_ACTIVITY_ID)?.RedPointShowState && ModelManager_1.ModelManager.AdventureGuideModel?.ReportPeriodicActivityRedAppear(9)
     }
 }

@@ -4,36 +4,36 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.PlotWaitingProxyComponent = void 0;
 class PlotWaitingProxyComponent {
     constructor() {
-        this.QMC = !1, this.XMC = 0, this.H6 = 0, this.Gjr = !1, this.YMC = void 0, this.zMC = void 0, this.JMC = void 0, this.FSC = () => {
-            this.QMC = !1, this.Gjr = !1, this.H6 = 0, this.zMC?.()
+        this.FRC = !1, this.NRC = 0, this.H6 = 0, this.Gjr = !1, this.VRC = void 0, this.HRC = void 0, this.jRC = void 0, this.ATC = () => {
+            this.FRC = !1, this.Gjr = !1, this.H6 = 0, this.HRC?.()
         }
     }
     Init(t) {
-        this.zMC = t.OnWaitingCompleteDelegate, this.JMC = t.OnWaitingCancelDelegate, this.YMC = t.OnWaitingStartDelegate
+        this.HRC = t.OnWaitingCompleteDelegate, this.jRC = t.OnWaitingCancelDelegate, this.VRC = t.OnWaitingStartDelegate
     }
     Wait(t) {
-        this.QMC || (this.XMC = t, this.H6 = 0, this.QMC = !0, this.Gjr = !1, this.YMC?.())
+        this.FRC || (this.NRC = t, this.H6 = 0, this.FRC = !0, this.Gjr = !1, this.VRC?.())
     }
     Cancel() {
-        this.QMC && (this.JMC?.(), this.QMC = !1, this.Gjr = !1, this.H6 = 0)
+        this.FRC && (this.jRC?.(), this.FRC = !1, this.Gjr = !1, this.H6 = 0)
     }
     Pause() {
-        this.QMC && (this.Gjr = !0)
+        this.FRC && (this.Gjr = !0)
     }
     Resume() {
-        this.QMC && (this.Gjr = !1)
+        this.FRC && (this.Gjr = !1)
     }
     OnTick(t) {
-        this.QMC && !this.Gjr && (this.H6 += t, this.H6 >= this.XMC) && this.FSC()
+        this.FRC && !this.Gjr && (this.H6 += t, this.H6 >= this.NRC) && this.ATC()
     }
     Clear() {
-        this.QMC = !1, this.Gjr = !1, this.H6 = 0
+        this.FRC = !1, this.Gjr = !1, this.H6 = 0
     }
     GetIsWaiting() {
-        return this.QMC
+        return this.FRC
     }
     GetWaitDuration() {
-        return this.XMC
+        return this.NRC
     }
     GetIsPaused() {
         return this.Gjr

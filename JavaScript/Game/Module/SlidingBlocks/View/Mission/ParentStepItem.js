@@ -28,19 +28,19 @@ class ParentStepItem extends UiPanelBase_1.UiPanelBase {
             i = (await e.CreateByActorAsync(t.GetOwner()), e.SetUiActive(!1), this.Qct.push(e), ModelManager_1.ModelManager.SlidingBlocksModel.GameData);
         switch (i.PlayMode) {
             case "Normal":
-                await this.$WC(i.ServerData);
+                await this.oZC(i.ServerData);
                 break;
             case "Endless":
-                await this.WWC(i, i.ServerData)
+                await this.nZC(i, i.ServerData)
         }
     }
     OnTick(e) {
         for (const t of this.Qct) t.OnTick(e)
     }
-    async $WC(e) {
+    async oZC(e) {
         this.GetText(0)?.SetUIActive(!1), this.Qct[0].SetTextKey(e.AchieveTextKey ?? ""), await this.Qct[0].ShowAsync()
     }
-    async WWC(e, t) {
+    async nZC(e, t) {
         var i = this.GetText(0),
             i = (i.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.AchieveTextKey ?? "", t.HistoryScore.toString()), e.Targets);
         if (i && i.length) {

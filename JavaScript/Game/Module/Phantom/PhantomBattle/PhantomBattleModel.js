@@ -38,7 +38,7 @@ class LevelUpPastVisionData {
 exports.LevelUpPastVisionData = LevelUpPastVisionData;
 class PhantomBattleModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.o6i = new Map, this.r6i = new Map, this.n6i = new Map, this.s6i = new Map, this.a6i = new Map, this.h6i = new Array, this.l6i = !1, this._6i = void 0, this.CurrentSelectData = void 0, this.CurrentEquipmentSelectIndex = 0, this.CurrentSelectUniqueId = 0, this.u6i = void 0, this.LevelUpConfirmTipsNotShow = !1, this.c6i = new UE.Vector, this.m6i = new UE.Vector, this.d6i = new UE.Rotator, this.C6i = new Map, this.g6i = [], this.f6i = void 0, this.p6i = !1, this.v6i = 999, this.M6i = 0, this.E6i = [], this.S6i = new Map, this.y6i = new Map, this.I6i = void 0, this.vvC = void 0, this.T6i = void 0, this.L6i = void 0, this.D6i = void 0, this._1l = 0, this.u1l = 0, this.YDu = 0, this.nye = () => {
+        super(...arguments), this.o6i = new Map, this.r6i = new Map, this.n6i = new Map, this.s6i = new Map, this.a6i = new Map, this.h6i = new Array, this.l6i = !1, this._6i = void 0, this.CurrentSelectData = void 0, this.CurrentEquipmentSelectIndex = 0, this.CurrentSelectUniqueId = 0, this.u6i = void 0, this.LevelUpConfirmTipsNotShow = !1, this.c6i = new UE.Vector, this.m6i = new UE.Vector, this.d6i = new UE.Rotator, this.C6i = new Map, this.g6i = [], this.f6i = void 0, this.p6i = !1, this.v6i = 999, this.M6i = 0, this.E6i = [], this.S6i = new Map, this.y6i = new Map, this.I6i = void 0, this.iEC = void 0, this.T6i = void 0, this.L6i = void 0, this.D6i = void 0, this._1l = 0, this.u1l = 0, this.YDu = 0, this.PhantomRefineAcceptIgnore = !1, this.PhantomRefineRejectIgnore = !1, this.nye = () => {
             this._1l = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionLevelUpMaterialPutInMode) ?? 0, this.u1l = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionLevelUpMaterialUseType) ?? 0, this.YDu = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.VisionLevelUpIdentify) ?? 0
         }, this.SortAttrList = (t, e) => {
             var r = 0 !== t.Priority,
@@ -792,7 +792,7 @@ class PhantomBattleModel extends ModelBase_1.ModelBase {
         return this.L6i || (this.L6i = new Map, this.L6i.set(25, 2), this.L6i.set(23, 1), this.L6i.set(27, 3), this.L6i.set(29, 11), this.L6i.set(30, 12), this.L6i.set(36, 11), this.L6i.set(37, 12), this.L6i.set(38, 13), this.L6i.set(39, 13), this.L6i.set(47, 7), this.L6i.set(48, 8), this.L6i.set(49, 9), this.L6i.set(50, 10)), this.L6i
     }
     GetSortMainAttributeCostMap() {
-        return this.vvC || (this.vvC = new Map, this.vvC.set(1001, 4), this.vvC.set(1002, 3), this.vvC.set(1003, 1), this.vvC.set(1004, 4), this.vvC.set(1005, 3), this.vvC.set(1006, 1), this.vvC.set(1007, 4), this.vvC.set(1008, 3), this.vvC.set(1009, 1)), this.vvC
+        return this.iEC || (this.iEC = new Map, this.iEC.set(1001, 4), this.iEC.set(1002, 3), this.iEC.set(1003, 1), this.iEC.set(1004, 4), this.iEC.set(1005, 3), this.iEC.set(1006, 1), this.iEC.set(1007, 4), this.iEC.set(1008, 3), this.iEC.set(1009, 1)), this.iEC
     }
     GetSortSubPercentageAttributeMap() {
         return this.D6i || (this.D6i = new Map, this.D6i.set(26, 5), this.D6i.set(24, 4), this.D6i.set(28, 6)), this.D6i
@@ -943,10 +943,10 @@ class PhantomBattleModel extends ModelBase_1.ModelBase {
         return this.PhantomConfigData.SelfPhantomConfigCode
     }
     UpdatePhantomConfigData(t) {
-        this.PhantomConfigData.UpdateFetterMap(t.xJg)
+        this.PhantomConfigData.UpdateFetterMap(t.jzg)
     }
     CacheShareConfigData(t) {
-        this.PhantomConfigData.CacheShareFetterMap(t.xJg)
+        this.PhantomConfigData.CacheShareFetterMap(t.jzg)
     }
 }
 exports.PhantomBattleModel = PhantomBattleModel;

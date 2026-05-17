@@ -62,10 +62,10 @@ class PlotController extends UiControllerBase_1.UiControllerBase {
         return this.$cd.add(e), e
     }
     static OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BeforeLoadMap, PlotController.SYi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, PlotController.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, PlotController.OnChangeRole), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnStartLoadingState, PlotController.hMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, PlotController.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveOnlineWorld, PlotController.Mze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, PlotController.dLe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreePrepareRollback, PlotController.BMc), Net_1.Net.Register(19785, this.RCp), this.PlotViewManager.RegisterEvent()
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BeforeLoadMap, PlotController.SYi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, PlotController.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, PlotController.OnChangeRole), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnStartLoadingState, PlotController.hMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, PlotController.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveOnlineWorld, PlotController.Mze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, PlotController.dLe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreePrepareRollback, PlotController.BMc), Net_1.Net.Register(17754, this.T5p), this.PlotViewManager.RegisterEvent()
     }
     static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BeforeLoadMap, PlotController.SYi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, PlotController.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, PlotController.OnChangeRole), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnStartLoadingState, PlotController.hMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, PlotController.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveOnlineWorld, PlotController.Mze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, PlotController.dLe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreePrepareRollback, PlotController.BMc), Net_1.Net.UnRegister(19785), this.PlotViewManager.UnRegisterEvent()
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BeforeLoadMap, PlotController.SYi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, PlotController.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, PlotController.OnChangeRole), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnStartLoadingState, PlotController.hMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, PlotController.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveOnlineWorld, PlotController.Mze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, PlotController.dLe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreePrepareRollback, PlotController.BMc), Net_1.Net.UnRegister(17754), this.PlotViewManager.UnRegisterEvent()
     }
     static OnClear() {
         return this.ClearAnsPreloadGuaranteeCache(), !0
@@ -361,14 +361,14 @@ class PlotController extends UiControllerBase_1.UiControllerBase {
         ModelManager_1.ModelManager.PlotModel.PlotAspectTransformView && (ModelManager_1.ModelManager.PlotModel.PlotAspectTransformView.CloseMeAsync(), ModelManager_1.ModelManager.PlotModel.PlotAspectTransformView = void 0)
     }
     static ClearAnsPreloadGuaranteeCache() {
-        this.eup = void 0, this.tup = void 0, this.iup = void 0, this.z_p = void 0, this.J_p = void 0
+        this.SIp = void 0, this.MIp = void 0, this.EIp = void 0, this.pIp = void 0, this.vIp = void 0
     }
     static RegisterOnMontageEnd(e, t, o, r) {
-        r && (this.z_p = r.GetCurrentActiveMontage(), this.J_p = r, this.Z_p(), r.OnMontageEnded.Remove(this.RemovePreloadOnMontageEnd), r.OnMontageEnded.Add(this.RemovePreloadOnMontageEnd), this.eup = e, this.tup = t, this.iup = o)
+        r && (this.pIp = r.GetCurrentActiveMontage(), this.vIp = r, this.yIp(), r.OnMontageEnded.Remove(this.RemovePreloadOnMontageEnd), r.OnMontageEnded.Add(this.RemovePreloadOnMontageEnd), this.SIp = e, this.MIp = t, this.EIp = o)
     }
-    static Z_p() {
+    static yIp() {
         var e;
-        ModelManager_1.ModelManager.PlotModel.AnsPreloadMark ? this.eup && this.tup && this.iup && (ControllerHolder_1.ControllerHolder.PreloadControllerNew.RemovePlot(this.eup, this.tup, this.iup), e = `${this.eup},${this.tup},` + this.iup, ModelManager_1.ModelManager.PreloadModelNew.PlotUiAssetManager.RemovePlotUiAsset(e), ControllerHolder_1.ControllerHolder.PlotController.CloseAllUi(), ModelManager_1.ModelManager.SequenceModel.SkipUiWaiting = !1, ModelManager_1.ModelManager.PlotModel.SeamlessLockState = !1, ModelManager_1.ModelManager.PlotModel.AnsPreloadMark = !1, Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 74, "TsAnimNotifyStatePreloadPlot ANS结束时演出未触发, 卸载预加载的资源", ["PlotName", this.eup]), this.eup = void 0, this.tup = void 0, this.iup = void 0) : (this.eup = void 0, this.tup = void 0, this.iup = void 0)
+        ModelManager_1.ModelManager.PlotModel.AnsPreloadMark ? this.SIp && this.MIp && this.EIp && (ControllerHolder_1.ControllerHolder.PreloadControllerNew.RemovePlot(this.SIp, this.MIp, this.EIp), e = `${this.SIp},${this.MIp},` + this.EIp, ModelManager_1.ModelManager.PreloadModelNew.PlotUiAssetManager.RemovePlotUiAsset(e), ControllerHolder_1.ControllerHolder.PlotController.CloseAllUi(), ModelManager_1.ModelManager.SequenceModel.SkipUiWaiting = !1, ModelManager_1.ModelManager.PlotModel.SeamlessLockState = !1, ModelManager_1.ModelManager.PlotModel.AnsPreloadMark = !1, Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 74, "TsAnimNotifyStatePreloadPlot ANS结束时演出未触发, 卸载预加载的资源", ["PlotName", this.SIp]), this.SIp = void 0, this.MIp = void 0, this.EIp = void 0) : (this.SIp = void 0, this.MIp = void 0, this.EIp = void 0)
     }
 }
 exports.PlotController = PlotController, (_a = PlotController).PlotViewManager = new PlotViewManager_1.PlotViewManager, PlotController.yYi = new PlotFormation_1.PlotFormation, PlotController.Vwu = new PlotSwitchSubLevel_1.PlotSwitchSubLevel, PlotController.LYi = 1659230325, PlotController.DYi = 426183687, PlotController.EYi = !1, PlotController.TYi = new Set, PlotController.UYi = 0, PlotController.PYi = new Map, PlotController.AYi = 0, PlotController.qwa = "", PlotController.uld = new Map, PlotController.cld = new Set, PlotController._ld = 0, PlotController.TickPriority2 = o => {
@@ -403,9 +403,9 @@ exports.PlotController = PlotController, (_a = PlotController).PlotViewManager =
     3 === ModelManager_1.ModelManager.SceneTeamModel.CurrentGroupType && PlotController.ProtectCurrentRole()
 }, PlotController.BMc = e => {
     ModelManager_1.ModelManager.PlotModel.IsInPlot && 6 === ModelManager_1.ModelManager.PlotModel.CurContext?.Type && ModelManager_1.ModelManager.PlotModel.CurContext.TreeConfigId === e && ControllerHolder_1.ControllerHolder.FlowController.FinishFlow("任务树回退打断剧情")
-}, PlotController.TestId = 0, PlotController.eup = void 0, PlotController.tup = void 0, PlotController.iup = void 0, PlotController.z_p = void 0, PlotController.J_p = void 0, PlotController.RemovePreloadOnMontageEnd = (e, t) => {
-    e && e === _a.z_p && (_a.J_p?.OnMontageEnded.Remove(_a.RemovePreloadOnMontageEnd), _a.Z_p())
-}, PlotController.RCp = e => {
-    ControllerHolder_1.ControllerHolder.PreloadControllerNew.RemovePlot(e.v5n, e.M5n, e.S5n), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 74, "收到服务器通知移除预加载的剧情", ["Plot", e.yCp])
+}, PlotController.TestId = 0, PlotController.SIp = void 0, PlotController.MIp = void 0, PlotController.EIp = void 0, PlotController.pIp = void 0, PlotController.vIp = void 0, PlotController.RemovePreloadOnMontageEnd = (e, t) => {
+    e && e === _a.pIp && (_a.vIp?.OnMontageEnded.Remove(_a.RemovePreloadOnMontageEnd), _a.yIp())
+}, PlotController.T5p = e => {
+    ControllerHolder_1.ControllerHolder.PreloadControllerNew.RemovePlot(e.v5n, e.M5n, e.S5n), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 74, "收到服务器通知移除预加载的剧情", ["Plot", e.c5p])
 };
 //# sourceMappingURL=PlotController.js.map

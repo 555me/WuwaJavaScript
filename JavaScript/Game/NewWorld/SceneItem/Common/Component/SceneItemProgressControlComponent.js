@@ -52,7 +52,7 @@ let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = cl
                         s = this.EIe.GetBaseInfo().HeadStateViewConfig;
                     "ChargingDevice" === i.Type && 10 === s?.HeadStateViewType ? TimerSystem_1.TimerSystem.Delay(() => {
                         this.d1n("[SceneItemProgressControlComponent.HandleUpdateState] 状态变为完成, 停止进度控制")
-                    }, CHARGING_DEVICE_DISABLE_OFFSET) : this.d1n("[SceneItemProgressControlComponent.HandleUpdateState] 状态变为完成, 停止进度控制"), "MatchTargetChargingDevice" === i.Type && this.arC()
+                    }, CHARGING_DEVICE_DISABLE_OFFSET) : this.d1n("[SceneItemProgressControlComponent.HandleUpdateState] 状态变为完成, 停止进度控制"), "MatchTargetChargingDevice" === i.Type && this.CoC()
             }
         }, this.vtn = void 0, this.p1n = !1, this.v1n = void 0, this.M1n = 0, this.E1n = t => {
             var e = this.Lo.Control;
@@ -85,17 +85,17 @@ let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = cl
                         0 !== this.Qk1 && 6 !== this.Qk1 && this.u1n.CurrentValue < i.MaxValue && (this.Qk1 = 1, this.AMc(0))
                 }
             }
-        }, this.l_l = !0, this.Qk1 = 0, this.LMc = 0, this.wMc = 0, this.hrC = void 0, this.lrC = [], this._rC = new Map, this.urC = [], this.d$m = new Map, this.u$m = 0, this.mWi = void 0, this.U0n = 1, this.c$l = void 0, this.mmu = !1, this.Nmn = (t, e) => {
+        }, this.l_l = !0, this.Qk1 = 0, this.LMc = 0, this.wMc = 0, this.poC = void 0, this.voC = [], this.yoC = new Map, this.SoC = [], this.d$m = new Map, this.u$m = 0, this.mWi = void 0, this.U0n = 1, this.c$l = void 0, this.mmu = !1, this.Nmn = (t, e) => {
             var i, s = this.ftn(e);
-            void 0 !== s && void 0 !== (i = s.Entity?.GetComponent(0)?.GetBaseInfo()) && (0, IUtil_1.isMatchCategory)(i.Category, this.hrC.Match) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "[ProgressControlComp] OnActorOverlapCallback", ["PbDataId", this.EIe?.GetPbDataId()], ["OverlapActor", e.ActorLabel], ["OverlapEntityId", s.Id], ["OverlapCreatureDataId", s.CreatureDataId]), t ? this.hrC?.RayCastCheck ? (i = this.lrC?.push(e), t = this.crC(e, s, i - 1), this._rC.set(e, t), this.drC(), this.mrC()) : this.frC(!0, e) : (this.lrC.splice(this.lrC.indexOf(e), 1), this.frC(!1, e)))
-        }, this.grC = (t, e, i, s) => {
+            void 0 !== s && void 0 !== (i = s.Entity?.GetComponent(0)?.GetBaseInfo()) && (0, IUtil_1.isMatchCategory)(i.Category, this.poC.Match) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "[ProgressControlComp] OnActorOverlapCallback", ["PbDataId", this.EIe?.GetPbDataId()], ["OverlapActor", e.ActorLabel], ["OverlapEntityId", s.Id], ["OverlapCreatureDataId", s.CreatureDataId]), t ? this.poC?.RayCastCheck ? (i = this.voC?.push(e), t = this.MoC(e, s, i - 1), this.yoC.set(e, t), this.EoC(), this.IoC()) : this.ToC(!0, e) : (this.voC.splice(this.voC.indexOf(e), 1), this.ToC(!1, e)))
+        }, this.RoC = (t, e, i, s) => {
             if (this.d$m?.has(s)) {
                 this.mmu && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "[ProgressControlComp] OnAsyncTraceHitResultHandle 处理异步Trace结果", ["frame", i], ["index", s], ["hitResult", e.HitResult], ["isHit", t]);
                 i = this.d$m.get(s)[0];
-                if (i < this.lrC.length) {
-                    t = e.HitResult, i = this.lrC[i];
-                    for (const r of this._rC.get(i).AllOverlapActors) e.ActorsToIgnore.Contains(r) && e.ActorsToIgnore.RemoveAt(e.ActorsToIgnore.FindIndex(r));
-                    this.frC(!t?.bBlockingHit, i)
+                if (i < this.voC.length) {
+                    t = e.HitResult, i = this.voC[i];
+                    for (const r of this.yoC.get(i).AllOverlapActors) e.ActorsToIgnore.Contains(r) && e.ActorsToIgnore.RemoveAt(e.ActorsToIgnore.FindIndex(r));
+                    this.ToC(!t?.bBlockingHit, i)
                 }
                 e.ClearCacheData(), this.d$m.delete(s)
             }
@@ -130,7 +130,7 @@ let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = cl
                 this.$br = this.Entity.CheckGetComponent(167), this.$br && this.$br.RegisterComponent(this, this.Lo), EventSystem_1.EventSystem.AddWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData, this.Zln);
                 break;
             case "MatchTargetChargingDevice":
-                this.CrC()
+                this.boC()
         }
         return !0
     }
@@ -148,7 +148,7 @@ let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = cl
                 EventSystem_1.EventSystem.HasWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData, this.Zln) && EventSystem_1.EventSystem.RemoveWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData, this.Zln);
                 break;
             case "MatchTargetChargingDevice":
-                this.arC()
+                this.CoC()
         }
         return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.m1n) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.m1n), !(this.mBe = void 0)
     }
@@ -165,7 +165,7 @@ let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = cl
                 this.AMc(t);
                 break;
             case "MatchTargetChargingDevice":
-                this.prC(t)
+                this.LoC(t)
         }
     }
     I1n() {
@@ -173,7 +173,7 @@ let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = cl
     }
     L1n() {
         var t = Protocol_1.Aki.Protocol.zls.create();
-        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(21609, t, t => {})
+        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(21369, t, t => {})
     }
     g1n() {
         var t = this.Lo.Control;
@@ -378,11 +378,11 @@ let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = cl
             }
         }
     }
-    CrC() {
-        this.hrC = this.Lo?.Control, this.c$l = (0, puerts_1.toManualReleaseDelegate)(this.grC), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.Nmn)
+    boC() {
+        this.poC = this.Lo?.Control, this.c$l = (0, puerts_1.toManualReleaseDelegate)(this.RoC), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.Nmn)
     }
-    arC() {
-        (0, puerts_1.releaseManualReleaseDelegate)(this.grC), this.c$l = void 0, EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.Nmn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.Nmn), this.d1n("[SceneItemProgressControlComponent.OnEndByMatchTargetChargingDevice] 状态变为完成, 停止进度控制")
+    CoC() {
+        (0, puerts_1.releaseManualReleaseDelegate)(this.RoC), this.c$l = void 0, EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.Nmn), this.d1n("[SceneItemProgressControlComponent.OnEndByMatchTargetChargingDevice] 状态变为完成, 停止进度控制")
     }
     WYr(t, e = []) {
         if (!this.mWi) {
@@ -394,55 +394,55 @@ let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = cl
             var s, r = UE.NewArray(UE.BuiltinByte),
                 r = (r.Add(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic), r.Add(QueryTypeDefine_1.KuroObjectTypeQuery.WorldDynamic), (0, puerts_1.$ref)(r)),
                 r = (this.mWi.SetObjectTypesQuery(r), this.mWi.WorldContextObject = this.Hte.Owner, MathUtils_1.MathUtils.CommonTempVector);
-            r.DeepCopy(this.Hte.ActorLocationProxy), this.hrC?.RayCastCenter && ((s = MathUtils_1.MathUtils.CommonTempVector2).Set(this.hrC?.RayCastCenter?.X ?? 0, this.hrC?.RayCastCenter?.Y ?? 0, this.hrC?.RayCastCenter?.Z ?? 0), MathUtils_1.MathUtils.TransformPosition(this.Hte.ActorLocationProxy, this.Hte.ActorRotationProxy, this.Hte.ActorScaleProxy, s, r)), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.mWi, r)
+            r.DeepCopy(this.Hte.ActorLocationProxy), this.poC?.RayCastCenter && ((s = MathUtils_1.MathUtils.CommonTempVector2).Set(this.poC?.RayCastCenter?.X ?? 0, this.poC?.RayCastCenter?.Y ?? 0, this.poC?.RayCastCenter?.Z ?? 0), MathUtils_1.MathUtils.TransformPosition(this.Hte.ActorLocationProxy, this.Hte.ActorRotationProxy, this.Hte.ActorScaleProxy, s, r)), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.mWi, r)
         }
         TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.mWi, t);
         for (const h of e) this.mWi.ActorsToIgnore.Contains(h) || this.mWi.ActorsToIgnore.Add(h)
     }
-    drC() {
+    EoC() {
         var t, e;
-        0 !== this.lrC.length && (this.u$m += 1, this.u$m %= this.lrC.length, t = this.lrC[this.u$m], e = this._rC.get(t), this.WYr(e.ActorLocation, e.AllOverlapActors), this.mmu && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "[ProgressControlComp] TickTrace", ["CurTraceIndex", this.u$m], ["TraceTargetActor", t]), this.mWi.SetDrawDebugTrace(2), this.mWi.DrawTime = 5), e = TraceElementCommon_1.TraceElementCommon.AsyncLineTrace(this.mWi, "SceneItemProgressControlComponent.AsyncTraceCheckObstacle", this.c$l), this.d$m.set(e.Index, [this.u$m, e]))
+        0 !== this.voC.length && (this.u$m += 1, this.u$m %= this.voC.length, t = this.voC[this.u$m], e = this.yoC.get(t), this.WYr(e.ActorLocation, e.AllOverlapActors), this.mmu && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "[ProgressControlComp] TickTrace", ["CurTraceIndex", this.u$m], ["TraceTargetActor", t]), this.mWi.SetDrawDebugTrace(2), this.mWi.DrawTime = 5), e = TraceElementCommon_1.TraceElementCommon.AsyncLineTrace(this.mWi, "SceneItemProgressControlComponent.AsyncTraceCheckObstacle", this.c$l), this.d$m.set(e.Index, [this.u$m, e]))
     }
     ftn(t) {
         if (ModelManager_1.ModelManager.CreatureModel && t?.IsValid()) return UE.KismetMathLibrary.EqualEqual_ObjectObject(t, RoleTriggerController_1.RoleTriggerController.GetMyRoleTrigger()) ? ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId) : ModelManager_1.ModelManager.CreatureModel.GetEntityByChildActor(t)
     }
-    frC(t, e) {
-        t ? this.urC.includes(e) || (this.urC.push(e), 1 === this.urC.length && this.vFn(0)) : this.urC.includes(e) && (this.urC.splice(this.urC.indexOf(e), 1), 0 === this.urC.length) && this.vFn(1)
+    ToC(t, e) {
+        t ? this.SoC.includes(e) || (this.SoC.push(e), 1 === this.SoC.length && this.vFn(0)) : this.SoC.includes(e) && (this.SoC.splice(this.SoC.indexOf(e), 1), 0 === this.SoC.length) && this.vFn(1)
     }
     vFn(e) {
-        if (this.Q0n() && this.U0n !== e && this.hrC && this.hrC.ProgressPerformanceAttribute) {
+        if (this.Q0n() && this.U0n !== e && this.poC && this.poC.ProgressPerformanceAttribute) {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "[ProgressControlComp] ChangeAnimState", ["PbDataId", this.EIe?.GetPbDataId()], ["FromAnimState", this.U0n], ["ToAnimState", e]);
             var i = this.U0n,
-                s = this.hrC.ProgressPerformanceAttribute,
+                s = this.poC.ProgressPerformanceAttribute,
                 r = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(s);
             this.Lie.HasTag(s) && void 0 === this.Hte?.GetActiveTagSequencePlaybackProgress(r) && this.Lie.RemoveTag(s);
             let t = !1;
             this.Lie.HasTag(s) || (this.Lie.AddTag(s), t = !0);
-            var h, s = this.vrC(i),
-                i = this.vrC(e);
-            !t && s === i || (0 !== i && (h = Math.abs(this.u1n.MaxValue / i), this.Hte?.SetActiveTagSequenceDurationTime(r, h)), h = MathUtils_1.MathUtils.Clamp(this.u1n.CurrentValue / this.u1n.MaxValue, 0, 1), 0 === i ? (this.Hte?.ResumeActiveTagSequence(r, s < 0), this.Hte?.PauseActiveTagSequence(r), this.Hte?.SetActiveTagSequencePlaybackProgress(r, 0 < s ? h : 1 - h)) : (this.Hte?.ResumeActiveTagSequence(r, i < 0), this.Hte?.SetActiveTagSequencePlaybackProgress(r, 0 < i ? h : 1 - h))), this.U0n = e, this.mrC()
+            var h, s = this.woC(i),
+                i = this.woC(e);
+            !t && s === i || (0 !== i && (h = Math.abs(this.u1n.MaxValue / i), this.Hte?.SetActiveTagSequenceDurationTime(r, h)), h = MathUtils_1.MathUtils.Clamp(this.u1n.CurrentValue / this.u1n.MaxValue, 0, 1), 0 === i ? (this.Hte?.ResumeActiveTagSequence(r, s < 0), this.Hte?.PauseActiveTagSequence(r), this.Hte?.SetActiveTagSequencePlaybackProgress(r, 0 < s ? h : 1 - h)) : (this.Hte?.ResumeActiveTagSequence(r, i < 0), this.Hte?.SetActiveTagSequencePlaybackProgress(r, 0 < i ? h : 1 - h))), this.U0n = e, this.IoC()
         }
     }
-    prC(e = 0) {
+    LoC(e = 0) {
         if (this.Q0n()) {
             let t = 0;
             switch (this.U0n) {
                 case 0:
-                    t = this.hrC.IncreaseSpeed;
+                    t = this.poC.IncreaseSpeed;
                     break;
                 case 1:
-                    t = -this.hrC.DecreaseSpeed
+                    t = -this.poC.DecreaseSpeed
             }
             e = MathUtils_1.MathUtils.Clamp(this.u1n.CurrentValue + e / CommonDefine_1.MILLIONSECOND_PER_SECOND * t, Math.min(0, this.u1n.MaxValue), Math.max(0, this.u1n.MaxValue));
-            e !== this.u1n.CurrentValue && (this.u1n.CurrentValue = e, this.H1t(), this.g1n()), 0 < this.lrC.length && this.drC()
+            e !== this.u1n.CurrentValue && (this.u1n.CurrentValue = e, this.H1t(), this.g1n()), 0 < this.voC.length && this.EoC()
         } else this.d1n("[SceneItemGravityComponent] 场景交互物未初始化")
     }
-    vrC(t) {
+    woC(t) {
         switch (t) {
             case 0:
-                return this.hrC.IncreaseSpeed;
+                return this.poC.IncreaseSpeed;
             case 1:
-                return -this.hrC.DecreaseSpeed;
+                return -this.poC.DecreaseSpeed;
             default:
                 return 0
         }
@@ -450,10 +450,10 @@ let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = cl
     Q0n() {
         return !!this.Hte?.GetIsSceneInteractionLoadCompleted()
     }
-    mrC() {
-        0 < this.lrC.length || 1 === this.U0n && 0 < this.u1n.CurrentValue && 0 !== this.hrC?.DecreaseSpeed || 0 === this.U0n && this.u1n.CurrentValue < this.u1n.MaxValue && 0 !== this.hrC?.IncreaseSpeed ? this.f1n() : this.d1n("[ProgressControlComp] 不可以启用Tick")
+    IoC() {
+        0 < this.voC.length || 1 === this.U0n && 0 < this.u1n.CurrentValue && 0 !== this.poC?.DecreaseSpeed || 0 === this.U0n && this.u1n.CurrentValue < this.u1n.MaxValue && 0 !== this.poC?.IncreaseSpeed ? this.f1n() : this.d1n("[ProgressControlComp] 不可以启用Tick")
     }
-    crC(t, e, i) {
+    MoC(t, e, i) {
         var s = new MatchTargetChargingOverlapActorInfo,
             i = (s.EntityHandle = e, s.ArrayIndex = i, e.Entity?.GetComponent(217)),
             r = (s.ActorLocation.DeepCopy(i.ActorLocationProxy), SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionAllActorsInLevel(i.GetSceneInteractionLevelHandleId()));

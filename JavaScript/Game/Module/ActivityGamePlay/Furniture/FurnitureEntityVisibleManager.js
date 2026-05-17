@@ -7,13 +7,13 @@ const ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../Manager/ModelManager");
 class FurnitureEntityVisibleManager {
     constructor() {
-        this.sSg = [], this.njg = void 0, this.GrC = !1
+        this.sSg = [], this.njg = void 0, this.XoC = !1
     }
     LockFurnitureEntity() {
-        this.GrC = !0
+        this.XoC = !0
     }
     UnlockFurnitureEntity() {
-        this.GrC = !1
+        this.XoC = !1
     }
     DisabledAllEntities() {
         if (!(0 < this.sSg.length)) {
@@ -40,7 +40,7 @@ class FurnitureEntityVisibleManager {
         }
     }
     EnableAllFurnitureEntity() {
-        if (!this.GrC) {
+        if (!this.XoC) {
             var r = ModelManager_1.ModelManager.CreatureModel.GetAllEntities();
             if (r)
                 for (const o of r) {
@@ -51,7 +51,7 @@ class FurnitureEntityVisibleManager {
     }
     TryEnableFurnitureEntity(r) {
         var e, t;
-        return !(this.GrC || !(r = r.Entity) || r.Active || !(t = r.GetComponent(0)) || (e = t.FurnitureSlotId, t = t.FurnitureId, e <= 0) || t <= 0 || (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(r, !0, "FurnitureAddByAoi"), 0))
+        return !(this.XoC || !(r = r.Entity) || r.Active || !(t = r.GetComponent(0)) || (e = t.FurnitureSlotId, t = t.FurnitureId, e <= 0) || t <= 0 || (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(r, !0, "FurnitureAddByAoi"), 0))
     }
     EnableSpareShopNpcEntity() {
         var r = ModelManager_1.ModelManager.FurnitureModel.cVn,

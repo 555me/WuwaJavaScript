@@ -14,13 +14,13 @@ class WheelTowerRecommendView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.Ea_ = void 0, this.Grf = () => {
             var e = new WheelTowerRecommendTeam_1.WheelTowerRecommendTeam;
-            return e.OnApplyBtnClick = this.w1C, e
-        }, this.w1C = e => {
+            return e.OnApplyBtnClick = this.G_C, e
+        }, this.G_C = e => {
             const o = e.C5n.map(e => {
                 var r = ModelManager_1.ModelManager.RoleModel.GetCorrectMainRoleConfig(e);
                 return r ? r.Id : e
             });
-            ModelManager_1.ModelManager.WheelTowerModel.SelectedRoleList = o, ModelManager_1.ModelManager.WheelTowerModel.SelectedBuff = e.$As[0], e.E8C.forEach((e, r) => {
+            ModelManager_1.ModelManager.WheelTowerModel.SelectedRoleList = o, ModelManager_1.ModelManager.WheelTowerModel.SelectedBuff = e.$As[0], e.sjC.forEach((e, r) => {
                 ModelManager_1.ModelManager.RoleModel.SetRoleSkillBranchGamePlayCache(o[r], e, "WheelTower")
             }), this.CloseMe()
         }
@@ -38,7 +38,7 @@ class WheelTowerRecommendView extends UiViewBase_1.UiViewBase {
             r = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(r).RecommendId,
             e = ModelManager_1.ModelManager.WheelTowerModel.ActivityData.GetLevelRecommendTeam(e, r);
         this.GetText(1)?.SetUIActive(0 === e.length), await this.Ea_.RefreshByDataAsync(e), e.forEach(e => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] BossRush刷新推荐", ["RoleId", e.C5n[0]], ["SkillBranchId", e.E8C[0]])
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] BossRush刷新推荐", ["RoleId", e.C5n[0]], ["SkillBranchId", e.sjC[0]])
         })
     }
 }

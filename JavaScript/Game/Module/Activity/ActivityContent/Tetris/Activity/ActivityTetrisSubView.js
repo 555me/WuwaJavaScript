@@ -16,7 +16,7 @@ class ActivityTetrisSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         super(...arguments), this.CommonInfoPanel = void 0, this.GTg = () => {
             var e;
             ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_ConnectBan") : this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("TetrisSelectLevelView") : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e))
-        }, this.ZIC = e => {
+        }, this.$bC = e => {
             this.Nqe()
         }
     }
@@ -29,10 +29,10 @@ class ActivityTetrisSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTetrisChallengeStateUpdate, this.ZIC)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTetrisChallengeStateUpdate, this.$bC)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTetrisChallengeStateUpdate, this.ZIC)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTetrisChallengeStateUpdate, this.$bC)
     }
     async OnBeforeStartAsync() {
         var e = [];

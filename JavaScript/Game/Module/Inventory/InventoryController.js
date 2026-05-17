@@ -34,10 +34,10 @@ class InventoryController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowTypeChange, this.lEa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, this.Q5e)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(22488, InventoryController.Tci), Net_1.Net.Register(15204, InventoryController.Lci), Net_1.Net.Register(29252, InventoryController.Dci), Net_1.Net.Register(16399, InventoryController.Rci), Net_1.Net.Register(20965, InventoryController.Uci), Net_1.Net.Register(25120, InventoryController.Aci), Net_1.Net.Register(18852, InventoryController.Pci), Net_1.Net.Register(23757, InventoryController.xci), Net_1.Net.Register(26709, InventoryController.wci), Net_1.Net.Register(24601, InventoryController.Bci), Net_1.Net.Register(24489, InventoryController.bci), Net_1.Net.Register(19498, InventoryController.qci), Net_1.Net.Register(20198, InventoryController.WQc)
+        Net_1.Net.Register(24813, InventoryController.Tci), Net_1.Net.Register(26789, InventoryController.Lci), Net_1.Net.Register(20423, InventoryController.Dci), Net_1.Net.Register(25155, InventoryController.Rci), Net_1.Net.Register(24973, InventoryController.Uci), Net_1.Net.Register(27763, InventoryController.Aci), Net_1.Net.Register(22371, InventoryController.Pci), Net_1.Net.Register(17170, InventoryController.xci), Net_1.Net.Register(28197, InventoryController.wci), Net_1.Net.Register(25953, InventoryController.Bci), Net_1.Net.Register(15945, InventoryController.bci), Net_1.Net.Register(27174, InventoryController.qci), Net_1.Net.Register(27971, InventoryController.WQc)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(22488), Net_1.Net.UnRegister(15204), Net_1.Net.UnRegister(29252), Net_1.Net.UnRegister(16399), Net_1.Net.UnRegister(20965), Net_1.Net.UnRegister(25120), Net_1.Net.UnRegister(18852), Net_1.Net.UnRegister(23757), Net_1.Net.UnRegister(26709), Net_1.Net.UnRegister(24601), Net_1.Net.UnRegister(24489), Net_1.Net.UnRegister(19498), Net_1.Net.UnRegister(20198)
+        Net_1.Net.UnRegister(24813), Net_1.Net.UnRegister(26789), Net_1.Net.UnRegister(20423), Net_1.Net.UnRegister(25155), Net_1.Net.UnRegister(24973), Net_1.Net.UnRegister(27763), Net_1.Net.UnRegister(22371), Net_1.Net.UnRegister(17170), Net_1.Net.UnRegister(28197), Net_1.Net.UnRegister(25953), Net_1.Net.UnRegister(15945), Net_1.Net.UnRegister(27174), Net_1.Net.UnRegister(27971)
     }
     static OnAddOpenViewCheckFunction() {
         UiManager_1.UiManager.AddOpenViewCheckFunction("InventoryView", InventoryController.iVe, "InventoryController.CanOpenView")
@@ -52,8 +52,8 @@ class InventoryController extends UiControllerBase_1.UiControllerBase {
                 var n = new Protocol_1.Aki.Protocol.hns;
                 n.b9n = e.GetUniqueId(), n.q9n = o ? 1 : 2, ModelManager_1.ModelManager.InventoryModel.SetCurrentLockItemUniqueId(t);
                 const r = e.GetIsDeprecated();
-                Net_1.Net.Call(15066, n, e => {
-                    e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 21076) : (o ? r ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EchoAbandonToLock") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ItemLockSuccess") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ItemUnlockSuccess"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnItemLock, t, o))
+                Net_1.Net.Call(29074, n, e => {
+                    e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 19115) : (o ? r ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EchoAbandonToLock") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ItemLockSuccess") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ItemUnlockSuccess"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnItemLock, t, o))
                 })
             }
         }
@@ -65,38 +65,39 @@ class InventoryController extends UiControllerBase_1.UiControllerBase {
                 var n = new Protocol_1.Aki.Protocol.jm_;
                 n.b9n = e, n.q9n = t ? 1 : 2;
                 const r = o.GetIsLock();
-                Net_1.Net.Call(22055, n, e => {
-                    e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 25040) : t ? r ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EchoLockToAbandon") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EchoAbandonSuccess") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EchoAbandonRelease")
+                Net_1.Net.Call(29312, n, e => {
+                    e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 20639) : t ? r ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EchoLockToAbandon") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EchoAbandonSuccess") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EchoAbandonRelease")
                 })
             }
         }
     }
-    static RequestItemUse(t, o) {
-        const n = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(t);
-        if (n.SpecialItem) {
-            var e = n.Parameters.get(ItemDefines_1.EItemFunctionType.UseExploreSkill);
+    static RequestItemUse(o, n) {
+        const r = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(o);
+        if (r.SpecialItem) {
+            var e = r.Parameters.get(ItemDefines_1.EItemFunctionType.UseExploreSkill);
             if (e)
-                if ((ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity.GetComponent(45))?.IsSkillInCd(e)) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 17, "特殊道具对应的技能处于CD中", ["skillId", e], ["configId", t]))
+                if ((ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity.GetComponent(45))?.IsSkillInCd(e)) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 17, "特殊道具对应的技能处于CD中", ["skillId", e], ["configId", o]))
         }
-        n.SpecialItem && !SpecialItemController_1.SpecialItemController.AllowReqUseSpecialItem(t) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Inventory", 39, "试图请求使用的特殊道具被禁用", ["configId", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSpecialItemNotAllow)) : ((e = new Protocol_1.Aki.Protocol._ns).L8n = t, e.m9n = o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 37, "5207_客户端请求使用物品:massage", ["massage", e]), Net_1.Net.Call(17046, e, e => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 37, "5208_服务端返回使用道具结果:massage", ["massage", e]), e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 24455) : n.SpecialItem && n && 0 === n.Parameters.size ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSpecialItemUse, t, o) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnItemUse, t, o)
+        r.SpecialItem && !SpecialItemController_1.SpecialItemController.AllowReqUseSpecialItem(o) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Inventory", 39, "试图请求使用的特殊道具被禁用", ["configId", o]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSpecialItemNotAllow)) : ((e = new Protocol_1.Aki.Protocol._ns).L8n = o, e.m9n = n, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 37, "5207_客户端请求使用物品:massage", ["massage", e]), Net_1.Net.Call(22120, e, e => {
+            var t;
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 37, "5208_服务端返回使用道具结果:massage", ["massage", e]), e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 29496) : r.SpecialItem && r && 0 === r.Parameters.size ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSpecialItemUse, o, n) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnItemUse, o, n), 0 < (e = Array.from(r.Parameters.entries())).length && ([e, t] = e[0], ItemUseLogic_1.ItemUseLogic.ParametersItemUse(o, n, e, t)))
         }))
     }
     static NormalItemRequest() {
         var e = new Protocol_1.Aki.Protocol.gns;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 37, "NormalItemRequest 获取所有普通道具请求"), Net_1.Net.Call(17067, Protocol_1.Aki.Protocol.gns.create(e), this.Gci)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 37, "NormalItemRequest 获取所有普通道具请求"), Net_1.Net.Call(16394, Protocol_1.Aki.Protocol.gns.create(e), this.Gci)
     }
     static ValidTimeItemRequest() {
         var e = new Protocol_1.Aki.Protocol.qns;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 37, "ValidTimeItemRequest 获取所有特殊限时道具请求"), Net_1.Net.Call(22746, Protocol_1.Aki.Protocol.gns.create(e), this.Nci)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 37, "ValidTimeItemRequest 获取所有特殊限时道具请求"), Net_1.Net.Call(25013, Protocol_1.Aki.Protocol.gns.create(e), this.Nci)
     }
     static WeaponItemRequest() {
         var e = new Protocol_1.Aki.Protocol.Sns;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 37, "WeaponItemRequest 获取所有武器道具请求"), Net_1.Net.Call(21432, Protocol_1.Aki.Protocol.Sns.create(e), this.Oci)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 37, "WeaponItemRequest 获取所有武器道具请求"), Net_1.Net.Call(21063, Protocol_1.Aki.Protocol.Sns.create(e), this.Oci)
     }
     static PhantomItemRequest() {
         var e = new Protocol_1.Aki.Protocol.Tns;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 37, "PhantomItemRequest 获取所有幻象道具请求"), Net_1.Net.Call(26267, Protocol_1.Aki.Protocol.Tns.create(e), this.kci)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 37, "PhantomItemRequest 获取所有幻象道具请求"), Net_1.Net.Call(22064, Protocol_1.Aki.Protocol.Tns.create(e), this.kci)
     }
     static InitCalabashSkinItemData(e) {
         var t = ModelManager_1.ModelManager.InventoryModel;
@@ -118,17 +119,17 @@ class InventoryController extends UiControllerBase_1.UiControllerBase {
         for (const o of e) t.NewOrnamentItemData(o), t.TryAddNewCommonItem(o), t.TryAddRedDotCommonItem(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCommonItemCountAnyChange, o, 1);
         t.SaveNewCommonItemConfigIdList(), t.SaveRedDotCommonItemConfigIdList(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotRefreshItemData)
     }
-    static i1C() {
+    static c_C() {
         return ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataList().filter(e => e.GetIsDeprecated()).length
     }
-    static r1C() {
+    static d_C() {
         return ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataList().length
     }
     static CheckAndShowPhantomTips() {
         var e, t;
-        return !this.YgC && !UiManager_1.UiManager.IsViewOpen("PhantomSmartDiscardPopupView") && !ControllerHolder_1.ControllerHolder.ConfirmBoxController.CheckIsConfirmBoxOpen() && (e = this.i1C(), t = this.r1C(), e >= ConfigManager_1.ConfigManager.InventoryConfig.GetPhantomFusionThreshold() ? (this.o1C(e), !0) : t >= ConfigManager_1.ConfigManager.InventoryConfig.GetPhantomDiscardThreshold() && (this.n1C(t), !0))
+        return !this.SpC && !UiManager_1.UiManager.IsViewOpen("PhantomSmartDiscardPopupView") && !ControllerHolder_1.ControllerHolder.ConfirmBoxController.CheckIsConfirmBoxOpen() && (e = this.c_C(), t = this.d_C(), e >= ConfigManager_1.ConfigManager.InventoryConfig.GetPhantomFusionThreshold() ? (this.m_C(e), !0) : t >= ConfigManager_1.ConfigManager.InventoryConfig.GetPhantomDiscardThreshold() && (this.f_C(t), !0))
     }
-    static o1C(e) {
+    static m_C(e) {
         var t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(456);
         const o = new LogReportDefine_1.PhantomDiscardPlanRecycleReport;
         o.i_type = 0, t.FunctionMap.set(1, () => {
@@ -136,10 +137,10 @@ class InventoryController extends UiControllerBase_1.UiControllerBase {
         }), t.FunctionMap.set(2, () => {
             o.i_operation = 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o), ControllerHolder_1.ControllerHolder.CalabashController.JumpToCalabashRootView("VisionRecoveryTabView")
         }), t.SetTextArgs(e.toString()), t.HasToggle = !0, t.ToggleTextKey = "ConfirmBox_363_Desc", t.SetToggleFunction(e => {
-            this.YgC = e
+            this.SpC = e
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)
     }
-    static n1C(e) {
+    static f_C(e) {
         var t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(457);
         const o = new LogReportDefine_1.PhantomDiscardPlanRecycleReport;
         o.i_type = 1, t.FunctionMap.set(1, () => {
@@ -150,17 +151,17 @@ class InventoryController extends UiControllerBase_1.UiControllerBase {
                 UiManager_1.UiManager.IsViewOpen("PhantomManageView") ? o = UiManager_1.UiManager.GetViewByName("PhantomManageView") : UiManager_1.UiManager.IsViewOpen("InventoryView") && (o = UiManager_1.UiManager.GetViewByName("InventoryView")), o && o.AddChildViewById(t)
             })
         }), t.SetTextArgs(e.toString()), t.HasToggle = !0, t.ToggleTextKey = "ConfirmBox_363_Desc", t.SetToggleFunction(e => {
-            this.YgC = e
+            this.SpC = e
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)
     }
     static async ShowPhantomDiscardFusionTip(e) {
-        if (this.H0C) return !!await ControllerHolder_1.ControllerHolder.InventoryController.PhantomFuncValueBatchRequest(e, Protocol_1.Aki.Protocol.Fxu.Proto_Disuse) && (ControllerHolder_1.ControllerHolder.CalabashController.JumpToCalabashRootView("VisionRecoveryTabView"), !0);
+        if (this.pSC) return !!await ControllerHolder_1.ControllerHolder.InventoryController.PhantomFuncValueBatchRequest(e, Protocol_1.Aki.Protocol.Fxu.Proto_Disuse) && (ControllerHolder_1.ControllerHolder.CalabashController.JumpToCalabashRootView("VisionRecoveryTabView"), !0);
         const t = new CustomPromise_1.CustomPromise;
         var o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(474);
         let n = !1;
         return o.FunctionMap.set(2, () => {
             ControllerHolder_1.ControllerHolder.InventoryController.PhantomFuncValueBatchRequest(e, Protocol_1.Aki.Protocol.Fxu.Proto_Disuse).then(e => {
-                t.SetResult(e), this.H0C = n, ControllerHolder_1.ControllerHolder.CalabashController.JumpToCalabashRootView("VisionRecoveryTabView")
+                t.SetResult(e), this.pSC = n, ControllerHolder_1.ControllerHolder.CalabashController.JumpToCalabashRootView("VisionRecoveryTabView")
             })
         }), o.HasToggle = !0, o.ToggleTextKey = "ConfirmBox_363_Desc", o.SetToggleFunction(e => {
             n = e
@@ -176,24 +177,24 @@ class InventoryController extends UiControllerBase_1.UiControllerBase {
     }
     static ItemDestructPreviewRequest(l) {
         var e = new Protocol_1.Aki.Protocol.sns;
-        e.O9n = l, Net_1.Net.Call(25226, e, e => {
+        e.O9n = l, Net_1.Net.Call(20864, e, e => {
             if (e)
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18807);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20579);
                 else {
                     var t = [];
-                    for (const _ of l) {
+                    for (const a of l) {
                         var o = [{
-                            IncId: _.b9n,
-                            ItemId: _.L8n
-                        }, _.m9n];
+                            IncId: a.b9n,
+                            ItemId: a.L8n
+                        }, a.m9n];
                         t.push(o)
                     }
                     var n = [];
-                    for (const a of Object.keys(e._vs)) {
+                    for (const _ of Object.keys(e._vs)) {
                         var r = [{
                             IncId: 0,
-                            ItemId: Number.parseInt(a)
-                        }, e._vs[a]];
+                            ItemId: Number.parseInt(_)
+                        }, e._vs[_]];
                         n.push(r)
                     }
                     n.sort((e, t) => e[0].ItemId - t[0].ItemId);
@@ -207,39 +208,73 @@ class InventoryController extends UiControllerBase_1.UiControllerBase {
     }
     static ItemDestructRequest(t) {
         var e = new Protocol_1.Aki.Protocol.ons;
-        e.O9n = t, Net_1.Net.Call(21583, e, e => {
-            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 15506) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 37, "执行道具销毁成功", ["ItemList", t]))
+        e.O9n = t, Net_1.Net.Call(17139, e, e => {
+            e && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 22509) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 37, "执行道具销毁成功", ["ItemList", t]))
         })
     }
     static InvalidItemRemoveRequest() {
         var e;
-        this.Fci || (this.Fci = !0, e = new Protocol_1.Aki.Protocol.wns, Net_1.Net.Call(24670, e, e => {
-            this.Fci = !1, e && e.zws && UiManager_1.UiManager.IsViewOpen("InventoryView") && this.InvalidItemCheckRequest()
+        this.Fci || (this.Fci = !0, e = new Protocol_1.Aki.Protocol.wns, Net_1.Net.Call(25735, e, e => {
+            this.Fci = !1, e && (e.zws || e._Mp) && UiManager_1.UiManager.IsViewOpen("InventoryView") && this.InvalidItemCheckRequest()
         }))
     }
     static InvalidItemCheckRequest() {
         var e = new Protocol_1.Aki.Protocol.bns;
-        Net_1.Net.Call(24423, e, e => {
-            if (e && 0 !== e.Zws.length) {
-                var t = new Map;
-                for (const l of e.Zws) {
-                    var o = t.get(l.L8n) ?? 0;
-                    t.set(l.L8n, o + l.m9n)
-                }
-                var n, r, i = [];
-                for ([n, r] of t.entries()) {
-                    var _ = [{
-                        IncId: 0,
-                        ItemId: n
-                    }, r];
-                    i.push(_)
-                }
-                i.sort((e, t) => e[0].ItemId - t[0].ItemId);
-                var a = new Map;
-                for (const s of i) a.set(s[0].ItemId, s[1]);
-                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.NotifyInvalidItem, a)
-            }
+        Net_1.Net.Call(25103, e, e => {
+            e && (this.Sxp(e), this.Mxp(e))
         })
+    }
+    static Mxp(e) {
+        if (0 !== e.uMp.length) {
+            var t = new Map,
+                o = new Map;
+            for (const c of e.uMp) {
+                var n = t.get(c.L8n) ?? 0;
+                t.set(c.L8n, n + c.n9n);
+                for (const I of c.cMp) {
+                    var r = o.get(I.L8n) ?? 0;
+                    o.set(I.L8n, r + I.n9n)
+                }
+            }
+            var i, a, _, l, s = [],
+                v = [];
+            for ([i, a] of t.entries()) {
+                var m = [{
+                    IncId: 0,
+                    ItemId: i
+                }, a];
+                s.push(m)
+            }
+            for ([_, l] of o.entries()) {
+                var f = [{
+                    IncId: 0,
+                    ItemId: _
+                }, l];
+                v.push(f)
+            }
+            s.sort((e, t) => e[0].ItemId - t[0].ItemId), v.sort((e, t) => e[0].ItemId - t[0].ItemId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.NotifyExpireConvertItem, s, v)
+        }
+    }
+    static Sxp(e) {
+        if (0 !== e.Zws.length) {
+            var t = new Map;
+            for (const l of e.Zws) {
+                var o = t.get(l.L8n) ?? 0;
+                t.set(l.L8n, o + l.m9n)
+            }
+            var n, r, i = [];
+            for ([n, r] of t.entries()) {
+                var a = [{
+                    IncId: 0,
+                    ItemId: n
+                }, r];
+                i.push(a)
+            }
+            i.sort((e, t) => e[0].ItemId - t[0].ItemId);
+            var _ = new Map;
+            for (const s of i) _.set(s[0].ItemId, s[1]);
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.NotifyInvalidItem, _)
+        }
     }
     static TryUseItem(e, t = 1) {
         for (const o of InventoryController.Vci)
@@ -251,9 +286,9 @@ class InventoryController extends UiControllerBase_1.UiControllerBase {
     }
     static async PhantomFuncValueBatchRequest(e, t) {
         var o = new Protocol_1.Aki.Protocol.Rxu,
-            o = (o.b9n = e, o.q9n = t, await Net_1.Net.CallAsync(28570, o));
+            o = (o.b9n = e, o.q9n = t, await Net_1.Net.CallAsync(18356, o));
         if (!o) return !1;
-        if (o.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs) return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.G9n, 27655), !1;
+        if (o.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs) return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.G9n, 16345), !1;
         let n = 0;
         t === Protocol_1.Aki.Protocol.Fxu.Z6n ? n = 1 : t === Protocol_1.Aki.Protocol.Fxu.Proto_Disuse && (n = 2);
         for (const i of e) {
@@ -264,16 +299,16 @@ class InventoryController extends UiControllerBase_1.UiControllerBase {
     }
     static async RequestPhBaPlanBatchOper(e, t) {
         if (0 !== e.length || 0 !== t.length) {
-            var o = new Protocol_1.Aki.Protocol.f8C,
-                n = (0 < e.length && ((n = new Protocol_1.Aki.Protocol.v8C).q9n = Protocol_1.Aki.Protocol.Fxu.Z6n, n.b9n = e, o.p8C.push(n)), 0 < t.length && ((n = new Protocol_1.Aki.Protocol.v8C).q9n = Protocol_1.Aki.Protocol.Fxu.Proto_Disuse, n.b9n = t, o.p8C.push(n)), await Net_1.Net.CallAsync(15823, o));
+            var o = new Protocol_1.Aki.Protocol.ZHC,
+                n = (0 < e.length && ((n = new Protocol_1.Aki.Protocol.ijC).q9n = Protocol_1.Aki.Protocol.Fxu.Z6n, n.b9n = e, o.tjC.push(n)), 0 < t.length && ((n = new Protocol_1.Aki.Protocol.ijC).q9n = Protocol_1.Aki.Protocol.Fxu.Proto_Disuse, n.b9n = t, o.tjC.push(n)), await Net_1.Net.CallAsync(26401, o));
             if (!n) return !1;
-            if (n.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs) return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(n.G9n, 25727), !1;
-            for (const _ of e) {
-                var r = ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(_);
+            if (n.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs) return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(n.G9n, 18607), !1;
+            for (const a of e) {
+                var r = ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(a);
                 r && r.SetFunctionValue(1)
             }
-            for (const a of t) {
-                var i = ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(a);
+            for (const _ of t) {
+                var i = ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(_);
                 i && i.SetFunctionValue(2)
             }
             0 < e.length && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnItemFuncValueBatchChange, e), 0 < t.length && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnItemFuncValueBatchChange, t)
@@ -282,19 +317,19 @@ class InventoryController extends UiControllerBase_1.UiControllerBase {
     }
     static PhantomManageConfigRequest(t) {
         var e = new Protocol_1.Aki.Protocol.Exu;
-        Net_1.Net.Call(26596, e, e => {
+        Net_1.Net.Call(17121, e, e => {
             e && (ModelManager_1.ModelManager.InventoryModel.InitPhantomManageConfig(e), t) && t()
         })
     }
     static async PhantomManageConfigRequestAsync() {
         var e = new Protocol_1.Aki.Protocol.Exu,
-            e = await Net_1.Net.CallAsync(26596, e);
+            e = await Net_1.Net.CallAsync(17121, e);
         e && ModelManager_1.ModelManager.InventoryModel.InitPhantomManageConfig(e)
     }
     static async PhantomSettingBatchUpdateRequestAsync(e) {
         var t = new Protocol_1.Aki.Protocol.JJu,
-            t = (t.eZu = e, await Net_1.Net.CallAsync(24264, t));
-        return !!t && (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 24638), !1) : (ModelManager_1.ModelManager.InventoryModel.CoverAllPhantomManageConfig(e), !0))
+            t = (t.eZu = e, await Net_1.Net.CallAsync(21942, t));
+        return !!t && (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 23541), !1) : (ModelManager_1.ModelManager.InventoryModel.CoverAllPhantomManageConfig(e), !0))
     }
     static OpenManageConfigView() {
         var e;
@@ -336,9 +371,9 @@ exports.InventoryController = InventoryController, (_a = InventoryController).Q5
             n = !e.Aws;
         for (const l of t) {
             var r, i = l.s5n,
-                _ = l.m9n,
-                a = o.GetCommonItemData(i);
-            a && (r = a.GetCount(), a.SetCount(_), r < _ && n ? o.TryAddRedDotCommonItem(i) : o.RemoveRedDotCommonItem(i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCommonItemCountRefresh, l, _, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCommonItemCountAnyChange, i, _), o.IsNewCommonItem(i)) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGetNewItem, i)
+                a = l.m9n,
+                _ = o.GetCommonItemData(i);
+            _ && (r = _.GetCount(), _.SetCount(a), r < a && n ? o.TryAddRedDotCommonItem(i) : o.RemoveRedDotCommonItem(i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCommonItemCountRefresh, l, a, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCommonItemCountAnyChange, i, a), o.IsNewCommonItem(i)) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGetNewItem, i)
         }
         n && ItemHintController_1.ItemHintController.AddCommonItemList(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddCommonItemList, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotRefreshItemData)
     }
@@ -366,9 +401,9 @@ exports.InventoryController = InventoryController, (_a = InventoryController).Q5
             r = e.x9n !== GACHA_REASON;
         for (const l of t) {
             var i = l.s5n,
-                _ = l.m9n,
-                a = Number(MathUtils_1.MathUtils.LongToBigInt(l.Xws));
-            o.NewCommonItemData(i, _, 0, a), n ? (o.TryAddNewCommonItem(i), o.TryAddRedDotCommonItem(i)) : o.RemoveRedDotCommonItem(i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddCommonItem, l, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCommonItemCountAnyChange, i, _)
+                a = l.m9n,
+                _ = Number(MathUtils_1.MathUtils.LongToBigInt(l.Xws));
+            o.NewCommonItemData(i, a, 0, _), n ? (o.TryAddNewCommonItem(i), o.TryAddRedDotCommonItem(i)) : o.RemoveRedDotCommonItem(i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddCommonItem, l, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCommonItemCountAnyChange, i, a)
         }
         n && r && ItemHintController_1.ItemHintController.AddCommonItemList(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddCommonItemList, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddCommonItemNotify, t), o.SaveNewCommonItemConfigIdList(), o.SaveRedDotCommonItemConfigIdList(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotRefreshItemData)
     }
@@ -389,11 +424,11 @@ exports.InventoryController = InventoryController, (_a = InventoryController).Q5
     e = e.O9n;
     if (e && 0 !== e.length) {
         var t = ModelManager_1.ModelManager.InventoryModel;
-        for (const _ of e) {
-            var o = _.s5n,
-                n = _.m9n,
-                r = _.b9n,
-                i = Number(MathUtils_1.MathUtils.LongToBigInt(_.Xws)),
+        for (const a of e) {
+            var o = a.s5n,
+                n = a.m9n,
+                r = a.b9n,
+                i = Number(MathUtils_1.MathUtils.LongToBigInt(a.Xws)),
                 r = t.GetCommonItemData(o, r);
             r && (r.SetCount(n), r.SetEndTime(i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCommonItemCountAnyChange, o, n), ModelManager_1.ModelManager.InventoryModel.IsNewCommonItem(o)) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGetNewItem, o)
         }
@@ -420,11 +455,11 @@ exports.InventoryController = InventoryController, (_a = InventoryController).Q5
     e = e.O9n;
     if (e && 0 !== e.length) {
         var t = ModelManager_1.ModelManager.InventoryModel;
-        for (const _ of e) {
-            var o = _.s5n,
-                n = _.m9n,
-                r = _.b9n,
-                i = Number(MathUtils_1.MathUtils.LongToBigInt(_.Xws));
+        for (const a of e) {
+            var o = a.s5n,
+                n = a.m9n,
+                r = a.b9n,
+                i = Number(MathUtils_1.MathUtils.LongToBigInt(a.Xws));
             t.NewCommonItemData(o, n, r, i), t.TryAddNewCommonItem(o), t.TryAddRedDotCommonItem(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCommonItemCountAnyChange, o, n)
         }
         ItemHintController_1.ItemHintController.AddCommonItemList(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddCommonItemList, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddCommonItemNotify, e), t.SaveNewCommonItemConfigIdList(), t.SaveRedDotCommonItemConfigIdList(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotRefreshItemData)
@@ -448,11 +483,11 @@ exports.InventoryController = InventoryController, (_a = InventoryController).Q5
         o = e.Uws;
     if (o && 0 !== o.length) {
         var n = e.x9n !== GACHA_REASON;
-        for (const a of o) {
-            var r = a.s5n,
-                i = a.b9n,
-                _ = a.Vws;
-            t.NewWeaponItemData(r, i, _), t.TryAddNewAttributeItem(i), t.TryAddRedDotAttributeItem(i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddWeaponItem, a, e.wws, n)
+        for (const _ of o) {
+            var r = _.s5n,
+                i = _.b9n,
+                a = _.Vws;
+            t.NewWeaponItemData(r, i, a), t.TryAddNewAttributeItem(i), t.TryAddRedDotAttributeItem(i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddWeaponItem, _, e.wws, n)
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddWeaponItemList, o, e.wws, n), t.SaveNewAttributeItemUniqueIdList(), t.SaveRedDotAttributeItemUniqueIdList(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotRefreshItemData)
     }
@@ -466,11 +501,11 @@ exports.InventoryController = InventoryController, (_a = InventoryController).Q5
         o = (t && ModelManager_1.ModelManager.PhantomBattleModel.SetUnlockSkinList(t), ModelManager_1.ModelManager.InventoryModel),
         t = (o.ClearPhantomItemData(), e.qws);
     if (t && 0 !== t.length) {
-        for (const _ of t) {
-            var n = _.s5n,
-                r = _.b9n,
-                i = _.Vws;
-            o.NewPhantomItemData(n, r, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnResponsePhantomItem, _)
+        for (const a of t) {
+            var n = a.s5n,
+                r = a.b9n,
+                i = a.Vws;
+            o.NewPhantomItemData(n, r, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnResponsePhantomItem, a)
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEquipPhantomItem, e)
     }
@@ -479,11 +514,11 @@ exports.InventoryController = InventoryController, (_a = InventoryController).Q5
     const t = e.qws;
     if (t && 0 !== t.length) {
         var o = ModelManager_1.ModelManager.InventoryModel;
-        for (const _ of t) {
-            var n = _.s5n,
-                r = _.b9n,
-                i = _.Vws;
-            o.NewPhantomItemData(n, r, i), o.TryAddNewAttributeItem(r), o.TryAddRedDotAttributeItem(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddPhantomItem, _)
+        for (const a of t) {
+            var n = a.s5n,
+                r = a.b9n,
+                i = a.Vws;
+            o.NewPhantomItemData(n, r, i), o.TryAddNewAttributeItem(r), o.TryAddRedDotAttributeItem(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddPhantomItem, a)
         }
         e.x9n === VISION_CATCH_REASON ? TimerSystem_1.GameplayTimerSystem.Delay(() => {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddPhantomItemList, t, !0)
@@ -502,9 +537,9 @@ exports.InventoryController = InventoryController, (_a = InventoryController).Q5
     Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 37, "ItemPkgOpenNotify 背包开启列表通知", ["notify", e]), ModelManager_1.ModelManager.InventoryModel.SetInventoryTabOpenIdList(e.Jws)
 }, InventoryController.WQc = e => {
     Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 37, "ItemPkgFullNotify 背包已满通知", ["Type", e.OQc])
-}, InventoryController.iVe = e => ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PhantomFormationEnterInventoryTip"), !1) : ModelManager_1.ModelManager.FunctionModel.IsOpen(10002), InventoryController.YgC = !1, InventoryController.H0C = !1, InventoryController.QQc = !0, InventoryController.Fci = !1, InventoryController.Vci = [ItemUseLogic_1.ItemUseLogic.TryUseOrnamentItem, ItemUseLogic_1.ItemUseLogic.TryUseVisionRefineItem, ItemUseLogic_1.ItemUseLogic.TryUseVisionRefineSubItem, ItemUseLogic_1.ItemUseLogic.TryUseUiPlayItem, ItemUseLogic_1.ItemUseLogic.TryUseBuffItem, ItemUseLogic_1.ItemUseLogic.TryUsePowerItem, ItemUseLogic_1.ItemUseLogic.TryUseTotalTopUpRolePickItem, ItemUseLogic_1.ItemUseLogic.TryUseGiftItem, ItemUseLogic_1.ItemUseLogic.TryUseMonthCardItem, ItemUseLogic_1.ItemUseLogic.TryUseBattlePassItem, ItemUseLogic_1.ItemUseLogic.TryUseBirthdayItem, ItemUseLogic_1.ItemUseLogic.TryUseBrochureItem, ItemUseLogic_1.ItemUseLogic.TryUseBuffEquipItem, ItemUseLogic_1.ItemUseLogic.TryUsePayShopCouponItem, ItemUseLogic_1.ItemUseLogic.TryUseStudentCardItem, ItemUseLogic_1.ItemUseLogic.TryUseParameterItem, ItemUseLogic_1.ItemUseLogic.TryUseShipTowerItem], InventoryController.PhantomManageConfigUpdateRequest = async (e, t) => {
+}, InventoryController.iVe = e => ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PhantomFormationEnterInventoryTip"), !1) : ModelManager_1.ModelManager.FunctionModel.IsOpen(10002), InventoryController.SpC = !1, InventoryController.pSC = !1, InventoryController.QQc = !0, InventoryController.Fci = !1, InventoryController.Vci = [ItemUseLogic_1.ItemUseLogic.TryUseOrnamentItem, ItemUseLogic_1.ItemUseLogic.TryUseVisionRefineItem, ItemUseLogic_1.ItemUseLogic.TryUseVisionRefineSubItem, ItemUseLogic_1.ItemUseLogic.TryUseUiPlayItem, ItemUseLogic_1.ItemUseLogic.TryUseBuffItem, ItemUseLogic_1.ItemUseLogic.TryUsePowerItem, ItemUseLogic_1.ItemUseLogic.TryUseTotalTopUpRolePickItem, ItemUseLogic_1.ItemUseLogic.TryUseGiftItem, ItemUseLogic_1.ItemUseLogic.TryUseMonthCardItem, ItemUseLogic_1.ItemUseLogic.TryUseBattlePassItem, ItemUseLogic_1.ItemUseLogic.TryUseBirthdayItem, ItemUseLogic_1.ItemUseLogic.TryUseBrochureItem, ItemUseLogic_1.ItemUseLogic.TryUseBuffEquipItem, ItemUseLogic_1.ItemUseLogic.TryUsePayShopCouponItem, ItemUseLogic_1.ItemUseLogic.TryUseStudentCardItem, ItemUseLogic_1.ItemUseLogic.TryUseParameterItem, ItemUseLogic_1.ItemUseLogic.TryUseShipTowerItem], InventoryController.PhantomManageConfigUpdateRequest = async (e, t) => {
     var o = new Protocol_1.Aki.Protocol.Txu,
-        t = (o.Pxu = e, o.Axu = t, await Net_1.Net.CallAsync(27087, o));
-    return t ? (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 27887) : ModelManager_1.ModelManager.InventoryModel.UpdatePhantomManageConfig(e, t), t.Q4n) : Protocol_1.Aki.Protocol.Q4n.Proto_UnKnownError
+        t = (o.Pxu = e, o.Axu = t, await Net_1.Net.CallAsync(28831, o));
+    return t ? (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 19933) : ModelManager_1.ModelManager.InventoryModel.UpdatePhantomManageConfig(e, t), t.Q4n) : Protocol_1.Aki.Protocol.Q4n.Proto_UnKnownError
 };
 //# sourceMappingURL=InventoryController.js.map

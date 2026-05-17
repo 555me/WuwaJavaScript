@@ -31,31 +31,31 @@ class CharacterSplineMoveTask extends SplineMoveTaskBase_1.SplineMoveTaskBase {
     OnStartTask() {
         switch (super.OnStartTask(), this.SplineData.Type) {
             case IComponent_1.ESplineType.Patrol:
-                this.Iep();
+                this.Zhp();
                 break;
             case IComponent_1.ESplineType.ContinuesVariableSpeedMovement:
-                this.Tep()
+                this.elp()
         }
     }
     OnEndTask(e) {
         switch (super.OnEndTask(e), this.SplineData.Type) {
             case IComponent_1.ESplineType.Patrol:
-                this.Rep();
+                this.tlp();
                 break;
             case IComponent_1.ESplineType.ContinuesVariableSpeedMovement:
-                this.Lep()
+                this.ilp()
         }
         this.B7?.(e)
     }
-    Iep() {
+    Zhp() {
         var e, t = this.EntityHandle.Entity.GetComponent(52);
         t?.IsAiDriver && (e = this.EntityHandle.Entity.GetComponent(1), Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 7, "当前实体正在由AI行为树驱动，请检查需求设计是否合理（沿着样条移动）", ["PbDataId", this.EntityHandle.PbDataId], ["Name", e.Owner.GetName()]), t.DisableAi("LevelEventMoveWithSpline")), this.EntityHandle.Entity.GetComponent(0)?.IsNpc() && this.gLe?.NpcFollow ? (this.EntityHandle.Entity.GetComponent(202)?.PauseAi("StartMoveWithSpline"), EventSystem_1.EventSystem.EmitWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.StartMoveWithSpline, this.gLe, this.RCl, e => {
             this.EndTask(e)
-        })) : this.gLe?.MoveOnWallConfig ? (e = this.EntityHandle.Entity.GetComponent(334)) ? ((t = Vector_1.Vector.Create()).FromConfigVector(this.gLe?.MoveOnWallConfig.WallDetectDir), Rotator_1.Rotator.Create(t.Y, t.Z, t.X).Vector(t), e.EnterSplineClimb(this.Spline, t, e => {
+        })) : this.gLe?.MoveOnWallConfig ? (e = this.EntityHandle.Entity.GetComponent(335)) ? ((t = Vector_1.Vector.Create()).FromConfigVector(this.gLe?.MoveOnWallConfig.WallDetectDir), Rotator_1.Rotator.Create(t.Y, t.Z, t.X).Vector(t), e.EnterSplineClimb(this.Spline, t, e => {
             this.EndTask(e)
         })) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 82, "[CharacterSplineMoveTask] 样条跑墙失败，无SplineClimbComponent"), this.EndTask(!1)) : (this.LCl(), this.ODe())
     }
-    Rep() {
+    tlp() {
         var e, t, i = this.EntityHandle.Entity.GetComponent(3);
         i?.Actor.CapsuleComponent.SetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.PawnPlayer, 2), this.gLe?.CheckClimb && this.EntityHandle?.Entity?.Valid && EventSystem_1.EventSystem.HasWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.xsa) && EventSystem_1.EventSystem.RemoveWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.xsa), i?.ClearInput(), "Player" === this.gLe?.MoveTarget.Type && (i = this.EntityHandle.Entity.GetComponent(50), e = this.EntityHandle.Entity.GetComponent(113), i && (i.StopMove(!1), t = e?.MoveState, i.ResetMaxSpeed(t)), this.gLe?.CheckClimb && (i = this.EntityHandle.Entity.GetComponent(38)) && e && e.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && i.KickWallExit(), (t = this.EntityHandle.Entity.GetComponent(69))?.ClearMoveVectorCache(), t?.SetActive(!0)), this.EntityHandle.Entity.GetComponent(50).IsSpecialMove = !1, this.EntityHandle.Entity.GetComponent(0)?.IsNpc() && this.gLe?.NpcFollow && this.EntityHandle.Entity.GetComponent(202)?.ResumeAi("StartMoveWithSpline"), this.EntityHandle.Entity.GetComponent(52)?.EnableAi("LevelEventMoveWithSpline")
     }
@@ -131,8 +131,8 @@ class CharacterSplineMoveTask extends SplineMoveTaskBase_1.SplineMoveTaskBase {
                 return CharacterUnifiedStateTypes_1.ECharPositionState.Ground
         }
     }
-    Tep() {
-        "Entity" !== this.gLe?.MoveTarget.Type || this.gLe?.MoveTarget.MoveDriveMode?.Type !== IAction_1.ESplineMoveDriveMode.PositionDriven ? this.EndTask(!1) : this.bep(this.EntityHandle.Entity, {
+    elp() {
+        "Entity" !== this.gLe?.MoveTarget.Type || this.gLe?.MoveTarget.MoveDriveMode?.Type !== IAction_1.ESplineMoveDriveMode.PositionDriven ? this.EndTask(!1) : this.rlp(this.EntityHandle.Entity, {
             SplineId: this.gLe.SplineEntityId,
             ForceToFirstPoint: !!this.gLe?.IsForceToFirstPoint,
             StartFromNearest: !0,
@@ -142,13 +142,13 @@ class CharacterSplineMoveTask extends SplineMoveTaskBase_1.SplineMoveTaskBase {
             }
         })
     }
-    bep(e, t) {
+    rlp(e, t) {
         const i = ControllerHolder_1.ControllerHolder.VehiclePathMoveController.CreateMoveTaskFromSplineId(e, t.SplineId);
         var r;
         i?.IsValid() && (i.NeedSync = t.NeedSync ?? !0, i.SimulateRotation = t.SimulateRotation ?? !0, i.FixedPitch = t.FixedPitch ?? !1, i.KeepForward = t.KeepForward ?? !1, i.EnableDynamicGravity(!!t.DynamicGravity), i.OnMoveEndHandle = t.OnMoveEndHandle, r = t.StartFromNearest ? ControllerHolder_1.ControllerHolder.VehiclePathMoveController.FindNearestNextPoint(e, i.CurveInfo.SplineCurve) : 0, i.JumpToPoint(r), !t.ForceToFirstPoint && (i.GetTransformAtSplineIndex(r, CharacterSplineMoveTask.Lih), r = i.CurveInfo.SplineConfig?.TransitionSpeed || i.CurveInfo.SplineCurve.GetSplineLength() / i.CurveInfo.TotalTime, (e = ControllerHolder_1.ControllerHolder.VehiclePathMoveController.CreateMoveToTask(e, CharacterSplineMoveTask.Lih, r))?.IsValid()) ? (e.CurveInfo.SplineId = -t.SplineId, e.NeedSync = t.NeedSync ?? !0, e.SimulateRotation &&= t.SimulateRotation ?? !0, e.OnMoveEndHandle = e => {
             e ? (ControllerHolder_1.ControllerHolder.VehiclePathMoveController.AddSplineMoveTask(i), t.OnArriveStartPointHandle?.(e)) : t.OnMoveEndHandle?.(!1)
         }, ControllerHolder_1.ControllerHolder.VehiclePathMoveController.AddSplineMoveTask(e)) : ControllerHolder_1.ControllerHolder.VehiclePathMoveController.AddSplineMoveTask(i))
     }
-    Lep() {}
+    ilp() {}
 }(exports.CharacterSplineMoveTask = CharacterSplineMoveTask).Gco = Rotator_1.Rotator.Create(), CharacterSplineMoveTask.jye = Vector_1.Vector.Create(), CharacterSplineMoveTask.RTe = Vector_1.Vector.Create(), CharacterSplineMoveTask.Lih = Transform_1.Transform.Create();
 //# sourceMappingURL=CharacterSplineMoveTask.js.map

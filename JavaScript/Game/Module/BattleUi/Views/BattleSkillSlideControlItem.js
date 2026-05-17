@@ -29,10 +29,10 @@ class BattleSkillSlideControlItem extends UiPanelBase_1.UiPanelBase {
     OnBeforeShow() {
         super.OnBeforeShow();
         var e = ModelManager_1.ModelManager.BattleUiModel.SlideControlData;
-        this.RootItem.SetAnchorOffset(e.Position.ToUeVector2D()), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(18, [7, 9], !1), this.Eah.StopTweenAnim(2), this.Eah.PlayTweenAnim(1)
+        this.RootItem.SetAnchorOffset(e.Position.ToUeVector2D()), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(19, [7, 9], !1), this.Eah.StopTweenAnim(2), this.Eah.PlayTweenAnim(1)
     }
     OnBeforeHide() {
-        super.OnBeforeHide(), this.Srt(void 0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(18, [7, 9], !0), this.Eah.StopTweenAnim(1), this.Eah.PlayTweenAnim(2)
+        super.OnBeforeHide(), this.Srt(void 0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(19, [7, 9], !0), this.Eah.StopTweenAnim(1), this.Eah.PlayTweenAnim(2)
     }
     SetComponentActive(e) {
         this.TargetActive === e && !this.UOt || (this.TargetActive = e, this.InAsyncLoading()) || (this.UOt = !1, this.SetActive(e))

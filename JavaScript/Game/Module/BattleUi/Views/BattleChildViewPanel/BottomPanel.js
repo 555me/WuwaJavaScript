@@ -23,7 +23,7 @@ const UE = require("ue"),
     BattleChildViewPanel_1 = require("./BattleChildViewPanel");
 class BottomPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     constructor() {
-        super(...arguments), this.lJe = void 0, this._Je = void 0, this.uJe = void 0, this.cJe = void 0, this.m4u = void 0, this.DF_ = void 0, this.n$1 = void 0, this.QnC = void 0, this.oQd = void 0, this.Pdm = void 0, this.s$1 = !1, this.XnC = !1, this.hWd = () => {
+        super(...arguments), this.lJe = void 0, this._Je = void 0, this.uJe = void 0, this.cJe = void 0, this.m4u = void 0, this.DF_ = void 0, this.n$1 = void 0, this.oaC = void 0, this.oQd = void 0, this.Pdm = void 0, this.s$1 = !1, this.naC = !1, this.hWd = () => {
             var e = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData();
             this.f4u(e)
         }, this.mJe = e => {
@@ -47,11 +47,11 @@ class BottomPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         }, this.Zpe = e => {
             ModelManager_1.ModelManager.MoraleBattleModel?.IsMoraleActive() && this.a$1(e);
             var t = ModelManager_1.ModelManager.FlagChallengeBattleModel?.IsFlagChallengeBattleActive();
-            t && this.YnC(e)
+            t && this.saC(e)
         }, this.h$1 = e => {
             e ? ControllerHolder_1.ControllerHolder.FormationDataController.GlobalIsInFight && this.a$1(!0) : this.a$1(!1)
-        }, this.JnC = e => {
-            e ? ControllerHolder_1.ControllerHolder.FormationDataController.GlobalIsInFight && this.YnC(!0) : this.YnC(!1)
+        }, this.aaC = e => {
+            e ? ControllerHolder_1.ControllerHolder.FormationDataController.GlobalIsInFight && this.saC(!0) : this.saC(!1)
         }
     }
     OnRegisterComponent() {
@@ -108,10 +108,10 @@ class BottomPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon() && (e = this.GetItem(6), this.oQd = await this.NewDynamicChildViewByResourceId(e, "UiItem_HonamiStoryMainBar", HonamiStoryView_1.HonamiStoryView), this.oQd.ShowBattleVisibleChildView(), ModelManager_1.ModelManager.FunctionModel.IsOpen(10105) || (this.Pdm = await this.NewDynamicChildViewByResourceId(e, "UiItem_HonamiStoryMainQuestBar", HonamiStoryMainQuestView_1.HonamiStoryMainQuestView), this.Pdm.ShowBattleVisibleChildView()))
     }
     AddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiCurRoleDataChangedNextTick, this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiEnergyBarVisible, this.klu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiRemoveRoleData, this.zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnBuffAddUITexture, this.AQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnServerAttributeChange, this.dJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnConcertoResponseOpen, this.mJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DriveFishingShipStateChanged, this.Gd_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMoraleActiveChanged, this.h$1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeDungeonActiveChanged, this.JnC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SeamlessTravelUIRefresh, this.hWd)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiCurRoleDataChangedNextTick, this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiEnergyBarVisible, this.klu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiRemoveRoleData, this.zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnBuffAddUITexture, this.AQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnServerAttributeChange, this.dJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnConcertoResponseOpen, this.mJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DriveFishingShipStateChanged, this.Gd_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMoraleActiveChanged, this.h$1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeDungeonActiveChanged, this.aaC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SeamlessTravelUIRefresh, this.hWd)
     }
     RemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiCurRoleDataChangedNextTick, this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiEnergyBarVisible, this.klu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiRemoveRoleData, this.zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnServerAttributeChange, this.dJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnBuffAddUITexture, this.AQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnConcertoResponseOpen, this.mJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DriveFishingShipStateChanged, this.Gd_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMoraleActiveChanged, this.h$1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeDungeonActiveChanged, this.JnC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SeamlessTravelUIRefresh, this.hWd)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiCurRoleDataChangedNextTick, this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiEnergyBarVisible, this.klu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiRemoveRoleData, this.zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnServerAttributeChange, this.dJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnBuffAddUITexture, this.AQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnConcertoResponseOpen, this.mJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DriveFishingShipStateChanged, this.Gd_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMoraleActiveChanged, this.h$1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeDungeonActiveChanged, this.aaC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SeamlessTravelUIRefresh, this.hWd)
     }
     BF_(e, t) {
         this.lJe?.SetVisible(e, t), this.uJe?.SetVisible(e, t), this._Je?.SetVisible(e, t), this.cJe?.SetVisible(e, t), this.m4u?.SetVisible(e, t)
@@ -131,14 +131,14 @@ class BottomPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     GetGuideUiItemAndUiItemForShowEx(e) {
         return e && !(e.length <= 0) && "MoraleTempExp" === e[0] && (e = this.n$1?.GetRootItem()) ? [e, e] : void 0
     }
-    async znC() {
+    async haC() {
         var e;
-        this.QnC || this.XnC || (e = this.GetItem(6), this.XnC = !0, this.QnC = await this.NewDynamicChildViewByResourceId(e, "UiItem_FlagChallengeFightBar", FlagChallengeTempExpView_1.FlagChallengeTempExpView), this.XnC = !1)
+        this.oaC || this.naC || (e = this.GetItem(6), this.naC = !0, this.oaC = await this.NewDynamicChildViewByResourceId(e, "UiItem_FlagChallengeFightBar", FlagChallengeTempExpView_1.FlagChallengeTempExpView), this.naC = !1)
     }
-    YnC(e) {
-        e ? this.QnC ? this.QnC?.ShowBattleVisibleChildView() : this.znC().then(() => {
-            ModelManager_1.ModelManager.FlagChallengeBattleModel?.IsFlagChallengeBattleActive() && ControllerHolder_1.ControllerHolder.FormationDataController.GlobalIsInFight && this.QnC?.ShowBattleVisibleChildView()
-        }) : this.QnC?.HideBattleVisibleChildView()
+    saC(e) {
+        e ? this.oaC ? this.oaC?.ShowBattleVisibleChildView() : this.haC().then(() => {
+            ModelManager_1.ModelManager.FlagChallengeBattleModel?.IsFlagChallengeBattleActive() && ControllerHolder_1.ControllerHolder.FormationDataController.GlobalIsInFight && this.oaC?.ShowBattleVisibleChildView()
+        }) : this.oaC?.HideBattleVisibleChildView()
     }
 }(exports.BottomPanel = BottomPanel).vJe = Stats_1.Stat.Create("[BattleView]BottomPanelTick"), BottomPanel.kQe = Stats_1.Stat.Create("[ChangeRole]BottomPanel");
 //# sourceMappingURL=BottomPanel.js.map

@@ -13,8 +13,8 @@ const UE = require("ue"),
     TerisDefine_1 = require("../TerisDefine");
 class TetrisLevelDetailGridView extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Rbg = void 0, this.aui = !1, this.pfC = () => {
-            this.rpC(), this.Oqe()
+        super(...arguments), this.Rbg = void 0, this.aui = !1, this.HpC = () => {
+            this.DSC(), this.Oqe()
         }, this.Lbg = e => {
             this.Rbg && ActivityTetrisController_1.ActivityTetrisController.GetTetrisData() && (UiManager_1.UiManager.GetViewByName("TetrisLevelDetailView").ChangeDifficultyIndex(this.Rbg.Mode), 1 === e) && this.SetClickRedDotState()
         }
@@ -34,18 +34,18 @@ class TetrisLevelDetailGridView extends GridProxyAbstract_1.GridProxyAbstract {
         this.AddEventListener()
     }
     AddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTetrisChallengeStateUpdate, this.pfC)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTetrisChallengeStateUpdate, this.HpC)
     }
     RemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTetrisChallengeStateUpdate, this.pfC)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTetrisChallengeStateUpdate, this.HpC)
     }
     Refresh(e, t, i) {
-        this.Rbg = e, this.mGe(), this.rpC()
+        this.Rbg = e, this.mGe(), this.DSC()
     }
     GetChallengeDifficulty() {
         if (this.Rbg) return this.Rbg.Mode
     }
-    rpC() {
+    DSC() {
         var e, t = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData();
         t && this.Rbg && (e = t.CheckPreChallengeComplete(this.Rbg.Id), t = t.CheckChallengeComplete(this.Rbg.Id), this.GetItem(2)?.SetUIActive(!e), this.GetItem(4)?.SetUIActive(t))
     }

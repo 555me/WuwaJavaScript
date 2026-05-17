@@ -20,12 +20,18 @@ const Log_1 = require("../../../Core/Common/Log"),
     FloroRanchStageFsm_1 = require("./FSM/Stage/FloroRanchStageFsm");
 class FloroRanchGamePlayModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.ActivityId = 0, this.SubInstanceId = 0, this.Races = [], this.SkillId = 0, this.IsOver = !1, this.CurStage = 0, this.RemindDay = 0, this.StageTarget = 0, this.StageDayCount = 0, this.TotalDayCount = 0, this.EnableToyCount = 0, this.F7c = 0, this.C_u = !1, this.IsEndlessMode = !1, this.CoinData = new FloroRanchCurrencyData_1.FloroRanchCurrencyData(1), this.DiamondData = new FloroRanchCurrencyData_1.FloroRanchCurrencyData(2), this.ZOu = 0, this.ShowEntityDebugInfo = !0, this.p_u = [], this.v_u = [], this.y_u = [], this.DungeonEntity = void 0, this.RoleEntity = void 0, this.N9o = new Map, this.sCu = [], this.P2i = [], this.S_u = void 0, this.bAu = [], this.ActionInfoList = [], this.NeedReStart = !1, this.NeedSettle = !1, this.IsPause = !1, this.IsExit = !1, this.$Ge = (t, i) => {
+        super(...arguments), this.ActivityId = 0, this.SubInstanceId = 0, this.Races = [], this.SkillId = 0, this.Wbp = void 0, this.IsOver = !1, this.CurStage = 0, this.RemindDay = 0, this.StageTarget = 0, this.StageDayCount = 0, this.TotalDayCount = 0, this.EnableToyCount = 0, this.F7c = 0, this.C_u = !1, this.IsEndlessMode = !1, this.CoinData = new FloroRanchCurrencyData_1.FloroRanchCurrencyData(1), this.DiamondData = new FloroRanchCurrencyData_1.FloroRanchCurrencyData(2), this.ZOu = 0, this.ShowEntityDebugInfo = !0, this.p_u = [], this.v_u = [], this.y_u = [], this.DungeonEntity = void 0, this.RoleEntity = void 0, this.N9o = new Map, this.sCu = [], this.P2i = [], this.S_u = void 0, this.bAu = [], this.ActionInfoList = [], this.NeedReStart = !1, this.NeedSettle = !1, this.IsPause = !1, this.IsExit = !1, this.$Ge = (t, i) => {
             var e = this.bAu.length;
             0 < e && this.bAu[e - 1] === i && this.bAu.pop()
         }, this.FloroRanchTimerSystem = new TimerSystem_1.TimerSystemInstance, this.TDe = void 0, this.s1t = 1, this.LQu = !1, this.J_ = t => {
             this.IsPause || this.FloroRanchTimerSystem.Tick(t * this.s1t)
         }
+    }
+    SetCurrentActivityData(t) {
+        this.Wbp = t
+    }
+    GetCurrentActivityData() {
+        return this.Wbp || Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "FloroRanch获取当前活动数据失败：当前活动数据为空"), this.Wbp
     }
     OnInit() {
         return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge), !0
@@ -33,8 +39,8 @@ class FloroRanchGamePlayModel extends ModelBase_1.ModelBase {
     OnClear() {
         return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), !0
     }
-    InitGame(t, i, e, s) {
-        this.ActivityId = t, this.Races = i, this.SkillId = e, this.IsOver = s
+    InitGame(t, i, e, o) {
+        this.ActivityId = t, this.Races = i, this.SkillId = e, this.IsOver = o
     }
     EnterGame(t) {
         ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_ConnectBan") : this.C_u ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanch进入游戏失败：游戏已经开始") : (this.InitData(t.Zru), this.RefreshDailyTaskData(t.vlu), this.EVu(), this.InitStateMachine(), this.ChangeState(1))
@@ -69,7 +75,7 @@ class FloroRanchGamePlayModel extends ModelBase_1.ModelBase {
         else Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanch恢复游戏失败：游戏未开始")
     }
     ExitGame(t) {
-        this.C_u ? ((this.NeedSettle = t) || ModelManager_1.ModelManager.FloroRanchModel.GetActivityData().SetSavedStage(this.CurStage), this.IsExit = !0, this.ChangeState(5)) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanch退出游戏失败：游戏未开始")
+        this.C_u ? ((this.NeedSettle = t) || this.Wbp?.SetSavedStage(this.CurStage), this.IsExit = !0, this.ChangeState(5)) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanch退出游戏失败：游戏未开始")
     }
     ReStartGame() {
         this.C_u ? (this.NeedReStart = !0, this.IsExit = !0, this.ChangeState(5)) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanch退出游戏失败：游戏未开始")
@@ -144,10 +150,10 @@ class FloroRanchGamePlayModel extends ModelBase_1.ModelBase {
     OnCurrencyChange(t, i) {
         this.CoinData.SetAmount(t), this.DiamondData.SetAmount(i), this.GetGamePlayView().RefreshCurrencyInfo()
     }
-    OpenAndRecordView(s, t, o) {
-        UiManager_1.UiManager.OpenView(s, t, (t, i) => {
+    OpenAndRecordView(o, t, s) {
+        UiManager_1.UiManager.OpenView(o, t, (t, i) => {
             var e;
-            t ? (t = this.GetGamePlayView(), e = UiManager_1.UiManager.GetView(i), t.AddChild(e), this.bAu.push(i), o?.()) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanch打开界面失败", ["viewName", s])
+            t ? (t = this.GetGamePlayView(), e = UiManager_1.UiManager.GetView(i), t.AddChild(e), this.bAu.push(i), s?.()) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanch打开界面失败", ["viewName", o])
         })
     }
     ShowRecordView() {
@@ -181,7 +187,7 @@ class FloroRanchGamePlayModel extends ModelBase_1.ModelBase {
         }
     }
     ClearData() {
-        this.C_u = !1, this.ActivityId = 0, this.SubInstanceId = 0, this.Races.length = 0, this.SkillId = 0, this.CurStage = 0, this.RemindDay = 0, this.p_u.length = 0, this.v_u.length = 0, this.y_u.length = 0, this.DungeonEntity = void 0, this.RoleEntity = void 0, this.P2i.length = 0, this.S_u = void 0, this.IsPause = !1, this.bAu.length = 0, this.F7c = 0, this.sCu.length = 0, this.ZOu = 0, this.NeedReStart = !1, this.IsExit = !1, this.ActionInfoList.length = 0, this.N9o.clear()
+        this.C_u = !1, this.ActivityId = 0, this.SubInstanceId = 0, this.Races.length = 0, this.SkillId = 0, this.CurStage = 0, this.RemindDay = 0, this.p_u.length = 0, this.v_u.length = 0, this.y_u.length = 0, this.DungeonEntity = void 0, this.RoleEntity = void 0, this.P2i.length = 0, this.S_u = void 0, this.IsPause = !1, this.bAu.length = 0, this.F7c = 0, this.sCu.length = 0, this.ZOu = 0, this.NeedReStart = !1, this.IsExit = !1, this.Wbp = void 0, this.ActionInfoList.length = 0, this.N9o.clear()
     }
     RefreshDailyTaskData(t) {
         this.P2i = t
@@ -232,8 +238,8 @@ class FloroRanchGamePlayModel extends ModelBase_1.ModelBase {
             default:
                 Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "RemoveEntityByType失败：EntityType错误", ["type", t])
         }
-        var s = -1 !== e;
-        return s || Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "RemoveEntityByType失败：实体不存在", ["entityId", i.EntityId]), s
+        var o = -1 !== e;
+        return o || Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "RemoveEntityByType失败：实体不存在", ["entityId", i.EntityId]), o
     }
     GetShowCardEntityList() {
         var t = [];
@@ -288,21 +294,21 @@ class FloroRanchGamePlayModel extends ModelBase_1.ModelBase {
         this.sCu.length = 0;
         for (const t of this.N9o.values()) this.sCu.push(t);
         this.sCu.sort((t, i) => {
-            var e, s, o = t.CheckGetComponent(0),
+            var e, o, s = t.CheckGetComponent(0),
                 h = i.CheckGetComponent(0);
-            return h.Income !== o.Income ? h.Income - o.Income : o.IsValid !== (e = h.IsValid) ? e ? 1 : -1 : (e = FloroRanchDefine_1.entityTypePriority[o.EntityType] ?? 0, (s = FloroRanchDefine_1.entityTypePriority[h.EntityType] ?? 0) !== e ? e - s : (e = t.GetRace()) !== (s = i.GetRace()) ? e - s : (e = t.GetRarity()) !== (s = i.GetRarity()) ? s - e : o.EntityId - h.EntityId)
+            return h.Income !== s.Income ? h.Income - s.Income : s.IsValid !== (e = h.IsValid) ? e ? 1 : -1 : (e = FloroRanchDefine_1.entityTypePriority[s.EntityType] ?? 0, (o = FloroRanchDefine_1.entityTypePriority[h.EntityType] ?? 0) !== e ? e - o : (e = t.GetRace()) !== (o = i.GetRace()) ? e - o : (e = t.GetRarity()) !== (o = i.GetRarity()) ? o - e : s.EntityId - h.EntityId)
         })
     }
-    GetLastIncomeEntityList(e, t, s) {
+    GetLastIncomeEntityList(e, t, o) {
         let i = this.sCu,
-            o = (i = i.filter(t => {
+            s = (i = i.filter(t => {
                 var i = t.EntityType;
-                return !(!this.CheckEntityTypeIsVisible(i) || (t = t.GetPoint(), !s && -1 === t)) && (e.FilterTypeId < 0 || e.FilterTypeId === i)
+                return !(!this.CheckEntityTypeIsVisible(i) || (t = t.GetPoint(), !o && -1 === t)) && (e.FilterTypeId < 0 || e.FilterTypeId === i)
             })).map((t, i) => ({
                 EntityData: t,
                 Rank: i + 1
             }));
-        return o = t ? o : o.slice().reverse()
+        return s = t ? s : s.slice().reverse()
     }
     GetLastDayIncome() {
         return this.F7c

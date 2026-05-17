@@ -289,7 +289,7 @@ class PhotoSaveView extends UiViewBase_1.UiViewBase {
             r = (this.KWi = this.fKi(r), UE.BlueprintPathsLibrary.ProjectUserDir()),
             r = r + this.KWi,
             r = ScreenShotManager_1.ScreenShotManager.PrepareTakeScreenshot(r, o[0], o[1], o[2], o[3], e);
-        r && (r.OnTakeScreenshotCapturedDelegate.Add(t), i && r.OnIOSPhotoLibraryAuthorizationCompletedDelegate.Add(i), h && r.OnTakeScreenshotCompressedDelegate.Add(h), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "开始截图", ["isSaveFile", e]), r.TakeScreenshot())
+        r && (r.OnTakeScreenshotCapturedDelegate.Add(t), i && r.OnIOSPhotoLibraryAuthorizationCompletedDelegate.Add(i), h && r.OnTakeScreenshotCompressedDelegate.Add(h), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "开始截图", ["isSaveFile", e]), o = (LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotographSetupOption) ?? new Map).get(8) ?? 1, r.TakeScreenshotHighRes(o))
     }
     oKi() {
         PhotographController_1.PhotographController.CheckIfInEntityCamera() ? (UiManager_1.UiManager.CloseView("PhotoSaveView"), PhotographController_1.PhotographController.ClosePhotograph(!0)) : UiManager_1.UiManager.CloseView("PhotoSaveView")

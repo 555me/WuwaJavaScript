@@ -20,7 +20,7 @@ class CoopMapTaskSubConditionData2 extends CoopSubConditionDataBase_1.CoopSubCon
         return this.IsTask4Done
     }
     RefreshData(o) {
-        this.IsTask4Done = o.ECC
+        this.IsTask4Done = o.XvC
     }
 }
 exports.CoopMapTaskSubConditionData2 = CoopMapTaskSubConditionData2;

@@ -14,8 +14,8 @@ const UE = require("ue"),
     awardPanelEnd = 3;
 class AnniversaryCelebrationAwardSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.ActivityTimePointRewardData = void 0, this.TVC = [], this.wNe = e => {
-            this.ActivityBaseData.Id === e && (this.RVC(), this.Nda())
+        super(...arguments), this.ActivityTimePointRewardData = void 0, this.MWC = [], this.wNe = e => {
+            this.ActivityBaseData.Id === e && (this.EWC(), this.Nda())
         }
     }
     OnRegisterComponent() {
@@ -36,7 +36,7 @@ class AnniversaryCelebrationAwardSubView extends ActivitySubViewBase_1.ActivityS
         var t = [];
         for (let e = awardPanelBegin; e <= awardPanelEnd; e++) {
             var i = new AwardPanel_1.AwardPanel;
-            this.TVC.push(i), t.push(i.CreateThenShowByActorAsync(this.GetItem(e).GetOwner()))
+            this.MWC.push(i), t.push(i.CreateThenShowByActorAsync(this.GetItem(e).GetOwner()))
         }
         await Promise.all(t)
     }
@@ -49,25 +49,25 @@ class AnniversaryCelebrationAwardSubView extends ActivitySubViewBase_1.ActivityS
     OnStart() {
         this.GetText(4).SetText(this.ActivityBaseData.GetTitle());
         var e = CelebrationUtils_1.CelebrationUtils.GetActivityLogo();
-        this.SetTextureByPath(e, this.GetTexture(6)), this.gxl(), this.RVC(), this.Nda(), this.ActivityTimePointRewardData.SaveClickRedDotState()
+        this.SetTextureByPath(e, this.GetTexture(6)), this.gxl(), this.EWC(), this.Nda(), this.ActivityTimePointRewardData.SaveClickRedDotState()
     }
-    RVC() {
+    EWC() {
         var t = this.ActivityTimePointRewardData.GetRewardDataList();
-        for (let e = 0; e < this.TVC.length; e++) {
-            var i = this.TVC[e],
+        for (let e = 0; e < this.MWC.length; e++) {
+            var i = this.MWC[e],
                 r = t[e];
             i.SetActivityId(this.ActivityTimePointRewardData.Id), i.Refresh(r)
         }
     }
-    LVC(e) {
+    IWC(e) {
         return 0 === e ? AnniversaryCelebrationDefine_1.RECEIVE_TIPS_A : AnniversaryCelebrationDefine_1.RECEIVE_TIPS_B
     }
     Nda() {
         var t = this.ActivityTimePointRewardData.GetRewardDataList();
-        for (let e = 0; e < this.TVC.length; e++) {
-            var i = this.TVC[e],
+        for (let e = 0; e < this.MWC.length; e++) {
+            var i = this.MWC[e],
                 r = t[e];
-            i.RefreshState(r, this.LVC(e))
+            i.RefreshState(r, this.IWC(e))
         }
     }
     gxl() {

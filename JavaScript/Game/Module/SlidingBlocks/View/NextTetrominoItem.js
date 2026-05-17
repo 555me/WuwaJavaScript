@@ -10,7 +10,7 @@ const UE = require("ue"),
     PreviewMinoItem_1 = require("./PreviewMinoItem");
 class NextTetrominoItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.KWC = void 0, this.q_p = void 0, this.QWC = []
+        super(...arguments), this.sZC = void 0, this.oIp = void 0, this.aZC = []
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -21,23 +21,23 @@ class NextTetrominoItem extends UiPanelBase_1.UiPanelBase {
     async OnBeforeStartAsync() {
         var e = this.GetItem(1),
             i = new PreviewMinoItem_1.PreviewMinoItem;
-        await i.CreateByActorAsync(e.GetOwner()), this.QWC.push(i)
+        await i.CreateByActorAsync(e.GetOwner()), this.aZC.push(i)
     }
     OnTick(e) {
         var i = ModelManager_1.ModelManager.SlidingBlocksModel.GameData;
-        !i.CurSpawnTetrominoList || i.CurSpawnTetrominoListIndex >= i.CurSpawnTetrominoList.length || (i = i.CurSpawnTetrominoList[i.CurSpawnTetrominoListIndex], this.KWC !== i.Type && (this.KWC = i.Type, this.q_p = i.Board.BoardSize.X, this.XWC(i)))
+        !i.CurSpawnTetrominoList || i.CurSpawnTetrominoListIndex >= i.CurSpawnTetrominoList.length || (i = i.CurSpawnTetrominoList[i.CurSpawnTetrominoListIndex], this.sZC !== i.Type && (this.sZC = i.Type, this.oIp = i.Board.BoardSize.X, this.hZC(i)))
     }
-    async XWC(e) {
+    async hZC(e) {
         var i = [];
-        for (const t of this.QWC) i.push(t.EndShow());
+        for (const t of this.aZC) i.push(t.EndShow());
         await Promise.all(i), SlidingBlocksUtil_1.SlidingBlocksUtil.FillMinoMapByGridConfig(e.Board.Grids, e.Board.BoardSize.X, (e, i, t) => {
-            this.YWC(e, i, t)
+            this.lZC(e, i, t)
         })
     }
-    async YWC(e, i, t) {
-        let r = this.QWC.find(e => e.IsUse);
+    async lZC(e, i, t) {
+        let r = this.aZC.find(e => e.IsUse);
         var s;
-        r || (r = new PreviewMinoItem_1.PreviewMinoItem, s = this.GetItem(1), s = LguiUtil_1.LguiUtil.CopyItem(s, s.GetParentAsUIItem()), await r.CreateByActorAsync(s.GetOwner()), this.QWC.push(r)), await r.StartShow(this.q_p, e, i, t)
+        r || (r = new PreviewMinoItem_1.PreviewMinoItem, s = this.GetItem(1), s = LguiUtil_1.LguiUtil.CopyItem(s, s.GetParentAsUIItem()), await r.CreateByActorAsync(s.GetOwner()), this.aZC.push(r)), await r.StartShow(this.oIp, e, i, t)
     }
 }
 exports.NextTetrominoItem = NextTetrominoItem;

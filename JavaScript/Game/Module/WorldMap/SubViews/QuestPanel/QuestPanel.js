@@ -63,10 +63,9 @@ class QuestPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayoutA
         var e = ModelManager_1.ModelManager.QuestNewModel,
             t = e.GetQuest(this.FRe),
             i = e.GetQuestName(this.FRe),
-            r = this.u2o?.InstanceDungeonId ?? 0,
-            s = (ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(r))?.RelatedQuestId ?? 0,
-            s = s ? e.GetQuestConfig(s) : void 0;
-        121850004 === this.FRe && 1570 === r && s ? (this.GetText(1).ShowTextNew(s.TidName), this.GetText(4).ShowTextNew(s.TidDesc)) : t && i ? (this.GetText(1).SetText(i), this.GetText(4).SetText(e.GetQuestDetails(this.FRe))) : s ? (this.GetText(1).ShowTextNew(s.TidName), this.GetText(4).ShowTextNew(s.TidDesc)) : (this.GetText(1).SetText(e.GetQuestNameFromConfig(this.FRe)), this.GetText(4).SetText(e.GetQuestDetailsFromConfig(this.FRe))), 0 === this.Z2o ? this.eFo.SetUiActive(!1) : (this.eFo.SetUiActive(!0), this.oFo(this.FRe, this.Z2o), this.rso())
+            r = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(this.u2o?.InstanceDungeonId ?? 0),
+            r = r?.RelatedQuestId ? e.GetQuestConfig(r.RelatedQuestId) : void 0;
+        t && i ? (this.GetText(1).SetText(i), this.GetText(4).SetText(e.GetQuestDetails(this.FRe))) : r ? (this.GetText(1).ShowTextNew(r.TidName), this.GetText(4).ShowTextNew(r.TidDesc)) : (this.GetText(1).SetText(e.GetQuestNameFromConfig(this.FRe)), this.GetText(4).SetText(e.GetQuestDetailsFromConfig(this.FRe))), 0 === this.Z2o ? this.eFo.SetUiActive(!1) : (this.eFo.SetUiActive(!0), this.oFo(this.FRe, this.Z2o), this.rso())
     }
     oFo(e, t) {
         var e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);

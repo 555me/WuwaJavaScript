@@ -14,7 +14,7 @@ class SpringManorMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy {
         await Promise.all([this.Apg(), this.Dpg(), this.Upg()])
     }
     async Apg() {
-        this.MainHudPanel = await this.CreateChildPanel("UiView_Spring26Hud", this.View.GetContentPanel(), SpringManorMainHudPanel_1.SpringManorMainHudPanel, !0, !0, 44)
+        this.MainHudPanel = await this.CreateChildPanel("UiView_Spring26Hud", this.View.GetContentPanel(), SpringManorMainHudPanel_1.SpringManorMainHudPanel, !0, !0, 45)
     }
     async Dpg() {
         !Info_1.Info.IsInTouch() || this.MobileSkillPanel || await this.nXc()
@@ -23,10 +23,10 @@ class SpringManorMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy {
         Info_1.Info.IsInTouch() || this.DesktopSkillPanel || await this.sXc()
     }
     async nXc() {
-        this.MobileSkillPanel = await this.CreateChildPanel("UiItem_Spring26HudBtn", this.View.GetContentPanel(), SpringManorSkillPanel_1.SpringManorSkillPanel, !0, !0, 36)
+        this.MobileSkillPanel = await this.CreateChildPanel("UiItem_Spring26HudBtn", this.View.GetContentPanel(), SpringManorSkillPanel_1.SpringManorSkillPanel, !0, !0, 37)
     }
     async sXc() {
-        this.DesktopSkillPanel = await this.CreateChildPanel("UiItem_Spring26HudBtn", this.View.GetContentPanel(), SpringManorSkillPanel_1.SpringManorSkillPanel, !0, !0, 35)
+        this.DesktopSkillPanel = await this.CreateChildPanel("UiItem_Spring26HudBtn", this.View.GetContentPanel(), SpringManorSkillPanel_1.SpringManorSkillPanel, !0, !0, 36)
     }
 }
 exports.SpringManorMainViewProxy = SpringManorMainViewProxy;

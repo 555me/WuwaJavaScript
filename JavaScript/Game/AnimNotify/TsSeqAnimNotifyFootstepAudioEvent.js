@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 });
 const UE = require("ue"),
+    TsAnimNotifyBase_1 = require("./TsAnimNotifyBase"),
     AudioSystem_1 = require("../../Core/Audio/AudioSystem"),
     Log_1 = require("../../Core/Common/Log"),
     QueryTypeDefine_1 = require("../../Core/Define/QueryTypeDefine"),
@@ -13,11 +14,13 @@ const UE = require("ue"),
     AudioUtils_1 = require("../Utils/AudioUtils"),
     MATERIAL_ID_WAT = 6,
     MATERIAL_ID_SHR = 14;
-class TsSeqAnimNotifyFootstepAudioEvent extends UE.KuroAnimNotify {
+class TsSeqAnimNotifyFootstepAudioEvent extends TsAnimNotifyBase_1.default {
     constructor() {
         super(...arguments), this.Variant = 0, this.FootstepEvent = void 0, this.FootTraceElement = void 0, this.FootstepVariantMap = UE.NewMap(UE.BuiltinInt, UE.BuiltinString)
     }
-    Constructor() {}
+    Constructor() {
+        super.Constructor()
+    }
     K2_Notify(e, t) {
         if (!e) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 45, "不存在的MeshComp", ["AnimNotify", this.GetName()]), !1;
         if (e.bHiddenInGame) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 45, "隐藏的MeshComp", ["AnimNotify", this.GetName()]), !1;

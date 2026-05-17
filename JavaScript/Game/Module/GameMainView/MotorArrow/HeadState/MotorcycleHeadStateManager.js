@@ -13,7 +13,7 @@ const UE = require("ue"),
     NEXT_BUFF_DURATION = 500;
 class MotorcycleHeadStateManager {
     constructor() {
-        this.rlt = new Map, this.aWg = void 0, this.yhC = 0, this.MotorcycleBattleBuff = void 0, this.MotorcycleBattleBuffUp = void 0, this.WaitToShowBattleBuff = []
+        this.rlt = new Map, this.aWg = void 0, this.PlC = 0, this.MotorcycleBattleBuff = void 0, this.MotorcycleBattleBuffUp = void 0, this.WaitToShowBattleBuff = []
     }
     Init() {
         var t = CommonParamById_1.configCommonParamById.GetStringConfig("MotorArrowDropHeadScaleCurvePath");
@@ -30,7 +30,7 @@ class MotorcycleHeadStateManager {
         this.MotorcycleBattleBuff = this.MotorcycleBattleBuffUp, this.MotorcycleBattleBuffUp = t
     }
     E9g(t) {
-        return !(Time_1.Time.WorldTime < this.yhC || (this.MotorcycleBattleBuff?.IsFree ? (this.MotorcycleBattleBuff.UpdateBuffInfo(t), this.MotorcycleBattleBuff.SetActive(!0), this.yhC = Time_1.Time.WorldTime + NEXT_BUFF_DURATION, 0) : !this.MotorcycleBattleBuffUp?.IsFree || (this.MotorcycleBattleBuffUp.UpdateBuffInfo(t), this.MotorcycleBattleBuffUp.SetActive(!0), this.MotorcycleBattleBuff.SetUp(), this.M9g(), this.yhC = Time_1.Time.WorldTime + NEXT_BUFF_DURATION, 0)))
+        return !(Time_1.Time.WorldTime < this.PlC || (this.MotorcycleBattleBuff?.IsFree ? (this.MotorcycleBattleBuff.UpdateBuffInfo(t), this.MotorcycleBattleBuff.SetActive(!0), this.PlC = Time_1.Time.WorldTime + NEXT_BUFF_DURATION, 0) : !this.MotorcycleBattleBuffUp?.IsFree || (this.MotorcycleBattleBuffUp.UpdateBuffInfo(t), this.MotorcycleBattleBuffUp.SetActive(!0), this.MotorcycleBattleBuff.SetUp(), this.M9g(), this.PlC = Time_1.Time.WorldTime + NEXT_BUFF_DURATION, 0)))
     }
     CreateMotorcycleBuffItem(t) {
         this.MotorcycleBattleBuff || (this.MotorcycleBattleBuff = new MotorcycleBuffItem_1.MotorcycleBattleBuff, this.MotorcycleBattleBuff.CreateHeadStateView(UiLayer_1.UiLayer.WorldSpaceUiRootItem, t), this.MotorcycleBattleBuffUp = new MotorcycleBuffItem_1.MotorcycleBattleBuff, this.MotorcycleBattleBuffUp.CreateHeadStateView(UiLayer_1.UiLayer.WorldSpaceUiRootItem, t)), this.E9g(t) || this.WaitToShowBattleBuff.push(t)

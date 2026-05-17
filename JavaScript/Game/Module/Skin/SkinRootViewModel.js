@@ -15,7 +15,7 @@ class SkinRootViewModel extends SkinViewModelBase_1.ViewModelBase {
             ["RoleSkinTabView", 146],
             ["CalabashSkinTabView", CalabashSkinDefine_1.CALABASH_SKIN_HELP_ID],
             ["RoleOrnamentTabView", RoleOrnamentDefine_1.ORANMENT_HELP_ID]
-        ]), this.TsUiSceneRoleActor = void 0, this.qk1 = new UiCameraInputComponent_1.UiCameraInputComponent, this.r2C = void 0, this.m3c = !1, this.DataMap.set(0, void 0), this.DataMap.set(1, !0), this.DataMap.set(2, !0), this.DataMap.set(3, !0), this.DataMap.set(4, void 0), this.DataMap.set(5, void 0)
+        ]), this.TsUiSceneRoleActor = void 0, this.qk1 = new UiCameraInputComponent_1.UiCameraInputComponent, this.RFC = void 0, this.m3c = !1, this.DataMap.set(0, void 0), this.DataMap.set(1, !0), this.DataMap.set(2, !0), this.DataMap.set(3, !0), this.DataMap.set(4, void 0), this.DataMap.set(5, void 0)
     }
     get ViewData() {
         return this.O9m
@@ -111,11 +111,11 @@ class SkinRootViewModel extends SkinViewModelBase_1.ViewModelBase {
         if ("RoleOrnamentTabView" === e) return this.RoleId
     }
     SetTabViewParam(e) {
-        this.r2C = e
+        this.RFC = e
     }
     GetTabViewParam() {
-        var e = this.r2C;
-        return this.r2C = void 0, e
+        var e = this.RFC;
+        return this.RFC = void 0, e
     }
     TryShowRoleSystemRoleActor() {
         var e;

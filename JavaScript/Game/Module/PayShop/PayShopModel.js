@@ -21,7 +21,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     DEFAULTTAB = 1;
 class PayShopModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.m2d = new Map, this.DFi = new Map, this.uFi = new Map, this.f2d = new Array, this.g2d = new Map, this.UFi = "", this.AFi = 0, this.PFi = !1, this.xFi = new Array, this.BusinessCompliance = !1, this.L4a = (e, t) => e.GetGoodsData().GetSortValue() !== t.GetGoodsData().GetSortValue() ? e.GetGoodsData().GetSortValue() - t.GetGoodsData().GetSortValue() : e.GetGoodsId() - t.GetGoodsId(), this.A4a = (e, t) => e.GetItemData().Quality !== t.GetItemData().Quality ? t.GetItemData().Quality - e.GetItemData().Quality : e.GetGoodsData().GetSortValue() !== t.GetGoodsData().GetSortValue() ? e.GetGoodsData().GetSortValue() - t.GetGoodsData().GetSortValue() : e.GetGoodsId() - t.GetGoodsId(), this.Qjs = (e, t) => {
+        super(...arguments), this.m2d = new Map, this.DFi = new Map, this.uFi = new Map, this.f2d = new Array, this.g2d = new Map, this.UFi = "", this.AFi = 0, this.PFi = !1, this.xFi = new Array, this.BusinessCompliance = !1, this.RechargeInsufficientDeficit = 0, this.RechargeInsufficientTargetPayItemId = 0, this.L4a = (e, t) => e.GetGoodsData().GetSortValue() !== t.GetGoodsData().GetSortValue() ? e.GetGoodsData().GetSortValue() - t.GetGoodsData().GetSortValue() : e.GetGoodsId() - t.GetGoodsId(), this.A4a = (e, t) => e.GetItemData().Quality !== t.GetItemData().Quality ? t.GetItemData().Quality - e.GetItemData().Quality : e.GetGoodsData().GetSortValue() !== t.GetGoodsData().GetSortValue() ? e.GetGoodsData().GetSortValue() - t.GetGoodsData().GetSortValue() : e.GetGoodsId() - t.GetGoodsId(), this.Qjs = (e, t) => {
             var o, a;
             return e.IsSoldOut() !== t.IsSoldOut() ? e.IsSoldOut() ? 1 : -1 : e.IfCanBuy() !== t.IfCanBuy() ? e.IfCanBuy() ? -1 : 1 : (o = e.GetItemData(), a = t.GetItemData(), o.Quality !== a.Quality ? a.Quality - o.Quality : e.GetGoodsData().GetSortValue() !== t.GetGoodsData().GetSortValue() ? e.GetGoodsData().GetSortValue() - t.GetGoodsData().GetSortValue() : e.GetGoodsId() - t.GetGoodsId())
         }, this.wFi = (e, t) => {
@@ -166,7 +166,7 @@ class PayShopModel extends ModelBase_1.ModelBase {
         if (this.GFi(e, t))
             for (const r of ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList()) r.GetGetPayGiftData().ShowInShop() && r.GetGetPayGiftData().CanShowInShopTab() && o.push(r);
         else if (this.aUl(e))
-            for (const n of ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList()) n.GetTabId() === t && (n.GetGetPayGiftData().ShowInSkinShop() || n.GetGetPayGiftData().ShowInFlySkinShop() || n.GetGetPayGiftData().ShowInMotorSkinShop()) && n.GetGetPayGiftData().CanShowInShopTab() && o.push(n);
+            for (const n of ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList()) n.GetTabId() === t && n.GetGetPayGiftData().ShowInSkinTab() && n.GetGetPayGiftData().CanShowInShopTab() && o.push(n);
         e = this.DFi.get(e);
         if (e)
             for (const i of e) {
@@ -251,7 +251,7 @@ class PayShopModel extends ModelBase_1.ModelBase {
             for (const a of ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList())
                 if (a.GetTabId() === t) {
                     var o = a.GetGetPayGiftData();
-                    if ((o.ShowInSkinShop() || o.ShowInFlySkinShop() || o.ShowInMotorSkinShop()) && o.CanShowInShopTab() && a.GetIfNeedRemind()) return !0
+                    if (o.ShowInSkinTab() && o.CanShowInShopTab() && a.GetIfNeedRemind()) return !0
                 } for (const r of this.GetPayShopTabData(e, t, !1))
             if (r.GetIfNeedRemind()) return !0;
         return !1

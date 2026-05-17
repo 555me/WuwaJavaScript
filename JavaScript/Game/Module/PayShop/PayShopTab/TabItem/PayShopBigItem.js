@@ -23,7 +23,7 @@ const UE = require("ue"),
     REDCOLOR = "F55E66FF";
 class PayShopBigItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.U71 = void 0, this.B71 = new Map, this.G3i = void 0, this.C3i = !1, this.E3i = 0, this.k71 = !0, this.O71 = 0, this.ckn = "", this.q71 = 0, this.lFg = () => {}, this.$Fg = void 0, this.Dpp = [21, 22], this.xpp = [23, 24], this.Bpp = [25, 26], this.R3i = () => {
+        super(...arguments), this.Pe = void 0, this.U71 = void 0, this.B71 = new Map, this.G3i = void 0, this.C3i = !1, this.E3i = 0, this.k71 = !0, this.O71 = 0, this.ckn = "", this.q71 = 0, this.lFg = () => {}, this.$Fg = void 0, this.OHp = [21, 22], this.FHp = [23, 24], this.NHp = [25, 26], this.R3i = () => {
             this.Pe && this.IsUiActiveInHierarchy() && (this.RefreshCommonItem(), this.RefreshRechargeItem(), this.G71(), this.iFi(), this.pJd(), this.F71(), this.RefreshRedDot(), this.Pe instanceof PayShopGoods_1.PayShopGoods) && (this.N71(this.Pe) || this.V71(this.Pe)) && this.TryEmitRefreshTips()
         }, this.USe = t => {
             this.Pe instanceof PayShopGoods_1.PayShopGoods || t.PayItemId !== this.Pe.PayItemId || (this.Pe.CanSpecialBonus = !1, this.Refresh(this.Pe, !1, 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:ShopItem 充值成功,道具到账", ["订单号", t.OrderId], ["道具id", t.ItemId], ["道具数量", t.ItemCount]))
@@ -68,7 +68,7 @@ class PayShopBigItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.GetButton(0).SetCanClickWhenDisable(!0), this.GetItem(9)?.SetUIActive(!1), this.GetTexture(14).SetUIActive(!1)
+        this.GetButton(0).SetCanClickWhenDisable(!0), this.GetItem(9)?.SetUIActive(!1), this.GetTexture(14).SetUIActive(!1), this.GetItem(20)?.SetUIActive(!1)
     }
     OnBeforeShow() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DiscountShopTimerRefresh, this.R3i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPayItemSuccess, this.USe)
@@ -91,7 +91,7 @@ class PayShopBigItem extends GridProxyAbstract_1.GridProxyAbstract {
         !this.Pe || this.Pe instanceof PayItemDefine_1.PayItemData || (this.$71(this.Pe), this.H71(this.Pe), this.U3i(this.Pe), this.B2t(this.Pe), this.Wqg(this.Pe))
     }
     RefreshRechargeItem() {
-        !this.Pe || this.Pe instanceof PayShopGoods_1.PayShopGoods || (this.W71(this.Pe), this.EBg(this.Pe))
+        !this.Pe || this.Pe instanceof PayShopGoods_1.PayShopGoods || (this.W71(this.Pe), this.EBg(this.Pe), this.oHp(this.Pe))
     }
     U3i(s) {
         var t;
@@ -147,6 +147,11 @@ class PayShopBigItem extends GridProxyAbstract_1.GridProxyAbstract {
             this.B71.get(7)?.SetTextByTextId("Text_DefaultBonus_Text", t.BonusItemCount)
         })
     }
+    oHp(t) {
+        var i = ModelManager_1.ModelManager.PayShopModel.RechargeInsufficientTargetPayItemId,
+            t = 0 < i && t.PayItemId === i;
+        this.GetItem(20)?.SetUIActive(t)
+    }
     pJd() {
         var t, i;
         ModelManager_1.ModelManager.PayShopModel.BusinessCompliance ? (i = 0 < (t = this.U71.GachaAverageCount ? this.U71.GachaAverageCount() : 0), this.GetItem(15).SetUIActive(i), i && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(16), "DisclaimerNumText", t.toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(17), "DisclaimerText", this.U71.GachaPrice ? this.U71.GachaPrice() : ""))) : this.GetItem(15).SetUIActive(!1)
@@ -189,7 +194,7 @@ class PayShopBigItem extends GridProxyAbstract_1.GridProxyAbstract {
     pB1(t, i) {
         let s = [],
             e = [];
-        e = 1 === i ? (s = this.Bpp, [...this.Dpp, ...this.xpp]) : 4 === t ? (s = this.Dpp, [...this.xpp, ...this.Bpp]) : (s = this.xpp, [...this.Dpp, ...this.Bpp]);
+        e = 1 === i ? (s = this.NHp, [...this.OHp, ...this.FHp]) : 4 === t ? (s = this.OHp, [...this.FHp, ...this.NHp]) : (s = this.FHp, [...this.OHp, ...this.NHp]);
         for (const h of s) this.GetItem(h)?.SetUIActive(!0);
         for (const r of e) this.GetItem(r)?.SetUIActive(!1)
     }

@@ -2,13 +2,15 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 });
-const UE = require("ue"),
+const TsAnimNotifyBase_1 = require("./TsAnimNotifyBase"),
     TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifySendGamePlayEvent extends UE.KuroAnimNotify {
+class TsAnimNotifySendGamePlayEvent extends TsAnimNotifyBase_1.default {
     constructor() {
         super(...arguments), this.事件Tag = void 0
     }
-    Constructor() {}
+    Constructor() {
+        super.Constructor()
+    }
     K2_Notify(e, t) {
         e = e.GetOwner();
         if (e instanceof TsBaseCharacter_1.default) {

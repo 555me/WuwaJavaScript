@@ -9,6 +9,10 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     ActivityData_1 = require("../../ActivityData"),
     ActivityManager_1 = require("../../ActivityManager");
 class ActivityMoraleData extends ActivityData_1.ActivityBaseData {
+    GetExDataFinishShowState() {
+        var e = ModelManager_1.ModelManager.MoraleModel;
+        return !!e.IsAllScoreBoxRewardReceived() && !!e.IsAllAreaFlagRewardReceived()
+    }
     GetExDataRedPointShowState() {
         var e = ModelManager_1.ModelManager.MoraleModel;
         return !!e.RedDotScoreBox() || !!e.RedDotAreaBuff() || e.RedDotFlagBox()

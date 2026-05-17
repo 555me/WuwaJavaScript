@@ -55,7 +55,7 @@ const motorHandIkConfigsForRoleTypes = new Map([
 ]);
 let CharacterDriveVehicleComponent = class CharacterDriveVehicleComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.ActorComp = void 0, this.MoveComp = void 0, this.UnifiedStateComp = void 0, this.TagComp = void 0, this.BuffComp = void 0, this.UeMovementComp = void 0, this.sxr = void 0, this.irC = void 0, this.VFf = void 0, this.AttachOffset = Vector_1.Vector.Create(), this.SeatReletiveTrans = Transform_1.Transform.Create(), this.HasWaterEffect = !0, this.PreEnterEffectTime = 0, this.WaitPreEnterEffectHandle = void 0, this.IsLeavingVehicle = !1, this.WasLeavePerformFinish = !1, this.LeavePerformEndPromise = void 0, this.UeMovementCompDisableHandle = 0, this.EntityHandle = void 0, this.TmpVector1 = Vector_1.Vector.Create(), this.TmpVector2 = Vector_1.Vector.Create(), this.TmpQuat = Quat_1.Quat.Create(), this.TmpTrans = Transform_1.Transform.Create(), this.TmpTrans2 = Transform_1.Transform.Create(), this.TmpTrans3 = Transform_1.Transform.Create(), this.CacheHandIk = [new HoldingHandsUtils_1.IkTarget, new HoldingHandsUtils_1.IkTarget], this.IsAttachToMoveSceneItem = !1, this.v6f = 0, this.OnEnterVehicleWrapper = e => {
+        super(...arguments), this.ActorComp = void 0, this.MoveComp = void 0, this.UnifiedStateComp = void 0, this.TagComp = void 0, this.BuffComp = void 0, this.UeMovementComp = void 0, this.sxr = void 0, this.coC = void 0, this.VFf = void 0, this.AttachOffset = Vector_1.Vector.Create(), this.SeatReletiveTrans = Transform_1.Transform.Create(), this.HasWaterEffect = !0, this.PreEnterEffectTime = 0, this.WaitPreEnterEffectHandle = void 0, this.IsLeavingVehicle = !1, this.WasLeavePerformFinish = !1, this.LeavePerformEndPromise = void 0, this.UeMovementCompDisableHandle = 0, this.EntityHandle = void 0, this.TmpVector1 = Vector_1.Vector.Create(), this.TmpVector2 = Vector_1.Vector.Create(), this.TmpQuat = Quat_1.Quat.Create(), this.TmpTrans = Transform_1.Transform.Create(), this.TmpTrans2 = Transform_1.Transform.Create(), this.TmpTrans3 = Transform_1.Transform.Create(), this.CacheHandIk = [new HoldingHandsUtils_1.IkTarget, new HoldingHandsUtils_1.IkTarget], this.IsAttachToMoveSceneItem = !1, this.v6f = 0, this.OnEnterVehicleWrapper = e => {
             this.OnEnterVehicle(e)
         }, this.OnLeaveVehicleWrapper = e => {
             this.OnLeaveVehicle(e)
@@ -73,10 +73,10 @@ let CharacterDriveVehicleComponent = class CharacterDriveVehicleComponent extend
         }
     }
     get VehicleInfo() {
-        return this.irC
+        return this.coC
     }
     set VehicleInfo(e) {
-        this.irC !== e && ((this.irC = e) ? void 0 !== this.sxr && (this.Enable(this.sxr, "VehicleInfo"), this.sxr = void 0) : void 0 === this.sxr && (this.sxr = this.Disable("VehicleInfo")))
+        this.coC !== e && ((this.coC = e) ? void 0 !== this.sxr && (this.Enable(this.sxr, "VehicleInfo"), this.sxr = void 0) : void 0 === this.sxr && (this.sxr = this.Disable("VehicleInfo")))
     }
     get IsDriver() {
         return !!this.VehicleInfo?.IsDriver
@@ -152,6 +152,7 @@ let CharacterDriveVehicleComponent = class CharacterDriveVehicleComponent extend
             var t = this.VehicleInfo.VehicleEntity;
             switch (this.VehicleInfo.VehicleType) {
                 case "SceneItemAutoMoveVehicle":
+                case "CyberpunkShareEmptyVehicle":
                 case "CoBathingEmptyVehicle":
                     t.GetComponent(217).Owner?.IgnoreActorWhenMoving(this.ActorComp.Actor, e, !0);
                     break;
@@ -210,6 +211,7 @@ let CharacterDriveVehicleComponent = class CharacterDriveVehicleComponent extend
                     e = this.VehicleInfo.VehicleEntity.GetComponent(3)?.Actor?.Mesh;
                     break;
                 case "SceneItemAutoMoveVehicle":
+                case "CyberpunkShareEmptyVehicle":
                 case "CoBathingEmptyVehicle":
                     var s = this.VehicleInfo.VehicleEntity.GetComponent(306);
                     if (s && !(e = s?.SkeletonMeshComponent)) {
@@ -229,12 +231,17 @@ let CharacterDriveVehicleComponent = class CharacterDriveVehicleComponent extend
         }
     }
     SetRelativeTransform(e, t, i = !1) {
-        this.GetSitPoseRelativeTransform(this.TmpTrans), this.TmpTrans2.FromUeTransform(this.ActorComp.Actor.RootComponent.D_GetRelativeTransform());
-        var s = this.TmpTrans.GetLocation().Equals(this.TmpTrans2.GetLocation(), 1) && this.TmpTrans.GetRotation().Equals(this.TmpTrans2.GetRotation(), .01);
-        return s || (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 6, "Vehicle.SetRelativeTransform Seat RelativePosError", ["Passenger", this.ActorComp?.Actor.GetName()], ["ErrorTrans", this.TmpTrans2], ["Seat", t.toString()]), this.ActorComp.Actor.D_K2_SetActorRelativeTransform(this.TmpTrans.ToUeTransform(), !1, void 0, !1)), s
+        this.GetSitPoseRelativeTransform(e, this.TmpTrans), this.TmpTrans2.FromUeTransform(this.ActorComp.Actor.RootComponent.D_GetRelativeTransform());
+        e = this.TmpTrans.GetLocation().Equals(this.TmpTrans2.GetLocation(), 1) && this.TmpTrans.GetRotation().Equals(this.TmpTrans2.GetRotation(), .01);
+        return e || (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 6, "Vehicle.SetRelativeTransform Seat RelativePosError", ["Passenger", this.ActorComp?.Actor.GetName()], ["ErrorTrans", this.TmpTrans2], ["Seat", t.toString()]), this.ActorComp.Actor.D_K2_SetActorRelativeTransform(this.TmpTrans.ToUeTransform(), !1, void 0, !1)), e
     }
-    GetSitPoseRelativeTransform(e) {
-        "Thunderbird" === this.VehicleType ? this.TmpVector1.Set(0, 0, this.ActorComp.HalfHeight) : (this.TmpVector1.Set(0, 0, this.ActorComp.HalfHeight - exports.DEFAULT_SITTING_HEIGHT), this.TmpVector1.AdditionEqual(this.AttachOffset)), e.SetLocation(this.TmpVector1), e.SetRotation(Quat_1.Quat.IdentityProxy), e.SetScale3D(Vector_1.Vector.OneVector)
+    GetSitPoseRelativeTransform(e, t) {
+        let i = e.GetOwner();
+        for (; i?.GetAttachParentActor()?.IsValid();) i = i.GetAttachParentActor();
+        var e = e.D_K2_GetComponentToWorld(),
+            s = i.D_GetTransform(),
+            e = e.GetRelativeTransform(s).GetScale3D();
+        (MathUtils_1.MathUtils.IsNearlyZero(e.X) || MathUtils_1.MathUtils.IsNearlyZero(e.Y) || MathUtils_1.MathUtils.IsNearlyZero(e.Z)) && (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[CharacterDriveVehicleComponent.GetSitPoseRelativeTransform] 座位相对载具的缩放异常", ["Passenger", this.ActorComp?.Actor.GetName()], ["ErrorScale", e]), e.Set(1, 1, 1)), "Thunderbird" === this.VehicleType ? this.TmpVector1.Set(0, 0, this.ActorComp.HalfHeight) : (this.TmpVector1.Set(0, 0, this.ActorComp.HalfHeight - exports.DEFAULT_SITTING_HEIGHT), this.TmpVector1.AdditionEqual(this.AttachOffset)), t.SetLocation(this.TmpVector1), t.SetRotation(Quat_1.Quat.IdentityProxy), t.GetScale3D().Set(1 / e.X, 1 / e.Y, 1 / e.Z)
     }
     MotorCheckAndResetRelativeTransform() {
         var e, t;
@@ -310,7 +317,7 @@ let CharacterDriveVehicleComponent = class CharacterDriveVehicleComponent extend
         }
     }
     ShouldDisableMoveSync() {
-        return !!this.VehicleEntity?.GetComponent(0)?.IsVehicle() || "Thunderbird" === this.VehicleType
+        return !!this.VehicleEntity?.GetComponent(0)?.IsVehicle()
     }
     GetUeGameplayTypeFromVehicleType(e) {
         switch (e) {

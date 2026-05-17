@@ -33,7 +33,7 @@ const UE = require("ue"),
     BindingActorAnimBlendOutTime = .2;
 class ActorAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
     constructor() {
-        super(...arguments), this.jto = void 0, this.Wto = void 0, this.Kto = ResourceSystem_1.ResourceSystem.InvalidId, this.Qto = ResourceSystem_1.ResourceSystem.InvalidId, this.Xto = void 0, this.Oep = new Array, this.PreLoadMouthAssetName = new Array, this.CurLoadMouthIndex = 0, this.PreLoadMouthAssetMap = new Map, this.Yto = void 0, this.Haa = !1, this.PreLoadNpcMap = new Map, this.NpcEntityMap = new Map
+        super(...arguments), this.jto = void 0, this.Wto = void 0, this.Kto = ResourceSystem_1.ResourceSystem.InvalidId, this.Qto = ResourceSystem_1.ResourceSystem.InvalidId, this.Xto = void 0, this.mlp = new Array, this.PreLoadMouthAssetName = new Array, this.CurLoadMouthIndex = 0, this.PreLoadMouthAssetMap = new Map, this.Yto = void 0, this.Haa = !1, this.PreLoadNpcMap = new Map, this.NpcEntityMap = new Map
     }
     Load(t) {
         this.Jto(), this.sjc(), this.zto(e => {
@@ -202,7 +202,7 @@ class ActorAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
         }
     }
     End() {
-        this.jto && this.jto.Cancel(), this.Kto !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.Kto), this.Kto = ResourceSystem_1.ResourceSystem.InvalidId), this.Qto !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.Qto), this.Qto = ResourceSystem_1.ResourceSystem.InvalidId), this.Wto && (this.Wto.Remove(), this.Wto = void 0), this.Promise && this.Promise.SetResult(!1), ControllerHolder_1.ControllerHolder.PlotBlendController.HasUnexecutedBlendInfo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "ActorAssistant.End: 执行未执行的Blend信息"), ControllerHolder_1.ControllerHolder.PlotBlendController.TryExecuteBlend(ModelManager_1.ModelManager.SequenceModel?.Config?.Path)), this.Oep.length = 0, this.rio(), this.jaa(!1), this.nio(), ModelManager_1.ModelManager.SequenceModel.NeedHideNpcSet.clear(), ModelManager_1.ModelManager.SequenceModel.PlotBindingVehicle = void 0, this.Model.IsSeamless || (this.Model.PoseSwitched = !1)
+        this.jto && this.jto.Cancel(), this.Kto !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.Kto), this.Kto = ResourceSystem_1.ResourceSystem.InvalidId), this.Qto !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.Qto), this.Qto = ResourceSystem_1.ResourceSystem.InvalidId), this.Wto && (this.Wto.Remove(), this.Wto = void 0), this.Promise && this.Promise.SetResult(!1), ControllerHolder_1.ControllerHolder.PlotBlendController.HasUnexecutedBlendInfo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "ActorAssistant.End: 执行未执行的Blend信息"), ControllerHolder_1.ControllerHolder.PlotBlendController.TryExecuteBlend(ModelManager_1.ModelManager.SequenceModel?.Config?.Path)), this.mlp.length = 0, this.rio(), this.jaa(!1), this.nio(), ModelManager_1.ModelManager.SequenceModel.NeedHideNpcSet.clear(), ModelManager_1.ModelManager.SequenceModel.PlotBindingVehicle = void 0, this.Model.IsSeamless || (this.Model.PoseSwitched = !1)
     }
     sjc() {
         this.PreLoadNpcMap.clear(), ModelManager_1.ModelManager.SequenceModel.NeedHideNpcSet.clear(), this.NpcEntityMap.clear(), ModelManager_1.ModelManager.SequenceModel.PlotBindingVehicle = void 0;
@@ -340,7 +340,7 @@ class ActorAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
         if (this.Haa = !1, this.Model.BindingEntityMap && 0 !== this.Model.BindingEntityMap.size) {
             for (var [e, t] of this.Model.BindingEntityMap) {
                 var o, i, s, r = this.Model.ControlEntityMap.get(t.Id);
-                t?.Valid && ((i = t.Entity.GetComponent(1))?.Valid && (i.SetCollisionEnable(!0, "Plot Sequence Binding"), i.SetSequenceBinding(!1), (0, RegisterComponent_1.isComponentInstance)(i, 3)) && (i.ClearInput(), i.Actor.CharRenderingComponent?.SetDisableFightDither(!1), i.Actor.Mesh.SetBoundsScale(1), o = i.Actor.GetComponentByClass(UE.SkeletalMeshComponent.StaticClass())) && (o = o.GetLinkedAnimGraphInstanceByTag(SequenceDefine_1.ABP_Base_Name)) && o.StopSlotAnimation(BindingActorAnimBlendOutTime, SequenceDefine_1.ABP_Seq_Slot_Name), e.op_Equality(SequenceDefine_1.BOSS_TAG) && (o = t.Entity.GetComponent(190))?.Valid && (o.CancelForceDisableAnimOptimization(0), o.ConsumeRootMotion()), e !== SequenceDefine_1.HERO_TAG && (e = t.Entity.GetComponent(75))?.Valid && r.CacheMovementSync && (e.SetEnableMovementSync(!0, "ActorAssistant"), e.CollectSampleAndSend(!0)), WorldFunctionLibrary_1.default.GetEntityTypeByEntity(t.Entity.Id) === Protocol_1.Aki.Protocol.kks.Proto_Npc && (e = Protocol_1.Aki.Protocol.ecs.create(), (s = Protocol_1.Aki.Protocol.Zks.create()).F4n = MathUtils_1.MathUtils.NumberToLong(i.CreatureData.GetCreatureDataId()), s.P5n = i.ActorLocationProxy, s.g8n = i.ActorRotationProxy, e.iVn = [s], Net_1.Net.Send(25287, e), Log_1.Log.CheckInfo()) && Log_1.Log.Info("AI", 42, "向服务器同步NPC位置", ["实体ID", s.F4n], ["X", s.P5n.X], ["Y", s.P5n.Y], ["Z", s.P5n.Z]), (i = t.Entity.GetComponent(50))?.Valid && (i.StopMove(!1), i.Enable(r.MoveCompDisableHandle, "[ActorAssistant.ReleaseBindingEntity] moveComp.Valid=true")), (e = t.Entity.GetComponent(126))?.Valid && e.Enable(r.UeMoveCompDisableHandle, "[ActorAssistant.ReleaseBindingEntity] ueMoveComp.Valid=true"), (s = t.Entity.GetComponent(187))?.Valid && s.RemoveBuff(CharacterBuffIds_1.buffId.StoryInvincibleCommon, -1, "ActorAssistant.ReleaseBindingEntity"), t.Entity.GetComponent(52)?.EnableAi("Plot Sequence Binding"))
+                t?.Valid && ((i = t.Entity.GetComponent(1))?.Valid && (i.SetCollisionEnable(!0, "Plot Sequence Binding"), i.SetSequenceBinding(!1), (0, RegisterComponent_1.isComponentInstance)(i, 3)) && (i.ClearInput(), i.Actor.CharRenderingComponent?.SetDisableFightDither(!1), i.Actor.Mesh.SetBoundsScale(1), o = i.Actor.GetComponentByClass(UE.SkeletalMeshComponent.StaticClass())) && (o = o.GetLinkedAnimGraphInstanceByTag(SequenceDefine_1.ABP_Base_Name)) && o.StopSlotAnimation(BindingActorAnimBlendOutTime, SequenceDefine_1.ABP_Seq_Slot_Name), e.op_Equality(SequenceDefine_1.BOSS_TAG) && (o = t.Entity.GetComponent(190))?.Valid && (o.CancelForceDisableAnimOptimization(0), o.ConsumeRootMotion()), e !== SequenceDefine_1.HERO_TAG && (e = t.Entity.GetComponent(75))?.Valid && r.CacheMovementSync && (e.SetEnableMovementSync(!0, "ActorAssistant"), e.CollectSampleAndSend(!0)), WorldFunctionLibrary_1.default.GetEntityTypeByEntity(t.Entity.Id) === Protocol_1.Aki.Protocol.kks.Proto_Npc && (e = Protocol_1.Aki.Protocol.ecs.create(), (s = Protocol_1.Aki.Protocol.Zks.create()).F4n = MathUtils_1.MathUtils.NumberToLong(i.CreatureData.GetCreatureDataId()), s.P5n = i.ActorLocationProxy, s.g8n = i.ActorRotationProxy, e.iVn = [s], Net_1.Net.Send(27928, e), Log_1.Log.CheckInfo()) && Log_1.Log.Info("AI", 42, "向服务器同步NPC位置", ["实体ID", s.F4n], ["X", s.P5n.X], ["Y", s.P5n.Y], ["Z", s.P5n.Z]), (i = t.Entity.GetComponent(50))?.Valid && (i.StopMove(!1), i.Enable(r.MoveCompDisableHandle, "[ActorAssistant.ReleaseBindingEntity] moveComp.Valid=true")), (e = t.Entity.GetComponent(126))?.Valid && e.Enable(r.UeMoveCompDisableHandle, "[ActorAssistant.ReleaseBindingEntity] ueMoveComp.Valid=true"), (s = t.Entity.GetComponent(187))?.Valid && s.RemoveBuff(CharacterBuffIds_1.buffId.StoryInvincibleCommon, -1, "ActorAssistant.ReleaseBindingEntity"), t.Entity.GetComponent(52)?.EnableAi("Plot Sequence Binding"))
             }
             this.Model.BindingEntityMap.clear()
         }
@@ -374,30 +374,30 @@ class ActorAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
         return this.Yto = new CustomPromise_1.CustomPromise, this.CurLoadMouthIndex = 0, this.PreLoadMouthAssetMap.clear(), void 0 === this.PreLoadMouthAssetName || 0 === this.PreLoadMouthAssetName.length ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "预加载口型资源为空"), !0) : (this.sio(), this.Yto.Promise)
     }
     TryApplyMouthAnim(e, t) {
-        if (this.Model.TalkNpcList = this.Model.CurLevelSeqActor?.GetBindingByTag(SequenceDefine_1.TALK_NPC_TAG, !0), this.StopMouthAnim(), this.Xto = void 0, this.Oep.length = 0, 1 === this.Model.GetType())
+        if (this.Model.TalkNpcList = this.Model.CurLevelSeqActor?.GetBindingByTag(SequenceDefine_1.TALK_NPC_TAG, !0), this.StopMouthAnim(), this.Xto = void 0, this.mlp.length = 0, 1 === this.Model.GetType())
             if (this.Xto = this.PreLoadMouthAssetMap.get(e), this.Xto)
-                if (this.FindApplyMouthAnim(t), 0 === this.Oep.length) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 38, "MouthAnim 没有找到口型ABP", ["ID", t]);
+                if (this.FindApplyMouthAnim(t), 0 === this.mlp.length) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 38, "MouthAnim 没有找到口型ABP", ["ID", t]);
                 else
-                    for (const o of this.Oep) o.PlaySlotAnimationAsDynamicMontage(this.Xto, SequenceDefine_1.ABP_Mouth_Slot_Name, 0, 0, 1, 1, -1, 0, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "MouthAnim 播放口型", ["Key", e], ["Asset", this.Xto.GetName()], ["ABP", o.GetName()]);
+                    for (const o of this.mlp) o.PlaySlotAnimationAsDynamicMontage(this.Xto, SequenceDefine_1.ABP_Mouth_Slot_Name, 0, 0, 1, 1, -1, 0, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "MouthAnim 播放口型", ["Key", e], ["Asset", this.Xto.GetName()], ["ABP", o.GetName()]);
         else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 38, "MouthAnim 没有口型资源", ["TextKey", e])
     }
     FindApplyMouthAnim(t) {
-        for (var [, e] of this.Model.BindingActorMap) e?.IsValid() && (t.includes(e.TalkID) || t.includes(e.TalkID_SP)) && 0 !== this.Model.CurLevelSeqActor.SequencePlayer.GetObjectBindings(e).Num() && (e = e.SkeletalMeshComponent0?.GetLinkedAnimGraphInstanceByTag(SequenceDefine_1.ABP_Base_Name)) && e.IsValid() && !this.Oep.includes(e) && this.Oep.push(e);
+        for (var [, e] of this.Model.BindingActorMap) e?.IsValid() && (t.includes(e.TalkID) || t.includes(e.TalkID_SP)) && 0 !== this.Model.CurLevelSeqActor.SequencePlayer.GetObjectBindings(e).Num() && (e = e.SkeletalMeshComponent0?.GetLinkedAnimGraphInstanceByTag(SequenceDefine_1.ABP_Base_Name)) && e.IsValid() && !this.mlp.includes(e) && this.mlp.push(e);
         if (void 0 !== this.Model.TalkNpcList) {
             var o = this.Model.TalkNpcList.Num();
             for (let e = 0; e < o; e++) {
                 var i = this.Model.TalkNpcList.Get(e),
                     s = i,
-                    s = (s?.IsValid() && (t.includes(s.TalkID) || t.includes(s.TalkID_SP)) && (s = s.SkeletalMeshComponent0?.GetLinkedAnimGraphInstanceByTag(SequenceDefine_1.ABP_Base_Name)) && s.IsValid() && !this.Oep.includes(s) && this.Oep.push(s), i),
-                    s = (s?.IsValid() && (t.includes(s.TalkID) || t.includes(s.TalkID_SP)) && (s = s.Skel_Main?.GetAnimInstance()) && s.IsValid() && !this.Oep.includes(s) && this.Oep.push(s), i),
-                    s = (s?.IsValid() && (t.includes(s.TalkID) || t.includes(s.TalkID_SP)) && (s = s.SkeletalMesh?.GetAnimInstance()) && s.IsValid() && !this.Oep.includes(s) && this.Oep.push(s), i);
-                s?.IsValid() && (t.includes(s.TalkID) || t.includes(s.TalkID_SP)) && (i = s.SkeletalMesh?.GetAnimInstance()) && i.IsValid() && !this.Oep.includes(i) && this.Oep.push(i)
+                    s = (s?.IsValid() && (t.includes(s.TalkID) || t.includes(s.TalkID_SP)) && (s = s.SkeletalMeshComponent0?.GetLinkedAnimGraphInstanceByTag(SequenceDefine_1.ABP_Base_Name)) && s.IsValid() && !this.mlp.includes(s) && this.mlp.push(s), i),
+                    s = (s?.IsValid() && (t.includes(s.TalkID) || t.includes(s.TalkID_SP)) && (s = s.Skel_Main?.GetAnimInstance()) && s.IsValid() && !this.mlp.includes(s) && this.mlp.push(s), i),
+                    s = (s?.IsValid() && (t.includes(s.TalkID) || t.includes(s.TalkID_SP)) && (s = s.SkeletalMesh?.GetAnimInstance()) && s.IsValid() && !this.mlp.includes(s) && this.mlp.push(s), i);
+                s?.IsValid() && (t.includes(s.TalkID) || t.includes(s.TalkID_SP)) && (i = s.SkeletalMesh?.GetAnimInstance()) && i.IsValid() && !this.mlp.includes(i) && this.mlp.push(i)
             }
         }
     }
     StopMouthAnim() {
-        for (const e of this.Oep) e.StopSlotAnimation(0, SequenceDefine_1.ABP_Mouth_Slot_Name);
-        this.Oep.length = 0
+        for (const e of this.mlp) e.StopSlotAnimation(0, SequenceDefine_1.ABP_Mouth_Slot_Name);
+        this.mlp.length = 0
     }
     CheckHideBattleCharacter() {
         (this.Model.SequenceData.HidePlayer || this.Model.SequenceData.NeedSwitchMainCharacter) && this.jaa(!0);

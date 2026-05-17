@@ -20,8 +20,8 @@ const UE = require("ue"),
     LEVEL_DIFF_COLOR_HARD = "#FF1E18";
 class FlagChallengeMonsterLevelItem extends StateExtraItemBase_1.StateExtraItemBase {
     constructor() {
-        super(...arguments), this.Leu = void 0, this.weu = void 0, this.Aeu = void 0, this.AnC = 1, this.DnC = void 0, this.SPe = void 0, this.UnC = (e, t, i, s) => {
-            this.xnC(this.AnC)
+        super(...arguments), this.Leu = void 0, this.weu = void 0, this.Aeu = void 0, this.NsC = 1, this.VsC = void 0, this.SPe = void 0, this.HsC = (e, t, i, s) => {
+            this.jsC(this.NsC)
         }
     }
     OnRegisterComponent() {
@@ -35,24 +35,24 @@ class FlagChallengeMonsterLevelItem extends StateExtraItemBase_1.StateExtraItemB
         await this.Peu(LEVEL_DIFF_SPRITE_EASY, 0), await this.Peu(LEVEL_DIFF_SPRITE_NORMAL, 1), await this.Peu(LEVEL_DIFF_SPRITE_HARD, 2)
     }
     OnStart() {
-        super.OnStart(), this.weu = this.GetTexture(1), this.Aeu = this.GetTexture(2), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeTotalLevelChanged, this.UnC)
+        super.OnStart(), this.weu = this.GetTexture(1), this.Aeu = this.GetTexture(2), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeTotalLevelChanged, this.HsC)
     }
     OnBeforeDestroy() {
-        this.Leu?.clear(), this.SPe?.Clear(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeTotalLevelChanged, this.UnC), super.OnBeforeDestroy()
+        this.Leu?.clear(), this.SPe?.Clear(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeTotalLevelChanged, this.HsC), super.OnBeforeDestroy()
     }
     OnInitExtraParams(e) {
         e = e.FlagChallengeLevel;
-        this.BnC(e)
+        this.$sC(e)
     }
-    BnC(e) {
+    $sC(e) {
         e = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetMonsterLevelConfigById(e).Level;
-        this.AnC = e, this.GetArtText(0)?.SetText(e.toString()), this.xnC(e)
+        this.NsC = e, this.GetArtText(0)?.SetText(e.toString()), this.jsC(e)
     }
-    xnC(e) {
+    jsC(e) {
         var t = ModelManager_1.ModelManager.FlagChallengeBattleModel.ActivityId,
             t = ModelManager_1.ModelManager.FlagChallengeModel.GetLevelDiffType(t, e);
-        if (t !== this.DnC) {
-            this.DnC = t;
+        if (t !== this.VsC) {
+            this.VsC = t;
             e = this.Leu?.get(t);
             switch (e && this.weu?.SetTexture(e), this.SPe?.StopCurrentSequence(!1, !0), t) {
                 case 0:

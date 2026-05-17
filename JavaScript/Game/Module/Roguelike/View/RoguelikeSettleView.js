@@ -78,7 +78,7 @@ class RoguelikeSettleView extends UiViewBase_1.UiViewBase {
             s = this.GetItem(0),
             r = this.GetTexture(19),
             i = (i >= t.RoguelikeSettleS ? (s.SetUIActive(!0), this.SetTextureByPath(t.RoguelikeSettleBgS, r)) : (i >= t.RoguelikeSettleA || t.RoguelikeSettleB, s.SetUIActive(!1), this.SetTextureByPath(t.RoguelikeSettleBgNormal, r)), this.GetTexture(5)),
-            s = e.xPC,
+            s = e.OxC,
             t = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueHotEntryGroupConfig(s),
             s = (t && (this.SetTextureByPath(t.SettleIcon, i), this.GetText(6).SetColor(UE.Color.FromHex(t.SettleTextColor)), this.GetText(22).SetColor(UE.Color.FromHex(t.SettleTextColor)), this.GetText(14).SetText((t.Rate / 100).toString() + "%"), 1 === (r = t.SettleAudioState) ? AudioSystem_1.AudioSystem.SetState("ui_rogue_settle", "settle_s") : 2 === r ? AudioSystem_1.AudioSystem.SetState("ui_rogue_settle", "settle_a") : 3 === r ? AudioSystem_1.AudioSystem.SetState("ui_rogue_settle", "settle_b") : 4 === r && AudioSystem_1.AudioSystem.SetState("ui_rogue_settle", "settle_c")), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(22), "RogueEnd_Progress", e.iqs, e.rqs), LguiUtil_1.LguiUtil.CopyItem(this.GetItem(12), this.GetItem(11))),
             i = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(12), this.GetItem(11)),

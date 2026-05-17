@@ -119,8 +119,17 @@ class Ornament {
     get IsNewTag() {
         return this.isnewtag()
     }
+    get PreviewTextureInPayShop() {
+        return this.previewtextureinpayshop()
+    }
     get ShowUseButton() {
         return this.showusebutton()
+    }
+    get ShopPreviewSubTitle() {
+        return this.shoppreviewsubtitle()
+    }
+    get PopPreviewTexture() {
+        return this.poppreviewtexture()
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
@@ -361,9 +370,24 @@ class Ornament {
         var t = this.J7.__offset(this.z7, 72);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
+    previewtextureinpayshop(t) {
+        var i = this.J7.__offset(this.z7, 74),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
     showusebutton() {
-        var t = this.J7.__offset(this.z7, 74);
+        var t = this.J7.__offset(this.z7, 76);
         return !!t && !!this.J7.readInt8(this.z7 + t)
+    }
+    shoppreviewsubtitle(t) {
+        var i = this.J7.__offset(this.z7, 78),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    poppreviewtexture(t) {
+        var i = this.J7.__offset(this.z7, 80),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }
 exports.Ornament = Ornament;

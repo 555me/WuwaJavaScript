@@ -10,7 +10,7 @@ const UE = require("ue"),
     BattleUiTweenAnimPlayer_1 = require("./BattleUiTweenAnimPlayer");
 class SkillButtonDotIndicator extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Eah = void 0, this.vdp = void 0
+        super(...arguments), this.Eah = void 0, this.BAp = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -23,7 +23,7 @@ class SkillButtonDotIndicator extends UiPanelBase_1.UiPanelBase {
         this.SkipDestroyActor = !0, this.Est(1), this.Est(2), this.SetUiActive(!0), this.GetTexture(0).SetUIActive(!1)
     }
     OnBeforeDestroy() {
-        this.vdp && this.SetIconResource(void 0), super.OnBeforeDestroy()
+        this.BAp && this.SetIconResource(void 0), super.OnBeforeDestroy()
     }
     Est(t) {
         this.Eah || (this.Eah = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer), this.Eah.InitTweenAnim(t, this.GetItem(t))
@@ -41,7 +41,7 @@ class SkillButtonDotIndicator extends UiPanelBase_1.UiPanelBase {
     }
     SetIconResource(t) {
         var i = this.GetTexture(0);
-        i && (t ? (this.vdp || (this.vdp = i.GetTexture()), i.SetTexture(t)) : this.vdp && (i.SetTexture(this.vdp), this.vdp = void 0))
+        i && (t ? (this.BAp || (this.BAp = i.GetTexture()), i.SetTexture(t)) : this.BAp && (i.SetTexture(this.BAp), this.BAp = void 0))
     }
 }
 class BattleSkillDotIndicatorItem extends UiPanelBase_1.UiPanelBase {

@@ -20,7 +20,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     ModelManager_1 = require("../../Manager/ModelManager");
 let LevelSequenceFrameEventComponent = LevelSequenceFrameEventComponent_1 = class LevelSequenceFrameEventComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Lo = void 0, this.Wpo = 0, this.wDe = 0, this.iRl = new Map, this.rRl = void 0, this.oRl = new Map, this.nRl = new Map, this.aZu = new Array, this.nWC = void 0, this.OnSequencePaused = () => {
+        super(...arguments), this.Lo = void 0, this.Wpo = 0, this.wDe = 0, this.iRl = new Map, this.rRl = void 0, this.oRl = new Map, this.nRl = new Map, this.aZu = new Array, this.pJC = void 0, this.OnSequencePaused = () => {
             for (const e of this.aZu) this.sRl(e.Key), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 26, "[SceneItemReference][EventComp] 补做遗漏的帧事件", ["key", e.Key], ["id", this.wDe]);
             this.aZu = []
         }
@@ -41,10 +41,10 @@ let LevelSequenceFrameEventComponent = LevelSequenceFrameEventComponent_1 = clas
     }
     ExecuteEvent(e) {
         var t, n = this.iRl.get(e);
-        n ? ((t = this.aZu.pop()) && t.Key === e || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 26, "[SceneItemReference][EventComp] 帧事件执行顺序有错误", ["key", e], ["id", this.wDe]), n.ActionList && ((t = LevelGeneralContextDefine_1.EntityContext.Create(this.Entity.Id)).ClientExecuteActions = !0, t.SequencePath = this.nWC, Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[SceneItemReference][EventComp] 执行帧事件", ["key", e], ["id", this.wDe]), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(n.ActionList, t), this.sRl(e))) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 26, "[SceneItemReference][EventComp] 找不到key", ["key", e], ["id", this.wDe])
+        n ? ((t = this.aZu.pop()) && t.Key === e || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 26, "[SceneItemReference][EventComp] 帧事件执行顺序有错误", ["key", e], ["id", this.wDe]), n.ActionList && ((t = LevelGeneralContextDefine_1.EntityContext.Create(this.Entity.Id)).ClientExecuteActions = !0, t.SequencePath = this.pJC, Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[SceneItemReference][EventComp] 执行帧事件", ["key", e], ["id", this.wDe]), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(n.ActionList, t), this.sRl(e))) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 26, "[SceneItemReference][EventComp] 找不到key", ["key", e], ["id", this.wDe])
     }
     OnSequencePlayToMark(e, n, t, o) {
-        this.nWC = o;
+        this.pJC = o;
         var r = this.rRl;
         if (this.rRl = e, !t && r && r !== this.rRl) {
             var i = this.oRl.get(r) < this.oRl.get(this.rRl),
@@ -64,7 +64,7 @@ let LevelSequenceFrameEventComponent = LevelSequenceFrameEventComponent_1 = clas
     }
     sRl(e) {
         var t = Protocol_1.Aki.Protocol.Tp_.create();
-        t.ORs = ModelManager_1.ModelManager.CreatureModel.GetWorldOwner(), t.F4n = this.Wpo, t.Z4n = e, Net_1.Net.Call(15750, t, e => {})
+        t.ORs = ModelManager_1.ModelManager.CreatureModel.GetWorldOwner(), t.F4n = this.Wpo, t.Z4n = e, Net_1.Net.Call(24624, t, e => {})
     }
 };
 LevelSequenceFrameEventComponent = LevelSequenceFrameEventComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(177)], LevelSequenceFrameEventComponent), exports.LevelSequenceFrameEventComponent = LevelSequenceFrameEventComponent;

@@ -22,7 +22,7 @@ const UE = require("ue"),
     TopPanel_1 = require("./TopPanel");
 class PhantomSelectView extends RogueSelectBaseView_1.RogueSelectBaseView {
     constructor() {
-        super(...arguments), this.RoguelikeChooseData = void 0, this.TopPanel = void 0, this.ElementPanel = void 0, this.ButtonItem = void 0, this.Xao = void 0, this.yho = void 0, this.fuo = void 0, this.IsShowChooseTips = !1, this.GxC = -1, this.Ko1 = () => {
+        super(...arguments), this.RoguelikeChooseData = void 0, this.TopPanel = void 0, this.ElementPanel = void 0, this.ButtonItem = void 0, this.Xao = void 0, this.yho = void 0, this.fuo = void 0, this.IsShowChooseTips = !1, this.KqC = -1, this.Ko1 = () => {
             this.yho.DeselectCurrentGridProxy(), this.HRu - 1 < 0 ? this.HRu = this.RoguelikeChooseData.RogueGainEntryList.length - 1 : this.HRu--, this.yho.SelectGridProxy(this.HRu), this.F7i(!0), this.RefreshBtnEnableClick()
         }, this.Xo1 = () => {
             this.yho.DeselectCurrentGridProxy(), this.HRu + 1 >= this.RoguelikeChooseData.RogueGainEntryList.length ? this.HRu = 0 : this.HRu++, this.yho.SelectGridProxy(this.HRu), this.F7i(!0), this.RefreshBtnEnableClick()
@@ -32,7 +32,7 @@ class PhantomSelectView extends RogueSelectBaseView_1.RogueSelectBaseView {
         }, this.RefreshBtnEnableClick = () => {
             var e = this.RoguelikeChooseData.RogueGainEntryList[this.HRu];
             e.IsValid ? (this.ButtonItem.SetUiActive(!0), this.fuo.SetUiActive(!1)) : (e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguePhantomConfig(e.ConfigId), this.ButtonItem.SetUiActive(!1), this.fuo.SetTextByTextId(e.UnlockTips), this.fuo.SetUiActive(!0))
-        }, this.yDC = e => !1, this.FxC = () => {
+        }, this.I2C = e => !1, this.QqC = () => {
             var e = new RoguelikePhantomSelectDragItem_1.RoguelikePhantomSelectDragItem;
             return e.OnSelectCallback = this.Wvt, e
         }, this.Wvt = (e, t) => {
@@ -44,12 +44,12 @@ class PhantomSelectView extends RogueSelectBaseView_1.RogueSelectBaseView {
         }
     }
     set HRu(e) {
-        this.GxC = e;
+        this.KqC = e;
         e = this.RoguelikeChooseData.RogueGainEntryList[e].ConfigId;
         LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoguelikeSelectPhantomId, e)
     }
     get HRu() {
-        return this.GxC
+        return this.KqC
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -68,7 +68,7 @@ class PhantomSelectView extends RogueSelectBaseView_1.RogueSelectBaseView {
         ]
     }
     async OnBeforeStartAsync() {
-        ModelManager_1.ModelManager.RoguelikeModel.CurrentRogueGainEntry = void 0, this.RoguelikeChooseData = this.OpenParam, this.ElementPanel = new ElementPanel_1.ElementPanel, await this.ElementPanel.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.TopPanel = new TopPanel_1.TopPanel, await this.TopPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.TopPanel.CloseCallback = this.CloseMySelf, this.fuo = new RoguelikePhantomLockItem_1.RoguelikePhantomLockItem, await this.fuo.CreateByActorAsync(this.GetItem(6).GetOwner()), this.Xao = new PhantomSelectItem_1.PhantomSelectItem(!1), await this.Xao.CreateThenShowByActorAsync(this.GetItem(7).GetOwner()), this.Xao.CanToggleStateChange = this.yDC, this.yho = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.FxC);
+        ModelManager_1.ModelManager.RoguelikeModel.CurrentRogueGainEntry = void 0, this.RoguelikeChooseData = this.OpenParam, this.ElementPanel = new ElementPanel_1.ElementPanel, await this.ElementPanel.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.TopPanel = new TopPanel_1.TopPanel, await this.TopPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.TopPanel.CloseCallback = this.CloseMySelf, this.fuo = new RoguelikePhantomLockItem_1.RoguelikePhantomLockItem, await this.fuo.CreateByActorAsync(this.GetItem(6).GetOwner()), this.Xao = new PhantomSelectItem_1.PhantomSelectItem(!1), await this.Xao.CreateThenShowByActorAsync(this.GetItem(7).GetOwner()), this.Xao.CanToggleStateChange = this.I2C, this.yho = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.QqC);
         var t = [];
         for (let e = 0; e < this.RoguelikeChooseData.RogueGainEntryList.length; e++) {
             var i = this.RoguelikeChooseData.RogueGainEntryList[e],
@@ -82,9 +82,9 @@ class PhantomSelectView extends RogueSelectBaseView_1.RogueSelectBaseView {
         await this.yho.RefreshByDataAsync(t), this.ButtonItem = new ButtonItem_1.ButtonItem(this.GetButton(2).GetRootComponent()), this.ButtonItem.SetFunction(this.ConfirmBtn), this.ButtonItem.SetShowText(RoguelikeDefine_1.ROGUELIKEVIEW_13_TEXT)
     }
     OnStart() {
-        this.GxC = this.NxC() ?? 0, this.yho.SelectGridProxy(this.HRu, !0)
+        this.KqC = this.XqC() ?? 0, this.yho.SelectGridProxy(this.HRu, !0)
     }
-    NxC() {
+    XqC() {
         const t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoguelikeSelectPhantomId);
         if (t) {
             var e = this.RoguelikeChooseData.RogueGainEntryList.findIndex(e => e.ConfigId === t);

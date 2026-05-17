@@ -66,12 +66,14 @@ let VehicleTagComponent = class VehicleTagComponent extends BaseTagComponent_1.B
                 if (this.RemoveListenDriverTagChange(t), t.Seat === this.PerformComp?.DriverSeat) {
                     var i = t.PassengerEntity.GetComponent(220);
                     if (i)
-                        for (var [, s] of this.VehicleToDriverTagIdMap)
-                            for (const h of s) i.RemoveTag(h);
-                    var e = t.PassengerEntity.GetComponent(225);
-                    if (e)
-                        for (var [, o] of this.VehicleToDriverBuffIdMap)
-                            for (const r of o) e.RemoveBuff(r, -1, "MotorTag.Buff")
+                        for (var [s, e] of this.VehicleToDriverTagIdMap)
+                            if (this.HasTag(s))
+                                for (const f of e) i.RemoveTag(f);
+                    var o = t.PassengerEntity.GetComponent(225);
+                    if (o)
+                        for (var [h, r] of this.VehicleToDriverBuffIdMap)
+                            if (this.HasTag(h))
+                                for (const n of r) o.RemoveBuff(n, -1, "MotorTag.Buff")
                 }
                 this.RemoveAllTagsForPassenger(t.PassengerEntity), this.PassengerTagMap.size || this.RemoveEnterVehicleTagsForVehicle()
             }

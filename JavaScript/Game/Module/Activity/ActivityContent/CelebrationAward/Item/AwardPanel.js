@@ -15,13 +15,13 @@ const UE = require("ue"),
     REWARD_COUNT = 3;
 class AwardPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.LOe = void 0, this.bVC = [], this.FVc = () => {
+        super(...arguments), this.Pe = void 0, this.LOe = void 0, this.TWC = [], this.FVc = () => {
             1 === this.Pe.RewardState && ActivityTimePointRewardController_1.ActivityTimePointRewardController.GetRewardById(this.LOe, this.Pe.Id)
-        }, this.wVC = () => {
+        }, this.RWC = () => {
             this.jbe(0)
-        }, this.PVC = () => {
+        }, this.LWC = () => {
             this.jbe(1)
-        }, this.AVC = () => {
+        }, this.bWC = () => {
             this.jbe(2)
         }
     }
@@ -43,9 +43,9 @@ class AwardPanel extends UiPanelBase_1.UiPanelBase {
             [13, UE.UIItem],
             [14, UE.UIItem]
         ], this.BtnBindInfo = [
-            [1, this.wVC],
-            [2, this.PVC],
-            [3, this.AVC],
+            [1, this.RWC],
+            [2, this.LWC],
+            [3, this.bWC],
             [9, this.FVc]
         ]
     }
@@ -54,7 +54,7 @@ class AwardPanel extends UiPanelBase_1.UiPanelBase {
         let t = 1;
         for (let e = 0; e < REWARD_COUNT; e++) {
             var r = new AwardItem_1.AwardItem;
-            this.bVC.push(r), i.push(r.CreateThenShowByActorAsync(this.GetButton(t++).GetOwner()))
+            this.TWC.push(r), i.push(r.CreateThenShowByActorAsync(this.GetButton(t++).GetOwner()))
         }
         await Promise.all(i)
     }
@@ -67,7 +67,7 @@ class AwardPanel extends UiPanelBase_1.UiPanelBase {
         if (i)
             for (let e = 0; e < REWARD_COUNT; e++) {
                 var t = i.Rewards[e];
-                this.bVC[e].Refresh(this.Pe, t)
+                this.TWC[e].Refresh(this.Pe, t)
             }
     }
     RefreshState(i, e) {
@@ -76,12 +76,12 @@ class AwardPanel extends UiPanelBase_1.UiPanelBase {
             n = 2 === i.RewardState,
             r = (this.GetItem(10).SetUIActive(t), this.GetItem(11).SetUIActive(r), this.GetItem(12).SetUIActive(n), this.GetItem(13).SetUIActive(n), this.GetItem(14).SetUIActive(n), this.GetItem(8).SetUIActive(r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e), this.GetItem(6).SetUIActive(t), this.GetItem(4).SetUIActive(t), t && (n = i.RewardTime - TimeUtil_1.TimeUtil.GetServerTimeStamp(), this.w11(n), n <= 1) && (i.HasUnlock = !0), ConfigManager_1.ConfigManager.ActivityTimePointRewardConfig.GetTimePointRewardById(i.Id));
         if (r) {
-            for (let e = 0; e < REWARD_COUNT; e++) this.bVC[e].RefreshState(i);
-            this.GetItem(0).SetUIActive(1 === i.RewardState), this.MHC(i)
+            for (let e = 0; e < REWARD_COUNT; e++) this.TWC[e].RefreshState(i);
+            this.GetItem(0).SetUIActive(1 === i.RewardState), this.PXC(i)
         }
     }
-    MHC(i) {
-        for (let e = 0; e < REWARD_COUNT; e++) this.bVC[e].RefreshState(i)
+    PXC(i) {
+        for (let e = 0; e < REWARD_COUNT; e++) this.TWC[e].RefreshState(i)
     }
     w11(e) {
         var i, t, e = e * TimeUtil_1.TimeUtil.Millisecond;

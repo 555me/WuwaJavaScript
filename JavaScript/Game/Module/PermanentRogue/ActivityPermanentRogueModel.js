@@ -335,6 +335,15 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase {
             e = RogueResThemeById_1.configRogueResThemeById.GetConfig(e);
         return t[1] = e?.PointItemMax ?? 0, t
     }
+    HasShopGoodsSoldOut(e) {
+        e = RogueResThemeById_1.configRogueResThemeById.GetConfig(e);
+        if (e)
+            for (const r of ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(e.ShopId)) {
+                var t = r.GetGoodsData();
+                if (t.HasBuyLimit() && 0 !== t.GetRemainingCount()) return !1
+            }
+        return !0
+    }
     CheckShopRedDot(e) {
         if (!e) return !1;
         var t = RogueResThemeById_1.configRogueResThemeById.GetConfig(e);

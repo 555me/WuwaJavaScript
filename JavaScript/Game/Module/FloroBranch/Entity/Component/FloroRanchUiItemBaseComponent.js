@@ -27,6 +27,7 @@ class FloroRanchUiItemBaseComponent extends FloroRanchEntityComponentBase_1.Flor
     async PlayFusionShowAnim() {}
     async PlayEvolveUpAnim() {}
     async PlaySkillAnim() {}
+    async PlayLevelUpAnim() {}
     PlayVideo() {}
 }
 exports.FloroRanchUiItemBaseComponent = FloroRanchUiItemBaseComponent;

@@ -9,7 +9,7 @@ var __decorate = this && this.__decorate || function(t, i, e, s) {
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.SceneCameraDisplayComponent = exports.SceneSubCamera = exports.CameraAberrationView = void 0;
+}), exports.SceneCameraDisplayComponent = exports.SceneSubCamera = exports.SceneFixInputData = exports.CameraAberrationView = void 0;
 const UE = require("ue"),
     ActorSystem_1 = require("../../Core/Actor/ActorSystem"),
     Log_1 = require("../../Core/Common/Log"),
@@ -54,9 +54,24 @@ class CameraAberrationView {
     }
 }
 exports.CameraAberrationView = CameraAberrationView;
+class SceneFixInputData {
+    constructor() {
+        this.PitchLimitMin = 0, this.PitchLimitMax = 0, this.YawLimitMin = 0, this.YawLimitMax = 0, this.PitchInputSpeed = 0, this.YawInputSpeed = 0
+    }
+    Set(t, i, e, s, h, r) {
+        return this.PitchLimitMin = t, this.PitchLimitMax = i, this.YawLimitMin = e, this.YawLimitMax = s, this.PitchInputSpeed = h, this.YawInputSpeed = r, this
+    }
+    DeepCopy(t) {
+        this.PitchLimitMin = t.PitchLimitMin, this.PitchLimitMax = t.PitchLimitMax, this.YawLimitMin = t.YawLimitMin, this.YawLimitMax = t.YawLimitMax, this.PitchInputSpeed = t.PitchInputSpeed, this.YawInputSpeed = t.YawInputSpeed
+    }
+    Reset() {
+        this.PitchLimitMin = 0, this.PitchLimitMax = 0, this.YawLimitMin = 0, this.YawLimitMax = 0, this.PitchInputSpeed = 0, this.YawInputSpeed = 0
+    }
+}
+exports.SceneFixInputData = SceneFixInputData;
 class SceneSubCamera {
     constructor() {
-        this.Type = 2, this.Camera = void 0, this.FadeIn = -0, this.FadeInFunc = 0, this.FadeInExp = 0, this.FadeOut = -0, this.FadeOutFunc = 0, this.FadeOutExp = 0, this.IsBinding = !1, this.IsKeepUi = !1, this.IsCameraAberrationEnable = !1, this.CameraAberrationView = void 0
+        this.Type = 2, this.Camera = void 0, this.StartRotation = Rotator_1.Rotator.Create(), this.FadeIn = -0, this.FadeInFunc = 0, this.FadeInExp = 0, this.FadeOut = -0, this.FadeOutFunc = 0, this.FadeOutExp = 0, this.IsBinding = !1, this.IsKeepUi = !1, this.IsCameraAberrationEnable = !1, this.CameraAberrationView = void 0, this.CanAcceptInput = !1, this.FixInputData = void 0
     }
     Clear() {
         this.Camera?.IsValid() && (ActorSystem_1.ActorSystem.Put("SceneSubCamera.Clear", this.Camera), this.Camera = void 0)
@@ -139,7 +154,7 @@ let SceneCameraDisplayComponent = class SceneCameraDisplayComponent extends Enti
         this.CurSceneSubCamera?.CameraAberrationView && this.CurSceneSubCamera.CameraAberrationView.Update(t)
     }
     gxr() {
-        this.dxr.IsBinding = !1, this.dxr.Camera.CameraComponent.bConstrainAspectRatio = !1, this.dxr.Type = 2, this.dxr.IsKeepUi = !0
+        this.dxr.IsBinding = !1, this.dxr.Camera.CameraComponent.bConstrainAspectRatio = !1, this.dxr.Type = 2, this.dxr.IsKeepUi = !0, this.dxr.CanAcceptInput = !1
     }
     SetUiActive(t) {
         t ? 0 < this.Cxr && this.Cxr-- : this.Cxr++, 0 !== this.Cxr && t || 1 < this.Cxr && !t || (UiLayer_1.UiLayer.SetLayerActive(UiLayerType_1.ELayerType.Pop, t), UiLayer_1.UiLayer.SetLayerActive(UiLayerType_1.ELayerType.Float, t), t ? (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(2), ModelManager_1.ModelManager.InputDistributeModel.RemoveInputDistributeTag(InputDistributeDefine_1.inputDistributeTagDefine.BlockAllInputTag), InputDistributeController_1.InputDistributeController.RefreshInputTag(), UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag("SceneCameraDisplayComponent.SetUiActive")) : (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(2), ModelManager_1.ModelManager.InputDistributeModel.SetInputDistributeTag(InputDistributeDefine_1.inputDistributeTagDefine.BlockAllInputTag), UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag("SceneCameraDisplayComponent.SetUiActive")))

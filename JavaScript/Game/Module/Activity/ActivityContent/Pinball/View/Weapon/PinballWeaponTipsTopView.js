@@ -11,7 +11,7 @@ const UE = require("ue"),
     ActivityManager_1 = require("../../../../ActivityManager");
 class PinballWeaponTipsTopView extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.uKC = !0, this.zkC = i => {
+        super(...arguments), this.Pe = void 0, this.IZC = !0, this.S3C = i => {
             this.Pe ? ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_PinballActivity).RequestWeaponLock(this.Pe.IncId, 0 === i) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "锁定武器失败，武器数据为空")
         }
     }
@@ -23,20 +23,20 @@ class PinballWeaponTipsTopView extends UiPanelBase_1.UiPanelBase {
             [3, UE.UIText],
             [4, UE.UIExtendToggle]
         ], this.BtnBindInfo = [
-            [4, this.zkC]
+            [4, this.S3C]
         ]
     }
     Refresh(i) {
         this.Pe = i, this.Hqe()
     }
     SetLockToggleShowState(i) {
-        this.uKC = i
+        this.IZC = i
     }
     Hqe() {
         this.Pe && (this.RefreshLockToggleShowState(), this.TrySetTextureByPath(ConfigManager_1.ConfigManager.PinballConfig?.GetPinballWeaponQualityConfigById(this.Pe.Quality)?.TexQuality, this.GetTexture(0)), this.TrySetTextureByPath(this.Pe.Icon, this.GetTexture(1)), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(2), this.Pe.Name), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(3), ConfigManager_1.ConfigManager.PinballConfig?.GetPinballWeaponTypeName(this.Pe.Type)), this.GetExtendToggle(4)?.SetToggleStateForce(this.Pe.GetIsLock() ? 0 : 1))
     }
     RefreshLockToggleShowState() {
-        this.GetExtendToggle(4)?.RootUIComp.SetUIActive(this.uKC)
+        this.GetExtendToggle(4)?.RootUIComp.SetUIActive(this.IZC)
     }
 }
 exports.PinballWeaponTipsTopView = PinballWeaponTipsTopView;

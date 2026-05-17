@@ -52,19 +52,19 @@ let RoleDriveVehicleComponent = class RoleDriveVehicleComponent extends Characte
         }, this.OnBanMotorTag = (t, e) => {
             this.VehicleEntity && e && (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(this.VehicleEntity, !1, "禁用摩托", !0), e = this.VehicleEntity.GetComponent(249)) && e.TryLeaveAllAtOnce(0, "OnBanMotorTag")
         }, this.OnEnterOrExitUnopenedArea = t => {
-            t ? this.TagComp?.AddTag(1558395960) : this.TagComp?.RemoveTag(1558395960)
+            this.VehicleEntity && t && (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(this.VehicleEntity, !1, "禁用摩托", !0), t = this.VehicleEntity.GetComponent(249)) && t.TryLeaveAllAtOnce(0, "OnEnterOrExitUnopenedArea")
         }, this.OnMoveStateChanged = (t, e) => {
             this.ForceStopAddMove()
         }
     }
     OnStart() {
-        return !!super.OnStart() && (EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.OnMoveStateChanged), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterOrExitUnopenedArea, this.OnEnterOrExitUnopenedArea), !0)
+        return !!super.OnStart() && (EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.OnMoveStateChanged), !0)
     }
     OnTick(t) {
         super.OnTick(t), this.IsOnVehicle || (t = this.ActorComp.Actor.BasedMovement, BasePlatform_1.BasePlatformController.GetBasePlatformByBasedMovementInfo(t) instanceof BasePlatform_1.VehicleBasePlatform ? this.SetWaterEffect(!1) : this.SetWaterEffect(!0))
     }
     OnEnd() {
-        return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.OnMoveStateChanged), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterOrExitUnopenedArea, this.OnEnterOrExitUnopenedArea), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSkillEnd, this.OnBounceSkillEnd) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillEnd, this.OnBounceSkillEnd), this.ParaglidingDelayHandle && TimerSystem_1.TimerSystem.Remove(this.ParaglidingDelayHandle), this.ParaglidingDelayHandle = void 0, this.GuaranteeBounceSkillEndHandle && TimerSystem_1.TimerSystem.Remove(this.GuaranteeBounceSkillEndHandle), this.GuaranteeBounceSkillEndHandle = void 0, super.OnEnd()
+        return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.OnMoveStateChanged), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSkillEnd, this.OnBounceSkillEnd) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillEnd, this.OnBounceSkillEnd), this.ParaglidingDelayHandle && TimerSystem_1.TimerSystem.Remove(this.ParaglidingDelayHandle), this.ParaglidingDelayHandle = void 0, this.GuaranteeBounceSkillEndHandle && TimerSystem_1.TimerSystem.Remove(this.GuaranteeBounceSkillEndHandle), this.GuaranteeBounceSkillEndHandle = void 0, super.OnEnd()
     }
     LeaveVehiclePerform(t) {
         switch (t.ExitType) {
@@ -118,10 +118,10 @@ let RoleDriveVehicleComponent = class RoleDriveVehicleComponent extends Characte
         }, VehicleConfig_1.PARAGLIDING_DELAY_MILISECONDS), this.TagComp.RemoveTag(525255941)
     }
     ListenAutoLeave() {
-        super.ListenAutoLeave(), this.BuffComp?.HasBuffAuthority() && (this.TagComp?.AddTagAddOrRemoveListener(-648310348, this.lFm), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharAfterFrozenChange, this.OYm), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitAnim, this.OnCharBeHitAnim)), this.ActorComp?.IsRoleAndCtrlByMe && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.OnRoleDead), "Motorcycle" === this.VehicleType && this.TagComp?.AddTagAddOrRemoveListener(379437700, this.OnBanMotorTag)
+        super.ListenAutoLeave(), this.BuffComp?.HasBuffAuthority() && (this.TagComp?.AddTagAddOrRemoveListener(-648310348, this.lFm), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharAfterFrozenChange, this.OYm), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitAnim, this.OnCharBeHitAnim)), this.ActorComp?.IsRoleAndCtrlByMe && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.OnRoleDead), "Motorcycle" === this.VehicleType && (this.TagComp?.AddTagAddOrRemoveListener(379437700, this.OnBanMotorTag), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterOrExitUnopenedArea, this.OnEnterOrExitUnopenedArea))
     }
     RemoveListenAutoLeave() {
-        super.RemoveListenAutoLeave(), this.BuffComp?.HasBuffAuthority() && (this.TagComp?.RemoveTagAddOrRemoveListener(-648310348, this.lFm), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharAfterFrozenChange, this.OYm), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitAnim, this.OnCharBeHitAnim)), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.OnRoleDead) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.OnRoleDead), "Motorcycle" === this.VehicleType && this.TagComp?.RemoveTagAddOrRemoveListener(379437700, this.OnBanMotorTag)
+        super.RemoveListenAutoLeave(), this.BuffComp?.HasBuffAuthority() && (this.TagComp?.RemoveTagAddOrRemoveListener(-648310348, this.lFm), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharAfterFrozenChange, this.OYm), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitAnim, this.OnCharBeHitAnim)), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.OnRoleDead) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.OnRoleDead), "Motorcycle" === this.VehicleType && (this.TagComp?.RemoveTagAddOrRemoveListener(379437700, this.OnBanMotorTag), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterOrExitUnopenedArea, this.OnEnterOrExitUnopenedArea))
     }
     _Fm() {
         return FormationAttributeController_1.FormationAttributeController.GetValue(16) <= 0

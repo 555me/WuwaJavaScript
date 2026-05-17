@@ -16,31 +16,31 @@ class GuessJokerPlotActionRunner {
     }
     Xjg() {
         var t, i, s;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "猜鬼牌剧情 - PlotActionRunner.InterruptCurrentAction：interrupt current action"), this.CurrentAction && (s = (t = this.CurrentAction).Timing, i = t.PlayerType, s = this.rrC(s, i), this.TMg.delete(s), this.bMg = !1, this.Qjg.delete(t), this.OnActionDone(t), t.Finish(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "猜鬼牌剧情 - PlotActionRunner.InterruptCurrentAction：finish current action"), this.CurrentAction = void 0)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "猜鬼牌剧情 - PlotActionRunner.InterruptCurrentAction：interrupt current action"), this.CurrentAction && (s = (t = this.CurrentAction).Timing, i = t.PlayerType, s = this.doC(s, i), this.TMg.delete(s), this.bMg = !1, this.Qjg.delete(t), this.OnActionDone(t), t.Finish(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "猜鬼牌剧情 - PlotActionRunner.InterruptCurrentAction：finish current action"), this.CurrentAction = void 0)
     }
     LMg(t, i) {
         for (const s of this.Queue)
             if (s && !s.IsDone() && void 0 !== s.PlayerType && void 0 !== s.Timing && s.Timing === t && s.PlayerType === i) return !0;
         return !1
     }
-    rrC(t, i) {
+    doC(t, i) {
         return t + "_" + i
     }
     wMg(t, i) {
-        t = this.rrC(t, i);
+        t = this.doC(t, i);
         return this.TMg.has(t)
     }
     PMg(t, i) {
-        t = this.rrC(t, i), i = this.IMg.get(t);
+        t = this.doC(t, i), i = this.IMg.get(t);
         return !!i && Date.now() < i
     }
     AMg(t, i) {
         var s = t.Cd;
-        0 < s && (i = this.rrC(i, t.PlayerType), this.IMg.set(i, Date.now() + s))
+        0 < s && (i = this.doC(i, t.PlayerType), this.IMg.set(i, Date.now() + s))
     }
     Tick(t) {
         var i, s;
-        void 0 === this.CurrentAction && 0 < this.Queue.length && (this.CurrentAction = this.GetNextAction(), this.CurrentAction) && this.CurrentAction.Start(), this.CurrentAction && (this.CurrentAction.Tick(t), i = (t = this.CurrentAction).Timing, s = t.PlayerType, s = this.rrC(i, s), this.TMg.has(s) || this.TMg.add(s), this.bMg || t.IsInDelay || (this.AMg(t, i), this.bMg = !0), this.CurrentAction.IsDone()) && (this.OnActionDone(this.CurrentAction), this.CurrentAction.Finish(), this.CurrentAction = void 0)
+        void 0 === this.CurrentAction && 0 < this.Queue.length && (this.CurrentAction = this.GetNextAction(), this.CurrentAction) && this.CurrentAction.Start(), this.CurrentAction && (this.CurrentAction.Tick(t), i = (t = this.CurrentAction).Timing, s = t.PlayerType, s = this.doC(i, s), this.TMg.has(s) || this.TMg.add(s), this.bMg || t.IsInDelay || (this.AMg(t, i), this.bMg = !0), this.CurrentAction.IsDone()) && (this.OnActionDone(this.CurrentAction), this.CurrentAction.Finish(), this.CurrentAction = void 0)
     }
     GetNextAction() {
         let t = void 0;
@@ -70,7 +70,7 @@ class GuessJokerPlotActionRunner {
     OnActionDone(t) {
         var i = t.Timing,
             t = t.PlayerType,
-            i = this.rrC(i, t);
+            i = this.doC(i, t);
         this.TMg.delete(i), this.bMg = !1
     }
     Destroy() {

@@ -148,7 +148,7 @@ class PlotBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         t?.IsValid() && (t = t.SequencePlayer.GetSpawnedActorByGuid(e.Guid, !0))?.IsValid() && ControllerHolder_1.ControllerHolder.ItemInspectController.BindItemInspectActor(t)
     }
     static EnablePlotInteract(e) {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnableInteractPlot, e, !1, "Blueprint")
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnableInteractPlot, e, !1)
     }
     static EnableCameraShake(e, t) {
         ControllerHolder_1.ControllerHolder.SequenceController.EnableCameraShake(e, t)

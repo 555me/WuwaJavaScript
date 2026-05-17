@@ -31,9 +31,9 @@ let MotorcycleRoadWayComponent = class MotorcycleRoadWayComponent extends Entity
         }, this.$qg = () => {
             if (!this.DDg && this.nLg) {
                 var t = (0, TransportDefine_1.getRoadwayAutopilotSprintConfig)(this.Jwf.Roadway);
-                if (1 === t || 2 === t) return void this.ztC()
+                if (1 === t || 2 === t) return void this.hrC()
             }
-            this.ZtC()
+            this.lrC()
         }, this.jqg = (t, e) => {
             this.DDg = e
         }
@@ -64,10 +64,10 @@ let MotorcycleRoadWayComponent = class MotorcycleRoadWayComponent extends Entity
             }
         }
     }
-    ztC() {
+    hrC() {
         this.Lie?.HasTag(motorRoadUnlimitedNitroTag) || this.Lie?.AddTag(motorRoadUnlimitedNitroTag)
     }
-    ZtC() {
+    lrC() {
         this.Lie?.HasTag(motorRoadUnlimitedNitroTag) && this.Lie?.RemoveTag(motorRoadUnlimitedNitroTag)
     }
     GetNearestRoadway() {
@@ -80,7 +80,7 @@ let MotorcycleRoadWayComponent = class MotorcycleRoadWayComponent extends Entity
         return this.nLg
     }
 };
-MotorcycleRoadWayComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(357)], MotorcycleRoadWayComponent), exports.MotorcycleRoadWayComponent = MotorcycleRoadWayComponent;
+MotorcycleRoadWayComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(358)], MotorcycleRoadWayComponent), exports.MotorcycleRoadWayComponent = MotorcycleRoadWayComponent;
 class NearestRoadway {
     constructor() {
         this.NearestPos = Vector_1.Vector.Create(), this.Roadway = void 0

@@ -49,7 +49,7 @@ class AiPatrolController {
     }
     ResetConfig(t) {
         var i;
-        t && t !== this.$ie && (this.$ie = t, this.Yie || (this.Yie = new AiPatrolConfig_1.AiPatrolConfig), this.Yie.Init(t), this.Zie = !1, t = this.Hte.CreatureData?.GetPbEntityInitData()) && ((t = (0, IComponent_1.getComponent)(t.ComponentsData, "AiComponent")) && (void 0 !== t.Patrol ? (t.Patrol.SplineEntityId && (this.Yie.SplineEntityId = t.Patrol.SplineEntityId), t.Patrol.SplineEntityId || (this.Yie.Id = 0), t.Patrol.IsCircle ? (this.Yie.Loop = !0, this.Yie.CirclePatrol = !0) : this.Yie.CirclePatrol = !1, (t = Protocol_1.Aki.Protocol.Xes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(27186, t, () => {})) : this.Yie.Id = 0), 0 !== this.Yie.Id) && (t = this.Hte.Entity.GetComponent(220)) && !t.HasTag(i = 2003306528) && t.AddTag(i)
+        t && t !== this.$ie && (this.$ie = t, this.Yie || (this.Yie = new AiPatrolConfig_1.AiPatrolConfig), this.Yie.Init(t), this.Zie = !1, t = this.Hte.CreatureData?.GetPbEntityInitData()) && ((t = (0, IComponent_1.getComponent)(t.ComponentsData, "AiComponent")) && (void 0 !== t.Patrol ? (t.Patrol.SplineEntityId && (this.Yie.SplineEntityId = t.Patrol.SplineEntityId), t.Patrol.SplineEntityId || (this.Yie.Id = 0), t.Patrol.IsCircle ? (this.Yie.Loop = !0, this.Yie.CirclePatrol = !0) : this.Yie.CirclePatrol = !1, (t = Protocol_1.Aki.Protocol.Xes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(21531, t, () => {})) : this.Yie.Id = 0), 0 !== this.Yie.Id) && (t = this.Hte.Entity.GetComponent(220)) && !t.HasTag(i = 2003306528) && t.AddTag(i)
     }
     GetConfig() {
         return this.Yie

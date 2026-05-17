@@ -148,6 +148,12 @@ class RoleSkillTreeItem extends UiPanelBase_1.UiPanelBase {
     SetSkillBranchTipsVisible(e) {
         this.k$f?.SetSkillBranchTipsVisible(e)
     }
+    RefreshAllShowTags() {
+        for (const e of this.vdo.GetSkillNodeItems()) e.RefreshShowTag();
+        for (const i of this.Mdo)
+            for (const t of i.GetSkillNodeItems()) t.RefreshShowTag();
+        this.Edo?.RefreshShowTag(), this.aIm?.RefreshShowTag()
+    }
     GetGuideUiItemAndUiItemForShowEx(e) {
         if ("FirstDoubleTag" === e[0]) {
             let e = void 0;

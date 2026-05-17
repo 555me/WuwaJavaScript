@@ -135,10 +135,10 @@ class SurvivorsRogueMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy 
         Info_1.Info.IsInTouch() || this.DesktopSkillPanel || await this.sXc()
     }
     async nXc() {
-        this.MobileSkillPanel = await this.CreateChildPanel("DynSurvivorSkill", this.View.GetContentPanel(), SurvivorsRogueSkillPanel_1.SurvivorsRogueSkillPanel, !0, !0, 36)
+        this.MobileSkillPanel = await this.CreateChildPanel("DynSurvivorSkill", this.View.GetContentPanel(), SurvivorsRogueSkillPanel_1.SurvivorsRogueSkillPanel, !0, !0, 37)
     }
     async sXc() {
-        this.DesktopSkillPanel = await this.CreateChildPanel("PC_DynSurvivorSkill", UiLayer_1.UiLayer.GetBattleViewUnit(1), SurvivorsRogueSkillPanel_1.SurvivorsRogueSkillPanel, !0, !0, 35)
+        this.DesktopSkillPanel = await this.CreateChildPanel("PC_DynSurvivorSkill", UiLayer_1.UiLayer.GetBattleViewUnit(1), SurvivorsRogueSkillPanel_1.SurvivorsRogueSkillPanel, !0, !0, 36)
     }
     async pRd(e) {
         var i = new SurvivorsRogueBossTrackedMarker_1.SurvivorsRogueBossTrackedMarker(e);

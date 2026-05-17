@@ -17,13 +17,13 @@ const Log_1 = require("../../../Core/Common/Log"),
 exports.INFO_DISPLAY_ITEM_TYPE = 12;
 class InfoDisplayController extends ControllerBase_1.ControllerBase {
     static OpenInfoDisplay(e, o, r, n = !1, i) {
-        if (UiManager_1.UiManager.IsViewOpen("InfoDisplayTypeOneView") || UiManager_1.UiManager.IsViewOpen("InfoDisplayTypeTwoView") || UiManager_1.UiManager.IsViewOpen("InfoDisplayTypeThreeView") || UiManager_1.UiManager.IsViewOpen("InfoDisplayTypeFourNewView")) return !1;
+        if (UiManager_1.UiManager.IsViewOpen("InfoDisplayTypeOneView") || UiManager_1.UiManager.IsViewOpen("InfoDisplayTypeTwoView") || UiManager_1.UiManager.IsViewOpen("InfoDisplayTypeThreeView") || UiManager_1.UiManager.IsViewOpen("InfoDisplayTypeFourNewView") || UiManager_1.UiManager.IsViewOpen("InfoDisplayTypeFiveView")) return !1;
         var a = CommonParamById_1.configCommonParamById.GetIntConfig("infodisplay_use_item_cd");
         if (0 !== InfoDisplayController.njt && Time_1.Time.Now - InfoDisplayController.njt <= 1e3 * a) return ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("InDisplayCd"), !1;
         let t = void 0;
         ModelManager_1.ModelManager.InfoDisplayModel.SetCurrentOpenInformationId(e);
         a = ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayType(e);
-        return 1 === a ? t = "InfoDisplayTypeOneView" : 2 === a ? t = "InfoDisplayTypeTwoView" : 3 === a ? t = "InfoDisplayTypeThreeView" : 4 === a && (t = "InfoDisplayTypeFourNewView"), n ? UiManager_1.UiManager.OpenViewByPlot(t, r, o) : i ? UiManager_1.UiManager.OpenViewWithLayer(t, i, void 0, o) : UiManager_1.UiManager.OpenView(t, void 0, o), InfoDisplayController.njt = Time_1.Time.Now, !0
+        return 1 === a ? t = "InfoDisplayTypeOneView" : 2 === a ? t = "InfoDisplayTypeTwoView" : 3 === a ? t = "InfoDisplayTypeThreeView" : 4 === a ? t = "InfoDisplayTypeFourNewView" : 5 === a && (t = "InfoDisplayTypeFiveView"), n ? UiManager_1.UiManager.OpenViewByPlot(t, r, o) : i ? UiManager_1.UiManager.OpenViewWithLayer(t, i, void 0, o) : UiManager_1.UiManager.OpenView(t, void 0, o), InfoDisplayController.njt = Time_1.Time.Now, !0
     }
     static OpenInfoDisplayImgView() {
         UiManager_1.UiManager.OpenView("InfoDisplayImgView")
@@ -45,8 +45,8 @@ class InfoDisplayController extends ControllerBase_1.ControllerBase {
     }
     static RequestReadDisplayInfo(e) {
         var o = new Protocol_1.Aki.Protocol.bos;
-        o.T9n = e, Net_1.Net.Call(22616, o, e => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("InfoDisplay", 27, "协议接收", ["协议id", "10162"]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20544)
+        o.T9n = e, Net_1.Net.Call(18925, o, e => {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("InfoDisplay", 27, "协议接收", ["协议id", "10162"]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23410)
         })
     }
 }(exports.InfoDisplayController = InfoDisplayController).njt = 0, InfoDisplayController.OnItemUse = (e, o) => {

@@ -22,7 +22,7 @@ class GameplayCueFollow extends GameplayCueEffect_1.GameplayCueEffect {
     OnTick(t) {
         super.OnTick(t), this.eja(t)
     }
-    AttachEffect() {
+    AttachEffect(t = 0) {
         this.eja()
     }
     SetTargetMeshAndSocket() {

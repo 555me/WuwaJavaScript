@@ -20,7 +20,7 @@ const Time_1 = require("../../../Core/Common/Time"),
     RoguelikeTalentTreeViewModel_1 = require("./View/TalentTree/RoguelikeTalentTreeViewModel");
 class RoguelikeModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Rao = void 0, this.Uao = 0, this.Aao = void 0, this.Pao = 0, this.xao = 0, this.wao = void 0, this.Bao = new StateRef_1.StateRef("game_rogue_room_type", "none"), this.bao = void 0, this.qao = new Map, this.Gao = new Map, this.Nao = new Map, this.TempCountdown = void 0, this.ShowRewardList = void 0, this.CurDungeonId = void 0, this.Oao = 0, this.SelectRoleViewShowRoleList = [], this.SelectRoleViewRecommendRoleList = [], this.CurRoomId = void 0, this.CurRoomTypeId = void 0, this.FAC = void 0, this.NAC = void 0
+        super(...arguments), this.Rao = void 0, this.Uao = 0, this.Aao = void 0, this.Pao = 0, this.xao = 0, this.wao = void 0, this.Bao = new StateRef_1.StateRef("game_rogue_room_type", "none"), this.bao = void 0, this.qao = new Map, this.Gao = new Map, this.Nao = new Map, this.TempCountdown = void 0, this.ShowRewardList = void 0, this.CurDungeonId = void 0, this.Oao = 0, this.SelectRoleViewShowRoleList = [], this.SelectRoleViewRecommendRoleList = [], this.CurRoomId = void 0, this.CurRoomTypeId = void 0, this.jBC = void 0, this.$BC = void 0
     }
     OnInit() {
         return !0
@@ -100,10 +100,10 @@ class RoguelikeModel extends ModelBase_1.ModelBase {
         return this.Oao
     }
     GetEntranceViewModel() {
-        return void 0 === this.FAC && (this.FAC = new RoguelikeEntranceViewModel_1.RoguelikeEntranceViewModel), this.FAC
+        return void 0 === this.jBC && (this.jBC = new RoguelikeEntranceViewModel_1.RoguelikeEntranceViewModel), this.jBC
     }
     ClearEntranceViewModel() {
-        this.FAC = void 0
+        this.jBC = void 0
     }
     SetRoguelikeChooseData(e) {
         for (const t of e) this.qao.set(t.c5n, new RoguelikeChooseData_1.RoguelikeChooseData(t))
@@ -137,16 +137,16 @@ class RoguelikeModel extends ModelBase_1.ModelBase {
         return !(!t || !e || !t.GuideInstArray) && t.GuideInstArray.includes(e.Id)
     }
     GetTalentTreeViewModel() {
-        return void 0 === this.NAC && (this.NAC = new RoguelikeTalentTreeViewModel_1.RoguelikeTalentTreeViewModel), this.NAC
+        return void 0 === this.$BC && (this.$BC = new RoguelikeTalentTreeViewModel_1.RoguelikeTalentTreeViewModel), this.$BC
     }
     ClearTalentTreeViewModel() {
-        this.NAC = void 0
+        this.$BC = void 0
     }
     get RoguelikeSkillDataMap() {
         return this.Gao
     }
     SetRoguelikeSkillData(e, t) {
-        this.Gao.set(e, t), this.NAC?.RefreshLineTypeMap()
+        this.Gao.set(e, t), this.$BC?.RefreshLineTypeMap()
     }
     CheckHasCanUnlockSkill() {
         var e = this.GetParamConfigBySeasonId();

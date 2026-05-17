@@ -90,7 +90,7 @@ let PlayerBuffComponent = PlayerBuffComponent_1 = class PlayerBuffComponent exte
                         f = MathUtils_1.MathUtils.LongToNumber(n.Rjn),
                         i = n.cVn ?? ActiveBuffConfigs_1.INVALID_BUFF_HANDLE;
                     let t = 0;
-                    0 !== MathUtils_1.MathUtils.LongToNumber(n.Htp) && (t = MathUtils_1.MathUtils.LongToNumber(n.Htp)), this.AddBuffRemote(r, i, t, {
+                    0 !== MathUtils_1.MathUtils.LongToNumber(n.Z1p) && (t = MathUtils_1.MathUtils.LongToNumber(n.Z1p)), this.AddBuffRemote(r, i, t, {
                         Level: n.F6n,
                         InstigatorId: f,
                         ApplyType: n.xjn,
@@ -132,7 +132,7 @@ let PlayerBuffComponent = PlayerBuffComponent_1 = class PlayerBuffComponent exte
         return this.GetEntity()?.GetComponent(44)
     }
     GetAttributeComponent() {
-        return this.GetEntity()?.GetComponent(186)
+        return this.GetEntity()?.GetComponent(185)
     }
     GetTagComponent() {
         return this.GetEntity()?.GetComponent(220)
@@ -198,19 +198,19 @@ let PlayerBuffComponent = PlayerBuffComponent_1 = class PlayerBuffComponent exte
         PlayerBuffComponent_1.N__.Start(), t && t.IsActive() !== e && (this.BroadcastActivateBuff(t, e), super.OnBuffActiveChanged(t, e)), PlayerBuffComponent_1.N__.Stop()
     }
     BroadcastAddBuff(t, e, o, n, r) {
-        !t || t.Id < 0 || !this.NeedBroadcastBuff(t, n) || !t.IsInstantBuff() && t.Handle < 0 || ((n = Protocol_1.Aki.Protocol.ie_.create()).uVn = t.Handle, n.s5n = MathUtils_1.MathUtils.NumberToLong(t.Id), n.F6n = t.Level, n.Rjn = t.InstigatorId ?? 0, n.xjn = e, n.n5n = t.Duration, n.Bjn = t.StackCount, n.WHn = t.IsActive(), n.x9n = r, n.Htp = MathUtils_1.MathUtils.NumberToLong(0), void 0 !== t.GetConfigOverrideListenerId() && void 0 !== (e = t.Config.Id) && e !== t.Id && (n.Htp = MathUtils_1.MathUtils.NumberToLong(e)), CombatMessage_1.CombatNet.Send(23218, this.Entity, Protocol_1.Aki.Protocol.ie_.create(n), t.PreMessageId, t.MessageId, o))
+        !t || t.Id < 0 || !this.NeedBroadcastBuff(t, n) || !t.IsInstantBuff() && t.Handle < 0 || ((n = Protocol_1.Aki.Protocol.ie_.create()).uVn = t.Handle, n.s5n = MathUtils_1.MathUtils.NumberToLong(t.Id), n.F6n = t.Level, n.Rjn = t.InstigatorId ?? 0, n.xjn = e, n.n5n = t.Duration, n.Bjn = t.StackCount, n.WHn = t.IsActive(), n.x9n = r, n.Z1p = MathUtils_1.MathUtils.NumberToLong(0), void 0 !== t.GetConfigOverrideListenerId() && void 0 !== (e = t.Config.Id) && e !== t.Id && (n.Z1p = MathUtils_1.MathUtils.NumberToLong(e)), CombatMessage_1.CombatNet.Send(29439, this.Entity, Protocol_1.Aki.Protocol.ie_.create(n), t.PreMessageId, t.MessageId, o))
     }
     BroadcastActivateBuff(t, e) {
         var o;
-        PlayerBuffComponent_1.R__.Start(), !t || t.Id < 0 || !this.NeedBroadcastBuff(t) || ((o = Protocol_1.Aki.Protocol.pe_.create()).uVn = t.Handle, o.qjn = e, CombatMessage_1.CombatNet.Send(17978, this.Entity, o)), PlayerBuffComponent_1.R__.Stop()
+        PlayerBuffComponent_1.R__.Start(), !t || t.Id < 0 || !this.NeedBroadcastBuff(t) || ((o = Protocol_1.Aki.Protocol.pe_.create()).uVn = t.Handle, o.qjn = e, CombatMessage_1.CombatNet.Send(28202, this.Entity, o)), PlayerBuffComponent_1.R__.Stop()
     }
     BroadcastBuffStackChanged(t, e, o, n, r, f, i, a) {
         var s;
-        !t || t.Id < 0 || !this.NeedBroadcastBuff(t) || ((s = Protocol_1.Aki.Protocol.Re_.create()).cVn = t.Handle, s.Gjn = o, s.Ojn = n, s.Rjn = a ?? 0, s.$L1 = 1 === r, s.WL1 = 1 === f, 0 < (o = t.GetRemainDuration()) && (s.n5n = o), s.x9n = i ?? "", CombatMessage_1.CombatNet.Send(16898, this.Entity, s, void 0))
+        !t || t.Id < 0 || !this.NeedBroadcastBuff(t) || ((s = Protocol_1.Aki.Protocol.Re_.create()).cVn = t.Handle, s.Gjn = o, s.Ojn = n, s.Rjn = a ?? 0, s.$L1 = 1 === r, s.WL1 = 1 === f, 0 < (o = t.GetRemainDuration()) && (s.n5n = o), s.x9n = i ?? "", CombatMessage_1.CombatNet.Send(20056, this.Entity, s, void 0))
     }
     BroadcastRemoveBuff(t, e, o, n, r) {
         var f, i;
-        !t || t.Id < 0 || !this.NeedBroadcastBuff(t) || (f = this.Entity.GetComponent(0)?.GetCreatureDataId(), (i = Protocol_1.Aki.Protocol.re_.create()).uVn = t.Handle, i.F4n = MathUtils_1.MathUtils.NumberToLong(f), i.Ojn = e, i.x9n = r ?? "", CombatMessage_1.CombatNet.Send(23896, this.Entity, i, o, void 0, n))
+        !t || t.Id < 0 || !this.NeedBroadcastBuff(t) || (f = this.Entity.GetComponent(0)?.GetCreatureDataId(), (i = Protocol_1.Aki.Protocol.re_.create()).uVn = t.Handle, i.F4n = MathUtils_1.MathUtils.NumberToLong(f), i.Ojn = e, i.x9n = r ?? "", CombatMessage_1.CombatNet.Send(29211, this.Entity, i, o, void 0, n))
     }
     AddBuffOrder(t, e) {
         CombatLog_1.CombatLog.Warn("Buff", this.Entity, "[buffComp] 客户端暂不能给其它玩家添加队伍buff", ["buffId", t], ["持有者", this.GetDebugName()], ["原因", e.Reason])

@@ -23,16 +23,30 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil"),
     PayShopFlySkinItem_1 = require("../../PayShopTab/TabItem/PayShopFlySkinItem"),
     PayShopItem_1 = require("../../PayShopTab/TabItem/PayShopItem"),
+    PayShopOrnamentItem_1 = require("../../PayShopTab/TabItem/PayShopOrnamentItem"),
     PayShopSkinItem_1 = require("../../PayShopTab/TabItem/PayShopSkinItem"),
     GiftPackageMonthlyCardItem_1 = require("./GiftPackageMonthlyCardItem"),
-    GiftPackageSupplyPackItem_1 = require("./GiftPackageSupplyPackItem");
+    GiftPackageSupplyPackItem_1 = require("./GiftPackageSupplyPackItem"),
+    giftItemRegistry = [{
+        Check: e => e.CheckIfRoleSkinGoods(),
+        Resource: "UiItem_ShopSkinItem",
+        Create: () => new PayShopSkinItem_1.PayShopSkinItem
+    }, {
+        Check: e => e.CheckIfFlySkinGoods(),
+        Resource: "UiItem_ShopSkinItem",
+        Create: () => new PayShopFlySkinItem_1.PayShopFlySkinItem
+    }, {
+        Check: e => e.CheckIfOrnamentGoods(),
+        Resource: "UiItem_ShopSkinItem",
+        Create: () => new PayShopOrnamentItem_1.PayShopOrnamentItem
+    }];
 class GiftPackageDetailsView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this._yl = void 0, this.uyl = void 0, this.Goods = void 0, this.GoodsData = void 0, this.ResellTimerId = void 0, this.ConfirmBtn = void 0, this.l4i = ItemDefines_1.EItemFunctionType.ManualOpenGift, this._4i = void 0, this.xe = void 0, this.bAt = () => {
+        super(...arguments), this._yl = void 0, this.w$p = void 0, this.Goods = void 0, this.GoodsData = void 0, this.ResellTimerId = void 0, this.ConfirmBtn = void 0, this.l4i = ItemDefines_1.EItemFunctionType.ManualOpenGift, this._4i = void 0, this.xe = void 0, this.bAt = () => {
             this.CloseMe()
         }, this.qAt = () => {
             var e;
-            this.IsEnoughMoney() && this.GoodsData.IfPayGift() ? (ControllerHolder_1.ControllerHolder.PayGiftController.SdkPay(this.GoodsData.Id), this.CloseMe()) : this.IsEnoughMoney() && !this.GoodsData.IfPayGift() ? (ControllerHolder_1.ControllerHolder.PayShopController.SendRequestPayShopBuy(this.GoodsData.Id), this.CloseMe()) : this.GoodsData.Price.Id === ItemDefines_1.EItemId.PayGold ? (ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopViewToRecharge(), this.CloseMe()) : (e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(this.GoodsData.Price.Id), e = new LguiUtil_1.TableTextArgNew(e.Name), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ShopResourceNotEnough", e))
+            this.IsEnoughMoney() && this.GoodsData.IfPayGift() ? (ControllerHolder_1.ControllerHolder.PayGiftController.SdkPay(this.GoodsData.Id), this.CloseMe()) : this.IsEnoughMoney() && !this.GoodsData.IfPayGift() ? (ControllerHolder_1.ControllerHolder.PayShopController.SendRequestPayShopBuy(this.GoodsData.Id), this.CloseMe()) : this.GoodsData.Price.Id === ItemDefines_1.EItemId.PayGold ? (e = (e = this.Goods.GetPriceData()).NowPrice - e.OwnNumber(), ModelManager_1.ModelManager.PayShopModel.RechargeInsufficientDeficit = e, ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopViewToRecharge(), this.CloseMe()) : (e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(this.GoodsData.Price.Id), e = new LguiUtil_1.TableTextArgNew(e.Name), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ShopResourceNotEnough", e))
         }, this.Pgi = () => {
             this.CloseMe()
         }, this.P3i = () => {
@@ -81,29 +95,18 @@ class GiftPackageDetailsView extends UiViewBase_1.UiViewBase {
     async OnCreateAsync() {
         await this.sGe(this.Goods)
     }
-    async sGe(e) {
-        const t = new CustomPromise_1.CustomPromise;
-        var i = e.CheckIfRoleSkinGoods(),
-            s = e.CheckIfFlySkinGoods(),
-            e = this.cyl(e);
-        i || s ? i ? LguiResourceManager_1.LguiResourceManager.LoadPrefabByResourceId(e, void 0, e => {
-            this.uyl = new PayShopSkinItem_1.PayShopSkinItem, this.uyl.CreateByActorAsync(e).finally(() => {
-                t.SetResult(!0)
+    async sGe(t) {
+        const i = new CustomPromise_1.CustomPromise,
+            s = giftItemRegistry.find(e => e.Check(t));
+        s ? LguiResourceManager_1.LguiResourceManager.LoadPrefabByResourceId(s.Resource, void 0, e => {
+            this.w$p = s.Create(), this.w$p.CreateByActorAsync(e).finally(() => {
+                i.SetResult(!0)
             })
-        }) : s && LguiResourceManager_1.LguiResourceManager.LoadPrefabByResourceId(e, void 0, e => {
-            this.uyl = new PayShopFlySkinItem_1.PayShopFlySkinItem, this.uyl.CreateByActorAsync(e).finally(() => {
-                t.SetResult(!0)
-            })
-        }) : LguiResourceManager_1.LguiResourceManager.LoadPrefabByResourceId(e, void 0, e => {
+        }) : LguiResourceManager_1.LguiResourceManager.LoadPrefabByResourceId("UiItem_ShopItem", void 0, e => {
             this._yl = new PayShopItem_1.PayShopItem, this._yl.CreateByActorAsync(e).finally(() => {
-                t.SetResult(!0)
+                i.SetResult(!0)
             })
-        }), await t.Promise
-    }
-    cyl(e) {
-        var t = e.CheckIfRoleSkinGoods(),
-            e = e.CheckIfFlySkinGoods();
-        return t || e ? "UiItem_ShopSkinItem" : "UiItem_ShopItem"
+        }), await i.Promise
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PayShopGoodsBuy, this.bAt)
@@ -113,10 +116,10 @@ class GiftPackageDetailsView extends UiViewBase_1.UiViewBase {
     }
     OnStart() {
         var e;
-        this.xe && (this.ConfirmBtn = new ButtonItem_1.ButtonItem(this.GetItem(5)), this.ConfirmBtn.SetFunction(this.qAt), e = this.GetItem(1), this.l4i === ItemDefines_1.EItemFunctionType.AutoOpenMonthCard ? this._4i = new GiftPackageMonthlyCardItem_1.GiftPackageMonthlyCardItem(this.xe, e) : this.l4i !== ItemDefines_1.EItemFunctionType.AutoOpenGift && this.l4i !== ItemDefines_1.EItemFunctionType.ManualOpenGift || (this._4i = new GiftPackageSupplyPackItem_1.GiftPackageSupplyPackItem(this.xe, e, this.Goods)), this._yl?.GetOriginalItem()?.SetUIParent(this.GetItem(0), !1), this.uyl?.GetOriginalItem()?.SetUIParent(this.GetItem(0), !1), this._yl?.SetActive(!0), this.uyl?.SetActive(!0))
+        this.xe && (this.ConfirmBtn = new ButtonItem_1.ButtonItem(this.GetItem(5)), this.ConfirmBtn.SetFunction(this.qAt), e = this.GetItem(1), this.l4i === ItemDefines_1.EItemFunctionType.AutoOpenMonthCard ? this._4i = new GiftPackageMonthlyCardItem_1.GiftPackageMonthlyCardItem(this.xe, e) : this.l4i !== ItemDefines_1.EItemFunctionType.AutoOpenGift && this.l4i !== ItemDefines_1.EItemFunctionType.ManualOpenGift || (this._4i = new GiftPackageSupplyPackItem_1.GiftPackageSupplyPackItem(this.xe, e, this.Goods)), this._yl?.GetOriginalItem()?.SetUIParent(this.GetItem(0), !1), this.w$p?.GetOriginalItem()?.SetUIParent(this.GetItem(0), !1), this._yl?.SetActive(!0), this.w$p?.SetActive(!0))
     }
     OnBeforeShow() {
-        this._yl?.HidePackageViewElement(), this.myl(), this._yl?.Refresh(this.Goods, !1, 0), this.uyl?.Refresh(this.Goods, !1, 0), this.SetInteractionGroup(), this.P3i(), this.ITt(), this.kV_(), this.pK1(), this.IBg()
+        this._yl?.HidePackageViewElement(), this.myl(), this._yl?.Refresh(this.Goods, !1, 0), this.w$p?.Refresh(this.Goods, !1, 0), this.SetInteractionGroup(), this.P3i(), this.ITt(), this.kV_(), this.pK1(), this.IBg()
     }
     myl() {
         var e = ConfigManager_1.ConfigManager.PayShopConfig.GetMonthCardShopId();

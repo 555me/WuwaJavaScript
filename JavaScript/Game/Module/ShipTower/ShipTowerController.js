@@ -15,16 +15,16 @@ const Log_1 = require("../../../Core/Common/Log"),
     UiManager_1 = require("../../Ui/UiManager");
 class ShipTowerController extends UiControllerBase_1.UiControllerBase {
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(29149, e => {
+        Net_1.Net.Register(26641, e => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "My_", ["割草爬塔活动副本积分结算推送", e]), UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag("ShipTower"), ModelManager_1.ModelManager.ShipTowerModel.UpdateResultNotify(e)
-        }), Net_1.Net.Register(23122, e => {
+        }), Net_1.Net.Register(20814, e => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "Ey_", ["割草爬塔关卡信息更新", e]), ModelManager_1.ModelManager.ShipTowerModel.UpdateLevelPlayNotify(e)
-        }), Net_1.Net.Register(28725, e => {
+        }), Net_1.Net.Register(26381, e => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "_O1", ["割草爬塔局内周期更新推送", e]), ModelManager_1.ModelManager.ShipTowerModel.UpdateSeasonNotify(e)
         })
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(29149), Net_1.Net.UnRegister(23122), Net_1.Net.UnRegister(28725)
+        Net_1.Net.UnRegister(26641), Net_1.Net.UnRegister(20814), Net_1.Net.UnRegister(26381)
     }
     static OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.Jn_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddCommonItemList, this.PG_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.m7_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CrossDay, this.Wjd)
@@ -36,11 +36,11 @@ class ShipTowerController extends UiControllerBase_1.UiControllerBase {
         var t = e.TeamDataList[0],
             n = e.TeamDataList[1],
             a = new Protocol_1.Aki.Protocol.Yn_,
-            e = (a.ELl = e.Id, a.TLl = e.GetAllTeamBuffIdList(), a.LLl = n.GetRoleIdListEdit(), a.E8C = this.s6C(e), a.xQ_ = r, ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.Yn_ = a, (o ? n : t).GetRoleIdListEdit()),
+            e = (a.ELl = e.Id, a.TLl = e.GetAllTeamBuffIdList(), a.LLl = n.GetRoleIdListEdit(), a.sjC = this.HjC(e), a.xQ_ = r, ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.Yn_ = a, (o ? n : t).GetRoleIdListEdit()),
             r = (o ? n : t).InstId;
         ControllerHolder_1.ControllerHolder.InstanceDungeonController.PrewarTeamFightRequest(r, e, 0, 0)
     }
-    static s6C(e) {
+    static HjC(e) {
         const o = [];
         return e.TeamDataList.forEach(e => {
             e.RoleList.forEach(e => {
@@ -51,37 +51,37 @@ class ShipTowerController extends UiControllerBase_1.UiControllerBase {
     }
     static async SlashAndTowerInfoRequest() {
         var e = Protocol_1.Aki.Protocol.Cy_.create(),
-            e = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "Cy_"), await Net_1.Net.CallAsync(29010, e));
+            e = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "Cy_"), await Net_1.Net.CallAsync(19991, e));
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "gy_", ["", e]), ModelManager_1.ModelManager.ShipTowerModel.SlashAndTowerInfoResponse(e)
     }
     static async SlashAndTowerScoreRewardRequest(e, o) {
         var r = new Protocol_1.Aki.Protocol.py_,
-            e = (r.s5n = e, r.cOl = o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "py_", ["", r]), await Net_1.Net.CallAsync(20516, r));
+            e = (r.s5n = e, r.cOl = o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "py_", ["", r]), await Net_1.Net.CallAsync(29579, r));
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "vy_", ["", e]), ModelManager_1.ModelManager.ShipTowerModel.SlashAndTowerScoreRewardResponse(e)
     }
     static async EndLessHistoryRequest() {
         var e = Protocol_1.Aki.Protocol.yy_.create(),
-            e = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "yy_"), await Net_1.Net.CallAsync(21531, e));
+            e = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "yy_"), await Net_1.Net.CallAsync(17579, e));
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "Sy_", ["", e]), ModelManager_1.ModelManager.ShipTowerModel.EndLessHistoryResponse(e)
     }
     static async SlashAndTowerSaveRecordRequest(e) {
         var o = new Protocol_1.Aki.Protocol.Iy_,
-            o = (o.s5n = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "Iy_", ["", o]), await Net_1.Net.CallAsync(18724, o));
+            o = (o.s5n = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "Iy_", ["", o]), await Net_1.Net.CallAsync(25369, o));
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "Ty_", ["", o]), ModelManager_1.ModelManager.ShipTowerModel.SlashAndTowerSaveRecordResponse(e, o)
     }
     static async SlashAndTowerResetRequest(e) {
         var o = new Protocol_1.Aki.Protocol.by_,
-            o = (o.s5n = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "by_", ["", o]), await Net_1.Net.CallAsync(27921, o));
+            o = (o.s5n = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "by_", ["", o]), await Net_1.Net.CallAsync(24247, o));
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "Ly_", ["", o]), ModelManager_1.ModelManager.ShipTowerModel.SlashAndTowerResetResponse(e, o)
     }
     static async SlashAndTowerRecommendRequest(e) {
         var o = new Protocol_1.Aki.Protocol.wy_,
-            o = (o.s5n = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "wy_", ["", o]), await Net_1.Net.CallAsync(22005, o));
+            o = (o.s5n = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "wy_", ["", o]), await Net_1.Net.CallAsync(17051, o));
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "Ry_", ["", o]), ModelManager_1.ModelManager.ShipTowerModel.SlashAndTowerRecommendResponse(e, o)
     }
     static async SlashAndTowerReviewRequest() {
         var e = Protocol_1.Aki.Protocol.lG_.create(),
-            e = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "lG_"), await Net_1.Net.CallAsync(27584, e));
+            e = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "lG_"), await Net_1.Net.CallAsync(16220, e));
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "_G_", ["", e]), ModelManager_1.ModelManager.ShipTowerModel.SlashAndTowerReviewResponse(e)
     }
 }(exports.ShipTowerController = ShipTowerController).Jn_ = () => {

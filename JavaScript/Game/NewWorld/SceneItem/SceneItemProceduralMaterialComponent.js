@@ -23,12 +23,12 @@ class CustomPrimitiveDataConfig {
 }
 let SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_1 = class SceneItemProceduralMaterialComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.EIe = void 0, this.Hte = void 0, this.Lo = void 0, this.e0C = new Map, this.Rnn = () => {
+        super(...arguments), this.EIe = void 0, this.Hte = void 0, this.Lo = void 0, this.wyC = new Map, this.Rnn = () => {
             var e = this.Hte.GetInteractionMainActor();
             if (e) {
                 var t = e.GetAllActor();
                 if (t && 0 !== t.Num())
-                    for (const o of this.Lo.ProceduralMaterialConfigs) "CustomPrimitiveData" === o.Type && this.t0C(o, t)
+                    for (const o of this.Lo.ProceduralMaterialConfigs) "CustomPrimitiveData" === o.Type && this.PyC(o, t)
             }
         }
     }
@@ -40,12 +40,12 @@ let SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_
     OnStart() {
         return this.Hte = this.Entity.GetComponent(217), this.Hte.GetIsSceneInteractionLoadCompleted() ? this.Rnn() : EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.Rnn), !0
     }
-    t0C(e, t) {
+    PyC(e, t) {
         for (const r of e.PrimitiveConfigs) {
             let e = void 0;
             if (e = "Chair" === r.KeyPrefix ? r.KeyPrefix : e) {
-                this.e0C.has(e) || this.e0C.set(e, new CustomPrimitiveDataConfig(e));
-                var o = this.e0C.get(e);
+                this.wyC.has(e) || this.wyC.set(e, new CustomPrimitiveDataConfig(e));
+                var o = this.wyC.get(e);
                 o.IndexList.includes(r.Index) || o.IndexList.push(r.Index);
                 for (let e = 0; e < t.Num(); e++) {
                     var i = t.GetKey(e);
@@ -55,7 +55,7 @@ let SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_
         }
     }
     SetCustomPrimitiveData(e, t) {
-        var o = this.e0C.get(e);
+        var o = this.wyC.get(e);
         if (o) {
             for (const n of o.ReferenceActors)
                 if (n && n.IsValid()) {
@@ -70,5 +70,5 @@ let SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_
         } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 93, "[ProceduralMaterialComp] 没有记录该类型交互物的数据，请检查配置", ["type", e])
     }
 };
-SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(358)], SceneItemProceduralMaterialComponent), exports.SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent;
+SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(359)], SceneItemProceduralMaterialComponent), exports.SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent;
 //# sourceMappingURL=SceneItemProceduralMaterialComponent.js.map

@@ -55,43 +55,46 @@ class CameraBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     static GetFightCameraRotation() {
         return ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.CameraRotation.ToUeRotator()
     }
+    static GetFightCameraForward(r) {
+        return ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.CameraForward.ToUeVectorOld()
+    }
     static GetFightCameraActor() {
         return ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.CameraActor
     }
     static SetFightCameraFollow(r) {
         ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.IsFollowing = r
     }
-    static ApplyCameraModify(r, e, a, t, i, o, n, l, c, C, u, s, _) {
-        CameraUtility_1.CameraUtility.CheckApplyCameraModifyCondition(ModelManager_1.ModelManager.CreatureModel.GetEntityById(u), o, s, (0, puerts_1.$unref)(_)) && ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ApplyCameraModify(r, e, a, t, o, n, i, l, c, void 0, C)
+    static ApplyCameraModify(r, e, a, t, o, i, n, l, c, C, u, s, _) {
+        CameraUtility_1.CameraUtility.CheckApplyCameraModifyCondition(ModelManager_1.ModelManager.CreatureModel.GetEntityById(u), i, s, (0, puerts_1.$unref)(_)) && ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ApplyCameraModify(r, e, a, t, i, n, o, l, c, void 0, C)
     }
-    static ApplyCameraGuide(r, e, a, t, i, o, n, l, c) {
+    static ApplyCameraGuide(r, e, a, t, o, i, n, l, c) {
         CameraBlueprintFunctionLibrary.CacheLookAtVector || (CameraBlueprintFunctionLibrary.CacheLookAtVector = Vector_1.Vector.Create()), CameraBlueprintFunctionLibrary.CacheLookAtVector1 || (CameraBlueprintFunctionLibrary.CacheLookAtVector1 = Vector_1.Vector.Create()), CameraBlueprintFunctionLibrary.CacheLookAtVector.FromUeVector(r);
         let C = void 0;
-        o.IsNearlyZero(MathUtils_1.MathUtils.KindaSmallNumber) || (CameraBlueprintFunctionLibrary.CacheLookAtVector1.FromUeVector(o), C = CameraBlueprintFunctionLibrary.CacheLookAtVector1), ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ApplyCameraGuide(CameraBlueprintFunctionLibrary.CacheLookAtVector, e, a, t, i, C, 0 === n ? void 0 : n, l, c)
+        i.IsNearlyZero(MathUtils_1.MathUtils.KindaSmallNumber) || (CameraBlueprintFunctionLibrary.CacheLookAtVector1.FromUeVector(i), C = CameraBlueprintFunctionLibrary.CacheLookAtVector1), ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ApplyCameraGuide(CameraBlueprintFunctionLibrary.CacheLookAtVector, e, a, t, o, C, 0 === n ? void 0 : n, l, c)
     }
     static ExitCameraGuide() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] ExitCameraGuide"), ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ExitCameraGuide()
     }
-    static EnterCameraExplore(r, e, a, t, i, o, n) {
+    static EnterCameraExplore(r, e, a, t, o, i, n) {
         e = UE.KismetMathLibrary.Conv_VectorToVectorDouble(e), a = UE.KismetMathLibrary.Conv_VectorToVectorDouble(a);
-        ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.EnterCameraExplore(r, e, a, t, i, o, n)
+        ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.EnterCameraExplore(r, e, a, t, o, i, n)
     }
     static ExitCameraExplore(r) {
         ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ExitCameraExplore(r)
     }
-    static PlayCameraSequence(r, e, a, t, i, o, n, l, c, C, u, s, _, m) {
-        var e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e);
-        return !!e && !!(e = e.Entity?.GetComponent(3)?.Actor) && !!CameraUtility_1.CameraUtility.CheckCameraSequenceCondition(e, r) && ControllerHolder_1.ControllerHolder.CameraController.SequenceCamera.PlayerComponent.PlayCameraSequence(a, t, i, e, FNameUtil_1.FNameUtil.GetDynamicFName(o), FNameUtil_1.FNameUtil.GetDynamicFName(n), l, c, C, u, s, _, m)
+    static PlayCameraSequence(r, e, a, t, o, i, n, l, c, C, u, s, _, m) {
+        var d, M = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e);
+        return !!M && !!(d = M.Entity?.GetComponent(3)?.Actor) && !!CameraUtility_1.CameraUtility.CheckCameraSequenceCondition(d, r) && (M = (r = (M.Entity?.GetComponent(44))?.CurrentSkill) ? e : void 0, e = r ? r.SkillId : void 0, ControllerHolder_1.ControllerHolder.CameraController.SequenceCamera.PlayerComponent.PlayCameraSequence(a, t, o, d, FNameUtil_1.FNameUtil.GetDynamicFName(i), FNameUtil_1.FNameUtil.GetDynamicFName(n), l, c, C, u, s, _, m, void 0, void 0, M, e))
     }
     static GetWidgetCameraActor() {
         return ControllerHolder_1.ControllerHolder.CameraController.WidgetCamera.DisplayComponent.CineCamera
     }
-    static SetWidgetCameraBlendParams(r, e, a, t, i, o, n, l, c, C, u) {
+    static SetWidgetCameraBlendParams(r, e, a, t, o, i, n, l, c, C, u) {
         n = UE.KismetMathLibrary.Conv_VectorToVectorDouble(n);
-        ControllerHolder_1.ControllerHolder.CameraController.WidgetCamera.BlendComponent.SetBlendParams(r, e, a, t, i, o, n, l, c, C, u)
+        ControllerHolder_1.ControllerHolder.CameraController.WidgetCamera.BlendComponent.SetBlendParams(r, e, a, t, o, i, n, l, c, C, u)
     }
-    static PlayCameraOrbital(r, e, a, t, i) {
-        ControllerHolder_1.ControllerHolder.CameraController.OrbitalCamera.PlayerComponent.PlayCameraOrbital(r, e, a, t, i)
+    static PlayCameraOrbital(r, e, a, t, o) {
+        ControllerHolder_1.ControllerHolder.CameraController.OrbitalCamera.PlayerComponent.PlayCameraOrbital(r, e, a, t, o)
     }
     static StopCameraOrbital() {
         ControllerHolder_1.ControllerHolder.CameraController.OrbitalCamera.PlayerComponent.StopCameraOrbital()

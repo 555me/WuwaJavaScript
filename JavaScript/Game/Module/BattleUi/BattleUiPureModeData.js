@@ -32,7 +32,7 @@ class BattleUiPureModeData {
         0 !== t && this.yEl !== t && (this.IsOpen ? (this.bl(!1), this.yEl = t, this.bl(!1)) : this.yEl = t)
     }
     bl(e) {
-        0 !== this.yEl && (2 === this.yEl ? ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildrenVisible(8, desktopHideChildren, e) : ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildrenVisible(8, padHideChildren, e))
+        0 !== this.yEl && (2 === this.yEl ? ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildrenVisible(9, desktopHideChildren, e) : ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildrenVisible(9, padHideChildren, e))
     }
 }
 exports.BattleUiPureModeData = BattleUiPureModeData;

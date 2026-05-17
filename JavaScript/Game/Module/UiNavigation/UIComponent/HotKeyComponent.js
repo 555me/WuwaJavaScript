@@ -187,6 +187,7 @@ class HotKeyComponent extends UiPanelBase_1.UiPanelBase {
     OnIsOccupancyFightInput() {
         return this.nqo?.IsOccupancyFightInput ?? !0
     }
+    SetDataCallback(t) {}
     OnPress(t) {}
     OnRelease(t) {}
     OnInputAxis(t, i) {}

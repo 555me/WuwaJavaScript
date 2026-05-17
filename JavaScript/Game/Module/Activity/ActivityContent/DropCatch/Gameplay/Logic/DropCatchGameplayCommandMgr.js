@@ -11,44 +11,44 @@ const Json_1 = require("../../../../../../../Core/Common/Json"),
     DropCatchGameplayBaseMgr_1 = require("./DropCatchGameplayBaseMgr");
 class DropCatchGameplayCommandMgr extends DropCatchGameplayBaseMgr_1.DropCatchGameplayBaseMgr {
     constructor() {
-        super(...arguments), this.HWg = new Map, this.jWg = new Map, this.$Wg = [], this.WWg = new Map, this.gz = [], this.GetLogicContext = () => this.Context
+        super(...arguments), this.$Wg = new Map, this.WWg = new Map, this.KWg = [], this.QWg = new Map, this.gz = [], this.GetLogicContext = () => this.Context
     }
     Init() {
-        this.HWg.clear(), this.jWg.clear(), this.$Wg.length = 0, this.WWg.clear(), this.gz.length = 0, this.KWg()
+        this.$Wg.clear(), this.WWg.clear(), this.KWg.length = 0, this.QWg.clear(), this.gz.length = 0, this.XWg()
     }
-    KWg() {
+    XWg() {
         var t = this.Context.GetProxy().GetGameplayConfig();
         if (t) {
-            this.QWg(t.GameplayTimeCommands, t => {
+            this.YWg(t.GameplayTimeCommands, t => {
                 var i = t.Time * TimeUtil_1.TimeUtil.InverseMillisecond,
-                    s = this.HWg.get(i) ?? [];
-                s.push(...t.Commands), this.HWg.set(i, s)
-            }), this.QWg(t.RemainingTimeCommands, t => {
+                    s = this.$Wg.get(i) ?? [];
+                s.push(...t.Commands), this.$Wg.set(i, s)
+            }), this.YWg(t.RemainingTimeCommands, t => {
                 var i = t.Time * TimeUtil_1.TimeUtil.InverseMillisecond,
-                    s = this.jWg.get(i) ?? [];
-                s.push(...t.Commands), this.jWg.set(i, s)
-            }), this.XWg(t.SkillCommands, t => {
-                this.$Wg.push(t)
+                    s = this.WWg.get(i) ?? [];
+                s.push(...t.Commands), this.WWg.set(i, s)
+            }), this.JWg(t.SkillCommands, t => {
+                this.KWg.push(t)
             });
             t = ConfigManager_1.ConfigManager.DropCatchConfig?.GetAllDropItemConfig();
             if (t)
-                for (const s of t) this.XWg(s.EffectCommands, t => {
-                    var i = this.WWg.get(s.Id) ?? [];
-                    i.push(t), this.WWg.set(s.Id, i)
+                for (const s of t) this.JWg(s.EffectCommands, t => {
+                    var i = this.QWg.get(s.Id) ?? [];
+                    i.push(t), this.QWg.set(s.Id, i)
                 })
         }
     }
     OnTick(t) {
-        this.YWg()
+        this.zWg()
     }
-    XWg(t, i) {
+    JWg(t, i) {
         if (!StringUtils_1.StringUtils.IsEmpty(t)) {
             t = Json_1.Json.Parse(t);
             if (t)
                 for (const s of t) i(s)
         }
     }
-    QWg(t, i) {
+    YWg(t, i) {
         if (!StringUtils_1.StringUtils.IsEmpty(t)) {
             t = Json_1.Json.Parse(t);
             if (t)
@@ -60,26 +60,26 @@ class DropCatchGameplayCommandMgr extends DropCatchGameplayBaseMgr_1.DropCatchGa
         s ? (s.Execute(this, s = i), Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 87, "ExecuteCommand success", ["CommandName", t], ["Params", s])) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "ExecuteCommand failed", ["CommandName", t])
     }
     ExecuteDropItemEffectCommand(t) {
-        t = this.WWg.get(t);
+        t = this.QWg.get(t);
         if (t)
             for (const i of t) this.ExecuteCommand(i.CommandName, i.Params)
     }
     ExecuteSkillCommand() {
-        for (const t of this.$Wg) this.ExecuteCommand(t.CommandName, t.Params)
+        for (const t of this.KWg) this.ExecuteCommand(t.CommandName, t.Params)
     }
-    YWg() {
+    zWg() {
         var t, i, s = this.Context.GetGameplayTimeMgr().GetTime();
         this.gz.length = 0;
-        for ([t, i] of this.HWg) s >= t && (i.forEach(t => {
+        for ([t, i] of this.$Wg) s >= t && (i.forEach(t => {
             this.ExecuteCommand(t.CommandName, t.Params)
         }), this.gz.push(t));
-        for (const a of this.gz) this.HWg.delete(a);
+        for (const a of this.gz) this.$Wg.delete(a);
         var o, e, r = this.Context.GetGameplayTimeMgr().GetRemainingTime();
         this.gz.length = 0;
-        for ([o, e] of this.jWg) r <= o && (e.forEach(t => {
+        for ([o, e] of this.WWg) r <= o && (e.forEach(t => {
             this.ExecuteCommand(t.CommandName, t.Params)
         }), this.gz.push(o));
-        for (const h of this.gz) this.jWg.delete(h)
+        for (const h of this.gz) this.WWg.delete(h)
     }
 }
 exports.DropCatchGameplayCommandMgr = DropCatchGameplayCommandMgr;

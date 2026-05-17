@@ -79,6 +79,9 @@ class GenericScrollViewNew {
         t = this.Sui.GetItemByKey(t);
         this.cNo.ScrollToLeft((0, puerts_1.$ref)(new UE.Vector2D(this.cNo.ContentUIItem.RelativeLocation)), t)
     }
+    ScrollToLeftByItem(t) {
+        this.cNo.ScrollToLeft((0, puerts_1.$ref)(new UE.Vector2D(this.cNo.ContentUIItem.RelativeLocation)), t)
+    }
     ScrollToRight(t) {
         t = this.Sui.GetItemByKey(t);
         this.cNo.ScrollToRight((0, puerts_1.$ref)(new UE.Vector2D(this.cNo.ContentUIItem.RelativeLocation)), t)
@@ -126,6 +129,10 @@ class GenericScrollViewNew {
         var i = (0, puerts_1.$ref)(3),
             r = (0, puerts_1.$ref)(3);
         return this.cNo.GetOutOfBottomBoundsType(t, i, r, e), this.cNo.Vertical ? (0, puerts_1.$unref)(i) : (0, puerts_1.$unref)(r)
+    }
+    IsItemFullyOutOfViewport(t, e) {
+        var i = this.cNo.Vertical ? t.GetHeight() : t.GetWidth();
+        return this.IsItemInViewport(t, e + i)
     }
 }
 exports.GenericScrollViewNew = GenericScrollViewNew;

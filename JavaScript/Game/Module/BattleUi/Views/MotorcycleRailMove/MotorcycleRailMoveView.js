@@ -43,10 +43,10 @@ class MotorcycleRailMoveView extends UiTickViewBase_1.UiTickViewBase {
         super.OnStart(), this.Hwc()
     }
     OnBeforeShow() {
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(14, [12, 7, 8, 39, 40], !1)
+        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(15, [12, 7, 8, 40, 41], !1)
     }
     OnAfterHide() {
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(14, [12, 7, 8, 39, 40], !0)
+        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(15, [12, 7, 8, 40, 41], !0)
     }
     async NewAllSkillItems() {
         var e = [this.GetItem(0).GetOwner(), this.GetItem(1).GetOwner()];

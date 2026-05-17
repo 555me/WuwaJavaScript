@@ -228,13 +228,13 @@ class InputManager {
         return void 0 !== this.ImmersiveMouseModule && this.ImmersiveMouseModule.IsImmersiveInputPaused()
     }
     static GetImmersiveInputWakeState() {
-        return this.BRC
+        return this.xPC
     }
     static SetImmersiveInputWakeState(e, t) {
-        this.BRC !== t && (this.BRC = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnImmersiveInputStateChange, e, t))
+        this.xPC !== t && (this.xPC = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnImmersiveInputStateChange, e, t))
     }
 }
-exports.InputManager = InputManager, (_a = InputManager).ymr = 0, InputManager.Amr = !1, InputManager.Pmr = !1, InputManager.gU = !1, InputManager.Umr = new InputViewRecord_1.InputViewRecord, InputManager.DisableShortcutKeyViewRecord = new InputViewRecord_1.InputViewRecord, InputManager.DisableCloseViewByShortcutKeyViewRecord = new InputViewRecord_1.InputViewRecord, InputManager.m9s = void 0, InputManager.$ya = new ViewHotKeyHandleContainer_1.ViewHotKeyHandleContainer, InputManager.IsAutoMoveCursorToCenter = !0, InputManager.IsAltPress = !1, InputManager.ImmersiveMouseModule = void 0, InputManager.m9m = new Map, InputManager.BRC = !1, InputManager.il = () => {
+exports.InputManager = InputManager, (_a = InputManager).ymr = 0, InputManager.Amr = !1, InputManager.Pmr = !1, InputManager.gU = !1, InputManager.Umr = new InputViewRecord_1.InputViewRecord, InputManager.DisableShortcutKeyViewRecord = new InputViewRecord_1.InputViewRecord, InputManager.DisableCloseViewByShortcutKeyViewRecord = new InputViewRecord_1.InputViewRecord, InputManager.m9s = void 0, InputManager.$ya = new ViewHotKeyHandleContainer_1.ViewHotKeyHandleContainer, InputManager.IsAutoMoveCursorToCenter = !0, InputManager.IsAltPress = !1, InputManager.ImmersiveMouseModule = void 0, InputManager.m9m = new Map, InputManager.xPC = !1, InputManager.il = () => {
     InputManager.gU || (InputManager.smr(), InputManager.gU = !0, InputManager.Umr.Clear(), InputManager.DisableShortcutKeyViewRecord.Clear(), InputManager.DisableCloseViewByShortcutKeyViewRecord.Clear(), InputManager.IsAltPress = !1, _a.ImmersiveMouseModule = new ImmersiveMouseModule_1.ImmersiveMouseModule, _a.ImmersiveMouseModule.Initialize()), UE.KuroInputFunctionLibrary.ClearInputModeReply()
 }, InputManager.ht = () => {
     InputManager.gU && (InputManager.Bfe(), InputManager.Umr.Clear(), InputManager.DisableShortcutKeyViewRecord.Clear(), InputManager.DisableCloseViewByShortcutKeyViewRecord.Clear(), InputManager.$ya?.Clear(), InputManager.gU = !1, InputManager.IsAltPress = !1)

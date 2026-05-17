@@ -85,13 +85,13 @@ class RoleAudioController extends ControllerBase_1.ControllerBase {
             for (const t of e) this.p6g.add(t.Id)
     }
     static OnInit() {
-        return this.sca(), this.Sir = (CommonParamById_1.configCommonParamById.GetIntConfig("LowEndurancePercent") ?? 0) / 1e4, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseSkill, this.ero), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenTreasureBox, this.yir), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.dLe), FormationAttributeController_1.FormationAttributeController.AddValueListener(1, this.Pni), Net_1.Net.Register(26071, this.fIm), !0
+        return this.sca(), this._Vp(), this.Sir = (CommonParamById_1.configCommonParamById.GetIntConfig("LowEndurancePercent") ?? 0) / 1e4, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseSkill, this.ero), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenTreasureBox, this.yir), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.dLe), FormationAttributeController_1.FormationAttributeController.AddValueListener(1, this.Pni), Net_1.Net.Register(25832, this.fIm), !0
     }
     static OnTick() {
         return this.BKa ? (this.bKa(), this.Pln = Time_1.Time.Now) : Global_1.Global.BaseCharacter && this.n$t && ModelManager_1.ModelManager.GameModeModel.WorldDone && !ModelManager_1.ModelManager.GameModeModel.IsTeleport && (this.n$t?.MoveComp?.IsMoving ? this.Phn = MIN_INTERVAL_TIME : this.Phn = INTERVAL_TIME, Time_1.Time.Now - this.Pln < this.Phn || (this.Pln = Time_1.Time.Now, this.SetUpdateAudioDynamicTrace())), !0
     }
     static OnClear() {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUseSkill, this.ero), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenTreasureBox, this.yir), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.dLe), FormationAttributeController_1.FormationAttributeController.RemoveValueListener(1, this.Pni), Net_1.Net.UnRegister(26071), !0
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUseSkill, this.ero), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenTreasureBox, this.yir), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.dLe), FormationAttributeController_1.FormationAttributeController.RemoveValueListener(1, this.Pni), Net_1.Net.UnRegister(25832), !0
     }
     static SetUpdateAudioDynamicTrace(e = !1) {
         this.qKa = e, this.BKa || (this.BKa = !0, this.OKa = !1)
@@ -104,7 +104,7 @@ class RoleAudioController extends ControllerBase_1.ControllerBase {
         var i = e?.GetComponent(3),
             r = e?.GetComponent(204),
             n = r?.GetAkComponent();
-        return e && i && r && n && r.IsConfig() ? this.xzs(i.CreatureData.GetPbDataId(), e.Id, n, o, RoleAudioController.GetRoleAudioConfig(r.GetConfig(), o), t) : 0
+        return e && i && r && n && r.IsConfig() ? (2004 === o && this.uVp(e), this.xzs(i.CreatureData.GetPbDataId(), e.Id, n, o, RoleAudioController.GetRoleAudioConfig(r.GetConfig(), o), t)) : 0
     }
     static xzs(e, o, t, i, r, n) {
         var l, a = this.aca.get(0);
@@ -158,6 +158,15 @@ class RoleAudioController extends ControllerBase_1.ControllerBase {
         0 !== this.iau && 0 === this.iau && (t = o.GetComponent(113).PositionState, e !== CharacterUnifiedStateTypes_1.ECharMoveState.Sprint) && (AudioSystem_1.AudioSystem.ExecuteAction(this.iau, 0, {
             TransitionDuration: 1e3
         }), this.iau = 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[RoleAudio] PostEvent 打断角色加速语音", ["RoleId", o?.GetComponent(3)?.CreatureData.GetPbDataId()], ["MoveState", e], ["PositionState", t])
+    }
+    static _Vp() {
+        this.cVp = CommonParamById_1.configCommonParamById.GetIntConfig("DodgeProgressionAudioTime") ?? 0;
+        var e = CommonParamById_1.configCommonParamById.GetStringArrayConfig("DodgeProgressionAudioEventList");
+        e && (this.dVp = [], this.dVp.push(...e))
+    }
+    static uVp(e) {
+        var o, t, i, r, n;
+        this.cVp && this.dVp && 0 !== this.dVp.length && (o = (t = e?.GetComponent(204))?.GetAkComponent(), e) && t && o && ((i = (t = Time_1.Time.Now) - this.mVp) >= this.cVp && (this.gVp = 0), r = Math.min(this.dVp.length - 1, this.gVp), n = this.dVp[r], AudioSystem_1.AudioSystem.PostEvent(n, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[RoleAudio] 播放闪避递进音效", ["RoleId", e.GetComponent(3)?.CreatureData.GetPbDataId()], ["Event", n], ["Index", r], ["SubTime", i]), this.gVp = Math.min(this.dVp.length - 1, this.gVp + 1), this.mVp = t)
     }
     static CheckSkillAudioId(e) {
         return this.p6g.has(e)
@@ -274,5 +283,5 @@ exports.RoleAudioController = RoleAudioController, (_a = RoleAudioController).Ys
             }
         }
     }
-}, RoleAudioController.iau = 0;
+}, RoleAudioController.iau = 0, RoleAudioController.cVp = 0, RoleAudioController.dVp = void 0, RoleAudioController.mVp = 0, RoleAudioController.gVp = 0;
 //# sourceMappingURL=RoleAudioController.js.map

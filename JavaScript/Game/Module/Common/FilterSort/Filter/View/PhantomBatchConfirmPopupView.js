@@ -14,7 +14,7 @@ const UE = require("ue"),
     LoopScrollMediumItemGrid_1 = require("../../../MediumItemGrid/LoopScrollMediumItemGrid");
 class PhantomBatchConfirmPopupView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.vVt = void 0, this.q9a = void 0, this.LKC = void 0, this.s$a = void 0, this.C0t = void 0, this.I3a = e => {
+        super(...arguments), this.vVt = void 0, this.q9a = void 0, this.FZC = void 0, this.s$a = void 0, this.C0t = void 0, this.I3a = e => {
             for (let t = 0; t < this.C0t.PhantomUniqueIdList.length; t++)
                 if (e === this.C0t.PhantomUniqueIdList[t]) return void this.vVt.RefreshGridProxy(t)
         }, this.GGu = t => {
@@ -28,7 +28,7 @@ class PhantomBatchConfirmPopupView extends UiViewBase_1.UiViewBase {
             return t.SetUseFixedAsync(!0), t
         }, this.qLn = () => {
             this.C0t?.OnLeft?.(), this.CloseMe()
-        }, this.bKC = () => {
+        }, this.NZC = () => {
             this.C0t?.OnMiddle?.(), this.CloseMe()
         }, this.GLn = () => {
             this.C0t?.OnRight?.(), this.CloseMe()
@@ -48,10 +48,10 @@ class PhantomBatchConfirmPopupView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var t = [];
-        this.q9a = new ButtonItem_1.ButtonItem, t.push(this.q9a.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), this.LKC = new ButtonItem_1.ButtonItem, t.push(this.LKC.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), this.s$a = new ButtonItem_1.ButtonItem, t.push(this.s$a.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())), await Promise.all(t)
+        this.q9a = new ButtonItem_1.ButtonItem, t.push(this.q9a.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), this.FZC = new ButtonItem_1.ButtonItem, t.push(this.FZC.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), this.s$a = new ButtonItem_1.ButtonItem, t.push(this.s$a.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())), await Promise.all(t)
     }
     OnStart() {
-        this.C0t = this.OpenParam, this.vVt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2), this.GetItem(3).GetOwner(), this.K3e), this.C0t.OnLeft ? (this.q9a?.SetUiActive(!0), this.q9a?.SetFunction(this.qLn), this.q9a?.SetShowText(this.C0t.LeftTxtKey)) : this.q9a?.SetUiActive(!1), this.C0t.OnMiddle ? (this.LKC?.SetUiActive(!0), this.LKC?.SetFunction(this.bKC), this.LKC?.SetShowText(this.C0t.MiddleTxtKey)) : this.LKC?.SetUiActive(!1), this.C0t.OnRight ? (this.s$a?.SetUiActive(!0), this.s$a?.SetFunction(this.GLn), this.s$a?.SetShowText(this.C0t.RightTxtKey)) : this.s$a?.SetUiActive(!1), this.Og()
+        this.C0t = this.OpenParam, this.vVt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2), this.GetItem(3).GetOwner(), this.K3e), this.C0t.OnLeft ? (this.q9a?.SetUiActive(!0), this.q9a?.SetFunction(this.qLn), this.q9a?.SetShowText(this.C0t.LeftTxtKey)) : this.q9a?.SetUiActive(!1), this.C0t.OnMiddle ? (this.FZC?.SetUiActive(!0), this.FZC?.SetFunction(this.NZC), this.FZC?.SetShowText(this.C0t.MiddleTxtKey)) : this.FZC?.SetUiActive(!1), this.C0t.OnRight ? (this.s$a?.SetUiActive(!0), this.s$a?.SetFunction(this.GLn), this.s$a?.SetShowText(this.C0t.RightTxtKey)) : this.s$a?.SetUiActive(!1), this.Og()
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueChange, this.I3a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueBatchChange, this.GGu)

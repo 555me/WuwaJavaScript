@@ -13,7 +13,7 @@ const UE = require("ue"),
     SlidingBlocksUtil_1 = require("../SlidingBlocksUtil");
 class PrepareCountDownItem extends CommonMarkItem_1.CommonMarkItem {
     constructor() {
-        super(...arguments), this.O_p = Vector_1.Vector.Create(), this.G_p = Vector2D_1.Vector2D.Create(), this.Ffp = Vector2D_1.Vector2D.Create(), this.F_p = 0, this.$pt = void 0
+        super(...arguments), this.nIp = Vector_1.Vector.Create(), this.sIp = Vector2D_1.Vector2D.Create(), this.kNp = Vector2D_1.Vector2D.Create(), this.aIp = 0, this.$pt = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -35,17 +35,17 @@ class PrepareCountDownItem extends CommonMarkItem_1.CommonMarkItem {
     OnTick(e) {
         var t, i, s = ModelManager_1.ModelManager.SlidingBlocksModel.GameData,
             r = s.CurTetromino;
-        r && 1 === r.GetState() ? (this.N_p(!0), t = r.RemainAimTime * TimeUtil_1.TimeUtil.Millisecond, (t = Math.ceil(t)) !== this.F_p && t <= 5 && !this.$pt?.GetCurrentSequence() && (i = new CustomPromise_1.CustomPromise, this.$pt?.PlaySequenceAsync("Up", i)), this.GetText(0)?.SetText(t.toString()), this.F_p = t, this.V_p(r, this.G_p), SlidingBlocksUtil_1.SlidingBlocksUtil.GetWorldLocationByCoord(this.G_p.X, this.G_p.Y, s.OriginTransform, this.O_p), this.TargetPosition.Set(this.O_p.X, this.O_p.Y, this.O_p.Z), super.OnTick(e)) : this.N_p(!1)
+        r && 1 === r.GetState() ? (this.hIp(!0), t = r.RemainAimTime * TimeUtil_1.TimeUtil.Millisecond, (t = Math.ceil(t)) !== this.aIp && t <= 5 && !this.$pt?.GetCurrentSequence() && (i = new CustomPromise_1.CustomPromise, this.$pt?.PlaySequenceAsync("Up", i)), this.GetText(0)?.SetText(t.toString()), this.aIp = t, this.lIp(r, this.sIp), SlidingBlocksUtil_1.SlidingBlocksUtil.GetWorldLocationByCoord(this.sIp.X, this.sIp.Y, s.OriginTransform, this.nIp), this.TargetPosition.Set(this.nIp.X, this.nIp.Y, this.nIp.Z), super.OnTick(e)) : this.hIp(!1)
     }
     ClampToEllipse(e, t) {
         return !0
     }
-    V_p(e, t) {
+    lIp(e, t) {
         var i, s = e.GeometricCenterMino;
         if (s && (e.GetMinoCoordInGrid(s.Coord.X, s.Coord.Y, t), !(2 < t.Y)))
-            for ([, i] of e.GetMinos()) e.GetMinoCoordInGrid(i.Coord.X, i.Coord.Y, this.Ffp), this.Ffp.X === t.X && this.Ffp.Y > t.Y && (t.Y = this.Ffp.Y)
+            for ([, i] of e.GetMinos()) e.GetMinoCoordInGrid(i.Coord.X, i.Coord.Y, this.kNp), this.kNp.X === t.X && this.kNp.Y > t.Y && (t.Y = this.kNp.Y)
     }
-    N_p(e) {
+    hIp(e) {
         e ? this.IsShowOrShowing || this.Show() : this.IsHideOrHiding || this.Hide()
     }
 }

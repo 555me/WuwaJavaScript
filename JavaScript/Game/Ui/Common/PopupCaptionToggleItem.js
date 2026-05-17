@@ -3,8 +3,8 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.PopupCaptionToggleItem = void 0;
 const UE = require("ue"),
-    UiPanelBase_1 = require("../Base/UiPanelBase"),
-    LguiUtil_1 = require("../../Module/Util/LguiUtil");
+    LguiUtil_1 = require("../../Module/Util/LguiUtil"),
+    UiPanelBase_1 = require("../Base/UiPanelBase");
 class PopupCaptionToggleItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.OnClickToggleCallback = e => {}, this.kqe = e => {
@@ -27,6 +27,9 @@ class PopupCaptionToggleItem extends UiPanelBase_1.UiPanelBase {
     }
     GetToggleState() {
         return this.GetExtendToggle(0).ToggleState
+    }
+    InitToggleState(e) {
+        this.GetExtendToggle(0).SetToggleState(e, !1, !1, !0)
     }
 }
 exports.PopupCaptionToggleItem = PopupCaptionToggleItem;

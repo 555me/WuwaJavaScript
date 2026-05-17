@@ -20,11 +20,11 @@ class FloroRanchGameExitState extends FloroRanchStateBase_1.FloroRanchStateBase 
             o = [...ModelManager_1.ModelManager.FloroRanchGamePlayModel.Races],
             a = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SkillId,
             n = ModelManager_1.ModelManager.FloroRanchGamePlayModel.NeedReStart,
-            t = ModelManager_1.ModelManager.FloroRanchGamePlayModel.NeedSettle;
+            l = ModelManager_1.ModelManager.FloroRanchGamePlayModel.NeedSettle;
         UiManager_1.UiManager.CloseView("FloroRanchGamePlayView", () => {
-            FloroRanchEntityActionSystem_1.FloroRanchEntityActionSystem.Exit(), ModelManager_1.ModelManager.FloroRanchGamePlayModel.GameEnd(), n ? FloroRanchController_1.FloroRanchController.SendFloroRanchReStartRequest(e, r, o, a).then(() => {
+            FloroRanchEntityActionSystem_1.FloroRanchEntityActionSystem.Exit(), n ? (ModelManager_1.ModelManager.FloroRanchGamePlayModel.GameEnd(), FloroRanchController_1.FloroRanchController.SendFloroRanchReStartRequest(e, r, o, a).then(() => {
                 BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", "FloroRanch Restart")
-            }) : t && FloroRanchController_1.FloroRanchController.SendFloroRanchSettleRequest(e, r, !0, () => {})
+            })) : l ? FloroRanchController_1.FloroRanchController.SendFloroRanchSettleRequest(e, r, !0, () => {}) : ModelManager_1.ModelManager.FloroRanchGamePlayModel.GameEnd()
         })
     }
 }

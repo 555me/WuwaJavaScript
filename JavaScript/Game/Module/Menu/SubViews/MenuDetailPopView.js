@@ -22,7 +22,7 @@ class MenuDetailPopItemData {
 exports.MenuDetailPopItemData = MenuDetailPopItemData;
 class MenuDetailPopView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Qyi = void 0, this.Pe = void 0, this.doC = void 0, this.B5C = void 0, this.x5e = [], this.tpi = () => {
+        super(...arguments), this.Qyi = void 0, this.Pe = void 0, this.EnC = void 0, this.pHC = void 0, this.x5e = [], this.tpi = () => {
             this.CloseMe()
         }
     }
@@ -42,16 +42,16 @@ class MenuDetailPopView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var i = this.OpenParam;
-        i && (this.Pe = this.moC(i), this.Pe) && (this.Qyi = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.Qyi.SetCloseCallBack(this.tpi), this.Qyi.SetTitleTextActive(!1), this.Qyi.SetTitleIconVisible(!1), this.Qyi.SetHelpBtnActive(!1), this.doC = new MenuDetailPopViewItemPanel_1.MenuDetailPopViewItemView(void 0, this.GetTexture(4), (i, t) => {
+        i && (this.Pe = this.InC(i), this.Pe) && (this.Qyi = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.Qyi.SetCloseCallBack(this.tpi), this.Qyi.SetTitleTextActive(!1), this.Qyi.SetTitleIconVisible(!1), this.Qyi.SetHelpBtnActive(!1), this.EnC = new MenuDetailPopViewItemPanel_1.MenuDetailPopViewItemView(void 0, this.GetTexture(4), (i, t) => {
             this.SetTextureByPath(i, t)
-        }), this.B5C = new MenuDetailPopViewItemPanel_1.MenuDetailPopViewItemView(void 0, this.GetTexture(8), (i, t) => {
+        }), this.pHC = new MenuDetailPopViewItemPanel_1.MenuDetailPopViewItemView(void 0, this.GetTexture(8), (i, t) => {
             this.SetTextureByPath(i, t)
-        }), await Promise.all([this.foC(this.Pe)]))
+        }), await Promise.all([this.TnC(this.Pe)]))
     }
     OnStart() {
         this.bl(this.Pe)
     }
-    async foC(t) {
+    async TnC(t) {
         var e = this.GetItem(1),
             s = [],
             a = this.GetItem(2);
@@ -71,10 +71,10 @@ class MenuDetailPopView extends UiViewBase_1.UiViewBase {
         if (this.GetItem(1).SetUIActive(i), this.GetItem(3).SetUIActive(!i && !e), this.GetItem(7).SetUIActive(!i && e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), t.Title), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), t.Description), i) {
             for (let i = 0; i < t.ItemList.length; i++) this.x5e[i]?.RefreshByData(t.ItemList[i]);
             this.GetItem(1).SetUIActive(!0)
-        } else e ? (this.B5C?.RefreshByData(t.ItemList[0]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.ItemList[0].Title), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 95, "设置弹窗刷新-宽视频", ["Item.Title", t.ItemList?.at(0)?.Title])) : this.doC?.RefreshByData(t.ItemList[0]);
+        } else e ? (this.pHC?.RefreshByData(t.ItemList[0]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.ItemList[0].Title), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 95, "设置弹窗刷新-宽视频", ["Item.Title", t.ItemList?.at(0)?.Title])) : this.EnC?.RefreshByData(t.ItemList[0]);
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 95, "设置弹窗刷新", ["isMulti", i], ["isFirstWideVideo", e], ["WideVideoTitle", t.ItemList?.at(0)?.Title])
     }
-    moC(i) {
+    InC(i) {
         var t, i = ConfigManager_1.ConfigManager.MenuBaseConfig?.GetMenuDetailPopConfigById(i);
         if (i) return (t = new MenuDetailPopData).Title = i.Title, t.Description = i.Description, t.ItemList = i.ItemList.map(i => {
             var t = new MenuDetailPopItemData,
@@ -83,7 +83,7 @@ class MenuDetailPopView extends UiViewBase_1.UiViewBase {
         }), t.IsMulti = 1 < t.ItemList.length, t
     }
     OnBeforeDestroy() {
-        this.doC?.Clear(), this.doC = void 0, this.B5C?.Clear(), this.B5C = void 0
+        this.EnC?.Clear(), this.EnC = void 0, this.pHC?.Clear(), this.pHC = void 0
     }
 }
 exports.MenuDetailPopView = MenuDetailPopView;

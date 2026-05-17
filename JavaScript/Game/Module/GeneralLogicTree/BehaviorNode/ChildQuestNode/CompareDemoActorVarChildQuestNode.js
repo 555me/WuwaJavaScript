@@ -17,7 +17,7 @@ const UE = require("ue"),
 class CompareDemoActorVarChildQuestNode extends ChildQuestNodeBase_1.ChildQuestNodeBase {
     constructor() {
         super(...arguments), this.Az1 = void 0, this.Pz1 = 0, this.Qte = [], this.LDe = void 0, this.xz1 = !1, this.Uz1 = () => {
-            Info_1.Info.IsPlayInEditor && this.xz1 && this.Dz1() && (this.LDe && TimerSystem_1.GameplayTimerSystem.Remove(this.LDe), this.SubmitNode())
+            Info_1.Info.IsPlayInEditor && this.xz1 && this.Dz1() && this.SubmitNode()
         }
     }
     get CorrelativeEntities() {}
@@ -25,7 +25,7 @@ class CompareDemoActorVarChildQuestNode extends ChildQuestNodeBase_1.ChildQuestN
         return !!super.OnCreate(e) && !!Info_1.Info.IsPlayInEditor && (e = e.Condition).Type === IQuest_1.EChildQuest.CompareActorVar && (this.Az1 = e.PreConditions, this.Pz1 = e.Count, this.Qte = e.Conditions, this.LDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.LDe), this.LDe = void 0), this.xz1 = !1, this.Bz1(), !0)
     }
     OnStart(e) {
-        super.OnStart(e), this.LDe = TimerSystem_1.GameplayTimerSystem.Forever(this.Uz1, FORCE_CHECK_INTERVAL)
+        super.OnStart(e), this.LDe && TimerSystem_1.GameplayTimerSystem.Remove(this.LDe), this.LDe = TimerSystem_1.GameplayTimerSystem.Forever(this.Uz1, FORCE_CHECK_INTERVAL)
     }
     AddEventsOnChildQuestStart() {
         super.AddEventsOnChildQuestStart(), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnDemoInteractiveActorMemberUpdated, this.Uz1) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDemoInteractiveActorMemberUpdated, this.Uz1), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnDemoInteractiveActorMemberCalled, this.Uz1) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDemoInteractiveActorMemberCalled, this.Uz1)
@@ -34,7 +34,7 @@ class CompareDemoActorVarChildQuestNode extends ChildQuestNodeBase_1.ChildQuestN
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnDemoInteractiveActorMemberUpdated, this.Uz1) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDemoInteractiveActorMemberUpdated, this.Uz1), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnDemoInteractiveActorMemberCalled, this.Uz1) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDemoInteractiveActorMemberCalled, this.Uz1), super.RemoveEventsOnChildQuestEnd()
     }
     OnEnd(e) {
-        this.LDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.LDe), this.LDe = void 0), this.xz1 = !1, super.OnEnd(e)
+        this.LDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.LDe), this.LDe = void 0), super.OnEnd(e)
     }
     Bz1() {
         Info_1.Info.IsPlayInEditor && TestModuleBridge_1.TestModuleBridge.TryGetTestModuleExports().then(e => {
@@ -90,9 +90,9 @@ class CompareDemoActorVarChildQuestNode extends ChildQuestNodeBase_1.ChildQuestN
             a = new Array(6);
         r ? (i = t.GetLocation(), e = t.Rotator(), a.push(i.X, i.Y, i.Z, e.Roll, e.Pitch, e.Yaw)) : a.push(t.X, t.Y, t.Z, t.Roll, t.Pitch, t.A);
         for (let e = 0; e < o.length; e++) {
-            var h = o[e] ?? 0,
-                u = a[e] ?? 0;
-            if (!MathUtils_1.MathUtils.IsNearlyEqual(h, u, s)) return !n
+            var u = o[e] ?? 0,
+                h = a[e] ?? 0;
+            if (!MathUtils_1.MathUtils.IsNearlyEqual(u, h, s)) return !n
         }
         return n
     }

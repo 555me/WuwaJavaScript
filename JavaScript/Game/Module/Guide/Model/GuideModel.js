@@ -238,16 +238,16 @@ class GuideModel extends ModelBase_1.ModelBase {
             if (!i.DungeonSets || 0 === i.DungeonSets.length) return i.DungeonId.includes(e);
             for (const o of i.DungeonSets) {
                 var r = ConfigManager_1.ConfigManager.GuideConfig?.GetGuideDungeonSet(o);
-                if (r && this.Y_C(r, e, t)) return !0
+                if (r && this.$dC(r, e, t)) return !0
             }
         }
         return !1
     }
     static CheckDungeonAvailableForSetDefine(i, e, t = !1) {
         var r = ConfigManager_1.ConfigManager.GuideConfig?.GetGuideDungeonSet(i);
-        return r ? !!this.Y_C(r, e, t) : (t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[CheckDungeonAvailableForSetDefine] FALSE 类型集合不存在", ["setDefineId", i], ["dungeonId", e]), !1)
+        return r ? !!this.$dC(r, e, t) : (t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[CheckDungeonAvailableForSetDefine] FALSE 类型集合不存在", ["setDefineId", i], ["dungeonId", e]), !1)
     }
-    static Y_C(i, e, t = !1) {
+    static $dC(i, e, t = !1) {
         if (i.ExcludeIdList.includes(e)) t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[TypeSet] FALSE 引导组副本Id在排除列表中", ["组Id", i.StrId], ["副本Id", e]);
         else {
             if (i.DungeonIdList.includes(e)) return t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[TypeSet] TRUE 引导组副本Id在包含列表中", ["组Id", i.StrId], ["副本Id", e]), !0;

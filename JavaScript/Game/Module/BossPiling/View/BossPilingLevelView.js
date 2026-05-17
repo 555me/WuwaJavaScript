@@ -28,7 +28,7 @@ class BossPilingLevelView extends UiViewBase_1.UiViewBase {
             return new BossPilingScoreTabItem_1.BossPilingScoreTabItem
         }, this.J2i = () => {
             this.CloseMe()
-        }, this.FqC = e => {
+        }, this.o4C = e => {
             e = {
                 IsFirst: e,
                 LevelList: this.GetLevelDataList()
@@ -44,7 +44,7 @@ class BossPilingLevelView extends UiViewBase_1.UiViewBase {
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(s)) : ActivityControllerHolder_1.ActivityControllerHolder.BossPilingController.RequestChallenge(this.CurLevel, e, i)
         }, this.g3e = e => {
             ModelManager_1.ModelManager.BossPilingModel.CloseActivityView(e)
-        }, this.NqC = () => {
+        }, this.n4C = () => {
             var e = {
                 LevelId: this.CurLevel,
                 InGame: !1
@@ -72,7 +72,7 @@ class BossPilingLevelView extends UiViewBase_1.UiViewBase {
             [15, UE.UIItem]
         ], this.BtnBindInfo = [
             [13, this.iGu],
-            [14, this.NqC]
+            [14, this.n4C]
         ]
     }
     OnAddEventListener() {
@@ -84,7 +84,7 @@ class BossPilingLevelView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         this.CurLevel = this.OpenParam, this.PanelTeam = new BossPilingTeamPanel_1.BossPilingTeamPanel(this.CurLevel);
         var e = [];
-        e.push(this.PanelTeam.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())), this.LevelInfo1 = new BossPilingLevelDescItem_1.BossPilingLevelDescItem, this.LevelInfo1.OnClickedCb = this.FqC, e.push(this.LevelInfo1.CreateThenShowByActorAsync(this.GetItem(11).GetOwner())), this.LevelInfo2 = new BossPilingLevelDescItem_1.BossPilingLevelDescItem, this.LevelInfo2.OnClickedCb = this.FqC, e.push(this.LevelInfo2.CreateThenShowByActorAsync(this.GetItem(15).GetOwner())), await Promise.all(e)
+        e.push(this.PanelTeam.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())), this.LevelInfo1 = new BossPilingLevelDescItem_1.BossPilingLevelDescItem, this.LevelInfo1.OnClickedCb = this.o4C, e.push(this.LevelInfo1.CreateThenShowByActorAsync(this.GetItem(11).GetOwner())), this.LevelInfo2 = new BossPilingLevelDescItem_1.BossPilingLevelDescItem, this.LevelInfo2.OnClickedCb = this.o4C, e.push(this.LevelInfo2.CreateThenShowByActorAsync(this.GetItem(15).GetOwner())), await Promise.all(e)
     }
     OnStart() {
         this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.CaptionItem.SetCloseCallBack(this.J2i), this.CaptionItem.SetHelpBtnActive(!1);

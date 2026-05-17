@@ -6,7 +6,7 @@ const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
     Stats_1 = require("../../Common/Stats"),
     ConfigCommon_1 = require("../../Config/ConfigCommon"),
     RiskHarvestBuffGroup_1 = require("../Config/RiskHarvestBuffGroup"),
-    DB = "db_activity.db",
+    DB = "db_riskharvest.db",
     FILE = "g.割草冒险活动.xlsx",
     TABLE = "RiskHarvestBuffGroup",
     COMMAND = "select BinData from `RiskHarvestBuffGroup` where ActivityId = ?",
@@ -31,20 +31,20 @@ exports.configRiskHarvestBuffGroupByActivityId = {
             n = (t?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
         if (n) {
             if (o) {
-                var f = KEY_PREFIX + `#${i})`;
-                const r = ConfigCommon_1.ConfigCommon.GetConfig(f);
+                var e = KEY_PREFIX + `#${i})`;
+                const r = ConfigCommon_1.ConfigCommon.GetConfig(e);
                 if (r) return t?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), r
             }
             if (n = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, i, ...logPair)) {
                 const r = new Array;
                 for (;;) {
                     if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["ActivityId", i])) break;
-                    var e = void 0;
-                    if ([n, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ActivityId", i]), !n) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                    e = RiskHarvestBuffGroup_1.RiskHarvestBuffGroup.getRootAsRiskHarvestBuffGroup(new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
-                    r.push(e)
+                    var f = void 0;
+                    if ([n, f] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ActivityId", i]), !n) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
+                    f = RiskHarvestBuffGroup_1.RiskHarvestBuffGroup.getRootAsRiskHarvestBuffGroup(new byte_buffer_1.ByteBuffer(new Uint8Array(f.buffer)));
+                    r.push(f)
                 }
-                return o && (f = KEY_PREFIX + `#${i})`, ConfigCommon_1.ConfigCommon.SaveConfig(f, r, r.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), r
+                return o && (e = KEY_PREFIX + `#${i})`, ConfigCommon_1.ConfigCommon.SaveConfig(e, r, r.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), r
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)
         }

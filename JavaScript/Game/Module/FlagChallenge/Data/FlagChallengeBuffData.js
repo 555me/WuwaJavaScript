@@ -6,13 +6,13 @@ const ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../Manager/ModelManager");
 class FlagChallengeBuffData {
     constructor(e) {
-        this.Id = void 0, this.Config = void 0, this.Ayu = 0, this.Pyu = 0, this.Xy = 0, this.usC = !1, this.Id = e, this.Config = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetRoleBuffConfig(e), this.Pyu = this.Config.Level
+        this.Id = void 0, this.Config = void 0, this.Ayu = 0, this.Pyu = 0, this.Xy = 0, this.SaC = !1, this.Id = e, this.Config = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetRoleBuffConfig(e), this.Pyu = this.Config.Level
     }
     set IsSelected(e) {
-        this.usC = e
+        this.SaC = e
     }
     get IsSelected() {
-        return this.usC
+        return this.SaC
     }
     GetBuffStatus() {
         var e = this.Config.ActivityId,

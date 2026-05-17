@@ -26,7 +26,7 @@ exports.AiMiSiHudData = AiMiSiHudData;
 const CLOSE_ANIM_TIME = 100;
 class AiMiSiHudUnit extends HudUnitBase_1.HudUnitBase {
     constructor() {
-        super(...arguments), this.Lti = !1, this.Pe = void 0, this.nUg = !1, this.sUg = !1, this.aUg = !1, this.hUg = !1, this.lUg = !1, this._Ug = !1, this.uUg = !1, this.cUg = !1, this.pFg = !1, this.vFg = !1, this.vcC = !1, this._at = void 0, this.uat = void 0, this.XJg = void 0, this.YJg = void 0, this.JJg = 0, this.zJg = !1, this.ZJg = !1, this.ezg = void 0, this.Icc = void 0, this.A4c = void 0, this.fUg = void 0, this.pUg = void 0, this.yFg = void 0, this.SFg = void 0, this.MFg = void 0, this.EFg = void 0, this.viC = [], this.MUg = 10, this.EUg = 30, this.IUg = -40, this.TUg = -20, this.IFg = 90, this.TFg = 100, this.yiC = 15, this.SiC = 15, this.bUg = 0, this.RUg = 0, this.LUg = 0, this.MiC = 0, this.EiC = !1, this.bFg = !1, this.RFg = 0, this.tzg = !1, this.dJs = [], this.IiC = new AiMiSiHudUnitRotateMachine_1.AiMiSiHudUnitRotateMachine, this.TiC = Rotator_1.Rotator.Create(0, 0, 0), this.RiC = !1, this.biC = !1, this.ArC = 0, this.DrC = 0, this.LFg = FNameUtil_1.FNameUtil.GetDynamicFName("SliderX"), this.wFg = FNameUtil_1.FNameUtil.GetDynamicFName("SliderY"), this.dat = () => {
+        super(...arguments), this.Lti = !1, this.Pe = void 0, this.nUg = !1, this.sUg = !1, this.aUg = !1, this.hUg = !1, this.lUg = !1, this._Ug = !1, this.uUg = !1, this.cUg = !1, this.pFg = !1, this.vFg = !1, this.HfC = !1, this._at = void 0, this.uat = void 0, this.nZg = void 0, this.sZg = void 0, this.aZg = 0, this.hZg = !1, this.lZg = !1, this._Zg = void 0, this.Icc = void 0, this.A4c = void 0, this.fUg = void 0, this.pUg = void 0, this.yFg = void 0, this.SFg = void 0, this.MFg = void 0, this.EFg = void 0, this.wrC = [], this.MUg = 10, this.EUg = 30, this.IUg = -40, this.TUg = -20, this.IFg = 90, this.TFg = 100, this.PrC = 15, this.ArC = 15, this.bUg = 0, this.RUg = 0, this.LUg = 0, this.DrC = 0, this.UrC = !1, this.bFg = !1, this.RFg = 0, this.uZg = !1, this.dJs = [], this.xrC = new AiMiSiHudUnitRotateMachine_1.AiMiSiHudUnitRotateMachine, this.BrC = Rotator_1.Rotator.Create(0, 0, 0), this.krC = !1, this.qrC = !1, this.NoC = 0, this.VoC = 0, this.LFg = FNameUtil_1.FNameUtil.GetDynamicFName("SliderX"), this.wFg = FNameUtil_1.FNameUtil.GetDynamicFName("SliderY"), this.dat = () => {
             this._at = void 0, this.uat.SetResult(), this.uat = void 0
         }
     }
@@ -88,23 +88,23 @@ class AiMiSiHudUnit extends HudUnitBase_1.HudUnitBase {
     async OnBeforeStartAsync() {
         var i = this.GetItem(45),
             t = this.GetItem(46);
-        i && t && (Info_1.Info.IsInTouch() || this.tzg || (this.tzg = !0, await this.UNf(i, InputMappingsDefine_1.actionMappings.跳跃), await this.UNf(t, InputMappingsDefine_1.actionMappings.下降)))
+        i && t && (Info_1.Info.IsInTouch() || this.uZg || (this.uZg = !0, await this.UNf(i, InputMappingsDefine_1.actionMappings.跳跃), await this.UNf(t, InputMappingsDefine_1.actionMappings.下降)))
     }
     OnStart() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[AiMiSiHud]OnStart"), this.InitTweenAnim(17), this.InitTweenAnim(18), this.InitTweenAnim(19), this.InitTweenAnim(20), this.InitTweenAnim(21), this.InitTweenAnim(22), this.InitTweenAnim(23), this.InitTweenAnim(24), this.InitTweenAnim(25), this.InitTweenAnim(26), this.InitTweenAnim(27), this.InitTweenAnim(47), this.InitTweenAnim(48), this.InitTweenAnim(30), this.InitTweenAnim(31), this.InitTweenAnim(32), this.InitTweenAnim(33), this.InitTweenAnim(34), this.InitTweenAnim(35), this.InitTweenAnim(36), this.InitTweenAnim(37), this.InitTweenAnim(43), this.InitTweenAnim(44), this.InitTweenAnim(49), this.InitTweenAnim(50), this.XJg = this.GetItem(0), this.YJg = this.GetSprite(1), this.Icc = this.GetItem(2), this.A4c = this.GetItem(3), this.fUg = this.GetItem(4), this.pUg = this.GetItem(7), this.yFg = this.GetTexture(38), this.SFg = this.GetTexture(39), this.MFg = this.GetTexture(40), this.EFg = this.GetTexture(41), this.viC.push(this.GetItem(42)), this.viC.push(this.GetItem(51)), this.viC.push(this.GetItem(52)), this.MUg = CommonParamById_1.configCommonParamById.GetFloatConfig("AimisiHudPitchUpMin"), this.EUg = CommonParamById_1.configCommonParamById.GetFloatConfig("AimisiHudPitchUpMax"), this.IUg = CommonParamById_1.configCommonParamById.GetFloatConfig("AimisiHudPitchDownMin"), this.TUg = CommonParamById_1.configCommonParamById.GetFloatConfig("AimisiHudPitchDownMax"), this.IFg = CommonParamById_1.configCommonParamById.GetFloatConfig("AimisiHudHorizonScaleSpeed"), this.TFg = CommonParamById_1.configCommonParamById.GetFloatConfig("AimisiHudAltimeterScaleSpeed"), this.yiC = CommonParamById_1.configCommonParamById.GetFloatConfig("AimisiHudMaxPitch"), this.SiC = CommonParamById_1.configCommonParamById.GetFloatConfig("AimisiHudMaxRoll"), this.IiC.Speed = CommonParamById_1.configCommonParamById.GetFloatConfig("AimisiHudRollAnimSpeed"), this.IiC.Countdown = CommonParamById_1.configCommonParamById.GetFloatConfig("AimisiHudRollAnimTime"), this.biC = CommonParamById_1.configCommonParamById.GetBoolConfig("AimisiHudAnimInFight"), this.zJg = !1, this.XJg.SetUIActive(!1), this.RefreshKeyNode(), this.RefreshRotateMachineSpeed()
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[AiMiSiHud]OnStart"), this.InitTweenAnim(17), this.InitTweenAnim(18), this.InitTweenAnim(19), this.InitTweenAnim(20), this.InitTweenAnim(21), this.InitTweenAnim(22), this.InitTweenAnim(23), this.InitTweenAnim(24), this.InitTweenAnim(25), this.InitTweenAnim(26), this.InitTweenAnim(27), this.InitTweenAnim(47), this.InitTweenAnim(48), this.InitTweenAnim(30), this.InitTweenAnim(31), this.InitTweenAnim(32), this.InitTweenAnim(33), this.InitTweenAnim(34), this.InitTweenAnim(35), this.InitTweenAnim(36), this.InitTweenAnim(37), this.InitTweenAnim(43), this.InitTweenAnim(44), this.InitTweenAnim(49), this.InitTweenAnim(50), this.nZg = this.GetItem(0), this.sZg = this.GetSprite(1), this.Icc = this.GetItem(2), this.A4c = this.GetItem(3), this.fUg = this.GetItem(4), this.pUg = this.GetItem(7), this.yFg = this.GetTexture(38), this.SFg = this.GetTexture(39), this.MFg = this.GetTexture(40), this.EFg = this.GetTexture(41), this.wrC.push(this.GetItem(42)), this.wrC.push(this.GetItem(51)), this.wrC.push(this.GetItem(52)), this.MUg = CommonParamById_1.configCommonParamById.GetFloatConfig("AimisiHudPitchUpMin"), this.EUg = CommonParamById_1.configCommonParamById.GetFloatConfig("AimisiHudPitchUpMax"), this.IUg = CommonParamById_1.configCommonParamById.GetFloatConfig("AimisiHudPitchDownMin"), this.TUg = CommonParamById_1.configCommonParamById.GetFloatConfig("AimisiHudPitchDownMax"), this.IFg = CommonParamById_1.configCommonParamById.GetFloatConfig("AimisiHudHorizonScaleSpeed"), this.TFg = CommonParamById_1.configCommonParamById.GetFloatConfig("AimisiHudAltimeterScaleSpeed"), this.PrC = CommonParamById_1.configCommonParamById.GetFloatConfig("AimisiHudMaxPitch"), this.ArC = CommonParamById_1.configCommonParamById.GetFloatConfig("AimisiHudMaxRoll"), this.xrC.Speed = CommonParamById_1.configCommonParamById.GetFloatConfig("AimisiHudRollAnimSpeed"), this.xrC.Countdown = CommonParamById_1.configCommonParamById.GetFloatConfig("AimisiHudRollAnimTime"), this.qrC = CommonParamById_1.configCommonParamById.GetBoolConfig("AimisiHudAnimInFight"), this.hZg = !1, this.nZg.SetUIActive(!1), this.RefreshKeyNode(), this.RefreshRotateMachineSpeed()
     }
     async OnBeforeHideAsync() {
         this.uat = new CustomPromise_1.CustomPromise, this._at = TimerSystem_1.TimerSystem.Delay(this.dat, CLOSE_ANIM_TIME), await this.uat.Promise
     }
     OnBeforeDestroy() {
-        this.StopTweenAnim(32), this.StopTweenAnim(33), super.OnBeforeDestroy(), this._at && (TimerSystem_1.TimerSystem.Remove(this._at), this._at = void 0, this.uat.SetResult(), this.uat = void 0), this.izg();
+        this.StopTweenAnim(32), this.StopTweenAnim(33), super.OnBeforeDestroy(), this._at && (TimerSystem_1.TimerSystem.Remove(this._at), this._at = void 0, this.uat.SetResult(), this.uat = void 0), this.cZg();
         for (const i of this.dJs) i.Destroy();
         this.dJs.length = 0
     }
     RefreshKeyNode() {
         var i = this.GetItem(45),
             t = this.GetItem(46);
-        i && t && (Info_1.Info.IsInTouch() ? (i.SetUIActive(!1), t.SetUIActive(!1)) : (i.SetUIActive(!0), t.SetUIActive(!0), this.tzg || (this.tzg = !0, this.UNf(i, InputMappingsDefine_1.actionMappings.跳跃), this.UNf(t, InputMappingsDefine_1.actionMappings.下降))))
+        i && t && (Info_1.Info.IsInTouch() ? (i.SetUIActive(!1), t.SetUIActive(!1)) : (i.SetUIActive(!0), t.SetUIActive(!0), this.uZg || (this.uZg = !0, this.UNf(i, InputMappingsDefine_1.actionMappings.跳跃), this.UNf(t, InputMappingsDefine_1.actionMappings.下降))))
     }
     async UNf(i, t) {
         var s = new InputMultiKeyItem_1.InputMultiKeyItem(!0);
@@ -113,7 +113,7 @@ class AiMiSiHudUnit extends HudUnitBase_1.HudUnitBase {
         }))
     }
     RefreshRotateMachineSpeed() {
-        Info_1.Info.IsInTouch() ? this.IiC.YawSpeedMin = CommonParamById_1.configCommonParamById.GetFloatConfig("AimisiHudCameraRotateMinSpeedMobile") : this.IiC.YawSpeedMin = CommonParamById_1.configCommonParamById.GetFloatConfig("AimisiHudCameraRotateMinSpeed")
+        Info_1.Info.IsInTouch() ? this.xrC.YawSpeedMin = CommonParamById_1.configCommonParamById.GetFloatConfig("AimisiHudCameraRotateMinSpeedMobile") : this.xrC.YawSpeedMin = CommonParamById_1.configCommonParamById.GetFloatConfig("AimisiHudCameraRotateMinSpeed")
     }
     InitData(i) {
         this.Pe = i, this.pO(!0)
@@ -128,24 +128,24 @@ class AiMiSiHudUnit extends HudUnitBase_1.HudUnitBase {
         this.nUg = !0
     }
     SetEnduranceProgress(i) {
-        this.JJg = i, this.YJg?.SetFillAmount(i), this.rzg()
+        this.aZg = i, this.sZg?.SetFillAmount(i), this.dZg()
     }
-    rzg() {
-        this.sUg ? this.JJg < 1 ? this.ozg(!0) : this.ozg(!1) : this.ozg(!1, !0)
+    dZg() {
+        this.sUg ? this.aZg < 1 ? this.mZg(!0) : this.mZg(!1) : this.mZg(!1, !0)
     }
-    ozg(i, t = !1) {
-        this.zJg === i && this.ZJg === i || ((this.ZJg = i) ? (this.izg(), this.zJg || (this.zJg = !0, this.StopTweenAnim(44), this.PlayTweenAnim(43))) : t ? (this.izg(), this.zJg && (this.zJg = !1, this.StopTweenAnim(43), this.PlayTweenAnim(44))) : this.ezg || (this.ezg = TimerSystem_1.TimerSystem.Delay(i => {
-            this.ezg = void 0, this.ZJg || (this.zJg = !1, this.PlayTweenAnim(44))
+    mZg(i, t = !1) {
+        this.hZg === i && this.lZg === i || ((this.lZg = i) ? (this.cZg(), this.hZg || (this.hZg = !0, this.StopTweenAnim(44), this.PlayTweenAnim(43))) : t ? (this.cZg(), this.hZg && (this.hZg = !1, this.StopTweenAnim(43), this.PlayTweenAnim(44))) : this._Zg || (this._Zg = TimerSystem_1.TimerSystem.Delay(i => {
+            this._Zg = void 0, this.lZg || (this.hZg = !1, this.PlayTweenAnim(44))
         }, 1e3)))
     }
-    izg() {
-        this.ezg && (TimerSystem_1.TimerSystem.Has(this.ezg) && TimerSystem_1.TimerSystem.Remove(this.ezg), this.ezg = void 0)
+    cZg() {
+        this._Zg && (TimerSystem_1.TimerSystem.Has(this._Zg) && TimerSystem_1.TimerSystem.Remove(this._Zg), this._Zg = void 0)
     }
     Tick(i) {
-        if (super.Tick(i), (this.IsShowOrShowing || this.IsHideOrHiding) && this.Pe && (this.nUg && (this.nUg = !1, this.pO(!1)), this.Pe.IsMechanism && (this.kUg(), this.cUg) && (this.cKu(), this.qUg()), this.LiC(), this.wiC(i), this.PFg(), this.AFg(), this.RiC)) {
-            this.RiC = !1;
-            var t = this.TiC.ToUeRotator();
-            for (const s of this.viC) s.SetUIRelativeRotation(t)
+        if (super.Tick(i), (this.IsShowOrShowing || this.IsHideOrHiding) && this.Pe && (this.nUg && (this.nUg = !1, this.pO(!1)), this.Pe.IsMechanism && (this.kUg(), this.cUg) && (this.cKu(), this.qUg()), this.OrC(), this.GrC(i), this.PFg(), this.AFg(), this.krC)) {
+            this.krC = !1;
+            var t = this.BrC.ToUeRotator();
+            for (const s of this.wrC) s.SetUIRelativeRotation(t)
         }
     }
     pO(i = !1) {
@@ -161,10 +161,10 @@ class AiMiSiHudUnit extends HudUnitBase_1.HudUnitBase {
             n = s && this.Pe.InAir && this.Pe.IsForeground,
             m = this.Pe.IsUltraBuff,
             _ = this.Pe.EmptyEndurance;
-        i ? (this.sUg = s, this.aUg = h, this.hUg = e, this.lUg = t, this._Ug = r, this.uUg = o, this.cUg = a, this.pFg = n, this.vFg = m, this.vcC = _, this.wUg(i), this.PUg(i), this.AUg(), this.DUg(), this.UUg(), this.xUg(i), this.BUg(i), this.RefreshModeIcon(), this.RefreshInAir(i), this.RefreshUltraBuff(i), this.ycC(i)) : (this.sUg !== s && (this.sUg = s, this.wUg()), this.aUg !== h && (this.aUg = h, this.PUg()), this.hUg !== e && (this.hUg = e, this.AUg()), this.lUg !== t && (this.lUg = t, this.DUg()), this._Ug !== r && (this._Ug = r, this.UUg()), this.uUg !== o && (this.uUg = o, this.xUg()), this.cUg !== a && (this.cUg = a, this.BUg()), this.pFg !== n && (this.pFg = n, this.RefreshInAir()), this.vFg !== m && (this.vFg = m, this.RefreshUltraBuff()), this.vcC !== _ && (this.vcC = _, this.ycC()))
+        i ? (this.sUg = s, this.aUg = h, this.hUg = e, this.lUg = t, this._Ug = r, this.uUg = o, this.cUg = a, this.pFg = n, this.vFg = m, this.HfC = _, this.wUg(i), this.PUg(i), this.AUg(), this.DUg(), this.UUg(), this.xUg(i), this.BUg(i), this.RefreshModeIcon(), this.RefreshInAir(i), this.RefreshUltraBuff(i), this.jfC(i)) : (this.sUg !== s && (this.sUg = s, this.wUg()), this.aUg !== h && (this.aUg = h, this.PUg()), this.hUg !== e && (this.hUg = e, this.AUg()), this.lUg !== t && (this.lUg = t, this.DUg()), this._Ug !== r && (this._Ug = r, this.UUg()), this.uUg !== o && (this.uUg = o, this.xUg()), this.cUg !== a && (this.cUg = a, this.BUg()), this.pFg !== n && (this.pFg = n, this.RefreshInAir()), this.vFg !== m && (this.vFg = m, this.RefreshUltraBuff()), this.HfC !== _ && (this.HfC = _, this.jfC()))
     }
     wUg(i = !1) {
-        this.sUg ? (this.StopTweenAnim(25), this.PlayTweenAnim(22)) : i ? this.PlayTweenAnim(17) : (this.StopTweenAnim(22), this.PlayTweenAnim(25)), this.rzg()
+        this.sUg ? (this.StopTweenAnim(25), this.PlayTweenAnim(22)) : i ? this.PlayTweenAnim(17) : (this.StopTweenAnim(22), this.PlayTweenAnim(25)), this.dZg()
     }
     PUg(i = !1) {
         this.aUg ? (this.StopTweenAnim(21), this.PlayTweenAnim(19)) : i || (this.StopTweenAnim(19), this.PlayTweenAnim(21))
@@ -184,14 +184,14 @@ class AiMiSiHudUnit extends HudUnitBase_1.HudUnitBase {
     }
     kUg() {
         var i, t;
-        this.Pe.InFight && !this.biC ? this.PiC(0) : (i = ControllerHolder_1.ControllerHolder.CameraController.CameraRotator.Pitch) > this.MUg ? (t = MathUtils_1.MathUtils.RangeClamp(i, this.MUg, this.EUg, 0, -this.SiC), this.PiC(t)) : i < this.TUg ? (t = MathUtils_1.MathUtils.RangeClamp(i, this.IUg, this.TUg, this.SiC, 0), this.PiC(t)) : this.PiC(0)
+        this.Pe.InFight && !this.qrC ? this.FrC(0) : (i = ControllerHolder_1.ControllerHolder.CameraController.CameraRotator.Pitch) > this.MUg ? (t = MathUtils_1.MathUtils.RangeClamp(i, this.MUg, this.EUg, 0, -this.ArC), this.FrC(t)) : i < this.TUg ? (t = MathUtils_1.MathUtils.RangeClamp(i, this.IUg, this.TUg, this.ArC, 0), this.FrC(t)) : this.FrC(0)
     }
-    PiC(i) {
-        0 === i && 0 !== this.TiC.Roll ? (this.TiC.Roll = 0, this.RiC = !0) : .01 < Math.abs(this.TiC.Roll - i) && (this.TiC.Roll = i, this.RiC = !0)
+    FrC(i) {
+        0 === i && 0 !== this.BrC.Roll ? (this.BrC.Roll = 0, this.krC = !0) : .01 < Math.abs(this.BrC.Roll - i) && (this.BrC.Roll = i, this.krC = !0)
     }
-    wiC(i) {
+    GrC(i) {
         let t = 0;
-        t = this.Pe.InFight && !this.biC ? 0 : ControllerHolder_1.ControllerHolder.CameraController.CameraRotator.Yaw, this.IiC.Update(i, t) && (i = this.IiC.CurValue * this.yiC, this.TiC.Pitch !== i) && (this.TiC.Pitch = i, this.RiC = !0)
+        t = this.Pe.InFight && !this.qrC ? 0 : ControllerHolder_1.ControllerHolder.CameraController.CameraRotator.Yaw, this.xrC.Update(i, t) && (i = this.xrC.CurValue * this.PrC, this.BrC.Pitch !== i) && (this.BrC.Pitch = i, this.krC = !0)
     }
     cKu() {
         var i, t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy;
@@ -202,15 +202,15 @@ class AiMiSiHudUnit extends HudUnitBase_1.HudUnitBase {
             i = "" + i.getHours().toString().padStart(2, "0") + i.getMinutes().toString().padStart(2, "0") + "." + i.getSeconds().toString().padStart(2, "0");
         this.GetArtText(14).SetText(i)
     }
-    LiC() {
+    OrC() {
         var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy;
         if (t)
-            if (this.EiC) {
-                var s = t.Z - this.MiC;
-                this.MiC = t.Z;
+            if (this.UrC) {
+                var s = t.Z - this.DrC;
+                this.DrC = t.Z;
                 let i = 0;
                 1 < s ? i = 1 : s < -1 && (i = -1), this.RFg !== i && (1 === (this.RFg = i) ? (this.StopTweenAnim(33), this.PlayTweenAnim(32)) : -1 === i ? (this.StopTweenAnim(32), this.PlayTweenAnim(33)) : (this.StopTweenAnim(32), this.StopTweenAnim(33), this.PlayTweenAnim(31)))
-            } else this.MiC = t.Z, this.EiC = !0
+            } else this.DrC = t.Z, this.UrC = !0
     }
     RefreshModeIcon() {
         this.Pe && (this.Pe.IsModeOne ? (this.GetItem(15).SetAlpha(1), this.GetItem(16).SetAlpha(.168628)) : (this.GetItem(15).SetAlpha(.168628), this.GetItem(16).SetAlpha(1)))
@@ -221,8 +221,8 @@ class AiMiSiHudUnit extends HudUnitBase_1.HudUnitBase {
     RefreshUltraBuff(i = !1) {
         this.vFg ? (this.StopTweenAnim(27), this.PlayTweenAnim(26)) : i || (this.StopTweenAnim(26), this.PlayTweenAnim(27))
     }
-    ycC(i = !1) {
-        this.vcC ? (this.StopTweenAnim(50), this.PlayTweenAnim(49)) : i || (this.StopTweenAnim(49), this.PlayTweenAnim(50))
+    jfC(i = !1) {
+        this.HfC ? (this.StopTweenAnim(50), this.PlayTweenAnim(49)) : i || (this.StopTweenAnim(49), this.PlayTweenAnim(50))
     }
     OnHurt() {
         this.PlayTweenAnim(35)
@@ -233,11 +233,11 @@ class AiMiSiHudUnit extends HudUnitBase_1.HudUnitBase {
     }
     PFg() {
         var i;
-        this.lUg && (i = ControllerHolder_1.ControllerHolder.CameraController.CameraRotator.Yaw % this.IFg / this.IFg, Math.abs(this.ArC - i) < .001 || (this.ArC = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[AiMiSiHud]NameSliderX", ["", i]), this.SFg.SetCustomMaterialScalarParameter(this.LFg, i), this.MFg.SetCustomMaterialScalarParameter(this.LFg, -i), this.EFg.SetCustomMaterialScalarParameter(this.LFg, i)))
+        this.lUg && (i = ControllerHolder_1.ControllerHolder.CameraController.CameraRotator.Yaw % this.IFg / this.IFg, Math.abs(this.NoC - i) < .001 || (this.NoC = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[AiMiSiHud]NameSliderX", ["", i]), this.SFg.SetCustomMaterialScalarParameter(this.LFg, i), this.MFg.SetCustomMaterialScalarParameter(this.LFg, -i), this.EFg.SetCustomMaterialScalarParameter(this.LFg, i)))
     }
     AFg() {
-        var i = Math.round(this.MiC) % this.TFg / this.TFg;
-        Math.abs(this.DrC - i) < .001 || (this.DrC = i, this.yFg.SetCustomMaterialScalarParameter(this.wFg, i))
+        var i = Math.round(this.DrC) % this.TFg / this.TFg;
+        Math.abs(this.VoC - i) < .001 || (this.VoC = i, this.yFg.SetCustomMaterialScalarParameter(this.wFg, i))
     }
     PlayTweenAnim(i) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[AiMiSiHud]PlayTweenAnim", ["", i]), super.PlayTweenAnim(i)

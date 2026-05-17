@@ -17,7 +17,7 @@ const UE = require("ue"),
     COLOR = "FED12E";
 class GameplayExchangePopView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.ViewProxy = void 0, this.ResellTimerId = void 0, this.ShopItem = void 0, this.WGe = void 0, this.Hgp = void 0, this.RefreshReSellText = () => {
+        super(...arguments), this.ViewProxy = void 0, this.ResellTimerId = void 0, this.ShopItem = void 0, this.WGe = void 0, this.k2p = void 0, this.RefreshReSellText = () => {
             this.ViewProxy && (this.ViewProxy.OnResellTimeRefresh(), this.RefreshLockText())
         }, this.Pgi = () => {
             this.CloseMe()
@@ -114,7 +114,7 @@ class GameplayExchangePopView extends UiViewBase_1.UiViewBase {
             if (e) {
                 var s = t.GetCostParent();
                 if (!s) return;
-                this.Hgp || (this.Hgp = new CommonCurrencyItemListComponent_1.CommonCurrencyItemListComponent(s)), this.Hgp.SetResourceId(e), await this.Hgp.SetCurrencyItemList(this.ViewProxy.CurrencyIdList), i = this.Hgp.GetCurrencyItemList()
+                this.k2p || (this.k2p = new CommonCurrencyItemListComponent_1.CommonCurrencyItemListComponent(s)), this.k2p.SetResourceId(e), await this.k2p.SetCurrencyItemList(this.ViewProxy.CurrencyIdList), i = this.k2p.GetCurrencyItemList()
             } else await t.SetCurrencyItemList(this.ViewProxy.CurrencyIdList), i = t.GetCurrencyComponent().GetCurrencyItemList();
             if (i)
                 for (const h of i) h.SetBeforeButtonFunction(this.Pgi), h.SetToPayShopFunction()

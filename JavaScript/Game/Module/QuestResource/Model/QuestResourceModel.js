@@ -39,7 +39,7 @@ class QuestResourceUpdateProxy {
 }
 class QuestResourceModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.GF1 = new Map, this.FF1 = new Map, this.Zqm = new Map, this.KQ1 = !1, this.f1u = 0, this.UserClickPromise = void 0, this.UserDownloadSucPromise = void 0, this.UserClickOutOfMemoryViewPromise = void 0, this.UserClickNetWorkErrorPromise = void 0, this.LoginQuests = new Set, this.LoginFinishedQuests = new Set, this.zdp = !1, this.Jdp = !1, this.Qeu = void 0, this.RIm = 0, this.wIm = void 0, this.Keu = !1, this.Ypu = void 0
+        super(...arguments), this.GF1 = new Map, this.FF1 = new Map, this.Zqm = new Map, this.KQ1 = !1, this.f1u = 0, this.UserClickPromise = void 0, this.UserDownloadSucPromise = void 0, this.UserClickOutOfMemoryViewPromise = void 0, this.UserClickNetWorkErrorPromise = void 0, this.LoginQuests = new Set, this.LoginFinishedQuests = new Set, this.EUp = !1, this.IUp = !1, this.Qeu = void 0, this.RIm = 0, this.wIm = void 0, this.Keu = !1, this.Ypu = void 0
     }
     get IsSeparateVideo() {
         return VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo()
@@ -78,12 +78,12 @@ class QuestResourceModel extends ModelBase_1.ModelBase {
     FillCheckQuests(e) {
         this.LoginQuests.clear(), e.forEach(e => {
             this.LoginQuests.add(e)
-        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "收到登录任务通知，填充任务视频检查数据", ["questIds", this.LoginQuests]), this.zdp = !0
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "收到登录任务通知，填充任务视频检查数据", ["questIds", this.LoginQuests]), this.EUp = !0
     }
     FillFinishedQuests(e) {
         this.LoginFinishedQuests.clear(), e.forEach(e => {
             this.LoginFinishedQuests.add(e)
-        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "收到登录任务通知，填充已完成任务视频检查数据", ["questIds", this.LoginFinishedQuests]), this.Jdp = !0
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "收到登录任务通知，填充已完成任务视频检查数据", ["questIds", this.LoginFinishedQuests]), this.IUp = !0
     }
     U9g(e = 2) {
         var o = new Set;
@@ -219,12 +219,12 @@ class QuestResourceModel extends ModelBase_1.ModelBase {
     }
     async CheckQuestData() {
         var e;
-        return this.zdp && this.Jdp ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "检查任务数据，登录任务数据已经准备好"), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuestResource", 70, "检查任务数据，登录任务数据还没有准备好"), e = Protocol_1.Aki.Protocol.bcp.create({
-            Pcp: !0
-        }), e = await Net_1.Net.CallAsync(15325, e), this.Zdp(e))
+        return this.EUp && this.IUp ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "检查任务数据，登录任务数据已经准备好"), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuestResource", 70, "检查任务数据，登录任务数据还没有准备好"), e = Protocol_1.Aki.Protocol.bbp.create({
+            Pbp: !0
+        }), e = await Net_1.Net.CallAsync(29519, e), this.TUp(e))
     }
-    Zdp(e) {
-        return e ? e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 70, "检查任务数据，拉取登录任务数据失败", ["errCode", e.BEs]), !1) : (this.FillCheckQuests(e.Ucp), this.FillFinishedQuests(e.Acp), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 70, "检查任务数据，拉取登录任务数据失败，response为空"), !1)
+    TUp(e) {
+        return e ? e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 70, "检查任务数据，拉取登录任务数据失败", ["errCode", e.BEs]), !1) : (this.FillCheckQuests(e.Dbp), this.FillFinishedQuests(e.Ubp), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 70, "检查任务数据，拉取登录任务数据失败，response为空"), !1)
     }
     CalcPrepareResource() {
         if (VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo()) {

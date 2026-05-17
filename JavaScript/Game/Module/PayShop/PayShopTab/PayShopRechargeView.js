@@ -40,7 +40,16 @@ class PayShopRechargeView extends DiscountShopView_1.DiscountShopView {
         var r = ModelManager_1.ModelManager.PayItemModel.GetDataList().sort((e, r) => e.ItemCount - r.ItemCount),
             o = new Array;
         for (const t of r) t.GetIfCanShow() && o.push(t);
-        this.PayShopGoodsList = o, this.G3a(o), this.LoopScrollView.ReloadProxyData(this.GetProxyData, this.PayShopGoodsList.length, !1), this.GetLoopScrollViewComponent(1).RootUIComp.SetUIActive(!0)
+        this.PayShopGoodsList = o, this.rHp(o), this.G3a(o), this.LoopScrollView.ReloadProxyData(this.GetProxyData, this.PayShopGoodsList.length, !1), this.GetLoopScrollViewComponent(1).RootUIComp.SetUIActive(!0)
+    }
+    rHp(e) {
+        var r = ModelManager_1.ModelManager.PayShopModel.RechargeInsufficientDeficit;
+        if (r <= 0 || 0 === e.length) ModelManager_1.ModelManager.PayShopModel.RechargeInsufficientTargetPayItemId = 0;
+        else {
+            for (const o of e)
+                if (o.ItemCount >= r) return void(ModelManager_1.ModelManager.PayShopModel.RechargeInsufficientTargetPayItemId = o.PayItemId);
+            ModelManager_1.ModelManager.PayShopModel.RechargeInsufficientTargetPayItemId = e[e.length - 1].PayItemId
+        }
     }
     G3a(e) {
         return !PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedConfirmSdkProductInfo() || 0 < e.length || ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(213)).FunctionMap.set(1, () => {

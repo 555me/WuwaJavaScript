@@ -12,9 +12,9 @@ const UE = require("ue"),
     ActivityControllerHolder_1 = require("../../ActivityControllerHolder");
 class WuWuLogisticsMissionItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.BOe = 0, this.NTt = () => {}, this.bOe = void 0, this.ConfirmQuick = void 0, this.V1p = !1, this.W2e = () => {
+        super(...arguments), this.BOe = 0, this.NTt = () => {}, this.bOe = void 0, this.ConfirmQuick = void 0, this.QSp = !1, this.W2e = () => {
             var t = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
-            return t.ShowReceivedCallBack = () => this.V1p, t
+            return t.ShowReceivedCallBack = () => this.QSp, t
         }, this.FVc = () => {
             this.NTt?.(this.BOe)
         }
@@ -38,17 +38,17 @@ class WuWuLogisticsMissionItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.NTt = t
     }
     Refresh(t, e, i) {
-        this.BOe = t, this.V1p = !1;
+        this.BOe = t, this.QSp = !1;
         var r, s, o = ConfigManager_1.ConfigManager.WuWuLogisticsConfig.GetWeekTaskById(t);
-        o && (this.GetText(0)?.ShowTextNew(o.Title), r = ActivityControllerHolder_1.ActivityControllerHolder.WuWuLogisticsActivityController.ActivityId, (r = ModelManager_1.ModelManager.ActivityModel.GetActivityById(r)?.GetTaskById(t)) ? (this.V1p = r.IsRewarded, this.JzC(o.DropId), t = r.Progress, s = r.TargetProgress, t = this.ZzC(o.ProgressType, t, s), this.GetText(1)?.SetUIActive(!0), this.GetText(1)?.SetText(t), this.eJC(r.State)) : (this.GetText(1)?.SetUIActive(!1), this.eJC(0), this.JzC(o.DropId)))
+        o && (this.GetText(0)?.ShowTextNew(o.Title), r = ActivityControllerHolder_1.ActivityControllerHolder.WuWuLogisticsActivityController.ActivityId, (r = ModelManager_1.ModelManager.ActivityModel.GetActivityById(r)?.GetTaskById(t)) ? (this.QSp = r.IsRewarded, this.cnp(o.DropId), t = r.Progress, s = r.TargetProgress, t = this.dnp(o.ProgressType, t, s), this.GetText(1)?.SetUIActive(!0), this.GetText(1)?.SetText(t), this.mnp(r.State)) : (this.GetText(1)?.SetUIActive(!1), this.mnp(0), this.cnp(o.DropId)))
     }
-    eJC(t) {
+    mnp(t) {
         var e = 0 === t,
             i = 1 === t,
             t = 2 === t;
         this.GetItem(4)?.SetUIActive(e), this.GetItem(5)?.SetUIActive(i || t), this.GetItem(7)?.SetUIActive(t), this.GetButton(6)?.RootUIComp.SetUIActive(i), this.ConfirmQuick?.SetRedDotVisible(i)
     }
-    ZzC(t, e, i) {
+    dnp(t, e, i) {
         switch (t) {
             case 1:
                 return "" + e;
@@ -58,7 +58,7 @@ class WuWuLogisticsMissionItem extends GridProxyAbstract_1.GridProxyAbstract {
                 return
         }
     }
-    JzC(t) {
+    cnp(t) {
         !t || t <= 0 || (t = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(t), this.bOe?.RefreshByData(t))
     }
 }

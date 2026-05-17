@@ -87,6 +87,8 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
     SyncValueFromServer(t, e, r) {
         !this.IsLocalAttribute(t) && (this.BaseValues[t] !== e && (this.BaseValues[t] = e), e = this.CurrentValues[t], this.CurrentValues[t] = r, this.DispatchCurrentValueEvent(t, r, e), r = CharacterAttributeTypes_1.attributeIdsMaxToAttrId.get(t)) && this.SetBaseValue(r, this.BaseValues[r])
     }
+    SeamlessTravelingRefresh() {}
+    ClearSpecialEnergy() {}
     UpdateCurrentValue(e) {
         if (BaseAttributeComponent_1.s__.Start(), this.IsWritableAttribute(e)) {
             let t = this.Cbr(e);
@@ -136,7 +138,7 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
                 case 4:
                 case 9: {
                     let t = n.SnapshotSource;
-                    void 0 === t && (t = AbilityUtils_1.AbilityUtils.GetAttrValue(0 === n.SourceEntity ? this : ModelManager_1.ModelManager.CreatureModel.GetEntity(n.SourceEntity)?.Entity?.GetComponent(186), n.SourceAttributeId, n.SourceCalculationType));
+                    void 0 === t && (t = AbilityUtils_1.AbilityUtils.GetAttrValue(0 === n.SourceEntity ? this : ModelManager_1.ModelManager.CreatureModel.GetEntity(n.SourceEntity)?.Entity?.GetComponent(185), n.SourceAttributeId, n.SourceCalculationType));
                     var o = n.Min;
                     if (o && (t -= o) <= 0) break;
                     o = n.Ratio;

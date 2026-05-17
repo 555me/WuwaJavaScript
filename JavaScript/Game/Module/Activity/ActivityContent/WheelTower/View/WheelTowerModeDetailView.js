@@ -124,9 +124,9 @@ class WheelTowerModeDetailView extends UiViewBase_1.UiViewBase {
             this.TeamScrollView?.SelectGridProxy(t);
             var e = this.TeamScrollView.GetItemByIndex(t);
             this.TeamScrollView?.LateScrollTo(e)
-        }), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "WheelTower_RoundSelect_ScoreTitle", t + 1), e = r.GetRoundTotalScore(t), this.GetText(4)?.SetText(e.toString()), i = r.GetTotalScoreLevel(e), [i, r] = (this.hpC(i), r.GetScoreRange(e)), this.GetText(6)?.SetText(r.toString()), e = (e - i) / (r - i), this.GetSprite(7)?.SetFillAmount(e), this.cof(t), this.ZGe(t))
+        }), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "WheelTower_RoundSelect_ScoreTitle", t + 1), e = r.GetRoundTotalScore(t), this.GetText(4)?.SetText(e.toString()), i = r.GetTotalScoreLevel(e), [i, r] = (this.qSC(i), r.GetScoreRange(e)), this.GetText(6)?.SetText(r.toString()), e = (e - i) / (r - i), this.GetSprite(7)?.SetFillAmount(e), this.cof(t), this.ZGe(t))
     }
-    hpC(e) {
+    qSC(e) {
         var t = ConfigManager_1.ConfigManager.WheelTowerConfig.GetScoreLevelConfigById(e),
             t = (this.SetTextureByPath(t.Icon, this.GetTexture(2)), this.GetTexture(17)?.SetColor(UE.Color.FromHex(t.GridColor)), this.GetTexture(18)?.SetColor(UE.Color.FromHex(t.CircleColor)), this.GetTexture(19)?.SetColor(UE.Color.FromHex(t.CircleColor)), this.GetTexture(20)?.SetColor(UE.Color.FromHex(t.BgColor)), this.GetTexture(21)?.SetColor(UE.Color.FromHex(t.BgLightColor)), 7 === e);
         this.GetTexture(21)?.SetUIActive(!t), this.GetTexture(22)?.SetUIActive(t)

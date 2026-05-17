@@ -73,6 +73,9 @@ class Skill {
     get MultiSkillDetailNum() {
         return GameUtils_1.GameUtils.ConvertToArray(this.multiskilldetailnumLength(), this.multiskilldetailnum, this)
     }
+    get SkillShowTagType() {
+        return this.skillshowtagtype()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -240,6 +243,10 @@ class Skill {
     multiskilldetailnumLength() {
         var t = this.J7.__offset(this.z7, 46);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    skillshowtagtype() {
+        var t = this.J7.__offset(this.z7, 48);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }
 exports.Skill = Skill;

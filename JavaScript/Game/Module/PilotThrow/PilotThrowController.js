@@ -112,7 +112,7 @@ class PilotThrowController extends ControllerBase_1.ControllerBase {
     }
     static RequestChangePilotState(t) {
         var e = Protocol_1.Aki.Protocol.cif.create();
-        e.nKn = t ? Protocol_1.Aki.Protocol.mif.Proto_PTOThrow : Protocol_1.Aki.Protocol.mif.Proto_PTOCancel, Net_1.Net.Call(22775, e, () => {})
+        e.nKn = t ? Protocol_1.Aki.Protocol.mif.Proto_PTOThrow : Protocol_1.Aki.Protocol.mif.Proto_PTOCancel, Net_1.Net.Call(28549, e, () => {})
     }
 }(exports.PilotThrowController = PilotThrowController).NeedKeepCameraAndUi = !0, PilotThrowController.hsr = void 0, PilotThrowController.usr = void 0, PilotThrowController.csr = void 0, PilotThrowController.msr = void 0, PilotThrowController.dsr = void 0, PilotThrowController.UKm = void 0, PilotThrowController.xKm = void 0, PilotThrowController.BKm = void 0, PilotThrowController.PKm = Vector_1.Vector.Create(), PilotThrowController.AKm = Rotator_1.Rotator.Create(), PilotThrowController.DKm = void 0;
 //# sourceMappingURL=PilotThrowController.js.map

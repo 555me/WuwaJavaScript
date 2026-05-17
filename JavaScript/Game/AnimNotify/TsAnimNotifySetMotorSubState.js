@@ -2,13 +2,15 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 });
-const UE = require("ue"),
+const TsAnimNotifyBase_1 = require("./TsAnimNotifyBase"),
     TsBaseVehicle_1 = require("../NewWorld/Vehicle/TsBaseVehicle");
-class TsAnimNotifySetMotorSubState extends UE.KuroAnimNotify {
+class TsAnimNotifySetMotorSubState extends TsAnimNotifyBase_1.default {
     constructor() {
         super(...arguments), this.SubState = 0
     }
-    Constructor() {}
+    Constructor() {
+        super.Constructor()
+    }
     K2_Notify(e, t) {
         e = e.GetOwner();
         return e instanceof TsBaseVehicle_1.default && e.VehicleMovementComponent?.SetMotorSubState(this.SubState), !0

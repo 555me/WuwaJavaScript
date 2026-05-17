@@ -11,8 +11,8 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
     UiManager_1 = require("../../../../Ui/UiManager"),
     RoleController_1 = require("../../../RoleUi/RoleController"),
+    TowerController_1 = require("../../../TowerDetailUi/TowerController"),
     GenericLayout_1 = require("../../../Util/Layout/GenericLayout"),
-    WorldMapController_1 = require("../../../WorldMap/WorldMapController"),
     ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase"),
     ActivityTowerGuideController_1 = require("./ActivityTowerGuideController"),
     ActivityTowerGuideRewardGrid_1 = require("./ActivityTowerGuideRewardGrid");
@@ -34,11 +34,7 @@ class ActivitySubViewTowerGuide extends ActivitySubViewBase_1.ActivitySubViewBas
             2 === this.ActivityBaseData.GetTowerProgressState(2) && ActivityTowerGuideController_1.ActivityTowerGuideController.RequestTowerReward(2)
         }, this.$3e = () => {
             var e;
-            this.ActivityBaseData.GetPreGuideQuestFinishState() ? (e = {
-                MarkId: this.ActivityBaseData.MapMarkId,
-                MarkType: 0,
-                OpenFogId: 0
-            }, WorldMapController_1.WorldMapController.OpenView(2, !1, e)) : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e)), ModelManager_1.ModelManager.ActivityModel.SendActivityViewJumpClickLogData(this.ActivityBaseData)
+            this.ActivityBaseData.GetPreGuideQuestFinishState() ? TowerController_1.TowerController.OpenTowerView() : (e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e)), ModelManager_1.ModelManager.ActivityModel.SendActivityViewJumpClickLogData(this.ActivityBaseData)
         }, this.hhh = () => {
             ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityConditionView(this.ActivityBaseData.Id)
         }
@@ -108,14 +104,14 @@ class ActivitySubViewTowerGuide extends ActivitySubViewBase_1.ActivitySubViewBas
     }
     z3e(e) {
         var i, t = 0 === (this.ViewState = e),
-            r = 1 === e,
+            s = 1 === e,
             e = 2 === e,
-            s = (this.GetItem(0).SetUIActive(t), this.GetItem(1).SetUIActive(t), this.GetItem(2).SetUIActive(t), this.GetItem(8).SetUIActive(t), this.GetItem(13).SetUIActive(t), this.GetButton(23).RootUIComp.SetUIActive(t), t && this.GetText(14).ShowTextNew(this.GetCurrentLockConditionText()), this.ActivityBaseData.GetTowerProgressState(1)),
+            r = (this.GetItem(0).SetUIActive(t), this.GetItem(1).SetUIActive(t), this.GetItem(2).SetUIActive(t), this.GetItem(8).SetUIActive(t), this.GetItem(13).SetUIActive(t), this.GetButton(23).RootUIComp.SetUIActive(t), t && this.GetText(14).ShowTextNew(this.GetCurrentLockConditionText()), this.ActivityBaseData.GetTowerProgressState(1)),
             h = this.ActivityBaseData.GetTowerProgressState(2);
-        if (this.Z3e(t, 2 === h), this.j3e.SetUiActive(1 === s), 1 === s && ([t, i] = this.ActivityBaseData.GetTowerProgress(1), this.j3e.Refresh(t, i)), this.GetItem(3).SetUIActive(3 === s), this.GetButton(6).RootUIComp.SetUIActive(2 === s), this.W3e.SetUiActive(1 === h), 1 === h && ([t, i] = this.ActivityBaseData.GetTowerProgress(2), this.W3e.Refresh(t, i)), this.GetItem(7).SetUIActive(3 === h), this.GetButton(11).RootUIComp.SetUIActive(2 === h), this.GetButton(12).RootUIComp.SetUIActive(r), r) {
+        if (this.Z3e(t, 2 === h), this.j3e.SetUiActive(1 === r), 1 === r && ([t, i] = this.ActivityBaseData.GetTowerProgress(1), this.j3e.Refresh(t, i)), this.GetItem(3).SetUIActive(3 === r), this.GetButton(6).RootUIComp.SetUIActive(2 === r), this.W3e.SetUiActive(1 === h), 1 === h && ([t, i] = this.ActivityBaseData.GetTowerProgress(2), this.W3e.Refresh(t, i)), this.GetItem(7).SetUIActive(3 === h), this.GetButton(11).RootUIComp.SetUIActive(2 === h), this.GetButton(12).RootUIComp.SetUIActive(s), s) {
             let e = "";
-            s = this.ActivityBaseData.GetPreGuideQuestFinishState();
-            e = s ? "ReadyToFightText" : "JumpToQuestText", this.GetText(20).ShowTextNew(e)
+            r = this.ActivityBaseData.GetPreGuideQuestFinishState();
+            e = r ? "ReadyToFightText" : "JumpToQuestText", this.GetText(20).ShowTextNew(e)
         }
         this.GetItem(15).SetUIActive(e)
     }
@@ -132,12 +128,12 @@ class ActivitySubViewTowerGuide extends ActivitySubViewBase_1.ActivitySubViewBas
     Z3e(e, i) {
         var t = ConfigManager_1.ConfigManager.ActivityTowerGuideConfig.GetTowerGuideById(2);
         if (t) {
-            var r, s, h = [];
-            for ([r, s] of t.RewardItem) {
+            var s, r, h = [];
+            for ([s, r] of t.RewardItem) {
                 var o = [{
                     IncId: 0,
-                    ItemId: r
-                }, s];
+                    ItemId: s
+                }, r];
                 h.push({
                     Item: o,
                     IsLock: e,

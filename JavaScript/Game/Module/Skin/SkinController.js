@@ -6,6 +6,7 @@ const Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     Net_1 = require("../../../Core/Net/Net"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../Common/Event/EventSystem"),
+    ConfigManager_1 = require("../../Manager/ConfigManager"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     UiControllerBase_1 = require("../../Ui/Base/UiControllerBase"),
     UiManager_1 = require("../../Ui/UiManager"),
@@ -73,6 +74,17 @@ class SkinController extends UiControllerBase_1.UiControllerBase {
             SelectRoleSkinId: a
         }, UiManager_1.UiManager.OpenView("SkinRootView", n))
     }
+    static SkipToOrnamentViewByReward(e) {
+        var i, a, n, t;
+        0 !== e.length && (e = e[0].ConfigId, t = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(e)) && (t = t.RoleSkinIds) && 0 !== t.length && (i = t[0], t = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(i)) && (a = t.GetRoleId(), (n = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByRoleDataId(a)) instanceof WeaponInstance_1.WeaponInstance) && (t = {
+            RoleId: a,
+            TabViewName: "RoleOrnamentTabView",
+            WeaponId: n.GetIncId(),
+            NeedLoadRole: !0,
+            SelectRoleSkinId: i,
+            OrnamentId: e
+        }, UiManager_1.UiManager.OpenView("SkinRootView", t))
+    }
     static OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLoadingNetDataDone, this.xkt)
     }
@@ -80,18 +92,18 @@ class SkinController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, this.xkt)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(15955, e => {
+        Net_1.Net.Register(26355, e => {
             ModelManager_1.ModelManager.RoleSkinModel.UpdateUnlockRoleSkin(e.bBs), ModelManager_1.ModelManager.RoleSkinModel.UpdateWeaponSkinFirstWearRecord(e.bBs), ModelManager_1.ModelManager.RoleSkinModel.AddRoleSkinNewFlag(e.bBs)
-        }), Net_1.Net.Register(22578, e => {
+        }), Net_1.Net.Register(20950, e => {
             ModelManager_1.ModelManager.RoleSkinModel.UpdateUnlockRoleSkinDataFull(e.bBs), ModelManager_1.ModelManager.RoleSkinModel.UpdateWeaponSkinFirstWearRecord(e.bBs)
         })
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(15955), Net_1.Net.UnRegister(22578)
+        Net_1.Net.UnRegister(26355), Net_1.Net.UnRegister(20950)
     }
     static nTl() {
         var e = new Protocol_1.Aki.Protocol.ep_;
-        Net_1.Net.Call(22393, Protocol_1.Aki.Protocol.ep_.create(e), e => {
+        Net_1.Net.Call(17439, Protocol_1.Aki.Protocol.ep_.create(e), e => {
             e && ModelManager_1.ModelManager.RoleSkinModel.UpdateUnlockRoleSkin(e.bBs)
         })
     }

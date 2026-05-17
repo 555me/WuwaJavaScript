@@ -23,7 +23,7 @@ class TaskEndTipsViewData extends UiViewData_1.UiViewData {
 exports.TaskEndTipsViewData = TaskEndTipsViewData;
 class TaskEndTipsView extends GenericPromptFloatTipsBase_1.GenericPromptFloatTipsBase {
     constructor() {
-        super(...arguments), this.fup = void 0
+        super(...arguments), this.gTp = void 0
     }
     OnRegisterComponent() {
         super.OnRegisterComponent(), this.ComponentRegisterInfos.push([2, UE.UISprite])
@@ -32,16 +32,16 @@ class TaskEndTipsView extends GenericPromptFloatTipsBase_1.GenericPromptFloatTip
         var e = this.OpenParam,
             i = {
                 TypeId: 12,
-                Duration: (this.fup = e).Duration
+                Duration: (this.gTp = e).Duration
             };
         this.OpenParam = i, super.OnBeforeCreate(), this.OpenParam = e
     }
     async OnBeforeStartAsync() {
-        var e, i = this.fup;
+        var e, i = this.gTp;
         i && (i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(taskEndIconSp[i.QuestType]), e = this.GetSprite(2), i && e ? (e.SetUIActive(!0), await this.SetSpriteAsync(i, e, !1)) : e?.SetUIActive(!1))
     }
     SetMainText() {
-        var e = this.fup;
+        var e = this.gTp;
         LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.MainText, e.TipTextKey)
     }
     SetExtraText() {

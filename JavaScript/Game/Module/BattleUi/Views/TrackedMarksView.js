@@ -39,15 +39,15 @@ class TrackedMarksView extends BattleChildView_1.BattleChildView {
         }, this.Yq1 = (e, t, i) => {
             var e = this.wmt.get(e);
             e && (e = e.get(t)) && e.SetVisibleByInteractionSpotOccupied(i)
-        }, this.oCC = () => {
+        }, this.wvC = () => {
             for (const e of this.wmt.values())
                 for (const t of e.values()) t.UpdateDownStateSprite()
-        }, this.nCC = e => {
+        }, this.PvC = e => {
             for (const t of this.wmt.values()) t.get(e)?.UpdateUpStateSprite()
-        }, this.sCC = () => {
+        }, this.AvC = () => {
             for (const e of this.wmt.values())
                 for (const t of e.values()) t.UpdateUpStateSprite()
-        }, this.ppp = () => {
+        }, this.Q9p = () => {
             for (const e of this.wmt.values())
                 for (const t of e.values()) t.UpdateUpStateSprite()
         }
@@ -87,10 +87,10 @@ class TrackedMarksView extends BattleChildView_1.BattleChildView {
             for (const t of e.values()) t.OnUiHide()
     }
     yWe() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TrackMark, this.ngt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UnTrackMark, this.sgt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdateTrackTarget, this.agt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetTrackMarkOccupied, this.hgt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetInteractSpotOccupied, this.Yq1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSubMapChanged, this.oCC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMarkItemShowStateChange, this.nCC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMarkItemUpdateMarkHideInfo, this.sCC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LevelPlayStateDetailUpdate, this.ppp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLevelPlayStateChange, this.ppp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LevelPlayRewardDetailUpdate, this.ppp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TrackMark, this.ngt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UnTrackMark, this.sgt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdateTrackTarget, this.agt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetTrackMarkOccupied, this.hgt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetInteractSpotOccupied, this.Yq1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSubMapChanged, this.wvC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMarkItemShowStateChange, this.PvC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMarkItemUpdateMarkHideInfo, this.AvC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LevelPlayStateDetailUpdate, this.Q9p), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLevelPlayStateChange, this.Q9p), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LevelPlayRewardDetailUpdate, this.Q9p)
     }
     Nmt() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrackMark, this.ngt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnTrackMark, this.sgt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateTrackTarget, this.agt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetTrackMarkOccupied, this.hgt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetInteractSpotOccupied, this.Yq1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSubMapChanged, this.oCC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMarkItemShowStateChange, this.nCC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMarkItemUpdateMarkHideInfo, this.sCC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelPlayStateDetailUpdate, this.ppp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLevelPlayStateChange, this.ppp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelPlayRewardDetailUpdate, this.ppp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrackMark, this.ngt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnTrackMark, this.sgt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateTrackTarget, this.agt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetTrackMarkOccupied, this.hgt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetInteractSpotOccupied, this.Yq1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSubMapChanged, this.wvC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMarkItemShowStateChange, this.PvC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMarkItemUpdateMarkHideInfo, this.AvC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelPlayStateDetailUpdate, this.Q9p), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLevelPlayStateChange, this.Q9p), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelPlayRewardDetailUpdate, this.Q9p)
     }
     DestroyOverride() {
         return !0

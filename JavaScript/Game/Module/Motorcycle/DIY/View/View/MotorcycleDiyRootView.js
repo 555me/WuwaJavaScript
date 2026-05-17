@@ -28,10 +28,10 @@ const UE = require("ue"),
     MotorcycleDiyDefine_1 = require("../../MotorcycleDiyDefine");
 class MotorcycleDiyRootView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.yvt = [], this.Ivt = void 0, this.Tvt = void 0, this.L6e = void 0, this.TDe = void 0, this.rSf = void 0, this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent, this.dIf = !0, this.mIf = !0, this.rmo = void 0, this.lIg = 0, this._Ig = 0, this.SHg = !1, this.AYg = !1, this.R6e = (e, t) => {
+        super(...arguments), this.yvt = [], this.Ivt = void 0, this.Tvt = void 0, this.L6e = void 0, this.TDe = void 0, this.rSf = void 0, this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent, this.dIf = !0, this.mIf = !0, this.rmo = void 0, this.lIg = 0, this._Ig = 0, this.SHg = !1, this.DYg = !1, this.R6e = (e, t) => {
             var i = new MotorcycleTabItem_1.MotorcycleTabItem;
             return i.OnRegisterViewCallback = e => {
-                e && (e.OnTabCameraClick = this.uPg)
+                e && (e.OnTabCameraClick = this.uPg, e.OnSelectItemClick = this.Cwp)
             }, i
         }, this.uPg = e => {
             this.lIg = e, this.fIf(e), this.Ezf()
@@ -49,7 +49,7 @@ class MotorcycleDiyRootView extends UiViewBase_1.UiViewBase {
             return new CommonTabData_1.CommonTabData(e.Icon, new CommonTabTitleData_1.CommonTabTitleData(e.TabName))
         }, this.Kmf = () => {
             this.rSf.SetEnableClick(!1)
-        }, this.PVi = (e, t, i) => {
+        }, this.Cwp = (e, t, i) => {
             this.oSf(e, t, i)
         }, this.gIf = () => {
             this.mIf = !this.mIf, this.fIf(3), this.Ezf()
@@ -115,10 +115,10 @@ class MotorcycleDiyRootView extends UiViewBase_1.UiViewBase {
         this.Ivt && (this.Ivt.Destroy(), this.Ivt = void 0), this.Tvt && (this.Tvt.DestroyTabViewComponent(), this.Tvt = void 0)
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorDiyInfoUpdate, this.Kmf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorDiyOnSelectToggleClick, this.PVi)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorDiyInfoUpdate, this.Kmf)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorDiyInfoUpdate, this.Kmf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorDiyOnSelectToggleClick, this.PVi)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorDiyInfoUpdate, this.Kmf)
     }
     InitTabComponent() {
         var e = new CommonTabComponentData_1.CommonTabComponentData(this.R6e, this.pqe, this.yqe);
@@ -126,15 +126,15 @@ class MotorcycleDiyRootView extends UiViewBase_1.UiViewBase {
     }
     F3f() {
         var e, t;
-        this.AYg || (t = ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraConfig(MotorcycleDiyDefine_1.MOTORCYCLE_DIY_ROOT_VIEW_CAMERA_CONFIG_ID), e = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("RoleCase"), 1).D_K2_GetActorLocation(), t = {
+        this.DYg || (t = ConfigManager_1.ConfigManager.UiRoleCameraConfig.GetRoleCameraConfig(MotorcycleDiyDefine_1.MOTORCYCLE_DIY_ROOT_VIEW_CAMERA_CONFIG_ID), e = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("RoleCase"), 1).D_K2_GetActorLocation(), t = {
             DragComponent: this.GetDraggable(6),
             CameraSettingConfig: t,
             SourceLocation: e
-        }, this.CameraInputComponent.InitData(t), this.AYg = !0)
+        }, this.CameraInputComponent.InitData(t), this.DYg = !0)
     }
     async RefreshTabListAsync() {
         UiLayer_1.UiLayer.SetShowMaskLayer("RefreshTabListAsync", !0);
-        var e, t, i = ModelManager_1.ModelManager.MotorcycleDiyModel.GetMotorDiyTabList(),
+        var e, t, i = ModelManager_1.ModelManager.MotorcycleDiyModel.GetMotorDiyTabList("MotorcycleDiyRootView"),
             o = this.yvt.toString() !== i.toString(),
             r = (this.yvt = i, this.yvt.length),
             a = this.Ivt.CreateTabItemDataByLength(r);

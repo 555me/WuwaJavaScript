@@ -91,7 +91,7 @@ class RoleListItem extends GridProxyAbstract_1.GridProxyAbstract {
         var e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.DataId);
         this.GetItem(7).SetUIActive(e.GetIsNew())
     }
-    _CC(e) {
+    BvC(e) {
         1 === e.Source ? (e = void 0 !== ModelManager_1.ModelManager.WheelTowerModel.CheckConflict(e.RoleDataId), this.GetItem(9).SetUIActive(e)) : this.GetItem(9).SetUIActive(!1)
     }
     $H_(e = 0, t) {
@@ -108,7 +108,7 @@ class RoleListItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(e, t, i) {
         this.DataId = e.RoleDataId;
         var s = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.DataId);
-        this.s1o(s, e.NeedShowTrial), this.a1o(e), this.c7c(), this._CC(e), e.NeedRedDot ? RedDotController_1.RedDotController.BindRedDot("RoleSystemRoleList", this.GetRedDotItem(), void 0, this.DataId) : this.GetRedDotItem().SetUIActive(!1), t ? this.OnSelected(!1) : this.OnDeselected(!1)
+        this.s1o(s, e.NeedShowTrial), this.a1o(e), this.c7c(), this.BvC(e), e.NeedRedDot ? RedDotController_1.RedDotController.BindRedDot("RoleSystemRoleList", this.GetRedDotItem(), void 0, this.DataId) : this.GetRedDotItem().SetUIActive(!1), t ? this.OnSelected(!1) : this.OnDeselected(!1)
     }
     OnSelected(e) {
         this.SetToggleState(1, !0), this.N1l(this.DataId), this.c7c(), this.RoleIconItem?.PlaySelectSequence()
@@ -141,9 +141,9 @@ class RoleIconItem extends UiPanelBase_1.UiPanelBase {
         this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem)
     }
     Refresh(e) {
-        this.jPt = e.GetRoleConfig().QualityId, this.SetRoleIconByRoleIdOrSkinId(e.GetRoleConfig().RoleHeadIconBig, this.GetTexture(0), e.GetRoleId(), e.GetRoleSkinId(), void 0, "RoleRootView"), this.mFe(this.jPt), this.Mgp(this.jPt)
+        this.jPt = e.GetRoleConfig().QualityId, this.SetRoleIconByRoleIdOrSkinId(e.GetRoleConfig().RoleHeadIconBig, this.GetTexture(0), e.GetRoleId(), e.GetRoleSkinId(), void 0, "RoleRootView"), this.mFe(this.jPt), this.i2p(this.jPt)
     }
-    Mgp(e) {
+    i2p(e) {
         4 === e ? this.$pt.PlaySequencePurely("Purple") : 5 === e && this.$pt.PlaySequencePurely("Yellow")
     }
     PlaySelectSequence() {

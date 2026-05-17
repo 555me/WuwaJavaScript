@@ -366,19 +366,19 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
             c = a.GetComponent(217),
             _ = c.ActorLocationProxy,
             c = c.ActorRotationProxy;
-        h.N5n = i.Row, h.F5n = i.Col, h.V5n = t.Rotation, r.X = _.X, r.Y = _.Y, r.Z = _.Z, n.Pitch = c.Pitch, n.Roll = c.Roll, n.Yaw = c.Yaw, o.l8n = r, o._8n = n, e.G5n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), e.O5n = MathUtils_1.MathUtils.NumberToLong(a.GetComponent(0).GetCreatureDataId()), e.H5n = s ? 1 : 0, e.k5n = h, e.sKn = o, Net_1.Net.Call(28082, e, t => {
+        h.N5n = i.Row, h.F5n = i.Col, h.V5n = t.Rotation, r.X = _.X, r.Y = _.Y, r.Z = _.Z, n.Pitch = c.Pitch, n.Roll = c.Roll, n.Yaw = c.Yaw, o.l8n = r, o._8n = n, e.G5n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), e.O5n = MathUtils_1.MathUtils.NumberToLong(a.GetComponent(0).GetCreatureDataId()), e.H5n = s ? 1 : 0, e.k5n = h, e.sKn = o, Net_1.Net.Call(15835, e, t => {
             switch (t.G9n) {
                 case Protocol_1.Aki.Protocol.Q4n.KRs:
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlaceFailOfAlreadyOnBoard:
                     break;
                 default:
-                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 19042)
+                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 22975)
             }
         })
     }
     EDe() {
         var t = Protocol_1.Aki.Protocol.izn.create();
-        t.j5n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(15839, t, t => {
+        t.j5n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(27750, t, t => {
             t.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? this.OnFinish() : t.G9n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrBoardNotActiveAllGrid && (this.Hfc = !0), this.Config.CompleteCondition.Type === IComponent_1.EJigsawCompleteCondition.ActivateRenjuPiece && this.LGa()
         })
     }
@@ -466,7 +466,7 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
             c = a.GetComponent(217),
             _ = c.ActorLocationProxy,
             c = c.ActorRotationProxy;
-        h.N5n = t.Row, h.F5n = t.Col, h.V5n = s.Rotation, r.X = _.X, r.Y = _.Y, r.Z = _.Z, n.Pitch = c.Pitch, n.Roll = c.Roll, n.Yaw = c.Yaw, o.l8n = r, o._8n = n, e.G5n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), e.O5n = MathUtils_1.MathUtils.NumberToLong(a.GetComponent(0).GetCreatureDataId()), e.k5n = h, e.sKn = o, this.Config?.CompleteCondition.Type === IComponent_1.EJigsawCompleteCondition.ActivateRenjuPiece && (this.vFl = i, this.fFl = !0), Net_1.Net.Call(19169, e, t => {
+        h.N5n = t.Row, h.F5n = t.Col, h.V5n = s.Rotation, r.X = _.X, r.Y = _.Y, r.Z = _.Z, n.Pitch = c.Pitch, n.Roll = c.Roll, n.Yaw = c.Yaw, o.l8n = r, o._8n = n, e.G5n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), e.O5n = MathUtils_1.MathUtils.NumberToLong(a.GetComponent(0).GetCreatureDataId()), e.k5n = h, e.sKn = o, this.Config?.CompleteCondition.Type === IComponent_1.EJigsawCompleteCondition.ActivateRenjuPiece && (this.vFl = i, this.fFl = !0), Net_1.Net.Call(24234, e, t => {
             switch (t.G9n) {
                 case Protocol_1.Aki.Protocol.Q4n.KRs:
                     break;
@@ -474,7 +474,7 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrInvalidGridPos:
                     break;
                 default:
-                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 20947)
+                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 28471)
             }
             var i;
             this.Config?.CompleteCondition.Type === IComponent_1.EJigsawCompleteCondition.ActivateRenjuPiece && (t.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? this.SFl && this.MFl() : this.vFl && (this.fGa(s, this.vFl, !1, !1), i = s.Entity.GetComponent(289)) && i.SetTicTacToePieceLocation(this.vFl, this.oGa), this.vFl = void 0)
@@ -637,13 +637,13 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
     }
     zpc() {
         var t;
-        this.b5a(), this.vAl ? this.vAl() : ((t = new Protocol_1.Aki.Protocol.Mv_).F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(27266, t, t => {
+        this.b5a(), this.vAl ? this.vAl() : ((t = new Protocol_1.Aki.Protocol.Mv_).F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(19620, t, t => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 36, "OnWaitInitPiecesComplete RenjuExitMatchedActionResponse", ["ErrorCode", t.G9n])
         }))
     }
     ResetTicTacToeGame() {
         var t, i;
-        this._Ga && (!this._Ga.IsFinish || this.Hfc) && (this.Hfc = !1, this.fFl = !1, this.vFl = void 0, this.w1h = void 0, this.wkl = !1, this.ewl = !1, t = this.EIe?.GetCreatureDataId()) && ((i = Protocol_1.Aki.Protocol.mf_.create()).F4n = t, Net_1.Net.Call(29102, i, t => {
+        this._Ga && (!this._Ga.IsFinish || this.Hfc) && (this.Hfc = !1, this.fFl = !1, this.vFl = void 0, this.w1h = void 0, this.wkl = !1, this.ewl = !1, t = this.EIe?.GetCreatureDataId()) && ((i = Protocol_1.Aki.Protocol.mf_.create()).F4n = t, Net_1.Net.Call(27201, i, t => {
             if (t?.G9n === Protocol_1.Aki.Protocol.Q4n.KRs) {
                 var i = new Map;
                 for (const r of this.Mcn) {

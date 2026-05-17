@@ -6,7 +6,7 @@ const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
     Stats_1 = require("../../Common/Stats"),
     ConfigCommon_1 = require("../../Config/ConfigCommon"),
     WorldNewJourney_1 = require("../Config/WorldNewJourney"),
-    DB = "db_activity.db",
+    DB = "db_worldnewjourney.db",
     FILE = "m.鸣域新程活动.xlsx",
     TABLE = "WorldNewJourney",
     COMMAND = "select BinData from `WorldNewJourney`",
@@ -28,19 +28,19 @@ exports.configWorldNewJourneyAll = {
         var n;
         if (ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start(), n = ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair)) {
             if (o) {
-                var t = KEY_PREFIX + ")";
-                const e = ConfigCommon_1.ConfigCommon.GetConfig(t);
-                if (e) return getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
+                var e = KEY_PREFIX + ")";
+                const i = ConfigCommon_1.ConfigCommon.GetConfig(e);
+                if (i) return getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i
             }
-            const e = new Array;
+            const i = new Array;
             for (;;) {
                 if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair)) break;
-                var i = void 0;
-                if ([n, i] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair), !n) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                i = WorldNewJourney_1.WorldNewJourney.getRootAsWorldNewJourney(new byte_buffer_1.ByteBuffer(new Uint8Array(i.buffer)));
-                e.push(i)
+                var t = void 0;
+                if ([n, t] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair), !n) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
+                t = WorldNewJourney_1.WorldNewJourney.getRootAsWorldNewJourney(new byte_buffer_1.ByteBuffer(new Uint8Array(t.buffer)));
+                i.push(t)
             }
-            return o && (t = KEY_PREFIX + ")", ConfigCommon_1.ConfigCommon.SaveConfig(t, e, e.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
+            return o && (e = KEY_PREFIX + ")", ConfigCommon_1.ConfigCommon.SaveConfig(e, i, i.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i
         }
         getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop()
     }

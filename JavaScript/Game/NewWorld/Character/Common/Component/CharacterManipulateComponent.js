@@ -183,7 +183,7 @@ let CharacterManipulateComponent = CharacterManipulateComponent_1 = class Charac
     y7r(i) {
         const s = this.w9r.GetComponent(0)?.GetCreatureDataId(),
             a = Protocol_1.Aki.Protocol.Tds.create();
-        a.F4n = MathUtils_1.MathUtils.NumberToLong(s), a.xWn = !0, this.Q9r = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 39, "[CharacterManipulateComp] RequestChant(req)", ["Id", this.Entity.Id], ["PbdataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["F4n", s]), Net_1.Net.Call(19491, a, t => {
+        a.F4n = MathUtils_1.MathUtils.NumberToLong(s), a.xWn = !0, this.Q9r = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 39, "[CharacterManipulateComp] RequestChant(req)", ["Id", this.Entity.Id], ["PbdataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["F4n", s]), Net_1.Net.Call(23788, a, t => {
             if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 39, "[CharacterManipulateComp] RequestChant(resp)", ["Id", this.Entity.Id], ["PbdataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["F4n", s]), this.Q9r) {
                 switch (t.Q4n) {
                     case Protocol_1.Aki.Protocol.Q4n.KRs:
@@ -192,10 +192,10 @@ let CharacterManipulateComponent = CharacterManipulateComponent_1 = class Charac
                     case Protocol_1.Aki.Protocol.Q4n.Proto_ErrBeControlledEntityNotExist:
                         return this.Q9r = !1, void this.StopManipulate();
                     default:
-                        return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 17880), this.Q9r = !1, void this.StopManipulate()
+                        return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 21037), this.Q9r = !1, void this.StopManipulate()
                 }
                 var e;
-                this.B9r?.Valid ? (this.B9r.TryDisableTick("Chant"), this.I7r(i)) : ((e = Protocol_1.Aki.Protocol.Tds.create()).F4n = a.F4n, e.xWn = !1, Net_1.Net.Call(19491, e, t => {})), this.Q9r = !1
+                this.B9r?.Valid ? (this.B9r.TryDisableTick("Chant"), this.I7r(i)) : ((e = Protocol_1.Aki.Protocol.Tds.create()).F4n = a.F4n, e.xWn = !1, Net_1.Net.Call(23788, e, t => {})), this.Q9r = !1
             }
         })
     }
@@ -663,7 +663,7 @@ let CharacterManipulateComponent = CharacterManipulateComponent_1 = class Charac
     }
     T7r() {
         var t, e = this.w9r ?? this.b9r;
-        e?.Valid && (e = e.GetComponent(0)?.GetCreatureDataId(), (t = Protocol_1.Aki.Protocol.Tds.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e), t.xWn = !1, Net_1.Net.Call(19491, t, t => {}))
+        e?.Valid && (e = e.GetComponent(0)?.GetCreatureDataId(), (t = Protocol_1.Aki.Protocol.Tds.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e), t.xWn = !1, Net_1.Net.Call(23788, t, t => {}))
     }
     AddOrRemoveManipulateAirTag(t) {
         var e = 4 === this.ac;

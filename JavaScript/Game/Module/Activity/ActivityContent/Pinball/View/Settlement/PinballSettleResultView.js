@@ -3,7 +3,6 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.PinballSettleResultView = void 0;
 const UE = require("ue"),
-    AudioSystem_1 = require("../../../../../../../Core/Audio/AudioSystem"),
     Log_1 = require("../../../../../../../Core/Common/Log"),
     MathUtils_1 = require("../../../../../../../Core/Utils/MathUtils"),
     ConfigManager_1 = require("../../../../../../Manager/ConfigManager"),
@@ -27,11 +26,11 @@ const UE = require("ue"),
     PinballStarItemView_1 = require("./PinballStarItemView");
 class PinballSettleResultView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.OpenParam = void 0, this.StarLayout = void 0, this.DamageLayout = void 0, this.BtnLeft = void 0, this.BtnRight = void 0, this.DialogView = void 0, this.RewardView = void 0, this.ProgressRewardView = void 0, this.FailTipsView = void 0, this.UnlockTipsView = void 0, this.Strategy = void 0, this.WLC = () => {
+        super(...arguments), this.OpenParam = void 0, this.StarLayout = void 0, this.DamageLayout = void 0, this.BtnLeft = void 0, this.BtnRight = void 0, this.DialogView = void 0, this.RewardView = void 0, this.ProgressRewardView = void 0, this.FailTipsView = void 0, this.UnlockTipsView = void 0, this.Strategy = void 0, this.oAC = () => {
             UiManager_1.UiManager.OpenView("PinballShopView")
         }, this.fa_ = () => {
             UiManager_1.UiManager.OpenView("PinballRoleView")
-        }, this.QLC = () => {
+        }, this.sAC = () => {
             this.Strategy?.OnClickBtnRestart?.(() => {
                 this.CloseMe()
             })
@@ -70,7 +69,7 @@ class PinballSettleResultView extends UiViewBase_1.UiViewBase {
             [20, UE.UIItem],
             [21, UE.UIItem]
         ], this.BtnBindInfo = [
-            [2, this.WLC],
+            [2, this.oAC],
             [3, this.fa_]
         ]
     }
@@ -91,29 +90,29 @@ class PinballSettleResultView extends UiViewBase_1.UiViewBase {
         this.Strategy.Context = this
     }
     async OnBeforeStartAsync() {
-        await Promise.all([this.GLf(), this.XLC(), this.YLC(), this.zLC(), this.JLC(), this.ZLC(), this.RefreshRole()])
+        await Promise.all([this.GLf(), this.aAC(), this.hAC(), this.lAC(), this._AC(), this.uAC(), this.RefreshRole()])
     }
     async GLf() {
         var t = [];
         this.BtnLeft = new ButtonItem_1.ButtonItem, t.push(this.BtnLeft.CreateThenShowByActorAsync(this.GetItem(14).GetOwner())), this.BtnRight = new ButtonItem_1.ButtonItem, t.push(this.BtnRight.CreateThenShowByActorAsync(this.GetItem(15).GetOwner())), await Promise.all(t), this.BtnLeft.SetRedDotVisible(!1), this.BtnRight.SetRedDotVisible(!1)
     }
-    async YLC() {
+    async hAC() {
         this.Strategy?.GetIsNeedRewardView?.() ? (this.GetItem(10)?.SetUIActive(!0), this.RewardView = new PinballSettleRewardView_1.PinballSettleRewardView, await this.RewardView.CreateByActorAsync(this.GetItem(10).GetOwner())) : this.GetItem(10)?.SetUIActive(!1)
     }
-    async zLC() {
+    async lAC() {
         this.Strategy?.GetIsNeedProgressRewardView?.() ? (this.GetItem(11)?.SetUIActive(!0), this.ProgressRewardView = new PinballSettleProgressRewardView_1.PinballSettleProgressRewardView, await this.ProgressRewardView.CreateByActorAsync(this.GetItem(11).GetOwner())) : this.GetItem(11)?.SetUIActive(!1)
     }
-    async XLC() {
+    async aAC() {
         this.Strategy?.GetIsNeedDialogView?.() ? (this.GetItem(5)?.SetUIActive(!0), this.DialogView = new PinballSettleDialogView_1.PinballSettleDialogView, await this.DialogView.CreateByActorAsync(this.GetItem(5).GetOwner())) : this.GetItem(5)?.SetUIActive(!1)
     }
-    async JLC() {
+    async _AC() {
         this.Strategy?.GetIsNeedFailTipsView?.() ? (this.GetItem(12)?.SetUIActive(!0), this.FailTipsView = new PinballSettleFailTipsView_1.PinballSettleFailTipsView, await this.FailTipsView.CreateByActorAsync(this.GetItem(12).GetOwner())) : this.GetItem(12)?.SetUIActive(!1)
     }
-    async ZLC() {
+    async uAC() {
         this.Strategy?.GetIsNeedUnlockTipsView?.() ? (this.GetItem(13)?.SetUIActive(!0), this.UnlockTipsView = new PinballSettleUnlockTipsView_1.PinballSettleUnlockTipsView, await this.UnlockTipsView.CreateByActorAsync(this.GetItem(13).GetOwner())) : this.GetItem(13)?.SetUIActive(!1)
     }
     OnStart() {
-        this.UiViewSequence.StartSequenceName = this.OpenParam.IsWin ? "Victory_In" : "Failure_In", this.UiViewSequence.ShowSequenceName = this.OpenParam.IsWin ? "Victory_ShowView" : "Failure_ShowView", this.K8e(), this.dQg(), this.Saf(), AudioSystem_1.AudioSystem.PostEvent("stop_dungeon_huodong_danzhu_battle"), AudioSystem_1.AudioSystem.PostEvent("stop_dungeon_huodong_danzhu_boss")
+        this.UiViewSequence.StartSequenceName = this.OpenParam.IsWin ? "Victory_In" : "Failure_In", this.UiViewSequence.ShowSequenceName = this.OpenParam.IsWin ? "Victory_ShowView" : "Failure_ShowView", this.K8e(), this.fQg(), this.Saf()
     }
     OnDestroy() {
         this.Ovt()
@@ -121,7 +120,7 @@ class PinballSettleResultView extends UiViewBase_1.UiViewBase {
     RefreshTitle() {
         this.Strategy?.RefreshTitle ? this.Strategy.RefreshTitle() : (this.OpenParam.IsWin && LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(19), "Pinball_BattleSettlement_Success"), this.GetItem(16)?.SetUIActive(this.OpenParam.IsWin), this.GetItem(17)?.SetUIActive(!this.OpenParam.IsWin))
     }
-    dQg() {
+    fQg() {
         this.StarLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(6), () => {
             return new PinballStarItemView_1.PinballStarItemView
         }), this.GetItem(6)?.SetUIActive(!1)
@@ -146,16 +145,16 @@ class PinballSettleResultView extends UiViewBase_1.UiViewBase {
         t ? (await this.SetSpineAssetByPath(t.SpineAtlasPath, t.SpineSkeletonDataPath, this.GetSpine(0)), await this.SetSpineAssetByPath(t.SpineAtlasPath, t.SpineSkeletonDataPath, this.GetSpine(1)), this.GetSpine(0)?.SetAnimation(0, "Idle_Fight", !0), this.GetSpine(1)?.SetAnimation(0, "Idle_Fight", !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "星弹奇游角色配置不存在", ["RoleId", this.OpenParam.MostValuablePlayerRoleId])
     }
     Saf() {
-        this.RefreshTitle(), this.RefreshStarLayout(), this.RefreshDamageLayout(), this.RefreshButtons(), this.RefreshRewards(), this.RefreshProgressRewards(), this.RefreshFailTips(), this.RefreshUnlockTips(), this.RefreshDialog(), this.ebC()
+        this.RefreshTitle(), this.RefreshStarLayout(), this.RefreshDamageLayout(), this.RefreshButtons(), this.RefreshRewards(), this.RefreshProgressRewards(), this.RefreshFailTips(), this.RefreshUnlockTips(), this.RefreshDialog(), this.cAC()
     }
-    ebC() {
+    cAC() {
         var t;
         this.OpenParam.IsWin ? this.GetItem(4)?.SetUIActive(!1) : (t = (t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(this.OpenParam.LevelId)) && 0 < t.TrailRole.length, this.GetItem(4)?.SetUIActive(!t), this.GetExtendToggle(18)?.SetToggleState(0))
     }
     RefreshButtons() {
-        this.Strategy?.RefreshButtons && this.Strategy.RefreshButtons(), this.GetButton(2)?.RootUIComp?.SetUIActive(this.wlp(10153)), this.GetButton(3)?.RootUIComp?.SetUIActive(this.wlp(10152))
+        this.Strategy?.RefreshButtons && this.Strategy.RefreshButtons(), this.GetButton(2)?.RootUIComp?.SetUIActive(this.gvp(10153)), this.GetButton(3)?.RootUIComp?.SetUIActive(this.gvp(10152))
     }
-    wlp(t) {
+    gvp(t) {
         var i;
         return !!ModelManager_1.ModelManager.FunctionModel.IsOpen(t) && !(!(t = ConfigManager_1.ConfigManager.FunctionConfig.GetFunctionCondition(t)) || (!(i = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionGroupConfig(t.OpenConditionId)) || 0 === i.GroupId.length || 1 < i.GroupId.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "检查弹射物语功能解锁条件组配置", ["ConditionGroupId", t.OpenConditionId]), 1) : (t = i.GroupId[0], (i = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionConfig(t)) ? (i = Number(i.LimitParams.get("SubInsId") ?? 0)) <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "弹射物语功能解锁条件配置解锁关卡ID不存在", ["conditionId", t]), 0) : this.OpenParam.LevelId === i && this.OpenParam.IsFirstPass : (Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "弹射物语功能解锁条件配置不存在", ["conditionId", t]), 1))))
     }
@@ -183,7 +182,7 @@ class PinballSettleResultView extends UiViewBase_1.UiViewBase {
         RedDotController_1.RedDotController.UnBindGivenUi("RedDotPinballRoleFunction", this.GetItem(21))
     }
     BindRestartButton() {
-        this.BtnLeft?.SetLocalTextNew("Pinball_BattleSettlement_Button01"), this.BtnLeft?.SetFunction(this.QLC)
+        this.BtnLeft?.SetLocalTextNew("Pinball_BattleSettlement_Button01"), this.BtnLeft?.SetFunction(this.sAC)
     }
     BindNextButton() {
         this.BtnRight?.SetLocalTextNew("Pinball_BattleSettlement_Button02"), this.BtnRight?.SetFunction(this.XRo)

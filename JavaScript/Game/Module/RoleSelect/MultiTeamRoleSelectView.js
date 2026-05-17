@@ -118,7 +118,7 @@ class MultiTeamRoleSelectData {
 exports.MultiTeamRoleSelectData = MultiTeamRoleSelectData;
 class MultiTeamRoleSelectView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.CurrentSelectRoleId = 0, this.OO_ = 0, this.VB_ = [], this.lfp = new Map, this.Pe = void 0, this.CaptionItem = void 0, this.Klo = void 0, this.jlo = void 0, this.tFe = void 0, this.adi = void 0, this.eAC = void 0, this.Wlo = void 0, this.Dcl = 0, this.SPe = void 0, this.jB_ = [], this.s6_ = !1, this.HB_ = () => {
+        super(...arguments), this.CurrentSelectRoleId = 0, this.OO_ = 0, this.VB_ = [], this.eGp = new Map, this.Pe = void 0, this.CaptionItem = void 0, this.Klo = void 0, this.jlo = void 0, this.tFe = void 0, this.adi = void 0, this.oBC = void 0, this.Wlo = void 0, this.Dcl = 0, this.SPe = void 0, this.jB_ = [], this.s6_ = !1, this.HB_ = () => {
             return new MultiTeamRoleGrid_1.MultiTeamRoleGrid
         }, this.t1o = () => {
             var t = new TeamRoleSkillItem_1.TeamRoleSkillItem;
@@ -137,7 +137,7 @@ class MultiTeamRoleSelectView extends UiViewBase_1.UiViewBase {
             if (!t || t(this.VB_)) {
                 var e = [];
                 for (const s of this.VB_) {
-                    var i = this.lfp.get(s);
+                    var i = this.eGp.get(s);
                     i ? e.push(i) : ModelManager_1.ModelManager.RoleModel.IsRoleHasBranch(s) ? e.push(ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIdInCurrentGamePlay(s)) : e.push(0)
                 }
                 this.Pe?.ConfirmCallBack?.(this.VB_, e), this.CloseMe()
@@ -150,14 +150,14 @@ class MultiTeamRoleSelectView extends UiViewBase_1.UiViewBase {
             var t = this.OO_,
                 e = t >= RoleDefine_1.ROBOT_DATA_MIN_ID ? [t] : ModelManager_1.ModelManager.RoleModel.GetRoleIdList();
             ControllerHolder_1.ControllerHolder.RoleController.OpenRoleMainView(0, t, e, void 0, t => {
-                t && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.rCp))
+                t && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.e5p))
             })
         }, this.$Ge = t => {
-            "RoleRootView" === t && (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CloseView, this.$Ge) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.rCp) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.rCp), this._fp(this.OO_), this.KB_())
+            "RoleRootView" === t && (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CloseView, this.$Ge) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.e5p) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.e5p), this.tGp(this.OO_), this.KB_())
         }, this.Ylo = () => {
             this.CloseMe()
-        }, this.rCp = t => {
-            this.lfp.has(t) && this.lfp.set(t, ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIdInCurrentGamePlay(t))
+        }, this.e5p = t => {
+            this.eGp.has(t) && this.eGp.set(t, ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIdInCurrentGamePlay(t))
         }, this.Hlo = (t, e, i) => {
             var s = this.Pe.GetMultiTeamRoleDataList();
             this.jB_ = t;
@@ -179,9 +179,9 @@ class MultiTeamRoleSelectView extends UiViewBase_1.UiViewBase {
             var t = t.GetRole().GetDataId(),
                 s = this.Pe?.IfCanSelectCheck;
             return !(s && !s(t, this.VB_) || !this.VB_.includes(t) && this.VB_.filter(t => 0 !== t).length >= this.Pe.TeamLength && (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("BossRushMaxLength"), 1))
-        }, this.zPC = t => {
+        }, this.tBC = t => {
             t = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIdByIndex(this.OO_, t);
-            this.lfp.set(this.OO_, t), this.KB_(), ModelManager_1.ModelManager.RoleModel.IsInGamePlayRoleEdit ? ControllerHolder_1.ControllerHolder.RoleController.ModifyRoleSkillBranchInCurrentGamePlay(this.OO_, t) : ControllerHolder_1.ControllerHolder.RoleController.RequestRoleSkillBranchModify(this.OO_, t)
+            this.eGp.set(this.OO_, t), this.KB_(), ModelManager_1.ModelManager.RoleModel.IsInGamePlayRoleEdit ? ControllerHolder_1.ControllerHolder.RoleController.ModifyRoleSkillBranchInCurrentGamePlay(this.OO_, t) : ControllerHolder_1.ControllerHolder.RoleController.RequestRoleSkillBranchModify(this.OO_, t)
         }
     }
     OnRegisterComponent() {
@@ -226,11 +226,11 @@ class MultiTeamRoleSelectView extends UiViewBase_1.UiViewBase {
         var t = [];
         for (const i of this.Pe.GetSourceRoleList()) i.GetDataId() > RoleDefine_1.ROBOT_DATA_MIN_ID && t.push(i.GetDataId());
         var e = [],
-            e = (0 < t.length && e.push(ControllerHolder_1.ControllerHolder.RoleController.RobotRolePropRequest(t)), this.tFe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.HB_), this.eAC = new TeamRoleSelectSkillBranchItem_1.TeamRoleSelectSkillBranchItem, this.eAC.SwitchBranchHandler = this.zPC, e.push(this.eAC.CreateThenShowByActorAsync(this.GetItem(28).GetOwner())), await Promise.all(e), this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.CaptionItem.SetCloseCallBack(() => {
+            e = (0 < t.length && e.push(ControllerHolder_1.ControllerHolder.RoleController.RobotRolePropRequest(t)), this.tFe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.HB_), this.oBC = new TeamRoleSelectSkillBranchItem_1.TeamRoleSelectSkillBranchItem, this.oBC.SwitchBranchHandler = this.tBC, e.push(this.oBC.CreateThenShowByActorAsync(this.GetItem(28).GetOwner())), await Promise.all(e), this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.CaptionItem.SetCloseCallBack(() => {
                 this.BackClick()
             }), this.Klo = new GenericLayout_1.GenericLayout(this.GetMultiTemplateLayout(5), () => new RoleTagMediumIconItem_1.RoleTagMediumIconItem), this.jlo = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7), this.t1o), this.GetItem(13));
         this.adi = new FilterSortEntrance_1.FilterSortEntrance(e, this.Hlo), this.xcl(), this.Pe.NeedShowTag && ModelManager_1.ModelManager.RoleModel.StartGamePlayRoleEdit(this.Pe.MultiTeamTagData.GamePlayType);
-        for (let t = 0; t < this.Pe.TeamLength; t++) this.VB_.push(0), this.Pe.InitSelectRoleList.length > t && (this.VB_[t] = this.Pe.InitSelectRoleList[t], this.Pe.NeedShowTag) && 0 !== this.Pe.MultiTeamTagData.InitSelectedTagList[t] && this.lfp.set(this.Pe.InitSelectRoleList[t], this.Pe.MultiTeamTagData.InitSelectedTagList[t]);
+        for (let t = 0; t < this.Pe.TeamLength; t++) this.VB_.push(0), this.Pe.InitSelectRoleList.length > t && (this.VB_[t] = this.Pe.InitSelectRoleList[t], this.Pe.NeedShowTag) && 0 !== this.Pe.MultiTeamTagData.InitSelectedTagList[t] && this.eGp.set(this.Pe.InitSelectRoleList[t], this.Pe.MultiTeamTagData.InitSelectedTagList[t]);
         e = UiModel_1.UiModel.NormalStack.Peek();
         e && e.AddChild(this)
     }
@@ -244,7 +244,7 @@ class MultiTeamRoleSelectView extends UiViewBase_1.UiViewBase {
     KB_() {
         var t, e = this.Pe.GetMultiTeamRoleDataList(),
             i = new Array;
-        for (const s of e) 0 !== s.GetShowMultiTeamRoleGridDataList().length && ((t = new MultiTeamRoleGrid_1.MultiTeamRoleGridContentData).Data = s, t.CurrentSelectedRoleList = this.VB_, t.CurrentSelectTagMap = this.lfp, t.OnToggleCallBack = this.XB_, t.CanExecuteChangeCallBack = this.YB_, t.ShowGridAnimation = this.s6_, i.push(t));
+        for (const s of e) 0 !== s.GetShowMultiTeamRoleGridDataList().length && ((t = new MultiTeamRoleGrid_1.MultiTeamRoleGridContentData).Data = s, t.CurrentSelectedRoleList = this.VB_, t.CurrentSelectTagMap = this.eGp, t.OnToggleCallBack = this.XB_, t.CanExecuteChangeCallBack = this.YB_, t.ShowGridAnimation = this.s6_, i.push(t));
         this.tFe?.RefreshByData(i), this.s6_ = !1
     }
     OnBeforeShow() {
@@ -252,7 +252,7 @@ class MultiTeamRoleSelectView extends UiViewBase_1.UiViewBase {
     }
     QB_() {
         let t = 0;
-        0 !== this.jB_.length && (t = this.OO_), this.Zlo(t), this.U5t(t), this.zB_(t), this.JB_(t), this.ZB_(t), this.ek_(t), this.jFi(t), this._fp(t)
+        0 !== this.jB_.length && (t = this.OO_), this.Zlo(t), this.U5t(t), this.zB_(t), this.JB_(t), this.ZB_(t), this.ek_(t), this.jFi(t), this.tGp(t)
     }
     zB_(t) {
         t = 0 !== t;
@@ -329,13 +329,13 @@ class MultiTeamRoleSelectView extends UiViewBase_1.UiViewBase {
     QQ1(t) {
         0 !== t && this.GetItem(23).SetUIActive(this.Pe?.UnRecommendRole.includes(t) ?? !1)
     }
-    _fp(e) {
+    tGp(e) {
         if (0 !== e)
             if (this.Pe?.NeedShowTag)
                 if (ModelManager_1.ModelManager.RoleModel.IsRoleHasBranch(e)) {
                     this.GetItem(27).SetUIActive(!0);
                     let t = -1;
-                    t = this.lfp.has(e) ? this.lfp.get(e) : ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIdInCurrentGamePlay(e), this.eAC?.SetActiveBranchIndex(ModelManager_1.ModelManager.RoleModel.GetRoleBranchIndexById(e, t)), this.eAC?.RefreshIcon(t => {
+                    t = this.eGp.has(e) ? this.eGp.get(e) : ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIdInCurrentGamePlay(e), this.oBC?.SetActiveBranchIndex(ModelManager_1.ModelManager.RoleModel.GetRoleBranchIndexById(e, t)), this.oBC?.RefreshIcon(t => {
                         t = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIdByIndex(e, t), t = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchConfigById(t);
                         return t ? t.Icon : ""
                     })

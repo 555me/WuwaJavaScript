@@ -29,6 +29,9 @@ class ActivityFishingData extends ActivityData_1.ActivityBaseData {
     GetActivityConfig() {
         return ConfigManager_1.ConfigManager.FishingConfig.GetFishingActivityConfig(this.Id)
     }
+    GetExDataFinishShowState() {
+        return !!ModelManager_1.ModelManager.FishingModel.IsAllHandBookRewardTaken()
+    }
     GetExDataRedPointShowState() {
         return this.IsUnLock() ? !!this.GetTimeLimitRedDotState() || !!this.GetHandBookRedDotState() : this.GetPreOpenFirstCheckRedDotState()
     }
@@ -128,9 +131,9 @@ class ActivityFishingData extends ActivityData_1.ActivityBaseData {
         this.MilestoneRewardMaxCount = t
     }
     RefreshMilestoneReward(t, e) {
-        for (const s of Object.keys(t)) {
-            var i = Number.parseInt(s),
-                r = t[s],
+        for (const a of Object.keys(t)) {
+            var i = Number.parseInt(a),
+                r = t[a],
                 n = this.ox_.get(i);
             n ? n.State = r : Log_1.Log.CheckError() && Log_1.Log.Error("Fishing", 37, "[FishingActivity] 里程碑奖励无配置", ["Id", i])
         }

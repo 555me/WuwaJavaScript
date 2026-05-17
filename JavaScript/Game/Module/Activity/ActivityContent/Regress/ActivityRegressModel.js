@@ -52,7 +52,7 @@ class ActivityRegressModel extends ModelBase_1.ModelBase {
         return ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.ActivityId)
     }
     get CheckIfInShowTime() {
-        return this.ActivityData.CheckIfInShowTime()
+        return !!this.ActivityData && this.ActivityData.CheckIfInShowTime()
     }
     get IsActivityOpen() {
         return !!this.ActivityData && this.ActivityData.IsActivityOpen()

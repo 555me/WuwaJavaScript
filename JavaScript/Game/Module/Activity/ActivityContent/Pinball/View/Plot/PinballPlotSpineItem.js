@@ -7,7 +7,7 @@ const UE = require("ue"),
     PlotAvgUtils_1 = require("../../../../../Plot/Avg/PlotAvgUtils");
 class PinballPlotSpineItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.LSC = void 0, this.Kmc = !1
+        super(...arguments), this.pTC = void 0, this.Kmc = !1
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -16,8 +16,8 @@ class PinballPlotSpineItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.LSC = this.OpenParam;
-        var t, s = PlotAvgUtils_1.PlotAvgUtils.GetAvgTalkerConfigByTalkerId(this.LSC);
+        this.pTC = this.OpenParam;
+        var t, s = PlotAvgUtils_1.PlotAvgUtils.GetAvgTalkerConfigByTalkerId(this.pTC);
         s && (t = s.SpineAtlas, s = s.SpineSkeletonData, await this.SetSpineAssetByPath(t, s, this.GetSpine(0)), this.RefreshArrowStatus())
     }
     PlayAnimation(t, s) {

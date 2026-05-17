@@ -58,7 +58,8 @@ class RoleDevConfig extends ConfigBase_1.ConfigBase {
                 SkillItemGroup: e.xIg,
                 PrefectSkillLevel: e.BIg,
                 RoleHeadIcon: e.kIg,
-                RoleHeadIconSmall: e.qIg
+                RoleHeadIconSmall: e.qIg,
+                FormationRoleCard: e.pVp
             };
             this.yTg.set(e.s5n, o)
         })
@@ -105,6 +106,9 @@ class RoleDevConfig extends ConfigBase_1.ConfigBase {
         var o = RoleDevWeaponJumpGroupByWeaponId_1.configRoleDevWeaponJumpGroupByWeaponId.GetConfig(e);
         if (void 0 !== o) return o;
         Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevWeaponJumpGroup表无效weaponId", ["weaponId", e])
+    }
+    HasRoleDevProsListConfig(e) {
+        return this.Lwg.has(e)
     }
     GetRoleDevProsListConfig(e) {
         var o = this.Lwg.get(e);

@@ -34,10 +34,10 @@ class ErrorCodeController extends UiControllerBase_1.UiControllerBase {
         return Cpp.FKuroPuertsBridget.RegisterSeriousErrorCallback(this.OpenConfirmBoxByText), !0
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(26643, this.$5t), Net_1.Net.Register(24328, this.Y5t)
+        Net_1.Net.Register(21869, this.$5t), Net_1.Net.Register(15148, this.Y5t)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(26643), Net_1.Net.UnRegister(24328)
+        Net_1.Net.UnRegister(21869), Net_1.Net.UnRegister(15148)
     }
     static OpenErrorCodeScrollingTipsView(r, o) {
         var e = ConfigManager_1.ConfigManager.ErrorCodeConfig.GetTextByErrorId(r),

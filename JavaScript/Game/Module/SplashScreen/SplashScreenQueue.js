@@ -9,7 +9,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     ModelManager_1 = require("../../Manager/ModelManager");
 class SplashScreenQueue {
     constructor() {
-        this.TaskQueue = [], this.Pk_ = void 0, this.XI1 = !1, this.B8C = void 0, this.k8C = 0
+        this.TaskQueue = [], this.Pk_ = void 0, this.XI1 = !1, this.pjC = void 0, this.vjC = 0
     }
     EnQueue(s) {
         this.Pk_ && this.Pk_.SourceModule === s.SourceModule || this.IsTaskInQueue(s) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SplashScreenTask", 71, "[SplashScreenTask] 任务重复添加", ["TaskSourceModule", s.SourceModule], ["Status", s.Status]) : (this.TaskQueue.push(s), Log_1.Log.CheckInfo() && Log_1.Log.Info("SplashScreenTask", 71, "[SplashScreenTask] 添加任务", ["TaskSourceModule", s.SourceModule], ["Status", s.Status]))
@@ -17,10 +17,10 @@ class SplashScreenQueue {
     ProcessQueueSingle() {
         if (this.IsSplashScreenTaskRunning()) Log_1.Log.CheckInfo() && Log_1.Log.Info("SplashScreenTask", 71, "有其他开屏任务正在进行中");
         else if (this.TaskQueue && 0 !== this.TaskQueue.length) {
-            if (this.B8C || (this.B8C = CommonParamById_1.configCommonParamById.GetIntConfig("LongTaskMaxNum") ?? 1), this.Pk_ = this.TaskQueue.shift(), 1 === this.Pk_?.SplashScreenTimeType) {
+            if (this.pjC || (this.pjC = CommonParamById_1.configCommonParamById.GetIntConfig("LongTaskMaxNum") ?? 1), this.Pk_ = this.TaskQueue.shift(), 1 === this.Pk_?.SplashScreenTimeType) {
                 var s = this.Pk_.NeedInLongQueue;
-                if (s && this.k8C >= this.B8C || !s && this.XI1) return this.Pk_ = void 0, void this.ProcessQueueSingle();
-                s && this.k8C++, this.XI1 = !0
+                if (s && this.vjC >= this.pjC || !s && this.XI1) return this.Pk_ = void 0, void this.ProcessQueueSingle();
+                s && this.vjC++, this.XI1 = !0
             }
             this.Pk_ && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SplashScreenTask", 71, "[SplashScreenTask] 任务开始执行", ["TaskSourceModule", this.Pk_.SourceModule], ["Status", this.Pk_.Status]), this.Pk_.Run())
         } else Log_1.Log.CheckInfo() && Log_1.Log.Info("SplashScreenTask", 71, "开屏任务队列为空")

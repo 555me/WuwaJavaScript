@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.CurveUtils = void 0;
 const UE = require("ue"),
     Log_1 = require("../../Common/Log"),
+    CubicBezierCurve_1 = require("./CubicBezierCurve"),
     CubicCurve_1 = require("./CubicCurve"),
     CubicCurveWithStartSlope_1 = require("./CubicCurveWithStartSlope"),
     FloatCurve_1 = require("./FloatCurve"),
@@ -52,6 +53,14 @@ class CurveUtils {
                 return new PowerCurve_1.PowerCurve(e.N);
             case 11:
                 return new PowerCurve2_1.PowerCurve2(e.N);
+            case 12:
+                return new CubicBezierCurve_1.CubicBezierCurve(.75, 0, .25, 1);
+            case 13:
+                return new CubicBezierCurve_1.CubicBezierCurve(.6, 0, 1, .4);
+            case 14:
+                return new CubicBezierCurve_1.CubicBezierCurve(0, .6, .4, 1);
+            case 15:
+                return new CubicBezierCurve_1.CubicBezierCurve(0, .75, 1, .25);
             default:
                 return Log_1.Log.CheckError() && Log_1.Log.Error("Core", 6, "无效曲线类型", ["Type", e.CurveType]), this.DefaultLinear
         }

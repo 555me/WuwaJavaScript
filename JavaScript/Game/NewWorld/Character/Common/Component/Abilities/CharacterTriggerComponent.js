@@ -21,7 +21,7 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     TriggerType_1 = require("./Trigger/TriggerType");
 
 function checkRoleAttr(e, t, r, n) {
-    var o = (e?.GetComponent(186))?.GetCurrentValue(r);
+    var o = (e?.GetComponent(185))?.GetCurrentValue(r);
     return o ? 0 === t ? o < n ? 1 : 0 : 1 === t ? o === n ? 1 : 0 : 2 === t && n < o ? 1 : 0 : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 85, "被动获取不到属性", ["owner", e?.Id], ["attrId", r]), 0)
 }
 const builtinFunc = {
@@ -31,7 +31,7 @@ const builtinFunc = {
         return t
     },
     GetAttributeByID(e, t) {
-        return e.CheckGetComponent(186).GetCurrentValue(t)
+        return e.CheckGetComponent(185).GetCurrentValue(t)
     },
     HasInt: (e, t) => !(!t || 0 === t.length) && t.includes(e),
     MatchAnyInt: (e, t) => !(!e || !t || 0 === e.length || 0 === t.length) && e.some(e => t.includes(e)),
