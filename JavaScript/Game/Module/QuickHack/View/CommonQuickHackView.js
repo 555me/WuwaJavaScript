@@ -3,27 +3,26 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.CommonQuickHackView = void 0;
 const UE = require("ue"),
+    AudioSystem_1 = require("../../../../Core/Audio/AudioSystem"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
-    InputManager_1 = require("../../../Ui/Input/InputManager"),
+    ModelManager_1 = require("../../../Manager/ModelManager"),
     InputMappingsDefine_1 = require("../../../Ui/InputDistribute/InputMappingsDefine"),
     QuickHackController_1 = require("../QuickHackController"),
+    QuickHackDefine_1 = require("../QuickHackDefine"),
     QuickHackViewBase_1 = require("./QuickHackViewBase");
 class CommonQuickHackView extends QuickHackViewBase_1.QuickHackViewBase {
     constructor() {
         super(...arguments), this.wrp = () => {
-            this.UseCurrentSkill()
+            this.UseCurrentSkill(), QuickHackController_1.QuickHackController.CheckRamEnoughUseAnySkill() || QuickHackController_1.QuickHackController.InteractFinish()
         }, this.Ezu = () => {
             QuickHackController_1.QuickHackController.InteractFinish()
         }, this.k9a = () => {
             QuickHackController_1.QuickHackController.LookAtNextEnableLockTarget(!0)
         }, this.N9a = () => {
             QuickHackController_1.QuickHackController.LookAtNextEnableLockTarget(!1)
-        }, this.nFC = (e, r) => {
-            InputManager_1.InputManager.IsShowMouseCursor() || 0 === r && this.UseCurrentSkill()
         }, this.cci = (e, r) => {
-            0 !== r && QuickHackController_1.QuickHackController.SelectNextSkill(r < 0, !1)
-        }, this.Prp = (e, r) => {
-            0 === r && QuickHackController_1.QuickHackController.InteractFinish()
+            var t;
+            0 !== r && (t = ModelManager_1.ModelManager.QuickHackModel.CurrentSkillList) && 0 !== t.length && (AudioSystem_1.AudioSystem.PostEvent(QuickHackDefine_1.QUICK_HACK_AUDIO_COMMON_SELECT_SKILL), QuickHackController_1.QuickHackController.SelectNextSkill(r < 0, !1))
         }
     }
     OnRegisterComponent() {
@@ -55,7 +54,9 @@ class CommonQuickHackView extends QuickHackViewBase_1.QuickHackViewBase {
             [24, UE.UISprite],
             [25, UE.UISprite],
             [26, UE.UISprite],
-            [27, UE.UISprite]
+            [27, UE.UISprite],
+            [28, UE.UIItem],
+            [29, UE.UIItem]
         ], this.BtnBindInfo = [
             [14, this.wrp],
             [15, this.Ezu],
@@ -101,12 +102,22 @@ class CommonQuickHackView extends QuickHackViewBase_1.QuickHackViewBase {
                 return 26;
             case 17:
                 return 27;
+            case 18:
+                return 28;
+            case 19:
+                return 29;
             default:
                 return -1
         }
     }
     RefreshInput(e) {
-        e ? (ControllerHolder_1.ControllerHolder.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.Ui左键点击, this.nFC), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.WheelAxis, this.cci), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.Ui返回, this.Prp)) : (ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.Ui左键点击, this.nFC), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.WheelAxis, this.cci), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.Ui返回, this.Prp))
+        e ? ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.WheelAxis, this.cci) : ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.WheelAxis, this.cci)
+    }
+    OnUpdateCurrentSkillCanUse(e) {
+        this.GetButton(14).SetSelfInteractive(e)
+    }
+    GetSelectSkillAudioPath() {
+        return QuickHackDefine_1.QUICK_HACK_AUDIO_COMMON_SELECT_SKILL
     }
 }
 exports.CommonQuickHackView = CommonQuickHackView;

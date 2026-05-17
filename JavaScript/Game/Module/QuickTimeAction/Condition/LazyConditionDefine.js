@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.CfgLazyConditionForInput = exports.CfgLazyConditionForTag = exports.CfgLazyConditionForAttribute = exports.CfgLazyConditionBase = exports.CfgLazyConditionGroup = void 0;
+}), exports.CfgLazyConditionForEntityEvent = exports.CfgLazyConditionForInput = exports.CfgLazyConditionForTag = exports.CfgLazyConditionForAttribute = exports.CfgLazyConditionBase = exports.CfgLazyConditionGroup = void 0;
 const GameplayTagUtils_1 = require("../../../../Core/Utils/GameplayTagUtils");
 class CfgLazyConditionGroup {
     constructor() {
@@ -38,4 +38,13 @@ class CfgLazyConditionForInput extends CfgLazyConditionBase {
     }
 }
 exports.CfgLazyConditionForInput = CfgLazyConditionForInput;
+class CfgLazyConditionForEntityEvent extends CfgLazyConditionBase {
+    constructor() {
+        super(), this.EventName = 1, this.ConditionType = 4
+    }
+    InitForQta(t) {
+        this.EventName = t.EventName
+    }
+}
+exports.CfgLazyConditionForEntityEvent = CfgLazyConditionForEntityEvent;
 //# sourceMappingURL=LazyConditionDefine.js.map

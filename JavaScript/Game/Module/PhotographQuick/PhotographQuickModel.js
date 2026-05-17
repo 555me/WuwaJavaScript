@@ -43,7 +43,7 @@ class FightCameraHandler extends(exports.PhotoCameraHandler = PhotoCameraHandler
     MoveForward(e) {}
     AddPitchInput(e) {
         var r;
-        0 === e || (r = CameraController_1.CameraController.GetPlayerCameraManager().GetCameraRotation().Pitch, 0 < e && r <= this.k4p) || e < 0 && r >= this.B4p || (this.dUo = e)
+        0 === e || (r = CameraController_1.CameraController.GetPlayerCameraManager().GetCameraRotation().Pitch, 0 < e && r >= this.B4p) || e < 0 && r <= this.k4p || (this.dUo = e)
     }
     AddYawInput(e) {
         0 !== e && (this.mUo = e)

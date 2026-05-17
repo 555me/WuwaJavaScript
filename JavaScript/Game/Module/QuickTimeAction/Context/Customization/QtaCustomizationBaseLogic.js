@@ -9,7 +9,6 @@ class QtaCustomizationBaseLogic {
     OnSetConfig(t, s, e) {}
     OnQtaStart() {}
     OnGetActions() {}
-    OnGetSubConfig() {}
     GetProgress() {
         return 0
     }

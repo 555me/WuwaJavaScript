@@ -5,44 +5,46 @@ Object.defineProperty(exports, "__esModule", {
 const QuickHackHighlightManager_1 = require("./QuickHackHighlightManager");
 class QuickHackGameplayCueHighlightManager extends QuickHackHighlightManager_1.QuickHackHighlightManager {
     constructor() {
-        super(...arguments), this.Vre = void 0, this.vrp = new Map
+        super(...arguments), this.rYp = void 0, this.oYp = void 0, this.vrp = new Map, this.nYp = new Map
     }
     Init(i) {
-        this.Vre = i.TargetGameplayCueIds
+        super.Init(i), this.rYp = i.TargetGameplayCueIds, this.oYp = i.OnScreenTargetGameplayCueIds
     }
     RefreshTargetsHighlight(i, t) {
-        if (this.Vre && !(this.Vre.length <= 0)) {
-            var e, s, a = new Set(i),
-                r = [];
-            for ([e, s] of this.vrp)
-                if (a.has(e)) a.delete(e);
-                else if (r.push(e), e?.Valid) {
-                var o = e.Entity.GetComponent(241);
-                if (o)
-                    for (const g of s) o.RemoveCueByHandle(g)
-            }
-            for (const n of r) this.vrp.delete(n);
-            for (const l of a)
-                if (l?.Valid) {
-                    var h = l.Entity.GetComponent(241);
-                    if (h) {
-                        var f = [];
-                        for (const u of this.Vre) {
-                            var c = h?.AddCue(u);
-                            0 < c && f.push(c)
-                        }
-                        0 < f.length && this.vrp.set(l, f)
+        i = this.PreProcessSelectAndOnScreenTargets(i, t), t = i.NewOnScreenTargetSet, i = i.NewLockTargetSet;
+        this.oYp && 0 < this.oYp.length && this.sYp(this.oYp, t, this.nYp), this.rYp && 0 < this.rYp.length && this.sYp(this.rYp, i, this.vrp)
+    }
+    sYp(i, t, s) {
+        var e, a, h = [];
+        for ([e, a] of s)
+            if (!t.delete(e) && (h.push(e), e?.Valid)) {
+                var r = e.Entity.GetComponent(241);
+                if (r)
+                    for (const c of a) r.RemoveCueByHandle(c)
+            } for (const l of h) s.delete(l);
+        for (const n of t)
+            if (n?.Valid) {
+                var o = n.Entity.GetComponent(241);
+                if (o) {
+                    var f = [];
+                    for (const u of i) {
+                        var g = o?.AddCue(u);
+                        0 < g && f.push(g)
                     }
+                    0 < f.length && s.set(n, f)
                 }
-        }
+            }
     }
     RemoveAllHighlight() {
-        for (var [i, t] of this.vrp)
-            if (i?.Valid) {
-                var e = i.Entity.GetComponent(241);
+        this.aYp(this.vrp), this.aYp(this.nYp)
+    }
+    aYp(i) {
+        for (var [t, s] of i)
+            if (t?.Valid) {
+                var e = t.Entity.GetComponent(241);
                 if (e)
-                    for (const s of t) e.RemoveCueByHandle(s)
-            } this.vrp.clear()
+                    for (const a of s) e.RemoveCueByHandle(a)
+            } i.clear()
     }
 }
 exports.QuickHackGameplayCueHighlightManager = QuickHackGameplayCueHighlightManager;

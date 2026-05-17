@@ -4,6 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.QtaCustomizationNull = void 0;
 const UE = require("ue"),
     Info_1 = require("../../../../../Core/Common/Info"),
+    TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem"),
+    TimeUtil_1 = require("../../../../Common/TimeUtil"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     InputDistributeController_1 = require("../../../../Ui/InputDistribute/InputDistributeController"),
     QtaDefine_1 = require("../../QtaDefine"),
@@ -11,7 +13,7 @@ const UE = require("ue"),
     QtaCustomizationBaseLogic_1 = require("./QtaCustomizationBaseLogic");
 class QtaCustomizationNull extends QtaCustomizationBaseLogic_1.QtaCustomizationBaseLogic {
     constructor() {
-        super(...arguments), this._Tr = [], this.NQa = !1, this.BOi = (t, i) => {
+        super(...arguments), this._Tr = [], this.u7C = void 0, this.NQa = !1, this.BOi = (t, i) => {
             this.QtaContext && this.QtaContext.IsActive() && this.QtaContext.IsPending() && this.QtaContext.QtaResponse(0 === i)
         }
     }
@@ -27,7 +29,9 @@ class QtaCustomizationNull extends QtaCustomizationBaseLogic_1.QtaCustomizationB
         else QtaLog_1.QtaLog.Error(t, "占位用Qta初始化：缺少配置"), ControllerHolder_1.ControllerHolder.QtaController.StopCurrentQta()
     }
     OnQtaStart() {
-        this.HQa()
+        this.HQa(), 0 < this.QtaConfig.BaseConfig.Duration && (this.u7C = TimerSystem_1.TimerSystem.Delay(() => {
+            this.QtaContext?.SetQtaResult(3)
+        }, this.QtaConfig.BaseConfig.Duration * TimeUtil_1.TimeUtil.InverseMillisecond, void 0, void 0, void 0, this.QtaConfig.BaseConfig.TimeDilation))
     }
     HQa() {
         if (!this.NQa && (this.NQa = !0, !Info_1.Info.IsInTouch()))
@@ -61,11 +65,14 @@ class QtaCustomizationNull extends QtaCustomizationBaseLogic_1.QtaCustomizationB
     CheckIsValid() {
         return !1
     }
+    OnPreEndQta() {
+        !this.QtaContext || this.QtaContext.IsEnd() || (this.QtaContext.HasResult() ? this.QtaContext.SetQtaResult(this.QtaContext.PendingResultType) : this.QtaContext.SetQtaResult(1))
+    }
     wOC() {
         return !1
     }
     OnQtaEnd(t = 0) {
-        this.jQa()
+        this.u7C && (TimerSystem_1.TimerSystem.Remove(this.u7C), this.u7C = void 0), this.jQa()
     }
 }
 exports.QtaCustomizationNull = QtaCustomizationNull;

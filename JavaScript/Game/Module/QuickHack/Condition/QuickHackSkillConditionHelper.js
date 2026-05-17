@@ -24,38 +24,44 @@ class QuickHackSkillConditionHelper {
             ["CheckRamEnough", new QuickHackSkillCondition_1.QuickHackSkillCheckRamEnough],
             ["CheckUsageCountEnough", new QuickHackSkillCondition_1.QuickHackSkillCheckUsageCountEnough],
             ["CheckAnyMonsterTypeMatch", new QuickHackSkillCondition_1.QuickHackSkillCheckAnyMonsterTypeMatch],
-            ["CheckSceneItemCanHack", new QuickHackSkillCondition_1.QuickHackSkillCheckAnySceneItemCanHack]
+            ["CheckAnySceneItemCanHack", new QuickHackSkillCondition_1.QuickHackSkillCheckAnySceneItemCanHack],
+            ["CheckAnyTargetNotBeenUsedSkill", new QuickHackSkillCondition_1.QuickHackSkillCheckAnyTargetNotBeenUsedSkill]
         ]), this.JjC = new Map([
             ["CheckTargetTypeMatch", [EventDefine_1.EEventName.OnQuickHackTargetChange]],
             ["CheckRamEnough", [EventDefine_1.EEventName.OnQuickHackCurrentRamChange]],
             ["CheckAnyMonsterTypeMatch", [EventDefine_1.EEventName.OnQuickHackTargetChange]],
-            ["CheckSceneItemCanHack", [EventDefine_1.EEventName.OnQuickHackTargetChange, EventDefine_1.EEventName.OnQuickHackSceneItemStateChange]]
-        ]), this.jnp = new Set(["CheckAnyMonsterTypeMatch"])
+            ["CheckAnySceneItemCanHack", [EventDefine_1.EEventName.OnQuickHackTargetChange, EventDefine_1.EEventName.OnQuickHackSceneItemStateChange]],
+            ["CheckAnyTargetNotBeenUsedSkill", [EventDefine_1.EEventName.OnQuickHackTargetChange, EventDefine_1.EEventName.OnQuickHackCurrentRamChange]]
+        ]), this.iYp = new Map([
+            [0, ["CheckAnyMonsterTypeMatch", "CheckAnyTargetNotBeenUsedSkill"]],
+            [1, ["CheckAnySceneItemCanHack", "CheckAnyTargetNotBeenUsedSkill"]],
+            [2, ["CheckAnyTargetNotBeenUsedSkill"]]
+        ])
     }
-    CheckConditions(e, n, i, t) {
-        for (const s of e) {
-            var o = s.Type,
+    CheckConditions(e, n, t, i) {
+        for (const k of e) {
+            var o = k.Type,
                 c = this.zjC.get(o);
-            if (c && !c.Check(n, i, t, s.ExtraParams)) return new QuickHackSkillConditionResult(!1, o)
+            if (c && !c.Check(n, t, i, k.ExtraParams)) return new QuickHackSkillConditionResult(!1, o)
         }
         return new QuickHackSkillConditionResult(!0, void 0)
     }
     RegisterConditionsListener(e, n) {
-        for (const t of e) {
-            var i = this.JjC.get(t);
-            if (void 0 !== i)
-                for (const o of i) EventSystem_1.EventSystem.Has(o, n) || EventSystem_1.EventSystem.Add(o, n)
+        for (const i of e) {
+            var t = this.JjC.get(i);
+            if (void 0 !== t)
+                for (const o of t) EventSystem_1.EventSystem.Has(o, n) || EventSystem_1.EventSystem.Add(o, n)
         }
     }
     UnRegisterConditionsListener(e, n) {
-        for (const t of e) {
-            var i = this.JjC.get(t);
-            if (void 0 !== i)
-                for (const o of i) EventSystem_1.EventSystem.Has(o, n) && EventSystem_1.EventSystem.Remove(o, n)
+        for (const i of e) {
+            var t = this.JjC.get(i);
+            if (void 0 !== t)
+                for (const o of t) EventSystem_1.EventSystem.Has(o, n) && EventSystem_1.EventSystem.Remove(o, n)
         }
     }
-    IsTargetCondition(e) {
-        return this.jnp.has(e)
+    GetTargetExtraConditions(e) {
+        return this.iYp.get(e)
     }
 }
 exports.QuickHackSkillConditionHelper = QuickHackSkillConditionHelper;

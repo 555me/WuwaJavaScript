@@ -14,10 +14,10 @@ class LazyConditionQta extends LazyConditionBase_1.LazyConditionBase {
             if (r)
                 if (0 === r.ConditionType)
                     for (let e = 0; e < n.BaseConfig.InputConfig.Num(); e++) {
-                        var s = n.BaseConfig.InputConfig.Get(e),
-                            d = new LazyConditionDefine_1.CfgLazyConditionForInput;
-                        d.InitForQta(QtaDefine_1.QtaActionNames.Get(s.Action), r), t.ConditionGroup.push(d)
-                    } else 1 === r.ConditionType && ((a = new LazyConditionDefine_1.CfgLazyConditionForTag).InitForQta(r), t.ConditionGroup.push(a))
+                        var d = n.BaseConfig.InputConfig.Get(e),
+                            s = new LazyConditionDefine_1.CfgLazyConditionForInput;
+                        s.InitForQta(QtaDefine_1.QtaActionNames.Get(d.Action), r), t.ConditionGroup.push(s)
+                    } else 1 === r.ConditionType ? ((a = new LazyConditionDefine_1.CfgLazyConditionForTag).InitForQta(r), t.ConditionGroup.push(a)) : 2 === r.ConditionType && ((a = new LazyConditionDefine_1.CfgLazyConditionForEntityEvent).InitForQta(r), t.ConditionGroup.push(a))
         }
         super.SetCondition(t, o)
     }

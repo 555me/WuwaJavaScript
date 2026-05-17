@@ -7,8 +7,8 @@ const puerts_1 = require("puerts"),
     Log_1 = require("../../../Core/Common/Log"),
     TimerSystem_1 = require("../../../Core/Timer/TimerSystem");
 class LoginGateWayPingTest {
-    constructor(t, s) {
-        this.d7C = 2e3, this.Host = "", this.Port = 0, this.PingCostMs = 0, this.Nvr = 0, this.Host = t, this.Port = s
+    constructor(t, s, i) {
+        this.d7C = 2e3, this.Host = "", this.Port = 0, this.PingCostMs = 0, this.Nvr = 0, this.Host = t, this.Port = s, this.d7C = i
     }
     async Start() {
         return new Promise((o, t) => {
@@ -19,7 +19,7 @@ class LoginGateWayPingTest {
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 63, "[登录网关]->网关ping回包", ["Host", this.Host], ["Port", this.Port], ["address", t], ["port", s], ["time", i], ["pingResult", e]), 3 !== this.Nvr && (this.Nvr = 0 === e ? 1 : 2, (0, puerts_1.releaseManualReleaseDelegate)(r), this.PingCostMs = i), o()
             };
             var e = (0, puerts_1.toManualReleaseDelegate)(r);
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 63, "[登录网关]->网关ping开始", ["Host", this.Host], ["Port", this.Port]), UE.KuroStaticLibrary.PingGateWay(s, i, this.d7C, "", e)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 63, "[登录网关]->网关ping开始", ["Host", this.Host], ["Port", this.Port], ["TimeoutMs", this.d7C]), UE.KuroStaticLibrary.PingGateWay(s, i, this.d7C, "", e)
         })
     }
     Stop() {
@@ -31,11 +31,11 @@ class LoginGateWayPingTest {
 }
 exports.LoginGateWayPingTest = LoginGateWayPingTest;
 class LoginGateWayDetection {
-    constructor(s, i, t) {
+    constructor(s, i, t, e) {
         this.gDp = 1, this.Host = "", this.Port = 0, this.fDp = [], this.CDp = !1, this.pDp = 0, this.Host = s, this.Port = i, this.gDp = t;
         for (let t = 0; t < this.gDp; t++) {
-            var e = new LoginGateWayPingTest(s, i);
-            this.fDp.push(e)
+            var o = new LoginGateWayPingTest(s, i, e);
+            this.fDp.push(o)
         }
     }
     get IsSuccess() {

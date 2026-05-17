@@ -23,8 +23,9 @@ class QuickHackUtil {
                 return QuickHackDefine_1.QUICK_HACK_USAGE_COUNT_NOT_ENOUGH_TEXT;
             case "CheckAnyMonsterTypeMatch":
                 return QuickHackDefine_1.QUICK_HACK_MONSTER_NOT_MATCH_TEXT;
-            case "CheckSceneItemCanHack":
-                return QuickHackDefine_1.QUICK_HACK_SCENE_ITEM_CAN_NOT_HACK_TEXT;
+            case "CheckAnySceneItemCanHack":
+            case "CheckAnyTargetNotBeenUsedSkill":
+                return QuickHackDefine_1.QUICK_HACK_TARGET_HAS_BEEN_HACK_TEXT;
             default:
                 return a
         }

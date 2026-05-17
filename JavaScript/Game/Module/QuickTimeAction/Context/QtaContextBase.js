@@ -10,9 +10,9 @@ const TimeUtil_1 = require("../../../Common/TimeUtil"),
     QtaLog_1 = require("../QtaLog");
 class QtaContextBase {
     constructor() {
-        this.Type = void 0, this.HandleId = -1, this.QtaId = 0, this.QtaPriority = 0, this.Config = void 0, this.StateInner = 0, this.ResultTypeInner = 0, this.ExtraParams = void 0, this.ResultCallback = void 0, this.Source = void 0, this.Duration = 0, this.LeastDuration = 0, this.PassTime = 0, this.IsPermanent = !1, this.UOC = !1, this.Resource = void 0, this.UiActor = void 0, this.xOC = void 0, this.BOC = (t, i) => {
+        this.Type = void 0, this.HandleId = -1, this.QtaId = 0, this.QtaPriority = 0, this.Config = void 0, this.StateInner = 0, this.ResultTypeInner = 0, this.ExtraParams = void 0, this.ResultCallback = void 0, this.Source = void 0, this.Duration = 0, this.LeastDuration = 0, this.PassTime = 0, this.IsPermanent = !1, this.UOC = !1, this.Resource = void 0, this.UiActor = void 0, this.QtaViewName = "", this.xOC = void 0, this.BOC = (t, i) => {
             this.IsEnd() || t && 1 === i && this.SetQtaResult(4)
-        }
+        }, this.BYp = []
     }
     get State() {
         return this.StateInner
@@ -49,7 +49,24 @@ class QtaContextBase {
         return this.HandleId === t
     }
     SetConfig(t) {
-        this.Config = t, this.QtaPriority = t.Priority, t.BaseConfig.Duration < 0 ? this.IsPermanent = !0 : this.Duration = t.BaseConfig.Duration * TimeUtil_1.TimeUtil.InverseMillisecond, this.LeastDuration = t.BaseConfig.LeastDuration * TimeUtil_1.TimeUtil.InverseMillisecond, 0 < t.DeactiveCondition.Contents.Num() && (this.xOC = new LazyConditionQta_1.LazyConditionQta(this.BOC), this.xOC.SetParamWithEntity(this.ExtraParams?.EntityHandle?.Entity), this.xOC.SetQtaCondition(t.DeactiveCondition, t, 1, !1)), this.OnSetConfig(t)
+        this.Config = t, this.QtaPriority = t.Priority, t.BaseConfig.Duration < 0 ? this.IsPermanent = !0 : this.Duration = t.BaseConfig.Duration * TimeUtil_1.TimeUtil.InverseMillisecond, this.LeastDuration = t.BaseConfig.LeastDuration * TimeUtil_1.TimeUtil.InverseMillisecond, 0 < t.DeactiveCondition.Contents.Num() && (this.xOC = new LazyConditionQta_1.LazyConditionQta(this.BOC), this.xOC.SetParamWithEntity(this.ExtraParams?.EntityHandle?.Entity), this.xOC.SetQtaCondition(t.DeactiveCondition, t, 1, !1)), this.kYp(!0), this.OnSetConfig(t)
+    }
+    kYp(t) {
+        var i = this.ExtraParams?.EntityHandle?.Entity?.GetComponent(220);
+        if (i) {
+            if (0 < this.BYp.length) {
+                for (const h of this.BYp) i.RemoveTag(h);
+                this.BYp.length = 0
+            }
+            if (t && this.Config) {
+                var s = this.Config.BaseConfig.ActiveTags.GameplayTags;
+                if (0 < s.Num())
+                    for (let t = 0; t < s.Num(); ++t) {
+                        var e = s.Get(t);
+                        this.BYp.push(e.TagId), i.AddTag(e.TagId)
+                    }
+            }
+        }
     }
     OnSetConfig(t) {}
     OnResourceReady() {}
@@ -59,10 +76,6 @@ class QtaContextBase {
     GetConfig() {
         return this.Config
     }
-    GetSubConfig() {
-        return this.OnGetSubConfig()
-    }
-    OnGetSubConfig() {}
     IsNoUi() {
         var t = this.Config?.BaseConfig;
         return !(!t || 0 !== t.QtaType || 0 !== t.CustomizationConfig.ViewType)
@@ -118,7 +131,7 @@ class QtaContextBase {
         return 0
     }
     Clear() {
-        this.IsPending() && (this.StateInner = 4), this.xOC?.Clear(), this.ResultCallback = void 0, this.Resource = void 0, this.UiActor = void 0, this.OnClear()
+        this.IsPending() && (this.StateInner = 4), this.kYp(!1), this.xOC?.Clear(), this.ResultCallback = void 0, this.Resource = void 0, this.UiActor = void 0, this.OnClear()
     }
     OnClear() {}
 }

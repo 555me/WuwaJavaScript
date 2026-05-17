@@ -6,29 +6,34 @@ const StringUtils_1 = require("../../../Core/Utils/StringUtils"),
     ModelManager_1 = require("../../Manager/ModelManager");
 class QuickHackSkillInstance {
     constructor() {
-        this.Lo = void 0, this.$np = new Set, this.Wnp = [], this.Knp = [], this.ZjC = -1, this.e$C = void 0, this.ZQC = new Set, this.Qnp = !1, this.Q0m = void 0, this.i$C = () => {
+        this.Lo = void 0, this.zjC = new Map, this.Wnp = [], this.Knp = [], this.ZjC = -1, this.e$C = void 0, this.ZQC = new Set, this.Qnp = !1, this.Q0m = void 0, this.i$C = () => {
             this.CheckSkillCanUse()
         }
     }
     Init(t) {
         var i = (this.Lo = t).UsageCount,
-            i = (0 < i && (this.ZjC = i, this.Xnp("CheckUsageCountEnough")), 1 === t.TargetType && this.Xnp("CheckSceneItemCanHack"), this.Xnp("CheckTargetTypeMatch"), this.Xnp("CheckRamEnough"), t.ExtraConditionType);
-        StringUtils_1.StringUtils.IsBlank(i) || this.Xnp(i, t.ExtraConditionParams)
+            i = (0 < i && (this.ZjC = i, this.Xnp("CheckUsageCountEnough")), 1 === t.TargetType && this.Xnp("CheckAnySceneItemCanHack"), this.Xnp("CheckTargetTypeMatch"), this.Xnp("CheckRamEnough"), t.ExtraConditionType),
+            i = (StringUtils_1.StringUtils.IsBlank(i) || this.Xnp(i, t.ExtraConditionParams), ModelManager_1.ModelManager.QuickHackModel.ConditionHelper.GetTargetExtraConditions(t.TargetType));
+        if (i)
+            for (const e of i) {
+                var s = this.zjC.get(e);
+                s && this.Knp.push(s)
+            }
     }
     Xnp(t, i = void 0) {
-        this.$np.has(t) || (i = {
+        this.zjC.has(t) || (this.zjC.set(t, t = {
             Type: t,
             ExtraParams: i
-        }, this.$np.add(t), this.Wnp.push(i), ModelManager_1.ModelManager.QuickHackModel.ConditionHelper.IsTargetCondition(t) && this.Knp.push(i))
+        }), this.Wnp.push(t))
     }
     Clear() {
         this.ZQC.clear(), this.UnRegisterSkillCanUseListener()
     }
     RegisterSkillCanUseListener() {
-        this.Qnp || (this.Qnp = !0, this.CheckSkillCanUse(), ModelManager_1.ModelManager.QuickHackModel.ConditionHelper.RegisterConditionsListener(this.$np, this.i$C))
+        this.Qnp || (this.Qnp = !0, this.CheckSkillCanUse(), ModelManager_1.ModelManager.QuickHackModel.ConditionHelper.RegisterConditionsListener(this.zjC.keys(), this.i$C))
     }
     UnRegisterSkillCanUseListener() {
-        this.Qnp && (this.Qnp = !1, ModelManager_1.ModelManager.QuickHackModel.ConditionHelper.UnRegisterConditionsListener(this.$np, this.i$C))
+        this.Qnp && (this.Qnp = !1, ModelManager_1.ModelManager.QuickHackModel.ConditionHelper.UnRegisterConditionsListener(this.zjC.keys(), this.i$C))
     }
     GetConfig() {
         return this.Lo
@@ -42,7 +47,7 @@ class QuickHackSkillInstance {
     GetSkillCanUseInfo() {
         return this.e$C
     }
-    CheckTargetEffective(t) {
+    CheckTargetExtraConditions(t) {
         return this.Knp.length <= 0 || (this.Q0m ? this.Q0m.length = 0 : this.Q0m = [], this.Q0m.push(t), ModelManager_1.ModelManager.QuickHackModel.ConditionHelper.CheckConditions(this.Knp, this, this.Lo.TargetType, this.Q0m).IsSuccess)
     }
     CheckSkillCanUse() {

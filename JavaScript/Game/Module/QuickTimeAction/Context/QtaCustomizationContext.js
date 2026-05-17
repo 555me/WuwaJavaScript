@@ -29,9 +29,6 @@ class QtaCustomizationContext extends QtaContextBase_1.QtaContextBase {
     OnGetActions() {
         return this.kOC?.OnGetActions() ?? void 0
     }
-    OnGetSubConfig() {
-        return this.kOC?.OnGetSubConfig() ?? void 0
-    }
     OnQtaResponse(t) {
         this.kOC?.OnQtaResponse(t)
     }

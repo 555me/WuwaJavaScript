@@ -1,11 +1,11 @@
 "use strict";
-var __decorate = this && this.__decorate || function(t, i, e, s) {
+var __decorate = this && this.__decorate || function(t, e, i, s) {
     var o, r = arguments.length,
-        n = r < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, i, e, s);
+        n = r < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, e, i, s);
     else
-        for (var h = t.length - 1; 0 <= h; h--)(o = t[h]) && (n = (r < 3 ? o(n) : 3 < r ? o(i, e, n) : o(i, e)) || n);
-    return 3 < r && n && Object.defineProperty(i, e, n), n
+        for (var h = t.length - 1; 0 <= h; h--)(o = t[h]) && (n = (r < 3 ? o(n) : 3 < r ? o(e, i, n) : o(e, i)) || n);
+    return 3 < r && n && Object.defineProperty(e, i, n), n
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
@@ -21,16 +21,17 @@ const UE = require("ue"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
+    SceneItemCaptureController_1 = require("../../NewWorld/SceneItem/Controller/SceneItemCaptureController"),
     UiActorPool_1 = require("../../Ui/UiActorPool"),
     UiLayer_1 = require("../../Ui/UiLayer"),
     UiManager_1 = require("../../Ui/UiManager"),
     InteractionTipsView_1 = require("./View/InteractionTipsView");
 let InteractionTipsComponent = class InteractionTipsComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Hte = void 0, this.xJr = void 0, this.Eqi = void 0, this.n8 = "", this.TipsView = void 0, this.Lqi = void 0, this.L4p = void 0, this.Zq1 = void 0, this.Lz = Vector_1.Vector.Create(), this.Kr = !1, this.e21 = !0, this.yB = void 0, this.OnSceneItemStateChange = (t, i) => {
+        super(...arguments), this.Hte = void 0, this.xJr = void 0, this.Eqi = void 0, this.n8 = "", this.TipsView = void 0, this.Lqi = void 0, this.L4p = void 0, this.Zq1 = void 0, this.Lz = Vector_1.Vector.Create(), this.Kr = !1, this.e21 = !0, this.yB = void 0, this.OnSceneItemStateChange = (t, e) => {
             -1278190765 === t && (this.DZs(), this.Yfe())
-        }, this.w4p = (t, i) => {
-            t ? i === this.GetEntityModelType() && (this.s21(), this.TipsView?.SetActive(!0)) : i && i !== this.GetEntityModelType() || (this.e21 = !1, this.TipsView?.SetActive(!1), this.Yfe())
+        }, this.w4p = (t, e) => {
+            t ? (!e && SceneItemCaptureController_1.SceneItemCaptureController.CanQuickCollect(this.Entity) || e === this.GetEntityModelType()) && (this.s21(), this.TipsView?.SetEnable(!0)) : e && e !== this.GetEntityModelType() || (this.e21 = !1, this.TipsView?.SetEnable(!1), this.Yfe())
         }, this.P4p = void 0
     }
     OnStart() {
@@ -63,7 +64,7 @@ let InteractionTipsComponent = class InteractionTipsComponent extends EntityComp
     async A4p() {
         this.n8 = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiItem_LuoselaTargetSpot");
         var t = UiLayer_1.UiLayer.GetBattleViewUnit(2);
-        return this.Eqi = await UiActorPool_1.UiActorPool.GetAsync(this.n8, t), this.Kr ? (UiActorPool_1.UiActorPool.RecycleAsync(this.Eqi, this.n8), !1) : (this.Eqi.Actor.SetActorHiddenInGame(!1), this.TipsView = new InteractionTipsView_1.InteractionTipsView, this.TipsView?.SetOwnerActor(this.Hte?.Owner), await this.TipsView.CreateByActorAsync(this.Eqi.Actor), !this.Kr && (this._j1(), this.e21 && this.TipsView?.SetActive(!0), !0))
+        return this.Eqi = await UiActorPool_1.UiActorPool.GetAsync(this.n8, t), this.Kr ? (UiActorPool_1.UiActorPool.RecycleAsync(this.Eqi, this.n8), !1) : (this.Eqi.Actor.SetActorHiddenInGame(!1), this.TipsView = new InteractionTipsView_1.InteractionTipsView, this.TipsView?.SetOwnerActor(this.Hte?.Owner), await this.TipsView.CreateByActorAsync(this.Eqi.Actor), !this.Kr && (this._j1(), this.e21 && this.TipsView?.SetEnable(!0), !0))
     }
     Yfe() {
         this.Kr = !0, this.TipsView && this.TipsView.DestroySelf(() => {
@@ -77,13 +78,13 @@ let InteractionTipsComponent = class InteractionTipsComponent extends EntityComp
     g21() {
         var t = Vector_1.Vector.Create();
         if (this.Hte?.CreatureData?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_SceneItem) {
-            const i = this.Hte,
-                e = i.GetStaticMeshComponent().D_K2_GetComponentLocation();
-            t.FromUeVector(e)
+            const e = this.Hte,
+                i = e.GetStaticMeshComponent().D_K2_GetComponentLocation();
+            t.FromUeVector(i)
         } else {
-            const i = this.Hte,
-                e = i.SkeletalMesh.D_K2_GetComponentLocation();
-            t.Set(e.X, e.Y, e.Z + 2 * i.HalfHeight)
+            const e = this.Hte,
+                i = e.SkeletalMesh.D_K2_GetComponentLocation();
+            t.Set(i.X, i.Y, i.Z + 2 * e.HalfHeight)
         }
         return t
     }

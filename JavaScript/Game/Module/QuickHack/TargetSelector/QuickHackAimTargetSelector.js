@@ -14,10 +14,8 @@ const puerts_1 = require("puerts"),
     GlobalData_1 = require("../../../GlobalData"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     CampUtils_1 = require("../../../NewWorld/Character/Common/Blueprint/Utils/CampUtils"),
-    HudUnitUtils_1 = require("../../HudUnit/Utils/HudUnitUtils"),
     QuickHackTargetSelector_1 = require("./QuickHackTargetSelector"),
     TRACE_INTERVAL = 200,
-    AIM_RADIUS = 100,
     TRACE_RADIUS = 22,
     TRACE_DISTANCE_MAX = 2e3,
     IGNORE_HACK_TRACE = "IgnoreHackTrace";
@@ -25,12 +23,10 @@ class QuickHackAimTargetSelector extends QuickHackTargetSelector_1.QuickHackTarg
     constructor() {
         super(...arguments), this.Mrp = 207, this.XGC = [], this.yig = [], this.FIp = void 0, this.NIp = void 0, this.Mon = void 0, this.Mdp = 0, this.Edp = !1, this.VIp = void 0, this.jma = Vector2D_1.Vector2D.Create(), this.Kxr = Vector_1.Vector.Create(), this._ae = Vector_1.Vector.Create(), this.QEo = Vector_1.Vector.Create(), this.uae = Vector_1.Vector.Create(), this.cz = Vector_1.Vector.Create()
     }
-    Init(t) {
-        super.Init(t);
-        var t = UE.NewObject(UE.TraceSphereElement.StaticClass()),
-            i = (t.WorldContextObject = GlobalData_1.GlobalData.World, t.bIsSingle = !1, UE.NewArray(UE.BuiltinByte)),
-            i = (i.Add(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic), i.Add(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStaticIgnoreBullet), i.Add(QueryTypeDefine_1.KuroObjectTypeQuery.PawnMonster), i.Add(QueryTypeDefine_1.KuroObjectTypeQuery.Pawn), (0, puerts_1.$ref)(i));
-        t.SetObjectTypesQuery(i), this.Mon = t
+    Init(t, e) {
+        super.Init(t, e);
+        t = UE.NewObject(UE.TraceLineElement.StaticClass()), t.WorldContextObject = GlobalData_1.GlobalData.World, t.bIsSingle = !1, e = UE.NewArray(UE.BuiltinByte), e.Add(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic), e.Add(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStaticIgnoreBullet), e.Add(QueryTypeDefine_1.KuroObjectTypeQuery.PawnMonster), e.Add(QueryTypeDefine_1.KuroObjectTypeQuery.Pawn), e = (0, puerts_1.$ref)(e);
+        t.SetObjectTypesQuery(e), this.Mon = t
     }
     Clear() {
         this.Mon = void 0, this.XGC.length = 0, this.yig.length = 0, this.NIp = void 0, this.FIp = void 0
@@ -48,44 +44,43 @@ class QuickHackAimTargetSelector extends QuickHackTargetSelector_1.QuickHackTarg
     }
     Tdp() {
         let t = void 0,
-            i = void 0,
-            e = !0;
+            e = void 0,
+            i = !0;
         var r = new Map;
-        for (const U of this.Coi()) {
-            var s, h, a = U?.Actor;
-            a?.IsValid() ? void 0 === (a = ModelManager_1.ModelManager.CreatureModel.GetEntityByChildActor(a)) || (s = a.Id, r.has(s)) || (h = this.Im(a), r.set(s, h), !h) || t && U.Distance > t.Distance || (t = U, i = a) : e = !1
+        for (const p of this.Coi()) {
+            var s, h, a = p?.Actor;
+            a?.IsValid() ? void 0 === (a = ModelManager_1.ModelManager.CreatureModel.GetEntityByChildActor(a)) || (s = a.Id, r.has(s)) || (h = this.Im(a), r.set(s, h), !h) || t && p.Distance > t.Distance || (t = p, e = a) : i = !1
         }
-        this.VIp = i;
+        this.VIp = e;
         var o = this.FIp.TargetIdToIndexMap,
             n = this.FIp.Targets,
             _ = this.FIp.SignedScreenDistSquaredList,
-            u = this.FIp.DistSquaredList,
-            c = (o.clear(), n.length = 0, _.length = 0, u.length = 0, Global_1.Global.CharacterCameraManager.D_GetCameraLocation());
-        if (c) {
-            this._ae.FromUeVector(c), ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(this._ae, this.SelectRange, this.Mrp, this.XGC);
+            c = this.FIp.DistSquaredList,
+            u = (o.clear(), n.length = 0, _.length = 0, c.length = 0, Global_1.Global.CharacterCameraManager.D_GetCameraLocation());
+        if (u) {
+            this._ae.FromUeVector(u), ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(this._ae, this.SelectRange, this.Mrp, this.XGC);
             let t = MathCommon_1.MathCommon.BigNumber;
-            var l = AIM_RADIUS * AIM_RADIUS;
-            for (const A of this.XGC) {
-                var T, d, v, C, p, m = A.Id;
-                (r.get(m) ?? this.Im(A)) && this.HIp(A) && (C = this._Rr(A), T = HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(C, this.jma), d = this.jma.X <= 0, v = this.jma.SizeSquared(), this.cz.FromUeVector(C), this.cz.SubtractionEqual(this._ae), C = this.cz.SizeSquared(), p = n.length, o.set(m, p), n[p] = A, _[p] = d ? -v : v, u[p] = C, !e) && !this.VIp && T && v <= l && C < t && (t = C, i = A)
+            for (const m of this.XGC) {
+                var l, T, d, C, v = m.Id;
+                (r.get(v) ?? this.Im(m)) && this.HIp(m) && (d = this._Rr(m), this.ProjectWorldToScreen(d, this.jma)) && (l = this.jma.X <= 0, T = this.jma.SizeSquared(), this.cz.FromUeVector(d), this.cz.SubtractionEqual(this._ae), d = this.cz.SizeSquared(), C = n.length, o.set(v, C), n[C] = m, _[C] = l ? -T : T, c[C] = d, !i) && !this.VIp && T <= this.ScreenRadiusSquared && d < t && (t = d, e = m)
             }
-            this.VIp = i
+            this.VIp = e
         }
     }
     Coi() {
-        var t, i = [],
-            e = Global_1.Global.CharacterCameraManager;
-        return e && (t = e.D_GetCameraLocation(), this.Kxr.FromUeVector(t), t = this.SelectRange <= TRACE_DISTANCE_MAX ? this.SelectRange : TRACE_DISTANCE_MAX, this.cz.FromUeVector(e.D_GetActorForwardVector()), this.cz.MultiplyEqual(t), i.push(this.uoe(this.Kxr, Vector_1.Vector.ZeroVectorProxy, this.cz)), t = e.D_GetActorUpVector(), this.QEo.FromUeVector(t), i.push(this.uoe(this.Kxr, this.QEo, this.cz)), this.QEo.MultiplyEqual(-1), i.push(this.uoe(this.Kxr, this.QEo, this.cz)), t = e.D_GetActorRightVector(), this.QEo.FromUeVector(t), i.push(this.uoe(this.Kxr, this.QEo, this.cz)), this.QEo.MultiplyEqual(-1), i.push(this.uoe(this.Kxr, this.QEo, this.cz))), i
+        var t, e = [],
+            i = Global_1.Global.CharacterCameraManager;
+        return i && (t = i.D_GetCameraLocation(), this.Kxr.FromUeVector(t), t = this.SelectRange <= TRACE_DISTANCE_MAX ? this.SelectRange : TRACE_DISTANCE_MAX, this.cz.FromUeVector(i.D_GetActorForwardVector()), this.cz.MultiplyEqual(t), e.push(this.uoe(this.Kxr, Vector_1.Vector.ZeroVectorProxy, this.cz)), t = i.D_GetActorUpVector(), this.QEo.FromUeVector(t), e.push(this.uoe(this.Kxr, this.QEo, this.cz)), this.QEo.MultiplyEqual(-1), e.push(this.uoe(this.Kxr, this.QEo, this.cz)), t = i.D_GetActorRightVector(), this.QEo.FromUeVector(t), e.push(this.uoe(this.Kxr, this.QEo, this.cz)), this.QEo.MultiplyEqual(-1), e.push(this.uoe(this.Kxr, this.QEo, this.cz))), e
     }
-    uoe(t, i, e) {
-        this._ae.DeepCopy(i), this._ae.MultiplyEqual(TRACE_RADIUS), this._ae.AdditionEqual(t), this.uae.DeepCopy(this._ae), this.uae.AdditionEqual(e);
-        i = this.Mon, TraceElementCommon_1.TraceElementCommon.SetStartLocation(i, this._ae), TraceElementCommon_1.TraceElementCommon.SetEndLocation(i, this.uae), t = TraceElementCommon_1.TraceElementCommon.LineTrace(i, "QuickHackAimTargetSelector");
+    uoe(t, e, i) {
+        this._ae.DeepCopy(e), this._ae.MultiplyEqual(TRACE_RADIUS), this._ae.AdditionEqual(t), this.uae.DeepCopy(this._ae), this.uae.AdditionEqual(i);
+        e = this.Mon, TraceElementCommon_1.TraceElementCommon.SetStartLocation(e, this._ae), TraceElementCommon_1.TraceElementCommon.SetEndLocation(e, this.uae), t = TraceElementCommon_1.TraceElementCommon.LineTrace(e, "QuickHackAimTargetSelector");
         if (t) {
-            e = i.HitResult;
-            if (e.bBlockingHit) {
-                var r = e.Actors,
-                    s = e.DistanceArray,
-                    h = e.GetHitCount();
+            i = e.HitResult;
+            if (i.bBlockingHit) {
+                var r = i.Actors,
+                    s = i.DistanceArray,
+                    h = i.GetHitCount();
                 for (let t = 0; t < h; t++) {
                     var a = r.Get(t);
                     if (!a.ActorHasTag(FNameUtil_1.FNameUtil.GetDynamicFName(IGNORE_HACK_TRACE))) return {
@@ -99,11 +94,11 @@ class QuickHackAimTargetSelector extends QuickHackTargetSelector_1.QuickHackTarg
     Irp() {
         var t = this.VIp;
         if (!t?.Valid) return this.Dmp();
-        var i = t.Entity.GetComponent(0);
-        if (i.GetRemoveState()) return this.Dmp();
+        var e = t.Entity.GetComponent(0);
+        if (e.GetRemoveState()) return this.Dmp();
         if (0 < this.yig.length && this.yig[0].Id === t.Id) return !1;
-        let e = void 0;
-        return i.IsMonster() ? e = 0 : i.IsSceneItem() && (e = 1), void 0 !== e && (this.yig.length = 0, this.yig.push(t), this.NIp.HackType = e, !0)
+        let i = void 0;
+        return e.IsMonster() ? i = 0 : e.IsSceneItem() && (i = 1), void 0 !== i && (this.yig.length = 0, this.yig.push(t), this.NIp.HackType = i, !0)
     }
     Dmp() {
         return !(this.yig.length <= 0 || (this.yig.length = 0, this.NIp.HackType = void 0))
@@ -123,19 +118,19 @@ class QuickHackAimTargetSelector extends QuickHackTargetSelector_1.QuickHackTarg
         }), this.FIp
     }
     Im(t) {
-        var i;
-        return !!t.IsInit && !((i = (t = t.Entity).GetComponent(0)).GetRemoveState() || (i.IsMonster() ? 2 !== CampUtils_1.CampUtils.GetCampRelationship(i.GetEntityCamp(), 0) || t.GetComponent(17)?.IsDead() : !i.IsSceneItem() || !t.GetComponent(366) || !t.GetComponent(217)))
+        var e;
+        return !!t.IsInit && !((e = (t = t.Entity).GetComponent(0)).GetRemoveState() || (e.IsMonster() ? 2 !== CampUtils_1.CampUtils.GetCampRelationship(e.GetEntityCamp(), 0) || t.GetComponent(17)?.IsDead() : !e.IsSceneItem() || !t.GetComponent(366) || !t.GetComponent(217)))
     }
     HIp(t) {
         var t = t.Entity,
-            i = t.GetComponent(217);
-        return i ? (i.TryRefreshShowActor(), void 0 !== (i = i.CurLevelPrefabShowActor) && i.IsValid() && i.WasRecentlyRenderedOnScreen()) : t.GetComponent(1)?.Owner?.WasRecentlyRenderedOnScreen() ?? !1
+            e = t.GetComponent(217);
+        return e ? (e.TryRefreshShowActor(), void 0 !== (e = e.CurLevelPrefabShowActor) && e.IsValid() && e.WasRecentlyRenderedOnScreen()) : t.GetComponent(1)?.Owner?.WasRecentlyRenderedOnScreen() ?? !1
     }
     _Rr(t) {
-        var i = t.Entity.GetComponent(217);
-        if (i) {
-            i = i.GetReferenceActor("Center");
-            if (i) return i.D_K2_GetActorLocation()
+        var e = t.Entity.GetComponent(217);
+        if (e) {
+            e = e.GetReferenceActor("Center");
+            if (e) return e.D_K2_GetActorLocation()
         }
         return t.Entity.GetComponent(1).ActorLocation
     }

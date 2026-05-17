@@ -893,7 +893,7 @@ class WorldEntityHelper {
                 if (!n.AddComponent(InteractionSpotComponent_1.InteractionSpotComponent)) return !1;
                 if (!n.AddComponent(PanoramicPointComponent_1.PanoramicPointComponent)) return !1;
                 if (!n.AddComponent(InteractionTipsComponent_1.InteractionTipsComponent)) return !1
-            }
+            } else if ((0, IComponent_1.getComponent)(o.ComponentsData, "DestructibleItem") && !n.AddComponent(InteractionTipsComponent_1.InteractionTipsComponent)) return !1
         } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 36, "SceneItemEntity.AddInteractComponents 旧版交互已经废除");
         if (!n.AddComponent(PawnPerceptionComponent_1.PawnPerceptionComponent)) return !1;
         if (!n.AddComponent(InteractItemComponent_1.InteractItemComponent)) return !1;

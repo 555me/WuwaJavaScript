@@ -59,14 +59,14 @@ class QtaCustomizationLimitedHoldItem extends QtaItemBase_1.QtaItemBase {
     }
     SetQtaContext(t) {
         var i;
-        t instanceof QtaCustomizationContext_1.QtaCustomizationContext && (this.QtaHandle = t.HandleId, this.EOC = t, this.sGC = t.GetActions() ?? [], i = this.EOC.QtaCustomizationLogic, this.aGC(i.IsWithinRange()), this.SetQtaActive(t))
+        t instanceof QtaCustomizationContext_1.QtaCustomizationContext && (this.QtaHandle = t.HandleId, this.EOC = t, this.sGC = t.GetActions() ?? [], i = this.EOC.QtaCustomizationLogic.IsWithinRange(), this._fC?.SetValid(i), this.aGC(i, !0), this.SetQtaActive(t))
     }
     OnPlayQtaStart() {
         var t;
-        this.IsQtaActive && !this.IsQtaEnd && !this.IsQtaPause && this.EOC && (this.IsQtaPlayStart = !0, this.SetUiActive(!0), this.cfC(!0), this.SetActive(!0), this.HQa(), t = this.EOC.QtaCustomizationLogic, this._fC?.SetBgParam(t.GetBgValue()), ControllerHolder_1.ControllerHolder.QtaController.SetExpiredTimer(this.EOC), this.OnTick(0))
+        this.IsQtaActive && !this.IsQtaEnd && !this.IsQtaPause && this.EOC && (this.IsQtaPlayStart = !0, this.SetUiActive(!0), this.cfC(!0), this.SetActive(!0), this.HQa(), t = this.EOC.QtaCustomizationLogic, this._fC?.SetBgParam(t.GetBgValue()), this._fC?.SetBgPercent(t?.GetBgProgress() ?? 0), this.EOC.UpdateTime(0), ControllerHolder_1.ControllerHolder.QtaController.SetExpiredTimer(this.EOC), this.OnTick(0))
     }
-    aGC(t) {
-        this.TweenAnimPlayer.StopTweenAnim(t ? 7 : 6), this.TweenAnimPlayer.PlayTweenAnim(t ? 6 : 7)
+    aGC(t, i = !1) {
+        i ? (this.GetItem(2).SetUIActive(t), this.GetItem(3).SetUIActive(!t)) : (this.TweenAnimPlayer.StopTweenAnim(t ? 7 : 6), this.TweenAnimPlayer.PlayTweenAnim(t ? 6 : 7))
     }
     cfC(t) {
         t ? this.IsQtaEnd || (this.IsQtaStart = !0, this.CanInteractive = !0) : this.Destroy()

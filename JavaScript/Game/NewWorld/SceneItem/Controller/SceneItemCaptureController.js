@@ -7,52 +7,55 @@ const puerts_1 = require("puerts"),
     Log_1 = require("../../../../Core/Common/Log"),
     PhotoCollectionAll_1 = require("../../../../Core/Define/ConfigQuery/PhotoCollectionAll"),
     ControllerBase_1 = require("../../../../Core/Framework/ControllerBase"),
+    IComponent_1 = require("../../../../UniverseEditor/Interface/IComponent"),
     Global_1 = require("../../../Global"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     BattleNetController_1 = require("../../../World/Controller/BattleNetController");
 class PhotoCollectionCheck {
-    static IsValidAction(e) {
-        e = e.GetTemplateData("InteractComponent");
-        if (e)
-            for (const t of e.Options) {
-                var o = t.Type;
-                if (o) return 1 === o.Actions.length && "Collect" === o.Actions[0].Name
-            }
+    static NYp(e, t) {
+        e = e?.GetPbEntityInitData();
+        if (e) return (0, IComponent_1.getComponent)(e.ComponentsData, t)
+    }
+    static IsValidTdCollect(e) {
+        if (this.NYp(e, "CollectComponent")) {
+            e = this.NYp(e, "InteractComponent");
+            if (e)
+                for (const o of e.Options) {
+                    if ("Auto" === o.DoIntactType) return !1;
+                    var t = o.Type;
+                    if (t) return 1 === t.Actions.length && "Collect" === t.Actions[0].Name
+                }
+        }
         return !1
     }
-    static GetIdState(e, o) {
+    static IsValidTdSoundBox(e) {
+        return !!PhotoCollectionCheck.IsTemplateIdAllowed(e, 2) && !!this.NYp(e, "CollectComponent") && !!this.NYp(e, "InteractComponent")
+    }
+    static IsValidTdDestructible(e) {
+        return !!this.NYp(e, "DestructibleItem") && !!this.IsTemplateIdAllowed(e, 3)
+    }
+    static GetTemplateIdFilterStatus(e, t) {
         if (0 === this.jQp.size)
-            for (const t of PhotoCollectionAll_1.configPhotoCollectionAll.GetConfigList()) this.jQp.set(t.Id, [t.WhiteList, t.BlackList]);
-        o = this.jQp.get(o);
-        return o ? (e = e.GetTemplateId(), o[0] && o[0].includes(e) ? 1 : o[1] && o[1].includes(e) ? 0 : -1) : -1
+            for (const o of PhotoCollectionAll_1.configPhotoCollectionAll.GetConfigList()) this.jQp.set(o.Id, [o.WhiteList, o.BlackList]);
+        t = this.jQp.get(t);
+        return t ? (e = e.GetTemplateId(), t[0] && t[0].includes(e) ? 1 : t[1] && t[1].includes(e) ? 0 : -1) : -1
+    }
+    static IsTemplateIdAllowed(e, t) {
+        return 1 === PhotoCollectionCheck.GetTemplateIdFilterStatus(e, t)
     }
 }
 PhotoCollectionCheck.jQp = new Map;
 class SceneItemCaptureController extends ControllerBase_1.ControllerBase {
+    static CanQuickCollect(e) {
+        return !!(e && e.Valid && (e = e.GetComponent(0)) && (PhotoCollectionCheck.IsValidTdCollect(e) || PhotoCollectionCheck.IsValidTdSoundBox(e) || PhotoCollectionCheck.IsValidTdDestructible(e)))
+    }
     static CollectItemsInViewport() {
         var e = Global_1.Global.CharacterController;
         if (e) {
-            var o = [],
-                t = (0, puerts_1.$ref)(new UE.Vector2D(0, 0));
-            for (const n of ModelManager_1.ModelManager.CreatureModel.GetAllEntities())
-                if (n?.Valid && n.Entity) {
-                    var r = n.Entity.GetComponent(329);
-                    if (r) {
-                        var l = n.Entity.GetComponent(0),
-                            r = r.GetEntityModelType();
-                        if ("Collect" === r) {
-                            if (!PhotoCollectionCheck.IsValidAction(l)) continue;
-                            if (0 === PhotoCollectionCheck.GetIdState(l, 1)) continue
-                        } else if ("SoundBox" === r) {
-                            if (1 !== PhotoCollectionCheck.GetIdState(l, 2)) continue
-                        } else {
-                            if ("Destructible" !== r) continue;
-                            if (1 !== PhotoCollectionCheck.GetIdState(l, 3)) continue
-                        }
-                        r = n.Entity.GetComponent(1);
-                        r && UE.GameplayStatics.D_ProjectWorldToScreen(e, r.ActorLocation, t, !1) && o.push(l.GetCreatureDataId())
-                    }
-                } Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 96, "批量收集视口中的所有采集物", ["num", o.length]), this.R4p(o)
+            var t, o, r = [],
+                l = (0, puerts_1.$ref)(new UE.Vector2D(0, 0));
+            for (const n of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) this.CanQuickCollect(n?.Entity) && (t = n.Entity.GetComponent(0), o = n.Entity.GetComponent(1), UE.GameplayStatics.D_ProjectWorldToScreen(e, o.ActorLocation, l, !1)) && r.push(t.GetCreatureDataId());
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "批量收集视口中的所有采集物", ["num", r.length]), this.R4p(r)
         }
     }
     static R4p(e) {

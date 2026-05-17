@@ -10,17 +10,14 @@ class QuickHackTagHighlightManager extends QuickHackHighlightManager_1.QuickHack
         super(...arguments), this.xIp = 0, this.BIp = 0, this.kIp = new Set, this.qIp = new Set
     }
     Init(t) {
+        super.Init(t);
         var i = t.SelectTargetTag,
             t = t.OnScreenTargetTag;
         StringUtils_1.StringUtils.IsBlank(i) || (this.xIp = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(i)), StringUtils_1.StringUtils.IsBlank(t) || (this.BIp = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t))
     }
     RefreshTargetsHighlight(t, i) {
-        if (0 !== this.BIp) {
-            var s = new Set(i);
-            for (const e of t) s.delete(e);
-            this.GIp(this.BIp, s, this.qIp)
-        }
-        0 !== this.xIp && (i = new Set(t), this.GIp(this.xIp, i, this.kIp))
+        t = this.PreProcessSelectAndOnScreenTargets(t, i), i = t.NewOnScreenTargetSet, t = t.NewLockTargetSet;
+        0 !== this.BIp && this.GIp(this.BIp, i, this.qIp), 0 !== this.xIp && this.GIp(this.xIp, t, this.kIp)
     }
     RemoveAllHighlight() {
         0 !== this.BIp && this.OIp(this.BIp, this.qIp), 0 !== this.xIp && this.OIp(this.xIp, this.kIp)

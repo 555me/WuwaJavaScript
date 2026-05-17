@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.QtaPromptPlayer = void 0;
 const AudioSystem_1 = require("../../../Core/Audio/AudioSystem"),
+    Info_1 = require("../../../Core/Common/Info"),
     TimerSystem_1 = require("../../../Core/Timer/TimerSystem"),
     Transform_1 = require("../../../Core/Utils/Math/Transform"),
     MathUtils_1 = require("../../../Core/Utils/MathUtils"),
@@ -21,27 +22,27 @@ class QtaPromptPlayer {
     SetQtaContext(t) {
         (this.nx = t).ExtraParams?.EntityHandle && (this.JmC = t.ExtraParams.EntityHandle.Entity?.GetComponent(241))
     }
-    StartUiEffect(i) {
-        if (i.HideAllBattleUi) this.SIl = !0, ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(7, [21]);
-        else {
-            this.SIl = !1;
-            var e = i.HideUiElement.Num();
-            if (0 < e) {
-                var s = [];
-                for (let t = 0; t < e; t++) s.push(i.HideUiElement.Get(t));
-                ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(7, s, !1), this.yIl = s
-            } else this.yIl.length = 0
-        }
+    StartUiEffect(e) {
+        if (1 === Info_1.Info.OperationType) {
+            if (e.HideAllBattleUiInMobile) return this.SIl = !0, void ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(7, [21])
+        } else if (e.HideAllBattleUi) return this.SIl = !0, void ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(7, [21]);
+        this.SIl = !1;
+        var i = e.HideUiElement.Num();
+        if (0 < i) {
+            var s = [];
+            for (let t = 0; t < i; t++) s.push(e.HideUiElement.Get(t));
+            ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(7, s, !1), this.yIl = s
+        } else this.yIl.length = 0
     }
     RemoveUiEffect() {
         var t;
         this.SIl ? (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(7), this.SIl = !1) : (t = this.yIl) && (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(7, t, !0), this.yIl.length = 0)
     }
-    PlayEffectByResult(t, i) {
-        1 === t ? this.PlayEffect(7, i) : this.PlayEffect(8, i)
+    PlayEffectByResult(t, e) {
+        1 === t ? this.PlayEffect(7, e) : this.PlayEffect(8, e)
     }
-    PlayEffect(t, i) {
-        this.nx && i === this.nx.HandleId && this.nx.GetPromptResource(t) && (this.StopEffect(i), this.pag(t), this.mW_(t), this.GLe(t), this.QCg(t), this.StopQtaAudio(this.eGC), this.eGC = this.PlayQtaAudio(t))
+    PlayEffect(t, e) {
+        this.nx && e === this.nx.HandleId && this.nx.GetPromptResource(t) && (this.StopEffect(e), this.pag(t), this.mW_(t), this.GLe(t), this.QCg(t), this.StopQtaAudio(this.eGC), this.eGC = this.PlayQtaAudio(t))
     }
     StopEffect(t) {
         this.nx && t === this.nx.HandleId && this.rGC()
@@ -57,9 +58,9 @@ class QtaPromptPlayer {
             this.hfC();
             t = this.nx.GetPromptResource(t)?.CueIds;
             if (t && 0 < t.length)
-                for (const e of t) {
-                    var i = this.JmC.AddCue(e);
-                    this.tGC.push(i)
+                for (const i of t) {
+                    var e = this.JmC.AddCue(i);
+                    this.tGC.push(e)
                 }
         }
     }
@@ -71,12 +72,12 @@ class QtaPromptPlayer {
     }
     mW_(t) {
         if (this.nx && !this.oGC()) {
-            const e = this.nx.GetPromptResource(t)?.ScreenEffect1;
-            e && (this.JOC = e, ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().PlayScreenEffect(e), 0 === e.Loop) && (i = (e.Start + e.End) * TimeUtil_1.TimeUtil.InverseMillisecond, this.Rod = TimerSystem_1.TimerSystem.Delay(() => {
-                ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().EndScreenEffect(e), this.JOC = void 0, this.Rod = void 0
-            }, MathUtils_1.MathUtils.Clamp(i, TimerSystem_1.MIN_TIME, TimerSystem_1.MAX_TIME)));
-            var i = this.nx.GetPromptResource(t)?.ScreenEffect2;
-            i && (t = this.nx.GetPromptResource(t).ScreenEffect2Path) && (this.Lod = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, Transform_1.Transform.Create().ToUeTransform(), t, "[QtaController.PlayScreenEffect]", void 0, 3, void 0), 0 === i.LoopTime) && (t = (i.StartTime + i.EndTime) * TimeUtil_1.TimeUtil.InverseMillisecond, this.Rod = TimerSystem_1.TimerSystem.Delay(() => {
+            const i = this.nx.GetPromptResource(t)?.ScreenEffect1;
+            i && (this.JOC = i, ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().PlayScreenEffect(i), 0 === i.Loop) && (e = (i.Start + i.End) * TimeUtil_1.TimeUtil.InverseMillisecond, this.Rod = TimerSystem_1.TimerSystem.Delay(() => {
+                ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().EndScreenEffect(i), this.JOC = void 0, this.Rod = void 0
+            }, MathUtils_1.MathUtils.Clamp(e, TimerSystem_1.MIN_TIME, TimerSystem_1.MAX_TIME)));
+            var e = this.nx.GetPromptResource(t)?.ScreenEffect2;
+            e && (t = this.nx.GetPromptResource(t).ScreenEffect2Path) && (this.Lod = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, Transform_1.Transform.Create().ToUeTransform(), t, "[QtaController.PlayScreenEffect]", void 0, 3, void 0), 0 === e.LoopTime) && (t = (e.StartTime + e.EndTime) * TimeUtil_1.TimeUtil.InverseMillisecond, this.Rod = TimerSystem_1.TimerSystem.Delay(() => {
                 EffectSystem_1.EffectSystem.StopEffectById(this.Lod, "[QtaController.ScreenEffectTimer]", !0), this.Lod = -1, this.Rod = void 0
             }, MathUtils_1.MathUtils.Clamp(t, TimerSystem_1.MIN_TIME, TimerSystem_1.MAX_TIME)))
         }
@@ -96,33 +97,33 @@ class QtaPromptPlayer {
         this.Pod && (TimerSystem_1.TimerSystem.Remove(this.Pod), this.Pod = void 0), this.ZOC && (Global_1.Global.CharacterCameraManager.StopCameraShake(this.ZOC, t), this.ZOC = void 0)
     }
     QCg(t) {
-        var i;
-        this.nx && (i = this.nx.GetPromptResource(t)?.GamepadShake) && this.nx.Type && (this.iGC = t, ControllerHolder_1.ControllerHolder.GamepadController.TriggerGamepadShakeByQte(this.nx.Type, i))
+        var e;
+        this.nx && (e = this.nx.GetPromptResource(t)?.GamepadShake) && this.nx.Type && (this.iGC = t, ControllerHolder_1.ControllerHolder.GamepadController.TriggerGamepadShakeByQte(this.nx.Type, e))
     }
     $Cg() {
         var t;
         this.nx && (t = this.nx.GetPromptResource(this.iGC)?.GamepadShake, this.iGC = 0, t) && this.nx.Type && ControllerHolder_1.ControllerHolder.GamepadController.StopQteGamepadShake(this.nx.Type, t)
     }
-    PlayQtaAudio(t, i) {
+    PlayQtaAudio(t, e) {
         return this.nGC(this.nx?.GetPromptResource(t)?.Audio)
     }
-    nGC(t, i) {
+    nGC(t, e) {
         if (t) {
-            var e = (0, AudioSystem_1.parseAudioEventPath)(t);
-            if (e) return i ? AudioSystem_1.AudioSystem.PostEvent(e, i) : AudioSystem_1.AudioSystem.PostEvent(e);
+            var i = (0, AudioSystem_1.parseAudioEventPath)(t);
+            if (i) return e ? AudioSystem_1.AudioSystem.PostEvent(i, e) : AudioSystem_1.AudioSystem.PostEvent(i);
             QtaLog_1.QtaLog.Info(this.nx, "PlayQtaAudioWithPath 缺少有效路径", ["", t])
         }
         return AudioSystem_1.INVALID_AUDIO_EVENT_VALUE
     }
-    SeekQtaAudio(t, i, e, s) {
-        i && (i = (0, AudioSystem_1.parseAudioEventPath)(i)) && AudioSystem_1.AudioSystem.SeekOnEvent(i, t, {
-            Actor: e,
+    SeekQtaAudio(t, e, i, s) {
+        e && (e = (0, AudioSystem_1.parseAudioEventPath)(e)) && AudioSystem_1.AudioSystem.SeekOnEvent(e, t, {
+            Actor: i,
             Handle: s
         })
     }
-    StopQtaAudio(t, i) {
+    StopQtaAudio(t, e) {
         t !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && AudioSystem_1.AudioSystem.ExecuteAction(t, 0, {
-            TransitionDuration: i
+            TransitionDuration: e
         })
     }
 }

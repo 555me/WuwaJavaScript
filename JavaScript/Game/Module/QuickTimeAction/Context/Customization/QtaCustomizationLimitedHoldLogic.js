@@ -72,9 +72,6 @@ class QtaCustomizationLimitedHoldLogic extends QtaCustomizationBaseLogic_1.QtaCu
     kre() {
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CheckClientEvent, this.tfC) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CheckClientEvent, this.tfC)
     }
-    OnGetSubConfig() {
-        return this.sdm ?? void 0
-    }
     OnGetActions() {
         return this._Tr
     }

@@ -3,30 +3,24 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.BattleQuickHackView = void 0;
 const UE = require("ue"),
+    AudioSystem_1 = require("../../../../Core/Audio/AudioSystem"),
     CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamById"),
     TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
-    InputManager_1 = require("../../../Ui/Input/InputManager"),
+    ModelManager_1 = require("../../../Manager/ModelManager"),
     InputMappingsDefine_1 = require("../../../Ui/InputDistribute/InputMappingsDefine"),
     QuickHackController_1 = require("../QuickHackController"),
     QuickHackDefine_1 = require("../QuickHackDefine"),
+    BattleQuickHackLongPressItem_1 = require("./BattleQuickHackLongPressItem"),
     QuickHackViewBase_1 = require("./QuickHackViewBase");
 class BattleQuickHackView extends QuickHackViewBase_1.QuickHackViewBase {
     constructor() {
-        super(...arguments), this.cvp = 0, this.dvp = 0, this.mvp = 0, this.tXC = () => {
-            this.Trp()
-        }, this.iXC = () => {
-            this.Rrp()
-        }, this.rXC = () => {
-            this.Lrp(!0)
-        }, this.oXC = () => {
-            this.brp()
-        }, this.x$C = void 0, this.B$C = void 0, this.k$C = void 0, this.nFC = (e, i) => {
-            InputManager_1.InputManager.IsShowMouseCursor() || (0 === i ? this.Trp() : this.Rrp())
-        }, this.aFC = (e, i) => {
-            0 === i ? this.Lrp(!1) : this.brp()
-        }, this.cci = (e, i) => {
-            0 !== i && QuickHackController_1.QuickHackController.SelectNextSkill(i < 0, !1)
+        super(...arguments), this.fYp = void 0, this.CYp = !1, this.pYp = void 0, this.cvp = 0, this.dvp = 0, this.cci = (e, i) => {
+            0 !== i && (AudioSystem_1.AudioSystem.PostEvent(QuickHackDefine_1.QUICK_HACK_AUDIO_BATTLE_SELECT_SKILL), QuickHackController_1.QuickHackController.SelectNextSkill(i < 0, !1))
+        }, this.Trp = () => {
+            QuickHackController_1.QuickHackController.CheckRamEnoughUseAnySkill() ? (this.UseCurrentSkill() && QuickHackController_1.QuickHackController.SelectNextSkill(!0, !0), this.vYp()) : QuickHackController_1.QuickHackController.InteractFinish()
+        }, this.Rrp = () => {
+            this.fYp?.StopLongPress(), this.pYp?.Remove(), this.pYp = void 0
         }
     }
     OnRegisterComponent() {
@@ -56,7 +50,11 @@ class BattleQuickHackView extends QuickHackViewBase_1.QuickHackViewBase {
             [22, UE.UISprite],
             [23, UE.UISprite],
             [24, UE.UISprite],
-            [25, UE.UISprite]
+            [25, UE.UISprite],
+            [26, UE.UIItem],
+            [27, UE.UIItem],
+            [28, UE.UIItem],
+            [29, UE.UIItem]
         ]
     }
     GetUiComponentType(e) {
@@ -97,36 +95,50 @@ class BattleQuickHackView extends QuickHackViewBase_1.QuickHackViewBase {
                 return 24;
             case 17:
                 return 25;
+            case 18:
+                return 27;
+            case 19:
+                return 29;
             default:
                 return -1
         }
     }
     RefreshInput(e) {
-        e ? ((e = this.GetButton(17)).OnPointDownCallBack.Bind(this.tXC), e.OnPointUpCallBack.Bind(this.iXC), e.OnPointCancelCallBack.Bind(this.iXC), (e = this.GetButton(18)).OnPointDownCallBack.Bind(this.rXC), e.OnPointUpCallBack.Bind(this.oXC), e.OnPointCancelCallBack.Bind(this.oXC), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.Ui左键点击, this.nFC), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.WheelAxis, this.cci), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI键盘R手柄X, this.aFC)) : ((e = this.GetButton(17)).OnPointDownCallBack.Unbind(), e.OnPointUpCallBack.Unbind(), e.OnPointCancelCallBack.Unbind(), (e = this.GetButton(18)).OnPointDownCallBack.Unbind(), e.OnPointUpCallBack.Unbind(), e.OnPointCancelCallBack.Unbind(), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.Ui左键点击, this.nFC), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.WheelAxis, this.cci), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI键盘R手柄X, this.aFC))
+        e ? ((e = this.GetButton(17)).OnPointDownCallBack.Bind(this.Trp), e.OnPointUpCallBack.Bind(this.Rrp), e.OnPointCancelCallBack.Bind(this.Rrp), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.WheelAxis, this.cci)) : ((e = this.GetButton(17)).OnPointDownCallBack.Unbind(), e.OnPointUpCallBack.Unbind(), e.OnPointCancelCallBack.Unbind(), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.WheelAxis, this.cci))
+    }
+    async OnBeforeStartAsync() {
+        await super.OnBeforeStartAsync(), this.fYp = new BattleQuickHackLongPressItem_1.BattleQuickHackLongPressItem, await this.fYp.CreateThenShowByActorAsync(this.GetItem(26).GetOwner())
     }
     OnStart() {
-        this.cvp = CommonParamById_1.configCommonParamById.GetIntConfig(QuickHackDefine_1.QUICK_HACK_AUTO_USE_SKILL_LONG_PRESS) ?? 0, this.dvp = CommonParamById_1.configCommonParamById.GetIntConfig(QuickHackDefine_1.QUICK_HACK_TRY_EXIT_LONG_PRESS) ?? 0, this.mvp = CommonParamById_1.configCommonParamById.GetIntConfig(QuickHackDefine_1.QUICK_HACK_FORCE_EXIT_LONG_PRESS) ?? 0, super.OnStart()
+        this.cvp = CommonParamById_1.configCommonParamById.GetIntConfig(QuickHackDefine_1.QUICK_HACK_AUTO_USE_SKILL_LONG_PRESS) ?? 0, this.dvp = CommonParamById_1.configCommonParamById.GetIntConfig(QuickHackDefine_1.QUICK_HACK_TRY_EXIT_LONG_PRESS) ?? 0, this.GetButton(18).RootUIComp.SetUIActive(!1), super.OnStart()
     }
-    aXC() {
-        this.B$C?.Remove(), this.dvp <= 0 || (this.B$C = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            this.B$C = void 0, QuickHackController_1.QuickHackController.CheckAnySkillCanUse() || QuickHackController_1.QuickHackController.InteractFinish()
+    OnBeforeShow() {
+        super.OnBeforeShow();
+        var e = ModelManager_1.ModelManager.QuickHackModel.TargetSelector?.GetLockTargetInfo();
+        this.CYp = void 0 !== e && void 0 !== e.HackType, this.yYp(this.CYp)
+    }
+    OnTick(e) {
+        super.OnTick(e), this.fYp?.Update(e);
+        e = ModelManager_1.ModelManager.QuickHackModel.TargetSelector?.GetLockTargetInfo(), e = void 0 !== e && void 0 !== e.HackType;
+        this.CYp !== e && (this.CYp = e, this.yYp(e))
+    }
+    GetSelectSkillAudioPath() {
+        return QuickHackDefine_1.QUICK_HACK_AUDIO_BATTLE_SELECT_SKILL
+    }
+    UseCurrentSkill() {
+        var e = super.UseCurrentSkill();
+        return e && AudioSystem_1.AudioSystem.PostEvent(QuickHackDefine_1.QUICK_HACK_AUDIO_BATTLE_USE_SKILL), e
+    }
+    yYp(e) {
+        this.fYp?.SetActive(!e), this.GetItem(28).SetUIActive(e), this.pYp && this.vYp()
+    }
+    vYp() {
+        if (this.fYp?.StopLongPress(), this.pYp?.Remove(), this.pYp = void 0, this.CYp) return this.cvp <= 0 ? void 0 : void(this.pYp = TimerSystem_1.GameplayTimerSystem.Forever(() => {
+            QuickHackController_1.QuickHackController.CheckAnySkillCanUse() ? (this.UseCurrentSkill(), QuickHackController_1.QuickHackController.SelectNextSkill(!0, !0)) : (this.pYp?.Remove(), this.pYp = void 0, QuickHackController_1.QuickHackController.InteractFinish())
+        }, this.cvp));
+        this.dvp <= 0 || (this.fYp?.StartLongPress(this.dvp), this.pYp = TimerSystem_1.GameplayTimerSystem.Delay(() => {
+            this.pYp = void 0, QuickHackController_1.QuickHackController.CheckAnySkillCanUse() || QuickHackController_1.QuickHackController.InteractFinish()
         }, this.dvp))
-    }
-    Trp() {
-        QuickHackController_1.QuickHackController.CheckRamEnoughUseAnySkill() ? (this.UseCurrentSkill() && QuickHackController_1.QuickHackController.SelectNextSkill(!0, !0), this.aXC(), this.cvp <= 0 || (this.x$C = TimerSystem_1.GameplayTimerSystem.Forever(() => {
-            QuickHackController_1.QuickHackController.CheckRamEnoughUseAnySkill() ? (this.UseCurrentSkill() && this.aXC(), QuickHackController_1.QuickHackController.SelectNextSkill(!0, !0)) : (this.x$C?.Remove(), this.x$C = void 0, QuickHackController_1.QuickHackController.InteractFinish())
-        }, this.cvp))) : QuickHackController_1.QuickHackController.InteractFinish()
-    }
-    Rrp() {
-        this.x$C?.Remove(), this.x$C = void 0, this.B$C?.Remove(), this.B$C = void 0
-    }
-    Lrp(e) {
-        QuickHackController_1.QuickHackController.CheckRamEnoughUseAnySkill() ? this.k$C || this.mvp <= 0 || (this.k$C = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            this.k$C = void 0, QuickHackController_1.QuickHackController.InteractFinish()
-        }, this.mvp)) : e && QuickHackController_1.QuickHackController.InteractFinish()
-    }
-    brp() {
-        this.k$C?.Remove(), this.k$C = void 0
     }
 }
 exports.BattleQuickHackView = BattleQuickHackView;
