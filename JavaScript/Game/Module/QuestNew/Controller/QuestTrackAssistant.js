@@ -20,7 +20,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
 class QuestTrackAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
     constructor() {
         super(...arguments), this.Hro = e => {
-            0 !== e.B5n && ModelManager_1.ModelManager.QuestNewModel.SetQuestTrackState(e.B5n, !0)
+            0 !== e.B5n && (ModelManager_1.ModelManager.LevelPlayModel.GetProcessingLevelPlayInfo(183e6) ? ModelManager_1.ModelManager.QuestNewModel.SetQuestTrackState(119e6, !0) : ModelManager_1.ModelManager.QuestNewModel.SetQuestTrackState(e.B5n, !0))
         }, this.bMe = (e, r) => {
             1 === r && (r = ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest, r?.TreeId))
         }, this.jro = (e, r, t) => {

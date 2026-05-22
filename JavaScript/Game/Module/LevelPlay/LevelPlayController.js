@@ -304,7 +304,7 @@ exports.LevelPlayController = LevelPlayController, (_a = LevelPlayController).On
     let l = ModelManager_1.ModelManager.LevelPlayModel.GetProcessingLevelPlayInfo(r);
     l = l || ModelManager_1.ModelManager.LevelPlayModel.EnterLevelPlayRange(r), LevelPlayController.Fku(l), l.UpdateState(e.Y4n), l.UpdateCanGetReward(e.Txs);
     e = l.LevelPlayEnterAction;
-    l.CanExecOpenAction && e && 0 < e.length && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 33, "开始执行玩法进入动作(Finish状态下不会执行)"), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(e, LevelGeneralContextDefine_1.LevelPlayContext.Create(l.Id))), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 18, "玩法进入", ["id", r]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterLevelPlayNotify, r)
+    l.CanExecOpenAction && e && 0 < e.length && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 33, "开始执行玩法进入动作(Finish状态下不会执行)"), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(e, LevelGeneralContextDefine_1.LevelPlayContext.Create(l.Id))), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 18, "玩法进入", ["id", r]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterLevelPlayNotify, r), 183e6 === r && ModelManager_1.ModelManager.QuestNewModel.SetQuestTrackState(119e6, !0)
 }, LevelPlayController.jpi = e => {
     var e = e.s5n,
         r = (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLeaveLevelPlayNotify, e), ModelManager_1.ModelManager.LevelPlayModel.GetProcessingLevelPlayInfo(e));
