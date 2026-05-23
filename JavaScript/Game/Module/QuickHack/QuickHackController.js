@@ -287,8 +287,11 @@ class QuickHackController extends ControllerBase_1.ControllerBase {
         for (const a of e) ModelManager_1.ModelManager.QuickHackModel.TargetSelector?.OnExecuteExtraEffect(a)
     }
     static InteractFinish() {
-        var e, a, t = ModelManager_1.ModelManager.QuickHackModel;
-        t.IsQuickHacking && !t.IsInteractFinish && (t.CloseWhenInteractFinish ? this.CloseQuickHack() : (t.IsInteractFinish = !0, t.DurationLimitTimer?.Remove(), t.DurationLimitTimer = void 0), e = t.InteractFinishGameplayEventTag) && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t.OwnerEntityId))?.IsInit && !(a = t.Entity).GetComponent(0).GetRemoveState() && a.GetComponent(19)?.SendGameplayEventToActor(e)
+        const e = ModelManager_1.ModelManager.QuickHackModel;
+        var a, t, r;
+        e.IsQuickHacking && !e.IsInteractFinish && (e.CloseWhenInteractFinish ? this.CloseQuickHack() : (e.IsInteractFinish = !0, e.DurationLimitTimer?.Remove(), e.DurationLimitTimer = void 0, e.InteractFinishTimer?.Remove(), e.InteractFinishTimer = TimerSystem_1.GameplayTimerSystem.Delay(() => {
+            this.CloseQuickHack(), e.InteractFinishTimer = void 0
+        }, 5e3)), a = e.InteractFinishGameplayEventTag) && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.OwnerEntityId))?.IsInit && !(r = t.Entity).GetComponent(0).GetRemoveState() && r.GetComponent(19)?.SendGameplayEventToActor(a)
     }
     static Srp(e) {
         return 1 === e.UiType ? "BattleQuickHackView" : "CommonQuickHackView"

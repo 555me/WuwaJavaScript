@@ -8,6 +8,7 @@ const puerts_1 = require("puerts"),
     PhotoCollectionAll_1 = require("../../../../Core/Define/ConfigQuery/PhotoCollectionAll"),
     ControllerBase_1 = require("../../../../Core/Framework/ControllerBase"),
     IComponent_1 = require("../../../../UniverseEditor/Interface/IComponent"),
+    EffectSystem_1 = require("../../../Effect/EffectSystem"),
     Global_1 = require("../../../Global"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     BattleNetController_1 = require("../../../World/Controller/BattleNetController");
@@ -47,14 +48,43 @@ class PhotoCollectionCheck {
 PhotoCollectionCheck.jQp = new Map;
 class SceneItemCaptureController extends ControllerBase_1.ControllerBase {
     static CanQuickCollect(e) {
-        return !!(e && e.Valid && (e = e.GetComponent(0)) && (PhotoCollectionCheck.IsValidTdCollect(e) || PhotoCollectionCheck.IsValidTdSoundBox(e) || PhotoCollectionCheck.IsValidTdDestructible(e)))
+        return !!(e && e.Valid && ("VisionItem" === e.GetComponent(329)?.GetEntityModelType() || (e = e.GetComponent(0)) && (PhotoCollectionCheck.IsValidTdCollect(e) || PhotoCollectionCheck.IsValidTdSoundBox(e) || PhotoCollectionCheck.IsValidTdDestructible(e))))
+    }
+    static IsVisible(e) {
+        if (e && e.Valid) {
+            var t = e.GetComponent(159);
+            if (t && 0 < t.GetEffectHandle()) {
+                t = EffectSystem_1.EffectSystem.GetSureEffectActor(t.GetEffectHandle());
+                if (t && t.IsValid() && t.WasRecentlyRenderedOnScreen()) return !0
+            }
+            t = e.GetComponent(217);
+            if (t) {
+                e = t.GetInteractionMainActor();
+                if (e) {
+                    var o = (0, puerts_1.$ref)(void 0),
+                        r = (e.GetAttachedActorDescendants(o, !0), (0, puerts_1.$unref)(o));
+                    if (r && 0 < r.Num())
+                        for (let e = 0; e < r.Num(); e++) {
+                            var l = r.Get(e);
+                            if (l && l.IsValid() && l.WasRecentlyRenderedOnScreen()) return !0
+                        }
+                }
+                var i = t.GetAllActorsInSceneInteractionLevel();
+                if (i)
+                    for (let e = 0; e < i.Num(); e++) {
+                        var n = i.Get(e);
+                        if (n && n.IsValid() && n.WasRecentlyRenderedOnScreen()) return !0
+                    }
+            }
+        }
+        return !1
     }
     static CollectItemsInViewport() {
         var e = Global_1.Global.CharacterController;
         if (e) {
             var t, o, r = [],
                 l = (0, puerts_1.$ref)(new UE.Vector2D(0, 0));
-            for (const n of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) this.CanQuickCollect(n?.Entity) && (t = n.Entity.GetComponent(0), o = n.Entity.GetComponent(1), UE.GameplayStatics.D_ProjectWorldToScreen(e, o.ActorLocation, l, !1)) && r.push(t.GetCreatureDataId());
+            for (const i of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) this.CanQuickCollect(i?.Entity) && this.IsVisible(i?.Entity) && (t = i.Entity.GetComponent(0), o = i.Entity.GetComponent(1), UE.GameplayStatics.D_ProjectWorldToScreen(e, o.ActorLocation, l, !1)) && r.push(t.GetCreatureDataId());
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "批量收集视口中的所有采集物", ["num", r.length]), this.R4p(r)
         }
     }

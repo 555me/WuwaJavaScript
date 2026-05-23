@@ -8,7 +8,7 @@ const EventDefine_1 = require("../../../../../../Common/Event/EventDefine"),
     REBECCA_AIM_MARK_CUE_ID = 1308503001;
 class SpecialSkillRebecca extends SpecialSkillAimingBase_1.SpecialSkillAimingBase {
     constructor() {
-        super(...arguments), this.cBe = void 0, this.cZr = void 0, this.NSC = GameplayCueController_1.INVALID_CUE_HANDLE, this.VSC = void 0, this.HSC = void 0
+        super(...arguments), this.cBe = void 0, this.MIa = 750, this.SIa = 400, this.cZr = void 0, this.NSC = GameplayCueController_1.INVALID_CUE_HANDLE, this.VSC = void 0, this.HSC = void 0
     }
     get AimingTagId() {
         return -884504590
@@ -19,16 +19,19 @@ class SpecialSkillRebecca extends SpecialSkillAimingBase_1.SpecialSkillAimingBas
     OnAimingStart() {
         this.cBe = this.SpecialSkillComponent.Entity.GetComponent(45), this.cZr = this.SpecialSkillComponent.Entity.GetComponent(35)
     }
-    DoOnTargetLocked(i, e) {
-        this.cZr && this.cZr.LockOnSpecifyTarget(i, e), this.cBe && this.cZr && (this.cBe.SkillTarget = this.cZr.GetCurrentTarget(), this.cBe.SkillTargetSocket = this.cZr.GetCurrentTargetSocketName()), this.jSC(i, e)
+    LockOn() {
+        this.LockOnRect(this.Distance, this.MIa, this.SIa)
     }
-    DoOnTargetUnlocked(i, e) {
+    DoOnTargetLocked(i, t) {
+        this.cZr && this.cZr.LockOnSpecifyTarget(i, t), this.cBe && this.cZr && (this.cBe.SkillTarget = this.cZr.GetCurrentTarget(), this.cBe.SkillTargetSocket = this.cZr.GetCurrentTargetSocketName()), this.jSC(i, t)
+    }
+    DoOnTargetUnlocked(i, t) {
         this.cZr && this.cZr.LockOnSpecifyTarget(void 0), this.cBe && (this.cBe.SkillTarget = void 0, this.cBe.SkillTargetSocket = ""), this.$SC()
     }
-    jSC(i, e) {
+    jSC(i, t) {
         this.$SC();
         i = i.Entity?.GetComponent(23);
-        i && (this.HSC = i, this.NSC = i.AddCue(REBECCA_AIM_MARK_CUE_ID), this.NSC !== GameplayCueController_1.INVALID_CUE_HANDLE) && (this.VSC = i.GetCueByHandle(this.NSC), this.VSC) && e && this.VSC.SetSocketAndReattach(e)
+        i && (this.HSC = i, this.NSC = i.AddCue(REBECCA_AIM_MARK_CUE_ID), this.NSC !== GameplayCueController_1.INVALID_CUE_HANDLE) && (this.VSC = i.GetCueByHandle(this.NSC), this.VSC) && t && this.VSC.SetSocketAndReattach(t)
     }
     $SC() {
         this.HSC && this.NSC !== GameplayCueController_1.INVALID_CUE_HANDLE && this.HSC.RemoveCueByHandle(this.NSC), this.NSC = GameplayCueController_1.INVALID_CUE_HANDLE, this.VSC = void 0, this.HSC = void 0

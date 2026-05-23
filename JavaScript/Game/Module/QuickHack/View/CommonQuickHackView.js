@@ -56,7 +56,10 @@ class CommonQuickHackView extends QuickHackViewBase_1.QuickHackViewBase {
             [26, UE.UISprite],
             [27, UE.UISprite],
             [28, UE.UIItem],
-            [29, UE.UIItem]
+            [29, UE.UIItem],
+            [30, UE.UIItem],
+            [31, UE.UIItem],
+            [32, UE.UIItem]
         ], this.BtnBindInfo = [
             [14, this.wrp],
             [15, this.Ezu],
@@ -118,6 +121,10 @@ class CommonQuickHackView extends QuickHackViewBase_1.QuickHackViewBase {
     }
     GetSelectSkillAudioPath() {
         return QuickHackDefine_1.QUICK_HACK_AUDIO_COMMON_SELECT_SKILL
+    }
+    GetSkillItems() {
+        var e = [];
+        return e.push(this.GetItem(6)), e.push(this.GetItem(30)), e.push(this.GetItem(31)), e.push(this.GetItem(32)), e
     }
 }
 exports.CommonQuickHackView = CommonQuickHackView;

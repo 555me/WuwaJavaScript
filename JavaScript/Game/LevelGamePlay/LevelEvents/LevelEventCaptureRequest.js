@@ -102,7 +102,7 @@ class LevelEventCaptureRequest extends LevelGeneralBase_1.LevelEventBase {
             if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "批量收集掉落的幻象 成功", ["", e.length]), 0 < e.length)
                 for (const r of e) {
                     var t = EntitySystem_1.EntitySystem.Get(r);
-                    t?.Valid && (t = t.GetComponent(159)) && t.AfterCapture()
+                    t?.Valid && (t = t.GetComponent(159)) && t.AfterCapture(!0)
                 }
         })
     }

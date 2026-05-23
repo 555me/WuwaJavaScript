@@ -2,7 +2,9 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.QtaContextBase = void 0;
-const TimeUtil_1 = require("../../../Common/TimeUtil"),
+const InputDistributeDefine_1 = require("../../../../Game/Ui/InputDistribute/InputDistributeDefine"),
+    UiProhibitFightInputCenter_1 = require("../../../../Game/Ui/InputDistribute/UiProhibit/UiProhibitFightInputCenter"),
+    TimeUtil_1 = require("../../../Common/TimeUtil"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     LazyConditionQta_1 = require("../Condition/LazyConditionQta"),
@@ -12,7 +14,7 @@ class QtaContextBase {
     constructor() {
         this.Type = void 0, this.HandleId = -1, this.QtaId = 0, this.QtaPriority = 0, this.Config = void 0, this.StateInner = 0, this.ResultTypeInner = 0, this.ExtraParams = void 0, this.ResultCallback = void 0, this.Source = void 0, this.Duration = 0, this.LeastDuration = 0, this.PassTime = 0, this.IsPermanent = !1, this.UOC = !1, this.Resource = void 0, this.UiActor = void 0, this.QtaViewName = "", this.xOC = void 0, this.BOC = (t, i) => {
             this.IsEnd() || t && 1 === i && this.SetQtaResult(4)
-        }, this.BYp = []
+        }, this.BYp = [], this.ezp = []
     }
     get State() {
         return this.StateInner
@@ -49,21 +51,21 @@ class QtaContextBase {
         return this.HandleId === t
     }
     SetConfig(t) {
-        this.Config = t, this.QtaPriority = t.Priority, t.BaseConfig.Duration < 0 ? this.IsPermanent = !0 : this.Duration = t.BaseConfig.Duration * TimeUtil_1.TimeUtil.InverseMillisecond, this.LeastDuration = t.BaseConfig.LeastDuration * TimeUtil_1.TimeUtil.InverseMillisecond, 0 < t.DeactiveCondition.Contents.Num() && (this.xOC = new LazyConditionQta_1.LazyConditionQta(this.BOC), this.xOC.SetParamWithEntity(this.ExtraParams?.EntityHandle?.Entity), this.xOC.SetQtaCondition(t.DeactiveCondition, t, 1, !1)), this.kYp(!0), this.OnSetConfig(t)
+        this.Config = t, this.QtaPriority = t.Priority, t.BaseConfig.Duration < 0 ? this.IsPermanent = !0 : this.Duration = t.BaseConfig.Duration * TimeUtil_1.TimeUtil.InverseMillisecond, this.LeastDuration = t.BaseConfig.LeastDuration * TimeUtil_1.TimeUtil.InverseMillisecond, 0 < t.DeactiveCondition.Contents.Num() && (this.xOC = new LazyConditionQta_1.LazyConditionQta(this.BOC), this.xOC.SetParamWithEntity(this.ExtraParams?.EntityHandle?.Entity), this.xOC.SetQtaCondition(t.DeactiveCondition, t, 1, !1)), this.kYp(!0), this.tYp(!0), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), this.OnSetConfig(t)
     }
     kYp(t) {
         var i = this.ExtraParams?.EntityHandle?.Entity?.GetComponent(220);
         if (i) {
             if (0 < this.BYp.length) {
-                for (const h of this.BYp) i.RemoveTag(h);
+                for (let t = this.BYp.length - 1; 0 <= t; --t) i.RemoveTag(this.BYp[t]);
                 this.BYp.length = 0
             }
             if (t && this.Config) {
-                var s = this.Config.BaseConfig.ActiveTags.GameplayTags;
-                if (0 < s.Num())
-                    for (let t = 0; t < s.Num(); ++t) {
-                        var e = s.Get(t);
-                        this.BYp.push(e.TagId), i.AddTag(e.TagId)
+                var e = this.Config.BaseConfig.ActiveTags.GameplayTags;
+                if (0 < e.Num())
+                    for (let t = 0; t < e.Num(); ++t) {
+                        var s = e.Get(t);
+                        this.BYp.push(s.TagId), i.AddTag(s.TagId)
                     }
             }
         }
@@ -94,8 +96,8 @@ class QtaContextBase {
     GetResultActions(i) {
         if (this.Config)
             for (let t = 0; t < this.Config.ResultAction.Num(); t++) {
-                var s = this.Config.ResultAction.Get(t);
-                if (Number(s.ResultType) === i) return s.Actions
+                var e = this.Config.ResultAction.Get(t);
+                if (Number(e.ResultType) === i) return e.Actions
             }
     }
     UpdateTime(t) {
@@ -130,8 +132,18 @@ class QtaContextBase {
     GetProgress() {
         return 0
     }
+    tYp(t) {
+        var i;
+        !1 !== this.Config?.BaseConfig.EnableInputDistributeFilter && (0 === this.ezp.length && ((i = this.Config.BaseConfig.InputDistributeFilterConfig).FightInputRoot && this.ezp.push(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRootTag), i.FightActionInput && this.ezp.push(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.ActionInputTag), i.FightAxisInput && this.ezp.push(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.AxisInputTag), i.InteractionRoot && this.ezp.push(InputDistributeDefine_1.inputDistributeTagDefine.InteractionRootTag), i.UiInputRoot) && this.ezp.push(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRootTag), t ? UiProhibitFightInputCenter_1.UiProhibitFightInputCenter.RegisterExtraRefreshData("QtaView", this) : UiProhibitFightInputCenter_1.UiProhibitFightInputCenter.UnRegisterExtraRefreshData("QtaView"))
+    }
+    CheckCondition() {
+        return !0
+    }
+    GetDistributeTags() {
+        return this.ezp
+    }
     Clear() {
-        this.IsPending() && (this.StateInner = 4), this.kYp(!1), this.xOC?.Clear(), this.ResultCallback = void 0, this.Resource = void 0, this.UiActor = void 0, this.OnClear()
+        this.tYp(!1), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), this.IsPending() && (this.StateInner = 4), this.kYp(!1), this.xOC?.Clear(), this.ResultCallback = void 0, this.Resource = void 0, this.UiActor = void 0, this.ezp.length = 0, this.OnClear()
     }
     OnClear() {}
 }

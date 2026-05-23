@@ -8,6 +8,7 @@ const UE = require("ue"),
     TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
+    InputDistributeDefine_1 = require("../../../Ui/InputDistribute/InputDistributeDefine"),
     InputMappingsDefine_1 = require("../../../Ui/InputDistribute/InputMappingsDefine"),
     QuickHackController_1 = require("../QuickHackController"),
     QuickHackDefine_1 = require("../QuickHackDefine"),
@@ -54,7 +55,13 @@ class BattleQuickHackView extends QuickHackViewBase_1.QuickHackViewBase {
             [26, UE.UIItem],
             [27, UE.UIItem],
             [28, UE.UIItem],
-            [29, UE.UIItem]
+            [29, UE.UIItem],
+            [30, UE.UIItem],
+            [31, UE.UIItem],
+            [32, UE.UIItem],
+            [33, UE.UIItem],
+            [34, UE.UIItem],
+            [35, UE.UIItem]
         ]
     }
     GetUiComponentType(e) {
@@ -128,6 +135,13 @@ class BattleQuickHackView extends QuickHackViewBase_1.QuickHackViewBase {
     UseCurrentSkill() {
         var e = super.UseCurrentSkill();
         return e && AudioSystem_1.AudioSystem.PostEvent(QuickHackDefine_1.QUICK_HACK_AUDIO_BATTLE_USE_SKILL), e
+    }
+    GetSkillItems() {
+        var e = [];
+        return e.push(this.GetItem(6)), e.push(this.GetItem(30)), e.push(this.GetItem(31)), e.push(this.GetItem(32)), e.push(this.GetItem(33)), e.push(this.GetItem(34)), e.push(this.GetItem(35)), e
+    }
+    GetInputDistributeTags() {
+        return [InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.ActionInputTag, InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.AxisInput.CameraInput.CameraRotationTag, InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.MouseInputTag, InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.NavigationTag]
     }
     yYp(e) {
         this.fYp?.SetActive(!e), this.GetItem(28).SetUIActive(e), this.pYp && this.vYp()

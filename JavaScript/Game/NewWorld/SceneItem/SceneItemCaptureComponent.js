@@ -199,10 +199,13 @@ let SceneItemCaptureComponent = class SceneItemCaptureComponent extends EntityCo
             ExtraTargetLocation: e?.ToUeVector()
         }), o = s.Entity.Id, BlackboardController_1.BlackboardController.SetVectorValueByEntity(o, "ShoufuLocation", i.X, i.Y, i.Z)), this.AfterCapture()
     }
-    AfterCapture() {
+    GetEffectHandle() {
+        return this.rvi
+    }
+    AfterCapture(t = !1) {
         this.Ora = !0;
-        var t = this.Entity.GetComponent(131);
-        t && t.CloseInteract("触发收复后关闭交互"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove, this.Ldn, this.Entity.Id), this.GBu = TimerSystem_1.TimerSystem.Delay(this.Udn, this.Idn), this.FBu = TimerSystem_1.TimerSystem.Delay(this.Adn, this.ydn), EffectSystem_1.EffectSystem.IsValid(this.rvi) && EffectSystem_1.EffectSystem.StopEffectById(this.rvi, "开始收服，关闭特效", !1), RenderModuleController_1.RenderModuleController.AddCharRenderShell(this.l9e)
+        var e = this.Entity.GetComponent(131);
+        e && e.CloseInteract("触发收复后关闭交互"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove, this.Ldn, this.Entity.Id), t ? (EffectSystem_1.EffectSystem.IsValid(this.rvi) && EffectSystem_1.EffectSystem.StopEffectById(this.rvi, "开始收服，关闭特效", !1), this.l9e.RemoveMaterialControllerDataGroup(this._9e), this.Adn()) : (this.GBu = TimerSystem_1.TimerSystem.Delay(this.Udn, this.Idn), this.FBu = TimerSystem_1.TimerSystem.Delay(this.Adn, this.ydn), EffectSystem_1.EffectSystem.IsValid(this.rvi) && EffectSystem_1.EffectSystem.StopEffectById(this.rvi, "开始收服，关闭特效", !1), RenderModuleController_1.RenderModuleController.AddCharRenderShell(this.l9e))
     }
 };
 SceneItemCaptureComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(159)], SceneItemCaptureComponent), exports.SceneItemCaptureComponent = SceneItemCaptureComponent;

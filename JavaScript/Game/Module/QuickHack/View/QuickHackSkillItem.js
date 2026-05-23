@@ -9,12 +9,12 @@ const UE = require("ue"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
+    UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
     UiSequencePlayer_1 = require("../../../Ui/Base/UiSequencePlayer"),
-    GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
     QuickHackController_1 = require("../QuickHackController"),
     QuickHackDefine_1 = require("../QuickHackDefine");
-class QuickHackSkillItem extends GridProxyAbstract_1.GridProxyAbstract {
+class QuickHackSkillItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.$pt = void 0, this.i6i = void 0, this.vq = !0, this.q$C = ResourceSystem_1.ResourceSystem.InvalidId, this.G$C = ResourceSystem_1.ResourceSystem.InvalidId, this.bYp = "", this.t$C = e => {
             this.$8d(e.IsSuccess)
@@ -61,29 +61,29 @@ class QuickHackSkillItem extends GridProxyAbstract_1.GridProxyAbstract {
         var e = this.GetExtendToggle(0);
         e.OnStateChange.Remove(this.oFe), e.OnPointDownCallBack.Unbind(), this.O$C(), this.i6i?.UnRegisterOnCheckSkillCanUse(this.t$C), this.i6i = void 0
     }
-    $8d(a) {
+    $8d(c) {
         var o = this.GetText(7),
-            u = a ? QuickHackDefine_1.QUICK_HACK_SKILL_ENABLE_STATE_TEXT : QuickHackDefine_1.QUICK_HACK_SKILL_DISABLE_STATE_TEXT;
-        if (LguiUtil_1.LguiUtil.SetLocalTextNew(o, u), this.vq !== a) {
-            this.vq = a;
+            n = c ? QuickHackDefine_1.QUICK_HACK_SKILL_ENABLE_STATE_TEXT : QuickHackDefine_1.QUICK_HACK_SKILL_DISABLE_STATE_TEXT;
+        if (LguiUtil_1.LguiUtil.SetLocalTextNew(o, n), this.vq !== c) {
+            this.vq = c;
             let e = !1,
                 i = void 0,
                 t = void 0,
                 s = void 0,
                 r = void 0,
                 h = void 0,
-                c = void 0;
-            c = a ? (i = QuickHackDefine_1.QUICK_HACK_SKILL_ENABLE_BG, t = QuickHackDefine_1.QUICK_HACK_SKILL_ENABLE_HOLD_BG, s = QuickHackDefine_1.QUICK_HACK_SKILL_ENABLE_ICON_BG, r = QuickHackDefine_1.QUICK_HACK_SKILL_ENABLE_RAM_ICON, h = QuickHackDefine_1.QUICK_HACK_SKILL_ENABLE_TAG_BG, QuickHackDefine_1.QUICK_HACK_SKILL_ENABLE_CLICK_COLOR) : (e = !0, i = QuickHackDefine_1.QUICK_HACK_SKILL_DISABLE_BG, t = QuickHackDefine_1.QUICK_HACK_SKILL_DISABLE_HOLD_BG, s = QuickHackDefine_1.QUICK_HACK_SKILL_DISABLE_ICON_BG, r = QuickHackDefine_1.QUICK_HACK_SKILL_DISABLE_RAM_ICON, h = QuickHackDefine_1.QUICK_HACK_SKILL_DISABLE_TAG_BG, QuickHackDefine_1.QUICK_HACK_SKILL_DISABLE_CLICK_COLOR), this.O$C(), this.q$C = ResourceSystem_1.ResourceSystem.LoadAsync(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i), UE.LGUISpriteData_BaseObject, e => {
+                a = void 0;
+            a = c ? (i = QuickHackDefine_1.QUICK_HACK_SKILL_ENABLE_BG, t = QuickHackDefine_1.QUICK_HACK_SKILL_ENABLE_HOLD_BG, s = QuickHackDefine_1.QUICK_HACK_SKILL_ENABLE_ICON_BG, r = QuickHackDefine_1.QUICK_HACK_SKILL_ENABLE_RAM_ICON, h = QuickHackDefine_1.QUICK_HACK_SKILL_ENABLE_TAG_BG, QuickHackDefine_1.QUICK_HACK_SKILL_ENABLE_CLICK_COLOR) : (e = !0, i = QuickHackDefine_1.QUICK_HACK_SKILL_DISABLE_BG, t = QuickHackDefine_1.QUICK_HACK_SKILL_DISABLE_HOLD_BG, s = QuickHackDefine_1.QUICK_HACK_SKILL_DISABLE_ICON_BG, r = QuickHackDefine_1.QUICK_HACK_SKILL_DISABLE_RAM_ICON, h = QuickHackDefine_1.QUICK_HACK_SKILL_DISABLE_TAG_BG, QuickHackDefine_1.QUICK_HACK_SKILL_DISABLE_CLICK_COLOR), this.O$C(), this.q$C = ResourceSystem_1.ResourceSystem.LoadAsync(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i), UE.LGUISpriteData_BaseObject, e => {
                 var i;
                 this.q$C = ResourceSystem_1.ResourceSystem.InvalidId, e?.IsValid() && (i = this.GetUiExtendToggleSpriteTransition(8))?.IsValid() && i.SetStateSprite(0, e)
             }, 100, this.MemoryTag), this.G$C = ResourceSystem_1.ResourceSystem.LoadAsync(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t), UE.LGUISpriteData_BaseObject, e => {
                 var i;
                 this.G$C = ResourceSystem_1.ResourceSystem.InvalidId, e?.IsValid() && (i = this.GetUiExtendToggleSpriteTransition(8))?.IsValid() && (i.SetStateSprite(1, e), i.SetStateSprite(2, e), i.SetStateSprite(3, e), i.SetStateSprite(4, e), i.SetStateSprite(5, e))
             }, 100, this.MemoryTag), this.SetSpriteByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(s), this.GetSprite(1), !1), this.SetSpriteByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(r), this.GetSprite(3), !1), this.SetSpriteByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(h), this.GetSprite(6), !1);
-            var u = this.GetText(4),
-                n = this.GetText(5),
+            var n = this.GetText(4),
+                u = this.GetText(5),
                 _ = this.GetTexture(2);
-            u.SetChangeColor(e, u.changeColor), n.SetChangeColor(e, n.changeColor), o.SetChangeColor(e, o.changeColor), _.SetChangeColor(e, _.changeColor), this.GetItem(10).SetColor(UE.Color.FromHex(c)), this.GetTexture(9).SetUIActive(!a)
+            n.SetChangeColor(e, n.changeColor), u.SetChangeColor(e, u.changeColor), o.SetChangeColor(e, o.changeColor), _.SetChangeColor(e, _.changeColor), this.GetItem(10).SetColor(UE.Color.FromHex(a)), this.GetTexture(9).SetUIActive(!c)
         }
     }
     OnSelected() {

@@ -6,7 +6,7 @@ const EventDefine_1 = require("../../../../../../Common/Event/EventDefine"),
     SpecialSkillAimingBase_1 = require("./SpecialSkillAimingBase");
 class SpecialSkillLuPa extends SpecialSkillAimingBase_1.SpecialSkillAimingBase {
     constructor() {
-        super(...arguments), this.GSC = 1207601, this.cBe = void 0, this.hBa = void 0, this.FSC = 0
+        super(...arguments), this.GSC = 1207601, this.Znl = 500, this.cBe = void 0, this.hBa = void 0, this.FSC = 0
     }
     get AimingTagId() {
         return -307383857
@@ -15,18 +15,21 @@ class SpecialSkillLuPa extends SpecialSkillAimingBase_1.SpecialSkillAimingBase {
         return EventDefine_1.EEventName.SpecialSkillLuPaSwitchLockTarget
     }
     OnAimingStart() {
-        var e;
-        this.cBe = this.SpecialSkillComponent.Entity.GetComponent(45), this.hBa = this.cBe?.GetSkill(this.GSC), 0 === this.FSC && (e = this.hBa?.SkillInfo?.SpecialBuffInCode)?.Num() && (this.FSC = Number(e.Get(0)))
+        var i;
+        this.cBe = this.SpecialSkillComponent.Entity.GetComponent(45), this.hBa = this.cBe?.GetSkill(this.GSC), 0 === this.FSC && (i = this.hBa?.SkillInfo?.SpecialBuffInCode)?.Num() && (this.FSC = Number(i.Get(0)))
     }
-    DoOnTargetLocked(e, i) {
-        e.Entity.GetComponent(187).AddBuff(this.FSC, {
+    LockOn() {
+        this.LockOnCircle(this.Distance, this.Znl)
+    }
+    DoOnTargetLocked(i, e) {
+        i.Entity.GetComponent(187).AddBuff(this.FSC, {
             InstigatorId: this.CreatureDataComp.GetCreatureDataId(),
             Reason: "露帕特殊技能瞄准目标加Buff",
             PreMessageId: this.hBa?.MNc
         })
     }
-    DoOnTargetUnlocked(e, i) {
-        e.Valid && e.Entity.GetComponent(187)?.RemoveBuff(this.FSC, -1, "露帕特殊技能瞄准目标移除Buff", this.hBa?.MNc)
+    DoOnTargetUnlocked(i, e) {
+        i.Valid && i.Entity.GetComponent(187)?.RemoveBuff(this.FSC, -1, "露帕特殊技能瞄准目标移除Buff", this.hBa?.MNc)
     }
 }
 exports.SpecialSkillLuPa = SpecialSkillLuPa;

@@ -32,7 +32,7 @@ class QtaCustomizationContext extends QtaContextBase_1.QtaContextBase {
     OnQtaResponse(t) {
         this.kOC?.OnQtaResponse(t)
     }
-    UpdateTime(t) {
+    OnUpdateTime(t) {
         this.kOC?.OnUpdateTime(t)
     }
     GetProgress() {

@@ -38,7 +38,7 @@ let SceneItemQuickHackComponent = class SceneItemQuickHackComponent extends Enti
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnQuickHackSceneItemStateChange)
         }, this.ZKp = () => {
             var t = ModelManager_1.ModelManager.QuickHackModel;
-            t.IsQuickHacking || t.IsCameraControlling || this.eQp()
+            t.IsQuickHacking || t.IsCameraControlling || this.WYp()
         }, this.TTp = () => {
             this.MTp?.Remove(), this.MTp = TimerSystem_1.GameplayTimerSystem.Next(this.RTp)
         }, this.RTp = () => {
@@ -119,14 +119,19 @@ let SceneItemQuickHackComponent = class SceneItemQuickHackComponent extends Enti
         return !1
     }
     StartHack(t) {
-        this.CheckCanHack(t) && (this.Nap = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnQuickHackSceneItemStateChange), this.qap <= 0 ? (this.jap(t), this.oNp !== IComponent_1.EQuickHackAutoCloseType.OnSkillSelected && this.oNp !== IComponent_1.EQuickHackAutoCloseType.OnUploadComplete || this.nVp()) : (TimerSystem_1.FlowTimeTimerSystem.Delay(() => {
-            this.jap(t), this.JKp && (this.nVp(), this.eQp())
-        }, this.qap), this.oNp === IComponent_1.EQuickHackAutoCloseType.OnSkillSelected ? this.nVp() : this.oNp === IComponent_1.EQuickHackAutoCloseType.OnUploadComplete && this.tQp()))
+        this.CheckCanHack(t) && (this.Nap = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnQuickHackSceneItemStateChange), this.qap <= 0 ? (this.jap(t), this.oNp !== IComponent_1.EQuickHackAutoCloseType.OnSkillSelected && this.oNp !== IComponent_1.EQuickHackAutoCloseType.OnUploadComplete || this.KYp()) : (TimerSystem_1.FlowTimeTimerSystem.Delay(() => {
+            this.jap(t), this.JKp && (this.nVp(), this.WYp())
+        }, this.qap), this.oNp === IComponent_1.EQuickHackAutoCloseType.OnSkillSelected ? this.KYp() : this.oNp === IComponent_1.EQuickHackAutoCloseType.OnUploadComplete && this.QYp()))
     }
-    tQp() {
+    KYp() {
+        this.QYp(), TimerSystem_1.TimerSystem.Next(() => {
+            this.JKp && (this.nVp(), this.WYp())
+        })
+    }
+    QYp() {
         this.JKp || (this.JKp = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuickHackClose, this.ZKp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuickHackCameraControlClose, this.ZKp))
     }
-    eQp() {
+    WYp() {
         this.JKp && (this.JKp = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuickHackClose, this.ZKp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuickHackCameraControlClose, this.ZKp))
     }
     nVp() {

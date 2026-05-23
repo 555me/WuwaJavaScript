@@ -119,7 +119,7 @@ class QuickHackAimTargetSelector extends QuickHackTargetSelector_1.QuickHackTarg
     }
     Im(t) {
         var e;
-        return !!t.IsInit && !((e = (t = t.Entity).GetComponent(0)).GetRemoveState() || (e.IsMonster() ? 2 !== CampUtils_1.CampUtils.GetCampRelationship(e.GetEntityCamp(), 0) || t.GetComponent(17)?.IsDead() : !e.IsSceneItem() || !t.GetComponent(366) || !t.GetComponent(217)))
+        return !!t.IsInit && !(e = (t = t.Entity).GetComponent(0)).GetRemoveState() && !(!t.Active || (e.IsMonster() ? t.GetComponent(220)?.HasTag(1659230325) || 2 !== CampUtils_1.CampUtils.GetCampRelationship(e.GetEntityCamp(), 0) || t.GetComponent(17)?.IsDead() : !e.IsSceneItem() || !t.GetComponent(366) || !t.GetComponent(217)))
     }
     HIp(t) {
         var t = t.Entity,

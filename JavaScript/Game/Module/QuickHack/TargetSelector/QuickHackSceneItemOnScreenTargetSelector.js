@@ -8,7 +8,7 @@ class QuickHackSceneItemOnScreenTargetSelector extends QuickHackBaseOnScreenTarg
         this.EntityTypeQuery = 15, this.TargetHackType = 1
     }
     CheckEntityValid(e) {
-        return !(!e.IsInit || (e = e.Entity).GetComponent(0).GetRemoveState() || !e.GetComponent(366) || !e.GetComponent(217))
+        return !!e.IsInit && !((e = e.Entity).GetComponent(0).GetRemoveState() || !e.Active || !e.GetComponent(366) || !e.GetComponent(217))
     }
     CheckEntityRendered(e) {
         e = e.Entity.GetComponent(217), e.TryRefreshShowActor(), e = e.CurLevelPrefabShowActor;
