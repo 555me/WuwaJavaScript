@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.AnniversarySubActivityDataBase = void 0;
 const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
+    TimeUtil_1 = require("../../../../Common/TimeUtil"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../Manager/ModelManager");
@@ -29,7 +30,7 @@ class AnniversarySubActivityDataBase {
     }
     GetCurrentState() {
         var e = this.GetActivityData();
-        return e ? e.CheckIfClose() ? 3 : e.FinishShowState ? 2 : 1 : 0
+        return e ? e.CheckIfClose() ? 3 : e.FinishShowState ? 2 : 1 : TimeUtil_1.TimeUtil.GetServerTime() > this.UnlockTime ? 3 : 0
     }
     FirstClickOpenView() {
         ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(this.ActivityId)
