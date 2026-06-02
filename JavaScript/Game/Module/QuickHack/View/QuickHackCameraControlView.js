@@ -32,10 +32,10 @@ class QuickHackCameraControlView extends UiTickViewBase_1.UiTickViewBase {
         }, this.bdp = () => {
             this.$pt.StopSequenceByKey("Switch", !1, !1), this.MYp = !0, this.$pt.PlaySequencePurely("Switch");
             var e = ModelManager_1.ModelManager.QuickHackModel,
-                t = (this.Rdp?.SelectGridProxy(e.CurrentCameraControlIndex), this.GetSlider(4));
-            t.SetMinValue(e.CameraControlMinFov, !1, !1), t.SetMaxValue(e.CameraControlMaxFov, !1, !1), t.SetValue(e.CameraControlDefaultFov, !1)
+                t = e.CameraControlPbDataIdList;
+            t && (this.Rdp?.RefreshByData(t), this.Rdp?.SelectGridProxy(e.CurrentCameraControlIndex)), this.nzp(), this.szp(!0)
         }, this._cr = e => {
-            "Switch" === e && this.MYp && (this.MYp = !1, ModelManager_1.ModelManager.QuickHackModel.CameraControlAutoOpenQuickHack) && this.Jnp()
+            "Switch" === e && this.MYp && (this.MYp = !1, ModelManager_1.ModelManager.QuickHackModel.CameraControlAutoOpenQuickHack) && this.RYp()
         }, this.OnShowMouseCursor = e => {
             this.TYp()
         }, this.TYp = () => {
@@ -57,7 +57,7 @@ class QuickHackCameraControlView extends UiTickViewBase_1.UiTickViewBase {
                 RoleSkinData: void 0
             })
         }, this.Jnp = () => {
-            this.RYp()
+            this.IsShow && this.RYp()
         }, this.lPe = () => {
             ModelManager_1.ModelManager.QuickHackModel.IsQuickHacking || QuickHackController_1.QuickHackController.CloseQuickHackCameraControl()
         }, this.zyp = () => {
@@ -103,20 +103,17 @@ class QuickHackCameraControlView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.lqe.SetTitle(""), this.lqe.SetHelpBtnActive(!0), this.lqe.SetCloseCallBack(this.lPe)
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.lqe.SetTitle(""), this.lqe.SetHelpBtnActive(!1), this.lqe.SetCloseCallBack(this.lPe)
     }
     OnStart() {
         this.Xyp = CommonParamById_1.configCommonParamById.GetFloatConfig("CommonCameraZoomSpeed") ?? 1, this.Rdp = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8), this.Ldp, this.GetItem(9).GetOwner()), this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), this.$pt.BindOnEndSequenceEvent(this._cr)
     }
     OnBeforeShow() {
-        var e, t = ModelManager_1.ModelManager.QuickHackModel,
-            i = (this.Rdp && (i = t.CameraControlPbDataIdList, e = t.CurrentCameraControlIndex, i) && (this.Rdp.RefreshByData(i), this.Rdp.SelectGridProxy(e)), this.TYp(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShowMouseCursor, this.OnShowMouseCursor), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.TYp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuickHackCameraControlChange, this.bdp), UiProhibitFightInputCenter_1.UiProhibitFightInputCenter.RegisterExtraRefreshData(this.Info.Name, this), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), this.GetSlider(4));
-        i.OnValueChangeCb.Bind(this.CHs), i.SetMinValue(t.CameraControlMinFov, !1, !1), i.SetMaxValue(t.CameraControlMaxFov, !1, !1), i.SetValue(t.CameraControlDefaultFov, !1)
+        var e, t, i = ModelManager_1.ModelManager.QuickHackModel;
+        this.Rdp && (t = void 0 !== (e = i.CameraControlPbDataIdList) ? e.length : -1, i = i.CurrentCameraControlIndex, e && (this.Rdp.RefreshByData(e), this.Rdp.SelectGridProxy(i)), 2 <= t) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "QuickHack_MultiCamera"), this.TYp(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShowMouseCursor, this.OnShowMouseCursor), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.TYp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuickHackCameraControlChange, this.bdp), UiProhibitFightInputCenter_1.UiProhibitFightInputCenter.RegisterExtraRefreshData(this.Info.Name, this), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), this.GetSlider(4).OnValueChangeCb.Bind(this.CHs), this.nzp()
     }
     async OnPlayingStartSequenceAsync() {
-        QuickHackController_1.QuickHackController.ChangeCameraByCurrentPbDataId();
-        var e = ModelManager_1.ModelManager.CameraModel.CameraRotator;
-        this.LYp(e.Pitch), this.wYp(e.Yaw), await super.OnPlayingStartSequenceAsync()
+        QuickHackController_1.QuickHackController.ChangeCameraByCurrentPbDataId(), this.szp(!0), await super.OnPlayingStartSequenceAsync()
     }
     OnAfterShow() {
         var e = this.GetButton(3),
@@ -124,28 +121,43 @@ class QuickHackCameraControlView extends UiTickViewBase_1.UiTickViewBase {
         e.OnPointDownCallBack.Bind(this.tSp), e.OnPointUpCallBack.Bind(this.rSp), e.OnPointCancelCallBack.Bind(this.rSp), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.WheelAxis, this.cci), ModelManager_1.ModelManager.QuickHackModel.CameraControlAutoOpenQuickHack && this.RYp()
     }
     OnTick() {
-        var e = ModelManager_1.ModelManager.CameraModel.CameraRotator,
-            t = e.Pitch,
-            t = (t !== this.EYp && (this.LYp(t), this.EYp = t), e.Yaw);
-        t !== this.IYp && (this.wYp(t), this.IYp = t)
+        this.szp()
+    }
+    szp(e = !1) {
+        var t = ModelManager_1.ModelManager.CameraModel.CameraRotator,
+            i = t.Pitch,
+            i = (!e && i === this.EYp || (this.LYp(i), this.EYp = i), t.Yaw);
+        !e && i === this.IYp || (this.wYp(i), this.IYp = i)
     }
     LYp(e) {
-        this.GetText(0).SetText(e.toFixed(0));
         var t = ModelManager_1.ModelManager.QuickHackModel,
-            e = MathUtils_1.MathUtils.RangeClamp(e, t.CameraControlPitchMin, t.CameraControlPitchMax, CAMERA_PITCH_SLIDER_OFFSET, 1 - CAMERA_PITCH_SLIDER_OFFSET);
-        this.GetSlider(14).SetValue(e, !1)
+            e = MathUtils_1.MathUtils.WrapAngle(e - t.CameraControlDefaultPitch);
+        let i = .5;
+        var r = t.CameraControlPitchMin,
+            t = t.CameraControlPitchMax;
+        1e-4 < Math.abs(r - t) && (i = MathUtils_1.MathUtils.RangeClamp(e, r, t, CAMERA_PITCH_SLIDER_OFFSET, 1 - CAMERA_PITCH_SLIDER_OFFSET)), this.GetText(0).SetText(Math.round(e).toString()), this.GetSlider(14).SetValue(i, !1)
     }
     wYp(e) {
-        this.GetText(1).SetText(e.toFixed(0));
         var t = ModelManager_1.ModelManager.QuickHackModel,
-            e = MathUtils_1.MathUtils.RangeClamp(e, t.CameraControlYawMin, t.CameraControlYawMax, CAMERA_YAW_SLIDER_OFFSET, 1 - CAMERA_YAW_SLIDER_OFFSET);
-        this.GetSlider(13).SetValue(e, !1)
+            e = MathUtils_1.MathUtils.WrapAngle(e - t.CameraControlDefaultYaw);
+        let i = .5;
+        var r = t.CameraControlYawMin,
+            t = t.CameraControlYawMax;
+        1e-4 < Math.abs(r - t) && (i = MathUtils_1.MathUtils.RangeClamp(e, r, t, CAMERA_YAW_SLIDER_OFFSET, 1 - CAMERA_YAW_SLIDER_OFFSET)), this.GetText(1).SetText(Math.round(e).toString()), this.GetSlider(13).SetValue(i, !1)
     }
     OnBeforeDestroy() {
         this.$pt?.Clear(), this.$pt = void 0, QuickHackController_1.QuickHackController.CloseQuickHackCameraControl()
     }
     OnAfterHide() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnShowMouseCursor, this.OnShowMouseCursor), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.TYp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuickHackCameraControlChange, this.bdp), UiProhibitFightInputCenter_1.UiProhibitFightInputCenter.UnRegisterExtraRefreshData(this.Info.Name), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), this.GetSlider(4).OnValueChangeCb.Unbind(), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.WheelAxis, this.cci)
+    }
+    nzp() {
+        var e = this.GetSlider(4),
+            t = ModelManager_1.ModelManager.QuickHackModel,
+            i = t.CameraControlMinFov,
+            r = t.CameraControlMaxFov,
+            t = MathUtils_1.MathUtils.RangeClamp(t.CameraControlDefaultFov, i, r, r, i);
+        e.SetMinValue(i, !1, !1), e.SetMaxValue(r, !1, !1), e.SetValue(t, !1)
     }
     CheckCondition() {
         return !InputManager_1.InputManager.IsShowMouseCursor() || !Info_1.Info.IsInKeyBoard()

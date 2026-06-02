@@ -37,10 +37,10 @@ class LauncherSdk {
 }(exports.LauncherSdk = LauncherSdk).Sff = void 0;
 class LauncherSdkBase {
     constructor() {
-        this.eAf = !1, this.CacheLoginData = void 0, this.Mff = void 0, this.LauncherTraceId = "", this.HuC = !1
+        this.eAf = !1, this.CacheLoginData = void 0, this.Mff = void 0, this.LauncherTraceId = "", this.OmC = !1
     }
     Init() {
-        LauncherLog_1.LauncherLog.Info("LauncherSdkBase Init"), (0, exports.canUseSdk)() && (this.Eff(), this.tAf(), this.g7f(), this.k_g(), this.$pg()), this.HuC = LauncherSdk.IsGlobalSdk()
+        LauncherLog_1.LauncherLog.Info("LauncherSdkBase Init"), (0, exports.canUseSdk)() && (this.Eff(), this.tAf(), this.g7f(), this.k_g(), this.$pg()), this.OmC = LauncherSdk.IsGlobalSdk()
     }
     umr() {
         var e = UE.BlueprintPathsLibrary.ProjectContentDir() + "/Aki/Cursor/CursorNor.png";
@@ -169,7 +169,7 @@ class LauncherSdkBase {
         (0, exports.canUseSdk)() && ue_1.KuroSDKManager.LogMarketingEvent(e.GetReportString())
     }
     AdditionReportForSdk(e, r) {
-        Platform_1.Platform.IsMacPlatform() || (this.ReportChannelEvent(e), this.HuC && this.ReportMarketingEvent(r))
+        Platform_1.Platform.IsMacPlatform() || (this.ReportChannelEvent(e), this.OmC && this.ReportMarketingEvent(r))
     }
 }
 class LauncherSdkCloud extends(exports.LauncherSdkBase = LauncherSdkBase) {

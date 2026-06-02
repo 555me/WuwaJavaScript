@@ -250,35 +250,50 @@ class UrlPrefixDownload {
         };
         return s
     }
-    async ISr(e, o, t, r = 0, i = 0) {
-        if (e.length <= 0) return LauncherLog_1.LauncherLog.Error("使用前缀列表下载文件列表出错，传入的前缀数组为空", ["prefixCount", e.length], ["prefixIndex", r], ["fileCount", o.length], ["fileIndex", i], ["tryCount", t]), {
+    async ISr(r, i, n, e = 0, o = 0) {
+        if (r.length <= 0) return LauncherLog_1.LauncherLog.Error("使用前缀列表下载文件列表出错，传入的前缀数组为空", ["prefixCount", r.length], ["prefixIndex", e], ["fileCount", i.length], ["fileIndex", o], ["tryCount", n]), {
             Success: !1,
             DownloadState: DownloadDefine_1.EDownloadState.None,
             HttpCode: 0
         };
-        let n = 0 <= r ? r : 0,
-            a = 0 <= i ? i : 0;
-        if (n >= e.length) return LauncherLog_1.LauncherLog.Info("使用前缀列表下载文件列表失败，前缀轮询已超出数组长度", ["prefixCount", e.length], ["prefixIndex", n], ["fileCount", o.length], ["fileIndex", a], ["tryCount", t]), {
+        var a = 0 <= e ? e : 0,
+            e = 0 <= o ? o : 0;
+        if (a >= r.length) return LauncherLog_1.LauncherLog.Info("使用前缀列表下载文件列表失败，前缀轮询已超出数组长度", ["prefixCount", r.length], ["prefixIndex", a], ["fileCount", i.length], ["fileIndex", e], ["tryCount", n]), {
             Success: !1,
             DownloadState: DownloadDefine_1.EDownloadState.None,
             HttpCode: 0
         };
-        let l = !1,
-            d = DownloadDefine_1.EDownloadState.None,
-            f = 0;
-        for (var c = e.length; n < c; n++) {
-            var s = e[n],
-                u = (LauncherLog_1.LauncherLog.Info("开始使用前缀列表下载文件列表", ["prefixCount", e.length], ["prefixIndex", n], ["prefix", s], ["fileCount", o.length], ["fileIndex", a], ["tryCount", t]), await this.TSr(s, n, o, a, t));
-            if (a = u.FileIndex, u.Complete) {
-                LauncherLog_1.LauncherLog.Info("使用前缀列表下载文件列表成功", ["prefixCount", e.length], ["prefixIndex", n], ["prefix", s], ["fileCount", o.length], ["fileIndex", u.FileIndex]), l = !0;
-                break
+        let l = DownloadDefine_1.EDownloadState.None,
+            d = 0;
+        var f = r.length,
+            c = i.length;
+        for (let t = e; t < c; t++) {
+            var s = i[t];
+            let o = !1;
+            for (let e = a; e < f; e++) {
+                var u = r[e],
+                    _ = (LauncherLog_1.LauncherLog.Info("开始使用前缀下载单个文件", ["prefixCount", r.length], ["prefixIndex", e], ["prefix", u], ["fileCount", i.length], ["fileIndex", t], ["fileName", s.FileName], ["tryCount", n]), await this.LSr(u, e, s, n, -1, !1));
+                if (_.Complete) {
+                    LauncherLog_1.LauncherLog.Info("使用前缀下载单个文件成功", ["prefixIndex", e], ["prefix", u], ["fileIndex", t], ["fileName", s.FileName]), o = !0;
+                    break
+                }
+                if (l = _.DownloadState, d = _.HttpCode, _.DownloadState === DownloadDefine_1.EDownloadState.DownloadCanceled) return {
+                    Success: !1,
+                    DownloadState: l,
+                    HttpCode: d
+                };
+                LauncherLog_1.LauncherLog.Info("使用前缀下载单个文件失败，尝试下一个前缀", ["prefixIndex", e + 1], ["prefix", e + 1 >= f ? "" : r[e + 1]], ["fileIndex", t], ["fileName", s.FileName], ["tryCount", n])
             }
-            d = u.DownloadState, f = u.HttpCode, LauncherLog_1.LauncherLog.Info("使用前缀列表下载文件列表失败，使用下一个前缀下载", ["prefixCount", e.length], ["prefixIndex", n + 1], ["prefix", s], ["fileCount", o.length], ["fileIndex", u.FileIndex], ["tryCount", t])
+            if (!o) return LauncherLog_1.LauncherLog.Error("所有前缀均无法下载该文件", ["fileIndex", t], ["fileName", s.FileName], ["prefixCount", r.length]), {
+                Success: !1,
+                DownloadState: l,
+                HttpCode: d
+            }
         }
         return {
-            Success: l,
-            DownloadState: d,
-            HttpCode: f
+            Success: !0,
+            DownloadState: DownloadDefine_1.EDownloadState.Success,
+            HttpCode: 0
         }
     }
     async TSr(e, o, t, r, i, n = -1, a = !1, l = bigIntZero) {
@@ -400,7 +415,7 @@ class UrlPrefixDownload {
         };
         return h
     }
-    async DSr(L, S, e, w, P) {
+    async DSr(S, L, e, w, P) {
         return new Promise(_ => {
             const p = new Date,
                 h = (e, o, t) => {
@@ -420,17 +435,17 @@ class UrlPrefixDownload {
                         f = Number(d / 1024n),
                         t = .001 * (t.getTime() - p.getTime()),
                         c = new HotPatchLogReport_1.HotPatchLog,
-                        s = (c.s_url_prefix = L, c.s_file_name = w.FileName, c.s_step_id = "end_download_file", c.i_download_state = e.toString(), UE.KuroLauncherLibrary.GetNetworkConnectionType()),
+                        s = (c.s_url_prefix = S, c.s_file_name = w.FileName, c.s_step_id = "end_download_file", c.i_download_state = e.toString(), UE.KuroLauncherLibrary.GetNetworkConnectionType()),
                         u = {
-                            urlPriority: S,
+                            urlPriority: L,
                             isEvalute: i,
                             httpCode: o,
                             network: "" + NetworkDefine_1.ENetworkType[s],
                             end: "down end."
                         },
                         u = (c.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(u), c.s_download_speed = (f / t).toFixed(3) + "KB/s", HotPatchLogReport_1.HotPatchLogReport.Report(c), new HotPatchLogReport_1.HotPatchLog),
-                        c = (u.s_step_id = "hp_download_info", u.i_download_size = 0n < d ? f : 0, u.f_download_spend = t, u.s_url_prefix = L, u.s_file_name = w.FileName, {
-                            urlPriority: S,
+                        c = (u.s_step_id = "hp_download_info", u.i_download_size = 0n < d ? f : 0, u.f_download_spend = t, u.s_url_prefix = S, u.s_file_name = w.FileName, {
+                            urlPriority: L,
                             isBgDownload: !1,
                             isEvalute: i,
                             httpCode: o,
@@ -449,12 +464,12 @@ class UrlPrefixDownload {
             var e = w.SavePath.substr(0, w.SavePath.lastIndexOf("/")),
                 o = UE.BlueprintPathsLibrary.DirectoryExists(e),
                 e = (o || UE.KuroLauncherLibrary.MakeDirectory(e), o && w.Size === bigIntZero && UE.BlueprintPathsLibrary.FileExists(w.SavePath + exports.DOWNLOAD_SUFFIX) && (LauncherLog_1.LauncherLog.Info("未知文件大小的，删除之前下载的临时文件"), UE.KuroLauncherLibrary.DeleteFile(w.SavePath + exports.DOWNLOAD_SUFFIX)), new HotPatchLogReport_1.HotPatchLog),
-                o = (e.s_url_prefix = L, e.s_step_id = "start_download_file", e.s_file_name = w.FileName, UE.KuroLauncherLibrary.GetNetworkConnectionType()),
+                o = (e.s_url_prefix = S, e.s_step_id = "start_download_file", e.s_file_name = w.FileName, UE.KuroLauncherLibrary.GetNetworkConnectionType()),
                 o = {
                     network: "" + NetworkDefine_1.ENetworkType[o]
                 },
-                o = (e.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(o), HotPatchLogReport_1.HotPatchLogReport.Report(e), L + w.Url);
-            LauncherLog_1.LauncherLog.Info("开始下载", ["url", o], ["savePath", w.SavePath]), this.MSr.SetProgressCallback((0, puerts_1.toManualReleaseDelegate)(h)), this.MSr.SetCompleteCallback((0, puerts_1.toManualReleaseDelegate)(x)), this.MSr.Start(L + w.Url, w.SavePath, exports.DOWNLOAD_SUFFIX, w.Size, P, !1, w.bUseDownloadCache, w.HashString, TIME_OUT, BaseConfigController_1.BaseConfigController.IsUseNewHttpTimer())
+                o = (e.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(o), HotPatchLogReport_1.HotPatchLogReport.Report(e), S + w.Url);
+            LauncherLog_1.LauncherLog.Info("开始下载", ["url", o], ["savePath", w.SavePath]), this.MSr.SetProgressCallback((0, puerts_1.toManualReleaseDelegate)(h)), this.MSr.SetCompleteCallback((0, puerts_1.toManualReleaseDelegate)(x)), this.MSr.Start(S + w.Url, w.SavePath, exports.DOWNLOAD_SUFFIX, w.Size, P, !1, w.bUseDownloadCache, w.HashString, TIME_OUT, BaseConfigController_1.BaseConfigController.IsUseNewHttpTimer())
         })
     }
 }

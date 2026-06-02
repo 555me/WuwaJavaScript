@@ -111,6 +111,7 @@ class BattleUiRoleData {
     [-1602588323, 1],
     [-1785184580, 3],
     [-1976301727, 4],
-    [-106828648, 5]
+    [-106828648, 5],
+    [-1046853507, 6]
 ]);
 //# sourceMappingURL=BattleUiRoleData.js.map

@@ -223,7 +223,7 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
             t.UpdateFloroRanchSubDungeonHistoryData(e.G9u)
     }
 }, FloroRanchController.MVu = e => {}, FloroRanchController.qdi = (e, o) => {
-    var t = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData();
+    var t = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(void 0, !1);
     t && (t.GetFloroRanchParamConfig().MilestoneItemId === e && t.UpdateFloroRanchMilestoneItemCount(), t.GetFloroRanchParamConfig().TechPointItem === e) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FloroRanchDataRedDot)
 };
 //# sourceMappingURL=FloroRanchController.js.map

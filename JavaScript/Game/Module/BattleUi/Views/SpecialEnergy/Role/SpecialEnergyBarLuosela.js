@@ -91,7 +91,7 @@ class SpecialEnergyBarLuosela extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [];
-        for (let t = 0; t < 11; ++t) this.ComponentRegisterInfos.push([t, UE.UIItem])
+        for (let t = 0; t < 12; ++t) this.ComponentRegisterInfos.push([t, UE.UIItem])
     }
     async OnBeforeStartAsync() {
         var e = [];
@@ -111,7 +111,7 @@ class SpecialEnergyBarLuosela extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     }
     OnStart() {
         super.OnStart(), this.wZt.push(this.Config), this.wZt.push(ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(BTN_CONFIG));
-        for (let t = 7; t <= 10; ++t) this.InitTweenAnim(t);
+        for (let t = 7; t <= 11; ++t) this.InitTweenAnim(t);
         var t = this.TagComponent?.HasTag(293749884);
         this.Owt(t ? 1 : 0)
     }
@@ -128,11 +128,8 @@ class SpecialEnergyBarLuosela extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
         1 <= this.PercentMachine.GetCurPercent() ? s = 2 : .66 < this.PercentMachine.GetCurPercent() ? s = 1 : .33 < this.PercentMachine.GetCurPercent() && (s = 0);
         for (let t = 0; t < this.Aip.length; t++) this.Aip[t].SetVisible(t <= s);
         this.$Hf?.SetSlotPoint(s);
-        var i = Math.max(s, 0);
-        if (1 < Math.abs(this.OAl - i))
-            for (let t = this.OAl; t <= i; this.OAl < i ? ++t : --t) this.PlayTweenAnim(t + 7);
-        else this.OAl < s ? this.PlayTweenAnim(i + 7) : this.OAl > s && (-1 === s ? this.PlayTweenAnim(10) : this.PlayTweenAnim(i + 7));
-        this.OAl = s
+        var t = Math.max(s, 0);
+        1 < Math.abs(this.OAl - t) ? this.PlayTweenAnim(11) : this.OAl < s ? this.PlayTweenAnim(t + 7) : this.OAl > s && (-1 === s ? this.PlayTweenAnim(10) : this.PlayTweenAnim(t + 7)), this.OAl = s
     }
     Tick(t) {
         super.Tick(t), this.$Hf?.Tick(t)

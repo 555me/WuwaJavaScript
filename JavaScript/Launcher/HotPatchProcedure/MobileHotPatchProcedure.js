@@ -206,7 +206,7 @@ class MobileHotPatchProcedure extends BaseHotPatchProcedure_1.BaseHotPatchProced
                 r(t, e)
             }), t.AllCompleteDelegate.Add((t, e) => {
                 o([t, e])
-            }), a ? (LauncherLog_1.LauncherLog.Info("-----\x3e> ts continue bg download."), t.Continue()) : (LauncherLog_1.LauncherLog.Info("-----\x3e> ts start bg download."), t.Start(".download", e, i, 3, 3, BaseConfigController_1.BaseConfigController.IsUseNewHttpApi()))
+            }), a ? (LauncherLog_1.LauncherLog.Info("-----\x3e> ts continue bg download."), t.Continue(this.oyr)) : (LauncherLog_1.LauncherLog.Info("-----\x3e> ts start bg download."), t.Start(".download", e, i, 3, 3, BaseConfigController_1.BaseConfigController.IsUseNewHttpApi(), this.oyr))
         })
     }
 }

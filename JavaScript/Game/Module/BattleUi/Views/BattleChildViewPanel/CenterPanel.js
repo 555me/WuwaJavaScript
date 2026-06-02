@@ -141,8 +141,7 @@ class CenterPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         this.H7m = await this.NewStaticChildViewAsync(t.GetOwner(), AutoPilotTrackedMarksView_1.AutoPilotTrackedMarksView)
     }
     async i3p() {
-        var t = this.GetItem(0);
-        this.t3p = await this.NewStaticChildViewAsync(t.GetOwner(), QuickHackMarksView_1.QuickHackMarksView)
+        this.t3p = await this.NewStaticChildViewAsync(this.RootItem.GetOwner(), QuickHackMarksView_1.QuickHackMarksView)
     }
     async XJe() {
         var t;

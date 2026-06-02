@@ -12,11 +12,11 @@ const UE = require("ue"),
     RecorderBlueprintFunctionLibrary_1 = require("../../../../../../../Recorder/RecorderBlueprintFunctionLibrary");
 class GameplayCueBeamCommonItem {
     constructor(t, e) {
-        this.OQt = t, this.Path = e, this.a$o = void 0, this.h$o = 0, this.dce = !1, this.CurrentPoints = void 0
+        this.OQt = t, this.Path = e, this.a$o = void 0, this.h$o = 0, this.dce = !1, this.CurrentPoints = void 0, this.azp = void 0
     }
-    static Spawn(t, e) {
+    static Spawn(t, e, r) {
         t = new this(t, e);
-        return t.dce = !0, t.a$o = t.l$o(), t
+        return t.dce = !0, t.azp = r, t.a$o = t.l$o(), t
     }
     Tick(e, t) {
         this.CurrentPoints = e, this.a$o.GetOwner().D_K2_SetActorLocation(this.OQt.D_K2_GetActorLocation(), !1, void 0, !0);
@@ -35,7 +35,7 @@ class GameplayCueBeamCommonItem {
             i = (GlobalData_1.GlobalData.IsPlayInEditor && r.SetActorLabel(this.OQt.GetActorLabel() + ":" + GameplayCueBeamCommonItem.name), r.AddComponentByClass(UE.SplineComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1));
         return i.ClearSplinePoints(), ResourceSystem_1.ResourceSystem.LoadAsync(this.Path, UE.NiagaraSystem, t => {
             var e;
-            this.dce && t?.IsValid() && r?.IsValid() && ((e = r.AddComponentByClass(UE.NiagaraComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1)).SetAsset(t), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetNiagaraSplineComponent(e, "NewSpline", i), RecorderBlueprintFunctionLibrary_1.default.Recording) && RecorderBlueprintFunctionLibrary_1.default.StartRecordGameplayCueHook(r, this)
+            this.dce && t?.IsValid() && r?.IsValid() && ((e = r.AddComponentByClass(UE.NiagaraComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1)).SetAsset(t), this.azp?.(e), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetNiagaraSplineComponent(e, "NewSpline", i), RecorderBlueprintFunctionLibrary_1.default.Recording) && RecorderBlueprintFunctionLibrary_1.default.StartRecordGameplayCueHook(r, this)
         }), i
     }
     _$o(e) {

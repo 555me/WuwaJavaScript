@@ -31,7 +31,8 @@ class BossStatePanel extends BattleChildViewPanel_1.BattleChildViewPanel {
             var i, s;
             e?.Valid && (i = e.Id, this.snC.has(i)) && (this.snC.delete(i), this.anC.delete(i), -1 < (s = this.hnC.indexOf(i)) && this.hnC.splice(s, 1), EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, e, EventDefine_1.EEventName.RemoveEntity, this.zpe), i === this.jvh) && this.IsTargetExist() && (this.qrt(!1), this.lnC())
         }, this.AQe = (t, e, i, s) => {
-            this.jvh !== t && !this._nC(this.jvh, t) || 2 !== e.CueType && 14 !== e.CueType || this.Art?.ChangeBuff(e, i, s, t)
+            var n;
+            this.jvh !== t && !this._nC(this.jvh, t) || 2 !== (n = e.CueType) && 14 !== n && 37 !== n || this.Art?.ChangeBuff(e, i, s, t)
         }, this.Nrt = t => {
             var e;
             ModelManager_1.ModelManager.BattleUiModel.UpdateBossStateArea(1, t.IsVisible), t.IsVisible ? this.Prt ? (this.Prt.Refresh(t), this.Prt.IsShowOrShowing || this.Prt.Show()) : (this.Prt = new MergeMonsterHeadStateView_1.MergeMonsterHeadStateView, this.Prt.Refresh(t), t = this.GetItem(0), e = BattleUiControl_1.BattleUiControl.Pool.GetSrcActor(this.Prt.GetResourceId()), e = LguiUtil_1.LguiUtil.DuplicateActor(e, t), this.Prt.NewByRootActorAsync(e).finally(() => {

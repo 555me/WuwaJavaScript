@@ -313,7 +313,7 @@ let CharacterUnifiedStateComponent = CharacterUnifiedStateComponent_1 = class Ch
         return !(e = t ? this.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Walk : this.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Run) || !!this.o4o?.CanWalkPress && (this.MarkWalkOrRun(t) && this.i2r(t), !0)
     }
     MarkWalkOrRun(t, e = !0, i) {
-        return t === this.Okr || this.rFd || this.TagComponent?.HasTag(-1935101187) || (this.rFd = i ?? this.rFd, i = this.Okr, this.Okr = t, !e || this.TagComponent?.HasTag(-1623972019) ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeWalkOrRun, i, t, !1) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeWalkOrRun, i, t, !0)), !1
+        return !1 === i && (this.rFd = !1), t === this.Okr || this.rFd || this.TagComponent?.HasTag(-1935101187) || (this.rFd = i ?? this.rFd, i = this.Okr, this.Okr = t, !e || this.TagComponent?.HasTag(-1623972019) ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeWalkOrRun, i, t, !1) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeWalkOrRun, i, t, !0)), !1
     }
     i2r(t) {
         this.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && (t ? this.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Walk) : this.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Run))

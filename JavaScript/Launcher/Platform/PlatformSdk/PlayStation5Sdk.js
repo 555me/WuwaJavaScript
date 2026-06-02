@@ -31,7 +31,7 @@ class AuthCodeData {
 exports.AuthCodeData = AuthCodeData;
 class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
     constructor() {
-        super(...arguments), this.Vwa = void 0, this.hba = void 0, this.CFa = void 0, this.V3a = !1, this.Yza = new Map, this.zza = 0, this.Vrh = new Map, this.Hrh = new Map, this.jrh = new Map, this.wsh = "", this.Rqe = void 0, this.Rsl = new Map, this.Asl = 0, this.xsl = 0, this.FSr = "", this.Psl = 50, this.wsl = "", this.Bsl = new Array, this.uSl = !1, this.Szl = "", this.Mzl = "", this.gFa = void 0, this.pFa = 0, this.r8C = 20, this.o8C = 0
+        super(...arguments), this.Vwa = void 0, this.hba = void 0, this.CFa = void 0, this.V3a = !1, this.Yza = new Map, this.zza = 0, this.Vrh = new Map, this.Hrh = new Map, this.jrh = new Map, this.wsh = "", this.Rqe = void 0, this.Rsl = new Map, this.Asl = 0, this.xsl = 0, this.FSr = "", this.Psl = 50, this.wsl = "", this.Bsl = new Array, this.uSl = !1, this.Szl = "", this.Mzl = "", this.gFa = void 0, this.pFa = 0, this.FHC = 20, this.NHC = 0
     }
     OnInit() {
         var t, e = this.ZAa("psn:s2s openid id_token:psn.basic_claims");
@@ -285,15 +285,15 @@ class PlayStation5Sdk extends PlatformSdkNew_1.PlatformSdkNew {
     async fFa() {
         return new Promise(e => {
             var t = Date.now();
-            3e4 < t - this.pFa ? (this.pFa = t, t = UE.NewArray(UE.ProductData), this.n8C(0, this.r8C, t, t => {
+            3e4 < t - this.pFa ? (this.pFa = t, t = UE.NewArray(UE.ProductData), this.VHC(0, this.FHC, t, t => {
                 this.gFa = t, e(this.gFa)
             })) : e(this.gFa)
         })
     }
-    n8C(t, e, r, a) {
-        var i = ue_1.KuroStaticPS5Library.GetStoreProductsWithParams(this.o8C, t, e);
+    VHC(t, e, r, a) {
+        var i = ue_1.KuroStaticPS5Library.GetStoreProductsWithParams(this.NHC, t, e);
         for (let t = 0; t < i.Num(); t++) r.Add(i.Get(t));
-        0 === i.Num() || i.Num() < e ? a(r) : this.n8C(t + e, e, r, a)
+        0 === i.Num() || i.Num() < e ? a(r) : this.VHC(t + e, e, r, a)
     }
     async QueryProductInfo(e) {
         var t = new PlatformSdkReportData_1.PlatformReportGetEntitlementLabelList,

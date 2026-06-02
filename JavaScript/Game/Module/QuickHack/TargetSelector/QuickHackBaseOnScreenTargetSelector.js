@@ -37,7 +37,7 @@ class QuickHackBaseOnScreenTargetSelector extends QuickHackTargetSelector_1.Quic
         for (const l of new Set(this.YGC)) this.CheckEntityValid(l) || (this.YGC.delete(l), a = !0);
         this._ae.FromUeVector(h), ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(this._ae, this.SelectRange, this.EntityTypeQuery, this.XGC);
         var o, c, n, d, u = this.jIp;
-        for (const g of this.XGC) this.CheckEntityValid(g) && (d = this.GetEntityLocation(g), n = this.ProjectWorldToScreen(d, this.jma), o = this.jma.SizeSquared(), c = this.CheckEntityRendered(g), (u || c && o < this.ScreenRadiusSquared) && !this.YGC.has(g) && (this.YGC.add(g), a = !0), c) && n && (c = this.jma.X <= 0, this.cz.FromUeVector(d), this.cz.SubtractionEqual(this._ae), n = this.cz.SizeSquared(), d = i.length, e.set(g.Id, d), i[d] = g, s[d] = c ? -o : o, r[d] = n);
+        for (const g of this.XGC) this.CheckEntityValid(g) && (d = this.GetEntityLocation(g), n = this.ProjectWorldToScreen(d, this.jma), o = this.jma.SizeSquared(), c = this.CheckEntityRendered(g), (u || c && o < this.ScreenRadiusSquared && n) && !this.YGC.has(g) && (this.YGC.add(g), a = !0), c) && n && (c = this.jma.X <= 0, this.cz.FromUeVector(d), this.cz.SubtractionEqual(this._ae), n = this.cz.SizeSquared(), d = i.length, e.set(g.Id, d), i[d] = g, s[d] = c ? -o : o, r[d] = n);
         return this.NIp.HackType = 0 < this.YGC.size ? this.TargetHackType : void 0, a
     }
     GetLockTargetInfo() {

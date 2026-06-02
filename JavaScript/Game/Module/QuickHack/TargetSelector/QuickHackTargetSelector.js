@@ -17,9 +17,9 @@ class QuickHackTargetSelector {
     }
     Clear() {}
     OnExecuteExtraEffect(e) {}
-    ProjectWorldToScreen(e, r, t = QuickHackDefine_1.QUICK_HACK_SCREEN_TARGET_EXTEND_X, a = QuickHackDefine_1.QUICK_HACK_SCREEN_TARGET_EXTEND_Y) {
-        var i = Global_1.Global.CharacterController;
-        return !!i && !(!UE.GameplayStatics.D_ProjectWorldToScreen(i, e, this.mYp) || (i = (0, puerts_1.$unref)(this.mYp), r.Set(i.X, i.Y), i = (e = ModelManager_1.ModelManager.BattleUiModel).ViewportSize, r.X < -t) || r.X > i.X + t || r.Y < -a || r.Y > i.Y + a || (r.MultiplyEqual(e.ScreenPositionScale).AdditionEqual(e.ScreenPositionOffset), r.Y = -r.Y, 0))
+    ProjectWorldToScreen(e, r, t = QuickHackDefine_1.QUICK_HACK_SCREEN_TARGET_EXTEND) {
+        var a, o = Global_1.Global.CharacterController;
+        return !!o && !(!UE.GameplayStatics.D_ProjectWorldToScreen(o, e, this.mYp) || (o = (0, puerts_1.$unref)(this.mYp), r.Set(o.X, o.Y), a = (o = (e = ModelManager_1.ModelManager.BattleUiModel).ViewportSize).X * t, t = o.Y * t, r.X < -a) || r.X > o.X + a || r.Y < -t || r.Y > o.Y + t || (r.MultiplyEqual(e.ScreenPositionScale).AdditionEqual(e.ScreenPositionOffset), r.Y = -r.Y, 0))
     }
 }
 exports.QuickHackTargetSelector = QuickHackTargetSelector;
