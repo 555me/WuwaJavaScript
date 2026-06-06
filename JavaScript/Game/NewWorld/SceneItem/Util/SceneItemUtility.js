@@ -146,13 +146,19 @@ class SceneItemUtility {
     static HandleFlowerPollutionActionByServerNotify(r, n, o) {
         WaitEntityTask_1.WaitEntityTask.Create("SceneItemUtility.HandleFlowerPollutionActionByServerNotify", n, e => {
             var t;
-            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(353)) && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(o === Protocol_1.Aki.Protocol.OzC.Proto_EnterAction ? t.OnEnterPollutionRangeActions : t.OnLeavePollutionRangeActions, LevelGeneralContextDefine_1.EntityContext.Create(e.Id), r.W5n, r.w5n, r.K5n, r.mvs, r.sS_)
+            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(354)) && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(o === Protocol_1.Aki.Protocol.sap.Proto_EnterAction ? t.OnEnterPollutionRangeActions : t.OnLeavePollutionRangeActions, LevelGeneralContextDefine_1.EntityContext.Create(e.Id), r.W5n, r.w5n, r.K5n, r.mvs, r.sS_)
         }, LevelGeneralNetworks_1.WAIT_ENTITY_ERROR_TIME, !0, !0)
     }
     static HandleTargetGearHitPartByServerNotify(r, n, o) {
         WaitEntityTask_1.WaitEntityTask.Create("SceneItemUtility.HandleTargetGearHitPartByServerNotify", n, e => {
             var t;
             e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(153)) && (t = t.GetHitPartActions(o)) && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, LevelGeneralContextDefine_1.EntityContext.Create(e.Id), r.W5n, r.w5n, r.K5n, r.mvs, r.sS_)
+        }, LevelGeneralNetworks_1.WAIT_ENTITY_ERROR_TIME, !0, !0)
+    }
+    static HandleEntityQuickHackSkillActionByServerNotify(r, n, o, i) {
+        WaitEntityTask_1.WaitEntityTask.Create("SceneItemUtility.HandleEntityQuickHackSkillActionByServerNotify", n, e => {
+            var t;
+            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(366)) && (t = t.GetQuickHackActions(o, i)) && (e = LevelGeneralContextDefine_1.EntityContext.Create(e.Id), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, e, r.W5n, r.w5n, r.K5n, r.mvs, r.sS_))
         }, LevelGeneralNetworks_1.WAIT_ENTITY_ERROR_TIME, !0, !0)
     }
 }

@@ -68,7 +68,7 @@ class CommonQteSingleClickView extends CommonQteViewBase_1.CommonQteViewBase {
     }
     RefreshOnBattleUiVisibleChanged() {
         var t;
-        0 === this.fS1?.Source && (t = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(20), this.SetActive(t))
+        this.fS1 && 0 === this.fS1.Source && (t = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(20), this.SetActive(t))
     }
     HQa() {
         this.NQa || (this.NQa = !0, this.IsMobile) || (InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit(this.FQa, this.BOi), Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用QTE绑定Action", ["Action", this.FQa]), this.FQa === InputMappingsDefine_1.actionMappings.幻象1 && InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.通用交互, this.jj_))

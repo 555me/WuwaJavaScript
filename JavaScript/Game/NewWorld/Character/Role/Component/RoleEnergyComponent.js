@@ -22,7 +22,7 @@ let RoleEnergyComponent = class RoleEnergyComponent extends EntityComponent_1.En
         }
     }
     OnStart() {
-        return this.n$t = this.Entity.CheckGetComponent(3), this.$te = this.Entity.CheckGetComponent(186), this.$te.AddListeners(energyAttrIds, this.Qin, "RoleEnergyComponent"), this.Qin(), !0
+        return this.n$t = this.Entity.CheckGetComponent(3), this.$te = this.Entity.CheckGetComponent(185), this.$te.AddListeners(energyAttrIds, this.Qin, "RoleEnergyComponent"), this.Qin(), !0
     }
     OnEnd() {
         return this.$te.RemoveListeners(energyAttrIds, this.Qin), !0

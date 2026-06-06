@@ -11,6 +11,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     PrewarFormationData_1 = require("./Define/PrewarFormationData"),
     InstanceDungeonInfo_1 = require("./InstanceDungeonInfo"),
+    Info_1 = require("../../../Core/Common/Info"),
     MATCHINGTEAMSIZE = 3;
 class InstanceDungeonModel extends ModelBase_1.ModelBase {
     constructor() {
@@ -50,7 +51,7 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase {
     }
     GetMatchTeamOnlineId(t) {
         for (const e of this.R1i.TRs)
-            if (e.W5n === t) return e.Qxa;
+            if (e.W5n === t) return Info_1.Info.IsPs5Platform() ? e.Qxa : e.oTC;
         Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 5, "获取匹配副本队伍队员信息失败", ["队员Id", t])
     }
     GetMatchTeamRoleCfgId(t) {
@@ -131,7 +132,7 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase {
         return t || !1
     }
     Kzs(t, e) {
-        t.SetLevel(e.Ebs), t.SetConfigId(e.Q6n), t.SetSkinId(e.eI_), t.SetMultiSkillBranchId(e.I8C)
+        t.SetLevel(e.Ebs), t.SetConfigId(e.Q6n), t.SetSkinId(e.eI_), t.SetMultiSkillBranchId(e.ajC)
     }
     SetPrewarFormationDataList() {
         this.ClearPrewarData();

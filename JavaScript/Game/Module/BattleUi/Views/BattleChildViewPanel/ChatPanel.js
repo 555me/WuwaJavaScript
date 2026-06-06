@@ -177,7 +177,7 @@ class ChatPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     }
     Dze() {
         var e;
-        this.bze() && (e = ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsInWeeklyRogue() ? "WeeklyRogueInfo" : "RogueInfoView", UiManager_1.UiManager.IsViewShow(e) || UiManager_1.UiManager.OpenView(e))
+        this.bze() && (e = ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsInWeeklyRogue() ? "WeeklyRogueInfo" : "RogueInfoView", UiManager_1.UiManager.IsViewShow(e) || ("RogueInfoView" == e ? ControllerHolder_1.ControllerHolder.RoguelikeController.OpenRogueInfoView() : UiManager_1.UiManager.OpenView(e)))
     }
     Tze() {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiToggleSilentAreaInfoView)

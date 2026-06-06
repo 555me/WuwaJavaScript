@@ -16,10 +16,10 @@ const Log_1 = require("../../../../Core/Common/Log"),
     PhantomInteractModel_1 = require("./PhantomInteractModel");
 class PhantomInteractController extends UiControllerBase_1.UiControllerBase {
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(16336, PhantomInteractController.oMf), Net_1.Net.Register(17725, PhantomInteractController.nMf)
+        Net_1.Net.Register(22103, PhantomInteractController.oMf), Net_1.Net.Register(20034, PhantomInteractController.nMf)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(16336), Net_1.Net.UnRegister(17725)
+        Net_1.Net.UnRegister(22103), Net_1.Net.UnRegister(20034)
     }
     static OpenPhantomVisionSummonView(e, t) {
         var n = ModelManager_1.ModelManager.PhantomInteractModel;
@@ -42,14 +42,14 @@ class PhantomInteractController extends UiControllerBase_1.UiControllerBase {
             var o = t.InteractInfoData.EquippedVisionData[e];
             n.hvf[e] = o.MonsterId
         }
-        Net_1.Net.CallAsync(27822, n)
+        Net_1.Net.CallAsync(16869, n)
     }
     static UpdateEquippedPhantomSkin(e, t) {
         var n = Protocol_1.Aki.Protocol.tvf.create();
         n._vf = [{
             TIs: e,
             Z7n: t
-        }], Net_1.Net.CallAsync(28492, n)
+        }], Net_1.Net.CallAsync(29162, n)
     }
 }(exports.PhantomInteractController = PhantomInteractController).oMf = e => {
     Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, "收到声骸互动全量信息"), ModelManager_1.ModelManager.PhantomInteractModel.InteractInfoData.LoadFromProto(e)

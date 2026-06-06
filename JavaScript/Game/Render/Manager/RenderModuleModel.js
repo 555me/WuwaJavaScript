@@ -29,6 +29,8 @@ class RenderModuleModel extends ModelBase_1.ModelBase {
     constructor() {
         super(...arguments), this.F1r = [], this.V1r = new Map, this.H1r = new Map, this.j1r = void 0, this.W1r = 5, this.K1r = 5, this.Q1r = !1, this.X1r = !1, this.mMd = void 0, this.fMd = 16, this.gMd = -this.fMd, this.CMd = !1, this.$1r = 0, this.Ixd = !1, this.imc = e => {
             !e && this.Ixd && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 36, "退出真时停时仍然开启CharRenderShell的强制Tick"), this.DisableForceTickCharRenderShell("RenderModuleModel OnSetGamePaused"))
+        }, this.nye = () => {
+            RenderDataManager_1.RenderDataManager.Get().SetIsPlayerMale(1 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender())
         }, this.Enl = () => {
             UE.KuroRenderingRuntimeBPPluginBPLibrary.StopSomeWeatherBeforeTeleport(GlobalData_1.GlobalData.World)
         }, this.Inl = () => {
@@ -178,7 +180,7 @@ class RenderModuleModel extends ModelBase_1.ModelBase {
         }
     }
     OnInit() {
-        return this.$1r = 0, this.F1r = [], this.V1r = new Map, this.H1r = new Map, this.j1r = void 0, this.W1r = 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderBattle", 11, "初始化BOSS战渲染模块"), RenderDataManager_1.RenderDataManager.Get(), EffectManagerBusinessProxy_1.EffectManagerBusinessProxy.Get(), SceneInteractionManager_1.SceneInteractionManager.Initialize(), ItemMaterialManager_1.ItemMaterialManager.Initialize(), DebugDrawManager_1.DebugDrawManager.Initialize(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart, this.Enl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, this.Inl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterOrExitUltraSkill, this.Yyn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSequenceCameraStatus, this.BPr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CameraModeChanged, this.cdu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetGamePaused, this.imc), ResourceSystem_1.ResourceSystem.LoadAsync("/Game/Aki/Render/Shaders/PostProcess/DistortionWave/MPC_ForGamePlay.MPC_ForGamePlay", UE.MaterialParameterCollection, e => {
+        return this.$1r = 0, this.F1r = [], this.V1r = new Map, this.H1r = new Map, this.j1r = void 0, this.W1r = 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderBattle", 11, "初始化BOSS战渲染模块"), RenderDataManager_1.RenderDataManager.Get(), EffectManagerBusinessProxy_1.EffectManagerBusinessProxy.Get(), SceneInteractionManager_1.SceneInteractionManager.Initialize(), ItemMaterialManager_1.ItemMaterialManager.Initialize(), DebugDrawManager_1.DebugDrawManager.Initialize(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart, this.Enl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, this.Inl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterOrExitUltraSkill, this.Yyn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSequenceCameraStatus, this.BPr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CameraModeChanged, this.cdu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetGamePaused, this.imc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), ResourceSystem_1.ResourceSystem.LoadAsync("/Game/Aki/Render/Shaders/PostProcess/DistortionWave/MPC_ForGamePlay.MPC_ForGamePlay", UE.MaterialParameterCollection, e => {
             this.mMd = e
         }), !0
     }

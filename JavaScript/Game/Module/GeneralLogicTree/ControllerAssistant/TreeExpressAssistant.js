@@ -76,7 +76,7 @@ class TreeExpressAssistant extends ControllerAssistantBase_1.ControllerAssistant
                     break;
                 case IQuest_1.EQuestScheduleType.EntityHP:
                     var i, s = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a.EntityId);
-                    s && (s = s.Entity.GetComponent(186)) && (i = s.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_Life), s = s.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.l5n), r = Math.floor(i / s * ONE_HUNDRED))
+                    s && (s = s.Entity.GetComponent(185)) && (i = s.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.Proto_Life), s = s.GetCurrentValue(Protocol_1.Aki.Protocol.Vks.l5n), r = Math.floor(i / s * ONE_HUNDRED))
             }
         }
         return r

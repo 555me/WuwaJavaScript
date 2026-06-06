@@ -28,6 +28,7 @@ const UE = require("ue"),
     ConfirmBoxController_1 = require("../../ConfirmBox/ConfirmBoxController"),
     ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine"),
     CdnServerDebugConfig_1 = require("../../Debug/CdnServerDebugConfig"),
+    GachaAccumulateTipsItem_1 = require("../../GachaAccumulate/Views/GachaAccumulateTipsItem"),
     CommonExchangeData_1 = require("../../ItemExchange/View/CommonExchangeData"),
     LogReportDefine_1 = require("../../LogReport/LogReportDefine"),
     RoleController_1 = require("../../RoleUi/RoleController"),
@@ -52,7 +53,10 @@ class OperationParam {
 }
 class GachaMainView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.ljt = new Map, this.Lwl = new Map, this._jt = void 0, this.ujt = void 0, this.cjt = void 0, this.mjt = void 0, this.lqe = void 0, this.djt = void 0, this.Cjt = void 0, this.KOm = void 0, this.gjt = void 0, this.Dvt = !1, this._Ma = 0, this.TDe = void 0, this.fjt = new Queue_1.Queue, this.pjt = !1, this.E5e = e => {
+        super(...arguments), this.zDp = void 0, this.ljt = new Map, this.Lwl = new Map, this._jt = void 0, this.ujt = void 0, this.cjt = void 0, this.mjt = void 0, this.lqe = void 0, this.djt = void 0, this.Cjt = void 0, this.KOm = void 0, this.gjt = void 0, this.Dvt = !1, this._Ma = 0, this.TDe = void 0, this.GNp = void 0, this.fjt = new Queue_1.Queue, this.pjt = !1, this.ONp = () => {
+            var e = this.vjt;
+            e && 0 !== (e = e.GetPoolEndTimeByPoolInfo(this.Mjt)) && (e = e - TimeUtil_1.TimeUtil.GetServerTime(), e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat9(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), "Text_GachaRemainingTime_Text", e.CountDownText))
+        }, this.E5e = e => {
             "ListAni" === e && this.GetUiInturnAnimController(30).Play()
         }, this._Mo = () => {
             var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(68);
@@ -63,8 +67,8 @@ class GachaMainView extends UiTickViewBase_1.UiTickViewBase {
             var e;
             this.vjt ? 0 === this.vjt.UsePoolId ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("SelfGacha_NoDetail_Tips") : (UiManager_1.UiManager.OpenView("GachaPoolDetailView", this.vjt.GetPoolInfo(this.vjt.UsePoolId)), (e = new LogReportDefine_1.OnClickGachaOperationLogEvent).i_gacha_id = this.vjt.Id, e.i_operation_type = 3, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 34, "OnHelpBtnClick CurGachaInfo is null")
         }, this.Sjt = () => {
-            ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopViewWithTab(4, 1);
-            var e = new LogReportDefine_1.OnClickGachaOperationLogEvent;
+            var e = ConfigManager_1.ConfigManager.CommonConfig.GetGachaJumpShopTabId(),
+                e = (ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopViewWithTab(4, e), new LogReportDefine_1.OnClickGachaOperationLogEvent);
             e.i_gacha_id = this.vjt.Id, e.i_operation_type = 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)
         }, this.yjt = () => {
             var e, i, t, a = new LogReportDefine_1.GachaRecordClickLogEvent,
@@ -77,55 +81,50 @@ class GachaMainView extends UiTickViewBase_1.UiTickViewBase {
             if (e) {
                 var e = e.Type,
                     i = this.Mjt.PreviewIdList;
-                switch (e) {
-                    case 1:
-                    case 2:
-                    case 7:
-                    case 4:
-                    case 6:
-                    case 9:
-                        var t = [];
-                        for (const h of i) {
-                            var a = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(h);
-                            t.push(a.TrialId)
-                        }
-                        RoleController_1.RoleController.OpenRoleMainView(1, 0, t);
-                        break;
-                    case 5:
-                    case 3:
-                    case 8:
-                    case 10:
-                        var r = [];
-                        for (const _ of i) {
-                            var o = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(_),
-                                s = new WeaponTrialData_1.WeaponTrialData;
-                            s.SetTrialId(o.TrialId), r.push(s)
-                        }
-                        var n = {
-                            WeaponDataList: r,
-                            SelectedIndex: 0
-                        };
-                        UiManager_1.UiManager.OpenView("WeaponPreviewView", n)
+                if (ConfigManager_1.ConfigManager.GachaConfig.GetGachaRolePreviewTypeList().includes(e)) {
+                    var t = [];
+                    for (const n of i) {
+                        var a = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(n);
+                        t.push(a.TrialId)
+                    }
+                    RoleController_1.RoleController.OpenRoleMainView(1, 0, t)
+                } else if (ConfigManager_1.ConfigManager.GachaConfig.GetGachaWeaponPreviewTypeList().includes(e)) {
+                    var r = [];
+                    for (const h of i) {
+                        var o = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(h),
+                            s = new WeaponTrialData_1.WeaponTrialData;
+                        s.SetTrialId(o.TrialId), r.push(s)
+                    }
+                    e = {
+                        WeaponDataList: r,
+                        SelectedIndex: 0
+                    };
+                    UiManager_1.UiManager.OpenView("WeaponPreviewView", e)
                 }
-                e = new LogReportDefine_1.OnClickGachaOperationLogEvent;
-                e.i_gacha_id = this.vjt.Id, e.i_operation_type = 2, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)
+                i = new LogReportDefine_1.OnClickGachaOperationLogEvent;
+                i.i_gacha_id = this.vjt.Id, i.i_operation_type = 2, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(i)
             }
         }, this.Tjt = () => {
             var e = this.vjt;
             e && (GachaController_1.GachaController.OpenGachaSelectionView(e), this.fjm())
         }, this.RefreshLeftTime = () => {
             var e = this.vjt;
-            e && 0 !== (e = e.GetPoolEndTimeByPoolInfo(this.Mjt)) && ((e = e - TimeUtil_1.TimeUtil.GetServerTime()) <= 0 ? GachaController_1.GachaController.GachaInfoRequest(!1) : (e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), "Text_GachaRemainingTime_Text", e.CountDownText), 0 < (e = e.RemainingTime) && (e = e, this.TDe = TimerSystem_1.RealTimeTimerSystem.Delay(this.RefreshLeftTime, 1e3 * e, void 0, "GachaMainView.RefreshLeftTime", !1))))
+            e && 0 !== (e = e.GetPoolEndTimeByPoolInfo(this.Mjt)) && ((e = e - TimeUtil_1.TimeUtil.GetServerTime()) <= 0 ? GachaController_1.GachaController.GachaInfoRequest(!1) : (e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat9(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), "Text_GachaRemainingTime_Text", e.CountDownText), 0 < (e = e.RemainingTime) && (e = e, this.TDe = TimerSystem_1.RealTimeTimerSystem.Delay(this.RefreshLeftTime, 1e3 * e, void 0, "GachaMainView.RefreshLeftTime", !1))))
         }, this.zHt = () => {
             this.Ljt()
         }, this.Djt = () => {
             var e;
-            this.Rjt ? (e = new OperationParam(1), this.fjt.Push(e)) : (this.Ujt(), this.Ajt().finally(() => {
+            this.Rjt ? (e = new OperationParam(1), this.fjt.Push(e)) : (this.Ujt(), this.Ajt(!1).finally(() => {
                 this.Jft()
             }))
         }, this.Pjt = () => {
             var e, i, t, a, r = this._jt.GetGenericLayout().GetSelectedGridIndex();
             !this.ujt || r < 0 || r >= this.ujt.length || (e = this.ujt[r], i = this._jt?.GetScrollItemByIndex(r), e && i && (t = (a = e.GachaInfo).UsePoolId, a = a.GetPoolInfo(t)) && (e.PoolInfo = a, i.Refresh(e, !0, r), this.Djt(), this.xjt()))
+        }, this.JDp = e => {
+            this.ZDp(!1);
+            var i = this._jt?.GetScrollItemList();
+            if (i)
+                for (const t of i) t.RefreshRedDot()
         }, this.wjt = () => {
             var e = new GachaTagItem_1.GachaTagItem;
             return e.SelectCallback = this.Bjt, e.CanExecuteChange = this.Bpt, e
@@ -170,12 +169,14 @@ class GachaMainView extends UiTickViewBase_1.UiTickViewBase {
             case 2:
             case 7:
             case 9:
+            case 11:
                 await (t = new UpRoleGachaPoolItem_1.UpRoleGachaPoolItem(i)).CreateThenShowByResourceIdAsync("UiItem_RoleUpGachaPool", e);
                 break;
             case 5:
             case 3:
             case 8:
             case 10:
+            case 12:
                 await (t = new UpWeaponGachaPoolItem_1.UpWeaponGachaPoolItem(i)).CreateThenShowByResourceIdAsync("UiItem_WeaponGachaPool", e);
                 break;
             case 6:
@@ -222,10 +223,10 @@ class GachaMainView extends UiTickViewBase_1.UiTickViewBase {
         }
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ItemExChangeResponse, this.Djt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGachaMainView, this.zHt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GachaPoolSelectResponse, this.Pjt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CrossDay, this._Mo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GachaNewNotify, this._Mo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlaySequenceEventByStringParam, this.E5e)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ItemExChangeResponse, this.Djt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGachaMainView, this.zHt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GachaPoolSelectResponse, this.Pjt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CrossDay, this._Mo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GachaNewNotify, this._Mo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlaySequenceEventByStringParam, this.E5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GachaAccumulateRewardClaimed, this.JDp)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ItemExChangeResponse, this.Djt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGachaMainView, this.zHt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GachaPoolSelectResponse, this.Pjt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CrossDay, this._Mo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GachaNewNotify, this._Mo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlaySequenceEventByStringParam, this.E5e)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ItemExChangeResponse, this.Djt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGachaMainView, this.zHt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GachaPoolSelectResponse, this.Pjt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CrossDay, this._Mo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GachaNewNotify, this._Mo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlaySequenceEventByStringParam, this.E5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GachaAccumulateRewardClaimed, this.JDp)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -259,7 +260,8 @@ class GachaMainView extends UiTickViewBase_1.UiTickViewBase {
             [27, UE.UIText],
             [28, UE.UIText],
             [29, UE.UIScrollViewWithScrollbarComponent],
-            [30, UE.UIInturnAnimController]
+            [30, UE.UIInturnAnimController],
+            [31, UE.UIItem]
         ], this.BtnBindInfo = [
             [3, this.dpt],
             [1, this.Sjt],
@@ -267,6 +269,9 @@ class GachaMainView extends UiTickViewBase_1.UiTickViewBase {
             [2, this.Ijt],
             [18, this.Tjt]
         ]
+    }
+    OnStart() {
+        this.GNp = TimerSystem_1.TimerSystem.Forever(this.ONp, 1e3)
     }
     async OnBeforeStartAsync() {
         this.Dvt = !0, this.mjt = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(17), this.qjt), this.djt = new GachaButton_1.GachaButton(GachaDefine_1.GACHA_ONE), this.Cjt = new GachaButton_1.GachaButton(GachaDefine_1.GACHA_TEN), await Promise.all([this.djt.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()), this.Cjt.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())]), this.KOm = new ButtonItem_1.ButtonItem(this.GetItem(23)), this.KOm.SetFunction(this.Tjt), this.cjt = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(14), this.bjt), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.B6e), this._jt = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(8), this.wjt), await this.Vjt(), this._Ma = Time_1.Time.ServerTimeStamp
@@ -278,14 +283,22 @@ class GachaMainView extends UiTickViewBase_1.UiTickViewBase {
     OnTick(e) {
         Time_1.Time.ServerTimeStamp - this._Ma >= 5 * CommonDefine_1.SECOND_PER_MINUTE * CommonDefine_1.MILLIONSECOND_PER_SECOND && (this._Ma = Time_1.Time.ServerTimeStamp, GachaController_1.GachaController.GachaInfoRequest(!1))
     }
-    async Ajt() {
-        UiLayer_1.UiLayer.SetShowMaskLayer("GachaMainViewRefresh", !0), await this.ITt();
-        var e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewInfo(this.Ejt);
-        StringUtils_1.StringUtils.IsBlank(e.SpinePrefabResource) ? await this.Hjt() : await this.Awl(e.SpinePrefabResource), this.jjt(), this.Wjt(), this.Kjt(), UiLayer_1.UiLayer.SetShowMaskLayer("GachaMainViewRefresh", !1)
+    async Ajt(e = !0) {
+        UiLayer_1.UiLayer.SetShowMaskLayer("GachaMainViewRefresh", !0), await this.ITt(), await this.ZDp(e);
+        e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewInfo(this.Ejt);
+        StringUtils_1.StringUtils.IsBlank(e.SpinePrefabResource) ? await this.Hjt() : await this.Awl(e.SpinePrefabResource), this.jjt(), this.Wjt(), this.Kjt(), this.FNp(), UiLayer_1.UiLayer.SetShowMaskLayer("GachaMainViewRefresh", !1)
     }
     async ITt() {
         var e;
         this.vjt && (await this.lqe.SetCurrencyItemList([ConfigManager_1.ConfigManager.GachaConfig.PrimaryCurrency(), ConfigManager_1.ConfigManager.GachaConfig.SecondCurrency(), this.vjt.ItemId]), e = this.lqe.GetCurrencyItemList()) && (e[0]?.SetButtonFunction(this.ffd), e[1]?.SetButtonFunction(this.Ojt), (e = e[2]).SetButtonFunction(this.Njt), e.SetButtonActive(!0))
+    }
+    async ZDp(e = !0) {
+        var i;
+        this.zDp?.SetActive(!1), this.vjt && 0 !== (i = this.vjt.GachaAccumulateId) && (void 0 === this.zDp && (this.zDp = new GachaAccumulateTipsItem_1.GachaAccumulateTipsItem, await this.zDp.CreateByActorAsync(this.GetItem(31).GetOwner())), await this.zDp.RefreshView(i, e), this.zDp.SetActive(!0))
+    }
+    FNp() {
+        var e = this.vjt.GachaAccumulateId;
+        0 !== e && ModelManager_1.ModelManager.GachaAccumulateModel.IfGachaAccumulateNeedAutoOpenTips(e) && (UiManager_1.UiManager.OpenView("GachaAccumulateBonusView", e), ModelManager_1.ModelManager.GachaAccumulateModel.SaveGachaAccumulateAutoOpenTips(e))
     }
     jjt() {
         if (this.Fjt) {
@@ -357,7 +370,7 @@ class GachaMainView extends UiTickViewBase_1.UiTickViewBase {
         this.TDe && (TimerSystem_1.RealTimeTimerSystem.Remove(this.TDe), this.TDe = void 0)
     }
     OnBeforeDestroy() {
-        this.lqe?.Destroy()
+        this.GNp && (TimerSystem_1.TimerSystem.Remove(this.GNp), this.GNp = void 0), this.lqe?.Destroy()
     }
     SelectGachaTagById(i) {
         var e = this.ujt.findIndex(e => e.GachaInfo.Id === i);

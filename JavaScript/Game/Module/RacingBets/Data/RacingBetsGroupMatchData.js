@@ -8,20 +8,20 @@ const Log_1 = require("../../../../Core/Common/Log"),
     RacingBetsLegMatchData_1 = require("./RacingBetsLegMatchData");
 class RacingBetsGroupMatchData {
     constructor() {
-        this.Id = 0, this.HIc = void 0, this.$Ic = [], this.kxh = 1, this.BbC = [], this.Dxc = [], this.Cdp = [], this.ifp = [], this.rfp = []
+        this.Id = 0, this.HIc = void 0, this.$Ic = [], this.kxh = 1, this.ADC = [], this.Dxc = [], this.$Pp = [], this.aqp = [], this.hqp = []
     }
     Init(t) {
-        this.Id = t.ZZ_, this.HIc = ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetsGroupMatch(this.Id), this.kxh = this.HIc.Type, this.QIc(t.tJ_), this.Dxc = t.iJ_, this.sZC(t.ISC)
+        this.Id = t.ZZ_, this.HIc = ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetsGroupMatch(this.Id), this.kxh = this.HIc.Type, this.QIc(t.tJ_), this.Dxc = t.iJ_, this.pap(t.dTC)
     }
     Refresh(t) {
-        this.Dxc = t.iJ_, this.sZC(t.ISC)
+        this.Dxc = t.iJ_, this.pap(t.dTC)
     }
-    sZC(t) {
-        this.BbC = [];
-        for (const e of t) 1 !== (ConfigManager_1.ConfigManager.DangoConfig?.GetDangoById(e))?.Type && this.BbC.push(e);
+    pap(t) {
+        this.ADC = [];
+        for (const e of t) 1 !== (ConfigManager_1.ConfigManager.DangoConfig?.GetDangoById(e))?.Type && this.ADC.push(e);
         if (0 < this.Dxc.length) {
             const s = new Set(this.Dxc);
-            this.Cdp = this.BbC.filter(t => !s.has(t))
+            this.$Pp = this.ADC.filter(t => !s.has(t))
         }
     }
     QIc(t) {
@@ -41,7 +41,7 @@ class RacingBetsGroupMatchData {
         return this.Dxc
     }
     GetLossDangoList() {
-        return this.Cdp
+        return this.$Pp
     }
     get MatchType() {
         return this.kxh
@@ -67,15 +67,15 @@ class RacingBetsGroupMatchData {
         return !0
     }
     GetInGameDangoList() {
-        if (0 !== this.BbC.length || this.HIc.DangoIsOnlyReadServerData) return this.BbC;
+        if (0 !== this.ADC.length || this.HIc.DangoIsOnlyReadServerData) return this.ADC;
         if (0 < this.HIc.DangoList.length) return this.HIc.DangoList;
         if (0 !== this.HIc.DangoSourceMatchScheduleId) return this.GetMatchDangoListByLastScheduleAdvanced();
         var t = [];
-        for (const r of this.ifp) {
+        for (const r of this.aqp) {
             var e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsGroupMatchData(r);
             t.push(...e.GetPromoteDangoList())
         }
-        for (const i of this.rfp) {
+        for (const i of this.hqp) {
             var s = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsGroupMatchData(i);
             t.push(...s.GetLossDangoList())
         }
@@ -98,10 +98,10 @@ class RacingBetsGroupMatchData {
         return [t, e]
     }
     PushSourceAdvancedGroupMatchId(t) {
-        this.ifp.push(t)
+        this.aqp.push(t)
     }
     PushSourceLossGroupMatchId(t) {
-        this.rfp.push(t)
+        this.hqp.push(t)
     }
 }
 exports.RacingBetsGroupMatchData = RacingBetsGroupMatchData;

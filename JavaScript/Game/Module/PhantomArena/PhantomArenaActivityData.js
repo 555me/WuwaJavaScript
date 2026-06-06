@@ -11,10 +11,10 @@ const Log_1 = require("../../../Core/Common/Log"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     ActivityData_1 = require("../Activity/ActivityData"),
-    ActivityDefine_1 = require("../Activity/ActivityDefine"),
     PhantomArenaDefine_1 = require("./PhantomArenaDefine"),
     DeckInfo_1 = require("./Prepare/DeckBuilder/DeckInfo"),
-    OPENTIPKEY = 1;
+    OPENTIPKEY = 1,
+    hideActivityTypeList = [Protocol_1.Aki.Protocol.uks.Proto_PhantomBattleRecord];
 class PhantomArenaActivityData extends ActivityData_1.ActivityBaseData {
     constructor() {
         super(...arguments), this.C81 = new Map, this.mV1 = [], this.fV1 = [], this.p81 = new Map, this.MA1 = [], this.Jeu = new Map, this.Zeu = new Map, this.Kj1 = void 0, this.EA1 = new Map, this.Gdo = new Map, this.etu = new Map, this.IA1 = 0, this.$Tu = 0, this.sYm = 0, this.aYm = 0, this.CV1 = 0, this.pV1 = 0, this.vV1 = 0, this.Sbu = new Map, this.QY = new Map, this.Aou = new Map, this.fqt = 0, this.mMo = 0, this.CSu = 0, this.uIg = new Map, this.cIg = [], this.MPf = new Set, this.mWg = new Set, this.hYm = 0
@@ -235,11 +235,15 @@ class PhantomArenaActivityData extends ActivityData_1.ActivityBaseData {
         return void 0 !== t && t.Rg1
     }
     GetExDataRedPointShowState() {
-        return (!this.Type || !ActivityDefine_1.hideActivityTypeList.includes(this.Type)) && ModelManager_1.ModelManager.PhantomArenaModel.GetPhantomArenaActivityRedDot(this.Id)
+        return (!this.Type || !hideActivityTypeList.includes(this.Type)) && ModelManager_1.ModelManager.PhantomArenaModel.GetPhantomArenaActivityRedDot(this.Id)
     }
     GetExDataFinishShowState() {
-        var t = this.GetFinishedChallengeCount();
-        return this.C81.size === t
+        if (this.Type !== Protocol_1.Aki.Protocol.uks.Proto_PhantomBattle) return !1;
+        var t = ModelManager_1.ModelManager.PhantomArenaModel.GetMasterLevelMax(this.Id);
+        if (this.GetMasterLevelRewardTakenIds().length < t - 1) return !1;
+        for (const e of this.Zeu.values())
+            if (!e.Rg1) return !1;
+        return !0
     }
     UpdateCardReward(t) {
         this.Jeu.clear();

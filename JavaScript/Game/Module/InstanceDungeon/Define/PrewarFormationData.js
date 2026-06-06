@@ -5,7 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 const ModelManager_1 = require("../../../Manager/ModelManager");
 class PrewarFormationData {
     constructor() {
-        this.j8 = 0, this.Mne = 0, this.BIl = 0, this.B8 = 0, this.Uai = !1, this.Aai = -1, this.Pai = 0, this.xai = 1, this.Xy = 0, this.dHC = 0
+        this.j8 = 0, this.Mne = 0, this.BIl = 0, this.B8 = 0, this.Uai = !1, this.Aai = -1, this.Pai = 0, this.xai = 1, this.Xy = 0, this.HYC = 0
     }
     GetPlayerId() {
         return this.j8
@@ -77,10 +77,10 @@ class PrewarFormationData {
         this.Xy = t
     }
     GetMultiSkillBranchId() {
-        return this.dHC
+        return this.HYC
     }
     SetMultiSkillBranchId(t) {
-        this.dHC = t
+        this.HYC = t
     }
 }
 exports.PrewarFormationData = PrewarFormationData;

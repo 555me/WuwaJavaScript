@@ -35,7 +35,7 @@ class GameplayAbilityVisionShow extends GameplayAbilityVisionBase_1.GameplayAbil
         let t = 1;
         var e = this.OZo.Actor,
             e = (e.IsA(UE.BP_BaseVision_C.StaticClass()) && (t = e.显像放大比例.Z), new UE.VectorDouble(0, 0, this.OZo.ScaledHalfHeight * t));
-        this.OZo.SetActorLocationAndRotation(i.op_Addition(e), this.ActorComponent.ActorRotation, "召唤展示生成位置"), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(this.MZo.Entity, !0, "GameplayAbilityVisionShow.SetVisionEnable", !0), this.aZo(!0), this.kZo.BeginSkillAsync(GameplayAbilityVisionMisc_1.EXPLORE_SKILL_ID, {
+        this.OZo.SetActorLocationAndRotation(i.op_Addition(e), this.ActorComponent.ActorRotation, "召唤展示生成位置"), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(this.MZo.Entity, !0, "GameplayAbilityVisionShow.SetVisionEnable", !0), this.aZo(!1), this.kZo.BeginSkillAsync(GameplayAbilityVisionMisc_1.EXPLORE_SKILL_ID, {
             Reason: "GameplayAbilityVisionShow.PostSummon"
         })
     }

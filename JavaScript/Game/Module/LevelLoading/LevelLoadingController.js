@@ -43,10 +43,10 @@ class CloseLoadingProcess extends PendingProcess {
 }
 class LevelLoadingController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return LevelLoadingController.CameraFade = new CameraFadeLoading_1.CameraFadeLoading, LevelLoadingController.UYt = [], Net_1.Net.Register(21799, this.fyu), !0
+        return LevelLoadingController.CameraFade = new CameraFadeLoading_1.CameraFadeLoading, LevelLoadingController.UYt = [], Net_1.Net.Register(28500, this.fyu), !0
     }
     static OnClear() {
-        return LevelLoadingController.CameraFade = void 0, LevelLoadingController.UYt = void 0, Net_1.Net.UnRegister(21799), !0
+        return LevelLoadingController.CameraFade = void 0, LevelLoadingController.UYt = void 0, Net_1.Net.UnRegister(28500), !0
     }
     static OnTick(e) {
         if (LevelLoadingController.UYt && 0 !== LevelLoadingController.UYt.length && !LevelLoadingController.QZe) switch (LevelLoadingController.QZe = LevelLoadingController.UYt[0], LevelLoadingController.QZe.ProcessType) {
@@ -111,7 +111,7 @@ class LevelLoadingController extends ControllerBase_1.ControllerBase {
                 case 6:
                     await this.Y2d(...a)
             }
-            LevelLoadingController.R1p(!0, r), ControllerHolder_1.ControllerHolder.WorldController.ManuallyGarbageCollection(4), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:打开流程结束", ["perfrom", o])
+            LevelLoadingController.CEp(!0, r), ControllerHolder_1.ControllerHolder.WorldController.ManuallyGarbageCollection(4), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:打开流程结束", ["perfrom", o])
         }
         return !0
     }
@@ -179,7 +179,7 @@ class LevelLoadingController extends ControllerBase_1.ControllerBase {
     static async lpi(e, o, r) {
         var a = ModelManager_1.ModelManager.LevelLoadingModel,
             n = a.GetPerformByReason(e);
-        a.RemoveLoadingReason(e), a.CheckLoadingPerformExist(n) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:关闭流程开始"), await LevelLoadingController.gpi(n, o), a.CheckLoadingPerformsEmpty() && (a.SetLoadingState(!1), this.Xpl && (this.Xpl = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueLevelLoadingUnlockTimeDilation)), GameAudioController_1.GameAudioController.UpdateLoadingType(void 0)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:关闭流程结束"))
+        a.RemoveLoadingReason(e), a.CheckLoadingPerformExist(n) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:关闭流程开始"), await LevelLoadingController.gpi(n, o, r), a.CheckLoadingPerformsEmpty() && (a.SetLoadingState(!1), this.Xpl && (this.Xpl = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueLevelLoadingUnlockTimeDilation)), GameAudioController_1.GameAudioController.UpdateLoadingType(void 0)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:关闭流程结束"))
     }
     static async gpi(e, o, r) {
         if (LevelLoadingController.CheckIsOpen(e)) {
@@ -202,7 +202,7 @@ class LevelLoadingController extends ControllerBase_1.ControllerBase {
                 case 6:
                     Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 87, "LevelLoading:关闭SpecialTransition(开始)"), await this.z2d(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 87, "LevelLoading:关闭SpecialTransition(完成)")
             }
-            LevelLoadingController.R1p(!1, r)
+            LevelLoadingController.CEp(!1, r)
         }
     }
     static async fpi() {
@@ -235,13 +235,13 @@ class LevelLoadingController extends ControllerBase_1.ControllerBase {
     static CloseAllBlackScreenLoading() {
         LevelLoadingController.CloseLoading(0), LevelLoadingController.CloseLoading(2), LevelLoadingController.CloseLoading(8), ModelManager_1.ModelManager.LevelLoadingModel.FinishCameraShowPromise()
     }
-    static R1p(e, o) {
+    static CEp(e, o) {
         var r;
         o ? (r = Protocol_1.Aki.Protocol._jg.create({
             Sps: e,
             IWn: Protocol_1.Aki.Protocol.cjg.Proto_ClientAuto,
             ujg: o
-        }), Net_1.Net.Send(17585, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 74, "推送客户端黑幕状态", ["isOpen", e], ["reason", o])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 74, "没有添加上下文信息的黑幕操作, 可能是服务端下发的黑幕, 或不为CameraFade类型", ["isOpen", e])
+        }), Net_1.Net.Send(18720, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 74, "推送客户端黑幕状态", ["isOpen", e], ["reason", o])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 74, "没有添加上下文信息的黑幕操作, 可能是服务端下发的黑幕, 或不为CameraFade类型", ["isOpen", e])
     }
 }(exports.LevelLoadingController = LevelLoadingController).IsTickEvenPausedInternal = !0, LevelLoadingController.CameraFade = void 0, LevelLoadingController.UYt = void 0, LevelLoadingController.QZe = void 0, LevelLoadingController.Xpl = !1, LevelLoadingController.fyu = e => {
     const o = e.W5n,
@@ -258,7 +258,7 @@ class LevelLoadingController extends ControllerBase_1.ControllerBase {
             w5n: r,
             h5n: a
         });
-        Net_1.Net.Call(23331, e, e => {
+        Net_1.Net.Call(21699, e, e => {
             e && e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 45, "[黑幕]Proto_ActionOperationScreenSuccessRequest 超时", ["playerId:", o], ["incId:", r], ["type:", 0 === a ? "关闭" : "开启"], ["response!.Proto_Code:", e.Cvs])
         })
     }

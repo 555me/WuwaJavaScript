@@ -123,17 +123,20 @@ class TsBaseCharacter extends UE.BaseCharacter {
         if (this.CharacterMovement) {
             let t = 0;
             if (this.CharacterActorComponent ? t = this.CharacterActorComponent.Entity.Id : this.SimpleNpcActorComponent && (t = this.SimpleNpcActorComponent.Entity.Id), this.Mutex) return this.Count > MOVEMENT_MODE_MAX_COUNT ? void(Log_1.Log.CheckError() && Log_1.Log.Error("Character", 42, "[SetMovementMode] 产生嵌套循环层数过高，不往后执行", ["EntityId", t])) : (i.Uid = this.MovementModeInfoUid++, Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 42, "[SetMovementMode] 产生嵌套设置，加入队列", ["EntityId", t], ["UID", i.Uid], ["Count", this.Count], ["Mode", i.Mode], ["Context", i.Context], ["CustomMode", i.CustomMode], ["now Mode", this.CurrentMovementParam?.Mode], ["now Context", this.CurrentMovementParam?.Context], ["now CustomMode", this.CurrentMovementParam?.CustomMode]), void this.MovementModeLayer[this.Count].Push(i));
-            if (this.Mutex = !0, this.Count++, this.CurrentMovementParam = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[SetMovementMode] 设置MovementMode", ["EntityId", t], ["Count", this.Count], ["Mode", this.CurrentMovementParam?.Mode], ["Context", this.CurrentMovementParam?.Context], ["CustomMode", this.CurrentMovementParam?.CustomMode]), 3 === i.Mode && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 6, "1117317 Bug追踪，移动模式继承", ["Name", this.GetName()], ["Velocity", this.CharacterMovement.Velocity]), this.CharacterMovement.SetMovementMode(i.Mode, i.CustomMode), i.Callback) try {
+            this.Mutex = !0, this.Count++, this.CurrentMovementParam = i;
+            var e = this.CharacterMovement.MovementMode,
+                s = this.CharacterMovement.CustomMovementMode;
+            if ((e !== i.Mode || s !== (i.CustomMode ?? 0)) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[SetMovementMode] 设置MovementMode", ["EntityId", t], ["Count", this.Count], ["Mode", this.CurrentMovementParam?.Mode], ["Context", this.CurrentMovementParam?.Context], ["CustomMode", this.CurrentMovementParam?.CustomMode], ["OldMode", e], ["OldCustomMode", s]), 3 === i.Mode) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 6, "1117317 Bug追踪，移动模式继承", ["Name", this.GetName()], ["Velocity", this.CharacterMovement.Velocity]), this.CharacterMovement.SetMovementMode(i.Mode, i.CustomMode), i.Callback) try {
                 i.Callback()
             } catch (e) {
                 e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Character", 42, "[SetMovementMode] 回调执行异常", e, ["EntityId", t], ["Error", e.message], ["Context", i.Context]) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 42, "[SetMovementMode] 回调执行异常", ["EntityId", t], ["stack", e], ["Context", i.Context])
             }
             this.Mutex = !1;
-            var e = this.Count;
-            if (e <= MOVEMENT_MODE_MAX_COUNT)
-                for (; !this.MovementModeLayer[e].Empty;) {
-                    var s = this.MovementModeLayer[e].Pop();
-                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[SetMovementMode] 执行队列中的MovementMode", ["EntityId", t], ["UID", s.Uid], ["Count", this.Count], ["Mode", s.Mode], ["Context", s.Context], ["CustomMode", s.CustomMode]), this.KuroSetMovementMode(s)
+            var o = this.Count;
+            if (o <= MOVEMENT_MODE_MAX_COUNT)
+                for (; !this.MovementModeLayer[o].Empty;) {
+                    var h = this.MovementModeLayer[o].Pop();
+                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[SetMovementMode] 执行队列中的MovementMode", ["EntityId", t], ["UID", h.Uid], ["Count", this.Count], ["Mode", h.Mode], ["Context", h.Context], ["CustomMode", h.CustomMode]), this.KuroSetMovementMode(h)
                 }
             this.Count--, this.CurrentMovementParam = void 0
         }

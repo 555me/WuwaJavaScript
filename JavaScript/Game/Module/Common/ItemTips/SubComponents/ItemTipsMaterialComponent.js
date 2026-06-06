@@ -23,7 +23,12 @@ class TipsMaterialComponent extends ItemTipsBaseSubComponent_1.TipsBaseSubCompon
             [5, UE.UIText],
             [6, UE.UIItem],
             [7, UE.UIItem],
-            [8, UE.UIText]
+            [8, UE.UIText],
+            [9, UE.UIItem],
+            [10, UE.UITexture],
+            [11, UE.UIText],
+            [12, UE.UIItem],
+            [13, UE.UIText]
         ]
     }
     OnStart() {
@@ -36,14 +41,32 @@ class TipsMaterialComponent extends ItemTipsBaseSubComponent_1.TipsBaseSubCompon
     Refresh(i) {
         var t = () => {
             var i = this.Pe,
-                t = !StringUtils_1.StringUtils.IsEmpty(i.MaterialType),
-                t = (t && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.MaterialType), this.GetText(0).SetUIActive(t), this.GetSprite(1).SetUIActive(void 0 !== i.FunctionSpritePath), i.FunctionSpritePath && this.SetSpriteByPath(i.FunctionSpritePath, this.GetSprite(1), !1), !StringUtils_1.StringUtils.IsEmpty(i.TxtEffect)),
-                t = (t && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.TxtEffect, ...i.TxtEffectArgs), this.GetText(4).SetUIActive(t), !StringUtils_1.StringUtils.IsEmpty(i.TxtDescription)),
-                t = (t && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i.TxtDescription), this.GetText(5).SetUIActive(t), this.xxt(i.LimitTimeTxt), ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i.ConfigId));
-            let e = !1;
-            void 0 !== t?.ItemType && !1 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemTypeConfig(t.ItemType)?.ShowStock && (e = !0), this.SetPanelNumVisible(!e), this.Pxt(this.GetWayDataList(i, t?.ItemType)), e || (t = i.Num, this.GetText(3).SetText(t.toString()), this.GetText(3).useChangeColor = 0 === t)
+                t = (this.q8p(i), ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i.ConfigId)),
+                e = this.G8p(t?.ItemType);
+            this.O8p(i, t?.ItemType, e), this.F8p(i)
         };
         this.Pe = i, ModelManager_1.ModelManager.ItemTipsModel.SetCurrentItemTipsData(i), this.InAsyncLoading() ? this.OperationMap.set("Refresh", t) : t()
+    }
+    q8p(i) {
+        var t = !StringUtils_1.StringUtils.IsEmpty(i.MaterialType),
+            t = (t && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.MaterialType), this.GetText(0).SetUIActive(t), this.GetSprite(1).SetUIActive(void 0 !== i.FunctionSpritePath), i.FunctionSpritePath && this.SetSpriteByPath(i.FunctionSpritePath, this.GetSprite(1), !1), !StringUtils_1.StringUtils.IsEmpty(i.TxtEffect)),
+            t = (t && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.TxtEffect, ...i.TxtEffectArgs), this.GetText(4).SetUIActive(t), !StringUtils_1.StringUtils.IsEmpty(i.TxtDescription));
+        t && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i.TxtDescription), i.ExTxtDescription ? (this.GetText(13)?.SetText(i.ExTxtDescription), this.GetText(13)?.SetUIActive(!0)) : this.GetText(13)?.SetUIActive(!1), this.GetText(5).SetUIActive(t), this.xxt(i.LimitTimeTxt)
+    }
+    G8p(i) {
+        let t = !1;
+        return t = void 0 !== i && !1 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemTypeConfig(i)?.ShowStock ? !0 : t
+    }
+    O8p(i, t, e) {
+        this.SetPanelNumVisible(!e), this.Pxt(this.GetWayDataList(i, t)), e || (t = i.Num, this.GetText(3).SetText(t.toString()), this.GetText(3).useChangeColor = 0 === t)
+    }
+    F8p(i) {
+        var t = ModelManager_1.ModelManager.RoleDevelopModel,
+            e = void 0 !== t && 0 !== t.DevTargetRoleId && t.IsDevelopRoleNeedItem(i.ConfigId),
+            s = e ? t.GetDevelopRoleNeedItemCount(i.ConfigId) : 0,
+            r = i.Num,
+            e = e && 0 < s && r < s;
+        this.GetItem(9).SetUIActive(e), e && (e = t.GetDevelopRoleSmallIconPath(), StringUtils_1.StringUtils.IsEmpty(e) || this.SetTextureByPath(e, this.GetTexture(10)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "RoleProject_ItemCount", s - r), e = t.IsDevelopRoleNeedItemCanBeSupplemented(i.ConfigId), this.GetItem(12).SetUIActive(e))
     }
     GetWayDataList(i, t) {
         var e = 0 < i.Num;

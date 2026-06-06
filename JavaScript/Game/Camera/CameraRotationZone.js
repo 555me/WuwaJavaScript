@@ -22,10 +22,10 @@ const UE = require("ue"),
     vehicleStandbyZone = [-971155539];
 class CameraRotationZone {
     constructor() {
-        this.y_p = 85, this.S_p = 2, this.Hh = void 0, this.e1h = void 0, this.t1h = void 0, this.i1h = void 0, this.Whl = void 0, this.Qhl = void 0, this.Ogm = void 0, this.Ggm = void 0, this.Fgm = void 0, this.Khl = 0, this.r1h = 0, this.M_p = 0, this.$hl = 0, this.Xhl = 0, this.Cqf = 0, this.pqf = 0, this.vqf = 0, this.yqf = 0, this.Yhl = 0, this.zhl = 0, this.Sqf = 0, this.Mqf = 0, this.Eqf = 0, this.Iqf = 0, this.glm = Vector_1.Vector.Create(), this.Lz = Vector_1.Vector.Create(), this.az = Quat_1.Quat.Create(), this.Gue = Rotator_1.Rotator.Create(), this.j1g = Rotator_1.Rotator.Create(), this.c1e = new Set, this.m6c = !1
+        this.NEp = 85, this.VEp = 2, this.Hh = void 0, this.e1h = void 0, this.t1h = void 0, this.i1h = void 0, this.Whl = void 0, this.Qhl = void 0, this.Ogm = void 0, this.Ggm = void 0, this.Fgm = void 0, this.Khl = 0, this.r1h = 0, this.HEp = 0, this.$hl = 0, this.Xhl = 0, this.Cqf = 0, this.pqf = 0, this.vqf = 0, this.yqf = 0, this.Yhl = 0, this.zhl = 0, this.Sqf = 0, this.Mqf = 0, this.Eqf = 0, this.Iqf = 0, this.glm = Vector_1.Vector.Create(), this.Lz = Vector_1.Vector.Create(), this.az = Quat_1.Quat.Create(), this.Gue = Rotator_1.Rotator.Create(), this.j1g = Rotator_1.Rotator.Create(), this.c1e = new Set, this.m6c = !1
     }
     Init(t) {
-        this.Hh = t, this.y_p = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorJumpPitchThreshold") ?? INVALID_PITCH_THRESHOLD, this.S_p = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorJumpPitchTime") ?? INVALID_PITCH_TIME
+        this.Hh = t, this.NEp = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorJumpPitchThreshold") ?? INVALID_PITCH_THRESHOLD, this.VEp = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorJumpPitchTime") ?? INVALID_PITCH_TIME
     }
     SetCharacter(t) {
         this.e1h = t, this.e1h?.Valid && (this.t1h = this.e1h.Entity.GetComponent(69), this.i1h = this.e1h.Entity.GetComponent(3), this.Whl = this.e1h.Entity.GetComponent(66), this.Qhl = this.e1h.Entity.GetComponent(190), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 57, "CameraRotationZone init Character")
@@ -35,7 +35,7 @@ class CameraRotationZone {
     }
     UpdateInputState(t) {
         var i, s;
-        0 === this.Hh.CameraZoneMode || 0 < this.c1e.size || (this.Hh.GetCameraTargetInput(this.glm), this.IsHasPitchMovement() ? this.Yhl += t : this.Yhl = 0, [i, s] = this.t1h.GetCameraInput(), MathUtils_1.MathUtils.IsNearlyZero(s, MathUtils_1.MathUtils.KindaSmallNumber) ? this.zhl += t : this.zhl = 0, MathUtils_1.MathUtils.IsNearlyZero(this.glm.Y, MathUtils_1.MathUtils.KindaSmallNumber) ? this.$hl = 0 : this.$hl += t, MathUtils_1.MathUtils.IsNearlyZero(i, MathUtils_1.MathUtils.KindaSmallNumber) ? this.Xhl += t : this.Xhl = 0, this.Hh.PlayerRotatorInGravity.Pitch > this.GetLargePitchStandByAngle() ? this.M_p = 0 : this.M_p += t)
+        0 === this.Hh.CameraZoneMode || 0 < this.c1e.size || (this.Hh.GetCameraTargetInput(this.glm), this.IsHasPitchMovement() ? this.Yhl += t : this.Yhl = 0, [i, s] = this.t1h.GetCameraInput(), MathUtils_1.MathUtils.IsNearlyZero(s, MathUtils_1.MathUtils.KindaSmallNumber) ? this.zhl += t : this.zhl = 0, MathUtils_1.MathUtils.IsNearlyZero(this.glm.Y, MathUtils_1.MathUtils.KindaSmallNumber) ? this.$hl = 0 : this.$hl += t, MathUtils_1.MathUtils.IsNearlyZero(i, MathUtils_1.MathUtils.KindaSmallNumber) ? this.Xhl += t : this.Xhl = 0, this.Hh.PlayerRotatorInGravity.Pitch > this.GetLargePitchStandByAngle() ? this.HEp = 0 : this.HEp += t)
     }
     UpdatePitchZone(i) {
         if (this.o1h() && this.mug()) {
@@ -182,10 +182,10 @@ class CameraRotationZone {
         return !!this.e1h?.Valid && !(!this.t1h?.Valid || !this.i1h?.Valid || !this.Whl?.Valid || !this.Qhl?.Valid || 3 === this.Hh.CameraZoneMode && !this.Vgm())
     }
     GetLargePitchStandByAngle() {
-        return 3 === this.Hh.CameraZoneMode ? this.y_p : INVALID_PITCH_THRESHOLD
+        return 3 === this.Hh.CameraZoneMode ? this.NEp : INVALID_PITCH_THRESHOLD
     }
     GetLargePitchStandByTime() {
-        return 3 === this.Hh.CameraZoneMode ? this.S_p : INVALID_PITCH_TIME
+        return 3 === this.Hh.CameraZoneMode ? this.VEp : INVALID_PITCH_TIME
     }
     IsPitchRollback() {
         return this.zhl >= this.Hh.PitchRollbackEnableTime
@@ -200,7 +200,7 @@ class CameraRotationZone {
         return this.$hl >= this.Hh.YawInputEnableTime
     }
     IsStandByLargePitchAngle() {
-        return this.M_p >= this.GetLargePitchStandByTime()
+        return this.HEp >= this.GetLargePitchStandByTime()
     }
     IsHasPitchMovement() {
         return !(!this.Whl?.Valid || !this.i1h?.Valid) && (this.Whl.SoarBoostOn || !this.glm.IsNearlyZero())

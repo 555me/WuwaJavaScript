@@ -194,7 +194,7 @@ let SceneItemActorComponent = SceneItemActorComponent_1 = class SceneItemActorCo
         EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemEntityHitByHitActorData, this.hxc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneInteractionAllEffectPlaying, this.TVu)
     }
     OnEnd() {
-        return void 0 !== this.nmn && (TimerSystem_1.TimerSystem.Remove(this.nmn), this.nmn = void 0), this.pJl(), this.sya(), UE.KuroDynamicGrassManager.GetInstance()?.SetGrassActorVisibleByEntity(this.CreatureData.GetPbDataId(), !0, this.ActorInternal), !0
+        return void 0 !== this.nmn && (TimerSystem_1.TimerSystem.Remove(this.nmn), this.nmn = void 0), this.pJl(), this.sya(), UE.KuroDynamicGrassManager.GetInstance()?.SetGrassActorVisibleByEntity(this.CreatureData.GetPbDataId(), !0, this.ActorInternal), super.OnEnd()
     }
     OnEnable() {
         this.OnSetActorActive(!0);
@@ -277,7 +277,7 @@ let SceneItemActorComponent = SceneItemActorComponent_1 = class SceneItemActorCo
         }
     }
     b4a() {
-        this.omn = !1, this.YGa = !1, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionHideCompleted), SceneInteractionManager_1.SceneInteractionManager.Get().DisableInteractionLevel(this.u9e), UE.KuroDynamicGrassManager.GetInstance()?.SetGrassActorVisibleByEntity(this.CreatureData.GetPbDataId(), !0, this.ActorInternal)
+        this.omn = !1, this.YGa = !1, this.Entity?.Valid && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionHideCompleted), SceneInteractionManager_1.SceneInteractionManager.Get().DisableInteractionLevel(this.u9e), this.ActorInternal?.IsValid() && UE.KuroDynamicGrassManager.GetInstance()?.SetGrassActorVisibleByEntity(this.CreatureData.GetPbDataId(), !0, this.ActorInternal)
     }
     TryRefreshShowActor() {
         var t, e = this.CurLevelPrefabShowActor;

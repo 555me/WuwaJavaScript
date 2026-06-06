@@ -132,7 +132,7 @@ class ShipTowerView extends UiViewBase_1.UiViewBase {
         this.Es_(), await this.nH_(), await ModelManager_1.ModelManager.ShipTowerModel.CheckInitProto(!1), this.zJa = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.zJa.SetCloseCallBack(this.Usa), this.zJa.SetHelpBtnActive(!0), this.zJa.SetHelpCallBack(this._ti), await this.Na_()
     }
     OnStart() {
-        this.VaC(), this.i$_ = this.GetItem(24), this.r$_ = this.GetSprite(26), this.o$_ = this.GetSprite(25), this.n$_ = this.GetSprite(27), this.UiScrollViewStage = this.GetScrollViewWithScrollbar(21), this.m$_(), this.f$_(), this.g$_(), this.C$_(), this.UiScrollViewStage.ScrollToEaseType = 28, this.UiScrollViewStage.OnScrollValueChange.Bind(this.Ga_), this.UiScrollViewStage.OnPointerBeginDragCallBack.Bind(this.pKe), this.UiScrollViewStage.OnPointerEndDragCallBack.Bind(this.SKe), this.e$_ = this.UiScrollViewStage.ContentUIItem.GetAnchorOffsetY() ?? 0, this.t$_ = this.e$_, this.Z9_ = this.GetItem(20), this.Ua_ = ConfigManager_1.ConfigManager.ShipTowerConfig.GetAllShowStageCfg(), this.sH_(), this.Fa_(this.e$_), this.bA_(), this.InitCurStageItemPos(), this._rm()
+        this.zhC(), this.i$_ = this.GetItem(24), this.r$_ = this.GetSprite(26), this.o$_ = this.GetSprite(25), this.n$_ = this.GetSprite(27), this.UiScrollViewStage = this.GetScrollViewWithScrollbar(21), this.m$_(), this.f$_(), this.g$_(), this.C$_(), this.UiScrollViewStage.ScrollToEaseType = 28, this.UiScrollViewStage.OnScrollValueChange.Bind(this.Ga_), this.UiScrollViewStage.OnPointerBeginDragCallBack.Bind(this.pKe), this.UiScrollViewStage.OnPointerEndDragCallBack.Bind(this.SKe), this.e$_ = this.UiScrollViewStage.ContentUIItem.GetAnchorOffsetY() ?? 0, this.t$_ = this.e$_, this.Z9_ = this.GetItem(20), this.Ua_ = ConfigManager_1.ConfigManager.ShipTowerConfig.GetAllShowStageCfg(), this.sH_(), this.Fa_(this.e$_), this.bA_(), this.InitCurStageItemPos(), this._rm()
     }
     OnBeforeHide() {
         ModelManager_1.ModelManager.ShipTowerModel.IsOpenedViewByWorld = !1
@@ -199,7 +199,7 @@ class ShipTowerView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeShow() {
         this.Slo();
-        this.sma = TimerSystem_1.RealTimeTimerSystem.Forever(this.kOe, 500), ModelManager_1.ModelManager.ShipTowerModel.CloseWelcomeView(), this.VaC()
+        this.sma = TimerSystem_1.RealTimeTimerSystem.Forever(this.kOe, 500), ModelManager_1.ModelManager.ShipTowerModel.CloseWelcomeView(), this.zhC()
     }
     OnAfterPlayStartSequence() {
         this.OpenParam?.IsOpenStageDesc || this.h9_()
@@ -370,7 +370,7 @@ class ShipTowerView extends UiViewBase_1.UiViewBase {
     jm() {
         TimerSystem_1.RealTimeTimerSystem.Has(this.sma) && (TimerSystem_1.RealTimeTimerSystem.Remove(this.sma), this.sma = void 0)
     }
-    VaC() {
+    zhC() {
         ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_ShipTowerSeason).Set(ModelManager_1.ModelManager.ShipTowerModel.CurSeason);
         var t = ActivityControllerHolder_1.ActivityControllerHolder.ActivityShipTowerController?.Data?.Id ?? 0,
             t = (0 < t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotAdventurePeriodicityTabUpdate), ActivityControllerHolder_1.ActivityControllerHolder.ActivityShipTowerController?.Data?.RedPointShowState ?? !1);

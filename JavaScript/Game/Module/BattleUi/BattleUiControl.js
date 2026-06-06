@@ -49,10 +49,10 @@ class BattleUiControl extends UiControllerBase_1.UiControllerBase {
         InputDistributeController_1.InputDistributeController.UnBindActions(e, this.bMe), InputDistributeController_1.InputDistributeController.UnBindActions(ModelManager_1.ModelManager.BattleUiModel.FormationPanelData.GetActionNames(), this.gTn), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveCallback(0, this.wQe), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveCallback(18, this.BQe)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(22586, this.Omc), Net_1.Net.Register(22912, this.qmc)
+        Net_1.Net.Register(24045, this.Omc), Net_1.Net.Register(19418, this.qmc)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(22586), Net_1.Net.UnRegister(22912)
+        Net_1.Net.UnRegister(24045), Net_1.Net.UnRegister(19418)
     }
     static RefreshWorldFormationInputType() {
         var e = ModelManager_1.ModelManager.BattleUiModel.FormationPanelData;
@@ -114,10 +114,10 @@ class BattleUiControl extends UiControllerBase_1.UiControllerBase {
         ModelManager_1.ModelManager.BattleUiModel.RemoveFullScreenEffectByUniqueId(e)
     }
     static SetBattleViewVisible(e) {
-        !this.NQe.delete(e) || 0 < this.NQe.size || ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(9)
+        !this.NQe.delete(e) || 0 < this.NQe.size || ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(10)
     }
     static SetBattleViewInvisible() {
-        return ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(9), this.OQe++, this.NQe.add(this.OQe), this.OQe
+        return ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(10), this.OQe++, this.NQe.add(this.OQe), this.OQe
     }
     static FocusToTargetLocation(e) {
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(3).ActorLocationProxy,

@@ -67,7 +67,7 @@ class FloroRanchDungeonSelectRightPanel extends UiPanelBase_1.UiPanelBase {
     }
     RefreshRaceList(e) {
         var t = [];
-        for (const i of e) t.push(new FloroRanchDefine_1.FloroRanchSelectRaceData(i, this.HAu));
+        for (const i of e) t.push(new FloroRanchDefine_1.FloroRanchSelectRaceData(i, this.HAu, 0));
         this.ZEu.RefreshByData(t)
     }
     OnBeforeDestroy() {

@@ -30,7 +30,7 @@ class NewItemTipsView extends UiTickViewBase_1.UiTickViewBase {
     async K3e() {
         this.GridItem = new SmallItemGrid_1.SmallItemGrid, await this.GridItem.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
     }
-    xQC(e) {
+    ytp(e) {
         e = {
             Data: e,
             Type: 4,
@@ -39,7 +39,7 @@ class NewItemTipsView extends UiTickViewBase_1.UiTickViewBase {
         };
         this.GridItem.Apply(e)
     }
-    async BQC() {
+    async Stp() {
         var e = this.OpenParam;
         if (void 0 === e) Log_1.Log.CheckError() && Log_1.Log.Error("Item", 8, "新物品提示错误, 没有物品id!"), this.CloseMe();
         else {
@@ -59,13 +59,13 @@ class NewItemTipsView extends UiTickViewBase_1.UiTickViewBase {
         }
     }
     async OnBeforeStartAsync() {
-        await Promise.all([this.BQC(), this.K3e()])
+        await Promise.all([this.Stp(), this.K3e()])
     }
     OnStart() {
         var e, i, t = this.OpenParam;
         void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Item", 8, "新物品提示错误, 没有物品id!"), this.CloseMe()) : void 0 === (e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Item", 8, "新物品提示错误, 没有物品配置!", ["itemId", t]), this.CloseMe()) : (i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemQualityByConfig(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.ObtainedShowDescription), this.SetTextureByPath(i.AcquireNewItemQualityTexPath, this.GetTexture(4)), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe.BindSequenceCloseEvent(e => {
             "Golden" !== e && "Start01" !== e || this.CloseMe()
-        }), (i = ConfigManager_1.ConfigManager.ItemConfig.GetMainTypeConfig(e.MainTypeId))?.IconFirstAchieve && this.SetTextureByPath(i.IconFirstAchieve, this.GetTexture(0)), this.xQC(t))
+        }), (i = ConfigManager_1.ConfigManager.ItemConfig.GetMainTypeConfig(e.MainTypeId))?.IconFirstAchieve && this.SetTextureByPath(i.IconFirstAchieve, this.GetTexture(0)), this.ytp(t))
     }
     OnAfterShow() {
         this.SPe?.PlayLevelSequenceByName(this.rgi ? "Golden" : "Start01")

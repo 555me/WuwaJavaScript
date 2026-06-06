@@ -92,7 +92,7 @@ class SkillButtonUiModel extends ModelBase_1.ModelBase {
             t || (this.uIo = this.CreateSkillButtonEntityData(i, !0))
         }
         var n = this.uIo.SkillButtonIndexConfig;
-        n && (0 === n.Id ? this.CurSkillButtonIndexData = this.DefaultSkillButtonIndexData : (this.OtherSkillButtonIndexData.UpdateSkillButtonIndexConfig(n, t), this.CurSkillButtonIndexData = this.OtherSkillButtonIndexData)), this.CurSkillButtonIndexData.RefreshSkillButtonIndex(i), this.CurSkillButtonIndexData.RefreshMotorPadSkillButtonIndex(i, ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.GetIsRoundJoystick()), this.Feh?.RefreshSkillButtonData(e), this.uIo.RefreshSkillButtonData(e)
+        n && (0 === n.Id ? this.CurSkillButtonIndexData = this.DefaultSkillButtonIndexData : (this.OtherSkillButtonIndexData.UpdateSkillButtonIndexConfig(n, t), this.CurSkillButtonIndexData = this.OtherSkillButtonIndexData)), this.CurSkillButtonIndexData.RefreshSkillButtonIndex(i), this.CurSkillButtonIndexData.RefreshMotorPadSkillButtonIndex(i, ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.GetIsRoundJoystickButtonLayout()), this.Feh?.RefreshSkillButtonData(e), this.uIo.RefreshSkillButtonData(e)
     }
     RefreshSkillButtonExplorePhantomSkillId(t) {
         for (const i of this._Io.values()) i.RefreshSkillButtonExplorePhantomSkillId(t);

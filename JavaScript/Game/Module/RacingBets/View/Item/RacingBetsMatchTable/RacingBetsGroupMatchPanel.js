@@ -14,7 +14,7 @@ const UE = require("ue"),
     ADVANCED_INDEX = 3;
 class RacingBetsGroupMatchPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.UiLevelSequence = void 0, this.aZC = []
+        super(...arguments), this.UiLevelSequence = void 0, this.vap = []
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -38,7 +38,7 @@ class RacingBetsGroupMatchPanel extends UiPanelBase_1.UiPanelBase {
         let i = 0;
         for (let e = 0; e < GROUP_MATCH_NUM; e++) {
             var r, s = 3 + e;
-            e === ADVANCED_INDEX ? (r = new RacingBetsAdvanceItem_1.RacingBetsAdvanceItem, this.aZC.push(r), r.MatchTableType = 1, t.push(r.CreateThenShowByResourceIdAsync("PnlRaceTableItemB", this.GetItem(s)))) : (r = new RacingBetsMatchItem_1.RacingBetsMatchItem, this.aZC.push(r), r.SetMatchId(a[i]), i++, e === GROUP_MATCH_NUM - 1 && (r.MatchType = 2), t.push(r.CreateThenShowByResourceIdAsync("PnlRaceTableItemA", this.GetItem(s))))
+            e === ADVANCED_INDEX ? (r = new RacingBetsAdvanceItem_1.RacingBetsAdvanceItem, this.vap.push(r), r.MatchTableType = 1, t.push(r.CreateThenShowByResourceIdAsync("PnlRaceTableItemB", this.GetItem(s)))) : (r = new RacingBetsMatchItem_1.RacingBetsMatchItem, this.vap.push(r), r.SetMatchId(a[i]), i++, e === GROUP_MATCH_NUM - 1 && (r.MatchType = 2), t.push(r.CreateThenShowByResourceIdAsync("PnlRaceTableItemA", this.GetItem(s))))
         }
         await Promise.all(t)
     }
@@ -55,10 +55,10 @@ class RacingBetsGroupMatchPanel extends UiPanelBase_1.UiPanelBase {
     }
     async PlayAnim() {
         this.UiLevelSequence?.PlaySequence("Start");
-        for (const e of this.aZC) e.PlayAnim(), await TimerSystem_1.GameplayTimerSystem.Wait(20)
+        for (const e of this.vap) e.PlayAnim(), await TimerSystem_1.GameplayTimerSystem.Wait(20)
     }
     ResetItemAlpha() {
-        for (const e of this.aZC) e.GetRootItem().Alpha = 0
+        for (const e of this.vap) e.GetRootItem().Alpha = 0
     }
 }
 exports.RacingBetsGroupMatchPanel = RacingBetsGroupMatchPanel;

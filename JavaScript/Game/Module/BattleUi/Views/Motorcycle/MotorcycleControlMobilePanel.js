@@ -26,7 +26,7 @@ class MotorcycleControlMobilePanel extends MotorcycleControlPanelBase_1.Motorcyc
         ]
     }
     async OnBeforeStartAsync() {
-        this.InitChildType(44), await Promise.all([this.Xef(), this.XJe()])
+        this.InitChildType(45), await Promise.all([this.Xef(), this.XJe()])
     }
     async Xef() {
         this.aza = new MotorcycleSkillButtonMobilePanel_1.MotorcycleSkillButtonMobilePanel, await this.aza.CreateByActorAsync(this.GetItem(0).GetOwner())
@@ -49,11 +49,11 @@ class MotorcycleControlMobilePanel extends MotorcycleControlPanelBase_1.Motorcyc
     OnBeforeDestroy() {
         super.OnBeforeDestroy(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMotorcycleRoundJoystickChanged, this.G7g), this.aza?.Destroy(), this.aza = void 0, this.TJe?.Destroy(), this.TJe = void 0, super.Reset()
     }
-    iCC() {
+    LvC() {
         TouchUiEditApplyHelper_1.TouchUiEditApplyHelper.CacheTouchUiEditInitData(2, this.aza, "UiItem_MotorcycleMobileKey"), TouchUiEditApplyHelper_1.TouchUiEditApplyHelper.CacheTouchUiEditInitData(3, this.aza, "UiItem_MotorcycleMobileKeyRoundStickEdit")
     }
     RCd() {
-        this.iCC(), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.GetIsRoundJoystick() ? TouchUiEditApplyHelper_1.TouchUiEditApplyHelper.ApplyCommonTouchUiEditData(3, this.aza, "UiItem_MotorcycleMobileKeyRoundStickEdit") : TouchUiEditApplyHelper_1.TouchUiEditApplyHelper.ApplyCommonTouchUiEditData(2, this.aza, "UiItem_MotorcycleMobileKey"), TouchUiEditApplyHelper_1.TouchUiEditApplyHelper.ApplyCommonTouchUiEditData(2, this.TJe, "UiItem_MotorcycleJoystickEdit")
+        this.LvC(), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.GetIsRoundJoystickButtonLayout() ? TouchUiEditApplyHelper_1.TouchUiEditApplyHelper.ApplyCommonTouchUiEditData(3, this.aza, "UiItem_MotorcycleMobileKeyRoundStickEdit") : TouchUiEditApplyHelper_1.TouchUiEditApplyHelper.ApplyCommonTouchUiEditData(2, this.aza, "UiItem_MotorcycleMobileKey"), TouchUiEditApplyHelper_1.TouchUiEditApplyHelper.ApplyCommonTouchUiEditData(2, this.TJe, "UiItem_MotorcycleJoystickEdit")
     }
     lxg() {
         var e = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData;

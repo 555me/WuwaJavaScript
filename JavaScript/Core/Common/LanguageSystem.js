@@ -56,7 +56,7 @@ class LanguageSystem {
     }
     static set PackageLanguage(e) {
         var a = LanguageSystem.T8;
-        LanguageSystem.T8 = e, UE.KuroVariableFunctionLibrary.RemoveStringValue("PackageLanguage"), UE.KuroVariableFunctionLibrary.SetStringValue("PackageLanguage", e), UE.LGUIFontData.SetAllFontCurrentCulture(exports.languageCultureMap.get(e)), Info_1.Info.IsPlayInEditor || UE.KismetInternationalizationLibrary.SetCurrentCulture(e, !0), e !== a && UE.UIText.OnTsLanguageChange(), PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn && PlatformSdkServer_1.PlatformSdkServer.SetLanguage(e), LauncherLanguageLib_1.LauncherLanguageLib.SetPackageLanguage(e)
+        LanguageSystem.T8 = e, UE.KuroVariableFunctionLibrary.RemoveStringValue("PackageLanguage"), UE.KuroVariableFunctionLibrary.SetStringValue("PackageLanguage", e), UE.LGUIFontData.SetAllFontCurrentCulture(exports.languageCultureMap.get(e)), Info_1.Info.IsPlayInEditor || UE.KismetInternationalizationLibrary.SetCurrentCulture(e, !0), e !== a && (UE.UIText.OnTsLanguageChange(), a = languageCodeMap.get(e), UE.UILangTexture.NotifyLanguageChange(a ? a.LanguageType : 1)), PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn && PlatformSdkServer_1.PlatformSdkServer.SetLanguage(e), LauncherLanguageLib_1.LauncherLanguageLib.SetPackageLanguage(e)
     }
     static get PackageAudio() {
         return LanguageSystem.L8 ?? CommonDefine_1.CHS_AUDIO

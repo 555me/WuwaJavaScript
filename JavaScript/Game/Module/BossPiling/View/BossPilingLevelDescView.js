@@ -12,9 +12,9 @@ const UE = require("ue"),
     GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 class BossPilingLevelDescView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.LevelInfo = [], this.IsFirst = !0, this.CaptionItem = void 0, this.Layout = void 0, this.LevelSequence = void 0, this.OqC = () => {
+        super(...arguments), this.LevelInfo = [], this.IsFirst = !0, this.CaptionItem = void 0, this.Layout = void 0, this.LevelSequence = void 0, this.i4C = () => {
             this.IsFirst = !0, this.RefreshPanel()
-        }, this.GqC = () => {
+        }, this.r4C = () => {
             this.IsFirst = !1, this.RefreshPanel()
         }, this.Bqe = () => new ShipTowerMonsterInfoItem_1.ShipTowerMonsterInfoItem
     }
@@ -27,8 +27,8 @@ class BossPilingLevelDescView extends UiViewBase_1.UiViewBase {
             [4, UE.UIText],
             [5, UE.UIGridLayout]
         ], this.BtnBindInfo = [
-            [1, this.OqC],
-            [2, this.GqC]
+            [1, this.i4C],
+            [2, this.r4C]
         ]
     }
     OnStart() {

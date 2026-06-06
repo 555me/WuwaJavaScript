@@ -214,5 +214,5 @@ let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExh
         return this.CreatureDataComp.ExhibitionItemId
     }
 };
-SceneItemExhibitComponent = SceneItemExhibitComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(352)], SceneItemExhibitComponent), exports.SceneItemExhibitComponent = SceneItemExhibitComponent;
+SceneItemExhibitComponent = SceneItemExhibitComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(353)], SceneItemExhibitComponent), exports.SceneItemExhibitComponent = SceneItemExhibitComponent;
 //# sourceMappingURL=SceneItemExhibitComponent.js.map

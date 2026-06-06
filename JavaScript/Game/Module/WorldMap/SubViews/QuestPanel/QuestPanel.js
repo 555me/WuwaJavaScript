@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.QuestPanel = void 0;
 const MultiTextLang_1 = require("../../../../../Core/Define/ConfigQuery/MultiTextLang"),
+    Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     GeneralLogicTreeController_1 = require("../../../GeneralLogicTree/GeneralLogicTreeController"),
@@ -48,7 +49,7 @@ class QuestPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayoutA
         super.SetupWorldMapSecondaryUiLayout(), this.GetItem(2).SetUIActive(!1), this.GetItem(14).SetUIActive(!1)
     }
     OnShowWorldMapSecondaryUi(e) {
-        this.FRe = e.TreeConfigId, this.Z2o = e.NodeId, this.u2o = e, this.LayoutContext.MarkItem = e, this.iFo(), this.Zno(), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIcon(this.LayoutContext);
+        this.FRe = e.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest ? e.TreeConfigId : 0, this.Z2o = e.NodeId, this.u2o = e, this.LayoutContext.MarkItem = e, this.iFo(), this.Zno(), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIcon(this.LayoutContext);
         e = this.UpdateQuickGoto();
         this.LayoutContext?.SetConfirmBtnActive(!e)
     }
@@ -64,9 +65,9 @@ class QuestPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayoutA
             t = e.GetQuest(this.FRe),
             i = e.GetQuestName(this.FRe),
             r = this.u2o?.InstanceDungeonId ?? 0,
-            s = (ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(r))?.RelatedQuestId ?? 0,
-            s = s ? e.GetQuestConfig(s) : void 0;
-        121850004 === this.FRe && 1570 === r && s ? (this.GetText(1).ShowTextNew(s.TidName), this.GetText(4).ShowTextNew(s.TidDesc)) : t && i ? (this.GetText(1).SetText(i), this.GetText(4).SetText(e.GetQuestDetails(this.FRe))) : s ? (this.GetText(1).ShowTextNew(s.TidName), this.GetText(4).ShowTextNew(s.TidDesc)) : (this.GetText(1).SetText(e.GetQuestNameFromConfig(this.FRe)), this.GetText(4).SetText(e.GetQuestDetailsFromConfig(this.FRe))), 0 === this.Z2o ? this.eFo.SetUiActive(!1) : (this.eFo.SetUiActive(!0), this.oFo(this.FRe, this.Z2o), this.rso())
+            r = (ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(r))?.RelatedQuestId ?? 0,
+            r = r ? e.GetQuestConfig(r) : void 0;
+        t && i ? (this.GetText(1).SetText(i), this.GetText(4).SetText(e.GetQuestDetails(this.FRe))) : r ? (this.GetText(1).ShowTextNew(r.TidName), this.GetText(4).ShowTextNew(r.TidDesc)) : (this.GetText(1).SetText(e.GetQuestNameFromConfig(this.FRe)), this.GetText(4).SetText(e.GetQuestDetailsFromConfig(this.FRe))), 0 === this.Z2o ? this.eFo.SetUiActive(!1) : (this.eFo.SetUiActive(!0), this.oFo(this.FRe, this.Z2o), this.rso())
     }
     oFo(e, t) {
         var e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);

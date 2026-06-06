@@ -26,7 +26,7 @@ class WheelTowerRecordTeamInfoPanel extends UiPanelBase_1.UiPanelBase {
     }
     Refresh() {
         var e = ModelManager_1.ModelManager.WheelTowerModel,
-            r = e.GetCurrentLevelRecord().Qif[e.SelectedRound]?.Jif.map(e => new RoleDefine_1.RoleDataWithBranch(e.Q6n, e.I8C)),
+            r = e.GetCurrentLevelRecord().Qif[e.SelectedRound]?.Jif.map(e => new RoleDefine_1.RoleDataWithBranch(e.Q6n, e.ajC)),
             r = (this.tFe?.RefreshByData(r ?? []), e.GetRoundSelectBuffList(e.SelectedRound));
         this.OVc?.RefreshByData(r)
     }

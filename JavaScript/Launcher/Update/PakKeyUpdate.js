@@ -55,57 +55,88 @@ class PakKeyUpdate {
     }
     static async Kgd() {
         var e = cpp_1.KuroApplication.IniPlatformNameIncludeEditor(),
-            a = (LauncherEnum_1.IS_DIFF_PATCH ? RemoteConfig_1.RemoteInfo.NewConfig : RemoteConfig_1.RemoteInfo.Config).PackageVersion,
-            t = BaseConfigController_1.BaseConfigController.GetMixUri() + `/${e}/KeyList_${a}.json`,
+            t = (LauncherEnum_1.IS_DIFF_PATCH ? RemoteConfig_1.RemoteInfo.NewConfig : RemoteConfig_1.RemoteInfo.Config).PackageVersion,
+            a = BaseConfigController_1.BaseConfigController.GetMixUri() + `/${e}/KeyList_${t}.json`,
             e = new PakKeyLogReport_1.PakKeyLog,
-            o = (e.s_step_id = "start_download_pak_key_list", HotPatchLogReport_1.HotPatchLogReport.Report(e), LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PakKeyUpdateTime, 0));
-        if (void 0 === o) {
+            t = (e.s_step_id = "request_server_time", {
+                success: !0
+            });
+        let o = 0;
+        var r = BaseConfigController_1.BaseConfigController.GetCdnReturnConfigInfo()?.ServerTimeUrl;
+        if (r && 0 !== r.length) {
+            let e = !1,
+                a = void 0;
+            for (const g of r) {
+                LauncherLog_1.LauncherLog.Info("尝试获取服务器时间", ["url", g]);
+                var _ = await (0, UrlPrefixHttpRequest_1.httpRequest)(g);
+                if (200 !== _.Code) LauncherLog_1.LauncherLog.Error("获取服务器时间失败", ["url", g], ["reason", _.Result], ["errorCode", _.Code]), a = {
+                    Reason: _.Result,
+                    HttpCode: _.Code
+                };
+                else try {
+                    var n = JSON.parse(_.Result)?.time;
+                    if ("number" != typeof n) throw new Error("invalid server time field");
+                    o = n - Date.now(), e = !0, LauncherLog_1.LauncherLog.Info("获取服务器时间成功", ["url", g], ["serverTime", n], ["timeOffset", o]);
+                    break
+                } catch (e) {
+                    a = "failed to parse server time response", e instanceof Error ? LauncherLog_1.LauncherLog.ErrorWithStack("解析服务器时间失败", e) : "string" == typeof e ? LauncherLog_1.LauncherLog.Error("解析服务器时间失败", ["err", e]) : LauncherLog_1.LauncherLog.Error("解析服务器时间失败")
+                }
+            }
+            e || (t.success = !1, t.info = {
+                Success: "failed",
+                Reason: a ?? "all server time urls failed"
+            })
+        } else LauncherLog_1.LauncherLog.Error("服务器时间URL未配置，无法获取服务器时间"), t.success = !1, t.info = "failed, server time url is not configured";
+        e.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(t), HotPatchLogReport_1.HotPatchLogReport.ReportKeyListConfig(e, o);
+        var r = new PakKeyLogReport_1.PakKeyLog,
+            i = (r.s_step_id = "start_download_pak_key_list", HotPatchLogReport_1.HotPatchLogReport.ReportKeyListConfig(r, o), LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PakKeyUpdateTime, 0));
+        if (void 0 === i) {
             LauncherLog_1.LauncherLog.Info("获取PakKey上次更新的本地记录失败！");
-            const c = new PakKeyLogReport_1.PakKeyLog,
-                s = {
+            const u = new PakKeyLogReport_1.PakKeyLog,
+                U = {
                     success: !0
                 };
-            return c.s_step_id = "end_download_pak_key_list", s.success = !1, s.info = "failed, can not get the last remote config update time from local record.", c.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(s), HotPatchLogReport_1.HotPatchLogReport.Report(c), !1
+            return u.s_step_id = "end_download_pak_key_list", U.success = !1, U.info = "failed, can not get the last remote config update time from local record.", u.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(U), HotPatchLogReport_1.HotPatchLogReport.ReportKeyListConfig(u, o), !1
         }
-        let r = 0,
-            _ = void 0;
-        for (const K of UrlPrefixDownload_1.UrlPrefixSelector.GetAllPrefixList()) {
-            LauncherLog_1.LauncherLog.Info("开始获取KeyList配置文件", ["prefix", K], ["configUrl", t]);
-            var n = K + t,
-                i = await (0, UrlPrefixHttpRequest_1.httpRequest)(n),
-                d = new PakKeyLogReport_1.PakKeyLog,
-                p = (d.s_url_prefix = K, d.s_file_name = n, d.s_step_id = "request_pak_key_list", {
+        let d = 0,
+            p = void 0;
+        for (const h of UrlPrefixDownload_1.UrlPrefixSelector.GetAllPrefixList()) {
+            LauncherLog_1.LauncherLog.Info("开始获取KeyList配置文件", ["prefix", h], ["configUrl", a]);
+            var L = h + a,
+                y = await (0, UrlPrefixHttpRequest_1.httpRequest)(L),
+                P = new PakKeyLogReport_1.PakKeyLog,
+                s = (P.s_url_prefix = h, P.s_file_name = L, P.s_step_id = "request_pak_key_list", {
                     success: !0
                 });
-            if (200 !== i.Code) {
-                LauncherLog_1.LauncherLog.Error("获取KeyList配置失败", ["reason", i.Result], ["errorCode", i.Code]);
-                var y = {
+            if (200 !== y.Code) {
+                LauncherLog_1.LauncherLog.Error("获取KeyList配置失败", ["reason", y.Result], ["errorCode", y.Code]);
+                var k = {
                     Success: "failed",
-                    Reason: i.Result,
-                    HttpCode: i.Code
+                    Reason: y.Result,
+                    HttpCode: y.Code
                 };
-                p.success = !1, p.info = y, d.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(p), HotPatchLogReport_1.HotPatchLogReport.Report(d)
+                s.success = !1, s.info = k, P.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(s), HotPatchLogReport_1.HotPatchLogReport.ReportKeyListConfig(P, o)
             } else {
-                LauncherLog_1.LauncherLog.Info("获取KeyList配置文件成功"), d.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(p), HotPatchLogReport_1.HotPatchLogReport.Report(d);
-                y = (0, puerts_1.$ref)(void 0);
-                if (UE.KuroLauncherLibrary.Decrypt(i.Result, y)) try {
-                    var P, L, k = new PakListConfig_1.PakListConfig(JSON.parse((0, puerts_1.$unref)(y)));
-                    d.s_hash = k.Hash, p.success = !0, d.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(p), HotPatchLogReport_1.HotPatchLogReport.Report(d), (void 0 === _ || k.UpdateTime > r) && (_ = k, r = k.UpdateTime), k.UpdateTime < o && ((P = new PakKeyLogReport_1.PakKeyLog).s_step_id = "pak_key_list_invalid", L = {
-                        Url: n,
-                        Value: k.UpdateTime,
+                LauncherLog_1.LauncherLog.Info("获取KeyList配置文件成功"), P.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(s), HotPatchLogReport_1.HotPatchLogReport.ReportKeyListConfig(P, o);
+                k = (0, puerts_1.$ref)(void 0);
+                if (UE.KuroLauncherLibrary.Decrypt(y.Result, k)) try {
+                    var c, l, K = new PakListConfig_1.PakListConfig(JSON.parse((0, puerts_1.$unref)(k)));
+                    P.s_hash = K.Hash, s.success = !0, P.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(s), HotPatchLogReport_1.HotPatchLogReport.ReportKeyListConfig(P, o), (void 0 === p || K.UpdateTime > d) && (p = K, d = K.UpdateTime), K.UpdateTime < i && ((c = new PakKeyLogReport_1.PakKeyLog).s_step_id = "pak_key_list_invalid", l = {
+                        Url: L,
+                        Value: K.UpdateTime,
                         Reason: ""
-                    }, k.UpdateTime < 0 ? (LauncherLog_1.LauncherLog.Error("KeyList配置时间字段非法", ["Url", n]), L.Reason = "UpdateTime field is invalid") : (LauncherLog_1.LauncherLog.Error("cdn上KeyList配置过时", ["cdn", k.UpdateTime], ["local", o]), L.Reason = "cdn is out date"), P.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(L), HotPatchLogReport_1.HotPatchLogReport.Report(P))
+                    }, K.UpdateTime < 0 ? (LauncherLog_1.LauncherLog.Error("KeyList配置时间字段非法", ["Url", L]), l.Reason = "UpdateTime field is invalid") : (LauncherLog_1.LauncherLog.Error("cdn上KeyList配置过时", ["cdn", K.UpdateTime], ["local", i]), l.Reason = "cdn is out date"), c.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(l), HotPatchLogReport_1.HotPatchLogReport.ReportKeyListConfig(c, o))
                 } catch (e) {
                     e instanceof Error ? LauncherLog_1.LauncherLog.ErrorWithStack("解析KeyList配置出错", e) : "string" == typeof e ? LauncherLog_1.LauncherLog.Error("解析KeyList配置出错", ["err", e]) : LauncherLog_1.LauncherLog.Error("解析KeyList配置出错")
-                } else LauncherLog_1.LauncherLog.Error("解析KeyList配置文件内容失败"), p.success = !1, p.info = "failed, can not decrypt file", d.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(p), HotPatchLogReport_1.HotPatchLogReport.Report(d)
+                } else LauncherLog_1.LauncherLog.Error("解析KeyList配置文件内容失败"), s.success = !1, s.info = "failed, can not decrypt file", P.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(s), HotPatchLogReport_1.HotPatchLogReport.ReportKeyListConfig(P, o)
             }
         }
-        if (void 0 === _) return LauncherLog_1.LauncherLog.Error("未能获取到任一KeyList配置！"), !1;
-        const c = new PakKeyLogReport_1.PakKeyLog,
-            s = {
+        if (void 0 === p) return LauncherLog_1.LauncherLog.Error("未能获取到任一KeyList配置！"), !1;
+        const u = new PakKeyLogReport_1.PakKeyLog,
+            U = {
                 success: !0
             };
-        return c.s_step_id = "end_download_pak_key_list", s.success = !0, s.info = "success", c.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(s), HotPatchLogReport_1.HotPatchLogReport.Report(c), (PakKeyUpdate.Lo = _).UpdateTime > o && LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PakKeyUpdateTime, _.UpdateTime), !0
+        return u.s_step_id = "end_download_pak_key_list", U.success = !0, U.info = "success", u.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(U), HotPatchLogReport_1.HotPatchLogReport.ReportKeyListConfig(u, o), (PakKeyUpdate.Lo = p).UpdateTime > i && LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PakKeyUpdateTime, p.UpdateTime), !0
     }
     static async TryDownloadFile(e, a) {
         if (void 0 !== PakKeyUpdate.Lo) {

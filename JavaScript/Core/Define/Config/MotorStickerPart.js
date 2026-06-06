@@ -35,6 +35,12 @@ class MotorStickerPart {
     get TipsCameraId() {
         return this.tipscameraid()
     }
+    get EditCameraIds() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.editcameraidsLength(), this.editcameraids, this)
+    }
+    get EditDetailCameraIds() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.editdetailcameraidsLength(), this.editdetailcameraids, this)
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -94,6 +100,30 @@ class MotorStickerPart {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    GetEditcameraidsAt(t) {
+        return this.editcameraids(t)
+    }
+    editcameraids(t, i) {
+        var s = this.J7.__offset(this.z7, 18),
+            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    editcameraidsLength() {
+        var t = this.J7.__offset(this.z7, 18);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    GetEditdetailcameraidsAt(t) {
+        return this.editdetailcameraids(t)
+    }
+    editdetailcameraids(t, i) {
+        var s = this.J7.__offset(this.z7, 20),
+            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    editdetailcameraidsLength() {
+        var t = this.J7.__offset(this.z7, 20);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
 }
 exports.MotorStickerPart = MotorStickerPart;

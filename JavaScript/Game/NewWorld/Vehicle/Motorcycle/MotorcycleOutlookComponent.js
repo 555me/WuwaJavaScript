@@ -30,19 +30,19 @@ class StickerParams {
 }
 let MotorcycleOutlookComponent = class MotorcycleOutlookComponent extends BaseOutlookComponent_1.BaseOutlookComponent {
     constructor() {
-        super(...arguments), this.TagComp = void 0, this.CharRenderComp = void 0, this.CurrentStickers = new Array, this.SoarWingDecoration = void 0, this.tbC = void 0, this.uOC = new Set, this.YyC = (t, o) => {
+        super(...arguments), this.TagComp = void 0, this.CharRenderComp = void 0, this.CurrentStickers = new Array, this.SoarWingDecoration = void 0, this.dAC = void 0, this.w4C = new Set, this.AIC = (t, o) => {
             if (o) {
-                if (this.uOC.has(t)) return;
-                this.uOC.add(t)
+                if (this.w4C.has(t)) return;
+                this.w4C.add(t)
             } else {
-                if (!this.uOC.has(t)) return;
-                this.uOC.delete(t)
+                if (!this.w4C.has(t)) return;
+                this.w4C.delete(t)
             }
-            this.SoarWingDecoration && (o ? 1 === this.uOC.size : 0 === this.uOC.size) && (this.tbC && (TimerSystem_1.TimerSystem.Remove(this.tbC), this.tbC = void 0), o ? (this.SoarWingDecoration.MeshComp?.GetAnimInstance()?.SyncAnimStates(void 0), this.SoarWingDecoration.SetVisible(!0, "Motorcycle.OnSoarTagExist true")) : this.tbC = TimerSystem_1.TimerSystem.Delay(() => {
-                0 < this.uOC.size ? Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "[Decoration][Motor] 不可以隐藏翱翔翼", ["tags", JSON.stringify(this.uOC)]) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "[Decoration][Motor] 翱翔翼由计时器触发了隐藏"), this.SoarWingDecoration.SetVisible(!1, "Motorcycle.OnSoarTagCExist false"))
+            this.SoarWingDecoration && (o ? 1 === this.w4C.size : 0 === this.w4C.size) && (this.dAC && (TimerSystem_1.TimerSystem.Remove(this.dAC), this.dAC = void 0), o ? (this.SoarWingDecoration.MeshComp?.GetAnimInstance()?.SyncAnimStates(void 0), this.SoarWingDecoration.SetVisible(!0, "Motorcycle.OnSoarTagExist true")) : this.dAC = TimerSystem_1.TimerSystem.Delay(() => {
+                0 < this.w4C.size ? Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "[Decoration][Motor] 不可以隐藏翱翔翼", ["tags", JSON.stringify(this.w4C)]) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "[Decoration][Motor] 翱翔翼由计时器触发了隐藏"), this.SoarWingDecoration.SetVisible(!1, "Motorcycle.OnSoarTagCExist false"))
             }, SOAR_WING_HIDE_DELAY))
-        }, this.rbC = (t, o) => {
-            o || (0 < this.uOC.size ? (this.SoarWingDecoration?.MeshComp?.GetAnimInstance()?.SyncAnimStates(void 0), this.SoarWingDecoration?.SetVisible(!0, "Motorcycle.OnVehicleEntered true")) : this.SoarWingDecoration?.SetVisible(!1, "Motorcycle.OnVehicleEntered false"))
+        }, this.gAC = (t, o) => {
+            o || (0 < this.w4C.size ? (this.SoarWingDecoration?.MeshComp?.GetAnimInstance()?.SyncAnimStates(void 0), this.SoarWingDecoration?.SetVisible(!0, "Motorcycle.OnVehicleEntered true")) : this.SoarWingDecoration?.SetVisible(!1, "Motorcycle.OnVehicleEntered false"))
         }, this.AddRenderMesh = t => {
             var o = this.Entity.GetComponent(3),
                 o = (o && t.MeshComp && o.Actor.CharRenderingComponent.AddComponent(t.MeshComp.GetName(), t.MeshComp), this.Entity.GetComponent(266));
@@ -51,13 +51,13 @@ let MotorcycleOutlookComponent = class MotorcycleOutlookComponent extends BaseOu
     }
     OnStart() {
         var t = this.Entity.GetComponent(250);
-        return this.TagComp = this.Entity.GetComponent(220), t && (this.SkelMeshComp = t.Actor.Mesh, this.CharRenderComp = t.Actor.CharRenderingComponent, Log_1.Log.CheckInfo() && Log_1.Log.Info("Decoration", 6, "[Decoration][Motor] EquipMotor OnStart"), this.EquipMotor(t.CreatureData.MotorOutlookInfo)), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.rbC), !0
+        return this.TagComp = this.Entity.GetComponent(220), t && (this.SkelMeshComp = t.Actor.Mesh, this.CharRenderComp = t.Actor.CharRenderingComponent, Log_1.Log.CheckInfo() && Log_1.Log.Info("Decoration", 6, "[Decoration][Motor] EquipMotor OnStart"), this.EquipMotor(t.CreatureData.MotorOutlookInfo)), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.gAC), !0
     }
     OnEnd() {
-        return this.SkelMeshComp && (this.TagComp?.RemoveTagAddOrRemoveListener(-1809415382, this.YyC), this.TagComp?.RemoveTagAddOrRemoveListener(933315870, this.YyC)), this.tbC && (TimerSystem_1.TimerSystem.Remove(this.tbC), this.tbC = void 0), this.uOC.clear(), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.rbC), !0
+        return this.SkelMeshComp && (this.TagComp?.RemoveTagAddOrRemoveListener(-1809415382, this.AIC), this.TagComp?.RemoveTagAddOrRemoveListener(933315870, this.AIC)), this.dAC && (TimerSystem_1.TimerSystem.Remove(this.dAC), this.dAC = void 0), this.w4C.clear(), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.gAC), !0
     }
     OnActivate() {
-        this.uOC.clear(), this.tbC && (TimerSystem_1.TimerSystem.Remove(this.tbC), this.tbC = void 0), this.SkelMeshComp && (this.SoarWingDecoration = this.CreateDecorationItem(this.SkelMeshComp, SOAR_WING_INDEX, !1, !0), this.SoarWingDecoration.SetDecorationId(SOAR_WING_ID), this.TagComp) && (this.TagComp.HasTag(-1809415382) && this.uOC.add(-1809415382), this.TagComp.HasTag(933315870) && this.uOC.add(933315870), 0 < this.uOC.size ? (this.SoarWingDecoration.MeshComp?.GetAnimInstance()?.SyncAnimStates(void 0), this.SoarWingDecoration.SetVisible(!0, "Motorcycle.OnActivate true")) : this.SoarWingDecoration.SetVisible(!1, "Motorcycle.OnActivate false"), this.TagComp.AddTagAddOrRemoveListener(-1809415382, this.YyC), this.TagComp.AddTagAddOrRemoveListener(933315870, this.YyC))
+        this.w4C.clear(), this.dAC && (TimerSystem_1.TimerSystem.Remove(this.dAC), this.dAC = void 0), this.SkelMeshComp && (this.SoarWingDecoration = this.CreateDecorationItem(this.SkelMeshComp, SOAR_WING_INDEX, !1, !0), this.SoarWingDecoration.SetDecorationId(SOAR_WING_ID), this.TagComp) && (this.TagComp.HasTag(-1809415382) && this.w4C.add(-1809415382), this.TagComp.HasTag(933315870) && this.w4C.add(933315870), 0 < this.w4C.size ? (this.SoarWingDecoration.MeshComp?.GetAnimInstance()?.SyncAnimStates(void 0), this.SoarWingDecoration.SetVisible(!0, "Motorcycle.OnActivate true")) : this.SoarWingDecoration.SetVisible(!1, "Motorcycle.OnActivate false"), this.TagComp.AddTagAddOrRemoveListener(-1809415382, this.AIC), this.TagComp.AddTagAddOrRemoveListener(933315870, this.AIC))
     }
     EquipMotor(t) {
         return this.EquipDecoration(t?.Tvg), this.EquipMotorSticker(t?.Gpf)
@@ -82,7 +82,7 @@ let MotorcycleOutlookComponent = class MotorcycleOutlookComponent extends BaseOu
         return !0
     }
     DisableSoarWing() {
-        0 < this.uOC.size ? Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "[Decoration][Motor] 不可以隐藏翱翔翼", ["tags", JSON.stringify(this.uOC)]) : (this.tbC && (TimerSystem_1.TimerSystem.Remove(this.tbC), this.tbC = void 0), this.SoarWingDecoration?.SetVisible(!1, "Motorcycle.DisableSoarWing"))
+        0 < this.w4C.size ? Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "[Decoration][Motor] 不可以隐藏翱翔翼", ["tags", JSON.stringify(this.w4C)]) : (this.dAC && (TimerSystem_1.TimerSystem.Remove(this.dAC), this.dAC = void 0), this.SoarWingDecoration?.SetVisible(!1, "Motorcycle.DisableSoarWing"))
     }
 };
 MotorcycleOutlookComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(273)], MotorcycleOutlookComponent), exports.MotorcycleOutlookComponent = MotorcycleOutlookComponent;

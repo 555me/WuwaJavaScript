@@ -4,8 +4,6 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.RoguelikeInstanceBtnPanel = void 0;
 const UE = require("ue"),
     MathUtils_1 = require("../../../../Core/Utils/MathUtils"),
-    EventDefine_1 = require("../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../Common/Event/EventSystem"),
     TimeUtil_1 = require("../../../Common/TimeUtil"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
@@ -20,7 +18,7 @@ class RoguelikeInstanceBtnPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.jho = () => {
             var e, t = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData()?.SeasonData;
-            void 0 !== t && (t = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueSeasonConfigById(t.UHn), (e = new PayShopViewData_1.PayShopViewData).ShowShopIdList = [t.ShopId], e.PayShopId = t.ShopId, ModelManager_1.ModelManager.RoguelikeModel?.RecordRoguelikeShopRedDot(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoguelikeDataUpdate), ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopView(e))
+            void 0 !== t && (t = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueSeasonConfigById(t.UHn), (e = new PayShopViewData_1.PayShopViewData).ShowShopIdList = [t.ShopId], e.PayShopId = t.ShopId, ModelManager_1.ModelManager.RoguelikeModel.RecordRoguelikeShopRedDot(), ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopView(e))
         }, this.Kho = () => {
             var e = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData()?.SeasonData;
             void 0 !== e && RoguelikeController_1.RoguelikeController.OpenRoguelikeSkillView(e.UHn)

@@ -61,11 +61,11 @@ class SceneCharacterTriggerEffect {
         var e = this.Owner.CharacterActorComponent?.Entity?.GetComponent(191);
         return e && (t = e.GravityDirect), 500 < this.VelocityHistory.GetMaxVelocityDirection(t)
     }
-    ipp() {
+    R9p() {
         return 0 < UE.KismetSystemLibrary.GetConsoleVariableIntValue(CVAR_ENABLE_BUSH_INTERACTION_EFFECT)
     }
     wYc() {
-        if (this.IsReady && this.ipp() && this.Data && this.CacheData) {
+        if (this.IsReady && this.R9p() && this.Data && this.CacheData) {
             if (this.Data.bHideOnBush) {
                 if (EffectSystem_1.EffectSystem.IsValid(this.BushEffectHandle)) {
                     EffectSystem_1.EffectSystem.HandleSeekToTime(this.BushEffectHandle, this.CurrentVelocity.Size(), !1);
@@ -109,7 +109,7 @@ class SceneCharacterTriggerEffect {
         }
     }
     LYc() {
-        if (this.IsReady && this.ipp() && this.Data && this.CacheData && !this.Data.OverlapTriggerMesh && this.CacheData.OverlapTriggerMesh && 0 <= this.CacheData.BushIEParam.TreeEffectTypeIndex && 2 === this.CacheData.OverlapTriggerParam0.X) {
+        if (this.IsReady && this.R9p() && this.Data && this.CacheData && !this.Data.OverlapTriggerMesh && this.CacheData.OverlapTriggerMesh && 0 <= this.CacheData.BushIEParam.TreeEffectTypeIndex && 2 === this.CacheData.OverlapTriggerParam0.X) {
             var h = new UE.VectorDouble(this.Owner.D_K2_GetActorLocation().X, this.Owner.D_K2_GetActorLocation().Y, this.Owner.D_K2_GetActorLocation().Z),
                 h = (this.EmptyUeTransform.SetLocation(h), this.EmptyUeTransform.SetRotation(this.CurrentVelocity.ToOrientationQuat()), this.Owner.CharacterActorComponent?.Entity?.GetComponent(191));
             if (h) {

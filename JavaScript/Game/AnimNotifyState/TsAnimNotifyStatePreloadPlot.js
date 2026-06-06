@@ -23,7 +23,7 @@ class TsAnimNotifyStatePreloadPlot extends UE.KuroAnimNotifyState {
         return "无缝进演出预准备"
     }
     Preload(e, t, o) {
-        ControllerHolder_1.ControllerHolder?.PreloadControllerNew?.PreloadPlot(e, t, o, 999), ControllerHolder_1.ControllerHolder?.PreloadControllerNew?.PreloadPlotUi(e, t, o), ModelManager_1.ModelManager.SequenceModel && (ModelManager_1.ModelManager.SequenceModel.SkipUiWaiting = this.跳过UI等待 || this.提前隐藏战斗界面), ModelManager_1.ModelManager.PlotModel && (ModelManager_1.ModelManager.PlotModel.SeamlessLockState = this.锁定镜头状态)
+        ControllerHolder_1.ControllerHolder?.PreloadControllerNew?.PreloadPlot(e, t, o, 999), ControllerHolder_1.ControllerHolder?.PreloadControllerNew?.PreloadPlotUi(e, t, o), ModelManager_1.ModelManager.PlotModel && (ModelManager_1.ModelManager.PlotModel.SeamlessLockState = this.锁定镜头状态)
     }
 }
 exports.default = TsAnimNotifyStatePreloadPlot;

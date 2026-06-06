@@ -179,7 +179,7 @@ let GamePlayHitGearComponent = GamePlayHitGearComponent_1 = class GamePlayHitGea
             if (t)
                 if (t.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTargetGearFinished) Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 31, "靶机关已完成");
                 else {
-                    if (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrTargetGearEntityNotExist) return t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? t.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrOnlineInteractNoPermission ? void 0 : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 26583) : void(this.Entity?.Valid && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.UpdateSceneItemState));
+                    if (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrTargetGearEntityNotExist) return t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? t.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrOnlineInteractNoPermission ? void 0 : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 22388) : void(this.Entity?.Valid && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.UpdateSceneItemState));
                     Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 31, "靶机关不存在")
                 }
         })

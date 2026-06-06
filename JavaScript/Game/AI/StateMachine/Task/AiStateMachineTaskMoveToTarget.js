@@ -46,7 +46,7 @@ class AiStateMachineTaskMoveToTarget extends AiStateMachineTask_1.AiStateMachine
                 CallbackList: [t => {
                     this.$ne(1 === t)
                 }]
-            }, !1, !1)) {
+            }, !1, !1, "AiStateMachineTaskMoveToTarget.MoveToTarget")) {
             var t = this.Node.Entity.GetComponent(188);
             if (t.Valid) switch (this.MoveState) {
                 case 1:
@@ -62,8 +62,8 @@ class AiStateMachineTaskMoveToTarget extends AiStateMachineTask_1.AiStateMachine
         this.Xne && (this.Node.TaskFinished = !0, this.Xne = !1)
     }
     OnExit() {
-        var t = this.Node.AiComponent.TsAiController;
-        t && (AiContollerLibrary_1.AiControllerLibrary.ClearInput(t), this.WalkOff || this.Node.MoveComponent?.SetWalkOffLedgeRecord(!0))
+        var t = this.Node.AiComponent.AiController;
+        t && (AiContollerLibrary_1.AiControllerLibrary.ClearInputForAiController(t), this.WalkOff || this.Node.MoveComponent?.SetWalkOffLedgeRecord(!0))
     }
 }
 exports.AiStateMachineTaskMoveToTarget = AiStateMachineTaskMoveToTarget;

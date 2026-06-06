@@ -2,12 +2,10 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.RoguelikeModel = void 0;
-const Time_1 = require("../../../Core/Common/Time"),
-    ModelBase_1 = require("../../../Core/Framework/ModelBase"),
+const ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     StateRef_1 = require("../../../Core/Utils/Audio/StateRef"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../Common/Event/EventSystem"),
-    LocalStorage_1 = require("../../Common/LocalStorage"),
     LocalStorageDefine_1 = require("../../Common/LocalStorageDefine"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
@@ -20,7 +18,7 @@ const Time_1 = require("../../../Core/Common/Time"),
     RoguelikeTalentTreeViewModel_1 = require("./View/TalentTree/RoguelikeTalentTreeViewModel");
 class RoguelikeModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Rao = void 0, this.Uao = 0, this.Aao = void 0, this.Pao = 0, this.xao = 0, this.wao = void 0, this.Bao = new StateRef_1.StateRef("game_rogue_room_type", "none"), this.bao = void 0, this.qao = new Map, this.Gao = new Map, this.Nao = new Map, this.TempCountdown = void 0, this.ShowRewardList = void 0, this.CurDungeonId = void 0, this.Oao = 0, this.SelectRoleViewShowRoleList = [], this.SelectRoleViewRecommendRoleList = [], this.CurRoomId = void 0, this.CurRoomTypeId = void 0, this.FAC = void 0, this.NAC = void 0
+        super(...arguments), this.Rao = void 0, this.RogueModeType = void 0, this.Uao = 0, this.Aao = void 0, this.Pao = 0, this.xao = 0, this.wao = void 0, this.Bao = new StateRef_1.StateRef("game_rogue_room_type", "none"), this.bao = void 0, this.qao = new Map, this.Gao = new Map, this.Nao = new Map, this.TempCountdown = void 0, this.ShowRewardList = void 0, this.CurDungeonId = void 0, this.Oao = 0, this.SelectRoleViewShowRoleList = [], this.SelectRoleViewRecommendRoleList = [], this.CurRoomId = void 0, this.CurRoomTypeId = void 0, this.jBC = void 0, this.$BC = void 0
     }
     OnInit() {
         return !0
@@ -87,11 +85,14 @@ class RoguelikeModel extends ModelBase_1.ModelBase {
         this.Nao.set(e, t)
     }
     UpdateRoguelikeCurrency(e, t) {
-        var r = this.GetRoguelikeCurrency(e);
-        this.Nao.set(e, r + t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayerCurrencyChange, e)
+        var o = this.GetRoguelikeCurrency(e);
+        this.Nao.set(e, o + t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayerCurrencyChange, e)
     }
     GetRoguelikeCurrency(e) {
         return this.Nao.get(e) ?? 0
+    }
+    GetRoguelikeInventoryCurrency(e) {
+        return e === RoguelikeDefine_1.INSIDE_CURRENCY_ID && ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsInWeeklyRogue() ? ModelManager_1.ModelManager.WeeklyRogueModel.GetCurrency(e) : this.Nao.get(e) ?? 0
     }
     UpdateDescModel(e) {
         this.Oao = e ? 0 : 1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoguelikeDataUpdate)
@@ -100,10 +101,10 @@ class RoguelikeModel extends ModelBase_1.ModelBase {
         return this.Oao
     }
     GetEntranceViewModel() {
-        return void 0 === this.FAC && (this.FAC = new RoguelikeEntranceViewModel_1.RoguelikeEntranceViewModel), this.FAC
+        return void 0 === this.jBC && (this.jBC = new RoguelikeEntranceViewModel_1.RoguelikeEntranceViewModel), this.jBC
     }
     ClearEntranceViewModel() {
-        this.FAC = void 0
+        this.jBC = void 0
     }
     SetRoguelikeChooseData(e) {
         for (const t of e) this.qao.set(t.c5n, new RoguelikeChooseData_1.RoguelikeChooseData(t))
@@ -112,17 +113,17 @@ class RoguelikeModel extends ModelBase_1.ModelBase {
         return this.qao.get(e)
     }
     GetSortElementInfoArrayMap(e = void 0) {
-        var t, r, o, i = new Map;
-        for ([t, r] of this.RogueInfo.ElementDict) 9 !== t && i.set(t, r);
+        var t, o, r, i = new Map;
+        for ([t, o] of this.RogueInfo.ElementDict) 9 !== t && i.set(t, o);
         if (e)
-            for (var [n, a] of e) 9 !== n && (o = i.get(n) ?? 0, i.set(n, o + a));
-        var l, u, g = new Array,
-            s = new Map;
-        for ([l, u] of i) {
-            var h = new RoguelikeDefine_1.ElementInfo(Number(l), u);
-            e && (h.IsPreview = 0 < (e.get(l) ?? 0)), g.push(h), s.set(h.ElementId, h)
+            for (var [n, a] of e) 9 !== n && (r = i.get(n) ?? 0, i.set(n, r + a));
+        var l, s, u = new Array,
+            g = new Map;
+        for ([l, s] of i) {
+            var h = new RoguelikeDefine_1.ElementInfo(Number(l), s);
+            e && (h.IsPreview = 0 < (e.get(l) ?? 0)), u.push(h), g.set(h.ElementId, h)
         }
-        return g.sort((e, t) => t.Count - e.Count), [g, s]
+        return u.sort((e, t) => t.Count - e.Count), [u, g]
     }
     CheckInRoguelike() {
         var e = DreamLinkController_1.DreamLinkController.GetCurrentActivityData();
@@ -137,30 +138,43 @@ class RoguelikeModel extends ModelBase_1.ModelBase {
         return !(!t || !e || !t.GuideInstArray) && t.GuideInstArray.includes(e.Id)
     }
     GetTalentTreeViewModel() {
-        return void 0 === this.NAC && (this.NAC = new RoguelikeTalentTreeViewModel_1.RoguelikeTalentTreeViewModel), this.NAC
+        return void 0 === this.$BC && (this.$BC = new RoguelikeTalentTreeViewModel_1.RoguelikeTalentTreeViewModel), this.$BC
     }
     ClearTalentTreeViewModel() {
-        this.NAC = void 0
+        this.$BC = void 0
     }
     get RoguelikeSkillDataMap() {
         return this.Gao
     }
     SetRoguelikeSkillData(e, t) {
-        this.Gao.set(e, t), this.NAC?.RefreshLineTypeMap()
+        this.Gao.set(e, t), this.$BC?.RefreshLineTypeMap()
     }
     CheckHasCanUnlockSkill() {
         var e = this.GetParamConfigBySeasonId();
         if (e) {
-            var t, r, o = this.GetRoguelikeCurrency(e.SkillPoint);
-            for ([t, r] of this.RoguelikeSkillDataMap)
-                if (0 === r)
-                    if ((ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueTalentTreeById(t)).Consule[0] <= o) return !0
+            var t, o, r = this.GetRoguelikeCurrency(e.SkillPoint);
+            for ([t, o] of this.RoguelikeSkillDataMap)
+                if (0 === o)
+                    if ((ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueTalentTreeById(t)).Consule[0] <= r) return !0
         }
         return !1
     }
     CheckRoguelikeShopRedDot() {
-        var e, t = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData()?.SeasonData;
-        return !!t && !!(e = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData()) && !(!(t = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueSeasonConfigById(t.UHn)) || (0 === (e = e.GetRogueActivityState()) ? LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoguelikeShopRecord) || this.pil(t.ShopId) <= 0 : 1 !== e || (e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoguelikeShopNextTimeStamp) ?? 0, Time_1.Time.ServerTimeStamp <= e) || !(e = this.GetParamConfigBySeasonId()) || (ModelManager_1.ModelManager.InventoryModel?.GetItemCountByConfigId(e.TokenItem) ?? 0) <= 0 || this.pil(t.ShopId) <= 0))
+        var e = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData()?.SeasonData;
+        if (e) {
+            var t = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData();
+            if (t) {
+                e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueSeasonConfigById(e.UHn);
+                if (e) {
+                    t = t.GetRogueActivityState();
+                    if (0 === t)
+                        for (const o of this.b_0(e.ShopId))
+                            if (!o.IsSoldOut() && !o.IsLocked() && o.IfCanBuy())
+                                if (!ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoguelikeShopItemChecked, o.GetGoodsId())) return !0
+                }
+            }
+        }
+        return !1
     }
     HasBlackFlowerExchanged(e) {
         var t = this.GetParamConfigBySeasonId();
@@ -170,27 +184,30 @@ class RoguelikeModel extends ModelBase_1.ModelBase {
         var e = this.GetParamConfigBySeasonId();
         return !!e && 0 !== e.BlackFlowerDropId
     }
-    pil(e) {
+    HasBossChallengeMode() {
+        return 0 !== this.GetBossChallengeInstId()
+    }
+    GetBossChallengeInstId() {
+        var e = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData()?.SeasonData;
+        return void 0 === e ? 0 : ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueSeasonConfigById(e.UHn).ChallengeInstanceId
+    }
+    b_0(e) {
         var t = ModelManager_1.ModelManager.PayShopModel.GetPayShopFirstTabId(e);
-        return ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(e, t, !1).length
+        return ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(e, t, !1)
     }
     GetMapNoteShowState() {
-        var e = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData();
-        if (!e) return !1;
-        if (!e.GetPreGuideQuestFinishState()) return !1;
-        e = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData()?.SeasonData;
-        if (!e) return !1;
-        e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueSeasonConfigById(e.UHn);
-        if (!e) return !1;
-        e = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig?.GetConfig(e.InstanceDungeonEntrance);
-        if (!e) return !1;
-        let t = !1;
-        return e.InstanceDungeonList.forEach(e => {
-            !ModelManager_1.ModelManager.ExchangeRewardModel.IsFinishInstance(e) && ModelManager_1.ModelManager.InstanceDungeonEntranceModel?.CheckInstanceUnlock(e) && (t = !0)
-        }), t
+        return !1
     }
-    RecordRoguelikeShopRedDot(e) {
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoguelikeShopRecord, e)
+    RecordRoguelikeShopRedDot() {
+        var t = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData()?.SeasonData;
+        if (t) {
+            t = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueSeasonConfigById(t.UHn);
+            if (t) {
+                let e = !1;
+                for (const o of this.b_0(t.ShopId)) o.IsSoldOut() || o.IsLocked() || !o.IfCanBuy() || ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoguelikeShopItemChecked, o.GetGoodsId()) || (ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoguelikeShopItemChecked, o.GetGoodsId()), e = !0);
+                e && (ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.RoguelikeShopItemChecked), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoguelikeDataUpdate))
+            }
+        }
     }
     GetRoguelikeAchievementRedDot() {
         var e = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData()?.SeasonData;

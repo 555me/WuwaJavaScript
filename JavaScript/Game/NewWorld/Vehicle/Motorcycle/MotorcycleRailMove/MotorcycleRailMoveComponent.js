@@ -117,13 +117,13 @@ let MotorcycleRailMoveComponent = class MotorcycleRailMoveComponent extends Enti
     }
     Ing(i) {
         var t = Protocol_1.Aki.Protocol.MNm.create();
-        t.F4n = i, t.TNm = Protocol_1.Aki.Protocol.bNm.Proto_MotorSliderInteractType_NormalExit, Net_1.Net.Call(16903, t, t => {
+        t.F4n = i, t.TNm = Protocol_1.Aki.Protocol.bNm.Proto_MotorSliderInteractType_NormalExit, Net_1.Net.Call(25867, t, t => {
             t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleRailMoveComponent] 请求退出旧轨道失败", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["OldRailCreatureDataId", i], ["ErrorCode", t?.Q4n])
         })
     }
     Eng(i) {
         var t = Protocol_1.Aki.Protocol.MNm.create();
-        t.F4n = i, t.TNm = Protocol_1.Aki.Protocol.bNm.Proto_MotorSliderInteractType_Enter, Net_1.Net.Call(16903, t, t => {
+        t.F4n = i, t.TNm = Protocol_1.Aki.Protocol.bNm.Proto_MotorSliderInteractType_Enter, Net_1.Net.Call(25867, t, t => {
             t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || (Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleRailMoveComponent] 请求进入新轨道失败", ["PbDataId", this.Entity.GetComponent(0)?.GetPbDataId()], ["NewRailCreatureDataId", i], ["ErrorCode", t?.Q4n]), this.$Qm?.GetRailCreatureDataId() === i && this.SetFinishCurrentRailMove())
         })
     }
@@ -261,7 +261,7 @@ let MotorcycleRailMoveComponent = class MotorcycleRailMoveComponent extends Enti
                 var o = this.QRm.GetIsMoveAlongSplineForward();
                 let t = void 0;
                 if (t = 0 === i ? o ? e.LeftTargetId : e.RightTargetId : o ? e.RightTargetId : e.LeftTargetId) {
-                    o = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(t)?.Entity?.GetComponent(347);
+                    o = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(t)?.Entity?.GetComponent(348);
                     if (o && o.GetRailSplineType() === IComponent_1.ESplineType.MotorSlide)
                         if (o.GetRailMoveConfig() || o.InitRailMoveConfig(this.GetRailMoveConfigUeData), o.CheckIsRailCanSwitch(this.QEf), o.GetRelativeSideOfTarget(this.QEf) === i) return o
                 }
@@ -388,5 +388,5 @@ let MotorcycleRailMoveComponent = class MotorcycleRailMoveComponent extends Enti
         for (const t of MotorcycleRailComponent_1.MotorcycleRailComponent.AllRailsThatPlayerInRange) t.GetRailSplineType() === IComponent_1.ESplineType.MotorSlide && t.GetRailMoveConfig() && t.InitRailMoveConfig(this.GetRailMoveConfigUeData)
     }
 };
-MotorcycleRailMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(346)], MotorcycleRailMoveComponent), exports.MotorcycleRailMoveComponent = MotorcycleRailMoveComponent;
+MotorcycleRailMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(347)], MotorcycleRailMoveComponent), exports.MotorcycleRailMoveComponent = MotorcycleRailMoveComponent;
 //# sourceMappingURL=MotorcycleRailMoveComponent.js.map

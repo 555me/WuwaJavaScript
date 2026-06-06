@@ -28,7 +28,7 @@ class InstanceDungeonEntranceFlowAbyss extends InstanceDungeonEntranceFlowBase_1
         })
     }
     async jFc(e, a, n) {
-        await InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(e, a, n, 0, void 0, void 0) ? (ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(9, 5, !0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(9, 7, !0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(9, 8, !0), ModelManager_1.ModelManager.DangoAbyssModel.SaveFormationSelectRole(ModelManager_1.ModelManager.DangoAbyssModel.CurrentSelectChallengeId, a), ModelManager_1.ModelManager.EditBattleTeamModel.SetInstanceDungeonId(void 0)) : this.RevertStep()
+        await InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(e, a, n, 0, void 0, void 0) ? (ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(10, 5, !0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(10, 7, !0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(10, 8, !0), ModelManager_1.ModelManager.DangoAbyssModel.SaveFormationSelectRole(ModelManager_1.ModelManager.DangoAbyssModel.CurrentSelectChallengeId, a), ModelManager_1.ModelManager.EditBattleTeamModel.SetInstanceDungeonId(void 0)) : this.RevertStep()
     }
     OnEditBattleViewCloseCall() {
         ModelManager_1.ModelManager.DangoAbyssModel.SetInAbyssFlow(!1)

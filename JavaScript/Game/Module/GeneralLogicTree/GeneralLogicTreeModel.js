@@ -45,11 +45,11 @@ class GeneralLogicTreeModel extends ModelBase_1.ModelBase {
         var t = MathUtils_1.MathUtils.LongToBigInt(i.C9n);
         let r = this.CYt.get(t);
         if (r) return r.Recover(i), r;
-        let s = !this.IsWakeUp;
+        let o = !this.IsWakeUp;
         switch (i.hps) {
             case Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest:
-                var o = ModelManager_1.ModelManager.QuestNewModel.GetQuest(i.sEs);
-                o ? (n = o.IsHideInTaskList || 11 === o.Type, r = new BaseBehaviorTree_1.BaseBehaviorTree(t, i.sEs, i.hps, o.DungeonId, o.QuestMarkId, o.OnlineType, o.GetUiPriority(), o.IsNewQuest, n), o.SetUpBehaviorTree(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "创建任务行为树时：任务不存在", ["任务Id", i.sEs]);
+                var s = ModelManager_1.ModelManager.QuestNewModel.GetQuest(i.sEs);
+                s ? (n = s.IsHideInTaskList || 11 === s.Type, r = new BaseBehaviorTree_1.BaseBehaviorTree(t, i.sEs, i.hps, s.DungeonId, s.QuestMarkId, s.OnlineType, s.GetUiPriority(), s.IsNewQuest, n), s.SetUpBehaviorTree(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "创建任务行为树时：任务不存在", ["任务Id", i.sEs]);
                 break;
             case Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay: {
                 var n = ModelManager_1.ModelManager.LevelPlayModel.GetProcessingLevelPlayInfo(i.sEs);
@@ -62,20 +62,20 @@ class GeneralLogicTreeModel extends ModelBase_1.ModelBase {
                 break
             }
             case Protocol_1.Aki.Protocol.hps.Proto_BtTypeInst: {
-                o = ModelManager_1.ModelManager.InstanceDungeonModel.GetInstanceDungeonInfo();
-                if (!o) {
+                s = ModelManager_1.ModelManager.InstanceDungeonModel.GetInstanceDungeonInfo();
+                if (!s) {
                     Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "创建副本行为树时：副本不存在", ["副本Id", i.sEs]);
                     break
                 }
                 let e = GeneralLogicTreeDefine_1.COMMONLEVELPLAY_TRACKICONID;
-                switch (o.SubType) {
+                switch (s.SubType) {
                     case 2:
                         e = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeMarkId(1);
                         break;
                     case 1:
                         e = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeMarkId(3)
                 }
-                s = !ModelManager_1.ModelManager.GameModeModel.WorldDone, r = new BaseBehaviorTree_1.BaseBehaviorTree(t, i.sEs, i.hps, ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), e, o.OnlineType, o.GetUiPriority()), o.SetUpBehaviorTree(r);
+                GeneralLogicTreeDefine_1.tempInstanceTreeIdSetNeedCustomMark.has(i.sEs) && (e = GeneralLogicTreeDefine_1.TEMP_INSTANCE_TREE_CUSTOM_MARK_ID), o = !ModelManager_1.ModelManager.GameModeModel.WorldDone, r = new BaseBehaviorTree_1.BaseBehaviorTree(t, i.sEs, i.hps, ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), e, s.OnlineType, s.GetUiPriority()), s.SetUpBehaviorTree(r);
                 break
             }
             default:
@@ -84,7 +84,7 @@ class GeneralLogicTreeModel extends ModelBase_1.ModelBase {
         if (r) {
             this.CYt.set(t, r), this.fYt.set(t, i.d9n);
             let e = this.gYt.get(i.hps);
-            return e || (e = new Map, this.gYt.set(i.hps, e)), e.set(t, r), r.InitTree(i, s), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCreateBehaviorTree, t), r
+            return e || (e = new Map, this.gYt.set(i.hps, e)), e.set(t, r), r.InitTree(i, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCreateBehaviorTree, t), r
         }
         Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "创建行为树失败", ["行为树类型Id", i.hps], ["行为树Id", i.sEs])
     }
@@ -118,8 +118,8 @@ class GeneralLogicTreeModel extends ModelBase_1.ModelBase {
                 } return t.get(i)
     }
     SaveUpdateInfo(e, i) {
-        var t, r, s, e = this.GetBehaviorTree(e);
-        e && (s = (e = e.GetBlackBoard()).CreateShowData(), t = e.ContainTag(8), r = "Disabled" !== ModelManager_1.ModelManager.AutoRunModel.GetAutoRunMode(), s = new MissionViewDefine_1.QuestUpdateTipsShowData(s, r, t, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.QuestUpdateInfoAdd, s), e.RemoveTag(8))
+        var t, r, o, e = this.GetBehaviorTree(e);
+        e && (o = (e = e.GetBlackBoard()).CreateShowData(), t = e.ContainTag(8), r = "Disabled" !== ModelManager_1.ModelManager.AutoRunModel.GetAutoRunMode(), o = new MissionViewDefine_1.QuestUpdateTipsShowData(o, r, t, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.QuestUpdateInfoAdd, o), e.RemoveTag(8))
     }
     SaveUpdateInfoByQuestId(e) {
         var i, e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
@@ -174,8 +174,8 @@ class GeneralLogicTreeModel extends ModelBase_1.ModelBase {
         if (this.GuaranteeActionsWhenLogicTreeRemove.has(i)) {
             var r = this.GuaranteeActionsWhenLogicTreeRemove.get(i);
             for (let e = r.length - 1; 0 <= e; e--) {
-                var s = r[e];
-                if (s.Name === t.Name) return r.splice(e, 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GeneralLogicTree", 93, "移除额外记录的保底行为", ["保底行为", s]), 0 < r.length ? this.GuaranteeActionsWhenLogicTreeRemove.set(i, r) : this.GuaranteeActionsWhenLogicTreeRemove.delete(i), s
+                var o = r[e];
+                if (o.Name === t.Name) return r.splice(e, 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GeneralLogicTree", 93, "移除额外记录的保底行为", ["保底行为", o]), 0 < r.length ? this.GuaranteeActionsWhenLogicTreeRemove.set(i, r) : this.GuaranteeActionsWhenLogicTreeRemove.delete(i), o
             }
         }
     }

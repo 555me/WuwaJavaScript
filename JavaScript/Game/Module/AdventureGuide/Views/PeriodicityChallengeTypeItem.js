@@ -58,7 +58,7 @@ class PeriodicityChallengeTypeItem extends GridProxyAbstract_1.GridProxyAbstract
     RefreshSubText() {
         let e = void 0;
         var t;
-        5 === this.q8e ? e = this.oMd() : 28 === this.q8e ? e = this.nMd() : 29 === this.q8e ? e = this.rMd() : 30 === this.q8e && (e = this.TcC()), e && (this.GetItem(7).SetUIActive(e.IsFinish), this.GetItem(2).SetUIActive(e.RedPoint), this.GetText(8).SetText(e.SubText), (t = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataConf(this.q8e))?.TimeOutDay) && this.IsTimeOutType() && (t = e.LeftTime <= t.TimeOutDay * TimeUtil_1.TimeUtil.OneDaySeconds, this.GetItem(12).SetUIActive(t))
+        5 === this.q8e ? e = this.oMd() : 28 === this.q8e ? e = this.nMd() : 29 === this.q8e ? e = this.rMd() : 30 === this.q8e && (e = this.QfC()), e && (this.GetItem(7).SetUIActive(e.IsFinish), this.GetItem(2).SetUIActive(e.RedPoint), this.GetText(8).SetText(e.SubText), (t = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataConf(this.q8e))?.TimeOutDay) && this.IsTimeOutType() && (t = e.LeftTime <= t.TimeOutDay * TimeUtil_1.TimeUtil.OneDaySeconds, this.GetItem(12).SetUIActive(t))
     }
     oMd() {
         var e, t, i, r, s;
@@ -93,7 +93,7 @@ class PeriodicityChallengeTypeItem extends GridProxyAbstract_1.GridProxyAbstract
             SubText: ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(i) ?? ""
         }
     }
-    TcC() {
+    QfC() {
         var e, t = ModelManager_1.ModelManager.WheelTowerModel.ActivityData;
         if (t && t.IsUnLock() && t.IsInCycle()) return e = t.IsLevelUnlocked(!0) ? "WheelTowerModeTitle_Endless" : "WheelTowerModeTitle_Normal", {
             LeftTime: t.GetCycleRemainTime() ?? 0,

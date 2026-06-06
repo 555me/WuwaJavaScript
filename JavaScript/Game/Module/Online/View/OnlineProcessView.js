@@ -3,10 +3,12 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.OnlineProcessView = void 0;
 const UE = require("ue"),
-    PlatformSdkManagerNew_1 = require("../../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
+    Info_1 = require("../../../../Core/Common/Info"),
+    BackgroundCardById_1 = require("../../../../Core/Define/ConfigQuery/BackgroundCardById"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
     UiManager_1 = require("../../../Ui/UiManager"),
@@ -15,11 +17,13 @@ const UE = require("ue"),
     PlayerTitleItem_1 = require("../../Common/PlayerTitleItem"),
     PersonalOptionItem_1 = require("../../Personal/View/PersonalOptionItem"),
     GenericLayoutNew_1 = require("../../Util/Layout/GenericLayoutNew"),
-    LguiUtil_1 = require("../../Util/LguiUtil"),
-    BackgroundCardById_1 = require("../../../../Core/Define/ConfigQuery/BackgroundCardById");
+    LguiUtil_1 = require("../../Util/LguiUtil");
 class OnlineProcessView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.H8t = void 0, this.j8t = void 0, this.W8t = void 0, this.K8t = void 0, this.Q8t = void 0, this.X8t = void 0, this.$8t = void 0, this.Y8t = void 0, this.g8t = void 0, this.gLt = void 0, this.J8t = (e, t, i) => {
+        super(...arguments), this.H8t = void 0, this.j8t = void 0, this.W8t = void 0, this.K8t = void 0, this.Q8t = void 0, this.X8t = void 0, this.$8t = void 0, this.Y8t = void 0, this.g8t = void 0, this.gLt = void 0, this.Nr0 = () => {
+            var e = ModelManager_1.ModelManager.OnlineModel.CachePlayerData?.ThirdPartyUserId;
+            e && "" !== e && ControllerHolder_1.ControllerHolder.KuroSdkController.OpenProfileCard(e)
+        }, this.J8t = (e, t, i) => {
             t = new PersonalOptionItem_1.PersonalOptionItem(t);
             return t.Refresh(e, !1, i), 1 === e ? this.j8t = t : 2 === e ? this.W8t = t : 3 === e ? this.K8t = t : 4 === e ? this.Q8t = t : 5 === e ? this.X8t = t : 12 === e ? this.$8t = t : 13 === e && (this.Y8t = t), {
                 Key: i,
@@ -54,9 +58,12 @@ class OnlineProcessView extends UiViewBase_1.UiViewBase {
             [14, UE.UIItem],
             [15, UE.UITexture],
             [16, UE.UIItem],
-            [17, UE.UITexture]
+            [17, UE.UITexture],
+            [18, UE.UIButtonComponent],
+            [19, UE.UIText]
         ], this.BtnBindInfo = [
-            [6, this.Z8t]
+            [6, this.Z8t],
+            [18, this.Nr0]
         ]
     }
     async OnBeforeStartAsync() {
@@ -100,8 +107,8 @@ class OnlineProcessView extends UiViewBase_1.UiViewBase {
         e && "" !== e ? t.SetText(e) : t.SetText("")
     }
     Nxa() {
-        var e;
-        PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedShowThirdPartyId() ? (e = "" !== ModelManager_1.ModelManager.OnlineModel.CachePlayerData?.PlayerDetails.Jxa, this.GetItem(12)?.SetUIActive(e), this.GetTexture(15)?.SetUIActive(e), this.GetItem(16)?.SetUIActive(!e), e && (e = ModelManager_1.ModelManager.OnlineModel.CachePlayerData.PlayerDetails.Qxa, this.GetText(13)?.SetText(e))) : (this.GetItem(12)?.SetUIActive(!1), this.GetTexture(15)?.SetUIActive(!1), this.GetItem(16)?.SetUIActive(!1))
+        var e, t;
+        ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (e = "" !== ModelManager_1.ModelManager.OnlineModel.CachePlayerData?.ThirdPartyUserId, this.GetItem(12)?.SetUIActive(e && Info_1.Info.IsPs5Platform()), this.GetButton(18)?.RootUIComp.SetUIActive(e && Info_1.Info.IsXboxPlatform()), t = ModelManager_1.ModelManager.OnlineModel.CachePlayerData.ThirdPartyUserId, e && Info_1.Info.IsPs5Platform() ? this.GetText(13)?.SetText(t) : e && Info_1.Info.IsXboxPlatform() && this.GetText(19)?.SetText(t), this.GetItem(16)?.SetUIActive(!e)) : (this.GetItem(12)?.SetUIActive(!1), this.GetItem(16)?.SetUIActive(!1))
     }
     Gac() {
         var e = ModelManager_1.ModelManager.OnlineModel.CachePlayerData;

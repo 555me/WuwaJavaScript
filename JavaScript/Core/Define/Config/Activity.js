@@ -130,6 +130,9 @@ class Activity {
     get CaptionDecoFunc() {
         return this.captiondecofunc()
     }
+    get HideActivity() {
+        return this.hideactivity()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -352,6 +355,10 @@ class Activity {
     captiondecofunc() {
         var t = this.J7.__offset(this.z7, 84);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    hideactivity() {
+        var t = this.J7.__offset(this.z7, 86);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
     }
 }
 exports.Activity = Activity;

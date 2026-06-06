@@ -5,7 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 const InputDistributeHandle_1 = require("./InputDistributeHandle");
 class InputActionHandle extends InputDistributeHandle_1.InputDistributeHandle {
     constructor() {
-        super(...arguments), this.wut = !1
+        super(...arguments), this.wut = !1, this.TBC = !1
     }
     SetIsPress(t) {
         this.wut = t
@@ -26,10 +26,13 @@ class InputActionHandle extends InputDistributeHandle_1.InputDistributeHandle {
         this.UnBindIgnoreLimit(t)
     }
     InputAction(t) {
-        t ? this.Call(0) : this.Call(1)
+        t ? this.Call(0) : this.Call(1), this.TBC = t
     }
     InputActionIgnoreLimit(t) {
         t ? this.CallIgnoreLimit(0) : this.CallIgnoreLimit(1)
+    }
+    TryReleaseActionIfLimitInputDistributeTag() {
+        this.TBC && this.InputAction(!1)
     }
 }
 exports.InputActionHandle = InputActionHandle;

@@ -3,10 +3,9 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.FriendView = void 0;
 const UE = require("ue"),
+    Info_1 = require("../../../../Core/Common/Info"),
     Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
-    Platform_1 = require("../../../../Launcher/Platform/Platform"),
-    PlatformSdkManagerNew_1 = require("../../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
@@ -78,8 +77,8 @@ class FriendView extends UiViewBase_1.UiViewBase {
         }, this.P9t = () => {
             this.C9t = FriendController_1.FriendController.CreateFriendItemSt(ModelManager_1.ModelManager.FriendModel.GetRecentlyTeamIds(), 0), this.bqe(this.C9t), this.x9t()
         }, this.DDo = () => {
-            var e = !PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.GetSdkFriendOnlyState();
-            PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.SaveSdkFriendOnlyState(e), this.u8t()
+            var e = !ControllerHolder_1.ControllerHolder.KuroSdkController.GetSdkFriendOnlyState();
+            ControllerHolder_1.ControllerHolder.KuroSdkController.SaveSdkFriendOnlyState(e), this.u8t()
         }
     }
     OnRegisterComponent() {
@@ -108,7 +107,7 @@ class FriendView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateFriendViewShow, this.e9t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FriendApplicationListUpdate, this.A9t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddMutePlayer, this.m9t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveMutePlayer, this.m9t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateRecentlyTeamDataEvent, this.P9t)
     }
     async OnBeforeStartAsync() {
-        Platform_1.Platform.IsPs5Platform() && this.GetButton(9)?.SetSelfInteractive(!1), this.y9t = this.GetLoopScrollViewComponent(2).RootUIComp, this.p9t = new ButtonItem_1.ButtonItem(this.GetItem(6)), this.v9t = new ButtonItem_1.ButtonItem(this.GetItem(7));
+        Info_1.Info.IsHomeConsolePlatform() && this.GetButton(9)?.SetSelfInteractive(!1), this.y9t = this.GetLoopScrollViewComponent(2).RootUIComp, this.p9t = new ButtonItem_1.ButtonItem(this.GetItem(6)), this.v9t = new ButtonItem_1.ButtonItem(this.GetItem(7));
         var e = this.GetItem(3);
         this.g9t = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2), e.GetOwner(), this.I9t, !0), this.iPa(), await this.UDt()
     }
@@ -168,26 +167,26 @@ class FriendView extends UiViewBase_1.UiViewBase {
         var e = ConfigManager_1.ConfigManager.FriendConfig.GetFriendLimitByViewType(ModelManager_1.ModelManager.FriendModel.FilterState),
             t = this.GetText(1),
             i = this.C9t.length;
-        let r = "FriendCount";
+        let n = "FriendCount";
         switch (ModelManager_1.ModelManager.FriendModel.FilterState) {
             case 1:
                 break;
             case 2:
-                r = "FriendApplicationCount";
+                n = "FriendApplicationCount";
                 break;
             case 3:
-                r = "FriendMultiplayerCount"
+                n = "FriendMultiplayerCount"
         }
-        LguiUtil_1.LguiUtil.SetLocalText(t, r, i, e), this.GetItem(4).SetUIActive(i <= 0)
+        LguiUtil_1.LguiUtil.SetLocalText(t, n, i, e), this.GetItem(4).SetUIActive(i <= 0)
     }
     bqe(e) {
         this.g9t && 0 < e.length ? (this.y9t?.SetUIActive(!0), this.g9t.RefreshByData(e)) : this.y9t?.SetUIActive(!1)
     }
     iPa() {
-        PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.SupportSwitchFriendShowType() ? (this.GetExtendToggle(10).RootUIComp.SetUIActive(!0), this.GetText(11).SetUIActive(!0), this.rPa()) : (this.GetExtendToggle(10).RootUIComp.SetUIActive(!1), this.GetText(11).SetUIActive(!1))
+        ControllerHolder_1.ControllerHolder.KuroSdkController.SupportSwitchFriendShowType() ? (this.GetExtendToggle(10).RootUIComp.SetUIActive(!0), this.GetText(11).SetUIActive(!0), Info_1.Info.IsPs5Platform() ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "PlatformFriendOnly_PlayStation") : Info_1.Info.IsXboxPlatform() && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "PlatformFriendOnly_Xbox"), this.rPa()) : (this.GetExtendToggle(10).RootUIComp.SetUIActive(!1), this.GetText(11).SetUIActive(!1))
     }
     rPa() {
-        var e = PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.GetSdkFriendOnlyState() ? 1 : 0;
+        var e = ControllerHolder_1.ControllerHolder.KuroSdkController.GetSdkFriendOnlyState() ? 1 : 0;
         this.GetExtendToggle(10).SetToggleState(e)
     }
 }

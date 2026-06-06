@@ -95,7 +95,7 @@ class SdkLoginInfo {
 }
 class LoginModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.BornMode = 1, this.BornLocation = void 0, this.Platform = "", this.QMi = void 0, this.XMi = void 0, this.$Mi = void 0, this.YMi = void 0, this.hGn = void 0, this.XK = LoginDefine_1.ELoginStatus.Init, this.JMi = void 0, this.zMi = !1, this.ZMi = void 0, this.B9e = "", this.eEi = void 0, this.tEi = !1, this.T1h = !1, this.SmokeTestReady = !1, this.CurrentIdStr = "", this.SdkAccountChangeNeedExitFlag = !1, this.PlayStationGameAutoLoginId = "-1", this.iEi = 0, this.oEi = new Map, this.rEi = void 0, this.pSd = void 0, this.nEi = !1, this.sEi = -0, this.aEi = 0, this.yX = void 0, this.rFn = void 0, this.oFn = "0", this.dPa = void 0, this.SdkAccessToken = "", this.SdkAccessTokenRunTime = 0, this.SdkAccessTokenCountingState = !1, this.hEi = 0, this.LoginNotice = void 0, this.lEi = 0, this.ZIa = void 0, this.IsCopyAccount = !1, this.LoginTimeStamp = -0, this.HealthTipTime = -0, this._Ei = 0, this.uEi = 0, this.Coa = void 0, this.goa = void 0, this.foa = void 0, this.cEi = void 0, this.mEi = 10, this.dEi = void 0, this.CEi = void 0, this.gEi = void 0, this.fEi = void 0, this.AutoLoginTimerIdInternal = void 0, this.twa = void 0, this.iwa = void 0, this.kza = void 0, this.Mla = void 0, this.Sla = 0, this.TryBackToGameMaxCount = 5
+        super(...arguments), this.BornMode = 1, this.BornLocation = void 0, this.Platform = "", this.QMi = void 0, this.XMi = void 0, this.$Mi = void 0, this.YMi = void 0, this.hGn = void 0, this.XK = LoginDefine_1.ELoginStatus.Init, this.JMi = void 0, this.zMi = !1, this.ZMi = void 0, this.B9e = "", this.eEi = void 0, this.tEi = !1, this.T1h = !1, this.SmokeTestReady = !1, this.CurrentIdStr = "", this.SdkAccountChangeNeedExitFlag = !1, this.ThirdGameAutoLoginId = "-1", this.iEi = 0, this.oEi = new Map, this.rEi = void 0, this.pSd = void 0, this.nEi = !1, this.sEi = -0, this.aEi = 0, this.yX = void 0, this.rFn = void 0, this.oFn = "0", this.dPa = void 0, this.SdkAccessToken = "", this.SdkAccessTokenRunTime = 0, this.SdkAccessTokenCountingState = !1, this.hEi = 0, this.LoginNotice = void 0, this.lEi = 0, this.ZIa = void 0, this.IsCopyAccount = !1, this.LoginTimeStamp = -0, this.HealthTipTime = -0, this.SelectedUdpHost = "", this.UdpHostPickByDetection = !1, this._Ei = 0, this.uEi = 0, this.Coa = void 0, this.goa = void 0, this.foa = void 0, this.cEi = void 0, this.mEi = 10, this.dEi = void 0, this.CEi = void 0, this.gEi = void 0, this.fEi = void 0, this.AutoLoginTimerIdInternal = void 0, this.twa = void 0, this.iwa = void 0, this.kza = void 0, this.Mla = void 0, this.Sla = 0, this.TryBackToGameMaxCount = 5
     }
     get IsNewAccount() {
         return this.T1h
@@ -304,7 +304,7 @@ class LoginModel extends ModelBase_1.ModelBase {
         return this.XK === t
     }
     SetSdkLoginState(t) {
-        0 === (this.hEi = t) && (this.rEi && this.SetSdkLoginConfig("", "", ""), this.PlayStationGameAutoLoginId = "-1")
+        0 === (this.hEi = t) && (this.rEi && this.SetSdkLoginConfig("", "", ""), this.ThirdGameAutoLoginId = "-1")
     }
     SetSdkLoginInfo(t, e, i) {
         this.dPa || (this.dPa = new SdkLoginInfo), this.dPa.LoginCode = t, this.dPa.Uid = e, this.dPa.UserName = i

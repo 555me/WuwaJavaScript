@@ -4,7 +4,6 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.ActivityRougeData = void 0;
 const Log_1 = require("../../../../../Core/Common/Log"),
     Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
-    MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
@@ -12,10 +11,10 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     ActivityData_1 = require("../../ActivityData");
 class ActivityRougeData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.TFe = 0, this.LFe = 0, this.qra = !1, this.Mgl = void 0
+        super(...arguments), this.qra = !1, this.Mgl = void 0
     }
-    set FunctionBtnRedDot(t) {
-        this.qra = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+    set FunctionBtnRedDot(e) {
+        this.qra = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     get FunctionBtnRedDot() {
         return this.qra
@@ -23,18 +22,12 @@ class ActivityRougeData extends ActivityData_1.ActivityBaseData {
     get SeasonData() {
         return this.Mgl
     }
-    PhraseEx(t) {
-        t = t.Wps;
-        t ? (this.Mgl = t.PS_, ModelManager_1.ModelManager.RoguelikeModel.TempCountdown = t.PS_?.dps, this.TFe = Number(MathUtils_1.MathUtils.LongToBigInt(t.Pps)), this.LFe = Number(MathUtils_1.MathUtils.LongToBigInt(t.Ups)), this.qra = this.GetIfFirstOpen()) : Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 58, "ActivityRougeData无肉鸽额外数据")
+    PhraseEx(e) {
+        e = e.Wps;
+        e ? (this.Mgl = e.PS_, ModelManager_1.ModelManager.RoguelikeModel.TempCountdown = e.PS_?.dps, this.qra = this.GetIfFirstOpen()) : Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 58, "ActivityRougeData无肉鸽额外数据")
     }
     NeedSelfControlFirstRedPoint() {
         return !1
-    }
-    get ReceiveEndOpenTime() {
-        return this.LFe
-    }
-    get ReceiveStartOpenTime() {
-        return this.TFe
     }
     get RedPointShowState() {
         return 2 !== this.GetRogueActivityState() && (!!this.GetIfFirstOpen() || !!this.IsUnLock() && !!this.GetExDataRedPointShowState())
@@ -46,10 +39,10 @@ class ActivityRougeData extends ActivityData_1.ActivityBaseData {
         return !!this.GetPreGuideQuestFinishState() && (this.qra || ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeAchievementRedDot() || ModelManager_1.ModelManager.RoguelikeModel.CheckHasCanUnlockSkill() || ModelManager_1.ModelManager.RoguelikeModel.CheckRoguelikeShopRedDot())
     }
     GetRogueActivityState() {
-        return this.CheckIfInOpenTime() ? 0 : this.CheckIfInTimeInterval(this.TFe, this.LFe) ? 1 : 2
+        return this.CheckIfInOpenTime() ? 0 : 2
     }
-    OnQuestStateChange(t, e) {
-        this.LocalConfig.PreShowGuideQuest.includes(t) && e === Protocol_1.Aki.Protocol.hTs.a3_ && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+    OnQuestStateChange(e, t) {
+        this.LocalConfig.PreShowGuideQuest.includes(e) && t === Protocol_1.Aki.Protocol.hTs.a3_ && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
 }
 exports.ActivityRougeData = ActivityRougeData;

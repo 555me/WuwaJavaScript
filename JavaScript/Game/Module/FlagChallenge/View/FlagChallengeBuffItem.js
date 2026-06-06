@@ -9,7 +9,7 @@ const UE = require("ue"),
     FlagChallengeUtils_1 = require("../FlagChallengeUtils");
 class FlagChallengeBuffItem extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.NTt = void 0, this.dDo = void 0, this.QsC = () => {
+        super(), this.NTt = void 0, this.dDo = void 0, this.ohC = () => {
             this.NTt?.(this.dDo)
         }, this.dDo = t
     }
@@ -25,7 +25,7 @@ class FlagChallengeBuffItem extends UiPanelBase_1.UiPanelBase {
             [7, UE.UIItem],
             [8, UE.UIItem]
         ], this.BtnBindInfo = [
-            [1, this.QsC]
+            [1, this.ohC]
         ]
     }
     OnStart() {
@@ -61,13 +61,13 @@ class FlagChallengeBuffItem extends UiPanelBase_1.UiPanelBase {
         }
     }
     SetStateActive() {
-        this.xJ1(!0), this.Euo(!1), this.AJ1(3), this.Ost(this.dDo.Config.IconPathActive), this.XsC(!0)
+        this.xJ1(!0), this.Euo(!1), this.AJ1(3), this.Ost(this.dDo.Config.IconPathActive), this.nhC(!0)
     }
     SetStateTempActive() {
-        this.xJ1(!0), this.Euo(!1), this.AJ1(2), this.Ost(this.dDo.Config.IconPathActive), this.XsC(!0)
+        this.xJ1(!0), this.Euo(!1), this.AJ1(2), this.Ost(this.dDo.Config.IconPathActive), this.nhC(!0)
     }
     SetStateNotActive() {
-        this.xJ1(!1), this.Euo(!0), this.AJ1(4), this.Ost(this.dDo.Config.IconPathNormal), this.XsC(!1)
+        this.xJ1(!1), this.Euo(!0), this.AJ1(4), this.Ost(this.dDo.Config.IconPathNormal), this.nhC(!1)
     }
     xJ1(t) {
         this.GetSprite(0).SetUIActive(t)
@@ -79,7 +79,7 @@ class FlagChallengeBuffItem extends UiPanelBase_1.UiPanelBase {
         var e = this.GetTexture(5);
         this.SetTextureByPath(t, e)
     }
-    XsC(t) {
+    nhC(t) {
         var e = this.GetTexture(5);
         e.SetChangeColor(t, e.changeColor)
     }

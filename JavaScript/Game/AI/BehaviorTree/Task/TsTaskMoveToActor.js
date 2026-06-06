@@ -39,8 +39,10 @@ class TsTaskMoveToActor extends TsTaskAbortImmediatelyBase_1.default {
             var h = EntitySystem_1.EntitySystem.Get(t);
             if (t && h?.Valid) {
                 this.SelectedTargetLocation.DeepCopy(AiContollerLibrary_1.AiControllerLibrary.GetLocationFromEntity(h)), this.TsUseBounds ? (h = h?.GetComponent(1))?.Valid && (h = h.Owner) && h?.IsValid() && (r = (0, puerts_1.$ref)(void 0), h.D_GetActorBounds(!0, void 0, r, !0), h = (0, puerts_1.$unref)(r).Size(), this.TsEndDistance = h) : this.TsEndDistance = this.EndDistance + e.ScaledRadius;
-                var r, o = s.CharAiDesignComp?.Entity.GetComponent(188);
-                if (o?.Valid && o.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground) switch (this.TsMoveState) {
+                var r = e.MoveComp?.CharacterMovement?.MovementMode,
+                    h = 1 === r || 2 === r,
+                    o = s.CharAiDesignComp?.Entity.GetComponent(188);
+                if (o?.Valid && h) switch (this.TsMoveState) {
                     case 1:
                         o.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Walk);
                         break;
@@ -77,8 +79,9 @@ class TsTaskMoveToActor extends TsTaskAbortImmediatelyBase_1.default {
                     if ((!this.TsNavigationOn || this.CurrentNavigationIndex === this.NavigationPath.length - 1 || this.EndDistanceAllPoints) && a < this.TsEndDistance) this.Finish(!0);
                     else {
                         i < NAVIGATION_COMPLETE_DISTANCE + h.ScaledRadius && this.CurrentNavigationIndex++, this.TsFixFacingWhenEnableRVO && h.MoveComp?.CharacterMovement?.bUseRVOAvoidance ? h.Entity.GetComponent(126)?.EnableFixFacingForVelocityOneFrame(!0, this.TsTurnSpeed) : AiContollerLibrary_1.AiControllerLibrary.TurnToTarget(h, t, this.TsTurnSpeed), o.DivisionEqual(i), h.SetInputDirect(o, !0);
-                        var l = e.CharAiDesignComp?.Entity.GetComponent(188);
-                        if (l?.Valid) switch (this.TsMoveState) {
+                        var l = e.CharAiDesignComp?.Entity.GetComponent(188),
+                            r = h.MoveComp?.CharacterMovement?.MovementMode;
+                        if (l?.Valid && (1 === r || 2 === r)) switch (this.TsMoveState) {
                             case 1:
                                 l.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Walk);
                                 break;

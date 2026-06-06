@@ -69,7 +69,7 @@ class EditFormationView extends UiTickViewBase_1.UiTickViewBase {
             this.k4t(!0);
             var t = ModelManager_1.ModelManager.EditFormationModel;
             for (let e = 0; e < EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++) {
-                var o = e <= i.length ? i[e] : 0,
+                var o = e < i.length ? i[e] : 0,
                     r = e + 1;
                 t.SetEditingRoleId(this._5t, r, o, !1)
             }
@@ -82,7 +82,7 @@ class EditFormationView extends UiTickViewBase_1.UiTickViewBase {
                     var i = r.GetConfigId(),
                         t = r.GetOnlineIndex(),
                         o = r.GetPlayer();
-                    e.AddData(i, t, o)
+                    e.AddData(i ?? 0, t ?? 0, o ?? 0)
                 }
                 UiManager_1.UiManager.OpenView("ExitSkillView", e)
             }
@@ -223,8 +223,8 @@ class EditFormationView extends UiTickViewBase_1.UiTickViewBase {
         return t.FormationRoleList = i, t
     }
     T5t(e) {
-        var i, t = (ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(e))?.GetRoleSkinId();
-        t ? (i = ConfigManager_1.ConfigManager.AudioConfig?.GetRoleConfig(t)?.JoinTeamEvent) && (AudioSystem_1.AudioSystem.PostEvent(i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[Game.EditFormationView] PostEvent", ["Event", i], ["skinId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[Game.EditFormationView] 没有皮肤ID", ["roleId", e])
+        var i = (ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(e))?.GetRoleSkinId();
+        void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[Game.EditFormationView] 没有皮肤ID", ["roleId", e]) : (e = ConfigManager_1.ConfigManager.AudioConfig?.GetRoleConfig(i)?.JoinTeamEvent) && (AudioSystem_1.AudioSystem.PostEvent(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[Game.EditFormationView] PostEvent", ["Event", e], ["skinId", i])
     }
     k4t(e) {
         var i = this.GetButton(8).GetOwner().GetComponentByClass(UE.UIItem.StaticClass());
@@ -237,10 +237,16 @@ class EditFormationView extends UiTickViewBase_1.UiTickViewBase {
     }
     M3e() {
         if (!ModelManager_1.ModelManager.GameModeModel.IsMulti) {
-            var t, o = this._5t !== ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationId;
-            let e = o,
-                i = (e && !this.DOf && (t = ModelManager_1.ModelManager.EditFormationModel.GetEditingRoleIdList(this._5t), e = !t.some(e => RoleUtils_1.RoleUtils.IsSpecialTrialRole(e))), this.GetButton(6).SetSelfInteractive(e), void 0);
-            i = o ? "EditBattleTeamFight" : "EditBattleTeamFighting", LguiUtil_1.LguiUtil.SetLocalText(this.GetText(7), i)
+            var t = this._5t !== ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationId;
+            let i = t;
+            if (i && !this.DOf) {
+                var o = ModelManager_1.ModelManager.EditFormationModel.GetEditingRoleIdList(this._5t);
+                let e = !1;
+                o && (e = o.some(e => RoleUtils_1.RoleUtils.IsSpecialTrialRole(e))), i = !e
+            }
+            this.GetButton(6).SetSelfInteractive(i);
+            let e = void 0;
+            e = t ? "EditBattleTeamFight" : "EditBattleTeamFighting", LguiUtil_1.LguiUtil.SetLocalText(this.GetText(7), e)
         }
     }
     f5t(s, e) {
@@ -272,12 +278,15 @@ class EditFormationView extends UiTickViewBase_1.UiTickViewBase {
         if (i) {
             l.Refresh(i, t, o, r, a, n, s, this.DOf);
             t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i)?.SkillId;
-            if (t)
-                for (const _ of ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillList(t))
-                    if (_.SkillType === EditFormationDefine_1.EXIT_SKILL_TYPE) {
-                        h = _.Icon;
-                        break
-                    }
+            if (t) {
+                o = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillList(t);
+                if (o)
+                    for (const _ of o)
+                        if (_.SkillType === EditFormationDefine_1.EXIT_SKILL_TYPE) {
+                            h = _.Icon;
+                            break
+                        }
+            }
         } else l.ResetRole();
         this.SetSpriteTransitionByPath(h, e)
     }

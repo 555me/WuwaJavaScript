@@ -3,11 +3,12 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.FriendProcessView = void 0;
 const UE = require("ue"),
+    Info_1 = require("../../../../Core/Common/Info"),
     BackgroundCardById_1 = require("../../../../Core/Define/ConfigQuery/BackgroundCardById"),
-    PlatformSdkManagerNew_1 = require("../../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
     UiManager_1 = require("../../../Ui/UiManager"),
@@ -20,7 +21,10 @@ const UE = require("ue"),
     FriendController_1 = require("../FriendController");
 class FriendProcessView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.H8t = void 0, this.j8t = void 0, this.W8t = void 0, this.K8t = void 0, this.Q8t = void 0, this.X8t = void 0, this.$8t = void 0, this.Y8t = void 0, this.g8t = void 0, this.gLt = void 0, this.J8t = (e, i, t) => {
+        super(...arguments), this.H8t = void 0, this.j8t = void 0, this.W8t = void 0, this.K8t = void 0, this.Q8t = void 0, this.X8t = void 0, this.$8t = void 0, this.Y8t = void 0, this.g8t = void 0, this.gLt = void 0, this.Nr0 = () => {
+            var e = ModelManager_1.ModelManager.FriendModel.GetSelectedPlayerOrItemInstance();
+            e && ControllerHolder_1.ControllerHolder.KuroSdkController.OpenProfileCard(e.GetSdkUserId())
+        }, this.J8t = (e, i, t) => {
             i = new PersonalOptionItem_1.PersonalOptionItem(i);
             return i.Refresh(e, !1, t), 1 === e ? this.j8t = i : 2 === e ? this.W8t = i : 3 === e ? this.K8t = i : 4 === e ? this.Q8t = i : 5 === e ? this.X8t = i : 12 === e ? this.$8t = i : 13 === e && (this.Y8t = i), {
                 Key: t,
@@ -58,9 +62,12 @@ class FriendProcessView extends UiViewBase_1.UiViewBase {
             [14, UE.UIItem],
             [15, UE.UITexture],
             [16, UE.UIItem],
-            [17, UE.UITexture]
+            [17, UE.UITexture],
+            [18, UE.UIButtonComponent],
+            [19, UE.UIText]
         ], this.BtnBindInfo = [
-            [6, this.Z8t]
+            [6, this.Z8t],
+            [18, this.Nr0]
         ]
     }
     OnAddEventListener() {
@@ -102,8 +109,8 @@ class FriendProcessView extends UiViewBase_1.UiViewBase {
         FriendController_1.FriendController.CheckRemarkIsValid(e.GetSelectedPlayerOrItemInstance().FriendRemark) ? (i.SetText(`(${e.GetSelectedPlayerOrItemInstance().FriendRemark})`), i.useChangeColor = !0) : (i.SetText(e.GetSelectedPlayerOrItemInstance().PlayerName), i.useChangeColor = !1)
     }
     Nxa() {
-        var e;
-        PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedShowThirdPartyId() ? (e = "" !== ModelManager_1.ModelManager.FriendModel.GetSelectedPlayerOrItemInstance().GetSdkUserId(), this.GetItem(12)?.SetUIActive(!0), this.GetTexture(15)?.SetUIActive(e), this.GetItem(16)?.SetUIActive(!e), e ? (e = ModelManager_1.ModelManager.FriendModel.GetSelectedPlayerOrItemInstance().GetSdkOnlineId(), this.GetText(13)?.SetText(e)) : this.GetText(13)?.SetText("")) : (this.GetItem(12)?.SetUIActive(!1), this.GetTexture(15)?.SetUIActive(!1), this.GetItem(16)?.SetUIActive(!1))
+        var e, i;
+        ControllerHolder_1.ControllerHolder.KuroSdkController?.NeedShowThirdPartyId() ? (e = "" !== ModelManager_1.ModelManager.FriendModel.GetSelectedPlayerOrItemInstance().GetSdkUserId(), this.GetItem(12)?.SetUIActive(e && Info_1.Info.IsPs5Platform()), this.GetButton(18)?.RootUIComp.SetUIActive(e && Info_1.Info.IsXboxPlatform()), i = ModelManager_1.ModelManager.FriendModel.GetSelectedPlayerOrItemInstance().GetSdkOnlineId(), e && Info_1.Info.IsPs5Platform() ? this.GetText(13)?.SetText(i) : e && Info_1.Info.IsXboxPlatform() && this.GetText(19)?.SetText(i), this.GetItem(16)?.SetUIActive(!e)) : (this.GetItem(12)?.SetUIActive(!1), this.GetItem(16)?.SetUIActive(!1))
     }
     r9t() {
         var e = ModelManager_1.ModelManager.FriendModel,

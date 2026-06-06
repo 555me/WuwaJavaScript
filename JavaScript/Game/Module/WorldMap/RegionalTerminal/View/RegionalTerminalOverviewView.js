@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.RegionalTerminalOverviewView = void 0;
 const UE = require("ue"),
+    LogReportDefine_1 = require("../../../LogReport/LogReportDefine"),
     AudioSystem_1 = require("../../../../../Core/Audio/AudioSystem"),
     Log_1 = require("../../../../../Core/Common/Log"),
     CommonParamById_1 = require("../../../../../Core/Define/ConfigCommon/CommonParamById"),
@@ -40,7 +41,8 @@ class RegionalTerminalOverviewView extends UiViewBase_1.UiViewBase {
             }
             return !1
         }, this.nqe = () => {
-            this.pJm && (this.pJm?.TerminalFunction(), this.pJm.CloseTerminalWhenForwarding) && this.CloseMe()
+            var i;
+            this.pJm && (this.pJm?.TerminalFunction(), this.pJm.CloseTerminalWhenForwarding && this.CloseMe(), (i = new LogReportDefine_1.AreaTerminalOpenActivityLogEvent).i_id = this.pJm.Id, i.i_type = 2, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(i))
         }
     }
     OnRegisterComponent() {

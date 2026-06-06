@@ -40,7 +40,7 @@ class WorldMapExtraUiPanelComponent extends MapComponent_1.MapComponent {
             r.Hide()
         }
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 87, "打开地图外部二级界面", ["panelName", e]);
-        r = WorldMapExtraUiPanelComponent.J_C[e];
+        r = WorldMapExtraUiPanelComponent.WdC[e];
         const a = new r[0](e, this);
         a.OpenParam = i, this.iaf.Push(a), a.CreateThenShowByResourceIdAsync(r[1], t).then(() => {
             this.naf(a)
@@ -118,7 +118,7 @@ class WorldMapExtraUiPanelComponent extends MapComponent_1.MapComponent {
     RefreshDragAndScaleParam() {
         this.wSf(), this.RSf()
     }
-}(exports.WorldMapExtraUiPanelComponent = WorldMapExtraUiPanelComponent).J_C = {
+}(exports.WorldMapExtraUiPanelComponent = WorldMapExtraUiPanelComponent).WdC = {
     PhantomArenaMapEntrance: [PhantomArenaMapEntrancePanel_1.PhantomArenaMapEntrancePanel, "UiView_SoundRemnantArenaMap"]
 };
 //# sourceMappingURL=WorldMapExtraUiPanelComponent.js.map

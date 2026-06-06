@@ -9,44 +9,44 @@ const EventDefine_1 = require("../../../../../../Common/Event/EventDefine"),
     ExtraEffectBase_1 = require("./ExtraEffectBase");
 class SyncGameplayCue extends ExtraEffectBase_1.BuffEffect {
     constructor() {
-        super(...arguments), this.f$o = void 0, this.RrC = void 0, this.brC = void 0, this.U1C = [], this.x1C = (e, t) => {
-            this.$rC(t) && (e ? this.B1C(t, !0) : this.vag(t))
+        super(...arguments), this.f$o = void 0, this.koC = void 0, this.qoC = void 0, this.H_C = [], this.j_C = (e, t) => {
+            this.tnC(t) && (e ? this.$_C(t, !0) : this.vag(t))
         }
     }
     OnExecute() {}
     InitParameters(e) {
         e = e.ExtraEffectParameters;
-        e && (this.U1C = e[0]?.split("#")?.map(e => Number(e)) ?? [])
+        e && (this.H_C = e[0]?.split("#")?.map(e => Number(e)) ?? [])
     }
     OnCreated() {
-        this.InstigatorEntity?.Valid && this.InstigatorEntityId !== this.OwnerEntity?.Id ? (this.f$o = this.InstigatorEntity, this.RrC = this.OwnerEntity?.GetComponent(241), this.brC = this.f$o?.Entity?.GetComponent(241), this.brC && this.RrC && this.k1C(this.brC), EventSystem_1.EventSystem.AddWithTarget(this.f$o, EventDefine_1.EEventName.CharGameplayCueChanged, this.x1C)) : CombatLog_1.CombatLog.Error("Skill", this.OwnerEntity, "SyncGameplayCue效果的双方不能是同一人", ["Buff", this.BuffId])
+        this.InstigatorEntity?.Valid && this.InstigatorEntityId !== this.OwnerEntity?.Id ? (this.f$o = this.InstigatorEntity, this.koC = this.OwnerEntity?.GetComponent(241), this.qoC = this.f$o?.Entity?.GetComponent(241), this.qoC && this.koC && this.W_C(this.qoC), EventSystem_1.EventSystem.AddWithTarget(this.f$o, EventDefine_1.EEventName.CharGameplayCueChanged, this.j_C)) : CombatLog_1.CombatLog.Error("Skill", this.OwnerEntity, "SyncGameplayCue效果的双方不能是同一人", ["Buff", this.BuffId])
     }
     OnRemoved() {
-        this.f$o && EventSystem_1.EventSystem.RemoveWithTarget(this.f$o, EventDefine_1.EEventName.CharGameplayCueChanged, this.x1C)
+        this.f$o && EventSystem_1.EventSystem.RemoveWithTarget(this.f$o, EventDefine_1.EEventName.CharGameplayCueChanged, this.j_C)
     }
-    k1C(e) {
-        var t = this.RrC;
+    W_C(e) {
+        var t = this.koC;
         if (t) {
             var i = new Set;
             for (const a of e.GetAllCurrentCueRef()) i.add(a.CueConfig.Id);
             var s = new Set;
             for (const n of t.GetAllCurrentCueRef()) s.add(n.CueConfig.Id);
-            for (const h of i) this.$rC(h) && (s.has(h) ? this.PrC(h) : this.B1C(h, !0));
-            for (const r of s) i.has(r) && this.$rC(r) || this.vag(r)
+            for (const h of i) this.tnC(h) && (s.has(h) ? this.FoC(h) : this.$_C(h, !0));
+            for (const r of s) i.has(r) && this.tnC(r) || this.vag(r)
         }
     }
-    B1C(e, t) {
-        this.RrC?.AddCue(e), t && this.PrC(e)
+    $_C(e, t) {
+        this.koC?.AddCue(e), t && this.FoC(e)
     }
     vag(e) {
-        this.RrC?.RemoveCue(e)
+        this.koC?.RemoveCue(e)
     }
-    PrC(e) {
+    FoC(e) {
         var t;
-        this.RrC && this.brC && (t = this.RrC.GetCueByCueId(e), e = this.brC.GetCueByCueId(e), t instanceof GameplayCueMagnitude_1.GameplayCueMagnitude) && e instanceof GameplayCueMagnitude_1.GameplayCueMagnitude && t.SyncMagnitude(e)
+        this.koC && this.qoC && (t = this.koC.GetCueByCueId(e), e = this.qoC.GetCueByCueId(e), t instanceof GameplayCueMagnitude_1.GameplayCueMagnitude) && e instanceof GameplayCueMagnitude_1.GameplayCueMagnitude && t.SyncMagnitude(e)
     }
-    $rC(e) {
-        return 0 !== this.U1C.length && this.U1C.includes(e)
+    tnC(e) {
+        return 0 !== this.H_C.length && this.H_C.includes(e)
     }
 }
 exports.SyncGameplayCue = SyncGameplayCue;

@@ -52,7 +52,7 @@ class ActivityRegressModel extends ModelBase_1.ModelBase {
         return ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.ActivityId)
     }
     get CheckIfInShowTime() {
-        return this.ActivityData.CheckIfInShowTime()
+        return !!this.ActivityData && this.ActivityData.CheckIfInShowTime()
     }
     get IsActivityOpen() {
         return !!this.ActivityData && this.ActivityData.IsActivityOpen()
@@ -543,7 +543,7 @@ class ActivityRegressModel extends ModelBase_1.ModelBase {
             for (const i of t)
                 for (const a of i.GetValidPoolList() ?? []) {
                     var r = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewInfo(a.Id);
-                    2 !== r?.Type && 9 !== r?.Type || (r = ConfigManager_1.ConfigManager.GachaConfig.GetGachaPoolConfig(a.Id), (r = ModelManager_1.ModelManager.ActivityRegressModel.GetValidGachaPool(r.GachaId)) && !e.includes(r.PreviewIdList[0]) && e.push(r.PreviewIdList[0]))
+                    2 !== r?.Type && 9 !== r?.Type && 11 !== r?.Type || (r = ConfigManager_1.ConfigManager.GachaConfig.GetGachaPoolConfig(a.Id), (r = ModelManager_1.ModelManager.ActivityRegressModel.GetValidGachaPool(r.GachaId)) && !e.includes(r.PreviewIdList[0]) && e.push(r.PreviewIdList[0]))
                 }
             t = ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController?.ActivityData;
             t && 0 < t.HaveFinishCarnivalRole && e.push(t.HaveFinishCarnivalRole)
@@ -557,7 +557,7 @@ class ActivityRegressModel extends ModelBase_1.ModelBase {
             for (const i of t)
                 for (const a of i.GetValidPoolList() ?? []) {
                     var r = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewInfo(a.Id);
-                    2 !== r?.Type && 9 !== r?.Type || (r = ConfigManager_1.ConfigManager.GachaConfig.GetGachaPoolConfig(a.Id), (r = ModelManager_1.ModelManager.ActivityRegressModel.GetValidGachaPool(r.GachaId)) && !e.includes(r) && e.push(r))
+                    2 !== r?.Type && 9 !== r?.Type && 11 !== r?.Type || (r = ConfigManager_1.ConfigManager.GachaConfig.GetGachaPoolConfig(a.Id), (r = ModelManager_1.ModelManager.ActivityRegressModel.GetValidGachaPool(r.GachaId)) && !e.includes(r) && e.push(r))
                 }
         return e
     }

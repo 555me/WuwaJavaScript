@@ -6,13 +6,10 @@ const puerts_1 = require("puerts"),
     UE = require("ue"),
     Log_1 = require("../../../Core/Common/Log"),
     GameplayTagUtils_1 = require("../../../Core/Utils/GameplayTagUtils"),
-    EventDefine_1 = require("../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../Common/Event/EventSystem"),
     GameSettingsDefine_1 = require("../../GameSettings/GameSettingsDefine"),
     GameSettingsManager_1 = require("../../GameSettings/GameSettingsManager"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../Manager/ModelManager"),
-    UiManager_1 = require("../../Ui/UiManager"),
     CreateCharacterController_1 = require("../CreateCharacter/CreateCharacterController"),
     GeneralLogicTreeUtil_1 = require("../GeneralLogicTree/GeneralLogicTreeUtil"),
     PlotController_1 = require("../Plot/PlotController"),
@@ -36,45 +33,45 @@ class PlotBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     static TriggerBlackSequence() {
         PlotController_1.PlotController.TriggerBlackSequence()
     }
-    static ChangePlotWeather(e, t, r) {
-        PlotController_1.PlotController.ChangeWeather(e, t, r)
+    static ChangePlotWeather(e, r, t) {
+        PlotController_1.PlotController.ChangeWeather(e, r, t)
     }
-    static ChangePlotTimeOfDay(e, t, r, a) {
-        PlotController_1.PlotController.ChangePlotTimeOfDay(e, t, r, a / FRAME_PER_SECOND)
+    static ChangePlotTimeOfDay(e, r, t, a) {
+        PlotController_1.PlotController.ChangePlotTimeOfDay(e, r, t, a / FRAME_PER_SECOND)
     }
     static ExecuteSequenceEvents(e) {
         SequenceController_1.SequenceController.RunSequenceFrameEvents(e)
     }
-    static ExecuteEntitySequenceEvents(e, t) {
-        var r = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
-        r?.IsInit ? r.Entity?.GetComponent(177)?.ExecuteEvent(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 26, "场景引用Sequence帧事件找不到实体", ["key", e], ["id", t])
+    static ExecuteEntitySequenceEvents(e, r) {
+        var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r);
+        t?.IsInit ? t.Entity?.GetComponent(177)?.ExecuteEvent(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 26, "场景引用Sequence帧事件找不到实体", ["key", e], ["id", r])
     }
     static TriggerCutChange() {
         SequenceController_1.SequenceController.TriggerCutChange()
     }
-    static OpenChapterUi(e, t) {
-        GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.OpenChapterViewV2(e, t, !0)
+    static OpenChapterUi(e, r) {
+        GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.OpenChapterViewV2(e, r, !0)
     }
     static ShowLogo(e) {
         SequenceController_1.SequenceController.ShowLogo(e)
     }
-    static OpenUiView(e, t, r, a, n = !0, o = !1) {
+    static OpenUiView(e, r, t, a, n = !0, o = !1) {
         switch (ModelManager_1.ModelManager.WorldLevelModel.Sex) {
             case 0:
-                SequenceController_1.SequenceController.OpenUiView(t, a, n, o);
+                SequenceController_1.SequenceController.OpenUiView(r, a, n, o);
                 break;
             case 1:
-                SequenceController_1.SequenceController.OpenUiView(e, r, n, o)
+                SequenceController_1.SequenceController.OpenUiView(e, t, n, o)
         }
     }
-    static OpenUiViewInArray(e, t, r, a, n = !1) {
+    static OpenUiViewInArray(e, r, t, a, n = !1) {
         switch (ModelManager_1.ModelManager.WorldLevelModel.Sex) {
             case 0:
                 var o = (0, puerts_1.$unref)(a);
-                SequenceController_1.SequenceController.OpenUiViewForArray(t, o, n);
+                SequenceController_1.SequenceController.OpenUiViewForArray(r, o, n);
                 break;
             case 1:
-                o = (0, puerts_1.$unref)(r);
+                o = (0, puerts_1.$unref)(t);
                 SequenceController_1.SequenceController.OpenUiViewForArray(e, o, n)
         }
     }
@@ -84,27 +81,27 @@ class PlotBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     static CloseUiView() {
         SequenceController_1.SequenceController.CloseUiView()
     }
-    static PlaySpineAnim(e, t = !0) {
-        SequenceController_1.SequenceController.PlaySpineAnim(e, t)
+    static PlaySpineAnim(e, r = !0) {
+        SequenceController_1.SequenceController.PlaySpineAnim(e, r)
     }
-    static PlaySpineAnimForGender(e, t, r = !0) {
+    static PlaySpineAnimForGender(e, r, t = !0) {
         switch (ModelManager_1.ModelManager.WorldLevelModel.Sex) {
             case 0:
-                SequenceController_1.SequenceController.PlaySpineAnim(t, r);
+                SequenceController_1.SequenceController.PlaySpineAnim(r, t);
                 break;
             case 1:
-                SequenceController_1.SequenceController.PlaySpineAnim(e, r)
+                SequenceController_1.SequenceController.PlaySpineAnim(e, t)
         }
     }
-    static PlaySpineAnimForGenderInArray(e, t) {
+    static PlaySpineAnimForGenderInArray(e, r) {
         switch (ModelManager_1.ModelManager.WorldLevelModel.Sex) {
             case 0:
-                var r = (0, puerts_1.$unref)(t);
-                SequenceController_1.SequenceController.PlaySpineAnimInArray(r);
+                var t = (0, puerts_1.$unref)(r);
+                SequenceController_1.SequenceController.PlaySpineAnimInArray(t);
                 break;
             case 1:
-                r = (0, puerts_1.$unref)(e);
-                SequenceController_1.SequenceController.PlaySpineAnimInArray(r)
+                t = (0, puerts_1.$unref)(e);
+                SequenceController_1.SequenceController.PlaySpineAnimInArray(t)
         }
     }
     static CloseSpineAnim(e) {
@@ -114,8 +111,8 @@ class PlotBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         e = (0, puerts_1.$unref)(e);
         SequenceController_1.SequenceController.CloseSpineAnimInArray(e)
     }
-    static AdditionSeqPlay(e, t, r, a) {
-        e ? SequenceController_1.SequenceController.AdditionSeqPlay(e, t, r, a) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 45, "AdditionSeqPlay 没找到LevelSequence")
+    static AdditionSeqPlay(e, r, t, a) {
+        e ? SequenceController_1.SequenceController.AdditionSeqPlay(e, r, t, a) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 45, "AdditionSeqPlay 没找到LevelSequence")
     }
     static AdditionSeqEnd() {
         SequenceController_1.SequenceController.AdditionSeqEnd()
@@ -136,25 +133,33 @@ class PlotBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         ModelManager_1.ModelManager.GravityFlipModel.GravityFlipComp?.RemoveInteractTag()
     }
     static TriggerTagToInteractingGravityMachine(e) {
-        var t = ModelManager_1.ModelManager.GravityFlipModel.GravityFlipEntity?.GetComponent(220),
+        var r = ModelManager_1.ModelManager.GravityFlipModel.GravityFlipEntity?.GetComponent(220),
             e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.TagName);
-        t?.HasTag(e) && t?.RemoveTag(e), t?.AddTag(e)
+        r?.HasTag(e) && r?.RemoveTag(e), r?.AddTag(e)
     }
-    static ShowBgIcon(e, t, r) {
-        UiManager_1.UiManager.GetViewByName("PlotSubtitleView")?.SetIconBySequence(e, t, r)
+    static ShowBgIcon(r, t, a) {
+        ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.RunWithPlotSubtitleView("ShowBgIcon", e => {
+            e.SetIconBySequence(r, t, a)
+        })
     }
     static BindItemInspectActor(e) {
-        var t = ModelManager_1.ModelManager.SequenceModel.CurLevelSeqActor;
-        t?.IsValid() && (t = t.SequencePlayer.GetSpawnedActorByGuid(e.Guid, !0))?.IsValid() && ControllerHolder_1.ControllerHolder.ItemInspectController.BindItemInspectActor(t)
+        var r = ModelManager_1.ModelManager.SequenceModel.CurLevelSeqActor;
+        r?.IsValid() && (r = r.SequencePlayer.GetSpawnedActorByGuid(e.Guid, !0))?.IsValid() && ControllerHolder_1.ControllerHolder.ItemInspectController.BindItemInspectActor(r)
     }
     static EnablePlotInteract(e) {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnableInteractPlot, e, !1, "Blueprint")
+        ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EnableInteractPlot(e, !1, "Blueprint")
     }
-    static EnableCameraShake(e, t) {
-        ControllerHolder_1.ControllerHolder.SequenceController.EnableCameraShake(e, t)
+    static EnableCameraShake(e, r) {
+        ControllerHolder_1.ControllerHolder.SequenceController.EnableCameraShake(e, r)
     }
     static NeedFlowAdaption() {
         return !!GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.FlowAdaptation)
+    }
+    static OpenCaptionImage(e, r, t, a) {
+        ControllerHolder_1.ControllerHolder.PlotCaptionImageController.OpenAsync(e, r, {
+            UiStartAnimName: t,
+            UiEndAnimName: a
+        })
     }
 }
 exports.default = PlotBlueprintFunctionLibrary;

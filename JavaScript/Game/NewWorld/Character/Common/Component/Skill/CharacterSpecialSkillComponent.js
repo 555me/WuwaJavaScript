@@ -26,6 +26,7 @@ const Protocol_1 = require("../../../../../../Core/Define/Net/Protocol"),
     SpecialSkillKatixiya_1 = require("./SpecialSkill/SpecialSkillKatixiya"),
     SpecialSkillLinnai_1 = require("./SpecialSkill/SpecialSkillLinnai"),
     SpecialSkillLuPa_1 = require("./SpecialSkill/SpecialSkillLuPa"),
+    SpecialSkillRebecca_1 = require("./SpecialSkill/SpecialSkillRebecca"),
     SpecialSkillShachong_1 = require("./SpecialSkill/SpecialSkillShachong"),
     SpecialSkillXiaKong_1 = require("./SpecialSkill/SpecialSkillXiaKong"),
     SpecialSkillXigelika_1 = require("./SpecialSkill/SpecialSkillXigelika"),
@@ -46,7 +47,8 @@ const Protocol_1 = require("../../../../../../Core/Define/Net/Protocol"),
         [1210, SpecialSkillAimisi_1.SpecialSkillAimisi],
         [1108, SpecialSkillFeiXue_1.SpecialSkillFeiXue],
         [6717e5, SpecialSkillShachong_1.SpecialSkillShachong],
-        [650000084, SpecialSkillShachong_1.SpecialSkillShachong]
+        [650000084, SpecialSkillShachong_1.SpecialSkillShachong],
+        [1308, SpecialSkillRebecca_1.SpecialSkillRebecca]
     ]);
 let CharacterSpecialSkillComponent = class CharacterSpecialSkillComponent extends EntityComponent_1.EntityComponent {
     constructor() {

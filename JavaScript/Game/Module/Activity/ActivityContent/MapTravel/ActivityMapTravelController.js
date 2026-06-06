@@ -26,10 +26,10 @@ class ActivityMapTravelController extends ActivityControllerBase_1.ActivityContr
         }
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(16967, this.uFl)
+        Net_1.Net.Register(15045, this.uFl)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(16967)
+        Net_1.Net.UnRegister(15045)
     }
     OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange, this.DSe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, ActivityMapTravelController.qdi)
@@ -57,15 +57,15 @@ class ActivityMapTravelController extends ActivityControllerBase_1.ActivityContr
     }
     static RequestMapTravelLevelUp(t) {
         var e = Protocol_1.Aki.Protocol.Bp_.create();
-        Net_1.Net.Call(20607, e, e => {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25782), t?.(!1)) : (e = ActivityMapTravelController.GetMapTravelData()) ? (e.TravelLevel++, t?.(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.Id), ActivityMapTravelController.eVl(e)) : t?.(!1) : t?.(!1)
+        Net_1.Net.Call(20967, e, e => {
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21087), t?.(!1)) : (e = ActivityMapTravelController.GetMapTravelData()) ? (e.TravelLevel++, t?.(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.Id), ActivityMapTravelController.eVl(e)) : t?.(!1) : t?.(!1)
         })
     }
     static RequestMultiMapTravelTaskReward(r) {
         var e = Protocol_1.Aki.Protocol.E8u.create();
-        e.gps = r, Net_1.Net.Call(29504, e, e => {
+        e.gps = r, Net_1.Net.Call(15087, e, e => {
             if (e)
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22705);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15076);
                 else {
                     const t = ActivityMapTravelController.GetMapTravelData();
                     t && (r.forEach(e => {
@@ -76,15 +76,15 @@ class ActivityMapTravelController extends ActivityControllerBase_1.ActivityContr
     }
     static RequestTakeTaskFinalReward() {
         var e = Protocol_1.Aki.Protocol.Up_.create();
-        Net_1.Net.Call(17199, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19909) : (e = ActivityMapTravelController.GetMapTravelData()) && (e.TaskFinalRewardData.IsReceived = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MapTravelTaskRefresh)))
+        Net_1.Net.Call(24756, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28220) : (e = ActivityMapTravelController.GetMapTravelData()) && (e.TaskFinalRewardData.IsReceived = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MapTravelTaskRefresh)))
         })
     }
     static RequestMultiTakeSoarChallengeReward(r) {
         var e = Protocol_1.Aki.Protocol.zHc.create();
-        e.B6n = r, Net_1.Net.Call(15407, e, e => {
+        e.B6n = r, Net_1.Net.Call(15048, e, e => {
             if (e)
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15573);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18956);
                 else {
                     const t = ActivityMapTravelController.GetMapTravelData();
                     t && (r.forEach(e => {

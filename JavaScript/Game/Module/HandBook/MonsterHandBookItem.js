@@ -91,9 +91,8 @@ class MonsterHandBookMonsterItem extends LoopScrollMediumItemGrid_1.LoopScrollMe
     OnRefresh(t, e, i) {
         this.HandBookId = t, this.SetSelected(e);
         t = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterInfoConfig(this.HandBookId);
-        if (t) {
-            e = ConfigManager_1.ConfigManager.HandBookConfig.GetMonsterHandBookConfigById(this.HandBookId);
-            if (e?.DefaultUnlock) {
+        if (t)
+            if (ConfigManager_1.ConfigManager.HandBookConfig.GetMonsterHandBookConfigById(this.HandBookId)?.DefaultUnlock) {
                 this.Rjt = !1;
                 const n = {
                     Type: 3,
@@ -103,20 +102,19 @@ class MonsterHandBookMonsterItem extends LoopScrollMediumItemGrid_1.LoopScrollMe
                 };
                 void this.Apply(n)
             } else {
-                var s = ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(0, this.HandBookId),
-                    e = !(0 < e.OriginalFormInfoId || s?.IsRead);
-                this.Rjt = void 0 === s;
+                var e = ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(0, this.HandBookId),
+                    s = !e?.IsRead;
+                this.Rjt = void 0 === e;
                 const n = {
                     Type: 3,
                     Data: this.HandBookId,
                     MonsterId: this.Rjt ? void 0 : t.Id,
-                    IsNewVisible: !this.Rjt && e,
+                    IsNewVisible: !this.Rjt && s,
                     IsPhantomLock: this.Rjt,
                     BottomTextId: this.Rjt ? "Text_UnDiscovered_Text" : t.Name
                 };
                 this.Apply(n)
             }
-        }
     }
     OnSelected(t) {
         this.SetSelected(!0, !0), t && this.OnExtendToggleStateChanged(1)

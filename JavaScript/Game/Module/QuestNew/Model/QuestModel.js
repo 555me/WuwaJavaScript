@@ -57,7 +57,7 @@ class QuestNewModel extends ModelBase_1.ModelBase {
     }
     InitQuestConfig() {
         var e;
-        PublicUtil_1.PublicUtil.UseDbConfig() || (this.ono.clear(), this.rno.clear(), e = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfig.QuestListDir), GeneralLogicTreeConfigUtil_1.GeneralLogicTreeConfigUtil.InitConfig(e, this.Zpi))
+        PublicUtil_1.PublicUtil.UseDbConfig() || (this.ono.clear(), this.rno.clear(), e = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfig.QuestListExportDir), GeneralLogicTreeConfigUtil_1.GeneralLogicTreeConfigUtil.InitConfig(e, this.Zpi))
     }
     AddQuest(e) {
         var t, i = this.GetQuestConfig(e);
@@ -151,7 +151,7 @@ class QuestNewModel extends ModelBase_1.ModelBase {
     GetQuestNodeConfig(e, t) {
         if (!PublicUtil_1.PublicUtil.UseDbConfig()) return this.rno.get(e)?.get(t);
         let i = this.rno.get(e),
-            r = (i = i || new Map).get(t);
+            r = (i || (i = new Map, this.rno.set(e, i)), i.get(t));
         if (!r) {
             e = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestNodeConfig(e, t);
             if (!e) return;

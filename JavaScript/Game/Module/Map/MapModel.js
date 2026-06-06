@@ -24,7 +24,7 @@ const Json_1 = require("../../../Core/Common/Json"),
     MapLogger_1 = require("./Misc/MapLogger");
 class MapModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.MDi = 0, this.EDi = void 0, this.SDi = void 0, this.yDi = void 0, this.IDi = void 0, this.TDi = void 0, this.LDi = void 0, this.Nhl = void 0, this.DDi = void 0, this.Kpc = void 0, this.UDi = void 0, this.hCC = new Set, this.ADi = void 0, this.SSl = void 0, this.PDi = void 0, this.K4u = [], this.UnlockMapBlockIds = [], this.LastSafeLocation = Vector_1.Vector.Create(), this.CacheEnrichmentAreaWorldMapCircle = void 0, this.CacheEnrichmentAreaEntityId = 0, this.HonamiScanMarkInfo = new Map, this.Wcl = void 0, this.Qcl = void 0, this.MapLifeEventListenerTriggerMap = void 0, this.Qcc = [], this.Tj1 = new Set, this.of1 = new Map, this.rQd = void 0, this.LastHighLevelAreaInner = void 0, this.hAg = void 0, this.yW1 = new Map, this.SW1 = new TrimLru_1.TrimLru(3)
+        super(...arguments), this.MDi = 0, this.EDi = void 0, this.SDi = void 0, this.yDi = void 0, this.IDi = void 0, this.TDi = void 0, this.LDi = void 0, this.Nhl = void 0, this.DDi = void 0, this.Kpc = void 0, this.UDi = void 0, this.UvC = new Set, this.ADi = void 0, this.SSl = void 0, this.PDi = void 0, this.K4u = [], this.UnlockMapBlockIds = [], this.LastSafeLocation = Vector_1.Vector.Create(), this.CacheEnrichmentAreaWorldMapCircle = void 0, this.CacheEnrichmentAreaEntityId = 0, this.HonamiScanMarkInfo = new Map, this.Wcl = void 0, this.Qcl = void 0, this.MapLifeEventListenerTriggerMap = void 0, this.Qcc = [], this.Tj1 = new Set, this.of1 = new Map, this.rQd = void 0, this.LastHighLevelAreaInner = void 0, this.hAg = void 0, this.yW1 = new Map, this.SW1 = new TrimLru_1.TrimLru(3)
     }
     get LastHighLevelArea() {
         return this.LastHighLevelAreaInner
@@ -425,14 +425,14 @@ class MapModel extends ModelBase_1.ModelBase {
         return void 0 !== r && this.IsMarkForbidGravityTeleport(e, r) && (t.ShowFlag = Protocol_1.Aki.Protocol.U5s.Proto_ShowDisable), t
     }
     UpdateCompleteMarks(e) {
-        this.hCC.clear();
-        for (const t of e) this.hCC.add(t)
+        this.UvC.clear();
+        for (const t of e) this.UvC.add(t)
     }
     SetCompleteMarkState(e) {
-        for (const t of e) this.hCC.add(t)
+        for (const t of e) this.UvC.add(t)
     }
     IsCompleteMark(e) {
-        return this.hCC.has(e)
+        return this.UvC.has(e)
     }
     IsMarkForbidGravityTeleport(e, t) {
         var r = this.GetMarkMapConfigId(e, t);
@@ -659,7 +659,7 @@ class MapModel extends ModelBase_1.ModelBase {
         if ("q" === t) return r = ModelManager_1.ModelManager.QuestNewModel.GetQuestName(e), ConfigManager_1.ConfigManager.TextConfig.GetMultiText("Mark_Quest_Occupied_Text", r);
         if ("l" === t) {
             var r = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(e);
-            if (void 0 !== r) return t = r.Name, ConfigManager_1.ConfigManager.TextConfig.GetMultiText("Mark_Play_Occupied_Text", t)
+            if (void 0 !== r) return t = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(r.NameKey), ConfigManager_1.ConfigManager.TextConfig.GetMultiText("Mark_Play_Occupied_Text", t)
         }
     }
     InitTeleportMarkQueryCache() {

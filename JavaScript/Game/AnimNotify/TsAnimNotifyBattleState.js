@@ -2,13 +2,15 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 });
-const UE = require("ue"),
+const TsAnimNotifyBase_1 = require("./TsAnimNotifyBase"),
     TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifyBattleState extends UE.KuroAnimNotify {
+class TsAnimNotifyBattleState extends TsAnimNotifyBase_1.default {
     constructor() {
         super(...arguments), this.取消无敌 = !1
     }
-    Constructor() {}
+    Constructor() {
+        super.Constructor()
+    }
     K2_Notify(t, e) {
         var t = t.GetOwner();
         return t instanceof TsBaseCharacter_1.default && (t = (t?.CharacterActorComponent?.Entity).GetComponent(220), this.取消无敌) && t && t.RemoveTag(501201e3), !0

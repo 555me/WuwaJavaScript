@@ -47,8 +47,8 @@ class BeamCastInfo {
 }
 let SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = class SceneItemBeamCastComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Lo = void 0, this.EIe = void 0, this.vtn = void 0, this.mBe = void 0, this.Lie = void 0, this.Hte = void 0, this.Smn = void 0, this.Imn = -0, this.Tmn = void 0, this.mWi = void 0, this.Rmn = -0, this.bmn = void 0, this.Uai = !1, this.j4a = void 0, this.nxe = 1, this.n$m = 0, this.s$m = 0, this.a$m = [], this.h$m = 0, this.l$m = void 0, this._$m = void 0, this.u$m = 0, this.c$m = !1, this.c$l = void 0, this.d$m = void 0, this.SceneInteractionActor = void 0, this.ruC = void 0, this.$gC = Rotator_1.Rotator.Create(), this.ouC = Vector_1.Vector.Create(1, 0, 0), this.gii = Rotator_1.Rotator.Create(), this.iRC = Vector_1.Vector.Create(), this.rRC = 0, this.Rnn = () => {
-            this.Uai = !0, this.mBe.IsInState(0) || this.g_n(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.g_n) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.g_n), this.SceneInteractionActor = this.Hte?.GetInteractionMainActor(), this.Hte.ActorScaleProxy.Reciprocal(this.iRC), this.SceneInteractionActor && this.Lo?.Reflection && (this.$gC.Set(this.Lo?.Reflection?.NormalVector?.Y ?? 0, this.Lo?.Reflection?.NormalVector?.Z ?? 0, this.Lo?.Reflection?.NormalVector?.X ?? 0), this.gii.FromUeRotator(this.SceneInteractionActor.K2_GetActorRotation()), this.WgC())
+        super(...arguments), this.Lo = void 0, this.EIe = void 0, this.vtn = void 0, this.mBe = void 0, this.Lie = void 0, this.Hte = void 0, this.Smn = void 0, this.Imn = -0, this.Tmn = void 0, this.mWi = void 0, this.Rmn = -0, this.bmn = void 0, this.Uai = !1, this.j4a = void 0, this.nxe = 1, this.n$m = 0, this.s$m = 0, this.a$m = [], this.h$m = 0, this.l$m = void 0, this._$m = void 0, this.u$m = 0, this.c$m = !1, this.c$l = void 0, this.d$m = void 0, this.SceneInteractionActor = void 0, this.zdC = void 0, this.gpC = Rotator_1.Rotator.Create(), this.ZdC = Vector_1.Vector.Create(1, 0, 0), this.gii = Rotator_1.Rotator.Create(), this.pwC = Vector_1.Vector.Create(), this.vwC = 0, this.Rnn = () => {
+            this.Uai = !0, this.mBe.IsInState(0) || this.g_n(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.g_n) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.g_n), this.SceneInteractionActor = this.Hte?.GetInteractionMainActor(), this.Hte.ActorScaleProxy.Reciprocal(this.pwC), this.SceneInteractionActor && this.Lo?.Reflection && (this.gpC.Set(this.Lo?.Reflection?.NormalVector?.Y ?? 0, this.Lo?.Reflection?.NormalVector?.Z ?? 0, this.Lo?.Reflection?.NormalVector?.X ?? 0), this.gii.FromUeRotator(this.SceneInteractionActor.K2_GetActorRotation()), this.CpC())
         }, this.g_n = () => {
             this.Gmn()
         }, this.Nmn = (t, e) => {
@@ -59,10 +59,10 @@ let SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = class SceneItemB
             e?.IsValid() ? (((t = this.a$m[this.h$m]).BeamSplineActor = e).K2_AttachToActor(this.Hte.Owner, void 0, 2, 2, 2, !1), e.D_K2_SetActorRelativeLocation(t.BeamStartPosRel.ToUeVector(), !1, void 0, !1), (e = e.GetComponentByClass(UE.SplineComponent.StaticClass())).ClearSplinePoints(), e.D_SetSplinePoints(this.bmn, 0, !0), t.BeamSplineComp = e, this.YDg(this.h$m), this.h$m++, this.h$m >= this.n$m && this.l$m && (TimerSystem_1.TimerSystem.Remove(this.l$m), this.l$m = void 0, this.c$m) && this.g$m()) : this.C$m("[BeamCastComp] BeamSplineActor创建失败")
         }, this.u$l = (t, e, i, s) => {
             this.d$m?.has(s) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "[BeamCastComp] TraceHitResultHandle 处理异步Trace结果", ["frame", i], ["index", s], ["hitResult", e.HitResult], ["isHit", t]), i = this.d$m.get(s)[0], this.Kmn(e, i), e.ClearCacheData(), this.d$m?.delete(s))
-        }, this.nuC = () => {
-            this.ruC && this.Lo?.Reflection && (this.rRC = 0, this.kmn() && !this.Wmn() && this.Gmn(), this.suC())
-        }, this.auC = () => {
-            this.v$m(), this.jmn(), this.WUn(-1), this.zuC(), this.Omn("[BeamCastComp] 反射停止，停止Tick"), this.mFr()
+        }, this.emC = () => {
+            this.zdC && this.Lo?.Reflection && (this.vwC = 0, this.kmn() && !this.Wmn() && this.Gmn(), this.tmC())
+        }, this.imC = () => {
+            this.v$m(), this.jmn(), this.WUn(-1), this.SfC(), this.Omn("[BeamCastComp] 反射停止，停止Tick"), this.mFr()
         }
     }
     OnInitData(t) {
@@ -91,8 +91,8 @@ let SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = class SceneItemB
     OnStart() {
         if (this.vtn = this.Entity.GetComponent(93), this.mBe = this.Entity.GetComponent(146), this.Hte = this.Entity.GetComponent(217), this.Lie = this.Entity.GetComponent(211), !(this.vtn && this.mBe && this.Hte && this.Lie)) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[BeamCastComp] 组件缺失", ["PbDataId", this.EIe?.GetPbDataId()], ["RangeComponent", !!this.vtn], ["SceneItemStateComponent", !!this.mBe], ["SceneItemActorComponent", !!this.Hte], ["EntityCommonTagComponent", !!this.Lie]), !1;
         if (this.Lo.Reflection) {
-            if (this.ruC = this.Entity.GetComponent(228), !this.ruC) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 93, "[BeamCastComp] 光线接收组件缺失，无法进行反射", ["PbDataId", this.EIe?.GetPbDataId()]), !1;
-            EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamReflectStop, this.auC), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamReflectStart, this.nuC)
+            if (this.zdC = this.Entity.GetComponent(228), !this.zdC) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 93, "[BeamCastComp] 光线接收组件缺失，无法进行反射", ["PbDataId", this.EIe?.GetPbDataId()]), !1;
+            EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamReflectStop, this.imC), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamReflectStart, this.emC)
         }
         return this.Tmn = new Set, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.Nmn), !0
     }
@@ -105,10 +105,10 @@ let SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = class SceneItemB
         this.Q4a(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.Nmn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.Nmn), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.g_n) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.g_n);
         let t = 0;
         for (const e of this.a$m) e.BeamSplineActor?.IsValid() && (e.BeamSplineActor.K2_DetachFromActor(), ActorSystem_1.ActorSystem.Put("SceneItemBeamCastComponent.OnEnd", e.BeamSplineActor)), e.BeamEffectHandle && EffectSystem_1.EffectSystem.IsValid(e.BeamEffectHandle) && EffectSystem_1.EffectSystem.StopEffectById(e.BeamEffectHandle, "[BeamCastComp.OnEnd]", !0), e.HitEffectHandle && EffectSystem_1.EffectSystem.IsValid(e.HitEffectHandle) && EffectSystem_1.EffectSystem.StopEffectById(e.HitEffectHandle, "[BeamCastComp.OnEnd]", !0), e.StartEffectHandle && EffectSystem_1.EffectSystem.IsValid(e.StartEffectHandle) && EffectSystem_1.EffectSystem.StopEffectById(e.StartEffectHandle, "[BeamCastComp.OnEnd]", !0), e.CastingActor = void 0, this.y$m(t), t++;
-        return this.a$m = [], this.bmn.Empty(), this.Tmn = void 0, this.mWi = void 0, this.l$m && (TimerSystem_1.TimerSystem.Remove(this.l$m), this.l$m = void 0), this._$m && (TimerSystem_1.TimerSystem.Remove(this._$m), this._$m = void 0), this.d$m?.clear(), this.h$m = 0, this.u$m = 0, (this.c$m = !1, puerts_1.releaseManualReleaseDelegate)(this.u$l), this.c$l = void 0, this.ruC = void 0, EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.BeamReflectStop, this.auC) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.BeamReflectStop, this.auC), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.BeamReflectStart, this.nuC) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.BeamReflectStart, this.nuC), !0
+        return this.a$m = [], this.bmn.Empty(), this.Tmn = void 0, this.mWi = void 0, this.l$m && (TimerSystem_1.TimerSystem.Remove(this.l$m), this.l$m = void 0), this._$m && (TimerSystem_1.TimerSystem.Remove(this._$m), this._$m = void 0), this.d$m?.clear(), this.h$m = 0, this.u$m = 0, (this.c$m = !1, puerts_1.releaseManualReleaseDelegate)(this.u$l), this.c$l = void 0, this.zdC = void 0, EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.BeamReflectStop, this.imC) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.BeamReflectStop, this.imC), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.BeamReflectStart, this.emC) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.BeamReflectStart, this.emC), !0
     }
     OnTick(t) {
-        !this.kmn() || this.Tmn.size < 0 || (this.Lo.Reflection && this.ruC ? (0 === this.rRC ? this.suC() : this.Fmn(!1), this.rRC++, this.rRC %= 2) : this.Fmn(!1))
+        !this.kmn() || this.Tmn.size < 0 || (this.Lo.Reflection && this.zdC ? (0 === this.vwC ? this.tmC() : this.Fmn(!1), this.vwC++, this.vwC %= 2) : this.Fmn(!1))
     }
     OnChangeTimeDilation(t) {
         var e = this.Entity.GetComponent(135)?.CurrentTimeScale ?? 1;
@@ -119,7 +119,7 @@ let SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = class SceneItemB
         this.kmn() ? (this.Vmn(), this.p$m(), 1 < this.n$m ? (this.c$m = !0, this.g$m()) : this.Tmn.size < 0 && !this.Lo?.DisableDynamicRange ? this.Omn("[BeamCastComp] 范围内无Actor，停止Tick") : this.Hmn()) : (this.v$m(), this.jmn(), this.WUn(-1), this.Omn("[BeamCastComp] 不在活跃状态，停止Tick"))
     }
     kmn() {
-        return !!(!this.Lo?.Reflection || this.ruC && this.ruC.CanReceiveBeam()) && this.Uai && this.Lie.HasTag(this.Imn)
+        return !!(!this.Lo?.Reflection || this.zdC && this.zdC.CanReceiveBeam()) && this.Uai && this.Lie.HasTag(this.Imn)
     }
     Wmn() {
         return void 0 === this.Smn
@@ -165,7 +165,7 @@ let SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = class SceneItemB
                     i = void 0;
                 for (let t = 0; t < o.GetHitCount(); ++t) {
                     var r, a, n, _ = o.Actors.Get(t);
-                    _?.IsValid() && ((n = this.ftn(_)) && n.Id === this.Entity.Id || (n = o.ImpactPointX_Array.Get(t), r = o.ImpactPointY_Array.Get(t), a = o.ImpactPointZ_Array.Get(t), n = Vector_1.Vector.Create(n, r, a), r = MathUtils_1.MathUtils.CommonTempVector, MathUtils_1.MathUtils.InverseTransformPosition(this.Hte.ActorLocationProxy, this.Hte.ActorRotationProxy, this.iRC, n, r), this.Lo?.Reflection ? (a = MathUtils_1.MathUtils.VectorDistance(r, h.BeamStartPosRel)) < 0 || a > e || (i = _, e = a) : (n = r.Z - h.BeamStartPosRel.Z) < 0 || n > e || (i = _, e = n)))
+                    _?.IsValid() && ((n = this.ftn(_)) && n.Id === this.Entity.Id || (n = o.ImpactPointX_Array.Get(t), r = o.ImpactPointY_Array.Get(t), a = o.ImpactPointZ_Array.Get(t), n = Vector_1.Vector.Create(n, r, a), r = MathUtils_1.MathUtils.CommonTempVector, MathUtils_1.MathUtils.InverseTransformPosition(this.Hte.ActorLocationProxy, this.Hte.ActorRotationProxy, this.pwC, n, r), this.Lo?.Reflection ? (a = MathUtils_1.MathUtils.VectorDistance(r, h.BeamStartPosRel)) < 0 || a > e || (i = _, e = a) : (n = r.Z - h.BeamStartPosRel.Z) < 0 || n > e || (i = _, e = n)))
                 }
                 h.CastingActorIsChange = h.CastingActor !== i, h.CastingActor = i, h.BeamLen = e
             } else h.CastingActorIsChange = void 0 !== h.CastingActor, h.CastingActor = void 0, h.BeamLen = i ?? this.Rmn;
@@ -185,7 +185,7 @@ let SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = class SceneItemB
                 Center: s,
                 Radius: this.Lo.Range.Radius,
                 Height: t
-            }, this.Lo?.Reflection && this.ruC ? (e.BeamLen < this.Rmn && (t *= e.ReflectRangeScaleSize), s = MathUtils_1.MathUtils.GetCenterOfPoints([e.BeamStartPosRel, e.BeamEndPosRel]), e.ReflectShapeCenter.Equals(s) && e.ReflectShapeHeight === t || (e.ReflectShapeCenter.DeepCopy(s), e.ReflectShapeHeight = t, h = this.Hte.ActorScaleProxy, i.Center.X = s.X * h.X, i.Center.Y = s.Y * h.Y, i.Center.Z = s.Z * h.Z, i.Height = t, this.vtn.UpdateCylinderShape(i, e.ReflectRangeRotation))) : e.ShapeHeight !== t && (e.ShapeHeight = t, this.vtn.UpdateCylinderShape(i)))
+            }, this.Lo?.Reflection && this.zdC ? (e.BeamLen < this.Rmn && (t *= e.ReflectRangeScaleSize), s = MathUtils_1.MathUtils.GetCenterOfPoints([e.BeamStartPosRel, e.BeamEndPosRel]), e.ReflectShapeCenter.Equals(s) && e.ReflectShapeHeight === t || (e.ReflectShapeCenter.DeepCopy(s), e.ReflectShapeHeight = t, h = this.Hte.ActorScaleProxy, i.Center.X = s.X * h.X, i.Center.Y = s.Y * h.Y, i.Center.Z = s.Z * h.Z, i.Height = t, this.vtn.UpdateCylinderShape(i, e.ReflectRangeRotation))) : e.ShapeHeight !== t && (e.ShapeHeight = t, this.vtn.UpdateCylinderShape(i)))
         }
     }
     jmn() {
@@ -193,7 +193,7 @@ let SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = class SceneItemB
         let e = 0;
         for (const i of this.a$m) this.Kmn(void 0, e, t ? i.BeamLen : 0, !0), i.BeamEffectHandle && EffectSystem_1.EffectSystem.IsValid(i.BeamEffectHandle) && EffectSystem_1.EffectSystem.StopEffectById(i.BeamEffectHandle, "[BeamCastComp.StopBeam]", !t), i.StartEffectHandle && EffectSystem_1.EffectSystem.IsValid(i.StartEffectHandle) && EffectSystem_1.EffectSystem.StopEffectById(i.StartEffectHandle, "[BeamCastComp.StopBeam]", !t), i.StartEffectHandle = void 0, i.BeamEffectHandle = void 0, e++
     }
-    zuC() {
+    SfC() {
         for (const t of this.a$m) t.BeamSplineActor?.IsValid() && (t.BeamSplineActor.K2_DetachFromActor(), ActorSystem_1.ActorSystem.Put("SceneItemBeamCastComponent.OnEnd", t.BeamSplineActor))
     }
     YDg(t) {
@@ -263,7 +263,7 @@ let SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = class SceneItemB
     }
     m$m(t) {
         var e;
-        this.Lo?.TriggerActions?.length && Global_1.Global.BaseCharacter?.EntityId === t.Id && ((e = Protocol_1.Aki.Protocol.l2m.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "玩家接触光线，发送触发行为请求", ["实体Id", this.Entity.Id], ["进入光线角色实体Id", t.Id], ["实体CreatureDataId", this.EIe.GetCreatureDataId()]), Net_1.Net.Call(19307, e, t => {
+        this.Lo?.TriggerActions?.length && Global_1.Global.BaseCharacter?.EntityId === t.Id && ((e = Protocol_1.Aki.Protocol.l2m.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "玩家接触光线，发送触发行为请求", ["实体Id", this.Entity.Id], ["进入光线角色实体Id", t.Id], ["实体CreatureDataId", this.EIe.GetCreatureDataId()]), Net_1.Net.Call(23599, e, t => {
             t && (t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 93, "玩家接触光线，收到触发行为请求的答复，请求失败", ["实体Id", this.Entity.Id], ["错误码", t.Cvs]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "玩家接触光线，收到触发行为请求的答复，请求成功", ["实体Id", this.Entity.Id]))
         }))
     }
@@ -284,19 +284,19 @@ let SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = class SceneItemB
     GetBeamCastingActor(t) {
         if (!(this.a$m.length <= t)) return this.a$m[t].CastingActor
     }
-    suC() {
-        var e = this.ruC.GetBeamReceiveDirection(),
-            i = this.ruC.GetBeamReceiveEndPoint();
+    tmC() {
+        var e = this.zdC.GetBeamReceiveDirection(),
+            i = this.zdC.GetBeamReceiveEndPoint();
         if (e && i && this.SceneInteractionActor) {
             let t = !1;
             var s, h, o = this.a$m[0],
                 r = MathUtils_1.MathUtils.CommonTempRotator;
-            r.FromUeRotator(this.SceneInteractionActor.K2_GetActorRotation()), r.Equals(this.gii) || (this.gii.DeepCopy(r), this.WgC(), t = !0), (t = t || !o.BeamReceiveEndPoint.Equals(i)) && (o.BeamReceiveEndPoint.DeepCopy(i), r = MathUtils_1.MathUtils.CommonTempVector, s = this.Hte?.ActorTransform.InverseTransformPosition(i.ToUeVector()), r.FromUeVector(s), o.BeamStartPosRel.DeepCopy(r), o.TraceStartRel.DeepCopy(r), o.BeamSplineActor && o.BeamSplineActor.K2_SetActorRelativeLocation(o.BeamStartPosRel.ToUeVectorOld(), !1, void 0, !1), r = -2 * MathUtils_1.MathUtils.DotProduct(this.ouC, e), h = MathUtils_1.MathUtils.CommonTempVector, e.Addition(this.ouC.Multiply(r, h), h), o.OriginReflectDirection.DeepCopy(h), e = MathUtils_1.MathUtils.CommonTempVector, r = MathUtils_1.MathUtils.CommonTempVector2, i.Addition(h.Multiply(this.Rmn, e), e), s = this.Hte?.ActorTransform.InverseTransformPosition(e.ToUeVector()), r.FromUeVector(s), o.TraceEndRel.DeepCopy(r), o.TraceEndRel.Subtraction(o.TraceStartRel, o.ReflectDirection), o.ReflectDirection.Normalize(), o.OriginReflectDirection.ToOrientationRotator(o.ReflectRangeRotation), o.ReflectRangeRotation.Pitch -= 90, i = MathUtils_1.MathUtils.CommonTempVector, o.OriginReflectDirection.Multiply(this.Hte.ActorScaleProxy, i), o.ReflectRangeScaleSize = i.Size())
+            r.FromUeRotator(this.SceneInteractionActor.K2_GetActorRotation()), r.Equals(this.gii) || (this.gii.DeepCopy(r), this.CpC(), t = !0), (t = t || !o.BeamReceiveEndPoint.Equals(i)) && (o.BeamReceiveEndPoint.DeepCopy(i), r = MathUtils_1.MathUtils.CommonTempVector, s = this.Hte?.ActorTransform.InverseTransformPosition(i.ToUeVector()), r.FromUeVector(s), o.BeamStartPosRel.DeepCopy(r), o.TraceStartRel.DeepCopy(r), o.BeamSplineActor && o.BeamSplineActor.K2_SetActorRelativeLocation(o.BeamStartPosRel.ToUeVectorOld(), !1, void 0, !1), r = -2 * MathUtils_1.MathUtils.DotProduct(this.ZdC, e), h = MathUtils_1.MathUtils.CommonTempVector, e.Addition(this.ZdC.Multiply(r, h), h), o.OriginReflectDirection.DeepCopy(h), e = MathUtils_1.MathUtils.CommonTempVector, r = MathUtils_1.MathUtils.CommonTempVector2, i.Addition(h.Multiply(this.Rmn, e), e), s = this.Hte?.ActorTransform.InverseTransformPosition(e.ToUeVector()), r.FromUeVector(s), o.TraceEndRel.DeepCopy(r), o.TraceEndRel.Subtraction(o.TraceStartRel, o.ReflectDirection), o.ReflectDirection.Normalize(), o.OriginReflectDirection.ToOrientationRotator(o.ReflectRangeRotation), o.ReflectRangeRotation.Pitch -= 90, i = MathUtils_1.MathUtils.CommonTempVector, o.OriginReflectDirection.Multiply(this.Hte.ActorScaleProxy, i), o.ReflectRangeScaleSize = i.Size())
         }
     }
-    WgC() {
+    CpC() {
         var t, e;
-        this.SceneInteractionActor && ((t = MathUtils_1.MathUtils.CommonTempRotator).FromUeRotator(this.Hte.ActorTransform.InverseTransformRotation(this.gii.Quaternion().ToUeQuat()).Rotator()), e = MathUtils_1.MathUtils.CommonTempQuat, t.AdditionEqual(this.$gC), e.FromUeQuat(this.Hte.ActorTransform.TransformRotation(t.Quaternion().ToUeQuat())), e.GetForwardVector(this.ouC))
+        this.SceneInteractionActor && ((t = MathUtils_1.MathUtils.CommonTempRotator).FromUeRotator(this.Hte.ActorTransform.InverseTransformRotation(this.gii.Quaternion().ToUeQuat()).Rotator()), e = MathUtils_1.MathUtils.CommonTempQuat, t.AdditionEqual(this.gpC), e.FromUeQuat(this.Hte.ActorTransform.TransformRotation(t.Quaternion().ToUeQuat())), e.GetForwardVector(this.ZdC))
     }
 };
 SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(230)], SceneItemBeamCastComponent), exports.SceneItemBeamCastComponent = SceneItemBeamCastComponent;

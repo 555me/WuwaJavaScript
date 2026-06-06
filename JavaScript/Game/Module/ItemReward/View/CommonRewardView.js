@@ -12,14 +12,14 @@ const UE = require("ue"),
     CommonRewardComponent_1 = require("./CommonRewardComponent");
 class CommonRewardView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.zpC = void 0, this.V0i = e => {
-            this.zpC?.OnRefreshRewardView(e)
+        super(...arguments), this.UMC = void 0, this.V0i = e => {
+            this.UMC?.OnRefreshRewardView(e)
         }, this.$Ge = () => {
             UiInteractLogReport_1.UiInteractLogReport.ReportSpaceKeyInteract(10), this.CloseMe()
         }, this.JSi = () => {
             this.UiViewSequence?.PlaySequencePurely("Start01", !0)
         }, this.dSt = () => {
-            this.zpC?.OnClickMaskButton()
+            this.UMC?.OnClickMaskButton()
         }
     }
     GetItemForComponent(e) {
@@ -47,17 +47,17 @@ class CommonRewardView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnAddEventListener() {
-        this.zpC?.AddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshRewardView, this.V0i)
+        this.UMC?.AddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshRewardView, this.V0i)
     }
     OnRemoveEventListener() {
-        this.zpC?.RemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshRewardView, this.V0i)
+        this.UMC?.RemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshRewardView, this.V0i)
     }
     async OnCreateAsync() {
         var e = {
             OnCloseView: this.$Ge,
             OnRefreshView: this.JSi
         };
-        return this.zpC = new CommonRewardComponent_1.CommonRewardComponent(this, {
+        return this.UMC = new CommonRewardComponent_1.CommonRewardComponent(this, {
             TitleText: 1,
             TitlePanelItem: 2,
             RewardItemListItem: 3,
@@ -69,11 +69,11 @@ class CommonRewardView extends UiViewBase_1.UiViewBase {
         }, e), Promise.resolve()
     }
     async OnBeforeStartAsync() {
-        await this.zpC?.InitializeAsync("CommonRewardView")
+        await this.UMC?.InitializeAsync("CommonRewardView")
     }
     OnStart() {
         var e = this.OpenParam,
-            e = (this.zpC?.Refresh(e), e.GetRewardInfo().AudioId);
+            e = (this.UMC?.Refresh(e), e.GetRewardInfo().AudioId);
         ItemRewardController_1.ItemRewardController.PlayAudio(e)
     }
     OnAfterPlayStartSequence() {
@@ -86,7 +86,7 @@ class CommonRewardView extends UiViewBase_1.UiViewBase {
         this.UiViewSequence.StopSequenceByKey("Switch")
     }
     OnBeforeDestroy() {
-        this.zpC?.HandleCloseCallback(), this.zpC?.Destroy(), this.zpC = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCloseRewardView), ModelManager_1.ModelManager.ItemRewardModel.ClearCurrentRewardData()
+        this.UMC?.HandleCloseCallback(), this.UMC?.Destroy(), this.UMC = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCloseRewardView), ModelManager_1.ModelManager.ItemRewardModel.ClearCurrentRewardData()
     }
 }
 exports.CommonRewardView = CommonRewardView;

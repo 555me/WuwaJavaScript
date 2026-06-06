@@ -390,9 +390,9 @@ let CharacterFloatingComponent = CharacterFloatingComponent_1 = class CharacterF
         this.OPf(), 1 === this.FloatingMoveType && !t || this.Usi(1) || (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["State", "Drop(From: Floating)"], ["Reason", "尝试切换Floating失败"]), this.FPg())
     }
     FPg() {
-        this.OPf(), 3 === this.FloatingMoveType || this.Usi(3) || (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["State", "Walk(From: Drop)"], ["Reason", "尝试切换Drop失败"]), this.ctC())
+        this.OPf(), 3 === this.FloatingMoveType || this.Usi(3) || (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["State", "Walk(From: Drop)"], ["Reason", "尝试切换Drop失败"]), this.MiC())
     }
-    ctC() {
+    MiC() {
         4 === this.FloatingMoveType || this.Usi(4) || (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["State", "Dop(From: Walk)"], ["Reason", "尝试切换Walk失败"]), this.FPg())
     }
     Usi(t) {
@@ -441,9 +441,9 @@ let CharacterFloatingComponent = CharacterFloatingComponent_1 = class CharacterF
         i.IsNearlyZero() || (e = this.ActorComp.ActorUpProxy, s = this.Config.TurnSpeedDeg, Vector_1.Vector.VectorPlaneProject(this.ActorComp.ActorForwardProxy, this.MoveComp.GravityDirect, this.TempVector), this.TempVector.IsNearlyZero() ? MathUtils_1.MathUtils.LookRotationForwardFirst(i, e, this.TempRotator) : (this.TempVector.Normalize(), i = MathUtils_1.MathUtils.SignedAngleOnPlaneDeg(this.TempVector, i, e), s = s * t * 2, t = MathUtils_1.MathUtils.Clamp(Math.abs(i) / 180, 0, 1), t = MathUtils_1.MathUtils.LerpCubic(0, 1.2, 1, .8, t), t = MathUtils_1.MathUtils.RangeClamp(t, 0, 1, .1, 1), s = Math.min(Math.abs(i), s * t), t = Math.sign(i) * s, this.TempVector.RotateAngleAxis(t, e, this.TempVector), MathUtils_1.MathUtils.LookRotationForwardFirst(this.TempVector, e, this.TempRotator)), this.ActorComp.SetActorRotation(this.TempRotator.ToUeRotator(), "RailSlide.TangentRotator1", !1), this.ActorComp.SetInputFacing(this.ActorComp.ActorForwardProxy))
     }
     DetectFloor() {
-        return this.KrC(), this.ActorComp.RefreshCurrentFloor(), this.CurrentFloor = this.MoveComp.CharacterMovement.CurrentFloor, this.iuC(), this.CurrentFloor && (this.CurrentFloor.HitResult?.Actor)?.IsValid() && !(!this.CurrentFloor.bWalkableFloor || this.CurrentFloor.FloorDist >= TRACE_ERROR_THRESHOLD) || this.uVg()
+        return this.rnC(), this.ActorComp.RefreshCurrentFloor(), this.CurrentFloor = this.MoveComp.CharacterMovement.CurrentFloor, this.JdC(), this.CurrentFloor && (this.CurrentFloor.HitResult?.Actor)?.IsValid() && !(!this.CurrentFloor.bWalkableFloor || this.CurrentFloor.FloorDist >= TRACE_ERROR_THRESHOLD) || this.uVg()
     }
-    KrC() {
+    rnC() {
         var t = Math.max(WATER_TRACE_DEPTH, this.Config.CloseToGroundHeight),
             t = this.MoveComp.GetHeightAboveWater(t);
         this.WaterDist = t
@@ -462,7 +462,7 @@ let CharacterFloatingComponent = CharacterFloatingComponent_1 = class CharacterF
         for (const i of ModelManager_1.ModelManager.WorldModel.ActorsToIgnoreSet) t.ActorsToIgnore.Add(i);
         return TraceElementCommon_1.TraceElementCommon.ShapeTrace(this.ActorComp.Actor.CapsuleComponent, t, PROFILE_KEY, PROFILE_KEY) ? t.HitResult : void 0
     }
-    iuC() {
+    JdC() {
         var t = this.CurrentFloor?.HitResult?.Component;
         this.CurrentBase !== t && (this.CurrentBase = t, ue_1.KuroStaticLibrary.SetBaseAndSaveBaseLocation(this.ActorComp.Actor.CharacterMovement, t))
     }

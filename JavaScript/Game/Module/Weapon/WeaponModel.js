@@ -69,11 +69,14 @@ class WeaponModel extends ModelBase_1.ModelBase {
                     n = o.djn;
                 this.ChangeWeaponEquip(n, t)
             }
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EquipWeapon)
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EquipWeapon);
+            for (const r of e) 0 < r.mjn && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeaponRoleEquipChanged, r.mjn)
         }
     }
     WeaponLevelUpResponse(e) {
-        this.SetWeaponLevelData(e.w5n, e.gjn, e.Cjn), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeaponLevelUp), this.wOo(e._vs)
+        this.SetWeaponLevelData(e.w5n, e.gjn, e.Cjn), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeaponLevelUp);
+        var t = this.Lko.get(e.w5n);
+        t?.HasRole() && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeaponRoleLevelUp, t.GetRoleId()), this.wOo(e._vs)
     }
     wOo(e) {
         var t = [];
@@ -231,16 +234,16 @@ class WeaponModel extends ModelBase_1.ModelBase {
     AutoAddExpItem(e, t, n, o) {
         let r = e;
         var a = [];
-        for (const g of n) {
+        for (const u of n) {
             if (t <= a.length || r <= 0) break;
-            var i = o(g),
+            var i = o(u),
                 s = Math.ceil(r / i),
-                f = g.Count - g.SelectedCount,
-                s = g.SelectedCount + Math.min(s, f);
+                f = u.Count - u.SelectedCount,
+                s = u.SelectedCount + Math.min(s, f);
             0 < s && (f = {
-                IncId: g.IncId,
-                ItemId: g.ItemId,
-                Count: g.Count,
+                IncId: u.IncId,
+                ItemId: u.ItemId,
+                Count: u.Count,
                 SelectedCount: s
             }, a.push(f), r -= s * i)
         }
@@ -249,12 +252,12 @@ class WeaponModel extends ModelBase_1.ModelBase {
     CheckSatisfyExp(e, t, n, o) {
         let r = e,
             a = 0;
-        for (const g of n) {
+        for (const u of n) {
             if (a >= t || r <= 0) break;
-            var i = o(g),
+            var i = o(u),
                 s = Math.ceil(r / i),
-                f = g.Count - g.SelectedCount,
-                s = g.SelectedCount + Math.min(s, f);
+                f = u.Count - u.SelectedCount,
+                s = u.SelectedCount + Math.min(s, f);
             0 < s && (a++, r -= s * i)
         }
         return r <= 0
@@ -299,6 +302,19 @@ class WeaponModel extends ModelBase_1.ModelBase {
     RedDotWeaponResonanceConditionByRole(e) {
         e = this.GetWeaponInstanceByRoleId(e)?.GetIncId();
         return !!e && this.RedDotWeaponResonanceCondition(e)
+    }
+    GetExpItemInInventory() {
+        var e = [];
+        for (const n of this.GetWeaponExpItemConfigList()) {
+            var t = {
+                IncId: 0,
+                ItemId: n.Id,
+                Count: ModelManager_1.ModelManager.InventoryModel.GetCommonItemCount(n.Id),
+                SelectedCount: 0
+            };
+            e.push(t)
+        }
+        return e
     }
     GetWeaponExpItemConfigList() {
         var e = [],

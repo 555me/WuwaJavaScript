@@ -62,7 +62,7 @@ class MovieModeController extends UiControllerBase_1.UiControllerBase {
         this.a_f && (0 !== e.BlendTime && (await this.a_f.Fade(!1, e.BlendTime * CommonDefine_1.MILLIONSECOND_PER_SECOND), Log_1.Log.CheckInfo()) && Log_1.Log.Info("MovieMode", 87, "电影模式黑边淡出完成"), this.a_f?.Destroy(), this.a_f = void 0)
     }
     static async CreateUiView(e) {
-        this.h_f ? Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 87, "打开电影模式UI界面失败,界面已存在", ["CurrentState", this.G2e]) : (this.h_f = new MovieModeUiView_1.MovieModeUiView, e.Parent?.AddChild(this.h_f), this.h_f.OpenParam = e, await this.h_f.CreateThenShowByResourceIdAsync("UiView_MotorcycleMovieMode", UiLayer_1.UiLayer.GetLayerRootUiItem(e.UiLayer ?? UiLayerType_1.ELayerType.Loading)))
+        e.IsNeedMovieModeUi && (this.h_f ? Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 87, "打开电影模式UI界面失败,界面已存在", ["CurrentState", this.G2e]) : (this.h_f = new MovieModeUiView_1.MovieModeUiView, e.Parent?.AddChild(this.h_f), this.h_f.OpenParam = e, await this.h_f.CreateThenShowByResourceIdAsync("UiView_MotorcycleMovieMode", UiLayer_1.UiLayer.GetLayerRootUiItem(e.UiLayer ?? UiLayerType_1.ELayerType.Loading))))
     }
     static RemoveUiView() {
         this.h_f?.Destroy(), this.h_f = void 0
@@ -126,10 +126,10 @@ class MovieModeController extends UiControllerBase_1.UiControllerBase {
 exports.MovieModeController = MovieModeController, (_a = MovieModeController).IsTickEvenPausedInternal = !0, MovieModeController.a_f = void 0, MovieModeController.h_f = void 0, MovieModeController.UYi = 0, MovieModeController.PYi = new Map, MovieModeController.G2e = 0, MovieModeController.Zdg = !1, MovieModeController.$ug = () => {
     _a.a_f?.UpdateTransform()
 }, MovieModeController.Hug = () => {
-    _a.h_f && (_a.h_f.SetUiActive(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 87, "电影模式UI显示状态", ["isActive", !1]), _a.Zdg) && (_a.ExitMovieMode({
+    _a.h_f?.SetUiActive(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 87, "电影模式UI显示状态", ["isActive", !1]), _a.Zdg && (_a.ExitMovieMode({
         BlendTime: 0
     }), _a.Zdg = !1)
 }, MovieModeController.jug = () => {
-    _a.h_f && (_a.h_f.SetUiActive(!0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("MovieMode", 87, "电影模式UI显示状态", ["isActive", !0])
+    _a.h_f?.SetUiActive(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 87, "电影模式UI显示状态", ["isActive", !0])
 };
 //# sourceMappingURL=MovieModeController.js.map

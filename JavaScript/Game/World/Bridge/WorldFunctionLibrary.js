@@ -460,7 +460,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static TestSpawnTemplateEntityPush(t, e, r, o, a) {
         var l = Protocol_1.Aki.Protocol.hes.create();
-        l.s5n = MathUtils_1.MathUtils.NumberToLong(Number(t)), l.F6n = r, l.v9n = e, l.l8n = WorldGlobal_1.WorldGlobal.ToTsVector(o.GetLocation()), l._8n = WorldGlobal_1.WorldGlobal.ToTsRotator(o.GetRotation().Rotator()), l.mKn = a, Net_1.Net.Send(22838, l)
+        l.s5n = MathUtils_1.MathUtils.NumberToLong(Number(t)), l.F6n = r, l.v9n = e, l.l8n = WorldGlobal_1.WorldGlobal.ToTsVector(o.GetLocation()), l._8n = WorldGlobal_1.WorldGlobal.ToTsRotator(o.GetRotation().Rotator()), l.mKn = a, Net_1.Net.Send(15253, l)
     }
     static GetTestSpawnTemplateEntityString() {
         var t = UE.NewArray(UE.BuiltinString);
@@ -604,7 +604,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary {
     static SetTimeDilation(t) {
         UE.GameplayStatics.SetGlobalTimeDilation(GlobalData_1.GlobalData.GameInstance, ModelManager_1.ModelManager.CharacterModel.SelfCenteredTimeDilation * t);
         var e = Protocol_1.Aki.Protocol.GCs.create();
-        e.dKn = t, Net_1.Net.Send(20369, e)
+        e.dKn = t, Net_1.Net.Send(16566, e)
     }
     static GetTimeDilation() {
         return GlobalData_1.GlobalData.GameInstance ? UE.GameplayStatics.GetGlobalTimeDilation(GlobalData_1.GlobalData.GameInstance) : 1

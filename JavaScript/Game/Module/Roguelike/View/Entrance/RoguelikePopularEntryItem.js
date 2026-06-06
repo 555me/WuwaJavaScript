@@ -9,7 +9,7 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class RoguelikePopularEntryItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.HLn = void 0, this.Pe = void 0, this.SPe = void 0, this.IsValid = !0, this.fDC = e => {
+        super(...arguments), this.HLn = void 0, this.Pe = void 0, this.SPe = void 0, this.IsValid = !0, this.y2C = e => {
             this.HLn?.OnClickEntry?.(1 === e, this.Pe)
         }, this.EUt = (e, t) => {
             this.GetExtendToggle(0).SetToggleState(e ? 1 : 0, t)
@@ -24,7 +24,7 @@ class RoguelikePopularEntryItem extends GridProxyAbstract_1.GridProxyAbstract {
             [4, UE.UIItem],
             [5, UE.UIItem]
         ], this.IsValid && (this.BtnBindInfo = [
-            [0, this.fDC]
+            [0, this.y2C]
         ])
     }
     OnStart() {

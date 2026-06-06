@@ -42,6 +42,7 @@ Object.defineProperty(exports, "__esModule", {
     VisionControl: 9100000020002,
     QteAssistCd: 900000000012,
     ElevatorBuff: 640003011,
+    ElevatorBuff2: 640003037,
     IgnoreHateBuff: 1103100015,
     StealthIgnoreHateBuff: 70000049,
     ChangeRoleBuff: 3118,
@@ -49,7 +50,7 @@ Object.defineProperty(exports, "__esModule", {
     ManipulateInteractBuffIdMaleX: 640003013,
     HardLockCompensateBuff: 1001006001,
     Morph1: 1001007001
-}, exports.noBroadCastBuff = new Set([1201, 1202, 1203, 12021, 12022, 12023, 1204, 1205, 1206, 1207, 1209, 1210, 1211, 3009, 3010, 3011, 3015, 3023, 1101003010, 1101003012, 1101003013, 90001003, 1001006001, 61367e4, 7100000005, 7000000202, 7000000201, 7000000204, 7100000030, 640031030]), exports.gameplayAbilityVisionBuffId = {
+}, exports.noBroadCastBuff = new Set([1201, 1202, 1203, 12021, 12022, 12023, 1204, 1205, 1206, 1207, 1209, 1210, 1211, 3009, 3010, 3011, 3015, 3023, 1101003010, 1101003012, 1101003013, 90001003, 1001006001, 61367e4, 7100000005, 7000000202, 7000000201, 7000000204, 7100000030, 640031030, 7100000038, 7100000039, 7100000040, 7100000043]), exports.gameplayAbilityVisionBuffId = {
     RoleSummonBuffId: 1900000014,
     VisionSummonBuffId: 1900000015,
     VisionAppearBuffId: 1900000017

@@ -15,10 +15,13 @@ function(t) {
 }(EActionCommandType = EActionCommandType || {});
 class ComponentAction {
     constructor() {
-        this.ComponentId = 0, this.C_r = EComponentState.Register, this.WaitToDestroy = !1, this.DeadPromise = new CustomPromise_1.CustomPromise, this.g_r = new List_1.default({
+        this.ComponentId = 0, this.C_r = EComponentState.Register, this.WaitToDestroy = !1, this.DeadPromise = new CustomPromise_1.CustomPromise, this.BFg = new Set, this.g_r = new List_1.default({
             ActionCommand: EActionCommandType.Default,
             Processed: !0
         }), this.ComponentId = ++ComponentAction.f_r
+    }
+    get kFg() {
+        return 0 < this.BFg.size
     }
     get IsRegister() {
         return this.C_r === EComponentState.Register
@@ -69,7 +72,7 @@ class ComponentAction {
         return this.IsDestroy || this.IsDestroying
     }
     get IsBusy() {
-        return this.IsCreating || this.IsStarting || this.IsShowing || this.IsHiding || this.IsDestroying
+        return this.IsCreating || this.IsStarting || this.IsShowing || this.IsHiding || this.IsDestroying || this.kFg
     }
     get IsPendingDestroy() {
         let t = this.g_r.GetHeadNextNode();
@@ -80,7 +83,7 @@ class ComponentAction {
         return !1
     }
     async CreateAsync() {
-        if (this.IsCreateOrCreating) Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCore", 16, "Enter CreateAsync failed, Duplicate call", ["ComponentState", EComponentState[this.C_r]], ["ComponentName", this.constructor.name], ["ComponentId", this.ComponentId]);
+        if (this.IsCreateOrCreating) Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCore", 16, "Enter CreateAsync failed, Duplicate call", ["ComponentState", EComponentState[this.C_r]], ["ComponentName", this.constructor.name], ["ComponentId", this.ComponentId]), this.BFg.add(EComponentState.Create), await Promise.resolve(), this.BFg.delete(EComponentState.Create);
         else {
             if (!this.IsRegister) return Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "Enter CreateAsync failed", ["ComponentState", EComponentState[this.C_r]], ["ComponentName", this.constructor.name], ["ComponentId", this.ComponentId]), !1;
             if (this.C_r = EComponentState.Creating, ComponentAction.OpenLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "Enter CreateAsync Creating", ["ComponentState", EComponentState[this.C_r]], ["ComponentName", this.constructor.name], ["ComponentId", this.ComponentId]), !await this.OnCreateAsyncImplement()) return Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "Creating failed", ["ComponentState", EComponentState[this.C_r]], ["ComponentName", this.constructor.name], ["ComponentId", this.ComponentId]), !1;
@@ -93,7 +96,7 @@ class ComponentAction {
         return this.IsBusy ? this.p_r(EActionCommandType.Start) : (t = await this.v_r(), this.M_r(), t)
     }
     async v_r() {
-        if (this.IsStartOrStarting) Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCore", 16, "Enter StartAsyncImplement failed, Duplicate call", ["ComponentState", EComponentState[this.C_r]], ["ComponentName", this.constructor.name], ["ComponentId", this.ComponentId]);
+        if (this.IsStartOrStarting) Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCore", 16, "Enter StartAsyncImplement failed, Duplicate call", ["ComponentState", EComponentState[this.C_r]], ["ComponentName", this.constructor.name], ["ComponentId", this.ComponentId]), this.BFg.add(EComponentState.Start), await Promise.resolve(), this.BFg.delete(EComponentState.Start);
         else {
             if (!this.IsCreate) return Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "Enter StartAsyncImplement failed", ["ComponentState", EComponentState[this.C_r]], ["ComponentName", this.constructor.name], ["ComponentId", this.ComponentId]), !1;
             this.C_r = EComponentState.Starting, ComponentAction.OpenLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "Enter StartAsyncImplement Starting", ["ComponentState", EComponentState[this.C_r]], ["ComponentName", this.constructor.name], ["ComponentId", this.ComponentId]), await this.OnStartAsyncImplement(), this.C_r = EComponentState.Start, ComponentAction.OpenLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "Enter StartAsyncImplement Start", ["ComponentState", EComponentState[this.C_r]], ["ComponentName", this.constructor.name], ["ComponentId", this.ComponentId])
@@ -105,9 +108,10 @@ class ComponentAction {
         return this.IsBusy ? this.p_r(EActionCommandType.Show) : (t = await this.E_r(), this.M_r(), t)
     }
     async E_r() {
-        if (!this.IsShowOrShowing) {
+        if (this.IsShowOrShowing) this.BFg.add(EComponentState.Show), await Promise.resolve(), this.BFg.delete(EComponentState.Show);
+        else {
             if (!this.IsStartOrStarting && !this.IsHideOrHiding) return Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "Enter ShowAsyncImplement failed", ["ComponentState", EComponentState[this.C_r]], ["ComponentName", this.constructor.name], ["ComponentId", this.ComponentId]), !1;
-            this.C_r = EComponentState.Showing, ComponentAction.OpenLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "Enter ShowAsyncImplement Showing", ["ComponentState", EComponentState[this.C_r]], ["ComponentName", this.constructor.name], ["ComponentId", this.ComponentId]), await this.OnShowAsyncImplement(), this.C_r = EComponentState.Show, ComponentAction.OpenLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "Enter ShowAsyncImplement Show", ["ComponentState", EComponentState[this.C_r]], ["ComponentName", this.constructor.name], ["ComponentId", this.ComponentId]), this.OnFinishShowImplement()
+            this.C_r = EComponentState.Showing, ComponentAction.OpenLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "Enter ShowAsyncImplement Showing", ["ComponentState", EComponentState[this.C_r]], ["ComponentName", this.constructor.name], ["ComponentId", this.ComponentId]), await this.OnShowAsyncImplement(), this.C_r = EComponentState.Show, ComponentAction.OpenLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "Enter ShowAsyncImplement Show", ["ComponentState", EComponentState[this.C_r]], ["ComponentName", this.constructor.name], ["ComponentId", this.ComponentId]), this.OnFinishShow()
         }
         return !0
     }
@@ -116,7 +120,8 @@ class ComponentAction {
         return this.IsBusy ? this.p_r(EActionCommandType.Hide) : (t = await this.S_r(), this.M_r(), t)
     }
     async S_r() {
-        if (!this.IsHideOrHiding) {
+        if (this.IsHideOrHiding) this.BFg.add(EComponentState.Hide), await Promise.resolve(), this.BFg.delete(EComponentState.Hide);
+        else {
             if (!this.IsStartOrStarting && !this.IsShowOrShowing) return Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "Enter HideAsyncImplement failed", ["ComponentState", EComponentState[this.C_r]], ["ComponentName", this.constructor.name], ["ComponentId", this.ComponentId]), !1;
             this.C_r = EComponentState.Hiding, ComponentAction.OpenLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "Enter HideAsyncImplement Hiding", ["ComponentState", EComponentState[this.C_r]], ["ComponentName", this.constructor.name], ["ComponentId", this.ComponentId]), await this.OnHideAsyncImplement(), this.C_r = EComponentState.Hide, ComponentAction.OpenLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "Enter HideAsyncImplement Hide", ["ComponentState", EComponentState[this.C_r]], ["ComponentName", this.constructor.name], ["ComponentId", this.ComponentId])
         }
@@ -130,7 +135,8 @@ class ComponentAction {
         return this.DestroyAsync()
     }
     async y_r() {
-        if (!this.IsDestroyOrDestroying) try {
+        if (this.IsDestroyOrDestroying) this.BFg.add(EComponentState.Destroy), await Promise.resolve(), this.BFg.delete(EComponentState.Destroy);
+        else try {
             this.IsShowOrShowing && await this.S_r(), this.WaitToDestroy = !1, ComponentAction.OpenLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "Enter DestroyAsyncImplement Destroying", ["ComponentState", EComponentState[this.C_r]], ["ComponentName", this.constructor.name], ["ComponentId", this.ComponentId]), this.C_r = EComponentState.Destroying, await this.OnDestroyAsyncImplement(), this.C_r = EComponentState.Destroy, ComponentAction.OpenLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 16, "Enter DestroyAsyncImplement Destroy", ["ComponentState", EComponentState[this.C_r]], ["ComponentName", this.constructor.name], ["ComponentId", this.ComponentId])
         } catch (t) {
             t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Game", 16, "Enter DestroyAsyncImplement Error", t, ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Game", 16, "Enter DestroyAsyncImplement Exception", ["error", t])
@@ -153,7 +159,7 @@ class ComponentAction {
     }
     async OnStartAsyncImplement() {}
     async OnShowAsyncImplement() {}
-    OnFinishShowImplement() {}
+    OnFinishShow() {}
     async OnHideAsyncImplement() {}
     async OnDestroyAsyncImplement() {}
     static I_r(t, e) {
@@ -162,12 +168,16 @@ class ComponentAction {
     T_r() {
         switch (this.C_r) {
             case EComponentState.Starting:
+            case EComponentState.Start:
                 return EActionCommandType.Start;
             case EComponentState.Showing:
+            case EComponentState.Show:
                 return EActionCommandType.Show;
             case EComponentState.Hiding:
+            case EComponentState.Hide:
                 return EActionCommandType.Hide;
             case EComponentState.Destroying:
+            case EComponentState.Destroy:
                 return EActionCommandType.Destroy;
             default:
                 return EActionCommandType.Default

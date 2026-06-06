@@ -25,7 +25,7 @@ class RoleShopSkinTabView extends UiTabViewBase_1.UiTabViewBase {
         ]
     }
     OnStart() {
-        this._3i = this.ExtraParams, this.bD = this.OpenParam, this.eGe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.oWi)
+        this._3i = this.ExtraParams, this.bD = this.Params, this.eGe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.oWi)
     }
     OnBeforeShow() {
         this.v4e()
@@ -84,7 +84,8 @@ class SkinItemContent extends GridProxyAbstract_1.GridProxyAbstract {
             [17, UE.UIItem],
             [18, UE.UIItem],
             [19, UE.UIText],
-            [20, UE.UITexture]
+            [20, UE.UITexture],
+            [24, UE.UIItem]
         ], this.BtnBindInfo = [
             [0, this.zSl]
         ]
@@ -141,7 +142,7 @@ class SkinItemContent extends GridProxyAbstract_1.GridProxyAbstract {
         (e = e && e.GetDiscountTimeData()) ? (this.GetItem(7).SetUIActive(!0), t = this.GetText(9), "string" == typeof e ? t.SetText(e) : LguiUtil_1.LguiUtil.SetLocalText(t, e.TextId, e.TimeValue)) : this.GetItem(7).SetUIActive(!1)
     }
     nyl(e) {
-        e ? (e = e.GetDiscountText(), this.GetItem(7).SetUIActive("" !== e), this.GetText(8).SetText(e)) : this.GetItem(7).SetUIActive(!1)
+        e ? (e = e.GetDiscountText(), this.GetItem(24).SetUIActive("" !== e), this.GetText(8).SetText(e)) : this.GetItem(7).SetUIActive(!1)
     }
     JSl(e) {
         e ? (e = 0 < e.GetRoleSkinData().GetSuitWeaponSkinId() ? "T_ShopRoleItemBg1" : "T_ShopRoleItemBg", e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e), this.SetTextureByPath(e, this.GetTexture(14))) : this.GetTexture(14).SetUIActive(!1)

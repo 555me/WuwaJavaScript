@@ -22,8 +22,8 @@ const UE = require("ue"),
     CommonQteViewBase_1 = require("./CommonQteViewBase");
 class CommonQteContinuousClickView extends CommonQteViewBase_1.CommonQteViewBase {
     constructor() {
-        super(...arguments), this.OOi = void 0, this.d5l = void 0, this.DOt = void 0, this.NUi = void 0, this.wOi = void 0, this.aS1 = void 0, this.Sq1 = void 0, this.SPe = void 0, this.lMc = void 0, this.hS1 = !1, this.NTe = 0, this.lS1 = !1, this._S1 = 0, this.cS1 = 0, this.uS1 = -1, this.dS1 = !1, this.mS1 = "", this.NQa = !1, this.FQa = "", this.iIl = -1, this.fS1 = void 0, this._Mc = !1, this.$xt = t => {
-            "Start" === t ? this.IsQteEnd || (this.hS1 && (this.SPe?.PlayLevelSequenceByName("Loop"), !this.IsQtePause && 0 < this.NTe ? this.FOi("Loop", 1 / this.NTe) : this.FOi("Loop", 0)), this.lS1 && (this.SPe?.PlayLevelSequenceByName("Charge"), this.gS1("Charge", !1), this.fS1) && (this.cS1 = this.fS1.CurrentEnergyPercent / 100, this._S1 = this.cS1, this.CS1("Charge", this._S1)), this.IsQteStart = !0, this.IsQteInteractive = !0, this.fS1?.StartComboTiming()) : "Success" !== t && "Fail" !== t || UiManager_1.UiManager.CloseView("CommonQteContinuousClickView")
+        super(...arguments), this.OOi = void 0, this.d5l = void 0, this.DOt = void 0, this.NUi = void 0, this.wOi = void 0, this.aS1 = void 0, this.Sq1 = void 0, this.SPe = void 0, this.lMc = void 0, this.hS1 = !1, this.NTe = 0, this.lS1 = !1, this._S1 = 0, this.cS1 = 0, this.uS1 = -1, this.dS1 = !1, this.mS1 = "", this.NQa = !1, this.FQa = "", this.iIl = -1, this.fS1 = void 0, this._Mc = !1, this.dXp = !1, this.$xt = t => {
+            "Start" === t || "StartHaste" === t ? this.IsQteEnd || (this.hS1 && (this.SPe?.PlayLevelSequenceByName("Loop"), !this.IsQtePause && 0 < this.NTe ? this.FOi("Loop", 1 / this.NTe) : this.FOi("Loop", 0)), this.lS1 && (this.SPe?.PlayLevelSequenceByName("Charge"), this.gS1("Charge", !1), this.fS1) && (this.cS1 = this.fS1.CurrentEnergyPercent / 100, this._S1 = this.cS1, this.CS1("Charge", this._S1)), this.IsQteStart = !0, this.IsQteInteractive = !0, this.fS1?.StartComboTiming()) : "Success" !== t && "Fail" !== t || UiManager_1.UiManager.CloseView("CommonQteContinuousClickView")
         }, this.BOi = (t, i) => {
             this.IsValidInput() ? 0 === i && this.bOi() : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用Qte输入无效")
         }, this.jj_ = (t, i) => {
@@ -66,10 +66,10 @@ class CommonQteContinuousClickView extends CommonQteViewBase_1.CommonQteViewBase
         var i;
         t instanceof CommonQteContinuousClickContext_1.CommonQteContinuousClickContext && (this.iIl = t.HandleId, (i = (this.fS1 = t).GetAction()) && (this.FQa = i, this.IsMobile || (i = {
             ActionOrAxisName: this.FQa
-        }, this.Sq1?.RefreshByActionOrAxis(i), this.Sq1?.Show())), this.NTe = Math.max(0, t.Duration * TimeUtil_1.TimeUtil.Millisecond), this.hS1 = !1, this.lS1 = !0, this.IsQteInteractive = !1, this._Mc = !1, (i = t.GetUiConfig()) && (this.IsQteInteractive = 0 === i.InteractiveTiming, this._Mc = i.IsShowBorder, this.dS1 = i.IsShowTip, this.mS1 = i.TipTextId, 0 < i.PerformInterpSpeedForEnergyPercent ? this.uS1 = i.PerformInterpSpeedForEnergyPercent / 100 / TimeUtil_1.TimeUtil.InverseMillisecond : this.uS1 = -1, i.HideProgressBar) && this.GetItem(6).SetUIActive(!1), (i = t.Resource?.Icon) ? (this.DOt?.SetSprite(i, !1), this.DOt?.SetUIActive(!0)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "获取Qte图标失败", ["QteId", t.QteId]), this.Bfc(), this.SetQteActive(t))
+        }, this.Sq1?.RefreshByActionOrAxis(i), this.Sq1?.Show())), this.NTe = Math.max(0, t.Duration * TimeUtil_1.TimeUtil.Millisecond), this.hS1 = !1, this.lS1 = !0, this.IsQteInteractive = !1, this._Mc = !1, this.dXp = !1, (i = t.GetUiConfig()) && (this.IsQteInteractive = 0 === i.InteractiveTiming, this.dXp = 2 === i.ViewType, this._Mc = i.IsShowBorder, this.dS1 = i.IsShowTip, this.mS1 = i.TipTextId, 0 < i.PerformInterpSpeedForEnergyPercent ? this.uS1 = i.PerformInterpSpeedForEnergyPercent / 100 / TimeUtil_1.TimeUtil.InverseMillisecond : this.uS1 = -1, i.HideProgressBar) && this.GetItem(6).SetUIActive(!1), (i = t.Resource?.Icon) ? (this.DOt?.SetSprite(i, !1), this.DOt?.SetUIActive(!0)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "获取Qte图标失败", ["QteId", t.QteId]), this.Bfc(), this.SetQteActive(t))
     }
     PlayQteStart() {
-        this.IsQteActive && !this.IsQteEnd && !this.IsQtePause && this.fS1 && (this.IsQtePlayStart = !0, this.OOi?.SetUIActive(!0), this.pS1("Start"), this._Mc && (this.NUi?.SetUIActive(!0), this.lMc?.PlayLevelSequenceByName("Start")), this.dS1 ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.aS1, this.mS1), this.wOi?.SetUIActive(!0)) : this.wOi?.SetUIActive(!1), this.HQa(), ControllerHolder_1.ControllerHolder.CommonQteController.SetExpiredTimer(this.fS1))
+        this.IsQteActive && !this.IsQteEnd && !this.IsQtePause && this.fS1 && (this.IsQtePlayStart = !0, this.OOi?.SetUIActive(!0), this.pS1(this.dXp ? "StartHaste" : "Start"), this._Mc && (this.NUi?.SetUIActive(!0), this.lMc?.PlayLevelSequenceByName("Start")), this.dS1 ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.aS1, this.mS1), this.wOi?.SetUIActive(!0)) : this.wOi?.SetUIActive(!1), this.HQa(), ControllerHolder_1.ControllerHolder.CommonQteController.SetExpiredTimer(this.fS1))
     }
     pS1(t) {
         var i = (this.SPe?.GetSequencePlayContext(t)?.PlayInfo)?.LevelSequence.AssetPathName;
@@ -77,7 +77,7 @@ class CommonQteContinuousClickView extends CommonQteViewBase_1.CommonQteViewBase
             this.SPe && this.$xt?.(t)
         }))
     }
-    Hmp(t) {
+    $Bp(t) {
         var i = (this.SPe?.GetSequencePlayContext(t)?.PlayInfo)?.LevelSequence.AssetPathName;
         i && !FNameUtil_1.FNameUtil.IsNothing(i) && i.toString().length && this.SPe?.StopSequenceByKey(t)
     }
@@ -86,7 +86,7 @@ class CommonQteContinuousClickView extends CommonQteViewBase_1.CommonQteViewBase
     }
     RefreshOnBattleUiVisibleChanged() {
         var t;
-        this.fS1 && 2 !== this.fS1.Source && 3 !== this.fS1.Source && (t = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(20), this.SetActive(t))
+        this.fS1 && 0 === this.fS1.Source && (t = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(20), this.SetActive(t))
     }
     HQa() {
         var t;
@@ -102,7 +102,7 @@ class CommonQteContinuousClickView extends CommonQteViewBase_1.CommonQteViewBase
         this.dS1 && this.wOi?.SetUIActive(!1), this.fS1 && this.fS1.IsActive() && this.fS1.IsPending() && (this.lS1 && (this._S1 = this.cS1, this.CS1("Charge", this._S1)), this.SPe?.PlayLevelSequenceByName("Press"), this.fS1.Response())
     }
     HandleQteEnd() {
-        this.IsQteEnd || (this.IsQteEnd = !0, this.fS1 && this.lS1 && (this.cS1 = this.fS1.CurrentEnergyPercent / 100, this._S1 = this.cS1, this.CS1("Charge", this._S1)), this.SPe?.StopCurrentSequence(), this.fS1?.IsSuccess() ? this.pS1("Success") : this.pS1("Fail"), this.IsQteStart || this.Hmp("Start"), this._Mc && (this.lMc?.StopCurrentSequence(), this.lMc?.PlayLevelSequenceByName("Close")), this.jQa())
+        this.IsQteEnd || (this.IsQteEnd = !0, this.fS1 && this.lS1 && (this.cS1 = this.fS1.CurrentEnergyPercent / 100, this._S1 = this.cS1, this.CS1("Charge", this._S1)), this.SPe?.StopCurrentSequence(), this.fS1?.IsSuccess() ? this.pS1("Success") : this.pS1("Fail"), this.IsQteStart || this.$Bp(this.dXp ? "StartHaste" : "Start"), this._Mc && (this.lMc?.StopCurrentSequence(), this.lMc?.PlayLevelSequenceByName("Close")), this.jQa())
     }
     FOi(t, i) {
         this.OOi.GetOwner().GetSequencePlayerByKey(t)?.SequencePlayer?.SetPlayRate(i)
@@ -119,7 +119,7 @@ class CommonQteContinuousClickView extends CommonQteViewBase_1.CommonQteViewBase
         this.jQa(), this.hS1 && this.FOi("Loop", 0), this.fS1 && ControllerHolder_1.ControllerHolder.CommonQteController.PauseQte(this.fS1.HandleId)
     }
     OnQteResume() {
-        this.IsQtePlayStart && this.HQa(), this.hS1 && (0 < this.NTe ? this.FOi("Loop", 1 / this.NTe) : this.FOi("Loop", 0)), this.fS1 && ControllerHolder_1.ControllerHolder.CommonQteController.ResumeQte(this.fS1.HandleId)
+        this.IsQtePlayStart && this.HQa(), this.IsQtePlayStart || this.PlayQteStart(), this.hS1 && (0 < this.NTe ? this.FOi("Loop", 1 / this.NTe) : this.FOi("Loop", 0)), this.fS1 && ControllerHolder_1.ControllerHolder.CommonQteController.ResumeQte(this.fS1.HandleId)
     }
     OnTick(t) {
         this.IsQteEnd || this.IsQtePause || (this.IsQteStart ? !this.fS1 || this.fS1.IsInvalid() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "Qte界面Context已无效, 强制关闭界面", ["State", this.fS1?.State]), this.HandleQteEnd()) : (this.fS1.UpdateTime(t), this.lS1 && (this.cS1 = this.fS1.CurrentEnergyPercent / 100, 0 < this.uS1 ? this._S1 = MathUtils_1.MathUtils.InterpConstantTo(this._S1, this.cS1, t, this.uS1) : this._S1 = this.cS1, this.CS1("Charge", this._S1)), ModelManager_1.ModelManager.CommonQteModel?.IsRefreshMode && this.Bfc()) : this.fS1?.ProgressOnBegin && this.fS1.UpdateTime(t))

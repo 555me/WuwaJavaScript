@@ -558,7 +558,7 @@ class SyncTimeScaleEffect extends ExtraEffectBase_1.BuffEffect {
 class SyncTimescaleGroup {
     constructor(t, e) {
         this.InstigatorHandle = t, this.eHr = e, this.N7u = new Map, this.InstigatorTimeScaleComp = void 0, this.OnInstigatorTimeScaleChanged = (t, e) => {
-            for (var [, s] of this.N7u) s?.Valid && s.SetForceTimeScale(t, !0)
+            for (var [, s] of this.N7u) s?.Valid && s.AddForceTimeScale(t, SyncTimescaleGroup.M8p, !0, e)
         }, this.InstigatorTimeScaleComp = this.InstigatorHandle.Entity.GetComponent(192), EventSystem_1.EventSystem.AddWithTarget(this.InstigatorHandle.Entity, EventDefine_1.EEventName.CharBeHitTimeScale, this.OnInstigatorTimeScaleChanged)
     }
     Release() {
@@ -569,19 +569,20 @@ class SyncTimescaleGroup {
     }
     AddOwner(t = void 0) {
         var e;
-        this.N7u.get(t.Id) ? Log_1.Log.CheckError() && Log_1.Log.Error("BuffItem", 20, "添加了多个Buff都有85号效果", ["BuffId", this.eHr], ["Instigator", this.InstigatorHandle.Id], ["Owner", t?.Id]) : (e = t.GetComponent(192), this.N7u.set(t.Id, e))
+        this.N7u.get(t.Id) ? Log_1.Log.CheckError() && Log_1.Log.Error("BuffItem", 20, "添加了多个Buff都有85号效果", ["BuffId", this.eHr], ["Instigator", this.InstigatorHandle.Id], ["Owner", t?.Id]) : (e = t.GetComponent(192), this.N7u.set(t.Id, e), e?.Valid && this.InstigatorTimeScaleComp?.Valid && e.AddForceTimeScale(this.InstigatorTimeScaleComp.CurrentTimeScale, SyncTimescaleGroup.M8p, !0))
     }
     GetOwnerInfo() {
         return Array.from(this.N7u.keys()).toString()
     }
     RemoveOwner(t) {
         var e = this.N7u.get(t);
-        e?.Valid && e.RemoveForceTimeScale(!0), this.N7u.delete(t)
+        e?.Valid && e.RemoveForceTimeScale(SyncTimescaleGroup.M8p, !0), this.N7u.delete(t)
     }
     CanRelease() {
         return this.N7u.size <= 0
     }
 }
+SyncTimescaleGroup.M8p = "ExtraEffect.SyncTimeScale";
 class SpecialEnergyModifier extends ExtraEffectBase_1.BuffEffect {
     constructor() {
         super(...arguments), this.ModifyEnergy = void 0, this.Percent = 0
@@ -745,46 +746,46 @@ class ReplaceBuffOnAddEffect extends ExtraEffectBase_1.BuffEffect {
 exports.ReplaceBuffOnAddEffect = ReplaceBuffOnAddEffect;
 class SyncMaxStackFromAnotherBuffEffect extends ExtraEffectBase_1.BuffEffect {
     constructor() {
-        super(...arguments), this.LHC = 0, this.OnBuffMaxStackModifier = t => {
-            this.bHC()
+        super(...arguments), this.RXC = 0, this.OnBuffMaxStackModifier = t => {
+            this.LXC()
         }
     }
     InitParameters(t) {
-        this.LHC = Number(t.ExtraEffectParameters[0])
+        this.RXC = Number(t.ExtraEffectParameters[0])
     }
     OnCreated() {
-        AbilityEvent_1.AbilityEvent.Add(this.OwnerEntity, 6, this.LHC, this.OnBuffMaxStackModifier), this.bHC()
+        AbilityEvent_1.AbilityEvent.Add(this.OwnerEntity, 6, this.RXC, this.OnBuffMaxStackModifier), this.LXC()
     }
     OnRemoved() {
-        AbilityEvent_1.AbilityEvent.Remove(this.OwnerEntity, 6, this.LHC, this.OnBuffMaxStackModifier), this.OwnerBuffComponent?.RemoveBuffStackModifier(this.BuffId, this.ActiveHandleId)
+        AbilityEvent_1.AbilityEvent.Remove(this.OwnerEntity, 6, this.RXC, this.OnBuffMaxStackModifier), this.OwnerBuffComponent?.RemoveBuffStackModifier(this.BuffId, this.ActiveHandleId)
     }
-    bHC() {
+    LXC() {
         var t;
-        this.OwnerBuffComponent && void 0 !== (t = this.OwnerBuffComponent.CalculateBuffStackMax(this.LHC)) && t !== 1 / 0 && this.OwnerBuffComponent.AddBuffStackModifier(this.BuffId, this.ActiveHandleId, t, 2)
+        this.OwnerBuffComponent && void 0 !== (t = this.OwnerBuffComponent.CalculateBuffStackMax(this.RXC)) && t !== 1 / 0 && this.OwnerBuffComponent.AddBuffStackModifier(this.BuffId, this.ActiveHandleId, t, 2)
     }
     OnExecute() {}
     GetDebugEffectString() {
-        return `同步buff[${this.LHC}]的最大层数`
+        return `同步buff[${this.RXC}]的最大层数`
     }
 }
 exports.SyncMaxStackFromAnotherBuffEffect = SyncMaxStackFromAnotherBuffEffect;
 class ReplaceAbnormalCueEffect extends ExtraEffectBase_1.BuffEffect {
     constructor() {
-        super(...arguments), this.YJC = "", this.zJC = 0, this.JJC = 0, this.ZJC = !1, this.eZC = () => {
-            this.tZC()
+        super(...arguments), this.Vsp = "", this.Hsp = 0, this.jsp = 0, this.$sp = !1, this.Wsp = () => {
+            this.Ksp()
         }
     }
     InitParameters(t) {
-        this.YJC = t.ExtraEffectParameters[0] ?? "", this.zJC = Number(t.ExtraEffectParameters[1]), this.JJC = Number(t.ExtraEffectParameters[2])
+        this.Vsp = t.ExtraEffectParameters[0] ?? "", this.Hsp = Number(t.ExtraEffectParameters[1]), this.jsp = Number(t.ExtraEffectParameters[2])
     }
     OnCreated() {
-        this.tZC(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.eZC)
+        this.Ksp(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.Wsp)
     }
     OnRemoved() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.eZC)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.Wsp)
     }
     OnExecute(t) {
-        return this.ZJC && t === this.zJC ? this.JJC : t
+        return this.$sp && t === this.Hsp ? this.jsp : t
     }
     static ApplyEffects(t, e) {
         if (t) {
@@ -800,15 +801,15 @@ class ReplaceAbnormalCueEffect extends ExtraEffectBase_1.BuffEffect {
         }
         return e
     }
-    tZC() {
+    Ksp() {
         var t;
-        this.YJC ? (t = (ModelManager_1.ModelManager.SceneTeamModel?.GetTeamEntities() ?? []).some(t => {
+        this.Vsp ? (t = (ModelManager_1.ModelManager.SceneTeamModel?.GetTeamEntities() ?? []).some(t => {
             var e, t = t.Entity?.GetComponent(220);
-            return !!t && (e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(this.YJC), t.HasTag(e))
-        }), this.ZJC = t) : this.ZJC = !1
+            return !!t && (e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(this.Vsp), t.HasTag(e))
+        }), this.$sp = t) : this.$sp = !1
     }
     GetDebugEffectString() {
-        return `当队伍中有Tag[${this.YJC}]的角色时，CueId[${this.zJC}]替换为CueId[${this.JJC}]，当前状态:` + (this.ZJC ? "生效" : "未生效")
+        return `当队伍中有Tag[${this.Vsp}]的角色时，CueId[${this.Hsp}]替换为CueId[${this.jsp}]，当前状态:` + (this.$sp ? "生效" : "未生效")
     }
 }
 exports.ReplaceAbnormalCueEffect = ReplaceAbnormalCueEffect;

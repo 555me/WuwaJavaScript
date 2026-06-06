@@ -40,6 +40,9 @@ class MotorFrame {
     get Icon() {
         return this.icon()
     }
+    get PresetIcon() {
+        return this.preseticon()
+    }
     get IconMiddle() {
         return this.iconmiddle()
     }
@@ -135,38 +138,43 @@ class MotorFrame {
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    iconmiddle(t) {
+    preseticon(t) {
         var i = this.J7.__offset(this.z7, 26),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    iconsmall(t) {
+    iconmiddle(t) {
         var i = this.J7.__offset(this.z7, 28),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    title(t) {
+    iconsmall(t) {
         var i = this.J7.__offset(this.z7, 30),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    subtitle(t) {
+    title(t) {
         var i = this.J7.__offset(this.z7, 32),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    typedescription(t) {
+    subtitle(t) {
         var i = this.J7.__offset(this.z7, 34),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    bgdescription(t) {
+    typedescription(t) {
         var i = this.J7.__offset(this.z7, 36),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    attributesdescription(t) {
+    bgdescription(t) {
         var i = this.J7.__offset(this.z7, 38),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    attributesdescription(t) {
+        var i = this.J7.__offset(this.z7, 40),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
@@ -174,23 +182,23 @@ class MotorFrame {
         return this.itemaccess(t)
     }
     itemaccess(t) {
-        var i = this.J7.__offset(this.z7, 40);
+        var i = this.J7.__offset(this.z7, 42);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     itemaccessLength() {
-        var t = this.J7.__offset(this.z7, 40);
+        var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     itemaccessArray() {
-        var t = this.J7.__offset(this.z7, 40);
+        var t = this.J7.__offset(this.z7, 42);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     showinbag() {
-        var t = this.J7.__offset(this.z7, 42);
+        var t = this.J7.__offset(this.z7, 44);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     obtainedshowdescription(t) {
-        var i = this.J7.__offset(this.z7, 44),
+        var i = this.J7.__offset(this.z7, 46),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }

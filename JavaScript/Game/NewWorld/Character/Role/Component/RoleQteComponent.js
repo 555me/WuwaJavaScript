@@ -227,7 +227,7 @@ let RoleQteComponent = class RoleQteComponent extends EntityComponent_1.EntityCo
     R7a(t) {
         var e = Protocol_1.Aki.Protocol.$e_.create(),
             t = (e.CUs = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(t.Entity.Id)), e.mUs = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.Entity.Id)), e.U7a = UE.GASBPLibrary.FnvHash(this.tGn), ModelManager_1.ModelManager.CombatMessageModel.GenMessageId());
-        return CombatMessage_1.CombatNet.Send(17823, this.Entity, e, void 0, t), t
+        return CombatMessage_1.CombatNet.Send(17883, this.Entity, e, void 0, t), t
     }
     static ExecuteQteNotify(t, e) {
         var i = ModelManager_1.ModelManager.CreatureModel.GetEntityId(MathUtils_1.MathUtils.LongToNumber(e.mUs)),

@@ -7,6 +7,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     PropertyIndexById_1 = require("../../../../Core/Define/ConfigQuery/PropertyIndexById"),
     RoleDevCulProjectConfigById_1 = require("../../../../Core/Define/ConfigQuery/RoleDevCulProjectConfigById"),
     RoleDevCultivateProjectByProjectProjectId_1 = require("../../../../Core/Define/ConfigQuery/RoleDevCultivateProjectByProjectProjectId"),
+    RoleDevItemJumpGroupAll_1 = require("../../../../Core/Define/ConfigQuery/RoleDevItemJumpGroupAll"),
     RoleDevItemJumpGroupByItemId_1 = require("../../../../Core/Define/ConfigQuery/RoleDevItemJumpGroupByItemId"),
     RoleDevLevelLimitAll_1 = require("../../../../Core/Define/ConfigQuery/RoleDevLevelLimitAll"),
     RoleDevPhantomJumpGroupByPhantomId_1 = require("../../../../Core/Define/ConfigQuery/RoleDevPhantomJumpGroupByPhantomId"),
@@ -58,7 +59,8 @@ class RoleDevConfig extends ConfigBase_1.ConfigBase {
                 SkillItemGroup: e.xIg,
                 PrefectSkillLevel: e.BIg,
                 RoleHeadIcon: e.kIg,
-                RoleHeadIconSmall: e.qIg
+                RoleHeadIconSmall: e.qIg,
+                FormationRoleCard: e.pVp
             };
             this.yTg.set(e.s5n, o)
         })
@@ -106,6 +108,9 @@ class RoleDevConfig extends ConfigBase_1.ConfigBase {
         if (void 0 !== o) return o;
         Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevWeaponJumpGroup表无效weaponId", ["weaponId", e])
     }
+    HasRoleDevProsListConfig(e) {
+        return this.Lwg.has(e)
+    }
     GetRoleDevProsListConfig(e) {
         var o = this.Lwg.get(e);
         if (void 0 !== o) return o;
@@ -136,6 +141,9 @@ class RoleDevConfig extends ConfigBase_1.ConfigBase {
     }
     GetCanLevelUpSkillNodeIndexList() {
         return CommonParamById_1.configCommonParamById.GetIntArrayConfig("RoleDevCanLevelUpSkillNodeIndexList")
+    }
+    GetAllItemJumpGroupConfigs() {
+        return RoleDevItemJumpGroupAll_1.configRoleDevItemJumpGroupAll.GetConfigList()
     }
     GetDefaultSkillNodeIndex() {
         return this.GetCanLevelUpSkillNodeIndexList()[0] ?? 0

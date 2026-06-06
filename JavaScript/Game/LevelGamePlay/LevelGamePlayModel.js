@@ -7,10 +7,11 @@ const Queue_1 = require("../../Core/Container/Queue"),
     EventDefine_1 = require("../Common/Event/EventDefine"),
     EventSystem_1 = require("../Common/Event/EventSystem"),
     ControllerHolder_1 = require("../Manager/ControllerHolder"),
-    UiLayer_1 = require("../Ui/UiLayer");
+    UiLayer_1 = require("../Ui/UiLayer"),
+    LevelEventLockMaskModule_1 = require("./LevelEventLockMaskModule");
 class LevelGamePlayModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.pUe = !1, this.vUe = !1, this.MUe = void 0, this.LevelRestrictOperationBlockAll = !1, this.FlowerPollutionManager = void 0, this.EUe = () => {
+        super(...arguments), this.pUe = !1, this.vUe = !1, this.MUe = void 0, this.LevelRestrictOperationBlockAll = !1, this.FlowerPollutionManager = void 0, this.PreservedCollisionProfileMap = void 0, this.EndPlayHookedActors = void 0, this.EUe = () => {
             this.SetWorldLoad(!0)
         }, this.ZDe = () => {
             this.LevelRestrictOperationBlockAll && UiLayer_1.UiLayer.SetShowMaskLayer("LevelEventSetPlayerOperation", !1)
@@ -19,7 +20,7 @@ class LevelGamePlayModel extends ModelBase_1.ModelBase {
         }
     }
     OnInit() {
-        return this.pUe = !1, this.vUe = !0, this.MUe = new Queue_1.Queue, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.EUe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DisActiveBattleView, this.ZDe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveBattleView, this.JDe), !0
+        return this.pUe = !1, this.vUe = !0, this.MUe = new Queue_1.Queue, this.PreservedCollisionProfileMap = new WeakMap, this.EndPlayHookedActors = new WeakSet, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.EUe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DisActiveBattleView, this.ZDe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveBattleView, this.JDe), !0
     }
     AddLoadNotify(e) {
         this.MUe.Push(e), this.UpdateLoadNotify()
@@ -41,7 +42,7 @@ class LevelGamePlayModel extends ModelBase_1.ModelBase {
         ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(e, t, i)
     }
     OnClear() {
-        return this.pUe = !1, this.vUe = !1, this.MUe = void 0, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.EUe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DisActiveBattleView, this.ZDe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActiveBattleView, this.JDe), !0
+        return this.pUe = !1, this.vUe = !1, this.MUe = void 0, this.PreservedCollisionProfileMap = void 0, this.EndPlayHookedActors = void 0, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.EUe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DisActiveBattleView, this.ZDe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActiveBattleView, this.JDe), LevelEventLockMaskModule_1.LevelEventLockMaskModule.Clear(), !0
     }
 }
 exports.LevelGamePlayModel = LevelGamePlayModel;

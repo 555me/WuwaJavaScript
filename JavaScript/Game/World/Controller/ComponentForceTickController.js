@@ -9,7 +9,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     ControllerBase_1 = require("../../../Core/Framework/ControllerBase");
 class ComponentForceTickController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return this.S0r = [152, 348], this.y0r = [58, 75, 152, 118, 169, 171, 162, 160, 164, 172, 233], this.I0r = [71, 75, 171], !0
+        return this.S0r = [152, 349], this.y0r = [58, 75, 152, 118, 169, 171, 162, 160, 164, 172, 233], this.I0r = [71, 75, 171], !0
     }
     static RegisterPreMoveTick(o, r) {
         this.T0r(o) ? this.Eq_.has(o) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("TickController", 35, "[ComponentForceTickController.RegisterPreMoveTick] 当前Comp已经注册过ForceTick", ["Comp", o.toString()]) : this.Eq_.set(o, r) : Log_1.Log.CheckError() && Log_1.Log.Error("TickController", 35, "[ComponentForceTickController.RegisterPreMoveTick] 当前Comp不允许注册到ForceTickController", ["Comp", o.toString()])

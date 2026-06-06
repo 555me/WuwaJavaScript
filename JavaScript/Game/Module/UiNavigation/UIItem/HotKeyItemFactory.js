@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.HotKeyItemFactory = void 0;
 const Log_1 = require("../../../../Core/Common/Log"),
+    ProjectionPhotoItemDragCancelComponent_1 = require("../../../LevelGamePlay/ProjectionPhotoGameplay/ProjectionPhotoItemDragCancelComponent"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     AutoPilotRideShareBtnComponent_1 = require("../UIComponent/AutoPilot/AutoPilotRideShareBtnComponent"),
     BackComponent_1 = require("../UIComponent/BackComponent"),
@@ -166,6 +167,10 @@ class HotKeyItemFactory {
     ["SettingSliderReduceInside", SliderInsideComponent_1.SettingSliderReduceInsideComponent],
     ["SettingSliderIncreaseReverseInside", SliderInsideComponent_1.SettingSliderIncreaseReverseInsideComponent],
     ["SettingSliderReduceReverseInside", SliderInsideComponent_1.SettingSliderReduceReverseInsideComponent],
+    ["SettingSliderIncrease", SliderComponent_1.SettingSliderIncreaseComponent],
+    ["SettingSliderReduce", SliderComponent_1.SettingSliderReduceComponent],
+    ["SettingSliderIncreaseReverse", SliderComponent_1.SettingSliderIncreaseReverseComponent],
+    ["SettingSliderReduceReverse", SliderComponent_1.SettingSliderReduceReverseComponent],
     ["RewardTake", RewardTakeComponent_1.RewardTakeComponent],
     ["CommonFilterReset", CommonFilterResetComponent_1.CommonFilterResetComponent],
     ["MapCheck", MapInteractComponent_1.MapCheckComponent],
@@ -230,6 +235,7 @@ class HotKeyItemFactory {
     ["AutoPilotRideShareBtn", AutoPilotRideShareBtnComponent_1.AutoPilotRideShareBtnComponent],
     ["MotorMusicSortDragCancel", MotorMusicSortCancelComponent_1.MotorMusicSortDragCancelComponent],
     ["FormationChoseRole", FormationChoseRoleComponent_1.FormationChoseRoleComponent],
-    ["FormationCancelChoseRole", FormationCancelChoseRoleComponent_1.FormationCancelChoseRoleComponent]
+    ["FormationCancelChoseRole", FormationCancelChoseRoleComponent_1.FormationCancelChoseRoleComponent],
+    ["ProjectionPhotoItemDragCancel", ProjectionPhotoItemDragCancelComponent_1.ProjectionPhotoItemDragCancelComponent]
 ]);
 //# sourceMappingURL=HotKeyItemFactory.js.map

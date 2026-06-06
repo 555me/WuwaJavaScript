@@ -3,10 +3,12 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.HandBookQuestPlotView = void 0;
 const UE = require("ue"),
+    Info_1 = require("../../../Core/Common/Info"),
     Log_1 = require("../../../Core/Common/Log"),
     MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang"),
     PlotAudioById_1 = require("../../../Core/Define/ConfigQuery/PlotAudioById"),
     SpeakerById_1 = require("../../../Core/Define/ConfigQuery/SpeakerById"),
+    TimerSystem_1 = require("../../../Core/Timer/TimerSystem"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../Common/Event/EventSystem"),
     PublicUtil_1 = require("../../Common/PublicUtil"),
@@ -39,13 +41,11 @@ class HandBookQuestPlotView extends UiViewBase_1.UiViewBase {
                 let t = 0;
                 var o = this.wPn.length;
                 for (let i = 0; i < o; i++) this.wPn[i].NodeText === e && (t = i);
-                this.PlotListScrollView?.ScrollToItemIndex(t).finally(() => {
-                    this.YBn = !1, this.ibn(e)
-                })
+                Info_1.Info.IsInGamepad(), this.PlotListScrollView?.ScrollToItemIndexByOffset(t), this.YBn = !1, this.ibn(e)
             }
         }, this.kPn = (i = !0, t) => {
             this.wPn = [], this.VPn(), this.PlotListScrollView?.RefreshByData(this.wPn, i), this.WQs = !0, this.PlotListScrollView?.BindLateUpdate(() => {
-                this.PlotListScrollView?.UnBindLateUpdate(), this.WQs = !1, t && this.ibn(t), this.fje()
+                this.WQs = !1, t && this.ibn(t), this.fje()
             })
         }, this._Kd = new Map, this.Z9s = [], this.Zu = (i, t, e, o) => {
             let s = this.BPn.get(i);
@@ -121,9 +121,9 @@ class HandBookQuestPlotView extends UiViewBase_1.UiViewBase {
                 this.n6t.SetTitleIcon(e.Icon);
                 let i = [];
                 for (const g of o.ShowQuestList) {
-                    var h = ConfigManager_1.ConfigManager.HandBookConfig.GetQuestPlotConfig(g);
-                    if (!h) return void(Log_1.Log.CheckError() && Log_1.Log.Error("HandBook", 5, "HandBookPlot_剧情图鉴获取任务对应剧情配置出错", ["questId:", g]));
-                    i = i.concat(JSON.parse(h.Data))
+                    var r = ConfigManager_1.ConfigManager.HandBookConfig.GetQuestPlotConfig(g);
+                    if (!r) return void(Log_1.Log.CheckError() && Log_1.Log.Error("HandBook", 5, "HandBookPlot_剧情图鉴获取任务对应剧情配置出错", ["questId:", g]));
+                    i = i.concat(JSON.parse(r.Data))
                 }
                 this.OPn.clear(), this.ZBn = [];
                 let t = "";
@@ -131,10 +131,10 @@ class HandBookQuestPlotView extends UiViewBase_1.UiViewBase {
                     const d = v.IsHideUi ? "" : v.TidTip;
                     if ("" === d) {
                         if ("" === t) {
-                            var r = n?.TidName ?? "",
-                                a = this.OPn.get(r);
+                            var h = n?.TidName ?? "",
+                                a = this.OPn.get(h);
                             if (!a) {
-                                (a = []).push(v), t = r, this.OPn.set(r, a);
+                                (a = []).push(v), t = h, this.OPn.set(h, a);
                                 continue
                             }
                         }
@@ -175,20 +175,20 @@ class HandBookQuestPlotView extends UiViewBase_1.UiViewBase {
             for (const _ of n) {
                 if (this._Kd.set(_.Id, i++), this.GPn < 0) return;
                 if (this.GPn) {
-                    var h = this._Kd.get(this.GPn),
-                        r = this._Kd.get(_.Id);
-                    if (!h || r < h) continue
+                    var r = this._Kd.get(this.GPn),
+                        h = this._Kd.get(_.Id);
+                    if (!r || h < r) continue
                 }
                 if ("QTE" === _.Type) Log_1.Log.CheckDebug() && Log_1.Log.Debug("HandBook", 5, "QTE演出，屏蔽");
                 else if ("NoTextItem" === _.Type) {
                     if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("HandBook", 5, "无文本演出，处理跳转"), _.Actions && this.jPn(_.Actions, _.Id)) return
                 } else {
                     if (this.GPn = 0, (_.WhoId || _.TidTalk) && "Option" !== _.Type) {
-                        r = new HandBookDefine_1.HandBookPlotDynamicData, h = (r.BelongToNode = e, _.WhoId ? SpeakerById_1.configSpeakerById.GetConfig(_.WhoId) : void 0);
+                        h = new HandBookDefine_1.HandBookPlotDynamicData, r = (h.BelongToNode = e, _.WhoId ? SpeakerById_1.configSpeakerById.GetConfig(_.WhoId) : void 0);
                         let i = "";
-                        " " !== (i = h ? PublicUtil_1.PublicUtil.GetConfigTextByTable(0, h.Id) ?? "" : i) && "" !== i && (i += this.zBn), r.TalkOwnerName = i, _.PlayVoice && (a = PlotAudioById_1.configPlotAudioById.GetConfig(_.TidTalk), r.PlotAudio = a);
+                        " " !== (i = r ? PublicUtil_1.PublicUtil.GetConfigTextByTable(0, r.Id) ?? "" : i) && "" !== i && (i += this.zBn), h.TalkOwnerName = i, _.PlayVoice && (a = PlotAudioById_1.configPlotAudioById.GetConfig(_.TidTalk), h.PlotAudio = a);
                         var a = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(_.TidTalk);
-                        r.TalkText = a, r.PlotId = t, r.TalkItemId = _.Id, this.wPn.push(r)
+                        h.TalkText = a, h.PlotId = t, h.TalkItemId = _.Id, this.wPn.push(h)
                     }
                     if (_.Options && 0 < _.Options.length && (o = this.BPn.get(t)?.get(_.Id) ?? 0, s = _.Options[o], this.jPn(s.Actions, _.Id), this.tVs(_.Options, o, e, t, _.Id)), _.Actions && this.jPn(_.Actions, _.Id)) return
                 }
@@ -213,22 +213,24 @@ class HandBookQuestPlotView extends UiViewBase_1.UiViewBase {
         return !1
     }
     tVs(t, e, o, s, n) {
-        const h = new HandBookDefine_1.HandBookPlotDynamicData;
-        h.BelongToNode = o, h.OptionTalker = !0, this.wPn.push(h);
+        const r = new HandBookDefine_1.HandBookPlotDynamicData;
+        r.BelongToNode = o, r.OptionTalker = !0, this.wPn.push(r);
         for (let i = 0; i < t.length; i++) {
-            var r = t[i];
-            const h = new HandBookDefine_1.HandBookPlotDynamicData;
-            h.BelongToNode = o, h.OptionIndex = i, h.TalkOption = r, h.IsChoseOption = e === i, h.PlotId = s, h.TalkItemId = n, this.wPn.push(h)
+            var h = t[i];
+            const r = new HandBookDefine_1.HandBookPlotDynamicData;
+            r.BelongToNode = o, r.OptionIndex = i, r.TalkOption = h, r.IsChoseOption = e === i, r.PlotId = s, r.TalkItemId = n, this.wPn.push(r)
         }
     }
     fje() {
         if (0 < this.Z9s.length) {
             for (const i of this.PlotListScrollView?.GetScrollItemItems())
                 if (i.OptionData?.TalkOption && i.OptionData?.PlotId === this.Z9s[0] && i.OptionData?.TalkItemId === this.Z9s[1] && i.OptionData?.OptionIndex === this.Z9s[2]) {
-                    UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(i.GetOptionToggle().GetRootComponent());
+                    TimerSystem_1.TimerSystem.Next(() => {
+                        UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(i.GetOptionToggle().GetRootComponent())
+                    }), this.Z9s = [];
                     break
-                } this.Z9s = []
-        }
+                }
+        } else this.PlotListScrollView?.UnBindLateUpdate()
     }
 }
 exports.HandBookQuestPlotView = HandBookQuestPlotView;

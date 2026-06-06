@@ -2,11 +2,12 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.OtherScenePlayerData = exports.WorldTeamRoleInfo = exports.WorldTeamPlayerFightInfo = exports.OnlineTeamData = exports.OnlineApplyData = exports.OnlineHallData = void 0;
-const Protocol_1 = require("../../../Core/Define/Net/Protocol"),
+const Info_1 = require("../../../Core/Common/Info"),
+    Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     Vector_1 = require("../../../Core/Utils/Math/Vector"),
     MathUtils_1 = require("../../../Core/Utils/MathUtils"),
-    PlatformSdkManagerNew_1 = require("../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
     TimeUtil_1 = require("../../Common/TimeUtil"),
+    ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     PersonalDefine_1 = require("../Personal/Model/PersonalDefine");
 class OnlineHallData {
@@ -69,17 +70,20 @@ class OnlineHallData {
     get PlayerLastOfflineTime() {
         return MathUtils_1.MathUtils.LongToNumber(this.kGi.fSs)
     }
-    get PlayerPsAccountId() {
-        return this.kGi.ywa
+    get ThirdPartyUserId() {
+        return Info_1.Info.IsPs5Platform() ? this.kGi.ywa : this.kGi.XboxUserId
+    }
+    get ThirdAvoidId() {
+        return Info_1.Info.IsPs5Platform() ? this.kGi.ywa : this.kGi.XboxAccountId
     }
     GetIfCanShowInHallList(t = void 0) {
-        return !(PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.PlayOnly() && "" === this.PlayerPsAccountId || t && void 0 !== t.get(this.PlayerPsAccountId))
+        return !(ControllerHolder_1.ControllerHolder.KuroSdkController.PlayOnly() && "" === this.ThirdAvoidId || t && void 0 !== t.get(this.ThirdAvoidId))
     }
 }
 exports.OnlineHallData = OnlineHallData;
 class OnlineApplyData {
     constructor(t, e, r, i, s, h) {
-        this.PlayStationOnlineId = "", this.FGi = t, this.VGi = e, this.OGi = r, this.HGi = i, this.jGi = s, this.PlayStationOnlineId = h
+        this.ThirdOnlineId = "", this.FGi = t, this.VGi = e, this.OGi = r, this.HGi = i, this.jGi = s, this.ThirdOnlineId = h
     }
     get ApplyTimeLeftTime() {
         return Number(MathUtils_1.MathUtils.LongToBigInt(this.OGi)) - TimeUtil_1.TimeUtil.GetServerTime()
@@ -102,8 +106,8 @@ class OnlineApplyData {
 }
 exports.OnlineApplyData = OnlineApplyData;
 class OnlineTeamData {
-    constructor(t, e, r, i, s, h, n, a, l, o, u, g) {
-        this.Jmc = 0, this.Zmc = 0, this.Ru1 = 0, this.CardUnlockList = [], this.WGi = 0, this.CTd = 1, this.CurUsingCardId = 0, this.FGi = t, this.VGi = e, this.jGi = r, this.HGi = i, this.KGi = s, this.PlayerNumber = h, this.kGi = n, this.QGi = Protocol_1.Aki.Protocol.r7s.Proto_GREAT, this.Jmc = l, this.Zmc = o, this.Ru1 = u, this.CTd = g;
+    constructor(t, e, r, i, s, h, n, o, l, a, u, g) {
+        this.Jmc = 0, this.Zmc = 0, this.Ru1 = 0, this.CardUnlockList = [], this.WGi = 0, this.CTd = 1, this.CurUsingCardId = 0, this.FGi = t, this.VGi = e, this.jGi = r, this.HGi = i, this.KGi = s, this.PlayerNumber = h, this.kGi = n, this.QGi = Protocol_1.Aki.Protocol.r7s.Proto_GREAT, this.Jmc = l, this.Zmc = a, this.Ru1 = u, this.CTd = g;
         for (const d of n.SSs) this.CardUnlockList.push(new PersonalDefine_1.PersonalCardData(d, !0, !0));
         this.CurUsingCardId = n.ESs
     }
@@ -153,11 +157,11 @@ class OnlineTeamData {
         return this.FGi
     }
     GetOnlineName() {
-        return this.PlayerDetails.Qxa
+        return Info_1.Info.IsPs5Platform() ? this.PlayerDetails.Qxa : this.PlayerDetails.XboxOnlineId
     }
     GetFormationName() {
-        if (PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedShowThirdPartyId()) {
-            var t = this.PlayerDetails.Qxa;
+        if (ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId()) {
+            var t = Info_1.Info.IsPs5Platform() ? this.PlayerDetails.Qxa : this.PlayerDetails.XboxOnlineId;
             if (void 0 !== t && "" !== t) return t
         }
         return this.FGi
@@ -189,14 +193,23 @@ class OnlineTeamData {
     set PlayerDetails(t) {
         this.kGi = t
     }
+    get ThirdPartyUserId() {
+        return Info_1.Info.IsPs5Platform() ? this.kGi.ywa : this.kGi.XboxUserId
+    }
+    get ThirdPartyOnlineId() {
+        return Info_1.Info.IsPs5Platform() ? this.kGi.Qxa : this.kGi.XboxOnlineId
+    }
+    get ThirdAvoidId() {
+        return Info_1.Info.IsPs5Platform() ? this.kGi.ywa : this.kGi.XboxAccountId
+    }
     GetIfCanShowInHallList(t = void 0) {
-        return !t || void 0 === t.get(this.kGi.ywa)
+        return !t || void 0 === t.get(this.ThirdAvoidId)
     }
 }
 exports.OnlineTeamData = OnlineTeamData;
 class WorldTeamPlayerFightInfo {
-    constructor(t, e, r, i, s, h) {
-        this.FGi = t, this.VGi = e, this.XGi = h, this.$Gi = r, this.dIl = s, this.bSl = i
+    constructor(t, e, r, i, s, h, n, o) {
+        this.FGi = t, this.VGi = e, this.XGi = o, this.$Gi = r, Info_1.Info.IsPs5Platform() ? (this.$r0 = s, this.bSl = i) : (this.$r0 = h, this.bSl = n)
     }
     get PlayerId() {
         return this.VGi
@@ -226,8 +239,8 @@ class WorldTeamPlayerFightInfo {
     get ThirdPartyOnlineName() {
         return this.bSl
     }
-    get ThirdPartyAccountId() {
-        return this.dIl
+    get ThirdPartyId() {
+        return this.$r0
     }
 }
 exports.WorldTeamPlayerFightInfo = WorldTeamPlayerFightInfo;

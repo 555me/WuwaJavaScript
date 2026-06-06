@@ -9,7 +9,7 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../../../Util/LguiUtil");
 class PinballAttributeDetailItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Data = void 0, this.HasDesc = !1, this.MVC = t => {
+        super(...arguments), this.Data = void 0, this.HasDesc = !1, this.vWC = t => {
             this.Data.IsExpanded = 1 === t, this.RefreshExpanded()
         }
     }
@@ -25,7 +25,7 @@ class PinballAttributeDetailItem extends GridProxyAbstract_1.GridProxyAbstract {
             [7, UE.UILayoutBase],
             [8, UE.UIText]
         ], this.BtnBindInfo = [
-            [0, this.MVC]
+            [0, this.vWC]
         ]
     }
     Refresh(t) {

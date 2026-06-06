@@ -75,7 +75,7 @@ class ActivityBaseData {
         return !!this.LocalConfig && this.LocalConfig.SinkTabFinish && this.FinishShowState
     }
     get RedPointShowState() {
-        if (this.CheckIfInShowTime()) {
+        if (this.CheckIfInShowTime() && !this.IsHiddenByConfig()) {
             if (this.x4e) return !0;
             var t = this.Dk_ && this.HasPreOpenCondition();
             if (this.P4e || t) try {
@@ -94,6 +94,9 @@ class ActivityBaseData {
     }
     get BubbleType() {
         return this.mTg
+    }
+    IsHiddenByConfig() {
+        return this.LocalConfig?.HideActivity ?? !1
     }
     UpdateImportantBubble() {
         var t, i, e;

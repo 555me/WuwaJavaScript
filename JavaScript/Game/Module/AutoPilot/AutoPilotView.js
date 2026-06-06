@@ -146,9 +146,10 @@ class AutoPilotView extends UiPanelBase_1.UiPanelBase {
             Parent: this,
             UiLayer: UiLayerType_1.ELayerType.Pop,
             AdaptUiLayers: [UiLayerType_1.ELayerType.Normal],
-            IsIgnoreUiLayerVisible: !0
+            IsIgnoreUiLayerVisible: !0,
+            IsNeedMovieModeUi: !0
         }, ControllerHolder_1.ControllerHolder.MovieModeController.EnterMovieMode(e, e => {
-            e && (ModelManager_1.ModelManager.BattleUiModel?.SetBattleUiAlpha(1), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildrenVisible(16, [4, 40], !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAutoPilotTrackMarkVisibleChanged, !1), ModelManager_1.ModelManager.AutoPilotModel?.SetIsInMovieMode(!0), this.RefreshUiByIsInMovieMode(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCursor))
+            e && (ModelManager_1.ModelManager.BattleUiModel?.SetBattleUiAlpha(1), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildrenVisible(17, [4, 41], !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAutoPilotTrackMarkVisibleChanged, !1), ModelManager_1.ModelManager.AutoPilotModel?.SetIsInMovieMode(!0), this.RefreshUiByIsInMovieMode(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCursor))
         })) : Log_1.Log.CheckError() && Log_1.Log.Error("AutoPilot", 87, "EnterMovieMode: rowName is null")
     }
     async ExitMovieMode(e) {
@@ -157,7 +158,7 @@ class AutoPilotView extends UiPanelBase_1.UiPanelBase {
             BlackFadeInTime: this.tBf
         };
         e.AfterBlackFadeInCallbackAsync = this.tHf, await ControllerHolder_1.ControllerHolder.MovieModeController.ExitMovieMode(e, e => {
-            e && (this.nBf(0), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildrenVisible(16, [4, 37, 40], !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAutoPilotTrackMarkVisibleChanged, !0), ModelManager_1.ModelManager.AutoPilotModel?.SetIsInMovieMode(!1), this.RefreshUiByIsInMovieMode(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCursor))
+            e && (this.nBf(0), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildrenVisible(17, [4, 38, 41], !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAutoPilotTrackMarkVisibleChanged, !0), ModelManager_1.ModelManager.AutoPilotModel?.SetIsInMovieMode(!1), this.RefreshUiByIsInMovieMode(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCursor))
         })
     }
     zkf() {
@@ -208,7 +209,7 @@ class AutoPilotView extends UiPanelBase_1.UiPanelBase {
     }
     async h0f(e) {
         var t;
-        this.IsMovieModeHideUi === e && ModelManager_1.ModelManager.AutoPilotModel?.GetIsInMovieMode() || (this.IsMovieModeHideUi = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCursor), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildrenVisible(16, [37], !e), t = this.RootItem?.GetAlpha() ?? 0, e ? (0 < t && (this.RootItem?.PlayUIItemAlphaTween(1, 0, AutoPilotDefine_1.MOVIEMODE_UIVISIBLE_ANIM_TIME), await TimerSystem_1.GameplayTimerSystem.Wait(AutoPilotDefine_1.MOVIEMODE_UIVISIBLE_ANIM_TIME * MathUtils_1.MathUtils.SecondToMillisecond)), this.RefreshUiByIsMovieModeHideUi()) : (this.RefreshUiByIsMovieModeHideUi(), this.RootItem?.PlayUIItemAlphaTween(0, 1, AutoPilotDefine_1.MOVIEMODE_UIVISIBLE_ANIM_TIME)))
+        this.IsMovieModeHideUi === e && ModelManager_1.ModelManager.AutoPilotModel?.GetIsInMovieMode() || (this.IsMovieModeHideUi = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCursor), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildrenVisible(17, [38], !e), t = this.RootItem?.GetAlpha() ?? 0, e ? (0 < t && (this.RootItem?.PlayUIItemAlphaTween(1, 0, AutoPilotDefine_1.MOVIEMODE_UIVISIBLE_ANIM_TIME), await TimerSystem_1.GameplayTimerSystem.Wait(AutoPilotDefine_1.MOVIEMODE_UIVISIBLE_ANIM_TIME * MathUtils_1.MathUtils.SecondToMillisecond)), this.RefreshUiByIsMovieModeHideUi()) : (this.RefreshUiByIsMovieModeHideUi(), this.RootItem?.PlayUIItemAlphaTween(0, 1, AutoPilotDefine_1.MOVIEMODE_UIVISIBLE_ANIM_TIME)))
     }
     aBf(e) {
         if (ModelManager_1.ModelManager.AutoPilotModel.GetIsInMovieMode() && !this.IsMovieModeHideUi)

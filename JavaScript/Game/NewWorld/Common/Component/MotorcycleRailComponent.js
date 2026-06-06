@@ -115,5 +115,5 @@ let MotorcycleRailComponent = MotorcycleRailComponent_1 = class MotorcycleRailCo
         this.krg || (this.krg = new MotorcycleRailMoveConfigs_1.MotorcycleRailMoveConfig), MotorcycleRailMoveUtils_1.MotorcycleRailMoveUtils.UpdateRailMoveConfig(this.Brg, this.krg, e), void 0 !== this.Nxf && (this.krg.DirectlyEnterRailConfig.EnterRailCondition.MaxAngleBetweenForwardAndRailTangent = this.Nxf, this.krg.JumpToRailConfig.EnterRailCondition.MaxAngleBetweenForwardAndRailTangent = this.Nxf)
     }
 };
-MotorcycleRailComponent.AllRailsThatPlayerInRange = new Set, MotorcycleRailComponent = MotorcycleRailComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(347)], MotorcycleRailComponent), exports.MotorcycleRailComponent = MotorcycleRailComponent;
+MotorcycleRailComponent.AllRailsThatPlayerInRange = new Set, MotorcycleRailComponent = MotorcycleRailComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(348)], MotorcycleRailComponent), exports.MotorcycleRailComponent = MotorcycleRailComponent;
 //# sourceMappingURL=MotorcycleRailComponent.js.map

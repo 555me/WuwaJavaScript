@@ -45,6 +45,10 @@ const UE = require("ue"),
     weaknessItemConfig = {
         ResourceId: "UiItem_FightBossConcertoState",
         PreloadCount: 5
+    },
+    quickHackBuffItemConfig = {
+        ResourceId: "UiItem_QuickHack_BuffItem__Prefab",
+        PreloadCount: 5
     };
 class BattleUiPoolElement {
     constructor() {
@@ -79,38 +83,38 @@ class BattleUiPool {
     async ZXe() {
         var t = [];
         for (const e of headStateConfigList) t.push(this.e$e(e, this.XXe));
-        return t.push(this.e$e(bossHeadStateConfig, this.$Xe)), t.push(this.e$e(damageViewConfig, this.JXe)), t.push(this.e$e(buffItemConfig, this.YXe)), t.push(this.e$e(environmentItemConfig, this.YXe)), t.push(this.e$e(weaknessItemConfig, this.YXe)), await Promise.all(t), !0
+        return t.push(this.e$e(bossHeadStateConfig, this.$Xe)), t.push(this.e$e(damageViewConfig, this.JXe)), t.push(this.e$e(buffItemConfig, this.YXe)), t.push(this.e$e(environmentItemConfig, this.YXe)), t.push(this.e$e(weaknessItemConfig, this.YXe)), t.push(this.e$e(quickHackBuffItemConfig, this.YXe)), await Promise.all(t), !0
     }
-    async e$e(e, o) {
+    async e$e(e, i) {
         var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e.ResourceId),
-            i = await this.QXe.LoadPrefabAsync(t, o, "BattleUi");
-        if (!i?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "预加载Actor失败", ["resourceId", e.ResourceId]), !1;
-        i.RootComponent.SetUIActive(!1);
+            o = await this.QXe.LoadPrefabAsync(t, i, "BattleUi");
+        if (!o?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "预加载Actor失败", ["resourceId", e.ResourceId]), !1;
+        o.RootComponent.SetUIActive(!1);
         var t = new BattleUiPoolElement,
             r = (t.ExistMulti = 0 < e.PreloadCount, new Array);
-        r.push(i);
+        r.push(o);
         for (let t = 0; t < e.PreloadCount; t++) {
-            var a = LguiUtil_1.LguiUtil.DuplicateActor(i, o);
+            var a = LguiUtil_1.LguiUtil.DuplicateActor(o, i);
             r.push(a)
         }
-        return t.ActorList = r, t.Actor = i, this.WXe.set(e.ResourceId, t), !0
+        return t.ActorList = r, t.Actor = o, this.WXe.set(e.ResourceId, t), !0
     }
-    GetActor(t, e, o) {
-        var i = this.WXe.get(t);
-        if (i && !(i.ActorList.length <= 0)) {
-            if (!i.ExistMulti) return (r = i.ActorList.pop()) ? (o && r.K2_AttachRootComponentTo(e), r) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "BattleUiPool重复获取单一预制体", ["resourceId", t]));
-            if (1 < i.ActorList.length) {
-                var r = i.ActorList.pop();
-                if (r && r.IsValid()) return o && r.K2_AttachRootComponentTo(e), r;
+    GetActor(t, e, i) {
+        var o = this.WXe.get(t);
+        if (o && !(o.ActorList.length <= 0)) {
+            if (!o.ExistMulti) return (r = o.ActorList.pop()) ? (i && r.K2_AttachRootComponentTo(e), r) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "BattleUiPool重复获取单一预制体", ["resourceId", t]));
+            if (1 < o.ActorList.length) {
+                var r = o.ActorList.pop();
+                if (r && r.IsValid()) return i && r.K2_AttachRootComponentTo(e), r;
                 Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 96, "BattleUiPool:Actor已无效", ["resourceId", t])
             }
-            return LguiUtil_1.LguiUtil.DuplicateActor(i.ActorList[0], e)
+            return LguiUtil_1.LguiUtil.DuplicateActor(o.ActorList[0], e)
         }
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "BattleUiPool没有缓存该预制体", ["resourceId", t])
     }
-    RecycleActor(t, e, o = !1) {
-        var i = this.WXe.get(t);
-        return i ? (e.RootComponent.SetUIActive(!1), o && e.K2_AttachRootComponentTo(this.$Xe), i.ExistMulti ? (i.ActorList.push(e), !0) : i.Actor !== e ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "BattleUiPool Recycle单一预制体时，传进来的Actor不是缓存的Actor", ["resourceId", t]), e.IsValid() && UE.LGUIBPLibrary.DestroyActorWithHierarchy(e, !0), !1) : 0 !== i.ActorList.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "BattleUiPool重复Recycle单一预制体", ["resourceId", t]), !1) : (i.ActorList.push(e), !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "BattleUiPool没有缓存该预制体", ["resourceId", t]), !1)
+    RecycleActor(t, e, i = !1) {
+        var o = this.WXe.get(t);
+        return o ? (e.RootComponent.SetUIActive(!1), i && e.K2_AttachRootComponentTo(this.$Xe), o.ExistMulti ? (o.ActorList.push(e), !0) : o.Actor !== e ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "BattleUiPool Recycle单一预制体时，传进来的Actor不是缓存的Actor", ["resourceId", t]), e.IsValid() && UE.LGUIBPLibrary.DestroyActorWithHierarchy(e, !0), !1) : 0 !== o.ActorList.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "BattleUiPool重复Recycle单一预制体", ["resourceId", t]), !1) : (o.ActorList.push(e), !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "BattleUiPool没有缓存该预制体", ["resourceId", t]), !1)
     }
     GetSrcActor(t) {
         var e = this.WXe.get(t);
@@ -120,8 +124,8 @@ class BattleUiPool {
     GetHeadStateView(t) {
         return this.GetActor(t, this.XXe, !1)
     }
-    RecycleHeadStateView(t, e, o = !1) {
-        return !this.tZ || this.RecycleActor(t, e, o)
+    RecycleHeadStateView(t, e, i = !1) {
+        return !this.tZ || this.RecycleActor(t, e, i)
     }
     GetDamageView() {
         return this.GetActor(damageViewConfig.ResourceId, this.JXe, !1)
@@ -134,6 +138,12 @@ class BattleUiPool {
     }
     RecycleBuffItem(t) {
         return this.tZ ? this.RecycleActor(buffItemConfig.ResourceId, t, !0) : (ActorSystem_1.ActorSystem.Put("BattleUiPool.RecycleBuffItem", t), !0)
+    }
+    GetQuickHackBuffItem(t) {
+        return this.GetActor(quickHackBuffItemConfig.ResourceId, t, !0)
+    }
+    RecycleQuickHackBuffItem(t) {
+        return this.tZ ? this.RecycleActor(quickHackBuffItemConfig.ResourceId, t, !0) : (ActorSystem_1.ActorSystem.Put("BattleUiPool.RecycleQuickHackBuffItem", t), !0)
     }
     GetEnvironmentItem(t) {
         return this.GetActor(environmentItemConfig.ResourceId, t, !0)
@@ -153,20 +163,20 @@ class BattleUiPool {
         Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "加载Actor失败", ["", t])
     }
     async LoadActor(t, e) {
-        var o, i = void 0;
+        var i, o = void 0;
         let r = this.WXe.get(t);
-        return r ? this.t$e(r, e) : (i = await this.QXe.LoadPrefabAsync(t, this.$Xe, "BattleUi"))?.IsValid() ? ((r = this.WXe.get(t)) ? ActorSystem_1.ActorSystem.Put("BattleUiPool.LoadActor", i) : (r = new BattleUiPoolElement, this.WXe.set(t, r), (o = new Array).push(i), r.ActorList = o, r.Actor = i, this.WXe.set(t, r)), this.t$e(r, e)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "加载Actor失败", ["", t]))
+        return r ? this.t$e(r, e) : (o = await this.QXe.LoadPrefabAsync(t, this.$Xe, "BattleUi"))?.IsValid() ? ((r = this.WXe.get(t)) ? ActorSystem_1.ActorSystem.Put("BattleUiPool.LoadActor", o) : (r = new BattleUiPoolElement, this.WXe.set(t, r), (i = new Array).push(o), r.ActorList = i, r.Actor = o, this.WXe.set(t, r)), this.t$e(r, e)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "加载Actor失败", ["", t]))
     }
     t$e(t, e) {
-        var o;
-        return 1 < t.ActorList.length ? ((o = t.ActorList.pop()).K2_AttachRootComponentTo(e), o) : LguiUtil_1.LguiUtil.DuplicateActor(t.Actor, e)
+        var i;
+        return 1 < t.ActorList.length ? ((i = t.ActorList.pop()).K2_AttachRootComponentTo(e), i) : LguiUtil_1.LguiUtil.DuplicateActor(t.Actor, e)
     }
-    RecycleActorByPath(t, e, o = !1) {
-        return this.tZ && ((t = this.WXe.get(t)) ? (t.ActorList.push(e), e.RootComponent.SetUIActive(!1), o && e.K2_AttachRootComponentTo(this.$Xe)) : ActorSystem_1.ActorSystem.Put("BattleUiPool.RecycleActorByPath", e)), !0
+    RecycleActorByPath(t, e, i = !1) {
+        return this.tZ && ((t = this.WXe.get(t)) ? (t.ActorList.push(e), e.RootComponent.SetUIActive(!1), i && e.K2_AttachRootComponentTo(this.$Xe)) : ActorSystem_1.ActorSystem.Put("BattleUiPool.RecycleActorByPath", e)), !0
     }
     async LoadSingleActorByPath(t, e) {
-        let o = this.KXe.get(t);
-        return o ? (o.K2_AttachRootComponentTo(e), o) : (o = await this.QXe.LoadPrefabAsync(t, e))?.IsValid() ? (this.KXe.set(t, o), o) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "加载Actor失败", ["", t]))
+        let i = this.KXe.get(t);
+        return i ? (i.K2_AttachRootComponentTo(e), i) : (i = await this.QXe.LoadPrefabAsync(t, e))?.IsValid() ? (this.KXe.set(t, i), i) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "加载Actor失败", ["", t]))
     }
     RecycleSingleActor(t, e = !1) {
         return this.tZ && (t.RootComponent.SetUIActive(!1), e) && t.K2_AttachRootComponentTo(this.$Xe), !0

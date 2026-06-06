@@ -19,7 +19,7 @@ class WheelTowerNewSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
             e === this.ActivityBaseData?.Id && this.OnRefreshView()
         }, this.OBg = !1, this.VWu = () => {
             ModelManager_1.ModelManager.WheelTowerModel.ActivityData.IsTowerUnlocked() ? UiManager_1.UiManager.OpenView("WheelTowerMainView") : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("WheelTower_TowerLocked")
-        }, this.L1C = () => {
+        }, this.q_C = () => {
             UiManager_1.UiManager.OpenView("WheelTowerSeasonRewardView", void 0, (e, i) => {
                 e && UiManager_1.UiManager.GetViewByName("CommonActivityView")?.AddChildViewById(i)
             })
@@ -50,7 +50,7 @@ class WheelTowerNewSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         this.uuf = new ActivityCircleButtonItem_1.ActivityCircleButtonItem, e.push(this.uuf.CreateThenShowByActorAsync(i.GetOwner())), this.lXg = new ActivityCircleButtonItem_1.ActivityCircleButtonItem, e.push(this.lXg.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), e.push(this.GBg()), await Promise.all(e)
     }
     OnStart() {
-        this.P4c?.SetClickFunc(this.VWu), this.P4c?.SetBtnText("PrefabTextItem_3920397242_Text"), this.uuf?.SetOnClick(this.hoc), this.lXg?.SetOnClick(this.L1C), this.GetText(3).SetUIActive(!1), this.GetText(9).SetUIActive(!1), this.OnRefreshView()
+        this.P4c?.SetClickFunc(this.VWu), this.P4c?.SetBtnText("PrefabTextItem_3920397242_Text"), this.uuf?.SetOnClick(this.hoc), this.lXg?.SetOnClick(this.q_C), this.GetText(3).SetUIActive(!1), this.GetText(9).SetUIActive(!1), this.OnRefreshView()
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.ERf)

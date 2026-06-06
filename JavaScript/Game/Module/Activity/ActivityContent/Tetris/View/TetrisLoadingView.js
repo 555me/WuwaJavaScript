@@ -8,7 +8,7 @@ class TetrisLoadingView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.hyc = void 0
     }
-    OnFinishShowImplementImplementImplement() {
+    OnFinishShow() {
         UiManager_1.UiManager.OpenView("TetrisPlayView", this.hyc, (e, i) => {
             this.CloseMe()
         })

@@ -49,7 +49,7 @@ let NpcPasserbyComponent = class NpcPasserbyComponent extends EntityComponent_1.
             if (this.Htn === s.SplineEntityId) {
                 if (this.szo = !!s.IsLoop, s.MoveState) {
                     if (this.tu = s.MoveState.MoveState, s.MoveState?.UseAbpMappingSpeed) {
-                        var o = this.DbC(this.tu);
+                        var o = this.bDC(this.tu);
                         if (o) {
                             this.jnr = o;
                             break
@@ -108,8 +108,8 @@ let NpcPasserbyComponent = class NpcPasserbyComponent extends EntityComponent_1.
     }
     SendMessage() {
         var t;
-        this.lf1 = !1, this.cf1 || (this.cf1 = !0, (t = Protocol_1.Aki.Protocol.Zes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(21549, t, t => {
-            t && t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 15220)
+        this.lf1 = !1, this.cf1 || (this.cf1 = !0, (t = Protocol_1.Aki.Protocol.Zes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(22398, t, t => {
+            t && t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 19959)
         }))
     }
     TryMoveAlongPath() {
@@ -122,7 +122,7 @@ let NpcPasserbyComponent = class NpcPasserbyComponent extends EntityComponent_1.
         var t, e;
         this.oRe && this.Hte?.Owner?.IsA(UE.BP_BaseNPC_C.StaticClass()) && (t = this.Hte.Owner, (e = !!this.Hte?.MoveComp?.IsMoving && Math.abs(this.oRe.DegMovementSlope) > ENABLE_IK_MIN_ANGLE_DEGREE) !== this.sH1) && (this.sH1 = e, t.IsEnableIK = e)
     }
-    DbC(t) {
+    bDC(t) {
         var e = this.oRe?.GetExtendConfig();
         if (e) {
             if (t === IComponent_1.EPatrolMoveState.Walk) return e.WalkSpeed;

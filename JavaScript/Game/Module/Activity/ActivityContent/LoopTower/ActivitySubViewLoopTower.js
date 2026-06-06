@@ -15,21 +15,17 @@ const UE = require("ue"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     RedDotController_1 = require("../../../../RedDot/RedDotController"),
     UiManager_1 = require("../../../../Ui/UiManager"),
+    TowerController_1 = require("../../../TowerDetailUi/TowerController"),
     TowerData_1 = require("../../../TowerDetailUi/TowerData"),
     ActivitySubViewBase_1 = require("../../View/SubView/ActivitySubViewBase"),
     ActivityDescriptionTypeA_1 = require("../UniversalComponents/Content/ActivityDescriptionTypeA"),
     ActivityRewardList_1 = require("../UniversalComponents/Content/ActivityRewardList"),
     ActivityFunctionalTypeA_1 = require("../UniversalComponents/Functional/ActivityFunctionalTypeA"),
-    ActivityTitleTypeA_1 = require("../UniversalComponents/Title/ActivityTitleTypeA"),
-    TOWER_MAP_MARK_ID = 301203;
+    ActivityTitleTypeA_1 = require("../UniversalComponents/Title/ActivityTitleTypeA");
 class ActivitySubViewLoopTower extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
         super(...arguments), this.ActivityBaseData = void 0, this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this.ANe = void 0, this._fe = !0, this.ONe = () => {
-            var e = {
-                MarkId: TOWER_MAP_MARK_ID,
-                MarkType: 6
-            };
-            ControllerHolder_1.ControllerHolder.WorldMapController.OpenView(2, !1, e)
+            TowerController_1.TowerController.OpenTowerView()
         }, this.Ita = () => {
             ModelManager_1.ModelManager.TowerModel.SetLoopTowerIsClickShop(!0), this.GetItem(7)?.SetUIActive(!1), ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopViewWithTab(5, 0)
         }, this.Tta = () => {

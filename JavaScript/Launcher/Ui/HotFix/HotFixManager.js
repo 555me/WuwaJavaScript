@@ -131,7 +131,7 @@ class HotFixManager {
                 });
             n.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(c), HotPatchLogReport_1.HotPatchLogReport.Report(n), this.cyr = !0, this.dyr.SetRepairButtonEnable(!0);
             let t = !1;
-            this.dyr.SetConfirmationTitle(i), this.dyr.SetConfirmationContent(a, ...h), this.dyr.SetConfirmationCloseButtonActive(!0), t = e ? (this.dyr.SetConfirmationLeftButtonText(o), this.dyr.SetConfirmationRightButtonText(r), await this.fyr(!0)) : (this.dyr.SetConfirmationMiddleButtonText(s), await this.pyr(!0)), await this.WaitFrame(), this.cyr = !1, this.dyr.SetRepairButtonEnable(!1);
+            this.dyr.SetConfirmationTitle(i), this.dyr.SetConfirmationContent(a, ...h), this.dyr.SetConfirmationCloseButtonActive(!0), e ? Platform_1.Platform.IsXboxPlatform() ? "HotFixQuit" === o && (this.dyr.SetConfirmationMiddleButtonText(r), t = await this.pyr(!0)) : (this.dyr.SetConfirmationLeftButtonText(o), this.dyr.SetConfirmationRightButtonText(r), t = await this.fyr(!0)) : (this.dyr.SetConfirmationMiddleButtonText(s), t = await this.pyr(!0)), await this.WaitFrame(), this.cyr = !1, this.dyr.SetRepairButtonEnable(!1);
             var _ = new HotPatchLogReport_1.HotPatchLog,
                 u = (_.s_step_id = "end_hotpatch_dialog", {
                     success: !0,

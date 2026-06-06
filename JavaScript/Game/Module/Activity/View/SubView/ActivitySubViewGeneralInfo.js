@@ -76,6 +76,9 @@ class ActivitySubViewGeneralInfo extends ActivitySubViewBase_1.ActivitySubViewBa
     GetFunctionalButtonItem() {
         return this.ANe?.GetFunctionButtonItem()
     }
+    SetRewardComponentVisible(t) {
+        this.GetItem(2)?.SetUIActive(t)
+    }
 }
 exports.ActivitySubViewGeneralInfo = ActivitySubViewGeneralInfo;
 //# sourceMappingURL=ActivitySubViewGeneralInfo.js.map

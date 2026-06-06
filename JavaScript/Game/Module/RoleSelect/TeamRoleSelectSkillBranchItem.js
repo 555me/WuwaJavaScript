@@ -25,10 +25,10 @@ class TeamRoleSelectSkillBranchItem extends CommonRoleSkillBranchSwitchItem_1.Co
         return e.push(new CommonRoleSkillBranchSwitchItem_1.SkillBranchSwitchItemGroup(this.GetSprite(2), e => {
             this.GetItem(3).SetUIActive(e)
         })), e.push(new CommonRoleSkillBranchSwitchItem_1.SkillBranchSwitchItemGroup(this.GetSprite(4), e => {
-            this.GetItem(5).SetUIActive(e), this.ZPC(e)
+            this.GetItem(5).SetUIActive(e), this.rBC(e)
         })), e
     }
-    ZPC(e) {
+    rBC(e) {
         var t = this.GetItem(1),
             e = UE.Rotator.MakeFromEuler(new UE.Vector(0, e ? 180 : 0, 0));
         t.SetUIRelativeRotation(e)

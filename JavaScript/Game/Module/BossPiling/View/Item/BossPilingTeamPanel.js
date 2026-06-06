@@ -36,7 +36,7 @@ class BossPilingTeamPanel extends UiPanelBase_1.UiPanelBase {
                 ModelManager_1.ModelManager.RoleModel.IsMainRole(i) && (t = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId()) !== i && void 0 !== t && (this.RoleData[e] = t)
             }
             this.RefreshRoleList()
-        }, this.iCp = e => {
+        }, this.YVp = e => {
             this.TagChangeRoleSet.add(e)
         }
     }
@@ -65,10 +65,10 @@ class BossPilingTeamPanel extends UiPanelBase_1.UiPanelBase {
         for (let e = this.RoleData.length; e < 3; e++) this.RoleData.push(0);
         this.TagData = [...e.SelectedTagBranchIds];
         for (let e = this.RoleData.length; e < 3; e++) this.TagData.push(0);
-        this.RefreshRoleList(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.iCp)
+        this.RefreshRoleList(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.YVp)
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.iCp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.YVp)
     }
     GetTeamListResult() {
         return [this.RoleData, this.TagData]
@@ -128,7 +128,7 @@ class BossPilingFetterItem extends UiPanelBase_1.UiPanelBase {
 }
 class BossPilingRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.RoleId = 0, this.OnClickedCb = void 0, this.k6C = Rotator_1.Rotator.Create(), this.jYe = () => {
+        super(...arguments), this.RoleId = 0, this.OnClickedCb = void 0, this.R$C = Rotator_1.Rotator.Create(), this.jYe = () => {
             this.OnClickedCb && this.OnClickedCb(this.RoleId, this.GridIndex)
         }
     }
@@ -144,7 +144,7 @@ class BossPilingRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, t, i) {
         var s;
-        this.RoleId = e.RoleId, this.GetSprite(1)?.SetUIActive(0 === this.RoleId), this.GetTexture(2)?.SetUIActive(0 !== this.RoleId), 0 === this.RoleId ? this.GetSprite(3)?.SetUIActive(!1) : (ConfigManager_1.ConfigManager.RoleConfig.IsTrialRole(this.RoleId) ? this.SetRoleIcon("", this.GetTexture(2), this.RoleId) : (s = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.RoleId), this.SetRoleIconByRoleIdOrSkinId("", this.GetTexture(2), this.RoleId, s.GetRoleSkinId())), s = ModelManager_1.ModelManager.RoleModel.IsRoleHasBranch(this.RoleId), this.GetSprite(3)?.SetUIActive(s), s && (s = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIndexById(this.RoleId, e.TagId), this.k6C.Yaw = 0 === s ? 0 : 180, this.GetSprite(3)?.SetUIRelativeRotation(this.k6C.ToUeRotator())))
+        this.RoleId = e.RoleId, this.GetSprite(1)?.SetUIActive(0 === this.RoleId), this.GetTexture(2)?.SetUIActive(0 !== this.RoleId), 0 === this.RoleId ? this.GetSprite(3)?.SetUIActive(!1) : (ConfigManager_1.ConfigManager.RoleConfig.IsTrialRole(this.RoleId) ? this.SetRoleIcon("", this.GetTexture(2), this.RoleId) : (s = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.RoleId), this.SetRoleIconByRoleIdOrSkinId("", this.GetTexture(2), this.RoleId, s.GetRoleSkinId())), s = ModelManager_1.ModelManager.RoleModel.IsRoleHasBranch(this.RoleId), this.GetSprite(3)?.SetUIActive(s), s && (s = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIndexById(this.RoleId, e.TagId), this.R$C.Yaw = 0 === s ? 0 : 180, this.GetSprite(3)?.SetUIRelativeRotation(this.R$C.ToUeRotator())))
     }
 }
 //# sourceMappingURL=BossPilingTeamPanel.js.map

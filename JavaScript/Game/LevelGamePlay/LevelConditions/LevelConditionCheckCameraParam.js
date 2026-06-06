@@ -7,7 +7,7 @@ const ModelManager_1 = require("../../Manager/ModelManager"),
 class LevelConditionCheckCameraParam extends LevelGeneralBase_1.LevelConditionBase {
     CheckNew(e, a) {
         var r;
-        return !!e && (r = ModelManager_1.ModelManager.PhotographModel.SelectedFightPhotoOptionId, e.CameraParam[0].TemplateId === r)
+        return !!e && (r = ModelManager_1.ModelManager.PhotographModel.SelectedFightPhotoOptionId, 0 === (e = e.CameraParam[0]).Type) && e.TemplateId === r
     }
 }
 exports.LevelConditionCheckCameraParam = LevelConditionCheckCameraParam;

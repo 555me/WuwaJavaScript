@@ -129,7 +129,7 @@ class BreakWeaknessPanel extends UiPanelBase_1.UiPanelBase {
     }
     _o() {
         var i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        i?.Valid && (this.Xte = i.Entity.GetComponent(220), this.Sri(0, !1), this.Jrt(0, !1)), this.c$e(), this.NGf(), this.kot(), this.Lri(), this.Rrg(), ModelManager_1.ModelManager.BattleUiModel.SetExecutionInteractEnable(!0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(7, 19, !1, !0)
+        i?.Valid && (this.Xte = i.Entity.GetComponent(220), this.Sri(0, !1), this.Jrt(0, !1)), this.c$e(), this.NGf(), this.kot(), this.Lri(), this.Rrg(), ModelManager_1.ModelManager.BattleUiModel.SetExecutionInteractEnable(!0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(8, 19, !1, !0)
     }
     fat() {
         var i;
@@ -199,11 +199,11 @@ class BreakWeaknessPanel extends UiPanelBase_1.UiPanelBase {
     }
     Lrg() {
         this.Rrg(), this.brg = TimerSystem_1.TimerSystem.Delay(() => {
-            ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(7, 19, !0, !0), this.brg = void 0
+            ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(8, 19, !0, !0), this.brg = void 0
         }, this.WHg)
     }
     Rrg(i = !1) {
-        this.brg && (TimerSystem_1.TimerSystem.Remove(this.brg), this.brg = void 0, i) && ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(7, 19, !0, !0)
+        this.brg && (TimerSystem_1.TimerSystem.Remove(this.brg), this.brg = void 0, i) && ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(8, 19, !0, !0)
     }
 }
 exports.BreakWeaknessPanel = BreakWeaknessPanel;

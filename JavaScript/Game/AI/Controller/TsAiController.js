@@ -18,6 +18,7 @@ const puerts_1 = require("puerts"),
     DRAW_ARROW_SIZE = 100,
     DRAW_LINE_THICKNESS = 3,
     ARROW_LENGTH_SUB = 20,
+    initLocationColor = new UE.LinearColor(.5, .5, .5, 1),
     targetLinkColor = new UE.LinearColor(1, 0, 0, 1),
     teamMemberLinkColor = new UE.LinearColor(0, 1, 0, 1),
     allyLinkColor = new UE.LinearColor(.6, 1, .6, 1),
@@ -67,7 +68,7 @@ class TsAiController extends UE.KuroAIController {
             }
         }
         var l = this.AiController.CharActorComp,
-            h = (TsAiController.TmpVector.FromUeVector(l.GetInitLocation()), TsAiController.TmpVector),
+            h = (TsAiController.TmpVector.DeepCopy(this.AiController.CharAiDesignComp.HatredInitLocation), UE.KismetSystemLibrary.D_DrawDebugSphere(this, TsAiController.TmpVector.ToUeVector(), 30, DEFAULT_SEGMENTS, initLocationColor), TsAiController.TmpVector),
             a = (GravityUtils_1.GravityUtils.AddZnInGravityForActor(l, h, -l.HalfHeight), this.AiController.AiHateList.AiHate),
             l = l.FloorLocation;
         UE.KismetSystemLibrary.D_DrawDebugSphere(this, l.ToUeVector(), a.DisengageDistanceRange.Min, DEFAULT_SEGMENTS, minHateAreaColor), UE.KismetSystemLibrary.D_DrawDebugSphere(this, l.ToUeVector(), a.DisengageDistanceRange.Max, DEFAULT_SEGMENTS, maxHateAreaColor), UE.KismetSystemLibrary.D_DrawDebugSphere(this, h.ToUeVector(), a.DisengageBornDistance.Min, DEFAULT_SEGMENTS, minHateInitAreaColor), UE.KismetSystemLibrary.D_DrawDebugSphere(this, h.ToUeVector(), a.DisengageBornDistance.Max, DEFAULT_SEGMENTS, maxHateInitAreaColor)
@@ -154,6 +155,9 @@ class TsAiController extends UE.KuroAIController {
     }
     ClearHatred(t) {
         this.AiController.AiHateList.ClearHatred(t)
+    }
+    BindPlayerDamageEvents() {
+        this.AiController.AiHateList.BindPlayerDamageEvents()
     }
     AddAlertEventBinder(t) {
         this.AiController.AiAlert.CallbackEvent = t

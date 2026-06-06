@@ -48,11 +48,18 @@ class ItemTipsData {
 }
 class TipsMaterialData extends(exports.ItemTipsData = ItemTipsData) {
     constructor(t) {
-        super(t), this.FunctionSpritePath = void 0, this.ItemConfigType = void 0, this.ItemType = 0;
-        var t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.ConfigId),
-            i = (this.MaterialType = t.TypeDescription, this.ItemConfigType = t.ItemType, this.FunctionSpritePath = this.cxt(t?.ItemBuffType), ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.ConfigId, this.IncId)),
-            i = (this.Num = i, this.TxtEffect = t.AttributesDescription, this.TxtEffectArgs = t.AttributesDescriptionArgs, this.TxtDescription = t.BgDescription, ModelManager_1.ModelManager.InventoryModel.GetCommonItemData(this.ConfigId, this.IncId));
-        i?.IsLimitTimeItem() && (t = i.GetEndTime(), i = TimeUtil_1.TimeUtil.GetDataFromTimeStamp(t * TimeUtil_1.TimeUtil.Millisecond), t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_ItemExpired_text"), this.LimitTimeTxt = StringUtils_1.StringUtils.Format(t, i.Month, i.Day, i.Hour + ":" + i.Minute))
+        super(t), this.FunctionSpritePath = void 0, this.ItemConfigType = void 0, this.ExTxtDescription = void 0, this.ItemType = 0;
+        const i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.ConfigId);
+        this.MaterialType = i.TypeDescription, this.ItemConfigType = i.ItemType, this.FunctionSpritePath = this.cxt(i?.ItemBuffType);
+        t = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(this.ConfigId, this.IncId);
+        if (this.Num = t, this.TxtEffect = i.AttributesDescription, this.TxtEffectArgs = i.AttributesDescriptionArgs, this.TxtDescription = i.BgDescription, 0 < i.ExpiredConvertItemMap.size)
+            for (var [s, e] of i.ExpiredConvertItemMap) {
+                const i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(s);
+                this.ExTxtDescription = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("AutoConvertText_ItemDes"), e.toString(), MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Name));
+                break
+            }
+        var a, t = ModelManager_1.ModelManager.InventoryModel.GetCommonItemData(this.ConfigId, this.IncId);
+        t?.IsLimitTimeItem() && (t = t.GetEndTime(), t = TimeUtil_1.TimeUtil.GetDataFromTimeStamp(t * TimeUtil_1.TimeUtil.Millisecond), a = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_ItemExpired_text"), this.LimitTimeTxt = StringUtils_1.StringUtils.Format(a, t.Month, t.Day, t.Hour + ":" + t.Minute))
     }
     cxt(t) {
         var i = ModelManager_1.ModelManager.MediumItemGridModel;

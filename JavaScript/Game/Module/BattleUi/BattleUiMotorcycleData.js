@@ -11,14 +11,14 @@ const Info_1 = require("../../../Core/Common/Info"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     ActivityControllerHolder_1 = require("../Activity/ActivityControllerHolder"),
     padHideChildren = [9, 12],
-    padHideChildrenInRoundJoystick = [9, 39],
+    padHideChildrenInRoundJoystick = [9, 40],
     nitrogenTagIds = [735065266, -105723823, -836971346],
     parkourTagId = -1954349972,
     firstPersonTagId = -1636232993,
     hideHudTag = -433141728;
 class BattleUiMotorcycleData {
     constructor() {
-        this.yx_ = !1, this.LastDriving = !1, this.wXe = void 0, this.yEl = 0, this.Vef = !0, this.AXe = !1, this.O7g = !1, this.IsPressJoyStick = !1, this.MotorcycleEntityId = 0, this.NYg = 0, this.MotorcycleEntityHandle = void 0, this.MotorcycleTagComponent = void 0, this.F6f = [], this.N6f = !1, this.V6f = !1, this.Z7f = !1, this.w_g = !1, this.H6f = !1, this.jFf = !1, this.$Ff = !1, this.t5f = !1, this.j6f = new Set, this.HudColorState = 0, this.IsNeedCacheUi = !1, this.DebugLog = !1, this.GXe = () => {
+        this.yx_ = !1, this.LastDriving = !1, this.wXe = void 0, this.yEl = 0, this.Vef = !0, this.AXe = !1, this.O7g = !1, this.Fl0 = !1, this.IsPressJoyStick = !1, this.MotorcycleEntityId = 0, this.NYg = 0, this.MotorcycleEntityHandle = void 0, this.MotorcycleTagComponent = void 0, this.F6f = [], this.N6f = !1, this.V6f = !1, this.Z7f = !1, this.w_g = !1, this.H6f = !1, this.jFf = !1, this.$Ff = !1, this.t5f = !1, this.j6f = new Set, this.HudColorState = 0, this.IsNeedCacheUi = !1, this.DebugLog = !1, this.GXe = () => {
             this.wXe = void 0, this.LastDriving !== this.IsDriving ? (this.LastDriving = this.IsDriving, this.NYg = this.MotorcycleEntityId, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "战斗Ui切换摩托车驾驶状态 开始执行", ["是否驾驶中", this.IsDriving]), this.Hef(!this.IsDriving), ModelManager_1.ModelManager.SkillButtonUiModel.ChangeGamepadData(this.IsDriving ? 1 : 0), ModelManager_1.ModelManager.SkillButtonUiModel.RefreshVisibleByBehaviorType(101), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.yx_), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshInputData, "驾驶摩托车状态改变")) : this.NYg !== this.MotorcycleEntityId && (this.NYg = this.MotorcycleEntityId, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "战斗Ui切换摩托车实体"), ModelManager_1.ModelManager.SkillButtonUiModel.RefreshVisibleByBehaviorType(101), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged, this.yx_))
         }, this.$6f = (t, i) => {
             this.N6f = i, this.W6f()
@@ -61,10 +61,10 @@ class BattleUiMotorcycleData {
             for (const i of nitrogenTagIds) this.mdt(this.MotorcycleTagComponent, i, this.$6f);
             this.H6f && this.mdt(this.MotorcycleTagComponent, parkourTagId, this.Q6f), this.mdt(this.MotorcycleTagComponent, firstPersonTagId, this.e9f), this.mdt(this.MotorcycleTagComponent, hideHudTag, this.P_g), this.mdt(this.MotorcycleTagComponent, -1809415382, this.OnFlyTagChanged), this.mdt(this.MotorcycleTagComponent, -1330336472, this.OnMotorcycleTagChanged), this.mdt(this.MotorcycleTagComponent, 464309691, this.OnMotorcycleCannonTagChanged)
         }
-        this.IsDriving = !0, this.R$C(t)
+        this.IsDriving = !0, this.OzC(t)
     }
     LeaveVehicle(t) {
-        this.L$C(t), this.MotorcycleEntityId = 0, this.MotorcycleEntityHandle = void 0, this.MotorcycleTagComponent = void 0;
+        this.FzC(t), this.MotorcycleEntityId = 0, this.MotorcycleEntityHandle = void 0, this.MotorcycleTagComponent = void 0;
         for (const i of this.F6f) i.EndTask();
         this.F6f.length = 0, this.N6f = !1, this.V6f = !1, this.Z7f = !1, this.w_g = !1, this.IsDriving = !1
     }
@@ -80,7 +80,7 @@ class BattleUiMotorcycleData {
         0 !== i && this.yEl !== i && (this.IsDriving ? (this.Hef(!0), this.yEl = i, this.Hef(!1)) : this.yEl = i)
     }
     Hef(t) {
-        1 === this.yEl && ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildrenVisible(17, this.O7g ? padHideChildrenInRoundJoystick : padHideChildren, t)
+        1 === this.yEl && ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildrenVisible(18, this.O7g ? padHideChildrenInRoundJoystick : padHideChildren, t)
     }
     get IsShowBulletJumpLeftClick() {
         return this.Vef
@@ -95,10 +95,16 @@ class BattleUiMotorcycleData {
         return this.AXe
     }
     SetIsRoundJoystick(t) {
-        this.O7g !== t && (this.IsDriving ? (this.Hef(!0), this.O7g = t, this.Hef(!1)) : this.O7g = t, ModelManager_1.ModelManager.SkillButtonUiModel.RefreshMotorPadSkillButtonIndexOnJoystickChange(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMotorcycleRoundJoystickChanged, t))
+        this.O7g !== t && (this.IsDriving ? (this.Hef(!0), this.O7g = t, this.Hef(!1)) : this.O7g = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMotorcycleRoundJoystickChanged, t))
     }
     GetIsRoundJoystick() {
         return this.O7g
+    }
+    SetIsRoundJoystickButtonLayout(t) {
+        this.Fl0 !== t && (this.Fl0 = t, ModelManager_1.ModelManager.SkillButtonUiModel.RefreshMotorPadSkillButtonIndexOnJoystickChange(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMotorcycleRoundJoystickChanged, this.O7g))
+    }
+    GetIsRoundJoystickButtonLayout() {
+        return this.Fl0
     }
     get AutoAcceleratorSettingEnable() {
         return this.jFf
@@ -133,11 +139,11 @@ class BattleUiMotorcycleData {
     SetNeedCacheUi(t) {
         this.IsNeedCacheUi !== t && (this.IsNeedCacheUi = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSetBattleUiChildCacheState, 0, t))
     }
-    R$C(t) {
+    OzC(t) {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t.VehicleEntity?.Id ?? 0);
         t?.Valid && (EventSystem_1.EventSystem.AddWithTarget(t.Entity, EventDefine_1.EEventName.MotorSubStateModeChange, this._zf), t = t.Entity.GetComponent(268).MotorSubState, this.IsMotorSoaring = 5 === t)
     }
-    L$C(t) {
+    FzC(t) {
         this.IsMotorSoaring = !1, t && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t.VehicleEntity?.Id ?? 0))?.Valid && EventSystem_1.EventSystem.HasWithTarget(t.Entity, EventDefine_1.EEventName.MotorSubStateModeChange, this._zf) && EventSystem_1.EventSystem.RemoveWithTarget(t.Entity, EventDefine_1.EEventName.MotorSubStateModeChange, this._zf)
     }
 }(exports.BattleUiMotorcycleData = BattleUiMotorcycleData).jXe = Stats_1.Stat.Create("BattleUiMotorcycleDataNextTick");

@@ -69,6 +69,9 @@ class RewardData {
     SetHonamiTowerSuccessData(t) {
         this.N0i.HonamiTowerSuccessData = t
     }
+    SetRoguelikeBossChallengeData(t) {
+        this.N0i.RoguelikeBossChallengeData = t
+    }
     SetScoreReached(t) {
         this.N0i.ScoreReached = t
     }

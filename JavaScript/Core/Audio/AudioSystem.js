@@ -132,6 +132,11 @@ class AudioSystem {
             UE.KuroAudioStatics.SetState(t, e)
         })
     }
+    static SetStateByString(t, e) {
+        this.h8.Enqueue(() => {
+            UE.KuroAudioStatics.SetState(t, e)
+        })
+    }
     static SetRtpcValue(t, e, o = {}) {
         const {
             Actor: i,

@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.PhantomSelectResultView = void 0;
 const ConfigManager_1 = require("../../../Manager/ConfigManager"),
+    ModelManager_1 = require("../../../Manager/ModelManager"),
     UiActorPool_1 = require("../../../Ui/UiActorPool"),
     GenericLayout_1 = require("../../Util/Layout/GenericLayout"),
     RoguelikeDefine_1 = require("../Define/RoguelikeDefine"),
@@ -33,7 +34,11 @@ class PhantomSelectResultView extends RogueSelectResultBaseView_1.RogueSelectRes
         this.Lho(), this.RefreshTitleText()
     }
     Lho() {
-        this.yho.RefreshByData([this.jao.NewRogueGainEntry])
+        var e = {
+            RogueGainEntry: this.jao.NewRogueGainEntry,
+            RoguelikeInfo: ModelManager_1.ModelManager.RoguelikeModel.RogueInfo
+        };
+        this.yho.RefreshByData([e])
     }
     RefreshTitleText() {
         void 0 === this.jao.OldRogueGainEntry ? this.GetText(4).ShowTextNew(RoguelikeDefine_1.ROGUELIKEVIEW_25_TEXT) : this.GetText(4).ShowTextNew(RoguelikeDefine_1.ROGUELIKEVIEW_19_TEXT)

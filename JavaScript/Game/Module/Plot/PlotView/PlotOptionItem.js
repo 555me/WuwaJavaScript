@@ -20,15 +20,12 @@ const UE = require("ue"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     InputMappingsDefine_1 = require("../../../Ui/InputDistribute/InputMappingsDefine"),
-    ActivityGamePlayPlotView_1 = require("../../ActivityGamePlay/ActivityGamePlayPlotView"),
     InputMultiKeyItem_1 = require("../../Common/InputKey/InputMultiKeyItem"),
     ToggleActionItem_1 = require("../../Common/Toggle/ToggleActionItem"),
     InteractionModel_1 = require("../../Interaction/InteractionModel"),
     InteractConfirmController_1 = require("../../Interaction/SecondConfirm/InteractConfirmController"),
     TsInteractionUtils_1 = require("../../Interaction/TsInteractionUtils"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract"),
-    PlotController_1 = require("../PlotController"),
-    SequenceController_1 = require("../Sequence/SequenceController"),
     PlotView_1 = require("./PlotView"),
     PlotViewHud_1 = require("./PlotViewHud");
 class PlotOptionItem extends GridProxyAbstract_1.GridProxyAbstract {
@@ -44,17 +41,17 @@ class PlotOptionItem extends GridProxyAbstract_1.GridProxyAbstract {
             this.iui && this.iui(this)
         }, this.OptionClick = (t = 0) => {
             var i;
-            this.Mzi && !this.Mzi.ConditionCheck || this.Option && !this.Option.ConditionCheck ? (i = this.Mzi?.LockTips?.TidHintText ?? this.Option?.Config.OptionLockTip?.TidHintText) && (i = new StringBuilder_1.StringBuilder(InteractionModel_1.LOCK_TEXTURE_PREFIX, PublicUtil_1.PublicUtil.GetConfigTextByKey(i)), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByText(i.ToString())) : ModelManager_1.ModelManager.PlotModel.OptionEnable ? (ModelManager_1.ModelManager.PlotModel.OptionEnable = !1, this.aui = !0, this.$_i.PlayReleaseSequence().then(() => {
+            this.IsOptionConditionSatisfied() ? ModelManager_1.ModelManager.PlotModel.OptionEnable ? (ModelManager_1.ModelManager.PlotModel.OptionEnable = !1, this.aui = !0, this.$_i.PlayReleaseSequence().then(() => {
                 switch (this.Option?.OnClick?.(), this.$_i.SetRaycastTarget(!1), this.fzi) {
                     case 0:
-                        this.vzi ? (PlotController_1.PlotController.EndInteraction("Flow" === this.Mzi.Type.Type), this.vzi.SecondConfirmHandle = TsInteractionUtils_1.TsInteractionUtils.HandleInteractionSecondConfirm(this.Mzi, this.vzi, this.Eom)) : PlotController_1.PlotController.EndInteraction();
+                        this.vzi ? (ControllerHolder_1.ControllerHolder.PlotController.EndInteraction("Flow" === this.Mzi.Type.Type), this.vzi.SecondConfirmHandle = TsInteractionUtils_1.TsInteractionUtils.HandleInteractionSecondConfirm(this.Mzi, this.vzi, this.Eom)) : ControllerHolder_1.ControllerHolder.PlotController.EndInteraction();
                         break;
                     case 1:
-                        ModelManager_1.ModelManager.PlotModel.MarkGrayOption(this.Ezi, this.OptionIndex), this.yzi instanceof PlotView_1.PlotView || this.yzi instanceof PlotViewHud_1.PlotViewHud || this.yzi instanceof ActivityGamePlayPlotView_1.ActivityGamePlayPlotView ? ControllerHolder_1.ControllerHolder.FlowController.FlowShowTalk.SelectOption(this.OptionIndex, this.Option.Config.Actions) : SequenceController_1.SequenceController.SelectOption(this.OptionIndex, this.Ezi)
+                        ModelManager_1.ModelManager.PlotModel.MarkGrayOption(this.Ezi, this.OptionIndex), ModelManager_1.ModelManager.SequenceModel?.IsPlaying ? ControllerHolder_1.ControllerHolder.SequenceController.SelectOption(this.OptionIndex, this.Ezi) : ControllerHolder_1.ControllerHolder.FlowController.FlowShowTalk.SelectOption(this.OptionIndex, this.Option.Config.Actions)
                 }
-            }, () => {})) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "剧情选项点击失效", ["index", this.OptionIndex], ["id", this.Ezi])
+            }, () => {})) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "剧情选项点击失效", ["index", this.OptionIndex], ["id", this.Ezi]) : (i = this.Mzi?.LockTips?.TidHintText ?? this.Option?.Config.OptionLockTip?.TidHintText) && (i = new StringBuilder_1.StringBuilder(InteractionModel_1.LOCK_TEXTURE_PREFIX, PublicUtil_1.PublicUtil.GetConfigTextByKey(i)), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByText(i.ToString()))
         }, this.Eom = (t, i, e) => {
-            PlotController_1.PlotController.EndInteraction("Flow" === this.Mzi.Type.Type), this.vzi.SecondConfirmHandle === t && InteractConfirmController_1.InteractConfirmController.CheckHandleValid(t) && i && e && TsInteractionUtils_1.TsInteractionUtils.HandleInteractionOptionNew(this.Mzi, this.vzi), this.vzi.SecondConfirmHandle = 0
+            ControllerHolder_1.ControllerHolder.PlotController.EndInteraction("Flow" === this.Mzi.Type.Type), this.vzi.SecondConfirmHandle === t && InteractConfirmController_1.InteractConfirmController.CheckHandleValid(t) && i && e && TsInteractionUtils_1.TsInteractionUtils.HandleInteractionOptionNew(this.Mzi, this.vzi), this.vzi.SecondConfirmHandle = 0
         }, this.yzi = t
     }
     OnRegisterComponent() {
@@ -189,6 +186,9 @@ class PlotOptionItem extends GridProxyAbstract_1.GridProxyAbstract {
     IsLeaveItem() {
         return this.Szi
     }
+    IsOptionConditionSatisfied() {
+        return !(this.Mzi && !this.Mzi.ConditionCheck || this.Option && !this.Option.ConditionCheck)
+    }
     CheckToggleGray() {
         return !this.Szi && (this.Mzi ? !this.Mzi.ConditionCheck : !this.Option?.ConditionCheck || !!this.Option?.Config.ReadMarkEnabled && !this.Option.Config.ChangeIcon && ModelManager_1.ModelManager.PlotModel.IsOptionGray(this.Ezi, this.OptionIndex))
     }
@@ -207,6 +207,9 @@ class PlotOptionItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     GetToggleItem() {
         return this.$_i?.GetToggleItem()
+    }
+    GetDisplayCharLength() {
+        return this.$_i?.GetToggleText().GetDisplayCharLength() ?? 0
     }
 }
 exports.PlotOptionItem = PlotOptionItem;

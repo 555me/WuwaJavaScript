@@ -53,7 +53,8 @@ class GamepadTopPanel extends BattleVisibleChildView_1.BattleVisibleChildView {
             [6, UE.UIItem],
             [7, UE.UITexture],
             [8, UE.UIItem],
-            [9, UE.UIItem]
+            [9, UE.UIItem],
+            [10, UE.UIItem]
         ], this.BtnBindInfo = [
             [0, this.stt]
         ]
@@ -99,7 +100,14 @@ class GamepadTopPanel extends BattleVisibleChildView_1.BattleVisibleChildView {
         ModelManager_1.ModelManager.FunctionModel.IsOpen(10130) && this.JOm?.OnHideGamepadTopPanel()
     }
     GetPanelItem(e) {
-        if ("PhoneMsgButton" === e) return this.GetItem(9)
+        switch (e) {
+            case "PhoneMsgButton":
+                return this.GetItem(9);
+            case "EntitySequenceButtonRoot":
+                return this.GetItem(10);
+            default:
+                return
+        }
     }
     GetPhoneMsgButton() {
         return this.JOm

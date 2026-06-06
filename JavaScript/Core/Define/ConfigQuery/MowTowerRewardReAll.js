@@ -6,7 +6,7 @@ const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
     Stats_1 = require("../../Common/Stats"),
     ConfigCommon_1 = require("../../Config/ConfigCommon"),
     MowTowerRewardRe_1 = require("../Config/MowTowerRewardRe"),
-    DB = "db_activity.db",
+    DB = "db_mowtower.db",
     FILE = "g.割草爬塔活动.xlsx",
     TABLE = "MowTowerRewardRe",
     COMMAND = "select BinData from `MowTowerRewardRe`",
@@ -28,19 +28,19 @@ exports.configMowTowerRewardReAll = {
         var e;
         if (ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start(), e = ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair)) {
             if (o) {
-                var t = KEY_PREFIX + ")";
-                const i = ConfigCommon_1.ConfigCommon.GetConfig(t);
+                var n = KEY_PREFIX + ")";
+                const i = ConfigCommon_1.ConfigCommon.GetConfig(n);
                 if (i) return getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i
             }
             const i = new Array;
             for (;;) {
                 if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair)) break;
-                var n = void 0;
-                if ([e, n] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair), !e) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                n = MowTowerRewardRe_1.MowTowerRewardRe.getRootAsMowTowerRewardRe(new byte_buffer_1.ByteBuffer(new Uint8Array(n.buffer)));
-                i.push(n)
+                var t = void 0;
+                if ([e, t] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair), !e) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
+                t = MowTowerRewardRe_1.MowTowerRewardRe.getRootAsMowTowerRewardRe(new byte_buffer_1.ByteBuffer(new Uint8Array(t.buffer)));
+                i.push(t)
             }
-            return o && (t = KEY_PREFIX + ")", ConfigCommon_1.ConfigCommon.SaveConfig(t, i, i.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i
+            return o && (n = KEY_PREFIX + ")", ConfigCommon_1.ConfigCommon.SaveConfig(n, i, i.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i
         }
         getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop()
     }

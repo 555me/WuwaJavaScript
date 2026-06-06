@@ -125,7 +125,27 @@ class WeaponLevelUpView extends UiTabViewBase_1.UiTabViewBase {
         this.dji.Destroy(), this.Cji.Destroy(), this.o_d()
     }
     OnBeforeShow() {
-        this.bOo(), this.P5e(), this.k1o(), this.FOo()
+        this.izp(), this.bOo(), this.P5e(), this.k1o(), this.FOo()
+    }
+    izp() {
+        if (this.POo && 0 !== this.POo.length) {
+            var i = ModelManager_1.ModelManager.WeaponModel,
+                r = ModelManager_1.ModelManager.InventoryModel;
+            for (let e = this.POo.length - 1; 0 <= e; e--) {
+                var n = this.POo[e];
+                let t = !0;
+                if (0 < n.IncId) t = void 0 !== i.GetWeaponDataByIncId(n.IncId);
+                else {
+                    var s = r.GetItemDataBaseByConfigId(n.ItemId);
+                    if (0 < s.length) {
+                        let e = 0;
+                        for (const o of s) e += o.GetCount();
+                        n.SelectedCount > e && (n.SelectedCount = e), t = 0 < n.SelectedCount
+                    } else t = !1
+                }
+                t || this.POo.splice(e, 1)
+            }
+        }
     }
     AddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeaponLevelUp, this.xOo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeaponLevelUpReceiveItem, this.wOo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerCurrencyChange, this.Boo)

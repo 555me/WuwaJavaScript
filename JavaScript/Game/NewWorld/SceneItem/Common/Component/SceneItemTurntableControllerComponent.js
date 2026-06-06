@@ -274,7 +274,7 @@ let SceneItemTurntableControllerComponent = SceneItemTurntableControllerComponen
     }
     y_n() {
         var t;
-        this.u1t && ((t = Protocol_1.Aki.Protocol.f0s.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.u1t.GetCreatureDataId()), Net_1.Net.Call(24737, t, t => {
+        this.u1t && ((t = Protocol_1.Aki.Protocol.f0s.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.u1t.GetCreatureDataId()), Net_1.Net.Call(20949, t, t => {
             t?.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && t?.G9n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrStateEntityStateNoChange && (this.M_n && this.GetRotateAllowed() && this.IsBusyRotating() && this.TriggerStopAllRingsRotate(), this.TriggerResetAllRingsToInitAngle(!0), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnTurntableControllerBusyStateChange, !1, !1))
         }))
     }

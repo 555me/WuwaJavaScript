@@ -144,195 +144,426 @@ class KSCBaseProperty {
     get SkillCoolDownChangeMin() {
         return this.skillcooldownchangemin()
     }
-    __init(e, t) {
-        return this.z7 = e, this.J7 = t, this
+    get Attr120() {
+        return this.attr120()
     }
-    static getRootAsKSCBaseProperty(e, t) {
-        return (t || new KSCBaseProperty).__init(e.readInt32(e.position()) + e.position(), e)
+    get Attr121() {
+        return this.attr121()
+    }
+    get Attr122() {
+        return this.attr122()
+    }
+    get Attr123() {
+        return this.attr123()
+    }
+    get Attr124() {
+        return this.attr124()
+    }
+    get Attr125() {
+        return this.attr125()
+    }
+    get Attr126() {
+        return this.attr126()
+    }
+    get Attr127() {
+        return this.attr127()
+    }
+    get Attr128() {
+        return this.attr128()
+    }
+    get Attr129() {
+        return this.attr129()
+    }
+    get Attr130() {
+        return this.attr130()
+    }
+    get Attr131() {
+        return this.attr131()
+    }
+    get Attr132() {
+        return this.attr132()
+    }
+    get Attr133() {
+        return this.attr133()
+    }
+    get Attr134() {
+        return this.attr134()
+    }
+    get Attr135() {
+        return this.attr135()
+    }
+    get Attr136() {
+        return this.attr136()
+    }
+    get Attr137() {
+        return this.attr137()
+    }
+    get Attr138() {
+        return this.attr138()
+    }
+    get Attr139() {
+        return this.attr139()
+    }
+    get Attr140() {
+        return this.attr140()
+    }
+    get Attr141() {
+        return this.attr141()
+    }
+    get Attr142() {
+        return this.attr142()
+    }
+    get Attr143() {
+        return this.attr143()
+    }
+    get Attr144() {
+        return this.attr144()
+    }
+    get Attr145() {
+        return this.attr145()
+    }
+    get Attr146() {
+        return this.attr146()
+    }
+    get Attr147() {
+        return this.attr147()
+    }
+    get Attr148() {
+        return this.attr148()
+    }
+    get Attr149() {
+        return this.attr149()
+    }
+    get Attr150() {
+        return this.attr150()
+    }
+    get Attr151() {
+        return this.attr151()
+    }
+    get AttackSpeed() {
+        return this.attackspeed()
+    }
+    __init(t, e) {
+        return this.z7 = t, this.J7 = e, this
+    }
+    static getRootAsKSCBaseProperty(t, e) {
+        return (e || new KSCBaseProperty).__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
-        var e = this.J7.__offset(this.z7, 4);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 4);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     kscgameplaytype() {
-        var e = this.J7.__offset(this.z7, 6);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 6);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     lv() {
-        var e = this.J7.__offset(this.z7, 8);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 8);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     lifemax() {
-        var e = this.J7.__offset(this.z7, 10);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 10);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     life() {
-        var e = this.J7.__offset(this.z7, 12);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 12);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     sheild() {
-        var e = this.J7.__offset(this.z7, 14);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 14);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     atk() {
-        var e = this.J7.__offset(this.z7, 16);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 16);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     crit() {
-        var e = this.J7.__offset(this.z7, 18);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 18);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     critdamage() {
-        var e = this.J7.__offset(this.z7, 20);
-        return e ? this.J7.readInt32(this.z7 + e) : 1e4
+        var t = this.J7.__offset(this.z7, 20);
+        return t ? this.J7.readInt32(this.z7 + t) : 1e4
     }
     def() {
-        var e = this.J7.__offset(this.z7, 22);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 22);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     damagechangephys() {
-        var e = this.J7.__offset(this.z7, 24);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 24);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     damagechangeelement1() {
-        var e = this.J7.__offset(this.z7, 26);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 26);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     damagechangeelement2() {
-        var e = this.J7.__offset(this.z7, 28);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 28);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     damagechangeelement3() {
-        var e = this.J7.__offset(this.z7, 30);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 30);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     damagechangeelement4() {
-        var e = this.J7.__offset(this.z7, 32);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 32);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     damagechangeelement5() {
-        var e = this.J7.__offset(this.z7, 34);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 34);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     damagechangeelement6() {
-        var e = this.J7.__offset(this.z7, 36);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 36);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     damageresistancephys() {
-        var e = this.J7.__offset(this.z7, 38);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 38);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     damageresistanceelement1() {
-        var e = this.J7.__offset(this.z7, 40);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 40);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     damageresistanceelement2() {
-        var e = this.J7.__offset(this.z7, 42);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 42);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     damageresistanceelement3() {
-        var e = this.J7.__offset(this.z7, 44);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 44);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     damageresistanceelement4() {
-        var e = this.J7.__offset(this.z7, 46);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 46);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     damageresistanceelement5() {
-        var e = this.J7.__offset(this.z7, 48);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 48);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     damageresistanceelement6() {
-        var e = this.J7.__offset(this.z7, 50);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 50);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     healchange() {
-        var e = this.J7.__offset(this.z7, 52);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 52);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     healedchange() {
-        var e = this.J7.__offset(this.z7, 54);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 54);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     damagereducephys() {
-        var e = this.J7.__offset(this.z7, 56);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 56);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     damagereduceelement1() {
-        var e = this.J7.__offset(this.z7, 58);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 58);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     damagereduceelement2() {
-        var e = this.J7.__offset(this.z7, 60);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 60);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     damagereduceelement3() {
-        var e = this.J7.__offset(this.z7, 62);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 62);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     damagereduceelement4() {
-        var e = this.J7.__offset(this.z7, 64);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 64);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     damagereduceelement5() {
-        var e = this.J7.__offset(this.z7, 66);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 66);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     damagereduceelement6() {
-        var e = this.J7.__offset(this.z7, 68);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 68);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     ignoredefrate() {
-        var e = this.J7.__offset(this.z7, 70);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 70);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     ignoredamageresistancephys() {
-        var e = this.J7.__offset(this.z7, 72);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 72);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     ignoredamageresistanceelement1() {
-        var e = this.J7.__offset(this.z7, 74);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 74);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     ignoredamageresistanceelement2() {
-        var e = this.J7.__offset(this.z7, 76);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 76);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     ignoredamageresistanceelement3() {
-        var e = this.J7.__offset(this.z7, 78);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 78);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     ignoredamageresistanceelement4() {
-        var e = this.J7.__offset(this.z7, 80);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 80);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     ignoredamageresistanceelement5() {
-        var e = this.J7.__offset(this.z7, 82);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 82);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     ignoredamageresistanceelement6() {
-        var e = this.J7.__offset(this.z7, 84);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 84);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     movespeed() {
-        var e = this.J7.__offset(this.z7, 86);
-        return e ? this.J7.readInt32(this.z7 + e) : 200
+        var t = this.J7.__offset(this.z7, 86);
+        return t ? this.J7.readInt32(this.z7 + t) : 200
     }
     skillcooldown() {
-        var e = this.J7.__offset(this.z7, 88);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 88);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     damageamplify1() {
-        var e = this.J7.__offset(this.z7, 90);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 90);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     damageamplify2() {
-        var e = this.J7.__offset(this.z7, 92);
-        return e ? this.J7.readInt32(this.z7 + e) : 0
+        var t = this.J7.__offset(this.z7, 92);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     skillcooldownchangemin() {
-        var e = this.J7.__offset(this.z7, 94);
-        return e ? this.J7.readInt32(this.z7 + e) : -5e3
+        var t = this.J7.__offset(this.z7, 94);
+        return t ? this.J7.readInt32(this.z7 + t) : -5e3
+    }
+    attr120() {
+        var t = this.J7.__offset(this.z7, 96);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr121() {
+        var t = this.J7.__offset(this.z7, 98);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr122() {
+        var t = this.J7.__offset(this.z7, 100);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr123() {
+        var t = this.J7.__offset(this.z7, 102);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr124() {
+        var t = this.J7.__offset(this.z7, 104);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr125() {
+        var t = this.J7.__offset(this.z7, 106);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr126() {
+        var t = this.J7.__offset(this.z7, 108);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr127() {
+        var t = this.J7.__offset(this.z7, 110);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr128() {
+        var t = this.J7.__offset(this.z7, 112);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr129() {
+        var t = this.J7.__offset(this.z7, 114);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr130() {
+        var t = this.J7.__offset(this.z7, 116);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr131() {
+        var t = this.J7.__offset(this.z7, 118);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr132() {
+        var t = this.J7.__offset(this.z7, 120);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr133() {
+        var t = this.J7.__offset(this.z7, 122);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr134() {
+        var t = this.J7.__offset(this.z7, 124);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr135() {
+        var t = this.J7.__offset(this.z7, 126);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr136() {
+        var t = this.J7.__offset(this.z7, 128);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr137() {
+        var t = this.J7.__offset(this.z7, 130);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr138() {
+        var t = this.J7.__offset(this.z7, 132);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr139() {
+        var t = this.J7.__offset(this.z7, 134);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr140() {
+        var t = this.J7.__offset(this.z7, 136);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr141() {
+        var t = this.J7.__offset(this.z7, 138);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr142() {
+        var t = this.J7.__offset(this.z7, 140);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr143() {
+        var t = this.J7.__offset(this.z7, 142);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr144() {
+        var t = this.J7.__offset(this.z7, 144);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr145() {
+        var t = this.J7.__offset(this.z7, 146);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr146() {
+        var t = this.J7.__offset(this.z7, 148);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr147() {
+        var t = this.J7.__offset(this.z7, 150);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr148() {
+        var t = this.J7.__offset(this.z7, 152);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr149() {
+        var t = this.J7.__offset(this.z7, 154);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr150() {
+        var t = this.J7.__offset(this.z7, 156);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attr151() {
+        var t = this.J7.__offset(this.z7, 158);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    attackspeed() {
+        var t = this.J7.__offset(this.z7, 160);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }
 exports.KSCBaseProperty = KSCBaseProperty;

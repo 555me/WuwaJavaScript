@@ -29,21 +29,29 @@ const Log_1 = require("../../../Core/Common/Log"),
     PowerController_1 = require("../Power/PowerController"),
     RoleDefine_1 = require("../RoleUi/RoleDefine"),
     ScrollingTipsController_1 = require("../ScrollingTips/ScrollingTipsController"),
-    InventoryGiftController_1 = require("./InventoryGiftController");
+    SkipTaskManager_1 = require("../SkipInterface/SkipTaskManager"),
+    InventoryGiftController_1 = require("./InventoryGiftController"),
+    ItemRewardSelectViewDefine_1 = require("./Views/ItemRewardSelectViewDefine");
 class ItemUseLogic {
     static Imi(e, r = 1, o = 0) {
-        var n = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(o, {
+        var t = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(o, {
             ParamType: 0
         });
-        if (!n) return !1;
-        if (n.GetConfigId > RoleDefine_1.ROBOT_DATA_MIN_ID) ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NoneRole");
+        if (!t) return !1;
+        if (t.GetConfigId > RoleDefine_1.ROBOT_DATA_MIN_ID) ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NoneRole");
         else {
-            n = (n?.EntityHandle?.Entity)?.GetComponent(186);
-            if (!n) return !1;
-            var t = Math.ceil(n.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life));
-            Math.ceil(n.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n)) <= t ? (n = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("HpFull"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(n)) : BuffItemControl_1.BuffItemControl.RequestUseBuffItem(e, r, o)
+            t = (t?.EntityHandle?.Entity)?.GetComponent(185);
+            if (!t) return !1;
+            var n = Math.ceil(t.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life));
+            Math.ceil(t.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n)) <= n ? (t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("HpFull"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(t)) : BuffItemControl_1.BuffItemControl.RequestUseBuffItem(e, r, o)
         }
         return !0
+    }
+    static ParametersItemUse(e, r, o, t) {
+        o === ItemDefines_1.EItemFunctionType.SkipTask && ItemUseLogic.Kgp(e, r, t)
+    }
+    static Kgp(e, r, o) {
+        SkipTaskManager_1.SkipTaskManager.RunByConfigId(o)
     }
 }
 exports.ItemUseLogic = ItemUseLogic, (_a = ItemUseLogic).TryUseParameterItem = (e, r = 1) => {
@@ -66,51 +74,53 @@ exports.ItemUseLogic = ItemUseLogic, (_a = ItemUseLogic).TryUseParameterItem = (
     return (e === ModelManager_1.ModelManager.BattlePassModel.PrimaryItemId || e === ModelManager_1.ModelManager.BattlePassModel.AdvanceItemId) && ((o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(ModelManager_1.ModelManager.BattlePassModel.GetBattlePassItemConfirmId(e))).FunctionMap.set(2, () => {
         ControllerHolder_1.ControllerHolder.InventoryController.RequestItemUse(e, 1)
     }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o), !0)
-}, ItemUseLogic.TryUseBuffItem = (e, r = 1, o = !1, n = 0) => {
+}, ItemUseLogic.TryUseBuffItem = (e, r = 1, o = !1, t = 0) => {
     if (ConfigManager_1.ConfigManager.BuffItemConfig.IsBuffItem(e)) {
         if (ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()) {
-            var t = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
-                t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t);
-            if (t && 0 === t.CanUseItem) return ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Dungeon_BanItem")), !0
+            var n = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
+                n = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(n);
+            if (n && 0 === n.CanUseItem) return ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Dungeon_BanItem")), !0
         }
-        return 0 < ModelManager_1.ModelManager.BuffItemModel.GetBuffItemRemainCdTime(e) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("UseBuffCdText"), !0) : ConfigManager_1.ConfigManager.BuffItemConfig.IsTeamBuffItem(e) ? (BuffItemControl_1.BuffItemControl.RequestUseBuffItem(e, 1, -1), !0) : (BuffItemControl_1.BuffItemControl.InitializeAllUseBuffItemRoleFromPlayerFormationInstance(e), ModelManager_1.ModelManager.BuffItemModel.GetAllUseBuffItemRole().size <= 0 ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NoneRole"), !0) : o ? _a.Imi(e, r, n) : (UiManager_1.UiManager.OpenView("UseBuffItemView", e), !0))
+        return 0 < ModelManager_1.ModelManager.BuffItemModel.GetBuffItemRemainCdTime(e) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("UseBuffCdText"), !0) : ConfigManager_1.ConfigManager.BuffItemConfig.IsTeamBuffItem(e) ? (BuffItemControl_1.BuffItemControl.RequestUseBuffItem(e, 1, -1), !0) : (BuffItemControl_1.BuffItemControl.InitializeAllUseBuffItemRoleFromPlayerFormationInstance(e), ModelManager_1.ModelManager.BuffItemModel.GetAllUseBuffItemRole().size <= 0 ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NoneRole"), !0) : o ? _a.Imi(e, r, t) : (UiManager_1.UiManager.OpenView("UseBuffItemView", e), !0))
     }
     return !1
 }, ItemUseLogic.TryUsePowerItem = (e, r = 0) => 10800 === e && (PowerController_1.PowerController.OpenPowerRecoveryExchangeView(e), !0), ItemUseLogic.TryUseMonthCardItem = (e, r = 0) => {
-    var o, n, t = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(e);
-    let i = t.Parameters.get(ItemDefines_1.EItemFunctionType.ManualOpenMonthCard);
-    return !!(i = i || t.Parameters.get(ItemDefines_1.EItemFunctionType.AutoOpenMonthCard)) && (o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(132), t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Name), n = ConfigManager_1.ConfigManager.MonthCardConfig.GetConfig(i).Days, o.SetTextArgs(t, n.toString()), o.FunctionMap.set(2, () => {
+    var o, t, n = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(e);
+    let i = n.Parameters.get(ItemDefines_1.EItemFunctionType.ManualOpenMonthCard);
+    return !!(i = i || n.Parameters.get(ItemDefines_1.EItemFunctionType.AutoOpenMonthCard)) && (o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(132), n = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(n.Name), t = ConfigManager_1.ConfigManager.MonthCardConfig.GetConfig(i).Days, o.SetTextArgs(n, t.toString()), o.FunctionMap.set(2, () => {
         ControllerHolder_1.ControllerHolder.InventoryController.RequestItemUse(e, 1)
     }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o), !0)
 }, ItemUseLogic.TryUseGiftItem = (e, r = 0) => {
     const o = ModelManager_1.ModelManager.InventoryModel.GetCommonItemData(e);
     if (!o) return !1;
     if (11 !== o.GetType()) return !1;
-    var n = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(e);
-    let t = n.Parameters.get(ItemDefines_1.EItemFunctionType.ManualOpenGift),
+    var t = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(e);
+    let n = t.Parameters.get(ItemDefines_1.EItemFunctionType.ManualOpenGift),
         i = !1;
-    t || (t = n.Parameters.get(ItemDefines_1.EItemFunctionType.AutoOpenGift), i = !0);
-    var a = ConfigManager_1.ConfigManager.GiftPackageConfig.GetGiftPackageConfig(t);
-    if (!i)
+    n || (n = t.Parameters.get(ItemDefines_1.EItemFunctionType.AutoOpenGift), i = !0);
+    var a = ConfigManager_1.ConfigManager.GiftPackageConfig.GetGiftPackageConfig(n);
+    if (!i) {
+        if (a.Type === GiftType_1.GiftType.ResonantChainOptional) return !1;
         if (a.Type === GiftType_1.GiftType.Fixed || a.Type === GiftType_1.GiftType.Random || a.Type === GiftType_1.GiftType.RandomPhantom || a.Type === GiftType_1.GiftType.CaptureMonster) {
             var l = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e),
-                _ = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(n.Name),
+                _ = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Name),
                 g = [];
             const o = [{
                 IncId: 0,
-                ItemId: n.Id
+                ItemId: t.Id
             }, l];
             if (g.push(o), 1 < l) {
-                const C = new AcquireData_1.AcquireData;
-                C.SetAcquireViewType(0), C.SetAmount(1), C.SetMaxAmount(l), C.SetRemainItemCount(l), C.SetItemData(g), C.SetNameText(_), C.SetConfigId(e), C.SetRightButtonFunction(() => {
-                    ItemUseLogic.Tmi(e, C.GetAmount())
-                }), InventoryGiftController_1.InventoryGiftController.ShowAcquireView(C)
+                const f = new AcquireData_1.AcquireData;
+                f.SetAcquireViewType(0), f.SetAmount(1), f.SetMaxAmount(l), f.SetRemainItemCount(l), f.SetItemData(g), f.SetNameText(_), f.SetConfigId(e), f.SetRightButtonFunction(() => {
+                    ItemUseLogic.Tmi(e, f.GetAmount())
+                }), InventoryGiftController_1.InventoryGiftController.ShowAcquireView(f)
             } else InventoryGiftController_1.InventoryGiftController.SendItemGiftUseRequest(e, 1, void 0)
-        } else InventoryGiftController_1.InventoryGiftController.SendGiftPackPreviewRequest(e, a, void 0);
+        } else InventoryGiftController_1.InventoryGiftController.SendGiftPackPreviewRequest(e, a, void 0)
+    }
     return !0
 }, ItemUseLogic.TryUseGiftItemWithSelectedItem = (e, r, o = 1) => {
-    var n = ModelManager_1.ModelManager.InventoryModel.GetCommonItemData(e);
-    return !!n && 11 === n.GetType() && !!(n = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(e).Parameters.get(ItemDefines_1.EItemFunctionType.ManualOpenGift)) && (n = ConfigManager_1.ConfigManager.GiftPackageConfig.GetGiftPackageConfig(n)).Type === GiftType_1.GiftType.Optional && (InventoryGiftController_1.InventoryGiftController.SendGiftPackPreviewRequest(e, n, r, o), !0)
+    var t = ModelManager_1.ModelManager.InventoryModel.GetCommonItemData(e);
+    return !!t && 11 === t.GetType() && !!(t = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(e).Parameters.get(ItemDefines_1.EItemFunctionType.ManualOpenGift)) && (t = ConfigManager_1.ConfigManager.GiftPackageConfig.GetGiftPackageConfig(t)).Type === GiftType_1.GiftType.Optional && (InventoryGiftController_1.InventoryGiftController.SendGiftPackPreviewRequest(e, t, r, o), !0)
 }, ItemUseLogic.TryUseShipTowerItem = e => {
     e = ModelManager_1.ModelManager.InventoryModel.GetCommonItemData(e);
     return !!e && 60005 === e.GetType() && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OpenActivityViewShipTower), !0)
@@ -159,5 +169,10 @@ exports.ItemUseLogic = ItemUseLogic, (_a = ItemUseLogic).TryUseParameterItem = (
         IsHideReward: !0,
         ActivityId: r[1]
     }, UiManager_1.UiManager.OpenView("Spring26BrochureView", e), !0)
+}, ItemUseLogic.TryUseResonantChainOptionalItem = (o, e = 0) => {
+    var r, t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(o);
+    return !!t && 0 !== t.Parameters.size && !!(t = t.Parameters.get(ItemDefines_1.EItemFunctionType.ManualOpenGift)) && ConfigManager_1.ConfigManager.GiftPackageConfig.GetGiftPackageConfig(t).Type === GiftType_1.GiftType.ResonantChainOptional && ((r = new ItemRewardSelectViewDefine_1.ItemRewardSelectViewOpenParam).GiftPackageId = t, r.OnSelectItemCallBack = (e, r) => {
+        InventoryGiftController_1.InventoryGiftController.SendItemGiftUseRequest(o, 1, [r])
+    }, UiManager_1.UiManager.OpenView("ItemRewardSelectView", r), !0)
 };
 //# sourceMappingURL=ItemUseLogic.js.map

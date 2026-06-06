@@ -172,7 +172,7 @@ class BulletController extends ControllerBase_1.ControllerBase {
         var t = t.GetEntityNoBlueprint()?.Id ?? 0,
             t = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(t),
             l = new Protocol_1.Aki.Protocol.Gzn;
-        return l.VVn = 0, l.P8n = `@gmcreatebullet ${t} ` + e, Net_1.Net.Call(23035, Protocol_1.Aki.Protocol.Gzn.create(l), () => {}), 0
+        return l.VVn = 0, l.P8n = `@gmcreatebullet ${t} ` + e, Net_1.Net.Call(22424, Protocol_1.Aki.Protocol.Gzn.create(l), () => {}), 0
     }
     static Y9o(t, e, l, r, o) {
         var i = e.Move.TrackTarget;

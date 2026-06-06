@@ -3,6 +3,9 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.PayShopSwitchItem = void 0;
 const UE = require("ue"),
+    ResourceSystem_1 = require("../../../../../Core/Resource/ResourceSystem"),
+    TimeUtil_1 = require("../../../../Common/TimeUtil"),
+    ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     RedDotController_1 = require("../../../../RedDot/RedDotController"),
     CommonTabItemBase_1 = require("../../../Common/TabComponent/TabItem/CommonTabItemBase"),
@@ -17,7 +20,11 @@ class PayShopSwitchItem extends CommonTabItemBase_1.CommonTabItemBase {
         this.ComponentRegisterInfos = [
             [1, UE.UIExtendToggle],
             [0, UE.UIText],
-            [2, UE.UIItem]
+            [2, UE.UIItem],
+            [3, UE.UIExtendToggleSpriteTransition],
+            [4, UE.UITexture],
+            [5, UE.UIItem],
+            [6, UE.UIText]
         ], this.BtnBindInfo = [
             [1, this.hHe]
         ]
@@ -45,11 +52,28 @@ class PayShopSwitchItem extends CommonTabItemBase_1.CommonTabItemBase {
         return this.GetExtendToggle(1)
     }
     UpdateView(e, t) {
-        e = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabDataByPayShopIdAndTabId(e, t);
-        this.GetText(0).SetText(e ? e.Name : ""), this.RootItem.SetUIActive(!!e && e.Enable)
+        var i = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabDataByPayShopIdAndTabId(e, t);
+        this.GetText(0).SetText(i ? i.Name : ""), this.RootItem.SetUIActive(!!i && i.Enable), this.qwt(e, t), this.JSl(e, t), this.RefreshCountDown(e, t)
     }
     UpdateTitle(e) {
         this.GetText(0).SetText(e)
+    }
+    qwt(e, t) {
+        e = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabDataByPayShopIdAndTabId(e, t);
+        e && "" !== e.SpriteBgPath && (t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e.SpriteBgPath), ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.LGUISpriteData_BaseObject, e => {
+            e && (this.GetUiExtendToggleSpriteTransition(3).SetStateSprite(3, e), this.GetUiExtendToggleSpriteTransition(3).SetStateSprite(5, e), this.GetUiExtendToggleSpriteTransition(3).SetStateSprite(4, e))
+        }, 100, this.MemoryTag))
+    }
+    JSl(e, t) {
+        var i = this.GetTexture(4),
+            e = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabDataByPayShopIdAndTabId(e, t);
+        e && "" !== e.TextureBgPath ? (t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e.TextureBgPath), this.SetTextureByPath(t, i), i.SetUIActive(!0)) : i.SetUIActive(!1)
+    }
+    RefreshCountDown(e, t) {
+        var i = this.GetItem(5),
+            s = this.GetText(6),
+            e = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabDataByPayShopIdAndTabId(e, t);
+        e && (t = e.BeginTime, e = e.EndTime, t <= (t = TimeUtil_1.TimeUtil.GetServerTime())) && t <= e ? (i.SetUIActive(!0), e = e - t, t = TimeUtil_1.TimeUtil.GetCountDownTextFormat10(e), s.SetText(t)) : (i.SetUIActive(!1), s.SetText(""))
     }
     BindRedDot(e, t = 0) {
         this.UnBindRedDot();

@@ -13,13 +13,13 @@ const UE = require("ue"),
     SpecialEnergyBarSlot_1 = require("../SpecialEnergyBarSlot");
 class SpecialEnergyBarDaniyaSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBarSlot {
     constructor() {
-        super(...arguments), this.StateA = !1, this.SZC = !1
+        super(...arguments), this.StateA = !1, this.$ap = !1
     }
     GetKeyEnable() {
-        return this.SZC
+        return this.$ap
     }
     RefreshSlotKeyEnable(t, i = !1) {
-        t === this.SZC && !i || (this.SZC = t, this.KeyItem?.RefreshKeyEnable(t, i))
+        t === this.$ap && !i || (this.$ap = t, this.KeyItem?.RefreshKeyEnable(t, i))
     }
     RefreshBarPercent(t = !1) {
         var i = this.PercentMachine.GetCurPercent(),
@@ -41,21 +41,21 @@ const CONFIG_INFO_B = 121102,
     ENERGY_R2_MAX = CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy3Max;
 class SpecialEnergyBarDaniya extends SpecialEnergyBarBase_1.SpecialEnergyBarBase {
     constructor() {
-        super(...arguments), this.tgC = void 0, this.igC = void 0, this._ii = 0, this.FKC = [], this.NKC = [], this.Jmp = [], this.VKC = void 0, this.p4u = void 0, this.HKC = void 0, this.jKC = 1, this.iHr = 0, this.hgC = (t, i) => {
+        super(...arguments), this.L0C = void 0, this.b0C = void 0, this._ii = 0, this.aep = [], this.hep = [], this.KBp = [], this.lep = void 0, this.p4u = void 0, this._ep = void 0, this.uep = 1, this.iHr = 0, this.x0C = (t, i) => {
             this._Oe()
-        }, this.QQC = (t, i) => {
+        }, this.Btp = (t, i) => {
             i && (i = -691094278 === t ? 10 : 12, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "达妮娅能量条 OnPlayAnim", ["10:ToB,12:ToA", i]), this.PlayTweenAnim(i))
-        }, this.ugC = (t, i, s) => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "达妮娅能量条 能量64", ["", i]), this.$KC(i)
-        }, this.Dop = (t, i) => {
-            this.xop()
-        }, this.WKC = (t, i, s) => {
-            this.KKC(i)
-        }, this.cgC = (t, i) => {
-            this.dgC()
-        }, this.YKC = 0, this.zKC = 0, this.pgC = !1, this.vgC = void 0, this.ygC = (t, i) => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "达妮娅能量条 星针", ["buffId", t]), this.dgC()
-        }, this.JKC = !1
+        }, this.q0C = (t, i, s) => {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "达妮娅能量条 能量64", ["", i]), this.cep(i)
+        }, this.fdp = (t, i) => {
+            this.Cdp()
+        }, this.dep = (t, i, s) => {
+            this.mep(i)
+        }, this.O0C = (t, i) => {
+            this.G0C()
+        }, this.Cep = 0, this.pep = 0, this.j0C = !1, this.$0C = void 0, this.W0C = (t, i) => {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "达妮娅能量条 星针", ["buffId", t]), this.G0C()
+        }, this.vep = !1
     }
     OnRegisterComponent() {
         var i = new Map([
@@ -71,12 +71,12 @@ class SpecialEnergyBarDaniya extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
         t.push(this.InitBarItem1()), t.push(this.InitBarItem2()), await Promise.all(t)
     }
     async InitBarItem1() {
-        this.tgC = new SpecialEnergyBarDaniyaSlot, this.tgC.InitData(this.RoleData, this.Config), this.tgC.ForceHideBottomLine = !0, this.tgC.StateA = !0, await this.tgC.InitByActorAsync(this.GetItem(0).GetOwner())
+        this.L0C = new SpecialEnergyBarDaniyaSlot, this.L0C.InitData(this.RoleData, this.Config), this.L0C.ForceHideBottomLine = !0, this.L0C.StateA = !0, await this.L0C.InitByActorAsync(this.GetItem(0).GetOwner())
     }
     async InitBarItem2() {
-        this.igC = new SpecialEnergyBarDaniyaSlot;
+        this.b0C = new SpecialEnergyBarDaniyaSlot;
         var t = ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(CONFIG_INFO_B);
-        this.igC.InitData(this.RoleData, t), this.igC.ForceHideBottomLine = !0, await this.igC.InitByActorAsync(this.GetItem(4).GetOwner())
+        this.b0C.InitData(this.RoleData, t), this.b0C.ForceHideBottomLine = !0, await this.b0C.InitByActorAsync(this.GetItem(4).GetOwner())
     }
     BP_(i, t, s) {
         var h = this.GetItem(t),
@@ -88,67 +88,67 @@ class SpecialEnergyBarDaniya extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
         }
     }
     OnStart() {
-        this.BP_(this.FKC, 3, 2), this.BP_(this.NKC, 8, 7);
-        for (let t = 17; t <= 20; t++) this.Jmp.push(this.GetItem(t));
+        this.BP_(this.aep, 3, 2), this.BP_(this.hep, 8, 7);
+        for (let t = 17; t <= 20; t++) this.KBp.push(this.GetItem(t));
         for (let t = 9; t <= 12; t++) this.InitTweenAnim(t);
-        this.VKC = this.GetSprite(6), this._Oe(!0), this.pgC && this.JKC || (this.p4u.SetFillAmount(0), this.HKC.SetUIActive(!1)), this.PlayTweenAnim(0 === this._ii ? 12 : 10)
+        this.lep = this.GetSprite(6), this._Oe(!0), this.j0C && this.vep || (this.p4u.SetFillAmount(0), this._ep.SetUIActive(!1)), this.PlayTweenAnim(0 === this._ii ? 12 : 10)
     }
     ClearAllTweenAnim() {
         this.TweenAnimPlayer?.Clear(!0), super.ClearAllTweenAnim()
     }
     AddEvents() {
-        super.AddEvents(), this.ListenForTagAddOrRemoveChanged(-667955792, this.hgC), this.ListenForTagAddOrRemoveChanged(-1858618066, this.hgC), this.ListenForTagAddOrRemoveChanged(-691094278, this.QQC), this.ListenForTagAddOrRemoveChanged(1295960075, this.QQC), this.ListenForTagAddOrRemoveChanged(-611340180, this.Dop), this.xop(), this.ListenForTagAddOrRemoveChanged(-1112646384, this.cgC), this.ListenForTagAddOrRemoveChanged(930340490, this.cgC), this.AttributeComponent.AddListener(ENERGY_STAR, this.ugC), this.AttributeComponent.AddListener(ENERGY_R2, this.WKC)
+        super.AddEvents(), this.ListenForTagAddOrRemoveChanged(-667955792, this.x0C), this.ListenForTagAddOrRemoveChanged(-1858618066, this.x0C), this.ListenForTagAddOrRemoveChanged(-691094278, this.Btp), this.ListenForTagAddOrRemoveChanged(1295960075, this.Btp), this.ListenForTagAddOrRemoveChanged(-611340180, this.fdp), this.Cdp(), this.ListenForTagAddOrRemoveChanged(-1112646384, this.O0C), this.ListenForTagAddOrRemoveChanged(930340490, this.O0C), this.AttributeComponent.AddListener(ENERGY_STAR, this.q0C), this.AttributeComponent.AddListener(ENERGY_R2, this.dep)
     }
-    xop() {
+    Cdp() {
         var t = this.iHr;
         if (this.iHr = this.TagComponent?.HasTag(-611340180) ? PCT_STAR_BAR_BUFFID2 : PCT_STAR_BAR_BUFFID1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "达妮娅能量条 更新buffId", ["", this.iHr]), t !== this.iHr) {
             var i = (i, s) => {
                     for (let t = 0; t < i.length; t++) i[t].SetUIActive(t < s)
                 },
                 s = this.iHr === PCT_STAR_BAR_BUFFID2;
-            i(this.FKC, s ? 5 : 3), i(this.NKC, s ? 5 : 3);
-            for (const h of this.Jmp) h.SetUIActive(s);
-            this.$KC(this.AttributeComponent.GetCurrentValue(ENERGY_STAR))
+            i(this.aep, s ? 5 : 3), i(this.hep, s ? 5 : 3);
+            for (const h of this.KBp) h.SetUIActive(s);
+            this.cep(this.AttributeComponent.GetCurrentValue(ENERGY_STAR))
         }
         i = this.RoleData?.EntityHandle?.Entity;
-        i && (0 !== t && AbilityEvent_1.AbilityEvent.Remove(i, 3, t, this.ygC), AbilityEvent_1.AbilityEvent.Add(i, 3, this.iHr, this.ygC)), this.vgC = void 0, this.dgC()
+        i && (0 !== t && AbilityEvent_1.AbilityEvent.Remove(i, 3, t, this.W0C), AbilityEvent_1.AbilityEvent.Add(i, 3, this.iHr, this.W0C)), this.$0C = void 0, this.G0C()
     }
-    $KC(i) {
+    cep(i) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "达妮娅能量条 RefreshStarItems");
-        var s = 0 === this._ii ? this.FKC : this.NKC;
+        var s = 0 === this._ii ? this.aep : this.hep;
         for (let t = 0; t < s.length; t++) {
             var h = s[t];
             t < i ? h.IsUIActiveSelf() || h.SetUIActive(!0) : h.SetUIActive(!1)
         }
     }
-    KKC(t) {
+    mep(t) {
         t /= this.AttributeComponent.GetCurrentValue(ENERGY_R2_MAX);
-        this.VKC.SetFillAmount(t), 1 <= t && this.YKC < 1 && this.PlayTweenAnim(11), this.YKC = t
+        this.lep.SetFillAmount(t), 1 <= t && this.Cep < 1 && this.PlayTweenAnim(11), this.Cep = t
     }
     OnBarPercentChanged() {
         var t = this.PercentMachine.GetCurPercent();
-        0 === this._ii ? (1 <= t && this.zKC < 1 && this.PlayTweenAnim(9), this.tgC.RefreshSlotKeyEnable(0 < t), this.zKC = t) : this.igC.RefreshSlotKeyEnable(0 < t)
+        0 === this._ii ? (1 <= t && this.pep < 1 && this.PlayTweenAnim(9), this.L0C.RefreshSlotKeyEnable(0 < t), this.pep = t) : this.b0C.RefreshSlotKeyEnable(0 < t)
     }
     _Oe(t = !1) {
         this.TagComponent.HasTag(-667955792) ? this.Owt(0, t) : this.Owt(1, t)
     }
     Owt(t, i = !1) {
-        t === this._ii && !i || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "达妮娅能量条 状态改变", ["ste", t], ["self", this.RootItem.IsUIActiveSelf()], ["parentx", this.RootItem.IsUIActiveInHierarchy()]), this._ii = t, this.p4u = this.GetSprite(0 === t ? 1 : 5), this.HKC = this.GetItem(0 === t ? 14 : 16), i = this.GetItem(0 === t ? 13 : 15), this.jKC = i.GetParentAsUIItem().Width, this.dgC(), this.$KC(this.AttributeComponent.GetCurrentValue(ENERGY_STAR)), i = this.PercentMachine.GetCurPercent(), 0 === t ? this.tgC.RefreshSlotKeyEnable(0 < i, !0) : (this.igC.RefreshSlotKeyEnable(0 < i, !0), this.KKC(this.AttributeComponent.GetCurrentValue(ENERGY_R2))))
+        t === this._ii && !i || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "达妮娅能量条 状态改变", ["ste", t], ["self", this.RootItem.IsUIActiveSelf()], ["parentx", this.RootItem.IsUIActiveInHierarchy()]), this._ii = t, this.p4u = this.GetSprite(0 === t ? 1 : 5), this._ep = this.GetItem(0 === t ? 14 : 16), i = this.GetItem(0 === t ? 13 : 15), this.uep = i.GetParentAsUIItem().Width, this.G0C(), this.cep(this.AttributeComponent.GetCurrentValue(ENERGY_STAR)), i = this.PercentMachine.GetCurPercent(), 0 === t ? this.L0C.RefreshSlotKeyEnable(0 < i, !0) : (this.b0C.RefreshSlotKeyEnable(0 < i, !0), this.mep(this.AttributeComponent.GetCurrentValue(ENERGY_R2))))
     }
-    dgC(t = 0) {
-        this.pgC = this.TagComponent.HasTag(-1112646384) || this.TagComponent.HasTag(930340490), this.pgC || (this.vgC = this.BuffComponent?.GetBuffById(this.iHr), this.vgC && this.vgC.IsValid() && (this.pgC = !0)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "达妮娅能量条 RefreshStarState", ["", this.pgC]), this.pgC && this.TgC()
+    G0C(t = 0) {
+        this.j0C = this.TagComponent.HasTag(-1112646384) || this.TagComponent.HasTag(930340490), this.j0C || (this.$0C = this.BuffComponent?.GetBuffById(this.iHr), this.$0C && this.$0C.IsValid() && (this.j0C = !0)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "达妮娅能量条 RefreshStarState", ["", this.j0C]), this.j0C && this.z0C()
     }
-    TgC() {
+    z0C() {
         var t;
-        this.pgC && (this.vgC && this.vgC.IsValid() || (this.vgC = this.BuffComponent?.GetBuffById(this.iHr)), this.vgC && this.vgC.IsActive() ? (t = 1 - ((t = this.vgC.GetRemainPeriod() ?? 0) < 0 ? 0 : MathUtils_1.MathUtils.SafeDivide(t, this.vgC.Period)), this.p4u.SetFillAmount(t), this.HKC.IsUIActiveSelf() ? (this.HKC.SetAnchorOffsetX(this.jKC * t), t <= 0 && this.HKC.SetUIActive(!1)) : 0 < t && this.HKC.SetUIActive(!0), this.JKC = !0) : this.JKC && (this.JKC = !1, this.p4u.SetFillAmount(0), this.HKC.SetUIActive(!1)))
+        this.j0C && (this.$0C && this.$0C.IsValid() || (this.$0C = this.BuffComponent?.GetBuffById(this.iHr)), this.$0C && this.$0C.IsActive() ? (t = 1 - ((t = this.$0C.GetRemainPeriod() ?? 0) < 0 ? 0 : MathUtils_1.MathUtils.SafeDivide(t, this.$0C.Period)), this.p4u.SetFillAmount(t), this._ep.IsUIActiveSelf() ? (this._ep.SetAnchorOffsetX(this.uep * t), t <= 0 && this._ep.SetUIActive(!1)) : 0 < t && this._ep.SetUIActive(!0), this.vep = !0) : this.vep && (this.vep = !1, this.p4u.SetFillAmount(0), this._ep.SetUIActive(!1)))
     }
     Tick(t) {
-        super.Tick(t), this.tgC?.Tick(t), this.igC?.Tick(t), this.TgC()
+        super.Tick(t), this.L0C?.Tick(t), this.b0C?.Tick(t), this.z0C()
     }
     OnBeforeDestroy() {
-        this.FKC.length = 0, this.NKC.length = 0;
+        this.aep.length = 0, this.hep.length = 0;
         var t = this.RoleData?.EntityHandle?.Entity;
-        t && AbilityEvent_1.AbilityEvent.Remove(t, 3, this.iHr, this.ygC), super.OnBeforeDestroy()
+        t && AbilityEvent_1.AbilityEvent.Remove(t, 3, this.iHr, this.W0C), super.OnBeforeDestroy()
     }
 }
 exports.SpecialEnergyBarDaniya = SpecialEnergyBarDaniya;

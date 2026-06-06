@@ -132,7 +132,7 @@ let MotorcycleInputComponent = MotorcycleInputComponent_1 = class MotorcycleInpu
             this.Erm = t?.HasTag(952008256) || (this.TagComp?.HasTag(823224219) ?? !1) || (this.TagComp?.HasTag(-1809415382) ?? !1), this.RefreshBackBraking()
         }, this.OnSoarChanged = (t, i) => {
             this.InSprint && (i ? (this.TagComp.RemoveTag(735065266), this.TagComp.AddTag(-836971346)) : (this.TagComp.RemoveTag(-836971346), this.TagComp.AddTag(735065266)))
-        }, this.F7g = 60, this.N7g = 120, this.McC = !0, this.AirRotateInput = 0, this.vyg = new Map, this.yyg = new Map, this.Syg = new Map, this.THf = !1, this.bHf = (t, i) => {}, this.NitroBoostChange = (t, i) => {
+        }, this.F7g = 60, this.N7g = 120, this.WfC = !0, this.AirRotateInput = 0, this.vyg = new Map, this.yyg = new Map, this.Syg = new Map, this.THf = !1, this.bHf = (t, i) => {}, this.NitroBoostChange = (t, i) => {
             this.RefreshSprint()
         }, this.BJe = (t, i, s) => {
             this.EHf?.CheckPermitSkill(i) || this.RHf("氮气维持，使用了技能" + i, !0, !1), this.IHf?.CheckPermitSkill(i) || this.RHf("油门维持，使用了技能" + i, !1, !0)
@@ -198,7 +198,7 @@ let MotorcycleInputComponent = MotorcycleInputComponent_1 = class MotorcycleInpu
         this.ActorComp.SetInputFacing(this.ActorComp.ActorForwardProxy)
     }
     InputAdjustedTouch(t) {
-        ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.GetIsRoundJoystick() ? 5 !== this.MoveComp.MotorSubState ? this.McC = MotorcycleInputComponent_1.ConvertPolarInput(this.MoveVectorCache, this.TmpVector1, this.F7g, this.N7g, this.McC) : MotorcycleInputComponent_1.ConvertCycleInputToSquared(this.MotorInputCache, this.TmpVector1) : (this.TmpVector1.X = MathUtils_1.MathUtils.Clamp(this.MotorInputCache.X, -1, 1), this.TmpVector1.Y = MathUtils_1.MathUtils.Clamp(this.MotorInputCache.Y, -1, 1)), (this.PerformComp?.Driver?.GetComponent(220)?.HasTag(275316259) || this.TagComp?.HasTag(-1203255164)) && (this.TmpVector1.X = Math.max(0, this.TmpVector1.X)), t.DeepCopy(this.TmpVector1)
+        ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.GetIsRoundJoystick() ? 5 !== this.MoveComp.MotorSubState ? this.WfC = MotorcycleInputComponent_1.ConvertPolarInput(this.MoveVectorCache, this.TmpVector1, this.F7g, this.N7g, this.WfC) : MotorcycleInputComponent_1.ConvertCycleInputToSquared(this.MotorInputCache, this.TmpVector1) : (this.TmpVector1.X = MathUtils_1.MathUtils.Clamp(this.MotorInputCache.X, -1, 1), this.TmpVector1.Y = MathUtils_1.MathUtils.Clamp(this.MotorInputCache.Y, -1, 1)), (this.PerformComp?.Driver?.GetComponent(220)?.HasTag(275316259) || this.TagComp?.HasTag(-1203255164)) && (this.TmpVector1.X = Math.max(0, this.TmpVector1.X)), t.DeepCopy(this.TmpVector1)
     }
     ExecuteInputCommand(t, i) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 67, "[MotorcycleInputComponent.ExecuteInputCommand]执行指令", ["action", t.Action], ["commandType", t.Command.CommandType], ["commandValue", t.Command.IntValue], ["eventId", t.Id]);

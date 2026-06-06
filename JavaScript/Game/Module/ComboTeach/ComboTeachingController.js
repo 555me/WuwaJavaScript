@@ -12,10 +12,10 @@ const Log_1 = require("../../../Core/Common/Log"),
     CheckCondtions_1 = require("./Conditions/CheckCondtions");
 class ComboTeachingController extends UiControllerBase_1.UiControllerBase {
     static OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ComboTeachingViewOpen, ComboTeachingController.OnOpenComboTeachingView)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ComboTeachingViewOpen, ComboTeachingController.OnOpenComboTeachingView), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, ComboTeachingController.OnWorldDone)
     }
     static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ComboTeachingViewOpen, ComboTeachingController.OnOpenComboTeachingView)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ComboTeachingViewOpen, ComboTeachingController.OnOpenComboTeachingView), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, ComboTeachingController.OnWorldDone)
     }
     static OnAddOpenViewCheckFunction() {
         UiManager_1.UiManager.AddOpenViewCheckFunction("ComboTeachingView", ComboTeachingController.CheckOpenComboTeachingView, "ComboTeachingController.CheckOpenComboTeachingView")
@@ -77,5 +77,7 @@ class ComboTeachingController extends UiControllerBase_1.UiControllerBase {
     }
 }(exports.ComboTeachingController = ComboTeachingController).OnOpenComboTeachingView = e => {
     ModelManager_1.ModelManager.ComboTeachingModel.RecoveryComboId = e, UiManager_1.UiManager.OpenView("ComboTeachingView", e)
+}, ComboTeachingController.OnWorldDone = () => {
+    ModelManager_1.ModelManager.ComboTeachingModel.InitStart = !0
 }, ComboTeachingController.CheckOpenComboTeachingView = () => ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance();
 //# sourceMappingURL=ComboTeachingController.js.map

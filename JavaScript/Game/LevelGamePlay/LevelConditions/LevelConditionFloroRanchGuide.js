@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.LevelConditionOnFloroRanchStageStartTaskFinish = exports.LevelConditionCheckFloroRanchLevel = exports.LevelConditionOnFloroRanchSettleViewOpenWithEndlessMode = exports.LevelConditionCheckFloroRanchHasTechCanUnlock = exports.LevelConditionCheckFloroRanchRound = exports.LevelConditionOnFloroRanchCardCountReachTarget = void 0;
+}), exports.LevelConditionFloroRanchActivityId = exports.LevelConditionOnFloroRanchStageStartTaskFinish = exports.LevelConditionCheckFloroRanchLevel = exports.LevelConditionOnFloroRanchSettleViewOpenWithEndlessMode = exports.LevelConditionCheckFloroRanchHasTechCanUnlock = exports.LevelConditionCheckFloroRanchRound = exports.LevelConditionOnFloroRanchCardCountReachTarget = void 0;
 const ModelManager_1 = require("../../Manager/ModelManager"),
     LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelConditionOnFloroRanchCardCountReachTarget extends LevelGeneralBase_1.LevelConditionBase {
@@ -46,4 +46,11 @@ class LevelConditionOnFloroRanchStageStartTaskFinish extends LevelGeneralBase_1.
     }
 }
 exports.LevelConditionOnFloroRanchStageStartTaskFinish = LevelConditionOnFloroRanchStageStartTaskFinish;
+class LevelConditionFloroRanchActivityId extends LevelGeneralBase_1.LevelConditionBase {
+    Check(e, n) {
+        e = e.LimitParams.get("ActivityID");
+        return void 0 !== e && !isNaN(Number(e)) && Number(e) === ModelManager_1.ModelManager.FloroRanchGamePlayModel.ActivityId
+    }
+}
+exports.LevelConditionFloroRanchActivityId = LevelConditionFloroRanchActivityId;
 //# sourceMappingURL=LevelConditionFloroRanchGuide.js.map

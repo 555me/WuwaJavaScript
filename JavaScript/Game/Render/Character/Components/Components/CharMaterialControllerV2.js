@@ -35,13 +35,9 @@ class CharMaterialControllerV2 extends CharRenderBase_1.CharRenderBase {
         this.vel.has(t) && this.Uhr?.SetEffectProgress(t, e)
     }
     AddMaterialControllerData(e, t, r) {
-        var a = Stats_1.Stat.CreateNoFlameGraph("CharMaterialControllerV2_AddData_" + e.GetName()),
-            i = (a.Start(), new CharMaterialControllerHandle),
-            s = 1 === e.DataType,
-            n = 2 === e.DataType,
-            o = e.HiddenAfterEffect,
-            s = this.Uhr.AddEffect(e, s, n, r, o);
-        return s < 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "添加材质控制器失败", ["IdentifyName", this.Uhr.IdentifyName], ["AssetData", e.GetName()]), a.Stop()) : (i.HandleId = s, i.UserData = t, i.AssetData = e, this.vel.set(s, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 25, "添加材质控制器", ["IdentifyName", this.Uhr.IdentifyName], ["AssetData", e.GetName()], ["Handle", s]), e.ForceBattleMask && (this.Eim.add(s), this.Uhr.AddBattleMaskCount(0)), e.ForceUpdateOnAdd && (this.Uhr.UpdateEffectsOnly(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("RenderCharacter", 25, "添加材质控制器时立刻更新材质", ["IdentifyName", this.Uhr.IdentifyName], ["AssetData", e.GetName()], ["Handle", s]), a.Stop()), s
+        var a, i, s, n = Stats_1.Stat.CreateNoFlameGraph("CharMaterialControllerV2_AddData_" + e.GetName()),
+            o = (n.Start(), this.GetRenderingComponent()?.GetRenderType());
+        return e.OnlyApplyOnLocalPlayer && 0 !== o ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 25, "添加材质控制器跳过 OnlyApplyOnLocalPlayer", ["IdentifyName", this.Uhr.IdentifyName], ["AssetData", e.GetName()]), n.Stop(), -1) : e.NeverApplyOnLocalPlayer && 0 === o ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 25, "添加材质控制器跳过 NeverApplyOnLocalPlayer", ["IdentifyName", this.Uhr.IdentifyName], ["AssetData", e.GetName()]), n.Stop(), -1) : (o = new CharMaterialControllerHandle, s = 1 === e.DataType, a = 2 === e.DataType, i = e.HiddenAfterEffect, (s = this.Uhr.AddEffect(e, s, a, r, i)) < 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "添加材质控制器失败", ["IdentifyName", this.Uhr.IdentifyName], ["AssetData", e.GetName()]) : (o.HandleId = s, o.UserData = t, o.AssetData = e, this.vel.set(s, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 25, "添加材质控制器", ["IdentifyName", this.Uhr.IdentifyName], ["AssetData", e.GetName()], ["Handle", s]), e.ForceBattleMask && (this.Eim.add(s), this.Uhr.AddBattleMaskCount(0)), e.ForceUpdateOnAdd && (this.Uhr.UpdateEffectsOnly(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("RenderCharacter", 25, "添加材质控制器时立刻更新材质", ["IdentifyName", this.Uhr.IdentifyName], ["AssetData", e.GetName()], ["Handle", s])), n.Stop(), s)
     }
     RemoveMaterialControllerData(e) {
         var t = this.vel.get(e);

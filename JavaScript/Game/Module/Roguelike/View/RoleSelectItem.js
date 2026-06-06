@@ -78,8 +78,18 @@ class RoleSelectItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.Ake(), this.Sho(), this.WTt()
     }
     Ake() {
-        var t, e;
-        ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueCharacterConfig(this.mho.ConfigId) && (t = Math.min(5, this.mho.AffixEntryList.length + 1), e = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(t), t = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueQualityConfigByQualityId(t), e && (e = UE.Color.FromHex(e.DropColor), this.GetTexture(0).SetColor(e), this.GetTexture(2).SetColor(e), this.GetSprite(3).SetColor(e)), t && (e = new UE.LinearColor(UE.Color.FromHex(t.RoleNiagaraColor)), this.GetUiNiagara(9).SetNiagaraVarLinearColor("Color", e)), t = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeRoleData(this.mho.ConfigId).GetRoleConfig()) && (this.GetText(4).ShowTextNew(t.Name), e = t.FormationRoleCard, this.SetTextureByPath(e, this.GetTexture(1)))
+        if (ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueCharacterConfig(this.mho.ConfigId)) {
+            var e = Math.min(5, this.mho.AffixEntryList.length + 1),
+                i = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(e),
+                e = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueQualityConfigByQualityId(e),
+                e = (i && (i = UE.Color.FromHex(i.DropColor), this.GetTexture(0).SetColor(i), this.GetTexture(2).SetColor(i), this.GetSprite(3).SetColor(i)), e && (i = new UE.LinearColor(UE.Color.FromHex(e.RoleNiagaraColor)), this.GetUiNiagara(9).SetNiagaraVarLinearColor("Color", i)), ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeRoleData(this.mho.ConfigId)),
+                i = e.GetRoleConfig();
+            if (i) {
+                this.GetText(4).ShowTextNew(i.Name);
+                let t = i.FormationRoleCard;
+                i = e.GetRoleSkinId(); - 1 !== i && (e = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(i), t = e.FormationRoleCard), this.SetTextureByPath(t, this.GetTexture(1))
+            }
+        }
     }
     Sho() {
         this.Rlo.RefreshByDataAsync(this.mho.AffixEntryList ?? []).then(() => {

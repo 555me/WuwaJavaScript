@@ -9,6 +9,7 @@ const EventDefine_1 = require("../../../Common/Event/EventDefine"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
     LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
+    RoleSkillDefine_1 = require("./RoleSkillDefine"),
     RoleSkillIconItem_1 = require("./RoleSkillIconItem");
 class RoleSkillTreeSkillItemBase extends UiPanelBase_1.UiPanelBase {
     constructor() {
@@ -56,12 +57,14 @@ class RoleSkillTreeSkillItemBase extends UiPanelBase_1.UiPanelBase {
     GetLeftBranchIcon() {}
     GetRightBranchItem() {}
     GetRightBranchIcon() {}
+    GetShowTagItem() {}
+    GetShowTagTex() {}
     GetStrongArrowUpItem() {}
     HasActiveBranchItem() {
         return this.GetLeftBranchItem()?.IsUIActiveSelf() || (this.GetRightBranchItem()?.IsUIActiveSelf() ?? !1)
     }
     Refresh() {
-        this.pdo.Refresh(), this.RefreshName(), this.RefreshLevel(), this.RefreshState(), this.RefreshSkillBranch()
+        this.pdo.Refresh(), this.RefreshName(), this.RefreshLevel(), this.RefreshState(), this.RefreshSkillBranch(), this.RefreshShowTag()
     }
     RefreshName() {
         var e, t, i = this.GetNameText();
@@ -106,6 +109,11 @@ class RoleSkillTreeSkillItemBase extends UiPanelBase_1.UiPanelBase {
     }
     TriggerToggle() {
         this.N8e()
+    }
+    RefreshShowTag() {
+        var e, t, i = this.GetShowTagItem(),
+            s = this.GetShowTagTex();
+        i && s && (ModelManager_1.ModelManager.RoleModel.IsShowSkillShowTag ? 1 === (e = this.GetSkillConfig()?.SkillShowTagType ?? 0) ? (i.SetUIActive(!0), t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(RoleSkillDefine_1.RECOMMEND_SKILL_SHOW_TAG_RESOURCE_ID), this.SetTextureByPath(t, s)) : 2 === e ? (i.SetUIActive(!0), t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(RoleSkillDefine_1.CORE_SKILL_SHOW_TAG_RESOURCE_ID), this.SetTextureByPath(t, s)) : i.SetUIActive(!1) : i.SetUIActive(!1))
     }
     RefreshSkillBranch(e = !1) {
         var t, i, s, h = this.GetLeftBranchItem(),

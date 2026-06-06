@@ -160,16 +160,16 @@ class LevelGeneralController extends ControllerBase_1.ControllerBase {
         }
         return e
     }
-    static CheckConditionNew(e, t, n) {
+    static CheckConditionNew(e, t, n, r) {
         if (!e || !e.Conditions || 0 === e.Conditions.length) return !0;
-        let r = !1;
+        let i = !1;
         if (0 === e.Type) {
-            for (const i of e.Conditions)
-                if (!(r = this.HUe(i, t, n))) return r
-        } else
             for (const o of e.Conditions)
-                if (r = this.HUe(o, t, n)) return r;
-        return r
+                if (!(i = this.HUe(o, t, n, r))) return i
+        } else
+            for (const s of e.Conditions)
+                if (i = this.HUe(s, t, n, r)) return i;
+        return i
     }
     static kUe(e, t) {
         var n = t.EventType; - 1 === t.SessionId || LevelEventCenter_1.LevelEventCenter.HasAction(n) ? this.jUe(e, t) : (this.LevelEventLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 7, `服务端驱动执行一个纯服务端逻辑的行为(${t.EventType})`, ["PlayerId", t.PlayerId], ["SessionId", t.SessionId], ["ActionIndex", t.ActionIndex]), EventTempData.Release(t), this.HandleNextAction(e))
@@ -196,9 +196,9 @@ class LevelGeneralController extends ControllerBase_1.ControllerBase {
             该组中包含的条件类型必须要有客户端实现，
             否则条件组的判定结果始终为false，可能会出现不合预期的情况`, ["有问题的条件组id", n], ["有问题的条件id", e.Id], ["缺乏客户端实现的条件类型", e.Type]), !1)
     }
-    static HUe(e, t, n) {
-        let r = void 0;
-        return !!(r = e instanceof CodeDefineLevelConditionInfo_1.CodeCondition ? LevelConditionCenter_1.LevelConditionCenter.GetCodeCondition(e.CodeType) : LevelConditionCenter_1.LevelConditionCenter.GetCondition(e.Type)) && r.CheckNew(e, t, n)
+    static HUe(e, t, n, r) {
+        let i = void 0;
+        return !!(i = e instanceof CodeDefineLevelConditionInfo_1.CodeCondition ? LevelConditionCenter_1.LevelConditionCenter.GetCodeCondition(e.CodeType) : LevelConditionCenter_1.LevelConditionCenter.GetCondition(e.Type)) && (!(void 0 === r || !i.ShouldSkip(r, e)) || i.CheckNew(e, t, n))
     }
     static OnTick(e) {
         LevelGeneralBaseFrameScheduler_1.LevelGeneralBaseFrameScheduler.UpdateActionFrameScheduler(), LevelEventCenter_1.LevelEventCenter.Tick(e)

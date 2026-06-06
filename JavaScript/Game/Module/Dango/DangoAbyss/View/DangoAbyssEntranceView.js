@@ -33,7 +33,7 @@ class DangoAbyssEntranceView extends UiTickViewBase_1.UiTickViewBase {
         super(...arguments), this.$8i = void 0, this.Syc = void 0, this.Myc = void 0, this.Eyc = void 0, this.Iyc = void 0, this.$pt = void 0, this.b2t = void 0, this.pp1 = void 0, this.AMo = () => {
             var e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
             ConfigManager_1.ConfigManager.DangoAbyssConfig.GetSmallWorldInsIdList()?.includes(e) ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(317)).FunctionMap.set(2, () => {
-                ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(9, 5, !0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(9, 7, !0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(9, 8, !0), ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon()
+                ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(10, 5, !0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(10, 7, !0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(10, 8, !0), ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : this.CloseMe()
         }, this.uwc = () => {
             var e;

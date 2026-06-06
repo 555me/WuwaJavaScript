@@ -14,182 +14,205 @@ const Log_1 = require("../../../Core/Common/Log"),
     RoleOrnamentData_1 = require("./RoleOrnamentData");
 class RoleOrnamentModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.VBC = new Map, this.HBC = new Map, this.jBC = new Map, this.$BC = new Set, this.WBC = new Map, this.Jip = new Map, this.erp = new Map, this.trp = new Set, this.irp = new Set, this.KBC = (e, t) => {
-            e = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(e), t = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(t);
-            return e.SortIndex - t.SortIndex
-        }, this.QBC = (e, t) => {
-            var n = this.IsOwnOrnament(e);
-            return n !== this.IsOwnOrnament(t) ? n ? -1 : 1 : (n = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(e), e = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(t), n.SortIndex - e.SortIndex)
+        super(...arguments), this.uFC = new Map, this.cFC = new Map, this.dFC = new Map, this.mFC = new Set, this.gFC = new Map, this.hup = new Map, this.lup = new Map, this._up = new Set, this.uup = new Set, this.Ca0 = !1, this.pa0 = void 0, this.va0 = [], this.fFC = (e, n) => {
+            e = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(e), n = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(n);
+            return e.SortIndex - n.SortIndex
+        }, this.CFC = (e, n) => {
+            var t = this.IsOwnOrnament(e);
+            return t !== this.IsOwnOrnament(n) ? t ? -1 : 1 : (t = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(e), e = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(n), t.SortIndex - e.SortIndex)
         }
     }
     OnInit() {
-        for (const t of ConfigManager_1.ConfigManager.RoleConfig.GetAllOrnamentConfig())
-            for (const n of t.RoleSkinIds) {
-                (this.jBC.get(n) ?? this.jBC.set(n, []).get(n)).push(t.Id);
-                var e = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(n),
+        for (const n of ConfigManager_1.ConfigManager.RoleConfig.GetAllOrnamentConfig())
+            for (const t of n.RoleSkinIds) {
+                (this.dFC.get(t) ?? this.dFC.set(t, []).get(t)).push(n.Id);
+                var e = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(t),
                     e = e.RoleId;
-                (this.Jip.get(e) ?? this.Jip.set(e, new Set).get(e)).add(t.Id), t.DefaultOrnament && ((this.erp.get(n) ?? this.erp.set(n, new Set).get(n)).add(t.Id), this.trp.add(t.Id))
+                (this.hup.get(e) ?? this.hup.set(e, new Set).get(e)).add(n.Id), n.DefaultOrnament && ((this.lup.get(t) ?? this.lup.set(t, new Set).get(t)).add(n.Id), this._up.add(n.Id))
             }
         return !0
     }
+    OnClear() {
+        return this.Ca0 = !1, this.pa0 = void 0, !(this.va0.length = 0)
+    }
+    GetIsCommonItemFinished() {
+        return this.Ca0
+    }
+    SetCommonItemFinished() {
+        this.Ca0 = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleOrnament", 97, "普通道具初始化完成")
+    }
+    SetPendingOrnamentIdsForInit(e) {
+        this.pa0 = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleOrnament", 97, "暂存饰品初始化数据", ["ids", e])
+    }
+    TakePendingOrnamentIdsForInit() {
+        var e = this.pa0;
+        return (this.pa0 = void 0) !== e && Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleOrnament", 97, "消费暂存饰品初始化数据", ["ids", e]), e
+    }
+    AddPendingOrnamentUnlockBatch(e) {
+        this.va0.push(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleOrnament", 97, "暂存饰品解锁批次", ["ids", e])
+    }
+    TakeAllPendingOrnamentUnlockBatches() {
+        var e = this.va0.splice(0);
+        return 0 < e.length && Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleOrnament", 97, "消费暂存饰品解锁批次", ["count", e.length]), e
+    }
     UpdateOwnOrnament(e) {
         e.forEach(e => {
-            this.$BC.add(e)
+            this.mFC.add(e)
         })
     }
     UpdateWearOrnament(e) {
         for (const r of e) {
-            var t = r.eI_,
-                n = r.pbC;
-            this.HBC.set(t, n)
+            var n = r.eI_,
+                t = r.mDC;
+            this.cFC.set(n, t)
         }
     }
     UpdateNewlyAddedOrnament(e) {
         e.forEach(e => {
-            this.irp.add(e)
+            this.uup.add(e)
         })
     }
     GetNormalizedOrnamentSkinId(e) {
-        var t, n, r, a = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(e),
-            i = a.GetRoleId();
-        return ModelManager_1.ModelManager.RoleModel.IsMainRole(i) ? (a = a.GetRoleSkinConfig().GroupId, (r = this.WBC.get(a)) || (t = ConfigManager_1.ConfigManager.RoleConfig.GetMainRoleById(i), n = CommonParamById_1.configCommonParamById.GetIntArrayConfig("LightMainRoleIdList"), i = 1 === t.Gender ? n[0] : n[1], r = ConfigManager_1.ConfigManager.SkinConfig.GetSkinConfigByRoleIdAndGroupId(i, a).Id, this.WBC.set(a, r)), r) : e
+        var n, t, r, i = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(e),
+            a = i.GetRoleId();
+        return ModelManager_1.ModelManager.RoleModel.IsMainRole(a) ? (i = i.GetRoleSkinConfig().GroupId, (r = this.gFC.get(i)) || (n = ConfigManager_1.ConfigManager.RoleConfig.GetMainRoleById(a), t = CommonParamById_1.configCommonParamById.GetIntArrayConfig("LightMainRoleIdList"), a = 1 === n.Gender ? t[0] : t[1], r = ConfigManager_1.ConfigManager.SkinConfig.GetSkinConfigByRoleIdAndGroupId(a, i).Id, this.gFC.set(i, r)), r) : e
     }
-    GetRoleOrnamentData(t) {
-        if (28 === ConfigManager_1.ConfigManager.InventoryConfig?.GetItemDataTypeByConfigId(t)) {
-            let e = this.VBC.get(t);
-            return e || (e = new RoleOrnamentData_1.RoleOrnamentData(t), this.VBC.set(t, e)), e
+    GetRoleOrnamentData(n) {
+        if (28 === ConfigManager_1.ConfigManager.InventoryConfig?.GetItemDataTypeByConfigId(n)) {
+            let e = this.uFC.get(n);
+            return e || (e = new RoleOrnamentData_1.RoleOrnamentData(n), this.uFC.set(n, e)), e
         }
-        Log_1.Log.CheckError() && Log_1.Log.Error("RoleOrnament", 97, "无效的饰品道具id", ["id", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("RoleOrnament", 97, "无效的饰品道具id", ["id", n])
     }
-    GetSkinAllOrnaments(e, t) {
-        e = (this.jBC.get(e) ?? []).filter(e => !this.trp.has(e));
-        return t ? e.sort(this.QBC) : e.sort(this.KBC), e
+    GetSkinAllOrnaments(e, n) {
+        e = (this.dFC.get(e) ?? []).filter(e => !this._up.has(e));
+        return n ? e.sort(this.CFC) : e.sort(this.fFC), e
     }
-    GetSkinAllWearingOrnaments(e, t = !0) {
-        var n = this.GetNormalizedOrnamentSkinId(e),
-            n = this.HBC.get(n) ?? [];
-        return t ? this.MergeDefaultOrnaments(n, e) : n
+    GetSkinAllWearingOrnaments(e, n = !0) {
+        var t = this.GetNormalizedOrnamentSkinId(e),
+            t = this.cFC.get(t) ?? [];
+        return n ? this.MergeDefaultOrnaments(t, e) : t
     }
-    MergeDefaultOrnaments(e, t) {
-        t = this.erp.get(t);
-        if (!t || 0 === t.size) return e;
-        var n = new Set;
+    MergeDefaultOrnaments(e, n) {
+        n = this.lup.get(n);
+        if (!n || 0 === n.size) return e;
+        var t = new Set;
         for (const o of e) {
             var r = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(o);
-            r?.OrGroupId && n.add(r.OrGroupId)
+            r?.OrGroupId && t.add(r.OrGroupId)
         }
-        var a = [...e];
-        for (const s of t) {
-            var i = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(s);
-            i?.OrGroupId && n.has(i.OrGroupId) || a.push(s)
+        var i = [...e];
+        for (const s of n) {
+            var a = ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(s);
+            a?.OrGroupId && t.has(a.OrGroupId) || i.push(s)
         }
-        return a
+        return i
     }
-    GetRoleSkinAllWearingOrnaments(e, t) {
-        return RoleUtils_1.RoleUtils.IsTrialRole(e) ? (e = this.erp.get(t)) ? Array.from(e) : [] : this.GetSkinAllWearingOrnaments(t)
+    GetRoleSkinAllWearingOrnaments(e, n) {
+        return RoleUtils_1.RoleUtils.IsTrialRole(e) ? (e = this.lup.get(n)) ? Array.from(e) : [] : this.GetSkinAllWearingOrnaments(n)
     }
     GetOrnamentCountById(e) {
         return this.IsOwnOrnament(e) ? 1 : 0
     }
     IsOwnOrnament(e) {
-        return this.$BC.has(e) || this.trp.has(e)
+        return this.mFC.has(e) || this._up.has(e)
     }
     IsDefaultOrnament(e) {
-        return this.trp.has(e)
+        return this._up.has(e)
     }
-    IsOrnamentConflictOnSkin(e, t, n = !0) {
+    IsOrnamentConflictOnSkin(e, n, t = !0) {
         e = this.GetRoleOrnamentData(e);
         if (e) {
             var r = e.GetGroupId();
             if (r)
-                for (const i of this.GetSkinAllWearingOrnaments(t, n)) {
-                    var a = this.GetRoleOrnamentData(i);
-                    if (a && a.GetGroupId() === r) return !0
+                for (const a of this.GetSkinAllWearingOrnaments(n, t)) {
+                    var i = this.GetRoleOrnamentData(a);
+                    if (i && i.GetGroupId() === r) return !0
                 }
         }
         return !1
     }
-    GetConflictOrnamentsOnSkin(e, t, n = !0) {
+    GetConflictOrnamentsOnSkin(e, n, t = !0) {
         e = this.GetRoleOrnamentData(e);
         if (!e) return [];
         var r = e.GetGroupId();
         if (!r) return [];
-        var a = [];
-        for (const o of this.GetSkinAllWearingOrnaments(t, n)) {
-            var i = this.GetRoleOrnamentData(o);
-            i && i.GetGroupId() === r && a.push(o)
+        var i = [];
+        for (const o of this.GetSkinAllWearingOrnaments(n, t)) {
+            var a = this.GetRoleOrnamentData(o);
+            a && a.GetGroupId() === r && i.push(o)
         }
-        return a
+        return i
     }
-    IsSkinWearingOrnament(e, t, n = !0) {
-        return this.GetSkinAllWearingOrnaments(t, n).includes(e)
+    IsSkinWearingOrnament(e, n, t = !0) {
+        return this.GetSkinAllWearingOrnaments(n, t).includes(e)
     }
-    GetWearPreviewOrnamentResult(e, t) {
-        var n = this.GetSkinAllWearingOrnaments(t);
-        if (this.IsSkinWearingOrnament(e, t)) return n;
-        const r = new Set(this.GetConflictOrnamentsOnSkin(e, t));
-        t = n.filter(e => !r.has(e));
-        return t.push(e), t
+    GetWearPreviewOrnamentResult(e, n) {
+        var t = this.GetSkinAllWearingOrnaments(n);
+        if (this.IsSkinWearingOrnament(e, n)) return t;
+        const r = new Set(this.GetConflictOrnamentsOnSkin(e, n));
+        n = t.filter(e => !r.has(e));
+        return n.push(e), n
     }
-    orp() {
+    mup() {
         return ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_Ornament)
     }
     IsOrnamentNewlyAdded(e) {
-        return !!this.irp.has(e) && !this.orp().Has(e)
+        return !!this.uup.has(e) && !this.mup().Has(e)
     }
     CheckNewlyAddedOrnamentHasRedDotByRoleId(e) {
         if (ModelManager_1.ModelManager.RoleModel.IsRoleOwned(e)) {
-            e = this.Jip.get(e);
+            e = this.hup.get(e);
             if (e && 0 !== e.size)
-                for (const t of e)
-                    if (this.IsOrnamentNewlyAdded(t)) return !0
+                for (const n of e)
+                    if (this.IsOrnamentNewlyAdded(n)) return !0
         }
         return !1
     }
     SetOrnamentNewlyViewed(e) {
-        var t = this.orp(),
-            n = new Set(t.GetContainer());
-        n.add(e);
-        for (const r of n) this.irp.has(r) || n.delete(r);
-        t.Overwrite(n), this.nrp(e)
+        var n = this.mup(),
+            t = new Set(n.GetContainer());
+        t.add(e);
+        for (const r of t) this.uup.has(r) || t.delete(r);
+        n.Overwrite(t), this.gup(e)
     }
-    srp() {
+    fup() {
         return ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_GetOrnament)
     }
     IsOrnamentNewlyAcquired(e) {
-        return this.srp().Has(e)
+        return this.fup().Has(e)
     }
-    SetOrnamentNewlyAcquired(e, t) {
-        var n = this.srp();
-        t ? n.Add(e) : n.Remove(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MainViewRoleButtonRefreshByRoleOrnament), this.nrp(e)
+    SetOrnamentNewlyAcquired(e, n) {
+        var t = this.fup();
+        n ? t.Add(e) : t.Remove(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MainViewRoleButtonRefreshByRoleOrnament), this.gup(e)
     }
     CheckNewlyAcquiredOrnamentHasRedDotByRoleId(e) {
         if (ModelManager_1.ModelManager.RoleModel.IsRoleOwned(e)) {
-            e = this.Jip.get(e);
+            e = this.hup.get(e);
             if (e && 0 !== e.size)
-                for (const t of e)
-                    if (this.IsOrnamentNewlyAcquired(t)) return !0
+                for (const n of e)
+                    if (this.IsOrnamentNewlyAcquired(n)) return !0
         }
         return !1
     }
     CheckNewlyAcquiredOrnamentInMainView() {
-        var e = this.srp();
+        var e = this.fup();
         if (0 !== e.Size())
-            for (const n of e.GetContainer())
-                for (const r of ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(n).RoleSkinIds) {
-                    var t = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(r);
-                    if (ModelManager_1.ModelManager.RoleModel.IsRoleOwned(t.RoleId)) return !0
+            for (const t of e.GetContainer())
+                for (const r of ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(t).RoleSkinIds) {
+                    var n = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(r);
+                    if (ModelManager_1.ModelManager.RoleModel.IsRoleOwned(n.RoleId)) return !0
                 }
         return !1
     }
-    nrp(e) {
+    gup(e) {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OrnamentRedDotRefresh, e);
-        var t = new Set;
+        var n = new Set;
         for (const r of ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(e).RoleSkinIds) {
-            var n = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(r);
-            t.add(n.RoleId)
+            var t = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(r);
+            n.add(t.RoleId)
         }
-        for (const a of t) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoleOrnamentRedDotRefresh, a)
+        for (const i of n) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoleOrnamentRedDotRefresh, i)
     }
 }
 exports.RoleOrnamentModel = RoleOrnamentModel;

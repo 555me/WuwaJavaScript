@@ -51,7 +51,7 @@ let CharacterSelfCenterComponent = class CharacterSelfCenterComponent extends En
         return this.cTa(), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterSetMaster, this.W8c), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoDownFinish, this.lSl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSwitchSelfCenteredMode, this.InitEntityBornDilation), !0
     }
     SetSelfCenterTimeDilation(t, e = !0) {
-        if (this.Cs1 = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 6, "SetSelfCenterTimeDilation", ["Char", this.Hte?.Actor.GetName()], ["TimeDilation", t]), 0 < this.gdu && this.vHr?.RemoveForeverTimeScale(this.gdu), this.gdu = this.vHr?.SetForeverTimeScale(14, t, 0, !0) ?? 0, e) {
+        if (this.Cs1 = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 6, "SetSelfCenterTimeDilation", ["Char", this.Hte?.Actor.GetName()], ["TimeDilation", t]), 0 < this.gdu && this.vHr?.RemoveForeverTimeScale(this.gdu), this.gdu = this.vHr?.SetForeverTimeScale(15, t, 0, !0) ?? 0, e) {
             var i = this.H8c?.AttributeSharerIds;
             if (i)
                 for (const s of i) EntitySystem_1.EntitySystem.GetComponent(s, 320)?.SetSelfCenterTimeDilation(t, e);
@@ -62,7 +62,7 @@ let CharacterSelfCenterComponent = class CharacterSelfCenterComponent extends En
         this.$8c = 1 !== t && e
     }
     SetSelfBeHitTimeDilation(t) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "SetSelfBeHitTimeDilation", ["Char", this.Hte?.Actor.GetName()], ["TimeDilation", t]), 0 < this.Cdu && this.vHr?.RemoveForeverTimeScale(this.Cdu), this.Cdu = this.vHr?.SetForeverTimeScale(15, t) ?? 0
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "SetSelfBeHitTimeDilation", ["Char", this.Hte?.Actor.GetName()], ["TimeDilation", t]), 0 < this.Cdu && this.vHr?.RemoveForeverTimeScale(this.Cdu), this.Cdu = this.vHr?.SetForeverTimeScale(16, t) ?? 0
     }
     RemoveSelfBeHitTimeDilation() {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "RemoveSelfBeHitTimeDilation", ["Char", this.Hte?.Actor.GetName()]), this.vHr?.RemoveForeverTimeScale(this.Cdu), this.Cdu = 0

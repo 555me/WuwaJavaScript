@@ -13,7 +13,7 @@ const UE = require("ue"),
 let currentComboColorHex = "03DD5A";
 class TetrisComboPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.TwC = void 0, this._Vf = void 0, this.RwC = () => new TetrisComboGemGrid
+        super(...arguments), this.CUC = void 0, this._Vf = void 0, this.pUC = () => new TetrisComboGemGrid
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -29,18 +29,18 @@ class TetrisComboPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.TwC = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.RwC), this._Vf = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+        this.CUC = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.pUC), this._Vf = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnBeforeDestroy() {
         this._Vf?.Clear(), this._Vf = void 0
     }
     Refresh(e) {
-        2 === e.GameMode && e.ClearedLines <= 1 && 0 === e.GemList.length ? (this.SetUiActive(!1), AudioSystem_1.AudioSystem.PostEvent(TerisDefine_1.NORMAL_EFX)) : (this.SetUiActive(!0), this.b2C(e), this.LwC(e.ClearedLines, e.IsBoardEmpty), this.AUC(e.ClearedLines, e.IsBoardEmpty), this.l3e(e.Score, e.GameMode), this.cFd(e.ComboCount), this.bwC(e.GemList))
+        2 === e.GameMode && e.ClearedLines <= 1 && 0 === e.GemList.length ? (this.SetUiActive(!1), AudioSystem_1.AudioSystem.PostEvent(TerisDefine_1.NORMAL_EFX)) : (this.SetUiActive(!0), this.zFC(e), this.vUC(e.ClearedLines, e.IsBoardEmpty), this.pkC(e.ClearedLines, e.IsBoardEmpty), this.l3e(e.Score, e.GameMode), this.cFd(e.ComboCount), this.yUC(e.GemList))
     }
-    b2C(e) {
+    zFC(e) {
         e.IsBoardEmpty ? this._Vf.PlayLevelSequenceByName("Yellow") : 4 <= e.ClearedLines ? this._Vf.PlayLevelSequenceByName("Red") : this._Vf.PlayLevelSequenceByName("Normal")
     }
-    LwC(i, t) {
+    vUC(i, t) {
         var s = this.GetItem(1),
             r = this.GetTexture(2);
         if (s && r)
@@ -51,7 +51,7 @@ class TetrisComboPanel extends UiPanelBase_1.UiPanelBase {
                 t ? e = "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatUnbelievable.T_FloatUnbelievable" : 4 <= i ? e = "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatExcellent.T_FloatExcellent" : 3 <= i ? (e = "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatGreat.T_FloatGreat", AudioSystem_1.AudioSystem.PostEvent(TerisDefine_1.GREAT_EFX)) : 2 <= i && AudioSystem_1.AudioSystem.PostEvent(TerisDefine_1.GREAT_EFX), this.SetTextureByPath(e, r)
             }
     }
-    AUC(e, i) {
+    pkC(e, i) {
         let t = "03DD5A",
             s = "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatGoodBg.T_FloatGoodBg";
         i ? (t = "FFA800", s = "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatUnbelievableBg.T_FloatUnbelievableBg") : 4 <= e ? (t = "FF3000", s = "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatExcellentBg.T_FloatExcellentBg") : 3 <= e ? (s = "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatGreatBg.T_FloatGreatBg", t = "D200FF") : e <= 1 && (t = "FFFFFF", s = "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/Cube/Main/T_FloatDefaultBg.T_FloatDefaultBg"), currentComboColorHex = t;
@@ -68,8 +68,8 @@ class TetrisComboPanel extends UiPanelBase_1.UiPanelBase {
             t = this.GetArtText(8);
         i && t && (i.SetUIActive(i = 2 <= e), i) && t.SetText(e.toString())
     }
-    bwC(e) {
-        0 === e.length ? this.GetHorizontalLayout(3).RootUIComp.SetUIActive(!1) : (this.GetHorizontalLayout(3).RootUIComp.SetUIActive(!0), this.GetItem(5).SetUIActive(!1), this.TwC.RefreshByData(e))
+    yUC(e) {
+        0 === e.length ? this.GetHorizontalLayout(3).RootUIComp.SetUIActive(!1) : (this.GetHorizontalLayout(3).RootUIComp.SetUIActive(!0), this.GetItem(5).SetUIActive(!1), this.CUC.RefreshByData(e))
     }
 }
 exports.TetrisComboPanel = TetrisComboPanel;

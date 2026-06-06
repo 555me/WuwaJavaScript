@@ -6,7 +6,7 @@ const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
     Stats_1 = require("../../Common/Stats"),
     ConfigCommon_1 = require("../../Config/ConfigCommon"),
     RiskHarvestInst_1 = require("../Config/RiskHarvestInst"),
-    DB = "db_activity.db",
+    DB = "db_riskharvest.db",
     FILE = "g.割草冒险活动.xlsx",
     TABLE = "RiskHarvestInst",
     COMMAND = "select BinData from `RiskHarvestInst` where InstanceID = ?",
@@ -32,14 +32,14 @@ exports.configRiskHarvestInstByInstanceID = {
         if (i) {
             if (t) {
                 var e = KEY_PREFIX + `#${n})`;
-                const a = ConfigCommon_1.ConfigCommon.GetConfig(e);
-                if (a) return o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+                const s = ConfigCommon_1.ConfigCommon.GetConfig(e);
+                if (s) return o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), s
             }
             if (i = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, n, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["InstanceID", n])) {
                 e = void 0;
                 if ([i, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["InstanceID", n]), i) {
-                    const a = RiskHarvestInst_1.RiskHarvestInst.getRootAsRiskHarvestInst(new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
-                    return t && (i = KEY_PREFIX + `#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(i, a)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+                    const s = RiskHarvestInst_1.RiskHarvestInst.getRootAsRiskHarvestInst(new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
+                    return t && (i = KEY_PREFIX + `#${n})`, ConfigCommon_1.ConfigCommon.SaveConfig(i, s)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), s
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

@@ -4,13 +4,13 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FormationOnlineItem = void 0;
 const UE = require("ue"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
-    PlatformSdkManagerNew_1 = require("../../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
     LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
 class FormationOnlineItem extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.fht = void 0, this.pht = void 0, this.yrh = void 0, this.vht = !1, this.Mht = !1, this.Eht = !1, this.Sht = void 0, this.CreateThenShowByResourceIdAsync("UiItem_FigthRoleHeadOnline", t)
+        super(), this.fht = void 0, this.pht = void 0, this.qr0 = void 0, this.vht = !1, this.Mht = !1, this.Eht = !1, this.Sht = void 0, this.CreateThenShowByResourceIdAsync("UiItem_FigthRoleHeadOnline", t)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -18,7 +18,7 @@ class FormationOnlineItem extends UiPanelBase_1.UiPanelBase {
             [1, UE.UIItem],
             [2, UE.UITexture],
             [3, UE.UIText],
-            [4, UE.UIItem],
+            [4, UE.UITexture],
             [5, UE.UIItem]
         ]
     }
@@ -46,14 +46,14 @@ class FormationOnlineItem extends UiPanelBase_1.UiPanelBase {
     SetNetWeak(t) {
         this.InAsyncLoading() ? this.Mht = t : this.GetItem(0).SetUIActive(t)
     }
-    RefreshPlayStationItem(t) {
-        this.InAsyncLoading() ? this.yrh = t : (this.yrh = t, this.Trh(t), this.sPa(t), this.fht && this.Erh(this.fht))
+    RefreshThirdPartyItem(t) {
+        this.InAsyncLoading() ? this.qr0 = t : (this.qr0 = t, this.Gr0(t), this.sPa(t), this.fht && this.Erh(this.fht))
     }
     sPa(t) {
-        PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedShowThirdPartyId() ? (t = "" !== t, this.GetItem(5)?.SetUIActive(!t)) : this.GetItem(5)?.SetUIActive(!1)
+        ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (t = "" !== t, this.GetItem(5)?.SetUIActive(!t)) : this.GetItem(5)?.SetUIActive(!1)
     }
-    async Trh(t) {
-        PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedShowThirdPartyId() ? (t = "" !== t, this.GetItem(4)?.SetUIActive(t), await Promise.resolve()) : this.GetItem(4)?.SetUIActive(!1)
+    async Gr0(t) {
+        ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (t = "" !== t, this.GetTexture(4)?.SetUIActive(t), t = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyLogoTexturePath("36"), this.SetTextureByPath(t, this.GetTexture(4)), await Promise.resolve()) : this.GetTexture(4)?.SetUIActive(!1)
     }
     SetNetDisconnect(t) {
         this.InAsyncLoading() ? this.Eht = t : this.Iht(t)
@@ -62,7 +62,7 @@ class FormationOnlineItem extends UiPanelBase_1.UiPanelBase {
         this.GetItem(1).SetUIActive(t), this.Sht.StopCurrentSequence(), t && this.Sht.PlayLevelSequenceByName("AutoLoop")
     }
     yht() {
-        void 0 !== this.fht && (this.SetNameText(this.fht), this.fht = void 0), this.pht && (this.SetOnlineNumber(this.pht), this.pht = void 0), void 0 !== this.yrh && (this.RefreshPlayStationItem(this.yrh), this.yrh = void 0), this.GetItem(0).SetUIActive(this.Mht), this.Iht(this.Eht), this.SetIsGrayByOtherControl(this.vht)
+        void 0 !== this.fht && (this.SetNameText(this.fht), this.fht = void 0), this.pht && (this.SetOnlineNumber(this.pht), this.pht = void 0), void 0 !== this.qr0 && (this.RefreshThirdPartyItem(this.qr0), this.qr0 = void 0), this.GetItem(0).SetUIActive(this.Mht), this.Iht(this.Eht), this.SetIsGrayByOtherControl(this.vht)
     }
 }
 exports.FormationOnlineItem = FormationOnlineItem;

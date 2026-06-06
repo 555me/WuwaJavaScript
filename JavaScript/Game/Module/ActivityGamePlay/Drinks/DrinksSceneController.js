@@ -41,14 +41,14 @@ class DrinksSceneController {
         }, this.F9g = (i, t) => {
             t || this.vCg()
         }, this.vCg = () => {
-            this.IgnorePause = !0, this.xaC(this.CupActor, !0), this.SimpleSequenceActor.PlayToMark("G", void 0, void 0, new RefCompDefine_1.PlayRateStruct, !0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotViewChange, this.F9g), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotSequenceEnd, this.vCg), ModelManager_1.ModelManager.DrinksModel.EnterNextStep()
+            this.IgnorePause = !0, this.jhC(this.CupActor, !0), this.SimpleSequenceActor.PlayToMark("G", void 0, void 0, new RefCompDefine_1.PlayRateStruct, !0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotViewChange, this.F9g), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotSequenceEnd, this.vCg), ModelManager_1.ModelManager.DrinksModel.EnterNextStep()
         }, this.pxe = () => {
             var i;
             this.IgnorePause ? this.IgnorePause = !1 : this.IsJump ? (this.IsJump = !1, this.PlayStepEndSequence()) : this.IsBatchingEnd ? (this.IsBatchingEnd = !1, this.PlayStepEndSequence()) : (i = ModelManager_1.ModelManager.DrinksModel.GetCurStep()) <= 1 ? ModelManager_1.ModelManager.DrinksModel.EnterNextStep() : 4 === i && this.OnMixShowEnd()
         }, this.vxe = () => {
             this.CupActor?.SetActorHiddenInGame(!0)
-        }, this.UrC = () => {
-            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBlackFadeScreenStart, this.UrC), TimerSystem_1.TimerSystem.Delay(() => {
+        }, this.HoC = () => {
+            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBlackFadeScreenStart, this.HoC), TimerSystem_1.TimerSystem.Delay(() => {
                 var i = ModelManager_1.ModelManager.DrinksModel.GetRoleId();
                 ModelManager_1.ModelManager.DrinksModel.FlowSpecialRotationByRoleId(i, !0), 3 === ModelManager_1.ModelManager.DrinksModel.GameplayOpenWay ? (UiCameraAnimationManager_1.UiCameraAnimationManager.EnablePlayerActor(), this.ShowNpc()) : UiCameraAnimationManager_1.UiCameraAnimationManager.DisablePlayerActor()
             }, 950)
@@ -66,7 +66,7 @@ class DrinksSceneController {
     }
     InitCup() {
         var i = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("Cups"), 0);
-        i ? (this.CupActor = i, this.CupActor.DrinkOrnament_Tag = 0, this.CupActor.DrinksIngredientsFall_Tag01 = 0, this.CupActor.DrinksIngredientsFall_Tag02 = 0, this.xaC(this.CupActor, !1), i = ModelManager_1.ModelManager.DrinksModel.GetRoleId(), this.UpdateCupLocationOrigin(this.CupActor, i)) : this.CupActor = void 0
+        i ? (this.CupActor = i, this.CupActor.DrinkOrnament_Tag = 0, this.CupActor.DrinksIngredientsFall_Tag01 = 0, this.CupActor.DrinksIngredientsFall_Tag02 = 0, this.jhC(this.CupActor, !1), i = ModelManager_1.ModelManager.DrinksModel.GetRoleId(), this.UpdateCupLocationOrigin(this.CupActor, i)) : this.CupActor = void 0
     }
     UpdateCupLocationOrigin(i, t) {
         var e = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("CupsTranform"), 0);
@@ -83,7 +83,7 @@ class DrinksSceneController {
         2 !== ModelManager_1.ModelManager.DrinksModel.GetCurStep() ? this.BeginPlayDrinksLevelSequence() : (ModelManager_1.ModelManager.DrinksModel.GetProxy().HideClose(), this.BeginPlayBatchingLevelSequence())
     }
     BeginPlayDrinksLevelSequence() {
-        this.IsJump = !0, this.xaC(this.CupActor, !1), this.SimpleSequenceActor.PlayToMark("B", void 0, void 0, new RefCompDefine_1.PlayRateStruct, !0)
+        this.IsJump = !0, this.jhC(this.CupActor, !1), this.SimpleSequenceActor.PlayToMark("B", void 0, void 0, new RefCompDefine_1.PlayRateStruct, !0)
     }
     BeginPlayBatchingLevelSequence() {
         this.IsJump = !0;
@@ -92,7 +92,7 @@ class DrinksSceneController {
         this.NeedBatching = void 0 !== i.Batching && 0 < i.Batching.length, this.SimpleSequenceActor.PlayToMark(t, void 0, void 0, new RefCompDefine_1.PlayRateStruct, !0)
     }
     OnBackToBeforeOrnament() {
-        this.IgnorePause = !0, this.xaC(this.CupActor, !1), this.SimpleSequenceActor.PlayToMark("B", void 0, void 0, new RefCompDefine_1.PlayRateStruct, !0)
+        this.IgnorePause = !0, this.jhC(this.CupActor, !1), this.SimpleSequenceActor.PlayToMark("B", void 0, void 0, new RefCompDefine_1.PlayRateStruct, !0)
     }
     OnSetOrnament(i, t, e, s = !0) {
         var h;
@@ -198,7 +198,7 @@ class DrinksSceneController {
     }
     OnEndingPlotBegin() {
         var i = ModelManager_1.ModelManager.DrinksModel.GetCurrentPlayData().RequireId;
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSpringManorGameplayFinish, 0, i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBlackFadeScreenStart, this.UrC)
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSpringManorGameplayFinish, 0, i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBlackFadeScreenStart, this.HoC)
     }
     UpdateCupMontageLocation(i, t) {
         var e, t = `Cups_${i}_` + stateMap.get(t),
@@ -206,7 +206,7 @@ class DrinksSceneController {
             s = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("Cups"), 0);
         t && s && (e = t.D_K2_GetActorLocation(), t = t.K2_GetActorRotation(), i = ConfigManager_1.ConfigManager.DrinksConfig.GetInviteConfigByRole(i), e.Z += i.CupZOffset / CommonDefine_1.THOUSAND, s.D_K2_SetActorLocation(e, !1, void 0, !1), s.K2_SetActorRotation(t, !1), s.UpdateGobletLiguid())
     }
-    xaC(i, t) {
+    jhC(i, t) {
         i.Water_HighProcess_Seq = t ? 0 : -1, i.UpdateGobletLiguid()
     }
     HideNpc() {

@@ -301,15 +301,46 @@ class Parser {
         return this.Ugr[this.cC - 1]
     }
 }
+class FormulaCacheManager {
+    static Acquire(r) {
+        var t = this.ve.get(r);
+        return t ? (t.RefCount++, t.Ast) : (t = new Lexer(r).Tokenize(), t = new Parser(t).Parse(r), this.ve.set(r, {
+            Ast: t,
+            RefCount: 1
+        }), t)
+    }
+    static Release(r) {
+        var t = this.ve.get(r);
+        t && (t.RefCount--, t.RefCount <= 0) && this.ve.delete(r)
+    }
+}
+FormulaCacheManager.ve = new Map;
+class FormulaParamsCacheManager {
+    static Acquire(r) {
+        var t = this.ve.get(r);
+        if (t) return t.RefCount++, t.Params;
+        t = JSON.parse(r);
+        if (!t || "object" != typeof t || Array.isArray(t)) throw new Error("Formula default params must be a JSON object");
+        return this.ve.set(r, {
+            Params: t,
+            RefCount: 1
+        }), t
+    }
+    static Release(r) {
+        var t = this.ve.get(r);
+        t && (t.RefCount--, t.RefCount <= 0) && this.ve.delete(r)
+    }
+}
+FormulaParamsCacheManager.ve = new Map;
 class Formula {
     constructor(r) {
-        this.Xgr = void 0, this.Rgr = "", this.Params = void 0, this.lDt = void 0, this.$gr = new Map, this.X71 = new Set, this.context = void 0, this.olh = new Map, this.zQn = new Set, this.Rgr = r;
-        var t = new Lexer(r).Tokenize(),
-            t = new Parser(t);
-        this.Xgr = t.Parse(r), this.Params = void 0
+        this.Xgr = void 0, this.OVp = "", this.Params = void 0, this.lDt = void 0, this.$gr = new Map, this.X71 = new Set, this.context = void 0, this.FVp = void 0, this.vAa = !1, this.olh = new Map, this.zQn = new Set, this.OVp = r, this.Xgr = FormulaCacheManager.Acquire(r), this.Params = void 0
     }
     get FormulaStr() {
-        return this.Rgr
+        return this.OVp
+    }
+    Dispose() {
+        this.vAa || (FormulaCacheManager.Release(this.OVp), this.FVp && (FormulaParamsCacheManager.Release(this.FVp), this.FVp = void 0), this.vAa = !0)
     }
     SetBuiltinFunctions(r) {
         this.$gr.clear();
@@ -324,9 +355,12 @@ class Formula {
         return this.$gr.set(r, t), this
     }
     SetDefaultParams(r) {
-        return this.Params = {
-            ...r
-        }, this
+        return void 0 !== this.Params || void 0 !== this.FVp ? Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "Formula重复设置默认参数", ["formula", this.OVp]) : !r || r.length <= 0 ? this.Params = {} : (this.FVp = r, this.Params = {
+            ...FormulaParamsCacheManager.Acquire(r)
+        }), this
+    }
+    SetDefaultParam(r, t) {
+        return this.Params ??= {}, this.Params[r] = t, this
     }
     Ygr(t) {
         switch (t.NodeType) {
@@ -360,38 +394,38 @@ class Formula {
                 }
             case 5:
                 var s = this.Ygr(t.Args[0]),
-                    n = this.Ygr(t.Args[1]);
+                    a = this.Ygr(t.Args[1]);
                 try {
                     switch (t.Operator) {
                         case "+":
-                            return s + n;
+                            return s + a;
                         case "-":
-                            return s - n;
+                            return s - a;
                         case "*":
-                            return s * n;
+                            return s * a;
                         case "/":
-                            return s / n;
+                            return s / a;
                         case ">":
-                            return n < s;
+                            return a < s;
                         case ">=":
-                            return n <= s;
+                            return a <= s;
                         case "<":
-                            return s < n;
+                            return s < a;
                         case "<=":
-                            return s <= n;
+                            return s <= a;
                         case "==":
-                            return s == n;
+                            return s == a;
                         case "!=":
-                            return s != n;
+                            return s != a;
                         case "&&":
-                            return s && n;
+                            return s && a;
                         case "||":
-                            return s || n;
+                            return s || a;
                         default:
                             throw new Error("Invalid binary operator: " + t.Operator)
                     }
                 } catch (r) {
-                    throw new Error(`Invalid operation: ${s} ${t.Operator} ` + n)
+                    throw new Error(`Invalid operation: ${s} ${t.Operator} ` + a)
                 }
             case 7:
                 r = t.Args.map(r => this.Ygr(r)), e = this.$gr.get(t.Value);
@@ -408,7 +442,7 @@ class Formula {
         try {
             e = this.Ygr(this.Xgr)
         } catch (r) {
-            e = void 0, r instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 19, "Trigger条件解析异常", r, ["formula", this.Rgr], ["error", r.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "Trigger条件解析异常", ["formula", this.Rgr], ["error", r])
+            e = void 0, r instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 19, "Trigger条件解析异常", r, ["formula", this.OVp], ["error", r.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "Trigger条件解析异常", ["formula", this.OVp], ["error", r])
         } finally {
             this.lDt = void 0, this.context = void 0
         }

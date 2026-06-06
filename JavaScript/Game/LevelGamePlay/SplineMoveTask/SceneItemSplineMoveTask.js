@@ -21,21 +21,13 @@ const UE = require("ue"),
     MIN_SYNC_INTERVAL = 2500;
 class SceneItemSplineMoveTask extends SplineMoveTaskBase_1.SplineMoveTaskBase {
     constructor(e, t) {
-        super(e), this.SplineId = t, this.SplineComp = void 0, this.SplineData = void 0, this.ci1 = void 0, this.ui1 = void 0, this.di1 = !1, this.JHr = !1, this.nx = void 0, this.mi1 = !1, this.yk1 = !1, this.Sk1 = !1, this.ICl = void 0, this.TCl = void 0, this.enh = void 0, this.B7 = void 0, this.aYu = 0, this.hYu = !1, this.fi1 = 0, this.gi1 = () => {
+        super(e), this.SplineId = t, this.SplineComp = void 0, this.SplineData = void 0, this.ci1 = void 0, this.ui1 = void 0, this.di1 = !1, this.JHr = !1, this.Hs0 = !1, this.js0 = !1, this.nx = void 0, this.mi1 = !1, this.yk1 = !1, this.Sk1 = !1, this.ICl = void 0, this.TCl = void 0, this.enh = void 0, this.B7 = void 0, this.aYu = 0, this.hYu = !1, this.fi1 = 0, this.gi1 = () => {
             this.hYu = !0
         }, this.Ci1 = () => {
             5 <= this.aYu || (this.aYu = 5, this.EndTask(!this.hYu))
         }, this.Kd_ = !1, this.$d_ = e => {
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 42, "[SceneItemSplineMoveTask] OnArrivePointIndexCallback", ["EntityId", this.EntityHandle.Entity?.Id], ["index", e]), !this.Kd_) {
-                if (this.Kd_ = !0, this.SplineData?.Type === IComponent_1.ESplineType.ContinuesVariableSpeedMovement) {
-                    e = this.SplineData.Points[e].ConditionActions;
-                    if (e)
-                        for (const t of e) ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(t.Condition, void 0) && TimerSystem_1.TimerSystem.Next(() => {
-                            this.nx && t?.Action && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(t.Action, LevelGeneralContextDefine_1.GeneralContext.Copy(this.nx) ?? LevelGeneralContextDefine_1.EntityContext.Create(this.EntityHandle.Id))
-                        })
-                }
-                this.Kd_ = !1
-            }
+            var t;
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 42, "[SceneItemSplineMoveTask] OnArrivePointIndexCallback", ["EntityId", this.EntityHandle.Entity?.Id], ["index", e]), this.Kd_ || (this.Kd_ = !0, this.SplineData?.Type === IComponent_1.ESplineType.ContinuesVariableSpeedMovement && (t = this.SplineData.Points[e].ConditionActions) && (e = LevelGeneralContextDefine_1.SplinePointArrivalContext.Create(this.EntityHandle.Id, this.SplineId, e), e = this.nx ? LevelGeneralContextDefine_1.CombinationContext.Create(this.nx, e) : e, this.$s0(t, e)), this.Kd_ = !1)
         }
     }
     get IsEnableSplineMoveSync() {
@@ -46,15 +38,18 @@ class SceneItemSplineMoveTask extends SplineMoveTaskBase_1.SplineMoveTaskBase {
     }
     static Create(e, t) {
         var i = new SceneItemSplineMoveTask(e, t.SplineId);
-        return i.ci1 = t.SplineMoveConfig, i.di1 = t.EnableSplineMoveSync, i.JHr = t.EnableMovementSync, i.ui1 = t.SplineMoveRuntimeData ?? {}, i.mi1 = t.NeedMoveToStartPoint, i.nx = t.Context ?? LevelGeneralContextDefine_1.EntityContext.Create(e.Id), i.B7 = t.Callback, i.di1 && i.JHr && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "[SceneItemSplineMoveTask.Create] 同时开启样条移动协议同步和移动同步可能会发生冲突，关闭移动同步", ["EntityId", i.EntityHandle.Id], ["SplineId", i.SplineId]), i.JHr = !1), i.mi1 && i.di1 && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "[SceneItemSplineMoveTask.Create] 开启缓动到样条起点后无法支持样条移动协议同步，关闭缓动到样条起点", ["EntityId", i.EntityHandle.Id], ["SplineId", i.SplineId]), i.mi1 = !1), i
+        return i.ci1 = t.SplineMoveConfig, i.di1 = t.EnableSplineMoveSync, i.JHr = t.EnableMovementSync, i.ui1 = t.SplineMoveRuntimeData ?? {}, i.mi1 = t.NeedMoveToStartPoint, i.nx = t.Context ?? LevelGeneralContextDefine_1.EntityContext.Create(e.Id), i.js0 = t.UseSplineMoveSyncSwitchOnStart ?? !1, i.B7 = t.Callback, i.di1 && i.JHr && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "[SceneItemSplineMoveTask.Create] 同时开启样条移动协议同步和移动同步可能会发生冲突，关闭移动同步", ["EntityId", i.EntityHandle.Id], ["SplineId", i.SplineId]), i.JHr = !1), i.mi1 && i.di1 && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "[SceneItemSplineMoveTask.Create] 开启缓动到样条起点后无法支持样条移动协议同步，关闭缓动到样条起点", ["EntityId", i.EntityHandle.Id], ["SplineId", i.SplineId]), i.mi1 = !1), i
     }
     CheckSplineMoveConfigEqual(e) {
         var t = this.ci1;
         return (0, IUtil_1.deepEquals)(t, e)
     }
+    MarkSuppressSplineMoveSyncOnEnd() {
+        this.Hs0 = !0
+    }
     OnStartTask() {
         var e;
-        1 <= this.aYu || (this.aYu = 1, (e = this.EntityHandle.Entity?.GetComponent(141))?.Valid ? this.Oih() && this.pi1() && this.vi1() ? (this.IsEnableSplineMoveSync && e.ActorComp?.IsMoveAutonomousProxy && ControllerHolder_1.ControllerHolder.SyncSplineMoveController.SendSyncSceneItemSplineMoveRunning(this.EntityHandle.CreatureDataId, this.SplineId, this.ui1.DistanceAloneSpline, this.ui1.CurPos, this.ui1.CurRot), this.yi1()) : this.EndTask(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[SceneItemSplineMoveTask.OnStartTask] 实体SceneItemMoveComponent not valid", ["EntityId", this.EntityHandle.Id]), this.EndTask(!1)))
+        1 <= this.aYu || (this.aYu = 1, (e = this.EntityHandle.Entity?.GetComponent(141))?.Valid ? this.Oih() && this.pi1() && this.vi1() ? (this.IsEnableSplineMoveSync && e.ActorComp?.IsMoveAutonomousProxy && (this.js0 ? (e = SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseGeneralConfigToProtoConfig(this.ci1), ControllerHolder_1.ControllerHolder.SyncSplineMoveController.SendSyncSceneItemSplineMoveSwitch(this.EntityHandle.CreatureDataId, this.SplineId, e, this.ui1.CurPos, this.ui1.CurRot)) : ControllerHolder_1.ControllerHolder.SyncSplineMoveController.SendSyncSceneItemSplineMoveRunning(this.EntityHandle.CreatureDataId, this.SplineId, this.ui1.DistanceAloneSpline, this.ui1.CurPos, this.ui1.CurRot)), this.yi1()) : this.EndTask(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[SceneItemSplineMoveTask.OnStartTask] 实体SceneItemMoveComponent not valid", ["EntityId", this.EntityHandle.Id]), this.EndTask(!1)))
     }
     OnEndTask(e) {
         if (!(6 <= this.aYu)) {
@@ -62,7 +57,7 @@ class SceneItemSplineMoveTask extends SplineMoveTaskBase_1.SplineMoveTaskBase {
                 for (var [, t] of this.enh) t !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(t);
             this.enh?.clear(), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this);
             const i = this.EntityHandle.Entity?.GetComponent(141);
-            if (i?.StopMove(), this.IsEnableSplineMoveSync) {
+            if (i?.StopMove(), this.IsEnableSplineMoveSync && !this.Hs0) {
                 const i = this.EntityHandle.Entity?.GetComponent(141);
                 i?.ActorComp?.IsMoveAutonomousProxy && this.lYu()
             }
@@ -77,9 +72,13 @@ class SceneItemSplineMoveTask extends SplineMoveTaskBase_1.SplineMoveTaskBase {
         t?.IsMoveAutonomousProxy && (e = t.ActorLocationProxy, t = t.ActorRotationProxy, ControllerHolder_1.ControllerHolder.SyncSplineMoveController.SendSyncSceneItemSplineMoveEnd(this.EntityHandle.CreatureDataId, this.SplineId, void 0, e, t, this.hYu))
     }
     _Yu() {
+        var e = this.EntityHandle.Entity?.GetComponent(141);
+        (this.EntityHandle.Entity?.GetComponent(1))?.IsMoveAutonomousProxy && e?.IsSplineMoving() && this.Ws0() && ControllerHolder_1.ControllerHolder.SyncSplineMoveController.SendSyncSceneItemSplineMoveRunning(this.EntityHandle.CreatureDataId, this.SplineId, this.ui1.DistanceAloneSpline, this.ui1.CurPos, this.ui1.CurRot)
+    }
+    Ws0() {
         var e, t = this.EntityHandle.Entity?.GetComponent(141),
             i = this.EntityHandle.Entity?.GetComponent(1);
-        i?.IsMoveAutonomousProxy && t?.IsSplineMoving() && this.ui1 && (t = t.GetDistanceAloneSpline(), e = i.ActorLocationProxy, i = i.ActorRotationProxy, void 0 !== this.ui1.DistanceAloneSpline && this.ui1.CurPos && this.ui1.CurRot && SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CheckSplineMoveDistanceNearlyEqual(this.ui1.DistanceAloneSpline, t) && SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CheckSplineMoveLocationNearlyEqual(this.ui1.CurPos, e) && SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CheckSplineMoveRotatorNearlyEqual(this.ui1.CurRot, i) || (this.ui1.DistanceAloneSpline = t, this.ui1.CurPos || (this.ui1.CurPos = Vector_1.Vector.Create()), this.ui1.CurPos.DeepCopy(e), this.ui1.CurRot || (this.ui1.CurRot = Rotator_1.Rotator.Create()), this.ui1.CurRot.DeepCopy(i), ControllerHolder_1.ControllerHolder.SyncSplineMoveController.SendSyncSceneItemSplineMoveRunning(this.EntityHandle.CreatureDataId, this.SplineId, this.ui1.DistanceAloneSpline, this.ui1.CurPos, this.ui1.CurRot)))
+        return !(!i || !t?.IsSplineMoving() || !this.ui1 || (t = t.GetDistanceAloneSpline(), e = i.ActorLocationProxy, i = i.ActorRotationProxy, void 0 !== this.ui1.DistanceAloneSpline && this.ui1.CurPos && this.ui1.CurRot && SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CheckSplineMoveDistanceNearlyEqual(this.ui1.DistanceAloneSpline, t) && SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CheckSplineMoveLocationNearlyEqual(this.ui1.CurPos, e) && SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.CheckSplineMoveRotatorNearlyEqual(this.ui1.CurRot, i)) || (this.ui1.DistanceAloneSpline = t, this.ui1.CurPos || (this.ui1.CurPos = Vector_1.Vector.Create()), this.ui1.CurPos.DeepCopy(e), this.ui1.CurRot || (this.ui1.CurRot = Rotator_1.Rotator.Create()), this.ui1.CurRot.DeepCopy(i), 0))
     }
     Si1() {
         EventSystem_1.EventSystem.HasWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.OnSceneItemSplineMoveBroken, this.gi1) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.EntityHandle.Entity, EventDefine_1.EEventName.OnSceneItemSplineMoveBroken, this.gi1), EventSystem_1.EventSystem.HasWithTarget(this.EntityHandle.Entity, EventDefine_1.EEventName.OnSceneItemSplineMoveStopped, this.Ci1) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.EntityHandle.Entity, EventDefine_1.EEventName.OnSceneItemSplineMoveStopped, this.Ci1)
@@ -148,6 +147,11 @@ class SceneItemSplineMoveTask extends SplineMoveTaskBase_1.SplineMoveTaskBase {
         else if (this.ci1?.PointConfigs)
             for (const e of this.ci1.PointConfigs) 1 === e.Type && e.TimeDisCurve && this.ICl.add(e.TimeDisCurve);
         return !0
+    }
+    $s0(e, t) {
+        for (const i of e) i?.Action && ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(i.Condition, void 0, t) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[SceneItemSplineMoveTask.HandleSplinePointConditionActions] 满足条件，晚一帧执行样条点条件行为组", ["EntityId", this.EntityHandle.Id], ["SplineId", this.SplineId], ["Action", i.Action], ["Context", t]), TimerSystem_1.TimerSystem.Next(() => {
+            6 <= this.aYu || ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(i.Action, t)
+        }))
     }
 }
 exports.SceneItemSplineMoveTask = SceneItemSplineMoveTask;

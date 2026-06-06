@@ -20,7 +20,7 @@ const UE = require("ue"),
     FloroRanchDefine_1 = require("../FloroRanchDefine");
 class FloroRanchMainView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.CNe = void 0, this.fs1 = void 0, this.Zmu = void 0, this.HOu = void 0, this.iPu = void 0, this.rPu = void 0, this.TDe = void 0, this.$Ou = () => {
+        super(...arguments), this.CNe = void 0, this.fs1 = void 0, this.Zmu = void 0, this.HOu = void 0, this.iPu = void 0, this.rPu = void 0, this.TDe = void 0, this.pct = !1, this.$Ou = () => {
             this.bNe()
         }, this.JSi = () => {
             this.RefreshView()
@@ -29,7 +29,10 @@ class FloroRanchMainView extends UiViewBase_1.UiViewBase {
         }, this.tfu = () => {
             UiManager_1.UiManager.OpenView("FloroRanchPermanentRewardView")
         }, this.WEu = () => {
-            UiManager_1.UiManager.OpenView("FloroRanchSkillView", !1)
+            UiManager_1.UiManager.OpenView("FloroRanchSkillView", {
+                CanSelect: !1,
+                ActivityDataType: 0
+            })
         }, this.QEu = () => {
             UiManager_1.UiManager.OpenView("FloroRanchHandBookView")
         }, this.KEu = () => {
@@ -45,13 +48,13 @@ class FloroRanchMainView extends UiViewBase_1.UiViewBase {
                     t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(FloroRanchDefine_1.floroRanchDifficultyTextId[t]),
                     s = this.CNe.GetSavedStage();
                 e.SetTextArgs(i, t, s.toString()), e.IsEscViewTriggerCallBack = !1, e.FunctionMap.set(1, () => {
-                    this.GetItem(10)?.SetUIActive(!0), FloroRanchController_1.FloroRanchController.SendFloroRanchSettleRequest(this.CNe.Id, n.Id, !0, () => {
-                        UiManager_1.UiManager.OpenView("FloroRanchDungeonSelectView"), this.GetItem(10)?.SetUIActive(!1)
-                    })
+                    this.pct || (this.pct = !0, FloroRanchController_1.FloroRanchController.SendFloroRanchAbandonArchiveRequest(this.CNe.Id, n.Id, () => {
+                        this.pct = !1, UiManager_1.UiManager.OpenView("FloroRanchDungeonSelectView")
+                    }))
                 }), e.FunctionMap.set(2, () => {
-                    this.GetItem(10)?.SetUIActive(!0), FloroRanchController_1.FloroRanchController.SendFloroRanchStartPlayRequest(this.CNe.Id, n.Id, void 0, void 0, () => {
-                        this.GetItem(10)?.SetUIActive(!1)
-                    })
+                    this.pct || (this.pct = !0, FloroRanchController_1.FloroRanchController.SendFloroRanchStartPlayRequest(this.CNe.Id, n.Id, void 0, void 0, () => {
+                        this.pct = !1
+                    }))
                 }), void ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
             } else UiManager_1.UiManager.OpenView("FloroRanchDungeonSelectView")
         }, this.AMo = () => {
@@ -107,7 +110,7 @@ class FloroRanchMainView extends UiViewBase_1.UiViewBase {
         this.fs1?.SetText(e)
     }
     OnBeforeHide() {
-        this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe), this.TDe = void 0)
+        this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe), this.TDe = void 0), this.pct = !1
     }
 }
 exports.FloroRanchMainView = FloroRanchMainView;

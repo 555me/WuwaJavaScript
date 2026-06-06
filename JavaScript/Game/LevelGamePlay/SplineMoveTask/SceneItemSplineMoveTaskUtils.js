@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 const puerts_1 = require("puerts"),
     UE = require("ue"),
     Log_1 = require("../../../Core/Common/Log"),
+    Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     CurveFloatHandle_1 = require("../../../Core/Utils/CurveFloatHandle"),
     Quat_1 = require("../../../Core/Utils/Math/Quat"),
     Rotator_1 = require("../../../Core/Utils/Math/Rotator"),
@@ -13,8 +14,8 @@ const puerts_1 = require("puerts"),
     IComponent_1 = require("../../../UniverseEditor/Interface/IComponent"),
     ModelManager_1 = require("../../Manager/ModelManager");
 class SceneItemSplineMoveTaskUtils {
-    static ParseOldConfigToSplineMoveParam(e, t, i, a, r, o, n, s) {
-        s.IsRepeat = a, s.IsCycle = r, s.IsKeepLookAt = o, s.StartTimeOffset = n, a && r ? this.SetSplineClosedLoop(e, !0) : this.SetSplineClosedLoop(e, !1);
+    static ParseOldConfigToSplineMoveParam(e, t, i, o, r, a, n, s) {
+        s.IsRepeat = o, s.IsCycle = r, s.IsKeepLookAt = a, s.StartTimeOffset = n, o && r ? this.SetSplineClosedLoop(e, !0) : this.SetSplineClosedLoop(e, !1);
         var l = [],
             v = e.GetNumberOfSplineSegments();
         for (let e = 0; e <= v; e++) l.push({
@@ -42,9 +43,9 @@ class SceneItemSplineMoveTaskUtils {
         }
     }
     static ParseProtoSplineMoveConfigToGeneralConfig(e, t, i) {
-        var a = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(e),
-            a = a ? (0, IComponent_1.getComponent)(a.ComponentsData, "SplineComponent") : void 0;
-        return a?.Option ? (this.ParseSplineDataToGeneralConfig(a.Option, i), void 0 !== t?.EAc && (i.IsLookDir = t?.EAc), void 0 !== t?.TAc && (i.IsClosedLoop = t?.TAc), void 0 !== t?.IAc && (i.MoveCount = t.IAc), i.SplineMoveRange = {
+        var o = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(e),
+            o = o ? (0, IComponent_1.getComponent)(o.ComponentsData, "SplineComponent") : void 0;
+        return o?.Option ? (this.ParseSplineDataToGeneralConfig(o.Option, i), void 0 !== t?.EAc && (i.IsLookDir = t?.EAc), void 0 !== t?.TAc && (i.IsClosedLoop = t?.TAc), void 0 !== t?.IAc && (i.MoveCount = t.IAc), i.SplineMoveRange = {
             Type: 0,
             StartIndex: t?.SAc ?? -1,
             EndIndex: t?.MAc ?? -1
@@ -64,14 +65,14 @@ class SceneItemSplineMoveTaskUtils {
                 else {
                     i.GlobalConfig = void 0, i.PointConfigs = [];
                     for (let e = 0; e < t.Points.length; e++) {
-                        var a = t.Points[e];
-                        a.IntervalTimePathConfig ? i.PointConfigs.push({
+                        var o = t.Points[e];
+                        o.IntervalTimePathConfig ? i.PointConfigs.push({
                             Type: 1,
-                            Time: a.IntervalTimePathConfig.TotalTime,
-                            TimeDisCurve: a.IntervalTimePathConfig.TimePathCurve
-                        }) : a.KeepSpeed ? i.PointConfigs.push({
+                            Time: o.IntervalTimePathConfig.TotalTime,
+                            TimeDisCurve: o.IntervalTimePathConfig.TimePathCurve
+                        }) : o.KeepSpeed ? i.PointConfigs.push({
                             Type: 0,
-                            Speed: a.KeepSpeed
+                            Speed: o.KeepSpeed
                         }) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[ParseSplineDataToSceneItemSplineMoveConfig] 样条中包含错误配置的点", ["PointIndex", e])
                     }
                 }
@@ -99,52 +100,52 @@ class SceneItemSplineMoveTaskUtils {
         }
         return !0
     }
-    static ParseGeneralConfigAndRuntimeDataToSplineMoveParam(e, t, i, a, r) {
+    static ParseGeneralConfigAndRuntimeDataToSplineMoveParam(e, t, i, o, r) {
         if (!e?.IsValid()) return !1;
         r.IsRepeat = t.MoveCount < 0 || 1 < t.MoveCount, r.IsCycle = t.IsClosedLoop, r.StartTimeOffset = 0, r.IsKeepLookAt = t.IsLookDir, (t.MoveCount < 0 || 1 < t.MoveCount) && t.IsClosedLoop ? this.SetSplineClosedLoop(e, !0) : this.SetSplineClosedLoop(e, !1);
-        var o = this.N51(t.SplineMoveRange, e);
-        if (r.StartDis = o.StartDis, r.EndDis = o.EndDis, t.GlobalConfig) {
-            const n = this.V51(e, t.GlobalConfig, a, r);
+        var a = this.N51(t.SplineMoveRange, e);
+        if (r.StartDis = a.StartDis, r.EndDis = a.EndDis, t.GlobalConfig) {
+            const n = this.V51(e, t.GlobalConfig, o, r);
             if (!n) return !1
         }
         if (t.PointConfigs) {
-            const n = this.F51(e, t.PointConfigs, a, r);
+            const n = this.F51(e, t.PointConfigs, o, r);
             if (!n) return !1
         }
         const n = this.j51(e, i, r);
         return !!n
     }
-    static V51(i, a, r, o) {
+    static V51(i, o, r, a) {
         var n = i.GetNumberOfSplinePoints(),
             s = i.GetSplineLength(),
             l = i.IsClosedLoop();
-        if (0 === a.Type) return o.TimeSec = Math.abs(s / a.Speed), !0;
-        if (1 !== a.Type) return !1;
+        if (0 === o.Type) return a.TimeSec = Math.abs(s / o.Speed), !0;
+        if (1 !== o.Type) return !1;
         {
-            let e = a.Time;
-            r = r?.get(a.TimeDisCurve ?? "");
+            let e = o.Time;
+            r = r?.get(o.TimeDisCurve ?? "");
             let t = r;
-            return l && (i = (l = s - (a = i.GetDistanceAlongSplineAtSplinePoint(n - 1))) / (a / e), e += i, r) && i && ((n = new CurveFloatHandle_1.CurveFloatHandle(r)).MapRangeClampedTimeAndValue([0, e / (e - i)], [0, 1], [0, s / (s - l)], [0, 1]), n.AddKey(1, 1, 1), t = n.ToUeCurveFloat()), o.TimeSec = e, o.TimeDisCurve = t, !0
+            return l && (i = (l = s - (o = i.GetDistanceAlongSplineAtSplinePoint(n - 1))) / (o / e), e += i, r) && i && ((n = new CurveFloatHandle_1.CurveFloatHandle(r)).MapRangeClampedTimeAndValue([0, e / (e - i)], [0, 1], [0, s / (s - l)], [0, 1]), n.AddKey(1, 1, 1), t = n.ToUeCurveFloat()), a.TimeSec = e, a.TimeDisCurve = t, !0
         }
     }
-    static F51(r, o, n, e) {
+    static F51(r, a, n, e) {
         var s = r.GetNumberOfSplinePoints(),
             l = r.GetNumberOfSplineSegments(),
             t = r.GetSplineLength(),
             v = r.IsClosedLoop(),
             u = new CurveFloatHandle_1.CurveFloatHandle;
         let p = 0;
-        for (let a = 0; a <= l; a++) {
+        for (let o = 0; o <= l; o++) {
             let e = void 0;
-            e = a === s && v ? o[a] ?? {
+            e = o === s && v ? a[o] ?? {
                 Type: 1,
                 Time: p,
                 TimeDisCurve: void 0
-            } : o[a];
-            var _ = r.GetDistanceAlongSplineAtSplinePoint(a),
+            } : a[o];
+            var _ = r.GetDistanceAlongSplineAtSplinePoint(o),
                 c = e?.WaitTime ?? 0;
             let t = 0;
-            if (a < l && (d = r.GetDistanceAlongSplineAtSplinePoint(a + 1), t = d - _), !e || !t && !c) {
+            if (o < l && (d = r.GetDistanceAlongSplineAtSplinePoint(o + 1), t = d - _), !e || !t && !c) {
                 u.AddKey(p, _, 1);
                 break
             }
@@ -168,20 +169,20 @@ class SceneItemSplineMoveTaskUtils {
         }
         return u.MapRangeClampedTimeAndValue([0, p], [0, 1], [0, t], [0, 1]), e.TimeSec = p, e.TimeDisCurve = u.ToUeCurveFloat(), !0
     }
-    static j51(i, a, r) {
-        a = a.DistanceAloneSpline;
-        if (a && 0 < a) {
-            var o, n, i = i.GetSplineLength();
+    static j51(i, o, r) {
+        o = o.DistanceAloneSpline;
+        if (o && 0 < o) {
+            var a, n, i = i.GetSplineLength();
             let e = r.StartDis / i,
-                t = a / i;
-            r.TimeDisCurve && (a = (0, puerts_1.$ref)(void 0), i = UE.KuroSceneItemMoveComponent.FindTimeByValueIn01Curve(r.TimeDisCurve, e, a), o = (0, puerts_1.$ref)(void 0), n = UE.KuroSceneItemMoveComponent.FindTimeByValueIn01Curve(r.TimeDisCurve, t, o), i) && n && (e = (0, puerts_1.$unref)(o), t = (0, puerts_1.$unref)(a)), r.StartTimeOffset = MathUtils_1.MathUtils.Clamp((t - e) * r.TimeSec, 0, r.TimeSec)
+                t = o / i;
+            r.TimeDisCurve && (o = (0, puerts_1.$ref)(void 0), i = UE.KuroSceneItemMoveComponent.FindTimeByValueIn01Curve(r.TimeDisCurve, e, o), a = (0, puerts_1.$ref)(void 0), n = UE.KuroSceneItemMoveComponent.FindTimeByValueIn01Curve(r.TimeDisCurve, t, a), i) && n && (e = (0, puerts_1.$unref)(a), t = (0, puerts_1.$unref)(o)), r.StartTimeOffset = MathUtils_1.MathUtils.Clamp((t - e) * r.TimeSec, 0, r.TimeSec)
         }
         return !0
     }
     static SetSplineClosedLoop(e, t) {
-        var i, a, r, o, n = e.GetNumberOfSplinePoints(),
+        var i, o, r, a, n = e.GetNumberOfSplinePoints(),
             s = e.IsClosedLoop();
-        !s && t ? (n = n - 1, a = e.D_GetLocationAtSplinePoint(0, 0), r = e.D_GetLeaveTangentAtSplinePoint(n, 0), i = e.D_GetLeaveTangentAtSplinePoint(0, 0), a = a.op_Subtraction(r).GetSafeNormal(MathUtils_1.MathUtils.SmallNumber), r = e.D_GetArriveTangentAtSplinePoint(n, 0), o = a, e.SetClosedLoop(!0), e.D_SetTangentsAtSplinePoint(0, a, i, 0), e.D_SetTangentsAtSplinePoint(n, r, o, 0)) : s && !t && e.SetClosedLoop(!1)
+        !s && t ? (n = n - 1, o = e.D_GetLocationAtSplinePoint(0, 0), r = e.D_GetLeaveTangentAtSplinePoint(n, 0), i = e.D_GetLeaveTangentAtSplinePoint(0, 0), o = o.op_Subtraction(r).GetSafeNormal(MathUtils_1.MathUtils.SmallNumber), r = e.D_GetArriveTangentAtSplinePoint(n, 0), a = o, e.SetClosedLoop(!0), e.D_SetTangentsAtSplinePoint(0, o, i, 0), e.D_SetTangentsAtSplinePoint(n, r, a, 0)) : s && !t && e.SetClosedLoop(!1)
     }
     static N51(e, t) {
         var i = {
@@ -191,12 +192,12 @@ class SceneItemSplineMoveTaskUtils {
         };
         switch (e?.Type) {
             case 0:
-                var a = t.GetNumberOfSplinePoints();
-                i.StartDis = e.StartIndex < 0 ? -1 : t.GetDistanceAlongSplineAtSplinePoint(MathUtils_1.MathUtils.Clamp(e.StartIndex, 0, a)), i.EndDis = e.EndIndex < 0 ? -1 : t.GetDistanceAlongSplineAtSplinePoint(MathUtils_1.MathUtils.Clamp(e.EndIndex, 0, a));
+                var o = t.GetNumberOfSplinePoints();
+                i.StartDis = e.StartIndex < 0 ? -1 : t.GetDistanceAlongSplineAtSplinePoint(MathUtils_1.MathUtils.Clamp(e.StartIndex, 0, o)), i.EndDis = e.EndIndex < 0 ? -1 : t.GetDistanceAlongSplineAtSplinePoint(MathUtils_1.MathUtils.Clamp(e.EndIndex, 0, o));
                 break;
             case 1:
-                a = t.GetSplineLength();
-                i.StartDis = e.StartDis < 0 ? -1 : MathUtils_1.MathUtils.Clamp(e.StartDis, 0, a), i.EndDis = e.EndDis < 0 ? -1 : MathUtils_1.MathUtils.Clamp(e.EndDis, 0, a);
+                o = t.GetSplineLength();
+                i.StartDis = e.StartDis < 0 ? -1 : MathUtils_1.MathUtils.Clamp(e.StartDis, 0, o), i.EndDis = e.EndDis < 0 ? -1 : MathUtils_1.MathUtils.Clamp(e.EndDis, 0, o);
                 break;
             default:
                 i.StartDis = -1, i.EndDis = -1
@@ -216,6 +217,22 @@ class SceneItemSplineMoveTaskUtils {
     }
     static CheckSplineMoveQuatNearlyEqual(e, t, i = MathUtils_1.MathUtils.SmallNumber) {
         return e.ToUeQuat().AngularDistance(t.ToUeQuat()) <= i
+    }
+    static ParseNewMoveWithSplineActionToGeneralConfig(e, t) {
+        var i = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(e.SplineEntityId),
+            i = i ? (0, IComponent_1.getComponent)(i.ComponentsData, "SplineComponent") : void 0;
+        if (!i?.Option) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemSplineMoveTaskUtils.ParseNewMoveWithSplineActionToGeneralConfig] 找不到新样条配置", ["SplineEntityId", e.SplineEntityId]), !1;
+        this.ParseSplineDataToGeneralConfig(i.Option, t);
+        i = e.MoveTarget;
+        return void 0 !== i.IsLookDir && (t.IsLookDir = i.IsLookDir), t.SplineMoveRange = {
+            Type: 0,
+            StartIndex: e.StartPointIndex ?? -1,
+            EndIndex: e.EndPointIndex ?? -1
+        }, !0
+    }
+    static ParseGeneralConfigToProtoConfig(e) {
+        var t = Protocol_1.Aki.Protocol.vAc.create();
+        return t.EAc = e.IsLookDir, t.TAc = e.IsClosedLoop, t.IAc = e.MoveCount, 0 === e.SplineMoveRange?.Type && (t.SAc = e.SplineMoveRange.StartIndex, t.MAc = e.SplineMoveRange.EndIndex), t
     }
 }(exports.SceneItemSplineMoveTaskUtils = SceneItemSplineMoveTaskUtils).tMn = Quat_1.Quat.Create(), SceneItemSplineMoveTaskUtils.k6r = Quat_1.Quat.Create();
 //# sourceMappingURL=SceneItemSplineMoveTaskUtils.js.map

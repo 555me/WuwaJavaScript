@@ -18,7 +18,7 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     displaySkillTypes = [11, 2, 3, 6];
 class WheelTowerModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.yof = -1, this.Sof = void 0, this.Mof = -1, this.EndlessMode = !1, this.SelectedRound = -1, this.SelectedBuff = -1, this.SelectedBossId = -1, this.SelectedRoleList = [], this.SelectedEnergyInfo = void 0, this.TmpSelectedRoleMap = new Map, this.F0f = new Map, this.D1C = new Map, this.BlockEndlessUnlockTips = !0, this.VJf = !1, this.CachedRoundInProgress = -1, this.IsTimeStopBanned = !1, this.Tof = new Map, this.bof = new Map, this.bXg = new Set, this.TmpSelectRoleId = 0
+        super(...arguments), this.yof = -1, this.Sof = void 0, this.Mof = -1, this.EndlessMode = !1, this.SelectedRound = -1, this.SelectedBuff = -1, this.SelectedBossId = -1, this.SelectedRoleList = [], this.SelectedEnergyInfo = void 0, this.TmpSelectedRoleMap = new Map, this.F0f = new Map, this.V_C = new Map, this.BlockEndlessUnlockTips = !0, this.VJf = !1, this.CachedRoundInProgress = -1, this.IsTimeStopBanned = !1, this.Tof = new Map, this.bof = new Map, this.bXg = new Set, this.TmpSelectRoleId = 0
     }
     OnInit() {
         return this.$Nr(), !0
@@ -161,13 +161,13 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
             let e = 0,
                 t = 100;
             u === s && f === n?.UJ_ && (t = o);
-            c = u === i.Xif && f === i.UJ_;
-            if (c && (e = this.GetBossHpPercentage(i), t = MathUtils_1.MathUtils.GetRoundToNDecimalPlaces(100 - e, 2)), h.push({
+            var d = u === i.Xif && f === i.UJ_;
+            if (d && (e = this.GetBossHpPercentage(i), t = MathUtils_1.MathUtils.GetRoundToNDecimalPlaces(100 - e, 2)), c.IsShowInView && h.push({
                     WaveConfigId: u,
                     Round: f,
                     HpPercentage: e,
                     LoseHpPercentage: t
-                }), c) break; - 1 !== l && u === l ? (u = a, f++) : u++
+                }), d) break; - 1 !== l && u === l ? (u = a, f++) : u++
         }
         return h
     }
@@ -200,7 +200,7 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
         const r = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(t);
         var i = r.Round,
             n = [];
-        for (const r of ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigListByLevelId(e)) r.Round === i && n.push(r.Id);
+        for (const r of ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigListByLevelId(e)) r.Round === i && r.IsShowInView && n.push(r.Id);
         return n
     }
     GetRoundSelectBuffList(e) {
@@ -357,11 +357,11 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
     }
     GetScoreLevelList() {
         var e = this.GetCurrentLevelRecord().gG_,
-            t = this.D1C.get(e);
+            t = this.V_C.get(e);
         if (t) return t;
         var r, i, n = [];
         for ([r, i] of ConfigManager_1.ConfigManager.WheelTowerConfig.GetLevelConfigById(e).ScoreLevelRule) 0 !== r && n.push(new WheelTowerScoreLevelTargetItem_1.WheelTowerScoreLevelTargetData(r, i));
-        return this.D1C.set(e, n), n
+        return this.V_C.set(e, n), n
     }
     CheckInInstanceDungeon() {
         var e;

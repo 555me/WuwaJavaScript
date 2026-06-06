@@ -47,7 +47,7 @@ class InstanceDetectItem extends UiPanelBase_1.UiPanelBase {
         return e.GetOwner()
     }
     Update(e, t) {
-        if (this.Data = e, !this.NkC(e)) {
+        if (this.Data = e, !this.a3C(e)) {
             this.XD_(e.InstanceGirdId);
             var s = ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.GetInstanceItemLockStateGetter(e.InstanceGirdId);
             let t = this.qai,
@@ -55,7 +55,7 @@ class InstanceDetectItem extends UiPanelBase_1.UiPanelBase {
             this.qai.SetUiActive(!s), this.Gai.SetUiActive(!s), this.Nai.SetUiActive(s), this.Oai.SetUiActive(s), s && (i = this.Oai, t = this.Nai), e.InstanceSeriesTitle ? (i.SetUiActive(!1), t.SetUiActive(!0), t.CurrentData = e, t.BindCanShowRedDot(this.c_l), t && this.YD_(t, e.InstanceGirdId), this.N3_ && (t.IconRightPath = this.N3_(e.InstanceGirdId)), e.IsOnlyOneGrid ? (t.BindClickCallbackOnlyOneGrid(this.Fai), t.Update(e.InstanceGirdId, e.IsSelect, !0)) : (t.BindClickCallback(this.kai), t.Update(e.InstanceSeriesTitle, e.IsSelect))) : (t.SetUiActive(!1), i.SetUiActive(!0), i.BindClickCallback(this.Fai), i.BindCanExecuteChange(this.Vai), i.Update(e.InstanceGirdId, e.IsSelect, e.IsShow))
         }
     }
-    NkC(t) {
+    a3C(t) {
         var i;
         return 0 !== t.ExtraType && (1 === t.ExtraType && (this.qai.SetUiActive(!1), this.Gai.SetUiActive(!1), this.Nai.SetUiActive(!1), this.Oai.SetUiActive(!1), i = this.GetText(4), LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.ExtraText), i.SetUIActive(!0)), !0)
     }

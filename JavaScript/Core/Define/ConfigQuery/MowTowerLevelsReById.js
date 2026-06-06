@@ -6,7 +6,7 @@ const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
     Stats_1 = require("../../Common/Stats"),
     ConfigCommon_1 = require("../../Config/ConfigCommon"),
     MowTowerLevelsRe_1 = require("../Config/MowTowerLevelsRe"),
-    DB = "db_activity.db",
+    DB = "db_mowtower.db",
     FILE = "g.割草爬塔活动.xlsx",
     TABLE = "MowTowerLevelsRe",
     COMMAND = "select BinData from `MowTowerLevelsRe` where Id=?",
@@ -28,18 +28,18 @@ exports.configMowTowerLevelsReById = {
     GetConfig: (o, e = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
         var n = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${o})`),
-            i = (n?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
-        if (i) {
+            t = (n?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
+        if (t) {
             if (e) {
-                var t = KEY_PREFIX + `#${o})`;
-                const C = ConfigCommon_1.ConfigCommon.GetConfig(t);
+                var i = KEY_PREFIX + `#${o})`;
+                const C = ConfigCommon_1.ConfigCommon.GetConfig(i);
                 if (C) return n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
             }
-            if (i = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", o])) {
-                t = void 0;
-                if ([i, t] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", o]), i) {
-                    const C = MowTowerLevelsRe_1.MowTowerLevelsRe.getRootAsMowTowerLevelsRe(new byte_buffer_1.ByteBuffer(new Uint8Array(t.buffer)));
-                    return e && (i = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(i, C)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
+            if (t = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", o])) {
+                i = void 0;
+                if ([t, i] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", o]), t) {
+                    const C = MowTowerLevelsRe_1.MowTowerLevelsRe.getRootAsMowTowerLevelsRe(new byte_buffer_1.ByteBuffer(new Uint8Array(i.buffer)));
+                    return e && (t = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(t, C)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

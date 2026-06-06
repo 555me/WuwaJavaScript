@@ -7,9 +7,9 @@ const UE = require("ue"),
     SHOW_LIGHT_VALUE = .5;
 class HeadIconEnergyBarDaniya extends HeadIconEnergyBarBase_1.HeadIconEnergyBarBase {
     constructor() {
-        super(...arguments), this._ii = 0, this.hgC = (s, e) => {
+        super(...arguments), this._ii = 0, this.x0C = (s, e) => {
             this._ii = e ? 0 : 1, this.GetItem(0).SetUIActive(e), this.GetItem(5).SetUIActive(!e), this.Gdl(!0)
-        }, this.KgC = !0, this.egC = !1
+        }, this.ppC = !0, this.R0C = !1
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -26,9 +26,9 @@ class HeadIconEnergyBarDaniya extends HeadIconEnergyBarBase_1.HeadIconEnergyBarB
         ]
     }
     OnStart() {
-        super.OnStart(), this.ListenForTagAddOrRemoveChanged(-667955792, this.hgC);
+        super.OnStart(), this.ListenForTagAddOrRemoveChanged(-667955792, this.x0C);
         var s = this.TagComponent?.HasTag(-667955792) ?? !1;
-        this.hgC(0, s)
+        this.x0C(0, s)
     }
     OnBeforeShow() {
         super.OnBeforeShow(), this.Gdl(!0)
@@ -37,10 +37,10 @@ class HeadIconEnergyBarDaniya extends HeadIconEnergyBarBase_1.HeadIconEnergyBarB
         this.Gdl()
     }
     Gdl(s = !1) {
-        var e = this.KgC ? this.PercentMachine.GetTargetPercent() : this.PercentMachine.GetCurPercent(),
+        var e = this.ppC ? this.PercentMachine.GetTargetPercent() : this.PercentMachine.GetCurPercent(),
             t = 0 === this._ii ? 2 : 7,
             t = (this.GetSprite(t).SetFillAmount(e), e > SHOW_LIGHT_VALUE);
-        this.egC === t && !s || (this.egC = t, s = 0 === this._ii ? 3 : 8, this.GetItem(s).SetUIActive(t)), t && (s = 0 === this._ii ? 4 : 9, this.GetSprite(s).SetFillAmount(e))
+        this.R0C === t && !s || (this.R0C = t, s = 0 === this._ii ? 3 : 8, this.GetItem(s).SetUIActive(t)), t && (s = 0 === this._ii ? 4 : 9, this.GetSprite(s).SetFillAmount(e))
     }
 }
 exports.HeadIconEnergyBarDaniya = HeadIconEnergyBarDaniya;

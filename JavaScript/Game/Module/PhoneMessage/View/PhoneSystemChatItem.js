@@ -40,11 +40,11 @@ class SelfChatGridData {
 exports.SelfChatGridData = SelfChatGridData;
 class PhoneMsgSelfChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     constructor() {
-        super(...arguments), this.PhoneMsgChatData = void 0, this.LevelSequencePlayer = void 0, this.qup = void 0, this.Oup = void 0, this.dWf = [], this.mWf = [], this.l1f = void 0, this.h1f = void 0, this.cng = 0, this.dng = 0, this.mng = 0, this.fng = 0, this.Fup = !0, this.OnOptionItemClickDelegate = void 0, this.RefreshChatDialogShow = t => {
-            this.Nup(t)
+        super(...arguments), this.PhoneMsgChatData = void 0, this.LevelSequencePlayer = void 0, this.$Tp = void 0, this.WTp = void 0, this.dWf = [], this.mWf = [], this.l1f = void 0, this.h1f = void 0, this.cng = 0, this.dng = 0, this.mng = 0, this.fng = 0, this.QTp = !0, this.OnOptionItemClickDelegate = void 0, this.RefreshChatDialogShow = t => {
+            this.XTp(t)
         }, this.RefreshChatDialogShowAfterChange = () => {
-            this.Nup(!1)
-        }, this.uCp = "", this.ETg = () => {
+            this.XTp(!1)
+        }, this.jVp = "", this.ETg = () => {
             var t = ModelManager_1.ModelManager.FunctionModel.GetPlayerName();
             t && (this.PhoneMsgChatData.SpeakerName = t, this.GetText(2).SetText(t), this.GetText(11)?.SetText(t))
         }, this.fWf = () => {
@@ -56,7 +56,7 @@ class PhoneMsgSelfChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
         }, this.gWf = t => {
             this.OnOptionItemClickDelegate?.(this.GridIndex, t)
         }, this.Wpu = (t, e) => {
-            this.Oup && "Sequence_bubble_In" === e && this.Fup && (this.Fup = !1, this.Oup.PlayLevelSequenceByName("Start"))
+            this.WTp && "Sequence_bubble_In" === e && this.QTp && (this.QTp = !1, this.WTp.PlayLevelSequenceByName("Start"))
         }, this.Ylf = () => {
             var t = this.PhoneMsgChatData?.ContentNum ?? 0;
             t <= 0 || ControllerHolder_1.ControllerHolder.PhoneMsgController.OpenAttachmentImgView(t)
@@ -101,20 +101,20 @@ class PhoneMsgSelfChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
     OnBeforeDestroy() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this.RefreshChatDialogShowAfterChange), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnNameChange, this.ETg)
     }
-    async Nup(t) {
+    async XTp(t) {
         var e, i = ModelManager_1.ModelManager.PhoneMsgModel.CurrentUsingChatDialogId,
             i = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatDialogConfig(i);
-        i && (e = i.BgPath, this.SetSpriteByPath(e, this.GetSprite(10), !1), this.GetText(4).SetColor(UE.Color.FromHex(i.TextColor)), await this.Gup(i.SpineItemPath), this.GetText(2).SetUIActive(ModelManager_1.ModelManager.PhoneMsgModel.IsUsingDefaultChatBg), this.GetText(11)?.SetUIActive(!ModelManager_1.ModelManager.PhoneMsgModel.IsUsingDefaultChatBg), !t) && this.GetItem(21).IsUIActiveSelf() && this.Oup && this.Oup.PlayLevelSequenceByName("Idle")
+        i && (e = i.BgPath, this.SetSpriteByPath(e, this.GetSprite(10), !1), this.GetText(4).SetColor(UE.Color.FromHex(i.TextColor)), await this.KTp(i.SpineItemPath), this.GetText(2).SetUIActive(ModelManager_1.ModelManager.PhoneMsgModel.IsUsingDefaultChatBg), this.GetText(11)?.SetUIActive(!ModelManager_1.ModelManager.PhoneMsgModel.IsUsingDefaultChatBg), !t) && this.GetItem(21).IsUIActiveSelf() && this.WTp && this.WTp.PlayLevelSequenceByName("Idle")
     }
     Refresh(t, e = !1) {
-        this.PhoneMsgChatData = t, this.Fup = !0, this.UpdateOptionData(), this.RefreshDisplayItem(), this.ResetTextOptionAnimItem(), this.ResetEmojiOptionAnimItem(), this.RefreshTimeText(), this.RefreshSpeakerInfo(), this.RefreshChatContent(), this.RefreshChatDialogShow(e)
+        this.PhoneMsgChatData = t, this.QTp = !0, this.UpdateOptionData(), this.RefreshDisplayItem(), this.ResetTextOptionAnimItem(), this.ResetEmojiOptionAnimItem(), this.RefreshTimeText(), this.RefreshSpeakerInfo(), this.RefreshChatContent(), this.RefreshChatDialogShow(e)
     }
-    async Gup(t) {
+    async KTp(t) {
         var e = this.GetItem(21);
-        e.SetUIActive(!1), t ? (e.SetUIActive(!0), this.uCp !== t && (this.uCp = t, this.cCp(), this.qup = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(t, e), t = this.qup.K2_GetComponentsByClass(UE.UIItem.StaticClass())) && 0 < t.Num() && (e = t.Get(0), this.Oup = new LevelSequencePlayer_1.LevelSequencePlayer(e))) : this.uCp = ""
+        e.SetUIActive(!1), t ? (e.SetUIActive(!0), this.jVp !== t && (this.jVp = t, this.$Vp(), this.$Tp = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(t, e), t = this.$Tp.K2_GetComponentsByClass(UE.UIItem.StaticClass())) && 0 < t.Num() && (e = t.Get(0), this.WTp = new LevelSequencePlayer_1.LevelSequencePlayer(e))) : this.jVp = ""
     }
-    cCp() {
-        this.qup && (this.qup.K2_DestroyActor(), this.qup = void 0)
+    $Vp() {
+        this.$Tp && (this.$Tp.K2_DestroyActor(), this.$Tp = void 0)
     }
     UpdateOptionData() {
         var t = this.PhoneMsgChatData.TalkItem.Options;
@@ -230,7 +230,7 @@ class PhoneMsgOtherChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstrac
         super(...arguments), this.PhoneMsgChatData = void 0, this.LevelSequencePlayer = void 0, this.Ylf = () => {
             var t = this.PhoneMsgChatData?.ContentNum ?? 0;
             t <= 0 || ControllerHolder_1.ControllerHolder.PhoneMsgController.OpenAttachmentImgView(t)
-        }, this.eGC = () => {
+        }, this.v5C = () => {
             this.GetText(2).SetUIActive(ModelManager_1.ModelManager.PhoneMsgModel.IsUsingDefaultChatBg), this.GetText(11).SetUIActive(!ModelManager_1.ModelManager.PhoneMsgModel.IsUsingDefaultChatBg)
         }
     }
@@ -257,10 +257,10 @@ class PhoneMsgOtherChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstrac
         var t = this.GetText(4),
             e = this.GetText(2),
             i = this.GetText(11);
-        t.bGameRichText = !0, t.richText = !0, e.bGameRichText = !0, e.richText = !0, i.bGameRichText = !0, i.richText = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this.eGC)
+        t.bGameRichText = !0, t.richText = !0, e.bGameRichText = !0, e.richText = !0, i.bGameRichText = !0, i.richText = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this.v5C)
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this.eGC)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhoneMsgChatShowChange, this.v5C)
     }
     Refresh(t) {
         this.PhoneMsgChatData = t, this.RefreshDisplayItem(), this.RefreshTimeText(), this.RefreshSpeakerInfo(), this.RefreshChatContent()
@@ -285,7 +285,7 @@ class PhoneMsgOtherChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstrac
         this.GetText(0).SetUIActive(!1)
     }
     RefreshSpeakerInfo() {
-        this.GetText(2).SetText(this.PhoneMsgChatData.SpeakerName), this.GetText(11).SetText(this.PhoneMsgChatData.SpeakerName), this.eGC();
+        this.GetText(2).SetText(this.PhoneMsgChatData.SpeakerName), this.GetText(11).SetText(this.PhoneMsgChatData.SpeakerName), this.v5C();
         var t = this.GetTexture(1),
             e = this.PhoneMsgChatData.SpeakerIcon;
         e ? (e = ModelManager_1.ModelManager.PersonalModel.GetPlayerHeadData(e, !1), this.SetTextureShowUntilLoaded(e.GetRoleHeadIconCircle(), t)) : (e = this.PhoneMsgChatData.SpeakerHeadIconPath, StringUtils_1.StringUtils.IsEmpty(e) ? t.SetUIActive(!1) : this.SetTextureShowUntilLoaded(e, t))

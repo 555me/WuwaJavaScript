@@ -14,9 +14,9 @@ const UE = require("ue"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 class BossPilingTopItem extends BattleVisibleChildView_1.BattleVisibleChildView {
     constructor() {
-        super(...arguments), this.SPe = void 0, this.CZC = 0, this.pZC = 1, this.ParentLogic = void 0, this.vZC = !1, this.FWe = () => {
-            this.vZC = !1, this.CZC = 0, this.dSe(), this.dZt()
-        }, this.X7C = () => {
+        super(...arguments), this.SPe = void 0, this.Aap = 0, this.Uap = 1, this.ParentLogic = void 0, this.Dap = !1, this.FWe = () => {
+            this.Dap = !1, this.Aap = 0, this.dSe(), this.dZt()
+        }, this.HKC = () => {
             var e = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon;
             e && ModelManager_1.ModelManager.BossPilingModel.CheckIsBossPiling() && ([e] = ModelManager_1.ModelManager.BossPilingModel.GetLevelIdAndHalfByInstId(e.Id), e = {
                 LevelId: e,
@@ -29,41 +29,41 @@ class BossPilingTopItem extends BattleVisibleChildView_1.BattleVisibleChildView 
             [0, UE.UIButtonComponent],
             [1, UE.UIItem]
         ], this.BtnBindInfo = [
-            [0, this.X7C]
+            [0, this.HKC]
         ]
     }
     OnStart() {
-        super.OnStart(), this.InitChildType(43), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.yZC()
+        super.OnStart(), this.InitChildType(44), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.xap()
     }
     OnBeforeDestroy() {
         BattleUiControl_1.BattleUiControl.OffsetMissionAnchor(-1), this.SPe.Clear(), this.SPe = void 0, this.dSe(), super.OnBeforeDestroy()
     }
     ShowBattleVisibleChildView(e = !1) {
-        this.vZC || super.ShowBattleVisibleChildView(e)
+        this.Dap || super.ShowBattleVisibleChildView(e)
     }
     async OnShowAsyncImplementImplement() {
         let e = !0;
         var t = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon,
             t = (t && ([, e] = ModelManager_1.ModelManager.BossPilingModel.GetLevelIdAndHalfByInstId(t.Id)), CommonParamById_1.configCommonParamById.GetFloatConfig(e ? "OffsetMissionUiOnBossPiling" : "OffsetMissionUiOnBossPiling2"));
-        BattleUiControl_1.BattleUiControl.OffsetMissionAnchor(t), 0 === this.CZC && (this.CZC = 1, await this.SPe.PlaySequenceAsync("Start", new CustomPromise_1.CustomPromise))
+        BattleUiControl_1.BattleUiControl.OffsetMissionAnchor(t), 0 === this.Aap && (this.Aap = 1, await this.SPe.PlaySequenceAsync("Start", new CustomPromise_1.CustomPromise))
     }
     async OnHideAsyncImplementImplement() {
-        0 !== this.pZC && !this.ParentLogic?.WaitToDestroy || (this.pZC = 1, await this.SPe?.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise))
+        0 !== this.Uap && !this.ParentLogic?.WaitToDestroy || (this.Uap = 1, await this.SPe?.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise))
     }
-    yZC() {
-        this.vZC || (ModelManager_1.ModelManager.GameModeModel.Loading ? (this.vZC = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe)) : this.dZt())
+    xap() {
+        this.Dap || (ModelManager_1.ModelManager.GameModeModel.Loading ? (this.Dap = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe)) : this.dZt())
     }
     dSe() {
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe)
     }
     dZt() {
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(0, 43, !0), this.ShowBattleVisibleChildView()
+        ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(0, 44, !0), this.ShowBattleVisibleChildView()
     }
     StartShow() {
-        this.RootItem?.bIsUIActive || (this.CZC = 0), this.yZC()
+        this.RootItem?.bIsUIActive || (this.Aap = 0), this.xap()
     }
     EndShow() {
-        this.pZC = 0, this.SetVisible(0, !1)
+        this.Uap = 0, this.SetVisible(0, !1)
     }
 }
 exports.BossPilingTopItem = BossPilingTopItem;

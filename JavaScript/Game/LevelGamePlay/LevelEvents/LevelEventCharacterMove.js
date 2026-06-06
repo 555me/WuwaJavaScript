@@ -24,12 +24,12 @@ class LevelEventCharacterMove extends LevelGeneralBase_1.LevelEventBase {
     }
     ExecuteInGm(e, t, r) {
         if (e) {
-            var i = e;
-            switch (this.zLe = Vector_1.Vector.Create(i.Pos.X ?? 0, i.Pos.Y ?? 0, i.Pos.Z ?? 0), i.Target.Type) {
+            var a = e;
+            switch (this.zLe = Vector_1.Vector.Create(a.Pos.X ?? 0, a.Pos.Y ?? 0, a.Pos.Z ?? 0), a.Target.Type) {
                 case "Player":
                     break;
                 case "Target":
-                    this.$Le = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(i.Target.EntityId);
+                    this.$Le = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(a.Target.EntityId);
                     break;
                 case "Triggered":
                     if (!(t instanceof LevelGeneralContextDefine_1.TriggerContext && t.OtherEntityId)) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventCharacterMove] context数据异常"), void this.FinishExecute(!1);
@@ -43,26 +43,26 @@ class LevelEventCharacterMove extends LevelGeneralBase_1.LevelEventBase {
     }
     ExecuteNew(e, t, r) {
         if (e) {
-            var i = e,
-                e = (this.zLe = Vector_1.Vector.Create(i.Pos.X ?? 0, i.Pos.Y ?? 0, i.Pos.Z ?? 0), {
+            var a = e,
+                e = (this.zLe = Vector_1.Vector.Create(a.Pos.X ?? 0, a.Pos.Y ?? 0, a.Pos.Z ?? 0), {
                     Index: 0,
                     Position: this.zLe
                 });
             switch (this.JLe = {
                     Points: [e],
-                    Navigation: i.MoveType === IAction_1.ECharacterMoveToPointType.Walk,
+                    Navigation: a.MoveType === IAction_1.ECharacterMoveToPointType.Walk,
                     IsFly: !1,
                     DebugMode: !0,
                     Loop: !1,
                     Callback: this.IsAsync ? void 0 : this.ZLe,
                     ReturnFalseWhenNavigationFailed: !1,
                     ReturnTimeoutFailed: MAX_EXCUTE_TIME_SEC
-                }, i.Target.Type) {
+                }, a.Target.Type) {
                 case "Player":
                     if (this.tDe()) break;
                     return void this.FinishExecute(!1);
                 case "Target":
-                    if (this.$Le = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(i.Target.EntityId), this.iDe()) break;
+                    if (this.$Le = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(a.Target.EntityId), this.iDe()) break;
                     return void this.FinishExecute(!1);
                 case "Triggered":
                     if (this.oDe(t)) break;
@@ -76,39 +76,39 @@ class LevelEventCharacterMove extends LevelGeneralBase_1.LevelEventBase {
     tDe() {
         if (this.YLe = !0, this.$Le = ModelManager_1.ModelManager.CharacterModel?.GetHandleByEntity(Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()), !this.$Le?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventCharacterMove] 找不到玩家目标"), !1;
         var e = this.$Le.Entity.GetComponent(191);
-        if (e.IsMovingToLocation() && e.MoveToLocationEnd(1), LevelEventCharacterMove.rDe(!1), this.IsAsync) {
+        if (e.IsMovingToLocation() && e.StopMoveWithCallback(1, "LevelEventCharacterMove.HandleMovePlayer"), LevelEventCharacterMove.rDe(!1), this.IsAsync) {
             const t = this.$Le,
                 r = this.zLe;
             this.JLe.Callback = e => {
                 LevelEventCharacterMove.eDe(e, t, !0, r)
             }
         }
-        return e.MoveAlongPath(this.JLe), !0
+        return e.MoveAlongPath(this.JLe, "LevelEventCharacterMove.HandleMovePlayer"), !0
     }
     iDe() {
         if (!this.$Le?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventCharacterMove] 找不到有效目标实体"), !1;
         var e = this.$Le.Entity.GetComponent(50);
         if (!this.$Le.Entity.GetComponent(0)?.IsCharacter() || !e) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventCharacterMove] 目标实体非可移动角色"), !1;
         if (this.$Le.Entity.Id === Global_1.Global.BaseCharacter?.GetEntityIdNoBlueprint()) return this.tDe();
-        if (e.IsMovingToLocation() && e.MoveToLocationEnd(1), this.IsAsync) {
+        if (e.IsMovingToLocation() && e.StopMoveWithCallback(1, "LevelEventCharacterMove.HandleMoveEntity"), this.IsAsync) {
             const t = this.$Le,
                 r = this.zLe;
             this.JLe.Callback = e => {
                 LevelEventCharacterMove.eDe(e, t, !1, r)
             }
         }
-        return e.MoveAlongPath(this.JLe), !0
+        return e.MoveAlongPath(this.JLe, "LevelEventCharacterMove.HandleMoveEntity"), !0
     }
     oDe(e) {
         return e instanceof LevelGeneralContextDefine_1.TriggerContext && e.OtherEntityId ? (this.$Le = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(e.OtherEntityId), this.iDe()) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventCharacterMove] context数据异常"), !1)
     }
     static rDe(e) {
-        var t, r, i, a, o, n = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint();
-        n?.Valid && (t = n.GetComponent(188), r = n.GetComponent(45), i = n.GetComponent(3), a = n.GetComponent(69), o = n.GetComponent(220), n = n.GetComponent(191), e ? (n?.StopMove(!1), n?.ResetMaxSpeed(t?.MoveState), i?.ClearInput(), a?.ClearMoveVectorCache(), a?.SetActive(!0), o?.RemoveTag(-1697149502), o?.RemoveTag(-541178966), o?.RemoveTag(-542518289), o?.RemoveTag(-2140742267), o?.RemoveTag(-1013832153)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, "LevelEventCharacterMove"), t?.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection && t?.ExitAimStatus(), r?.CurrentSkill && r.EndOwnerAndFollowSkills(), i?.ClearInput(), a?.ClearMoveVectorCache(), a?.SetActive(!1), o?.AddTag(-1697149502), o?.AddTag(-541178966), o?.AddTag(-542518289), o?.AddTag(-2140742267), o?.AddTag(-1013832153)), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag())
+        var t, r, a, o, i, v = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint();
+        v?.Valid && (t = v.GetComponent(188), r = v.GetComponent(45), a = v.GetComponent(3), o = v.GetComponent(69), i = v.GetComponent(220), v = v.GetComponent(191), e ? (v?.StopMove(!1, "LevelEventCharacterMove.TogglePlayerControl"), v?.ResetMaxSpeed(t?.MoveState), a?.ClearInput(), o?.ClearMoveVectorCache(), o?.SetActive(!0), i?.RemoveTag(-1697149502), i?.RemoveTag(-541178966), i?.RemoveTag(-542518289), i?.RemoveTag(-2140742267), i?.RemoveTag(-1013832153)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, "LevelEventCharacterMove"), t?.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection && t?.ExitAimStatus(), r?.CurrentSkill && r.EndOwnerAndFollowSkills(), a?.ClearInput(), o?.ClearMoveVectorCache(), o?.SetActive(!1), i?.AddTag(-1697149502), i?.AddTag(-541178966), i?.AddTag(-542518289), i?.AddTag(-2140742267), i?.AddTag(-1013832153)), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag())
     }
-}(exports.LevelEventCharacterMove = LevelEventCharacterMove).eDe = (e, t, r, i, a) => {
-    1 !== e ? (e = t?.Entity?.GetComponent(3), r ? ControllerHolder_1.ControllerHolder.TeleportController.TeleportToPositionNoLoading(i.ToUeVector(), e?.ActorRotation, "[LevelEventCharacterMove] 移动失败或超时，传送到目标位置").finally(() => {
-        LevelEventCharacterMove.rDe(!0), a?.()
-    }) : (e?.TeleportAndFindStandLocation(i), a?.())) : (r && LevelEventCharacterMove.rDe(!0), a?.())
+}(exports.LevelEventCharacterMove = LevelEventCharacterMove).eDe = (e, t, r, a, o) => {
+    1 !== e ? (e = t?.Entity?.GetComponent(3), r ? ControllerHolder_1.ControllerHolder.TeleportController.TeleportToPositionNoLoading(a.ToUeVector(), e?.ActorRotation, "[LevelEventCharacterMove] 移动失败或超时，传送到目标位置").finally(() => {
+        LevelEventCharacterMove.rDe(!0), o?.()
+    }) : (e?.TeleportAndFindStandLocation(a), o?.())) : (r && LevelEventCharacterMove.rDe(!0), o?.())
 };
 //# sourceMappingURL=LevelEventCharacterMove.js.map

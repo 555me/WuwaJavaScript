@@ -42,10 +42,10 @@ const UE = require("ue"),
     characterTag = new UE.FName("Character");
 class BattleLinkController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return Net_1.Net.Register(26787, this.JAl), Net_1.Net.Register(24915, this.ZAl), !0
+        return Net_1.Net.Register(18163, this.JAl), Net_1.Net.Register(19572, this.ZAl), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(26787), Net_1.Net.UnRegister(24915), this.Nmt(), !0
+        return Net_1.Net.UnRegister(18163), Net_1.Net.UnRegister(19572), this.Nmt(), !0
     }
     static OnPreload() {
         if (ModelManager_1.ModelManager.BattleLinkModel?.CheckInBattleLink()) return this.yWe(), this.PJa(), ModelManager_1.ModelManager.BattleLinkModel?.CheckInDreamLink() || ModelManager_1.ModelManager.MapRogueModel.GameInfo?.InBattle && ModelManager_1.ModelManager.BattleLinkModel.CheckInNewBattleLink() ? ["BattleLinkController", ModelManager_1.ModelManager.BattleLinkModel.PreloadTeamRoleRes()] : void 0
@@ -202,7 +202,7 @@ class BattleLinkController extends ControllerBase_1.ControllerBase {
     }
     static RequestNewLinkBurst() {
         var e, t;
-        void 0 !== this.Zqi && (e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity) && (t = MathUtils_1.MathUtils.LongToBigInt(this.Zqi), CombatMessage_1.CombatNet.Send(20068, e, Protocol_1.Aki.Protocol.kn1.create(), t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]Link爆发请求", ["msgId", t]), this.SLd ? (ModelManager_1.ModelManager.BattleLinkModel.SetRoleIdList(this.SLd), ModelManager_1.ModelManager.BattleLinkModel.ResetMainBp()) : this.RefreshAliveRoleIdList(), this.TryPlaySplitScreen())
+        void 0 !== this.Zqi && (e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity) && (t = MathUtils_1.MathUtils.LongToBigInt(this.Zqi), CombatMessage_1.CombatNet.Send(29617, e, Protocol_1.Aki.Protocol.kn1.create(), t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]Link爆发请求", ["msgId", t]), this.SLd ? (ModelManager_1.ModelManager.BattleLinkModel.SetRoleIdList(this.SLd), ModelManager_1.ModelManager.BattleLinkModel.ResetMainBp()) : this.RefreshAliveRoleIdList(), this.TryPlaySplitScreen())
     }
     static async NewLinkBurstTest() {
         this.w8c || (this.w8c = !0, this.PJa(), this.SLd ? (await this.PreloadRes(1), ModelManager_1.ModelManager.BattleLinkModel.SetRoleIdList(this.SLd), ModelManager_1.ModelManager.BattleLinkModel.ResetMainBp()) : (this.RefreshAliveRoleIdList(), await ModelManager_1.ModelManager.BattleLinkModel.PreloadRes().Promise), this.TryPlaySplitScreen(), this.w8c = !1)

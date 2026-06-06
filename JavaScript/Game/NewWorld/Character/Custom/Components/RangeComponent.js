@@ -23,6 +23,7 @@ const puerts_1 = require("puerts"),
     Net_1 = require("../../../../../Core/Net/Net"),
     ResourceSystem_1 = require("../../../../../Core/Resource/ResourceSystem"),
     TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem"),
+    FNameUtil_1 = require("../../../../../Core/Utils/FNameUtil"),
     Transform_1 = require("../../../../../Core/Utils/Math/Transform"),
     Vector_1 = require("../../../../../Core/Utils/Math/Vector"),
     MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
@@ -31,12 +32,11 @@ const puerts_1 = require("puerts"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     Global_1 = require("../../../../Global"),
     GlobalData_1 = require("../../../../GlobalData"),
+    ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     RoleTriggerController_1 = require("../../Role/RoleTriggerController"),
     RangeComponentConfigHelper_1 = require("../RangeComponentConfigHelper"),
     RangeComponentMessageManager_1 = require("../RangeComponentMessageManager"),
-    ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
-    FNameUtil_1 = require("../../../../../Core/Utils/FNameUtil"),
     FULL_COLLISION_PRESET = new UE.FName("TriggerComponent"),
     ROLETRIGGER_COLLISION_PRESET = new UE.FName("RangeComp_RoleTriggerOnly"),
     DEBUG_DETAIL_KEY = "RangeComponent",
@@ -65,33 +65,33 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
         }, this.QKs = () => {
             this.GetIsLocalSetupComplete() || this.Qoh() && (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "[RangeComponent] 完成初始化(开始)", ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()]), this.REd(), this.zen(!1), this.GetIsNotServerRange() || this.$Ks(), this.joh = !0, ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY)) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "[RangeComponent] 完成初始化(结束)", ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()])
         }, this.Zen = t => {
-            this.Entity.IsEnd || this.EIe?.GetRemoveState() || "Volume" === this.bjo?.Type && t?.toString() === this.bjo.VolumeKey && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 39, "[RangeComponent] KuroTriggerVolume已加载", ["VolumeKey", this.bjo?.VolumeKey], ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()], ["PlayerId", this.EIe.GetPlayerId()]), t = this.Een?.GetKuroTriggerVolume(t), this.Ken(!!t && this.mtn(this.bjo, t)), this.Een?.OnTriggerVolumeAddToSubsystem.Remove(this.Zen), this.Een?.OnTriggerVolumeRemoveFromSubsystem.Remove(this.rYC), this.Een?.OnTriggerVolumeRemoveFromSubsystem.Add(this.rYC))
-        }, this.rYC = t => {
-            this.Entity.IsEnd || this.EIe?.GetRemoveState() || "Volume" === this.bjo?.Type && t?.toString() === this.bjo?.VolumeKey && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 39, "[RangeComponent] KuroTriggerVolume已移除", ["VolumeKey", this.bjo?.VolumeKey], ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()], ["PlayerId", this.EIe.GetPlayerId()]), this.oYC(), this.Een?.OnTriggerVolumeRemoveFromSubsystem.Remove(this.rYC), this.Een?.OnTriggerVolumeAddToSubsystem.Remove(this.Zen), this.Een?.OnTriggerVolumeAddToSubsystem.Add(this.Zen))
+            this.Entity.IsEnd || this.EIe?.GetRemoveState() || "Volume" === this.bjo?.Type && t?.toString() === this.bjo.VolumeKey && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 39, "[RangeComponent] KuroTriggerVolume已加载", ["VolumeKey", this.bjo?.VolumeKey], ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()], ["PlayerId", this.EIe.GetPlayerId()]), t = this.Een?.GetKuroTriggerVolume(t), this.Ken(!!t && this.mtn(this.bjo, t)), this.Een?.OnTriggerVolumeAddToSubsystem.Remove(this.Zen), this.Een?.OnTriggerVolumeRemoveFromSubsystem.Remove(this.nrp), this.Een?.OnTriggerVolumeRemoveFromSubsystem.Add(this.nrp))
+        }, this.nrp = t => {
+            this.Entity.IsEnd || this.EIe?.GetRemoveState() || "Volume" === this.bjo?.Type && t?.toString() === this.bjo?.VolumeKey && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 39, "[RangeComponent] KuroTriggerVolume已移除", ["VolumeKey", this.bjo?.VolumeKey], ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()], ["PlayerId", this.EIe.GetPlayerId()]), this.srp(), this.Een?.OnTriggerVolumeRemoveFromSubsystem.Remove(this.nrp), this.Een?.OnTriggerVolumeAddToSubsystem.Remove(this.Zen), this.Een?.OnTriggerVolumeAddToSubsystem.Add(this.Zen))
         }, this.Rhl = t => {
             var e;
-            this.Entity.IsEnd || this.EIe?.GetRemoveState() || "ActorCollision" === this.bjo?.Type && (e = this.bjo.ActorRef.PathName.split(".")[1] + "." + this.bjo.ActorRef.PathName.split(".")[2], t?.toString() === e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 31, "[RangeComponent] Actor已加载", ["Key", e], ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()], ["PlayerId", this.EIe.GetPlayerId()]), e = this.aln?.GetActor(t), this.Ken(!!e && this.Uhl(e)), this.aln?.OnAddToSubsystem.Remove(this.Rhl), this.aln?.OnRemoveFromSubsystem.Remove(this.nYC), this.aln?.OnRemoveFromSubsystem.Remove(this.nYC), e?.IsValid()) && (this._zd = RangeComponent_1.uzd(e, this.lzd, !0))
-        }, this.nYC = t => {
+            this.Entity.IsEnd || this.EIe?.GetRemoveState() || "ActorCollision" === this.bjo?.Type && (e = this.bjo.ActorRef.PathName.split(".")[1] + "." + this.bjo.ActorRef.PathName.split(".")[2], t?.toString() === e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 31, "[RangeComponent] Actor已加载", ["Key", e], ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()], ["PlayerId", this.EIe.GetPlayerId()]), e = this.aln?.GetActor(t), this.Ken(!!e && this.Uhl(e)), this.aln?.OnAddToSubsystem.Remove(this.Rhl), this.aln?.OnRemoveFromSubsystem.Remove(this.arp), this.aln?.OnRemoveFromSubsystem.Remove(this.arp), e?.IsValid()) && (this._zd = RangeComponent_1.uzd(e, this.lzd, !0))
+        }, this.arp = t => {
             var e;
-            this.Entity.IsEnd || this.EIe?.GetRemoveState() || "ActorCollision" === this.bjo?.Type && (e = this.bjo.ActorRef.PathName.split(".")[1] + "." + this.bjo.ActorRef.PathName.split(".")[2], t?.toString() === e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 31, "[RangeComponent] Actor已移除", ["Key", e], ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()], ["PlayerId", this.EIe.GetPlayerId()]), this.oYC(), this.aln?.OnRemoveFromSubsystem.Remove(this.nYC), this.aln?.OnAddToSubsystem.Remove(this.Rhl), this.aln?.OnAddToSubsystem.Add(this.Rhl))
+            this.Entity.IsEnd || this.EIe?.GetRemoveState() || "ActorCollision" === this.bjo?.Type && (e = this.bjo.ActorRef.PathName.split(".")[1] + "." + this.bjo.ActorRef.PathName.split(".")[2], t?.toString() === e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 31, "[RangeComponent] Actor已移除", ["Key", e], ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()], ["PlayerId", this.EIe.GetPlayerId()]), this.srp(), this.aln?.OnRemoveFromSubsystem.Remove(this.arp), this.aln?.OnAddToSubsystem.Remove(this.Rhl), this.aln?.OnAddToSubsystem.Add(this.Rhl))
         }, this.LP1 = (t, e, i) => {
             t && (t.SetCollisionProfileName(this.HKl, i), e) && (t.bKuroPassiveCollisionUpdateOverlapsWhenEnterOverlap = !0, t.KuroSetPassiveCollision(!0, !1))
         }, this.otn = (t, e) => {
             this.Kua?.Start(), 2 <= (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY) ?? 0) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 39, "[RangeComponent] OnActorBeginOverlap", ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()], ["OtherActorPathName", UE.KismetSystemLibrary.GetPathName(e)], ["OtherActorDisplayName", UE.KismetSystemLibrary.GetDisplayName(e)]), this.ttn(e, !0), this.Kua?.Stop()
         }, this.rtn = (t, e) => {
             this.Xua?.Start(), 2 <= (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY) ?? 0) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 39, "[RangeComponent] OnActorEndOverlap", ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()], ["OtherActorPathName", UE.KismetSystemLibrary.GetPathName(e)], ["OtherActorDisplayName", UE.KismetSystemLibrary.GetDisplayName(e)]), this.ttn(e, !1), this.Xua?.Stop()
-        }, this.sYC = !1, this.aYC = !1, this.hYC = !1, this.B7a = () => {
+        }, this.hrp = !1, this.lrp = !1, this._rp = !1, this.B7a = () => {
             for (this.w7a && TimerSystem_1.TimerSystem.Has(this.w7a) && TimerSystem_1.TimerSystem.Remove(this.w7a), this.w7a = void 0; this.P7a && !this.P7a.Empty;) {
                 var t = this.P7a.Pop();
                 switch (t.Type) {
                     case EventDefine_1.EEventName.OnActorInOutRangeLocal:
-                        this.lYC(t.IsEnter, t.OtherActor, !1);
+                        this.urp(t.IsEnter, t.OtherActor, !1);
                         break;
                     case EventDefine_1.EEventName.OnEntityInOutRangeLocal:
-                        this._YC(t.IsEnter, t.OtherEntityHandle, !1);
+                        this.crp(t.IsEnter, t.OtherEntityHandle, !1);
                         break;
                     case EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal:
-                        this.uYC(t.IsEnter, !1)
+                        this.drp(t.IsEnter, !1)
                 }
             }
         }, this.Xen = (t, e) => {
@@ -243,12 +243,12 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
         }
     }
     OnEnd() {
-        return void 0 !== this.Ben && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.Ben), this.Ben = void 0), "Volume" === this.bjo?.Type && this.Een?.IsValid() && (this.Een.OnTriggerVolumeAddToSubsystem.Remove(this.Zen), this.Een.OnTriggerVolumeRemoveFromSubsystem.Remove(this.rYC), this.Een = void 0), "ActorCollision" === this.bjo?.Type && this.aln?.IsValid() && (this.aln.OnAddToSubsystem.Remove(this.Rhl), this.aln.OnRemoveFromSubsystem.Remove(this.nYC), this.aln = void 0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnChangeRole, this.Xen) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.Xen), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity, this.GUe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.GUe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.RoleTriggerInit, this.Woh) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleTriggerInit, this.Woh), this.w7a && TimerSystem_1.TimerSystem.Has(this.w7a) && (TimerSystem_1.TimerSystem.Remove(this.w7a), this.w7a = void 0), this.wEd(), this._P1.length = 0, this.uP1 && (this.uP1.length = 0), this.yen = void 0, this._zd && this.Ien?.IsValid() && RangeComponent_1.uzd(this.Ien, this._zd, !1), this._zd && (this._zd.length = 0), this.lzd && (this.lzd.length = 0), this.Den && (this.Ien?.IsValid() && (this.Ien.SetActorEnableCollision(!1), ActorSystem_1.ActorSystem.Put("RangeComponent.OnEnd1", this.Ien)), this.F0a?.IsValid()) && (this.F0a.SetActorEnableCollision(!1), ActorSystem_1.ActorSystem.Put("RangeComponent.OnEnd2", this.F0a)), this.Ien = void 0, this.F0a = void 0, this.tOl = void 0, this.Den = !1, this.Wen?.clear(), !0
+        return void 0 !== this.Ben && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.Ben), this.Ben = void 0), "Volume" === this.bjo?.Type && this.Een?.IsValid() && (this.Een.OnTriggerVolumeAddToSubsystem.Remove(this.Zen), this.Een.OnTriggerVolumeRemoveFromSubsystem.Remove(this.nrp), this.Een = void 0), "ActorCollision" === this.bjo?.Type && this.aln?.IsValid() && (this.aln.OnAddToSubsystem.Remove(this.Rhl), this.aln.OnRemoveFromSubsystem.Remove(this.arp), this.aln = void 0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnChangeRole, this.Xen) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.Xen), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity, this.GUe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.GUe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.RoleTriggerInit, this.Woh) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleTriggerInit, this.Woh), this.w7a && TimerSystem_1.TimerSystem.Has(this.w7a) && (TimerSystem_1.TimerSystem.Remove(this.w7a), this.w7a = void 0), this.wEd(), this._P1.length = 0, this.uP1 && (this.uP1.length = 0), this.yen = void 0, this._zd && this.Ien?.IsValid() && RangeComponent_1.uzd(this.Ien, this._zd, !1), this._zd && (this._zd.length = 0), this.lzd && (this.lzd.length = 0), this.Den && (this.Ien?.IsValid() && (this.Ien.SetActorEnableCollision(!1), ActorSystem_1.ActorSystem.Put("RangeComponent.OnEnd1", this.Ien)), this.F0a?.IsValid()) && (this.F0a.SetActorEnableCollision(!1), ActorSystem_1.ActorSystem.Put("RangeComponent.OnEnd2", this.F0a)), this.Ien = void 0, this.F0a = void 0, this.tOl = void 0, this.Den = !1, this.Wen?.clear(), !0
     }
     Ken(t) {
         this.wen || this.Entity.IsEnd || this.EIe?.GetRemoveState() || (t && (this.Ien?.IsValid() || this.Ren) ? ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.Entity.Id)?.Valid ? (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity, this.GUe) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.GUe), RoleTriggerController_1.RoleTriggerController.IsInitTrigger || EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.RoleTriggerInit, this.Woh) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleTriggerInit, this.Woh), this.ht_(), this.wen = !0, this.GetIsLocalSetupComplete() ? (this.REd(), this.zen(!0)) : (this.roh("RangeComp初始化关闭Tick"), this.QKs())) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 39, "[RangeComponent] 查询自身实体Handle失败", ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()], ["PlayerId", this.EIe.GetPlayerId()]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[RangeComponent] RangeActor初始化失败", ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()], ["PlayerId", this.EIe.GetPlayerId()]))
     }
-    oYC() {
+    srp() {
         !this.wen || this.Entity.IsEnd || this.EIe?.GetRemoveState() || (this.wen = !1, this.GetIsLocalSetupComplete() && (this.wEd(), this.stn(!0)))
     }
     ht_(t = !0, e) {
@@ -300,13 +300,13 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
                 break
             }
             case "Volume":
-                (this.Een = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroTriggerVolumeManager.StaticClass()), this.Een.OnTriggerVolumeAddToSubsystem.Remove(this.Zen), this.Een.OnTriggerVolumeRemoveFromSubsystem.Remove(this.rYC), this.Een?.GetKuroTriggerVolume(new UE.FName(e.VolumeKey))) ? this.Zen(FNameUtil_1.FNameUtil.GetDynamicFName(e.VolumeKey)): (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 39, "[RangeComponent] KuroTriggerVolume未找到，等待加载", ["VolumeKey", e?.VolumeKey], ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()], ["PlayerId", this.EIe.GetPlayerId()]), this.Een.OnTriggerVolumeAddToSubsystem.Add(this.Zen));
+                (this.Een = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroTriggerVolumeManager.StaticClass()), this.Een.OnTriggerVolumeAddToSubsystem.Remove(this.Zen), this.Een.OnTriggerVolumeRemoveFromSubsystem.Remove(this.nrp), this.Een?.GetKuroTriggerVolume(new UE.FName(e.VolumeKey))) ? this.Zen(FNameUtil_1.FNameUtil.GetDynamicFName(e.VolumeKey)): (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 39, "[RangeComponent] KuroTriggerVolume未找到，等待加载", ["VolumeKey", e?.VolumeKey], ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()], ["PlayerId", this.EIe.GetPlayerId()]), this.Een.OnTriggerVolumeAddToSubsystem.Add(this.Zen));
                 break;
             case "ActorRefVolume":
                 this.Ren = !0, this.Ken(!0);
                 break;
             case "ActorCollision":
-                this.aln = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroActorSubsystem.StaticClass()), this.aln.OnAddToSubsystem.Remove(this.Rhl), this.aln.OnRemoveFromSubsystem.Remove(this.nYC);
+                this.aln = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroActorSubsystem.StaticClass()), this.aln.OnAddToSubsystem.Remove(this.Rhl), this.aln.OnRemoveFromSubsystem.Remove(this.arp);
                 var t = e.ActorRef.PathName.split(".")[1] + "." + e.ActorRef.PathName.split(".")[2];
                 this.aln.GetActor(new UE.FName(t))?.IsValid() ? this.Rhl(FNameUtil_1.FNameUtil.GetDynamicFName(t)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 31, "[RangeComponent] Actor未找到，等待加载", ["Key", t], ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()], ["PlayerId", this.EIe.GetPlayerId()]), this.aln.OnAddToSubsystem.Add(this.Rhl));
                 break;
@@ -465,7 +465,7 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
     }
     lt_() {
         var t = this.bjo;
-        "Volume" !== t.Type && "ActorRefVolume" !== t.Type && "ActorCollision" !== t.Type && (this.jKl ? this.Qku(this.LP1, !1, !0) : (t = !this.Wku(this.HKl), this.Qku(this.LP1, !0, t), t || RoleTriggerController_1.RoleTriggerController.UpdateOverlaps()))
+        "Volume" !== t.Type && "ActorRefVolume" !== t.Type && "ActorCollision" !== t.Type && (this.jKl ? this.Qku(this.LP1, !1, !0) : (t = !this.Wku(this.HKl), this.Qku(this.LP1, !0, t), t || RoleTriggerController_1.RoleTriggerController.UpdateOverlaps("InitRangeCollision")))
     }
     Qku(t, ...e) {
         if (this._P1?.length)
@@ -522,6 +522,7 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
     }
     ttn(t, e, i = !0) {
         if (t?.IsValid()) {
+            (ENABLE_PLAYER_ACCESS_RANGE_LOG || ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY)) && t === RoleTriggerController_1.RoleTriggerController.GetMyRoleTriggerOrUndefined() && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 39, "[RangeComponent] MyRoleTrigger触发UpdateAndCallbackOverlap", ["CreatureDataId", this.EIe?.GetCreatureDataId()], ["ConfigId", this.EIe?.GetPbDataId()], ["isEnter", e], ["bReqServer", i], ["BaseCharacterEntityId", Global_1.Global.BaseCharacter?.EntityId], ["OldMyRoleTriggerInRange", this.Fen], ["OldMyPlayerInRange", this.Ven]);
             var s = this.ftn(t);
             if (s?.Valid) {
                 if (this.DP1(s)) return;
@@ -540,11 +541,11 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
     }
     aoh(t, e) {
         var i;
-        t?.IsValid() && (i = this.ftn(t), this.Kku(e, t), this.lYC(e, t), i?.Valid) && (e ? this.$Tl?.has(i.Id) && this.$Tl?.delete(i.Id) : this.$Tl?.set(i.Id, i), this.Xku(e, i), this._YC(e, i), this.ReqEntityAccessRange(e, [i]), this.ReqMyPlayerAccessRange(e, i), this.ntn(t, i, e, !1))
+        t?.IsValid() && (i = this.ftn(t), this.Kku(e, t), this.urp(e, t), i?.Valid) && (e ? this.$Tl?.has(i.Id) && this.$Tl?.delete(i.Id) : this.$Tl?.set(i.Id, i), this.Xku(e, i), this.crp(e, i), this.ReqEntityAccessRange(e, [i]), this.ReqMyPlayerAccessRange(e, i), this.ntn(t, i, e, !1))
     }
     zen(e) {
         if (this.bEd)
-            if (this.Ren) this.Men?.IsPlayerOverlappedRefVolume() && this.ttn(RoleTriggerController_1.RoleTriggerController.GetMyRoleTrigger(), !0, e);
+            if (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 39, "[RangeComponent] 强制检查当前重叠情况并触发进入范围事件", ["CreatureDataId", this.EIe?.GetCreatureDataId()], ["ConfigId", this.EIe?.GetPbDataId()], ["bReqServer", e]), this.Ren) this.Men?.IsPlayerOverlappedRefVolume() && this.ttn(RoleTriggerController_1.RoleTriggerController.GetMyRoleTrigger(), !0, e);
             else if (this.Ien?.IsValid()) {
             var t = (0, puerts_1.$ref)(void 0),
                 i = (this.Ien.GetOverlappingActors(t), (0, puerts_1.$unref)(t)),
@@ -578,8 +579,8 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
                 i && t.push(i)
             }
         const g = this.EIe?.GetCreatureDataId(),
-            v = this.EIe?.GetPbDataId(),
-            C = this.EIe?.GetPlayerId();
+            C = this.EIe?.GetPbDataId(),
+            v = this.EIe?.GetPlayerId();
         this.ReqInitRange(t, e, t => {
             if (t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) {
                 var e = MathUtils_1.MathUtils.LongToNumber(t.zWn),
@@ -601,8 +602,8 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
                                 RangeComponentMessageManager_1.RangeComponentMessageManager.Instance.EmitMessage(i.Entity, l.i6n, Number(_), n.Entity, a)
                             }
                     }
-                } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "[RangeComponent] ReqInitRange服务器返回时，范围实体已销毁", ["CreatureDataId", g], ["PbDataId", v], ["PlayerId", C])
-            } else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[RangeComponent] ReqInitRange出错", ["CreatureDataId", g], ["PbDataId", v], ["PlayerId", C], ["ErrorCode", t?.Q4n])
+                } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "[RangeComponent] ReqInitRange服务器返回时，范围实体已销毁", ["CreatureDataId", g], ["PbDataId", C], ["PlayerId", v])
+            } else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[RangeComponent] ReqInitRange出错", ["CreatureDataId", g], ["PbDataId", C], ["PlayerId", v], ["ErrorCode", t?.Q4n])
         })
     }
     ftn(t) {
@@ -617,7 +618,7 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
             var o = [];
             for (const n of t) {
                 let t = !1;
-                i ? n.Entity?.GetComponent(0)?.GetRemoveState() || this.Oen.has(n.Id) || (this.Oen.set(n.Id, n), EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, n, EventDefine_1.EEventName.RemoveEntity, this.zpe), t = !0) : this.Oen.has(n.Id) && (this.Oen.delete(n.Id), EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, n, EventDefine_1.EEventName.RemoveEntity, this.zpe), t = !0), t && h && (this.Xku(i, n), this._YC(i, n)), t && s && o.push(n)
+                i ? n.Entity?.GetComponent(0)?.GetRemoveState() || this.Oen.has(n.Id) || (this.Oen.set(n.Id, n), EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, n, EventDefine_1.EEventName.RemoveEntity, this.zpe), t = !0) : this.Oen.has(n.Id) && (this.Oen.delete(n.Id), EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, n, EventDefine_1.EEventName.RemoveEntity, this.zpe), t = !0), t && h && (this.Xku(i, n), this.crp(i, n)), t && s && o.push(n)
             }
             s && 0 < o.length && this.ReqEntityAccessRange(i, o)
         }
@@ -634,7 +635,7 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
                         Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[RangeComp] 范围组件回调异常，请检查之前的报错")
                     }
                 }
-                this.uYC(i)
+                this.drp(i)
             }
             t && s && this.ReqMyPlayerAccessRange(i, e)
         }
@@ -647,7 +648,7 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
             if (!this.ken.has(t)) return;
             this.ken.delete(t)
         }
-        i && (this.Kku(e, t), this.lYC(e, t))
+        i && (this.Kku(e, t), this.urp(e, t))
     }
     Xku(e, i) {
         for (let t = this.qen.length - 1; 0 <= t; t--) {
@@ -669,14 +670,14 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
             }
         }
     }
-    uYC(t, e = !0) {
-        2 <= (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY) ?? 0) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "[RangeComponent] EmitOverlapEvent: OnMyPlayerInOutRangeLocal", ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()], ["EmitMyPlayerOverlapEventLock", this.sYC], ["IsEnablePendingEmit", this.x7a], ["CheckPendingEmit", e], ["IsEnter", t]), this.sYC || e && this.x7a ? (this.P7a || (this.P7a = new Queue_1.Queue), this.P7a.Push(new EmitPlayerEventParams(t)), this.w7a && TimerSystem_1.TimerSystem.Has(this.w7a) || (this.w7a = TimerSystem_1.TimerSystem.Next(this.B7a))) : (this.sYC = !0, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal, t), this.sYC = !1)
+    drp(t, e = !0) {
+        2 <= (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY) ?? 0) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "[RangeComponent] EmitOverlapEvent: OnMyPlayerInOutRangeLocal", ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()], ["EmitMyPlayerOverlapEventLock", this.hrp], ["IsEnablePendingEmit", this.x7a], ["CheckPendingEmit", e], ["IsEnter", t]), this.hrp || e && this.x7a ? (this.P7a || (this.P7a = new Queue_1.Queue), this.P7a.Push(new EmitPlayerEventParams(t)), this.w7a && TimerSystem_1.TimerSystem.Has(this.w7a) || (this.w7a = TimerSystem_1.TimerSystem.Next(this.B7a))) : (this.hrp = !0, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal, t), this.hrp = !1)
     }
-    lYC(t, e, i = !0) {
-        2 <= (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY) ?? 0) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "[RangeComponent] EmitOverlapEvent: OnActorInOutRangeLocal", ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()], ["EmitActorOverlapEventLock", this.aYC], ["IsEnablePendingEmit", this.x7a], ["CheckPendingEmit", i], ["IsEnter", t], ["OtherActorPathName", UE.KismetSystemLibrary.GetPathName(e)], ["OtherActorDisplayName", UE.KismetSystemLibrary.GetDisplayName(e)]), this.aYC || i && this.x7a ? (this.P7a || (this.P7a = new Queue_1.Queue), this.P7a.Push(new EmitActorEventParams(t, e)), this.w7a && TimerSystem_1.TimerSystem.Has(this.w7a) || (this.w7a = TimerSystem_1.TimerSystem.Next(this.B7a))) : (this.aYC = !0, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, t, e), this.aYC = !1)
+    urp(t, e, i = !0) {
+        2 <= (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY) ?? 0) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "[RangeComponent] EmitOverlapEvent: OnActorInOutRangeLocal", ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()], ["EmitActorOverlapEventLock", this.lrp], ["IsEnablePendingEmit", this.x7a], ["CheckPendingEmit", i], ["IsEnter", t], ["OtherActorPathName", UE.KismetSystemLibrary.GetPathName(e)], ["OtherActorDisplayName", UE.KismetSystemLibrary.GetDisplayName(e)]), this.lrp || i && this.x7a ? (this.P7a || (this.P7a = new Queue_1.Queue), this.P7a.Push(new EmitActorEventParams(t, e)), this.w7a && TimerSystem_1.TimerSystem.Has(this.w7a) || (this.w7a = TimerSystem_1.TimerSystem.Next(this.B7a))) : (this.lrp = !0, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, t, e), this.lrp = !1)
     }
-    _YC(t, e, i = !0) {
-        2 <= (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY) ?? 0) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "[RangeComponent] EmitOverlapEvent: OnEntityInOutRangeLocal", ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()], ["EmitEntityOverlapEventLock", this.hYC], ["IsEnablePendingEmit", this.x7a], ["CheckPendingEmit", i], ["IsEnter", t], ["OtherEntityId", e.Id], ["OtherEntityConfigId", e.PbDataId], ["OtherEntityServerId", e.CreatureDataId]), this.hYC || i && this.x7a ? (this.P7a || (this.P7a = new Queue_1.Queue), this.P7a.Push(new EmitEntityEventParams(t, e)), this.w7a && TimerSystem_1.TimerSystem.Has(this.w7a) || (this.w7a = TimerSystem_1.TimerSystem.Next(this.B7a))) : (this.hYC = !0, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal, t, e), this.hYC = !1)
+    crp(t, e, i = !0) {
+        2 <= (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY) ?? 0) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "[RangeComponent] EmitOverlapEvent: OnEntityInOutRangeLocal", ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()], ["EmitEntityOverlapEventLock", this._rp], ["IsEnablePendingEmit", this.x7a], ["CheckPendingEmit", i], ["IsEnter", t], ["OtherEntityId", e.Id], ["OtherEntityConfigId", e.PbDataId], ["OtherEntityServerId", e.CreatureDataId]), this._rp || i && this.x7a ? (this.P7a || (this.P7a = new Queue_1.Queue), this.P7a.Push(new EmitEntityEventParams(t, e)), this.w7a && TimerSystem_1.TimerSystem.Has(this.w7a) || (this.w7a = TimerSystem_1.TimerSystem.Next(this.B7a))) : (this._rp = !0, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal, t, e), this._rp = !1)
     }
     AddOnPlayerOverlapCallback(t) {
         this.ben?.push(t)
@@ -736,7 +737,7 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
                     Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "[RangeComp] 本机玩家进出:(发起PlayerAccessRange)", ["PbDataId", this.EIe?.GetPbDataId()], ["CreatureDataId", this.EIe?.GetCreatureDataId()], ["IsEnter", t], ["RangeCompTransformList", n], ["OtherPbDataId", i?.GetPbDataId()], ["OtherCreatureId", s], ["OtherLocation", h?.ActorLocationProxy], ["RoleTriggerTransform", e?.D_GetTransform()], ["RoleTriggerCapsuleHalfHeight", o?.CapsuleHalfHeight], ["RoleTriggerCapsuleRadius", o?.CapsuleRadius], ["RoleTriggerCapsuleCollisionEnabled", o?.GetCollisionEnabled()], ["RoleTriggerCapsuleCollisionProfileName", o?.GetCollisionProfileName().toString()])
                 }
                 i = Protocol_1.Aki.Protocol.Ugs.create();
-                i.zWn = this.EIe.GetCreatureDataId(), i.i6n = t ? Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter : Protocol_1.Aki.Protocol.i6n.Proto_RangeLeave, Net_1.Net.Call(29680, i, t => {
+                i.zWn = this.EIe.GetCreatureDataId(), i.i6n = t ? Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter : Protocol_1.Aki.Protocol.i6n.Proto_RangeLeave, Net_1.Net.Call(28654, i, t => {
                     if (t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) {
                         var e = MathUtils_1.MathUtils.LongToNumber(t.zWn),
                             i = ModelManager_1.ModelManager.CreatureModel.GetEntity(e),
@@ -760,11 +761,11 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
                 o && (i.push(o), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY) && (s = n.Entity?.GetComponent(1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneItem", 39, "[RangeComp] 实体进出:(加入EntityAccessRange队列)", ["PbDataId", this.EIe?.GetPbDataId()], ["CreatureDataId", this.EIe?.GetCreatureDataId()], ["IsEnter", t], ["OtherPbDataId", h?.GetPbDataId()], ["OtherCreatureId", o], ["OtherPos", s?.ActorLocationProxy]), (n.Entity?.GetComponent(1))?.ResetLocationCachedTime(), (h = n.Entity?.GetComponent(74))?.GetEnableMovementSync()) && h.CollectSampleAndSend(!0)
             }
             e = Protocol_1.Aki.Protocol.Ags.create();
-            e.zWn = this.EIe.GetCreatureDataId(), e.HKs = i, e.i6n = t ? Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter : Protocol_1.Aki.Protocol.i6n.Proto_RangeLeave, Net_1.Net.Call(26826, e, t => {
+            e.zWn = this.EIe.GetCreatureDataId(), e.HKs = i, e.i6n = t ? Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter : Protocol_1.Aki.Protocol.i6n.Proto_RangeLeave, Net_1.Net.Call(28309, e, t => {
                 if (t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) {
                     var e = MathUtils_1.MathUtils.LongToNumber(t.zWn),
                         i = ModelManager_1.ModelManager.CreatureModel.GetEntity(e);
-                    if (i.Valid && i.Entity?.Valid)
+                    if (i?.Valid && i.Entity?.Valid)
                         for (const n of t.cL_) {
                             var s = MathUtils_1.MathUtils.LongToNumber(n.g6n),
                                 h = ModelManager_1.ModelManager.CreatureModel.GetEntity(s);
@@ -780,7 +781,7 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
     }
     ReqInitRange(t, e, i = () => {}) {
         var s = Protocol_1.Aki.Protocol.v$s.create();
-        s.zWn = this.EIe.GetCreatureDataId(), s.JKs = t, s.zKs = e, Net_1.Net.Call(25016, s, i)
+        s.zWn = this.EIe.GetCreatureDataId(), s.JKs = t, s.zKs = e, Net_1.Net.Call(29596, s, i)
     }
     IsOverlappingPlayer() {
         return this.Ven

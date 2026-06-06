@@ -21,7 +21,7 @@ class CommonCurrencyItemListComponent {
         for (let e = this.PTt.length; e < t.length; e++) {
             const r = this.qXs(t[e]);
             this.PTt.push(r);
-            var o = r.CreateThenShowByResourceIdAsync(this.NPt, this.xTt);
+            var o = r.CreateByResourceIdAsync(this.NPt, this.xTt);
             this.nGe.push(o)
         }
         await Promise.all(this.nGe);

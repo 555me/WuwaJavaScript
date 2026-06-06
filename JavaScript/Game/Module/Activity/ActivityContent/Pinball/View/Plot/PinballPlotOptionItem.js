@@ -8,7 +8,7 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../../../Util/LguiUtil");
 class PinballPlotOptionItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.RSC = () => {
+        super(...arguments), this.Pe = void 0, this.CTC = () => {
             this.Pe && this.Pe.OptionDelegate(this.Pe.OptionIndex)
         }
     }
@@ -18,7 +18,7 @@ class PinballPlotOptionItem extends GridProxyAbstract_1.GridProxyAbstract {
             [1, UE.UIText],
             [2, UE.UIText]
         ], this.BtnBindInfo = [
-            [0, this.RSC]
+            [0, this.CTC]
         ]
     }
     Refresh(t, i, r) {

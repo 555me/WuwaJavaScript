@@ -3,12 +3,13 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.OnlineHallItem = void 0;
 const UE = require("ue"),
+    Info_1 = require("../../../../Core/Common/Info"),
     BackgroundCardById_1 = require("../../../../Core/Define/ConfigQuery/BackgroundCardById"),
     MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang"),
     Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
-    PlatformSdkManagerNew_1 = require("../../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
     TimeUtil_1 = require("../../../Common/TimeUtil"),
+    ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiManager_1 = require("../../../Ui/UiManager"),
@@ -55,7 +56,7 @@ class OnlineHallItem extends GridProxyAbstract_1.GridProxyAbstract {
             [20, UE.UIItem],
             [21, UE.UITexture],
             [22, UE.UIButtonComponent],
-            [23, UE.UIItem],
+            [23, UE.UITexture],
             [24, UE.UIText],
             [25, UE.UIItem],
             [26, UE.UIItem]
@@ -80,33 +81,33 @@ class OnlineHallItem extends GridProxyAbstract_1.GridProxyAbstract {
             s = this.GetText(0),
             r = (r && void 0 !== (r = ModelManager_1.ModelManager.FriendModel.GetFriendById(i.PlayerId)?.FriendRemark) && "" !== r ? LguiUtil_1.LguiUtil.SetLocalText(s, "NameMark", r) : s.SetText(i.Name), this.gLt?.Refresh(i.PlayerTitleId, i.PlayerTitleStarLevel, i.Sex), this.GetText(2).SetText("Lv." + i.Level), this.GetText(7)),
             o = (i.Signature && "" !== i.Signature ? (r.SetText(i.Signature), this.GetItem(20).SetUIActive(!0)) : this.GetItem(20).SetUIActive(!1), this.GetItem(5)),
-            a = this.GetItem(6);
+            h = this.GetItem(6);
         switch (i.PlayerCount) {
             case 2:
-                o.SetUIActive(!0), a.SetUIActive(!1);
+                o.SetUIActive(!0), h.SetUIActive(!1);
                 break;
             case 3:
-                o.SetUIActive(!0), a.SetUIActive(!0);
+                o.SetUIActive(!0), h.SetUIActive(!0);
                 break;
             default:
-                o.SetUIActive(!1), a.SetUIActive(!1)
+                o.SetUIActive(!1), h.SetUIActive(!1)
         }
         var s = ModelManager_1.ModelManager.WorldLevelModel.OriginWorldLevel,
             r = ModelManager_1.ModelManager.OnlineModel.EnterDiff,
             l = this.GetInteractionGroup(8),
-            h = this.GetText(9),
-            r = (i.WorldLevel > s + r ? (l.SetInteractable(!1), s = i.WorldLevel - r, LguiUtil_1.LguiUtil.SetLocalText(h, "ApplyBtnDisable", s)) : (LguiUtil_1.LguiUtil.SetLocalText(h, "ApplyBtnEnable"), l.SetInteractable(!0)), i.PlayerCard);
-        0 < r && (s = BackgroundCardById_1.configBackgroundCardById.GetConfig(r), this.SetTextureByPath(s.LongCardPath, this.GetTexture(21))), this.Nxa(i), this.sPa(i)
+            n = this.GetText(9),
+            r = (i.WorldLevel > s + r ? (l.SetInteractable(!1), s = i.WorldLevel - r, LguiUtil_1.LguiUtil.SetLocalText(n, "ApplyBtnDisable", s)) : (LguiUtil_1.LguiUtil.SetLocalText(n, "ApplyBtnEnable"), l.SetInteractable(!0)), i.PlayerCard);
+        0 < r && (s = BackgroundCardById_1.configBackgroundCardById.GetConfig(r), this.SetTextureByPath(s.LongCardPath, this.GetTexture(21))), this.Or0(i), this.sPa(i)
     }
     UNi(i) {
         this.GetButton(4).RootUIComp.SetUIActive(i), this.GetItem(12).SetUIActive(i), this.GetItem(10).SetUIActive(!i)
     }
-    Nxa(i) {
+    Or0(i) {
         var e;
-        PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedShowThirdPartyId() ? (e = "" !== i.PlayerDetails.Jxa, this.GetItem(23)?.SetUIActive(e), this.GetText(24)?.SetUIActive(e), e && (e = i.PlayerDetails.Qxa ?? "", this.GetText(24)?.SetText(e))) : (this.GetItem(23)?.SetUIActive(!1), this.GetText(24)?.SetUIActive(!1))
+        ControllerHolder_1.ControllerHolder.KuroSdkController?.NeedShowThirdPartyId() ? (e = "" !== (Info_1.Info.IsPs5Platform() ? i.PlayerDetails.Jxa : i.PlayerDetails.XboxUserId), this.GetTexture(23)?.SetUIActive(e), this.GetText(24)?.SetUIActive(e), e && (e = Info_1.Info.IsPs5Platform() ? i.PlayerDetails.Qxa : i.PlayerDetails.XboxOnlineId, this.GetText(24)?.SetText(e ?? "")), i = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyLogoTexturePath("40"), this.SetTextureByPath(i, this.GetTexture(23)), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyTextColor(0), this.GetText(24)?.SetColor(UE.Color.FromHex(e))) : (this.GetTexture(23)?.SetUIActive(!1), this.GetText(24)?.SetUIActive(!1))
     }
     sPa(i) {
-        !PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedShowThirdPartyId() || "" !== i.PlayerDetails.Jxa ? this.GetItem(25)?.SetUIActive(!1) : this.GetItem(25)?.SetUIActive(!0)
+        !ControllerHolder_1.ControllerHolder.KuroSdkController?.NeedShowThirdPartyId() || "" !== (Info_1.Info.IsPs5Platform() ? i.PlayerDetails.Jxa : i.PlayerDetails.XboxUserId) ? this.GetItem(25)?.SetUIActive(!1) : this.GetItem(25)?.SetUIActive(!0)
     }
 }
 exports.OnlineHallItem = OnlineHallItem;

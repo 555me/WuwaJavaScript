@@ -146,7 +146,7 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase {
         }, this.pqe = t => {
             this.L6e = Time_1.Time.Now;
             t = this.mFi[t];
-            ModelManager_1.ModelManager.ComposeModel.CurrentComposeListType !== t && (ModelManager_1.ModelManager.ComposeModel.CurrentComposeListType = t, this.GTi(), this.OTi(), this.SPe?.PlayLevelSequenceByName("Switch"), 4 !== t) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FinishGuideStepByEvent, "ComposeCarryOnView")
+            ModelManager_1.ModelManager.ComposeModel.CurrentComposeListType !== t && (ModelManager_1.ModelManager.ComposeModel.CurrentComposeListType = t, this.GTi(), this.OTi(), this.SPe?.PlayLevelSequenceByName("Switch", !0), 4 !== t) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FinishGuideStepByEvent, "ComposeCarryOnView")
         }, this.OTi = () => {
             switch (ModelManager_1.ModelManager.ComposeModel.CurrentComposeListType) {
                 case 1:
@@ -200,7 +200,7 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase {
                 ComposeController_1.ComposeController.PlayCompositeLoopDisplay()
             })
         }, this.jjl = () => {
-            this.GetItem(26)?.SetUIActive(!1), this.Ivt?.SetCloseBtnShowState(!0), this.wjl && this.EGt?.GetScrollItemByIndex(0)?.SetComposeChangeAble(!0), this.SPe?.PlayLevelSequenceByName("PopupHide")
+            this.GetItem(26)?.SetUIActive(!1), this.Ivt?.SetCloseBtnShowState(!0), this.wjl && this.EGt?.GetScrollItemByIndex(0)?.SetComposeChangeAble(!0), this.SPe?.PlayLevelSequenceByName("PopupHide", !0)
         }
     }
     OnRegisterComponent() {
@@ -569,7 +569,7 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase {
         return t
     }
     Pjl() {
-        this.GetItem(26)?.SetUIActive(!0), this.Ivt?.SetCloseBtnShowState(!1), this.EGt?.GetScrollItemByIndex(0)?.SetComposeChangeAble(!1), this.kjl(), this.SPe?.PlayLevelSequenceByName("PopupShow"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FinishGuideStepByEvent, "ComposeCarryOnView")
+        this.GetItem(26)?.SetUIActive(!0), this.Ivt?.SetCloseBtnShowState(!1), this.EGt?.GetScrollItemByIndex(0)?.SetComposeChangeAble(!1), this.kjl(), this.SPe?.PlayLevelSequenceByName("PopupShow", !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FinishGuideStepByEvent, "ComposeCarryOnView")
     }
     kjl() {
         var t;

@@ -15,7 +15,7 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     TICK_INTERVAL = 100;
 class BindingExpressionComponentHolder {
     constructor(t) {
-        this.Yre = t, this.Mhg = new Map, this.Ehg = new Set, this.Ihg = new Map, this.Thg = new Map, this.bhg = new Map, this.Xwg = new Map, this.Rhg = !1, this.dap = !1, this.fap = !1, this.e8 = 0, this.Rqe = void 0, this.whg = 0, this.BindingMapTrackDataCache = new Map, this.Phg = t => {
+        this.Yre = t, this.Mhg = new Map, this.Ehg = new Set, this.Ihg = new Map, this.Thg = new Map, this.bhg = new Map, this.Xwg = new Map, this.Rhg = !1, this.lCp = !1, this._Cp = !1, this.e8 = 0, this.Rqe = void 0, this.whg = 0, this.BindingMapTrackDataCache = new Map, this.Phg = t => {
             var e, t = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t);
             t?.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay && this.Ehg.has(t.TreeConfigId) && (this.Ehg.has(this.whg) || (this.whg = t.TreeConfigId), e = this.Xwg.get(t.TreeConfigId) ?? 0, this.AddBindingExpression(e, t.TreeConfigId))
         }, this.Ahg = (t, e) => {
@@ -70,10 +70,10 @@ class BindingExpressionComponentHolder {
         return !1
     }
     OnBindingNodeTextUpdate() {
-        this.dap = !0
+        this.lCp = !0
     }
     OnBindingNodeTrackMarkUpdate() {
-        this.fap = !0
+        this._Cp = !0
     }
     GetShowData(t) {
         return this.Ohg()
@@ -134,7 +134,7 @@ class BindingExpressionComponentHolder {
         t && this.Yre.IsTracking && (t.SetTrack(!1), t.SetTrack(!0))
     }
     Dhg(t) {
-        this.IsValid() && (this.e8 += t, this.e8 < TICK_INTERVAL || (t = this.e8 = 0, (t = (t |= this.dap ? 1 : 0) | (this.fap ? 2 : 0)) && this.Yre.IsTracking && (this.dap = !1, this.fap = !1, this.EnableTrack(!0, void 0, t))))
+        this.IsValid() && (this.e8 += t, this.e8 < TICK_INTERVAL || (t = this.e8 = 0, (t = (t |= this.lCp ? 1 : 0) | (this._Cp ? 2 : 0)) && this.Yre.IsTracking && (this.lCp = !1, this._Cp = !1, this.EnableTrack(!0, void 0, t))))
     }
     Uhg(t) {
         var e = this.whg,

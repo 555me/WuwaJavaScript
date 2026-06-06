@@ -35,10 +35,10 @@ const CustomPromise_1 = require("../../Core/Common/CustomPromise"),
 exports.WAIT_ENTITY_ERROR_TIME = 9e4;
 class LevelGeneralNetworks {
     static Register() {
-        Net_1.Net.Register(15472, this.QUe), Net_1.Net.Register(22106, LevelGeneralNetworks.XUe), Net_1.Net.Register(29975, LevelGeneralNetworks.$Ue), Net_1.Net.Register(18246, LevelGeneralNetworks.YUe), Net_1.Net.Register(22682, LevelGeneralNetworks.JUe), Net_1.Net.Register(23994, this.zUe), Net_1.Net.Register(22213, this.XTl), Net_1.Net.Register(26863, this.ZUe), Net_1.Net.Register(23547, this.Iqn), Net_1.Net.Register(23730, this.eAe), Net_1.Net.Register(16559, this.tAe), Net_1.Net.Register(28976, this.iAe), Net_1.Net.Register(29571, this.mza), Net_1.Net.Register(25313, this.dza), Net_1.Net.Register(15230, this.rAe), Net_1.Net.Register(22889, this.nAe), Net_1.Net.Register(23882, this.sAe), Net_1.Net.Register(18628, this.HPl), Net_1.Net.Register(20311, this.aAe), Net_1.Net.Register(26559, this.hAe), Net_1.Net.Register(17512, this.lAe), Net_1.Net.Register(23783, this._Ae), Net_1.Net.Register(25047, this.uAe), Net_1.Net.Register(22867, this.URn), Net_1.Net.Register(26297, this.Pm1), Net_1.Net.Register(23597, this.sQs), Net_1.Net.Register(29437, this.mla), Net_1.Net.Register(18945, this.u3a), Net_1.Net.Register(27222, this.$Ja), Net_1.Net.Register(19787, this.$rh), Net_1.Net.Register(22039, this.xal), Net_1.Net.Register(27558, this.yMl), Net_1.Net.Register(27464, this.rEl), Net_1.Net.Register(17973, this.oEl), Net_1.Net.Register(21096, this.nEl), Net_1.Net.Register(29128, this.FTl), Net_1.Net.Register(27187, this.mwl), Net_1.Net.Register(20920, this.ujl), Net_1.Net.Register(17710, this.R2_), Net_1.Net.Register(17348, this.A2_), Net_1.Net.Register(24112, this.kZ_), Net_1.Net.Register(24591, this.Flc), Net_1.Net.Register(21710, this.XS1), Net_1.Net.Register(22377, this.ob1), Net_1.Net.Register(25667, this.B5u), Net_1.Net.Register(27130, this.Zjd), Net_1.Net.Register(23004, this.OnRollBlockOpenGamePlayNotify), Net_1.Net.Register(16393, this.OnRollBlockCloseGamePlayNotify), Net_1.Net.Register(29853, this.OnRbBlockStateChangeNotify), Net_1.Net.Register(22149, this.OnRollBlockUpdateGamePlayNotify), Net_1.Net.Register(27890, this.OnRollBlockResetGamePlayNotify), Net_1.Net.Register(26890, this.OnRollBlockUpdateAvailableInputsNotify), Net_1.Net.Register(26039, this.OnRollBlockItemUpdateNotify), Net_1.Net.Register(23165, this.OnBeamReceiveNotify)
+        Net_1.Net.Register(24942, this.QUe), Net_1.Net.Register(15046, LevelGeneralNetworks.XUe), Net_1.Net.Register(19171, LevelGeneralNetworks.$Ue), Net_1.Net.Register(28300, LevelGeneralNetworks.YUe), Net_1.Net.Register(20267, LevelGeneralNetworks.JUe), Net_1.Net.Register(28018, this.zUe), Net_1.Net.Register(29566, this.XTl), Net_1.Net.Register(20574, this.ZUe), Net_1.Net.Register(25706, this.Iqn), Net_1.Net.Register(20725, this.eAe), Net_1.Net.Register(23397, this.tAe), Net_1.Net.Register(28791, this.iAe), Net_1.Net.Register(22953, this.mza), Net_1.Net.Register(17733, this.dza), Net_1.Net.Register(29714, this.rAe), Net_1.Net.Register(17762, this.nAe), Net_1.Net.Register(28170, this.sAe), Net_1.Net.Register(24421, this.HPl), Net_1.Net.Register(26599, this.aAe), Net_1.Net.Register(15823, this.hAe), Net_1.Net.Register(26205, this.lAe), Net_1.Net.Register(26489, this._Ae), Net_1.Net.Register(17454, this.uAe), Net_1.Net.Register(29933, this.URn), Net_1.Net.Register(26011, this.Pm1), Net_1.Net.Register(24523, this.sQs), Net_1.Net.Register(19896, this.mla), Net_1.Net.Register(27997, this.u3a), Net_1.Net.Register(27455, this.$Ja), Net_1.Net.Register(23715, this.$rh), Net_1.Net.Register(18361, this.xal), Net_1.Net.Register(22505, this.yMl), Net_1.Net.Register(26326, this.rEl), Net_1.Net.Register(23958, this.oEl), Net_1.Net.Register(23961, this.nEl), Net_1.Net.Register(24313, this.FTl), Net_1.Net.Register(22363, this.mwl), Net_1.Net.Register(15317, this.ujl), Net_1.Net.Register(23545, this.R2_), Net_1.Net.Register(29389, this.A2_), Net_1.Net.Register(27824, this.kZ_), Net_1.Net.Register(17387, this.Flc), Net_1.Net.Register(29441, this.XS1), Net_1.Net.Register(27252, this.ob1), Net_1.Net.Register(17161, this.B5u), Net_1.Net.Register(15971, this.Zjd), Net_1.Net.Register(23580, this.OnRollBlockOpenGamePlayNotify), Net_1.Net.Register(25682, this.OnRollBlockCloseGamePlayNotify), Net_1.Net.Register(20120, this.OnRbBlockStateChangeNotify), Net_1.Net.Register(24741, this.OnRollBlockUpdateGamePlayNotify), Net_1.Net.Register(18830, this.OnRollBlockResetGamePlayNotify), Net_1.Net.Register(29199, this.OnRollBlockUpdateAvailableInputsNotify), Net_1.Net.Register(29756, this.OnRollBlockItemUpdateNotify), Net_1.Net.Register(21711, this.OnBeamReceiveNotify)
     }
     static UnRegister() {
-        Net_1.Net.UnRegister(15472), Net_1.Net.UnRegister(22106), Net_1.Net.UnRegister(29975), Net_1.Net.UnRegister(18246), Net_1.Net.UnRegister(23994), Net_1.Net.UnRegister(26863), Net_1.Net.UnRegister(23547), Net_1.Net.UnRegister(23730), Net_1.Net.UnRegister(28976), Net_1.Net.UnRegister(29571), Net_1.Net.UnRegister(25313), Net_1.Net.UnRegister(15230), Net_1.Net.UnRegister(23882), Net_1.Net.UnRegister(20311), Net_1.Net.UnRegister(17512), Net_1.Net.UnRegister(23783), Net_1.Net.UnRegister(25047), Net_1.Net.UnRegister(22867), Net_1.Net.UnRegister(26297), Net_1.Net.UnRegister(29437), Net_1.Net.UnRegister(18945), Net_1.Net.UnRegister(27222), Net_1.Net.UnRegister(19787), Net_1.Net.UnRegister(22039), Net_1.Net.UnRegister(27558), Net_1.Net.UnRegister(27464), Net_1.Net.UnRegister(17973), Net_1.Net.UnRegister(21096), Net_1.Net.UnRegister(29128), Net_1.Net.UnRegister(27187), Net_1.Net.UnRegister(20920), Net_1.Net.UnRegister(17710), Net_1.Net.UnRegister(17348), Net_1.Net.UnRegister(24112), Net_1.Net.UnRegister(24591), Net_1.Net.UnRegister(25667), Net_1.Net.UnRegister(27130), Net_1.Net.UnRegister(23004), Net_1.Net.UnRegister(16393), Net_1.Net.UnRegister(29853), Net_1.Net.UnRegister(22149), Net_1.Net.UnRegister(27890), Net_1.Net.UnRegister(26890)
+        Net_1.Net.UnRegister(24942), Net_1.Net.UnRegister(15046), Net_1.Net.UnRegister(19171), Net_1.Net.UnRegister(28300), Net_1.Net.UnRegister(28018), Net_1.Net.UnRegister(20574), Net_1.Net.UnRegister(25706), Net_1.Net.UnRegister(20725), Net_1.Net.UnRegister(28791), Net_1.Net.UnRegister(22953), Net_1.Net.UnRegister(17733), Net_1.Net.UnRegister(29714), Net_1.Net.UnRegister(28170), Net_1.Net.UnRegister(26599), Net_1.Net.UnRegister(26205), Net_1.Net.UnRegister(26489), Net_1.Net.UnRegister(17454), Net_1.Net.UnRegister(29933), Net_1.Net.UnRegister(26011), Net_1.Net.UnRegister(19896), Net_1.Net.UnRegister(27997), Net_1.Net.UnRegister(27455), Net_1.Net.UnRegister(23715), Net_1.Net.UnRegister(18361), Net_1.Net.UnRegister(22505), Net_1.Net.UnRegister(26326), Net_1.Net.UnRegister(23958), Net_1.Net.UnRegister(23961), Net_1.Net.UnRegister(24313), Net_1.Net.UnRegister(22363), Net_1.Net.UnRegister(15317), Net_1.Net.UnRegister(23545), Net_1.Net.UnRegister(29389), Net_1.Net.UnRegister(27824), Net_1.Net.UnRegister(17387), Net_1.Net.UnRegister(17161), Net_1.Net.UnRegister(15971), Net_1.Net.UnRegister(23580), Net_1.Net.UnRegister(25682), Net_1.Net.UnRegister(20120), Net_1.Net.UnRegister(24741), Net_1.Net.UnRegister(18830), Net_1.Net.UnRegister(29199)
     }
     static cAe(e) {
         var t, o = MathUtils_1.MathUtils.LongToNumber(e.F4n),
@@ -127,11 +127,11 @@ class LevelGeneralNetworks {
     }
     static RequestSceneItemStateChange(e, t) {
         var o = Protocol_1.Aki.Protocol.fms.create();
-        o.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), o.Q5n = t, Net_1.Net.Call(17910, o, e => {})
+        o.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), o.Q5n = t, Net_1.Net.Call(20368, o, e => {})
     }
     static RequestActiveOrDeactiveManipulateFx(e, t) {
         var o = Protocol_1.Aki.Protocol.Dds.create();
-        o.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), o.q5n = t, Net_1.Net.Call(18830, o, e => {})
+        o.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), o.q5n = t, Net_1.Net.Call(23913, o, e => {})
     }
     static RequestAwakePbEntity(e, t) {}
     static RequestSpawnPbEntity(e, t) {
@@ -139,36 +139,36 @@ class LevelGeneralNetworks {
     }
     static RequestChangeEntityState(t, e) {
         var o = Protocol_1.Aki.Protocol.pds.create();
-        o.F4n = t.EntityId, o.X5n = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t.State), Net_1.Net.Call(15162, o, e => {
+        o.F4n = t.EntityId, o.X5n = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t.State), Net_1.Net.Call(24618, o, e => {
             e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 7, "[ControllerHolder.LevelGeneralController.RequestChangeEntityState] 请求实体状态改变成功", ["PbDataId:", t.EntityId], ["TargetState:", t.State])
         })
     }
     static RequestEntitySendEvent(t, o) {
         var e;
-        void 0 === EntitySelfEventConfigByKey_1.configEntitySelfEventConfigByKey.GetConfig(o) ? Log_1.Log.CheckError() && Log_1.Log.Error("Level", 64, "[ControllerHolder.LevelGeneralController.RequestEntitySendEvent] 不能获取实体事件配置，请在s.实体自身事件文件夹中添加配置", ["creatureDataId:", t], ["eventKey:", o]) : ((e = Protocol_1.Aki.Protocol.tts.create()).F4n = t, e.$5n = o, Net_1.Net.Call(27541, e, e => {
+        void 0 === EntitySelfEventConfigByKey_1.configEntitySelfEventConfigByKey.GetConfig(o) ? Log_1.Log.CheckError() && Log_1.Log.Error("Level", 64, "[ControllerHolder.LevelGeneralController.RequestEntitySendEvent] 不能获取实体事件配置，请在s.实体自身事件文件夹中添加配置", ["creatureDataId:", t], ["eventKey:", o]) : ((e = Protocol_1.Aki.Protocol.tts.create()).F4n = t, e.$5n = o, Net_1.Net.Call(29845, e, e => {
             e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 35, "[ControllerHolder.LevelGeneralController.EntitySendEventResponse] 请求实体监听事件成功", ["creatureDataId:", t], ["eventKey:", o])
         }))
     }
     static RequestDoAction(e, t) {}
     static RequestSetInitTagRequest(e) {
         var t;
-        e && ((t = Protocol_1.Aki.Protocol.Vds.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(23310, t, e => {}))
+        e && ((t = Protocol_1.Aki.Protocol.Vds.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(24591, t, e => {}))
     }
     static RequestActionsFinish(e, t, o, r, a) {
         var n = Protocol_1.Aki.Protocol.d$n.create();
-        n.W5n = e, n.w5n = t, n.K5n = o, n.J5n = r, Net_1.Net.Call(16650, n, a)
+        n.W5n = e, n.w5n = t, n.K5n = o, n.J5n = r, Net_1.Net.Call(27403, n, a)
     }
     static RequestEntityInteractOption(e, t, o, r) {
         var a = Protocol_1.Aki.Protocol.Res.create();
-        a.F4n = MathUtils_1.MathUtils.NumberToLong(e), a.z5n = t, r && (a.Z5n = r), Net_1.Net.Call(26412, a, o)
+        a.F4n = MathUtils_1.MathUtils.NumberToLong(e), a.z5n = t, r && (a.Z5n = r), Net_1.Net.Call(15250, a, o)
     }
     static RequestEntityDynamicInteractOption(e, t, o) {
         var r = Protocol_1.Aki.Protocol.Ues.create();
-        r.F4n = MathUtils_1.MathUtils.NumberToLong(e), r.e6n = t, Net_1.Net.Call(20926, r, o)
+        r.F4n = MathUtils_1.MathUtils.NumberToLong(e), r.e6n = t, Net_1.Net.Call(17213, r, o)
     }
     static RequestEntityRandomInteractOption(e, t, o) {
         var r = Protocol_1.Aki.Protocol.Aes.create();
-        r.F4n = MathUtils_1.MathUtils.NumberToLong(e), r.z5n = t, Net_1.Net.Call(29862, r, o)
+        r.F4n = MathUtils_1.MathUtils.NumberToLong(e), r.z5n = t, Net_1.Net.Call(26064, r, o)
     }
     static RequestClientTeleportByClientTrigger(e, t, o, r, a, n, l) {
         var i = Protocol_1.Aki.Protocol.Gg_.create(),
@@ -177,15 +177,15 @@ class LevelGeneralNetworks {
             a = (r.c5n = a, Protocol_1.Aki.Protocol.IOs.create()),
             _ = (a.fvs = Protocol_1.Aki.Protocol.TOs.Proto_ClientTriggerActionCtx, Protocol_1.Aki.Protocol.aw_.create()),
             n = (_.SDs = n, Protocol_1.Aki.Protocol.DOs.create());
-        n.v9n = t, n.w5n = e, _.eps = n, a.dpl = _, r.gpl = a, o.Cpl = r, i.ppl = o, Net_1.Net.Call(16538, i, l)
+        n.v9n = t, n.w5n = e, _.eps = n, a.dpl = _, r.gpl = a, o.Cpl = r, i.ppl = o, Net_1.Net.Call(21488, i, l)
     }
     static RequestClientTeleportByNoRenderPortal(e, t, o, r, a) {
         var n = Protocol_1.Aki.Protocol.Gg_.create();
-        n.TI_ = t, n.P5n = Protocol_1.Aki.Protocol.Gks.create(), n.P5n.X = o.X, n.P5n.Y = o.Y, n.P5n.Z = o.Z, n.g8n = Protocol_1.Aki.Protocol.D2s.create(), n.g8n.Roll = r.Roll, n.g8n.Pitch = r.Pitch, n.g8n.Yaw = r.Yaw, n.mpl = Protocol_1.Aki.Protocol.Xw_.Proto_NoRenderPortalComponent, n.ppl = Protocol_1.Aki.Protocol.Yw_.create(), n.ppl.MIl = Protocol_1.Aki.Protocol.MIl.create(), n.ppl.MIl.A5n = e, Net_1.Net.Call(16538, n, a)
+        n.TI_ = t, n.P5n = Protocol_1.Aki.Protocol.Gks.create(), n.P5n.X = o.X, n.P5n.Y = o.Y, n.P5n.Z = o.Z, n.g8n = Protocol_1.Aki.Protocol.D2s.create(), n.g8n.Roll = r.Roll, n.g8n.Pitch = r.Pitch, n.g8n.Yaw = r.Yaw, n.mpl = Protocol_1.Aki.Protocol.Xw_.Proto_NoRenderPortalComponent, n.ppl = Protocol_1.Aki.Protocol.Yw_.create(), n.ppl.MIl = Protocol_1.Aki.Protocol.MIl.create(), n.ppl.MIl.A5n = e, Net_1.Net.Call(21488, n, a)
     }
     static RequestClientTeleportVehicle(e, t, o, r) {
         var a = Protocol_1.Aki.Protocol.kGf.create();
-        a.OGf = e, a.P5n = t, a.g8n = o, Net_1.Net.Call(21938, a, r)
+        a.OGf = e, a.P5n = t, a.g8n = o, Net_1.Net.Call(27381, a, r)
     }
     static IsEntityEnableAwake(e) {
         if (ModelManager_1.ModelManager.GameModeModel.IsMulti && ModelManager_1.ModelManager.PlayerInfoModel.GetId() !== ModelManager_1.ModelManager.CreatureModel.GetWorldOwner())
@@ -261,7 +261,7 @@ class LevelGeneralNetworks {
     }
     static RequestPlayerAccessEffectArea(e, t) {
         var o = Protocol_1.Aki.Protocol.Ugs.create();
-        o.zWn = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), o.i6n = t ? Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter : Protocol_1.Aki.Protocol.i6n.Proto_RangeLeave, Net_1.Net.Call(29680, o, e => {})
+        o.zWn = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e)), o.i6n = t ? Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter : Protocol_1.Aki.Protocol.i6n.Proto_RangeLeave, Net_1.Net.Call(28654, o, e => {})
     }
     static aQs(e, t, o) {
         e = ModelManager_1.ModelManager.CreatureModel.GetEntity(e)?.Entity?.GetComponent(243);
@@ -269,14 +269,14 @@ class LevelGeneralNetworks {
     }
     static PushEntityTimeDilation(e, t) {
         var o = Protocol_1.Aki.Protocol.Cm_.create();
-        o.F4n = e, o.dKn = t, Net_1.Net.Send(27797, o)
+        o.F4n = e, o.dKn = t, Net_1.Net.Send(23518, o)
     }
     static CheckEntityCanPushTimeDilation(e) {
         return !ModelManager_1.ModelManager.GameModeModel.IsMulti && 1 === e
     }
     static RequestEntityCameraAlertStateChange(o, r) {
         var e = Protocol_1.Aki.Protocol.Xp_.create();
-        e.F4n = o, e.eOl = r, Net_1.Net.Call(25259, e, e => {
+        e.F4n = o, e.eOl = r, Net_1.Net.Call(22742, e, e => {
             var t = !r && e?.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_CameraAlertHasNotAlert || r && e?.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_CameraAlertHasAlert;
             e && (t || e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) || Log_1.Log.CheckError() && Log_1.Log.Error("Level", 35, "[LevelGeneralNetworks.RequestEntityCameraAlertStateChange] 请求摄像头预警触发状态变更失败", ["CreatureDataId", o], ["IsAlert", r])
         })
@@ -313,12 +313,12 @@ class LevelGeneralNetworks {
     }
     static async k5u(e, t) {
         e ? ModelManager_1.ModelManager.GameModeModel.EnableHLODStreaming(1) : ModelManager_1.ModelManager.GameModeModel.DisableHLODStreaming(1), ModelManager_1.ModelManager.GameModeModel.ForceClientTravel = !0, this.n8u = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.ForceClientTravelModify, this.s8u), ModelManager_1.ModelManager.LoadingModel.LoadingTexturePathOverride = t;
-        e = await this.n8u.Promise, ModelManager_1.ModelManager.GameModeModel.ForceClientTravel = !1, ModelManager_1.ModelManager.LoadingModel.LoadingTexturePathOverride = void 0, this.n8u = void 0, t = Protocol_1.Aki.Protocol.R5u.create(), t = await Net_1.Net.CallAsync(27383, t);
+        e = await this.n8u.Promise, ModelManager_1.ModelManager.GameModeModel.ForceClientTravel = !1, ModelManager_1.ModelManager.LoadingModel.LoadingTexturePathOverride = void 0, this.n8u = void 0, t = Protocol_1.Aki.Protocol.R5u.create(), t = await Net_1.Net.CallAsync(18342, t);
         t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("Level", 72, "[LevelGeneralNetworks] LowMemoryChangeSceneFinish response", ["ErrorCode", t?.Q4n], ["FromForceClientTravel", e])
     }
     static PushCharacterMoveToPointEnd(e, t) {
         var o = Protocol_1.Aki.Protocol.kjd.create();
-        o.F4n = e, o.LAc = t, Net_1.Net.Send(17619, o)
+        o.F4n = e, o.LAc = t, Net_1.Net.Send(20593, o)
     }
     static HandleRecvCharacterMoveToPoint(e, t) {
         const o = e.GetComponent(0).GetCreatureDataId(),
@@ -338,7 +338,8 @@ class LevelGeneralNetworks {
                 Callback: e => {
                     e = 1 !== e;
                     r === Protocol_1.Aki.Protocol.kks.Proto_Player && LevelGamePlayUtils_1.LevelGamePlayUtils.TogglePlayerControl(!0, "CharacterMoveToPoint:End"), LevelGeneralNetworks.PushCharacterMoveToPointEnd(o, e)
-                }
+                },
+                EnablePlayerAccurateMoveToTarget: t.PEp
             };
         switch (r) {
             case Protocol_1.Aki.Protocol.kks.Proto_Player:
@@ -352,11 +353,11 @@ class LevelGeneralNetworks {
                 return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[CharacterMoveToPoint] 不支持的实体类型", ["CreatureDataId", o], ["EntityId", e.Id], ["EntityType", r]))
         }
         t = e.GetComponent(50);
-        t?.IsMovingToLocation() && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 39, "[CharacterMoveToPoint]正在移动中，先停止当前移动并触发回调", ["CreatureDataId", o], ["EntityId", e.Id], ["EntityType", r]), t.MoveToLocationEnd(2)), t?.MoveAlongPath(a)
+        t?.IsMovingToLocation() && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 39, "[CharacterMoveToPoint]正在移动中，先停止当前移动并触发回调", ["CreatureDataId", o], ["EntityId", e.Id], ["EntityType", r]), t.StopMoveWithCallback(2, "LevelGeneralNetworks.HandleRecvCharacterMoveToPoint")), t?.MoveAlongPath(a, "LevelGeneralNetworks.HandleRecvCharacterMoveToPoint")
     }
     static HandleRecvChracterMoveToPointEnd(e, t) {
         e = e.GetComponent(50);
-        e?.IsMovingToLocation() && (t ? e.MoveToLocationEnd(2) : e.MoveToLocationEnd(1))
+        e?.IsMovingToLocation() && (t ? e.StopMoveWithCallback(2, "LevelGeneralNetworks.HandleRecvChracterMoveToPointEnd") : e.StopMoveWithCallback(1, "LevelGeneralNetworks.HandleRecvChracterMoveToPointEnd"))
     }
 }
 exports.LevelGeneralNetworks = LevelGeneralNetworks, (_a = LevelGeneralNetworks).XUe = o => {
@@ -637,12 +638,16 @@ exports.LevelGeneralNetworks = LevelGeneralNetworks, (_a = LevelGeneralNetworks)
             ControllerHolder_1.ControllerHolder.LevelGeneralController.LevelEventLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 18, "服务端驱动执行行为组（TargetGearHitPart）", ["CreatureDataId", a]), LevelGeneralNetworks.OId(t, a, o.DId.xId, o.DId.BId);
             break;
         case Protocol_1.Aki.Protocol.TOs.Proto_FlowerPollutionActionCtx:
-            n = MathUtils_1.MathUtils.LongToNumber(o.kzC.eps.w5n);
-            SceneItemUtility_1.SceneItemUtility.HandleFlowerPollutionActionByServerNotify(t, n, o.kzC.qzC);
+            n = MathUtils_1.MathUtils.LongToNumber(o.Zsp.eps.w5n);
+            SceneItemUtility_1.SceneItemUtility.HandleFlowerPollutionActionByServerNotify(t, n, o.Zsp.eap);
             break;
         case Protocol_1.Aki.Protocol.TOs.elf:
             e = MathUtils_1.MathUtils.LongToNumber(o.elf.eps.w5n);
-            SceneItemUtility_1.SceneItemUtility.HandleExploreInteractActionByServerNotify(t, e)
+            SceneItemUtility_1.SceneItemUtility.HandleExploreInteractActionByServerNotify(t, e);
+            break;
+        case Protocol_1.Aki.Protocol.TOs.Proto_EntityQuickHackSkill:
+            a = o.hap, n = MathUtils_1.MathUtils.LongToNumber(a.eps.w5n);
+            ControllerHolder_1.ControllerHolder.LevelGeneralController.LevelEventLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 48, "服务端驱动执行行为组（EntityQuickHackSkill）", ["CreatureDataId", n]), SceneItemUtility_1.SceneItemUtility.HandleEntityQuickHackSkillActionByServerNotify(t, n, a.r5n, a.eys)
     }
 }, LevelGeneralNetworks.sAe = n => {
     const l = MathUtils_1.MathUtils.LongToNumber(n.j5n);

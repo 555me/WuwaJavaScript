@@ -2,12 +2,14 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 });
-const UE = require("ue");
-class TsAnimNotifyEnableEntity extends UE.KuroAnimNotify {
+const TsAnimNotifyBase_1 = require("./TsAnimNotifyBase");
+class TsAnimNotifyEnableEntity extends TsAnimNotifyBase_1.default {
     constructor() {
         super(...arguments), this.IsEnable = !1
     }
-    Constructor() {}
+    Constructor() {
+        super.Constructor()
+    }
     K2_Notify(t, e) {
         return !0
     }

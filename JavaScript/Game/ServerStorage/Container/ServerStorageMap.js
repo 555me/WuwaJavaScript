@@ -30,6 +30,9 @@ class ServerStorageMap extends ServerStorageContainerEntry_1.ServerStorageContai
         var t = this.GetContainer();
         t.get(e) !== r && (t.set(e, r), this.MarkDirty())
     }
+    Delete(e) {
+        this.GetContainer().delete(e) && this.MarkDirty()
+    }
     Get(e) {
         return this.GetContainer().get(e)
     }

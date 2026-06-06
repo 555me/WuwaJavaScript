@@ -129,7 +129,7 @@ class LevelEventSetBattleState extends LevelGeneralBase_1.LevelEventBase {
             if (e && -1 !== e.GetLastPointRawIndex())
                 if (t.StandbyTags?.length || t.StandbyConfigs?.length) {
                     const o = Protocol_1.Aki.Protocol.Mgs.create();
-                    o.F4n = MathUtils_1.MathUtils.NumberToLong(i.CreatureData.GetCreatureDataId()), o.u5n = e.GetCurrentPatrolSplineId(), o.c5n = e.GetLastPointRawIndex(), o.m5n = 0, Net_1.Net.Call(26387, o, t => {
+                    o.F4n = MathUtils_1.MathUtils.NumberToLong(i.CreatureData.GetCreatureDataId()), o.u5n = e.GetCurrentPatrolSplineId(), o.c5n = e.GetLastPointRawIndex(), o.m5n = 0, Net_1.Net.Call(17752, o, t => {
                         t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 50, "请求状态机切换生态表演失败", ["CreatureId", o.F4n], ["PbDataId", i.CreatureData.GetPbDataId()], ["SplineId", o.u5n], ["Index", o.c5n], ["Tag", o.m5n])
                     })
                 } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "[NotifyMonsterStandByTags] 无对应待机表演配置，无法通知怪物切换表演状态");

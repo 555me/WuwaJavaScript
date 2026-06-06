@@ -38,7 +38,7 @@ class VillageInfrNewTipsView extends UiTickViewBase_1.UiTickViewBase {
     OnBeforeDestroy() {
         ModelManager_1.ModelManager.ItemModel.LastCloseTimeStamp = TimeUtil_1.TimeUtil.GetServerTimeStamp()
     }
-    OnFinishShowImplementImplementImplement() {
+    OnFinishShow() {
         this.CloseMe()
     }
 }

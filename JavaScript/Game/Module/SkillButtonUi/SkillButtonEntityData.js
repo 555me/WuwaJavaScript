@@ -246,7 +246,7 @@ class SkillButtonEntityData {
         }
     }
     Init(t, i) {
-        t = (this.EntityHandle = t).Entity, this.IsCurEntity = i, this.RoleId = SkillButtonUiController_1.SkillButtonUiController.GetRoleId(t), this.RoleConfig = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.RoleId), this.AttributeComponent = t.GetComponent(186), this.GameplayTagComponent = t.GetComponent(220), this.SkillComponent = t.GetComponent(45), this.CharacterSkillCdComponent = t.GetComponent(223), this.Cvl = t.GetComponent(245), i = ConfigManager_1.ConfigManager.SkillButtonConfig;
+        t = (this.EntityHandle = t).Entity, this.IsCurEntity = i, this.RoleId = SkillButtonUiController_1.SkillButtonUiController.GetRoleId(t), this.RoleConfig = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.RoleId), this.AttributeComponent = t.GetComponent(185), this.GameplayTagComponent = t.GetComponent(220), this.SkillComponent = t.GetComponent(45), this.CharacterSkillCdComponent = t.GetComponent(223), this.Cvl = t.GetComponent(245), i = ConfigManager_1.ConfigManager.SkillButtonConfig;
         this.SkillButtonConfigList = i.GetAllSkillButtonConfig(this.RoleId), this.SkillCommonButtonConfigList = i.GetAllSkillCommonButtonConfig(), 2 === this.RoleConfig.RoleType && (this.SkillButtonIndexConfig = i.GetSkillIndexConfig(this.RoleId), this.SkillButtonIndexConfig) || (this.SkillButtonIndexConfig = i.GetSkillIndexConfig(0)), this.vyo(), this.Myo(), this.c$e(), this.IsCurEntity && this.RefreshBehaviorButtonState()
     }
     OnChangeRole(t) {

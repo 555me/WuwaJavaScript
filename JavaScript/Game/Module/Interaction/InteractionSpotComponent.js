@@ -1,11 +1,11 @@
 "use strict";
-var InteractionSpotComponent_1, __decorate = this && this.__decorate || function(t, e, i, n) {
-    var o, s = arguments.length,
-        r = s < 3 ? e : null === n ? n = Object.getOwnPropertyDescriptor(e, i) : n;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, e, i, n);
+var InteractionSpotComponent_1, __decorate = this && this.__decorate || function(t, e, i, o) {
+    var s, n = arguments.length,
+        r = n < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, e, i, o);
     else
-        for (var h = t.length - 1; 0 <= h; h--)(o = t[h]) && (r = (s < 3 ? o(r) : 3 < s ? o(e, i, r) : o(e, i)) || r);
-    return 3 < s && r && Object.defineProperty(e, i, r), r
+        for (var h = t.length - 1; 0 <= h; h--)(s = t[h]) && (r = (n < 3 ? s(r) : 3 < n ? s(e, i, r) : s(e, i)) || r);
+    return 3 < n && r && Object.defineProperty(e, i, r), r
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
@@ -37,18 +37,18 @@ const cpp_1 = require("cpp"),
     InteractionSpotView_1 = require("./View/InteractionSpotView");
 let InteractionSpotComponent = InteractionSpotComponent_1 = class InteractionSpotComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Hte = void 0, this.xJr = void 0, this.BJr = void 0, this.Eqi = void 0, this.n8 = "", this.SpotView = void 0, this.Lqi = void 0, this.zq1 = void 0, this.Jq1 = void 0, this.Zq1 = void 0, this.Lz = Vector_1.Vector.Create(), this.FNl = void 0, this.Kr = !1, this.e21 = !0, this.yB = void 0, this.t21 = t => {
+        super(...arguments), this.Hte = void 0, this.xJr = void 0, this.BJr = void 0, this.Eqi = void 0, this.n8 = "", this.SpotView = void 0, this.Lqi = void 0, this.zq1 = void 0, this.Jq1 = void 0, this.Zq1 = void 0, this.Lz = Vector_1.Vector.Create(), this.FNl = void 0, this.Kr = !1, this.e21 = !0, this.yB = void 0, this.qt0 = !1, this.Gt0 = !1, this.t21 = t => {
             t = ModelManager_1.ModelManager.InteractionModel?.GetInteractEntityByIndex(t);
-            this.SpotView?.SetIsSelect(t === this.Entity.Id)
+            this.qt0 = t === this.Entity.Id, this.SpotView?.SetIsSelect(this.qt0)
         }, this.i21 = t => {
-            this.SpotView?.SetIsInEntityInteractRange(t)
+            this.Gt0 = t, this.SpotView?.SetIsInEntityInteractRange(this.Gt0)
         }, this.DestroyShowSpotEvent = () => {
             this.Jq1 && (EnvironmentalPerceptionController_1.EnvironmentalPerceptionController.DestroyPlayerPerceptionEvent(this.Jq1), this.Jq1 = void 0)
         }, this.OnSceneItemStateChange = (t, e) => {
-            -1278190765 === t && (this.DZs(), this.Yfe())
+            this.r21(), -1278190765 === t && (this.DZs(), this.Yfe())
         }, this.r21 = (t = !1) => {
             var e;
-            this.SpotView && (e = this.BJr?.GetInteractController()) && ((e = e.HasInteractOptions()) !== this.e21 || t) && (this.e21 = e, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.e21), this.e21 ? this.SpotView.Show() : this.SpotView.Hide())
+            !this.SpotView || (e = !!(this.BJr?.GetInteractController())?.GetInteractiveOption()) === this.e21 && !t || (this.e21 = e, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.e21), this.e21 ? this.SpotView.Show() : this.SpotView.Hide())
         }, this.o21 = t => {
             t.TrackTarget === this.Hte?.CreatureData?.GetPbDataId() && (this.FNl = t, this.SpotView?.SetIsTracking(!0), TimerSystem_1.TimerSystem.Next(() => {
                 ControllerHolder_1.ControllerHolder.TrackController.SetInteractSpotOccupied(t.TrackSource, t.Id, !!this.SpotView && this.e21)
@@ -81,12 +81,13 @@ let InteractionSpotComponent = InteractionSpotComponent_1 = class InteractionSpo
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSelectHintChange, this.t21) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSelectHintChange, this.t21), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnInEntityInteractRangeChange, this.i21) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnInEntityInteractRangeChange, this.i21), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnAddDynamicOption, this.r21) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnAddDynamicOption, this.r21), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnRemoveDynamicOption, this.r21) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnRemoveDynamicOption, this.r21), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.TrackMark, this.o21) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrackMark, this.o21), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.UnTrackMark, this.n21) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnTrackMark, this.n21), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.OnSceneItemStateChange) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.OnSceneItemStateChange)
     }
     s21() {
-        this.Zq1 || (this.Zq1 = new CustomPromise_1.CustomPromise, this.l21())
+        var t = this.Hte?.CreatureData?.GetPbDataId();
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] TryCreateSpot: ", ["pbDataId", t], ["hasCreatedPromise", !!this.Zq1], ["isDestroy", this.Kr]), this.Zq1 || (this.Zq1 = new CustomPromise_1.CustomPromise, this.l21())
     }
     async l21() {
         this.Kr = !1, this.e21 = !0;
         var t = this.Hte?.CreatureData?.GetPbDataId();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "等待交互点组件创建(开始)", ["pbDataId", t]), await this._21(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "等待交互点组件创建(开始)", ["pbDataId", t]), this.Zq1 ? this.Zq1.SetResult() : this.Yfe()
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] CreateSpot START: ", ["pbDataId", t]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "等待交互点组件创建(开始)", ["pbDataId", t]), await this._21(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] CreateSpot END: ", ["pbDataId", t], ["hasCreatedPromise", !!this.Zq1], ["isDestroy", this.Kr]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "等待交互点组件创建(完成)", ["pbDataId", t]), this.Zq1 ? this.Zq1.SetResult() : this.Yfe()
     }
     async _21() {
         return UiManager_1.UiManager.IsInited || (this.Lqi = new CustomPromise_1.CustomPromise, this.zq1 = () => {
@@ -94,17 +95,33 @@ let InteractionSpotComponent = InteractionSpotComponent_1 = class InteractionSpo
         }, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UiManagerInit, this.zq1), await this.Lqi.Promise), this.u21()
     }
     a21() {
-        this.Zq1 && (this.Lqi?.IsPending() && this.Lqi.SetResult(), this.Yfe(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("HudUnit", 31, "交互点组件销毁", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()])
+        var t = this.Hte?.CreatureData?.GetPbDataId();
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] TryDestroySpot: ", ["pbDataId", t], ["hasCreatedPromise", !!this.Zq1], ["isDestroy", this.Kr]), this.Zq1 && (this.Lqi?.IsPending() && this.Lqi.SetResult(), this.Yfe(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("HudUnit", 31, "交互点组件销毁", ["PbDataId", t])
     }
     async u21() {
-        this.n8 = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiItem_InteractionSpot");
-        var t = UiLayer_1.UiLayer.GetBattleViewUnit(1);
-        return this.Eqi = await UiActorPool_1.UiActorPool.GetAsync(this.n8, t), this.Kr ? (UiActorPool_1.UiActorPool.RecycleAsync(this.Eqi, this.n8), !1) : (this.Eqi.Actor.SetActorHiddenInGame(!1), this.SpotView = new InteractionSpotView_1.InteractionSpotView, this.SpotView?.SetOwnerEntity(this.Entity), this.SpotView?.SetOwnerActor(this.Hte?.Owner), UiModel_1.UiModel.AddNpcIconViewUnit(this.SpotView), await this.SpotView.CreateByActorAsync(this.Eqi.Actor), !this.Kr && (this._j1(), this.f21(), this.r21(!0), !0))
+        var t = this.Hte?.CreatureData?.GetPbDataId(),
+            e = (this.n8 = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiItem_InteractionSpot"), UiLayer_1.UiLayer.GetBattleViewUnit(1));
+        return this.Eqi = await UiActorPool_1.UiActorPool.GetAsync(this.n8, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] CreateSpotIcon: After GetAsync, ", ["pbDataId", t], ["hasUiPoolActor", !!this.Eqi], ["isDestroy", this.Kr]), this.Kr ? (UiActorPool_1.UiActorPool.RecycleAsync(this.Eqi, this.n8), !1) : (this.Eqi.Actor.SetActorHiddenInGame(!1), this.SpotView = new InteractionSpotView_1.InteractionSpotView, this.SpotView?.SetOwnerEntity(this.Entity), this.SpotView?.SetOwnerActor(this.Hte?.Owner), UiModel_1.UiModel.AddNpcIconViewUnit(this.SpotView), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] CreateSpotIcon: Before CreateByActorAsync, ", ["pbDataId", t], ["isDestroy", this.Kr]), await this.SpotView.CreateByActorAsync(this.Eqi.Actor), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] CreateSpotIcon: After CreateByActorAsync, ", ["pbDataId", t], ["isDestroy", this.Kr], ["hasSpotView", !!this.SpotView]), !this.Kr && (this.Ot0(), this._j1(), this.f21(), this.r21(!0), !0))
+    }
+    Ot0() {
+        this.SpotView && (this.SpotView.SetIsSelect(this.qt0), this.SpotView.SetIsInEntityInteractRange(this.Gt0))
     }
     Yfe() {
-        this.Kr = !0, this.SpotView && (UiModel_1.UiModel.RemoveNpcIconViewUnit(this.SpotView), this.e21 && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, !1), this.SpotView.DestroySelf(() => {
-            this.Eqi && (this.Eqi.Actor?.DetachRootComponentFromParent(), UiActorPool_1.UiActorPool.RecycleAsync(this.Eqi, this.n8), this.Eqi = void 0), this.FNl && ControllerHolder_1.ControllerHolder.TrackController.SetInteractSpotOccupied(this.FNl.TrackSource, this.FNl.Id, !1), this.SpotView = void 0
-        })), this.Zq1 = void 0
+        const t = this.Hte?.CreatureData?.GetPbDataId();
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] Destroy called: ", ["pbDataId", t], ["hasSpotView", !!this.SpotView], ["hasUiPoolActor", !!this.Eqi], ["isDestroy", this.Kr]);
+        var e = this.SpotView;
+        const i = this.Eqi,
+            o = this.n8,
+            s = this.FNl;
+        if (e || i) {
+            this.Kr = !0, this.Zq1 = void 0, this.SpotView = void 0, this.Eqi = void 0, this.FNl = void 0;
+            const n = () => {
+                s && ControllerHolder_1.ControllerHolder.TrackController.SetInteractSpotOccupied(s.TrackSource, s.Id, !1)
+            };
+            !e && i ? (i.Actor?.DetachRootComponentFromParent(), UiActorPool_1.UiActorPool.RecycleAsync(i, o), n()) : (UiModel_1.UiModel.RemoveNpcIconViewUnit(e), this.e21 && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, !1), e.DestroySelf(() => {
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] DestroySelf callback executed: ", ["pbDataId", t], ["hasUiPoolActor", !!i]), i && (i.Actor?.DetachRootComponentFromParent(), UiActorPool_1.UiActorPool.RecycleAsync(i, o)), n()
+            }))
+        } else this.Kr = !0, this.Zq1 = void 0
     }
     static k7r() {
         var t = UE.NewObject(UE.TraceLineElement.StaticClass());

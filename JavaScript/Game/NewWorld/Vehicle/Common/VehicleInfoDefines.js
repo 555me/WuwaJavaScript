@@ -25,7 +25,11 @@ class VehicleInfoDefines {
             case "Motorcycle":
                 return 6;
             case "CoBathingEmptyVehicle":
-                return 7
+                return 7;
+            case "Thunderbird":
+                return 8;
+            case "CyberpunkShareEmptyVehicle":
+                return 9
         }
         return 0
     }

@@ -38,7 +38,7 @@ let FreeCameraInputComponent = class FreeCameraInputComponent extends EntityComp
         }, this.Bbi = {
             Distance: 0,
             IsMoveBySelf: !0
-        }, this.TB1 = 0, this.bB1 = 0, this.RB1 = 0, this.YCo = void 0, this.x8i = void 0, this.cOC = Vector2D_1.Vector2D.Create(), this.CanCameraInput = !1, this.xFo = 0, this.PYe = Vector2D_1.Vector2D.Create(), this.InputCameraFov = (t, i) => {
+        }, this.TB1 = 0, this.bB1 = 0, this.RB1 = 0, this.YCo = void 0, this.x8i = void 0, this.P4C = Vector2D_1.Vector2D.Create(), this.CanCameraInput = !1, this.xFo = 0, this.PYe = Vector2D_1.Vector2D.Create(), this.InputCameraFov = (t, i) => {
             this.InputCameraFieldFov(i * FOV_STEP)
         }, this.InputCameraForward = (t, i) => {
             this.InputCameraMoveForward(i * MOVE_STEP)
@@ -54,10 +54,10 @@ let FreeCameraInputComponent = class FreeCameraInputComponent extends EntityComp
             this.CanCameraInput && (this.xFo = Time_1.Time.NowSeconds, this.x8i = t.GetLocalPointInPlane())
         }, this.B8i = t => {
             var i;
-            !this.CanCameraInput || 1 < TouchFingerManager_1.TouchFingerManager.GetTouchFingerCount() || InputSettings_1.InputSettings.IsInputKeyDown("RightMouseButton") ? (this.x8i = void 0, this.cOC.Reset()) : (i = this.x8i, this.x8i = t.GetLocalPointInPlane(), i && (t = this.x8i.X - i.X, i = this.x8i.Y - i.Y, this.cOC = Vector2D_1.Vector2D.Create(t, i), 0 != t && this.InputCameraMoveRight(-t), 0 != i) && this.InputCameraMoveForward(-i))
+            !this.CanCameraInput || 1 < TouchFingerManager_1.TouchFingerManager.GetTouchFingerCount() || InputSettings_1.InputSettings.IsInputKeyDown("RightMouseButton") ? (this.x8i = void 0, this.P4C.Reset()) : (i = this.x8i, this.x8i = t.GetLocalPointInPlane(), i && (t = this.x8i.X - i.X, i = this.x8i.Y - i.Y, this.P4C = Vector2D_1.Vector2D.Create(t, i), 0 != t && this.InputCameraMoveRight(-t), 0 != i) && this.InputCameraMoveForward(-i))
         }, this.b8i = t => {
             var i, e;
-            this.CanCameraInput && (this.cOC.Normalize(0) ? (e = Time_1.Time.NowSeconds - this.xFo, i = MathUtils_1.MathUtils.Clamp(this.cOC.X / e, -this.PYe.X, this.PYe.X), e = MathUtils_1.MathUtils.Clamp(this.cOC.Y / e, -this.PYe.Y, this.PYe.Y), this.wO1.Distance = TWEEN_TIME * i, this.LO1.Distance = TWEEN_TIME * e, this.SB1?.ReceiveCameraInput(this.LO1, this.wO1, this.Bbi, this.TB1, this.bB1, this.RB1, DRAG_TWEEN_TIME, CurveUtils_1.CurveUtils.CreateCurve(3, .5), !0), this.LWs(), this.x8i = void 0) : this.cOC.Reset())
+            this.CanCameraInput && (this.P4C.Normalize(0) ? (e = Time_1.Time.NowSeconds - this.xFo, i = MathUtils_1.MathUtils.Clamp(this.P4C.X / e, -this.PYe.X, this.PYe.X), e = MathUtils_1.MathUtils.Clamp(this.P4C.Y / e, -this.PYe.Y, this.PYe.Y), this.wO1.Distance = TWEEN_TIME * i, this.LO1.Distance = TWEEN_TIME * e, this.SB1?.ReceiveCameraInput(this.LO1, this.wO1, this.Bbi, this.TB1, this.bB1, this.RB1, DRAG_TWEEN_TIME, CurveUtils_1.CurveUtils.CreateCurve(3, .5), !0), this.LWs(), this.x8i = void 0) : this.P4C.Reset())
         }, this.N8i = t => {
             this.CanCameraInput && 0 !== t.scrollAxisValue && this.InputCameraFieldFov(t.scrollAxisValue)
         }, this.Eqt = (t, i) => {

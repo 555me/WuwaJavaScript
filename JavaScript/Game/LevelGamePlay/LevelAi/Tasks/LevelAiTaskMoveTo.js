@@ -24,13 +24,13 @@ class LevelAiTaskMoveTo extends LevelAiTask_1.LevelAiTask {
                 this.wTe(e)
             },
             ReturnFalseWhenNavigationFailed: !1
-        }), 3) : 1
+        }, "LevelAiTaskMoveTo.ExecuteTask"), 3) : 1
     }
     AbortTask() {
-        return this.Gce.StopMoveNew(), 2
+        return this.Gce.StopMoveNew("LevelAiTaskMoveTo.AbortTask"), 2
     }
     wTe(e) {
-        switch (this.Gce.StopMoveNew(), e) {
+        switch (this.Gce.StopMoveNew("LevelAiTaskMoveTo.TaskFinishCallBack"), e) {
             case 1:
                 this.FinishLatentTask(0);
                 break;

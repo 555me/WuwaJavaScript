@@ -26,7 +26,7 @@ class GameplayCueMoveSpline extends GameplayCueEffect_1.GameplayCueEffect {
     OnDestroy() {
         ActorSystem_1.ActorSystem.Put("GameplayCueMoveSpline.OnDestroy", this._Yo.GetOwner()), super.OnDestroy()
     }
-    AttachEffect() {
+    AttachEffect(e = 0) {
         var t = [new UE.Vector(-WIDTH, 0, 0), new UE.Vector(0, LENGTH, 0), new UE.Vector(WIDTH, 0, 0), new UE.Vector(0, -LENGTH, 0)],
             r = [new UE.Vector(0, TANGENT, 0), new UE.Vector(TANGENT, 0, 0), new UE.Vector(0, -TANGENT, 0), new UE.Vector(-TANGENT, 0, 0)],
             s = (this._Yo = this.dYo(), this._Yo.SetClosedLoop(!0), this._Yo.ClearSplinePoints(), UE.NewArray(UE.SplinePoint));

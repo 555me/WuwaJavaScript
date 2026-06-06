@@ -36,46 +36,46 @@ class GamepadSkillButtonPanel extends BattleChildViewPanel_1.BattleChildViewPane
             this._Ze.RefreshButtonData() && this.cZe()
         }, this.gZe = (t, e) => {
             var i;
-            this.Visible && ((i = this.fZe(t))?.GetSkillButtonData() && i.RefreshEnable(), (i = this.Iah(t))?.GetSkillButtonData()) && i.RefreshEnable()
+            this.Visible && ((i = this.GetBattleSkillItemByButtonType(t))?.GetSkillButtonData() && i.RefreshEnable(), (i = this.Iah(t))?.GetSkillButtonData()) && i.RefreshEnable()
         }, this.pZe = t => {
-            var e, i = this.fZe(t);
+            var e, i = this.GetBattleSkillItemByButtonType(t);
             i ? ((e = ModelManager_1.ModelManager.SkillButtonUiModel.GetSkillButtonDataByButton(t)) && this.Ylh(i, e), (i = this.Iah(t)) && (i.SrcBehaviorButtonData ? i.RefreshByBehaviorButtonData(i.SrcBehaviorButtonData) : i.BehaviorButtonData && i.RefreshByBehaviorButtonData(i.BehaviorButtonData))) : (this._Ze.RefreshButtonData(), this.cZe())
         }, this.vZe = t => {
-            var e = this.fZe(t),
+            var e = this.GetBattleSkillItemByButtonType(t),
                 e = (e?.GetSkillButtonData() && e.RefreshDynamicEffect(), this.Iah(t));
             e?.GetSkillButtonData() && e.RefreshDynamicEffect()
         }, this.b6g = (t, e = -1, i = 0) => {
-            var s = this.fZe(t),
+            var s = this.GetBattleSkillItemByButtonType(t),
                 s = (s?.GetSkillButtonData() && s.RefreshCustomHdData(e, i), this.Iah(t));
             s?.GetSkillButtonData() && s.RefreshCustomHdData(e, i)
         }, this.EZe = t => {
             var e, i = ModelManager_1.ModelManager.SkillButtonUiModel.GetSkillButtonDataByButton(t);
-            i && ((e = this.fZe(t)) && e.Refresh(i), (e = this.Iah(t))?.SrcBehaviorButtonData ? e.RefreshByBehaviorButtonData(e.SrcBehaviorButtonData) : e?.BehaviorButtonData && e.RefreshByBehaviorButtonData(e.BehaviorButtonData))
+            i && ((e = this.GetBattleSkillItemByButtonType(t)) && e.Refresh(i), (e = this.Iah(t))?.SrcBehaviorButtonData ? e.RefreshByBehaviorButtonData(e.SrcBehaviorButtonData) : e?.BehaviorButtonData && e.RefreshByBehaviorButtonData(e.BehaviorButtonData))
         }, this.yZe = t => {
-            var e = this.fZe(t),
+            var e = this.GetBattleSkillItemByButtonType(t),
                 e = (e && e.RefreshAttribute(!0), this.Iah(t));
             e?.GetSkillButtonData() && e.RefreshAttribute(!0)
         }, this.IZe = t => {
-            var e = this.fZe(t),
+            var e = this.GetBattleSkillItemByButtonType(t),
                 e = (e && (e.RefreshSkillIcon(), e.RefreshSkillName()), this.Iah(t));
             e?.GetSkillButtonData() && (e.RefreshSkillIcon(), e.RefreshSkillName())
         }, this.TZe = t => {
-            var e = this.fZe(t),
+            var e = this.GetBattleSkillItemByButtonType(t),
                 e = (e && e.RefreshSkillCoolDown(), this.Iah(t));
             e?.GetSkillButtonData() && e.RefreshSkillCoolDown()
         }, this.LZe = t => {
             for (const e of this.lZe) e.PauseGame(t)
         }, this.nKm = t => {
-            this.fZe(t)?.RefreshEnable()
+            this.GetBattleSkillItemByButtonType(t)?.RefreshEnable()
         }, this.DZe = t => {
-            this.fZe(t)?.RefreshVisible()
+            this.GetBattleSkillItemByButtonType(t)?.RefreshVisible()
         }, this.sKm = t => {
-            t = this.fZe(t);
+            t = this.GetBattleSkillItemByButtonType(t);
             t?.BehaviorButtonData && t.RefreshByBehaviorButtonData(t.BehaviorButtonData)
         }, this.aKm = t => {
-            this.fZe(t)?.RefreshSkillIcon()
+            this.GetBattleSkillItemByButtonType(t)?.RefreshSkillIcon()
         }, this.hKm = t => {
-            this.fZe(t)?.RefreshDynamicEffect()
+            this.GetBattleSkillItemByButtonType(t)?.RefreshDynamicEffect()
         }, this.zze = () => {
             for (const t of this.lZe) t.RefreshTimeDilation()
         }, this.XBo = () => {
@@ -88,7 +88,7 @@ class GamepadSkillButtonPanel extends BattleChildViewPanel_1.BattleChildViewPane
             this.jKa()
         }, this.Lah = () => {
             var t, e = this._Ze.SwitchInteractData.State;
-            2 === e ? ((t = this.fZe(104)) && t.BehaviorButtonData && t.RefreshByBehaviorButtonData(t.BehaviorButtonData), this.Xlh()) : 0 === e ? ((t = this.fZe(104)) && t.SrcBehaviorButtonData && t.RefreshByBehaviorButtonData(t.SrcBehaviorButtonData), this.Xlh()) : 1 === e && this.fZe(104)?.PlaySwitchCd()
+            2 === e ? ((t = this.GetBattleSkillItemByButtonType(104)) && t.BehaviorButtonData && t.RefreshByBehaviorButtonData(t.BehaviorButtonData), this.Xlh()) : 0 === e ? ((t = this.GetBattleSkillItemByButtonType(104)) && t.SrcBehaviorButtonData && t.RefreshByBehaviorButtonData(t.SrcBehaviorButtonData), this.Xlh()) : 1 === e && this.GetBattleSkillItemByButtonType(104)?.PlaySwitchCd()
         }, this.Whf = () => {
             InputDistributeController_1.InputDistributeController.UnBindActions(this._Ze.GetAllActionNameList(), this.bMe), InputDistributeController_1.InputDistributeController.UnBindAxes(this._Ze.GetAllAxisNameList(), this.ABo), 1 === this._Ze.GamepadDataType ? EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiPressMotorcycleCombineButtonChanged, this.ANf) : EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiPressCombineButtonChanged, this.RZe), this._Ze = ModelManager_1.ModelManager.SkillButtonUiModel.GamepadData, this.NZe();
             for (const t of this.lZe) t.GamepadData = this._Ze;
@@ -104,15 +104,15 @@ class GamepadSkillButtonPanel extends BattleChildViewPanel_1.BattleChildViewPane
                             if (!this._Ze.IsAim()) return;
                             t = 11, e = !0
                         } else t = this._Ze.GetButtonTypeByActionName(i);
-                        this.fZe(t)?.OnInputAction(e)
+                        this.GetBattleSkillItemByButtonType(t)?.OnInputAction(e)
                     }
                 } else {
                     t = this._Ze.GetButtonTypeByActionName(i);
-                    t && this.fZe(t)?.OnInputAction()
+                    t && this.GetBattleSkillItemByButtonType(t)?.OnInputAction()
                 }
         }, this.ABo = (t, e) => {
             var i;
-            0 === e ? this.Oug.set(t, e) : 0 < (i = this.Oug.get(t) ?? 0) && 0 < e || i < 0 && e < 0 || (this.Oug.set(t, e), (i = this._Ze.GetButtonTypeByAxisName(t, e)) && this.fZe(i)?.OnInputAction())
+            0 === e ? this.Oug.set(t, e) : 0 < (i = this.Oug.get(t) ?? 0) && 0 < e || i < 0 && e < 0 || (this.Oug.set(t, e), (i = this._Ze.GetButtonTypeByAxisName(t, e)) && this.GetBattleSkillItemByButtonType(i)?.OnInputAction())
         }, this.xZe = (t, e) => {
             Info_1.Info.IsInGamepad() && this._Ze.CacheInputAxis(InputEnums_1.EInputAxis.MoveForward, e)
         }, this.BZe = (t, e) => {
@@ -253,12 +253,12 @@ class GamepadSkillButtonPanel extends BattleChildViewPanel_1.BattleChildViewPane
     VZe(t) {
         return this.lZe[t]
     }
-    fZe(t) {
+    GetBattleSkillItemByButtonType(t) {
         t = ModelManager_1.ModelManager.SkillButtonUiModel.GamepadData.CurButtonTypeList.indexOf(t);
         if (!(t < 0)) return this.VZe(t)
     }
     Iah(t) {
-        if (7 === t && this._Ze?.SwitchInteractData.IsSwitchInteractOpen) return this.fZe(104)
+        if (7 === t && this._Ze?.SwitchInteractData.IsSwitchInteractOpen) return this.GetBattleSkillItemByButtonType(104)
     }
     UZe() {
         this.hZe?.SetVisible(!this._Ze.GetIsPressCombineButton())
@@ -280,12 +280,12 @@ class GamepadSkillButtonPanel extends BattleChildViewPanel_1.BattleChildViewPane
         ModelManager_1.ModelManager.BattleUiModel?.ChatScrollViewVisible ? this.GetItem(10)?.SetAnchorOffsetX(593) : this.GetItem(10)?.SetAnchorOffsetX(393)
     }
     Xlh() {
-        var t, e = this.fZe(7);
+        var t, e = this.GetBattleSkillItemByButtonType(7);
         e?.IsSecondButton && (t = ModelManager_1.ModelManager.SkillButtonUiModel?.GetSkillButtonDataByButton(7), this.Ylh(e, t))
     }
     qZe() {
         this._Ze.RefreshInteractBehaviorData();
-        var t = this.fZe(104);
+        var t = this.GetBattleSkillItemByButtonType(104);
         t && (t.IsMainButton || t.RefreshVisible(), t.RefreshEnable())
     }
     nit() {

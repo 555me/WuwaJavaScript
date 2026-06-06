@@ -32,49 +32,49 @@ class InfrastructureController extends ActivityControllerBase_1.ActivityControll
         return ModelManager_1.ModelManager.InfrastructureModel.SetActivityData(r), r
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(28933, InfrastructureController.z4m), Net_1.Net.Register(26177, InfrastructureController.J4m), Net_1.Net.Register(28682, InfrastructureController.Z4m), Net_1.Net.Register(24470, InfrastructureController.t5m), Net_1.Net.Register(18887, InfrastructureController.LKm), Net_1.Net.Register(19591, InfrastructureController.dig)
+        Net_1.Net.Register(25638, InfrastructureController.z4m), Net_1.Net.Register(24081, InfrastructureController.J4m), Net_1.Net.Register(19308, InfrastructureController.Z4m), Net_1.Net.Register(25983, InfrastructureController.t5m), Net_1.Net.Register(17165, InfrastructureController.LKm), Net_1.Net.Register(22983, InfrastructureController.dig)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(28933), Net_1.Net.UnRegister(26177), Net_1.Net.UnRegister(28682), Net_1.Net.UnRegister(24470), Net_1.Net.UnRegister(18887), Net_1.Net.UnRegister(19591)
+        Net_1.Net.UnRegister(25638), Net_1.Net.UnRegister(24081), Net_1.Net.UnRegister(19308), Net_1.Net.UnRegister(25983), Net_1.Net.UnRegister(17165), Net_1.Net.UnRegister(22983)
     }
     static async RequestInfrastructureInfoRequest() {
         var e = Protocol_1.Aki.Protocol.c3m.create(),
-            e = await Net_1.Net.CallAsync(22337, e);
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 16009) && (ModelManager_1.ModelManager.InfrastructureModel.SetInfrastructureData(e.F3m), !0)
+            e = await Net_1.Net.CallAsync(29715, e);
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 19339) && (ModelManager_1.ModelManager.InfrastructureModel.SetInfrastructureData(e.F3m), !0)
     }
     static async RequestInfrastructureArchiveTaskReward() {
         var e, r = ModelManager_1.ModelManager.InfrastructureModel,
             t = r.GetLibraryTaskDataByTaskState(Protocol_1.Aki.Protocol.f4m.Proto_InfrTaskFinish).map(e => e.TaskId);
-        return 0 !== t.length && ((e = Protocol_1.Aki.Protocol.m3m.create()).FLd = t, t = await Net_1.Net.CallAsync(21119, e), !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(t, 15122)) && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InfrastructureArchiveTaskUpdate), UiManager_1.UiManager.IsViewOpen("ActivityRewardPopUpView") && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView, r.GetScoreRewardData()), !0)
+        return 0 !== t.length && ((e = Protocol_1.Aki.Protocol.m3m.create()).FLd = t, t = await Net_1.Net.CallAsync(16248, e), !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(t, 15453)) && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InfrastructureArchiveTaskUpdate), UiManager_1.UiManager.IsViewOpen("ActivityRewardPopUpView") && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView, r.GetScoreRewardData()), !0)
     }
     static async RequestInfrastructurePhoneTaskReward() {
         var e, r = ModelManager_1.ModelManager.InfrastructureModel,
             t = r.GetPhoneTaskDataByTaskState(Protocol_1.Aki.Protocol.f4m.Proto_InfrTaskFinish).map(e => e.TaskId);
-        return 0 !== t.length && ((e = Protocol_1.Aki.Protocol.x3m.create()).FLd = t, t = await Net_1.Net.CallAsync(26644, e), !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(t, 15655)) && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InfrastructurePhoneTaskUpdate), UiManager_1.UiManager.IsViewOpen("ActivityRewardPopUpView") && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView, r.GetScoreRewardData()), !0)
+        return 0 !== t.length && ((e = Protocol_1.Aki.Protocol.x3m.create()).FLd = t, t = await Net_1.Net.CallAsync(27820, e), !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(t, 16530)) && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InfrastructurePhoneTaskUpdate), UiManager_1.UiManager.IsViewOpen("ActivityRewardPopUpView") && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView, r.GetScoreRewardData()), !0)
     }
     static async RequestInfrastructureLevelUp() {
         var e = Protocol_1.Aki.Protocol.T3m.create(),
-            e = await Net_1.Net.CallAsync(29376, e);
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 15269)
+            e = await Net_1.Net.CallAsync(16242, e);
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 23049)
     }
     static async RequestInfrastructureRoadBuild(e) {
         var r = Protocol_1.Aki.Protocol.R3m.create(),
-            e = (r.N3m = e, await Net_1.Net.CallAsync(29078, r));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 25578)
+            e = (r.N3m = e, await Net_1.Net.CallAsync(24998, r));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 29507)
     }
     static async RequestInfrastructureManualSwitchTraceRoad(e) {
         var r = Protocol_1.Aki.Protocol.p3m.create(),
-            r = (r.N3m = e, await Net_1.Net.CallAsync(22351, r));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(r, 21346) && (ModelManager_1.ModelManager.InfrastructureModel.ChangeTraceRoad(e), !0)
+            r = (r.N3m = e, await Net_1.Net.CallAsync(18047, r));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(r, 21591) && (ModelManager_1.ModelManager.InfrastructureModel.ChangeTraceRoad(e), !0)
     }
     static async RequestInfrManualCancelTraceRoadRequest() {
         var e = Protocol_1.Aki.Protocol.YQm.create(),
-            e = await Net_1.Net.CallAsync(16413, e);
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 26422) && (ModelManager_1.ModelManager.InfrastructureModel.ChangeTraceRoad(0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InfrastructureTraceRoadUpdate), !0)
+            e = await Net_1.Net.CallAsync(20116, e);
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 18460) && (ModelManager_1.ModelManager.InfrastructureModel.ChangeTraceRoad(0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InfrastructureTraceRoadUpdate), !0)
     }
     static async RequestInfrastructureFireNotice() {
         var e = Protocol_1.Aki.Protocol.y3m.create(),
-            e = await Net_1.Net.CallAsync(28709, e);
+            e = await Net_1.Net.CallAsync(18967, e);
         return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InfrastructureRoadNoticeUpdate, e?.V3m?.map(e => ({
             RoadId: e.N3m,
             PasserId: e.n4m,
@@ -84,13 +84,13 @@ class InfrastructureController extends ActivityControllerBase_1.ActivityControll
     }
     static async RequestInfrArchiveReadRequest(e) {
         var r = Protocol_1.Aki.Protocol.JQm.create(),
-            r = (r.tKm = e, await Net_1.Net.CallAsync(17059, r));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(r, 20671) && (ModelManager_1.ModelManager.InfrastructureModel.SetArchiveRead(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InfrastructureArchiveReadUpdate), !0)
+            r = (r.tKm = e, await Net_1.Net.CallAsync(23952, r));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(r, 24062) && (ModelManager_1.ModelManager.InfrastructureModel.SetArchiveRead(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InfrastructureArchiveReadUpdate), !0)
     }
     static async RequestInfrLimitTaskRewardRequest(e, r) {
         var t = Protocol_1.Aki.Protocol.D3m.create(),
-            r = (t.gps = r, await Net_1.Net.CallAsync(20925, t));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(r, 17947)
+            r = (t.gps = r, await Net_1.Net.CallAsync(19208, t));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(r, 28567)
     }
     static OpenMaterialDelivery(e, r, t, a) {
         e = {

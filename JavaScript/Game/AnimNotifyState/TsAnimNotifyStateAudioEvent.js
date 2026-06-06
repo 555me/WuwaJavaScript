@@ -42,7 +42,7 @@ class TsAnimNotifyStateAudioEvent extends UE.KuroAnimNotifyState {
         return !0
     }
     K2_NotifyEnd(t, e) {
-        if (this.KeepAlive && this.GetCurrentTriggerOffsetInThisNotifyTick() > this.NotifyDuration) return !1;
+        if (this.KeepAlive && this.CurrentTimeLength > this.NotifyDuration) return !1;
         var i, o = t.GetOwner();
         if (!o?.IsValid()) return !1;
         if (GlobalData_1.GlobalData.GameInstance) {

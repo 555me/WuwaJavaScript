@@ -710,15 +710,15 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
     }
     I0n(t, i, s) {
         var h = Protocol_1.Aki.Protocol.Tts.create();
-        h.F4n = MathUtils_1.MathUtils.NumberToLong(t), h.aKn = i, Net_1.Net.Call(27415, h, s)
+        h.F4n = MathUtils_1.MathUtils.NumberToLong(t), h.aKn = i, Net_1.Net.Call(28751, h, s)
     }
     rgn(t, i, s, h) {
         var e = Protocol_1.Aki.Protocol.Rts.create();
-        e.hKn = MathUtils_1.MathUtils.NumberToLong(t), e.lKn = MathUtils_1.MathUtils.NumberToLong(i), e.WHn = s ? 1 : 0, Net_1.Net.Call(15776, e, h)
+        e.hKn = MathUtils_1.MathUtils.NumberToLong(t), e.lKn = MathUtils_1.MathUtils.NumberToLong(i), e.WHn = s ? 1 : 0, Net_1.Net.Call(17119, e, h)
     }
     f0n(t, i, s) {
         var h = Protocol_1.Aki.Protocol.Ats.create();
-        h.hKn = MathUtils_1.MathUtils.NumberToLong(t), h.WHn = i ? 1 : 0, Net_1.Net.Call(28606, h, s)
+        h.hKn = MathUtils_1.MathUtils.NumberToLong(t), h.WHn = i ? 1 : 0, Net_1.Net.Call(29536, h, s)
     }
 };
 SceneItemFanComponent.C0n = new Array, SceneItemFanComponent = SceneItemFanComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(164)], SceneItemFanComponent), exports.SceneItemFanComponent = SceneItemFanComponent;

@@ -10,7 +10,7 @@ const UE = require("ue"),
     LEFT_NODE_MAX_COUNT = 4;
 class MotorcycleTechTreeComStyleItem2 extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.cNC = void 0, this.dNC = void 0, this.mNC = [], this.gNC = [], this.fNC = () => {
+        super(...arguments), this.V8C = void 0, this.H8C = void 0, this.j8C = [], this.$8C = [], this.W8C = () => {
             return new MotorcycleTechTreeComNodeItem_1.MotorcycleTechTreeComNodeItem
         }
     }
@@ -23,27 +23,27 @@ class MotorcycleTechTreeComStyleItem2 extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.cNC = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.fNC), this.dNC = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.fNC)
+        this.V8C = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(0), this.W8C), this.H8C = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.W8C)
     }
     SetNodeClick(e) {
-        var t = this.cNC?.GetLayoutItemList(),
-            o = this.dNC?.GetLayoutItemList();
+        var t = this.V8C?.GetLayoutItemList(),
+            o = this.H8C?.GetLayoutItemList();
         if (t)
             for (const i of t) i.OnClickToggleBack = e;
         if (o)
             for (const r of o) r.OnClickToggleBack = e
     }
     GetGuideNodeItem(e) {
-        var t = this.cNC?.GetLayoutItemList();
-        return t && e < t.length || (e = e - (t?.length ?? 0), (t = this.dNC?.GetLayoutItemList()) && 0 <= e && e < t.length) ? t[e] : void 0
+        var t = this.V8C?.GetLayoutItemList();
+        return t && e < t.length || (e = e - (t?.length ?? 0), (t = this.H8C?.GetLayoutItemList()) && 0 <= e && e < t.length) ? t[e] : void 0
     }
     async RefreshCommonNodeItemAsync(e) {
-        this.mNC = [], this.gNC = [];
+        this.j8C = [], this.$8C = [];
         for (const o of e) {
             var t = ModelManager_1.ModelManager.MotorcycleDevelopModel.GetTechNodeById(o);
-            t && (this.mNC.length < LEFT_NODE_MAX_COUNT ? this.mNC : this.gNC).push(t)
+            t && (this.j8C.length < LEFT_NODE_MAX_COUNT ? this.j8C : this.$8C).push(t)
         }
-        e = [this.cNC.RefreshByDataAsync(this.mNC), this.dNC.RefreshByDataAsync(this.gNC)];
+        e = [this.V8C.RefreshByDataAsync(this.j8C), this.H8C.RefreshByDataAsync(this.$8C)];
         await Promise.all(e)
     }
 }

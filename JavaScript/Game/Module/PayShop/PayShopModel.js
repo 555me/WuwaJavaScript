@@ -124,25 +124,32 @@ class PayShopModel extends ModelBase_1.ModelBase {
     GetPayShopTabIdList(r, e = !0) {
         var t = new Set;
         if (1 === r)
-            for (const i of this.GetNeedShowRecommendData()) t.has(i.Id) || t.add(i.Id);
+            for (const s of this.GetNeedShowRecommendData()) t.has(s.Id) || t.add(s.Id);
         else
-            for (const s of this.DFi.get(r)) {
-                var o = this.uFi.get(s),
+            for (const h of this.DFi.get(r)) {
+                var o = this.uFi.get(h),
                     a = o.GetTabId();
-                3 === r && PayShopDefine_1.giftBagShopSpecialTabList.includes(a) && !o.CheckGoodIfShow() || t.has(o.GetTabId()) || t.add(o.GetTabId())
+                if (3 !== r || !PayShopDefine_1.giftBagShopSpecialTabList.includes(a) || o.CheckGoodIfShow()) {
+                    a = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabDataByPayShopIdAndTabId(r, a);
+                    if (a && 0 < a.BeginTime && 0 < a.EndTime) {
+                        var n = TimeUtil_1.TimeUtil.GetServerTime();
+                        if (n < a.BeginTime || n > a.EndTime) continue
+                    }
+                    t.has(o.GetTabId()) || t.add(o.GetTabId())
+                }
             }
         if (3 === r)
-            for (const h of ModelManager_1.ModelManager.PayGiftModel.GetTabList()) t.add(h);
+            for (const f of ModelManager_1.ModelManager.PayGiftModel.GetTabList()) t.add(f);
         if (6 === r)
-            for (const f of ModelManager_1.ModelManager.PayGiftModel.GetSkinTabList()) t.add(f);
-        var n = Array.from(t);
-        return e && n.sort((e, t) => {
+            for (const S of ModelManager_1.ModelManager.PayGiftModel.GetSkinTabList()) t.add(S);
+        var i = Array.from(t);
+        return e && i.sort((e, t) => {
             var o = this.GetPayShopTabDataByPayShopIdAndTabId(r, e),
                 a = this.GetPayShopTabDataByPayShopIdAndTabId(r, t),
                 o = o ? o.Sort : 0,
                 a = a ? a.Sort : 0;
             return o !== a ? o - a : e - t
-        }), n
+        }), i
     }
     GetPayShopFirstTabId(e) {
         var t = this.DFi.get(e);
@@ -166,7 +173,7 @@ class PayShopModel extends ModelBase_1.ModelBase {
         if (this.GFi(e, t))
             for (const r of ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList()) r.GetGetPayGiftData().ShowInShop() && r.GetGetPayGiftData().CanShowInShopTab() && o.push(r);
         else if (this.aUl(e))
-            for (const n of ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList()) n.GetTabId() === t && (n.GetGetPayGiftData().ShowInSkinShop() || n.GetGetPayGiftData().ShowInFlySkinShop() || n.GetGetPayGiftData().ShowInMotorSkinShop()) && n.GetGetPayGiftData().CanShowInShopTab() && o.push(n);
+            for (const n of ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList()) n.GetTabId() === t && n.GetGetPayGiftData().ShowInSkinTab() && n.GetGetPayGiftData().CanShowInShopTab() && o.push(n);
         e = this.DFi.get(e);
         if (e)
             for (const i of e) {
@@ -251,7 +258,7 @@ class PayShopModel extends ModelBase_1.ModelBase {
             for (const a of ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList())
                 if (a.GetTabId() === t) {
                     var o = a.GetGetPayGiftData();
-                    if ((o.ShowInSkinShop() || o.ShowInFlySkinShop() || o.ShowInMotorSkinShop()) && o.CanShowInShopTab() && a.GetIfNeedRemind()) return !0
+                    if (o.ShowInSkinTab() && o.CanShowInShopTab() && a.GetIfNeedRemind()) return !0
                 } for (const r of this.GetPayShopTabData(e, t, !1))
             if (r.GetIfNeedRemind()) return !0;
         return !1

@@ -77,10 +77,10 @@ class GameMainViewProxy {
         !Info_1.Info.IsInTouch() || this.JoystickPanel || this.ShouldCreateJoystickPanel() && await this.A6u()
     }
     async A6u() {
-        this.JoystickPanel = await this.CreateChildPanel("PnlJoystick", this.View.GetContentPanel(), JoystickPanel_1.JoystickPanel, !0, !0, 27)
+        this.JoystickPanel = await this.CreateChildPanel("PnlJoystick", this.View.GetContentPanel(), JoystickPanel_1.JoystickPanel, !0, !0, 28)
     }
     async $Pd() {
-        this.PositionPanel = await this.CreateChildPanel("PnlPosition", this.View.GetContentPanel(), PositionPanel_1.PositionPanel, !0, !0, 44)
+        this.PositionPanel = await this.CreateChildPanel("PnlPosition", this.View.GetContentPanel(), PositionPanel_1.PositionPanel, !0, !0, 45)
     }
     mrt() {
         for (const e of this.ChildPanelMap.values()) void 0 !== e && e.Reset();

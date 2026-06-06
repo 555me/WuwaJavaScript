@@ -45,7 +45,7 @@ class VillageInfrTreePanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondar
             e = ConfigManager_1.ConfigManager.VillageInfrConfig.GetTreeConfigByMarkId(e.MarkId);
         return [{
             LeftTextId: "VillageInfr_Map_Tree1",
-            RightTextId: (ModelManager_1.ModelManager.VillageInfrModel.GetTreeData(e.Id)?.Status ?? Protocol_1.Aki.Protocol.DGC.Proto_InfrV2StatusLock) === Protocol_1.Aki.Protocol.DGC.Proto_InfrV2StatusComplete ? "VillageInfr_Map_Tree3" : "VillageInfr_Map_Tree2",
+            RightTextId: (ModelManager_1.ModelManager.VillageInfrModel.GetTreeData(e.Id)?.Status ?? Protocol_1.Aki.Protocol.d8C.Proto_InfrV2StatusLock) === Protocol_1.Aki.Protocol.d8C.Proto_InfrV2StatusComplete ? "VillageInfr_Map_Tree3" : "VillageInfr_Map_Tree2",
             ShowBtnHelp: !1,
             ShowIcon: !1,
             ShowSprite: !1,
@@ -55,7 +55,7 @@ class VillageInfrTreePanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondar
     L3f() {
         var e = this.LayoutContext.MarkItem,
             e = ConfigManager_1.ConfigManager.VillageInfrConfig.GetTreeConfigByMarkId(e.MarkId);
-        ModelManager_1.ModelManager.VillageInfrModel.GetTreeData(e.Id)?.Status !== Protocol_1.Aki.Protocol.DGC.Proto_InfrV2StatusComplete && (this.GetVerticalLayout(7).RootUIComp.SetUIActive(!0), this.GetItem(8).SetUIActive(!0), e = Array.from(e.Requirement.entries()).sort((e, a) => e[0] - a[0]).map(([e, a]) => [{
+        ModelManager_1.ModelManager.VillageInfrModel.GetTreeData(e.Id)?.Status !== Protocol_1.Aki.Protocol.d8C.Proto_InfrV2StatusComplete && (this.GetVerticalLayout(7).RootUIComp.SetUIActive(!0), this.GetItem(8).SetUIActive(!0), e = Array.from(e.Requirement.entries()).sort((e, a) => e[0] - a[0]).map(([e, a]) => [{
             ItemId: e,
             IncId: 0
         }, a]), this.RewardsView.RebuildRewardsByData(e), this.RewardsView.SetTitleNewTxt("VillageInfr_Map_Tree4"))

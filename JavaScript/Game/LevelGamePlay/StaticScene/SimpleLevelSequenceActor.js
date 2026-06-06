@@ -56,7 +56,7 @@ class DefaultLevelSequencePlayParam {
 exports.DefaultLevelSequencePlayParam = DefaultLevelSequencePlayParam;
 class SimpleLevelSequenceActor {
     constructor(t) {
-        this.bPe = void 0, this.qPe = void 0, this.Oxr = void 0, this.jnf = void 0, this.Tae = void 0, this.GPe = UE.NewArray(UE.Actor), this.NPe = 0, this.OPe = 0, this.kPe = 0, this.FPe = 0, this.VPe = 0, this.HPe = 0, this.jPe = 0, this.WPe = 0, this.KPe = !1, this.QPe = !1, this.XPe = !1, this.$Pe = "", this.qQc = "", this.rT1 = !1, this.oT1 = -1, this.nT1 = 1, this.sT1 = void 0, this.aT1 = 0, this.YPe = !1, this.JPe = !1, this.X2n = !1, this.jNf = !1, this.zPe = 1, this.exe = void 0, this.txe = !1, this.ixe = 0, this.oxe = 0, this.rxe = !1, this.nxe = 1, this.sxe = !1, this.$nf = void 0, this.Wnf = TickSystem_1.TickSystem.InvalidId, this.Ikf = !1, this.Fse = void 0, this.rlf = Rotator_1.Rotator.Create(), this.cie = Rotator_1.Rotator.Create(), this.e7o = Quat_1.Quat.Create(), this.cz = Vector_1.Vector.Create(), this.fz = Vector_1.Vector.Create(), this.pz = Vector_1.Vector.Create(), this.tdc = Vector_1.Vector.Create(), this.Mme = new UE.TransformDouble(new UE.Rotator(0, 0, 0), new UE.VectorDouble(0, 0, 0), new UE.VectorDouble(1, 1, 1)), this.sZu = void 0, this.uIn = void 0, this.Otr = void 0, this.hT1 = () => {
+        this.bPe = void 0, this.qPe = void 0, this.Oxr = void 0, this.jnf = void 0, this.Tae = void 0, this.GPe = UE.NewArray(UE.Actor), this.NPe = 0, this.OPe = 0, this.kPe = 0, this.FPe = 0, this.VPe = 0, this.HPe = 0, this.jPe = 0, this.WPe = 0, this.KPe = !1, this.QPe = !1, this.XPe = !1, this.$Pe = "", this.qQc = "", this.rT1 = !1, this.oT1 = -1, this.nT1 = 1, this.sT1 = void 0, this.aT1 = 0, this.YPe = !1, this.JPe = !1, this.Z10 = !1, this.X2n = !1, this.jNf = !1, this.zPe = 1, this.exe = void 0, this.txe = !1, this.ixe = 0, this.oxe = 0, this.rxe = !1, this.nxe = 1, this.sxe = !1, this.$nf = void 0, this.Wnf = TickSystem_1.TickSystem.InvalidId, this.Ikf = !1, this.Fse = void 0, this.rlf = Rotator_1.Rotator.Create(), this.cie = Rotator_1.Rotator.Create(), this.e7o = Quat_1.Quat.Create(), this.cz = Vector_1.Vector.Create(), this.fz = Vector_1.Vector.Create(), this.pz = Vector_1.Vector.Create(), this.tdc = Vector_1.Vector.Create(), this.Mme = new UE.TransformDouble(new UE.Rotator(0, 0, 0), new UE.VectorDouble(0, 0, 0), new UE.VectorDouble(1, 1, 1)), this.sZu = void 0, this.uIn = void 0, this.Otr = void 0, this.hT1 = () => {
             ControllerHolder_1.ControllerHolder.CameraController.SequenceCamera.GetComponent(10)?.GetIsInCinematic() || this.sxe ? this.PlayLevelSequence() : this.XPe || !this.hxe ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 45, "DoPlayToMark为JumpToEnd或者没有camera轨道", ["CameraMode", ModelManager_1.ModelManager.CameraModel?.CameraMode]), this.PlayLevelSequence()) : (this.YPe ? Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 45, "DoPlayToMark非首次绑定", ["CameraMode", ModelManager_1.ModelManager.CameraModel?.CameraMode]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 45, "DoPlayToMark首次绑定", ["CameraMode", ModelManager_1.ModelManager.CameraModel?.CameraMode]), 1 === this.jPe ? this.lxe(this.ixe, this.VPe, this.NPe, this.OPe, () => {
                 this._xe()
             }, () => {
@@ -106,8 +106,17 @@ class SimpleLevelSequenceActor {
     UpdateSettings(t) {
         this.JPe = t ?? !1
     }
+    SetCanPlayInLoading(t) {
+        this.Z10 = t
+    }
     GetPlayer() {
         return this.qPe?.SequencePlayer
+    }
+    IsDirectorValid() {
+        return this.qPe?.IsValid() ?? !1
+    }
+    SetTransformOriginActor(t) {
+        this.qPe && (this.qPe.bOverrideInstanceData = !0, this.jnf) && (this.jnf.TransformOriginActor = t)
     }
     IsPlaying() {
         return !this.X2n && (0 === this.zPe || (this.GetPlayer()?.IsPlaying() ?? !1))
@@ -187,7 +196,7 @@ class SimpleLevelSequenceActor {
         this.sT1 = e, this.rT1 = t, this.oT1 = i, this.zPe = 3, this.gxe()
     }
     gxe() {
-        ModelManager_1.ModelManager.GameModeModel.WorldDoneAndLoadingClosed ? this.hT1() : EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.hT1) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.hT1)
+        this.Z10 || ModelManager_1.ModelManager.GameModeModel.WorldDoneAndLoadingClosed ? this.hT1() : EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.hT1) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.hT1)
     }
     PlayLevelSequence() {
         switch (this.zPe) {

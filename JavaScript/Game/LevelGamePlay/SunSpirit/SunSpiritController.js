@@ -31,7 +31,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
         return !!ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_KEY)
     }
     static OnInit() {
-        return Net_1.Net.Register(29686, this.Xnm), Net_1.Net.Register(27345, this.Ynm), Net_1.Net.Register(19844, this.znm), Net_1.Net.Register(21050, this.Jnm), Info_1.Info.IsBuildDevelopmentOrDebug && ModelManager_1.ModelManager.SundryModel?.ChangeModuleDebugLevel(DEBUG_KEY, 1), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone, this.nye) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), !0
+        return Net_1.Net.Register(24472, this.Xnm), Net_1.Net.Register(29036, this.Ynm), Net_1.Net.Register(28576, this.znm), Net_1.Net.Register(20576, this.Jnm), Info_1.Info.IsBuildDevelopmentOrDebug && ModelManager_1.ModelManager.SundryModel?.ChangeModuleDebugLevel(DEBUG_KEY, 1), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone, this.nye) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), !0
     }
     static SQm() {
         const t = ModelManager_1.ModelManager.SunSpiritModel.GetIsSunSpiritEnable();
@@ -75,7 +75,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
         this.IQm.length = 0
     }
     static OnClear() {
-        Net_1.Net.UnRegister(29686), Net_1.Net.UnRegister(27345), Net_1.Net.UnRegister(19844), Net_1.Net.UnRegister(21050), this.j0f(), this.IQm.length = 0, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone, this.nye) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe);
+        Net_1.Net.UnRegister(24472), Net_1.Net.UnRegister(29036), Net_1.Net.UnRegister(28576), Net_1.Net.UnRegister(20576), this.j0f(), this.IQm.length = 0, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone, this.nye) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe);
         for (const e of this.Cer) e.EndTask();
         return !(this.Cer.length = 0)
     }
@@ -111,7 +111,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
                     var t = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(c[0]),
                         i = Vector_1.Vector.Create();
                     let r = !1;
-                    t?.Valid && (r = !!t.Entity?.GetComponent(344)?.GetSunSpiritSocketLocAndRot(0, i, void 0));
+                    t?.Valid && (r = !!t.Entity?.GetComponent(345)?.GetSunSpiritSocketLocAndRot(0, i, void 0));
                     const o = e = r && (t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) && (i = Vector_1.Vector.Dist(i, t), 0 < (t = M.FlyFromPlayerToGearSpeedForCalc)) ? i / t : e;
                     var n = new Map,
                         a = [];
@@ -149,7 +149,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
                     var t = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(c[0]),
                         i = Vector_1.Vector.Create();
                     let r = !1;
-                    t?.Valid && (r = !!t.Entity?.GetComponent(344)?.GetSunSpiritSocketLocAndRot(0, i, void 0));
+                    t?.Valid && (r = !!t.Entity?.GetComponent(345)?.GetSunSpiritSocketLocAndRot(0, i, void 0));
                     const o = e = r && (t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) && (i = Vector_1.Vector.Dist(i, t), 0 < (t = M.FlyFromGearToPlayerSpeedForCalc)) ? i / t : e;
                     var n = new Map,
                         a = [];
@@ -188,7 +188,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
     static ism(e) {
         this.Knm ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 执行操作完成", ["RelatedSceneItemId", e.F4n], ["OperationType", e.aom], ["SpiritConfigs", e.nom]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 执行操作完成", ["OperationType", e.aom]);
         var t = Protocol_1.Aki.Protocol.eom.create();
-        t.w5n = e.w5n, t.c5n = e.c5n, t.W5n = e.W5n, Net_1.Net.Send(22183, t)
+        t.w5n = e.w5n, t.c5n = e.c5n, t.W5n = e.W5n, Net_1.Net.Send(24694, t)
     }
     static TQm(e, t) {
         var i = this.bQm.get(e);

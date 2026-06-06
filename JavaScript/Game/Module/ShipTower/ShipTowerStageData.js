@@ -180,11 +180,11 @@ class ShipTowerStageData {
             r = this.TeamDataList[1];
         this.IsQuickPass = i.EKc, i.UL_?.RL_.forEach((e, t) => {
             s.ProtoSetRole(e, t);
-            e = i.UL_?.E8C?.[t] ?? 0;
+            e = i.UL_?.sjC?.[t] ?? 0;
             s.ProtoSetSkillBranch(e, t)
         }), s.ProtoSetBuff(i.UL_?.AL_), s.UpdateCurrentScore(i.PL_), i.DL_?.RL_.forEach((e, t) => {
             r.ProtoSetRole(e, t);
-            e = i.DL_?.E8C?.[t] ?? 0;
+            e = i.DL_?.sjC?.[t] ?? 0;
             r.ProtoSetSkillBranch(e, t)
         }), r.ProtoSetBuff(i.DL_?.AL_), r.UpdateCurrentScore(i.xL_)
     }
@@ -269,8 +269,8 @@ class ShipTowerStageData {
         this.TeamRecommendList.length = 0, e.Iuc.forEach((e, t) => {
             const i = [],
                 s = [],
-                r = e.Muc?.E8C ?? [],
-                a = e.Euc?.E8C ?? [];
+                r = e.Muc?.sjC ?? [],
+                a = e.Euc?.sjC ?? [];
             e.Muc?.RL_.forEach((e, t) => {
                 i.push({
                     Id: e,

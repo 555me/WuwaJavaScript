@@ -107,7 +107,7 @@ class TsMeshAnimBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static UpdateAnimInfoHoldingHandsRoleNpc(t, e) {
         var i, n = EntitySystem_1.EntitySystem.GetComponent(t, 190);
-        n?.Valid && (t = EntitySystem_1.EntitySystem.GetComponent(t, 329)) && (e = e, n = n.AnimLogicParamsSetter, (i = t.GetHandIkTarget(0)) && !n.LeftHandIkTarget.Equals(i) && (n.LeftHandIkTarget.DeepCopy(i), i = t.GetHandIkTargetUe(0)) && (e.LeftHandIKTargetCS = i), (i = t.GetHandIkTarget(1)) && !n.RightHandIkTarget.Equals(i) && (n.RightHandIkTarget.DeepCopy(i), i = t.GetHandIkTargetUe(1)) && (e.RightHandIKTargetCS = i), (i = t.GetIsHoldingHands()) !== n.IsHoldingHands && (n.IsHoldingHands = i, e.IsHoldingHands = i), (i = t.GetIsBeHoldingHands()) !== n.IsBeHoldingHands && (n.IsBeHoldingHands = i, e.IsBeHoldingHands = i), (i = t.GetHandReachable(0) || t.GetHandReachable(1)) !== n.IsHoldingHandsReachable && (n.IsHoldingHandsReachable = i, e.IsHoldingHandsReachable = i), (i = t.GetIsAcceptingInvitation()) !== n.IsAcceptingInvitation) && (n.IsAcceptingInvitation = i, e.IsAcceptingInvitation = i)
+        n?.Valid && (t = EntitySystem_1.EntitySystem.GetComponent(t, 330)) && (e = e, n = n.AnimLogicParamsSetter, (i = t.GetHandIkTarget(0)) && !n.LeftHandIkTarget.Equals(i) && (n.LeftHandIkTarget.DeepCopy(i), i = t.GetHandIkTargetUe(0)) && (e.LeftHandIKTargetCS = i), (i = t.GetHandIkTarget(1)) && !n.RightHandIkTarget.Equals(i) && (n.RightHandIkTarget.DeepCopy(i), i = t.GetHandIkTargetUe(1)) && (e.RightHandIKTargetCS = i), (i = t.GetIsHoldingHands()) !== n.IsHoldingHands && (n.IsHoldingHands = i, e.IsHoldingHands = i), (i = t.GetIsBeHoldingHands()) !== n.IsBeHoldingHands && (n.IsBeHoldingHands = i, e.IsBeHoldingHands = i), (i = t.GetHandReachable(0) || t.GetHandReachable(1)) !== n.IsHoldingHandsReachable && (n.IsHoldingHandsReachable = i, e.IsHoldingHandsReachable = i), (i = t.GetIsAcceptingInvitation()) !== n.IsAcceptingInvitation) && (n.IsAcceptingInvitation = i, e.IsAcceptingInvitation = i)
     }
     static UpdateFootstepAudioEvent(t, i, n) {
         var r = n.碰撞信息;
@@ -151,9 +151,16 @@ class TsMeshAnimBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     static IsNpcTurning(t) {
         return !!EntitySystem_1.EntitySystem.GetComponent(t, 194)?.IsTurning
     }
+    static SetSightSpeedAndRatio(t, e, i) {
+        EntitySystem_1.EntitySystem.GetComponent(t, 190)?.SetSightSpeedAndRatio(e, i)
+    }
     static UpdateAndGetRotateBonesMap(t, e, i, n) {
         t = EntitySystem_1.EntitySystem.GetComponent(t, 190);
         t && t.RotateBonesToTargetMgr && (t.RotateBonesToTargetMgr.Update(e), t.RotateBonesToTargetMgr.GetActivateBones((0, puerts_1.$unref)(i)), t.RotateBonesToTargetMgr.GetTargetOffset((0, puerts_1.$unref)(n)))
+    }
+    static SetSightDirectLimitAngles(t, e, i, n) {
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 49);
+        t && t.SetSightLimit([-e, e], [i, n], !0)
     }
 }
 exports.default = TsMeshAnimBlueprintFunctionLibrary;

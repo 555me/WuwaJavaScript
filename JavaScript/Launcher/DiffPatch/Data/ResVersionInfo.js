@@ -78,6 +78,7 @@ class ResVersionInfo {
     SkipUpdate() {
         return !1
     }
+    ForceUpdate() {}
 }
 class LauncherVersionInfo extends(exports.ResVersionInfo = ResVersionInfo) {
     GetResType() {
@@ -93,10 +94,16 @@ class ResourceVersionInfo extends ResVersionInfo {
 exports.ResourceVersionInfo = ResourceVersionInfo;
 class OptionalDownloadVersionInfo extends ResVersionInfo {
     constructor(e, r, t, s) {
-        super(e, r, t), this.KBm = "", this.KBm = s
+        super(e, r, t), this.KBm = "", this.ks0 = !1, this.KBm = s
     }
     GetResType() {
         return "Option_" + this.KBm
+    }
+    ForceUpdate() {
+        this.ks0 = !0
+    }
+    SkipUpdate() {
+        return !this.VersionRecord && !this.ks0
     }
 }
 exports.OptionalDownloadVersionInfo = OptionalDownloadVersionInfo;

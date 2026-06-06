@@ -80,11 +80,11 @@ class MotorcycleJoystick extends UiPanelBase_1.UiPanelBase {
             this.mut()
         }), t.OnPointerUpCallBack.Bind(t => {
             this.mut()
-        }), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetMotorcycleJoystickMode, this.OnDynamicChanged), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddCallback(39, this.UTa)
+        }), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetMotorcycleJoystickMode, this.OnDynamicChanged), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddCallback(40, this.UTa)
     }
     kre() {
         var t = this.H_t;
-        t.OnPointerDownCallBack.Unbind(), t.OnPointerBeginDragCallBack.Unbind(), t.OnPointerDragCallBack.Unbind(), t.OnPointerEndDragCallBack.Unbind(), t.OnPointerUpCallBack.Unbind(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetMotorcycleJoystickMode, this.OnDynamicChanged), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveCallback(39, this.UTa)
+        t.OnPointerDownCallBack.Unbind(), t.OnPointerBeginDragCallBack.Unbind(), t.OnPointerDragCallBack.Unbind(), t.OnPointerEndDragCallBack.Unbind(), t.OnPointerUpCallBack.Unbind(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetMotorcycleJoystickMode, this.OnDynamicChanged), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveCallback(40, this.UTa)
     }
     Tick(t) {
         this.JoystickTouchId < 0 || (this.gut(), this.eut ? (ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[摩托车]不在驾驶中，停止摇杆"), this.dut()), this.tut && (InputDistributeController_1.InputDistributeController.IsAllowFightMoveInput() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[摩托车]手指滑动摇杆", ["Position", this.Y_t]), this._ut(this.Y_t)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[摩托车]手指滑动摇杆时不允许战斗输入,摇杆置回原点"), this._ut(this.J_t)))) : this.dut())
@@ -122,7 +122,7 @@ class MotorcycleJoystick extends UiPanelBase_1.UiPanelBase {
         this.tut ? this.RootItem.SetAlpha(1) : this.IsDynamicJoystick ? this.RootItem.SetAlpha(0) : this.RootItem.SetAlpha(.5)
     }
     UpdateJoystickVisible() {
-        this.JoystickVisible = ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.GetChildVisible(39) ?? !1, this.ITa?.SetUIActive(this.JoystickVisible)
+        this.JoystickVisible = ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.GetChildVisible(40) ?? !1, this.ITa?.SetUIActive(this.JoystickVisible)
     }
     SetEnable(t) {
         this.SetActive(t)

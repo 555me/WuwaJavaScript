@@ -28,16 +28,12 @@ class NewSoundLordItem extends UiPanelBase_1.UiPanelBase {
             var r = e.Conf,
                 t = this.GetText(0),
                 t = (LguiUtil_1.LguiUtil.SetLocalTextNew(t, r.Name), this.GetTexture(1));
-            if (e.IsLock) this.SetTextureShowUntilLoaded(r.LockBigIcon, t);
-            else {
-                this.SetTextureShowUntilLoaded(r.BigIcon, t);
-                const i = r.AdditionalId;
-                LordGymController_1.LordGymController.LordGymInfoRequest().finally(() => {
-                    var e = ModelManager_1.ModelManager.LordGymModel.GetGymCanFightMaxLevelWithoutLockCondition(i),
-                        r = ModelManager_1.ModelManager.LordGymModel.GetHasFinishLord(i);
-                    LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "NewSoundLordGymDifficulty", r, e)
-                })
-            }
+            const i = r.AdditionalId;
+            e.IsLock ? (this.SetTextureShowUntilLoaded(r.LockBigIcon, t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "LordGymDifficulty", "0/" + ModelManager_1.ModelManager.LordGymModel?.GetGymCanFightMaxLevel(i).toString())) : (this.SetTextureShowUntilLoaded(r.BigIcon, t), LordGymController_1.LordGymController.LordGymInfoRequest().finally(() => {
+                var e = ModelManager_1.ModelManager.LordGymModel.GetGymCanFightMaxLevelWithoutLockCondition(i),
+                    r = ModelManager_1.ModelManager.LordGymModel.GetHasFinishLord(i);
+                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "NewSoundLordGymDifficulty", r, e)
+            }))
         }
     }
 }

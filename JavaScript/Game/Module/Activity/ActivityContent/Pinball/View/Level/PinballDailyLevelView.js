@@ -11,7 +11,7 @@ const UE = require("ue"),
     PinballLevelInfoPanel_1 = require("./PinballLevelInfoPanel");
 class PinballDailyLevelView extends PinballMainChildViewBase_1.PinballMainChildViewBase {
     constructor() {
-        super(...arguments), this.ekC = void 0, this.plo = () => {
+        super(...arguments), this.yNC = void 0, this.plo = () => {
             var e;
             1 < this.RootView.GetChildViewStackNum() ? this.BackToLastView() : (e = new UiAsyncTask_1.UiAsyncTask("PinballDailyLevelViewToMainView", async () => {
                 await this.CloseMeAsync(), this.OpenChildView("PinballMainView")
@@ -24,18 +24,18 @@ class PinballDailyLevelView extends PinballMainChildViewBase_1.PinballMainChildV
         ]
     }
     async OnBeforeStartAsync() {
-        this.ekC = new PinballLevelInfoPanel_1.PinballLevelInfoPanel, await this.ekC.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.iHd()
+        this.yNC = new PinballLevelInfoPanel_1.PinballLevelInfoPanel, await this.yNC.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.iHd()
     }
     async OnPlayingStartSequenceAsync() {
         await this.PlayRootSequenceAsync("PlanetMaskShow")
     }
     OnBeforeShow() {
-        this.zNC()
+        this.P6C()
     }
     async OnPlayingCloseSequenceAsync() {
         await this.PlayRootSequenceAsync("PlanetMaskHide")
     }
-    zNC() {
+    P6C() {
         var e;
         this.ViewModel && (e = ModelManager_1.ModelManager.PinballModel.ActivityData.GetDailyChapterData(), e = ConfigManager_1.ConfigManager.PinballConfig.GetPinballChapterConfigById(e.ChapterId), this.ViewModel.SetViewTitle?.(e.Name), this.ViewModel.SetViewHelpId?.(PinballDefine_1.PINBALL_DAILY_LEVEL_HELP), this.ViewModel.SetOverrideCloseFunc(this.plo))
     }
@@ -44,7 +44,7 @@ class PinballDailyLevelView extends PinballMainChildViewBase_1.PinballMainChildV
             i = e.GetDailyConfigId(),
             a = e.GetDailyRandomLevelId(),
             e = e.GetCurDailyRewardDropId();
-        this.ekC.Refresh({
+        this.yNC.Refresh({
             LevelId: i,
             RealLevelId: a,
             RewardDropId: e,

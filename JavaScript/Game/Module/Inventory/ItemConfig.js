@@ -6,7 +6,7 @@ const ModelUtil_1 = require("../../../Core/Utils/ModelUtil"),
     ConfigManager_1 = require("../../Manager/ConfigManager");
 class ItemConfig {
     constructor() {
-        this.Id = 0, this.ItemDataType = 0, this.ItemType = void 0, this.MainTypeId = 1, this.Name = "", this.TypeDescription = void 0, this.AttributesDescription = "", this.AttributesDescriptionArgs = [], this.ObtainedShowDescription = "", this.BgDescription = void 0, this.ShowInBag = !1, this.Icon = "", this.IconBig = void 0, this.IconMiddle = void 0, this.IconSmall = void 0, this.Mesh = void 0, this.QualityId = 0, this.ItemAccess = [], this.SortIndex = 0, this.RedDotDisableRule = 0, this.Parameters = new Map, this.ItemBuffType = 0, this.ShowTypes = []
+        this.Id = 0, this.ItemDataType = 0, this.ItemType = void 0, this.MainTypeId = 1, this.Name = "", this.TypeDescription = void 0, this.AttributesDescription = "", this.AttributesDescriptionArgs = [], this.ObtainedShowDescription = "", this.BgDescription = void 0, this.ShowInBag = !1, this.Icon = "", this.IconBig = void 0, this.IconMiddle = void 0, this.IconSmall = void 0, this.Mesh = void 0, this.QualityId = 0, this.ItemAccess = [], this.SortIndex = 0, this.RedDotDisableRule = 0, this.Parameters = new Map, this.ExpiredConvertItemMap = new Map, this.ItemBuffType = 0, this.ShowTypes = []
     }
     Refresh(i, s, t) {
         switch (this.Id = t, this.Icon = i.Icon, this.QualityId = i.QualityId, this.AttributesDescription = i.AttributesDescription, s) {
@@ -91,13 +91,13 @@ class ItemConfig {
                 this.E1g(i);
                 break;
             case 28:
-                this.NBC(i);
+                this._FC(i);
                 break;
             case 29:
-                this.Scp(i);
+                this.mbp(i);
                 break;
             case 30:
-                this.Mcp(i)
+                this.gbp(i)
         }
     }
     Cmi(i) {
@@ -105,7 +105,7 @@ class ItemConfig {
         var s, t, h = i.ShowTypes[0];
         h ? (h = ConfigManager_1.ConfigManager.InventoryConfig.GetItemShowTypeConfig(h)) && (this.TypeDescription = h.Name) : this.TypeDescription = void 0, this.BgDescription = i.BgDescription, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.Mesh = i.Mesh, this.ItemAccess = i.ItemAccess, this.RedDotDisableRule = i.RedDotDisableRule, this.Parameters.clear();
         for ([s, t] of i.Parameters) this.Parameters.set(s, t);
-        this.SortIndex = i.SortIndex, this.ShowTypes = i.ShowTypes
+        this.SortIndex = i.SortIndex, this.ShowTypes = i.ShowTypes, this.ExpiredConvertItemMap = i.ConvertItems
     }
     gmi(i) {
         this.ItemDataType = 3, this.ItemType = 9, this.MainTypeId = 3, this.Name = i.MonsterName, this.TypeDescription = i.TypeDescription, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.Mesh = i.Mesh, this.ItemAccess = i.ItemAccess, this.Parameters.clear(), this.SortIndex = i.SortIndex, this.RedDotDisableRule = i.RedDotDisableRule, this.ItemBuffType = 0, this.ShowInBag = i.ShowInBag, this.ObtainedShowDescription = i.ObtainedShowDescription, this.IconBig = i.IconBig
@@ -186,16 +186,16 @@ class ItemConfig {
     YXf(i) {
         this.ItemDataType = 23, this.ItemType = 60018, this.MainTypeId = 1, this.Name = i.Name, this.Icon = i.Icon, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.TypeDescription = i.TypeDescription, this.AttributesDescription = i.AttributesDescription, this.BgDescription = i.BgDescription, this.ItemAccess = i.ItemAccess, this.Parameters.clear(), this.SortIndex = 0, this.RedDotDisableRule = 0, this.ShowInBag = !0, this.ObtainedShowDescription = ""
     }
-    NBC(i) {
+    _FC(i) {
         this.ItemDataType = 28, this.ItemType = 35, this.MainTypeId = 1, this.Name = i.Name, this.TypeDescription = i.TypeDescription, this.BgDescription = i.BgDescription, this.IconMiddle = i.IconMiddle, this.IconSmall = i.IconSmall, this.ItemAccess = i.ItemAccess, this.Parameters.clear(), this.SortIndex = i.SortIndex, this.RedDotDisableRule = i.RedDotDisableRule, this.ShowInBag = i.ShowInBag, this.ObtainedShowDescription = i.ObtainedShowDescription
     }
     E1g(i) {
         this.ItemDataType = 24, this.ItemType = 60019, this.MainTypeId = 1, this.Name = i.Name, this.Icon = i.Icon, this.IconMiddle = i.IconMiddle, this.IconSmall = i.Icon, this.Mesh = void 0, this.Parameters.clear(), this.SortIndex = 0, this.ItemBuffType = 0, this.ShowInBag = !1
     }
-    Scp(i) {
+    mbp(i) {
         this.ItemDataType = 29, this.ItemType = 37, this.MainTypeId = 1, this.Name = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i.RoleId)?.Name ?? ""
     }
-    Mcp(i) {
+    gbp(i) {
         this.ItemDataType = 30, this.ItemType = 36, this.MainTypeId = 1, this.Name = i.Name
     }
 }

@@ -32,6 +32,7 @@ const UE = require("ue"),
     SmallItemGridReceivableComponent_1 = require("./SmallItemGridComponent/SmallItemGridReceivableComponent"),
     SmallItemGridReceivedComponent_1 = require("./SmallItemGridComponent/SmallItemGridReceivedComponent"),
     SmallItemGridRedDotComponent_1 = require("./SmallItemGridComponent/SmallItemGridRedDotComponent"),
+    SmallItemGridRoleDevelopStateTagComponent_1 = require("./SmallItemGridComponent/SmallItemGridRoleDevelopStateTagComponent"),
     SmallItemGridRoleHeadComponent_1 = require("./SmallItemGridComponent/SmallItemGridRoleHeadComponent"),
     SmallItemGridSelectComponent_1 = require("./SmallItemGridComponent/SmallItemGridSelectComponent"),
     SmallItemGridSelectedFlagComponent_1 = require("./SmallItemGridComponent/SmallItemGridSelectedFlagComponent"),
@@ -81,7 +82,7 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase {
         return this.GetExtendToggle(7)
     }
     Apply(t) {
-        this.ClearVisibleComponent(), this.ClearComponentList(), 1 === t.Type && this.ApplyEmptySmallItemGrid(t), 4 === t.Type && this.ApplyPropSmallItemGrid(t), 3 === t.Type && this.ApplyPhantomSmallItemGrid(t), 2 === t.Type && this.ApplyCharacterSmallItemGrid(t), 5 === t.Type && this.ApplyCharacterOrnamentSmallItemGrid(t), 6 === t.Type && this.ApplyForecastCharacterSmallItemGrid(t), this.RefreshComponentVisible(), this.RefreshComponentHierarchyIndex()
+        this.ClearVisibleComponent(), this.ClearComponentList(), 1 === t.Type && this.ApplyEmptySmallItemGrid(t), 4 === t.Type && this.ApplyPropSmallItemGrid(t), 3 === t.Type && this.ApplyPhantomSmallItemGrid(t), 2 === t.Type && this.ApplyCharacterSmallItemGrid(t), 5 === t.Type && this.ApplyCharacterOrnamentSmallItemGrid(t), 6 === t.Type && this.ApplyForecastCharacterSmallItemGrid(t), 7 === t.Type && this.ApplyKurotatoWeaponSmallItemGrid(t), this.RefreshComponentVisible(), this.RefreshComponentHierarchyIndex()
     }
     ApplyEmptySmallItemGrid(t) {
         this.SetEmptySlotVisible(!0), this.UTt(void 0), this.Hpl(void 0), this.SetBottomTextVisible(!1), this.SetQuality(void 0), this.SetExtendToggleEnable(!1), this.SetElement(void 0), this.SetDirectionalFusionComponent(void 0)
@@ -100,7 +101,7 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase {
             a = t.IsDisable,
             s = t.IsBirthdayEffectVisible,
             h = t.IsOrnamentConflictVisible;
-        this.SetIsDisable(a), this.SetLockVisible(e), this.SetReceivableVisible(i), this.SetReceivedVisible(m), this.SetNewFlagVisible(l), this.SetNotFoundVisible(n), this.SetCoolDown(r), this.SetRedDotVisible(t.IsRedDotVisible), this.SetBirthdayEffect(s), this.vbt(t), this.SetStarReceivableVisible(o), this.SetOrnamentConflictVisible(h)
+        this.SetIsDisable(a), this.SetLockVisible(e), this.SetReceivableVisible(i), this.SetReceivedVisible(m), this.SetNewFlagVisible(l), this.SetNotFoundVisible(n), this.SetCoolDown(r), this.SetRedDotVisible(t.IsRedDotVisible), this.SetBirthdayEffect(s), this.vbt(t), this.SetRoleDevelopStateTag(t.RoleDevelopStateTagType), this.SetStarReceivableVisible(o), this.SetOrnamentConflictVisible(h)
     }
     ApplyPhantomSmallItemGrid(t) {
         var e = t.IsLockVisible,
@@ -129,10 +130,14 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase {
             o = t.IsReceivedVisible,
             m = t.IsSelectedFlag,
             l = t.IsOrnamentConflictVisible;
-        this.SetLockBlackVisible(e), this.SetReceivableVisible(i), this.SetReceivedVisible(o), this.SetSelectedFlagVisible(m), this.SetOrnamentConflictVisible(l), this.SetRedDotVisible(t.IsRedDotVisible), this.AKC(t)
+        this.SetLockBlackVisible(e), this.SetReceivableVisible(i), this.SetReceivedVisible(o), this.SetSelectedFlagVisible(m), this.SetOrnamentConflictVisible(l), this.SetRedDotVisible(t.IsRedDotVisible), this.zZC(t)
     }
     ApplyForecastCharacterSmallItemGrid(t) {
         this.Kzd(t)
+    }
+    ApplyKurotatoWeaponSmallItemGrid(t) {
+        var e;
+        this.SetRedDotVisible(t.IsRedDotVisible), 0 === t.CardType ? (e = ConfigManager_1.ConfigManager.KurotatoConfig.GetWeaponConfigByWeaponId(t.Id).Icon, this.SetTextureByIconPath(e)) : (e = ConfigManager_1.ConfigManager.KurotatoConfig.GetItemConfigByItemId(t.Id).Icon, this.SetTextureByIconPath(e)), this.SetBottomTextId(t.BottomTextId), this.SetSkinQuality(void 0), this.jpl(t), this.SetExtendToggleEnable(!0)
     }
     vbt(t) {
         var e = t.ItemConfigId,
@@ -160,7 +165,7 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase {
             m = (e > TRIAL_ROLE_ID && (m = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(e), e = m.ParentId), t.SkinId);
         m ? (i = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(m).RoleHeadIconLarge, this.SetRoleSkinIcon(i, o, m)) : (i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e).RoleHeadIconBig, this.SetRoleIcon(i, o, e)), o.SetUIActive(!0), this.Wtd(t.IsQualityHidden, t.QualityId, e, t.QualityIcon, t.QualityType), this.dal(t), this.RefreshTopRightText(t), this.SetExtendToggleEnable(!0)
     }
-    AKC(t) {
+    zZC(t) {
         this.Data = t.Data;
         var e = t.ItemConfigId;
         this.UTt(e), this.SetItemQuality(t), this.dal(t), this.RefreshTopRightText(t), this.SetExtendToggleEnable(!0), this.RefreshSkin(t, e)
@@ -257,7 +262,7 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase {
     }
     SetItemQuality(t) {
         var e = ConfigManager_1.ConfigManager.InventoryConfig?.GetItemDataTypeByConfigId(t.ItemConfigId);
-        10 === e || 11 === e || 14 === e || 18 === e ? this.SetSkinQualityByParameters(t) : 13 === e ? this.JO1(t) : 17 === e ? this.ccm(t) : 29 === e || 30 === e ? this.lCp(t) : (this.SetSkinQuality(void 0), this.jpl(t))
+        10 === e || 11 === e || 14 === e || 18 === e ? this.SetSkinQualityByParameters(t) : 13 === e ? this.JO1(t) : 17 === e ? this.ccm(t) : 29 === e || 30 === e ? this.VVp(t) : (this.SetSkinQuality(void 0), this.jpl(t))
     }
     SetSkinQualityByParameters(t) {
         this.SetQuality(void 0), this.Hpl(t)
@@ -276,7 +281,7 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase {
     }
     Wtd(t, e, i, o, m) {
         var l = this.GetSprite(0);
-        t ? l.SetUIActive(!1) : StringUtils_1.StringUtils.IsEmpty(o) ? void 0 !== e && 0 < e ? (this.SetQualityIconById(l, e, void 0, m), l.SetUIActive(!0), this.nwt = i || 0) : 0 === e ? (t = ModelManager_1.ModelManager.SmallItemGridModel.DefaultQualitySpritePath, this.SetSpriteByPath(t, l, !1), l.SetUIActive(!0), this.nwt = i || 0) : this.SetQuality(i) : (this.vwt(o), this.nwt = i || 0)
+        t ? l.SetUIActive(!1) : StringUtils_1.StringUtils.IsEmpty(o) ? void 0 !== e && 0 < e ? (this.SetQualityIconById(l, e, void 0, m), l.SetUIActive(!0), this.nwt = i || 0) : 0 === e ? (t = ModelManager_1.ModelManager.SmallItemGridModel.DefaultQualitySpritePath, this.SetSpriteByPath(t, l, !1), l.SetUIActive(!0), this.nwt = i || 0) : this.SetQuality(i) : (this.Bjc(o), this.nwt = i || 0)
     }
     Hpl(t) {
         var e, i = this.GetSprite(8);
@@ -290,7 +295,7 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase {
         var e, i = this.GetSprite(0);
         !t || !t.ItemConfigId || t.IsQualityHidden ? i.SetUIActive(!1) : (this.nwt !== t.ItemConfigId && (this.nwt = t.ItemConfigId, e = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryItem(t.ItemConfigId), e = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryQuality(e.QualityId)[t.QualityType ?? "BackgroundSprite"] ?? ModelManager_1.ModelManager.SmallItemGridModel.DefaultQualitySpritePath, this.SetSpriteByPath(e, i, !1)), i.SetUIActive(!0))
     }
-    lCp(t) {
+    VVp(t) {
         var e;
         t && t.ItemConfigId && (e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.ItemConfigId)) ? this.Wtd(t.IsQualityHidden, t.QualityId ?? e.QualityId, t.ItemConfigId, t.QualityIcon, t.QualityType ?? "TypeAGridQualitySpritePath") : this.GetSprite(0).SetUIActive(!1)
     }
@@ -331,6 +336,9 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase {
     SetRedDotVisible(t) {
         this.RefreshComponent(SmallItemGridRedDotComponent_1.SmallItemGridRedDotComponent, t, t)
     }
+    SetRoleDevelopStateTag(t) {
+        this.RefreshComponent(SmallItemGridRoleDevelopStateTagComponent_1.SmallItemGridRoleDevelopStateTagComponent, void 0 !== t, t)
+    }
     SetDangoPluginIcon(t) {
         this.RefreshComponent(SmallItemGridDangoPluginIconComponent_1.SmallItemGridDangoPluginIconComponent, !0, t)
     }
@@ -342,10 +350,6 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase {
     }
     SetOrnamentConflictVisible(t) {
         this.RefreshComponent(SmallItemGridOrnamentConflictComponent_1.SmallItemGridOrnamentConflictComponent, t, t)
-    }
-    vwt(t) {
-        var e = this.GetSprite(0);
-        void 0 === t || (t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t), StringUtils_1.StringUtils.IsEmpty(t)) ? e.SetUIActive(!1) : (this.SetSpriteByPath(t, e, !0), e.SetUIActive(!0))
     }
     SetBottomTextVisible(t) {
         var e = this.GetSprite(4),
@@ -402,6 +406,14 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase {
     }
     SetLeftTopIconVisible(t) {
         this.RefreshComponent(SmallItemGridLeftTopIconComponent_1.SmallItemGridLeftTopIconComponent, void 0 !== t, t)
+    }
+    SetItemQualityByPath(t) {
+        var e = this.GetSprite(0);
+        e ? (this.SetSpriteByPath(t, e, !0), e.SetUIActive(!0)) : e.SetUIActive(!1)
+    }
+    Bjc(t) {
+        var e = this.GetSprite(0);
+        void 0 === t || StringUtils_1.StringUtils.IsEmpty(t) ? e.SetUIActive(!1) : (this.SetSpriteByPath(t, e, !0), e.SetUIActive(!0))
     }
 }
 exports.SmallItemGrid = SmallItemGrid;

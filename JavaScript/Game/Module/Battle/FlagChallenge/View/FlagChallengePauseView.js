@@ -15,7 +15,7 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class FlagChallengePauseView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Layout = void 0, this.knC = void 0, this.qnC = void 0, this.OnC = void 0, this.I5t = () => {
+        super(...arguments), this.Layout = void 0, this.WsC = void 0, this.KsC = void 0, this.QsC = void 0, this.I5t = () => {
             this.CloseMe()
         }, this.Jj1 = () => {
             var e = ModelManager_1.ModelManager.FlagChallengeBattleModel.ActivityId,
@@ -52,7 +52,7 @@ class FlagChallengePauseView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = [];
-        this.knC = new FlagChallengePauseButton, this.knC.ClickCb = this.Jj1, e.push(this.knC.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())), this.qnC = new FlagChallengePauseButton, this.qnC.ClickCb = this.Os_, e.push(this.qnC.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())), this.OnC = new FlagChallengePauseButton, this.OnC.ClickCb = this.AXu, e.push(this.OnC.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())), await Promise.all(e)
+        this.WsC = new FlagChallengePauseButton, this.WsC.ClickCb = this.Jj1, e.push(this.WsC.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())), this.KsC = new FlagChallengePauseButton, this.KsC.ClickCb = this.Os_, e.push(this.KsC.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())), this.QsC = new FlagChallengePauseButton, this.QsC.ClickCb = this.AXu, e.push(this.QsC.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())), await Promise.all(e)
     }
     OnStart() {
         this.GetButton(1).RootUIComp.SetUIActive(!1), this.Layout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.Bqe, this.GetItem(3).GetOwner());

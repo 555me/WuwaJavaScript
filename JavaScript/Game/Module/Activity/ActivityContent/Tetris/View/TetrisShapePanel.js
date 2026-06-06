@@ -8,7 +8,7 @@ const UE = require("ue"),
     TerisDefine_1 = require("../TerisDefine");
 class TetrisShapePanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.AZg = [], this.fdC = void 0
+        super(...arguments), this.NeC = [], this.GgC = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -17,7 +17,7 @@ class TetrisShapePanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     SetPoolManager(e) {
-        this.fdC = e
+        this.GgC = e
     }
     RefreshView(o) {
         if (this.ClearItems(), o) {
@@ -44,35 +44,35 @@ class TetrisShapePanel extends UiPanelBase_1.UiPanelBase {
                     Row: e.Row + u,
                     Column: e.Column + l
                 };
-                this.DZg(n, h, e, t)
+                this.VeC(n, h, e, t)
             })
         }
     }
-    DZg(e, t, i, s) {
+    VeC(e, t, i, s) {
         var r = e.GetWidth(),
             o = e.GetHeight(),
-            a = this.fdC.GetGrid(t),
+            a = this.GgC.GetGrid(t),
             n = a.Grid,
             a = a.IsNew;
         let h = void 0;
         h = a ? LguiUtil_1.LguiUtil.CopyItem(e, t) : n.GetRootItem();
         e = r / 2 + i.Column * r, h.SetAnchorOffsetX(e), t = -o / 2 - i.Row * o;
-        h.SetAnchorOffsetY(t), a ? this.UZg(h, n, s) : (this.AZg.push(n), n.SetUiActive(!0), n.Refresh(s))
+        h.SetAnchorOffsetY(t), a ? this.HeC(h, n, s) : (this.NeC.push(n), n.SetUiActive(!0), n.Refresh(s))
     }
-    async UZg(e, t, i) {
-        await t.CreateThenShowByActorAsync(e.GetOwner(), e), this.AZg.push(t), t.SetUiActive(!0), t.Refresh(i)
+    async HeC(e, t, i) {
+        await t.CreateThenShowByActorAsync(e.GetOwner(), e), this.NeC.push(t), t.SetUiActive(!0), t.Refresh(i)
     }
     GetAllListItems() {
-        return this.AZg
+        return this.NeC
     }
     ClearItems() {
-        for (const e of this.AZg) this.fdC.ReturnGrid(e);
-        this.AZg = []
+        for (const e of this.NeC) this.GgC.ReturnGrid(e);
+        this.NeC = []
     }
     OnBeforeDestroy() {
         super.OnBeforeDestroy();
-        for (const e of this.AZg) this.fdC.ReturnGrid(e);
-        this.AZg = []
+        for (const e of this.NeC) this.GgC.ReturnGrid(e);
+        this.NeC = []
     }
 }
 exports.TetrisShapePanel = TetrisShapePanel;

@@ -32,8 +32,8 @@ const UE = require("ue"),
     MissionViewStepTextUtil_1 = require("./MissionViewStepTextUtil");
 class ShortcutKeyController {
     constructor() {
-        this.v9a = 0, this.ShortcutKeyRoot = void 0, this.ShortcutKeySprite = void 0, this.ShortcutTextComp = void 0, this.vct = 0, this.mW1 = void 0, this.pct = !1, this.bMe = (t, e) => {
-            1 === e && this.OnShortcutKeyClick()
+        this.v9a = 0, this.ShortcutKeyRoot = void 0, this.ShortcutKeySprite = void 0, this.ShortcutTextComp = void 0, this.vct = 0, this.mW1 = void 0, this.pct = !1, this.bMe = (t, i) => {
+            1 === i && this.OnShortcutKeyClick()
         }, this.UpdateShortcutButton = () => {
             this.fW1(), this.gW1(this.vct)
         }
@@ -41,8 +41,8 @@ class ShortcutKeyController {
     get ShowData() {
         return ModelManager_1.ModelManager.BattleUiModel.GetMissionViewData(this.v9a)
     }
-    Init(t, e, i, s) {
-        this.v9a = t, this.ShortcutKeyRoot = e, this.ShortcutKeySprite = i, this.ShortcutTextComp = s
+    Init(t, i, e, s) {
+        this.v9a = t, this.ShortcutKeyRoot = i, this.ShortcutKeySprite = e, this.ShortcutTextComp = s
     }
     OnPanelShow() {
         this.UpdateShortcutButton()
@@ -64,52 +64,52 @@ class ShortcutKeyController {
         0 === this.ShowData?.DataSource && (t = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id)) && (this.vct = t.GetCurrentNodeShortcutShow())
     }
     gW1(t) {
-        let e = void 0;
-        switch (0 === this.ShowData?.DataSource && (e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id)), t) {
+        let i = void 0;
+        switch (0 === this.ShowData?.DataSource && (i = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id)), t) {
             case 0:
                 InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.玩法放弃, this.bMe), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.任务追踪, this.bMe), this.ShortcutKeyRoot.SetUIActive(!1);
                 break;
             case 1: {
-                let t = e.GetGiveUpText();
+                let t = i.GetGiveUpText();
                 if (t = t || ConfigManager_1.ConfigManager.TextConfig.GetTextById("GeneralLogicTreeGiveUp"), Info_1.Info.IsInKeyBoard()) {
-                    var i = InputSettingsManager_1.InputSettingsManager.GetActionBinding(InputMappingsDefine_1.actionMappings.玩法放弃);
-                    if (!i) {
+                    var e = InputSettingsManager_1.InputSettingsManager.GetActionBinding(InputMappingsDefine_1.actionMappings.玩法放弃);
+                    if (!e) {
                         this.ShortcutKeyRoot.SetUIActive(!1);
                         break
                     }
-                    i = i.GetPcKey();
-                    if (!i) {
+                    e = e.GetPcKey();
+                    if (!e) {
                         this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.玩法放弃]);
                         break
                     }
-                    i = `<texture=${i.GetKeyIconPath()}/>` + t;
-                    this.ShortcutTextComp.SetText(i)
-                } else Info_1.Info.IsInGamepad() ? (i = this.Nct(InputMappingsDefine_1.actionMappings.玩法放弃, t) ?? t, this.ShortcutTextComp.SetText(i)) : (i = `<texture=${ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("FightMissionStop")}/>` + t, this.ShortcutTextComp.SetText(i));
+                    e = `<texture=${e.GetKeyIconPath()}/>` + t;
+                    this.ShortcutTextComp.SetText(e)
+                } else Info_1.Info.IsInGamepad() ? (e = this.Nct(InputMappingsDefine_1.actionMappings.玩法放弃, t) ?? t, this.ShortcutTextComp.SetText(e)) : (e = `<texture=${ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("FightMissionStop")}/>` + t, this.ShortcutTextComp.SetText(e));
                 this.ShortcutTextComp.SetAlpha(1), this.ShortcutTextComp.SetUIActive(!0), this.ShortcutKeySprite.SetUIActive(!1), this.ShortcutKeyRoot.SetUIActive(!0), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.玩法放弃, this.bMe), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.玩法放弃, this.bMe);
                 break
             }
             case 3: {
-                let t = e.GetGiveUpText();
+                let t = i.GetGiveUpText();
                 if (t = t || ConfigManager_1.ConfigManager.TextConfig.GetTextById("ChallengeAgain"), Info_1.Info.IsInKeyBoard()) {
-                    i = InputSettingsManager_1.InputSettingsManager.GetActionBinding(InputMappingsDefine_1.actionMappings.重新挑战);
-                    if (!i) {
+                    e = InputSettingsManager_1.InputSettingsManager.GetActionBinding(InputMappingsDefine_1.actionMappings.重新挑战);
+                    if (!e) {
                         this.ShortcutKeyRoot.SetUIActive(!1);
                         break
                     }
-                    i = i.GetPcKey();
-                    if (!i) {
+                    e = e.GetPcKey();
+                    if (!e) {
                         this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.重新挑战]);
                         break
                     }
-                    i = `<texture=${i.GetKeyIconPath()}/>` + t;
-                    this.ShortcutTextComp.SetText(i)
-                } else Info_1.Info.IsInGamepad() ? (i = this.Nct(InputMappingsDefine_1.actionMappings.重新挑战, t) ?? t, this.ShortcutTextComp.SetText(i)) : (i = ConfigManager_1.ConfigManager.TextConfig.GetTextById("ChallengeAgain_mobile") ?? t, this.ShortcutTextComp.SetText(i));
+                    e = `<texture=${e.GetKeyIconPath()}/>` + t;
+                    this.ShortcutTextComp.SetText(e)
+                } else Info_1.Info.IsInGamepad() ? (e = this.Nct(InputMappingsDefine_1.actionMappings.重新挑战, t) ?? t, this.ShortcutTextComp.SetText(e)) : (e = ConfigManager_1.ConfigManager.TextConfig.GetTextById("ChallengeAgain_mobile") ?? t, this.ShortcutTextComp.SetText(e));
                 this.ShortcutTextComp.SetAlpha(1), this.ShortcutTextComp.SetUIActive(!0), this.ShortcutKeyRoot.SetUIActive(!0), this.ShortcutKeySprite.SetUIActive(!1);
                 break
             }
             case 2: {
-                i = InputSettingsManager_1.InputSettingsManager.GetActionBinding(InputMappingsDefine_1.actionMappings.任务追踪);
-                if (!i) {
+                e = InputSettingsManager_1.InputSettingsManager.GetActionBinding(InputMappingsDefine_1.actionMappings.任务追踪);
+                if (!e) {
                     this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
                     break
                 }
@@ -117,13 +117,13 @@ class ShortcutKeyController {
                 var s = ConfigManager_1.ConfigManager.TextConfig.GetTextById("QuestCommunicateCallback");
                 let t = s;
                 if (Info_1.Info.IsInKeyBoard()) {
-                    i = i.GetPcKey();
-                    if (!i) {
+                    e = e.GetPcKey();
+                    if (!e) {
                         this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
                         break
                     }
-                    i = i.GetKeyIconPath();
-                    t = `<texture=${i}/>` + s
+                    e = e.GetKeyIconPath();
+                    t = `<texture=${e}/>` + s
                 } else Info_1.Info.IsInGamepad() && (t = this.Nct(InputMappingsDefine_1.actionMappings.任务追踪, s) ?? s);
                 this.ShortcutTextComp.SetText(t), this.ShortcutTextComp.SetAlpha(1), this.ShortcutTextComp.SetUIActive(!0), this.ShortcutKeyRoot.SetUIActive(!0), this.ShortcutKeySprite.SetUIActive(!1);
                 break
@@ -132,8 +132,8 @@ class ShortcutKeyController {
                 this.CW1() ? (InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.任务追踪, this.bMe), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.任务追踪, this.bMe)) : this.ShortcutKeyRoot.SetUIActive(!1);
                 break;
             case 5: {
-                i = InputSettingsManager_1.InputSettingsManager.GetActionBinding(InputMappingsDefine_1.actionMappings.任务追踪);
-                if (!i) {
+                e = InputSettingsManager_1.InputSettingsManager.GetActionBinding(InputMappingsDefine_1.actionMappings.任务追踪);
+                if (!e) {
                     this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
                     break
                 }
@@ -141,13 +141,13 @@ class ShortcutKeyController {
                 s = ConfigManager_1.ConfigManager.TextConfig.GetTextById("QuestTrack_ReadMessage") ?? "";
                 let t = s;
                 if (Info_1.Info.IsInKeyBoard()) {
-                    i = i.GetPcKey();
-                    if (!i) {
+                    e = e.GetPcKey();
+                    if (!e) {
                         this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
                         break
                     }
-                    i = i.GetKeyIconPath();
-                    t = `<texture=${i}/>` + s
+                    e = e.GetKeyIconPath();
+                    t = `<texture=${e}/>` + s
                 } else Info_1.Info.IsInGamepad() && (t = this.Nct(InputMappingsDefine_1.actionMappings.任务追踪, s) ?? s);
                 this.ShortcutTextComp.SetText(t), this.ShortcutTextComp.SetAlpha(1), this.ShortcutTextComp.SetUIActive(!0), this.ShortcutKeyRoot.SetUIActive(!0), this.ShortcutKeySprite.SetUIActive(!1);
                 break
@@ -162,13 +162,13 @@ class ShortcutKeyController {
         var t = InputSettingsManager_1.InputSettingsManager.GetActionBinding(InputMappingsDefine_1.actionMappings.任务追踪);
         if (!t) return this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]), !1;
         if (!this.ShowData || 0 !== this.ShowData.DataSource) return !1;
-        var e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id);
-        if (!e) return !1;
-        e = e.GetClosestMapMarkId();
-        if (!e) return !1;
-        var i = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
+        var i = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id);
         if (!i) return !1;
-        this.mW1 = ModelManager_1.ModelManager.MapModel.QueryNearestTeleporter(e, 12, i);
+        i = i.GetClosestMapMarkId();
+        if (!i) return !1;
+        var e = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
+        if (!e) return !1;
+        this.mW1 = ModelManager_1.ModelManager.MapModel.QueryNearestTeleporter(i, 12, e);
         var s = void 0 === this.mW1.Info;
         let n = "";
         switch (Info_1.Info.InputControllerMainType) {
@@ -188,52 +188,52 @@ class ShortcutKeyController {
         }
         return this.ShortcutTextComp.SetText(n), this.ShortcutTextComp.SetAlpha(1), this.ShortcutTextComp.SetUIActive(!0), this.ShortcutKeyRoot.SetUIActive(!0), this.ShortcutKeySprite.SetUIActive(3 === Info_1.Info.InputControllerMainType), !0
     }
-    Nct(i, s) {
-        var t = InputSettingsManager_1.InputSettingsManager.GetCombinationActionBindingByActionName(i);
+    Nct(e, s) {
+        var t = InputSettingsManager_1.InputSettingsManager.GetCombinationActionBindingByActionName(e);
         if (t) {
             var n = new Map;
             if (t.GetCurrentPlatformKeyNameMap(n), n) {
-                let t = i,
-                    e = i;
+                let t = e,
+                    i = e;
                 for (var [r, a] of n) {
                     r = InputSettings_1.InputSettings.GetKey(r), a = InputSettings_1.InputSettings.GetKey(a);
-                    r && (t = r.GetKeyIconPath()), a && (e = a.GetKeyIconPath());
+                    r && (t = r.GetKeyIconPath()), a && (i = a.GetKeyIconPath());
                     break
                 }
-                return `<texture=${t}/>+<texture=${e}/>` + s
+                return `<texture=${t}/>+<texture=${i}/>` + s
             }
         }
     }
     OnShortcutKeyClick() {
         if (this.ShowData && 0 === this.ShowData.DataSource && !this.pct) {
             this.pct = !0;
-            const e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id);
-            if (e) switch (this.vct) {
+            const i = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id);
+            if (i) switch (this.vct) {
                 case 1:
                     var t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(114);
                     t.SetCloseFunction(() => {
-                        e.ContainTag(6) && EventSystem_1.EventSystem.EmitWithTarget(e.GetBlackBoard(), EventDefine_1.EEventName.GeneralLogicTreeRollbackWaitingUpdate)
+                        i.ContainTag(6) && EventSystem_1.EventSystem.EmitWithTarget(i.GetBlackBoard(), EventDefine_1.EEventName.GeneralLogicTreeRollbackWaitingUpdate)
                     }), t.FunctionMap.set(1, () => {
                         this.pct = !1
                     }), t.FunctionMap.set(2, () => {
-                        !this.ShowData || e.ContainTag(6) ? this.pct = !1 : GeneralLogicTreeController_1.GeneralLogicTreeController.RequestGiveUp(this.ShowData.Id, () => {
+                        !this.ShowData || i.ContainTag(6) ? this.pct = !1 : GeneralLogicTreeController_1.GeneralLogicTreeController.RequestGiveUp(this.ShowData.Id, () => {
                             this.pct = !1
                         })
                     }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t);
                     break;
                 case 2:
-                    t = e.GetBlackBoard().GetCurrentCommunicateId();
+                    t = i.GetBlackBoard().GetCurrentCommunicateId();
                     void 0 !== t && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CommunicateAgain, t), this.UpdateShortcutButton(), this.pct = !1);
                     break;
                 case 3:
                     EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChallengeAgain, InputMappingsDefine_1.actionMappings.重新挑战), this.UpdateShortcutButton(), this.pct = !1;
                     break;
                 case 4:
-                    this.mW1 && (this.mW1.Info ? (ControllerHolder_1.ControllerHolder.WorldMapController.FocusNearestTargetOnWorldMap(this.mW1), this.pct = !1) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel.OnShortcutKeyClick,没找到最近的传送点", ["TreeConfigId", e.TreeConfigId], ["FailedReason", this.mW1.FailedReason]));
+                    this.mW1 && (this.mW1.Info ? (ControllerHolder_1.ControllerHolder.WorldMapController.FocusNearestTargetOnWorldMap(this.mW1), this.pct = !1) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel.OnShortcutKeyClick,没找到最近的传送点", ["TreeConfigId", i.TreeConfigId], ["FailedReason", this.mW1.FailedReason]));
                     break;
                 case 5: {
-                    const e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id);
-                    t = e?.GetCurrentNodeCustomTrackBoard();
+                    const i = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id);
+                    t = i?.GetCurrentNodeCustomTrackBoard();
                     t && QuestUtil_1.QuestUtil.HandleTrackCustomBoard(t, !0), this.pct = !1;
                     break
                 }
@@ -247,8 +247,8 @@ class MissionViewItem extends BattleChildView_1.BattleChildView {
             this.OU_.OnShortcutKeyClick()
         }, this.Uct = t => {
             6 === t.Type && t.TreeIncId === this.ShowDataId && this.OU_.UpdateShortcutButton()
-        }, this.wQt = (t, e) => {
-            6 === t.Type && t.TreeIncId === this.ShowDataId && this.zOn(0)
+        }, this.wQt = (t, i) => {
+            6 === t.Type && t.TreeIncId === this.ShowDataId && 0 === this.Zut && this.zOn(0)
         }, this.FU_ = t => {
             7 === t && this.OU_.UpdateShortcutButton()
         }, this.pqn = t => {
@@ -275,17 +275,17 @@ class MissionViewItem extends BattleChildView_1.BattleChildView {
             this.WU_(t), this.Ost(), this.OU_.UpdateShortcutButton()
         }, this.fxn = () => {
             var t = this.GetText(8),
-                e = this.GetItem(9),
-                i = this.sec();
-            return t.SetText(i), StringUtils_1.StringUtils.IsBlank(i) ? (t.SetUIActive(!1), e?.SetUIActive(!1), !1) : (t.SetUIActive(!0), e?.SetUIActive(!0), !0)
+                i = this.GetItem(9),
+                e = this.sec();
+            return t.SetText(e), StringUtils_1.StringUtils.IsBlank(e) ? (t.SetUIActive(!1), i?.SetUIActive(!1), !1) : (t.SetUIActive(!0), i?.SetUIActive(!0), !0)
         }, this.Ect = () => {
             var t;
             0 === this.ShowData?.DataSource && this.ShowData.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && (t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.ShowData.TreeConfigId), this.GetText(6).SetText(t?.Name ?? ""))
         }, this.Sct = () => {
-            var t, e;
-            this.ShowData && (t = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestMarkConfig(this.ShowData.TrackIconConfigId)) && (e = this.GetUiNiagara(7)) && (e.SetColor(UE.Color.FromHex(t.TrackTextStartEffectColor)), e.ActivateSystem(!0))
+            var t, i;
+            this.ShowData && (t = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestMarkConfig(this.ShowData.TrackIconConfigId)) && (i = this.GetUiNiagara(7)) && (i.SetColor(UE.Color.FromHex(t.TrackTextStartEffectColor)), i.ActivateSystem(!0))
         }, this.Rct = t => {
-            t === this.ShowData?.Id && this.zOn(0)
+            t === this.ShowData?.Id && 0 === this.Zut && this.zOn(0)
         }
     }
     get ShowDataId() {
@@ -359,31 +359,31 @@ class MissionViewItem extends BattleChildView_1.BattleChildView {
         ModelManager_1.ModelManager.BattleUiModel.SetMissionViewData(this.ViewType, t)
     }
     Ost() {
-        var t, e;
-        this.ShowData && (t = this.ShowData.TrackIconConfigId) && (e = this.GetSprite(0), MissionViewStepTextUtil_1.MissionViewStepTextUtil.CheckShowConfigEmpty(this.ShowData) ? e.SetUIActive(!1) : (e.SetUIActive(!0), this.SetSpriteByPath(ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeMark(t), e, !1)))
+        var t, i;
+        this.ShowData && (t = this.ShowData.TrackIconConfigId) && (i = this.GetSprite(0), MissionViewStepTextUtil_1.MissionViewStepTextUtil.CheckShowConfigEmpty(this.ShowData) ? i.SetUIActive(!1) : (i.SetUIActive(!0), this.SetSpriteByPath(ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeMark(t), i, !1)))
     }
-    async StartShow(t, e, i) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow流程开始", ["showDataId", e.Id]), ModelManager_1.ModelManager.BattleUiModel.IsShowingMissionViewItems?.get(this.ViewType) && await this.fct?.OnReset(), ModelManager_1.ModelManager.BattleUiModel.IsShowingMissionViewItems?.set(this.ViewType, !0), this.Zut = t, this.OU_.OnProcessStart(), this.ZOn(e);
-        let s = i;
+    async StartShow(t, i, e) {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow流程开始", ["showDataId", i.Id]), ModelManager_1.ModelManager.BattleUiModel.IsShowingMissionViewItems?.get(this.ViewType) && await this.fct?.OnReset(), ModelManager_1.ModelManager.BattleUiModel.IsShowingMissionViewItems?.set(this.ViewType, !0), this.Zut = t, this.OU_.OnProcessStart(), this.ZOn(i);
+        let s = e;
         this.CheckVisible() || (s = !0);
         var t = this.fxn(),
-            i = e.DataSource;
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow数据更新完毕", ["是否在totalSequence之后播步骤开始动画", t], ["DataSource", i]), 1 === i ? await this.GU_.ShowAsync() : await this.GU_.HideAsync(), s || TimerSystem_1.GameplayTimerSystem.Next(this.Sct), await this.ShowAsync(), this.mct?.SetUIActive(!0), this.TotalTitleSequencePlayer.PlayLevelSequenceByName("Start"), t ? (await this.fct.HideAsync(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow TotalSequence播放开始"), this.JF_ = new CustomPromise_1.CustomPromise, s && this.TotalTitleSequencePlayer.EndSequenceLastFrame("Start"), await this.JF_.Promise, Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow TotalSequence播放结束"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow StepSequence播放开始"), await this.fct.StartShow(e, s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow StepSequence播放结束")) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow TotalSequence以及StepSequence播放开始"), i = [], this.JF_ = new CustomPromise_1.CustomPromise, s && this.TotalTitleSequencePlayer.EndSequenceLastFrame("Start"), i.push(this.JF_.Promise), i.push(this.fct.StartShow(e, s)), await Promise.all(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow TotalSequence以及StepSequence播放结束")), this.Zut = 0, this.OU_.OnProcessEnd(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow流程结束", ["showDataId", e.Id]), !0
+            e = i.DataSource;
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow数据更新完毕", ["是否在totalSequence之后播步骤开始动画", t], ["DataSource", e]), 1 === e ? await this.GU_.ShowAsync() : await this.GU_.HideAsync(), s || TimerSystem_1.GameplayTimerSystem.Next(this.Sct), await this.ShowAsync(), this.mct?.SetUIActive(!0), this.TotalTitleSequencePlayer.PlayLevelSequenceByName("Start"), t ? (await this.fct.HideAsync(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow TotalSequence播放开始"), this.JF_ = new CustomPromise_1.CustomPromise, s && this.TotalTitleSequencePlayer.EndSequenceLastFrame("Start"), await this.JF_.Promise, Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow TotalSequence播放结束"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow StepSequence播放开始"), await this.fct.StartShow(i, s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow StepSequence播放结束")) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow TotalSequence以及StepSequence播放开始"), e = [], this.JF_ = new CustomPromise_1.CustomPromise, s && this.TotalTitleSequencePlayer.EndSequenceLastFrame("Start"), e.push(this.JF_.Promise), e.push(this.fct.StartShow(i, s)), await Promise.all(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow TotalSequence以及StepSequence播放结束")), this.Zut = 0, this.OU_.OnProcessEnd(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow流程结束", ["showDataId", i.Id]), !0
     }
-    async OnLogicTreeUpdateShow(t, e, i) {
-        return this.Zut = t, this.OU_.OnProcessStart(), this.fct.Update(), await this.fct.ExecuteSequenceOnUpdate(e, this.ZOn, i), this.Zut = 0, this.OU_.OnProcessEnd(), !0
+    async OnLogicTreeUpdateShow(t, i, e) {
+        return this.Zut = t, this.OU_.OnProcessStart(), this.fct.Update(), await this.fct.ExecuteSequenceOnUpdate(i, this.ZOn, e), this.Zut = 0, this.OU_.OnProcessEnd(), !0
     }
-    async EndShow(t, e, i) {
-        return ModelManager_1.ModelManager.BattleUiModel.IsShowingMissionViewItems?.set(this.ViewType, !1), this.IsShowOrShowing ? (this.Zut = t, this.OU_.OnProcessStart(), 2 === i ? (this.Ect(), this.mct.SetUIActive(!1), this.dct.SetUIActive(!0), this.QuestFinishSequencePlayer.PlayLevelSequenceByName("Start"), this.eN_ = new CustomPromise_1.CustomPromise, e && this.QuestFinishSequencePlayer.EndSequenceLastFrame("Start"), await this.eN_.Promise, this.QuestFinishSequencePlayer.PlayLevelSequenceByName("Close"), this.tN_ = new CustomPromise_1.CustomPromise, e && this.QuestFinishSequencePlayer.EndSequenceLastFrame("Close"), await this.tN_.Promise, this.mct.SetUIActive(!0), this.dct.SetUIActive(!1)) : (this.TotalTitleSequencePlayer.PlayLevelSequenceByName("Close"), this.ZF_ = new CustomPromise_1.CustomPromise, e && this.TotalTitleSequencePlayer.EndSequenceLastFrame("Close"), await this.ZF_.Promise, await this.fct.OnReset(), await this.HideAsync()), this.Zut = 0, this.OU_.OnProcessEnd(), this.WU_(void 0)) : this.WU_(void 0), !0
+    async EndShow(t, i, e) {
+        return ModelManager_1.ModelManager.BattleUiModel.IsShowingMissionViewItems?.set(this.ViewType, !1), this.IsShowOrShowing ? (this.Zut = t, this.OU_.OnProcessStart(), 2 === e ? (this.Ect(), this.mct.SetUIActive(!1), this.dct.SetUIActive(!0), this.QuestFinishSequencePlayer.PlayLevelSequenceByName("Start"), this.eN_ = new CustomPromise_1.CustomPromise, i && this.QuestFinishSequencePlayer.EndSequenceLastFrame("Start"), await this.eN_.Promise, this.QuestFinishSequencePlayer.PlayLevelSequenceByName("Close"), this.tN_ = new CustomPromise_1.CustomPromise, i && this.QuestFinishSequencePlayer.EndSequenceLastFrame("Close"), await this.tN_.Promise, this.mct.SetUIActive(!0), this.dct.SetUIActive(!1)) : (this.TotalTitleSequencePlayer.PlayLevelSequenceByName("Close"), this.ZF_ = new CustomPromise_1.CustomPromise, i && this.TotalTitleSequencePlayer.EndSequenceLastFrame("Close"), await this.ZF_.Promise, await this.fct.OnReset(), await this.HideAsync()), this.Zut = 0, this.OU_.OnProcessEnd(), this.WU_(void 0)) : this.WU_(void 0), !0
     }
-    async ChildStepConditionIndexChange(t, e) {
-        return this.fct.ChildStepConditionIndexChange(t, e)
+    async ChildStepConditionIndexChange(t, i) {
+        return this.fct.ChildStepConditionIndexChange(t, i)
     }
     sec() {
         return this.ShowData && this.ShowData.TitleTextKey ? PublicUtil_1.PublicUtil.GetConfigTextByKey(this.ShowData.TitleTextKey) : ""
     }
-    OnRefresh(t, e) {
-        this.BP1(), this.$On && (this.fct.OnTick(t), this.YOn > BattleUiDefine_1.REFRESH_POSITION_INTERVAL && (this.YOn -= BattleUiDefine_1.REFRESH_POSITION_INTERVAL, this.zOn(e)), this.YOn += t)
+    OnRefresh(t, i) {
+        this.BP1(), this.$On && (this.fct.OnTick(t), this.YOn > BattleUiDefine_1.REFRESH_POSITION_INTERVAL && (this.YOn -= BattleUiDefine_1.REFRESH_POSITION_INTERVAL, this.zOn(i)), this.YOn += t)
     }
     zOn(t) {
         t && t === this.Zut || (this.CheckVisible() ? (this.fct.Update(), this.OU_.UpdateTrackTargetShortcutKey(), this.mct?.SetUIActive(!0)) : this.mct?.SetUIActive(!1))

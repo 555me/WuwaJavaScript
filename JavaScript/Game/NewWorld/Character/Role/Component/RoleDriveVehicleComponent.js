@@ -40,7 +40,8 @@ let RoleDriveVehicleComponent = class RoleDriveVehicleComponent extends Characte
         }, this.GuaranteeBounceSkillEnd = () => {
             this.Entity?.Valid && (this.GuaranteeBounceSkillEndHandle = void 0, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSkillEnd, this.OnBounceSkillEnd)) && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillEnd, this.OnBounceSkillEnd), this.RestoreSwimAndCollision())
         }, this.OnBounceSkillEnd = (t, e) => {
-            e === CharacterActionComponent_1.LEAVE_VEHICLE_BOUNCE_SKILL_ID && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillEnd, this.OnBounceSkillEnd), this.GuaranteeBounceSkillEndHandle) && (TimerSystem_1.TimerSystem.Remove(this.GuaranteeBounceSkillEndHandle), this.GuaranteeBounceSkillEndHandle = void 0, this.RestoreSwimAndCollision())
+            var i;
+            e === CharacterActionComponent_1.LEAVE_VEHICLE_BOUNCE_SKILL_ID && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillEnd, this.OnBounceSkillEnd), Quat_1.Quat.FindBetween(this.ActorComp.ActorUpProxy, this.MoveComp.GravityUp, this.TmpQuat), e = Quat_1.Quat.Create(), this.TmpQuat.Multiply(this.ActorComp.ActorQuatProxy, e), i = Rotator_1.Rotator.Create(), e.Rotator(i), this.ActorComp.SetActorRotation(i.ToUeRotator(), "LeaveVehicle.BounceSkillEnd"), this.GuaranteeBounceSkillEndHandle) && (TimerSystem_1.TimerSystem.Remove(this.GuaranteeBounceSkillEndHandle), this.GuaranteeBounceSkillEndHandle = void 0, this.RestoreSwimAndCollision())
         }, this.lFm = (t, e) => {
             e && this.VehicleInfo && (CombatLog_1.CombatLog.Info("Vehicle", this.Entity, "角色被抓取请求离开载具"), this.TryLeaveAndDisableVehicle("RoleDriveVehicleComponent.OnCaughtTagChange", !0))
         }, this.OYm = t => {

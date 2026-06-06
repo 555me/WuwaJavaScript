@@ -3,12 +3,12 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.PersonalOptionView = void 0;
 const UE = require("ue"),
+    Info_1 = require("../../../../Core/Common/Info"),
     BackgroundCardById_1 = require("../../../../Core/Define/ConfigQuery/BackgroundCardById"),
     PersonalTipsById_1 = require("../../../../Core/Define/ConfigQuery/PersonalTipsById"),
-    Platform_1 = require("../../../../Launcher/Platform/Platform"),
-    PlatformSdkManagerNew_1 = require("../../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
     PlayerHeadItem_1 = require("../../Common/PlayerHeadItem"),
@@ -18,7 +18,10 @@ const UE = require("ue"),
     PersonalOptionItem_1 = require("./PersonalOptionItem");
 class PersonalOptionView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.H8t = void 0, this.g8t = void 0, this.gLt = void 0, this.J8t = (e, t, i) => {
+        super(...arguments), this.H8t = void 0, this.g8t = void 0, this.gLt = void 0, this.Nr0 = () => {
+            var e = ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId();
+            e && ControllerHolder_1.ControllerHolder.KuroSdkController.OpenProfileCard(e)
+        }, this.J8t = (e, t, i) => {
             t = new PersonalOptionItem_1.PersonalOptionItem(t);
             return t.Refresh(e, !1, i), {
                 Key: i,
@@ -57,7 +60,11 @@ class PersonalOptionView extends UiViewBase_1.UiViewBase {
             [14, UE.UIItem],
             [15, UE.UITexture],
             [16, UE.UIItem],
-            [17, UE.UITexture]
+            [17, UE.UITexture],
+            [18, UE.UIButtonComponent],
+            [19, UE.UIText]
+        ], this.BtnBindInfo = [
+            [18, this.Nr0]
         ]
     }
     OnAddEventListener() {
@@ -81,7 +88,7 @@ class PersonalOptionView extends UiViewBase_1.UiViewBase {
     }
     Nxa() {
         var e, t;
-        PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedShowThirdPartyId() ? (t = ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId(), e = ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyOnlineId(), t = "" !== t, this.GetItem(12)?.SetUIActive(t), this.GetTexture(15)?.SetUIActive(t), this.GetItem(16)?.SetUIActive(!t), t && this.GetText(13)?.SetText(e)) : (this.GetItem(12)?.SetUIActive(!1), this.GetTexture(15)?.SetUIActive(!1), this.GetItem(16)?.SetUIActive(!1))
+        ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (t = ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId(), e = ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyOnlineId(), t = "" !== t, this.GetItem(12)?.SetUIActive(t && Info_1.Info.IsPs5Platform()), this.GetTexture(15)?.SetUIActive(t && Info_1.Info.IsPs5Platform()), t && Info_1.Info.IsPs5Platform() && this.GetText(13)?.SetText(e), this.GetButton(18)?.RootUIComp.SetUIActive(t && Info_1.Info.IsXboxPlatform()), t && Info_1.Info.IsXboxPlatform() && this.GetText(19)?.SetText(e), this.GetItem(16)?.SetUIActive(!t)) : (this.GetItem(12)?.SetUIActive(!1), this.GetTexture(15)?.SetUIActive(!1), this.GetItem(16)?.SetUIActive(!1))
     }
     K7e() {
         var e = ModelManager_1.ModelManager.FunctionModel.GetPlayerName();
@@ -98,7 +105,7 @@ class PersonalOptionView extends UiViewBase_1.UiViewBase {
     }
     RefreshOptions() {
         var e = [];
-        e.push(6), ModelManager_1.ModelManager.FunctionModel.IsOpen(10061) && e.push(7), ModelManager_1.ModelManager.FunctionModel.IsOpen(10082) && e.push(14), e.push(8), e.push(9), ModelManager_1.ModelManager.FunctionModel.IsOpen(10140) && e.push(16), e.push(10), Platform_1.Platform.IsPs5Platform() || e.push(11), ModelManager_1.ModelManager.FunctionModel.IsOpen(10060) && e.push(15), this.H8t || (this.H8t = new GenericLayoutNew_1.GenericLayoutNew(this.GetGridLayout(9), this.J8t)), this.H8t.ClearChildren(), e.sort((e, t) => {
+        e.push(6), ModelManager_1.ModelManager.FunctionModel.IsOpen(10061) && e.push(7), ModelManager_1.ModelManager.FunctionModel.IsOpen(10082) && e.push(14), e.push(8), e.push(9), ModelManager_1.ModelManager.FunctionModel.IsOpen(10140) && e.push(16), e.push(10), Info_1.Info.IsHomeConsolePlatform() || e.push(11), ModelManager_1.ModelManager.FunctionModel.IsOpen(10060) && e.push(15), this.H8t || (this.H8t = new GenericLayoutNew_1.GenericLayoutNew(this.GetGridLayout(9), this.J8t)), this.H8t.ClearChildren(), e.sort((e, t) => {
             e = PersonalTipsById_1.configPersonalTipsById.GetConfig(e), t = PersonalTipsById_1.configPersonalTipsById.GetConfig(t);
             return e.Sort - t.Sort
         }), this.H8t.RebuildLayoutByDataNew(e)

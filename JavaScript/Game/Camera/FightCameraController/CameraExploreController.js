@@ -80,7 +80,7 @@ class CameraExploreController extends CameraControllerBase_1.CameraControllerBas
         return "ExploreController"
     }
     OnInit() {
-        this.SetConfigMap(1, "CheckAdjustYawAngleMin"), this.SetConfigMap(2, "CheckAdjustYawAngleMax"), this.SetConfigMap(3, "DefaultPitchInRangeMin"), this.SetConfigMap(4, "DefaultPitchInRangeMax"), this.SetConfigMap(5, "DefaultPitchOutRangeMin"), this.SetConfigMap(6, "DefaultPitchOutRangeMax"), this.SetConfigMap(7, "CheckCameraDirectionCos"), this.SetConfigMap(8, "CheckMoveDirectionCos")
+        this.SetConfigMap(1, "CheckAdjustYawAngleMin"), this.SetConfigMap(2, "CheckAdjustYawAngleMax"), this.SetConfigMap(3, "DefaultPitchInRangeMin"), this.SetConfigMap(4, "DefaultPitchInRangeMax"), this.SetConfigMap(5, "DefaultPitchOutRangeMin"), this.SetConfigMap(6, "DefaultPitchOutRangeMax"), this.SetConfigMap(7, "CheckCameraDirectionCos"), this.SetConfigMap(8, "CheckMoveDirectionCos"), this.RegisterPairConfigKey(1, 2), this.RegisterPairConfigKey(3, 4), this.RegisterPairConfigKey(5, 6)
     }
     EnterCameraExplore(t, i, s, h, e, a, r) {
         switch (this.H1e = t, this.HasLookAtPoint = !(!i || !s), this.HasLookAtPoint && (this.LookAtLocation1.FromUeVector(i), this.LookAtLocation2.FromUeVector(s), this.LookAtDirection.DeepCopy(this.LookAtLocation1), this.LookAtDirection.SubtractionEqual(this.LookAtLocation2)), this.PrepTime = h, this.FadeDistance = e, this.ArmLengthMin = a, this.ArmLengthMax = r, this.V1e.set(t, [i, s, h, e, a, r]), this.LookAtDirection.Normalize(MathUtils_1.MathUtils.KindaSmallNumber), this.F1e = !0, this.Lle.CurrentState) {

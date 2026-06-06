@@ -18,7 +18,8 @@ class FlowActionPlayMovie extends FlowActionBase_1.FlowActionBase {
             ProgramSpecialConfig: e.ProgramSpecialConfig,
             Mp4FadeOutTime: e.Mp4FadeOutTime,
             BlackBorderFadeOutTime: e.BlackBorderFadeOutTime,
-            Mp4BlendAnim: e.Mp4BlendAnim
+            Mp4BlendAnim: e.Mp4BlendAnim,
+            SeamlessEndOnTick: !0 === this.Context?.SeamlessPlot
         }), VideoLauncher_1.VideoLauncher.SetupFrameEvent(e.Mp4FrameEvents)
     }
     OnInterruptExecute() {

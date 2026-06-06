@@ -9,15 +9,15 @@ const UE = require("ue"),
     UiManager_1 = require("../../../../../../Ui/UiManager");
 class WheelTowerBossHandBookButtonItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.rcC = 0, this.XHC = 0, this.ocC = !1, this.fXg = () => {
-            var e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(this.rcC),
+        super(...arguments), this.LfC = 0, this.YXC = 0, this.bfC = !1, this.fXg = () => {
+            var e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(this.LfC),
                 s = e.MonsterId,
                 e = e.Round,
-                s = (this.ocC || (this.XHC = 0), {
-                    IsEndless: this.ocC,
+                s = (this.bfC || (this.YXC = 0), {
+                    IsEndless: this.bfC,
                     BossId: s,
                     BossRound: e,
-                    TeamRound: this.XHC
+                    TeamRound: this.YXC
                 });
             UiManager_1.UiManager.OpenView("WheelTowerBossHandBookView", s), ModelManager_1.ModelManager.WheelTowerModel.ActivityData.RecordOpenBossHandBook(), this.RefreshRedDot()
         }
@@ -35,7 +35,7 @@ class WheelTowerBossHandBookButtonItem extends UiPanelBase_1.UiPanelBase {
         this.GetSprite(1)?.SetUIActive(e)
     }
     SetJumpInfo(e, s, a) {
-        this.rcC = e, this.XHC = s, this.ocC = a
+        this.LfC = e, this.YXC = s, this.bfC = a
     }
 }
 exports.WheelTowerBossHandBookButtonItem = WheelTowerBossHandBookButtonItem;

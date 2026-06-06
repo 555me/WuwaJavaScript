@@ -46,7 +46,11 @@ class CalabashCollectTabView extends UiTabViewBase_1.UiTabViewBase {
         }, this.Gpt = () => {
             let i = 0,
                 e = (0 < this.Dpt ? (i = this.Dpt, this.Dpt = 0) : 0 < this.Rpt && (i = this.Rpt), 0);
-            0 < i && (e = this.ypt.findIndex(e => e.DevelopRewardData.MonsterId === i)), e = Math.max(0, e), this.Spt.SelectGridProxy(e), this.Spt.ScrollToGridIndex(e), this.bpt()
+            if (0 < i && (e = this.ypt.findIndex(e => e.DevelopRewardData.MonsterId === i)) < 0) {
+                const t = ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterSkinMonsterIdMapByMonsterId(i);
+                void 0 !== t && (e = this.ypt.findIndex(e => e.DevelopRewardData.MonsterId === t))
+            }
+            e = Math.max(0, e), this.Spt.SelectGridProxy(e), this.Spt.ScrollToGridIndex(e), this.bpt()
         }, this.Npt = (e = !1) => {
             if (this.Apt) Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 43, "重复进入声骸图鉴的内部界面");
             else {
@@ -103,7 +107,7 @@ class CalabashCollectTabView extends UiTabViewBase_1.UiTabViewBase {
         }), this.vpt = new FilterEntrance_1.FilterEntrance(this.GetItem(2), this.qpt), this.Mpt = new SortEntrance_1.SortEntrance(this.GetItem(3), this.qpt), void 0 !== this.ExtraParams && (e = this.ExtraParams, this.Dpt = e.MonsterId, this.yjg = e.OnlyShow ?? !1, this.yjg) && (this.vjg = e.MonsterId), this.Vpt(), this.Ept = new CalabashCollectDetailItem_1.CalabashCollectDetailItem, this.Ept.OnLookOverBtnClick = this.Npt, this.Ept.OnMonsterSkinBtnClickCallBack = this.Opt, await this.Ept.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())
     }
     OnStart() {
-        this.yjg && this.HfC()
+        this.yjg && this.mvC()
     }
     OnBeforeShow() {
         this.vpt.UpdateData(15, ModelManager_1.ModelManager.CalabashModel.GetCalabashDevelopRewardSortData());
@@ -120,9 +124,9 @@ class CalabashCollectTabView extends UiTabViewBase_1.UiTabViewBase {
     bpt() {
         var e = this.Spt.GetSelectedGridIndex(),
             e = this.ypt[e];
-        this.Ept.Update(e), this.Rpt = e.DevelopRewardData.MonsterId, this.kpt(), this.yjg ? (this.Rpt = this.vjg, this.U$l(!0, !1), this.Fpt(), this.HfC(), this.Npt(!0), ControllerHolder_1.ControllerHolder.BlackScreenController.RemoveBlackScreen("Close", "CalabashCollectOnlyShow")) : (this.U$l(!1, !e.UnlockData), e.UnlockData && this.Fpt())
+        this.Ept.Update(e), this.Rpt = e.DevelopRewardData.MonsterId, this.kpt(), this.yjg ? (this.Rpt = this.vjg, this.U$l(!0, !1), this.Fpt(), this.mvC(), this.Npt(!0), ControllerHolder_1.ControllerHolder.BlackScreenController.RemoveBlackScreen("Close", "CalabashCollectOnlyShow")) : (this.U$l(!1, !e.UnlockData), e.UnlockData && this.Fpt())
     }
-    HfC() {
+    mvC() {
         (this.GetTabBehavior(UiTabSequence_1.UiTabSequence)?.GetLevelSequencePlayer())?.StopPlayingSequence()
     }
     Fpt() {

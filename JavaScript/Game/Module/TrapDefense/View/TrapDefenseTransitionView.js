@@ -8,7 +8,7 @@ class TrapDefenseTransitionView extends UiViewBase_1.UiViewBase {
         super(...arguments), this.OpenParam = void 0
     }
     OnStart() {}
-    OnFinishShowImplementImplementImplement() {
+    OnFinishShow() {
         this.CloseMe()
     }
     OnBeforePlayCloseSequence() {

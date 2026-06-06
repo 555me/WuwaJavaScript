@@ -28,6 +28,16 @@ class ActivityPermanentRogueData extends ActivityData_1.ActivityBaseData {
     constructor() {
         super(...arguments), this.D6c = new Map, this.U6c = new Map, this.B6c = new Map, this.k6c = new Map, this.O6c = new Map, this.q6c = new Map, this.TaskEndTime = 0, this.G6c = new Map, this.Ts1 = new Map, this.tm1 = new Map, this.im1 = new Map, this.rm1 = new Map, this.F6c = 0
     }
+    GetExDataFinishShowState() {
+        if (!this.GetPreGuideQuestFinishState()) return !1;
+        var e = ModelManager_1.ModelManager.ActivityPermanentRogueModel;
+        for (const t of this.D6c.keys()) {
+            for (const o of e.GetEndingAwardList(t))
+                if (2 !== o.RewardState) return !1;
+            if (!e.HasShopGoodsSoldOut(t)) return !1
+        }
+        return !0
+    }
     GetExDataRedPointShowState() {
         var e, t;
         return !(!this.GetPreGuideQuestFinishState() || !this.CheckAllRightSideRedDot() && (e = ModelManager_1.ModelManager.ActivityPermanentRogueModel, t = this.GetNewSeasonId(), !e.CheckAllTaskRedDot()) && !e.CheckShopRedDot(t))

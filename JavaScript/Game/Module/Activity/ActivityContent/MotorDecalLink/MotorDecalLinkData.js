@@ -16,20 +16,20 @@ const LanguageSystem_1 = require("../../../../../Core/Common/LanguageSystem"),
 class MotorDecalLinkData extends ActivityData_1.ActivityBaseData {
     constructor(t) {
         var i;
-        super(), this.eDm = new Map, this.MainViewModel = new MotorDecalLinkMainViewModel, this.AjC = !1;
+        super(), this.eDm = new Map, this.MainViewModel = new MotorDecalLinkMainViewModel, this.mzC = !1;
         for (const e of ConfigManager_1.ConfigManager.MotorDecalLinkConfig.GetIpConfigListByActivityId(t))
             for (const s of ConfigManager_1.ConfigManager.MotorDecalLinkConfig.GetTaskConfigListByIpId(e.Id)) this.eDm.has(s.TaskId) || ((i = new ActivityCommonDefine_1.ActivityTaskData).Id = s.TaskId, this.eDm.set(s.TaskId, i))
     }
     PhraseEx(t) {
         this.MainViewModel.InitFromActivityDataIfNot(this);
-        t = t?.v6C;
+        t = t?.S$C;
         if (t) {
-            MotorDecalLinkUtil_1.MotorDecalLinkUtil.Debug("活动协议推送活动信息", ["id", this.Id]), this.AjC = 1 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, STORAGE_HAS_FIRST_READ_KEY, 0, 0);
+            MotorDecalLinkUtil_1.MotorDecalLinkUtil.Debug("活动协议推送活动信息", ["id", this.Id]), this.mzC = 1 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, STORAGE_HAS_FIRST_READ_KEY, 0, 0);
             for (const e of t.nAu ?? []) {
                 var i = this.eDm.get(e.s5n);
                 i && (i.Refresh(e), i.Status = this.tDm(e.H6n))
             }
-            this.MainViewModel.RefreshIpTaskStates(this.eDm), this.MainViewModel.HasFirstRead = this.AjC, this.MainViewModel.HasRewardCanReceive = this.HasAnyRewardCanReceive(), MotorDecalLinkUtil_1.MotorDecalLinkUtil.Debug("活动已读状态", ["this.Id", this.Id], ["this.HasFirstRead", this.AjC]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, this.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+            this.MainViewModel.RefreshIpTaskStates(this.eDm), this.MainViewModel.HasFirstRead = this.mzC, this.MainViewModel.HasRewardCanReceive = this.HasAnyRewardCanReceive(), MotorDecalLinkUtil_1.MotorDecalLinkUtil.Debug("活动已读状态", ["this.Id", this.Id], ["this.HasFirstRead", this.mzC]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, this.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
         } else MotorDecalLinkUtil_1.MotorDecalLinkUtil.Debug("活动协议未推送活动信息")
     }
     OnRewardReceiveByTaskIds(t) {
@@ -64,7 +64,7 @@ class MotorDecalLinkData extends ActivityData_1.ActivityBaseData {
         return !1
     }
     GetExDataRedPointShowState() {
-        return !this.GetExDataFinishShowState() && (this.HasAnyRewardCanReceive() || !this.AjC)
+        return !this.GetExDataFinishShowState() && (this.HasAnyRewardCanReceive() || !this.mzC)
     }
     GetExDataFinishShowState() {
         for (var [, t] of this.eDm)
@@ -72,21 +72,21 @@ class MotorDecalLinkData extends ActivityData_1.ActivityBaseData {
         return !0
     }
     SetHasFirstRead() {
-        MotorDecalLinkUtil_1.MotorDecalLinkUtil.Debug("设置活动已读", ["this.Id", this.Id]), ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, STORAGE_HAS_FIRST_READ_KEY, 0, 0, 1), this.AjC = !0, this.MainViewModel.HasFirstRead = !0
+        MotorDecalLinkUtil_1.MotorDecalLinkUtil.Debug("设置活动已读", ["this.Id", this.Id]), ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, STORAGE_HAS_FIRST_READ_KEY, 0, 0, 1), this.mzC = !0, this.MainViewModel.HasFirstRead = !0
     }
 }
 exports.MotorDecalLinkData = MotorDecalLinkData;
 class MotorDecalLinkMainViewModel {
     constructor() {
-        this.UjC = 0, this.HelpId = 0, this.CaptionTitle = "", this.IpList = [], this.CurrentIpIndex = 0, this.ProgressText = "", this.ProgressCompletedCount = 0, this.ProgressTotalCount = 0, this.HasFirstRead = !1, this.HasRewardCanReceive = !1
+        this.gzC = 0, this.HelpId = 0, this.CaptionTitle = "", this.IpList = [], this.CurrentIpIndex = 0, this.ProgressText = "", this.ProgressCompletedCount = 0, this.ProgressTotalCount = 0, this.HasFirstRead = !1, this.HasRewardCanReceive = !1
     }
     get ActivityId() {
-        return this.UjC
+        return this.gzC
     }
     InitFromActivityDataIfNot(t) {
         var i = t?.Id;
-        if (this.UjC !== i) {
-            this.UjC = i, this.HelpId = t?.GetHelpId() ?? 0, this.CaptionTitle = t?.GetTitleTextId() ?? "";
+        if (this.gzC !== i) {
+            this.gzC = i, this.HelpId = t?.GetHelpId() ?? 0, this.CaptionTitle = t?.GetTitleTextId() ?? "";
             var e = ConfigManager_1.ConfigManager.MotorDecalLinkConfig.GetIpConfigListByActivityId(i);
             for (let t = 0; t < e.length; t++) {
                 var s = e[t],
@@ -119,17 +119,17 @@ class MotorDecalLinkMainViewModel {
 exports.MotorDecalLinkMainViewModel = MotorDecalLinkMainViewModel;
 class MotorDecalLinkIpViewModel {
     constructor() {
-        this.IpId = 0, this.ActivityId = 0, this.IpIndex = 0, this.StickerList = [], this.TaskIdList = [], this.Omp = "", this.Fmp = "", this.MainPicturePath = "", this.QuestViewModelList = [], this.DecalTexturePaths = [], this.DecalPreviewPaths = [], this.DjC = new Map
+        this.IpId = 0, this.ActivityId = 0, this.IpIndex = 0, this.StickerList = [], this.TaskIdList = [], this.xBp = "", this.BBp = "", this.MainPicturePath = "", this.QuestViewModelList = [], this.DecalTexturePaths = [], this.DecalPreviewPaths = [], this.fzC = new Map
     }
     GetNameLogoPath() {
         var t = LanguageSystem_1.LanguageSystem.PackageLanguage === CommonDefine_1.CHS,
-            i = 0 < this.Fmp.length;
-        return t && i ? this.Fmp : this.Omp
+            i = 0 < this.BBp.length;
+        return t && i ? this.BBp : this.xBp
     }
     InitFromConfig(t, i) {
-        this.IpId = t.Id, this.IpIndex = i, this.StickerList = t.IpStickerList, this.Omp = t.IpNamePath ?? "", this.Fmp = t.IpNamePathCN ?? "", this.MainPicturePath = t.BackgroundPath, this.TaskIdList = ConfigManager_1.ConfigManager.MotorDecalLinkConfig.GetTaskConfigListByIpId(t.Id).map(t => t.TaskId), this.xjC(), MotorDecalLinkUtil_1.MotorDecalLinkUtil.Debug("MotorDecalLinkIpViewModel初始化", ["ipId", this.IpId], ["defaultNameLogoPath", this.Omp], ["nameLogoPathCn", this.Fmp], ["resolvedNameLogoPath", this.GetNameLogoPath()])
+        this.IpId = t.Id, this.IpIndex = i, this.StickerList = t.IpStickerList, this.xBp = t.IpNamePath ?? "", this.BBp = t.IpNamePathCN ?? "", this.MainPicturePath = t.BackgroundPath, this.TaskIdList = ConfigManager_1.ConfigManager.MotorDecalLinkConfig.GetTaskConfigListByIpId(t.Id).map(t => t.TaskId), this.CzC(), MotorDecalLinkUtil_1.MotorDecalLinkUtil.Debug("MotorDecalLinkIpViewModel初始化", ["ipId", this.IpId], ["defaultNameLogoPath", this.xBp], ["nameLogoPathCn", this.BBp], ["resolvedNameLogoPath", this.GetNameLogoPath()])
     }
-    xjC() {
+    CzC() {
         this.DecalTexturePaths.length = 0, this.DecalPreviewPaths.length = 0;
         const i = ConfigManager_1.ConfigManager.MotorDiyConfig;
         var t = ConfigManager_1.ConfigManager.MotorDecalLinkConfig;
@@ -144,10 +144,10 @@ class MotorDecalLinkIpViewModel {
             }
     }
     RefreshTaskStates(t) {
-        this.DjC.clear();
+        this.fzC.clear();
         for (const e of this.TaskIdList) {
             var i = t.get(e);
-            i && this.DjC.set(e, i)
+            i && this.fzC.set(e, i)
         }
         this.RefreshQuestViewModelList()
     }
@@ -158,7 +158,7 @@ class MotorDecalLinkIpViewModel {
             []
         ];
         for (const o of ConfigManager_1.ConfigManager.MotorDecalLinkConfig.GetTaskConfigListByIpId(this.IpId)) {
-            var i = this.DjC.get(o.TaskId)?.Status ?? 1;
+            var i = this.fzC.get(o.TaskId)?.Status ?? 1;
             (0 === i ? t[0] : 2 === i ? t[2] : t[1]).push(o)
         }
         var e = [];
@@ -168,7 +168,7 @@ class MotorDecalLinkIpViewModel {
         }
         this.QuestViewModelList.length = 0;
         for (const h of e) {
-            var s = this.DjC.get(h);
+            var s = this.fzC.get(h);
             const n = new MotorDecalLinkQuestViewModel;
             n.TaskId = h, n.IpId = this.IpId, n.ActivityId = this.ActivityId, n.Current = s?.Current ?? 0, n.Target = s?.Target ?? 1, n.Status = s?.Status ?? 1;
             s = ConfigManager_1.ConfigManager.MotorDecalLinkConfig.GetTaskConfig(h);

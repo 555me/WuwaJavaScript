@@ -64,7 +64,7 @@ let PawnAdsorbComponent = PawnAdsorbComponent_1 = class PawnAdsorbComponent exte
             i = (t.iVn = new Array, Protocol_1.Aki.Protocol.o4s.create()),
             e = (i.P5n = Protocol_1.Aki.Protocol.Gks.create(), i.g8n = Protocol_1.Aki.Protocol.D2s.create(), this.Hte.ActorLocationProxy),
             s = this.Hte.ActorRotationProxy;
-        i.P5n.X = e.X, i.P5n.Y = e.Y, i.P5n.Z = e.Z, i.g8n.Pitch = s.Pitch, i.g8n.Roll = s.Roll, i.g8n.Yaw = s.Yaw, i.J8n = Time_1.Time.NowSeconds, t.iVn.push(i), CombatMessage_1.CombatNet.Send(16654, this.Entity, t)
+        i.P5n.X = e.X, i.P5n.Y = e.Y, i.P5n.Z = e.Z, i.g8n.Pitch = s.Pitch, i.g8n.Roll = s.Roll, i.g8n.Yaw = s.Yaw, i.J8n = Time_1.Time.NowSeconds, t.iVn.push(i), CombatMessage_1.CombatNet.Send(16076, this.Entity, t)
     }
     OnEnd() {
         return this.kre(), !0

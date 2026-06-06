@@ -2,38 +2,43 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.RewardTakeComponent = void 0;
-const ModelManager_1 = require("../../../Manager/ModelManager"),
-    UiNavigationNewController_1 = require("../New/UiNavigationNewController"),
+const UiNavigationNewController_1 = require("../New/UiNavigationNewController"),
     HotKeyComponent_1 = require("./HotKeyComponent");
 class RewardTakeComponent extends HotKeyComponent_1.HotKeyComponent {
     constructor() {
-        super(...arguments), this.N5_ = 0, this.Nxo = void 0
+        super(...arguments), this.N5_ = 0, this.Nxo = void 0, this.XIp = void 0
     }
-    OnPress(e) {
-        var t;
-        this.Nxo && (t = this.Nxo.GetBehaviorComponent().RootUIComp, UiNavigationNewController_1.UiNavigationNewController.SimulateClickItem(t))
+    SetDataCallback(t) {
+        this.XIp = t
     }
-    OnRefreshSelfHotKeyState(e) {
-        var t = this.GetBindButtonTag();
-        if (t) {
-            var o = ModelManager_1.ModelManager.DailyActivityModel.GetLastNotTaken();
-            if (o <= 0) this.SetVisibleMode(2, !1);
+    OnPress(t) {
+        var e;
+        this.Nxo && (e = this.Nxo.GetBehaviorComponent().RootUIComp, UiNavigationNewController_1.UiNavigationNewController.SimulateClickItem(e))
+    }
+    OnRefreshSelfHotKeyState(t) {
+        var e = this.GetBindButtonTag();
+        if (e) {
+            var i = this.XIp ? this.XIp() : 0;
+            if (i <= 0) this.SetVisibleMode(2, !1);
             else {
                 if (this.N5_ <= 0) {
                     this.SetVisibleMode(2, !1);
-                    var r, i, e = e.GetActiveListenerListByTag(t);
-                    if (e.length <= 0) return;
-                    for ([r, i] of e.entries()) {
-                        var s = i.GetOwner();
-                        if (this.IsLinkListener(s)) {
-                            this.N5_ = r + 1, this.Nxo = i;
+                    var s, o, t = t.GetActiveListenerListByTag(e);
+                    if (t.length <= 0) return;
+                    for ([s, o] of t.entries()) {
+                        var r = o.GetOwner();
+                        if (this.IsLinkListener(r)) {
+                            this.N5_ = s + 1, this.Nxo = o;
                             break
                         }
                     }
                 }
-                this.SetVisibleMode(2, this.N5_ === o)
+                this.SetVisibleMode(2, this.N5_ === i)
             }
         } else this.SetVisibleMode(2, !1)
+    }
+    OnClear() {
+        super.OnClear(), this.XIp = void 0, this.N5_ = 0, this.Nxo = void 0
     }
 }
 exports.RewardTakeComponent = RewardTakeComponent;

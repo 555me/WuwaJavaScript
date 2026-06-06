@@ -103,9 +103,9 @@ class EditBattleTeamView extends UiTickViewBase_1.UiTickViewBase {
                 t = e.GetLeaderIsSelf,
                 o = ModelManager_1.ModelManager.PlayerInfoModel.GetId(),
                 r = e.GetOwnRoleCountInRoleSlot;
-            0 === r ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NoRole") : e.IsInLimitRoleCount(r) ? e.IsMultiInstanceDungeon ? t ? ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EditBattleTeamMatching ? (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetEditBattleTeamMatching(!1), this.RefreshEnterButton(), InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.SetMatchTeamMatchFlagRequest(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EditBattleTeamMatching)) : e.GetIsAllReady ? !e.HasSameRole || TowerDefenceController_1.TowerDefenseController.CheckInUiFlow() || ModelManager_1.ModelManager.DangoAbyssModel.CheckInAbyssEditFormationState() ? e.GetAllRoleCanAddToTeam().CanAdd ? e.IsAllRoleDie ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("AllRoleDie") : ModelManager_1.ModelManager.InstanceDungeonModel.MatchingPlayerCount() <= 2 ? ModelManager_1.ModelManager.EditBattleTeamModel.IsMatchingTeamLackConfirmBoxCanEnterInstance ? ((r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(102)).FunctionMap.set(2, () => {
+            0 === r ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NoRole") : e.IsInLimitRoleCount(r) ? e.IsMultiInstanceDungeon ? t ? ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EditBattleTeamMatching ? (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetEditBattleTeamMatching(!1), this.RefreshEnterButton(), InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.SetMatchTeamMatchFlagRequest(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EditBattleTeamMatching)) : e.GetIsAllReady ? !e.HasSameRole || TowerDefenceController_1.TowerDefenseController.CheckInUiFlow() || ModelManager_1.ModelManager.DangoAbyssModel.CheckInAbyssEditFormationState() || ModelManager_1.ModelManager.MultiMotorModel.CheckInMultiMotorEditFormationState() ? e.GetAllRoleCanAddToTeam().CanAdd ? e.IsAllRoleDie ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("AllRoleDie") : ModelManager_1.ModelManager.InstanceDungeonModel.MatchingPlayerCount() <= 2 ? ModelManager_1.ModelManager.EditBattleTeamModel.IsMatchingTeamLackConfirmBoxCanEnterInstance ? ((r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(102)).FunctionMap.set(2, () => {
                 this.A4t()
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r)) : (t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(269), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : this.A4t() : (r = e.GetCurrentFightFormation.Content, t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(t)) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("SameRole") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NoReady") : (r = e.GetSelfIsReady) || !e.HasSameRole || TowerDefenceController_1.TowerDefenseController.CheckInUiFlow() || ModelManager_1.ModelManager.DangoAbyssModel.CheckInAbyssEditFormationState() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "[EditBattleTeam]玩家{PlayerId} 请求准备游戏,是否准备:{SelfIsReady}", ["{PlayerId}", o], ["{SelfIsReady}", !r]), InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.MatchChangeReadyRequest(!r)) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("SameRole") : e.GetIsAllReady ? e.HasSameRole ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("SameRole") : ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon() || ModelManager_1.ModelManager.TowerModel.IsOpenFloorFormation() || !e.IsAllRoleDie ? e.GetAllRoleCanAddToTeam().CanAdd ? ModelManager_1.ModelManager.TowerModel.IsOpenFloorFormation() ? TowerController_1.TowerController.TowerStartRequest(ModelManager_1.ModelManager.TowerModel.CurrentSelectFloor, ModelManager_1.ModelManager.EditBattleTeamModel.GetOwnRoleConfigIdList[0]) : ModelManager_1.ModelManager.WeeklyRogueModel.IsWeeklyRogueOpen() ? (t = ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_RogueWeekly), o = ModelManager_1.ModelManager.EditBattleTeamModel.GetOwnRoleConfigIdList[0], t?.RogueWeeklyStartRequest(o)) : !this.DOf && e.HasSpecialTrialRole ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EditBattleTeamForbidTrialRole") : this.$oh() : (r = e.GetCurrentFightFormation.Content, t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(t)) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("AllRoleDie") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NoReady") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("LimitCount")
+            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r)) : (t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(269), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : this.A4t() : (r = e.GetCurrentFightFormation.Content, t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(t)) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("SameRole") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NoReady") : (r = e.GetSelfIsReady) || !e.HasSameRole || TowerDefenceController_1.TowerDefenseController.CheckInUiFlow() || ModelManager_1.ModelManager.DangoAbyssModel.CheckInAbyssEditFormationState() || ModelManager_1.ModelManager.MultiMotorModel.CheckInMultiMotorEditFormationState() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "[EditBattleTeam]玩家{PlayerId} 请求准备游戏,是否准备:{SelfIsReady}", ["{PlayerId}", o], ["{SelfIsReady}", !r]), InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.MatchChangeReadyRequest(!r)) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("SameRole") : e.GetIsAllReady ? e.HasSameRole ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("SameRole") : ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon() || ModelManager_1.ModelManager.TowerModel.IsOpenFloorFormation() || !e.IsAllRoleDie ? e.GetAllRoleCanAddToTeam().CanAdd ? ModelManager_1.ModelManager.TowerModel.IsOpenFloorFormation() ? TowerController_1.TowerController.TowerStartRequest(ModelManager_1.ModelManager.TowerModel.CurrentSelectFloor, ModelManager_1.ModelManager.EditBattleTeamModel.GetOwnRoleConfigIdList[0]) : ModelManager_1.ModelManager.WeeklyRogueModel.IsWeeklyRogueOpen() ? (t = ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_RogueWeekly), o = ModelManager_1.ModelManager.EditBattleTeamModel.GetOwnRoleConfigIdList[0], t?.RogueWeeklyStartRequest(o)) : !this.DOf && e.HasSpecialTrialRole ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("EditBattleTeamForbidTrialRole") : this.$oh() : (r = e.GetCurrentFightFormation.Content, t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(t)) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("AllRoleDie") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NoReady") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("LimitCount")
         }, this.P4t = () => {
             this.k4t(!0), this.g4t(), ModelManager_1.ModelManager.EditBattleTeamModel.IsMultiInstanceDungeon && ModelManager_1.ModelManager.EditBattleTeamModel.GetLeaderPlayerId && OnlineController_1.OnlineController.MatchChangePlayerUiStateRequest(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EditBattleTeamMatching ? Protocol_1.Aki.Protocol.G5s.Proto_Matching : Protocol_1.Aki.Protocol.G5s.Proto_Wait)
         }, this.x4t = () => {
@@ -333,7 +333,8 @@ class EditBattleTeamView extends UiTickViewBase_1.UiTickViewBase {
             [27, UE.UISpriteTransition],
             [28, UE.UIItem],
             [29, UE.UIItem],
-            [30, UE.UIItem]
+            [30, UE.UIItem],
+            [31, UE.UIItem]
         ], this.BtnBindInfo = [
             [4, this.U4t],
             [3, this.x4t],
@@ -362,7 +363,7 @@ class EditBattleTeamView extends UiTickViewBase_1.UiTickViewBase {
             var i = ModelManager_1.ModelManager.TowerModel.CurrentSelectFloor,
                 i = ModelManager_1.ModelManager.TowerModel.GetFloorData(i);
             if (i)
-                for (const l of i.Formation) ModelManager_1.ModelManager.RoleModel.SetRoleSkillBranchGamePlayCache(l.Q6n, l.I8C, "Tower"), 0 < l.I8C && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 爬塔读取记录-RoleId", ["RoleId", l.Q6n], ["SkillBranchId", l.I8C])
+                for (const l of i.Formation) ModelManager_1.ModelManager.RoleModel.SetRoleSkillBranchGamePlayCache(l.Q6n, l.ajC, "Tower"), 0 < l.ajC && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 爬塔读取记录-RoleId", ["RoleId", l.Q6n], ["SkillBranchId", l.ajC])
         } else r ? ModelManager_1.ModelManager.RoleModel.StartGamePlayRoleEdit("Mowing") : ModelManager_1.ModelManager.RoleModel.StartGamePlayRoleEdit("Normal");
         t ? (this.GetItem(12).SetUIActive(!1), this.GetItem(9).SetUIActive(!1)) : o ? (this.GetItem(12).SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(19), "EditBattleTeamTitle")) : (this.d4t = !0, await this.Y4t()), this.k4t(!0), await this.Uua();
         var i = new FormationRoleDragItem_1.FormationRoleDragItem,
@@ -402,7 +403,7 @@ class EditBattleTeamView extends UiTickViewBase_1.UiTickViewBase {
         this.DOf = (e?.CanUseSpecialTrailRole ?? !0) && !t, ModelManager_1.ModelManager.EditBattleTeamModel.CanUseSpecialTrialRole = this.DOf
     }
     OnBeforeShow() {
-        UiManager_1.UiManager.IsViewOpen("OnlineInstanceMatchTips") && UiManager_1.UiManager.CloseView("OnlineInstanceMatchTips")
+        UiManager_1.UiManager.IsViewOpen("OnlineInstanceMatchTips") && UiManager_1.UiManager.CloseView("OnlineInstanceMatchTips"), this.GetItem(31)?.SetUIActive(ModelManager_1.ModelManager.MultiMotorModel.CheckInMultiMotorEditFormationState())
     }
     GetGuideUiItemAndUiItemForShowEx(t) {
         if (!(t.length < 1)) {
@@ -446,6 +447,7 @@ class EditBattleTeamView extends UiTickViewBase_1.UiTickViewBase {
     }
     T4t(e) {
         if (e) {
+            for (const g of this.l4t) g.IsDragDisabled = !0;
             var e = ModelManager_1.ModelManager.EditBattleTeamModel,
                 o = e.GetAllRoleSlotData,
                 r = new Array,
@@ -465,7 +467,7 @@ class EditBattleTeamView extends UiTickViewBase_1.UiTickViewBase {
             }
             M.MatchingTime = 0, M.OnStopTimer = () => !M.EditBattleTeamMatching, InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.StartMatchTimer(this.L4t)
         } else
-            for (const t of this.l4t) t.SetMatchState(!1)
+            for (const t of this.l4t) t.IsDragDisabled = !1, t.SetMatchState(!1)
     }
     $oh() {
         var e;
@@ -527,7 +529,7 @@ class EditBattleTeamView extends UiTickViewBase_1.UiTickViewBase {
     }
     LXa(e, t) {
         e = this.Z4t(e);
-        e && e.RefreshPlayStationItem(t)
+        e && e.RefreshThirdPartyItem(t)
     }
     t5t(t, o = 0, r = 0, i = 0, n = "", a = 0, l = 0) {
         var _ = t - 1,
@@ -583,7 +585,7 @@ class EditBattleTeamView extends UiTickViewBase_1.UiTickViewBase {
     }
     E4t(e) {
         var t;
-        return !ModelManager_1.ModelManager.TowerModel.IsOpenFloorFormation() && !ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon() && !(!ModelManager_1.ModelManager.GameModeModel.IsMulti || (t = ModelManager_1.ModelManager.EditBattleTeamModel.IsInEditBattleTeam(e), ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e)?.IsTrialRole()) || t || !ModelManager_1.ModelManager.EditFormationModel.IsRoleDead(e))
+        return !(ModelManager_1.ModelManager.TowerModel.IsOpenFloorFormation() || ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon() || ControllerHolder_1.ControllerHolder.AdamSmasherController.IsInAdamSmasherDungeon() || !ModelManager_1.ModelManager.GameModeModel.IsMulti || (t = ModelManager_1.ModelManager.EditBattleTeamModel.IsInEditBattleTeam(e), ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e)?.IsTrialRole()) || t || !ModelManager_1.ModelManager.EditFormationModel.IsRoleDead(e))
     }
     mGe(t) {
         var e = ModelManager_1.ModelManager.EditBattleTeamModel,

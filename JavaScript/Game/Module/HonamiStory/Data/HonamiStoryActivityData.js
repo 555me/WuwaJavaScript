@@ -28,6 +28,17 @@ class HonamiStoryActivityData extends ActivityData_1.ActivityBaseData {
         t = t.I$d;
         void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "HonamiStoryActivityDataPhrase 无效activityInfo") : (ModelManager_1.ModelManager.HonamiStoryModel.UpdateActivityInfo(this.Id, t), this.UpdateHonamiStoryAreaDataList(t.w$d), this.UpdateHonamiStoryMascotDataList(t.R$d), this.UpdatePermanentTaskDataList(t.nbm), this.UpdateLimitTaskDataList(t.L$d), this.UpdateScoreRewardDataList(t.P$d), this.UpdateItemCollectionDataList(t.b$d), this.UpdateSubQuestTaskDataList(t.C4d), this.RefreshTowerData(t.i1m), ModelManager_1.ModelManager.HonamiStoryModel.SetTotalRevenueInternal(t.sbm))
     }
+    GetExDataFinishShowState() {
+        for (const t of this.LEu.values())
+            if (2 !== t.Status) return !1;
+        for (const a of this.s5d)
+            if (2 !== a.State) return !1;
+        for (const r of this.GetHonamiStoryMascotAreaDataList())
+            if (2 !== r.CollectMascotState) return !1;
+        for (const o of this.u5d.values())
+            if (2 !== o.State) return !1;
+        return !0
+    }
     GetExDataRedPointShowState() {
         return this.CheckAllFunctionRedDot()
     }
@@ -80,8 +91,8 @@ class HonamiStoryActivityData extends ActivityData_1.ActivityBaseData {
         var t = this.GetHonamiStoryAreaDataList(),
             a = t.length;
         let r = 0;
-        for (const e of t) {
-            if (2 !== e.GetAreaState) break;
+        for (const o of t) {
+            if (2 !== o.GetAreaState) break;
             r += 1
         }
         return 0 < a && r === a
@@ -155,10 +166,10 @@ class HonamiStoryActivityData extends ActivityData_1.ActivityBaseData {
         }), r.sort((t, a) => t.Status !== a.Status ? t.Status - a.Status : t.Id - a.Id), r
     }
     GetPermanentTaskIdsByState(r) {
-        const e = [];
+        const o = [];
         return this.LEu.forEach((t, a) => {
-            t.Status === r && e.push(a)
-        }), e
+            t.Status === r && o.push(a)
+        }), o
     }
     GetPermanentTaskTotalNum() {
         return this.LEu.size

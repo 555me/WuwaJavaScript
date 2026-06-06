@@ -25,7 +25,7 @@ class PlotBlendController extends ControllerBase_1.ControllerBase {
         return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[PlotBlend] PlotBlendController 初始化"), !0
     }
     static OnClear() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[PlotBlend] PlotBlendController 清理"), ModelManager_1.ModelManager.PlotModel.IsBlendProcessing = !1, this._2g(), this.szg(), this.u2g = void 0, this.WJg = void 0, this._Vg = !1, this.c2g.clear();
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[PlotBlend] PlotBlendController 清理"), ModelManager_1.ModelManager.PlotModel.IsBlendProcessing = !1, this._2g(), this.gZg(), this.u2g = void 0, this.iZg = void 0, this._Vg = !1, this.c2g.clear();
         for (var [e, t] of this.d2g) t.SetResult(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[PlotBlend] 取消预加载Promise", ["path", e]);
         return this.d2g.clear(), !0
     }
@@ -34,13 +34,13 @@ class PlotBlendController extends ControllerBase_1.ControllerBase {
     }
     static OnAfterTick(e) {}
     static OnLeaveLevel() {
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[PlotBlend] PlotBlendController 离开关卡"), ModelManager_1.ModelManager.PlotModel.IsBlendProcessing = !1, this._2g(), this.szg(), this.u2g = void 0, this.WJg = void 0, this._Vg = !1, this.c2g.clear(), this.d2g.clear(), !0
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[PlotBlend] PlotBlendController 离开关卡"), ModelManager_1.ModelManager.PlotModel.IsBlendProcessing = !1, this._2g(), this.gZg(), this.u2g = void 0, this.iZg = void 0, this._Vg = !1, this.c2g.clear(), this.d2g.clear(), !0
     }
     static OnChangeMode() {
         return Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[PlotBlend] PlotBlendController 改变模式"), !0
     }
     static SetupInfo(e, t) {
-        this.u2g = e, this.WJg = t, this._Vg = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[PlotBlend] 开始预加载Blend资源", ["target", e.Target.Type]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[PlotBlend] Blend资源类型", ["blendType", e.BlendType.Type]);
+        this.u2g = e, this.iZg = t, this._Vg = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[PlotBlend] 开始预加载Blend资源", ["target", e.Target.Type]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[PlotBlend] Blend资源类型", ["blendType", e.BlendType.Type]);
         var o = e.BlendType;
         switch (o.Type) {
             case "SetStateMachine":
@@ -110,14 +110,14 @@ class PlotBlendController extends ControllerBase_1.ControllerBase {
     static g2g(e, t) {
         var o = t.AnimSequence,
             n = this.c2g.get(o);
-        n ? e ? (e?.PlaySlotAnimation(n, SequenceDefine_1.DEFAULT_SEQ_SLOT, BLEND_IN), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[PlotBlend] 执行动画序列Blend", ["animation", o]), n = (e = n.SequenceLength) + BLEND_OUT, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[PlotBlend] 动画时长", ["duration", e], ["totalDuration", n]), void 0 !== this.azg && TimerSystem_1.TimerSystem.Remove(this.azg), this.azg = TimerSystem_1.TimerSystem.Delay(() => {
+        n ? e ? (e?.PlaySlotAnimation(n, SequenceDefine_1.DEFAULT_SEQ_SLOT, BLEND_IN), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[PlotBlend] 执行动画序列Blend", ["animation", o]), n = (e = n.SequenceLength) + BLEND_OUT, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[PlotBlend] 动画时长", ["duration", e], ["totalDuration", n]), void 0 !== this.CZg && TimerSystem_1.TimerSystem.Remove(this.CZg), this.CZg = TimerSystem_1.TimerSystem.Delay(() => {
             this.EndBlendOutSwitchPose(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[PlotBlend] 动画播放完成，IsBlendProcessing已设置为false")
         }, 1e3 * n), t.ProtectTime && 0 < t.ProtectTime ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[PlotBlend] 动画保护时间设置", ["protectTime", t.ProtectTime]), this.C2g = !0, this.p2g = TimerSystem_1.TimerSystem.Delay(() => {
             this.C2g = !1, this.p2g = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[PlotBlend] 动画保护时间结束，可以开始被输入打断")
         }, 1e3 * t.ProtectTime)) : this.C2g = !1, this.BindInputActions(), this.BindInputAxes()) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[PlotBlend] ExecuteAnimSequenceBlend: AnimInstance不存在") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[PlotBlend] ExecuteAnimSequenceBlend: 动画资源未预加载", ["path", o])
     }
     static async TryExecuteBlend(e) {
-        if (this.WJg !== e || !this.WJg) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[PlotBlend] TryExecuteBlend: 来源标识不匹配，调用EndBlendOutSwitchPose", ["triggerSourceId", this.WJg], ["currentSourceId", e]), this.EndBlendOutSwitchPose(), !1;
+        if (this.iZg !== e || !this.iZg) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[PlotBlend] TryExecuteBlend: 来源标识不匹配，调用EndBlendOutSwitchPose", ["triggerSourceId", this.iZg], ["currentSourceId", e]), this.EndBlendOutSwitchPose(), !1;
         if (ModelManager_1.ModelManager.PlotModel.IsBlendProcessing) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[PlotBlend] Blend 已在进行中，跳过新请求"), !1;
         if (!this.u2g) return !1;
         this._Vg = !0;
@@ -144,25 +144,25 @@ class PlotBlendController extends ControllerBase_1.ControllerBase {
                 default:
                     return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[PlotBlend] TryExecuteBlend: 未知的BlendType"), !1
             }
-            return Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[PlotBlend] Blend操作执行完成"), this.KJg(), !0
+            return Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[PlotBlend] Blend操作执行完成"), this.rZg(), !0
         } catch (e) {
-            return Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 7, "[PlotBlend] TryExecuteBlend 执行失败", ["error", e]), this.KJg(), !1
+            return Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 7, "[PlotBlend] TryExecuteBlend 执行失败", ["error", e]), this.rZg(), !1
         } finally {
             "SetStateMachine" === l.Type && (ModelManager_1.ModelManager.PlotModel.IsBlendProcessing = !1)
         }
     }
     static EndBlendOutSwitchPose() {
         var e;
-        ModelManager_1.ModelManager.PlotModel.IsBlendProcessing ? (this.UnBindInputActions(), this.UnBindInputAxes(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[PlotBlend] 结束BlendOut姿势切换"), (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity) ? (e = e.GetComponent(190)?.MainAnimInstance) ? (e.StopSlotAnimation(BLEND_OUT, SequenceDefine_1.DEFAULT_SEQ_SLOT), this._2g(), this.szg(), ModelManager_1.ModelManager.PlotModel.IsBlendProcessing = !1) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[PlotBlend] EndBlendOutSwitchPose: animInstance不存在") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[PlotBlend] EndBlendOutSwitchPose: 当前角色不存在")) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[PlotBlend] 没有正在进行的BlendOut操作")
+        ModelManager_1.ModelManager.PlotModel.IsBlendProcessing ? (this.UnBindInputActions(), this.UnBindInputAxes(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[PlotBlend] 结束BlendOut姿势切换"), (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity) ? (e = e.GetComponent(190)?.MainAnimInstance) ? (e.StopSlotAnimation(BLEND_OUT, SequenceDefine_1.DEFAULT_SEQ_SLOT), this._2g(), this.gZg(), ModelManager_1.ModelManager.PlotModel.IsBlendProcessing = !1) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[PlotBlend] EndBlendOutSwitchPose: animInstance不存在") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[PlotBlend] EndBlendOutSwitchPose: 当前角色不存在")) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[PlotBlend] 没有正在进行的BlendOut操作")
     }
     static _2g() {
         void 0 !== this.p2g && (TimerSystem_1.TimerSystem.Remove(this.p2g), this.p2g = void 0), this.C2g = !1
     }
-    static szg() {
-        void 0 !== this.azg && (TimerSystem_1.TimerSystem.Remove(this.azg), this.azg = void 0)
+    static gZg() {
+        void 0 !== this.CZg && (TimerSystem_1.TimerSystem.Remove(this.CZg), this.CZg = void 0)
     }
-    static KJg() {
-        this.u2g = void 0, this.WJg = void 0, this._Vg = !1, this.c2g.clear();
+    static rZg() {
+        this.u2g = void 0, this.iZg = void 0, this._Vg = !1, this.c2g.clear();
         for (var [, e] of this.d2g) e.SetResult(!1);
         this.d2g.clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[PlotBlend] 清理Blend数据（保持动画播放和输入监听）")
     }
@@ -183,7 +183,7 @@ class PlotBlendController extends ControllerBase_1.ControllerBase {
         return this.u2g
     }
     static ClearBlendInfo() {
-        this.u2g = void 0, this.WJg = void 0, this._Vg = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[PlotBlend] 手动清理Blend信息")
+        this.u2g = void 0, this.iZg = void 0, this._Vg = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[PlotBlend] 手动清理Blend信息")
     }
     static BindInputActions(e) {
         e = e ?? blendMonitorActions;
@@ -202,7 +202,7 @@ class PlotBlendController extends ControllerBase_1.ControllerBase {
         e && 0 !== e.length && (ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxes(e, this.BMe), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 7, "[PlotBlend] 解绑Blend输入Axes", ["count", e.length])
     }
 }
-exports.PlotBlendController = PlotBlendController, (_a = PlotBlendController).u2g = void 0, PlotBlendController._Vg = !1, PlotBlendController.WJg = void 0, PlotBlendController.c2g = new Map, PlotBlendController.d2g = new Map, PlotBlendController.C2g = !1, PlotBlendController.p2g = void 0, PlotBlendController.azg = void 0, PlotBlendController.bMe = (e, t, o) => {
+exports.PlotBlendController = PlotBlendController, (_a = PlotBlendController).u2g = void 0, PlotBlendController._Vg = !1, PlotBlendController.iZg = void 0, PlotBlendController.c2g = new Map, PlotBlendController.d2g = new Map, PlotBlendController.C2g = !1, PlotBlendController.p2g = void 0, PlotBlendController.CZg = void 0, PlotBlendController.bMe = (e, t, o) => {
     0 !== t || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[PlotBlend] PlotBlendController 输入Action", ["actionName", e], ["actionType", t], ["isInProtectTime", _a.C2g]), _a.C2g) || _a.EndBlendOutSwitchPose()
 }, PlotBlendController.BMe = (e, t, o) => {
     Math.abs(t) < .1 || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 7, "[PlotBlend] PlotBlendController 输入Axis", ["axisName", e], ["axisValue", t], ["isInProtectTime", _a.C2g]), _a.C2g) || _a.EndBlendOutSwitchPose()

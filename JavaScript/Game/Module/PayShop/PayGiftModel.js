@@ -38,7 +38,7 @@ class PayGiftModel extends ModelBase_1.ModelBase {
     }
     GetSkinTabList() {
         var t = new Set;
-        for (const e of this.GetDataList())(e.ShowInSkinShop() || e.ShowInFlySkinShop() || e.ShowInMotorSkinShop()) && e.CanShowInShopTab() && t.add(e.TabId);
+        for (const e of this.GetDataList()) e.ShowInSkinTab() && e.CanShowInShopTab() && t.add(e.TabId);
         return Array.from(t)
     }
     GetPayShopGoodsById(t) {

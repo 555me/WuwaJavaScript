@@ -7,7 +7,6 @@ const UE = require("ue"),
     BackgroundCardById_1 = require("../../../../Core/Define/ConfigQuery/BackgroundCardById"),
     MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang"),
     Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
-    PlatformSdkManagerNew_1 = require("../../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
@@ -79,7 +78,7 @@ class FriendItem extends GridProxyAbstract_1.GridProxyAbstract {
             [14, UE.UIItem],
             [15, UE.UIItem],
             [16, UE.UIItem],
-            [17, UE.UIItem],
+            [17, UE.UITexture],
             [18, UE.UIText],
             [19, UE.UIItem],
             [20, UE.UIItem]
@@ -110,7 +109,7 @@ class FriendItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.w8t(), e && (this.g8t.RefreshByHeadPhotoId(e.PlayerHeadPhoto), this.GetText(3).SetText("Lv." + e.PlayerLevel.toString()), this.SLc ? this.gLt?.GetRootItem().SetUIActive(!1) : this.gLt?.Refresh(e.PlayerTitleId, e.PlayerTitleStarLevel, e.PlayerSex)), this.B8t()
     }
     w8t() {
-        this.RefreshMute(), this._Ge(), this.P5e(), this.b8t(), this.q8t(), this.x8t(), this.G8t(), this.N8t(), this.O8t(), this.Nxa(), this.sPa()
+        this.RefreshMute(), this._Ge(), this.P5e(), this.b8t(), this.q8t(), this.x8t(), this.G8t(), this.N8t(), this.O8t(), this.Or0(), this.sPa()
     }
     N8t() {
         this.GetText(9).SetText(this.f8t().Signature), this.GetItem(13).SetUIActive(0 < this.f8t().Signature.length)
@@ -166,11 +165,11 @@ class FriendItem extends GridProxyAbstract_1.GridProxyAbstract {
         return ModelManager_1.ModelManager.FriendModel.GetSelectedPlayerOrItemInstance(this.FriendInstanceId, this.BelongView)
     }
     sPa() {
-        !PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedShowThirdPartyId() || "" !== this.f8t()?.GetSdkUserId() ? this.GetItem(19)?.SetUIActive(!1) : this.GetItem(19)?.SetUIActive(!0)
+        !ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() || "" !== this.f8t()?.GetSdkUserId() ? this.GetItem(19)?.SetUIActive(!1) : this.GetItem(19)?.SetUIActive(!0)
     }
-    Nxa() {
+    Or0() {
         var e;
-        PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedShowThirdPartyId() ? (e = "" !== this.f8t()?.GetSdkUserId(), this.GetItem(17)?.SetUIActive(e), this.GetText(18)?.SetUIActive(e), e && (e = this.f8t()?.GetSdkOnlineId() ?? "", this.GetText(18)?.SetText(e))) : (this.GetItem(17)?.SetUIActive(!1), this.GetText(18)?.SetUIActive(!1))
+        ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (e = "" !== this.f8t()?.GetSdkUserId(), this.GetTexture(17)?.SetUIActive(e), this.GetText(18)?.SetUIActive(e), e && (e = this.f8t()?.GetSdkOnlineId() ?? "", this.GetText(18)?.SetText(e)), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyLogoTexturePath("40"), this.SetTextureByPath(e, this.GetTexture(17)), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyTextColor(1), this.GetText(18)?.SetColor(UE.Color.FromHex(e))) : (this.GetTexture(17)?.SetUIActive(!1), this.GetText(18)?.SetUIActive(!1))
     }
     U8t() {
         var e = ModelManager_1.ModelManager.FriendModel.FilterState;

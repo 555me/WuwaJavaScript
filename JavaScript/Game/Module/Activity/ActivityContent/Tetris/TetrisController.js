@@ -21,15 +21,15 @@ class TetrisController extends ControllerBase_1.ControllerBase {
         this.E0 = e
     }
     static GetHighestScore() {
-        return this.eTC
+        return this.WbC
     }
     static SetHighestScore(e) {
-        this.eTC = e
+        this.WbC = e
     }
     static SendCompleteRequest(e, t) {
-        Net_1.Net.Call(28878, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18832), t) && t()
+        Net_1.Net.Call(18376, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21250), t) && t()
         })
     }
-}(exports.TetrisController = TetrisController).E0 = 0, TetrisController.eTC = 0;
+}(exports.TetrisController = TetrisController).E0 = 0, TetrisController.WbC = 0;
 //# sourceMappingURL=TetrisController.js.map

@@ -14,9 +14,9 @@ const UE = require("ue"),
     VillageTaskItem_1 = require("./VillageTaskItem");
 class VillageInfrTaskMainView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.yda = new VillageInfrTaskBottomPanel_1.VillageInfrTaskBottomPanel, this.OOe = void 0, this.CFC = () => {
+        super(...arguments), this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.yda = new VillageInfrTaskBottomPanel_1.VillageInfrTaskBottomPanel, this.OOe = void 0, this.h9C = () => {
             this._Xa(), this.Clo()
-        }, this.IFC = () => {
+        }, this.g9C = () => {
             this._Xa(), this.Clo()
         }, this.p5t = () => {
             var e = ModelManager_1.ModelManager.VillageInfrModel.GetActivityTaskDataList().filter(e => e.CanReceive()).map(e => e.ConfigId);
@@ -36,20 +36,20 @@ class VillageInfrTaskMainView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VillageInfrActivityTaskDataUpdate, this.CFC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VillageInfrScoreRewardDataUpdate, this.IFC)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VillageInfrActivityTaskDataUpdate, this.h9C), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VillageInfrScoreRewardDataUpdate, this.g9C)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VillageInfrActivityTaskDataUpdate, this.CFC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VillageInfrScoreRewardDataUpdate, this.IFC)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VillageInfrActivityTaskDataUpdate, this.h9C), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VillageInfrScoreRewardDataUpdate, this.g9C)
     }
     async OnBeforeStartAsync() {
-        this.pHm(), await Promise.all([this.e7a(), this.hFC()])
+        this.pHm(), await Promise.all([this.e7a(), this.Z7C()])
     }
     async e7a() {
         await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.lqe.SetCloseCallBack(() => {
             this.CloseMe()
         })
     }
-    async hFC() {
+    async Z7C() {
         await this.yda.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())
     }
     pHm() {

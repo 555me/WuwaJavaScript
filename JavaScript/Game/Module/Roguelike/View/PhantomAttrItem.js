@@ -13,12 +13,12 @@ const UE = require("ue"),
     ElementItem_1 = require("./ElementItem");
 class PhantomAttrItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.AffixEntry = void 0, this.Mli = void 0, this.rho = void 0, this.SPe = void 0, this.jli = () => {
+        super(...arguments), this.AffixEntry = void 0, this.Je0 = void 0, this.Mli = void 0, this.rho = void 0, this.SPe = void 0, this.jli = () => {
             return new ElementItem_1.ElementItem
         }
     }
     Update(e) {
-        this.AffixEntry = e, this.PKt()
+        this.AffixEntry = e.AffixEntry, this.Je0 = e.RoguelikeInfo, this.PKt()
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -43,7 +43,7 @@ class PhantomAttrItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.nho(), this.sho(), this.v4e(), this.Hxt()
     }
     nho() {
-        var e = ModelManager_1.ModelManager.RoguelikeModel.RogueInfo.GetIsUnlock(this.AffixEntry);
+        var e = this.Je0.GetIsUnlock(this.AffixEntry);
         this.GetSprite(3).SetUIActive(e), this.GetSprite(4).SetUIActive(!e)
     }
     sho() {

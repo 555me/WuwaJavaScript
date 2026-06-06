@@ -33,6 +33,7 @@ const puerts_1 = require("puerts"),
     BattleUiJoystickData_1 = require("./BattleUiJoystickData"),
     BattleUiMergeHeadStateData_1 = require("./BattleUiMergeHeadStateData"),
     BattleUiMotorcycleData_1 = require("./BattleUiMotorcycleData"),
+    BattleUiOnlyAllowFightInputHandle_1 = require("./BattleUiOnlyAllowFightInputHandle"),
     BattleUiPureModeData_1 = require("./BattleUiPureModeData"),
     BattleUiRoleData_1 = require("./BattleUiRoleData"),
     BattleUiSlideControlData_1 = require("./BattleUiSlideControlData"),
@@ -43,7 +44,7 @@ const puerts_1 = require("puerts"),
     HeadStateCommonParam_1 = require("./Views/HeadState/HeadStateCommonParam");
 class BattleUiModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.pXe = new Map, this.vXe = void 0, this.FormationData = void 0, this.SpecialEnergyBarData = void 0, this.ChildViewData = void 0, this.FloatTipsData = void 0, this.AudioData = void 0, this.ExploreModeData = void 0, this.MergeHeadStateData = void 0, this.EnvironmentKeyData = void 0, this.FormationPanelData = void 0, this.PureModeData = void 0, this.MotorcycleData = void 0, this.SlideControlData = new BattleUiSlideControlData_1.BattleUiSlideControlData, this.JoystickData = new BattleUiJoystickData_1.BattleUiJoystickData, this.MXe = [], this.EXe = [], this.SXe = !0, this.IsMissionPanelVisible = !0, this.yXe = void 0, this.IXe = new Map, this.HeadStateCommonParam = void 0, this.TXe = void 0, this.ThreatLevel1 = 0, this.ThreatLevel3 = 0, this.ThreatLevelColor1 = "", this.ThreatLevelColor2 = "", this.ThreatLevelColor3 = "", this.IsOpenJoystickLog = !1, this.ConcertoChangeEffectDelay = 0, this.LXe = void 0, this.CursorCameraRotatorOffset = Rotator_1.Rotator.Create(0, 0, 0), this.ResetAddRotator = Rotator_1.Rotator.Create(0, 0, 0), this.CursorCameraRotationTime = 0, this.DXe = (0, puerts_1.$ref)(0), this.RXe = (0, puerts_1.$ref)(0), this.ViewportSize = Vector2D_1.Vector2D.Create(), this.ScreenPositionScale = 0, this.ScreenPositionOffset = Vector2D_1.Vector2D.Create(), this.IsLongPressExploreButton = !1, this.IsPressJoyStick = !1, this.UXe = !1, this.AXe = !1, this.PXe = !1, this.IsInBattleSettlement = !1, this.xXe = !1, this.VKa = !1, this.IsShowingMissionViewItems = void 0, this._$1 = void 0, this.TrackDatas = new Map, this.TreeIncIdHandle = void 0, this.TreeHandle = void 0, this.o2d = !1, this.TimeDilationSkillMaxTime = 0, this.TimeDilationSkillCdTime = 0, this.TimeDilationSkillRatio = 0, this.TimeDilationCoolDownStartTime = 0, this.n2d = void 0, this.CurrentTimeDilationSkillState = 0, this.Hn1 = new Map, this.BossStateAreaList = [], this._jd = new Map, this.wXe = void 0, this.kxm = !1, this.BXe = !1, this.bXe = void 0, this.qXe = void 0, this.GXe = () => {
+        super(...arguments), this.pXe = new Map, this.vXe = void 0, this.FormationData = void 0, this.SpecialEnergyBarData = void 0, this.ChildViewData = void 0, this.FloatTipsData = void 0, this.AudioData = void 0, this.ExploreModeData = void 0, this.MergeHeadStateData = void 0, this.EnvironmentKeyData = void 0, this.FormationPanelData = void 0, this.PureModeData = void 0, this.MotorcycleData = void 0, this.SlideControlData = new BattleUiSlideControlData_1.BattleUiSlideControlData, this.JoystickData = new BattleUiJoystickData_1.BattleUiJoystickData, this.MXe = [], this.EXe = [], this.SXe = !0, this.IsMissionPanelVisible = !0, this.yXe = void 0, this.IXe = new Map, this.HeadStateCommonParam = void 0, this.TXe = void 0, this.ThreatLevel1 = 0, this.ThreatLevel3 = 0, this.ThreatLevelColor1 = "", this.ThreatLevelColor2 = "", this.ThreatLevelColor3 = "", this.IsOpenJoystickLog = !1, this.ConcertoChangeEffectDelay = 0, this.LXe = void 0, this.CursorCameraRotatorOffset = Rotator_1.Rotator.Create(0, 0, 0), this.ResetAddRotator = Rotator_1.Rotator.Create(0, 0, 0), this.CursorCameraRotationTime = 0, this.DXe = (0, puerts_1.$ref)(0), this.RXe = (0, puerts_1.$ref)(0), this.ViewportSize = Vector2D_1.Vector2D.Create(), this.ScreenPositionScale = 0, this.ScreenPositionOffset = Vector2D_1.Vector2D.Create(), this.IsLongPressExploreButton = !1, this.IsPressJoyStick = !1, this.UXe = !1, this.AXe = !1, this.PXe = !1, this.IsInBattleSettlement = !1, this.xXe = !1, this.VKa = !1, this.IsShowingMissionViewItems = void 0, this._$1 = void 0, this.TrackDatas = new Map, this.TreeIncIdHandle = void 0, this.TreeHandle = void 0, this.o2d = !1, this.TimeDilationSkillMaxTime = 0, this.TimeDilationSkillCdTime = 0, this.TimeDilationSkillRatio = 0, this.TimeDilationCoolDownStartTime = 0, this.n2d = void 0, this.CurrentTimeDilationSkillState = 0, this.Hn1 = new Map, this.BossStateAreaList = [], this._jd = new Map, this.OnlyAllowFightInputHandle = void 0, this.wXe = void 0, this.kxm = !1, this.BXe = !1, this.bXe = void 0, this.qXe = void 0, this.GXe = () => {
             this.kxm ? (this.kxm = !1, this.wXe = TimerSystem_1.TimerSystem.Next(this.GXe, BattleUiModel.jXe)) : (this.wXe = void 0, this.BXe && (this.NXe(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiCurRoleDataChangedNextTick, this.bXe, this.qXe), this.BXe = !1, this.bXe = void 0, this.qXe = void 0))
         }, this.WHa = 1, this.JZe = (t, e) => {
             this.TreeIncIdHandle === t && (this.TreeIncIdHandle = void 0, this.TreeHandle = void 0)
@@ -73,7 +74,8 @@ class BattleUiModel extends ModelBase_1.ModelBase {
             [6, CommonParamById_1.configCommonParamById.GetStringConfig("UnAttackAnimyHeadStateHpColor")],
             [7, CommonParamById_1.configCommonParamById.GetStringConfig("CommonEnemyHeadStateHpColor")],
             [14, CommonParamById_1.configCommonParamById.GetStringConfig("YeguiHeadStateHpColor")],
-            [16, CommonParamById_1.configCommonParamById.GetStringConfig("MonsterHeadStateHpColor")]
+            [16, CommonParamById_1.configCommonParamById.GetStringConfig("MonsterHeadStateHpColor")],
+            [17, CommonParamById_1.configCommonParamById.GetStringConfig("CommonEnemyHeadStateHpColor")]
         ]), this.CursorCameraRotatorOffset.Yaw = CommonParamById_1.configCommonParamById.GetIntConfig("YawOffset"), this.CursorCameraRotatorOffset.Pitch = CommonParamById_1.configCommonParamById.GetIntConfig("PitchOffset"), this.CursorCameraRotatorOffset.Roll = CommonParamById_1.configCommonParamById.GetIntConfig("RollOffset"), this.CursorCameraRotationTime = CommonParamById_1.configCommonParamById.GetIntConfig("RotationTime") / CommonDefine_1.MILLIONSECOND_PER_SECOND, this.TimeDilationSkillMaxTime = CommonParamById_1.configCommonParamById.GetFloatConfig("PhotoFightTimeSlowMaxLast"), this.TimeDilationSkillCdTime = CommonParamById_1.configCommonParamById.GetFloatConfig("PhotoFightTimeSlowCooldownTime"), this.TimeDilationSkillRatio = CommonParamById_1.configCommonParamById.GetFloatConfig("PhotoFightTimeSlowEffectRatio"), this.yXe = BigInt(0), this.InitHeadIconEnergyBarConfig(), this.FormationData = new BattleUiFormationData_1.BattleUiFormationData, this.FormationData.Init(), this.SpecialEnergyBarData = new BattleUiSpecialEnergyBarData_1.BattleUiSpecialEnergyBarData, this.SpecialEnergyBarData.Init(), this.ChildViewData = new BattleUiChildViewData_1.BattleUiChildViewData, this.ChildViewData.Init(), this.FloatTipsData = new BattleUiFloatTipsData_1.BattleUiFloatTipsData, this.FloatTipsData.Init(), this.AudioData = new BattleUiAudioData_1.BattleUiAudioData, this.AudioData.Init(), this.ExploreModeData = new BattleUiExploreModeData_1.BattleUiExploreModeData, this.ExploreModeData.Init(), this.MergeHeadStateData = new BattleUiMergeHeadStateData_1.BattleUiMergeHeadStateData, this.MergeHeadStateData.Init(), this.EnvironmentKeyData = new BattleUiEnvironmentKeyData_1.BattleUiEnvironmentKeyData, this.EnvironmentKeyData.Init(), this.FormationPanelData = new BattleUiFormationPanelData_1.BattleUiFormationPanelData, this.FormationPanelData.Init(), this.PureModeData = new BattleUiPureModeData_1.BattleUiPureModeData, this.PureModeData.Init(), this.MotorcycleData = new BattleUiMotorcycleData_1.BattleUiMotorcycleData, this.MotorcycleData.Init(), this.IsShowingMissionViewItems = new Map, this._$1 = new Map, this.CurrentTimeDilationSkillState = 0, this.JoystickData.Init(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeEndShowTrackText, this.JZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeStartShowTrackText, this.eet), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGeneralLogicTreeRemove, this.HQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetBattleUiChildCacheStateNotify, this.glg), !0
     }
     async Preload() {
@@ -341,7 +343,10 @@ class BattleUiModel extends ModelBase_1.ModelBase {
                 EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiRoleSpecialStateChanged, t, e);
                 break;
             case 3:
-                this.MotorcycleData.IsShowBulletJumpLeftClick = !e
+                this.MotorcycleData.IsShowBulletJumpLeftClick = !e;
+                break;
+            case 6:
+                e ? (this.OnlyAllowFightInputHandle || (this.OnlyAllowFightInputHandle = new BattleUiOnlyAllowFightInputHandle_1.BattleUiOnlyAllowFightInputHandle), this.OnlyAllowFightInputHandle?.SetEnable(!0)) : this.OnlyAllowFightInputHandle?.SetEnable(!1)
         }
     }
     RefreshAllRoleSpecialState() {
@@ -391,5 +396,14 @@ class BattleUiModel extends ModelBase_1.ModelBase {
     SetCount(t, e) {
         this._jd.set(t, e)
     }
+    TestAwait() {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 17, "Test10"), this.TestAsync().then(() => {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 17, "Test11")
+        }, () => {}), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 17, "Test12")
+    }
+    async TestAsync() {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 17, "Test20"), await this.TestAsyncInner(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 17, "Test21")
+    }
+    async TestAsyncInner() {}
 }(exports.BattleUiModel = BattleUiModel).jXe = Stats_1.Stat.Create("BattleUiModelNextTick");
 //# sourceMappingURL=BattleUiModel.js.map

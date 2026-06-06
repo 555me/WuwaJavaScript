@@ -8,7 +8,7 @@ const puerts_1 = require("puerts"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 class PlotHintView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Hnt = void 0, this.QRC = [], this.XRC = [], this.YRC = 0, this.zRC = 0
+        super(...arguments), this.Hnt = void 0, this.wPC = [], this.PPC = [], this.APC = 0, this.DPC = 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -32,32 +32,32 @@ class PlotHintView extends UiViewBase_1.UiViewBase {
     OnAfterShow() {
         var i = this.Hnt?.get(1);
         if (i && 0 < i.length) {
-            this.YRC = i.length;
-            for (let t = this.zRC = 0; t < i.length; t++) {
+            this.APC = i.length;
+            for (let t = this.DPC = 0; t < i.length; t++) {
                 var e, s = i[t],
                     r = s.GetPlayTween();
-                r && (e = this.JRC(t), this.XRC.push(e), r = r.RegisterOnComplete((0, puerts_1.toManualReleaseDelegate)(e)), this.QRC.push(r), s.Play())
+                r && (e = this.UPC(t), this.PPC.push(e), r = r.RegisterOnComplete((0, puerts_1.toManualReleaseDelegate)(e)), this.wPC.push(r), s.Play())
             }
         }
     }
-    JRC(t) {
+    UPC(t) {
         return () => {
-            this.bRC(t)
+            this.jwC(t)
         }
     }
-    bRC(t) {
-        this.zRC++, this.zRC >= this.YRC && this.CloseMe()
+    jwC(t) {
+        this.DPC++, this.DPC >= this.APC && this.CloseMe()
     }
     OnBeforeDestroy() {
         var i = this.Hnt?.get(1);
         if (i && 0 < i.length)
-            for (let t = 0; t < this.QRC.length; t++) {
-                var e, s = this.QRC[t];
+            for (let t = 0; t < this.wPC.length; t++) {
+                var e, s = this.wPC[t];
                 s && t < i.length && (e = i[t].GetPlayTween()) && e.UnregisterOnComplete(s)
             }
-        this.QRC = [];
-        for (const t of this.XRC) t && (0, puerts_1.releaseManualReleaseDelegate)(t);
-        this.XRC = []
+        this.wPC = [];
+        for (const t of this.PPC) t && (0, puerts_1.releaseManualReleaseDelegate)(t);
+        this.PPC = []
     }
 }
 exports.PlotHintView = PlotHintView;

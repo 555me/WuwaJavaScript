@@ -28,7 +28,7 @@ class FlowActionSwitchSubLevels extends FlowActionServerAction_1.FlowActionServe
     KRe(e) {
         let r = void 0,
             o = void 0;
-        if (this.RequestServerAction(), e.TeleportEntityId) {
+        if (this.RequestServerAction(), !0 === e.IsWaitForSwitchComplete && ModelManager_1.ModelManager.SequenceModel?.IsPlaying && (ModelManager_1.ModelManager.SequenceModel.NeedWaitSwitchSubLevelComplete = !0), e.TeleportEntityId) {
             var t = ModelManager_1.ModelManager.CreatureModel.GetEntityData(e.TeleportEntityId);
             if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 3, "[CreatureController.SceneSubLevelsChangedNotify] 要传送的TeleportEntityId不存在。", ["TeleportEntityId", e.TeleportEntityId]));
             var i = t.Transform.Pos,

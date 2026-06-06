@@ -27,13 +27,13 @@ class MonsterNpcAttackHeadStateData extends HeadStateData_1.HeadStateData {
     }
     AddEntityEvents() {
         super.AddEntityEvents();
-        var t = this.Entity?.GetComponent(186),
+        var t = this.Entity?.GetComponent(185),
             t = (t?.Valid && (t.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy4, this.JCd, "SpecialEnergy4.MonsterNpcAttackHeadState"), t.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy4Max, this.JCd, "SpecialEnergy4Max.HeadState")), this.Entity?.GetComponent(220));
         t?.Valid && (this.mpd = t.ListenForTagAddOrRemove(792676641, this.epd), this.fpd = t.ListenForTagAddOrRemove(-325960901, this.ipd), this.gpd = t.ListenForTagAddOrRemove(314261857, this.opd), this.Cpd = t.ListenForTagAddOrRemove(1921770646, this.spd), this.ppd = t.ListenForTagAddOrRemove(897633166, this.hpd), this.vpd = t.ListenForTagAddOrRemove(-1737347985, this._pd))
     }
     RemoveEntityEvents() {
         super.RemoveEntityEvents();
-        var t = this.Entity?.GetComponent(186);
+        var t = this.Entity?.GetComponent(185);
         t?.Valid && (t.RemoveListener(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy4, this.JCd), t.RemoveListener(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy4Max, this.JCd)), this.fpd?.EndTask(), this.fpd = void 0, this.mpd?.EndTask(), this.mpd = void 0, this.gpd?.EndTask(), this.gpd = void 0, this.Cpd?.EndTask(), this.Cpd = void 0, this.ppd?.EndTask(), this.ppd = void 0, this.vpd?.EndTask(), this.vpd = void 0
     }
     BindOnSpecialEnergy4Changed(t) {

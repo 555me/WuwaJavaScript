@@ -8,7 +8,7 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../../../../Ui/Base/UiPanelBase");
 class PinballLevelInfoScoreItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Xkt = 0, this.$ZC = () => {
+        super(...arguments), this.Xkt = 0, this.Mhp = () => {
             this.Xkt && ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.Xkt)
         }
     }
@@ -22,7 +22,7 @@ class PinballLevelInfoScoreItem extends UiPanelBase_1.UiPanelBase {
             [5, UE.UISprite],
             [6, UE.UITexture]
         ], this.BtnBindInfo = [
-            [4, this.$ZC]
+            [4, this.Mhp]
         ]
     }
     Refresh(e) {

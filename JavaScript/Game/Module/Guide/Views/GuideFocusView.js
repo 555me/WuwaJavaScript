@@ -10,6 +10,7 @@ const UE = require("ue"),
     UiLayerType_1 = require("../../../Ui/Define/UiLayerType"),
     InputManager_1 = require("../../../Ui/Input/InputManager"),
     UiManager_1 = require("../../../Ui/UiManager"),
+    UiModel_1 = require("../../../Ui/UiModel"),
     GuideBaseView_1 = require("./GuideBaseView"),
     GuideFocusItem_1 = require("./GuideFocusItem");
 class GuideFocusView extends GuideBaseView_1.GuideBaseView {
@@ -78,14 +79,16 @@ class GuideFocusView extends GuideBaseView_1.GuideBaseView {
         this.nZt?.OnDurationChange(t)
     }
     _Zt() {
+        this.oZt = !1;
         var t = this.GuideStepInfo.ViewData.GetAttachedView();
-        if (!t) return this.oZt = !1;
-        if (!t.GetRootActor()) return this.oZt = !1;
-        if (!t.IsUiActiveInHierarchy()) return this.oZt = !1;
-        if (!(!0 === this.Config?.CheckShowByIsShowOrShowing ? t.IsShowOrShowing : t.IsShow)) return this.oZt = !1;
-        if (this.HasConflictView()) return this.oZt = !1;
-        if (!this.CheckTickCondition()) return this.oZt = !1;
-        if (void 0 !== this.zJc) return this.oZt = !1;
+        if (!t) return !1;
+        if (!t.GetRootActor()) return !1;
+        if (!t.IsUiActiveInHierarchy()) return !1;
+        if (!(!0 === this.Config?.CheckShowByIsShowOrShowing ? t.IsShowOrShowing : t.IsShow)) return !1;
+        if (this.HasConflictView()) return !1;
+        if (this.qJp()) return !1;
+        if (!this.CheckTickCondition()) return !1;
+        if (void 0 !== this.zJc) return !1;
         if (this.oZt = !0, this.GuideStepInfo.ViewData.IsMultiAttach) {
             t = this.GuideStepInfo.ViewData.GetMultiAttachItems();
             if (!t || 0 === t.length) return !1;
@@ -95,6 +98,10 @@ class GuideFocusView extends GuideBaseView_1.GuideBaseView {
         }
         const i = this.GuideStepInfo.ViewData.GetAttachedUiItemForShow();
         return !(!ObjectUtils_1.ObjectUtils.IsValid(i) || !i.IsUIActiveInHierarchy())
+    }
+    qJp() {
+        var t;
+        return !this.Config || !(!(t = UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Pop)) || !t.Info || t.Info.Name === this.Config.ViewName)
     }
     uZt() {
         var t, i = this.GuideStepInfo.ViewData.GetAttachedUiItem();

@@ -29,6 +29,8 @@ const ElementLevelByLevel_1 = require("../../../Core/Define/ConfigQuery/ElementL
     RogueTalentTreeById_1 = require("../../../Core/Define/ConfigQuery/RogueTalentTreeById"),
     RogueTalentTreeDescById_1 = require("../../../Core/Define/ConfigQuery/RogueTalentTreeDescById"),
     RogueTokenBySeasonId_1 = require("../../../Core/Define/ConfigQuery/RogueTokenBySeasonId"),
+    RogueTowerBuffById_1 = require("../../../Core/Define/ConfigQuery/RogueTowerBuffById"),
+    RogueTowerById_1 = require("../../../Core/Define/ConfigQuery/RogueTowerById"),
     RougeMiraclecreationById_1 = require("../../../Core/Define/ConfigQuery/RougeMiraclecreationById"),
     RougeMiraclecreationColorById_1 = require("../../../Core/Define/ConfigQuery/RougeMiraclecreationColorById"),
     RougePopularEntrieAll_1 = require("../../../Core/Define/ConfigQuery/RougePopularEntrieAll"),
@@ -127,6 +129,12 @@ class RoguelikeConfig extends ConfigBase_1.ConfigBase {
     }
     GetRogueSkillConfig(e) {
         return RogueSkillById_1.configRogueSkillById.GetConfig(e)
+    }
+    GetRogueTowerConfig(e) {
+        return RogueTowerById_1.configRogueTowerById.GetConfig(e)
+    }
+    GetRogueTowerBuffConfig(e) {
+        return RogueTowerBuffById_1.configRogueTowerBuffById.GetConfig(e)
     }
 }
 exports.RoguelikeConfig = RoguelikeConfig;

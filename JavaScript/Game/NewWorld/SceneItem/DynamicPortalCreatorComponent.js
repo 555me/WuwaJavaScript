@@ -25,13 +25,13 @@ let DynamicPortalCreatorComponent = DynamicPortalCreatorComponent_1 = class Dyna
             return this.jla.includes(t)
         }, this.Kla = t => {
             var e = Protocol_1.Aki.Protocol.Jha.create();
-            e.F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), e.Mjn = t.BulletId, e.ila = !0, Net_1.Net.Call(17783, e, t => {
+            e.F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), e.Mjn = t.BulletId, e.ila = !0, Net_1.Net.Call(21291, e, t => {
                 switch (t?.Q4n) {
                     case Protocol_1.Aki.Protocol.Q4n.KRs:
                     case Protocol_1.Aki.Protocol.Q4n.Proto_ErrPortalCreatorActive:
                         break;
                     default:
-                        ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 16079)
+                        ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 19012)
                 }
             })
         }

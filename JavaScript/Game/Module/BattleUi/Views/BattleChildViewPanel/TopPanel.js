@@ -57,7 +57,7 @@ const UE = require("ue"),
     battleUiChildren = [4, 3, 2, 1];
 class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     constructor() {
-        super(...arguments), this.Vet = void 0, this.Het = void 0, this.jet = void 0, this.Wet = void 0, this.Ket = void 0, this.ZB1 = void 0, this.dau = void 0, this.Qet = void 0, this.JOm = void 0, this.Xet = void 0, this.$et = void 0, this.Yet = void 0, this.Jet = void 0, this.zet = void 0, this.pCa = void 0, this.bG_ = void 0, this.SJ1 = void 0, this.H9a = void 0, this.w_c = void 0, this.wF1 = void 0, this.Zet = void 0, this.fDn = void 0, this.Sml = void 0, this.XWl = void 0, this.BMl = void 0, this.YWl = void 0, this.sQd = void 0, this.Rim = void 0, this.zom = void 0, this.bqm = void 0, this.pO_ = void 0, this.NL1 = void 0, this.ZnC = void 0, this.esC = void 0, this.tsC = void 0, this.isC = void 0, this.XVC = void 0, this.Oze = !1, this.Wot = !1, this.eet = t => {
+        super(...arguments), this.Vet = void 0, this.Het = void 0, this.jet = void 0, this.Wet = void 0, this.Ket = void 0, this.ZB1 = void 0, this.dau = void 0, this.Qet = void 0, this.JOm = void 0, this.Xet = void 0, this.$et = void 0, this.Yet = void 0, this.Jet = void 0, this.zet = void 0, this.pCa = void 0, this.bG_ = void 0, this.SJ1 = void 0, this.H9a = void 0, this.w_c = void 0, this.wF1 = void 0, this.Zet = void 0, this.fDn = void 0, this.Sml = void 0, this.XWl = void 0, this.BMl = void 0, this.YWl = void 0, this.sQd = void 0, this.Rim = void 0, this.zom = void 0, this.bqm = void 0, this.pO_ = void 0, this.NL1 = void 0, this.laC = void 0, this._aC = void 0, this.uaC = void 0, this.caC = void 0, this.$WC = void 0, this.Oze = !1, this.Wot = !1, this.R10 = void 0, this.eet = t => {
             var e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t.Id);
             e && e.GetSilentAreaShowInfo() && this.zet.StartShow(t.Id, e)
         }, this.oet = (t, e) => {
@@ -74,7 +74,7 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         }, this.XBo = () => {
             this.Oze = Info_1.Info.IsInGamepad(), this.Vet && this.Vet.RefreshOnPlatformChanged();
             for (const t of this.Het) t.SetGamepadHide(this.Oze);
-            this.Qet.RefreshButtonState(), this.Oze ? (this.GetItem(39).SetUIActive(!1), this.zWl()) : Info_1.Info.IsInTouch() || this.GetItem(39).SetUIActive(!0)
+            this.Qet.RefreshButtonState(), this.Oze ? (this.GetItem(40).SetUIActive(!1), this.zWl()) : Info_1.Info.IsInTouch() || this.GetItem(40).SetUIActive(!0)
         }, this.itt = () => {
             this.ott(), this.rkd()
         }, this.ntt = () => {
@@ -83,7 +83,7 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
                 i = (e && (this.Xet.SetOtherHide(!0), this.$et.SetOtherHide(!0)), ModelManager_1.ModelManager.BattleLinkModel.CheckInDreamLink()),
                 i = (i && this.Xet.SetOtherHide(!0), ModelManager_1.ModelManager.ShipTowerModel.CheckInBattleShipTower()),
                 i = (i && this.Xet.SetOtherHide(!0), ModelManager_1.ModelManager.FlagChallengeBattleModel?.IsInFlagChallengeDungeon);
-            i && this.Xet.SetOtherHide(!0), this.YVC() && (this.Xet.SetOtherHide(!0), this.$et.SetOtherHide(!0)), ModelManager_1.ModelManager.BattleUiModel.EnvironmentKeyData.SetEnvironmentKeyVisible(3, t && !e)
+            i && this.Xet.SetOtherHide(!0), this.WWC() && (this.Xet.SetOtherHide(!0), this.$et.SetOtherHide(!0)), ModelManager_1.ModelManager.BattleUiModel.EnvironmentKeyData.SetEnvironmentKeyVisible(3, t && !e)
         }, this.xie = () => {
             this.Qet.RefreshButtonState()
         }, this.RQe = (t, e) => {
@@ -144,12 +144,12 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         }, this.mau = () => {
             ModelManager_1.ModelManager.MoraleModel?.IsInitData && UiManager_1.UiManager.OpenView("MoraleAreaSumView")
         }, this.fau = () => !ModelManager_1.ModelManager.MoraleBattleModel?.IsMoraleActive(), this.Gd_ = t => {
-            this.pO_?.SetDriveFishingShipVisible(t), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(7, 7, !t), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(7, 8, !t)
+            this.pO_?.SetDriveFishingShipVisible(t), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(8, 7, !t), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(8, 8, !t)
         }, this.AF1 = () => {
             this.PF1()
         }, this.aQd = () => {
             FunctionController_1.FunctionController.OpenFunctionRelateView(10102)
-        }, this.hQd = () => !HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon(), this.rsC = () => {
+        }, this.hQd = () => !HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon(), this.daC = () => {
             var t = ModelManager_1.ModelManager.FlagChallengeBattleModel.ActivityId,
                 e = ModelManager_1.ModelManager.FlagChallengeBattleModel.LevelId,
                 i = ModelManager_1.ModelManager.FlagChallengeBattleModel.AreaId,
@@ -157,12 +157,12 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
                 i = ModelManager_1.ModelManager.FlagChallengeModel.GetLevelRecommendStrongholdId(t, e, [i]),
                 s = s.GetStrongholdData(i);
             ControllerHolder_1.ControllerHolder.FlagChallengeController.OpenFlagChallengeAreaDetailView(t, e, s.StrongholdConfig.AreaId, i)
-        }, this.osC = () => {
+        }, this.maC = () => {
             ControllerHolder_1.ControllerHolder.FlagChallengeController.OpenFlagChallengeBuffView(ModelManager_1.ModelManager.FlagChallengeBattleModel.ActivityId)
-        }, this.nsC = () => {
+        }, this.faC = () => {
             ControllerHolder_1.ControllerHolder.FlagChallengeBattleController.OpenPauseView()
-        }, this.ssC = () => !ModelManager_1.ModelManager.FlagChallengeBattleModel.IsInFlagChallengeDungeon, this.asC = () => {
-            !!ModelManager_1.ModelManager.FlagChallengeBattleModel?.IsInFlagChallengeDungeon ? this.ZnC?.StartShow() : this.ZnC?.EndShow()
+        }, this.gaC = () => !ModelManager_1.ModelManager.FlagChallengeBattleModel.IsInFlagChallengeDungeon, this.CaC = () => {
+            !!ModelManager_1.ModelManager.FlagChallengeBattleModel?.IsInFlagChallengeDungeon ? this.laC?.StartShow() : this.laC?.EndShow()
         }
     }
     OnRegisterComponent() {
@@ -202,13 +202,14 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
             [34, UE.UIItem],
             [35, UE.UIItem],
             [36, UE.UIItem],
-            [38, UE.UIItem]
-        ], Info_1.Info.IsInTouch() || (this.ComponentRegisterInfos.push([39, UE.UIItem]), this.ComponentRegisterInfos.push([40, UE.UIItem]), this.ComponentRegisterInfos.push([41, UE.UIItem])), this.BtnBindInfo = [
+            [38, UE.UIItem],
+            [39, UE.UIItem]
+        ], Info_1.Info.IsInTouch() || (this.ComponentRegisterInfos.push([40, UE.UIItem]), this.ComponentRegisterInfos.push([41, UE.UIItem]), this.ComponentRegisterInfos.push([42, UE.UIItem])), this.BtnBindInfo = [
             [18, this.Ett]
         ]
     }
     async InitializeAsync() {
-        this.Het = [], await Promise.all([this.Stt(), this.ytt(), this.Itt(), this.Ttt(), this.Ltt(), this.Dtt(), this.gau(), this.v2c(), this.Rtt(), this.Utt(), this.Att(), this.Ptt(), this.xtt(), this.wtt(), this.Btt(), this.MDn(), this.u8c(), this.btt(), this.rk1(), this.qtt(), this.Gtt(), this.MCa(), this.LG_(), this.EJ1(), this.R_c(), this.xF1(), this.W9a(), this.yml(), this.qMl(), this.vO_(), this.jL1(), this.hsC(), this.art(), this.Jom(), this.eGm(), this.zVC()]), this.Ntt()
+        this.Het = [], await Promise.all([this.Stt(), this.ytt(), this.Itt(), this.Ttt(), this.Ltt(), this.Dtt(), this.gau(), this.v2c(), this.Rtt(), this.Utt(), this.Att(), this.Ptt(), this.xtt(), this.wtt(), this.Btt(), this.MDn(), this.u8c(), this.btt(), this.rk1(), this.qtt(), this.Gtt(), this.MCa(), this.LG_(), this.EJ1(), this.R_c(), this.xF1(), this.W9a(), this.yml(), this.qMl(), this.vO_(), this.jL1(), this.paC(), this.art(), this.Jom(), this.eGm(), this.KWC()]), this.Ntt()
     }
     OnSeamlessTravelFinish() {
         this.Vet.RefreshMiniMap(), this.Ntt()
@@ -216,23 +217,23 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     OnShowBattleChildViewPanel() {
         ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(0, battleUiChildren, !0), this.Vet.ShowBattleVisibleChildView();
         for (const t of this.Het) t.ShowBattleVisibleChildView();
-        this.zet.ShowBattleVisibleChildView(), this.Zet.ShowBattleVisibleChildView(), this.pCa.ShowBattleVisibleChildView(), this.bG_.ShowBattleVisibleChildView(), this.SJ1.ShowBattleVisibleChildView(), this.H9a.ShowBattleVisibleChildView(), this.w_c.ShowBattleVisibleChildView(), this.wF1.ShowBattleVisibleChildView(), this.BMl.ShowBattleVisibleChildView(), this.Sml.ShowBattleVisibleChildView(), this.pO_.ShowBattleVisibleChildView(), this.NL1.ShowBattleVisibleChildView(), this.ZnC?.ShowBattleVisibleChildView(), this.zom?.ShowBattleVisibleChildView(), this.bqm?.ShowBattleVisibleChildView(), this.XVC?.ShowBattleVisibleChildView(), this.Oze && !this.Qet.GetActive() && this.Qet.RefreshButtonState()
+        this.zet.ShowBattleVisibleChildView(), this.Zet.ShowBattleVisibleChildView(), this.pCa.ShowBattleVisibleChildView(), this.bG_.ShowBattleVisibleChildView(), this.SJ1.ShowBattleVisibleChildView(), this.H9a.ShowBattleVisibleChildView(), this.w_c.ShowBattleVisibleChildView(), this.wF1.ShowBattleVisibleChildView(), this.BMl.ShowBattleVisibleChildView(), this.Sml.ShowBattleVisibleChildView(), this.pO_.ShowBattleVisibleChildView(), this.NL1.ShowBattleVisibleChildView(), this.laC?.ShowBattleVisibleChildView(), this.zom?.ShowBattleVisibleChildView(), this.bqm?.ShowBattleVisibleChildView(), this.$WC?.ShowBattleVisibleChildView(), this.Oze && !this.Qet.GetActive() && this.Qet.RefreshButtonState()
     }
     OnHideBattleChildViewPanel() {
         ModelManager_1.ModelManager.BattleUiModel?.ChildViewData.SetChildrenVisible(0, battleUiChildren, !1), this.Vet.HideBattleVisibleChildView();
         for (const t of this.Het) t.HideBattleVisibleChildView();
-        this.zet.HideBattleVisibleChildView(), this.pCa.HideBattleVisibleChildView(), this.bG_.HideBattleVisibleChildView(), this.SJ1.HideBattleVisibleChildView(), this.H9a.HideBattleVisibleChildView(), this.w_c.HideBattleVisibleChildView(), this.wF1.HideBattleVisibleChildView(), this.Sml.HideBattleVisibleChildView(), this.BMl.HideBattleVisibleChildView(), this.pO_.HideBattleVisibleChildView(), this.NL1.HideBattleVisibleChildView(), this.ZnC?.HideBattleVisibleChildView(), this.zom?.HideBattleVisibleChildView(), this.bqm?.HideBattleVisibleChildView(), this.XVC?.HideBattleVisibleChildView()
+        this.zet.HideBattleVisibleChildView(), this.pCa.HideBattleVisibleChildView(), this.bG_.HideBattleVisibleChildView(), this.SJ1.HideBattleVisibleChildView(), this.H9a.HideBattleVisibleChildView(), this.w_c.HideBattleVisibleChildView(), this.wF1.HideBattleVisibleChildView(), this.Sml.HideBattleVisibleChildView(), this.BMl.HideBattleVisibleChildView(), this.pO_.HideBattleVisibleChildView(), this.NL1.HideBattleVisibleChildView(), this.laC?.HideBattleVisibleChildView(), this.zom?.HideBattleVisibleChildView(), this.bqm?.HideBattleVisibleChildView(), this.$WC?.HideBattleVisibleChildView()
     }
     Ntt() {
         this.Oze = Info_1.Info.IsInGamepad();
         for (const t of this.Het) t.SetGamepadHide(this.Oze);
-        this.Ott(), this.ott(), this.Gvu(), this.ktt(), this.SCa(), this.wG_(), this.MJ1(), this.A_c(), this.zXu(), this.PF1(), this.Q9a(), this.v7a(), this.ntt(), this.ln_(), this.QF_(), this.VL1(), this.asC(), this.rkd(), Log_1.Log.CheckInfo() && Log_1.Log.Info("BattleUiSet", 27, "IOS 审核音乐Toggle", [" BaseConfigController.GetIosAuditFirstDownloadTip()", BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTip()]), 1 === Info_1.Info.PlatformType && BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTip() && (this.GetExtendToggle(18)?.RootUIComp.SetUIActive(!0), this.GetExtendToggle(18)?.SetToggleState(0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("BattleUiSet", 27, "初始化IOS 背景播放按钮"), this.Oze ? (this.GetItem(39).SetUIActive(!1), this.zWl()) : Info_1.Info.IsInTouch() || this.GetItem(39).SetUIActive(!0)
+        this.Ott(), this.ott(), this.Gvu(), this.ktt(), this.SCa(), this.wG_(), this.MJ1(), this.A_c(), this.zXu(), this.PF1(), this.Q9a(), this.v7a(), this.ntt(), this.ln_(), this.QF_(), this.VL1(), this.CaC(), this.rkd(), Log_1.Log.CheckInfo() && Log_1.Log.Info("BattleUiSet", 27, "IOS 审核音乐Toggle", [" BaseConfigController.GetIosAuditFirstDownloadTip()", BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTip()]), 1 === Info_1.Info.PlatformType && BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTip() && (this.GetExtendToggle(18)?.RootUIComp.SetUIActive(!0), this.GetExtendToggle(18)?.SetToggleState(0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("BattleUiSet", 27, "初始化IOS 背景播放按钮"), this.Oze ? (this.GetItem(40).SetUIActive(!1), this.zWl()) : Info_1.Info.IsInTouch() || this.GetItem(40).SetUIActive(!0)
     }
     Reset() {
         this.Vet.Reset(), this.Vet = void 0, this.Het = void 0, super.Reset()
     }
     OnTickBattleChildViewPanel(t) {
-        TopPanel.vJe.Start(), this.Vet.RefreshShow(), this.BMl?.Tick(t), this.NL1?.Tick(t), this.ZnC?.Tick(t), TopPanel.vJe.Stop()
+        TopPanel.vJe.Start(), this.Vet.RefreshShow(), this.BMl?.Tick(t), this.NL1?.Tick(t), this.laC?.Tick(t), TopPanel.vJe.Stop()
     }
     AddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.XBo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityUpdate, this.itt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DungeonGuideChange, this.ntt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiCurRoleDataChanged, this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenSet, this.RQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GmOnlyShowMiniMap, this.ttt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeStartShowTrackText, this.eet), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeEndShowTrackText, this.oet), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShowTowerGuideButton, this.ett), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TowerDefenseShowInBattleView, this.vCa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MowingRiskInBattleViewSetActive, this.j9a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateAreaAlertUiVisible, this.QF_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DriveFishingShipStateChanged, this.Gd_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshSubPackDownLoadState, this.AF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority, this.AF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMoraleActiveChanged, this.h$1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnBuffAddShowMoraleBuffTips, this.T5u), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityDirectTrainProSetActive, this.ik1)
@@ -246,24 +247,32 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         t && e ? this.zet.StartShow(e, t) : this.zet.EndShow()
     }
     zWl() {
-        this.Wot ? (this.YWl.ShowBattleVisibleChildView(), this.XWl.ShowBattleVisibleChildView()) : this.lza().then(() => {
-            this.IsDestroyOrDestroying || (this.YWl.ShowBattleVisibleChildView(), this.XWl.ShowBattleVisibleChildView())
+        this.L10().then(() => {
+            this.IsDestroyOrDestroying || (this.YWl?.ShowBattleVisibleChildView(), this.XWl?.ShowBattleVisibleChildView())
         })
     }
     async art() {
-        Info_1.Info.IsInGamepad() ? this.Wot || await this.lza() : this.GetItem(40)?.SetUIActive(!1)
+        Info_1.Info.IsInGamepad() ? await this.L10() : this.GetItem(41)?.SetUIActive(!1)
     }
     async lza() {
-        ModelManager_1.ModelManager.SkillButtonUiModel.GamepadData?.RefreshButtonData(), this.Wot = !0, await this.JWl(), await this.ZWl()
+        ModelManager_1.ModelManager.SkillButtonUiModel.GamepadData?.RefreshButtonData(), await this.JWl(), await this.ZWl(), this.Wot = !0
+    }
+    async L10() {
+        this.Wot || (this.R10 || (this.R10 = this.lza().finally(() => {
+            this.R10 = void 0
+        })), await this.R10)
+    }
+    async GetEntitySequenceButtonRootAsync() {
+        return Info_1.Info.IsInGamepad() ? this.GetItem(41) ? (await this.L10(), this.YWl?.GetPanelItem("EntitySequenceButtonRoot")) : void 0 : this.GetItem(39)
     }
     Gv1() {
         return ModelManager_1.ModelManager.RoguelikeModel.CheckInRoguelike() || ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsInWeeklyRogue() || ControllerHolder_1.ControllerHolder.MapRogueController.CheckInMapRogueInstance()
     }
-    YVC() {
+    WWC() {
         return 55 === (ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.InstSubType ?? -1)
     }
     Ott() {
-        this.jet.SetOtherHide(!ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance())
+        ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? this.jet.SetOtherHide(!1) : this.jet.SetOtherHide(!0)
     }
     ott() {
         this.Gv1() || ModelManager_1.ModelManager.BattleLinkModel.CheckInDreamLink() ? this.Ket.SetOtherHide(!0) : this.Ket.SetOtherHide(!ModelManager_1.ModelManager.ActivityModel.GetIfShowActivity())
@@ -309,17 +318,17 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     rkd() {
         var t = HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon(),
             e = ModelManager_1.ModelManager.FlagChallengeBattleModel?.IsInFlagChallengeDungeon ?? !1;
-        t ? this._Qd() : e ? this.lsC() : this.YVC() ? this.JVC() : this.Ftt()
+        t ? this._Qd() : e ? this.vaC() : this.WWC() ? this.QWC() : this.Ftt()
     }
     _Qd() {
         this.Het.forEach(t => {
             t.SetOtherHide(!0)
         }), this.sQd?.SetOtherHide(!1), this.fDn.SetOtherHide(!1), this.Xet.SetOtherHide(!1), HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryMainDungeon() ? this.jet.SetOtherHide(!1) : (this.Rim?.SetOtherHide(!1), this.wF1?.EndShow(), this.wF1?.SetOtherHide(!0))
     }
-    lsC() {
+    vaC() {
         this.Het.forEach(t => {
             t.SetOtherHide(!0)
-        }), this.Xet.SetOtherHide(!0), this.esC.SetOtherHide(!1), this.tsC.SetOtherHide(!1), this.isC.SetOtherHide(!1)
+        }), this.Xet.SetOtherHide(!0), this._aC.SetOtherHide(!1), this.uaC.SetOtherHide(!1), this.caC.SetOtherHide(!1)
     }
     Ftt() {
         var t = this.Gv1(),
@@ -379,7 +388,7 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     }
     async Utt() {
         var t = this.GetItem(8);
-        (await this.Ofp(t, "FunctionRole", 10001, !0)).BindOnClicked(this.mtt)
+        (await this.BNp(t, "FunctionRole", 10001, !0)).BindOnClicked(this.mtt)
     }
     async Att() {
         var t = this.GetItem(9);
@@ -428,7 +437,7 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
             };
         this.Zet = await this.NewStaticChildViewAsync(t.GetOwner(), BattleTowerButton_1.BattleTowerButton, e), this.Zet.BindOnClicked(this.ftt)
     }
-    async Ofp(t, e = void 0, i = void 0, s = !1, a = !0, n = 3) {
+    async BNp(t, e = void 0, i = void 0, s = !1, a = !0, n = 3) {
         e = {
             RedDotName: e,
             FunctionType: i,
@@ -519,14 +528,14 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         this.Sml = await this.NewStaticChildViewAsync(this.GetItem(23).GetOwner(), TopPanelWavePlateTip_1.TopPanelWavePlateTip)
     }
     async ZWl() {
-        this.XWl = await this.NewStaticChildViewAsync(this.GetItem(41).GetOwner(), TopPanelWavePlateTip_1.TopPanelWavePlateTip)
+        this.XWl = await this.NewStaticChildViewAsync(this.GetItem(42).GetOwner(), TopPanelWavePlateTip_1.TopPanelWavePlateTip)
     }
     async qMl() {
         var t = this.GetItem(24);
         this.BMl = await this.NewDynamicChildViewByResourceId(t, "UiItem_TipWarn", AlertAreaInfoView_1.AlertAreaInfoView)
     }
     async JWl() {
-        this.YWl = await this.NewStaticChildViewAsync(this.GetItem(40).GetOwner(), GamepadTopPanel_1.GamepadTopPanel)
+        this.YWl = await this.NewStaticChildViewAsync(this.GetItem(41).GetOwner(), GamepadTopPanel_1.GamepadTopPanel)
     }
     async vO_() {
         this.pO_ = await this.NewDynamicChildViewByResourceId(this.GetItem(25), "UiItem_FishingEnter", BattleFishingView_1.BattleFishingView), this.Gd_(ControllerHolder_1.ControllerHolder.FishingController.IsInFishingShip())
@@ -537,17 +546,17 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     }
     GetGuideUiItemAndUiItemForShowEx(t) {
         var e, i, s;
-        if (t && 0 !== t.length) return "MoraleExp" === (e = t[0]) ? (s = this.NL1?.GetGuideUiItem("0")) ? [s, s] : void 0 : "HonamiStoryPlayerLevel" === e ? (s = this.bqm?.GetGuideUiItem("0")) ? [s, s] : void 0 : "HonamiStoryMapLevel" === e ? (s = this.zom?.GetGuideUiItem("0"), i = this.zom.GetRootItem(), s ? [i, s] : void 0) : "HonamiStoryLeaveBtn" === e ? (i = this.Rim?.GetGuideUiItem("0")) ? [i, i] : void 0 : "FlagChallengeBuff" === e ? (s = this.tsC?.GetRootItem()) ? [s, s] : void 0 : "FlagChallengePause" === e ? (i = this.esC?.GetRootItem()) ? [i, i] : void 0 : "FlagChallengeMapBar" === e ? (s = this.ZnC?.GetLevelBgTextureItem()) ? [s, s] : void 0 : this.pO_?.GetGuideUiItemAndUiItemForShowEx(t)
+        if (t && 0 !== t.length) return "MoraleExp" === (e = t[0]) ? (s = this.NL1?.GetGuideUiItem("0")) ? [s, s] : void 0 : "HonamiStoryPlayerLevel" === e ? (s = this.bqm?.GetGuideUiItem("0")) ? [s, s] : void 0 : "HonamiStoryMapLevel" === e ? (s = this.zom?.GetGuideUiItem("0"), i = this.zom.GetRootItem(), s ? [i, s] : void 0) : "HonamiStoryLeaveBtn" === e ? (i = this.Rim?.GetGuideUiItem("0")) ? [i, i] : void 0 : "FlagChallengeBuff" === e ? (s = this.uaC?.GetRootItem()) ? [s, s] : void 0 : "FlagChallengePause" === e ? (i = this._aC?.GetRootItem()) ? [i, i] : void 0 : "FlagChallengeMapBar" === e ? (s = this.laC?.GetLevelBgTextureItem()) ? [s, s] : void 0 : this.pO_?.GetGuideUiItemAndUiItemForShowEx(t)
     }
     async Jom() {
         var t;
         HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon() && (t = this.GetItem(30), this.sQd = await this.hkd(t, "/Game/Aki/UI/UIResources/UiFight/Atlas/SP_FightIconBag.SP_FightIconBag", void 0, 10102), this.sQd.BindOnClicked(this.aQd), this.sQd.SetGetOtherHideCallCall(this.hQd), this.sQd.SetOtherHide(this.hQd()), this.Rim = await this.NewDynamicChildViewByResourceId(this.GetItem(35), "UiItem_HonamiStoryBtnLeave", BattleHonamiStoryLeaveButton_1.BattleHonamiStoryLeaveButton), this.Het.push(this.Rim), this.zom = await this.NewDynamicChildViewByResourceId(this.GetItem(32), "UiItem_HonamiStoryMapLevel", BattleHonamiStoryMapLevelView_1.BattleHonamiStoryMapLevelView), HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryMainDungeon() || (this.bqm = await this.NewDynamicChildViewByResourceId(t, "UiItem_HonamiStoryMainStateTip", BattleHonamiStoryPlayerStateView_1.BattleHonamiStoryPlayerStateView)))
     }
-    async hsC() {
+    async paC() {
         var t;
-        ModelManager_1.ModelManager.FlagChallengeBattleModel.IsInFlagChallengeDungeon && (t = this.GetItem(30), this.esC = await this.hkd(t, ConfigManager_1.ConfigManager.FlagChallengeConfig.GetMainViewLevelButtonIcon(), void 0, void 0, !0), this.esC.BindOnClicked(this.rsC), this.esC.SetGetOtherHideCallCall(this.ssC), this.esC.SetOtherHide(this.ssC()), this.tsC = await this.hkd(t, ConfigManager_1.ConfigManager.FlagChallengeConfig.GetMainViewBuffButtonIcon(), "RedDotFlagChallengeBattleBuffNewlyUnlocked", void 0, !0), this.tsC.BindOnClicked(this.osC), this.tsC.SetGetOtherHideCallCall(this.ssC), this.tsC.SetOtherHide(this.ssC()), await this._sC(), this.ZnC = await this.NewDynamicChildViewByResourceId(this.GetItem(32), "UiItem_FlagChallenge", FlagChallengeExpView_1.FlagChallengeExpView), t = this.GetItem(33), this.SJ1 = await this.NewDynamicChildViewAsync(t.GetOwner(), MoraleBuffBattleView_1.MoraleBuffBattleView))
+        ModelManager_1.ModelManager.FlagChallengeBattleModel.IsInFlagChallengeDungeon && (t = this.GetItem(30), this._aC = await this.hkd(t, ConfigManager_1.ConfigManager.FlagChallengeConfig.GetMainViewLevelButtonIcon(), void 0, void 0, !0), this._aC.BindOnClicked(this.daC), this._aC.SetGetOtherHideCallCall(this.gaC), this._aC.SetOtherHide(this.gaC()), this.uaC = await this.hkd(t, ConfigManager_1.ConfigManager.FlagChallengeConfig.GetMainViewBuffButtonIcon(), "RedDotFlagChallengeBattleBuffNewlyUnlocked", void 0, !0), this.uaC.BindOnClicked(this.maC), this.uaC.SetGetOtherHideCallCall(this.gaC), this.uaC.SetOtherHide(this.gaC()), await this.yaC(), this.laC = await this.NewDynamicChildViewByResourceId(this.GetItem(32), "UiItem_FlagChallenge", FlagChallengeExpView_1.FlagChallengeExpView), t = this.GetItem(33), this.SJ1 = await this.NewDynamicChildViewAsync(t.GetOwner(), MoraleBuffBattleView_1.MoraleBuffBattleView))
     }
-    async _sC() {
+    async yaC() {
         var t = {
                 ChildType: 3,
                 RedDotName: void 0,
@@ -557,19 +566,26 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
                 IconPath: ConfigManager_1.ConfigManager.FlagChallengeConfig.GetMainViewPauseButtonIcon()
             },
             t = await this.NewDynamicChildViewByResourceId(this.RootItem, "UiItem_MoraleFightBtn", CommonTopButtonPanel_1.CommonTopButtonPanel, !1, t);
-        this.Het.push(t), this.isC = t, this.isC.BindOnClicked(this.nsC), this.isC.SetGetOtherHideCallCall(this.ssC), this.isC.SetOtherHide(this.ssC())
+        this.Het.push(t), this.caC = t, this.caC.BindOnClicked(this.faC), this.caC.SetGetOtherHideCallCall(this.gaC), this.caC.SetOtherHide(this.gaC())
     }
-    async zVC() {
-        this.YVC() && (this.XVC = new BossPilingTopItem_1.BossPilingTopItem, await (this.XVC.ParentLogic = this).XVC.CreateByResourceIdAsync("UiItem_BossPilingGameTop", this.RootItem, !1))
+    async KWC() {
+        this.WWC() && (this.$WC = new BossPilingTopItem_1.BossPilingTopItem, await (this.$WC.ParentLogic = this).$WC.CreateByResourceIdAsync("UiItem_BossPilingGameTop", this.RootItem, !1))
     }
-    JVC() {
+    QWC() {
         var t;
-        this.XVC && (t = this.YVC(), this.Vet.SetRoguelikeVisible(!t), t ? (this.Het.forEach(t => {
+        this.$WC && (t = this.WWC(), this.Vet.SetRoguelikeVisible(!t), t ? (this.Het.forEach(t => {
             t.SetOtherHide(!0)
-        }), this.jet.SetOtherHide(!1), this.XVC?.StartShow()) : this.XVC?.EndShow())
+        }), this.jet.SetOtherHide(!1), this.$WC?.StartShow()) : this.$WC?.EndShow())
     }
     GetPanelItem(t) {
-        if ("PhoneMsgButton" === t) return Info_1.Info.IsInGamepad() ? this.YWl.GetPanelItem(t) : this.GetItem(38)
+        switch (t) {
+            case "PhoneMsgButton":
+                return Info_1.Info.IsInGamepad() ? this.YWl?.GetPanelItem(t) : this.GetItem(38);
+            case "EntitySequenceButtonRoot":
+                return Info_1.Info.IsInGamepad() ? this.YWl?.GetPanelItem(t) : this.GetItem(39);
+            default:
+                return
+        }
     }
     GetPhoneMsgButton() {
         return Info_1.Info.IsInGamepad() ? this.YWl.GetPhoneMsgButton() : this.JOm

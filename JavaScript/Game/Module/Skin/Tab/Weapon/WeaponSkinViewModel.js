@@ -82,6 +82,10 @@ class WeaponSkinViewModel extends SkinViewModelBase_1.ViewModelBase {
             i = this.GetSkinDataList();
         this.SetSelectedSkinId(i[e].SkinId)
     }
+    RefreshEquipSkinId() {
+        var e = ModelManager_1.ModelManager.WeaponSkinModel.GetSkinIdByRoleId(this.C0t.RoleId);
+        this.GetEquipSkinId() !== e && this.SetEquipSkinId(e, !0)
+    }
     GetDataIndexBySkinId(i) {
         var e = this.GetSkinDataList().findIndex(e => e.SkinId === i);
         return e < 0 ? 0 : e

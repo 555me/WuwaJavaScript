@@ -38,7 +38,7 @@ class LoadingViewBase extends UiTickViewBase_1.UiTickViewBase {
     PPc() {
         this.ShowData = new LoadingShowData_1.LoadingShowData, this.ShowData.Initialize();
         let e = this.GetGenderImage(this.ShowData.GetImageId());
-        BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip() && (e = "/Game/Aki/UI/UIResources/Common/Image/BgCg/T_Bgloadin10_UI.T_Bgloadin10_UI"), void 0 !== (e = ModelManager_1.ModelManager.LoadingModel.LoadingTexturePathOverride ? ModelManager_1.ModelManager.LoadingModel.LoadingTexturePathOverride : e) && (ModelManager_1.ModelManager.LoadingModel.SetLoadingTexturePath(e), this.UpdateBgUi(e))
+        BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTip() && (e = "/Game/Aki/UI/UIResources/Common/Image/BgCg/T_Bgloadin10_UI.T_Bgloadin10_UI"), void 0 !== (e = ModelManager_1.ModelManager.LoadingModel.LoadingTexturePathOverride ? ModelManager_1.ModelManager.LoadingModel.LoadingTexturePathOverride : e) && (ModelManager_1.ModelManager.LoadingModel.SetLoadingTexturePath(e), this.UpdateBgUi(e))
     }
     UpdateBgUi(e) {}
     OnStart() {

@@ -14,24 +14,37 @@ const UE = require("ue"),
     UiTickViewBase_1 = require("../../../Ui/Base/UiTickViewBase"),
     InputMappingsDefine_1 = require("../../../Ui/InputDistribute/InputMappingsDefine"),
     UiManager_1 = require("../../../Ui/UiManager"),
+    UiAssistant_1 = require("../Sequence/Assistant/UiAssistant"),
+    SequenceController_1 = require("../Sequence/SequenceController"),
+    EntitySequenceView_1 = require("./EntitySequenceView"),
     PlotTextLogic_1 = require("./PlotTextLogic"),
-    TRANSLUCENT_ALPHA = .6;
+    TRANSLUCENT_ALPHA = .6,
+    CONTROL_ENTITY_OPTION_PAUSE = "ControlEntityHudOption";
 class PlotViewHud extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.geo = void 0, this.xOi = void 0, this._9_ = !1, this.wxm = !1, this.vto = !1, this.ZCf = !1, this.epf = !1, this.CZi = () => {
-            this.$eo()
+        super(...arguments), this.geo = void 0, this.xOi = void 0, this._9_ = !1, this.wxm = !1, this.vto = !1, this.ZCf = !1, this.epf = !1, this.MYp = !1, this.EYp = -1, this.IYp = !0, this.TYp = void 0, this.D10 = 0, this.CZi = () => {
+            this.RYp() || this.$eo()
         }, this.Jeo = () => {
-            this.Feo(), this._9_ = !1, ControllerHolder_1.ControllerHolder.FlowController.FlowShowTalk.SubmitSubtitle(this.geo.CurrentContent)
+            this.Feo(), this._9_ = !1, this.RYp() || ControllerHolder_1.ControllerHolder.FlowController.FlowShowTalk.SubmitSubtitle(this.geo.CurrentContent)
         }, this.lqt = () => {
-            (this.ZCf || this.epf) && (this.Lxm(!1), this.Lxm(!0))
+            (this.ZCf || this.epf) && (this.Lxm(!1), this.Lxm(!0)), this.TYp?.RefreshActionBinding(), this.x10()
         }, this.Heo = () => {
             this.wxm = !0, this.geo.ShowOptions(), this.oXi()
         }, this.Mto = t => {
             this.vto || (this._9_ = !0, this.ito(), this.geo.UpdatePlotSubtitle(t))
+        }, this.LYp = t => {
+            this.RYp() && (t = t.Subtitles) && (this.wYp(!0), this.EYp = t.Id, this.Mto(t))
         }, this.Weo = (t, e) => {
             this.geo.HandlePortraitVisible(this.RootItem, t, e)
         }, this.rto = () => {
-            this._9_ = !1, this.geo.ClearPlotContent(), this.ito(), this.Feo()
+            this._9_ = !1, this.geo.ClearPlotContent(), this.ito(), this.Feo(), this.bYp(), this.EYp = -1
+        }, this.Ovo = (t, e) => {
+            var i;
+            this.RYp() && ((i = this.CurrentSubtitle)?.Id ?? this.EYp) === t && (!e && (t = i ?? ModelManager_1.ModelManager.PlotModel.CurTalkItem) && this.PYp(t) ? (this.AYp(), this.UYp(), this.Heo()) : (this.rto(), this.wYp(!1)))
+        }, this.DYp = t => {
+            this.RYp() && (this.rto(), this.wYp(!1))
+        }, this.Hvo = () => {
+            this.RYp() && (this.rto(), this.wYp(!1))
         }, this.Eto = (t = !1, e = !0) => {
             this.vto === t || !t && this.IsHideOrHiding || ((this.vto = t) ? (e && this.SetUiActive(!1), this.Abn(), this.Pxm(), ControllerHolder_1.ControllerHolder.FlowController.CountDownSkip(!0)) : (e && this.SetUiActive(!0), this.J2n(), this.Axm(), ControllerHolder_1.ControllerHolder.FlowController.CountDownSkip(!1)))
         }, this.Sto = t => {
@@ -68,10 +81,22 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase {
         var t = this.GetScrollView(8);
         t?.SetCanScroll(!1), t?.SetRayCastTargetForScrollView(!1), this.geo = new PlotTextLogic_1.PlotTextCommonLogic(this.GetItem(4), this.GetText(0), this.GetText(1), this.GetText(2), this.GetItem(3), t, this, this.GetLayoutBase(10), this.GetItem(11), this.GetSlider(12), this.UiViewSequence, void 0, void 0), this.geo.SetPlotContentAnimFinishCallback(this.CZi), this.Tto(), this.Ito(), this.vto = !1
     }
+    async OnBeforeStartAsync() {
+        this.RYp() && await this.B10()
+    }
+    async B10() {
+        var t, e = ++this.D10,
+            i = await this.k10();
+        i && e === this.D10 && !this.IsDestroyOrDestroying && (t = new EntitySequenceView_1.EntitySequenceView, await (this.TYp = t).OpenAsync(i), UiManager_1.UiManager.GetViewByName("BattleView").AddChild(t), e !== this.D10 || this.IsDestroyOrDestroying) && (this.TYp === t && (this.TYp = void 0), t.CloseAsync())
+    }
+    async k10() {
+        var t = UiManager_1.UiManager.GetViewByName("BattleView");
+        if (t) return (t = await t.GetTopPanelEntitySequenceButtonRootAsync()) || Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 26, "实体剧情加速按钮挂载失败，BattleView顶部挂点不存在", ["IsInTouch", Info_1.Info.IsInTouch()], ["IsInGamepad", Info_1.Info.IsInGamepad()]), t;
+        Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 26, "实体剧情加速按钮挂载失败，BattleView不存在")
+    }
     $eo() {
-        this.Feo();
-        var t = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EndWaitTimeLevelD * CommonDefine_1.MILLIONSECOND_PER_SECOND;
-        this.xOi = TimerSystem_1.GameplayTimerSystem.Delay(this.Jeo, this.geo.PlayDelayTime <= t ? t : this.geo.PlayDelayTime)
+        var t;
+        this.RYp() || (this.Feo(), t = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EndWaitTimeLevelD * CommonDefine_1.MILLIONSECOND_PER_SECOND, this.xOi = TimerSystem_1.GameplayTimerSystem.Delay(this.Jeo, this.geo.PlayDelayTime <= t ? t : this.geo.PlayDelayTime))
     }
     Feo() {
         TimerSystem_1.GameplayTimerSystem.Has(this.xOi) && TimerSystem_1.GameplayTimerSystem.Remove(this.xOi), this.xOi = void 0
@@ -80,25 +105,47 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase {
         await this.geo.DestroyPortraitItem()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdatePlotSubtitle, this.Mto), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdatePortraitVisible, this.Weo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearPlotSubtitle, this.rto), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.HangPlotViewHud, this.Eto), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdatePlotUiParam, this.Sto), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShowPlotSubtitleOptions, this.Heo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.lqt)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdatePlotSubtitle, this.Mto), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdatePortraitVisible, this.Weo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearPlotSubtitle, this.rto), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.HangPlotViewHud, this.Eto), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdatePlotUiParam, this.Sto), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShowPlotSubtitleOptions, this.Heo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.lqt), SequenceController_1.SequenceController.Event.Add(UiAssistant_1.ESequenceEventName.UpdateSeqSubtitle, this.LYp), SequenceController_1.SequenceController.Event.Add(UiAssistant_1.ESequenceEventName.HandlePlotOptionSelected, this.DYp), SequenceController_1.SequenceController.Event.Add(UiAssistant_1.ESequenceEventName.HandleSeqSubtitleEnd, this.Ovo), SequenceController_1.SequenceController.Event.Add(UiAssistant_1.ESequenceEventName.HandleSubSequenceStop, this.Hvo)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdatePlotSubtitle, this.Mto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdatePortraitVisible, this.Weo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearPlotSubtitle, this.rto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.HangPlotViewHud, this.Eto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdatePlotUiParam, this.Sto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowPlotSubtitleOptions, this.Heo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.lqt)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdatePlotSubtitle, this.Mto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdatePortraitVisible, this.Weo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearPlotSubtitle, this.rto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.HangPlotViewHud, this.Eto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdatePlotUiParam, this.Sto), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowPlotSubtitleOptions, this.Heo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.lqt), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.UpdateSeqSubtitle, this.LYp), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandlePlotOptionSelected, this.DYp), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandleSeqSubtitleEnd, this.Ovo), SequenceController_1.SequenceController.Event.Remove(UiAssistant_1.ESequenceEventName.HandleSubSequenceStop, this.Hvo)
+    }
+    async x10() {
+        var t, e;
+        this.TYp && (t = ++this.D10, e = await this.k10()) && t === this.D10 && this.TYp && this.TYp.SetParentUiItem(e)
     }
     ito() {
         this.wxm = !1, this.geo.ClearOptions(), this.Atm()
+    }
+    AYp() {
+        this._9_ = !1, this.geo.ClearPlotContent(!0), this.Feo(), this.EYp = -1
     }
     OnAfterPlayStartSequence() {
         this.yto()
     }
     OnAfterShow() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewChange, this.Info.Name, !0), this.Eto(ModelManager_1.ModelManager.PlotModel?.HangViewHud, !1), this.SetEnableTranslucent(ModelManager_1.ModelManager.PlotModel.TranslucentHud)
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewChange, this.Info.Name, !0), this.Eto(ModelManager_1.ModelManager.PlotModel?.HangViewHud, !1), this.SetEnableTranslucent(ModelManager_1.ModelManager.PlotModel.TranslucentHud), this.IYp = !0
     }
     OnBeforeHide() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewChange, this.Info.Name, !1), this.Eto(!0, !1)
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewChange, this.Info.Name, !1), this.Eto(!0, !1), this.IYp = !1
     }
     OnBeforeDestroy() {
-        this.geo.Clear(), ControllerHolder_1.ControllerHolder.FlowController.CountDownSkip(!1)
+        this.D10++, this.geo.Clear(), ControllerHolder_1.ControllerHolder.FlowController.CountDownSkip(!1), this.bYp(), this.IYp = !1, this.TYp && (this.TYp.CloseAsync(), this.TYp = void 0)
+    }
+    RYp() {
+        return "ControlEntity" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel
+    }
+    PYp(t) {
+        return "SystemOption" === t.Type || 0 < (t.Options?.length ?? 0)
+    }
+    UYp() {
+        this.MYp || (this.MYp = !0, SequenceController_1.SequenceController.PauseSequence(CONTROL_ENTITY_OPTION_PAUSE))
+    }
+    bYp() {
+        this.MYp && (this.MYp = !1, SequenceController_1.SequenceController.ResumeSequence(CONTROL_ENTITY_OPTION_PAUSE))
+    }
+    wYp(t) {
+        this.RYp() && this.IYp !== t && (this.IYp = t, this.SetUiActive(t), t) && (this.GetText(2)?.SetUIActive(!1), this.GetText(0)?.SetUIActive(!1), this.GetText(1)?.SetUIActive(!1), this.GetItem(3)?.SetUIActive(!1))
     }
     Tto() {
         var t, e = this.OpenParam;
@@ -125,10 +172,10 @@ class PlotViewHud extends UiTickViewBase_1.UiTickViewBase {
         ModelManager_1.ModelManager.PlotModel.InOptions && (this.wxm ? (this.geo.MuteTimeLimitedOption = !1, this.oXi()) : this.Heo())
     }
     oXi() {
-        ModelManager_1.ModelManager.PlotModel.TimeLimitedOptionTag = !0, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(15, [12, 23]), this.Lxm(!0)
+        ModelManager_1.ModelManager.PlotModel.TimeLimitedOptionTag || (ModelManager_1.ModelManager.PlotModel.TimeLimitedOptionTag = !0, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(16, [12, 24]), this.Lxm(!0))
     }
     Atm() {
-        ModelManager_1.ModelManager.PlotModel.TimeLimitedOptionTag = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(15), this.Lxm(!1)
+        ModelManager_1.ModelManager.PlotModel.TimeLimitedOptionTag && (ModelManager_1.ModelManager.PlotModel.TimeLimitedOptionTag = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(16), this.Lxm(!1))
     }
     Lxm(t) {
         t ? Info_1.Info.IsInGamepad() ? this.ZCf || (ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.D级限时选项_1, this.Dxm), ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.D级限时选项_2, this.xxm), this.ZCf = !0) : this.epf || (ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.切换角色1, this.Dxm), ControllerHolder_1.ControllerHolder.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.切换角色2, this.xxm), this.epf = !0) : (this.ZCf && (this.ZCf = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.D级限时选项_1, this.Dxm), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.D级限时选项_2, this.xxm)), this.epf && (this.epf = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.切换角色1, this.Dxm), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.切换角色2, this.xxm)))

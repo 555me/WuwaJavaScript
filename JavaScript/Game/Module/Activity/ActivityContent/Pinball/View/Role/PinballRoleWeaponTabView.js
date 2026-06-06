@@ -13,7 +13,7 @@ const UE = require("ue"),
     PinballWeaponAttrView_1 = require("../Weapon/PinballWeaponAttrView");
 class PinballRoleWeaponTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.ViewProxy = void 0, this.AttrView = void 0, this.ConfirmButtonItem = void 0, this.Z4C = () => {
+        super(...arguments), this.ViewProxy = void 0, this.AttrView = void 0, this.ConfirmButtonItem = void 0, this.k9C = () => {
             this.OpenWeaponEquipView()
         }, this.sOt = () => {
             this.OpenWeaponEquipView()
@@ -33,7 +33,7 @@ class PinballRoleWeaponTabView extends UiTabViewBase_1.UiTabViewBase {
             [9, UE.UIItem],
             [10, UE.UIText]
         ], this.BtnBindInfo = [
-            [4, this.Z4C],
+            [4, this.k9C],
             [7, this.sOt]
         ]
     }

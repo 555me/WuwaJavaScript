@@ -65,9 +65,9 @@ class SnapModifyBuffEffect extends ExtraEffectBase_1.BuffEffect {
     WXo(t, s) {
         switch (s) {
             case 1:
-                return this.OwnerEntity?.CheckGetComponent(186);
+                return this.OwnerEntity?.CheckGetComponent(185);
             case 0:
-                return this.InstigatorEntity?.Entity?.CheckGetComponent(186);
+                return this.InstigatorEntity?.Entity?.CheckGetComponent(185);
             case 2:
                 return t.AttackerSnapshot;
             case 3:

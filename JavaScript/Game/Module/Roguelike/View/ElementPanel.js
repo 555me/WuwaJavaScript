@@ -19,17 +19,17 @@ class TipPanel extends UiPanelBase_1.UiPanelBase {
             [2, UE.UIText]
         ]
     }
-    UpdateNum(i) {
-        if (this.GetText(1).SetText(i.toString()), 0 === i) LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "Roguelike_Yuansu_Empty");
+    UpdateNum(e) {
+        if (this.GetText(1).SetText(e.toString()), 0 === e) LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "Roguelike_Yuansu_Empty");
         else {
-            var t = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetElementLevelConfigById(4);
-            if (t) {
-                let e = 0;
-                for (const n of t.AddBuffs) {
+            var i = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetElementLevelConfigById(4);
+            if (i) {
+                var t = [];
+                for (const n of i.AddBuffs) {
                     var s = BuffById_1.configBuffById.GetConfig(n);
-                    s && (e += s.ModifierMagnitude[0] * i / 100)
+                    s && t.push((s.ModifierMagnitude[0] * e / 100).toFixed(1))
                 }
-                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.TextId, e)
+                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.TextId, ...t)
             } else this.GetText(2).SetText("")
         }
     }
@@ -54,7 +54,7 @@ class ElementPanel extends UiPanelBase_1.UiPanelBase {
                 case 0:
                     this.GetExtendToggle(5).SetToggleState(0), this.GetItem(4).SetUIActive(!1)
             }
-        }, this.fYC = () => {
+        }, this.Urp = () => {
             this.GetExtendToggle(5).SetToggleState(0, !0)
         }
     }
@@ -70,7 +70,7 @@ class ElementPanel extends UiPanelBase_1.UiPanelBase {
         ], this.BtnBindInfo = [
             [5, this.tho],
             [0, this.iho],
-            [6, this.fYC]
+            [6, this.Urp]
         ]
     }
     async OnBeforeStartAsync() {
@@ -79,18 +79,23 @@ class ElementPanel extends UiPanelBase_1.UiPanelBase {
     OnStart() {
         this.Mli = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.jli), this.GetExtendToggle(5).SetToggleState(0, !0), this.GetItem(4).SetUIActive(!1)
     }
-    Refresh(e = void 0) {
-        var i = new Array,
-            [, t] = ModelManager_1.ModelManager.RoguelikeModel.GetSortElementInfoArrayMap(e?.ElementDict);
-        for (const n of ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId().ElementList) {
-            let e = t.get(n);
-            e = e || new RoguelikeDefine_1.ElementInfo(n, 0), i.push(e)
+    Refresh(e) {
+        let i = !1,
+            t = [];
+        if (Array.isArray(e)) t = e;
+        else {
+            var [, s] = ModelManager_1.ModelManager.RoguelikeModel.GetSortElementInfoArrayMap(e?.ElementDict);
+            for (const r of ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId().ElementList) {
+                let e = s.get(r);
+                e = e || new RoguelikeDefine_1.ElementInfo(r, 0), t.push(e)
+            }
+            i = void 0 !== e && 0 < e.ElementDict.size
         }
-        this.Mli.RefreshByData(i);
-        let s = 0;
-        i.forEach(e => {
-            7 !== e.ElementId && (s += e.Count)
-        }), void 0 === e || e.ElementDict.size <= 0 ? this.GetText(1).SetText(s.toString()) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), RoguelikeDefine_1.ROGUELIKEVIEW_17_TEXT, s.toString()), this.eho.UpdateNum(s)
+        this.Mli.RefreshByData(t);
+        let n = 0;
+        t.forEach(e => {
+            7 !== e.ElementId && (n += e.Count)
+        }), i ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), RoguelikeDefine_1.ROGUELIKEVIEW_17_TEXT, n.toString()) : this.GetText(1).SetText(n.toString()), this.eho.UpdateNum(n)
     }
 }
 exports.ElementPanel = ElementPanel;

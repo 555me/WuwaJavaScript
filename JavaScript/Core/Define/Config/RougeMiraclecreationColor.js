@@ -22,6 +22,12 @@ class RougeMiraclecreationColor {
     get NiaSelect1Color() {
         return this.niaselect1color()
     }
+    get SmallBg() {
+        return this.smallbg()
+    }
+    get Sort() {
+        return this.sort()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -51,6 +57,15 @@ class RougeMiraclecreationColor {
         var i = this.J7.__offset(this.z7, 12),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    smallbg(t) {
+        var i = this.J7.__offset(this.z7, 14),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    sort() {
+        var t = this.J7.__offset(this.z7, 16);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }
 exports.RougeMiraclecreationColor = RougeMiraclecreationColor;

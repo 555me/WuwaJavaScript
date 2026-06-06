@@ -9,13 +9,13 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 class PinballBattleHeadStateUiBase extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.FdC = void 0, this.HeadStateScaleCurve = void 0
+        super(...arguments), this._CC = void 0, this.HeadStateScaleCurve = void 0
     }
     OnStart() {
-        void 0 !== this.FdC && (this.UpdateByHeadInfo(this.FdC), this.FdC = void 0)
+        void 0 !== this._CC && (this.UpdateByHeadInfo(this._CC), this._CC = void 0)
     }
     UpdateByHeadInfo(t) {
-        this.RootItem ? this.OnUpdateByHeadInfo(t) : this.FdC = t
+        this.RootItem ? this.OnUpdateByHeadInfo(t) : this._CC = t
     }
     OnUpdateByHeadInfo(t) {}
     InitScaleCurve(t) {

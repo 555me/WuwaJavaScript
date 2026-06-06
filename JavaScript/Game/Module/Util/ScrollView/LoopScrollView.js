@@ -185,6 +185,9 @@ class LoopScrollView {
     ScrollToGridIndex(i, t = !0) {
         this.cNo.ScrollToGridIndex(i), t && this.ResetGridController()
     }
+    ScrollToGridIndexLater(i, t = !0) {
+        this.cNo.ScrollToGridIndexLater(i), t && this.ResetGridController()
+    }
     ScrollToGridIndexWithTween(i, t = !0) {
         this.cNo.ScrollToGridIndex(i, !0), t && this.ResetGridController()
     }

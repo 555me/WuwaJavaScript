@@ -133,7 +133,7 @@ class MotorcycleStrengthItem extends StrengthItemBase_1.StrengthItemBase {
         var t = !this.bld && (this.Rjt || this.Rhm && !this.uRl),
             i = !this.bld && this.Ruc.GetTargetVisible(),
             i = t || i;
-        this.SetActive(i), this._5f && !t ? (this._5f = !1, this.StopTweenAnim(7), this.PlayTweenAnim(8)) : !this._5f && t && (this._5f = !0, this.StopTweenAnim(8), this.PlayTweenAnim(7)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "摩托车体力条显隐", ["visible", i], ["IsHideTag", this.bld], ["IsLock", this.Rjt], ["IsDriving", this.Rhm], ["IsFullState", this.uRl])
+        this.TargetActive !== i && this.SetActive(i), this._5f && !t ? (this._5f = !1, this.StopTweenAnim(7), this.PlayTweenAnim(8)) : !this._5f && t && (this._5f = !0, this.StopTweenAnim(8), this.PlayTweenAnim(7)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "摩托车体力条显隐", ["visible", i], ["IsHideTag", this.bld], ["IsLock", this.Rjt], ["IsDriving", this.Rhm], ["IsFullState", this.uRl])
     }
     wke() {
         this.GetItem(6)?.SetUIActive(this.Rjt)

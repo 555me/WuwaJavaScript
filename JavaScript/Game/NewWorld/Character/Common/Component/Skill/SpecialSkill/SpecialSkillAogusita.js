@@ -7,7 +7,7 @@ const EventDefine_1 = require("../../../../../../Common/Event/EventDefine"),
     ConfigManager_1 = require("../../../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../../../Manager/ModelManager"),
     SpecialSkillBase_1 = require("./SpecialSkillBase"),
-    hideBattleUiChildren = [0, 1, 2, 3, 4, 5, 6, 7, 8, 19, 21, 22, 24],
+    hideBattleUiChildren = [0, 1, 2, 3, 4, 5, 6, 7, 8, 19, 22, 23, 25],
     PASSIVE_SKILL_ID = 1306666,
     JUMP_FORWARD = 100003,
     JUMP_BACKWARD = 100004;
@@ -34,7 +34,7 @@ class SpecialSkillAogusita extends SpecialSkillBase_1.SpecialSkillBase {
         this.Hte?.IsRoleAndCtrlByMe && this.MMd && this.TMd(!0), this.SMd?.EndTask(), this.SMd = void 0, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnChangeRole, this.xie) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CommonQteStart, this.qsm) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CommonQteStart, this.qsm), EventSystem_1.EventSystem.HasWithTarget(this.SpecialSkillComponent.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.Jze) && EventSystem_1.EventSystem.RemoveWithTarget(this.SpecialSkillComponent.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.Jze), EventSystem_1.EventSystem.RemoveWithTarget(this.SpecialSkillComponent.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget, this.tTu)
     }
     TMd(e) {
-        this.EMd !== e && (this.EMd = e, ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(12, hideBattleUiChildren, e), this.Nce?.SetOnlyAllowFightInput(!e))
+        this.EMd !== e && (this.EMd = e, ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(13, hideBattleUiChildren, e), this.Nce?.SetOnlyAllowFightInput(!e))
     }
 }
 exports.SpecialSkillAogusita = SpecialSkillAogusita;

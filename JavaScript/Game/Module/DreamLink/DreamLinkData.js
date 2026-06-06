@@ -33,6 +33,15 @@ class DreamLinkData extends ActivityData_1.ActivityBaseData {
     UpdateData(e) {
         this.ucl(e.jS_)
     }
+    GetExDataFinishShowState() {
+        for (const e of this.GetEnergyRewardDataList())
+            if (2 !== e.Status) return !1;
+        for (const t of this.ocl.values())
+            if (2 !== t.Status) return !1;
+        for (const i of this.RunTaskMap.values())
+            if (3 !== i.Status) return !1;
+        return !0
+    }
     GetExDataRedPointShowState() {
         if (!this.IsDreamLinkFunctionUnlock(0)) return this.GetQuestRedDotState() || this.CheckHasLimitTimeReward() || this.CheckHasEnergyReward();
         if (this.IsDreamLinkFunctionUnlock(1)) {

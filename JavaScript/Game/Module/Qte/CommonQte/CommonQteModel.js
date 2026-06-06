@@ -102,11 +102,16 @@ class CommonQteModel extends ModelBase_1.ModelBase {
         e = this.GetCommonQteConfig(e);
         if (e)
             if (0 === e.BaseConfig.QteType) {
-                if (0 === e.BaseConfig.SingleClickConfig.ViewType) return "CommonQteView"
+                var t = e.BaseConfig.SingleClickConfig;
+                if (0 === t.ViewType) return "CommonQteView";
+                if (3 === t.ViewType) return "CommonQteNoIconView"
             } else if (1 === e.BaseConfig.QteType) {
-            if (0 === e.BaseConfig.ContinuousClickConfig.ViewType) return "CommonQteContinuousClickView"
+            t = e.BaseConfig.ContinuousClickConfig;
+            if (0 === t.ViewType || 2 === t.ViewType) return "CommonQteContinuousClickView"
         } else if (3 === e.BaseConfig.QteType) {
-            if (0 === e.BaseConfig.LongPressConfig.ViewType) return "CommonQteLongPressView"
+            t = e.BaseConfig.LongPressConfig;
+            if (0 === t.ViewType) return "CommonQteLongPressView";
+            if (3 === t.ViewType) return "CommonQteNoIconLongPressView"
         } else if (2 === e.BaseConfig.QteType)
             if (1 === e.BaseConfig.DragConfig.ViewType) return "AnchorGameplayView"
     }

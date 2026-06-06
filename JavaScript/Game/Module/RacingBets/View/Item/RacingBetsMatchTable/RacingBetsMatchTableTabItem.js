@@ -10,8 +10,8 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../../Util/LguiUtil");
 class RacingBetsMatchTableTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.OUC = 1, this.OnToggleCallBack = void 0, this.kqe = () => {
-            this.OnToggleCallBack && this.OnToggleCallBack(this.OUC)
+        super(...arguments), this.VkC = 1, this.OnToggleCallBack = void 0, this.kqe = () => {
+            this.OnToggleCallBack && this.OnToggleCallBack(this.VkC)
         }
     }
     OnRegisterComponent() {
@@ -25,7 +25,7 @@ class RacingBetsMatchTableTabItem extends GridProxyAbstract_1.GridProxyAbstract 
         ]
     }
     Refresh(e, t, i) {
-        this.OUC = e;
+        this.VkC = e;
         var e = ConfigManager_1.ConfigManager.RacingBetsConfig.GetMatchTableConfigById(e),
             e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Name), e.GroupMatchList),
             r = [];

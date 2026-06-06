@@ -7,10 +7,10 @@ const ModelManager_1 = require("../../../Manager/ModelManager"),
     RoleMorphHandleBase_1 = require("./RoleMorphHandleBase");
 class RoleMorphLiuLiDaoLingHandle extends RoleMorphHandleBase_1.RoleMorphHandleBase {
     BeginMorph() {
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildrenVisible(7, [18, 9, 10], !1)
+        ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildrenVisible(8, [18, 9, 10], !1)
     }
     EndMorph() {
-        UiManager_1.UiManager.IsViewOpen("LiuLiDaoLingView") && UiManager_1.UiManager.CloseView("LiuLiDaoLingView"), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildrenVisible(7, [18, 9, 10], !0)
+        UiManager_1.UiManager.IsViewOpen("LiuLiDaoLingView") && UiManager_1.UiManager.CloseView("LiuLiDaoLingView"), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildrenVisible(8, [18, 9, 10], !0)
     }
 }
 exports.RoleMorphLiuLiDaoLingHandle = RoleMorphLiuLiDaoLingHandle;

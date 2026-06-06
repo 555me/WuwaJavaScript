@@ -7,21 +7,21 @@ const ModelManager_1 = require("../../../Manager/ModelManager"),
 class FlowActionAvgPlayRoleAction extends FlowActionBase_1.FlowActionBase {
     OnExecute() {
         var e = [];
-        for (const t of this.ActionInfo.Params.RoleActionList) e.push(this.dTC(t));
+        for (const t of this.ActionInfo.Params.RoleActionList) e.push(this.nwC(t));
         this.ActionInfo.Async ? this.FinishExecute(!0) : Promise.all(e).finally(() => {
             this.FinishExecute(!0)
         })
     }
-    async dTC(e) {
+    async nwC(e) {
         switch (e.ActionType) {
             case "Enter":
-                await this.mTC(e);
+                await this.swC(e);
                 break;
             case "Exit":
-                await this.gTC(e)
+                await this.awC(e)
         }
     }
-    async mTC(e) {
+    async swC(e) {
         e = {
             CharacterId: e.RoleId,
             Position: e.PositionConfig,
@@ -30,7 +30,7 @@ class FlowActionAvgPlayRoleAction extends FlowActionBase_1.FlowActionBase {
         };
         await ModelManager_1.ModelManager.PlotModel.PlotAvg.AvgCharacterEnterOrChangeAnim(e)
     }
-    async gTC(e) {
+    async awC(e) {
         await ModelManager_1.ModelManager.PlotModel.PlotAvg.AvgCharacterExitAsync(e.RoleId)
     }
 }

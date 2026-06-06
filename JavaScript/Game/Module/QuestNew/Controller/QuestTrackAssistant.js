@@ -20,7 +20,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
 class QuestTrackAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
     constructor() {
         super(...arguments), this.Hro = e => {
-            0 !== e.B5n && (ModelManager_1.ModelManager.LevelPlayModel.GetProcessingLevelPlayInfo(183e6) ? ModelManager_1.ModelManager.QuestNewModel.SetQuestTrackState(119e6, !0) : ModelManager_1.ModelManager.QuestNewModel.SetQuestTrackState(e.B5n, !0))
+            0 !== e.B5n && ModelManager_1.ModelManager.QuestNewModel.SetQuestTrackState(e.B5n, !0)
         }, this.bMe = (e, r) => {
             1 === r && (r = ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest, r?.TreeId))
         }, this.jro = (e, r, t) => {
@@ -39,10 +39,10 @@ class QuestTrackAssistant extends ControllerAssistantBase_1.ControllerAssistantB
     }
     OnDestroy() {}
     OnRegisterNetEvent() {
-        Net_1.Net.Register(16305, this.Hro)
+        Net_1.Net.Register(20346, this.Hro)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(16305)
+        Net_1.Net.UnRegister(20346)
     }
     OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeSuspend, this.jro), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.任务追踪, this.bMe)
@@ -71,8 +71,8 @@ class QuestTrackAssistant extends ControllerAssistantBase_1.ControllerAssistantB
             fHn: r ? 1 : 2,
             gHn: t
         });
-        return Net_1.Net.Call(22956, i, e => {
-            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 22659), n?.()
+        return Net_1.Net.Call(21924, i, e => {
+            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 25802), n?.()
         }), 0
     }
     TryChangeTrackedQuest(e) {

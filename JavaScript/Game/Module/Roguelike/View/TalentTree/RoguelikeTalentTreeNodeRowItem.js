@@ -12,10 +12,10 @@ const UE = require("ue"),
     RoguelikeTalentTreeNodeGroupItem_1 = require("./RoguelikeTalentTreeNodeGroupItem");
 class RoguelikeTalentTreeNodeRowItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.XIt = void 0, this.e$c = void 0, this.LDC = e => {
+        super(...arguments), this.Pe = void 0, this.XIt = void 0, this.e$c = void 0, this.A2C = e => {
             var t, r;
             for ([t, r] of ModelManager_1.ModelManager.RoguelikeModel.GetTalentTreeViewModel().LineActiveMap[this.Pe.Row].entries()) {
-                var o = this.wDC(t),
+                var o = this.U2C(t),
                     o = (o.SetChangeColor(!r, o.changeColor), this.e$c.GetDotsByIndexInLineId(t));
                 for (const i of o) i.SetChangeColor(!r, i.changeColor)
             }
@@ -33,17 +33,17 @@ class RoguelikeTalentTreeNodeRowItem extends GridProxyAbstract_1.GridProxyAbstra
         e.push(this.XIt.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), e.push(this.e$c.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), await Promise.all(e)
     }
     OnBeforeShow() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeTalentLevelUp, this.LDC)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeTalentLevelUp, this.A2C)
     }
     OnBeforeHide() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoguelikeTalentLevelUp, this.LDC)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoguelikeTalentLevelUp, this.A2C)
     }
     Refresh(e, t, r) {
         this.Pe = e, this.t$c(), this.i$c(), this.r$c();
         for (const l of e.NodeList) this.XIt.GetNodeItem(l.Index)?.SetNodeActive(!0), this.XIt.GetNodeItem(l.Index)?.Refresh(l);
         var o, i, s = ModelManager_1.ModelManager.RoguelikeModel.GetTalentTreeViewModel();
         for ([o, i] of s.LineActiveMap[e.Row].entries()) {
-            var n = this.wDC(o),
+            var n = this.U2C(o),
                 n = (n.SetChangeColor(!i, n.changeColor), n.SetUIActive(!0), this.e$c.GetDotsByIndexInLineId(o));
             for (const u of n) {
                 var a = (0, RogueTalentTreeDefine_1.rogueLineIndex2NodeIndex)(o);
@@ -64,7 +64,7 @@ class RoguelikeTalentTreeNodeRowItem extends GridProxyAbstract_1.GridProxyAbstra
     r$c() {
         for (const e of this.e$c.GetAllDots()) e.SetUIActive(!1)
     }
-    wDC(e) {
+    U2C(e) {
         return this.e$c.GetLinesByIndexInLineId(e) ?? this.XIt.GetLineByIndexInLineId(e)
     }
 }

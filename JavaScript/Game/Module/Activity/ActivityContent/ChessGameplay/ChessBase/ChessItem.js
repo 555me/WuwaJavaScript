@@ -6,10 +6,10 @@ const CustomPromise_1 = require("../../../../../../Core/Common/CustomPromise"),
     ModelManager_1 = require("../../../../../Manager/ModelManager");
 class ChessItem {
     constructor() {
-        this.xe = 0, this.CurrentState = 0, this.CurrentPoint = void 0, this.Agent = void 0, this.Zkc = 0, this.nbC = !0
+        this.xe = 0, this.CurrentState = 0, this.CurrentPoint = void 0, this.Agent = void 0, this.Zkc = 0, this.tDC = !0
     }
     Init(t, s, i) {
-        this.xe = t, this.Agent = s, this.nbC = i
+        this.xe = t, this.Agent = s, this.tDC = i
     }
     OnClear() {}
     GetId() {
@@ -29,7 +29,7 @@ class ChessItem {
         return this.Agent?.GetLocation()
     }
     RotationIsForward() {
-        return this.nbC
+        return this.tDC
     }
     async MoveAsync(t, s, i) {
         if (0 === this.CurrentState && this.Agent) {

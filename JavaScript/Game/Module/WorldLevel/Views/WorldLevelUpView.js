@@ -54,7 +54,7 @@ class WorldLevelUpView extends UiTickViewBase_1.UiTickViewBase {
     }
     a2o() {
         var e, t, i, r;
-        Global_1.Global.BaseCharacter && (e = EffectUtil_1.EffectUtil.GetEffectPath("WorldLevelUpEffect")) && 0 !== e.length && (t = (i = Global_1.Global.BaseCharacter).D_GetTransform(), i = i.CapsuleComponent.CapsuleHalfHeight, (r = t.GetLocation()).Z -= i, t.SetLocation(r), this.rvi = EffectSystem_1.EffectSystem.SpawnUnloopedEffect(GlobalData_1.GlobalData.World, t, e, "[WorldLevelUpView.PlayWorldLevelUpEffect]"), EffectSystem_1.EffectSystem.SetAdditionTimeScale(14, this.rvi, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation))
+        Global_1.Global.BaseCharacter && (e = EffectUtil_1.EffectUtil.GetEffectPath("WorldLevelUpEffect")) && 0 !== e.length && (t = (i = Global_1.Global.BaseCharacter).D_GetTransform(), i = i.CapsuleComponent.CapsuleHalfHeight, (r = t.GetLocation()).Z -= i, t.SetLocation(r), this.rvi = EffectSystem_1.EffectSystem.SpawnUnloopedEffect(GlobalData_1.GlobalData.World, t, e, "[WorldLevelUpView.PlayWorldLevelUpEffect]"), EffectSystem_1.EffectSystem.SetAdditionTimeScale(15, this.rvi, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation))
     }
     _vi() {
         EffectSystem_1.EffectSystem.IsValid(this.rvi) && (EffectSystem_1.EffectSystem.StopEffectById(this.rvi, "[WorldLevelUpView.RecycleEffect]", !0), this.rvi = 0)

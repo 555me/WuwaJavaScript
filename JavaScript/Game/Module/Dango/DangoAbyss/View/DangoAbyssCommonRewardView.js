@@ -22,6 +22,8 @@ class DangoAbyssCommonRewardView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.hT = 1, this.$8i = void 0, this.LoopScrollView = void 0, this.Xc1 = void 0, this.Yc1 = void 0, this.zc1 = [], this.AMo = () => {
             this.CloseMe()
+        }, this.KXC = () => {
+            this.Z3e(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshActivityTab, this.$8i.Data.Id)
         }, this.Z3e = () => {
             this.zc1.forEach(t => {
                 t.RefreshRedDot()
@@ -50,10 +52,10 @@ class DangoAbyssCommonRewardView extends UiViewBase_1.UiViewBase {
         return !ModelManager_1.ModelManager.DangoAbyssModel.CheckIfInSmallWorldInstance()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAbyssRewardStateUpdate, this.Z3e)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAbyssRewardStateUpdate, this.KXC)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAbyssRewardStateUpdate, this.Z3e)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAbyssRewardStateUpdate, this.KXC)
     }
     async OnBeforeStartAsync() {
         this.Xc1 = new TabItem, this.Yc1 = new TabItem, await this.Xc1.CreateByActorAsync(this.GetItem(1).GetOwner()), await this.Yc1.CreateByActorAsync(this.GetItem(2).GetOwner()), this.zc1.push(this.Xc1), this.zc1.push(this.Yc1)

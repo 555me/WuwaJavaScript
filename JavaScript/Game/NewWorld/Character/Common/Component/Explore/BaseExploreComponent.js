@@ -85,9 +85,9 @@ let BaseExploreComponent = class BaseExploreComponent extends EntityComponent_1.
     InitHighlightHandle() {
         this.HighlightLogic ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, this.LogKey + "高亮模块已经完成初始化", ["ClientEntityId", this.Entity.Id]) : (this.HighlightLogic = new HighlightExploreSkillLogic_1.HighlightExploreSkillLogic, this.HighlightLogic.Init(this), this.PendingHighlightSkill?.(), this.PendingHighlightSkill = void 0)
     }
-    ShowHighlightExploreSkill(t, e, i, o, s, r) {
-        this.HighlightLogic ? this.HighlightLogic.ShowHighlightExploreSkill(t, e, i, o, s, r) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 79, this.LogKey + "尝试高亮探索技能时, 组件还未初始化完成, 缓存高亮操作, 考虑修改配置", ["ClientEntityId", this.Entity.Id], ["ExploreToolId", t], ["Duration", e]), this.PendingHighlightSkill = () => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, this.LogKey + "执行缓存的高亮操作", ["ClientEntityId", this.Entity.Id], ["ExploreToolId", t], ["Duration", e]), this.ShowHighlightExploreSkill(t, e, i, o, s, r)
+    ShowHighlightExploreSkill(t, e, i, o, s, r, h) {
+        this.HighlightLogic ? this.HighlightLogic.ShowHighlightExploreSkill(t, e, i, o, s, r, h) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 79, this.LogKey + "尝试高亮探索技能时, 组件还未初始化完成, 缓存高亮操作, 考虑修改配置", ["ClientEntityId", this.Entity.Id], ["ExploreToolId", t], ["Duration", e]), this.PendingHighlightSkill = () => {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, this.LogKey + "执行缓存的高亮操作", ["ClientEntityId", this.Entity.Id], ["ExploreToolId", t], ["Duration", e]), this.ShowHighlightExploreSkill(t, e, i, o, s, r, h)
         })
     }
     HideHighlightExploreSkill() {
@@ -123,7 +123,7 @@ let BaseExploreComponent = class BaseExploreComponent extends EntityComponent_1.
     SendHookTargetRequest(e) {
         const i = this.InteractingTarget;
         var t;
-        i?.Valid && this.ActorComponent.IsAutonomousProxy && ((t = Protocol_1.Aki.Protocol.dms.create()).F4n = MathUtils_1.MathUtils.NumberToLong(i.Entity.GetComponent(0).GetCreatureDataId()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, this.LogKey + "SendHookTargetRequest", ["EntityConfigId", i.EntityConfigId]), FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(0, i), Net_1.Net.Call(27847, t, t => {
+        i?.Valid && this.ActorComponent.IsAutonomousProxy && ((t = Protocol_1.Aki.Protocol.dms.create()).F4n = MathUtils_1.MathUtils.NumberToLong(i.Entity.GetComponent(0).GetCreatureDataId()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, this.LogKey + "SendHookTargetRequest", ["EntityConfigId", i.EntityConfigId]), FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(0, i), Net_1.Net.Call(19182, t, t => {
             switch (t.Q4n) {
                 case Protocol_1.Aki.Protocol.Q4n.KRs:
                 case Protocol_1.Aki.Protocol.Q4n.Proto_HookLockPointLocked:
@@ -144,9 +144,9 @@ let BaseExploreComponent = class BaseExploreComponent extends EntityComponent_1.
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, this.LogKey + "SendHookEndRequest", ["EntityConfigId", t.EntityConfigId]);
             var e = t.Entity.GetComponent(0).GetCreatureDataId();
             const i = Protocol_1.Aki.Protocol.DC_.create();
-            if (i.F4n = MathUtils_1.MathUtils.NumberToLong(e), i.Zlh = this.IsHookEndByInterrupt ? Protocol_1.Aki.Protocol.Zlh.Proto_Midway : Protocol_1.Aki.Protocol.Zlh.Proto_Endpoint, FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(this.IsHookEndByInterrupt ? 1 : 2, t), Net_1.Net.Call(16373, i, t => {}), t?.WillBeDestroyedAfterHook) {
+            if (i.F4n = MathUtils_1.MathUtils.NumberToLong(e), i.Zlh = this.IsHookEndByInterrupt ? Protocol_1.Aki.Protocol.Zlh.Proto_Midway : Protocol_1.Aki.Protocol.Zlh.Proto_Endpoint, FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(this.IsHookEndByInterrupt ? 1 : 2, t), Net_1.Net.Call(29303, i, t => {}), t?.WillBeDestroyedAfterHook) {
                 const i = Protocol_1.Aki.Protocol.Wgs.create();
-                i.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(19617, i, t => {})
+                i.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(20887, i, t => {})
             } else t?.WillBeHideAfterHook && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t.Entity, !1, this.LogKey + "SendHookEndRequest", !0)
         }
     }

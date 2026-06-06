@@ -21,6 +21,7 @@ const UE = require("ue"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     GameSettingsDefine_1 = require("../../../GameSettings/GameSettingsDefine"),
+    GameSettingsDeviceRender_1 = require("../../../GameSettings/GameSettingsDeviceRender"),
     GameSettingsManager_1 = require("../../../GameSettings/GameSettingsManager"),
     GlobalData_1 = require("../../../GlobalData"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
@@ -39,8 +40,7 @@ const UE = require("ue"),
     SimpleGenericLayout_1 = require("../../Util/Layout/SimpleGenericLayout"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
     GachaDefine_1 = require("../GachaDefine"),
-    GachaSceneView_1 = require("../GachaUiSceneManager/GachaSceneView"),
-    GameSettingsDeviceRender_1 = require("../../../GameSettings/GameSettingsDeviceRender");
+    GachaSceneView_1 = require("../GachaUiSceneManager/GachaSceneView");
 exports.SCENE_CAMERA_TAG = new UE.FName("SequenceCamera"), exports.SCENE_ROLE_TAG = new UE.FName("Role");
 class GachaScanView extends GachaSceneView_1.GachaSceneView {
     constructor() {
@@ -227,7 +227,7 @@ class GachaScanView extends GachaSceneView_1.GachaSceneView {
                         var d = l.Get(e);
                         d && d.SetTickableWhenPaused(!0)
                     }
-                    n instanceof UE.BP_BaseRole_Seq_V2_C && n.SetTickableWhenPaused(!0)
+                    n instanceof UE.BP_BaseRole_Seq_V2_C && n.SetTickableWhenPaused(!0), n instanceof UE.BP_NpcCombinedMesh_C && (n.SetTickableWhenPaused(!0), n.SetSkelTickableWhenPaused(!0))
                 }
             }
             this.CKt = !1, 1 === s ? (this.SPe.OnPause.Add(() => {

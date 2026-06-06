@@ -152,7 +152,7 @@ class ResourceSystem {
         if (ResourceSystem.WY.Release(s), ResourceSystem.sJ(r, e, t)) return r
     }
     static sJ(e, s, t) {
-        return e ? e.IsValid() ? !!e.IsA(t) || (Log_1.Log.CheckError() && Log_1.Log.Error("Resource", 1, "传入类型与资产类型不匹配", ["path", s], ["type", t.GetName()], ["asset", e.GetClass().GetName()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Resource", 1, "资源加载资产无效", ["path", s]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Resource", 1, "资源加载资产为空", ["path", s]), !1)
+        return e ? e.IsValid() ? UE.KuroResourceSystemFunctionLibrary.IsAssetBlocked(s) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Resource", 1, "标记为废弃资源被加载", ["path", s]), !1) : !!e.IsA(t) || (Log_1.Log.CheckError() && Log_1.Log.Error("Resource", 1, "传入类型与资产类型不匹配", ["path", s], ["type", t.GetName()], ["asset", e.GetClass().GetName()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Resource", 1, "资源加载资产无效", ["path", s]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Resource", 1, "资源加载资产为空", ["path", s]), !1)
     }
     static Load(s, t, r = "js_undefined") {
         ResourceSystem.aJ.Start();

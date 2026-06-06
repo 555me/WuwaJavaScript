@@ -26,10 +26,10 @@ class PrivateChatRoom extends ChatRoom_1.ChatRoom {
     IsOnline() {
         return this.GetFriendData()?.PlayerIsOnline
     }
-    GetPsnUserId() {
+    GetThirdPartyUserId() {
         return this.GetFriendData()?.GetSdkUserId()
     }
-    GetPsnOnlineId() {
+    GetThirdPartyOnlineId() {
         return this.GetFriendData()?.GetSdkOnlineId()
     }
     CanChat() {

@@ -13,7 +13,7 @@ const ModelManager_1 = require("../../../../Manager/ModelManager"),
     PERCENT_RATE = 100;
 class BossStateViewBase extends BattleEntityChildView_1.BattleEntityChildView {
     constructor() {
-        super(...arguments), this.Xrt = void 0, this.$rt = void 0, this.HardnessAttributeId = EAttributeId.Proto_EAttributeType_None, this.MaxHardnessAttributeId = EAttributeId.Proto_EAttributeType_None, this.BossStateViewConfig = void 0, this.HasHiddenTag = !1, this.HasFallDownTag = !1, this.HasFightTag = !1, this.OnlyShowInBattleState = !1, this.nvp = void 0, this.OnBossHeathChanged = (t, i, e) => {}, this.u$e = t => {
+        super(...arguments), this.Xrt = void 0, this.$rt = void 0, this.HardnessAttributeId = EAttributeId.Proto_EAttributeType_None, this.MaxHardnessAttributeId = EAttributeId.Proto_EAttributeType_None, this.BossStateViewConfig = void 0, this.HasHiddenTag = !1, this.HasFallDownTag = !1, this.HasFightTag = !1, this.OnlyShowInBattleState = !1, this.na0 = void 0, this.OnBossHeathChanged = (t, i, e) => {}, this.u$e = t => {
             this.IsValid() && this.OnBossShieldChanged(t)
         }, this.OnTimeScale = (t, i) => {
             this.IsValid() && this.OnBossTimeScaleChange(t)
@@ -39,11 +39,11 @@ class BossStateViewBase extends BattleEntityChildView_1.BattleEntityChildView {
         this.Xrt = t.GetBufferAnimationSpeed(), this.$rt = t.GetHardnessPercentList(), this.RefreshHiddenTagState(), this.RefreshHidden()
     }
     SetCheckValidCallback(t) {
-        this.nvp = t
+        this.na0 = t
     }
     CheckEntityValid() {
         var t = this.GetEntity();
-        return !(!(t && t.Valid && ModelManager_1.ModelManager.CharacterModel.IsValid(t.Id)) || t.GetComponent(0).GetRemoveState()) || (this.nvp?.(this), !1)
+        return !(!(t && t.Valid && ModelManager_1.ModelManager.CharacterModel.IsValid(t.Id)) || t.GetComponent(0).GetRemoveState()) || (this.na0?.(this), !1)
     }
     OnActivate() {
         this.BossStateViewConfig = this.GetMonsterConfig(), this.OnlyShowInBattleState = this.BossStateViewConfig?.OnlyShowInBattleState ?? !1, this.RefreshHiddenTagState(), this.RefreshHidden(), this.RefreshHardnessAttributeId()
@@ -111,7 +111,7 @@ class BossStateViewBase extends BattleEntityChildView_1.BattleEntityChildView {
         return [t / i, s]
     }
     GetAttributeComponent() {
-        return this.GetEntity().CheckGetComponent(186)
+        return this.GetEntity().CheckGetComponent(185)
     }
     GetCurrentAttributeValueById(t) {
         return this.GetAttributeComponent().GetCurrentValue(t)

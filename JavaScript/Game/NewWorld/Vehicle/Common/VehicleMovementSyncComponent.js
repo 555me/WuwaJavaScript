@@ -46,7 +46,10 @@ let VehicleMovementSyncComponent = VehicleMovementSyncComponent_1 = class Vehicl
             X: this.ActorComp.ActorLocationProxy.X,
             Y: this.ActorComp.ActorLocationProxy.Y,
             Z: this.ActorComp.ActorLocationProxy.Z
-        }, CombatLog_1.CombatLog.Info("Move", this.Entity, "SendSplineMove", ["Ratio", o.State.PathRatio]), this.Li_ = Time_1.Time.NowSeconds, Net_1.Net.Call(25328, t, () => {})) : this.ActorComp?.CreatureData.IsVehicle() && super.CustomAfterTickInternal(e)
+        }, CombatLog_1.CombatLog.Info("Move", this.Entity, "SendSplineMove", ["Ratio", o.State.PathRatio]), this.Li_ = Time_1.Time.NowSeconds, Net_1.Net.Call(21895, t, () => {})) : this.ActorComp?.CreatureData.IsVehicle() && super.CustomAfterTickInternal(e)
+    }
+    CollectSampleAndSend(e) {
+        this.ActorComp?.CreatureData.IsVehicle() && super.CollectSampleAndSend(e)
     }
     HandleSplineMoveNotify(e, t) {
         VehiclePathMoveController_1.VehiclePathMoveController.GetEntitySplineMoveInfo(this.Entity) && (CombatLog_1.CombatLog.Info("Move", this.Entity, "ReceiveSplineMove", ["Ratio", 1e-4 * t]), VehiclePathMoveController_1.VehiclePathMoveController.SyncEntityPathRatio(this.Entity, e, 1e-4 * t))

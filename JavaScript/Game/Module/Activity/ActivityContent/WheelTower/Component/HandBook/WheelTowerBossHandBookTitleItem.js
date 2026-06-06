@@ -8,8 +8,8 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../../../Util/LguiUtil");
 class WheelTowerBossHandBookTitleItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.OnClickToggleBack = void 0, this.jYg = void 0, this.N8e = () => {
-            this.OnClickToggleBack?.(this.jYg, this.GetExtendToggle(0))
+        super(...arguments), this.OnClickToggleBack = void 0, this.ezg = void 0, this.N8e = () => {
+            this.OnClickToggleBack?.(this.ezg, this.GetExtendToggle(0))
         }
     }
     OnRegisterComponent() {
@@ -23,7 +23,7 @@ class WheelTowerBossHandBookTitleItem extends GridProxyAbstract_1.GridProxyAbstr
     }
     Refresh(e, t, i) {
         e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(e);
-        e && (this.jYg = e, this.SetTextureByPath(e.SmallIconHandBook, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Name))
+        e && (this.ezg = e, this.SetTextureByPath(e.SmallIconHandBook, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.Name))
     }
     OnSelected(e) {
         this.N8e()

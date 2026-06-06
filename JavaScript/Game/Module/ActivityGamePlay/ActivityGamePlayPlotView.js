@@ -56,7 +56,7 @@ class ActivityGamePlayPlotView extends UiTickViewBase_1.UiTickViewBase {
         }, this.b8i = t => {
             ModelManager_1.ModelManager.PlotModel.CanControlView && (this.x8i = void 0)
         }, this.Neo = () => {
-            this.Elg(), this.GetButton(0).RootUIComp.SetUIActive(!0), this.Beo = !0, this.GetSprite(7).SetUIActive(this.Beo)
+            this.ito(), this.Elg(), this.GetButton(0).RootUIComp.SetUIActive(!0), this.Beo = !0, this.GetSprite(7).SetUIActive(this.Beo)
         }, this.keo = t => {
             this.Feo(), this.leo = !1, this.vya?.Remove(), this.vya = void 0;
             var i = (t.CaptionParams?.StartTime ?? 0) * CommonDefine_1.MILLIONSECOND_PER_SECOND;
@@ -71,7 +71,7 @@ class ActivityGamePlayPlotView extends UiTickViewBase_1.UiTickViewBase {
         }, this.Keo = t => {
             this.geo.IsInteraction = !0, this.InteractController = t, this.aeo = PlotController_1.PlotController.GetTalkItemsOfFlow(this.InteractController.PreTalkConfigs), this.heo = -1, this.aeo ? (ModelManager_1.ModelManager.PlotModel.FlowListName = this.InteractController.PreTalkConfigs.FlowListName, this.Qeo()) : this.Xeo()
         }, this.CZi = () => {
-            this.geo.IsInteraction ? this.$eo() : this.leo && (this.HasOptions ? (this.Yeo(!1), this.Jeo()) : ModelManager_1.ModelManager.PlotModel.PlotConfig.IsAutoPlay && this.$eo())
+            this.geo.IsInteraction ? this.$eo() : this.leo && (this.HasOptions ? (this.Yeo(!1), this.Jeo()) : 0 !== ModelManager_1.ModelManager.PlotModel.PlotConfig.AutoPlayState && this.$eo())
         }, this.OnBtnSubtitleSkipClick = t => {
             if (!t?.dragComponent || !ModelManager_1.ModelManager.PlotModel.CanControlView) {
                 if (this.geo.IsInteraction) {
@@ -220,7 +220,7 @@ class ActivityGamePlayPlotView extends UiTickViewBase_1.UiTickViewBase {
             void 0 === t && (t = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.JumpWaitTime, i.WaitTime = t), t < ModelManager_1.ModelManager.PlotModel.PlotTemplate.MinWaitingTime && (t = ModelManager_1.ModelManager.PlotModel.PlotTemplate.MinWaitingTime, i.WaitTime = t), (t = TimeUtil_1.TimeUtil.SetTimeMillisecond(t)) < TimerSystem_1.MIN_TIME ? (this.Yeo(!0), this.Cto(!1), this.leo = !0) : (this.Yeo(!1), this.Cto(!0), this.qZi = TimerSystem_1.TimerSystem.Delay(t => {
                 if (this.Cto(!1), this.qZi = void 0, this.leo = !0, !this.geo.IsTextAnimPlaying) {
                     if (this.HasOptions) return void this.Jeo();
-                    ModelManager_1.ModelManager.PlotModel.PlotConfig.IsAutoPlay && this.$eo()
+                    0 !== ModelManager_1.ModelManager.PlotModel.PlotConfig.AutoPlayState && this.$eo()
                 }
                 this.Yeo(!0)
             }, t))

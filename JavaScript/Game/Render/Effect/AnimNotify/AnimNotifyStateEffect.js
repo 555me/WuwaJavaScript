@@ -23,7 +23,7 @@ const puerts_1 = require("puerts"),
     RenderConfig_1 = require("../../Config/RenderConfig");
 class AnimNotifyStateEffectParams {
     constructor(t, e, i, s, f) {
-        this.EffectHandle = t, this.UiEffectAnsContext = e, this.HasSeekTo = i, this.ContinuousSeek = s, this.IsTarget = f
+        this.EffectHandle = t, this.UiEffectAnsContext = e, this.HasSeekTo = i, this.ContinuousSeek = s, this.IsInUi = f
     }
 }
 class AnimNotifyStateEffect extends UE.KuroEffectMakerANS {
@@ -51,18 +51,17 @@ class AnimNotifyStateEffect extends UE.KuroEffectMakerANS {
         this.Init(), this.CheckRealAttach(), Info_1.Info.IsPlayInEditor && (this.LastMeshComp = e);
         const f = e.GetOwner();
         var s = f?.IsA(UE.TsUiSceneRoleActor_C.StaticClass()),
-            r = f?.IsA(UE.TsSkeletalObserver_C.StaticClass());
+            r = f?.IsA(UE.TsSkeletalObserver_C.StaticClass()),
+            h = GlobalData_1.GlobalData.IsUiSceneOpen || (f?.Tags.Contains(RenderConfig_1.RenderConfig.UIName) ?? !1);
         if (s || r) {
             if (this.IsUiModelTagChecked = !1, e.IsComponentTickEnabled()) {
                 const f = e.GetOwner();
                 if (this.UiModelTagsCheck(f)) {
-                    s = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(void 0), r = (s.SkeletalMeshComp = e, s.SourceObject = f, s.CreateFromType = 1, s.AnsSlotName = this.EffectSlotName, UE.KismetMathLibrary.Conv_VectorToVectorDouble(this.Location));
-                    const h = this.EffectDataAssetRef.ToAssetPathName().includes("DA_Fx_Group_UI_Resonant_Donghua") ?? !1;
-                    r = new UiEffectAnsContext_1.UiEffectAnsContext(this.EffectDataAssetRef.ToAssetPathName(), e, this.SocketName, this.Attached, this.AttachLocationOnly, r, this.Rotation, new UE.VectorDouble(this.Scale), this.PlayOnEnd, this.FasterStop, s, (t, e) => {
-                        EffectSystem_1.EffectSystem.IsValid(e) && this.ParamsMap.has(t) && (this.SyncEventTimeToEffectTime && EffectSystem_1.EffectSystem.FreezeHandle(e, !0, !0), this.ParamsMap.get(t).EffectHandle = e, this.ParamsMap.get(t).IsTarget = h)
+                    s = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(void 0), r = (s.SkeletalMeshComp = e, s.SourceObject = f, s.CreateFromType = 1, s.AnsSlotName = this.EffectSlotName, UE.KismetMathLibrary.Conv_VectorToVectorDouble(this.Location)), r = new UiEffectAnsContext_1.UiEffectAnsContext(this.EffectDataAssetRef.ToAssetPathName(), e, this.SocketName, this.Attached, this.AttachLocationOnly, r, this.Rotation, new UE.VectorDouble(this.Scale), this.PlayOnEnd, this.FasterStop, s, (t, e) => {
+                        EffectSystem_1.EffectSystem.IsValid(e) && this.ParamsMap.has(t) && (this.SyncEventTimeToEffectTime && EffectSystem_1.EffectSystem.FreezeHandle(e, !0, !0), this.ParamsMap.get(t).EffectHandle = e)
                     });
                     let t = void 0;
-                    (t = f.Model.CheckGetComponent(6)).AddAns("UiEffectAnsContext", r), this.ParamsMap.set(e, new AnimNotifyStateEffectParams(void 0, r, !1, !1, !1))
+                    (t = f.Model.CheckGetComponent(6)).AddAns("UiEffectAnsContext", r), this.ParamsMap.set(e, new AnimNotifyStateEffectParams(void 0, r, !1, !1, h))
                 } else this.IsUiModelTagChecked = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 97, "AnimNotifyStateEffect：UI模型特效Tag检查失败", ["meshComp", e?.GetName()], ["outer", e.GetOwner()?.GetName()], ["animation", i?.GetName()])
             }
         } else if (!this.PlayOnEnd) {
@@ -74,7 +73,7 @@ class AnimNotifyStateEffect extends UE.KuroEffectMakerANS {
             r = this.SpawnEffectInternal(e, i);
             if (!r) return !1;
             let t = this.SyncEventTimeContinuous;
-            this.SyncEventTimeToEffectTime && (EffectSystem_1.EffectSystem.FreezeHandle(r, !0, !0), e.bEnableUpdateRateOptimizations) && 1 < e.VisibilityBasedAnimTickOption && (t = !0), this.ParamsMap.set(e, new AnimNotifyStateEffectParams(r, void 0, !1, t, !1))
+            this.SyncEventTimeToEffectTime && (EffectSystem_1.EffectSystem.FreezeHandle(r, !0, !0), e.bEnableUpdateRateOptimizations) && 1 < e.VisibilityBasedAnimTickOption && (t = !0), this.ParamsMap.set(e, new AnimNotifyStateEffectParams(r, void 0, !1, t, h))
         }
         return !0
     }
@@ -122,7 +121,7 @@ class AnimNotifyStateEffect extends UE.KuroEffectMakerANS {
         }
         if (this.NotRealAttach && this.SocketName !== AnimNotifyStateEffect.NameNone && (n = EffectSystem_1.EffectSystem.GetTotalPassTime(f), e = EffectSystem_1.EffectSystem.GetEffectActor(f), r = t.D_GetSocketTransform(this.SocketName, 0), (this.AttachLocationOnly || this.AttachLocationTime > n) && (h = UE.KismetMathLibrary.Conv_VectorToVectorDouble(this.Location), e.D_K2_SetActorLocation(r.TransformPosition(h), !1, void 0, !1)), this.AttachRotationTime > n) && e.K2_SetActorRotation(r.TransformRotation(this.Rotation.Quaternion()).Rotator(), !1), this.SyncEventTimeToEffectTime && (s.HasSeekTo && (s.HasSeekTo = !1, EffectSystem_1.EffectSystem.FreezeHandle(f, !1, !0)), EffectSystem_1.EffectSystem.IsHandleFreeze(f)) && EffectSystem_1.EffectSystem.HandleSeekToTime(f, this.CurrentTimeLength, !1, !0) && !s.ContinuousSeek) {
             if (t.bEnableUpdateRateOptimizations && 1 < t.VisibilityBasedAnimTickOption) return s.ContinuousSeek = !0;
-            s.IsTarget ? TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(1, !0, () => {
+            s.IsInUi ? TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(1, !0, () => {
                 EffectSystem_1.EffectSystem.FreezeHandle(f, !1, !0)
             }) : s.HasSeekTo = !0
         }

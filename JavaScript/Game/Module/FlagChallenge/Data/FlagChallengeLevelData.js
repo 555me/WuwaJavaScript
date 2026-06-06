@@ -8,16 +8,16 @@ const MathUtils_1 = require("../../../../Core/Utils/MathUtils"),
     ModelManager_1 = require("../../../Manager/ModelManager");
 class FlagChallengeLevelData {
     constructor(e) {
-        this.Id = void 0, this.LevelConfig = void 0, this.RsC = void 0, this.Gol = 0, this.LsC = 0, this.Id = e, this.LevelConfig = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetLevelConfig(e)
+        this.Id = void 0, this.LevelConfig = void 0, this.kaC = void 0, this.Gol = 0, this.qaC = 0, this.Id = e, this.LevelConfig = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetLevelConfig(e)
     }
     get Index() {
-        return this.RsC
+        return this.kaC
     }
     set Index(e) {
-        this.RsC = e
+        this.kaC = e
     }
     Refresh(e) {
-        this.Gol = MathUtils_1.MathUtils.LongToNumber(e.yzs), this.LsC = e.Y4n
+        this.Gol = MathUtils_1.MathUtils.LongToNumber(e.yzs), this.qaC = e.Y4n
     }
     GetUnlockTime() {
         return this.Gol
@@ -26,7 +26,7 @@ class FlagChallengeLevelData {
         return Math.max(0, this.Gol - TimeUtil_1.TimeUtil.GetServerTimeStamp())
     }
     GetLevelStatus() {
-        return this.LsC
+        return this.qaC
     }
     IsReachUnlockTime() {
         return TimeUtil_1.TimeUtil.GetServerTimeStamp() >= this.GetUnlockTime()

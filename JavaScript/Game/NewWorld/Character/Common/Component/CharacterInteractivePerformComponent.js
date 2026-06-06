@@ -71,7 +71,7 @@ let CharacterInteractivePerformComponent = class CharacterInteractivePerformComp
         "HandInSeat" === e && (EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharHoldingHandsChanged, this.OnCharHoldingHandsChange), EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharActionStateChange, this.OnCharActionStateChange), this.ListenCharActionType = void 0)
     }
     CanResponseForHandInSeat() {
-        return !!this.Entity.GetComponent(31)?.IsSitDown && !!this.Entity.GetComponent(329)?.IsSitDownWithHoldingHands()
+        return !!this.Entity.GetComponent(31)?.IsSitDown && !!this.Entity.GetComponent(330)?.IsSitDownWithHoldingHands()
     }
     AddRequestSignal(t) {
         this.RequestCacheList.set(t.Signal, t), this.TryResponse(t.Signal)
@@ -119,5 +119,5 @@ let CharacterInteractivePerformComponent = class CharacterInteractivePerformComp
         return e && "" !== e && "None" !== e ? e.substring(0, e.lastIndexOf("/", e.lastIndexOf("/") - 1)) + "/BaseAnim/" + t + "." + t : ""
     }
 };
-CharacterInteractivePerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(331)], CharacterInteractivePerformComponent), exports.CharacterInteractivePerformComponent = CharacterInteractivePerformComponent;
+CharacterInteractivePerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(332)], CharacterInteractivePerformComponent), exports.CharacterInteractivePerformComponent = CharacterInteractivePerformComponent;
 //# sourceMappingURL=CharacterInteractivePerformComponent.js.map

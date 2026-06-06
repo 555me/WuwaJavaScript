@@ -6,8 +6,8 @@ const Info_1 = require("../../../Core/Common/Info"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
     UiLayerType_1 = require("./UiLayerType");
 class UiViewInfo {
-    constructor(e, i, t, o, s, a, h, R, n, V, w, r, l, u, c, p, g, y, f, C, S, v, b, M, _, U, W = "") {
-        this.Name = e, this.Type = i, this.Ctor = t, this.ConfigPath = o, this.ConfigPcPath = s, this.BeObstructView = a, this.AudioEvent = h, this.OpenAudioEvent = R, this.LoopAudioEvent = n, this.CloseAudioEvent = V, this.KeepLoopEvent = w, this.TimeDilation = r, this.ShowCursorType = l, this.CanOpenViewByShortcutKey = u, this.IsShortKeysExitView = c, this.SourceType = p, this.LoadAsync = g, this.NeedGc = y, this.IsFullScreen = f, this.SortIndex = C, this.ConfigCommonPopBg = S, this.CommonPopBgKey = v, this.ScenePathInternal = b, this.IsPermanent = M, this.SkipAnimActions = _, this.FunctionCondition = U, this.ScenePointTag = W, this.CF_ = UiLayerType_1.ELayerType.Normal, this.CommonPopBg = 0, this.Path = "", this.PcPath = "", this.CF_ = this.Type, this.CommonPopBg = this.ConfigCommonPopBg, this.Path = this.ConfigPath, this.PcPath = this.ConfigPcPath
+    constructor(e, i, o, t, s, a, h, R, n, V, w, l, r, u, c, p, g, y, f, C, v, S, b, M, _, U, W = "") {
+        this.Name = e, this.Type = i, this.Ctor = o, this.ConfigPath = t, this.ConfigPcPath = s, this.BeObstructView = a, this.AudioEvent = h, this.OpenAudioEvent = R, this.LoopAudioEvent = n, this.CloseAudioEvent = V, this.KeepLoopEvent = w, this.TimeDilation = l, this.ShowCursorType = r, this.CanOpenViewByShortcutKey = u, this.IsShortKeysExitView = c, this.SourceType = p, this.LoadAsync = g, this.NeedGc = y, this.IsFullScreen = f, this.SortIndex = C, this.ConfigCommonPopBg = v, this.CommonPopBgKey = S, this.ScenePathInternal = b, this.IsPermanent = M, this.SkipAnimActions = _, this.FunctionCondition = U, this.ScenePointTag = W, this.CF_ = UiLayerType_1.ELayerType.Normal, this.CommonPopBg = 0, this.Path = "", this.PcPath = "", this.CF_ = this.Type, this.CommonPopBg = this.ConfigCommonPopBg, this.Path = this.ConfigPath, this.PcPath = this.ConfigPcPath
     }
     SetContainerLayerType(e) {
         e ? (this.CF_ = e, this.Type < e && (this.Type = e)) : (e = ConfigManager_1.ConfigManager.UiViewConfig.GetUiShowConfig(this.Name), e = UiLayerType_1.ELayerType[e.Type], this.CF_ = e)
@@ -34,6 +34,7 @@ class UiViewInfo {
     ["PhantomBattleFettersView", "RoleRootView"],
     ["RoleDevRootView", "RoleRootView"],
     ["RoleSkillMergeView", "RoleRootView"],
+    ["RoleDevelopRootView", "RoleRootView"],
     ["WeaponReplaceView", "WeaponRootView"],
     ["WeaponBreachSuccessView", "WeaponRootView"],
     ["WeaponResonanceSuccessView", "WeaponRootView"],

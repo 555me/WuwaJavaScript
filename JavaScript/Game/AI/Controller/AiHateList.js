@@ -11,6 +11,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     IComponent_1 = require("../../../UniverseEditor/Interface/IComponent"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../Common/Event/EventSystem"),
+    Global_1 = require("../../Global"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     CampUtils_1 = require("../../NewWorld/Character/Common/Blueprint/Utils/CampUtils"),
@@ -34,7 +35,7 @@ class HatredItem {
 }
 class AiHateList {
     constructor(t) {
-        this.Bte = t, this.vie = void 0, this.Mie = 0, this.Eie = 0, this.Sie = 0, this.yie = 0, this.Iie = 0, this.Tie = 0, this.Lie = void 0, this.Die = void 0, this.Rie = Vector_1.Vector.Create(), this.Uie = (e, t, i, s, h) => {
+        this.Bte = t, this.vie = void 0, this.Mie = 0, this.Eie = 0, this.Sie = 0, this.yie = 0, this.Iie = 0, this.Tie = 0, this.Lie = void 0, this.Die = void 0, this.RQp = !1, this.iXp = 0, this.Uie = (e, t, i, s, h) => {
             var r = s.DamageData;
             if (0 === r.CalculateType) {
                 r = s.Damage;
@@ -50,15 +51,27 @@ class AiHateList {
                     }
                 }
             }
+        }, this.j8c = t => {
+            this.RQp || t && EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharDamage, this.LQp)
         }, this.xie = (t, e) => {
             var i;
-            e && this.vie && (this.Die?.Valid && this.Die === e && (EventSystem_1.EventSystem.EmitWithTarget(this.Bte.CharAiDesignComp.Entity, EventDefine_1.EEventName.AiHateTargetChanged, t.Id, e.Id), this.Die = t, ControllerHolder_1.ControllerHolder.BlackboardController.SetEntityIdByEntity(this.Bte.CharActorComp.Entity.Id, "HateTarget", t.Id)), void 0 !== (i = this.Aie.get(e?.Id))) && (this.wie(t.Id, i, "ChangeRole"), this.Bie(e.Id, "InActive"))
+            this.RQp && ((i = e ? EntitySystem_1.EntitySystem.Get(e.Id) : void 0) && EventSystem_1.EventSystem.HasWithTarget(i, EventDefine_1.EEventName.CharDamage, this.LQp) && EventSystem_1.EventSystem.RemoveWithTarget(i, EventDefine_1.EEventName.CharDamage, this.LQp), i = EntitySystem_1.EntitySystem.Get(t.Id)) && EventSystem_1.EventSystem.AddWithTarget(i, EventDefine_1.EEventName.CharDamage, this.LQp), e && this.vie && (this.Die?.Valid && this.Die === e && (EventSystem_1.EventSystem.EmitWithTarget(this.Bte.CharAiDesignComp.Entity, EventDefine_1.EEventName.AiHateTargetChanged, t.Id, e.Id), this.Die = t, ControllerHolder_1.ControllerHolder.BlackboardController.SetEntityIdByEntity(this.Bte.CharActorComp.Entity.Id, "HateTarget", t.Id)), void 0 !== (i = this.Aie.get(e?.Id))) && (this.wie(t.Id, i, "ChangeRole"), this.Bie(e.Id, "InActive"))
         }, this.Mjs = (t, e) => {
             this.vie && void 0 !== (e = this.Aie.get(e?.Id)) && this.wie(t.Id, e, "VisionMorphBegin")
         }, this.CMl = (t, e) => {
             this.vie && void 0 !== (e = this.Aie.get(e?.Id)) && this.wie(t.Id, e, "VisionMorphEnd")
         }, this.Aie = new Map, this.bie = new Array, this.qie = new Array, this.Gie = 0, this.Nie = 0, this.Oie = 0, this.kie = 2, this.pr1 = t => {
             t === this.Bte.CharActorComp?.Entity.Id && this.Bie(0, "Dead")
+        }, this.LQp = (t, e, i, s, h) => {
+            if (!(Time_1.Time.WorldTime < this.iXp)) {
+                this.iXp = Time_1.Time.WorldTime + 100;
+                e = e.Id, e = this.Aie.get(e);
+                if (e) {
+                    e.HatredValue += MIN_HATE;
+                    for (var [, r] of this.Aie) r.TauntValue = 0;
+                    e.TauntValue = 100
+                }
+            }
         }
     }
     get AiHate() {
@@ -134,11 +147,11 @@ class AiHateList {
         }
     }
     Vie(t, e) {
-        this.Rie.FromUeVector(this.Bte.CharActorComp.GetInitLocation());
-        var i = this.Bte.CharActorComp.ActorLocationProxy;
-        this.Hie(t, this.Rie, i, e), this.jie(this.Rie, i, e);
-        let s = 0;
-        for (const h of this.bie) this.Bie(h, this.qie[s]), ++s;
+        var i = this.Bte.CharAiDesignComp.HatredInitLocation,
+            s = this.Bte.CharActorComp.ActorLocationProxy;
+        this.Hie(t, i, s, e), this.jie(i, s, e);
+        let h = 0;
+        for (const r of this.bie) this.Bie(r, this.qie[h]), ++h;
         return this.Gie
     }
     Hie(t, e, i, s) {
@@ -262,7 +275,22 @@ class AiHateList {
         }
     }
     OnEntityCampModified(t, e, i) {
-        t.Id === this.Bte.CharAiDesignComp?.Entity.Id ? this.Bie(0, "ChangeCamp") : 2 !== CampUtils_1.CampUtils.GetCampRelationship(this.Bte.CharActorComp.Actor.Camp, i) && (this.Bie(t.Id, "ChangeCamp"), this.Die?.Id === t.Id) && (i = this.Bte.CharActorComp.ScaledHalfHeight, t = this.Vie(0, i), this.Die = t ? ModelManager_1.ModelManager.CreatureModel.GetEntityById(t) : void 0)
+        if (t.Id === this.Bte.CharAiDesignComp?.Entity.Id) {
+            this.bie.length = 0, this.qie.length = 0;
+            for (var [s] of this.Aie) {
+                var h = ControllerHolder_1.ControllerHolder.CharacterController.GetCharacterActorComponentById(s);
+                h?.Valid && 2 !== CampUtils_1.CampUtils.GetCampRelationship(i, h.Actor.Camp) && (this.bie.push(s), this.qie.push("ChangeCamp"))
+            }
+            for (let t = 0; t < this.bie.length; t++) this.Bie(this.bie[t], this.qie[t])
+        } else 2 !== CampUtils_1.CampUtils.GetCampRelationship(this.Bte.CharActorComp.Actor.Camp, i) && (this.Bie(t.Id, "ChangeCamp"), this.Die?.Id === t.Id) && (t = this.Bte.CharActorComp.ScaledHalfHeight, t = this.Vie(0, t), this.Die = t ? ModelManager_1.ModelManager.CreatureModel.GetEntityById(t) : void 0)
+    }
+    BindPlayerDamageEvents() {
+        var t;
+        this.RQp || (this.RQp = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInitRole, this.j8c), (t = Global_1.Global.BaseCharacter) && (t = t.GetEntityNoBlueprint()) && EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharDamage, this.LQp), Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 6, "BindPlayerDamageEvents", ["Actor", this.Bte.CharActorComp?.Actor.GetName()]))
+    }
+    UnBindPlayerDamageEvents() {
+        var t;
+        this.RQp && (this.RQp = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInitRole, this.j8c), (t = Global_1.Global.BaseCharacter) && (t = t.GetEntityNoBlueprint()) && EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CharDamage, this.LQp) && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharDamage, this.LQp), Log_1.Log.CheckInfo()) && Log_1.Log.Info("AI", 6, "UnBindPlayerDamageEvents", ["Actor", this.Bte.CharActorComp?.Actor.GetName()])
     }
 }
 exports.AiHateList = AiHateList;

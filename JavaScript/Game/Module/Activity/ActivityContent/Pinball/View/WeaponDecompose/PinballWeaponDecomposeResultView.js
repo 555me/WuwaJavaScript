@@ -17,11 +17,11 @@ const UE = require("ue"),
     ]);
 class PinballWeaponDecomposeResultView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.OpenParam = void 0, this.wPC = void 0, this.PPC = void 0, this.pFe = () => {
+        super(...arguments), this.OpenParam = void 0, this.UxC = void 0, this.xxC = void 0, this.pFe = () => {
             this.CloseMe()
-        }, this.O9C = e => {
+        }, this.xQC = e => {
             ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(PinballDefine_1.PINBALL_CURRENCY_ITEM_ID)
-        }, this.F9C = e => !1
+        }, this.BQC = e => !1
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -35,18 +35,18 @@ class PinballWeaponDecomposeResultView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = [];
-        this.wPC = new PinballItemView_1.PinballItemView, this.wPC.BindOnExtendToggleClicked(this.O9C), this.wPC.BindOnCanExecuteChangeCallback(this.F9C), e.push(this.wPC.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), this.PPC = new PinballItemView_1.PinballItemView, this.PPC.BindOnExtendToggleClicked(this.F9C), e.push(this.PPC.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), await Promise.all(e)
+        this.UxC = new PinballItemView_1.PinballItemView, this.UxC.BindOnExtendToggleClicked(this.xQC), this.UxC.BindOnCanExecuteChangeCallback(this.BQC), e.push(this.UxC.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), this.xxC = new PinballItemView_1.PinballItemView, this.xxC.BindOnExtendToggleClicked(this.BQC), e.push(this.xxC.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), await Promise.all(e)
     }
     OnBeforeShow() {
-        this.JkC()
+        this.M3C()
     }
-    async JkC() {
+    async M3C() {
         var e = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(this.OpenParam[0].ItemId).QualityId,
             e = (this.GetTexture(3).SetColor(UE.Color.FromHex(qualityColorMap.get(e))), {
                 Type: 2,
                 Item: this.OpenParam
             });
-        await Promise.all([this.wPC?.Apply(e), this.PPC?.Apply(e)])
+        await Promise.all([this.UxC?.Apply(e), this.xxC?.Apply(e)])
     }
 }
 exports.PinballWeaponDecomposeResultView = PinballWeaponDecomposeResultView;

@@ -24,7 +24,7 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
 let CharacterCatapultComponent = CharacterCatapultComponent_1 = class CharacterCatapultComponent extends EntityComponent_1.EntityComponent {
     constructor() {
         super(...arguments), this.Hte = void 0, this.Gce = void 0, this.P$r = -0, this.x$r = void 0, this.LockRotator = !1, this.w$r = !1, this.B$r = t => {
-            t < MathUtils_1.MathUtils.SmallNumber || (this.x$r.GetOffset(this.P$r, t, CharacterCatapultComponent_1.Lz), this.P$r += t, this.Gce.MoveCharacter(CharacterCatapultComponent_1.Lz, t), this.LockRotator && this.Hte?.SetInputRotator(this.x$r.Rotator), this.P$r > this.x$r.TimeLength && (this.Hte?.Actor.KuroSetMovementMode({
+            t < MathUtils_1.MathUtils.SmallNumber || (this.x$r.GetOffset(this.P$r, t, CharacterCatapultComponent_1.Lz), this.P$r += t, this.Gce.MoveCharacter(CharacterCatapultComponent_1.Lz, t), this.LockRotator && this.Hte?.SetInputRotator(this.x$r.GetEndRotator()), this.P$r > this.x$r.TimeLength && (this.Hte?.Actor.KuroSetMovementMode({
                 Mode: 3,
                 Context: "[CharacterCatapultComponent.OnCustomMoveCatapult]"
             }), this.x$r.GetSpeed(this.P$r, CharacterCatapultComponent_1.Lz), this.Gce.SetForceSpeed(CharacterCatapultComponent_1.Lz)))
@@ -52,7 +52,7 @@ let CharacterCatapultComponent = CharacterCatapultComponent_1 = class CharacterC
             Context: "[CharacterCatapultComponent.StartCatapult]"
         });
         var t, e, i = this.Entity.GetComponent(190);
-        i && i.SetLocationAndRotatorWithModelBuffer(this.Hte.ActorLocationProxy.ToUeVector(), this.x$r.Rotator.ToUeRotator(), MODEL_BUFFER_TIME_LENGTH, "Catapult Start"), this.w$r && (t = this.Entity.GetComponent(45).GetSkillMontageInstance(Number(SUPER_CATAPULT_SKILL_ID), 0), i?.MainAnimInstance) && t?.IsValid() && (e = i.MainAnimInstance.Montage_GetPosition(t), e = (t.SequenceLength - e) / this.x$r.RisingTime, i.MainAnimInstance.Montage_SetPlayRate(t, e)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "StartCatapult", ["Actor", this.Hte.Actor.GetName()], ["CatapultUnit", this.x$r], ["IsSuperCatapult", this.w$r])
+        i && i.SetLocationAndRotatorWithModelBuffer(this.Hte.ActorLocationProxy.ToUeVector(), this.x$r.GetEndRotator().ToUeRotator(), MODEL_BUFFER_TIME_LENGTH, "Catapult Start"), this.w$r && (t = this.Entity.GetComponent(45).GetSkillMontageInstance(Number(SUPER_CATAPULT_SKILL_ID), 0), i?.MainAnimInstance) && t?.IsValid() && (e = i.MainAnimInstance.Montage_GetPosition(t), e = (t.SequenceLength - e) / this.x$r.RisingTime, i.MainAnimInstance.Montage_SetPlayRate(t, e)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "StartCatapult", ["Actor", this.Hte.Actor.GetName()], ["CatapultUnit", this.x$r], ["IsSuperCatapult", this.w$r])
     }
 };
 CharacterCatapultComponent.Lz = Vector_1.Vector.Create(), CharacterCatapultComponent = CharacterCatapultComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(37)], CharacterCatapultComponent), exports.CharacterCatapultComponent = CharacterCatapultComponent;

@@ -16,10 +16,10 @@ const UE = require("ue"),
     UiNavigationModeModule_1 = require("./UiNavigationModeModule");
 class TsUiNavigationPanelConfig extends UE.LGUIBehaviour {
     constructor() {
-        super(...arguments), this.ViewName = "", this.Independent = !0, this.IsChildPanel = !1, this.DefaultNavigationActor = void 0, this.DynamicListenerConfigMap = new UE.TMap, this.NormalGroup = void 0, this.BookmarkGroup = void 0, this.ScrollBarGroup = void 0, this.AllowNavigateInKeyBoard = !1, this.FirstFindFromSubPanelWhenFindNone = !1, this.InteractiveTag = "", this.TsScrollBarGroup = void 0, this.ViewHandle = void 0, this.IsInActive = !1, this.PanelHandle = void 0, this.ViewHandleCacheFunctionList = [], this.IncId = 0, this.FindAction = void 0, this.DynamicListenerIndexMap = new Map, this.HotKeyItemSet = void 0, this.CacheHotKeyStateMap = void 0, this.GamepadMouseActor = void 0, this.GamepadMouseItemInternal = void 0
+        super(...arguments), this.ViewName = "", this.Independent = !0, this.IsChildPanel = !1, this.DefaultNavigationActor = void 0, this.DynamicListenerConfigMap = new UE.TMap, this.NormalGroup = void 0, this.BookmarkGroup = void 0, this.ScrollBarGroup = void 0, this.AllowNavigateInKeyBoard = !1, this.FirstFindFromSubPanelWhenFindNone = !1, this.InteractiveTag = "", this.TsScrollBarGroup = void 0, this.ViewHandle = void 0, this.IsInActive = !1, this.PanelHandle = void 0, this.ViewHandleCacheFunctionList = [], this.IncId = 0, this.FindAction = void 0, this.DynamicListenerIndexMap = new Map, this.HotKeyItemSet = void 0, this.CacheHotKeyStateMap = void 0, this.CacheHotKeyComponentCallbackMap = void 0, this.GamepadMouseActor = void 0, this.GamepadMouseItemInternal = void 0
     }
     Constructor() {
-        this.TsScrollBarGroup = void 0, this.ViewHandle = void 0, this.IsInActive = !1, this.PanelHandle = void 0, this.ViewHandleCacheFunctionList = [], this.IncId = 0, this.FindAction = void 0, this.DynamicListenerIndexMap = new Map, this.HotKeyItemSet = void 0, this.CacheHotKeyStateMap = void 0, this.GamepadMouseItemInternal = void 0
+        this.TsScrollBarGroup = void 0, this.ViewHandle = void 0, this.IsInActive = !1, this.PanelHandle = void 0, this.ViewHandleCacheFunctionList = [], this.IncId = 0, this.FindAction = void 0, this.DynamicListenerIndexMap = new Map, this.HotKeyItemSet = void 0, this.CacheHotKeyStateMap = void 0, this.CacheHotKeyComponentCallbackMap = void 0, this.GamepadMouseItemInternal = void 0
     }
     AwakeBP() {
         GlobalData_1.GlobalData.GameInstance && (this.InitDefaultParam(), this.InitDynamicListenerIndexMap(), this.InitPanelHandle())
@@ -198,7 +198,9 @@ class TsUiNavigationPanelConfig extends UE.LGUIBehaviour {
     }
     HandleAsyncHotKeyState(i) {
         for (var [t, s] of this.GetOrCreateCacheHotKeyStateMap())
-            for (const e of i.GetHotKeyComponentArray()) e.SetVisibleMode(t, s), e.RefreshSelfHotKeyState(this.ViewHandle), e.RefreshSelfHotKeyText(this.ViewHandle)
+            for (const e of i.GetHotKeyComponentArray()) e.SetVisibleMode(t, s), e.RefreshSelfHotKeyState(this.ViewHandle), e.RefreshSelfHotKeyText(this.ViewHandle);
+        if (this.CacheHotKeyComponentCallbackMap)
+            for (const o of this.CacheHotKeyComponentCallbackMap.values()) o(i)
     }
     GetOrCreateCacheHotKeyStateMap() {
         return this.CacheHotKeyStateMap || (this.CacheHotKeyStateMap = new Map), this.CacheHotKeyStateMap

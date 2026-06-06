@@ -34,5 +34,18 @@ class UiResourceConfig extends ConfigBase_1.ConfigBase {
                 return o.EnLogo
         }
     }
+    GetThirdPartyLogoTexturePath(e) {
+        let o = "";
+        return Info_1.Info.IsHomeConsolePlatform() ? (o = Info_1.Info.IsPs5Platform() ? "T_PlatformPs" + e.toString() : "T_PlatformXbox" + e.toString(), UiResourceById_1.configUiResourceById.GetConfig(o).Path) : ""
+    }
+    GetThirdPartyTextColor(e) {
+        let o = "ffffffff";
+        var r = Info_1.Info.IsHomeConsolePlatform();
+        return o = r ? 0 === e ? Info_1.Info.IsPs5Platform() ? "0092D4FF" : "379337FF" : Info_1.Info.IsPs5Platform() ? "0049A8FF" : "107C10ff" : o
+    }
+    GetThirdPartySearchColor(e) {
+        let o = "ffffffff";
+        return o = Info_1.Info.IsPs5Platform() ? "1E7EC5FF" : "137E12FF"
+    }
 }(exports.UiResourceConfig = UiResourceConfig).IsPcPlatform = !1, UiResourceConfig.GetResourcePathNormal = e => !Info_1.Info.IsInTouch() && e.PcPath ? e.PcPath : e.Path;
 //# sourceMappingURL=UiResourceConfig.js.map

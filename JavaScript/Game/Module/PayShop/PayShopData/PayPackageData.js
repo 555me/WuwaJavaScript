@@ -21,23 +21,18 @@ class PayPackageData {
             var i = t.rTd[s];
             this.CurrencyDiscountTags.set(s, i)
         }
-        this.DisclaimerText = t.Wzd, this.MFi(), this.vFi.SetGoodsData(this.pql()), this.vFi.SetPayGiftId(this.Id), (this.ShowInSkinShop() || this.ShowInFlySkinShop() || this.ShowInMotorSkinShop()) && this.vFi.GetGoodsData().SetShowAfterSoldOut(!0)
+        this.DisclaimerText = t.Wzd, this.MFi(), this.vFi.SetGoodsData(this.pql()), this.vFi.SetPayGiftId(this.Id), this.ShowInSkinTab() && this.vFi.GetGoodsData().SetShowAfterSoldOut(!0)
     }
     MFi() {
         var t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.ItemId);
         this.he = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Name), 1 < this.ItemCount && (t = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("GoodsName"), t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t), this.he = StringUtils_1.StringUtils.Format(t, this.he, this.ItemCount.toString()))
     }
     ShowInShop() {
-        return 2 !== this.Type && !this.ShowInSkinShop() && !this.ShowInFlySkinShop() && !this.ShowInMotorSkinShop() && 6 !== this.Type && 7 !== this.Type
+        return 2 !== this.Type && !this.ShowInSkinTab() && 6 !== this.Type && 7 !== this.Type
     }
-    ShowInSkinShop() {
-        return this.vFi?.CheckIfRoleSkinGoods() ?? !1
-    }
-    ShowInFlySkinShop() {
-        return this.vFi?.CheckIfFlySkinGoods() ?? !1
-    }
-    ShowInMotorSkinShop() {
-        return this.vFi?.CheckIfMotorSkinGoods() ?? !1
+    ShowInSkinTab() {
+        var t = this.vFi;
+        return !!t && (t.CheckIfRoleSkinGoods() || t.CheckIfFlySkinGoods() || t.CheckIfMotorSkinGoods() || t.CheckIfOrnamentGoods())
     }
     GetName() {
         return this.he

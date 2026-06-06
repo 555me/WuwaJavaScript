@@ -27,8 +27,14 @@ class RoleOrnamentData {
     GetName() {
         return this.GetItemConfig().Name
     }
+    GetTitleName() {
+        return this.GetName()
+    }
     GetTypeDescription() {
         return this.GetItemConfig().TypeDescription
+    }
+    GetSubTitle() {
+        return this.GetOrnamentConfig().ShopPreviewSubTitle
     }
     GetBgDescription() {
         return this.GetItemConfig().BgDescription ?? ""
@@ -48,6 +54,12 @@ class RoleOrnamentData {
     }
     GetPreviewTextureInBuyView() {
         return this.GetOrnamentConfig().PreviewTextureInBuyView
+    }
+    GetPreviewTextureInPayShop() {
+        return this.GetOrnamentConfig().PreviewTextureInPayShop
+    }
+    GetPreviewTextureInPop() {
+        return this.GetOrnamentConfig().PopPreviewTexture
     }
 }
 exports.RoleOrnamentData = RoleOrnamentData;

@@ -18,7 +18,7 @@ const UE = require("ue"),
     ParentStepItem_1 = require("./ParentStepItem");
 class MissionItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.NWC = void 0, this.pct = !1, this.jWC = () => {
+        super(...arguments), this.eZC = void 0, this.pct = !1, this.rZC = () => {
             var e = this.GetItem(11),
                 t = this.GetText(2),
                 n = this.GetSprite(10);
@@ -35,7 +35,7 @@ class MissionItem extends UiPanelBase_1.UiPanelBase {
                 } else Info_1.Info.IsInGamepad() ? (r = this.Nct(InputMappingsDefine_1.actionMappings.玩法放弃, i) ?? i, t.SetText(r)) : (r = ConfigManager_1.ConfigManager.TextConfig.GetTextById("ChallengeAgain_mobile") ?? i, t.SetText(r));
                 t.SetAlpha(1), t.SetUIActive(!0), e.SetUIActive(!0), n.SetUIActive(3 === Info_1.Info.InputControllerMainType), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.玩法放弃, this.bMe), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.玩法放弃, this.bMe)
             }
-        }, this.VWC = () => {
+        }, this.tZC = () => {
             if (!this.pct) {
                 var e = ModelManager_1.ModelManager.InstanceDungeonModel.GetInstanceDungeonInfo();
                 if (e) {
@@ -51,7 +51,7 @@ class MissionItem extends UiPanelBase_1.UiPanelBase {
                 }
             }
         }, this.bMe = (e, t) => {
-            1 === t && this.VWC()
+            1 === t && this.tZC()
         }
     }
     OnRegisterComponent() {
@@ -69,30 +69,30 @@ class MissionItem extends UiPanelBase_1.UiPanelBase {
             [10, UE.UISprite],
             [11, UE.UIItem]
         ], this.BtnBindInfo = [
-            [3, this.VWC]
+            [3, this.tZC]
         ]
     }
     async OnBeforeStartAsync() {
-        this.GetItem(4)?.SetUIActive(!1), this.SetSpriteByPath(ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeMark(9), this.GetSprite(0), !1), this.HWC(), await this.Nfi(), this.jWC()
+        this.GetItem(4)?.SetUIActive(!1), this.SetSpriteByPath(ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeMark(9), this.GetSprite(0), !1), this.iZC(), await this.Nfi(), this.rZC()
     }
     OnAfterShow() {
-        Info_1.Info.IsInTouch() || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.jWC)
+        Info_1.Info.IsInTouch() || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.rZC)
     }
     OnBeforeHide() {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.InputControllerChange, this.jWC) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.jWC)
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.InputControllerChange, this.rZC) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.rZC)
     }
     OnBeforeDestroy() {
         ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.玩法放弃, this.bMe)
     }
     OnTick(e) {
-        this.NWC?.OnTick(e)
+        this.eZC?.OnTick(e)
     }
-    HWC() {
+    iZC() {
         var e = ModelManager_1.ModelManager.SlidingBlocksModel.GameData.ServerData;
         this.GetText(8)?.ShowTextNew(e.MainTitleTextKey ?? "")
     }
     async Nfi() {
-        this.NWC = new ParentStepItem_1.ParentStepItem, await this.NWC.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())
+        this.eZC = new ParentStepItem_1.ParentStepItem, await this.eZC.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())
     }
     Nct(n, i) {
         var e = InputSettingsManager_1.InputSettingsManager.GetCombinationActionBindingByActionName(n);

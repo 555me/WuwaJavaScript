@@ -15,6 +15,7 @@ const CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
     TeleportController_1 = require("../../Teleport/TeleportController"),
     PlotController_1 = require("../PlotController"),
     SequenceController_1 = require("../Sequence/SequenceController"),
+    SequenceMouthAnimUtil_1 = require("../Sequence/SequenceMouthAnimUtil"),
     FlowNetworks_1 = require("./FlowNetworks");
 exports.FINISH_INDEX = -1, exports.INVALID_INDEX = -2;
 class FlowSequence {
@@ -54,26 +55,28 @@ class FlowSequence {
     }
     Start(e) {
         if (this.IsInit && !this.IsPlaying) {
-            this.p$i = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[FlowSequence] 开始"), "LevelA" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel ? ModelManager_1.ModelManager.SequenceModel.Type = 0 : "LevelB" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel && (ModelManager_1.ModelManager.SequenceModel.Type = 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotStartShowTalk, this.v$i), ModelManager_1.ModelManager.PlotModel.CurShowTalk = this.v$i;
+            this.p$i = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[FlowSequence] 开始"), "LevelA" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel ? ModelManager_1.ModelManager.SequenceModel.Type = 0 : "LevelB" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel && (ModelManager_1.ModelManager.SequenceModel.Type = 1), ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EmitPlotStartShowTalk(this.v$i), ModelManager_1.ModelManager.PlotModel.CurShowTalk = this.v$i;
             const i = new Array,
-                t = (this.v$i.TalkFrameEvents?.forEach(e => {
+                o = (this.v$i.TalkFrameEvents?.forEach(e => {
                     var t;
                     i.push(e.FrameEvent), ModelManager_1.ModelManager.SequenceModel.FrameEventsMap.has(e.Position?.TalkItemId) ? (t = ModelManager_1.ModelManager.SequenceModel.FrameEventsMap.get(e.Position.TalkItemId)) && (t.add(e.FrameEvent.EventKey), ModelManager_1.ModelManager.SequenceModel.FrameEventsMap.set(e.Position.TalkItemId, t)) : ((t = new Set).add(e.FrameEvent.EventKey), ModelManager_1.ModelManager.SequenceModel.FrameEventsMap.set(e.Position.TalkItemId, t))
                 }), []);
-            "LevelB" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel && this.v$i.TalkItems?.forEach(e => {
-                e.TidTalk && e.PlayVoice && t.push(e.TidTalk)
+            var t = ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel;
+            "LevelB" !== t && "ControlEntity" !== t || this.v$i.TalkItems?.forEach(e => {
+                e = SequenceMouthAnimUtil_1.SequenceMouthAnimUtil.GetSequenceMouthAnimKey(e);
+                e && !o.includes(e) && o.push(e)
             }), this.nx.IsBackground ? (SequenceController_1.SequenceController.ManualFinish(), SequenceController_1.SequenceController.LoadData({
                 Path: this.v$i.SequenceDataAsset,
                 ResetCamera: this.v$i.ResetCamera,
                 FrameEvents: i
             }, () => {
                 this.Skip()
-            })) : SequenceController_1.SequenceController.Play({
+            })) : (t = "ControlEntity" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel, SequenceController_1.SequenceController.Play({
                 Path: this.v$i.SequenceDataAsset,
                 ResetCamera: this.v$i.ResetCamera,
                 FrameEvents: i,
                 SeqBlendAnim: this.v$i.SeqBlendAnim
-            }, t, this.OnSequenceStop, !0, !0, this.nx.IsWaitRenderData, 1, e)
+            }, o, this.OnSequenceStop, !t, !0, this.nx.IsWaitRenderData, 1, e, t))
         }
     }
     Stop(e = 0) {

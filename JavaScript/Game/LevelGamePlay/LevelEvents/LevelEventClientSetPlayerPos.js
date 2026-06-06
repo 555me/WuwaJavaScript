@@ -42,11 +42,11 @@ class LevelEventClientSetPlayerPos extends LevelGeneralBase_1.LevelEventBase {
                 NeedRequestToServer: !1
             })).finally(this.cpl)) : this.cpl(!1)
         }, this.cpl = (e = !0) => {
-            this.jkC(e), Global_1.Global.BaseCharacter?.IsValid() && this.hpl && ((Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(74))?.SetEnableMovementSync(!0), this.hpl = !1)
+            this._3C(e), Global_1.Global.BaseCharacter?.IsValid() && this.hpl && ((Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(74))?.SetEnableMovementSync(!0), this.hpl = !1)
         }
     }
     ExecuteNew(e, t) {
-        this.OPt = e, this.OPt && this.OPt.TelePortConfig.Type === IAction_1.EClientTeleportType.RelativeEntityPos && t instanceof LevelGeneralContextDefine_1.TriggerContext && Global_1.Global.BaseCharacter?.IsValid() ? ModelManager_1.ModelManager.TeleportModel.IsTeleport ? (Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 79, "当前正处于传送过程中，无法进行客户端先行传送", ["TriggerId", t.TriggerEntityId], ["ActionId", this.ActionIndex]), this.FinishExecute(!1)) : (this.$kC(), TimerSystem_1.GameplayTimerSystem.Delay(() => {
+        this.OPt = e, this.OPt && this.OPt.TelePortConfig.Type === IAction_1.EClientTeleportType.RelativeEntityPos && t instanceof LevelGeneralContextDefine_1.TriggerContext && Global_1.Global.BaseCharacter?.IsValid() ? ModelManager_1.ModelManager.TeleportModel.IsTeleport ? (Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 79, "当前正处于传送过程中，无法进行客户端先行传送", ["TriggerId", t.TriggerEntityId], ["ActionId", this.ActionIndex]), this.FinishExecute(!1)) : (this.u3C(), TimerSystem_1.GameplayTimerSystem.Delay(() => {
             this._pl(t)
         }, MOTION_BLUR_DELAY_PROCESS_TIME)) : this.FinishExecute(!1)
     }
@@ -61,10 +61,10 @@ class LevelEventClientSetPlayerPos extends LevelGeneralBase_1.LevelEventBase {
             e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "客户端传送请求失败", ["TriggerId", i], ["ActionId", this.ActionIndex], ["Location", t], ["Rotation", r])
         }), !0
     }
-    $kC() {
+    u3C() {
         this.yJi = UE.KismetSystemLibrary.GetConsoleVariableFloatValue("r.MotionBlur.Amount"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.InvalidSeveralFrameOcculusion 30"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.Amount 0")
     }
-    jkC(e) {
+    _3C(e) {
         !this.yJi || UE.KismetSystemLibrary.GetConsoleVariableFloatValue("r.MotionBlur.Amount") ? this.FinishExecute(e) : TimerSystem_1.GameplayTimerSystem.Delay(() => {
             UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.Amount " + this.yJi), this.FinishExecute(e)
         }, MOTION_BLUR_DELAY_PROCESS_TIME)

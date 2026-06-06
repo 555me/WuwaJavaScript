@@ -8,7 +8,7 @@ const UE = require("ue"),
     NpcPerformBaseState_1 = require("./NpcPerformBaseState");
 class NpcPerformRideVehicleState extends NpcPerformBaseState_1.NpcPerformBaseState {
     constructor() {
-        super(...arguments), this._Ul = new Map, this.uUl = !1, this.uKl = !1, this.dKl = !1, this.Qer = void 0, this.mKl = (t, e) => {
+        super(...arguments), this._Ul = new Map, this.uUl = !1, this.uKl = !1, this.dKl = !1, this.Qer = void 0, this.T2p = void 0, this.R2p = void 0, this.mKl = (t, i) => {
             this.uUl = !1, this.dKl = !1, this.Qer = void 0
         }, this.OnLoopMontageEndForTurning = () => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[NpcPerformRideVehicleState.OnLoopMontageEndForTurning][交互转身] Montage播放完毕", ["PbDataID", this.ConfigId]), this.AnimComp?.MainAnimInstance?.OnAllMontageInstancesEnded.Remove(this.OnLoopMontageEndForTurning), 9 !== this.Owner.Entity.GetComponent(202)?.GetCurrentState() && this.TurnActionController.TurnToInteractTarget()
@@ -16,28 +16,25 @@ class NpcPerformRideVehicleState extends NpcPerformBaseState_1.NpcPerformBaseSta
     }
     OnCreate(t) {
         if (super.OnCreate(t), t?.ShowOnRideInVehicle?.length)
-            for (const e of t.ShowOnRideInVehicle) this._Ul.set(e.Type, e.Montage)
+            for (const i of t.ShowOnRideInVehicle) this._Ul.set(i.Type, i.Montage)
     }
     OnEnter(t) {
-        this.PerformComp?.IsBaseRoleNpc || this.CKl()
+        var i = this.Owner?.Entity?.GetComponent(245);
+        i?.VehicleType && (this.T2p = i.VehicleType, this.R2p = this._Ul.get(i.VehicleType), this.R2p ? this.L2p(this.R2p) : this.PerformComp?.IsBaseRoleNpc || Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 50, "获取NPC乘坐载具Montage失败", ["PbDataId", this.ConfigId], ["VehicleType", i.VehicleType]))
     }
     OnExit(t) {
-        9 === t || this.PerformComp?.IsBaseRoleNpc || this.vtr()
+        this.T2p = void 0, this.R2p = void 0, 9 !== t && this.vtr()
     }
     OnUpdate(t) {
-        this.PerformComp?.IsBaseRoleNpc || this.PerformComp?.IsInPlot || this.InteractRequestWaiting || this.TurnActionController.NeedTurn || this.CKl()
+        !this.R2p || this.PerformComp?.IsInPlot || this.InteractRequestWaiting || this.TurnActionController.NeedTurn || this.L2p(this.R2p)
     }
-    CKl() {
-        if (!this.uKl && !this.uUl) {
-            const e = this.Owner?.Entity?.GetComponent(245);
-            var t;
-            e?.VehicleType && ((t = this._Ul.get(e.VehicleType)) ? (this.uKl = !0, ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.AnimMontage, t => {
-                this.uKl = !1, t?.IsValid() && e.IsOnVehicle && 8 === this.PerformComp?.GetCurrentState() && (this.PlayMontage({
-                    MontageAsset: t,
-                    OnEndCallback: this.mKl
-                }), this.uUl = !0, this.Qer = t)
-            })) : Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 50, "获取NPC乘坐载具Montage失败", ["PbDataId", this.ConfigId], ["VehicleType", e.VehicleType]))
-        }
+    L2p(t) {
+        return !this.uKl && !this.uUl && (this.uKl = !0, ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.AnimMontage, t => {
+            this.uKl = !1, t?.IsValid() && this.T2p && 8 === this.PerformComp?.GetCurrentState() && (this.PlayMontage({
+                MontageAsset: t,
+                OnEndCallback: this.mKl
+            }), this.uUl = !0, this.Qer = t)
+        }), !0)
     }
     vtr(t = 0) {
         !this.uUl && !this.uUl || this.dKl || (this.dKl = !0, this.StopMontage({
@@ -53,9 +50,9 @@ class NpcPerformRideVehicleState extends NpcPerformBaseState_1.NpcPerformBaseSta
     OnPlayerInteractTurnActionEnd() {
         var t = this.Owner.Entity.GetComponent(49);
         t.MainAnimInstance.IsAnyMontagePlaying() && this.TurnActionController.NeedTurn && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[NpcPerformRideVehicleState.OnPlayerInteractTurnActionEnd][结束交互转身] 停止播放Montage", ["PbDataID", this.ConfigId], ["CurrentMontage", t?.MainAnimInstance?.GetCurrentActiveMontage()?.GetName()]), this.Utr());
-        const e = this.Owner.Entity.GetComponent(245);
-        e?.GetSeatTransform(this.TmpTrans) && (this.TmpTrans.GetRotation().GetForwardVector(this.TmpVector), this.TurnActionController.UpdateDefaultDirect(this.TmpVector), this.TurnActionController.OnTurnToDefaultForwardEndHandle = () => {
-            this?.Owner?.Valid && (this.TurnActionController.NeedTurn = !1, e?.AttachAndSetPassengerTransform(), (this.Owner?.Entity?.GetComponent(220))?.RemoveTag(170413930))
+        const i = this.Owner.Entity.GetComponent(245);
+        i?.GetSeatTransform(this.TmpTrans) && (this.TmpTrans.GetRotation().GetForwardVector(this.TmpVector), this.TurnActionController.UpdateDefaultDirect(this.TmpVector), this.TurnActionController.OnTurnToDefaultForwardEndHandle = () => {
+            this?.Owner?.Valid && (this.TurnActionController.NeedTurn = !1, i?.AttachAndSetPassengerTransform(), (this.Owner?.Entity?.GetComponent(220))?.RemoveTag(170413930))
         }, this.TurnActionController.TurnToDefaultForward(), this.InteractRequestWaiting = !1)
     }
     Utr() {

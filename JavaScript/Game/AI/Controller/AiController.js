@@ -74,7 +74,7 @@ class AiController {
         this.CharActorComp?.Valid ? (ConfigManager_1.ConfigManager.AiConfig.LoadAiConfig(this, t, i), this.cY && (this.AiHateList.UnBindEvents(), this.AiHateList.BindEvents()), this.AiTaunt.Reset(this.AiHateList)) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "Can't load ai config without binding a Character.")
     }
     Clear() {
-        AiModelController_1.AiModelController.RemoveAiFromTeam(this), this.AiTaunt.Clear(), this.AiPerceptionEvents.Clear(!0), this.AiHateList.Clear(), this.AiPerception && (this.AiPerception.Clear(), this.AiPerception = void 0), this.AiConditionEvents.Clear(), this.AiAlert.Clear(), this.AiLevelVarEvents.Clear(), this.AiCoolDownEvents.clear(), ModelManager_1.ModelManager.AiModel.RemoveActiveAiController(this), ModelManager_1.ModelManager.AiModel.RemoveObject(this), this.AiPatrol.Clear(), this.AiTeam = void 0, this.CharAiDesignComp = void 0, this.CharActorComp = void 0, this.CharSkillComp = void 0, this.AiSkill = void 0, this.AiWanderInfos = void 0, this.AiBase = void 0, this.AiFlee = void 0, this.NpcDecision && (this.NpcDecision.Destroy(), this.NpcDecision = void 0), this.cY = !1
+        AiModelController_1.AiModelController.RemoveAiFromTeam(this), this.AiTaunt.Clear(), this.AiPerceptionEvents.Clear(!0), this.AiHateList.UnBindPlayerDamageEvents(), this.AiHateList.Clear(), this.AiPerception && (this.AiPerception.Clear(), this.AiPerception = void 0), this.AiConditionEvents.Clear(), this.AiAlert.Clear(), this.AiLevelVarEvents.Clear(), this.AiCoolDownEvents.clear(), ModelManager_1.ModelManager.AiModel.RemoveActiveAiController(this), ModelManager_1.ModelManager.AiModel.RemoveObject(this), this.AiPatrol.Clear(), this.AiTeam = void 0, this.CharAiDesignComp = void 0, this.CharActorComp = void 0, this.CharSkillComp = void 0, this.AiSkill = void 0, this.AiWanderInfos = void 0, this.AiBase = void 0, this.AiFlee = void 0, this.NpcDecision && (this.NpcDecision.Destroy(), this.NpcDecision = void 0), this.cY = !1
     }
     SetEnable(t) {
         this.cY !== t && ((this.cY = t) ? (this.AiHateList.BindEvents(), this.AiTaunt.Reset(this.AiHateList), AiModelController_1.AiModelController.AddAiToTeam(this, this.GetTeamLevelId())) : (this.AiPerception?.Clear(!1), this.AiTaunt.Clear(), this.AiHateList.Clear(!1), this.AiPerceptionEvents.Clear(), AiModelController_1.AiModelController.RemoveAiFromTeam(this)), this.mie = 0)
@@ -123,7 +123,7 @@ class AiController {
         this.AiCoolDownList.set(t, [e ?? 0, !0]), ModelManager_1.ModelManager.GameModeModel.IsMulti && ((o = (i = Protocol_1.Aki.Protocol.Ai).Ie_.create()).H4n = [i.iNs.create({
             j4n: t,
             W4n: !0
-        })], CombatMessage_1.CombatNet.Send(26753, this.CharAiDesignComp.Entity, o)), void 0 !== e && s && s.IsValid() && s.Callback.Broadcast(!0)
+        })], CombatMessage_1.CombatNet.Send(28235, this.CharAiDesignComp.Entity, o)), void 0 !== e && s && s.IsValid() && s.Callback.Broadcast(!0)
     }
     GetCoolDownReady(t) {
         return this.GetCoolDownRemainTime(t) <= 0
@@ -141,7 +141,7 @@ class AiController {
         })], e.H4n = [s.iNs.create({
             j4n: t,
             W4n: !1
-        })], CombatMessage_1.CombatNet.Send(26753, this.CharAiDesignComp.Entity, e)))
+        })], CombatMessage_1.CombatNet.Send(28235, this.CharAiDesignComp.Entity, e)))
     }
     InitCooldownTimer(t, i) {
         var o = ModelManager_1.ModelManager.GameModeModel.IsMulti ? Time_1.Time.ServerTimeStamp : Time_1.Time.WorldTime;
@@ -176,7 +176,7 @@ class AiController {
     AiControlSwitchRequest(t, i) {
         var o = Protocol_1.Aki.Protocol.Ai.zXn.create();
         const e = t.GetComponent(0).GetCreatureDataId();
-        o.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(18970, o, t => {
+        o.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(17770, o, t => {
             t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 14, "AiControlSwitchRequest返回错误", ["EntityId", e], ["ErrorCode", t.Q4n]), i.ResetSwitchControlState())
         })
     }

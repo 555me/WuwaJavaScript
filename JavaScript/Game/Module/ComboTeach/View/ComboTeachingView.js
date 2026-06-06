@@ -36,9 +36,9 @@ class ComboTeachingView extends UiTickViewBase_1.UiTickViewBase {
             i && i.OnHold(e, t)
         }, this.OnNodeEnd = (e, t) => {
             if (ModelManager_1.ModelManager.ComboTeachingModel.IsEmit = !0, t) {
-                if (ModelManager_1.ModelManager.ComboTeachingModel.CurrentNodeIndex = ModelManager_1.ModelManager.ComboTeachingModel.CurrentNodeIndex + 1, !(this.NodeList.length > ModelManager_1.ModelManager.ComboTeachingModel.CurrentNodeIndex)) return 0 < this.sV1 ? 0 === ConfigManager_1.ConfigManager.ComboTeachingConfig.GetComboTeachingConfig(this.sV1).KeyID.length ? void TimerSystem_1.TimerSystem.Delay(() => {
+                if (ModelManager_1.ModelManager.ComboTeachingModel.CurrentNodeIndex = ModelManager_1.ModelManager.ComboTeachingModel.CurrentNodeIndex + 1, !(this.NodeList.length > ModelManager_1.ModelManager.ComboTeachingModel.CurrentNodeIndex)) return 0 < this.sV1 ? (this.UiViewSequence.CloseSequenceName = "Close01", 0 === ConfigManager_1.ConfigManager.ComboTeachingConfig.GetComboTeachingConfig(this.sV1).KeyID.length ? void TimerSystem_1.TimerSystem.Delay(() => {
                     this.aV1()
-                }, 200) : void this.aV1() : void(this.$It || (this.$It = !0, ModelManager_1.ModelManager.ComboTeachingModel.ResetComboConfig(), TimerSystem_1.TimerSystem.Delay(() => {
+                }, 200) : void this.aV1()) : void(this.$It || (this.$It = !0, ModelManager_1.ModelManager.ComboTeachingModel.ResetComboConfig(), TimerSystem_1.TimerSystem.Delay(() => {
                     this.ELo.Clear();
                     var e = ConfigManager_1.ConfigManager.GenericPromptConfig.GetPromptInfoByRawId(SHOW_TIP_ID),
                         t = ConfigManager_1.ConfigManager.GenericPromptConfig.GetPromptMainTextObjByRawId(SHOW_TIP_ID);
@@ -94,7 +94,9 @@ class ComboTeachingView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     OnStart() {
-        ModelManager_1.ModelManager.ComboTeachingModel.IsClose = !1, this.hV1(), this.RefreshComboList(this.OpenParam), this.InitComboInputHandler()
+        ModelManager_1.ModelManager.ComboTeachingModel.IsClose = !1;
+        var e = ModelManager_1.ModelManager.ComboTeachingModel.InitStart;
+        this.UiViewSequence.StartSequenceName = e ? "Start" : "Start01", this.hV1(), this.RefreshComboList(this.OpenParam), this.InitComboInputHandler()
     }
     OnBeforeShow() {
         this.OnSelectedUpdate()

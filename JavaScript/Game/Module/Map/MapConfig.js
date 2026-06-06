@@ -49,7 +49,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     ConfigManager_1 = require("../../Manager/ConfigManager");
 class MapConfig extends ConfigBase_1.ConfigBase {
     constructor() {
-        super(...arguments), this.Yt1 = new Map, this.pDi = void 0, this.vDi = void 0, this.aVa = void 0, this.vSl = void 0, this.MSl = void 0, this.rO_ = void 0, this.vYa = void 0, this.MYa = void 0, this.dfc = [], this.mlh = new Map, this.Qy1 = new Map, this.o41 = new Map, this.n41 = [], this.wyC = new Set
+        super(...arguments), this.Yt1 = new Map, this.pDi = void 0, this.vDi = void 0, this.aVa = void 0, this.vSl = void 0, this.MSl = void 0, this.rO_ = void 0, this.vYa = void 0, this.MYa = void 0, this.dfc = [], this.mlh = new Map, this.Qy1 = new Map, this.o41 = new Map, this.n41 = [], this.fIC = new Set
     }
     OnInit() {
         this.pDi = new Map, this.vDi = new Map;
@@ -79,10 +79,10 @@ class MapConfig extends ConfigBase_1.ConfigBase {
             this.MSl = new Map;
             for (const n of e) this.MSl.set(n.MarkId, n)
         }
-        return this.SYa(), this.zt1(), this.Ky1(), this.s41(), this.PyC(), !0
+        return this.SYa(), this.zt1(), this.Ky1(), this.s41(), this.CIC(), !0
     }
     OnClear() {
-        return this.pDi?.clear(), this.vDi?.clear(), this.aVa?.clear(), this.vSl?.clear(), this.MSl?.clear(), this.WorldMapNavigateAreaMap?.clear(), this.WorldMapNavigateCountryMap?.clear(), this.rO_?.clear(), this.mlh.clear(), this.Yt1?.clear(), this.pDi = void 0, this.vDi = void 0, this.Qy1.clear(), this.o41.clear(), this.n41.length = 0, this.wyC.clear(), !0
+        return this.pDi?.clear(), this.vDi?.clear(), this.aVa?.clear(), this.vSl?.clear(), this.MSl?.clear(), this.WorldMapNavigateAreaMap?.clear(), this.WorldMapNavigateCountryMap?.clear(), this.rO_?.clear(), this.mlh.clear(), this.Yt1?.clear(), this.pDi = void 0, this.vDi = void 0, this.Qy1.clear(), this.o41.clear(), this.n41.length = 0, this.fIC.clear(), !0
     }
     SYa() {
         this.vYa = new Map, this.MYa = new Map;
@@ -110,8 +110,8 @@ class MapConfig extends ConfigBase_1.ConfigBase {
         if (e)
             for (const r of e) this.o41.set(r.Id, r), this.n41.push(r)
     }
-    PyC() {
-        for (const e of InstEntityTeleporterAll_1.configInstEntityTeleporterAll.GetConfigList() ?? []) this.wyC.add(e.Id)
+    CIC() {
+        for (const e of InstEntityTeleporterAll_1.configInstEntityTeleporterAll.GetConfigList() ?? []) this.fIC.add(e.Id)
     }
     yYa(e) {
         e.forEach(e => {
@@ -199,7 +199,7 @@ class MapConfig extends ConfigBase_1.ConfigBase {
         return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 86, "找不到InstEntityTeleporter表的配置,EntityId = ", ["InstEntityTeleportId", e]), r
     }
     GetIsInstanceTeleporterExist(e) {
-        return this.wyC.has(e)
+        return this.fIC.has(e)
     }
     GetTemporaryTeleportMarkConfigById(e) {
         var r = TemporaryTeleportMarkByMarkId_1.configTemporaryTeleportMarkByMarkId.GetConfig(e);

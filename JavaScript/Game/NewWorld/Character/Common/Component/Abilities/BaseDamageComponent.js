@@ -35,7 +35,6 @@ const Stats_1 = require("../../../../../../Core/Common/Stats"),
     ExtraEffectBaseTypes_1 = require("./ExtraEffect/ExtraEffectBaseTypes"),
     ExtraEffectDamageAccumulation_1 = require("./ExtraEffect/ExtraEffectDamageAccumulation"),
     ExtraEffectDamageModifier_1 = require("./ExtraEffect/ExtraEffectDamageModifier"),
-    ExtraEffectDamageShare_1 = require("./ExtraEffect/ExtraEffectDamageShare"),
     ExtraEffectDamageTransferRecipients_1 = require("./ExtraEffect/ExtraEffectDamageTransferRecipients"),
     ExtraEffectMisc_1 = require("./ExtraEffect/ExtraEffectMisc"),
     ExtraEffectSnapModifier_1 = require("./ExtraEffect/ExtraEffectSnapModifier");
@@ -89,7 +88,7 @@ let BaseDamageComponent = BaseDamageComponent_1 = class BaseDamageComponent exte
             }, ExpressionTreeController_1.ExpressionTreeController.DoDamageExpression(m, o, t.Attacker), m.DamageResult;
             var i, s, n, m = EntitySystem_1.EntitySystem.Get(e),
                 e = m.GetBulletInfo();
-            0 === o.CalculateType && this.TagComponent.HasAnyTag([1940180710]) || (BaseDamageComponent_1.nqr.Start(), (i = new ExtraEffectBaseTypes_1.RequirementPayload).BulletId = BigInt(e.BulletRowName), i.BulletMessageId = a, i.SkillId = Number(e.BulletInitParams.SkillId), i.SkillMessageId = e.BulletInitParams.SkillContextId, i.SkillDamageCount = ModelManager_1.ModelManager.CombatMessageModel?.AddSkillDamageCount(e.BulletInitParams.SkillContextId), i.BulletDamageCount = ModelManager_1.ModelManager.CombatMessageModel?.AddBulletDamageCount(e.ContextId), i.BulletTags = e.Tags ?? [], i.BattleFlags = e.BulletInitParams.BattleContext?.BattleFlags ?? [], i.PartId = t.PartId, 0 <= i.PartId && (i.PartTag = this.Entity.GetComponent(76).GetPartByIndex(i.PartId).PartTag?.TagId), i.CounterType = t.CounterType, n = t.Attacker.CheckGetComponent(21), s = t.Attacker.CheckGetComponent(225), n ? (n = {
+            0 === o.CalculateType && this.TagComponent.HasAnyTag([1940180710]) || (BaseDamageComponent_1.nqr.Start(), (i = new ExtraEffectBaseTypes_1.RequirementPayload).BulletId = BigInt(e.BulletRowName), i.BulletMessageId = a, i.SkillId = Number(e.BulletInitParams.SkillId), i.SkillMessageId = e.BulletInitParams.SkillContextId, i.SkillDamageCount = ModelManager_1.ModelManager.CombatMessageModel?.AddSkillDamageCount(e.BulletInitParams.SkillContextId), i.SkillDamageCountByVictim = ModelManager_1.ModelManager.CombatMessageModel?.AddSkillDamageCountByVictim(e.BulletInitParams.SkillContextId, MathUtils_1.MathUtils.LongToNumber(this.Entity.Id)), i.BulletDamageCount = ModelManager_1.ModelManager.CombatMessageModel?.AddBulletDamageCount(e.ContextId), i.BulletTags = e.Tags ?? [], i.BattleFlags = e.BulletInitParams.BattleContext?.BattleFlags ?? [], i.PartId = t.PartId, 0 <= i.PartId && (i.PartTag = this.Entity.GetComponent(76).GetPartByIndex(i.PartId).PartTag?.TagId), i.CounterType = t.CounterType, n = t.Attacker.CheckGetComponent(21), s = t.Attacker.CheckGetComponent(225), n ? (n = {
                 ...t,
                 DamageData: o,
                 Attacker: n,
@@ -123,7 +122,7 @@ let BaseDamageComponent = BaseDamageComponent_1 = class BaseDamageComponent exte
         if (0 === a.CalculateType && this.TagComponent.HasAnyTag([1940180710])) return 0;
         BaseDamageComponent_1.nqr.Start();
         var i = new ExtraEffectBaseTypes_1.RequirementPayload,
-            o = (i.BulletMessageId = r, i.SkillId = t.SkillId, i.SkillMessageId = t.SkillMessageId, i.SkillDamageCount = ModelManager_1.ModelManager.CombatMessageModel?.AddSkillDamageCount(i.SkillMessageId), i.BulletDamageCount = ModelManager_1.ModelManager.CombatMessageModel?.AddBulletDamageCount(r), i.PartId = e.PartId, 0 <= i.PartId && (i.PartTag = this.Entity.GetComponent(76).GetPartByIndex(i.PartId).PartTag?.TagId), i.CounterType = e.CounterType, e.Attacker.CheckGetComponent(21)),
+            o = (i.BulletMessageId = r, i.SkillId = t.SkillId, i.SkillMessageId = t.SkillMessageId, i.SkillDamageCount = ModelManager_1.ModelManager.CombatMessageModel?.AddSkillDamageCount(i.SkillMessageId), i.SkillDamageCountByVictim = ModelManager_1.ModelManager.CombatMessageModel?.AddSkillDamageCountByVictim(i.SkillMessageId, MathUtils_1.MathUtils.LongToNumber(this.Entity.Id)), i.BulletDamageCount = ModelManager_1.ModelManager.CombatMessageModel?.AddBulletDamageCount(r), i.PartId = e.PartId, 0 <= i.PartId && (i.PartTag = this.Entity.GetComponent(76).GetPartByIndex(i.PartId).PartTag?.TagId), i.CounterType = e.CounterType, e.Attacker.CheckGetComponent(21)),
             t = e.Attacker.CheckGetComponent(225);
         return o ? (o = {
             ...e,
@@ -139,17 +138,17 @@ let BaseDamageComponent = BaseDamageComponent_1 = class BaseDamageComponent exte
         }, BaseDamageComponent_1.nqr.Stop(), BaseDamageComponent_1.sqr.Start(), this.aqr(o), BaseDamageComponent_1.sqr.Stop(), BaseDamageComponent_1.hqr.Start(), t = this.ProcessDamage(i, o), BaseDamageComponent_1.hqr.Stop(), t) : (CombatLog_1.CombatLog.Error("Damage", this.Entity, "伤害结算无合法施加者", ["damageId", a.Id], ["attacker id", e.Attacker?.Id]), BaseDamageComponent_1.nqr.Stop(), 0)
     }
     ExecuteBuffDamage(e, t, a) {
-        var o, r, i, s = ModelManager_1.ModelManager.DamageModel?.GetDamageConfigById(Number(e.DamageDataId));
-        s && (s.Condition ? ExpressionTreeController_1.ExpressionTreeController.DoDamageExpression({
+        var o, r, i = ModelManager_1.ModelManager.DamageModel?.GetDamageConfigById(Number(e.DamageDataId));
+        i && (i.Condition ? ExpressionTreeController_1.ExpressionTreeController.DoDamageExpression({
             ContextType: 1,
             DamageParam: e,
             Payload: t,
             ContextId: a,
             Victim: this
-        }, s, e.Attacker) : (e.Attacker = e.Attacker?.GetComponent(63)?.GetAttributeHolder() ?? e.Attacker, (o = new ExtraEffectBaseTypes_1.RequirementPayload).PartialAssign(t), i = e.Attacker.CheckGetComponent(21), r = e.Attacker.CheckGetComponent(225), i ? (i = {
+        }, i, e.Attacker) : (e.Attacker = e.Attacker?.GetComponent(63)?.GetAttributeHolder() ?? e.Attacker, (o = new ExtraEffectBaseTypes_1.RequirementPayload).PartialAssign(t), t = e.Attacker.CheckGetComponent(21), r = e.Attacker.CheckGetComponent(225), t ? (t = {
             ...e,
-            DamageData: s,
-            Attacker: i,
+            DamageData: i,
+            Attacker: t,
             DirectTarget: this.Entity,
             SourceType: Protocol_1.Aki.Protocol.XAs.Proto_FromEffect,
             IsAddEnergy: !1,
@@ -159,11 +158,11 @@ let BaseDamageComponent = BaseDamageComponent_1 = class BaseDamageComponent exte
             PartId: -1,
             ExtraRate: 1,
             Accumulation: 0,
-            Element: ExtraEffectSnapModifier_1.ModifyDamageElement.ApplyEffects(r, s.Id) ?? s.Element,
+            Element: ExtraEffectSnapModifier_1.ModifyDamageElement.ApplyEffects(r, i.Id) ?? i.Element,
             RandomSeed: ModelManager_1.ModelManager.PlayerInfoModel.GetRandomSeed(),
             ContextId: a,
             SkillContextId: void 0
-        }, this.aqr(i), this?.ProcessDamage(o, i), ExtraEffectDamageShare_1.DamageShare.ApplyBuffShare(this.Entity, s, e, t, a)) : CombatLog_1.CombatLog.Error("Damage", this.Entity, "伤害结算无合法施加者", ["damageId", s.Id], ["attacker id", e.Attacker?.Id])))
+        }, this.aqr(t), this?.ProcessDamage(o, t)) : CombatLog_1.CombatLog.Error("Damage", this.Entity, "伤害结算无合法施加者", ["damageId", i.Id], ["attacker id", e.Attacker?.Id])))
     }
     ExecuteBuffShareDamage(e, t, a, o) {
         var r, i, s = ModelManager_1.ModelManager.DamageModel?.GetDamageConfigById(Number(e.DamageDataId));
@@ -224,7 +223,7 @@ let BaseDamageComponent = BaseDamageComponent_1 = class BaseDamageComponent exte
             IsCounterAttack: !1,
             IsCritical: e.sAs,
             IsTargetKilled: e.aAs,
-            KillerEntityId: MathUtils_1.MathUtils.LongToNumber(e.Lcp),
+            KillerEntityId: MathUtils_1.MathUtils.LongToNumber(e.ybp),
             IsBlocked: !1,
             SourceType: a.Vjn ?? Protocol_1.Aki.Protocol.XAs.Proto_FromEffect,
             IsImmune: e.lAs === Protocol_1.Aki.Protocol.G4s.Proto_EDamageImmune_BuffEffectElement,
@@ -235,11 +234,11 @@ let BaseDamageComponent = BaseDamageComponent_1 = class BaseDamageComponent exte
         }, t), this.dqr(o, s, t)) : CombatLog_1.CombatLog.Error("Damage", this.Entity, "收到服务端伤害广播时找不到合法的攻击者或有效伤害配置", ["攻击方", e.kjn], ["受击方", e.TVn], ["结算id", r])
     }
     _qr(e, t) {
-        var a, o, r = (e.Ybr?.GetAttributeHolder() ?? e.Entity).CheckGetComponent(186).TakeSnapshot(),
-            i = (this.Ybr?.GetAttributeHolderExceptVisionSummon() ?? this.Entity).CheckGetComponent(186).TakeSnapshot() ?? this.AttributeComponent.TakeSnapshot(),
+        var a, o, r = (e.Ybr?.GetAttributeHolder() ?? e.Entity).CheckGetComponent(185).TakeSnapshot(),
+            i = (this.Ybr?.GetAttributeHolderExceptVisionSummon() ?? this.Entity).CheckGetComponent(185).TakeSnapshot() ?? this.AttributeComponent.TakeSnapshot(),
             t = ExtraEffectDamageTransferRecipients_1.DamageTransferRecipients.ApplyEffects(t.DirectTarget),
             s = [];
-        for (const n of t) n?.Valid && !n.GetComponent(17)?.IsDead() && (a = n.GetComponent(21), o = n.GetComponent(186), a) && o && s.push({
+        for (const n of t) n?.Valid && !n.GetComponent(17)?.IsDead() && (a = n.GetComponent(21), o = n.GetComponent(185), a) && o && s.push({
             TransferTarget: a,
             ToughRecoverDelayTime: o.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_ToughRecoverDelayTime),
             WeakTime: o.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_WeakTime)
@@ -271,7 +270,7 @@ let BaseDamageComponent = BaseDamageComponent_1 = class BaseDamageComponent exte
                 r5n: o.SkillId,
                 ptc: a.SkillContextId ? MathUtils_1.MathUtils.BigIntToLong(a.SkillContextId) : void 0
             }, n.lHn = ModelManager_1.ModelManager.PlayerInfoModel.AdvanceRandomSeed(0), n.rgf = s, ModelManager_1.ModelManager.GameModeModel.IsMulti && 1505600001 === i.Id);
-        m && CombatLog_1.CombatLog.Info("Damage", this.Entity, "发起结算请求", ["攻击方", MathUtils_1.MathUtils.LongToBigInt(n.kjn)], ["受击方", MathUtils_1.MathUtils.LongToBigInt(n.TVn)], ["结算id", i.Id], ["BulletId", o.BulletId ?? 0n]), CombatMessage_1.CombatNet.Call(18137, this.Entity, n, e => {
+        m && CombatLog_1.CombatLog.Info("Damage", this.Entity, "发起结算请求", ["攻击方", MathUtils_1.MathUtils.LongToBigInt(n.kjn)], ["受击方", MathUtils_1.MathUtils.LongToBigInt(n.TVn)], ["结算id", i.Id], ["BulletId", o.BulletId ?? 0n]), CombatMessage_1.CombatNet.Call(17609, this.Entity, n, e => {
             var t;
             e && e.lAs !== Protocol_1.Aki.Protocol.G4s.Proto_EDamageImmune_Invincible ? (t = {
                 ...a,
@@ -345,7 +344,7 @@ let BaseDamageComponent = BaseDamageComponent_1 = class BaseDamageComponent exte
     Uqr(e) {
         e ? this.TagComponent.AddTag(-1112841587) : (this.TagComponent.RemoveTag(-1112841587), this.zbr?.EndTask());
         var t = Protocol_1.Aki.Protocol.T4n.create();
-        t.F4n = this.Entity.GetComponent(0).GetCreatureDataId(), t.o5n = e, CombatMessage_1.CombatNet.Call(20921, this.Entity, t, e => {
+        t.F4n = this.Entity.GetComponent(0).GetCreatureDataId(), t.o5n = e, CombatMessage_1.CombatNet.Call(28811, this.Entity, t, e => {
             e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (this.Zbr && (TimerSystem_1.TimerSystem.Remove(this.Zbr), this.Zbr = void 0), this.TagComponent?.RemoveTag(-1112841587))
         })
     }

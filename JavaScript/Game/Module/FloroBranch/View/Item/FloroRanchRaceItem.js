@@ -3,15 +3,17 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.FloroRanchRaceItem = void 0;
 const UE = require("ue"),
-    LocalStorage_1 = require("../../../../Common/LocalStorage"),
-    LocalStorageDefine_1 = require("../../../../Common/LocalStorageDefine"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     UiManager_1 = require("../../../../Ui/UiManager"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class FloroRanchRaceItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.HAu = void 0, this.kqe = () => {
-            UiManager_1.UiManager.OpenView("FloroRanchRaceSelectView", this.HAu)
+        super(...arguments), this.HAu = void 0, this.ewp = 0, this.kqe = () => {
+            var e = {
+                SubDungeonData: this.HAu,
+                ActivityDataType: this.ewp
+            };
+            UiManager_1.UiManager.OpenView("FloroRanchRaceSelectView", e)
         }
     }
     OnRegisterComponent() {
@@ -25,11 +27,20 @@ class FloroRanchRaceItem extends GridProxyAbstract_1.GridProxyAbstract {
             [0, this.kqe]
         ]
     }
-    Refresh(e, r, t) {
-        this.HAu = e.SubDungeonData;
-        var a, i = this.HAu.RaceList,
-            o = e.RaceId;
-        this.GetSprite(1)?.SetUIActive(0 === o), 0 === o ? (this.GetSprite(3)?.SetUIActive(!1), this.GetTexture(2)?.SetUIActive(!1), a = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(), this.GetItem(4)?.SetUIActive(a.IsOtherRaceHasRedDot(i))) : (a = i.includes(o), this.GetSprite(3)?.SetUIActive(a), i = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData().GetFloroRanchRaceData(o), this.GetTexture(2)?.SetUIActive(!0), this.SetTextureByPath(i.Icon, this.GetTexture(2)), a = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchRaceRedDot) ?? new Set, this.GetItem(4)?.SetUIActive(!a.has(e.RaceId)))
+    Refresh(e, t, i) {
+        this.HAu = e.SubDungeonData, this.ewp = e.ActivityDataType;
+        var r = this.HAu.RaceList,
+            s = e.RaceId;
+        if (this.GetSprite(1)?.SetUIActive(0 === s), 0 === s) {
+            this.GetSprite(3)?.SetUIActive(!1), this.GetTexture(2)?.SetUIActive(!1);
+            const a = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(e.ActivityDataType);
+            void this.GetItem(4)?.SetUIActive(a?.IsOtherRaceHasRedDot(r) ?? !1)
+        } else {
+            r = r.includes(s), r = (this.GetSprite(3)?.SetUIActive(r), ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRaceData(s));
+            this.GetTexture(2)?.SetUIActive(!0), this.SetTextureByPath(r.Icon, this.GetTexture(2));
+            const a = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(e.ActivityDataType);
+            this.GetItem(4)?.SetUIActive(a?.IsRaceItemHasRedDot(e.RaceId) ?? !1)
+        }
     }
 }
 exports.FloroRanchRaceItem = FloroRanchRaceItem;

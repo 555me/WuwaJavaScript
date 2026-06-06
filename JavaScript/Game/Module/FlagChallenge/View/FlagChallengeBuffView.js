@@ -19,17 +19,17 @@ const puerts_1 = require("puerts"),
     FlagChallengeLevelInfoItem_1 = require("./FlagChallengeLevelInfoItem");
 class FlagChallengeBuffView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.LOe = void 0, this.OpenParam = void 0, this.dsC = void 0, this.YsC = void 0, this.zJa = void 0, this.oJg = void 0, this.xsC = void 0, this.LyC = void 0, this.Yal = [], this.lnt = new Map, this.lPe = () => {
+        super(...arguments), this.LOe = void 0, this.OpenParam = void 0, this.EaC = void 0, this.shC = void 0, this.zJa = void 0, this.mzg = void 0, this.jaC = void 0, this.mIC = void 0, this.Yal = [], this.lnt = new Map, this.lPe = () => {
             this.CloseMe()
         }, this._ti = () => {
             var e = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetBuffHelpId();
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
         }, this.o_c = e => {
-            this.DJ1(e), this.oJg.RefreshView(e), this.Yal.forEach(e => {
+            this.DJ1(e), this.mzg.RefreshView(e), this.Yal.forEach(e => {
                 e.UpdateToggleState()
             }), ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe).SetBuffNewlyUnlockedState(e.Id, !1)
-        }, this.byC = () => {
-            this.LyC.SetActive(!0)
+        }, this.gIC = () => {
+            this.mIC.SetActive(!0)
         }
     }
     OnRegisterComponent() {
@@ -54,23 +54,23 @@ class FlagChallengeBuffView extends UiViewBase_1.UiViewBase {
             [17, UE.UIItem],
             [18, UE.UIText]
         ], this.BtnBindInfo = [
-            [9, this.byC]
+            [9, this.gIC]
         ]
     }
     async OnBeforeStartAsync() {
         this.LOe = this.OpenParam.ActivityId;
         var e = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe),
             i = (e.SetBuffNewlyUnlocked(!1), ModelManager_1.ModelManager.FlagChallengeModel.GetTotalLevel(this.LOe)),
-            e = (this.dsC = e.GetBuffDataList(), this.dsC.find(e => e.Id === this.OpenParam.BuffId) ?? e.GetBuffDataByLevel(i)),
+            e = (this.EaC = e.GetBuffDataList(), this.EaC.find(e => e.Id === this.OpenParam.BuffId) ?? e.GetBuffDataByLevel(i)),
             i = (this.DJ1(e), this.GetItem(5).SetUIActive(!1), this.GetItem(6).SetUIActive(!1), this.GetSprite(2).SetUIActive(!1), this.GetSprite(3).SetUIActive(!1), this.GetItem(10).SetUIActive(!1), ModelManager_1.ModelManager.FlagChallengeModel.GetAllRoleAttrAddDesc(this.LOe)),
             e = (this.GetText(14).SetText(i), this.zJa = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.zJa.SetCloseCallBack(this.lPe), ConfigManager_1.ConfigManager.FlagChallengeConfig.GetBuffHelpId());
-        e ? (this.zJa.SetHelpBtnActive(!0), this.zJa.SetHelpCallBack(this._ti)) : this.zJa.SetHelpBtnActive(!1), this.oJg = new FlagChallengeBuffInfoPanel_1.FlagChallengeBuffInfoPanel, await this.oJg.CreateByActorAsync(this.GetItem(1).GetOwner()), await this.BJ1(), this.xsC = new FlagChallengeLevelInfoItem_1.FlagChallengeLevelInfoItem(this.LOe), await this.xsC.CreateThenShowByActorAsync(this.GetItem(11).GetOwner()), this.LyC = new FlagChallengeBuffAddPanel_1.FlagChallengeBuffAddPanel(this.LOe), await this.LyC.CreateByActorAsync(this.GetItem(15).GetOwner())
+        e ? (this.zJa.SetHelpBtnActive(!0), this.zJa.SetHelpCallBack(this._ti)) : this.zJa.SetHelpBtnActive(!1), this.mzg = new FlagChallengeBuffInfoPanel_1.FlagChallengeBuffInfoPanel, await this.mzg.CreateByActorAsync(this.GetItem(1).GetOwner()), await this.BJ1(), this.jaC = new FlagChallengeLevelInfoItem_1.FlagChallengeLevelInfoItem(this.LOe), await this.jaC.CreateThenShowByActorAsync(this.GetItem(11).GetOwner()), this.mIC = new FlagChallengeBuffAddPanel_1.FlagChallengeBuffAddPanel(this.LOe), await this.mIC.CreateByActorAsync(this.GetItem(15).GetOwner())
     }
     OnBeforeShow() {
         this.Og();
         const e = this.GetScrollViewWithScrollbar(13);
         e.OnLateUpdate.Bind(() => {
-            TimerSystem_1.TimerSystem.Next(this.JsC.bind(this)), e?.OnLateUpdate.Unbind()
+            TimerSystem_1.TimerSystem.Next(this.ahC.bind(this)), e?.OnLateUpdate.Unbind()
         })
     }
     OnBeforeDestroy() {
@@ -81,7 +81,7 @@ class FlagChallengeBuffView extends UiViewBase_1.UiViewBase {
             a = this.GetItem(4),
             h = this.GetItem(5),
             r = this.GetItem(6);
-        this.dsC.forEach((e, i) => {
+        this.EaC.forEach((e, i) => {
             var i = i % 2 == 0 ? h : r,
                 i = LguiUtil_1.LguiUtil.CopyItem(i, a),
                 t = new FlagChallengeBuffItem_1.FlagChallengeBuffItem(e);
@@ -91,18 +91,18 @@ class FlagChallengeBuffView extends UiViewBase_1.UiViewBase {
     Og() {
         this.Yal.forEach(e => {
             e.RefreshView()
-        }), this.YsC ? (this.oJg.RefreshView(this.YsC), this.oJg.SetUiActive(!0)) : this.oJg.SetUiActive(!1), this.xsC.RefreshView();
-        var e = this.dsC.filter(e => e.IsActiveOrTempActive()).length;
-        this.GetArtText(7).SetText(e.toString()), this.GetArtText(8).SetText(this.dsC.length.toString()), this.ZcC()
+        }), this.shC ? (this.mzg.RefreshView(this.shC), this.mzg.SetUiActive(!0)) : this.mzg.SetUiActive(!1), this.jaC.RefreshView();
+        var e = this.EaC.filter(e => e.IsActiveOrTempActive()).length;
+        this.GetArtText(7).SetText(e.toString()), this.GetArtText(8).SetText(this.EaC.length.toString()), this.MgC()
     }
-    ZcC() {
+    MgC() {
         var e, i = this.GetText(18);
         FlagChallengeUtils_1.FlagChallengeUtils.IsInFlagChallengeDungeon() ? (i.SetUIActive(!0), e = ModelManager_1.ModelManager.FlagChallengeBattleModel.GetBoxLevel(), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "Morale_32_Buff_ChestLv", e)) : i.SetUIActive(!1)
     }
-    JsC() {
-        this.IsDestroyOrDestroying || (this.zsC(), this.ZsC())
+    ahC() {
+        this.IsDestroyOrDestroying || (this.hhC(), this.lhC())
     }
-    zsC(e, i) {
+    hhC(e, i) {
         var t, s, a, h, r = this.GetSprite(2),
             l = r?.GetWidth() ?? 0;
         l <= 0 || (e = e ?? ModelManager_1.ModelManager.FlagChallengeModel.GetCalculatedLevel(this.LOe), t = this.GetLevelProgress(e), r?.SetFillAmount(t), r?.SetUIActive(!0), i = 0 < (r = i ?? ModelManager_1.ModelManager.FlagChallengeModel.GetTempLevel(this.LOe)) || t < 1, (h = this.GetSprite(3))?.SetUIActive(i), i && (h?.SetStretchLeft(i = l * t), a = this.GetLevelProgress(s = e + r), h?.SetStretchRight(h = l * (1 - a)), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("FlagChallenge", 97, "更新等级进度信息", ["总宽度", l], ["士气等级", e], ["士气等级进度", t], ["临时士气等级", r], ["临时士气等级左间距", i], ["临时士气等级右间距", h], ["总等级", s], ["总等级进度", a]))
@@ -117,16 +117,16 @@ class FlagChallengeBuffView extends UiViewBase_1.UiViewBase {
             i = (a + s) / i;
         return Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 97, "根据等级计算进度比", ["等级", e], ["进度", i], ["阶段Id", t.Id], ["阶段索引", t.GetIndex()], ["阶段开始等级", t.GetStartLevel()], ["阶段结束等级", t.GetEndLevel()], ["阶段进度", s], ["阶段前进度", a]), i
     }
-    ZsC() {
+    lhC() {
         var e, i, t;
-        this.YsC && (e = Math.max(0, this.YsC.GetIndex() - 2), e = this.Yal[e]) && (i = this.GetScrollViewWithScrollbar(13), t = (0, puerts_1.$ref)(new UE.Vector2D(i.ContentUIItem.RelativeLocation)), i.ScrollToLeft(t, e.GetRootItem()))
+        this.shC && (e = Math.max(0, this.shC.GetIndex() - 2), e = this.Yal[e]) && (i = this.GetScrollViewWithScrollbar(13), t = (0, puerts_1.$ref)(new UE.Vector2D(i.ContentUIItem.RelativeLocation)), i.ScrollToLeft(t, e.GetRootItem()))
     }
     DJ1(e) {
-        this.YsC = e, this.OJ1()
+        this.shC = e, this.OJ1()
     }
     OJ1() {
-        this.dsC.forEach(e => {
-            e.IsSelected = e.Id === this.YsC?.Id
+        this.EaC.forEach(e => {
+            e.IsSelected = e.Id === this.shC?.Id
         })
     }
 }

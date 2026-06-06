@@ -41,5 +41,5 @@ let UeSceneItemMoveTickManagerComponent = class UeSceneItemMoveTickManagerCompon
         }
     }
 };
-UeSceneItemMoveTickManagerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(330)], UeSceneItemMoveTickManagerComponent), exports.UeSceneItemMoveTickManagerComponent = UeSceneItemMoveTickManagerComponent;
+UeSceneItemMoveTickManagerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(331)], UeSceneItemMoveTickManagerComponent), exports.UeSceneItemMoveTickManagerComponent = UeSceneItemMoveTickManagerComponent;
 //# sourceMappingURL=UeSceneItemMoveTickManagerComponent.js.map

@@ -22,36 +22,37 @@ class ComposePopupModel extends ModelBase_1.ModelBase {
             return t
         }
     }
-    GetMaxCreateCountNormal(e, t) {
-        var r = this.GetComposeMaterialList(e),
-            e = t ? this.GetMaxGiftExchangeCount(e) : 0;
-        if (!r) return e;
-        let a = Number.MAX_VALUE;
-        for (const i of r) {
-            let e = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(i.ItemId);
-            t && (e += this.GetMaxGiftExchangeCount(i.ItemId));
-            var o = Math.floor(e / i.RequiredNum);
-            a = Math.min(a, o)
+    GetMaxCreateCountNormal(e, t, r) {
+        var a = this.GetComposeMaterialList(e),
+            e = t ? this.GetMaxGiftExchangeCount(e, r) : 0;
+        if (!a) return e;
+        let o = Number.MAX_VALUE;
+        for (const n of a) {
+            let e = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(n.ItemId) - (r?.get(n.ItemId) ?? 0);
+            t && (e += this.GetMaxGiftExchangeCount(n.ItemId, r));
+            var i = Math.floor(e / n.RequiredNum);
+            o = Math.min(o, i)
         }
-        return a === Number.MAX_VALUE ? e : a + e
+        return o === Number.MAX_VALUE ? e : o + e
     }
-    CalcMaterialListNormal(e, t, r) {
-        var a = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaByItemId(e);
-        if (a) {
+    CalcMaterialListNormal(e, t, r, a) {
+        var o = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaByItemId(e);
+        if (o) {
             if (t <= 0) return [];
-            var o = [],
-                i = this.GetMaxCreateCountNormal(e, !1),
-                [n, s] = this.qTf(e, r = t <= i ? !1 : r, t, i);
-            if (n <= 0) return this.ugm(s);
-            for (const u of a.ConsumeItems) {
-                let e = u.Count * n;
-                var f = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(u.ItemId);
-                if (0 < f && (f = Math.min(f, e), o.push({
-                        ItemId: u.ItemId,
-                        RequiredNum: f
-                    }), e -= f), r && 0 < e && (f = this.CalcGiftExchangeList(u.ItemId, e)) && (s.push(...f), e = 0), 0 < e) return
+            var i = new Map(a ?? []),
+                n = [],
+                a = this.GetMaxCreateCountNormal(e, !1, i),
+                [s, f] = this.qTf(e, r = t <= a ? !1 : r, t, a, i);
+            if (this.Nl0(i, f), s <= 0) return this.ugm(f);
+            for (const M of o.ConsumeItems) {
+                let e = M.Count * s;
+                var u = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(M.ItemId) - (i.get(M.ItemId) ?? 0);
+                if (0 < u && (u = Math.min(u, e), n.push({
+                        ItemId: M.ItemId,
+                        RequiredNum: u
+                    }), i.set(M.ItemId, (i.get(M.ItemId) ?? 0) + u), e -= u), r && 0 < e && (u = this.CalcGiftExchangeList(M.ItemId, e, void 0, i)) && (f.push(...u), this.Nl0(i, u), e = 0), 0 < e) return
             }
-            return this.ugm([...o, ...s])
+            return this.ugm([...n, ...f])
         }
     }
     GetComposeMaterialListPurification(e) {
@@ -109,98 +110,118 @@ class ComposePopupModel extends ModelBase_1.ModelBase {
             }
         }
     }
-    GetMaxCreateCountPurification(e, t) {
-        var r = this.GetComposeMaterialListPurification(e),
-            a = t ? this.GetMaxGiftExchangeCount(e) : 0;
-        if (!r) return a;
-        var o = this.GetLowestLevelExchangeMap(e);
-        let i = 0;
-        for (const s of this.GetComposeMaterialListPurification(e)) {
-            const e = s.ItemId;
-            var n = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e);
-            i += n * o.get(e), t && (n = this.GetMaxGiftExchangeCount(e), i += n * o.get(e))
+    GetMaxCreateCountPurification(e, t, r) {
+        var a = this.GetComposeMaterialListPurification(e),
+            o = t ? this.GetMaxGiftExchangeCount(e, r) : 0;
+        if (!a) return o;
+        var i = this.GetLowestLevelExchangeMap(e);
+        let n = 0;
+        for (const f of this.GetComposeMaterialListPurification(e)) {
+            const e = f.ItemId;
+            var s = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e) - (r?.get(e) ?? 0);
+            n += s * i.get(e), t && (s = this.GetMaxGiftExchangeCount(e, r), n += s * i.get(e))
         }
-        return MathUtils_1.MathUtils.GetFloatPointFloor(i / o.get(e)) + a
+        return MathUtils_1.MathUtils.GetFloatPointFloor(n / i.get(e)) + o
     }
-    CalcMaterialListPurification(e, t, r) {
-        if (!ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaByItemId(e)) return r ? this.CalcGiftExchangeList(e, t) : void 0;
-        var a = [],
-            o = this.GetMaxCreateCountPurification(e, !1),
-            [t, i] = this.qTf(e, r = t <= o ? !1 : r, t, o);
-        if (t <= 0) return this.ugm(i);
-        var n = this.GetLowestLevelExchangeMap(e);
-        let s = n.get(e) * t;
+    CalcMaterialListPurification(e, t, r, a) {
+        if (!ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaByItemId(e)) return r ? this.CalcGiftExchangeList(e, t, void 0, a) : void 0;
+        var o = new Map(a ?? []),
+            i = [],
+            a = this.GetMaxCreateCountPurification(e, !1, o),
+            [t, n] = this.qTf(e, r = t <= a ? !1 : r, t, a, o);
+        if (this.Nl0(o, n), t <= 0) return this.ugm(n);
+        var s = this.GetLowestLevelExchangeMap(e);
+        let f = s.get(e) * t;
         for (const l of this.GetComposeMaterialListPurification(e)) {
             const e = l.ItemId;
-            var f, u = n.get(e),
-                M = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e);
-            if (0 < M && (M = Math.min(M, MathUtils_1.MathUtils.GetFloatPointFloor(s / u)), a.push({
+            var u, M = s.get(e),
+                h = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e) - (o.get(e) ?? 0);
+            if (0 < h && (h = Math.min(h, MathUtils_1.MathUtils.GetFloatPointFloor(f / M)), i.push({
                     ItemId: e,
-                    RequiredNum: M
-                }), s -= M * u), r && 0 < s && 0 < (M = this.GetMaxGiftExchangeCount(e)) && (M = Math.min(M, MathUtils_1.MathUtils.GetFloatPointFloor(s / u)), f = this.CalcGiftExchangeList(e, M), i.push(...f), s -= M * u), s <= 0) break
+                    RequiredNum: h
+                }), o.set(e, (o.get(e) ?? 0) + h), f -= h * M), r && 0 < f && 0 < (h = this.GetMaxGiftExchangeCount(e, o)) && (h = Math.min(h, MathUtils_1.MathUtils.GetFloatPointFloor(f / M)), u = this.CalcGiftExchangeList(e, h, void 0, o), n.push(...u), this.Nl0(o, u), f -= h * M), f <= 0) break
         }
-        return 0 < s ? void 0 : this.ugm([...a, ...i])
+        return 0 < f ? void 0 : this.ugm([...i, ...n])
     }
-    qTf(e, t, r, a) {
+    qTf(e, t, r, a, o) {
         if (t && a < r) {
-            t = this.GetMaxGiftExchangeCount(e), a = Math.min(t, r), t = this.CalcGiftExchangeList(e, a);
+            t = this.GetMaxGiftExchangeCount(e, o), a = Math.min(t, r), t = this.CalcGiftExchangeList(e, a, void 0, o);
             if (0 < a && void 0 !== t) return [r - a, t]
         }
         return [r, []]
     }
-    GetExchangeItemData(t, r) {
-        var a = ConfigManager_1.ConfigManager.ComposeConfig.GetExchangeList();
-        if (a) {
+    GetExchangeItemDataList(t, r, a) {
+        var o = ConfigManager_1.ConfigManager.ComposeConfig.GetExchangeList();
+        if (o) {
             let e = void 0;
-            for (const o of a)
-                if (o.ItemId === t) {
-                    e = o;
+            for (const u of o)
+                if (u.ItemId === t) {
+                    e = u;
                     break
                 } if (e) {
-                a = ModelManager_1.ModelManager.ComposeModel.GetExchangeMaterialListByGroupId(e.GroupId).filter(e => e.L8n !== t);
-                if (a && 0 !== a.length) {
-                    a.sort((e, t) => e.UVn !== t.UVn ? t.UVn - e.UVn : e.L8n - t.L8n);
-                    a = a[0];
-                    if (!(a.UVn < r * ComposeDefine_1.EXCHANGE_COUNT)) return {
-                        ItemId: a.L8n,
-                        IncId: 0,
-                        Count: r * ComposeDefine_1.EXCHANGE_COUNT,
-                        SelectedCount: a.UVn
+                o = ModelManager_1.ModelManager.ComposeModel.GetExchangeMaterialListByGroupId(e.GroupId).filter(e => e.L8n !== t);
+                if (o && 0 !== o.length) {
+                    const M = new Map;
+                    for (const h of o) {
+                        var i = a?.get(h.L8n) ?? 0;
+                        M.set(h.L8n, Math.max(0, h.UVn - i))
+                    }
+                    o.sort((e, t) => {
+                        var r = M.get(e.L8n),
+                            a = M.get(t.L8n);
+                        return r !== a ? a - r : e.L8n - t.L8n
+                    });
+                    var n = o.reduce((e, t) => e + Math.floor(M.get(t.L8n) / ComposeDefine_1.EXCHANGE_COUNT), 0);
+                    if (!(n < r)) {
+                        var s = [];
+                        let e = r;
+                        for (const l of o) {
+                            if (e <= 0) break;
+                            var f = M.get(l.L8n),
+                                f = Math.floor(f / ComposeDefine_1.EXCHANGE_COUNT);
+                            f <= 0 || (f = Math.min(f, e), s.push({
+                                ItemId: l.L8n,
+                                IncId: 0,
+                                Count: f * ComposeDefine_1.EXCHANGE_COUNT,
+                                SelectedCount: l.UVn
+                            }), e -= f)
+                        }
+                        return s
                     }
                 }
             }
         }
     }
-    GetMaxGiftExchangeCount(e) {
-        let t = 0;
-        for (const o of ConfigManager_1.ConfigManager.ItemAccessedFromGiftPathConfig.GetGiftItemGroupById(e, !0)) {
-            var r, a = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(o);
-            a <= 0 || (r = this.GetGiftInnerCount(o, e), t += r * a)
+    GetMaxGiftExchangeCount(e, t) {
+        let r = 0;
+        for (const i of ConfigManager_1.ConfigManager.ItemAccessedFromGiftPathConfig.GetGiftItemGroupById(e, !0)) {
+            var a, o = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(i) - (t?.get(i) ?? 0);
+            o <= 0 || (a = this.GetGiftInnerCount(i, e), r += a * o)
         }
-        return t
+        return r
     }
-    CalcGiftExchangeList(e, t, r) {
-        var a = this.GetMaxGiftExchangeCount(e);
-        if (!(a < t)) {
-            var o = [],
-                a = ConfigManager_1.ConfigManager.ItemAccessedFromGiftPathConfig.GetGiftItemGroupById(e, !0);
-            void 0 !== r && a.sort((e, t) => {
+    CalcGiftExchangeList(e, t, r, a) {
+        var o = this.GetMaxGiftExchangeCount(e, a);
+        if (!(o < t)) {
+            var i = [],
+                o = ConfigManager_1.ConfigManager.ItemAccessedFromGiftPathConfig.GetGiftItemGroupById(e, !0);
+            void 0 !== r && o.sort((e, t) => {
                 e = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(e), t = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(t);
                 return r ? e.QualityId - t.QualityId : t.QualityId - e.QualityId
             });
-            for (const f of a) {
-                var i = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(f);
-                if (!(i <= 0)) {
-                    var n = this.GetGiftInnerCount(f, e),
-                        s = Math.ceil(t / n),
-                        s = Math.min(s, i);
-                    if (o.push({
-                            ItemId: f,
-                            RequiredNum: s
-                        }), (t -= s * n) <= 0) return o
+            for (const u of o) {
+                var n = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(u) - (a?.get(u) ?? 0);
+                if (!(n <= 0)) {
+                    var s = this.GetGiftInnerCount(u, e),
+                        f = Math.ceil(t / s),
+                        f = Math.min(f, n);
+                    if (i.push({
+                            ItemId: u,
+                            RequiredNum: f
+                        }), (t -= f * s) <= 0) return i
                 }
             }
-            return o
+            return i
         }
     }
     GetGiftInnerCount(e, t) {
@@ -211,62 +232,79 @@ class ComposePopupModel extends ModelBase_1.ModelBase {
         var r = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaByItemId(e);
         return r ? 3 === r.FormulaType ? this.GetMaxCreateCountPurification(e, t) : this.GetMaxCreateCountNormal(e, t) : t ? this.GetMaxGiftExchangeCount(e) : 0
     }
-    CalcComposeList(e, t, r) {
-        var a = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaByItemId(e);
-        return a ? 3 === a.FormulaType ? this.CalcMaterialListPurification(e, t, r) : this.CalcMaterialListNormal(e, t, r) : r ? this.CalcGiftExchangeList(e, t) : void 0
+    CalcComposeList(e, t, r, a) {
+        var o = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaByItemId(e);
+        return o ? 3 === o.FormulaType ? this.CalcMaterialListPurification(e, t, r, a) : this.CalcMaterialListNormal(e, t, r, a) : r ? this.CalcGiftExchangeList(e, t, void 0, a) : void 0
     }
-    CalcComposeListAll(e, t) {
-        var r = [];
-        for (const o of e)
-            if (o.Count - o.SelectedCount <= 0) r.push({
-                Item: o,
+    CalcComposeListAll(r, t) {
+        var a = new Array(r.length);
+        const o = new Map;
+        var e = [...r.keys()];
+        e.sort((e, t) => {
+            return (ConfigManager_1.ConfigManager.ItemConfig.GetConfig(r[e].ItemId)?.QualityId ?? 0) - (ConfigManager_1.ConfigManager.ItemConfig.GetConfig(r[t].ItemId)?.QualityId ?? 0)
+        });
+        for (const f of e) {
+            var i = r[f],
+                n = o.get(i.ItemId) ?? 0,
+                s = i.Count - i.SelectedCount + n;
+            let e = void 0;
+            (e = s <= 0 ? {
+                Item: i,
                 State: 2
-            });
-            else {
-                var a = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaByItemId(o.ItemId);
-                let e = void 0;
-                e = a ? this.dgm(o, t) : this.mgm(o, t), r.push(e)
-            } return r
+            } : ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaByItemId(i.ItemId) ? this.dgm(i, t, o) : this.mgm(i, t, o)).UsedCount = n, 3 !== (a[f] = e).State && (0 < (s = Math.min(i.Count, Math.max(0, i.SelectedCount - n))) && (n = o.get(i.ItemId) ?? 0, o.set(i.ItemId, n + s)), e.ComposeList?.forEach(e => {
+                var t = o.get(e.ItemId) ?? 0;
+                o.set(e.ItemId, t + e.Count)
+            }))
+        }
+        return a
     }
-    dgm(e, t) {
-        var r = e.Count - e.SelectedCount;
+    dgm(e, t, r) {
+        var a = r?.get(e.ItemId) ?? 0,
+            o = e.Count - e.SelectedCount + a;
+        if (o <= 0) return {
+            Item: e,
+            State: 2,
+            UsedCount: a
+        };
         if (t) {
-            const a = this.CalcComposeList(e.ItemId, r, !0);
-            if (a && 0 < a.length) return {
+            const i = this.CalcComposeList(e.ItemId, o, !0, r);
+            if (i && 0 < i.length) return {
                 Item: e,
                 State: 0,
-                ComposeList: this.ConvertToSelectedData(a)
+                ComposeList: this.ConvertToSelectedData(i)
             }
         }
-        const a = this.CalcComposeList(e.ItemId, r, !1);
-        return a && 0 < a.length ? {
+        const i = this.CalcComposeList(e.ItemId, o, !1, r);
+        return i && 0 < i.length ? {
             Item: e,
             State: 0,
-            ComposeList: this.ConvertToSelectedData(a)
-        } : (t = this.GetExchangeItemData(e.ItemId, r)) ? {
+            ComposeList: this.ConvertToSelectedData(i)
+        } : (a = this.GetExchangeItemDataList(e.ItemId, o, r)) ? {
             Item: e,
             State: 1,
-            ComposeList: [t]
+            ComposeList: a
         } : {
             Item: e,
             State: 3
         }
     }
-    mgm(t, e) {
-        var r = t.Count - t.SelectedCount;
-        if (e) {
+    mgm(t, r, a) {
+        var o = a?.get(t.ItemId) ?? 0,
+            o = t.Count - t.SelectedCount + o;
+        if (r) {
+            r = this.GetMaxGiftExchangeCount(t.ItemId, a);
             let e = void 0;
-            if ((e = t.ItemId === ItemDefines_1.EItemId.Gold ? this.CalcGiftExchangeList(t.ItemId, r, !0) : this.CalcGiftExchangeList(t.ItemId, r)) && 0 < e.length) return {
+            if ((e = t.ItemId === ItemDefines_1.EItemId.Gold ? this.CalcGiftExchangeList(t.ItemId, o, !0, a) : this.CalcGiftExchangeList(t.ItemId, o, void 0, a)) && 0 < e.length && o <= r) return {
                 Item: t,
                 State: 0,
                 ComposeList: this.ConvertToSelectedData(e)
             }
         }
-        e = this.GetExchangeItemData(t.ItemId, r);
-        return e ? {
+        r = this.GetExchangeItemDataList(t.ItemId, o, a);
+        return r ? {
             Item: t,
             State: 1,
-            ComposeList: [e]
+            ComposeList: r
         } : {
             Item: t,
             State: 3
@@ -314,15 +352,18 @@ class ComposePopupModel extends ModelBase_1.ModelBase {
         return 2 !== this.CheckComposeResult(e, !0, !0).Result
     }
     IsComposeGiftShouldShow(e) {
-        for (const a of e) {
-            var t = a.Count - a.SelectedCount;
-            if (!(t <= 0)) {
-                var r = this.GetMaxCreateCount(a.ItemId, !1) >= t,
-                    t = this.GetMaxCreateCount(a.ItemId, !0) >= t;
-                if (!r && t) return !0
-            }
+        var t = this.CalcComposeListAll(e, !1),
+            r = this.CalcComposeListAll(e, !0),
+            a = Math.min(t.length, r.length);
+        for (let e = 0; e < a; e++) {
+            var o = t[e].State,
+                i = r[e].State;
+            if ((3 === o || 1 === o) && (0 === i || 2 === i)) return !0
         }
         return !1
+    }
+    Nl0(e, t) {
+        for (const r of t) e.set(r.ItemId, (e.get(r.ItemId) ?? 0) + r.RequiredNum)
     }
     ugm(e) {
         var t = new Map,

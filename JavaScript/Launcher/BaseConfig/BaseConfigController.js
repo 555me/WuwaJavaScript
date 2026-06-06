@@ -321,16 +321,17 @@ class BaseConfigController {
     static GetVersionString() {
         let e = "CN";
         "CN" !== BaseConfigController.GetPublicValue("SdkArea") && (e = "OS");
-        var r = cpp_1.KuroApplication.IniPlatformName(),
-            t = cpp_1.KuroApplication.GetAppReleaseType(),
-            i = UE.KuroLauncherLibrary.GetAppChangeList(),
-            o = this.GetPackageConfigOrDefault("PatchVersion"),
-            a = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PatchVersion),
-            n = LauncherEnum_1.IS_DIFF_PATCH ? RemoteConfig_1.RemoteInfo?.NewConfig?.ResVersions?.get("resource")?.Version : RemoteConfig_1.RemoteInfo?.Config?.ResourceVersion,
-            o = a || n || o,
-            a = UE.KuroLauncherLibrary.GetAppVersion(),
-            n = this.GetP4Version();
-        return e + `_${r}_${t}_${a}_${i}_${o}_` + n
+        let r = cpp_1.KuroApplication.IniPlatformName();
+        var t = r = "WinGDK" !== r && "XSX" !== r ? r : "Xbox",
+            i = cpp_1.KuroApplication.GetAppReleaseType(),
+            o = UE.KuroLauncherLibrary.GetAppChangeList(),
+            a = this.GetPackageConfigOrDefault("PatchVersion"),
+            n = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PatchVersion),
+            s = LauncherEnum_1.IS_DIFF_PATCH ? RemoteConfig_1.RemoteInfo?.NewConfig?.ResVersions?.get("resource")?.Version : RemoteConfig_1.RemoteInfo?.Config?.ResourceVersion,
+            a = n || s || a,
+            n = UE.KuroLauncherLibrary.GetAppVersion(),
+            s = this.GetP4Version();
+        return e + `_${t}_${i}_${n}_${o}_${a}_` + s
     }
 }
 exports.BaseConfigController = BaseConfigController;

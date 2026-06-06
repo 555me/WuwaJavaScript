@@ -81,8 +81,8 @@ class BlackboardParam {
                     a = (e.SetKey(t.Key), ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(t.EntityId));
                 return a ? (e.SetVectorValue(a.Transform?.Pos.X ?? 0, a.Transform?.Pos.Y ?? 0, a.Transform?.Pos.Z ?? 0), e) : void 0;
             case IVar_1.EBlackBoardType.EntityId:
-                a = new BlackboardParam(r.Proto_BlackboardParamType_Float);
-                return a.SetKey(t.Key), a.SetFloatValue(t.EntityId), a;
+                a = new BlackboardParam(r.Proto_BlackboardParamType_Int);
+                return a.SetKey(t.Key), a.SetIntValue(t.EntityId), a;
             default:
                 return
         }

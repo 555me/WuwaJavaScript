@@ -22,15 +22,15 @@ class SkinRewardItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGr
         var r = e.ItemData,
             t = r[0];
         let o = 0;
-        5 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(t.ItemId) && (o = r[1]), this.Mne = t.ItemId;
-        r = {
-            Data: e,
-            Type: 4,
-            ItemConfigId: this.Mne,
-            IsReceivedVisible: e.FinishState,
-            BottomText: 0 < o ? "" + o : ""
-        };
-        this.Apply(r)
+        var i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(t.ItemId),
+            i = (5 !== i && 0 !== i || (o = r[1]), this.Mne = t.ItemId, {
+                Data: e,
+                Type: 4,
+                ItemConfigId: this.Mne,
+                IsReceivedVisible: e.FinishState,
+                BottomText: 0 < o ? "" + o : ""
+            });
+        this.Apply(i)
     }
     OnCanExecuteChange() {
         return !1

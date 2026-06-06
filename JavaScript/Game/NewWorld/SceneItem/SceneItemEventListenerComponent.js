@@ -175,5 +175,5 @@ let SceneItemEventListenerComponent = SceneItemEventListenerComponent_1 = class 
         ControllerHolder_1.ControllerHolder.BulletController.DestroyBullet(e, !1)
     }
 };
-SceneItemEventListenerComponent = SceneItemEventListenerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(332)], SceneItemEventListenerComponent), exports.SceneItemEventListenerComponent = SceneItemEventListenerComponent;
+SceneItemEventListenerComponent = SceneItemEventListenerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(333)], SceneItemEventListenerComponent), exports.SceneItemEventListenerComponent = SceneItemEventListenerComponent;
 //# sourceMappingURL=SceneItemEventListenerComponent.js.map

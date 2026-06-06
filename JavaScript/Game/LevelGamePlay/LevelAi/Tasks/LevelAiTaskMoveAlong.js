@@ -8,27 +8,27 @@ class LevelAiTaskMoveAlong extends LevelAiTask_1.LevelAiTask {
         super(...arguments), this.PathPoint = void 0, this.Navigation = !0, this.ResetAllPoints = !1, this.Gce = void 0
     }
     ExecuteTask() {
-        var s;
-        return this.Gce = this.CreatureDataComponent.Entity.GetComponent(50), this.Gce ? (s = {
+        var e;
+        return this.Gce = this.CreatureDataComponent.Entity.GetComponent(50), this.Gce ? (e = {
             Points: this.PathPoint,
             Navigation: this.Navigation,
             IsFly: !1,
             DebugMode: !0,
             Loop: !1,
-            Callback: s => {
-                this.wTe(s)
+            Callback: e => {
+                this.wTe(e)
             },
             UsePreviousIndex: !0,
             UseNearestPoint: !0,
             ReturnFalseWhenNavigationFailed: !1,
             ResetAllPoints: this.ResetAllPoints
-        }, this.Gce.MoveAlongPath(s), 3) : 1
+        }, this.Gce.MoveAlongPath(e, "LevelAiTaskMoveAlong.ExecuteTask"), 3) : 1
     }
     AbortTask() {
-        return this.Gce.StopMoveNew(), 2
+        return this.Gce.StopMoveNew("LevelAiTaskMoveAlong.AbortTask"), 2
     }
-    wTe(s) {
-        switch (this.Gce.StopMoveNew(), s) {
+    wTe(e) {
+        switch (this.Gce.StopMoveNew("LevelAiTaskMoveAlong.TaskFinishCallBack"), e) {
             case 1:
                 this.FinishLatentTask(0);
                 break;

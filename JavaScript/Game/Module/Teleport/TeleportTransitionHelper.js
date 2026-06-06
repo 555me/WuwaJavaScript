@@ -107,6 +107,13 @@ class TeleportTransitionHelper extends TeleportContextHolder_1.TeleportContextHo
             case Protocol_1.Aki.Protocol.p5n.Proto_WithSpecialCustomLoading:
                 await TeleportTransitionHelper.PlayTransitionSpecialCustomLoading(o.Qum);
                 break;
+            case Protocol_1.Aki.Protocol.p5n.Proto_PlayFlow: {
+                const e = this.TeleportContext.CgTeleportCompleted;
+                await TeleportTransitionHelper.PlayTransitionWithPlayFlow(o.Dt0, () => {
+                    e?.SetResult(!0)
+                });
+                break
+            }
             default:
                 await this.PlayTransitionFallback()
         } else await this.PlayTransitionFallback()
@@ -131,6 +138,9 @@ class TeleportTransitionHelper extends TeleportContextHolder_1.TeleportContextHo
             case Protocol_1.Aki.Protocol.p5n.Proto_WithSpine:
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 87, "等待传送过渡: 特殊过度效果"), await ControllerHolder_1.ControllerHolder.SpecialTransitionController.CloseSpecialTransitionLoading(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 87, "等待传送过渡完成: 特殊过度效果");
                 break;
+            case Protocol_1.Aki.Protocol.p5n.Proto_PlayFlow:
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 74, "等待传送过渡: 播放剧情"), await this.TeleportContext.CgTeleportCompleted?.Promise, await TeleportTransitionHelper.WaitPlayFlowFadeOut(o.Dt0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 74, "等待传送过渡完成: 播放剧情");
+                break;
             default:
                 await LevelLoadingController_1.LevelLoadingController.WaitCloseLoading(6)
         } else await LevelLoadingController_1.LevelLoadingController.WaitCloseLoading(6)
@@ -142,7 +152,7 @@ class TeleportTransitionHelper extends TeleportContextHolder_1.TeleportContextHo
     async PlayTransitionMp4(e) {
         ControllerHolder_1.ControllerHolder.BlackScreenFadeController.NeedGuarantee = !1, e.WNc ? (ModelManager_1.ModelManager.GameModeModel.Mp4FadeOutScreenColor = e.QNc?.$Nc === Protocol_1.Aki.Protocol.QNc.Proto_Mp4BackgroundColorWhite ? IAction_1.EMovieBackgroundType.White : IAction_1.EMovieBackgroundType.Black, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(6, 3, "Teleport_PlayMp4_" + e.y5n, 1, e.QNc?.HNc === Protocol_1.Aki.Protocol.QNc.Proto_Mp4BackgroundColorWhite ? IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType.Black, !1, !1, void 0, !0), ModelManager_1.ModelManager.GameModeModel.NeedOpenBlackScreenWhenTeleportDungeon = !0) : ModelManager_1.ModelManager.GameModeModel.NeedOpenBlackScreenWhenTeleportDungeon = !1, ModelManager_1.ModelManager.GameModeModel.PlayTravelMp4 = !0, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(18, 5, void 0, e.y5n, () => {
             var o = Protocol_1.Aki.Protocol.D$_.create();
-            o.x$_ = e.y5n, Net_1.Net.Call(21095, o, o => {
+            o.x$_ = e.y5n, Net_1.Net.Call(17997, o, o => {
                 o && o.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 45, "播放CG完成请求失败", ["ErrorCode", o.Cvs]), this.TeleportContext.CgTeleportCompleted?.SetResult(!0)
             })
         }, this.TeleportContext.ServerReason === Protocol_1.Aki.Protocol.v4s.Xvs)
@@ -214,10 +224,18 @@ class TeleportTransitionHelper extends TeleportContextHolder_1.TeleportContextHo
     static fpm(o, e) {
         o.p5n = Protocol_1.Aki.Protocol.p5n.Proto_WithSpecialCustomLoading, o.Qum = Protocol_1.Aki.Protocol.Qum.create(), e.LoadingType && (o.Qum.Kum = Protocol_1.Aki.Protocol.Kum.create(), o.Qum.Kum.Xum = e.LoadingType.LoadingId)
     }
+    static async PlayTransitionWithPlayFlow(o, e) {
+        var r, t;
+        o && o.xt0 ? (void 0 !== (r = o.Axd?.jxd)?.$xd && (t = 0 === r.Hxd ? IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType.Black, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(7, 3, "Teleport_PlayFlow_FadeIn", r.$xd, t)), ControllerHolder_1.ControllerHolder.FlowController.StartFlowForTeleportTransition(o.xt0.v5n, o.xt0.M5n, o.xt0.S5n, e), void 0 !== (t = r?.Wxd) && LevelLoadingController_1.LevelLoadingController.CloseLoading(7, "Teleport_PlayFlow_FadeIn", void 0, t)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 74, "传送过渡播放剧情: Proto_PlayFlowPb不合法"), e())
+    }
+    static async WaitPlayFlowFadeOut(o) {
+        var e, o = o?.Dxd?.Qxd;
+        void 0 !== o?.$xd && (e = 0 === o.Hxd ? IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType.Black, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(7, 3, "Teleport_PlayFlow_FadeOut", o.$xd, e), void 0 !== o.Wxd) && LevelLoadingController_1.LevelLoadingController.CloseLoading(7, "Teleport_PlayFlow_FadeOut", void 0, o.Wxd)
+    }
     KIo() {
         var o, e;
         return ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() || Global_1.Global.BaseCharacter?.IsValid() && (o = Global_1.Global.BaseCharacter.CharacterActorComponent, o = UE.VectorDouble.Dist(o.ActorLocation, this.TeleportContext.TargetPosition), e = CommonParamById_1.configCommonParamById.GetIntConfig("TeleportRatingRange"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 79, "QueryDefaultTeleportMode", ["threshold", e]), o < e) ? 3 : 2
     }
 }
-__decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 79, "传送过渡: 默认")], TeleportTransitionHelper.prototype, "PlayTransitionFallback", null), __decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 79, "传送过渡: 播放MP4")], TeleportTransitionHelper.prototype, "PlayTransitionMp4", null), __decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 45, "传送过渡: 黑幕白字")], TeleportTransitionHelper, "PlayTransitionCenterText", null), __decorate([(0, Log_1.logDecorator)("Teleport", 79, "传送过渡: PlayEffect")], TeleportTransitionHelper, "PlayTransitionEffect", null), __decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 79, "传送过渡: FadeInScreen")], TeleportTransitionHelper, "PlayTransitionFadeInScreen", null), __decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 79, "传送过渡: 角色展示")], TeleportTransitionHelper, "PlayTransitionCharacterDisplay", null), __decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 71, "传送过渡: 自定义")], TeleportTransitionHelper, "PlayTransitionCustomLoading", null), __decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 43, "传送过渡: 特殊自定义")], TeleportTransitionHelper, "PlayTransitionSpecialCustomLoading", null), __decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 87, "传送过渡: Spine")], TeleportTransitionHelper, "PlayTransitionSpecial", null), exports.TeleportTransitionHelper = TeleportTransitionHelper;
+__decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 79, "传送过渡: 默认")], TeleportTransitionHelper.prototype, "PlayTransitionFallback", null), __decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 79, "传送过渡: 播放MP4")], TeleportTransitionHelper.prototype, "PlayTransitionMp4", null), __decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 45, "传送过渡: 黑幕白字")], TeleportTransitionHelper, "PlayTransitionCenterText", null), __decorate([(0, Log_1.logDecorator)("Teleport", 79, "传送过渡: PlayEffect")], TeleportTransitionHelper, "PlayTransitionEffect", null), __decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 79, "传送过渡: FadeInScreen")], TeleportTransitionHelper, "PlayTransitionFadeInScreen", null), __decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 79, "传送过渡: 角色展示")], TeleportTransitionHelper, "PlayTransitionCharacterDisplay", null), __decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 71, "传送过渡: 自定义")], TeleportTransitionHelper, "PlayTransitionCustomLoading", null), __decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 43, "传送过渡: 特殊自定义")], TeleportTransitionHelper, "PlayTransitionSpecialCustomLoading", null), __decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 87, "传送过渡: Spine")], TeleportTransitionHelper, "PlayTransitionSpecial", null), __decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 74, "传送过渡: 播放剧情")], TeleportTransitionHelper, "PlayTransitionWithPlayFlow", null), exports.TeleportTransitionHelper = TeleportTransitionHelper;
 //# sourceMappingURL=TeleportTransitionHelper.js.map

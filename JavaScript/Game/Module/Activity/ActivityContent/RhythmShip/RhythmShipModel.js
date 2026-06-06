@@ -36,14 +36,14 @@ class RhythmShipModel extends ModelBase_1.ModelBase {
         this.LocalCalibrationValue = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RhythmShipLocalCalibrationValue, 0) ?? 0
     }
     InitMainLinePlanetInfo(e) {
-        for (const r of e.kzg)
-            for (const t of r.qzg) this.MainLineSubLevelInfoMap.set(t.dPf, t)
+        for (const r of e.WZg)
+            for (const t of r.KZg) this.MainLineSubLevelInfoMap.set(t.dPf, t)
     }
     GetAllCanGetRewardTaskByType(e, r) {
         var t = this.ActivityData;
         if (!t) return [];
         var o, a, i = [];
-        for ([o, a] of e === Protocol_1.Aki.Protocol.eZg.Proto_Resident ? t.TaskInfoMap : t.LimitTaskInfoMap) {
+        for ([o, a] of e === Protocol_1.Aki.Protocol._eC.Proto_Resident ? t.TaskInfoMap : t.LimitTaskInfoMap) {
             var n = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipTaskById(o);
             a.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish && n.TaskTab === r && i.push(a.s5n)
         }
@@ -59,7 +59,7 @@ class RhythmShipModel extends ModelBase_1.ModelBase {
             var r, t, e = e.PreLevel;
             if (!e || e.size <= 0) return !0;
             for ([r, t] of e) {
-                var o = this.GetSubLevelInfoMapBySubLevelId(r)?.get(r)?.Gzg ?? Protocol_1.Aki.Protocol.Zzg.Proto_Undefined;
+                var o = this.GetSubLevelInfoMapBySubLevelId(r)?.get(r)?.XZg ?? Protocol_1.Aki.Protocol.leC.Proto_Undefined;
                 if (o && o <= t) return !0
             }
         }
@@ -67,7 +67,7 @@ class RhythmShipModel extends ModelBase_1.ModelBase {
     }
     GetSubLevelHasRank(e) {
         var r = this.ActivityData;
-        return !!r && !!(r = r.SubLevelInfoMap.get(e)) && 0 < r.Gzg
+        return !!r && !!(r = r.SubLevelInfoMap.get(e)) && 0 < r.XZg
     }
     GetLevelIsUnlock(e) {
         var r = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelById(e);
@@ -84,14 +84,14 @@ class RhythmShipModel extends ModelBase_1.ModelBase {
         if (!r) return [];
         var t = [];
         for (const i of r.FriendLevelRatingInfoList ?? [])
-            for (const n of i.Fzg)
+            for (const n of i.YZg)
                 if (n.dPf === e) {
                     var o = {
                         PlayerId: i.W5n,
                         NameText: i.H8n,
-                        RoleId: n.wzg,
+                        RoleId: n.GZg,
                         Score: n.SMs,
-                        Accuracy: n.Nzg
+                        Accuracy: n.JZg
                     };
                     t.push(o);
                     break
@@ -100,9 +100,9 @@ class RhythmShipModel extends ModelBase_1.ModelBase {
                 var a = {
                     PlayerId: ModelManager_1.ModelManager.PlayerInfoModel.GetId() ?? 0,
                     NameText: ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerName() ?? "",
-                    RoleId: l.wzg,
+                    RoleId: l.GZg,
                     Score: l.SMs,
-                    Accuracy: l.Nzg
+                    Accuracy: l.JZg
                 };
                 t.push(a);
                 break
@@ -119,9 +119,9 @@ class RhythmShipModel extends ModelBase_1.ModelBase {
                     var o = {
                         PlayerId: ModelManager_1.ModelManager.PlayerInfoModel.GetId() ?? 0,
                         NameText: ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerName() ?? "",
-                        RoleId: a.wzg,
+                        RoleId: a.GZg,
                         Score: a.SMs,
-                        Accuracy: a.Nzg
+                        Accuracy: a.JZg
                     };
                     e = o;
                     break
@@ -133,7 +133,7 @@ class RhythmShipModel extends ModelBase_1.ModelBase {
         if (!t) return "";
         let o = 0,
             a = 0;
-        for ([, r] of e === Protocol_1.Aki.Protocol.eZg.Proto_Resident ? t.TaskInfoMap : t.LimitTaskInfoMap) r.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken && o++, a++;
+        for ([, r] of e === Protocol_1.Aki.Protocol._eC.Proto_Resident ? t.TaskInfoMap : t.LimitTaskInfoMap) r.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken && o++, a++;
         return o + "/" + a
     }
     GetCanTaskGetReward(e) {
@@ -144,7 +144,7 @@ class RhythmShipModel extends ModelBase_1.ModelBase {
         var t = this.ActivityData;
         if (t) {
             var e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipTaskTabByTabIdAndActivityId(e, t.Id),
-                o = r === Protocol_1.Aki.Protocol.eZg.Proto_Resident ? t.TaskInfoMap : t.LimitTaskInfoMap;
+                o = r === Protocol_1.Aki.Protocol._eC.Proto_Resident ? t.TaskInfoMap : t.LimitTaskInfoMap;
             for (const a of e)
                 if (o.get(a)?.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish) return !0
         }
@@ -156,13 +156,13 @@ class RhythmShipModel extends ModelBase_1.ModelBase {
             if (r)
                 if (this.GetLevelIsUnlock(e))
                     for (const t of this.LevelSubLevelInfoMap.get(e) ?? [])
-                        if (this.GetSubLevelIsUnlock(t) && !r.RedDotInfo?.Wzg.includes(t)) return !0
+                        if (this.GetSubLevelIsUnlock(t) && !r.RedDotInfo?.ieC.includes(t)) return !0
         }
         return !1
     }
     GetSubLevelRedDotActive(e) {
         var r;
-        return !(!this.GetSubLevelActivityId(e) || !(r = this.ActivityData) || r.RedDotInfo?.Wzg.includes(e) || !(this.GetSubLevelIsUnlock(e) && (r = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelById(e)) && (e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelById(r.LevelId)) && this.GetPlanetLevelUnlock(e.Planet)))
+        return !(!this.GetSubLevelActivityId(e) || !(r = this.ActivityData) || r.RedDotInfo?.ieC.includes(e) || !(this.GetSubLevelIsUnlock(e) && (r = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelById(e)) && (e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelById(r.LevelId)) && this.GetPlanetLevelUnlock(e.Planet)))
     }
     GetPlanetRedDotActive(e) {
         if (this.GetPlanetActivityId(e)) {
@@ -176,13 +176,13 @@ class RhythmShipModel extends ModelBase_1.ModelBase {
     }
     GetRoleRedDotActive(e) {
         var r = this.ActivityData;
-        return !!r && !r.RedDotInfo?.Kzg.includes(e) && !!r.RoleUnlockList.includes(e)
+        return !!r && !r.RedDotInfo?.reC.includes(e) && !!r.RoleUnlockList.includes(e)
     }
     GetAnyRoleRedDotActive() {
         var e = this.ActivityData;
         if (e)
             for (const r of e.RoleUnlockList)
-                if (!e.RedDotInfo?.Kzg.includes(r)) return !0;
+                if (!e.RedDotInfo?.reC.includes(r)) return !0;
         return !1
     }
     GetCurrentPauseTime() {

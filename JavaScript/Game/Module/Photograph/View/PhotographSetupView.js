@@ -4,24 +4,28 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.PhotographSetupView = void 0;
 const puerts_1 = require("puerts"),
     UE = require("ue"),
+    Info_1 = require("../../../../Core/Common/Info"),
     Log_1 = require("../../../../Core/Common/Log"),
     ConfigCommon_1 = require("../../../../Core/Config/ConfigCommon"),
+    Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
+    RedDotController_1 = require("../../../RedDot/RedDotController"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
     PhotographController_1 = require("../PhotographController"),
     PhotographDefine_1 = require("../PhotographDefine"),
     PhotoFilterItem_1 = require("./PhotoFilterItem"),
     PhotoFilterToggleItem_1 = require("./PhotoFilterToggleItem"),
+    PhotographDropDownSetup_1 = require("./PhotographDropDownSetup"),
     PhotographExpressionItem_1 = require("./PhotographExpressionItem"),
     PhotographOptionSetup_1 = require("./PhotographOptionSetup"),
     PhotographTab_1 = require("./PhotographTab"),
     PhotographValueSetup_1 = require("./PhotographValueSetup"),
-    Protocol_1 = require("../../../../Core/Define/Net/Protocol");
+    PhotographValueWithoutTitleSetup_1 = require("./PhotographValueWithoutTitleSetup");
 class PhotographSetupView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.BIl = 0, this.Ifm = 1, this.Tfm = 1, this.qKi = new Set, this.GKi = new Map, this.M1_ = new Map, this.E1_ = void 0, this.c4_ = void 0, this.NKi = void 0, this.OKi = void 0, this.I1_ = void 0, this.UiScrollView = void 0, this.kKi = new Map, this.Xva = void 0, this.FKi = new Map, this.Vgt = () => {
@@ -42,9 +46,6 @@ class PhotographSetupView extends UiViewBase_1.UiViewBase {
                     this.UiScrollView.StopMovement(), this.UiScrollView.ScrollToBottom(t, i.GetRootItem())
                 }), this.UiScrollView?.IsValid() && this.UiScrollView.OnLateUpdate.Unbind()
             })
-        }, this.WKi = () => {
-            var t = this.GKi.get(0);
-            t && (this.OKi?.SetSelected(!1), this.OKi = t, this.OKi.SetSelected(!0))
         }, this.KKi = (t, i) => {
             i ? this.QKi(t) : this.XKi(t)
         }, this.TKi = t => this.OKi !== t, this.$Ki = (t, i) => {
@@ -52,9 +53,9 @@ class PhotographSetupView extends UiViewBase_1.UiViewBase {
         }, this.zKi = t => {
             this.ZKi(), this.eQi()
         }, this.b1_ = (t, i = !1) => {
-            for (const h of this.M1_.values()) {
+            for (const o of this.M1_.values()) {
                 var e;
-                t ? (h.ShowFilterItem(), e = ModelManager_1.ModelManager.PhotographModel.GetPhotographFilter(), h.GetPhotoFilterId() === e && (this.I1_ = h)) : h.PlayDisappearSequence(i)
+                t ? (o.ShowFilterItem(), e = ModelManager_1.ModelManager.PhotographModel.GetPhotographFilter(), o.GetPhotoFilterId() === e && (this.I1_ = o)) : o.PlayDisappearSequence(i)
             }
             var s;
             t && i && this.Xva?.Play("SwitchIn"), t && !this.I1_ && (s = this.M1_.get(PhotographDefine_1.DEFAULT_FILTER_CONFIGID)) && (ModelManager_1.ModelManager.PhotographModel?.SetPhotographFilter(s.GetPhotoFilterId()), this.I1_ = s)
@@ -78,7 +79,10 @@ class PhotographSetupView extends UiViewBase_1.UiViewBase {
             [7, UE.UIButtonComponent],
             [8, UE.UIItem],
             [11, UE.UIItem],
-            [12, UE.UIScrollViewWithScrollbarComponent]
+            [12, UE.UIScrollViewWithScrollbarComponent],
+            [13, UE.UIItem],
+            [14, UE.UIItem],
+            [15, UE.UIItem]
         ], this.BtnBindInfo = [
             [0, this.HKi],
             [1, this.oHe],
@@ -97,17 +101,14 @@ class PhotographSetupView extends UiViewBase_1.UiViewBase {
     OnBeforeDestroy() {
         this.sQi(), this.aQi(), this.hQi(), this.P1_(), this.FKi.clear(), this.FKi = void 0, this.c4_.Destroy(), this.E1_.Destroy()
     }
-    OnAfterShow() {
+    OnBeforeShow() {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographSetUpViewVisibleChanged, !0)
     }
+    OnAfterShow() {
+        RedDotController_1.RedDotController.BindRedDot("RedDotPhotoSetup", this.GetItem(15))
+    }
     OnBeforeHide() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographSetUpViewVisibleChanged, !1)
-    }
-    OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnResetPhotographCamera, this.WKi)
-    }
-    OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnResetPhotographCamera, this.WKi)
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographSetUpViewVisibleChanged, !1), RedDotController_1.RedDotController.UnBindGivenUi("RedDotPhotoSetup", this.GetItem(15))
     }
     SetPanelVisible(t) {
         this.GetItem(11).SetUIActive(t)
@@ -211,22 +212,33 @@ class PhotographSetupView extends UiViewBase_1.UiViewBase {
         var t = ConfigManager_1.ConfigManager.PhotographConfig.GetAllPhotoSetupConfig(),
             i = this.GetItem(5),
             e = this.GetItem(6),
-            s = (i.SetUIActive(!0), e.SetUIActive(!0), []);
-        for (const h of t) 2 === h.ValueType && 0 !== this.Tfm || s.push(this.gQi(h.ValueType, h.Type));
-        await Promise.all(s), i.SetUIActive(!1), e.SetUIActive(!1)
+            s = this.GetItem(13),
+            o = this.GetItem(14),
+            h = (i.SetUIActive(!0), e.SetUIActive(!0), s.SetUIActive(!0), o.SetUIActive(!0), []),
+            r = 8 === Info_1.Info.PlatformType;
+        for (const a of t) 2 === a.ValueType && 0 !== this.Tfm || r && !a.IsShowInPS5 || h.push(this.gQi(a.ValueType, a.Type));
+        await Promise.all(h), i.SetUIActive(!1), e.SetUIActive(!1), s.SetUIActive(!1), o.SetUIActive(!1)
     }
     async gQi(t, i) {
         var e = this.GetItem(3);
         let s = void 0;
         switch (i) {
             case 0:
-                var h = this.GetItem(5),
-                    h = LguiUtil_1.LguiUtil.DuplicateActor(h.GetOwner(), e);
-                await (s = new PhotographOptionSetup_1.PhotographOptionSetup).CreateThenShowByActorAsync(h), s.Initialize(t), s.BindOnIndexChanged(this.zKi);
+                var o = this.GetItem(5),
+                    o = LguiUtil_1.LguiUtil.DuplicateActor(o.GetOwner(), e);
+                await (s = new PhotographOptionSetup_1.PhotographOptionSetup).CreateByActorAsync(o), s.Initialize(t), s.BindOnIndexChanged(this.zKi);
                 break;
             case 1:
-                h = this.GetItem(6), h = LguiUtil_1.LguiUtil.DuplicateActor(h.GetOwner(), e);
-                await (s = new PhotographValueSetup_1.PhotographValueSetup).CreateThenShowByActorAsync(h), s.Initialize(t)
+                o = this.GetItem(6), o = LguiUtil_1.LguiUtil.DuplicateActor(o.GetOwner(), e);
+                await (s = new PhotographValueSetup_1.PhotographValueSetup).CreateByActorAsync(o), s.Initialize(t);
+                break;
+            case 2:
+                o = this.GetItem(13), o = LguiUtil_1.LguiUtil.DuplicateActor(o.GetOwner(), e);
+                await (s = new PhotographDropDownSetup_1.PhotographDropDownSetup).CreateByActorAsync(o), s.Initialize(t);
+                break;
+            case 3:
+                o = this.GetItem(14), o = LguiUtil_1.LguiUtil.DuplicateActor(o.GetOwner(), e);
+                await (s = new PhotographValueWithoutTitleSetup_1.PhotographValueWithoutTitleSetup).CreateByActorAsync(o), s.Initialize(t)
         }
         this.kKi.set(t, s)
     }
@@ -242,15 +254,15 @@ class PhotographSetupView extends UiViewBase_1.UiViewBase {
         t && this.ZKi()
     }
     ZKi() {
-        for (const o of this.kKi.values()) o.SetEnable(!0);
+        for (const h of this.kKi.values()) h.SetEnable(!0);
         var t, i, e = ModelManager_1.ModelManager.PhotographModel.GetAllPhotographOption(),
             s = ConfigManager_1.ConfigManager.PhotographConfig;
         for ([t, i] of e) {
-            var h = s.GetPhotoSetupConfig(t);
-            if (0 === h.Type) {
-                h = h.SubOptions.get(i);
-                if (h)
-                    for (const r of h.ArrayInt) this.fQi(r).SetEnable(!1)
+            var o = s.GetPhotoSetupConfig(t);
+            if (0 === o.Type) {
+                o = o.SubOptions.get(i);
+                if (o)
+                    for (const r of o.ArrayInt) this.fQi(r).SetEnable(!1)
             }
         }
     }

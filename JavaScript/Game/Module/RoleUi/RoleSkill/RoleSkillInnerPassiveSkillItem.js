@@ -14,7 +14,9 @@ class RoleSkillInnerPassiveSkillItem extends RoleSkillTreeSkillItemBase_1.RoleSk
             [4, UE.UIItem],
             [5, UE.UISprite],
             [6, UE.UIItem],
-            [7, UE.UISprite]
+            [7, UE.UISprite],
+            [8, UE.UIItem],
+            [9, UE.UITexture]
         ]
     }
     GetSkillIconItem() {
@@ -43,6 +45,12 @@ class RoleSkillInnerPassiveSkillItem extends RoleSkillTreeSkillItemBase_1.RoleSk
     }
     GetRightBranchIcon() {
         return this.GetSprite(7)
+    }
+    GetShowTagItem() {
+        return this.GetItem(8)
+    }
+    GetShowTagTex() {
+        return this.GetTexture(9)
     }
 }
 exports.RoleSkillInnerPassiveSkillItem = RoleSkillInnerPassiveSkillItem;

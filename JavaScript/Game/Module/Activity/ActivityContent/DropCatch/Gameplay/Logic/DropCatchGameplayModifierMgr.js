@@ -6,40 +6,40 @@ const TimeUtil_1 = require("../../../../../../Common/TimeUtil"),
     DropCatchGameplayBaseMgr_1 = require("./DropCatchGameplayBaseMgr");
 class DropCatchGameplayModifierMgr extends DropCatchGameplayBaseMgr_1.DropCatchGameplayBaseMgr {
     constructor() {
-        super(...arguments), this.FKg = new Map, this.NKg = 0, this.VKg = new Set, this.HKg = new Set, this.jKg = new Map
+        super(...arguments), this.VKg = new Map, this.HKg = 0, this.jKg = new Set, this.$Kg = new Set, this.WKg = new Map
     }
     Init() {
-        this.FKg.clear(), this.NKg = 0, this.VKg.clear(), this.HKg.clear()
+        this.VKg.clear(), this.HKg = 0, this.jKg.clear(), this.$Kg.clear()
     }
     OnTick(i) {
-        this.VKg.clear();
-        for (var [e, s] of this.FKg) {
-            this.HKg.clear();
+        this.jKg.clear();
+        for (var [e, s] of this.VKg) {
+            this.$Kg.clear();
             let t = !1;
-            for (var [r, o] of s) !o.Duration || o.Duration <= 0 || (o.Duration -= i, o.Duration <= 0 && (this.HKg.add(r), t = !0));
-            for (const a of this.HKg) s.delete(a);
-            t && this.VKg.add(e)
+            for (var [r, o] of s) !o.Duration || o.Duration <= 0 || (o.Duration -= i, o.Duration <= 0 && (this.$Kg.add(r), t = !0));
+            for (const a of this.$Kg) s.delete(a);
+            t && this.jKg.add(e)
         }
-        for (const t of this.VKg) this.$Kg(t)
+        for (const t of this.jKg) this.KKg(t)
     }
     AddModifierToAttr(t, i, e, s) {
-        let r = this.FKg.get(t),
-            o = (r || (r = new Map, this.FKg.set(t, r)), s);
+        let r = this.VKg.get(t),
+            o = (r || (r = new Map, this.VKg.set(t, r)), s);
         o && (o *= TimeUtil_1.TimeUtil.InverseMillisecond);
-        s = ++this.NKg;
+        s = ++this.HKg;
         return r.set(s, {
             Type: i,
             Value: e,
             Duration: o
-        }), this.$Kg(t), s
+        }), this.KKg(t), s
     }
     RemoveModifierFromAttr(t, i) {
-        var e = this.FKg.get(t);
-        e && (e.delete(i), 0 === e.size && this.FKg.delete(t), this.$Kg(t))
+        var e = this.VKg.get(t);
+        e && (e.delete(i), 0 === e.size && this.VKg.delete(t), this.KKg(t))
     }
-    $Kg(t) {
+    KKg(t) {
         var i = t.GetBaseValue(),
-            s = this.FKg.get(t);
+            s = this.VKg.get(t);
         let r = i;
         if (s && 0 < s.size) {
             let t = void 0,
@@ -60,14 +60,14 @@ class DropCatchGameplayModifierMgr extends DropCatchGameplayBaseMgr_1.DropCatchG
         t.SetFinalValue(r)
     }
     AddSkillModifier(t, i) {
-        this.jKg.set(t, i)
+        this.WKg.set(t, i)
     }
     ClearAllSkillModifiers() {
-        for (var [t, i] of this.jKg) this.RemoveModifierFromAttr(t, i);
-        this.jKg.clear()
+        for (var [t, i] of this.WKg) this.RemoveModifierFromAttr(t, i);
+        this.WKg.clear()
     }
     Destroy() {
-        this.FKg.clear(), this.VKg.clear(), this.HKg.clear()
+        this.VKg.clear(), this.jKg.clear(), this.$Kg.clear()
     }
 }
 exports.DropCatchGameplayModifierMgr = DropCatchGameplayModifierMgr;

@@ -13,7 +13,7 @@ const UE = require("ue"),
     TOP_RANK_COUNT = 3;
 class PinballRankItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.HJC = void 0, this.bqC = () => {
+        super(...arguments), this.Bsp = void 0, this.a5C = () => {
             return new PinballRankRoleHeadItem_1.PinballRankRoleHeadItem
         }
     }
@@ -31,31 +31,31 @@ class PinballRankItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.HJC = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(6), this.bqC, this.GetItem(8).GetOwner())
+        this.Bsp = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(6), this.a5C, this.GetItem(8).GetOwner())
     }
     Refresh(i, e, t) {
-        i.HasData ? this.jJC(t + 1) : (this.GetTexture(0)?.SetUIActive(!1), this.GetText(1)?.SetUIActive(!1)), this.$JC(i), this.kNC(i)
+        i.HasData ? this.ksp(t + 1) : (this.GetTexture(0)?.SetUIActive(!1), this.GetText(1)?.SetUIActive(!1)), this.qsp(i), this.c6C(i)
     }
-    jJC(i) {
+    ksp(i) {
         var e, t = this.GetTexture(0),
             r = this.GetText(1),
             s = this.GetText(2);
-        i <= TOP_RANK_COUNT ? (t?.SetUIActive(!0), r?.SetUIActive(!1), s?.SetUIActive(!1), t && ((e = this.m0p(i)) ? this.SetTextureByPath(e, t) : (t.SetUIActive(!1), r?.SetUIActive(!0), r?.SetText(i.toString())))) : (t?.SetUIActive(!1), r?.SetUIActive(!0), s?.SetUIActive(!1), r?.SetText(i.toString()))
+        i <= TOP_RANK_COUNT ? (t?.SetUIActive(!0), r?.SetUIActive(!1), s?.SetUIActive(!1), t && ((e = this.PKp(i)) ? this.SetTextureByPath(e, t) : (t.SetUIActive(!1), r?.SetUIActive(!0), r?.SetText(i.toString())))) : (t?.SetUIActive(!1), r?.SetUIActive(!0), s?.SetUIActive(!1), r?.SetText(i.toString()))
     }
-    m0p(i) {
+    PKp(i) {
         i = PinballDefine_1.pinballRankTopIconResourceKeys[i];
         if (i) {
             i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i);
             if (i) return i
         }
     }
-    $JC(i) {
+    qsp(i) {
         var e;
         i.HasData ? (this.GetText(3)?.SetUIActive(!0), this.GetText(2)?.SetUIActive(!1), this.GetText(3)?.SetText(i.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "Pinball_Level_TowerLevelInfo", i.TowerLevel), e = TimeUtil_1.TimeUtil.GetTimeDataFormatWithHour(i.CostTime), this.GetText(5)?.SetText(e)) : (this.GetText(3)?.SetUIActive(!0), this.GetText(2)?.SetUIActive(!0), this.GetText(3)?.SetText(i.Name), this.GetText(4)?.SetText(""), this.GetText(5)?.SetText(""), this.GetTexture(0)?.SetUIActive(!1), this.GetText(1)?.SetUIActive(!1))
     }
-    kNC(i) {
+    c6C(i) {
         var e = i.Formation;
-        e && 0 < e.length ? (this.HJC?.GetRootUiItem()?.SetUIActive(!0), this.GetText(7)?.SetUIActive(!1), this.HJC?.RefreshByData(e)) : (this.HJC?.GetRootUiItem()?.SetUIActive(!1), i.IsMyRank && !i.HasData ? this.GetText(7)?.SetUIActive(!0) : this.GetText(7)?.SetUIActive(!1))
+        e && 0 < e.length ? (this.Bsp?.GetRootUiItem()?.SetUIActive(!0), this.GetText(7)?.SetUIActive(!1), this.Bsp?.RefreshByData(e)) : (this.Bsp?.GetRootUiItem()?.SetUIActive(!1), i.IsMyRank && !i.HasData ? this.GetText(7)?.SetUIActive(!0) : this.GetText(7)?.SetUIActive(!1))
     }
 }
 exports.PinballRankItem = PinballRankItem;

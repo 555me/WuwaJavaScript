@@ -64,19 +64,19 @@ class MultiSkillData {
         }
     }
     V5_(t) {
-        this.Zfp(t), 0 < t.StartTime && (t.StartTimerHandle = TimerSystem_1.FlowTimeTimerSystem.Delay(() => {
+        this.lVp(t), 0 < t.StartTime && (t.StartTimerHandle = TimerSystem_1.FlowTimeTimerSystem.Delay(() => {
             t.MultiSkillStartStamp = 0, this.Lzo(t), t.StartTimerHandle = void 0
         }, t.StartTime * TimeUtil_1.TimeUtil.InverseMillisecond)), 0 < t.StopTime && (t.StopTimerHandle = TimerSystem_1.FlowTimeTimerSystem.Delay(() => {
             t.MultiSkillStopStamp = 0, t.NextSkillId = 0, this.Tzo(t), t.StopTimerHandle = void 0
         }, t.StopTime * TimeUtil_1.TimeUtil.InverseMillisecond))
     }
-    Zfp(t) {
+    lVp(t) {
         var i = t.StartTimerHandle,
             i = (i && (TimerSystem_1.FlowTimeTimerSystem.Remove(i), t.StartTimerHandle = void 0), t.StopTimerHandle);
         i && (TimerSystem_1.FlowTimeTimerSystem.Remove(i), t.StopTimerHandle = void 0)
     }
     j5_(t, i) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "提前结束多段技能", ["技能Id", t.CurSkillId], ["reason", i], ["entity", this.EntityId], ["vision", this.VisionEntityId]), t.NextSkillId = 0, t.MultiSkillStartStamp = 0, t.MultiSkillStopStamp = 0, this.Tzo(t), this.Zfp(t)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "提前结束多段技能", ["技能Id", t.CurSkillId], ["reason", i], ["entity", this.EntityId], ["vision", this.VisionEntityId]), t.NextSkillId = 0, t.MultiSkillStartStamp = 0, t.MultiSkillStopStamp = 0, this.Tzo(t), this.lVp(t)
     }
     ResetMultiSkills(t, i = !1) {
         var e = this.MultiSkillInfoMap.get(t);

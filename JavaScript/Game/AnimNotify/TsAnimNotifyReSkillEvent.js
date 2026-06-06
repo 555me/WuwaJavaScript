@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 });
 const UE = require("ue"),
+    TsAnimNotifyBase_1 = require("./TsAnimNotifyBase"),
     Log_1 = require("../../Core/Common/Log"),
     ResourceSystem_1 = require("../../Core/Resource/ResourceSystem"),
     FNameUtil_1 = require("../../Core/Utils/FNameUtil"),
@@ -13,11 +14,13 @@ const UE = require("ue"),
     BulletUtil_1 = require("../NewWorld/Bullet/BulletUtil"),
     BaseSkillComponent_1 = require("../NewWorld/Character/Common/Component/Skill/BaseSkillComponent"),
     TsBaseVehicle_1 = require("../NewWorld/Vehicle/TsBaseVehicle");
-class TsAnimNotifyReSkillEvent extends UE.KuroAnimNotify {
+class TsAnimNotifyReSkillEvent extends TsAnimNotifyBase_1.default {
     constructor() {
         super(...arguments), this.子弹数据名 = void 0, this.子弹出生位置偏移 = void 0, this.子弹初速度偏移 = void 0, this.子弹id数组 = void 0, this.子弹出生位置偏移数组 = void 0, this.子弹初速度偏移数组 = void 0, this.使用子弹id数组 = !1, this.使用召唤者子弹 = !1, this.随机子弹权重数组 = void 0, this.传入当前实体位置 = !1, this.骨骼名字 = void 0, this.指定Tag的Component = void 0, this.通知实体子弹动画帧事件 = !1
     }
-    Constructor() {}
+    Constructor() {
+        super.Constructor()
+    }
     K2_Notify(s, r) {
         let n = s.GetOwner();
         if (n instanceof TsBaseCharacter_1.default || n instanceof TsBaseVehicle_1.default) {
@@ -35,32 +38,32 @@ class TsAnimNotifyReSkillEvent extends UE.KuroAnimNotify {
             if (!i?.Valid) return !1;
             var h = i.GetCurrentMontageCorrespondingSkillId(),
                 a = 0 !== h ? h : i.GetSkillIdWithGroupId(BaseSkillComponent_1.SKILL_GROUP_MAIN),
-                v = i.GetExtraTargetLocation(a);
+                u = i.GetExtraTargetLocation(a);
             if (this.使用子弹id数组) {
                 var e = this.子弹id数组.Num(),
                     h = this.GetRandomIndex(),
-                    u = this.子弹出生位置偏移数组.Num(),
+                    v = this.子弹出生位置偏移数组.Num(),
                     f = this.子弹初速度偏移数组.Num();
                 if (0 <= h && h < e) {
                     if (!this.CanCreateBullet(n, r, h)) return !1;
                     let e = void 0,
                         t = void 0;
-                    h < u && (e = this.子弹出生位置偏移数组.Get(h)), h < f && (t = this.子弹初速度偏移数组.Get(h)), this.通知实体子弹动画帧事件 && EventSystem_1.EventSystem.EmitWithTarget(s, EventDefine_1.EEventName.PreBulletCreateFromAnimNotify);
-                    i = BulletUtil_1.BulletUtil.CreateBulletFromAN(s, this.子弹id数组.Get(h), l, a, !1, o, v, e, t);
+                    h < v && (e = this.子弹出生位置偏移数组.Get(h)), h < f && (t = this.子弹初速度偏移数组.Get(h)), this.通知实体子弹动画帧事件 && EventSystem_1.EventSystem.EmitWithTarget(s, EventDefine_1.EEventName.PreBulletCreateFromAnimNotify);
+                    i = BulletUtil_1.BulletUtil.CreateBulletFromAN(s, this.子弹id数组.Get(h), l, a, !1, o, u, e, t);
                     this.通知实体子弹动画帧事件 && EventSystem_1.EventSystem.EmitWithTarget(s, EventDefine_1.EEventName.PostBulletCreateFromAnimNotify, i)
                 } else
                     for (let i = 0; i < e; i++)
                         if (this.CanCreateBullet(n, r, i)) {
                             let e = void 0,
                                 t = void 0;
-                            u > i && (e = this.子弹出生位置偏移数组.Get(i)), f > i && (t = this.子弹初速度偏移数组.Get(i)), this.通知实体子弹动画帧事件 && EventSystem_1.EventSystem.EmitWithTarget(s, EventDefine_1.EEventName.PreBulletCreateFromAnimNotify);
-                            var _ = BulletUtil_1.BulletUtil.CreateBulletFromAN(s, this.子弹id数组.Get(i), l, a, !1, o, v, e, t);
+                            v > i && (e = this.子弹出生位置偏移数组.Get(i)), f > i && (t = this.子弹初速度偏移数组.Get(i)), this.通知实体子弹动画帧事件 && EventSystem_1.EventSystem.EmitWithTarget(s, EventDefine_1.EEventName.PreBulletCreateFromAnimNotify);
+                            var _ = BulletUtil_1.BulletUtil.CreateBulletFromAN(s, this.子弹id数组.Get(i), l, a, !1, o, u, e, t);
                             this.通知实体子弹动画帧事件 && EventSystem_1.EventSystem.EmitWithTarget(s, EventDefine_1.EEventName.PostBulletCreateFromAnimNotify, _)
                         }
             } else {
                 if (!this.CanCreateBullet(n, r, 0)) return !1;
                 this.通知实体子弹动画帧事件 && EventSystem_1.EventSystem.EmitWithTarget(s, EventDefine_1.EEventName.PreBulletCreateFromAnimNotify);
-                h = BulletUtil_1.BulletUtil.CreateBulletFromAN(s, this.子弹数据名.toString(), l, a, !1, o, v, this.子弹出生位置偏移, this.子弹初速度偏移);
+                h = BulletUtil_1.BulletUtil.CreateBulletFromAN(s, this.子弹数据名.toString(), l, a, !1, o, u, this.子弹出生位置偏移, this.子弹初速度偏移);
                 this.通知实体子弹动画帧事件 && EventSystem_1.EventSystem.EmitWithTarget(s, EventDefine_1.EEventName.PostBulletCreateFromAnimNotify, h)
             }
             return !0
@@ -100,7 +103,7 @@ class TsAnimNotifyReSkillEvent extends UE.KuroAnimNotify {
     GetRandomIndex() {
         var s = this.随机子弹权重数组.Num();
         if (!(s <= 0))
-            if (s !== this.子弹id数组.Num()) Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 28, "随机子弹权重数量对不上！");
+            if (s !== this.子弹id数组.Num()) Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 28, "随机子弹权重数量对不上！！");
             else {
                 let t = 0;
                 for (let e = 0; e < s; e++) {

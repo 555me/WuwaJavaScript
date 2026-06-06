@@ -10,7 +10,7 @@ const UE = require("ue"),
     LoadAsyncPromise_1 = require("../../../../UiComponent/LoadAsyncPromise");
 class PinballRoleSpineItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.RoleId = 0, this.RoleSpineAnim = "Attack", this.v$e = !1, this.mOC = void 0, this.gOC = void 0
+        super(...arguments), this.RoleId = 0, this.RoleSpineAnim = "Attack", this.v$e = !1, this.U4C = void 0, this.D4C = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -32,12 +32,12 @@ class PinballRoleSpineItem extends UiPanelBase_1.UiPanelBase {
     async LoadRoleSpineAsync(i) {
         i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(i);
         if (!i) return !1;
-        this.CancelLoadRoleSpine(), this.mOC = new LoadAsyncPromise_1.LoadAsyncPromise(i.SpineAtlasPath, UE.SpineAtlasAsset), this.gOC = new LoadAsyncPromise_1.LoadAsyncPromise(i.SpineSkeletonDataPath, UE.SpineSkeletonDataAsset);
-        var e, s, [i, t] = await Promise.all([this.mOC.Promise, this.gOC.Promise]);
-        return !(!i || !t || (e = this.GetSpine(0), s = this.GetSpine(1), !(e && s && e.IsValid() && s.IsValid())) || (e.Atlas = i, e.SkeletonData = t, s.Atlas = i, s.SkeletonData = t, this.mOC = void 0, this.gOC = void 0))
+        this.CancelLoadRoleSpine(), this.U4C = new LoadAsyncPromise_1.LoadAsyncPromise(i.SpineAtlasPath, UE.SpineAtlasAsset), this.D4C = new LoadAsyncPromise_1.LoadAsyncPromise(i.SpineSkeletonDataPath, UE.SpineSkeletonDataAsset);
+        var e, s, [i, t] = await Promise.all([this.U4C.Promise, this.D4C.Promise]);
+        return !(!i || !t || (e = this.GetSpine(0), s = this.GetSpine(1), !(e && s && e.IsValid() && s.IsValid())) || (e.Atlas = i, e.SkeletonData = t, s.Atlas = i, s.SkeletonData = t, this.U4C = void 0, this.D4C = void 0))
     }
     CancelLoadRoleSpine() {
-        this.mOC && (this.mOC.CancelAsyncLoad(), this.mOC = void 0), this.gOC && (this.gOC.CancelAsyncLoad(), this.gOC = void 0)
+        this.U4C && (this.U4C.CancelAsyncLoad(), this.U4C = void 0), this.D4C && (this.D4C.CancelAsyncLoad(), this.D4C = void 0)
     }
     SetSpineAnim(i, e = !0) {
         this.v$e || (this.GetSpine(0).SetAnimation(0, i, e), this.GetSpine(1).SetAnimation(0, i, e))

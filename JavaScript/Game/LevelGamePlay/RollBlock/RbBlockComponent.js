@@ -121,5 +121,5 @@ let RbBlockComponent = class RbBlockComponent extends RbBaseComponent_1.RbBaseCo
         void 0 === o ? Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 31, "[SetActorLocation] ActorComp is undefined") : o.SetActorLocationAndRotation(t.ToUeVector(), e.ToUeRotator(), "RollBlockController")
     }
 };
-RbBlockComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(337)], RbBlockComponent), exports.RbBlockComponent = RbBlockComponent;
+RbBlockComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(338)], RbBlockComponent), exports.RbBlockComponent = RbBlockComponent;
 //# sourceMappingURL=RbBlockComponent.js.map

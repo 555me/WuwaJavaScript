@@ -16,13 +16,13 @@ class PinballBattleMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy {
         return !1
     }
     async OnBeforeStartAsync() {
-        await Promise.all([this.NdC()])
+        await Promise.all([this.uCC()])
     }
     OnStart() {
         this.BattlePanel.GetOriginalItem()?.SetAsFirstHierarchy()
     }
-    async NdC() {
-        this.BattlePanel = await this.CreateChildPanel("UiItem_FlipperMainBattle", this.View.GetContentPanel(), PinballBattleMainBattlePanel_1.PinballBattleMainBattlePanel, !0, !0, 44)
+    async uCC() {
+        this.BattlePanel = await this.CreateChildPanel("UiItem_FlipperMainBattle", this.View.GetContentPanel(), PinballBattleMainBattlePanel_1.PinballBattleMainBattlePanel, !0, !0, 45)
     }
     async OnPlayingHideSequenceAsync() {
         var e;

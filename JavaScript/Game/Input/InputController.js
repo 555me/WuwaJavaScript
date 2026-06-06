@@ -35,6 +35,7 @@ const cpp_1 = require("cpp"),
     InputActionLogicFactory_1 = require("./InputActionLogic/InputActionLogicFactory"),
     InputDataTypeCreatorFactory_1 = require("./InputDataTypeCreator/InputDataTypeCreatorFactory"),
     InputEnums_1 = require("./InputEnums"),
+    PTTInputLayer_1 = require("../KuroSimpleCombat/PTT/PTTInput/PTTInputLayer"),
     KEY_RELEASED_TIME = -1;
 class InputController extends ControllerBase_1.ControllerBase {
     static IsAllMoveEnable() {
@@ -263,6 +264,8 @@ class InputController extends ControllerBase_1.ControllerBase {
                 return new PanoramicInputLayer_1.PanoramicInputLayer;
             case 11:
                 return new OverShoulderInputLayer_1.OverShoulderInputLayer;
+            case 12:
+                return new PTTInputLayer_1.PotatoInputLayer;
             default:
                 return
         }
@@ -317,7 +320,7 @@ exports.InputController = InputController, (_a = InputController).HMe = Stats_1.
     var e, n = ModelManager_1.ModelManager.InputDistributeModel;
     for ([e] of InputController.Model.GetPressTimes()) {
         var r = n.GetActionInputDistributeTagName(InputEnums_1.EInputAction[e]);
-        !r || n.IsTagMatchAnyCurrentInputTag(r) || InputController.InputAction(e, 2)
+        !r || n.IsTagMatchAnyCurrentInputTag(r) || n.IsPreventIgnoredAction(InputEnums_1.EInputAction[e]) || InputController.InputAction(e, 2)
     }
     _a.Model.NextFrameRefreshAxisValues()
 }, InputController.j$a = new Set;

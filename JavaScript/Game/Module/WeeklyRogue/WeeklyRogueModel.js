@@ -16,7 +16,16 @@ const Log_1 = require("../../../Core/Common/Log"),
     WeeklyRogueData_1 = require("./WeeklyRogueData");
 class WeeklyRogueModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.BuffList = [], this.I2u = new Map, this.ModifierIdInForce = 0, this.OptionMap = new Map, this.CurrentLayer = 0, this.MaxLayer = 0, this.CurrentBindId = 0, this.CurrentRoomTypeId = "", this.CurrentRoomId = 0, this.CurrentRoomType = 0, this.DescMode = 0, this.SelectRoleIdList = [], this.SelectEntry = void 0, this.CurrentActivityId = 0, this.IsOpenedViewByWorld = !1, this.lec = new StateRef_1.StateRef("game_rogue_room_type", "none")
+        super(...arguments), this.BuffList = [], this.I2u = new Map, this.ModifierIdInForce = 0, this.OptionMap = new Map, this.ol0 = new Map, this.CurrentLayer = 0, this.MaxLayer = 0, this.CurrentBindId = 0, this.CurrentRoomTypeId = "", this.CurrentRoomId = 0, this.CurrentRoomType = 0, this.CurrentScore = 0, this.DescMode = 0, this.SelectRoleIdList = [], this.SelectEntry = void 0, this.CurrentActivityId = 0, this.IsOpenedViewByWorld = !1, this.lec = new StateRef_1.StateRef("game_rogue_room_type", "none")
+    }
+    get CurrencyDictMap() {
+        return this.ol0
+    }
+    SetCurrency(e, t) {
+        this.ol0.set(e, t)
+    }
+    GetCurrency(e) {
+        return this.ol0.get(e) ?? 0
     }
     get CycleId() {
         return this.ActivityDataNew?.CycleId ?? 0
@@ -106,10 +115,10 @@ class WeeklyRogueModel extends ModelBase_1.ModelBase {
         return e ? e.RecommendedRole : []
     }
     GetScoreRewardData() {
-        const a = [];
+        const i = [];
         var e = {
                 TabName: MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_WeeklyRogue_ScoreReward_Title"),
-                DataList: a
+                DataList: i
             },
             e = (this.ActivityDataNew?.AwardsInfoList?.forEach(e => {
                 var t, r, o = ConfigManager_1.ConfigManager.WeeklyRogueConfig.GetRogueWeeklyRewardConfig(e.v9n);
@@ -125,7 +134,7 @@ class WeeklyRogueModel extends ModelBase_1.ModelBase {
                     ClickFunction: () => {
                         WeeklyRogueController_1.WeeklyRogueController.Instance?.MultiRogueWeeklyRewardRequest()
                     }
-                }, a.push(o))
+                }, i.push(o))
             }), {
                 DataPageList: [e],
                 Source: "WeeklyRogue"

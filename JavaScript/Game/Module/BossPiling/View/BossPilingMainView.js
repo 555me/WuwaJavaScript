@@ -19,13 +19,13 @@ const UE = require("ue"),
     BOSS_PILING_HELP_ID = 551;
 class BossPilingMainView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.CNe = void 0, this.lqe = void 0, this.s6e = void 0, this.eGe = void 0, this.VqC = 0, this._fe = !0, this.bPe = void 0, this.oof = () => {
+        super(...arguments), this.CNe = void 0, this.lqe = void 0, this.s6e = void 0, this.eGe = void 0, this.s4C = 0, this._fe = !0, this.bPe = void 0, this.oof = () => {
             var e = new BossPilingBossTabItem_1.BossPilingBossTabItem;
             return e.IsSelectOnCb = this.gDf, e.OnToggleStateChangeFunction = this.Yai, e
-        }, this.gDf = e => this.VqC === e, this.Yai = e => {
-            this.VqC = e, this.eGe.RefreshWithoutDataSync(), this.RefreshPanel()
+        }, this.gDf = e => this.s4C === e, this.Yai = e => {
+            this.s4C = e, this.eGe.RefreshWithoutDataSync(), this.RefreshPanel()
         }, this.iGu = () => {
-            UiManager_1.UiManager.OpenView("BossPilingLevelView", this.VqC)
+            UiManager_1.UiManager.OpenView("BossPilingLevelView", this.s4C)
         }, this.g3e = e => {
             ModelManager_1.ModelManager.BossPilingModel.CloseActivityView(e)
         }, this.J2i = () => {
@@ -59,7 +59,7 @@ class BossPilingMainView extends UiTickViewBase_1.UiTickViewBase {
         var e = ModelManager_1.ModelManager.BossPilingModel.CheckIsBossPiling();
         this.lqe.SetHomeBtnShowState(!e), this.s6e = new ButtonItem_1.ButtonItem(this.GetItem(5)), this.s6e.SetFunction(() => {
             UiManager_1.UiManager.OpenView("BossPilingTaskView")
-        }), this.eGe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), this.oof, this.GetItem(4).GetOwner()), this.VqC = this.CNe.GetFirstSelectLevel()
+        }), this.eGe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), this.oof, this.GetItem(4).GetOwner()), this.s4C = this.CNe.GetFirstSelectLevel()
     }
     OnBeforeShow() {
         this.RefreshRewardBtn();
@@ -85,8 +85,8 @@ class BossPilingMainView extends UiTickViewBase_1.UiTickViewBase {
         this.s6e.SetText(e[0] + "/" + e[1])
     }
     RefreshPanel() {
-        var e, i, t = ConfigManager_1.ConfigManager.BossPilingConfig.GetLevelInfo(this.VqC);
-        t && (this.bPe.PlayOrReplaySequenceByName("Switch"), e = this.CNe.GetLevelInfo(this.VqC), i = this.GetText(7).changeColor, this.SetTextureByPath(t.Bg, this.GetTexture(0)), 0 === e.BossHp ? (this.GetText(7)?.SetChangeColor(!0, i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "BossPilingActivity_Main05")) : (this.GetText(7)?.SetChangeColor(!1, i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "BossPilingActivity_Main04", e.BossHp)))
+        var e, i, t = ConfigManager_1.ConfigManager.BossPilingConfig.GetLevelInfo(this.s4C);
+        t && (this.bPe.PlayOrReplaySequenceByName("Switch"), e = this.CNe.GetLevelInfo(this.s4C), i = this.GetText(7).changeColor, this.SetTextureByPath(t.Bg, this.GetTexture(0)), 0 === e.BossHp ? (this.GetText(7)?.SetChangeColor(!0, i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "BossPilingActivity_Main05")) : (this.GetText(7)?.SetChangeColor(!1, i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "BossPilingActivity_Main04", e.BossHp)))
     }
 }
 exports.BossPilingMainView = BossPilingMainView;

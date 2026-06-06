@@ -22,12 +22,12 @@ class FlowActionPlaySequenceData extends FlowActionBase_1.FlowActionBase {
         }
     }
     OnExecute() {
-        var e = this.ActionInfo.Params;
-        StringUtils_1.StringUtils.IsEmpty(e.Path) ? (ControllerHolder_1.ControllerHolder.FlowController.LogError("SequenceData路径为空"), this.FinishExecute(!0)) : ("LevelA" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel ? ModelManager_1.ModelManager.SequenceModel.Type = 0 : "LevelB" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel && (ModelManager_1.ModelManager.SequenceModel.Type = 1), this.Context.IsBackground ? SequenceController_1.SequenceController.LoadData(e, () => {
+        var e, t = this.ActionInfo.Params;
+        StringUtils_1.StringUtils.IsEmpty(t.Path) ? (ControllerHolder_1.ControllerHolder.FlowController.LogError("SequenceData路径为空"), this.FinishExecute(!0)) : ("LevelA" === (e = ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel) || "ControlEntity" === e ? ModelManager_1.ModelManager.SequenceModel.Type = 0 : "LevelB" === e && (ModelManager_1.ModelManager.SequenceModel.Type = 1), this.Context.IsBackground ? SequenceController_1.SequenceController.LoadData(t, () => {
             this.Q$i().finally(() => {
                 this.FinishExecute(!0)
             })
-        }) : (EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.PlotSequencePlay, this.owt), SequenceController_1.SequenceController.Play(e, [], this.Mxe, !0, !0, this.Context.IsWaitRenderData, 1)))
+        }) : (EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.PlotSequencePlay, this.owt), SequenceController_1.SequenceController.Play(t, [], this.Mxe, "ControlEntity" !== e, !0, this.Context.IsWaitRenderData, 1, !1, "ControlEntity" === e)))
     }
     OnInterruptExecute() {
         ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.PlotSequencePlay, this.owt) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotSequencePlay, this.owt), this.Q$i().finally(() => {

@@ -11,9 +11,9 @@ const UE = require("ue"),
     LoopScrollView_1 = require("../../../../Util/ScrollView/LoopScrollView");
 class PhantomManagerConfigRemovePopItem extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.CurrentSelected = 0, this.LoopScrollView = void 0, this.CurData = void 0, this.gdC = () => {
+        super(...arguments), this.CurrentSelected = 0, this.LoopScrollView = void 0, this.CurData = void 0, this.FgC = () => {
             -1 !== this.CurrentSelected && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "PhantomProject_Reorganize_Des_3", this.CurData.DiscardList.length), this.CurrentSelected = -1, this.LoopScrollView.RefreshByData(this.CurData.DiscardList, !1, void 0, !0), this.GetExtendToggle(2)?.SetToggleState(0), this.GetItem(9)?.SetUIActive(0 === this.CurData.DiscardList.length))
-        }, this.CdC = () => {
+        }, this.NgC = () => {
             1 !== this.CurrentSelected && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "PhantomProject_Reorganize_Des_4", this.CurData.LockList.length), this.GetExtendToggle(0)?.SetToggleState(0), this.CurrentSelected = 1, this.LoopScrollView.RefreshByData(this.CurData.LockList, !1, void 0, !0), this.GetItem(9)?.SetUIActive(0 === this.CurData.LockList.length))
         }, this.J2i = () => {
             this.CloseMe()
@@ -38,14 +38,14 @@ class PhantomManagerConfigRemovePopItem extends UiViewBase_1.UiViewBase {
             [8, UE.UIButtonComponent],
             [9, UE.UIItem]
         ], this.BtnBindInfo = [
-            [0, this.gdC],
-            [2, this.CdC],
+            [0, this.FgC],
+            [2, this.NgC],
             [7, this.J2i],
             [8, this.iGu]
         ]
     }
     OnStart() {
-        this.CurData = this.OpenParam, this.LoopScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(5), this.GetItem(6).GetOwner(), this.oWi), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "PhantomProject_Reorganize_Des_1", this.CurData.DiscardList.length), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "PhantomProject_Reorganize_Des_2", this.CurData.LockList.length), 0 !== this.CurData.DiscardList.length ? (this.GetExtendToggle(0)?.SetToggleState(1), this.gdC()) : (this.GetExtendToggle(2)?.SetToggleState(1), this.CdC())
+        this.CurData = this.OpenParam, this.LoopScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(5), this.GetItem(6).GetOwner(), this.oWi), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "PhantomProject_Reorganize_Des_1", this.CurData.DiscardList.length), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "PhantomProject_Reorganize_Des_2", this.CurData.LockList.length), 0 !== this.CurData.DiscardList.length ? (this.GetExtendToggle(0)?.SetToggleState(1), this.FgC()) : (this.GetExtendToggle(2)?.SetToggleState(1), this.NgC())
     }
 }
 exports.PhantomManagerConfigRemovePopItem = PhantomManagerConfigRemovePopItem;

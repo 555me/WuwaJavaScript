@@ -21,7 +21,7 @@ class MotorcycleArrowMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy
         this.kht()
     }
     async uRd() {
-        this.FightInfoPanel = await this.CreateChildPanel("UiView_MotorcycleBattleMain", this.View.GetContentPanel(), MotorcycleArrowBattleMain_1.MotorcycleArrowBattleMain, !0, !0, 41)
+        this.FightInfoPanel = await this.CreateChildPanel("UiView_MotorcycleBattleMain", this.View.GetContentPanel(), MotorcycleArrowBattleMain_1.MotorcycleArrowBattleMain, !0, !0, 42)
     }
     async oXc() {
         Info_1.Info.IsInTouch() || this.DesktopSkillPanel || await this.sXc()
@@ -30,16 +30,16 @@ class MotorcycleArrowMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy
         !Info_1.Info.IsInTouch() || this.MobileSkillPanel || await this.nXc()
     }
     async nXc() {
-        this.MobileSkillPanel = await this.CreateChildPanel("DynMotorcycleSkill", this.View.GetContentPanel(), MotorcycleArrowSkillPanel_1.MotorcycleArrowSkillPanel, !0, !0, 36)
+        this.MobileSkillPanel = await this.CreateChildPanel("DynMotorcycleSkill", this.View.GetContentPanel(), MotorcycleArrowSkillPanel_1.MotorcycleArrowSkillPanel, !0, !0, 37)
     }
     async sXc() {
-        this.DesktopSkillPanel = await this.CreateChildPanel("PC_DynMotorcycleSkill", UiLayer_1.UiLayer.GetBattleViewUnit(1), MotorcycleArrowSkillPanel_1.MotorcycleArrowSkillPanel, !0, !0, 35)
+        this.DesktopSkillPanel = await this.CreateChildPanel("PC_DynMotorcycleSkill", UiLayer_1.UiLayer.GetBattleViewUnit(1), MotorcycleArrowSkillPanel_1.MotorcycleArrowSkillPanel, !0, !0, 36)
     }
     OnAfterShow() {
-        this.FightInfoPanel.Show(), this.MobileSkillPanel?.Show(), this.DesktopSkillPanel?.Show(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddBattleUiCommonChildVisibleReason(4), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(0, 38, !1, !0)
+        this.FightInfoPanel.Show(), this.MobileSkillPanel?.Show(), this.DesktopSkillPanel?.Show(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddBattleUiCommonChildVisibleReason(4), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(0, 39, !1, !0)
     }
     OnAfterHide() {
-        this.FightInfoPanel.Hide(), this.MobileSkillPanel?.Hide(), this.DesktopSkillPanel?.Hide(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveBattleUiCommonChildVisibleReason(4), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(0, 38, !0, !0)
+        this.FightInfoPanel.Hide(), this.MobileSkillPanel?.Hide(), this.DesktopSkillPanel?.Hide(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveBattleUiCommonChildVisibleReason(4), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(0, 39, !0, !0)
     }
     Oht() {
         var e = (0, puerts_1.$ref)(void 0),

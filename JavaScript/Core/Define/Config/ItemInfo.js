@@ -110,6 +110,15 @@ class ItemInfo {
     get ShowInBag() {
         return this.showinbag()
     }
+    get ConvertItems() {
+        return GameUtils_1.GameUtils.ConvertToMap(this.convertitemsLength(), this.convertitemsKey, this.convertitemsValue, this)
+    }
+    convertitemsKey(t) {
+        return this.convertitems(t)?.key()
+    }
+    convertitemsValue(t) {
+        return this.convertitems(t)?.value()
+    }
     get Destructible() {
         return this.destructible()
     }
@@ -306,24 +315,35 @@ class ItemInfo {
         var t = this.J7.__offset(this.z7, 62);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    destructible() {
+    GetConvertitemsAt(t, i) {
+        return this.convertitems(t)
+    }
+    convertitems(t, i) {
+        var s = this.J7.__offset(this.z7, 64);
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+    }
+    convertitemsLength() {
         var t = this.J7.__offset(this.z7, 64);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    destructible() {
+        var t = this.J7.__offset(this.z7, 66);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     itembufftype() {
-        var t = this.J7.__offset(this.z7, 66);
+        var t = this.J7.__offset(this.z7, 68);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     specialitem() {
-        var t = this.J7.__offset(this.z7, 68);
-        return !!t && !!this.J7.readInt8(this.z7 + t)
-    }
-    uiplayitem() {
         var t = this.J7.__offset(this.z7, 70);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    isbuffitem() {
+    uiplayitem() {
         var t = this.J7.__offset(this.z7, 72);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
+    }
+    isbuffitem() {
+        var t = this.J7.__offset(this.z7, 74);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
 }

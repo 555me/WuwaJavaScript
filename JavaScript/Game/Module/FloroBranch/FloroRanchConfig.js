@@ -8,15 +8,17 @@ const Log_1 = require("../../../Core/Common/Log"),
     FloroRanchAudioAll_1 = require("../../../Core/Define/ConfigQuery/FloroRanchAudioAll"),
     FloroRanchBuffById_1 = require("../../../Core/Define/ConfigQuery/FloroRanchBuffById"),
     FloroRanchCardAll_1 = require("../../../Core/Define/ConfigQuery/FloroRanchCardAll"),
+    FloroRanchCardById_1 = require("../../../Core/Define/ConfigQuery/FloroRanchCardById"),
     FloroRanchCardGroupAll_1 = require("../../../Core/Define/ConfigQuery/FloroRanchCardGroupAll"),
     FloroRanchCurrencyAll_1 = require("../../../Core/Define/ConfigQuery/FloroRanchCurrencyAll"),
-    FloroRanchEventAll_1 = require("../../../Core/Define/ConfigQuery/FloroRanchEventAll"),
     FloroRanchFilterTypeAll_1 = require("../../../Core/Define/ConfigQuery/FloroRanchFilterTypeAll"),
     FloroRanchInsByActivityId_1 = require("../../../Core/Define/ConfigQuery/FloroRanchInsByActivityId"),
     FloroRanchRaceAll_1 = require("../../../Core/Define/ConfigQuery/FloroRanchRaceAll"),
+    FloroRanchRaceById_1 = require("../../../Core/Define/ConfigQuery/FloroRanchRaceById"),
     FloroRanchRarityAll_1 = require("../../../Core/Define/ConfigQuery/FloroRanchRarityAll"),
     FloroRanchRewardByActivityId_1 = require("../../../Core/Define/ConfigQuery/FloroRanchRewardByActivityId"),
     FloroRanchSkillAll_1 = require("../../../Core/Define/ConfigQuery/FloroRanchSkillAll"),
+    FloroRanchSkillById_1 = require("../../../Core/Define/ConfigQuery/FloroRanchSkillById"),
     FloroRanchSubInsById_1 = require("../../../Core/Define/ConfigQuery/FloroRanchSubInsById"),
     FloroRanchTagById_1 = require("../../../Core/Define/ConfigQuery/FloroRanchTagById"),
     FloroRanchTaskByActivityId_1 = require("../../../Core/Define/ConfigQuery/FloroRanchTaskByActivityId"),
@@ -24,6 +26,9 @@ const Log_1 = require("../../../Core/Common/Log"),
     FloroRanchTechByActivityId_1 = require("../../../Core/Define/ConfigQuery/FloroRanchTechByActivityId"),
     FloroRanchTerrainAll_1 = require("../../../Core/Define/ConfigQuery/FloroRanchTerrainAll"),
     FloroRanchToyAll_1 = require("../../../Core/Define/ConfigQuery/FloroRanchToyAll"),
+    FloroRanchToyById_1 = require("../../../Core/Define/ConfigQuery/FloroRanchToyById"),
+    FloroRanchWeeklyChoiceById_1 = require("../../../Core/Define/ConfigQuery/FloroRanchWeeklyChoiceById"),
+    FloroRanchWeeklyEventById_1 = require("../../../Core/Define/ConfigQuery/FloroRanchWeeklyEventById"),
     ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class FloroRanchConfig extends ConfigBase_1.ConfigBase {
     GetFloroRanchActivityConfig(o) {
@@ -44,13 +49,28 @@ class FloroRanchConfig extends ConfigBase_1.ConfigBase {
         var o = FloroRanchRarityAll_1.configFloroRanchRarityAll.GetConfigList();
         return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 58, "FloroRanchRarity表获取失败"), []) : o
     }
+    GetFloroRanchRaceConfig(o) {
+        var r = FloroRanchRaceById_1.configFloroRanchRaceById.GetConfig(o);
+        if (void 0 !== r) return r;
+        Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 78, "FloroRanchRace表无效id", ["id", o])
+    }
     GetFloroRanchRaceConfigList() {
         var o = FloroRanchRaceAll_1.configFloroRanchRaceAll.GetConfigList();
         return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 58, "FloroRanchRace表获取失败"), []) : o
     }
+    GetFloroRanchCardConfig(o) {
+        var r = FloroRanchCardById_1.configFloroRanchCardById.GetConfig(o);
+        if (void 0 !== r) return r;
+        Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 78, "FloroRanchCard表无效id", ["id", o])
+    }
     GetFloroRanchCardConfigList() {
         var o = FloroRanchCardAll_1.configFloroRanchCardAll.GetConfigList();
         return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 58, "FloroRanchCard表获取失败"), []) : o
+    }
+    GetFloroRanchToyConfig(o) {
+        var r = FloroRanchToyById_1.configFloroRanchToyById.GetConfig(o);
+        if (void 0 !== r) return r;
+        Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 78, "FloroRanchToy表无效id", ["id", o])
     }
     GetFloroRanchToyConfigList() {
         var o = FloroRanchToyAll_1.configFloroRanchToyAll.GetConfigList();
@@ -59,6 +79,11 @@ class FloroRanchConfig extends ConfigBase_1.ConfigBase {
     GetFloroRanchTerrainConfigList() {
         var o = FloroRanchTerrainAll_1.configFloroRanchTerrainAll.GetConfigList();
         return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 58, "FloroRanchTerrain表获取失败"), []) : o
+    }
+    GetFloroRanchSkillConfig(o) {
+        var r = FloroRanchSkillById_1.configFloroRanchSkillById.GetConfig(o);
+        if (void 0 !== r) return r;
+        Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 78, "FloroRanchSkill表无效id", ["id", o])
     }
     GetFloroRanchSkillConfigList() {
         var o = FloroRanchSkillAll_1.configFloroRanchSkillAll.GetConfigList();
@@ -93,9 +118,15 @@ class FloroRanchConfig extends ConfigBase_1.ConfigBase {
         if (void 0 !== r) return r;
         Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 78, "FloroRanchBuff表无效id", ["id", o])
     }
-    GetFloroRanchEventConfigList() {
-        var o = FloroRanchEventAll_1.configFloroRanchEventAll.GetConfigList();
-        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 78, "FloroRanchEvent表获取失败"), []) : o
+    GetFloroRanchWeeklyEventById(o) {
+        var r = FloroRanchWeeklyEventById_1.configFloroRanchWeeklyEventById.GetConfig(o);
+        if (void 0 !== r) return r;
+        Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 78, "FloroRanchWeeklyEvent表获取失败", ["id", o])
+    }
+    GetFloroRanchWeeklyChoiceById(o) {
+        var r = FloroRanchWeeklyChoiceById_1.configFloroRanchWeeklyChoiceById.GetConfig(o);
+        if (void 0 !== r) return r;
+        Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 78, "FloroRanchWeeklyChoice表获取失败", ["id", o])
     }
     GetFloroRanchAudioConfigList() {
         var o = FloroRanchAudioAll_1.configFloroRanchAudioAll.GetConfigList();

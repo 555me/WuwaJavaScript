@@ -111,8 +111,15 @@ let CharacterPassiveSkillComponent = class CharacterPassiveSkillComponent extend
         return !0
     }
     ForgetPassiveSkill(t, e = !1) {
-        var i;
-        1 === PassiveSkillById_1.configPassiveSkillById.GetConfig(t)?.ActionExecuteFlag ? SkillMessageController_1.SkillMessageController.PassiveSkillRemoveRequest(this.Entity, t) : void 0 !== (i = this.bOr.get(t)) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 19, "角色失去被动技能", ["owner", this.Entity.Id], ["skillId", t]), this.xOr.RemoveTrigger(i.TriggerHandle), this.bOr.delete(t), this.OnPassiveSkillRemoved(t, e))
+        if (1 === PassiveSkillById_1.configPassiveSkillById.GetConfig(t)?.ActionExecuteFlag) SkillMessageController_1.SkillMessageController.PassiveSkillRemoveRequest(this.Entity, t);
+        else {
+            var i = this.bOr.get(t);
+            if (void 0 !== i) {
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 19, "角色失去被动技能", ["owner", this.Entity.Id], ["skillId", t]), this.xOr.RemoveTrigger(i.TriggerHandle);
+                for (const s of i.Actions) s.Action === ESkillAction.Customize && s.Formula?.Dispose();
+                this.bOr.delete(t), this.OnPassiveSkillRemoved(t, e)
+            }
+        }
     }
     SetPassiveSkillActive(t, e) {
         t = this.bOr.get(t);
@@ -166,9 +173,8 @@ let CharacterPassiveSkillComponent = class CharacterPassiveSkillComponent extend
                         Action: i, IsHardLock: "1" === s[0], LockOnConfigId: Number(s[1] ?? 0), SkillTargetPriority: Number(s[2] ?? 8), ShowTarget: "1" === (s[3] ?? "1"), GlobalTarget: "1" === s[4]
                     };
                 case ESkillAction.Customize:
-                    return (t.ActionScriptParams?.length ? JSON.parse(t.ActionScriptParams) : {}).Owner = this.Entity, {
-                        Action: i,
-                        Formula: CharacterPassiveSkillCustomAction_1.CharacterPassiveSkillCustomAction.AddCustomAction(t, this.Entity, this.xOr.TriggerFormulaFunc)
+                    return {
+                        Action: i, Formula: CharacterPassiveSkillCustomAction_1.CharacterPassiveSkillCustomAction.AddCustomAction(t, this.Entity, this.xOr.TriggerFormulaFunc)
                     };
                 case ESkillAction.ReduceSkillCd:
                     return {

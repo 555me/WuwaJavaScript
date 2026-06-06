@@ -46,8 +46,8 @@ class RhythmShipSetItemBtnData {
 exports.RhythmShipSetItemBtnData = RhythmShipSetItemBtnData;
 class RhythmShipSetItemBtn extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     constructor() {
-        super(...arguments), this.Y0C = void 0, this.YP = () => {
-            this.Y0C?.()
+        super(...arguments), this.TSC = void 0, this.YP = () => {
+            this.TSC?.()
         }
     }
     OnRegisterComponent() {
@@ -60,7 +60,7 @@ class RhythmShipSetItemBtn extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
         ]
     }
     Refresh(t) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Text), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "RhythmShipSetItem_Btn"), this.Y0C = t.BtnCallBack
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t.Text), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "RhythmShipSetItem_Btn"), this.TSC = t.BtnCallBack
     }
     GetBtnItem() {
         return this.GetButton(1).RootUIComp

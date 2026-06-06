@@ -25,7 +25,7 @@ class AdvanceNoticeRootView extends UiViewBase_1.UiViewBase {
                 e = this.ViewModel.TabList[t],
                 e = ConfigManager_1.ConfigManager.AdvanceNoticeConfig.GetAdvertisingTabInfoById(e),
                 e = AdvanceNoticeDefine_1.advanceNoticeTabTypeToTabViewName[e.Type];
-            this.TabViewComponent.ToggleCallBack(this.ViewModel, e, i), this.ViewModel.UpdateTabDataOnTabChange(t), this.AdvanceNoticeSwitchComponent.Refresh(this.ViewModel), this.ViewModel?.ClickTabLogEvent()
+            this.ViewModel.UpdateTabDataOnTabChange(t), this.TabViewComponent.ToggleCallBack(this.ViewModel, e, i), this.AdvanceNoticeSwitchComponent.Refresh(this.ViewModel), this.ViewModel?.ClickTabLogEvent()
         }, this.yqe = t => {
             var t = this.ViewModel.TabList[t],
                 t = ConfigManager_1.ConfigManager.AdvanceNoticeConfig.GetAdvertisingTabInfoById(t),

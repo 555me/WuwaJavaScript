@@ -488,6 +488,12 @@ class DangoAbyssActivityData extends ActivityData_1.ActivityBaseData {
         if (this.IsUnLock() && ModelManager_1.ModelManager.DangoAbyssModel.GetAbyssDangoEnterNew()) return !0;
         return super.RedPointShowState
     }
+    GetExDataFinishShowState() {
+        for (const t of this.GetRewardTypeTabList(2))
+            for (const e of this.GetRewardInfoByRewardTypeAndTab(2, t))
+                if (!e.GetHasGetReward()) return !1;
+        return !0
+    }
     GetExDataRedPointShowState() {
         var t = this.GetRewardTypeIfHaveCanTakeReward(2),
             e = this.GetRewardTypeIfHaveCanTakeReward(1),

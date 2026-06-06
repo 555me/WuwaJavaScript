@@ -108,6 +108,9 @@ class NpcIconComponentView extends UiPanelBase_1.UiPanelBase {
     SetHeadInfoNameState(t) {
         this.Wqi !== t && (this.Wqi = t, this.Jqi.SetUIActive(t), this.aGi.SetUIActive(t && this.Yqi))
     }
+    GetHeadInfoNameState() {
+        return this.Wqi
+    }
     SetNpcQuestIconState(t) {
         this.CGi(t)
     }

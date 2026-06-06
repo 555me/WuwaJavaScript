@@ -3,10 +3,8 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.RogueInfoOverview = void 0;
 const UE = require("ue"),
-    Log_1 = require("../../../../Core/Common/Log"),
     CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamById"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
     UiViewSequence_1 = require("../../../Ui/Base/UiViewSequence"),
     UiManager_1 = require("../../../Ui/UiManager"),
@@ -16,9 +14,9 @@ const UE = require("ue"),
     RoleSelectItem_1 = require("./RoleSelectItem");
 class RogueInfoOverview extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.PhantomItem = void 0, this.RoleItem = void 0, this.AttributeItemList = [], this.UiViewSequence = void 0, this.Rho = () => {
-            var e = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems();
-            e.length <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 34, "肉鸽界面打开属性面板，找不到主控的角色") : (e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e[0].GetConfigId), UiManager_1.UiManager.OpenView("RogueAttributeDetailView", e.GetShowAttrList()))
+        super(...arguments), this.PhantomItem = void 0, this.RoleItem = void 0, this.AttributeItemList = [], this.UiViewSequence = void 0, this.HLn = void 0, this.Rho = () => {
+            var e;
+            this.HLn && (e = this.HLn.GetAttrList(), UiManager_1.UiManager.OpenView("RogueAttributeDetailView", e))
         }
     }
     OnRegisterComponent() {
@@ -39,53 +37,57 @@ class RogueInfoOverview extends UiPanelBase_1.UiPanelBase {
         this.RoleItem = new RoleSelectItem_1.RoleSelectItem, await this.RoleItem.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.PhantomItem = new PhantomSelectItem_1.PhantomSelectItem(!1), await this.PhantomItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
     }
     OnStart() {
-        this.PhantomItem?.Update(ModelManager_1.ModelManager.RoguelikeModel.RogueInfo.PhantomEntry);
-        var e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguePhantomConfig(ModelManager_1.ModelManager.RoguelikeModel.RogueInfo.PhantomEntry.ConfigId),
-            e = (this.PhantomItem?.GetRootItem().SetUIActive(void 0 !== e), this.PhantomItem?.SetToggleRaycastTarget(!1), this.RoleItem?.Update(ModelManager_1.ModelManager.RoguelikeModel.RogueInfo.RoleEntry), ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueCharacterConfig(ModelManager_1.ModelManager.RoguelikeModel.RogueInfo.RoleEntry.ConfigId));
-        this.RoleItem?.GetRootItem().SetUIActive(void 0 !== e), this.Uho()
+        this.PhantomItem?.SetToggleRaycastTarget(!1), this.Uho(), this.se0()
     }
     Uho() {
         var i = CommonParamById_1.configCommonParamById.GetIntArrayConfig("RoleAttributeDisplay6"),
-            r = this.GetItem(2),
-            a = this.GetItem(3),
-            o = [];
-        const n = i.length;
-        for (let t = 0; t < n; ++t) {
+            s = this.GetItem(2),
+            r = this.GetItem(3),
+            a = [];
+        const o = i.length;
+        for (let t = 0; t < o; ++t) {
             let e = void 0;
-            e = 0 === t ? a : LguiUtil_1.LguiUtil.CopyItem(a, r);
-            const l = i[t],
-                g = new AttributeItem_1.AttributeItem;
-            var s = g.CreateThenShowByActorAsync(e.GetOwner()).then(() => {
+            e = 0 === t ? r : LguiUtil_1.LguiUtil.CopyItem(r, s);
+            const h = i[t],
+                u = new AttributeItem_1.AttributeItem;
+            var n = u.CreateThenShowByActorAsync(e.GetOwner()).then(() => {
                 var e = {
-                    Id: l,
+                    Id: h,
                     IsRatio: !1,
                     CurValue: 0,
-                    BgActive: 2 < n && t % 2 == 0
+                    BgActive: 2 < o && t % 2 == 0
                 };
-                g.Refresh(e, !1, t)
+                u.Refresh(e, !1, t)
             });
-            this.AttributeItemList.push(g), o.push(s)
+            this.AttributeItemList.push(u), a.push(n)
         }
-        Promise.all(o).then(() => {
+        Promise.all(a).then(() => {
             this.UpdateAttribute()
         })
     }
     UpdateAttribute() {
-        var e = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems();
-        if (e.length <= 0) Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 8, "肉鸽属性展示面板, 找不到主控角色实体!");
-        else {
-            var t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e[0].GetConfigId),
-                i = CommonParamById_1.configCommonParamById.GetIntArrayConfig("RoleAttributeDisplay6");
+        if (this.HLn) {
+            var t = CommonParamById_1.configCommonParamById.GetIntArrayConfig("RoleAttributeDisplay6");
             for (let e = 0; e < this.AttributeItemList.length; ++e) {
-                var r = this.AttributeItemList[e],
-                    a = i[e],
-                    a = t.GetShowAttributeValueById(a);
-                r.SetCurrentValue(a), r.SetActive(!0)
+                var i = this.AttributeItemList[e],
+                    s = t[e],
+                    s = this.HLn.RogueInfo.GetAttributeValue(s);
+                i.SetCurrentValue(s), i.SetActive(!0)
             }
         }
     }
+    SetViewModel(e) {
+        this.HLn = e, this.se0(), this.UpdateAttribute()
+    }
     RefreshPanel() {
-        this.RoleItem?.RefreshPanel(), this.PhantomItem?.RefreshPanel()
+        this.se0()
+    }
+    se0() {
+        var e, t;
+        this.HLn && (void 0 !== (e = this.HLn.PhantomEntry) ? (t = {
+            RogueGainEntry: e,
+            RoguelikeInfo: this.HLn.RogueInfo
+        }, this.PhantomItem?.Update(t), t = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguePhantomConfig(e.ConfigId), this.PhantomItem?.GetRootItem().SetUIActive(void 0 !== t)) : this.PhantomItem?.GetRootItem().SetUIActive(!1), e = this.HLn.RoleEntry, this.RoleItem?.Update(e), t = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueCharacterConfig(e.ConfigId), this.RoleItem?.GetRootItem().SetUIActive(void 0 !== t))
     }
 }
 exports.RogueInfoOverview = RogueInfoOverview;

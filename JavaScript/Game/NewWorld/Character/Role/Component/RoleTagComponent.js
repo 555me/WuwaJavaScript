@@ -53,7 +53,7 @@ let RoleTagComponent = class RoleTagComponent extends BaseTagComponent_1.BaseTag
                 case -1207177910:
                 case -1388400236:
                     var r;
-                    (0 < o && t <= 0 || o <= 0 && 0 < t) && ((r = Protocol_1.Aki.Protocol.Ke_.create()).m5n = e, r.iSs = o, CombatMessage_1.CombatNet.Send(23294, this.Entity, r, void 0))
+                    (0 < o && t <= 0 || o <= 0 && 0 < t) && ((r = Protocol_1.Aki.Protocol.Ke_.create()).m5n = e, r.iSs = o, CombatMessage_1.CombatNet.Send(17516, this.Entity, r, void 0))
             }
             super.OnAnyTagChanged(e, o, t, n);
             n = this.Entity.GetComponent(0)?.GetPlayerId();

@@ -14,11 +14,13 @@ const Log_1 = require("../../../Core/Common/Log"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     BattleUiSpecialRoleDataAiMiSi_1 = require("./SpecialRoleData/BattleUiSpecialRoleDataAiMiSi"),
     BattleUiSpecialRoleDataFuLuoLuo_1 = require("./SpecialRoleData/BattleUiSpecialRoleDataFuLuoLuo"),
+    BattleUiSpecialRoleDataLuoSeLa_1 = require("./SpecialRoleData/BattleUiSpecialRoleDataLuoSeLa"),
     BattleUiSpecialRoleDataLuPa_1 = require("./SpecialRoleData/BattleUiSpecialRoleDataLuPa"),
     specialRoleDataClassMap = new Map([
         [1207, BattleUiSpecialRoleDataLuPa_1.BattleUiSpecialRoleDataLuPa],
         [1608, BattleUiSpecialRoleDataFuLuoLuo_1.BattleUiSpecialRoleDataFuLuoLuo],
-        [1210, BattleUiSpecialRoleDataAiMiSi_1.BattleUiSpecialRoleDataAiMiSi]
+        [1210, BattleUiSpecialRoleDataAiMiSi_1.BattleUiSpecialRoleDataAiMiSi],
+        [1109, BattleUiSpecialRoleDataLuoSeLa_1.BattleUiSpecialRoleDataLuoSeLa]
     ]);
 class BattleUiRoleData {
     constructor() {
@@ -58,7 +60,7 @@ class BattleUiRoleData {
         }
     }
     Init(t, i) {
-        this.EntityHandle = t, this.IsCurEntity = i, this.AttributeComponent = t.Entity.GetComponent(186), this.GameplayTagComponent = t.Entity.GetComponent(220), this.RoleElementComponent = t.Entity.GetComponent(101), this.BuffComponent = t.Entity.GetComponent(187), this.ShieldComponent = t.Entity.GetComponent(82), this.RoleQteComponent = t.Entity.GetComponent(108), this.CreatureDataComponent = t.Entity.GetComponent(0), this.BaseDeathComponent = t.Entity.GetComponent(17), this.ActorComp = t.Entity.GetComponent(3), this.ElementType = this.AttributeComponent.GetCurrentValue(EAttributeId.Proto_ElementPropertyType), this.ElementConfig = ConfigManager_1.ConfigManager.ElementInfoConfig.GetElementInfo(this.ElementType), this.ElementColor = UE.Color.FromHex(this.ElementConfig.ElementColor), this.ElementLinearColor = new UE.LinearColor(this.ElementColor), this.UltimateSkillColor = UE.Color.FromHex(this.ElementConfig.UltimateSkillColor), this.CreatureRoleId = this.CreatureDataComponent?.GetRoleId() ?? 0, this.CreatureDataId = this.CreatureDataComponent?.GetCreatureDataId() ?? 0, this.CreatureSkinId = this.CreatureDataComponent?.GetSkinId(), this.RoleConfig = this.CreatureDataComponent?.GetRoleConfig(), this.RoleConfig && (2 === this.RoleConfig.RoleType && (this.RoleBattleViewInfo = RoleBattleViewInfoById_1.configRoleBattleViewInfoById.GetConfig(this.RoleConfig.Id)), this.HeadIconEnergyBarConfig = ModelManager_1.ModelManager.BattleUiModel?.GetHeadIconEnergyBarConfig(this.RoleConfig.Id), i = specialRoleDataClassMap.get(this.RoleConfig.Id)) && (this.oUg = new i, this.oUg.Init(this)), this.c$e()
+        this.EntityHandle = t, this.IsCurEntity = i, this.AttributeComponent = t.Entity.GetComponent(185), this.GameplayTagComponent = t.Entity.GetComponent(220), this.RoleElementComponent = t.Entity.GetComponent(101), this.BuffComponent = t.Entity.GetComponent(187), this.ShieldComponent = t.Entity.GetComponent(82), this.RoleQteComponent = t.Entity.GetComponent(108), this.CreatureDataComponent = t.Entity.GetComponent(0), this.BaseDeathComponent = t.Entity.GetComponent(17), this.ActorComp = t.Entity.GetComponent(3), this.ElementType = this.AttributeComponent.GetCurrentValue(EAttributeId.Proto_ElementPropertyType), this.ElementConfig = ConfigManager_1.ConfigManager.ElementInfoConfig.GetElementInfo(this.ElementType), this.ElementColor = UE.Color.FromHex(this.ElementConfig.ElementColor), this.ElementLinearColor = new UE.LinearColor(this.ElementColor), this.UltimateSkillColor = UE.Color.FromHex(this.ElementConfig.UltimateSkillColor), this.CreatureRoleId = this.CreatureDataComponent?.GetRoleId() ?? 0, this.CreatureDataId = this.CreatureDataComponent?.GetCreatureDataId() ?? 0, this.CreatureSkinId = this.CreatureDataComponent?.GetSkinId(), this.RoleConfig = this.CreatureDataComponent?.GetRoleConfig(), this.RoleConfig && (2 === this.RoleConfig.RoleType && (this.RoleBattleViewInfo = RoleBattleViewInfoById_1.configRoleBattleViewInfoById.GetConfig(this.RoleConfig.Id)), this.HeadIconEnergyBarConfig = ModelManager_1.ModelManager.BattleUiModel?.GetHeadIconEnergyBarConfig(this.RoleConfig.Id), i = specialRoleDataClassMap.get(this.RoleConfig.Id)) && (this.oUg = new i, this.oUg.Init(this)), this.c$e()
     }
     OnChangeRole(t) {
         this.IsCurEntity = t, this.oUg?.OnChangeRole(t)
@@ -111,6 +113,7 @@ class BattleUiRoleData {
     [-1602588323, 1],
     [-1785184580, 3],
     [-1976301727, 4],
-    [-106828648, 5]
+    [-106828648, 5],
+    [-1046853507, 6]
 ]);
 //# sourceMappingURL=BattleUiRoleData.js.map

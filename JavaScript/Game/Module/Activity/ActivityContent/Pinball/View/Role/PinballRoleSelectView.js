@@ -18,10 +18,10 @@ class PinballRoleSelectView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.OpenData = void 0, this.AllGridDataList = [], this.CurShowGridDataList = [], this.SelectedIndex = -1, this.SelectedRoleId = 0, this.SelectedRoleData = void 0, this.CaptionItem = void 0, this.RoleScrollView = void 0, this.RoleSpineItem = void 0, this.BdItem = void 0, this.FilterSortEntrance = void 0, this.Hlo = (i, t, e) => {
             this.CurShowGridDataList = i, this.SelectedIndex = this.CurShowGridDataList.findIndex(i => i.RoleData.GetId() === this.SelectedRoleId), t || this.RoleScrollView.RefreshByData(this.CurShowGridDataList, !1, void 0, !0)
-        }, this.D6C = () => {
+        }, this.E$C = () => {
             var i = new PinballRoleSelectGridItem_1.PinballRoleSelectGridItem;
-            return i.BindOnStateChangeCallback(this.x6C), i
-        }, this.x6C = i => {
+            return i.BindOnStateChangeCallback(this.I$C), i
+        }, this.I$C = i => {
             1 === i.State && (i = i.View, this.SelectRoleByIndex(i.GridIndex))
         }, this.xpt = () => {
             this.OpenData?.OnSelectConfirm(this.SelectedRoleId), this.CloseMe()
@@ -44,7 +44,7 @@ class PinballRoleSelectView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.OpenData = this.OpenParam, this.RoleScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2).GetOwner(), this.D6C, !0), this.FilterSortEntrance = new FilterSortEntrance_1.FilterSortEntrance(this.GetItem(9), this.Hlo), this.RoleSpineItem = new PinballRoleSpineItem_1.PinballRoleSpineItem, this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem, this.BdItem = new PinballRoleBdItem_1.PinballRoleBdItem, this.BuildAllRoleDataList(), this.FilterSortEntrance.UpdateData(58, this.AllGridDataList), this.SetSelectedRoleDataByRoleId(this.OpenData.SelectedRoleId), await Promise.all([this.RoleSpineItem.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.CaptionItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.BdItem.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()), this.RoleScrollView.RefreshByDataAsync(this.CurShowGridDataList), this.RefreshRoleAsync()])
+        this.OpenData = this.OpenParam, this.RoleScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2).GetOwner(), this.E$C, !0), this.FilterSortEntrance = new FilterSortEntrance_1.FilterSortEntrance(this.GetItem(9), this.Hlo), this.RoleSpineItem = new PinballRoleSpineItem_1.PinballRoleSpineItem, this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem, this.BdItem = new PinballRoleBdItem_1.PinballRoleBdItem, this.BuildAllRoleDataList(), this.FilterSortEntrance.UpdateData(58, this.AllGridDataList), this.SetSelectedRoleDataByRoleId(this.OpenData.SelectedRoleId), await Promise.all([this.RoleSpineItem.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.CaptionItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.BdItem.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()), this.RoleScrollView.RefreshByDataAsync(this.CurShowGridDataList), this.RefreshRoleAsync()])
     }
     OnBeforeShow() {
         this.RoleScrollView.ResetGridController()

@@ -23,10 +23,10 @@ const UE = require("ue"),
     tmpVector2 = Vector_1.Vector.Create();
 class WindFieldParams {
     constructor() {
-        this.oxr = Vector_1.Vector.Create(), this.YKg = 0, this.s7 = 100, this.nun = 100, this.tlp = 10, this.qsr = void 0, this.ilp = 0
+        this.oxr = Vector_1.Vector.Create(), this.zKg = 0, this.s7 = 100, this.nun = 100, this.t0p = 10, this.qsr = void 0, this.i0p = 0
     }
     Init(t, i, e, o, s) {
-        this.oxr.FromUeVector(i), this.YKg = t.DotProduct(this.oxr), this.s7 = Math.max(100, e), this.nun = Math.max(100, o), this.tlp = Math.max(10, s), this.ilp = 0
+        this.oxr.FromUeVector(i), this.zKg = t.DotProduct(this.oxr), this.s7 = Math.max(100, e), this.nun = Math.max(100, o), this.t0p = Math.max(10, s), this.i0p = 0
     }
     InitByConfig(t, i) {
         tmpTrans.FromUeTransform(t), tmpVector.Set(i.Offset?.X ?? 0, i.Offset?.Y ?? 0, i.Offset?.Z ?? 0), tmpTrans.TransformPosition(tmpVector, tmpVector), i.Direction ? tmpVector2.Set(i.Direction?.X ?? 0, i.Direction?.Y ?? 0, i.Direction?.Z ?? 0) : tmpVector2.DeepCopy(Vector_1.Vector.UpVectorProxy), tmpTrans.TransformVector(tmpVector2, tmpVector2), this.Init(tmpVector, tmpVector2, i.WindFieldDepth, i.MaxAdditionalSpeed, i.SpeedTolerance), i.SpeedCurve && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 6, "LoadWindField SpeedCurve", ["path", i.SpeedCurve]), ResourceSystem_1.ResourceSystem.LoadAsync(i.SpeedCurve, UE.CurveFloat, t => {
@@ -34,34 +34,34 @@ class WindFieldParams {
         }))
     }
     GetVelocityInWindField(t, i) {
-        let e = (t.DotProduct(this.oxr) - this.YKg) / this.s7;
+        let e = (t.DotProduct(this.oxr) - this.zKg) / this.s7;
         e = this.qsr ? this.qsr.GetFloatValue(e) : 1 - e, e = MathUtils_1.MathUtils.Clamp(e, 0, 1);
         t = this.nun * e;
-        this.ilp = MathUtils_1.MathUtils.Clamp(this.ilp, t - this.tlp, t), this.oxr.Multiply(this.ilp, i)
+        this.i0p = MathUtils_1.MathUtils.Clamp(this.i0p, t - this.t0p, t), this.oxr.Multiply(this.i0p, i)
     }
     ToString() {
-        return `Direct: ${this.oxr.ToString()}, StartPos: ${this.YKg}, Length: ${this.s7}, MaxSpeed: ${this.nun}, Tolerance: ` + this.tlp
+        return `Direct: ${this.oxr.ToString()}, StartPos: ${this.zKg}, Length: ${this.s7}, MaxSpeed: ${this.nun}, Tolerance: ` + this.t0p
     }
 }
 let MotorcycleWindFieldComponent = MotorcycleWindFieldComponent_1 = class MotorcycleWindFieldComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Rne = void 0, this.rlp = void 0, this.Hte = void 0, this.olp = new Map, this.nlp = Vector_1.Vector.Create(), this.YyC = (t, i) => {
-            i ? void 0 !== this.rlp && (this.Enable(this.rlp, "WindField.InSoar"), this.rlp = void 0) : void 0 === this.rlp && (this.rlp = this.Disable("WindField.NoInSoar"))
+        super(...arguments), this.Rne = void 0, this.r0p = void 0, this.Hte = void 0, this.o0p = new Map, this.n0p = Vector_1.Vector.Create(), this.AIC = (t, i) => {
+            i ? void 0 !== this.r0p && (this.Enable(this.r0p, "WindField.InSoar"), this.r0p = void 0) : void 0 === this.r0p && (this.r0p = this.Disable("WindField.NoInSoar"))
         }
     }
     OnStart() {
         this.Hte = this.Entity.GetComponent(1);
         var t = this.Entity.GetComponent(220);
-        return t ? (t.HasTag(-1809415382) || (this.rlp = this.Disable("WindField.NoInSoar")), t.AddTagAddOrRemoveListener(-1809415382, this.YyC)) : this.rlp = this.Disable("WindField.NotInSoar"), this.Rne = this.Disable("WindField.NotUsed"), !0
+        return t ? (t.HasTag(-1809415382) || (this.r0p = this.Disable("WindField.NoInSoar")), t.AddTagAddOrRemoveListener(-1809415382, this.AIC)) : this.r0p = this.Disable("WindField.NotInSoar"), this.Rne = this.Disable("WindField.NotUsed"), !0
     }
     OnEnd() {
         var t = this.Entity.GetComponent(220);
-        return t && t.RemoveTagAddOrRemoveListener(-1809415382, this.YyC), !0
+        return t && t.RemoveTagAddOrRemoveListener(-1809415382, this.AIC), !0
     }
     OnTick(t) {
-        this.nlp.Reset();
-        for (var [, i] of this.olp) i.GetVelocityInWindField(this.Hte.ActorLocationProxy, MotorcycleWindFieldComponent_1.TmpVector), this.nlp.AdditionEqual(MotorcycleWindFieldComponent_1.TmpVector);
-        this.nlp.IsNearlyZero() || (this.nlp.MultiplyEqual(t * MathUtils_1.MathUtils.MillisecondToSecond), this.Hte?.AddActorWorldOffset(this.nlp.ToUeVector(), "WindField", !0))
+        this.n0p.Reset();
+        for (var [, i] of this.o0p) i.GetVelocityInWindField(this.Hte.ActorLocationProxy, MotorcycleWindFieldComponent_1.TmpVector), this.n0p.AdditionEqual(MotorcycleWindFieldComponent_1.TmpVector);
+        this.n0p.IsNearlyZero() || (this.n0p.MultiplyEqual(t * MathUtils_1.MathUtils.MillisecondToSecond), this.Hte?.AddActorWorldOffset(this.n0p.ToUeVector(), "WindField", !0))
     }
     TestStartWindField() {
         var t = new WindFieldParams;
@@ -72,16 +72,16 @@ let MotorcycleWindFieldComponent = MotorcycleWindFieldComponent_1 = class Motorc
     }
     StartWindField(t, i, e) {
         var o;
-        this.olp.has(t) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 6, "重复进入WindField", ["Motor", this.Hte?.Owner?.GetName()], ["id", t]) : ((o = new WindFieldParams).InitByConfig(i, e), this.StartWindFieldInternal(t, o))
+        this.o0p.has(t) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 6, "重复进入WindField", ["Motor", this.Hte?.Owner?.GetName()], ["id", t]) : ((o = new WindFieldParams).InitByConfig(i, e), this.StartWindFieldInternal(t, o))
     }
     EndWindField(t) {
         this.EndWindFieldInternal(t)
     }
     StartWindFieldInternal(t, i) {
-        0 === this.olp.size && void 0 !== this.Rne && (this.Enable(this.Rne, "WindField.Used"), this.Rne = void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 6, "WindFieldComp.StartWindField", ["id", t], ["Vehicle", this.Hte?.Owner?.GetName()], ["Params", i.ToString()]), this.olp.set(t, i)
+        0 === this.o0p.size && void 0 !== this.Rne && (this.Enable(this.Rne, "WindField.Used"), this.Rne = void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 6, "WindFieldComp.StartWindField", ["id", t], ["Vehicle", this.Hte?.Owner?.GetName()], ["Params", i.ToString()]), this.o0p.set(t, i)
     }
     EndWindFieldInternal(t) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 6, "WindFieldComp.EndWindField", ["id", t], ["Vehicle", this.Hte?.Owner?.GetName()]), this.olp.delete(t), 0 === this.olp.size && void 0 === this.Rne && (this.Rne = this.Disable("WindField.NotUsed"))
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 6, "WindFieldComp.EndWindField", ["id", t], ["Vehicle", this.Hte?.Owner?.GetName()]), this.o0p.delete(t), 0 === this.o0p.size && void 0 === this.Rne && (this.Rne = this.Disable("WindField.NotUsed"))
     }
 };
 MotorcycleWindFieldComponent.TmpVector = Vector_1.Vector.Create(), MotorcycleWindFieldComponent = MotorcycleWindFieldComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(280)], MotorcycleWindFieldComponent), exports.MotorcycleWindFieldComponent = MotorcycleWindFieldComponent;

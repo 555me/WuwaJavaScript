@@ -108,7 +108,7 @@ class RouletteListDataFunc extends RouletteListDataBase_1.RouletteListDataBase {
     }
     ifo() {
         var e, t, i, n = [];
-        for ([e, t] of ModelManager_1.ModelManager.RouletteModel.UnlockFunctionDataMap.entries()) t.ShowInAssembly && ((i = new RouletteDefine_1.AssemblyFunctionGridData).GridType = 1, i.IconPath = t.FuncMenuIconPath, i.Name = t.FuncName, i.Id = e, i.SortId = t.FuncMenuSequence, n.push(i));
+        for ([e, t] of ModelManager_1.ModelManager.RouletteModel.UnlockFunctionDataMap.entries()) t.ShowInAssembly && ((i = new RouletteDefine_1.AssemblyFunctionGridData).GridType = 1, i.IconPath = ConfigManager_1.ConfigManager.RouletteConfig.GetFuncMenuIconPathByConfig(t), i.Name = t.FuncName, i.Id = e, i.SortId = t.FuncMenuSequence, n.push(i));
         return n.sort((e, t) => e.SortId - t.SortId), n
     }
 }

@@ -16,6 +16,15 @@ class FloroRanchTag {
     get NameParam() {
         return GameUtils_1.GameUtils.ConvertToArray(this.nameparamLength(), this.nameparam, this)
     }
+    get N() {
+        return this.n()
+    }
+    get M() {
+        return this.m()
+    }
+    get P() {
+        return this.p()
+    }
     __init(t, s) {
         return this.z7 = t, this.J7 = s, this
     }
@@ -42,6 +51,21 @@ class FloroRanchTag {
     nameparamLength() {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    n(t) {
+        var s = this.J7.__offset(this.z7, 10),
+            s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    m(t) {
+        var s = this.J7.__offset(this.z7, 12),
+            s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    p(t) {
+        var s = this.J7.__offset(this.z7, 14),
+            s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
 }
 exports.FloroRanchTag = FloroRanchTag;

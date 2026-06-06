@@ -54,7 +54,7 @@ function createInputCommandFromDataTable(e, t, r) {
 }
 
 function hasEnoughEnergy(e) {
-    e = e.GetComponent(186);
+    e = e.GetComponent(185);
     return e.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy4) >= e.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy4Max)
 }
 exports.createSkillCommand = createSkillCommand, exports.canResponseInput = canResponseInput, exports.canVehicleResponseInput = canVehicleResponseInput, exports.canCharacterResponseInput = canCharacterResponseInput, exports.createInputCommandFromDataTable = createInputCommandFromDataTable, exports.hasEnoughEnergy = hasEnoughEnergy;

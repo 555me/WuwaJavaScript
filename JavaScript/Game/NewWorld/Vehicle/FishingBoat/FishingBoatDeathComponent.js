@@ -19,7 +19,7 @@ let FishingBoatDeathComponent = class FishingBoatDeathComponent extends BaseDeat
         super(...arguments), this.u1t = void 0, this.Xte = void 0, this.tRr = void 0, this.m1t = void 0, this.$te = void 0
     }
     OnInit() {
-        return this.u1t = this.Entity.CheckGetComponent(0), this.Xte = this.Entity.GetComponent(220), this.tRr = this.Entity.GetComponent(44), this.m1t = this.Entity.GetComponent(187), this.$te = this.Entity.GetComponent(186), !0
+        return this.u1t = this.Entity.CheckGetComponent(0), this.Xte = this.Entity.GetComponent(220), this.tRr = this.Entity.GetComponent(44), this.m1t = this.Entity.GetComponent(187), this.$te = this.Entity.GetComponent(185), !0
     }
     OnStart() {
         return !!super.OnStart() && (this.u1t.GetLivingStatus() === Protocol_1.Aki.Protocol.JEs.Proto_Dead && this.ExecuteDeath(void 0), !0)

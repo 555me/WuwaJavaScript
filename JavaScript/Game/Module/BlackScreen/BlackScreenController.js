@@ -19,13 +19,13 @@ class BlackScreenController extends UiControllerBase_1.UiControllerBase {
     static OnRemoveEvents() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UiManagerInit, this.i0t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyTsAddBlackScreen, this.KNf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsNotifyTsRemoveBlackScreen, this.XNf)
     }
-    static AddBlackScreen(e, t) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 10, "触发开始黑屏", ["标签", t]), 0 === this.o0t.size && this.r0t.ShowTemp(e);
+    static AddBlackScreen(e, t, n = "Black") {
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 10, "触发开始黑屏", ["标签", t], ["颜色", n]), 0 === this.o0t.size && this.r0t.ShowTemp(e, n);
         e = this.o0t.get(t);
         e ? this.o0t.set(t, ++e) : this.o0t.set(t, 1)
     }
-    static async AddBlackScreenAsync(e, t) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 10, "触发开始黑屏async", ["标签", t]), 0 === this.o0t.size && this.r0t.ShowTemp(e);
+    static async AddBlackScreenAsync(e, t, n = "Black") {
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 10, "触发开始黑屏async", ["标签", t], ["颜色", n]), 0 === this.o0t.size && this.r0t.ShowTemp(e, n);
         e = this.o0t.get(t);
         e ? this.o0t.set(t, ++e) : this.o0t.set(t, 1), await BlackScreenGlobalData_1.BlackScreenGlobalData.ShowPromise.Promise
     }

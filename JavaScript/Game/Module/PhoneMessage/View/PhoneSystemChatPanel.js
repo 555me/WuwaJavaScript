@@ -80,7 +80,7 @@ class PhoneSystemChatPanel extends UiPanelBase_1.UiPanelBase {
             1 === t && this.WVf()
         }, this.oDf = async () => (this.GetItem(14)?.SetUIActive(!0), this.sye = !0, this.GetItem(16)?.SetUIActive(!0), Promise.resolve()), this.QVf = t => {
             this.GetItem(14)?.SetUIActive(!1), this.sye = !1
-        }, this.nDf = async () => (this.GetItem(14)?.SetUIActive(!1), this.sye = !1, this.Ccp(), Promise.resolve()), this.KVf = t => {
+        }, this.nDf = async () => (this.GetItem(14)?.SetUIActive(!1), this.sye = !1, this.bLp(), Promise.resolve()), this.KVf = t => {
             1 === t && (this.GetItem(14)?.SetUIActive(!1), this.sye = !1)
         }, this.aDf = async t => {
             await this.hDf(t)
@@ -199,9 +199,9 @@ class PhoneSystemChatPanel extends UiPanelBase_1.UiPanelBase {
         t <= 0 || (t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(t)) && this.SetTextureByPath(t.ChatBgPathBig, this.GetTexture(6))
     }
     RefreshByData(t) {
-        this.HAf && this.gng(), this.Reset(), this.HAf = t, this.y1f(), this.UpdateChatScrollViewData(), this.v1f(), this.GetVerticalLayout(5)?.SetHeightFitToChildren(!0), this.hDf(this.HAf), this.HAf.IsAllChatRead() ? this.Ccp() : (this.$Af(), this.QAf(), this.KAf())
+        this.HAf && this.gng(), this.Reset(), this.HAf = t, this.y1f(), this.UpdateChatScrollViewData(), this.v1f(), this.GetVerticalLayout(5)?.SetHeightFitToChildren(!0), this.hDf(this.HAf), this.HAf.IsAllChatRead() ? this.bLp() : (this.$Af(), this.QAf(), this.KAf())
     }
-    Ccp() {
+    bLp() {
         var t;
         this.HAf.ChatDataList.length <= 0 || this.HAf.ChatDataList[this.HAf.ChatDataList.length - 1] && (t = !this.HAf.IsLastFocusableItem(), this.GetItem(16)?.SetUIActive(t))
     }

@@ -68,7 +68,7 @@ class PlatformModel extends ModelBase_1.ModelBase {
         this.IsKeyFromGamepadKey(e.KeyName.toString()) && ((e = this.GetCurrentDeviceInputController()) ? MobileSwitchInputController_1.MobileSwitchInputController.SwitchToGamepad(e, "PressAnyKey") : Log_1.Log.CheckError() && Log_1.Log.Error("MobileInputSwitch", 10, "有手柄按钮输入但是识别不到对应的手柄设备"))
     }
     dWa(e) {
-        UE.KismetInputLibrary.Key_IsGamepadKey(e) ? this.RefreshPlatformByDevice("PressAnyKey") || Info_1.Info.SwitchInputControllerType(2, "PressAnyKey") : UE.KismetInputLibrary.Key_IsKeyboardKey(e) || UE.KismetInputLibrary.Key_IsMouseButton(e) ? Info_1.Info.SwitchInputControllerType(1, "PressAnyKey") : Info_1.Info.SwitchInputControllerType(5, "PressAnyKey")
+        UE.KismetInputLibrary.Key_IsGamepadKey(e) ? this.RefreshPlatformByDevice("PressAnyKey") || Info_1.Info.SwitchInputControllerType(2, "PressAnyKey") : UE.KismetInputLibrary.Key_IsKeyboardKey(e) || UE.KismetInputLibrary.Key_IsMouseButton(e) ? Info_1.Info.SwitchInputControllerType(1, "PressAnyKey") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Platform", 87, "HandlePressAnyKeyInNotMobile:Touch", ["key", e.KeyName.toString()]), Info_1.Info.SwitchInputControllerType(5, "PressAnyKey"))
     }
     OnPressAnyKey(e) {
         Info_1.Info.IsMobileInputModel() ? this.mWa(e) : this.dWa(e)
@@ -95,15 +95,18 @@ class PlatformModel extends ModelBase_1.ModelBase {
     GetCurrentDeviceInputController() {
         if (Platform_1.Platform.IsPcPlatform()) return CloudGameManager_1.CloudGameManager.IsCloudGame ? this.GetCloudGameInputController() : this.cWa();
         var e = UE.KismetSystemLibrary.GetCurrentActiveGamepadName();
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MobileInputSwitch", 10, "当前激活的手柄", ["设备名", e]), Platform_1.Platform.IsAndroidPlatform()) {
+        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("MobileInputSwitch", 10, "当前激活的手柄", ["设备名", e]), Platform_1.Platform.IsAndroidPlatform()) {
             if ("None" === e) return 0;
             var t, r, o = PlatformDefine_1.deviceIdMap.get(e);
             if (o) return o;
-            for ([t, r] of PlatformDefine_1.deviceIdMap)
-                if (t.includes("*")) {
-                    var n = t.split("*")[0];
+            for ([t, r] of PlatformDefine_1.deviceIdMap) {
+                var n = t.search(/[*_]/);
+                if (!(n <= 0)) {
+                    n = t.substring(0, n);
                     if (e.startsWith(n)) return r
-                } return 2
+                }
+            }
+            return 2
         }
         return !Platform_1.Platform.IsIOSPlatform() || "None" === e ? 0 : e.includes("Xbox") ? 2 : e.includes("DualShock") ? 4 : e.includes("BackBoneOne") ? 6 : e.includes("nspro") ? 7 : 2
     }

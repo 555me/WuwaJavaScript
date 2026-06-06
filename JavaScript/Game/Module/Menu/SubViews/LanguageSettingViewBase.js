@@ -3,10 +3,10 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.LanguageToggleBase = exports.LanguageSettingViewBase = void 0;
 const UE = require("ue"),
-    LanguageSystem_1 = require("../../../../Core/Common/LanguageSystem"),
     Log_1 = require("../../../../Core/Common/Log"),
     StringBuilder_1 = require("../../../../Core/Utils/StringBuilder"),
     LanguageUpdateManager_1 = require("../../../../Launcher/Update/LanguageUpdateManager"),
+    GameSettingsDefine_1 = require("../../../GameSettings/GameSettingsDefine"),
     GameSettingsManager_1 = require("../../../GameSettings/GameSettingsManager"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
@@ -25,10 +25,11 @@ class LanguageSettingViewBase extends UiViewBase_1.UiViewBase {
             this.SelectedToggle !== e && 1 === t && this.SelectedToggle?.UnSelect(), this.SelectedToggle = e, this.OnSelected(this.SelectedToggle, t)
         }, this.DoRefreshScrollView = (e, t) => {
             var i = GameSettingsManager_1.GameSettingsManager.GetAudioCodeById(e),
-                i = LanguageUpdateManager_1.LanguageUpdateManager.GetUpdater(i),
-                i = i?.LanguageCode === LanguageSystem_1.LanguageSystem.PackageAudio && 2 === i.Status,
-                t = this.CreateToggle(t, e, i);
-            t && (i ? this.SelectedToggle = t : t.UnSelect(), t.SetSelectedCallBack(this.DoSelected), this.OnRefreshView(t))
+                s = LanguageUpdateManager_1.LanguageUpdateManager.GetUpdater(i),
+                n = (s?.CalculateDownloadStatus("LanguageSettingViewBase DoRefreshScrollView"), MenuController_1.MenuController.GetTargetConfig(GameSettingsDefine_1.EFunction.VOICELANGUAGE)),
+                r = e === n && 2 === s?.Status,
+                n = (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "[语音下载] DoRefreshScrollView", ["index", e], ["targetIndex", n], ["languageCode", i], ["updaterStatus", s?.Status], ["isToggled", r]), this.CreateToggle(t, e, r));
+            n && (r ? this.SelectedToggle = n : n.UnSelect(), n.SetSelectedCallBack(this.DoSelected), this.OnRefreshView(n))
         }
     }
     OnRegisterComponent() {

@@ -16,20 +16,20 @@ const UE = require("ue"),
     RhythmShipDefine_1 = require("../RhythmShipDefine");
 class RhythmShipPauseView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.WeC = void 0, this.vwc = void 0, this.rtC = 1, this.DSi = () => {
+        super(...arguments), this.lqe = void 0, this.iiC = void 0, this.vwc = void 0, this.diC = 1, this.DSi = () => {
             ControllerHolder_1.ControllerHolder.RhythmGameController.OnStopRhythmGame(!0);
             var e = ModelManager_1.ModelManager.RhythmShipModel.RhythmShipLevelId,
                 i = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelById(e)?.Planet,
                 i = {
-                    OpenShowType: this.rtC,
+                    OpenShowType: this.diC,
                     PlanetId: i,
                     LevelId: e,
                     SubLevelId: ModelManager_1.ModelManager.RhythmShipModel.RhythmShipSubLevelId
                 };
             UiManager_1.UiManager.OpenView("RhythmShipChoseLevelView", i)
-        }, this.KeC = () => {
+        }, this.riC = () => {
             ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.RestartInstanceDungeon()
-        }, this.Q6C = () => {
+        }, this.$$C = () => {
             UiManager_1.UiManager.OpenView("RhythmShipSetView")
         }
     }
@@ -43,20 +43,20 @@ class RhythmShipPauseView extends UiViewBase_1.UiViewBase {
             [5, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
             [1, this.DSi],
-            [2, this.KeC],
-            [5, this.Q6C]
+            [2, this.riC],
+            [5, this.$$C]
         ]
     }
     async OnBeforeStartAsync() {
         var e = this.GetItem(0);
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(e.GetOwner()), this.lqe.SetCloseCallBack(() => {
             this.CloseMe()
-        }), this.WeC = new SongDetailPanel, await this.WeC.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.vwc = new RoleDetailPanel, await this.vwc.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())
+        }), this.iiC = new SongDetailPanel, await this.iiC.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.vwc = new RoleDetailPanel, await this.vwc.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())
     }
     OnStart() {
         this.GetButton(5).RootUIComp.SetUIActive(!1);
         var e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelById(ModelManager_1.ModelManager.RhythmShipModel.RhythmShipLevelId);
-        e && (this.rtC = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipPlanetById(e.Planet).Type, this.WeC?.RefreshPanel(), this.vwc?.RefreshPanel())
+        e && (this.diC = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipPlanetById(e.Planet).Type, this.iiC?.RefreshPanel(), this.vwc?.RefreshPanel())
     }
 }
 exports.RhythmShipPauseView = RhythmShipPauseView;

@@ -26,7 +26,7 @@ class CustomMap {
     }
     Remove(t) {
         var s, i, h, e = this.mvr.get(t);
-        return void 0 !== e && (t = this.mvr.delete(t), s = this.dvr.delete(e), 1 < this.K7.length ? (i = this.K7.length - 1, (h = this.dvr.get(i)) && (this.dvr.delete(i), this.mvr.set(h, e), this.dvr.set(e, h)), this.K7[e] = this.K7[i], this.K7.splice(i, 1)) : this.K7.length = 0, t) && s
+        return void 0 !== e && (t = this.mvr.delete(t), s = this.dvr.delete(e), 1 < this.K7.length ? (i = this.K7.length - 1, void 0 !== (h = this.dvr.get(i)) && (this.dvr.delete(i), this.mvr.set(h, e), this.dvr.set(e, h)), this.K7[e] = this.K7[i], this.K7.splice(i, 1)) : this.K7.length = 0, t) && s
     }
     RemoveByIndex(t) {
         t = this.dvr.get(t);

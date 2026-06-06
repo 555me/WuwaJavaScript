@@ -6,7 +6,7 @@ const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
     Stats_1 = require("../../Common/Stats"),
     ConfigCommon_1 = require("../../Config/ConfigCommon"),
     BossRushActivity_1 = require("../Config/BossRushActivity"),
-    DB = "db_activity.db",
+    DB = "db_bossrushactivity.db",
     FILE = "b.bossrush活动.xlsx",
     TABLE = "BossRushActivity",
     COMMAND = "select BinData from `BossRushActivity` where Id=?",
@@ -31,15 +31,15 @@ exports.configBossRushActivityById = {
             n = (t?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
         if (n) {
             if (i) {
-                var e = KEY_PREFIX + `#${o})`;
-                const s = ConfigCommon_1.ConfigCommon.GetConfig(e);
-                if (s) return t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), s
+                var s = KEY_PREFIX + `#${o})`;
+                const e = ConfigCommon_1.ConfigCommon.GetConfig(s);
+                if (e) return t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
             }
             if (n = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", o])) {
-                e = void 0;
-                if ([n, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", o]), n) {
-                    const s = BossRushActivity_1.BossRushActivity.getRootAsBossRushActivity(new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
-                    return i && (n = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(n, s)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), s
+                s = void 0;
+                if ([n, s] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", o]), n) {
+                    const e = BossRushActivity_1.BossRushActivity.getRootAsBossRushActivity(new byte_buffer_1.ByteBuffer(new Uint8Array(s.buffer)));
+                    return i && (n = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(n, e)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

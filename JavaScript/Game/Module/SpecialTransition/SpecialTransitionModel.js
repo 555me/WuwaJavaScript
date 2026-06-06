@@ -17,6 +17,9 @@ class SpecialTransitionModel extends ModelBase_1.ModelBase {
     ClearSpecialTransitionParams() {
         this.oOd = void 0
     }
+    IsLoadingMode() {
+        return void 0 !== this.oOd?.LoadingType
+    }
     OnClear() {
         return !(this.oOd = void 0)
     }

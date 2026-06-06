@@ -30,7 +30,8 @@ const CustomPromise_1 = require("../../../Core/Common/CustomPromise"),
     ENTER_AREA_CD = 1e4;
 class SubPackageController extends UiControllerBase_1.UiControllerBase {
     static DeleteUnneededResourceOnInit() {
-        this.Ugf || VideoResUpdate_1.VideoResUpdate.IsVideoClearGrayBoxHit() && (this.Ugf = !0, LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadClearOnLogin)) && this.DeleteUnneededResource(!1)
+        var e, a;
+        this.Ugf || VideoResUpdate_1.VideoResUpdate.IsVideoClearGrayBoxHit() && (this.Ugf = !0, e = ModelManager_1.ModelManager.PlayerInfoModel.GetId() ?? 0, LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadClearOnLogin) && (0 !== (a = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.SubDownLoadClearLastWorldDoneUid) ?? 0) && a !== e ? LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadClearOnLogin, !1) : this.DeleteUnneededResource(!1)), e) && LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.SubDownLoadClearLastWorldDoneUid, e)
     }
     static xFm() {
         if (ModelManager_1.ModelManager.SubPackageDownLoadModel.PauseSubPackageId = 0, !ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId) {
@@ -120,10 +121,10 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase {
         this.PrioritySubPackageDownLoading([SubPackageDefine_1.KEY_SUBPACKAGE_ID]), ModelManager_1.ModelManager.PlayerInfoModel.GetId() && !(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SubDownLoadAgreeUseCellData) ?? !1) && ModelManager_1.ModelManager.SubPackageDownLoadModel.NetworkListener.GetNetworkType() === NetworkDefine_1.ENetworkType.Cell && (ModelManager_1.ModelManager.SubPackageDownLoadModel.SetSubPackageDownLoadItemStateMap(SubPackageDefine_1.KEY_SUBPACKAGE_ID, 2), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority))
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(21855, this.OFm), Net_1.Net.Register(27945, this.GFm), Net_1.Net.Register(17838, this.FFm), Net_1.Net.Register(23301, this.NFm)
+        Net_1.Net.Register(19636, this.OFm), Net_1.Net.Register(24355, this.GFm), Net_1.Net.Register(16918, this.FFm), Net_1.Net.Register(21065, this.NFm)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(21855), Net_1.Net.UnRegister(27945), Net_1.Net.UnRegister(17838), Net_1.Net.UnRegister(23301)
+        Net_1.Net.UnRegister(19636), Net_1.Net.UnRegister(24355), Net_1.Net.UnRegister(16918), Net_1.Net.UnRegister(21065)
     }
     static OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnterAreaNotify, this.l3m), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.p5a), ModelManager_1.ModelManager.SubPackageDownLoadModel.NetworkListener.NetworkChangeDelegate.Add(this.cso)
@@ -136,13 +137,13 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase {
             bDm: e,
             RDm: a
         });
-        Net_1.Net.Send(26935, e)
+        Net_1.Net.Send(24293, e)
     }
     static SceneBlockSplitClientLoginPush(e) {
         e = Protocol_1.Aki.Protocol.pDm.create({
             bDm: e
         });
-        Net_1.Net.Send(19993, e)
+        Net_1.Net.Send(29799, e)
     }
     static DownLoadFinish() {
         const a = ModelManager_1.ModelManager.SubPackageDownLoadModel.DownLoadingSubPackageId;

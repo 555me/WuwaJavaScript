@@ -54,8 +54,8 @@ class FightPhotoOptionPanel extends UiPanelBase_1.UiPanelBase {
         this.kot()
     }
     RefreshCondition() {
-        var e, i, t = ControllerHolder_1.ControllerHolder.PhotographController.CurrentBtNode;
-        t && t.InProgress ? (e = [], (i = t.PhotographCondition) && e.push(new PhotographDefine_1.FightPhotoConditionData(i.TidTip, i.Target.CommonCondition, !0)), (i = t.CameraCondition) && e.push(new PhotographDefine_1.FightPhotoConditionData(i.TidTip, i.Condition)), this.o8a?.RefreshByData(e), this.RefreshFinishSprite()) : (this.GetVerticalLayout(0)?.RootUIComp.SetUIActive(!1), this.GetText(9)?.SetUIActive(!1), this.GetItem(6)?.SetUIActive(!1))
+        var e, i, t, o = ControllerHolder_1.ControllerHolder.PhotographController.CurrentBtNode;
+        o && o.InProgress ? (e = [], (t = o.PhotographCondition) && 0 === (i = t.Target).Type && e.push(new PhotographDefine_1.FightPhotoConditionData(t.TidTip, i.CommonCondition, !0)), (t = o.CameraCondition) && e.push(new PhotographDefine_1.FightPhotoConditionData(t.TidTip, t.Condition)), this.o8a?.RefreshByData(e), this.RefreshFinishSprite()) : (this.GetVerticalLayout(0)?.RootUIComp.SetUIActive(!1), this.GetText(9)?.SetUIActive(!1), this.GetItem(6)?.SetUIActive(!1))
     }
     RefreshFinishSprite() {
         var e = ControllerHolder_1.ControllerHolder.PhotographController.CurrentBtNode;

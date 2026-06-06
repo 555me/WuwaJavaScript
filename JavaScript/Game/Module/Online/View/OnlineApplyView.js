@@ -4,10 +4,11 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.OnlineApplyView = void 0;
 const UE = require("ue"),
     Log_1 = require("../../../../Core/Common/Log"),
-    PlatformSdkManagerNew_1 = require("../../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     TimeUtil_1 = require("../../../Common/TimeUtil"),
+    ConfigManager_1 = require("../../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiTickViewBase_1 = require("../../../Ui/Base/UiTickViewBase"),
     UiManager_1 = require("../../../Ui/UiManager"),
@@ -37,14 +38,15 @@ class OnlineApplyView extends UiTickViewBase_1.UiTickViewBase {
             [8, UE.UIButtonComponent],
             [15, UE.UIItem],
             [16, UE.UIItem],
-            [17, UE.UIText]
+            [17, UE.UIText],
+            [18, UE.UITexture]
         ], this.BtnBindInfo = [
             [2, this.MNi],
             [8, this.uHe]
         ]
     }
     OnStart() {
-        this.XFt = this.GetText(5), this.pNi = this.GetSprite(6), this.RefreshView(), this.sPa(), this.Nxa()
+        this.XFt = this.GetText(5), this.pNi = this.GetSprite(6), this.RefreshView(), this.sPa(), this.Or0()
     }
     OnTick(e) {
         var i = ModelManager_1.ModelManager.OnlineModel.CurrentApply;
@@ -60,17 +62,17 @@ class OnlineApplyView extends UiTickViewBase_1.UiTickViewBase {
         var e = ModelManager_1.ModelManager.OnlineModel.GetCurrentApplySize(),
             i = this.GetItem(3),
             t = this.GetItem(4),
-            n = this.GetText(7),
-            i = (e <= 1 ? (i.SetUIActive(!0), t.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalText(n, "OnlineSingleApply")) : (i.SetUIActive(!1), t.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(n, "OnlineMultipleApply", e)), ModelManager_1.ModelManager.OnlineModel.CurrentApply);
+            r = this.GetText(7),
+            i = (e <= 1 ? (i.SetUIActive(!0), t.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalText(r, "OnlineSingleApply")) : (i.SetUIActive(!1), t.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(r, "OnlineMultipleApply", e)), ModelManager_1.ModelManager.OnlineModel.CurrentApply);
         i && (this.GetText(1).SetText(i.Name), this.XFt.SetText(TimeUtil_1.TimeUtil.GetCoolDown(ModelManager_1.ModelManager.OnlineModel.CurrentApply.ApplyTimeLeftTime)), this.pNi.SetFillAmount(i.ApplyTimeLeftTime / ModelManager_1.ModelManager.OnlineModel.ApplyCd), (t = ModelManager_1.ModelManager.PersonalModel.GetPlayerHeadData(i.HeadId, !1)) && this.SetTextureByPath(t.GetRoleHeadIconCircle(), this.GetTexture(0)), this.GetButton(8)?.RootUIComp.SetUIActive(!0))
     }
     sPa() {
         var e;
-        PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedShowThirdPartyId() ? (e = "" !== ModelManager_1.ModelManager.OnlineModel.CurrentApply.PlayStationOnlineId, this.GetItem(15)?.SetUIActive(!e)) : this.GetItem(15)?.SetUIActive(!1)
+        ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (e = "" !== ModelManager_1.ModelManager.OnlineModel.CurrentApply.ThirdOnlineId, this.GetItem(15)?.SetUIActive(!e)) : this.GetItem(15)?.SetUIActive(!1)
     }
-    Nxa() {
+    Or0() {
         var e;
-        PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedShowThirdPartyId() ? (e = "" !== ModelManager_1.ModelManager.OnlineModel.CurrentApply.PlayStationOnlineId, this.GetItem(16)?.SetUIActive(e), e && (e = ModelManager_1.ModelManager.OnlineModel.CurrentApply.PlayStationOnlineId, this.GetText(17)?.SetText(e))) : this.GetItem(16)?.SetUIActive(!1)
+        ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (e = "" !== ModelManager_1.ModelManager.OnlineModel.CurrentApply.ThirdOnlineId, this.GetItem(16)?.SetUIActive(e), e && (e = ModelManager_1.ModelManager.OnlineModel.CurrentApply.ThirdOnlineId, this.GetText(17)?.SetText(e)), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyLogoTexturePath("40"), this.SetTextureByPath(e, this.GetTexture(18)), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyTextColor(0), this.GetText(17)?.SetColor(UE.Color.FromHex(e))) : this.GetItem(16)?.SetUIActive(!1)
     }
 }
 exports.OnlineApplyView = OnlineApplyView;

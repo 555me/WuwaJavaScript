@@ -62,5 +62,5 @@ let SceneItemQuantumDoorComponent = class SceneItemQuantumDoorComponent extends 
         return !(!e || !e.IsFollowShooterEnable()) && (e.GetFollowShooter()?.Entity?.GetComponent(0))?.SummonCfgId === FOLLOW_SHOOTER_ID
     }
 };
-SceneItemQuantumDoorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(354)], SceneItemQuantumDoorComponent), exports.SceneItemQuantumDoorComponent = SceneItemQuantumDoorComponent;
+SceneItemQuantumDoorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(355)], SceneItemQuantumDoorComponent), exports.SceneItemQuantumDoorComponent = SceneItemQuantumDoorComponent;
 //# sourceMappingURL=SceneItemQuantumDoorComponent.js.map

@@ -34,7 +34,7 @@ class LevelPlayModel extends ModelBase_1.ModelBase {
     }
     InitLevelPlayConfig() {
         var e;
-        PublicUtil_1.PublicUtil.UseDbConfig() || (this.Jpi.clear(), this.zpi.clear(), e = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfig.LevelPlayListDir), GeneralLogicTreeConfigUtil_1.GeneralLogicTreeConfigUtil.InitConfig(e, this.Zpi))
+        PublicUtil_1.PublicUtil.UseDbConfig() || (this.Jpi.clear(), this.zpi.clear(), e = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfig.LevelPlayListExportDir), GeneralLogicTreeConfigUtil_1.GeneralLogicTreeConfigUtil.InitConfig(e, this.Zpi))
     }
     GetLevelPlayConfig(e) {
         if (!PublicUtil_1.PublicUtil.UseDbConfig()) return this.Jpi.get(e);

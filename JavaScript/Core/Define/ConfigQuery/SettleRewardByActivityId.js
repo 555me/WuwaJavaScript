@@ -6,7 +6,7 @@ const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
     Stats_1 = require("../../Common/Stats"),
     ConfigCommon_1 = require("../../Config/ConfigCommon"),
     SettleReward_1 = require("../Config/SettleReward"),
-    DB = "db_activity.db",
+    DB = "db_sprintsign.db",
     FILE = "c.2.0春节签到.xlsx",
     TABLE = "SettleReward",
     COMMAND = "select BinData from `SettleReward` where ActivityId=?",
@@ -32,14 +32,14 @@ exports.configSettleRewardByActivityId = {
         if (i) {
             if (o) {
                 var n = KEY_PREFIX + `#${t})`;
-                const a = ConfigCommon_1.ConfigCommon.GetConfig(n);
-                if (a) return e?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+                const C = ConfigCommon_1.ConfigCommon.GetConfig(n);
+                if (C) return e?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
             }
             if (i = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, t, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["ActivityId", t])) {
                 n = void 0;
                 if ([i, n] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ActivityId", t]), i) {
-                    const a = SettleReward_1.SettleReward.getRootAsSettleReward(new byte_buffer_1.ByteBuffer(new Uint8Array(n.buffer)));
-                    return o && (i = KEY_PREFIX + `#${t})`, ConfigCommon_1.ConfigCommon.SaveConfig(i, a)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), e?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+                    const C = SettleReward_1.SettleReward.getRootAsSettleReward(new byte_buffer_1.ByteBuffer(new Uint8Array(n.buffer)));
+                    return o && (i = KEY_PREFIX + `#${t})`, ConfigCommon_1.ConfigCommon.SaveConfig(i, C)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), e?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

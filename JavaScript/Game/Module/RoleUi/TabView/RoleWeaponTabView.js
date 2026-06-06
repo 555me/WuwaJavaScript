@@ -63,11 +63,11 @@ class RoleWeaponTabView extends UiTabViewBase_1.UiTabViewBase {
     async Mil() {
         this.Mko = new CommonEquippedItem_1.CommonEquippedItem, await this.Mko.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())
     }
-    async cCC() {
+    async qvC() {
         this.wYe = new CommonWarningItem_1.CommonWarningItem, await this.wYe.CreateByActorAsync(this.GetItem(4).GetOwner())
     }
     async OnBeforeStartAsync() {
-        this.d1o = this.ExtraParams, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleWeaponTabView"]) : await Promise.all([this.vil(), this.Mil(), this.cCC()])
+        this.d1o = this.ExtraParams, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleWeaponTabView"]) : await Promise.all([this.vil(), this.Mil(), this.qvC()])
     }
     OnStart() {
         this.ICo.SetCanShowEquip(!1), this.ICo.SetReplaceFunction(this.TCo), this.ICo.SetCultureFunction(this.LCo)
@@ -90,13 +90,13 @@ class RoleWeaponTabView extends UiTabViewBase_1.UiTabViewBase {
     UCo() {
         var e = this.d1o.GetCurSelectRoleData(),
             i = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByRoleDataId(e.GetDataId());
-        void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleWeaponTabView获取不到武器数据", ["roleId", e.GetDataId()]) : (this.ICo.UpdateComponent(i), i = ModelManager_1.ModelManager.WeaponModel.RedDotWeaponBreachCondition(e.GetDataId()), e = ModelManager_1.ModelManager.WeaponModel.RedDotWeaponResonanceConditionByRole(e.GetDataId()), this.ICo.UpdateWeaponBreachRedDot(i || e), this.Sil(), this.lpl(), this.BNe(), this.dCC())
+        void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleWeaponTabView获取不到武器数据", ["roleId", e.GetDataId()]) : (this.ICo.UpdateComponent(i), i = ModelManager_1.ModelManager.WeaponModel.RedDotWeaponBreachCondition(e.GetDataId()), e = ModelManager_1.ModelManager.WeaponModel.RedDotWeaponResonanceConditionByRole(e.GetDataId()), this.ICo.UpdateWeaponBreachRedDot(i || e), this.Sil(), this.lpl(), this.BNe(), this.OvC())
     }
     Sil() {
         var e;
         !this.d1o.GetRoleSystemUiParams().SwitchSkin || (e = this.d1o.GetCurSelectRoleData(), (e = ModelManager_1.ModelManager.WeaponSkinModel.GetSkinIdByRoleId(e.GetDataId())) === WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID) ? this.Mko?.SetIconRootItemState(!1) : (e = ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(e), this.Mko?.SetEquipIcon(e.IconSmall), this.Mko.SetEquipText("WeaponTipsRoleText", new LguiUtil_1.TableTextArgNew(e.Name)), this.Mko?.SetIconRootItemState(!0))
     }
-    dCC() {
+    OvC() {
         if (1 === this.d1o.Source) {
             var e = this.d1o.GetCurSelectRoleId(),
                 i = ModelManager_1.ModelManager.WheelTowerModel.CheckConflict(e);

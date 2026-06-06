@@ -17,7 +17,7 @@ class CoopTimeMapTaskSubConditionData extends CoopSubConditionDataBase_1.CoopSub
         return 0 !== this.UnlockTime && (t = TimeUtil_1.TimeUtil.GetServerTime(), this.UnlockTime <= t)
     }
     RefreshData(t) {
-        this.UnlockTime = MathUtils_1.MathUtils.LongToNumber(t.SCC)
+        this.UnlockTime = MathUtils_1.MathUtils.LongToNumber(t.KvC)
     }
 }
 exports.CoopTimeMapTaskSubConditionData = CoopTimeMapTaskSubConditionData;

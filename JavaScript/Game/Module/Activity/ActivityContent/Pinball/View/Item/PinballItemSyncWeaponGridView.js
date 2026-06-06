@@ -22,28 +22,28 @@ class PinballWeaponMultiTemplateGridData {
 exports.PinballWeaponMultiTemplateGridData = PinballWeaponMultiTemplateGridData;
 class PinballItemSyncWeaponGridView extends PinballItemView_1.PinballItemView {
     constructor() {
-        super(...arguments), this.GridIndex = 0, this.J4C = void 0
+        super(...arguments), this.GridIndex = 0, this.B9C = void 0
     }
     OnStart() {
         super.OnStart(), this.GetItemToggle().bLockStateOnSelect = !0
     }
     Refresh(e) {
         var t = e.WeaponData,
-            t = (this.J4C = e, this.RefreshToggleState(!0), {
+            t = (this.B9C = e, this.RefreshToggleState(!0), {
                 Type: 0,
                 Id: t.Id,
                 IncId: t.IncId,
                 IsUnavailable: !e.CanEquip,
                 RoleId: t.RoleId,
                 IsLocked: t.GetIsLock(),
-                IsRecommendedWeapon: e.CanEquip && this.D0p(t, e.RoleId)
+                IsRecommendedWeapon: e.CanEquip && this.eXp(t, e.RoleId)
             });
-        this.fHC(t)
+        this.SXC(t)
     }
-    D0p(e, t) {
+    eXp(e, t) {
         return 0 === e.RoleId && (t = ModelManager_1.ModelManager.PinballModel.ActivityData.GetRoleWeaponMaxQuality(t), e.Quality === t)
     }
-    fHC(e) {
+    SXC(e) {
         var t = new UiAsyncTask_1.UiAsyncTask("PinballItemSyncWeaponGridView.Apply", async () => {
             await this.Apply(e)
         });
@@ -51,7 +51,7 @@ class PinballItemSyncWeaponGridView extends PinballItemView_1.PinballItemView {
     }
     RefreshToggleState(e) {
         var t;
-        this.J4C && (t = this.J4C.IsSelected ? 1 : 0, this.GetItemToggle()?.SetToggleState(t, !1, !1, e))
+        this.B9C && (t = this.B9C.IsSelected ? 1 : 0, this.GetItemToggle()?.SetToggleState(t, !1, !1, e))
     }
     GetWeaponItemToggleRootUiItem() {
         return this.GetItemToggle()?.RootUIComp

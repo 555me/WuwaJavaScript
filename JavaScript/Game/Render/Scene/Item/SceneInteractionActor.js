@@ -199,17 +199,17 @@ class SceneInteractionActor extends UE.KuroSceneInteractionActor {
                 } if (this.ReferenceActors?.Num()) {
             this.ActorsOriginalRelTransform = new Map;
             for (let t = 0; t < this.ReferenceActors.Num(); ++t) {
-                var c, f = this.ReferenceActors.GetKey(t),
-                    f = this.ReferenceActors.Get(f);
-                f && (c = f.D_GetTransform().GetRelativeTransform(this.D_GetTransform()), this.ActorsOriginalRelTransform.set(f, c))
+                var c, l = this.ReferenceActors.GetKey(t),
+                    l = this.ReferenceActors.Get(l);
+                l && (c = l.D_GetTransform().GetRelativeTransform(this.D_GetTransform()), this.ActorsOriginalRelTransform.set(l, c))
             }
         }
         if (this.RevertMaterialComponentsMaps = new Map, this.States)
             for (let t = 0, i = this.States.Num(); t < i; ++t) {
-                var l = this.States.GetKey(t),
-                    l = this.States.Get(l),
+                var f = this.States.GetKey(t),
+                    f = this.States.Get(f),
                     v = new Array;
-                v.push(l.SkeletalMeshDestructible.PlayDestructionAllImmediately), v.push(l.SkeletalMeshDestructible.CanPlayDestructionWhenHit);
+                v.push(f.SkeletalMeshDestructible.PlayDestructionAllImmediately), v.push(f.SkeletalMeshDestructible.CanPlayDestructionWhenHit);
                 for (const m of v)
                     for (let t = 0, i = m.Num(); t < i; ++t) {
                         var d = m.Get(t);
@@ -546,8 +546,8 @@ class SceneInteractionActor extends UE.KuroSceneInteractionActor {
                         for (let t = 0; t < a.Num(); t++) {
                             var n = a.Get(t),
                                 c = (h.Get(i).IsRevertMaterial || this.RevertMaterialComponentsMaps?.set(n, new Map), n.GetNumMaterials()),
-                                f = n.GetMaterials();
-                            for (let t = 0; t < c; t++) h.Get(i).IsRevertMaterial || this.RevertMaterialComponentsMaps?.get(n)?.set(t, f.Get(t)), n.SetMaterial(t, r)
+                                l = n.GetMaterials();
+                            for (let t = 0; t < c; t++) h.Get(i).IsRevertMaterial || this.RevertMaterialComponentsMaps?.get(n)?.set(t, l.Get(t)), n.SetMaterial(t, r)
                         }
                     }
                 }
@@ -566,16 +566,14 @@ class SceneInteractionActor extends UE.KuroSceneInteractionActor {
         }
     }
     PlayTagCharMaterialControllerNew(t) {
-        if (this.TagsAndCorrespondingEffects) {
-            var i = this.TagsAndCorrespondingEffects.Get(t)?.CharacterDataGroupForOrgan;
-            if (i?.IsValid() && this.CharRenderingComponents) {
-                var t = this.CharRenderingComponents.keys(),
-                    e = Array.from(t),
-                    s = e.length;
-                for (let t = 0; t < s; t++) {
-                    var h = e[t].AddMaterialControllerDataGroup(i);
-                    this.CharRenderingComponents.set(e[t], h), this.TagCharDaHandleList || (this.TagCharDaHandleList = []), this.TagCharDaHandleList.push(h)
-                }
+        var i = t.CharacterDataGroupForOrgan;
+        if (i?.IsValid() && this.CharRenderingComponents) {
+            var t = this.CharRenderingComponents.keys(),
+                e = Array.from(t),
+                s = e.length;
+            for (let t = 0; t < s; t++) {
+                var h = e[t].AddMaterialControllerDataGroup(i);
+                this.CharRenderingComponents.set(e[t], h), this.TagCharDaHandleList || (this.TagCharDaHandleList = []), this.TagCharDaHandleList.push(h)
             }
         }
     }
@@ -608,36 +606,31 @@ class SceneInteractionActor extends UE.KuroSceneInteractionActor {
                 this.PlaySkeletalMeshDestruction(h, e, i.SkeletalMeshDestructible.HitInfo)
             }
     }
-    PlayTagSkeletalMeshDestruction(t, e) {
-        if (this.TagsAndCorrespondingEffects) {
-            var s = this.TagsAndCorrespondingEffects.Get(t);
-            if (s) {
-                var h = s.SkeletalMeshDestructibleActors;
-                if (h)
-                    for (let t = 0, i = h.Num(); t < i; t++) {
-                        var r = h.Get(t);
-                        this.PlaySkeletalMeshDestruction(r, e, s.HitInfo)
-                    }
+    PlayTagSkeletalMeshDestruction(e, s) {
+        var h = e.SkeletalMeshDestructibleActors;
+        if (h)
+            for (let t = 0, i = h.Num(); t < i; t++) {
+                var r = h.Get(t);
+                this.PlaySkeletalMeshDestruction(r, s, e.HitInfo)
             }
-        }
     }
     PlayTagSequence(t, i) {
-        var e, s;
-        this.TagsAndCorrespondingEffects && (t = this.TagsAndCorrespondingEffects.Get(t)) && (e = t.Sequence) && (s = e.Sequence) && (s = this.CreateDirectorBySequence(s)) && this.PlaySequence(s, e, t.Actors, i)
+        var e, s = t.Sequence;
+        s && (e = s.Sequence) && (e = this.CreateDirectorBySequence(e)) && this.PlaySequence(e, s, t.Actors, i)
     }
     StopTagSequence(t) {
-        this.TagsAndCorrespondingEffects && (t = this.TagsAndCorrespondingEffects.Get(t)?.Sequence?.Sequence) && this.StopSequence(t)
+        t = t.Sequence?.Sequence;
+        t && this.StopSequence(t)
     }
-    PlayTagEffect(t) {
-        if (this.TagsAndCorrespondingEffects) {
-            var i = this.TagsAndCorrespondingEffects.Get(t)?.Effects;
-            if (i) {
-                var e = [];
-                for (let t = 0; t < i.Num(); t++) e.push(i.Get(t));
-                this.PendingTagEffects.set(t, e), this.PendingTagEffectTickId !== TickSystem_1.TickSystem.InvalidId && TickSystem_1.TickSystem.Has(this.PendingTagEffectTickId) && (TickSystem_1.TickSystem.Remove(this.PendingTagEffectTickId), this.PendingTagEffectTickId = TickSystem_1.TickSystem.InvalidId), this.PendingTagEffectTickId = TickSystem_1.TickSystem.Add(() => {
-                    this.PendingPlayTagEffect()
-                }, "SceneInteractionActor.PendingTagEffectTick", 0, !0).Id
-            }
+    PlayTagEffect(t, i) {
+        var e = i.Effects;
+        if (e) {
+            var s = [],
+                h = e.Num();
+            for (let t = 0; t < h; t++) s.push(e.Get(t));
+            this.PendingTagEffects.set(t, s), this.PendingTagEffectTickId !== TickSystem_1.TickSystem.InvalidId && TickSystem_1.TickSystem.Has(this.PendingTagEffectTickId) && (TickSystem_1.TickSystem.Remove(this.PendingTagEffectTickId), this.PendingTagEffectTickId = TickSystem_1.TickSystem.InvalidId), this.PendingTagEffectTickId = TickSystem_1.TickSystem.Add(() => {
+                this.PendingPlayTagEffect()
+            }, "SceneInteractionActor.PendingTagEffectTick", 0, !0).Id
         }
     }
     PendingPlayTagEffect() {
@@ -659,83 +652,97 @@ class SceneInteractionActor extends UE.KuroSceneInteractionActor {
     RemovePendingTagEffectTick() {
         this.PendingTagEffectTickId !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.PendingTagEffectTickId), this.PendingTagEffectTickId = TickSystem_1.TickSystem.InvalidId)
     }
-    StopTagEffect(t) {
-        if (this.TagsAndCorrespondingEffects) {
-            this.PendingTagEffects.delete(t);
-            var i = this.TagsAndCorrespondingEffects.Get(t)?.Effects;
-            if (i)
-                for (let t = 0; t < i.Num(); t++) this.StopEffect(i.Get(t), "[SceneInteractionActor.StopTagEffect]", !1);
-            var e = this.TagsAndCorrespondingEffects.Get(t)?.EndEffects;
-            if (e)
-                for (let t = 0; t < e.Num(); t++) this.PlayEffect(e.Get(t), "[SceneInteractionActor.StopTagEffect:PlayingEndEffects]")
+    StopTagEffect(t, i) {
+        this.PendingTagEffects.delete(t);
+        var e = i?.Effects;
+        if (e) {
+            var s = e.Num();
+            for (let t = 0; t < s; t++) this.StopEffect(e.Get(t), "[SceneInteractionActor.StopTagEffect]", !1)
+        }
+        var h = i?.EndEffects;
+        if (h) {
+            var r = h.Num();
+            for (let t = 0; t < r; t++) this.PlayEffect(h.Get(t), "[SceneInteractionActor.StopTagEffect:PlayingEndEffects]")
         }
     }
     PlayTagMaterialController(t) {
-        if (this.TagsAndCorrespondingEffects) {
-            var e = this.TagsAndCorrespondingEffects.Get(t)?.MaterialControllers;
-            if (e)
-                for (let i = 0; i < e.Num(); i++) {
-                    if (e.Get(i).Materials) {
-                        var s = e.Get(i).Materials,
-                            h = e.Get(i).Actors;
-                        for (let t = 0; t < h.Num(); t++) {
-                            var r = (0, puerts_1.$ref)(void 0),
-                                o = (h.Get(t).GetAttachedActors(r), (0, puerts_1.$unref)(r));
-                            for (let t = 0; t < o.Num(); t++) {
-                                var a = o.Get(t).K2_GetComponentsByClass(UE.StaticMeshComponent.StaticClass());
-                                for (let t = 0; t < a.Num(); t++) {
-                                    var n = a.Get(t),
-                                        c = (e.Get(i).IsRevertMaterial || this.RevertMaterialComponentsMaps?.set(n, new Map), n.GetNumMaterials()),
-                                        f = n.GetMaterials();
-                                    for (let t = 0; t < c; t++) e.Get(i).IsRevertMaterial || this.RevertMaterialComponentsMaps?.get(n)?.set(t, f.Get(t)), n.SetMaterial(t, s)
-                                }
-                            }
-                            var l = h.Get(t).K2_GetComponentsByClass(UE.StaticMeshComponent.StaticClass());
-                            for (let t = 0; t < l.Num(); t++) {
+        var i = t.MaterialControllers;
+        if (i) {
+            var e = i.Num();
+            for (let t = 0; t < e; t++) {
+                var s = i.Get(t),
+                    h = s.Materials,
+                    r = s.Actors,
+                    o = r.Num();
+                if (h)
+                    for (let t = 0; t < o; t++) {
+                        var a = (0, puerts_1.$ref)(void 0),
+                            n = r.Get(t),
+                            c = (n.GetAttachedActors(a), (0, puerts_1.$unref)(a));
+                        for (let t = 0; t < c.Num(); t++) {
+                            var l = c.Get(t).K2_GetComponentsByClass(UE.StaticMeshComponent.StaticClass()),
+                                f = l.Num();
+                            for (let t = 0; t < f; t++) {
                                 var v = l.Get(t),
-                                    d = (e.Get(i).IsRevertMaterial || this.RevertMaterialComponentsMaps?.set(v, new Map), v.GetNumMaterials()),
+                                    d = (s.IsRevertMaterial || this.RevertMaterialComponentsMaps?.set(v, new Map), v.GetNumMaterials()),
                                     S = v.GetMaterials();
-                                for (let t = 0; t < d; t++) e.Get(i).IsRevertMaterial || this.RevertMaterialComponentsMaps?.get(v)?.set(t, S.Get(t)), v.SetMaterial(t, s)
+                                for (let t = 0; t < d; t++) s.IsRevertMaterial || this.RevertMaterialComponentsMaps?.get(v)?.set(t, S.Get(t)), v.SetMaterial(t, h)
                             }
                         }
+                        var _ = n.K2_GetComponentsByClass(UE.StaticMeshComponent.StaticClass()),
+                            g = _.Num();
+                        for (let t = 0; t < g; t++) {
+                            var m = _.Get(t),
+                                u = (s.IsRevertMaterial || this.RevertMaterialComponentsMaps?.set(m, new Map), m.GetNumMaterials()),
+                                y = m.GetMaterials();
+                            for (let t = 0; t < u; t++) s.IsRevertMaterial || this.RevertMaterialComponentsMaps?.get(m)?.set(t, y.Get(t)), m.SetMaterial(t, h)
+                        }
                     }
-                    for (let t = 0; t < e.Get(i).Actors.Num(); t++) e.Get(i).Actors.Get(t) && e.Get(i).Data && (e.Get(i).TailIndex = ItemMaterialManager_1.ItemMaterialManager.AddMaterialData(e.Get(i).Actors.Get(t), e.Get(i).Data))
+                for (let t = 0; t < o; t++) {
+                    var A = r.Get(t),
+                        E = s.Data;
+                    A && E && (s.TailIndex = ItemMaterialManager_1.ItemMaterialManager.AddMaterialData(A, E))
                 }
+            }
         }
     }
     StopTagMaterialController(t) {
-        if (this.TagsAndCorrespondingEffects) {
-            var i = this.TagsAndCorrespondingEffects.Get(t)?.MaterialControllers;
-            if (i)
-                for (let t = 0; t < i.Num(); t++) {
-                    var e = i.Get(t);
-                    if (i.Get(t).IsRevertMaterial) {
-                        if (i.Get(t).Materials) {
-                            var s = i.Get(t).Actors;
-                            for (let t = 0; t < s.Num(); t++) {
-                                var h = s.Get(t).K2_GetComponentsByClass(UE.StaticMeshComponent.StaticClass());
-                                for (let t = 0; t < h.Num(); t++) {
-                                    var r = h.Get(t),
-                                        o = this.RevertMaterialComponentsMaps?.get(r),
-                                        a = r.GetNumMaterials();
-                                    for (let t = 0; t < a; t++) r.SetMaterial(t, o?.get(t))
-                                }
+        var i = t.MaterialControllers;
+        if (i) {
+            var e = i.Num();
+            for (let t = 0; t < e; t++) {
+                var s = i.Get(t);
+                if (s.IsRevertMaterial) {
+                    if (s.Materials) {
+                        var h = s.Actors,
+                            r = h.Num();
+                        for (let t = 0; t < r; t++) {
+                            var o = h.Get(t).K2_GetComponentsByClass(UE.StaticMeshComponent.StaticClass()),
+                                a = o.Num();
+                            for (let t = 0; t < a; t++) {
+                                var n = o.Get(t),
+                                    c = this.RevertMaterialComponentsMaps?.get(n),
+                                    l = n.GetNumMaterials();
+                                for (let t = 0; t < l; t++) n.SetMaterial(t, c?.get(t))
                             }
                         }
-                        this.CurrentState && this.PlayStateMaterialController(this.CurrentState, !0)
                     }
-                    if (e.Actors)
-                        for (let t = 0; t < e.Actors.Num(); t++) {
-                            var n = e.TailIndex - t;
-                            ItemMaterialManager_1.ItemMaterialManager.AllActorControllerInfoMap.has(n) && ItemMaterialManager_1.ItemMaterialManager.DisableActorData(n)
-                        }
+                    this.CurrentState && this.PlayStateMaterialController(this.CurrentState, !0)
                 }
+                if (s.Actors) {
+                    var f = s.Actors.Num();
+                    for (let t = 0; t < f; t++) {
+                        var v = s.TailIndex - t;
+                        ItemMaterialManager_1.ItemMaterialManager.AllActorControllerInfoMap.has(v) && ItemMaterialManager_1.ItemMaterialManager.DisableActorData(v)
+                    }
+                }
+            }
         }
     }
-    PostTagAkEvent(t, i) {
+    PostTagAkEvent(t, i, e) {
         void 0 === this.PlayingTagAkEventHandle && (this.PlayingTagAkEventHandle = new Map);
-        var e = this.TagsAndCorrespondingEffects?.Get(t)?.AkEvent;
-        !e?.AkEvent || !e.AkEvent.IsInfinite && i || (e.AutoMerge ? this.PostAutoMergeEvent(e.AkEvent.GetName(), t.TagId, e.IsFollow) : this.PostTagEvent(e.AkEvent.GetName(), t, e.IsFollow))
+        i = i.AkEvent;
+        !i?.AkEvent || !i.AkEvent.IsInfinite && e || (i.AutoMerge ? this.PostAutoMergeEvent(i.AkEvent.GetName(), t.TagId, i.IsFollow) : this.PostTagEvent(i.AkEvent.GetName(), t, i.IsFollow))
     }
     PostAutoMergeEvent(t, i, e) {
         this.AkEventPostHandle.has(i) || (t = ControllerHolder_1.ControllerHolder.EffectAudioController.AddPlayEffectAudio(t, e ? this : this.D_GetTransform(), void 0, void 0, () => {
@@ -746,8 +753,11 @@ class SceneInteractionActor extends UE.KuroSceneInteractionActor {
         this.PlayingTagAkEventHandle && !this.PlayingTagAkEventHandle.has(i) && (t = AudioSystem_1.AudioSystem.PostEvent(t, e ? this : this.D_GetTransform())) && this.PlayingTagAkEventHandle.set(i, t)
     }
     StopTagAkEvent(t) {
-        var i;
-        void 0 !== this.PlayingTagAkEventHandle && (i = this.TagsAndCorrespondingEffects?.Get(t)?.AkEvent)?.AkEvent && (i.AutoMerge ? (i = this.AkEventPostHandle.get(t.TagId)) && (ControllerHolder_1.ControllerHolder.EffectAudioController.OnStopEffectAudio(i, "SceneInteractionActor.StopTagAkEvent", !1), this.AkEventPostHandle.delete(t.TagId)) : (i = this.PlayingTagAkEventHandle.get(t)) && (AudioSystem_1.AudioSystem.ExecuteAction(i, 0), this.PlayingTagAkEventHandle.delete(t)))
+        var i = this.TagsAndCorrespondingEffects?.Get(t);
+        i && this.StopTagAkEventNoBlueprint(t, i)
+    }
+    StopTagAkEventNoBlueprint(t, i) {
+        void 0 !== this.PlayingTagAkEventHandle && (i = i.AkEvent)?.AkEvent && (i.AutoMerge ? (i = this.AkEventPostHandle.get(t.TagId)) && (ControllerHolder_1.ControllerHolder.EffectAudioController.OnStopEffectAudio(i, "SceneInteractionActor.StopTagAkEvent", !1), this.AkEventPostHandle.delete(t.TagId)) : (i = this.PlayingTagAkEventHandle.get(t)) && (AudioSystem_1.AudioSystem.ExecuteAction(i, 0), this.PlayingTagAkEventHandle.delete(t)))
     }
     PlayStateBasedEffect(i, e) {
         if (i.StateBasedEffect)
@@ -816,9 +826,9 @@ class SceneInteractionActor extends UE.KuroSceneInteractionActor {
                             }
                             var c = s.K2_GetComponentsByClass(UE.StaticMeshComponent.StaticClass());
                             for (let t = 0; t < c.Num(); t++) {
-                                var f = c.Get(t),
-                                    l = f.GetNumMaterials();
-                                for (let t = 0; t < l; t++) f.SetMaterial(t, this.MaterialForProjection)
+                                var l = c.Get(t),
+                                    f = l.GetNumMaterials();
+                                for (let t = 0; t < f; t++) l.SetMaterial(t, this.MaterialForProjection)
                             }
                         }
                         i && this.AddMatrialDataForChildrenActor(s, i)
@@ -855,54 +865,51 @@ class SceneInteractionActor extends UE.KuroSceneInteractionActor {
         this.SkeletalMeshDestructibleActorsInternal = void 0, this.DestroyActor(this)
     }
     SetTagActorHide(t) {
-        if (this.TagsAndCorrespondingEffects) {
-            var e = this.TagsAndCorrespondingEffects.Get(t)?.HideActors;
-            if (e)
-                for (let t = 0, i = e.Num(); t < i; t++) {
-                    var s = e.Get(t);
-                    if (s && (s.SetActorHiddenInGame(!0), s.SetActorEnableCollision(!1)), s instanceof UE.BP_EffectActor_C) {
-                        this.PendingStateEffects.includes(s) && this.PendingStateEffects.splice(this.PendingStateEffects.indexOf(s), 1);
-                        for (const h of this.PendingTagEffects.values()) h.includes(s) && h.splice(h.indexOf(s), 1);
-                        this.PendingCrossStateEffects.has(s) && this.PendingCrossStateEffects.delete(s)
-                    }
+        var e = t.HideActors;
+        if (e)
+            for (let t = 0, i = e.Num(); t < i; t++) {
+                var s = e.Get(t);
+                if (s && (s.SetActorHiddenInGame(!0), s.SetActorEnableCollision(!1)), s instanceof UE.BP_EffectActor_C) {
+                    this.PendingStateEffects.includes(s) && this.PendingStateEffects.splice(this.PendingStateEffects.indexOf(s), 1);
+                    for (const h of this.PendingTagEffects.values()) h.includes(s) && h.splice(h.indexOf(s), 1);
+                    this.PendingCrossStateEffects.has(s) && this.PendingCrossStateEffects.delete(s)
                 }
-        }
+            }
     }
     ResetTagActorHide(t) {
-        if (this.TagsAndCorrespondingEffects) {
-            var e = this.TagsAndCorrespondingEffects.Get(t)?.HideActors;
-            if (e)
-                for (let t = 0, i = e.Num(); t < i; t++) {
-                    var s = e.Get(t);
-                    s && (s.SetActorHiddenInGame(!1), s.SetActorEnableCollision(!0))
-                }
-        }
+        this.TagsAndCorrespondingEffects && (t = this.TagsAndCorrespondingEffects.Get(t)) && this.ResetTagActorHideNoBlueprint(t)
+    }
+    ResetTagActorHideNoBlueprint(t) {
+        var e = t.HideActors;
+        if (e)
+            for (let t = 0, i = e.Num(); t < i; t++) {
+                var s = e.Get(t);
+                s && (s.SetActorHiddenInGame(!1), s.SetActorEnableCollision(!0))
+            }
     }
     SetTagActorShow(t) {
-        if (this.TagsAndCorrespondingEffects) {
-            var e = this.TagsAndCorrespondingEffects.Get(t)?.Actors;
-            if (e)
-                for (let t = 0, i = e.Num(); t < i; t++) {
-                    var s = e.Get(t);
-                    s && (s.SetActorHiddenInGame(!1), s.SetActorEnableCollision(!0))
-                }
-        }
+        var e = t.Actors;
+        if (e)
+            for (let t = 0, i = e.Num(); t < i; t++) {
+                var s = e.Get(t);
+                s && (s.SetActorHiddenInGame(!1), s.SetActorEnableCollision(!0))
+            }
     }
     ResetTagActorShow(t) {
-        if (this.TagsAndCorrespondingEffects) {
-            var e = this.TagsAndCorrespondingEffects.Get(t)?.Actors;
-            if (e)
-                for (let t = 0, i = e.Num(); t < i; t++) {
-                    var s = e.Get(t);
-                    s && (s.SetActorHiddenInGame(!0), s.SetActorEnableCollision(!1))
-                }
-        }
+        var e = t.Actors;
+        if (e)
+            for (let t = 0, i = e.Num(); t < i; t++) {
+                var s = e.Get(t);
+                s && (s.SetActorHiddenInGame(!0), s.SetActorEnableCollision(!1))
+            }
     }
     SetTagStaticMehActorCollisionProfile(t) {
-        this.TagsAndCorrespondingEffects && (t = this.TagsAndCorrespondingEffects.Get(t)?.AddTagActorCollisionProfile) && this.SetActorCollisionProfile(t)
+        t = t.AddTagActorCollisionProfile;
+        t && this.SetActorCollisionProfile(t)
     }
     ResetTagStaticMehActorCollisionProfile(t) {
-        this.TagsAndCorrespondingEffects && (t = this.TagsAndCorrespondingEffects.Get(t)?.RemoveTagActorCollisionProfile) && this.SetActorCollisionProfile(t)
+        t = t.RemoveTagActorCollisionProfile;
+        t && this.SetActorCollisionProfile(t)
     }
     DoSwitchState(i) {
         if (i) {
@@ -957,15 +964,15 @@ class SceneInteractionActor extends UE.KuroSceneInteractionActor {
                     } if (ItemMaterialManager_1.ItemMaterialManager.AllActorControllerInfoMap)
                     for (let i = 0; i < h.Num(); i++)
                         for (let t = 0; t < h.Get(i).Actors.Num(); t++) {
-                            var f = e.MaterialControllers.Get(i).TailIndex - t;
-                            ItemMaterialManager_1.ItemMaterialManager.AllActorControllerInfoMap.has(f) && ItemMaterialManager_1.ItemMaterialManager.DisableActorData(f)
+                            var l = e.MaterialControllers.Get(i).TailIndex - t;
+                            ItemMaterialManager_1.ItemMaterialManager.AllActorControllerInfoMap.has(l) && ItemMaterialManager_1.ItemMaterialManager.DisableActorData(l)
                         }
             }
             if (this.CharRenderingComponents) {
-                var l, t = this.CharRenderingComponents.keys(),
+                var f, t = this.CharRenderingComponents.keys(),
                     v = Array.from(t),
                     d = v.length;
-                for (let t = 0; t < d; t++) this.CharRenderingComponents.get(v[t]) && (l = this.CharRenderingComponents.get(v[t])) && !this.TagCharDaHandleList?.includes(l) && v[t].RemoveMaterialControllerDataGroupWithEnding(l)
+                for (let t = 0; t < d; t++) this.CharRenderingComponents.get(v[t]) && (f = this.CharRenderingComponents.get(v[t])) && !this.TagCharDaHandleList?.includes(f) && v[t].RemoveMaterialControllerDataGroupWithEnding(f)
             }
             this.StopCurrentStateAkEvent("停止状态Ak事件")
         }
@@ -1013,10 +1020,12 @@ class SceneInteractionActor extends UE.KuroSceneInteractionActor {
         Log_1.Log.CheckError() && Log_1.Log.Error("RenderScene", 39, "LevelSequenceActor.SequencePlayer invalid", ["Actor", this.LevelName], ["HandleID", this.HandleId])
     }
     PlayExtraEffectOnTagsChange(t, i = !1) {
-        this.PlayTagEffect(t), this.PlayTagCharMaterialControllerNew(t), this.PlayTagMaterialController(t), this.PostTagAkEvent(t, i), this.SetTagActorShow(t), this.SetTagActorHide(t), this.PlayTagSequence(t, i), this.PlayTagSkeletalMeshDestruction(t, i), this.SetTagStaticMehActorCollisionProfile(t)
+        var e;
+        this.TagsAndCorrespondingEffects && (e = this.TagsAndCorrespondingEffects.Get(t)) && (this.PlayTagEffect(t, e), this.PlayTagCharMaterialControllerNew(e), this.PlayTagMaterialController(e), this.PostTagAkEvent(t, e, i), this.SetTagActorShow(e), this.SetTagActorHide(e), this.PlayTagSequence(e, i), this.PlayTagSkeletalMeshDestruction(e, i), this.SetTagStaticMehActorCollisionProfile(e))
     }
     StopExtraEffectOnTagsChange(t) {
-        this.StopTagEffect(t), this.StopTagMaterialController(t), this.StopTagAkEvent(t), this.ResetTagActorShow(t), this.ResetTagActorHide(t), this.StopTagSequence(t), this.ResetTagStaticMehActorCollisionProfile(t)
+        var i;
+        this.TagsAndCorrespondingEffects && (i = this.TagsAndCorrespondingEffects.Get(t), this.StopTagEffect(t, i), i) && (this.StopTagMaterialController(i), this.StopTagAkEventNoBlueprint(t, i), this.ResetTagActorShow(i), this.ResetTagActorHideNoBlueprint(i), this.StopTagSequence(i), this.ResetTagStaticMehActorCollisionProfile(i))
     }
     UpdateHitInfo(t, i) {
         this.HitLocation = t, this.HitDirection.Set(i.X, i.Y, i.Z)

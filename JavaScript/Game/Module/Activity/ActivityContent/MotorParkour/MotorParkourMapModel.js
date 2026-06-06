@@ -2,7 +2,8 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.MotorParkourMapModel = void 0;
-const UE = require("ue"),
+const puerts_1 = require("puerts"),
+    UE = require("ue"),
     Log_1 = require("../../../../../Core/Common/Log"),
     ModelBase_1 = require("../../../../../Core/Framework/ModelBase"),
     Vector2D_1 = require("../../../../../Core/Utils/Math/Vector2D"),
@@ -20,8 +21,8 @@ class MotorParkourMapModel extends ModelBase_1.ModelBase {
         this.kG = e, this.Qzu = i, Global_1.Global.BaseCharacter ? (this.Vnr = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(t, Global_1.Global.BaseCharacter.EntityId, 1), this.Vnr ? (this.hGf = this.Vnr.GetDistanceAlongSplineAtSplinePoint(0), this.hGf = this.Vnr.GetDistanceAlongSplineAtSplinePoint(r), e = this.Vnr.GetDistanceAlongSplineAtSplinePoint(o), this.GetSplinePoints(e, this.SplinePoints, this.hGf === e), i = this.SplinePoints.Get(this.SplinePoints.Num() - 1), this.EndPointOffset.Set(i.X, i.Y), r = this.Vnr.D_GetArriveTangentAtSplinePoint(o, 1), this.EndPointRotator.Yaw = -(Math.atan2(r.Y, r.X) * MathUtils_1.MathUtils.RadToDeg + MotorParkourDefine_1.MOTORPARKOUR_WORLD_TO_UI_ROTATION_REVISE_ANGLE)) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 71, "摩托车跑酷spline获取失败", ["SplineId", t])) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 71, "当前角色实体不存在，样条线组件无法绑定角色实体")
     }
     GetPathTakenSplinePoints() {
-        var t;
-        return this.Vnr && (t = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation()) && (t = this.Vnr.D_FindInputKeyClosestToWorldLocation(t.ToUeVector()), t = this.Vnr.GetDistanceAlongSplineAtSplineInputKey(t), this.GetSplinePoints(t, this.PathTakenSplinePoints)), this.PathTakenSplinePoints
+        var t, e;
+        return this.Vnr && (t = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation()) && (t = this.Vnr.D_FindInputKeyClosestToWorldLocation(t.ToUeVector()), t = this.Vnr.GetDistanceAlongSplineAtSplineInputKey(t), this.GetSplinePoints(t, this.PathTakenSplinePoints), e = (0, puerts_1.$ref)(0), this.Vnr.D_GetLocationAndKeyAtDistanceAlongSpline(t, 1, e)), this.PathTakenSplinePoints
     }
     GetSplinePoints(t, e, i = !1) {
         var r, o;

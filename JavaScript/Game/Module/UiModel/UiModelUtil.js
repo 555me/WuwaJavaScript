@@ -90,6 +90,9 @@ class UiModelUtil {
     static SetDitherEffect(e, t) {
         e.CheckGetComponent(0)?.SetDitherEffect(t)
     }
+    static StopFade(e) {
+        e.CheckGetComponent(8)?.StopFade()
+    }
     static GetRoleMorphConfigMap(e, t) {
         e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleMorphConfigList(e, t);
         if (e && 0 !== e.length) {

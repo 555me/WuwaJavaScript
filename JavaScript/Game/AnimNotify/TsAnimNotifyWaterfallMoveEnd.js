@@ -2,9 +2,11 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 });
-const UE = require("ue");
-class TsAnimNotifyWaterfallMoveEnd extends UE.KuroAnimNotify {
-    Constructor() {}
+const TsAnimNotifyBase_1 = require("./TsAnimNotifyBase");
+class TsAnimNotifyWaterfallMoveEnd extends TsAnimNotifyBase_1.default {
+    Constructor() {
+        super.Constructor()
+    }
     K2_Notify(e, t) {
         return !0
     }

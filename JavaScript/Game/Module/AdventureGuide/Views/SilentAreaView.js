@@ -123,7 +123,7 @@ class SilentAreaView extends UiTabViewBase_1.UiTabViewBase {
             return e.BindCallback(this.z8e), e
         }), this.H3e = new GenericScrollView_1.GenericScrollView(this.GetScrollViewWithScrollbar(11), this.YVe), void 0 === this.Y8e && (this.Y8e = this.GetButton(0).GetOwner().GetComponentByClass(UE.UIInteractionGroup.StaticClass())), this.X8e.RefreshTemp(CommonParamById_1.configCommonParamById.GetIntConfig("BoPianId")), this.X8e.SetButtonActive(!1);
         var e = this.ExtraParams;
-        let i = "DisposableChallengeView" === e.OpenTabViewName ? Number(e.OpenParam) : void 0,
+        let i = "DisposableChallengeView" === e.OpenTabViewName ? e.OpenParam : void 0,
             r = (ModelManager_1.ModelManager.AdventureGuideModel.GetSilentAreaConfVaild(i) || (i = void 0), void 0);
         (r = i ? (ModelManager_1.ModelManager.AdventureGuideModel.SetCurDetectingSilentAreaConfId(i), ControllerHolder_1.ControllerHolder.AdventureGuideController.GetShowSilentAreasList(void 0, i)) : ControllerHolder_1.ControllerHolder.AdventureGuideController.GetShowSilentAreasList(0)).sort((e, i) => e.SilentAreaDetectionData.Conf.Id - i.SilentAreaDetectionData.Conf.Id), ModelManager_1.ModelManager.AdventureGuideModel.CurrentSilentId = i ?? r[0].SilentAreaDetectionData.Conf.Id, this.k6e = r, this.O6e.ReloadData(r), this.JumpToTarget(ModelManager_1.ModelManager.AdventureGuideModel.CurrentSilentId)
     }

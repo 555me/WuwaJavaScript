@@ -33,7 +33,7 @@ Object.defineProperty(exports, "__esModule", {
         value: !0
     }), exports.pickShapeParam = exports.shapeStructTemplates = exports.ETipsActorTransformType = exports.ETipsActorColorType = exports.ETipsActorType = exports.checkInSphere = exports.checkInBox = void 0, exports.checkInBox = checkInBox, exports.checkInSphere = checkInSphere,
     function(p) {
-        p[p.Sphere = 0] = "Sphere", p[p.Box = 1] = "Box", p[p.Cylinder = 2] = "Cylinder", p[p.HollowCylinder = 3] = "HollowCylinder", p[p.HollowSphere = 4] = "HollowSphere", p[p.Cone = 5] = "Cone", p[p.Sector = 6] = "Sector", p[p.TargetPoint = 7] = "TargetPoint", p[p.Laser = 8] = "Laser", p[p.Spline = 9] = "Spline", p[p.SplineEffect = 10] = "SplineEffect", p[p.Track = 11] = "Track", p[p.BottomAlignSemiBox = 12] = "BottomAlignSemiBox"
+        p[p.Sphere = 0] = "Sphere", p[p.Box = 1] = "Box", p[p.Cylinder = 2] = "Cylinder", p[p.CylinderSector = 3] = "CylinderSector", p[p.HollowCylinder = 4] = "HollowCylinder", p[p.HollowSphere = 5] = "HollowSphere", p[p.Cone = 6] = "Cone", p[p.Sector = 7] = "Sector", p[p.TargetPoint = 8] = "TargetPoint", p[p.Laser = 9] = "Laser", p[p.Spline = 10] = "Spline", p[p.SplineEffect = 11] = "SplineEffect", p[p.Track = 12] = "Track", p[p.BottomAlignSemiBox = 13] = "BottomAlignSemiBox"
     }(ETipsActorType = exports.ETipsActorType || (exports.ETipsActorType = {})),
     function(p) {
         p[p.Inner = 0] = "Inner", p[p.Outer = 1] = "Outer"
@@ -71,6 +71,13 @@ Object.defineProperty(exports, "__esModule", {
             Height: 0,
             ColorType: ETipsActorColorType.Inner,
             Type: ETipsActorType.Cylinder
+        },
+        [ETipsActorType.CylinderSector]: {
+            Radius: 0,
+            Height: 0,
+            Angle: 30,
+            ColorType: ETipsActorColorType.Inner,
+            Type: ETipsActorType.CylinderSector
         },
         [ETipsActorType.HollowCylinder]: {
             Radius: 10,

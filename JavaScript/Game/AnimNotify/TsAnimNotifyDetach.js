@@ -2,16 +2,18 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 });
-const UE = require("ue"),
+const TsAnimNotifyBase_1 = require("./TsAnimNotifyBase"),
     TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifyDetach extends UE.KuroAnimNotify {
+class TsAnimNotifyDetach extends TsAnimNotifyBase_1.default {
     constructor() {
         super(...arguments), this.IsDetachFollower = !1, this.IsRecursion = !1
     }
-    Constructor() {}
-    K2_Notify(t, e) {
-        var s, r, t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !(!(s = t.CharacterActorComponent)?.Valid || !s.IsAutonomousProxy || !(r = s.Entity.GetComponent(45))?.Valid || !r.SkillTarget?.Entity || !(r = t.GetEntityNoBlueprint()?.GetComponent(193))?.Valid || (t = s.Entity.GetComponent(225).CreateAnimNotifyContent(e.GetName(), this.exportIndex), r.DetachFromHost(this.IsDetachFollower, this.IsRecursion, !0, t), 0))
+    Constructor() {
+        super.Constructor()
+    }
+    K2_Notify(s, t) {
+        var e, r, s = s.GetOwner();
+        return s instanceof TsBaseCharacter_1.default && !(!(e = s.CharacterActorComponent)?.Valid || !e.IsAutonomousProxy || !(r = e.Entity.GetComponent(45))?.Valid || !r.SkillTarget?.Entity || !(r = s.GetEntityNoBlueprint()?.GetComponent(193))?.Valid || (s = e.Entity.GetComponent(225).CreateAnimNotifyContent(t.GetName(), this.exportIndex), r.DetachFromHost(this.IsDetachFollower, this.IsRecursion, !0, s), 0))
     }
     GetNotifyName() {
         return "从目标身上解绑"

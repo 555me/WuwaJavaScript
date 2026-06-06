@@ -22,7 +22,7 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     ]);
 let BaseDeathComponent = class BaseDeathComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.IsDeadInternal = !1, this.MontageComponent = void 0, this.TimeScaleComponent = void 0, this.c2c = new Map, this.AOr = 0, this.u2c = new Map, this.ymC = new Map, this.SmC = 0
+        super(...arguments), this.IsDeadInternal = !1, this.MontageComponent = void 0, this.TimeScaleComponent = void 0, this.c2c = new Map, this.AOr = 0, this.u2c = new Map, this.VCC = new Map, this.HCC = 0
     }
     OnStart() {
         return this.MontageComponent = this.Entity.GetComponent(26), this.TimeScaleComponent = this.Entity.GetComponent(135), this.d2c(), !0
@@ -58,8 +58,8 @@ let BaseDeathComponent = class BaseDeathComponent extends EntityComponent_1.Enti
     TryPlayDeathMontageWithTag(t, e, a) {
         let o = void 0;
         var i = this.Entity.GetComponent(220);
-        if (i && 0 < this.ymC.size)
-            for (const h of this.ymC.values())
+        if (i && 0 < this.VCC.size)
+            for (const h of this.VCC.values())
                 if (i.HasTag(h.TagId)) {
                     o = this.MontageComponent?.CreateTaskWithName(h.MontageName, void 0, t);
                     break
@@ -73,26 +73,26 @@ let BaseDeathComponent = class BaseDeathComponent extends EntityComponent_1.Enti
         for (const e of this.u2c.values()) e?.delete(t)
     }
     RegisterTagDeathMontage(t, e, a) {
-        var o = ++this.SmC;
-        return this.ymC.set(o, {
+        var o = ++this.HCC;
+        return this.VCC.set(o, {
             TagId: t,
             TagName: e,
             MontageName: a
         }), o
     }
     UnregisterTagDeathMontage(t, e) {
-        for (var [a, o] of this.ymC.entries())
+        for (var [a, o] of this.VCC.entries())
             if (o.TagId === t && o.MontageName === e) {
-                this.ymC.delete(a);
+                this.VCC.delete(a);
                 break
-            } if (0 < this.ymC.size) {
-            var i = Array.from(this.ymC.values());
-            CombatLog_1.CombatLog.Error("StateMachine", this.Entity, "[DeathComponent]标签蒙太奇配置Map未正确清空,可能同时激活了多个状态机BindState:替换死亡动画_Tag", ["剩余数量", this.ymC.size.toString()]);
+            } if (0 < this.VCC.size) {
+            var i = Array.from(this.VCC.values());
+            CombatLog_1.CombatLog.Error("StateMachine", this.Entity, "[DeathComponent]标签蒙太奇配置Map未正确清空,可能同时激活了多个状态机BindState:替换死亡动画_Tag", ["剩余数量", this.VCC.size.toString()]);
             for (let t = 0; t < i.length; t++) {
                 var h = i[t];
                 CombatLog_1.CombatLog.Error("StateMachine", this.Entity, `[剩余配置${t+1}]`, ["TagId", h.TagId.toString()], ["TagName", h.TagName], ["MontageName", h.MontageName])
             }
-            this.ymC.clear()
+            this.VCC.clear()
         }
     }
     d2c() {

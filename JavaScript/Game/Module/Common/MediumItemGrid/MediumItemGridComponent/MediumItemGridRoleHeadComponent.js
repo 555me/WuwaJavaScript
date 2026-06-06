@@ -18,18 +18,13 @@ class MediumItemGridRoleHeadComponent extends MediumItemGridComponent_1.MediumIt
         return "UiItem_ItemRole"
     }
     OnRefresh(e) {
-        var t = e.RoleConfigId;
-        if (t) {
-            t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t);
-            if (t) {
-                const r = this.GetTexture(0);
-                var t = t.GetRoleSkinId(),
-                    i = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(t)?.Card;
-                i ? (r.SetUIActive(!1), this.SetRoleSkinIcon(i, r, t, void 0, () => {
-                    r.SetUIActive(!0)
-                }), this.GetSprite(1).SetUIActive(e.IsLightVisible ?? !1), this.SetActive(!0)) : this.SetActive(!1)
-            } else this.SetActive(!1)
-        } else this.SetActive(!1)
+        const t = this.GetTexture(0);
+        var i, o;
+        e.RoleIconPath ? (t.SetUIActive(!1), this.SetTextureByPath(e.RoleIconPath, t, void 0, () => {
+            t.SetUIActive(!0)
+        }), this.GetSprite(1).SetUIActive(e.IsLightVisible ?? !1), this.SetActive(!0)) : (i = e.RoleConfigId) && (i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i)) && (i = i.GetRoleSkinId(), o = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(i)?.Card) ? (t.SetUIActive(!1), this.SetRoleSkinIcon(o, t, i, void 0, () => {
+            t.SetUIActive(!0)
+        }), this.GetSprite(1).SetUIActive(e.IsLightVisible ?? !1), this.SetActive(!0)) : this.SetActive(!1)
     }
 }
 exports.MediumItemGridRoleHeadComponent = MediumItemGridRoleHeadComponent;

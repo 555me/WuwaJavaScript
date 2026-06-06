@@ -76,7 +76,7 @@ class MotorcycleSkillButtonMobilePanel extends UiPanelBase_1.UiPanelBase {
             for (const t of this.lZe) t.RefreshTimeDilation()
         }, this.Uqf = () => {
             var t = this.GetVisible();
-            this.Fvg = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(38), this.nJe(t)
+            this.Fvg = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(39), this.nJe(t)
         }
     }
     OnRegisterComponent() {
@@ -94,10 +94,10 @@ class MotorcycleSkillButtonMobilePanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await Promise.all([this.NewAllBattleSkillItems(), this.Oet()]), this.Fvg = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(38), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddCallback(38, this.Uqf), this.cZe(), this.wet()
+        await Promise.all([this.NewAllBattleSkillItems(), this.Oet()]), this.Fvg = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(39), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddCallback(39, this.Uqf), this.cZe(), this.wet()
     }
     OnBeforeDestroy() {
-        this.lZe.length = 0, this.Tet.clear(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveCallback(38, this.Uqf)
+        this.lZe.length = 0, this.Tet.clear(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveCallback(39, this.Uqf)
     }
     OnAfterShow() {
         this.AddEvents();

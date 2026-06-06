@@ -53,7 +53,7 @@ class BossPilingSettleView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await this.FnC(), await this.ZFe(), this.IsSuccess || await this.sfi()
+        await this.YsC(), await this.ZFe(), this.IsSuccess || await this.sfi()
     }
     OnBeforeShow() {
         this.mGe(), this.CurTeam = ActivityControllerHolder_1.ActivityControllerHolder.BossPilingController.CurTeamRole, this.CurTag = ActivityControllerHolder_1.ActivityControllerHolder.BossPilingController.CurTeamTag
@@ -81,9 +81,9 @@ class BossPilingSettleView extends UiViewBase_1.UiViewBase {
             s = new BossPilingSettleButton;
         this.ButtonMap.set(e, s), await s.InitializeAsync(t, i), s.SetActive(!0)
     }
-    async FnC() {
+    async YsC() {
         var e = this.OpenParam;
-        this.IsSuccess = e.pUC, this.LevelId = e.V2g, e.pUC && (this.LevelPanel = new BossPilingSettlePanel(e), e = this.GetItem(20), await this.LevelPanel.CreateThenShowByResourceIdAsync("UiItem_BossPilingResultContent", e))
+        this.IsSuccess = e.BkC, this.LevelId = e.V2g, e.BkC && (this.LevelPanel = new BossPilingSettlePanel(e), e = this.GetItem(20), await this.LevelPanel.CreateThenShowByResourceIdAsync("UiItem_BossPilingResultContent", e))
     }
     mGe() {
         var e = this.GetText(1),
@@ -176,14 +176,14 @@ class BossPilingSettlePanel extends UiPanelBase_1.UiPanelBase {
     }
     OnBeforeShow() {
         var e = this.LevelInfo.V2g,
-            i = (this.GetItem(2)?.SetUIActive(this.LevelInfo.gYC), this.GetText(0)?.ShowTextNew("BossPilingActivity_Dungeon14"), this.GetText(1)?.SetText("" + this.LevelInfo.dUC), []),
+            i = (this.GetItem(2)?.SetUIActive(this.LevelInfo.Arp), this.GetText(0)?.ShowTextNew("BossPilingActivity_Dungeon14"), this.GetText(1)?.SetText("" + this.LevelInfo.PkC), []),
             t = ConfigManager_1.ConfigManager.BossPilingConfig.GetLevelInfo(e);
         for (let e = 0; e < t.Achievement.length; e++) {
             var s = t.Achievement[e],
                 s = {
                     BossHp: s,
                     Quality: e + 1,
-                    IsAchieve: this.LevelInfo.dUC >= s
+                    IsAchieve: this.LevelInfo.PkC >= s
                 };
             i.push(s)
         }

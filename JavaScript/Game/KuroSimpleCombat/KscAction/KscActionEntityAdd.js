@@ -32,20 +32,26 @@ class KscActionEntityAdd extends KscActionBase_1.KscActionBase {
     }
     async SCd(t, s) {
         try {
-            if (!s.Buffs || 0 === s.Buffs.length) return this.KscCtrl.AddEntityImpl(t, s);
-            var i = Object.keys(s.Buffs),
-                h = await this.KscCtrl.LoadBuffAssets(i);
+            var i = this.KscCtrl.CurSubModel?.KscPlayerEntity;
+            if (s.WaitToBegin && !i && await s.WaitToBegin, !s.Buffs || 0 === s.Buffs.length) {
+                var r = this.KscCtrl.AddEntityImpl(t, s);
+                if (r) return s.OnEntityAdd?.(r), r;
+                throw new Error(`战斗实体${t.GetName()}外部关联资产安全加载正常,但后续加入异常`)
+            }
+            var h = Object.keys(s.Buffs),
+                a = await this.KscCtrl.LoadBuffAssets(h);
             if (!this.KscCtrl.WorldInit) throw new Error(`加载战斗实体${t.GetName()}后，世界已清理`);
             if (this.IsCancel) throw new Error(`加载战斗实体里的Buffs后，任务已被取消, Id=${this.EntityId}, ` + this.constructor.name);
-            var r = this.KscCtrl.AddEntityImpl(t, s);
-            if (!r) throw new Error(`战斗实体${t.GetName()}外部关联资产安全加载正常,但后续加入异常`);
-            for (const c of i) {
-                var e = Number.parseInt(c),
-                    a = h.get(e),
-                    o = s.Buffs[c];
-                r.ApplyBuffSelf(a), 1 < o && r.UpdateBuffWithStackNumSelf(a, o)
+            var e = this.KscCtrl.AddEntityImpl(t, s);
+            if (!e) throw new Error(`战斗实体${t.GetName()}外部关联资产安全加载正常,但后续加入异常`);
+            s.OnEntityAdd?.(e);
+            for (const d of h) {
+                var o = Number.parseInt(d),
+                    c = a.get(o),
+                    n = s.Buffs[d];
+                e.ApplyBuffSelf(c), 1 < n && e.UpdateBuffWithStackNumSelf(c, n)
             }
-            return r
+            return e
         } catch (t) {
             throw this.Warn("Load", "战斗实体安全加入异常" + t), t
         }

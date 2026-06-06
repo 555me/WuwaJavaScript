@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.OnlineHallView = void 0;
 const puerts_1 = require("puerts"),
     UE = require("ue"),
+    Info_1 = require("../../../../Core/Common/Info"),
     Log_1 = require("../../../../Core/Common/Log"),
     TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
     Platform_1 = require("../../../../Launcher/Platform/Platform"),
@@ -34,7 +35,7 @@ class OnlineHallView extends UiTickViewBase_1.UiTickViewBase {
         }, this.jNi = () => {
             var e = this.GetText(7),
                 t = "PermissionsSetting_" + ModelManager_1.ModelManager.OnlineModel.CurrentPermissionsSetting;
-            LguiUtil_1.LguiUtil.SetLocalText(e, t)
+            LguiUtil_1.LguiUtil.SetLocalText(e, t), ControllerHolder_1.ControllerHolder.KuroSdkController.RefreshOnlineHallActivity()
         }, this.WNi = () => {
             1 === this.GetExtendToggle(2).ToggleState ? this.kNi(ModelManager_1.ModelManager.OnlineModel.FriendWorld) : this.kNi(ModelManager_1.ModelManager.OnlineModel.StrangerWorld)
         }, this.KNi = () => {
@@ -112,8 +113,8 @@ class OnlineHallView extends UiTickViewBase_1.UiTickViewBase {
     }
     OnStart() {
         this.XNi(), ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() ? (this.GetButton(15).RootUIComp.SetUIActive(!1), this.QNi(ModelManager_1.ModelManager.OnlineModel.GetTeamList())) : this.kNi(ModelManager_1.ModelManager.OnlineModel.StrangerWorld), ModelManager_1.ModelManager.OnlineModel.SetHallShowCanJoin(!1), ModelManager_1.ModelManager.OnlineModel.SetHallShowFriend(!1), ModelManager_1.ModelManager.OnlineModel.HallViewIsShowSearching = !1, this.jNi(), ModelManager_1.ModelManager.FriendModel.ShowingView = this.Info.Name;
-        var e = !Platform_1.Platform.IsPs5Platform();
-        e && (this.a9t = new ButtonAndSpriteItem_1.ButtonAndSpriteItem(this.GetItem(13)), this.a9t.BindCallback(this.aOi)), this.GetItem(13)?.SetUIActive(e), this.GetInputText(12).OnTextChange.Bind(this.h9t), this.h9t(), this.IWs(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(16), "OnlineHallViewRefreshBtnNormal")
+        var e = !Info_1.Info.IsHomeConsolePlatform();
+        e && (this.a9t = new ButtonAndSpriteItem_1.ButtonAndSpriteItem(this.GetItem(13)), this.a9t.BindCallback(this.aOi)), this.GetItem(13)?.SetUIActive(e), this.GetInputText(12).OnTextChange.Bind(this.h9t), this.h9t(), this.IWs(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(16), "OnlineHallViewRefreshBtnNormal"), ControllerHolder_1.ControllerHolder.KuroSdkController.RefreshOnlineHallActivity()
     }
     OnAfterShow() {
         this.oli.BindOnStopTimer(() => 1 !== ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState()), this.oli.BindOnClickBtnCancelMatching(() => {

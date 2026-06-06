@@ -14,7 +14,7 @@ const UE = require("ue"),
     RoguelikeRoleAffixDetailToggle_1 = require("./Item/RoguelikeRoleAffixDetailToggle");
 class RoguelikeRoleAffixDetailView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.TDC = void 0, this.lqe = void 0, this.xS1 = void 0, this.US1 = i => {
+        super(...arguments), this.w2C = void 0, this.lqe = void 0, this.xS1 = void 0, this.US1 = i => {
             this.xS1?.SelectGridProxy(i), this.RefreshDetail()
         }, this.Bqe = () => {
             var i = new RoguelikeRoleAffixDetailToggle_1.RoguelikeRoleAffixDetailToggle;
@@ -33,14 +33,14 @@ class RoguelikeRoleAffixDetailView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var i = this.OpenParam;
-        void 0 !== i && (this.TDC = i, this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.lqe.SetCloseCallBack(() => {
+        void 0 !== i && (this.w2C = i, this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.lqe.SetCloseCallBack(() => {
             this.CloseMe()
-        }), this.xS1 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.Bqe), await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.xS1.RefreshByDataAsync(this.TDC.AffixIds)]), this.xS1.SelectGridProxy(this.TDC.Index ?? 0), this.RefreshDetail())
+        }), this.xS1 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.Bqe), await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.xS1.RefreshByDataAsync(this.w2C.AffixIds)]), this.xS1.SelectGridProxy(this.w2C.Index ?? 0), this.RefreshDetail())
     }
     RefreshDetail() {
         var i = this.xS1.GetSelectedGridIndex();
         if (!(i < 0)) {
-            i = this.TDC.AffixIds[i], i = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueCharacterBuffConfig(i);
+            i = this.w2C.AffixIds[i], i = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueCharacterBuffConfig(i);
             if (i) {
                 LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.AffixTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.AffixDesc, ...i.AffixDescParam);
                 var e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("RogueCharacterBuff_Type"),

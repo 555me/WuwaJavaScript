@@ -48,7 +48,7 @@ class CustomMarkPanel extends WorldMapSecondaryUiLayoutB_1.WorldMapSecondaryUiLa
     OnShowWorldMapSecondaryUi(t, i) {
         this.LayoutContext && (this.LayoutContext.MarkItem = t), this.p2o = i, t.IsCreated = 1 === i, this.u2o = t, this.LayoutContext.TakeAction = !1, this.QQl(), this.SetSpriteByPath(this.u2o.IconPath, this.GetSprite(0), !1);
         i = ModelManager_1.ModelManager.MapModel.GetMarkCountByType(9);
-        this.GetText(3).text = i + "/" + ModelManager_1.ModelManager.WorldMapModel.CustomMarkSize, this.RootItem.SetUIActive(!0), this.RightConfirmBtn.SetUiActive(!0), this.LeftConfirmBtn.SetUiActive(!0), this.MiddleCenterBtn.SetUiActive(!1), this.SelectOptionChecked(t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "CustomeMark"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "CustomeMarkTip")
+        this.GetText(3).SetText(i + "/" + ModelManager_1.ModelManager.WorldMapModel.CustomMarkSize), this.RootItem.SetUIActive(!0), this.RightConfirmBtn.SetUiActive(!0), this.LeftConfirmBtn.SetUiActive(!0), this.MiddleCenterBtn.SetUiActive(!1), this.SelectOptionChecked(t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "CustomeMark"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "CustomeMarkTip")
     }
     SelectOptionChecked(t) {
         if (0 !== this.g2o.length) {

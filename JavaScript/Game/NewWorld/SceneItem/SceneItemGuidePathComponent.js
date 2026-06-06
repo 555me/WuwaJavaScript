@@ -111,8 +111,8 @@ let SceneItemGuidePathComponent = SceneItemGuidePathComponent_1 = class SceneIte
     }
     dfn(e = !1, i = void 0) {
         var t = Protocol_1.Aki.Protocol.Ems.create();
-        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(20355, t, t => {
-            t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 22008), this.ofn = t.ZLs, Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 31, "response", ["entityID", t.F4n], ["resetTime", t.ZLs]), e && this.tfn?.IsValid() && this.H51() && this.tfn.StartTick(this.sfn, this.afn, this.hfn, colorString, this.rfn / 1e3, this.ofn / 1e3), void 0 !== i && i()
+        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(15560, t, t => {
+            t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 26801), this.ofn = t.ZLs, Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 31, "response", ["entityID", t.F4n], ["resetTime", t.ZLs]), e && this.tfn?.IsValid() && this.H51() && this.tfn.StartTick(this.sfn, this.afn, this.hfn, colorString, this.rfn / 1e3, this.ofn / 1e3), void 0 !== i && i()
         })
     }
     Sfn() {

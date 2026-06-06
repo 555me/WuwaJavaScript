@@ -5,19 +5,19 @@ Object.defineProperty(exports, "__esModule", {
 const ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 class PlotOptionComponent {
     constructor() {
-        this.Lrt = !1, this.Options = [], this.pMC = void 0, this.vMC = void 0, this.yMC = void 0
+        this.Lrt = !1, this.Options = [], this._RC = void 0, this.uRC = void 0, this.cRC = void 0
     }
     Init(t) {
-        this.pMC = t.OptionsRefreshDelegate, this.vMC = t.OptionsShowDelegate, this.yMC = t.OptionsHideDelegate
+        this._RC = t.OptionsRefreshDelegate, this.uRC = t.OptionsShowDelegate, this.cRC = t.OptionsHideDelegate
     }
     RefreshOptions(t) {
-        this.Options = t, this.pMC?.(t)
+        this.Options = t, this._RC?.(t)
     }
     ShowOptions() {
-        this.Lrt || (this.vMC?.(), this.Lrt = !0)
+        this.Lrt || (this.uRC?.(), this.Lrt = !0)
     }
     HideOptions() {
-        this.Lrt && (this.yMC?.(), this.Lrt = !1)
+        this.Lrt && (this.cRC?.(), this.Lrt = !1)
     }
     SelectOption(t) {
         var o = this.Options;

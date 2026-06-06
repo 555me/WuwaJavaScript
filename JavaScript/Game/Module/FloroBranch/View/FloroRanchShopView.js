@@ -20,7 +20,7 @@ const UE = require("ue"),
     FloroRanchToyGridItem_1 = require("./Item/FloroRanchToyGridItem");
 class FloroRanchShopView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.MOu = void 0, this.KRu = void 0, this.TAu = void 0, this.CNe = void 0, this.XRu = [], this.YRu = void 0, this.Juu = new Map, this.PNo = void 0, this.zqo = void 0, this.xQu = void 0, this._Xu = ["Farm_CardType1", "Farm_CardType3", "Farm_CardType2"], this.cV_ = () => {
+        super(...arguments), this.MOu = void 0, this.KRu = void 0, this.TAu = void 0, this.XRu = [], this.YRu = void 0, this.Juu = new Map, this.PNo = void 0, this.zqo = void 0, this.xQu = void 0, this._Xu = ["Farm_CardType1", "Farm_CardType3", "Farm_CardType2"], this.cV_ = () => {
             var t = new FloroRanchGoodsItem_1.FloroRanchGoodsItem;
             return t.BindClickCallback(this.JRu), this.XRu.push(t), t
         }, this.rcu = async t => {
@@ -30,7 +30,7 @@ class FloroRanchShopView extends UiViewBase_1.UiViewBase {
                 e = LguiUtil_1.LguiUtil.CopyItem(e, o);
             await i.CreateThenShowByActorAsync(e.GetOwner()), this.Juu.set(t, i)
         }, this.Bad = t => {
-            this.GetItem(27).SetUIActive(t)
+            this.GetItem(27).SetAlpha(t ? 1 : 0)
         }, this.R$c = t => {
             this.jzc(t), this.tLu(!1)
         }, this.JRu = t => {
@@ -45,25 +45,27 @@ class FloroRanchShopView extends UiViewBase_1.UiViewBase {
             t && t.SetSelectState(!1)
         }, this.zSl = () => {
             if (this.YRu) {
-                var t = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(),
+                var t = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurrentActivityData().CardLimitCount,
                     i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.OwnCardEntityCount;
-                if (i >= t.CardLimitCount) ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("PhrolovaFarm_AnimalMax");
+                if (t <= i) ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("PhrolovaFarm_AnimalMax");
                 else if (ModelManager_1.ModelManager.FloroRanchGamePlayModel.DiamondData.GetAmount() < this.YRu.Price) ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_BuyFail");
                 else {
-                    i = this.YRu.Id, t = this.YRu.Type;
-                    if (t === Protocol_1.Aki.Protocol.bou.Proto_ShopToy) {
+                    t = this.YRu.Id, i = this.YRu.Type;
+                    if (i === Protocol_1.Aki.Protocol.bou.Proto_ShopToy) {
                         var e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurToyCount();
                         if (ModelManager_1.ModelManager.FloroRanchGamePlayModel.EnableToyCount <= e) return void ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_ToyFull")
                     }
-                    FloroRanchController_1.FloroRanchController.SendFloroRanchPlayShopBuyRequest(this.CNe.Id, ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId, this.TAu.w5n, i, t, this.YRu.IncId, t => {
+                    e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.ActivityId;
+                    FloroRanchController_1.FloroRanchController.SendFloroRanchPlayShopBuyRequest(e, ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId, this.TAu.w5n, t, i, this.YRu.IncId, t => {
                         t && (this.InitShopItemDataList(t.flu), this.tLu(!1), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_BuySuccess"), t.Edu) && (t = t.Edu.ydu.Eps, this.Cid(t))
                     })
                 }
             } else Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "商店没有选中商品！")
         }, this.dlo = () => {
-            this.TAu.D1u ? ModelManager_1.ModelManager.FloroRanchGamePlayModel.DiamondData.GetAmount() < this.TAu.N2s[0].m9n ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_MoneyNotEnough") : FloroRanchController_1.FloroRanchController.SendFloroRanchPlayRefreshShopRequest(this.CNe.Id, ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId, this.TAu.w5n, t => {
+            var t, i;
+            this.TAu.D1u ? ModelManager_1.ModelManager.FloroRanchGamePlayModel.DiamondData.GetAmount() < this.TAu.N2s[0].m9n ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_MoneyNotEnough") : (i = (t = ModelManager_1.ModelManager.FloroRanchGamePlayModel).ActivityId, FloroRanchController_1.FloroRanchController.SendFloroRanchPlayRefreshShopRequest(i, t.SubInstanceId, this.TAu.w5n, t => {
                 this.InitShopItemDataList(t.flu), this.tLu(!0), this.zqo?.Play()
-            }) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "商店刷新 allowedRefresh 为 false")
+            })) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "商店刷新 allowedRefresh 为 false")
         }, this.Ndu = () => {
             ModelManager_1.ModelManager.FloroRanchGamePlayModel.HideRecordView()
         }, this.lyt = () => {
@@ -105,7 +107,8 @@ class FloroRanchShopView extends UiViewBase_1.UiViewBase {
             [30, UE.UIText],
             [31, UE.UIItem],
             [32, UE.UITexture],
-            [33, UE.UIItem]
+            [33, UE.UIItem],
+            [34, UE.UISprite]
         ], this.BtnBindInfo = [
             [22, this.zSl],
             [1, this.dlo],
@@ -122,7 +125,6 @@ class FloroRanchShopView extends UiViewBase_1.UiViewBase {
         await this.MOu.CreateThenShowByActorAsync(t.GetOwner()), this.KRu = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(5), this.cV_), this.zqo = this.GetScrollViewWithScrollbar(5).Content.GetComponentByClass(UE.UIInturnAnimController.StaticClass()), this.Qh_()
     }
     OnStart() {
-        this.CNe = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData();
         var t = this.OpenParam,
             t = (this.PNo = t.CloseCallback, t.ShopData),
             t = (this.InitShopItemDataList(t), {
@@ -151,13 +153,29 @@ class FloroRanchShopView extends UiViewBase_1.UiViewBase {
     tLu(t) {
         var i, e, o = ModelManager_1.ModelManager.FloroRanchGamePlayModel.DiamondData,
             o = (this.MOu.SetCurrencyData(o), this.TAu.D1u);
-        this.GetButton(1)?.RootUIComp.SetUIActive(o), o && (o = this.TAu.N2s[0].m9n, e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.DiamondData.GetAmount() >= o, (i = this.GetText(3)).SetText("-" + o), i.SetChangeColor(!e, i.changeColor), o = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCurrencyConfig(2), this.SetTextureByPath(o.GetSmallIcon(), this.GetTexture(2)), e = this.TAu.JOu, this.GetText(4)?.ShowTextNew(0 < e ? "Farm_Edit5" : "Farm_Edit4"), this.GetItem(29)?.SetUIActive(0 < e), this.GetText(30)?.SetText("" + e)), this.KRu.RefreshByDataAsync(this.ShopItemDataList).then(() => {
+        this.GetButton(1)?.RootUIComp.SetUIActive(o), o && (o = this.TAu.N2s[0].m9n, e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.DiamondData.GetAmount() >= o, (i = this.GetText(3)).SetText("-" + o), i.SetChangeColor(!e, i.changeColor), o = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCurrencyConfig(2), this.SetTextureByPath(o.GetSmallIcon(), this.GetTexture(2)), e = this.TAu.JOu, this.GetText(4)?.ShowTextNew(0 < e ? "Farm_Edit5" : "Farm_Edit4"), this.GetItem(29)?.SetUIActive(0 < e), this.GetText(30)?.SetText("" + e));
+        for (const r of this.XRu) r.SetSelectState(!1);
+        this.KRu.RefreshByDataAsync(this.ShopItemDataList).then(() => {
             this.Ypd(t), ControllerHolder_1.ControllerHolder.UiNavigationNewController.MarkViewHandleRefreshNavigationDirty()
         })
     }
     eLu() {
-        var t, i, e, o, r, s;
-        this.YRu ? (t = this.YRu.Type, this.GetText(10)?.ShowTextNew(this.YRu.GetName()), this.GetText(18)?.SetText(this.YRu.Desc), this.SetTextureByPath(this.YRu.GetIcon(), this.GetTexture(11)), e = t === Protocol_1.Aki.Protocol.bou.Proto_ShopToy, this.GetItem(13)?.SetUIActive(!e), this.GetItem(31)?.SetUIActive(!1), e ? (e = this.YRu.GetToyRaceData()) && (this.SetTextureByPath(e.SmallIcon, this.GetTexture(32)), this.GetItem(31)?.SetUIActive(!0)) : (e = this.YRu.GetRace(), e = this.CNe.GetFloroRanchRaceData(e), this.SetTextureByPath(e.SmallIcon, this.GetTexture(14)), this.GetText(15)?.ShowTextNew(e.GetRaceName())), (e = this.YRu.Type === Protocol_1.Aki.Protocol.bou.Sdu) && (i = new FloroRanchCurrencyData_1.FloroRanchCurrencyData(3), this.SetTextureByPath(i.ConfigData.GetSmallIcon(), this.GetTexture(16)), this.GetText(17)?.SetText(this.YRu.GetEarnCount().toString())), this.GetTexture(16)?.SetUIActive(e), this.GetText(17)?.SetUIActive(e), this.GetItem(33)?.SetUIActive(this.YRu.GetIsSpecialPhantom()), i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.DiamondData, (e = this.YRu.IsSold) || (o = this.YRu.Price, (r = this.GetText(25)).SetText("-" + o), s = i.GetAmount(), r.SetChangeColor(s < o, r.changeColor), this.SetTextureByPath(i.ConfigData.GetSmallIcon(), this.GetTexture(24))), this.GetButton(22)?.RootUIComp.SetUIActive(!e), this.GetItem(21)?.SetUIActive(e), this.GetText(23)?.ShowTextNew("Farm_Edit1"), this.GetText(12)?.ShowTextNew(this._Xu[t]), s = this.YRu.GetQualityData(), this.SetTextureByPath(s.GetRarityDetailCardBigBg(), this.GetTexture(19)), this.SetTextureByPath(s.GetRarityDetailCardSmallBg(), this.GetTexture(20))) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "商店没有选中商品！")
+        if (this.YRu) {
+            var i = this.YRu.Type,
+                e = (this.GetText(10)?.ShowTextNew(this.YRu.GetName()), this.GetText(18)?.SetText(this.YRu.Desc), this.SetTextureByPath(this.YRu.GetIcon(), this.GetTexture(11)), i === Protocol_1.Aki.Protocol.bou.Proto_ShopToy),
+                e = (this.GetItem(13)?.SetUIActive(!e), this.GetItem(31)?.SetUIActive(!1), e ? (e = this.YRu.GetToyRaceData()) && (this.SetTextureByPath(e.SmallIcon, this.GetTexture(32)), this.GetItem(31)?.SetUIActive(!0)) : (e = this.YRu.GetRace(), (e = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRaceData(e)) && (this.SetTextureByPath(e.SmallIcon, this.GetTexture(14)), this.GetText(15)?.ShowTextNew(e.GetRaceName()))), this.YRu.Type === Protocol_1.Aki.Protocol.bou.Sdu),
+                o = (e && (o = new FloroRanchCurrencyData_1.FloroRanchCurrencyData(3), this.SetTextureByPath(o.ConfigData.GetSmallIcon(), this.GetTexture(16)), this.GetText(17)?.SetText(this.YRu.GetEarnCount().toString())), this.GetTexture(16)?.SetUIActive(e), this.GetText(17)?.SetUIActive(e), this.GetItem(33)?.SetUIActive(this.YRu.GetIsSpecialPhantom()), ModelManager_1.ModelManager.FloroRanchGamePlayModel.DiamondData),
+                e = this.YRu.IsSold,
+                t = (e || (r = this.YRu.Price, (s = this.GetText(25)).SetText("-" + r), t = o.GetAmount(), s.SetChangeColor(t < r, s.changeColor), this.SetTextureByPath(o.ConfigData.GetSmallIcon(), this.GetTexture(24))), this.GetButton(22)?.RootUIComp.SetUIActive(!e), this.GetItem(21)?.SetUIActive(e), this.GetText(23)?.ShowTextNew("Farm_Edit1"), this.GetText(12)?.ShowTextNew(this._Xu[i]), this.YRu.GetQualityData()),
+                r = (this.SetTextureByPath(t.GetRarityDetailCardBigBg(), this.GetTexture(19)), this.SetTextureByPath(t.GetRarityDetailCardSmallBg(), this.GetTexture(20)), ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurrentActivityData());
+            if (r) {
+                var s = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId;
+                let t;
+                i === Protocol_1.Aki.Protocol.bou.Proto_ShopToy ? t = 1 : i === Protocol_1.Aki.Protocol.bou.Sdu && (t = 0);
+                o = void 0 !== t && r.IsSubDungeonRecommendItem(s, this.YRu.Id, t), e = this.GetSprite(34);
+                o ? e?.SetUIActive(!0) : e?.SetUIActive(!1)
+            }
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "商店没有选中商品！")
     }
     $zc() {
         var i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.EnableToyCount;
@@ -189,7 +207,6 @@ class FloroRanchShopView extends UiViewBase_1.UiViewBase {
             var i = this.URu(e);
             this.ShopItemDataList.push(i)
         }
-        this.CNe = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData()
     }
     Ypd(t) {
         if (0 === this.ShopItemDataList.length) this.YRu = void 0;

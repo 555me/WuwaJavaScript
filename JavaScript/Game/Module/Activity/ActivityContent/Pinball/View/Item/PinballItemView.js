@@ -34,10 +34,10 @@ const UE = require("ue"),
     MAX_QUALITY_ID = 5;
 class PinballItemView extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Data = void 0, this.TPC = [], this.Bgp = void 0, this.kgp = 0, this.LongPressButton = void 0, this.swt = void 0, this.LPt = void 0, this.rEd = void 0, this.XCp = void 0, this.yPt = void 0, this.IPt = void 0, this.TPt = void 0, this.DPt = void 0, this.RPt = void 0, this.hwt = void 0, this.qgp = async t => {
-            var i, e = ++this.kgp,
+        super(...arguments), this.Data = void 0, this.wxC = [], this.w2p = void 0, this.b2p = 0, this.LongPressButton = void 0, this.swt = void 0, this.LPt = void 0, this.rEd = void 0, this.B7p = void 0, this.yPt = void 0, this.IPt = void 0, this.TPt = void 0, this.DPt = void 0, this.RPt = void 0, this.hwt = void 0, this.P2p = async t => {
+            var i, e = ++this.b2p,
                 s = this.GetItem(8);
-            s && (t = t.GoodsData?.GetGoodsId() ?? 0, i = ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked, t), 0 < t && !i ? this.Bgp || (t = new PinballShopItemNewTagView_1.PinballShopItemNewTagView, await (this.Bgp = t).CreateThenShowByResourceIdAsync(PinballShopItemNewTagView_1.PinballShopItemNewTagView.ResourceId, s), e !== this.kgp && this.Bgp === t && (await t.DestroyAsync(), this.Bgp = void 0)) : await this.Ggp())
+            s && (t = t.GoodsData?.GetGoodsId() ?? 0, i = ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked, t), 0 < t && !i ? this.w2p || (t = new PinballShopItemNewTagView_1.PinballShopItemNewTagView, await (this.w2p = t).CreateThenShowByResourceIdAsync(PinballShopItemNewTagView_1.PinballShopItemNewTagView.ResourceId, s), e !== this.b2p && this.w2p === t && (await t.DestroyAsync(), this.w2p = void 0)) : await this.A2p())
         }, this.CPt = new Set, this.mPt = new Map, this.RYu = (t, i) => {
             i ? this.CPt.add(t) : this.CPt.delete(t)
         }, this.PPt = t => {
@@ -78,8 +78,8 @@ class PinballItemView extends UiPanelBase_1.UiPanelBase {
             }, this.TPt(t))
         }, this.lwt = t => {
             this.hwt && this.hwt(t, this, this.Data)
-        }, this.YCp = () => {
-            this.XCp?.({
+        }, this.k7p = () => {
+            this.B7p?.({
                 View: this,
                 State: this.GetItemToggle().GetToggleState(),
                 Data: this.Data
@@ -101,15 +101,15 @@ class PinballItemView extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.TPC = [this.GetSprite(1), this.GetSprite(2), this.GetSprite(3), this.GetSprite(4)], this.RPC();
+        this.wxC = [this.GetSprite(1), this.GetSprite(2), this.GetSprite(3), this.GetSprite(4)], this.PxC();
         var t = this.GetItemToggle();
         t && (this.LongPressButton = new LongPressButtonItem_1.LongPressButtonItem, this.LongPressButton.Initialize(t, this.OnLongPressActivate, this.UPt, this.APt), this.LongPressButton.SetTickConditionDelegate(this.CanItemLongPressClick))
     }
     OnBeforeDestroy() {
-        this.Bgp?.DestroyAsync(), this.Bgp = void 0, this.LPC(), this.LongPressButton?.Clear(), this.LongPressButton = void 0
+        this.w2p?.DestroyAsync(), this.w2p = void 0, this.AxC(), this.LongPressButton?.Clear(), this.LongPressButton = void 0
     }
     async Apply(t) {
-        switch (await this.Ggp(), this.oEd(), (this.Data = t).Type) {
+        switch (await this.A2p(), this.oEd(), (this.Data = t).Type) {
             case 0:
                 await this.ApplyTypeWeapon(t);
                 break;
@@ -125,9 +125,9 @@ class PinballItemView extends UiPanelBase_1.UiPanelBase {
         this.RefreshComponentVisible()
     }
     RefreshByShopData(t) {
-        t && (this.Mmp(t), this.F3i(t), this.Emp(t), this.RefreshRainbow((t.GoodsData?.GetItemData()?.Quality ?? 0) === MAX_QUALITY_ID), this.Imp(t), this.qgp(t))
+        t && (this.wDp(t), this.F3i(t), this.PDp(t), this.RefreshRainbow((t.GoodsData?.GetItemData()?.Quality ?? 0) === MAX_QUALITY_ID), this.ADp(t), this.P2p(t))
     }
-    Mmp(t) {
+    wDp(t) {
         var i = this.GetTexture(6);
         i && (i.SetUIActive(t.ItemTextureVisible), t.ItemTextureVisible) && (0 < t.ItemId ? this.SetItemIcon(i, t.ItemId) : t.ItemTexturePath && this.SetTextureByPath(t.ItemTexturePath, i))
     }
@@ -135,16 +135,16 @@ class PinballItemView extends UiPanelBase_1.UiPanelBase {
         var i = this.GetText(7);
         i && GameplayShopUtil_1.GameplayShopUtil.SetText(i, t.ItemNameTextData)
     }
-    Emp(t) {
+    PDp(t) {
         var t = t.GoodsData?.GetItemData()?.Quality;
         t && (t = qualityColorListMap.get(t)) && this.RefreshColor(t)
     }
-    Imp(t) {
+    ADp(t) {
         var i, e, s = this.GetItem(8);
         s && (i = t.GoodsData?.GetGoodsId() ?? 0, e = ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked, i), s.SetUIActive(t.BuyLimitCountTextVisible || 0 < i && !e))
     }
-    async Ggp() {
-        this.Bgp && (await this.Bgp.DestroyAsync(), this.Bgp = void 0)
+    async A2p() {
+        this.w2p && (await this.w2p.DestroyAsync(), this.w2p = void 0)
     }
     ApplyTypeItem(t) {
         this.ApplyBase();
@@ -199,7 +199,7 @@ class PinballItemView extends UiPanelBase_1.UiPanelBase {
         this.TrySetSpriteByPath(COMMON_SPRITE_QUALITY_PATH, this.GetSprite(3), !1), this.RefreshRainbow(!1)
     }
     RefreshColor(i) {
-        for (let t = 0; t < i.length; t++) this.TPC[t].SetColor(UE.Color.FromHex(i[t]))
+        for (let t = 0; t < i.length; t++) this.wxC[t].SetColor(UE.Color.FromHex(i[t]))
     }
     RefreshRainbow(t) {
         this.GetSprite(5)?.SetUIActive(t)
@@ -214,10 +214,10 @@ class PinballItemView extends UiPanelBase_1.UiPanelBase {
         LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(7), t.TextKey, ...t.Params)
     }
     async RefreshComponent(t, i, e, ...s) {
-        let a = this.bPC(t);
+        let a = this.DxC(t);
         return (a = !a && i ? await this.Pqo(t, e) : a) && a.Refresh(...s), a
     }
-    bPC(t) {
+    DxC(t) {
         t = this.mPt.get(t);
         if (t) return t
     }
@@ -251,11 +251,11 @@ class PinballItemView extends UiPanelBase_1.UiPanelBase {
     GetItemToggle() {
         return this.GetExtendToggle(0)
     }
-    RPC() {
+    PxC() {
         var t = this.GetItemToggle();
-        t && (t.OnStateChange.Add(this.PPt), t.CanExecuteChange.Bind(this.Lke), t.FocusListenerDelegate.Bind(this.YCp))
+        t && (t.OnStateChange.Add(this.PPt), t.CanExecuteChange.Bind(this.Lke), t.FocusListenerDelegate.Bind(this.k7p))
     }
-    LPC() {
+    AxC() {
         var t = this.GetItemToggle();
         t && (t.OnStateChange.Remove(this.PPt), t.CanExecuteChange.Unbind(), t.FocusListenerDelegate.Unbind())
     }
@@ -294,7 +294,7 @@ class PinballItemView extends UiPanelBase_1.UiPanelBase {
         this.TPt = void 0
     }
     BindFocusFocusListenerDelegate(t) {
-        this.XCp = t
+        this.B7p = t
     }
 }
 exports.PinballItemView = PinballItemView;

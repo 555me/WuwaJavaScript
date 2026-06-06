@@ -11,10 +11,10 @@ class RoguelikePhantomNewUnlockView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.yho = void 0, this._0o = () => {
             this.CloseMe()
-        }, this.FxC = () => {
+        }, this.QqC = () => {
             var e = new RoguelikePhantomSelectDragItem_1.RoguelikePhantomSelectDragItem;
-            return e.CanToggleStateChange = this.yDC, e
-        }, this.yDC = e => !1
+            return e.CanToggleStateChange = this.I2C, e
+        }, this.I2C = e => !1
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -29,7 +29,7 @@ class RoguelikePhantomNewUnlockView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_RoguePhantomList", this.GetItem(5)), this.yho = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4), this.FxC);
+        await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_RoguePhantomList", this.GetItem(5)), this.yho = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4), this.QqC);
         var i = this.OpenParam,
             t = [];
         for (let e = 0; e < i.length; e++) {

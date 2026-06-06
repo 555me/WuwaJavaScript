@@ -28,7 +28,7 @@ class HonamiStoryNewTipsView extends UiTickViewBase_1.UiTickViewBase {
             [5, UE.UINiagara]
         ]
     }
-    xQC(e) {
+    ytp(e) {
         e = {
             Data: e,
             Type: 4,
@@ -40,7 +40,7 @@ class HonamiStoryNewTipsView extends UiTickViewBase_1.UiTickViewBase {
     async K3e() {
         this.Q$l = new SmallItemGrid_1.SmallItemGrid, await this.Q$l.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
     }
-    async BQC() {
+    async Stp() {
         var e = this.OpenParam.GetItemId();
         if (void 0 === e) Log_1.Log.CheckError() && Log_1.Log.Error("Item", 8, "新物品提示错误, 没有物品id!"), this.CloseMe();
         else {
@@ -60,14 +60,14 @@ class HonamiStoryNewTipsView extends UiTickViewBase_1.UiTickViewBase {
         }
     }
     async OnBeforeStartAsync() {
-        await Promise.all([this.BQC(), this.K3e()])
+        await Promise.all([this.Stp(), this.K3e()])
     }
     OnStart() {
         var e, i, t, r = this.OpenParam,
             o = r.GetItemId();
         void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("Item", 8, "新物品提示错误, 没有物品id!"), this.CloseMe()) : void 0 === (e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(o)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Item", 8, "新物品提示错误, 没有物品配置!", ["itemId", o]), this.CloseMe()) : (i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemQualityByConfig(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Name), (t = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryItem(o)) && 1 === t.ItemType ? (r = r.GetBuffTempIdList()[0].BuffId, r = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryBuffTemp(r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), r.DescSimple, ...r.DescSimpleArgs)) : t && 2 === t.ItemType && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.AttributesDescription), this.SetTextureByPath(i.AcquireNewItemQualityTexPath, this.GetTexture(4)), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe.BindSequenceCloseEvent(e => {
             "Golden" !== e && "Start01" !== e || this.CloseMe()
-        }), (r = ConfigManager_1.ConfigManager.ItemConfig.GetMainTypeConfig(e.MainTypeId))?.IconFirstAchieve && this.SetTextureByPath(r.IconFirstAchieve, this.GetTexture(0)), this.xQC(o))
+        }), (r = ConfigManager_1.ConfigManager.ItemConfig.GetMainTypeConfig(e.MainTypeId))?.IconFirstAchieve && this.SetTextureByPath(r.IconFirstAchieve, this.GetTexture(0)), this.ytp(o))
     }
     OnAfterShow() {
         this.SPe?.PlayLevelSequenceByName(this.rgi ? "Golden" : "Start01"), AudioSystem_1.AudioSystem.PostEvent("play_ui_honamistory_pick_up_normal")

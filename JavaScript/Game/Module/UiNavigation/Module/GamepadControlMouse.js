@@ -26,7 +26,7 @@ class GamepadControlMouse {
             this.DIa.Set(t.X, t.Y), this.Q_t.Set(this.DIa.X, this.DIa.Y), this.RIa()
         }, this.lqt = () => {
             var t = Info_1.Info.IsInGamepad();
-            LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystemActor?.SetIsOverrideMousePosition(t), this.vIa.SetAlpha(t ? 1 : 0), this.o_C(), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "UiNavigation:GamepadControlMouse 输入类型方式变化", ["是否开启", t], ["当前操作类型", Info_1.Info.InputControllerType])
+            LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystemActor?.SetIsOverrideMousePosition(t), this.vIa.SetAlpha(t ? 1 : 0), this.muC(), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "UiNavigation:GamepadControlMouse 输入类型方式变化", ["是否开启", t], ["当前操作类型", Info_1.Info.InputControllerType])
         }, this.vIa = t, this.vIa.SetAlpha(Info_1.Info.IsInGamepad() ? 1 : 0), this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(t), this.TIa = i, this.pIa = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventData(0), this.fLt = UiLayer_1.UiLayer.UiRootItem.GetCanvasScaler(), this.U9_ = this.fLt.Canvas.GetCanvasScale(), this.MIa = UiLayer_1.UiLayer.UiRootItem.GetWidth() / 2, this.SIa = UiLayer_1.UiLayer.UiRootItem.GetHeight() / 2;
         t = UiLayer_1.UiLayer.UiRootItem.GetRenderCanvas().GetViewportSize();
         this.Pbm = t.X, this.Abm = t.Y, this.uGo = (0, puerts_1.toManualReleaseDelegate)(this.YFo)
@@ -40,7 +40,13 @@ class GamepadControlMouse {
     }
     UIa() {
         var t;
-        return this.fLt ? (t = this.fLt.ConvertPositionFromViewportToLGUICanvas(this.Q_t.ToUeVector2D()), Vector2D_1.Vector2D.Create(t.X - this.MIa, t.Y - this.SIa)) : this.Q_t
+        return this.fLt ? (t = this.G10(this.Q_t.X, this.Q_t.Y), Vector2D_1.Vector2D.Create(t.X - this.MIa, t.Y - this.SIa)) : this.Q_t
+    }
+    G10(t, i) {
+        var e = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World),
+            s = e.X > this.Pbm ? (e.X - this.Pbm) / 2 : 0,
+            e = e.Y > this.Abm ? (e.Y - this.Abm) / 2 : 0;
+        return this.fLt.ConvertPositionFromViewportToLGUICanvas(new UE.Vector2D(t - s, i - e))
     }
     RIa() {
         var t = this.UIa();
@@ -58,7 +64,7 @@ class GamepadControlMouse {
     xIa() {
         this.AIa && (this.xCa(), this.IIa = !1, this.RIa(), LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystemActor?.SwitchToNavigationInputType())
     }
-    o_C() {
+    muC() {
         var t = this.pIa?.pointerPosition ?? Vector2D_1.Vector2D.Create();
         this.Q_t.Set(t.X, t.Y), this.xCa(), this.RIa(), LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystemActor?.SwitchToNavigationInputType()
     }
@@ -72,7 +78,7 @@ class GamepadControlMouse {
     }
     PIa(t, i) {
         var e = i.RootUIComp.GetPositionInViewportWithPivot(!0, i.AdsorbedPivot),
-            s = this.fLt.ConvertPositionFromViewportToLGUICanvas(e);
+            s = this.G10(e.X, e.Y);
         return this.LIa.Set(e.X, e.Y), this.gEm.Set(s.X, s.Y), !(Math.abs(this.gEm.X - t.X) > i.AdsorbedDistance || Math.abs(this.gEm.Y - t.Y) > i.AdsorbedDistance || Vector2D_1.Vector2D.Distance(this.gEm, t) > i.AdsorbedDistance)
     }
     wIa(t) {
@@ -89,7 +95,7 @@ class GamepadControlMouse {
     }
     BIa() {
         var t;
-        this.AIa || this.IIa || (this.IIa = !0, t = this.fLt.ConvertPositionFromViewportToLGUICanvas(this.Q_t.ToUeVector2D()), (t = this.wIa(t)) !== this.AdsorbedListener && (this.AdsorbedListener = t, this.TIa.MarkRefreshHotKeyDirty()), this.AdsorbedListener && (this.xCa(), this.TCa = UE.LTweenBPLibrary.Vector2To(GlobalData_1.GlobalData.World, this.uGo, this.Q_t.ToUeVector2D(), this.LIa.ToUeVector2D(!0), TWEEN_TIME)))
+        this.AIa || this.IIa || (this.IIa = !0, t = this.G10(this.Q_t.X, this.Q_t.Y), (t = this.wIa(t)) !== this.AdsorbedListener && (this.AdsorbedListener = t, this.TIa.MarkRefreshHotKeyDirty()), this.AdsorbedListener && (this.xCa(), this.TCa = UE.LTweenBPLibrary.Vector2To(GlobalData_1.GlobalData.World, this.uGo, this.Q_t.ToUeVector2D(), this.LIa.ToUeVector2D(!0), TWEEN_TIME)))
     }
     MoveForwardByGamepad(t) {
         this.EIa = t * MOVE_SPEED_INTERVAL * this.U9_

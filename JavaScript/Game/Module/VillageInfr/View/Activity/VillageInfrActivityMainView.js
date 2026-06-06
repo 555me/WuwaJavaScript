@@ -28,19 +28,19 @@ class VillageInfrActivityMainView extends ActivitySubViewBase_1.ActivitySubViewB
         ]
     }
     async OnBeforeStartAsync() {
-        this.CommonInfoPanel.SetData(this.ActivityBaseData), await Promise.all([this.oWC(), this.qGC(), this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())])
+        this.CommonInfoPanel.SetData(this.ActivityBaseData), await Promise.all([this.CJC(), this.b7C(), this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())])
     }
-    async oWC() {
+    async CJC() {
         return !ModelManager_1.ModelManager.FunctionModel.IsOpen(10150) || VillageInfrController_1.VillageInfrController.RequestInfrV2Info()
     }
-    async qGC() {
+    async b7C() {
         await this.uuf.CreateThenShowByActorAsync(this.GetButton(1).GetOwner()), this.uuf.SetFunction(this.R2e)
     }
     OnStart() {
-        this.G_l(), this.OGC()
+        this.G_l(), this.w7C()
     }
     OnRefreshView() {
-        this.OGC()
+        this.w7C()
     }
     G_l() {
         this.CommonInfoPanel.SetBtnText("LongShanStage_Join01"), this.CommonInfoPanel.SetClickFunc(this.tWt), this.CommonInfoPanel.SetFunctionRedDotVisible(this.ActivityBaseData.CheckRedDot());
@@ -51,7 +51,7 @@ class VillageInfrActivityMainView extends ActivitySubViewBase_1.ActivitySubViewB
             };
         e.RefreshGeneralPerformance(i)
     }
-    OGC() {
+    w7C() {
         var e, i;
         ModelManager_1.ModelManager.FunctionModel.IsOpen(10150) ? (this.uuf.SetUiActive(!0), this.uuf.BindRedDot("VillageInfrTask"), i = (e = ModelManager_1.ModelManager.VillageInfrModel.GetActivityTaskDataList()).filter(e => e.Status === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken).length, this.uuf.SetText(i + "/" + e.length)) : this.uuf.SetUiActive(!1)
     }

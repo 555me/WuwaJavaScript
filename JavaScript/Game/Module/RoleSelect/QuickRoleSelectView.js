@@ -21,7 +21,7 @@ const UE = require("ue"),
     TeamRoleGrid_1 = require("./TeamRoleGrid");
 class QuickRoleSelectViewData {
     constructor(i, e, t) {
-        this.UseWay = void 0, this.SelectedRoleList = void 0, this.RoleList = void 0, this.YellowTipText = "", this.IsNeedChangeBtnState = !1, this.CanUseSpecialTrialRole = !1, this.CanConfirm = void 0, this.OnConfirm = void 0, this.OnWaitLoadingConfirm = void 0, this.OnBack = void 0, this.OnHideFinish = void 0, this.OnRoleSelectFull = void 0, this.CanSelectRole = void 0, this.UseWay = i, this.SelectedRoleList = e, this.RoleList = t
+        this.UseWay = void 0, this.SelectedRoleList = void 0, this.RoleList = void 0, this.YellowTipText = "", this.IsNeedChangeBtnState = !1, this.CanUseSpecialTrialRole = !1, this.ShowDetailButton = !0, this.CanConfirm = void 0, this.OnConfirm = void 0, this.OnWaitLoadingConfirm = void 0, this.OnBack = void 0, this.OnHideFinish = void 0, this.OnRoleSelectFull = void 0, this.CanSelectRole = void 0, this.UseWay = i, this.SelectedRoleList = e, this.RoleList = t
     }
 }
 exports.QuickRoleSelectViewData = QuickRoleSelectViewData;
@@ -31,8 +31,8 @@ class QuickRoleSelectView extends UiViewBase_1.UiViewBase {
             var e = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap,
                 t = new Array;
             for (let i = 1; i <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; i++) {
-                var r = e.get(i);
-                r && t.push(r.GetDataId())
+                var s = e.get(i);
+                s && t.push(s.GetDataId())
             }
             var i = this.Data?.CanConfirm;
             i && !i(t) || (this.Data?.OnWaitLoadingConfirm ? (this.E5t(), this.Data?.OnWaitLoadingConfirm(t).finally(() => {
@@ -62,22 +62,22 @@ class QuickRoleSelectView extends UiViewBase_1.UiViewBase {
         }, this.cHe = () => {
             var i = new TeamRoleGrid_1.TeamRoleGrid;
             return i.IsShowGray = this.IsShowGray, i.BindOnExtendToggleStateChanged(this.ToggleFunction), i.BindOnCanExecuteChange(this.CanExecuteChange), i
-        }, this.IsShowGray = i => !this.Data?.CanUseSpecialTrialRole && RoleUtils_1.RoleUtils.IsSpecialTrialRole(i), this.ToggleFunction = i => {
+        }, this.IsShowGray = i => !this.Data?.CanUseSpecialTrialRole || !RoleUtils_1.RoleUtils.IsSpecialTrialRole(i), this.ToggleFunction = i => {
             var e = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap,
                 t = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet,
-                r = i.Data;
+                s = i.Data;
             if (0 === i.State) {
-                for (const s of e)
-                    if (s[1] === r) {
-                        e.delete(s[0]), t.delete(r.GetDataId());
+                for (const r of e)
+                    if (r[1] === s) {
+                        e.delete(r[0]), t.delete(s.GetDataId());
                         break
                     }
             } else if (1 === i.State)
                 for (let i = 1; i <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; i++)
                     if (!e.has(i)) {
-                        e.set(i, r), t.add(r.GetDataId());
+                        e.set(i, s), t.add(s.GetDataId());
                         break
-                    } i = this.RoleList.indexOf(r);
+                    } i = this.RoleList.indexOf(s);
             this.RoleScrollView.RefreshGridProxy(i), this.P7e()
         }, this.CanExecuteChange = (i, e, t) => {
             if (0 === t) {
@@ -87,30 +87,30 @@ class QuickRoleSelectView extends UiViewBase_1.UiViewBase {
                 if (!this.Data?.CanUseSpecialTrialRole && RoleUtils_1.RoleUtils.IsSpecialTrialRole(t.GetDataId())) return ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("PrefabTextItem_1024721374_Text"), !1;
                 i = this.Data?.CanSelectRole;
                 if (i) {
-                    var r = Array.from(ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet);
-                    if (!i(t.GetDataId(), r)) return !1
+                    var s = Array.from(ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet);
+                    if (!i(t.GetDataId(), s)) return !1
                 }
             }
             return !0
         }, this.Hlo = (i, e) => {
             var t = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap,
-                r = new Array;
-            for (let i = 1; i <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; i++) t.has(i) && r.push(t.get(i));
-            for (const a of i) r.includes(a) || r.push(a);
-            var i = 0 < r.length,
-                s = (this.GetItem(11).SetUIActive(!i), this.GetButton(3).RootUIComp.SetUIActive(i), "" !== this.Data.YellowTipText);
-            if (this.GetItem(16).SetUIActive(s && i), this.GetLoopScrollViewComponent(1).RootUIComp.SetUIActive(i), i) {
-                this.RoleScrollView.RefreshByData(r);
+                s = new Array;
+            for (let i = 1; i <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; i++) t.has(i) && s.push(t.get(i));
+            for (const a of i) s.includes(a) || s.push(a);
+            var i = 0 < s.length,
+                r = (this.GetItem(11).SetUIActive(!i), this.GetButton(3).RootUIComp.SetUIActive(i), "" !== this.Data.YellowTipText);
+            if (this.GetItem(16).SetUIActive(r && i), this.GetButton(12).RootUIComp.SetUIActive(this.Data.ShowDetailButton && !r && i), this.GetLoopScrollViewComponent(1).RootUIComp.SetUIActive(i), i) {
+                this.RoleScrollView.RefreshByData(s);
                 for (const l of t.values()) {
                     var o = this.RoleList.indexOf(l),
-                        h = r.indexOf(l);
+                        h = s.indexOf(l);
                     0 <= this.RoleScrollView.Iei && o !== h && o < this.RoleScrollView.GetDisplayGridEndIndex() && (ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.delete(l.GetDataId()), this.RoleScrollView.UnsafeGetGridProxy(o)?.OnDeselected(!1))
                 }
                 for (const _ of t.values()) {
-                    var n = r.indexOf(_);
+                    var n = s.indexOf(_);
                     ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.add(_.GetDataId()), this.RoleScrollView.UnsafeGetGridProxy(n)?.OnForceSelected()
                 }
-                this.RoleList = r
+                this.RoleList = s
             }
         }
     }
@@ -152,19 +152,19 @@ class QuickRoleSelectView extends UiViewBase_1.UiViewBase {
         this.Data = this.OpenParam, this.RoleScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(10).GetOwner(), this.cHe), this.LoadingSequencePlayer = new UiSequencePlayer_1.UiSequencePlayer(this.GetItem(13)), this.GetText(15)?.SetUIActive(-1 !== ModelManager_1.ModelManager.MowingTowerModel.CurrentOptionArea);
         var i = ModelManager_1.ModelManager.MowingTowerModel.AddLevel[0],
             i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), "MowTower_LevelTips", i, i), "" !== this.Data.YellowTipText);
-        this.GetButton(12).RootUIComp.SetUIActive(!i), this.GetItem(16)?.SetUIActive(i), this.GetText(17)?.SetText(this.Data.YellowTipText), this.RefreshRoleList()
+        this.GetButton(12).RootUIComp.SetUIActive(this.Data.ShowDetailButton && !i), this.GetItem(16)?.SetUIActive(i), this.GetText(17)?.SetText(this.Data.YellowTipText), this.RefreshRoleList()
     }
     RefreshRoleList() {
         this.RoleList = this.Data?.RoleList;
         var e = this.Data?.SelectedRoleList,
             t = (ModelManager_1.ModelManager.RoleSelectModel.ClearData(), ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap),
-            r = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet;
+            s = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet;
         if (e)
             for (let i = 1; i <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM && !(i > e.length); i++) {
-                var s = e[i - 1];
+                var r = e[i - 1];
                 for (const o of this.RoleList)
-                    if (o.GetDataId() === s) {
-                        t.set(i, o), r.add(o.GetDataId());
+                    if (o.GetDataId() === r) {
+                        t.set(i, o), s.add(o.GetDataId());
                         break
                     }
             }
@@ -179,8 +179,8 @@ class QuickRoleSelectView extends UiViewBase_1.UiViewBase {
             var e = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap,
                 t = new Array;
             for (let i = 1; i <= EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; i++) {
-                var r = e.get(i);
-                r && t.push(r.GetDataId())
+                var s = e.get(i);
+                s && t.push(s.GetDataId())
             }
             this.GetButton(3)?.SetSelfInteractive(this.Data.CanConfirm(t))
         }

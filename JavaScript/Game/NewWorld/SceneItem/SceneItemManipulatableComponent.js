@@ -329,13 +329,13 @@ let SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = class 
             h = (this.ActorComp.SetActorLocationAndRotation(h.ToUeVector(), s.ToUeRotator()), (0, puerts_1.$ref)(void 0)),
             s = (0, puerts_1.$ref)(void 0),
             s = (SceneInteractionManager_1.SceneInteractionManager.Get().GetMainCollisionActor(this.ActorComp.GetSceneInteractionLevelHandleId()).D_GetActorBounds(!1, h, s), i.SetLocation((0, puerts_1.$unref)(h)), EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, i, ConfigManager_1.ConfigManager.ManipulateConfig.PushEffectPath, "[SceneItemManipulatableComponent.ResetItemLocationAndRotation]", new EffectContext_1.EffectContext(this.Entity.Id)), this.QDl?.SetEnterCallback(void 0), this.ActorComp.PhysicsMode = 0, this.ActorComp.GetPrimitiveComponent());
-        s.SetPhysicsLinearVelocity(new UE.Vector(0, 0, 0)), s.SetPhysicsAngularVelocityInDegrees(new UE.Vector(0, 0, 0)), this.a_n && (TimerSystem_1.TimerSystem.Remove(this.a_n), this.a_n = void 0), this.IsCanBeHeld = !0, this.opn = !1, this.rpn && (TimerSystem_1.TimerSystem.Remove(this.rpn), this.rpn = void 0), this.NeedRemoveControllerId && this.bpn(), this.Gpn(), this.Config.BaseCfg.InitialGravity && (this.ActorComp.PhysicsMode = 3), e && ((h = Protocol_1.Aki.Protocol.ums.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.u1t.GetCreatureDataId()), h.cKn = MathUtils_1.MathUtils.NumberToLong(t), Net_1.Net.Call(28822, h, t => {
+        s.SetPhysicsLinearVelocity(new UE.Vector(0, 0, 0)), s.SetPhysicsAngularVelocityInDegrees(new UE.Vector(0, 0, 0)), this.a_n && (TimerSystem_1.TimerSystem.Remove(this.a_n), this.a_n = void 0), this.IsCanBeHeld = !0, this.opn = !1, this.rpn && (TimerSystem_1.TimerSystem.Remove(this.rpn), this.rpn = void 0), this.NeedRemoveControllerId && this.bpn(), this.Gpn(), this.Config.BaseCfg.InitialGravity && (this.ActorComp.PhysicsMode = 3), e && ((h = Protocol_1.Aki.Protocol.ums.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.u1t.GetCreatureDataId()), h.cKn = MathUtils_1.MathUtils.NumberToLong(t), Net_1.Net.Call(19591, h, t => {
             switch (t.Q4n) {
                 case Protocol_1.Aki.Protocol.Q4n.KRs:
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrBeControlledEntityNotExist:
                     break;
                 default:
-                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 17880)
+                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 21037)
             }
         })), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatedItemPosReset)
     }
@@ -405,7 +405,7 @@ let SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = class 
     }
     bpn() {
         var t, e;
-        this.epn === INVALID_ID ? this.IsCanBeHeld = !0 : (t = this.u1t?.GetCreatureDataId(), (e = Protocol_1.Aki.Protocol.Tds.create()).F4n = MathUtils_1.MathUtils.NumberToLong(t), e.xWn = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 31, "[Manipulate] RequestRemoveControllerId", ["location", this.ActorComp?.ActorLocationProxy], ["id", this.u1t?.GetPbDataId()]), this.IsRequestingRemoveControllerId = !0, Net_1.Net.Call(19491, e, t => {
+        this.epn === INVALID_ID ? this.IsCanBeHeld = !0 : (t = this.u1t?.GetCreatureDataId(), (e = Protocol_1.Aki.Protocol.Tds.create()).F4n = MathUtils_1.MathUtils.NumberToLong(t), e.xWn = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 31, "[Manipulate] RequestRemoveControllerId", ["location", this.ActorComp?.ActorLocationProxy], ["id", this.u1t?.GetPbDataId()]), this.IsRequestingRemoveControllerId = !0, Net_1.Net.Call(23788, e, t => {
             switch (this.IsRequestingRemoveControllerId = !1, t.Q4n) {
                 case Protocol_1.Aki.Protocol.Q4n.KRs:
                     this.NeedRemoveControllerId = !1, this.IsCanBeHeld = !0;
@@ -415,7 +415,7 @@ let SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = class 
                     this.IsCanBeHeld = !0;
                     break;
                 default:
-                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 17880)
+                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 21037)
             }
         }))
     }
@@ -507,14 +507,14 @@ let SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = class 
     Rpn() {
         var t = this.u1t?.GetCreatureDataId(),
             e = Protocol_1.Aki.Protocol.nms.create();
-        e.F4n = MathUtils_1.MathUtils.NumberToLong(t), this.Config?.DestroyCfg?.StopPhysicAfterDestroyed && this.ActorComp.GetPrimitiveComponent()?.SetSimulatePhysics(!1), Net_1.Net.Call(25469, e, t => {
+        e.F4n = MathUtils_1.MathUtils.NumberToLong(t), this.Config?.DestroyCfg?.StopPhysicAfterDestroyed && this.ActorComp.GetPrimitiveComponent()?.SetSimulatePhysics(!1), Net_1.Net.Call(24600, e, t => {
             switch (t.Q4n) {
                 case Protocol_1.Aki.Protocol.Q4n.KRs:
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrBeControlledEntityNotExist:
                     this.a_n && (TimerSystem_1.TimerSystem.Remove(this.a_n), this.a_n = void 0);
                     break;
                 default:
-                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 29901)
+                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 27896)
             }
         })
     }

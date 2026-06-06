@@ -23,7 +23,8 @@ class ShipTowerTeamData {
                 TeamId: 0,
                 PositionIndex: e,
                 BelongTo: 0 === t ? 0 : 1,
-                SkillBranchId: 0
+                SkillBranchId: 0,
+                SkillBranchIdEdit: 0
             };
             this.RoleList.push(o)
         }
@@ -33,7 +34,7 @@ class ShipTowerTeamData {
     }
     UpdateToEdit() {
         this.RoleList.forEach(e => {
-            this.pA_(e, e.RoleId)
+            this.pA_(e, e.RoleId), e.SkillBranchIdEdit = e.SkillBranchId
         }), this.vA_(this.BuffData)
     }
     CopyTeamRoleToEdit(o) {
@@ -136,7 +137,7 @@ class ShipTowerTeamData {
     }
     ProtoSetSkillBranch(e, t) {
         var i = this.RoleList[t];
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] ProtoSetSkillBranch", ["roleId", i.RoleId], ["skillBranchId", e], ["index", t]), i && (i.SkillBranchId = e)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] ProtoSetSkillBranch", ["roleId", i.RoleId], ["skillBranchId", e], ["index", t]), i && (i.SkillBranchId = e, i.SkillBranchIdEdit = e)
     }
     UpdateCurrentScore(e) {
         this.CurrentScore = e
@@ -149,12 +150,12 @@ class ShipTowerTeamData {
     }
     ResetStage() {
         this.RoleList.forEach(e => {
-            this.SA_(e, 0), this.pA_(e, 0)
+            this.SA_(e, 0), this.pA_(e, 0), e.SkillBranchId = 0, e.SkillBranchIdEdit = 0
         }), this.MA_(void 0), this.vA_(void 0), this.UpdateCurrentScore(0)
     }
     CoverChallenge() {
         this.RoleList.forEach(e => {
-            this.SA_(e, e.RoleIdEdit)
+            this.SA_(e, e.RoleIdEdit), e.SkillBranchId = e.SkillBranchIdEdit
         }), this.MA_(this.BuffDataEdit), this.UpdateCurrentScore(this.NewChallengeScore)
     }
     SA_(e, t = 0) {
@@ -180,8 +181,8 @@ class ShipTowerTeamData {
     ProtoTeamEditFromResult(e) {
         e?.RL_.forEach((e, t) => {
             this.pA_(this.RoleList[t], e)
-        }), this.UpdateBuffIdEdit(e?.AL_), e?.E8C.forEach((e, t) => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] ProtoTeamEditFromResult", ["roleId", this.RoleList[t].RoleId], ["skillBranchId", e], ["index", t]), this.RoleList[t].SkillBranchId = e
+        }), this.UpdateBuffIdEdit(e?.AL_), e?.sjC.forEach((e, t) => {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] ProtoTeamEditFromResult", ["roleId", this.RoleList[t].RoleId], ["skillBranchId", e], ["index", t]), this.RoleList[t].SkillBranchIdEdit = e
         })
     }
     ProtoSetNewChallengeScore(e) {

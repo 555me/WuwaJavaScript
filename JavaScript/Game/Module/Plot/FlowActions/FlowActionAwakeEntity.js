@@ -10,15 +10,16 @@ const Log_1 = require("../../../../Core/Common/Log"),
     FlowActionServerAction_1 = require("./FlowActionServerAction");
 class FlowActionAwakeEntity extends FlowActionServerAction_1.FlowActionServerAction {
     constructor() {
-        super(...arguments), this.Task = void 0, this.W$i = t => {
-            this.Task = void 0;
-            var o = this.ActionInfo.Params,
-                e = (t || ControllerHolder_1.ControllerHolder.FlowController.LogError("加载实体失败"), new Array);
-            for (const r of o.EntityIds) {
-                var i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r);
-                i ? ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(i.Entity, !0, "FlowActionAwakeEntity.OnEntityReady") : e.push(r)
+        super(...arguments), this.Task = void 0, this.eJp = void 0, this.W$i = t => {
+            if (this.Task = void 0, t || ControllerHolder_1.ControllerHolder.FlowController.LogError("加载实体失败"), this.eJp) {
+                var o = new Array;
+                for (const e of this.eJp) {
+                    var i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
+                    i ? ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(i.Entity, !0, "FlowActionAwakeEntity.OnEntityReady") : o.push(e)
+                }
+                0 < o.length && ControllerHolder_1.ControllerHolder.FlowController.LogError("AwakeEntity失败的实体列表", ["pbDataIds", o])
             }
-            0 < e.length && ControllerHolder_1.ControllerHolder.FlowController.LogError("实体未下发，联系服务端检查配置", ["ids", e]), this.RecordAction(), this.FinishExecute(!0)
+            this.eJp = void 0, this.RecordAction(), this.FinishExecute(!0)
         }
     }
     OnExecute() {
@@ -27,9 +28,9 @@ class FlowActionAwakeEntity extends FlowActionServerAction_1.FlowActionServerAct
             var o = this.ActionInfo.Params;
             if (o.EntityIds?.length) {
                 let t = !1;
-                var e = [];
-                for (const i of o.EntityIds) FlowActionUtils_1.FlowActionUtils.CheckEntityInAoi(i) ? e.push(i) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "剧情中唤醒实体过远，请检查配置", ["pbDataId", i], ["flow", this.Context.FormatId], ["id", this.ActionInfo.ActionId]), t = !0);
-                if (t) return this.RequestServerAction(!1), e.length <= 0 ? void this.FinishExecute(!0) : void this.Frd(e);
+                var i = [];
+                for (const e of o.EntityIds) FlowActionUtils_1.FlowActionUtils.CheckEntityInAoi(e) ? i.push(e) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "剧情中唤醒实体过远，请检查配置", ["pbDataId", e], ["flow", this.Context.FormatId], ["id", this.ActionInfo.ActionId]), t = !0);
+                if (t) return this.RequestServerAction(!1), i.length <= 0 ? void this.FinishExecute(!0) : void this.Frd(i);
                 this.Frd(o.EntityIds)
             } else this.FinishExecute(!0)
         } else this.FinishExecute(!0)
@@ -37,19 +38,19 @@ class FlowActionAwakeEntity extends FlowActionServerAction_1.FlowActionServerAct
     Frd(t) {
         if (t) {
             for (const o of t) ControllerHolder_1.ControllerHolder.CreatureController.RecoverDensityEntity(o, "Plot");
-            this.Task = WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("FlowActionAwakeEntity.OnExecute", t, this.W$i, FlowActionUtils_1.WAIT_ENTITY_TIME, !1)
+            this.eJp = t, this.Task = WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("FlowActionAwakeEntity.OnExecute", t, this.W$i, FlowActionUtils_1.WAIT_ENTITY_TIME, !1)
         }
     }
     OnBackgroundExecute() {
         this.OnExecute()
     }
     OnInterruptExecute() {
-        this.Task?.Cancel(), this.Task = void 0, this.FinishExecute(!0)
+        this.Task?.Cancel(), this.Task = void 0, this.eJp = void 0, this.FinishExecute(!0)
     }
     OnRollback(t, o) {
-        for (const i of t.ActionInfo.Params.EntityIds) {
-            var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i);
-            e?.IsInit && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e.Entity, !1, "FlowActionAwakeEntity.OnRollback")
+        for (const e of t.ActionInfo.Params.EntityIds) {
+            var i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
+            i?.IsInit && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(i.Entity, !1, "FlowActionAwakeEntity.OnRollback")
         }
     }
 }

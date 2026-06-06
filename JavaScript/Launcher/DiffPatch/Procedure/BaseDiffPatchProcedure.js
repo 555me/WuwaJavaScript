@@ -5,8 +5,6 @@ Object.defineProperty(exports, "__esModule", {
 const puerts_1 = require("puerts"),
     UE = require("ue"),
     BaseConfigController_1 = require("../../BaseConfig/BaseConfigController"),
-    BaseDefine_1 = require("../../BaseConfig/BaseDefine"),
-    LauncherEnum_1 = require("../../Define/LauncherEnum"),
     UrlPrefixDownload_1 = require("../../Download/UrlPrefixDownload"),
     UrlPrefixHttpRequest_1 = require("../../Download/UrlPrefixHttpRequest"),
     HotPatchLogReport_1 = require("../../HotPatchLogReport"),
@@ -55,8 +53,7 @@ class BaseDiffPatchProcedure {
         return LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PreDownloadRecord, "") === RemoteConfig_1.RemoteInfo.NewConfig.PackageVersion || "" !== LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PreDownloadState, "")
     }
     IsFirstTimeUpdateForPackage() {
-        var e, t, o, r, i, a = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PatchVersion, "");
-        return void 0 === a || "" === a || (e = (LauncherEnum_1.IS_DIFF_PATCH ? RemoteConfig_1.RemoteInfo?.NewConfig : RemoteConfig_1.RemoteInfo?.Config)?.PackageVersion, [t, o] = BaseDefine_1.VersionInfo.TryParse(a), [r, i] = BaseDefine_1.VersionInfo.TryParse(e), t && r ? i.Major > o.Major || i.Minor > o.Minor : (LauncherLog_1.LauncherLog.Error("package version is invalid", ["localVer", a], ["remoteVer", e]), !1))
+        return (0, ProcedureUtil_1.isFirstTimeUpdateForPackage)()
     }
     GetPatchUpdateMode() {
         if (Platform_1.Platform.IsMobilePlatform()) {

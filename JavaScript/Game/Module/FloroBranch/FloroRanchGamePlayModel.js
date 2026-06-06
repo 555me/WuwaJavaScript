@@ -20,12 +20,21 @@ const Log_1 = require("../../../Core/Common/Log"),
     FloroRanchStageFsm_1 = require("./FSM/Stage/FloroRanchStageFsm");
 class FloroRanchGamePlayModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.ActivityId = 0, this.SubInstanceId = 0, this.Races = [], this.SkillId = 0, this.IsOver = !1, this.CurStage = 0, this.RemindDay = 0, this.StageTarget = 0, this.StageDayCount = 0, this.TotalDayCount = 0, this.EnableToyCount = 0, this.F7c = 0, this.C_u = !1, this.IsEndlessMode = !1, this.CoinData = new FloroRanchCurrencyData_1.FloroRanchCurrencyData(1), this.DiamondData = new FloroRanchCurrencyData_1.FloroRanchCurrencyData(2), this.ZOu = 0, this.ShowEntityDebugInfo = !0, this.p_u = [], this.v_u = [], this.y_u = [], this.DungeonEntity = void 0, this.RoleEntity = void 0, this.N9o = new Map, this.sCu = [], this.P2i = [], this.S_u = void 0, this.bAu = [], this.ActionInfoList = [], this.NeedReStart = !1, this.NeedSettle = !1, this.IsPause = !1, this.IsExit = !1, this.$Ge = (t, i) => {
+        super(...arguments), this.ActivityId = 0, this.SubInstanceId = 0, this.Races = [], this.SkillId = 0, this.Wbp = void 0, this.IsOver = !1, this.CurStage = 0, this.RemindDay = 0, this.StageTarget = 0, this.StageDayCount = 0, this.TotalDayCount = 0, this.EnableToyCount = 0, this.F7c = 0, this.C_u = !1, this.IsEndlessMode = !1, this.CoinData = new FloroRanchCurrencyData_1.FloroRanchCurrencyData(1), this.DiamondData = new FloroRanchCurrencyData_1.FloroRanchCurrencyData(2), this.ZOu = 0, this.ShowEntityDebugInfo = !0, this.p_u = [], this.v_u = [], this.y_u = [], this.DungeonEntity = void 0, this.RoleEntity = void 0, this.N9o = new Map, this.sCu = [], this.P2i = [], this.S_u = void 0, this.bAu = [], this.ActionInfoList = [], this.NeedReStart = !1, this.NeedSettle = !1, this.IsPause = !1, this.IsExit = !1, this.$Ge = (t, i) => {
             var e = this.bAu.length;
             0 < e && this.bAu[e - 1] === i && this.bAu.pop()
         }, this.FloroRanchTimerSystem = new TimerSystem_1.TimerSystemInstance, this.TDe = void 0, this.s1t = 1, this.LQu = !1, this.J_ = t => {
             this.IsPause || this.FloroRanchTimerSystem.Tick(t * this.s1t)
         }
+    }
+    SetCurrentActivityData(t) {
+        this.Wbp = t
+    }
+    GetCurrentActivityData() {
+        return this.Wbp || Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "FloroRanch获取当前活动数据失败：当前活动数据为空"), this.Wbp
+    }
+    get IsInGamePlay() {
+        return this.C_u
     }
     OnInit() {
         return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge), !0
@@ -69,7 +78,7 @@ class FloroRanchGamePlayModel extends ModelBase_1.ModelBase {
         else Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanch恢复游戏失败：游戏未开始")
     }
     ExitGame(t) {
-        this.C_u ? ((this.NeedSettle = t) || ModelManager_1.ModelManager.FloroRanchModel.GetActivityData().SetSavedStage(this.CurStage), this.IsExit = !0, this.ChangeState(5)) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanch退出游戏失败：游戏未开始")
+        this.C_u ? ((this.NeedSettle = t) || this.Wbp?.SetSavedStage(this.CurStage), this.IsExit = !0, this.ChangeState(5)) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanch退出游戏失败：游戏未开始")
     }
     ReStartGame() {
         this.C_u ? (this.NeedReStart = !0, this.IsExit = !0, this.ChangeState(5)) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanch退出游戏失败：游戏未开始")
@@ -181,7 +190,7 @@ class FloroRanchGamePlayModel extends ModelBase_1.ModelBase {
         }
     }
     ClearData() {
-        this.C_u = !1, this.ActivityId = 0, this.SubInstanceId = 0, this.Races.length = 0, this.SkillId = 0, this.CurStage = 0, this.RemindDay = 0, this.p_u.length = 0, this.v_u.length = 0, this.y_u.length = 0, this.DungeonEntity = void 0, this.RoleEntity = void 0, this.P2i.length = 0, this.S_u = void 0, this.IsPause = !1, this.bAu.length = 0, this.F7c = 0, this.sCu.length = 0, this.ZOu = 0, this.NeedReStart = !1, this.IsExit = !1, this.ActionInfoList.length = 0, this.N9o.clear()
+        this.C_u = !1, this.ActivityId = 0, this.SubInstanceId = 0, this.Races.length = 0, this.SkillId = 0, this.CurStage = 0, this.RemindDay = 0, this.p_u.length = 0, this.v_u.length = 0, this.y_u.length = 0, this.DungeonEntity = void 0, this.RoleEntity = void 0, this.P2i.length = 0, this.S_u = void 0, this.IsPause = !1, this.bAu.length = 0, this.F7c = 0, this.sCu.length = 0, this.ZOu = 0, this.NeedReStart = !1, this.IsExit = !1, this.Wbp = void 0, this.ActionInfoList.length = 0, this.N9o.clear()
     }
     RefreshDailyTaskData(t) {
         this.P2i = t

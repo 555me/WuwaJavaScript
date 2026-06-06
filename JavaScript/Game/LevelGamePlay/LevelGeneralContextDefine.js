@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.InteractSecondConfirmContext = exports.CustomContext = exports.CombinationContext = exports.ClientEventContext = exports.GeneralLogicTreeContext = exports.FlowActionContext = exports.PlotContext = exports.GmLevelActionContext = exports.GuaranteeContext = exports.TriggerContext = exports.InstanceDungeonContext = exports.LevelPlayContext = exports.QuestContext = exports.DynamicInteractContext = exports.EntityContext = exports.GeneralContext = void 0;
+}), exports.InteractSecondConfirmContext = exports.CustomContext = exports.SplinePointArrivalContext = exports.CombinationContext = exports.ClientEventContext = exports.GeneralLogicTreeContext = exports.FlowActionContext = exports.PlotContext = exports.GmLevelActionContext = exports.GuaranteeContext = exports.TriggerContext = exports.InstanceDungeonContext = exports.LevelPlayContext = exports.QuestContext = exports.DynamicInteractContext = exports.EntityContext = exports.GeneralContext = void 0;
 class GeneralContext {
     constructor() {
         this.Type = void 0, this.SubType = void 0, this.DUe = !1
@@ -11,8 +11,8 @@ class GeneralContext {
     }
     static GetObj(t, e, n) {
         let s = void 0,
-            o = GeneralContext.RUe.get(t);
-        return o || (o = [], GeneralContext.RUe.set(t, o)), 0 < o.length ? (s = o.pop()).DUe = !1 : s = new n, s.SubType = e, s
+            r = GeneralContext.RUe.get(t);
+        return r || (r = [], GeneralContext.RUe.set(t, r)), 0 < r.length ? (s = r.pop()).DUe = !1 : s = new n, s.SubType = e, s
     }
     Release() {
         if (this.Reset(), !this.DUe) {
@@ -52,7 +52,13 @@ class GeneralContext {
                     t = CombinationContext.Create(...e.Contexts);
                     break;
                 case 13:
-                    t = DynamicInteractContext.Create(e.EntityId, e.FinalContext)
+                    t = DynamicInteractContext.Create(e.EntityId, e.FinalContext);
+                    break;
+                case 9:
+                    t = PlotContext.Create(e.FlowIncId, e.SubType);
+                    break;
+                case 16:
+                    t = SplinePointArrivalContext.Create(e.EntityId, e.SplineId, e.PointIndex)
             }
             return t
         }
@@ -130,9 +136,9 @@ class TriggerContext extends GeneralContext {
     constructor() {
         super(), this.TriggerEntityId = 0, this.OtherEntityId = 0, this.TriggerType = 0, this.IsClientTrigger = !1, this.Type = 5
     }
-    static Create(t = 0, e = 0, n, s, o) {
+    static Create(t = 0, e = 0, n, s, r) {
         n = GeneralContext.GetObj(5, n, TriggerContext);
-        return n.TriggerEntityId = t, n.OtherEntityId = e, n.TriggerType = s ?? 0, n.IsClientTrigger = o ?? !1, n
+        return n.TriggerEntityId = t, n.OtherEntityId = e, n.TriggerType = s ?? 0, n.IsClientTrigger = r ?? !1, n
     }
 }
 exports.TriggerContext = TriggerContext;
@@ -189,9 +195,9 @@ class GeneralLogicTreeContext extends GeneralContext {
     Reset() {
         this.TreeIncId = BigInt(0), this.NodeId = 0
     }
-    static Create(t, e = BigInt(0), n = 0, s = 0, o) {
-        o = GeneralContext.GetObj(6, o, GeneralLogicTreeContext);
-        return o.BtType = t, o.TreeIncId = e, o.TreeConfigId = n, o.NodeId = s, o
+    static Create(t, e = BigInt(0), n = 0, s = 0, r) {
+        r = GeneralContext.GetObj(6, r, GeneralLogicTreeContext);
+        return r.BtType = t, r.TreeIncId = e, r.TreeConfigId = n, r.NodeId = s, r
     }
 }
 exports.GeneralLogicTreeContext = GeneralLogicTreeContext;
@@ -221,16 +227,31 @@ class CombinationContext extends GeneralContext {
     static Create(...t) {
         var e = GeneralContext.GetObj(11, void 0, CombinationContext);
         e.Contexts = [];
-        for (const n of t) n.Type !== e.Type && e.Contexts.push(n);
+        for (const n of t) 11 === n.Type ? n.Contexts && e.Contexts.push(...n.Contexts) : e.Contexts.push(n);
         return e
     }
-    GetContextByType(t) {
+    GetContextByType(e) {
         if (this.Contexts)
-            for (const e of this.Contexts)
-                if (e.Type === t) return e
+            for (let t = this.Contexts.length - 1; 0 <= t; t--) {
+                var n = this.Contexts[t];
+                if (n.Type === e) return n
+            }
     }
 }
 exports.CombinationContext = CombinationContext;
+class SplinePointArrivalContext extends GeneralContext {
+    constructor() {
+        super(), this.EntityId = 0, this.SplineId = 0, this.PointIndex = 0, this.Type = 16
+    }
+    Reset() {
+        super.Reset(), this.EntityId = 0, this.SplineId = 0, this.PointIndex = 0
+    }
+    static Create(t, e, n) {
+        var s = GeneralContext.GetObj(16, void 0, SplinePointArrivalContext);
+        return s.EntityId = t, s.SplineId = e, s.PointIndex = n, s
+    }
+}
+exports.SplinePointArrivalContext = SplinePointArrivalContext;
 class CustomContext extends GeneralContext {
     constructor() {
         super(), this.jWc = void 0, this.Type = 12, this.jWc = {}

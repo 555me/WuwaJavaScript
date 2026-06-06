@@ -6,7 +6,7 @@ const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
     Stats_1 = require("../../Common/Stats"),
     ConfigCommon_1 = require("../../Config/ConfigCommon"),
     RogueWhiteCatBossReward_1 = require("../Config/RogueWhiteCatBossReward"),
-    DB = "db_activity.db",
+    DB = "db_dreamlink.db",
     FILE = "m.梦境链接活动.xlsx",
     TABLE = "RogueWhiteCatBossReward",
     COMMAND = "select BinData from `RogueWhiteCatBossReward` where Id=?",
@@ -25,26 +25,26 @@ exports.configRogueWhiteCatBossRewardById = {
     Init: () => {
         initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
     },
-    GetConfig: (o, t = !0) => {
+    GetConfig: (o, e = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
-        var e = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${o})`),
-            i = (e?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
-        if (i) {
-            if (t) {
-                var n = KEY_PREFIX + `#${o})`;
-                const a = ConfigCommon_1.ConfigCommon.GetConfig(n);
-                if (a) return e?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+        var t = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${o})`),
+            n = (t?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
+        if (n) {
+            if (e) {
+                var i = KEY_PREFIX + `#${o})`;
+                const a = ConfigCommon_1.ConfigCommon.GetConfig(i);
+                if (a) return t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
             }
-            if (i = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", o])) {
-                n = void 0;
-                if ([i, n] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", o]), i) {
-                    const a = RogueWhiteCatBossReward_1.RogueWhiteCatBossReward.getRootAsRogueWhiteCatBossReward(new byte_buffer_1.ByteBuffer(new Uint8Array(n.buffer)));
-                    return t && (i = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(i, a)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), e?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+            if (n = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", o])) {
+                i = void 0;
+                if ([n, i] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", o]), n) {
+                    const a = RogueWhiteCatBossReward_1.RogueWhiteCatBossReward.getRootAsRogueWhiteCatBossReward(new byte_buffer_1.ByteBuffer(new Uint8Array(i.buffer)));
+                    return e && (n = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(n, a)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)
         }
-        e?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop()
+        t?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop()
     }
 };
 //# sourceMappingURL=RogueWhiteCatBossRewardById.js.map

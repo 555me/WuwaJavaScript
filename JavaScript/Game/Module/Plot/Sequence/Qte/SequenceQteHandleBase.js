@@ -8,7 +8,6 @@ const AudioSystem_1 = require("../../../../../Core/Audio/AudioSystem"),
     MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
-    UiManager_1 = require("../../../../Ui/UiManager"),
     EVENT_SUCCESS = "plot_seq_qte_success",
     EVENT_FAIL = "plot_seq_qte_timeout",
     BLEND_OUT_TIME = (exports.PERCENT = .01, .5);
@@ -35,13 +34,13 @@ class QteSpineInfoProxy {
             h.EndSpine = [];
             for (let t = 0; t < s.EndSpine.Num(); t++) {
                 var a = s.EndSpine.Get(t),
-                    _ = new SpineDataProxy;
-                _.Name = a.Name, _.NeedLoop = a.NeedLoop, h.EndSpine.push(_), i = !0
+                    l = new SpineDataProxy;
+                l.Name = a.Name, l.NeedLoop = a.NeedLoop, h.EndSpine.push(l), i = !0
             }
             h.WaitEndSpineFinish = s.WaitEndSpineFinish, h.NiagaraParamNames = [];
             for (let t = 0; t < s.NiagaraParamNames.Num(); t++) {
-                var l = s.NiagaraParamNames.Get(t);
-                h.NiagaraParamNames.push(l), i = !0
+                var _ = s.NiagaraParamNames.Get(t);
+                h.NiagaraParamNames.push(_), i = !0
             }
             return i ? h : void 0
         }
@@ -74,7 +73,7 @@ class SequenceQteHandleBase {
     }
     OnBegin() {
         var t;
-        this.IsProgressQte || (t = this.Context.Config?.BaseConfig.TimeDilation ?? 1, this.QteManager.SetPlayRate(t)), this.SpineInfo && (this.View = UiManager_1.UiManager.GetViewByName("PlotSubtitleView"), this.View?.RegisterCallback(this.OnSpineFinishedCallback)), this.ProgressLerpSpeed = -1, this.NeedTick = !0, this.IsProgressQte && (this.SectionLength = this.SequenceQteEndRange.FrameNumber.Value - this.SequenceQteStartRange.FrameNumber.Value)
+        this.IsProgressQte || (t = this.Context.Config?.BaseConfig.TimeDilation ?? 1, this.QteManager.SetPlayRate(t)), this.NeedTick = !0, this.SpineInfo && ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.RunWithPlotSubtitleView("RegisterQteSpineCallback", t => !(!this.SpineInfo || !this.NeedTick || (this.View = t, this.View.RegisterCallback(this.OnSpineFinishedCallback), 0))), this.ProgressLerpSpeed = -1, this.IsProgressQte && (this.SectionLength = this.SequenceQteEndRange.FrameNumber.Value - this.SequenceQteStartRange.FrameNumber.Value)
     }
     OnFinish() {
         this.EndSpineCheckList.clear(), this.QteManager.ResetPlayRate(), this.SpineInfo && (this.View?.RegisterCallback(void 0), this.View = void 0)

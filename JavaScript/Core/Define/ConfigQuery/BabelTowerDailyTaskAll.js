@@ -6,7 +6,7 @@ const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
     Stats_1 = require("../../Common/Stats"),
     ConfigCommon_1 = require("../../Config/ConfigCommon"),
     BabelTowerDailyTask_1 = require("../Config/BabelTowerDailyTask"),
-    DB = "db_activity.db",
+    DB = "db_babeltower.db",
     FILE = "b.巴别塔活动.xlsx",
     TABLE = "BabelTowerDailyTask",
     COMMAND = "select BinData from `BabelTowerDailyTask`",
@@ -28,19 +28,19 @@ exports.configBabelTowerDailyTaskAll = {
         var i;
         if (ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start(), i = ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair)) {
             if (o) {
-                var t = KEY_PREFIX + ")";
-                const e = ConfigCommon_1.ConfigCommon.GetConfig(t);
+                var n = KEY_PREFIX + ")";
+                const e = ConfigCommon_1.ConfigCommon.GetConfig(n);
                 if (e) return getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
             }
             const e = new Array;
             for (;;) {
                 if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair)) break;
-                var n = void 0;
-                if ([i, n] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair), !i) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                n = BabelTowerDailyTask_1.BabelTowerDailyTask.getRootAsBabelTowerDailyTask(new byte_buffer_1.ByteBuffer(new Uint8Array(n.buffer)));
-                e.push(n)
+                var t = void 0;
+                if ([i, t] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair), !i) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
+                t = BabelTowerDailyTask_1.BabelTowerDailyTask.getRootAsBabelTowerDailyTask(new byte_buffer_1.ByteBuffer(new Uint8Array(t.buffer)));
+                e.push(t)
             }
-            return o && (t = KEY_PREFIX + ")", ConfigCommon_1.ConfigCommon.SaveConfig(t, e, e.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
+            return o && (n = KEY_PREFIX + ")", ConfigCommon_1.ConfigCommon.SaveConfig(n, e, e.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
         }
         getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop()
     }

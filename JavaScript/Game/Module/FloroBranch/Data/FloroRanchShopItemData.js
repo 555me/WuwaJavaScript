@@ -15,9 +15,7 @@ class FloroRanchShopItemDataBase {
 }
 class FloroRanchShopItemCardData extends(exports.FloroRanchShopItemDataBase = FloroRanchShopItemDataBase) {
     constructor(t) {
-        super(t), this.ConfigData = void 0;
-        t = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData();
-        this.ConfigData = t.GetFloroRanchCardData(this.Id)
+        super(t), this.ConfigData = void 0, this.ConfigData = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCardData(this.Id)
     }
     GetName() {
         return this.ConfigData.GetName()
@@ -68,9 +66,7 @@ class FloroRanchShopItemCardGroupData extends FloroRanchShopItemDataBase {
 exports.FloroRanchShopItemCardGroupData = FloroRanchShopItemCardGroupData;
 class FloroRanchShopItemToyData extends FloroRanchShopItemDataBase {
     constructor(t) {
-        super(t), this.ConfigData = void 0;
-        t = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData();
-        this.ConfigData = t.GetFloroRanchToyData(this.Id)
+        super(t), this.ConfigData = void 0, this.ConfigData = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchToyData(this.Id)
     }
     GetName() {
         return this.ConfigData.GetName()

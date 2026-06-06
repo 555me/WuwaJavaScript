@@ -8,7 +8,7 @@ const UE = require("ue"),
     PinballRoleClassIconItem_1 = require("./PinballRoleClassIconItem");
 class PinballRoleClassItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.OOC = void 0
+        super(...arguments), this.i5C = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -17,14 +17,14 @@ class PinballRoleClassItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     async OnBeforeStartAsync() {
-        this.OOC = new PinballRoleClassIconItem_1.PinballRoleClassIconItem, await this.OOC.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.i5C = new PinballRoleClassIconItem_1.PinballRoleClassIconItem, await this.i5C.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
     }
     Refresh(t) {
         var e = {
             IconPath: t.IconPath,
             BgColor: t.BgColor
         };
-        this.OOC.Refresh(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.Name)
+        this.i5C.Refresh(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.Name)
     }
 }
 exports.PinballRoleClassItem = PinballRoleClassItem;

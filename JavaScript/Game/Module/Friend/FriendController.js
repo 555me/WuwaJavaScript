@@ -3,7 +3,8 @@ var _a;
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.FriendController = exports.FriendItemSt = void 0;
-const Log_1 = require("../../../Core/Common/Log"),
+const Info_1 = require("../../../Core/Common/Info"),
+    Log_1 = require("../../../Core/Common/Log"),
     Time_1 = require("../../../Core/Common/Time"),
     CommonDefine_1 = require("../../../Core/Define/CommonDefine"),
     MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang"),
@@ -11,7 +12,6 @@ const Log_1 = require("../../../Core/Common/Log"),
     ControllerBase_1 = require("../../../Core/Framework/ControllerBase"),
     Net_1 = require("../../../Core/Net/Net"),
     TimerSystem_1 = require("../../../Core/Timer/TimerSystem"),
-    PlatformSdkManagerNew_1 = require("../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
     EventCSharpBridge_1 = require("../../Common/Event/EventCSharpBridge"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../Common/Event/EventSystem"),
@@ -51,16 +51,16 @@ class FriendController extends ControllerBase_1.ControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeModeFinish, FriendController.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, FriendController.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, FriendController.Q5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RedDotStart, FriendController.w6t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ScenePlayerChanged, FriendController.Qze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LoadTestFriendsByGm, FriendController.B6t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestFriendHandle, FriendController.Dbf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestChangeFriendRemark, FriendController.Ubf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestFriendDelete, FriendController.xbf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestFriendApplicationDelete, FriendController.Bbf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsSyncSelectedPlayerId, FriendController.kbf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsSyncFriendShowingView, FriendController.qbf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsSyncFriendFilterState, FriendController.Obf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsSyncCachePlayerData, FriendController.Gbf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestShowFriendPromptCode, FriendController.Fbf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsSyncRequestSearchData, FriendController.MAg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestBlockData, FriendController.EAg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsRequestFriendRecentlyTeam, FriendController.IAg)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(22848, FriendController.b6t), Net_1.Net.Register(24819, FriendController.q6t), Net_1.Net.Register(18517, FriendController.G6t), Net_1.Net.Register(20403, FriendController.N6t)
+        Net_1.Net.Register(28745, FriendController.b6t), Net_1.Net.Register(29672, FriendController.q6t), Net_1.Net.Register(22774, FriendController.G6t), Net_1.Net.Register(26968, FriendController.N6t)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(22848), Net_1.Net.UnRegister(24819), Net_1.Net.UnRegister(18517), Net_1.Net.UnRegister(20403)
+        Net_1.Net.UnRegister(28745), Net_1.Net.UnRegister(29672), Net_1.Net.UnRegister(22774), Net_1.Net.UnRegister(26968)
     }
     static async Fxa(e) {
         if (void 0 === e) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Friend", 27, "RequestAllFriend Null", ["当前登录状态", ModelManager_1.ModelManager.LoginModel.GetLoginStatus()]);
         else {
             var r = Protocol_1.Aki.Protocol.Drs.encode(e).finish().slice().buffer,
-                r = (EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsOnRequestFriendInfoResponse, r), await PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.GetSdkBlockingUser());
+                r = (EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsOnRequestFriendInfoResponse, r), await ControllerHolder_1.ControllerHolder.KuroSdkController.GetSdkBlockingUser());
             r && ModelManager_1.ModelManager.KuroSdkModel.OnGetSdkBlockUserMap(r);
             const n = ModelManager_1.ModelManager.FriendModel.SelectedPlayerId;
             ModelManager_1.ModelManager.FriendModel.SelectedPlayerId = void 0;
@@ -96,7 +96,7 @@ class FriendController extends ControllerBase_1.ControllerBase {
         if (0 !== FriendController.O6t && Time_1.Time.Now - FriendController.O6t <= APPLYFRIENDCD) return;
         this.O6t = Time_1.Time.Now;
         const n = new Protocol_1.Aki.Protocol.xrs;
-        n.s5n = e, n.XVn = r, Net_1.Net.Call(16860, n, e => {
+        n.s5n = e, n.XVn = r, Net_1.Net.Call(29163, n, e => {
             if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) {
                 if (e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrReceiverApplyListCountMax) return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("RecipientFriendListFull");
                 if (e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrFriendApplySended) return ModelManager_1.ModelManager.FriendModel.AddPlayerToApplyFriendList(n.s5n), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("FriendApplicationSent"), void EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ApplicationSent, n.s5n);
@@ -105,25 +105,25 @@ class FriendController extends ControllerBase_1.ControllerBase {
                 if (e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrYouAreBlocked) return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("YouAreBlocked");
                 if (e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrFriendApplyRequestLimit) return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("ApplicationTimesLimit");
                 if (e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrAlreadyOnFriendList) return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("AlreadyOnFriendList");
-                ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25587)
+                ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26694)
             }
             ModelManager_1.ModelManager.FriendModel.AddPlayerToApplyFriendList(n.s5n), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("FriendApplicationSent"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ApplicationSent, n.s5n)
         })
     }
     static RequestFriendApplyHandle(d, v) {
-        const s = new Protocol_1.Aki.Protocol.Brs;
-        0 === d.length ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FriendApplicationListUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshFriendApplicationRedDot)) : (s.BVn = d, s.$Vn = v, Net_1.Net.Call(21070, s, e => {
+        const C = new Protocol_1.Aki.Protocol.Brs;
+        0 === d.length ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FriendApplicationListUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshFriendApplicationRedDot)) : (C.BVn = d, C.$Vn = v, Net_1.Net.Call(19943, C, e => {
             let r = FriendController.k6t(e.Q4n);
-            var n = 1 < s.BVn.length;
+            var n = 1 < C.BVn.length;
             let o = 0;
-            if (s.$Vn === Protocol_1.Aki.Protocol.A6s.Proto_Approve)
+            if (C.$Vn === Protocol_1.Aki.Protocol.A6s.Proto_Approve)
                 for (const _ of Object.keys(e.qUs)) {
                     var t, l = e.qUs[_];
                     l === Protocol_1.Aki.Protocol.Q4n.KRs ? (t = ModelManager_1.ModelManager.FriendModel.GetFriendDataInApplicationById(Number(_))) && ModelManager_1.ModelManager.FriendModel.AddFriend(t) : (l === Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerAccountDeactivation && ModelManager_1.ModelManager.FriendModel.DeleteFriendApplication(Number(_)), "" === r && (r = FriendController.k6t(l)))
                 }
             for (const a of Object.keys(e.qUs)) {
                 var i = e.qUs[a];
-                i === Protocol_1.Aki.Protocol.Q4n.KRs ? (o++, ModelManager_1.ModelManager.FriendModel.DeleteFriendApplication(Number(a)), s.$Vn === Protocol_1.Aki.Protocol.A6s.Proto_Approve ? ModelManager_1.ModelManager.FriendModel.AddPlayerToApproveFriendList(Number(a)) : s.$Vn === Protocol_1.Aki.Protocol.A6s.Proto_Reject && ModelManager_1.ModelManager.FriendModel.AddPlayerToRefuseFriendList(Number(a))) : "" === r && (r = FriendController.k6t(i))
+                i === Protocol_1.Aki.Protocol.Q4n.KRs ? (o++, ModelManager_1.ModelManager.FriendModel.DeleteFriendApplication(Number(a)), C.$Vn === Protocol_1.Aki.Protocol.A6s.Proto_Approve ? ModelManager_1.ModelManager.FriendModel.AddPlayerToApproveFriendList(Number(a)) : C.$Vn === Protocol_1.Aki.Protocol.A6s.Proto_Reject && ModelManager_1.ModelManager.FriendModel.AddPlayerToRefuseFriendList(Number(a))) : "" === r && (r = FriendController.k6t(i))
             }
             "" === r || n && 0 !== o || ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FriendApplicationListUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshFriendApplicationRedDot), v === Protocol_1.Aki.Protocol.A6s.Proto_Reject ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ApplicationHandled, 3, d) : v === Protocol_1.Aki.Protocol.A6s.Proto_Approve && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ApplicationHandled, 2, d)
         }))
@@ -136,8 +136,8 @@ class FriendController extends ControllerBase_1.ControllerBase {
     }
     static RequestFriendDelete(r) {
         var e = new Protocol_1.Aki.Protocol.krs;
-        e.s5n = r, Net_1.Net.Call(19183, e, e => {
-            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrNotOnFriendList ? (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("NotOnFriendList"), void EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateFriendViewShow)) : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18854);
+        e.s5n = r, Net_1.Net.Call(29864, e, e => {
+            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrNotOnFriendList ? (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("NotOnFriendList"), void EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateFriendViewShow)) : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24760);
             ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("FriendDeleteSuccess"), ModelManager_1.ModelManager.FriendModel.DeleteFriend(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateFriendViewShow)
         })
     }
@@ -159,30 +159,33 @@ class FriendController extends ControllerBase_1.ControllerBase {
         await e.InitializeFriendBlackListData(r.YVn), ModelManager_1.ModelManager.FriendModel.AddToBlackList(e), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("BlockedPlayerSucceed", e.GetBlockedPlayerData.PlayerName), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateFriendViewShow)
     }
     static RequestSearchPlayerBasicInfoBySdkId(e, r = !1) {
-        var n = new Protocol_1.Aki.Protocol.Rm_;
-        n.Qxa = e, Net_1.Net.Call(27481, n, e => {
-            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_InvalidUserId ? void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("InvalidUserId") : e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrCanNotGetSelfBasicInfo ? void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("CanNotSearchSelf") : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16391);
+        var n;
+        Info_1.Info.IsPs5Platform() ? ((n = new Protocol_1.Aki.Protocol.Rm_).Qxa = e, Net_1.Net.Call(16110, n, e => {
+            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_InvalidUserId ? void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("InvalidUserId") : e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrCanNotGetSelfBasicInfo ? void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("CanNotSearchSelf") : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26009);
             FriendController.Kxa(e.YVn), r && (e = Protocol_1.Aki.Protocol.Am_.encode(e).finish().slice().buffer, EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncResponseSearchSdkData, e))
-        })
+        })) : Info_1.Info.IsXboxPlatform() && ((n = new Protocol_1.Aki.Protocol.KIC).oTC = e, Net_1.Net.Call(19644, n, e => {
+            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_InvalidUserId ? void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("InvalidUserId") : e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrCanNotGetSelfBasicInfo ? void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("CanNotSearchSelf") : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24724);
+            FriendController.Kxa(e.YVn), r && (e = Protocol_1.Aki.Protocol.QIC.encode(e).finish().slice().buffer, EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncResponseSearchSdkData, e))
+        }))
     }
     static RequestPlayerCurrentDeactivationState(e, r) {
         var n = new Protocol_1.Aki.Protocol.pYn;
-        n.s5n = e, Net_1.Net.Call(23055, n, e => {
+        n.s5n = e, Net_1.Net.Call(16494, n, e => {
             e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerAccountDeactivation ? r(!0) : r(!1)
         })
     }
     static RequestSearchPlayerBasicInfo(n, o = !1, t = !1) {
         var e = new Protocol_1.Aki.Protocol.pYn;
-        e.s5n = n, Net_1.Net.Call(23055, e, e => {
+        e.s5n = n, Net_1.Net.Call(16494, e, e => {
             var r;
-            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && !o) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_InvalidUserId ? void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("InvalidUserId") : e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrCanNotGetSelfBasicInfo ? void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("CanNotSearchSelf") : e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerAccountDeactivation ? (r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("PlayerDeleteSelf"), void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(9, void 0, void 0, [r])) : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27418);
+            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && !o) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_InvalidUserId ? void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("InvalidUserId") : e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrCanNotGetSelfBasicInfo ? void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("CanNotSearchSelf") : e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerAccountDeactivation ? (r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("PlayerDeleteSelf"), void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(9, void 0, void 0, [r])) : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29249);
             e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && o ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Friend", 27, "RequestSearchPlayerBasicInfo Error", ["错误码", e.Q4n], ["PlayerId", n]) : (FriendController.Kxa(e.YVn), t && (r = Protocol_1.Aki.Protocol.MYn.encode(e).finish().slice().buffer, EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncResponseSearchBasicData, r)))
         })
     }
     static async Kxa(e) {
         var r = new FriendData_1.FriendData,
-            e = (await r.SetPlayerBasicInfo(e), await PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.GetSdkBlockingUser());
-        if (e && e.get(r.GetAccountId())) return;
+            e = (await r.SetPlayerBasicInfo(e), await ControllerHolder_1.ControllerHolder.KuroSdkController.GetSdkBlockingUser());
+        if (e && e.get(r.GetAvoidId())) return;
         ModelManager_1.ModelManager.FriendModel.AddFriendSearchResults(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SearchPlayerInfo, r.PlayerId)
     }
     static GetOfflineSection(e) {
@@ -220,9 +223,9 @@ class FriendController extends ControllerBase_1.ControllerBase {
     }
     static RequestFriendRecentlyTeam(n = !1) {
         var e = Protocol_1.Aki.Protocol.Frs.create();
-        Net_1.Net.Call(23394, e, e => {
+        Net_1.Net.Call(26128, e, e => {
             var r;
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.FriendModel.InitRecentlyTeamDataByResponse(e.OUs), n && (r = Protocol_1.Aki.Protocol.Vrs.encode(e).finish().slice().buffer, EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsResponseFriendRecentlyTeam, r))) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23495))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.FriendModel.InitRecentlyTeamDataByResponse(e.OUs), n && (r = Protocol_1.Aki.Protocol.Vrs.encode(e).finish().slice().buffer, EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsResponseFriendRecentlyTeam, r))) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23358))
         })
     }
     static GetOfflineTimeString(e) {
@@ -247,7 +250,7 @@ exports.FriendController = FriendController, (_a = FriendController).P6t = void 
     var n;
     (TimeUtil_1.TimeUtil.GetServerTime() <= FriendController.F6t || !ModelManager_1.ModelManager.LoginModel.IsLoginStatus(LoginDefine_1.ELoginStatus.EnterGameRet)) && !e || (n = SERVERREQUESTCD / 1e3, e && TimeUtil_1.TimeUtil.GetServerTime() - FriendController.V6t < n ? TimerSystem_1.GameplayTimerSystem.Delay(() => {
         _a.RequestAllFriend(e, r)
-    }, SERVERREQUESTCD) : (n = new Protocol_1.Aki.Protocol.Rrs, FriendController.F6t = TimeUtil_1.TimeUtil.GetServerTime() + FriendDefine_1.FRIEND_ALL_UPDATE_INTERVAL_MINUTES * CommonDefine_1.SECOND_PER_MINUTE, FriendController.V6t = TimeUtil_1.TimeUtil.GetServerTime(), Net_1.Net.IsServerConnected() && Net_1.Net.Call(24906, n, e => {
+    }, SERVERREQUESTCD) : (n = new Protocol_1.Aki.Protocol.Rrs, FriendController.F6t = TimeUtil_1.TimeUtil.GetServerTime() + FriendDefine_1.FRIEND_ALL_UPDATE_INTERVAL_MINUTES * CommonDefine_1.SECOND_PER_MINUTE, FriendController.V6t = TimeUtil_1.TimeUtil.GetServerTime(), Net_1.Net.IsServerConnected() && Net_1.Net.Call(19635, n, e => {
         r?.(), FriendController.Fxa(e)
     })))
 }, FriendController.b6t = e => {
@@ -261,22 +264,22 @@ exports.FriendController = FriendController, (_a = FriendController).P6t = void 
     ModelManager_1.ModelManager.FriendModel.DeleteFriendApplication(e.s5n)
 }, FriendController.RequestFriendRemarkChange = async (e, r) => {
     var n, o;
-    return e ? ((n = new Protocol_1.Aki.Protocol.Grs).s5n = e, n.JVn = r, (o = await Net_1.Net.CallAsync(26879, n)).Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 25587), o.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrFriendRemarkLengthLimit ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FriendRemarkLengthLimit) : o.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ContainsDirtyWord && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FriendRemarkContainsDirtyWord)) : (ModelManager_1.ModelManager.FriendModel.IsMyFriend(n.s5n) && (ModelManager_1.ModelManager.FriendModel.GetFriendById(n.s5n).FriendRemark = n.JVn), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateFriendViewShow), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncChangePlayerRemark, e, r)), o.Q4n) : (Log_1.Log.CheckError() && Log_1.Log.Error("Friend", 27, "RequestFriendRemarkChange id is null"), Protocol_1.Aki.Protocol.Q4n.Proto_ErrFriendApplyNotExists)
+    return e ? ((n = new Protocol_1.Aki.Protocol.Grs).s5n = e, n.JVn = r, (o = await Net_1.Net.CallAsync(20433, n)).Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 26694), o.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrFriendRemarkLengthLimit ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FriendRemarkLengthLimit) : o.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ContainsDirtyWord && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FriendRemarkContainsDirtyWord)) : (ModelManager_1.ModelManager.FriendModel.IsMyFriend(n.s5n) && (ModelManager_1.ModelManager.FriendModel.GetFriendById(n.s5n).FriendRemark = n.JVn), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateFriendViewShow), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncChangePlayerRemark, e, r)), o.Q4n) : (Log_1.Log.CheckError() && Log_1.Log.Error("Friend", 27, "RequestFriendRemarkChange id is null"), Protocol_1.Aki.Protocol.Q4n.Proto_ErrFriendApplyNotExists)
 }, FriendController.RequestBlackList = (r = !1) => {
     var e = new Protocol_1.Aki.Protocol.HJn;
-    Net_1.Net.Call(28472, e, e => {
-        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22270) : (FriendController.jxa(e), r && (e = Protocol_1.Aki.Protocol.jJn.encode(e).finish().slice().buffer, EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsResponseBlockData, e)))
+    Net_1.Net.Call(15181, e, e => {
+        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17417) : (FriendController.jxa(e), r && (e = Protocol_1.Aki.Protocol.jJn.encode(e).finish().slice().buffer, EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsResponseBlockData, e)))
     })
 }, FriendController.RequestBlockPlayer = r => {
     var e = new Protocol_1.Aki.Protocol.WJn;
-    e.s5n = r, Net_1.Net.Call(27996, e, e => {
-        if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrIsBlockedPlayer ? (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("IsBlockedPlayer"), void EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateBlackListShow)) : e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrBlockListCountMax ? (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("BlackListFull"), void EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateBlackListShow)) : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29235);
+    e.s5n = r, Net_1.Net.Call(26284, e, e => {
+        if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrIsBlockedPlayer ? (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("IsBlockedPlayer"), void EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateBlackListShow)) : e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrBlockListCountMax ? (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("BlackListFull"), void EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateBlackListShow)) : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18207);
         FriendController.Wxa(r, e)
     })
 }, FriendController.RequestUnBlockPlayer = r => {
     var e = new Protocol_1.Aki.Protocol.QJn;
-    e.s5n = r, Net_1.Net.Call(28243, e, e => {
-        if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrIsNotBlockedPlayer ? (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("IsNotBlockedPlayer"), void EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateBlackListShow)) : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15431);
+    e.s5n = r, Net_1.Net.Call(28530, e, e => {
+        if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrIsNotBlockedPlayer ? (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("IsNotBlockedPlayer"), void EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateBlackListShow)) : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19799);
         ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("RemoveFromBlackListSucceeded", ModelManager_1.ModelManager.FriendModel.GetBlockedPlayerById(r).GetBlockedPlayerData.PlayerName), ModelManager_1.ModelManager.FriendModel.DeleteBlockedPlayer(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateBlackListShow)
     })
 }, FriendController.FriendListSortHook = (e, r) => {

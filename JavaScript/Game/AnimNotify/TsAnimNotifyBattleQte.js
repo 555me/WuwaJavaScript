@@ -2,17 +2,19 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 });
-const UE = require("ue"),
+const TsAnimNotifyBase_1 = require("./TsAnimNotifyBase"),
     Log_1 = require("../../Core/Common/Log"),
     StringUtils_1 = require("../../Core/Utils/StringUtils"),
     TsBaseCharacter_1 = require("../Character/TsBaseCharacter"),
     ControllerHolder_1 = require("../Manager/ControllerHolder"),
     ModelManager_1 = require("../Manager/ModelManager");
-class TsAnimNotifyBattleQte extends UE.KuroAnimNotify {
+class TsAnimNotifyBattleQte extends TsAnimNotifyBase_1.default {
     constructor() {
         super(...arguments), this.BattleQteId = 0, this.当前实体为玩家控制时才触发 = !1, this.存在Tag时才触发 = void 0
     }
-    Constructor() {}
+    Constructor() {
+        super.Constructor()
+    }
     K2_Notify(e, r) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "AN触发战斗QTE");
         e = e.GetOwner();

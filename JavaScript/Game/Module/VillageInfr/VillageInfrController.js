@@ -32,10 +32,10 @@ class VillageInfrController extends ActivityControllerBase_1.ActivityControllerB
         return ModelManager_1.ModelManager.VillageInfrModel.SetActivityData(r), r
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(23661, VillageInfrController.Ymf), Net_1.Net.Register(15271, VillageInfrController.wFC), Net_1.Net.Register(19048, VillageInfrController.PFC), Net_1.Net.Register(18612, VillageInfrController.zrp), Net_1.Net.Register(26837, VillageInfrController.ECp)
+        Net_1.Net.Register(19473, VillageInfrController.Ymf), Net_1.Net.Register(28013, VillageInfrController.y9C), Net_1.Net.Register(19471, VillageInfrController.S9C), Net_1.Net.Register(28049, VillageInfrController.Ucp), Net_1.Net.Register(23740, VillageInfrController.M5p)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(23661), Net_1.Net.UnRegister(15271), Net_1.Net.UnRegister(19048), Net_1.Net.UnRegister(18612), Net_1.Net.UnRegister(26837)
+        Net_1.Net.UnRegister(19473), Net_1.Net.UnRegister(28013), Net_1.Net.UnRegister(19471), Net_1.Net.UnRegister(28049), Net_1.Net.UnRegister(23740)
     }
     OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddCommonItem, VillageInfrController.KCi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountRefresh, VillageInfrController.qdi)
@@ -44,38 +44,38 @@ class VillageInfrController extends ActivityControllerBase_1.ActivityControllerB
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddCommonItem, VillageInfrController.KCi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountRefresh, VillageInfrController.qdi)
     }
     static async RequestInfrV2Info() {
-        var e = Protocol_1.Aki.Protocol.hGC.create(),
-            e = await Net_1.Net.CallAsync(18209, e);
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 21440) && (ModelManager_1.ModelManager.VillageInfrModel.SetData(e.F3m), !0)
+        var e = Protocol_1.Aki.Protocol.V5C.create(),
+            e = await Net_1.Net.CallAsync(20354, e);
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 27087) && (ModelManager_1.ModelManager.VillageInfrModel.SetData(e.F3m), !0)
     }
     static async RequestInfrV2LevelUp() {
-        var e = Protocol_1.Aki.Protocol._GC.create(),
-            e = await Net_1.Net.CallAsync(25728, e);
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 15051)
+        var e = Protocol_1.Aki.Protocol.j5C.create(),
+            e = await Net_1.Net.CallAsync(20672, e);
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 18281)
     }
     static async RequestInfrV2TreeBuild(e) {
-        var r = Protocol_1.Aki.Protocol.cGC.create(),
-            e = (r.s5n = e, await Net_1.Net.CallAsync(27768, r));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 20589)
+        var r = Protocol_1.Aki.Protocol.W5C.create(),
+            e = (r.s5n = e, await Net_1.Net.CallAsync(19053, r));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 28414)
     }
     static async RequestInfrV2ManualSwitchTraceTree(e) {
-        var r = Protocol_1.Aki.Protocol.gGC.create(),
-            r = (r.fcf = e, await Net_1.Net.CallAsync(28770, r));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(r, 27127) && (ModelManager_1.ModelManager.VillageInfrModel.SetTraceTreeId(e), !0)
+        var r = Protocol_1.Aki.Protocol.X5C.create(),
+            r = (r.fcf = e, await Net_1.Net.CallAsync(28336, r));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(r, 29125) && (ModelManager_1.ModelManager.VillageInfrModel.SetTraceTreeId(e), !0)
     }
     static async RequestInfrV2ManualCancelTraceTree() {
-        var e = Protocol_1.Aki.Protocol.CGC.create(),
-            e = await Net_1.Net.CallAsync(15639, e);
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 18314)
+        var e = Protocol_1.Aki.Protocol.z5C.create(),
+            e = await Net_1.Net.CallAsync(18492, e);
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 24185)
     }
     static async RequestInfrV2ScoreReward() {
         var e, r = ModelManager_1.ModelManager.VillageInfrModel.GetCanReceiveScoreRewardIds();
-        return 0 !== r.length && ((e = Protocol_1.Aki.Protocol.SGC.create()).yfg = r, !!(e = await Net_1.Net.CallAsync(21724, e))) && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 21952), !1) : (ModelManager_1.ModelManager.VillageInfrModel.AddScoreRewardData(r), !0))
+        return 0 !== r.length && ((e = Protocol_1.Aki.Protocol.t8C.create()).yfg = r, !!(e = await Net_1.Net.CallAsync(29188, e))) && (e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 18952), !1) : (ModelManager_1.ModelManager.VillageInfrModel.AddScoreRewardData(r), !0))
     }
     static async RequestInfrV2TaskReward(e) {
-        var r = Protocol_1.Aki.Protocol.EGC.create(),
-            r = (r.B6n = e, await Net_1.Net.CallAsync(16101, r));
-        return !!r && (r.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.G9n, 21949), !1) : (ModelManager_1.ModelManager.VillageInfrModel.SetTaskReceive(e), !0))
+        var r = Protocol_1.Aki.Protocol.r8C.create(),
+            r = (r.B6n = e, await Net_1.Net.CallAsync(18004, r));
+        return !!r && (r.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.G9n, 21631), !1) : (ModelManager_1.ModelManager.VillageInfrModel.SetTaskReceive(e), !0))
     }
     static async OpenVillageInfrMainView(e) {
         return UiManager_1.UiManager.OpenViewAsync("VillageInfrMainView", e)
@@ -88,16 +88,16 @@ class VillageInfrController extends ActivityControllerBase_1.ActivityControllerB
         };
         return UiManager_1.UiManager.OpenViewAsync("VillageInfrWorldBuildView", e)
     }
-}(exports.VillageInfrController = VillageInfrController).ECp = e => {
+}(exports.VillageInfrController = VillageInfrController).M5p = e => {
     ModelManager_1.ModelManager.VillageInfrModel.SetData(e.F3m)
 }, VillageInfrController.Ymf = e => {
     ModelManager_1.ModelManager.VillageInfrModel.UpdateActivityTask(e.vlu)
-}, VillageInfrController.wFC = e => {
+}, VillageInfrController.y9C = e => {
     ModelManager_1.ModelManager.VillageInfrModel.SetAllTreeData(e.$Es)
-}, VillageInfrController.PFC = e => {
+}, VillageInfrController.S9C = e => {
     ModelManager_1.ModelManager.VillageInfrModel.SetVillageData(e.j3m)
-}, VillageInfrController.zrp = e => {
-    ModelManager_1.ModelManager.VillageInfrModel.SetAllTreeFinishConditionData(e.oZC)
+}, VillageInfrController.Ucp = e => {
+    ModelManager_1.ModelManager.VillageInfrModel.SetAllTreeFinishConditionData(e.rap)
 }, VillageInfrController.KCi = (e, r) => {
     ModelManager_1.ModelManager.VillageInfrModel.CanShowNewTip(e.s5n, e.m9n) && (e = ConfigManager_1.ConfigManager.VillageInfrConfig.GetTreeIdByItemId(e.s5n), ModelManager_1.ModelManager.ItemModel.PushWaitVillageInfrTree(e))
 }, VillageInfrController.qdi = (e, r, t) => {

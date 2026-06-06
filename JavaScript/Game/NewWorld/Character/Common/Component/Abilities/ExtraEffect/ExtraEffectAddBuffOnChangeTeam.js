@@ -5,24 +5,25 @@ Object.defineProperty(exports, "__esModule", {
 const EventDefine_1 = require("../../../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../../../Common/Event/EventSystem"),
     ModelManager_1 = require("../../../../../../Manager/ModelManager"),
+    CombatLog_1 = require("../../../../../../Utils/CombatLog"),
     CharacterBuffController_1 = require("../CharacterBuffController"),
     ExtraEffectBase_1 = require("./ExtraEffectBase");
 class AddBuffOnChangeTeam extends ExtraEffectBase_1.BuffEffect {
     constructor() {
         super(...arguments), this.jQo = [], this.WQo = void 0, this.yvi = () => {
             const i = this.OwnerBuffComponent.GetBuffByHandle(this.ActiveHandleId);
-            var e;
-            i?.IsValid() && ((e = ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities()).forEach(e => {
-                if (!this.WQo.includes(e.Id)) {
-                    var t = e.Entity.GetComponent(187);
-                    for (const s of this.jQo) t?.AddIterativeBuff(s, i, void 0, !1, `新入队角色加Buff（前置buff Id=${this.BuffId}, handle=${this.ActiveHandleId}）`)
+            var t;
+            i?.IsValid() && ((t = ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities()).forEach(t => {
+                if (!this.WQo.includes(t.Id)) {
+                    var e = t.Entity.GetComponent(187);
+                    for (const s of this.jQo) e?.AddIterativeBuff(s, i, void 0, !1, `新入队角色加Buff（前置buff Id=${this.BuffId}, handle=${this.ActiveHandleId}）`)
                 }
-            }), this.WQo = e.map(e => e.Id))
+            }), this.WQo = t.map(t => t.Id))
         }
     }
-    InitParameters(e) {
-        e = e.ExtraEffectParameters;
-        this.jQo = e[0].split("#").map(e => Number(e)), this.WQo = ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities().map(e => e.Id)
+    InitParameters(t) {
+        t = t.ExtraEffectParameters;
+        this.jQo = t[0].split("#").map(t => Number(t)), this.WQo = ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities().map(t => t.Id)
     }
     OnCreated() {
         this.OwnerBuffComponent.HasBuffAuthority() && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi)
@@ -35,48 +36,56 @@ class AddBuffOnChangeTeam extends ExtraEffectBase_1.BuffEffect {
 exports.AddBuffOnChangeTeam = AddBuffOnChangeTeam;
 class BindBuffToTeam extends ExtraEffectBase_1.BuffEffect {
     constructor() {
-        super(...arguments), this.jQo = [], this.WQo = [], this.aFl = "BindBuffToTeam", this.qie = "BindBuffToTeam", this.mXu = !1, this.yvi = () => {
-            if (this.PendingBuff) {
-                var e = ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(this.mXu);
-                for (const r of e) {
-                    var t = r.Entity?.GetComponent(225);
-                    if (t && !this.WQo.includes(r.Id))
-                        for (const f of this.jQo) t.AddIterativeBuff(f, this.PendingBuff, void 0, !1, this.aFl)
-                }
-                for (const n of this.WQo) {
-                    var s = ModelManager_1.ModelManager.CharacterModel?.GetHandle(n)?.Entity?.GetComponent(225);
-                    if (s && !e.some(e => e.Id === n))
-                        for (const h of this.jQo) {
-                            var i = CharacterBuffController_1.default.GetBuffDefinition(h)?.DefaultStackCount ?? -1;
-                            s.RemoveBuff(h, i, this.qie, this.PendingBuff.MessageId)
-                        }
-                }
-                this.WQo = e.map(e => e.Id)
-            }
+        super(...arguments), this.jQo = [], this.vs0 = [], this.aFl = "BindBuffToTeam", this.qie = "BindBuffToTeam", this.mXu = !1, this.yvi = () => {
+            var t, e;
+            this.PendingBuff && (e = (t = ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(this.mXu)).map(t => t.CreatureDataId), this.ys0(t), this.Ss0(e), this.vs0 = e)
         }
     }
-    InitParameters(e) {
-        e = e.ExtraEffectParameters;
-        this.jQo = e[0].split("#").map(e => Number(e)), this.mXu = 1 === Number(e[1] ?? 0)
+    InitParameters(t) {
+        t = t.ExtraEffectParameters;
+        this.jQo = t[0].split("#").map(t => Number(t)), this.mXu = 1 === Number(t[1] ?? 0)
     }
     OnCreated() {
-        this.OwnerBuffComponent?.HasBuffAuthority() && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi), this.aFl = `额外效果为进入小队角色附加buff（前置buff Id=${this.BuffId}, handle=${this.ActiveHandleId}）`, this.qie = `额外效果为退出小队角色移除buff（前置buff Id=${this.BuffId}, handle=${this.ActiveHandleId}）`, this.WQo = [], ModelManager_1.ModelManager.SceneTeamModel.IsTeamReady) && this.yvi()
+        CombatLog_1.CombatLog.Info("Buff", this.OwnerEntity, "BindBuffToTeam OnCreated", ["buffId", this.BuffId], ["handle", this.ActiveHandleId], ["buffIds", this.jQo], ["onlyMyRole", this.mXu]), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi), this.aFl = `额外效果为进入小队角色附加buff（前置buff Id=${this.BuffId}, handle=${this.ActiveHandleId}）`, this.qie = `额外效果为退出小队角色移除buff（前置buff Id=${this.BuffId}, handle=${this.ActiveHandleId}）`, this.vs0 = [], ModelManager_1.ModelManager.SceneTeamModel.IsTeamReady && this.yvi()
     }
     OnRemoved() {
-        if (this.OwnerBuffComponent?.HasBuffAuthority()) {
-            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi);
-            for (const s of this.WQo) {
-                var e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(s)?.Entity?.GetComponent(225);
-                if (e)
-                    for (const i of this.jQo) {
-                        var t = CharacterBuffController_1.default.GetBuffDefinition(i)?.DefaultStackCount ?? -1;
-                        e.RemoveBuff(i, t, this.qie, this.PendingBuff?.MessageId)
-                    }
-            }
-            this.WQo = []
+        CombatLog_1.CombatLog.Info("Buff", this.OwnerEntity, "BindBuffToTeam OnRemoved 清除所有绑定buff", ["buffId", this.BuffId], ["handle", this.ActiveHandleId], ["buffIds", this.jQo], ["teamCreatureDataIds", this.vs0]), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.yvi);
+        for (const s of this.vs0) {
+            var t = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(s))?.Entity?.GetComponent(225);
+            if (t?.HasBuffAuthority())
+                for (const i of this.jQo) {
+                    var e = CharacterBuffController_1.default.GetBuffDefinition(i)?.DefaultStackCount ?? -1;
+                    t.RemoveBuff(i, e, this.qie, this.PendingBuff?.MessageId)
+                }
         }
+        this.vs0 = []
     }
     OnExecute() {}
+    ys0(t) {
+        for (const f of t) {
+            var e = f.Entity?.GetComponent(225),
+                s = e?.HasBuffAuthority(),
+                i = !this.vs0.includes(f.CreatureDataId);
+            if (e && s && i) {
+                CombatLog_1.CombatLog.Info("Buff", this.OwnerEntity, "BindBuffToTeam 新入队角色添加buff", ["targetCreatureDataId", f.CreatureDataId], ["buffIds", this.jQo]);
+                for (const r of this.jQo) e.AddIterativeBuff(r, this.PendingBuff, void 0, !1, this.aFl)
+            }
+        }
+    }
+    Ss0(t) {
+        for (const f of this.vs0)
+            if (!t.includes(f)) {
+                var e = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(f))?.Entity?.GetComponent(225),
+                    s = e?.HasBuffAuthority();
+                if (e && s) {
+                    CombatLog_1.CombatLog.Info("Buff", this.OwnerEntity, "BindBuffToTeam 出队角色移除buff", ["targetCreatureDataId", f], ["buffIds", this.jQo]);
+                    for (const r of this.jQo) {
+                        var i = CharacterBuffController_1.default.GetBuffDefinition(r)?.DefaultStackCount ?? -1;
+                        e.RemoveBuff(r, i, this.qie, this.PendingBuff.MessageId)
+                    }
+                }
+            }
+    }
     GetDebugEffectString() {
         return `为${this.mXu?"小队":"全队"}绑定buff` + this.jQo.join("、")
     }

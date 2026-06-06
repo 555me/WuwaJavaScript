@@ -5,7 +5,6 @@ Object.defineProperty(exports, "__esModule", {
 const UE = require("ue"),
     Info_1 = require("../../../../Core/Common/Info"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
-    Platform_1 = require("../../../../Launcher/Platform/Platform"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     InputKeyUtils_1 = require("../../../InputSettings/InputKeyUtils"),
@@ -122,7 +121,7 @@ class CommonKeySettingPanel extends KeySettingPanelBase_1.KeySettingPanelBase {
     }
     xn1() {
         this.ozu?.Refresh(KeySettingViewModel_1.KeySettingViewModel.GetKeySettingDataList(), KeySettingViewModel_1.KeySettingViewModel.InputControllerType), this.ozu?.SetActive(!0), this.rzu?.SetActive(!1);
-        var e = Platform_1.Platform.IsPs5Platform(),
+        var e = Info_1.Info.IsHomeConsolePlatform(),
             t = InputKeyUtils_1.InputKeyUtils.GetLastGamepadEnum(),
             t = Info_1.Info.CheckIsBackBoneGamepad(t),
             e = e || t;
@@ -132,7 +131,7 @@ class CommonKeySettingPanel extends KeySettingPanelBase_1.KeySettingPanelBase {
         StringUtils_1.StringUtils.IsEmpty(e) ? (this.GetItem(7)?.SetUIActive(!1), this.GetItem(11)?.SetUIActive(!0), this.m2n.StopCurrentSequence()) : (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), e), this.GetItem(7)?.SetUIActive(!0), this.GetItem(11)?.SetUIActive(!1), this.m2n.PlayLevelSequenceByName("Start"))
     }
     Rka() {
-        var e = Platform_1.Platform.IsPs5Platform(),
+        var e = Info_1.Info.IsHomeConsolePlatform(),
             t = Info_1.Info.IsMobileInputModel() && Info_1.Info.IsInGamepad(),
             t = (this.GetButton(0)?.RootUIComp.SetUIActive(!e && !t), this.GetButton(1)?.RootUIComp.SetUIActive(!e && !t), InputKeyUtils_1.InputKeyUtils.GetLastGamepadEnum()),
             t = Info_1.Info.IsInGamepad() && Info_1.Info.CheckIsBackBoneGamepad(t),

@@ -4,13 +4,16 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.RegionalTerminalBarGameplayItem = void 0;
 const UE = require("ue"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     RedDotController_1 = require("../../../../RedDot/RedDotController"),
+    LogReportDefine_1 = require("../../../LogReport/LogReportDefine"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class RegionalTerminalBarGameplayItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.Pe = void 0, this.l4e = void 0, this.eBl = 0, this.nqe = () => {
-            this.Pe.BarFunction()
+            var e;
+            this.Pe.BarFunction(), this.Pe.GetLockState() || ((e = new LogReportDefine_1.AreaTerminalOpenActivityLogEvent).i_id = this.Pe.Id, e.i_type = 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e))
         }
     }
     OnRegisterComponent() {
@@ -24,11 +27,11 @@ class RegionalTerminalBarGameplayItem extends GridProxyAbstract_1.GridProxyAbstr
             [0, this.nqe]
         ]
     }
-    Refresh(t, e, i) {
-        this.Pe = t;
-        var r = ConfigManager_1.ConfigManager.RegionalTerminalConfig.GetAreaTerminalByGameplayId(this.Pe.Id),
-            s = this.GetTexture(1);
-        s.SetChangeColor(t.GetLockState(), s.changeColor), this.SetTextureShowUntilLoaded(r.Icon, s), this.K8e(), this.f_f()
+    Refresh(e, t, r) {
+        this.Pe = e;
+        var i = ConfigManager_1.ConfigManager.RegionalTerminalConfig.GetAreaTerminalByGameplayId(this.Pe.Id),
+            o = this.GetTexture(1);
+        o.SetChangeColor(e.GetLockState(), o.changeColor), this.SetTextureShowUntilLoaded(i.Icon, o), this.K8e(), this.f_f()
     }
     OnBeforeDestroy() {
         this.Ovt()
@@ -38,12 +41,12 @@ class RegionalTerminalBarGameplayItem extends GridProxyAbstract_1.GridProxyAbstr
     }
     K8e() {
         this.Ovt(), this.l4e = this.Pe.GetRedDotName(), this.eBl = this.Pe.GetRedDotId();
-        var t = this.GetItem(4);
-        this.l4e ? RedDotController_1.RedDotController.BindRedDot(this.l4e, t, void 0, this.eBl) : t.SetUIActive(this.Pe.GetRedDotState())
+        var e = this.GetItem(4);
+        this.l4e ? RedDotController_1.RedDotController.BindRedDot(this.l4e, e, void 0, this.eBl) : e.SetUIActive(this.Pe.GetRedDotState())
     }
     Ovt() {
-        var t;
-        this.l4e && (t = this.GetItem(4), RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, t, this.eBl), this.eBl = 0, this.l4e = void 0)
+        var e;
+        this.l4e && (e = this.GetItem(4), RedDotController_1.RedDotController.UnBindGivenUi(this.l4e, e, this.eBl), this.eBl = 0, this.l4e = void 0)
     }
 }
 exports.RegionalTerminalBarGameplayItem = RegionalTerminalBarGameplayItem;

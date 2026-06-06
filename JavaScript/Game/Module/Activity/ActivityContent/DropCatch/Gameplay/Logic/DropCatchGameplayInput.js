@@ -5,17 +5,17 @@ Object.defineProperty(exports, "__esModule", {
 const DropCatchDefine_1 = require("../../DropCatchDefine");
 class DropCatchGameplayInput {
     constructor() {
-        this.Glh = new Map, this.zfC = void 0, this.JfC = void 0
+        this.Glh = new Map, this.yvC = void 0, this.SvC = void 0
     }
     Init(t) {
-        this.JfC = t
+        this.SvC = t
     }
     Set(t, i) {
         this.Glh.get(t) !== i && this.Glh.set(t, i)
     }
     Get(t) {
-        if (void 0 !== this.zfC) {
-            var i = this.Glh.get(this.zfC);
+        if (void 0 !== this.yvC) {
+            var i = this.Glh.get(this.yvC);
             if (void 0 !== i) return i
         }
         return t
@@ -29,9 +29,9 @@ class DropCatchGameplayInput {
     RefreshActiveSource() {
         for (const t of DropCatchDefine_1.inputPriority)
             if (void 0 !== this.Glh.get(t)) {
-                this.zfC = t;
+                this.yvC = t;
                 break
-            } this.JfC?.(this.zfC)
+            } this.SvC?.(this.yvC)
     }
 }
 exports.DropCatchGameplayInput = DropCatchGameplayInput;

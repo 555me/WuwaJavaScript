@@ -5,8 +5,6 @@ Object.defineProperty(exports, "__esModule", {
 const UE = require("ue"),
     MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    RedDotController_1 = require("../../../RedDot/RedDotController"),
     UiManager_1 = require("../../../Ui/UiManager"),
     ActivityDescriptionTypeA_1 = require("../../Activity/ActivityContent/UniversalComponents/Content/ActivityDescriptionTypeA"),
     ActivityRewardList_1 = require("../../Activity/ActivityContent/UniversalComponents/Content/ActivityRewardList"),
@@ -16,13 +14,9 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class WeeklyRogueSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.ActivityBaseData = void 0, this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this.ANe = void 0, this.RQ_ = () => {
-            UiManager_1.UiManager.OpenView("ActivityRewardPopUpView", ModelManager_1.ModelManager.WeeklyRogueModel.GetScoreRewardData(), (t, i) => {
-                t && UiManager_1.UiManager.IsViewShow("CommonActivityView") && UiManager_1.UiManager.GetViewByName("CommonActivityView")?.AddChildViewById(i)
-            })
-        }, this.DFe = () => {
+        super(...arguments), this.ActivityBaseData = void 0, this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this.ANe = void 0, this.DFe = () => {
             var t;
-            this.ActivityBaseData?.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("WeeklyRogueActivityView") : 0 < (t = this.ActivityBaseData.GetUnFinishPreGuideQuestId()) && UiManager_1.UiManager.OpenView("QuestView", t)
+            this.ActivityBaseData?.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("WeeklyRogueActivityView", 0) : 0 < (t = this.ActivityBaseData.GetUnFinishPreGuideQuestId()) && UiManager_1.UiManager.OpenView("QuestView", t)
         }
     }
     OnRegisterComponent() {
@@ -34,11 +28,7 @@ class WeeklyRogueSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
             [4, UE.UIButtonComponent],
             [5, UE.UIItem],
             [6, UE.UIText],
-            [7, UE.UITexture],
-            [8, UE.UIText],
-            [9, UE.UIText]
-        ], this.BtnBindInfo = [
-            [4, this.RQ_]
+            [7, UE.UITexture]
         ]
     }
     async OnBeforeStartAsync() {
@@ -50,16 +40,10 @@ class WeeklyRogueSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     }
     OnStart() {
         var t, i, e = this.ActivityBaseData.LocalConfig;
-        e && (t = e.DescTheme, i = !StringUtils_1.StringUtils.IsEmpty(t), this.LNe.SetSubTitleVisible(i), i && this.LNe.SetSubTitleByTextId(t), this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle()), i = e.Desc, this.DNe.SetContentByTextId(i), t = this.ActivityBaseData.GetPreviewReward(), this.UNe.SetTitleByTextId("CollectActivity_reward"), this.UNe.InitGridLayout(this.UNe.InitCommonGridItem), this.UNe.RefreshItemLayout(t), this.ANe.FunctionButton.SetFunction(this.DFe), e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CollectActivity_Button_ahead"), this.ANe.FunctionButton.SetText(e), i = this.ActivityBaseData?.GetCycleConfig(), this.SetTextureByPath(i.ViewBackground, this.GetTexture(7)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "PrefabTextItem_1382682910_Text", this.ActivityBaseData.Score.toString(), i.MaxScore), this.OnRefreshView())
-    }
-    OnAddEventListener() {
-        RedDotController_1.RedDotController.BindRedDot("WeeklyRogueScoreReward", this.GetItem(5))
-    }
-    OnRemoveEventListener() {
-        RedDotController_1.RedDotController.UnBindGivenUi("WeeklyRogueScoreReward", this.GetItem(5))
+        e && (t = e.DescTheme, i = !StringUtils_1.StringUtils.IsEmpty(t), this.LNe.SetSubTitleVisible(i), i && this.LNe.SetSubTitleByTextId(t), this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle()), i = e.Desc, this.DNe.SetContentByTextId(i), t = this.ActivityBaseData.GetPreviewReward(), this.UNe.SetTitleByTextId("CollectActivity_reward"), this.UNe.InitGridLayout(this.UNe.InitCommonGridItem), this.UNe.RefreshItemLayout(t), this.ANe.FunctionButton.SetFunction(this.DFe), e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CollectActivity_Button_ahead"), this.ANe.FunctionButton.SetText(e), i = this.ActivityBaseData?.GetCycleConfig(), this.SetTextureByPath(i.ViewBackground, this.GetTexture(7)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "PrefabTextItem_1382682910_Text", this.ActivityBaseData.Score.toString(), i.MaxScore), this.GetItem(5)?.SetUIActive(!1), this.OnRefreshView())
     }
     OnRefreshView() {
-        this.FNe(), this.BNe(), this._Fe(), this.l3e(), this.vDf()
+        this.FNe(), this.BNe(), this._Fe(), this.l3e()
     }
     OnTimer(t) {
         this.FNe()
@@ -78,11 +62,6 @@ class WeeklyRogueSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     l3e() {
         var t = this.ActivityBaseData?.GetCycleConfig();
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "PrefabTextItem_1382682910_Text", this.ActivityBaseData.Score.toString(), t.MaxScore)
-    }
-    vDf() {
-        var t = this.ActivityBaseData?.FreeCount ?? 0,
-            i = this.ActivityBaseData?.FreeCountMax ?? 0;
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "Text_WeeklyRogue_FreeTime"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "Text_WeeklyRogue_FreeTime_Num", t, i)
     }
 }
 exports.WeeklyRogueSubView = WeeklyRogueSubView;

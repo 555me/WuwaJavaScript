@@ -80,7 +80,7 @@ class RoleBuffSelectView extends RogueSelectBaseView_1.RogueSelectBaseView {
     constructor() {
         super(...arguments), this.ulo = void 0, this.clo = void 0, this.ButtonItem = void 0, this.RoleBuffSelectLayout = void 0, this.m8t = () => {
             var e;
-            this.ulo.RogueGainEntryList.length <= 0 ? ((e = new Protocol_1.Aki.Protocol.c_s).RHn = this.ulo?.Index ?? 0, e.AHn = ModelManager_1.ModelManager.RoguelikeModel.CurRoomCount, Net_1.Net.Call(25631, e, () => {
+            this.ulo.RogueGainEntryList.length <= 0 ? ((e = new Protocol_1.Aki.Protocol.c_s).RHn = this.ulo?.Index ?? 0, e.AHn = ModelManager_1.ModelManager.RoguelikeModel.CurRoomCount, Net_1.Net.Call(26444, e, () => {
                 UiManager_1.UiManager.CloseView(this.Info.Name, this.ulo?.CallBack)
             })) : (e = this.GetRoleBuffSelectItem()) ? (ModelManager_1.ModelManager.RoguelikeModel.CurrentRogueGainEntry = e.RogueGainEntry, RoguelikeController_1.RoguelikeController.RogueChooseDataResultRequest(3)) : Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 8, "当前没有选中的角色Buff")
         }, this.Yai = (e, t) => {
@@ -121,8 +121,12 @@ class RoleBuffSelectView extends RogueSelectBaseView_1.RogueSelectBaseView {
     }
     async OnBeforeStartAsync() {
         this.clo = new TopPanel_1.TopPanel, this.AddChild(this.clo), await this.clo.CreateByActorAsync(this.GetItem(0).GetOwner());
-        var e = ModelManager_1.ModelManager.RoguelikeModel.RogueInfo.RoleEntry;
-        e && (e = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeRoleData(e.ConfigId).GetRoleConfig().RolePortrait, this.SetTextureByPath(e, this.GetTexture(1)), this.SetTextureByPath(e, this.GetTexture(5)))
+        var t = ModelManager_1.ModelManager.RoguelikeModel.RogueInfo.RoleEntry;
+        if (t) {
+            t = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeRoleData(t.ConfigId);
+            let e = t.GetRoleConfig().FormationRoleCard;
+            var t = t.GetRoleSkinId(); - 1 !== t && (t = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(t), e = t.FormationRoleCard), this.SetTextureByPath(e, this.GetTexture(1)), this.SetTextureByPath(e, this.GetTexture(5))
+        }
     }
     OnStart() {
         ModelManager_1.ModelManager.RoguelikeModel.CurrentRogueGainEntry = void 0, this.ulo = this.OpenParam, this.clo.CloseCallback = this.CloseMySelf, this.ButtonItem = new ButtonItem_1.ButtonItem(this.GetButton(4).GetRootComponent()), this.ButtonItem.SetFunction(this.m8t), this.RoleBuffSelectLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.Tlo), this.PKt()

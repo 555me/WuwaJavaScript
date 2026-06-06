@@ -140,23 +140,24 @@ class KscSubControllerBase {
             for (const e of KSCBasePropertyByKscGameplayType_1.configKSCBasePropertyByKscGameplayType.GetConfigList(this.Model.GameplayType)) this.Model.PropertyConfigs.set(e.Id, e)
     }
     SetAttrs(e, t, i) {
-        if (e) {
-            var r = this.GetAttrsDefault(t);
-            if (!r || r.size <= 0) KscLog_1.KscLog.Warn("Attr", 17, KscEnv_1.KscEnv.KscWorld, "塔防属性设置失败:异常配置", ["entityId", e.EntityId_], ["propertyId", t]);
-            else if (Info_1.Info.IsBuildDevelopmentOrDebug, i)
-                for (var [s, o] of r) {
-                    o = i[s] ?? o;
-                    if (3 === s) {
-                        var n = i[2] ?? r.get(2);
-                        if (n && n < o) {
-                            e.SetAttr(s, n);
-                            continue
+        if (t)
+            if (e) {
+                var r = this.GetAttrsDefault(t);
+                if (!r || r.size <= 0) KscLog_1.KscLog.Warn("Attr", 17, KscEnv_1.KscEnv.KscWorld, "塔防属性设置失败:异常配置", ["entityId", e.EntityId_], ["propertyId", t]);
+                else if (Info_1.Info.IsBuildDevelopmentOrDebug, i)
+                    for (var [s, o] of r) {
+                        o = i[s] ?? o;
+                        if (3 === s) {
+                            var n = i[2] ?? r.get(2);
+                            if (n && n < o) {
+                                e.SetAttr(s, n);
+                                continue
+                            }
                         }
-                    }
-                    e.SetAttr(s, o)
-                } else
-                    for (var [a, l] of r) e.SetAttr(a, l)
-        } else KscLog_1.KscLog.Warn("Attr", 17, KscEnv_1.KscEnv.KscWorld, "塔防属性设置失败:异常Entity", ["propertyId", t])
+                        e.SetAttr(s, o)
+                    } else
+                        for (var [a, l] of r) e.SetAttr(a, l)
+            } else KscLog_1.KscLog.Warn("Attr", 17, KscEnv_1.KscEnv.KscWorld, "塔防属性设置失败:异常Entity", ["propertyId", t])
     }
     GetAttrsDefault(e) {
         e = this.Model.PropertyConfigs.get(e);
@@ -167,7 +168,7 @@ class KscSubControllerBase {
             t = (e || KscLog_1.KscLog.Error("Load", 85, KscEnv_1.KscEnv.KscWorld, "塔防InitDamageIdConfig failed"), e?.DamageData),
             i = (t && t.IsValid() || KscLog_1.KscLog.Error("Load", 85, KscEnv_1.KscEnv.KscWorld, "塔防InitDamageIdConfig failed"), this.Model.DamageIds);
         for (const s of KSCDamageByKscGameplayType_1.configKSCDamageByKscGameplayType.GetConfigList(this.Model.GameplayType)) {
-            var r = new UE.KSCDamage(s.Id, s.CalculateType, s.Element, s.Amplify * exports.DIVIDED_TEN_THOUSAND, s.RelatedProperty, 0);
+            var r = new UE.KSCDamage(s.Id, !1, s.CalculateType, s.Element, s.Amplify * exports.DIVIDED_TEN_THOUSAND, s.RelatedProperty, void 0, 0);
             i.set(s.Id, r), t.AddDamageData(s.Id, r)
         }
     }

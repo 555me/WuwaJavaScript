@@ -23,11 +23,10 @@ const Log_1 = require("../../../Core/Common/Log"),
     AiWanderRadiusConfigById_1 = require("../../../Core/Define/ConfigQuery/AiWanderRadiusConfigById"),
     BlackboardWhiteListAll_1 = require("../../../Core/Define/ConfigQuery/BlackboardWhiteListAll"),
     SpecialHateAndSenseById_1 = require("../../../Core/Define/ConfigQuery/SpecialHateAndSenseById"),
-    Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     ConfigBase_1 = require("../../../Core/Framework/ConfigBase"),
     MathUtils_1 = require("../../../Core/Utils/MathUtils"),
     IComponent_1 = require("../../../UniverseEditor/Interface/IComponent"),
-    ModelManager_1 = require("../../Manager/ModelManager"),
+    ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     AiPerception_1 = require("../Controller/AiPerception"),
     AiSkill_1 = require("../Controller/AiSkill"),
     AiWanderInfos_1 = require("../Controller/AiWanderInfos"),
@@ -77,16 +76,15 @@ class AiConfig extends ConfigBase_1.ConfigBase {
                         d.push(A)
                     }
                     var l = new Map;
-                    for (const I of d) l.set(I.Id, I);
+                    for (const _ of d) l.set(_.Id, _);
                     d.length = 0;
                     for (const B of t.GroupIds) d.push(l.get(B));
                     e.AiWanderInfos.AiBattleWanderGroups = d
                 }
             else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "缺少AiBattleWander配置", ["Id", a], ["Target", i.Actor.GetName()], ["CreatureId", i.CreatureData.GetOwnerId()])
-        }(a = e.AiBase.SubBehaviorConfigs.get("AiBaseSkill")) && (e.AiSkill = new AiSkill_1.AiSkill(e), e.AiSkill.BaseSkill = AiBaseSkillById_1.configAiBaseSkillById.GetConfig(Number(a)), e.AiSkill.BaseSkill ? this.Ite(e.AiSkill) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "缺少AiBaseSkill配置", ["Id", a], ["Target", i.Actor.GetName()], ["CreatureId", i.CreatureData.GetOwnerId()])), e.AiHateList.AiHate = this.LoadAiHateByController(e, o, n?.pdp ? MathUtils_1.MathUtils.LongToNumber(n.pdp) : void 0), e.AiAlert.AiAlertConfig = this.LoadAiAlert(e.AiBase.SubBehaviorConfigs.get("AiAlert")), r && !e.AiAlert.AiAlertConfig || (e.AiPerception = this.Tte(e, n?.X_C, e.AiBase.SubBehaviorConfigs.get("AiSense"), o)), a = e.AiBase.SubBehaviorConfigs.get("AiPatrol");
-        var t = i.CreatureData.GetOwnerIncId();
-        let _ = !1;
-        (_ = 0 < t && i.CreatureData.GetEntityConfigType() === Protocol_1.Aki.Protocol.rLs.F6n && (r = ModelManager_1.ModelManager.CreatureModel.GetEntityOwner(ModelManager_1.ModelManager.GameModeModel.MapConfig.MapId, i.CreatureData.GetPbDataId())) && "Entity" === r.Type && (n = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(r.EntityId)) && (0, IComponent_1.getComponent)(n.ComponentsData, "GroupAiComponent")?.Option.Type === IComponent_1.EGroupAiMode.Patrol ? !0 : _) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "AI处于群组巡逻管理，忽略单体巡逻配置", ["Target", i.Actor.GetName()], ["Entity.Id", i.Entity.Id], ["GetPbDataId", i.CreatureData.GetPbDataId()]), a && !_ && (o = a.split("|"), t = AiPatrolById_1.configAiPatrolById.GetConfig(Number(o[0])), e.AiPatrol.ResetConfig(t), t || Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "缺少AiPatrol配置", ["Id", a], ["Target", i.Actor.GetName()], ["CreatureId", i.CreatureData.GetOwnerId()])), (a = e.AiBase.SubBehaviorConfigs.get("AiFlee")) && (e.AiFlee = AiFleeById_1.configAiFleeById.GetConfig(Number(a)), e.AiFlee || Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "缺少AiFlee配置", ["Id", a], ["Target", i.Actor.GetName()], ["CreatureId", i.CreatureData.GetOwnerId()]))
+        }(a = e.AiBase.SubBehaviorConfigs.get("AiBaseSkill")) && (e.AiSkill = new AiSkill_1.AiSkill(e), e.AiSkill.BaseSkill = AiBaseSkillById_1.configAiBaseSkillById.GetConfig(Number(a)), e.AiSkill.BaseSkill ? this.Ite(e.AiSkill) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "缺少AiBaseSkill配置", ["Id", a], ["Target", i.Actor.GetName()], ["CreatureId", i.CreatureData.GetOwnerId()])), e.AiHateList.AiHate = this.LoadAiHateByController(e, o, n?.AAp ? MathUtils_1.MathUtils.LongToNumber(n.AAp) : void 0), e.AiAlert.AiAlertConfig = this.LoadAiAlert(e.AiBase.SubBehaviorConfigs.get("AiAlert")), r && !e.AiAlert.AiAlertConfig || (e.AiPerception = this.Tte(e, n?.jdC, e.AiBase.SubBehaviorConfigs.get("AiSense"), o)), a = e.AiBase.SubBehaviorConfigs.get("AiPatrol");
+        t = void 0 !== ControllerHolder_1.ControllerHolder.MonsterGroupPatrolController.IsEntityInGroupPatrol(i.Entity);
+        t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "AI处于群组巡逻管理，忽略单体巡逻配置", ["Target", i.Actor.GetName()], ["Entity.Id", i.Entity.Id], ["GetPbDataId", i.CreatureData.GetPbDataId()]), a && !t && (r = a.split("|"), n = AiPatrolById_1.configAiPatrolById.GetConfig(Number(r[0])), e.AiPatrol.ResetConfig(n), n || Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "缺少AiPatrol配置", ["Id", a], ["Target", i.Actor.GetName()], ["CreatureId", i.CreatureData.GetOwnerId()])), (a = e.AiBase.SubBehaviorConfigs.get("AiFlee")) && (e.AiFlee = AiFleeById_1.configAiFleeById.GetConfig(Number(a)), e.AiFlee || Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "缺少AiFlee配置", ["Id", a], ["Target", i.Actor.GetName()], ["CreatureId", i.CreatureData.GetOwnerId()]))
     }
     Ite(e) {
         0 < e.BaseSkill.RandomSkills.length && e.ActiveSkillGroup.add(0);

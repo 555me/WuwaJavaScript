@@ -113,7 +113,7 @@ class LoadingController extends UiControllerBase_1.UiControllerBase {
     }
     static async RequestLoadingConfigAsync() {
         var e = new Protocol_1.Aki.Protocol.oqc,
-            e = await Net_1.Net.CallAsync(19736, e, 3e3);
+            e = await Net_1.Net.CallAsync(22400, e, 3e3);
         return e ? (ModelManager_1.ModelManager.LoadingModel?.SetLoadingConfig(e.sqc), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Loading", 63, "RequestLoadingConfigAsync无有效返回"), !1)
     }
 }

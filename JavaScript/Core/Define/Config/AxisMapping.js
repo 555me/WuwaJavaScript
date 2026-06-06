@@ -63,9 +63,6 @@ class AxisMapping {
     get DisplayName() {
         return this.displayname()
     }
-    get KeyboardVersion() {
-        return this.keyboardversion()
-    }
     get KeyboardVersionMap() {
         return GameUtils_1.GameUtils.ConvertToMap(this.keyboardversionmapLength(), this.keyboardversionmapKey, this.keyboardversionmapValue, this)
     }
@@ -74,9 +71,6 @@ class AxisMapping {
     }
     keyboardversionmapValue(t) {
         return this.keyboardversionmap(t)?.value()
-    }
-    get GamepadVersion() {
-        return this.gamepadversion()
     }
     get GamepadVersionMap() {
         return GameUtils_1.GameUtils.ConvertToMap(this.gamepadversionmapLength(), this.gamepadversionmapKey, this.gamepadversionmapValue, this)
@@ -164,34 +158,26 @@ class AxisMapping {
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    keyboardversion() {
-        var t = this.J7.__offset(this.z7, 24);
-        return t ? this.J7.readInt32(this.z7 + t) : 0
-    }
     GetKeyboardversionmapAt(t, i) {
         return this.keyboardversionmap(t)
     }
     keyboardversionmap(t, i) {
-        var s = this.J7.__offset(this.z7, 26);
+        var s = this.J7.__offset(this.z7, 24);
         return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     keyboardversionmapLength() {
-        var t = this.J7.__offset(this.z7, 26);
+        var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
-    }
-    gamepadversion() {
-        var t = this.J7.__offset(this.z7, 28);
-        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetGamepadversionmapAt(t, i) {
         return this.gamepadversionmap(t)
     }
     gamepadversionmap(t, i) {
-        var s = this.J7.__offset(this.z7, 30);
+        var s = this.J7.__offset(this.z7, 26);
         return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     gamepadversionmapLength() {
-        var t = this.J7.__offset(this.z7, 30);
+        var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
 }

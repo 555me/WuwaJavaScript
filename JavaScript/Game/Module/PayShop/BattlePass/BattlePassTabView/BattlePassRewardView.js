@@ -6,16 +6,20 @@ const UE = require("ue"),
     Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
+    ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     UiTabViewBase_1 = require("../../../../Ui/Base/UiTabViewBase"),
     UiManager_1 = require("../../../../Ui/UiManager"),
+    LogReportDefine_1 = require("../../../LogReport/LogReportDefine"),
     LoopScrollView_1 = require("../../../Util/ScrollView/LoopScrollView"),
     BattlePassBackgroundPanel_1 = require("./BattlePassBackgroundPanel"),
     BattlePassRewardGridItem_1 = require("./BattlePassRewardGridItem");
 class BattlePassRewardView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
         super(...arguments), this.p2i = !1, this.v2i = !1, this.M2i = void 0, this.E2i = void 0, this.vVt = void 0, this.S2i = () => {
-            UiManager_1.UiManager.OpenView("BattlePassPayView", this.ExtraParams)
+            UiManager_1.UiManager.OpenView("BattlePassPayView", this.ExtraParams), ModelManager_1.ModelManager.BattlePassModel.PayButtonRedDotState = !1;
+            var e = new LogReportDefine_1.OnBattlePassOperationLogEvent;
+            e.i_operation_type = 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)
         }, this.y2i = () => {
             var e = {
                 WeaponDataList: ModelManager_1.ModelManager.BattlePassModel.GetWeaponDataList(),

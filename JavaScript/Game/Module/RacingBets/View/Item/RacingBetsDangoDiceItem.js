@@ -11,10 +11,10 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class RacingBetsDangoDiceItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.lL1 = void 0, this.UiLevelSequence = void 0, this.OQC = !1, this._L1 = e => {
-            this.lL1.Kz_ === e ? (this.OQC = !0, this.GetItem(4).SetUIActive(!0), this.UiLevelSequence.PlaySequence("Select")) : (this.OQC && (this.OQC = !1, this.FQC(!0)), this.GetItem(4).SetUIActive(!1), this.UiLevelSequence.StopPrevSequence(!1, !0))
+        super(...arguments), this.lL1 = void 0, this.UiLevelSequence = void 0, this.Ttp = !1, this._L1 = e => {
+            this.lL1.Kz_ === e ? (this.Ttp = !0, this.GetItem(4).SetUIActive(!0), this.UiLevelSequence.PlaySequence("Select")) : (this.Ttp && (this.Ttp = !1, this.Rtp(!0)), this.GetItem(4).SetUIActive(!1), this.UiLevelSequence.StopPrevSequence(!1, !0))
         }, this.zT1 = () => {
-            this.OQC = !1, this.FQC(!1), this.GetItem(4).SetUIActive(!1), this.UiLevelSequence.StopPrevSequence(!1, !0)
+            this.Ttp = !1, this.Rtp(!1), this.GetItem(4).SetUIActive(!1), this.UiLevelSequence.StopPrevSequence(!1, !0)
         }
     }
     OnRegisterComponent() {
@@ -45,7 +45,7 @@ class RacingBetsDangoDiceItem extends GridProxyAbstract_1.GridProxyAbstract {
     OnAfterHide() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsDangoRoundStart, this._L1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsDangoOrderRefresh, this.zT1)
     }
-    FQC(e) {
+    Rtp(e) {
         var t = this.GetTexture(1),
             t = (t.SetChangeColor(e, t.changeColor), this.GetTexture(0)),
             t = (t.SetChangeColor(e, t.changeColor), this.GetTexture(3));

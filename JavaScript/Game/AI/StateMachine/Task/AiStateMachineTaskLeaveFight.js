@@ -26,14 +26,20 @@ class AiStateMachineTaskLeaveFight extends AiStateMachineTask_1.AiStateMachineTa
     }
     OnEnter() {
         this.Xne = !0, this.Nne = !1;
-        var t = this.Node.AiComponent.TsAiController,
-            i = this.Node.AiController;
-        if (i) {
+        var e = this.Node.AiController;
+        if (e) {
             this.Node.SkillComponent.StopAllSkills("AiStateMachineTaskLeaveFight.OnEnter"), this.Node.AnimationComponent.MainAnimInstance?.Montage_Stop(0);
-            var e = i.AiWanderInfos?.AiWander;
-            e ? (this.Hne = e.ResetMoveState, this.jne = e.ShowEffectDaPath, this.Wne = e.HideEffectDaPath, this.Kne = e.ShowMaterialDaPath, this.Qne = e.HideMaterialDaPath) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "没有配置AiWander", ["AiBaseId", i.AiBase.Id]);
-            const a = i.CharActorComp;
-            if (this.UsePatrolPointPriority && i.AiPatrol.HasPatrolConfig() ? (s = i.AiPatrol.GetLastPatrolPoint()) ? this.qne.DeepCopy(s) : this.qne.DeepCopy(i.CharActorComp.GetInitLocation()) : (s = ModelManager_1.ModelManager.MonsterGroupPatrolModel.GetMonsterInfoByEntityId(this.Node.Entity.Id)) ? this.qne.DeepCopy(s.PauseLocation) : this.qne.DeepCopy(i.CharActorComp.GetInitLocation()), e && this.Hne !== BLINK_TYPE) {
+            var t = e.AiWanderInfos?.AiWander;
+            t ? (this.Hne = t.ResetMoveState, this.jne = t.ShowEffectDaPath, this.Wne = t.HideEffectDaPath, this.Kne = t.ShowMaterialDaPath, this.Qne = t.HideMaterialDaPath) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "没有配置AiWander", ["AiBaseId", e.AiBase.Id]);
+            const a = e.CharActorComp;
+            var i = ModelManager_1.ModelManager.MonsterGroupPatrolModel.GetMonsterInfoByEntityId(this.Node.Entity.Id);
+            if (i) this.qne.DeepCopy(i.PauseLocation);
+            else {
+                i = e.AiPatrol.GetConfig();
+                let t = void 0;
+                (t = void 0 !== i?.SplineEntityId && (s = a.Entity.GetComponent(53)) ? s.GetLastPatrolLocation(i.SplineEntityId) : t) ? this.qne.DeepCopy(t): this.qne.DeepCopy(this.Node.AiComponent.HatredInitLocation)
+            }
+            if (t && this.Hne !== BLINK_TYPE) {
                 if (this.Node?.ActorComponent?.IsAutonomousProxy) {
                     var s = {
                             Points: [{
@@ -52,7 +58,7 @@ class AiStateMachineTaskLeaveFight extends AiStateMachineTask_1.AiStateMachineTa
                             },
                             ReturnFalseWhenNavigationFailed: !0
                         },
-                        h = (this.Node.MoveComponent.MoveAlongPath(s), a.Entity.CheckGetComponent(113));
+                        h = (this.Node.MoveComponent.MoveAlongPath(s, "AiStateMachineTaskLeaveFight.OnEnter"), a.Entity.CheckGetComponent(113));
                     if (h.Valid) switch (this.Hne) {
                         case 1:
                             h.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Walk);
@@ -62,11 +68,11 @@ class AiStateMachineTaskLeaveFight extends AiStateMachineTask_1.AiStateMachineTa
                     }
                 }
             } else this.Yne(a);
-            this.Jne(i, !1)
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", t.GetClass().GetName()])
+            this.Jne(e, !1)
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型")
     }
-    Jne(t, i) {
-        t.AiPerception.SetAllAiSenseEnable(i)
+    Jne(t, e) {
+        t.AiPerception.SetAllAiSenseEnable(e)
     }
     OnTick(t) {
         this.Node.AiController ? this.Gne && this.zne(t) : this.$ne(!1)
@@ -78,32 +84,32 @@ class AiStateMachineTaskLeaveFight extends AiStateMachineTask_1.AiStateMachineTa
         var t = this.Node.AiController;
         t.CharActorComp.SetInputDirect(Vector_1.Vector.ZeroVector), this.Jne(t, !0), this.Gne && (this.Node.ActorComponent.Actor.SetActorEnableCollision(!0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("BehaviorTree", 57, "AiWander[OnClear]怪物闪烁导致Actor碰撞为True", ["Actor:", this.Node.ActorComponent.Actor.GetName()]), this.Vne && 0 <= this.Vne && this.Node.ActorComponent.Actor.CharRenderingComponent.RemoveMaterialControllerData(this.Vne), this.Fne && 0 <= this.Fne && this.Node.ActorComponent.Actor.CharRenderingComponent.RemoveMaterialControllerData(this.Fne), this.Gne = !1, this.Nne = !1, this.kne = 0, this.Vne = void 0, this.Fne = void 0
     }
-    Yne(i) {
+    Yne(e) {
         var t;
-        this.Gne = !0, this.kne = 0, this.Fne = void 0, this.Vne = void 0, "" !== this.Wne && (t = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble, this.Wne, "[AiStateMachineTaskLeaveFight.BlinkMoveBegin] hideEffect", new EffectContext_1.EffectContext(i.Entity.Id)), (t = EffectSystem_1.EffectSystem.GetEffectActor(t)) ? t.D_K2_SetActorLocation(i.ActorLocation, !1, void 0, !1) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 57, "AiWander瞬移隐藏特效生成失败", ["Type", i.Actor.GetName()])), "" !== this.Qne ? ResourceSystem_1.ResourceSystem.LoadAsync(this.Qne, UE.PD_CharacterControllerData_C, t => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("BehaviorTree", 57, "脱战隐藏材质加载回调", ["Type", i.Actor.GetName()]), this.Node.Activated && (t ? this.Vne = i.Actor.CharRenderingComponent.AddMaterialControllerData(t) : (this.Vne = 0, Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 57, "AiWander瞬移隐藏材质生成失败", ["Type", i.Actor.GetName()])))
+        this.Gne = !0, this.kne = 0, this.Fne = void 0, this.Vne = void 0, "" !== this.Wne && (t = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble, this.Wne, "[AiStateMachineTaskLeaveFight.BlinkMoveBegin] hideEffect", new EffectContext_1.EffectContext(e.Entity.Id)), (t = EffectSystem_1.EffectSystem.GetEffectActor(t)) ? t.D_K2_SetActorLocation(e.ActorLocation, !1, void 0, !1) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 57, "AiWander瞬移隐藏特效生成失败", ["Type", e.Actor.GetName()])), "" !== this.Qne ? ResourceSystem_1.ResourceSystem.LoadAsync(this.Qne, UE.PD_CharacterControllerData_C, t => {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("BehaviorTree", 57, "脱战隐藏材质加载回调", ["Type", e.Actor.GetName()]), this.Node.Activated && (t ? this.Vne = e.Actor.CharRenderingComponent.AddMaterialControllerData(t) : (this.Vne = 0, Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 57, "AiWander瞬移隐藏材质生成失败", ["Type", e.Actor.GetName()])))
         }) : this.Vne = -1
     }
     zne(t) {
         this.kne += t, this.kne >= this.BlinkTime - BLINK_TIME && !this.Nne && (this.Zne(), this.Nne = !0), this.kne >= this.BlinkTime && this.ese()
     }
     Zne() {
-        const i = this.Node.ActorComponent;
+        const e = this.Node.ActorComponent;
         var t;
-        this.Node.ActorComponent.SetMoveControlled(!0, this.BlinkTime * MathUtils_1.MathUtils.MillisecondToSecond, "脱战传送"), i.SetActorLocation(this.qne.ToUeVector(), "脱战节点.执行瞬移重置位置", !1), i.FixBornLocation("脱战节点.修正角色地面位置", !0, void 0, !1), i.Actor.SetActorEnableCollision(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("BehaviorTree", 57, "AiWander[BlinkMoveTick]怪物闪烁导致Actor碰撞为True", ["Actor:", i.Actor.GetName()]), this.tse(i), "" !== this.jne && (t = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble, this.jne, "[AiStateMachineTaskLeaveFight.BlinkMoveTick] showEffect", new EffectContext_1.EffectContext(i.Entity.Id)), (t = EffectSystem_1.EffectSystem.GetEffectActor(t)) ? t.D_K2_SetActorLocation(i.ActorLocation, !1, void 0, !1) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 57, "AiWander瞬移显示特效生成失败", ["Type", i.Actor.GetName()])), 0 <= this.Vne && (i.Actor.CharRenderingComponent.RemoveMaterialControllerData(this.Vne), this.Vne = void 0), "" !== this.Kne ? ResourceSystem_1.ResourceSystem.LoadAsync(this.Kne, UE.PD_CharacterControllerData_C, t => {
-            this.Node.Activated && (t ? this.Fne = i.Actor.CharRenderingComponent.AddMaterialControllerData(t) : (this.Fne = -1, Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 57, "AiWander瞬移显示材质生成失败", ["Type", i.Actor.GetName()])))
-        }) : this.Fne = -1, i.SetInputDirect(Vector_1.Vector.ZeroVector)
+        this.Node.ActorComponent.SetMoveControlled(!0, this.BlinkTime * MathUtils_1.MathUtils.MillisecondToSecond, "脱战传送"), e.SetActorLocation(this.qne.ToUeVector(), "脱战节点.执行瞬移重置位置", !1), e.FixBornLocation("脱战节点.修正角色地面位置", !0, void 0, !1), e.Actor.SetActorEnableCollision(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("BehaviorTree", 57, "AiWander[BlinkMoveTick]怪物闪烁导致Actor碰撞为True", ["Actor:", e.Actor.GetName()]), this.tse(e), "" !== this.jne && (t = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble, this.jne, "[AiStateMachineTaskLeaveFight.BlinkMoveTick] showEffect", new EffectContext_1.EffectContext(e.Entity.Id)), (t = EffectSystem_1.EffectSystem.GetEffectActor(t)) ? t.D_K2_SetActorLocation(e.ActorLocation, !1, void 0, !1) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 57, "AiWander瞬移显示特效生成失败", ["Type", e.Actor.GetName()])), 0 <= this.Vne && (e.Actor.CharRenderingComponent.RemoveMaterialControllerData(this.Vne), this.Vne = void 0), "" !== this.Kne ? ResourceSystem_1.ResourceSystem.LoadAsync(this.Kne, UE.PD_CharacterControllerData_C, t => {
+            this.Node.Activated && (t ? this.Fne = e.Actor.CharRenderingComponent.AddMaterialControllerData(t) : (this.Fne = -1, Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 57, "AiWander瞬移显示材质生成失败", ["Type", e.Actor.GetName()])))
+        }) : this.Fne = -1, e.SetInputDirect(Vector_1.Vector.ZeroVector)
     }
     ese() {
         var t = this.Node.ActorComponent;
         return !!this.Gne && (this.Gne = !1, t.Actor.bActorEnableCollision || Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 57, "AiWander[BlinkMoveEnd]怪物闪烁此刻Actor碰撞不应该为False,查看[BlinkMoveTick]是否置为True", ["Actor:", t.Actor.GetName()]), 0 <= this.Fne && (t.Actor.CharRenderingComponent.RemoveMaterialControllerData(this.Fne), this.Fne = void 0), this.$ne(!0), !0)
     }
     tse(t) {
-        var i = this.Node.Entity.GetComponent(0).GetRotation();
-        t.SetActorRotation(i, "脱战节点.重置为基础方法", !1)
+        var e = this.Node.Entity.GetComponent(0).GetRotation();
+        t.SetActorRotation(e, "脱战节点.重置为基础方法", !1)
     }
-    ToString(t, i = 0) {
-        (0, AiStateMachine_1.appendDepthSpace)(t, i)
+    ToString(t, e = 0) {
+        (0, AiStateMachine_1.appendDepthSpace)(t, e)
     }
 }
 exports.AiStateMachineTaskLeaveFight = AiStateMachineTaskLeaveFight;

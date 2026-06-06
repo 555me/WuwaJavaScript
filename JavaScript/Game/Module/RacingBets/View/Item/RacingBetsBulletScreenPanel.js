@@ -10,7 +10,7 @@ const UE = require("ue"),
     RacingBetsBulletScreenItem_1 = require("./RacingBetsBulletScreenItem");
 class RacingBetsBulletScreenPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Ue1 = 0, this.Be1 = 0, this.ke1 = 80, this.Oe1 = 200, this.qe1 = .2, this.Ge1 = 5, this.Fe1 = 0, this.TDe = void 0, this.Ne1 = new Map, this.Ve1 = 0, this.je1 = new Set, this.He1 = [], this.$e1 = [], this.Q01 = [], this.W9C = [], this.fGo = void 0, this.J_ = t => {
+        super(...arguments), this.Ue1 = 0, this.Be1 = 0, this.ke1 = 80, this.Oe1 = 200, this.qe1 = .2, this.Ge1 = 5, this.Fe1 = 0, this.TDe = void 0, this.Ne1 = new Map, this.Ve1 = 0, this.je1 = new Set, this.He1 = [], this.$e1 = [], this.Q01 = [], this.NQC = [], this.fGo = void 0, this.J_ = t => {
             this.We1(t), this.Fe1 += t, this.Fe1 < this.Oe1 || this.Qe1() && (this.Fe1 %= this.Oe1, this.Ke1())
         }
     }
@@ -29,11 +29,11 @@ class RacingBetsBulletScreenPanel extends UiPanelBase_1.UiPanelBase {
             var i = r.GetRootItem(),
                 s = i.GetAnchorOffsetX() - e,
                 i = (i.SetAnchorOffsetX(s), -r.GetBulletScreenItemWidth());
-            s < i && this.W9C.push(r)
+            s < i && this.NQC.push(r)
         }
-        if (0 < this.W9C.length) {
-            for (const h of this.W9C) this.Xe1(h);
-            this.W9C.length = 0
+        if (0 < this.NQC.length) {
+            for (const h of this.NQC) this.Xe1(h);
+            this.NQC.length = 0
         }
     }
     async Ke1() {

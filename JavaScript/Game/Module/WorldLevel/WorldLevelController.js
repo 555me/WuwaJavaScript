@@ -42,14 +42,14 @@ class WorldLevelController extends UiControllerBase_1.UiControllerBase {
     }
     static SendWorldLevelDownRequest() {
         var e = Protocol_1.Aki.Protocol.q0s.create();
-        Net_1.Net.Call(18303, e, e => {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.WorldLevelModel.OriginWorldLevel = e.uSs, ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel = e.cSs, ModelManager_1.ModelManager.WorldLevelModel.LastChangeWorldLevelTimeStamp = e.uOs, ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(WorldLevelController.GetLocalText("WorldLevelAdjustTo", ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel.toString()))) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26484))
+        Net_1.Net.Call(16843, e, e => {
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.WorldLevelModel.OriginWorldLevel = e.uSs, ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel = e.cSs, ModelManager_1.ModelManager.WorldLevelModel.LastChangeWorldLevelTimeStamp = e.uOs, ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(WorldLevelController.GetLocalText("WorldLevelAdjustTo", ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel.toString()))) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25115))
         })
     }
     static SendWorldLevelRegainRequest() {
         var e = Protocol_1.Aki.Protocol.O0s.create();
-        Net_1.Net.Call(24632, e, e => {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.WorldLevelModel.OriginWorldLevel = e.uSs, ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel = e.cSs, ModelManager_1.ModelManager.WorldLevelModel.LastChangeWorldLevelTimeStamp = e.uOs, ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(WorldLevelController.GetLocalText("WorldLevelAdjustTo", ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel.toString()))) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28628))
+        Net_1.Net.Call(22374, e, e => {
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.WorldLevelModel.OriginWorldLevel = e.uSs, ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel = e.cSs, ModelManager_1.ModelManager.WorldLevelModel.LastChangeWorldLevelTimeStamp = e.uOs, ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(WorldLevelController.GetLocalText("WorldLevelAdjustTo", ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel.toString()))) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18394))
         })
     }
     static GetLocalText(e, t) {
@@ -68,7 +68,7 @@ exports.WorldLevelController = WorldLevelController, (_a = WorldLevelController)
     UiManager_1.UiManager.IsViewShow("WorldLevelInfoView") && UiManager_1.UiManager.CloseView("WorldLevelInfoView")
 }, WorldLevelController.rvi = 0, WorldLevelController.fxg = () => {
     var e, t, r, o;
-    Global_1.Global.BaseCharacter && (e = EffectUtil_1.EffectUtil.GetEffectPath("WorldLevelUpEffect")) && 0 !== e.length && (t = (r = Global_1.Global.BaseCharacter).D_GetTransform(), r = r.CapsuleComponent.CapsuleHalfHeight, (o = t.GetLocation()).Z -= r, t.SetLocation(o), _a.rvi = EffectSystem_1.EffectSystem.SpawnUnloopedEffect(GlobalData_1.GlobalData.World, t, e, "[WorldLevelUpView.PlayWorldLevelUpEffect]"), EffectSystem_1.EffectSystem.SetAdditionTimeScale(14, _a.rvi, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation))
+    Global_1.Global.BaseCharacter && (e = EffectUtil_1.EffectUtil.GetEffectPath("WorldLevelUpEffect")) && 0 !== e.length && (t = (r = Global_1.Global.BaseCharacter).D_GetTransform(), r = r.CapsuleComponent.CapsuleHalfHeight, (o = t.GetLocation()).Z -= r, t.SetLocation(o), _a.rvi = EffectSystem_1.EffectSystem.SpawnUnloopedEffect(GlobalData_1.GlobalData.World, t, e, "[WorldLevelUpView.PlayWorldLevelUpEffect]"), EffectSystem_1.EffectSystem.SetAdditionTimeScale(15, _a.rvi, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation))
 }, WorldLevelController.gxg = () => {
     EffectSystem_1.EffectSystem.IsValid(_a.rvi) && (EffectSystem_1.EffectSystem.StopEffectById(_a.rvi, "[WorldLevelUpView.RecycleEffect]", !0), _a.rvi = 0)
 }, WorldLevelController.Cxg = () => {

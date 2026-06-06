@@ -29,16 +29,16 @@ let BulletPatternComponent = BulletPatternComponent_1 = class BulletPatternCompo
     }
     OnStart() {
         var e = this.Entity.GetComponent(44);
-        return this.Q4g = !!e?.DtKuroBulletInfo, this.Q4g && this.fwC(), !0
+        return this.Q4g = !!e?.DtKuroBulletInfo, this.Q4g && this.hUC(), !0
     }
     OnEnd() {
-        return this.Q4g && this.pwC(), !0
+        return this.Q4g && this._UC(), !0
     }
-    fwC() {
+    hUC() {
         var e, t;
         1 != ++BulletPatternComponent_1.Y4g || ModelManager_1.ModelManager.BulletModel.GetKuroBulletWorld() || (BulletPatternComponent_1.X4g = ControllerHolder_1.ControllerHolder.KuroFastCollisionController.CreateAlgorithm(UE.KuroFastCollisionAlgorithm_Grid.StaticClass(), !0), ModelManager_1.ModelManager.BulletModel.StartKuroBulletWorld(BulletPatternComponent_1.X4g, !0), e = ModelManager_1.ModelManager.BulletModel.GetKuroBulletWorld(), t = this.Entity.GetComponent(3).ActorLocation, e?.EnableFlatGroundByAbovePoint(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BulletPatternEnvironmentChanged, !0))
     }
-    pwC() {
+    _UC() {
         0 == --BulletPatternComponent_1.Y4g && BulletPatternComponent_1.X4g && (ControllerHolder_1.ControllerHolder.KuroFastCollisionController.DestroyAlgorithm(BulletPatternComponent_1.X4g), ModelManager_1.ModelManager.BulletModel.StopKuroBulletWorld(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BulletPatternEnvironmentChanged, !1), BulletPatternComponent_1.X4g = void 0)
     }
 };

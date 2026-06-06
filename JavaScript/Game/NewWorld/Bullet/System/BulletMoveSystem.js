@@ -266,7 +266,7 @@ class BulletMoveSystem extends BulletSystemBase_1.BulletSystemBase {
             K8n: void 0,
             uVn: l,
             CVn: MathUtils_1.MathUtils.NumberToLong(o)
-        }, CombatMessage_1.CombatNet.Send(28392, t.Attacker, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "修改子弹目标请求", ["新的目标id", e], ["CreatureId", o]), t.TargetIdLast = e))
+        }, CombatMessage_1.CombatNet.Send(29377, t.Attacker, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "修改子弹目标请求", ["新的目标id", e], ["CreatureId", o]), t.TargetIdLast = e))
     }
 }(exports.BulletMoveSystem = BulletMoveSystem).gW = Stats_1.Stat.Create("BulletMoveTick");
 //# sourceMappingURL=BulletMoveSystem.js.map

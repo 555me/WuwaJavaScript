@@ -32,6 +32,9 @@ class MingSuInstance {
     GetNeedCoreCount(t) {
         return this.DragonPoolConfig.Goal[t]
     }
+    IsMaxLevel() {
+        return this.GetDragonPoolLevel() >= this.GetDragonPoolMaxLevel()
+    }
     GetGoalList() {
         return this.DragonPoolConfig.Goal
     }

@@ -30,7 +30,7 @@ class BattleQuestUpdateTipsView extends BattleChildView_1.BattleChildView {
         }, this.bMe = (e, t) => {
             1 === t && this.uct()
         }, this.uct = () => {
-            !this.oct && this.Avi && this.Avi.QuestId && !ModelManager_1.ModelManager.LevelPlayModel.GetProcessingLevelPlayInfo(183e6) && (this.oct = !0, this.uxn || (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.QuestUpdateTipsClickTrack), this.uxn = !0), QuestController_1.QuestNewController.RequestTrackQuest(this.Avi.QuestId, !0, 1, 0, () => {
+            !this.oct && this.Avi && this.Avi.QuestId && (this.oct = !0, this.uxn || (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.QuestUpdateTipsClickTrack), this.uxn = !0), QuestController_1.QuestNewController.RequestTrackQuest(this.Avi.QuestId, !0, 1, 0, () => {
                 this.oct = !1
             }))
         }

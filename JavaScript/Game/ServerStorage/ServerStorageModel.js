@@ -10,7 +10,7 @@ const Log_1 = require("../../Core/Common/Log"),
 class ServerStorageModel extends ModelBase_1.ModelBase {
     constructor() {
         super(...arguments), this.ve = new Map, this.v$g = new Set, this.EH1 = void 0, this.y$g = e => {
-            this.Y1C(), this.EH1 = void 0
+            this.suC(), this.EH1 = void 0
         }
     }
     S$g(e) {
@@ -32,9 +32,9 @@ class ServerStorageModel extends ModelBase_1.ModelBase {
         this.v$g.add(e), void 0 === this.EH1 && (this.EH1 = TimerSystem_1.RealTimeTimerSystem.Delay(this.y$g, ServerStorageDefine_1.SERVER_STORAGE_SAVE_DELAY))
     }
     OnClear() {
-        return void 0 !== this.EH1 && (TimerSystem_1.RealTimeTimerSystem.Remove(this.EH1), this.Y1C(), this.EH1 = void 0), !0
+        return void 0 !== this.EH1 && (TimerSystem_1.RealTimeTimerSystem.Remove(this.EH1), this.suC(), this.EH1 = void 0), !0
     }
-    Y1C() {
+    suC() {
         if (!(this.v$g.size <= 0)) {
             var e = [];
             for (const o of this.v$g) {

@@ -36,6 +36,9 @@ class RogueInst {
     get InstIcon() {
         return this.insticon()
     }
+    get SpecialBossIndex() {
+        return this.specialbossindex()
+    }
     __init(t, s) {
         return this.z7 = t, this.J7 = s, this
     }
@@ -87,6 +90,10 @@ class RogueInst {
         var s = this.J7.__offset(this.z7, 12),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    specialbossindex() {
+        var t = this.J7.__offset(this.z7, 14);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }
 exports.RogueInst = RogueInst;

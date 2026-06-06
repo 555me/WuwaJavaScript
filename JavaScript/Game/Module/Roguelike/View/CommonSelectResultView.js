@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.CommonSelectResultView = void 0;
 const Log_1 = require("../../../../Core/Common/Log"),
+    ModelManager_1 = require("../../../Manager/ModelManager"),
     UiActorPool_1 = require("../../../Ui/UiActorPool"),
     RoguelikeDefine_1 = require("../Define/RoguelikeDefine"),
     CommonSelectItem_1 = require("./CommonSelectItem"),
@@ -26,7 +27,11 @@ class CommonSelectResultView extends RogueSelectResultBaseView_1.RogueSelectResu
         this.jao.SelectRogueGainEntry && (this.Kao.Update(this.jao.SelectRogueGainEntry), this.Kao.SetToggleUnDetermined()), this.jao.ExtraRogueGainEntry && (this.Boa.Update(this.jao.ExtraRogueGainEntry), this.Boa.SetToggleUnDetermined())
     }
     $ao() {
-        this.Xao.Update(this.jao.NewRogueGainEntry), this.Xao.SetToggleUnDetermined()
+        var e = {
+            RogueGainEntry: this.jao.NewRogueGainEntry,
+            RoguelikeInfo: ModelManager_1.ModelManager.RoguelikeModel.RogueInfo
+        };
+        this.Xao.Update(e), this.Xao.SetToggleUnDetermined()
     }
     OnBeforeDestroy() {
         this.Kao?.Destroy(), this.Wao && UiActorPool_1.UiActorPool.RecycleAsync(this.Wao, RoguelikeDefine_1.COMMON_SELECT_ITEM), this.Boa?.Destroy(), this.woa && UiActorPool_1.UiActorPool.RecycleAsync(this.woa, RoguelikeDefine_1.COMMON_SELECT_ITEM), this.Xao?.Destroy(), this.Qao && UiActorPool_1.UiActorPool.RecycleAsync(this.Qao, RoguelikeDefine_1.PHANTOM_SELECT_ITEM)

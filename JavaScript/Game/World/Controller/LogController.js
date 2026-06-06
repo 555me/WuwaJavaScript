@@ -31,10 +31,10 @@ class SkillButtonDebugInfo extends Json_1.JsonObjBase {
 }
 class LogController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return Net_1.Net.Register(17221, this.SLn), !0
+        return Net_1.Net.Register(17142, this.SLn), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(17221), !0
+        return Net_1.Net.UnRegister(17142), !0
     }
     static qfr(o) {
         LogController.Gfr === TickSystem_1.TickSystem.InvalidId && (LogController.Gfr = TickSystem_1.TickSystem.Add(LogController.Nfr, "LogReportFraming", 2).Id), this.Ofr.push(o)
@@ -129,7 +129,7 @@ Tag信息: ` + t?.TagContainer.GetExactTagsDebugString().replace(/\n/g, ",").rep
     }
     static RequestOutputDebugInfo() {
         var o = new Protocol_1.Aki.Protocol.Debug.FZn;
-        o.GKn = LogController.OutputDebugInfo(), Net_1.Net.Call(15824, o, o => {
+        o.GKn = LogController.OutputDebugInfo(), Net_1.Net.Call(20197, o, o => {
             o && Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 37, "[Debug]服务器端战斗状态信息打印")
         })
     }

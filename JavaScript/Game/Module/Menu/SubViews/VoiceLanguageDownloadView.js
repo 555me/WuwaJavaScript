@@ -2,14 +2,15 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.VoiceLanguageToggle = exports.VoiceLanguageDownloadView = void 0;
-const LanguageSystem_1 = require("../../../../Core/Common/LanguageSystem"),
-    Log_1 = require("../../../../Core/Common/Log"),
+const Log_1 = require("../../../../Core/Common/Log"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
     NetworkDefine_1 = require("../../../../Launcher/NetworkDefine"),
     ResourceUpdateView_1 = require("../../../../Launcher/Ui/HotFix/ResourceUpdateView"),
     AppUtil_1 = require("../../../../Launcher/Update/AppUtil"),
     LanguageUpdateManager_1 = require("../../../../Launcher/Update/LanguageUpdateManager"),
     LauncherTextLib_1 = require("../../../../Launcher/Util/LauncherTextLib"),
+    LocalStorage_1 = require("../../../Common/LocalStorage"),
+    LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine"),
     GameSettingsDefine_1 = require("../../../GameSettings/GameSettingsDefine"),
     GameSettingsManager_1 = require("../../../GameSettings/GameSettingsManager"),
     GlobalData_1 = require("../../../GlobalData"),
@@ -19,7 +20,9 @@ const LanguageSystem_1 = require("../../../../Core/Common/LanguageSystem"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiManager_1 = require("../../../Ui/UiManager"),
     ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine"),
+    ReconnectDefine_1 = require("../../ReConnect/ReconnectDefine"),
     ScrollingTipsController_1 = require("../../ScrollingTips/ScrollingTipsController"),
+    MenuController_1 = require("../MenuController"),
     LanguageSettingViewBase_1 = require("./LanguageSettingViewBase");
 class VoiceLanguageDownloadView extends LanguageSettingViewBase_1.LanguageSettingViewBase {
     constructor() {
@@ -33,26 +36,35 @@ class VoiceLanguageDownloadView extends LanguageSettingViewBase_1.LanguageSettin
         }, this.qBi = () => {
             ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("InUseCanNotDelete")
         }, this.GBi = () => {
-            let e = void 0;
+            let t = void 0;
             if (void 0 !== this.SelectedToggle) {
                 switch (this.SelectedToggle.Updater.Status) {
                     case 2:
-                        (e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(72)).SetTextArgs(this.SelectedToggle.GetMainText()), e.FunctionMap.set(2, () => {
+                        (t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(72)).SetTextArgs(this.SelectedToggle.GetMainText()), t.FunctionMap.set(2, () => {
                             this.SelectedToggle.Updater.Delete(GlobalData_1.GlobalData.World), this.RefreshUiBySelect(this.SelectedToggle)
                         });
                         break;
                     case 0:
                     case 1:
-                        var t;
-                        this.SelectedToggle.Updater.IsDownloading ? (this.SelectedToggle.Updater.Pause(), this.RefreshUiBySelect(this.SelectedToggle)) : (e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(AppUtil_1.AppUtil.GetNetworkConnectionType() === NetworkDefine_1.ENetworkType.Cell ? 70 : 71), t = this.SelectedToggle.Updater.TotalDiskSize - this.SelectedToggle.Updater.LocalDiskSize, t = LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(t), e.SetTextArgs(this.SelectedToggle.GetMainText(), t), e.FunctionMap.set(2, () => {
-                            this.SelectedToggle.Updater.Update(this.SelectedToggle, GlobalData_1.GlobalData.World).then(() => {
-                                Log_1.Log.CheckInfo() && Log_1.Log.Info("HotPatch", 30, `Language ${this.SelectedToggle.Updater.LanguageCode} download success`), this.RefreshUiBySelect(this.SelectedToggle)
-                            }, () => {
-                                Log_1.Log.CheckInfo() && Log_1.Log.Info("HotPatch", 30, `Language ${this.SelectedToggle.Updater.LanguageCode} download fail`), this.RefreshUiBySelect(this.SelectedToggle)
-                            }), this.RefreshUiBySelect(this.SelectedToggle)
-                        }))
+                        if (this.SelectedToggle.Updater.IsDownloading) this.SelectedToggle.Updater.Pause(), this.RefreshUiBySelect(this.SelectedToggle);
+                        else {
+                            const a = !GameSettingsManager_1.GameSettingsManager.IsGameSettingsAppliedOnOpenLoading;
+                            var i = AppUtil_1.AppUtil.GetNetworkConnectionType() === NetworkDefine_1.ENetworkType.Cell;
+                            let e = 71;
+                            e = a ? i ? 524 : 523 : i ? 70 : 71, t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(e);
+                            i = this.SelectedToggle.Updater.TotalDiskSize - this.SelectedToggle.Updater.LocalDiskSize, i = LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(i);
+                            t.SetTextArgs(this.SelectedToggle.GetMainText(), i);
+                            t.FunctionMap.set(2, () => {
+                                var e;
+                                a ? (e = this.SelectedToggle.GetIndex(), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.VoiceLanguage, e), GameSettingsManager_1.GameSettingsManager.OverrideLoginCacheValue(GameSettingsDefine_1.EFunction.VOICELANGUAGE, e), UiManager_1.UiManager.GetViewByName("LoginView") ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "登录界面态下载语音确认", ["languageCode", this.SelectedToggle.Updater.LanguageCode], ["index", e]), ControllerHolder_1.ControllerHolder.ReConnectController.Logout(ReconnectDefine_1.ELogoutReason.LoginViewQuit)) : Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 95, "登录界面态下载语音确认时未找到 LoginView 实例，已写入设置但未触发 LogOut", ["languageCode", this.SelectedToggle.Updater.LanguageCode])) : (this.SelectedToggle.Updater.Update(this.SelectedToggle, GlobalData_1.GlobalData.World).then(() => {
+                                    Log_1.Log.CheckInfo() && Log_1.Log.Info("HotPatch", 30, `Language ${this.SelectedToggle.Updater.LanguageCode} download success`), this.RefreshUiBySelect(this.SelectedToggle)
+                                }, () => {
+                                    Log_1.Log.CheckInfo() && Log_1.Log.Info("HotPatch", 30, `Language ${this.SelectedToggle.Updater.LanguageCode} download fail`), this.RefreshUiBySelect(this.SelectedToggle)
+                                }), this.RefreshUiBySelect(this.SelectedToggle))
+                            })
+                        }
                 }
-                e && ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
+                t && ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)
             }
         }
     }
@@ -60,10 +72,10 @@ class VoiceLanguageDownloadView extends LanguageSettingViewBase_1.LanguageSettin
         super.OnRegisterComponent()
     }
     OnStart() {
-        super.OnStart(), this.CancelButton.SetFunction(this.bBi), this.ConfirmButton.SetFunction(this.GBi), CloudGameManager_1.CloudGameManager.IsCloudGame && this.ConfirmButton.SetUiActive(!1), this.ChildPopView?.PopItem?.OverrideBackBtnCallBack(this.bBi)
+        super.OnStart(), ControllerHolder_1.ControllerHolder.ResourceManagerController.ChangeHttpTickFrequency(), this.CancelButton.SetFunction(this.bBi), this.ConfirmButton.SetFunction(this.GBi), CloudGameManager_1.CloudGameManager.IsCloudGame && this.ConfirmButton.SetUiActive(!1), this.ChildPopView?.PopItem?.OverrideBackBtnCallBack(this.bBi)
     }
     OnBeforeDestroy() {
-        this.wBi = !0
+        this.wBi = !0, ControllerHolder_1.ControllerHolder.ResourceManagerController.RestoreHttpTickFrequency()
     }
     CreateToggle(e, t, i) {
         var a = new VoiceLanguageToggle;
@@ -82,8 +94,8 @@ class VoiceLanguageDownloadView extends LanguageSettingViewBase_1.LanguageSettin
         this.SelectedToggle && this.NBi(this.SelectedToggle)
     }
     NBi(e) {
-        e = e.GetUpdater();
-        void 0 !== e && (e.IsDownloading ? this.ConfirmButton.SetLocalText("PauseDownload") : 2 !== e.Status && this.ConfirmButton.SetLocalText("DownloadLanguage"), 2 === e.Status && this.ConfirmButton.SetLocalText("DeleteLanguage"), 2 === e.Status && e.LanguageCode === LanguageSystem_1.LanguageSystem.PackageAudio ? this.ConfirmButton.SetFunction(this.qBi) : this.ConfirmButton.SetFunction(this.GBi))
+        var t, i, a = e.GetUpdater();
+        void 0 !== a && (a.IsDownloading ? this.ConfirmButton.SetLocalText("PauseDownload") : 2 !== a.Status && this.ConfirmButton.SetLocalText("DownloadLanguage"), 2 === a.Status && this.ConfirmButton.SetLocalText("DeleteLanguage"), t = MenuController_1.MenuController.GetTargetConfig(GameSettingsDefine_1.EFunction.VOICELANGUAGE), i = 2 === a.Status && e.GetIndex() === t, Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "[语音下载] ChangeButtonByToggleState", ["toggleIndex", e.GetIndex()], ["targetIndex", t], ["updaterStatus", a.Status], ["isDownloading", a.IsDownloading], ["isInUse", i]), i ? this.ConfirmButton.SetFunction(this.qBi) : this.ConfirmButton.SetFunction(this.GBi))
     }
     OnSelected(e, t) {
         this.RefreshUiBySelect(e)
@@ -123,15 +135,17 @@ class VoiceLanguageToggle extends LanguageSettingViewBase_1.LanguageToggleBase {
         this.FBi = e
     }
     RefreshUi() {
-        var i, a, s = this.GetText(2);
+        var i = this.GetText(2);
         if (this.Updater)
-            if (s.SetUIActive(!0), this.Updater.IsDownloading) s.SetText(StringUtils_1.EMPTY_STRING);
+            if (i.SetUIActive(!0), this.Updater.IsDownloading) i.SetText(StringUtils_1.EMPTY_STRING);
             else {
                 let e = StringUtils_1.EMPTY_STRING,
                     t = LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(this.Updater.TotalDiskSize);
-                this.Updater.LanguageCode === LanguageSystem_1.LanguageSystem.PackageAudio ? e = ConfigManager_1.ConfigManager.TextConfig.GetTextById("InUse") : 1 === this.Updater.Status ? (e = ConfigManager_1.ConfigManager.TextConfig.GetTextById("Pausing"), i = LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(this.Updater.LocalDiskSize), a = t, this.ProgressBuilder.Clear(), this.ProgressBuilder.Append(i, StringUtils_1.SLASH_STRING, a), t = this.ProgressBuilder.ToString()) : 0 === this.Updater.Status && (e = ConfigManager_1.ConfigManager.TextConfig.GetTextById("NotDownloaded"), t = StringUtils_1.EMPTY_STRING), this.ProgressBuilder.Clear(), this.ProgressBuilder.Append(e, StringUtils_1.TAB_STRING, t), s.SetText(this.ProgressBuilder.ToString())
+                var a = MenuController_1.MenuController.GetTargetConfig(GameSettingsDefine_1.EFunction.VOICELANGUAGE),
+                    n = this.Index === a;
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "[语音下载] VoiceLanguageToggle.RefreshUi", ["index", this.Index], ["targetIndex", a], ["languageCode", this.IRn], ["updaterStatus", this.Updater.Status], ["isInUse", n]), n ? e = ConfigManager_1.ConfigManager.TextConfig.GetTextById("InUse") : 1 === this.Updater.Status ? (e = ConfigManager_1.ConfigManager.TextConfig.GetTextById("Pausing"), a = LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(this.Updater.LocalDiskSize), n = t, this.ProgressBuilder.Clear(), this.ProgressBuilder.Append(a, StringUtils_1.SLASH_STRING, n), t = this.ProgressBuilder.ToString()) : 0 === this.Updater.Status && (e = ConfigManager_1.ConfigManager.TextConfig.GetTextById("NotDownloaded"), t = StringUtils_1.EMPTY_STRING), this.ProgressBuilder.Clear(), this.ProgressBuilder.Append(e, StringUtils_1.TAB_STRING, t), i.SetText(this.ProgressBuilder.ToString())
             }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("HotPatch", 64, "RefreshUi时，找不到对应的LanguageUpdater", ["languageCode", this.IRn]), s.SetUIActive(!1)
+        else Log_1.Log.CheckError() && Log_1.Log.Error("HotPatch", 64, "RefreshUi时，找不到对应的LanguageUpdater", ["languageCode", this.IRn]), i.SetUIActive(!1)
     }
     OnRegisterComponent() {
         super.OnRegisterComponent()

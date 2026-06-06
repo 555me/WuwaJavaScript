@@ -20,7 +20,7 @@ class DreamLinkRewardViewEnergy extends UiViewBase_1.UiViewBase {
                 DreamLinkController_1.DreamLinkController.MultiEnergyRewardRequest(e.filter(e => 0 === e.Status).map(e => e.Id))
             }), e
         }, this.gcl = () => {
-            this.v4e()
+            this.v4e(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshActivityTab, this.boh.Id)
         }
     }
     OnRegisterComponent() {

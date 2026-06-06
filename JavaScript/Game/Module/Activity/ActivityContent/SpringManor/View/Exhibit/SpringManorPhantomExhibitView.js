@@ -140,7 +140,7 @@ class SpringManorPhantomExhibitView extends UiViewBase_1.UiViewBase {
     Cmg(i) {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(i);
         if (t) {
-            t = t.Entity.GetComponent(352);
+            t = t.Entity.GetComponent(353);
             if (t) return t;
             Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, `刷新场景物品展示模型失败，PbDataId: ${i}，Entity没有ActorComponent`)
         }

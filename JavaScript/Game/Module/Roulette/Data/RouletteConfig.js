@@ -16,7 +16,8 @@ const CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonPa
     FuncMenuWheelAll_1 = require("../../../../Core/Define/ConfigQuery/FuncMenuWheelAll"),
     FuncMenuWheelByFuncId_1 = require("../../../../Core/Define/ConfigQuery/FuncMenuWheelByFuncId"),
     MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang"),
-    ConfigBase_1 = require("../../../../Core/Framework/ConfigBase");
+    ConfigBase_1 = require("../../../../Core/Framework/ConfigBase"),
+    ConfigManager_1 = require("../../../Manager/ConfigManager");
 class RouletteConfig extends ConfigBase_1.ConfigBase {
     GetExploreConfigById(e) {
         return ExploreToolsByPhantomSkillId_1.configExploreToolsByPhantomSkillId.GetConfig(e)
@@ -38,6 +39,9 @@ class RouletteConfig extends ConfigBase_1.ConfigBase {
     }
     GetAllFuncConfig() {
         return FuncMenuWheelAll_1.configFuncMenuWheelAll.GetConfigList()
+    }
+    GetFuncMenuIconPathByConfig(e) {
+        return 10001 !== e.UnlockCondition ? e.FuncMenuIconPath : ConfigManager_1.ConfigManager.FunctionConfig.GetRoleFunctionIconPath()
     }
     GetFuncReplaceConfig(e) {
         return FuncMenuReplaceInstSubType_1.configFuncMenuReplaceInstSubType.GetConfig(e)

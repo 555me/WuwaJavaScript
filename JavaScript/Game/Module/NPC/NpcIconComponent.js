@@ -8,6 +8,7 @@ const UE = require("ue"),
     Time_1 = require("../../../Core/Common/Time"),
     CommonDefine_1 = require("../../../Core/Define/CommonDefine"),
     GameBudgetInterfaceController_1 = require("../../../Core/GameBudgetAllocator/GameBudgetInterfaceController"),
+    TickProcessSystem_1 = require("../../../Core/Tick/TickProcessSystem"),
     Vector_1 = require("../../../Core/Utils/Math/Vector"),
     CameraController_1 = require("../../Camera/CameraController"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
@@ -24,7 +25,7 @@ const UE = require("ue"),
     NpcIconComponentView_1 = require("./NpcIconComponentView");
 class NpcIconComponent {
     constructor(t) {
-        this.Eqi = void 0, this.n8 = "", this.HeadView = void 0, this.Pe = void 0, this.Sqi = -1, this.yqi = 0, this.MaxShowQuestDisSquared = 0, this.Tqi = 0, this.Lqi = void 0, this.Dqi = void 0, this.Rqi = 0, this.Kr = !1, this.yW = void 0, this.Uqi = 0, this.Aqi = !1, this.tF1 = !1, this.Lz = Vector_1.Vector.Create(), this.G1l = !1, this.k1l = !0, this.R21 = !1, this.LocationProxyFunction = void 0, this.Pe = t, this.yqi = ConfigManager_1.ConfigManager.NpcIconConfig.NpcIconHeadInfoLimitMaxDistanceSquared
+        this.Eqi = void 0, this.n8 = "", this.HeadView = void 0, this.Pe = void 0, this.Sqi = -1, this.yqi = 0, this.MaxShowQuestDisSquared = 0, this.Tqi = 0, this.Lqi = void 0, this.Dqi = void 0, this.Rqi = 0, this.Rr0 = !1, this.Kr = !1, this.yW = void 0, this.Uqi = 0, this.Aqi = !1, this.tF1 = !1, this.Lz = Vector_1.Vector.Create(), this.G1l = !1, this.k1l = !0, this.R21 = !1, this.LocationProxyFunction = void 0, this.Pe = t, this.yqi = ConfigManager_1.ConfigManager.NpcIconConfig.NpcIconHeadInfoLimitMaxDistanceSquared
     }
     RegisterTick() {
         this.yW && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("HudUnit", 36, "NpcIconComponent RegisterTick: 重复注册Tick", ["NpcIconComponent", this.constructor.name], ["Path", this.n8]), this.UnregisterTick());
@@ -110,6 +111,9 @@ class NpcIconComponent {
     SetHeadInfoNameState(t) {
         this.HeadView?.SetHeadInfoNameState(t)
     }
+    GetHeadInfoNameState() {
+        return this.HeadView?.GetHeadInfoNameState() ?? !1
+    }
     SetQuestInfoState(t) {
         this.HeadView?.SetNpcQuestIconState(t)
     }
@@ -177,7 +181,9 @@ class NpcIconComponent {
     }
     kqi(t) {
         var e, i;
-        this.Pe.IsShowPlayerInfo() ? (i = this.mGg(t), e = this.fGg(t), this.SetNameTextState(i), this.SetPlayerInfoIconState(e), this.SetHeadInfoNameState(!0)) : this.Pe.IsShowNameInfo() && (i = this.Oqi(t), this.SetHeadInfoNameState(i))
+        this.Pe.IsShowPlayerInfo() ? (i = this.mGg(t), e = this.fGg(t), this.SetNameTextState(i), this.SetPlayerInfoIconState(e), this.SetHeadInfoNameState(!0)) : this.Pe.IsShowNameInfo() && (i = this.Oqi(t)) !== this.GetHeadInfoNameState() && (i ? this.Rr0 || (this.Rr0 = !0, TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(0, !1, t => {
+            this.Rr0 && (this.Rr0 = !1, this.SetHeadInfoNameState(!0))
+        })) : this.SetHeadInfoNameState(i))
     }
     Fqi(t) {
         return 0 === this.MaxShowQuestDisSquared || t <= this.MaxShowQuestDisSquared * this.MaxShowQuestDisSquared

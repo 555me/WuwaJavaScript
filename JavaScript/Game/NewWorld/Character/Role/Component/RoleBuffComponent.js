@@ -100,8 +100,8 @@ let RoleBuffComponent = RoleBuffComponent_1 = class RoleBuffComponent extends Ch
     TriggerEvents(e, t, r) {
         super.TriggerEvents(e, t, r), this.GetFormationBuffComp()?.TriggerEvents(e, t, r)
     }
-    AddPauseLock(e) {
-        super.AddPauseLock(e), this.GetFormationBuffComp()?.RefreshTimeScale()
+    AddPauseLock(e, t = 0) {
+        super.AddPauseLock(e, t), this.GetFormationBuffComp()?.RefreshTimeScale()
     }
     RemovePauseLock(e) {
         super.RemovePauseLock(e), this.GetFormationBuffComp()?.RefreshTimeScale()

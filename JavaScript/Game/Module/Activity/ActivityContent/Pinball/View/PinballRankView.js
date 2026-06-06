@@ -13,7 +13,7 @@ const UE = require("ue"),
     PinballDefine_1 = require("../PinballDefine");
 class PinballRankView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.qNC = void 0, this.lqe = void 0, this.OAg = void 0, this.GAg = void 0, this.Bqe = () => {
+        super(...arguments), this.d6C = void 0, this.lqe = void 0, this.OAg = void 0, this.GAg = void 0, this.Bqe = () => {
             return new PinballRankItem_1.PinballRankItem
         }, this.AMo = () => {
             this.CloseMe()
@@ -31,11 +31,11 @@ class PinballRankView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.qNC = this.OpenParam, await ActivityControllerHolder_1.ActivityControllerHolder.PinballController.RequestRankDataList(this.qNC), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.AMo), this.lqe.SetHelpCallBack(this.dpt);
-        var i = this.qNC.GetMyRankData(),
-            e = (i && (this.qNC.ApplyLocalTowerRankFallbackToMyRank(i), this.qNC.TryFillMyRankFormationFromLocal(i)), i ?? new PinballRankData_1.PinballRankData(!0));
-        i || (e.SetMyRankData(void 0), this.qNC.ApplyLocalTowerRankFallbackToMyRank(e), this.qNC.TryFillMyRankFormationFromLocal(e));
-        let t = this.qNC.GetRankList();
+        this.d6C = this.OpenParam, await ActivityControllerHolder_1.ActivityControllerHolder.PinballController.RequestRankDataList(this.d6C), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.AMo), this.lqe.SetHelpCallBack(this.dpt);
+        var i = this.d6C.GetMyRankData(),
+            e = (i && (this.d6C.ApplyLocalTowerRankFallbackToMyRank(i), this.d6C.TryFillMyRankFormationFromLocal(i)), i ?? new PinballRankData_1.PinballRankData(!0));
+        i || (e.SetMyRankData(void 0), this.d6C.ApplyLocalTowerRankFallbackToMyRank(e), this.d6C.TryFillMyRankFormationFromLocal(e));
+        let t = this.d6C.GetRankList();
         if (e.HasData && t.findIndex(i => i.IsMyRank) < 0) {
             (t = [...t, e]).sort((i, e) => i.TowerLevel !== e.TowerLevel ? e.TowerLevel - i.TowerLevel : i.CostTime - e.CostTime);
             for (let i = 0; i < t.length; i++) t[i].Ranking = i + 1

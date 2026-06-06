@@ -2,8 +2,7 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.FlowActionSetHeadIconVisible = void 0;
-const EventDefine_1 = require("../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../Common/Event/EventSystem"),
+const ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     FlowActionBase_1 = require("./FlowActionBase");
 class FlowActionSetHeadIconVisible extends FlowActionBase_1.FlowActionBase {
     constructor() {
@@ -13,7 +12,7 @@ class FlowActionSetHeadIconVisible extends FlowActionBase_1.FlowActionBase {
     }
     OnExecute() {
         var e = this.ActionInfo.Params;
-        this.nYa = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdatePortraitVisible, e, this.$$i)
+        this.nYa = !0, ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.UpdatePortraitVisible(e, this.$$i)
     }
     OnInterruptExecute() {
         this.nYa = !1, this.FinishExecute(!0)

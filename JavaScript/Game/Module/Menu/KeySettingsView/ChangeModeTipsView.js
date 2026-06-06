@@ -8,7 +8,8 @@ const UE = require("ue"),
     PopupCaptionItem_1 = require("../../../Ui/Common/PopupCaptionItem"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
     ChangeKeyModeData_1 = require("./ChangeKeyModeData"),
-    ChangeModeRowView_1 = require("./ChangeModeRowView");
+    ChangeModeRowView_1 = require("./ChangeModeRowView"),
+    Info_1 = require("../../../../Core/Common/Info");
 class ChangeModeTipsView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.Xea = void 0, this.lqe = void 0, this.Yea = 0, this.gMa = new Map, this.Jea = [], this.zea = void 0, this.JGt = void 0, this.x4t = () => {
@@ -56,17 +57,17 @@ class ChangeModeTipsView extends UiViewBase_1.UiViewBase {
             h = (i.SetUIActive(!1), i.GetOwner()),
             e = this.GetItem(6),
             r = [];
-        for (const u of this.Xea.GetChangeKeyModeGroupDataList()[this.Yea].GetChangeKeyModeRowDataList()) {
-            var a = LguiUtil_1.LguiUtil.DuplicateActor(h, e),
-                o = new ChangeModeRowView_1.ChangeModeRowView,
-                a = (o.BindOnSelected(this.Zea), o.CreateThenShowByActorAsync(a, u));
-            this.Jea.push(o), r.push(a)
+        for (const v of this.Xea.GetChangeKeyModeGroupDataList()[this.Yea].GetChangeKeyModeRowDataList()) {
+            var o = LguiUtil_1.LguiUtil.DuplicateActor(h, e),
+                a = new ChangeModeRowView_1.ChangeModeRowView,
+                o = (a.BindOnSelected(this.Zea), a.CreateThenShowByActorAsync(o, v));
+            this.Jea.push(a), r.push(o)
         }
         await Promise.all(r);
-        var i = Platform_1.Platform.IsPs5Platform(),
+        var i = Info_1.Info.IsHomeConsolePlatform(),
             n = Platform_1.Platform.IsAndroidPlatform(),
-            v = Platform_1.Platform.IsIOSPlatform(),
-            i = i || n || v;
+            u = Platform_1.Platform.IsIOSPlatform(),
+            i = i || n || u;
         this.GetButton(2)?.RootUIComp.SetUIActive(!i), this.GetButton(4)?.RootUIComp.SetUIActive(!i)
     }
     OnStart() {

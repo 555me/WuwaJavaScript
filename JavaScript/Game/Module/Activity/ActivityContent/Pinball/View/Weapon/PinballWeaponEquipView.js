@@ -23,18 +23,18 @@ const UE = require("ue"),
     PinballWeaponEquipTitleItem_1 = require("./PinballWeaponEquipTitleItem");
 class PinballWeaponEquipView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.hLt = -1, this.r5C = void 0, this.Pe = void 0, this.IVC = !1, this.f7 = 0, this.GridDataList = [], this.CanEquipWeaponGridDataList = [], this.CanNotEquipWeaponGridDataList = [], this.AllWeaponGridDataList = [], this.CurSelectedWeaponTipData = void 0, this.CurEquipWeaponTipData = void 0, this.CurEquipWeaponTipItem = void 0, this.CurSelectedWeaponTipItem = void 0, this.WeaponMultiTemplateScrollView = void 0, this.CaptionItem = void 0, this.FilterSortEntrance = void 0, this.aqC = (i, t) => {
-            this.vHC(i)
-        }, this.CHC = (i, t, e) => {
-            this.UpdateGridData(i), this.r5C ? this.hLt = this.GridDataList.findIndex(i => i === this.r5C) : this.hLt = -1, t || this.RefreshGrids()
-        }, this.s5C = i => {
+        super(...arguments), this.hLt = -1, this.F9C = void 0, this.Pe = void 0, this.SWC = !1, this.f7 = 0, this.GridDataList = [], this.CanEquipWeaponGridDataList = [], this.CanNotEquipWeaponGridDataList = [], this.AllWeaponGridDataList = [], this.CurSelectedWeaponTipData = void 0, this.CurEquipWeaponTipData = void 0, this.CurEquipWeaponTipItem = void 0, this.CurSelectedWeaponTipItem = void 0, this.WeaponMultiTemplateScrollView = void 0, this.CaptionItem = void 0, this.FilterSortEntrance = void 0, this.A3C = (i, t) => {
+            this.IXC(i)
+        }, this.MXC = (i, t, e) => {
+            this.UpdateGridData(i), this.F9C ? this.hLt = this.GridDataList.findIndex(i => i === this.F9C) : this.hLt = -1, t || this.RefreshGrids()
+        }, this.H9C = i => {
             1 === i.State && (i = i.View, this.SelectGrid(i.GridIndex))
         }, this.u7i = () => {
             var i = this.CurSelectedWeaponTipData?.WeaponData;
             i && (0 < (i = i.RoleId) && i !== this.Pe?.RoleData.GetId() ? this.OpenReplaceConfirmView() : this.EquipCurSelectedWeapon())
-        }, this.a5C = i => {
-            this.IVC = 1 === i, this.RefreshCurEquipWeaponTipShowState()
-        }, this.S$C = () => {
+        }, this.j9C = i => {
+            this.SWC = 1 === i, this.RefreshCurEquipWeaponTipShowState()
+        }, this.xzC = () => {
             UiManager_1.UiManager.OpenView("PinballWeaponDecomposeView")
         }, this.I5t = () => {
             this.CloseMe()
@@ -54,28 +54,28 @@ class PinballWeaponEquipView extends UiViewBase_1.UiViewBase {
             [9, UE.UIItem],
             [10, UE.UIItem]
         ], this.BtnBindInfo = [
-            [1, this.a5C],
-            [5, this.S$C]
+            [1, this.j9C],
+            [5, this.xzC]
         ]
     }
     async OnBeforeStartAsync() {
-        this.Pe = this.OpenParam, this.CurEquipWeaponTipItem = new PinballWeaponEquipTipItem_1.PinballWeaponEquipTipItem, this.CurSelectedWeaponTipItem = new PinballWeaponEquipTipItem_1.PinballWeaponEquipTipItem, this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem, this.FilterSortEntrance = new FilterSortEntrance_1.FilterSortEntrance(this.GetItem(4), this.CHC), this.f7 = ModelManager_1.ModelManager.PinballModel.GetPinballWeaponPackageCapacity(), await Promise.all([this.CurEquipWeaponTipItem.CreateThenShowByActorAsync(this.GetItem(8).GetOwner()), this.CurSelectedWeaponTipItem.CreateThenShowByActorAsync(this.GetItem(10).GetOwner()), this.CaptionItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]), this.CurEquipWeaponTipItem.SetLockToggleShowState(!1), this.CaptionItem.SetCloseCallBack(this.I5t), this.WeaponMultiTemplateScrollView = new MultiTemplateScrollView_1.MultiTemplateScrollView(this.GetMultiTemplateScrollViewComponent(2))
+        this.Pe = this.OpenParam, this.CurEquipWeaponTipItem = new PinballWeaponEquipTipItem_1.PinballWeaponEquipTipItem, this.CurSelectedWeaponTipItem = new PinballWeaponEquipTipItem_1.PinballWeaponEquipTipItem, this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem, this.FilterSortEntrance = new FilterSortEntrance_1.FilterSortEntrance(this.GetItem(4), this.MXC), this.f7 = ModelManager_1.ModelManager.PinballModel.GetPinballWeaponPackageCapacity(), await Promise.all([this.CurEquipWeaponTipItem.CreateThenShowByActorAsync(this.GetItem(8).GetOwner()), this.CurSelectedWeaponTipItem.CreateThenShowByActorAsync(this.GetItem(10).GetOwner()), this.CaptionItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]), this.CurEquipWeaponTipItem.SetLockToggleShowState(!1), this.CaptionItem.SetCloseCallBack(this.I5t), this.WeaponMultiTemplateScrollView = new MultiTemplateScrollView_1.MultiTemplateScrollView(this.GetMultiTemplateScrollViewComponent(2))
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballWeaponLockChanged, this.aqC)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballWeaponLockChanged, this.A3C)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballWeaponLockChanged, this.aqC)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballWeaponLockChanged, this.A3C)
     }
     OnBeforeShow() {
         let i = 0,
-            t = (this.r5C && (i = this.r5C.Data.WeaponData.IncId, this.r5C = void 0), this.aup(), this.FilterSortEntrance.UpdateData(59, this.AllWeaponGridDataList), -1);
-        (t = 0 < i ? this.c5C(i) : t) < 0 && (t = 1), this.SetSelectedGridData(t), this.UpdateCurSelectedWeaponTipData(), this.UpdateCurEquipWeaponTipData(), this.RefreshGrids(), this.RefreshCurSelectedWeaponTip(), this.RefreshCurEquipWeaponTip(), this.RefreshCurEquipWeaponTipShowState(), this.RefreshWeaponCountText()
+            t = (this.F9C && (i = this.F9C.Data.WeaponData.IncId, this.F9C = void 0), this.DIp(), this.FilterSortEntrance.UpdateData(59, this.AllWeaponGridDataList), -1);
+        (t = 0 < i ? this.X9C(i) : t) < 0 && (t = 1), this.SetSelectedGridData(t), this.UpdateCurSelectedWeaponTipData(), this.UpdateCurEquipWeaponTipData(), this.RefreshGrids(), this.RefreshCurSelectedWeaponTip(), this.RefreshCurEquipWeaponTip(), this.RefreshCurEquipWeaponTipShowState(), this.RefreshWeaponCountText()
     }
     OnAfterShow() {
-        this.M$C()
+        this.BzC()
     }
-    aup() {
+    DIp() {
         if (this.Pe) {
             this.AllWeaponGridDataList.length = 0;
             var i = this.Pe.ActivityData.GetWeaponDataAll(),
@@ -87,7 +87,7 @@ class PinballWeaponEquipView extends UiViewBase_1.UiViewBase {
             for (const o of i) {
                 var a = h.CheckWeaponCanEquip(o, n, s),
                     r = o.RoleId === e,
-                    a = this.h5C(o, a, r),
+                    a = this.$9C(o, a, r),
                     r = new PinballItemSyncWeaponGridView_1.PinballWeaponMultiTemplateGridData(a);
                 this.AllWeaponGridDataList.push(r)
             }
@@ -118,14 +118,14 @@ class PinballWeaponEquipView extends UiViewBase_1.UiViewBase {
     }
     SetSelectedGridData(i) {
         var t;
-        i < 0 || i >= this.GridDataList.length || ((t = this.r5C) && (t.Data.IsSelected = !1), this.hLt = i, this.r5C = this.GridDataList[i], this.r5C.Data.IsSelected = !0, this.UpdateCurSelectedWeaponTipData())
+        i < 0 || i >= this.GridDataList.length || ((t = this.F9C) && (t.Data.IsSelected = !1), this.hLt = i, this.F9C = this.GridDataList[i], this.F9C.Data.IsSelected = !0, this.UpdateCurSelectedWeaponTipData())
     }
     UpdateCurSelectedWeaponTipData() {
-        if (this.r5C) {
+        if (this.F9C) {
             let i = 2;
-            this.r5C.Data.CanEquip && (t = this.r5C.Data.WeaponData.IncId === this._5C(), i = t ? 1 : 0);
+            this.F9C.Data.CanEquip && (t = this.F9C.Data.WeaponData.IncId === this.K9C(), i = t ? 1 : 0);
             var t = {
-                WeaponData: this.r5C.Data.WeaponData,
+                WeaponData: this.F9C.Data.WeaponData,
                 ShowButton: !0,
                 State: i,
                 ConfirmDelegate: this.u7i
@@ -152,7 +152,7 @@ class PinballWeaponEquipView extends UiViewBase_1.UiViewBase {
         this.CurEquipWeaponTipData && this.CurEquipWeaponTipItem?.Refresh(this.CurEquipWeaponTipData)
     }
     RefreshCurEquipWeaponTipShowState() {
-        this.CurEquipWeaponTipData && this.GetItem(7)?.SetUIActive(this.IVC)
+        this.CurEquipWeaponTipData && this.GetItem(7)?.SetUIActive(this.SWC)
     }
     RefreshWeaponCountText() {
         var i = this.AllWeaponGridDataList.length,
@@ -177,47 +177,47 @@ class PinballWeaponEquipView extends UiViewBase_1.UiViewBase {
     }
     async EquipCurSelectedWeaponAsync() {
         var i, t, e, s, n;
-        this.CurSelectedWeaponTipData && (e = this.Pe?.ActivityData) && (s = this.Pe?.RoleData) && (s = s.GetId(), t = this.CurSelectedWeaponTipData.WeaponData.IncId, i = this._5C(), await ActivityControllerHolder_1.ActivityControllerHolder.PinballController.PinballWeaponWearRequestAsync(e.Id, s, t), t = e.GetRoleWeaponMaxQuality(s), this.Pe?.ActivityData.UpdateRoleWeaponRedDot(), e = e.GetRoleWeaponMaxQuality(s), s = this._5C(), (n = this.SCp(i)) && this.UpdateWeaponGridDataIsCurRoleEquip(n), (n = this.SCp(s)) && this.UpdateWeaponGridDataIsCurRoleEquip(n), this.UpdateCurEquipWeaponTipData(), this.UpdateCurSelectedWeaponTipData(), this.RefreshCurEquipWeaponTip(), this.RefreshCurSelectedWeaponTip(), this.vHC(i), this.vHC(s), t !== e) && (this.x0p(t), this.x0p(e))
+        this.CurSelectedWeaponTipData && (e = this.Pe?.ActivityData) && (s = this.Pe?.RoleData) && (s = s.GetId(), t = this.CurSelectedWeaponTipData.WeaponData.IncId, i = this.K9C(), await ActivityControllerHolder_1.ActivityControllerHolder.PinballController.PinballWeaponWearRequestAsync(e.Id, s, t), t = e.GetRoleWeaponMaxQuality(s), this.Pe?.ActivityData.UpdateRoleWeaponRedDot(), e = e.GetRoleWeaponMaxQuality(s), s = this.K9C(), (n = this.y5p(i)) && this.UpdateWeaponGridDataIsCurRoleEquip(n), (n = this.y5p(s)) && this.UpdateWeaponGridDataIsCurRoleEquip(n), this.UpdateCurEquipWeaponTipData(), this.UpdateCurSelectedWeaponTipData(), this.RefreshCurEquipWeaponTip(), this.RefreshCurSelectedWeaponTip(), this.IXC(i), this.IXC(s), t !== e) && (this.tXp(t), this.tXp(e))
     }
-    x0p(t) {
+    tXp(t) {
         if (!(t <= 0))
-            for (let i = 0; i < this.GridDataList.length; i++) 1 === this.GridDataList[i].GetTemplateIndex() && this.GridDataList[i].Data.WeaponData.Quality === t && this.yHC(i)
+            for (let i = 0; i < this.GridDataList.length; i++) 1 === this.GridDataList[i].GetTemplateIndex() && this.GridDataList[i].Data.WeaponData.Quality === t && this.TXC(i)
     }
-    vHC(i) {
-        i <= 0 || (i = this.c5C(i)) < 0 || this.yHC(i)
+    IXC(i) {
+        i <= 0 || (i = this.X9C(i)) < 0 || this.TXC(i)
     }
-    yHC(i) {
+    TXC(i) {
         i < 0 || this.WeaponMultiTemplateScrollView?.RefreshProxyDirectly(i)
     }
-    _5C() {
+    K9C() {
         var i = this.Pe?.RoleData;
         return (i = i && i.GetWeaponData()) ? i.IncId : 0
     }
-    SCp(i) {
+    y5p(i) {
         for (const e of this.GridDataList)
             if (1 === e.GetTemplateIndex()) {
                 var t = e;
                 if (t.Data.WeaponData.IncId === i) return t
             }
     }
-    c5C(t) {
+    X9C(t) {
         for (let i = 0; i < this.GridDataList.length; i++)
             if (1 === this.GridDataList[i].GetTemplateIndex())
                 if (this.GridDataList[i].Data.WeaponData.IncId === t) return i;
         return -1
     }
-    h5C(i, t, e) {
+    $9C(i, t, e) {
         return {
             WeaponData: i,
             IsSelected: !1,
             CanEquip: t,
             IsCurRoleEquip: e,
             QualityId: ConfigManager_1.ConfigManager.PinballConfig.GetPinballWeaponConfigById(i.Id).QualityId,
-            OnStateChangeDelegate: this.s5C,
+            OnStateChangeDelegate: this.H9C,
             RoleId: this.Pe.RoleData.GetId()
         }
     }
-    M$C() {
+    BzC() {
         var i;
         this.AllWeaponGridDataList.length >= this.f7 && ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(484)).IsEscViewTriggerCallBack = !1, i.FunctionMap.set(2, () => {
             UiManager_1.UiManager.OpenView("PinballWeaponDecomposeView")

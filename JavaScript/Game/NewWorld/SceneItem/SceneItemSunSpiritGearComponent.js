@@ -168,5 +168,5 @@ let SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent_1 = class 
         return t
     }
 };
-SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(344)], SceneItemSunSpiritGearComponent), exports.SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent;
+SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(345)], SceneItemSunSpiritGearComponent), exports.SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent;
 //# sourceMappingURL=SceneItemSunSpiritGearComponent.js.map

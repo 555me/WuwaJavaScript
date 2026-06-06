@@ -339,7 +339,7 @@ let RoleSceneInteractComponent = RoleSceneInteractComponent_1 = class RoleSceneI
     }
     _Cf() {
         if (ModelManager_1.ModelManager.SunSpiritModel?.GetIsSunSpiritEnable()) {
-            if (this.Zon && this.Hon) return (o = this.Hon.Point.Entity.GetComponent(345))?.Valid && o.GetCanBeWatchSelect() ? o : void 0;
+            if (this.Zon && this.Hon) return (o = this.Hon.Point.Entity.GetComponent(346))?.Valid && o.GetCanBeWatchSelect() ? o : void 0;
             if (this.bsr) {
                 var o = ModelManager_1.ModelManager.CameraModel?.CurrentCameraActor;
                 if (o?.IsValid()) {
@@ -356,7 +356,7 @@ let RoleSceneInteractComponent = RoleSceneInteractComponent_1 = class RoleSceneI
                         i = void 0;
                     for (const f of GrapplingHookPointComponent_1.GrapplingHookPointComponent.PlayerDetectableHookPoints)
                         if ("SunSpiritLauncher" === f.GetHookInteractType() && !f.Entity.GetComponent(0)?.GetRemoveState()) {
-                            var c = f.Entity.GetComponent(345);
+                            var c = f.Entity.GetComponent(346);
                             if (c?.Valid && c.GetCanBeWatchSelect() && f.WasRecentlyRenderOnScreen() && this.x1h(f.MatchRoleOption) && !f.Entity.GetComponent(146)?.IsInState(3) && !f.IsHookDisabled) {
                                 if (f.UseRangeComponent) {
                                     if (!f.Entity.GetComponent(93)?.IsOverlappingPlayer()) continue
@@ -463,7 +463,7 @@ let RoleSceneInteractComponent = RoleSceneInteractComponent_1 = class RoleSceneI
     Won() {
         const o = this.mtg?.Point;
         var t;
-        o?.Valid && this.ActorComp.IsAutonomousProxy && (t = Protocol_1.Aki.Protocol.dms.create(), o?.Valid ? (t.F4n = MathUtils_1.MathUtils.NumberToLong(o.Entity.GetComponent(0).GetCreatureDataId()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "RoleSceneInteractComponent.SendHookTargetRequest", ["EntityConfigId", o.EntityConfigId]), FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(0, o), Net_1.Net.Call(27847, t, t => {
+        o?.Valid && this.ActorComp.IsAutonomousProxy && (t = Protocol_1.Aki.Protocol.dms.create(), o?.Valid ? (t.F4n = MathUtils_1.MathUtils.NumberToLong(o.Entity.GetComponent(0).GetCreatureDataId()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "RoleSceneInteractComponent.SendHookTargetRequest", ["EntityConfigId", o.EntityConfigId]), FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(0, o), Net_1.Net.Call(19182, t, t => {
             switch (t.Q4n) {
                 case Protocol_1.Aki.Protocol.Q4n.KRs:
                 case Protocol_1.Aki.Protocol.Q4n.Proto_HookLockPointLocked:
@@ -489,9 +489,9 @@ let RoleSceneInteractComponent = RoleSceneInteractComponent_1 = class RoleSceneI
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "RoleSceneInteractComponent.SendHookEndRequest", ["EntityConfigId", t.EntityConfigId]);
             var e = t.Entity.GetComponent(0).GetCreatureDataId();
             const i = Protocol_1.Aki.Protocol.DC_.create();
-            if (i.F4n = MathUtils_1.MathUtils.NumberToLong(e), i.Zlh = this.Jlh ? Protocol_1.Aki.Protocol.Zlh.Proto_Midway : Protocol_1.Aki.Protocol.Zlh.Proto_Endpoint, FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(this.Jlh ? 1 : 2, t), Net_1.Net.Call(16373, i, t => {}), t?.WillBeDestroyedAfterHook) {
+            if (i.F4n = MathUtils_1.MathUtils.NumberToLong(e), i.Zlh = this.Jlh ? Protocol_1.Aki.Protocol.Zlh.Proto_Midway : Protocol_1.Aki.Protocol.Zlh.Proto_Endpoint, FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(this.Jlh ? 1 : 2, t), Net_1.Net.Call(29303, i, t => {}), t?.WillBeDestroyedAfterHook) {
                 const i = Protocol_1.Aki.Protocol.Wgs.create();
-                i.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(19617, i, t => {})
+                i.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(20887, i, t => {})
             } else t?.WillBeHideAfterHook && (e = t.Entity, ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(e, !1, "RoleSceneInteractComponent.SendHookDestroyRequest", !0))
         }
     }

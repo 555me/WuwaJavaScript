@@ -145,16 +145,10 @@ let BaseUnifiedStateComponent = BaseUnifiedStateComponent_1 = class BaseUnifiedS
         this.ClearDirectionTag(e), this.AddDirectionTag(t), this.CachedDirectionState = t
     }
     ClearDirectionTag(e) {
-        e === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection && this.ExitAnimState(), this.TagComponent?.RemoveTag(-742468192)
+        this.TagComponent?.RemoveTag(-742468192)
     }
     AddDirectionTag(e) {
-        e === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection && this.EnterAnimState(), this.TagComponent?.AddTag(BaseUnifiedStateComponent_1.DirectionEnumToTagId.get(e))
-    }
-    EnterAnimState() {
-        this.TagComponent?.HasTag(-100527303) || this.TagComponent?.HasTag(-1761987351) || this.TagComponent?.HasTag(-1664105924) || this.TagComponent?.AddTag(-1664105924)
-    }
-    ExitAnimState() {
-        this.TagComponent?.RemoveTag(-1664105924), this.TagComponent?.RemoveTag(-100527303), this.TagComponent?.RemoveTag(1432398233)
+        this.TagComponent?.AddTag(BaseUnifiedStateComponent_1.DirectionEnumToTagId.get(e))
     }
 };
 BaseUnifiedStateComponent.PositionEnumKeys = Object.values(CharacterUnifiedStateTypes_1.ECharPositionState).filter(e => "number" == typeof e), BaseUnifiedStateComponent.MoveEnumKeys = Object.values(CharacterUnifiedStateTypes_1.ECharMoveState).filter(e => "number" == typeof e), BaseUnifiedStateComponent.DirectionEnumKeys = Object.values(CharacterUnifiedStateTypes_1.ECharDirectionState).filter(e => "number" == typeof e), BaseUnifiedStateComponent.PositionTagIdList = void 0, BaseUnifiedStateComponent.MoveTagIdList = void 0, BaseUnifiedStateComponent.SubStateTagIdList = void 0, BaseUnifiedStateComponent.DirectionTagIdList = void 0, BaseUnifiedStateComponent.MoveEnumToTagId = void 0, BaseUnifiedStateComponent.MoveEnumToTagIdInverse = void 0, BaseUnifiedStateComponent.PositionEnumToTagId = void 0, BaseUnifiedStateComponent.PositionEnumToTagIdInverse = void 0, BaseUnifiedStateComponent.DirectionEnumToTagId = void 0, BaseUnifiedStateComponent.DirectionEnumToTagIdInverse = void 0, BaseUnifiedStateComponent.BaseNeedLoad = !0, BaseUnifiedStateComponent = BaseUnifiedStateComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(113)], BaseUnifiedStateComponent), exports.BaseUnifiedStateComponent = BaseUnifiedStateComponent;

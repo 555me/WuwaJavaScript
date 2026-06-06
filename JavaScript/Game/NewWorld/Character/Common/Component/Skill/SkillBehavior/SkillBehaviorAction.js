@@ -223,14 +223,14 @@ class SkillBehaviorAction {
                 case 4: {
                     let i = !1;
                     var u = Vector_1.Vector.Create(),
-                        M = Vector_1.Vector.Create();
+                        d = Vector_1.Vector.Create();
                     h.Subtraction(n, u);
                     for (const U of SkillBehaviorMisc_1.angles) {
-                        u.RotateAngleAxis(U, Vector_1.Vector.UpVectorProxy, M), n.Addition(M, h);
-                        var m = (0, SkillBehaviorMisc_1.traceWall)(a, n, h, e.DebugTrace);
-                        if (!m) return SkillUtils_1.SkillUtils.Log(0, 1, t.Entity, "SkillBehaviorAction.SetLocation四向查询射线起点和终点位置相同，设置位置失败", ["技能Id", t.Skill.SkillId], ["技能名", t.Skill.SkillName]), SkillBehaviorAction.V5g.Stop(), o;
-                        if (!m[0]) {
-                            i = !0, h = m[1];
+                        u.RotateAngleAxis(U, Vector_1.Vector.UpVectorProxy, d), n.Addition(d, h);
+                        var M = (0, SkillBehaviorMisc_1.traceWall)(a, n, h, e.DebugTrace);
+                        if (!M) return SkillUtils_1.SkillUtils.Log(0, 1, t.Entity, "SkillBehaviorAction.SetLocation四向查询射线起点和终点位置相同，设置位置失败", ["技能Id", t.Skill.SkillId], ["技能名", t.Skill.SkillName]), SkillBehaviorAction.V5g.Stop(), o;
+                        if (!M[0]) {
+                            i = !0, h = M[1];
                             break
                         }
                     }
@@ -241,16 +241,16 @@ class SkillBehaviorAction {
                 let i = void 0;
                 if (3 === e.Strategy || 1 === e.Strategy ? 0 !== e.LocationType && (i = Vector_1.Vector.Create(a.ActorLocation)) : 4 === e.Strategy && (i = Vector_1.Vector.Create(Global_1.Global.BaseCharacter.D_K2_GetActorLocation())), i) {
                     var v = Vector_1.Vector.Create(h),
-                        d = (0, SkillBehaviorMisc_1.traceWall)(a, i, v, e.DebugTrace);
-                    if (!d) return SkillUtils_1.SkillUtils.Log(0, 1, t.Entity, "SkillBehaviorAction.SetLocation检测空气墙射线起点和终点位置相同，设置位置失败", ["技能Id", t.Skill.SkillId], ["技能名", t.Skill.SkillName]), SkillBehaviorAction.V5g.Stop(), o;
-                    var b = d[0];
+                        m = (0, SkillBehaviorMisc_1.traceWall)(a, i, v, e.DebugTrace);
+                    if (!m) return SkillUtils_1.SkillUtils.Log(0, 1, t.Entity, "SkillBehaviorAction.SetLocation检测空气墙射线起点和终点位置相同，设置位置失败", ["技能Id", t.Skill.SkillId], ["技能名", t.Skill.SkillName]), SkillBehaviorAction.V5g.Stop(), o;
+                    var b = m[0];
                     if (b) {
                         var A = b.GetHitCount();
                         for (let i = 0; i < A; i++) {
                             var C = b.Actors.Get(i);
                             if (ObjectUtils_1.ObjectUtils.IsValid(C))
                                 if (-1 !== C.Tags.FindIndex(RefCompAirWallController_1.AIR_WALL)) {
-                                    SkillUtils_1.SkillUtils.Log(0, 1, t.Entity, "SkillBehaviorAction.SetLocation检测到空气墙", ["技能Id", t.Skill.SkillId], ["技能名", t.Skill.SkillName]), h = d[1];
+                                    SkillUtils_1.SkillUtils.Log(0, 1, t.Entity, "SkillBehaviorAction.SetLocation检测到空气墙", ["技能Id", t.Skill.SkillId], ["技能名", t.Skill.SkillName]), h = m[1];
                                     break
                                 }
                         }
@@ -363,7 +363,7 @@ class SkillBehaviorAction {
         CameraUtility_1.CameraUtility.CheckApplyCameraModifyCondition(e, i.CameraModifierSettings, i.CameraEffectiveClientType, i.CameraModifierConditions) && ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ApplyCameraModify(i.Tag, i.Duration, i.BlendInTime, i.BlendOutTime, i.CameraModifierSettings, void 0, i.BreakBlendOutTime, i.BlendInCurve, i.BlendOutCurve, void 0, i.CameraAttachSocket.toString()), SkillBehaviorAction.Q5g.Stop()
     }
     static nZo(i, e) {
-        SkillBehaviorAction.Q5g.Start(), ControllerHolder_1.ControllerHolder.CameraController.SequenceCamera.PlayerComponent.PlayCameraSequence(i.CameraSequenceSettings, i.ResetLockOnCamera, i.AdditiveRotation, e.Entity.GetComponent(3).Actor, i.CameraAttachSocket, i.CameraDetectSocket, i.ExtraSphereLocation, i.ExtraDetectSphereRadius, i.IsShowExtraSphere), SkillBehaviorAction.Q5g.Stop()
+        SkillBehaviorAction.Q5g.Start(), ControllerHolder_1.ControllerHolder.CameraController.SequenceCamera.PlayerComponent.PlayCameraSequence(i.CameraSequenceSettings, i.ResetLockOnCamera, i.AdditiveRotation, e.Entity.GetComponent(3).Actor, i.CameraAttachSocket, i.CameraDetectSocket, i.ExtraSphereLocation, i.ExtraDetectSphereRadius, i.IsShowExtraSphere, void 0, void 0, void 0, void 0, void 0, void 0, e.Entity.Id, e.Skill.SkillId), SkillBehaviorAction.Q5g.Stop()
     }
     static sZo(i, e) {
         e.Entity.GetComponent(3).Actor.KuroSetMovementMode({

@@ -28,7 +28,7 @@ class LevelConditionCheckEntityGravityDirection extends LevelGeneralBase_1.Level
     }
     $j_(e) {
         var t, i = e.Entity.GetComponent(191);
-        return (i = i || e.Entity.GetComponent(252)) ? MathUtils_1.MathUtils.RoundVector(i.GravityDirect, LevelConditionCheckEntityGravityDirection.F6C) : (i = e.Entity.GetComponent(1)) ? (t = Vector_1.Vector.Create(0, 0, 0), i.ActorQuatProxy.RotateVector(LevelConditionCheckEntityGravityDirection.Wj_, t), MathUtils_1.MathUtils.RoundVector(t, LevelConditionCheckEntityGravityDirection.F6C)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72, "[CheckEntityGravityDirection] 实体获取BaseActorComponent失败", ["entityHandle", e]))
+        return (i = i || e.Entity.GetComponent(252)) ? MathUtils_1.MathUtils.RoundVector(i.GravityDirect, LevelConditionCheckEntityGravityDirection.L$C) : (i = e.Entity.GetComponent(1)) ? (t = Vector_1.Vector.Create(0, 0, 0), i.ActorQuatProxy.RotateVector(LevelConditionCheckEntityGravityDirection.Wj_, t), MathUtils_1.MathUtils.RoundVector(t, LevelConditionCheckEntityGravityDirection.L$C)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72, "[CheckEntityGravityDirection] 实体获取BaseActorComponent失败", ["entityHandle", e]))
     }
     rLd(t, i, r) {
         var e = LevelGamePlayUtils_1.LevelGamePlayUtils.GetCheckTargetConditionEntityHandles(t.Target, i, r);
@@ -60,7 +60,7 @@ class LevelConditionCheckEntityGravityDirection extends LevelGeneralBase_1.Level
                 default:
                     return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 72, "[CheckEntityGravityDirection] 未实现的重力方向配置"), !1
             }
-            return void 0 === e ? !1 : e.Equals(o, LevelConditionCheckEntityGravityDirection.N6C)
+            return void 0 === e ? !1 : e.Equals(o, LevelConditionCheckEntityGravityDirection.b$C)
         }
         return !0
     }
@@ -68,5 +68,5 @@ class LevelConditionCheckEntityGravityDirection extends LevelGeneralBase_1.Level
         t = this.rLd(e, t, i);
         return e.IsNotInTargetDirection ? !t : t
     }
-}(exports.LevelConditionCheckEntityGravityDirection = LevelConditionCheckEntityGravityDirection).Wj_ = Vector_1.Vector.DownVectorProxy, LevelConditionCheckEntityGravityDirection.F6C = 3, LevelConditionCheckEntityGravityDirection.N6C = .001;
+}(exports.LevelConditionCheckEntityGravityDirection = LevelConditionCheckEntityGravityDirection).Wj_ = Vector_1.Vector.DownVectorProxy, LevelConditionCheckEntityGravityDirection.L$C = 3, LevelConditionCheckEntityGravityDirection.b$C = .001;
 //# sourceMappingURL=LevelConditionCheckEntityGravityDirection.js.map

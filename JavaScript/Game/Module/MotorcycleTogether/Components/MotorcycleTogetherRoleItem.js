@@ -47,6 +47,9 @@ class MotorcycleTogetherRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
     OnDeselected(t) {
         this.EUt(!1)
     }
+    GetToggleRootItem() {
+        return this.GetExtendToggle(0)?.RootUIComp
+    }
     GetKey(t, e) {
         return this.dFe
     }

@@ -78,7 +78,7 @@ class WeaponRootView extends UiViewBase_1.UiViewBase {
         this.N2i && (UiSceneManager_1.UiSceneManager.HideObserver(this.N2i, "ShowHideWeaponEffect"), UiSceneManager_1.UiSceneManager.DestroyWeaponObserver(this.N2i), this.N2i = void 0), this.O2i && (UiSceneManager_1.UiSceneManager.HideObserver(this.O2i, "ShowHideWeaponEffect"), UiSceneManager_1.UiSceneManager.DestroyWeaponScabbardObserver(this.O2i), this.O2i = void 0), this.DS1 = !0
     }
     OnBeforeDestroy() {
-        this.Ovt();
+        this.Pko(), this.Ovt();
         var e = this.OpenParam;
         e && e.IsFromRoleRootView && UiSceneManager_1.UiSceneManager.HasRoleSystemRoleActor() && WeaponController_1.WeaponController.RoleFadeOut(UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor()), this.TabComponent && (this.TabComponent.Destroy(), this.TabComponent = void 0), this.TabDataList = [], this.TabViewComponent && (this.TabViewComponent.DestroyTabViewComponent(), this.TabViewComponent = void 0)
     }

@@ -13,9 +13,9 @@ class RoguelikeDungeonViewModel extends InstanceDungeonViewModelBase_1.InstanceD
         super(...arguments), this.Eli = void 0
     }
     async OnBeforeStartAsync() {
-        await this.VkC()
+        await this.h3C()
     }
-    async VkC() {
+    async h3C() {
         this.Eli || (this.Eli = new RoguelikeInstanceBtnPanel_1.RoguelikeInstanceBtnPanel, await this.Eli.CreateByResourceIdAsync("UiItem_InstanceDungeon_RoguelikePanel", this.View.GetRewardPanelItem()), this.Eli.BindRedDot(), this.View.AddChild(this.Eli))
     }
     GetDiyInstanceDetectionDynamicData(e, n) {

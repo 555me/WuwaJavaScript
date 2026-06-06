@@ -25,7 +25,7 @@ class CharacterController extends ControllerBase_1.ControllerBase {
     }
     static async Rqn() {
         var t, e = new Date;
-        3 <= (e.getTime() - this.Uqn.getTime()) / 1e3 / 60 && (this.Uqn = e, 0 < (e = cpp_1.FuncOpenLibrary.GetEBuffer()).byteLength) && (t = new Uint8Array(e), t = new Uint8Array(t), cpp_1.FuncOpenLibrary.FreeArrayBuffer(e), (e = new Protocol_1.Aki.Protocol.CombatMessage.Hfs).Ujn = t, t = await Net_1.Net.CallAsync(27023, e), cpp_1.FuncOpenLibrary.SetIsCheckEncrypt(t?.JLs ?? ""))
+        3 <= (e.getTime() - this.Uqn.getTime()) / 1e3 / 60 && (this.Uqn = e, 0 < (e = cpp_1.FuncOpenLibrary.GetEBuffer()).byteLength) && (t = new Uint8Array(e), t = new Uint8Array(t), cpp_1.FuncOpenLibrary.FreeArrayBuffer(e), (e = new Protocol_1.Aki.Protocol.CombatMessage.Hfs).Ujn = t, t = await Net_1.Net.CallAsync(21492, e), cpp_1.FuncOpenLibrary.SetIsCheckEncrypt(t?.JLs ?? ""))
     }
     static InitData(t, e, r) {
         return !!EntitySystem_1.EntitySystem.InitData(e, r) || (ModelManager_1.ModelManager.CharacterModel.ClearHandle(t), !1)

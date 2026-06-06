@@ -15,9 +15,9 @@ const UE = require("ue"),
     RacingBetsMatchTableDangoItem_1 = require("./RacingBetsMatchTableDangoItem");
 class RacingBetsFinalMatchPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.xUC = void 0, this.iDc = void 0, this.UiLevelSequence = void 0, this.BUC = () => {
+        super(...arguments), this.OkC = void 0, this.iDc = void 0, this.UiLevelSequence = void 0, this.GkC = () => {
             var e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData(),
-                i = this.xUC.GetLegMatchList()[0];
+                i = this.OkC.GetLegMatchList()[0];
             RacingBetsController_1.RacingBetsController.RacingBetMatchActionRequest(e.Id, i.Id)
         }
     }
@@ -39,7 +39,7 @@ class RacingBetsFinalMatchPanel extends UiPanelBase_1.UiPanelBase {
             [14, UE.UIText],
             [15, UE.UIText]
         ], this.BtnBindInfo = [
-            [13, this.BUC]
+            [13, this.GkC]
         ]
     }
     OnBeforeCreate() {
@@ -47,10 +47,10 @@ class RacingBetsFinalMatchPanel extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e = ConfigManager_1.ConfigManager.RacingBetsConfig.GetMatchTableConfigById(3).GroupMatchList,
-            i = (this.xUC = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsGroupMatchData(e[0]), this.iDc = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7), () => new RacingBetsMatchTableDangoItem_1.RacingBetsMatchTableDangoItem), this.xUC.GetInGameDangoList()),
-            t = this.xUC.GetPromoteDangoList(),
-            a = this.xUC.IsGroupMatchFinished(),
-            s = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData().GetCurLegMatchData()?.ParentGroupMatchData === this.xUC,
+            i = (this.OkC = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsGroupMatchData(e[0]), this.iDc = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7), () => new RacingBetsMatchTableDangoItem_1.RacingBetsMatchTableDangoItem), this.OkC.GetInGameDangoList()),
+            t = this.OkC.GetPromoteDangoList(),
+            a = this.OkC.IsGroupMatchFinished(),
+            s = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData().GetCurLegMatchData()?.ParentGroupMatchData === this.OkC,
             n = [];
         for (let e = 0; e < RacingBetsDefine_1.RACING_BETS_SIX_DANGO; e++) {
             var r = i[e] ?? 0,
@@ -71,7 +71,7 @@ class RacingBetsFinalMatchPanel extends UiPanelBase_1.UiPanelBase {
         }
     }
     OnBeforeShow() {
-        var e = this.xUC.GetLegMatchList()[0];
+        var e = this.OkC.GetLegMatchList()[0];
         this.GetButton(13)?.RootUIComp.SetUIActive(e.IsLegMatchFinished()), this.GetText(14)?.SetText(TimeUtil_1.TimeUtil.DateFormat6String(e.MatchStartTime)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), e.Name);
         var i = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData().GetCurLegMatchData();
         i && this.GetItem(12)?.SetUIActive(i.Id === e.Id)

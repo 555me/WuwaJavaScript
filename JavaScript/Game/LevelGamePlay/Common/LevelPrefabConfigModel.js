@@ -19,11 +19,11 @@ class LevelPrefabConfigModel extends ModelBase_1.ModelBase {
     OnInit() {
         var e = (0, puerts_1.$ref)(""),
             r = this.Reh();
-        return UE.KuroStaticLibrary.LoadFileToString(e, r), e = (0, puerts_1.$unref)(e), !StringUtils_1.StringUtils.IsNothing(e) && ((e = JSON.parse(e)) ? this.Lo = e : Log_1.Log.CheckError() && Log_1.Log.Error("Config", 31, "Failed to parse LevelPrefabConfig.json", ["Path", r]), !0)
+        return UE.KuroStaticLibrary.LoadFileToString(e, r), e = (0, puerts_1.$unref)(e), StringUtils_1.StringUtils.IsNothing(e) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Config", 31, "LoadFileToString returned empty content", ["Path", r]), !1) : ((e = JSON.parse(e)) ? this.Lo = e : Log_1.Log.CheckError() && Log_1.Log.Error("Config", 31, "Failed to parse LevelPrefabConfig.json", ["Path", r]), !0)
     }
     Reh() {
         var e;
-        return void 0 === this.Ueh && (e = UE.KismetSystemLibrary.ConvertToAbsolutePath(UE.BlueprintPathsLibrary.ProjectConfigDir()), this.Ueh = UE.KismetSystemLibrary.ConvertToAbsolutePath(e + "Kuro/KuroLevelPrefabConfig.json")), this.Ueh
+        return void 0 === this.Ueh && (e = UE.KismetSystemLibrary.ConvertToAbsolutePath(UE.BlueprintPathsLibrary.ProjectContentDir()), this.Ueh = UE.KismetSystemLibrary.ConvertToAbsolutePath(e + "Aki/Config/Json/NewKuroLevelPrefabConfig.json")), this.Ueh
     }
     IsCloseUroPrefab(e) {
         return void 0 !== this.Lo && this.Lo.CloseUroPrefab.includes(e)

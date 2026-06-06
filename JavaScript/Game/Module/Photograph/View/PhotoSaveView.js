@@ -7,6 +7,7 @@ const puerts_1 = require("puerts"),
     Info_1 = require("../../../../Core/Common/Info"),
     Log_1 = require("../../../../Core/Common/Log"),
     CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamById"),
+    PhotoDropDownById_1 = require("../../../../Core/Define/ConfigQuery/PhotoDropDownById"),
     ShareRewardById_1 = require("../../../../Core/Define/ConfigQuery/ShareRewardById"),
     TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
     BaseConfigController_1 = require("../../../../Launcher/BaseConfig/BaseConfigController"),
@@ -20,6 +21,7 @@ const puerts_1 = require("puerts"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
+    UiBlurLogic_1 = require("../../../Ui/Base/UiBlur/UiBlurLogic"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
     UiLayerType_1 = require("../../../Ui/Define/UiLayerType"),
     UiLayer_1 = require("../../../Ui/UiLayer"),
@@ -42,7 +44,7 @@ const puerts_1 = require("puerts"),
     PhotoShareBtnItem_1 = require("./PhotoShareBtnItem");
 class PhotoSaveView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.jWi = void 0, this.WWi = !0, this.x4_ = !1, this.KWi = "", this.QWi = void 0, this.XWi = void 0, this.tBn = void 0, this.dyl = void 0, this.aul = void 0, this.o5l = void 0, this.$Wi = 1, this.IAr = 0, this.TAr = 0, this.LAr = void 0, this.f5_ = 0, this.g5_ = 0, this.C5_ = void 0, this.U4_ = void 0, this.p5_ = !1, this.YWi = () => {
+        super(...arguments), this.jWi = void 0, this.WWi = !0, this.x4_ = !1, this.Q_0 = !1, this.KWi = "", this.QWi = void 0, this.XWi = void 0, this.tBn = void 0, this.dyl = void 0, this.aul = void 0, this.o5l = void 0, this.$Wi = 1, this.IAr = 0, this.TAr = 0, this.LAr = void 0, this.f5_ = 0, this.g5_ = 0, this.C5_ = void 0, this.U4_ = void 0, this.p5_ = !1, this.YWi = () => {
             var e = new PhotoShareBtnItem_1.PhotoShareBtnItem;
             return e.SetClickCallBack(this.JWi), e
         }, this.JWi = (r, o) => {
@@ -53,25 +55,32 @@ class PhotoSaveView extends UiViewBase_1.UiViewBase {
             })
         }, this.ZWi = () => {
             var e;
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "点击保存截图按钮"), ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPhotoPermission() ? this.zWi(!1, this.eKi, this.DAr, this.MJl) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(169)).FunctionMap.set(1, this.tKi), e.FunctionMap.set(2, () => {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "点击保存截图按钮"), ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPhotoPermission() ? this.zWi(!0, this.eKi, this.DAr, this.MJl) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(169)).FunctionMap.set(1, this.tKi), e.FunctionMap.set(2, () => {
                 PhotographController_1.PhotographController.CouldRequestPhotoPermission() ? (LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.RequestPhotoPermissionMinTime, TimeUtil_1.TimeUtil.GetServerTime() + CommonParamById_1.configCommonParamById.GetIntConfig("PermissionRequestsTimeId")), ControllerHolder_1.ControllerHolder.KuroSdkController.RequestPhotoPermission(this.iKi)) : this.tKi()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
         }, this.iKi = e => {
-            e ? this.zWi(!1, this.eKi, this.DAr) : this.tKi()
+            e ? this.zWi(!0, this.eKi, this.DAr) : this.tKi()
         }, this.tKi = () => {
             switch (Info_1.Info.PlatformType) {
                 case 2:
                     ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("Privilege_album_Android");
                     break;
                 case 1:
-                    ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("Privilege_album_IOS")
+                    ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("Privilege_album_IOS");
+                    break;
+                case 10:
+                    ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("Privilege_album_Android")
             }
         }, this.eKi = (e, t, i) => {
-            switch (this.LAr ? this.p5_ && (this.LAr = this.C5_, this.IAr = this.f5_, this.TAr = this.g5_) : (this.IAr = e, this.TAr = t, this.LAr = i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "截图完成，截图结果进行保存", ["width", e], ["height", t], ["ColorSize", i?.Num()]), Info_1.Info.PlatformType) {
+            switch (!this.LAr || e > this.IAr ? (this.IAr = e, this.TAr = t, this.LAr = i) : this.p5_ && (this.LAr = this.C5_, this.IAr = this.f5_, this.TAr = this.g5_), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "截图完成，截图结果进行保存", ["width", e], ["height", t], ["ColorSize", i?.Num()]), Info_1.Info.PlatformType) {
                 case 2:
                     var h = (0, puerts_1.$ref)(void 0),
                         h = (UE.KuroGameScreenshotBPLibrary.ConvertColorsToBitmap(this.IAr, this.TAr, this.LAr, h), (0, puerts_1.$unref)(h));
                     Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "截图保存至Android相册", ["bitmapSize", h?.Num()]), UE.KuroGameScreenshotBPLibrary.SaveColorArrayToAndroidAlbum(this.IAr, this.TAr, h), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SaveGalleryPathTips");
+                    break;
+                case 10:
+                    h = (0, puerts_1.$ref)(void 0), h = (UE.KuroGameScreenshotBPLibrary.CompressConvertColorsToBitmap(this.IAr, this.TAr, this.LAr, h), (0, puerts_1.$unref)(h));
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "截图保存至鸿蒙相册", ["bitmapSize", h?.Num()]), UE.KuroGameScreenshotBPLibrary.SaveColorArrayToOpenHarmonyAlbum(this.IAr, this.TAr, h), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SaveGalleryPathTips");
                     break;
                 case 1:
                     if (!UE.KuroGameScreenshotBPLibrary.IsPhotoLibraryAuthorized()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "没有获得IOS相册权限，请求权限，请求完成后再次尝试截图"), void ScreenShotManager_1.ScreenShotManager.RequestIOSPhotoLibraryAuthorization();
@@ -80,8 +89,11 @@ class PhotoSaveView extends UiViewBase_1.UiViewBase {
                 case 8:
                     break;
                 default:
-                    h = this.EJl(), h = (this.KWi = this.fKi(h), UE.BlueprintPathsLibrary.ProjectUserDir()), h = h + this.KWi;
-                    UE.KuroGameScreenshotBPLibrary.SaveScreenshot(h, this.IAr, this.TAr, this.LAr), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "截图保存至游戏安装文件夹", ["path", this.KWi]), Platform_1.Platform.IsCloudGame() || ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SavePathTips", this.KWi)
+                    var h = this.EJl(),
+                        h = (this.KWi = this.fKi(h), UE.BlueprintPathsLibrary.ProjectUserDir()),
+                        h = h + this.KWi,
+                        r = void 0 !== this.LAr && this.IAr >= e;
+                    UE.KuroGameScreenshotBPLibrary.SaveScreenshot(h, r ? this.IAr : e, r ? this.TAr : t, r ? this.LAr : i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "截图保存至游戏安装文件夹", ["path", this.KWi]), Platform_1.Platform.IsCloudGame() || ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SavePathTips", this.KWi)
             }
             this.oKi()
         }, this.MJl = e => {
@@ -159,7 +171,7 @@ class PhotoSaveView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         this.GetItem(7)?.SetUIActive(!1);
         var e = this.OpenParam,
-            t = (this.WWi = void 0 === e.HandBookPhotoData, this.x4_ = e.PrepareFullScreenShot, []),
+            t = (this.WWi = void 0 === e.HandBookPhotoData, this.x4_ = e.PrepareFullScreenShot, this.Q_0 = !0 === e.CaptureFullScene, []),
             t = (this.QWi = new PhotoSaveMarkItem_1.PhotoSaveMarkItem, e.LogoConfigName && (this.QWi.LogoConfigName = e.LogoConfigName), e.LogoLeft ? (this.GetItem(21).SetUIActive(!1), e.DateText && (this.QWi.DateText = e.DateText), t.push(this.QWi.CreateThenShowByResourceIdAsync("UiItem_PlayerInfoLeft", this.GetTexture(0)))) : e.DateText ? (this.GetItem(21).SetUIActive(!1), this.QWi.DateText = e.DateText, t.push(this.QWi.CreateThenShowByResourceIdAsync("UiItem_PhotoSharePlayerInfoNew", this.GetTexture(0)))) : t.push(this.QWi.CreateThenShowByActorAsync(this.GetItem(this.WWi ? 21 : 22).GetOwner())), e.GachaData && t.push(this._Ki(e.GachaData)), e.FragmentMemory && t.push(this.iBn(e.FragmentMemory)), e.RoleSkinData && t.push(this.Cyl(e.RoleSkinData)), e.VersionPreheat && (await this.SetTextureAsync(e.VersionPreheat.PhotoPath, this.GetTexture(0)), t.push(this.lul(e.VersionPreheat))), e.Spring25Data && t.push(this.n5l(e.Spring25Data)), await Promise.all(t), e.ExternalTexture),
             t = (t && t.IsValid() ? (this.GetTexture(37).SetUIActive(!0), this.GetTexture(37).SetTexture(t)) : this.GetTexture(37).SetUIActive(!1), this.p5_ = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotoAndShareShowPlayerName, !0), this.p5_ ? 1 : 0),
             i = this.WWi ? 34 : 35;
@@ -248,7 +260,7 @@ class PhotoSaveView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEntityCameraFinished, this.sKi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFirstShare, this.lKi)
     }
     OnAfterShow() {
-        this.x4_ ? (this.D4_(!0), this.v5_(!0), TimerSystem_1.GameplayTimerSystem.Next(() => {
+        !this.Q_0 && this.x4_ ? (this.D4_(!0), this.v5_(!0), TimerSystem_1.GameplayTimerSystem.Next(() => {
             this.B4_(!0, () => {
                 this.v5_(!1), TimerSystem_1.GameplayTimerSystem.Next(() => {
                     this.B4_(!1, () => {
@@ -278,18 +290,43 @@ class PhotoSaveView extends UiViewBase_1.UiViewBase {
     }
     B4_(h, r) {
         var e = this.gKi(),
-            e = ScreenShotManager_1.ScreenShotManager.PrepareTakeScreenshot("", e[0], e[1], e[2], e[3], !1);
+            t = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World),
+            e = ScreenShotManager_1.ScreenShotManager.PrepareTakeScreenshot("", e[0], e[1], e[2], e[3], !1, t.X, t.Y, 1);
         e && (e.OnTakeScreenshotCapturedDelegate.Clear(), e.OnTakeScreenshotCapturedDelegate.Add((e, t, i) => {
             this.p5_ && h || !this.p5_ && !h ? (this.LAr = i, this.IAr = e, this.TAr = t) : (this.C5_ = i, this.f5_ = e, this.g5_ = t), r()
         }), e.TakeScreenshot())
     }
-    zWi(e, t, i, h) {
-        var r = this.EJl(),
-            o = this.gKi(),
-            r = (this.KWi = this.fKi(r), UE.BlueprintPathsLibrary.ProjectUserDir()),
-            r = r + this.KWi,
-            r = ScreenShotManager_1.ScreenShotManager.PrepareTakeScreenshot(r, o[0], o[1], o[2], o[3], e);
-        r && (r.OnTakeScreenshotCapturedDelegate.Add(t), i && r.OnIOSPhotoLibraryAuthorizationCompletedDelegate.Add(i), h && r.OnTakeScreenshotCompressedDelegate.Add(h), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "开始截图", ["isSaveFile", e]), r.TakeScreenshot())
+    zWi(e, h, t, i) {
+        var r = this.EJl();
+        this.KWi = this.fKi(r);
+        const o = UE.BlueprintPathsLibrary.ProjectUserDir() + this.KWi,
+            s = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World),
+            a = this.K_0(s);
+        if (this.Q_0 && e) {
+            this.GetRootItem()?.SetUIActive(!1), UE.LGUIBPLibrary.ResetGlobalBlurUIItem(GlobalData_1.GlobalData.GameInstance.GetWorld()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographViewCaptureMode, !0, this.p5_), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !1);
+            const n = () => {
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographViewCaptureMode, !1, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !0)
+            };
+            void TimerSystem_1.GameplayTimerSystem.Next(() => {
+                this.X_0(o, 0, 0, s.X, s.Y, e, s, a, (e, t, i) => {
+                    n(), h(e, t, i)
+                }, t, i) || (Log_1.Log.CheckError() && Log_1.Log.Error("Photo", 71, "延迟场景截图：PrepareTakeScreenshot 返回 undefined"), n(), this.GetRootItem()?.SetUIActive(!0), UiBlurLogic_1.UiBlurLogic.SetNormalUiRenderAfterBlur(this))
+            })
+        } else {
+            r = this.gKi();
+            this.X_0(o, r[0], r[1], r[2], r[3], e, s, a, h, t, i)
+        }
+    }
+    X_0(e, t, i, h, r, o, s, a, n, _, l) {
+        e = ScreenShotManager_1.ScreenShotManager.PrepareTakeScreenshot(e, t, i, h, r, o, s.X, s.Y, a);
+        return !!e && (e.OnTakeScreenshotCapturedDelegate.Add(n), _ && e.OnIOSPhotoLibraryAuthorizationCompletedDelegate.Add(_), l && e.OnTakeScreenshotCompressedDelegate.Add(l), e.TakeScreenshotHighRes(a), !0)
+    }
+    K_0(e) {
+        var t = (LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotographSetupOption) ?? new Map).get(8),
+            t = void 0 !== t ? PhotoDropDownById_1.configPhotoDropDownById.GetConfig(t) : void 0;
+        let i = t ? Number(t.Param[0]) : 1;
+        t = CommonParamById_1.configCommonParamById.GetIntConfig("PhotoMaxAllowedResolution");
+        return void 0 !== t && 0 < t && Math.max(e.X, e.Y) * i > t && (i = 1), Math.max(PhotographDefine_1.MIN_HIGH_RES_MULTIPLIER, Math.min(PhotographDefine_1.MAX_HIGH_RES_MULTIPLIER, i))
     }
     oKi() {
         PhotographController_1.PhotographController.CheckIfInEntityCamera() ? (UiManager_1.UiManager.CloseView("PhotoSaveView"), PhotographController_1.PhotographController.ClosePhotograph(!0)) : UiManager_1.UiManager.CloseView("PhotoSaveView")

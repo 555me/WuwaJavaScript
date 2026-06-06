@@ -27,13 +27,13 @@ const puerts_1 = require("puerts"),
     ConfirmBoxDefine_1 = require("../../../ConfirmBox/ConfirmBoxDefine"),
     LguiUtil_1 = require("../../../Util/LguiUtil"),
     SpringManorHudButton_1 = require("./SpringManorHudButton"),
-    controlBattleChildUiChildList = [18, 19, 42, 23];
+    controlBattleChildUiChildList = [18, 19, 43, 24];
 class SpringManorMainHudPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     constructor() {
         super(...arguments), this.Xut = void 0, this.fpg = new Map, this.gpg = void 0, this.kQg = void 0, this.jIg = void 0, this.$Ig = void 0, this.WIg = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Spring26_MainHud_MissionRemain") ?? "", this.Wkg = void 0, this.Hea = void 0, this.BOg = void 0, this.Xet = void 0, this.P$g = () => {
-            var e = ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.GetChildVisible(42);
+            var e = ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.GetChildVisible(43);
             this.GetItem(27)?.SetUIActive(e ?? !1), this.GetItem(28)?.SetUIActive(e ?? !1)
-        }, this.ShC = () => {
+        }, this.AlC = () => {
             var e = ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.GetChildVisible(5);
             this.GetItem(11)?.SetUIActive(e ?? !1)
         }, this.PAg = () => {
@@ -126,10 +126,10 @@ class SpringManorMainHudPanel extends BattleChildViewPanel_1.BattleChildViewPane
         this.Wkg?.Clear()
     }
     dde() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SpringManorFunctionOpenNotify, this.itt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SpringManorAtmosphereUpdate, this.PAg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SpringManorTaskUpdateNotify, this.itt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddNewQuest, this.itt), RedDotController_1.RedDotController.BindRedDot("FurnitureEntranceRedDot", this.GetItem(22)), RedDotController_1.RedDotController.BindRedDot("SpringManorGameEntrance", this.GetItem(21)), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.AddCallback(42, this.P$g), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.AddCallback(5, this.ShC)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SpringManorFunctionOpenNotify, this.itt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SpringManorAtmosphereUpdate, this.PAg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SpringManorTaskUpdateNotify, this.itt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddNewQuest, this.itt), RedDotController_1.RedDotController.BindRedDot("FurnitureEntranceRedDot", this.GetItem(22)), RedDotController_1.RedDotController.BindRedDot("SpringManorGameEntrance", this.GetItem(21)), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.AddCallback(43, this.P$g), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.AddCallback(5, this.AlC)
     }
     Cde() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SpringManorFunctionOpenNotify, this.itt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SpringManorAtmosphereUpdate, this.PAg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SpringManorTaskUpdateNotify, this.itt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddNewQuest, this.itt), RedDotController_1.RedDotController.UnBindRedDot("FurnitureEntranceRedDot"), RedDotController_1.RedDotController.UnBindRedDot("SpringManorGameEntrance"), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.RemoveCallback(42, this.P$g), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.RemoveCallback(5, this.ShC)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SpringManorFunctionOpenNotify, this.itt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SpringManorAtmosphereUpdate, this.PAg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SpringManorTaskUpdateNotify, this.itt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddNewQuest, this.itt), RedDotController_1.RedDotController.UnBindRedDot("FurnitureEntranceRedDot"), RedDotController_1.RedDotController.UnBindRedDot("SpringManorGameEntrance"), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.RemoveCallback(43, this.P$g), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.RemoveCallback(5, this.AlC)
     }
     BNe() {
         var e = ModelManager_1.ModelManager.SpringManorModel?.ActivityData?.HasAtmosphereRedDot() ?? !1,
@@ -140,7 +140,7 @@ class SpringManorMainHudPanel extends BattleChildViewPanel_1.BattleChildViewPane
         this.Visible = !0, this.ShowBattleChildViewPanel()
     }
     OnShowBattleChildViewPanel(e) {
-        this.gpg?.OnShowBattleChildViewPanel(), this.Xut?.ShowBattleChildViewPanel(), this.ShC(), this.QIg(!0), void 0 !== ModelManager_1.ModelManager.SpringManorModel?.ActivityData ? this.itt() : EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.OnActivityUpdate, this.itt), this.Hea?.StopCurrentSequence(), this.Hea?.PlaySequencePurely(e ? "Start" : "ShowView"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateFurnitureEntranceRedDot), this.dde()
+        this.gpg?.OnShowBattleChildViewPanel(), this.Xut?.ShowBattleChildViewPanel(), this.AlC(), this.QIg(!0), void 0 !== ModelManager_1.ModelManager.SpringManorModel?.ActivityData ? this.itt() : EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.OnActivityUpdate, this.itt), this.Hea?.StopCurrentSequence(), this.Hea?.PlaySequencePurely(e ? "Start" : "ShowView"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateFurnitureEntranceRedDot), this.dde()
     }
     OnHideBattleChildViewPanel() {
         this.gpg?.OnHideBattleChildViewPanel(), this.Xut?.HideBattleChildViewPanel(), this.QIg(!1), this.Hea?.StopCurrentSequence(), this.Hea?.PlaySequencePurely("Close"), this.GOg(), this.Cde()
@@ -160,7 +160,7 @@ class SpringManorMainHudPanel extends BattleChildViewPanel_1.BattleChildViewPane
         })
     }
     async qQg() {
-        this.kQg = new FullScreenPanel_1.FullScreenPanel, this.kQg.OpenParam = 23, await this.kQg.CreateThenShowByActorAsync(this.GetItem(29).GetOwner())
+        this.kQg = new FullScreenPanel_1.FullScreenPanel, this.kQg.OpenParam = 24, await this.kQg.CreateThenShowByActorAsync(this.GetItem(29).GetOwner())
     }
     async WJe() {
         var e = this.GetItem(18);

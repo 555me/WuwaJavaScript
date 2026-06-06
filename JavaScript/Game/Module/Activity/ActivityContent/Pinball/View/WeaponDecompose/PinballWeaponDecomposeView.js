@@ -26,37 +26,37 @@ const UE = require("ue"),
     MAX_SELECT_COUNT = 1e3;
 class PinballWeaponDecomposeView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.N9C = -1, this.gh1 = new Set, this.ypt = void 0, this.Spt = void 0, this.adi = void 0, this.tqC = void 0, this.iqC = [{
+        super(...arguments), this.kQC = -1, this.gh1 = new Set, this.ypt = void 0, this.Spt = void 0, this.adi = void 0, this.T3C = void 0, this.R3C = [{
             IncId: 0,
             ItemId: PinballDefine_1.PINBALL_CURRENCY_ITEM_ID
-        }, 0], this.lqe = void 0, this.bs_ = void 0, this.rqC = void 0, this.oqC = void 0, this.V2e = () => {
+        }, 0], this.lqe = void 0, this.bs_ = void 0, this.L3C = void 0, this.b3C = void 0, this.V2e = () => {
             var e = new PinballItemWeaponGridView_1.PinballItemWeaponGridView;
-            return e.BindOnExtendToggleClicked(this.V9C), e.BindReduceButtonCallback(this.ReduceFunction), e.BindOnStateChangeCallback(this.AddFunction), e.BindOnCanExecuteChangeCallback(this.OnCanExecuteChange), e.BindFocusFocusListenerDelegate(this.V9C), e
+            return e.BindOnExtendToggleClicked(this.qQC), e.BindReduceButtonCallback(this.ReduceFunction), e.BindOnStateChangeCallback(this.AddFunction), e.BindOnCanExecuteChangeCallback(this.OnCanExecuteChange), e.BindFocusFocusListenerDelegate(this.qQC), e
         }, this.FNt = e => {
             this.ypt = e, this.Spt?.RefreshByData(this.ypt, !1, void 0, !0)
-        }, this.nqC = e => {
+        }, this.w3C = e => {
             if (1 === e)
-                for (const i of this.ypt) this.lqC(i.IncId, !1) && this._qC(i.IncId);
+                for (const i of this.ypt) this.D3C(i.IncId, !1) && this.x3C(i.IncId);
             else this.U1c();
             this.Spt?.UpdateData(this.ypt), this.Mmi()
         }, this.L1i = () => {
-            this.gh1.size <= 0 ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Text_NotEnoughItem_Text") : this.sqC()
-        }, this.aqC = (i, e) => {
-            e && this.hqC(i), this.Spt?.RefreshGridProxy(this.ypt.findIndex(e => e.IncId === i)), this.Mmi()
+            this.gh1.size <= 0 ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Text_NotEnoughItem_Text") : this.P3C()
+        }, this.A3C = (i, e) => {
+            e && this.U3C(i), this.Spt?.RefreshGridProxy(this.ypt.findIndex(e => e.IncId === i)), this.Mmi()
         }, this.OnCanExecuteChange = e => {
             e = e.Data.IncId;
-            return this.lqC(e, !0)
+            return this.D3C(e, !0)
         }, this.AddFunction = e => {
             var i = e.Data.IncId;
-            return this._qC(i), e.View.RefreshReduceBtnComponent(!0), this.Mmi(), !0
-        }, this.V9C = e => {
-            this.N9C = e.Data.IncId, this.uqC(), this.PlayOrReplaySequence("Switch")
+            return this.x3C(i), e.View.RefreshReduceBtnComponent(!0), this.Mmi(), !0
+        }, this.qQC = e => {
+            this.kQC = e.Data.IncId, this.ydC(), this.PlayOrReplaySequence("Switch")
         }, this.ReduceFunction = e => {
             const i = e.Data.IncId;
-            return this.hqC(i), e.View.RefreshReduceBtnComponent(!1), this.Spt?.RefreshGridProxy(this.ypt.findIndex(e => e.IncId === i)), this.Mmi(), !0
-        }, this.H9C = e => {
-            ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.iqC[0].ItemId)
-        }, this.j9C = e => !1
+            return this.U3C(i), e.View.RefreshReduceBtnComponent(!1), this.Spt?.RefreshGridProxy(this.ypt.findIndex(e => e.IncId === i)), this.Mmi(), !0
+        }, this.GQC = e => {
+            ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.R3C[0].ItemId)
+        }, this.OQC = e => !1
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -73,14 +73,14 @@ class PinballWeaponDecomposeView extends UiViewBase_1.UiViewBase {
             [10, UE.UIExtendToggle],
             [11, UE.UIText]
         ], this.BtnBindInfo = [
-            [10, this.nqC]
+            [10, this.w3C]
         ]
     }
     async OnBeforeStartAsync() {
         var e = [];
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, this.lqe.SetCloseCallBack(() => {
             this.CloseMe()
-        }), e.push(this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.tqC = new PinballItemView_1.PinballItemView, this.tqC.BindOnExtendToggleClicked(this.H9C), this.tqC.BindOnCanExecuteChangeCallback(this.j9C), e.push(this.tqC.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())), this.bs_ = new ButtonItem_1.ButtonItem, this.bs_?.SetFunction(this.L1i), e.push(this.bs_.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())), this.rqC = new PinballWeaponTipsTopView_1.PinballWeaponTipsTopView, e.push(this.rqC.CreateByActorAsync(this.GetItem(4).GetOwner())), this.oqC = new PinballWeaponAttrView_1.PinballWeaponAttrView, e.push(this.oqC.CreateByActorAsync(this.GetItem(6).GetOwner())), await Promise.all(e)
+        }), e.push(this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.T3C = new PinballItemView_1.PinballItemView, this.T3C.BindOnExtendToggleClicked(this.GQC), this.T3C.BindOnCanExecuteChangeCallback(this.OQC), e.push(this.T3C.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())), this.bs_ = new ButtonItem_1.ButtonItem, this.bs_?.SetFunction(this.L1i), e.push(this.bs_.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())), this.L3C = new PinballWeaponTipsTopView_1.PinballWeaponTipsTopView, e.push(this.L3C.CreateByActorAsync(this.GetItem(4).GetOwner())), this.b3C = new PinballWeaponAttrView_1.PinballWeaponAttrView, e.push(this.b3C.CreateByActorAsync(this.GetItem(6).GetOwner())), await Promise.all(e)
     }
     OnStart() {
         this.ryi(), this.adi = new FilterSortEntrance_1.FilterSortEntrance(this.GetItem(3), this.FNt), this.GetExtendToggle(10)?.SetToggleStateForce(0)
@@ -89,17 +89,17 @@ class PinballWeaponDecomposeView extends UiViewBase_1.UiViewBase {
         this.Spt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(2).GetOwner(), this.V2e)
     }
     OnBeforeShow() {
-        this.d4e(), this.uqC(), this.Mmi()
+        this.d4e(), this.ydC(), this.Mmi()
     }
     d4e() {
         var e = ModelManager_1.ModelManager.PinballModel.GetAllWeaponDataList();
         LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(11), "Pinball_Weapon_Salvage_amount01", e.length), this.adi?.UpdateData(57, e)
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballWeaponLockChanged, this.aqC)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballWeaponLockChanged, this.A3C)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballWeaponLockChanged, this.aqC)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballWeaponLockChanged, this.A3C)
     }
     async Mmi() {
         LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(8), "Pinball_Weapon_Salvage_amount02", this.gh1.size, MAX_SELECT_COUNT);
@@ -108,33 +108,33 @@ class PinballWeaponDecomposeView extends UiViewBase_1.UiViewBase {
             var i, t = ModelManager_1.ModelManager.PinballModel.GetWeaponDataByIncId(r);
             t && ((i = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballWeaponConfigById(t.Id)) ? e += i.FragmentNum : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "找不到武器配置", ["Id", t.Id]))
         }
-        this.iqC[1] = e;
+        this.R3C[1] = e;
         var s = {
             Type: 2,
-            Item: this.iqC
+            Item: this.R3C
         };
-        await this.tqC?.Apply(s)
+        await this.T3C?.Apply(s)
     }
-    uqC() {
-        var e; - 1 === this.N9C ? (this.GetText(5)?.SetUIActive(!0), this.rqC?.Hide(), this.oqC?.Hide()) : (this.GetText(5)?.SetUIActive(!1), (e = ModelManager_1.ModelManager.PinballModel.GetWeaponDataByIncId(this.N9C)) ? (this.rqC?.Refresh(e), this.rqC?.Show(), this.oqC?.Refresh(e), this.oqC?.Show()) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "找不到武器数据", ["IncId", this.N9C]))
+    ydC() {
+        var e; - 1 === this.kQC ? (this.GetText(5)?.SetUIActive(!0), this.L3C?.Hide(), this.b3C?.Hide()) : (this.GetText(5)?.SetUIActive(!1), (e = ModelManager_1.ModelManager.PinballModel.GetWeaponDataByIncId(this.kQC)) ? (this.L3C?.Refresh(e), this.L3C?.Show(), this.b3C?.Refresh(e), this.b3C?.Show()) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "找不到武器数据", ["IncId", this.kQC]))
     }
-    async sqC() {
+    async P3C() {
         await ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_PinballActivity).RequestWeaponDecompose(this.gh1);
         var e = [{
             IncId: 0,
             ItemId: PinballDefine_1.PINBALL_CURRENCY_ITEM_ID
-        }, this.iqC[1]];
-        UiManager_1.UiManager.OpenView("PinballWeaponDecomposeResultView", e), this.U1c(), this.N9C = -1, this.d4e(), this.uqC(), this.Mmi()
+        }, this.R3C[1]];
+        UiManager_1.UiManager.OpenView("PinballWeaponDecomposeResultView", e), this.U1c(), this.kQC = -1, this.d4e(), this.ydC(), this.Mmi()
     }
-    lqC(e, i = !1) {
+    D3C(e, i = !1) {
         var t = ModelManager_1.ModelManager.PinballModel.GetWeaponDataByIncId(e);
         return t ? t.GetIsLock() ? (i && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("WeaponLockTipsText"), !1) : 0 < t.RoleId ? (i && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Pinball_Weapon_ArmInfo03"), !1) : !(this.gh1.size >= MAX_SELECT_COUNT && (i && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("WeaponFullMaterialText"), 1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "找不到武器数据", ["IncId", e]), !1)
     }
-    _qC(e) {
+    x3C(e) {
         var i = ModelManager_1.ModelManager.PinballModel.GetWeaponDataByIncId(e);
         i && (i.IsSelected = !0, this.gh1.add(e))
     }
-    hqC(e) {
+    U3C(e) {
         var i = ModelManager_1.ModelManager.PinballModel.GetWeaponDataByIncId(e);
         i && (i.IsSelected = !1, this.gh1.delete(e))
     }

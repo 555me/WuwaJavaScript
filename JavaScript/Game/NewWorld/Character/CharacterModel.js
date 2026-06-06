@@ -166,7 +166,7 @@ class CharacterModel extends ModelBase_1.ModelBase {
             var e = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(220),
                 e = e?.Valid && e.HasTag(1528726395);
             MathUtils_1.MathUtils.IsNearlyEqual(this.ZLc, 1) && !e ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.TargetFPS -1") : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.TargetFPS 1200")
-        }), EffectSystem_1.EffectSystem.EnableNiagaraDownSampling(), RenderUtil_1.RenderUtil.UnsetNeedRenderKuroToonDepth()) : (AudioSystem_1.AudioSystem.SetState("level_2_5_time_slow", "enable"), AudioSystem_1.AudioSystem.PostEvent("enable_monster_effect_2_5_time_slow"), this.HTu(!0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.TargetFPS 1200"), EffectSystem_1.EffectSystem.DisableNiagaraDownSampling(), RenderUtil_1.RenderUtil.SetNeedRenderKuroToonDepth()), this.w2u(), this.rNf(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 57, "SelfCentered Change.", ["timeDilation", i], ["SelfCenteredMode", this.SEu]), 5 !== t && 5 === this.SEu ? this.yTu() : 5 === t && this.STu(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSwitchSelfCenteredMode, this.SEu, i), (t = Protocol_1.Aki.Protocol.kpu.create()).A6n = i, t.o5n = 1 !== i, t.n5n = this.lRu(e) * TimeUtil_1.TimeUtil.InverseMillisecond, Net_1.Net.Send(23366, t), 0))
+        }), EffectSystem_1.EffectSystem.EnableNiagaraDownSampling(), RenderUtil_1.RenderUtil.UnsetNeedRenderKuroToonDepth()) : (AudioSystem_1.AudioSystem.SetState("level_2_5_time_slow", "enable"), AudioSystem_1.AudioSystem.PostEvent("enable_monster_effect_2_5_time_slow"), this.HTu(!0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.TargetFPS 1200"), EffectSystem_1.EffectSystem.DisableNiagaraDownSampling(), RenderUtil_1.RenderUtil.SetNeedRenderKuroToonDepth()), this.w2u(), this.rNf(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 57, "SelfCentered Change.", ["timeDilation", i], ["SelfCenteredMode", this.SEu]), 5 !== t && 5 === this.SEu ? this.yTu() : 5 === t && this.STu(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSwitchSelfCenteredMode, this.SEu, i), (t = Protocol_1.Aki.Protocol.kpu.create()).A6n = i, t.o5n = 1 !== i, t.n5n = this.lRu(e) * TimeUtil_1.TimeUtil.InverseMillisecond, Net_1.Net.Send(24043, t), 0))
     }
     yTu() {
         FormationAttributeController_1.FormationAttributeController.AddThresholdListener(12, this.grn, 0, 0, "Strength.RoleStrengthComponent"), FormationDataController_1.FormationDataController.AddPlayerTag(ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), 1250079979)
@@ -175,7 +175,7 @@ class CharacterModel extends ModelBase_1.ModelBase {
         FormationAttributeController_1.FormationAttributeController.RemoveThresholdListener(12, this.grn), FormationDataController_1.FormationDataController.RemovePlayerTag(ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), 1250079979)
     }
     HTu(t) {
-        for (let e = 0; e < 17; e++) EffectSystem_1.EffectSystem.SetAdditionTimeScaleEnable(e, t)
+        for (let e = 0; e < 18; e++) EffectSystem_1.EffectSystem.SetAdditionTimeScaleEnable(e, t)
     }
     static oNf(e, t) {
         t?.Valid && (t = t.Entity.GetComponent(320))?.Valid && t.SetSelfCenterTimeDilation(e)

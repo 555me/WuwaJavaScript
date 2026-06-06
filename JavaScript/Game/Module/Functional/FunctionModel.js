@@ -2,7 +2,8 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.FunctionModel = void 0;
-const Log_1 = require("../../../Core/Common/Log"),
+const Info_1 = require("../../../Core/Common/Info"),
+    Log_1 = require("../../../Core/Common/Log"),
     ConfigCommon_1 = require("../../../Core/Config/ConfigCommon"),
     FunctionConditionByFunctionId_1 = require("../../../Core/Define/ConfigQuery/FunctionConditionByFunctionId"),
     ModelBase_1 = require("../../../Core/Framework/ModelBase"),
@@ -15,7 +16,8 @@ const Log_1 = require("../../../Core/Common/Log"),
     ActivityDirectTrainHelper_1 = require("../Activity/ActivityContent/DirectTrain/ActivityDirectTrainHelper"),
     ChannelController_1 = require("../Channel/ChannelController"),
     FeatureRestrictionTemplate_1 = require("../Common/FeatureRestrictionTemplate"),
-    FunctionInstance_1 = require("./View/FunctionInstance");
+    FunctionInstance_1 = require("./View/FunctionInstance"),
+    UiBlueprintFunctionLibrary_1 = require("../BpBridge/UiBlueprintFunctionLibrary");
 class FunctionModel extends ModelBase_1.ModelBase {
     constructor() {
         super(...arguments), this.I7t = new Map, this.T7t = [], this.L7t = new Map, this.D7t = () => ModelManager_1.ModelManager.ActivityModel.GetIfShowActivity(), this.R7t = () => ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowCustomerService(), this.U7t = () => ChannelController_1.ChannelController.CheckKuroStreetOpen(), this.Wtl = () => ModelManager_1.ModelManager.MailBindModel.CheckGlobalMailBindOpen(), this.Nvu = () => ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.IsProOpen, this.mqm = () => !FeatureRestrictionTemplate_1.FeatureRestrictionTemplate.TemplateForPioneerClient.Check()
@@ -66,6 +68,10 @@ class FunctionModel extends ModelBase_1.ModelBase {
         return ModelManager_1.ModelManager.PlayerInfoModel.GetId()
     }
     GetPlayerName() {
+        if (Info_1.Info.IsPlayInEditor) {
+            var e = UiBlueprintFunctionLibrary_1.UiBlueprintFunctionLibrary.TestSceneLoadPlayer();
+            if (e) return e
+        }
         return ModelManager_1.ModelManager.PlayerInfoModel.GetStringPropById(7)
     }
     GetPlayerLevel() {

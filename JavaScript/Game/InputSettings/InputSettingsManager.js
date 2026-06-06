@@ -70,7 +70,7 @@ class InputSettingsManager {
             var e = g.ActionName,
                 a = this.GetActionBinding(e);
             if (a)
-                if (t && !this.$6C.has(e)) Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "服务器数据不存在Action, 不进行键位切换", ["ActionName", e]);
+                if (t && !this.V$C.has(e)) Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "服务器数据不存在Action, 不进行键位切换", ["ActionName", e]);
                 else
                     for (var [s, r] of a.GetCopyKeyNameListToBindingTypeMap()) {
                         var o = [];
@@ -85,7 +85,7 @@ class InputSettingsManager {
             var e = u.AxisName,
                 a = this.GetAxisBinding(e);
             if (a)
-                if (t && !this.W6C.has(e)) Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "服务器数据不存在Axis, 不进行键位切换", ["AxisName", e]);
+                if (t && !this.H$C.has(e)) Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "服务器数据不存在Axis, 不进行键位切换", ["AxisName", e]);
                 else
                     for (var [s, r] of a.GetCopyKeyNameListToBindingTypeMap()) {
                         var o, g, p = new Map;
@@ -102,7 +102,7 @@ class InputSettingsManager {
                 var a = _.ActionName,
                     s = this.GetCombinationActionBindingByActionName(a);
                 if (s)
-                    if (n && !this.K6C.has(a)) Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "服务器数据不存在组合Action, 不进行键位切换", ["ActionName", a]);
+                    if (n && !this.j$C.has(a)) Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "服务器数据不存在组合Action, 不进行键位切换", ["ActionName", a]);
                     else
                         for (var [r, o] of s.GetCopyKeyMapToBindingTypeMap())
                             for (var [g, p] of o) {
@@ -242,8 +242,8 @@ class InputSettingsManager {
         this.Spm.clear();
         var t = ConfigManager_1.ConfigManager.InputSettingsConfig.GetAllCombinationActionConfig();
         if (t) {
-            this.RCC.clear();
-            for (const e of t) this.RCC.add(e.ActionName);
+            this.JvC.clear();
+            for (const e of t) this.JvC.add(e.ActionName);
             var i = new Set,
                 n = new Set;
             for (const a of t) InputSettingsManager.KXm(a, i, n, a.ExclusiveType);
@@ -346,7 +346,7 @@ class InputSettingsManager {
     static TryGetCombinationActionBinding(t) {
         let i = this.GetCombinationActionBindingByActionName(t);
         var n, e;
-        return i || (n = this.RCC.has(t), e = this.I2g.has(t), (i = this.NEe.NewCombinationActionBinding(t, 0, n || !e)).InitializeBindingType(InputSettingsManager.CurrentBindingType)), i
+        return i || (n = this.JvC.has(t), e = this.I2g.has(t), (i = this.NEe.NewCombinationActionBinding(t, 0, n || !e)).InitializeBindingType(InputSettingsManager.CurrentBindingType)), i
     }
     static RemoveCombinationActionKeyMap(t, i, n, e) {
         this.VEe(t, i, n, e);
@@ -440,19 +440,19 @@ class InputSettingsManager {
             }
         }
     }
-    static LCC(t, i, n) {
+    static ZvC(t, i, n) {
         let e = t.get(i);
         e || (e = new Set, t.set(i, e)), e.add(n)
     }
-    static bCC(t) {
-        let i = this.wCC.get(t.ExclusiveType);
-        i || (i = new Map, this.wCC.set(t.ExclusiveType, i)), 0 !== t.InputControllerType ? this.LCC(i, t.InputControllerType, t.ActionOrAxisName) : (this.LCC(i, 1, t.ActionOrAxisName), this.LCC(i, 2, t.ActionOrAxisName))
+    static eyC(t) {
+        let i = this.tyC.get(t.ExclusiveType);
+        i || (i = new Map, this.tyC.set(t.ExclusiveType, i)), 0 !== t.InputControllerType ? this.ZvC(i, t.InputControllerType, t.ActionOrAxisName) : (this.ZvC(i, 1, t.ActionOrAxisName), this.ZvC(i, 2, t.ActionOrAxisName))
     }
     static j_f() {
-        this.wCC.clear();
+        this.tyC.clear();
         for (const n of KeySettingAll_1.configKeySettingAll.GetConfigList()) {
             var t, i = n.ActionOrAxisName;
-            StringUtils_1.StringUtils.IsBlank(i) || (1 === n.ActionOrAxis ? ((t = InputSettingsManager.GetCombinationActionBindingByActionName(i)) && InputSettingsManager.z_f(t, n), (t = InputSettingsManager.GetActionBinding(i)) && InputSettingsManager.K_f(t, n), this.bCC(n)) : ((t = InputSettingsManager.GetCombinationAxisBindingByAxisName(i)) && InputSettingsManager.Z_f(t, n), (i = InputSettingsManager.GetAxisBinding(i)) && InputSettingsManager.X_f(i, n)))
+            StringUtils_1.StringUtils.IsBlank(i) || (1 === n.ActionOrAxis ? ((t = InputSettingsManager.GetCombinationActionBindingByActionName(i)) && InputSettingsManager.z_f(t, n), (t = InputSettingsManager.GetActionBinding(i)) && InputSettingsManager.K_f(t, n), this.eyC(n)) : ((t = InputSettingsManager.GetCombinationAxisBindingByAxisName(i)) && InputSettingsManager.Z_f(t, n), (i = InputSettingsManager.GetAxisBinding(i)) && InputSettingsManager.X_f(i, n)))
         }
     }
     static GetCombinationActionBindingByKeyName(t, i) {
@@ -539,7 +539,7 @@ class InputSettingsManager {
         return !!i && i.has(t)
     }
     static IsNotInSettingsCombinationAction(t, i, n) {
-        return !(!this.IsOriginalCombinationActionName(t, n) || (i = (i = this.wCC.get(i)) && i.get(n)) && i.has(t))
+        return !(!this.IsOriginalCombinationActionName(t, n) || (i = (i = this.tyC.get(i)) && i.get(n)) && i.has(t))
     }
     static Ykn() {
         this.Jkn = !0, this.zkn()
@@ -559,23 +559,23 @@ class InputSettingsManager {
         return !(!this.Jkn || (LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.CombineAction, this.kEe), this.Jkn = !1))
     }
     static AddServerExistingAction(t) {
-        this.$6C.add(t)
+        this.V$C.add(t)
     }
     static AddServerExistingAxisName(t) {
-        this.W6C.add(t)
+        this.H$C.add(t)
     }
     static AddServerExistingCombinationActionName(t) {
-        this.K6C.add(t)
+        this.j$C.add(t)
     }
     static ClearServerExistingData() {
-        this.$6C.clear(), this.W6C.clear(), this.K6C.clear()
+        this.V$C.clear(), this.H$C.clear(), this.j$C.clear()
     }
 }
 exports.InputSettingsManager = InputSettingsManager, (_a = InputSettingsManager).qEe = void 0, InputSettingsManager.GEe = void 0, InputSettingsManager.NEe = void 0, InputSettingsManager.OEe = void 0, InputSettingsManager.kEe = new Map, InputSettingsManager.Jkn = void 0, InputSettingsManager.eFn = void 0, InputSettingsManager.Spm = new Map, InputSettingsManager.fZa = new Map, InputSettingsManager.pZa = new Map, InputSettingsManager.$_f = new Map([
     [0, 0],
     [2, 1]
-]), InputSettingsManager.frh = "", InputSettingsManager.CurrentDeviceLang = "Default", InputSettingsManager.CurrentBindingType = 0, InputSettingsManager.igg = Stats_1.Stat.Create("InputSettingsManager.ActionSwitchKeys"), InputSettingsManager.rgg = Stats_1.Stat.Create("InputSettingsManager.AxisSwitchKeys"), InputSettingsManager.ogg = Stats_1.Stat.Create("InputSettingsManager.CombinationActionSwitchKeys"), InputSettingsManager.ngg = Stats_1.Stat.Create("InputSettingsManager.CombinationAxisSwitchKeys"), InputSettingsManager.I2g = new Set, InputSettingsManager.RCC = new Set, InputSettingsManager.wCC = new Map, InputSettingsManager.vZa = () => {
+]), InputSettingsManager.frh = "", InputSettingsManager.CurrentDeviceLang = "Default", InputSettingsManager.CurrentBindingType = 0, InputSettingsManager.igg = Stats_1.Stat.Create("InputSettingsManager.ActionSwitchKeys"), InputSettingsManager.rgg = Stats_1.Stat.Create("InputSettingsManager.AxisSwitchKeys"), InputSettingsManager.ogg = Stats_1.Stat.Create("InputSettingsManager.CombinationActionSwitchKeys"), InputSettingsManager.ngg = Stats_1.Stat.Create("InputSettingsManager.CombinationAxisSwitchKeys"), InputSettingsManager.I2g = new Set, InputSettingsManager.JvC = new Set, InputSettingsManager.tyC = new Map, InputSettingsManager.vZa = () => {
     var t = InputSettings_1.InputSettings.GetKeyboardPrimaryLangId();
     _a.CurrentDeviceLang = t, _a.ChangeActionAndAxisPcKeys(t)
-}, InputSettingsManager.$6C = new Set, InputSettingsManager.W6C = new Set, InputSettingsManager.K6C = new Set;
+}, InputSettingsManager.V$C = new Set, InputSettingsManager.H$C = new Set, InputSettingsManager.j$C = new Set;
 //# sourceMappingURL=InputSettingsManager.js.map

@@ -100,6 +100,9 @@ class TrapDefenseRewardData {
             if (e.some(e => 1 !== e.State)) return !1;
         return !0
     }
+    IsFixedRewardAllClaimed() {
+        return this.FixedRewardDataList.every(e => 1 === e.State)
+    }
 }
 exports.TrapDefenseRewardData = TrapDefenseRewardData;
 //# sourceMappingURL=TrapDefenseRewardData.js.map

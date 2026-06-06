@@ -21,7 +21,7 @@ class PinballTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.T8e = void 0, this.sOn = void 0, this.rOe = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.g6e = () => {
             var i = new UiAsyncTask_1.UiAsyncTask("PinballTaskItem.RequestTaskReward", async () => {
-                await this.FJC()
+                await this.Usp()
             });
             this.RunAsyncTask(i)
         }, this.OnTaskRewardClick = () => {}
@@ -49,7 +49,7 @@ class PinballTaskItem extends GridProxyAbstract_1.GridProxyAbstract {
         var s = this.GetText(1);
         i.QuestNameTextKey ? LguiUtil_1.LguiUtil.SetLocalTextNew(s, i.QuestNameTextKey) : s.SetText(i.QuestName), this.GetText(2).SetUIActive(0 !== i.Target), this.GetText(2).SetText(i.Current + "/" + i.Target)
     }
-    async FJC() {
+    async Usp() {
         this.sOn && this.sOn.IsUnclaimed && this.sOn.Data?.s5n && this.OnTaskRewardClick && await this.OnTaskRewardClick(this.sOn.Data.s5n)
     }
 }
@@ -60,14 +60,14 @@ class PinballLimitedRewardView extends UiTickViewBase_1.UiTickViewBase {
             i === this.CNe.Id && this.Og()
         }, this.VOe = () => {
             var i = new PinballTaskItem;
-            return i.OnTaskRewardClick = this.BNC, i
-        }, this.BNC = i => {
+            return i.OnTaskRewardClick = this.u6C, i
+        }, this.u6C = i => {
             var e = new UiAsyncTask_1.UiAsyncTask("PinballLimitedRewardView.RequestTaskReward", async () => {
                 var i = this.CNe.GetClaimableTimeLimitTaskIdListWithoutBigReward();
                 await ActivityControllerHolder_1.ActivityControllerHolder.PinballController.RequestTaskRewardByTaskIds(this.CNe, i), this.Og()
             });
             this.RunAsyncTask(e)
-        }, this.NJC = () => {
+        }, this.Dsp = () => {
             var i = new UiAsyncTask_1.UiAsyncTask("PinballLimitedRewardView.RequestBigReward", async () => {
                 var i = this.CNe.GetTimeLimitTaskList().find(i => 2 === i.TaskTab);
                 i && i.IsUnclaimed && i.Data?.s5n && (await ActivityControllerHolder_1.ActivityControllerHolder.PinballController.RequestTaskReward(this.CNe, i.Data.s5n), this.Og(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.CNe.Id))
@@ -78,8 +78,8 @@ class PinballLimitedRewardView extends UiTickViewBase_1.UiTickViewBase {
         }, this.Ijt = () => {
             var i = this.CNe?.GetTitleTipId() ?? 0;
             0 < i && ControllerHolder_1.ControllerHolder.ItemController.OpenTitleTipsByItemId(i)
-        }, this.$up = () => {
-            var i = this.Wup();
+        }, this.ZRp = () => {
+            var i = this.eLp();
             0 < i && ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(i)
         }
     }
@@ -100,9 +100,9 @@ class PinballLimitedRewardView extends UiTickViewBase_1.UiTickViewBase {
             [12, UE.UIItem],
             [13, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
-            [9, this.NJC],
+            [9, this.Dsp],
             [3, this.Ijt],
-            [13, this.$up]
+            [13, this.ZRp]
         ]
     }
     OnStart() {
@@ -125,19 +125,19 @@ class PinballLimitedRewardView extends UiTickViewBase_1.UiTickViewBase {
         var e = this.CNe.GetTimeLimitTaskList().filter(i => 2 !== i.TaskTab);
         this.qoh.RefreshByData(e, () => {
             this.GetScrollViewWithScrollbar(1)?.SetScrollProgress(0)
-        }, i), this.Nqe(), this.VJC(), this.Kup()
+        }, i), this.Nqe(), this.xsp(), this.tLp()
     }
-    Kup() {
-        var i = this.Wup(),
+    tLp() {
+        var i = this.eLp(),
             e = this.GetTexture(5),
             t = this.GetText(6);
         !(i <= 0) && (i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i)) ? (t?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(t, i.Name), i.Icon && e ? (e.SetUIActive(!0), this.SetTextureByPath(i.Icon, e)) : e?.SetUIActive(!1)) : (e?.SetUIActive(!1), t?.SetUIActive(!1))
     }
-    Wup() {
+    eLp() {
         var i = ((this.CNe?.GetTimeLimitTaskList().find(i => 2 === i.TaskTab))?.RewardList?.[0])?.[0]?.ItemId;
         return i && 0 < i ? i : 0
     }
-    VJC() {
+    xsp() {
         var i, e = this.CNe.GetTimeLimitTaskList().find(i => 2 === i.TaskTab),
             t = this.GetItem(12),
             s = this.GetText(11);

@@ -6,7 +6,8 @@ const UE = require("ue"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
-    ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine");
+    ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine"),
+    FloroRanchController_1 = require("../FloroRanchController");
 class FloroRanchPauseView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.yxu = () => {
@@ -21,7 +22,7 @@ class FloroRanchPauseView extends UiViewBase_1.UiViewBase {
                 ModelManager_1.ModelManager.FloroRanchGamePlayModel.ResumeGame()
             })
         }, this.WHu = () => {
-            ModelManager_1.ModelManager.FloroRanchGamePlayModel.ExitGame(!1)
+            FloroRanchController_1.FloroRanchController.SendFloroRanchOutRequest(ModelManager_1.ModelManager.FloroRanchGamePlayModel.ActivityId, ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId), ModelManager_1.ModelManager.FloroRanchGamePlayModel.ExitGame(!1)
         }
     }
     OnRegisterComponent() {

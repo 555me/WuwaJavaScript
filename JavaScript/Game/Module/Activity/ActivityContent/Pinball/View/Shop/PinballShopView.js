@@ -19,7 +19,7 @@ const UE = require("ue"),
     MAX_ITEMS_PER_ROW = 5;
 class PinballShopView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.mMo = 0, this.PopupCaption = void 0, this.xqe = void 0, this.Vgp = (e, i) => {
+        super(...arguments), this.mMo = 0, this.PopupCaption = void 0, this.xqe = void 0, this.B2p = (e, i) => {
             e === this.mMo && this.k6m()
         }, this.k6m = () => {
             var e = new UiAsyncTask_1.UiAsyncTask("RefreshShop", this.v1g);
@@ -66,10 +66,10 @@ class PinballShopView extends UiViewBase_1.UiViewBase {
         0 < i && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, i)
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityPayShopGoodsBuy, this.k6m), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshPayShop, this.Vgp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityPayShopGoodsBuy, this.k6m), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshPayShop, this.B2p)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityPayShopGoodsBuy, this.k6m), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshPayShop, this.Vgp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityPayShopGoodsBuy, this.k6m), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshPayShop, this.B2p)
     }
     PauseTimeDilation() {
         UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag("PinballShopView")

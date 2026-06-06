@@ -3,12 +3,11 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.PersonalRootView = void 0;
 const UE = require("ue"),
+    Info_1 = require("../../../../Core/Common/Info"),
     Time_1 = require("../../../../Core/Common/Time"),
     CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamById"),
     BackgroundCardById_1 = require("../../../../Core/Define/ConfigQuery/BackgroundCardById"),
     FNameUtil_1 = require("../../../../Core/Utils/FNameUtil"),
-    Platform_1 = require("../../../../Launcher/Platform/Platform"),
-    PlatformSdkManagerNew_1 = require("../../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
     CameraController_1 = require("../../../Camera/CameraController"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
@@ -30,7 +29,10 @@ const UE = require("ue"),
     PersonalRoleDisplayMediumItem_1 = require("./PersonalRoleDisplayMediumItem");
 class PersonalRootView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.hVi = void 0, this._Vi = [], this.nVi = 0, this.p5i = void 0, this.Qma = void 0, this.Kma = void 0, this.gKt = void 0, this.Hha = void 0, this.L6e = 0, this.gLt = void 0, this.FQc = void 0, this.nFe = () => {
+        super(...arguments), this.hVi = void 0, this._Vi = [], this.nVi = 0, this.p5i = void 0, this.Qma = void 0, this.Kma = void 0, this.gKt = void 0, this.Hha = void 0, this.L6e = 0, this.gLt = void 0, this.FQc = void 0, this.Wr0 = () => {
+            var e = this.p5i.IsOtherData ? this.p5i?.ThirdUserId : ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId();
+            e && ControllerHolder_1.ControllerHolder.KuroSdkController?.OpenProfileCard(e)
+        }, this.nFe = () => {
             var e = new PersonalRoleDisplayMediumItem_1.PersonalRoleDisplayMediumItem;
             return e.BindClickItemCallBack(this.OnRoleItemClick), e
         }, this.jha = () => {
@@ -67,7 +69,7 @@ class PersonalRootView extends UiViewBase_1.UiViewBase {
             UiManager_1.UiManager.OpenView("PersonalCardView", this.p5i)
         }, this.OnClickExchangePreviewRoleButton = () => {
             var e;
-            UiManager_1.UiManager.IsViewOpen("QuickRoleSelectView") || (ModelManager_1.ModelManager.PersonalModel.SetPersonalTipState(!1), this.BNe(), e = ModelManager_1.ModelManager.RoleModel.GetRoleList(), (e = new QuickRoleSelectView_1.QuickRoleSelectViewData(5, this._Vi, e)).OnWaitLoadingConfirm = this.OnWaitLoadingConfirmCallBack, e.OnRoleSelectFull = this.OnRoleSelectFull, e.OnBack = this.y5t, UiManager_1.UiManager.OpenView("PersonalQuickRoleSelectView", e))
+            UiManager_1.UiManager.IsViewOpen("QuickRoleSelectView") || (ModelManager_1.ModelManager.PersonalModel.SetPersonalTipState(!1), this.BNe(), e = ModelManager_1.ModelManager.RoleModel.GetRoleList(), (e = new QuickRoleSelectView_1.QuickRoleSelectViewData(5, this._Vi, e)).OnWaitLoadingConfirm = this.OnWaitLoadingConfirmCallBack, e.OnRoleSelectFull = this.OnRoleSelectFull, e.OnBack = this.y5t, e.ShowDetailButton = !1, UiManager_1.UiManager.OpenView("PersonalQuickRoleSelectView", e))
         }, this.OnWaitLoadingConfirmCallBack = async e => {
             if (await PersonalController_1.PersonalController.SendRoleShowListUpdateRequestAsync(e)) {
                 for (const i of this._Vi) e.includes(i) || i === this.nVi || this.FQc.ReleaseLevelSequenceActor(i);
@@ -113,7 +115,9 @@ class PersonalRootView extends UiViewBase_1.UiViewBase {
             [25, UE.UISprite],
             [26, UE.UIItem],
             [27, UE.UITexture],
-            [28, UE.UIItem]
+            [28, UE.UIItem],
+            [29, UE.UIButtonComponent],
+            [30, UE.UIItem]
         ], this.BtnBindInfo = [
             [0, this.jha],
             [2, this.OnClickDetailButton],
@@ -123,7 +127,8 @@ class PersonalRootView extends UiViewBase_1.UiViewBase {
             [14, this.OnClickRenameButton],
             [16, this.OnClickShowViewToggle],
             [17, this.OnClickPersonalCardButton],
-            [18, this.OnClickExchangePreviewRoleButton]
+            [18, this.OnClickExchangePreviewRoleButton],
+            [29, this.Wr0]
         ]
     }
     OnAddEventListener() {
@@ -142,7 +147,7 @@ class PersonalRootView extends UiViewBase_1.UiViewBase {
         await this.FQc.PreloadLevelSequenceList(e), this.gLt = new PlayerTitleItem_1.PlayerTitleItem, await this.gLt.CreateThenShowByActorAsync(this.GetItem(26).GetOwner())
     }
     OnStart() {
-        this.hVi = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(10), this.nFe), Platform_1.Platform.IsPs5Platform() && (this.GetButton(0)?.SetSelfInteractive(!1), this.GetSprite(24)?.SetUIActive(!1), this.GetSprite(25)?.SetUIActive(!1)), this.SVi(), this.yVi(), this.IVi(), this.CVi(), this.vVi(), this.pVi(), this.MVi(), this.RefreshCard(), this.RefreshPlayerTitle(), this.Nxa(), this.RefreshButtonState(), this.BNe(), this.GetExtendToggle(16).CanExecuteChange.Bind(this.OnCanShowToggleExecuteChange)
+        this.hVi = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(10), this.nFe), Info_1.Info.IsHomeConsolePlatform() && (this.GetButton(0)?.SetSelfInteractive(!1), this.GetSprite(24)?.SetUIActive(!1), this.GetSprite(25)?.SetUIActive(!1)), this.SVi(), this.yVi(), this.IVi(), this.CVi(), this.vVi(), this.pVi(), this.MVi(), this.RefreshCard(), this.RefreshPlayerTitle(), this.Or0(), this.RefreshButtonState(), this.BNe(), this.GetExtendToggle(16).CanExecuteChange.Bind(this.OnCanShowToggleExecuteChange)
     }
     OnHandleLoadScene() {
         this.gKt = CameraController_1.CameraController.Model.CurrentCameraActor, this.Qma = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("SceneCamera1"), 0), this.FQc.BindSceneSequenceCamera(this.Qma), this.Kma = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("personal"), 0), this.FQc.BindEmptySequenceCamera(this.Kma), this.Hha = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("UpdateInteractBP"), 0), this.Hha.SetTickableWhenPaused(!0), this.FQc.BindUpdateInteractBp(this.Hha)
@@ -209,9 +214,9 @@ class PersonalRootView extends UiViewBase_1.UiViewBase {
         var e = this.p5i.CurCardId;
         e && (e = BackgroundCardById_1.configBackgroundCardById.GetConfig(e)) && this.SetTextureByPath(e.FunctionViewCardPath, this.GetTexture(3))
     }
-    Nxa() {
+    Or0() {
         var e;
-        PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedShowThirdPartyId() ? (e = "" !== (this.p5i.IsOtherData ? this.p5i?.PsnUserId : ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId()), this.GetItem(21)?.SetUIActive(!0), this.GetTexture(27)?.SetUIActive(e), this.GetItem(28)?.SetUIActive(!e), e ? (e = this.p5i.IsOtherData ? this.p5i?.PsnOnlineId ?? "" : ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyOnlineId(), this.GetText(22)?.SetText(e)) : this.GetText(22)?.SetText("")) : (this.GetItem(21)?.SetUIActive(!1), this.GetTexture(27)?.SetUIActive(!1), this.GetItem(28)?.SetUIActive(!1))
+        ControllerHolder_1.ControllerHolder.KuroSdkController?.NeedShowThirdPartyId() ? (e = "" !== (this.p5i.IsOtherData ? this.p5i?.ThirdUserId : ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId()), this.GetItem(21)?.SetUIActive(!0), this.GetTexture(27)?.SetUIActive(e), this.GetItem(28)?.SetUIActive(!e), this.GetItem(30)?.SetUIActive(e), e ? (e = this.p5i.IsOtherData ? this.p5i?.ThirdOnlineId ?? "" : ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyOnlineId(), this.GetText(22)?.SetText(e), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyLogoTexturePath("36"), this.SetTextureByPath(e, this.GetTexture(27)), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyTextColor(0), this.GetText(22)?.SetColor(UE.Color.FromHex(e)), e = Info_1.Info.IsXboxPlatform(), this.GetButton(29)?.RootUIComp.SetUIActive(e)) : this.GetText(22)?.SetText("")) : (this.GetItem(30)?.SetUIActive(!1), this.GetItem(21)?.SetUIActive(!1), this.GetTexture(27)?.SetUIActive(!1), this.GetItem(28)?.SetUIActive(!1))
     }
     RefreshButtonState() {
         var e = !this.p5i.IsOtherData;

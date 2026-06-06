@@ -75,6 +75,14 @@ class CameraUtility {
             a = (this.cie.DeepCopy(Global_1.Global.CharacterCameraManager.GetCameraRotation()), CameraUtility.GetYawInGravity(this.cie));
         return MathUtils_1.MathUtils.WrapAngle(t - a)
     }
+    static GetPlayerAndCameraYawOffset() {
+        var t = ModelManager_1.ModelManager.CameraModel?.FightCamera?.LogicComponent;
+        if (!t?.Valid) return 0;
+        this.cie.DeepCopy(Global_1.Global.CharacterCameraManager.GetCameraRotation());
+        var a = CameraUtility.GetYawInGravity(this.cie),
+            e = MathUtils_1.MathUtils.WrapAngle(t.PlayerRotatorInGravity.Yaw - a);
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 104, "获得玩家朝向和相机朝向Yaw差值", ["差值", e], ["玩家朝向", t.PlayerRotatorInGravity.Yaw], ["相机朝向", a]), e
+    }
     static GetCameraDefaultFocusRotator() {
         var t, a = CommonParamById_1.configCommonParamById.GetFloatConfig("InitialCameraPitch"),
             e = ModelManager_1.ModelManager.CameraModel?.FightCamera?.LogicComponent;
@@ -195,6 +203,9 @@ class CameraUtility {
                 case 10:
                     if (this.o7_(r)) break;
                     return !1;
+                case 11:
+                    if (this.Crp(r)) break;
+                    return !1;
                 default:
                     return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 57, "未支持的相机 Modify ConditionType", ["ConditionType", r.ConditionType]), !1
             }
@@ -258,6 +269,11 @@ class CameraUtility {
         var e, r = this.GetCameraTargetEntityHandle(),
             i = this.GetCameraLockOnTargetEntityHandle();
         return r && i && (e = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent.CameraLocation, r = r.Entity.GetComponent(3).ActorLocationProxy, i.Entity.GetComponent(3).ActorLocationProxy.Subtraction(r, this.cz), e.Subtraction(r, this.gme), this.gme.CrossProduct(this.cz, this.cz), CameraUtility.GetVectorInGravity(this.cz, this.cz), this.cz.Z < 0) && (a = !0), t.Reverse ? !a : a
+    }
+    static Crp(t) {
+        let a = !1;
+        var e;
+        return this.GetCameraTargetEntityHandle() && (e = this.GetPlayerAndCameraYawOffset()) >= t.CharacterDeltaYawMin && e <= t.CharacterDeltaYawMax && (a = !0), t.Reverse ? !a : a
     }
     static CharacterMovementBaseIsMoving() {
         var t = ControllerHolder_1.ControllerHolder.CameraController.FightCamera?.LogicComponent?.Character?.BasedMovement?.MovementBase;

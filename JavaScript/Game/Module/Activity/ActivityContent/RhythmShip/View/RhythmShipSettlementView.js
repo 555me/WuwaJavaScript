@@ -14,14 +14,14 @@ const UE = require("ue"),
     RhythmShipDefine_1 = require("../RhythmShipDefine");
 class RhythmShipSettlementView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.itC = void 0, this.rtC = 1, this.gPC = 0, this.yq = 0, this.keC = 0, this.otC = () => {
+        super(...arguments), this.ciC = void 0, this.diC = 1, this.axC = 0, this.yq = 0, this.WtC = 0, this.miC = () => {
             ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.RestartInstanceDungeon()
-        }, this.ntC = () => {
+        }, this.fiC = () => {
             var e = {
-                OpenShowType: this.rtC,
-                PlanetId: this.gPC,
+                OpenShowType: this.diC,
+                PlanetId: this.axC,
                 LevelId: this.yq,
-                SubLevelId: this.keC
+                SubLevelId: this.WtC
             };
             UiManager_1.UiManager.OpenView("RhythmShipChoseLevelView", e), this.CloseMe()
         }
@@ -43,28 +43,28 @@ class RhythmShipSettlementView extends UiViewBase_1.UiViewBase {
             [12, UE.UIButtonComponent],
             [13, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
-            [12, this.otC],
-            [13, this.ntC]
+            [12, this.miC],
+            [13, this.fiC]
         ]
     }
     OnStart() {
-        this.itC = new GenericLayout_1.GenericLayout(this.GetGridLayout(7), () => new RhythmShipSettlementItem), this.Og()
+        this.ciC = new GenericLayout_1.GenericLayout(this.GetGridLayout(7), () => new RhythmShipSettlementItem), this.Og()
     }
     Og() {
         var e = this.OpenParam,
             i = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelById(e.SubLevelId);
         if (i) {
-            this.keC = e.SubLevelId;
+            this.WtC = e.SubLevelId;
             var t = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipLevelById(i.LevelId);
             if (t) {
-                this.yq = i.LevelId, this.gPC = t.Planet, this.rtC = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipPlanetById(t.Planet).Type, this.SetTextureByPath(t.DesTexture, this.GetTexture(0));
+                this.yq = i.LevelId, this.axC = t.Planet, this.diC = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipPlanetById(t.Planet).Type, this.SetTextureByPath(t.DesTexture, this.GetTexture(0));
                 var r, h, i = e.Payload.cJ_,
                     t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(RhythmShipDefine_1.rhythmShipLevelRatingBgTexture[i]),
                     t = (this.SetTextureByPath(t, this.GetTexture(4)), ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(RhythmShipDefine_1.rhythmShipLevelRatingSettlementTexture[i])),
-                    t = (this.SetTextureByPath(t, this.GetTexture(5)), this.GetItem(6).SetUIActive(i >= Protocol_1.Aki.Protocol.Zzg.Proto_S), this.GetText(1).SetText(e.Payload.SMs.toString()), this.GetText(9).SetText(e.Payload.jzg / 100 + "%"), this.GetText(10).SetText(e.Payload.Hzg.toString()), ModelManager_1.ModelManager.RhythmShipModel.GetSubLevelInfoMapBySubLevelId(e.SubLevelId)?.get(e.SubLevelId)?.cxf),
+                    t = (this.SetTextureByPath(t, this.GetTexture(5)), this.GetItem(6).SetUIActive(i >= Protocol_1.Aki.Protocol.leC.Proto_S), this.GetText(1).SetText(e.Payload.SMs.toString()), this.GetText(9).SetText(e.Payload.eeC / 100 + "%"), this.GetText(10).SetText(e.Payload.ZZg.toString()), ModelManager_1.ModelManager.RhythmShipModel.GetSubLevelInfoMapBySubLevelId(e.SubLevelId)?.get(e.SubLevelId)?.cxf),
                     s = (t ? this.GetText(11).SetText(t.toString()) : this.GetText(11).SetText("----"), this.GetItem(2).SetUIActive(e.Payload.SMs >= (t ?? 0)), []);
                 for ([r, h] of e.SettlementItemMap) s.push([r, h]);
-                this.itC?.RefreshByData(s)
+                this.ciC?.RefreshByData(s)
             }
         }
     }

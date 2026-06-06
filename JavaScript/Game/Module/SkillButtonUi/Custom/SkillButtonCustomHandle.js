@@ -104,9 +104,9 @@ class SkillButtonCustomHandleDotIndicator extends SkillButtonCustomHandleBase {
     }
     Refresh() {
         var t;
-        this.SkillButtonData && (!(this.TagIds.length < 2 || 0 !== this.RO && this.SkillButtonData.GetActionType() !== this.RO) ? (t = this.SkillButtonData.GameplayTagComponent, this.SkillButtonData.IsEnableDotIndicator = t?.HasTag(this.TagIds[0]) ?? !1, this.SkillButtonData.DotIndicatorCount = t?.GetTagCount(this.TagIds[1]) ?? 0, this.SkillButtonData.DotIndicatorIconPath = this.xst, this.CustomHdModifyMark = !0, this.CustomHdMarkFrom = 5) : this.ydp())
+        this.SkillButtonData && (!(this.TagIds.length < 2 || 0 !== this.RO && this.SkillButtonData.GetActionType() !== this.RO) ? (t = this.SkillButtonData.GameplayTagComponent, this.SkillButtonData.IsEnableDotIndicator = t?.HasTag(this.TagIds[0]) ?? !1, this.SkillButtonData.DotIndicatorCount = t?.GetTagCount(this.TagIds[1]) ?? 0, this.SkillButtonData.DotIndicatorIconPath = this.xst, this.CustomHdModifyMark = !0, this.CustomHdMarkFrom = 5) : this.kAp())
     }
-    ydp() {
+    kAp() {
         this.SkillButtonData && (this.SkillButtonData.IsEnableDotIndicator = !1, this.SkillButtonData.DotIndicatorCount = 0, this.SkillButtonData.DotIndicatorIconPath = void 0)
     }
     RefreshByTagChanged() {

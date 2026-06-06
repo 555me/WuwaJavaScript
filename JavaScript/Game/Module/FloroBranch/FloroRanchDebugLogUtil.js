@@ -25,6 +25,9 @@ class FloroRanchDebugLogUtil {
     static L9u(t) {
         return StringUtils_1.EMPTY_STRING
     }
+    static LogToyLevelUpActionInfo(t, e, o) {}
+    static LogStageTributeChangeActionInfo(t) {}
+    static LogSelfDefineValueActionInfo(t, e, o, i) {}
     static LogSacrificeActionInfo(t) {}
     static LogEntityChangeActionInfo(t, e, o) {}
     static A9u(t) {

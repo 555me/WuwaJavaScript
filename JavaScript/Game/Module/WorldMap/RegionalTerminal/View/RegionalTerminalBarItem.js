@@ -9,6 +9,7 @@ const UE = require("ue"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer"),
+    LogReportDefine_1 = require("../../../LogReport/LogReportDefine"),
     GenericScrollViewNew_1 = require("../../../Util/ScrollView/GenericScrollViewNew"),
     RegionalTerminalBarGameplayItem_1 = require("./RegionalTerminalBarGameplayItem");
 class RegionalTerminalBarItem extends UiPanelBase_1.UiPanelBase {
@@ -25,12 +26,13 @@ class RegionalTerminalBarItem extends UiPanelBase_1.UiPanelBase {
         }, this.uJm = () => {
             return new RegionalTerminalBarGameplayItem_1.RegionalTerminalBarGameplayItem
         }, this.cJm = () => {
-            this.U0n || (this.sJm = !0, ModelManager_1.ModelManager.RegionalTerminalModel.BarFoldState = this.sJm, this.SPe.StopSequenceByKey("Start", !0), this.U0n = !0, this.SPe.PlayOrReplaySequenceByName("Close"))
+            var e;
+            this.U0n || ((e = new LogReportDefine_1.AreaTerminalOpenLogEvent).i_type = 2, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e), this.sJm = !0, ModelManager_1.ModelManager.RegionalTerminalModel.BarFoldState = this.sJm, this.SPe.StopSequenceByKey("Start", !0), this.U0n = !0, this.SPe.PlayOrReplaySequenceByName("Close"))
         }, this.dJm = () => {
             var e;
-            this.aJm ? this.U0n || (this.sJm = !1, ModelManager_1.ModelManager.RegionalTerminalModel.BarFoldState = this.sJm, this._Oe(), this.SPe.StopSequenceByKey("Close", !0), this.U0n = !0, this.SPe.PlayOrReplaySequenceByName("Start"), 0 < (e = this.rJm.GetScrollItemList()).length && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(e[0].GetRootItem())) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Terminal_Area_UnlockTip")
+            this.aJm ? this.U0n || ((e = new LogReportDefine_1.AreaTerminalOpenLogEvent).i_type = 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e), this.sJm = !1, ModelManager_1.ModelManager.RegionalTerminalModel.BarFoldState = this.sJm, this._Oe(), this.SPe.StopSequenceByKey("Close", !0), this.U0n = !0, this.SPe.PlayOrReplaySequenceByName("Start"), 0 < (e = this.rJm.GetScrollItemList()).length && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(e[0].GetRootItem())) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Terminal_Area_UnlockTip")
         }, this.mJm = () => {
-            ControllerHolder_1.ControllerHolder.RegionalTerminalController.OpenTerminalOverviewView()
+            ControllerHolder_1.ControllerHolder.LogReportController.LogReport(new LogReportDefine_1.AreaTerminalOpenSettingsLogEvent), ControllerHolder_1.ControllerHolder.RegionalTerminalController.OpenTerminalOverviewView()
         }, this.SetWorldMapSelfShow = e => {
             this.ShowMode = e
         }, this.RefreshWorldMapSelfShow = e => {

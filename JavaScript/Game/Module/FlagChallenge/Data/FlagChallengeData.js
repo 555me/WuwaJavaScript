@@ -19,32 +19,32 @@ const Log_1 = require("../../../../Core/Common/Log"),
     FlagChallengeTaskData_1 = require("./FlagChallengeTaskData");
 class FlagChallengeData {
     constructor() {
-        this.qkt = [], this.dQa = [], this.uPd = new Map, this.PGd = void 0, this.IC = !1, this.nnC = 0, this.csC = new Set, this.dsC = [], this.rs_ = new Map, this.gCC = [], this.msC = new Map, this.fsC = new Map, this.gsC = new Map, this.Rq = new Map, this.CsC = new Map, this.wuC = new Map, this.PuC = void 0, this.lVl = (e, t) => e.CanReceiveReward() && !t.CanReceiveReward() ? -1 : !e.CanReceiveReward() && t.CanReceiveReward() ? 1 : !e.IsTaskReceived() && t.IsTaskReceived() ? -1 : e.IsTaskReceived() && !t.IsTaskReceived() ? 1 : e.Id - t.Id, this.vsC = (e, t) => e.Id - t.Id
+        this.qkt = [], this.dQa = [], this.uPd = new Map, this.PGd = void 0, this.IC = !1, this.fsC = 0, this.MaC = new Set, this.EaC = [], this.rs_ = new Map, this.FvC = [], this.IaC = new Map, this.TaC = new Map, this.RaC = new Map, this.Rq = new Map, this.LaC = new Map, this.ImC = new Map, this.TmC = void 0, this.lVl = (e, t) => e.CanReceiveReward() && !t.CanReceiveReward() ? -1 : !e.CanReceiveReward() && t.CanReceiveReward() ? 1 : !e.IsTaskReceived() && t.IsTaskReceived() ? -1 : e.IsTaskReceived() && !t.IsTaskReceived() ? 1 : e.Id - t.Id, this.waC = (e, t) => e.Id - t.Id
     }
     set ActivityId(e) {
-        this.nnC = e
+        this.fsC = e
     }
     get ActivityId() {
-        return this.nnC
+        return this.fsC
     }
     ParseActivityData(e) {
-        this.Fq(), this.ysC(e.nAu), this.SsC(e.B2g), this.MsC(e.k2g), this.EsC(e.q2g), this._WC()
+        this.Fq(), this.PaC(e.nAu), this.AaC(e.B2g), this.DaC(e.k2g), this.UaC(e.q2g), this.EJC()
     }
-    _WC() {
-        this.CsC.forEach(e => {
+    EJC() {
+        this.LaC.forEach(e => {
             e.sort((e, t) => e.StrongholdConfig.Index - t.StrongholdConfig.Index)
         })
     }
     Fq() {
-        this.IC || (this.IC = !0, this.IsC(), this.TJ1(), this.O$1(), this.TsC())
+        this.IC || (this.IC = !0, this.xaC(), this.TJ1(), this.O$1(), this.BaC())
     }
     GetMainViewSelectLevelId() {
-        return this.PuC
+        return this.TmC
     }
     SetMainViewSelectLevelId(e) {
-        this.PuC = e
+        this.TmC = e
     }
-    ysC(e) {
+    PaC(e) {
         e.forEach(e => {
             this.UpdateTaskData(e)
         })
@@ -86,7 +86,7 @@ class FlagChallengeData {
             if (!e.IsTaskReceived()) return !1;
         return !0
     }
-    SsC(e) {
+    AaC(e) {
         e.forEach(e => {
             this.UpdateLevelData(e)
         }), this.GetLevelDataList().forEach((e, t) => {
@@ -103,7 +103,7 @@ class FlagChallengeData {
     }
     GetLevelDataList(e) {
         e = e ? this.dQa.filter(e => !e.IsHidden()) : this.dQa;
-        return this.dQa.sort(this.vsC), e
+        return this.dQa.sort(this.waC), e
     }
     IsAllLevelPassWithoutHidden() {
         for (const e of this.GetLevelDataList())
@@ -120,21 +120,21 @@ class FlagChallengeData {
             var e = e.Id,
                 t = new FlagChallengeAreaData_1.FlagChallengeAreaData(e, this.ActivityId),
                 a = t.GetLevelId();
-            (this.gsC.get(a) ?? this.gsC.set(a, []).get(a)).push(t), this.Rq.set(e, t)
+            (this.RaC.get(a) ?? this.RaC.set(a, []).get(a)).push(t), this.Rq.set(e, t)
         })
     }
     GetAreaData(e) {
         return this.Rq.get(e)
     }
     GetLevelAreaDataList(e) {
-        return this.gsC.get(e) ?? []
+        return this.RaC.get(e) ?? []
     }
     IsAreaAllBossStrongholdPass(e) {
         for (const t of this.GetAreaStrongholdDataList(e))
             if (t.IsBossStronghold() && !t.IsPass) return !1;
         return !0
     }
-    MsC(e) {
+    DaC(e) {
         e.forEach(e => {
             var t = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetStrongholdConfig(e.s5n);
             this.UpdateStrongholdData(t.ChallengeLevelId, e)
@@ -142,20 +142,20 @@ class FlagChallengeData {
     }
     UpdateStrongholdData(e, t) {
         var a = t.s5n;
-        let i = this.fsC.get(a);
-        i || (i = new FlagChallengeStrongholdData_1.FlagChallengeStrongholdData(a), this.fsC.set(a, i), this.wuC.set(i.StrongholdConfig.MarkId, a), (this.msC.get(e) ?? this.msC.set(e, []).get(e)).push(i), a = i.StrongholdConfig.AreaId, (this.CsC.get(a) ?? this.CsC.set(a, []).get(a)).push(i)), i.Refresh(t)
+        let i = this.TaC.get(a);
+        i || (i = new FlagChallengeStrongholdData_1.FlagChallengeStrongholdData(a), this.TaC.set(a, i), this.ImC.set(i.StrongholdConfig.MarkId, a), (this.IaC.get(e) ?? this.IaC.set(e, []).get(e)).push(i), a = i.StrongholdConfig.AreaId, (this.LaC.get(a) ?? this.LaC.set(a, []).get(a)).push(i)), i.Refresh(t)
     }
     GetStrongholdData(e) {
-        return this.fsC.get(e)
+        return this.TaC.get(e)
     }
     GetLevelStrongholdDataList(e) {
-        return this.msC.get(e) ?? []
+        return this.IaC.get(e) ?? []
     }
     GetAreaStrongholdDataList(e) {
-        return this.CsC.get(e) ?? []
+        return this.LaC.get(e) ?? []
     }
     GetStrongholdDataByMarkId(e) {
-        e = this.wuC.get(e);
+        e = this.ImC.get(e);
         if (void 0 !== e) return this.GetStrongholdData(e)
     }
     GetEasierStrongholdId(t) {
@@ -167,19 +167,19 @@ class FlagChallengeData {
             return e
         }
     }
-    TsC() {
+    BaC() {
         this.PGd = {
             Level: 0,
             Exp: 0
         }
     }
-    EsC(e) {
+    UaC(e) {
         e && (this.PGd.Level = e.F2g, this.PGd.Exp = e.N2g)
     }
     UpdateRoleLevelData(e) {
         var t = this.PGd.Level,
             a = e.F2g;
-        this.PGd.Level = a, this.PGd.Exp = e.N2g, t !== a && (e = this.LBC(t, a)) && 0 < e.length && (this.SetBuffNewlyUnlocked(!0), e.forEach(e => {
+        this.PGd.Level = a, this.PGd.Exp = e.N2g, t !== a && (e = this.wGC(t, a)) && 0 < e.length && (this.SetBuffNewlyUnlocked(!0), e.forEach(e => {
             this.SetBuffNewlyUnlockedState(e, !0)
         }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeBuffNewlyUnlock, this.ActivityId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeBattleBuffNewlyUnlock))
     }
@@ -201,25 +201,25 @@ class FlagChallengeData {
     GetTotalLevelExp() {
         return this.PGd.Exp
     }
-    IsC() {
+    xaC() {
         var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FlagChallengeFormationRoleIds);
-        e && (this.csC = e)
+        e && (this.MaC = e)
     }
     SaveFormationInfo(e) {
-        this.csC = new Set(e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FlagChallengeFormationRoleIds, this.csC)
+        this.MaC = new Set(e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FlagChallengeFormationRoleIds, this.MaC)
     }
     GetFormationInfo() {
-        return this.csC
+        return this.MaC
     }
     TJ1() {
         (ConfigManager_1.ConfigManager.FlagChallengeConfig.GetRoleBuffConfigListByActivityId(this.ActivityId) ?? []).forEach(e => {
             var e = e.Id,
                 t = new FlagChallengeBuffData_1.FlagChallengeBuffData(e);
-            this.rs_.set(e, t), this.dsC.push(t)
-        }), this.dsC.sort((e, t) => e.Id - t.Id);
-        for (let e = 1; e < this.dsC.length; e++) {
-            var t = this.dsC[e],
-                a = this.dsC[e - 1];
+            this.rs_.set(e, t), this.EaC.push(t)
+        }), this.EaC.sort((e, t) => e.Id - t.Id);
+        for (let e = 1; e < this.EaC.length; e++) {
+            var t = this.EaC[e],
+                a = this.EaC[e - 1];
             t.SetStartLevel(a.GetEndLevel() + 1), t.SetIndex(e)
         }
     }
@@ -227,20 +227,20 @@ class FlagChallengeData {
         return this.rs_.get(e)
     }
     GetBuffDataList() {
-        return this.dsC
+        return this.EaC
     }
     GetBuffDataByLevel(t) {
-        var e = this.dsC.find(e => e.GetStartLevel() <= t && e.GetEndLevel() >= t);
-        return e || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 97, "通过等级未找到所在阶段Buff数据", ["等级", t]), this.dsC[this.dsC.length - 1])
+        var e = this.EaC.find(e => e.GetStartLevel() <= t && e.GetEndLevel() >= t);
+        return e || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 97, "通过等级未找到所在阶段Buff数据", ["等级", t]), this.EaC[this.EaC.length - 1])
     }
-    LBC(e, t) {
+    wGC(e, t) {
         var a = [];
-        for (const i of this.dsC) i.GetEndLevel() > e && i.GetEndLevel() <= t && a.push(i.Id);
+        for (const i of this.EaC) i.GetEndLevel() > e && i.GetEndLevel() <= t && a.push(i.Id);
         return a
     }
     CheckBuffStatusChange(e, t) {
         var a = this.GetBuffActiveTipsInfoListByLv(e, t);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 97, "buff状态更新提示 - 总士气等级变化", ["oldLevel", e], ["newLevel", t]), a.length <= 0 || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 97, "buff状态更新提示 - 列表更新", ["旧Buff状态列表", this.gCC], ["新增Buff状态列表", a]), this.gCC.push(...a), UiManager_1.UiManager.IsViewOpen("FlagChallengeBuffActiveTips")) || ControllerHolder_1.ControllerHolder.FlagChallengeController.OpenBuffActiveTipsView(this.ActivityId)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 97, "buff状态更新提示 - 总士气等级变化", ["oldLevel", e], ["newLevel", t]), a.length <= 0 || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 97, "buff状态更新提示 - 列表更新", ["旧Buff状态列表", this.FvC], ["新增Buff状态列表", a]), this.FvC.push(...a), UiManager_1.UiManager.IsViewOpen("FlagChallengeBuffActiveTips")) || ControllerHolder_1.ControllerHolder.FlagChallengeController.OpenBuffActiveTipsView(this.ActivityId)
     }
     GetBuffActiveTipsInfoListByLv(e, t) {
         if (t <= e) return [];
@@ -255,22 +255,22 @@ class FlagChallengeData {
             } return a
     }
     GetBuffActiveTipsList() {
-        return this.gCC
+        return this.FvC
     }
     ClearBuffActiveTipsList() {
-        this.gCC.length = 0
+        this.FvC.length = 0
     }
-    tfC() {
+    RpC() {
         return ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_FlagChallengeNewlyUnlockedLevelIds)
     }
     HasLevelNewlyUnlocked() {
-        return 0 < this.tfC().Size()
+        return 0 < this.RpC().Size()
     }
     IsLevelNewlyUnlocked(e) {
-        return this.tfC().Has(e)
+        return this.RpC().Has(e)
     }
     SetLevelNewlyUnlocked(e, t) {
-        var a = this.tfC();
+        var a = this.RpC();
         if (t) a.Add(e);
         else {
             if (!a.Has(e)) return;

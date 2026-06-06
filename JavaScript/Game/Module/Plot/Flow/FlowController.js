@@ -52,8 +52,8 @@ class FlowController extends ControllerWithAssistantBase_1.ControllerWithAssista
     static HasFlow(t, i, e) {
         return this.cYt(2).HasFlow(t, i, e)
     }
-    static BackgroundFlow(t, i = !0, e = !1) {
-        this.cYt(2).BackgroundActions(t, i, e)
+    static BackgroundFlow(t, i = !0, e = !1, s = !1) {
+        this.cYt(2).BackgroundActions(t, i, e, s)
     }
     static RunNextAction() {
         this.cYt(2).ExecuteNextAction()
@@ -122,6 +122,9 @@ class FlowController extends ControllerWithAssistantBase_1.ControllerWithAssista
     static EnableSkip(t) {
         this.cYt(2).EnableSkip(t)
     }
+    static IsSkipEnabled() {
+        return this.cYt(2).IsSkipEnabled()
+    }
     static CheckCanSkipTmp() {
         return this.cYt(2).CheckCanSkipTmp()
     }
@@ -152,6 +155,15 @@ class FlowController extends ControllerWithAssistantBase_1.ControllerWithAssista
     static GetFlowName() {
         return this.cYt(2).GetFlowName()
     }
+    static HasPendingShowTalkOrSequenceDataAction() {
+        return this.cYt(2).HasPendingShowTalkOrSequenceDataAction()
+    }
+    static CollectSeamlessFinalize(t) {
+        return this.cYt(2).CollectSeamlessFinalize(t)
+    }
+    static RunDeferredSeamlessFinalizeOnPlotEnd() {
+        this.cYt(2).RunDeferredSeamlessFinalizeOnPlotEnd()
+    }
     static StartFlowByRes(t) {}
     static StartFlow(t, i, e, s, r, o, n, a, c) {
         return this.cYt(3).StartFlow(t, i, e, s, r, o, n, void 0, void 0, a, c)
@@ -161,6 +173,9 @@ class FlowController extends ControllerWithAssistantBase_1.ControllerWithAssista
     }
     static StartFlowForCallback(t, i, e, s, r, o, n, a, c, l) {
         return this.cYt(3).StartFlow(t, i, e, r, o, n, a, void 0, void 0, c, l, s)
+    }
+    static StartFlowForTeleportTransition(t, i, e, s) {
+        this.cYt(3).StartFlow(t, i, e, void 0, void 0, !1, !1, void 0, void 0, !1, void 0, s, !0)
     }
     static StartPlotNetworkPending() {
         this.cYt(3).StartPlotNetworkPending()

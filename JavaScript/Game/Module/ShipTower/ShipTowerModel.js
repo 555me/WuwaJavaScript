@@ -309,7 +309,7 @@ class ShipTowerModel extends ModelBase_1.ModelBase {
         }), this.CA_()
     }
     SlashAndTowerInfoResponse(e) {
-        this.ls_(e, 18365, !1) || (this.es_.clear(), this.Zn_.length = 0, e?.BL_.forEach(e => {
+        this.ls_(e, 16849, !1) || (this.es_.clear(), this.Zn_.length = 0, e?.BL_.forEach(e => {
             this.as_(e.s5n)
         }), this.cA_ = this.Zn_[this.Zn_.length - 1]?.BelongToSeason ?? 1, this.l5_(), this.UG_ = MathUtils_1.MathUtils.LongToNumber(e.dG_), this.DG_ = !!e.fG_, this.BG_ = !!e.mG_, this.CheckOldSeasonBuffQualityList(), this._5_(this.CurSeason), e?.BL_.forEach(e => {
             this.GetStageDataById(e.s5n)?.ProtoNotifyInitData(e)
@@ -318,12 +318,12 @@ class ShipTowerModel extends ModelBase_1.ModelBase {
         }), this.Pac(e?.Mac ?? []), (ActivityControllerHolder_1.ActivityControllerHolder.ActivityShipTowerController?.Data)?.RedPointShowState && ModelManager_1.ModelManager.AdventureGuideModel?.ReportPeriodicActivityRedAppear(27))
     }
     SlashAndTowerScoreRewardResponse(e) {
-        this.ls_(e, 17214) || (e.cOl.forEach(e => {
+        this.ls_(e, 23571) || (e.cOl.forEach(e => {
             this.dA_.add(e)
         }), this.CA_(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerRewardReceive, this.mA_))
     }
     EndLessHistoryResponse(e) {
-        this.ls_(e, 21990) || (this.RecordList.length = 0, this.nq_(ShipTowerDefine_1.shipTowerTextKey.CurrentRecord, e.qL_), this.nq_(ShipTowerDefine_1.shipTowerTextKey.HistoryRecord, e.OL_))
+        this.ls_(e, 19548) || (this.RecordList.length = 0, this.nq_(ShipTowerDefine_1.shipTowerTextKey.CurrentRecord, e.qL_), this.nq_(ShipTowerDefine_1.shipTowerTextKey.HistoryRecord, e.OL_))
     }
     nq_(e, t) {
         if (t && 0 !== t?.s5n) {
@@ -347,7 +347,7 @@ class ShipTowerModel extends ModelBase_1.ModelBase {
                         TeamList: t.map((e, t) => ({
                             Id: e,
                             Count: r[t] ?? 0,
-                            SkillBranchId: i.TL_?.E8C?.[t] ?? 0
+                            SkillBranchId: i.TL_?.sjC?.[t] ?? 0
                         })),
                         BuffId: i.TL_?.AL_ ?? 0
                     };
@@ -358,16 +358,16 @@ class ShipTowerModel extends ModelBase_1.ModelBase {
         }
     }
     SlashAndTowerSaveRecordResponse(e, t) {
-        this.ls_(t, 19094) || (this.GetStageDataById(e)?.CoverChallenge(), this.CA_(), this.SetChallengeStageDataNull(), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.CoverChallenge), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerSureCoverChallenge, e))
+        this.ls_(t, 28508) || (this.GetStageDataById(e)?.CoverChallenge(), this.CA_(), this.SetChallengeStageDataNull(), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.CoverChallenge), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerSureCoverChallenge, e))
     }
     SlashAndTowerResetResponse(e, t) {
-        this.ls_(t, 21139) || (this.GetStageDataById(e)?.ResetStage(), this.CA_(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerSureResetStage, e), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.ResetStage))
+        this.ls_(t, 16258) || (this.GetStageDataById(e)?.ResetStage(), this.CA_(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerSureResetStage, e), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.ResetStage))
     }
     SlashAndTowerRecommendResponse(e, t) {
-        this.ls_(t, 16469) || this.GetStageDataById(e)?.ProtoUpdateTeamRecommendList(t)
+        this.ls_(t, 22559) || this.GetStageDataById(e)?.ProtoUpdateTeamRecommendList(t)
     }
     SlashAndTowerReviewResponse(e) {
-        this.ls_(e, 15587) || (this.ReviewList.length = 0, e?.CG_.forEach(e => {
+        this.ls_(e, 16655) || (this.ReviewList.length = 0, e?.CG_.forEach(e => {
             var t = e.gG_,
                 i = e.SMs;
             this.ReviewList.push({

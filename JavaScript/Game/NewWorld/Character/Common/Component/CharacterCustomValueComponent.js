@@ -124,19 +124,25 @@ let CharacterCustomValueComponent = CharacterCustomValueComponent_1 = class Char
                 for (let e = 0; e < t; e++) {
                     var i = a.FormulaList.Get(e);
                     let t = !0;
-                    if (!StringUtils_1.StringUtils.IsEmpty(i.Condition)) try {
+                    if (!StringUtils_1.StringUtils.IsEmpty(i.Condition)) {
                         var n = new ConditionFormula_1.Formula(i.Condition).SetBuiltinFunctions(CharacterCustomValueComponent_1.Q4_);
-                        t = n.Evaluate(Object.fromEntries(this.Yre.entries())), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]条件表达式计算结果", ["Key", r], ["表达式序号", e], ["Value", t])
-                    } catch (t) {
-                        Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "[自定义值]条件表达式计算出现异常", ["Key", r], ["表达式序号", e], ["表达式", i.Condition], ["Value", t instanceof Error ? t.message : t])
+                        try {
+                            t = n.Evaluate(Object.fromEntries(this.Yre.entries())), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]条件表达式计算结果", ["Key", r], ["表达式序号", e], ["Value", t])
+                        } catch (t) {
+                            Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "[自定义值]条件表达式计算出现异常", ["Key", r], ["表达式序号", e], ["表达式", i.Condition], ["Value", t instanceof Error ? t.message : t])
+                        } finally {
+                            n.Dispose()
+                        }
                     }
                     if (t) {
+                        n = new ConditionFormula_1.Formula(i.Value).SetBuiltinFunctions(CharacterCustomValueComponent_1.Q4_);
                         try {
-                            var u = new ConditionFormula_1.Formula(i.Value).SetBuiltinFunctions(CharacterCustomValueComponent_1.Q4_);
-                            if (void 0 === (o = u.Evaluate(Object.fromEntries(this.Yre.entries())))) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "[自定义值]取值失败", ["Key", r], ["Actor", this.Entity.GetComponent(1)?.Owner?.GetName()]));
+                            if (void 0 === (o = n.Evaluate(Object.fromEntries(this.Yre.entries())))) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "[自定义值]取值失败", ["Key", r], ["Actor", this.Entity.GetComponent(1)?.Owner?.GetName()]));
                             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]表达式计算结果", ["Key", r], ["表达式序号", e], ["Value", o]), this.Yre.set(r, o)
                         } catch (t) {
                             Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "[自定义值]表达式计算出现异常", ["Key", r], ["表达式序号", e], ["表达式", i.Value], ["Value", t instanceof Error ? t.message : t])
+                        } finally {
+                            n.Dispose()
                         }
                         if (!i.IsContinueFormula) break
                     }
@@ -152,45 +158,45 @@ let CharacterCustomValueComponent = CharacterCustomValueComponent_1 = class Char
                         e = this.Entity.GetComponent(45)?.SkillTarget;
                         if (!e?.Valid) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标不存在", ["Key", r], ["Actor", this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
                         var e = e.Entity.GetComponent(1).ActorLocationProxy,
-                            _ = this.Entity.GetComponent(1).ActorLocationProxy,
-                            l = Vector_1.Vector.Create();
-                        e.Subtraction(_, l), l.Normalize(), o = l, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标位置 计算结果", ["Key", r], ["Value", o])
+                            u = this.Entity.GetComponent(1).ActorLocationProxy,
+                            _ = Vector_1.Vector.Create();
+                        e.Subtraction(u, _), _.Normalize(), o = _, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标位置 计算结果", ["Key", r], ["Value", o])
                     } else if (5 === a.VecSource) {
                         e = this.Entity.GetComponent(45)?.SkillTarget;
                         if (!e?.Valid) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标不存在", ["Key", r], ["Actor", this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
-                        _ = e.Entity.GetComponent(1).ActorLocationProxy, l = this.Entity.GetComponent(1).ActorLocationProxy, e = Vector_1.Vector.Create();
-                        _.Subtraction(l, e), e.Z = 0, e.Normalize(), o = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标位置 计算结果", ["Key", r], ["Value", o])
+                        u = e.Entity.GetComponent(1).ActorLocationProxy, _ = this.Entity.GetComponent(1).ActorLocationProxy, e = Vector_1.Vector.Create();
+                        u.Subtraction(_, e), e.Z = 0, e.Normalize(), o = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标位置 计算结果", ["Key", r], ["Value", o])
                     } else if (6 === a.VecSource) {
-                        _ = this.Entity.GetComponent(1)?.ActorForwardProxy;
-                        _ && (o = Vector_1.Vector.Create(_), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Bullet", 20, "[自定义值]获取到参数值", ["key", r], ["value", o])
+                        u = this.Entity.GetComponent(1)?.ActorForwardProxy;
+                        u && (o = Vector_1.Vector.Create(u), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Bullet", 20, "[自定义值]获取到参数值", ["key", r], ["value", o])
                     } else if (7 === a.VecSource) {
-                        l = this.Entity.GetComponent(1)?.ActorRightProxy;
-                        l && (o = Vector_1.Vector.Create(l), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Bullet", 20, "[自定义值]获取到参数值", ["key", r], ["value", o])
+                        _ = this.Entity.GetComponent(1)?.ActorRightProxy;
+                        _ && (o = Vector_1.Vector.Create(_), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Bullet", 20, "[自定义值]获取到参数值", ["key", r], ["value", o])
                     } else if (8 === a.VecSource) {
                         e = this.Entity.GetComponent(1)?.ActorUpProxy;
                         e && (o = Vector_1.Vector.Create(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Bullet", 20, "[自定义值]获取到参数值", ["key", r], ["value", o])
                     } else if (9 === a.VecSource) {
-                        _ = this.Entity.GetComponent(45)?.SkillTarget;
-                        if (!_?.Valid) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标不存在", ["Key", r], ["Actor", this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
-                        l = _.Entity.GetComponent(1)?.ActorForwardProxy;
-                        l && (o = Vector_1.Vector.Create(l), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Bullet", 20, "[自定义值]获取到参数值", ["key", r], ["value", o])
+                        u = this.Entity.GetComponent(45)?.SkillTarget;
+                        if (!u?.Valid) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标不存在", ["Key", r], ["Actor", this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
+                        _ = u.Entity.GetComponent(1)?.ActorForwardProxy;
+                        _ && (o = Vector_1.Vector.Create(_), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Bullet", 20, "[自定义值]获取到参数值", ["key", r], ["value", o])
                     } else if (10 === a.VecSource) {
                         e = this.Entity.GetComponent(45)?.SkillTarget;
                         if (!e?.Valid) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标不存在", ["Key", r], ["Actor", this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
-                        _ = e.Entity.GetComponent(1)?.ActorRightProxy;
-                        _ && (o = Vector_1.Vector.Create(_), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Bullet", 20, "[自定义值]获取到参数值", ["key", r], ["value", o])
+                        u = e.Entity.GetComponent(1)?.ActorRightProxy;
+                        u && (o = Vector_1.Vector.Create(u), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Bullet", 20, "[自定义值]获取到参数值", ["key", r], ["value", o])
                     } else if (11 === a.VecSource) {
-                        l = this.Entity.GetComponent(45)?.SkillTarget;
-                        if (!l?.Valid) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标不存在", ["Key", r], ["Actor", this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
-                        e = l.Entity.GetComponent(1)?.ActorUpProxy;
+                        _ = this.Entity.GetComponent(45)?.SkillTarget;
+                        if (!_?.Valid) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标不存在", ["Key", r], ["Actor", this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
+                        e = _.Entity.GetComponent(1)?.ActorUpProxy;
                         e && (o = Vector_1.Vector.Create(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Bullet", 20, "[自定义值]获取到参数值", ["key", r], ["value", o])
                     }
                 } else if (2 === a.ReturnType)
                     if (3 === a.RotSource) o = Rotator_1.Rotator.Create(this.Entity.GetComponent(1)?.ActorRotationProxy), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]使用者朝向 计算结果", ["Key", r], ["Value", o]);
                     else if (2 === a.RotSource) {
-                    _ = this.Entity.GetComponent(45)?.SkillTarget;
-                    if (!_?.Valid) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标不存在", ["Key", r], ["Actor", this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
-                    o = Rotator_1.Rotator.Create(_.Entity.GetComponent(1)?.ActorRotationProxy), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标朝向 计算结果", ["Key", r], ["Value", o])
+                    u = this.Entity.GetComponent(45)?.SkillTarget;
+                    if (!u?.Valid) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标不存在", ["Key", r], ["Actor", this.Entity.GetComponent(1)?.Owner?.GetName()]), void this.Yre.set(r, void 0);
+                    o = Rotator_1.Rotator.Create(u.Entity.GetComponent(1)?.ActorRotationProxy), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[自定义值]技能目标朝向 计算结果", ["Key", r], ["Value", o])
                 }
                 o ? this.Yre.set(r, o) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "[自定义值]取值失败", ["Key", r], ["Actor", this.Entity.GetComponent(1)?.Owner?.GetName()])
             }

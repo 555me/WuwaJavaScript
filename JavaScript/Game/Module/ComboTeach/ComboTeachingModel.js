@@ -18,7 +18,7 @@ const Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     ComboTeachingDefine_1 = require("./ComboTeachingDefine");
 class ComboTeachingModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.AIt = 0, this.PIt = 0, this.xIt = !1, this.wIt = !1, this.nV1 = 0, this.bIt = 0, this.qIt = [], this.GIt = [], this.NIt = 0, this.OIt = !1, this.kIt = !1, this.FIt = 0
+        super(...arguments), this.AIt = 0, this.PIt = 0, this.xIt = !1, this.wIt = !1, this.nV1 = 0, this.bIt = 0, this.qIt = [], this.GIt = [], this.NIt = 0, this.OIt = !1, this.kIt = !1, this.FIt = 0, this.f10 = !1
     }
     get BeforeJumpTime() {
         return this.FIt
@@ -85,6 +85,13 @@ class ComboTeachingModel extends ModelBase_1.ModelBase {
     }
     get CurrentNodeIndex() {
         return this.nV1
+    }
+    get InitStart() {
+        var e = this.f10;
+        return this.f10 = !1, e
+    }
+    set InitStart(e) {
+        this.f10 = e
     }
     RefreshComboList(e) {
         this.CurrentNodeIndex = 0;

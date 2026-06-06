@@ -7,7 +7,7 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../../../../Ui/Base/UiPanelBase");
 class PinballRoleBdItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.qOC = 0
+        super(...arguments), this.t5C = 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -16,10 +16,10 @@ class PinballRoleBdItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     RefreshByBdId(e) {
-        this.qOC = e, this.bl()
+        this.t5C = e, this.bl()
     }
     bl() {
-        var e = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleBdConfigById(this.qOC);
+        var e = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleBdConfigById(this.t5C);
         e && (this.GetSprite(0).SetColor(UE.Color.FromHex(e.BgColor)), this.SetTextureByPath(e.Icon, this.GetTexture(1)))
     }
 }

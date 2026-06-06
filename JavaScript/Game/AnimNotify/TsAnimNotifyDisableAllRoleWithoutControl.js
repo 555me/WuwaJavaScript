@@ -2,14 +2,16 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 });
-const UE = require("ue"),
+const TsAnimNotifyBase_1 = require("./TsAnimNotifyBase"),
     TsBaseCharacter_1 = require("../Character/TsBaseCharacter"),
     ControllerHolder_1 = require("../Manager/ControllerHolder");
-class TsAnimNotifyDisableAllRoleWithoutControl extends UE.KuroAnimNotify {
+class TsAnimNotifyDisableAllRoleWithoutControl extends TsAnimNotifyBase_1.default {
     constructor() {
         super(...arguments), this.是否播放特效 = !1
     }
-    Constructor() {}
+    Constructor() {
+        super.Constructor()
+    }
     K2_Notify(e, r) {
         var e = e.GetOwner();
         return e instanceof TsBaseCharacter_1.default && !(!(e = e.CharacterActorComponent)?.Valid || !e.IsAutonomousProxy || (ControllerHolder_1.ControllerHolder.SceneTeamController.DisableAllRoleWithoutControl(void 0, void 0, this.是否播放特效), 0))

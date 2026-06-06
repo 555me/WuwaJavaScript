@@ -87,7 +87,7 @@ let CharacterHoldingHandsComponent = CharacterHoldingHandsComponent_1 = class Ch
             t === this.Entity.Id && listenSkillIds.has(i) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 82, "[CharacterHoldingHandsComponent.OnSillEndByInterrupt]", ["entityId", t], ["skillId", i]), this.CanSkillInterrupt) && this.ReleaseAllHands("邀请技能被打断")
         }, this.OnStateInherit = (t, i) => {
             if (t?.Valid && !i) {
-                var s = t.GetComponent(329);
+                var s = t.GetComponent(330);
                 if (s)
                     for (const r of this.zKu) {
                         var e = r[0],
@@ -119,7 +119,7 @@ let CharacterHoldingHandsComponent = CharacterHoldingHandsComponent_1 = class Ch
     }
     OnActivate() {
         var t, i = this.oRe?.MainAnimInstance;
-        UE.KuroStaticLibrary.IsObjectClassByName(i, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLENPC) || UE.KuroStaticLibrary.IsObjectClassByName(i, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) ? this.EIe?.HoldHandTargetEntityId && !this.EIe?.HoldHandIsFollow && (i = this.EIe.GetCreatureDataId().toString() + this.EIe?.HoldHandTargetEntityId.toString(), t = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.EIe?.HoldHandTargetEntityId))?.Entity?.GetComponent(329)) && (HoldingHandsController_1.HoldingHandsController.AddBinding(i, this, t, this.EIe.HoldHandType).NoLerpNextUpdate = !0) : this.Disable("[CharacterHoldingHandsComponent.OnActivate]")
+        UE.KuroStaticLibrary.IsObjectClassByName(i, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLENPC) || UE.KuroStaticLibrary.IsObjectClassByName(i, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) ? this.EIe?.HoldHandTargetEntityId && !this.EIe?.HoldHandIsFollow && (i = this.EIe.GetCreatureDataId().toString() + this.EIe?.HoldHandTargetEntityId.toString(), t = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.EIe?.HoldHandTargetEntityId))?.Entity?.GetComponent(330)) && (HoldingHandsController_1.HoldingHandsController.AddBinding(i, this, t, this.EIe.HoldHandType).NoLerpNextUpdate = !0) : this.Disable("[CharacterHoldingHandsComponent.OnActivate]")
     }
     OnEnd() {
         return this.ReleaseAllHands("实体销毁", !0, !1), this.TryRemoveEvents(), !0
@@ -238,18 +238,18 @@ let CharacterHoldingHandsComponent = CharacterHoldingHandsComponent_1 = class Ch
             Loop: !1,
             Callback: t => {
                 var i, s;
-                1 === t ? (e.MoveComp.StopMoveNew(), t = n.ActorComp.ActorLocationProxy, i = e.ActorComp.ActorLocationProxy, s = e.fz, t.Subtraction(i, s), s.Normalize(), s.Multiply(-1, h), n.X5u(h, 0), e.X5u(s, 10, () => {
+                1 === t ? (e.MoveComp.StopMoveNew("CharacterHoldingHandsComponent.StartInvitation"), t = n.ActorComp.ActorLocationProxy, i = e.ActorComp.ActorLocationProxy, s = e.fz, t.Subtraction(i, s), s.Normalize(), s.Multiply(-1, h), n.X5u(h, 0), e.X5u(s, 10, () => {
                     e.cBe?.BeginSkill(SKILL_ID_INVITATION_START, {
                         Reason: "开始牵手邀约"
                     })
-                })) : (e.MoveComp.StopMoveNew(), e.ReleaseAllHands("邀请时Leader移动失败"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 82, "[CharacterHoldingHandsComponent] Leader无法走到邀请点，退出牵手", ["leader", e.Entity.Id]))
+                })) : (e.MoveComp.StopMoveNew("CharacterHoldingHandsComponent.StartInvitation"), e.ReleaseAllHands("邀请时Leader移动失败"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 82, "[CharacterHoldingHandsComponent] Leader无法走到邀请点，退出牵手", ["leader", e.Entity.Id]))
             },
             TurnSpeed: e.Params.InvitationTurnSpeed,
             ReturnTimeoutFailed: 2,
             ReturnFalseWhenNavigationFailed: !1,
             Distance: e.Params.InvitationDistanceTolerance
         };
-        e.cBe && e.cBe.StopAllSkills("牵手邀请"), e.MoveComp.MoveAlongPath(i), e.Qpd(!0, 2)
+        e.cBe && e.cBe.StopAllSkills("牵手邀请"), e.MoveComp.MoveAlongPath(i, "CharacterHoldingHandsComponent.StartInvitation"), e.Qpd(!0, 2)
     }
     FollowerAccept() {
         for (const i of this.zKu.values()) {
@@ -287,13 +287,13 @@ let CharacterHoldingHandsComponent = CharacterHoldingHandsComponent_1 = class Ch
                         DebugMode: !0,
                         Loop: !1,
                         Callback: t => {
-                            1 !== t && (h.MoveComp.StopMoveNew(), h.ReleaseAllHands("邀请时Follower移动失败"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 82, "[CharacterHoldingHandsComponent] Follower无法走到结束邀请点，退出牵手", ["follower", h.Entity.Id])
+                            1 !== t && (h.MoveComp.StopMoveNew("CharacterHoldingHandsComponent.FollowerAccept"), h.ReleaseAllHands("邀请时Follower移动失败"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 82, "[CharacterHoldingHandsComponent] Follower无法走到结束邀请点，退出牵手", ["follower", h.Entity.Id])
                         },
                         ReturnTimeoutFailed: 2,
                         ReturnFalseWhenNavigationFailed: !1,
                         Distance: i.Params.InvitationEndDistanceTolerance
                     };
-                h.MoveComp.MoveAlongPath(s);
+                h.MoveComp.MoveAlongPath(s, "CharacterHoldingHandsComponent.FollowerAccept");
                 break
             }
         }
@@ -457,5 +457,5 @@ let CharacterHoldingHandsComponent = CharacterHoldingHandsComponent_1 = class Ch
         }
     }
 };
-CharacterHoldingHandsComponent.k2u = void 0, CharacterHoldingHandsComponent = CharacterHoldingHandsComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(329)], CharacterHoldingHandsComponent), exports.CharacterHoldingHandsComponent = CharacterHoldingHandsComponent;
+CharacterHoldingHandsComponent.k2u = void 0, CharacterHoldingHandsComponent = CharacterHoldingHandsComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(330)], CharacterHoldingHandsComponent), exports.CharacterHoldingHandsComponent = CharacterHoldingHandsComponent;
 //# sourceMappingURL=CharacterHoldingHandsComponent.js.map

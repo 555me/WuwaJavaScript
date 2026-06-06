@@ -30,7 +30,7 @@ class AnimalMoveToController {
         this.rKo = !0
     }
     Finish() {
-        this.tu !== CharacterUnifiedStateTypes_1.ECharMoveState.NormalSwim || this.ZWo || (this.Hte?.ClearInput(), this.Gce.CharacterMovement.MaxAcceleration = MathUtils_1.MathUtils.MaxFloat), this.IC = !1
+        this.tu !== CharacterUnifiedStateTypes_1.ECharMoveState.NormalSwim || this.ZWo || (this.Hte?.ClearInput(), this.Gce.CharacterMovement.MaxAcceleration = this.aKo, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Animal", 57, "AnimalMoveToController Finish", ["this.MaxAccelerationConfigCache", this.aKo])), this.IC = !1
     }
     hKo(t) {
         this.Hte.SetInputDirect(t);

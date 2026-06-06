@@ -21,7 +21,7 @@ const AudioDefine_1 = require("../../../../../Core/Audio/AudioDefine"),
     PawnTimeScaleComponent_1 = require("../../../Pawn/Component/PawnTimeScaleComponent");
 let CharacterTimeScaleComponent = class CharacterTimeScaleComponent extends PawnTimeScaleComponent_1.PawnTimeScaleComponent {
     constructor() {
-        super(...arguments), this.LastAkTimeScale = 1, this.LastAkCompTimeScale = 1, this.gKr = 1, this.TimeStopEntitySet = new Set, this.J81 = !1, this.Ix1 = -1
+        super(...arguments), this.LastAkTimeScale = 1, this.LastAkCompTimeScale = 1, this.gKr = 1, this.TimeStopEntitySet = new Set, this.J81 = !1
     }
     OnStart() {
         return !!super.OnStart() && (this.J81 = ControllerHolder_1.ControllerHolder.EffectAudioController.CheckInSpecialInstanceDungeon(), !0)
@@ -53,7 +53,7 @@ let CharacterTimeScaleComponent = class CharacterTimeScaleComponent extends Pawn
             this.TimeScaleMap.delete(o.Id), this.TimeScaleList.Pop()
         }
         var s, n = this.Entity.GetComponent(17),
-            n = (!this.ActorComp || this.ActorComp.IsMoveAutonomousProxy || n && n.IsDead() || (t = this.gKr, r = this.gKr), 0 <= this.Ix1 && (t = this.Ix1, r = this.Ix1), this.FreezeTimeScaleInternal = t, this.GetTopForeverTimeScale()),
+            n = (!this.ActorComp || this.ActorComp.IsMoveAutonomousProxy || n && n.IsDead() || (t = this.gKr, r = this.gKr), this.FreezeTimeScaleInternal = t, this.GetTopForeverTimeScale()),
             n = (t *= n, r * this.Entity.TimeDilation * ModelManager_1.ModelManager.CharacterModel.SelfCenteredTimeDilation * n);
         n !== this.LastAkTimeScale && (s = this.ActorComp?.Owner) && (this.J81 || AudioSystem_1.AudioSystem.SetRtpcValue("entity_time_scale_combat", n, {
             Actor: s
@@ -61,12 +61,6 @@ let CharacterTimeScaleComponent = class CharacterTimeScaleComponent extends Pawn
     }
     SetMoveSyncTimeScale(e) {
         this.gKr = e
-    }
-    SetForceTimeScale(e, t = !1) {
-        this.Ix1 = e, t && this.OnTick(0)
-    }
-    RemoveForceTimeScale(e = !1) {
-        this.Ix1 = -1, e && this.OnTick(0)
     }
     SetTimeScale(e, t, i, r, o, s, n = !1) {
         var a = this.Entity.GetComponent(187)?.BuffEffectManager?.FilterFirstById(85);

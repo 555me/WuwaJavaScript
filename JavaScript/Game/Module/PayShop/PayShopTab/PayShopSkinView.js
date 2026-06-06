@@ -4,6 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.PayShopSkinView = void 0;
 const UE = require("ue"),
     Log_1 = require("../../../../Core/Common/Log"),
+    EventDefine_1 = require("../../../Common/Event/EventDefine"),
+    EventSystem_1 = require("../../../Common/Event/EventSystem"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiTabViewBase_1 = require("../../../Ui/Base/UiTabViewBase"),
@@ -22,7 +24,11 @@ class PayShopSkinView extends UiTabViewBase_1.UiTabViewBase {
                 t = PayShopDefine_1.skinTabView[i],
                 e = this.TabGroup.GetTabItemByIndex(e),
                 t = (this.TabViewComponent.ToggleCallBack(i, t, e, this._3i), new LogReportDefine_1.OnClickPayShopTabLogEvent);
-            t.i_shop_id = this._3i, t.i_tab_id = i, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t)
+            t.i_shop_id = this._3i, t.i_tab_id = i, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t), this.NNp()
+        }, this.NNp = () => {
+            var e = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabDataByPayShopIdAndTabId(this._3i, this.CurrentSelectTabId)?.MoneyList ?? [],
+                e = 0 < e.length ? e : ModelManager_1.ModelManager.PayShopModel.GetPayShopInfoMoney(this._3i);
+            0 < e.length && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TryRefreshRootShopMoney, e)
         }
     }
     OnRegisterComponent() {
@@ -80,7 +86,7 @@ class PayShopSkinView extends UiTabViewBase_1.UiTabViewBase {
     }
     QMg() {
         var e = ModelManager_1.ModelManager.PayShopModel.GetPayShopTableList(6);
-        this.KMg(), this.TabList = e.filter(e => 3 !== e || 0 < ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(6, e).length);
+        this.KMg(), this.TabList = e.filter(e => 0 < ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(6, e).length);
         let i = 0;
         if (this.ExtraParams && this.x4e) {
             var t = this.ExtraParams;

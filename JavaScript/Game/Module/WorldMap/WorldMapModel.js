@@ -30,20 +30,12 @@ class WorldMapModel extends ModelBase_1.ModelBase {
     constructor() {
         super(...arguments), this.LevelEventDisableFlag = !1, this.CustomMarkSize = 0, this.MapScale = -0, this.MapScaleMin = -0, this.MapScaleMax = -0, this.zNl = !0, this.JNl = !0, this.p_d = 1, this.CurrentFocalMarkType = 0, this.CurrentFocalMarkId = 0, this.WorldMapId = void 0, this.WorldMapCurrentMultiMapId = void 0, this.LastBigSceneMiniMapInfo = void 0, this.IsBattleViewOpen = !1, this.WorldMapAxisInteractValidation = new WorldMapAxisInteractValidation_1.WorldMapAxisInteractValidation, this.NDl = new Map, this.FDl = new Map, this.sGl = 0, this.MapRangeInfo = void 0, this.NavigateMarkShowRangeInfo = void 0, this.EnableInstanceDungeonFilterMark = !1, this.jlc = new TrimLru_1.TrimLru(3e3), this.Ofc = void 0, this.PendingOpenWorldMapQuestId = void 0, this.HideQuickTransferConfirmBox = !1, this.LastWorldMapPointerWorldPosition = void 0, this.N61 = void 0, this.tMd = [], this.WorldExtraUiCount = 0, this.p3o = void 0, this.GEr = Info_1.Info.IsPlayInEditor, this.iMd = (e, t) => {
             var r = e.LeftTime,
-                a = t.LeftTime;
-            const i = CommonParamById_1.configCommonParamById.GetIntConfig("MapPeriodicActivityTime");
-            var o = (e, t, r) => 0 < e && e <= i && t ? 1 : 0 < e && e <= i && !r ? 2 : t ? 3 : r ? 5 : 4,
+                i = t.LeftTime;
+            const a = CommonParamById_1.configCommonParamById.GetIntConfig("MapPeriodicActivityTime");
+            var o = (e, t, r) => 0 < e && e <= a && t ? 1 : 0 < e && e <= a && !r ? 2 : t ? 3 : r ? 5 : 4,
                 e = o(r, e.RedPoint, e.IsFinish),
-                o = o(a, t.RedPoint, t.IsFinish);
-            return e !== o ? e - o : r - a
-        }, this.zSd = () => {
-            var e = ConfigManager_1.ConfigManager.MapConfig.GetMapPeriodicActivityConfig(1),
-                t = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityDataNew;
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate, {
-                MarkId: t?.GetCycleConfig()?.MapMark ?? 0,
-                MarkType: ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e.MarkId).ObjectType,
-                Focal: !0
-            })
+                o = o(i, t.RedPoint, t.IsFinish);
+            return e !== o ? e - o : r - i
         }, this.ZSd = () => {
             var e = ConfigManager_1.ConfigManager.MapConfig.GetMapPeriodicActivityConfig(2);
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate, {
@@ -58,7 +50,7 @@ class WorldMapModel extends ModelBase_1.ModelBase {
                 MarkType: ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e.MarkId).ObjectType,
                 Focal: !0
             })
-        }, this.RcC = () => {
+        }, this.XfC = () => {
             var e = ConfigManager_1.ConfigManager.MapConfig.GetMapPeriodicActivityConfig(4);
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate, {
                 MarkId: e.MarkId,
@@ -95,9 +87,9 @@ class WorldMapModel extends ModelBase_1.ModelBase {
     }
     GetEntityPosition(e, t) {
         var r = t + "_" + e;
-        let a = this.jlc.Get(r);
-        var i = Vector_1.Vector.Create();
-        return a ? i.FromUeVector(a) : (t = ConfigManager_1.ConfigManager.MapConfig.GetEntityConfigByMapIdAndEntityId(t, e)?.Transform[0], a = t ? Vector_1.Vector.Create(t.X, t.Y, t.Z) : Vector_1.Vector.Create(0, 0, 0), this.jlc.Put(r, a), i.FromUeVector(a)), i
+        let i = this.jlc.Get(r);
+        var a = Vector_1.Vector.Create();
+        return i ? a.FromUeVector(i) : (t = ConfigManager_1.ConfigManager.MapConfig.GetEntityConfigByMapIdAndEntityId(t, e)?.Transform[0], i = t ? Vector_1.Vector.Create(t.X, t.Y, t.Z) : Vector_1.Vector.Create(0, 0, 0), this.jlc.Put(r, i), a.FromUeVector(i)), a
     }
     GetEntityAreaId(e, t) {
         return ModelManager_1.ModelManager.CreatureModel.GetEntityData(e, t)?.AreaId ?? 0
@@ -225,37 +217,19 @@ class WorldMapModel extends ModelBase_1.ModelBase {
     }
     UpdateActivityListItemData(e = !0) {
         var t = [],
-            r = this.rMd(),
-            r = (r && t.push(r), this.oMd()),
+            r = this.oMd(),
             r = (r && t.push(r), this.nMd()),
-            r = (r && t.push(r), this.TcC());
+            r = (r && t.push(r), this.QfC());
         if (r && t.push(r), e) t.sort(this.iMd);
         else {
-            const a = new Map;
+            const i = new Map;
             this.tMd.forEach((e, t) => {
-                a.set(e.Id, t)
+                i.set(e.Id, t)
             }), t.sort((e, t) => {
-                return (a.get(e.Id) ?? Number.MAX_SAFE_INTEGER) - (a.get(t.Id) ?? Number.MAX_SAFE_INTEGER)
+                return (i.get(e.Id) ?? Number.MAX_SAFE_INTEGER) - (i.get(t.Id) ?? Number.MAX_SAFE_INTEGER)
             })
         }
         this.tMd.length = 0, this.tMd.push(...t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapActivityListDataUpdate)
-    }
-    rMd() {
-        const t = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityDataNew;
-        var e, r;
-        if (t && t.IsUnLock()) return e = t.Score ?? 0, r = t.GetCycleConfig()?.MaxScore ?? 0, {
-            Id: 1,
-            LeftTimeText: t.GetCycleCountDownData().CountDownText ?? "",
-            LeftTime: t.GetCycleRemainTime() ?? 0,
-            CurrentNum: e,
-            TotalNum: r,
-            IsFinish: t.IsScoreRewardAllReceive(),
-            RedPoint: t.HasNewCycle(),
-            OnClickCb: this.zSd,
-            OnLeftTimeRefreshCb: e => {
-                e.LeftTime = t.GetCycleRemainTime() ?? 0, e.LeftTimeText = t.GetCycleCountDownData().CountDownText ?? ""
-            }
-        }
     }
     oMd() {
         if (ModelManager_1.ModelManager.FunctionModel.IsOpen(10055) && !(ModelManager_1.ModelManager.TowerModel.CurrentSeason < 0)) {
@@ -263,16 +237,16 @@ class WorldMapModel extends ModelBase_1.ModelBase {
             var e = MathUtils_1.MathUtils.LongToNumber(n.TowerEndTime) - TimeUtil_1.TimeUtil.GetServerTime(),
                 t = n.GetSeasonCountDownData(),
                 r = n.GetDifficultyMaxStars(TowerData_1.VARIATION_RISK_DIFFICULTY),
-                a = n.GetDifficultyAllStars(TowerData_1.VARIATION_RISK_DIFFICULTY),
-                i = n.GetDifficultyRewardProgress(TowerData_1.VARIATION_RISK_DIFFICULTY),
+                i = n.GetDifficultyAllStars(TowerData_1.VARIATION_RISK_DIFFICULTY),
+                a = n.GetDifficultyRewardProgress(TowerData_1.VARIATION_RISK_DIFFICULTY),
                 o = ModelManager_1.ModelManager.TowerModel.GetLoopTowerIsClickSeason();
             return {
                 Id: 2,
                 LeftTime: 0 < e ? e : 0,
                 LeftTimeText: t.CountDownText ?? "",
                 CurrentNum: r,
-                TotalNum: a,
-                IsFinish: 1 === i,
+                TotalNum: i,
+                IsFinish: 1 === a,
                 RedPoint: o < n.CurrentSeason,
                 OnClickCb: this.ZSd,
                 OnLeftTimeRefreshCb: e => {
@@ -285,24 +259,24 @@ class WorldMapModel extends ModelBase_1.ModelBase {
     nMd() {
         var e = ActivityControllerHolder_1.ActivityControllerHolder.ActivityShipTowerController?.Data;
         if (e && e.IsUnLock()) {
-            const a = ModelManager_1.ModelManager.ShipTowerModel;
-            var [t, r] = a.GetEndlessRewardProgressNumData();
+            const i = ModelManager_1.ModelManager.ShipTowerModel;
+            var [t, r] = i.GetEndlessRewardProgressNumData();
             return {
                 Id: 3,
-                LeftTimeText: a.GetSeasonCountDownData().CountDownText ?? "",
-                LeftTime: a.GetRemainTime(),
+                LeftTimeText: i.GetSeasonCountDownData().CountDownText ?? "",
+                LeftTime: i.GetRemainTime(),
                 CurrentNum: t,
                 TotalNum: r,
                 IsFinish: t === r && 0 !== t,
                 RedPoint: e.HasNewCycle(),
                 OnClickCb: this.eMd,
                 OnLeftTimeRefreshCb: e => {
-                    e.LeftTime = a.GetRemainTime(), e.LeftTimeText = a.GetSeasonCountDownData().CountDownText ?? ""
+                    e.LeftTime = i.GetRemainTime(), e.LeftTimeText = i.GetSeasonCountDownData().CountDownText ?? ""
                 }
             }
         }
     }
-    TcC() {
+    QfC() {
         const t = ModelManager_1.ModelManager.WheelTowerModel.ActivityData;
         if (t && t.IsUnLock() && t.IsInCycle()) return {
             Id: 4,
@@ -312,7 +286,7 @@ class WorldMapModel extends ModelBase_1.ModelBase {
             TotalNum: t.GetTotalRewardProgress(),
             IsFinish: t.GetExDataFinishShowState(),
             RedPoint: t.GetExDataRedPointShowState(),
-            OnClickCb: this.RcC,
+            OnClickCb: this.XfC,
             OnLeftTimeRefreshCb: e => {
                 e.LeftTime = t.GetCycleRemainTime(), e.LeftTimeText = t.GetCycleCountDownData().CountDownText ?? ""
             }

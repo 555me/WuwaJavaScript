@@ -57,7 +57,7 @@ class QuestItem extends UiPanelBase_1.UiPanelBase {
     UpdateItem(e, t) {
         this.QuestId = e, this.QuestType = t, this.gno(), this.UpdateTrackIconActive();
         e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.QuestId);
-        e ? (this.TreeId = e.TreeId ?? BigInt(0), this.Eno(e), this.tGC(e), this.Sno(), this.yno(e), this.lct(e), this.Ino(e), this.UpdateFunctionIcon(e), this.Tno(e), this.kfa(e), t = ModelManager_1.ModelManager.QuestNewModel.IsInFocusOnQuest(this.QuestId), this.GetSprite(14)?.SetUIActive(t), RedDotController_1.RedDotController.BindRedDot("QuestViewItem", this.GetItem(6), void 0, this.QuestId)) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "任务界面任务Item更新时找不到任务", ["任务Id", this.QuestId])
+        e ? (this.TreeId = e.TreeId ?? BigInt(0), this.Eno(e), this.y5C(e), this.Sno(), this.yno(e), this.lct(e), this.Ino(e), this.UpdateFunctionIcon(e), this.Tno(e), this.kfa(e), t = ModelManager_1.ModelManager.QuestNewModel.IsInFocusOnQuest(this.QuestId), this.GetSprite(14)?.SetUIActive(t), RedDotController_1.RedDotController.BindRedDot("QuestViewItem", this.GetItem(6), void 0, this.QuestId)) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "任务界面任务Item更新时找不到任务", ["任务Id", this.QuestId])
     }
     SetActiveItem(e) {
         this.SetActive(e), e || RedDotController_1.RedDotController.UnBindRedDot("QuestViewItem")
@@ -67,7 +67,7 @@ class QuestItem extends UiPanelBase_1.UiPanelBase {
             t = this.GetSprite(5);
         StringUtils_1.StringUtils.IsEmpty(e) ? t.SetUIActive(!1) : (t.SetUIActive(!0), t.SetColor(UE.Color.FromHex(e)))
     }
-    tGC(e) {
+    y5C(e) {
         var t = this.GetSprite(15);
         !ModelManager_1.ModelManager.QuestNewModel.IsQuestUnlock(this.QuestId) || (e = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestMainTypeCircleColor(e.Type), StringUtils_1.StringUtils.IsEmpty(e)) ? t.SetUIActive(!1) : (t.SetUIActive(!0), t.SetColor(UE.Color.FromHex(e)))
     }
@@ -79,7 +79,7 @@ class QuestItem extends UiPanelBase_1.UiPanelBase {
     yno(e) {
         this.SetSpriteByPath(ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeMark(e.QuestMarkId), this.GetSprite(0), !1)
     }
-    iGC() {
+    S5C() {
         var e = this.GetSprite(16),
             t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.QuestId);
         !t || (t = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestMainTypeTrackBgColor(t.Type), StringUtils_1.StringUtils.IsEmpty(t)) ? e.SetUIActive(!1) : (e.SetUIActive(!0), e.SetColor(UE.Color.FromHex(t)))
@@ -87,7 +87,7 @@ class QuestItem extends UiPanelBase_1.UiPanelBase {
     UpdateTrackIconActive() {
         var e = this.GetExtendToggle(4).ToggleState,
             t = this.QuestId === ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()?.Id;
-        this.Lno(e), this.GetSprite(0).SetUIActive(t), this.iGC()
+        this.Lno(e), this.GetSprite(0).SetUIActive(t), this.S5C()
     }
     gno() {
         var e = this.GetExtendToggle(4);
@@ -127,9 +127,9 @@ class QuestItem extends UiPanelBase_1.UiPanelBase {
                 r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("DownloadResource") ?? "DownloadResource", a = CommonParamById_1.configCommonParamById.GetStringConfig("TaskUnableColor") ?? "";
                 break;
             case 6: {
-                var s = t.GetRecommendPreQuest();
+                var o = t.GetRecommendPreQuest();
                 let e = "";
-                s?.length && (e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(s[0])?.Name ?? ""), LguiUtil_1.LguiUtil.SetLocalText(i, "QuestRecommendTip", e), a = CommonParamById_1.configCommonParamById.GetStringConfig("TaskRemindColor") ?? "";
+                o?.length && (e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(o[0])?.Name ?? ""), LguiUtil_1.LguiUtil.SetLocalText(i, "QuestRecommendTip", e), a = CommonParamById_1.configCommonParamById.GetStringConfig("TaskRemindColor") ?? "";
                 break
             }
             case 8:
@@ -150,26 +150,28 @@ class QuestItem extends UiPanelBase_1.UiPanelBase {
                 if (0 === (e = ModelManager_1.ModelManager.QuestNewModel.GetQuestBindingActivityId(i))) {
                     if (e = ModelManager_1.ModelManager.QuestNewModel.GetQuestActivityId(i), !(t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)) || !ModelManager_1.ModelManager.QuestNewModel.GetQuestShowQuestLeftTime(i)) return void a.SetUIActive(!1)
                 } else if (!(t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)) || !t.LocalConfig?.IfShowQuestLeftTime) return void a.SetUIActive(!1);
-                var s, o = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime");
-                o ? t.CheckIfInOpenTime() ? t.EndOpenTime ? (s = TimeUtil_1.TimeUtil.GetServerTime(), s = t.EndOpenTime - s, s = ModelManager_1.ModelManager.QuestNewModel.GetActivityGuideQuestRemainTimeText(s, o), a.SetText(s)) : a.SetUIActive(!1) : r && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityQuestCountdownEnd, i), this.qGn = !1) : a.SetUIActive(!1)
+                var o, s = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime");
+                s ? t.CheckIfInOpenTime() ? t.EndOpenTime ? (o = TimeUtil_1.TimeUtil.GetServerTime(), o = t.EndOpenTime - o, o = ModelManager_1.ModelManager.QuestNewModel.GetActivityGuideQuestRemainTimeText(o, s), a.SetText(o)) : a.SetUIActive(!1) : r && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityQuestCountdownEnd, i), this.qGn = !1) : a.SetUIActive(!1)
             } else r && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityQuestCountdownEnd, i), this.qGn = !1)
     }
     kfa(e) {
-        var t = this.GetItem(11);
-        if (t)
-            if (this.R_g(this.QuestId)) {
-                const i = QuestTagById_1.configQuestTagById.GetConfig(ONLINE_LIMIT_TAG_ID),
-                    r = this.GetSprite(12),
-                    a = (r && (this.SetSpriteByPath(i.BgSpritePath, r, !1), r.SetUIActive(!0)), this.GetText(13));
-                a && (LguiUtil_1.LguiUtil.SetLocalTextNew(a, i.Text), a.SetUIActive(!0)), void t.SetUIActive(!0)
-            } else if (e.TagId) {
-            const i = QuestTagById_1.configQuestTagById.GetConfig(e.TagId);
+        const t = this.GetItem(11);
+        if (t) {
+            var i = this.R_g(this.QuestId) ? ONLINE_LIMIT_TAG_ID : e.TagId;
             if (i) {
-                const r = this.GetSprite(12),
-                    a = (r && (this.SetSpriteByPath(i.BgSpritePath, r, !1), r.SetUIActive(!0)), this.GetText(13));
-                a && (LguiUtil_1.LguiUtil.SetLocalTextNew(a, i.Text), a.SetUIActive(!0)), t.SetUIActive(!0)
-            } else Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到任务标签配置", ["questId", e.Id], ["TagId", e.TagId])
-        } else t.SetUIActive(!1)
+                const a = QuestTagById_1.configQuestTagById.GetConfig(i);
+                if (a) {
+                    const o = this.GetText(13),
+                        s = (o?.SetText(""), () => {
+                            o && (LguiUtil_1.LguiUtil.SetLocalTextNew(o, a.Text), o.SetUIActive(!0)), t.SetUIActive(!0)
+                        });
+                    var r = this.GetSprite(12);
+                    r && this.SetSpriteByPath(a.BgSpritePath, r, a.UseOriginalSize, void 0, e => {
+                        e && a.UseOriginalSize && s()
+                    }), a.UseOriginalSize || s()
+                } else Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到任务标签配置", ["questId", e.Id], ["TagId", i])
+            } else t.SetUIActive(!1)
+        }
     }
     R_g(e) {
         var t = ModelManager_1.ModelManager.OnlineModel.GetOnlineDisabledSource();

@@ -40,6 +40,12 @@ class DirectTrainActivity {
     get SkipTipContent() {
         return this.skiptipcontent()
     }
+    get LimitInstanceId() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.limitinstanceidLength(), this.limitinstanceid, this)
+    }
+    get LimitInstanceText() {
+        return this.limitinstancetext()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -102,6 +108,26 @@ class DirectTrainActivity {
     }
     skiptipcontent(t) {
         var i = this.J7.__offset(this.z7, 24),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    GetLimitinstanceidAt(t) {
+        return this.limitinstanceid(t)
+    }
+    limitinstanceid(t) {
+        var i = this.J7.__offset(this.z7, 26);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+    }
+    limitinstanceidLength() {
+        var t = this.J7.__offset(this.z7, 26);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    limitinstanceidArray() {
+        var t = this.J7.__offset(this.z7, 26);
+        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+    }
+    limitinstancetext(t) {
+        var i = this.J7.__offset(this.z7, 28),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }

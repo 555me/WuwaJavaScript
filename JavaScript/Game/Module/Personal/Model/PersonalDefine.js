@@ -6,8 +6,8 @@ const BackgroundCardById_1 = require("../../../../Core/Define/ConfigQuery/Backgr
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
     LocalStorage_1 = require("../../../Common/LocalStorage"),
     LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    TimeUtil_1 = require("../../../Common/TimeUtil");
+    TimeUtil_1 = require("../../../Common/TimeUtil"),
+    ModelManager_1 = require("../../../Manager/ModelManager");
 exports.MAX_SIGN_LENGTH = 40, exports.MAX_NAME_LENGTH = 12, exports.STOP_AUDIO_EVENT_NAME = "stop_gacha_role_audio";
 class PersonalCardData {
     constructor(t, i, e) {
@@ -20,7 +20,9 @@ class PersonalCardData {
 exports.PersonalCardData = PersonalCardData;
 class PersonalPlayerTitleData {
     constructor(t, i) {
-        this.PlayerTitleId = 0, this.StarLevel = void 0, this.IsUnLock = !1, this.UnlockTime = void 0, this.CurProgress = void 0, this.TargetProgress = void 0, this.StartTime = void 0, this.EndTime = void 0, this.PlayerTitleId = t, this.IsUnLock = i, this.IsUnLock && void 0 === (i = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PlayerTitleRecord) ?? new Map).get(t) && (i.set(t, !0), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PlayerTitleRecord, i))
+        this.PlayerTitleId = 0, this.StarLevel = void 0, this.IsUnLock = !1, this.UnlockTime = void 0, this.CurProgress = void 0, this.TargetProgress = void 0, this.StartTime = void 0, this.EndTime = void 0, this.PlayerTitleId = t, this.IsUnLock = i;
+        i = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PlayerTitleRecord) ?? new Map;
+        this.IsUnLock ? void 0 === i.get(t) && (i.set(t, !0), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PlayerTitleRecord, i)) : void 0 !== i.get(t) && (i.delete(t), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PlayerTitleRecord, i))
     }
     SetUnLockProgress(t, i) {
         this.CurProgress = t, this.TargetProgress = i
@@ -35,7 +37,7 @@ class PersonalPlayerTitleData {
         this.UnlockTime = t
     }
     GetIsShowRedDot() {
-        return (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PlayerTitleRecord) ?? new Map).get(this.PlayerTitleId) ?? !1
+        return !!this.IsUnLock && ((LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PlayerTitleRecord) ?? new Map).get(this.PlayerTitleId) ?? !1)
     }
     IsTimeLimitTitle() {
         return void 0 !== this.StartTime && void 0 !== this.EndTime
@@ -63,7 +65,7 @@ class RoleShowEntry {
 exports.RoleShowEntry = RoleShowEntry;
 class PersonalInfoData {
     constructor() {
-        this.RoleShowList = [], this.CardShowList = [], this.CurCardId = void 0, this.zk1 = 0, this.IsBirthdayDisplay = !1, this.CardDataList = [], this.Signature = "", this.HeadPhotoId = void 0, this.IsOtherData = !1, this.Level = 0, this.WorldLevel = 0, this.Name = "", this.PlayerTitleDataList = [], this.CurPlayerTitleId = void 0, this.CurPlayerTitleLevel = void 0, this.Sex = 0, this.PlayerId = 0, this.LastModifyNameTime = 0, this.ModifyName = StringUtils_1.EMPTY_STRING, this.PsnUserId = void 0, this.PsnOnlineId = void 0
+        this.RoleShowList = [], this.CardShowList = [], this.CurCardId = void 0, this.zk1 = 0, this.IsBirthdayDisplay = !1, this.CardDataList = [], this.Signature = "", this.HeadPhotoId = void 0, this.IsOtherData = !1, this.Level = 0, this.WorldLevel = 0, this.Name = "", this.PlayerTitleDataList = [], this.CurPlayerTitleId = void 0, this.CurPlayerTitleLevel = void 0, this.Sex = 0, this.PlayerId = 0, this.LastModifyNameTime = 0, this.ModifyName = StringUtils_1.EMPTY_STRING, this.ThirdUserId = void 0, this.ThirdOnlineId = void 0
     }
     GetUnlockCardDataCount() {
         let i = 0;

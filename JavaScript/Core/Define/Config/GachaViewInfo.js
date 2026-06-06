@@ -68,6 +68,9 @@ class GachaViewInfo {
     get TrialRoleId() {
         return this.trialroleid()
     }
+    get JumpId() {
+        return this.jumpid()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -197,6 +200,10 @@ class GachaViewInfo {
     }
     trialroleid() {
         var t = this.J7.__offset(this.z7, 42);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    jumpid() {
+        var t = this.J7.__offset(this.z7, 44);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

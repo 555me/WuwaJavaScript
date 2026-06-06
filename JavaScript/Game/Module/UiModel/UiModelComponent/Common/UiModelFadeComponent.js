@@ -39,6 +39,9 @@ let UiModelFadeComponent = class UiModelFadeComponent extends UiModelComponentBa
     Tick(e) {
         this.gle += 1e3 * e, this.kJo && (e = this.kJo.GetFloatValue(this.gle / this.r1t) * (this.zwr - this.FHt) + this.FHt, this.ywr?.SetDitherEffect(e)), this.gle >= this.r1t && (this.FadeFinishCallBack?.(), this.av())
     }
+    StopFade() {
+        this.av()
+    }
     X3i() {
         this.hJ !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.hJ), this.hJ = ResourceSystem_1.ResourceSystem.InvalidId
     }

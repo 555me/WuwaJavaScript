@@ -8,7 +8,6 @@ const UE = require("ue"),
     BackgroundCardById_1 = require("../../../../Core/Define/ConfigQuery/BackgroundCardById"),
     PlayerExpByPlayerLevel_1 = require("../../../../Core/Define/ConfigQuery/PlayerExpByPlayerLevel"),
     Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
-    Platform_1 = require("../../../../Launcher/Platform/Platform"),
     PlatformSdkManagerNew_1 = require("../../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
@@ -176,7 +175,7 @@ class FunctionView extends UiViewBase_1.UiViewBase {
         var e = this.GetItem(29),
             e = (e.SetUIActive(!1), this.mKu(), this.ovt.CreateItems(e.GetOwner(), 0, this.CHt), this.ovt.SetDragBeginCallback(this.sHt), this.ovt.SetMoveMultiFactor(50), this.ovt.SetPageLimitState(!0), this.F7t = new FunctionBottomButtonItem_1.FunctionBottomButtonItem(this.GetButton(8).RootUIComp, "FunctionMail"), this.V7t = new FunctionBottomButtonItem_1.FunctionBottomButtonItem(this.GetButton(15).RootUIComp, "FunctionNotice"), this._4_ = new FunctionBottomButtonItem_1.FunctionBottomButtonItem(this.GetButton(20).RootUIComp, "FunctionPhotograph"), this.KKd = new FunctionBottomButtonItem_1.FunctionBottomButtonItem(this.GetButton(13).RootUIComp, "FunctionSetting"), this.TCc = new PreDownloadButton_1.PreDownloadButtonItemB(this.GetButton(37).RootUIComp), ModelManager_1.ModelManager.FunctionModel.IsOpen(10060)),
             e = (this.GetButton(21).RootUIComp.SetRaycastTarget(e), this.$Vu(), this.gHt(), this.ovt.GetCurrentSelectIndex());
-        this.BNe(e), this.B7t.SetToggleSelectByIndex(e), Platform_1.Platform.IsPs5Platform() && (this.GetButton(14)?.SetSelfInteractive(!1), this.GetSprite(36)?.SetUIActive(!1))
+        this.BNe(e), this.B7t.SetToggleSelectByIndex(e), Info_1.Info.IsHomeConsolePlatform() && (this.GetButton(14)?.SetSelfInteractive(!1), this.GetSprite(36)?.SetUIActive(!1))
     }
     mKu() {
         var e = this.GetGridLayout(30),
@@ -197,7 +196,7 @@ class FunctionView extends UiViewBase_1.UiViewBase {
     }
     $Vu() {
         let e = !0;
-        (CloudGameManager_1.CloudGameManager.IsCloudGame || Info_1.Info.IsPs5Platform()) && (e = !1), this.GetButton(7).RootUIComp.SetUIActive(e)
+        (CloudGameManager_1.CloudGameManager.IsCloudGame || Info_1.Info.IsPs5Platform() || Info_1.Info.IsXboxPlatform()) && (e = !1), this.GetButton(7).RootUIComp.SetUIActive(e)
     }
     fHt(i) {
         var r = [];

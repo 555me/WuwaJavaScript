@@ -15,7 +15,7 @@ const UE = require("ue"),
     PinballWeaponTipsTopView_1 = require("./PinballWeaponTipsTopView");
 class PinballWeaponEquipTipItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.e5C = void 0, this.t5C = void 0, this.i5C = void 0, this.u7i = () => {
+        super(...arguments), this.Pe = void 0, this.q9C = void 0, this.G9C = void 0, this.O9C = void 0, this.u7i = () => {
             this.Pe && this.Pe.ConfirmDelegate?.()
         }
     }
@@ -32,20 +32,20 @@ class PinballWeaponEquipTipItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.e5C = new PinballWeaponTipsTopView_1.PinballWeaponTipsTopView, this.t5C = new PinballWeaponAttrView_1.PinballWeaponAttrView, this.i5C = new ButtonItem_1.ButtonItem, await Promise.all([this.e5C.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.t5C.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.i5C.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())]), this.i5C?.SetFunction(this.u7i), this.i5C.SetRedDotVisible(!1), this.GetText(7).SetUIActive(Info_1.Info.IsBuildDevelopmentOrDebug)
+        this.q9C = new PinballWeaponTipsTopView_1.PinballWeaponTipsTopView, this.G9C = new PinballWeaponAttrView_1.PinballWeaponAttrView, this.O9C = new ButtonItem_1.ButtonItem, await Promise.all([this.q9C.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.G9C.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.O9C.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())]), this.O9C?.SetFunction(this.u7i), this.O9C.SetRedDotVisible(!1), this.GetText(7).SetUIActive(Info_1.Info.IsBuildDevelopmentOrDebug)
     }
     SetLockToggleShowState(e) {
-        this.e5C?.SetLockToggleShowState(e)
+        this.q9C?.SetLockToggleShowState(e)
     }
     Refresh(e) {
         this.Pe = e, this.RefreshUi()
     }
     RefreshUi() {
         var e;
-        this.Pe && (e = this.Pe.WeaponData, this.e5C?.Refresh(e), this.t5C?.Refresh(e), this.RefreshRoleItem(), this.RefreshStateItem())
+        this.Pe && (e = this.Pe.WeaponData, this.q9C?.Refresh(e), this.G9C?.Refresh(e), this.RefreshRoleItem(), this.RefreshStateItem())
     }
     RefreshLockToggleShowState() {
-        this.e5C?.RefreshLockToggleShowState()
+        this.q9C?.RefreshLockToggleShowState()
     }
     RefreshRoleItem() {
         var e;
@@ -54,7 +54,7 @@ class PinballWeaponEquipTipItem extends UiPanelBase_1.UiPanelBase {
     RefreshStateItem() {
         if (this.Pe) {
             var i = this.Pe.State;
-            if (this.i5C?.SetUiActive(this.Pe.ShowButton), this.Pe.ShowButton) {
+            if (this.O9C?.SetUiActive(this.Pe.ShowButton), this.Pe.ShowButton) {
                 let e = "";
                 switch (i) {
                     case 0:
@@ -69,7 +69,7 @@ class PinballWeaponEquipTipItem extends UiPanelBase_1.UiPanelBase {
                     default:
                         e = ""
                 }
-                this.i5C?.SetLocalTextNew(e), this.i5C?.SetEnableClick(0 === i)
+                this.O9C?.SetLocalTextNew(e), this.O9C?.SetEnableClick(0 === i)
             }
         }
     }

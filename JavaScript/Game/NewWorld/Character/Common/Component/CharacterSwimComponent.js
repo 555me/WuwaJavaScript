@@ -4,12 +4,12 @@ var CharacterSwimComponent_1, __decorate = this && this.__decorate || function(t
         _ = r < 3 ? i : null === e ? e = Object.getOwnPropertyDescriptor(i, s) : e;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) _ = Reflect.decorate(t, i, s, e);
     else
-        for (var a = t.length - 1; 0 <= a; a--)(h = t[a]) && (_ = (r < 3 ? h(_) : 3 < r ? h(i, s, _) : h(i, s)) || _);
+        for (var o = t.length - 1; 0 <= o; o--)(h = t[o]) && (_ = (r < 3 ? h(_) : 3 < r ? h(i, s, _) : h(i, s)) || _);
     return 3 < r && _ && Object.defineProperty(i, s, _), _
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.CharacterSwimComponent = exports.CharacterSwimUtils = exports.SWIMMING_DECELERATION = exports.SWIMMING_BUOYANCY = exports.LEAVE_SWIM_LESS_THAN_THIS = void 0;
+}), exports.CharacterSwimComponent = exports.CharacterSwimUtils = exports.SWIMMING_DECELERATION = exports.SWIMMING_BUOYANCY = exports.LEAVE_SWIM_LESS_THAN_THIS_AIR = exports.LEAVE_SWIM_LESS_THAN_THIS = void 0;
 const puerts_1 = require("puerts"),
     UE = require("ue"),
     Log_1 = require("../../../../../Core/Common/Log"),
@@ -39,7 +39,7 @@ const puerts_1 = require("puerts"),
     MAX_BYTE = 255,
     MAX_SPEED_INTO_WATER = 50,
     ENTER_SWIM_BIGGER_THAN_THIS = .75,
-    CLIMB_CHECK_ENTER_WATER_RATE = (exports.LEAVE_SWIM_LESS_THAN_THIS = .7, .8),
+    CLIMB_CHECK_ENTER_WATER_RATE = (exports.LEAVE_SWIM_LESS_THAN_THIS = .7, exports.LEAVE_SWIM_LESS_THAN_THIS_AIR = .6, .8),
     ONE_HUNDRED_TO_FIND_SURFACE = 100,
     FIVE_HUNDRED_TO_FIND_SURFACE = 500,
     TIME_CLEAR_ENTER_WATER = 500,
@@ -171,8 +171,8 @@ let CharacterSwimComponent = CharacterSwimComponent_1 = class CharacterSwimCompo
             r = MIN_DEPTH;
         var _ = i.GetHitCount();
         for (let t = 0; t < _; ++t) {
-            var a = i.Actors.Get(t);
-            a?.IsValid() && (UE.KuroCollisionLibrary.ActorHasTag(a, CharacterSwimComponent_1.ZWr, i.ItemArray.Get(t)) ? (e = !0, TraceElementCommon_1.TraceElementCommon.GetImpactPoint(i, t, this.cz), (a = GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte, this.cz)) > r && (r = a, this.SWr.DeepCopy(this.cz))) : (s = !0, TraceElementCommon_1.TraceElementCommon.GetImpactPoint(i, t, this.cz), (a = GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte, this.cz)) > h && (h = a, TraceElementCommon_1.TraceElementCommon.GetImpactNormal(i, t, this.IWr), this.yWr.DeepCopy(this.cz), this.TWr = i.TimeArray.Get(t))))
+            var o = i.Actors.Get(t);
+            o?.IsValid() && (UE.KuroCollisionLibrary.ActorHasTag(o, CharacterSwimComponent_1.ZWr, i.ItemArray.Get(t)) ? (e = !0, TraceElementCommon_1.TraceElementCommon.GetImpactPoint(i, t, this.cz), (o = GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte, this.cz)) > r && (r = o, this.SWr.DeepCopy(this.cz))) : (s = !0, TraceElementCommon_1.TraceElementCommon.GetImpactPoint(i, t, this.cz), (o = GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte, this.cz)) > h && (h = o, TraceElementCommon_1.TraceElementCommon.GetImpactNormal(i, t, this.IWr), this.yWr.DeepCopy(this.cz), this.TWr = i.TimeArray.Get(t))))
         }
         return !e && s && this.SWr.DeepCopy(this.yWr), s
     }

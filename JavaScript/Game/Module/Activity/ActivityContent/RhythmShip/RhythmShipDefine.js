@@ -5,19 +5,19 @@ Object.defineProperty(exports, "__esModule", {
 const UE = require("ue"),
     Protocol_1 = require("../../../../../Core/Define/Net/Protocol");
 exports.RHYTHMSHIP_CAILBRATION_MOVE_TIME = 3e3, exports.RHYTHMSHIP_RHYTHM_RANK_REQUEST_TIME = 1800, exports.RHYTHMSHIP_CAILBRATION_MAX_VALUE = exports.RHYTHMSHIP_CAILBRATION_MOVE_TIME / 10 / 2, exports.RHYTHMSHIP_CAILBRATION_LONG_CLICK_CHANGE_TIME = 100, exports.RHYTHMSHIP_CAILBRATION_VIEW_MOVE_CIRCLE_MAX = 1e3, exports.RHYTHMSHIP_CAILBRATION_STOP_CIRCLE_SHOW_TIME = 1e3, exports.rhythmShipLevelRatingBgTexture = {
-    [Protocol_1.Aki.Protocol.Zzg.Proto_SSS]: "T_RhythmShipEndLevelBg03",
-    [Protocol_1.Aki.Protocol.Zzg.Proto_SS]: "T_RhythmShipEndLevelBg03",
-    [Protocol_1.Aki.Protocol.Zzg.Proto_S]: "T_RhythmShipEndLevelBg03",
-    [Protocol_1.Aki.Protocol.Zzg.fqs]: "T_RhythmShipEndLevelBg01",
-    [Protocol_1.Aki.Protocol.Zzg.Proto_B]: "T_RhythmShipEndLevelBg02",
-    [Protocol_1.Aki.Protocol.Zzg.Proto_Undefined]: ""
+    [Protocol_1.Aki.Protocol.leC.Proto_SSS]: "T_RhythmShipEndLevelBg03",
+    [Protocol_1.Aki.Protocol.leC.Proto_SS]: "T_RhythmShipEndLevelBg03",
+    [Protocol_1.Aki.Protocol.leC.Proto_S]: "T_RhythmShipEndLevelBg03",
+    [Protocol_1.Aki.Protocol.leC.fqs]: "T_RhythmShipEndLevelBg01",
+    [Protocol_1.Aki.Protocol.leC.Proto_B]: "T_RhythmShipEndLevelBg02",
+    [Protocol_1.Aki.Protocol.leC.Proto_Undefined]: ""
 }, exports.rhythmShipLevelRatingSettlementTexture = {
-    [Protocol_1.Aki.Protocol.Zzg.Proto_SSS]: "T_IconLevelSSS",
-    [Protocol_1.Aki.Protocol.Zzg.Proto_SS]: "T_IconLevelSS",
-    [Protocol_1.Aki.Protocol.Zzg.Proto_S]: "T_IconLevelS",
-    [Protocol_1.Aki.Protocol.Zzg.fqs]: "T_IconLevelA",
-    [Protocol_1.Aki.Protocol.Zzg.Proto_B]: "T_IconLevelB",
-    [Protocol_1.Aki.Protocol.Zzg.Proto_Undefined]: ""
+    [Protocol_1.Aki.Protocol.leC.Proto_SSS]: "T_IconLevelSSS",
+    [Protocol_1.Aki.Protocol.leC.Proto_SS]: "T_IconLevelSS",
+    [Protocol_1.Aki.Protocol.leC.Proto_S]: "T_IconLevelS",
+    [Protocol_1.Aki.Protocol.leC.fqs]: "T_IconLevelA",
+    [Protocol_1.Aki.Protocol.leC.Proto_B]: "T_IconLevelB",
+    [Protocol_1.Aki.Protocol.leC.Proto_Undefined]: ""
 }, exports.rhythmShipDifficultyText = {
     [1]: "RhythmShipLevelDifficultyEasy",
     2: "RhythmShipLevelDifficultyMiddle",

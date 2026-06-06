@@ -64,10 +64,9 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem {
         } else this.BtType = Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest, this.TreeConfigId = e.TreeId;
         i = ConfigManager_1.ConfigManager.MapConfig.GetTaskMarkConfig(this.ConfigId);
         if (i) {
-            let t = this.TreeConfigId;
-            var e = this.InstanceDungeonId,
-                e = (121850004 === this.TreeConfigId && 1570 === e && ((e = (ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(e))?.RelatedQuestId ?? 0) ? ModelManager_1.ModelManager.QuestNewModel?.GetQuestConfig(e) : void 0) && (t = e), 2 === ModelManager_1.ModelManager.QuestNewModel?.GetQuestState(t)),
-                e = e ? i.MarkPic : i.MarkAcceptablePic;
+            let t = this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest ? this.TreeConfigId : 0;
+            0 === t && (e = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(this.InstanceDungeonId), t = e?.RelatedQuestId ?? 0);
+            e = 2 === ModelManager_1.ModelManager.QuestNewModel?.GetQuestState(t), e = e ? i.MarkPic : i.MarkAcceptablePic;
             this.TrackFxScale = i.FxScale, this.OnAfterSetConfigId({
                 ShowRange: i.ShowRange,
                 MarkPic: e,
@@ -75,7 +74,7 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem {
                 Scale: i.Scale
             })
         }
-        e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
+        var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         e && (i = e.Entity.GetComponent(3)) && (e = i.ActorLocationProxy, this.UpdateItemIsInDistance(e)), this.UpdateVisibleRelativeState()
     }
     OnDestroy() {

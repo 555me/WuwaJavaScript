@@ -9,7 +9,7 @@ var __decorate = this && this.__decorate || function(t, e, o, s) {
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.ActivityLockConditionClickLogData = exports.ActivityViewJumpClickLogData = exports.ActivityTabViewOpenLogData = exports.ActivityViewOpenLogData = exports.ExploreToolGeneralUseLogData = exports.FollowShooterUseLogData = exports.ScanSkillUseLogData = exports.ManipulateSkillUseLogData = exports.HookSkillUseLogData = exports.ExploreToolItemUseLogData = exports.ExploreToolEquipLogData = exports.ExploreToolSwitchLogData = exports.ExploreToolUseLogData = exports.ExploreToolAssemblyLogData = exports.SettingMenuLogData = exports.PlayFlowLogData = exports.DefaultFilterLogEvent = exports.SettingMenuLogEvent = exports.PhotographerLogData = exports.AdviceWatchLogData = exports.QuestDiscoverLogData = exports.ReconvProcessLink = exports.LoginProcessLink = exports.DeathRecord = exports.ElevatorUsedRecord = exports.TriggerBuffDamageRecord = exports.InstMonsterSkillReportLog = exports.InstReactionLogRecord = exports.InstRoleSkillReportLog = exports.InstMonsterStateRecord = exports.InstRoleStateRecord = exports.InstFightEndRecord = exports.InstFightStartRecord = exports.ReactionRecord = exports.ReactionLogRecord = exports.MonsterSkillRecord = exports.MonsterSkillReportLog = exports.RoleSkillRecord = exports.RoleSkillReportLog = exports.MonsterStateRecord = exports.RoleStateRecord = exports.BattleEndLogData = exports.MonsterInfoLogData = exports.TeamCharacterLogData = exports.BattleStartLogData = exports.HangUpTimeLogData = exports.AssemblyLogData = exports.PlayerCommonLogData = exports.CommonLogData = exports.PresetProperties = void 0, exports.MotorFirstSightLogEvent = exports.MotorSkillLogEvent = exports.HoldHandSitDownLogEvent = exports.HoldHandExitLogEvent = exports.HoldHandEnterLogEvent = exports.ShipTowerSwitch = exports.KingShipLogEvent = exports.TetrisRoundLogEvent = exports.TetrisResultLogEvent = exports.TetrisStartLogEvent = exports.LifePointDrawLogEvent = exports.ClickTermExplanationEvent = exports.EnterViewWithTermsEvent = exports.PhantomArenaDeckUpdateEvent = exports.GachaRecordClickLogEvent = exports.NoticeClickLogEvent = exports.GameInformationClickLogEvent = exports.MobileResCleanUpFinishLogEvent = exports.MobileResCleanUpLogEvent = exports.MobileResCleanUpLogEventContentData = exports.InitialMobileResCleanUpViewLogEvent = exports.SubPackageClearSpaceFinishLogEvent = exports.SubPackageClearSpaceLogEvent = exports.SubPackageOutOfSpaceLogEvent = exports.SubPackageDownLoadLogEvent = exports.SubPackageKeySubPackageLogEvent = exports.DownloadVideoResNotEnoughSpaceLogData = exports.DownloadVideoResLogData = exports.CiacconaEnterMainViewLogEvent = exports.PreDownloadDownloadNoSpaceBeforeStartRecord = exports.PreDownloadDownloadModeSuccessRecord = exports.PreDownloadPauseRecord = exports.PreDownloadDownloadModeSwitchRecord = exports.PreDownloadEntranceRecord = exports.BirthdayRepeatEnterEvent = exports.BirthdaySelectRoleEvent = exports.LinkageClickGoEvent = exports.LinkageSwitchModuleEvent = exports.SdkStartReview = exports.ShareEvent = exports.MailBindJumpToWebViewEvent = exports.MailBindClickEvent = exports.GamepadActiveEvent = exports.SdkPayGetServerBillEvent = exports.FailSdkPayEvent = exports.SuccessSdkPayEvent = exports.StartSdkPayEvent = exports.ActivityPreheatLogData = exports.ActivityRegressLogData = exports.ActivityRecallLogData = void 0, exports.FurnitureSaveLogEvent = exports.PhantomDiscardPlanPlanLogData = exports.FurniturePlaceDiffLogData = exports.FurniturePlaceLogData = exports.FurnitureDesignLogEvent = exports.DrinksGameplayResultLogEvent = exports.DrinksGameplayInviteLogEvent = exports.OnBattlePassOperationLogEvent = exports.OnClickBattlePassTabViewLogEvent = exports.OnClickRechargeItemLogEvent = exports.OnClickPayShopItemLogEvent = exports.OnOpenGiftPackageDetailsViewLogEvent = exports.OnClickRecommendSkinButtonLogEvent = exports.OnClickPayShopTabLogEvent = exports.OnClickFunctionViewButtonLogEvent = exports.OnClickGachaTryRoleLogEvent = exports.OnClickGachaOperationLogEvent = exports.OnClickGachaScrollLogEvent = exports.OnClickAddCurrencyLogEvent = exports.FindSunSpiritFinishLogEvent = exports.FindSunSpiritStartLogEvent = exports.ExploreEntityLogEvent = exports.MotorcycleMusicPlayLogEvent = exports.PhonographPlayLogEvent = exports.OnClickActivityCategorytab = exports.OnJumpInShortMessageLogEvent = exports.OnSelectShortMessageLogEvent = exports.OnOpenPhoneViewLogEvent = exports.ArtemisLevelUnlockLogEvent = exports.NextVersionContentLogEvent = exports.ActivityPreWarmStayLogEvent = exports.ActivityPreWarmOpenLogEvent = exports.CustomServiceLogEvent = exports.QuestTreeClickAcceptableLogEvent = exports.QuestTreeJumpLogEvent = exports.QuestTreeClickLogEvent = exports.QuestTreeEnterLogEvent = exports.QuestViewEnterLogEvent = exports.FightPhotoTimeDilationLogEvent = exports.FightPhotoTakePhotoLogEvent = exports.RoleSkillInputLogEvent = exports.RoleSkillTreeLogEvent = exports.RoleDevLogEvent = exports.UiInteractChatLogEvent = exports.UiInteractRouletteLogEvent = exports.UiInteractSpaceKeyLogEvent = exports.ParallelDownloadConfirmBoxOperation = exports.AutoShowParallelDownloadConfirmBox = exports.MotorSummonGetOnLogEvent = exports.MotorDriftLogEvent = void 0, exports.SplashScreenLogEvent = exports.TetrisGameFinishLogEvent = exports.TetrisGameTriggerLogEvent = exports.DropCatchGameplayEndReport = exports.DropCatchGameplayStartReport = exports.PhantomDiscardPlanShareReport = exports.PhantomDiscardPlanAutoDiscardFiveReport = exports.PhantomDiscardLockPlanReport = exports.PhantomDiscardPlanSmartDiscardConfirmReport = exports.PhantomDiscardPlanSmartDiscardReport = exports.PhantomDiscardPlanRecycleReport = exports.PeriodicActivityRewardClearReport = exports.PeriodicActivityRewardAppearReport = exports.PeriodicActivityRedClearReport = exports.PeriodicActivityRedAppearReport = exports.GuessJokerExitSaveReport = void 0;
+}), exports.ActivityLockConditionClickLogData = exports.ActivityViewJumpClickLogData = exports.ActivityTabViewOpenLogData = exports.ActivityViewOpenLogData = exports.ExploreToolGeneralUseLogData = exports.FollowShooterUseLogData = exports.ScanSkillUseLogData = exports.ManipulateSkillUseLogData = exports.HookSkillUseLogData = exports.ExploreToolItemUseLogData = exports.ExploreToolEquipLogData = exports.ExploreToolSwitchLogData = exports.ExploreToolUseLogData = exports.ExploreToolAssemblyLogData = exports.SettingMenuLogData = exports.PlayFlowLogData = exports.DefaultFilterLogEvent = exports.SettingMenuLogEvent = exports.PhotographerLogData = exports.AdviceWatchLogData = exports.QuestDiscoverLogData = exports.ReconvProcessLink = exports.LoginProcessLink = exports.DeathRecord = exports.ElevatorUsedRecord = exports.TriggerBuffDamageRecord = exports.InstMonsterSkillReportLog = exports.InstReactionLogRecord = exports.InstRoleSkillReportLog = exports.InstMonsterStateRecord = exports.InstRoleStateRecord = exports.InstFightEndRecord = exports.InstFightStartRecord = exports.ReactionRecord = exports.ReactionLogRecord = exports.MonsterSkillRecord = exports.MonsterSkillReportLog = exports.RoleSkillRecord = exports.RoleSkillReportLog = exports.MonsterStateRecord = exports.RoleStateRecord = exports.BattleEndLogData = exports.MonsterInfoLogData = exports.TeamCharacterLogData = exports.BattleStartLogData = exports.HangUpTimeLogData = exports.AssemblyLogData = exports.PlayerCommonLogData = exports.CommonLogData = exports.PresetProperties = void 0, exports.MotorSkillLogEvent = exports.HoldHandSitDownLogEvent = exports.HoldHandExitLogEvent = exports.HoldHandEnterLogEvent = exports.ShipTowerSwitch = exports.KingShipLogEvent = exports.TetrisRoundLogEvent = exports.TetrisResultLogEvent = exports.TetrisStartLogEvent = exports.LifePointDrawLogEvent = exports.ClickTermExplanationEvent = exports.EnterViewWithTermsEvent = exports.PhantomArenaDeckUpdateEvent = exports.GachaRecordClickLogEvent = exports.NoticeClickLogEvent = exports.GameInformationClickLogEvent = exports.MobileResCleanUpFinishLogEvent = exports.MobileResCleanUpLogEvent = exports.MobileResCleanUpLogEventContentData = exports.InitialMobileResCleanUpViewLogEvent = exports.SubPackageClearSpaceFinishLogEvent = exports.SubPackageClearSpaceLogEvent = exports.SubPackageOutOfSpaceLogEvent = exports.SubPackageDownLoadLogEvent = exports.SubPackageKeySubPackageLogEvent = exports.DownloadVideoResNotEnoughSpaceLogData = exports.DownloadVideoResLogData = exports.CiacconaEnterMainViewLogEvent = exports.PreDownloadDownloadNoSpaceBeforeStartRecord = exports.PreDownloadDownloadModeSuccessRecord = exports.PreDownloadPauseRecord = exports.PreDownloadDownloadModeSwitchRecord = exports.PreDownloadEntranceRecord = exports.BirthdayRepeatEnterEvent = exports.BirthdaySelectRoleEvent = exports.LinkageClickGoEvent = exports.LinkageSwitchModuleEvent = exports.SdkStartReview = exports.ShareEvent = exports.MailBindJumpToWebViewEvent = exports.MailBindClickEvent = exports.GamepadActiveEvent = exports.SdkPayGetServerBillEvent = exports.FailSdkPayEvent = exports.SuccessSdkPayEvent = exports.StartSdkPayEvent = exports.ActivityPreheatLogData = exports.ActivityRegressLogData = exports.ActivityRecallLogData = exports.WeeklyChallengeGoToClickLogData = void 0, exports.FurniturePlaceDiffLogData = exports.FurniturePlaceLogData = exports.FurnitureDesignLogEvent = exports.DrinksGameplayResultLogEvent = exports.DrinksGameplayInviteLogEvent = exports.OnBattlePassOperationLogEvent = exports.OnClickBattlePassTabViewLogEvent = exports.OnClickRechargeItemLogEvent = exports.OnClickPayShopItemLogEvent = exports.OnOpenGiftPackageDetailsViewLogEvent = exports.OnClickRecommendSkinButtonLogEvent = exports.OnClickPayShopTabLogEvent = exports.OnClickFunctionViewButtonLogEvent = exports.OnClickGachaTryRoleLogEvent = exports.OnClickGachaOperationLogEvent = exports.OnClickGachaScrollLogEvent = exports.OnClickAddCurrencyLogEvent = exports.FindSunSpiritFinishLogEvent = exports.FindSunSpiritStartLogEvent = exports.ExploreEntityLogEvent = exports.MotorcycleMusicPlayLogEvent = exports.PhonographPlayLogEvent = exports.OnClickActivityCategorytab = exports.OnJumpInShortMessageLogEvent = exports.OnSelectShortMessageLogEvent = exports.OnOpenPhoneViewLogEvent = exports.ArtemisLevelUnlockLogEvent = exports.NextVersionContentLogEvent = exports.ActivityPreWarmStayLogEvent = exports.ActivityPreWarmOpenLogEvent = exports.CustomServiceLogEvent = exports.QuestTreeClickAcceptableLogEvent = exports.QuestTreeJumpLogEvent = exports.QuestTreeClickLogEvent = exports.QuestTreeEnterLogEvent = exports.QuestViewEnterLogEvent = exports.FightPhotoTimeDilationLogEvent = exports.FightPhotoTakePhotoLogEvent = exports.RoleSkillInputLogEvent = exports.RoleSkillTreeLogEvent = exports.RoleDevelopSkillRecommendClickLogEvent = exports.RoleDevLogEvent = exports.UiInteractChatLogEvent = exports.UiInteractRouletteLogEvent = exports.UiInteractSpaceKeyLogEvent = exports.ParallelDownloadConfirmBoxOperation = exports.AutoShowParallelDownloadConfirmBox = exports.MotorSummonGetOnLogEvent = exports.MotorDriftLogEvent = exports.MotorFirstSightLogEvent = void 0, exports.AreaTerminalOpenSettingsLogEvent = exports.AreaTerminalOpenLogEvent = exports.AreaTerminalActivitySkipLogEvent = exports.AreaTerminalOpenActivityLogEvent = exports.SheriffReasoningCompleteEvent = exports.SheriffQuestLogEvent = exports.SplashScreenLogEvent = exports.GolemHackingEndEvent = exports.GolemHackingStartEvent = exports.TetrisGameFinishLogEvent = exports.TetrisGameTriggerLogEvent = exports.DropCatchGameplayEndReport = exports.DropCatchGameplayStartReport = exports.PhantomDiscardPlanShareReport = exports.PhantomDiscardPlanAutoDiscardFiveReport = exports.PhantomDiscardLockPlanReport = exports.PhantomDiscardPlanSmartDiscardConfirmReport = exports.PhantomDiscardPlanSmartDiscardReport = exports.PhantomDiscardPlanRecycleReport = exports.PeriodicActivityRewardClearReport = exports.PeriodicActivityRewardAppearReport = exports.PeriodicActivityRedClearReport = exports.PeriodicActivityRedAppearReport = exports.GuessJokerExitSaveReport = exports.FurnitureSaveLogEvent = exports.PhantomDiscardPlanPlanLogData = void 0;
 const UE = require("ue"),
     Json_1 = require("../../../Core/Common/Json"),
     Log_1 = require("../../../Core/Common/Log"),
@@ -179,7 +179,7 @@ let InstFightStartRecord = class InstFightStartRecord extends PlayerCommonLogDat
     }),
     LoginProcessLink = (DeathRecord = __decorate([CheckEventIdUnique("102706")], DeathRecord), exports.DeathRecord = DeathRecord, class LoginProcessLink extends CommonLogData {
         constructor() {
-            super(...arguments), this.event_id = "18000", this.s_trace_id = "", this.s_user_id = "", this.s_user_name = "", this.s_login_step = "", this.s_app_version = "", this.s_launcher_version = "", this.s_resource_version = "", this.s_client_version = "", this.i_error_code = 0, this.s_cpu_info = "", this.s_device_info = "", this.s_driver_date = "", this.s_device_id = "", this.s_command_line = "", this.s_os = "", this.s_os_version = "", this.o_ini_info = []
+            super(...arguments), this.event_id = "18000", this.s_trace_id = "", this.s_user_id = "", this.s_user_name = "", this.s_login_step = "", this.s_app_version = "", this.s_launcher_version = "", this.s_resource_version = "", this.s_client_version = "", this.i_error_code = 0, this.s_cpu_info = "", this.s_device_info = "", this.s_driver_date = "", this.s_device_id = "", this.s_command_line = "", this.s_os = "", this.s_os_version = "", this.o_ini_info = [], this.s_selected_udp_host = "", this.b_udp_host_pick_by_detection = !1
         }
     }),
     ReconvProcessLink = (LoginProcessLink = __decorate([CheckEventIdUnique("18000")], LoginProcessLink), exports.LoginProcessLink = LoginProcessLink, class ReconvProcessLink extends CommonLogData {
@@ -303,7 +303,12 @@ let ActivityViewOpenLogData = class ActivityViewOpenLogData extends PlayerCommon
             super(...arguments), this.event_id = "1029", this.i_activity_id = 0, this.i_activity_type = 0
         }
     }),
-    ActivityRecallLogData = (ActivityLockConditionClickLogData = __decorate([CheckEventIdUnique("1029")], ActivityLockConditionClickLogData), exports.ActivityLockConditionClickLogData = ActivityLockConditionClickLogData, class ActivityRecallLogData extends PlayerCommonLogData {
+    WeeklyChallengeGoToClickLogData = (ActivityLockConditionClickLogData = __decorate([CheckEventIdUnique("1029")], ActivityLockConditionClickLogData), exports.ActivityLockConditionClickLogData = ActivityLockConditionClickLogData, class WeeklyChallengeGoToClickLogData extends PlayerCommonLogData {
+        constructor() {
+            super(...arguments), this.event_id = "1031", this.i_activity_id = 0, this.i_activity_type = 0, this.i_unlock = 0
+        }
+    }),
+    ActivityRecallLogData = (WeeklyChallengeGoToClickLogData = __decorate([CheckEventIdUnique("1031")], WeeklyChallengeGoToClickLogData), exports.WeeklyChallengeGoToClickLogData = WeeklyChallengeGoToClickLogData, class ActivityRecallLogData extends PlayerCommonLogData {
         constructor() {
             super(...arguments), this.i_activity_id = 0, this.i_activity_type = 0, this.i_time_left = 0, this.i_type = 0, this.i_quest_id = 0, this.i_id = 0, this.i_grade_id = 0
         }
@@ -445,10 +450,10 @@ let ActivityViewOpenLogData = class ActivityViewOpenLogData extends PlayerCommon
     }),
     SubPackageClearSpaceFinishLogEvent = (SubPackageClearSpaceLogEvent = __decorate([CheckEventIdUnique("1710")], SubPackageClearSpaceLogEvent), exports.SubPackageClearSpaceLogEvent = SubPackageClearSpaceLogEvent, class SubPackageClearSpaceFinishLogEvent extends CommonLogData {
         constructor() {
-            super(...arguments), this.event_id = "1709", this.i_task_id = 0, this.i_required_space = 0, this.i_remaining_space = 0, this.b_if_storage_alert = !1
+            super(...arguments), this.event_id = "1711", this.i_task_id = 0, this.i_required_space = 0, this.i_remaining_space = 0, this.b_if_storage_alert = !1
         }
     });
-SubPackageClearSpaceFinishLogEvent = __decorate([CheckEventIdUnique("1709")], SubPackageClearSpaceFinishLogEvent), exports.SubPackageClearSpaceFinishLogEvent = SubPackageClearSpaceFinishLogEvent;
+SubPackageClearSpaceFinishLogEvent = __decorate([CheckEventIdUnique("1711")], SubPackageClearSpaceFinishLogEvent), exports.SubPackageClearSpaceFinishLogEvent = SubPackageClearSpaceFinishLogEvent;
 class InitialMobileResCleanUpViewLogEvent extends CommonLogData {
     constructor() {
         super(...arguments), this.event_id = "1712", this.i_remaining_space = 0, this.i_type = 0, this.s_trace_id = "", this.unique_id = "", this.player_id = ""
@@ -594,10 +599,15 @@ let MobileResCleanUpFinishLogEvent = class MobileResCleanUpFinishLogEvent extend
     }),
     RoleDevLogEvent = (UiInteractChatLogEvent = __decorate([CheckEventIdUnique("1809")], UiInteractChatLogEvent), exports.UiInteractChatLogEvent = UiInteractChatLogEvent, class RoleDevLogEvent extends PlayerCommonLogData {
         constructor() {
-            super(...arguments), this.event_id = "1807", this.i_role_id = 0, this.i_role_type = 0, this.i_main_page = 0, this.i_sub_page = 0
+            super(...arguments), this.event_id = "1807", this.i_role_id = 0, this.i_role_type = 0, this.i_main_page = 0, this.i_sub_page = 0, this.i_type = 0
         }
     }),
-    RoleSkillTreeLogEvent = (RoleDevLogEvent = __decorate([CheckEventIdUnique("1807")], RoleDevLogEvent), exports.RoleDevLogEvent = RoleDevLogEvent, class RoleSkillTreeLogEvent extends PlayerCommonLogData {
+    RoleDevelopSkillRecommendClickLogEvent = (RoleDevLogEvent = __decorate([CheckEventIdUnique("1807")], RoleDevLogEvent), exports.RoleDevLogEvent = RoleDevLogEvent, class RoleDevelopSkillRecommendClickLogEvent extends PlayerCommonLogData {
+        constructor() {
+            super(...arguments), this.event_id = "1919", this.i_role_id = 0, this.i_operation = 0
+        }
+    }),
+    RoleSkillTreeLogEvent = (RoleDevelopSkillRecommendClickLogEvent = __decorate([CheckEventIdUnique("1919")], RoleDevelopSkillRecommendClickLogEvent), exports.RoleDevelopSkillRecommendClickLogEvent = RoleDevelopSkillRecommendClickLogEvent, class RoleSkillTreeLogEvent extends PlayerCommonLogData {
         constructor() {
             super(...arguments), this.event_id = "1900"
         }
@@ -886,10 +896,50 @@ let FurnitureSaveLogEvent = class FurnitureSaveLogEvent extends PlayerCommonLogD
             super(...arguments), this.event_id = "1853", this.i_config_id = 0, this.i_result_type = 0, this.i_score = 0
         }
     }),
-    SplashScreenLogEvent = (TetrisGameFinishLogEvent = __decorate([CheckEventIdUnique("1853")], TetrisGameFinishLogEvent), exports.TetrisGameFinishLogEvent = TetrisGameFinishLogEvent, class SplashScreenLogEvent extends PlayerCommonLogData {
+    GolemHackingStartEvent = (TetrisGameFinishLogEvent = __decorate([CheckEventIdUnique("1853")], TetrisGameFinishLogEvent), exports.TetrisGameFinishLogEvent = TetrisGameFinishLogEvent, class GolemHackingStartEvent extends PlayerCommonLogData {
+        constructor() {
+            super(...arguments), this.event_id = "1921", this.i_id = 0, this.i_type = 0, this.i_first_pass = 0, this.s_trace_id = ""
+        }
+    }),
+    GolemHackingEndEvent = (GolemHackingStartEvent = __decorate([CheckEventIdUnique("1921")], GolemHackingStartEvent), exports.GolemHackingStartEvent = GolemHackingStartEvent, class GolemHackingEndEvent extends PlayerCommonLogData {
+        constructor() {
+            super(...arguments), this.event_id = "1922", this.i_id = 0, this.i_first_pass = 0, this.i_result = 0, this.i_pass_time = 0, this.i_total_duration = 0, this.s_trace_id = "", this.o_path = void 0, this.i_count = 0, this.i_recount = 0, this.i_false_count = 0
+        }
+    }),
+    SplashScreenLogEvent = (GolemHackingEndEvent = __decorate([CheckEventIdUnique("1922")], GolemHackingEndEvent), exports.GolemHackingEndEvent = GolemHackingEndEvent, class SplashScreenLogEvent extends PlayerCommonLogData {
         constructor() {
             super(...arguments), this.event_id = "1916", this.i_id = 0
         }
+    }),
+    SheriffQuestLogEvent = (SplashScreenLogEvent = __decorate([CheckEventIdUnique("1916")], SplashScreenLogEvent), exports.SplashScreenLogEvent = SplashScreenLogEvent, class SheriffQuestLogEvent extends PlayerCommonLogData {
+        constructor() {
+            super(...arguments), this.event_id = "1919", this.i_area_id = 0, this.i_quest_id = 0, this.i_quest_status = 0
+        }
+    }),
+    SheriffReasoningCompleteEvent = (SheriffQuestLogEvent = __decorate([CheckEventIdUnique("1919")], SheriffQuestLogEvent), exports.SheriffQuestLogEvent = SheriffQuestLogEvent, class SheriffReasoningCompleteEvent extends PlayerCommonLogData {
+        constructor() {
+            super(...arguments), this.event_id = "1920", this.i_quest_id = 0, this.i_question_id = 0, this.i_result_id = 0, this.o_clue_id = void 0
+        }
+    }),
+    AreaTerminalOpenActivityLogEvent = (SheriffReasoningCompleteEvent = __decorate([CheckEventIdUnique("1920")], SheriffReasoningCompleteEvent), exports.SheriffReasoningCompleteEvent = SheriffReasoningCompleteEvent, class AreaTerminalOpenActivityLogEvent extends PlayerCommonLogData {
+        constructor() {
+            super(...arguments), this.event_id = "1923", this.i_id = 0, this.i_type = 0
+        }
+    }),
+    AreaTerminalActivitySkipLogEvent = (AreaTerminalOpenActivityLogEvent = __decorate([CheckEventIdUnique("1923")], AreaTerminalOpenActivityLogEvent), exports.AreaTerminalOpenActivityLogEvent = AreaTerminalOpenActivityLogEvent, class AreaTerminalActivitySkipLogEvent extends PlayerCommonLogData {
+        constructor() {
+            super(...arguments), this.event_id = "1924", this.i_id = 0, this.i_type = 0
+        }
+    }),
+    AreaTerminalOpenLogEvent = (AreaTerminalActivitySkipLogEvent = __decorate([CheckEventIdUnique("1924")], AreaTerminalActivitySkipLogEvent), exports.AreaTerminalActivitySkipLogEvent = AreaTerminalActivitySkipLogEvent, class AreaTerminalOpenLogEvent extends PlayerCommonLogData {
+        constructor() {
+            super(...arguments), this.event_id = "1925", this.i_type = 0
+        }
+    }),
+    AreaTerminalOpenSettingsLogEvent = (AreaTerminalOpenLogEvent = __decorate([CheckEventIdUnique("1925")], AreaTerminalOpenLogEvent), exports.AreaTerminalOpenLogEvent = AreaTerminalOpenLogEvent, class AreaTerminalOpenSettingsLogEvent extends PlayerCommonLogData {
+        constructor() {
+            super(...arguments), this.event_id = "1926"
+        }
     });
-SplashScreenLogEvent = __decorate([CheckEventIdUnique("1916")], SplashScreenLogEvent), exports.SplashScreenLogEvent = SplashScreenLogEvent;
+AreaTerminalOpenSettingsLogEvent = __decorate([CheckEventIdUnique("1926")], AreaTerminalOpenSettingsLogEvent), exports.AreaTerminalOpenSettingsLogEvent = AreaTerminalOpenSettingsLogEvent;
 //# sourceMappingURL=LogReportDefine.js.map

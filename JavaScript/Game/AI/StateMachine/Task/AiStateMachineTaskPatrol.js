@@ -3,7 +3,6 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.AiStateMachineTaskPatrol = void 0;
 const GlobalData_1 = require("../../../GlobalData"),
-    TsAiController_1 = require("../../Controller/TsAiController"),
     AiStateMachineTask_1 = require("./AiStateMachineTask");
 class AiStateMachineTaskPatrol extends AiStateMachineTask_1.AiStateMachineTask {
     constructor() {
@@ -13,11 +12,10 @@ class AiStateMachineTaskPatrol extends AiStateMachineTask_1.AiStateMachineTask {
         return this.MoveState = t.TaskPatrol.MoveState, this.OpenDebugMode = t.TaskPatrol.OpenDebugMode, !0
     }
     OnEnter(t) {
-        var i = this.Node.AiComponent.TsAiController;
-        i instanceof TsAiController_1.default && (this.Bte = i.AiController, this.JLn = this.Bte.AiPatrol, this.$ie = this.JLn.GetConfig(), this.$ie) && (this.Jh = this.Bte.CharAiDesignComp.Entity, this.Gce = this.Jh.GetComponent(50), this.mBe = this.Jh.GetComponent(113), this.zLn = this.Jh.GetComponent(53), this.Hte = this.Bte.CharActorComp, this.zLn) ? this.ZLn() : this.$ne()
+        this.Bte = this.Node.AiComponent.AiController, this.Bte && (this.JLn = this.Bte.AiPatrol, this.$ie = this.JLn.GetConfig(), this.$ie) && (this.Jh = this.Bte.CharAiDesignComp.Entity, this.Gce = this.Jh.GetComponent(50), this.mBe = this.Jh.GetComponent(113), this.zLn = this.Jh.GetComponent(53), this.Hte = this.Bte.CharActorComp, this.zLn) ? this.ZLn() : this.$ne()
     }
     OnExit(t) {
-        this.Node.TaskFinished || (this.zLn && this.$ie && this.zLn.PausePatrol(this.$ie.SplineEntityId, "AiStateMachineTaskPatrol"), this.eDn(), this.$ne()), this.Gce && (this.Gce.StopMoveNew(), this.Gce.IsSpecialMove = !1)
+        this.Node.TaskFinished || (this.zLn && this.$ie && this.zLn.PausePatrol(this.$ie.SplineEntityId, "AiStateMachineTaskPatrol"), this.eDn(), this.$ne()), this.Gce && (this.Gce.StopMoveNew("AiStateMachineTaskPatrol.OnExit"), this.Gce.IsSpecialMove = !1)
     }
     $ne() {
         this.Node.TaskFinished = !0

@@ -39,7 +39,7 @@ class ActivityTimePointRewardData extends ActivityData_1.ActivityBaseData {
         ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, exports.CLICKKEY, 0, 0, 1)
     }
     GetExDataRedPointShowState() {
-        return this.UVC() || this.GetClickRedDotState()
+        return this.wWC() || this.GetClickRedDotState()
     }
     GetExDataFinishShowState() {
         if (this.nJs.size <= 0) return !1;
@@ -47,7 +47,7 @@ class ActivityTimePointRewardData extends ActivityData_1.ActivityBaseData {
             if (2 !== t.RewardState) return !1;
         return !0
     }
-    UVC() {
+    wWC() {
         for (const t of this.nJs.values())
             if (1 === t.RewardState) return !0;
         return !1

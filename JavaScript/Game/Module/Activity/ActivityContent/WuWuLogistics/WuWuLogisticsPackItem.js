@@ -41,10 +41,10 @@ class WuWuLogisticsPackItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(e, t, i) {
         this.AQo = e, this.SetToggleSelect(t);
-        e = ConfigManager_1.ConfigManager.WuWuLogisticsConfig.GetTaskPackageById(this.AQo), e && this.GetText(5)?.ShowTextNew(e.Title), t = "SP_TurntableNormal_Index0" + this.AQo, e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t), this.SetSpriteByPath(e, this.GetSprite(4), !1), this.gJC(), this.PlaySequencePurely(), t = ActivityControllerHolder_1.ActivityControllerHolder.WuWuLogisticsActivityController.GetActivityData(), e = t?.TargetPackChildTaskHasReceiveReward(this.AQo) || t?.TargetPackHasReceiveReward(this.AQo);
+        e = ConfigManager_1.ConfigManager.WuWuLogisticsConfig.GetTaskPackageById(this.AQo), e && this.GetText(5)?.ShowTextNew(e.Title), t = "SP_TurntableNormal_Index0" + this.AQo, e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t), this.SetSpriteByPath(e, this.GetSprite(4), !1), this.wnp(), this.PlaySequencePurely(), t = ActivityControllerHolder_1.ActivityControllerHolder.WuWuLogisticsActivityController.GetActivityData(), e = t?.TargetPackChildTaskHasReceiveReward(this.AQo) || t?.TargetPackHasReceiveReward(this.AQo);
         this.GetItem(9)?.SetUIActive(e)
     }
-    gJC() {
+    wnp() {
         var e = this.GetItem(1),
             t = this.GetItem(2),
             i = this.GetItem(3),

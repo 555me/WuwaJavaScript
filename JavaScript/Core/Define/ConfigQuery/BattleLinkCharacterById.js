@@ -6,7 +6,7 @@ const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
     Stats_1 = require("../../Common/Stats"),
     ConfigCommon_1 = require("../../Config/ConfigCommon"),
     BattleLinkCharacter_1 = require("../Config/BattleLinkCharacter"),
-    DB = "db_activity.db",
+    DB = "db_dreamlink.db",
     FILE = "m.梦境链接活动.xlsx",
     TABLE = "BattleLinkCharacter",
     COMMAND = "select BinData from `BattleLinkCharacter` where Id=?",
@@ -28,18 +28,18 @@ exports.configBattleLinkCharacterById = {
     GetConfig: (t, n = !0) => {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
         var o = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${t})`),
-            i = (o?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
-        if (i) {
+            e = (o?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
+        if (e) {
             if (n) {
-                var e = KEY_PREFIX + `#${t})`;
-                const a = ConfigCommon_1.ConfigCommon.GetConfig(e);
+                var i = KEY_PREFIX + `#${t})`;
+                const a = ConfigCommon_1.ConfigCommon.GetConfig(i);
                 if (a) return o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
             }
-            if (i = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, t, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", t])) {
-                e = void 0;
-                if ([i, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", t]), i) {
-                    const a = BattleLinkCharacter_1.BattleLinkCharacter.getRootAsBattleLinkCharacter(new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
-                    return n && (i = KEY_PREFIX + `#${t})`, ConfigCommon_1.ConfigCommon.SaveConfig(i, a)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
+            if (e = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, t, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", t])) {
+                i = void 0;
+                if ([e, i] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", t]), e) {
+                    const a = BattleLinkCharacter_1.BattleLinkCharacter.getRootAsBattleLinkCharacter(new byte_buffer_1.ByteBuffer(new Uint8Array(i.buffer)));
+                    return n && (e = KEY_PREFIX + `#${t})`, ConfigCommon_1.ConfigCommon.SaveConfig(e, a)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), a
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

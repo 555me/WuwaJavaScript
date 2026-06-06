@@ -80,7 +80,7 @@ class TsTaskTeamWander extends TsTaskAbortImmediatelyBase_1.default {
     }
     StopMoveToLocation(t) {
         t = t.Entity.GetComponent(50);
-        t && t.MoveController.IsMovingToLocation() && t?.MoveController.StopMoveToLocation(), this.LastDestination?.Reset()
+        t && t.MoveController.IsMovingToLocation() && t?.MoveController.StopMoveToLocation("TsTaskTeamWander.StopMoveToLocation"), this.LastDestination?.Reset()
     }
     SetMoveToLocation(t, i, s) {
         this.TmpVector2.DeepCopy(t);
@@ -94,7 +94,7 @@ class TsTaskTeamWander extends TsTaskAbortImmediatelyBase_1.default {
             UseNearestDirection: !i,
             FaceToPosition: i ? void 0 : s.ActorLocationProxy,
             ResetCondition: () => !1
-        }, !0, !1)
+        }, !0, !1, "TsTaskTeamWander.SetMoveToLocation")
     }
     SetInputParams(t, i, s) {
         4 === this.CurrentMoveDirect ? AiContollerLibrary_1.AiControllerLibrary.ClearInput(this.AIOwner) : (this.TmpVector.DeepCopy(s), GravityUtils_1.GravityUtils.TurnVectorByDirectionInGravityForActor(t, this.TmpVector, this.CurrentMoveDirect), t.Entity.GetComponent(113)?.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Walk ? (AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(t, this.TmpVector, this.TsTurnSpeed), t.SetInputDirect(t.ActorForwardProxy)) : AiContollerLibrary_1.AiControllerLibrary.InputNearestDirection(t, this.TmpVector, this.TmpQuat, this.TmpVector2, this.TsTurnSpeed, !0, i))
@@ -114,7 +114,7 @@ class TsTaskTeamWander extends TsTaskAbortImmediatelyBase_1.default {
     }
     OnClear() {
         var t;
-        this.AIOwner instanceof TsAiController_1.default && ((t = this.AIOwner.AiController.CharActorComp.Entity.GetComponent(50))?.MoveController.StopMoveToLocation(), this.LastDestination.Reset(), AiContollerLibrary_1.AiControllerLibrary.ClearInput(this.AIOwner), this.TsWalkOff || t?.SetWalkOffLedgeRecord(!0))
+        this.AIOwner instanceof TsAiController_1.default && ((t = this.AIOwner.AiController.CharActorComp.Entity.GetComponent(50))?.MoveController.StopMoveToLocation("TsTaskTeamWander.OnClear"), this.LastDestination.Reset(), AiContollerLibrary_1.AiControllerLibrary.ClearInput(this.AIOwner), this.TsWalkOff || t?.SetWalkOffLedgeRecord(!0))
     }
 }
 exports.default = TsTaskTeamWander;

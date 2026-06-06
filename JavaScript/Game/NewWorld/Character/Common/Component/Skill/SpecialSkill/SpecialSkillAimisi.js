@@ -18,7 +18,7 @@ const UE = require("ue"),
 exports.AIMISI_MORPH_EXPLORE_SKILL_ID = 121001;
 class SpecialSkillAimisi extends SpecialSkillMorphBase_1.SpecialSkillMorphBase {
     constructor() {
-        super(...arguments), this.EIe = void 0, this.epm = void 0, this.tpm = void 0, this.jfC = !1, this.xie = (e, i) => {
+        super(...arguments), this.EIe = void 0, this.epm = void 0, this.tpm = void 0, this.fvC = !1, this.xie = (e, i) => {
             e = e.Entity?.Id === this.SpecialSkillComponent.Entity.Id;
             i?.Entity?.Id === this.SpecialSkillComponent.Entity.Id ? this.l5g("Aimisi下场", !0) : e && this._5g("Aimisi上场", !0)
         }, this.OnCharacterMorphTypeChanged = (e, i, t) => {
@@ -64,15 +64,15 @@ class SpecialSkillAimisi extends SpecialSkillMorphBase_1.SpecialSkillMorphBase {
         }), this.tpm = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.SpecialSkillComponent.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, 1), this.tpm?.Valid || CombatLog_1.CombatLog.Error("Skill", this.SpecialSkillComponent.Entity, "无法找到艾弥斯伴生物")
     }
     OnEnd() {
-        super.OnEnd(), this.BuffComp?.SetDeferredCueCreationEnable(!1), this.jfC && this.l5g("Aimisi实体销毁", !0), EventSystem_1.EventSystem.RemoveWithTarget(this.SpecialSkillComponent.Entity, EventDefine_1.EEventName.CharBeforeInterruptWithTarget, this.ipm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie)
+        super.OnEnd(), this.BuffComp?.SetDeferredCueCreationEnable(!1), this.fvC && this.l5g("Aimisi实体销毁", !0), EventSystem_1.EventSystem.RemoveWithTarget(this.SpecialSkillComponent.Entity, EventDefine_1.EEventName.CharBeforeInterruptWithTarget, this.ipm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie)
     }
     _5g(e, i = !1) {
         var t = ModelManager_1.ModelManager.ExploreModel;
-        t && (i || this.SpecialSkillComponent.Entity.Id === ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.Id) && void 0 !== (i = this.MorphComp?.GetMorphType()) && 0 !== i && (t.CheckNeedChangeSkill(exports.AIMISI_MORPH_EXPLORE_SKILL_ID, 1) && RouletteController_1.RouletteController.ExploreSkillSetRequest(exports.AIMISI_MORPH_EXPLORE_SKILL_ID, void 0, !0), t.SetExploreSkillId(exports.AIMISI_MORPH_EXPLORE_SKILL_ID, 1, e), this.jfC = !0)
+        t && (i || this.SpecialSkillComponent.Entity.Id === ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.Id) && void 0 !== (i = this.MorphComp?.GetMorphType()) && 0 !== i && (t.CheckNeedChangeSkill(exports.AIMISI_MORPH_EXPLORE_SKILL_ID, 1) && RouletteController_1.RouletteController.ExploreSkillSetRequest(exports.AIMISI_MORPH_EXPLORE_SKILL_ID, void 0, !0), t.SetExploreSkillId(exports.AIMISI_MORPH_EXPLORE_SKILL_ID, 1, e), this.fvC = !0)
     }
     l5g(e, i = !1) {
         var t = ModelManager_1.ModelManager.ExploreModel;
-        t && (i || this.SpecialSkillComponent.Entity.Id === ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.Id) && (t.ResetExplodeSkillId(1, e), i = t.GetTopLayerExplodeSkillId(), RouletteController_1.RouletteController.ExploreSkillSetRequest(i, void 0, !0), this.jfC = !1)
+        t && (i || this.SpecialSkillComponent.Entity.Id === ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.Id) && (t.ResetExplodeSkillId(1, e), i = t.GetTopLayerExplodeSkillId(), RouletteController_1.RouletteController.ExploreSkillSetRequest(i, void 0, !0), this.fvC = !1)
     }
 }
 exports.SpecialSkillAimisi = SpecialSkillAimisi;

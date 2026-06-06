@@ -95,6 +95,15 @@ class FloroRanchSubDungeonData {
     get MaxCoin() {
         return this.Inu
     }
+    get EnvironmentTextList() {
+        return this.Lo.EnvironmentText
+    }
+    get RecommendCardsList() {
+        return this.Lo.RecommendCards
+    }
+    get RecommendToysList() {
+        return this.Lo.RecommendToys
+    }
 }
 exports.FloroRanchSubDungeonData = FloroRanchSubDungeonData;
 //# sourceMappingURL=FloroRanchSubDungeonData.js.map

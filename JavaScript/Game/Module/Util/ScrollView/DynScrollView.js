@@ -126,6 +126,19 @@ class DynamicScrollView {
     async ScrollToItemIndex(t, i = !0, s = !1) {
         await this.uNo(t, i, s)
     }
+    ScrollToItemIndexForNavigation(t, i = 0, s) {
+        this.XGo.ScrollToItemIndexForNavigation(t)
+    }
+    ScrollToItemIndexByOffset(i) {
+        let s = this.XGo.PaddingVertical;
+        for (let t = 0; t < i; t++) {
+            var e = this.r7[t],
+                e = this.$Go.GetItemSize(e);
+            s += e.Y + this.XGo.SpacingVertical
+        }
+        var t = (this.XGo.ContentUIItem?.GetHeight() ?? 0) - (this.XGo.ContentParentUIItem?.GetHeight() ?? 0);
+        0 < t && this.XGo.SetScrollProgress(Math.min(s / t, 1))
+    }
     async WaitForInit() {
         await Promise.all(this.ZGo.values())
     }

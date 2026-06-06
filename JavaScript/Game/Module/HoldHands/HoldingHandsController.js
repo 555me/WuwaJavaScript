@@ -20,10 +20,10 @@ class HoldingHandsController extends ControllerBase_1.ControllerBase {
         return ModelManager_1.ModelManager.HoldingHandsModel
     }
     static OnInit() {
-        return Net_1.Net.Register(17414, this.C7u), !0
+        return Net_1.Net.Register(21418, this.C7u), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(17414), !0
+        return Net_1.Net.UnRegister(21418), !0
     }
     static TickPriority2(e) {
         this.ITu(e)
@@ -51,15 +51,15 @@ class HoldingHandsController extends ControllerBase_1.ControllerBase {
     }
     static RequestHoldHands(e, o, t, r, n, a = !0, i = "") {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 82, "[HoldingHandsController.RequestHoldHands]", ["key", e], ["leader", o.Id], ["follower", t.Id], ["leaderHandType", r], ["waitAnim", n], ["waitServer", a], ["reason", i]);
-        var l, s, d, g = o.Entity?.GetComponent(329),
-            t = t.Entity?.GetComponent(329);
+        var l, s, d, g = o.Entity?.GetComponent(330),
+            t = t.Entity?.GetComponent(330);
         g ? t ? (s = g.GetRelationByHand(r), d = t.GetRelationByHand(1 - r), l = s && d && s === d && s.Leader === g && s.Follower === t, s?.Key && this.RequestReleaseHands(s.Key, "同实体重复添加", !1, !l), d?.Key && this.Model?.GetRelation(d?.Key) && this.RequestReleaseHands(d.Key, "同实体重复添加", !1, !l), this.Model?.GetRelation(e) && this.RequestReleaseHands(e, "同Key重复添加", !1, !0), n ? this.RequestInvitation(e, g, t, r, a) : this.RequestAddBinding(e, g, t, r, !0, a), s = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity, o.Id === s?.Id && ((d = new LogReportDefine_1.HoldHandEnterLogEvent).reason = i + (n ? "邀请" : "直接牵手"), LogReportController_1.LogReportController.LogReport(d))) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 82, "[HoldingHandsController.RequestHoldHands] 无法获取牵手目标组件") : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 82, "[HoldingHandsController.RequestHoldHands] 无法获取牵手发起者组件")
     }
     static RequestInvitation(o, t, r, n, e = !0) {
         var a;
-        t.IsSitDown() ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 82, "[HoldingHandsController.RequestInvitation] Leader已在坐下，无法邀请", ["key", o]) : (a = this.bWu(t, r, n, !0), e ? Net_1.Net.Call(16727, a, e => {
+        t.IsSitDown() ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 82, "[HoldingHandsController.RequestInvitation] Leader已在坐下，无法邀请", ["key", o]) : (a = this.bWu(t, r, n, !0), e ? Net_1.Net.Call(15620, a, e => {
             e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? this.b9d(o, t, r, n) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 82, "[HoldingHandsController.RequestInvitation] HoldHandRequest返回错误", ["ErrorCode", e.Q4n])
-        }) : (this.b9d(o, t, r, n), Net_1.Net.Call(16727, a, () => {})))
+        }) : (this.b9d(o, t, r, n), Net_1.Net.Call(15620, a, () => {})))
     }
     static RequestAddBinding(o, t, r, n, a, e = !0) {
         const i = () => {
@@ -67,20 +67,20 @@ class HoldingHandsController extends ControllerBase_1.ControllerBase {
             this.AddBinding(o, t, r, n).NoLerpNextUpdate = !0, a && (e = r.GetFollowingPosition(t), r.ActorComp?.TeleportAndFindStandLocation(e), r.MoveComp?.MoveController?.PushMoveInfo(), r.ActorComp?.SetActorRotation(t.ActorComp.ActorRotation, "跳过动画直接牵手时传送被牵手者并设置旋转"), r.ActorComp?.ClearInput())
         };
         var l = this.bWu(t, r, n, !0);
-        e ? Net_1.Net.Call(16727, l, e => {
+        e ? Net_1.Net.Call(15620, l, e => {
             e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? i() : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 82, "[HoldingHandsController.RequestAddBinding] HoldHandRequest返回错误", ["ErrorCode", e.Q4n])
-        }) : (i(), Net_1.Net.Call(16727, l, () => {}))
+        }) : (i(), Net_1.Net.Call(15620, l, () => {}))
     }
     static RequestReleaseHands(e, o = "", t = !1, r = !0) {
         var n, a, i = this.Model?.GetRelation(e);
-        i ? (n = i.Leader, a = i.Follower, n && a && (this.R9d(e, t), r && (t = this.bWu(n, a, i.LeaderHandType, !1), Net_1.Net.Call(16727, t, () => {}), i = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity, n.Entity.Id === i?.Id) && ((t = new LogReportDefine_1.HoldHandExitLogEvent).reason = o, LogReportController_1.LogReportController.LogReport(t)), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 82, "[HoldingHandsController.RequestReleaseHands]", ["key", e], ["reason", o], ["sendRequest", r], ["leader", n.Entity.Id], ["follower", a.Entity.Id])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 82, "[HoldingHandsController.RequestReleaseHands] key不存在", ["key", e])
+        i ? (n = i.Leader, a = i.Follower, n && a && (this.R9d(e, t), r && (t = this.bWu(n, a, i.LeaderHandType, !1), Net_1.Net.Call(15620, t, () => {}), i = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity, n.Entity.Id === i?.Id) && ((t = new LogReportDefine_1.HoldHandExitLogEvent).reason = o, LogReportController_1.LogReportController.LogReport(t)), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 82, "[HoldingHandsController.RequestReleaseHands]", ["key", e], ["reason", o], ["sendRequest", r], ["leader", n.Entity.Id], ["follower", a.Entity.Id])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 82, "[HoldingHandsController.RequestReleaseHands] key不存在", ["key", e])
     }
     static bWu(e, o, t, r) {
         var n = Protocol_1.Aki.Protocol.J8u.create();
         return n.ORs = ModelManager_1.ModelManager.CreatureModel.GetWorldOwner(), n.F4n = e.ActorComp.CreatureData.GetCreatureDataId(), n.TVn = o.ActorComp.CreatureData.GetCreatureDataId(), n.i7u = t, n.r7u = r, n
     }
     static SitOnCharCheckHoldHands(r, n) {
-        r = r.GetComponent(329);
+        r = r.GetComponent(330);
         if (n && r?.ActorComp) {
             var a = r?.OnLeaderSitDown(),
                 i = a?.Follower;
@@ -139,10 +139,10 @@ class HoldingHandsController extends ControllerBase_1.ControllerBase {
         }
     }
     static ForceNoLerpNextUpdate(e) {
-        (e.Entity?.GetComponent(329))?.SetBindingsNoLerp()
+        (e.Entity?.GetComponent(330))?.SetBindingsNoLerp()
     }
     static GetFollowers(o) {
-        var t = o.Entity?.GetComponent(329);
+        var t = o.Entity?.GetComponent(330);
         if (t) {
             var r = [];
             for (let e = 0; e <= 1; e++) {
@@ -155,6 +155,6 @@ class HoldingHandsController extends ControllerBase_1.ControllerBase {
 }(exports.HoldingHandsController = HoldingHandsController).C7u = e => {
     var e = MathUtils_1.MathUtils.LongToNumber(e.F4n),
         o = ModelManager_1.ModelManager.CreatureModel?.GetEntity(e);
-    o?.Valid ? (o = o.Entity?.GetComponent(329)) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 82, "[HoldingHandsController.OnStopHoldHandNotify]", ["leader", o.Entity.Id]), o.ReleaseAllHands("Notify", !1, !1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 82, "[HoldingHandsController.OnStopHoldHandNotify] Entity没有牵手Component", ["id", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 82, "[HoldingHandsController.OnStopHoldHandNotify] 找不到对应的Entity", ["id", e])
+    o?.Valid ? (o = o.Entity?.GetComponent(330)) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 82, "[HoldingHandsController.OnStopHoldHandNotify]", ["leader", o.Entity.Id]), o.ReleaseAllHands("Notify", !1, !1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 82, "[HoldingHandsController.OnStopHoldHandNotify] Entity没有牵手Component", ["id", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 82, "[HoldingHandsController.OnStopHoldHandNotify] 找不到对应的Entity", ["id", e])
 }, HoldingHandsController.t$u = new Array;
 //# sourceMappingURL=HoldingHandsController.js.map

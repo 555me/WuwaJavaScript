@@ -344,8 +344,8 @@ let SceneItemOutletComponent = SceneItemOutletComponent_1 = class SceneItemOutle
             n = t.GetComponent(217);
         const r = t.GetComponent(169);
         t = Protocol_1.Aki.Protocol.Sds.create(), t.F4n = MathUtils_1.MathUtils.NumberToLong(e), t._Kn = MathUtils_1.MathUtils.NumberToLong(i), t.uKn = 1, e = Protocol_1.Aki.Protocol.Gks.create(), i = n.ActorLocationProxy, e.X = i.X, e.Y = i.Y, e.Z = i.Z, i = Protocol_1.Aki.Protocol.D2s.create(), n = n.ActorRotationProxy;
-        i.Pitch = n.Pitch, i.Roll = n.Roll, i.Yaw = n.Yaw, t.l8n = e, t._8n = i, Net_1.Net.Call(29464, t, t => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 31, "[Manipulate] Match outlet net response!", ["active", t.uKn]), t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 17880) : r.AfterRequestMatch(1 === t.uKn, this.Entity)
+        i.Pitch = n.Pitch, i.Roll = n.Roll, i.Yaw = n.Yaw, t.l8n = e, t._8n = i, Net_1.Net.Call(16965, t, t => {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 31, "[Manipulate] Match outlet net response!", ["active", t.uKn]), t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 21037) : r.AfterRequestMatch(1 === t.uKn, this.Entity)
         })
     }
     fza(t) {
@@ -358,8 +358,8 @@ let SceneItemOutletComponent = SceneItemOutletComponent_1 = class SceneItemOutle
             a = t.GetComponent(217),
             h = a.ActorLocationProxy,
             a = a.ActorRotationProxy;
-        i.N5n = this.qvn.Row, i.F5n = this.qvn.Col, i.V5n = s.Rotation, r.X = h.X, r.Y = h.Y, r.Z = h.Z, o.Pitch = a.Pitch, o.Roll = a.Roll, o.Yaw = a.Yaw, n.l8n = r, n._8n = o, e.G5n = MathUtils_1.MathUtils.NumberToLong(this.Entity.GetComponent(0).GetCreatureDataId()), e.O5n = MathUtils_1.MathUtils.NumberToLong(t.GetComponent(0).GetCreatureDataId()), e.H5n = 1, e.k5n = i, e.sKn = n, Net_1.Net.Call(28082, e, t => {
-            t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 17880)
+        i.N5n = this.qvn.Row, i.F5n = this.qvn.Col, i.V5n = s.Rotation, r.X = h.X, r.Y = h.Y, r.Z = h.Z, o.Pitch = a.Pitch, o.Roll = a.Roll, o.Yaw = a.Yaw, n.l8n = r, n._8n = o, e.G5n = MathUtils_1.MathUtils.NumberToLong(this.Entity.GetComponent(0).GetCreatureDataId()), e.O5n = MathUtils_1.MathUtils.NumberToLong(t.GetComponent(0).GetCreatureDataId()), e.H5n = 1, e.k5n = i, e.sKn = n, Net_1.Net.Call(15835, e, t => {
+            t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 21037)
         })
     }
     GetType() {

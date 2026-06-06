@@ -15,8 +15,8 @@ class PhoneMsgChatData {
             if (0 < this.ContentStr.length) {
                 var s = this.ContentStr.length;
                 for (const a of ModelManager_1.ModelManager.PhoneMsgModel.MsgInputTimeList) {
-                    var i = a.GetDelayTime(s);
-                    if (0 <= i) return this.ScrollWaitTimeType = 2, void(this.ScrollWaitTime = i)
+                    var e = a.GetDelayTime(s);
+                    if (0 <= e) return this.ScrollWaitTimeType = 2, void(this.ScrollWaitTime = e)
                 }
             }
             this.ScrollWaitTimeType = 3, this.ScrollWaitTime = 1e3
@@ -53,8 +53,8 @@ class ChatTalkTabItemData {
             default:
                 this.UnFinishIconSelect = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("PhoneMsgNormalIconSel"), this.UnFinishIconNormal = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("PhoneMsgNormalIconNml"), t.IsRead && (this.IsFinish = !0)
         }
-        var i = ModelManager_1.ModelManager.PhoneMsgModel.GetFirstMsgDataByShortMsgId(t.ShortMsgId);
-        this.Title = i ? i[2] : ""
+        var e = ModelManager_1.ModelManager.PhoneMsgModel.GetFirstMsgDataByShortMsgId(t.ShortMsgId);
+        this.Title = e ? e[2] : ""
     }
 }
 exports.ChatTalkTabItemData = ChatTalkTabItemData;
@@ -90,6 +90,9 @@ class PhoneMsgDialogItemData {
     GetConfig() {
         return ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatDialogConfig(this.DialogId)
     }
+    IsHasRedDot() {
+        return ModelManager_1.ModelManager.PhoneMsgModel.IsChatShowHasRedDotById(this.DialogId)
+    }
 }
 exports.PhoneMsgDialogItemData = PhoneMsgDialogItemData;
 class PhoneMsgBgItemData {
@@ -98,6 +101,9 @@ class PhoneMsgBgItemData {
     }
     GetConfig() {
         return ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(this.BgId)
+    }
+    IsHasRedDot() {
+        return ModelManager_1.ModelManager.PhoneMsgModel.IsChatShowHasRedDotById(this.BgId)
     }
 }
 exports.PhoneMsgBgItemData = PhoneMsgBgItemData;

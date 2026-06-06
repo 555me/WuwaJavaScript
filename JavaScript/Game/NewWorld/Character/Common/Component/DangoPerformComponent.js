@@ -64,11 +64,11 @@ let DangoPerformComponent = class DangoPerformComponent extends StackableChessCo
         if (this.ActorComp?.Valid) return this.cz.DeepCopy(this.ActorComp.ActorLocationProxy), t = (t = ModelManager_1.ModelManager.DangoGlobalModel.Config) ? t.StackInterval : 0, this.cz.Z += t * SCALE_SIZE, this.cz
     }
     OnPreviousMoveStateChange(t, e, i, s) {
-        e ? (this.JumpHeight = t.JumpHeight, this.JumpDistance = t.JumpDistance, (s ? i : !i) ? this.kS1(this.JumpHeight, this.JumpDistance) : this.abC(this.JumpHeight, this.JumpDistance)) : (this.JumpHeight = 0, this.JumpDistance = 0, this.OS1())
+        e ? (this.JumpHeight = t.JumpHeight, this.JumpDistance = t.JumpDistance, (s ? i : !i) ? this.kS1(this.JumpHeight, this.JumpDistance) : this.rDC(this.JumpHeight, this.JumpDistance)) : (this.JumpHeight = 0, this.JumpDistance = 0, this.OS1())
     }
     Move(t, e, i, s) {
         var r;
-        this.ActorComp?.Valid ? (r = ModelManager_1.ModelManager.DangoGlobalModel.Config) && (this.Asr.DeepCopy(this.ActorComp.ActorLocationProxy), this.Dpc.DeepCopy(t), this.Dpc.Z += this.ActorComp.HalfHeight * SCALE_SIZE, this.Upc.DeepCopy(e), this.Ppc = s, this.tu = 1, this.Apc = 0, t = this.Dpc.Z - this.Asr.Z, this.BDc = 0 <= t ? MathCommon_1.MathCommon.Clamp(t / r.MaxRiseHeightEdge, 0, 1) : MathCommon_1.MathCommon.Clamp(t / r.MaxFallHeightEdge, -1, 0), this.JumpHeight = t, this.JumpDistance = Vector_1.Vector.Distance(this.Dpc, this.Asr), i ? this.kS1(this.JumpHeight, this.JumpDistance) : this.abC(this.JumpHeight, this.JumpDistance)) : this.Bpc()
+        this.ActorComp?.Valid ? (r = ModelManager_1.ModelManager.DangoGlobalModel.Config) && (this.Asr.DeepCopy(this.ActorComp.ActorLocationProxy), this.Dpc.DeepCopy(t), this.Dpc.Z += this.ActorComp.HalfHeight * SCALE_SIZE, this.Upc.DeepCopy(e), this.Ppc = s, this.tu = 1, this.Apc = 0, t = this.Dpc.Z - this.Asr.Z, this.BDc = 0 <= t ? MathCommon_1.MathCommon.Clamp(t / r.MaxRiseHeightEdge, 0, 1) : MathCommon_1.MathCommon.Clamp(t / r.MaxFallHeightEdge, -1, 0), this.JumpHeight = t, this.JumpDistance = Vector_1.Vector.Distance(this.Dpc, this.Asr), i ? this.kS1(this.JumpHeight, this.JumpDistance) : this.rDC(this.JumpHeight, this.JumpDistance)) : this.Bpc()
     }
     Teleport(t, e) {
         this.ActorComp && (this.cz.DeepCopy(t), this.cz.Z += this.ActorComp.HalfHeight * SCALE_SIZE, this.ActorComp.SetActorLocationAndRotation(this.cz.ToUeVector(), e.ToUeRotator(), "ChessTeleport", !1))
@@ -108,7 +108,7 @@ let DangoPerformComponent = class DangoPerformComponent extends StackableChessCo
     kS1(t, e) {
         this.rRe?.IsValid() && this.rRe.StartJumpWithParams(t, e)
     }
-    abC(t, e) {
+    rDC(t, e) {
         this.rRe?.IsValid() && this.rRe.StartJumpBackwardWithParams(t, e)
     }
     qS1(t) {

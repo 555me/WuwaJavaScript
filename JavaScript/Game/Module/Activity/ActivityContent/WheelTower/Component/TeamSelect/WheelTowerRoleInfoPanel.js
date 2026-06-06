@@ -16,7 +16,7 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../../../Util/LguiUtil");
 class WheelTowerRoleInfoPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.OnClickConfirm = void 0, this.ESc = void 0, this.jlo = void 0, this.nmf = void 0, this.eAC = void 0, this.dFe = 0, this.mqu = () => {
+        super(...arguments), this.OnClickConfirm = void 0, this.ESc = void 0, this.jlo = void 0, this.nmf = void 0, this.oBC = void 0, this.dFe = 0, this.mqu = () => {
             var e = new RoleSkillItem;
             return e.SetToggleCallback(this.Rrf), e
         }, this.Rrf = e => {
@@ -34,7 +34,7 @@ class WheelTowerRoleInfoPanel extends UiPanelBase_1.UiPanelBase {
                 RoleIdList: e,
                 Source: 1
             }, ControllerHolder_1.ControllerHolder.RoleController.OpenRoleMainViewByParam(e))
-        }, this.zPC = e => {
+        }, this.tBC = e => {
             e = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIdByIndex(this.dFe, e);
             ModelManager_1.ModelManager.RoleModel.IsInGamePlayRoleEdit ? ControllerHolder_1.ControllerHolder.RoleController.ModifyRoleSkillBranchInCurrentGamePlay(this.dFe, e) : ControllerHolder_1.ControllerHolder.RoleController.RequestRoleSkillBranchModify(this.dFe, e)
         }
@@ -71,7 +71,7 @@ class WheelTowerRoleInfoPanel extends UiPanelBase_1.UiPanelBase {
     async OnBeforeStartAsync() {
         this.ESc = new GenericLayout_1.GenericLayout(this.GetMultiTemplateLayout(1), () => new RoleTagMediumIconItem_1.RoleTagMediumIconItem), this.jlo = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.mqu);
         var e = [];
-        this.nmf = new WarningTips, e.push(this.nmf.CreateByActorAsync(this.GetItem(19).GetOwner())), this.eAC = new TeamRoleSelectSkillBranchItem_1.TeamRoleSelectSkillBranchItem, this.eAC.SwitchBranchHandler = this.zPC, e.push(this.eAC.CreateByActorAsync(this.GetItem(21).GetOwner())), await Promise.all(e)
+        this.nmf = new WarningTips, e.push(this.nmf.CreateByActorAsync(this.GetItem(19).GetOwner())), this.oBC = new TeamRoleSelectSkillBranchItem_1.TeamRoleSelectSkillBranchItem, this.oBC.SwitchBranchHandler = this.tBC, e.push(this.oBC.CreateByActorAsync(this.GetItem(21).GetOwner())), await Promise.all(e)
     }
     OnStart() {
         this.GetItem(16)?.SetUIActive(!1)
@@ -137,7 +137,7 @@ class WheelTowerRoleInfoPanel extends UiPanelBase_1.UiPanelBase {
     C9f() {
         var e = this.dFe,
             t = ModelManager_1.ModelManager.RoleModel.IsRoleHasBranch(e);
-        this.eAC?.SetUiActive(t), t ? (this.GetItem(20).SetUIActive(!0), this.eAC?.SetActiveBranchIndex(ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIndexInCurrentGamePlay(e)), this.eAC?.RefreshIcon(e => {
+        this.oBC?.SetUiActive(t), t ? (this.GetItem(20).SetUIActive(!0), this.oBC?.SetActiveBranchIndex(ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIndexInCurrentGamePlay(e)), this.oBC?.RefreshIcon(e => {
             var t = this.dFe,
                 t = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIdByIndex(t, e),
                 e = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchConfigById(t);

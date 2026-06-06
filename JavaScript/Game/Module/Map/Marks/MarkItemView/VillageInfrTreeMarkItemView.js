@@ -7,15 +7,15 @@ const EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     ConfigMarkItemView_1 = require("./ConfigMarkItemView");
 class VillageInfrTreeMarkItemView extends ConfigMarkItemView_1.ConfigMarkItemView {
     constructor(e) {
-        super(e), this.x5C = () => {
+        super(e), this.CHC = () => {
             this.Holder.UpdateGamePlayState(), this.MarkItemTopRightIconHandle.Update(), this.MarkItemTopRightIconHandle.ApplyModified()
         }
     }
     RegisterEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VillageInfrTreeDataUpdate, this.x5C)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VillageInfrTreeDataUpdate, this.CHC)
     }
     UnRegisterEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VillageInfrTreeDataUpdate, this.x5C)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VillageInfrTreeDataUpdate, this.CHC)
     }
 }
 exports.VillageInfrTreeMarkItemView = VillageInfrTreeMarkItemView;

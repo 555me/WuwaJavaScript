@@ -49,15 +49,15 @@ const cpp_1 = require("cpp"),
     TWO_THOUSAND = 2e3,
     RECONNECT_TIME_OUT = 2e4;
 class ReconnectResult {
-    constructor(e, o, n = void 0, t = !1) {
-        this.Result = 0, this.Step = ReconnectDefine_1.EReconnectProcessStep.Max, this.ErrorCode = void 0, this.IsPermittedSilentLogin = !1, this.Result = e, this.Step = o, this.ErrorCode = n, this.IsPermittedSilentLogin = t
+    constructor(e, o, n = void 0, r = !1) {
+        this.Result = 0, this.Step = ReconnectDefine_1.EReconnectProcessStep.Max, this.ErrorCode = void 0, this.IsPermittedSilentLogin = !1, this.Result = e, this.Step = o, this.ErrorCode = n, this.IsPermittedSilentLogin = r
     }
 }
 
 function reportReconnectProcess(e, o = Protocol_1.Aki.Protocol.Q4n.KRs) {
     var n = ModelManager_1.ModelManager.LoginModel.GetSdkLoginConfig(),
-        t = new LogReportDefine_1.ReconvProcessLink;
-    t.s_trace_id = ModelManager_1.ModelManager.ReConnectModel.ReconvTraceId, t.s_player_id = ModelManager_1.ModelManager.PlayerInfoModel.GetId()?.toString() ?? "0", t.s_user_id = n?.Uid ?? "", t.s_user_name = n?.UserName ?? ModelManager_1.ModelManager.LoginModel.GetAccount(), t.s_reconv_step = ReconnectDefine_1.EReconnectProcessStep[e], t.s_app_version = UE.KuroLauncherLibrary.GetAppVersion(), t.s_launcher_version = LocalStorage_1.LocalStorage.GetDeviceSaved(LocalStorageDefine_1.ELocalStorageDeviceKey.LauncherPatchVersion, t.s_app_version), t.s_resource_version = LocalStorage_1.LocalStorage.GetDeviceSaved(LocalStorageDefine_1.ELocalStorageDeviceKey.PatchVersion, t.s_app_version), t.s_client_version = BaseConfigController_1.BaseConfigController.GetVersionString(), t.i_error_code = o, LogReportController_1.LogReportController.LogReport(t)
+        r = new LogReportDefine_1.ReconvProcessLink;
+    r.s_trace_id = ModelManager_1.ModelManager.ReConnectModel.ReconvTraceId, r.s_player_id = ModelManager_1.ModelManager.PlayerInfoModel.GetId()?.toString() ?? "0", r.s_user_id = n?.Uid ?? "", r.s_user_name = n?.UserName ?? ModelManager_1.ModelManager.LoginModel.GetAccount(), r.s_reconv_step = ReconnectDefine_1.EReconnectProcessStep[e], r.s_app_version = UE.KuroLauncherLibrary.GetAppVersion(), r.s_launcher_version = LocalStorage_1.LocalStorage.GetDeviceSaved(LocalStorageDefine_1.ELocalStorageDeviceKey.LauncherPatchVersion, r.s_app_version), r.s_resource_version = LocalStorage_1.LocalStorage.GetDeviceSaved(LocalStorageDefine_1.ELocalStorageDeviceKey.PatchVersion, r.s_app_version), r.s_client_version = BaseConfigController_1.BaseConfigController.GetVersionString(), r.i_error_code = o, LogReportController_1.LogReportController.LogReport(r)
 }
 class ReConnectController extends UiControllerBase_1.UiControllerBase {
     static OnInit() {
@@ -96,15 +96,15 @@ class ReConnectController extends UiControllerBase_1.UiControllerBase {
         if (!o?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("Reconnect", 3, "[BackToGame] 创建WBP_UILoading失败"), !1;
         if (o.AddToViewport(), !o.IsInViewport()) return Log_1.Log.CheckError() && Log_1.Log.Error("Reconnect", 3, "[BackToGame] WBP_UILoading的IsInViewport为false"), !1;
         var n = (e.LoadingWidget = o).Title.Font,
-            t = LanguageSystem_1.LanguageSystem.GetLanguageDefineByCode(LanguageSystem_1.LanguageSystem.PackageLanguage),
-            t = FNameUtil_1.FNameUtil.GetDynamicFName(t.LanguageCode);
-        n.TypefaceFontName = t, o.Tips.Font.TypefaceFontName = t;
-        o.ProgressText.Font.TypefaceFontName = t, o.Title.SetText(e.LoadingTitle), o.Tips.SetText(e.LoadingTips), o.SetProgress(e.Progress, o.FirstProgressRatio, !0);
+            r = LanguageSystem_1.LanguageSystem.GetLanguageDefineByCode(LanguageSystem_1.LanguageSystem.PackageLanguage),
+            r = FNameUtil_1.FNameUtil.GetDynamicFName(r.LanguageCode);
+        n.TypefaceFontName = r, o.Tips.Font.TypefaceFontName = r;
+        o.ProgressText.Font.TypefaceFontName = r, o.Title.SetText(e.LoadingTitle), o.Tips.SetText(e.LoadingTips), o.SetProgress(e.Progress, o.FirstProgressRatio, !0);
         n = ResourceSystem_1.ResourceSystem.Load(e.LoadingTexturePath, UE.Texture2D, "Ui.NetUi");
         if (o.Image_Background?.SetBrushFromTexture(n), UE.KuroStaticLibrary.SynchronizeProperties(o.Title), UE.KuroStaticLibrary.SynchronizeProperties(o.Tips), UE.KuroStaticLibrary.SynchronizeProperties(o.ProgressText), !ModelManager_1.ModelManager.LoginModel.SaveBackToGameData(e, !0)) return UE.KuroStaticLibrary.DestroyObject(o), Log_1.Log.CheckError() && Log_1.Log.Error("Reconnect", 3, "[BackToGame] 保存BackToGameData到C++失败", ["Reason", "TryBackToGame"]), !1;
         AudioSystem_1.AudioSystem.SetState("reconnect_auto_login", "in_auto_login"), ModelManager_1.ModelManager.ReConnectModel.CancelShowMaskTimer(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BackLoginView), Net_1.Net.Disconnect(0), Heartbeat_1.Heartbeat.StopHeartBeat(HeartbeatDefine_1.EStopHeartbeat.BackLoginAndEnterGame);
-        t = ReConnectController.Cso;
-        return UiManager_1.UiManager.IsViewShow("NetWorkMaskView") ? UiManager_1.UiManager.CloseView("NetWorkMaskView", t) : t(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.FEstimation.Enable 0"), !0
+        r = ReConnectController.Cso;
+        return UiManager_1.UiManager.IsViewShow("NetWorkMaskView") ? UiManager_1.UiManager.CloseView("NetWorkMaskView", r) : r(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.FEstimation.Enable 0"), !0
     }
     static qGi() {
         var e = ModelManager_1.ModelManager.LoginModel.HasBackToGameData() ? 203 : 38,
@@ -197,17 +197,18 @@ exports.ReConnectController = ReConnectController, (_a = ReConnectController).ls
     }
 }, ReConnectController.yso = () => {
     ModelManager_1.ModelManager.ReConnectModel.CancelShowMaskTimer(), ModelManager_1.ModelManager.ReConnectModel.IsRpcEmpty() && UiManager_1.UiManager.IsViewOpen("NetWorkMaskView") && UiManager_1.UiManager.CloseView("NetWorkMaskView"), reportReconnectProcess(ReconnectDefine_1.EReconnectProcessStep.ReconvSuccess);
-    var e = ModelManager_1.ModelManager.LoginModel.GetReconnectToken();
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("Reconnect", 8, "重连流程, 重登成功!", ["重连后下行包:", Net_1.Net.GetDownStreamSeqNo()], ["重连后token", e]), ModelManager_1.ModelManager.ReConnectModel.ClearReconnectData(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ReConnectSuccess), Heartbeat_1.Heartbeat.BeginHeartBeat(HeartbeatDefine_1.EBeginHeartbeat.ReConnectSuccess)
+    var e = ModelManager_1.ModelManager.LoginModel.GetReconnectToken(),
+        e = (Log_1.Log.CheckInfo() && Log_1.Log.Info("Reconnect", 8, "重连流程, 重登成功!", ["重连后下行包:", Net_1.Net.GetDownStreamSeqNo()], ["重连后token", e]), ModelManager_1.ModelManager.ReConnectModel.ClearReconnectData(), ThirdPartySdkManager_1.ThirdPartySdkManager.Logout(), ModelManager_1.ModelManager.PlayerInfoModel.GetId());
+    ThirdPartySdkManager_1.ThirdPartySdkManager.SetUserInfoForTpSafe(e.toString(), e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ReConnectSuccess), Heartbeat_1.Heartbeat.BeginHeartBeat(HeartbeatDefine_1.EBeginHeartbeat.ReConnectSuccess)
 }, ReConnectController.Iso = (e, o = void 0, n = !1) => {
     if (Net_1.Net.Disconnect(1), ModelManager_1.ModelManager.ReConnectModel.ResetReconnectStatus(), e === ReconnectDefine_1.EReconnectProcessStep.ReconvRet && void 0 !== o) Log_1.Log.CheckInfo() && Log_1.Log.Info("Reconnect", 8, "重连流程, 服务器拒绝，尝试重新进游戏", ["ErrorCode", o]), reportReconnectProcess(ReconnectDefine_1.EReconnectProcessStep.ReconvFail), n && ReConnectController.CreateBackToGameData(1), ReConnectController.mso(ReconnectDefine_1.EBackLoginViewReason.ReconnectError, !0);
     else if (ModelManager_1.ModelManager.ReConnectModel.IsReConnectMaxCount()) ModelManager_1.ModelManager.ReConnectModel.AddTryCount(), ModelManager_1.ModelManager.ReConnectModel.ReSetReConnectCount(), ModelManager_1.ModelManager.ReConnectModel.IsTryMaxCount() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Reconnect", 8, "已达最大重连流程次数,不再尝试重连!"), ReConnectController.mso(ReconnectDefine_1.EBackLoginViewReason.ReconnectMax, !0), reportReconnectProcess(ReconnectDefine_1.EReconnectProcessStep.ReconvFail)) : (ReConnectController.gso(0).then(ReConnectController.Mso, ReConnectController.Eso), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ReConnectFail));
     else {
         e = ModelManager_1.ModelManager.ReConnectModel.AddReConnectCount();
-        const t = Math.pow(2, e) * ONE_THOUSAND + (Math.random() * TWO_THOUSAND - ONE_THOUSAND);
+        const r = Math.pow(2, e) * ONE_THOUSAND + (Math.random() * TWO_THOUSAND - ONE_THOUSAND);
         TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            ModelManager_1.ModelManager.ReConnectModel.IsReConnectIdSame() && ReConnectController.gso(t).then(ReConnectController.Mso, ReConnectController.Eso)
-        }, t), void Net_1.Net.StartReconnecting()
+            ModelManager_1.ModelManager.ReConnectModel.IsReConnectIdSame() && ReConnectController.gso(r).then(ReConnectController.Mso, ReConnectController.Eso)
+        }, r), void Net_1.Net.StartReconnecting()
     }
 };
 //# sourceMappingURL=ReConnectController.js.map

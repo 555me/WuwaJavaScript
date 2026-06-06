@@ -4,8 +4,6 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.WeaponSkinTabView = void 0;
 const UE = require("ue"),
     MultiTextLang_1 = require("../../../../../Core/Define/ConfigQuery/MultiTextLang"),
-    EventDefine_1 = require("../../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     UiTabViewBase_1 = require("../../../../Ui/Base/UiTabViewBase"),
@@ -27,11 +25,7 @@ const UE = require("ue"),
     WeaponSkinViewModel_1 = require("./WeaponSkinViewModel");
 class WeaponSkinTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.L9m = void 0, this.yil = void 0, this.GridLayout = void 0, this.ObtainLayout = void 0, this.N2i = void 0, this.O2i = void 0, this.dmo = void 0, this.S6_ = !0, this.D01 = () => {
-            this.ReleaseWeaponObserver();
-            var e = ModelManager_1.ModelManager.WeaponModel.GetWeaponInstanceByRoleId(this.L9m.RoleId);
-            this.RecoverySceneRoleActorBySkin(e.GetIncId(), this.yil.GetEquipSkinId())
-        }, this.ojm = e => {
+        super(...arguments), this.L9m = void 0, this.yil = void 0, this.GridLayout = void 0, this.ObtainLayout = void 0, this.N2i = void 0, this.O2i = void 0, this.dmo = void 0, this.S6_ = !0, this.ojm = e => {
             1 === e ? (this.yil.SetWeaponUiVisible(!0), this.L9m.SetRootUiVisible(!0)) : (this.yil.SetWeaponUiVisible(!1), this.L9m.SetRootUiVisible(!1))
         }, this.njm = e => {
             this.yil.SetIsInShowWeapon(1 === e)
@@ -93,20 +87,22 @@ class WeaponSkinTabView extends UiTabViewBase_1.UiTabViewBase {
         this.GetExtendToggle(4)?.SetToggleState(e)
     }
     AddEventListener() {
-        this.yil?.AddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkinRootViewDestroy, this.D01)
+        this.yil?.AddEventListener()
     }
     RemoveEventListener() {
-        this.yil?.RemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkinRootViewDestroy, this.D01)
+        this.yil?.RemoveEventListener()
     }
     OnBeforeShow() {
-        this.S6_ ? this.S6_ = !1 : this.GridLayout.RefreshByData(this.yil.GetSkinDataList()), this.sjm(), RoleController_1.RoleController.PlayRoleMontage(6, !1), this.SwitchWeaponSkinModel(this.L9m.WeaponIncId, this.yil.GetSelectedSkinId(), this.yil.GetIsInShowWeapon()), this.yil.GetIsInShowWeapon() ? (ModelManager_1.ModelManager.WeaponModel.SetCurSelectViewName(2), this.L9m.SetModelState(1)) : (ModelManager_1.ModelManager.WeaponModel.SetCurSelectViewName(1), this.L9m.SetModelState(0))
+        this.yil.RefreshEquipSkinId(), this.S6_ ? this.S6_ = !1 : this.GridLayout.RefreshByData(this.yil.GetSkinDataList()), this.sjm(), RoleController_1.RoleController.PlayRoleMontage(6, !1), this.SwitchWeaponSkinModel(this.L9m.WeaponIncId, this.yil.GetSelectedSkinId(), this.yil.GetIsInShowWeapon()), this.yil.GetIsInShowWeapon() ? (ModelManager_1.ModelManager.WeaponModel.SetCurSelectViewName(2), this.L9m.SetModelState(1)) : (ModelManager_1.ModelManager.WeaponModel.SetCurSelectViewName(1), this.L9m.SetModelState(0))
     }
     OnBeforeHide() {
         var e;
         this.yil.GetIsInShowWeapon() && (this.yil.SetIsInShowWeapon(!1, !0), e = this.yil.GetIsInShowWeapon() ? 1 : 0, this.GetExtendToggle(4)?.SetToggleState(e), this.RecoverySceneRoleActor(), this.LKt(), ModelManager_1.ModelManager.WeaponModel.SetCurSelectViewName(1))
     }
     OnBeforeDestroy() {
-        this.yil.UnBind(this.fTu), UiLayer_1.UiLayer.SetShowMaskLayer("WeaponSkinCamera", !1)
+        this.yil.UnBind(this.fTu), UiLayer_1.UiLayer.SetShowMaskLayer("WeaponSkinCamera", !1), this.ReleaseWeaponObserver();
+        var e = ModelManager_1.ModelManager.WeaponModel.GetWeaponInstanceByRoleId(this.L9m.RoleId);
+        e && this.RecoverySceneRoleActorBySkin(e.GetIncId(), this.yil.GetEquipSkinId())
     }
     sjm() {
         var e = this.yil.GetSelectedSkinId(),
@@ -188,11 +184,11 @@ class WeaponSkinTabView extends UiTabViewBase_1.UiTabViewBase {
         ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("WeaponSkinReplaceTip")
     }
     TrySendPbEquipTakeOnRequest(e, i) {
-        var t, n, a = ModelManager_1.ModelManager.WeaponSkinModel.GetRoleIdBySkinId(i),
+        var t, a, n = ModelManager_1.ModelManager.WeaponSkinModel.GetRoleIdBySkinId(i),
             r = () => {
                 WeaponSkinController_1.WeaponSkinController.SendEquipSkinRequest(e, i)
             };
-        a ? (t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(226), n = ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(i).Name, n = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(n), a = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(a).GetName(), t.SetTextArgs(n, a), t.FunctionMap.set(2, r), ConfirmBoxController_1.ConfirmBoxController.ShowConfirmBoxNew(t)) : r()
+        n ? (t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(226), a = ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(i).Name, a = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(a), n = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(n).GetName(), t.SetTextArgs(a, n), t.FunctionMap.set(2, r), ConfirmBoxController_1.ConfirmBoxController.ShowConfirmBoxNew(t)) : r()
     }
 }
 exports.WeaponSkinTabView = WeaponSkinTabView;

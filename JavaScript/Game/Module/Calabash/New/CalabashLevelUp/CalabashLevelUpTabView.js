@@ -34,7 +34,7 @@ class CalabashGridData {
 }
 class CalabashGrid extends AutoAttachItem_1.AutoAttachItem {
     constructor() {
-        super(...arguments), this.ButtonFunction = void 0, this.CheckToggleCanClick = void 0, this.ItemCurve = void 0, this.mcp = !1, this.UHl = () => !this.CheckToggleCanClick || this.CheckToggleCanClick(), this.Xpt = () => {
+        super(...arguments), this.ButtonFunction = void 0, this.CheckToggleCanClick = void 0, this.ItemCurve = void 0, this.TLp = !1, this.UHl = () => !this.CheckToggleCanClick || this.CheckToggleCanClick(), this.Xpt = () => {
             this.ButtonFunction?.(this.CurrentShowItemIndex)
         }
     }
@@ -65,37 +65,37 @@ class CalabashGrid extends AutoAttachItem_1.AutoAttachItem {
         var e = t.Level,
             i = ModelManager_1.ModelManager.CalabashModel.GetReceiveRewardStateByLevel(e),
             a = e <= ModelManager_1.ModelManager.CalabashModel.GetCalabashLevel(),
-            r = (this.mcp = a, this.GetItem(4).SetUIActive(2 === i), this.GetItem(8).SetUIActive(3 === i), t.IsMaxLevel ? this.GetItem(5).SetUIActive(!1) : (this.GetItem(5).SetUIActive(!0), i = t.MaxExp, r = t.OverFlowExp, this.GetSprite(6).SetFillAmount(r / i), this.GetSprite(7).SetFillAmount(t.LimitExp / i)), this.GetCurrentSelectedState());
-        this.GetExtendToggle(9)?.SetToggleState(r ? 1 : 0), this.SetSelectState(r), this.Olt(e), this.gcp(r, a), this.W2m(e, a), this.fcp(a, t.IsMaxLevel)
+            r = (this.TLp = a, this.GetItem(4).SetUIActive(2 === i), this.GetItem(8).SetUIActive(3 === i), t.IsMaxLevel ? this.GetItem(5).SetUIActive(!1) : (this.GetItem(5).SetUIActive(!0), i = t.MaxExp, r = t.OverFlowExp, this.GetSprite(6).SetFillAmount(r / i), this.GetSprite(7).SetFillAmount(t.LimitExp / i)), this.GetCurrentSelectedState());
+        this.GetExtendToggle(9)?.SetToggleState(r ? 1 : 0), this.SetSelectState(r), this.Olt(e), this.RLp(r, a), this.W2m(e, a), this.LLp(a, t.IsMaxLevel)
     }
-    ePC(t, e) {
+    WUC(t, e) {
         this.GetItem(10)?.SetUIActive(e)
     }
-    fcp(t, e) {
+    LLp(t, e) {
         this.GetItem(12)?.SetUIActive(t && e), this.GetItem(13)?.SetUIActive(t && e)
     }
-    tPC(t, e) {
+    KUC(t, e) {
         e = !e;
         this.GetItem(11)?.SetUIActive(e)
     }
     W2m(t, e) {
-        ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashConfigByLevel(t) ? (this.ePC(t, e), this.tPC(t, e)) : (this.ePC(0, e), this.tPC(0, e))
+        ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashConfigByLevel(t) ? (this.WUC(t, e), this.KUC(t, e)) : (this.WUC(0, e), this.KUC(0, e))
     }
     Olt(t) {
         var e = this.GetText(3);
         e && e.SetText(t.toString())
     }
-    gcp(t, e) {
+    RLp(t, e) {
         var i = this.GetText(3);
         i && i.SetChangeColor(!(t || e), i.changeColor)
     }
     OnSelect() {
-        this.SetSelectState(!0), this.Xpt(), this.GetExtendToggle(9)?.SetToggleState(1), this.gcp(!0, this.mcp)
+        this.SetSelectState(!0), this.Xpt(), this.GetExtendToggle(9)?.SetToggleState(1), this.RLp(!0, this.TLp)
     }
     OnUnSelect() {
         this.SetSelectState(!1);
         let t = !0;
-        this.GetCurrentSelectedState() && (t = !1), this.GetExtendToggle(9)?.SetToggleState(0, !1, t), this.gcp(!1, this.mcp)
+        this.GetCurrentSelectedState() && (t = !1), this.GetExtendToggle(9)?.SetToggleState(0, !1, t), this.RLp(!1, this.TLp)
     }
     SetSelectState(t) {}
     OnMoveItem() {}

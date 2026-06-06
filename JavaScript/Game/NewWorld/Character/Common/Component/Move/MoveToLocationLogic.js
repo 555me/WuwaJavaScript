@@ -4,7 +4,9 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.MoveToPointConfig = exports.MoveToLocation = void 0;
 const UE = require("ue"),
     Log_1 = require("../../../../../../Core/Common/Log"),
+    Time_1 = require("../../../../../../Core/Common/Time"),
     CommonDefine_1 = require("../../../../../../Core/Define/CommonDefine"),
+    TickProcessSystem_1 = require("../../../../../../Core/Tick/TickProcessSystem"),
     MathCommon_1 = require("../../../../../../Core/Utils/Math/MathCommon"),
     Quat_1 = require("../../../../../../Core/Utils/Math/Quat"),
     Vector_1 = require("../../../../../../Core/Utils/Math/Vector"),
@@ -22,10 +24,13 @@ const UE = require("ue"),
     PER_TICK_MIN_MOVE_SPEED = 30;
 class MoveToLocation {
     constructor() {
-        this.Jh = void 0, this.Hte = void 0, this.oRe = void 0, this.mBe = void 0, this.mie = MOVE_STATE_CHANGE_SECOND, this.nRi = -0, this.WJo = Vector_1.Vector.Create(), this.c6a = Vector_1.Vector.Create(), this.wDe = 0, this.KJo = Vector_1.Vector.Create(0, 0, 0), this.aqn = Vector_1.Vector.Create(0, 0, 0), this.hqn = void 0, this.lqn = Vector_1.Vector.Create(0, 0, 0), this.dJo = 0, this._qn = void 0
+        this.Jh = void 0, this.Hte = void 0, this.oRe = void 0, this.mBe = void 0, this.mie = MOVE_STATE_CHANGE_SECOND, this.nRi = -0, this.WJo = Vector_1.Vector.Create(), this.c6a = Vector_1.Vector.Create(), this.wDe = 0, this.KJo = Vector_1.Vector.Create(0, 0, 0), this.aqn = Vector_1.Vector.Create(0, 0, 0), this.hqn = void 0, this.lqn = Vector_1.Vector.Create(0, 0, 0), this.dJo = 0, this.B$a = 0, this._qn = void 0
     }
     GetCurrentMoveToLocation() {
         return this.hqn?.Position ?? void 0
+    }
+    UpdateConfigMoveState(t) {
+        this.hqn && (this.hqn.MoveState = t)
     }
     GetLastMoveToLocation() {
         let t = this.hqn?.Position;
@@ -45,7 +50,13 @@ class MoveToLocation {
         return !!t && (this.ht(), this.uqn(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "开始移动。", ["PbDataId", this.Hte.CreatureData.GetPbDataId()], ["EntityId", this.Hte.Entity.Id], ["Config", t], ["CollisionEnable", this.Hte.DisableCollisionHandle?.Empty]), !0)
     }
     UpdateMove(t) {
-        this.hqn && (MoveToLocationController_1.MoveToLocationController.DebugDraw && GlobalData_1.GlobalData.IsPlayInEditor && this.IJo(), this.mie += t, this.mie > MOVE_STATE_CHANGE_SECOND && (this.mie = 0, this.yJo()), this.UpdateMoveToDirection() ? (!this.cqn() || this.hqn.ResetCondition && !this.hqn.ResetCondition() || this.mqn(t), this.MoveEnd(1)) : this.hqn.ReturnTimeoutFailed && t > MathCommon_1.MathCommon.KindaSmallNumber && this.UJo(t))
+        var i;
+        this.hqn && (MoveToLocationController_1.MoveToLocationController.DebugDraw && GlobalData_1.GlobalData.IsPlayInEditor && this.IJo(), this.mie += t, this.mie > MOVE_STATE_CHANGE_SECOND && (this.mie = 0, this.yJo()), !(i = this.UpdateMoveToDirection()) && 0 === this.B$a && this.wXp(t) ? this.B$a = TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(0, !0, () => {
+            this.B$a = 0, this.ResetPullbackLocation()
+        }) : i ? (!this.cqn() || this.hqn.ResetCondition && !this.hqn.ResetCondition() || this.mqn(t), this.MoveEnd(1)) : this.hqn.ReturnTimeoutFailed && t > MathCommon_1.MathCommon.KindaSmallNumber && this.UJo(t))
+    }
+    ResetPullbackLocation() {
+        this.B$a || (this.hqn.UpdateTargetPosition(), this.KJo.DeepCopy(this.hqn.Position), this.mqn(.001 * Time_1.Time.DeltaTime), this.MoveEnd(1))
     }
     Dispose() {
         this.StopMove()
@@ -57,12 +68,13 @@ class MoveToLocation {
         var t;
         return this.ezo(), !!this.tzo() || (this.WJo.Normalize(), this.mBe && this.mBe.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb ? (MoveToLocation.jJo.DeepCopy(this.Hte.ActorQuatProxy), MoveToLocation.jJo.Inverse(MoveToLocation.jJo), MoveToLocation.jJo.RotateVector(this.WJo, this.WJo), t = this.WJo.X, this.WJo.X = this.WJo.Z, this.WJo.Z = t, this.Hte.SetInputDirect(this.WJo)) : (t = this.hqn.TurnSpeed * (this.Jh?.GetTickInterval() ?? 1), this.Hte.SetOverrideTurnSpeed(t), !this.mBe || this.mBe.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Walk || this.hqn?.IsForward ? (AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(this.Hte, this.WJo, t, this.hqn.IsFly), this.Hte.SetInputDirect(this.Hte.ActorForwardProxy)) : (this.hqn.FaceToPosition && (MoveToLocation.sqn.DeepCopy(this.hqn.FaceToPosition), MoveToLocation.sqn.SubtractionEqual(this.Hte.ActorLocationProxy)), AiContollerLibrary_1.AiControllerLibrary.InputNearestDirection(this.Hte, this.WJo, MoveToLocation.jJo, MoveToLocation.RTe, this.hqn.TurnSpeed, this.hqn.UseNearestDirection, this.hqn.FaceToPosition ? MoveToLocation.sqn : void 0))), !1)
     }
-    StopMove() {
-        this.hqn && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "StopMove ClearInput", ["PbDataId", this.wDe], ["EntityId", this.Jh.Id]), this.ht(), this.Hte.ClearInput(), this.hqn?.Clear(), this.hqn = void 0)
+    StopMove(t) {
+        this.hqn && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "StopMove ClearInput", ["PbDataId", this.wDe], ["EntityId", this.Jh.Id], ["Context", t]), this.ht(), this.Hte.ClearInput(), this.hqn?.Clear(), this.hqn = void 0)
     }
     MoveEnd(t) {
-        var i = this.hqn?.UpdateNextPoint();
-        1 === t && i ? this.HAl() : (this.hqn?.RunCallbackList(t), this.ht(), this.StopMove(), this.hqn?.Clear(), this.hqn = void 0)
+        var i = this.hqn?.HasNextPoint() ?? !1,
+            o = this.hqn?.UpdateNextPoint();
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "MoveEnd", ["PbDataId", this.wDe], ["EntityId", this.Jh?.Id], ["State", t], ["HasNextPointBefore", i], ["AdvanceToNextPoint", o ?? !1], ["Target", this.hqn?.Position], ["Current", this.Hte?.ActorLocationProxy]), 1 === t && o ? (this.dJo = this.hqn.ReturnTimeoutFailed, this.HAl()) : (this.hqn?.RunCallbackList(t), this.ht(), this.StopMove(), this.hqn?.Clear(), this.hqn = void 0)
     }
     uqn(t) {
         this.aqn.DeepCopy(this.Hte.ActorLocationProxy), t instanceof MoveToPointConfig ? this.hqn = t : this.hqn ? this.hqn.DeepCopy(t) : this.hqn = new MoveToPointConfig(t, this.lqn), this.dJo = this.hqn.ReturnTimeoutFailed
@@ -88,11 +100,11 @@ class MoveToLocation {
         }), t && i.SetMaxSpeed(t)) : (t && i.SetMaxSpeed(t), (i = this.hqn.MoveState) && CharacterUnifiedStateTypes_1.legalMoveStates.get(this.mBe.PositionState).has(i) && this.mBe.SetMoveState(i)))
     }
     dqn() {
-        this.KJo.DeepCopy(this.hqn.Position), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "经过目标位置，更新拉回点记录", ["PbDataId", this.wDe], ["EntityId", this.Jh.Id], ["LastPatrolPoint", this.KJo], ["CurrentPoint", this.Hte.ActorLocationProxy])
+        this.hqn.UpdateTargetPosition(), this.KJo.DeepCopy(this.hqn.Position), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "经过目标位置，更新拉回点记录", ["PbDataId", this.wDe], ["EntityId", this.Jh.Id], ["LastPatrolPoint", this.KJo], ["CurrentPoint", this.Hte.ActorLocationProxy])
     }
     mqn(t) {
         var i;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 42, "Reset目标位置", ["PbDataId", this.wDe], ["EntityId", this.Jh.Id], ["deltaSeconds", t], ["LastPatrolPoint", this.KJo], ["CurrentPoint", this.Hte.ActorLocationProxy], ["Distance", Vector_1.Vector.Dist2D(this.KJo, this.Hte.ActorLocationProxy)]), this.oRe?.MainAnimInstance?.ConsumeExtractedRootMotion(1), this.Hte.ClearInput(), this.oRe && 1 < this.Jh.GetTickInterval() ? (i = this.oRe.GetMeshTransform(), this.rzo(), this.oRe.SetModelBuffer(i, t * CommonDefine_1.MILLIONSECOND_PER_SECOND * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)) : this.rzo(), Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 42, "Reset目标位置结束", ["PbDataId", this.wDe], ["EntityId", this.Jh.Id], ["ActorLocation", this.Hte.ActorLocationProxy], ["Distance", Vector_1.Vector.Dist2D(this.KJo, this.Hte.ActorLocationProxy)]), this.KJo.Set(0, 0, 0)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "Reset目标位置", ["PbDataId", this.wDe], ["EntityId", this.Jh.Id], ["deltaSeconds", t], ["LastPatrolPoint", this.KJo], ["CurrentPoint", this.Hte.ActorLocationProxy], ["Distance", Vector_1.Vector.Dist2D(this.KJo, this.Hte.ActorLocationProxy)]), this.oRe?.MainAnimInstance?.ConsumeExtractedRootMotion(1), this.Hte.ClearInput(), this.oRe && 1 < this.Jh.GetTickInterval() ? (i = this.oRe.GetMeshTransform(), this.rzo(), this.oRe.SetModelBuffer(i, t * CommonDefine_1.MILLIONSECOND_PER_SECOND * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)) : this.rzo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "Reset目标位置结束", ["PbDataId", this.wDe], ["EntityId", this.Jh.Id], ["ActorLocation", this.Hte.ActorLocationProxy], ["Distance", Vector_1.Vector.Dist2D(this.KJo, this.Hte.ActorLocationProxy)]), this.KJo.Set(0, 0, 0)
     }
     rzo() {
         this.hqn.IsFly ? this.Hte.SetActorLocation(this.KJo.ToUeVector(), "拉回目标点设置坐标", !1) : this.Hte.FixBornLocation("拉回目标点地面修正", !0, this.KJo, !1, !0) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "未能检测到地面，没设置拉回目标点", ["EntityId", this.Jh.Id], ["PbDataId", this.Hte.CreatureData.GetPbDataId()], ["LastPatrolPoint", this.KJo], ["ActorLocation", this.Hte.ActorLocationProxy])
@@ -105,6 +117,10 @@ class MoveToLocation {
         var t = this.Hte.ActorVelocityProxy.Size();
         MoveToLocation.jye.MultiplyEqual(t), this.Hte.ActorVelocityProxy.Set(MoveToLocation.jye.X, MoveToLocation.jye.Y, MoveToLocation.jye.Z)
     }
+    wXp(t) {
+        var i, o, s = this.hqn;
+        return !(!s?.ForceResetOnLargeDelta || !s.ReferencePosition || 1 <= this.KJo.Size() || this.nRi <= s.Distance + RESET_LOCATION_TOLERANCE || (i = this.Jh?.GetTickInterval() ?? 1) <= 1 && t < .18 || (o = Math.sqrt(GravityUtils_1.GravityUtils.GetDistSquared2dForActor(this.Hte, this.Hte.ActorLocationProxy, this.Hte.LastActorLocation))) < s.LargeDeltaResetMinMove || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[MoveToLocation] ForceResetForLargeDelta", ["PbDataId", this.wDe], ["EntityId", this.Jh.Id], ["deltaSeconds", t], ["TickInterval", i], ["MovedDist", o], ["CurrentDistance", this.nRi], ["TargetLocation", s.Position], ["ActorLocation", this.Hte.ActorLocationProxy], ["LastActorLocation", this.Hte.LastActorLocation]), 0))
+    }
     IJo() {
         if (this.hqn && GlobalData_1.GlobalData.IsPlayInEditor) {
             this._qn || (this._qn = new UE.LinearColor(.5 < Math.random() ? 0 : 1, .5 < Math.random() ? 0 : 1, .5 < Math.random() ? 0 : 1, 0));
@@ -116,7 +132,7 @@ class MoveToLocation {
 }(exports.MoveToLocation = MoveToLocation).jye = Vector_1.Vector.Create(), MoveToLocation.RTe = Vector_1.Vector.Create(), MoveToLocation.sqn = Vector_1.Vector.Create(), MoveToLocation.jJo = Quat_1.Quat.Create();
 class MoveToPointConfig {
     constructor(t, i) {
-        this.Cqn = void 0, this.ReferencePosition = void 0, this.IsFly = !1, this.IsForward = !1, this.ReturnTimeoutFailed = 0, this.Distance = MoveToPointConfig.DefaultDistance, this.TurnSpeed = MoveToPointConfig.DefaultTurnSpeed, this.MoveState = void 0, this.UseNearestDirection = !1, this.MoveSpeed = void 0, this.NextMovePointConfig = void 0, this.FaceToPosition = void 0, this.ResetCondition = void 0, this.CallbackList = void 0, this.Cqn = i || Vector_1.Vector.Create(), this.Cqn.DeepCopy(t.Position), this.NextMovePointConfig = t.NextMovePointConfig ?? void 0, this.Distance = t.Distance ?? MoveToPointConfig.DefaultDistance, this.TurnSpeed = t.TurnSpeed ?? MoveToPointConfig.DefaultTurnSpeed, this.MoveState = t.MoveState ?? void 0, this.IsFly = t.IsFly ?? !1, this.IsForward = t.IsForward ?? !1, this.ReturnTimeoutFailed = t.ReturnTimeoutFailed ?? 0, this.UseNearestDirection = t.UseNearestDirection ?? !1, this.MoveSpeed = t.MoveSpeed ?? void 0, this.FaceToPosition = t.FaceToPosition ?? void 0, this.CallbackList = [], t.CallbackList && 0 < t.CallbackList.length && this.CallbackList.push(...t.CallbackList), t.ResetCondition && (this.ResetCondition = t.ResetCondition), t.ReferencePosition && (this.ReferencePosition = t.ReferencePosition)
+        this.Cqn = void 0, this.ReferencePosition = void 0, this.IsFly = !1, this.IsForward = !1, this.ReturnTimeoutFailed = 0, this.Distance = MoveToPointConfig.DefaultDistance, this.TurnSpeed = MoveToPointConfig.DefaultTurnSpeed, this.MoveState = void 0, this.UseNearestDirection = !1, this.MoveSpeed = void 0, this.NextMovePointConfig = void 0, this.FaceToPosition = void 0, this.ResetCondition = void 0, this.CallbackList = void 0, this.ForceResetOnLargeDelta = !1, this.LargeDeltaResetMinMove = 120, this.Cqn = i || Vector_1.Vector.Create(), this.Cqn.DeepCopy(t.Position), this.NextMovePointConfig = t.NextMovePointConfig ?? void 0, this.Distance = t.Distance ?? MoveToPointConfig.DefaultDistance, this.TurnSpeed = t.TurnSpeed ?? MoveToPointConfig.DefaultTurnSpeed, this.MoveState = t.MoveState ?? void 0, this.IsFly = t.IsFly ?? !1, this.IsForward = t.IsForward ?? !1, this.ReturnTimeoutFailed = t.ReturnTimeoutFailed ?? 0, this.UseNearestDirection = t.UseNearestDirection ?? !1, this.MoveSpeed = t.MoveSpeed ?? void 0, this.FaceToPosition = t.FaceToPosition ?? void 0, this.CallbackList = [], t.CallbackList && 0 < t.CallbackList.length && this.CallbackList.push(...t.CallbackList), t.ResetCondition && (this.ResetCondition = t.ResetCondition), t.ReferencePosition && (this.ReferencePosition = t.ReferencePosition), this.ForceResetOnLargeDelta = t.ForceResetOnLargeDelta ?? !1, this.LargeDeltaResetMinMove = t.LargeDeltaResetMinMove ?? 120
     }
     get Position() {
         return this.Cqn
@@ -125,7 +141,7 @@ class MoveToPointConfig {
         return !(!this.ReferencePosition || this.HasNextPoint() || (this.Cqn.DeepCopy(this.ReferencePosition()), 0))
     }
     DeepCopy(t) {
-        this.Cqn.DeepCopy(t.Position), this.Distance = t.Distance ?? MoveToPointConfig.DefaultDistance, this.TurnSpeed = t.TurnSpeed ?? MoveToPointConfig.DefaultTurnSpeed, this.MoveState = t.MoveState ?? void 0, this.IsFly = t.IsFly ?? !1, this.IsForward = t.IsForward ?? !1, this.ReturnTimeoutFailed = t.ReturnTimeoutFailed ?? 0, this.UseNearestDirection = t.UseNearestDirection ?? !1, this.MoveSpeed = t.MoveSpeed, this.FaceToPosition = t.FaceToPosition, this.CallbackList = t.CallbackList, this.ResetCondition = t.ResetCondition, this.ReferencePosition = t.ReferencePosition, this.NextMovePointConfig = t.NextMovePointConfig
+        this.Cqn.DeepCopy(t.Position), this.Distance = t.Distance ?? MoveToPointConfig.DefaultDistance, this.TurnSpeed = t.TurnSpeed ?? MoveToPointConfig.DefaultTurnSpeed, this.MoveState = t.MoveState ?? void 0, this.IsFly = t.IsFly ?? !1, this.IsForward = t.IsForward ?? !1, this.ReturnTimeoutFailed = t.ReturnTimeoutFailed ?? 0, this.UseNearestDirection = t.UseNearestDirection ?? !1, this.MoveSpeed = t.MoveSpeed, this.FaceToPosition = t.FaceToPosition, this.CallbackList = t.CallbackList, this.ResetCondition = t.ResetCondition, this.ReferencePosition = t.ReferencePosition, this.NextMovePointConfig = t.NextMovePointConfig, this.ForceResetOnLargeDelta = t.ForceResetOnLargeDelta ?? !1, this.LargeDeltaResetMinMove = t.LargeDeltaResetMinMove ?? 120
     }
     RunCallbackList(t) {
         if (this.CallbackList && 0 !== this.CallbackList.length)

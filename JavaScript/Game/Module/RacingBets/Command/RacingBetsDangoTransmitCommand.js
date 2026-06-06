@@ -9,10 +9,10 @@ const Log_1 = require("../../../../Core/Common/Log"),
     RacingBetsCommandBase_1 = require("./RacingBetsCommandBase");
 class RacingBetsDangoTransmitCommand extends RacingBetsCommandBase_1.RacingBetsCommandBase {
     constructor() {
-        super(...arguments), this.CommandType = 14, this.xbC = void 0
+        super(...arguments), this.CommandType = 14, this.PDC = void 0
     }
     Init(e) {
-        this.xbC = e
+        this.PDC = e
     }
     async OnExecute() {
         var e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData()?.Id;
@@ -21,7 +21,7 @@ class RacingBetsDangoTransmitCommand extends RacingBetsCommandBase_1.RacingBetsC
                 n = [],
                 o = [],
                 r = [];
-            for (const m of this.xbC.R5n) {
+            for (const m of this.PDC.R5n) {
                 var s = m.Kz_,
                     t = ((m.Eps - 1) % a + a) % a + 1,
                     t = ConfigManager_1.ConfigManager.RacingBetsConfig.GetPointIdBySortId(e, t),
@@ -33,7 +33,7 @@ class RacingBetsDangoTransmitCommand extends RacingBetsCommandBase_1.RacingBetsC
                     High: i
                 })
             }
-            ChessController_1.ChessController.BatchTeleportItemsToPointSorted(n), 0 !== this.xbC.Xgp && await ChessController_1.ChessController.ChessItemPerformAsync(this.xbC.Xgp, 5);
+            ChessController_1.ChessController.BatchTeleportItemsToPointSorted(n), 0 !== this.PDC.V2p && await ChessController_1.ChessController.ChessItemPerformAsync(this.PDC.V2p, 5);
             var C = [...o, ...r];
             ModelManager_1.ModelManager.RacingBetsModel?.RefreshPointsDynamicEffects(C), await Promise.resolve()
         } else Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "无法获取当前赛季ID")

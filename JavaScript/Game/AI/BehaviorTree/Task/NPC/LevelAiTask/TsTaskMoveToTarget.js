@@ -35,7 +35,7 @@ class TsTaskMoveToTarget extends TsTaskAbortImmediatelyBase_1.default {
         !t || (t = t.CharActorComp, this.CheckMoveFailed(t, s)) ? this.Finish(!0) : this.TsIsFollow && (this.GetMoveToTargetPosition(this.TmpVector) ? Vector_1.Vector.DistSquared(this.TmpVector, this.TargetLocation) > this.TsDistance * this.TsDistance && (this.TryFindPathToTarget(this.TmpVector) ? this.TargetLocation.DeepCopy(this.TmpVector) : this.Finish(!0)) : this.Finish(!0))
     }
     OnClear() {
-        this.MoveComp && (this.MoveComp.StopMoveNew(), this.MoveComp = void 0), this.LastTime = 0, this.MoveFailedCountDown = 0, this.LastLocation?.Reset(), this.TargetLocation?.Reset()
+        this.MoveComp && (this.MoveComp.StopMoveNew("TsTaskMoveToTarget.OnClear"), this.MoveComp = void 0), this.LastTime = 0, this.MoveFailedCountDown = 0, this.LastLocation?.Reset(), this.TargetLocation?.Reset()
     }
     CheckMoveFailed(t, i) {
         var s = Vector_1.Vector.Dist(t.ActorLocationProxy, this.LastLocation);
@@ -55,7 +55,7 @@ class TsTaskMoveToTarget extends TsTaskAbortImmediatelyBase_1.default {
                 this.Finish(!0)
             }],
             ResetCondition: () => !1
-        }, !0, !1)
+        }, !0, !1, "TsTaskMoveToTarget.TryFindPathToTarget")
     }
     ConvertToCharMoveState(t) {
         switch (t) {

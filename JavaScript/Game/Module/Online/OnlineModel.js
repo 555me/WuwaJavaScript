@@ -135,7 +135,7 @@ class OnlineModel extends ModelBase_1.ModelBase {
         this.oNi.set(e.PlayerId, e), -1 === this.rNi && (this.rNi = e.PlayerId)
     }
     PushCurrentTeamList(e) {
-        this.hNi.set(e.PlayerId, e)
+        this.hNi.set(e.PlayerId, e), ModelManager_1.ModelManager.KuroSdkModel.RefreshPlayerChatPermissionByPlayerDetails(e.PlayerDetails)
     }
     DeleteCurrentApplyListById(t) {
         if (this.oNi.delete(t), this.oNi.size < 1) this.rNi = -1;

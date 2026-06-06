@@ -2,7 +2,8 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.RouletteGridFunction = void 0;
-const ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
+const ConfigManager_1 = require("../../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     RouletteGridBase_1 = require("./RouletteGridBase");
 class RouletteGridFunction extends RouletteGridBase_1.RouletteGridBase {
@@ -11,7 +12,9 @@ class RouletteGridFunction extends RouletteGridBase_1.RouletteGridBase {
         if (this.IsDataValid()) {
             var t = ModelManager_1.ModelManager.RouletteModel.GetFuncDataByFuncId(this.Data.Id);
             if (!t) return void(this.Data.Id = 0);
-            this.Data.Name = t.FuncName, t.FuncMenuIconPath.includes("Atlas") ? (this.IsIconTexture = !1, await this.LoadSpriteIcon(t.FuncMenuIconPath)) : (this.IsIconTexture = !0, await this.LoadTextureIcon(t.FuncMenuIconPath)), this.Data.ShowRedDot && void 0 !== t.UnlockCondition && (t = ModelManager_1.ModelManager.FunctionModel.GetFunctionItemRedDotName(t.UnlockCondition)) && (e = !0, this.BindRedDot(t))
+            this.Data.Name = t.FuncName;
+            var r = ConfigManager_1.ConfigManager.RouletteConfig.GetFuncMenuIconPathByConfig(t);
+            r.includes("Atlas") ? (this.IsIconTexture = !1, await this.LoadSpriteIcon(r)) : (this.IsIconTexture = !0, await this.LoadTextureIcon(r)), this.Data.ShowRedDot && void 0 !== t.UnlockCondition && (r = ModelManager_1.ModelManager.FunctionModel.GetFunctionItemRedDotName(t.UnlockCondition)) && (e = !0, this.BindRedDot(r))
         }
         e || this.SetRedDotVisible(!1)
     }

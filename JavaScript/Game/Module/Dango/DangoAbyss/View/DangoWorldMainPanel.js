@@ -52,7 +52,7 @@ class DangoWorldMainPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         this.Eyc = new AbyssButtonItem_1.AbyssButtonItem, e.push(this.Eyc.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), this.Eyc.BindClickCallBack(this._y1), this.Iyc = new AbyssButtonItem_1.AbyssButtonItem, e.push(this.Iyc.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), this.Iyc.BindClickCallBack(this.iyi), this._Oc = new ProgressPanel, e.push(this._Oc.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), await Promise.all(e), this.pp1 = new DangoWorldQuestItem_1.DangoWorldQuestItem, this.pp1.Init(this.GetScrollViewWithScrollbar(1), this.GetItem(2)), this.$8i = ModelManager_1.ModelManager.DangoAbyssModel.GetCurrentOpenAbyssActivityData(), this.Visible = !0, this.ShowBattleChildViewPanel(), this.AddEvents(), this.rcr.PlaySequencePurely("Loop")
     }
     OnBeforeDestroy() {
-        this.RemoveEvents(), this.pp1?.Clear(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(9, 5, !0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(9, 7, !0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(9, 8, !0), this.rcr?.Clear()
+        this.RemoveEvents(), this.pp1?.Clear(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(10, 5, !0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(10, 7, !0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(10, 8, !0), this.rcr?.Clear()
     }
     OnBeforeShow() {
         this.Og(), this.BNe()

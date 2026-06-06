@@ -277,7 +277,7 @@ let CharacterCaughtNewComponent = class CharacterCaughtNewComponent extends Enti
             Reason: "被抓取者添加buff"
         });
         e = Protocol_1.Aki.Protocol.Le_.create();
-        e.YVn = Protocol_1.Aki.Protocol.L4s.create(), e.YVn.Zjn = MathUtils_1.MathUtils.NumberToLong(t.GetComponent(0).GetCreatureDataId()), e.YVn._Wn = MathUtils_1.MathUtils.BigIntToLong(BigInt(i.CaughtId)), e.YVn.uWn = !1, CombatMessage_1.CombatNet.Send(15311, this.Entity, e)
+        e.YVn = Protocol_1.Aki.Protocol.L4s.create(), e.YVn.Zjn = MathUtils_1.MathUtils.NumberToLong(t.GetComponent(0).GetCreatureDataId()), e.YVn._Wn = MathUtils_1.MathUtils.BigIntToLong(BigInt(i.CaughtId)), e.YVn.uWn = !1, CombatMessage_1.CombatNet.Send(22650, this.Entity, e)
     }
     Vh1(t, i) {
         CombatLog_1.CombatLog.Info("Caught", this.Entity, "远端被抓取");
@@ -296,7 +296,7 @@ let CharacterCaughtNewComponent = class CharacterCaughtNewComponent extends Enti
     }
     EndBeCaught() {
         var t;
-        CombatLog_1.CombatLog.Info("Caught", this.Entity, "结束被抓取"), this.EndBeCaughtInternal(), this.hWl || ((t = Protocol_1.Aki.Protocol.Le_.create()).YVn = Protocol_1.Aki.Protocol.L4s.create(), t.YVn.uWn = !0, CombatLog_1.CombatLog.Info("Caught", this.Entity, "此对象结束被抓取,若联机通知远端", ["CaughtId", this.o4r?.CaughtId]), CombatMessage_1.CombatNet.Send(15311, this.Entity, t))
+        CombatLog_1.CombatLog.Info("Caught", this.Entity, "结束被抓取"), this.EndBeCaughtInternal(), this.hWl || ((t = Protocol_1.Aki.Protocol.Le_.create()).YVn = Protocol_1.Aki.Protocol.L4s.create(), t.YVn.uWn = !0, CombatLog_1.CombatLog.Info("Caught", this.Entity, "此对象结束被抓取,若联机通知远端", ["CaughtId", this.o4r?.CaughtId]), CombatMessage_1.CombatNet.Send(22650, this.Entity, t))
     }
     EndBeCaughtHandle() {
         CombatLog_1.CombatLog.Info("Caught", this.Entity, "远端结束被抓取"), this.EndBeCaughtInternal()

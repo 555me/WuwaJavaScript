@@ -138,8 +138,8 @@ let GamePlayWalkingPatternComponent = GamePlayWalkingPatternComponent_1 = class 
     }
     EDe(t = void 0) {
         var i = Protocol_1.Aki.Protocol.L0_.create();
-        i.ORs = ModelManager_1.ModelManager.CreatureModel.GetWorldOwner(), i.F4n = this.Hte.CreatureData.GetCreatureDataId(), i.Eps = t ?? this.Vsh, Net_1.Net.Call(20214, i, t => {
-            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 15659)
+        i.ORs = ModelManager_1.ModelManager.CreatureModel.GetWorldOwner(), i.F4n = this.Hte.CreatureData.GetCreatureDataId(), i.Eps = t ?? this.Vsh, Net_1.Net.Call(25234, i, t => {
+            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 28949)
         }), void 0 === this.HFl && (this.HFl = this.Disable("GamePlayWalkingPatternComponent 请求完成后关闭Tick"))
     }
 };

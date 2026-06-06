@@ -72,7 +72,7 @@ class TsTaskNpcPatrol extends TsTaskAbortImmediatelyBase_1.default {
             Loop: !1,
             Callback: this.HandleMoveEnd,
             ReturnFalseWhenNavigationFailed: !1
-        }, this.MoveComp.MoveAlongPath(t)) : this.Finish(!1)
+        }, this.MoveComp.MoveAlongPath(t, "TsTaskNpcPatrol.MoveToPatrolPoint")) : this.Finish(!1)
     }
     ExecuteMoveEnd(t) {
         var i;
@@ -103,7 +103,7 @@ class TsTaskNpcPatrol extends TsTaskAbortImmediatelyBase_1.default {
             Callback: this.HandleMoveEnd,
             ReturnFalseWhenNavigationFailed: !1
         };
-        this.MoveComp.MoveAlongPath(t), this.ChangeMoveTimeInternal = this.TsChangeMoveTime
+        this.MoveComp.MoveAlongPath(t, "TsTaskNpcPatrol.CalculateAmendMovePoint"), this.ChangeMoveTimeInternal = this.TsChangeMoveTime
     }
     GetObstacleLocation() {
         this.CacheVector.FromUeVector(this.ActorComp.ActorForwardProxy), this.CacheVector.MultiplyEqual(this.TraceElement.HalfSizeX), this.CacheVector.AdditionEqual(this.ActorComp.ActorLocationProxy), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.TraceElement, this.CacheVector), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.TraceElement, this.CacheVector), TraceElementCommon_1.TraceElementCommon.SetBoxOrientation(this.TraceElement, this.ActorComp.ActorRotationProxy);
@@ -117,7 +117,7 @@ class TsTaskNpcPatrol extends TsTaskAbortImmediatelyBase_1.default {
     }
     PatrolError() {
         var t, i, s;
-        this.IsPause = !0, AiPatrolController_1.AiPatrolController.OpenNpcPatrolDebugMode && (t = this.ActorComp.ActorLocationProxy, s = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy, Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "NPC巡逻，触发异常停止", ["Id", this.EntityConfigId], ["EntityActive", this.Entity.Active], ["HasMove", this.MoveComp.HasMoveInput], ["TickInterval", this.Entity.GetTickInterval()], ["HasModelBuffer", this.AnimComp.HasModelBuffer()], ["WasRecentlyRenderedOnScreen", this.ActorComp.Owner.WasRecentlyRenderedOnScreen()], ["CustomTimeDilation", this.ActorComp.Owner.CustomTimeDilation]), i = this.PatrolLogic.PatrolPoint.Point, Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "NPC巡逻，巡逻信息", ["PlayerDist", Math.ceil(Vector_1.Vector.Dist2D(t, s))], ["PatrolDist", Math.ceil(Vector_1.Vector.Dist2D(t, i))], ["PatrolIndex", this.PatrolLogic.PatrolIndex], ["NowLocation", t], ["ToLocation", i]), Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "NPC巡逻，角色输入信息", ["SimpleMove", this.TsUseSimpleMove], ["MoveState", this.StateComp?.MoveState], ["MovementMode", this.MoveComp.CharacterMovement.MovementMode], ["MoveSpeed", this.MoveComp.Speed], ["MaxSpeed", this.MoveComp.CharacterMovement.MaxWalkSpeed], ["MoveInput", this.ActorComp.Actor.K2_GetMovementInputVector()], ["InputDirect", this.ActorComp.InputDirectProxy], ["InputFacing", this.ActorComp.InputFacingProxy], ["ActorForward", this.ActorComp.ActorForwardProxy], ["Velocity", this.ActorComp.Owner.D_GetVelocity()]), s = this.AnimComp.MainAnimInstance, Log_1.Log.CheckWarn()) && Log_1.Log.Warn("AI", 42, "NPC巡逻，角色ABP动画详细信息", ["Anims", s.GetDebugAnimNodeString()]), this.ActorComp.CreatureData.RequestPosAbnormal(), this.ActorComp.ClearInput(), this.AnimComp.StopModelBuffer(), this.MoveComp.StopMove(!0), this.MoveComp.IsSpecialMove = !1, this.MoveComp.HasMoveInput = !1
+        this.IsPause = !0, AiPatrolController_1.AiPatrolController.OpenNpcPatrolDebugMode && (t = this.ActorComp.ActorLocationProxy, s = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy, Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "NPC巡逻，触发异常停止", ["Id", this.EntityConfigId], ["EntityActive", this.Entity.Active], ["HasMove", this.MoveComp.HasMoveInput], ["TickInterval", this.Entity.GetTickInterval()], ["HasModelBuffer", this.AnimComp.HasModelBuffer()], ["WasRecentlyRenderedOnScreen", this.ActorComp.Owner.WasRecentlyRenderedOnScreen()], ["CustomTimeDilation", this.ActorComp.Owner.CustomTimeDilation]), i = this.PatrolLogic.PatrolPoint.Point, Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "NPC巡逻，巡逻信息", ["PlayerDist", Math.ceil(Vector_1.Vector.Dist2D(t, s))], ["PatrolDist", Math.ceil(Vector_1.Vector.Dist2D(t, i))], ["PatrolIndex", this.PatrolLogic.PatrolIndex], ["NowLocation", t], ["ToLocation", i]), Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "NPC巡逻，角色输入信息", ["SimpleMove", this.TsUseSimpleMove], ["MoveState", this.StateComp?.MoveState], ["MovementMode", this.MoveComp.CharacterMovement.MovementMode], ["MoveSpeed", this.MoveComp.Speed], ["MaxSpeed", this.MoveComp.CharacterMovement.MaxWalkSpeed], ["MoveInput", this.ActorComp.Actor.K2_GetMovementInputVector()], ["InputDirect", this.ActorComp.InputDirectProxy], ["InputFacing", this.ActorComp.InputFacingProxy], ["ActorForward", this.ActorComp.ActorForwardProxy], ["Velocity", this.ActorComp.Owner.D_GetVelocity()]), s = this.AnimComp.MainAnimInstance, Log_1.Log.CheckWarn()) && Log_1.Log.Warn("AI", 42, "NPC巡逻，角色ABP动画详细信息", ["Anims", s.GetDebugAnimNodeString()]), this.ActorComp.CreatureData.RequestPosAbnormal(), this.ActorComp.ClearInput(), this.AnimComp.StopModelBuffer(), this.MoveComp.StopMove(!0, "TsTaskNpcPatrol.PatrolError"), this.MoveComp.IsSpecialMove = !1, this.MoveComp.HasMoveInput = !1
     }
     OnAbort() {
         this.PatrolLogic?.PatrolFinish()

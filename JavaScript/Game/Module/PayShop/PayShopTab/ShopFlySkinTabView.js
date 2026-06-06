@@ -4,16 +4,16 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.ShopFlySkinTabView = void 0;
 const UE = require("ue"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiTabViewBase_1 = require("../../../Ui/Base/UiTabViewBase"),
     UiManager_1 = require("../../../Ui/UiManager"),
+    LogReportDefine_1 = require("../../LogReport/LogReportDefine"),
     FlySkinBuyDetailViewData_1 = require("../../Skin/Data/FlySkinBuyDetailViewData"),
     ShopFlySkinData_1 = require("../../Skin/Data/ShopFlySkinData"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract"),
     GenericLayout_1 = require("../../Util/Layout/GenericLayout"),
-    LguiUtil_1 = require("../../Util/LguiUtil"),
-    LogReportDefine_1 = require("../../LogReport/LogReportDefine"),
-    ControllerHolder_1 = require("../../../Manager/ControllerHolder");
+    LguiUtil_1 = require("../../Util/LguiUtil");
 class ShopFlySkinTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
         super(...arguments), this._3i = 0, this.bD = 0, this.eGe = void 0, this.oWi = () => new FlySkinItemContent
@@ -82,14 +82,20 @@ class FlySkinItemContent extends GridProxyAbstract_1.GridProxyAbstract {
             [14, UE.UITexture],
             [15, UE.UITexture],
             [16, UE.UIItem],
-            [17, UE.UIItem]
+            [17, UE.UIItem],
+            [21, UE.UIItem],
+            [22, UE.UITexture],
+            [23, UE.UIText],
+            [25, UE.UIItem],
+            [26, UE.UITexture],
+            [27, UE.UIItem]
         ], this.BtnBindInfo = [
             [0, this.zSl]
         ]
     }
     Refresh(e, t, i) {
         var r = e.ShopFlySkinData;
-        this.g31 = e, this.NOe = i, this.Zke(r), this.ZSl(), this.eyl(r), this.tyl(r), this.iyl(r), this.ryl(r), this.oyl(r), this.nyl(r), this.syl(r), this.FEl(r), this.VEl(r), this.HEl(r), this.JSl(r), this.nbl(r), this.f7l(r)
+        this.g31 = e, this.NOe = i, this.Zke(r), this.ZSl(), this.eyl(r), this.tyl(r), this.iyl(r), this.ryl(r), this.oyl(r), this.nyl(r), this.syl(r), this.FEl(r), this.VEl(r), this.HEl(r), this.JSl(r), this.nbl(r), this.f7l(r), this.KWt(r)
     }
     f7l(e) {
         e = 1 === e.GetFlySkinData().GetSkinGrade();
@@ -145,6 +151,13 @@ class FlySkinItemContent extends GridProxyAbstract_1.GridProxyAbstract {
     }
     nbl(e) {
         e ? (e = 1 === e.GetFlySkinData().GetSkinGrade() ? "T_ShopRoleItemTopBg1" : "T_ShopRoleItemTopBg", e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e), this.SetTextureByPath(e, this.GetTexture(15))) : this.GetTexture(15).SetUIActive(!1)
+    }
+    KWt(e) {
+        var t = this.GetTexture(26),
+            i = this.GetItem(25),
+            i = (t.SetUIActive(!0), i.SetUIActive(!0), ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_UiShopSkinIcon_Fly")),
+            i = (this.SetTextureByPath(i, t), this.GetItem(21));
+        (e = e && (0 < (t = e.GetOtherReward()).length ? t[0] : void 0)) ? (t = e[0].ItemId, e = e[1], this.GetItem(27).SetUIActive(!0), i.SetUIActive(!0), this.SetItemIcon(this.GetTexture(22), t), t = "x" + e, this.GetText(23).SetText(t)) : i.SetUIActive(!1)
     }
 }
 //# sourceMappingURL=ShopFlySkinTabView.js.map

@@ -55,17 +55,17 @@ class ExploreInfoItem extends UiPanelBase_1.UiPanelBase {
                         MapMarkId: ModelManager_1.ModelManager.WeeklyRogueModel.ActivityDataNew?.GetCycleConfig()?.MapMark
                     }
             }
-        }, this.yKa = () => this.t9f(10, MingSuDefine_1.DARK_COAST_POOL_CONFIG_ID), this.WAd = () => this.t9f(2, MingSuDefine_1.MING_SU_POOL_CONFIG_ID), this.QAd = () => this.t9f(12, MingSuDefine_1.PUPU_VILLAGE_POOL_CONFIG_ID), this.yhm = () => this.t9f(15, MingSuDefine_1.PUPU_VILLAGE_QIQIU_POOL_CONFIG_ID), this.i9f = () => this.t9f(16, MingSuDefine_1.LAHAILUOSHENGXIA_POOL_CONFIG_ID), this.r9f = () => this.t9f(17, MingSuDefine_1.RILINGCOLLECT_POOL_CONFIG_ID), this.aVC = () => {
+        }, this.yKa = () => this.t9f(10, MingSuDefine_1.DARK_COAST_POOL_CONFIG_ID), this.WAd = () => this.t9f(2, MingSuDefine_1.MING_SU_POOL_CONFIG_ID), this.QAd = () => this.t9f(12, MingSuDefine_1.PUPU_VILLAGE_POOL_CONFIG_ID), this.yhm = () => this.t9f(15, MingSuDefine_1.PUPU_VILLAGE_QIQIU_POOL_CONFIG_ID), this.i9f = () => this.t9f(16, MingSuDefine_1.LAHAILUOSHENGXIA_POOL_CONFIG_ID), this.r9f = () => this.t9f(17, MingSuDefine_1.RILINGCOLLECT_POOL_CONFIG_ID), this.oWC = () => {
             var t = MapNoteById_1.configMapNoteById.GetConfig(19);
-            return t && this.YYa(t) && this.hVC(t) && ModelManager_1.ModelManager.VillageInfrModel.GetCanVillageLevelUp() ? {
+            return t && this.YYa(t) && this.nWC(t) && ModelManager_1.ModelManager.VillageInfrModel.GetCanVillageLevelUp() ? {
                 MapNoteId: 19,
                 ClickCallBack: this.b4o,
                 MapNoteConfig: t,
                 MapMarkId: t.MarkIdMap.get(1)
             } : void 0
-        }, this.lVC = () => {
+        }, this.sWC = () => {
             var t = MapNoteById_1.configMapNoteById.GetConfig(18);
-            if (t && this.YYa(t) && this.hVC(t)) {
+            if (t && this.YYa(t) && this.nWC(t)) {
                 var e, i = ModelManager_1.ModelManager.VillageInfrModel;
                 for (const a of i.GetAllTreeData())
                     if (i.GetCanTreeLevelUp(a.Id)) return e = ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrTreeBuild(a.Id), {
@@ -78,14 +78,18 @@ class ExploreInfoItem extends UiPanelBase_1.UiPanelBase {
         }, this.t9f = (t, e) => {
             var i = MapNoteById_1.configMapNoteById.GetConfig(t);
             if (i && this.YYa(i)) {
-                var a, r = ModelManager_1.ModelManager.MingSuModel,
-                    s = r.GetDragonPoolInstanceById(e);
-                if (s) return a = s.GetDragonPoolLevel(), a = s.GetNeedCoreCount(a) - s.GetHadCoreCount(), s = r.GetTargetDragonPoolCoreById(e), a <= r.GetItemCount(s) && i ? {
-                    MapNoteId: t,
-                    ClickCallBack: this.b4o,
-                    MapNoteConfig: i,
-                    MapMarkId: i.MarkIdMap.get(e)
-                } : void 0
+                var a = ModelManager_1.ModelManager.MingSuModel,
+                    r = a.GetDragonPoolInstanceById(e);
+                if (r) {
+                    var s = r.GetDragonPoolLevel(),
+                        o = r.IsMaxLevel();
+                    if (!o) return o = r.GetNeedCoreCount(s) - r.GetHadCoreCount(), s = a.GetTargetDragonPoolCoreById(e), o <= a.GetItemCount(s) && i ? {
+                        MapNoteId: t,
+                        ClickCallBack: this.b4o,
+                        MapNoteConfig: i,
+                        MapMarkId: i.MarkIdMap.get(e)
+                    } : void 0
+                }
             }
         }, this.KAd = () => {
             var t = MapNoteById_1.configMapNoteById.GetConfig(3);
@@ -234,7 +238,7 @@ class ExploreInfoItem extends UiPanelBase_1.UiPanelBase {
         this.qfc !== t && (this.qfc = t, this.GetItem(5).SetUIActive(t))
     }
     A2l() {
-        return [this.WAd, this.KAd, this.XAd, this.N4o, this.O4o, this.uql, this.jAd, this.HAd, this.$Ad, this.yKa, this.QAd, this.yhm, this.i9f, this.r9f, this.aVC, this.lVC]
+        return [this.WAd, this.KAd, this.XAd, this.N4o, this.O4o, this.uql, this.jAd, this.HAd, this.$Ad, this.yKa, this.QAd, this.yhm, this.i9f, this.r9f, this.oWC, this.sWC]
     }
     D2l(t) {
         return !t.Disable && (0 === (t = t.ConditionId) || ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(t.toString(), void 0))
@@ -302,7 +306,7 @@ class ExploreInfoItem extends UiPanelBase_1.UiPanelBase {
         t = t.MapId;
         return 0 === t || t === this.WorldMapUiEntity.MapId
     }
-    hVC(t) {
+    nWC(t) {
         t = t.QuestIdList;
         if (0 === t.length) return !0;
         const e = ModelManager_1.ModelManager.QuestNewModel;

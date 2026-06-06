@@ -159,6 +159,10 @@ class HotPatchLogReport {
         var a = new LoginProcessLink;
         a.s_trace_id = t, a.s_user_id = e, a.s_user_name = o, a.s_app_version = UE.KuroLauncherLibrary.GetAppVersion(), a.s_launcher_version = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.LauncherPatchVersion, ""), a.s_resource_version = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PatchVersion, ""), a.s_client_version = BaseConfigController_1.BaseConfigController.GetVersionString(), a.i_error_code = s, a.s_cpu_info = UE.KuroStaticLibrary.GetDeviceCPU(), a.s_device_id = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIDeviceName(), a.s_driver_date = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIDriverDate(), HotPatchKuroSdk_1.HotPatchKuroSdk.CanUseSdk() && (a.s_device_id = UE.KuroSDKManager.GetBasicInfo().DeviceId), a.s_command_line = cpp_1.KuroApplication.GetCommandLine(), a.s_login_step = r, ThinkDataLaunchReporter_1.ThinkDataLaunchReporter.Report("c" + a.event_id, JSON.stringify(a))
     }
+    static ReportKeyListConfig(t, e) {
+        var o;
+        t && (o = new Date, t.device_id = HotPatchLogReport.DeviceId ?? "", t.event_time = Math.round((o.getTime() + e) / 1e3).toString(), t.l_trigger_time = o.getTime() + e, t.s_version = HotPatchLogReport.Version, t.net_status = HotPatchLogReport.VSr(), t.client_platform = HotPatchLogReport.Platform, LauncherLog_1.LauncherLog.Info("ReportKeyListConfig", ["device_id", t.device_id], ["event_time", t.event_time], ["timeOffset", e]), t.s_client_version = ThinkDataLaunchReporter_1.ThinkDataLaunchReporter.ClientVersion, ThinkDataLaunchReporter_1.ThinkDataLaunchReporter.Report("c" + t.event_id, JSON.stringify(t)))
+    }
 }(exports.HotPatchLogReport = HotPatchLogReport).wTt = void 0, HotPatchLogReport.hvu = void 0, HotPatchLogReport.STg = void 0, HotPatchLogReport.fRh = void 0, HotPatchLogReport.kSr = void 0, HotPatchLogReport.d5o = !1;
 class HotPatchLoginReport {
     static HotPatchLogAppendDefaultData(t) {

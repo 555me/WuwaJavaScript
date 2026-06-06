@@ -25,15 +25,15 @@ const UE = require("ue"),
     ROBOT_POS_X = 140;
 class DropCatchGameplayView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.MSr = void 0, this.fQg = void 0, this.O_C = void 0, this.G_C = void 0, this.CQg = void 0, this.tQg = void 0, this.pQg = [], this.F_C = [], this.N_C = void 0, this.eyC = void 0, this.xYg = void 0, this.V_C = void 0, this.yyC = 1, this.SyC = 0, this.MyC = void 0, this.EyC = [
+        super(...arguments), this.MSr = void 0, this.CQg = void 0, this.QuC = void 0, this.XuC = void 0, this.vQg = void 0, this.rQg = void 0, this.yQg = [], this.YuC = [], this.JuC = void 0, this.NEC = void 0, this.xYg = void 0, this.zuC = void 0, this.aIC = 1, this.hIC = 0, this.lIC = void 0, this._IC = [
             ["idle_L", "idle_R"],
             ["happy_L", "happy_R"]
-        ], this.bJC = void 0, this.SQg = () => {
+        ], this.ysp = void 0, this.EQg = () => {
             this.PlaySequence("Use"), AudioSystem_1.AudioSystem.PostEvent("play_ui_goldcatch_efx_energy_use"), this.MSr.UseRoleSkill()
-        }, this.MQg = () => {
-            this.MSr.GetGameplayLogic()?.GetGameplayInputMgr().ReleaseMoveInputAction(), UiManager_1.UiManager.OpenView("DropCatchGameplayPauseView", this.MSr)
+        }, this.IQg = () => {
+            UiManager_1.UiManager.OpenView("DropCatchGameplayPauseView", this.MSr)
         }, this.Nvc = () => {
-            this.MSr.GetGameplayLogic()?.GetGameplayInputMgr().ReleaseMoveInputAction(), UiManager_1.UiManager.OpenView("DropCatchDropItemDetailView", this.MSr)
+            UiManager_1.UiManager.OpenView("DropCatchDropItemDetailView", this.MSr)
         }
     }
     OnRegisterComponent() {
@@ -63,47 +63,47 @@ class DropCatchGameplayView extends UiTickViewBase_1.UiTickViewBase {
             [23, UE.SpineSkeletonAnimationComponent],
             [24, UE.UIItem]
         ], this.BtnBindInfo = [
-            [3, this.SQg],
-            [4, this.MQg],
+            [3, this.EQg],
+            [4, this.IQg],
             [5, this.Nvc]
         ]
     }
     async OnBeforeStartAsync() {
-        await Promise.all([this.EQg(), this._Qg(), this.IQg()]), await this.ResetView(!1)
+        await Promise.all([this.TQg(), this.cQg(), this.RQg()]), await this.ResetView(!1)
     }
     OnStart() {
-        this.H_C(), this.TQg()
+        this.ZuC(), this.bQg()
     }
-    async wJC() {
+    async Ssp() {
         var t = this.MSr.GetGameplayConfig()?.BgRoleId ?? 0;
-        t <= 0 ? this.bJC ? this.bJC.Hide() : this.GetItem(24)?.SetUIActive(!1) : (t = {
+        t <= 0 ? this.ysp ? this.ysp.Hide() : this.GetItem(24)?.SetUIActive(!1) : (t = {
             RoleId: t
-        }, this.bJC ? (this.bJC.OpenParam = t, this.bJC.Show()) : (this.bJC = new DropCatchGameplayRoleView_1.DropCatchGameplayRoleView, await this.bJC.CreateThenShowByActorAsync(this.GetItem(24).GetOwner(), t)), this.bJC.PlayAnimation("idle_L"))
+        }, this.ysp ? (this.ysp.OpenParam = t, this.ysp.Show()) : (this.ysp = new DropCatchGameplayRoleView_1.DropCatchGameplayRoleView, await this.ysp.CreateThenShowByActorAsync(this.GetItem(24).GetOwner(), t)), this.ysp.PlayAnimation("idle_L"))
     }
-    TQg() {
-        this.N_C || (this.N_C = new DropCatchGameplayPanelViewPool, this.N_C.Init(async () => {
+    bQg() {
+        this.JuC || (this.JuC = new DropCatchGameplayPanelViewPool, this.JuC.Init(async () => {
             var t = new DropCatchGameplayFloatEffView_1.DropCatchGameplayFloatEffView;
             return await t.CreateByResourceIdAsync("UiItem_GoldCatchPnlRoleBuff", this.GetItem(22)), t
-        })), this.eyC || (this.eyC = new DropCatchGameplayPanelViewPool, this.eyC.Init(async () => {
+        })), this.NEC || (this.NEC = new DropCatchGameplayPanelViewPool, this.NEC.Init(async () => {
             var t = new DropCatchGameplayDropItemFxView_1.DropCatchGameplayDropItemFxView;
             return await t.CreateByResourceIdAsync("UiItem_DropItemFx", this.GetItem(22)), t
         }))
     }
-    RQg() {
-        this.N_C?.DestroyAll(), this.eyC?.DestroyAll()
+    LQg() {
+        this.JuC?.DestroyAll(), this.NEC?.DestroyAll()
     }
     OnBeforeDestroy() {
-        this.RQg(), AudioSystem_1.AudioSystem.SetState("game_sys_fever", "none"), this.MSr.OnGameplayViewDestroyed()
+        this.LQg(), AudioSystem_1.AudioSystem.SetState("game_sys_fever", "none"), this.MSr.OnGameplayViewDestroyed()
     }
-    bQg() {
-        this.N_C?.RecycleAll(), this.eyC?.RecycleAll()
+    wQg() {
+        this.JuC?.RecycleAll(), this.NEC?.RecycleAll()
     }
     async ResetView(t) {
-        this.LQg(), this.UpdateScore(), this.UpdateRemainTime(), this.UpdateRoleSkillState(), this.UpdateRoleEnergy(), this.HideMsgView(), this.bQg(), this.RefreshCrazyMode(!1), this.GetText(16)?.SetUIActive(this.MSr.GetEnableDebug()), this.xYg?.Destroy(), this.xYg = void 0, this.odC(), this.ndC(), this.gFm(), this.GetItem(21)?.SetUIActive(!1), t && this.UiViewSequence?.StopPrevSequence(!1), this.fQg?.Reset(), await Promise.all([this.t5t(), this.wJC()])
+        this.PQg(), this.UpdateScore(), this.UpdateRemainTime(), this.UpdateRoleSkillState(), this.UpdateRoleEnergy(), this.HideMsgView(), this.wQg(), this.RefreshCrazyMode(!1), this.GetText(16)?.SetUIActive(this.MSr.GetEnableDebug()), this.xYg?.Destroy(), this.xYg = void 0, this.LgC(), this.bgC(), this.gFm(), this.GetItem(21)?.SetUIActive(!1), t && this.UiViewSequence?.StopPrevSequence(!1), this.CQg?.Reset(), await Promise.all([this.t5t(), this.Ssp()])
     }
     async CreateFloatEffView(t, i) {
         var e, s = this.MSr.GetGameplayLogic()?.GetGameplayRoleMgr().GetRole()?.GetFloatEffPos();
-        s ? (e = await this.N_C?.GetAsync()) ? (s = {
+        s ? (e = await this.JuC?.GetAsync()) ? (s = {
             Pos: s,
             Icon: t,
             Score: i,
@@ -111,69 +111,69 @@ class DropCatchGameplayView extends UiTickViewBase_1.UiTickViewBase {
         }, e.OpenParam = s, e.Show()) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "FloatEffPool Get is null") : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "floatEffPos is null")
     }
     async CreateDropItemFxView(t, i) {
-        var e = await this.eyC?.GetAsync();
+        var e = await this.NEC?.GetAsync();
         e ? (e.OpenParam = {
             Type: t,
             Pos: i
         }, e.Show()) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "DropItemFxPool Get is null")
     }
-    async EQg() {
-        this.fQg = new DropCatchGameplayJoystickView_1.DropCatchGameplayJoystickView, await this.fQg.CreateThenShowByActorAsync(this.GetItem(12).GetOwner(), this.MSr)
+    async TQg() {
+        this.CQg = new DropCatchGameplayJoystickView_1.DropCatchGameplayJoystickView, await this.CQg.CreateThenShowByActorAsync(this.GetItem(12).GetOwner(), this.MSr)
     }
-    async IQg() {
-        this.O_C = new DropCatchGameplayMsgView_1.DropCatchGameplayLeftMsgView, this.O_C.ActiveCallback = t => {
-            this.IyC(t ? 1 : 0)
-        }, this.G_C = new DropCatchGameplayMsgView_1.DropCatchGameplayLeftMsgView, await Promise.all([this.O_C.CreateByActorAsync(this.GetItem(14).GetOwner()), this.G_C.CreateByActorAsync(this.GetItem(19).GetOwner())])
+    async RQg() {
+        this.QuC = new DropCatchGameplayMsgView_1.DropCatchGameplayLeftMsgView, this.QuC.ActiveCallback = t => {
+            this.uIC(t ? 1 : 0)
+        }, this.XuC = new DropCatchGameplayMsgView_1.DropCatchGameplayLeftMsgView, await Promise.all([this.QuC.CreateByActorAsync(this.GetItem(14).GetOwner()), this.XuC.CreateByActorAsync(this.GetItem(19).GetOwner())])
     }
     ShowMsgView(t) {
         switch (t.Type) {
             case "Gameplay":
-                this.O_C.OpenParam = t, this.O_C?.Show();
+                this.QuC.OpenParam = t, this.QuC?.Show();
                 break;
             case "DropItem":
-                this.G_C.OpenParam = t, this.G_C?.Show()
+                this.XuC.OpenParam = t, this.XuC?.Show()
         }
     }
     HideMsgView() {
-        this.O_C?.Hide(), this.G_C?.Hide()
+        this.QuC?.Hide(), this.XuC?.Hide()
     }
-    async _Qg() {
-        this.CQg || (this.CQg = new DropCatchGameplayRoleView_1.DropCatchGameplayRoleView, this.CQg.PosChangeCallback = t => {
-            this.TyC(t <= ROBOT_POS_X ? 1 : 0)
-        }, await this.CQg.CreateByResourceIdAsync("UiItem_GoldCatchPnlRole", this.GetRoleUiParent()), await this.CQg.CreateFxView())
+    async cQg() {
+        this.vQg || (this.vQg = new DropCatchGameplayRoleView_1.DropCatchGameplayRoleView, this.vQg.PosChangeCallback = t => {
+            this.cIC(t <= ROBOT_POS_X ? 1 : 0)
+        }, await this.vQg.CreateByResourceIdAsync("UiItem_GoldCatchPnlRole", this.GetRoleUiParent()), await this.vQg.CreateFxView())
     }
     async t5t() {
         var t, i;
-        this.CQg ? (this.CQg.Hide(), (t = this.MSr?.GetGameplayLogic()?.GetRole()) ? (i = {
+        this.vQg ? (this.vQg.Hide(), (t = this.MSr?.GetGameplayLogic()?.GetRole()) ? (i = {
             RoleId: t.GetRoleId()
-        }, this.CQg.OpenParam = i, this.CQg.UpdateRolePos(t.GetRolePos()), await this.CQg.RefreshSpine(), this.CQg.PlayAnimation(t.GetAnimState()), this.CQg.Show()) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "GetRole is null")) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "RoleView is null")
+        }, this.vQg.OpenParam = i, this.vQg.UpdateRolePos(t.GetRolePos()), await this.vQg.RefreshSpine(), this.vQg.PlayAnimation(t.GetAnimState()), this.vQg.Show()) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "GetRole is null")) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "RoleView is null")
     }
-    LQg() {
+    PQg() {
         var t = this.MSr.GetGameplayViewModel()?.GetScoreLevels();
         if (t) {
-            this.tQg || (this.tQg = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(7), () => {
+            this.rQg || (this.rQg = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(7), () => {
                 return new DropCatchGameplayScoreItem
-            })), this.pQg.length = 0;
-            for (const i of t) this.pQg.push({
+            })), this.yQg.length = 0;
+            for (const i of t) this.yQg.push({
                 Score: i,
                 IsFinish: !1
             })
         } else Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "获取关卡配置失败", ["Id", this.MSr.GetCurGameplayId()])
     }
-    H_C() {
-        this.V_C = this.GetItem(1)?.GetAttachUIChild(0), this.V_C && this.V_C?.SetUIActive(!1)
+    ZuC() {
+        this.zuC = this.GetItem(1)?.GetAttachUIChild(0), this.zuC && this.zuC?.SetUIActive(!1)
     }
     GetDropItemLayer(i) {
-        if (this.V_C) {
-            var e = this.F_C.length;
+        if (this.zuC) {
+            var e = this.YuC.length;
             if (e <= i) {
                 for (let t = e; t <= i; t++) {
-                    var s = LguiUtil_1.LguiUtil.CopyItem(this.V_C, this.GetItem(1));
-                    s.SetUIActive(!0), this.F_C.push(s)
+                    var s = LguiUtil_1.LguiUtil.CopyItem(this.zuC, this.GetItem(1));
+                    s.SetUIActive(!0), this.YuC.push(s)
                 }
-                for (let t = 0; t < this.F_C.length; t++) this.F_C[t].SetHierarchyIndex(this.F_C.length - t)
+                for (let t = 0; t < this.YuC.length; t++) this.YuC[t].SetHierarchyIndex(this.YuC.length - t)
             }
-            return this.F_C[i]
+            return this.YuC[i]
         }
         Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "DropItemLayerTemplate is null")
     }
@@ -186,13 +186,13 @@ class DropCatchGameplayView extends UiTickViewBase_1.UiTickViewBase {
     }
     UpdateRoleSkillState() {
         var t;
-        this.MSr.GetGameplayConfig()?.IsSpecial || ((t = this.MSr.GetGameplayLogic()?.GetRole()) ? ("Enable" === (t = t.GetSkillState()) ? (this.PlaySequence("FullEnergy"), AudioSystem_1.AudioSystem.PostEvent("play_ui_goldcatch_efx_energy_full")) : this.PlaySequence("Disable"), "Enable" !== t || this.GetButton(3)?.IsSelfInteractive || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "DropCatchSkillActive"), this.GetButton(3)?.SetSelfInteractive("Enable" === t), "InSkill" === t ? (this.CQg?.GetFxView()?.PlaySpeedUp(), AudioSystem_1.AudioSystem.SetState("game_sys_fever", "fever")) : (this.CQg?.GetFxView()?.HideSpeedUp(), AudioSystem_1.AudioSystem.SetState("game_sys_fever", "none"))) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "获取角色失败"))
+        this.MSr.GetGameplayConfig()?.IsSpecial || ((t = this.MSr.GetGameplayLogic()?.GetRole()) ? ("Enable" === (t = t.GetSkillState()) ? (this.PlaySequence("FullEnergy"), AudioSystem_1.AudioSystem.PostEvent("play_ui_goldcatch_efx_energy_full")) : this.PlaySequence("Disable"), "Enable" !== t || this.GetButton(3)?.IsSelfInteractive || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "DropCatchSkillActive"), this.GetButton(3)?.SetSelfInteractive("Enable" === t), "InSkill" === t ? (this.vQg?.GetFxView()?.PlaySpeedUp(), AudioSystem_1.AudioSystem.SetState("game_sys_fever", "fever")) : (this.vQg?.GetFxView()?.HideSpeedUp(), AudioSystem_1.AudioSystem.SetState("game_sys_fever", "none"))) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "获取角色失败"))
     }
     UpdateScore() {
         var t = this.MSr.GetCurScore();
         this.GetArtText(6)?.SetText(t.toString());
-        for (const i of this.pQg) i.IsFinish = t >= i.Score;
-        this.tQg?.RefreshByData(this.pQg)
+        for (const i of this.yQg) i.IsFinish = t >= i.Score;
+        this.rQg?.RefreshByData(this.yQg)
     }
     UpdateRemainTime() {
         var t = this.MSr.GetGameplayLogic()?.GetRemainingTime() ?? 0,
@@ -203,10 +203,10 @@ class DropCatchGameplayView extends UiTickViewBase_1.UiTickViewBase {
         this.GetItem(15)?.SetUIActive(t), this.PlaySequence("CrazyMode")
     }
     GetRoleView() {
-        return this.CQg
+        return this.vQg
     }
     GetJoystickView() {
-        return this.fQg
+        return this.CQg
     }
     async PlayCountDown(t) {
         this.xYg = new DropCatchGameplayCountDownView_1.DropCatchGameplayCountDownView, this.xYg.CloseCallback = () => {
@@ -222,11 +222,11 @@ class DropCatchGameplayView extends UiTickViewBase_1.UiTickViewBase {
     Resume() {
         this.xYg?.Resume()
     }
-    odC() {
+    LgC() {
         var t, i = this.MSr.GetGameplayConfig();
         i && (t = i.IsSpecial && i.IsNeedSettle, this.GetItem(17)?.SetUIActive(t), t) && (t = ModelManager_1.ModelManager.DropCatchModel?.GetGameplayScoreRecord(i.Id) ?? 0, this.GetArtText(18)?.SetText(t.toString()))
     }
-    ndC() {
+    bgC() {
         var t = this.MSr.GetGameplayConfig();
         t && (this.GetItem(20)?.SetUIActive(!t.IsSpecial), this.GetButton(3)?.RootUIComp.SetUIActive(!t.IsSpecial))
     }
@@ -234,15 +234,15 @@ class DropCatchGameplayView extends UiTickViewBase_1.UiTickViewBase {
         var t = this.MSr.GetGameplayConfig();
         t && this.GetButton(5)?.RootUIComp.SetUIActive(!t.IsSpecial)
     }
-    TyC(t) {
-        this.yyC !== t && (this.yyC = t, this.PlayRobotAnimation())
+    cIC(t) {
+        this.aIC !== t && (this.aIC = t, this.PlayRobotAnimation())
     }
-    IyC(t) {
-        this.SyC !== t && (this.SyC = t, this.PlayRobotAnimation())
+    uIC(t) {
+        this.hIC !== t && (this.hIC = t, this.PlayRobotAnimation())
     }
     PlayRobotAnimation() {
-        var t = this.EyC[this.SyC][this.yyC];
-        this.MyC !== t && (this.MyC = t, this.GetSpine(23)?.SetAnimation(0, t, !0))
+        var t = this._IC[this.hIC][this.aIC];
+        this.lIC !== t && (this.lIC = t, this.GetSpine(23)?.SetAnimation(0, t, !0))
     }
     async PlayStartSequence() {
         await this.PlaySequenceAsync(this.UiViewSequence.StartSequenceName)
@@ -303,14 +303,14 @@ class DropCatchGameplayScoreItem extends GridProxyAbstract_1.GridProxyAbstract {
 }
 class DropCatchGameplayPanelViewPool {
     constructor() {
-        this.RUe = [], this.nYa = new Set, this.wQg = void 0
+        this.RUe = [], this.nYa = new Set, this.AQg = void 0
     }
     Init(t) {
-        this.wQg = t
+        this.AQg = t
     }
     async GetAsync() {
         let t = this.RUe.pop();
-        return t || ((t = await this.wQg()).OnRecycle = () => {
+        return t || ((t = await this.AQg()).OnRecycle = () => {
             this.Recycle(t)
         }), this.nYa.add(t), t
     }

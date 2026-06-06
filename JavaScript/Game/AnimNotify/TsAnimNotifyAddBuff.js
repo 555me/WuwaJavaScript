@@ -2,28 +2,30 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 });
-const UE = require("ue"),
+const TsAnimNotifyBase_1 = require("./TsAnimNotifyBase"),
     TsBaseCharacter_1 = require("../Character/TsBaseCharacter"),
     ControllerHolder_1 = require("../Manager/ControllerHolder");
-class TsAnimNotifyAddBuff extends UE.KuroAnimNotify {
+class TsAnimNotifyAddBuff extends TsAnimNotifyBase_1.default {
     constructor() {
         super(...arguments), this.BuffId = void 0
     }
-    Constructor() {}
-    K2_Notify(r, e) {
-        r = r.GetOwner();
-        if (r instanceof TsBaseCharacter_1.default) {
-            var r = r?.CharacterActorComponent?.Entity,
-                t = r?.GetComponent(0),
-                r = r.GetComponent(187);
-            if (!r) return !0;
-            if (!r.HasBuffAuthority() && !ControllerHolder_1.ControllerHolder.SkillMessageController.CloseMonsterServerLogic) return !0;
-            if (t.IsRole() && !r.HasBuffAuthority()) return !0;
-            t = r.CreateAnimNotifyContent(e.GetName(), this.exportIndex);
-            r.AddBuff(Number(this.BuffId), {
-                InstigatorId: r.CreatureDataId,
+    Constructor() {
+        super.Constructor()
+    }
+    K2_Notify(e, r) {
+        e = e.GetOwner();
+        if (e instanceof TsBaseCharacter_1.default) {
+            var e = e?.CharacterActorComponent?.Entity,
+                t = e?.GetComponent(0),
+                e = e.GetComponent(187);
+            if (!e) return !0;
+            if (!e.HasBuffAuthority() && !ControllerHolder_1.ControllerHolder.SkillMessageController.CloseMonsterServerLogic) return !0;
+            if (t.IsRole() && !e.HasBuffAuthority()) return !0;
+            t = e.CreateAnimNotifyContent(r.GetName(), this.exportIndex);
+            e.AddBuff(Number(this.BuffId), {
+                InstigatorId: e.CreatureDataId,
                 PreMessageId: t,
-                Reason: `动画${e?.GetName()}的AN添加`
+                Reason: `动画${r?.GetName()}的AN添加`
             })
         }
         return !0

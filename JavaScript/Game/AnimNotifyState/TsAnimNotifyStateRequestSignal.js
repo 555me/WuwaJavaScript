@@ -15,10 +15,10 @@ class TsAnimNotifyStateRequestSignal extends UE.KuroAnimNotifyState {
         e = e?.GetOwner();
         if (!(e instanceof TsBaseCharacter_1.default)) return !1;
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.EntityId),
-            a = e?.Entity?.GetComponent(331),
-            o = e?.Entity?.GetComponent(329);
+            a = e?.Entity?.GetComponent(332),
+            o = e?.Entity?.GetComponent(330);
         if (!a || !o) return !1;
-        a = o.GetHoldingHandsOtherEntity(), o = a?.GetComponent(0), a = a?.GetComponent(331);
+        a = o.GetHoldingHandsOtherEntity(), o = a?.GetComponent(0), a = a?.GetComponent(332);
         if (!a || !o) return !1;
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 50, "[InteractivePerform] 尝试请求交互表现", ["Source", e.PbDataId], ["Target", o.GetPbDataId()], ["Signal", this.Signal], ["Context", r?.GetName()]);
         o = {
@@ -29,7 +29,7 @@ class TsAnimNotifyStateRequestSignal extends UE.KuroAnimNotifyState {
     }
     K2_NotifyEnd(e, r) {
         var t, e = e?.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && (t = (e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.EntityId))?.Entity?.GetComponent(331), e = e?.Entity?.GetComponent(329), !(!t || !e || !(t = e.GetHoldingHandsOtherEntity()?.GetComponent(331)) || (t.RemoveRequestSignal(this.Signal), 0)))
+        return e instanceof TsBaseCharacter_1.default && (t = (e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.EntityId))?.Entity?.GetComponent(332), e = e?.Entity?.GetComponent(330), !(!t || !e || !(t = e.GetHoldingHandsOtherEntity()?.GetComponent(332)) || (t.RemoveRequestSignal(this.Signal), 0)))
     }
     GetNotifyName() {
         return "请求交互动作"

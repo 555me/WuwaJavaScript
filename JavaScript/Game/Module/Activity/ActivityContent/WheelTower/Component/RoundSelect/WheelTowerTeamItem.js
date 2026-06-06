@@ -67,10 +67,10 @@ class RoleItem extends GridProxyAbstract_1.GridProxyAbstract {
             let e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(r).SkinId;
             var o = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(r),
                 o = (o && (e = o.GetRoleSkinId()), ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e).Card);
-            this.SetTextureShowUntilLoaded(o, this.GetTexture(1)), this.GetItem(9)?.SetUIActive(0 < t.RoleId && -1 < t.SkillBranchIndex), this.$PC(0 === t.SkillBranchIndex), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] BossRushItem刷新角色技能分支", ["roleId", r], ["skillBranchIndex", t.SkillBranchIndex]), this.IsOnlyShowIcon || (o = s.SelectedEnergyInfo.GetRoleEnergy(a), (t = this.GetText(3))?.SetText(o.toString()), t?.SetChangeColor(o <= 0, TowerData_1.redColor), t = s.IsEnhanceRole(a), this.GetItem(4)?.SetUIActive(t), o = void 0 !== s.CheckConflict(r), this.GetItem(7)?.SetUIActive(o))
+            this.SetTextureShowUntilLoaded(o, this.GetTexture(1)), this.GetItem(9)?.SetUIActive(0 < t.RoleId && -1 < t.SkillBranchIndex), this.XxC(0 === t.SkillBranchIndex), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] BossRushItem刷新角色技能分支", ["roleId", r], ["skillBranchIndex", t.SkillBranchIndex]), this.IsOnlyShowIcon || (o = s.SelectedEnergyInfo.GetRoleEnergy(a), (t = this.GetText(3))?.SetText(o.toString()), t?.SetChangeColor(o <= 0, TowerData_1.redColor), t = s.IsEnhanceRole(a), this.GetItem(4)?.SetUIActive(t), o = void 0 !== s.CheckConflict(r), this.GetItem(7)?.SetUIActive(o))
         } else this.GetItem(9)?.SetUIActive(!1)
     }
-    $PC(e) {
+    XxC(e) {
         var t = this.GetItem(9),
             e = UE.Rotator.MakeFromEuler(new UE.Vector(0, e ? 0 : 180, 0));
         t.SetUIRelativeRotation(e)

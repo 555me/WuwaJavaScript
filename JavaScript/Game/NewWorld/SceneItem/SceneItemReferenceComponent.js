@@ -152,6 +152,9 @@ let SceneItemReferenceComponent = SceneItemReferenceComponent_1 = class SceneIte
     IsPlayToMarkFinished(e) {
         return this.UU_(0).IsPlayToMarkFinished(e)
     }
+    GetLiftFloorSeqMarkConfig() {
+        return this.Lo?.LiftFloorSeqMarks
+    }
     HandleAirWall(e, t) {
         this.UU_(1).HandleAirWall(e, t)
     }

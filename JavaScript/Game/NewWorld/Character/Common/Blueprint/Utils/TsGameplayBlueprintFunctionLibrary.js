@@ -52,6 +52,7 @@ const puerts_1 = require("puerts"),
     ExtraEffectBaseTypes_1 = require("../../Component/Abilities/ExtraEffect/ExtraEffectBaseTypes"),
     GameplayCueEffect_1 = require("../../Component/Abilities/GameplayCueSFX/GameplayCueEffect"),
     LockOnDebug_1 = require("../../Component/LockOn/LockOnDebug"),
+    Skill_1 = require("../../Component/Skill/Skill"),
     SkillBehaviorAction_1 = require("../../Component/Skill/SkillBehavior/SkillBehaviorAction"),
     SkillBehaviorCondition_1 = require("../../Component/Skill/SkillBehavior/SkillBehaviorCondition"),
     SkillBehaviorMisc_1 = require("../../Component/Skill/SkillBehavior/SkillBehaviorMisc"),
@@ -252,8 +253,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         for (const o of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) r.has(o.Id) || (t = (t = o?.Entity?.GetComponent(3)?.Actor?.GetName()) ? `${o.constructor.name}_${o.Id}[${t}]` : o.constructor.name + "_" + o.Id, t = new UE.Layer(e, o.Id + "," + t), e.AddItem(t))
     }
     static GetEntityActorName(t) {
-        var e;
-        if (t) return t?.GetComponent(3)?.Actor?.GetName() || ((e = t?.GetComponent(249)) && e.VehicleFeatures.has(2) ? t?.GetComponent(1)?.Owner?.GetName() : Info_1.Info.IsPlayInEditor && t?.GetComponent(225)?.IsTeamBuffComponent() ? "PlayerEntity" : void 0)
+        if (t) return t.GetComponent(225) && t.GetComponent(44) && t.GetComponent(1) ? t.GetComponent(1)?.Owner?.GetName() : Info_1.Info.IsPlayInEditor && t?.GetComponent(225)?.IsTeamBuffComponent() ? "PlayerEntity" : void 0
     }
     static RefreshEntityComboBox(e) {
         var t, i = e.GetOptionCount(),
@@ -396,10 +396,10 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         EntitySystem_1.EntitySystem.GetComponent(t, 24)?.DebugResetBaseValue(e, i)
     }
     static GetAttributeCurrentValue(t, e) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 186)?.GetCurrentValue(e)
+        return EntitySystem_1.EntitySystem.GetComponent(t, 185)?.GetCurrentValue(e)
     }
     static GetAttributeBaseValue(t, e) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 186)?.GetBaseValue(e)
+        return EntitySystem_1.EntitySystem.GetComponent(t, 185)?.GetBaseValue(e)
     }
     static SetRageModeId(t, e) {
         EntitySystem_1.EntitySystem.GetComponent(t, 68)?.SetRageModeId(e)
@@ -747,6 +747,10 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
         if (t?.Valid) return t.GetSkillMontageInstance(Number(e), i)
     }
+    static GetSkillNeedPlayMontageIndex(t, e) {
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
+        return t?.Valid ? t.GetSkillNeedPlayMontageIndex(Number(e)) : Skill_1.MONTAGE_INVALID_INDEX
+    }
     static CreateSpecifiedTagPlayMontageAndWaitAbilityTask(t, e, i, r, n, a, o, s = 0) {
         var l, y = (0, puerts_1.$ref)(new UE.TsBaseCharacter_C),
             y = (t.获取施法者(y), (0, puerts_1.$unref)(y)),
@@ -788,7 +792,9 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         }
     }
     static GetVisionIdList(t) {
-        return UE.NewArray(UE.BuiltinInt)
+        var e = UE.NewArray(UE.BuiltinInt),
+            t = EntitySystem_1.EntitySystem.GetComponent(t, 48);
+        return t?.Valid && (t = t.GetVisionId()) && e.Add(t), e
     }
     static ExitMultiSkillStateOfMorphVision(t) {
         (PhantomUtil_1.PhantomUtil.GetSummonedEntityByOwnerId(t, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision)?.Entity.GetComponent(47))?.ExitMultiSkillState()
@@ -1121,8 +1127,8 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         t && ControllerHolder_1.ControllerHolder.WorldController.EnvironmentInfoUpdate(e, t.IsRoleAndCtrlByMe)
     }
     static LockOnSpecifyTarget(t, e) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 36), e = EntitySystem_1.EntitySystem.Get(e);
-        t?.Valid && e?.Valid && t.LockOnSpecifyTarget(new EntityHandle_1.EntityHandle(e))
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 36), e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(e);
+        t?.Valid && t.LockOnSpecifyTarget(e)
     }
     static IsSkillInCd(t, e) {
         t = EntitySystem_1.EntitySystem.GetComponent(t, 223);
@@ -1447,7 +1453,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         return ModelManager_1.ModelManager.PilotThrowModel.CurrentInRangePoint?.ToUeVector() ?? Vector_1.Vector.ZeroVectorDouble
     }
     static GetVehicleCatapultUnitRisingTime(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 335)?.GetCatapultUnit();
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 336)?.GetCatapultUnit();
         return t ? t.RisingTime : 0
     }
     static GuessJokerNpcTurnToIdlePerform() {
@@ -1500,6 +1506,12 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static FunctionOpen(t) {
         return ModelManager_1.ModelManager.FunctionModel.IsOpen(t)
+    }
+    static OpenQuickHack(t, e, i, r) {
+        ControllerHolder_1.ControllerHolder.QuickHackController.OpenQuickHack(t, e, i, r)
+    }
+    static CloseQuickHack() {
+        ControllerHolder_1.ControllerHolder.QuickHackController.CloseQuickHack()
     }
 }
 TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle = void 0, exports.default = TsGameplayBlueprintFunctionLibrary;

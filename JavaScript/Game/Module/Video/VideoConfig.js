@@ -55,7 +55,7 @@ class VideoConfig extends ConfigBase_1.ConfigBase {
                     0 !== e.DurationKo && r.push(new VideoSubtitle(e.ShowMomentKo, e.DurationKo, e.CaptionText, e.CaptionId))
                 })
         }
-        return 0 < r.length ? r : i
+        return 0 < r.length ? r : i.map(e => new VideoSubtitle(e.ShowMoment, e.Duration, e.CaptionText, e.CaptionId))
     }
     GetVideoQte(e, o) {
         var i = VideoQteByCgName_1.configVideoQteByCgName.GetConfigList(e);
@@ -77,7 +77,7 @@ class VideoConfig extends ConfigBase_1.ConfigBase {
                     0 !== e.ShowMomentKo && r.push(new VideoQteConfig(e.ShowMomentKo, e.QteId))
                 })
         }
-        return 0 < r.length ? r : i
+        return 0 < r.length ? r : i.map(e => new VideoQteConfig(e.ShowMoment, e.QteId))
     }
     GetVideoCaptionText(e) {
         e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.CaptionText);

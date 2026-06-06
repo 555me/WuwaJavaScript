@@ -18,20 +18,20 @@ const UE = require("ue"),
     stampTagId = -169524846;
 class SpecialEnergyBarFeiXue extends SpecialEnergyBarBase_1.SpecialEnergyBarBase {
     constructor() {
-        super(...arguments), this.fMc = void 0, this.ps1 = void 0, this.pMc = void 0, this.Xop = void 0, this.yZo = !1, this.Yop = 0, this.zop = !1, this.Jop = -1, this.Zop = 0, this.Plp = 0, this.enp = 0, this.tnp = [], this.inp = new UE.Rotator(0, 0, 0), this.rnp = FNameUtil_1.FNameUtil.GetDynamicFName("Flntensity"), this.Alp = !1, this.onp = t => {
+        super(...arguments), this.fMc = void 0, this.ps1 = void 0, this.pMc = void 0, this.Ndp = void 0, this.yZo = !1, this.Vdp = 0, this.Hdp = !1, this.jdp = -1, this.$dp = 0, this.fvp = 0, this.Wdp = 0, this.Kdp = [], this.ufC = new UE.Rotator(0, 0, 0), this.Qdp = FNameUtil_1.FNameUtil.GetDynamicFName("Flntensity"), this.Cvp = !1, this.Xdp = t => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "绯雪能量条巫女状态满改变", ["满", t]), t ? (this.StopTweenAnim(22), this.PlayTweenAnim(21)) : (this.StopTweenAnim(21), this.PlayTweenAnim(22))
         }, this.Ss1 = (t, i) => {
-            this.yZo !== i && (this.yZo = i, this.nnp())
-        }, this.snp = (t, i) => {
+            this.yZo !== i && (this.yZo = i, this.Ydp())
+        }, this.zdp = (t, i) => {
             let s = 0;
             for (let t = swordTagIds.length - 1; 0 <= t; t--)
                 if (this.TagComponent.HasTag(swordTagIds[t])) {
                     s = t + 1;
                     break
                 } var h;
-            s !== this.Yop && (h = this.Yop, this.Yop = s, this.anp(h))
-        }, this.hnp = (t, i, s, h) => {
-            this.Zop !== t && (this.Zop = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "绯雪能量条buff叠层改变", ["层级", this.Zop]), this.Alp = !0)
+            s !== this.Vdp && (h = this.Vdp, this.Vdp = s, this.Jdp(h))
+        }, this.Zdp = (t, i, s, h) => {
+            this.$dp !== t && (this.$dp = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "绯雪能量条buff叠层改变", ["层级", this.$dp]), this.Cvp = !0)
         }
     }
     OnRegisterComponent() {
@@ -75,40 +75,40 @@ class SpecialEnergyBarFeiXue extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
         i.push(this.InitBarItem()), i.push(this.InitKeyItem(this.GetItem(18))), i.push(this.InitKeyItemExtra(this.GetItem(19)));
         for (let t = 0; t < 3; t++) {
             var s = new SpecialEnergyBarFeiXueStampItem_1.SpecialEnergyBarFeiXueStampItem;
-            this.tnp.push(s), i.push(s.CreateThenShowByActorAsync(this.GetItem(13 + t).GetOwner()))
+            this.Kdp.push(s), i.push(s.CreateThenShowByActorAsync(this.GetItem(13 + t).GetOwner()))
         }
         await Promise.all(i)
     }
     async InitBarItem() {
-        this.pMc = new SpecialEnergyBarFeiXueSlot_1.SpecialEnergyBarFeiXueSlot, this.pMc.InitData(this.RoleData, this.fMc), this.pMc.FullStateChangedCallback = this.onp, this.pMc.ForceHideBottomLine = !0, this.pMc.ForceEffectBasePercent = .27, await this.pMc.InitByActorAsync(this.GetItem(3).GetOwner())
+        this.pMc = new SpecialEnergyBarFeiXueSlot_1.SpecialEnergyBarFeiXueSlot, this.pMc.InitData(this.RoleData, this.fMc), this.pMc.FullStateChangedCallback = this.Xdp, this.pMc.ForceHideBottomLine = !0, this.pMc.ForceEffectBasePercent = .27, await this.pMc.InitByActorAsync(this.GetItem(3).GetOwner())
     }
     async InitKeyItemExtra(t) {
-        Info_1.Info.IsInTouch() || this.ps1.KeyInfoList.length <= 0 || (this.Xop = new SpecialEnergyBarKeyItem_1.SpecialEnergyBarKeyItem, this.Xop.SetConfig(this.ps1), await this.Xop.CreateThenShowByResourceIdAsync("UiItem_EnergyBarHotKey", t))
+        Info_1.Info.IsInTouch() || this.ps1.KeyInfoList.length <= 0 || (this.Ndp = new SpecialEnergyBarKeyItem_1.SpecialEnergyBarKeyItem, this.Ndp.SetConfig(this.ps1), await this.Ndp.CreateThenShowByResourceIdAsync("UiItem_EnergyBarHotKey", t))
     }
     OnStart() {
         if (this.InitTweenAnim(21), this.InitTweenAnim(22), this.InitTweenAnim(23), this.InitTweenAnim(24), this.InitTweenAnim(25), this.InitTweenAnim(26), this.InitTweenAnim(27), this.InitTweenAnim(28), this.TagComponent) {
-            this.yZo = this.TagComponent.HasTag(morphTagId), this.Yop = 0;
+            this.yZo = this.TagComponent.HasTag(morphTagId), this.Vdp = 0;
             for (let t = swordTagIds.length - 1; 0 <= t; t--)
                 if (this.TagComponent.HasTag(swordTagIds[t])) {
-                    this.Yop = t + 1;
+                    this.Vdp = t + 1;
                     break
-                } this.Zop = this.TagComponent.GetTagCount(stampTagId)
-        } else this.yZo = !1, this.Yop = 0, this.Zop = 0;
-        this.nnp(!0), this.anp(-1, !0), this.Gdl(!0)
+                } this.$dp = this.TagComponent.GetTagCount(stampTagId)
+        } else this.yZo = !1, this.Vdp = 0, this.$dp = 0;
+        this.Ydp(!0), this.Jdp(-1, !0), this.Gdl(!0)
     }
     AddEvents() {
         super.AddEvents(), this.ListenForTagAddOrRemoveChanged(morphTagId, this.Ss1);
-        for (const t of swordTagIds) this.ListenForTagAddOrRemoveChanged(t, this.snp);
-        this.ListenForTagCountChanged(stampTagId, this.hnp)
+        for (const t of swordTagIds) this.ListenForTagAddOrRemoveChanged(t, this.zdp);
+        this.ListenForTagCountChanged(stampTagId, this.Zdp)
     }
     OnBarPercentChanged() {
         this.Gdl()
     }
     Gdl(t = !1) {
         var i = this.PercentMachine.GetCurPercent(),
-            s = (this.GetSprite(10).SetFillAmount(i), this.inp.Yaw = 17.7 * i - 8.85, this.GetItem(17)),
-            s = (s.SetUIRelativeRotation(this.inp), s.SetUIActive(0 < i && i < 1), Math.floor(3 * i));
-        this.enp === s && !t || (this.enp = s, this.Alp = !0), this.Odl(t)
+            s = (this.GetSprite(10).SetFillAmount(i), this.ufC.Yaw = 17.7 * i - 8.85, this.GetItem(17)),
+            s = (s.SetUIRelativeRotation(this.ufC), s.SetUIActive(0 < i && i < 1), Math.floor(3 * i));
+        this.Wdp === s && !t || (this.Wdp = s, this.Cvp = !0), this.Odl(t)
     }
     OnKeyEnableChanged() {
         this.Odl()
@@ -117,25 +117,25 @@ class SpecialEnergyBarFeiXue extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
         var i = this.GetKeyEnable();
         this.KeyItem?.RefreshKeyEnable(i, t)
     }
-    nnp(t = 0) {
+    Ydp(t = 0) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "绯雪能量条大招状态改变", ["大招中", this.yZo]), this.GetItem(0).SetUIActive(!this.yZo), this.GetItem(4).SetUIActive(this.yZo)
     }
-    anp(t, i = !1) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "绯雪能量条刀身特效改变", ["层级", this.Yop]);
-        var s = 3 <= this.Yop;
-        this.zop === s && !i || (this.zop = s, this.GetItem(18).SetUIActive(!s), this.GetItem(19).SetUIActive(s), s ? (this.GetTexture(20).SetCustomMaterialScalarParameter(this.rnp, .3), this.GetItem(5).SetUIActive(!0), this.StopTweenAnim(28), this.PlayTweenAnim(27)) : (this.GetTexture(20).SetCustomMaterialScalarParameter(this.rnp, 0), i && this.GetItem(5).SetUIActive(!1), this.StopTweenAnim(27), this.PlayTweenAnim(28))), 0 <= this.Jop && this.StopTweenAnim(this.Jop), i ? (this.GetItem(7).SetUIActive(1 === this.Yop), this.GetItem(8).SetUIActive(2 === this.Yop), this.GetItem(9).SetUIActive(3 === this.Yop), this.GetItem(11).SetUIActive(3 === this.Yop)) : (this.GetItem(7).SetUIActive(1 === this.Yop || 2 === this.Yop), this.GetItem(8).SetUIActive(2 === this.Yop || 3 === this.Yop), this.GetItem(9).SetUIActive(3 === this.Yop || 0 === this.Yop), this.GetItem(11).SetUIActive(3 === this.Yop || 0 === this.Yop)), this.Jop = SpecialEnergyBarFeiXue._np[this.Yop] ?? -1, 0 <= this.Jop && this.PlayTweenAnim(this.Jop)
+    Jdp(t, i = !1) {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "绯雪能量条刀身特效改变", ["层级", this.Vdp]);
+        var s = 3 <= this.Vdp;
+        this.Hdp === s && !i || (this.Hdp = s, this.GetItem(18).SetUIActive(!s), this.GetItem(19).SetUIActive(s), s ? (this.GetTexture(20).SetCustomMaterialScalarParameter(this.Qdp, .3), this.GetItem(5).SetUIActive(!0), this.StopTweenAnim(28), this.PlayTweenAnim(27)) : (this.GetTexture(20).SetCustomMaterialScalarParameter(this.Qdp, 0), i && this.GetItem(5).SetUIActive(!1), this.StopTweenAnim(27), this.PlayTweenAnim(28))), 0 <= this.jdp && this.StopTweenAnim(this.jdp), i ? (this.GetItem(7).SetUIActive(1 === this.Vdp), this.GetItem(8).SetUIActive(2 === this.Vdp), this.GetItem(9).SetUIActive(3 === this.Vdp), this.GetItem(11).SetUIActive(3 === this.Vdp)) : (this.GetItem(7).SetUIActive(1 === this.Vdp || 2 === this.Vdp), this.GetItem(8).SetUIActive(2 === this.Vdp || 3 === this.Vdp), this.GetItem(9).SetUIActive(3 === this.Vdp || 0 === this.Vdp), this.GetItem(11).SetUIActive(3 === this.Vdp || 0 === this.Vdp)), this.jdp = SpecialEnergyBarFeiXue.tmp[this.Vdp] ?? -1, 0 <= this.jdp && this.PlayTweenAnim(this.jdp)
     }
-    lnp() {
-        var i = Math.max(0, this.enp - this.Zop),
-            s = this.enp - i;
+    emp() {
+        var i = Math.max(0, this.Wdp - this.$dp),
+            s = this.Wdp - i;
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "绯雪能量条印记改变", ["弱化印记", i], ["普通印记", s]);
-        for (let t = 0; t < i; t++) this.tnp[t].SetState(1, !1);
-        for (let t = i; t < this.enp; t++) this.tnp[t].SetState(2, this.Plp === s);
-        for (let t = this.enp; t < this.tnp.length; t++) this.tnp[t].SetState(0, !1);
-        this.Plp = s
+        for (let t = 0; t < i; t++) this.Kdp[t].SetState(1, !1);
+        for (let t = i; t < this.Wdp; t++) this.Kdp[t].SetState(2, this.fvp === s);
+        for (let t = this.Wdp; t < this.Kdp.length; t++) this.Kdp[t].SetState(0, !1);
+        this.fvp = s
     }
     Tick(t) {
-        super.Tick(t), this.pMc?.Tick(t), this.Alp && (this.lnp(), this.Alp = !1)
+        super.Tick(t), this.pMc?.Tick(t), this.Cvp && (this.emp(), this.Cvp = !1)
     }
-}(exports.SpecialEnergyBarFeiXue = SpecialEnergyBarFeiXue)._np = [26, 23, 24, 25];
+}(exports.SpecialEnergyBarFeiXue = SpecialEnergyBarFeiXue).tmp = [26, 23, 24, 25];
 //# sourceMappingURL=SpecialEnergyBarFeiXue.js.map

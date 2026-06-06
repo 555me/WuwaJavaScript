@@ -16,15 +16,15 @@ const CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParam
     ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class VillageInfrConfig extends ConfigBase_1.ConfigBase {
     constructor() {
-        super(...arguments), this.bFC = new Set, this.sVC = new Map
+        super(...arguments), this.v9C = new Set, this.rWC = new Map
     }
     OnInit() {
-        return this.bFC.clear(), this.sVC.clear(), this.GetInfrTreeBuildAll().forEach(e => {
-            this.bFC.add(e.AreaId), this.sVC.set(e.Requirement.keys().next().value, e.Id)
+        return this.v9C.clear(), this.rWC.clear(), this.GetInfrTreeBuildAll().forEach(e => {
+            this.v9C.add(e.AreaId), this.rWC.set(e.Requirement.keys().next().value, e.Id)
         }), !0
     }
     OnClear() {
-        return this.bFC.clear(), this.sVC.clear(), !0
+        return this.v9C.clear(), this.rWC.clear(), !0
     }
     GetInfrActivityTaskConfig(e) {
         return InfrV2RewardById_1.configInfrV2RewardById.GetConfig(e)
@@ -54,13 +54,13 @@ class VillageInfrConfig extends ConfigBase_1.ConfigBase {
         return InfrV2TreeBuildByMarkId_1.configInfrV2TreeBuildByMarkId.GetConfig(e)
     }
     GetTreeConfigByAreaId(e) {
-        if (this.bFC.has(e)) return InfrV2TreeBuildByAreaId_1.configInfrV2TreeBuildByAreaId.GetConfig(e)
+        if (this.v9C.has(e)) return InfrV2TreeBuildByAreaId_1.configInfrV2TreeBuildByAreaId.GetConfig(e)
     }
     GetPopupMsgAll() {
         return InfrV2PopupMsgAll_1.configInfrV2PopupMsgAll.GetConfigList() ?? []
     }
     GetTreeIdByItemId(e) {
-        return this.sVC.get(e)
+        return this.rWC.get(e)
     }
     GetMainHelpId() {
         return CommonParamById_1.configCommonParamById.GetIntConfig("VillageInfrMainHelpId") ?? 0

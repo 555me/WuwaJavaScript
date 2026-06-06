@@ -24,10 +24,10 @@ class FormationDataController extends ControllerBase_1.ControllerBase {
         return ModelManager_1.ModelManager.FormationDataModel
     }
     static OnInit() {
-        return Net_1.Net.Register(17777, FormationDataController.BHa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.lqt), !0
+        return Net_1.Net.Register(25249, FormationDataController.BHa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.lqt), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(17777), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.lqt), !0
+        return Net_1.Net.UnRegister(25249), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.lqt), !0
     }
     static OnTick(t) {
         this.RefreshFightState(), this.Model?.RefreshOnLandPosition()

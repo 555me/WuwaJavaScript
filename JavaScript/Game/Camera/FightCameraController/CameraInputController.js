@@ -2,8 +2,7 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.CameraInputController = void 0;
-const cpp_1 = require("cpp"),
-    UE = require("ue"),
+const UE = require("ue"),
     Info_1 = require("../../../Core/Common/Info"),
     Log_1 = require("../../../Core/Common/Log"),
     QueryTypeDefine_1 = require("../../../Core/Define/QueryTypeDefine"),
@@ -13,9 +12,6 @@ const cpp_1 = require("cpp"),
     Vector_1 = require("../../../Core/Utils/Math/Vector"),
     MathUtils_1 = require("../../../Core/Utils/MathUtils"),
     TraceElementCommon_1 = require("../../../Core/Utils/TraceElementCommon"),
-    Platform_1 = require("../../../Launcher/Platform/Platform"),
-    GameSettingsDeviceRender_1 = require("../../GameSettings/GameSettingsDeviceRender"),
-    CloudGameManager_1 = require("../../Manager/CloudGameManager"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     CampUtils_1 = require("../../NewWorld/Character/Common/Blueprint/Utils/CampUtils"),
     ColorUtils_1 = require("../../Utils/ColorUtils"),
@@ -29,7 +25,6 @@ const cpp_1 = require("cpp"),
     STOP_ON_START_ANGLE_THRESHOLD = 1,
     SHORT_AIM_START_TIME = .4,
     AIM_RANGE_TOLERANT = 1.05,
-    MIN_PHYSICAL_DENSITY_DPI = 160,
     DEFAULT_DPI = 180,
     TOUCH_YAW_DELTA_TIME = .016666,
     TOUCHPITCH_DELTA_TIME = .016666,
@@ -38,7 +33,7 @@ const cpp_1 = require("cpp"),
     PITCH_LIMIT_VALUE = 89.9;
 class CameraInputController extends CameraControllerBase_1.CameraControllerBase {
     constructor() {
-        super(...arguments), this.ZoomSpeed = 0, this.GamePadZoomSpeed = 0, this.InputSpeedMax = 0, this.InputSpeedPercentage = 0, this.SmoothFactorMin = 0, this.SmoothFactorMax = 0, this.SmoothFactorRange = 0, this.SmoothFactorCurve = void 0, this.GamePadSmoothFactorMin = 0, this.GamePadSmoothFactorMax = 0, this.GamePadSmoothFactorRange = 0, this.GamePadSmoothFactorCurve = void 0, this.SensitivityYawMin = 0, this.SensitivityYawMax = 0, this.SensitivityYawRange = 0, this.SensitivityYawCurve = void 0, this.SensitivityPitchMin = 0, this.SensitivityPitchMax = 0, this.SensitivityPitchRange = 0, this.SensitivityPitchCurve = void 0, this.InputSpeedMin = 0, this.GamepadInputRate = 0, this.AimAssistSpeedCenter = 0, this.AimAssistSpeedEdge = 0, this.AimAssistRange = 0, this.AimAssistDamping = 0, this.AimAssistCurve = void 0, this.AimAssistStartTimeLength = 0, this.AimAssistStartSpeedBegin = 0, this.AimAssistStartSpeedEnd = 0, this.AimAssistStartCurve = void 0, this.EnableAutopilot = 0, this.AutopilotEnableTime = 0, this.AutopilotAngleTolerance = 0, this.AutopilotInputFactor = 0, this.AutopilotGamepadInputFactor = 0, this.AutopilotInputAngleMin = 0, this.AutopilotInputAngleMax = 0, this.AutopilotInputMin = 0, this.AutopilotInputMax = 0, this.N_e = new Switcher_1.Switcher(!0), this.O_e = new Set, this.k_e = new Set, this.F_e = new Set, this.mae = 0, this.V_e = 0, this.H_e = 0, this.j_e = 0, this.W_e = 0, this.gUa = !1, this.fUa = !1, this.K_e = 0, this.Q_e = void 0, this.X_e = !1, this.uoe = void 0, this.$_e = Vector_1.Vector.Create(), this.Y_e = Vector_1.Vector.Create(), this.Lz = Vector_1.Vector.Create(), this.J_e = Vector_1.Vector.Create(), this.z_e = Vector_1.Vector.Create(), this.Gue = Rotator_1.Rotator.Create(), this.EPn = Rotator_1.Rotator.Create(), this.az = Quat_1.Quat.Create(), this.KJ = Quat_1.Quat.Create(), this.QJ = Quat_1.Quat.Create(), this.eue = [], this.tue = new Array, this.xOn = 0, this.POn = 0, this.BOn = 0, this.wOn = 0, this.OF_ = 0, this.GF_ = 0, this.FF_ = 0, this.NF_ = 0, this.bOn = 0, this.VF_ = 0, this.qOn = 0, this.GOn = 0, this.SpecificCameraBaseYawSensitivity = -1, this.SpecificCameraBasePitchSensitivity = -1, this.SpecificCameraAimingYawSensitivity = -1, this.SpecificCameraAimingPitchSensitivity = -1, this.Wqm = !0
+        super(...arguments), this.ZoomSpeed = 0, this.GamePadZoomSpeed = 0, this.InputSpeedMax = 0, this.InputSpeedPercentage = 0, this.SmoothFactorMin = 0, this.SmoothFactorMax = 0, this.SmoothFactorRange = 0, this.SmoothFactorCurve = void 0, this.GamePadSmoothFactorMin = 0, this.GamePadSmoothFactorMax = 0, this.GamePadSmoothFactorRange = 0, this.GamePadSmoothFactorCurve = void 0, this.SensitivityYawMin = 0, this.SensitivityYawMax = 0, this.SensitivityYawRange = 0, this.SensitivityYawCurve = void 0, this.SensitivityPitchMin = 0, this.SensitivityPitchMax = 0, this.SensitivityPitchRange = 0, this.SensitivityPitchCurve = void 0, this.InputSpeedMin = 0, this.GamepadInputRate = 0, this.AimAssistSpeedCenter = 0, this.AimAssistSpeedEdge = 0, this.AimAssistRange = 0, this.AimAssistDamping = 0, this.AimAssistCurve = void 0, this.AimAssistStartTimeLength = 0, this.AimAssistStartSpeedBegin = 0, this.AimAssistStartSpeedEnd = 0, this.AimAssistStartCurve = void 0, this.EnableAutopilot = 0, this.AutopilotEnableTime = 0, this.AutopilotAngleTolerance = 0, this.AutopilotInputFactor = 0, this.AutopilotGamepadInputFactor = 0, this.AutopilotInputAngleMin = 0, this.AutopilotInputAngleMax = 0, this.AutopilotInputMin = 0, this.AutopilotInputMax = 0, this.N_e = new Switcher_1.Switcher(!0), this.O_e = new Set, this.k_e = new Set, this.F_e = new Set, this.mae = 0, this.V_e = 0, this.H_e = 0, this.j_e = 0, this.W_e = 0, this.gUa = !1, this.fUa = !1, this.K_e = 0, this.Q_e = void 0, this.X_e = !1, this.uoe = void 0, this.$_e = Vector_1.Vector.Create(), this.Y_e = Vector_1.Vector.Create(), this.Lz = Vector_1.Vector.Create(), this.J_e = Vector_1.Vector.Create(), this.z_e = Vector_1.Vector.Create(), this.Gue = Rotator_1.Rotator.Create(), this.EPn = Rotator_1.Rotator.Create(), this.az = Quat_1.Quat.Create(), this.KJ = Quat_1.Quat.Create(), this.QJ = Quat_1.Quat.Create(), this.eue = [], this.tue = new Array, this.qOn = 0, this.GOn = 0, this.SpecificCameraBaseYawSensitivity = -1, this.SpecificCameraBasePitchSensitivity = -1, this.SpecificCameraAimingYawSensitivity = -1, this.SpecificCameraAimingPitchSensitivity = -1, this.Wqm = !0
     }
     get IsAiming() {
         return ModelManager_1.ModelManager.DeadEyeModeModel.IsInDeadEyeMode ? !Info_1.Info.IsInTouch() : this.Camera.ContainsTag(428837378) || this.Camera.ContainsTag(-1058855731)
@@ -47,7 +42,7 @@ class CameraInputController extends CameraControllerBase_1.CameraControllerBase 
         return "InputController"
     }
     OnInit() {
-        this.SetConfigMap(1, "ZoomSpeed"), this.SetConfigMap(24, "GamePadZoomSpeed"), this.SetConfigMap(5, "InputSpeedMin"), this.SetConfigMap(6, "InputSpeedMax"), this.SetConfigMap(2, "SmoothFactorMin"), this.SetConfigMap(3, "SmoothFactorMax"), this.SetConfigMap(4, "SmoothFactorRange"), this.SetCurveConfigMap(4, "SmoothFactorCurve"), this.SetConfigMap(21, "GamePadSmoothFactorMin"), this.SetConfigMap(22, "GamePadSmoothFactorMax"), this.SetConfigMap(23, "GamePadSmoothFactorRange"), this.SetCurveConfigMap(23, "GamePadSmoothFactorCurve"), this.SetConfigMap(7, "SensitivityYawMin"), this.SetConfigMap(8, "SensitivityYawMax"), this.SetConfigMap(9, "SensitivityYawRange"), this.SetCurveConfigMap(9, "SensitivityYawCurve"), this.SetConfigMap(10, "SensitivityPitchMin"), this.SetConfigMap(11, "SensitivityPitchMax"), this.SetConfigMap(12, "SensitivityPitchRange"), this.SetCurveConfigMap(12, "SensitivityPitchCurve"), this.SetConfigMap(13, "GamepadInputRate"), this.SetConfigMap(25, "SpecificCameraBaseYawSensitivity"), this.SetConfigMap(26, "SpecificCameraBasePitchSensitivity"), this.SetConfigMap(27, "SpecificCameraAimingYawSensitivity"), this.SetConfigMap(28, "SpecificCameraAimingPitchSensitivity"), this.SetConfigMap(14, "AimAssistSpeedCenter"), this.SetConfigMap(15, "AimAssistSpeedEdge"), this.SetConfigMap(16, "AimAssistRange"), this.SetConfigMap(17, "AimAssistDamping"), this.SetCurveConfigMap(16, "AimAssistCurve"), this.SetConfigMap(18, "AimAssistStartTimeLength"), this.SetConfigMap(19, "AimAssistStartSpeedBegin"), this.SetConfigMap(20, "AimAssistStartSpeedEnd"), this.SetCurveConfigMap(18, "AimAssistStartCurve")
+        this.SetConfigMap(1, "ZoomSpeed"), this.SetConfigMap(24, "GamePadZoomSpeed"), this.SetConfigMap(5, "InputSpeedMin"), this.SetConfigMap(6, "InputSpeedMax"), this.SetConfigMap(2, "SmoothFactorMin"), this.SetConfigMap(3, "SmoothFactorMax"), this.SetConfigMap(4, "SmoothFactorRange"), this.SetCurveConfigMap(4, "SmoothFactorCurve"), this.SetConfigMap(21, "GamePadSmoothFactorMin"), this.SetConfigMap(22, "GamePadSmoothFactorMax"), this.SetConfigMap(23, "GamePadSmoothFactorRange"), this.SetCurveConfigMap(23, "GamePadSmoothFactorCurve"), this.SetConfigMap(7, "SensitivityYawMin"), this.SetConfigMap(8, "SensitivityYawMax"), this.SetConfigMap(9, "SensitivityYawRange"), this.SetCurveConfigMap(9, "SensitivityYawCurve"), this.SetConfigMap(10, "SensitivityPitchMin"), this.SetConfigMap(11, "SensitivityPitchMax"), this.SetConfigMap(12, "SensitivityPitchRange"), this.SetCurveConfigMap(12, "SensitivityPitchCurve"), this.SetConfigMap(13, "GamepadInputRate"), this.SetConfigMap(25, "SpecificCameraBaseYawSensitivity"), this.SetConfigMap(26, "SpecificCameraBasePitchSensitivity"), this.SetConfigMap(27, "SpecificCameraAimingYawSensitivity"), this.SetConfigMap(28, "SpecificCameraAimingPitchSensitivity"), this.SetConfigMap(14, "AimAssistSpeedCenter"), this.SetConfigMap(15, "AimAssistSpeedEdge"), this.SetConfigMap(16, "AimAssistRange"), this.SetConfigMap(17, "AimAssistDamping"), this.SetCurveConfigMap(16, "AimAssistCurve"), this.SetConfigMap(18, "AimAssistStartTimeLength"), this.SetConfigMap(19, "AimAssistStartSpeedBegin"), this.SetConfigMap(20, "AimAssistStartSpeedEnd"), this.SetCurveConfigMap(18, "AimAssistStartCurve"), this.RegisterPairConfigKey(2, 3, !1), this.RegisterPairConfigKey(5, 6), this.RegisterPairConfigKey(10, 11), this.RegisterPairConfigKey(7, 8), this.RegisterPairConfigKey(21, 22, !1)
     }
     OnStart() {
         super.OnStart(), this.uoe = UE.NewObject(UE.TraceLineElement.StaticClass()), this.uoe.bIsSingle = !1, this.uoe.bIgnoreSelf = !0, this.uoe.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic), this.uoe.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldDynamic), this.uoe.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.Pawn), this.uoe.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.PawnPlayer), this.uoe.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.PawnMonster), TraceElementCommon_1.TraceElementCommon.SetTraceColor(this.uoe, ColorUtils_1.ColorUtils.LinearGreen), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(this.uoe, ColorUtils_1.ColorUtils.LinearRed), this.jF_()
@@ -144,16 +139,16 @@ class CameraInputController extends CameraControllerBase_1.CameraControllerBase 
                     var a = e.Actor;
                     if (!i && this.hue(t, a)) return h && UE.KismetSystemLibrary.D_DrawDebugSphere(this.Q_e.OwnerBase.Owner, this.$_e.ToUeVector(), this.Q_e.GetRadius(s), DEFAULT_SEGMENT, ColorUtils_1.ColorUtils.LinearGreen), !0;
                     var r, i = this.AimAssistRange * RANGE_TO_RADIUS,
-                        _ = (this.Lz.DeepCopy(this.Camera.CameraForward), this.Lz.MultiplyEqual(i), this.Lz.AdditionEqual(this.Camera.PlayerLocation), ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(this.Lz, i, 511, this.eue), this.Q_e = void 0, a.Camp);
+                        o = (this.Lz.DeepCopy(this.Camera.CameraForward), this.Lz.MultiplyEqual(i), this.Lz.AdditionEqual(this.Camera.PlayerLocation), ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(this.Lz, i, 511, this.eue), this.Q_e = void 0, a.Camp);
                     this.tue.length = 0;
                     for (const l of this.eue)
                         if (l.Entity?.Active) {
-                            var o = l.Entity.GetComponent(3);
-                            if (o && 2 === CampUtils_1.CampUtils.GetCampRelationship(_, o.Actor.Camp) && CameraUtility_1.CameraUtility.TargetCanBeSelect(o))
-                                for (var [, n] of o.AimParts) this.ega(n, s, e);
-                            o = l.Entity.GetComponent(167);
-                            if (o)
-                                for (const M of o.AimParts) this.ega(M, s, e)
+                            var _ = l.Entity.GetComponent(3);
+                            if (_ && 2 === CampUtils_1.CampUtils.GetCampRelationship(o, _.Actor.Camp) && CameraUtility_1.CameraUtility.TargetCanBeSelect(_))
+                                for (var [, n] of _.AimParts) this.ega(n, s, e);
+                            _ = l.Entity.GetComponent(167);
+                            if (_)
+                                for (const M of _.AimParts) this.ega(M, s, e)
                         } this.tue.sort((t, i) => t[0] - i[0]);
                     for ([, r] of this.tue)
                         if (r.GetAimPointLocation(this.J_e), this.lue(a, this.J_e, r)) return this.$_e.DeepCopy(this.J_e), this.Q_e = r, this.X_e = !0
@@ -178,9 +173,9 @@ class CameraInputController extends CameraControllerBase_1.CameraControllerBase 
                     if (s.OwnerCharacter) {
                         if (a.GetOwner() === s.OwnerBase.Owner && (!e || a.GetName() === e)) break
                     } else if (s.SceneItemHit) {
-                        var _ = s.OwnerBase.Owner;
+                        var o = s.OwnerBase.Owner;
                         let t = a.GetOwner();
-                        for (; t && t !== _;) t = t.GetAttachParentActor();
+                        for (; t && t !== o;) t = t.GetAttachParentActor();
                         if (t) break
                     }
                     return !1
@@ -207,13 +202,13 @@ class CameraInputController extends CameraControllerBase_1.CameraControllerBase 
                 a = this.K_e < this.AimAssistStartTimeLength,
                 r = a ? 0 : this.Q_e.RadiusIn;
             if (!(e <= r)) {
-                var _, o = this.z_e.Size(),
-                    n = Math.asin(e / o) * MathUtils_1.MathUtils.RadToDeg,
-                    o = n - Math.asin(r / o) * MathUtils_1.MathUtils.RadToDeg;
-                a && o < STOP_ON_START_ANGLE_THRESHOLD && this.K_e > SHORT_AIM_START_TIME && (this.K_e = this.AimAssistStartTimeLength + 1);
+                var o, _ = this.z_e.Size(),
+                    n = Math.asin(e / _) * MathUtils_1.MathUtils.RadToDeg,
+                    _ = n - Math.asin(r / _) * MathUtils_1.MathUtils.RadToDeg;
+                a && _ < STOP_ON_START_ANGLE_THRESHOLD && this.K_e > SHORT_AIM_START_TIME && (this.K_e = this.AimAssistStartTimeLength + 1);
                 let t = 0,
-                    i = (a ? (t = MathUtils_1.MathUtils.Lerp(this.AimAssistStartSpeedBegin, this.AimAssistStartSpeedEnd, this.AimAssistCurve.GetCurrentValue(this.K_e / this.AimAssistStartTimeLength)), _ = this.Camera.CharacterEntityHandle.Entity.GetComponent(3), this.$_e.Subtraction(_.ActorLocationProxy, this.Lz), this.Lz.Normalize(), _ = Math.acos(this.Lz.DotProduct(this.Camera.CameraForward)), t *= 1 + .5 * _ / MAX_AIM_ASSIST_ANGLE) : (_ = this.Q_e.GetRadius(a), t = MathUtils_1.MathUtils.Lerp(this.AimAssistSpeedCenter, this.AimAssistSpeedEdge, this.AimAssistCurve.GetCurrentValue((e - r) / (_ - r)))), 0);
-                i = t * s > o ? o / n : t * s / n, Quat_1.Quat.FindBetween(this.Camera.CameraForward, this.z_e, this.az), Quat_1.Quat.Slerp(Quat_1.Quat.IdentityProxy, this.az, i, this.az), h.Quaternion(this.KJ), this.az.Multiply(this.KJ, this.KJ), this.KJ.Rotator(h)
+                    i = (a ? (t = MathUtils_1.MathUtils.Lerp(this.AimAssistStartSpeedBegin, this.AimAssistStartSpeedEnd, this.AimAssistCurve.GetCurrentValue(this.K_e / this.AimAssistStartTimeLength)), o = this.Camera.CharacterEntityHandle.Entity.GetComponent(3), this.$_e.Subtraction(o.ActorLocationProxy, this.Lz), this.Lz.Normalize(), o = Math.acos(this.Lz.DotProduct(this.Camera.CameraForward)), t *= 1 + .5 * o / MAX_AIM_ASSIST_ANGLE) : (o = this.Q_e.GetRadius(a), t = MathUtils_1.MathUtils.Lerp(this.AimAssistSpeedCenter, this.AimAssistSpeedEdge, this.AimAssistCurve.GetCurrentValue((e - r) / (o - r)))), 0);
+                i = t * s > _ ? _ / n : t * s / n, Quat_1.Quat.FindBetween(this.Camera.CameraForward, this.z_e, this.az), Quat_1.Quat.Slerp(Quat_1.Quat.IdentityProxy, this.az, i, this.az), h.Quaternion(this.KJ), this.az.Multiply(this.KJ, this.KJ), this.KJ.Rotator(h)
             }
         }
     }
@@ -230,38 +225,8 @@ class CameraInputController extends CameraControllerBase_1.CameraControllerBase 
         this.W_e = 0, this.j_e = 0
     }
     jF_() {
-        Info_1.Info.IsMobilePlatform() ? 2 === Info_1.Info.PlatformType && Platform_1.Platform.IsHuaWeiDevice() || Platform_1.Platform.IsHonorDevice() ? this.HF_() : this.$F_() : CloudGameManager_1.CloudGameManager.IsCloudGame ? this.WF_() : (this.qOn = 1 / DEFAULT_DPI, this.GOn = 1 / DEFAULT_DPI)
-    }
-    HF_() {
-        var t = cpp_1.KuroScreen.GetPhysicalScreenResolution(),
-            i = t.X,
-            t = t.Y,
-            s = cpp_1.KuroScreen.GetPhysicalScreenResolutionV2(),
-            h = s.X,
-            s = s.Y,
-            e = cpp_1.KuroScreen.GetDisplayScreenResolution(),
-            a = e.X,
-            e = e.Y,
-            r = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDefaultScreenResolution(),
-            _ = r.X,
-            r = r.Y;
-        this.BOn = Math.max(i, t), this.wOn = Math.min(i, t), this.OF_ = Math.max(h, s), this.GF_ = Math.min(h, s), this.FF_ = Math.max(a, e), this.NF_ = Math.min(a, e), this.xOn = Math.max(_, r), this.POn = Math.min(_, r), this.bOn = Math.max(cpp_1.KuroScreen.GetPhysicalScreenDensityDPI(), MIN_PHYSICAL_DENSITY_DPI), this.VF_ = this.BOn / this.FF_ * this.bOn, (MathUtils_1.MathUtils.IsNearlyEqual(this.OF_, 0) || MathUtils_1.MathUtils.IsNearlyEqual(this.OF_, 0)) && (this.OF_ = this.xOn, this.OF_ = this.POn), this.qOn = this.OF_ / (this.xOn * this.VF_), this.GOn = this.OF_ / (this.POn * this.VF_), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "CameraInputController", ["GameScreenWidth", this.xOn], ["GameScreenHeight", this.POn], ["PhysicalScreenWidth", this.BOn], ["PhysicalScreenHeight", this.wOn], ["PhysicalScreenWidthV2", this.OF_], ["PhysicalScreenHeightV2", this.GF_], ["DisplayScreenWidth", this.FF_], ["DisplayScreenHeight", this.NF_], ["PhysicalDensityDpi", this.bOn], ["RealPhysicalDensityDpi", this.VF_], ["MobileDensityYawScale", this.qOn], ["MobileDensityPitchScale", this.GOn])
-    }
-    $F_() {
-        var t = cpp_1.KuroScreen.GetPhysicalScreenResolution(),
-            i = t.X,
-            t = t.Y,
-            s = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDefaultScreenResolution(),
-            h = s.X,
-            s = s.Y;
-        this.xOn = Math.max(h, s), this.POn = Math.min(h, s), this.BOn = Math.max(i, t), this.wOn = Math.min(i, t), 1 === Info_1.Info.PlatformType ? this.bOn = Math.max(cpp_1.KuroScreen.ComputePhysicalScreenDensity(), MIN_PHYSICAL_DENSITY_DPI) : this.bOn = Math.max(cpp_1.KuroScreen.GetPhysicalScreenDensityDPI(), MIN_PHYSICAL_DENSITY_DPI), (MathUtils_1.MathUtils.IsNearlyEqual(this.BOn, 0) || MathUtils_1.MathUtils.IsNearlyEqual(this.wOn, 0)) && (this.BOn = this.xOn, this.wOn = this.POn), this.qOn = this.BOn / (this.xOn * this.bOn), this.GOn = this.wOn / (this.POn * this.bOn), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "CameraInputController", ["GameScreenWidth", this.xOn], ["GameScreenHeight", this.POn], ["PhysicalScreenWidth", this.BOn], ["PhysicalScreenHeight", this.wOn], ["PhysicalDensityDpi", this.bOn], ["MobileDensityYawScale", this.qOn], ["MobileDensityPitchScale", this.GOn])
-    }
-    WF_() {
-        var t = CloudGameManager_1.CloudGameManager.DeviceScreenWidth,
-            i = CloudGameManager_1.CloudGameManager.DeviceScreenHeight,
-            s = (this.bOn = CloudGameManager_1.CloudGameManager.CloudGameDpi, CloudGameManager_1.CloudGameManager.ScreenWidth),
-            h = CloudGameManager_1.CloudGameManager.ScreenHeight;
-        this.xOn = Math.max(s, h), this.POn = Math.min(s, h), this.BOn = Math.max(t, i), this.wOn = Math.min(t, i), (MathUtils_1.MathUtils.IsNearlyEqual(this.BOn, 0) || MathUtils_1.MathUtils.IsNearlyEqual(this.wOn, 0)) && (this.BOn = this.xOn, this.wOn = this.POn), this.qOn = this.BOn / (this.xOn * this.bOn), this.GOn = this.wOn / (this.POn * this.bOn), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "CameraInputController", ["GameScreenWidth", this.xOn], ["GameScreenHeight", this.POn], ["PhysicalScreenWidth", this.BOn], ["PhysicalScreenHeight", this.wOn], ["PhysicalDensityDpi", this.bOn], ["MobileDensityYawScale", this.qOn], ["MobileDensityPitchScale", this.GOn])
+        var t = ModelManager_1.ModelManager.CameraModel;
+        this.qOn = t.MobileDensityYawScale, this.GOn = t.MobileDensityPitchScale
     }
 }
 exports.CameraInputController = CameraInputController;

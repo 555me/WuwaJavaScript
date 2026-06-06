@@ -35,14 +35,14 @@ class CommonH5Controller extends ActivityControllerBase_1.ActivityControllerBase
         return new CommonH5SubView_1.CommonH5SubView
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(24568, this.g5c)
+        Net_1.Net.Register(16253, this.g5c)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(24568)
+        Net_1.Net.UnRegister(16253)
     }
     yuf() {
         var e = new Protocol_1.Aki.Protocol.d4f;
-        Net_1.Net.Call(18085, e, e => {})
+        Net_1.Net.Call(17923, e, e => {})
     }
     mIi(t) {
         if (void 0 !== t) {

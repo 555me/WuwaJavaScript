@@ -61,7 +61,7 @@ class TripleKeyIndexMap extends Map {
 }
 class SunSpiritModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.UQm = !1, this.GmOverrideIsSunSpiritEnable = !1, this.IsUsingGmOverrideSunSpiritEnable = !1, this._sm = new Map, this.csm = new DoubleKeyIndexSet, this.xQm = new TripleKeyIndexMap, this.msm = [], this.fsm = 0, this.seg = ResourceSystem_1.ResourceSystem.InvalidId, this.aeg = void 0, this.QtC = new Set
+        super(...arguments), this.UQm = !1, this.GmOverrideIsSunSpiritEnable = !1, this.IsUsingGmOverrideSunSpiritEnable = !1, this._sm = new Map, this.csm = new DoubleKeyIndexSet, this.xQm = new TripleKeyIndexMap, this.msm = [], this.fsm = 0, this.seg = ResourceSystem_1.ResourceSystem.InvalidId, this.aeg = void 0, this.orC = new Set
     }
     GetIsSunSpiritEnable() {
         return !Info_1.Info.IsBuildShipping && this.IsUsingGmOverrideSunSpiritEnable ? this.GmOverrideIsSunSpiritEnable : this.UQm
@@ -73,7 +73,7 @@ class SunSpiritModel extends ModelBase_1.ModelBase {
         return 0 < this.msm.length ? this.msm.pop() : ++this.fsm
     }
     OnClear() {
-        return this._sm.clear(), this.xQm.clear(), this.csm.clear(), this.seg !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.seg), this.seg = ResourceSystem_1.ResourceSystem.InvalidId, this.XtC(!1)), !0
+        return this._sm.clear(), this.xQm.clear(), this.csm.clear(), this.seg !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.seg), this.seg = ResourceSystem_1.ResourceSystem.InvalidId, this.nrC(!1)), !0
     }
     AddOrUpdateSunSpiritDataByPb(e, i = !0) {
         let t = this.GetSunSpiritDataByPlayerIdAndConfigId(ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), e.r6n, e.A5n);
@@ -170,13 +170,13 @@ class SunSpiritModel extends ModelBase_1.ModelBase {
     GetSunSpiritConfig() {
         return this.aeg || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 获取配置时配置异步加载尚未完成，触发同步加载兜底，需要关注加载性能"), this.aeg = new SunSpiritConfig_1.SunSpiritConfig, this.LoadAndInitSunSpiritConfig(!1)), this.aeg
     }
-    XtC(e) {
-        var i = this.QtC;
-        this.QtC = new Set;
+    nrC(e) {
+        var i = this.orC;
+        this.orC = new Set;
         for (const t of i) t(e)
     }
     LoadAndInitSunSpiritConfig(e = !0, i) {
-        i && !this.QtC.has(i) && this.QtC.add(i);
+        i && !this.orC.has(i) && this.orC.add(i);
         i = SUN_SPIRIT_CONFIG_DA_PATH;
         if (e)
             if (this.seg !== ResourceSystem_1.ResourceSystem.InvalidId) Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "加载配置: 异步加载中，不重复加载", ["Path", i]);
@@ -184,14 +184,14 @@ class SunSpiritModel extends ModelBase_1.ModelBase {
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "加载配置: 异步加载", ["Path", i]);
                 let t = !1;
                 e = ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.BP_SunSpiritConfig_C, (e, i) => {
-                    t = !0, this.OnLoadSunSpiritConfig(e, i), this.XtC(!0)
+                    t = !0, this.OnLoadSunSpiritConfig(e, i), this.nrC(!0)
                 });
                 t || (this.seg = e)
             }
-        else this.seg !== ResourceSystem_1.ResourceSystem.InvalidId && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "加载配置: 异步加载中，取消并改为同步加载", ["Path", i]), ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.seg), this.seg = ResourceSystem_1.ResourceSystem.InvalidId), this.OnLoadSunSpiritConfig(ResourceSystem_1.ResourceSystem.Load(i, UE.BP_SunSpiritConfig_C), i), this.XtC(!0)
+        else this.seg !== ResourceSystem_1.ResourceSystem.InvalidId && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "加载配置: 异步加载中，取消并改为同步加载", ["Path", i]), ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.seg), this.seg = ResourceSystem_1.ResourceSystem.InvalidId), this.OnLoadSunSpiritConfig(ResourceSystem_1.ResourceSystem.Load(i, UE.BP_SunSpiritConfig_C), i), this.nrC(!0)
     }
     ClearAndReleaseSunSpiritConfig() {
-        this.seg !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.seg), this.seg = ResourceSystem_1.ResourceSystem.InvalidId, this.XtC(!1)), this.aeg = void 0
+        this.seg !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.seg), this.seg = ResourceSystem_1.ResourceSystem.InvalidId, this.nrC(!1)), this.aeg = void 0
     }
     OnLoadSunSpiritConfig(e, i) {
         this.seg = ResourceSystem_1.ResourceSystem.InvalidId, e?.IsValid() ? (this.aeg || (this.aeg = new SunSpiritConfig_1.SunSpiritConfig), this.aeg.UpdateFromUeData(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "初始化日灵配置成功", ["Path", i])) : Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "加载日灵配置DA失败", ["Path", i])

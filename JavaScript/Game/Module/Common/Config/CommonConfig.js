@@ -123,6 +123,9 @@ class CommonConfig extends ConfigBase_1.ConfigBase {
     GetPioneerPkgIdList() {
         return CommonParamById_1.configCommonParamById.GetStringArrayConfig("PioneerPkgIdList") ?? []
     }
+    GetGachaJumpShopTabId() {
+        return CommonParamById_1.configCommonParamById.GetIntConfig("GachaJumpShopTabId") ?? 0
+    }
 }
 exports.CommonConfig = CommonConfig;
 //# sourceMappingURL=CommonConfig.js.map

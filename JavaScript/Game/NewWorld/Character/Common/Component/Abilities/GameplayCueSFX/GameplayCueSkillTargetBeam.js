@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 const UE = require("ue"),
     FNameUtil_1 = require("../../../../../../../Core/Utils/FNameUtil"),
     GameplayCueBeamCommonItem_1 = require("./CommonItem/GameplayCueBeamCommonItem"),
+    GameplayCueController_1 = require("./Controller/GameplayCueController"),
     GameplayCueBase_1 = require("./GameplayCueBase");
 class GameplayCueSkillTargetBeam extends GameplayCueBase_1.GameplayCueBase {
     constructor() {
@@ -14,12 +15,32 @@ class GameplayCueSkillTargetBeam extends GameplayCueBase_1.GameplayCueBase {
         this.u$o = FNameUtil_1.FNameUtil.GetDynamicFName(this.CueConfig.Socket), this.dLl = new UE.VectorDouble(this.CueConfig.Location.X, this.CueConfig.Location.Y, this.CueConfig.Location.Z), this.xzi = new UE.VectorDouble(this.CueConfig.Rotation.X, this.CueConfig.Rotation.Y, this.CueConfig.Rotation.Z), this.ITl = this.ActorInternal.D_GetTransform().TransformPositionNoScale(this.dLl)
     }
     OnTick(t) {
-        var i = this.u$o ? this.ActorInternal.Mesh.D_GetSocketLocation(this.u$o) : this.ActorInternal.D_K2_GetActorLocation();
-        let e = void 0,
-            s = "";
-        var h, a = this.EntityHandle.Entity.GetComponent(36),
-            m = this.EntityHandle.Entity.GetComponent(3);
-        s = a && m?.IsAutonomousProxy ? (e = a.GetCurrentTarget(), a.GetCurrentTargetSocketName()) : (m = this.EntityHandle.Entity.GetComponent(45), e = m.SkillTarget, m.SkillTargetSocket), e && (s ? (m = (a = e.Entity.GetComponent(3)).Actor.Mesh.D_GetSocketLocation(FNameUtil_1.FNameUtil.GetDynamicFName(s)), h = a.ActorQuat, a = a.ActorScale, this.ZQl ? (this.ZQl.SetLocation(m), this.ZQl.SetRotation(h), this.ZQl.SetScale3D(a)) : this.ZQl = new UE.TransformDouble(h, m, a), this.ITl = this.ZQl.TransformPositionNoScale(this.xzi)) : (h = e.Entity.GetComponent(1), this.ITl = h.ActorTransform.TransformPositionNoScale(this.xzi))), this.v$o.Tick([i, this.ITl], t)
+        var e, i, s = this.u$o ? this.ActorInternal.Mesh.D_GetSocketLocation(this.u$o) : this.ActorInternal.D_K2_GetActorLocation(),
+            {
+                Target: a,
+                TargetSocket: r
+            } = this.M9p();
+        a && (r ? (r = (e = a.Entity.GetComponent(3)).Actor.Mesh.D_GetSocketLocation(FNameUtil_1.FNameUtil.GetDynamicFName(r)), i = e.ActorQuat, e = e.ActorScale, this.ZQl ? (this.ZQl.SetLocation(r), this.ZQl.SetRotation(i), this.ZQl.SetScale3D(e)) : this.ZQl = new UE.TransformDouble(i, r, e), this.ITl = this.ZQl.TransformPositionNoScale(this.xzi)) : (i = a.Entity.GetComponent(1), this.ITl = i.ActorTransform.TransformPositionNoScale(this.xzi))), this.v$o.Tick([s, this.ITl], t)
+    }
+    M9p() {
+        return 1 === GameplayCueController_1.GameplayCueController.GetTargetSourceType(this.CueConfig.Parameters) ? this.E9p() : this.I9p()
+    }
+    I9p() {
+        let t = void 0,
+            e = "";
+        var i = this.EntityHandle.Entity.GetComponent(36),
+            s = this.EntityHandle.Entity.GetComponent(3);
+        return e = i && s?.IsAutonomousProxy ? (t = i.GetCurrentTarget(), i.GetCurrentTargetSocketName()) : (s = this.EntityHandle.Entity.GetComponent(45), t = s.SkillTarget, s.SkillTargetSocket), {
+            Target: t,
+            TargetSocket: e
+        }
+    }
+    E9p() {
+        var t = this.EntityHandle.Entity.GetComponent(45);
+        return {
+            Target: t.SkillTarget,
+            TargetSocket: t.SkillTargetSocket
+        }
     }
     OnCreate() {
         this.v$o = GameplayCueBeamCommonItem_1.GameplayCueBeamCommonItem.Spawn(this.ActorInternal, this.CueConfig.Path)

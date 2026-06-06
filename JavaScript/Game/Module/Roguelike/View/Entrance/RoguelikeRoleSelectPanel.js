@@ -11,7 +11,7 @@ const UE = require("ue"),
     RoguelikeRoleSelectItem_1 = require("./RoguelikeRoleSelectItem");
 class RoguelikeRoleSelectPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.CDC = [], this.ClickRoleItemFunc = void 0, this.ClickEntranceFunc = void 0, this.pDC = () => {
+        super(...arguments), this.S2C = [], this.ClickRoleItemFunc = void 0, this.ClickEntranceFunc = void 0, this.M2C = () => {
             this.ClickEntranceFunc?.()
         }
     }
@@ -24,14 +24,14 @@ class RoguelikeRoleSelectPanel extends UiPanelBase_1.UiPanelBase {
             [4, UE.UIItem],
             [5, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
-            [5, this.pDC]
+            [5, this.M2C]
         ]
     }
     async OnBeforeStartAsync() {
         var i = [];
         for (let e = 0; e < RoguelikeDefine_1.ROGUELIKE_FORMATION_COUNT; e++) {
             var t = new RoguelikeRoleSelectItem_1.RoguelikeRoleSelectItem;
-            this.CDC.push(t), t.Index = e, t.OnClickRoleCallback = this.ClickRoleItemFunc, i.push(t.CreateThenShowByActorAsync(this.GetItem(2 + e).GetOwner()))
+            this.S2C.push(t), t.Index = e, t.OnClickRoleCallback = this.ClickRoleItemFunc, i.push(t.CreateThenShowByActorAsync(this.GetItem(2 + e).GetOwner()))
         }
         await Promise.all(i);
         var e = ModelManager_1.ModelManager.RoguelikeModel.GetEntranceViewModel().InstanceId,
@@ -41,10 +41,10 @@ class RoguelikeRoleSelectPanel extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(e) {
         var i = e.FormationIdList;
-        for (let e = 0; e < RoguelikeDefine_1.ROGUELIKE_FORMATION_COUNT; e++) this.CDC[e].Refresh(i[e])
+        for (let e = 0; e < RoguelikeDefine_1.ROGUELIKE_FORMATION_COUNT; e++) this.S2C[e].Refresh(i[e])
     }
     ShowNewUnlockRole(e) {
-        this.CDC[0].ShowNewUnlockRole(e)
+        this.S2C[0].ShowNewUnlockRole(e)
     }
 }
 exports.RoguelikeRoleSelectPanel = RoguelikeRoleSelectPanel;

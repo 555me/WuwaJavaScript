@@ -68,6 +68,9 @@ class Info {
             case "Android":
                 this.sXi = 2;
                 break;
+            case "OpenHarmony":
+                this.sXi = 10;
+                break;
             case "Windows":
                 this.sXi = 3;
                 break;
@@ -88,6 +91,9 @@ class Info {
                 break;
             case "XSX":
                 this.sXi = 9;
+                break;
+            case "WinGDK":
+                this.sXi = 11;
                 break;
             default:
                 this.sXi = 0
@@ -117,14 +123,23 @@ class Info {
     static IsPcPlatform() {
         return 3 === this.sXi || 4 === this.sXi || 5 === this.sXi
     }
+    static IsXboxPlatform() {
+        return 6 === this.sXi || 9 === this.sXi || 11 === this.sXi
+    }
+    static IsWinGDKPlatform() {
+        return 11 === this.sXi
+    }
+    static IsHomeConsolePlatform() {
+        return this.IsPs5Platform() || this.IsXboxPlatform()
+    }
     static IsMobilePlatform() {
-        return 1 === this.sXi || 2 === this.sXi
+        return 1 === this.sXi || 2 === this.sXi || 10 === this.sXi
     }
     static IsIosPlatform() {
         return 1 === this.sXi
     }
     static IsGamepadPlatform() {
-        return 6 === this.sXi || 7 === this.sXi || 8 === this.sXi
+        return 6 === this.sXi || 9 === this.sXi || 7 === this.sXi || 8 === this.sXi
     }
     static IsPs5Platform() {
         return 8 === this.sXi
@@ -137,6 +152,9 @@ class Info {
     }
     static IsAndroidPlatform() {
         return 2 === this.sXi
+    }
+    static IsOpenHarmonyPlatform() {
+        return 10 === this.sXi
     }
     static IsInKeyBoard() {
         return 1 === this.InputControllerMainType

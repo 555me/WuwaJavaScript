@@ -6,48 +6,46 @@ const UE = require("ue"),
     CustomPromise_1 = require("../../../../../../../Core/Common/CustomPromise"),
     Log_1 = require("../../../../../../../Core/Common/Log"),
     Time_1 = require("../../../../../../../Core/Common/Time"),
-    CommonDefine_1 = require("../../../../../../../Core/Define/CommonDefine"),
     EntitySystem_1 = require("../../../../../../../Core/Entity/EntitySystem"),
     ResourceSystem_1 = require("../../../../../../../Core/Resource/ResourceSystem"),
     TimerSystem_1 = require("../../../../../../../Core/Timer/TimerSystem"),
     FNameUtil_1 = require("../../../../../../../Core/Utils/FNameUtil"),
     GameplayTagUtils_1 = require("../../../../../../../Core/Utils/GameplayTagUtils"),
-    MathCommon_1 = require("../../../../../../../Core/Utils/Math/MathCommon"),
     Vector2D_1 = require("../../../../../../../Core/Utils/Math/Vector2D"),
     MathUtils_1 = require("../../../../../../../Core/Utils/MathUtils"),
-    Global_1 = require("../../../../../../Global"),
     ModelManager_1 = require("../../../../../../Manager/ModelManager"),
     HudUnitUtils_1 = require("../../../../../../Module/HudUnit/Utils/HudUnitUtils"),
     ActorUtils_1 = require("../../../../../../Utils/ActorUtils"),
     LockOnUtils_1 = require("../../../../Common/Component/LockOn/LockOnUtils"),
+    FollowShooterAttachStrategies_1 = require("./FollowShooterAttachStrategies"),
     deadEyeTag = 1172215447;
 class FollowShooterDrone {
     static Xuf(t, r, o, a, i) {
         var e = r.CheckGetComponent(1)?.Owner;
         if (e) {
-            var n = e.GetComponentsByTag(UE.SceneComponent.StaticClass(), o);
-            for (let o = 0, e = n.Num(); o < e; ++o) {
-                var l = n.Get(o);
-                l.IsValid() && t(r, l, a, i)
+            var l = e.GetComponentsByTag(UE.SceneComponent.StaticClass(), o);
+            for (let o = 0, e = l.Num(); o < e; ++o) {
+                var n = l.Get(o);
+                n.IsValid() && t(r, n, a, i)
             }
         }
     }
     static iPm(o, e, t, r, a, i) {
-        var n = i.ShouldAimAtLockOnTargetName;
-        let l = !1;
+        var l = i.ShouldAimAtLockOnTargetName;
+        let n = !1;
         var e = ActorUtils_1.ActorUtils.GetEntityByActor(e, !1);
         if (e?.Valid && e.Entity?.Valid) {
             var s = e.Entity.CheckGetComponent(220);
             if (!s) return;
             for (let o = 0, e = a.AutoShootGameplayTagContainer.GameplayTags.Num(); o < e; ++o) {
-                var m = a.AutoShootGameplayTagContainer.GameplayTags.Get(o);
-                if (s.HasTag(m.TagId)) {
-                    l = !0;
+                var c = a.AutoShootGameplayTagContainer.GameplayTags.Get(o);
+                if (s.HasTag(c.TagId)) {
+                    n = !0;
                     break
                 }
             }
         }
-        l && (e = o.GetComponent(44)) && (o = n.toString(), r.has(o) || r.set(o, -1), t <= i.AutoShootAngle) && Time_1.Time.Now - r.get(o) >= i.AutoShootGapTime && (r.set(o, Time_1.Time.Now), e.BeginSkillAsync(i.AutoShootSkillId))
+        n && (e = o.GetComponent(44)) && (o = l.toString(), r.has(o) || r.set(o, -1), t <= i.AutoShootAngle) && Time_1.Time.Now - r.get(o) >= i.AutoShootGapTime && (r.set(o, Time_1.Time.Now), e.BeginSkillAsync(i.AutoShootSkillId))
     }
     static ShouldUpdateRotationToAimAtLockOnTarget(e, o) {
         let t = void 0;
@@ -60,9 +58,14 @@ class FollowShooterDrone {
         }
         return !0
     }
-    static gnm(o, e, t, r, a, i, n) {
-        var l, s;
-        FollowShooterDrone.ShouldUpdateRotationToAimAtLockOnTarget(n, r.Id) && (l = LockOnUtils_1.LockOnUtils.GetLockOnTargetLocation(o)) && (a.SetAbsolute(!1, !0, !1), s = a.D_K2_GetComponentToWorld(), l = UE.KismetMathLibrary.D_FindLookAtRotation(s.GetLocation(), l).Quaternion().op_Multiply(n.RotateOffset.Quaternion()), s = s.GetRotation().AngularDistance(l) * MathCommon_1.MathCommon.RadToDeg, FollowShooterDrone.iPm(r, o, s, e, i, n), r = UE.KismetMathLibrary.RInterpTo(a.K2_GetComponentRotation(), l.Rotator(), t / CommonDefine_1.MILLIONSECOND_PER_SECOND, n.RotationInterpSpeed), a.K2_SetWorldRotation(r, !1, void 0, !0))
+    static ji0(o, e, t, r, a, i, l, n) {
+        var s;
+        FollowShooterDrone.ShouldUpdateRotationToAimAtLockOnTarget(n, a.Id) && (s = (0, FollowShooterAttachStrategies_1.getSceneComponentAttachStrategy)(i), s = (0, FollowShooterAttachStrategies_1.getFollowShooterAttachStrategy)(s), o = {
+            DeltaTimeMs: o,
+            RotationInterpSpeed: n.RotationInterpSpeed,
+            RotateOffset: n.RotateOffset,
+            AimTarget: e
+        }, void 0 !== (e = s.UpdateTransform(i, o))) && t && r && FollowShooterDrone.iPm(a, t, e, r, l, n)
     }
     static Kuf(t, r, a) {
         if (r?.IsValid() && t.Valid)
@@ -71,86 +74,98 @@ class FollowShooterDrone {
                 FollowShooterDrone.Xuf(a, t, i.ShouldAimAtLockOnTargetName, r.LockOnConfig, i)
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 72, "AllOwnerSceneComponentExecute 参数错误", ["FollowShooterConfig", r], ["entity", t.Id], ["Executor", a])
     }
-    static aPf(o, e, t, r, a, i) {
-        FollowShooterDrone.ShouldUpdateRotationToAimAtLockOnTarget(i, t.Id) && (t = Global_1.Global.CharacterCameraManager.D_GetActorForwardVector(), t = Global_1.Global.CharacterCameraManager.D_GetCameraLocation().op_Addition(t.op_Multiply(a.CameraForwardDistance)), a = UE.KuroAnimMathLibrary.LookRotation_ForwardFirst(t.op_Subtraction(r.D_K2_GetComponentLocation()).GetSafeNormal(MathUtils_1.MathUtils.KindaSmallNumber).op_ToVector(), o).Quaternion().op_Multiply(i.RotateOffset.Quaternion()).Rotator(), t = UE.KismetMathLibrary.RInterpTo(r.K2_GetComponentRotation(), a, e / CommonDefine_1.MILLIONSECOND_PER_SECOND, i.RotationInterpSpeed), r.K2_SetWorldRotation(t, !1, void 0, !0))
-    }
     static SpecificOwnerSceneComponentExecute(t, r, a, i) {
         if (r && t.Valid && !FNameUtil_1.FNameUtil.IsNothing(a))
             for (let o = 0, e = r.LockOnConfig.ArrayAutoAimConfig.Num(); o < e; ++o) {
-                var n = r.LockOnConfig.ArrayAutoAimConfig.Get(o);
-                a.op_Equality(n.ShouldAimAtLockOnTargetName) && FollowShooterDrone.Xuf(i, t, a, r.LockOnConfig, n)
+                var l = r.LockOnConfig.ArrayAutoAimConfig.Get(o);
+                a.op_Equality(l.ShouldAimAtLockOnTargetName) && FollowShooterDrone.Xuf(i, t, a, r.LockOnConfig, l)
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 72, "SpecificOwnerSceneComponentExecute 参数错误", ["FollowShooterConfig", r], ["entity", t.Id])
     }
     static AttachToByConfig(o, e, t, r, a, i) {
-        var n = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(e);
-        n ? (i = i.MapAttachToFollowingWhileHasTag.Get(n)) ? (r.K2_DetachFromComponent(i.DetachLocationRule, i.DetachRotationRule, i.DetachScaleRule, !1), r.K2_AttachToComponent(o, i.Socket, i.AttachLocationRule, i.AttachRotationRule, i.AttachScaleRule, !1), r.SetAbsolute(i.AbsoluteLocation, i.AbsoluteRotation, i.AbsoluteScale)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 72, "AttachToByConfig 参数错误", ["TagId", e], ["AttachmentRule", i]) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 72, "AttachToByConfig 参数错误", ["TagId", e])
+        var l = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(e);
+        if (l) {
+            var n = i.MapAttachToFollowingWhileHasTag.Get(l);
+            if (n) {
+                for (const s of (0, FollowShooterAttachStrategies_1.getAllFollowShooterAttachStrategies)()) s.OnDetach(r, n);
+                (0, FollowShooterAttachStrategies_1.getFollowShooterAttachStrategy)(n.AttachStrategy).OnAttach(r, n, o), (0, FollowShooterAttachStrategies_1.setSceneComponentAttachStrategy)(r, n.AttachStrategy)
+            } else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 72, "AttachToByConfig 参数错误", ["TagId", e], ["AttachmentRule", n])
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 72, "AttachToByConfig 参数错误", ["TagId", e])
+    }
+    static ClearStrategyStatesForOwner(o, e) {
+        FollowShooterDrone.Kuf(o, e, FollowShooterDrone.$i0.bind(FollowShooterDrone))
+    }
+    static $i0(o, e, t, r) {
+        (0, FollowShooterAttachStrategies_1.clearFollowShooterAttachStrategiesStateForSceneComponent)(e)
     }
     static SetHiddenInGame(o, e, t, r, a) {
         t.SetHiddenInGame(o, !0)
     }
-    static UpdateRotationToAimAtLockOnTarget(o, e, t, r, a) {
-        FollowShooterDrone.Kuf(o, r, FollowShooterDrone.gnm.bind(FollowShooterDrone, e, t, a))
+    static UpdateTransformToAimAtLockOnTarget(o, e, t, r, a) {
+        var i = LockOnUtils_1.LockOnUtils.GetLockOnTargetLocation(e);
+        i && (i = new FollowShooterAttachStrategies_1.LockOnAimTarget(i), FollowShooterDrone.Kuf(o, r, FollowShooterDrone.ji0.bind(FollowShooterDrone, a, i, e, t)))
     }
-    static UpdateRotationToCameraForward(o, e, t, r) {
-        FollowShooterDrone.Kuf(o, t, FollowShooterDrone.aPf.bind(FollowShooterDrone, e, r))
+    static UpdateTransformToCameraForward(o, e, t, r) {
+        var a = t?.LockOnConfig.CameraForwardDistance ?? 0,
+            a = new FollowShooterAttachStrategies_1.CameraAimTarget(a, e);
+        FollowShooterDrone.Kuf(o, t, FollowShooterDrone.ji0.bind(FollowShooterDrone, r, a, void 0, void 0))
     }
     static async AsyncStartShootAtTargets(o, e, t, r, a) {
         var o = EntitySystem_1.EntitySystem.Get(o),
             i = o?.CheckGetComponent(1)?.Owner,
-            n = o?.CheckGetComponent(220);
-        const l = o?.CheckGetComponent(44);
-        if (i?.IsValid() && e?.IsValid() && 0 !== t.length && r?.IsValid() && n && l) {
+            l = o?.CheckGetComponent(220);
+        const n = o?.CheckGetComponent(44);
+        if (i?.IsValid() && e?.IsValid() && 0 !== t.length && r?.IsValid() && l && n) {
             var s = UE.AIBlueprintHelperLibrary.GetAIController(i);
             if (s && s.CachedGameplayTasksComponent && UE.KuroStaticLibrary.IsImplementInterface(s.CachedGameplayTasksComponent.GetClass(), UE.GameplayTaskOwnerInterface.StaticClass())) {
-                const U = new CustomPromise_1.CustomPromise;
+                const h = new CustomPromise_1.CustomPromise;
                 if (ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_FollowShooterDeadEyeConfig_C", () => {
-                        U.SetResult()
-                    }), await U.Promise, ResourceSystem_1.ResourceSystem.GetLoadedType("BP_FollowShooterDeadEyeConfig_C") && r.IsA(UE.BP_FollowShooterDeadEyeConfig_C.StaticClass())) {
-                    const u = r.DeadEyeConfig;
+                        h.SetResult()
+                    }), await h.Promise, ResourceSystem_1.ResourceSystem.GetLoadedType("BP_FollowShooterDeadEyeConfig_C") && r.IsA(UE.BP_FollowShooterDeadEyeConfig_C.StaticClass())) {
+                    const g = r.DeadEyeConfig;
                     var o = r.FinishDelayTime,
-                        m = e.LockOnConfig.ArrayAutoAimConfig.Num();
-                    if (0 === m) Log_1.Log.CheckError() && Log_1.Log.Error("Character", 72, "[FollowShooterComponent]无可用射击辅助机", ["Config", e]);
+                        c = e.LockOnConfig.ArrayAutoAimConfig.Num();
+                    if (0 === c) Log_1.Log.CheckError() && Log_1.Log.Error("Character", 72, "[FollowShooterComponent]无可用射击辅助机", ["Config", e]);
                     else {
-                        const h = [];
-                        for (let o = 0; o < m; ++o) {
-                            var c = e.LockOnConfig.ArrayAutoAimConfig.Get(o),
-                                _ = u.Get(c.ShouldAimAtLockOnTargetName);
-                            _ && !FNameUtil_1.FNameUtil.IsNothing(c.ShouldAimAtLockOnTargetName) && ((c = i.GetComponentsByTag(UE.SceneComponent.StaticClass(), c.ShouldAimAtLockOnTargetName)) && 1 === c.Num() ? h.push([c.Get(0), _]) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 72, "[FollowShooterComponent]射击辅助机Tag重复或者遗漏", ["Config", e], ["components", c]))
+                        const u = [];
+                        for (let o = 0; o < c; ++o) {
+                            var _ = e.LockOnConfig.ArrayAutoAimConfig.Get(o),
+                                S = g.Get(_.ShouldAimAtLockOnTargetName);
+                            S && !FNameUtil_1.FNameUtil.IsNothing(_.ShouldAimAtLockOnTargetName) && ((_ = i.GetComponentsByTag(UE.SceneComponent.StaticClass(), _.ShouldAimAtLockOnTargetName)) && 1 === _.Num() ? u.push([_.Get(0), S]) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 72, "[FollowShooterComponent]射击辅助机Tag重复或者遗漏", ["Config", e], ["components", _]))
                         }
-                        if (!(h.length <= 0)) {
+                        if (!(u.length <= 0)) {
                             r = [...t].sort((o, e) => {
                                 var t = new Vector2D_1.Vector2D,
                                     r = new Vector2D_1.Vector2D;
                                 return HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(o.ToUeVector(), t), HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(e.ToUeVector(), r), r.X - t.X
                             });
-                            const S = [];
-                            for (let o = 0; o < Math.min(t.length, h.length); ++o) S.push(UE.NewArray(UE.VectorDouble));
+                            const w = [];
+                            for (let o = 0; o < Math.min(t.length, u.length); ++o) w.push(UE.NewArray(UE.VectorDouble));
                             r.forEach((o, e) => {
-                                e %= h.length;
-                                S[e].Add(o.ToUeVector())
+                                e %= u.length;
+                                w[e].Add(o.ToUeVector())
                             });
-                            const g = [];
-                            n?.AddTag(deadEyeTag);
-                            for (let o = 0; o < S.length; ++o) {
-                                var C = UE.AsyncTaskRotateSequence.D_StartRotateSequenceByTranslation(s.CachedGameplayTasksComponent, h[o][0], S[o]);
-                                if (C) {
-                                    const u = h[o][1],
-                                        w = (C.AimSpeedDegPerSec = u.AimSpeedDegPerSec, C.AimToleranceDeg = u.AimToleranceDeg, C.bEaseIn = u.EaseIn, C.bEaseOut = u.EaseOut, C.bForceShortestRoute = u.ForceShortestRoute, C.PostFireDelay = u.PostFireDelay, C.RotateOffset = u.RotateOffset, a > MathUtils_1.MathUtils.SmallNumber && (C.TimeDilation = a), u.SkillId),
-                                        d = new CustomPromise_1.CustomPromise;
-                                    g.push(d.Promise), C.OnShootStepFired.Add((o, e) => {
-                                        o?.IsValid() && (o = l.BeginSkillAsync(w, {
+                            const C = [];
+                            l?.AddTag(deadEyeTag);
+                            for (let o = 0; o < w.length; ++o) {
+                                var m = UE.AsyncTaskRotateSequence.D_StartRotateSequenceByTranslation(s.CachedGameplayTasksComponent, u[o][0], w[o]);
+                                if (m) {
+                                    const g = u[o][1],
+                                        f = (m.AimSpeedDegPerSec = g.AimSpeedDegPerSec, m.AimToleranceDeg = g.AimToleranceDeg, m.bEaseIn = g.EaseIn, m.bEaseOut = g.EaseOut, m.bForceShortestRoute = g.ForceShortestRoute, m.PostFireDelay = g.PostFireDelay, m.RotateOffset = g.RotateOffset, a > MathUtils_1.MathUtils.SmallNumber && (m.TimeDilation = a), g.SkillId),
+                                        F = new CustomPromise_1.CustomPromise;
+                                    C.push(F.Promise), m.OnShootStepFired.Add((o, e) => {
+                                        o?.IsValid() && (o = n.BeginSkillAsync(f, {
                                             Reason: "FollowShooterComponent.AsyncStartShootAtTargets"
-                                        }), g.push(o))
-                                    }), C.OnSequenceFinished.Add(o => {
-                                        d.SetResult()
-                                    }), C.ReadyForActivation()
-                                } else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 72, "[FollowShooterComponent]  创建Task失败", ["Config", e], ["DeadEyeFollowShooter", h])
+                                        }), C.push(o))
+                                    }), m.OnSequenceFinished.Add(o => {
+                                        F.SetResult()
+                                    }), m.ReadyForActivation()
+                                } else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 72, "[FollowShooterComponent]  创建Task失败", ["Config", e], ["DeadEyeFollowShooter", u])
                             }
-                            await Promise.all(g);
-                            const f = new CustomPromise_1.CustomPromise;
+                            await Promise.all(C);
+                            const U = new CustomPromise_1.CustomPromise;
                             TimerSystem_1.GameplayTimerSystem.Delay(o => {
-                                f.SetResult()
-                            }, o), await f.Promise, n?.RemoveTag(deadEyeTag)
+                                U.SetResult()
+                            }, o), await U.Promise, l?.RemoveTag(deadEyeTag)
                         }
                     }
                 }

@@ -7,7 +7,11 @@ const UE = require("ue"),
     ResourceSystem_1 = require("../../../../../../../Core/Resource/ResourceSystem"),
     EventDefine_1 = require("../../../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../../../Common/Event/EventSystem"),
-    GameplayCueMagnitude_1 = require("./GameplayCueMagnitude");
+    GameplayCueController_1 = require("./Controller/GameplayCueController"),
+    GameplayCueMagnitude_1 = require("./GameplayCueMagnitude"),
+    SUIGUANG_MONSTER_NAME_KEYWORD = "BP_MB1SuiguangMd00501",
+    SUIGUANG_OVERRIDE_CUE_ID = 1511800201,
+    SUIGUANG_OVERRIDE_DA_PATH = "/Game/Aki/Render/Data/LucyXRay/DA_Lucy_XRay_BigMonster.DA_Lucy_XRay_BigMonster";
 class GameplayCueMaterial extends GameplayCueMagnitude_1.GameplayCueMagnitude {
     constructor() {
         super(...arguments), this.rKt = -1, this.aYo = 0, this.Mgc = void 0, this.$rd = !1, this.hYo = e => {
@@ -21,24 +25,15 @@ class GameplayCueMaterial extends GameplayCueMagnitude_1.GameplayCueMagnitude {
         super.OnTick(e)
     }
     OnCreate() {
-        ResourceSystem_1.ResourceSystem.LoadAsync(this.GetPath(), UE.Object, e => {
+        var e = this.ActorInternal?.GetName?.() ?? "",
+            t = this.CueConfig.Id === SUIGUANG_OVERRIDE_CUE_ID && e.includes(SUIGUANG_MONSTER_NAME_KEYWORD),
+            i = t ? SUIGUANG_OVERRIDE_DA_PATH : this.GetPath();
+        t && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 28, "GameplayCueMaterial: 怪物BP_MB1SuiguangMd00501 XRay DA临时替换", ["CueId", this.CueConfig.Id], ["ActorName", e], ["Origin", this.GetPath()], ["Override", SUIGUANG_OVERRIDE_DA_PATH]), ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.Object, e => {
             this.IsActive && (this.BeginCallback?.(), this.Mgc = e, this.Wrd(), this.I$o(), super.OnCreate())
         })
     }
     OnDestroy() {
         this.Mgc = void 0, super.OnDestroy(), this.Qrd(), this.hYo(this.rKt)
-    }
-    Qrd() {
-        if (!(this.rKt < 0)) {
-            if (this.ActorInternal.CharRenderingComponent) switch (this.ActorInternal.CharRenderingComponent.SetEffectPause(this.rKt, !1), this.aYo) {
-                case 1:
-                    this.ActorInternal.CharRenderingComponent.RemoveMaterialControllerDataWithEnding(this.rKt);
-                    break;
-                case 2:
-                    this.ActorInternal.CharRenderingComponent.RemoveMaterialControllerDataGroupWithEnding(this.rKt)
-            } else Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 67, "RemoveMaterialController CharRenderingComponent为空", ["Id", this.CueConfig.Id]);
-            this.rKt = -1
-        }
     }
     OnSetMagnitude(e) {
         this.ActorInternal.CharRenderingComponent.SetEffectProgress(e, this.rKt)
@@ -49,7 +44,7 @@ class GameplayCueMaterial extends GameplayCueMagnitude_1.GameplayCueMagnitude {
     Wrd() {
         if (this.ActorInternal?.IsValid() && void 0 !== this.Mgc) {
             var e = this.Mgc;
-            switch (this.lYo(e)) {
+            switch (GameplayCueController_1.GameplayCueController.GetMaterialType(e)) {
                 case 1:
                     this.aYo = 1, this.rKt = this.ActorInternal.CharRenderingComponent.AddMaterialControllerData(e);
                     break;
@@ -62,8 +57,17 @@ class GameplayCueMaterial extends GameplayCueMagnitude_1.GameplayCueMagnitude {
             0 <= this.rKt && this.UseMagnitude() && this.ActorInternal.CharRenderingComponent.SetEffectPause(this.rKt, !0)
         }
     }
-    lYo(e) {
-        return e instanceof UE.PD_CharacterControllerData_C ? 1 : e instanceof UE.PD_CharacterControllerDataGroup_C ? 2 : 0
+    Qrd() {
+        if (!(this.rKt < 0)) {
+            if (this.ActorInternal.CharRenderingComponent) switch (this.ActorInternal.CharRenderingComponent.SetEffectPause(this.rKt, !1), this.aYo) {
+                case 1:
+                    this.ActorInternal.CharRenderingComponent.RemoveMaterialControllerDataWithEnding(this.rKt);
+                    break;
+                case 2:
+                    this.ActorInternal.CharRenderingComponent.RemoveMaterialControllerDataGroupWithEnding(this.rKt)
+            } else Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 67, "RemoveMaterialController CharRenderingComponent为空", ["Id", this.CueConfig.Id]);
+            this.rKt = -1
+        }
     }
     I$o() {
         if (this.EndCallback && !this.IsInstant) switch (this.aYo) {

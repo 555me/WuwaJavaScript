@@ -31,7 +31,7 @@ class ScorePanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     }
     async InitializeAsync() {
         var e, t;
-        ModelManager_1.ModelManager.BattleLinkModel?.CheckInDreamLink() ? (await this.I1l(), await this.iel()) : ModelManager_1.ModelManager.RoguelikeModel.CheckInRoguelike() || 1 === ModelManager_1.ModelManager.CreatureModel.GetInstanceId() || ModelManager_1.ModelManager.BabelTowerModel.CheckInBattleBabelTower() || ControllerHolder_1.ControllerHolder.MapRogueController.CheckInMapRogueInstance() ? await this.ZRl(!0) : FarmGoldController_1.FarmGoldController.CheckInFarmGold() ? await this.Z3l() : ModelManager_1.ModelManager.ShipTowerModel.CheckInBattleShipTower() && ModelManager_1.ModelManager.ShipTowerModel.CheckIsScoreBattle() ? await this.CZc() : 55 === ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.InstSubType && await this.QVC();
+        ModelManager_1.ModelManager.BattleLinkModel?.CheckInDreamLink() ? (await this.I1l(), await this.iel()) : ModelManager_1.ModelManager.RoguelikeModel.CheckInRoguelike() || 1 === ModelManager_1.ModelManager.CreatureModel.GetInstanceId() || ModelManager_1.ModelManager.BabelTowerModel.CheckInBattleBabelTower() || ControllerHolder_1.ControllerHolder.MapRogueController.CheckInMapRogueInstance() ? await this.ZRl(!0) : FarmGoldController_1.FarmGoldController.CheckInFarmGold() ? await this.Z3l() : ModelManager_1.ModelManager.ShipTowerModel.CheckInBattleShipTower() && ModelManager_1.ModelManager.ShipTowerModel.CheckIsScoreBattle() ? await this.CZc() : 55 === ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.InstSubType && await this.jWC();
         for ([e, t] of ModelManager_1.ModelManager.BattleScoreModel.GetScoreEnableMap()) t && this.JRl(e)
     }
     Reset() {
@@ -76,7 +76,7 @@ class ScorePanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         var e = await this.NewDynamicChildViewByResourceId(this.RootItem, "UiItem_BurningTide", ShipTowerScoreItem_1.ShipTowerScoreItem);
         this.dul.set("ShipTowerScoreItem", e), await e.HideAsync()
     }
-    async QVC() {
+    async jWC() {
         var e = await this.NewDynamicChildViewByResourceId(this.RootItem, "UiItem_BossPilingGameScore", BossPilingScoreItem_1.BossPilingScoreItem);
         this.dul.set("BossPilingScoreItem", e), await e.HideAsync()
     }

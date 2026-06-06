@@ -7,11 +7,11 @@ const UE = require("ue"),
     Log_1 = require("../../../../Core/Common/Log"),
     Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
-    PlatformSdkManagerNew_1 = require("../../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     TimeUtil_1 = require("../../../Common/TimeUtil"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
     LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer"),
@@ -107,7 +107,7 @@ class ChatContent extends UiPanelBase_1.UiPanelBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChatPlayerInfoChanged, this.rSt)
     }
     Refresh(e) {
-        this.yOd = e, this.nSt(), this.Dke(), this.Oac(), this.sSt(), this.Nxa()
+        this.yOd = e, this.nSt(), this.Dke(), this.Oac(), this.sSt(), this.Or0()
     }
     nSt() {
         var e = ModelManager_1.ModelManager.PersonalModel,
@@ -122,16 +122,16 @@ class ChatContent extends UiPanelBase_1.UiPanelBase {
             r.SetUIActive(e)
         }), s) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Chat", 5, "表情表找不到对应的Id", ["expressionId", t]), s.SetUIActive(!1), r)).SetUIActive(!1))
     }
-    Nxa() {
-        if (PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedShowThirdPartyId()) {
-            let e = this.yOd.PsOnlineId;
+    Or0() {
+        if (ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId()) {
+            let e = this.yOd.ThirdOnlineId;
             var i = ModelManager_1.ModelManager.PersonalModel,
                 s = this.yOd.SenderPlayerId,
                 r = i.GetPersonalInfoData();
             let t = void 0;
-            r && r.PlayerId === s ? t = i.GetPsnUserId() : (r = ModelManager_1.ModelManager.FriendModel.GetFriendById(s)) && (t = r.GetSdkUserId(), e = r.GetSdkOnlineId());
-            i = "" !== (t ?? "") || "" !== (e ?? "");
-            this.GetTexture(9)?.SetUIActive(i), this.GetItem(8)?.SetUIActive(!0), this.GetText(10)?.SetUIActive(i), this.GetItem(11)?.SetUIActive(!i), i ? this.GetText(10)?.SetText(e) : this.GetText(10)?.SetText("")
+            r && r.PlayerId === s ? t = i.GetThirdUserId() : (r = ModelManager_1.ModelManager.FriendModel.GetFriendById(s)) && (t = r.GetSdkUserId(), e = r.GetSdkOnlineId());
+            i = "" !== (t ?? "") || "" !== (e ?? ""), s = (this.GetTexture(9)?.SetUIActive(i), this.GetItem(8)?.SetUIActive(!0), ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyLogoTexturePath("40"));
+            this.SetTextureByPath(s, this.GetTexture(9)), this.GetText(10)?.SetUIActive(i), this.GetItem(11)?.SetUIActive(!i), i ? (this.GetText(10)?.SetText(e), r = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyTextColor(0), this.GetText(10)?.SetColor(UE.Color.FromHex(r))) : this.GetText(10)?.SetText("")
         } else this.GetTexture(9)?.SetUIActive(!1), this.GetText(10)?.SetUIActive(!1), this.GetItem(8)?.SetUIActive(!1), this.GetItem(11)?.SetUIActive(!1)
     }
     Oac() {

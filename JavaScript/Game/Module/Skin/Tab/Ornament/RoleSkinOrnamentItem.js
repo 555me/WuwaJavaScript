@@ -12,16 +12,16 @@ const UE = require("ue"),
     RoleOrnamentGridItem_1 = require("./RoleOrnamentGridItem");
 class RoleSkinOrnamentItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.qGe = void 0, this.ZBC = void 0, this.I2C = void 0, this.h2C = void 0, this.l2C = void 0, this.IXf = () => {
+        super(...arguments), this.Pe = void 0, this.qGe = void 0, this.MFC = void 0, this.KFC = void 0, this.AFC = void 0, this.DFC = void 0, this.IXf = () => {
             var e = new RoleOrnamentGridItem_1.RoleOrnamentGridItem;
-            return e.BindOnExtendToggleStateChanged(this.T2C), e.BindOnCanExecuteChange(this.R2C), e
-        }, this.T2C = e => {
+            return e.BindOnExtendToggleStateChanged(this.QFC), e.BindOnCanExecuteChange(this.XFC), e
+        }, this.QFC = e => {
             e = e.Data;
-            this.I2C?.(this.Pe.GetItemId(), e.OrnamentId)
-        }, this.R2C = e => {
-            return this.h2C?.() !== e.SkinId || this.l2C?.() !== e.OrnamentId
-        }, this.arp = e => {
-            e = this.ZBC.GetLayoutItemByKey(e);
+            this.KFC?.(this.Pe.GetItemId(), e.OrnamentId)
+        }, this.XFC = e => {
+            return this.AFC?.() !== e.SkinId || this.DFC?.() !== e.OrnamentId
+        }, this.pup = e => {
+            e = this.MFC.GetLayoutItemByKey(e);
             e && e.RefreshRedDotVisible()
         }
     }
@@ -39,15 +39,15 @@ class RoleSkinOrnamentItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OrnamentRedDotRefresh, this.arp), this.ZBC = new GenericLayout_1.GenericLayout(this.GetMultiTemplateLayout(6), this.IXf, this.GetItem(7).GetOwner())
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OrnamentRedDotRefresh, this.pup), this.MFC = new GenericLayout_1.GenericLayout(this.GetMultiTemplateLayout(6), this.IXf, this.GetItem(7).GetOwner())
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OrnamentRedDotRefresh, this.arp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OrnamentRedDotRefresh, this.pup)
     }
     Refresh(e, t, i) {
-        this.Pe = e, this.L2C(), this.RefreshView(), this.RefreshLayout()
+        this.Pe = e, this.YFC(), this.RefreshView(), this.RefreshLayout()
     }
-    L2C() {
+    YFC() {
         var e = this.Pe.GetItemId(),
             t = [];
         for (const i of ModelManager_1.ModelManager.RoleOrnamentModel.GetSkinAllOrnaments(e, !0)) t.push({
@@ -66,29 +66,29 @@ class RoleSkinOrnamentItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.SetSpriteByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t), this.GetSprite(8), !1)
     }
     RefreshLayout() {
-        this.ZBC.RefreshByData(this.qGe, () => {
+        this.MFC.RefreshByData(this.qGe, () => {
             this.RefreshGridSelected()
         })
     }
     RefreshGridSelected() {
-        if (this.h2C?.() !== this.Pe.GetItemId()) this.ZBC.DeselectCurrentGridProxy();
+        if (this.AFC?.() !== this.Pe.GetItemId()) this.MFC.DeselectCurrentGridProxy();
         else {
-            const t = this.l2C?.();
+            const t = this.DFC?.();
             var e = this.qGe.findIndex(e => e.OrnamentId === t);
-            this.ZBC.SelectGridProxy(e, !0)
+            this.MFC.SelectGridProxy(e, !0)
         }
     }
     RefreshOrnamentItems() {
-        this.ZBC.RefreshWithoutDataSync()
+        this.MFC.RefreshWithoutDataSync()
     }
     SetClickOrnamentCallback(e) {
-        this.I2C = e
+        this.KFC = e
     }
     SetGetPreviewSkinIdFunc(e) {
-        this.h2C = e
+        this.AFC = e
     }
     SetGetPreviewOrnamentIdFunc(e) {
-        this.l2C = e
+        this.DFC = e
     }
 }
 exports.RoleSkinOrnamentItem = RoleSkinOrnamentItem;

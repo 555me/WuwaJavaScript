@@ -38,7 +38,7 @@ const UE = require("ue"),
     CHECK_DESTROY_TIME = 5e3;
 class BattleView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.Vot = void 0, this.XrC = void 0, this.sza = void 0, this.aza = void 0, this.Hot = void 0, this.jot = void 0, this.gp1 = void 0, this.hza = !1, this.Wot = !1, this.Kot = new Map, this.Qot = [], this.Xot = new UE.Vector, this.Yot = void 0, this.Jot = !1, this.EEl = !1, this.iNu = void 0, this.Proxy = new BattleViewProxy_1.BattleViewProxy, this.zot = void 0, this.Zot = () => {
+        super(...arguments), this.Vot = void 0, this.nnC = void 0, this.sza = void 0, this.aza = void 0, this.Hot = void 0, this.jot = void 0, this.gp1 = void 0, this.hza = !1, this.Wot = !1, this.Kot = new Map, this.Qot = [], this.Xot = new UE.Vector, this.Yot = void 0, this.Jot = !1, this.EEl = !1, this.iNu = void 0, this.Proxy = new BattleViewProxy_1.BattleViewProxy, this.zot = void 0, this.Zot = () => {
             this.Proxy.HeadStatePanel.RefreshCurrentRole()
         }, this.ert = () => {
             var t = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData();
@@ -50,10 +50,10 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase {
         }, this.irt = () => {
             this.IsShow && this.SetActive(!0)
         }, this.Jpe = (t, e, i) => {
-            e?.Valid && (this.Proxy.HeadStatePanel.OnCreateEntity(e.Entity), this.Vot.OnCreateEntity(e.Entity), this.XrC?.OnCreateEntity(e))
+            e?.Valid && (this.Proxy.HeadStatePanel.OnCreateEntity(e.Entity), this.Vot.OnCreateEntity(e.Entity), this.nnC?.OnCreateEntity(e))
         }, this.zpe = (t, e) => {
             e?.Valid && (this.Proxy.HeadStatePanel.OnRemoveEntity(e.Entity), this.Vot.DestroyPartStateFromRole(e.Entity))
-        }, this.ZVC = -1, this.FJe = t => {
+        }, this.XWC = -1, this.FJe = t => {
             var e = this.ort(6).GetRootItem(),
                 i = (Info_1.Info.IsInTouch() ? this.ort(5) : this.ort(7)).GetRootItem(),
                 s = e.GetHierarchyIndex(),
@@ -84,16 +84,7 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase {
         }, this.Tla = () => {
             var t = this.Kot.get(6);
             return (t = t && t.GetExecutionItem()) ? [t, t] : void 0
-        }, this.Lla = t => {
-            var e = this.Kot.get(3);
-            if (e) return e.GetBattleSkillItemByButtonType(Number(t[1]))?.GetGuideItem()
-        }, this.r$C = t => {
-            var e = this.Kot.get(3);
-            if (e) return e.GetBattleSkillItemByButtonType(Number(t[1]))?.GetSpriteGuideItem()
-        }, this.o$C = t => {
-            var e = this.Kot.get(3);
-            if (e) return e.GetBattleSkillItemByButtonType(Number(t[1]))?.GetTextureGuideItem()
-        }, this.Dla = e => {
+        }, this.Lla = t => this.dl0(t)?.GetGuideItem(), this.FYC = t => this.dl0(t)?.GetSpriteGuideItem(), this.NYC = t => this.dl0(t)?.GetTextureGuideItem(), this.Dla = e => {
             var i = this.Kot.get(Number(e[0]))?.GetUiActorForGuide()?.GetComponentByClass(UE.GuideHookRegistry.StaticClass());
             if (i) {
                 var s = e[2],
@@ -134,7 +125,7 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase {
             return this.ort(5)?.GetGuideUiItemAndUiItemForShowEx(t)
         }, this.FDg = t => {
             return this.ort(6)?.GetGuideUiItemAndUiItemForShowEx(t)
-        }, this.VxC = t => {
+        }, this.YqC = t => {
             return this.ort(5)?.GetGuideUiItemAndUiItemForShowEx(t)
         }, this.Ula = new Map([
             ["Execution", this.Tla],
@@ -154,11 +145,11 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase {
             ["HonamiStoryMapLevel", this.N0m],
             ["HonamiStoryLeaveBtn", this.V0m],
             ["MotorMobile", this.FDg],
-            ["FlagChallengeBuff", this.VxC],
-            ["FlagChallengePause", this.VxC],
-            ["FlagChallengeMapBar", this.VxC],
-            ["SkillSprite", this.r$C],
-            ["SkillTexture", this.o$C]
+            ["FlagChallengeBuff", this.YqC],
+            ["FlagChallengePause", this.YqC],
+            ["FlagChallengeMapBar", this.YqC],
+            ["SkillSprite", this.FYC],
+            ["SkillTexture", this.NYC]
         ]), this.cah = (t, e, i, s) => {
             this.Hot?.RefreshFormationCooldownExternal(t, e, i, s), this.sza?.RefreshFormationCooldownExternal(t, e, i, s)
         }
@@ -185,7 +176,7 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.OpenParam = this.Proxy, this.Proxy.RegisterBattleView(this), await Promise.all([this.uza(), this.art(), this.hrt(0, BossStatePanel_1.BossStatePanel, !0, 13), this.hrt(5, TopPanel_1.TopPanel, !0, 44), this.hrt(4, BottomPanel_1.BottomPanel, !0, 11), this.hrt(1, MissionPanel_1.MissionPanel, !0, 5), this.hrt(6, CenterPanel_1.CenterPanel, !0, 44), this.hrt(7, ChatPanel_1.ChatPanel, !1, 6), this.hrt(8, FullScreenPanel_1.FullScreenPanel, !0, 23), this.hrt(9, PositionPanel_1.PositionPanel, !0, 44), this.hrt(11, ScorePanel_1.ScorePanel, !0, 24), this.xFc(), this.rNu(), this.qId()]), this.lrt(), this._rt(), this.XrC = this.Kot.get(0), this.XrC?.InitializeBossBarList(), this.iNu.Init(this.sza, this.Hot), Info_1.Info.IsInTouch() || this.XBo(), this.Ore(), this.UiViewSequence.AddSequenceStartEvent("ShowView", this.irt), ModelManager_1.ModelManager.BattleUiModel.UpdateViewPortSize(), this.LEl()
+        this.OpenParam = this.Proxy, this.Proxy.RegisterBattleView(this), await Promise.all([this.uza(), this.art(), this.hrt(0, BossStatePanel_1.BossStatePanel, !0, 13), this.hrt(5, TopPanel_1.TopPanel, !0, 45), this.hrt(4, BottomPanel_1.BottomPanel, !0, 11), this.hrt(1, MissionPanel_1.MissionPanel, !0, 5), this.hrt(6, CenterPanel_1.CenterPanel, !0, 45), this.hrt(7, ChatPanel_1.ChatPanel, !1, 6), this.hrt(8, FullScreenPanel_1.FullScreenPanel, !0, 24), this.hrt(9, PositionPanel_1.PositionPanel, !0, 45), this.hrt(11, ScorePanel_1.ScorePanel, !0, 25), this.xFc(), this.rNu(), this.qId()]), this.lrt(), this._rt(), this.nnC = this.Kot.get(0), this.nnC?.InitializeBossBarList(), this.iNu.Init(this.sza, this.Hot), Info_1.Info.IsInTouch() || this.XBo(), this.Ore(), this.UiViewSequence.AddSequenceStartEvent("ShowView", this.irt), ModelManager_1.ModelManager.BattleUiModel.UpdateViewPortSize(), this.LEl()
     }
     async xFc() {
         var t, e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
@@ -193,7 +184,7 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase {
     }
     Cp1() {
         var t = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
-        1 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t)?.WorldDungeonSubType && (this.GetItem(4)?.SetUIActive(!1), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(9, 5, !1), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(9, 7, !1), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(9, 8, !1))
+        1 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t)?.WorldDungeonSubType && (this.GetItem(4)?.SetUIActive(!1), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(10, 5, !1), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(10, 7, !1), ModelManager_1.ModelManager.BattleUiModel.ChildViewData?.SetChildVisible(10, 8, !1))
     }
     async uza() {
         Info_1.Info.IsInGamepad() ? (this.GetItem(2)?.SetUIActive(!1), this.GetItem(3)?.SetUIActive(!1)) : this.hza || await this._za()
@@ -273,7 +264,7 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase {
         this.iNu?.UpdateTimeDilationButton()
     }
     OffsetMissionAnchor(t) {
-        var e = this.GetItem(1); - 1 === this.ZVC && (this.ZVC = e.GetAnchorOffsetY()), e.SetAnchorOffsetY(-1 === t ? this.ZVC : this.ZVC + t)
+        var e = this.GetItem(1); - 1 === this.XWC && (this.XWC = e.GetAnchorOffsetY()), e.SetAnchorOffsetY(-1 === t ? this.XWC : this.XWC + t)
     }
     async hrt(t, e, i = !1, s = 0) {
         var n = this.GetItem(t),
@@ -325,6 +316,10 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase {
     P01(t) {
         return !(t.IsChildType(5) && !ModelManager_1.ModelManager.BattleUiModel.IsMissionPanelVisible)
     }
+    dl0(t) {
+        t = Number(t[1]);
+        return (Info_1.Info.IsInGamepad() ? this.Kot.get(13) : this.Kot.get(3))?.GetBattleSkillItemByButtonType(t)
+    }
     GetGuideUiItemAndUiItemForShowEx(t) {
         if (0 !== t.length) return (this.Ula.get(t[0]) || this.Ula.get("Default"))(t);
         Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 64, "BattleView相关的引导Extra参数设置错误，不能为空")
@@ -340,6 +335,9 @@ class BattleView extends UiTickViewBase_1.UiTickViewBase {
     }
     GetTopPanelPhoneMsgButton() {
         return this.ort(5).GetPhoneMsgButton()
+    }
+    async GetTopPanelEntitySequenceButtonRootAsync() {
+        return this.ort(5)?.GetEntitySequenceButtonRootAsync()
     }
 }(exports.BattleView = BattleView).vJe = Stats_1.Stat.Create("[BattleView]BattleViewTick");
 //# sourceMappingURL=BattleView.js.map

@@ -2,20 +2,22 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 });
-const UE = require("ue"),
+const TsAnimNotifyBase_1 = require("./TsAnimNotifyBase"),
     TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifyRoleHoldingHands extends UE.KuroAnimNotify {
+class TsAnimNotifyRoleHoldingHands extends TsAnimNotifyBase_1.default {
     constructor() {
         super(...arguments), this.InvitationAccept = !1, this.StartBinding = !1
     }
-    Constructor() {}
-    K2_Notify(e, t) {
-        e = e.GetOwner();
-        if (e instanceof TsBaseCharacter_1.default) {
-            e = e?.CharacterActorComponent?.Entity;
-            if (!e?.Valid) return !1;
-            e = e.GetComponent(329);
-            this.InvitationAccept && e?.FollowerAccept(), this.StartBinding && e?.InvitationToBinding()
+    Constructor() {
+        super.Constructor()
+    }
+    K2_Notify(s, e) {
+        s = s.GetOwner();
+        if (s instanceof TsBaseCharacter_1.default) {
+            s = s?.CharacterActorComponent?.Entity;
+            if (!s?.Valid) return !1;
+            s = s.GetComponent(330);
+            this.InvitationAccept && s?.FollowerAccept(), this.StartBinding && s?.InvitationToBinding()
         }
         return !0
     }

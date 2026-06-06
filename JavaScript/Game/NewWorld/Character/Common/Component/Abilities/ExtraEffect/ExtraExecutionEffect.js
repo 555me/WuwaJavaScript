@@ -64,7 +64,7 @@ class BuffExecution extends ExtraEffectBase_1.BuffEffectBase {
     }
     BuffEffectExecutePush() {
         var t, e = this.ExactOwnerEntity;
-        e ? ((t = Protocol_1.Aki.Protocol.Vzd.create()).cVn = this.Buff.Handle, t.c5n = this.Index, CombatMessage_1.CombatNet.Send(21178, e, t)) : CombatLog_1.CombatLog.Warn("Buff", void 0, "[Buff]EffectExecutePush失败", ["buffId", this.BuffId])
+        e ? ((t = Protocol_1.Aki.Protocol.Vzd.create()).cVn = this.Buff.Handle, t.c5n = this.Index, CombatMessage_1.CombatNet.Send(15781, e, t)) : CombatLog_1.CombatLog.Warn("Buff", void 0, "[Buff]EffectExecutePush失败", ["buffId", this.BuffId])
     }
 }
 class PeriodExecution extends(exports.BuffExecution = BuffExecution) {
@@ -124,7 +124,7 @@ class AddEnergyExecution extends PeriodExecution {
                 var i = CharacterDamageCalculations_1.ENERGY_SHARE_RATE / CharacterAttributeTypes_1.PER_TEN_THOUSAND;
                 for (const a of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0)) {
                     var r = a?.Entity?.CheckGetComponent(188),
-                        o = a?.Entity?.CheckGetComponent(186);
+                        o = a?.Entity?.CheckGetComponent(185);
                     if (r && !r.IsInGame && o) {
                         const h = o.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_EnergyEfficiency) / CharacterAttributeTypes_1.PER_TEN_THOUSAND,
                             u = s * h;
@@ -531,11 +531,11 @@ class QteExecution extends InitExecution {
 exports.QteExecution = QteExecution;
 class PeriodAddBuffToAdjacentEntity extends PeriodExecution {
     constructor() {
-        super(...arguments), this.nJo = 0, this.axl = [], this.jQo = [], this.otc = !1, this.eue = [], this.lxl = "", this.hxl = !1, this.ilg = !1
+        super(...arguments), this.nJo = 0, this.axl = [], this.jQo = [], this.otc = !1, this.eue = [], this.lxl = "", this.hxl = !1, this.ilg = !1, this.aSp = !1
     }
     InitParameters(t) {
         t = t.ExtraEffectParameters;
-        !t || t.length < 2 || (this.nJo = Number(t[0]), this.jQo = t[1].split("#").map(t => Number(t.trim())), this.axl = t[2] ? t[2].split("#").map(t => Number(t.trim())) : [0, 2], this.ilg = 1 === Number(t[3] ?? 0), this.hxl = this.axl.some(t => 0 === t || 3 === t || 2 === t), this.lxl = `Buff${this.BuffId}的光环额外效果导致的共享添加`)
+        !t || t.length < 2 || (this.nJo = Number(t[0]), this.jQo = t[1].split("#").map(t => Number(t.trim())), this.axl = t[2] ? t[2].split("#").map(t => Number(t.trim())) : [0, 2], this.ilg = 1 === Number(t[3] ?? 0), this.aSp = 1 === Number(t[4] ?? 0), this.hxl = this.axl.some(t => 0 === t || 3 === t || 2 === t), this.lxl = `Buff${this.BuffId}的光环额外效果导致的共享添加`)
     }
     CheckExecutable() {
         return !ModelManager_1.ModelManager.GameModeModel?.IsMulti || !!this.OwnerBuffComponent?.HasBuffAuthority()
@@ -551,21 +551,25 @@ class PeriodAddBuffToAdjacentEntity extends PeriodExecution {
             else {
                 var o = r?.GetEntityCamp(),
                     h = (ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(t, this.nJo, 496, this.eue), s.GetEntityCamp());
-                for (const l of this.eue) {
+                for (const x of this.eue) {
                     let t = !1;
-                    var u = l.Entity;
+                    var u = x.Entity;
                     if (u && u.Valid && u.IsInit) {
                         var a = u?.GetComponent(0),
                             n = u?.GetComponent(187);
                         if (u && a && n) {
                             var f = a.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player ? 0 : a.GetEntityCamp();
-                            for (const d of this.axl)
-                                if (this.CheckCamp(d, u.Id, f, i?.Id, o, e.Id, h)) {
+                            for (const b of this.axl)
+                                if (this.CheckCamp(b, u.Id, f, i?.Id, o, e.Id, h)) {
                                     t = !0;
                                     break
                                 } if (t) {
-                                var c = this.ilg ? this.Buff?.StackCount : void 0;
-                                for (const x of this.jQo) n.AddIterativeBuff(x, this.Buff, c, !1, this.lxl)
+                                var c = this.ilg ? this.Buff?.StackCount : void 0,
+                                    l = this.Buff?.InstigatorId;
+                                for (const m of this.jQo) {
+                                    var d = n.GetBuffApplyTarget(m, l);
+                                    !d || this.aSp && d.HasBuff(m) || n.AddIterativeBuff(m, this.Buff, c, !1, this.lxl)
+                                }
                             }
                         }
                     }
@@ -609,8 +613,9 @@ class PeriodAddBuffToAdjacentEntity extends PeriodExecution {
                         return "Unknown"
                 }
             }),
-            e = this.ilg ? "（传递层数）" : "";
-        return `为${(this.nJo/100).toFixed(1)}m内的${t.join("、")}附加Buff` + this.jQo.join(",") + e
+            e = this.ilg ? "（传递层数）" : "",
+            s = this.aSp ? "（不重复添加）" : "";
+        return `为${(this.nJo/100).toFixed(1)}m内的${t.join("、")}附加Buff` + this.jQo.join(",") + e + s
     }
 }
 exports.PeriodAddBuffToAdjacentEntity = PeriodAddBuffToAdjacentEntity;

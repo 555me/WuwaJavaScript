@@ -109,6 +109,12 @@ class GachaConfig extends ConfigBase_1.ConfigBase {
         } else Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 43, "GachaItemIdToShopId配置为空");
         return 0
     }
+    GetGachaRolePreviewTypeList() {
+        return CommonParamById_1.configCommonParamById.GetIntArrayConfig("GachaRolePreviewTypeList") ?? []
+    }
+    GetGachaWeaponPreviewTypeList() {
+        return CommonParamById_1.configCommonParamById.GetIntArrayConfig("GachaWeaponPreviewTypeList") ?? []
+    }
 }
 exports.GachaConfig = GachaConfig;
 //# sourceMappingURL=GachaConfig.js.map

@@ -24,7 +24,7 @@ class PersonalUtil {
                     let r = void 0;
                     var n = ModelManager_1.ModelManager.GachaModel.GetGachaSequencePath(e),
                         n = (ResourceSystem_1.ResourceSystem.LoadAsync(n, UE.LevelSequence, e => {
-                            UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(e, !0), r = e, u.SetResult(!0)
+                            UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(e, !0, !0), r = e, u.SetResult(!0)
                         }, 102, "Ui.GachaUi"), await u.Promise, ActorSystem_1.ActorSystem.Spawn(UE.LevelSequenceActor.StaticClass(), new UE.TransformDouble, void 0)),
                         a = (n.SetSequence(r), UE.KuroSequenceRuntimeFunctionLibrary.SetSequenceInUiScene(r, !0), a.set(e, n), new UE.MovieSceneSequencePlaybackSettings),
                         t = (a.bRestoreState = !0, a.bPauseAtEnd = !0, n.PlaybackSettings = a, UE.NewArray(UE.SkeletalMesh));
@@ -38,7 +38,7 @@ class PersonalUtil {
                                 var c = s.Get(e);
                                 c.SetTickableWhenPaused(!0), t.Add(c.SkeletalMesh)
                             }
-                            l instanceof UE.BP_BaseRole_Seq_V2_C && l.SetTickableWhenPaused(!0)
+                            l instanceof UE.BP_BaseRole_Seq_V2_C && l.SetTickableWhenPaused(!0), l instanceof UE.BP_NpcCombinedMesh_C && (l.SetTickableWhenPaused(!0), l.SetSkelTickableWhenPaused(!0))
                         }
                     }
                     t.Num() <= 0 || ((a = new MeshStreamTaskContext_1.MeshStreamTaskContext).SkeletalMeshes = t, a.OnTaskFinish = () => {

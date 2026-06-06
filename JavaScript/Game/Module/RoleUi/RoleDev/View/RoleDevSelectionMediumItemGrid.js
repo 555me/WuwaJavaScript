@@ -7,14 +7,13 @@ class RoleDevSelectionMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScro
     constructor() {
         super(...arguments), this.dFe = 0
     }
-    OnRefresh(e, t, o) {
-        var i;
-        this.dFe = e.Id, 0 === e.TypeTag ? (i = {
+    OnRefresh(e, t, i) {
+        var o;
+        this.dFe = e.Id, 0 === e.TypeTag ? (o = {
             Type: 5,
             Data: e,
-            BottomText: e.Name,
-            RoleDevTag: e.TypeTag
-        }, this.Apply(i)) : (i = {
+            BottomText: e.Name
+        }, this.Apply(o)) : (o = {
             Type: 2,
             Data: e,
             ItemConfigId: e.Id,
@@ -22,9 +21,8 @@ class RoleDevSelectionMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScro
             BottomText: e.Name,
             IsInTeam: !1,
             ElementId: e.ElementId,
-            IsTrialRoleVisible: e.IsTrial,
-            RoleDevTag: e.TypeTag
-        }, this.Apply(i)), this.SetSelected(t)
+            IsTrialRoleVisible: e.IsTrial
+        }, this.Apply(o)), this.SetSelected(t)
     }
     OnSelected(e) {
         this.SetSelected(!0)

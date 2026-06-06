@@ -115,11 +115,11 @@ class PreDownloadModel extends ModelBase_1.ModelBase {
             r = UE.KuroLauncherLibrary.GameSavedDir(),
             n = (0, puerts_1.$ref)(0n),
             r = (UE.KuroLauncherLibrary.GetTotalAndFreeSpace(r, n), (0, puerts_1.$unref)(n));
-        return e.GetDownloadSize() + 10n * 1024n * 1024n <= r
+        return e.GetNeedSpace() + 10n * 1024n * 1024n <= r
     }
     kCc() {
-        var e, r, n = PreDownloadManager_1.PreDownloadManager.Get();
-        UiManager_1.UiManager.IsViewShow("PreDownloadView") ? (e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(268), r = (n.GetDownloadSize() / BigInt(1048576)).toString() + "MB", n = (n.GetNeedSpace() / BigInt(1048576)).toString() + "MB", e.SetTextArgs(r, n), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PreDownload_NoSpace")
+        var e, r = PreDownloadManager_1.PreDownloadManager.Get();
+        UiManager_1.UiManager.IsViewShow("PreDownloadView") ? (e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(268), r = (r.GetNeedSpace() / BigInt(1048576)).toString() + "MB", e.SetTextArgs(r), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PreDownload_NoSpace")
     }
     IsBinPatching() {
         return this.HCc

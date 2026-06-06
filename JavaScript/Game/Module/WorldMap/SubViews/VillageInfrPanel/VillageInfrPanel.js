@@ -24,7 +24,7 @@ class VillageInfrPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiL
     OnShowWorldMapSecondaryUi(e) {
         this.LayoutContext.MarkItem = e, this.Gxm(), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonTextWithFastMoveStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateTrackButtonTextWithTrackStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIconAndTitle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateAreaTxtByConfigMarkItem(this.LayoutContext), this.GetText(4).ShowTextNew(e.GetLocaleDesc()), this.UpdateMultiMap(), this.UpdateTopRightIconByTeleportState();
         e = this.UpdateQuickGoto();
-        this.LayoutContext.SetConfirmBtnActive(!e), this.wHm(), this.Ynp()
+        this.LayoutContext.SetConfirmBtnActive(!e), this.wHm(), this.egp()
     }
     Gxm() {
         var e = this.LayoutContext.MarkItem;
@@ -33,7 +33,7 @@ class VillageInfrPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiL
     wHm() {
         ModelManager_1.ModelManager.VillageInfrModel.GetCanVillageLevelUp() ? (this.GetItem(25).SetUIActive(!0), this.GetText(30).ShowTextNew("VillageInfr_Map_Village2")) : this.GetItem(25).SetUIActive(!1)
     }
-    Ynp() {
+    egp() {
         this.q_o.RefreshByData(this.LHm());
         var e = ModelManager_1.ModelManager.VillageInfrModel.GetVillageLevel(),
             a = ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrMaxLevel();

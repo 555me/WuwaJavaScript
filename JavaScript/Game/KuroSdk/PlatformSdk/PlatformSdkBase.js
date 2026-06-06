@@ -47,7 +47,7 @@ class PlatformSdkBase {
         this.GSe = void 0, this.NSe = void 0, this.LastOpenTime = 0, this.LastOpenPostViewTime = 0, this.FeedBackSt = "{0}?token={1}&svr_id={2}&uid={3}&user_name={4}&role_name={5}&role_id={6}&lang={7}", this.CurrentDid = "", this.GetSharePlatformCallBackList = new Array, this.kSe = !1, this.FSe = !1, this.CurrentCustomerShowState = !1, this.ExternalLoginState = !1, this.AchievementMap = new Map, this.VSe = e => {
             e = 1 === e;
             ControllerHolder_1.ControllerHolder.KuroSdkController.SetPostWebViewRedPointState(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkPostWebViewRedPointRefresh)
-        }
+        }, this.aba = !1
     }
     Init() {
         this.HSe(), this.BindProtocolListener(), this.BindShareResultListener(), this.KuroSdkExitBindFunction(), this.KuroSdkBindRedPointFunction(this.VSe), this.KuroSdkQueryProductBindFunction(), this.KuroDeepLinkBindFunction(), this.KuroGameWinStateBindFunction(), this.BindSpecialEvent(), this.BindExternalEvent(), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && this.KSe(), this.SetGamePadMode(Info_1.Info.IsInGamepad()), this.CurrentDid = ue_1.KuroSDKManager.GetBasicInfo().DeviceId
@@ -101,27 +101,27 @@ class PlatformSdkBase {
     }
     GetAgreement() {
         let n = new Array;
-        var e, o = ue_1.KuroSDKManager.GetAgreementUrl();
-        return ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() || (Platform_1.Platform.IsAndroidPlatform() ? Json_1.Json.Parse(o).gameInit?.forEach(e => {
+        var e, r = ue_1.KuroSDKManager.GetAgreementUrl();
+        return ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() || (Platform_1.Platform.IsAndroidPlatform() ? Json_1.Json.Parse(r).gameInit?.forEach(e => {
             n.push(e)
-        }) : Platform_1.Platform.IsWindowsPlatform() ? (e = Json_1.Json.Parse(o), n = e) : (Platform_1.Platform.IsIOSPlatform() || Platform_1.Platform.IsMacPlatform()) && o.split(",").forEach(e => {
-            let o = e;
-            var r, t, e = (o = (o = o.replace("{", "")).replace("}", "")).split(";");
-            2 <= e.length && (t = e[0].split("="), (r = new KuroSdkData_1.SdkAgreementLinkData).link = t[1], r.link = r.link.trimStart(), r.link = r.link.trimEnd(), r.link = r.link.replace(/"/g, ""), t = e[1].split("="), r.title = t[1], r.title = r.title.trimStart(), r.title = r.title.trimEnd(), r.title = r.title.replace(/"/g, ""), r.title = r.title.toLowerCase(), r.title = unescape(r.title), n.push(r))
-        })), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "AgreementData", ["AgreementData", o]), n
+        }) : Platform_1.Platform.IsWindowsPlatform() ? (e = Json_1.Json.Parse(r), n = e) : (Platform_1.Platform.IsIOSPlatform() || Platform_1.Platform.IsMacPlatform()) && r.split(",").forEach(e => {
+            let r = e;
+            var o, t, e = (r = (r = r.replace("{", "")).replace("}", "")).split(";");
+            2 <= e.length && (t = e[0].split("="), (o = new KuroSdkData_1.SdkAgreementLinkData).link = t[1], o.link = o.link.trimStart(), o.link = o.link.trimEnd(), o.link = o.link.replace(/"/g, ""), t = e[1].split("="), o.title = t[1], o.title = o.title.trimStart(), o.title = o.title.trimEnd(), o.title = o.title.replace(/"/g, ""), o.title = o.title.toLowerCase(), o.title = unescape(o.title), n.push(o))
+        })), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "AgreementData", ["AgreementData", r]), n
     }
-    QueryProduct(e, o) {
+    QueryProduct(e, r) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "需要模块内重写QueryProduct"), ModelManager_1.ModelManager.KuroSdkModel.QueryPromise?.SetResult(!0)
     }
-    ShareByteData(e, o) {
+    ShareByteData(e, r) {
         e = Json_1.Json.Stringify(e);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "Share", ["json", e]), ue_1.KuroSDKManager.Share(o, e)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "Share", ["json", e]), ue_1.KuroSDKManager.Share(r, e)
     }
-    Share(e, o) {}
-    ShareTexture(e, o) {}
+    Share(e, r) {}
+    ShareTexture(e, r) {}
     SdkPay(e) {
-        var o;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "SdkPay", ["SdkPay", e]), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && (o = KuroSdkData_1.KuroSdkControllerTool.GetSdkPayRoleInfo(), e = KuroSdkData_1.KuroSdkControllerTool.GetPaymentInfo(e, o), ue_1.KuroSDKManager.KuroSDKEvent(8, e))
+        var r;
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "SdkPay", ["SdkPay", e]), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && (r = KuroSdkData_1.KuroSdkControllerTool.GetSdkPayRoleInfo(), e = KuroSdkData_1.KuroSdkControllerTool.GetPaymentInfo(e, r), ue_1.KuroSDKManager.KuroSDKEvent(8, e))
     }
     GetCurrentSelectServerId() {
         var e;
@@ -129,13 +129,13 @@ class PlatformSdkBase {
     }
     InitializePostWebView() {
         var e = this.GetCurrentSelectServerId(),
-            o = (Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "serverId"), new KuroSdkData_1.InitializePostWebViewParam),
-            e = (o.language = LanguageSystem_1.LanguageSystem.PackageLanguage, o.serverId = e, Platform_1.Platform.IsWindowsPlatform() || Platform_1.Platform.IsAndroidPlatform() ? o.cdn = [PublicUtil_1.PublicUtil.GetNoticeBaseUrl() + "/gamenotice/" + PublicUtil_1.PublicUtil.GetGameId()] : o.cdn = [`${PublicUtil_1.PublicUtil.GetNoticeBaseUrl()}/gamenotice/${PublicUtil_1.PublicUtil.GetGameId()}/`], Json_1.Json.Stringify(o));
+            r = (Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "serverId"), new KuroSdkData_1.InitializePostWebViewParam),
+            e = (r.language = LanguageSystem_1.LanguageSystem.PackageLanguage, r.serverId = e, Platform_1.Platform.IsWindowsPlatform() || Platform_1.Platform.IsAndroidPlatform() ? r.cdn = [PublicUtil_1.PublicUtil.GetNoticeBaseUrl() + "/gamenotice/" + PublicUtil_1.PublicUtil.GetGameId()] : r.cdn = [`${PublicUtil_1.PublicUtil.GetNoticeBaseUrl()}/gamenotice/${PublicUtil_1.PublicUtil.GetGameId()}/`], Json_1.Json.Stringify(r));
         Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "初始化公告", ["json", e]), ue_1.KuroSDKManager.KuroSDKEvent(10, e)
     }
-    GetSdkOpenUrlWndInfo(e, o) {
-        var r = new KuroSdkData_1.OpenSdkUrlWndParam,
-            e = (r.title = e, r.wndUrl = o, Json_1.Json.Stringify(r));
+    GetSdkOpenUrlWndInfo(e, r) {
+        var o = new KuroSdkData_1.OpenSdkUrlWndParam,
+            e = (o.title = e, o.wndUrl = r, Json_1.Json.Stringify(o));
         return Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "SdkJson", ["sdkJson", e ?? ""]), e
     }
     OpenUserCenter() {
@@ -158,11 +158,11 @@ class PlatformSdkBase {
         if (0 !== this.LastOpenPostViewTime && Time_1.Time.Now - this.LastOpenPostViewTime <= WEBVIEWCD) return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("InDisplayCd");
         this.LastOpenPostViewTime = Time_1.Time.Now, Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "打开公告");
         var e = ModelManager_1.ModelManager.FunctionModel,
-            o = ModelManager_1.ModelManager.PlayerInfoModel,
-            r = ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() ? "global" : "cn",
+            r = ModelManager_1.ModelManager.PlayerInfoModel,
+            o = ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() ? "global" : "cn",
             t = new KuroSdkData_1.OpenPostWebViewParam,
-            o = (t.playerId = void 0 === o.GetId() ? "0" : o.GetId().toString(), t.playerLevel = e.GetPlayerLevel() ? e.GetPlayerLevel().toString() : "1", t.language = LanguageSystem_1.LanguageSystem.PackageLanguage, t.extend = "extend", t.gameOrientation = "2", t.type = r, Json_1.Json.Stringify(t));
-        ue_1.KuroSDKManager.KuroSDKEvent(11, o)
+            r = (t.playerId = void 0 === r.GetId() ? "0" : r.GetId().toString(), t.playerLevel = e.GetPlayerLevel() ? e.GetPlayerLevel().toString() : "1", t.language = LanguageSystem_1.LanguageSystem.PackageLanguage, t.extend = "extend", t.gameOrientation = "2", t.type = o, Json_1.Json.Stringify(t));
+        ue_1.KuroSDKManager.KuroSDKEvent(11, r)
     }
     GetChannelId() {
         return ""
@@ -206,33 +206,33 @@ class PlatformSdkBase {
     }
     OpenCustomerService(e) {}
     OpenFeedback() {
-        var e, o = BaseConfigController_1.BaseConfigController.GetFeedBackUrl();
-        o ? (e = this.GetFeedBackOpenUrl(), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? ControllerHolder_1.ControllerHolder.KuroSdkController.SdkOpenUrlWnd(o.title, e) : UE.KismetSystemLibrary.LaunchURL(e)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "CDN没有反馈配置")
+        var e, r = BaseConfigController_1.BaseConfigController.GetFeedBackUrl();
+        r ? (e = this.GetFeedBackOpenUrl(), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? ControllerHolder_1.ControllerHolder.KuroSdkController.SdkOpenUrlWnd(r.title, e) : UE.KismetSystemLibrary.LaunchURL(e)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "CDN没有反馈配置")
     }
     GetFeedBackOpenUrl() {
         var e = BaseConfigController_1.BaseConfigController.GetFeedBackUrl().url,
-            o = ModelManager_1.ModelManager.LoginModel,
-            r = ModelManager_1.ModelManager.FunctionModel,
-            t = ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? o.GetSdkLoginConfig()?.Token ?? "0" : "0",
-            n = ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? o.GetSdkLoginConfig()?.Uid ?? "0" : "0",
-            _ = o.GetSdkLoginConfig()?.UserName ? o.GetSdkLoginConfig()?.UserName ?? "" : "";
-        return StringUtils_1.StringUtils.Format(this.FeedBackSt, e, t, o.GetServerId()?.toString() ?? "", n, _, r.GetPlayerName()?.toString() ?? "", ModelManager_1.ModelManager.FunctionModel.PlayerId.toString(), LanguageSystem_1.LanguageSystem.PackageAudio)
+            r = ModelManager_1.ModelManager.LoginModel,
+            o = ModelManager_1.ModelManager.FunctionModel,
+            t = ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? r.GetSdkLoginConfig()?.Token ?? "0" : "0",
+            n = ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? r.GetSdkLoginConfig()?.Uid ?? "0" : "0",
+            i = r.GetSdkLoginConfig()?.UserName ? r.GetSdkLoginConfig()?.UserName ?? "" : "";
+        return StringUtils_1.StringUtils.Format(this.FeedBackSt, e, t, r.GetServerId()?.toString() ?? "", n, i, o.GetPlayerName()?.toString() ?? "", ModelManager_1.ModelManager.FunctionModel.PlayerId.toString(), LanguageSystem_1.LanguageSystem.PackageAudio)
     }
-    SdkOpenUrlWnd(e, o, r, t, n = 0) {
+    SdkOpenUrlWnd(e, r, o, t, n = 0) {
         if (ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk()) {
             if (0 !== this.LastOpenTime)
                 if (Time_1.Time.Now - this.LastOpenTime <= WEBVIEWCD) return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("InDisplayCd");
             this.LastOpenTime = Time_1.Time.Now;
-            e = this.GetSdkOpenUrlWndInfo(e, o);
+            e = this.GetSdkOpenUrlWndInfo(e, r);
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "OpenUrl", ["info", e]), ue_1.KuroSDKManager.KuroSDKEvent(9, e ?? "")
         }
     }
-    OpenWebView(e, o, r, t, n, _) {
-        ue_1.KuroSDKManager.OpenWebView(e, o, r, t, n, _, "")
+    OpenWebView(e, r, o, t, n, i) {
+        ue_1.KuroSDKManager.OpenWebView(e, r, o, t, n, i, "")
     }
-    KuroSdkLoginBindFunction(o) {
+    KuroSdkLoginBindFunction(r) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "绑定登录回调"), ue_1.KuroSDKManager.Get().LoginDelegate.Clear(), ue_1.KuroSDKManager.Get().LoginDelegate.Add(e => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "登录成功"), e && o(e)
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "登录成功"), e && r(e)
         })
     }
     KuroSdkKickBindFunction() {
@@ -255,18 +255,18 @@ class PlatformSdkBase {
         ue_1.KuroSDKManager.Get().GameStateChangeCallBack.Clear(), ue_1.KuroSDKManager.Get().GameStateChangeCallBack.Add(e => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, " KuroGameWinStateBindFunction", ["data", e]);
             e = Json_1.Json.Parse(e);
-            let o = !1;
-            e && "0" === e.status && (o = !0), ModelManager_1.ModelManager.KuroSdkModel.OnSdkFocusChange(o)
+            let r = !1;
+            e && "0" === e.status && (r = !0), ModelManager_1.ModelManager.KuroSdkModel.OnSdkFocusChange(r)
         })
     }
     HSe() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "BindLogListener"), ue_1.KuroSDKManager.Get().LogDelegate.Clear(), ue_1.KuroSDKManager.Get().LogDelegate.Add(o => {
-            var r = o.split(","),
-                t = r.length;
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "BindLogListener"), ue_1.KuroSDKManager.Get().LogDelegate.Clear(), ue_1.KuroSDKManager.Get().LogDelegate.Add(r => {
+            var o = r.split(","),
+                t = o.length;
             if (0 < t)
                 for (let e = 0; e < t; e++) {
-                    var n = r[e].split("=");
-                    2 === n.length && "level" === n[0] && (0 === (n = Number(n[1])) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "sdklog", ["Debug", o]) : 1 === n ? Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "sdklog", ["Info", o]) : 2 === n ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("KuroSdk", 27, "sdklog", ["Warn", o]) : Log_1.Log.CheckError() && Log_1.Log.Error("KuroSdk", 27, "sdklog", ["Error", o]))
+                    var n = o[e].split("=");
+                    2 === n.length && "level" === n[0] && (0 === (n = Number(n[1])) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "sdklog", ["Debug", r]) : 1 === n ? Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "sdklog", ["Info", r]) : 2 === n ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("KuroSdk", 27, "sdklog", ["Warn", r]) : Log_1.Log.CheckError() && Log_1.Log.Error("KuroSdk", 27, "sdklog", ["Error", r]))
                 }
         })
     }
@@ -281,11 +281,11 @@ class PlatformSdkBase {
         })
     }
     BindShareResultListener() {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "BindShareResultListener"), ue_1.KuroSDKManager.Get().ShareResultDelegate.Clear(), ue_1.KuroSDKManager.Get().ShareResultDelegate.Add((e, o, r) => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, " BindProtocolListener.Get()!.ShareResultDelegate"), this.OnShareResult(e, o, r)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "BindShareResultListener"), ue_1.KuroSDKManager.Get().ShareResultDelegate.Clear(), ue_1.KuroSDKManager.Get().ShareResultDelegate.Add((e, r, o) => {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, " BindProtocolListener.Get()!.ShareResultDelegate"), this.OnShareResult(e, r, o)
         })
     }
-    OnShareResult(e, o, r) {}
+    OnShareResult(e, r, o) {}
     KuroSdkQueryProductBindFunction() {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "KuroSdkQueryProductBindFunction"), ue_1.KuroSDKManager.Get().PostProductDelegate.Clear(), ue_1.KuroSDKManager.Get().PostProductDelegate.Add(e => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "sdk:查询商品 queryProduct", ["result", e]);
@@ -300,17 +300,17 @@ class PlatformSdkBase {
     OnGetSharePlatform(e) {
         this.kSe = !1
     }
-    KuroSdkPaymentBindFunction(r) {
-        ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && (ue_1.KuroSDKManager.Get().PaymentDelegate.Clear(), ue_1.KuroSDKManager.Get().PaymentDelegate.Add((e, o) => {
-            this.OnPaymentCallBack(e, o, r), 1 === e.PaymentType ? ((o = new LogReportDefine_1.SuccessSdkPayEvent).s_sdk_pay_order = ModelManager_1.ModelManager.KuroSdkModel.CurrentPayingOrderId, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o)) : ((o = new LogReportDefine_1.FailSdkPayEvent).s_sdk_pay_order = ModelManager_1.ModelManager.KuroSdkModel.CurrentPayingOrderId, o.s_reason = 3 === e.PaymentType ? "cancel" : "fail", ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o)), KuroSdkReport_1.KuroSdkReport.OnSdkPay()
+    KuroSdkPaymentBindFunction(o) {
+        ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && (ue_1.KuroSDKManager.Get().PaymentDelegate.Clear(), ue_1.KuroSDKManager.Get().PaymentDelegate.Add((e, r) => {
+            this.OnPaymentCallBack(e, r, o), 1 === e.PaymentType ? ((r = new LogReportDefine_1.SuccessSdkPayEvent).s_sdk_pay_order = ModelManager_1.ModelManager.KuroSdkModel.CurrentPayingOrderId, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(r)) : ((r = new LogReportDefine_1.FailSdkPayEvent).s_sdk_pay_order = ModelManager_1.ModelManager.KuroSdkModel.CurrentPayingOrderId, r.s_reason = 3 === e.PaymentType ? "cancel" : "fail", ControllerHolder_1.ControllerHolder.LogReportController.LogReport(r)), KuroSdkReport_1.KuroSdkReport.OnSdkPay()
         }))
     }
-    OnPaymentCallBack(e, o, r) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "OnPaymentCallBack", ["payment", e]), r(1 === e.PaymentType, o)
+    OnPaymentCallBack(e, r, o) {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "OnPaymentCallBack", ["payment", e]), o(1 === e.PaymentType, r)
     }
-    KuroSdkBindRedPointFunction(o) {
+    KuroSdkBindRedPointFunction(r) {
         ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && (ue_1.KuroSDKManager.Get().PostRedPointDelegate.Clear(), ue_1.KuroSDKManager.Get().PostRedPointDelegate.Add(e => {
-            o(e)
+            r(e)
         }))
     }
     GetDeviceDid() {
@@ -332,28 +332,28 @@ class PlatformSdkBase {
         ue_1.KuroSDKManager.Get().RequestPhotoPermissionDelegate.Clear(), ue_1.KuroSDKManager.Get().RequestPhotoPermissionDelegate.Add(e), ue_1.KuroSDKManager.RequestPhotoPermission()
     }
     OpenReview(e) {
-        var o = this.CheckIfCanReview();
-        o ? (ue_1.KuroSDKManager.RequestReviewApp(""), this.ReportReview(e), this.SaveCurrentReviewTime()) : (e = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.OpenReviewTimeList) ?? [], Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "OpenReview Fail", ["state", o], ["reviewTimeList", e]))
+        var r = this.CheckIfCanReview();
+        r ? (ue_1.KuroSDKManager.RequestReviewApp(""), this.ReportReview(e), this.SaveCurrentReviewTime()) : (e = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.OpenReviewTimeList) ?? [], Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "OpenReview Fail", ["state", r], ["reviewTimeList", e]))
     }
     ReportReview(e) {
-        var o;
-        Info_1.Info.IsMobilePlatform() && (2 !== Info_1.Info.PlatformType || ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk()) && ((o = new LogReportDefine_1.SdkStartReview).s_channel = 1 === Info_1.Info.PlatformType ? "iOS" : "GP", o.i_id = e, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o))
+        var r;
+        Info_1.Info.IsMobilePlatform() && (2 !== Info_1.Info.PlatformType || ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk()) && ((r = new LogReportDefine_1.SdkStartReview).s_channel = 1 === Info_1.Info.PlatformType ? "iOS" : "GP", r.i_id = e, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(r))
     }
     CurrentPlatformYearReviewTime() {
         return 0
     }
     SaveCurrentReviewTime() {
         var e = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.OpenReviewTimeList) ?? [],
-            o = TimeUtil_1.TimeUtil.GetServerTime(),
-            r = this.CurrentPlatformYearReviewTime();
-        e.length < r || e.shift(), e.push(o), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.OpenReviewTimeList, e)
+            r = TimeUtil_1.TimeUtil.GetServerTime(),
+            o = this.CurrentPlatformYearReviewTime();
+        e.length < o || e.shift(), e.push(r), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.OpenReviewTimeList, e)
     }
     CheckIfCanReview() {
         var e = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.OpenReviewTimeList) ?? [],
-            o = TimeUtil_1.TimeUtil.GetServerTime(),
-            r = this.CurrentPlatformYearReviewTime();
+            r = TimeUtil_1.TimeUtil.GetServerTime(),
+            o = this.CurrentPlatformYearReviewTime();
         let t = !1;
-        return t = e.length < r || o - e[0] >= ONEYEARTIME ? !0 : t
+        return t = e.length < o || r - e[0] >= ONEYEARTIME ? !0 : t
     }
     SetCursor(e) {
         ue_1.KuroSDKManager.SetCursor(e)
@@ -374,8 +374,8 @@ class PlatformSdkBase {
     }
     GetCustomServerExtendsInfo() {
         var e = new KuroSdkData_1.OpenCustomerServiceExtendsInfo,
-            o = new KuroSdkData_1.OpenCustomerServiceExtendsInfoData;
-        return o.key = "version", o.label = "version", o.value = BaseConfigController_1.BaseConfigController.GetP4Version(), e.data = new Array, e.data.push(o), JSON.stringify(e)
+            r = new KuroSdkData_1.OpenCustomerServiceExtendsInfoData;
+        return r.key = "version", r.label = "version", r.value = BaseConfigController_1.BaseConfigController.GetP4Version(), e.data = new Array, e.data.push(r), JSON.stringify(e)
     }
     OpenExternalUrl(e) {
         UE.KismetSystemLibrary.LaunchURL(e)
@@ -392,11 +392,11 @@ class PlatformSdkBase {
     UnlockSdkTrophy(e) {}
     BindExternalEvent() {}
     KuroBindExternalAchievementQueryResult() {
-        UE.KuroSDKManager.Get().ExternalQueryAchievementsDelegate.Clear(), UE.KuroSDKManager.Get().ExternalQueryAchievementsDelegate.Add((e, o) => {
+        UE.KuroSDKManager.Get().ExternalQueryAchievementsDelegate.Clear(), UE.KuroSDKManager.Get().ExternalQueryAchievementsDelegate.Add((e, r) => {
             if (Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "CacheExternalAchievement", ["result", e]), this.AchievementMap.clear(), e) {
-                var r = o.Num();
-                for (let e = 0; e < r; e++) {
-                    var t = o.Get(e),
+                var o = r.Num();
+                for (let e = 0; e < o; e++) {
+                    var t = r.Get(e),
                         n = new KuroSdkData_1.AchievementContentData;
                     n.AchievementId = t.AchievementId, n.Progress = t.Progress, this.AchievementMap.set(t.AchievementId, n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "AchievementData", ["AchievementId", t.AchievementId], ["Progress", t.Progress])
                 }
@@ -404,13 +404,80 @@ class PlatformSdkBase {
         })
     }
     KuroBindExternalAchievementWriteResult() {
-        ue_1.KuroSDKManager.Get().ExternalWriteAchievementsDelegate.Clear(), ue_1.KuroSDKManager.Get().ExternalWriteAchievementsDelegate.Add((o, r) => {
-            var t = r.Num();
+        ue_1.KuroSDKManager.Get().ExternalWriteAchievementsDelegate.Clear(), ue_1.KuroSDKManager.Get().ExternalWriteAchievementsDelegate.Add((r, o) => {
+            var t = o.Num();
             for (let e = 0; e < t; e++) {
-                var n = r.Get(e);
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "AchievementData", ["AchievementId", n], ["result", o])
+                var n = o.Get(e);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "AchievementData", ["AchievementId", n], ["result", r])
             }
         })
+    }
+    GetThirdUserId() {
+        return ""
+    }
+    GetOnlineId() {
+        return ""
+    }
+    OpenProfileCard(e) {}
+    async GetSdkBlockingUser() {
+        return Promise.resolve(new Map)
+    }
+    SetPlayOnly(e) {
+        this.aba = e
+    }
+    NeedCheckPlayOnly() {
+        return !1
+    }
+    PlayOnly() {
+        return !!this.NeedCheckPlayOnly() && this.aba
+    }
+    GetSdkFriendOnlyState() {
+        return !1
+    }
+    SaveSdkFriendOnlyState(e) {}
+    SupportSwitchFriendShowType() {
+        return !1
+    }
+    NeedShowThirdPartyId() {
+        return !1
+    }
+    CreatePlayerSession(e) {
+        return "-1"
+    }
+    SetMultiPlayerActivity(e, r, o, t) {}
+    CheckPrivilege(e) {
+        return !0
+    }
+    ResolvePrivilege(e) {
+        return !0
+    }
+    GetSessionId(e) {
+        return "-1"
+    }
+    SupportSwitchFriendSearchByThirdPartyId() {
+        return !1
+    }
+    LeaveMultiPlayerActivity() {}
+    JoinSessionBindFunction(e) {}
+    UpdateRecentPlayer(e) {}
+    CheckIfSingleServerAfterSelect() {
+        return !1
+    }
+    async SaveSingleServerRegion(e, r, o, t, n) {
+        return new Promise(e => {
+            e(!1)
+        })
+    }
+    async GetOnlyRegionInfo(e) {
+        return new Promise(e => {
+            e("")
+        })
+    }
+    CheckPermission(e, r, o) {
+        o(!0)
+    }
+    GetExternalToken() {
+        return ""
     }
     OnClear() {}
     RecoverSdkData() {}

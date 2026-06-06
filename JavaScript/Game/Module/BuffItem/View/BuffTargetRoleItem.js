@@ -19,7 +19,7 @@ class BuffTargetRoleItem extends UiPanelBase_1.UiPanelBase {
             this.oft && this.oft(this)
         }, this.uft = (t, i, e) => {
             var s;
-            i !== e && this.z0t && (s = this.z0t.Entity.GetComponent(186).GetCurrentValue(EAttributeId.l5n), this.z0t.SetCurrentAttribute(i), this.cft(e, i, s))
+            i !== e && this.z0t && (s = this.z0t.Entity.GetComponent(185).GetCurrentValue(EAttributeId.l5n), this.z0t.SetCurrentAttribute(i), this.cft(e, i, s))
         }
     }
     Initialize(t) {
@@ -73,10 +73,10 @@ class BuffTargetRoleItem extends UiPanelBase_1.UiPanelBase {
         this.SetNoneRole(!0), this.m$e(), this.z0t = void 0
     }
     c$e() {
-        this.z0t && this.z0t.Entity.GetComponent(186).AddListener(EAttributeId.Proto_Life, this.uft, "Life.BuffTargetRoleItem")
+        this.z0t && this.z0t.Entity.GetComponent(185).AddListener(EAttributeId.Proto_Life, this.uft, "Life.BuffTargetRoleItem")
     }
     m$e() {
-        this.z0t && this.z0t.Entity.GetComponent(186).RemoveListener(EAttributeId.Proto_Life, this.uft)
+        this.z0t && this.z0t.Entity.GetComponent(185).RemoveListener(EAttributeId.Proto_Life, this.uft)
     }
     RefreshPreviewUseItem(t, i, e) {
         var s = Math.min(t + e, i),

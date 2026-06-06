@@ -423,13 +423,13 @@ class TsMoveBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         return !0
     }
     static LeftStartSwing(t) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 333)?.LeftStartSwing()
+        EntitySystem_1.EntitySystem.GetComponent(t, 334)?.LeftStartSwing()
     }
     static LeftLoopSwing(t) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 333)?.LeftLoopSwing()
+        EntitySystem_1.EntitySystem.GetComponent(t, 334)?.LeftLoopSwing()
     }
     static LeftEndSwing(t) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 333)?.LeftEndSwing()
+        EntitySystem_1.EntitySystem.GetComponent(t, 334)?.LeftEndSwing()
     }
     static ResetClimbConfig(t, e) {
         EntitySystem_1.EntitySystem.GetComponent(t, 38)?.ResetClimbObjectConfig(e)

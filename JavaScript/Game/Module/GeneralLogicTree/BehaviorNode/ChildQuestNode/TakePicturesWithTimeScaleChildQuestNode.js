@@ -49,7 +49,10 @@ class TakePicturesWithTimeScaleChildQuestNode extends TickBehaviorNode_1.TickBeh
         t && (e ? t.ShowHighlightExploreSkill(1029, -1, !1, "系统.活动.拍照活动.时停技能高亮") : t.HideHighlightExploreSkill())
     }
     GetTargetRoleId() {
-        if (this.PhotographCondition) return this.PhotographCondition.Target.RoleId
+        if (this.PhotographCondition) {
+            var e = this.PhotographCondition.Target;
+            if (0 === e.Type) return e.RoleId
+        }
     }
     CheckIsTargetRole() {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity;
@@ -67,20 +70,24 @@ class TakePicturesWithTimeScaleChildQuestNode extends TickBehaviorNode_1.TickBeh
                 if (s) {
                     const r = Global_1.Global.CharacterController;
                     var t, i = e => {
-                        var t, e = s.D_GetSocketLocation(new UE.FName(e)),
-                            i = (0, puerts_1.$ref)(void 0);
-                        return !!UE.GameplayStatics.D_ProjectWorldToScreen(r, e, i) && (e = (0, puerts_1.$unref)(i), i = (0, puerts_1.$ref)(0), t = (0, puerts_1.$ref)(0), Global_1.Global.CharacterController?.GetViewportSize(i, t), 0 < e.X) && e.X < (0, puerts_1.$unref)(i) && 0 < e.Y && e.Y < (0, puerts_1.$unref)(t)
-                    };
-                    if (0 === this.PhotographCondition.Target.OnCameraCheckType) return e = i("Bip001Head"), t = i("Bip001Spine2"), !(!e || !t) && (e = i("Bip001LFoot"), t = i("Bip001RFoot"), e || t);
-                    for (const o of this.fOd)
-                        if (i(o)) return !0
+                            var t, e = s.D_GetSocketLocation(new UE.FName(e)),
+                                i = (0, puerts_1.$ref)(void 0);
+                            return !!UE.GameplayStatics.D_ProjectWorldToScreen(r, e, i) && (e = (0, puerts_1.$unref)(i), i = (0, puerts_1.$ref)(0), t = (0, puerts_1.$ref)(0), Global_1.Global.CharacterController?.GetViewportSize(i, t), 0 < e.X) && e.X < (0, puerts_1.$unref)(i) && 0 < e.Y && e.Y < (0, puerts_1.$unref)(t)
+                        },
+                        e = this.PhotographCondition.Target;
+                    if (0 === e.Type) {
+                        if (0 === e.OnCameraCheckType) return e = i("Bip001Head"), t = i("Bip001Spine2"), !(!e || !t) && (e = i("Bip001LFoot"), t = i("Bip001RFoot"), e || t);
+                        for (const o of this.fOd)
+                            if (i(o)) return !0
+                    }
                 }
             }
         }
         return !1
     }
     CheckPhotographCondition() {
-        return !!this.CheckIsTargetRole() && ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(this.PhotographCondition?.Target.CommonCondition, void 0)
+        var e;
+        return !!this.CheckIsTargetRole() && !(!(e = this.PhotographCondition?.Target) || 0 !== e.Type) && ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(e.CommonCondition, void 0)
     }
     CheckCameraCondition() {
         return ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(this.CameraCondition?.Condition, void 0)

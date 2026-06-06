@@ -9,6 +9,7 @@ const UE = require("ue"),
     TimerSystem_1 = require("../../../Core/Timer/TimerSystem"),
     FNameUtil_1 = require("../../../Core/Utils/FNameUtil"),
     CameraController_1 = require("../../Camera/CameraController"),
+    GameSettingsDeviceRender_1 = require("../../GameSettings/GameSettingsDeviceRender"),
     GlobalData_1 = require("../../GlobalData"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
@@ -17,8 +18,7 @@ const UE = require("ue"),
     PersonalDefine_1 = require("../../Module/Personal/Model/PersonalDefine"),
     PersonalUtil_1 = require("../../Module/Personal/Model/PersonalUtil"),
     RenderModuleController_1 = require("../../Render/Manager/RenderModuleController"),
-    UiLayer_1 = require("../UiLayer"),
-    GameSettingsDeviceRender_1 = require("../../GameSettings/GameSettingsDeviceRender");
+    UiLayer_1 = require("../UiLayer");
 class UiBehaviorGachaSequence {
     constructor() {
         this.C4_ = !1, this.NHu = 0, this.RoleShowSequence = void 0, this.Hha = void 0, this.Kma = void 0, this.Qma = void 0, this.cVi = new Map, this.Fpd = new Map
@@ -87,13 +87,13 @@ class UiBehaviorGachaSequence {
     }
     ReleaseLevelSequenceActor(e) {
         var r, a = this.cVi.get(e);
-        a && ((r = a?.GetSequence()) && UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(r, !1), UE.KuroActorManager.DestroyActor(a), this.cVi.delete(e), this.Fpd.has(e)) && (ControllerHolder_1.ControllerHolder.MeshStreamController.RemoveMeshStreamTask(this.Fpd.get(e)), this.Fpd.delete(e))
+        a && ((r = a?.GetSequence()) && UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(r, !1, !0), UE.KuroActorManager.DestroyActor(a), this.cVi.delete(e), this.Fpd.has(e)) && (ControllerHolder_1.ControllerHolder.MeshStreamController.RemoveMeshStreamTask(this.Fpd.get(e)), this.Fpd.delete(e))
     }
     OnBeforeDestroy() {
         this.StopCurrentSequence(), this.Hha?.EndGachaScene();
         for (const r of this.cVi.values()) {
             var e = r?.GetSequence();
-            e && UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(e, !1), UE.KuroActorManager.DestroyActor(r)
+            e && UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(e, !1, !0), UE.KuroActorManager.DestroyActor(r)
         }
         this.cVi.clear();
         for (const a of this.Fpd.values()) ControllerHolder_1.ControllerHolder.MeshStreamController.RemoveMeshStreamTask(a);

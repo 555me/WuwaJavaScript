@@ -52,6 +52,12 @@ exports.SERVER_STORAGE_SAVE_DELAY = 3e3, exports.serverStorageEntryRegistry = {
     [Protocol_1.Aki.Protocol.Wjg.Proto_Ornament]: ServerStorageSet_1.ServerStorageSet,
     [Protocol_1.Aki.Protocol.Wjg.Proto_GetOrnament]: ServerStorageSet_1.ServerStorageSet,
     [Protocol_1.Aki.Protocol.Wjg.Proto_AnniversaryActivityFirstClick]: ServerStorageSet_1.ServerStorageSet,
-    [Protocol_1.Aki.Protocol.Wjg.Proto_VisionRefineTip]: ServerStorageBoolean_1.ServerStorageBoolean
+    [Protocol_1.Aki.Protocol.Wjg.Proto_VisionRefineTip]: ServerStorageBoolean_1.ServerStorageBoolean,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_GachaAccumulateFirstOpen]: ServerStorageSet_1.ServerStorageSet,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_Photography]: ServerStorageSet_1.ServerStorageSet,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_ItemBackpackFirstCheck]: ServerStorageMap_1.ServerStorageMap,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_PhoneMsgChatShowRedDot]: ServerStorageSet_1.ServerStorageSet,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_GolemCrack]: ServerStorageMap_1.ServerStorageMap,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_FirstOpenDailyActivityTab]: ServerStorageMap_1.ServerStorageMap
 };
 //# sourceMappingURL=ServerStorageDefine.js.map

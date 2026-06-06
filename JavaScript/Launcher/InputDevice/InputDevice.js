@@ -18,7 +18,9 @@ const UE = require("ue"),
     XboxOneSController = "1118_765",
     xboxWirelessAdapterForWindows = "1118_766",
     backboneOne = "13706_770",
-    nsPro = "1406_8201";
+    nsPro = "1406_8201",
+    razerWolverineV2Pro = "5426_4112",
+    razerRaijuTournament = "5426_4103";
 exports.deviceIdMap = new Map([
     [dualSenseWirelessController, 3],
     [dualSenseEdgeWirelessController, 3],
@@ -33,7 +35,9 @@ exports.deviceIdMap = new Map([
     [XboxOneSController, 2],
     [xboxWirelessAdapterForWindows, 2],
     [backboneOne, 6],
-    [nsPro, 7]
+    [nsPro, 7],
+    [razerWolverineV2Pro, 4],
+    [razerRaijuTournament, 4]
 ]);
 class InputDevice {
     static Initialize() {
@@ -72,11 +76,17 @@ class InputDevice {
         var t = UE.RawInputFunctionLibrary.GetRegisteredDevices();
         if (t && 0 !== t.Num()) {
             for (let e = 0; e < t.Num(); e++) {
-                var r = t.Get(e),
-                    n = r.VendorID,
-                    r = r.ProductID,
-                    n = exports.deviceIdMap.get(n + "_" + r);
-                if (n) return n
+                var r, n, o = t.Get(e),
+                    i = o.VendorID + "_" + o.ProductID,
+                    o = exports.deviceIdMap.get(i);
+                if (o) return o;
+                for ([r, n] of exports.deviceIdMap) {
+                    var a = r.search(/[*_]/);
+                    if (!(a <= 0)) {
+                        a = r.substring(0, a);
+                        if (i.startsWith(a)) return n
+                    }
+                }
             }
             return 2
         }
@@ -92,11 +102,13 @@ class InputDevice {
             if ("None" !== t) {
                 var r, n, e = exports.deviceIdMap.get(t);
                 if (e) return InputDevice.iqa(e), !0;
-                for ([r, n] of exports.deviceIdMap)
-                    if (r.includes("*")) {
-                        var o = r.split("*")[0];
+                for ([r, n] of exports.deviceIdMap) {
+                    var o = r.search(/[*_]/);
+                    if (!(o <= 0)) {
+                        o = r.substring(0, o);
                         if (t.startsWith(o)) return InputDevice.iqa(n), !0
                     }
+                }
             }
             return !1
         }

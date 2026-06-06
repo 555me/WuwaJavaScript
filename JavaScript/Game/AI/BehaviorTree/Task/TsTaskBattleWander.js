@@ -36,7 +36,7 @@ class TsTaskBattleWander extends TsTaskAbortImmediatelyBase_1.default {
     }
     OnClear() {
         var t;
-        this.AIOwner instanceof TsAiController_1.default && ((t = this.AIOwner.AiController.CharActorComp.Entity.GetComponent(50))?.MoveController.StopMoveToLocation(), this.LastDestination?.Reset(), AiContollerLibrary_1.AiControllerLibrary.ClearInput(this.AIOwner), this.TsWalkOff || t?.SetWalkOffLedgeRecord(!0))
+        this.AIOwner instanceof TsAiController_1.default && ((t = this.AIOwner.AiController.CharActorComp.Entity.GetComponent(50))?.MoveController.StopMoveToLocation("TsTaskBattleWander.OnClear"), this.LastDestination?.Reset(), AiContollerLibrary_1.AiControllerLibrary.ClearInput(this.AIOwner), this.TsWalkOff || t?.SetWalkOffLedgeRecord(!0))
     }
     GetWanderData(t) {
         return t.AiWanderInfos.GetCurrentBattleWander()
@@ -100,7 +100,7 @@ class TsTaskBattleWander extends TsTaskAbortImmediatelyBase_1.default {
     }
     StopMoveToLocation(t) {
         t = t.Entity.GetComponent(50);
-        t && t.MoveController.IsMovingToLocation() && t?.MoveController.StopMoveToLocation(), this.LastDestination.Reset()
+        t && t.MoveController.IsMovingToLocation() && t?.MoveController.StopMoveToLocation("TsTaskBattleWander.StopMoveToLocation"), this.LastDestination.Reset()
     }
     SetMoveToLocation(t, i, s, e) {
         this.TmpVector2.DeepCopy(t), this.TmpVector2.AdditionEqual(i.ActorLocationProxy);
@@ -115,7 +115,7 @@ class TsTaskBattleWander extends TsTaskAbortImmediatelyBase_1.default {
             UseNearestDirection: !i,
             FaceToPosition: i ? void 0 : e,
             ResetCondition: () => !1
-        }, !0, !1)
+        }, !0, !1, "TsTaskBattleWander.SetMoveToLocation")
     }
 }
 exports.default = TsTaskBattleWander;

@@ -25,7 +25,7 @@ class RoguelikeTalentTreeViewModel {
             this.RowDataList.sort((e, t) => e.Row - t.Row)
         }
     }
-    PDC(e) {
+    x2C(e) {
         var t = [];
         for (const i of e.Config.PostId) {
             var o = this.NodeIdMap.get(i);
@@ -57,7 +57,7 @@ class RoguelikeTalentTreeViewModel {
         for (let e = Math.min(t.Index, o.Index); e < r; e++) i.push([t.Row, e + RogueTalentTreeDefine_1.ROGUE_TALENT_TREE_LEFT_LINE_OFFSET]);
         return i
     }
-    ADC(e, t) {
+    B2C(e, t) {
         return 1 === e.State && 1 === t.State
     }
     RefreshLineTypeMap() {
@@ -66,9 +66,9 @@ class RoguelikeTalentTreeViewModel {
         });
         for (const o of this.NodeRowMap.keys())
             for (const i of this.NodeRowMap.get(o) ?? [])
-                for (const r of this.PDC(i)) {
+                for (const r of this.x2C(i)) {
                     var e = this.gT(i, r),
-                        t = this.ADC(i, r);
+                        t = this.B2C(i, r);
                     for (const a of e) this.LineActiveMap[a[0]] || (this.LineActiveMap[a[0]] = new Map), this.LineActiveMap[a[0]].has(a[1]) && !0 === this.LineActiveMap[a[0]].get(a[1]) || this.LineActiveMap[a[0]].set(a[1], t)
                 }
     }

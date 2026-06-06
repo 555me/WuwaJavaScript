@@ -4,10 +4,12 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.CommonInputViewBase = void 0;
 const puerts_1 = require("puerts"),
     UE = require("ue"),
+    Info_1 = require("../../../../../Core/Common/Info"),
     Log_1 = require("../../../../../Core/Common/Log"),
     CommonDefine_1 = require("../../../../../Core/Define/CommonDefine"),
     MultiTextLang_1 = require("../../../../../Core/Define/ConfigQuery/MultiTextLang"),
     Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
+    TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem"),
     StringUtils_1 = require("../../../../../Core/Utils/StringUtils"),
     Platform_1 = require("../../../../../Launcher/Platform/Platform"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
@@ -18,8 +20,7 @@ const puerts_1 = require("puerts"),
     ScrollingTipsController_1 = require("../../../ScrollingTips/ScrollingTipsController"),
     LguiUtil_1 = require("../../../Util/LguiUtil"),
     ButtonAndSpriteItem_1 = require("../../Button/ButtonAndSpriteItem"),
-    CommonInputViewDefine_1 = require("../Model/CommonInputViewDefine"),
-    TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem");
+    CommonInputViewDefine_1 = require("../Model/CommonInputViewDefine");
 class CommonInputViewBase extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
         super(...arguments), this.InputData = void 0, this.PAt = void 0, this.j3 = CommonDefine_1.INVALID_VALUE, this.xAt = void 0, this.ConfirmButton = void 0, this.InputText = void 0, this.wAt = void 0, this.BAt = t => {
@@ -143,7 +144,7 @@ class CommonInputViewBase extends UiTickViewBase_1.UiTickViewBase {
         this.JAt(), this.wAt = void 0, this.InputText = void 0, this.ConfirmButton = void 0
     }
     YAt() {
-        var t = !Platform_1.Platform.IsPs5Platform(),
+        var t = !Info_1.Info.IsHomeConsolePlatform(),
             t = (t && (this.wAt = new ButtonAndSpriteItem_1.ButtonAndSpriteItem(this.GetItem(7))), this.GetItem(7).SetUIActive(t && this.InputData.NeedFunctionButton), this.ConfirmButton = this.GetButton(4), this.InputText = this.GetInputText(5), this.InputText.bAllowMultiLine = this.IsAllowMultiLine(), this.InputText.OnTextChange.Bind(this.OnTextChange), this.InputText.SetText(this.InputData.InputText, !0), this.GetText(6).SetText(this.InputData.DefaultText), this.SetClearOrPaste(), this.SetTipsVisible(!1), this.InputData.BottomTipsText),
             t = (void 0 !== t && "" !== t ? (this.SetBottomTipsShowState(!0), this.GetText(8).SetText(t)) : this.SetBottomTipsShowState(!1), this.InputData.BottomTipsColor);
         void 0 !== t && "" !== t && this.GetText(8).SetColor(UE.Color.FromHex(t))

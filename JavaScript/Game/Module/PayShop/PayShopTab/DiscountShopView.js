@@ -9,11 +9,13 @@ const UE = require("ue"),
     PlatformSdkManagerNew_1 = require("../../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
+    TimeUtil_1 = require("../../../Common/TimeUtil"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiTabViewBase_1 = require("../../../Ui/Base/UiTabViewBase"),
     TabComponent_1 = require("../../Common/TabComponent/TabComponent"),
     LogReportDefine_1 = require("../../LogReport/LogReportDefine"),
+    LguiUtil_1 = require("../../Util/LguiUtil"),
     LoopScrollView_1 = require("../../Util/ScrollView/LoopScrollView"),
     PayShopGoods_1 = require("../PayShopData/PayShopGoods"),
     PayShopItem_1 = require("./TabItem/PayShopItem"),
@@ -21,7 +23,7 @@ const UE = require("ue"),
     TIMEGAP = 1e3;
 class DiscountShopView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.TabGroup = void 0, this.PayShopGoodsList = [], this.CurrentSelectTabId = 0, this.LoopScrollView = void 0, this.CurrentShopId = 0, this.CurTabNum = 0, this.TDe = void 0, this.Uhh = !1, this.t3i = (e, t, i) => {
+        super(...arguments), this.TabGroup = void 0, this.PayShopGoodsList = [], this.CurrentSelectTabId = 0, this.LoopScrollView = void 0, this.CurrentShopId = 0, this.CurTabNum = 0, this.TDe = void 0, this.Uhh = !1, this.Ta0 = !1, this.t3i = (e, t, i) => {
             this.CurrentShopId === t && this.CurrentSelectTabId === i && (this.TryRefreshTabs(), this.LoopScrollView.RefreshAllGridProxies())
         }, this.i3i = e => {
             this.RefreshLoopScroll(this.CurrentSelectTabId)
@@ -32,8 +34,11 @@ class DiscountShopView extends UiTabViewBase_1.UiTabViewBase {
         }, this.pqe = e => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:TabView 点击刷新商品", ["ViewName", this.GetViewName()]);
             var t = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabIdList(this.CurrentShopId),
-                t = (this.CurrentSelectTabId = t[e], this.RefreshLoopScroll(this.CurrentSelectTabId), new LogReportDefine_1.OnClickPayShopTabLogEvent);
-            t.i_shop_id = this.CurrentShopId, t.i_tab_id = this.CurrentSelectTabId, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t)
+                t = (this.CurrentSelectTabId = t[e], this.RefreshLoopScroll(this.CurrentSelectTabId), this.B5t(), new LogReportDefine_1.OnClickPayShopTabLogEvent);
+            t.i_shop_id = this.CurrentShopId, t.i_tab_id = this.CurrentSelectTabId, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t), this.NNp()
+        }, this.NNp = () => {
+            var e = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabDataByPayShopIdAndTabId(this.CurrentShopId, this.CurrentSelectTabId);
+            e && 0 < (e = e.MoneyList).length && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TryRefreshRootShopMoney, e)
         }, this.CheckIfNeedShowPlayStationStoreIcon = () => {
             if (this.Uhh) {
                 let e = !1;
@@ -53,7 +58,8 @@ class DiscountShopView extends UiTabViewBase_1.UiTabViewBase {
             [5, UE.UIText],
             [6, UE.UIItem],
             [8, UE.UIItem],
-            [9, UE.UIText]
+            [9, UE.UIText],
+            [10, UE.UIText]
         ]
     }
     AddEventListener() {
@@ -69,6 +75,23 @@ class DiscountShopView extends UiTabViewBase_1.UiTabViewBase {
     }
     GetScrollItem() {
         return this.GetItem(0)
+    }
+    Ra0() {
+        if (this.Ta0) {
+            let e = !1;
+            var t = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabIdList(this.CurrentShopId);
+            (e = t.length !== this.CurTabNum ? !0 : e) && (this.Ta0 = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshPayShop, this.CurrentShopId, !0))
+        }
+    }
+    B5t() {
+        var t = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabDataByPayShopIdAndTabId(this.CurrentShopId, this.CurrentSelectTabId);
+        if (4 === this.CurrentShopId && t && 0 < t.BeginTime && 0 < t.EndTime) {
+            let e = t.EndTime - TimeUtil_1.TimeUtil.GetServerTime();
+            e <= 0 && (e = 0);
+            t = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat9(e);
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "ExchangeEntryLeftTimeText", t.CountDownText)
+        } else LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "ExchangeEntryTipsText");
+        this.GetText(10).SetUIActive(4 === this.CurrentShopId)
     }
     RefreshLoopScroll(e) {
         this.PayShopGoodsList = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(this.CurrentShopId, e), this.LoopScrollView.ReloadProxyData(this.GetProxyData, this.PayShopGoodsList.length, !1), this.GetLoopScrollViewComponent(1).RootUIComp.SetUIActive(0 < this.PayShopGoodsList.length), this.GetItem(8).SetUIActive(this.PayShopGoodsList.length <= 0), this.CheckIfNeedShowPlayStationStoreIcon()
@@ -93,7 +116,9 @@ class DiscountShopView extends UiTabViewBase_1.UiTabViewBase {
         void 0 !== this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe), this.TDe = void 0)
     }
     o3i() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DiscountShopTimerRefresh)
+        var e, t, i = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabIdList(this.CurrentShopId);
+        for ([e, t] of this.TabGroup.GetTabItemMap()) t.RefreshCountDown(this.CurrentShopId, i[e]);
+        this.B5t(), this.Ra0(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DiscountShopTimerRefresh)
     }
     TryRefreshTabs() {
         var e = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabIdList(this.CurrentShopId);
@@ -108,7 +133,7 @@ class DiscountShopView extends UiTabViewBase_1.UiTabViewBase {
             var e, t;
             for ([e, t] of this.TabGroup.GetTabItemMap()) t.UpdateView(this.CurrentShopId, s[e]), t.BindRedDot("PayShopTab", s[e]);
             this.TabGroup.SelectToggleByIndex(i, !0)
-        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:TabView 选择页签", ["ViewName", this.GetViewName()])
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:TabView 选择页签", ["ViewName", this.GetViewName()]), this.Ta0 = !0
     }
     RefreshView(e) {
         "number" != typeof e && (this.TryRefreshTabs(), this.RefreshLoopScroll(this.CurrentSelectTabId))

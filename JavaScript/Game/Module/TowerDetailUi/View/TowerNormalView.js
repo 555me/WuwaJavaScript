@@ -86,7 +86,18 @@ class TowerNormalView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTowerRewardReceived, this.ZDo)
     }
     OnStart() {
-        ModelManager_1.ModelManager.TowerModel.CheckInTower() && TowerController_1.TowerController.ClearAllHatredInTower(), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.HDo = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.sGe, this.GetItem(19).GetOwner()), this.Ncl = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.sGe, this.GetItem(17).GetOwner()), this.jDo = ModelManager_1.ModelManager.TowerModel.GetDifficultyIsClear(TowerData_1.LOW_RISK_DIFFICULTY), this.dRo = ModelManager_1.ModelManager.TowerModel.GetDifficultyIsClear(TowerData_1.HIGH_RISK_DIFFICULTY), this.Fcl = ModelManager_1.ModelManager.TowerModel.GetDifficultyIsClear(TowerData_1.VARIATION_RISK_DIFFICULTY), this.jDo && !this.Fcl ? (this.XDo(TowerData_1.HIGH_RISK_DIFFICULTY), this.zji = this.GetExtendToggle(5)) : this.Fcl || this.jDo ? (this.XDo(TowerData_1.OVERLOCK_RISK_DIFFICULTY), this.zji = this.GetExtendToggle(18)) : (this.XDo(TowerData_1.LOW_RISK_DIFFICULTY), this.zji = this.GetExtendToggle(4)), this.zji.SetToggleState(1), this.GetItem(7).SetUIActive(this.jDo), this.GetItem(8).SetUIActive(ModelManager_1.ModelManager.TowerModel.GetDifficultyIsClear(TowerData_1.HIGH_RISK_DIFFICULTY)), this.GetItem(20).SetUIActive(ModelManager_1.ModelManager.TowerModel.GetDifficultyIsClear(TowerData_1.OVERLOCK_RISK_DIFFICULTY)), this.gLt = new TowerTitleItem_1.TowerTitleItem(this.GetItem(0), () => {
+        var e = this.OpenParam;
+        if (ModelManager_1.ModelManager.TowerModel.CheckInTower() && TowerController_1.TowerController.ClearAllHatredInTower(), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.HDo = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.sGe, this.GetItem(19).GetOwner()), this.Ncl = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.sGe, this.GetItem(17).GetOwner()), this.jDo = ModelManager_1.ModelManager.TowerModel.GetDifficultyIsClear(TowerData_1.LOW_RISK_DIFFICULTY), this.dRo = ModelManager_1.ModelManager.TowerModel.GetDifficultyIsClear(TowerData_1.HIGH_RISK_DIFFICULTY), this.Fcl = ModelManager_1.ModelManager.TowerModel.GetDifficultyIsClear(TowerData_1.VARIATION_RISK_DIFFICULTY), e) switch (this.XDo(e), e) {
+            case TowerData_1.LOW_RISK_DIFFICULTY:
+                this.zji = this.GetExtendToggle(4);
+                break;
+            case TowerData_1.HIGH_RISK_DIFFICULTY:
+                this.zji = this.GetExtendToggle(5);
+                break;
+            case TowerData_1.OVERLOCK_RISK_DIFFICULTY:
+                this.zji = this.GetExtendToggle(18)
+        } else this.jDo && !this.Fcl ? (this.XDo(TowerData_1.HIGH_RISK_DIFFICULTY), this.zji = this.GetExtendToggle(5)) : this.Fcl || this.jDo ? (this.XDo(TowerData_1.OVERLOCK_RISK_DIFFICULTY), this.zji = this.GetExtendToggle(18)) : (this.XDo(TowerData_1.LOW_RISK_DIFFICULTY), this.zji = this.GetExtendToggle(4));
+        this.zji?.SetToggleState(1), this.GetItem(7).SetUIActive(this.jDo), this.GetItem(8).SetUIActive(ModelManager_1.ModelManager.TowerModel.GetDifficultyIsClear(TowerData_1.HIGH_RISK_DIFFICULTY)), this.GetItem(20).SetUIActive(ModelManager_1.ModelManager.TowerModel.GetDifficultyIsClear(TowerData_1.OVERLOCK_RISK_DIFFICULTY)), this.gLt = new TowerTitleItem_1.TowerTitleItem(this.GetItem(0), () => {
             var e;
             ModelManager_1.ModelManager.TowerModel.CheckInTower() ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(137)).FunctionMap.set(2, () => {
                 TowerController_1.TowerController.LeaveTower()

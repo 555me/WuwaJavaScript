@@ -3,28 +3,26 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.FloroRanchSkillView = void 0;
 const UE = require("ue"),
+    EventDefine_1 = require("../../../Common/Event/EventDefine"),
+    EventSystem_1 = require("../../../Common/Event/EventSystem"),
     LocalStorage_1 = require("../../../Common/LocalStorage"),
-    LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
-    UiManager_1 = require("../../../Ui/UiManager"),
     GenericLayout_1 = require("../../Util/Layout/GenericLayout"),
+    FloroRanchDefine_1 = require("../FloroRanchDefine"),
     FloroRanchSkillCardItem_1 = require("./Item/FloroRanchSkillCardItem");
 class FloroRanchSkillView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.iIu = 0, this.jlo = void 0, this.gke = e => this.iIu !== e, this.GZt = e => {
+        super(...arguments), this.iIu = 0, this.ewp = 0, this.g2p = !1, this.jlo = void 0, this.gke = e => this.iIu !== e, this.GZt = e => {
             this.iIu = e, this.jlo.SelectGridProxyByKey(e)
         }, this.rIu = () => {
             var e = new FloroRanchSkillCardItem_1.FloroRanchSkillCardItem;
-            return e.OnCanExecuteChangeFunc = this.gke, e.OnToggleCallBack = this.GZt, e.CanSelect = this.OpenParam, e
+            return e.OnCanExecuteChangeFunc = this.gke, e.OnToggleCallBack = this.GZt, e.CanSelect = this.g2p, e.ActivityDataType = this.ewp, e
         }, this.tWt = () => {
-            LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchSkillId, this.iIu), ModelManager_1.ModelManager.FloroRanchModel.GetActivityData().SaveSkillRedDot();
-            var e = UiManager_1.UiManager.GetViewByName("FloroRanchDungeonSelectView");
-            e?.IsShowOrShowing && e.RefreshSkillItem(this.iIu), this.CloseMe()
+            var e = ModelManager_1.ModelManager.FloroRanchModel.GetSkillStorageKeyByActivityType(this.ewp);
+            LocalStorage_1.LocalStorage.SetPlayer(e, this.iIu), ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.ewp).SaveSkillRedDot(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FloroRanchSkillChange, this.ewp, this.iIu), this.CloseMe()
         }, this.AMo = () => {
-            ModelManager_1.ModelManager.FloroRanchModel.GetActivityData().SaveSkillRedDot();
-            var e = UiManager_1.UiManager.GetViewByName("FloroRanchDungeonSelectView");
-            e?.IsShowOrShowing && e.RefreshSkillItemRedDot(), this.CloseMe()
+            ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.ewp).SaveSkillRedDot(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FloroRanchSkillRedDotRefresh, this.ewp), this.CloseMe()
         }
     }
     OnRegisterComponent() {
@@ -41,11 +39,25 @@ class FloroRanchSkillView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.GetButton(6)?.RootUIComp.SetUIActive(this.OpenParam), this.GetSpine(2)?.SetAnimation(0, "idle", !0), this.jlo = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.rIu);
-        var e = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData().GetFloroRanchSkillDataList(),
-            e = (await this.jlo.RefreshByDataAsync(e, !0), LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchSkillId)),
-            e = (e && (this.iIu = e, this.jlo.SelectGridProxyByKey(e)), this.OpenParam);
-        this.GetItem(8)?.SetUIActive(!e)
+        this.f2p(), this.GetButton(6)?.RootUIComp.SetUIActive(this.g2p);
+        var e = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender(),
+            t = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.ewp),
+            i = t.GetFloroRanchParamConfig(),
+            s = i.Spine,
+            i = i.SpineSkeletonData,
+            e = 0 <= e && e < s.length && e < i.length ? e : 0,
+            s = s[e],
+            i = i[e],
+            e = (await this.SetSpineAssetByPath(s, i, this.GetSpine(2)), 1 === t.ActivityDataType),
+            s = FloroRanchDefine_1.FLORO_RANCH_OTHER_VIEW_SPINE_SCALE * (e ? FloroRanchDefine_1.FLORO_RANCH_WEEKLY_SPINE_SCALE_FACTOR : 1),
+            i = (this.GetSpine(2).GetOwner().GetComponentByClass(UE.UIItem.StaticClass()).SetRelativeScale3D(new UE.Vector(s, s, s)), this.GetSpine(2)?.SetAnimation(0, "idle", !0), this.jlo = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.rIu), ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchSkillDataList()),
+            t = (await this.jlo.RefreshByDataAsync(i, !0), ModelManager_1.ModelManager.FloroRanchModel.GetSkillStorageKeyByActivityType(this.ewp)),
+            e = LocalStorage_1.LocalStorage.GetPlayer(t, 0);
+        e && (this.iIu = e, this.jlo.SelectGridProxyByKey(e)), this.GetItem(8)?.SetUIActive(!this.g2p)
+    }
+    f2p() {
+        var e;
+        "boolean" == typeof this.OpenParam ? (this.g2p = this.OpenParam, this.ewp = 0) : (e = this.OpenParam, this.g2p = e?.CanSelect ?? !1, this.ewp = e?.ActivityDataType ?? 0)
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
         return !(e.length <= 0) && "SkillCard" === e[0] && !(e.length < 2) && (e = parseInt(e[1]), e = this.jlo?.GetItemByIndex(e)) ? [e, e] : void 0

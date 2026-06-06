@@ -210,7 +210,7 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
     static obo(t) {
         if (t.DefaultListener) {
             let i = t.DefaultListener;
-            if (i.IsIgnoreScrollOrLayoutCheckInSwitchGroup()) return this.nrC(t);
+            if (i.IsIgnoreScrollOrLayoutCheckInSwitchGroup()) return this.foC(t);
             var a;
             if (!(i = i.GetNavigationGroup()?.SuitableListenerByNoDynamic && (a = this.FindSuitableListenerWithoutLayout(t)) ? a : i).IsScrollOrLayoutActor() && i.IsCanFocus()) return i
         }
@@ -222,7 +222,7 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
             t = this.nbo(i, t);
             if (t) return t
         }
-        return this.nrC(i)
+        return this.foC(i)
     }
     static sFf(a, i) {
         let e = void 0;
@@ -238,7 +238,7 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
         }
         return e
     }
-    static srC(i, t) {
+    static goC(i, t) {
         let a = void 0;
         var e = t.GetScrollOrLayoutActor(),
             n = i.MultiTemplateScrollSortListenerList;
@@ -249,9 +249,9 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
         return a
     }
     static rbo(i, t) {
-        return t.HasDynamicScrollView() ? UiNavigationNewController.sFf(i, t) : t.HasMultiTemplateScrollView() ? UiNavigationNewController.srC(i, t) : t.IsInScrollOrLayoutCanFocus() ? t : void 0
+        return t.HasDynamicScrollView() ? UiNavigationNewController.sFf(i, t) : t.HasMultiTemplateScrollView() ? UiNavigationNewController.goC(i, t) : t.IsInScrollOrLayoutCanFocus() ? t : void 0
     }
-    static nrC(a) {
+    static foC(a) {
         let e = void 0;
         for (let i = 0, t = a.ListenerList.length; i < t; ++i) {
             var n = a.ListenerList[i],
@@ -360,7 +360,7 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase {
         a ? this.zBo(a, !1, t, this.DefaultPivot) : (a = this.GetCurrentNavigationFocusListener()) && ((a = a.GetChildListenerByTag(i)) ? this.zBo(a, !1, t, this.DefaultPivot) : Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "[SimulationPointUpInside]查找不到对应的热键按钮", ["Tag", i]))
     }
     static zBo(i, t, a, e) {
-        if (this.yMd()) return !1;
+        if (t && this.yMd()) return !1;
         var n = LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystemActor;
         if (!n) return !1;
         if (t) {

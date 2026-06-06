@@ -28,6 +28,24 @@ class RoleDevCulProjectConfig {
     get OverflowExperience() {
         return this.overflowexperience()
     }
+    get WeaponQualityThreshold() {
+        return this.weaponqualitythreshold()
+    }
+    get PhantomNumThreshold() {
+        return this.phantomnumthreshold()
+    }
+    get PhantomQualityThreshold() {
+        return this.phantomqualitythreshold()
+    }
+    get PhantomLevelThreshold() {
+        return this.phantomlevelthreshold()
+    }
+    get PhantomSpecialGroupList() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.phantomspecialgrouplistLength(), this.phantomspecialgrouplist, this)
+    }
+    get PopTipsTime() {
+        return this.poptipstime()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -94,6 +112,41 @@ class RoleDevCulProjectConfig {
     }
     overflowexperience() {
         var t = this.J7.__offset(this.z7, 16);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    weaponqualitythreshold() {
+        var t = this.J7.__offset(this.z7, 18);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    phantomnumthreshold() {
+        var t = this.J7.__offset(this.z7, 20);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    phantomqualitythreshold() {
+        var t = this.J7.__offset(this.z7, 22);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    phantomlevelthreshold() {
+        var t = this.J7.__offset(this.z7, 24);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    GetPhantomspecialgrouplistAt(t) {
+        return this.phantomspecialgrouplist(t)
+    }
+    phantomspecialgrouplist(t) {
+        var i = this.J7.__offset(this.z7, 26);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+    }
+    phantomspecialgrouplistLength() {
+        var t = this.J7.__offset(this.z7, 26);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    phantomspecialgrouplistArray() {
+        var t = this.J7.__offset(this.z7, 26);
+        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+    }
+    poptipstime() {
+        var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

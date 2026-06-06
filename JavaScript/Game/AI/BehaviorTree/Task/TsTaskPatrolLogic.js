@@ -109,7 +109,7 @@ class TsTaskPatrolLogic extends TsTaskAbortImmediatelyBase_1.default {
         this.PatrolLogic?.PatrolPoint && this.PatrolLogic.PatrolPoint.Point && (this.CacheVector.FromUeVector(this.PatrolLogic.PatrolPoint.Point), this.CacheVector.SubtractionEqual(this.ActorComp.ActorLocationProxy), this.CacheVector.Z = 0, this.CacheVector.Normalize(), this.CacheVector.MultiplyEqual(this.TsCheckObstacleLength), this.CacheVector.AdditionEqual(this.ActorComp.ActorLocationProxy), t = this.SetTraceElement(this.ActorComp.ActorLocationProxy, this.CacheVector), i = this.TraceElement.HitResult, t) && i.bBlockingHit ? (this.IsAvoidObstacles || this.StopMove(), this.IsAvoidObstacles = !0) : this.IsAvoidObstacles = !1
     }
     StopMove() {
-        this.AnimComp && this.AnimComp.StopModelBuffer(), this.MoveComp && (this.MoveComp.Speed = 0, this.MoveComp.HasMoveInput = !1, this.MoveComp.IsSpecialMove = !1, this.MoveComp.StopMove(!0)), this.ActorComp && this.ActorComp.ClearInput()
+        this.AnimComp && this.AnimComp.StopModelBuffer(), this.MoveComp && (this.MoveComp.Speed = 0, this.MoveComp.HasMoveInput = !1, this.MoveComp.IsSpecialMove = !1, this.MoveComp.StopMove(!0, "TsTaskPatrolLogic.OnClear")), this.ActorComp && this.ActorComp.ClearInput()
     }
     PatrolFinish() {
         this.ForceExit = !0, this.StopMove(), this.CallOutside(), this.PatrolLogic?.PatrolFinish()

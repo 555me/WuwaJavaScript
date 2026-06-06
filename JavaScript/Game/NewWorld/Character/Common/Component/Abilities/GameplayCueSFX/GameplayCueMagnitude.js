@@ -36,11 +36,12 @@ class GameplayCueMagnitude extends GameplayCueBase_1.GameplayCueBase {
     UseMagnitude() {
         return 0 !== this.CueConfig.Magni && !this.IsInstant
     }
-    HasMagnitudeComponent() {
+    SyncMagnitude(t) {}
+    sbp() {
         return !!(this.$te && this.m1t && this.Xte)
     }
     oYo() {
-        if (!this.UseMagnitude() || !this.HasMagnitudeComponent()) return !1;
+        if (!this.UseMagnitude() || !this.sbp()) return !1;
         let t = 0;
         switch (this.CueConfig.Magni) {
             case 1:
@@ -112,7 +113,6 @@ class GameplayCueMagnitude extends GameplayCueBase_1.GameplayCueBase {
     iqi() {
         this.$te = this.EntityHandle.Entity.GetComponent(185), this.m1t = this.EntityHandle.Entity.GetComponent(225), this.Xte = this.EntityHandle.Entity.GetComponent(220)
     }
-    SyncMagnitude(t) {}
 }
 exports.GameplayCueMagnitude = GameplayCueMagnitude;
 //# sourceMappingURL=GameplayCueMagnitude.js.map

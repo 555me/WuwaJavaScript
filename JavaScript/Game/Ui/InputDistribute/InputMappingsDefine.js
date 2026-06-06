@@ -228,7 +228,8 @@ Object.defineProperty(exports, "__esModule", {
     TrapDefenseZoom: "TrapDefenseZoom",
     MotorMoveForward: "MotorMoveForward",
     MotorMoveRight: "MotorMoveRight",
-    MotorSoarMoveForward: "MotorSoarMoveForward"
+    MotorSoarMoveForward: "MotorSoarMoveForward",
+    UiLookInOut: "UiLookInOut"
 }, exports.touchIdMappings = {
     Touch1: 0,
     Touch2: 1,

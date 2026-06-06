@@ -1,11 +1,11 @@
 "use strict";
 var CharacterUnifiedStateComponent_1, __decorate = this && this.__decorate || function(t, e, i, a) {
     var s, r = arguments.length,
-        n = r < 3 ? e : null === a ? a = Object.getOwnPropertyDescriptor(e, i) : a;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, e, i, a);
+        h = r < 3 ? e : null === a ? a = Object.getOwnPropertyDescriptor(e, i) : a;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(t, e, i, a);
     else
-        for (var h = t.length - 1; 0 <= h; h--)(s = t[h]) && (n = (r < 3 ? s(n) : 3 < r ? s(e, i, n) : s(e, i)) || n);
-    return 3 < r && n && Object.defineProperty(e, i, n), n
+        for (var n = t.length - 1; 0 <= n; n--)(s = t[n]) && (h = (r < 3 ? s(h) : 3 < r ? s(e, i, h) : s(e, i)) || h);
+    return 3 < r && h && Object.defineProperty(e, i, h), h
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
@@ -29,7 +29,7 @@ const cpp_1 = require("cpp"),
     CustomMovementDefine_1 = require("../Move/CustomMovementDefine"),
     CharacterUnifiedStateTypes_1 = require("./CharacterUnifiedStateTypes"),
     GameplayCueController_1 = require("./GameplayCueSFX/Controller/GameplayCueController"),
-    notInheritMoveStateSet = (exports.outGameRoleTags = [1963731483, -208062360], new Set([CharacterUnifiedStateTypes_1.ECharMoveState.Flying, CharacterUnifiedStateTypes_1.ECharMoveState.Roll, CharacterUnifiedStateTypes_1.ECharMoveState.WalkOnAir]));
+    notInheritMoveStateSet = (exports.outGameRoleTags = [1963731483, -208062360], new Set([CharacterUnifiedStateTypes_1.ECharMoveState.Flying, CharacterUnifiedStateTypes_1.ECharMoveState.Roll, CharacterUnifiedStateTypes_1.ECharMoveState.WalkOnAir, CharacterUnifiedStateTypes_1.ECharMoveState.Glide]));
 let CharacterUnifiedStateComponent = CharacterUnifiedStateComponent_1 = class CharacterUnifiedStateComponent extends BaseUnifiedStateComponent_1.BaseUnifiedStateComponent {
     constructor() {
         super(...arguments), this.bkr = void 0, this.qkr = void 0, this.ActorComponent = void 0, this.Gkr = void 0, this.KHg = void 0, this.o4o = void 0, this.rFd = !1, this.Si_ = void 0, this.Nkr = (t, e) => {
@@ -121,7 +121,7 @@ let CharacterUnifiedStateComponent = CharacterUnifiedStateComponent_1 = class Ch
                             this.SetPositionState(CharacterUnifiedStateTypes_1.ECharPositionState.Air)
                     }
             }
-        }, this.CachedPositionState = CharacterUnifiedStateTypes_1.ECharPositionState.Ground, this.CachedMoveState = CharacterUnifiedStateTypes_1.ECharMoveState.Stand, this.CachedDirectionState = CharacterUnifiedStateTypes_1.ECharDirectionState.FaceDirection, this.Fkr = (t, e) => {
+        }, this.CachedPositionState = CharacterUnifiedStateTypes_1.ECharPositionState.Ground, this.CachedMoveState = CharacterUnifiedStateTypes_1.ECharMoveState.Stand, this.CachedDirectionState = CharacterUnifiedStateTypes_1.ECharDirectionState.FaceDirection, this.CurrentAimType = 5, this.Fkr = (t, e) => {
             t === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection && (this.TagComponent.RemoveTag(525585922), this.TagComponent.RemoveTag(-217225976))
         }, this.CachedPositionSubState = CharacterUnifiedStateTypes_1.ECharPositionSubState.None, this.InFightCueHandle = GameplayCueController_1.INVALID_CUE_HANDLE, this.oWe = new Set, this.OnAggroChanged = (t, e) => {
             var i = e.CharActorComp.Entity.Id,
@@ -188,23 +188,10 @@ let CharacterUnifiedStateComponent = CharacterUnifiedStateComponent_1 = class Ch
         return this.CachedMoveState
     }
     EnterAimStatus(t) {
-        switch (this.TagComponent.AddTag(1118638468), this.TagComponent.AddTag(-100527303), t) {
-            case 0:
-                this.TagComponent.AddTag(-1289344370);
-                break;
-            case 1:
-                this.TagComponent.AddTag(1502858015);
-                break;
-            case 2:
-                this.TagComponent.AddTag(1111570152);
-                break;
-            case 3:
-                this.TagComponent.AddTag(-307383857)
-        }
-        this.ActorComponent.UseControllerRotation = !0, this.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection), this.Entity.GetComponent(70)?.OnEnterAimShoot()
+        this.CurrentAimType = t, this.ActorComponent.UseControllerRotation = !0, this.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection), this.Entity.GetComponent(70)?.OnEnterAimShoot()
     }
     ExitAimStatus() {
-        this.TagComponent.RemoveTag(1118638468), this.ActorComponent.UseControllerRotation = !1, this.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection && this.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.FaceDirection), this.Entity.GetComponent(70)?.OnExitAimShoot()
+        this.ActorComponent.UseControllerRotation = !1, this.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection && this.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.FaceDirection), this.Entity.GetComponent(70)?.OnExitAimShoot()
     }
     SetDirectionState(t) {
         var e;
@@ -224,16 +211,34 @@ let CharacterUnifiedStateComponent = CharacterUnifiedStateComponent_1 = class Ch
         this.ClearDirectionTag(t), this.AddDirectionTag(e), this.CachedDirectionState = e
     }
     ClearDirectionTag(t) {
-        t === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection && this.ExitAnimState(), this.TagComponent.RemoveTag(-742468192)
+        t === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection && this.ExitAimState(), this.TagComponent.RemoveTag(-742468192)
     }
     AddDirectionTag(t) {
-        t === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection && this.EnterAnimState(), this.TagComponent.AddTag(CharacterUnifiedStateComponent_1.DirectionEnumToTag.get(t))
+        t === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection && this.EnterAimState(), this.TagComponent.AddTag(CharacterUnifiedStateComponent_1.DirectionEnumToTag.get(t))
     }
-    EnterAnimState() {
-        this.TagComponent.HasTag(-100527303) || this.TagComponent.HasTag(-1761987351) || this.TagComponent.HasTag(-1664105924) || this.TagComponent.AddTag(-1664105924)
+    EnterAimState() {
+        switch (this.TagComponent.AddTag(1118638468), this.CurrentAimType) {
+            case 0:
+                this.TagComponent.AddTag(-1289344370), this.TagComponent.AddTag(-100527303);
+                break;
+            case 1:
+                this.TagComponent.AddTag(1502858015), this.TagComponent.AddTag(-100527303);
+                break;
+            case 2:
+                this.TagComponent.AddTag(1111570152), this.TagComponent.AddTag(-100527303);
+                break;
+            case 3:
+                this.TagComponent.AddTag(-307383857), this.TagComponent.AddTag(-100527303);
+                break;
+            case 4:
+                this.TagComponent.AddTag(-884504590);
+                break;
+            default:
+                this.TagComponent.AddTag(-1664105924)
+        }
     }
-    ExitAnimState() {
-        this.TagComponent.RemoveTag(-1664105924), this.TagComponent.RemoveTag(-100527303), this.TagComponent.RemoveTag(1432398233)
+    ExitAimState() {
+        this.CurrentAimType = 5, this.TagComponent.RemoveTag(1118638468), this.TagComponent.RemoveTag(-1664105924), this.TagComponent.RemoveTag(-100527303), this.TagComponent.RemoveTag(1432398233)
     }
     InitCharState() {
         this.TagComponent.AddTag(CharacterUnifiedStateComponent_1.PositionEnumToTag.get(CharacterUnifiedStateTypes_1.ECharPositionState.Ground)), this.TagComponent.AddTag(CharacterUnifiedStateComponent_1.MoveEnumToTag.get(CharacterUnifiedStateTypes_1.ECharMoveState.Stand)), this.TagComponent.AddTag(CharacterUnifiedStateComponent_1.DirectionEnumToTag.get(CharacterUnifiedStateTypes_1.ECharDirectionState.FaceDirection))
@@ -308,7 +313,7 @@ let CharacterUnifiedStateComponent = CharacterUnifiedStateComponent_1 = class Ch
         return !(e = t ? this.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Walk : this.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Run) || !!this.o4o?.CanWalkPress && (this.MarkWalkOrRun(t) && this.i2r(t), !0)
     }
     MarkWalkOrRun(t, e = !0, i) {
-        return t === this.Okr || this.rFd || this.TagComponent?.HasTag(-1935101187) || (this.rFd = i ?? this.rFd, i = this.Okr, this.Okr = t, !e || this.TagComponent?.HasTag(-1623972019) ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeWalkOrRun, i, t, !1) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeWalkOrRun, i, t, !0)), !1
+        return !1 === i && (this.rFd = !1), t === this.Okr || this.rFd || this.TagComponent?.HasTag(-1935101187) || (this.rFd = i ?? this.rFd, i = this.Okr, this.Okr = t, !e || this.TagComponent?.HasTag(-1623972019) ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeWalkOrRun, i, t, !1) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeWalkOrRun, i, t, !0)), !1
     }
     i2r(t) {
         this.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && (t ? this.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Walk) : this.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Run))

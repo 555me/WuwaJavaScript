@@ -9,7 +9,6 @@ const UE = require("ue"),
     MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang"),
     TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
-    Platform_1 = require("../../../../Launcher/Platform/Platform"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     InputKeyUtils_1 = require("../../../InputSettings/InputKeyUtils"),
@@ -292,7 +291,7 @@ class PcAndGamepadKeySettingPanel extends UiPanelBase_1.UiPanelBase {
         }
     }
     Rka() {
-        var t = Platform_1.Platform.IsPs5Platform(),
+        var t = Info_1.Info.IsPs5Platform() || Info_1.Info.IsXboxPlatform(),
             e = Info_1.Info.IsMobileInputModel() && Info_1.Info.IsInGamepad(),
             e = (this.GetButton(0)?.RootUIComp.SetUIActive(!t && !e), this.GetButton(1)?.RootUIComp.SetUIActive(!t && !e), InputKeyUtils_1.InputKeyUtils.GetLastGamepadEnum()),
             e = Info_1.Info.IsInGamepad() && Info_1.Info.CheckIsBackBoneGamepad(e),
@@ -317,7 +316,7 @@ class PcAndGamepadKeySettingPanel extends UiPanelBase_1.UiPanelBase {
     }
     cGu(t) {
         var e;
-        1 === t ? (this.GetButton(9)?.RootUIComp.SetUIActive(!0), this.GetButton(15)?.RootUIComp.SetUIActive(!1), this.GetButton(16)?.RootUIComp.SetUIActive(!1), this.GetItem(13)?.SetUIActive(!1)) : 2 === t && (t = Platform_1.Platform.IsPs5Platform(), e = InputKeyUtils_1.InputKeyUtils.GetLastGamepadEnum(), e = Info_1.Info.CheckIsBackBoneGamepad(e), t = t || e, this.GetButton(9)?.RootUIComp.SetUIActive(!t), this.GetButton(15)?.RootUIComp.SetUIActive(!t), this.GetButton(16)?.RootUIComp.SetUIActive(t), this.GetItem(13)?.SetUIActive(t))
+        1 === t ? (this.GetButton(9)?.RootUIComp.SetUIActive(!0), this.GetButton(15)?.RootUIComp.SetUIActive(!1), this.GetButton(16)?.RootUIComp.SetUIActive(!1), this.GetItem(13)?.SetUIActive(!1)) : 2 === t && (t = Info_1.Info.IsHomeConsolePlatform(), e = InputKeyUtils_1.InputKeyUtils.GetLastGamepadEnum(), e = Info_1.Info.CheckIsBackBoneGamepad(e), t = t || e, this.GetButton(9)?.RootUIComp.SetUIActive(!t), this.GetButton(15)?.RootUIComp.SetUIActive(!t), this.GetButton(16)?.RootUIComp.SetUIActive(t), this.GetItem(13)?.SetUIActive(t))
     }
     Wxi(t, e) {
         switch (t) {

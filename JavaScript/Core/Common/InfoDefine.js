@@ -10,7 +10,8 @@ Object.defineProperty(exports, "__esModule", {
     [6, 2],
     [7, 3],
     [8, 4],
-    [9, 8]
+    [9, 8],
+    [10, 5]
 ]), exports.showTypeAndInputControllerMap = {
     [0]: 0,
     1: 2,

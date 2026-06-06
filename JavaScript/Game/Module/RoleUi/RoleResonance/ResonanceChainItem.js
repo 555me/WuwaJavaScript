@@ -37,7 +37,7 @@ class ResonanceChainBaseItem extends UiPanelBase_1.UiPanelBase {
         this.ResonanceId = t, this.RoleId = e, this.IsActivate = i, this.Refresh()
     }
     Refresh() {
-        this.RefreshToggleState(), this.Kbe(), this.HQC(), this.RefreshRedDot()
+        this.RefreshToggleState(), this.Kbe(), this.wtp(), this.RefreshRedDot()
     }
     ShowItem() {
         this.SetUiActive(!0), this.bco()
@@ -61,7 +61,7 @@ class ResonanceChainBaseItem extends UiPanelBase_1.UiPanelBase {
             i = this.GetTexture(4);
         e && !StringUtils_1.StringUtils.IsBlank(e.NodeIcon) && (this.SetTextureByPath(e.NodeIcon, i), this.SetTextureByPath(e.NodeIcon, t)), i.SetUIActive(!this.IsActivate), t.SetUIActive(this.IsActivate)
     }
-    HQC() {
+    wtp() {
         this.GetItem(2)?.SetUIActive(!this.IsActivate), this.GetItem(3)?.SetUIActive(this.IsActivate)
     }
     RefreshMaxActivateItem(e) {

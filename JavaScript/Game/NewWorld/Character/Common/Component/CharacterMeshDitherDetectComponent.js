@@ -107,5 +107,5 @@ let CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent_1 = 
         return super.OnEnd(), this.Z3g(), this.Hte = void 0, !(this.Gce = void 0)
     }
 };
-CharacterMeshDitherDetectComponent.O3g = (t, i) => t.Priority === i.Priority ? -1 : i.Priority - t.Priority, CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(355)], CharacterMeshDitherDetectComponent), exports.CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent;
+CharacterMeshDitherDetectComponent.O3g = (t, i) => t.Priority === i.Priority ? -1 : i.Priority - t.Priority, CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(356)], CharacterMeshDitherDetectComponent), exports.CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent;
 //# sourceMappingURL=CharacterMeshDitherDetectComponent.js.map

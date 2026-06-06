@@ -93,5 +93,5 @@ let BaseCrowdAiComponent = class BaseCrowdAiComponent extends EntityComponent_1.
         t && this.DisableKey ? (this.Enable(this.DisableKey, "BaseCrowdAiComp.OnEnableCrowdAiSystem"), this.DisableKey = void 0) : t || this.DisableKey || (this.DisableKey = this.Disable("BaseCrowdAiComp.OnDisableCrowdAiSystem"))
     }
 };
-BaseCrowdAiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(340)], BaseCrowdAiComponent), exports.BaseCrowdAiComponent = BaseCrowdAiComponent;
+BaseCrowdAiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(341)], BaseCrowdAiComponent), exports.BaseCrowdAiComponent = BaseCrowdAiComponent;
 //# sourceMappingURL=BaseCrowdAiComponent.js.map

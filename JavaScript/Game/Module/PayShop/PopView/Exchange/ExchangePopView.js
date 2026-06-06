@@ -72,7 +72,9 @@ class ExchangePopView extends UiViewBase_1.UiViewBase {
             [13, UE.UIItem],
             [14, UE.UIText],
             [15, UE.UIItem],
-            [16, UE.UIText]
+            [16, UE.UIText],
+            [17, UE.UIItem],
+            [18, UE.UIText]
         ], this.BtnBindInfo = [
             [6, this.bAt],
             [7, this.qAt]
@@ -102,7 +104,7 @@ class ExchangePopView extends UiViewBase_1.UiViewBase {
             GetExchangeTableText: this.KGe,
             ValueChangeFunction: this.QGe
         };
-        this.WGe.Init(t), this.a4i(), this.GetItem(13).SetUIActive(!0)
+        this.WGe.Init(t), this.WGe.SetMaxBtnShowState(this.Goods.GetGoodsData().IsBuyMaxButton), this.a4i(), this.GetItem(13).SetUIActive(!0)
     }
     a4i() {
         this.WGe.GetIfLimit() && (this.WGe.SetAddReduceButtonActive(!0), this.WGe.SetAddReduceButtonInteractive(!1))
@@ -112,7 +114,7 @@ class ExchangePopView extends UiViewBase_1.UiViewBase {
     }
     Og() {
         var t = this.GetItem(2);
-        this.i4i.GetOriginalItem().SetUIParent(t), this.i4i.HideExchangePopViewElement(), this.Goods.GetGoodsData().HasOnceBuyLimit() && this.i4i.SetNeedShowOnceBuyLimit(!0), this.i4i.Refresh(this.Goods, !1, 0), this.SetEndTime(), this.SetInteractionGroup(), this.SetNameAndDescribe(), this.P3i(), this.K3i(), this.h4i()
+        this.i4i.GetOriginalItem().SetUIParent(t), this.i4i.HideExchangePopViewElement(), this.Goods.GetGoodsData().HasOnceBuyLimit() && this.i4i.SetNeedShowOnceBuyLimit(!0), this.i4i.Refresh(this.Goods, !1, 0), this.SetEndTime(), this.SetInteractionGroup(), this.SetNameAndDescribe(), this.P3i(), this.K3i(), this.h4i(), this.nHp()
     }
     async ITt() {
         var t = [this.Goods.GetPriceData().CurrencyId],
@@ -169,6 +171,10 @@ class ExchangePopView extends UiViewBase_1.UiViewBase {
         var t = this.Goods.GetExchangeViewShopTipsText();
         let i = void 0;
         (i = this.o4i ? this.GetText(10) : this.GetText(16)).SetUIActive("" !== t), i.SetText(t), i?.SetColor(UE.Color.FromHex(COLOR))
+    }
+    nHp() {
+        var t = this.Goods.GetGoodsData();
+        t.IsShowHaveNum ? (t = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t.ItemId), this.GetItem(17).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(18), "CurrentHoldText", t)) : this.GetItem(17).SetUIActive(!1)
     }
     RemoveResellTimer() {
         void 0 !== this.ResellTimerId && (TimerSystem_1.RealTimeTimerSystem.Remove(this.ResellTimerId), this.ResellTimerId = void 0)

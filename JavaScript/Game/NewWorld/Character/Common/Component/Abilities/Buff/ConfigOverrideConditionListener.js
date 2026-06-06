@@ -8,24 +8,24 @@ const GameplayTagUtils_1 = require("../../../../../../../Core/Utils/GameplayTagU
     ModelManager_1 = require("../../../../../../Manager/ModelManager");
 class ConfigOverrideConditionListener {
     constructor() {
-        this.ynp = new Map, this.Snp = 0, this.Mnp = new Map, this.Enp = () => {
-            this.Inp()
+        this.wfp = new Map, this.Pfp = 0, this.Afp = new Map, this.Ufp = () => {
+            this.Dfp()
         }
     }
     ResolveOverrideConfigRule(e) {
         if (e?.length)
             for (const t of e)
-                if (this.Tnp(t)) return t
+                if (this.xfp(t)) return t
     }
     GetCurrentConfigId(e) {
-        return this.ynp.get(e)?.CurrentOverrideConfigId
+        return this.wfp.get(e)?.CurrentOverrideConfigId
     }
     AddListener(e, t, i, r) {
         if (e?.length) {
             var n = new Set;
             for (const o of e) n.add(o.ConditionType);
-            for (const a of n) this.Rnp(a);
-            var s = ++this.Snp,
+            for (const a of n) this.Bfp(a);
+            var s = ++this.Pfp,
                 r = {
                     ListenerId: s,
                     ConditionTypes: n,
@@ -33,58 +33,58 @@ class ConfigOverrideConditionListener {
                     ConfigOverrides: [...e],
                     Callback: t
                 };
-            return this.ynp.set(s, r), i && t(), {
+            return this.wfp.set(s, r), i && t(), {
                 ListenerId: r.ListenerId
             }
         }
     }
     RemoveListener(e) {
-        var t = this.ynp.get(e);
+        var t = this.wfp.get(e);
         if (t) {
-            this.ynp.delete(e);
-            for (const i of t.ConditionTypes) this.Lnp(i);
+            this.wfp.delete(e);
+            for (const i of t.ConditionTypes) this.kfp(i);
             return {
                 ListenerId: t.ListenerId
             }
         }
     }
     Clear() {
-        this.ynp.clear();
-        for (var [e, t] of this.Mnp) 0 < t && this.bnp(e);
-        this.Mnp.clear()
+        this.wfp.clear();
+        for (var [e, t] of this.Afp) 0 < t && this.qfp(e);
+        this.Afp.clear()
     }
     ClearObject() {
         return !0
     }
-    Tnp(e) {
-        return 1 === e.ConditionType && !((e = e.ConditionString.split("#")).length < 2) && 1 === Number(e[0]) && (e = e[1], this.wnp(e))
+    xfp(e) {
+        return 1 === e.ConditionType && !((e = e.ConditionString.split("#")).length < 2) && 1 === Number(e[0]) && (e = e[1], this.Gfp(e))
     }
-    wnp(i) {
+    Gfp(i) {
         return (ModelManager_1.ModelManager.SceneTeamModel?.GetTeamEntities() ?? []).some(e => {
             var t, e = e.Entity?.GetComponent(220);
             return !!e && (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(i), e.HasTag(t))
         })
     }
-    Rnp(e) {
-        var t = this.Mnp.get(e) ?? 0;
-        0 === t && this.Pnp(e), this.Mnp.set(e, t + 1)
+    Bfp(e) {
+        var t = this.Afp.get(e) ?? 0;
+        0 === t && this.Ofp(e), this.Afp.set(e, t + 1)
     }
-    Pnp(e) {
-        1 === e && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.Enp)
+    Ofp(e) {
+        1 === e && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam, this.Ufp)
     }
-    Lnp(e) {
-        var t = this.Mnp.get(e) ?? 0;
-        t <= 0 || (this.Mnp.set(e, t = t - 1), 0 == t && this.bnp(e))
+    kfp(e) {
+        var t = this.Afp.get(e) ?? 0;
+        t <= 0 || (this.Afp.set(e, t = t - 1), 0 == t && this.qfp(e))
     }
-    bnp(e) {
-        1 === e && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.Enp)
+    qfp(e) {
+        1 === e && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.Ufp)
     }
-    Inp() {
-        for (var [e, t] of this.ynp) t.ConditionTypes.has(1) && this.Anp([e])
+    Dfp() {
+        for (var [e, t] of this.wfp) t.ConditionTypes.has(1) && this.Ffp([e])
     }
-    Anp(e) {
+    Ffp(e) {
         for (const r of e) {
-            var t, i = this.ynp.get(r);
+            var t, i = this.wfp.get(r);
             i && (t = this.ResolveOverrideConfigRule(i.ConfigOverrides)?.OverrideConfigId) !== i.CurrentOverrideConfigId && (i.CurrentOverrideConfigId = t, i.Callback())
         }
     }

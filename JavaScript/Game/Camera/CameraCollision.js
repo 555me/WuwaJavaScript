@@ -24,7 +24,7 @@ const UE = require("ue"),
     PROFILE_KEY4 = "FightCameraLogicComponent_CheckCollision_Player";
 class CameraCollision {
     constructor() {
-        this.Hh = void 0, this.Tae = void 0, this.Lae = void 0, this.Fse = void 0, this.Hse = void 0, this.jse = void 0, this.Dae = void 0, this.Rae = void 0, this.Tdc = Vector_1.Vector.Create(), this._ae = Vector_1.Vector.Create(), this.uae = Vector_1.Vector.Create(), this.Uae = Vector_1.Vector.Create(), this.Aae = Vector_1.Vector.Create(), this.Pae = Vector_1.Vector.Create(), this.xae = Vector_1.Vector.Create(), this.wae = Vector_1.Vector.Create(), this.Bae = Vector_1.Vector.Create(), this.bae = Vector_1.Vector.Create(), this.Lz = Vector_1.Vector.Create(), this.qae = 0, this.Gae = 0, this.Nae = 0, this.Oae = !1, this.kae = !1, this.IsLeftCollision = !1, this.IsRightCollision = !1, this.IsOpenBlend = !0, this.Zrh = 0, this.CurrentBlendState = 0, this.Fae = 0, this.Vae = 0, this.Hae = 0, this.jae = 0, this.Wae = 0, this._pa = 0, this.t3C = new UniqueLockingHandler_1.UniqueLockingHandler, this.i3C = new UniqueLockingHandler_1.UniqueLockingHandler, this.IsPlayerXRayEnable = !0, this.Kae = new Set, this.Qae = new Map, this.GmCameraCollisionEnable = !0, this.GmNpcDitherEnable = !0
+        this.Hh = void 0, this.Tae = void 0, this.Lae = void 0, this.Fse = void 0, this.Hse = void 0, this.jse = void 0, this.Dae = void 0, this.Rae = void 0, this.Tdc = Vector_1.Vector.Create(), this._ae = Vector_1.Vector.Create(), this.uae = Vector_1.Vector.Create(), this.Uae = Vector_1.Vector.Create(), this.Aae = Vector_1.Vector.Create(), this.Pae = Vector_1.Vector.Create(), this.xae = Vector_1.Vector.Create(), this.wae = Vector_1.Vector.Create(), this.Bae = Vector_1.Vector.Create(), this.bae = Vector_1.Vector.Create(), this.Lz = Vector_1.Vector.Create(), this.qae = 0, this.Gae = 0, this.Nae = 0, this.Oae = !1, this.kae = !1, this.IsLeftCollision = !1, this.IsRightCollision = !1, this.IsOpenBlend = !0, this.Zrh = 0, this.CurrentBlendState = 0, this.Fae = 0, this.Vae = 0, this.Hae = 0, this.jae = 0, this.Wae = 0, this._pa = 0, this.x6C = new UniqueLockingHandler_1.UniqueLockingHandler, this.B6C = new UniqueLockingHandler_1.UniqueLockingHandler, this.IsPlayerXRayEnable = !0, this.Kae = new Set, this.Qae = new Map, this.GmCameraCollisionEnable = !0, this.GmNpcDitherEnable = !0
     }
     Init(t) {
         this.Hh = t
@@ -233,22 +233,22 @@ class CameraCollision {
         return !!t?.IsValid() && (t instanceof TsBaseCharacter_1.default || t instanceof TsBaseVehicle_1.default) && !!ModelManager_1.ModelManager.CharacterModel.GetHandle(t.GetEntityIdNoBlueprint())?.Valid
     }
     LockCameraCollision(t) {
-        this.t3C.Lock(t)
+        this.x6C.Lock(t)
     }
     UnlockCameraCollision(t) {
-        this.t3C.Unlock(t)
+        this.x6C.Unlock(t)
     }
     IsCameraCollisionEnable() {
-        return this.t3C.IsUnlocked()
+        return this.x6C.IsUnlocked()
     }
     LockCameraNpcDither(t) {
-        this.i3C.Lock(t)
+        this.B6C.Lock(t)
     }
     UnlockCameraNpcDither(t) {
-        this.i3C.Unlock(t)
+        this.B6C.Unlock(t)
     }
     IsCameraNpcDitherEnable() {
-        return this.i3C.IsUnlocked()
+        return this.B6C.IsUnlocked()
     }
     GetIsMiddleCollision() {
         return this.Oae

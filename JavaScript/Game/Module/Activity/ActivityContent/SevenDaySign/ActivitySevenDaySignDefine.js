@@ -1,8 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.VersionSignRewardItem = exports.NormalRewardItem = exports.ImportantRewardItem = exports.SignRewardItemBase = void 0;
+}), exports.VersionSignRewardItem = exports.NormalRewardItem = exports.ImportantRewardItem = exports.SignRewardItemBase = exports.openSignActivityRewardPreviewWhenLocked = void 0;
 const UE = require("ue"),
+    ItemMotorPreviewByItemId_1 = require("../../../../../Core/Define/ConfigQuery/ItemMotorPreviewByItemId"),
     Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     StringUtils_1 = require("../../../../../Core/Utils/StringUtils"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
@@ -10,15 +11,24 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
     SmallItemGrid_1 = require("../../../Common/SmallItemGrid/SmallItemGrid"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
+
+function openSignActivityRewardPreviewWhenLocked(e) {
+    if (26 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e)) {
+        var t = ItemMotorPreviewByItemId_1.configItemMotorPreviewByItemId.GetConfig(e);
+        if (t && 0 < t.PreviewId) return void ControllerHolder_1.ControllerHolder.MotorcycleDiyController.OpenMotorGeneralPreviewView(t.PreviewId)
+    }
+    ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e)
+}
+exports.openSignActivityRewardPreviewWhenLocked = openSignActivityRewardPreviewWhenLocked;
 class SignRewardItemBase extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.Index = 0, this.CanGetReward = !1, this.OnClickToGet = void 0, this.OnClickToggle = () => {
             this.OnClickToGet?.(this.Index)
         }
     }
-    RefreshByData(t, e, i) {}
-    GetRewardStateTextId(t) {
-        switch (t) {
+    RefreshByData(e, t, i) {}
+    GetRewardStateTextId(e) {
+        switch (e) {
             case Protocol_1.Aki.Protocol.zps.Z6n:
                 return "NeedSign";
             case Protocol_1.Aki.Protocol.zps.CMs:
@@ -53,26 +63,26 @@ class ImportantRewardItem extends(exports.SignRewardItemBase = SignRewardItemBas
             [5, this.OnClickToggle]
         ]
     }
-    SetDayText(t) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "DayNum", t)
+    SetDayText(e) {
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "DayNum", e)
     }
-    SetStateText(t) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t)
+    SetStateText(e) {
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e)
     }
-    RefreshByData(t, e, i) {
-        this.Index = i, this.SetDayText(i + 1), this.SetStateText(this.GetRewardStateTextId(e));
-        var i = e === Protocol_1.Aki.Protocol.zps.ovs,
-            s = e === Protocol_1.Aki.Protocol.zps.CMs,
+    RefreshByData(e, t, i) {
+        this.Index = i, this.SetDayText(i + 1), this.SetStateText(this.GetRewardStateTextId(t));
+        var i = t === Protocol_1.Aki.Protocol.zps.ovs,
+            s = t === Protocol_1.Aki.Protocol.zps.CMs,
             r = (this.CanGetReward = s, this.GetText(4)),
-            e = (r?.SetChangeColor(e === Protocol_1.Aki.Protocol.zps.Z6n, r.changeColor), this.GetItem(6).SetUIActive(i), this.GetItem(9).SetUIActive(!s && !i), this.GetSprite(7).SetUIActive(s), this.GetSprite(1).SetUIActive(s), ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(s ? "SP_NewSignInBigItemBg_Reward" : "SP_NewSignInBigItemBg_Normal"));
-        this.SetSpriteByPath(e, this.GetSprite(0), !1), this.GetItem(8).SetUIActive(s), StringUtils_1.StringUtils.IsEmpty(this.BigIconPath) || this.SetTextureByPath(this.BigIconPath, this.GetTexture(2))
+            t = (r?.SetChangeColor(t === Protocol_1.Aki.Protocol.zps.Z6n, r.changeColor), this.GetItem(6).SetUIActive(i), this.GetItem(9).SetUIActive(!s && !i), this.GetSprite(7).SetUIActive(s), this.GetSprite(1).SetUIActive(s), ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(s ? "SP_NewSignInBigItemBg_Reward" : "SP_NewSignInBigItemBg_Normal"));
+        this.SetSpriteByPath(t, this.GetSprite(0), !1), this.GetItem(8).SetUIActive(s), StringUtils_1.StringUtils.IsEmpty(this.BigIconPath) || this.SetTextureByPath(this.BigIconPath, this.GetTexture(2))
     }
 }
 exports.ImportantRewardItem = ImportantRewardItem;
 class NormalRewardItem extends SignRewardItemBase {
     constructor() {
         super(...arguments), this.b3e = void 0, this.Mne = 0, this.q3e = () => {
-            this.CanGetReward ? this.OnClickToGet?.(this.Index) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.Mne)
+            this.CanGetReward ? this.OnClickToGet?.(this.Index) : openSignActivityRewardPreviewWhenLocked(this.Mne)
         }
     }
     OnRegisterComponent() {
@@ -96,31 +106,31 @@ class NormalRewardItem extends SignRewardItemBase {
     OnBeforeDestroy() {
         this.b3e && this.AddChild(this.b3e)
     }
-    SetDayText(t) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "DayNum", t)
+    SetDayText(e) {
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "DayNum", e)
     }
-    SetStateText(t) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t)
+    SetStateText(e) {
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e)
     }
-    RefreshByData(t, e, i) {
-        this.Index = i, this.Mne = t.ItemId, this.SetDayText(i + 1), this.SetStateText(this.GetRewardStateTextId(e));
-        var i = e === Protocol_1.Aki.Protocol.zps.ovs,
-            s = e === Protocol_1.Aki.Protocol.zps.CMs,
+    RefreshByData(e, t, i) {
+        this.Index = i, this.Mne = e.ItemId, this.SetDayText(i + 1), this.SetStateText(this.GetRewardStateTextId(t));
+        var i = t === Protocol_1.Aki.Protocol.zps.ovs,
+            s = t === Protocol_1.Aki.Protocol.zps.CMs,
             r = (this.CanGetReward = s, this.GetText(2)),
-            r = (r?.SetChangeColor(e === Protocol_1.Aki.Protocol.zps.Z6n, r.changeColor), this.GetItem(4).SetUIActive(i), this.GetSprite(5).SetUIActive(s), this.GetSprite(6).SetUIActive(s), ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(s ? "SP_NewSignInSmallItemBg_Reward" : "SP_NewSignInSmallItemBg_Normal"));
-        this.SetSpriteByPath(r, this.GetSprite(7), !1), this.GetItem(8).SetUIActive(s), this.cNe(t, e)
+            r = (r?.SetChangeColor(t === Protocol_1.Aki.Protocol.zps.Z6n, r.changeColor), this.GetItem(4).SetUIActive(i), this.GetSprite(5).SetUIActive(s), this.GetSprite(6).SetUIActive(s), ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(s ? "SP_NewSignInSmallItemBg_Reward" : "SP_NewSignInSmallItemBg_Normal"));
+        this.SetSpriteByPath(r, this.GetSprite(7), !1), this.GetItem(8).SetUIActive(s), this.cNe(e, t)
     }
-    cNe(t, e) {
-        var i = t.Count,
+    cNe(e, t) {
+        var i = e.Count,
             s = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(this.Mne),
-            r = e === Protocol_1.Aki.Protocol.zps.CMs,
-            o = e === Protocol_1.Aki.Protocol.zps.Z6n,
-            a = e === Protocol_1.Aki.Protocol.zps.ovs;
+            r = t === Protocol_1.Aki.Protocol.zps.CMs,
+            o = t === Protocol_1.Aki.Protocol.zps.Z6n,
+            a = t === Protocol_1.Aki.Protocol.zps.ovs;
         switch (s) {
             case 1:
                 var h = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.Mne),
                     h = {
-                        Data: t,
+                        Data: e,
                         ElementId: h.ElementId,
                         Type: 2,
                         ItemConfigId: this.Mne,
@@ -134,7 +144,7 @@ class NormalRewardItem extends SignRewardItemBase {
                 break;
             case 3:
                 h = {
-                    Data: t,
+                    Data: e,
                     Type: 3,
                     ItemConfigId: this.Mne,
                     BottomText: i.toString(),
@@ -146,7 +156,7 @@ class NormalRewardItem extends SignRewardItemBase {
                 break;
             default:
                 h = {
-                    Data: t,
+                    Data: e,
                     Type: 4,
                     ItemConfigId: this.Mne,
                     BottomText: i.toString(),
@@ -162,7 +172,7 @@ exports.NormalRewardItem = NormalRewardItem;
 class VersionSignRewardItem extends SignRewardItemBase {
     constructor() {
         super(...arguments), this._Ne = void 0, this.Mne = 0, this.G3e = () => {
-            this.CanGetReward ? this.OnClickToGet?.(this.Index) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.Mne)
+            this.CanGetReward ? this.OnClickToGet?.(this.Index) : openSignActivityRewardPreviewWhenLocked(this.Mne)
         }
     }
     OnRegisterComponent() {
@@ -181,44 +191,44 @@ class VersionSignRewardItem extends SignRewardItemBase {
     OnStart() {
         this._Ne = new SmallItemGrid_1.SmallItemGrid, this._Ne.Initialize(this.GetItem(4).GetOwner()), this._Ne.BindOnCanExecuteChange(() => !1), this._Ne.BindOnExtendToggleClicked(this.G3e)
     }
-    RefreshByData(t, e, i) {
-        this.Index = i, this.Mne = t.ItemId, this.N3e(i + 1);
-        var i = e === Protocol_1.Aki.Protocol.zps.ovs,
-            s = e === Protocol_1.Aki.Protocol.zps.CMs;
-        this.CanGetReward = s, this.O3e(this.GetRewardStateTextId(e)), this.GetItem(1).SetUIActive(s), this.GetItem(2).SetUIActive(i), this.cNe(t, e)
+    RefreshByData(e, t, i) {
+        this.Index = i, this.Mne = e.ItemId, this.N3e(i + 1);
+        var i = t === Protocol_1.Aki.Protocol.zps.ovs,
+            s = t === Protocol_1.Aki.Protocol.zps.CMs;
+        this.CanGetReward = s, this.O3e(this.GetRewardStateTextId(t)), this.GetItem(1).SetUIActive(s), this.GetItem(2).SetUIActive(i), this.cNe(e, t)
     }
-    N3e(t) {
-        this.GetText(5).SetText("0" + t.toString())
+    N3e(e) {
+        this.GetText(5).SetText("0" + e.toString())
     }
-    O3e(t) {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t)
+    O3e(e) {
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e)
     }
-    cNe(t, e) {
-        var i = t.Count,
+    cNe(e, t) {
+        var i = e.Count,
             s = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(this.Mne),
-            r = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(this.Mne)?.QualityId ?? 1,
-            o = e === Protocol_1.Aki.Protocol.zps.CMs,
-            a = e === Protocol_1.Aki.Protocol.zps.Z6n,
-            h = e === Protocol_1.Aki.Protocol.zps.ovs;
+            r = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.Mne)?.QualityId ?? 1,
+            o = t === Protocol_1.Aki.Protocol.zps.CMs,
+            a = t === Protocol_1.Aki.Protocol.zps.Z6n,
+            h = t === Protocol_1.Aki.Protocol.zps.ovs;
         switch (s) {
             case 1:
-                var l = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.Mne),
-                    l = {
-                        Data: t,
-                        ElementId: l.ElementId,
+                var n = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.Mne),
+                    n = {
+                        Data: e,
+                        ElementId: n.ElementId,
                         Type: 2,
                         ItemConfigId: this.Mne,
                         BottomText: i.toString(),
-                        QualityId: l.QualityId,
+                        QualityId: n.QualityId,
                         IsReceivableVisible: o,
                         IsLockVisible: a,
                         IsReceivedVisible: h
                     };
-                this._Ne.Apply(l);
+                this._Ne.Apply(n);
                 break;
             case 3:
-                l = {
-                    Data: t,
+                n = {
+                    Data: e,
                     Type: 3,
                     ItemConfigId: this.Mne,
                     BottomText: i.toString(),
@@ -226,19 +236,20 @@ class VersionSignRewardItem extends SignRewardItemBase {
                     IsLockVisible: a,
                     IsReceivedVisible: h
                 };
-                this._Ne.Apply(l);
+                this._Ne.Apply(n);
                 break;
             default:
-                l = {
-                    Data: t,
+                n = {
+                    Data: e,
                     Type: 4,
                     ItemConfigId: this.Mne,
+                    QualityId: r,
                     BottomText: i.toString(),
                     IsReceivableVisible: o,
                     IsLockVisible: a,
                     IsReceivedVisible: h
                 };
-                this._Ne.Apply(l)
+                this._Ne.Apply(n)
         }
         this.GetItem(6)?.SetUIActive(5 === r)
     }

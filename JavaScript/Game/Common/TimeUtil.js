@@ -102,12 +102,12 @@ class TimeUtil {
     }
     static CalculateDayGapBetweenNow(t, e) {
         var i = Time_1.Time.ServerTimeStamp / TimeUtil.InverseMillisecond,
-            a = new Date,
-            r = new Date(t * TimeUtil.InverseMillisecond),
+            n = new Date,
+            a = new Date(t * TimeUtil.InverseMillisecond),
             i = e ? t - i : i - t,
             t = (i < 0 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Mail", 27, "时间非法"), i / 86400);
-        let n = t;
-        return t < 2 && (n = e ? a.getMonth() < r.getMonth() ? 1 : r.getDate() - a.getDate() : a.getMonth() > r.getMonth() ? 1 : a.getDate() - r.getDate()), parseInt(n.toFixed(0))
+        let m = t;
+        return t < 2 && (m = e ? n.getMonth() < a.getMonth() ? 1 : a.getDate() - n.getDate() : n.getMonth() > a.getMonth() ? 1 : n.getDate() - a.getDate()), parseInt(m.toFixed(0))
     }
     static CalculateDayTimeStampGapBetweenNow(t, e) {
         var i = Time_1.Time.ServerTimeStamp / TimeUtil.InverseMillisecond,
@@ -145,28 +145,28 @@ class TimeUtil {
     static CalculateRemainingTime(e, i = 1) {
         if (!(e <= 0)) {
             let t = 3;
-            for (var a = {
+            for (var n = {
                     TimeValue: 0,
                     RemainingTime: e + TimeUtil.TimeDeviation,
                     TextId: CommonDefine_1.remainTimeTextId[i]
                 }; t >= i;) {
-                var r = TimeUtil.Fde[t](e);
-                if (r) return a.TimeValue = r[0], a.TextId = CommonDefine_1.remainTimeTextId[t], a.RemainingTime = r[1] + TimeUtil.TimeDeviation, a;
+                var a = TimeUtil.Fde[t](e);
+                if (a) return n.TimeValue = a[0], n.TextId = CommonDefine_1.remainTimeTextId[t], n.RemainingTime = a[1] + TimeUtil.TimeDeviation, n;
                 --t
             }
-            return a
+            return n
         }
     }
-    static Vde(t, e, i, a) {
+    static Vde(t, e, i, n) {
         if (t <= 0) return {
             CountDownText: void 0,
             RemainingTime: TimeUtil.TimeDeviation
         };
-        var r = new StringBuilder_1.StringBuilder;
-        let n = t,
-            m = void 0;
+        var a = new StringBuilder_1.StringBuilder;
+        let m = t,
+            r = void 0;
         var o;
-        m = i ?? 3, o = a ?? 1;
+        r = i ?? 3, o = n ?? 1;
         let s = void 0;
         switch (e) {
             case 0:
@@ -178,16 +178,16 @@ class TimeUtil {
             default:
                 s = CommonDefine_1.remainTimeTextId
         }
-        for (; m >= o;) {
-            var T = TimeUtil.Fde[m](n),
-                l = this.Ode.GetTextById(s[m]),
-                u = T ? T[0] : 0,
-                l = StringUtils_1.StringUtils.Format(l, u.toString());
-            n = T ? T[1] : n, r.Append(l), --m
+        for (; r >= o;) {
+            var T = TimeUtil.Fde[r](m),
+                D = this.Ode.GetTextById(s[r]),
+                l = T ? T[0] : 0,
+                D = StringUtils_1.StringUtils.Format(D, l.toString());
+            m = T ? T[1] : m, a.Append(D), --r
         }
         return {
-            CountDownText: r.ToString(),
-            RemainingTime: n + TimeUtil.TimeDeviation
+            CountDownText: a.ToString(),
+            RemainingTime: m + TimeUtil.TimeDeviation
         }
     }
     static GetCountDownData(t, e, i) {
@@ -276,8 +276,20 @@ class TimeUtil {
         return t >= CommonDefine_1.SECOND_PER_DAY ? e = [3, 3] : t >= CommonDefine_1.SECOND_PER_HOUR ? e = [2, 2] : t >= CommonDefine_1.SECOND_PER_MINUTE && (e = [1, 1]), TimeUtil.Vde(t, 1, e[0], e[1])
     }
     static GetRemainTimeDataFormat8(t) {
-        var e, i, a = this.Ode;
-        return t >= CommonDefine_1.SECOND_PER_DAY ? (e = Math.floor(t / CommonDefine_1.SECOND_PER_DAY), i = CommonDefine_1.remainTimeTextIdFormat2[3], i = a.GetTextById(i), StringUtils_1.StringUtils.Format(i, e.toString())) : t >= CommonDefine_1.SECOND_PER_HOUR ? (i = Math.floor(t / CommonDefine_1.SECOND_PER_HOUR), e = CommonDefine_1.remainTimeTextIdFormat2[2], e = a.GetTextById(e), StringUtils_1.StringUtils.Format(e, i.toString())) : (e = Math.max(1, Math.floor(t / CommonDefine_1.SECOND_PER_MINUTE)), i = CommonDefine_1.remainTimeTextIdFormat2[1], t = a.GetTextById(i), StringUtils_1.StringUtils.Format(t, e.toString()))
+        var e, i, n = this.Ode;
+        return t >= CommonDefine_1.SECOND_PER_DAY ? (e = Math.floor(t / CommonDefine_1.SECOND_PER_DAY), i = CommonDefine_1.remainTimeTextIdFormat2[3], i = n.GetTextById(i), StringUtils_1.StringUtils.Format(i, e.toString())) : t >= CommonDefine_1.SECOND_PER_HOUR ? (i = Math.floor(t / CommonDefine_1.SECOND_PER_HOUR), e = CommonDefine_1.remainTimeTextIdFormat2[2], e = n.GetTextById(e), StringUtils_1.StringUtils.Format(e, i.toString())) : (e = Math.max(1, Math.floor(t / CommonDefine_1.SECOND_PER_MINUTE)), i = CommonDefine_1.remainTimeTextIdFormat2[1], t = n.GetTextById(i), StringUtils_1.StringUtils.Format(t, e.toString()))
+    }
+    static GetRemainTimeDataFormat9(t) {
+        if (t < CommonDefine_1.SECOND_PER_MINUTE) return {
+            CountDownText: ConfigManager_1.ConfigManager.TextConfig.GetTextById("NotEnoughOneMinute"),
+            RemainingTime: t
+        };
+        let e = [0, 0];
+        return t > CommonDefine_1.SECOND_PER_DAY ? e = [3, 2] : t > CommonDefine_1.SECOND_PER_HOUR ? e = [2, 1] : t > CommonDefine_1.SECOND_PER_MINUTE && (e = [1, 0]), TimeUtil.Vde(t, 1, e[0], e[1])
+    }
+    static GetCountDownTextFormat10(t) {
+        var e, i;
+        return t >= CommonDefine_1.SECOND_PER_DAY ? (i = Math.floor(t / CommonDefine_1.SECOND_PER_DAY), e = CommonDefine_1.remainTimeTextIdFormat3[3], e = this.Ode.GetTextById(e), StringUtils_1.StringUtils.Format(e, i.toString())) : t >= CommonDefine_1.SECOND_PER_HOUR ? (e = Math.floor(t / CommonDefine_1.SECOND_PER_HOUR), i = CommonDefine_1.remainTimeTextIdFormat3[2], i = this.Ode.GetTextById(i), StringUtils_1.StringUtils.Format(i, e.toString())) : t >= CommonDefine_1.SECOND_PER_MINUTE ? (i = Math.floor(t / CommonDefine_1.SECOND_PER_MINUTE), e = CommonDefine_1.remainTimeTextIdFormat3[1], e = this.Ode.GetTextById(e), StringUtils_1.StringUtils.Format(e, i.toString())) : (e = Math.floor(t < 0 ? 0 : t), i = CommonDefine_1.remainTimeTextIdFormat3[0], t = this.Ode.GetTextById(i), StringUtils_1.StringUtils.Format(t, e.toString()))
     }
 }(exports.TimeUtil = TimeUtil).OneDayHourCount = 24, TimeUtil.Hour = 3600, TimeUtil.Minute = 60, TimeUtil.OneDaySeconds = 86400, TimeUtil.Millisecond = .001, TimeUtil.InverseMillisecond = 1e3, TimeUtil.CrossDayHour = 4, TimeUtil.kde = 0, TimeUtil.TimeDeviation = .1, TimeUtil.Fde = {
     [0]: t => {

@@ -43,8 +43,8 @@ class GachaTagItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     RefreshRedDot() {
         let e = ModelManager_1.ModelManager.GachaModel.CheckNewGachaPoolById(this.GachaId);
-        var t, i;
-        e || 5 === ((t = ModelManager_1.ModelManager.GachaModel.GetGachaInfo(this.GachaId))?.GetFirstValidPool())?.UiType && (t = 0 === t?.UsePoolId, i = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FirstOpenCommonWeaponSelect, !1) ?? !1, e = t && !i), this.GetItem(2)?.SetUIActive(e)
+        var t, i, r;
+        e || (5 === ((t = ModelManager_1.ModelManager.GachaModel.GetGachaInfo(this.GachaId))?.GetFirstValidPool())?.UiType && (i = 0 === t?.UsePoolId, r = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FirstOpenCommonWeaponSelect, !1) ?? !1, e = i && !r), i = t?.GachaAccumulateId, (r = ModelManager_1.ModelManager.GachaAccumulateModel.GetAccumulateData(i ?? 0)) && r.HasClaimable && (e = r.HasClaimable)), this.GetItem(2)?.SetUIActive(e)
     }
     InitData() {
         var e, t;

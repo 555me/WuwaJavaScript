@@ -19,8 +19,7 @@ let FloroRanchRoleSkillDataComponent = class FloroRanchRoleSkillDataComponent ex
         super(...arguments), this.SkillData = void 0, this.CanUseCount = 0, this.CurDayCanUseNum = 0
     }
     RefreshEntityData(e) {
-        var o;
-        e.Y2u ? (o = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(), this.SkillData = o.GetFloroRanchSkillData(e.Y2u.r5n), this.CanUseCount = e.Y2u.K2u, this.CurDayCanUseNum = e.Y2u.X2u) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, this.constructor.name + " RefreshEntityData failed, Proto_SkillData is undefined")
+        e.Y2u ? (this.SkillData = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchSkillData(e.Y2u.r5n), this.CanUseCount = e.Y2u.K2u, this.CurDayCanUseNum = e.Y2u.X2u) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, this.constructor.name + " RefreshEntityData failed, Proto_SkillData is undefined")
     }
     CanUseSkill() {
         return 0 < this.CanUseCount && 0 < this.CurDayCanUseNum

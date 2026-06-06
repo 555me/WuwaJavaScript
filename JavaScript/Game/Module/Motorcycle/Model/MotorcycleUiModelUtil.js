@@ -52,12 +52,12 @@ class MotorcycleUiModelUtil {
             DecorationIds: t.BindDecorations
         }, this.LoadMotorByParam(t, e))
     }
-    static _ip(t) {
+    static y_p(t) {
         var e, i = [0, 0, 0];
         for (const r of t) 0 < r && (e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(r)) && (e = e.PartId, -1 !== (e = MotorcycleDiyDefine_1.MOTORCYCLE_DIY_STICKER_PART.indexOf(e))) && (i[e] = r);
         return i
     }
-    static uip(t) {
+    static S_p(t) {
         var e, i = ModelManager_1.ModelManager.MotorcycleDiyModel.GetDefaultDecorationIdList();
         for (const r of t) 0 < r && (e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(r)) && (e = e.PartId, -1 !== (e = MotorcycleDiyDefine_1.MOTORCYCLE_DIY_DECORATION_PART.indexOf(e))) && (i[e] = r);
         return i
@@ -69,8 +69,8 @@ class MotorcycleUiModelUtil {
                 s = a.CheckGetComponent(1);
             const _ = a.CheckGetComponent(35),
                 d = i.FrameId,
-                g = this._ip(i.StickerIds ?? []);
-            var n = this.uip(i.DecorationIds ?? []);
+                g = this.y_p(i.StickerIds ?? []);
+            var n = this.S_p(i.DecorationIds ?? []);
             if (_.GetFrameId() === d) this.FGg(g), this.BNg(n), r?.(a);
             else {
                 this.ShowMotor(!1);

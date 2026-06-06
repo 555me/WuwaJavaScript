@@ -22,17 +22,17 @@ class FloroRanchCardSelectView extends UiViewBase_1.UiViewBase {
             e ? (this.Kmu = e.vlu, this.OWu(), this.Og(), this.JV1(), ControllerHolder_1.ControllerHolder.UiNavigationNewController.MarkViewHandleRefreshNavigationDirty()) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 71, "刷新抽卡请求，返回数据为空")
         }, this.Y5i = () => {
             var e = new FloroRanchCardItem_1.FloroRanchCardItem;
-            return e.SetToggleCallBack(this.CardToggleClick), e.SetCanToggleExecuteFunction(this.vPu), e
+            return e.SetActivityDataType(ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurrentActivityData()?.ActivityDataType ?? 0), e.SetToggleCallBack(this.CardToggleClick), e.SetCanToggleExecuteFunction(this.vPu), e
         }, this.CardToggleClick = (e, i) => {
             this.kau.GetSelectedGridIndex() !== e && (this.ZX1 = i, this.kau.SelectGridProxy(e), this.GetButton(3)?.SetSelfInteractive(!0))
         }, this.vPu = e => this.kau.GetSelectedGridIndex() !== e, this.ifu = () => {
             var e, i;
-            this.lMd && (this.Kmu.D1u ? ModelManager_1.ModelManager.FloroRanchGamePlayModel.DiamondData.GetAmount() < this.Kmu.N2s[0].m9n ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_MoneyNotEnough") : (e = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData().Id, i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId, this.lMd = !1, FloroRanchController_1.FloroRanchController.FloroRanchPlayRefreshGachaRequest(e, i, this.Kmu.w5n, e => {
+            this.lMd && (this.Kmu.D1u ? ModelManager_1.ModelManager.FloroRanchGamePlayModel.DiamondData.GetAmount() < this.Kmu.N2s[0].m9n ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_MoneyNotEnough") : (e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurrentActivityData().Id, i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId, this.lMd = !1, FloroRanchController_1.FloroRanchController.FloroRanchPlayRefreshGachaRequest(e, i, this.Kmu.w5n, e => {
                 this.equ(e), this.lMd = !0
             })) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "抽卡刷新 allowedRefresh 为 false"))
         }, this.L3e = () => {
             var e, i, t;
-            this.lMd && (e = (t = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData()).Id, i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId, 0 === this.ZX1 ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_ChooseCard") : ModelManager_1.ModelManager.FloroRanchGamePlayModel.OwnCardEntityCount >= t.CardLimitCount ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("PhrolovaFarm_AnimalMax") : ((t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchCardInGameRedDot) ?? new Set).has(this.ZX1) || (t.add(this.ZX1), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchCardInGameRedDot, t)), this.lMd = !1, FloroRanchController_1.FloroRanchController.FloroRanchPlayGachaRequest(e, i, this.ZX1, this.Kmu.w5n, () => {
+            this.lMd && (e = (t = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurrentActivityData()).Id, i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId, 0 === this.ZX1 ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_ChooseCard") : ModelManager_1.ModelManager.FloroRanchGamePlayModel.OwnCardEntityCount >= t.CardLimitCount ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("PhrolovaFarm_AnimalMax") : ((t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchCardInGameRedDot) ?? new Set).has(this.ZX1) || (t.add(this.ZX1), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchCardInGameRedDot, t)), this.lMd = !1, FloroRanchController_1.FloroRanchController.FloroRanchPlayGachaRequest(e, i, this.ZX1, this.Kmu.w5n, () => {
                 this.CloseMe(), this.PNo && this.PNo(), this.lMd = !0
             })))
         }, this.$Ht = () => {

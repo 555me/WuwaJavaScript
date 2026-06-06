@@ -19,6 +19,9 @@ class QuestTag {
     get Text() {
         return this.text()
     }
+    get UseOriginalSize() {
+        return this.useoriginalsize()
+    }
     __init(t, s) {
         return this.z7 = t, this.J7 = s, this
     }
@@ -43,6 +46,10 @@ class QuestTag {
         var s = this.J7.__offset(this.z7, 10),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    useoriginalsize() {
+        var t = this.J7.__offset(this.z7, 12);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
     }
 }
 exports.QuestTag = QuestTag;

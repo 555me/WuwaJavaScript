@@ -364,6 +364,13 @@ Object.defineProperty(exports, "__esModule", {
         Code: "GmEditorSetVar",
         Hide: !0
     },
+    GoToNode: {
+        CnName: "从指定节点启动行为树",
+        GmType: "Other",
+        GmSubType: "Process",
+        ParseType: "Server",
+        Code: "GmGotoBtNode"
+    },
     CustomText: {
         CnName: "自定义指令",
         GmType: "Other",

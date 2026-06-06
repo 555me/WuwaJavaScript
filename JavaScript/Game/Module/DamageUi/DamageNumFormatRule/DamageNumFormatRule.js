@@ -13,10 +13,10 @@ exports.PinballBattleDamageNumFormatRule = PinballBattleDamageNumFormatRule;
 const DAMAGECHECK = 1e5;
 class BossPilingBattleDamageNumFormatRule {
     constructor() {
-        this.uap = -1
+        this.hCp = -1
     }
     FormatNumber(e) {
-        return -1 === this.uap && (this.uap = CommonParamById_1.configCommonParamById.GetIntConfig("BossPilingBattleDamageNumFormatRuleEnable")), 0 !== this.uap && e >= DAMAGECHECK ? (Math.floor(e / DAMAGECHECK * 100) / 100).toString() + "M" : e.toString()
+        return -1 === this.hCp && (this.hCp = CommonParamById_1.configCommonParamById.GetIntConfig("BossPilingBattleDamageNumFormatRuleEnable")), 0 !== this.hCp && e >= DAMAGECHECK ? (Math.floor(e / DAMAGECHECK * 100) / 100).toString() + "M" : e.toString()
     }
 }
 exports.BossPilingBattleDamageNumFormatRule = BossPilingBattleDamageNumFormatRule;

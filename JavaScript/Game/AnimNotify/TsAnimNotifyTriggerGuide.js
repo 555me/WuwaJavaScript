@@ -2,17 +2,19 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 });
-const UE = require("ue"),
+const TsAnimNotifyBase_1 = require("./TsAnimNotifyBase"),
     Log_1 = require("../../Core/Common/Log"),
     GuideFromMontageByEventGroupId_1 = require("../../Core/Define/ConfigQuery/GuideFromMontageByEventGroupId"),
     IAction_1 = require("../../UniverseEditor/Interface/IAction"),
     LevelGeneralContextDefine_1 = require("../LevelGamePlay/LevelGeneralContextDefine"),
     ControllerHolder_1 = require("../Manager/ControllerHolder");
-class TsAnimNotifyTriggerGuide extends UE.KuroAnimNotify {
+class TsAnimNotifyTriggerGuide extends TsAnimNotifyBase_1.default {
     constructor() {
         super(...arguments), this.EventGroupId = 0
     }
-    Constructor() {}
+    Constructor() {
+        super.Constructor()
+    }
     K2_Notify(e, r) {
         var o = this.ParseEventGroupId2GuideGroupId(this.EventGroupId),
             t = [{

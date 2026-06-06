@@ -63,9 +63,9 @@ class CalabashUnlockItemView extends UiTickViewBase_1.UiTickViewBase {
     Og() {
         var e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(this.NMt.MonsterItemId),
             e = (this.OMt = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(e.MonsterId), ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterInfoConfig(this.OMt.MonsterInfoId));
-        this.GMt = ConfigManager_1.ConfigManager.CalabashConfig.MaxTipCd, this.GetText(1).ShowTextNew(e.Name), this._HC(), this.aqe(), this.uHC(), this.UR1(), this.Pqe()
+        this.GMt = ConfigManager_1.ConfigManager.CalabashConfig.MaxTipCd, this.GetText(1).ShowTextNew(e.Name), this.mXC(), this.aqe(), this.gXC(), this.UR1(), this.Pqe()
     }
-    _HC() {
+    mXC() {
         this.sft.RefreshByData(this.NMt.MonsterItemId)
     }
     aqe() {
@@ -76,7 +76,7 @@ class CalabashUnlockItemView extends UiTickViewBase_1.UiTickViewBase {
         var e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemQualityConfig(this.NMt.UnlockQuality);
         this.SetTextureByPath(e.VisionGetTipsBgPath, this.GetTexture(3))
     }
-    uHC() {
+    gXC() {
         var e;
         this.NMt.IsUnlockMonster ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "New_Echo_Unlocked") : (e = 0 === this.NMt.UnlockQuality ? "UnLockNewVisionQuality" : "UnLockNewVisionSkin", LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e))
     }

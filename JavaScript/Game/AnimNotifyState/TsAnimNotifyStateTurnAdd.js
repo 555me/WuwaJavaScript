@@ -12,15 +12,18 @@ class TurningParams {
     constructor(t) {
         this.NeedTurn = !1, this.AddRate = 0, this.TotalTime = 0, this.StartAngle = 0, this.EndAngle = 0, this.PreFrameAngle = 0, this.IsInit = !1, this.IsRootMotionValid = !1, this.TotalTime = t
     }
-    CalcTurningRate(t, e, i) {
-        var r, n = t.Entity.GetComponent(190),
-            n = (this.EndAngle = n.MainAnimInstance.GetMainAnimsCurveValueWithDelta(CharacterNameDefines_1.CharacterNameDefines.ROOT_LOOK, this.TotalTime - e), this.StartAngle = n.MainAnimInstance.GetMainAnimsCurveValueWithDelta(CharacterNameDefines_1.CharacterNameDefines.ROOT_LOOK, 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 6, "TurnAdd 1058338", ["EntityId", t.Entity.Id], ["endAngle", this.EndAngle], ["startTime", e], ["startAngle", this.StartAngle]), this.EndAngle - this.StartAngle);
-        MathUtils_1.MathUtils.IsNearlyZero(n) || (e = MathUtils_1.MathUtils.WrapAngle(GravityUtils_1.GravityUtils.GetAngleOffsetFromCurrentToInput(t)), r = this.IsRootMotionValid ? e - n : e, this.AddRate = r / n, this.NeedTurn = !0, this.PreFrameAngle = this.StartAngle, this.IsInit = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 6, "TurnAdd 1058338", ["EntityId", t.Entity.Id], ["needAddAngle", r], ["Current", t.ActorRotationProxy], ["Input", t.InputRotatorProxy], ["Delta", e]))
+    CalcTurningRate(t, i, e = 0) {
+        var r, s = t.Entity.GetComponent(190),
+            s = (this.EndAngle = s.MainAnimInstance.GetMainAnimsCurveValueWithDelta(CharacterNameDefines_1.CharacterNameDefines.ROOT_LOOK, this.TotalTime - i), this.StartAngle = s.MainAnimInstance.GetMainAnimsCurveValueWithDelta(CharacterNameDefines_1.CharacterNameDefines.ROOT_LOOK, 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 6, "TurnAdd 1058338", ["EntityId", t.Entity.Id], ["endAngle", this.EndAngle], ["startTime", i], ["startAngle", this.StartAngle]), this.EndAngle - this.StartAngle);
+        MathUtils_1.MathUtils.IsNearlyZero(s) || (i = MathUtils_1.MathUtils.WrapAngle(GravityUtils_1.GravityUtils.GetAngleOffsetFromCurrentToInput(t)), r = this.IsRootMotionValid ? i - s : i, this.AddRate = r / s, this.NeedTurn = 0 <= e * r, this.PreFrameAngle = this.StartAngle, this.IsInit = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 6, "TurnAdd 1058338", ["EntityId", t.Entity.Id], ["needAddAngle", r], ["Current", t.ActorRotationProxy], ["Input", t.InputRotatorProxy], ["Delta", i]))
     }
 }
 class TsAnimNotifyStateTurnAdd extends UE.KuroAnimNotifyState {
+    constructor() {
+        super(...arguments), this.AffectType = 0
+    }
     Constructor() {}
-    K2_NotifyBegin(t, e, i) {
+    K2_NotifyBegin(t, i, e) {
         t = t.GetOwner();
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
         var r = t.CharacterActorComponent;
@@ -28,23 +31,23 @@ class TsAnimNotifyStateTurnAdd extends UE.KuroAnimNotifyState {
         if (r.GetSequenceBinding()) return !1;
         if (!r.IsMoveAutonomousProxy) return !1;
         TsAnimNotifyStateTurnAdd.Initialize();
-        i = new TurningParams(i), i.IsRootMotionValid = r.NeedFixBornLocation, TsAnimNotifyStateTurnAdd.CachedMap.set(t, i), t = r.Entity.GetComponent(194);
+        e = new TurningParams(e), e.IsRootMotionValid = r.NeedFixBornLocation, TsAnimNotifyStateTurnAdd.CachedMap.set(t, e), t = r.Entity.GetComponent(194);
         return t && (t.IsTurning = !0), !0
     }
-    K2_NotifyTick(t, e, i) {
-        var r, n, s, a, d, t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !!(r = t.CharacterActorComponent)?.Valid && !(r.GetSequenceBinding() || !r.IsMoveAutonomousProxy || !(s = r.Entity.GetComponent(190))?.Valid || !(n = TsAnimNotifyStateTurnAdd.CachedMap.get(t))) && (n.IsInit ? !!n.NeedTurn && (t = n.AddRate, s = s.MainAnimInstance.GetMainAnimsCurveValueWithDelta(CharacterNameDefines_1.CharacterNameDefines.ROOT_LOOK, 0), a = n.PreFrameAngle, (d = !!r.Entity.GetComponent(245)?.IsOnVehicle) && r.SetForbidSettingLocAndRot(!1, 0), TsAnimNotifyStateTurnAdd.TmpRotator.Yaw = t * (s - a), r.AddActorLocalRotation(TsAnimNotifyStateTurnAdd.TmpRotator, "TsAnimNotifyStateTurnAdd", !1), n.PreFrameAngle = s, d && r.SetForbidSettingLocAndRot(!0, 0), !0) : (n.CalcTurningRate(r, this.CurrentTimeLength, i), n.NeedTurn))
+    K2_NotifyTick(t, i, e) {
+        var r, s, n, a, o, t = t.GetOwner();
+        return t instanceof TsBaseCharacter_1.default && !(!(r = t.CharacterActorComponent)?.Valid || r.GetSequenceBinding() || !r.IsMoveAutonomousProxy || !(s = TsAnimNotifyStateTurnAdd.CachedMap.get(t))) && (s.IsInit ? !!s.NeedTurn && !!(t = r.Entity.GetComponent(190))?.Valid && (n = s.AddRate, t = t.MainAnimInstance.GetMainAnimsCurveValueWithDelta(CharacterNameDefines_1.CharacterNameDefines.ROOT_LOOK, 0), a = s.PreFrameAngle, (o = !!r.Entity.GetComponent(245)?.IsOnVehicle) && r.SetForbidSettingLocAndRot(!1, 0), TsAnimNotifyStateTurnAdd.TmpRotator.Yaw = n * (t - a), r.AddActorLocalRotation(TsAnimNotifyStateTurnAdd.TmpRotator, "TsAnimNotifyStateTurnAdd", !1), s.PreFrameAngle = t, o && r.SetForbidSettingLocAndRot(!0, 0), !0) : (s.CalcTurningRate(r, this.CurrentTimeLength, this.AffectType), s.NeedTurn))
     }
-    K2_NotifyEnd(t, e) {
+    K2_NotifyEnd(t, i) {
         t = t.GetOwner();
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
-        var i = t.CharacterActorComponent;
-        if (!i?.Valid) return !1;
-        if (i.GetSequenceBinding()) return !1;
-        if (!i.IsMoveAutonomousProxy) return !1;
+        var e = t.CharacterActorComponent;
+        if (!e?.Valid) return !1;
+        if (e.GetSequenceBinding()) return !1;
+        if (!e.IsMoveAutonomousProxy) return !1;
         TsAnimNotifyStateTurnAdd.CachedMap?.delete(t);
-        t = i.Entity.GetComponent(194);
-        return t && (t.IsTurning = !1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 6, "TurnAdd End", ["EntityId", i.Entity.Id], ["Current", i.ActorRotationProxy], ["Input", i.InputRotatorProxy]), !0
+        t = e.Entity.GetComponent(194);
+        return t && (t.IsTurning = !1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 6, "TurnAdd End", ["EntityId", e.Entity.Id], ["Current", e.ActorRotationProxy], ["Input", e.InputRotatorProxy]), !0
     }
     GetNotifyName() {
         return "根据RootLook曲线控制角色转向"

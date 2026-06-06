@@ -37,10 +37,10 @@ class ActivityFeiXuePreheatController extends ActivityControllerBase_1.ActivityC
         return !1
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(15957, this.OnFeiXuePreheatInfoUpdateNotify)
+        Net_1.Net.Register(25452, this.OnFeiXuePreheatInfoUpdateNotify)
     }
     OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(15957)
+        Net_1.Net.UnRegister(25452)
     }
     static GetActivityData() {
         var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(ActivityFeiXuePreheatController.ActivityId);
@@ -49,8 +49,8 @@ class ActivityFeiXuePreheatController extends ActivityControllerBase_1.ActivityC
     }
     RequestTaskReward(e, t) {
         var r, i = ActivityFeiXuePreheatController.GetActivityData();
-        i && ((r = new Protocol_1.Aki.Protocol.v8g).w6n = e, e = i.GetClaimableTaskIdList(), r.E8g = e, Net_1.Net.Call(25527, r, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24123) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ActivityFeiXuePreheatController.ActivityId), t?.()))
+        i && ((r = new Protocol_1.Aki.Protocol.v8g).w6n = e, e = i.GetClaimableTaskIdList(), r.E8g = e, Net_1.Net.Call(19682, r, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24434) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ActivityFeiXuePreheatController.ActivityId), t?.()))
         }))
     }
     async OnOpenSubView(e) {

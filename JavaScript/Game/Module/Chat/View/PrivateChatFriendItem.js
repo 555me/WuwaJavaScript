@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.ChatRoomItem = void 0;
 const UE = require("ue"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
-    PlatformSdkManagerNew_1 = require("../../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
+    ConfigManager_1 = require("../../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     PlayerHeadItem_1 = require("../../Common/PlayerHeadItem"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract"),
@@ -28,7 +29,7 @@ class ChatRoomItem extends GridProxyAbstract_1.GridProxyAbstract {
             [5, UE.UISprite],
             [6, UE.UIItem],
             [7, UE.UIItem],
-            [8, UE.UIItem],
+            [8, UE.UITexture],
             [9, UE.UIItem]
         ], this.BtnBindInfo = [
             [0, this.Syt]
@@ -49,15 +50,15 @@ class ChatRoomItem extends GridProxyAbstract_1.GridProxyAbstract {
             this.Eyt = 1, this.fye = this.pSt.PlayerId, this.RefreshIsOnline(t)
         } else t instanceof TeamChatRoom_1.TeamChatRoom ? (this.pSt = void 0, this.Eyt = 2, this.fye = ModelManager_1.ModelManager.PlayerInfoModel.GetId()) : t instanceof WorldTeamChatRoom_1.WorldChatRoom && (this.pSt = void 0, this.Eyt = 3, this.fye = ModelManager_1.ModelManager.PlayerInfoModel.GetId());
         s = t.GetIsShowRedDot();
-        this.GetItem(2)?.SetUIActive(s), this.RefreshPlayerTexture(), this.K7e(), this.RefreshMuteItem(), this.Nxa(), this.sPa(), i ? this.SetToggleState(1) : this.SetToggleState(0)
+        this.GetItem(2)?.SetUIActive(s), this.RefreshPlayerTexture(), this.K7e(), this.RefreshMuteItem(), this.Or0(), this.sPa(), i ? this.SetToggleState(1) : this.SetToggleState(0)
     }
-    Nxa() {
+    Or0() {
         var t;
-        PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedShowThirdPartyId() ? (t = void 0 !== this.pSt && "" !== this.pSt?.GetSdkUserId(), this.GetItem(8)?.SetUIActive(t)) : this.GetItem(8)?.SetUIActive(!1)
+        ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (t = void 0 !== this.pSt && "" !== this.pSt?.GetSdkUserId(), this.GetTexture(8)?.SetUIActive(t), t = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyLogoTexturePath("40"), this.SetTextureByPath(t, this.GetTexture(8))) : this.GetTexture(8)?.SetUIActive(!1)
     }
     sPa() {
         var t;
-        void 0 !== this.Eyt && 1 === this.Eyt && PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedShowThirdPartyId() ? (t = void 0 !== this.pSt && "" !== this.pSt?.GetSdkUserId(), this.GetItem(9)?.SetUIActive(!t)) : this.GetItem(9)?.SetUIActive(!1)
+        void 0 !== this.Eyt && 1 === this.Eyt && ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (t = void 0 !== this.pSt && "" !== this.pSt?.GetSdkUserId(), this.GetItem(9)?.SetUIActive(!t)) : this.GetItem(9)?.SetUIActive(!1)
     }
     OnSelected(t) {
         this.SetToggleState(1), this.GetItem(2)?.SetUIActive(!1)

@@ -53,24 +53,24 @@ class ActivitySpring25Controller extends ActivityControllerBase_1.ActivityContro
     }
     async RequestSpringSignDrawRoleRequest() {
         var e, r = Proto_SpringSignDrawRoleRequest.create(),
-            r = await Net_1.Net.CallAsync(20839, r);
-        return void 0 !== r && (r.Q4n !== Proto_ErrorCode.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 17420), !1) : ((e = ModelManager_1.ModelManager.Spring25Model).SyncSpringSignDrawRoleResponse(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.Spring25InviteDone), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.CurrentActivityId), !0))
+            r = await Net_1.Net.CallAsync(17369, r);
+        return void 0 !== r && (r.Q4n !== Proto_ErrorCode.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 24575), !1) : ((e = ModelManager_1.ModelManager.Spring25Model).SyncSpringSignDrawRoleResponse(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.Spring25InviteDone), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.CurrentActivityId), !0))
     }
     async RequestSpringSignDrawRewardRequest(e) {
         var r = Proto_SpringSignDrawRewardRequest.create(),
-            r = (r.s5n = e, await Net_1.Net.CallAsync(18027, r));
-        void 0 !== r && (r.Q4n !== Proto_ErrorCode.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 22470) : ((r = ModelManager_1.ModelManager.Spring25Model).SyncSpringSignDrawRewardResponse(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.Spring25DrawRewardDone), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, r.CurrentActivityId)))
+            r = (r.s5n = e, await Net_1.Net.CallAsync(16415, r));
+        void 0 !== r && (r.Q4n !== Proto_ErrorCode.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 28803) : ((r = ModelManager_1.ModelManager.Spring25Model).SyncSpringSignDrawRewardResponse(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.Spring25DrawRewardDone), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, r.CurrentActivityId)))
     }
     async J2l() {
         var e = ModelManager_1.ModelManager.Spring25Model,
             r = Proto_SpringSignSkinRewardRequest.create(),
             r = await Net_1.Net.CallAsync(22415, r);
-        void 0 !== r && (r.Q4n !== Proto_ErrorCode.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 26397) : (e.SyncSpringSignSkinRewardResponse(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.Spring25SkinRewardDone), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.CurrentActivityId)))
+        void 0 !== r && (r.Q4n !== Proto_ErrorCode.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 28225) : (e.SyncSpringSignSkinRewardResponse(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.Spring25SkinRewardDone), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.CurrentActivityId)))
     }
     async gWl() {
         var e = Proto_SpringSignPhotoRewardRequest.create(),
-            e = await Net_1.Net.CallAsync(18735, e);
-        void 0 !== e && e.Q4n !== Proto_ErrorCode.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25934)
+            e = await Net_1.Net.CallAsync(21175, e);
+        void 0 !== e && e.Q4n !== Proto_ErrorCode.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27995)
     }
     HandleConfirmClickInActivitySubView() {
         var e = ModelManager_1.ModelManager.Spring25Model;

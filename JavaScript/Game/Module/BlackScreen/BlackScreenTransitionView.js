@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 const UE = require("ue"),
     Log_1 = require("../../../Core/Common/Log"),
     UiPanelBase_1 = require("../../Ui/Base/UiPanelBase"),
+    ColorUtils_1 = require("../../Utils/ColorUtils"),
     LevelSequencePlayer_1 = require("../Common/LevelSequencePlayer"),
     LguiUtil_1 = require("../Util/LguiUtil"),
     BlackScreenGlobalData_1 = require("./BlackScreenGlobalData"),
@@ -34,17 +35,21 @@ class BlackScreenTransitionView extends UiPanelBase_1.UiPanelBase {
     OnBeforeDestroy() {
         BlackScreenGlobalData_1.BlackScreenGlobalData.ResetGlobalData(), this.SPe?.Clear()
     }
-    ShowTemp(e) {
+    _10(e) {
+        e = "White" === e ? ColorUtils_1.ColorUtils.ColorWhile : ColorUtils_1.ColorUtils.ColorBlack;
+        this.GetTexture(0).SetColor(e)
+    }
+    ShowTemp(e, i) {
         BlackScreenGlobalData_1.BlackScreenGlobalData.CreateShowPromise();
         var t = this.R0t,
-            e = "None" !== (this.R0t = e);
-        this.C0t.SwitchState(e ? 2 : 1) || (this.R0t = t)
+            i = (this.R0t = e, this._10(i), "None" !== e);
+        this.C0t.SwitchState(i ? 2 : 1) || (this.R0t = t)
     }
     HideTemp(e) {
         BlackScreenGlobalData_1.BlackScreenGlobalData.CreateHidePromise();
-        var t = this.U0t,
+        var i = this.U0t,
             e = "None" !== (this.U0t = e);
-        this.C0t.SwitchState(e ? 4 : 3) || (this.U0t = t)
+        this.C0t.SwitchState(e ? 4 : 3) || (this.U0t = i)
     }
 }
 exports.BlackScreenTransitionView = BlackScreenTransitionView;

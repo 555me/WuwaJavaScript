@@ -266,7 +266,7 @@ let SceneItemNoRenderPortalComponent = SceneItemNoRenderPortalComponent_1 = clas
                             let e = m;
                             0 < MathUtils_1.MathUtils.DotProduct(m, this.sSl) ? e = this.sSl : 0 < MathUtils_1.MathUtils.DotProduct(m, c) && (e = c), t = PortalUtils_1.PortalUtils.GetMappingOffsetTransformByPortalTransform(l, s, n, h, e, o ? PORTAL_TELEPORT_VEHICLE_OFFSET : PORTAL_TELEPORT_OFFSET)
                         }
-                        a?.GZg(t);
+                        a?.XeC(t);
                         const v = new NoRenderPortalTeleportParam(r, e, i, o, this, t);
                         v.AfterTeleportGravityDirect = h;
                         var m = o?.GetComponent(74) ?? _.Entity?.GetComponent(74),
@@ -280,14 +280,14 @@ let SceneItemNoRenderPortalComponent = SceneItemNoRenderPortalComponent_1 = clas
                 } else {
                     SceneItemNoRenderPortalComponent_1.P6a.add(r);
                     _ = a?.GetTeleportToSelfTransformProxy()?.ToUeTransform() ?? PortalUtils_1.PortalUtils.GetMappingTransformByPortalTransform(l, s, n);
-                    a?.GZg(_);
+                    a?.XeC(_);
                     const v = new NoRenderPortalTeleportParam(r, e, i, void 0, this, _);
                     void this.p4a(v)
                 }
             } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "无画面传送门: 失败,传送门Transform不合法")
         }
     }
-    GZg(e) {
+    XeC(e) {
         var t, r, i = (this.R0n?.Config.AfterTeleportConfig)?.Direction;
         i && (t = Quat_1.Quat.Create(), (r = Rotator_1.Rotator.Create()).Set(i.Y ?? 0, i.Z ?? 0, i.X ?? 0), e.SetRotation(r.Quaternion(t).ToUeQuat()))
     }

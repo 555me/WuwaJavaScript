@@ -20,6 +20,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     RoleInfoAll_1 = require("../../../Core/Define/ConfigQuery/RoleInfoAll"),
     RoleInfoById_1 = require("../../../Core/Define/ConfigQuery/RoleInfoById"),
     RoleInfoByRoleType_1 = require("../../../Core/Define/ConfigQuery/RoleInfoByRoleType"),
+    RoleInfoLangByRoleId_1 = require("../../../Core/Define/ConfigQuery/RoleInfoLangByRoleId"),
     RoleLevelConsumeByConsumeGroupIdAndLevel_1 = require("../../../Core/Define/ConfigQuery/RoleLevelConsumeByConsumeGroupIdAndLevel"),
     RoleMorphByRoleId_1 = require("../../../Core/Define/ConfigQuery/RoleMorphByRoleId"),
     RoleQualityInfoById_1 = require("../../../Core/Define/ConfigQuery/RoleQualityInfoById"),
@@ -257,6 +258,10 @@ class RoleConfig extends ConfigBase_1.ConfigBase {
     ar1() {
         var e = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
         return 0 === e ? 0 : 1 === e ? 1 : -1
+    }
+    GetRoleLangStateGroup(e) {
+        e = RoleInfoLangByRoleId_1.configRoleInfoLangByRoleId.GetConfig(e);
+        return e ? e.StateGroupName : ""
     }
     GetRoleBodyConfig(e) {
         e = this.GetRoleConfig(e);

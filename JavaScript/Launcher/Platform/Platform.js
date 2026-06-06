@@ -19,8 +19,23 @@ class Platform {
     static IsMacPlatform() {
         return 5 === Platform.Type
     }
+    static IsXSXPlatform() {
+        return 10 === Platform.Type
+    }
+    static IsWinGDKPlatform() {
+        return 11 === Platform.Type
+    }
+    static IsOpenHarmonyPlatform() {
+        return 12 === Platform.Type
+    }
     static IsPs5Platform() {
         return 7 === Platform.Type
+    }
+    static IsXboxPlatform() {
+        return 9 === Platform.Type || 10 === Platform.Type || 11 === Platform.Type
+    }
+    static IsHomeConsolePlatform() {
+        return this.IsPs5Platform() || this.IsXboxPlatform()
     }
     static IsWindowsPlatform() {
         return 8 === Platform.Type
@@ -32,7 +47,7 @@ class Platform {
         return 8 === Platform.Type || 5 === Platform.Type || 3 === Platform.Type
     }
     static IsMobilePlatform() {
-        return 2 === Platform.Type || 1 === Platform.Type
+        return 2 === Platform.Type || 1 === Platform.Type || 12 === Platform.Type
     }
     static set IsFakeCloudGame(t) {
         this.QKm = t
@@ -70,7 +85,7 @@ class Platform {
         return (t < 1.8 || 2.6 < t) && (LauncherLog_1.LauncherLog.Info("折叠屏适配", ["ScreenRatio", t]), !0)
     }
     static IsGamepadPlatform() {
-        return 9 === Platform.Type || 6 === Platform.Type || 7 === Platform.Type
+        return 9 === Platform.Type || 10 === Platform.Type || 6 === Platform.Type || 7 === Platform.Type
     }
     static aGe() {
         switch (cpp_1.KuroApplication.IniPlatformName()) {
@@ -97,6 +112,15 @@ class Platform {
                 break;
             case "PS5":
                 Platform.f8o = 7;
+                break;
+            case "XSX":
+                Platform.f8o = 10;
+                break;
+            case "WinGDK":
+                Platform.f8o = 11;
+                break;
+            case "OpenHarmony":
+                Platform.f8o = 12;
                 break;
             default:
                 Platform.f8o = 0

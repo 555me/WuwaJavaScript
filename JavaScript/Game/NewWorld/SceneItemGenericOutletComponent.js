@@ -83,8 +83,8 @@ let SceneItemGenericOutletComponent = SceneItemGenericOutletComponent_1 = class 
             r = (void 0 !== o && void 0 !== e || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "拉取雕像请求匹配雕像交互点时出错", ["outletCreatureId", o], ["selfCreatureId", e]), Protocol_1.Aki.Protocol.NC_.create()),
             o = (r.F4n = MathUtils_1.MathUtils.NumberToLong(o), r._Kn = MathUtils_1.MathUtils.NumberToLong(e), Protocol_1.Aki.Protocol.Gks.create()),
             e = (o.X = t.X, o.Y = t.Y, o.Z = t.Z, Protocol_1.Aki.Protocol.D2s.create());
-        e.Pitch = i.Pitch, e.Yaw = i.Yaw, e.Roll = i.Roll, r.l8n = o, r._8n = e, Net_1.Net.Call(18272, r, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28377)
+        e.Pitch = i.Pitch, e.Yaw = i.Yaw, e.Roll = i.Roll, r.l8n = o, r._8n = e, Net_1.Net.Call(29773, r, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22404)
         })
     }
 };

@@ -6,7 +6,7 @@ const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
     Stats_1 = require("../../Common/Stats"),
     ConfigCommon_1 = require("../../Config/ConfigCommon"),
     TimePointRewardActivity_1 = require("../Config/TimePointRewardActivity"),
-    DB = "db_activity.db",
+    DB = "db_timepointrewardactivity.db",
     FILE = "d.定点奖励领取活动.xlsx",
     TABLE = "TimePointRewardActivity",
     COMMAND = "select BinData from `TimePointRewardActivity` where ActivityId = ?",
@@ -32,19 +32,19 @@ exports.configTimePointRewardActivityByActivityId = {
         if (n) {
             if (t) {
                 var e = KEY_PREFIX + `#${i})`;
-                const C = ConfigCommon_1.ConfigCommon.GetConfig(e);
-                if (C) return o?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
+                const r = ConfigCommon_1.ConfigCommon.GetConfig(e);
+                if (r) return o?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), r
             }
             if (n = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, i, ...logPair)) {
-                const C = new Array;
+                const r = new Array;
                 for (;;) {
                     if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair, ["ActivityId", i])) break;
                     var a = void 0;
                     if ([n, a] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["ActivityId", i]), !n) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
                     a = TimePointRewardActivity_1.TimePointRewardActivity.getRootAsTimePointRewardActivity(new byte_buffer_1.ByteBuffer(new Uint8Array(a.buffer)));
-                    C.push(a)
+                    r.push(a)
                 }
-                return t && (e = KEY_PREFIX + `#${i})`, ConfigCommon_1.ConfigCommon.SaveConfig(e, C, C.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), C
+                return t && (e = KEY_PREFIX + `#${i})`, ConfigCommon_1.ConfigCommon.SaveConfig(e, r, r.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), r
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)
         }

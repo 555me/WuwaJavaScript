@@ -6,7 +6,6 @@ const UE = require("ue"),
     Log_1 = require("../../../../Core/Common/Log"),
     CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamById"),
     MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang"),
-    PlatformSdkManagerNew_1 = require("../../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     TimeUtil_1 = require("../../../Common/TimeUtil"),
@@ -47,7 +46,8 @@ class OnlineChallengeApplyView extends UiTickViewBase_1.UiTickViewBase {
             [8, UE.UIButtonComponent],
             [15, UE.UIItem],
             [16, UE.UIItem],
-            [17, UE.UIText]
+            [17, UE.UIText],
+            [18, UE.UITexture]
         ], this.BtnBindInfo = [
             [2, this.MNi],
             [8, this.uHe]
@@ -72,13 +72,13 @@ class OnlineChallengeApplyView extends UiTickViewBase_1.UiTickViewBase {
             i = this.GetText(7),
             e = (e.SetUIActive(!0), t.SetUIActive(!1), ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() ? ModelManager_1.ModelManager.CreatureModel.IsMyWorld() ? LguiUtil_1.LguiUtil.SetLocalText(i, "SuggestChallengeAgain") : LguiUtil_1.LguiUtil.SetLocalText(i, "InviteChallengeAgain") : ModelManager_1.ModelManager.CreatureModel.IsMyWorld() ? LguiUtil_1.LguiUtil.SetLocalText(i, "SuggestContinueChallenge") : LguiUtil_1.LguiUtil.SetLocalText(i, "InviteContinueChallenge"), ModelManager_1.ModelManager.OnlineModel.ChallengeApplyPlayerId),
             t = ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamListById(e);
-        t ? (this.GetText(1).SetText(t.Name), this.XFt.SetText(TimeUtil_1.TimeUtil.GetCoolDown(this.SNi)), this.pNi.SetFillAmount(this.SNi / this.yNi), (i = ModelManager_1.ModelManager.PersonalModel.GetPlayerHeadData(t.HeadId, !1)) && this.SetTextureByPath(i.GetRoleHeadIconCircle(), this.GetTexture(0)), this.Nxa(t.PlayerDetails.Qxa, t.PlayerDetails.Jxa), this.sPa(t.PlayerDetails.Qxa)) : Log_1.Log.CheckError() && Log_1.Log.Error("MultiPlayerTeam", 5, "未找到发起邀请的玩家", ["playerId：", e])
+        t ? (this.GetText(1).SetText(t.Name), this.XFt.SetText(TimeUtil_1.TimeUtil.GetCoolDown(this.SNi)), this.pNi.SetFillAmount(this.SNi / this.yNi), (i = ModelManager_1.ModelManager.PersonalModel.GetPlayerHeadData(t.HeadId, !1)) && this.SetTextureByPath(i.GetRoleHeadIconCircle(), this.GetTexture(0)), this.Or0(t.ThirdPartyOnlineId, t.ThirdPartyUserId), this.sPa(t.ThirdPartyOnlineId)) : Log_1.Log.CheckError() && Log_1.Log.Error("MultiPlayerTeam", 5, "未找到发起邀请的玩家", ["playerId：", e])
     }
-    Nxa(e, t) {
-        PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedShowThirdPartyId() ? (t = void 0 !== t && "" !== t, this.GetItem(16)?.SetUIActive(t), t && (t = e ?? "", this.GetText(17)?.SetText(t))) : this.GetItem(16)?.SetUIActive(!1)
+    Or0(e, t) {
+        ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (t = void 0 !== t && "" !== t, this.GetItem(16)?.SetUIActive(t), t && (t = e ?? "", this.GetText(17)?.SetText(t)), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyLogoTexturePath("40"), this.SetTextureByPath(e, this.GetTexture(18)), t = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyTextColor(0), this.GetText(17)?.SetColor(UE.Color.FromHex(t))) : this.GetItem(16)?.SetUIActive(!1)
     }
     sPa(e) {
-        PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedShowThirdPartyId() ? (e = void 0 !== e && "" !== e, this.GetItem(15)?.SetUIActive(!e)) : this.GetItem(15)?.SetUIActive(!1)
+        ControllerHolder_1.ControllerHolder.KuroSdkController?.NeedShowThirdPartyId() ? (e = void 0 !== e && "" !== e, this.GetItem(15)?.SetUIActive(!e)) : this.GetItem(15)?.SetUIActive(!1)
     }
     TNi() {
         var e = this.GetItem(3),

@@ -13,7 +13,7 @@ const UE = require("ue"),
     FloroRanchHandBookItem_1 = require("./Item/FloroRanchHandBookItem");
 class FloroRanchHandBookView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.a8e = 0, this.UVi = void 0, this.c4u = void 0, this.eVi = void 0, this.aPu = () => void 0 !== this.UVi, this.Bco = i => {
+        super(...arguments), this.ewp = 0, this.a8e = 0, this.UVi = void 0, this.c4u = void 0, this.eVi = void 0, this.aPu = () => void 0 !== this.UVi, this.Bco = i => {
             this.UVi?.OnDeselected(), (this.UVi = i).OnSelected(), this.NOu(), this.hPu(i.Data)
         }, this.hPu = i => {
             this.eVi.CardType = this.a8e, this.eVi.Refresh(i.Id, !1, 0), this.eVi.SetItemAlpha(1), this.eVi.HideNewLabel(), i.IsUnLock || this.eVi.SetLock()
@@ -25,7 +25,7 @@ class FloroRanchHandBookView extends UiViewBase_1.UiViewBase {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FloroRanchDataRedDot), this.CloseMe()
         }, this._Pu = () => {
             var i = new FloroRanchHandBookItem_1.FloroRanchHandBookItem;
-            return i.OnClickCallback = this.Bco, i.IsSelectedItem = this.aPu, i
+            return i.ActivityDataType = this.ewp, i.OnClickCallback = this.Bco, i.IsSelectedItem = this.aPu, i
         }
     }
     OnRegisterComponent() {
@@ -48,19 +48,23 @@ class FloroRanchHandBookView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.GetExtendToggle(2)?.CanExecuteChange.Bind(this.VOu), this.GetExtendToggle(3)?.CanExecuteChange.Bind(this.jOu), this.eVi = new FloroRanchCardItem_1.FloroRanchCardItem, this.eVi.OverrideTermViewType = 1, await this.eVi.CreateThenShowByActorAsync(this.GetItem(7).GetOwner()), this.eVi.SetInteractive(!1), this.c4u = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4), this._Pu, void 0, !0), await this.Og(), this.NOu()
+        var i = this.OpenParam?.ActivityDataType ?? 0;
+        this.ewp = i, this.GetExtendToggle(2)?.CanExecuteChange.Bind(this.VOu), this.GetExtendToggle(3)?.CanExecuteChange.Bind(this.jOu), this.eVi = new FloroRanchCardItem_1.FloroRanchCardItem, this.eVi.SetActivityDataType(this.ewp), this.eVi.OverrideTermViewType = 1, await this.eVi.CreateThenShowByActorAsync(this.GetItem(7).GetOwner()), this.eVi.SetInteractive(!1), this.c4u = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4), this._Pu, void 0, !0), await this.Og(), this.NOu()
+    }
+    twp() {
+        return ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.ewp)
     }
     async Og() {
         this.UVi?.OnDeselected(), this.UVi = void 0;
-        var i = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(),
+        var i = this.twp(),
             t = i.GetUnlockNum(this.a8e),
-            e = i.GetTotalNum(this.a8e);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "FloroRanchHandBookProgress", t, e);
-        let s = [0];
-        0 === this.a8e && (s = i.GetFloroRanchRaceDataList(!0).map(i => i.Id)), await this.c4u.RefreshByDataAsync(s), this.c4u.ScrollToTop(0)
+            i = i.GetTotalNum(this.a8e);
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "FloroRanchHandBookProgress", t, i);
+        let e = [0];
+        0 === this.a8e && (e = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRaceDataList(!0).map(i => i.Id)), await this.c4u.RefreshByDataAsync(e), this.c4u.ScrollToTop(0)
     }
     NOu() {
-        var i = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData();
+        var i = this.twp();
         this.GetItem(9)?.SetUIActive(i.IsCardHasRedDot()), this.GetItem(10)?.SetUIActive(i.IsToyHasRedDot())
     }
 }

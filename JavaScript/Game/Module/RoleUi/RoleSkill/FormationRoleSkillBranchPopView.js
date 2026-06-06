@@ -32,10 +32,10 @@ class RoleSkillBranchPopViewParams {
 exports.RoleSkillBranchPopViewParams = RoleSkillBranchPopViewParams;
 class RoleSkillBranchPopView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.tFe = void 0, this.B7t = void 0, this.pua = [], this.vua = [], this.uyi = () => new RoleSkillBranchPopViewRoleItem, this.oAC = () => {
+        super(...arguments), this.tFe = void 0, this.B7t = void 0, this.pua = [], this.vua = [], this.uyi = () => new RoleSkillBranchPopViewRoleItem, this.hBC = () => {
             var e = new TeamTabItem;
-            return e.SelectHandler = this.nAC, e
-        }, this.nAC = e => {
+            return e.SelectHandler = this.lBC, e
+        }, this.lBC = e => {
             this.XN(e)
         }
     }
@@ -51,7 +51,7 @@ class RoleSkillBranchPopView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.uyi, this.GetItem(2).GetOwner()), this.B7t = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.oAC, this.GetItem(5).GetOwner());
+        this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.uyi, this.GetItem(2).GetOwner()), this.B7t = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), this.hBC, this.GetItem(5).GetOwner());
         var t = this.OpenParam;
         if (t) {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 95, "[玩法技能分支] 打开分支弹窗", ["PreferredTabIndex", t.PreferredTabIndex], ["TabData", t.TeamTabs]), this.pua = t.TeamTabs.filter(e => 0 < e.TeamData.length).map(e => e.TeamData.map(([e, t]) => {
@@ -80,10 +80,10 @@ class RoleData {
 }
 class RoleSkillBranchPopViewRoleItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.dFe = 0, this.sAC = void 0, this.JPC = e => {
+        super(...arguments), this.dFe = 0, this._BC = void 0, this.iBC = e => {
             e = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIdByIndex(this.dFe, e), e = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchConfigById(e);
             return e ? e.Icon : ""
-        }, this.zPC = e => {
+        }, this.tBC = e => {
             var e = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIdByIndex(this.dFe, e),
                 t = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchConfigById(e);
             t && (RoleController_1.RoleController.ModifyRoleSkillBranchInCurrentGamePlay(this.dFe, e), e = this.GetText(3), LguiUtil_1.LguiUtil.SetLocalTextNew(e, t.Name))
@@ -102,7 +102,7 @@ class RoleSkillBranchPopViewRoleItem extends GridProxyAbstract_1.GridProxyAbstra
         ]
     }
     async OnBeforeStartAsync() {
-        this.sAC = new SkillBranchItem, this.sAC.SwitchBranchHandler = this.zPC, await this.sAC.CreateByActorAsync(this.GetItem(7).GetOwner()), this.sAC.SetUiActive(!0)
+        this._BC = new SkillBranchItem, this._BC.SwitchBranchHandler = this.tBC, await this._BC.CreateByActorAsync(this.GetItem(7).GetOwner()), this._BC.SetUiActive(!0)
     }
     Refresh(e, t, i) {
         this.dFe = e.RoleId;
@@ -120,7 +120,7 @@ class RoleSkillBranchPopViewRoleItem extends GridProxyAbstract_1.GridProxyAbstra
             });
             var e = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIndexInCurrentGamePlay(this.dFe),
                 o = -1 < e;
-            this.GetItem(5)?.SetUIActive(!o), this.GetItem(4)?.SetUIActive(o), o && (this.sAC?.SetActiveBranchIndex(e), this.sAC?.RefreshIcon(this.JPC), a = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIdByIndex(this.dFe, e), o = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchConfigById(a)) && (e = this.GetText(3), LguiUtil_1.LguiUtil.SetLocalTextNew(e, o.Name))
+            this.GetItem(5)?.SetUIActive(!o), this.GetItem(4)?.SetUIActive(o), o && (this._BC?.SetActiveBranchIndex(e), this._BC?.RefreshIcon(this.iBC), a = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIdByIndex(this.dFe, e), o = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchConfigById(a)) && (e = this.GetText(3), LguiUtil_1.LguiUtil.SetLocalTextNew(e, o.Name))
         }
     }
 }
@@ -164,7 +164,7 @@ class SkillBranchItem extends CommonRoleSkillBranchSwitchItem_1.CommonRoleSkillB
     CollectBranchItems() {
         var e = [];
         return e.push(new CommonRoleSkillBranchSwitchItem_1.SkillBranchSwitchItemGroup(this.GetSprite(2), e => {
-            this.GetItem(3).SetUIActive(e), this.aAC(e)
+            this.GetItem(3).SetUIActive(e), this.uBC(e)
         })), e.push(new CommonRoleSkillBranchSwitchItem_1.SkillBranchSwitchItemGroup(this.GetSprite(4), e => {
             this.GetItem(5).SetUIActive(e)
         })), e
@@ -172,7 +172,7 @@ class SkillBranchItem extends CommonRoleSkillBranchSwitchItem_1.CommonRoleSkillB
     GetBranchToggle() {
         return this.GetExtendToggle(0)
     }
-    aAC(e) {
+    uBC(e) {
         e = UE.Rotator.MakeFromEuler(new UE.Vector(0, e ? 0 : 180, 0));
         this.GetItem(1).SetUIRelativeRotation(e)
     }

@@ -6,77 +6,77 @@ const TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem"),
     SCROLL_ANIM_INTERVAL_TIME = 100;
 class PlotTextScrollComponent {
     constructor() {
-        this.jsi = void 0, this.wMC = void 0, this.PMC = 0, this.AMC = 0, this.DMC = 0, this.UMC = 0, this.sye = !1, this.Gjr = !1, this.EYa = !1, this.xMC = !1, this.BMC = void 0, this.jbn = void 0, this.kMC = void 0, this.qMC = void 0, this.OMC = () => {
-            this.xMC = !1, this.GMC(), this.Play()
+        this.jsi = void 0, this.SRC = void 0, this.MRC = 0, this.ERC = 0, this.IRC = 0, this.TRC = 0, this.sye = !1, this.Gjr = !1, this.EYa = !1, this.RRC = !1, this.LRC = void 0, this.jbn = void 0, this.bRC = void 0, this.wRC = void 0, this.PRC = () => {
+            this.RRC = !1, this.ARC(), this.Play()
         }, this.Xbn = () => {
-            this.jsi && this.wMC && (this.UMC = 0, this.kMC = TimerSystem_1.GameplayTimerSystem.Forever(this.FMC, SCROLL_ANIM_INTERVAL_TIME), this.EYa = !0)
-        }, this.FMC = t => {
-            var i = this.UMC / this.DMC;
-            this.wMC?.SetScrollProgress(i), 1 <= i ? this.NMC() : this.UMC += t
+            this.jsi && this.SRC && (this.TRC = 0, this.bRC = TimerSystem_1.GameplayTimerSystem.Forever(this.DRC, SCROLL_ANIM_INTERVAL_TIME), this.EYa = !0)
+        }, this.DRC = t => {
+            var i = this.TRC / this.IRC;
+            this.SRC?.SetScrollProgress(i), 1 <= i ? this.URC() : this.TRC += t
         }
     }
     Init(t) {
-        this.jsi = t.TextComponent, this.wMC = t.TextScrollView
+        this.jsi = t.TextComponent, this.SRC = t.TextScrollView
     }
     SetCharReadSpeed(t) {
-        this.AMC = t
+        this.ERC = t
     }
     SetDelayCharNum(t) {
-        this.PMC = t
+        this.MRC = t
     }
     PlayNextFrame() {
-        this.xMC || (this.xMC = !0, this.BMC = TimerSystem_1.GameplayTimerSystem.Next(this.OMC))
+        this.RRC || (this.RRC = !0, this.LRC = TimerSystem_1.GameplayTimerSystem.Next(this.PRC))
     }
     Play() {
-        if (this.jsi && this.wMC && !this.sye && !this.Gjr) {
+        if (this.jsi && this.SRC && !this.sye && !this.Gjr) {
             var s = this.jsi.GetTextRenderSize().Y,
-                h = this.wMC.GetRootComponent().GetHeight();
+                h = this.SRC.GetRootComponent().GetHeight();
             if (!(s <= h)) {
-                let t = this.PMC;
-                s = this.jsi.GetDisplayCharLength(), h = (t = s <= this.PMC ? this.jsi.GetRenderLineCharNum(0) : t) / this.AMC * 1e3, s = s - t;
+                let t = this.MRC;
+                s = this.jsi.GetDisplayCharLength(), h = (t = s <= this.MRC ? this.jsi.GetRenderLineCharNum(0) : t) / this.ERC * 1e3, s = s - t;
                 let i = s;
-                1 < this.jsi.GetRenderLineNum() && (i = s - this.jsi.GetRenderLineCharNum(0)), this.DMC = i / this.AMC * 1e3, this.jbn = TimerSystem_1.GameplayTimerSystem.Delay(this.Xbn, h), this.sye = !0
+                1 < this.jsi.GetRenderLineNum() && (i = s - this.jsi.GetRenderLineCharNum(0)), this.IRC = i / this.ERC * 1e3, this.jbn = TimerSystem_1.GameplayTimerSystem.Delay(this.Xbn, h), this.sye = !0
             }
         }
     }
     Stop() {
-        this.xMC ? (this.xMC = !1, this.GMC()) : this.sye && this.av()
+        this.RRC ? (this.RRC = !1, this.ARC()) : this.sye && this.av()
     }
     Pause() {
-        this.sye && (this.EYa && this.kMC && TimerSystem_1.GameplayTimerSystem.Has(this.kMC) ? TimerSystem_1.GameplayTimerSystem.Pause(this.kMC) : this.jbn && TimerSystem_1.GameplayTimerSystem.Has(this.jbn) && TimerSystem_1.GameplayTimerSystem.Pause(this.jbn), this.Gjr = !0)
+        this.sye && (this.EYa && this.bRC && TimerSystem_1.GameplayTimerSystem.Has(this.bRC) ? TimerSystem_1.GameplayTimerSystem.Pause(this.bRC) : this.jbn && TimerSystem_1.GameplayTimerSystem.Has(this.jbn) && TimerSystem_1.GameplayTimerSystem.Pause(this.jbn), this.Gjr = !0)
     }
     Resume() {
-        this.sye && this.Gjr && (this.EYa && this.kMC && TimerSystem_1.GameplayTimerSystem.Has(this.kMC) ? TimerSystem_1.GameplayTimerSystem.Resume(this.kMC) : this.jbn && TimerSystem_1.GameplayTimerSystem.Has(this.jbn) && TimerSystem_1.GameplayTimerSystem.Resume(this.jbn), this.Gjr = !1)
+        this.sye && this.Gjr && (this.EYa && this.bRC && TimerSystem_1.GameplayTimerSystem.Has(this.bRC) ? TimerSystem_1.GameplayTimerSystem.Resume(this.bRC) : this.jbn && TimerSystem_1.GameplayTimerSystem.Has(this.jbn) && TimerSystem_1.GameplayTimerSystem.Resume(this.jbn), this.Gjr = !1)
     }
     JumpToEnd() {
-        this.Stop(), this.wMC?.SetScrollProgress(1)
+        this.Stop(), this.SRC?.SetScrollProgress(1)
     }
-    NMC() {
-        this.EYa && (this.av(), this.qMC?.())
+    URC() {
+        this.EYa && (this.av(), this.wRC?.())
     }
     av() {
-        this.xMC = !1, this.EYa = !1, this.sye = !1, this.Gjr = !1, this.UMC = 0, this.VMC(), this.HMC(), this.GMC()
+        this.RRC = !1, this.EYa = !1, this.sye = !1, this.Gjr = !1, this.TRC = 0, this.xRC(), this.BRC(), this.ARC()
     }
     Clear() {
         this.av()
     }
-    GMC() {
-        this.BMC && TimerSystem_1.GameplayTimerSystem.Has(this.BMC) && TimerSystem_1.GameplayTimerSystem.Remove(this.BMC), this.BMC = void 0
+    ARC() {
+        this.LRC && TimerSystem_1.GameplayTimerSystem.Has(this.LRC) && TimerSystem_1.GameplayTimerSystem.Remove(this.LRC), this.LRC = void 0
     }
-    VMC() {
-        this.kMC && TimerSystem_1.GameplayTimerSystem.Has(this.kMC) && TimerSystem_1.GameplayTimerSystem.Remove(this.kMC), this.kMC = void 0
+    xRC() {
+        this.bRC && TimerSystem_1.GameplayTimerSystem.Has(this.bRC) && TimerSystem_1.GameplayTimerSystem.Remove(this.bRC), this.bRC = void 0
     }
-    HMC() {
+    BRC() {
         this.jbn && TimerSystem_1.GameplayTimerSystem.Has(this.jbn) && TimerSystem_1.GameplayTimerSystem.Remove(this.jbn), this.jbn = void 0
     }
     GetTextWriterAnimDuration() {
-        return this.DMC
+        return this.IRC
     }
     GetTextComponent() {
         return this.jsi
     }
     GetTextScrollView() {
-        return this.wMC
+        return this.SRC
     }
     GetIsPlaying() {
         return this.sye

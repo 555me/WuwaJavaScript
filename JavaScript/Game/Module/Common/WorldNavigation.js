@@ -25,7 +25,7 @@ class WorldNavigation {
             X: e.DestPosition.X,
             Y: e.DestPosition.Y,
             Z: e.DestPosition.Z
-        }, o.w7n = e.MapId, Net_1.Net.Call(21694, o, o => {
+        }, o.w7n = e.MapId, Net_1.Net.Call(27173, o, o => {
             var a = o?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs;
             a && WorldNavigation.OQ1(o, e), e.Callback && e.Callback(a)
         })

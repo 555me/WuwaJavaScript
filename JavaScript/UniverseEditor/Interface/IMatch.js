@@ -17,6 +17,7 @@ Object.defineProperty(exports, "__esModule", {
         Seq_Monster3: "Seq_Monster3",
         Seq_Monster4: "Seq_Monster4",
         Seq_Monster5: "Seq_Monster5",
+        Seq_Monster6: "Seq_Monster6",
         Seq_NPC1: "Seq_NPC1",
         Seq_NPC2: "Seq_NPC2",
         Seq_NPC3: "Seq_NPC3",

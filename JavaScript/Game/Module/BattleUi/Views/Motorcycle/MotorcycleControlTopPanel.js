@@ -49,7 +49,7 @@ class MotorcycleControlTopPanel extends BattleVisibleChildView_1.BattleVisibleCh
         }
     }
     async Init(t, e) {
-        this.InitChildType(37), await this.CreateByResourceIdAsync(e, t), this.Initialize(), await this.InitializeAsync(), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving && this.ShowBattleVisibleChildView()
+        this.InitChildType(38), await this.CreateByResourceIdAsync(e, t), this.Initialize(), await this.InitializeAsync(), ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsDriving && this.ShowBattleVisibleChildView()
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [

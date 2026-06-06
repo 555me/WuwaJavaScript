@@ -8,7 +8,7 @@ const UE = require("ue"),
     PinballItemGridComponentBase_1 = require("./PinballItemGridComponentBase");
 class PinballItemGridRoleBdComponent extends PinballItemGridComponentBase_1.PinballItemGridComponentBase {
     constructor() {
-        super(...arguments), this.YNC = void 0
+        super(...arguments), this.w6C = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -16,13 +16,13 @@ class PinballItemGridRoleBdComponent extends PinballItemGridComponentBase_1.Pinb
         ]
     }
     async OnBeforeStartAsync() {
-        this.YNC = new BdComponent, await this.YNC.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
+        this.w6C = new BdComponent, await this.w6C.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
     }
     OnGetResourceId() {
         return "UiItem_ItemBaseType"
     }
     OnRefresh(e) {
-        e <= 0 ? this.SetActive(!1) : (this.SetActive(!0), this.YNC?.RefreshItem(e))
+        e <= 0 ? this.SetActive(!1) : (this.SetActive(!0), this.w6C?.RefreshItem(e))
     }
 }
 exports.PinballItemGridRoleBdComponent = PinballItemGridRoleBdComponent;

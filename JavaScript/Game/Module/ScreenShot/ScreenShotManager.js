@@ -10,10 +10,10 @@ class ScreenShotManager {
     static Clear() {
         this.ResetScreenShot()
     }
-    static PrepareTakeScreenshot(t, e, r, s, a, o) {
+    static PrepareTakeScreenshot(t, e, r, s, a, o, i = 0, c = 0, u = 1) {
         this.ResetScreenShot();
         e = Vector2D_1.Vector2D.Create(e, r), r = Vector2D_1.Vector2D.Create(s, a), s = GlobalData_1.GlobalData.World;
-        return this.nvo = UE.KuroGameScreenshotBPLibrary.PrepareTakeScreenshot(s, t, e.ToUeVector2D(), r.ToUeVector2D(), 0, 0, o), this.nvo
+        return this.nvo = UE.KuroGameScreenshotBPLibrary.PrepareTakeScreenshot(s, t, e.ToUeVector2D(), r.ToUeVector2D(), i, c, o, u), this.nvo
     }
     static ResetScreenShot() {
         this.nvo && this.nvo.IsValid() && this.nvo.Reset(), this.nvo = void 0

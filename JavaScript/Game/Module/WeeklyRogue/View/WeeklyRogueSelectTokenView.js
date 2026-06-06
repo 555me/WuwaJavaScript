@@ -46,8 +46,11 @@ class WeeklyRogueSelectTokenView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         this.lV_ = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.tV_);
-        var e = this.OpenParam,
-            e = (this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(6).GetOwner()), this.lV_.RefreshByDataAsync(e.UN_)]), await this.lqe.SetCurrencyItemList([RoguelikeDefine_1.INSIDE_CURRENCY_ID]), this.GetButton(1).SetSelfInteractive(!1), 0 === ModelManager_1.ModelManager.WeeklyRogueModel.DescMode ? 1 : 0);
+        var e = this.OpenParam;
+        this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(6).GetOwner()), this.lV_.RefreshByDataAsync(e.UN_)]), await this.lqe.SetCurrencyItemList([RoguelikeDefine_1.INSIDE_CURRENCY_ID]), this.GetButton(1).SetSelfInteractive(!1)
+    }
+    OnBeforeShow() {
+        var e = 0 === ModelManager_1.ModelManager.WeeklyRogueModel.DescMode ? 1 : 0;
         this.GetExtendToggle(4).SetToggleState(e)
     }
 }

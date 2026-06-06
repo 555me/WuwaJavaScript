@@ -42,8 +42,8 @@ class ActivityMoonChasingController extends ActivityControllerBase_1.ActivityCon
     }
     static TrackMoonActivityTargetRewardRequest(o, t) {
         var e = new Protocol_1.Aki.Protocol.M$s;
-        e.s5n = t, e.w6n = o, Net_1.Net.Call(20142, e, e => {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25507) : (e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(o)) && e.SetRewardState(t, 2))
+        e.s5n = t, e.w6n = o, Net_1.Net.Call(17485, e, e => {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16626) : (e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(o)) && e.SetRewardState(t, 2))
         })
     }
     static CheckIsActivityClose() {

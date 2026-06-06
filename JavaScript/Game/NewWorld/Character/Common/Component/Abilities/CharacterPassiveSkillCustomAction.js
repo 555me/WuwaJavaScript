@@ -63,8 +63,7 @@ const builtinFunc = {
     builtinFuncMap = new Map(Object.entries(builtinFunc));
 class CharacterPassiveSkillCustomAction {
     static AddCustomAction(t, l, e) {
-        var i;
-        if (t) return (i = t.ActionScriptParams?.length ? JSON.parse(t.ActionScriptParams) : {}).Owner = l, new ConditionFormula_1.Formula(t.SkillActionScript).SetBuiltinFunctions(e).SetContextBuiltinFunctions(builtinFuncMap).SetDefaultParams(i);
+        if (t) return new ConditionFormula_1.Formula(t.SkillActionScript).SetBuiltinFunctions(e).SetContextBuiltinFunctions(builtinFuncMap).SetDefaultParams(t.ActionScriptParams).SetDefaultParam("Owner", l);
         Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 85, "被动自定义行为创建失败", ["owner", l.Id])
     }
 }

@@ -9,7 +9,6 @@ const UE = require("ue"),
     Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
-    PlatformSdkManagerNew_1 = require("../../../../Launcher/Platform/PlatformSdk/PlatformSdkManagerNew"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
     TimeUtil_1 = require("../../../Common/TimeUtil"),
@@ -17,6 +16,7 @@ const UE = require("ue"),
     InputKeyDisplayData_1 = require("../../../InputSettings/InputKeyDisplayData"),
     InputSettings_1 = require("../../../InputSettings/InputSettings"),
     InputSettingsManager_1 = require("../../../InputSettings/InputSettingsManager"),
+    ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiTickViewBase_1 = require("../../../Ui/Base/UiTickViewBase"),
@@ -142,7 +142,7 @@ class ChatView extends UiTickViewBase_1.UiTickViewBase {
             [18, UE.UIText],
             [19, UE.UIItem],
             [20, UE.UIItem],
-            [21, UE.UIItem],
+            [21, UE.UITexture],
             [22, UE.UIText],
             [23, UE.UIItem],
             [24, UE.UIItem],
@@ -199,8 +199,8 @@ class ChatView extends UiTickViewBase_1.UiTickViewBase {
     }
     async vXa(t) {
         let e = !1;
-        var i = await PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.GetSdkBlockingUser();
-        (e = i && t.PsAccountId && i.get(t.PsAccountId) ? !0 : e) || (this.EOd.push(t), this.YSt(this.EOd, !0), TimerSystem_1.GameplayTimerSystem.Delay(() => {
+        var i = await ControllerHolder_1.ControllerHolder.KuroSdkController.GetSdkBlockingUser();
+        (e = i && t.ThirdAvoidId && i.get(t.ThirdAvoidId) ? !0 : e) || (this.EOd.push(t), this.YSt(this.EOd, !0), TimerSystem_1.GameplayTimerSystem.Delay(() => {
             this.SOd?.ScrollToItemIndex(this.EOd.length - 1)
         }, ChatDefine_1.CHAT_SCROLL_DELAY))
     }
@@ -248,18 +248,18 @@ class ChatView extends UiTickViewBase_1.UiTickViewBase {
     }
     KSt(t) {
         var e;
-        t && t.CanChat() && (e = ModelManager_1.ModelManager.ChatModel.GetAllSortedChatRoom(), this.cyt(t, !0), this.K7e(t), this.Nxa(t), this.sPa(t), this.WSt(t, e), this.eyt(t), this.vyt(!0), this.XSt(!0))
+        t && t.CanChat() && (e = ModelManager_1.ModelManager.ChatModel.GetAllSortedChatRoom(), this.cyt(t, !0), this.K7e(t), this.Or0(t), this.sPa(t), this.WSt(t, e), this.eyt(t), this.vyt(!0), this.XSt(!0))
     }
     QSt(t) {
         var e;
-        t && (e = ModelManager_1.ModelManager.ChatModel.GetAllSortedChatRoom(), this.WSt(t, e), this.eyt(t), this.Nxa(void 0), this.sPa(void 0, !0), this.cyt(void 0, !1), this.K7e(void 0, !0), this.vyt(!1), this.XSt(!0))
+        t && (e = ModelManager_1.ModelManager.ChatModel.GetAllSortedChatRoom(), this.WSt(t, e), this.eyt(t), this.Or0(void 0), this.sPa(void 0, !0), this.cyt(void 0, !1), this.K7e(void 0, !0), this.vyt(!1), this.XSt(!0))
     }
     async eyt(t) {
         this.fyt();
         var t = t.GetChatContentList(),
-            e = await PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.GetSdkBlockingUser(),
+            e = await ControllerHolder_1.ControllerHolder.KuroSdkController.GetSdkBlockingUser(),
             i = [];
-        for (const r of t) r.PsAccountId && e && e.has(r.PsAccountId) || i.push(r);
+        for (const r of t) r.ThirdAvoidId && e && e.has(r.ThirdAvoidId) || i.push(r);
         this.Myt(i)
     }
     Myt(t) {
@@ -349,12 +349,12 @@ class ChatView extends UiTickViewBase_1.UiTickViewBase {
                 if (e instanceof WorldTeamChatRoom_1.WorldChatRoom) return this.Cyt(), e
             }
     }
-    Nxa(t) {
-        var e;
-        PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedShowThirdPartyId() ? (e = void 0 !== t && "" !== t?.GetPsnUserId(), this.GetItem(21)?.SetUIActive(e), e && t ? (this.GetText(22)?.SetText(t.GetPsnOnlineId()), this.GetText(22)?.SetUIActive(!0)) : this.GetText(22)?.SetUIActive(!1)) : (this.GetItem(21)?.SetUIActive(!1), this.GetText(22)?.SetUIActive(!1))
+    Or0(t) {
+        var e, i;
+        ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (e = void 0 !== t && "" !== t?.GetThirdPartyUserId(), this.GetTexture(21)?.SetUIActive(e), i = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyLogoTexturePath("40"), this.SetTextureByPath(i, this.GetTexture(21)), e && t ? (this.GetText(22)?.SetText(t.GetThirdPartyOnlineId()), this.GetText(22)?.SetUIActive(!0), i = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyTextColor(0), this.GetText(22)?.SetColor(UE.Color.FromHex(i))) : this.GetText(22)?.SetUIActive(!1)) : (this.GetTexture(21)?.SetUIActive(!1), this.GetText(22)?.SetUIActive(!1))
     }
     sPa(t, e = !1) {
-        !e && PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedShowThirdPartyId() ? (e = void 0 !== t && "" !== t?.GetPsnUserId(), this.GetItem(25)?.SetUIActive(!e)) : this.GetItem(25)?.SetUIActive(!1)
+        !e && ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (e = void 0 !== t && "" !== t?.GetThirdPartyUserId(), this.GetItem(25)?.SetUIActive(!e)) : this.GetItem(25)?.SetUIActive(!1)
     }
     OnBeforeShow() {
         GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("ChatView")

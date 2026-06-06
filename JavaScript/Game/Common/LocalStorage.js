@@ -47,16 +47,19 @@ class LocalStorage {
     static Destroy() {
         LocalStorage.j8 = void 0, LocalStorage.ve.Clear(), LocalStorage.Cde()
     }
+    static HasPlayerId() {
+        return !!LocalStorage.j8
+    }
     static GetGlobal(e, a = void 0) {
         if (this.IC) {
             var t = LocalStorage.gde(e);
             if (t) {
                 if (USE_CACHE) {
-                    var o = LocalStorage.qLc(t);
-                    if (o) return LocalStorage.pde(o)
+                    var r = LocalStorage.qLc(t);
+                    if (r) return LocalStorage.pde(r)
                 }
-                var r, o = LocalStorage.fde(t, !1);
-                if (o[0]) return (o = o[1]) ? (r = LocalStorage.pde(o), USE_CACHE && LocalStorage.GLc(t, o), r) : a
+                var o, r = LocalStorage.fde(t, !1);
+                if (r[0]) return (r = r[1]) ? (o = LocalStorage.pde(r), USE_CACHE && LocalStorage.GLc(t, r), o) : a
             }
         } else Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 16, "GetGlobal LocalStorage未初始化", ["key", e])
     }
@@ -80,8 +83,8 @@ class LocalStorage {
                 var t = LocalStorage.qLc(e);
                 if (t) return LocalStorage.pde(t)
             }
-            var o, t = LocalStorage.fde(e, !0);
-            if (t[0]) return (t = t[1]) ? (o = LocalStorage.pde(t), USE_CACHE && LocalStorage.GLc(e, t), o) : a
+            var r, t = LocalStorage.fde(e, !0);
+            if (t[0]) return (t = t[1]) ? (r = LocalStorage.pde(t), USE_CACHE && LocalStorage.GLc(e, t), r) : a
         }
     }
     static SetDeviceSaved(e, a) {
@@ -103,8 +106,8 @@ class LocalStorage {
                 var t = LocalStorage.qLc(e);
                 if (t) return LocalStorage.pde(t)
             }
-            var o, t = LocalStorage.fde(e, !1);
-            if (t[0]) return (t = t[1]) ? (o = LocalStorage.pde(t), USE_CACHE && LocalStorage.GLc(e, t), o) : a
+            var r, t = LocalStorage.fde(e, !1);
+            if (t[0]) return (t = t[1]) ? (r = LocalStorage.pde(t), USE_CACHE && LocalStorage.GLc(e, t), r) : a
         }
     }
     static SetPlayer(e, a) {
@@ -130,8 +133,8 @@ class LocalStorage {
         if (!t) {
             Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "打开DB失败！", ["dbFilePath", a]);
             for (let e = 2; e <= DBNUM; e++) {
-                var o = UE.KuroLauncherLibrary.GameSavedDir();
-                if (a = o + DBPATH + e + DBSUFFIX, t = UE.KuroSqliteLibrary.OpenCreateDB(a, USE_THREAD)) {
+                var r = UE.KuroLauncherLibrary.GameSavedDir();
+                if (a = r + DBPATH + e + DBSUFFIX, t = UE.KuroSqliteLibrary.OpenCreateDB(a, USE_THREAD)) {
                     LocalStorage.Sde = a;
                     break
                 }
@@ -139,19 +142,19 @@ class LocalStorage {
             if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "创建10次DB都失败！", ["dbFilePath", a]), this.yde.Stop(), !1
         }
         UE.KuroSqliteLibrary.Execute(a, getJournalMode(USE_JOURNAL_MODE));
-        let r = LocalStorage.F4l;
-        if (!(t = UE.KuroSqliteLibrary.OpenCreateDB(r, USE_THREAD))) {
-            Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 2, "打开DB失败！", ["deviceDbPath", r]);
+        let o = LocalStorage.F4l;
+        if (!(t = UE.KuroSqliteLibrary.OpenCreateDB(o, USE_THREAD))) {
+            Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 2, "打开DB失败！", ["deviceDbPath", o]);
             for (let e = 2; e <= DBNUM; e++) {
                 var _ = UE.KuroLauncherLibrary.GameSavedDir();
-                if (r = _ + DEVICEDBPATH + e + DBSUFFIX, t = UE.KuroSqliteLibrary.OpenCreateDB(r, USE_THREAD)) {
-                    LocalStorage.F4l = r;
+                if (o = _ + DEVICEDBPATH + e + DBSUFFIX, t = UE.KuroSqliteLibrary.OpenCreateDB(o, USE_THREAD)) {
+                    LocalStorage.F4l = o;
                     break
                 }
             }
-            if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 2, "创建10次DB都失败！", ["deviceDbPath", r]), this.yde.Stop(), !1
+            if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 2, "创建10次DB都失败！", ["deviceDbPath", o]), this.yde.Stop(), !1
         }
-        return UE.KuroSqliteLibrary.Execute(r, getJournalMode(USE_JOURNAL_MODE)), t = LocalStorage.Ide(), this.yde.Stop(), t
+        return UE.KuroSqliteLibrary.Execute(o, getJournalMode(USE_JOURNAL_MODE)), t = LocalStorage.Ide(), this.yde.Stop(), t
     }
     static Ide() {
         this.Tde.Start();
@@ -162,8 +165,8 @@ class LocalStorage {
     }
     static fde(e, a) {
         if (!ISUSEDB) {
-            const o = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetString(GlobalData_1.GlobalData.World, e, "");
-            return [!0, o]
+            const r = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetString(GlobalData_1.GlobalData.World, e, "");
+            return [!0, r]
         }
         var a = a ? LocalStorage.F4l : LocalStorage.Sde,
             e = `SELECT value FROM ${TABLENAME} WHERE key ='${e}'`,
@@ -171,12 +174,12 @@ class LocalStorage {
             a = UE.KuroSqliteLibrary.QueryValue(a, e, t);
         if (a === SQLITE_ERR) return [!1, void 0];
         if (a === SQLITE_NO_DATA) return [!0, void 0];
-        const o = (0, puerts_1.$unref)(t);
-        return [!0, o]
+        const r = (0, puerts_1.$unref)(t);
+        return [!0, r]
     }
     static vde(e, a, t) {
-        var o;
-        return ISUSEDB ? (t = t ? LocalStorage.F4l : LocalStorage.Sde, o = `insert into ${TABLENAME} (key,value) values('${e}' , '${a}') on CONFLICT(key) do update set value = '${a}'`, USE_THREAD ? (UE.KuroSqliteLibrary.ExecuteAsync(t, o), !0) : UE.KuroSqliteLibrary.Execute(t, o)) : (UE.KuroRenderingRuntimeBPPluginBPLibrary.SetString(GlobalData_1.GlobalData.World, e, a), UE.KuroRenderingRuntimeBPPluginBPLibrary.Save(GlobalData_1.GlobalData.World), !0)
+        var r;
+        return ISUSEDB ? (t = t ? LocalStorage.F4l : LocalStorage.Sde, r = `insert into ${TABLENAME} (key,value) values('${e}' , '${a}') on CONFLICT(key) do update set value = '${a}'`, USE_THREAD ? (UE.KuroSqliteLibrary.ExecuteAsync(t, r), !0) : UE.KuroSqliteLibrary.Execute(t, r)) : (UE.KuroRenderingRuntimeBPPluginBPLibrary.SetString(GlobalData_1.GlobalData.World, e, a), UE.KuroRenderingRuntimeBPPluginBPLibrary.Save(GlobalData_1.GlobalData.World), !0)
     }
     static qLc(e) {
         return LocalStorage.ve.Get(e)

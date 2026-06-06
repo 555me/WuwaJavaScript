@@ -10,11 +10,12 @@ const UE = require("ue"),
     ActivityCorniceMeetingSettleView_1 = require("../../Activity/ActivityContent/CorniceMeeting/ActivityCorniceMeetingSettleView"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
     WeeklyRogueSettleInfoPanel_1 = require("../Components/WeeklyRogueSettleInfoPanel"),
+    WeeklyRogueController_1 = require("../WeeklyRogueController"),
     LEAVETIME = 30;
 class WeeklyRogueSettleView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.ButtonMap = void 0, this.$Fe = void 0, this.Data = void 0, this.InfoPanel = void 0, this.zFe = () => {
-            this.CloseMe(e => {
+            WeeklyRogueController_1.WeeklyRogueController.Instance?.MarkAutoOpenDailyActivityWeekly(), this.CloseMe(e => {
                 e && ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon()
             })
         }
@@ -57,10 +58,10 @@ class WeeklyRogueSettleView extends UiViewBase_1.UiViewBase {
     }
     async i3e(e, t, i) {
         var s = this.GetItem(5),
-            r = this.GetItem(4),
-            s = LguiUtil_1.LguiUtil.DuplicateActor(s.GetOwner(), r),
-            r = new ActivityCorniceMeetingSettleView_1.ActivityCorniceMeetingButton;
-        this.ButtonMap.set(t, r), await r.InitializeAsync(s, i), r.SetActive(!0)
+            o = this.GetItem(4),
+            s = LguiUtil_1.LguiUtil.DuplicateActor(s.GetOwner(), o),
+            o = new ActivityCorniceMeetingSettleView_1.ActivityCorniceMeetingButton;
+        this.ButtonMap.set(t, o), await o.InitializeAsync(s, i), o.SetActive(!0)
     }
 }
 exports.WeeklyRogueSettleView = WeeklyRogueSettleView;

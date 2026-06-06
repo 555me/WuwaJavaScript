@@ -38,10 +38,10 @@ class SubLevelController extends ControllerWithAssistantBase_1.ControllerWithAss
         return this.$Er?.Clear(), this.$Er = void 0, e
     }
     static OnRegisterNetEvent() {
-        super.OnRegisterNetEvent(), Net_1.Net.Register(24843, SubLevelController.b0r), Net_1.Net.Register(19248, SubLevelController.q0r)
+        super.OnRegisterNetEvent(), Net_1.Net.Register(17238, SubLevelController.b0r), Net_1.Net.Register(15180, SubLevelController.q0r)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(24843), Net_1.Net.UnRegister(19248), super.OnUnRegisterNetEvent()
+        Net_1.Net.UnRegister(17238), Net_1.Net.UnRegister(15180), super.OnUnRegisterNetEvent()
     }
     static RegisterAssistant() {
         this.AddAssistant(0, new SubLevelVisibleAssistant_1.SubLevelVisibleAssistant)
@@ -105,7 +105,7 @@ class SubLevelController extends ControllerWithAssistantBase_1.ControllerWithAss
             }), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 29, "SubLevelController.切换子关卡:等待之前的子关卡列表卸载(开始)"), await ControllerHolder_1.ControllerHolder.SubLevelController.WaitSubLevelsUnLoad(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 29, "SubLevelController.切换子关卡:等待之前的子关卡列表卸载(结束)"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 29, "SubLevelController.切换子关卡:等待之前的子关卡列表加载(开始)"), await ControllerHolder_1.ControllerHolder.SubLevelController.WaitSubLevelsLoad(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 29, "SubLevelController.切换子关卡:等待之前的子关卡列表加载(结束)"), e?.length) {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:卸载子关卡列表(开始)");
             for (const v of e) ModelManager_1.ModelManager.SubLevelModel.RemoveSubLevel(v);
-            await ControllerHolder_1.ControllerHolder.SubLevelController.WaitSubLevelsUnLoad(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:卸载子关卡列表(完成)")
+            UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag("SubLevelController.ChangeSubLevelInternal.WaitSubLevelsUnLoad"), await ControllerHolder_1.ControllerHolder.SubLevelController.WaitSubLevelsUnLoad(), UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag("SubLevelController.ChangeSubLevelInternal.WaitSubLevelsUnLoad"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:卸载子关卡列表(完成)")
         }
         return o?.size && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:加载子关卡列表(开始)"), await ControllerHolder_1.ControllerHolder.SubLevelController.LoadSubLevels(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSubLevelAdded), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:加载子关卡列表(完成)"), await SubLevelController.Dfr(l, a), s && LoadModeManager_1.LoadModeManager.ResetLoadModeByReason("ChangeSubLevel"), 0 !== r && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:关闭黑幕Loading界面(开始)"), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitCloseLoading(14, "SubLevelController_ChangeSubLevel", 1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:关闭黑幕Loading界面(完成)"), i.LoadSubLevelPromise.SetResult(!0), i.LoadSubLevelPromise = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:(完成)"), !0
     }

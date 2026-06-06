@@ -13,7 +13,7 @@ const UE = require("ue"),
     SettlementTargetItem_1 = require("./SettlementTargetItem");
 class CubeResultItem extends UiPanelBase_1.UiPanelBase {
     constructor(e, t, i) {
-        super(), this.Score = e, this.IsNewRecord = t, this.RewardList = i, this.H3e = void 0, this.BWC = [], this.$pt = void 0, this.W2e = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
+        super(), this.Score = e, this.IsNewRecord = t, this.RewardList = i, this.H3e = void 0, this.QJC = [], this.$pt = void 0, this.W2e = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -52,7 +52,7 @@ class CubeResultItem extends UiPanelBase_1.UiPanelBase {
             for (let e = 0; e < t.Targets.length; e++) {
                 var r, a = t.Targets[e],
                     a = new SettlementTargetItem_1.SettlementTargetItem(a);
-                0 === e ? i.push(a.CreateThenShowByActorAsync(s.GetOwner())) : (r = LguiUtil_1.LguiUtil.CopyItem(s, s.GetParentAsUIItem()), i.push(a.CreateThenShowByActorAsync(r.GetOwner()))), this.BWC.push(a)
+                0 === e ? i.push(a.CreateThenShowByActorAsync(s.GetOwner())) : (r = LguiUtil_1.LguiUtil.CopyItem(s, s.GetParentAsUIItem()), i.push(a.CreateThenShowByActorAsync(r.GetOwner()))), this.QJC.push(a)
             }
             await Promise.all(i)
         }

@@ -72,9 +72,9 @@ class BulletModel extends ModelBase_1.ModelBase {
             }
             i = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e.Id);
             this.Gsm.has(i) && (l = this.Gsm.get(i), this.Gsm.delete(i), this.Osm.has(l)) && this.Osm.get(l).delete(i)
-        }, this.zNg = void 0, this.f7g = void 0, this.$uC = void 0, this.WuC = void 0, this.qAd = (t, e, l) => {
+        }, this.zNg = void 0, this.f7g = void 0, this.mfC = void 0, this.ffC = void 0, this.qAd = (t, e, l) => {
             ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.ModifyBuffAsync(t, l, Number(e))
-        }, this.t31 = new TimeLimit_1.TimeLimit(1e3), this.KuC = (0, puerts_1.$ref)(UE.NewArray(UE.BulletHitWorldEntityOperation)), this.QuC = new Queue_1.Queue
+        }, this.t31 = new TimeLimit_1.TimeLimit(1e3), this.gfC = (0, puerts_1.$ref)(UE.NewArray(UE.BulletHitWorldEntityOperation)), this.CfC = new Queue_1.Queue
     }
     GetBulletEntityMap() {
         return this.ZHo
@@ -188,7 +188,7 @@ class BulletModel extends ModelBase_1.ModelBase {
         BulletModel.Ejo.Start();
         for (const o of this.ijo) {
             var t, e, l, i = this.ZHo.get(o);
-            i && (l = (t = i.GetBulletInfo()).AttackerId, (e = this.tjo.get(l)) ? (e.delete(i), e.size || (this.tjo.delete(l), this.ejo.push(e))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Bullet", 5, "BulletModel.DestroyBullet Warn, 获取被销毁子弹所在集合 失败！ ", ["子弹创建者Id:", l], ["子弹:", i]), (e = this.GetBulletHandleById(o)) && ((l = Protocol_1.Aki.Protocol.te_.create()).uVn = e, CombatMessage_1.CombatNet.Send(17125, t.Attacker, l), BulletConstant_1.BulletConstant.OpenCreateLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "销毁子弹 发送协议", ...BulletLog_1.BulletLog.ToPairs(t)), this.DeregisterBullet(e)), BulletConstant_1.BulletConstant.OpenCreateLog && BulletLog_1.BulletLog.Debug(t.Attacker, "销毁子弹完成", ["BulletId", t.BulletRowName], ["EntityId", t.BulletEntityId]), this.ZHo.delete(o), BulletModel.Sjo.Start(), BulletPool_1.BulletPool.RecycleBulletEntity(i), BulletModel.Sjo.Stop())
+            i && (l = (t = i.GetBulletInfo()).AttackerId, (e = this.tjo.get(l)) ? (e.delete(i), e.size || (this.tjo.delete(l), this.ejo.push(e))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Bullet", 5, "BulletModel.DestroyBullet Warn, 获取被销毁子弹所在集合 失败！ ", ["子弹创建者Id:", l], ["子弹:", i]), (e = this.GetBulletHandleById(o)) && ((l = Protocol_1.Aki.Protocol.te_.create()).uVn = e, CombatMessage_1.CombatNet.Send(18449, t.Attacker, l), BulletConstant_1.BulletConstant.OpenCreateLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "销毁子弹 发送协议", ...BulletLog_1.BulletLog.ToPairs(t)), this.DeregisterBullet(e)), BulletConstant_1.BulletConstant.OpenCreateLog && BulletLog_1.BulletLog.Debug(t.Attacker, "销毁子弹完成", ["BulletId", t.BulletRowName], ["EntityId", t.BulletEntityId]), this.ZHo.delete(o), BulletModel.Sjo.Start(), BulletPool_1.BulletPool.RecycleBulletEntity(i), BulletModel.Sjo.Stop())
         }
         this.ijo.clear(), BulletModel.Ejo.Stop()
     }
@@ -241,6 +241,10 @@ class BulletModel extends ModelBase_1.ModelBase {
     }
     GetBulletHandleById(t) {
         return this.hjo.get(t)
+    }
+    SendDodgeInfoPush(t, e, l, i) {
+        var o;
+        !t.Valid || e <= 0 || ((o = Protocol_1.Aki.Protocol.cKp.create()).oQp = MathUtils_1.MathUtils.NumberToLong(e), o.Mjn = MathUtils_1.MathUtils.BigIntToLong(l), CombatMessage_1.CombatNet.Send(19025, t, o, i))
     }
     DestroyBulletRemote(t, e) {
         var l;
@@ -376,14 +380,14 @@ class BulletModel extends ModelBase_1.ModelBase {
         return this.zNg
     }
     GetBulletHitWorldEntityManager() {
-        return this.$uC
+        return this.mfC
     }
     StartKuroBulletWorld(t, e = !1) {
         var l = UE.SubsystemBlueprintLibrary.GetGameInstanceSubsystem(GlobalData_1.GlobalData.GameInstance, UE.KuroBulletCoreSubsystem.StaticClass());
-        this.zNg = l.GetBulletWorld(), this.zNg || (this.zNg = l.CreateWorld()), this.zNg ? (this.zNg.ForceUpdateOverlap = !0, this.zNg.OnBulletModifyBuff.Add(this.qAd), this.zNg.SetKFCAlgorithm(t), e && (this.zNg.MaxBulletCountPerSecond = 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 28, "KuroBulletWorld创建成功")) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 28, "KuroBulletWorld创建失败"), e && !this.$uC && (this.$uC = UE.BulletHitWorldEntityManager.CreateInstance(GlobalData_1.GlobalData.World), this.WuC = UE.NewObject(UE.BP_BulletHitWorldEntityBridge_C.StaticClass(), GlobalData_1.GlobalData.GameInstance), this.$uC.SetBulletHitWorldEntityBridge(this.WuC))
+        this.zNg = l.GetBulletWorld(), this.zNg || (this.zNg = l.CreateWorld()), this.zNg ? (this.zNg.ForceUpdateOverlap = !0, this.zNg.OnBulletModifyBuff.Add(this.qAd), this.zNg.SetKFCAlgorithm(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 28, "KuroBulletWorld创建成功")) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 28, "KuroBulletWorld创建失败"), e && !this.mfC && (this.mfC = UE.BulletHitWorldEntityManager.CreateInstance(GlobalData_1.GlobalData.World), this.ffC = UE.NewObject(UE.BP_BulletHitWorldEntityBridge_C.StaticClass(), GlobalData_1.GlobalData.GameInstance), this.mfC.SetBulletHitWorldEntityBridge(this.ffC))
     }
     StopKuroBulletWorld() {
-        this.WuC && (this.WuC = void 0), this.$uC && (UE.BulletHitWorldEntityManager.DestroyInstance(), (this.$uC = void 0, puerts_1.$unref)(this.KuC).Empty()), this.zNg && (this.zNg.OnBulletModifyBuff.Clear(), UE.SubsystemBlueprintLibrary.GetGameInstanceSubsystem(GlobalData_1.GlobalData.GameInstance, UE.KuroBulletCoreSubsystem.StaticClass()).DestroyWorld(), this.zNg = void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Bullet", 28, "KuroBulletWorld销毁成功")
+        this.ffC && (this.ffC = void 0), this.mfC && (UE.BulletHitWorldEntityManager.DestroyInstance(), (this.mfC = void 0, puerts_1.$unref)(this.gfC).Empty()), this.zNg && (this.zNg.OnBulletModifyBuff.Clear(), UE.SubsystemBlueprintLibrary.GetGameInstanceSubsystem(GlobalData_1.GlobalData.GameInstance, UE.KuroBulletCoreSubsystem.StaticClass()).DestroyWorld(), this.zNg = void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Bullet", 28, "KuroBulletWorld销毁成功")
     }
     ZNg() {
         this.StopKuroBulletWorld(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 28, "KuroBulletWorld强制销毁完成")
@@ -395,17 +399,17 @@ class BulletModel extends ModelBase_1.ModelBase {
         this.f7g && (UE.KscBulletManager.DestroyInstance(), this.f7g = void 0)
     }
     ProcessKuroBulletOperationList() {
-        if (this.$uC) {
-            this.$uC.GetOperationList(this.KuC);
-            var e = (0, puerts_1.$unref)(this.KuC),
+        if (this.mfC) {
+            this.mfC.GetOperationList(this.gfC);
+            var e = (0, puerts_1.$unref)(this.gfC),
                 l = e.Num();
-            for (let t = 0; t < l; t++) this.QuC.Push(e.Get(t))
+            for (let t = 0; t < l; t++) this.CfC.Push(e.Get(t))
         }
     }
     ProcessKuroBulletPendingOperation() {
-        for (this.t31.ResetCost(); !this.QuC.Empty;) {
+        for (this.t31.ResetCost(); !this.CfC.Empty;) {
             var t = cpp_1.KuroTime.GetMicroseconds64(),
-                e = this.QuC.Pop();
+                e = this.CfC.Pop();
             if (!e) break;
             this.ProcessKuroBulletOperation(e);
             e = cpp_1.KuroTime.GetMicroseconds64();
@@ -414,9 +418,9 @@ class BulletModel extends ModelBase_1.ModelBase {
     }
     ProcessKuroBulletOperation(t) {
         var e = t.OperationType;
-        0 === e ? this.XuC(t) : 1 === e ? this.YuC(t) : 2 === e && this.N5C(t)
+        0 === e ? this.pfC(t) : 1 === e ? this.vfC(t) : 2 === e && this.IHC(t)
     }
-    XuC(t) {
+    pfC(t) {
         var e, l = ModelManager_1.ModelManager.CharacterModel.GetHandle(t.CasterEntityId);
         l?.Valid && (l = l.Entity.GetComponent(0)) && (e = ModelManager_1.ModelManager.CharacterModel.GetHandle(t.EntityId))?.Valid && (e = e.Entity.GetComponent(225)) && e.AddBuff(Number(t.LongParam1), {
             InstigatorId: l.GetCreatureDataId(),
@@ -425,13 +429,13 @@ class BulletModel extends ModelBase_1.ModelBase {
             BulletMessageId: t.ExtraParam.MessageId
         })
     }
-    YuC(t) {
+    vfC(t) {
         var e = ModelManager_1.ModelManager.CharacterModel.GetHandle(t.EntityId);
         e?.Valid && (e = e.Entity.GetComponent(68)) && e.OnHitByKuroBullet(t.CasterEntityId, Number(t.LongParam1), t.Location, t.ExtraParam)
     }
-    N5C(t) {
-        var e, l = ModelManager_1.ModelManager.CharacterModel.GetHandle(t.EntityId);
-        l?.Valid && (e = l.Entity.GetComponent(360)) && e.CanDodge() && (e = l.Entity.GetComponent(3)) && (UE.AbilitySystemBlueprintLibrary.SendGameplayEventToActor(e.Actor, GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(-63529668), void 0), (e = ModelManager_1.ModelManager.CharacterModel.GetHandle(t.CasterEntityId))?.Valid) && (e = [e.Entity, l.Entity, t.ExtraParam.SkillId, t.LongParam1], ControllerHolder_1.ControllerHolder.SceneTeamController.EmitEvent(l.Entity, EventDefine_1.EEventName.CharLimitDodge, ...e))
+    IHC(t) {
+        var e, l, i = ModelManager_1.ModelManager.CharacterModel.GetHandle(t.EntityId);
+        i?.Valid && (e = i.Entity.GetComponent(361)) && e.CanDodge() && (e = i.Entity.GetComponent(3)) && (UE.AbilitySystemBlueprintLibrary.SendGameplayEventToActor(e.Actor, GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(-63529668), void 0), (e = ModelManager_1.ModelManager.CharacterModel.GetHandle(t.CasterEntityId))?.Valid) && ((l = e.Entity.GetComponent(0)?.GetCreatureDataId()) && this.SendDodgeInfoPush(i.Entity, l, t.LongParam1, t.ExtraParam.MessageId), l = [e.Entity, i.Entity, t.ExtraParam.SkillId, t.LongParam1], ControllerHolder_1.ControllerHolder.SceneTeamController.EmitEvent(i.Entity, EventDefine_1.EEventName.CharLimitDodge, ...l))
     }
 }(exports.BulletModel = BulletModel).$Ng = 20, BulletModel.DefaultBulletSceneInteraction = void 0, BulletModel.rjo = Stats_1.Stat.Create("BulletPreload"), BulletModel.Mjo = Stats_1.Stat.Create("BulletCreateEntity"), BulletModel.Ejo = Stats_1.Stat.Create("BulletClearDestroyed"), BulletModel.Sjo = Stats_1.Stat.Create("BulletRecycleBulletEntity");
 class BulletPersistentTimeScale {

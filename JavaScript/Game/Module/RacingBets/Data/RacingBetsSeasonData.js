@@ -20,11 +20,11 @@ const Log_1 = require("../../../../Core/Common/Log"),
     OPEN_TIP_KEY = 1;
 class RacingBetsSeasonData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.cTc = 0, this.uTc = void 0, this.dTc = void 0, this.mTc = 0, this.fTc = new Map, this.gTc = new Map, this.$Ic = [], this.CTc = new Map, this.nJs = new Map, this.Bd1 = [], this.ObC = [], this.gU = !1
+        super(...arguments), this.cTc = 0, this.uTc = void 0, this.dTc = void 0, this.mTc = 0, this.fTc = new Map, this.gTc = new Map, this.$Ic = [], this.CTc = new Map, this.nJs = new Map, this.Bd1 = [], this.xDC = [], this.gU = !1
     }
     PhraseEx(t) {
         t = t.Wz_;
-        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "RacingBetsSeasonData初始化 无效activityInfo") : this.gU ? this.bl(t) : (this.dTc = ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetsSeasonConfig(this.Id), this.pTc(t.dJ_), this.RefreshPlayerData(t.jRs), this.vTc(t.CJ_), this.kd1(t.ud1), this.GbC(t.TSC), ModelManager_1.ModelManager.RacingBetsModel.CheckMatchRedDot(), ModelManager_1.ModelManager.RacingBetsModel.CheckRankRedDot(), this.gU = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsDataRefresh, this))
+        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "RacingBetsSeasonData初始化 无效activityInfo") : this.gU ? this.bl(t) : (this.dTc = ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetsSeasonConfig(this.Id), this.pTc(t.dJ_), this.RefreshPlayerData(t.jRs), this.vTc(t.CJ_), this.kd1(t.ud1), this.BDC(t.mTC), ModelManager_1.ModelManager.RacingBetsModel.CheckMatchRedDot(), ModelManager_1.ModelManager.RacingBetsModel.CheckRankRedDot(), this.gU = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsDataRefresh, this))
     }
     bl(t) {
         this.GO1(t.dJ_), this.RefreshPlayerData(t.jRs), this.RefreshRewardData(t.CJ_), this.kd1(t.ud1), ModelManager_1.ModelManager.RacingBetsModel.CheckMatchRedDot(), ModelManager_1.ModelManager.RacingBetsModel.CheckRankRedDot(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsDataRefresh, this)
@@ -52,10 +52,10 @@ class RacingBetsSeasonData extends ActivityData_1.ActivityBaseData {
                 else
                     for (const r of a) this.gTc.set(r.Id, r), this.$Ic.push(r)
             }
-            this.ofp(), this.$Ic.sort((t, e) => t.BetsStartTime - e.BetsStartTime)
+            this.lqp(), this.$Ic.sort((t, e) => t.BetsStartTime - e.BetsStartTime)
         }
     }
-    ofp() {
+    lqp() {
         for (const e of this.fTc.values()) {
             var t = e.AdvancedNextGroupMatchId,
                 t = (0 !== t && this.GetGroupMatchData(t)?.PushSourceAdvancedGroupMatchId(e.Id), e.LoserNextGroupMatchId);
@@ -94,11 +94,11 @@ class RacingBetsSeasonData extends ActivityData_1.ActivityBaseData {
         this.Bd1.length = a;
         for (let t = 0; t < a; t++) this.Bd1[t] = MathUtils_1.MathUtils.LongToNumber(e[t])
     }
-    GbC(t) {
-        this.ObC = t
+    BDC(t) {
+        this.xDC = t
     }
     AddCloseSettleLegMatchId(t) {
-        this.ObC.includes(t) || this.ObC.push(t)
+        this.xDC.includes(t) || this.xDC.push(t)
     }
     GetBetItemData() {
         return this.uTc
@@ -203,7 +203,7 @@ class RacingBetsSeasonData extends ActivityData_1.ActivityBaseData {
         return !(!this.CheckIfInOpenTime() || !this.CheckIfInShowTime()) && 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, OPEN_TIP_KEY, 0, 0)
     }
     CheckLegMatchIsCloseSettle(t) {
-        return this.ObC.includes(t)
+        return this.xDC.includes(t)
     }
     GetLegMatchDataForMatchStateText() {
         var t, e, a = this.GetCurLegMatchData();
@@ -220,10 +220,10 @@ class RacingBetsSeasonData extends ActivityData_1.ActivityBaseData {
     GetMatchStateDisplayTextForLeg(t) {
         var e = t.GetLegMatchState(),
             a = this.IsFinalLegMatch(t.Id),
-            a = RacingBetsSeasonData.pmp(e, a);
+            a = RacingBetsSeasonData.VUp(e, a);
         return a ? (t = t.GetLegRemindTime(), (1 === e || 2 === e) && 0 < t ? (e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(a)) ? (t = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(t).CountDownText ?? "", StringUtils_1.StringUtils.Format(e, t)) : "" : ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(a) ?? "") : ""
     }
-    static pmp(t, e) {
+    static VUp(t, e) {
         return 1 === t ? "Dango_ActivityPage_StatusTime_Bet" : 2 === t ? "Dango_ActivityPage_StatusTime_Wait" : 3 === t ? "Dango_ActivityPage_StatusTime_Race" : 4 === t || 5 === t ? e ? "Dango_ActivityPage_StatusTime_FinalRaceEnd" : "Dango_ActivityPage_StatusTime_RaceEnd" : (Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "当前比赛处于notOpen|end状态", ["state", t]), "")
     }
 }

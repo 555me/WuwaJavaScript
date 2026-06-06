@@ -22,27 +22,27 @@ class RoleSkillData extends RoleModuleDataBase_1.RoleModuleDataBase {
         super(...arguments), this.RoleSkillMap = new Map, this.RoleUpgradeSkillMap = new Map, this.RoleSkillReferenceMap = new Map, this.SkillNodeDataMap = new Map, this.z1o = new Map, this.Z1o = []
     }
     GetSkillNodeLevel(e) {
-        let t = 0;
-        var r = e.NodeType;
-        return 2 === r || 1 === r ? (r = e.SkillId, t = this.GetSkillLevel(r)) : this.IsSkillTreeNodeActive(e.Id) && (t = 1), t
+        let r = 0;
+        var t = e.NodeType;
+        return 2 === t || 1 === t ? (t = e.SkillId, r = this.GetSkillLevel(t)) : this.IsSkillTreeNodeActive(e.Id) && (r = 1), r
     }
     GetSkillLevel(e) {
         return this.RoleSkillMap.get(e) ?? 0
     }
-    SetSkillLevel(e, t) {
-        this.RoleSkillMap.set(e, t), 0 < t && 0 < (t = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConfigById(e).UpgradeSkillId) && this.RoleUpgradeSkillMap.set(t, e)
+    SetSkillLevel(e, r) {
+        this.RoleSkillMap.set(e, r), 0 < r && 0 < (r = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConfigById(e).UpgradeSkillId) && this.RoleUpgradeSkillMap.set(r, e)
     }
     GetAllSkillLevel() {
         return Array.from(this.RoleSkillMap.values())
     }
     GetSkillList() {
         var e;
-        return 0 < this.Z1o.length ? this.Z1o : (e = this.GetRoleConfig().SkillId, (e = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillList(e))).sort((e, t) => e.SortIndex - t.SortIndex), this.e_o(e), e)
+        return 0 < this.Z1o.length ? this.Z1o : (e = this.GetRoleConfig().SkillId, (e = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillList(e))).sort((e, r) => e.SortIndex - r.SortIndex), this.e_o(e), e)
     }
-    e_o(t) {
-        var r = t.length;
-        for (let e = 0; e < r; e++) {
-            var i = t[e];
+    e_o(r) {
+        var t = r.length;
+        for (let e = 0; e < t; e++) {
+            var i = r[e];
             this.Z1o.push(i), this.z1o.set(i.Id, i)
         }
     }
@@ -52,15 +52,15 @@ class RoleSkillData extends RoleModuleDataBase_1.RoleModuleDataBase {
     IsHasSkill(e) {
         return this.RoleSkillMap.has(e)
     }
-    GetReferenceList(e, t) {
-        var r = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConfigById(e);
-        switch (t) {
+    GetReferenceList(e, r) {
+        var t = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConfigById(e);
+        switch (r) {
             case ERoleSkillReferenceType.SkillInfo:
-                return r.SkillInfoList;
+                return t.SkillInfoList;
             case ERoleSkillReferenceType.Buff:
-                return r.BuffList;
+                return t.BuffList;
             case ERoleSkillReferenceType.Damage:
-                return r.DamageList;
+                return t.DamageList;
             default:
                 return []
         }
@@ -75,20 +75,20 @@ class RoleSkillData extends RoleModuleDataBase_1.RoleModuleDataBase {
                 return BaseAbilityComponent_1.DEFAULT_SOURCE_SKILL_LEVEL_NOT_FOUND
         }
     }
-    SetSkillReferenceMapBySkillId(t) {
+    SetSkillReferenceMapBySkillId(r) {
         for (const i in ERoleSkillReferenceType)
             if (!isNaN(Number(i))) {
                 let e = this.RoleSkillReferenceMap.get(Number(i));
                 e || (e = new Map, this.RoleSkillReferenceMap.set(Number(i), e));
-                for (const l of this.GetReferenceList(t, Number(i))) {
-                    var r = e.get(l);
-                    r ? r !== t && Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "技能表里的这个ID不能对应多个技能", ["ID", l]) : e.set(l, t)
+                for (const n of this.GetReferenceList(r, Number(i))) {
+                    var t = e.get(n);
+                    t ? t !== r && Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "技能表里的这个ID不能对应多个技能", ["ID", n]) : e.set(n, r)
                 }
             }
     }
-    GetReferencedSkillLevel(e, t, r) {
-        var i, e = this.RoleSkillReferenceMap.get(t)?.get(e);
-        return e ? (i = this.GetSkillLevel(e), e = this.GetSkillConfigFromCache(e), r && e ? ExtraEffectMisc_1.AddSkillLevelEffect.ApplyEffects(r, e, i) : i) : this.GetDefaultSkillLevel(t)
+    GetReferencedSkillLevel(e, r, t) {
+        var i, e = this.RoleSkillReferenceMap.get(r)?.get(e);
+        return e ? (i = this.GetSkillLevel(e), e = this.GetSkillConfigFromCache(e), t && e ? ExtraEffectMisc_1.AddSkillLevelEffect.ApplyEffects(t, e, i) : i) : this.GetDefaultSkillLevel(r)
     }
     SetSkillNodeStateData(e) {
         this.SkillNodeDataMap = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SkillTreeRefresh)
@@ -96,59 +96,59 @@ class RoleSkillData extends RoleModuleDataBase_1.RoleModuleDataBase {
     GetSkillNodeStateData() {
         return this.SkillNodeDataMap
     }
-    GetSkillTreeNodeState(e, t) {
-        var r = e.SkillId;
-        return r && 0 < r && 3 !== e.NodeType ? this.GetSkillTreeSkillNodeState(e, t) : this.GetSkillTreeAttributeNodeState(e, t)
+    GetSkillTreeNodeState(e, r) {
+        var t = e.SkillId;
+        return t && 0 < t && 3 !== e.NodeType ? this.GetSkillTreeSkillNodeState(e, r) : this.GetSkillTreeAttributeNodeState(e, r)
     }
-    GetSkillTreeSkillNodeState(e, t) {
-        var r = e.SkillId,
-            i = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConfigById(r);
-        return this.GetSkillLevel(r) === i.MaxSkillLevel ? 3 : !this.GetSkillTreeUnsatisfiedCondition(e) && (r = this.GetRoleSkillTreeNodeUnlockConditionId(e), ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(r.toString(), void 0, !0, t)) ? 2 : 1
+    GetSkillTreeSkillNodeState(e, r) {
+        var t = e.SkillId,
+            i = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConfigById(t);
+        return this.GetSkillLevel(t) === i.MaxSkillLevel ? 3 : !this.GetSkillTreeUnsatisfiedCondition(e) && (t = this.GetRoleSkillTreeNodeUnlockConditionId(e), ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(t.toString(), void 0, !0, r)) ? 2 : 1
     }
-    GetSkillTreeAttributeNodeState(e, t) {
-        return this.IsSkillTreeNodeActive(e.Id) ? 3 : this.GetSkillTreeUnsatisfiedCondition(e) || 0 < (e = this.GetRoleSkillTreeNodeUnlockConditionId(e)) && !ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(e.toString(), void 0, !0, t) ? 1 : 2
+    GetSkillTreeAttributeNodeState(e, r) {
+        return this.IsSkillTreeNodeActive(e.Id) ? 3 : this.GetSkillTreeUnsatisfiedCondition(e) || 0 < (e = this.GetRoleSkillTreeNodeUnlockConditionId(e)) && !ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(e.toString(), void 0, !0, r) ? 1 : 2
     }
     GetUnlockConditionTextId(e) {
-        var t = this.GetSkillTreeUnsatisfiedCondition(e);
-        return t ? t.Description : (t = this.GetRoleSkillTreeNodeUnlockConditionId(e)) && 0 < t ? LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(t) : void 0
+        var r = this.GetSkillTreeUnsatisfiedCondition(e);
+        return r ? r.Description : (r = this.GetRoleSkillTreeNodeUnlockConditionId(e)) && 0 < r ? LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(r) : void 0
     }
     GetRoleSkillTreeNodeUnlockConditionId(e) {
-        var t, r = e.SkillId;
-        return r && 0 < r ? (t = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConfigById(r), r = this.GetSkillLevel(r), ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillLevelConfigByGroupIdAndLevel(t.SkillLevelGroupId, r + 1).Condition) : e.UnLockCondition
+        var r, t = e.SkillId;
+        return t && 0 < t ? (r = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConfigById(t), t = this.GetSkillLevel(t), ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillLevelConfigByGroupIdAndLevel(r.SkillLevelGroupId, t + 1).Condition) : e.UnLockCondition
     }
     IsSkillTreeNodeActive(e) {
         e = this.GetSkillNodeStateData().get(e);
         return !!e && e.IsActive
     }
-    GetSkillTreeUnsatisfiedCondition(t) {
-        var r = t.Condition,
-            i = r.length;
+    GetSkillTreeUnsatisfiedCondition(r) {
+        var t = r.Condition,
+            i = t.length;
         for (let e = 0; e < i; e++) {
-            var l = r[e],
-                n = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConditionById(l),
-                o = t.NodeGroup;
-            if (n)
-                if (1 === n.ConditionType)
-                    for (var [a, s] of n.ConditionParam) {
+            var n = t[e],
+                l = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConditionById(n),
+                o = r.NodeGroup;
+            if (l)
+                if (1 === l.ConditionType)
+                    for (var [a, s] of l.ConditionParam) {
                         a = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNodeByGroupIdAndIndex(o, a);
-                        if (this.GetSkillNodeLevel(a) < s) return n
-                    } else if (2 === n.ConditionType) {
-                        var f = t.ParentNodes.length;
+                        if (this.GetSkillNodeLevel(a) < s) return l
+                    } else if (2 === l.ConditionType) {
+                        var f = r.ParentNodes.length;
                         for (let e = 0; e < f; e++) {
-                            var u = t.ParentNodes[e],
+                            var u = r.ParentNodes[e],
                                 u = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNodeByGroupIdAndIndex(o, u);
-                            if (0 === this.GetSkillNodeLevel(u)) return n
+                            if (0 === this.GetSkillNodeLevel(u)) return l
                         }
                     }
         }
     }
     IsSkillTreeNodeConsumeSatisfied(e) {
-        var t = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNode(e),
-            t = this.GetSkillNodeLevel(t),
-            e = ConfigManager_1.ConfigManager.RoleSkillConfig.GetRoleSkillTreeConsume(e, t + 1);
+        var r = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNode(e),
+            r = this.GetSkillNodeLevel(r),
+            e = ConfigManager_1.ConfigManager.RoleSkillConfig.GetRoleSkillTreeConsume(e, r + 1);
         if (e)
-            for (var [r, i] of e)
-                if (ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(r) < i) return !1;
+            for (var [t, i] of e)
+                if (ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t) < i) return !1;
         return !0
     }
     GetSkillIdAfterUpgrade(e) {
@@ -156,6 +156,10 @@ class RoleSkillData extends RoleModuleDataBase_1.RoleModuleDataBase {
     }
     HasAnySkillUpgrade() {
         return 0 < this.RoleUpgradeSkillMap.size
+    }
+    GetSkillShowTagType(e) {
+        e = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConfigById(e);
+        return e ? e.SkillShowTagType : 0
     }
 }
 exports.RoleSkillData = RoleSkillData;

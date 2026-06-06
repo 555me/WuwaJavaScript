@@ -19,7 +19,7 @@ const puerts_1 = require("puerts"),
     LordGymDefine_1 = require("./LordGymDefine");
 class LordGymModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.LordId2EntranceIdMap = void 0, this.UnLockLordGym = [], this.ReadLoadGymIds = [], this.FirstUnLockLordGym = [], this.EntranceEntityId = 0, this.EntranceSetId = 0, this.EntryChallengeId = 0, this.LastChallengeLordEntranceId = 0, this.CurrentChallengeLordGymId = 0, this.IsDeadInChallenge = !1, this.LastChallengeLordId = 0, this.LordGymRecord = new Map, this.LordGymEntranceInfo = [], this.LordGymEntrancesWithNewTag = [], this.NewLordGymEntranceIdRecord = void 0, this.CacheTransform = void 0, this.CacheLocation = void 0, this.CacheRotator = void 0, this.CacheScale = void 0, this.ftg = void 0
+        super(...arguments), this.LordId2EntranceIdMap = void 0, this.UnLockLordGym = [], this.ReadLoadGymIds = [], this.FirstUnLockLordGym = [], this.EntranceEntityId = 0, this.EntranceSetId = 0, this.EntryChallengeId = 0, this.SkipBossSelectInFlow = !1, this.LastChallengeLordEntranceId = 0, this.CurrentChallengeLordGymId = 0, this.IsDeadInChallenge = !1, this.LastChallengeLordId = 0, this.LordGymRecord = new Map, this.LordGymEntranceInfo = [], this.LordGymEntrancesWithNewTag = [], this.NewLordGymEntranceIdRecord = void 0, this.CacheTransform = void 0, this.CacheLocation = void 0, this.CacheRotator = void 0, this.CacheScale = void 0, this.ftg = void 0
     }
     OnInit() {
         this.LordId2EntranceIdMap = new Map;
@@ -118,18 +118,29 @@ class LordGymModel extends ModelBase_1.ModelBase {
             return e
         }
     }
+    GetGymCanFightMaxLevel(r) {
+        r = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymEntranceConfig(r);
+        if (r) {
+            let e = 1;
+            for (const i of r.LordGymList) {
+                var t = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(i);
+                1 < t.Difficulty && t.Difficulty > e && (e = t.Difficulty)
+            }
+            return e
+        }
+    }
     GetLordGymCurrencyRewardAndTotalCount(e) {
         e = LordGymEntranceSetById_1.configLordGymEntranceSetById.GetConfig(e).LordEntranceList;
         let r = 0,
             t = 0;
         var i = ConfigManager_1.ConfigManager.LordGymConfig,
             o = ConfigManager_1.ConfigManager.ExchangeRewardConfig;
-        for (const a of e)
-            for (const h of i.GetLordGymEntranceConfig(a).LordGymList) {
+        for (const s of e)
+            for (const h of i.GetLordGymEntranceConfig(s).LordGymList) {
                 var n = i.GetLordGymConfig(h).RewardId,
                     n = o.GetExchangeRewardPreviewRewardList(n),
-                    s = this.GetLordGymIsFinish(h);
-                for (const f of n) f[0].ItemId !== PayShopDefine_1.LORD_GYM_CURRENCY_ID && f[0].ItemId !== PayShopDefine_1.LORD_GYM_THIRD_CURRENCY_ID || (s && (r += f[1]), t += f[1])
+                    a = this.GetLordGymIsFinish(h);
+                for (const f of n) f[0].ItemId !== PayShopDefine_1.LORD_GYM_CURRENCY_ID && f[0].ItemId !== PayShopDefine_1.LORD_GYM_THIRD_CURRENCY_ID || (a && (r += f[1]), t += f[1])
             }
         return [r, t]
     }

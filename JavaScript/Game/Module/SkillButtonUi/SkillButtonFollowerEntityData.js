@@ -95,7 +95,7 @@ class SkillButtonFollowerEntityData {
         }
     }
     Init(t, i) {
-        t = (this.EntityHandle = t).Entity, this.IsEnable = i, i = t.GetComponent(0), this.PbDataId = i.GetPbDataId(), this.AttributeComponent = t.GetComponent(186), this.GameplayTagComponent = t.GetComponent(220), this.SkillComponent = t.GetComponent(45), i = ConfigManager_1.ConfigManager.SkillButtonConfig;
+        t = (this.EntityHandle = t).Entity, this.IsEnable = i, i = t.GetComponent(0), this.PbDataId = i.GetPbDataId(), this.AttributeComponent = t.GetComponent(185), this.GameplayTagComponent = t.GetComponent(220), this.SkillComponent = t.GetComponent(45), i = ConfigManager_1.ConfigManager.SkillButtonConfig;
         this.SkillButtonConfigList = i.GetAllSkillFollowerButtonConfig(this.PbDataId), this.vyo(), this.c$e(), this.IsEnable && this.RefreshAllSkillButton()
     }
     SetEnable(t) {

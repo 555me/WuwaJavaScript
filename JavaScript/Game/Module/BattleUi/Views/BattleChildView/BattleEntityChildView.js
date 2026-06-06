@@ -38,15 +38,15 @@ class BattleEntityChildView extends BattleChildView_1.BattleChildView {
         return ObjectSystem_1.ObjectSystem.IsValid(this.Jh)
     }
     ListenForAttributeChanged(t, e, i) {
-        t = t.GetComponent(186);
+        t = t.GetComponent(185);
         t && (t.AddListener(e, i), this.GYe.set(e, i))
     }
     RemoveListenAttributeChanged(t, e, i) {
-        t = t.GetComponent(186);
+        t = t.GetComponent(185);
         t && (t.RemoveListener(e, i), this.GYe.delete(e))
     }
     kYe(t) {
-        var e = t.GetComponent(186);
+        var e = t.GetComponent(185);
         if (e)
             for (var [i, s] of this.GYe) e.RemoveListener(i, s)
     }

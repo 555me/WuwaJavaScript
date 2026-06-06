@@ -7,7 +7,7 @@ const UE = require("ue"),
     LogicDataRebound_1 = require("../LogicDataClass/LogicDataRebound");
 class BulletDataExecution {
     constructor(t) {
-        this.Pe = void 0, this.Y6o = !1, this.J6o = void 0, this.MovementReplaced = !1, this.ReboundBitMask = 0, this.SupportCamp = void 0, this.HasReboundInternal = !1, this.hn_ = void 0, this.dv1 = void 0, this.mv1 = !1, this.z6o = void 0, this.Z6o = void 0, this.e8o = void 0, this.t8o = void 0, this.i8o = void 0, this.o8o = void 0, this.r8o = void 0, this.n8o = void 0, this.s8o = void 0, this.Pe = t
+        this.Pe = void 0, this.Y6o = !1, this.J6o = void 0, this.MovementReplaced = !1, this.ReboundBitMask = 0, this.SupportCamp = void 0, this.HasReboundInternal = !1, this.hn_ = void 0, this.dv1 = void 0, this.mv1 = !1, this.z6o = void 0, this.lNp = void 0, this.Z6o = void 0, this.e8o = void 0, this.t8o = void 0, this.i8o = void 0, this.o8o = void 0, this.r8o = void 0, this.n8o = void 0, this.s8o = void 0, this.Pe = t
     }
     get GbDataList() {
         return this.InitGbGroup(), this.J6o
@@ -55,6 +55,9 @@ class BulletDataExecution {
             for (let t = 0; t < i.Num(); ++t) this.z6o.push(Number(i.Get(t)))
         }
         return this.z6o
+    }
+    get WaitEnterGeReply() {
+        return void 0 === this.lNp && (this.lNp = this.Pe.等待回包过程中不重复触发进入GE), this.lNp
     }
     get SendGameplayEventTagToVictim() {
         return void 0 === this.Z6o && (this.Z6o = this.Pe.命中后对受击者发射GameplayEvent标签), this.Z6o

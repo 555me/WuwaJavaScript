@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.MediumItemGridRoleDevTagComponent = void 0;
 const UE = require("ue"),
+    RoleDevelopDefine_1 = require("../../../RoleUi/RoleDevelop/RoleDevelopDefine"),
     LguiUtil_1 = require("../../../Util/LguiUtil"),
     MediumItemGridComponent_1 = require("./MediumItemGridComponent");
 class MediumItemGridRoleDevTagComponent extends MediumItemGridComponent_1.MediumItemGridComponent {
@@ -15,9 +16,18 @@ class MediumItemGridRoleDevTagComponent extends MediumItemGridComponent_1.Medium
     GetResourceId() {
         return "UiItem_RoleDevelopTag"
     }
-    OnRefresh(e) {
-        var t = void 0 !== e;
-        this.SetActive(t), t && (0 === e ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "RoleProject_Prospect") : 1 === e ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "RoleProject_Review") : 2 === e ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "RoleProject_Popular") : 3 === e && this.SetActive(!1))
+    OnRefresh(o) {
+        var e = void 0 !== o;
+        if (this.SetActive(e), e) {
+            let e = "";
+            if (0 === o) e = "RoleProject_Prospect";
+            else if (1 === o) e = "RoleProject_Review";
+            else {
+                if (2 !== o) return void this.SetActive(!1);
+                e = "RoleProject_Popular"
+            }
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e), this.GetTexture(0).SetColor(UE.Color.FromHex(RoleDevelopDefine_1.roleDevelopHotRoleTagColor[o]))
+        }
     }
     GetLayoutLevel() {
         return 1

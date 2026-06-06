@@ -19,23 +19,25 @@ const UE = require("ue"),
     FloroRanchCurrencyItem_1 = require("./Item/FloroRanchCurrencyItem");
 class FloroRanchCardGroupSelectView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.kau = void 0, this.kRu = [], this.ORu = [], this.MOu = void 0, this.IRe = void 0, this.xQu = void 0, this.Y5i = () => {
+        super(...arguments), this.kau = void 0, this.kRu = [], this.d_0 = new Set, this.MOu = void 0, this.IRe = void 0, this.xQu = void 0, this.Y5i = () => {
             var e = new FloroRanchCardItem_1.FloroRanchCardItem;
-            return e.SetToggleCallBack(this.CardToggleClick), e
+            return e.SetActivityDataType(ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurrentActivityData()?.ActivityDataType ?? 0), e.SetToggleCallBack(this.CardToggleClick), e
         }, this.CardToggleClick = (e, t) => {
-            var r = this.ORu.indexOf(t); - 1 !== r ? this.ORu.splice(r, 1) : this.ORu.push(t), this.GetButton(3).SetSelfInteractive(0 < this.ORu.length)
+            this.d_0.has(e) ? this.d_0.delete(e) : this.d_0.add(e), this.GetButton(3).SetSelfInteractive(0 < this.d_0.size)
         }, this.L3e = () => {
-            var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(339);
-            e.FunctionMap.set(2, () => {
-                var e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchCardInGameRedDot) ?? new Set;
-                for (const i of this.ORu) e.has(i) || e.add(i);
-                LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchCardInGameRedDot, e);
-                var t = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData().Id,
-                    r = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId;
-                FloroRanchController_1.FloroRanchController.SendFloroRanchPlaySelectCardGroupRequest(t, r, this.ORu, e => {
+            const s = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurrentActivityData();
+            var e;
+            s && ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(339)).FunctionMap.set(2, () => {
+                var e = [...this.d_0].map(e => this.kRu[e]),
+                    t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchCardInGameRedDot) ?? new Set;
+                for (const o of e) t.has(o) || t.add(o);
+                LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchCardInGameRedDot, t);
+                var r = s.Id,
+                    i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId;
+                FloroRanchController_1.FloroRanchController.SendFloroRanchPlaySelectCardGroupRequest(r, i, e, e => {
                     this.$Ge()
                 })
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
+            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
         }, this.Ucu = e => {
             "ListShow" === e && this.BWu()
         }, this.$Ge = () => {
@@ -80,7 +82,9 @@ class FloroRanchCardGroupSelectView extends UiViewBase_1.UiViewBase {
     }
     BWu() {
         this.kau.RefreshByDataAsync(this.kRu).then(() => {
-            this.kWu(), this.ORu.push(...this.kRu), this.GetButton(3).SetSelfInteractive(0 < this.ORu.length);
+            this.kWu(), this.d_0.clear();
+            for (let e = 0; e < this.kRu.length; e++) this.d_0.add(e);
+            this.GetButton(3).SetSelfInteractive(0 < this.d_0.size);
             for (const e of this.kau.GetLayoutItemList()) e.SetToggleState(!0)
         })
     }

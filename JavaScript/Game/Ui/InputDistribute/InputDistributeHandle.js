@@ -88,6 +88,9 @@ class InputDistributeHandle {
     CallIgnoreLimit(t) {
         this.jkl.Call(t)
     }
+    HasIgnoreLimit() {
+        return 0 < this.jkl.Length()
+    }
     GetInputDistributeTag() {
         return this.$mr
     }

@@ -9,7 +9,8 @@ const EventDefine_1 = require("../../../Common/Event/EventDefine"),
 class AiStateMachineConditionCheckGroupPatrol extends AiStateMachineCondition_1.AiStateMachineCondition {
     constructor() {
         super(...arguments), this.Rwu = e => {
-            this.Node && this.Node.Activated && e === this.Node.Entity.Id && (e = ModelManager_1.ModelManager.MonsterGroupPatrolModel.GetMonsterInfoByEntityId(this.Node.Entity.Id), this.ResultSelf = !!e, this.Node.Owner.TickStateMachine(this.Result, "AiStateMachineConditionCheckGroupPatrol", this.Node.Name))
+            var t;
+            this.Node && this.Node.Activated && !!(t = ModelManager_1.ModelManager.MonsterGroupPatrolModel.GetMonsterInfoByEntityId(this.Node.Entity.Id)) !== this.ResultSelf && (this.ResultSelf = !!t, this.Node.Owner.TickStateMachine(this.Result, "AiStateMachineConditionCheckGroupPatrol", this.Node.Name))
         }
     }
     RegisterEvents() {

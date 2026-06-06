@@ -20,10 +20,10 @@ const ue_1 = require("ue"),
     WorldLevelController_1 = require("../WorldLevel/WorldLevelController");
 class PlayerInfoController extends UiControllerBase_1.UiControllerBase {
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(22491, PlayerInfoController.dXi), Net_1.Net.Register(21854, PlayerInfoController.CXi)
+        Net_1.Net.Register(19211, PlayerInfoController.dXi), Net_1.Net.Register(28064, PlayerInfoController.CXi)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(22491), Net_1.Net.UnRegister(21854)
+        Net_1.Net.UnRegister(19211), Net_1.Net.UnRegister(28064)
     }
     static gXi() {
         var e = ModelManager_1.ModelManager.PlayerInfoModel.GetNumberPropById(9);

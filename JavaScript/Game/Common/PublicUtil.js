@@ -81,6 +81,14 @@ class PublicUtil {
         var a = BaseConfigController_1.BaseConfigController.GetGARUrl();
         if (a) return a + `/UserRegion/GetUserInfo?loginType=${t}&userId=${e}&token=${i}&area=${o}&userName=` + r
     }
+    static GetXboxRegionUrl() {
+        var t = BaseConfigController_1.BaseConfigController.GetGARUrl();
+        if (t) return t + "/UserRegion/GetXboxRegion"
+    }
+    static SetXboxRegionUrl() {
+        var t = BaseConfigController_1.BaseConfigController.GetGARUrl();
+        if (t) return t + "/UserRegion/SetXboxRegion"
+    }
     static GetPublicInfo() {
         var t = CommonParamById_1.configCommonParamById.GetStringConfig("mail_question_key"),
             e = ModelManager_1.ModelManager.PlayerInfoModel.GetId(),

@@ -49,18 +49,18 @@ class SlidingBlocksGameAudioData {
 exports.SlidingBlocksGameAudioData = SlidingBlocksGameAudioData;
 class SlidingBlocksGameData {
     constructor() {
-        this.Context = void 0, this.GameEndReason = 0, this.ServerData = new SlidingBlocksGameServerData, this.AudioData = new SlidingBlocksGameAudioData, this.OriginTransform = void 0, this.PlayMode = "Normal", this.Direction = IQuest_1.ETetrisDirection.UpDown, this.AvailableTetrominoConfigs = [], this.SequenceEntityPbDataId = 0, this.SequenceEntityInitState = void 0, this.Time = 0, this.FallSpeed = 0, this.PrepareTime = 0, this.InitPrepareTime = 0, this.Score = 0, this.SpeedLevel = 1, this.SpeedUpTime = 0, this.GridSize = Vector2D_1.Vector2D.Create(), this.PlayerCoord = Vector2D_1.Vector2D.Create(), this.PresetBlocks = void 0, this.GridColumns = new Map, this.GridRows = new Map, this.AllTetrominoList = [], this.WaitRemoveTetrominoList = [], this.TickMinos = new Map, this.CurSpawnTetrominoList = void 0, this.CurSpawnTetrominoListIndex = 0, this.UEC = void 0, this.NextTetrominoSpawnCd = 0, this.IsProcessLineClear = !1, this.MainLineSequenceStart = !1, this.MainLineGameCompleteTriggered = !1, this.Targets = void 0, this.AreaLoopEffectHandle = 0, this.AreaLoop2EffectHandle = 0, this.CharacterOutlineEffectHandle = 0, this.CubeDestroyEffect = void 0, this.GridMinX = .5, this.RemoveMinoData = (i, t, e) => {
-            var s = this.xEC(i, t),
-                o = this.BEC(i, t),
+        this.Context = void 0, this.GameEndReason = 0, this.ServerData = new SlidingBlocksGameServerData, this.AudioData = new SlidingBlocksGameAudioData, this.OriginTransform = void 0, this.PlayMode = "Normal", this.Direction = IQuest_1.ETetrisDirection.UpDown, this.AvailableTetrominoConfigs = [], this.SequenceEntityPbDataId = 0, this.SequenceEntityInitState = void 0, this.Time = 0, this.FallSpeed = 0, this.PrepareTime = 0, this.InitPrepareTime = 0, this.Score = 0, this.SpeedLevel = 1, this.SpeedUpTime = 0, this.GridSize = Vector2D_1.Vector2D.Create(), this.PlayerCoord = Vector2D_1.Vector2D.Create(), this.PresetBlocks = void 0, this.GridColumns = new Map, this.GridRows = new Map, this.AllTetrominoList = [], this.WaitRemoveTetrominoList = [], this.TickMinos = new Map, this.CurSpawnTetrominoList = void 0, this.CurSpawnTetrominoListIndex = 0, this.TLC = void 0, this.NextTetrominoSpawnCd = 0, this.IsProcessLineClear = !1, this.MainLineSequenceStart = !1, this.MainLineGameCompleteTriggered = !1, this.Targets = void 0, this.AreaLoopEffectHandle = 0, this.AreaLoop2EffectHandle = 0, this.CharacterOutlineEffectHandle = 0, this.CubeDestroyEffect = void 0, this.GridMinX = .5, this.RemoveMinoData = (i, t, e) => {
+            var s = this.RLC(i, t),
+                o = this.LLC(i, t),
                 s = s && o;
             return s && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "RemoveMinoData", ["x", i], ["y", t], ["reason", e]), s
         }
     }
     get CurTetromino() {
-        return this.UEC
+        return this.TLC
     }
     set CurTetromino(i) {
-        this.UEC = i
+        this.TLC = i
     }
     get GridMaxX() {
         return this.GridSize.X - .5
@@ -97,29 +97,29 @@ class SlidingBlocksGameData {
         for (var [, i] of this.GridColumns) i.Clear();
         this.GridColumns.clear();
         for (var [, t] of this.GridRows) t.Clear();
-        this.GridRows.clear(), this.NextTetrominoSpawnCd = 0, this.UEC = void 0, this.MainLineGameCompleteTriggered = !1, this.MainLineSequenceStart = !1, this.CurSpawnTetrominoList = void 0, this.CharacterOutlineEffectHandle = 0, this.GameEndReason = 0, this.CubeDestroyEffect = void 0
+        this.GridRows.clear(), this.NextTetrominoSpawnCd = 0, this.TLC = void 0, this.MainLineGameCompleteTriggered = !1, this.MainLineSequenceStart = !1, this.CurSpawnTetrominoList = void 0, this.CharacterOutlineEffectHandle = 0, this.GameEndReason = 0, this.CubeDestroyEffect = void 0
     }
     AddMinoData(i, t, e, s) {
-        var o = this.kEC(i, t, e),
-            e = this.qEC(i, t, e),
+        var o = this.bLC(i, t, e),
+            e = this.wLC(i, t, e),
             o = o && e;
         return o && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "AddMinoData", ["x", i], ["y", t], ["reason", s]), o
     }
-    kEC(i, t, e) {
+    bLC(i, t, e) {
         if (i < 0 || i >= this.GridSize.X || t < 0 || t >= this.GridSize.Y) return !1;
         let s = this.GridColumns.get(i);
         return s || (s = new TetrisGridColumn_1.TetrisGridColumn(this, i), this.GridColumns.set(i, s)), s.AddData(t, e)
     }
-    xEC(i, t) {
+    RLC(i, t) {
         i = this.GridColumns.get(i);
         return !!i && i.RemoveData(t)
     }
-    qEC(i, t, e) {
+    wLC(i, t, e) {
         if (i < 0 || i >= this.GridSize.X || t < 0 || t >= this.GridSize.Y) return !1;
         let s = this.GridRows.get(t);
         return s || (s = new TetrisGridRow_1.TetrisGridRow(this, t, this.GridSize.X), this.GridRows.set(t, s)), s.AddData(i, e)
     }
-    BEC(i, t) {
+    LLC(i, t) {
         t = this.GridRows.get(t);
         return !!t && t.RemoveData(i)
     }

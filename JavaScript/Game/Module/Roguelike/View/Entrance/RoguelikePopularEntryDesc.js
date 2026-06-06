@@ -17,10 +17,10 @@ const puerts_1 = require("puerts"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class RoguelikePopularEntryDesc extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.OverviewId = 0, this.fKC = "", this.SPe = void 0, this.CKC = void 0, this.pKC = void 0, this.ShowState = !0, this.vKC = !1, this.yKC = CommonParamById_1.configCommonParamById.GetFloatConfig("RoguelikeEntryDescTweenTime") ?? .1, this.SKC = 0, this.EH1 = void 0, this.MKC = t => {
+        super(...arguments), this.OverviewId = 0, this.wZC = "", this.SPe = void 0, this.PZC = void 0, this.AZC = void 0, this.ShowState = !0, this.UZC = !1, this.DZC = CommonParamById_1.configCommonParamById.GetFloatConfig("RoguelikeEntryDescTweenTime") ?? .1, this.xZC = 0, this.EH1 = void 0, this.BZC = t => {
             this.x_t(MathUtils_1.MathUtils.Clamp(t, 0, 1), this.ShowState)
         }, this.Mmu = () => {
-            this.vKC && (this.EKC(), this.ShowState) && this.SPe?.PlayOrReplaySequenceByName("Start")
+            this.UZC && (this.kZC(), this.ShowState) && this.SPe?.PlayOrReplaySequenceByName("Start")
         }
     }
     OnRegisterComponent() {
@@ -30,23 +30,23 @@ class RoguelikePopularEntryDesc extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.pKC = (0, puerts_1.toManualReleaseDelegate)(this.MKC)
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.AZC = (0, puerts_1.toManualReleaseDelegate)(this.BZC)
     }
     OnBeforeDestroy() {
-        this.fxC(), this.IKC(), (0, puerts_1.releaseManualReleaseDelegate)(this.MKC)
+        this.yqC(), this.qZC(), (0, puerts_1.releaseManualReleaseDelegate)(this.BZC)
     }
     x_t(t, e) {
-        e = this.SKC * (e ? t : 1 - t);
+        e = this.xZC * (e ? t : 1 - t);
         this.RootItem?.SetHeight(e)
     }
     O1a() {
-        this.GetUiSizeControlByOther(0).SetEnable(!1), this.fxC(), this.CKC = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World, this.pKC, 0, 1, this.yKC), this.CKC && (this.CKC.SetEase(14), this.CKC.OnCompleteCallBack.Bind(this.Mmu)), this.vKC = !0
+        this.GetUiSizeControlByOther(0).SetEnable(!1), this.yqC(), this.PZC = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World, this.AZC, 0, 1, this.DZC), this.PZC && (this.PZC.SetEase(14), this.PZC.OnCompleteCallBack.Bind(this.Mmu)), this.UZC = !0
     }
-    EKC() {
-        this.vKC = !1, this.RootItem.SetAlpha(1), this.x_t(1, this.ShowState), this.GetUiSizeControlByOther(0).SetEnable(!0), this.SetUiActive(this.ShowState)
+    kZC() {
+        this.UZC = !1, this.RootItem.SetAlpha(1), this.x_t(1, this.ShowState), this.GetUiSizeControlByOther(0).SetEnable(!0), this.SetUiActive(this.ShowState)
     }
-    fxC() {
-        this.CKC && (this.CKC.Kill(), this.CKC = void 0)
+    yqC() {
+        this.PZC && (this.PZC.Kill(), this.PZC = void 0)
     }
     Refresh(t, e, i) {
         this.OverviewId = t;
@@ -67,7 +67,7 @@ class RoguelikePopularEntryDesc extends GridProxyAbstract_1.GridProxyAbstract {
                     _ = o.at(t) ?? !0;
                 h.push((_ ? 100 * n : n).toString())
             }
-            StringUtils_1.StringUtils.IsEmpty(t) || (r = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t), ...h)) !== this.fKC && (this.fKC = r, this.GetText(1).SetText(r), e && this.SPe?.PlayLevelSequenceByName("Start"), this.SKC = this.GetRootItem().GetHeight())
+            StringUtils_1.StringUtils.IsEmpty(t) || (r = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t), ...h)) !== this.wZC && (this.wZC = r, this.GetText(1).SetText(r), e && this.SPe?.PlayLevelSequenceByName("Start"), this.xZC = this.GetRootItem().GetHeight())
         }
     }
     yri(t, e) {
@@ -80,16 +80,16 @@ class RoguelikePopularEntryDesc extends GridProxyAbstract_1.GridProxyAbstract {
     Usi(t) {
         t ? this.EH1 = TimerSystem_1.GameplayTimerSystem.Delay(() => {
             this.ShowState && this.Cl(!0)
-        }, this.yKC * CommonDefine_1.MILLIONSECOND_PER_SECOND) : this.Cl(!0)
+        }, this.DZC * CommonDefine_1.MILLIONSECOND_PER_SECOND) : this.Cl(!0)
     }
-    IKC() {
+    qZC() {
         TimerSystem_1.GameplayTimerSystem.Has(this.EH1) && (TimerSystem_1.GameplayTimerSystem.Remove(this.EH1), this.EH1 = void 0)
     }
     RefreshState(t, e) {
         t !== this.ShowState ? this.yri(t, e) : t && this.Usi(e)
     }
     Reset() {
-        this.Mmu(), this.IKC()
+        this.Mmu(), this.qZC()
     }
 }
 exports.RoguelikePopularEntryDesc = RoguelikePopularEntryDesc;

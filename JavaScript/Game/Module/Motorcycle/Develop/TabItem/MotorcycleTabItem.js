@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.MotorcycleTabItem = void 0;
+}), exports.MotorcycleEditTabItem = exports.MotorcycleTabItem = void 0;
 const UE = require("ue"),
     CommonParamById_1 = require("../../../../../Core/Define/ConfigCommon/CommonParamById"),
     RedDotController_1 = require("../../../../RedDot/RedDotController"),
@@ -31,6 +31,16 @@ class MotorcycleTabItem extends CommonTabItem_1.CommonTabItem {
     UnBindPreviewRedDot() {
         this.AEg && (RedDotController_1.RedDotController.UnBindGivenUi(this.AEg, this.GetSprite(4)), this.AEg = void 0)
     }
+    SetSubRedDotVisible(e) {
+        this.GetSprite(4).SetUIActive(e)
+    }
 }
-exports.MotorcycleTabItem = MotorcycleTabItem;
+class MotorcycleEditTabItem extends(exports.MotorcycleTabItem = MotorcycleTabItem) {
+    OnStart() {
+        super.OnStart();
+        var e = CommonParamById_1.configCommonParamById.GetStringConfig("MotorEditRedDotIcon");
+        e && this.SetSpriteByPath(e, this.GetSprite(4), !0)
+    }
+}
+exports.MotorcycleEditTabItem = MotorcycleEditTabItem;
 //# sourceMappingURL=MotorcycleTabItem.js.map

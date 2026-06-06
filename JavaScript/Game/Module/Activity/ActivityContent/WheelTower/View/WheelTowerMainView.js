@@ -34,7 +34,7 @@ class WheelTowerMainView extends UiTickViewBase_1.UiTickViewBase {
         }, this.LPd = () => {
             UiManager_1.UiManager.OpenView("WheelTowerEnhanceRoleView")
         }, this.ERf = e => {
-            e === ModelManager_1.ModelManager.WheelTowerModel.ActivityData.Id && this.OGC()
+            e === ModelManager_1.ModelManager.WheelTowerModel.ActivityData.Id && this.w7C()
         }
     }
     OnRegisterComponent() {
@@ -69,7 +69,7 @@ class WheelTowerMainView extends UiTickViewBase_1.UiTickViewBase {
     }
     OnBeforeShow() {
         var e = ModelManager_1.ModelManager.WheelTowerModel,
-            i = (this.OGC(), e.GetTowerConfig()),
+            i = (this.w7C(), e.GetTowerConfig()),
             i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i.CycleName), e.ActivityData.GetCurrentSeasonId());
         0 !== i && (i = ConfigManager_1.ConfigManager.WheelTowerConfig.GetSeasonConfig(i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), i.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "WheelTower_SeasonReward_EndVersion", i.EndVersionId), this.SetTextureByPath(i.VersionIconMain, this.GetTexture(1))), this._Xg?.SetRedDotVisible(e.ActivityData.HasBossHandBookRedDot()), this.uXg?.SetRedDotVisible(!1), this.cXg?.Refresh(), this.dXg?.Refresh()
     }
@@ -79,7 +79,7 @@ class WheelTowerMainView extends UiTickViewBase_1.UiTickViewBase {
             i = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(i.EndShowTime, t);
         this.GetText(3)?.SetText(i)
     }
-    OGC() {
+    w7C() {
         var e = ModelManager_1.ModelManager.WheelTowerModel,
             i = e.ActivityData.GetReceivedSeasonRewardIds().length,
             t = e.ActivityData.GetSeasonTaskList().length,

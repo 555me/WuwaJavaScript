@@ -17,7 +17,7 @@ class BossPilingTaskView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
         super(...arguments), this.lqe = void 0, this.mll = void 0, this.dll = void 0, this.H3e = void 0, this.CNe = void 0, this.g3e = t => {
             ModelManager_1.ModelManager.BossPilingModel.CloseActivityView(t)
-        }, this.HqC = () => {
+        }, this.a4C = () => {
             var t = new BossPilingRewardTabItem;
             return t.SetClickCallBack(this.gll), t
         }, this.rOe = () => {
@@ -44,7 +44,7 @@ class BossPilingTaskView extends UiTickViewBase_1.UiTickViewBase {
     OnStart() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBossPilingReward, this.Z3e), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(() => {
             this.CloseMe()
-        }), this.lqe.SetTitleByTextIdAndArgNew("BossPilingActivity_RewardTitle"), this.mll = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.HqC), this.H3e = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), this.rOe), this.CNe = ModelManager_1.ModelManager.BossPilingModel.GetActivityData();
+        }), this.lqe.SetTitleByTextIdAndArgNew("BossPilingActivity_RewardTitle"), this.mll = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.a4C), this.H3e = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), this.rOe), this.CNe = ModelManager_1.ModelManager.BossPilingModel.GetActivityData();
         var [t, i] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(this.CNe);
         this.GetText(5)?.SetUIActive(t), this.GetText(5)?.SetText(i)
     }

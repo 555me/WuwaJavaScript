@@ -65,7 +65,7 @@ let MotorAnimationSyncComponent = MotorAnimationSyncComponent_1 = class MotorAni
     }
     Kog() {
         var t, o;
-        0 !== this.PendingAnimInfos.length && ((t = Protocol_1.Aki.Protocol.Aog.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.ActorComp.CreatureData.GetCreatureDataId()), t.Tog = this.PendingAnimInfos, (o = Protocol_1.Aki.Protocol.dog.create()).bog.push(t), o.uhh = ModelManager_1.ModelManager.OnlineModel.OwnerId, Net_1.Net.Send(29961, o), this.jog = Time_1.Time.NowSeconds, this.PendingAnimInfos = [])
+        0 !== this.PendingAnimInfos.length && ((t = Protocol_1.Aki.Protocol.Aog.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.ActorComp.CreatureData.GetCreatureDataId()), t.Tog = this.PendingAnimInfos, (o = Protocol_1.Aki.Protocol.dog.create()).bog.push(t), o.uhh = ModelManager_1.ModelManager.OnlineModel.OwnerId, Net_1.Net.Send(26931, o), this.jog = Time_1.Time.NowSeconds, this.PendingAnimInfos = [])
     }
     ReceiveMotorAnimSample(t) {
         for (const o of t) this.ZHr.AddRear(o)

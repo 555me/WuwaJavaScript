@@ -17,7 +17,9 @@ const dualSenseWirelessController = "1356_3302",
     XboxOneSController = "1118_765",
     xboxWirelessAdapterForWindows = "1118_766",
     backboneOne = "13706_*",
-    nsPro = "1406_8201";
+    nsPro = "1406_8201",
+    razerWolverineV2Pro = "5426_4112",
+    razerRaijuTournament = "5426_4103";
 exports.deviceIdMap = new Map([
     [dualSenseWirelessController, 3],
     [dualSenseEdgeWirelessController, 3],
@@ -34,6 +36,8 @@ exports.deviceIdMap = new Map([
     [XboxOneSController, 2],
     [xboxWirelessAdapterForWindows, 2],
     [backboneOne, 6],
-    [nsPro, 7]
+    [nsPro, 7],
+    [razerWolverineV2Pro, 4],
+    [razerRaijuTournament, 4]
 ]);
 //# sourceMappingURL=PlatformDefine.js.map

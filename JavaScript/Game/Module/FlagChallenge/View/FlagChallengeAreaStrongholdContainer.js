@@ -11,8 +11,8 @@ const UE = require("ue"),
     FlagChallengeAreaStrongholdItem_1 = require("./FlagChallengeAreaStrongholdItem");
 class FlagChallengeAreaStrongholdContainer extends UiPanelBase_1.UiPanelBase {
     constructor(e, t, a) {
-        super(), this.LOe = void 0, this.yq = void 0, this.L9e = void 0, this.VsC = new Map, this.HsC = void 0, this.jsC = void 0, this.$sC = e => {
-            this.jsC && this.jsC !== e && this.VsC.get(this.jsC).SetSelected(!1), this.jsC = e, this.HsC?.(e)
+        super(), this.LOe = void 0, this.yq = void 0, this.L9e = void 0, this.zaC = new Map, this.ZaC = void 0, this.ehC = void 0, this.thC = e => {
+            this.ehC && this.ehC !== e && this.zaC.get(this.ehC).SetSelected(!1), this.ehC = e, this.ZaC?.(e)
         }, this.LOe = e, this.yq = t, this.L9e = a
     }
     OnRegisterComponent() {
@@ -23,7 +23,7 @@ class FlagChallengeAreaStrongholdContainer extends UiPanelBase_1.UiPanelBase {
     }
     async OnBeforeStartAsync() {
         var e = [];
-        for (const t of ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe).GetAreaStrongholdDataList(this.L9e)) e.push(this.WsC(t));
+        for (const t of ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LOe).GetAreaStrongholdDataList(this.L9e)) e.push(this.ihC(t));
         await Promise.all(e)
     }
     OnStart() {
@@ -35,20 +35,20 @@ class FlagChallengeAreaStrongholdContainer extends UiPanelBase_1.UiPanelBase {
             a.SetSizeFromTexture()
         })
     }
-    async WsC(e) {
+    async ihC(e) {
         var t = this.GetItem(1),
             a = e.IsBossStronghold() ? "UiItem_UnoccupiedFlagBoss" : "UiItem_UnoccupiedFlagLarger",
             i = new FlagChallengeAreaStrongholdItem_1.FlagChallengeAreaStrongholdItem(e);
-        await i.CreateByResourceIdAsync(a, t), i.GetRootItem().SetUIRelativeLocation(e.GetUiRelativePos()), i.SetClickCallback(this.$sC), i.SetUiActive(!0), this.VsC.set(e.Id, i), !e.IsBossStronghold() && Info_1.Info.IsPcPlatform() && i.GetRootItem().SetUIItemScale(new UE.Vector(.8, .8, 1))
+        await i.CreateByResourceIdAsync(a, t), i.GetRootItem().SetUIRelativeLocation(e.GetUiRelativePos()), i.SetClickCallback(this.thC), i.SetUiActive(!0), this.zaC.set(e.Id, i), !e.IsBossStronghold() && Info_1.Info.IsPcPlatform() && i.GetRootItem().SetUIItemScale(new UE.Vector(.8, .8, 1))
     }
     SetItemSelectChangeCallback(e) {
-        this.HsC = e
+        this.ZaC = e
     }
     SetItemSelect(e) {
-        this.VsC.get(e)?.SetSelected(!0, !0)
+        this.zaC.get(e)?.SetSelected(!0, !0)
     }
     GetBossStrongholdItem() {
-        for (const e of this.VsC.values())
+        for (const e of this.zaC.values())
             if (e.GetIsBoss()) return e
     }
 }

@@ -28,7 +28,7 @@ class MonthCardView extends UiTabViewBase_1.UiTabViewBase {
             var e;
             this.tFi && (e = ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsById(PayShopDefine_1.MONTH_CARD_SHOP_ID), ControllerHolder_1.ControllerHolder.PayGiftController.SdkPay(e.GetGoodsData().Id))
         }, this.rFi = () => {
-            this.nFi(), this.sFi()
+            this.RefreshView()
         }, this.Wih = () => {
             PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.ShowPlayStationStoreIcon(0)
         }
@@ -62,7 +62,7 @@ class MonthCardView extends UiTabViewBase_1.UiTabViewBase {
         this.Z2i = new GetItemPanel, await this.Z2i.CreateByActorAsync(this.GetItem(5).GetOwner()), this.AddChild(this.Z2i), this.eFi = new GetItemPanel, await this.eFi.CreateByActorAsync(this.GetItem(6).GetOwner()), this.AddChild(this.eFi)
     }
     OnBeforeShow() {
-        this.Wih()
+        this.RefreshView(), this.Wih()
     }
     OnStart() {
         this.z2i = new ButtonAndTextItem_1.ButtonAndTextItem(this.GetItem(4)), this.z2i.BindCallback(this.oFi);
@@ -118,6 +118,9 @@ class MonthCardView extends UiTabViewBase_1.UiTabViewBase {
             t = this.GetItem(8),
             i = this.GetItem(7);
         e ? (this.tFi = !0, this.z2i.RefreshEnable(!0), this.z2i.SetActive(!0), i.SetUIActive(!0), t.SetUIActive(!1), this.D3g?.RefreshByGoodsId(PayShopDefine_1.MONTH_CARD_SHOP_ID)) : (this.tFi = !1, this.z2i.RefreshEnable(!1), this.z2i.SetActive(!1), i.SetUIActive(!1), t.SetUIActive(!0), this.D3g?.SetUiActive(!1))
+    }
+    RefreshView() {
+        this.nFi(), this.sFi()
     }
 }
 exports.MonthCardView = MonthCardView;
