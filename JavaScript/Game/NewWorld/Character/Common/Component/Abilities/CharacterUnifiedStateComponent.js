@@ -191,24 +191,13 @@ let CharacterUnifiedStateComponent = CharacterUnifiedStateComponent_1 = class Ch
         this.CurrentAimType = t, this.ActorComponent.UseControllerRotation = !0, this.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection), this.Entity.GetComponent(70)?.OnEnterAimShoot()
     }
     ExitAimStatus() {
-        this.ActorComponent.UseControllerRotation = !1, this.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection && this.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.FaceDirection), this.Entity.GetComponent(70)?.OnExitAimShoot()
-    }
-    SetDirectionState(t) {
-        var e;
-        this.ActorComponent.IsAutonomousProxy && (e = this.DirectionState, this.Qkr(t)) && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharOnDirectionStateChanged, e, t)
+        this.ActorComponent.UseControllerRotation = !1, this.DirectionState !== CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection || this.Entity.GetComponent(36)?.TryRestoreLookAt() || this.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.FaceDirection), this.Entity.GetComponent(70)?.OnExitAimShoot()
     }
     SetDirectionStateHandle(t) {
-        this.Qkr(t)
-    }
-    Qkr(t) {
-        var e = this.DirectionState;
-        return e !== t && (this.UpdateDirectionTag(e, t), !0)
+        this.SetDirectionStateInternal(t)
     }
     get DirectionState() {
         return this.CachedDirectionState
-    }
-    UpdateDirectionTag(t, e) {
-        this.ClearDirectionTag(t), this.AddDirectionTag(e), this.CachedDirectionState = e
     }
     ClearDirectionTag(t) {
         t === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection && this.ExitAimState(), this.TagComponent.RemoveTag(-742468192)

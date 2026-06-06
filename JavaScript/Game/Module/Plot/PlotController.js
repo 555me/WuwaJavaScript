@@ -31,8 +31,7 @@ const cpp_1 = require("cpp"),
     PlotSequenceInertiaKeeper_1 = require("./PlotSequenceInertiaKeeper"),
     PlotSwitchSubLevel_1 = require("./PlotSwitchSubLevel"),
     PlotAspectTransformView_1 = require("./PlotView/PlotAspectTransformView"),
-    PlotViewManager_1 = require("./PlotView/PlotViewManager"),
-    SequenceController_1 = require("./Sequence/SequenceController");
+    PlotViewManager_1 = require("./PlotView/PlotViewManager");
 class PlotController extends UiControllerBase_1.UiControllerBase {
     static OnInit() {
         return this.EYi = !1, ResourceSystem_1.ResourceSystem.LoadAsync(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.PlotGoBattleMaterialPath, UE.PD_CharacterControllerData_C, e => {
@@ -94,30 +93,30 @@ class PlotController extends UiControllerBase_1.UiControllerBase {
         PerfSightController_1.PerfSightController.IsEnable && (cpp_1.FKuroPerfSightHelper.BeginExtTag("Plot"), this.qwa = `Plot_${e.FlowListName}_` + e.FlowId, cpp_1.FKuroPerfSightHelper.BeginExtTag(this.qwa)), ModelManager_1.ModelManager.PlotModel.IsInPlot = !0, ModelManager_1.ModelManager.PlotModel.PlotStartFrame = Time_1.Time.Frame, ModelManager_1.ModelManager.PlotModel.FlowListName = e.FlowListName, ModelManager_1.ModelManager.PlotModel.CurContext = e.Context, ModelManager_1.ModelManager.PlotModel.IsServerNotify = e.IsServerNotify, ModelManager_1.ModelManager.PlotModel.IsAsync = e.IsAsync, ModelManager_1.ModelManager.PlotModel.KeepBgAudio = e.KeepMusic, ModelManager_1.ModelManager.PlotModel.PlotResult.Reset(), ModelManager_1.ModelManager.PlotModel.PlotResult.FlowListName = e.FlowListName, ModelManager_1.ModelManager.PlotModel.PlotResult.FlowId = e.FlowId, ModelManager_1.ModelManager.PlotModel.PlotResult.StateId = e.StateId, ModelManager_1.ModelManager.PlotModel.PlotResult.FlowIncId = e.FlowIncId, e.IsBackground || "LevelA" !== e.PlotLevel && "LevelB" !== e.PlotLevel || ModelManager_1.ModelManager.PlotModel.SetInPlotGameBudget(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotNetworkStart, e)
     }
     static OnEndPlotNetwork() {
-        PlotSequenceInertiaKeeper_1.PlotSequenceInertiaKeeper.Stop("PlotController.OnEndPlotNetwork"), PerfSightController_1.PerfSightController.IsEnable && (cpp_1.FKuroPerfSightHelper.EndExtTag("Plot"), cpp_1.FKuroPerfSightHelper.EndExtTag(this.qwa), this.qwa = ""), ModelManager_1.ModelManager.PlotModel.KeepBgAudio = !1, ModelManager_1.ModelManager.PlotModel.ResetAudioState(), ModelManager_1.ModelManager.PlotModel.IsInPlot = !1, ModelManager_1.ModelManager.PlotModel.FinishMontage(), SequenceController_1.SequenceController.ManualFinish(), ModelManager_1.ModelManager.PlotModel.SetRender(!1), ModelManager_1.ModelManager.PlotModel.SetInPlotGameBudget(!1), ModelManager_1.ModelManager.PlotModel.FinishTemplate(), ModelManager_1.ModelManager.PlotModel.PlotWeather.OnPlotEnd(), ModelManager_1.ModelManager.PlotModel.PlotTimeOfDay.OnPlotEnd(), ModelManager_1.ModelManager.PlotModel.PlotCleanRange.Close(), ModelManager_1.ModelManager.PlotModel.PlotAvg.OnPlotEnd(), ModelManager_1.ModelManager.PlotModel.GrayOptionMap.clear(), ModelManager_1.ModelManager.PlotModel.PlotConfig.DisableInput = !1, ModelManager_1.ModelManager.PlotModel.IsTipsViewShowed = !1, ModelManager_1.ModelManager.PlotModel.CurTalkItem = void 0, ModelManager_1.ModelManager.PlotModel.CurShowTalk = void 0, ModelManager_1.ModelManager.PlotModel.TimeLimitedOptionTag = !1, ModelManager_1.ModelManager.PlotModel.EntitySequenceInteractTag = !1, ModelManager_1.ModelManager.PlotModel.IsTeleportTransitionSeq = !1, Global_1.Global.CharacterCameraManager.FadeAmount = 0, CameraController_1.CameraController.ExitDialogMode(), InputDistributeController_1.InputDistributeController.RefreshInputTag(), this.TogglePlotProtect(!1), this.EnableViewControl(!1), ModelManager_1.ModelManager.PlotModel.HasEnterMovieMode && (ModelManager_1.ModelManager.PlotModel.HasEnterMovieMode = !1, ControllerHolder_1.ControllerHolder.MovieModeController.ExitMovieMode({
+        PlotSequenceInertiaKeeper_1.PlotSequenceInertiaKeeper.Stop("PlotController.OnEndPlotNetwork"), PerfSightController_1.PerfSightController.IsEnable && (cpp_1.FKuroPerfSightHelper.EndExtTag("Plot"), cpp_1.FKuroPerfSightHelper.EndExtTag(this.qwa), this.qwa = ""), ModelManager_1.ModelManager.PlotModel.KeepBgAudio = !1, ModelManager_1.ModelManager.PlotModel.ResetAudioState(), ModelManager_1.ModelManager.PlotModel.IsInPlot = !1, ModelManager_1.ModelManager.PlotModel.FinishMontage(), ControllerHolder_1.ControllerHolder.SequenceController.ManualFinish(), ModelManager_1.ModelManager.PlotModel.SetRender(!1), ModelManager_1.ModelManager.PlotModel.SetInPlotGameBudget(!1), ModelManager_1.ModelManager.PlotModel.FinishTemplate(), ModelManager_1.ModelManager.PlotModel.PlotWeather.OnPlotEnd(), ModelManager_1.ModelManager.PlotModel.PlotTimeOfDay.OnPlotEnd(), ModelManager_1.ModelManager.PlotModel.PlotCleanRange.Close(), ModelManager_1.ModelManager.PlotModel.PlotAvg.OnPlotEnd(), ModelManager_1.ModelManager.PlotModel.GrayOptionMap.clear(), ModelManager_1.ModelManager.PlotModel.PlotConfig.DisableInput = !1, ModelManager_1.ModelManager.PlotModel.IsTipsViewShowed = !1, ModelManager_1.ModelManager.PlotModel.CurTalkItem = void 0, ModelManager_1.ModelManager.PlotModel.CurShowTalk = void 0, ModelManager_1.ModelManager.PlotModel.TimeLimitedOptionTag = !1, ModelManager_1.ModelManager.PlotModel.EntitySequenceInteractTag = !1, ModelManager_1.ModelManager.PlotModel.IsTeleportTransitionSeq = !1, Global_1.Global.CharacterCameraManager.FadeAmount = 0, CameraController_1.CameraController.ExitDialogMode(), InputDistributeController_1.InputDistributeController.RefreshInputTag(), this.TogglePlotProtect(!1), this.EnableViewControl(!1), ModelManager_1.ModelManager.PlotModel.HasEnterMovieMode && (ModelManager_1.ModelManager.PlotModel.HasEnterMovieMode = !1, ControllerHolder_1.ControllerHolder.MovieModeController.ExitMovieMode({
             BlendTime: 0
         }));
         var e = ModelManager_1.ModelManager.PlotModel.PlotResult;
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotNetworkEnd, e), UiManager_1.UiManager.IsViewOpen("MusicSubtitleView") && UiManager_1.UiManager.CloseView("MusicSubtitleView"), ControllerHolder_1.ControllerHolder.PreloadControllerNew.RemovePlot(e.FlowListName, e.FlowId, e.StateId), ModelManager_1.ModelManager.PreloadModelNew.PlotUiAssetManager.RemovePlotUiAsset(e.FormatId), ControllerHolder_1.ControllerHolder.FlowController.RunDeferredSeamlessFinalizeOnPlotEnd(), e.Reset(), ModelManager_1.ModelManager.PlotModel.ClearContext(), ModelManager_1.ModelManager.PlotModel.PlotTextReplacer.Clear(), 0 < ModelManager_1.ModelManager.PlotModel.PlotPendingList.length ? (ModelManager_1.ModelManager.PlotModel.IsBackInteractionAfterFlow = !1, this.EndInteraction(!0)) : (ModelManager_1.ModelManager.PlotModel.IsBackInteractionAfterFlow && (ModelManager_1.ModelManager.PlotModel.IsBackInteractionAfterFlow = !1, this.TriggerInteraction()), ModelManager_1.ModelManager.SequenceModel.SkipUiWaiting = !1, ModelManager_1.ModelManager.PlotModel.SeamlessLockState = !1)
     }
-    static CloseAllUi() {
-        this.PlotViewManager.ClosePlotView(), this.PlotViewManager.CloseTipsView()
+    static CloseAllUi(e) {
+        this.PlotViewManager.ClosePlotView(e), this.PlotViewManager.CloseTipsView()
     }
-    static ClearUi() {
-        this.PlotViewManager.ClearPlotSubtitle()
+    static ClearUi(e) {
+        this.PlotViewManager.ClearPlotSubtitle(e)
     }
-    static HideUi(e) {
-        this.PlotViewManager.HidePlotUi(e)
+    static HideUi(e, t) {
+        this.PlotViewManager.HidePlotUi(e, t)
     }
     static GetCurrentViewName() {
         return this.PlotViewManager.GetCurrentViewName()
     }
-    static OpenPlotView(e, t, o) {
-        this.PlotViewManager.OpenPlotView(e, t, o)
+    static OpenPlotView(e, t, o, r) {
+        this.PlotViewManager.OpenPlotView(e, t, o, r)
     }
-    static OpenCurrentPlotView(e, t) {
-        var o = ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotViewName;
-        o ? this.PlotViewManager.OpenPlotView(o, e, t) : e?.(!0)
+    static OpenCurrentPlotView(e, t, o) {
+        var r = ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotViewName;
+        r ? this.PlotViewManager.OpenPlotView(r, e, t, o) : e?.(!0)
     }
     static WaitViewCallback(e) {
         this.PlotViewManager.WaitOpenCallback(e)

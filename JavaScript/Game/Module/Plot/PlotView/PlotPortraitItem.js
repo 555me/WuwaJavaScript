@@ -15,11 +15,11 @@ const puerts_1 = require("puerts"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
     PublicUtil_1 = require("../../../Common/PublicUtil"),
     Global_1 = require("../../../Global"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
     UiLayer_1 = require("../../../Ui/UiLayer"),
     LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer"),
-    PlotController_1 = require("../PlotController"),
     VELOCITY_FOLLOW = .01,
     ARM_LENGTH_MIN = 100,
     ARM_LENGTH_MAX = 350,
@@ -95,7 +95,7 @@ class PlotPortraitItem extends UiPanelBase_1.UiPanelBase {
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnBeforeShow() {
-        switch (this.Qzi(), this.sKe = PlotController_1.PlotController.AddTick(this.OnTick), this.Pzi.Type) {
+        switch (this.Qzi(), this.sKe = ControllerHolder_1.ControllerHolder.PlotController.AddTick(this.OnTick), this.Pzi.Type) {
             case 0:
                 this.Xzi();
                 break;
@@ -124,7 +124,7 @@ class PlotPortraitItem extends UiPanelBase_1.UiPanelBase {
         await this.SPe.PlaySequenceAsync("Close", t), this.Gzi = !1
     }
     OnAfterHide() {
-        PlotController_1.PlotController.RemoveTick(this.sKe)
+        ControllerHolder_1.ControllerHolder.PlotController.RemoveTick(this.sKe)
     }
     OnBeforeDestroy() {
         this.SPe.Clear(), this.SPe = void 0, this.wk = void 0, this.he = void 0, this.Ozi = void 0, this.zZt = 0, this.sKe = 0

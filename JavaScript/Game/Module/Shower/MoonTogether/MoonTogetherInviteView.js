@@ -95,7 +95,7 @@ class MoonTogetherInviteView extends UiViewBase_1.UiViewBase {
             r = (this.GetItem(2).SetUIActive(!i), this.GetLoopScrollViewComponent(3));
         r.RootUIComp.SetUIActive(i), i && (r.StopMovement(), this.Flo.RefreshByData(o, !1, () => {
             var e;
-            this.zo_ <= 0 || (e = o.findIndex(e => e.GetRoleId() === this.zo_)) < 0 ? this.Flo.ScrollToGridIndex(0) : (this.Flo.ScrollToGridIndexLater(e), this.Flo.DeselectCurrentGridProxy(), this.Flo.SelectGridProxy(e, !1), Info_1.Info.IsInGamepad() && (e = this.Flo.UnsafeGetGridProxy(e)?.GetToggleRootItem()) && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(e, !0))
+            this.zo_ <= 0 || (e = o.findIndex(e => e.GetRoleId() === this.zo_)) < 0 ? (this.Flo.ScrollToGridIndex(0), this.tbl(!1, 0, 0)) : (this.Flo.ScrollToGridIndexLater(e), this.Flo.DeselectCurrentGridProxy(), this.Flo.SelectGridProxy(e, !1), this.tbl(!0, this.zo_, e), Info_1.Info.IsInGamepad() && (e = this.Flo.UnsafeGetGridProxy(e)?.GetToggleRootItem()) && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(e, !0))
         }, !0)), this.Saf()
     }
     Saf() {

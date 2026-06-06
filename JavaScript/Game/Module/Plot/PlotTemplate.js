@@ -41,7 +41,6 @@ const UE = require("ue"),
     TeleportController_1 = require("../Teleport/TeleportController"),
     MovingShotManager_1 = require("./MovingShotManager"),
     PlotAudioModel_1 = require("./PlotAudioModel"),
-    PlotController_1 = require("./PlotController"),
     SequenceDefine_1 = require("./Sequence/SequenceDefine"),
     PLAYER_UNUSED_INDEX = -1,
     PLAYER_USED_ID = -1,
@@ -427,7 +426,7 @@ class PlotTemplate {
         const i = new Array;
         this.dJi = PLAYER_UNUSED_INDEX;
         for (const o of t) o !== PLAYER_USED_ID ? i.push(o) : this.dJi = t.indexOf(o);
-        this.AWl && PlotController_1.PlotController.RequestChangeRole(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 17, "剧情加载等待-npc-开始", ["", i]), WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("PlotTemplate.WaitActor", i, t => {
+        this.AWl && ControllerHolder_1.ControllerHolder.PlotController.RequestChangeRole(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 17, "剧情加载等待-npc-开始", ["", i]), WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("PlotTemplate.WaitActor", i, t => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 17, "剧情加载等待-npc-完成", ["result", t]), this.$In(i, e)
         }, WAIT_ENTITY_TIME)
     }

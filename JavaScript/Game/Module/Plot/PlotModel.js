@@ -34,7 +34,6 @@ const puerts_1 = require("puerts"),
     PlotAvg_1 = require("./Avg/PlotAvg"),
     PlotAudioModel_1 = require("./PlotAudioModel"),
     PlotCleanRange_1 = require("./PlotCleanRange"),
-    PlotController_1 = require("./PlotController"),
     PlotData_1 = require("./PlotData"),
     PlotGlobalConfig_1 = require("./PlotGlobalConfig"),
     PlotMontage_1 = require("./PlotMontage"),
@@ -133,24 +132,24 @@ class PlotConfig {
     oRC(t) {
         this.CameraMode = 0, this.CanInteractive = !1;
         var e = ModelManager_1.ModelManager.PlotModel.IsTeleportTransitionSeq;
-        this.CanSkip = CAN_SKIP && !t.NoSkip && !e || this.CanSkipDebug, this.DisableInput = !0, this.CanPause = !1, this.PlotLevel = "LevelA", this.AutoPlayState = this.AutoPlayStateCache, this.ShouldSwitchMainRole = !1, this.PauseTime = !0, this.SkipTalkWhenFighting = !1, PlotController_1.PlotController.TogglePlotProtect(!0), PlotController_1.PlotController.EnableViewControl(!1)
+        this.CanSkip = CAN_SKIP && !t.NoSkip && !e || this.CanSkipDebug, this.DisableInput = !0, this.CanPause = !1, this.PlotLevel = "LevelA", this.AutoPlayState = this.AutoPlayStateCache, this.ShouldSwitchMainRole = !1, this.PauseTime = !0, this.SkipTalkWhenFighting = !1, ControllerHolder_1.ControllerHolder.PlotController.TogglePlotProtect(!0), ControllerHolder_1.ControllerHolder.PlotController.EnableViewControl(!1)
     }
     nRC(t) {
         this.CameraMode = 0, this.CanInteractive = !0;
         var e = ModelManager_1.ModelManager.PlotModel.IsTeleportTransitionSeq;
-        this.CanSkip = CAN_SKIP && !t.NoSkip && !e || this.CanSkipDebug, this.DisableInput = !0, this.CanPause = !0, this.AutoPlayState = this.AutoPlayStateCache, this.PlotLevel = "LevelB", this.ShouldSwitchMainRole = !1, this.PauseTime = !0, this.SkipTalkWhenFighting = !1, PlotController_1.PlotController.TogglePlotProtect(!0), PlotController_1.PlotController.EnableViewControl(!1)
+        this.CanSkip = CAN_SKIP && !t.NoSkip && !e || this.CanSkipDebug, this.DisableInput = !0, this.CanPause = !0, this.AutoPlayState = this.AutoPlayStateCache, this.PlotLevel = "LevelB", this.ShouldSwitchMainRole = !1, this.PauseTime = !0, this.SkipTalkWhenFighting = !1, ControllerHolder_1.ControllerHolder.PlotController.TogglePlotProtect(!0), ControllerHolder_1.ControllerHolder.PlotController.EnableViewControl(!1)
     }
     sRC(t, e = !1) {
-        void 0 === t.UseFlowCamera ? this.CameraMode = 2 : this.CameraMode = t.UseFlowCamera ? 2 : 1, this.CanInteractive = !0, this.CanSkip = CAN_SKIP && !t.NoSkip || this.CanSkipDebug, this.DisableInput = !0, this.CanPause = !e, this.AutoPlayState = this.AutoPlayStateCache, this.PlotLevel = "LevelC", this.ShouldSwitchMainRole = t.IsSwitchMainRole, this.PauseTime = !e, this.SkipTalkWhenFighting = !1, this.ActivityGamePlayPlotConfig = t.SystemGameDialogConfigId, PlotController_1.PlotController.TogglePlotProtect(!0), PlotController_1.PlotController.EnableViewControl(ControllerHolder_1.ControllerHolder.FlowController.CheckViewControlBeginForC()), PlotController_1.PlotController.HideSummonedEntity()
+        void 0 === t.UseFlowCamera ? this.CameraMode = 2 : this.CameraMode = t.UseFlowCamera ? 2 : 1, this.CanInteractive = !0, this.CanSkip = CAN_SKIP && !t.NoSkip || this.CanSkipDebug, this.DisableInput = !0, this.CanPause = !e, this.AutoPlayState = this.AutoPlayStateCache, this.PlotLevel = "LevelC", this.ShouldSwitchMainRole = t.IsSwitchMainRole, this.PauseTime = !e, this.SkipTalkWhenFighting = !1, this.ActivityGamePlayPlotConfig = t.SystemGameDialogConfigId, ControllerHolder_1.ControllerHolder.PlotController.TogglePlotProtect(!0), ControllerHolder_1.ControllerHolder.PlotController.EnableViewControl(ControllerHolder_1.ControllerHolder.FlowController.CheckViewControlBeginForC()), ControllerHolder_1.ControllerHolder.PlotController.HideSummonedEntity()
     }
     aRC(t) {
-        this.CameraMode = 1, this.CanInteractive = !1, this.CanSkip = !1, this.DisableInput = !1, this.CanPause = !1, this.IsAutoPlay = !0, this.ShouldSwitchMainRole = !1, this.PlotLevel = "LevelD", this.PauseTime = !1, this.SkipTalkWhenFighting = t.Interruptible, this.SkipHiddenBlackScreenAtEnd = !0, PlotController_1.PlotController.EnableViewControl(!1)
+        this.CameraMode = 1, this.CanInteractive = !1, this.CanSkip = !1, this.DisableInput = !1, this.CanPause = !1, this.IsAutoPlay = !0, this.ShouldSwitchMainRole = !1, this.PlotLevel = "LevelD", this.PauseTime = !1, this.SkipTalkWhenFighting = t.Interruptible, this.SkipHiddenBlackScreenAtEnd = !0, ControllerHolder_1.ControllerHolder.PlotController.EnableViewControl(!1)
     }
     hRC(t) {
-        this.CameraMode = 1, this.CanInteractive = !1, this.CanSkip = !1, this.DisableInput = !1, this.CanPause = !1, this.IsAutoPlay = !0, this.PlotLevel = "Prompt", this.PauseTime = !1, this.SkipTalkWhenFighting = t.Interruptible, this.SkipHiddenBlackScreenAtEnd = !0, PlotController_1.PlotController.EnableViewControl(!1)
+        this.CameraMode = 1, this.CanInteractive = !1, this.CanSkip = !1, this.DisableInput = !1, this.CanPause = !1, this.IsAutoPlay = !0, this.PlotLevel = "Prompt", this.PauseTime = !1, this.SkipTalkWhenFighting = t.Interruptible, this.SkipHiddenBlackScreenAtEnd = !0, ControllerHolder_1.ControllerHolder.PlotController.EnableViewControl(!1)
     }
     yYp(t) {
-        this.CameraMode = 1, this.CanInteractive = !1, this.CanSkip = !1, this.DisableInput = !1, this.CanPause = !1, this.IsAutoPlay = !0, this.ShouldSwitchMainRole = !1, this.PlotLevel = "ControlEntity", this.PauseTime = !1, this.SkipTalkWhenFighting = !1, PlotController_1.PlotController.EnableViewControl(!1)
+        this.CameraMode = 1, this.CanInteractive = !1, this.CanSkip = !1, this.DisableInput = !1, this.CanPause = !1, this.IsAutoPlay = !0, this.ShouldSwitchMainRole = !1, this.PlotLevel = "ControlEntity", this.PauseTime = !1, this.SkipTalkWhenFighting = !1, ControllerHolder_1.ControllerHolder.PlotController.EnableViewControl(!1)
     }
 }
 exports.PlotConfig = PlotConfig;
@@ -225,7 +224,7 @@ class PlotModel extends ModelBase_1.ModelBase {
     }
     CenterTextTransition(t, e) {
         this.FYi === t ? e && e() : (this.FYi = t) ? LevelLoadingController_1.LevelLoadingController.OpenLoading(10, 3, "Plot_CenterTextTransition", () => {
-            PlotController_1.PlotController.ClearUi(), UiManager_1.UiManager.OpenViewByPlot("PlotTransitionView", void 0, e)
+            ControllerHolder_1.ControllerHolder.PlotController.ClearUi(), UiManager_1.UiManager.OpenViewByPlot("PlotTransitionView", void 0, e)
         }, .5) : UiManager_1.UiManager.CloseView("PlotTransitionView", () => {
             LevelLoadingController_1.LevelLoadingController.CloseLoading(10, "Plot_CenterTextTransition", e, .5)
         })
@@ -234,11 +233,11 @@ class PlotModel extends ModelBase_1.ModelBase {
         t ? (this.CenterText.Text = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(t.TidTalk), this.CenterText.AudioId = t.PlayVoice ? t.TidTalk : "", this.CenterText.Config = t.CenterTextConfig, this.CenterText.AutoClose = !0, this.CenterText.TalkAkEvent = t.TalkAkEvent, this.CenterText.TalkEndAkEvent = t.TalkEndAkEvent, this.CenterText.UniversalTone = t.UniversalTone, this.CenterText.Callback = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdatePlotCenterText)) : e()
     }
     ShowCenterText(t, e) {
-        t && (this.CenterText.Text = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(t.TidCenterText), this.CenterText.AudioId = "", this.CenterText.Config = t, this.CenterText.AutoClose = !0, this.CenterText.Callback = e, PlotController_1.PlotController.HandleShowCenterText(!1))
+        t && (this.CenterText.Text = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(t.TidCenterText), this.CenterText.AudioId = "", this.CenterText.Config = t, this.CenterText.AutoClose = !0, this.CenterText.Callback = e, ControllerHolder_1.ControllerHolder.PlotController.HandleShowCenterText(!1))
     }
     ShowCenterTextForTeleport() {
         var t;
-        this.PlayFlow && (t = PlotController_1.PlotController.GetTalkItemsOfCenterTextForTeleport()) && t.TidCenterText && (this.CenterText.Text = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(t.TidCenterText), this.CenterText.Config = t, this.CenterText.Callback = this.OnShowCenterTextFinished, PlotController_1.PlotController.HandleShowCenterText(!1))
+        this.PlayFlow && (t = ControllerHolder_1.ControllerHolder.PlotController.GetTalkItemsOfCenterTextForTeleport()) && t.TidCenterText && (this.CenterText.Text = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(t.TidCenterText), this.CenterText.Config = t, this.CenterText.Callback = this.OnShowCenterTextFinished, ControllerHolder_1.ControllerHolder.PlotController.HandleShowCenterText(!1))
     }
     ApplyPlotConfig(t = !1) {
         this.HYi(), this.jYi(), this.WYi(t), this.KYi(), this.QYi(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotConfigChanged)

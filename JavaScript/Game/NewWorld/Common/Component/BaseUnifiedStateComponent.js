@@ -133,7 +133,11 @@ let BaseUnifiedStateComponent = BaseUnifiedStateComponent_1 = class BaseUnifiedS
     }
     SetDirectionState(e) {
         var t;
-        this.ActorComponent.IsAutonomousProxy && (t = this.DirectionState) !== e && (this.UpdateDirectionTag(t, e), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharOnDirectionStateChanged, t, e))
+        this.ActorComponent.IsAutonomousProxy && (t = this.DirectionState, this.SetDirectionStateInternal(e)) && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharOnDirectionStateChanged, t, e)
+    }
+    SetDirectionStateInternal(e) {
+        var t = this.DirectionState;
+        return t !== e && (this.UpdateDirectionTag(t, e), !0)
     }
     get DirectionState() {
         if (!this.ActorComponent.IsAutonomousProxy)
@@ -142,7 +146,7 @@ let BaseUnifiedStateComponent = BaseUnifiedStateComponent_1 = class BaseUnifiedS
         return this.CachedDirectionState
     }
     UpdateDirectionTag(e, t) {
-        this.ClearDirectionTag(e), this.AddDirectionTag(t), this.CachedDirectionState = t
+        this.CachedDirectionState = t, this.ClearDirectionTag(e), this.AddDirectionTag(t)
     }
     ClearDirectionTag(e) {
         this.TagComponent?.RemoveTag(-742468192)

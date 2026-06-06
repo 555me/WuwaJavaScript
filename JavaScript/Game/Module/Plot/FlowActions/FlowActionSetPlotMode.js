@@ -18,7 +18,6 @@ const UE = require("ue"),
     UiManager_1 = require("../../../Ui/UiManager"),
     LevelLoadingController_1 = require("../../LevelLoading/LevelLoadingController"),
     FlowNetworks_1 = require("../Flow/FlowNetworks"),
-    PlotController_1 = require("../PlotController"),
     PlotSequenceInertiaKeeper_1 = require("../PlotSequenceInertiaKeeper"),
     FlowActionBase_1 = require("./FlowActionBase"),
     GUARANTEED_WAIT_TIME = 3e3,
@@ -43,12 +42,12 @@ class FlowActionSetPlotMode extends FlowActionBase_1.FlowActionBase {
     }
     async Vwp(e) {
         var t = this.nYi(),
-            o = ModelManager_1.ModelManager.SequenceModel.SkipUiWaiting,
+            i = ModelManager_1.ModelManager.SequenceModel.SkipUiWaiting,
             e = (e.FilmModeConfig?.IsAdaptFilmAspectRatio && (ModelManager_1.ModelManager.PlotModel.HasEnterMovieMode = !0, await t, e = ControllerHolder_1.ControllerHolder.MovieModeController.EnterMovieMode({
                 BlendTime: 0,
                 IsBanAdaptation: !GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.FlowAdaptation)
-            }), o || await e), this.oYi());
-        o ? await t : await Promise.all([t, e])
+            }), i || await e), this.oYi());
+        i ? await t : await Promise.all([t, e])
     }
     async tJ() {
         if (!ModelManager_1.ModelManager.PlotModel.HasLoadEventType) {
@@ -59,25 +58,25 @@ class FlowActionSetPlotMode extends FlowActionBase_1.FlowActionBase {
         }
     }
     async A31() {
-        await this.rYi(), ModelManager_1.ModelManager.PlotModel.PlotConfig.ShouldSwitchMainRole && (await ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise?.Promise, PlotController_1.PlotController.RequestChangeRole())
+        await this.rYi(), ModelManager_1.ModelManager.PlotModel.PlotConfig.ShouldSwitchMainRole && (await ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise?.Promise, ControllerHolder_1.ControllerHolder.PlotController.RequestChangeRole())
     }
     async oYi() {
         const t = new CustomPromise_1.CustomPromise;
-        PlotController_1.PlotController.OpenCurrentPlotView(e => {
+        ControllerHolder_1.ControllerHolder.PlotController.OpenCurrentPlotView(e => {
             e || ControllerHolder_1.ControllerHolder.FlowController.LogError("剧情打开界面失败"), t.SetResult()
-        }, this.Context.UiParam), await t.Promise, await this.SOu()
+        }, this.Context.UiParam, this.Context.FlowIncId), await t.Promise, await this.SOu()
     }
     async SOu() {
-        const o = new Array;
+        const i = new Array;
         if (this.Fnp) {
             for (const e of this.Fnp) ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.GetAsset(e, UE.BP_SequenceData_C, e => {
                 if (e?.GeneratedData?.PreloadUiArray)
-                    for (const t of (0, ObjectUtils_1.ueArrayToArray)(e.GeneratedData.PreloadUiArray)) o.push(t)
+                    for (const t of (0, ObjectUtils_1.ueArrayToArray)(e.GeneratedData.PreloadUiArray)) i.push(t)
             });
             this.Fnp = void 0, this.Context && (this.Context.NeedPreloadUiSequenceData = void 0)
         }
-        0 !== o.length && await ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.RunWithPlotSubtitleView("PrePreloadOpenBackgroundUi", async e => {
-            await e.PrePreloadOpenBackgroundUi(o)
+        0 !== i.length && await ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.RunWithPlotSubtitleView("PrePreloadOpenBackgroundUi", async e => {
+            await e.PrePreloadOpenBackgroundUi(i)
         })
     }
     async nYi() {

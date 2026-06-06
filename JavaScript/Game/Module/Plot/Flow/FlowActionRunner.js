@@ -20,7 +20,6 @@ const Log_1 = require("../../../../Core/Common/Log"),
     UiManager_1 = require("../../../Ui/UiManager"),
     ControllerAssistantBase_1 = require("../../GeneralLogicTree/ControllerAssistant/ControllerAssistantBase"),
     LevelLoadingController_1 = require("../../LevelLoading/LevelLoadingController"),
-    PlotController_1 = require("../PlotController"),
     PlotSequenceInertiaKeeper_1 = require("../PlotSequenceInertiaKeeper"),
     FlowNetworks_1 = require("./FlowNetworks"),
     FlowSequence_1 = require("./FlowSequence"),
@@ -45,7 +44,7 @@ class FlowActionRunner extends ControllerAssistantBase_1.ControllerAssistantBase
         }, this.OXi = (t, i) => {
             this.AXi && this.AXi.Recycle(), this.UXi = void 0, this.nx && (this.nx.CurSubActionId = 0), this.AXi = void 0, i ? this.kXi() : this.Aca(!1)
         }, this.FXi = () => {
-            this.wXi?.Remove(), this.wXi = void 0, this.nx && (PlotController_1.PlotController.ClearUi(), PlotController_1.PlotController.HideUi(!0), this.nx.CurShowTalk ? (this.FlowSequence.IsInit ? this.VXi() : this.HXi(), this.AXi?.InterruptExecute()) : this.DXi && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "跳过剧情: 行为", ["ActionId", this.DXi.ActionId]), this.RXi?.InterruptExecute()))
+            this.wXi?.Remove(), this.wXi = void 0, this.nx && (ControllerHolder_1.ControllerHolder.PlotController.ClearUi(this.nx.FlowIncId), ControllerHolder_1.ControllerHolder.PlotController.HideUi(!0, this.nx.FlowIncId), this.nx.CurShowTalk ? (this.FlowSequence.IsInit ? this.VXi() : this.HXi(), this.AXi?.InterruptExecute()) : this.DXi && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "跳过剧情: 行为", ["ActionId", this.DXi.ActionId]), this.RXi?.InterruptExecute()))
         }
     }
     OnDestroy() {
@@ -96,7 +95,7 @@ class FlowActionRunner extends ControllerAssistantBase_1.ControllerAssistantBase
         return !(!this.nx?.IsSegmentSkipping || "SetPlotMode" !== t.Name) && !0 === t.Params.NoSkip
     }
     wa0(t) {
-        this.nx && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "跳过剧情: 遇到不可跳过SetPlotMode，恢复正常播放", ["Id", this.nx.FormatId], ["ActionId", t.ActionId]), t = this.nx.IsFadeSkip, this.wXi?.Remove(), this.wXi = void 0, this.nx.IsBackground = !1, this.nx.IsSegmentSkipping = !1, this.nx.IsFadeSkip = !1, PlotController_1.PlotController.HideUi(!1), t) && (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !1, LevelLoadingController_1.LevelLoadingController.CloseLoading(0, "SkipPlot_" + this.nx.FormatId, void 0, exports.SKIP_FADE_TIME))
+        this.nx && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "跳过剧情: 遇到不可跳过SetPlotMode，恢复正常播放", ["Id", this.nx.FormatId], ["ActionId", t.ActionId]), t = this.nx.IsFadeSkip, this.wXi?.Remove(), this.wXi = void 0, this.nx.IsBackground = !1, this.nx.IsSegmentSkipping = !1, this.nx.IsFadeSkip = !1, ControllerHolder_1.ControllerHolder.PlotController.HideUi(!1, this.nx.FlowIncId), t) && (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !1, LevelLoadingController_1.LevelLoadingController.CloseLoading(0, "SkipPlot_" + this.nx.FormatId, void 0, exports.SKIP_FADE_TIME))
     }
     FinishFlow(t, i, e = !1) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "FinishFlow", ["reason", t], ["incId", i]), i && ModelManager_1.ModelManager.PlotModel.SetPendingPlotState(i, !0, !0, e) || !this.nx || i && this.nx.FlowIncId !== i || (this.nx.IsBreakdown = !0, this.CVa(this.nx.RollbackRecord), this.BackgroundActions(t, !1, e))
@@ -105,7 +104,7 @@ class FlowActionRunner extends ControllerAssistantBase_1.ControllerAssistantBase
         this.nx && (this.nx.IsServerNotify && FlowNetworks_1.FlowNetworks.RequestGmFinish(), this.nx.IsBreakdown = !0, this.BackgroundActions("GM强制中断剧情", !1, !0))
     }
     jXi() {
-        this.RXi?.Recycle(), this.RXi = void 0, this.AXi?.Recycle(), this.AXi = void 0, this.wXi?.Remove(), this.wXi = void 0, this.FlowSequence.Stop(!0), this.TXi.length = 0, this.DXi = void 0, this.UXi = void 0, ControllerHolder_1.ControllerHolder.PlotController.CloseAllUi(), this.KXi(() => {
+        this.RXi?.Recycle(), this.RXi = void 0, this.AXi?.Recycle(), this.AXi = void 0, this.wXi?.Remove(), this.wXi = void 0, this.FlowSequence.Stop(!0), this.TXi.length = 0, this.DXi = void 0, this.UXi = void 0, ControllerHolder_1.ControllerHolder.PlotController.CloseAllUi(this.nx?.FlowIncId), this.KXi(() => {
             this.QXi(), this.nx = void 0;
             var t = this.PXi;
             this.PXi = void 0, t?.()

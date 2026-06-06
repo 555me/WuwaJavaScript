@@ -2,8 +2,11 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.QtaContextBase = void 0;
-const InputDistributeDefine_1 = require("../../../../Game/Ui/InputDistribute/InputDistributeDefine"),
+const TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
+    InputDistributeDefine_1 = require("../../../../Game/Ui/InputDistribute/InputDistributeDefine"),
     UiProhibitFightInputCenter_1 = require("../../../../Game/Ui/InputDistribute/UiProhibit/UiProhibitFightInputCenter"),
+    EventDefine_1 = require("../../../Common/Event/EventDefine"),
+    EventSystem_1 = require("../../../Common/Event/EventSystem"),
     TimeUtil_1 = require("../../../Common/TimeUtil"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
@@ -14,7 +17,10 @@ class QtaContextBase {
     constructor() {
         this.Type = void 0, this.HandleId = -1, this.QtaId = 0, this.QtaPriority = 0, this.Config = void 0, this.StateInner = 0, this.ResultTypeInner = 0, this.ExtraParams = void 0, this.ResultCallback = void 0, this.Source = void 0, this.Duration = 0, this.LeastDuration = 0, this.PassTime = 0, this.IsPermanent = !1, this.UOC = !1, this.Resource = void 0, this.UiActor = void 0, this.QtaViewName = "", this.xOC = void 0, this.BOC = (t, i) => {
             this.IsEnd() || t && 1 === i && this.SetQtaResult(4)
-        }, this.TXp = [], this.h10 = []
+        }, this.TXp = [], this.h10 = [], this.xMe = t => {
+            var i = ModelManager_1.ModelManager.InputDistributeModel.GetNotAllowFightInputViewNameSet();
+            i.has("QtaView") ? 1 < i.size && this.bu0() : 0 < i.size && this.bu0()
+        }
     }
     get State() {
         return this.StateInner
@@ -51,7 +57,7 @@ class QtaContextBase {
         return this.HandleId === t
     }
     SetConfig(t) {
-        this.Config = t, this.QtaPriority = t.Priority, t.BaseConfig.Duration < 0 ? this.IsPermanent = !0 : this.Duration = t.BaseConfig.Duration * TimeUtil_1.TimeUtil.InverseMillisecond, this.LeastDuration = t.BaseConfig.LeastDuration * TimeUtil_1.TimeUtil.InverseMillisecond, 0 < t.DeactiveCondition.Contents.Num() && (this.xOC = new LazyConditionQta_1.LazyConditionQta(this.BOC), this.xOC.SetParamWithEntity(this.ExtraParams?.EntityHandle?.Entity), this.xOC.SetQtaCondition(t.DeactiveCondition, t, 1, !1)), this.RXp(!0), this.Do0(!0), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), this.OnSetConfig(t)
+        this.Config = t, this.QtaPriority = t.Priority, t.BaseConfig.Duration < 0 ? this.IsPermanent = !0 : this.Duration = t.BaseConfig.Duration * TimeUtil_1.TimeUtil.InverseMillisecond, this.LeastDuration = t.BaseConfig.LeastDuration * TimeUtil_1.TimeUtil.InverseMillisecond, 0 < t.DeactiveCondition.Contents.Num() && (this.xOC = new LazyConditionQta_1.LazyConditionQta(this.BOC), this.xOC.SetParamWithEntity(this.ExtraParams?.EntityHandle?.Entity), this.xOC.SetQtaCondition(t.DeactiveCondition, t, 1, !1)), this.RXp(!0), this.Do0(!0), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), this.OnSetConfig(t), 11090012 !== this.QtaId && 11092012 !== this.QtaId || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputDistributeTagChanged, this.xMe)
     }
     RXp(t) {
         var i = this.ExtraParams?.EntityHandle?.Entity?.GetComponent(220);
@@ -143,9 +149,14 @@ class QtaContextBase {
         return this.h10
     }
     Clear() {
-        this.Do0(!1), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), this.IsPending() && (this.StateInner = 4), this.RXp(!1), this.xOC?.Clear(), this.ResultCallback = void 0, this.Resource = void 0, this.UiActor = void 0, this.h10.length = 0, this.OnClear()
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnInputDistributeTagChanged, this.xMe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputDistributeTagChanged, this.xMe), this.Do0(!1), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), this.IsPending() && (this.StateInner = 4), this.RXp(!1), this.xOC?.Clear(), this.ResultCallback = void 0, this.Resource = void 0, this.UiActor = void 0, this.h10.length = 0, this.OnClear()
     }
     OnClear() {}
+    bu0() {
+        TimerSystem_1.GameplayTimerSystem.Next(() => {
+            this.IsActive() && this.SetQtaResult(2)
+        })
+    }
 }
 exports.QtaContextBase = QtaContextBase;
 //# sourceMappingURL=QtaContextBase.js.map

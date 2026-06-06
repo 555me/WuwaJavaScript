@@ -26,7 +26,7 @@ const Info_1 = require("../../../../Core/Common/Info"),
     FlowLaunchResCheckHardCodingList_1 = require("./FlowLaunchResCheckHardCodingList");
 class FlowLaunchCenter extends ControllerAssistantBase_1.ControllerAssistantBase {
     constructor() {
-        super(...arguments), this.t$i = !1, this.i$i = 0, this.Cgo = new Array, this.Axn = 8, this.StartPlotNetworkPending = () => {
+        super(...arguments), this.t$i = !1, this.i$i = 0, this.Cgo = new Array, this.Axn = 9, this.StartPlotNetworkPending = () => {
             var e;
             ModelManager_1.ModelManager.PlotModel.IsInPlot || 0 !== ModelManager_1.ModelManager.PlotModel.PlotPendingList.length && (e = ModelManager_1.ModelManager.PlotModel.PlotPendingList[0], this.r$i(e) ? (ModelManager_1.ModelManager.PlotModel.PlotPendingList.shift(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "开始缓存的剧情", ["FlowIncId", e.FlowIncId], ["FlowListName", e.FlowListName], ["FlowId", e.FlowId], ["StateID", e.StateId]), this.n$i(e)) : this.t$i = !0)
         }, this.Uxn = (e, _) => !!_.IsTeleportTransition || !(ModelManager_1.ModelManager.LoadingModel.IsLoading || !ModelManager_1.ModelManager.GameModeModel.WorldDoneAndLoadingClosed) || (_.FadeBegin && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "Loading期间准备播剧情，提前打开黑幕"), ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, "Flow_CheckLoading", void 0, 0, _.FadeBegin, !1, !1), _.FadeBegin = void 0), !1), this.o$i = new Set(["PlotView", "PlotSubtitleView"]), this.Rxn = (e, _) => {
@@ -49,7 +49,7 @@ class FlowLaunchCenter extends ControllerAssistantBase_1.ControllerAssistantBase
             return !!ModelManager_1.ModelManager.AutoRunModel.IsInLogicTreeGmMode() || !!(t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem) && !t.IsDead()
         }, this.Bxn = (e, _) => !!ModelManager_1.ModelManager.AutoRunModel.IsInLogicTreeGmMode() || ModelManager_1.ModelManager.SceneTeamModel.IsTeamReady, this.bxn = (e, _) => {
             return !!ModelManager_1.ModelManager.AutoRunModel?.IsInLogicTreeGmMode() || !(("LevelC" === _.PlotLevel || _.IsWaitAnim) && (this.i$i > ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.WaitCalmTime ? this.i$i = 0 : (_ = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.CheckGetComponent(220))?.Valid ? _.HasTag(-1371021686) ? (this.i$i += e, 1) : this.i$i = 0 : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "开始剧情检查人物站立时拿不到BaseTagComponent"), this.i$i = 0)))
-        }, this.eI1 = (e, _) => !_.CheckPreload || 1 !== ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.LoadStateMap.get(_.FormatId) && !ModelManager_1.ModelManager.PreloadModelNew.PlotUiAssetManager.IsLoading(_.FormatId) && !ModelManager_1.ModelManager.PreloadModelNew.PlotUiAssetManager.IsHanging(_.FormatId), this.Agd = new Set(["剧情_2_6_狄斯台地主线_上半_1,25,1", "剧情_2_0_黎那汐塔主线_第一幕,1,1"]), this.Z8f = new Map([
+        }, this.eI1 = (e, _) => !_.CheckPreload || 1 !== ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.LoadStateMap.get(_.FormatId) && !ModelManager_1.ModelManager.PreloadModelNew.PlotUiAssetManager.IsLoading(_.FormatId) && !ModelManager_1.ModelManager.PreloadModelNew.PlotUiAssetManager.IsHanging(_.FormatId), this.Pu0 = (e, _) => !ControllerHolder_1.ControllerHolder.PlotCaptionImageController.IsInPlotCaption, this.Agd = new Set(["剧情_2_6_狄斯台地主线_上半_1,25,1", "剧情_2_0_黎那汐塔主线_第一幕,1,1"]), this.Z8f = new Map([
             ["剧情_2_5_隐海试验场_声骸培养场,1,23", Vector_1.Vector.Create(194400, 155500, -165850)],
             ["剧情_2_5_隐海试验场_声骸培养场,1,9", Vector_1.Vector.Create(161705, 133164, -166068)],
             ["剧情_2_5_隐海试验场_声骸培养场,6,1", Vector_1.Vector.Create(345600, -6581, -165980)]
@@ -57,13 +57,13 @@ class FlowLaunchCenter extends ControllerAssistantBase_1.ControllerAssistantBase
     }
     OnDestroy() {}
     OnInit() {
-        this.Cgo.push([0, "场景未加载完", this.Uxn]), this.Cgo.push([1, "界面检查不通过", this.Rxn]), this.Cgo.push([2, "传送未完成", this.xxn]), this.Cgo.push([3, "死亡或者队伍没人", this.Pxn]), this.Cgo.push([4, "当前角色死亡", this.wxn]), this.Cgo.push([5, "编队未准备好", this.Bxn]), this.Cgo.push([6, "人物动作还没回正", this.bxn]), this.Cgo.push([7, "预加载未完成", this.eI1]), this.Cgo.forEach((e, _) => {
+        this.Cgo.push([0, "场景未加载完", this.Uxn]), this.Cgo.push([1, "界面检查不通过", this.Rxn]), this.Cgo.push([2, "传送未完成", this.xxn]), this.Cgo.push([3, "死亡或者队伍没人", this.Pxn]), this.Cgo.push([4, "当前角色死亡", this.wxn]), this.Cgo.push([5, "编队未准备好", this.Bxn]), this.Cgo.push([6, "人物动作还没回正", this.bxn]), this.Cgo.push([7, "预加载未完成", this.eI1]), this.Cgo.push([8, "处于报幕中", this.Pu0]), this.Cgo.forEach((e, _) => {
             e[0] !== _ && Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 26, "剧情开始检查队列顺序错误", ["index", _])
         })
     }
     StartFlow(e, _, t, o = void 0, r = FlowController_1.LOCAL_FLOWINCID, i = !1, a = !1, n, l = !1, s = !1, g, d, M = !1) {
-        var h, L, m, C = ConfigManager_1.ConfigManager.FlowConfig.GetFlowStateActions(e, _, t);
-        return C ? (r = i ? r : FlowLaunchCenter.s$i--, o = o ? LevelGeneralContextDefine_1.GeneralContext.Copy(o) : void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 17, "StartFlow", ["FLowIncId", r], ["FlowListName", e], ["FlowId", _], ["StateId", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnStartFlow), h = ConfigManager_1.ConfigManager.FlowConfig.GetFlowStateKeepMusic(e, _, t), (L = ConfigManager_1.ConfigManager.FlowConfig.GetFlowNeedLoad(e, _, t)) && (ControllerHolder_1.ControllerHolder.PreloadControllerNew.PreloadPlot(e, _, t, 999), ControllerHolder_1.ControllerHolder.PreloadControllerNew.PreloadPlotUi(e, _, t)), (m = PlotData_1.PlotInfo.Create()).Init(i, r, e, _, t, C, h, o, a, n, l, s, g, L, d, M), ModelManager_1.ModelManager.PlotModel.IsTeleportTransitionSeq = M, this.r$i(m) ? this.n$i(m) : (ModelManager_1.ModelManager.PlotModel.PendingPlot(m), this.t$i = !0, ControllerHolder_1.ControllerHolder.FlowController.CheckDisableInput(m.PlotLevel)), ModelManager_1.ModelManager.PlotModel.AnsPreloadMark = !1, ControllerHolder_1.ControllerHolder.PlotController.ClearAnsPreloadGuaranteeCache(), r) : (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 26, "[StartFlow] 无法找到对应剧情的状态", ["FlowListName", e], ["FlowId", _], ["FlowId", _], ["StateId", t]), 0)
+        var h, L, C, m = ConfigManager_1.ConfigManager.FlowConfig.GetFlowStateActions(e, _, t);
+        return m ? (r = i ? r : FlowLaunchCenter.s$i--, o = o ? LevelGeneralContextDefine_1.GeneralContext.Copy(o) : void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 17, "StartFlow", ["FLowIncId", r], ["FlowListName", e], ["FlowId", _], ["StateId", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnStartFlow), h = ConfigManager_1.ConfigManager.FlowConfig.GetFlowStateKeepMusic(e, _, t), (L = ConfigManager_1.ConfigManager.FlowConfig.GetFlowNeedLoad(e, _, t)) && (ControllerHolder_1.ControllerHolder.PreloadControllerNew.PreloadPlot(e, _, t, 999), ControllerHolder_1.ControllerHolder.PreloadControllerNew.PreloadPlotUi(e, _, t)), (C = PlotData_1.PlotInfo.Create()).Init(i, r, e, _, t, m, h, o, a, n, l, s, g, L, d, M), ModelManager_1.ModelManager.PlotModel.IsTeleportTransitionSeq = M, this.r$i(C) ? this.n$i(C) : (ModelManager_1.ModelManager.PlotModel.PendingPlot(C), this.t$i = !0, ControllerHolder_1.ControllerHolder.FlowController.CheckDisableInput(C.PlotLevel)), ModelManager_1.ModelManager.PlotModel.AnsPreloadMark = !1, ControllerHolder_1.ControllerHolder.PlotController.ClearAnsPreloadGuaranteeCache(), r) : (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 26, "[StartFlow] 无法找到对应剧情的状态", ["FlowListName", e], ["FlowId", _], ["FlowId", _], ["StateId", t]), 0)
     }
     Tick(e) {
         var _;
@@ -71,11 +71,11 @@ class FlowLaunchCenter extends ControllerAssistantBase_1.ControllerAssistantBase
     }
     r$i(e, _ = 0) {
         if (!e.IsBreakdown) {
-            if (8 !== this.Axn && !this.Cgo[this.Axn][2](_, e)) return !1;
+            if (9 !== this.Axn && !this.Cgo[this.Axn][2](_, e)) return !1;
             for (const t of this.Cgo)
                 if (t[0] !== this.Axn && !t[2](_, e)) return this.Axn = t[0], Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "剧情开始检查不通过", ["reason", t[1]], ["IncId", e.FlowIncId]), !1
         }
-        return this.Axn = 8, !0
+        return this.Axn = 9, !0
     }
     static ApplyTemporaryLowQuality() {
         GameSettingsUtils_1.GameSettingsUtils.ApplyImageQualityOnly(0), GameSettingsUtils_1.GameSettingsUtils.ApplyVegetationDensity(0), GameSettingsUtils_1.GameSettingsUtils.ApplySkinDamageMode(0), GameSettingsUtils_1.GameSettingsUtils.ApplyBloomEnable(0), GameSettingsUtils_1.GameSettingsUtils.ApplyImageDetail(0), GameSettingsUtils_1.GameSettingsUtils.ApplyNiagaraQuality(0), GameSettingsUtils_1.GameSettingsUtils.ApplyMobileResolution(0)

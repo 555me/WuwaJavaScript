@@ -12,30 +12,29 @@ const CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
     UiManager_1 = require("../../../Ui/UiManager"),
     PlotSubtitleView_1 = require("../../Sequence/Subtitle/PlotSubtitleView"),
     UiAssistant_1 = require("../Sequence/Assistant/UiAssistant"),
-    SequenceController_1 = require("../Sequence/SequenceController"),
     PlotBattleTipsView_1 = require("../TipsTalk/PlotBattleTipsView"),
     PlotBattleTopRightTipsView_1 = require("../TipsTalk/PlotBattleTopRightTipsView"),
     PlotPhotoTipsView_1 = require("../TipsTalk/PlotPhotoTipsView"),
     PlotTipsView_1 = require("../TipsTalk/PlotTipsView"),
     PlotView_1 = require("./PlotView");
 class ViewHandle {
-    constructor(t = void 0, e = void 0, i = void 0) {
-        this.ViewName = t, this.Param = e, this.Callback = i
+    constructor(t = void 0, e = void 0, i = void 0, o = void 0) {
+        this.ViewName = t, this.Param = e, this.Callback = i, this.OwnerId = o
     }
 }
 class PlotUiOperationHandle {
-    constructor(t, e, i, s, o = void 0) {
-        this.Name = t, this.TargetView = e, this.Operation = i, this.ResultPromise = s, this.OnCancel = o
+    constructor(t, e, i, o, s = void 0) {
+        this.Name = t, this.TargetView = e, this.Operation = i, this.ResultPromise = o, this.OnCancel = s
     }
 }
 class PlotViewManager {
     constructor() {
-        this.Lto = void 0, this.Dto = new Set, this.ui = !1, this.Rto = !1, this.Rjt = !1, this.Ato = new Array, this.Ln0 = new Array, this.wn0 = !1, this.bn0 = void 0, this.Pn0 = void 0, this.gIu = !1, this.wto = (t, e) => {
+        this.Lto = void 0, this.Lu0 = void 0, this.Dto = new Set, this.ui = !1, this.Rto = !1, this.Rjt = !1, this.Ato = new Array, this.Ln0 = new Array, this.wn0 = !1, this.bn0 = void 0, this.Pn0 = void 0, this.gIu = !1, this.wto = (t, e) => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] ViewChange", ["name", t], ["isShow", e]), this.gIu && this.Pn0 !== t || this.Lto !== t || e && !this.Rto || (this.ui = e, this.ui && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 界面显示，打开完成", ["open", this.Lto]), this.An0()))
         }, this.FQe = (t, e) => {}, this.$Ge = (t, e) => {
             this.vj1(t)
         }, this.yj1 = t => {
-            this.Rto && t === this.Lto && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "[PlotView] 剧情界面打开失败"), this.Lto = void 0, this.ui = !1, this.Rto = !1, this.Rjt = !0, this.Un0(), this.Bto(!1), this.Dn0(), ControllerHolder_1.ControllerHolder.FlowController.BackgroundFlow("剧情界面打开失败 跳过剧情", !1), this.bto())
+            this.Rto && t === this.Lto && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "[PlotView] 剧情界面打开失败"), this.Lto = void 0, this.Lu0 = void 0, this.ui = !1, this.Rto = !1, this.Rjt = !0, this.Un0(), this.Bto(!1), this.Dn0(), ControllerHolder_1.ControllerHolder.FlowController.BackgroundFlow("剧情界面打开失败 跳过剧情", !1), this.bto())
         }, this.pea = t => {
             t ? (ModelManager_1.ModelManager.PlotModel.HangViewHud = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 引导界面打开挂起HUD剧情"), this.HangPlotViewHud(!0)) : (ModelManager_1.ModelManager.PlotModel.HangViewHud = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 引导界面解除挂起HUD剧情"), this.HangPlotViewHud(!1))
         }, this.EEd = t => {
@@ -88,20 +87,20 @@ class PlotViewManager {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdatePortraitVisible, t, e)
         }, e)
     }
-    ClearPlotSubtitle() {
-        this.RunWhenCurrentViewReady("ClearPlotSubtitle", () => {
+    ClearPlotSubtitle(t) {
+        this.wu0("ClearPlotSubtitle", t) && this.RunWhenCurrentViewReady("ClearPlotSubtitle", () => {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ClearPlotSubtitle)
         })
     }
-    HidePlotUi(t) {
-        this.RunWhenCurrentViewReady("HidePlotUi", () => {
+    HidePlotUi(t, e) {
+        this.wu0("HidePlotUi", e) && this.RunWhenCurrentViewReady("HidePlotUi", () => {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HidePlotUi, t)
         })
     }
-    PlotViewBgFadePhoto(t, e, i, s) {
+    PlotViewBgFadePhoto(t, e, i, o) {
         this.RunWithPlotView("PlotViewBgFadePhoto", () => {
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewBgFadePhoto, t, e, i, s)
-        }, s)
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewBgFadePhoto, t, e, i, o)
+        }, o)
     }
     PlotViewBgFadeBlackScreen(t, e) {
         this.RunWhenCurrentViewReady("PlotViewBgFadeBlackScreen", () => {
@@ -120,22 +119,22 @@ class PlotViewManager {
     }
     UpdateSeqSubtitle(t) {
         this.RunWhenCurrentViewReady("UpdateSeqSubtitle", () => {
-            SequenceController_1.SequenceController.Event.Emit(UiAssistant_1.ESequenceEventName.UpdateSeqSubtitle, t)
+            ControllerHolder_1.ControllerHolder.SequenceController.Event.Emit(UiAssistant_1.ESequenceEventName.UpdateSeqSubtitle, t)
         })
     }
     HandleSeqSubtitleEnd(t, e) {
         this.RunWhenCurrentViewReady("HandleSeqSubtitleEnd", () => {
-            SequenceController_1.SequenceController.Event.Emit(UiAssistant_1.ESequenceEventName.HandleSeqSubtitleEnd, t, e)
+            ControllerHolder_1.ControllerHolder.SequenceController.Event.Emit(UiAssistant_1.ESequenceEventName.HandleSeqSubtitleEnd, t, e)
         })
     }
     HandlePlotOptionSelected(t) {
         this.RunWhenCurrentViewReady("HandlePlotOptionSelected", () => {
-            SequenceController_1.SequenceController.Event.Emit(UiAssistant_1.ESequenceEventName.HandlePlotOptionSelected, t)
+            ControllerHolder_1.ControllerHolder.SequenceController.Event.Emit(UiAssistant_1.ESequenceEventName.HandlePlotOptionSelected, t)
         })
     }
     HandleSubSequenceStop() {
         this.RunWhenCurrentViewReady("HandleSubSequenceStop", () => {
-            SequenceController_1.SequenceController.Event.Emit(UiAssistant_1.ESequenceEventName.HandleSubSequenceStop)
+            ControllerHolder_1.ControllerHolder.SequenceController.Event.Emit(UiAssistant_1.ESequenceEventName.HandleSubSequenceStop)
         })
     }
     HangPlotViewHud(t) {
@@ -156,13 +155,13 @@ class PlotViewManager {
         }, t)
     }
     vj1(t) {
-        this.gIu && this.bn0 === t ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 旧剧情界面按计划关闭", ["viewName", this.bn0]), this.Tl0()) : this.Lto === t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 剧情界面关闭", ["viewName", this.Lto]), this.Lto = void 0, this.ui = !1, this.Dn0(), this.Rto && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "[PlotView] 剧情界面意外关闭，跳过当前剧情"), this.Rto = !1, this.Rjt = !0, this.Un0(), this.Bto(!1), ControllerHolder_1.ControllerHolder.FlowController.BackgroundFlow("剧情界面意外关闭 跳过剧情", !1)), this.bto())
+        this.gIu && this.bn0 === t ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 旧剧情界面按计划关闭", ["viewName", this.bn0]), this.Tl0()) : this.Lto === t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 剧情界面关闭", ["viewName", this.Lto]), this.Lto = void 0, this.Lu0 = void 0, this.ui = !1, this.Dn0(), this.Rto && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "[PlotView] 剧情界面意外关闭，跳过当前剧情"), this.Rto = !1, this.Rjt = !0, this.Un0(), this.Bto(!1), ControllerHolder_1.ControllerHolder.FlowController.BackgroundFlow("剧情界面意外关闭 跳过剧情", !1)), this.bto())
     }
-    OpenPlotView(t, e, i) {
-        this.Ao(t, i, e)
+    OpenPlotView(t, e, i, o) {
+        this.Ao(t, i, e, o)
     }
-    ClosePlotView() {
-        this.tpi()
+    ClosePlotView(t) {
+        this.tpi(t)
     }
     async OpenTipsView(t, e) {
         if (!this.d3d) {
@@ -180,19 +179,19 @@ class PlotViewManager {
         this.d3d && this.d3d.CloseAsync(), this.d3d = void 0
     }
     async RunWhenCurrentViewReady(t, e, i) {
-        var s = new CustomPromise_1.CustomPromise;
-        return this.Bn0() ? (e = new PlotUiOperationHandle(t, this.Lto, e, s, i), this.kn0() ? this.qn0(e) : (this.Ln0.push(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] UI操作进入缓存", ["operation", t], ["view", e.TargetView]))) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "[PlotView] 剧情界面不存在，操作取消", ["operation", t]), i?.(), s.SetResult(!1)), s.Promise
+        var o = new CustomPromise_1.CustomPromise;
+        return this.Bn0() ? (e = new PlotUiOperationHandle(t, this.Lto, e, o, i), this.kn0() ? this.qn0(e) : (this.Ln0.push(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] UI操作进入缓存", ["operation", t], ["view", e.TargetView]))) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "[PlotView] 剧情界面不存在，操作取消", ["operation", t]), i?.(), o.SetResult(!1)), o.Promise
     }
-    Ao(t, e, i) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 请求打开界面", ["new", t], ["current", this.Lto]), this.Rjt ? this.Nto(new ViewHandle(t, e, i)) : this.Lto === t ? (this.RunWhenCurrentViewReady("UpdatePlotUiParam", () => {
+    Ao(t, e, i, o) {
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 请求打开界面", ["new", t], ["current", this.Lto], ["ownerId", o]), this.Rjt ? this.Nto(new ViewHandle(t, e, i, o)) : this.Lto === t ? (void 0 !== o && (this.Lu0 = o), this.RunWhenCurrentViewReady("UpdatePlotUiParam", () => {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdatePlotUiParam, e)
-        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 重复打开"), this.WaitOpenCallback(i)) : this.Lto ? this.On0(t, e, i) : (this.Rjt = !0, this.Rto = !0, this.Lto = t, this.WaitOpenCallback(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 打开", ["open", t]), ["PlotViewHUD", "ActivityGamePlayPlotView"].includes(t) ? UiManager_1.UiManager.OpenView(t, e) : UiManager_1.UiManager.OpenViewByPlot(t, e))
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 重复打开"), this.WaitOpenCallback(i)) : this.Lto ? this.On0(t, e, i) : (this.Rjt = !0, this.Rto = !0, this.Lto = t, this.Lu0 = o, this.WaitOpenCallback(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 打开", ["open", t]), ["PlotViewHUD", "ActivityGamePlayPlotView"].includes(t) ? UiManager_1.UiManager.OpenView(t, e) : UiManager_1.UiManager.OpenViewByPlot(t, e))
     }
-    tpi() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 请求关闭界面", ["current", this.Lto]), this.Rjt ? this.Nto(new ViewHandle) : this.Lto && (this.Rjt = !0, this.Rto = !1, this.Dn0(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 关闭", ["close", this.Lto]), UiManager_1.UiManager.CloseView(this.Lto))
+    tpi(t) {
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 请求关闭界面", ["current", this.Lto], ["ownerId", t], ["currentOwnerId", this.Lu0]), this.wu0("ClosePlotView", t) && (this.Rjt ? this.Nto(new ViewHandle(void 0, void 0, void 0, t)) : this.Lto && (this.Rjt = !0, this.Rto = !1, this.Dn0(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 关闭", ["close", this.Lto]), UiManager_1.UiManager.CloseView(this.Lto)))
     }
-    On0(t, e, i) {
-        this.gIu ? this.Nto(new ViewHandle(t, e, i)) : (this.gIu = !0, this.bn0 = this.Lto, this.Pn0 = t, this.Rjt = !0, this.ui = !1, this.Rto = !0, this.Dn0(), this.Lto = t, this.WaitOpenCallback(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 剧情界面切换，先开新后关旧", ["from", this.bn0], ["to", this.Pn0]), this.Fn0(t, e))
+    On0(t, e, i, o) {
+        this.gIu ? this.Nto(new ViewHandle(t, e, i, o)) : (this.gIu = !0, this.bn0 = this.Lto, this.Pn0 = t, this.Rjt = !0, this.ui = !1, this.Rto = !0, this.Dn0(), this.Lto = t, this.Lu0 = o, this.WaitOpenCallback(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 剧情界面切换，先开新后关旧", ["from", this.bn0], ["to", this.Pn0]), this.Fn0(t, e))
     }
     Fn0(t, e) {
         ["PlotViewHUD", "ActivityGamePlayPlotView"].includes(t) ? UiManager_1.UiManager.OpenView(t, e) : UiManager_1.UiManager.OpenViewByPlot(t, e)
@@ -205,11 +204,11 @@ class PlotViewManager {
     }
     bto() {
         var t;
-        this.Rjt = !1, 0 !== this.Ato.length && ((t = this.Ato.shift()).ViewName ? this.Ao(t.ViewName, t.Param, t.Callback) : this.tpi())
+        this.Rjt = !1, 0 !== this.Ato.length && ((t = this.Ato.shift()).ViewName ? this.Ao(t.ViewName, t.Param, t.Callback, t.OwnerId) : this.tpi(t.OwnerId))
     }
     Nto(t) {
         var e;
-        0 < this.Ato.length && (e = this.Ato[this.Ato.length - 1], Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 上一次操作被废弃", ["viewName", e.ViewName], ["hasCallback", void 0 !== e.Callback]), this.Ato.pop()), this.Ato.push(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 操作进入缓存", ["Handle", t.ViewName ?? "CloseView"])
+        0 < this.Ato.length && (e = this.Ato[this.Ato.length - 1], Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 上一次操作被废弃", ["viewName", e.ViewName], ["hasCallback", void 0 !== e.Callback], ["ownerId", e.OwnerId]), this.Ato.pop()), this.Ato.push(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] 操作进入缓存", ["Handle", t.ViewName ?? "CloseView"], ["ownerId", t.OwnerId])
     }
     async An0() {
         this.Bto(!0), this.gIu ? this.bn0 ? UiManager_1.UiManager.CloseView(this.bn0) : (this.Un0(), await this.Nn0(), this.bto()) : (await this.Nn0(), this.bto())
@@ -219,6 +218,9 @@ class PlotViewManager {
     }
     Bn0() {
         return void 0 !== this.Lto
+    }
+    wu0(t, e) {
+        return void 0 === e || e === this.Lu0 || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotView] UI操作归属不匹配，操作跳过", ["operation", t], ["current", this.Lto], ["ownerId", e], ["currentOwnerId", this.Lu0]), !1)
     }
     kn0() {
         return (!this.gIu || void 0 === this.bn0) && this.Rto && this.ui && void 0 !== this.xn0()

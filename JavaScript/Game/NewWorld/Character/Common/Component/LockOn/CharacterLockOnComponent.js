@@ -111,17 +111,24 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
         if (t) {
             if (this.IsLookAt = !0, this.IsHardLock) {
                 if (!i?.Different(this.GetCurrentInfo)) return
-            } else this.HBr.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.LookAtDirection);
+            } else {
+                if (this.HBr.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection) return void this.SetCurrentInfo(i);
+                this.HBr.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.LookAtDirection)
+            }
             this.SetCurrentInfo(i), this.SetShowTarget(i?.EntityHandle, i?.SocketName)
-        } else this.IsLookAt && !i?.Different(this.GetCurrentInfo) && (this.IsLookAt = !1, this.IsHardLock || this.HBr.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.FaceDirection));
+        } else this.IsLookAt && !i?.Different(this.GetCurrentInfo) && (this.IsLookAt = !1, this.IsHardLock || this.HBr.DirectionState !== CharacterUnifiedStateTypes_1.ECharDirectionState.LookAtDirection || this.HBr.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.FaceDirection));
         this.IsLookAt
+    }
+    TryRestoreLookAt() {
+        var t;
+        return !(!this.IsLookAt || this.IsHardLock) && (t = this.GetCurrentInfo, LockOnUtils_1.LockOnUtils.IsValidLockOnTarget(t?.EntityHandle) ? (this.HBr.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.LookAtDirection), this.SetShowTarget(t?.EntityHandle, t?.SocketName), !0) : this.IsLookAt = !1)
     }
     ForceIgnore(i, t) {
         if (t) {
             if (this.IgnoreInfos.some(t => !t.Different(i))) return void CombatLog_1.CombatLog.Error("LockOn", this.Entity, "重复进入忽略锁定状态！");
             if (this.IsLookAt && !this.GetCurrentInfo?.Different(i)) return void CombatLog_1.CombatLog.Error("LockOn", this.Entity, "看向状态期间不能忽略锁定！")
         }
-        t ? (this.IgnoreInfos.push(i), this.GetCurrentInfo && !i.Different(this.GetCurrentInfo) && (this.IsHardLock && (this.RestoreIgnoreTarget = this.GetCurrentInfo), this.SetCurrentInfo(void 0), this.SetShowTarget(void 0), this.HBr.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.FaceDirection))) : (this.IgnoreInfos.some(t => !t.Different(i)) && (this.IgnoreInfos = this.IgnoreInfos.filter(t => t.Different(i))), this.RestoreIgnoreTarget && !this.RestoreIgnoreTarget.Different(i) && (!this.IsHardLock && LockOnUtils_1.LockOnUtils.IsValidLockOnTarget(i.EntityHandle) && (this.SetCurrentInfo(this.RestoreIgnoreTarget), this.SetShowTarget(this.RestoreIgnoreTarget.EntityHandle, this.RestoreIgnoreTarget.SocketName), this.SVarHardLockedQueue.Push(this.RestoreIgnoreTarget), this.HBr.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.LockDirection)), this.RestoreIgnoreTarget = void 0))
+        t ? (this.IgnoreInfos.push(i), this.GetCurrentInfo && !i.Different(this.GetCurrentInfo) && (this.IsHardLock && (this.RestoreIgnoreTarget = this.GetCurrentInfo), this.SetCurrentInfo(void 0), this.SetShowTarget(void 0), this.HBr.DirectionState !== CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection) && this.HBr.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.FaceDirection)) : (this.IgnoreInfos.some(t => !t.Different(i)) && (this.IgnoreInfos = this.IgnoreInfos.filter(t => t.Different(i))), this.RestoreIgnoreTarget && !this.RestoreIgnoreTarget.Different(i) && (!this.IsHardLock && LockOnUtils_1.LockOnUtils.IsValidLockOnTarget(i.EntityHandle) && this.HBr.DirectionState !== CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection && (this.SetCurrentInfo(this.RestoreIgnoreTarget), this.SetShowTarget(this.RestoreIgnoreTarget.EntityHandle, this.RestoreIgnoreTarget.SocketName), this.SVarHardLockedQueue.Push(this.RestoreIgnoreTarget), this.HBr.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.LockDirection)), this.RestoreIgnoreTarget = void 0))
     }
     sra() {
         var t;
