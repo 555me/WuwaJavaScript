@@ -31,9 +31,7 @@ class GolemHackingController extends ActivityControllerBase_1.ActivityController
         return !1
     }
     GetActivityData() {
-        var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.ActivityId);
-        if (e) return e;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 77, "GolemHackingActivityData数据更新错误，没有活动数据:", ["ActivityId:", this.ActivityId])
+        return ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.ActivityId)
     }
     OnUiGameplayFinish(e) {
         ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.RequestFinishUiGameplay(Protocol_1.Aki.Protocol.h3s.Proto_GolemCrack, "" + e)

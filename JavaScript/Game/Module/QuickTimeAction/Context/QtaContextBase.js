@@ -117,6 +117,9 @@ class QtaContextBase {
     SetQtaResult(t) {
         if (!this.IsEnd()) return this.UOC ? 1 === this.StateInner ? void 0 : (this.StateInner = 1, void(this.ResultTypeInner = t)) : void(1 === t && this.PassTime < this.LeastDuration ? (this.StateInner = 2, this.ResultTypeInner = t, this.OnQtaPendingSuccess()) : (this.StateInner = 3, this.ResultTypeInner = t, this.OnQtaResult(t), this.ResultCallback && this.ResultCallback(this, t), this.ResultCallback = void 0, ControllerHolder_1.ControllerHolder.QtaController.StopQta(this.HandleId)))
     }
+    ForceEnd() {
+        this.StateInner = 3, this.ResultTypeInner = 2
+    }
     OnQtaPendingSuccess() {}
     OnQtaResult(t) {}
     CheckQtaCanEnd() {
