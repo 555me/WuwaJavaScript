@@ -105,7 +105,7 @@ class FlowActionRunner extends ControllerAssistantBase_1.ControllerAssistantBase
     }
     jXi() {
         this.RXi?.Recycle(), this.RXi = void 0, this.AXi?.Recycle(), this.AXi = void 0, this.wXi?.Remove(), this.wXi = void 0, this.FlowSequence.Stop(!0), this.TXi.length = 0, this.DXi = void 0, this.UXi = void 0, ControllerHolder_1.ControllerHolder.PlotController.CloseAllUi(this.nx?.FlowIncId), this.KXi(() => {
-            this.QXi(), this.nx = void 0;
+            this.QXi(), this.RunDeferredSeamlessFinalizeOnPlotEnd(), this.nx = void 0;
             var t = this.PXi;
             this.PXi = void 0, t?.()
         })
@@ -260,13 +260,13 @@ class FlowActionRunner extends ControllerAssistantBase_1.ControllerAssistantBase
         return !1
     }
     CollectSeamlessFinalize(t) {
-        return !(!this.nx || !this.nx.SeamlessPlot || !this.HasPendingShowTalkOrSequenceDataAction() || (this.nx.AddDeferredFinalizeFlag(t), 0))
+        return !(!this.nx || !this.nx.SeamlessPlot || this.nx.IsBackground || !this.HasPendingShowTalkOrSequenceDataAction() || (this.nx.AddDeferredFinalizeFlag(t), 0))
     }
     RunDeferredSeamlessFinalizeOnPlotEnd() {
         var t;
-        this.nx && 0 !== (t = this.nx.ConsumeDeferredFinalizeFlags()) && (4 & t && CameraController_1.CameraController.ExitCameraMode(1), 2 & t && ControllerHolder_1.ControllerHolder.MovieModeController.ExitMovieMode({
+        this.nx && 0 !== (t = this.nx.ConsumeDeferredFinalizeFlags()) && (4 & t && CameraController_1.CameraController.ExitCameraMode(1), 2 & t && (ControllerHolder_1.ControllerHolder.MovieModeController.ExitMovieMode({
             BlendTime: 0
-        }), 8 & t && ControllerHolder_1.ControllerHolder.PlotController.RemoveAspectTransformView(), 16 & t) && (ModelManager_1.ModelManager.PlotModel.SwitchCameraMode(1), CameraController_1.CameraController.FightCamera.LogicComponent.ResetArmLengthAndRotation(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.PlotTemplateCameraExitRotation.ToUeRotator()))
+        }), ModelManager_1.ModelManager.SequenceModel.EnablingUiBlend = !1), 8 & t && ControllerHolder_1.ControllerHolder.PlotController.RemoveAspectTransformView(), 16 & t) && (ModelManager_1.ModelManager.PlotModel.SwitchCameraMode(1), CameraController_1.CameraController.FightCamera.LogicComponent.ResetArmLengthAndRotation(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.PlotTemplateCameraExitRotation.ToUeRotator()))
     }
 }
 exports.FlowActionRunner = FlowActionRunner;
