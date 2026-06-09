@@ -12,14 +12,14 @@ const TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     LazyConditionQta_1 = require("../Condition/LazyConditionQta"),
     QtaDefine_1 = require("../QtaDefine"),
-    QtaLog_1 = require("../QtaLog");
+    QtaLog_1 = require("../QtaLog"),
+    luoSeLaQtaIds = [11090011, 11090012, 11092011, 11092012];
 class QtaContextBase {
     constructor() {
-        this.Type = void 0, this.HandleId = -1, this.QtaId = 0, this.QtaPriority = 0, this.Config = void 0, this.StateInner = 0, this.ResultTypeInner = 0, this.ExtraParams = void 0, this.ResultCallback = void 0, this.Source = void 0, this.Duration = 0, this.LeastDuration = 0, this.PassTime = 0, this.IsPermanent = !1, this.UOC = !1, this.Resource = void 0, this.UiActor = void 0, this.QtaViewName = "", this.xOC = void 0, this.BOC = (t, i) => {
+        this.Type = void 0, this.HandleId = -1, this.QtaId = 0, this.QtaPriority = 0, this.Config = void 0, this.StateInner = 0, this.ResultTypeInner = 0, this.ExtraParams = void 0, this.ResultCallback = void 0, this.Source = void 0, this.Duration = 0, this.LeastDuration = 0, this.PassTime = 0, this.IsPermanent = !1, this.UOC = !1, this.Resource = void 0, this.UiActor = void 0, this.QtaViewName = "", this.Uu0 = !1, this.xOC = void 0, this.BOC = (t, i) => {
             this.IsEnd() || t && 1 === i && this.SetQtaResult(4)
         }, this.TXp = [], this.h10 = [], this.xMe = t => {
-            var i = ModelManager_1.ModelManager.InputDistributeModel.GetNotAllowFightInputViewNameSet();
-            i.has("QtaView") ? 1 < i.size && this.bu0() : 0 < i.size && this.bu0()
+            this.Au0() && this.bu0()
         }
     }
     get State() {
@@ -57,7 +57,7 @@ class QtaContextBase {
         return this.HandleId === t
     }
     SetConfig(t) {
-        this.Config = t, this.QtaPriority = t.Priority, t.BaseConfig.Duration < 0 ? this.IsPermanent = !0 : this.Duration = t.BaseConfig.Duration * TimeUtil_1.TimeUtil.InverseMillisecond, this.LeastDuration = t.BaseConfig.LeastDuration * TimeUtil_1.TimeUtil.InverseMillisecond, 0 < t.DeactiveCondition.Contents.Num() && (this.xOC = new LazyConditionQta_1.LazyConditionQta(this.BOC), this.xOC.SetParamWithEntity(this.ExtraParams?.EntityHandle?.Entity), this.xOC.SetQtaCondition(t.DeactiveCondition, t, 1, !1)), this.RXp(!0), this.Do0(!0), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), this.OnSetConfig(t), 11090012 !== this.QtaId && 11092012 !== this.QtaId || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputDistributeTagChanged, this.xMe)
+        this.Config = t, this.QtaPriority = t.Priority, t.BaseConfig.Duration < 0 ? this.IsPermanent = !0 : this.Duration = t.BaseConfig.Duration * TimeUtil_1.TimeUtil.InverseMillisecond, this.LeastDuration = t.BaseConfig.LeastDuration * TimeUtil_1.TimeUtil.InverseMillisecond, 0 < t.DeactiveCondition.Contents.Num() && (this.xOC = new LazyConditionQta_1.LazyConditionQta(this.BOC), this.xOC.SetParamWithEntity(this.ExtraParams?.EntityHandle?.Entity), this.xOC.SetQtaCondition(t.DeactiveCondition, t, 1, !1)), this.RXp(!0), this.Do0(!0), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), this.OnSetConfig(t), luoSeLaQtaIds.includes(this.QtaId) && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputDistributeTagChanged, this.xMe)
     }
     RXp(t) {
         var i = this.ExtraParams?.EntityHandle?.Entity?.GetComponent(220);
@@ -79,7 +79,7 @@ class QtaContextBase {
     OnSetConfig(t) {}
     OnResourceReady() {}
     OnQtaReady() {
-        this.xOC?.ForceCheckOnce()
+        this.xOC?.ForceCheckOnce(), !this.IsEnd() && luoSeLaQtaIds.includes(this.QtaId) && this.Au0() && this.bu0()
     }
     GetConfig() {
         return this.Config
@@ -115,7 +115,14 @@ class QtaContextBase {
     }
     OnQtaResponse(t) {}
     SetQtaResult(t) {
-        if (!this.IsEnd()) return this.UOC ? 1 === this.StateInner ? void 0 : (this.StateInner = 1, void(this.ResultTypeInner = t)) : void(1 === t && this.PassTime < this.LeastDuration ? (this.StateInner = 2, this.ResultTypeInner = t, this.OnQtaPendingSuccess()) : (this.StateInner = 3, this.ResultTypeInner = t, this.OnQtaResult(t), this.ResultCallback && this.ResultCallback(this, t), this.ResultCallback = void 0, ControllerHolder_1.ControllerHolder.QtaController.StopQta(this.HandleId)))
+        if (!this.IsEnd()) {
+            if (this.Uu0) this.StateInner = 3, this.ResultTypeInner = t;
+            else {
+                if (this.UOC) return 1 === this.StateInner ? void 0 : (this.StateInner = 1, void(this.ResultTypeInner = t));
+                if (1 === t && this.PassTime < this.LeastDuration) return this.StateInner = 2, this.ResultTypeInner = t, void this.OnQtaPendingSuccess()
+            }
+            this.StateInner = 3, this.ResultTypeInner = t, this.OnQtaResult(t), this.ResultCallback && this.ResultCallback(this, t), this.ResultCallback = void 0, ControllerHolder_1.ControllerHolder.QtaController.StopQta(this.HandleId)
+        }
     }
     ForceEnd() {
         this.StateInner = 3, this.ResultTypeInner = 2
@@ -155,10 +162,17 @@ class QtaContextBase {
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnInputDistributeTagChanged, this.xMe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputDistributeTagChanged, this.xMe), this.Do0(!1), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), this.IsPending() && (this.StateInner = 4), this.RXp(!1), this.xOC?.Clear(), this.ResultCallback = void 0, this.Resource = void 0, this.UiActor = void 0, this.h10.length = 0, this.OnClear()
     }
     OnClear() {}
+    Au0() {
+        var t = ModelManager_1.ModelManager.InputDistributeModel.GetNotAllowFightInputViewNameSet();
+        if (t.has("QtaView")) {
+            if (1 < t.size) return !0
+        } else if (0 < t.size) return !0;
+        return !1
+    }
     bu0() {
-        TimerSystem_1.GameplayTimerSystem.Next(() => {
+        this.Uu0 || (this.Uu0 = !0, TimerSystem_1.GameplayTimerSystem.Next(() => {
             this.IsActive() && this.SetQtaResult(2)
-        })
+        }))
     }
 }
 exports.QtaContextBase = QtaContextBase;

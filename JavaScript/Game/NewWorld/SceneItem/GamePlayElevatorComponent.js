@@ -52,7 +52,7 @@ const puerts_1 = require("puerts"),
     SEQUENCE_TIME_EPSILON = .001;
 let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElevatorComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.ac = 0, this.Hte = void 0, this.Igo = void 0, this.J_n = void 0, this.W1u = void 0, this.Q1u = void 0, this.K1u = void 0, this.X1u = !1, this.z_n = void 0, this.Z_n = void 0, this.eun = void 0, this.tun = void 0, this.cz = void 0, this.kRe = void 0, this.iun = void 0, this.oun = void 0, this.run = void 0, this.nun = void 0, this.sun = -0, this.aun = void 0, this.hun = void 0, this.lun = -0, this.vtn = void 0, this._un = void 0, this.EIe = void 0, this.HYo = void 0, this.io0 = "", this.uun = -0, this.cun = -0, this.mun = void 0, this.dun = 1, this.Cun = 0, this.rYp = 0, this.Y1u = "Default", this.z1u = !1, this.J1u = !1, this.QEo = 0, this.Z1u = 0, this.euu = 0, this.Fid = void 0, this.Nid = 0, this.Vid = 0, this.tuu = !1, this.vun = !1, this.Mun = !1, this.Eun = !1, this.Sun = void 0, this.yun = void 0, this.Iun = void 0, this.xOi = void 0, this.U$p = void 0, this.D$p = void 0, this.x$p = 0, this.B$p = 0, this.k$p = UE.NewArray(UE.Actor), this.q$p = !1, this.G$p = void 0, this.O$p = void 0, this.GJp = [], this.N$p = 0, this.OJp = 0, this.FJp = !1, this.NJp = 0, this.KHr = t => {
+        super(...arguments), this.ac = 0, this.Hte = void 0, this.Igo = void 0, this.J_n = void 0, this.W1u = void 0, this.Q1u = void 0, this.K1u = void 0, this.X1u = !1, this.z_n = void 0, this.Z_n = void 0, this.eun = void 0, this.tun = void 0, this.cz = void 0, this.kRe = void 0, this.iun = void 0, this.oun = void 0, this.run = void 0, this.nun = void 0, this.sun = -0, this.aun = void 0, this.hun = void 0, this.lun = -0, this.vtn = void 0, this._un = void 0, this.EIe = void 0, this.HYo = void 0, this.io0 = "", this.uun = -0, this.cun = -0, this.mun = void 0, this.dun = 1, this.Cun = 0, this.rYp = 0, this.Y1u = "Default", this.z1u = !1, this.J1u = !1, this.QEo = 0, this.Z1u = 0, this.euu = 0, this.Fid = void 0, this.Nid = 0, this.Vid = 0, this.tuu = !1, this.vun = !1, this.Mun = !1, this.Eun = !1, this.Sun = void 0, this.yun = void 0, this.Iun = void 0, this.xOi = void 0, this.U$p = void 0, this.D$p = void 0, this.x$p = 0, this.B$p = 0, this.k$p = void 0, this.q$p = !1, this.G$p = void 0, this.O$p = void 0, this.GJp = [], this.N$p = 0, this.OJp = 0, this.FJp = !1, this.NJp = 0, this.KHr = t => {
             this.ptg(t), this.vtg(t)
         }, this.Pun = () => {
             this.hun = !1
@@ -89,7 +89,7 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
         if (this.mun = [], this.q$p) t.StayPositions && 0 < t.StayPositions.length && Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 79, "Sequence电梯不应配置StayPositions, 已跳过", ["EntityConfigId", this.EIe.GetPbDataId()]);
         else if (t.StayPositions)
             for (const o of t.StayPositions) this.mun.push(Vector_1.Vector.Create(o.X ? e + o.X : e, o.Y ? s + o.Y : s, o.Z ? h + o.Z : h));
-        return this.dun = 0 < (this.EIe.LiftFloor ?? 0) ? this.EIe.LiftFloor : 1, this.Cun = 0, this.Igo = Vector_1.Vector.Create(0, 0, 0), this.J_n = Vector_1.Vector.Create(0, 0, 0), this.W1u = Vector_1.Vector.Create(0, 0, 0), this.Q1u = Vector_1.Vector.Create(0, 0, 0), this.K1u = Vector_1.Vector.Create(0, 0, 0), this.tuu = !1, this.vun = void 0 !== t.AutoConfig, this.Mun = t.AutoConfig?.IsCircle ?? !1, this.Eun = !1, this.cun = t.AutoConfig?.Interval ?? 0, this.uun = 0, t.SafePoint && (this.aun = Vector_1.Vector.Create(t.SafePoint.X ?? 0, t.SafePoint.Y ?? 0, t.SafePoint.Z ?? 0)), this.Hte = this.Entity.GetComponent(1), this.AddUnResetProperty("SeqBindingActors"), !0
+        return this.dun = 0 < (this.EIe.LiftFloor ?? 0) ? this.EIe.LiftFloor : 1, this.Cun = 0, this.Igo = Vector_1.Vector.Create(0, 0, 0), this.J_n = Vector_1.Vector.Create(0, 0, 0), this.W1u = Vector_1.Vector.Create(0, 0, 0), this.Q1u = Vector_1.Vector.Create(0, 0, 0), this.K1u = Vector_1.Vector.Create(0, 0, 0), this.tuu = !1, this.vun = void 0 !== t.AutoConfig, this.Mun = t.AutoConfig?.IsCircle ?? !1, this.Eun = !1, this.cun = t.AutoConfig?.Interval ?? 0, this.uun = 0, t.SafePoint && (this.aun = Vector_1.Vector.Create(t.SafePoint.X ?? 0, t.SafePoint.Y ?? 0, t.SafePoint.Z ?? 0)), this.Hte = this.Entity.GetComponent(1), this.k$p = UE.NewArray(UE.Actor), !0
     }
     OnInit() {
         return this.q$p && this.H$p(), !0
@@ -388,7 +388,7 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
                 ActorSystem_1.ActorSystem.Put("GamePlayElevatorComponent.ReleaseElevatorSequenceActor", t)
             }), this.U$p = void 0
         }
-        this.D$p = void 0, this.k$p.Empty()
+        this.D$p = void 0, this.k$p?.Empty()
     }
     YJp(i) {
         const e = this.O$p?.SequencePath;
@@ -402,7 +402,8 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
     zJp(t) {
         if (!this.U$p) {
             if (this.$$p(), this.D$p = t, this.U$p = ActorSystem_1.ActorSystem.Get(UE.LevelSequenceActor.StaticClass(), new UE.TransformDouble, void 0, !1), !this.U$p) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "获取LevelSequenceActor失败", ["EntityConfigId", this.HYo]), !1;
-            this.U$p.SetSequence(t), this.z$p(), this.k$p.Add(this.Hte.Owner), this.U$p.SetBindingByTag(ELEVATOR_SEQUENCE_TAG, this.k$p, !1), this.k$p.Empty(), this.x$p = this.hYp(t) ?? this.J$p(), this.U$p.SequencePlayer?.PlayToSeconds(this.x$p)
+            if (this.U$p.SetSequence(t), this.z$p(), !this.k$p) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "InitElevatorSequenceActor SeqBindingActors未初始化", ["EntityConfigId", this.HYo]), !1;
+            this.k$p.Add(this.Hte.Owner), this.U$p.SetBindingByTag(ELEVATOR_SEQUENCE_TAG, this.k$p, !1), this.k$p.Empty(), this.x$p = this.hYp(t) ?? this.J$p(), this.U$p.SequencePlayer?.PlayToSeconds(this.x$p)
         }
         return !0
     }

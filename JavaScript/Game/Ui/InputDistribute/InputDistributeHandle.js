@@ -91,6 +91,9 @@ class InputDistributeHandle {
     HasIgnoreLimit() {
         return 0 < this.jkl.Length()
     }
+    HasCallback() {
+        return 0 < (this.B7?.Length() ?? 0) || 0 < (this.jkl?.Length() ?? 0)
+    }
     GetInputDistributeTag() {
         return this.$mr
     }

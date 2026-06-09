@@ -308,18 +308,18 @@ class PhotoSaveView extends UiViewBase_1.UiViewBase {
                 EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographViewCaptureMode, !1, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !0)
             };
             void TimerSystem_1.GameplayTimerSystem.Next(() => {
-                this.X_0(o, 0, 0, s.X, s.Y, e, s, a, (e, t, i) => {
+                this.X_0(o, 0, 0, s.X, s.Y, e, s, a, !0, (e, t, i) => {
                     n(), h(e, t, i)
                 }, t, i) || (Log_1.Log.CheckError() && Log_1.Log.Error("Photo", 71, "延迟场景截图：PrepareTakeScreenshot 返回 undefined"), n(), this.GetRootItem()?.SetUIActive(!0), UiBlurLogic_1.UiBlurLogic.SetNormalUiRenderAfterBlur(this))
             })
         } else {
             r = this.gKi();
-            this.X_0(o, r[0], r[1], r[2], r[3], e, s, a, h, t, i)
+            this.X_0(o, r[0], r[1], r[2], r[3], e, s, a, !1, h, t, i)
         }
     }
-    X_0(e, t, i, h, r, o, s, a, n, _, l) {
+    X_0(e, t, i, h, r, o, s, a, n, _, l, g) {
         e = ScreenShotManager_1.ScreenShotManager.PrepareTakeScreenshot(e, t, i, h, r, o, s.X, s.Y, a);
-        return !!e && (e.OnTakeScreenshotCapturedDelegate.Add(n), _ && e.OnIOSPhotoLibraryAuthorizationCompletedDelegate.Add(_), l && e.OnTakeScreenshotCompressedDelegate.Add(l), e.TakeScreenshotHighRes(a), !0)
+        return !!e && (e.OnTakeScreenshotCapturedDelegate.Add(_), l && e.OnIOSPhotoLibraryAuthorizationCompletedDelegate.Add(l), g && e.OnTakeScreenshotCompressedDelegate.Add(g), n ? e.TakeScreenshotHighRes(a) : e.TakeScreenshot(), !0)
     }
     K_0(e) {
         var t = (LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotographSetupOption) ?? new Map).get(8),

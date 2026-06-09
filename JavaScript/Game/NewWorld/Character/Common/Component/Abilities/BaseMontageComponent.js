@@ -151,7 +151,7 @@ let BaseMontageComponent = BaseMontageComponent_1 = class BaseMontageComponent e
         return i ? void 0 === (e = this.P2l.get(t)) ? this.SCp.has(t) ? (this.P2l.set(t, !0), !0) : (i = UE.KuroStaticLibrary.IsMontageContainGivenAnimNotify(i, BaseMontageComponent_1.x2l), this.P2l.set(t, i), i) : e : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 35, "montage找不到", ["Name", t]), !1)
     }
     AddForcePushMontage(t) {
-        this.GetMontageByName(t) ? (this.SCp.add(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 102, "添加强制同步蒙太奇", ["Name", t])) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 102, "montage找不到", ["Name", t])
+        this.GetMontageByName(t) ? (this.SCp.add(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 102, "添加强制同步蒙太奇", ["Name", t])) : CombatLog_1.CombatLog.Warn("Animation", this.Entity, "添加强制同步蒙太奇失败，该实体缺少对应蒙太奇资源", ["MontageName", t])
     }
     RemoveForcePushMontage(t) {
         var e;

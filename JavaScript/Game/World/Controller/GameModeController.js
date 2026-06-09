@@ -258,7 +258,9 @@ class GameModeController extends ControllerBase_1.ControllerBase {
         TaskSystem_1.TaskSystem.AddTask(i), TaskSystem_1.TaskSystem.Run(), await i.Promise
     }
     static async Ngg(n, l, i, _, d, g, M) {
-        if (ModelManager_1.ModelManager.AutoRunModel?.IsInLogicTreeGmMode()) Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameMode", 39, "切换DataLayer:遇到不应执行切换DataLayer的情况，使用伪切换DataLayer替代"), this.CKs(n, l, i);
+        ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.Id || Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 39, "切换DataLayer:InstId为0或空", ["InstId", ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.Id]);
+        const L = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.Id ?? 0;
+        if (ModelManager_1.ModelManager.AutoRunModel?.IsInLogicTreeGmMode()) Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameMode", 39, "切换DataLayer:遇到不应执行切换DataLayer的情况，使用伪切换DataLayer替代"), this.CKs(n, l, L, i);
         else {
             if (!StringUtils_1.StringUtils.IsBlank(g) || !StringUtils_1.StringUtils.IsBlank(M)) return new Promise((o, e) => {
                 var a = new DataLayerTransitionTask_1.DataLayersTransitionTask;
@@ -267,7 +269,7 @@ class GameModeController extends ControllerBase_1.ControllerBase {
                 a.ToDeactivateDataLayerLabels = new Set;
                 for (const t of n) a.ToDeactivateDataLayerLabels.add(new UE.FName(t));
                 a.MatPathForActivating = g, a.MatPathForDeactivating = M, a.SeqMarkBeforeModifyMat = d, a.SeqPath = _, a.ShouldWaitDataLayersActivateFinish = !0, a.TaskFinishCallback = e => {
-                    i?.(!0), GameModeController.wfr(), this.ZMf(e), o(!0)
+                    i?.(!0), GameModeController.wfr(L), this.ZMf(e), o(!0)
                 }, GameModeController.eEf.Push(a), GameModeController.Fgg()
             });
             if (StringUtils_1.StringUtils.IsBlank(_)) await this.Rfr(n, l, i);
@@ -292,7 +294,7 @@ class GameModeController extends ControllerBase_1.ControllerBase {
                     })
                 }
             }
-            GameModeController.wfr()
+            GameModeController.wfr(L)
         }
         return !0
     }
@@ -326,8 +328,8 @@ class GameModeController extends ControllerBase_1.ControllerBase {
             a?.(!0)
         }
     }
-    static CKs(e, o, a) {
-        ModelManager_1.ModelManager.GameModeModel.DataLayerSwitching ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameMode", 29, "伪切换DataLayer: 当前正在切换DataLayer"), a?.(!1)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 29, "伪切换DataLayer:(开始)", ["卸载的DataLayer", e?.join()], ["加载的DataLayer", o?.join()]), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 39, "伪切换DataLayer:更新缓存的DataLayer变更信息"), ModelManager_1.ModelManager.AutoRunModel?.UpdateCachedDataLayerInfo(o, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 39, "伪切换DataLayer:通知服务器切换完成"), GameModeController.wfr(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 29, "伪切换DataLayer:(完成)"), a?.(!0))
+    static CKs(e, o, a, r) {
+        ModelManager_1.ModelManager.GameModeModel.DataLayerSwitching ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameMode", 29, "伪切换DataLayer: 当前正在切换DataLayer"), r?.(!1)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 29, "伪切换DataLayer:(开始)", ["卸载的DataLayer", e?.join()], ["加载的DataLayer", o?.join()]), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 39, "伪切换DataLayer:更新缓存的DataLayer变更信息"), ModelManager_1.ModelManager.AutoRunModel?.UpdateCachedDataLayerInfo(o, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 39, "伪切换DataLayer:通知服务器切换完成"), GameModeController.wfr(a), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 29, "伪切换DataLayer:(完成)"), r?.(!0))
     }
     static IsInInstance() {
         return ModelManager_1.ModelManager.GameModeModel.InstanceType >= Protocol_1.Aki.Protocol.i4s.Proto_NormalInstance
@@ -446,9 +448,9 @@ class GameModeController extends ControllerBase_1.ControllerBase {
     static Ufr(e) {
         ModelManager_1.ModelManager.GameModeModel.RemoveDataLayer(e), RenderModuleController_1.RenderModuleController.SetWorldPartitionDataLayerState(e, !1)
     }
-    static wfr() {
-        var e = Protocol_1.Aki.Protocol.lms.create();
-        e.r6n = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id, Net_1.Net.Call(22065, e, e => {
+    static wfr(e) {
+        var o = Protocol_1.Aki.Protocol.lms.create();
+        o.r6n = e, Net_1.Net.Call(22065, o, e => {
             e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21430)
         })
     }

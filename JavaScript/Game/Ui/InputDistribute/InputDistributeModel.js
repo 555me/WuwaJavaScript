@@ -219,6 +219,12 @@ class InputDistributeModel extends ModelBase_1.ModelBase {
     ydr(t) {
         return this.odr.get(t)
     }
+    HasAxisBind(t) {
+        return this.ydr(t)?.HasCallback() ?? !1
+    }
+    HasActionBind(t) {
+        return this.Mdr(t)?.HasCallback() ?? !1
+    }
     pdr(t, i) {
         i = new InputTouchHandle_1.InputTouchHandle(i, t.toString());
         return this.rdr.set(t, i), i

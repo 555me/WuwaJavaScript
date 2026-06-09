@@ -16726,6 +16726,36 @@
 				]
 			},
 			{
+				"ClassPathName": "/Script/XeSSBlueprint.XeSSBlueprintLibrary",
+				"JsName": "XeSSBlueprintLibrary",
+				"ObfuscationName": "XeSSBlueprintLibrary",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "IsXeSSSupported",
+						"ObfuscationName": "IsXeSSSupported",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/XeFGBlueprint.XeFGBlueprintLibrary",
+				"JsName": "XeFGBlueprintLibrary",
+				"ObfuscationName": "XeFGBlueprintLibrary",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "IsXeFGSupported",
+						"ObfuscationName": "IsXeFGSupported",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
 				"ClassPathName": "/Script/DLSSBlueprint.DLSSLibrary",
 				"JsName": "DLSSLibrary",
 				"ObfuscationName": "DLSSLibrary",
@@ -16759,36 +16789,6 @@
 					{
 						"FunctionName": "GetDLSSMode",
 						"ObfuscationName": "GetDLSSMode",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/XeSSBlueprint.XeSSBlueprintLibrary",
-				"JsName": "XeSSBlueprintLibrary",
-				"ObfuscationName": "XeSSBlueprintLibrary",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "IsXeSSSupported",
-						"ObfuscationName": "IsXeSSSupported",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/XeFGBlueprint.XeFGBlueprintLibrary",
-				"JsName": "XeFGBlueprintLibrary",
-				"ObfuscationName": "XeFGBlueprintLibrary",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "IsXeFGSupported",
-						"ObfuscationName": "IsXeFGSupported",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					}
@@ -33900,6 +33900,27 @@
 				"Functions": []
 			},
 			{
+				"ClassPathName": "/Script/TapUpdate.TapUpdateStaticLibrary",
+				"JsName": "TapUpdateStaticLibrary",
+				"ObfuscationName": "TapUpdateStaticLibrary",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "UpdateGame",
+						"ObfuscationName": "UpdateGame",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "Init",
+						"ObfuscationName": "Init",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
 				"ClassPathName": "/Script/KuroGameScreenshot.GameScreenshotTask",
 				"JsName": "GameScreenshotTask",
 				"ObfuscationName": "GameScreenshotTask",
@@ -34119,27 +34140,6 @@
 					{
 						"FunctionName": "Play",
 						"ObfuscationName": "Play",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/TapUpdate.TapUpdateStaticLibrary",
-				"JsName": "TapUpdateStaticLibrary",
-				"ObfuscationName": "TapUpdateStaticLibrary",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "UpdateGame",
-						"ObfuscationName": "UpdateGame",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "Init",
-						"ObfuscationName": "Init",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					}
@@ -34660,54 +34660,6 @@
 					}
 				],
 				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/ReactUMG.ReactWidget",
-				"JsName": "ReactWidget",
-				"ObfuscationName": "ReactWidget",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "RemoveChild",
-						"ObfuscationName": "RemoveChild",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "AddChild",
-						"ObfuscationName": "AddChild",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/ReactUMG.UMGManager",
-				"JsName": "UMGManager",
-				"ObfuscationName": "UMGManager",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "SynchronizeWidgetProperties",
-						"ObfuscationName": "SynchronizeWidgetProperties",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SynchronizeSlotProperties",
-						"ObfuscationName": "SynchronizeSlotProperties",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "CreateWidget",
-						"ObfuscationName": "CreateWidget",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
 			},
 			{
 				"ClassPathName": "/Script/KuroEditorThumbnail.KuroThumbnailLibrary",
@@ -35458,6 +35410,54 @@
 				]
 			},
 			{
+				"ClassPathName": "/Script/ReactUMG.ReactWidget",
+				"JsName": "ReactWidget",
+				"ObfuscationName": "ReactWidget",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "RemoveChild",
+						"ObfuscationName": "RemoveChild",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "AddChild",
+						"ObfuscationName": "AddChild",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/ReactUMG.UMGManager",
+				"JsName": "UMGManager",
+				"ObfuscationName": "UMGManager",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "SynchronizeWidgetProperties",
+						"ObfuscationName": "SynchronizeWidgetProperties",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SynchronizeSlotProperties",
+						"ObfuscationName": "SynchronizeSlotProperties",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "CreateWidget",
+						"ObfuscationName": "CreateWidget",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
 				"ClassPathName": "/Script/KuroPushSdk.KuroPushObject",
 				"JsName": "KuroPushObject",
 				"ObfuscationName": "KuroPushObject",
@@ -35648,14 +35648,6 @@
 				]
 			},
 			{
-				"ClassPathName": "/Script/BlockoutToolsPlugin.BlockoutToolsParent",
-				"JsName": "BlockoutToolsParent",
-				"ObfuscationName": "BlockoutToolsParent",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
-			},
-			{
 				"ClassPathName": "/Script/WorldBrowser.WorldBrowserAPIAgent",
 				"JsName": "WorldBrowserAPIAgent",
 				"ObfuscationName": "WorldBrowserAPIAgent",
@@ -35715,6 +35707,14 @@
 				"ClassPathName": "/Script/KuroRenderingEditorBPPlugin.KuroStreamingLevelHelperBPLibrary",
 				"JsName": "KuroStreamingLevelHelperBPLibrary",
 				"ObfuscationName": "KuroStreamingLevelHelperBPLibrary",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
+			},
+			{
+				"ClassPathName": "/Script/BlockoutToolsPlugin.BlockoutToolsParent",
+				"JsName": "BlockoutToolsParent",
+				"ObfuscationName": "BlockoutToolsParent",
 				"IsWrapper": false,
 				"Properties": [],
 				"Functions": []
@@ -35808,14 +35808,6 @@
 						"IsReturnCache": false
 					}
 				]
-			},
-			{
-				"ClassPathName": "/Script/PuertsEditor.FileSystemOperation",
-				"JsName": "FileSystemOperation",
-				"ObfuscationName": "FileSystemOperation",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
 			},
 			{
 				"ClassPathName": "/Script/KuroAutomationTool.KuroAutomationBlueprintLibrary",
@@ -39181,6 +39173,14 @@
 						"IsReturnCache": false
 					}
 				]
+			},
+			{
+				"ClassPathName": "/Script/PuertsEditor.FileSystemOperation",
+				"JsName": "FileSystemOperation",
+				"ObfuscationName": "FileSystemOperation",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
 			},
 			{
 				"ClassPathName": "/Script/StreamlineDLSSGBlueprint.StreamlineLibraryDLSSG",
@@ -56097,7 +56097,32 @@
 						"IsCache": false
 					}
 				],
-				"Functions": []
+				"Functions": [
+					{
+						"FunctionName": "SwitchScreenUV",
+						"ObfuscationName": "SwitchScreenUV",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SetUpPostProcess",
+						"ObfuscationName": "SetUpPostProcess",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "UpdateFxParams",
+						"ObfuscationName": "UpdateFxParams",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "DelayToFadeOut",
+						"ObfuscationName": "DelayToFadeOut",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
 			},
 			{
 				"ClassPathName": "/Game/Aki/Render/RuntimeBP/Character/WeaponLevelMaterial/PD_WeaponLevelMaterialDatas.PD_WeaponLevelMaterialDatas_C",
@@ -58190,6 +58215,12 @@
 					{
 						"PropertyName": "IsForceStreamSceneActor",
 						"ObfuscationName": "IsForceStreamSceneActor",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "实体说话人ID",
+						"ObfuscationName": "实体说话人ID",
 						"IsWrapper": true,
 						"IsCache": false
 					}
