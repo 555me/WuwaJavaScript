@@ -36,13 +36,9 @@ class RoleLangCustomModel extends ModelBase_1.ModelBase {
             this.Owp = !0
         }
     }
-    ApplyPlayerVoice(o, t = !1) {
-        var r = ConfigManager_1.ConfigManager.RoleConfig.GetRoleLangStateGroup(o);
-        if (!StringUtils_1.StringUtils.IsBlank(r)) {
-            var a = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleVoiceMap);
-            let e = "";
-            t ? this.SetPlayerVoice(o, LanguageSystem_1.LanguageSystem.PackageAudio) : (e = a && a.has(o) ? a.get(o) : LanguageSystem_1.LanguageSystem.PackageAudio, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 77, "PlayerVoice 切换语音", ["roleId", o], ["languageCode", e]), AudioSystem_1.AudioSystem.SetStateByString(r, e))
-        }
+    ApplyPlayerVoice(e, o = !1) {
+        var t, r = ConfigManager_1.ConfigManager.RoleConfig.GetRoleLangStateGroup(e);
+        StringUtils_1.StringUtils.IsBlank(r) || (t = LanguageSystem_1.LanguageSystem.PackageAudio, o ? AudioSystem_1.AudioSystem.SetStateByString(r, LanguageSystem_1.LanguageSystem.PackageAudio) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 77, "PlayerVoice 切换语音", ["roleId", e], ["languageCode", t]), AudioSystem_1.AudioSystem.SetStateByString(r, t)))
     }
     SetPlayerVoice(e, o) {
         var t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleLangStateGroup(e),

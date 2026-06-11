@@ -7,16 +7,16 @@ const Queue_1 = require("../../Core/Container/Queue"),
     EventDefine_1 = require("../Common/Event/EventDefine"),
     EventSystem_1 = require("../Common/Event/EventSystem"),
     ControllerHolder_1 = require("../Manager/ControllerHolder"),
-    UiLayer_1 = require("../Ui/UiLayer"),
-    LevelEventLockMaskModule_1 = require("./LevelEventLockMaskModule");
+    LevelEventLockMaskModule_1 = require("./LevelEventLockMaskModule"),
+    OperationRestrictUtils_1 = require("./OperationRestrict/OperationRestrictUtils");
 class LevelGamePlayModel extends ModelBase_1.ModelBase {
     constructor() {
         super(...arguments), this.pUe = !1, this.vUe = !1, this.MUe = void 0, this.LevelRestrictOperationBlockAll = !1, this.FlowerPollutionManager = void 0, this.PreservedCollisionProfileMap = void 0, this.EndPlayHookedActors = void 0, this.EUe = () => {
             this.SetWorldLoad(!0)
         }, this.ZDe = () => {
-            this.LevelRestrictOperationBlockAll && UiLayer_1.UiLayer.SetShowMaskLayer("LevelEventSetPlayerOperation", !1)
+            this.LevelRestrictOperationBlockAll && OperationRestrictUtils_1.OperationRestrictUtils.SetInputBlockRestrict(!1)
         }, this.JDe = () => {
-            this.LevelRestrictOperationBlockAll && UiLayer_1.UiLayer.SetShowMaskLayer("LevelEventSetPlayerOperation", !0)
+            this.LevelRestrictOperationBlockAll && OperationRestrictUtils_1.OperationRestrictUtils.SetInputBlockRestrict(!0)
         }
     }
     OnInit() {
