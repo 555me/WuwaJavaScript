@@ -10,12 +10,12 @@ const UE = require("ue"),
     GenericLayout_1 = require("../../Util/Layout/GenericLayout"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
     RoguelikeDefine_1 = require("../Define/RoguelikeDefine"),
-    RogueSelectResult_1 = require("../Define/RogueSelectResult"),
     RoguelikeController_1 = require("../RoguelikeController"),
     ElementPanel_1 = require("./ElementPanel"),
     RoguelikeSelectSpecialItem_1 = require("./RoguelikeSelectSpecialItem"),
     RogueSelectBaseView_1 = require("./RogueSelectBaseView"),
-    TopPanel_1 = require("./TopPanel");
+    TopPanel_1 = require("./TopPanel"),
+    RogueSelectResult_1 = require("../Define/RogueSelectResult");
 class RoguelikeSelectSpecialView extends RogueSelectBaseView_1.RogueSelectBaseView {
     constructor() {
         super(...arguments), this.Aho = void 0, this.llo = void 0, this._lo = void 0, this.ulo = void 0, this.clo = void 0, this.mlo = void 0, this.OnDescModelChange = () => {
@@ -53,7 +53,7 @@ class RoguelikeSelectSpecialView extends RogueSelectBaseView_1.RogueSelectBaseVi
         ]
     }
     async OnBeforeStartAsync() {
-        this.clo = new TopPanel_1.TopPanel, this.clo.CloseCallback = this.CloseMySelf, await this.clo.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.mlo = new ElementPanel_1.ElementPanel, await this.mlo.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), await this.clo.RefreshCurrency([RoguelikeDefine_1.INSIDE_CURRENCY_ID])
+        this.clo = new TopPanel_1.TopPanel, this.clo.CloseCallback = this.CloseMySelf, this.AddChild(this.clo), await this.clo.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.mlo = new ElementPanel_1.ElementPanel, await this.mlo.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), await this.clo.RefreshCurrency([RoguelikeDefine_1.INSIDE_CURRENCY_ID])
     }
     OnStart() {
         this.ulo = this.OpenParam, void 0 === this.ulo ? Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 58, "RoguelikeSelectSpecialView无效输入") : (this.Aho = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.Pho), ModelManager_1.ModelManager.RoguelikeModel.CurrentRogueGainEntry = void 0, this.clo.CloseCallback = this.CloseMySelf, this.Hqe())
@@ -63,7 +63,7 @@ class RoguelikeSelectSpecialView extends RogueSelectBaseView_1.RogueSelectBaseVi
     }
     flo() {
         var e = this.ulo.RogueGainEntryList;
-        this.Aho.RefreshByData(e, void 0, !0)
+        this.Aho.RefreshByData(e)
     }
     glo() {
         this.mlo.Refresh()

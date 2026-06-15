@@ -69,7 +69,7 @@ class PhonographController extends UiControllerBase_1.UiControllerBase {
         if (!e?.IsValid()) return 0;
         this.StopMusic(!1);
         const a = AudioSystem_1.AudioSystem.PostEvent(o.MusicEvent, e, {
-            CallbackMask: 1048577,
+            CallbackMask: 1,
             CallbackHandler: (e, r) => {
                 0 === e && a === ModelManager_1.ModelManager.PhonographModel.CurrentMusicHandleId && this.Ivg()
             }
@@ -85,7 +85,7 @@ class PhonographController extends UiControllerBase_1.UiControllerBase {
         if (!e) return 0;
         this.StopMusic(!1), AudioSystem_1.AudioSystem.SetRtpcValue("phonograph_switch_to_2d", 1);
         const o = AudioSystem_1.AudioSystem.PostEvent(e.MusicEvent, void 0, {
-            CallbackMask: 1048577,
+            CallbackMask: 1,
             CallbackHandler: (e, r) => {
                 0 === e && o === ModelManager_1.ModelManager.PhonographModel.CurrentMusicHandleId && this.Ivg()
             }

@@ -143,7 +143,7 @@ class GamepadController extends ControllerBase_1.ControllerBase {
                     } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "执行行为LevelEventTriggerGamepadShake失败，找不到FeedbackAttenuationAsset", ["path", e.GamepadShakeConfig.ForceFeedbackAttenuation]);
                     break;
                 case "Mp4":
-                    GamepadController.Os0(s.GamepadShakeAsset, e.GamepadShakeConfig, s)
+                    GamepadController.JO0(s.GamepadShakeAsset, e.GamepadShakeConfig, s)
             } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "执行行为LevelEventTriggerGamepadShake失败，加载手柄震动资产失败")
         }
     }
@@ -179,7 +179,7 @@ class GamepadController extends ControllerBase_1.ControllerBase {
             }), t.Promise
         }
     }
-    static Os0(e, a, t) {
+    static JO0(e, a, t) {
         t.Tag = FNameUtil_1.FNameUtil.GetDynamicFName(LEVELEVENT_GAMEPAD_SHAKE);
         const r = a.ShakeScale ?? 1,
             o = e.Duration,
@@ -198,7 +198,7 @@ class GamepadController extends ControllerBase_1.ControllerBase {
                             if (a >= o) l.Stop();
                             else {
                                 let e = r;
-                                0 < i && a < i && (e *= GamepadController.Fs0(_, a / i)), 0 < s && a > o - s && (e *= GamepadController.Fs0(n, (o - a) / s)), l.SetIntensityMultiplier(e), TimerSystem_1.TimerSystem.Delay(d, MP4_GAMEPAD_SHAKE_TICK_MS)
+                                0 < i && a < i && (e *= GamepadController.ZO0(_, a / i)), 0 < s && a > o - s && (e *= GamepadController.ZO0(n, (o - a) / s)), l.SetIntensityMultiplier(e), TimerSystem_1.TimerSystem.Delay(d, MP4_GAMEPAD_SHAKE_TICK_MS)
                             }
                         }
                     };
@@ -206,7 +206,7 @@ class GamepadController extends ControllerBase_1.ControllerBase {
             }
         } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "执行行为LevelEventTriggerGamepadShake失败，MP4手柄震动创建FeedbackComponent失败")
     }
-    static Fs0(e, a) {
+    static ZO0(e, a) {
         var t = Math.max(0, Math.min(1, a));
         switch (e) {
             case "Insine":

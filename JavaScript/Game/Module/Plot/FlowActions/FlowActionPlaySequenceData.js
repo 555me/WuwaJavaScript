@@ -10,6 +10,8 @@ const Log_1 = require("../../../../Core/Common/Log"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     TeleportController_1 = require("../../Teleport/TeleportController"),
     FlowNetworks_1 = require("../Flow/FlowNetworks"),
+    PlotController_1 = require("../PlotController"),
+    SequenceController_1 = require("../Sequence/SequenceController"),
     FlowActionBase_1 = require("./FlowActionBase");
 class FlowActionPlaySequenceData extends FlowActionBase_1.FlowActionBase {
     constructor() {
@@ -21,11 +23,11 @@ class FlowActionPlaySequenceData extends FlowActionBase_1.FlowActionBase {
     }
     OnExecute() {
         var e, t = this.ActionInfo.Params;
-        StringUtils_1.StringUtils.IsEmpty(t.Path) ? (ControllerHolder_1.ControllerHolder.FlowController.LogError("SequenceData路径为空"), this.FinishExecute(!0)) : ("LevelA" === (e = ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel) || "ControlEntity" === e ? ModelManager_1.ModelManager.SequenceModel.Type = 0 : "LevelB" === e && (ModelManager_1.ModelManager.SequenceModel.Type = 1), this.Context.IsBackground ? ControllerHolder_1.ControllerHolder.SequenceController.LoadData(t, () => {
+        StringUtils_1.StringUtils.IsEmpty(t.Path) ? (ControllerHolder_1.ControllerHolder.FlowController.LogError("SequenceData路径为空"), this.FinishExecute(!0)) : ("LevelA" === (e = ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel) || "ControlEntity" === e ? ModelManager_1.ModelManager.SequenceModel.Type = 0 : "LevelB" === e && (ModelManager_1.ModelManager.SequenceModel.Type = 1), this.Context.IsBackground ? SequenceController_1.SequenceController.LoadData(t, () => {
             this.Q$i().finally(() => {
                 this.FinishExecute(!0)
             })
-        }) : (EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.PlotSequencePlay, this.owt), ControllerHolder_1.ControllerHolder.SequenceController.Play(t, [], this.Mxe, "ControlEntity" !== e, !0, this.Context.IsWaitRenderData, 1, !1, "ControlEntity" === e)))
+        }) : (EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.PlotSequencePlay, this.owt), SequenceController_1.SequenceController.Play(t, [], this.Mxe, "ControlEntity" !== e, !0, this.Context.IsWaitRenderData, 1, !1, "ControlEntity" === e)))
     }
     OnInterruptExecute() {
         ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.PlotSequencePlay, this.owt) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotSequencePlay, this.owt), this.Q$i().finally(() => {
@@ -39,7 +41,7 @@ class FlowActionPlaySequenceData extends FlowActionBase_1.FlowActionBase {
         var e = ModelManager_1.ModelManager.SequenceModel.IsFadeEnd.length - 1,
             e = (ModelManager_1.ModelManager.PlotModel.IsFadeIn = 0 <= e && ModelManager_1.ModelManager.SequenceModel.IsFadeEnd[e], ModelManager_1.ModelManager.SequenceModel.CurFinalPos.length - 1),
             t = 0 <= e ? ModelManager_1.ModelManager.SequenceModel.CurFinalPos[e] : void 0;
-        0 < e && !t && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "SequenceData内缺失FinalPos"), ControllerHolder_1.ControllerHolder.SequenceController.ManualFinish(), await ControllerHolder_1.ControllerHolder.PlotController.CheckSwitchSubLevel(), await ControllerHolder_1.ControllerHolder.PlotController.CheckFormation(), t && !ModelManager_1.ModelManager.AutoRunModel.IsInLogicTreeGmMode() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "SaveFinalPos", ["transform", t]), await TeleportController_1.TeleportController.TeleportToPositionNoLoading(t.GetLocation().ToUeVector(), t.GetRotation().Rotator().ToUeRotator(), "FlowActionPlaySequenceData.OnInterruptExecute"), FlowNetworks_1.FlowNetworks.RequestSeqEndPosition(this.Context, t.GetLocation(), t.GetRotation().Rotator()))
+        0 < e && !t && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "SequenceData内缺失FinalPos"), SequenceController_1.SequenceController.ManualFinish(), await PlotController_1.PlotController.CheckSwitchSubLevel(), await PlotController_1.PlotController.CheckFormation(), t && !ModelManager_1.ModelManager.AutoRunModel.IsInLogicTreeGmMode() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "SaveFinalPos", ["transform", t]), await TeleportController_1.TeleportController.TeleportToPositionNoLoading(t.GetLocation().ToUeVector(), t.GetRotation().Rotator().ToUeRotator(), "FlowActionPlaySequenceData.OnInterruptExecute"), FlowNetworks_1.FlowNetworks.RequestSeqEndPosition(this.Context, t.GetLocation(), t.GetRotation().Rotator()))
     }
 }
 exports.FlowActionPlaySequenceData = FlowActionPlaySequenceData;

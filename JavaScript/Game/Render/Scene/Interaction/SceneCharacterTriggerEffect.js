@@ -47,7 +47,7 @@ class SceneCharacterTriggerEffect {
         t && (this.Owner = t, this.IsReady = !0, this.VelocityHistory.Initialize(12), Log_1.Log.CheckInfo()) && Log_1.Log.Info("RenderEffect", 83, "TriggerEffect Start", ["Owner", t.GetName()])
     }
     Enable() {
-        this.IsReady && (this.OwnerStateComponent = this.Owner.CharacterActorComponent?.Entity?.GetComponent(188), this.IsEnabled = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("RenderEffect", 83, "TriggerEffect Enabled", ["Owner", this.Owner.GetName()])
+        this.IsReady && (this.OwnerStateComponent = this.Owner.CharacterActorComponent?.Entity?.GetComponent(189), this.IsEnabled = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("RenderEffect", 83, "TriggerEffect Enabled", ["Owner", this.Owner.GetName()])
     }
     Disable() {
         this.IsEnabled && (EffectSystem_1.EffectSystem.IsValid(this.BushEffectHandle) && (EffectSystem_1.EffectSystem.StopEffectById(this.BushEffectHandle, "[SceneCharacterTriggerEffect.Disable]", !0), this.BushEffectHandle = 0), this.IsEnabled = !1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("RenderEffect", 83, "TriggerEffect Disabled", ["Owner", this.Owner.GetName()])
@@ -58,20 +58,20 @@ class SceneCharacterTriggerEffect {
     iSu() {
         if (!this.IsReady) return !1;
         let t = Vector_1.Vector.Create(0, 0, -1);
-        var e = this.Owner.CharacterActorComponent?.Entity?.GetComponent(191);
+        var e = this.Owner.CharacterActorComponent?.Entity?.GetComponent(192);
         return e && (t = e.GravityDirect), 500 < this.VelocityHistory.GetMaxVelocityDirection(t)
     }
-    R9p() {
+    IXp() {
         return 0 < UE.KismetSystemLibrary.GetConsoleVariableIntValue(CVAR_ENABLE_BUSH_INTERACTION_EFFECT)
     }
     wYc() {
-        if (this.IsReady && this.R9p() && this.Data && this.CacheData) {
+        if (this.IsReady && this.IXp() && this.Data && this.CacheData) {
             if (this.Data.bHideOnBush) {
                 if (EffectSystem_1.EffectSystem.IsValid(this.BushEffectHandle)) {
                     EffectSystem_1.EffectSystem.HandleSeekToTime(this.BushEffectHandle, this.CurrentVelocity.Size(), !1);
                     var i = EffectSystem_1.EffectSystem.GetEffectActor(this.BushEffectHandle),
                         s = (EffectSystem_1.EffectSystem.GetEffectModel(this.BushEffectHandle), new UE.VectorDouble(this.Owner.D_K2_GetActorLocation().X, this.Owner.D_K2_GetActorLocation().Y, this.Data.TriggerHitPoint.Z)),
-                        s = (i.D_K2_SetActorLocation(s, !1, void 0, !0), this.Owner.CharacterActorComponent?.Entity?.GetComponent(191));
+                        s = (i.D_K2_SetActorLocation(s, !1, void 0, !0), this.Owner.CharacterActorComponent?.Entity?.GetComponent(192));
                     if (!s) return;
                     var s = Vector_1.Vector.Create(-s.GravityDirect.X, -s.GravityDirect.Y, -s.GravityDirect.Z).ToUeVector(!0),
                         a = this.Owner.D_GetActorForwardVector(),
@@ -86,7 +86,7 @@ class SceneCharacterTriggerEffect {
                 this.EmptyUeTransform.SetLocation(a), this.EmptyUeTransform.SetRotation(this.CurrentVelocity.ToOrientationQuat());
                 let t = BUSH_OUT_EFFCT;
                 1 === this.CacheData.BushIEParam.BushEffectTypeIndex && (t = BUSH_OUT_EFFCT_INDEX1);
-                h = EffectSystem_1.EffectSystem.SpawnUnloopedEffect(this.Owner, this.EmptyUeTransform, t, "[SceneCharacterFootprintEffect.SpawnRainFootEffect]"), s = this.Owner.CharacterActorComponent?.Entity?.GetComponent(191);
+                h = EffectSystem_1.EffectSystem.SpawnUnloopedEffect(this.Owner, this.EmptyUeTransform, t, "[SceneCharacterFootprintEffect.SpawnRainFootEffect]"), s = this.Owner.CharacterActorComponent?.Entity?.GetComponent(192);
                 if (s) {
                     i = Vector_1.Vector.Create(-s.GravityDirect.X, -s.GravityDirect.Y, -s.GravityDirect.Z), a = this.CurrentVelocity.GetSafeNormal(MathCommon_1.MathCommon.SmallNumber), s = MathCommon_1.MathCommon.Clamp(i.DotProduct(Vector_1.Vector.Create(a.X, a.Y, a.Z)), 0, 1), s = MathCommon_1.MathCommon.Lerp(1, .3, s), i = new EffectParameterNiagara_1.EffectParameterNiagara;
                     if (i.UserParameterFloat = [], i.UserParameterVector = [], i.UserParameterFloat.push([FNameUtil_1.FNameUtil.GetDynamicFName("VelocityStrength"), Math.max(this.CurrentVelocity.Size() / 500, .3) * s]), i.UserParameterFloat.push([FNameUtil_1.FNameUtil.GetDynamicFName("LUTIndex"), this.CacheData.HitBushLUTIndex]), i.UserParameterFloat.push([FNameUtil_1.FNameUtil.GetDynamicFName("SpawnCountScale"), this.CacheData.BushIEParam.SpawnCountScale]), i.UserParameterFloat.push([FNameUtil_1.FNameUtil.GetDynamicFName("BushScale"), this.CacheData.BushIEParam.SpawnSizeScale]), i.UserParameterFloat.push([FNameUtil_1.FNameUtil.GetDynamicFName("UVIndexBegin"), this.CacheData.BushIEParam.UVIndexBegin]), i.UserParameterFloat.push([FNameUtil_1.FNameUtil.GetDynamicFName("UVIndexEnd"), this.CacheData.BushIEParam.UVIndexEnd]), i.UserParameterVector.push([FNameUtil_1.FNameUtil.GetDynamicFName("SpawnBoxExtent"), this.CacheData.BushIEParam.SpawnBoxExtent]), i.UserParameterVector.push([FNameUtil_1.FNameUtil.GetDynamicFName("SpawnBoxOffset"), this.CacheData.BushIEParam.SpawnBoxOffset]), EffectSystem_1.EffectSystem.SetEffectParameterNiagara(h, i), EffectSystem_1.EffectSystem.IsValid(this.BushEffectHandle)) {
@@ -103,18 +103,18 @@ class SceneCharacterTriggerEffect {
                 a = EffectSystem_1.EffectSystem.SpawnUnloopedEffect(this.Owner, MathUtils_1.MathUtils.DefaultTransformDouble, t, "[SceneCharacterFootprintEffect.SpawnRainFootEffect]"), s = EffectSystem_1.EffectSystem.GetEffectActor(a);
                 s && this.Data.HitBushActor.IsValid() && (s.K2_AttachToActor(this.Data.HitBushActor, void 0, 1, 1, 1, !1), s.D_K2_SetActorRelativeTransform(MathUtils_1.MathUtils.DefaultTransformDouble, !1, void 0, !0));
                 let e = 1;
-                h = this.Owner.CharacterActorComponent?.Entity?.GetComponent(187), i = (h && h.HasBuff(640018019) && (e = 3), new EffectParameterNiagara_1.EffectParameterNiagara);
+                h = this.Owner.CharacterActorComponent?.Entity?.GetComponent(188), i = (h && h.HasBuff(640018019) && (e = 3), new EffectParameterNiagara_1.EffectParameterNiagara);
                 i.UserParameterFloat = [], i.UserParameterVector = [], i.UserParameterFloat.push([FNameUtil_1.FNameUtil.GetDynamicFName("LUTIndex"), this.Data.HitBushLUTIndex]), this.Data.BushIEParam && (i.UserParameterFloat.push([FNameUtil_1.FNameUtil.GetDynamicFName("SpawnCountScale"), this.Data.BushIEParam.SpawnCountScale * e]), i.UserParameterFloat.push([FNameUtil_1.FNameUtil.GetDynamicFName("BushScale"), this.Data.BushIEParam.SpawnSizeScale]), i.UserParameterFloat.push([FNameUtil_1.FNameUtil.GetDynamicFName("UVIndexBegin"), this.Data.BushIEParam.UVIndexBegin]), i.UserParameterFloat.push([FNameUtil_1.FNameUtil.GetDynamicFName("UVIndexEnd"), this.Data.BushIEParam.UVIndexEnd]), i.UserParameterVector.push([FNameUtil_1.FNameUtil.GetDynamicFName("SpawnBoxExtent"), this.Data.BushIEParam.SpawnBoxExtent]), i.UserParameterVector.push([FNameUtil_1.FNameUtil.GetDynamicFName("SpawnBoxOffset"), this.Data.BushIEParam.SpawnBoxOffset])), EffectSystem_1.EffectSystem.SetEffectParameterNiagara(a, i)
             }
         }
     }
     LYc() {
-        if (this.IsReady && this.R9p() && this.Data && this.CacheData && !this.Data.OverlapTriggerMesh && this.CacheData.OverlapTriggerMesh && 0 <= this.CacheData.BushIEParam.TreeEffectTypeIndex && 2 === this.CacheData.OverlapTriggerParam0.X) {
+        if (this.IsReady && this.IXp() && this.Data && this.CacheData && !this.Data.OverlapTriggerMesh && this.CacheData.OverlapTriggerMesh && 0 <= this.CacheData.BushIEParam.TreeEffectTypeIndex && 2 === this.CacheData.OverlapTriggerParam0.X) {
             var h = new UE.VectorDouble(this.Owner.D_K2_GetActorLocation().X, this.Owner.D_K2_GetActorLocation().Y, this.Owner.D_K2_GetActorLocation().Z),
-                h = (this.EmptyUeTransform.SetLocation(h), this.EmptyUeTransform.SetRotation(this.CurrentVelocity.ToOrientationQuat()), this.Owner.CharacterActorComponent?.Entity?.GetComponent(191));
+                h = (this.EmptyUeTransform.SetLocation(h), this.EmptyUeTransform.SetRotation(this.CurrentVelocity.ToOrientationQuat()), this.Owner.CharacterActorComponent?.Entity?.GetComponent(192));
             if (h) {
                 var h = this.OwnerStateComponent?.MoveState,
-                    _ = this.Owner.CharacterActorComponent?.Entity?.GetComponent(220);
+                    _ = this.Owner.CharacterActorComponent?.Entity?.GetComponent(221);
                 let t = SOARING_TREE_EFFCT,
                     e = (1 === this.CacheData.BushIEParam.TreeEffectTypeIndex && (t = SOARING_TREE_EFFCT_SPECIAL), 0),
                     i = 0,

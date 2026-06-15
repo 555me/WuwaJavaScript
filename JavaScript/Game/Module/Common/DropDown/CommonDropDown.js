@@ -16,9 +16,9 @@ const UE = require("ue"),
     BOTTOM_OFFSET = 75;
 class CommonDropDown extends UiPanelBase_1.UiPanelBase {
     constructor(t, i, s) {
-        super(), this.SourceItem = t, this.CreateDropDownItem = i, this.CreateTitleItem = s, this.eGe = void 0, this.ypt = void 0, this.hLt = CommonDefine_1.INVALID_VALUE, this.lLt = void 0, this._Lt = void 0, this.Swu = void 0, this.z9p = void 0, this.uLt = 2, this.cLt = !1, this.mLt = Transform_1.Transform.Create(), this.ZXC = Vector_1.Vector.Create(), this.dLt = Vector_1.Vector.Create(), this.CLt = void 0, this.gLt = void 0, this.rPr = void 0, this.ije = () => {
+        super(), this.SourceItem = t, this.CreateDropDownItem = i, this.CreateTitleItem = s, this.eGe = void 0, this.ypt = void 0, this.hLt = CommonDefine_1.INVALID_VALUE, this.lLt = void 0, this._Lt = void 0, this.Swu = void 0, this.YXp = void 0, this.uLt = 2, this.cLt = !1, this.mLt = Transform_1.Transform.Create(), this.ZXC = Vector_1.Vector.Create(), this.dLt = Vector_1.Vector.Create(), this.CLt = void 0, this.gLt = void 0, this.rPr = void 0, this.ije = () => {
             var t = this.GetItem(1);
-            t.bIsUIActive ? (this.vLt(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDropDownListVisibleChanged, !1)) : (t.SetUIActive(!0), this.cLt = !0, this.MLt().finally(void 0), this.z9p?.(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDropDownListVisibleChanged, !0))
+            t.bIsUIActive ? (this.vLt(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDropDownListVisibleChanged, !1)) : (t.SetUIActive(!0), this.cLt = !0, this.MLt().finally(void 0), this.YXp?.(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDropDownListVisibleChanged, !0))
         }, this.sGe = (t, i, s) => {
             i = this.CreateDropDownItem(i, t), t = this.CLt(t);
             return i.ShowDropDownItemBase(t, s), i.SetToggleFunction(this.ELt), i.SetCanExecuteFunction(this.SLt), {
@@ -102,7 +102,7 @@ class CommonDropDown extends UiPanelBase_1.UiPanelBase {
         this._Lt = t
     }
     SetOnOpenCall(t) {
-        this.z9p = t
+        this.YXp = t
     }
     GetDropDownItemObject(t) {
         return this.eGe.GetLayoutItemByIndex(t)

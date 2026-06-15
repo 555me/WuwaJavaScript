@@ -12,9 +12,9 @@ class RoguelikePhantomAffixStateItem extends GridProxyAbstract_1.GridProxyAbstra
         ]
     }
     Refresh(t, e, r) {
-        this.de0(t.IsUnlock)
+        this.df0(t.IsUnlock)
     }
-    de0(t) {
+    df0(t) {
         this.GetItem(0).SetUIActive(t), this.GetItem(1).SetUIActive(!t)
     }
 }

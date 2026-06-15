@@ -37,7 +37,7 @@ class TsAnimNotifyStateJumpLandDetect extends UE.KuroAnimNotifyState {
         var s = i.GetEntityIdNoBlueprint();
         let a = this.ParamsMap.get(s);
         a || (a = new JumpLandDetectParams, this.ParamsMap.set(s, a));
-        var s = a.Entity?.GetComponent(191),
+        var s = a.Entity?.GetComponent(192),
             o = (this.EnableGoThrough && s?.IsKuroPlanarPhysWalkingEnable ? (s.CharacterMovement.GoThroughLower = !0, s.CharacterMovement.GoThroughPriority = 0, a.SetGoThrough = !0) : a.SetGoThrough = !1, a.Entity = i.GetEntityNoBlueprint(), Vector_1.Vector.Create()),
             h = Vector_1.Vector.Create(),
             n = Vector_1.Vector.Create(),
@@ -57,11 +57,11 @@ class TsAnimNotifyStateJumpLandDetect extends UE.KuroAnimNotifyState {
     }
     K2_NotifyEnd(t, e) {
         var r, i, t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && (r = t.GetEntityIdNoBlueprint(), !!(r = this.ParamsMap.get(r))) && ((i = r.Entity.GetComponent(188)) ? (r.SetGoThrough && (t.CharacterMovement.GoThroughLower = !1, r.Entity?.GetComponent(50)?.ResetHitPriorityAndGoThrough()), r.NowTime <= r.TotalTime && i.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Air && 0 < r.TotalTime && (i = (r.TotalTime - r.NowTime) / r.TotalTime, this.Move(e, r, i)), r.NowTime >= r.TotalTime && this.EndPointHeight <= 0 && this.TrySetMovementMode(t), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "JumpLandDetect No Unified", ["Actor", t.GetName()]), !1))
+        return t instanceof TsBaseCharacter_1.default && (r = t.GetEntityIdNoBlueprint(), !!(r = this.ParamsMap.get(r))) && ((i = r.Entity.GetComponent(189)) ? (r.SetGoThrough && (t.CharacterMovement.GoThroughLower = !1, r.Entity?.GetComponent(50)?.ResetHitPriorityAndGoThrough()), r.NowTime <= r.TotalTime && i.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Air && 0 < r.TotalTime && (i = (r.TotalTime - r.NowTime) / r.TotalTime, this.Move(e, r, i)), r.NowTime >= r.TotalTime && this.EndPointHeight <= 0 && this.TrySetMovementMode(t), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "JumpLandDetect No Unified", ["Actor", t.GetName()]), !1))
     }
     K2_NotifyTick(t, e, r) {
         var i, t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && (t = t.GetEntityIdNoBlueprint(), !!(t = this.ParamsMap.get(t))) && (t.Entity.GetComponent(188).PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground ? t.TotalTime -= r : t.NowTime <= t.TotalTime && 0 < t.TotalTime && (i = Math.min(t.TotalTime - t.NowTime, r) / t.TotalTime, this.Move(e, t, i), t.NowTime += r), !0)
+        return t instanceof TsBaseCharacter_1.default && (t = t.GetEntityIdNoBlueprint(), !!(t = this.ParamsMap.get(t))) && (t.Entity.GetComponent(189).PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground ? t.TotalTime -= r : t.NowTime <= t.TotalTime && 0 < t.TotalTime && (i = Math.min(t.TotalTime - t.NowTime, r) / t.TotalTime, this.Move(e, t, i), t.NowTime += r), !0)
     }
     Move(t, e, r) {
         e.Entity.GetComponent(44)?.IsSkillMontageInvalid(t.GetName()) || (t = e.Entity.GetComponent(3), e.HeightOffset.Multiply(r, this.TmpVector), this.TmpVector.ContainsNaN() && Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "Move NaN", ["HeightOffset", e.HeightOffset], ["offsetRate", r]), t.AddActorWorldOffset(this.TmpVector.ToUeVector(), "TsAnimNotifyStateJumpLandDetect", !0))
@@ -73,7 +73,7 @@ class TsAnimNotifyStateJumpLandDetect extends UE.KuroAnimNotifyState {
         r.Pitch = 0, r.Yaw = t.GetMainAnimsCurveValueWithDelta(CharacterNameDefines_1.CharacterNameDefines.ROOT_LOOK, e), r.Roll = 0
     }
     TrySetMovementMode(t) {
-        ((t.CharacterActorComponent?.Entity)?.GetComponent(245))?.IsOnVehicle || t.KuroSetMovementMode({
+        ((t.CharacterActorComponent?.Entity)?.GetComponent(246))?.IsOnVehicle || t.KuroSetMovementMode({
             Mode: 1,
             CustomMode: 0,
             Context: "[TsAnimNotifyStateJumpLandDetect.K2_NotifyEnd]"

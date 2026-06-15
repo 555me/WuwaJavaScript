@@ -17,7 +17,9 @@ const UE = require("ue"),
     InputDistributeController_1 = require("../../Ui/InputDistribute/InputDistributeController"),
     UiManager_1 = require("../../Ui/UiManager"),
     BuffItemControl_1 = require("../BuffItem/BuffItemControl"),
+    ConfirmBoxController_1 = require("../ConfirmBox/ConfirmBoxController"),
     ConfirmBoxDefine_1 = require("../ConfirmBox/ConfirmBoxDefine"),
+    KurotatoController_1 = require("../Kurotato/KurotatoController"),
     SceneTeamController_1 = require("../SceneTeam/SceneTeamController"),
     TowerDefenceController_1 = require("../TowerDefence/TowerDefenceController"),
     DeadReviveDefine_1 = require("./DeadReviveDefine"),
@@ -86,8 +88,8 @@ class DeadReviveController extends UiControllerBase_1.UiControllerBase {
     }
     static async h0a(e, r, o, a) {
         e.P2s && ControllerHolder_1.ControllerHolder.SubLevelController.LoadOrUnloadSubLevel(e.U2s, e.W$_);
-        for (const v of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0)) {
-            var t = v.Entity?.GetComponent(3);
+        for (const _ of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0)) {
+            var t = _.Entity?.GetComponent(3);
             t?.SetInputRotator(o), t?.SetActorLocationAndRotation(r, o, "复活流程", !1)
         }
         var l, n, i;
@@ -107,7 +109,7 @@ class DeadReviveController extends UiControllerBase_1.UiControllerBase {
         if (!ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 48, "非副本中不允许复活表演"), !1;
         let r = !1;
         for (const o of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0))
-            if ((o.Entity?.GetComponent(220))?.HasTag(-58810558)) {
+            if ((o.Entity?.GetComponent(221))?.HasTag(-58810558)) {
                 r = !0;
                 break
             } return !(!r || !ControllerHolder_1.ControllerHolder.TeleportController.QueryCanTeleportNoLoading(e) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 48, "复活位置不可无加载传送，不允许复活表演"), 1))
@@ -141,7 +143,11 @@ class DeadReviveController extends UiControllerBase_1.UiControllerBase {
     }
     static ULc() {
         var e;
-        return this.g51() ? [void 0, void 0] : 1 === ModelManager_1.ModelManager.DeadReviveModel.ReviveMode ? ["ShareTimesReviveView", void 0] : ModelManager_1.ModelManager.GameModeModel.IsMulti ? TowerDefenceController_1.TowerDefenseController.CheckInInstanceDungeon() ? [TowerDefenceController_1.TowerDefenseController.TryGetReviveViewName(), void 0] : ["MultiReviveView", void 0] : ModelManager_1.ModelManager.DeadReviveModel.IsShowRevive ? (e = ModelManager_1.ModelManager.BabelTowerModel).CheckInBattleBabelTower() && e.CheckCanRevive() ? ["BabelTowerReviveView", {
+        return this.g51() ? [void 0, void 0] : 1 === ModelManager_1.ModelManager.DeadReviveModel.ReviveMode ? ["ShareTimesReviveView", void 0] : ModelManager_1.ModelManager.GameModeModel.IsMulti ? TowerDefenceController_1.TowerDefenseController.CheckInInstanceDungeon() ? [TowerDefenceController_1.TowerDefenseController.TryGetReviveViewName(), void 0] : ["MultiReviveView", void 0] : KurotatoController_1.KurotatoController.CheckInKurotatoInstance() ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(503)).IsMultipleView = !0, e.SetTextArgs(ModelManager_1.ModelManager.KurotatoModel.GetRemainReChallengeCount().toString()), e.FunctionMap.set(1, () => {
+            KurotatoController_1.KurotatoController.RequestKurotatoSettlement()
+        }), e.FunctionMap.set(2, () => {
+            KurotatoController_1.KurotatoController.RequestKurotatoReChallenge(!0)
+        }), [ConfirmBoxController_1.ConfirmBoxController.GetUiViewName(503), e]) : ModelManager_1.ModelManager.DeadReviveModel.IsShowRevive ? (e = ModelManager_1.ModelManager.BabelTowerModel).CheckInBattleBabelTower() && e.CheckCanRevive() ? ["BabelTowerReviveView", {
             LevelId: (e = e.CurrentChallengeInstData).LevelId,
             StarNum: e.CurStarNum
         }] : ModelManager_1.ModelManager.FlagChallengeBattleModel.IsInFlagChallengeDungeon ? ["FlagChallengeReviveView", void 0] : ["ReviveView", void 0] : [void 0, void 0]

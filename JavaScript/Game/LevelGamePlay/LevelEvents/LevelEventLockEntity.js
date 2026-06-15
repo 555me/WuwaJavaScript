@@ -14,7 +14,7 @@ class LevelEventLockEntity extends LevelGeneralBase_1.LevelEventBase {
     ExecuteWhenEntitiesReady() {
         for (const t of this.Lo.EntityIds) {
             var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
-            e?.IsInit && e.Entity.GetComponent(211)?.AddServerTagByIdLocal(-662723379, "LevelEventLockEntity")
+            e?.IsInit && e.Entity.GetComponent(212)?.AddServerTagByIdLocal(-662723379, "LevelEventLockEntity")
         }
         this.FinishExecute(!0)
     }

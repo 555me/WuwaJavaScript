@@ -39,7 +39,7 @@ class ActivityRoleTrialController extends ActivityControllerBase_1.ActivityContr
                     }
                 }
             }
-        }, this.Znp = () => {
+        }, this.Hnp = () => {
             for (const t of ActivityRoleTrialController.CurrentActivityIdList) {
                 var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(t);
                 e && this.TryRefreshIsNewMap(e)
@@ -57,7 +57,7 @@ class ActivityRoleTrialController extends ActivityControllerBase_1.ActivityContr
         }
     }
     OnClear() {
-        return this.esp(), super.OnClear()
+        return this.jnp(), super.OnClear()
     }
     OnRegisterNetEvent() {
         Net_1.Net.Register(26075, this.z2e)
@@ -66,13 +66,13 @@ class ActivityRoleTrialController extends ActivityControllerBase_1.ActivityContr
         Net_1.Net.UnRegister(26075)
     }
     OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleSystemChangeRole, this.Y2e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CrossDayZone, this.Znp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleSystemChangeRole, this.Y2e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CrossDayZone, this.Hnp)
     }
     OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleSystemChangeRole, this.Y2e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CrossDayZone, this.Znp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleSystemChangeRole, this.Y2e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CrossDayZone, this.Hnp)
     }
     TryRefreshIsNewMap(e) {
-        this.tsp(e.Id);
+        this.$np(e.Id);
         var t, r, i = TimeUtil_1.TimeUtil.GetServerTime();
         let n = Number.POSITIVE_INFINITY;
         for ([, [t, r]] of e.RoleBeginEndTimeMap) {
@@ -84,13 +84,13 @@ class ActivityRoleTrialController extends ActivityControllerBase_1.ActivityContr
         }, TimeUtil_1.TimeUtil.InverseMillisecond))
     }
     kOe(e, t) {
-        t <= TimeUtil_1.TimeUtil.GetServerTime() && (e.RefreshExData(), e.RefreshIsNewMap(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTrialRoleDataChanged, e.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.Id), this.tsp(e.Id), this.TryRefreshIsNewMap(e))
+        t <= TimeUtil_1.TimeUtil.GetServerTime() && (e.RefreshExData(), e.RefreshIsNewMap(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTrialRoleDataChanged, e.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.Id), this.$np(e.Id), this.TryRefreshIsNewMap(e))
     }
-    tsp(e) {
+    $np(e) {
         var t = this.sma?.get(e);
         t && TimerSystem_1.RealTimeTimerSystem.Has(t) && (t.Remove(), this.sma?.delete(e))
     }
-    esp() {
+    jnp() {
         if (this.sma) {
             for (const e of this.sma.values()) e && TimerSystem_1.RealTimeTimerSystem.Has(e) && e.Remove();
             this.sma.clear()

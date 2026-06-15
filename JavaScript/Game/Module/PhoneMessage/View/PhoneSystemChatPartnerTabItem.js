@@ -61,13 +61,10 @@ class PhoneSystemChatPartnerTabItem extends GridProxyAbstract_1.GridProxyAbstrac
     }
     async RefreshAsync(t, e, i) {
         this.I1f?.RefreshView(t.ChatPartnerId, e, i), this.I1f?.SetClickCallBack(this.OnClickThisItem);
-        e = ModelManager_1.ModelManager.PhoneMsgModel.GetAllPhoneMsgShortMsgDataByChatPartnerId(t.ChatPartnerId);
+        var s, e = ModelManager_1.ModelManager.PhoneMsgModel.GetAllPhoneMsgShortMsgDataByChatPartnerId(t.ChatPartnerId);
         if (e) {
             this.ySf = [];
-            for (const h of e) {
-                var s = new PhoneSystemDefine_1.ChatTalkTabItemData(h);
-                this.ySf.push(s)
-            }
+            for (const h of e) ModelManager_1.ModelManager.PhoneMsgModel.IsThisMessageCanShow(h.ShortMsgId) && (s = new PhoneSystemDefine_1.ChatTalkTabItemData(h), this.ySf.push(s));
             await this.T1f?.RefreshByDataAsync(this.ySf)
         }
     }
@@ -133,7 +130,7 @@ class TogChatPartner extends UiPanelBase_1.UiPanelBase {
         return this.GetExtendToggle(0)
     }
     RefreshView(t, e, i) {
-        var s = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatPartnerConfig(t);
+        var s = ModelManager_1.ModelManager.PhoneMsgModel.GetChatPartnerConfigNew(t);
         s && (this.Tsg = t, s.IconMid && this.SetTextureByPath(s.IconMid, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), s.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), s.Name), this.ADf(t))
     }
     SetClickCallBack(t) {

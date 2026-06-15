@@ -208,7 +208,7 @@ class FurnitureDesignView extends UiViewBase_1.UiViewBase {
     OnBeforeDestroy() {
         var t = ModelManager_1.ModelManager.FurnitureModel.FurnitureEntityVisibleManager,
             t = (t.UnlockFurnitureEntity(), t.EnabledAllEntities(), ControllerHolder_1.ControllerHolder.FurnitureController);
-        t.DoUnloadNeedUnloadedSceneItem(), t.UnloadAllServerFurnitureSceneItem(), t.EndEditArea(), ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.PlayerComponent.ExitFixSceneSubCamera(), this.AtmosphereTween.Destroy()
+        t.DoUnloadNeedUnloadedSceneItem(), t.UnloadAllServerFurnitureSceneItem(), t.EndEditArea(), ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.PlayerComponent.ExitFixSceneSubCamera(), this.AtmosphereTween.Destroy()
     }
     PauseTimeDilation() {
         UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag("FurnitureDesignView")

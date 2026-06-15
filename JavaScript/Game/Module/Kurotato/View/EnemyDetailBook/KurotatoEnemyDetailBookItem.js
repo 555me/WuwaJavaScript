@@ -47,30 +47,36 @@ class KurotatoEnemyDetailBookBigItem extends GridProxyAbstract_1.GridProxyAbstra
                     t.GetRootItem()?.SetAlpha(KurotatoDefine_1.NOT_FINISH_ALPHA)
                 }), t.TabAllOrWave) {
                 case 0:
-                    this.Uyp(t);
+                    this.SMp(t);
                     break;
                 case 1:
-                    this.Dyp(t)
+                    this.MMp(t)
             }
-        });
+        }, !0);
         var s = 0 === t.TabAllOrWave;
         this.GetItem(1).SetUIActive(s), this.GetText(3).SetUIActive(!s), this.GetItem(5).SetUIActive(!1), this.GetItem(7).SetUIActive(!1), this.GetItem(6).SetUIActive(!1), this.GetItem(0).SetAlpha(KurotatoDefine_1.NOT_FINISH_ALPHA)
     }
-    Uyp(t) {
+    SMp(t) {
         this.Pe = t;
         var e, t = ConfigManager_1.ConfigManager.KurotatoConfig.GetMonsterRiskConfig(this.Pe.RiskType);
         t && (e = t.Icon, t = t.Name, this.SetSpriteByPath(e, this.GetSprite(2), !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t))
     }
-    Dyp(t) {
-        switch (this.Pe = t, this.GetText(3).SetText("0" + this.Pe.ThisWave), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "Survivor_Wave"), this.GetItem(5).SetUIActive(this.Pe.IsHighDiff), this.Pe.WaveStatus) {
+    MMp(t) {
+        this.Pe = t, this.GetText(3).SetText(this.Pe.ThisWave.toString().padStart(2, "0")), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "Survivor_Wave"), this.GetItem(5).SetUIActive(this.Pe.IsHighDiff);
+        let e = !1;
+        switch (this.Pe.WaveStatus) {
             case 0:
                 this.GetItem(6).SetUIActive(!0), this.Layout.GetLayoutItemList().forEach(t => {
                     t.GetRootItem()?.SetAlpha(KurotatoDefine_1.FINISH_ALPHA)
-                }), this.GetItem(0).SetAlpha(KurotatoDefine_1.FINISH_ALPHA);
+                }), e = !1;
                 break;
             case -1:
-                this.GetText(3).SetChangeColor(!0), this.GetItem(7).SetUIActive(!0)
+                e = !0, this.GetItem(7).SetUIActive(!0);
+                break;
+            case 1:
+                e = !1
         }
+        this.GetText(3).SetChangeColor(e, this.GetText(3).changeColor), this.GetText(4).SetChangeColor(e, this.GetText(4).changeColor)
     }
     CheckSelectedStateIsInBigItem(t) {
         this.Layout.DeselectCurrentGridProxy();
@@ -92,7 +98,7 @@ class KurotatoEnemyDetailBookGridItem extends LoopScrollMediumItemGrid_1.LoopScr
             IconPath: this.Data.IconPath,
             QualityIcon: this.Data.GetQualityPathGrid(),
             TagPathList: this.Data.GetGridTagPathList(),
-            RightTopValue: 1 < this.Data.CountNum ? this.Data.CountNum.toString() : "",
+            RightTopValue: 1 < this.Data.CountNum ? "×" + this.Data.CountNum : "",
             Data: this.Data
         };
         this.Apply(t)

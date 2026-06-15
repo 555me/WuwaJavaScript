@@ -188,7 +188,7 @@ class UiViewBase extends UiPanelBase_1.UiPanelBase {
         this.Hur && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "界面在首次打开时已经执行了Hide逻辑,Show逻辑不生效", ["ViewName", this.Info.Name], ["ComponentId", this.ComponentId]), this.OpenPromise?.SetResult(!0))
     }
     async OnHideAsyncImplementImplement() {
-        GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelPerformanceSeqLimit(this.Info.Name), this.Info.IsFullScreen && UE.LGUIBPLibrary.SetIsFullScreenUIRendering(this.GetRootActor(), this.jur), this.WaitToDestroy || (this.LastHide ? (this.LastHide = !1, this.OnBeforePlayCloseSequence(), await Promise.all([this.icr(), this.OnPlayingCloseSequenceAsync()])) : await Promise.all([this.p8p(), this.OnPlayingHideSequenceAsync()])), await this.ReleaseScene()
+        GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelPerformanceSeqLimit(this.Info.Name), this.Info.IsFullScreen && UE.LGUIBPLibrary.SetIsFullScreenUIRendering(this.GetRootActor(), this.jur), this.WaitToDestroy || (this.LastHide ? (this.LastHide = !1, this.OnBeforePlayCloseSequence(), await Promise.all([this.icr(), this.OnPlayingCloseSequenceAsync()])) : await Promise.all([this.HKp(), this.OnPlayingHideSequenceAsync()])), await this.ReleaseScene()
     }
     OnHideAsyncImplementImplementCompatible() {
         GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelPerformanceSeqLimit(this.Info.Name), this.Info.IsFullScreen && UE.LGUIBPLibrary.SetIsFullScreenUIRendering(this.GetRootActor(), this.jur), this.LastHide ? (this.LastHide = !1, this.OnBeforePlayCloseSequence(), this.Jur(this.UiViewSequence.CloseSequenceName)) : this.Jur(this.UiViewSequence.HideSequenceName), this.ReleaseScene()
@@ -213,7 +213,7 @@ class UiViewBase extends UiPanelBase_1.UiPanelBase {
         var e = this.UiViewSequence.CloseSequenceName;
         e && await this.zur(e)
     }
-    async p8p() {
+    async HKp() {
         var e = this.UiViewSequence.HideSequenceName;
         e && await this.zur(e)
     }
@@ -258,7 +258,7 @@ class UiViewBase extends UiPanelBase_1.UiPanelBase {
         if (this.IsCsViewProxy) return e = (this.Info?.Name ?? "") + "CSRootItem", i = (0, puerts_1.$ref)(void 0), UE.KuroVariableFunctionLibrary.GetObject(e, i) ? (0, puerts_1.$unref)(i) : void 0
     }
     GetSubSceneList() {
-        return []
+        return this.Info?.ExtraScenePath ?? []
     }
     GetBlackScreenTypeOnOpenViewLoadScene() {
         return "Start"

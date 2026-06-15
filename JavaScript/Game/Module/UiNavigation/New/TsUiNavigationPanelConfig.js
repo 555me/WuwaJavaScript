@@ -16,10 +16,10 @@ const UE = require("ue"),
     UiNavigationModeModule_1 = require("./UiNavigationModeModule");
 class TsUiNavigationPanelConfig extends UE.LGUIBehaviour {
     constructor() {
-        super(...arguments), this.ViewName = "", this.Independent = !0, this.IsChildPanel = !1, this.DefaultNavigationActor = void 0, this.DynamicListenerConfigMap = new UE.TMap, this.NormalGroup = void 0, this.BookmarkGroup = void 0, this.ScrollBarGroup = void 0, this.AllowNavigateInKeyBoard = !1, this.FirstFindFromSubPanelWhenFindNone = !1, this.InteractiveTag = "", this.TsScrollBarGroup = void 0, this.ViewHandle = void 0, this.IsInActive = !1, this.PanelHandle = void 0, this.ViewHandleCacheFunctionList = [], this.IncId = 0, this.FindAction = void 0, this.DynamicListenerIndexMap = new Map, this.HotKeyItemSet = void 0, this.CacheHotKeyStateMap = void 0, this.CacheHotKeyComponentCallbackMap = void 0, this.GamepadMouseActor = void 0, this.GamepadMouseItemInternal = void 0
+        super(...arguments), this.ViewName = "", this.Independent = !0, this.IsChildPanel = !1, this.DefaultNavigationActor = void 0, this.DynamicListenerConfigMap = new UE.TMap, this.NormalGroup = void 0, this.BookmarkGroup = void 0, this.ScrollBarGroup = void 0, this.AllowNavigateInKeyBoard = !1, this.FirstFindFromSubPanelWhenFindNone = !1, this.InteractiveTag = "", this.TsScrollBarGroup = void 0, this.ViewHandle = void 0, this.IsInActive = !1, this.LastFindResultWasWaitingScrollAnimation = !1, this.PanelHandle = void 0, this.ViewHandleCacheFunctionList = [], this.IncId = 0, this.FindAction = void 0, this.DynamicListenerIndexMap = new Map, this.HotKeyItemSet = void 0, this.CacheHotKeyStateMap = void 0, this.CacheHotKeyComponentCallbackMap = void 0, this.GamepadMouseActor = void 0, this.GamepadMouseItemInternal = void 0
     }
     Constructor() {
-        this.TsScrollBarGroup = void 0, this.ViewHandle = void 0, this.IsInActive = !1, this.PanelHandle = void 0, this.ViewHandleCacheFunctionList = [], this.IncId = 0, this.FindAction = void 0, this.DynamicListenerIndexMap = new Map, this.HotKeyItemSet = void 0, this.CacheHotKeyStateMap = void 0, this.CacheHotKeyComponentCallbackMap = void 0, this.GamepadMouseItemInternal = void 0
+        this.TsScrollBarGroup = void 0, this.ViewHandle = void 0, this.IsInActive = !1, this.LastFindResultWasWaitingScrollAnimation = !1, this.PanelHandle = void 0, this.ViewHandleCacheFunctionList = [], this.IncId = 0, this.FindAction = void 0, this.DynamicListenerIndexMap = new Map, this.HotKeyItemSet = void 0, this.CacheHotKeyStateMap = void 0, this.CacheHotKeyComponentCallbackMap = void 0, this.GamepadMouseItemInternal = void 0
     }
     AwakeBP() {
         GlobalData_1.GlobalData.GameInstance && (this.InitDefaultParam(), this.InitDynamicListenerIndexMap(), this.InitPanelHandle())
@@ -31,7 +31,7 @@ class TsUiNavigationPanelConfig extends UE.LGUIBehaviour {
         GlobalData_1.GlobalData.GameInstance && (this.IsInActive = !0, this.HandleAddPanel(), this.HandleUIActivePanel(), this.HandleChildUIActivePanel())
     }
     OnDisableBP() {
-        GlobalData_1.GlobalData.GameInstance && (this.IsInActive = !1, this.HandleAddPanel(), this.HandleUIActivePanel(), this.HandleChildUIActivePanel())
+        GlobalData_1.GlobalData.GameInstance && (this.IsInActive = !1, this.HandleAddPanel(), this.HandleUIActivePanel(), this.HandleChildUIActivePanel(), this.LastFindResultWasWaitingScrollAnimation) && this.ViewHandle?.NotifyWaitingScrollPanelHidden()
     }
     HandleUIActivePanel() {
         this.Independent && this.HandleViewHandleFunction(() => {
@@ -160,7 +160,10 @@ class TsUiNavigationPanelConfig extends UE.LGUIBehaviour {
             }
             0 === s.Result && (s.Result = 2)
         }
-        this.PanelHandle.NotifyFindResult(s), this.ViewHandle.NotifySuitableNavigation(s)
+        this.LastFindResultWasWaitingScrollAnimation = TsUiNavigationPanelConfig.IsWaitingScrollAnimationResult(s.Result), this.PanelHandle.NotifyFindResult(s), this.ViewHandle.NotifySuitableNavigation(s)
+    }
+    static IsWaitingScrollAnimationResult(i) {
+        return 6 === i || 4 === i || 7 === i || 5 === i
     }
     SetFindNavigationAction(i) {
         this.FindAction = i, Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "新增导航行为", ["动作", i.constructor.name])

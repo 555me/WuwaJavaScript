@@ -44,7 +44,7 @@ let CharacterInteractivePerformComponent = class CharacterInteractivePerformComp
         }
     }
     OnStart() {
-        return this.ActorComp = this.Entity.GetComponent(3), this.AnimComp = this.Entity.GetComponent(190), this.TagComp = this.Entity.GetComponent(220), !0
+        return this.ActorComp = this.Entity.GetComponent(3), this.AnimComp = this.Entity.GetComponent(191), this.TagComp = this.Entity.GetComponent(221), !0
     }
     OnEnd() {
         return this.FinishRequest(), !0
@@ -71,7 +71,7 @@ let CharacterInteractivePerformComponent = class CharacterInteractivePerformComp
         "HandInSeat" === e && (EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharHoldingHandsChanged, this.OnCharHoldingHandsChange), EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharActionStateChange, this.OnCharActionStateChange), this.ListenCharActionType = void 0)
     }
     CanResponseForHandInSeat() {
-        return !!this.Entity.GetComponent(31)?.IsSitDown && !!this.Entity.GetComponent(330)?.IsSitDownWithHoldingHands()
+        return !!this.Entity.GetComponent(31)?.IsSitDown && !!this.Entity.GetComponent(332)?.IsSitDownWithHoldingHands()
     }
     AddRequestSignal(t) {
         this.RequestCacheList.set(t.Signal, t), this.TryResponse(t.Signal)
@@ -119,5 +119,5 @@ let CharacterInteractivePerformComponent = class CharacterInteractivePerformComp
         return e && "" !== e && "None" !== e ? e.substring(0, e.lastIndexOf("/", e.lastIndexOf("/") - 1)) + "/BaseAnim/" + t + "." + t : ""
     }
 };
-CharacterInteractivePerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(332)], CharacterInteractivePerformComponent), exports.CharacterInteractivePerformComponent = CharacterInteractivePerformComponent;
+CharacterInteractivePerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(334)], CharacterInteractivePerformComponent), exports.CharacterInteractivePerformComponent = CharacterInteractivePerformComponent;
 //# sourceMappingURL=CharacterInteractivePerformComponent.js.map

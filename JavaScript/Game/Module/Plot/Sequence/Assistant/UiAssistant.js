@@ -13,9 +13,10 @@ const UE = require("ue"),
     GlobalData_1 = require("../../../../GlobalData"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
+    PlotController_1 = require("../../PlotController"),
     SequenceQteManager_1 = require("../Qte/SequenceQteManager"),
+    SequenceController_1 = require("../SequenceController"),
     SequenceDefine_1 = require("../SequenceDefine"),
-    SequenceMouthAnimUtil_1 = require("../SequenceMouthAnimUtil"),
     SeqBaseAssistant_1 = require("./SeqBaseAssistant"),
     EVENT_SUCCESS = "plot_seq_qte_success",
     EVENT_FAIL = "plot_seq_qte_timeout",
@@ -44,7 +45,7 @@ class QteManger {
             this.fkl.clear()
         }
         var t, o, r = ControllerHolder_1.ControllerHolder.FlowController.FlowSequence.OnQteStart(e.Id);
-        ModelManager_1.ModelManager.SequenceModel.IsMuteAllQte || ModelManager_1.ModelManager.SequenceModel.MuteQteList.has(r) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[FlowSequence][PlotQte] GM跳过QTE", ["QteId", r]), ControllerHolder_1.ControllerHolder.FlowController.FlowSequence.OnQteExecute(e.Id, !0)) : (t = ControllerHolder_1.ControllerHolder.CommonQteController.StartQte(r, this.$El, this.XEl, 2)) ? (o = t.Config?.BaseConfig.TimeDilation ?? 1, ModelManager_1.ModelManager.SequenceModel.CurLevelSeqActor?.SequencePlayer?.SetPlayRate(o), ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1), ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EnableInteractPlot(!1, !0, QteManger.mXp), this.fkl.set(t.HandleId, e.Id), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[FlowSequence][PlotQte] Sequence Qte 开始", ["talkId", e.Id], ["QteId", r], ["handleId", t.HandleId])) : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 26, "[FlowSequence][PlotQte] Sequence Qte 失败", ["QteId", r])
+        ModelManager_1.ModelManager.SequenceModel.IsMuteAllQte || ModelManager_1.ModelManager.SequenceModel.MuteQteList.has(r) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[FlowSequence][PlotQte] GM跳过QTE", ["QteId", r]), ControllerHolder_1.ControllerHolder.FlowController.FlowSequence.OnQteExecute(e.Id, !0)) : (t = ControllerHolder_1.ControllerHolder.CommonQteController.StartQte(r, this.$El, this.XEl, 2)) ? (o = t.Config?.BaseConfig.TimeDilation ?? 1, ModelManager_1.ModelManager.SequenceModel.CurLevelSeqActor?.SequencePlayer?.SetPlayRate(o), ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1), ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EnableInteractPlot(!1, !0, QteManger.Ga0), this.fkl.set(t.HandleId, e.Id), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[FlowSequence][PlotQte] Sequence Qte 开始", ["talkId", e.Id], ["QteId", r], ["handleId", t.HandleId])) : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 26, "[FlowSequence][PlotQte] Sequence Qte 失败", ["QteId", r])
     }
     HandlePlotQteEnd(e) {
         ControllerHolder_1.ControllerHolder.FlowController.FlowSequence.OnQteEnd(e)
@@ -54,10 +55,10 @@ class QteManger {
         this.fkl.clear()
     }
     Ut1(e) {
-        ModelManager_1.ModelManager.SequenceModel.CurLevelSeqActor?.SequencePlayer?.SetPlayRate(1), AudioSystem_1.AudioSystem.SetRtpcValue("plot_seq_qte_time_scale", 1), ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!0), ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EnableInteractPlot(!0, !0, QteManger.mXp), this.fkl.delete(e.HandleId)
+        ModelManager_1.ModelManager.SequenceModel.CurLevelSeqActor?.SequencePlayer?.SetPlayRate(1), AudioSystem_1.AudioSystem.SetRtpcValue("plot_seq_qte_time_scale", 1), ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!0), ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EnableInteractPlot(!0, !0, QteManger.Ga0), this.fkl.delete(e.HandleId)
     }
 }
-QteManger.mXp = "PlotQte";
+QteManger.Ga0 = "PlotQte";
 class UiAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
     constructor() {
         super(...arguments), this.Event = new Event_1.Event(ESequenceEventName, 8), this.qio = new Queue_1.Queue, this.Gio = !1, this.vkl = new QteManger, this.itd = new SequenceQteManager_1.SequenceQteManager, this.bZe = e => {
@@ -163,8 +164,16 @@ class UiAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
     }
     HandlePlotSubtitle(e, t, o, r, l, i) {
         this.Model.IsSubtitleConfigInit || this.Hio(), this.Model.CurSubtitle.Subtitles = e, this.Model.CurSubtitle.GuardTime = t < 0 ? 0 : 0 === t ? this.Model.DefaultGuardTime * TimeUtil_1.TimeUtil.InverseMillisecond : t, this.Model.CurSubtitle.AudioDelay = o < 0 ? 0 : 0 === o ? this.Model.DefaultAudioDelay * TimeUtil_1.TimeUtil.InverseMillisecond : o, this.Model.CurSubtitle.AudioTransitionDuration = r < 0 ? 0 : 0 === r ? this.Model.DefaultAudioTransitionDuration * TimeUtil_1.TimeUtil.InverseMillisecond : r, this.Model.CurSubtitle.AutoPlayDelay = l <= 0 ? 0 : l * TimeUtil_1.TimeUtil.InverseMillisecond;
-        e = this.Model.CurSubtitle, ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.OnUpdateSubtitle(e.Subtitles), ControllerHolder_1.ControllerHolder.FlowController.FlowSequence.OnSubtitleStart(e.Subtitles.Id), ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.UpdateSeqSubtitle(e), t = SequenceMouthAnimUtil_1.SequenceMouthAnimUtil.GetSequenceMouthAnimKey(e.Subtitles);
-        t && 0 < (o = SequenceMouthAnimUtil_1.SequenceMouthAnimUtil.GetSequenceMouthAnimSpeakerIds(e.Subtitles, i)).length && ControllerHolder_1.ControllerHolder.SequenceController.TryApplyMouthAnim(t, o)
+        var s = this.Model.CurSubtitle;
+        if (ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.OnUpdateSubtitle(s.Subtitles), ControllerHolder_1.ControllerHolder.FlowController.FlowSequence.OnSubtitleStart(s.Subtitles.Id), ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.UpdateSeqSubtitle(s), s.Subtitles?.PlayVoice) {
+            e = s.Subtitles;
+            if ("InnerVoice" !== e.Style?.Type && !e.NoMouthAnim) {
+                var n = [s.Subtitles.WhoId];
+                if (i)
+                    for (let e = 0; e < i.Num(); e++) i.Get(e) !== s.Subtitles.WhoId && n.push(i.Get(e));
+                SequenceController_1.SequenceController.TryApplyMouthAnim(s.Subtitles.PlotLineKey, n)
+            }
+        }
     }
     async HandlePlotSubtitleEnd(e, t = !1) {
         var o;
@@ -196,7 +205,7 @@ class UiAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
             r = () => {
                 e.SetResult(!0)
             };
-        !ControllerHolder_1.ControllerHolder.PlotController.GetCurrentViewName() || !this.Model.SequenceData?.GeneratedData?.PreloadUiArray || this.Model.SequenceData?.GeneratedData?.PreloadUiArray?.Num() <= 0 ? r() : (t = [], ModelManager_1.ModelManager.PreloadModelNew.PlotUiAssetManager.IsLoading(o) ? t.push(ModelManager_1.ModelManager.PreloadModelNew.PlotUiAssetManager.WaitForPlotUiAsset(o)) : (t.push(this.svc()), t.push(ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.RunWithPlotSubtitleView("PreloadOpenBackgroundUi", async e => {
+        !PlotController_1.PlotController.GetCurrentViewName() || !this.Model.SequenceData?.GeneratedData?.PreloadUiArray || this.Model.SequenceData?.GeneratedData?.PreloadUiArray?.Num() <= 0 ? r() : (t = [], ModelManager_1.ModelManager.PreloadModelNew.PlotUiAssetManager.IsLoading(o) ? t.push(ModelManager_1.ModelManager.PreloadModelNew.PlotUiAssetManager.WaitForPlotUiAsset(o)) : (t.push(this.svc()), t.push(ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.RunWithPlotSubtitleView("PreloadOpenBackgroundUi", async e => {
             await e.PreloadOpenBackgroundUi(this.Model.SequenceData.GeneratedData.PreloadUiArray)
         }))), ModelManager_1.ModelManager.SequenceModel.SkipUiWaiting ? (Promise.all(t), r()) : Promise.all(t).then(r))
     }

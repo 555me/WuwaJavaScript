@@ -16,9 +16,6 @@ class PhotoDropDown {
     get TextId() {
         return this.textid()
     }
-    get IsShowInLowDevice() {
-        return this.isshowinlowdevice()
-    }
     get Param() {
         return GameUtils_1.GameUtils.ConvertToArray(this.paramLength(), this.param, this)
     }
@@ -41,20 +38,16 @@ class PhotoDropDown {
             s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    isshowinlowdevice() {
-        var t = this.J7.__offset(this.z7, 10);
-        return !t || !!this.J7.readInt8(this.z7 + t)
-    }
     GetParamAt(t) {
         return this.param(t)
     }
     param(t, s) {
-        var i = this.J7.__offset(this.z7, 12),
+        var i = this.J7.__offset(this.z7, 10),
             i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     paramLength() {
-        var t = this.J7.__offset(this.z7, 12);
+        var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
 }

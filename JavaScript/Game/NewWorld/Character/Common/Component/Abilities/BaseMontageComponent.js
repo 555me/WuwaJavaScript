@@ -65,14 +65,14 @@ class MontageTask {
 }
 let BaseMontageComponent = BaseMontageComponent_1 = class BaseMontageComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.MontageMapByName = new Map, this.MontagePathMapByName = new Map, this.P2l = new Map, this.SCp = new Set, this.DOr = new Array, this.ROr = 0, this.MontageTaskMessageId = void 0, this.UOr = new Map, this.G2a = new Queue_1.Queue
+        super(...arguments), this.MontageMapByName = new Map, this.MontagePathMapByName = new Map, this.P2l = new Map, this.e0p = new Set, this.DOr = new Array, this.ROr = 0, this.MontageTaskMessageId = void 0, this.UOr = new Map, this.G2a = new Queue_1.Queue
     }
     OnStart() {
         var t;
         return BaseMontageComponent_1.x2l || ((t = UE.NewSet(UE.BuiltinString)).Add("TsAnimNotifyAddBuff_C"), t.Add("TsAnimNotifyAddTag_C"), t.Add("TsAnimNotifySkillBehavior_C"), t.Add("TsAnimNotifyReSkillEvent_C"), t.Add("TsAnimNotifyChangeRoleQte_C"), t.Add("TsAnimNotifyPanelQte_C"), t.Add("TsAnimNotifyJoinTeamQte_C"), t.Add("TsAnimNotifyDetach_C"), t.Add("TsAnimNotifyStateAddBuff_C"), t.Add("TsAnimNotifyStateAddTag_C"), t.Add("TsAnimNotifyStateCounterAttack_C"), t.Add("TsAnimNotifyStateVisionCounterAttack_C"), t.Add("TsAnimNotifyStateBulletDuration_C"), t.Add("TsAnimNotifyStateCaughtBinding_C"), t.Add("TsAnimNotifyStateCaughtTrigger_C"), t.Add("TsAnimNotifyStateMontageSpeedChange_C"), t.Add("TsAnimNotifyStateAttach_C"), BaseMontageComponent_1.x2l = t), !0
     }
     OnEnd() {
-        this.MontageMapByName.clear(), this.MontagePathMapByName.clear(), this.P2l.clear(), this.SCp.clear();
+        this.MontageMapByName.clear(), this.MontagePathMapByName.clear(), this.P2l.clear(), this.e0p.clear();
         for (const e of this.DOr) e.EndTask();
         this.DOr.length = 0;
         for (var [, t] of this.UOr) t.EndTask();
@@ -148,14 +148,14 @@ let BaseMontageComponent = BaseMontageComponent_1 = class BaseMontageComponent e
     }
     IsMontageNeedPush2Server(t) {
         var e, i = this.GetMontageByName(t);
-        return i ? void 0 === (e = this.P2l.get(t)) ? this.SCp.has(t) ? (this.P2l.set(t, !0), !0) : (i = UE.KuroStaticLibrary.IsMontageContainGivenAnimNotify(i, BaseMontageComponent_1.x2l), this.P2l.set(t, i), i) : e : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 35, "montage找不到", ["Name", t]), !1)
+        return i ? void 0 === (e = this.P2l.get(t)) ? this.e0p.has(t) ? (this.P2l.set(t, !0), !0) : (i = UE.KuroStaticLibrary.IsMontageContainGivenAnimNotify(i, BaseMontageComponent_1.x2l), this.P2l.set(t, i), i) : e : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 35, "montage找不到", ["Name", t]), !1)
     }
     AddForcePushMontage(t) {
-        this.GetMontageByName(t) ? (this.SCp.add(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 102, "添加强制同步蒙太奇", ["Name", t])) : CombatLog_1.CombatLog.Warn("Animation", this.Entity, "添加强制同步蒙太奇失败，该实体缺少对应蒙太奇资源", ["MontageName", t])
+        this.GetMontageByName(t) ? (this.e0p.add(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 102, "添加强制同步蒙太奇", ["Name", t])) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 102, "montage找不到", ["Name", t])
     }
     RemoveForcePushMontage(t) {
         var e;
-        return this.GetMontageByName(t) ? ((e = this.SCp.delete(t)) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 102, "移除强制同步蒙太奇", ["Name", t]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 102, "移除强制同步蒙太奇失败，不在强制同步列表中", ["Name", t]), e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 102, "移除强制同步蒙太奇失败，montage找不到", ["Name", t]), !1)
+        return this.GetMontageByName(t) ? ((e = this.e0p.delete(t)) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 102, "移除强制同步蒙太奇", ["Name", t]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 102, "移除强制同步蒙太奇失败，不在强制同步列表中", ["Name", t]), e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 102, "移除强制同步蒙太奇失败，montage找不到", ["Name", t]), !1)
     }
 };
 BaseMontageComponent.x2l = void 0, BaseMontageComponent.RemainedTriggerOn = !0, BaseMontageComponent = BaseMontageComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(26)], BaseMontageComponent), exports.BaseMontageComponent = BaseMontageComponent;

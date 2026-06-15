@@ -129,10 +129,10 @@ class RacingBetsBettingView extends UiTickViewBase_1.UiTickViewBase {
     }
     aDc(i, t, e) {
         var s = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData(),
-            n = s.GetCurrencyItemId(),
+            h = s.GetCurrencyItemId(),
             s = s.GetBetCostCount(e),
-            e = (this.zxc.RefreshUi(n, s), Math.ceil(s * t.Odds / 100));
-        this.Jxc.RefreshUi(n, e), this.GetText(24).SetText("×" + t.Odds / 100)
+            e = (this.zxc.RefreshUi(h, s), Math.ceil(s * t.Odds / 100));
+        this.Jxc.RefreshUi(h, e), this.GetText(24).SetText("×" + t.Odds / 100)
     }
     dDc(i, t) {
         var e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData().GetCurrencyItemId(),
@@ -165,16 +165,16 @@ class RacingBetsBettingView extends UiTickViewBase_1.UiTickViewBase {
             if (this.Qxc) {
                 const t = this.Qxc;
                 UiModelUtil_1.UiModelUtil.DangoFadeIn(this.Qxc, "RoleFadeInCurve", () => {
-                    UiModelUtil_1.UiModelUtil.SetVisible(t.Model, !1)
+                    t.Model && UiModelUtil_1.UiModelUtil.SetVisible(t.Model, !1)
                 })
             }
-            this.Qxc = i, UiModelUtil_1.UiModelUtil.SetVisible(this.Qxc.Model, !0), UiModelUtil_1.UiModelUtil.DangoFadeOut(this.Qxc)
+            this.Qxc = i, this.Qxc.Model && (UiModelUtil_1.UiModelUtil.SetVisible(this.Qxc.Model, !0), UiModelUtil_1.UiModelUtil.DangoFadeOut(this.Qxc))
         }
     }
     uDc(t, e, s) {
         for (let i = 0; i < t.length; i++) i !== e && (s ? UiModelUtil_1.UiModelUtil.DangoFadeIn(t[i], "RoleFadeInCurve", () => {
-            UiModelUtil_1.UiModelUtil.SetVisible(t[i].Model, !1)
-        }) : (UiModelUtil_1.UiModelUtil.SetVisible(t[i].Model, !0), UiModelUtil_1.UiModelUtil.DangoFadeOut(t[i])))
+            t[i].Model && UiModelUtil_1.UiModelUtil.SetVisible(t[i].Model, !1)
+        }) : t[i].Model && (UiModelUtil_1.UiModelUtil.SetVisible(t[i].Model, !0), UiModelUtil_1.UiModelUtil.DangoFadeOut(t[i])))
     }
     ey1() {
         var i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(299);

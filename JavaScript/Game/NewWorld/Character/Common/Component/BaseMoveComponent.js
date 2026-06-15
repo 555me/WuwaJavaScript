@@ -155,7 +155,7 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
         return this.IsStandardGravityInternal = !0, this.GravityDirectInternal.Set(0, 0, -1), this.GravityUpInternal.Set(0, 0, 1), !0
     }
     OnStart() {
-        return this.InitGravityDirect(), this.TimeScaleComp = this.Entity.GetComponent(135), !0
+        return this.InitGravityDirect(), this.TimeScaleComp = this.Entity.GetComponent(136), !0
     }
     SetUseDebugMovementSetting(t) {
         this.UseDebugMovementSetting = t

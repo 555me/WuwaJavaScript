@@ -17,73 +17,70 @@ const EdgeRunnerTagAll_1 = require("../../../../../Core/Define/ConfigQuery/EdgeR
     CyberPunkDefine_1 = require("./CyberPunkDefine");
 class CyberPunkData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.N3p = new Map, this.V3p = new Map, this.H3p = [], this.j3p = 0, this.$3p = [], this.D6p = new Set, this.P7p = new Set, this.q6c = new Map, this.x6p = new Map
+        super(...arguments), this.yHp = new Map, this.SHp = new Map, this.MHp = [], this.EHp = 0, this.IHp = [], this.ZWp = new Set, this.aXp = new Set, this.q6c = new Map, this.eKp = new Map
     }
     PhraseEx(e) {
-        e = e.Mqp;
+        e = e.a8p;
         if (e) {
-            this.H3p = [...e.Eqp ?? []], this.$3p = [...e.nAu ?? []], this.j3p = e.Iqp ?? 0, this.N3p.clear(), this.x6p.clear(), this.D6p.clear(), this.P7p.clear(), this.q6c.clear();
-            for (const t of e.h5p) this.P7p.add(t);
-            this.KKp(e), this.QKp(e), this.XKp(e), this.YKp(e), this.zKp(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCyberPunkUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCyberPunkTaskRefresh), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+            this.MHp = [...e.h8p ?? []], this.IHp = [...e.nAu ?? []], this.EHp = e.l8p ?? 0, this.yHp.clear(), this.eKp.clear(), this.ZWp.clear(), this.aXp.clear(), this.q6c.clear();
+            for (const t of e.L$p) this.aXp.add(t);
+            this.$r0(e), this.Wr0(e), this.Kr0(e), this.Qr0(e), this.Xr0(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCyberPunkUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
         }
     }
-    KKp(e) {
-        for (const t of e.Tqp ?? []) this.N3p.set(t.y7n, t)
+    $r0(e) {
+        for (const t of e._8p ?? []) this.yHp.set(t.y7n, t)
     }
-    QKp(e) {
-        for (const t of e.Eqp) this.D6p.add(t)
+    Wr0(e) {
+        for (const t of e.h8p) this.ZWp.add(t)
     }
-    XKp(e) {
-        for (const t of e.Tqp ?? []) void 0 !== t.y7n && this.x6p.set(t.y7n, t.Qxs ?? 0)
+    Kr0(e) {
+        for (const t of e._8p ?? []) void 0 !== t.y7n && this.eKp.set(t.y7n, t.Qxs ?? 0)
     }
-    YKp(e) {
-        for (const t of e.nAu ?? []) this.N_0(t)
+    Qr0(e) {
+        for (const t of e.nAu ?? []) this.RefreshSingleTaskData(t)
     }
-    zKp(e) {
-        for (const t of e.h5p ?? []) this.P7p.add(t)
+    Xr0(e) {
+        for (const t of e.L$p ?? []) this.aXp.add(t)
     }
     GetRewardScoreId() {
-        return this.j3p
+        return this.EHp
     }
     UpdateRewardScoreId(e) {
-        e !== this.j3p && (this.j3p = e)
+        e !== this.EHp && (this.EHp = e)
     }
     AddUnlockedFunctionId(e) {
-        this.D6p.add(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCyberPunkUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        this.ZWp.add(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCyberPunkUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     AddPreUnlockedQuestIds(e) {
-        for (const t of e) this.P7p.add(t);
+        for (const t of e) this.aXp.add(t);
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCyberPunkUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     IsFunctionUnlocked(e) {
-        return this.D6p.has(e)
+        return this.ZWp.has(e)
     }
     IsFunctionPreUnlocked(e) {
-        return this.P7p.has(e)
+        return this.aXp.has(e)
     }
     GetUnlockedFunctionIds() {
-        return Array.from(this.D6p)
+        return Array.from(this.ZWp)
     }
     GetPreUnlockedQuestIds() {
-        return Array.from(this.P7p)
+        return Array.from(this.aXp)
     }
     IsLordGymPassed(e) {
-        return this.x6p.has(e)
+        return this.eKp.has(e)
     }
     GetLordGymPassTime(e) {
-        return this.x6p.get(e) ?? 0
+        return this.eKp.get(e) ?? 0
     }
     GetAllLordGymPassRecords() {
-        return this.x6p
+        return this.eKp
     }
     RefreshSingleTaskData(e) {
-        this.N_0(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCyberPunkTaskRefresh), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
-    }
-    N_0(e) {
         let t = this.q6c.get(e.s5n);
         t || (t = new CyberPunkTaskData, this.q6c.set(e.s5n, t));
         var r = t.IsClaimed();
-        t.Refresh(e), r && t.SetClaimed()
+        t.Refresh(e), r && t.SetClaimed(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCyberPunkTaskRefresh), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     MarkTaskAsClaimed(e) {
         e = this.q6c.get(e);
@@ -126,12 +123,12 @@ class CyberPunkData extends ActivityData_1.ActivityBaseData {
         return [this.GetFinishedTaskCount(), this.GetTotalTaskCount()]
     }
     GetExDataRedPointShowState() {
-        return !(!this.GetPreGuideQuestFinishState() || !this.HasClaimableTask()) || !!this.uJp() || this.GetCyberPunkTaskSliderData().Status === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish || this.ql0()
+        return !(!this.GetPreGuideQuestFinishState() || !this.HasClaimableTask()) || !!this.ec0() || this.GetCyberPunkTaskSliderData().Status === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish || this.nQ0()
     }
-    ql0() {
+    nQ0() {
         return !!this.IsFunctionUnlocked(CyberPunkDefine_1.ADAMSMASHER_FUNCTION_ID) && !LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.CyberPunkBossEntranceFirstClicked, !1)
     }
-    uJp() {
+    ec0() {
         var e = EdgeRunnerTrialByCyberPunkActivityId_1.configEdgeRunnerTrialByCyberPunkActivityId.GetConfigList(this.Id);
         if (e && 0 !== e.length)
             for (const r of e) {
@@ -207,25 +204,25 @@ class CyberPunkData extends ActivityData_1.ActivityBaseData {
                 Current: t,
                 Status: Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskRunning
             };
-        return e.Target <= t && (this.j3p >= e.Id && 0 < this.j3p ? e.Status = Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken : e.Status = Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish), e
+        return e.Target <= t && (this.EHp >= e.Id && 0 < this.EHp ? e.Status = Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken : e.Status = Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish), e
     }
     GetAdamSmasherData(e) {
-        return this.N3p.get(e)
+        return this.yHp.get(e)
     }
     UpdateAdamSmasherPassRecord(e) {
-        this.N3p.set(e.y7n, e), void 0 !== e.y7n && void 0 !== e.Qxs && this.x6p.set(e.y7n, e.Qxs)
+        this.yHp.set(e.y7n, e), void 0 !== e.y7n && void 0 !== e.Qxs && this.eKp.set(e.y7n, e.Qxs)
     }
     GetTrialRewardState(e) {
-        return this.V3p.get(e) ?? 0
+        return this.SHp.get(e) ?? 0
     }
     SetTrialRewardState(e, t) {
-        this.V3p.set(e, t)
+        this.SHp.set(e, t)
     }
     GetEdgeRunnerFunctionIds() {
-        return this.H3p
+        return this.MHp
     }
     GetConditionTasks() {
-        return this.$3p
+        return this.IHp
     }
     IsEntranceUnlockedByProtocol(e, t) {
         switch (e) {

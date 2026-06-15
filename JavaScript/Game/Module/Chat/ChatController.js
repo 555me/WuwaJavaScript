@@ -41,11 +41,11 @@ class ChatController extends UiControllerBase_1.UiControllerBase {
     static PrivateChatRequest(l, t, o) {
         const r = [];
         ModelManager_1.ModelManager.KuroSdkModel.GetPlayerChatPermission(o) || r.push(o), ControllerHolder_1.ControllerHolder.KuroSdkController.GetCommunicationRestricted(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId(), e => {
-            1 === e ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CommunicationRectricted")), this.O3a(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Chat", 27, "PrivateChatRequest 通信受限")) : (o || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Chat", 5, "PrivateChatRequest 私聊对象玩家Id不存在", ["targetPlayerId", o]), (e = new Protocol_1.Aki.Protocol.$zn).p8n = l, e.P8n = t, e.B8n = o, e.xYp = r, Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "PrivateChatRequest 客户端请求私聊聊天", ["request", e]), Net_1.Net.Call(29037, Protocol_1.Aki.Protocol.$zn.create(e), e => {
+            1 === e ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CommunicationRectricted")), this.O3a(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Chat", 27, "PrivateChatRequest 通信受限")) : (o || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Chat", 5, "PrivateChatRequest 私聊对象玩家Id不存在", ["targetPlayerId", o]), (e = new Protocol_1.Aki.Protocol.$zn).p8n = l, e.P8n = t, e.B8n = o, e.D10 = r, Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "PrivateChatRequest 客户端请求私聊聊天", ["request", e]), Net_1.Net.Call(29037, Protocol_1.Aki.Protocol.$zn.create(e), e => {
                 var t = ModelManager_1.ModelManager.ChatModel,
                     o = e.B8n,
                     r = e.Q4n;
-                if (r !== Protocol_1.Aki.Protocol.Q4n.KRs) return r === Protocol_1.Aki.Protocol.Q4n.Proto_ErrBanChatDefault ? void this.cLp(e.xSs) : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r, 25842);
+                if (r !== Protocol_1.Aki.Protocol.Q4n.KRs) return r === Protocol_1.Aki.Protocol.Q4n.Proto_ErrBanChatDefault ? void this.MAp(e.xSs) : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r, 25842);
                 var r = e.O8n,
                     a = e.ALs,
                     n = ModelManager_1.ModelManager.PlayerInfoModel.GetId(),
@@ -74,8 +74,8 @@ class ChatController extends UiControllerBase_1.UiControllerBase {
         const n = [];
         for (const l of e) ModelManager_1.ModelManager.KuroSdkModel.GetPlayerChatPermission(l) || n.push(l);
         ControllerHolder_1.ControllerHolder.KuroSdkController.GetCommunicationRestricted(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId(), e => {
-            1 === e ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CommunicationRectricted")), this.O3a(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Chat", 27, "PrivateChatRequest 通信受限")) : ((e = new Protocol_1.Aki.Protocol.iZn).w8n = Protocol_1.Aki.Protocol.bFs.Proto_Team, e.b8n = r, e.p8n = t, e.P8n = o, e.xYp = n, Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "ChannelChatRequest 客户端请求队伍聊天", ["request", e]), Net_1.Net.Call(19255, Protocol_1.Aki.Protocol.iZn.create(e), e => {
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrBanChatDefault ? void this.cLp(e.xSs) : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28142);
+            1 === e ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CommunicationRectricted")), this.O3a(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Chat", 27, "PrivateChatRequest 通信受限")) : ((e = new Protocol_1.Aki.Protocol.iZn).w8n = Protocol_1.Aki.Protocol.bFs.Proto_Team, e.b8n = r, e.p8n = t, e.P8n = o, e.D10 = n, Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "ChannelChatRequest 客户端请求队伍聊天", ["request", e]), Net_1.Net.Call(19255, Protocol_1.Aki.Protocol.iZn.create(e), e => {
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrBanChatDefault ? void this.MAp(e.xSs) : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28142);
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("Chat", 5, "ChannelChatRequest 队伍聊天服务端回应", ["response", e])
             }))
         })
@@ -239,8 +239,8 @@ exports.ChatController = ChatController, (_a = ChatController).IsInRequestHistor
         for (const o of e) t.RemoveMutePlayer(o)
     }
 }, ChatController.qEt = e => {
-    _a.cLp(e.xSs)
-}, ChatController.cLp = e => {
+    _a.MAp(e.xSs)
+}, ChatController.MAp = e => {
     var e = MathUtils_1.MathUtils.LongToBigInt(e),
         e = Number(e) - TimeUtil_1.TimeUtil.GetServerTime(),
         e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat8(e),

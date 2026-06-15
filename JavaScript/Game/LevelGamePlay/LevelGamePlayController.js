@@ -52,7 +52,7 @@ class LevelGamePlayController extends ControllerBase_1.ControllerBase {
     static OnClear() {
         return Net_1.Net.UnRegister(27083), Net_1.Net.UnRegister(16532), Net_1.Net.UnRegister(26965), Net_1.Net.UnRegister(15456), Net_1.Net.UnRegister(29213), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemVisionCaptureAdd, this.Rku), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove, this.aXt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemVisionCaptureAddFinish, this.wku), !(this.fUe = void 0)
     }
-    static JRp(e) {
+    static HPp(e) {
         1 < ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(LEVEL_GAME_PLAY_DEBUG_KEY) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 72, "UpdateFlowerPollution", ["Delta", e], ["flowerPollution", ModelManager_1.ModelManager.LevelGamePlayModel?.FlowerPollutionManager]), ModelManager_1.ModelManager.LevelGamePlayModel?.FlowerPollutionManager?.UpdateFlowerPollution(e)
     }
     static ThrowDamageChangeRequest(e, t) {
@@ -109,7 +109,7 @@ class LevelGamePlayController extends ControllerBase_1.ControllerBase {
     }
     static OnManipulatableItemExitAreaInternal(e, t, a = 0) {
         var o, r, l, n = e instanceof EntityHandle_1.EntityHandle ? e.Entity : e;
-        e && n ? (r = n.GetComponent(217), l = n.GetComponent(171), (o = n.GetComponent(169)) || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 31, "[Manipulate] 重置控物对象实体时找不到对应的控物组件"), r && l && l.HasMoveAuthority() && (o?.ResetItemLocationAndRotation(a, !0), r = n.GetComponent(179)) && r.StopTimerOnResetPos(), o && o.ControlledByLocalPlayer() && (l = t ?? "ResetPositionTip", ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode(l), a = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity) && (n = a.GetComponent(72)) && e.Id === n.GetHoldingEntity()?.Id && n.StopManipulate()) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 19, "[Manipulate] 重置控物对象实体时找不到对应的Entity")
+        e && n ? (r = n.GetComponent(218), l = n.GetComponent(172), (o = n.GetComponent(170)) || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 31, "[Manipulate] 重置控物对象实体时找不到对应的控物组件"), r && l && l.HasMoveAuthority() && (o?.ResetItemLocationAndRotation(a, !0), r = n.GetComponent(180)) && r.StopTimerOnResetPos(), o && o.ControlledByLocalPlayer() && (l = t ?? "ResetPositionTip", ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode(l), a = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity) && (n = a.GetComponent(72)) && e.Id === n.GetHoldingEntity()?.Id && n.StopManipulate()) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 19, "[Manipulate] 重置控物对象实体时找不到对应的Entity")
     }
     static EntityFollowTrackRequest(e, t) {
         var a = Protocol_1.Aki.Protocol.Nds.create();
@@ -127,7 +127,7 @@ class LevelGamePlayController extends ControllerBase_1.ControllerBase {
         for (const e of t.PSs) {
             const a = MathUtils_1.MathUtils.LongToNumber(e);
             WaitEntityTask_1.WaitEntityTask.Create("LevelGamePlayController.OnEnableNearbyTrackingNotify", a, e => {
-                e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(a)) && (e = e.Entity.GetComponent(173)) && (e.EnableTracking = t.yIs)
+                e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(a)) && (e = e.Entity.GetComponent(174)) && (e.EnableTracking = t.yIs)
             }, 6e4, !0, !0)
         }
     }
@@ -177,7 +177,7 @@ class LevelGamePlayController extends ControllerBase_1.ControllerBase {
         ModelManager_1.ModelManager.LevelGamePlayModel.FlowerPollutionManager === e && (e.ClearFlowerPollution(), ModelManager_1.ModelManager.LevelGamePlayModel.FlowerPollutionManager = void 0, this.PauseTick())
     }
 }(exports.LevelGamePlayController = LevelGamePlayController).fUe = void 0, LevelGamePlayController.lUe = 0, LevelGamePlayController.UseNewScanSystem = !0, LevelGamePlayController.OnTick = e => {
-    LevelGamePlayController.JRp(e)
+    LevelGamePlayController.HPp(e)
 }, LevelGamePlayController.cUe = e => {}, LevelGamePlayController.uUe = e => {
     Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 17, "服务端通知耐久度变化", ["CreatureDataId", e.F4n], ["耐久度", e.jqs]);
     var t, a, o = ModelManager_1.ModelManager.CreatureModel.GetEntity(MathUtils_1.MathUtils.LongToNumber(e.F4n));
@@ -185,20 +185,20 @@ class LevelGamePlayController extends ControllerBase_1.ControllerBase {
 }, LevelGamePlayController._Ue = e => {
     var t = MathUtils_1.MathUtils.LongToNumber(e.s5n),
         t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t);
-    t && (t.Entity.GetComponent(0).UpdateEntityCommonTags(e.aSs), t.Entity.GetComponent(211).SyncTagsFromServer(e.aSs))
+    t && (t.Entity.GetComponent(0).UpdateEntityCommonTags(e.aSs), t.Entity.GetComponent(212).SyncTagsFromServer(e.aSs))
 }, LevelGamePlayController.dUe = e => {
     var t = MathUtils_1.MathUtils.LongToNumber(e.F4n),
         t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t);
     if (t) {
-        var a = t.Entity.GetComponent(152);
+        var a = t.Entity.GetComponent(153);
         if (a) switch (e.Pmu?.h5n) {
             case Protocol_1.Aki.Protocol.Gmu.dm1:
                 var o = e.Pmu.Umu;
-                o ? a.MoveToTargetFloorByTeleport(e.P5n, o.Bmu ?? 0, o.Dmu ?? 0, o.kmu, o.Omu) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "SetTargetFloorTeleport Failed, Proto_MoveTeleport is undefined", ["EntityId", e.F4n]);
+                o ? a.MoveToTargetFloorByTeleport(e.P5n, o.Dmu ?? 0, o.Bmu ?? 0, o.kmu, o.Omu) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "MoveToTargetFloorByTeleport Failed, Proto_MoveTeleport is undefined", ["EntityId", e.F4n]);
                 break;
             case Protocol_1.Aki.Protocol.Gmu.Krd:
                 o = e.Pmu.Krd;
-                if (!o) return void(Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "SetTargetFloorPathMove Failed, Proto_MoveTeleport is undefined", ["EntityId", e.F4n]));
+                if (!o) return void(Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "MoveToTargetFloorByCurve Failed, Proto_CustomSpeed is undefined", ["EntityId", e.F4n]));
                 a.MoveToTargetFloorByCurve(e.P5n, o.Yrd, o.Xrd);
                 break;
             default:

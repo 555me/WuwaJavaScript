@@ -34,5 +34,5 @@ let SafetyLocationComponent = SafetyLocationComponent_1 = class SafetyLocationCo
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal, this.Aya), this.Rya && this.Aya(!1), !0
     }
 };
-SafetyLocationComponent = SafetyLocationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(282)], SafetyLocationComponent), exports.SafetyLocationComponent = SafetyLocationComponent;
+SafetyLocationComponent = SafetyLocationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(283)], SafetyLocationComponent), exports.SafetyLocationComponent = SafetyLocationComponent;
 //# sourceMappingURL=SafetyLocationComponent.js.map

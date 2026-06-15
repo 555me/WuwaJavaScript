@@ -65,15 +65,21 @@ class WorldMapMoveComponent extends MapComponent_1.MapComponent {
         var t = this.NYa.Map,
             e = this.KFo,
             i = ConfigManager_1.ConfigManager.WorldMapConfig.GetAkiMapConfig(t.MapId),
-            i = 4 === i.SafeAreaOffset.length ? i.SafeAreaOffset : [0, 0, 0, 0];
-        return e.MinX = -((this.FYa.X + t.MapOffset.Y + i[1]) * this.MapScale - this.PYe.X) / 2, e.MaxX = ((this.FYa.X - t.MapOffset.X - i[0]) * this.MapScale - this.PYe.X) / 2, e.MinY = -((this.FYa.Y - t.MapOffset.Z + i[3]) * this.MapScale - this.PYe.Y) / 2, e.MaxY = ((this.FYa.Y - t.MapOffset.W - i[2]) * this.MapScale - this.PYe.Y) / 2, e
+            i = 4 === i.SafeAreaOffset.length ? i.SafeAreaOffset : [0, 0, 0, 0],
+            s = t.MapTileMgr?.GetContentCenterOffset(),
+            h = s ? s.X * this.MapScale : 0,
+            s = s ? s.Y * this.MapScale : 0;
+        return e.MinX = -((this.FYa.X + t.MapOffset.Y + i[1]) * this.MapScale - this.PYe.X) / 2 + h, e.MaxX = ((this.FYa.X - t.MapOffset.X - i[0]) * this.MapScale - this.PYe.X) / 2 + h, e.MinY = -((this.FYa.Y - t.MapOffset.Z + i[3]) * this.MapScale - this.PYe.Y) / 2 + s, e.MaxY = ((this.FYa.Y - t.MapOffset.W - i[2]) * this.MapScale - this.PYe.Y) / 2 + s, e
     }
     get DangerousAreaSize() {
         var t = this.NYa.Map,
             e = this.$Fo,
             i = ConfigManager_1.ConfigManager.WorldMapConfig.GetAkiMapConfig(t.MapId),
-            i = 4 === i.SafeAreaOffset.length ? i.SafeAreaOffset : [0, 0, 0, 0];
-        return e.MinX = -((this.FYa.X + t.MapOffset.Y + t.FakeOffset + i[1]) * this.MapScale - this.PYe.X) / 2, e.MaxX = ((this.FYa.X - t.MapOffset.X + t.FakeOffset - i[0]) * this.MapScale - this.PYe.X) / 2, e.MinY = -((this.FYa.Y - t.MapOffset.Z + t.FakeOffset + i[3]) * this.MapScale - this.PYe.Y) / 2, e.MaxY = ((this.FYa.Y - t.MapOffset.W + t.FakeOffset - i[2]) * this.MapScale - this.PYe.Y) / 2, e
+            i = 4 === i.SafeAreaOffset.length ? i.SafeAreaOffset : [0, 0, 0, 0],
+            s = t.MapTileMgr?.GetContentCenterOffset(),
+            h = s ? s.X * this.MapScale : 0,
+            s = s ? s.Y * this.MapScale : 0;
+        return e.MinX = -((this.FYa.X + t.MapOffset.Y + t.FakeOffset + i[1]) * this.MapScale - this.PYe.X) / 2 + h, e.MaxX = ((this.FYa.X - t.MapOffset.X + t.FakeOffset - i[0]) * this.MapScale - this.PYe.X) / 2 + h, e.MinY = -((this.FYa.Y - t.MapOffset.Z + t.FakeOffset + i[3]) * this.MapScale - this.PYe.Y) / 2 + s, e.MaxY = ((this.FYa.Y - t.MapOffset.W + t.FakeOffset - i[2]) * this.MapScale - this.PYe.Y) / 2 + s, e
     }
     get IsTweeningMove() {
         return this.HFo

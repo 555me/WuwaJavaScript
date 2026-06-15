@@ -12,7 +12,7 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     ActivityData_1 = require("../../ActivityData");
 class BabelTowerData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.NormalLevelDataMap = new Map, this.HardLevelDataMap = new Map, this.NormalQuest = new Map, this.DailyQuest = new Map, this.BuffUnlock = new Map, this.DeTermUnlock = new Map, this.RoleLockData = new Map, this.CurrentItemCount = 0
+        super(...arguments), this.ue1 = [], this.YTf = void 0, this.Wsv = new Map, this.Ksv = 0, this.NormalLevelDataMap = new Map, this.HardLevelDataMap = new Map, this.NormalQuest = new Map, this.DailyQuest = new Map, this.BuffUnlock = new Map, this.DeTermUnlock = new Map, this.RoleLockData = new Map, this.CurrentItemCount = 0, this.bnv = [], this.Pnv = void 0
     }
     PhraseEx(t) {
         this.HardLevelDataMap.clear(), this.NormalLevelDataMap.clear(), this.RoleLockData.clear();
@@ -22,9 +22,9 @@ class BabelTowerData extends ActivityData_1.ActivityBaseData {
         this.DailyQuest.clear();
         for (const i of t.OX_.YX_) this.DailyQuest.set(i.s5n, i);
         this.BuffUnlock.clear();
-        for (const o of t.OX_.XX_) this.BuffUnlock.set(o.WX_, o.$X_);
+        for (const a of t.OX_.XX_) this.BuffUnlock.set(a.WX_, a.$X_);
         this.DeTermUnlock.clear();
-        for (const a of t.OX_.KX_) this.DeTermUnlock.set(a.HX_, a.$X_);
+        for (const o of t.OX_.KX_) this.DeTermUnlock.set(o.HX_, o.$X_);
         this.CurrentItemCount = t.OX_.lbc, UiManager_1.UiManager.IsViewOpen("BabelTowerQuestView") && UiManager_1.UiManager.CloseView("BabelTowerQuestView")
     }
     GetNextLevelOpenTimeText() {
@@ -34,8 +34,8 @@ class BabelTowerData extends ActivityData_1.ActivityBaseData {
             if (r < i) return TimeUtil_1.TimeUtil.GetRemainTimeDataFormat((i - r) * TimeUtil_1.TimeUtil.Millisecond).CountDownText
         }
         for ([, e] of this.HardLevelDataMap) {
-            var o = MathUtils_1.MathUtils.LongToNumber(e.yzs);
-            if (r < o) return TimeUtil_1.TimeUtil.GetRemainTimeDataFormat((o - r) * TimeUtil_1.TimeUtil.Millisecond).CountDownText
+            var a = MathUtils_1.MathUtils.LongToNumber(e.yzs);
+            if (r < a) return TimeUtil_1.TimeUtil.GetRemainTimeDataFormat((a - r) * TimeUtil_1.TimeUtil.Millisecond).CountDownText
         }
     }
     GetNormalLevelPassText() {
@@ -84,10 +84,10 @@ class BabelTowerData extends ActivityData_1.ActivityBaseData {
                 if (i <= e)
                     if (!(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.BabelTowerNewLevelHasClick)?.get(r) ?? !1)) return !0
             } else
-                for (var [o, a] of this.HardLevelDataMap) {
-                    a = MathUtils_1.MathUtils.LongToNumber(a.yzs);
-                    if (a <= e)
-                        if (!(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.BabelTowerNewLevelHasClick)?.get(o) ?? !1)) return !0
+                for (var [a, o] of this.HardLevelDataMap) {
+                    o = MathUtils_1.MathUtils.LongToNumber(o.yzs);
+                    if (o <= e)
+                        if (!(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.BabelTowerNewLevelHasClick)?.get(a) ?? !1)) return !0
                 }
         return !1
     }
@@ -99,49 +99,45 @@ class BabelTowerData extends ActivityData_1.ActivityBaseData {
     }
     GetNewLevel() {
         let t = 0;
-        var e, r, i, o, a = TimeUtil_1.TimeUtil.GetServerTimeStamp();
+        var e, r, i, a, o = TimeUtil_1.TimeUtil.GetServerTimeStamp();
         let s = 0;
         for ([e, r] of this.NormalLevelDataMap) {
-            var f = MathUtils_1.MathUtils.LongToNumber(r.yzs);
-            f <= a && t < f && (s = e, t = f)
+            var n = MathUtils_1.MathUtils.LongToNumber(r.yzs);
+            n <= o && t < n && (s = e, t = n)
         }
-        for ([i, o] of this.HardLevelDataMap) {
-            var l = MathUtils_1.MathUtils.LongToNumber(o.yzs);
-            l <= a && t < l && (s = i, t = l)
+        for ([i, a] of this.HardLevelDataMap) {
+            var h = MathUtils_1.MathUtils.LongToNumber(a.yzs);
+            h <= o && t < h && (s = i, t = h)
         }
         return s
     }
     GetHardNewLevel() {
         let t = 0;
         var e, r, i = TimeUtil_1.TimeUtil.GetServerTimeStamp();
-        let o = 0;
+        let a = 0;
         for ([e, r] of this.HardLevelDataMap) {
-            var a = MathUtils_1.MathUtils.LongToNumber(r.yzs);
-            a <= i && t < a && (o = e, t = a)
+            var o = MathUtils_1.MathUtils.LongToNumber(r.yzs);
+            o <= i && t < o && (a = e, t = o)
         }
-        return o
+        return a
     }
     GetNormalNewLevel() {
         let t = 0;
         var e, r, i = TimeUtil_1.TimeUtil.GetServerTimeStamp();
-        let o = 0;
+        let a = 0;
         for ([e, r] of this.NormalLevelDataMap) {
-            var a = MathUtils_1.MathUtils.LongToNumber(r.yzs);
-            a <= i && t < a && (o = e, t = a)
+            var o = MathUtils_1.MathUtils.LongToNumber(r.yzs);
+            o <= i && t < o && (a = e, t = o)
         }
-        return o
+        return a
     }
     GetQuestTabRedDot(t) {
-        if (0 === t) {
-            for (var [, e] of this.DailyQuest)
-                if (e.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish) return !0
-        } else
-            for (var [r, i] of this.NormalQuest) {
-                r = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerNormalQuest(r), r = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(r.LevelId);
-                if (r.IsDifficult && 2 === t) {
-                    if (i.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish) return !0
-                } else if (!r.IsDifficult && 1 === t && i.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish) return !0
-            }
+        for (var [e, r] of this.NormalQuest) {
+            e = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerNormalQuest(e), e = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(e.LevelId);
+            if (e.IsDifficult && 1 === t) {
+                if (r.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish) return !0
+            } else if (!e.IsDifficult && 0 === t && r.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish) return !0
+        }
         return !1
     }
     GetDailyDeTerm() {
@@ -156,6 +152,64 @@ class BabelTowerData extends ActivityData_1.ActivityBaseData {
     }
     GetExDataRedPointShowState() {
         return this.GetQuestAnyRedDot() || this.GetDifficultyNewLevelRedDot(0) || this.GetDifficultyNewLevelRedDot(1)
+    }
+    GetNormalQuestCount() {
+        let t = 0;
+        for (var [, e] of this.NormalQuest) e.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken && t++;
+        return [t, this.NormalQuest.size]
+    }
+    GetFinishedTaskIds() {
+        var t, e, r = [];
+        for ([t, e] of this.NormalQuest) e.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish && r.push(t);
+        return r
+    }
+    SetRawFriendData(t) {
+        this.bnv = t
+    }
+    GetRawFriendData() {
+        return this.bnv
+    }
+    SetRawSelfData(t) {
+        this.Pnv = t
+    }
+    GetRawSelfData() {
+        return this.Pnv
+    }
+    GetSelfShowName() {
+        return this.Pnv?.lnc ?? !1
+    }
+    SetSelfShowName(t) {
+        this.Pnv && (this.Pnv.lnc = t)
+    }
+    GetAllRankLevelIds() {
+        var t = [-1];
+        for (const e of ConfigManager_1.ConfigManager.BabelTowerConfig.GetAllBabelTowerDifficultLevel(this.Id)) t.push(e.Id);
+        return t.sort((t, e) => t - e), t
+    }
+    GetLevelPassTime(e) {
+        var t = this.Pnv;
+        return t?.mPc ? t.mPc.find(t => t.e8n === e)?.Y2s ?? 0 : 0
+    }
+    SetRankDataList(t) {
+        this.ue1 = t
+    }
+    SetMyRankData(t) {
+        this.YTf = t
+    }
+    GetRankDataList() {
+        return this.ue1
+    }
+    GetMyRankData() {
+        return this.YTf
+    }
+    SaveOldRankData(t, e, r) {
+        this.Wsv.set(t, e), this.Ksv = r
+    }
+    GetOldLevelRank(t) {
+        return this.Wsv.get(t) ?? 0
+    }
+    GetOldTotalRank() {
+        return this.Ksv
     }
 }
 exports.BabelTowerData = BabelTowerData;

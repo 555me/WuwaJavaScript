@@ -32,7 +32,7 @@ let SceneItemDamageComponent = SceneItemDamageComponent_1 = class SceneItemDamag
         return this.Qdn = t || 100, this.Xdn = e.GetDurabilityValue(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 17, "初始化破坏组件完成", ["最大耐久度", this.Qdn], ["当前耐久度", this.Xdn], ["PbDataId", e.GetPbDataId()]), !0
     }
     OnStart() {
-        return this.Xln = this.Entity.GetComponent(167), this.Xln.RegisterComponent(this, this.Lo), this.$dn = e => {
+        return this.Xln = this.Entity.GetComponent(168), this.Xln.RegisterComponent(this, this.Lo), this.$dn = e => {
             this.Zln(e)
         }, EventSystem_1.EventSystem.AddWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData, this.$dn), this.Qlt = e => {
             this.Xdn !== e && (this.Xdn = e)
@@ -47,7 +47,7 @@ let SceneItemDamageComponent = SceneItemDamageComponent_1 = class SceneItemDamag
         } else if (ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam) return;
         var t = e.Attacker.GetComponent(1),
             i = SceneItemHitUtils_1.SceneItemHitUtils.CheckHitDataMatchPlayerAttack(e);
-        !t?.Valid || !i && !this.iBp() || this.Lo?.HitBullet && !SceneItemHitUtils_1.SceneItemHitUtils.CheckHitDataMatchBulletType(this.Lo.HitBullet, e, this.Entity) || this.Xdn <= 0 || e.DamageId <= 0 || 0 < this.Xdn && ((t = this.Entity.GetComponent(0).GetBaseInfo()?.Category?.ControlMatchType) && "关卡.Common.被控物.爆裂鸣晶" === t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 31, "[爆裂鸣晶] ThrowDamageChangeRequest", ["Entity.Valid", this.Entity.Valid]), LevelGamePlayController_1.LevelGamePlayController.ThrowDamageChangeRequest(this.Entity.Id, e.DamageId))
+        !t?.Valid || !i && !this.RGp() || this.Lo?.HitBullet && !SceneItemHitUtils_1.SceneItemHitUtils.CheckHitDataMatchBulletType(this.Lo.HitBullet, e, this.Entity) || this.Xdn <= 0 || e.DamageId <= 0 || 0 < this.Xdn && ((t = this.Entity.GetComponent(0).GetBaseInfo()?.Category?.ControlMatchType) && "关卡.Common.被控物.爆裂鸣晶" === t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 31, "[爆裂鸣晶] ThrowDamageChangeRequest", ["Entity.Valid", this.Entity.Valid]), LevelGamePlayController_1.LevelGamePlayController.ThrowDamageChangeRequest(this.Entity.Id, e.DamageId))
     }
     GetHitPoint() {
         var e = Vector_1.Vector.Create(this.Ydn),
@@ -58,9 +58,9 @@ let SceneItemDamageComponent = SceneItemDamageComponent_1 = class SceneItemDamag
     GetMaxDurablePoint() {
         return this.Qdn
     }
-    iBp() {
+    RGp() {
         return this.Lo?.HitBullet?.Type === IComponent_1.EHitBulletType.PlayerOrThrenodianAttack
     }
 };
-SceneItemDamageComponent = SceneItemDamageComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(161)], SceneItemDamageComponent), exports.SceneItemDamageComponent = SceneItemDamageComponent;
+SceneItemDamageComponent = SceneItemDamageComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(162)], SceneItemDamageComponent), exports.SceneItemDamageComponent = SceneItemDamageComponent;
 //# sourceMappingURL=SceneItemDamageComponent.js.map

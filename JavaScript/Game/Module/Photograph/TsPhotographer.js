@@ -156,17 +156,19 @@ class TsPhotographer extends UE.Actor {
         }, 100, "Ui.PhotographUi")))
     }
     UpdateNpcDither() {
-        this.UpdateCameraCollisionRadius(), this.UpdateCameraCollisionLocation(), this.CameraNpcSphereTrace.HitResult?.Clear(), this.CameraNpcSphereTrace.WorldContextObject = GlobalData_1.GlobalData.World, this.CameraNpcSphereTrace.Radius = this.CameraCollisionRadius, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.CameraNpcSphereTrace, this.CameraLocation), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.CameraNpcSphereTrace, this.CameraCollisionLocation);
-        var t = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.CameraNpcSphereTrace, "TsPhotographer_CheckCollision_Npc"),
-            i = this.CameraNpcSphereTrace.HitResult.GetHitCount();
-        if (t) {
-            this.UpdateDitheredNpcDistance(this.CameraNpcSphereTrace.HitResult);
-            for (var [h, s] of this.DitheredNpcDistanceMap) this.IsCharacterIgnoreNpcDither(h) ? (h.SetDitherEffect(1, 3), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, `[NPC Dither] 存在忽略Tag,恢复Npc'${h?.GetName()}'Dither`)) : (h.SetDitherEffect(this.GetNpcDitherValue(h, s), 3), (s = this.DitheredNpcSet.has(h)) && this.DitheredNpcSet.delete(h), this.DitheredNpcSet.add(h), s || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[NPC Dither] 应用Npc Dither", ["actor?.GetName()", h?.GetName()]))
-        }
-        var e = this.DitheredNpcSet.values();
-        for (let t = 0; t < this.DitheredNpcSet.size - i; t++) {
-            var r = e.next().value;
-            this.IsCharacterRenderingType(r) && (r.SetDitherEffect(1, 3), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 57, `[NPC Dither] 恢复Npc'${r?.GetName()}'Dither`), this.DitheredNpcSet.delete(r)
+        if (this.IsLoadingConfigCompleted) {
+            this.UpdateCameraCollisionRadius(), this.UpdateCameraCollisionLocation(), this.CameraNpcSphereTrace.HitResult?.Clear(), this.CameraNpcSphereTrace.WorldContextObject = GlobalData_1.GlobalData.World, this.CameraNpcSphereTrace.Radius = this.CameraCollisionRadius, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.CameraNpcSphereTrace, this.CameraLocation), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.CameraNpcSphereTrace, this.CameraCollisionLocation);
+            var t = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.CameraNpcSphereTrace, "TsPhotographer_CheckCollision_Npc"),
+                i = this.CameraNpcSphereTrace.HitResult.GetHitCount();
+            if (t) {
+                this.UpdateDitheredNpcDistance(this.CameraNpcSphereTrace.HitResult);
+                for (var [h, s] of this.DitheredNpcDistanceMap) this.IsCharacterIgnoreNpcDither(h) ? (h.SetDitherEffect(1, 3), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, `[NPC Dither] 存在忽略Tag,恢复Npc'${h?.GetName()}'Dither`)) : (h.SetDitherEffect(this.GetNpcDitherValue(h, s), 3), (s = this.DitheredNpcSet.has(h)) && this.DitheredNpcSet.delete(h), this.DitheredNpcSet.add(h), s || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[NPC Dither] 应用Npc Dither", ["actor?.GetName()", h?.GetName()]))
+            }
+            var e = this.DitheredNpcSet.values();
+            for (let t = 0; t < this.DitheredNpcSet.size - i; t++) {
+                var r = e.next().value;
+                this.IsCharacterRenderingType(r) && (r.SetDitherEffect(1, 3), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 57, `[NPC Dither] 恢复Npc'${r?.GetName()}'Dither`), this.DitheredNpcSet.delete(r)
+            }
         }
     }
     UpdateCameraCollisionRadius() {
@@ -178,7 +180,7 @@ class TsPhotographer extends UE.Actor {
         t.Normalize(MathCommon_1.MathCommon.SmallNumber), t.op_Multiply(this.CameraCollisionRadius), this.CameraLocation.Addition(this.TmpVector, this.CameraCollisionLocation)
     }
     IsCharacterIgnoreNpcDither(t) {
-        return !!t.GetEntityNoBlueprint()?.GetComponent(220)?.HasTag(-1151151013)
+        return !!t.GetEntityNoBlueprint()?.GetComponent(221)?.HasTag(-1151151013)
     }
     UpdateDitheredNpcDistance(i) {
         var h = i.GetHitCount();

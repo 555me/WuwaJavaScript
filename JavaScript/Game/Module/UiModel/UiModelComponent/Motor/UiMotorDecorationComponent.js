@@ -18,9 +18,9 @@ const EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     UiModelComponentBase_1 = require("../UiModelComponentBase");
 let UiMotorDecorationComponent = class UiMotorDecorationComponent extends UiModelComponentBase_1.UiModelComponentBase {
     constructor() {
-        super(...arguments), this.HGg = new Map, this.ywr = void 0, this.mPp = () => {
+        super(...arguments), this.HGg = new Map, this.ywr = void 0, this.Ixp = () => {
             this.ShowAllDecoration(!1)
-        }, this.gPp = () => {
+        }, this.Txp = () => {
             this.ShowAllDecoration(!0)
         }
     }
@@ -28,10 +28,10 @@ let UiMotorDecorationComponent = class UiMotorDecorationComponent extends UiMode
         this.ywr = this.Owner.CheckGetComponent(0)
     }
     OnStart() {
-        EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.BeforeUiModelLoadStart, this.mPp), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete, this.gPp)
+        EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.BeforeUiModelLoadStart, this.Ixp), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete, this.Txp)
     }
     OnEnd() {
-        EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.BeforeUiModelLoadStart, this.mPp), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete, this.gPp), this.RemoveAllDecorationHandle()
+        EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.BeforeUiModelLoadStart, this.Ixp), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete, this.Txp), this.RemoveAllDecorationHandle()
     }
     IsMotorModelLoaded() {
         return 2 === this.ywr.GetModelLoadState()
@@ -67,5 +67,5 @@ let UiMotorDecorationComponent = class UiMotorDecorationComponent extends UiMode
                 for (const o of t.values()) o && o.Model && UiModelUtil_1.UiModelUtil.SetVisible(o.Model, e)
     }
 };
-UiMotorDecorationComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(40)], UiMotorDecorationComponent), exports.UiMotorDecorationComponent = UiMotorDecorationComponent;
+UiMotorDecorationComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(41)], UiMotorDecorationComponent), exports.UiMotorDecorationComponent = UiMotorDecorationComponent;
 //# sourceMappingURL=UiMotorDecorationComponent.js.map

@@ -38,7 +38,7 @@ class TsDecoratorGeCheck extends UE.BTDecorator_BlueprintBase {
             if (!e) return !1;
             i = e
         }
-        var o = i.Entity.CheckGetComponent(187);
+        var o = i.Entity.CheckGetComponent(188);
         if (!o) return !1;
         if (1 === this.TsLogic) {
             for (var [s, h] of this.TsChecks)

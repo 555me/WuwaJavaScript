@@ -24,7 +24,7 @@ class MoonTogetherInviteView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.lqe = void 0, this.paf = void 0, this.Flo = void 0, this.x3_ = void 0, this.zo_ = 0, this.l7i = e => {
             "MoonTogetherInviteView" === e.ViewName && TimerSystem_1.TimerSystem.Next(() => {
-                this.B9p()
+                this.DXp()
             })
         }, this.I2i = () => {
             var e = new MotorcycleTogetherRoleItem_1.MotorcycleTogetherRoleItem;
@@ -34,8 +34,8 @@ class MoonTogetherInviteView extends UiViewBase_1.UiViewBase {
         }, this.yaf = e => this.zo_ === e, this.vaf = e => {
             this.HLu(e)
         }, this.DSi = () => {
-            ModelManager_1.ModelManager.MoonTogetherModel.IsInMoonTogether || 0 < ModelManager_1.ModelManager.MoonTogetherModel.CurInviteRoleId ? UiManager_1.UiManager.CloseAndOpenView("MoonTogetherInviteView", "MoonTogetherMainView") : this.CloseMe()
-        }, this.uTp = () => {
+            UiManager_1.UiManager.CloseAndOpenView("MoonTogetherInviteView", "MoonTogetherMainView")
+        }, this.lLp = () => {
             ModelManager_1.ModelManager.MoonTogetherModel.SendAndSave(), UiManager_1.UiManager.CloseAndOpenView("MoonTogetherInviteView", "MoonTogetherMainView")
         }
     }
@@ -52,7 +52,7 @@ class MoonTogetherInviteView extends UiViewBase_1.UiViewBase {
             [8, UE.UIText]
         ], this.BtnBindInfo = [
             [5, this.DSi],
-            [6, this.uTp]
+            [6, this.lLp]
         ]
     }
     OnAddEventListener() {
@@ -65,7 +65,7 @@ class MoonTogetherInviteView extends UiViewBase_1.UiViewBase {
         var e = this.GetItem(0);
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe?.CreateThenShowByActorAsync(e.GetOwner()), this.lqe?.SetCloseCallBack(this.DSi), this.paf = new AreaSwitchGroupItem_1.AreaSwitchGroupItem, this.paf.OnSwitchCallBack = this.vaf, await this.paf.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.x3_ = new MoonTogetherRoleItem_1.MoonTogetherRoleItem, await this.x3_.CreateThenShowByActorAsync(this.GetItem(7).GetOwner()), this.Flo = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(3), this.GetItem(4).GetOwner(), this.I2i, !0), this.fA_(), this.x3_.SetUiActive(!1)
     }
-    B9p() {
+    DXp() {
         let e = 0;
         this.OpenParam ? (e = this.OpenParam[0], ModelManager_1.ModelManager.MoonTogetherModel.HandleEntityId = e) : e = ModelManager_1.ModelManager.MoonTogetherModel.HandleEntityId;
         var t, i = new Array,
@@ -95,7 +95,7 @@ class MoonTogetherInviteView extends UiViewBase_1.UiViewBase {
             r = (this.GetItem(2).SetUIActive(!i), this.GetLoopScrollViewComponent(3));
         r.RootUIComp.SetUIActive(i), i && (r.StopMovement(), this.Flo.RefreshByData(o, !1, () => {
             var e;
-            this.zo_ <= 0 || (e = o.findIndex(e => e.GetRoleId() === this.zo_)) < 0 ? (this.Flo.ScrollToGridIndex(0), this.tbl(!1, 0, 0)) : (this.Flo.ScrollToGridIndexLater(e), this.Flo.DeselectCurrentGridProxy(), this.Flo.SelectGridProxy(e, !1), this.tbl(!0, this.zo_, e), Info_1.Info.IsInGamepad() && (e = this.Flo.UnsafeGetGridProxy(e)?.GetToggleRootItem()) && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(e, !0))
+            this.zo_ <= 0 || (e = o.findIndex(e => e.GetRoleId() === this.zo_)) < 0 ? this.Flo.ScrollToGridIndex(0) : (this.Flo.ScrollToGridIndexLater(e), this.Flo.DeselectCurrentGridProxy(), this.Flo.SelectGridProxy(e, !1), Info_1.Info.IsInGamepad() && (e = this.Flo.UnsafeGetGridProxy(e)?.GetToggleRootItem()) && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(e, !0))
         }, !0)), this.Saf()
     }
     Saf() {

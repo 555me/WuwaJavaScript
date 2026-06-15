@@ -343,7 +343,7 @@ class ActivityDangoMonopolyData extends ActivityData_1.ActivityBaseData {
     }
     LookAtDango(e, t = 0) {
         var i, o = ModelManager_1.ModelManager.DangoGlobalModel.Config;
-        o && 5 === ModelManager_1.ModelManager.CameraModel.CameraMode && (e = e ?? this.GetMoveDangoId(), e = this.GridToEntityIdMap.get(e) ?? this.MainRoleDangoEntityId, (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(e))?.Valid) && e.IsInit && e.Entity && (e = e.Entity.GetComponent(2)?.ActorLocationProxy) && (i = ControllerHolder_1.ControllerHolder.CameraController.FreeCamera.DisplayComponent.CameraActor)?.IsValid() && (Vector_1.Vector.Create().FromUeVector(i.D_K2_GetActorLocation()), i = o.BeforeMoveCameraArmLength, ControllerHolder_1.ControllerHolder.CameraController.FreeCamera.LogicComponent.ApplyCameraBlend(e, void 0, i, t, o.BeforeMoveCameraCurve, o.BeforeMoveCameraFov, void 0))
+        o && 5 === ModelManager_1.ModelManager.CameraModel.MainModel.CameraMode && (e = e ?? this.GetMoveDangoId(), e = this.GridToEntityIdMap.get(e) ?? this.MainRoleDangoEntityId, (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(e))?.Valid) && e.IsInit && e.Entity && (e = e.Entity.GetComponent(2)?.ActorLocationProxy) && (i = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FreeCamera.DisplayComponent.CameraActor)?.IsValid() && (Vector_1.Vector.Create().FromUeVector(i.D_K2_GetActorLocation()), i = o.BeforeMoveCameraArmLength, ControllerHolder_1.ControllerHolder.CameraController.MainModel.FreeCamera.LogicComponent.ApplyCameraBlend(e, void 0, i, t, o.BeforeMoveCameraCurve, o.BeforeMoveCameraFov, void 0))
     }
     SetIsDangoMoveProcess(e) {
         this.IsDangoMoveProcess = e
@@ -508,7 +508,7 @@ class ActivityDangoMonopolyData extends ActivityData_1.ActivityBaseData {
         return !!this.IsShowRoundWelcome() && (await this.ShowRoundWelcomeProcess(), !0)
     }
     async ShowRoundWelcomeProcess() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DangoMonopolyStartShowProcess), ControllerHolder_1.ControllerHolder.CameraController.FreeCamera?.LogicComponent?.ResetToInit(), await this.ShowRoundWelcome(), AudioSystem_1.AudioSystem.PostEvent("play_ui_fx_spl_rsnt_weapon_cam_in"), await this.MoveCameraToMainDango(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DangoMonopolyEndShowProcess)
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DangoMonopolyStartShowProcess), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FreeCamera?.LogicComponent?.ResetToInit(), await this.ShowRoundWelcome(), AudioSystem_1.AudioSystem.PostEvent("play_ui_fx_spl_rsnt_weapon_cam_in"), await this.MoveCameraToMainDango(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DangoMonopolyEndShowProcess)
     }
     IsShowRoundWelcome(e = !0) {
         return !(1 < this.GetCurrentGridPosition() || this.LastEnterBoardId === this.CurrentBoardData.Id || (e && (this.LastEnterBoardId = this.CurrentBoardData.Id), 0))
@@ -537,7 +537,7 @@ class ActivityDangoMonopolyData extends ActivityData_1.ActivityBaseData {
     }
     async MoveCameraToOverview() {
         var e, t = ModelManager_1.ModelManager.DangoGlobalModel.Config;
-        t && (await this.MoveCameraPromise?.Promise, this.MoveCameraPromise = new CustomPromise_1.CustomPromise, e = t.BeforeMoveCameraBlendTimeFar, t = t.BeforeMoveCameraCurve, UiLayer_1.UiLayer.SetShowNormalMaskLayer(!0), ControllerHolder_1.ControllerHolder.CameraController.FreeCamera?.LogicComponent?.ResetToInit(e, t, () => {
+        t && (await this.MoveCameraPromise?.Promise, this.MoveCameraPromise = new CustomPromise_1.CustomPromise, e = t.BeforeMoveCameraBlendTimeFar, t = t.BeforeMoveCameraCurve, UiLayer_1.UiLayer.SetShowNormalMaskLayer(!0), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FreeCamera?.LogicComponent?.ResetToInit(e, t, () => {
             this.MoveCameraPromise?.SetResult()
         }), await this.MoveCameraPromise.Promise, this.MoveCameraPromise = void 0, UiLayer_1.UiLayer.SetShowNormalMaskLayer(!1))
     }

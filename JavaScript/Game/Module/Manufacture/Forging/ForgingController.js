@@ -228,7 +228,7 @@ class ForgingController extends UiControllerBase_1.UiControllerBase {
         var e = ModelManager_1.ModelManager.InteractionModel.CurrentInteractEntityId;
         if (e) {
             e = EntitySystem_1.EntitySystem.Get(e);
-            if (e) return e.GetComponent(211)
+            if (e) return e.GetComponent(212)
         }
     }
 }

@@ -19,7 +19,7 @@ const UE = require("ue"),
     ActivityNewPlayerSupportTaskItem_1 = require("./ActivityNewPlayerSupportTaskItem");
 class ActivityNewPlayerSupportSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.CNe = void 0, this.Kqf = void 0, this.dNe = !1, this.Ftl = "", this.A5f = "", this.qoh = void 0, this.dQf = void 0, this.mQf = void 0, this.fQf = void 0, this.Xqf = () => {
+        super(...arguments), this.CNe = void 0, this.Kqf = void 0, this.dNe = !1, this.Ftl = "", this.A5f = "", this.qoh = void 0, this.mQf = void 0, this.Xqf = () => {
             ActivityControllerHolder_1.ActivityControllerHolder.ActivityNewPlayerSupportController?.OpenTrialRoleView()
         }, this.I_1 = () => new ActivityNewPlayerSupportTaskItem_1.ActivityNewPlayerSupportTaskItem, this.Ymf = () => {
             this.Yqf()
@@ -28,16 +28,6 @@ class ActivityNewPlayerSupportSubView extends ActivitySubViewBase_1.ActivitySubV
         }, this.gQf = () => {
             UiManager_1.UiManager.OpenView("ActivityRegressMainView", {
                 SubView: 3,
-                OpenType: 1
-            })
-        }, this.CQf = () => {
-            UiManager_1.UiManager.OpenView("ActivityRegressMainView", {
-                SubView: 1,
-                OpenType: 1
-            })
-        }, this.pQf = () => {
-            UiManager_1.UiManager.OpenView("ActivityRegressMainView", {
-                SubView: 4,
                 OpenType: 1
             })
         }
@@ -68,7 +58,7 @@ class ActivityNewPlayerSupportSubView extends ActivitySubViewBase_1.ActivitySubV
         ]
     }
     async OnBeforeStartAsync() {
-        this.mQf = new ActivityNewPlayerSupportEntranceItem, this.mQf.SetEntranceFunc(this.gQf), await this.mQf.CreateThenShowByActorAsync(this.GetItem(6).GetOwner()), this.mQf.BindRedDot("RedDotNewPlayerSupportAdventure"), this.dQf = new ActivityNewPlayerSupportEntranceItem, this.dQf.SetEntranceFunc(this.CQf), await this.dQf.CreateThenShowByActorAsync(this.GetItem(7).GetOwner()), this.fQf = new ActivityNewPlayerSupportEntranceItem, this.fQf.SetEntranceFunc(this.pQf), await this.fQf.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())
+        this.mQf = new ActivityNewPlayerSupportEntranceItem, this.mQf.SetEntranceFunc(this.gQf), await this.mQf.CreateThenShowByActorAsync(this.GetItem(6).GetOwner()), this.mQf.BindRedDot("RedDotNewPlayerSupportAdventure")
     }
     OnStart() {
         this.Ftl = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime"), this.A5f = CommonParamById_1.configCommonParamById.GetStringConfig("NewPlayerSupportTrialRoleChosenDesc"), this.qoh = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(9), this.I_1), this.Kqf = this.GetText(1), this.dNe = 0 !== this.CNe.EndShowTime, this.Kqf.SetUIActive(this.dNe), this.GetText(0).SetText(this.CNe.GetTitle()), this.GetText(2).SetText(this.CNe.GetDesc()), RedDotController_1.RedDotController.BindRedDot("RedDotNewPlayerSupportTrialRoleEntrance", this.GetItem(12))
@@ -109,10 +99,10 @@ class ActivityNewPlayerSupportSubView extends ActivitySubViewBase_1.ActivitySubV
         var r = this.GetText(11),
             s = (r.SetUIActive(t), this.GetText(13)),
             n = (s.SetUIActive(!t), this.GetItem(14)),
-            a = this.GetItem(15);
+            o = this.GetItem(15);
         t ? (e = (t = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetRoleConfigByTrialRoleId(e.TrialRoleId)).FormationRoleCard, this.SetTextureByPath(e, i, void 0, () => {
             i.SetSizeFromTexture()
-        }), e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Name) ?? "", t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.A5f) ?? "", r.SetText(e + ` <color=#e6efff><size=-6>${t}</size></color>`), LguiUtil_1.LguiUtil.SetLocalTextNew(s, this.A5f), n.SetUIActive(!1), a.SetUIActive(!1)) : (r = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender(), n.SetUIActive(1 === r), a.SetUIActive(0 === r), LguiUtil_1.LguiUtil.SetLocalTextNew(s, "PrefabTextItem_436156489_Text"))
+        }), e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Name) ?? "", t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.A5f) ?? "", r.SetText(e + ` <color=#e6efff><size=-6>${t}</size></color>`), LguiUtil_1.LguiUtil.SetLocalTextNew(s, this.A5f), n.SetUIActive(!1), o.SetUIActive(!1)) : (r = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender(), n.SetUIActive(1 === r), o.SetUIActive(0 === r), LguiUtil_1.LguiUtil.SetLocalTextNew(s, "PrefabTextItem_436156489_Text"))
     }
     Yqf() {
         var t = this.CNe?.GetTaskDataList();

@@ -49,7 +49,7 @@ const UE = require("ue"),
     AUTO_COLLECT_TAG = 487076426;
 let PawnInteractNewComponent = class PawnInteractNewComponent extends PawnInteractBaseComponent_1.PawnInteractBaseComponent {
     constructor() {
-        super(...arguments), this.can = !0, this.man = !1, this.dan = "Npc", this.Can = void 0, this.gan = void 0, this.fan = void 0, this.van = void 0, this.vzi = void 0, this.Man = void 0, this.fie = void 0, this.Qsn = void 0, this.Ean = !1, this.San = !1, this.yan = !1, this.Ian = !1, this.vir = Vector_1.Vector.Create(), this.eOi = !1, this.H4r = void 0, this.Tan = void 0, this.rzr = void 0, this.Lan = void 0, this.Dan = !1, this.Ran = void 0, this.CanRestartAi = !0, this.$Ua = !1, this.Oc1 = void 0, this.f5p = !1, this.eOu = (t, i, e, s, n, r) => {
+        super(...arguments), this.can = !0, this.man = !1, this.dan = "Npc", this.Can = void 0, this.gan = void 0, this.fan = void 0, this.van = void 0, this.vzi = void 0, this.Man = void 0, this.fie = void 0, this.Qsn = void 0, this.Ean = !1, this.San = !1, this.yan = !1, this.Ian = !1, this.vir = Vector_1.Vector.Create(), this.eOi = !1, this.H4r = void 0, this.Tan = void 0, this.rzr = void 0, this.Lan = void 0, this.Dan = !1, this.Ran = void 0, this.CanRestartAi = !0, this.$Ua = !1, this.Oc1 = void 0, this.k$p = !1, this.eOu = (t, i, e, s, n, r) => {
             this.gan.SetOffsetOptionInteractRange(t, i, e, s, n, r)
         }, this.xie = (t, i) => {
             this.Uan()
@@ -74,7 +74,7 @@ let PawnInteractNewComponent = class PawnInteractNewComponent extends PawnIntera
             if (this.fie === Protocol_1.Aki.Protocol.kks.Proto_Npc) {
                 this.Nan = !0;
                 var t, i = this.vzi.IsTurnAround;
-                i ? this.Tan?.HasTag(1325052483) ? this.Wan() : (t = this.Entity.GetComponent(202), this.vzi.IsWaitTurnComplete || this.jan ? t.OnPlayerInteractStart(i, !0, this.Wan) ? this.Oan = TimerSystem_1.TimerSystem.Delay(this.Wan, MAX_WAIT_NPC_TURN_TIME) : this.Wan() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 42, "[ExecuteInteract]立即触发交互", ["EntityId", this.Entity.Id]), t.OnPlayerInteractStart(i, !1, void 0), this.Wan())) : this.Wan()
+                i ? this.Tan?.HasTag(1325052483) ? this.Wan() : (t = this.Entity.GetComponent(203), this.vzi.IsWaitTurnComplete || this.jan ? t.OnPlayerInteractStart(i, !0, this.Wan) ? this.Oan = TimerSystem_1.TimerSystem.Delay(this.Wan, MAX_WAIT_NPC_TURN_TIME) : this.Wan() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 42, "[ExecuteInteract]立即触发交互", ["EntityId", this.Entity.Id]), t.OnPlayerInteractStart(i, !1, void 0), this.Wan())) : this.Wan()
             }
         }, this.jan = !1, this.Kan = !1, this.Qan = () => {
             this.Kan && (this.Kan = !1, ModelManager_1.ModelManager.PlotModel.IsInInteraction) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TriggerPlotInteraction, this.GetInteractController())
@@ -92,7 +92,7 @@ let PawnInteractNewComponent = class PawnInteractNewComponent extends PawnIntera
                 let t = void 0;
                 t = -1 < i ? this.vzi.GetOptionByInstanceId(i) : this.vzi.GetInteractiveOption();
                 i = this.vzi.Options;
-                (t && this.Jan(t) || 1 === i.length && this.Jan(i[0]) || 1 !== i.length && this.C5p(t)) && ModelManager_1.ModelManager.PlotModel.IsInPlot && !ModelManager_1.ModelManager.PlotModel?.IsInHighLevelPlot() && (ControllerHolder_1.ControllerHolder.FlowController.BackgroundFlow("交互前打断当前D级剧情", !1), ControllerHolder_1.ControllerHolder.PlotController.CloseAllUi()), "Direct" === t?.DoIntactType ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "[执行交互]直接交互", ["EntityId", this.Entity.Id]), this.vzi.SecondConfirmHandle = TsInteractionUtils_1.TsInteractionUtils.HandleInteractionSecondConfirm(t, this.vzi, this.Iom)) : 1 !== i.length || i[0].TidContent ? (this.vzi.HandlePreInterativeLogic(), this.zan()) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "[执行交互]默认直接交互", ["EntityId", this.Entity.Id]), this.vzi.SecondConfirmHandle = TsInteractionUtils_1.TsInteractionUtils.HandleInteractionSecondConfirm(i[0], this.vzi, this.Iom))
+                (t && this.Jan(t) || 1 === i.length && this.Jan(i[0]) || 1 !== i.length && this.q$p(t)) && ModelManager_1.ModelManager.PlotModel.IsInPlot && !ModelManager_1.ModelManager.PlotModel?.IsInHighLevelPlot() && (ControllerHolder_1.ControllerHolder.FlowController.BackgroundFlow("交互前打断当前D级剧情", !1), ControllerHolder_1.ControllerHolder.PlotController.CloseAllUi()), "Direct" === t?.DoIntactType ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "[执行交互]直接交互", ["EntityId", this.Entity.Id]), this.vzi.SecondConfirmHandle = TsInteractionUtils_1.TsInteractionUtils.HandleInteractionSecondConfirm(t, this.vzi, this.Iom)) : 1 !== i.length || i[0].TidContent ? (this.vzi.HandlePreInterativeLogic(), this.zan()) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "[执行交互]默认直接交互", ["EntityId", this.Entity.Id]), this.vzi.SecondConfirmHandle = TsInteractionUtils_1.TsInteractionUtils.HandleInteractionSecondConfirm(i[0], this.vzi, this.Iom))
             }
             return !0
         }, this.Zan = () => {
@@ -129,14 +129,14 @@ let PawnInteractNewComponent = class PawnInteractNewComponent extends PawnIntera
         this.man = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "服务器设置是否可交互", ["CanInteraction", !t], ["CreatureId", this.fan?.GetCreatureDataId()], ["EntityId", this.Entity?.Id], ["PbDataId", this.fan?.GetPbDataId()], ["Reason", i]), ModelManager_1.ModelManager.InteractionModel ? this.ehn() : Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 36, "[SetServerLockInteract]InteractionModel不存在", ["EntityId", this.Entity.Id])
     }
     OnStart() {
-        this.gan = this.Entity.GetComponent(132), this.fan = this.Entity.GetComponent(0), this.rzr = this.Entity.GetComponent(134);
+        this.gan = this.Entity.GetComponent(133), this.fan = this.Entity.GetComponent(0), this.rzr = this.Entity.GetComponent(135);
         var t = this.fan?.GetPbEntityInitData(),
             i = (t && GravityUtils_1.GravityUtils.IsEntityGravityLimitGravity(t) && (this.Oc1 = GravityUtils_1.GravityUtils.GetGravityDirectByEntityData(t)), this.Can = this.Entity.GetComponent(1), this.Can.Owner.IsA(UE.BP_BaseNPC_C.StaticClass()) && (this.Lan = this.Can.Owner), this.Can.CreatureData);
         if (!i.GetPbEntityInitData()) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 7, "[PawnInteractComponent.OnStart] 交互组件初始化", ["CreatureGenID:", i.GetOwnerId()], ["PbDataId:", i.GetPbDataId()], ["InitInteractionRange:", this.InteractRange]), !1;
         this.fie = i.GetEntityType(), this.Qsn = i.GetEntityOnlineInteractType(), this.vzi = new PawnInteractController_1.PawnInteractController(this);
         let e = this.vzi.InteractRange,
             s = this.vzi.InteractExitRange;
-        return t && ((t = (0, IComponent_1.getComponent)(t.ComponentsData, "InteractComponent")) && t.InteractStyleType && (e = t.InteractStyleType.TriggerRange ?? this.vzi.InteractRange, s = t.InteractStyleType.TriggerRange ?? this.vzi.InteractExitRange), t) && void 0 !== t.NotInterruptPlotModeLevelD && (this.f5p = t.NotInterruptPlotModeLevelD), this.vzi.OnInteractActionEnd = this.Zan, this.vzi.OnInteractionUpdate = this.xan, this.gan.SetInteractRange(e, s, this.vzi.LocationOffset), this.vir.FromUeVector(this.Can.ActorForwardProxy), this.rhn(i), this.Uan(), this.tOu(), this.V3f(), this.Ore(), !0
+        return t && ((t = (0, IComponent_1.getComponent)(t.ComponentsData, "InteractComponent")) && t.InteractStyleType && (e = t.InteractStyleType.TriggerRange ?? this.vzi.InteractRange, s = t.InteractStyleType.TriggerRange ?? this.vzi.InteractExitRange), t) && void 0 !== t.NotInterruptPlotModeLevelD && (this.k$p = t.NotInterruptPlotModeLevelD), this.vzi.OnInteractActionEnd = this.Zan, this.vzi.OnInteractionUpdate = this.xan, this.gan.SetInteractRange(e, s, this.vzi.LocationOffset), this.vir.FromUeVector(this.Can.ActorForwardProxy), this.rhn(i), this.Uan(), this.tOu(), this.V3f(), this.Ore(), !0
     }
     rhn(t) {
         var i = t.GetPbModelConfig();
@@ -171,7 +171,7 @@ let PawnInteractNewComponent = class PawnInteractNewComponent extends PawnIntera
         return (this.Gan || this.qan || this.Nan) && (ModelManager_1.ModelManager.InteractionModel.IsInteractionTurning = !1, InputDistributeController_1.InputDistributeController.RefreshInputTag()), this.b6a(), ModelManager_1.ModelManager.InteractionModel.LockInteractionEntity === this.Entity.Id && (Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 36, "当交互锁定的实体销毁时，提前解锁", ["EntityId", this.Entity.Id]), ModelManager_1.ModelManager.InteractionModel.LockInteractionEntity = void 0), ModelManager_1.ModelManager.InteractionModel.InteractingEntity === this.Entity.Id && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 36, "当前实体交互中销毁", ["EntityId", this.Entity.Id]), ModelManager_1.ModelManager.InteractionModel.InteractingEntity = void 0), this.can = !0, this.kre(), this.CloseInteract("OnEnd"), this.vzi?.Dispose(), this.vzi = void 0, this.Man?.Dispose(), !(this.Man = void 0)
     }
     Uan() {
-        Global_1.Global.BaseCharacter && (this.H4r = Global_1.Global.BaseCharacter.CharacterActorComponent, this.van = this.H4r.Entity.GetComponent(31), this.B6a && (this.Gan = !1, this.Han()), this.Tan = this.van.Entity.GetComponent(220), this.Dan = this.H4r.CreatureData.GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetWorldOwner())
+        Global_1.Global.BaseCharacter && (this.H4r = Global_1.Global.BaseCharacter.CharacterActorComponent, this.van = this.H4r.Entity.GetComponent(31), this.B6a && (this.Gan = !1, this.Han()), this.Tan = this.van.Entity.GetComponent(221), this.Dan = this.H4r.CreatureData.GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetWorldOwner())
     }
     nhn() {
         return this.IsMatchRoleOption() ? this.ahn() ? this.hhn() ? this.lhn() ? (this.shn("[默认前置交互条件]自身被锁定"), !1) : this.IsInPlayerInteractiveRange() ? this.IsMatchRoleGravityDirect() ? this.HasLimitSitTag() ? this.IsOtherPlayerSummoned() ? (this.shn("[默认前置交互条件]其他玩家召唤物"), !1) : !((!this.Can || this.Can.HasMesh()) && (this.fie === Protocol_1.Aki.Protocol.kks.Proto_Npc || !this.San) && this._hn && (this.shn("[默认前置交互条件]NPC处于被控状态 " + this.ban), 1)) : (this.shn("[默认前置交互条件]含有不允许坐下Tag"), !1) : (this.shn("[默认前置交互条件]重力方向不匹配"), !1) : (this.shn("[默认前置交互条件]不在交互范围中"), !1) : (this.shn("[默认前置交互条件]自身状态异常"), !1) : (this.shn("[默认前置交互条件]角色状态异常"), !1) : (this.shn("[默认前置交互条件]角色类型判断"), !1)
@@ -180,22 +180,22 @@ let PawnInteractNewComponent = class PawnInteractNewComponent extends PawnIntera
         return !(!this.Tan || (this.Tan.HasTag(1008164187) ? (this.shn("[默认前置交互条件]角色状态异常_濒死"), 1) : this.Tan.HasTag(191377386) ? (this.shn("[默认前置交互条件]角色状态异常_溺水"), 1) : this.Tan.HasTag(1733479717) ? (this.shn("[默认前置交互条件]角色状态异常_大招"), 1) : this.Tan.HasTag(-1266260958) ? (this.shn("[默认前置交互条件]角色状态异常_退出载具中"), 1) : this.vzi.IsPlayerTurnAround && (!this.Tan.HasTag(-1898186757) && !this.Tan.HasTag(1325052483) || this.Tan.HasTag(-1371021686) && !this.Tan.HasTag(-1800191060)) ? (this.shn("[默认前置交互条件]角色状态异常_转身"), 1) : this.Tan.HasTag(2099884761) ? (this.shn("[默认前置交互条件]角色状态异常_禁止交互"), 1) : this.Tan.HasTag(-1462942050) && (this.shn("[默认前置交互条件]角色状态异常_幻象变身中"), 1)))
     }
     hhn() {
-        var t = this.Entity.GetComponent(146);
+        var t = this.Entity.GetComponent(147);
         if (t?.Valid) return t.IsInteractState;
         if (this.fie === Protocol_1.Aki.Protocol.kks.Proto_Animal || this.fie === Protocol_1.Aki.Protocol.kks.Proto_Monster) {
-            t = this.Entity.GetComponent(220);
+            t = this.Entity.GetComponent(221);
             if (t?.Valid && t.HasTag(1008164187)) return !1
         } else if (this.fie === Protocol_1.Aki.Protocol.kks.Proto_Npc) {
-            t = this.Entity.GetComponent(202)?.GetCurrentState();
+            t = this.Entity.GetComponent(203)?.GetCurrentState();
             if (0 === t || 9 === t) return !1
         } else if (this.fie === Protocol_1.Aki.Protocol.kks.HI_) {
-            t = this.Entity.GetComponent(220);
+            t = this.Entity.GetComponent(221);
             if (t?.Valid && t.HasTag(786205849)) return !1
         }
         return !0
     }
     lhn() {
-        var t = this.Entity.GetComponent(143);
+        var t = this.Entity.GetComponent(144);
         return !!t?.Valid && t.IsLocked
     }
     chn() {
@@ -254,7 +254,7 @@ let PawnInteractNewComponent = class PawnInteractNewComponent extends PawnIntera
     }
     mrC(t) {
         var i, e = this.vzi.IsWaitMontageFinish,
-            s = this.Entity.GetComponent(202);
+            s = this.Entity.GetComponent(203);
         return "InterruptAtLoopEnd" === e && this.grC(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 42, "[ExecuteInteract] 等待播完当前Loop片段后执行交互行为", ["EntityId", this.Entity.Id]), i = this.Entity.GetComponent(49)?.MainAnimInstance, this.crC = i?.GetCurrentActiveMontage(), !(s.StopPerformMontage(2, {
             Method: 4
         }, void 0, void 0) < 0 || (this._rC = !0, this.urC = t, 0))) : !("InterruptAtEnd" !== e || !this.grC(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 42, "[ExecuteInteract] 等待播完当前End片段后执行交互行为", ["EntityId", this.Entity.Id]), s.StopPerformMontage(2, {
@@ -282,11 +282,11 @@ let PawnInteractNewComponent = class PawnInteractNewComponent extends PawnIntera
             e = (i.SetInteractTarget(this.Entity.Id), this.fan.GetCreatureDataId());
         i.SetInterctCreatureDataId(e), ModelManager_1.ModelManager.ShopModel.InteractTarget = this.Entity.Id;
         const s = this.H4r.Entity;
-        e = s.GetComponent(220);
+        e = s.GetComponent(221);
         if (this.vzi.IsPlayerTurnAround && e?.HasTag(-1898186757)) {
             this.H4r.ClearInput(), i.IsInteractionTurning = !0, InputDistributeController_1.InputDistributeController.RefreshInputTag(), this.Gan = !0;
             const s = this.H4r.Entity;
-            e = s.GetComponent(190), i = (e && (e.MontageManager.StopMontage({
+            e = s.GetComponent(191), i = (e && (e.MontageManager.StopMontage({
                 Method: 0,
                 BlendOutTime: 0
             }), e.MainAnimInstance.Montage_Stop(0), e.ConsumeRootMotion()), EventSystem_1.EventSystem.EmitWithTarget(s, EventDefine_1.EEventName.OnBeforeCharActionWithTarget, 1), this.b6a(), s.GetComponent(50));
@@ -328,8 +328,8 @@ let PawnInteractNewComponent = class PawnInteractNewComponent extends PawnIntera
         t = t.Type;
         return !(!t || !t.Flow)
     }
-    C5p(i) {
-        if (this.f5p && i) {
+    q$p(i) {
+        if (this.k$p && i) {
             let t = this.Jan(i);
             i = i.Type;
             if (i && 0 < i.Actions.length)
@@ -359,7 +359,7 @@ let PawnInteractNewComponent = class PawnInteractNewComponent extends PawnIntera
         TsInteractionUtils_1.TsInteractionUtils.HandleInteractionOptionNew(t, this.vzi)
     }
     ehn() {
-        this.CanInteraction && (this.fie !== Protocol_1.Aki.Protocol.kks.Proto_Npc || !this.GetInteractController()?.IsTurnRecoveryImmediately && this.yan || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "交互结束立即转回", ["EntityId", this.Entity.Id]), this.Entity.GetComponent(202)?.OnPlayerInteractEnd()), ModelManager_1.ModelManager.InteractionModel.InteractingEntity === this.Entity.Id) && (ModelManager_1.ModelManager.InteractionModel.InteractingEntity = void 0)
+        this.CanInteraction && (this.fie !== Protocol_1.Aki.Protocol.kks.Proto_Npc || !this.GetInteractController()?.IsTurnRecoveryImmediately && this.yan || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "交互结束立即转回", ["EntityId", this.Entity.Id]), this.Entity.GetComponent(203)?.OnPlayerInteractEnd()), ModelManager_1.ModelManager.InteractionModel.InteractingEntity === this.Entity.Id) && (ModelManager_1.ModelManager.InteractionModel.InteractingEntity = void 0)
     }
     fhn() {
         if (!this.Ean) return !1;
@@ -404,7 +404,7 @@ let PawnInteractNewComponent = class PawnInteractNewComponent extends PawnIntera
                             if (this.H3f() || t || this.gan.InAnyOptionWithOffsetRange) {
                                 if (!this.nhn() && !t) return void(!this.Ian && this.yan && (this.Ian = !0, this.wan("不满足默认前置交互条件")));
                                 this.yan && !this.Ian || (this.yan = !0, this.San = !1, this.Ean = this.mhn(), ModelManager_1.ModelManager.LevelGeneralModel.InteractionDebug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 7, "[PawnInteractComponent.UpdateInteractComponent] 交互组件更新：初次进入交互范围", ["IsInteractable:", this.Ean], ["InteractionRange:", this.InteractRange]), this.fhn()), this.Ian = !1, this.yan && (this.Ean = this.mhn(), this.phn(t), !this.Ean) && this.thn && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterOrExitExecutionRange, !1, this.Entity.Id, void 0), this.ihn = !1, this.thn = !1), this.Ean && (this.ohn = !0)
-                            } else this.ohn = !0, this.yan && (this.yan = !1, this.wan("离开交互范围"), this.fie === Protocol_1.Aki.Protocol.kks.Proto_Npc) && this.CanInteraction && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "退出交互范围转身", ["EntityId", this.Entity.Id]), this.Entity.GetComponent(202)?.OnPlayerInteractEnd()), this.Zan();
+                            } else this.ohn = !0, this.yan && (this.yan = !1, this.wan("离开交互范围"), this.fie === Protocol_1.Aki.Protocol.kks.Proto_Npc) && this.CanInteraction && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "退出交互范围转身", ["EntityId", this.Entity.Id]), this.Entity.GetComponent(203)?.OnPlayerInteractEnd()), this.Zan();
                             this.Pan && !this.H3f() && (this.Pan = !1)
                         }
         else this.shn("当前没有可交互的内容");
@@ -514,5 +514,5 @@ let PawnInteractNewComponent = class PawnInteractNewComponent extends PawnIntera
         this.vzi?.InitInteractPerceptionWithOffset(this.N3f)
     }
 };
-PawnInteractNewComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(212)], PawnInteractNewComponent), exports.PawnInteractNewComponent = PawnInteractNewComponent;
+PawnInteractNewComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(213)], PawnInteractNewComponent), exports.PawnInteractNewComponent = PawnInteractNewComponent;
 //# sourceMappingURL=PawnInteractNewComponent.js.map

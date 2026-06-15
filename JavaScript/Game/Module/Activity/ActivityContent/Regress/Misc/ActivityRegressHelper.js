@@ -73,12 +73,12 @@ class ActivityRegressHelper {
         i.event_id = e, i.i_activity_id = o.Id, i.i_activity_type = o.Type, i.i_time_left = o.GetActivityOpenTimeLeft(), i.i_type = r, i.i_quest_id = t, i.i_grade_id = ModelManager_1.ModelManager.ActivityRegressModel.Grade, LogReportController_1.LogReportController.LogReport(i)
     }
     static ReportRecallLog1023New(e) {
-        ActivityRegressHelper.IVp("1023", e)
+        ActivityRegressHelper.qjp("1023", e)
     }
     static ReportRecallLog1024New(e, r = 0, t = 0) {
-        ActivityRegressHelper.IVp("1024", e, r, t)
+        ActivityRegressHelper.qjp("1024", e, r, t)
     }
-    static IVp(e, r, t = 0, o = 0) {
+    static qjp(e, r, t = 0, o = 0) {
         var i = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData,
             a = new LogReportDefine_1.ActivityRecallLogData;
         a.event_id = e, a.i_activity_id = i.Id, a.i_activity_type = i.Type, a.i_time_left = i.GetActivityOpenTimeLeft(), a.i_type = r, a.i_quest_id = t, a.i_grade_id = ModelManager_1.ModelManager.ActivityRegressModel.Grade, a.i_id = o, LogReportController_1.LogReportController.LogReport(a)

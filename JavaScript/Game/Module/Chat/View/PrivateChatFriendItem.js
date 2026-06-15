@@ -50,9 +50,9 @@ class ChatRoomItem extends GridProxyAbstract_1.GridProxyAbstract {
             this.Eyt = 1, this.fye = this.pSt.PlayerId, this.RefreshIsOnline(t)
         } else t instanceof TeamChatRoom_1.TeamChatRoom ? (this.pSt = void 0, this.Eyt = 2, this.fye = ModelManager_1.ModelManager.PlayerInfoModel.GetId()) : t instanceof WorldTeamChatRoom_1.WorldChatRoom && (this.pSt = void 0, this.Eyt = 3, this.fye = ModelManager_1.ModelManager.PlayerInfoModel.GetId());
         s = t.GetIsShowRedDot();
-        this.GetItem(2)?.SetUIActive(s), this.RefreshPlayerTexture(), this.K7e(), this.RefreshMuteItem(), this.Or0(), this.sPa(), i ? this.SetToggleState(1) : this.SetToggleState(0)
+        this.GetItem(2)?.SetUIActive(s), this.RefreshPlayerTexture(), this.K7e(), this.RefreshMuteItem(), this.wA0(), this.sPa(), i ? this.SetToggleState(1) : this.SetToggleState(0)
     }
-    Or0() {
+    wA0() {
         var t;
         ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (t = void 0 !== this.pSt && "" !== this.pSt?.GetSdkUserId(), this.GetTexture(8)?.SetUIActive(t), t = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyLogoTexturePath("40"), this.SetTextureByPath(t, this.GetTexture(8))) : this.GetTexture(8)?.SetUIActive(!1)
     }

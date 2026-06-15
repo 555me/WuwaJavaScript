@@ -20,7 +20,7 @@ class QtaPromptPlayer {
         this.nx = void 0, this.JmC = void 0, this.JOC = void 0, this.Lod = -1, this.Rod = void 0, this.ZOC = void 0, this.Pod = void 0, this.SIl = !1, this.yIl = [], this.eGC = 0, this.tGC = [], this.iGC = 0
     }
     SetQtaContext(t) {
-        (this.nx = t).ExtraParams?.EntityHandle && (this.JmC = t.ExtraParams.EntityHandle.Entity?.GetComponent(241))
+        (this.nx = t).ExtraParams?.EntityHandle && (this.JmC = t.ExtraParams.EntityHandle.Entity?.GetComponent(242))
     }
     StartUiEffect(e) {
         if (1 === Info_1.Info.OperationType) {

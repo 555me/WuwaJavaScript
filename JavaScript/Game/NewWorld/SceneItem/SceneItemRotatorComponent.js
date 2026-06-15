@@ -64,13 +64,13 @@ let SceneItemRotatorComponent = SceneItemRotatorComponent_1 = class SceneItemRot
         return !0
     }
     OnStart() {
-        if (this.Hte = this.Entity.GetComponent(217), !this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 实体缺少SceneItemActorComponent", ["PbDataId", this.EIe?.GetPbDataId()]), !1;
+        if (this.Hte = this.Entity.GetComponent(218), !this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 实体缺少SceneItemActorComponent", ["PbDataId", this.EIe?.GetPbDataId()]), !1;
         if (!this.Hte.Owner) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 实体的SceneItemActorComponent.Owner不可用", ["PbDataId", this.EIe?.GetPbDataId()]), !1;
         if (this.Entity.GameBudgetConfig.GroupName.op_Equality(FNameUtil_1.FNameUtil.GetDynamicFName("MoveSceneItemEntity")) && (this.H7u = !0), this.wMn = this.Hte.Owner.GetComponentByClass(UE.KuroSceneItemMoveComponent.StaticClass()), !this.wMn?.IsValid()) {
             if (this.wMn = this.Hte.Owner.AddComponentByClass(UE.KuroSceneItemMoveComponent.StaticClass(), !1, new UE.Transform, !1), !this.wMn?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 实体Actor缺少KuroSceneItemMoveComponent，且动态创建失败", ["PbDataId", this.EIe?.GetPbDataId()]), !1;
             this.wMn.Kuro_SetGravityDirect(this.Hte.ActorGravityDirectProxy.ToUeVectorOld()), this.wMn.SetTickingMoveEnable(!1), this.H7u && this.wMn.SetKuroOnlyTickOutside(!0)
         }
-        return this.mBe = this.Entity.GetComponent(146), this.mBe ? (this.Lie = this.Entity.GetComponent(211), this.Lie ? (this.B4u = this.Entity.GetComponent(331), !!this.B4u || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 实体缺少UeSceneItemMoveTickManagerComponent", ["PbDataId", this.EIe?.GetPbDataId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 实体缺少LevelTagComponent", ["PbDataId", this.EIe?.GetPbDataId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 实体缺少SceneItemStateComponent", ["PbDataId", this.EIe?.GetPbDataId()]), !1)
+        return this.mBe = this.Entity.GetComponent(147), this.mBe ? (this.Lie = this.Entity.GetComponent(212), this.Lie ? (this.B4u = this.Entity.GetComponent(333), !!this.B4u || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 实体缺少UeSceneItemMoveTickManagerComponent", ["PbDataId", this.EIe?.GetPbDataId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 实体缺少LevelTagComponent", ["PbDataId", this.EIe?.GetPbDataId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 实体缺少SceneItemStateComponent", ["PbDataId", this.EIe?.GetPbDataId()]), !1)
     }
     OnActivate() {
         return this.NMn = !1, this.OMn = !1, this.kMn = !1, this.KMn(), this.QMn(), !this.kMn && this.NMn && this.OMn && this.HMn(), !0
@@ -153,5 +153,5 @@ let SceneItemRotatorComponent = SceneItemRotatorComponent_1 = class SceneItemRot
         }
     }
 };
-SceneItemRotatorComponent = SceneItemRotatorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(180)], SceneItemRotatorComponent), exports.SceneItemRotatorComponent = SceneItemRotatorComponent;
+SceneItemRotatorComponent = SceneItemRotatorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(181)], SceneItemRotatorComponent), exports.SceneItemRotatorComponent = SceneItemRotatorComponent;
 //# sourceMappingURL=SceneItemRotatorComponent.js.map

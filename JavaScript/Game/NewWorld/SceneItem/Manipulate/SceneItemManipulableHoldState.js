@@ -31,9 +31,9 @@ class SceneItemManipulableHoldState extends SceneItemManipulableBaseState_1.Scen
         this.EnterCallback = t
     }
     OnEnter() {
-        this.StartCameraShake(this.pYi), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddSubCameraTag, this.Znr), this.Csr = this.Znr, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddExtraHoldingTags, this.rsr), this.SceneItem.ActorComp.PhysicsMode = 2, this.SceneItem.ActorComp.GetPrimitiveComponent().SetPhysicsLinearVelocity(Vector_1.Vector.ZeroVector), this._sr.Add(this.SceneItem.ActorComp.Owner), this._sr.Add(Global_1.Global.BaseCharacter.CharacterActorComponent.Owner), this.EnterCallback && this.EnterCallback(), FNameUtil_1.FNameUtil.IsNothing(this.SceneItem.ManipulateBaseConfig.保持状态碰撞预设) || this.SceneItem.ActorComp.GetPrimitiveComponent().SetCollisionProfileName(this.SceneItem.ManipulateBaseConfig.保持状态碰撞预设), this.SceneItem.Config?.HoldCfg?.TrackTarget && this.gsr(), this.SceneItem.IsProjectileAimMode && this.Qnr();
-        var t = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(220),
-            e = (t.AddTag(-1011082332), this.SceneItem.ManipulateBaseConfig?.抛物瞄准模式开关 || t.AddTag(510134989), this.SceneItem.Entity.GetComponent(151));
+        this.StartCameraShake(this.pYi), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddSubCameraTag, this.Znr), this.Csr = this.Znr, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddExtraHoldingTags, this.rsr), this.SceneItem?.IsHoldingUsePhysics ? this.SceneItem.ActorComp.PhysicsMode = 2 : this.SceneItem.ActorComp.PhysicsMode = 0, this.SceneItem.ActorComp.GetPrimitiveComponent().SetPhysicsLinearVelocity(Vector_1.Vector.ZeroVector), this._sr.Add(this.SceneItem.ActorComp.Owner), this._sr.Add(Global_1.Global.BaseCharacter.CharacterActorComponent.Owner), this.EnterCallback && this.EnterCallback(), FNameUtil_1.FNameUtil.IsNothing(this.SceneItem.ManipulateBaseConfig.保持状态碰撞预设) || this.SceneItem.ActorComp.GetPrimitiveComponent().SetCollisionProfileName(this.SceneItem.ManipulateBaseConfig.保持状态碰撞预设), this.SceneItem.Config?.HoldCfg?.TrackTarget && this.gsr(), this.SceneItem.IsProjectileAimMode && this.Qnr();
+        var t = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(221),
+            e = (t.AddTag(-1011082332), this.SceneItem.ManipulateBaseConfig?.抛物瞄准模式开关 || t.AddTag(510134989), this.SceneItem.Entity.GetComponent(152));
         e?.Valid ? t.AddTag(882475449) : t.AddTag(1892366727)
     }
     OnTick(t) {
@@ -43,12 +43,15 @@ class SceneItemManipulableHoldState extends SceneItemManipulableBaseState_1.Scen
     }
     OnExit() {
         this.StopCameraShake(), void 0 !== this.Csr && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemoveSubCameraTag, this.Csr), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemoveExtraHoldingTags, this.rsr), this._sr.Empty(), this.SceneItem.Config?.HoldCfg?.TrackTarget && this.vsr(), this.Msr();
-        var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(220);
-        t?.RemoveTag(-1011082332), t?.RemoveTag(510134989), t?.RemoveTag(-624589333), t?.RemoveTag(-1070569477), this.SceneItem?.LastHoldingLocation.DeepCopy(this.SceneItem.ActorComp.ActorLocationProxy)
+        var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(221);
+        t?.RemoveTag(-1011082332), t?.RemoveTag(510134989), t?.RemoveTag(-624589333), t?.RemoveTag(-1070569477), this.SceneItem?.LastHoldingLocation.DeepCopy(this.SceneItem.ActorComp.ActorLocationProxy), this.SceneItem.IsEnableTargetLocationCalculation && this.SceneItem.ActorComp.Owner.K2_DetachFromActor(1, 1, 1)
     }
     UpdateTargetLocationAndRotation() {
-        var t = this.osr();
-        return this.SceneItem.MovementTargetLocation = t.Loc, this.SceneItem.MovementTargetRotation = t.Rot, t
+        var t;
+        return this.SceneItem.IsEnableTargetLocationCalculation ? (t = this.osr(), this.SceneItem.MovementTargetLocation = t.Loc, this.SceneItem.MovementTargetRotation = t.Rot, t) : {
+            Loc: this.SceneItem.MovementTargetLocation ?? this.SceneItem.ActorComp.ActorLocation,
+            Rot: this.SceneItem.MovementTargetRotation ?? this.SceneItem.ActorComp.ActorRotation
+        }
     }
     osr() {
         var t = this.SceneItem.ManipulateBaseConfig,
@@ -58,7 +61,7 @@ class SceneItemManipulableHoldState extends SceneItemManipulableBaseState_1.Scen
         i.Z += Math.sin(this.Timer * Math.PI * t.摆动频率) * t.摆动范围;
         let s = UE.KismetMathLibrary.ComposeRotators(this.SceneItem.ConfigHoldRotator, e.Rotator());
         var e = new UE.Rotator(0, this.Timer * t.角速度, 0),
-            t = (s = UE.KismetMathLibrary.ComposeRotators(e, s), this.SceneItem.Entity.GetComponent(151));
+            t = (s = UE.KismetMathLibrary.ComposeRotators(e, s), this.SceneItem.Entity.GetComponent(152));
         return t?.Valid && (e = new UE.Rotator(0, -t.Rotation, 0), s = UE.KismetMathLibrary.ComposeRotators(e, s)), {
             Loc: i,
             Rot: s
@@ -93,7 +96,7 @@ class SceneItemManipulableHoldState extends SceneItemManipulableBaseState_1.Scen
             var t = this.SceneItem.ManipulateBaseConfig,
                 e = this.SceneItem.ActorComp.ActorLocation,
                 s = Vector_1.Vector.Create(0, 0, 0),
-                h = CameraController_1.CameraController.CameraRotator,
+                h = CameraController_1.CameraController.MainModel.CameraRotator,
                 r = Rotator_1.Rotator.Create(t.抛物瞄准模式仰角, 0, 0),
                 a = Rotator_1.Rotator.Create(),
                 r = (MathUtils_1.MathUtils.ComposeRotator(r, h, a), a.Vector(s), s.Normalize(), s.MultiplyEqual(t.抛物瞄准模式初速度), UE.NewArray(UE.BuiltinByte)),
@@ -114,7 +117,7 @@ class SceneItemManipulableHoldState extends SceneItemManipulableBaseState_1.Scen
                 do {
                     var _ = this.asr.Actor;
                     let t = void 0;
-                    _ = (t = (UE.KuroStaticLibrary.IsImplementInterface(_.GetClass(), UE.BPI_CreatureInterface_C.StaticClass()) ? ActorUtils_1.ActorUtils : ModelManager_1.ModelManager.SceneInteractionModel).GetEntityByActor(_))?.Entity?.GetComponent(231);
+                    _ = (t = (UE.KuroStaticLibrary.IsImplementInterface(_.GetClass(), UE.BPI_CreatureInterface_C.StaticClass()) ? ActorUtils_1.ActorUtils : ModelManager_1.ModelManager.SceneInteractionModel).GetEntityByActor(_))?.Entity?.GetComponent(232);
                     if (_) {
                         var c = _.GetPortalModel();
                         let t = _.GetCreatureDataId(),

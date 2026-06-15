@@ -150,6 +150,9 @@ class BaseMap extends UiPanelBase_1.UiPanelBase {
     FindNearbyMarkItems(t, e, i) {
         return this.CAi.FindNearbyMarkItems(t, e, i)
     }
+    FindNearbyMarkItemsByPosition(t, e, i) {
+        return this.CAi.FindNearbyMarkItemsByPosition(t, e, i)
+    }
     GetTrackMenuMarkList() {
         return this.CAi.GetTrackMenuMarkList()
     }
@@ -235,10 +238,10 @@ class BaseMap extends UiPanelBase_1.UiPanelBase {
         e.SetUIActive(!0), e.GetOwner().GetComponentByClass(UE.UI2DLineRaw.StaticClass()).SetPoints(t)
     }
     SetMarkUnFocal(t, e) {
-        this.CAi.RefreshMarkHierarchyIndexBySelect(t, e, !1)
+        this.CAi.RefreshMarkRenderOrderBySelect(t, e, !1)
     }
     SetMarkFocal(t, e) {
-        this.CAi.RefreshMarkHierarchyIndexBySelect(t, e, !0)
+        this.CAi.RefreshMarkRenderOrderBySelect(t, e, !0)
     }
 }(exports.BaseMap = BaseMap).MapMaterialVersion = 2;
 //# sourceMappingURL=Map.js.map

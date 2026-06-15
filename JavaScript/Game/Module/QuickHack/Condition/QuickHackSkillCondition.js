@@ -41,7 +41,7 @@ class QuickHackSkillCheckAnySceneItemCanHack {
             var a = e.GetConfig().Id;
             for (const i of r)
                 if (i.Valid) {
-                    var t = i.Entity.GetComponent(366);
+                    var t = i.Entity.GetComponent(370);
                     if (t && t.CheckCanHack(a)) return !0
                 }
         }

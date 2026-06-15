@@ -6,6 +6,9 @@ const NewTowerBossBuffById_1 = require("../../../../../Core/Define/ConfigQuery/N
     NewTowerBuffById_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerBuffById"),
     NewTowerLevelByCycleId_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerLevelByCycleId"),
     NewTowerLevelById_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerLevelById"),
+    NewTowerMedalById_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerMedalById"),
+    NewTowerMedalByGroupId_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerMedalByGroupId"),
+    NewTowerMedalBySeasonId_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerMedalBySeasonId"),
     NewTowerParamByCycleId_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerParamByCycleId"),
     NewTowerRoleAll_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerRoleAll"),
     NewTowerRoleById_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerRoleById"),
@@ -13,6 +16,7 @@ const NewTowerBossBuffById_1 = require("../../../../../Core/Define/ConfigQuery/N
     NewTowerScoreLevelByLevel_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerScoreLevelByLevel"),
     NewTowerScoreRewardById_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerScoreRewardById"),
     NewTowerScoreRewardByLevelId_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerScoreRewardByLevelId"),
+    NewTowerSeasonAll_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerSeasonAll"),
     NewTowerSeasonAwardById_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerSeasonAwardById"),
     NewTowerSeasonById_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerSeasonById"),
     NewTowerSeasonSAwardById_1 = require("../../../../../Core/Define/ConfigQuery/NewTowerSeasonSAwardById"),
@@ -65,6 +69,9 @@ class WheelTowerConfig extends ConfigBase_1.ConfigBase {
     GetSeasonConfig(e) {
         return NewTowerSeasonById_1.configNewTowerSeasonById.GetConfig(e)
     }
+    GetAllSeasonConfigs() {
+        return NewTowerSeasonAll_1.configNewTowerSeasonAll.GetConfigList()
+    }
     GetSeasonTaskRewardConfig(e) {
         return NewTowerSeasonAwardById_1.configNewTowerSeasonAwardById.GetConfig(e)
     }
@@ -82,6 +89,15 @@ class WheelTowerConfig extends ConfigBase_1.ConfigBase {
     }
     GetScoreLevelConfigById(e) {
         return NewTowerScoreLevelById_1.configNewTowerScoreLevelById.GetConfig(e)
+    }
+    GetMedalConfigById(e) {
+        return NewTowerMedalById_1.configNewTowerMedalById.GetConfig(e)
+    }
+    GetMedalConfigListByGroupId(e) {
+        return NewTowerMedalByGroupId_1.configNewTowerMedalByGroupId.GetConfigList(e)
+    }
+    GetMedalConfigListBySeasonId(e) {
+        return NewTowerMedalBySeasonId_1.configNewTowerMedalBySeasonId.GetConfigList(e)
     }
 }
 exports.WheelTowerConfig = WheelTowerConfig;

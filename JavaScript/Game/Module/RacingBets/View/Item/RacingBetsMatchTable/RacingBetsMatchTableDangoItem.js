@@ -7,8 +7,8 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../../Util/Grid/GridProxyAbstract");
 class RacingBetsMatchTableDangoItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this._qp = !1, this.nJa = (t, e) => {
-            this._qp && "Loop" === e && this.RootActor.PlayLevelSequenceByKey("Loop")
+        super(...arguments), this.e4p = !1, this.nJa = (t, e) => {
+            this.e4p && "Loop" === e && this.RootActor.PlayLevelSequenceByKey("Loop")
         }
     }
     OnRegisterComponent() {
@@ -24,7 +24,7 @@ class RacingBetsMatchTableDangoItem extends GridProxyAbstract_1.GridProxyAbstrac
     Refresh(e, t, r) {
         var s = 0 === e.DangoId;
         if (this.GetItem(1)?.SetUIActive(s), this.GetTexture(0)?.SetUIActive(!s), !s) {
-            this._qp = e.IsNeedPlayLevelSequence;
+            this.e4p = e.IsNeedPlayLevelSequence;
             var i = ConfigManager_1.ConfigManager.DangoConfig.GetDangoById(e.DangoId);
             let t = "";
             var o = this.GetTexture(0);

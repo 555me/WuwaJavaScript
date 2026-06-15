@@ -28,8 +28,8 @@ const UE = require("ue"),
     PROTAGONIST_ICON_MALE = "/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_4_a_UI.T_IconRoleHead256_4_a_UI";
 class ChatPopView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.krp = void 0, this.qrp = [], this.Grp = [], this.Orp = 0, this.sye = !1, this.Frp = !1, this.Nrp = void 0, this.Vrp = 0, this.Hrp = void 0, this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, this.Kjg = 0, this.ICp = void 0, this.fKp = void 0, this.SJd = () => {
-            this.Frp && (this.jrp(), this.eoo())
+        super(...arguments), this.Grp = void 0, this.Orp = [], this.Frp = [], this.Nrp = 0, this.sye = !1, this.Vrp = !1, this.Hrp = void 0, this.jrp = 0, this.$rp = void 0, this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, this.Kjg = 0, this.r0p = void 0, this._r0 = void 0, this.SJd = () => {
+            this.Vrp && (this.Wrp(), this.eoo())
         }, this.X7C = () => new ChatItemGrid
     }
     OnRegisterComponent() {
@@ -40,21 +40,21 @@ class ChatPopView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnStart() {
-        this.krp = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.X7C);
+        this.Grp = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2), this.X7C);
         var i = this.OpenParam;
-        i && (void 0 !== i.ParentViewId && UiManager_1.UiManager.GetView(i.ParentViewId)?.AddChild(this), i.FlowId && this.LoadFlowData(i.FlowId), this.Nrp = i.OnAllShownCallback, this.Vrp = i.Condition ?? 0, 0 < this.Vrp ? this.$rp() : this.eoo())
+        i && (void 0 !== i.ParentViewId && UiManager_1.UiManager.GetView(i.ParentViewId)?.AddChild(this), i.FlowId && this.LoadFlowData(i.FlowId), this.Hrp = i.OnAllShownCallback, this.jrp = i.Condition ?? 0, 0 < this.jrp ? this.Krp() : this.eoo())
     }
-    $rp() {
-        this.Frp = !0, this.Hrp = new LevelConditionRegistry_1.ConditionPassCallback(this.SJd), LevelConditionRegistry_1.LevelConditionRegistry.RegisterConditionGroup(this.Vrp, this.Hrp) || (this.Frp = !1, this.Hrp = void 0, this.eoo())
+    Krp() {
+        this.Vrp = !0, this.$rp = new LevelConditionRegistry_1.ConditionPassCallback(this.SJd), LevelConditionRegistry_1.LevelConditionRegistry.RegisterConditionGroup(this.jrp, this.$rp) || (this.Vrp = !1, this.$rp = void 0, this.eoo())
     }
-    jrp() {
-        this.Frp && (this.Frp = !1, this.Hrp) && (LevelConditionRegistry_1.LevelConditionRegistry.UnRegisterConditionGroup(this.Vrp, this.Hrp), this.Hrp = void 0)
+    Wrp() {
+        this.Vrp && (this.Vrp = !1, this.$rp) && (LevelConditionRegistry_1.LevelConditionRegistry.UnRegisterConditionGroup(this.jrp, this.$rp), this.$rp = void 0)
     }
     eoo() {
         this.sye || (this.sye = !0, this.ShowNextTalk())
     }
     LoadFlowData(i) {
-        this.qrp.length = 0, this.Grp.length = 0, this.Orp = 0;
+        this.Orp.length = 0, this.Frp.length = 0, this.Nrp = 0;
         i = ConfigManager_1.ConfigManager.FlowConfig.GetFlowStateActions(i[0], Number(i[1]), Number(i[2]));
         if (i)
             for (const o of i)
@@ -64,7 +64,7 @@ class ChatPopView extends UiViewBase_1.UiViewBase {
                             t = e ? PublicUtil_1.PublicUtil.GetConfigTextByTable(0, e.Id) ?? "" : "",
                             e = r.WhoId === PlotDefine_1.PLOT_SELF_SPEAKER_ID ? 1 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender() ? PROTAGONIST_ICON_MALE : PROTAGONIST_ICON_FEMALE : e?.HeadIconAsset ?? "",
                             s = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(r.TidTalk ?? "") ?? "";
-                        StringUtils_1.StringUtils.IsEmpty(s) || this.qrp.push({
+                        StringUtils_1.StringUtils.IsEmpty(s) || this.Orp.push({
                             Icon: e,
                             Name: t,
                             Message: s,
@@ -74,23 +74,23 @@ class ChatPopView extends UiViewBase_1.UiViewBase {
                     }
     }
     ShowNextTalk() {
-        if (this.Orp >= this.qrp.length) return !1;
-        for (const e of this.Grp) e.IsCompleted = !0;
-        var i = this.qrp[this.Orp];
-        return i.IsCompleted = !1, this.Grp.push(i), this.Grp.length > MAX_CHAT_ITEM_COUNT && this.Grp.splice(0, this.Grp.length - MAX_CHAT_ITEM_COUNT), this.zmp(), this.Orp++, this.krp.RefreshByData(this.Grp, () => {
+        if (this.Nrp >= this.Orp.length) return !1;
+        for (const e of this.Frp) e.IsCompleted = !0;
+        var i = this.Orp[this.Nrp];
+        return i.IsCompleted = !1, this.Frp.push(i), this.Frp.length > MAX_CHAT_ITEM_COUNT && this.Frp.splice(0, this.Frp.length - MAX_CHAT_ITEM_COUNT), this.afp(), this.Nrp++, this.Grp.RefreshByData(this.Frp, () => {
             this.fze()
-        }), this.Wrp(i), !0
+        }), this.Qrp(i), !0
     }
-    zmp() {
-        var e = this.Grp.length - 1;
-        for (let i = 0; i < this.Grp.length; i++) {
-            var t = this.Grp[i],
+    afp() {
+        var e = this.Frp.length - 1;
+        for (let i = 0; i < this.Frp.length; i++) {
+            var t = this.Frp[i],
                 s = e - i;
             0 == s ? (t.DisplayMode = 0, t.IsCompleted = !1) : (t.DisplayMode = 1 == s ? 1 : 2, t.IsCompleted = !0)
         }
     }
-    Wrp(i) {
-        this.Krp();
+    Qrp(i) {
+        this.Xrp();
         i = i.TidTalk;
         if (i) {
             var e = PlotAudioById_1.configPlotAudioById.GetConfig(i);
@@ -102,47 +102,47 @@ class ChatPopView extends UiViewBase_1.UiViewBase {
                     ExternalSourceMediaName: e,
                     CallbackMask: 1,
                     CallbackHandler: i => {
-                        0 === i ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 99, "[ChatPopView] [Error_CALLBACK] EAkCallbackType.EndOfEvent", ["DialogVersion", this.Kjg]) : 3 === i && Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 99, "[ChatPopView] [Error_CALLBACK] EAkCallbackType.Duration", ["DialogVersion", this.Kjg]), t !== this.Kjg ? Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 99, "[ChatPopView] [Error_CALLBACK] DialogVersion Not Matched", ["DialogVersion", this.Kjg], ["currentVersion", t]) : 0 === i && (this.CKp(), this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, this.Qrp())
+                        0 === i ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 99, "[ChatPopView] [Error_CALLBACK] EAkCallbackType.EndOfEvent", ["DialogVersion", this.Kjg]) : 3 === i && Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 99, "[ChatPopView] [Error_CALLBACK] EAkCallbackType.Duration", ["DialogVersion", this.Kjg]), t !== this.Kjg ? Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 99, "[ChatPopView] [Error_CALLBACK] DialogVersion Not Matched", ["DialogVersion", this.Kjg], ["currentVersion", t]) : 0 === i && (this.ur0(), this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, this.Yrp())
                     }
-                }), this.pKp(t)
-            } else Log_1.Log.CheckError() && Log_1.Log.Error("Log", 99, "[ChatPopView] 无语音配置，跳过语音", ["tidTalk", i]), this.Qrp()
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("Log", 99, "[ChatPopView] 无TidTalk，跳过语音"), this.Qrp()
+                }), this.cr0(t)
+            } else Log_1.Log.CheckError() && Log_1.Log.Error("Log", 99, "[ChatPopView] 无语音配置，跳过语音", ["tidTalk", i]), this.Yrp()
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("Log", 99, "[ChatPopView] 无TidTalk，跳过语音"), this.Yrp()
     }
-    Qrp() {
-        !this.sye || this.ShowNextTalk() || this.TCp()
+    Yrp() {
+        !this.sye || this.ShowNextTalk() || this.o0p()
     }
-    TCp() {
-        this.RCp(), this.ICp = TimerSystem_1.TimerSystem.Delay(() => {
-            this.ICp = void 0, this.Xrp()
+    o0p() {
+        this.n0p(), this.r0p = TimerSystem_1.TimerSystem.Delay(() => {
+            this.r0p = void 0, this.zrp()
         }, ON_ALL_TALK_FINISHED_DELAY_MS)
     }
-    Xrp() {
-        this.sye = !1, this.Nrp?.(), this.CloseMe()
+    zrp() {
+        this.sye = !1, this.Hrp?.(), this.CloseMe()
     }
     HasMoreTalks() {
-        return this.Orp < this.qrp.length
+        return this.Nrp < this.Orp.length
     }
     GetRemainingTalkCount() {
-        return this.qrp.length - this.Orp
+        return this.Orp.length - this.Nrp
     }
-    Krp() {
-        this.Kjg++, this.CKp(), AudioSystem_1.AudioSystem.ExecuteAction(this.lZi, 0, {
+    Xrp() {
+        this.Kjg++, this.ur0(), AudioSystem_1.AudioSystem.ExecuteAction(this.lZi, 0, {
             TransitionDuration: 0
         }), this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE
     }
     OnBeforeDestroy() {
-        super.OnBeforeDestroy(), this.jrp(), this.Krp(), this.RCp(), this.CKp()
+        super.OnBeforeDestroy(), this.Wrp(), this.Xrp(), this.n0p(), this.ur0()
     }
-    RCp() {
-        this.ICp && (TimerSystem_1.TimerSystem.Remove(this.ICp), this.ICp = void 0)
+    n0p() {
+        this.r0p && (TimerSystem_1.TimerSystem.Remove(this.r0p), this.r0p = void 0)
     }
-    pKp(i) {
-        this.CKp(), this.fKp = TimerSystem_1.TimerSystem.Delay(() => {
-            this.fKp = void 0, i === this.Kjg && (Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 99, "[ChatPopView] [Error_CALLBACK] Voice callback timeout, auto continue", ["DialogVersion", this.Kjg]), this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, this.Qrp())
+    cr0(i) {
+        this.ur0(), this._r0 = TimerSystem_1.TimerSystem.Delay(() => {
+            this._r0 = void 0, i === this.Kjg && (Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 99, "[ChatPopView] [Error_CALLBACK] Voice callback timeout, auto continue", ["DialogVersion", this.Kjg]), this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, this.Yrp())
         }, VOICE_CALLBACK_TIMEOUT_MS)
     }
-    CKp() {
-        this.fKp && (TimerSystem_1.TimerSystem.Remove(this.fKp), this.fKp = void 0)
+    ur0() {
+        this._r0 && (TimerSystem_1.TimerSystem.Remove(this._r0), this._r0 = void 0)
     }
     fze() {
         var i, e, t = this.GetScrollViewWithScrollbar(0);
@@ -174,9 +174,9 @@ class ChatItemGrid extends GridProxyAbstract_1.GridProxyAbstract {
         var s = ModelManager_1.ModelManager.PlotModel.PlotTextReplacer.Replace(i.Name) ?? i.Name,
             o = ModelManager_1.ModelManager.PlotModel.PlotTextReplacer.Replace(i.Message) ?? i.Message,
             s = (this.GetText(2)?.SetText(s), this.GetText(3)?.SetText(o), StringUtils_1.StringUtils.IsEmpty(i.Icon) || this.SetTextureByPath(i.Icon, this.GetTexture(1)), i.DisplayMode);
-        this.Jmp(s)
+        this.hfp(s)
     }
-    Jmp(i) {
+    hfp(i) {
         0 === i ? (this._Vf?.PlayLevelSequenceByName("Start"), this.GetItem(4)?.SetUIActive(!1), this.GetItem(5)?.SetUIActive(!1)) : 1 === i ? (this.GetItem(4)?.SetUIActive(!0), this.GetItem(5)?.SetUIActive(!0)) : 2 === i && (this._Vf?.PlayLevelSequenceByName("Close"), this.GetItem(4)?.SetUIActive(!0), this.GetItem(5)?.SetUIActive(!0))
     }
 }

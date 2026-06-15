@@ -11,10 +11,10 @@ const UE = require("ue"),
     LinkageRewardDayTextUtil_1 = require("./LinkageRewardDayTextUtil");
 class LinkageRewardRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.gOe = void 0, this.uDp = 0, this.OnClickToGet = void 0, this.UFe = () => {
-            this.cDp()
+        super(...arguments), this.Pe = void 0, this.gOe = void 0, this.y2p = 0, this.OnClickToGet = void 0, this.UFe = () => {
+            this.S2p()
         }, this.hJs = () => {
-            this.cDp()
+            this.S2p()
         }
     }
     OnRegisterComponent() {
@@ -39,7 +39,7 @@ class LinkageRewardRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(i, t, e) {
         var s;
-        this.Pe = i, this.GridIndex = e, this.dDp(), !i || (s = (ConfigManager_1.ConfigManager.LinkageRewardActivityConfig?.GetById(i.Id))?.DropId ?? 0) <= 0 || (i = i.RewardState, this.mDp(i, e), (e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(s)[0]) && this.gOe && (this.uDp = e[0].ItemId, s = {
+        this.Pe = i, this.GridIndex = e, this.M2p(), !i || (s = (ConfigManager_1.ConfigManager.LinkageRewardActivityConfig?.GetById(i.Id))?.DropId ?? 0) <= 0 || (i = i.RewardState, this.E2p(i, e), (e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(s)[0]) && this.gOe && (this.y2p = e[0].ItemId, s = {
             Data: this.Pe,
             Type: 4,
             ItemConfigId: e[0].ItemId,
@@ -53,18 +53,18 @@ class LinkageRewardRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         var i = this.GetButton(0)?.RootUIComp;
         return i?.IsValid() || (i = this.gOe?.GetItemGridExtendToggle()?.RootUIComp)?.IsValid() ? i : (i = this.GetRootItem())?.IsValid() ? i : void 0
     }
-    dDp() {
+    M2p() {
         this.GetItem(6)?.SetUIActive(!1), this.GetItem(7)?.SetUIActive(!1), this.GetItem(8)?.SetUIActive(!1), this.GetSprite(2)?.SetUIActive(!1), this.GetSprite(3)?.SetUIActive(!1), this.GetSprite(4)?.SetUIActive(!1), this.GetText(1)?.SetUIActive(!1), this.GetItem(9)?.SetUIActive(!1)
     }
-    mDp(i, t) {
+    E2p(i, t) {
         var e, s = 0 === i,
             r = 1 === i,
             a = 2 === i,
             s = (this.GetItem(6)?.SetUIActive(s), this.GetSprite(2)?.SetUIActive(s), this.GetText(1));
         s && (e = this.Pe?.RewardTime ?? 0, s.SetUIActive(0 < e), 0 < e) && (e = e.toString().padStart(2, "0"), LguiUtil_1.LguiUtil.SetLocalTextNew(s, "Dreamchasers_SignDay", e), (0, LinkageRewardDayTextUtil_1.applyLinkageRewardDayTextStyle)(s, i)), this.GetItem(7)?.SetUIActive(r), this.GetSprite(3)?.SetUIActive(r), this.GetItem(9)?.SetUIActive(r), this.GetItem(8)?.SetUIActive(a), this.GetSprite(4)?.SetUIActive(a)
     }
-    cDp() {
-        1 === this.Pe?.RewardState ? this.OnClickToGet?.(this.Pe.Id, this.GridIndex, !1) : 0 < this.uDp && ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.uDp)
+    S2p() {
+        1 === this.Pe?.RewardState ? this.OnClickToGet?.(this.Pe.Id, this.GridIndex, !1) : 0 < this.y2p && ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.y2p)
     }
 }
 exports.LinkageRewardRewardItem = LinkageRewardRewardItem;

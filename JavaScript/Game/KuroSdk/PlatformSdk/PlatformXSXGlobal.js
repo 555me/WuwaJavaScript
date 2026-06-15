@@ -57,6 +57,21 @@ class XSXPaymentSt extends Json_1.JsonObjBase {
         super(...arguments), this.data = "", this.error = 0, this.type = ""
     }
 }
+class XSXGetCollectionsIdParamSt extends Json_1.JsonObjBase {
+    constructor() {
+        super(...arguments), this.func = "GetXboxCollectionsId", this.params = {}
+    }
+}
+class XSXGetCollectionsIdResultSt {
+    constructor() {
+        this.collectionsId = ""
+    }
+}
+class XSXGetCollectionsIdSt extends Json_1.JsonObjBase {
+    constructor() {
+        super(...arguments), this.result = void 0, this.msg = "", this.code = 0
+    }
+}
 class XboxPendingJoinSessionInfo {
     constructor() {
         this.userId = "", this.playerSession = ""
@@ -69,7 +84,7 @@ class XboxPermissionCheckResultSt {
 }
 class PlatformXSXGlobal extends PlatformSdkBase_1.PlatformSdkBase {
     constructor() {
-        super(...arguments), this.br0 = 0n, this.Pr0 = void 0, this.dn0 = void 0, this.Ar0 = void 0, this.mn0 = "", this.OnAnnounceInitCallBack = e => {}, this.AnnounceRedPointCallBack = e => {
+        super(...arguments), this.pA0 = 0n, this.vA0 = void 0, this.CB0 = void 0, this.yA0 = void 0, this.pB0 = "", this.OnAnnounceInitCallBack = e => {}, this.AnnounceRedPointCallBack = e => {
             e = Json_1.Json.Parse(e), e = Json_1.Json.Parse(e.data);
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 81, "公告红点", ["data", e]), ControllerHolder_1.ControllerHolder.KuroSdkController.SetPostWebViewRedPointState(e.showRed), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkPostWebViewRedPointRefresh)
         }, this.OnLoginCallBack = e => {
@@ -78,10 +93,10 @@ class PlatformXSXGlobal extends PlatformSdkBase_1.PlatformSdkBase {
             var t = Json_1.Json.Parse(e),
                 r = Json_1.Json.Parse(t.data);
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 81, "当前客服红点数量", ["result", e]), t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 81, "当前客服红点数量", ["num", r.isreddot]), this.CurrentCustomerShowState = 0 < r.isreddot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkCustomerRedPointRefresh)
-        }, this.Ur0 = void 0, this.Dr0 = void 0, this.xr0 = e => {
+        }, this.SA0 = void 0, this.MA0 = void 0, this.EA0 = e => {
             var t;
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "XboxGameInviteCallback", ["inviteInfo", e]), e.bHasInvite && (t = e.InvitedXuid.toString(), e = e.ConnectionString, this.Ur0 ? this.Ur0(t, e) : (this.Dr0 = new XboxPendingJoinSessionInfo, this.Dr0.userId = t, this.Dr0.playerSession = e))
-        }, this.Br0 = (e, t) => {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "XboxGameInviteCallback", ["inviteInfo", e]), e.bHasInvite && (t = e.InvitedXuid.toString(), e = e.ConnectionString, this.SA0 ? this.SA0(t, e) : (this.MA0 = new XboxPendingJoinSessionInfo, this.MA0.userId = t, this.MA0.playerSession = e))
+        }, this.IA0 = (e, t) => {
             if (e) {
                 var r = t.Num();
                 for (let e = 0; e < r; e++) {
@@ -90,27 +105,27 @@ class PlatformXSXGlobal extends PlatformSdkBase_1.PlatformSdkBase {
                     i.AchievementId = o.Id, i.Progress = 1 === o.ProgressState ? 100 : 0, this.AchievementMap.set(o.Id, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "Achievement", ["Id", o.Id], ["Progress", o.ProgressState])
                 }
             }
-        }, this.gn0 = e => {
+        }, this.vB0 = e => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "CheckXboxPermission", ["result", e]);
-            var t = this.fn0(e.Permission),
+            var t = this.yB0(e.Permission),
                 r = e.TargetXuid.toString() + t.toString(),
-                o = this.Cn0.get(r),
-                o = (o && (o(e.bIsAllowed), this.Cn0.delete(r)), this.pn0.get(e.TargetXuid.toString()));
+                o = this.SB0.get(r),
+                o = (o && (o(e.bIsAllowed), this.SB0.delete(r)), this.MB0.get(e.TargetXuid.toString()));
             if (o)
                 for (const i of o)
                     if (i.Permission === t) {
                         i.Result = e.bIsAllowed;
                         break
                     }
-        }, this.pn0 = new Map, this.Cn0 = new Map
+        }, this.MB0 = new Map, this.SB0 = new Map
     }
     OnInit() {
         this.CurrentDid = ue_1.KuroSDKManager.GetBasicInfo().DeviceId, cpp_1.FCrashSightProxy.SetCustomData("SdkDeviceId", this.CurrentDid), cpp_1.FCrashSightProxy.SetCustomData("SdkChannelId", this.GetChannelId())
     }
     BindSpecialEvent() {
-        ue_1.KuroSDKManager.Get().AnnounceInitDelegate.Clear(), ue_1.KuroSDKManager.Get().AnnounceInitDelegate.Add(this.OnAnnounceInitCallBack), ue_1.KuroSDKManager.Get().AnnounceRedPointDelegate.Clear(), ue_1.KuroSDKManager.Get().AnnounceRedPointDelegate.Add(this.AnnounceRedPointCallBack), ue_1.KuroSDKManager.Get().CustomerServiceResultDelegate.Clear(), ue_1.KuroSDKManager.Get().CustomerServiceResultDelegate.Add(this.CustomerServiceResultCallBack), ue_1.KuroSDKManager.Get().OnLoginDelegate.Clear(), ue_1.KuroSDKManager.Get().OnLoginDelegate.Add(this.OnLoginCallBack), this.Ar0 = (0, puerts_1.toManualReleaseDelegate)(this.xr0);
-        var e = UE.KuroStaticXSXLibrary.RegisterForXboxGameInviteEventWithCallback(this.Ar0);
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "RegisterForXboxGameInviteEventWithCallback", ["result", e]), this.Pr0 = (0, puerts_1.toManualReleaseDelegate)(this.Br0), UE.KuroStaticXSXLibrary.RegisterXboxAchievementsCallback(this.Pr0), this.dn0 = (0, puerts_1.toManualReleaseDelegate)(this.gn0), this.vn0(), this.QueryExternalAchievement()
+        ue_1.KuroSDKManager.Get().AnnounceInitDelegate.Clear(), ue_1.KuroSDKManager.Get().AnnounceInitDelegate.Add(this.OnAnnounceInitCallBack), ue_1.KuroSDKManager.Get().AnnounceRedPointDelegate.Clear(), ue_1.KuroSDKManager.Get().AnnounceRedPointDelegate.Add(this.AnnounceRedPointCallBack), ue_1.KuroSDKManager.Get().CustomerServiceResultDelegate.Clear(), ue_1.KuroSDKManager.Get().CustomerServiceResultDelegate.Add(this.CustomerServiceResultCallBack), ue_1.KuroSDKManager.Get().OnLoginDelegate.Clear(), ue_1.KuroSDKManager.Get().OnLoginDelegate.Add(this.OnLoginCallBack), this.yA0 = (0, puerts_1.toManualReleaseDelegate)(this.EA0);
+        var e = UE.KuroStaticXSXLibrary.RegisterForXboxGameInviteEventWithCallback(this.yA0);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "RegisterForXboxGameInviteEventWithCallback", ["result", e]), this.vA0 = (0, puerts_1.toManualReleaseDelegate)(this.IA0), UE.KuroStaticXSXLibrary.RegisterXboxAchievementsCallback(this.vA0), this.CB0 = (0, puerts_1.toManualReleaseDelegate)(this.vB0), this.EB0(), this.QueryExternalAchievement()
     }
     OpenWebView(e, t, r, o, i, n) {
         let s = !1;
@@ -226,24 +241,24 @@ class PlatformXSXGlobal extends PlatformSdkBase_1.PlatformSdkBase {
         let o = !1;
         0 === Json_1.Json.Parse(t)?.error && (o = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("KuroSdk", 27, "OnPaymentCallBack Windows Success"), r(o, t)
     }
-    kr0() {
+    TA0() {
         var e;
-        return 0n !== this.br0 ? this.br0 : (e = (0, puerts_1.$ref)(0n), UE.KuroStaticXSXLibrary.GetXboxDefaultUserHandle(e), e = (0, puerts_1.$unref)(e), this.br0 = e)
+        return 0n !== this.pA0 ? this.pA0 : (e = (0, puerts_1.$ref)(0n), UE.KuroStaticXSXLibrary.GetXboxDefaultUserHandle(e), e = (0, puerts_1.$unref)(e), this.pA0 = e)
     }
     GetThirdUserId() {
-        var e = this.kr0();
+        var e = this.TA0();
         return UE.KuroStaticXSXLibrary.GetXboxUserId(e).UserId.toString()
     }
     GetOnlineId() {
-        var e = this.kr0();
+        var e = this.TA0();
         return UE.KuroStaticXSXLibrary.GetXboxGamertagForDisplay(e, 3).Gamertag
     }
     OpenProfileCard(e) {
-        var t = this.kr0();
+        var t = this.TA0();
         UE.KuroStaticXSXLibrary.ShowXboxPlayerProfileCard(t, BigInt(e))
     }
     async GetSdkBlockingUser() {
-        var e = this.kr0(),
+        var e = this.TA0(),
             t = UE.KuroStaticXSXLibrary.GetXboxAvoidList(e),
             r = new Map,
             o = t.Xuids.Num();
@@ -283,10 +298,10 @@ class PlatformXSXGlobal extends PlatformSdkBase_1.PlatformSdkBase {
         const a = e => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "CreateXboxMultiplayerActivityAsync", ["bSuccess", e]), (0, puerts_1.releaseManualReleaseDelegate)(a)
         };
-        s = (0, puerts_1.toManualReleaseDelegate)(a), UE.KuroStaticXSXLibrary.SetXboxMultiplayerActivityAsync(this.kr0(), BigInt(u), i, t, e, n, o, !1, s), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "SetMultiPlayerActivity", ["currentPlayerCount", e], ["maxPlayerCount", t], ["playerSession", r], ["restriction", o])
+        s = (0, puerts_1.toManualReleaseDelegate)(a), UE.KuroStaticXSXLibrary.SetXboxMultiplayerActivityAsync(this.TA0(), BigInt(u), i, t, e, n, o, !1, s), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "SetMultiPlayerActivity", ["currentPlayerCount", e], ["maxPlayerCount", t], ["playerSession", r], ["restriction", o])
     }
     GetMultiPlayerActivityInfo() {
-        var e = this.kr0(),
+        var e = this.TA0(),
             t = this.GetThirdUserId(),
             r = (0, puerts_1.$ref)(""),
             o = (0, puerts_1.$ref)(0),
@@ -305,42 +320,42 @@ class PlatformXSXGlobal extends PlatformSdkBase_1.PlatformSdkBase {
         const t = e => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "LeaveMultiPlayerActivity", ["bSuccess", e]), (0, puerts_1.releaseManualReleaseDelegate)(t)
         };
-        e = (0, puerts_1.toManualReleaseDelegate)(t), UE.KuroStaticXSXLibrary.DeleteXboxMultiplayerActivityAsync(this.kr0(), e)
+        e = (0, puerts_1.toManualReleaseDelegate)(t), UE.KuroStaticXSXLibrary.DeleteXboxMultiplayerActivityAsync(this.TA0(), e)
     }
     CheckPrivilege(e) {
         let t = !1,
             r = 13;
-        return 1 === e ? (t = !0, r = 13) : 2 === e ? (t = !0, r = 12) : 3 === e ? (t = !0, r = 11) : 4 === e && (t = !0, r = 0), !t || (e = UE.KuroStaticXSXLibrary.CheckXboxPrivilege(this.kr0(), r, 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "CheckXboxPrivilege", ["result", e]), e.bHasPrivilege)
+        return 1 === e ? (t = !0, r = 13) : 2 === e ? (t = !0, r = 12) : 3 === e ? (t = !0, r = 11) : 4 === e && (t = !0, r = 0), !t || (e = UE.KuroStaticXSXLibrary.CheckXboxPrivilege(this.TA0(), r, 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "CheckXboxPrivilege", ["result", e]), e.bHasPrivilege)
     }
     ResolvePrivilege(e) {
         if (0 === e) return !0;
         let t = 13;
-        return 1 === e ? t = 13 : 2 === e ? t = 12 : 3 === e ? t = 11 : 4 === e && (t = 0), UE.KuroStaticXSXLibrary.ResolveXboxPrivilegeWithUi(this.kr0(), t, 0)
+        return 1 === e ? t = 13 : 2 === e ? t = 12 : 3 === e ? t = 11 : 4 === e && (t = 0), UE.KuroStaticXSXLibrary.ResolveXboxPrivilegeWithUi(this.TA0(), t, 0)
     }
     JoinSessionBindFunction(e) {
         var t;
-        this.Ur0 = e, this.Dr0 && ({
+        this.SA0 = e, this.MA0 && ({
             userId: e,
             playerSession: t
-        } = this.Dr0, this.Dr0 = void 0, this.Ur0(e, t))
+        } = this.MA0, this.MA0 = void 0, this.SA0(e, t))
     }
     SupportSwitchFriendSearchByThirdPartyId() {
         return !0
     }
     OnClear() {
-        this.Ar0 && ((0, puerts_1.releaseManualReleaseDelegate)(this.xr0), this.Ar0 = void 0), UE.KuroStaticXSXLibrary.UnregisterFromXboxGameInviteEvent(), this.Pr0 && ((0, puerts_1.releaseManualReleaseDelegate)(this.Br0), this.Pr0 = void 0), this.dn0 && ((0, puerts_1.releaseManualReleaseDelegate)(this.gn0), this.dn0 = void 0), UE.KuroStaticXSXLibrary.UnregisterXboxAchievementsCallback()
+        this.yA0 && ((0, puerts_1.releaseManualReleaseDelegate)(this.EA0), this.yA0 = void 0), UE.KuroStaticXSXLibrary.UnregisterFromXboxGameInviteEvent(), this.vA0 && ((0, puerts_1.releaseManualReleaseDelegate)(this.IA0), this.vA0 = void 0), this.CB0 && ((0, puerts_1.releaseManualReleaseDelegate)(this.vB0), this.CB0 = void 0), UE.KuroStaticXSXLibrary.UnregisterXboxAchievementsCallback()
     }
     QueryExternalAchievement() {
-        var e = this.kr0(),
+        var e = this.TA0(),
             t = this.GetThirdUserId();
         UE.KuroStaticXSXLibrary.GetXboxAchievementsAsync(e, BigInt(t), 1, !1, 0, 0, 0)
     }
     UnlockSdkTrophy(e) {
         var t, r = this.AchievementMap.get(e);
-        r && 100 !== r.Progress && (r = this.kr0(), t = this.GetThirdUserId(), UE.KuroStaticXSXLibrary.UpdateXboxAchievementAsync(r, BigInt(t), e, 100))
+        r && 100 !== r.Progress && (r = this.TA0(), t = this.GetThirdUserId(), UE.KuroStaticXSXLibrary.UpdateXboxAchievementAsync(r, BigInt(t), e, 100))
     }
     UpdateRecentPlayer(e) {
-        const t = this.kr0();
+        const t = this.TA0();
         var r, o = this.GetThirdUserId(),
             i = UE.NewArray(UE.XboxRecentPlayerUpdate);
         for (const n of e) n !== o && ((r = new UE.XboxRecentPlayerUpdate).Xuid = BigInt(n), i.Add(r));
@@ -377,36 +392,49 @@ class PlatformXSXGlobal extends PlatformSdkBase_1.PlatformSdkBase {
     CheckPermission(t, r, o) {
         if ("" === t) o(!0);
         else {
-            let e = this.pn0.get(t);
+            let e = this.MB0.get(t);
             if (e) {
                 for (const n of e)
                     if (n.Permission === r) return void o(n.Result)
             } else e = new Array;
             var i = new XboxPermissionCheckResultSt,
-                i = (i.Permission = r, i.Result = !1, e.push(i), this.Cn0.set(t + r.toString(), o), this.yn0(r));
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "CheckXboxPermission", ["xuid", t], ["permission", i]), UE.KuroStaticXSXLibrary.CheckXboxPermissionAsync(this.kr0(), BigInt(t), i, this.dn0)
+                i = (i.Permission = r, i.Result = !1, e.push(i), this.SB0.set(t + r.toString(), o), this.IB0(r));
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "CheckXboxPermission", ["xuid", t], ["permission", i]), UE.KuroStaticXSXLibrary.CheckXboxPermissionAsync(this.TA0(), BigInt(t), i, this.CB0)
         }
     }
-    yn0(e) {
+    IB0(e) {
         return 0 === e ? 0 : 1 === e ? 1 : 2 === e ? 2 : 0
     }
-    fn0(e) {
+    yB0(e) {
         return 0 === e ? 0 : 1 === e ? 1 : 2 === e ? 2 : 0
     }
-    vn0() {
-        this.Sn0(e => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "InitXboxToken", ["token", e]), this.mn0 = e
+    EB0() {
+        this.TB0(e => {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "InitXboxToken", ["token", e]), this.pB0 = e
         })
     }
-    Sn0(t) {
-        var e, r = this.kr0();
+    TB0(t) {
+        var e, r = this.TA0();
         const o = e => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "QueryXboxToken", ["result", e]), (0, puerts_1.releaseManualReleaseDelegate)(o), e.bSuccess ? t(e.Token) : this.Sn0(t)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "QueryXboxToken", ["result", e]), (0, puerts_1.releaseManualReleaseDelegate)(o), e.bSuccess ? t(e.Token) : this.TB0(t)
         };
         e = (0, puerts_1.toManualReleaseDelegate)(o), UE.KuroStaticXSXLibrary.GetXboxTokenAndSignatureAsync(r, "https://sdk-prod-cdn-aws.kurogame-service.com", e)
     }
     GetExternalToken() {
-        return this.mn0
+        return this.pB0
+    }
+    async GetExternalCollectionId() {
+        return new Promise(t => {
+            const r = e => {
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "GetExternalCollectionId", ["Result", e]), (0, puerts_1.releaseManualReleaseDelegate)(r);
+                e = Json_1.Json.Parse(e);
+                t(e?.result?.collectionsId ?? "")
+            };
+            var e = (0, puerts_1.toManualReleaseDelegate)(r),
+                o = new XSXGetCollectionsIdParamSt,
+                o = Json_1.Json.Stringify(o);
+            ue_1.KuroSDKManager.CallPluginAsync(o, e) || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("KuroSdk", 27, "GetExternalCollectionId CallPluginAsync failed"), (0, puerts_1.releaseManualReleaseDelegate)(r), t(""))
+        })
     }
 }
 exports.PlatformXSXGlobal = PlatformXSXGlobal;

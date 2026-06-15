@@ -86,7 +86,7 @@ class GuideFocusView extends GuideBaseView_1.GuideBaseView {
         if (!t.IsUiActiveInHierarchy()) return !1;
         if (!(!0 === this.Config?.CheckShowByIsShowOrShowing ? t.IsShowOrShowing : t.IsShow)) return !1;
         if (this.HasConflictView()) return !1;
-        if (this.qJp()) return !1;
+        if (this.Tp0()) return !1;
         if (!this.CheckTickCondition()) return !1;
         if (void 0 !== this.zJc) return !1;
         if (this.oZt = !0, this.GuideStepInfo.ViewData.IsMultiAttach) {
@@ -99,7 +99,7 @@ class GuideFocusView extends GuideBaseView_1.GuideBaseView {
         const i = this.GuideStepInfo.ViewData.GetAttachedUiItemForShow();
         return !(!ObjectUtils_1.ObjectUtils.IsValid(i) || !i.IsUIActiveInHierarchy())
     }
-    qJp() {
+    Tp0() {
         var t;
         return !this.Config || !(!(t = UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Pop)) || !t.Info || t.Info.Name === this.Config.ViewName)
     }

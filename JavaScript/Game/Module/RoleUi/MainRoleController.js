@@ -62,7 +62,7 @@ class MainRoleController extends UiControllerBase_1.UiControllerBase {
         Net_1.Net.UnRegister(22805), Net_1.Net.UnRegister(28123)
     }
 }(exports.MainRoleController = MainRoleController).iVe = e => {
-    var r = Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(220)?.HasTag(1996802261),
+    var r = Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(221)?.HasTag(1996802261),
         o = ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance();
     return r ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(ConfigManager_1.ConfigManager.TextConfig.GetTextById("CanNotTransferInFight")), !1) : o ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(ConfigManager_1.ConfigManager.TextConfig.GetTextById("CanNotTransferInInstance")), !1) : !!ModelManager_1.ModelManager.SubPackageDownLoadModel.CheckGenderHaveSubPackage()
 };

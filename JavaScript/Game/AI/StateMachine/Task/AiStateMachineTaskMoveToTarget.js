@@ -47,7 +47,7 @@ class AiStateMachineTaskMoveToTarget extends AiStateMachineTask_1.AiStateMachine
                     this.$ne(1 === t)
                 }]
             }, !1, !1, "AiStateMachineTaskMoveToTarget.MoveToTarget")) {
-            var t = this.Node.Entity.GetComponent(188);
+            var t = this.Node.Entity.GetComponent(189);
             if (t.Valid) switch (this.MoveState) {
                 case 1:
                     t.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Walk);

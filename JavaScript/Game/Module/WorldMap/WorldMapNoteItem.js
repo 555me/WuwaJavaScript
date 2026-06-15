@@ -31,12 +31,11 @@ class WorldMapNoteItem extends UiPanelBase_1.UiPanelBase {
     OnBeforeDestroy() {
         this.Cxo?.Clear(), this.Cxo = void 0
     }
-    UpdateNoteItem(e, t, s) {
-        var i = this.GetSprite(0),
+    UpdateNoteItem(e, t, s, i) {
+        var r = this.GetSprite(0),
             e = MapNoteById_1.configMapNoteById.GetConfig(e),
-            i = (this.SetSpriteByPath(e.Icon, i, !0), this.GetText(1)),
-            r = e.Desc,
-            i = (i.ShowTextNew(r), e.Style);
+            r = (this.SetSpriteByPath(e.Icon, r, !0), this.GetText(1)),
+            i = (i ? r.SetText(i) : r.ShowTextNew(e.Desc), e.Style);
         this.GetItem(3).SetUIActive(0 === i), this.GetItem(6).SetUIActive(0 === i), this.GetItem(4).SetUIActive(1 === i), this.GetItem(5).SetUIActive(1 === i), this.MCt = s, this.NTt = t
     }
     PlayStartToPause() {

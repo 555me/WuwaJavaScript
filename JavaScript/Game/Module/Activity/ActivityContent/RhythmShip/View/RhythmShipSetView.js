@@ -54,14 +54,14 @@ class RhythmShipSetView extends UiViewBase_1.UiViewBase {
         })
     }
     OnBeforeShow() {
-        this.LSC ? this.LSC = !1 : this.XXC()
+        this.LSC ? this.LSC = !1 : this.zXC()
     }
     Esi() {
         this.Ecg();
         var e = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.Scg);
         e.ScrollToGridIndex = 0, this.RSC?.RefreshByData(e)
     }
-    XXC() {
+    zXC() {
         var e = this.Scg.findIndex(e => 3 === e.Data.Type);
         this.RSC?.GetProxyByGridIndex(e)?.Refresh(this.Scg[e].Data)
     }

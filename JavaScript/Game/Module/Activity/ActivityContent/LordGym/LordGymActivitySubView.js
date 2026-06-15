@@ -15,7 +15,7 @@ const UE = require("ue"),
 class LordGymActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
         super(...arguments), this.ActivityBaseData = void 0, this.CommonInfoPanel = void 0, this.BossCard = void 0, this.tWt = () => {
-            this.ActivityBaseData.ReadRedDot(), this.ActivityBaseData.GetPreGuideQuestFinishState() ? ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_600064_Text") : ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_200172_Text") : ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(LordGymDefine_1.THRID_ENTRANCE_ID) : UiManager_1.UiManager.OpenView("QuestView", this.ActivityBaseData.GetUnFinishPreGuideQuestId())
+            this.ActivityBaseData.ReadRedDot(), this.ActivityBaseData.GetPreGuideQuestFinishState() ? ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_600064_Text") : ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_200172_Text") : ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(LordGymDefine_1.THIRD_ENTRANCE_ID) : UiManager_1.UiManager.OpenView("QuestView", this.ActivityBaseData.GetUnFinishPreGuideQuestId())
         }
     }
     OnRegisterComponent() {

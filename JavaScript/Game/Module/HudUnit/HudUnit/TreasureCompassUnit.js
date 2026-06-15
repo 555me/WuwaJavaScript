@@ -67,7 +67,7 @@ class TreasureCompassUnit extends HudUnitBase_1.HudUnitBase {
                     break
                 }
                 var u, h = this.hHl[n];
-                o.IsNearbyTracking ? h.SetVisible(!1) : (a = !0, o.Location.Subtraction(s, this.kRe), u = MathUtils_1.MathUtils.GetAngleByVector2D(this.kRe), this.cie.Yaw = -u + CameraController_1.CameraController.CameraRotator.Yaw, h.SetRotation(this.cie.ToUeRotator()), o.DistSquared < o.HighlightRangeSquared ? (h.SetHighLight(!0), h.GetRootItem().SetAsLastHierarchy()) : (u = 1 - .5 * (o.DistSquared - o.HighlightRangeSquared) / (o.RangeSquared - o.HighlightRangeSquared), u = MathUtils_1.MathUtils.Clamp(u, .5, 1), h.SetArrowScale(u), h.SetHighLight(!1)), h.SetVisible(!0))
+                o.IsNearbyTracking ? h.SetVisible(!1) : (a = !0, o.Location.Subtraction(s, this.kRe), u = MathUtils_1.MathUtils.GetAngleByVector2D(this.kRe), this.cie.Yaw = -u + CameraController_1.CameraController.MainModel.CameraRotator.Yaw, h.SetRotation(this.cie.ToUeRotator()), o.DistSquared < o.HighlightRangeSquared ? (h.SetHighLight(!0), h.GetRootItem().SetAsLastHierarchy()) : (u = 1 - .5 * (o.DistSquared - o.HighlightRangeSquared) / (o.RangeSquared - o.HighlightRangeSquared), u = MathUtils_1.MathUtils.Clamp(u, .5, 1), h.SetArrowScale(u), h.SetHighLight(!1)), h.SetVisible(!0))
             } for (let t = n = n < 0 ? 0 : n; t < r; t++) this.hHl[t].SetVisible(!1);
         a && !this.Lrt ? this.SetActive(!0) : !a && this.Lrt && this.SetActive(!1), TreasureCompassUnit._Hl.Stop()
     }

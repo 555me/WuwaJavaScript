@@ -1,11 +1,11 @@
 "use strict";
 var SceneItemGuidePathComponent_1, __decorate = this && this.__decorate || function(t, e, i, s) {
-    var o, h = arguments.length,
-        n = h < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
+    var h, o = arguments.length,
+        n = o < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, e, i, s);
     else
-        for (var r = t.length - 1; 0 <= r; r--)(o = t[r]) && (n = (h < 3 ? o(n) : 3 < h ? o(e, i, n) : o(e, i)) || n);
-    return 3 < h && n && Object.defineProperty(e, i, n), n
+        for (var r = t.length - 1; 0 <= r; r--)(h = t[r]) && (n = (o < 3 ? h(n) : 3 < o ? h(e, i, n) : h(e, i)) || n);
+    return 3 < o && n && Object.defineProperty(e, i, n), n
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
@@ -43,7 +43,7 @@ const UE = require("ue"),
 exports.SCAN_SKILL_ID = 210004;
 let SceneItemGuidePathComponent = SceneItemGuidePathComponent_1 = class SceneItemGuidePathComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Lo = void 0, this.Hte = void 0, this.Lie = void 0, this.tfn = void 0, this.md = void 0, this.sxr = void 0, this.ifn = void 0, this.ofn = 0, this.rfn = 0, this.dce = !1, this.r$t = !1, this.rvi = 0, this.nfn = void 0, this.sfn = void 0, this.afn = void 0, this.hfn = void 0, this.lfn = !1, this._fn = 0, this.Joo = void 0, this._0e = 0, this.zie = void 0, this.qIc = void 0, this.ufn = new Map, this.cfn = (t, e = !1) => {
+        super(...arguments), this.Lo = void 0, this.Hte = void 0, this.Lie = void 0, this.tfn = void 0, this.md = void 0, this.sxr = void 0, this.ifn = void 0, this.ofn = 0, this.rfn = 0, this.dce = !1, this.r$t = !1, this.rvi = 0, this.nfn = void 0, this.sfn = void 0, this.afn = void 0, this.hfn = void 0, this.lfn = !1, this._fn = 0, this.Joo = void 0, this._0e = 0, this.zie = void 0, this.qIc = void 0, this.ufn = new Map, this.Hev = !1, this.jev = 0, this.$ev = void 0, this.Wev = "RestoreDefault", this.cfn = (t, e = !1) => {
             this.lfn && !e || (this.dce ? this.mfn(t) : this.dfn(!1, () => {
                 this.mfn(t)
             }))
@@ -82,7 +82,9 @@ let SceneItemGuidePathComponent = SceneItemGuidePathComponent_1 = class SceneIte
         return !this.ufn.has(e) && (this.ufn.set(e, colorBlue), this.sfn = this.ufn.get(normalTag), this.hfn = this.ufn.get(finishTag), this.afn = this.sfn.op_Subtraction(this.ufn.get(activatedTag)), !0)
     }
     OnActivate() {
-        return this.Hte = this.Entity.GetComponent(1), this.Lie = this.Entity.GetComponent(211), this.sxr = this.Disable("[SceneItemGuidePathComponent.OnActivate] 默认Disable"), Info_1.Info.EnableForceTick || (this.tfn = this.Hte.Owner.GetComponentByClass(UE.KuroSceneItemGuidePathComponent.StaticClass()), this.tfn?.IsValid() || (this.tfn = this.Hte.Owner.AddComponentByClass(UE.KuroSceneItemGuidePathComponent.StaticClass(), !1, new UE.Transform, !1)), this.tfn.SetComponentTickEnabled(!1)), this.pfn(), !0
+        this.Hte = this.Entity.GetComponent(1), this.Lie = this.Entity.GetComponent(212), this.sxr = this.Disable("[SceneItemGuidePathComponent.OnActivate] 默认Disable"), Info_1.Info.EnableForceTick || (this.tfn = this.Hte.Owner.GetComponentByClass(UE.KuroSceneItemGuidePathComponent.StaticClass()), this.tfn?.IsValid() || (this.tfn = this.Hte.Owner.AddComponentByClass(UE.KuroSceneItemGuidePathComponent.StaticClass(), !1, new UE.Transform, !1)), this.tfn.SetComponentTickEnabled(!1)), this.pfn();
+        var t = this.Entity.GetComponent(0)?.GetPbDataId() ?? 0;
+        return 0 < t && (this.jev = t, ModelManager_1.ModelManager.LevelGamePlayModel.RegisterGuidePathHost(t, this.Entity.Id)), !0
     }
     vfn() {
         var t = (this.Entity?.GetComponent(0)).GetPbEntityInitData(),
@@ -90,7 +92,7 @@ let SceneItemGuidePathComponent = SceneItemGuidePathComponent_1 = class SceneIte
         0 < t?.length && (t = t[0].DelayChangeState) && (this.rfn = t.Time * TimeUtil_1.TimeUtil.InverseMillisecond)
     }
     OnEnd() {
-        return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnScanStart, this.cfn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnScanStart, this.cfn), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.g_n) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.g_n), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CharUseSkill, this.ero) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUseSkill, this.ero), this.md?.IsValid() && (this.Mfn(), ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(this.Lo.SplineEntityId, this.Entity.GetComponent(0).GetPbDataId())), this.qIc && TimerSystem_1.TimerSystem.Remove(this.qIc), !0
+        return 0 < this.jev && (ModelManager_1.ModelManager.LevelGamePlayModel.UnregisterGuidePathHost(this.jev, this.Entity.Id), this.jev = 0), this.$ev = void 0, EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnScanStart, this.cfn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnScanStart, this.cfn), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.g_n) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.g_n), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CharUseSkill, this.ero) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUseSkill, this.ero), this.md?.IsValid() && (this.Mfn(), ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(this.Lo.SplineEntityId, this.Entity.GetComponent(0).GetPbDataId())), this.qIc && TimerSystem_1.TimerSystem.Remove(this.qIc), !0
     }
     OnTick(t) {
         Info_1.Info.EnableForceTick && this.Efn(t)
@@ -107,7 +109,7 @@ let SceneItemGuidePathComponent = SceneItemGuidePathComponent_1 = class SceneIte
     }
     pfn() {
         var t, e = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(this.Lo.SplineEntityId);
-        e ? (t = (0, IComponent_1.getComponent)(e.ComponentsData, "SplineComponent")) ? t.Option.Type !== IComponent_1.ESplineType.Effect ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[SceneItemGuidePathComponent.LoadPathAsset] SplineComponent配置类型不是Effect", ["SplineEntityId", this.Lo.SplineEntityId]) : (this.zie = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(this.Lo.SplineEntityId, this.Entity.GetComponent(0).GetPbDataId()), this.Joo = t.Option.CreateOption.Type, t.Option.CreateOption.Type === IComponent_1.EEffectSplineCreateMode.EquidistantPoint && (this._0e = t.Option.CreateOption.Space), t = Vector_1.Vector.Create(e.Transform?.Pos.X ?? 0, e.Transform?.Pos.Y ?? 0, e.Transform?.Pos.Z ?? 0), this.md = ModelManager_1.ModelManager.GameSplineModel.GetSplineActorBySplineId(this.Lo.SplineEntityId), this.md.D_K2_SetActorLocation(t.ToUeVector(), !1, void 0, !1), this.Entity.GetComponent(0).GetBaseInfo()?.ScanFunction?.ScanId ? EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnScanStart, this.cfn) : this.szr(), this.lfn && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseSkill, this.ero), this.Lo.ColorChangeOption && (EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.g_n), this.vfn(), this.Sfn())) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[SceneItemGuidePathComponent.LoadPathAsset] 无法找到SplineComponent配置", ["SplineEntityId", this.Lo.SplineEntityId]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[SceneItemGuidePathComponent.LoadPathAsset] 无法找到Spline Entity", ["SplineEntityId", this.Lo.SplineEntityId])
+        e ? (t = (0, IComponent_1.getComponent)(e.ComponentsData, "SplineComponent")) ? t.Option.Type !== IComponent_1.ESplineType.Effect ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[SceneItemGuidePathComponent.LoadPathAsset] SplineComponent配置类型不是Effect", ["SplineEntityId", this.Lo.SplineEntityId]) : (this.zie = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(this.Lo.SplineEntityId, this.Entity.GetComponent(0).GetPbDataId()), this.Joo = t.Option.CreateOption.Type, t.Option.CreateOption.Type === IComponent_1.EEffectSplineCreateMode.EquidistantPoint && (this._0e = t.Option.CreateOption.Space), t = Vector_1.Vector.Create(e.Transform?.Pos.X ?? 0, e.Transform?.Pos.Y ?? 0, e.Transform?.Pos.Z ?? 0), this.md = ModelManager_1.ModelManager.GameSplineModel.GetSplineActorBySplineId(this.Lo.SplineEntityId), this.md.D_K2_SetActorLocation(t.ToUeVector(), !1, void 0, !1), this.Hev = !0, this.$ev ? this.Kev() : (this.Entity.GetComponent(0).GetBaseInfo()?.ScanFunction?.ScanId ? EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnScanStart, this.cfn) : this.szr(), this.lfn && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseSkill, this.ero)), this.Lo.ColorChangeOption && (EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.g_n), this.vfn(), this.Sfn())) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[SceneItemGuidePathComponent.LoadPathAsset] 无法找到SplineComponent配置", ["SplineEntityId", this.Lo.SplineEntityId]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[SceneItemGuidePathComponent.LoadPathAsset] 无法找到Spline Entity", ["SplineEntityId", this.Lo.SplineEntityId])
     }
     dfn(e = !1, i = void 0) {
         var t = Protocol_1.Aki.Protocol.Ems.create();
@@ -143,6 +145,41 @@ let SceneItemGuidePathComponent = SceneItemGuidePathComponent_1 = class SceneIte
     H51() {
         return void 0 !== this.Lo.ColorChangeOption
     }
+    SetExternalVisibilityProvider(t, e = "RestoreDefault") {
+        var i;
+        this.$ev !== t && ((i = this.$ev)?.OnDetached && i.OnDetached(), this.Qev(), this.$ev = t), this.Wev = e, this.Kev()
+    }
+    ClearExternalVisibilityProvider(t) {
+        if (this.$ev === t) {
+            this.$ev.OnDetached && this.$ev.OnDetached();
+            t = this.Wev;
+            if (this.$ev = void 0, this.Hev) switch (t) {
+                case "RestoreDefault":
+                    this.Xev();
+                    break;
+                case "KeepHidden":
+                    this.Mfn();
+                    break;
+                case "ForceShow":
+                    this.szr()
+            } else "RestoreDefault" === t && this.Xev()
+        }
+    }
+    NotifyExternalVisibilityChanged(t) {
+        this.$ev === t && this.Kev()
+    }
+    HasExternalVisibilityProvider() {
+        return void 0 !== this.$ev
+    }
+    Kev() {
+        this.$ev && this.Hev && (this.$ev.IsVisible() ? (void 0 !== this.ifn && (TimerSystem_1.TimerSystem.Remove(this.ifn), this.ifn = void 0), void 0 !== this.sxr && (this.Enable(this.sxr, "[SceneItemGuidePathComponent.ApplyExternalVisibility] Provider request show"), this.sxr = void 0), this.szr()) : this.Mfn())
+    }
+    Qev() {
+        EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnScanStart, this.cfn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnScanStart, this.cfn), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CharUseSkill, this.ero) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUseSkill, this.ero), void 0 !== this.ifn && (TimerSystem_1.TimerSystem.Remove(this.ifn), this.ifn = void 0)
+    }
+    Xev() {
+        (this.Entity.GetComponent(0)?.GetBaseInfo())?.ScanFunction?.ScanId ? EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnScanStart, this.cfn) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnScanStart, this.cfn) : this.szr(), this.lfn && !EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CharUseSkill, this.ero) && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseSkill, this.ero)
+    }
 };
-SceneItemGuidePathComponent = SceneItemGuidePathComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(166)], SceneItemGuidePathComponent), exports.SceneItemGuidePathComponent = SceneItemGuidePathComponent;
+SceneItemGuidePathComponent = SceneItemGuidePathComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(167)], SceneItemGuidePathComponent), exports.SceneItemGuidePathComponent = SceneItemGuidePathComponent;
 //# sourceMappingURL=SceneItemGuidePathComponent.js.map

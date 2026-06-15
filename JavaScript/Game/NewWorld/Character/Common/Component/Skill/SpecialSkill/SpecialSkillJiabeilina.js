@@ -44,7 +44,7 @@ class SpecialSkillJiabeilina extends SpecialSkillBase_1.SpecialSkillBase {
     }
     OnActivate() {
         var e = this.SpecialSkillComponent.Entity;
-        this.oRe = e.GetComponent(190), this.rSm && this.oRe?.SetNoUpdateMeshes(this.rSm)
+        this.oRe = e.GetComponent(191), this.rSm && this.oRe?.SetNoUpdateMeshes(this.rSm)
     }
     oSm() {
         if (this.Hte) {

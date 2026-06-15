@@ -11,10 +11,10 @@ const UE = require("ue"),
     LinkageRewardActivityDefine_1 = require("./LinkageRewardActivityDefine");
 class LinkageRewardRewardItemA extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.gOe = void 0, this.uDp = 0, this.OnClickToGet = void 0, this.hJs = () => {
-            1 === this.Pe?.RewardState ? this.OnClickToGet?.(this.Pe.Id, this.GridIndex, !0) : 0 < this.uDp && (this.EJp(), ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.uDp, !0, () => {
+        super(...arguments), this.Pe = void 0, this.gOe = void 0, this.y2p = 0, this.OnClickToGet = void 0, this.hJs = () => {
+            1 === this.Pe?.RewardState ? this.OnClickToGet?.(this.Pe.Id, this.GridIndex, !0) : 0 < this.y2p && (this.yc0(), ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.y2p, !0, () => {
                 TimerSystem_1.TimerSystem.Next(() => {
-                    this.EJp()
+                    this.yc0()
                 })
             }))
         }
@@ -45,7 +45,7 @@ class LinkageRewardRewardItemA extends GridProxyAbstract_1.GridProxyAbstract {
             a = this.GetSprite(5),
             o = this.GetSprite(6),
             n = this.GetItem(8);
-        t?.SetUIActive(!1), a?.SetUIActive(!1), o?.SetUIActive(!1), n?.SetUIActive(!1), !e || (s = (s = ConfigManager_1.ConfigManager.LinkageRewardActivityConfig?.GetById(e.Id))?.KeepDropId && 0 < s.KeepDropId ? s.KeepDropId : s?.DropId ?? 0) <= 0 || (e = e.RewardState, this.k5p(r, 0 !== e), this.q5p(e), t?.SetUIActive(0 === e), a?.SetUIActive(1 === e), o?.SetUIActive(2 === e), n?.SetUIActive(1 === e), (r = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(s)[0]) && this.gOe && (this.uDp = r[0].ItemId, t = {
+        t?.SetUIActive(!1), a?.SetUIActive(!1), o?.SetUIActive(!1), n?.SetUIActive(!1), !e || (s = (s = ConfigManager_1.ConfigManager.LinkageRewardActivityConfig?.GetById(e.Id))?.KeepDropId && 0 < s.KeepDropId ? s.KeepDropId : s?.DropId ?? 0) <= 0 || (e = e.RewardState, this.iWp(r, 0 !== e), this.rWp(e), t?.SetUIActive(0 === e), a?.SetUIActive(1 === e), o?.SetUIActive(2 === e), n?.SetUIActive(1 === e), (r = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(s)[0]) && this.gOe && (this.y2p = r[0].ItemId, t = {
             Data: this.Pe,
             Type: 4,
             ItemConfigId: r[0].ItemId,
@@ -55,7 +55,7 @@ class LinkageRewardRewardItemA extends GridProxyAbstract_1.GridProxyAbstract {
             IsReceivedVisible: 2 === e
         }, this.gOe.Apply(t)))
     }
-    k5p(i, t) {
+    iWp(i, t) {
         var e = [this.GetSprite(1), this.GetSprite(2), this.GetSprite(3)],
             r = e[1];
         if (e.forEach(e => e?.SetUIActive(i)), i && r) {
@@ -65,7 +65,7 @@ class LinkageRewardRewardItemA extends GridProxyAbstract_1.GridProxyAbstract {
             })
         }
     }
-    q5p(i) {
+    rWp(i) {
         const t = this.GetSprite(0);
         if (t) {
             let e = LinkageRewardActivityDefine_1.linkageRewardKeepItemBgSpriteIds.Lock;
@@ -76,7 +76,7 @@ class LinkageRewardRewardItemA extends GridProxyAbstract_1.GridProxyAbstract {
             }))
         }
     }
-    EJp() {
+    yc0() {
         var e = this.gOe?.GetItemGridExtendToggle()?.RootUIComp;
         (e && e.IsValid() || (e = this.GetRootItem()) && e.IsValid()) && ControllerHolder_1.ControllerHolder.UiNavigationNewController?.SetNavigationFocusForView(e, !0)
     }

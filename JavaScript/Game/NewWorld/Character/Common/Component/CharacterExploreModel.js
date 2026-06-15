@@ -24,7 +24,7 @@ class CharacterExploreModel extends ModelBase_1.ModelBase {
     }
     get IsPlayerDrivingMotorcycle() {
         var e = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-        return !!e && !!(e = e.Entity.CheckGetComponent(245)) && "Motorcycle" === e.VehicleType
+        return !!e && !!(e = e.Entity.CheckGetComponent(246)) && "Motorcycle" === e.VehicleType
     }
     jAc(e) {
         if (void 0 !== e) this.VAc = 0 === e ? this.NAc : e;

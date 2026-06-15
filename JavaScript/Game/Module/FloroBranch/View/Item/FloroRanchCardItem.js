@@ -10,7 +10,7 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class FloroRanchCardItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.nY1 = 0, this.ewp = void 0, this.CardType = 0, this.CardData = void 0, this.UnlockConditionText = "", this.OverrideTermViewType = 0, this.OnToggleCallBack = void 0, this.yPu = void 0, this.SPe = void 0, this.kqe = () => {
+        super(...arguments), this.nY1 = 0, this.hDp = void 0, this.CardType = 0, this.CardData = void 0, this.UnlockConditionText = "", this.OverrideTermViewType = 0, this.OnToggleCallBack = void 0, this.yPu = void 0, this.SPe = void 0, this.kqe = () => {
             this.OnToggleCallBack && this.OnToggleCallBack(this.GridIndex, this.nY1)
         }, this.gke = () => !this.yPu || this.yPu(this.GridIndex)
     }
@@ -52,21 +52,21 @@ class FloroRanchCardItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.R2u()
     }
     SetActivityDataType(t) {
-        this.ewp = t
+        this.hDp = t
     }
-    iwp() {
-        return ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.ewp ?? 0)
+    _Dp() {
+        return ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.hDp ?? 0)
     }
     Refresh(t, i, s) {
         this.GetItem(19).SetAlpha(0), this.nY1 = t, 0 === this.CardType ? this.RefreshPhantomCardData() : this.RefreshToyCardData(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), this.CardData.GetName()), this.GetText(13).SetText(this.CardData.Desc), this.GetText(13).bBestFit = !1;
         var t = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRarity(this.CardData.GetRarity()),
             e = (this.GetTexture(5)?.SetUIActive(!0), this.SetTextureShowUntilLoaded(this.CardData.GetIcon(), this.GetTexture(5)), this.SetTextureShowUntilLoaded(this.CardData.GetIcon(), this.GetTexture(18)), this.SetTextureShowUntilLoaded(t.GetRarityDetailCardBigBg(), this.GetTexture(1)), this.SetTextureShowUntilLoaded(t.GetRarityDetailCardSmallBg(), this.GetTexture(2)), this.SetTextureShowUntilLoaded(t.GetSelectTexture(), this.GetTexture(16)), t.IsGoldRarity()),
             e = (this.GetTexture(20)?.SetUIActive(!1), this.GetTexture(21)?.SetUIActive(e || t.IsSpecialRarity()), this.GetTexture(1)?.SetIsGray(!1), this.GetTexture(2)?.SetIsGray(!1), ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCurrencyConfig(3)),
-            t = (this.SetTextureShowUntilLoaded(e.GetIcon(), this.GetTexture(11)), this.GetItem(17)?.SetUIActive(!1), this.iwp());
-        this.UnlockConditionText = 0 === this.CardType ? t.GetCardConditionText(this.nY1) : t.GetToyConditionText(this.nY1), this.Zqp()
+            t = (this.SetTextureShowUntilLoaded(e.GetIcon(), this.GetTexture(11)), this.GetItem(17)?.SetUIActive(!1), this._Dp());
+        this.UnlockConditionText = 0 === this.CardType ? t.GetCardConditionText(this.nY1) : t.GetToyConditionText(this.nY1), this.W4p()
     }
     RefreshPhantomCardData() {
-        var t = this.iwp(),
+        var t = this._Dp(),
             i = (this.GetItem(7)?.SetUIActive(!0), this.GetItem(10)?.SetUIActive(!0), this.CardData = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCardData(this.nY1), this.GetText(12)?.SetText(this.CardData.GetBasicSalary().toString()), ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRaceData(this.CardData.GetRace()));
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), i.GetRaceName()), this.SetTextureShowUntilLoaded(i.SmallIcon, this.GetTexture(8)), this.GetItem(14)?.SetUIActive(this.CardData.IsSpecialPhantom), this.GetItem(15)?.SetUIActive(t.IsCardHasNewLabel(this.nY1)), this.GetText(6)?.ShowTextNew("Farm_CardType1"), this.GetItem(22)?.SetUIActive(!1)
     }
@@ -79,10 +79,10 @@ class FloroRanchCardItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.GetItem(15)?.SetUIActive(!1)
     }
     SetLock() {
-        this.GetText(3)?.SetText("??"), this.GetText(12)?.SetText("+?"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), this.UnlockConditionText), this.GetText(13).bBestFit = !1, this.GetItem(17)?.SetUIActive(!0), this.GetTexture(5)?.SetUIActive(!1), this.Zqp()
+        this.GetText(3)?.SetText("??"), this.GetText(12)?.SetText("+?"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), this.UnlockConditionText), this.GetText(13).bBestFit = !1, this.GetItem(17)?.SetUIActive(!0), this.GetTexture(5)?.SetUIActive(!1), this.W4p()
     }
-    Zqp() {
-        var t = this.iwp(),
+    W4p() {
+        var t = this._Dp(),
             i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId,
             t = t.IsSubDungeonRecommendItem(i, this.nY1, this.CardType),
             i = this.GetSprite(24);

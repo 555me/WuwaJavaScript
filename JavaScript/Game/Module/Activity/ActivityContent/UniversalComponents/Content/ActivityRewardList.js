@@ -8,8 +8,9 @@ const UE = require("ue"),
     GenericLayout_1 = require("../../../../Util/Layout/GenericLayout");
 class ActivityRewardList extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.s4e = void 0, this.a4e = void 0, this.InitCommonGridItem = () => {
-            return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
+        super(...arguments), this.s4e = void 0, this.a4e = void 0, this.ShowReceivedCallBack = void 0, this.InitCommonGridItem = () => {
+            var t = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
+            return t.ShowReceivedCallBack = this.ShowReceivedCallBack, t
         }
     }
     OnRegisterComponent() {

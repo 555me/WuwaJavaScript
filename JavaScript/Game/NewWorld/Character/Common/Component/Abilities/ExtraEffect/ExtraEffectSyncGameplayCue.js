@@ -19,7 +19,7 @@ class SyncGameplayCue extends ExtraEffectBase_1.BuffEffect {
         e && (this.H_C = e[0]?.split("#")?.map(e => Number(e)) ?? [])
     }
     OnCreated() {
-        this.InstigatorEntity?.Valid && this.InstigatorEntityId !== this.OwnerEntity?.Id ? (this.f$o = this.InstigatorEntity, this.koC = this.OwnerEntity?.GetComponent(241), this.qoC = this.f$o?.Entity?.GetComponent(241), this.qoC && this.koC && this.W_C(this.qoC), EventSystem_1.EventSystem.AddWithTarget(this.f$o, EventDefine_1.EEventName.CharGameplayCueChanged, this.j_C)) : CombatLog_1.CombatLog.Error("Skill", this.OwnerEntity, "SyncGameplayCue效果的双方不能是同一人", ["Buff", this.BuffId])
+        this.InstigatorEntity?.Valid && this.InstigatorEntityId !== this.OwnerEntity?.Id ? (this.f$o = this.InstigatorEntity, this.koC = this.OwnerEntity?.GetComponent(242), this.qoC = this.f$o?.Entity?.GetComponent(242), this.qoC && this.koC && this.W_C(this.qoC), EventSystem_1.EventSystem.AddWithTarget(this.f$o, EventDefine_1.EEventName.CharGameplayCueChanged, this.j_C)) : CombatLog_1.CombatLog.Error("Skill", this.OwnerEntity, "SyncGameplayCue效果的双方不能是同一人", ["Buff", this.BuffId])
     }
     OnRemoved() {
         this.f$o && EventSystem_1.EventSystem.RemoveWithTarget(this.f$o, EventDefine_1.EEventName.CharGameplayCueChanged, this.j_C)

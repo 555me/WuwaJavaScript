@@ -75,7 +75,7 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem {
             })
         }
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        e && (i = e.Entity.GetComponent(3)) && (e = i.ActorLocationProxy, this.UpdateItemIsInDistance(e)), this.UpdateVisibleRelativeState()
+        e && (i = e.Entity.GetComponent(3)) && (e = i.ActorLocationProxy, this.UpdateItemIsInDistance(e)), this.UpdateVisibleRelativeState(), this.UpdateMultiMapFloorSelectedState()
     }
     OnDestroy() {
         1 === this.MapType && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterDailyQuestNotifyRange, this.TreeConfigId, this.NodeId, 1)
@@ -87,7 +87,14 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem {
         return new TaskMarkItemView_1.TaskMarkItemView(this)
     }
     OnUpdate(t) {
-        this.UpdateItemIsInDistance(t), this.UpdateVisibleRelativeState(), this.hRi(t)
+        this.UpdateItemIsInDistance(t), this.UpdateVisibleRelativeState(), this.hRi(t), 1 === this.MapType && this.UpdateMultiMapFloorSelectedState()
+    }
+    UpdateMultiMapFloorSelectedState() {
+        var t = this.IsSelectThisFloor;
+        this.IsSelectThisFloor = this.GetIsSelectThisFloor(), t !== this.IsSelectThisFloor && this._il()
+    }
+    _il() {
+        this.InnerView && !this.IsDestroy && this.InnerView.UpdateIcon()
     }
     GetTitleText() {
         var t = ModelManager_1.ModelManager.QuestNewModel;

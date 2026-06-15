@@ -22,7 +22,7 @@ const UE = require("ue"),
     InteractionDefine_1 = require("../InteractionDefine");
 class InteractionHint extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this.$_i = void 0, this.Y_i = 0, this.J_i = void 0, this.z_i = void 0, this.Z_i = void 0, this.XJs = void 0, this.tui = void 0, this.iui = void 0, this.oui = void 0, this.rui = void 0, this.ETt = 0, this.apt = void 0, this.nui = void 0, this.sui = void 0, this.stp = void 0, this.atp = void 0, this.aui = !1, this.htp = void 0, this.Fhc = !1, this.wDe = 0, this.Mfu = void 0, this.i_0 = void 0, this.VT1 = void 0, this.XBo = () => {
+        super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0, this.$_i = void 0, this.Y_i = 0, this.J_i = void 0, this.z_i = void 0, this.Z_i = void 0, this.XJs = void 0, this.tui = void 0, this.iui = void 0, this.oui = void 0, this.rui = void 0, this.ETt = 0, this.apt = void 0, this.nui = void 0, this.sui = void 0, this._tp = void 0, this.utp = void 0, this.aui = !1, this.ctp = void 0, this.Fhc = !1, this.wDe = 0, this.Mfu = void 0, this.Yrv = void 0, this.VT1 = void 0, this.XBo = () => {
             this.RefreshChangeInteractionAction()
         }, this.o21 = t => {
             t.TrackTarget === this.wDe && this.P5e()
@@ -30,9 +30,9 @@ class InteractionHint extends UiPanelBase_1.UiPanelBase {
             t.TrackTarget === this.wDe && this.P5e()
         }, this.P5e = () => {
             if (this.Z_i)
-                if (this.i_0) {
-                    const e = this.EWp(this.i_0.Info.IconType);
-                    var t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.i_0.Info.Text) ?? this.i_0.Info.Text;
+                if (this.Yrv) {
+                    const e = this.Ge0(this.Yrv.Info.IconType);
+                    var t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.Yrv.Info.Text) ?? this.Yrv.Info.Text;
                     this.$_i.SetToggleTexture(e, !1), void this.$_i.SetToggleText(t)
                 } else {
                     t = !!ModelManager_1.ModelManager.TrackModel.IsTargetTracking(this.wDe) && this.Mfu?.IsSpotViewShow();
@@ -47,9 +47,9 @@ class InteractionHint extends UiPanelBase_1.UiPanelBase {
         }, this.uui = () => {
             this.iui && this.iui(this)
         }, this.Ngo = t => {
-            this.stp && this.stp(t, this.ActorIndex)
+            this._tp && this._tp(t, this.ActorIndex)
         }, this.GFo = t => {
-            this.atp && this.atp(t, this.ActorIndex)
+            this.utp && this.utp(t, this.ActorIndex)
         }, this.cui = 0
     }
     OnRegisterComponent() {
@@ -82,22 +82,22 @@ class InteractionHint extends UiPanelBase_1.UiPanelBase {
         return this.PlayDisappearSequence()
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.XBo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrackMark, this.o21), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnTrackMark, this.n21), this.z_i && this.z_i.Entity && (EventSystem_1.EventSystem.HasWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnEntityNameChanged, this.P5e) && EventSystem_1.EventSystem.RemoveWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnEntityNameChanged, this.P5e), EventSystem_1.EventSystem.HasWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.P5e)) && EventSystem_1.EventSystem.RemoveWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.P5e), this.Cui(), this.$_i = void 0, this.Z_i.OnSelfLanguageChange.Unbind(), this.Z_i = void 0, this.J_i = void 0, this.tui = void 0, this.Y_i = -1, this.z_i = void 0, this.i_0 = void 0, this.XJs = void 0, this.oui = void 0, this.rui = void 0
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.XBo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrackMark, this.o21), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnTrackMark, this.n21), this.z_i && this.z_i.Entity && (EventSystem_1.EventSystem.HasWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnEntityNameChanged, this.P5e) && EventSystem_1.EventSystem.RemoveWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnEntityNameChanged, this.P5e), EventSystem_1.EventSystem.HasWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.P5e)) && EventSystem_1.EventSystem.RemoveWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.P5e), this.Cui(), this.$_i = void 0, this.Z_i.OnSelfLanguageChange.Unbind(), this.Z_i = void 0, this.J_i = void 0, this.tui = void 0, this.Y_i = -1, this.z_i = void 0, this.Yrv = void 0, this.XJs = void 0, this.oui = void 0, this.rui = void 0
     }
     Refresh(t, i, e) {
-        this.Y_i = this.GridIndex, this.i_0 = void 0, t && (this.J_i = t.GetComponent(131), this.z_i = t.GetComponent(130), this.wDe = t.GetComponent(0)?.GetPbDataId() ?? 0, this.Mfu = t.GetComponent(328), this.z_i && (this.ETt = this.z_i.DropItemId, this.ETt && (this.apt = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.ETt)), this.VT1 && (EventSystem_1.EventSystem.RemoveWithTarget(this.VT1, EventDefine_1.EEventName.OnEntityNameChanged, this.P5e), EventSystem_1.EventSystem.RemoveWithTarget(this.VT1, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.P5e)), this.VT1 = this.z_i.Entity, EventSystem_1.EventSystem.AddWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnEntityNameChanged, this.P5e), EventSystem_1.EventSystem.AddWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.P5e)), t = this.KSl(this.apt), this.nui = UE.Color.FromHex(t), this.Fhc = ModelManager_1.ModelManager.InteractionModel.GetToggleGray(this.ActorIndex), t = this.$_i.GetToggleItem(), this.Fhc ? t.SetToggleState(2) : t.SetToggleState(0, !1), this.P5e(), this.dui(), this.rIn(), this.rui?.ResetLongPress())
+        this.Y_i = this.GridIndex, this.Yrv = void 0, t && (this.J_i = t.GetComponent(132), this.z_i = t.GetComponent(131), this.wDe = t.GetComponent(0)?.GetPbDataId() ?? 0, this.Mfu = t.GetComponent(330), this.z_i && (this.ETt = this.z_i.DropItemId, this.ETt && (this.apt = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.ETt)), this.VT1 && (EventSystem_1.EventSystem.RemoveWithTarget(this.VT1, EventDefine_1.EEventName.OnEntityNameChanged, this.P5e), EventSystem_1.EventSystem.RemoveWithTarget(this.VT1, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.P5e)), this.VT1 = this.z_i.Entity, EventSystem_1.EventSystem.AddWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnEntityNameChanged, this.P5e), EventSystem_1.EventSystem.AddWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, this.P5e)), t = this.KSl(this.apt), this.nui = UE.Color.FromHex(t), this.Fhc = ModelManager_1.ModelManager.InteractionModel.GetToggleGray(this.ActorIndex), t = this.$_i.GetToggleItem(), this.Fhc ? t.SetToggleState(2) : t.SetToggleState(0, !1), this.P5e(), this.dui(), this.rIn(), this.rui?.ResetLongPress())
     }
     RefreshByExternalInfo(t, i) {
-        this.Y_i = i, this.J_i = void 0, this.z_i = void 0, this.wDe = 0, this.Mfu = void 0, this.ETt = 0, this.apt = void 0, this.i_0 = t, this.Fhc = !1;
+        this.Y_i = i, this.J_i = void 0, this.z_i = void 0, this.wDe = 0, this.Mfu = void 0, this.ETt = 0, this.apt = void 0, this.Yrv = t, this.Fhc = !1;
         this.$_i.GetToggleItem().SetToggleState(0, !1);
-        i = this.EWp(t.Info.IconType), this.$_i.SetToggleTexture(i, !1), i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Info.Text) ?? t.Info.Text;
+        i = this.Ge0(t.Info.IconType), this.$_i.SetToggleTexture(i, !1), i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Info.Text) ?? t.Info.Text;
         this.$_i.SetToggleText(i), this.XJs.SetUIActive(!1), this.rIn(), this.rui?.ResetLongPress()
     }
-    EWp(t) {
+    Ge0(t) {
         return this.vui(t)
     }
     Clear() {
-        this.Y_i = -1, this.J_i = void 0, this.z_i = void 0, this.i_0 = void 0
+        this.Y_i = -1, this.J_i = void 0, this.z_i = void 0, this.Yrv = void 0
     }
     OnSelected(t) {
         this.SetSelected(!0)
@@ -124,7 +124,7 @@ class InteractionHint extends UiPanelBase_1.UiPanelBase {
             i = (this.rui.ResetLongPress(), void 0 !== ModelManager_1.ModelManager.InteractionModel.LockInteractionEntity ? InputMappingsDefine_1.actionMappings.UI键盘F手柄A : InputMappingsDefine_1.actionMappings.通用交互),
             i = {
                 ActionOrAxisName: i,
-                IsLongPressDisable: this.htp ?? !this.aui,
+                IsLongPressDisable: this.ctp ?? !this.aui,
                 LongPressTime: t.AutoLongPressTime,
                 DelayPressTime: t.ShowLongPressTime,
                 IsShowLongPressWhenPress: !0,
@@ -136,7 +136,7 @@ class InteractionHint extends UiPanelBase_1.UiPanelBase {
         this.rui?.RefreshByActionOrAxis(i)
     }
     ForceSetLongPressDisable(t) {
-        this.htp = t, this.rui?.SetLongPressDisable(t)
+        this.ctp = t, this.rui?.SetLongPressDisable(t)
     }
     SetLongPressTime(t) {
         this.rui?.SetLongPressTime(t)
@@ -147,7 +147,7 @@ class InteractionHint extends UiPanelBase_1.UiPanelBase {
     pui() {
         var t = ModelManager_1.ModelManager.InteractionModel.GetOptionNameByIndex(this.ActorIndex);
         if (t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 36, "[InteractionHint]GetInteractText", ["optionName", t]), t;
-        if ((0, RegisterComponent_1.isComponentInstance)(this.J_i, 212)) {
+        if ((0, RegisterComponent_1.isComponentInstance)(this.J_i, 213)) {
             t = this.J_i.GetInteractController().DefaultShowOption;
             if (t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 36, "[InteractionHint]GetInteractText", ["showOption", t]), t
         }
@@ -167,7 +167,7 @@ class InteractionHint extends UiPanelBase_1.UiPanelBase {
         }
         if (this.gui()) return i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.ETt), (t = i?.IconMiddle) ?? "";
         if (t = ModelManager_1.ModelManager.InteractionModel.GetConditionIconPath(this.ActorIndex)) return t;
-        if ((0, RegisterComponent_1.isComponentInstance)(this.J_i, 212)) {
+        if ((0, RegisterComponent_1.isComponentInstance)(this.J_i, 213)) {
             i = this.J_i.GetInteractController().GetInteractIcon();
             if ("Collect" === i) {
                 var e = this.J_i.GetInteractController().CreatureData.GetPbEntityInitData(),
@@ -230,7 +230,7 @@ class InteractionHint extends UiPanelBase_1.UiPanelBase {
         this.oui?.SetActive(void 0 === ModelManager_1.ModelManager.InteractionModel.LockInteractionEntity && this.aui && 1 < ModelManager_1.ModelManager.InteractionModel.GetInteractItemCount())
     }
     rIn() {
-        this.rui?.SetLongPressDisable(this.htp ?? !this.aui), this.rui?.SetActive(this.aui)
+        this.rui?.SetLongPressDisable(this.ctp ?? !this.aui), this.rui?.SetActive(this.aui)
     }
     BindOnHover(t) {
         this.tui = t
@@ -242,10 +242,10 @@ class InteractionHint extends UiPanelBase_1.UiPanelBase {
         this.sui = t
     }
     BindOnPointDownCallback(t) {
-        this.stp = t
+        this._tp = t
     }
     BindOnPointUpCallback(t) {
-        this.atp = t
+        this.utp = t
     }
     get ActorIndex() {
         return this.Y_i
@@ -254,7 +254,7 @@ class InteractionHint extends UiPanelBase_1.UiPanelBase {
         return this.cui
     }
     UpdatePriority() {
-        (0, RegisterComponent_1.isComponentInstance)(this.J_i, 212) && (this.cui = this.J_i.GetInteractController().InteractEntity.Priority)
+        (0, RegisterComponent_1.isComponentInstance)(this.J_i, 213) && (this.cui = this.J_i.GetInteractController().InteractEntity.Priority)
     }
     GetButtonForGuide() {
         return this.GetItem(0)

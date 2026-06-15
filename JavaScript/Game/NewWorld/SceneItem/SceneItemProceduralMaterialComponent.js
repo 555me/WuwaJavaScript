@@ -38,7 +38,7 @@ let SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_
         return e ? (this.Lo = e, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 93, "[ProceduralMaterialComp] 组件配置缺失", ["PbDataId", this.EIe?.GetPbDataId()]), !1)
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(217), this.Hte.GetIsSceneInteractionLoadCompleted() ? this.Rnn() : EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.Rnn), !0
+        return this.Hte = this.Entity.GetComponent(218), this.Hte.GetIsSceneInteractionLoadCompleted() ? this.Rnn() : EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.Rnn), !0
     }
     PyC(e, t) {
         for (const r of e.PrimitiveConfigs) {
@@ -70,5 +70,5 @@ let SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_
         } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 93, "[ProceduralMaterialComp] 没有记录该类型交互物的数据，请检查配置", ["type", e])
     }
 };
-SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(359)], SceneItemProceduralMaterialComponent), exports.SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent;
+SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(363)], SceneItemProceduralMaterialComponent), exports.SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent;
 //# sourceMappingURL=SceneItemProceduralMaterialComponent.js.map

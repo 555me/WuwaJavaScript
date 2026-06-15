@@ -32,7 +32,7 @@ class PlotTextAudioComponent {
         return this.lZi = AudioSystem_1.AudioSystem.PostEvent(e, void 0, {
             ExternalSourceName: o.SubtitleSrc,
             ExternalSourceMediaName: i,
-            CallbackMask: 1048584,
+            CallbackMask: 8,
             CallbackHandler: (t, i) => {
                 this.OnAudioPlayCallback(s, e, t, i)
             }
@@ -51,7 +51,7 @@ class PlotTextAudioComponent {
         const o = (0, AudioSystem_1.parseAudioEventPath)(i.AkEvent),
             e = this.wTt;
         return this.dRC = o, this.mRC = 1, this.fRC = t, this.v$e = !0, this.lZi = AudioSystem_1.AudioSystem.PostEvent(o, void 0, {
-            CallbackMask: 1048584,
+            CallbackMask: 8,
             CallbackHandler: (t, i) => {
                 this.OnAudioPlayCallback(e, o, t, i)
             }

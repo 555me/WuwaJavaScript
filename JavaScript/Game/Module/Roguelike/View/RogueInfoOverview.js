@@ -37,7 +37,7 @@ class RogueInfoOverview extends UiPanelBase_1.UiPanelBase {
         this.RoleItem = new RoleSelectItem_1.RoleSelectItem, await this.RoleItem.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.PhantomItem = new PhantomSelectItem_1.PhantomSelectItem(!1), await this.PhantomItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
     }
     OnStart() {
-        this.PhantomItem?.SetToggleRaycastTarget(!1), this.Uho(), this.se0()
+        this.PhantomItem?.SetToggleRaycastTarget(!1), this.Uho(), this.sf0()
     }
     Uho() {
         var i = CommonParamById_1.configCommonParamById.GetIntArrayConfig("RoleAttributeDisplay6"),
@@ -77,12 +77,12 @@ class RogueInfoOverview extends UiPanelBase_1.UiPanelBase {
         }
     }
     SetViewModel(e) {
-        this.HLn = e, this.se0(), this.UpdateAttribute()
+        this.HLn = e, this.sf0(), this.UpdateAttribute()
     }
     RefreshPanel() {
-        this.se0()
+        this.sf0()
     }
-    se0() {
+    sf0() {
         var e, t;
         this.HLn && (void 0 !== (e = this.HLn.PhantomEntry) ? (t = {
             RogueGainEntry: e,

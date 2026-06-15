@@ -24,7 +24,7 @@ let PawnInfoManageComponent = class PawnInfoManageComponent extends EntityCompon
         super(...arguments), this.he = "", this.Om1 = void 0, this.qm1 = void 0, this.Ovr = void 0, this.han = void 0, this.lan = void 0, this._an = -1, this.$of = void 0, this.xrr = void 0, this.KQs = void 0
     }
     OnInit() {
-        return this.Ovr = this.Entity.GetComponent(0), this.han = this.Entity.GetComponent(162), !0
+        return this.Ovr = this.Entity.GetComponent(0), this.han = this.Entity.GetComponent(163), !0
     }
     get LockRange() {
         return this._an
@@ -72,7 +72,7 @@ let PawnInfoManageComponent = class PawnInfoManageComponent extends EntityCompon
         return this.Entity.Id
     }
     get HasQuestOption() {
-        var t = this.Entity.GetComponent(212);
+        var t = this.Entity.GetComponent(213);
         return !!t && !!(t = t.GetInteractController()) && t.HasDynamicOption
     }
     uan() {
@@ -94,5 +94,5 @@ let PawnInfoManageComponent = class PawnInfoManageComponent extends EntityCompon
         return t || ((t = this.Entity.GetComponent(0)?.GetModelConfig()) ? t.名字Z偏移 : 0)
     }
 };
-PawnInfoManageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(130)], PawnInfoManageComponent), exports.PawnInfoManageComponent = PawnInfoManageComponent;
+PawnInfoManageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(131)], PawnInfoManageComponent), exports.PawnInfoManageComponent = PawnInfoManageComponent;
 //# sourceMappingURL=PawnInfoManageComponent.js.map

@@ -32,9 +32,9 @@ class LoginGatewayController extends UiControllerBase_1.UiControllerBase {
         e: for (let o = 0; o < 3; ++o)
             for (let e = 0; e < t.length; ++e) {
                 var i, a = (i = t[e]).host,
-                    [_, l] = this.Bs0(a),
+                    [_, l] = this.xO0(a),
                     _ = (a = _, 2 === o && e === t.length - 1);
-                if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-连接网关(不开启测速)", ["index", e], ["retryIndex", o], ["host", a], ["port", i.port], ["hasHttp", l], ["showConfirmBox", _]), n = await this.SDp(r, a, i.port, _, !1)) break e
+                if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-连接网关(不开启测速)", ["index", e], ["retryIndex", o], ["host", a], ["port", i.port], ["hasHttp", l], ["showConfirmBox", _]), n = await this.P2p(r, a, i.port, _, !1)) break e
             }
         return n
     }
@@ -43,7 +43,7 @@ class LoginGatewayController extends UiControllerBase_1.UiControllerBase {
             n = o.timeoutMs,
             i = [];
         for (const d of e) {
-            var [a] = this.Bs0(d.host);
+            var [a] = this.xO0(d.host);
             i.push(new LoginGateWayDetection_1.LoginGateWayDetection(a, d.port, t, n))
         }
         let _ = !1;
@@ -56,18 +56,18 @@ class LoginGatewayController extends UiControllerBase_1.UiControllerBase {
                     var s = g[e],
                         L = s.Host,
                         s = s.Port,
-                        [u, c] = this.Bs0(L),
+                        [u, c] = this.xO0(L),
                         L = u,
                         u = 2 === o && e === g.length - 1;
-                    if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 63, "LoginProcedure-连接网关(开启测速)", ["index", e], ["retryIndex", o], ["TimeoutMs", n], ["host", L], ["port", s], ["hasHttp", c], ["showConfirmBox", u]), _ = await this.SDp(r, L, s, u, !0)) return _
+                    if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 63, "LoginProcedure-连接网关(开启测速)", ["index", e], ["retryIndex", o], ["TimeoutMs", n], ["host", L], ["port", s], ["hasHttp", c], ["showConfirmBox", u]), _ = await this.P2p(r, L, s, u, !0)) return _
                 }
         }
         return _
     }
-    static Bs0(e) {
+    static xO0(e) {
         return e.startsWith(HTTP_PREFIX_STRING) ? [e.substring(HTTP_PREFIX_STRING.length), !0] : e.startsWith(HTTPS_PREFIX_STRING) ? [e.substring(HTTPS_PREFIX_STRING.length), !0] : [e, !1]
     }
-    static async SDp(e, o, r, t, n) {
+    static async P2p(e, o, r, t, n) {
         ModelManager_1.ModelManager.LoginModel.SetLoginStatus(LoginDefine_1.ELoginStatus.ConvGate), ControllerHolder_1.ControllerHolder.LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.ConvGate), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 8, "LoginProcedure-登录网关", ["host", o], ["port", r], ["LoginTraceId", ModelManager_1.ModelManager.LoginModel.LoginTraceId]);
         var i = await Net_1.Net.ConnectAsync(o, r, 3e3, 1);
         return 0 !== i ? (t && (ModelManager_1.ModelManager.LoginModel.AddLoginFailCount(), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenConfirmBoxByTextId("ConnectGateWayFail")), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 30, "LoginProcedure-登录网关失败！", ["result", i], ["token", e], ["host", o], ["port", r]), LoginController_1.LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.ConvRet, Protocol_1.Aki.Protocol.Q4n.Proto_ConvGateTimeout), !1) : (ModelManager_1.ModelManager.LoginModel.SelectedUdpHost = o, ModelManager_1.ModelManager.LoginModel.UdpHostPickByDetection = n, ModelManager_1.ModelManager.LoginModel.SetReconnectInfo(e, o, r), ModelManager_1.ModelManager.LoginModel.SetLoginStatus(LoginDefine_1.ELoginStatus.ConvRet), ControllerHolder_1.ControllerHolder.LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.ConvRet), !0)

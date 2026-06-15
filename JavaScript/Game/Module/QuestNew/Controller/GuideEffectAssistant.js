@@ -59,7 +59,7 @@ class GuideEffectAssistant extends ControllerAssistantBase_1.ControllerAssistant
         }, this.nro = (e, t, i) => {
             t === Protocol_1.Aki.Protocol.hTs.a3_ && this.zoo.has(e) && (this.$oo === e && (this.iro(), this.$oo = void 0), this.zoo.delete(e))
         }, this.$Ct = e => {
-            e === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && (this.iro(), e = ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest(), this.$oo = e ? e.Id : void 0)
+            e !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && e !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall || (this.iro(), e = ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest(), this.$oo = e ? e.Id : void 0)
         }, this.sAm = -1, this.aAm = void 0, this.hAm = void 0, this.lAm = () => {
             EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.lAm), -1 !== this.sAm && this.aAm && this.hAm && Global_1.Global.BaseCharacter && this._Am(this.sAm, this.aAm, this.hAm)
         }

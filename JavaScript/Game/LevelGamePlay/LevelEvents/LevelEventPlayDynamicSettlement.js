@@ -42,7 +42,7 @@ class LevelEventPlayDynamicSettlement extends LevelGeneralBase_1.LevelEventBase 
         } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 17, "战斗结算镜头效果参数不合法"), this.FinishExecute(!1)
     }
     zDe() {
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(1, [16]), ModelManager_1.ModelManager.BattleUiModel.IsInBattleSettlement = !0, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.PlaySettlementCamera(this.I5l);
+        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(1, [16]), ModelManager_1.ModelManager.BattleUiModel.IsInBattleSettlement = !0, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.PlaySettlementCamera(this.I5l);
         var e = ResourceSystem_1.ResourceSystem.GetLoadedAsset(PreloadConstants_1.BATTLE_SETTLEMENT_TIME_SCALE_CURVE_PATH, UE.CurveFloat),
             e = (this.tRe(e), ControllerHolder_1.ControllerHolder.DamageUiController.SetDamageTimeScaleEnable(!0), Global_1.Global.BaseCharacter?.GetEntityNoBlueprint());
         switch (e && (0 !== this.wQl && (this.aeu = e.GetComponent(23), this.aeu) && (this.vau = this.aeu.AddCue(this.wQl)), e = e.GetComponent(69)) && e.ClearInputCache(0, 0), "BattleSoundWave" === this.fK1 ? AudioSystem_1.AudioSystem.SetState("plot_phantom_arena_battle_state", "ending") : (e = CommonParamById_1.configCommonParamById.GetStringConfig("BattleSettlementAudioEvent")) && AudioSystem_1.AudioSystem.PostEvent(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleSettlementStateChanged, !0), this.I5l) {
@@ -71,7 +71,7 @@ class LevelEventPlayDynamicSettlement extends LevelGeneralBase_1.LevelEventBase 
     }
     iRe(e, t, i, o, r, n, a) {
         var l, s;
-        e?.Valid && (s = e.Entity)?.IsInit && (l = s.GetComponent(135)) && (s = s.GetComponent(1)?.ActorLocationProxy) && Math.abs(s.X - t.X) <= i && Math.abs(s.Y - t.Y) <= i && Math.abs(s.Z - t.Z) <= i && (s = l.SetTimeScale(o, r, n, a, 5), this.$De.set(e, s))
+        e?.Valid && (s = e.Entity)?.IsInit && (l = s.GetComponent(136)) && (s = s.GetComponent(1)?.ActorLocationProxy) && Math.abs(s.X - t.X) <= i && Math.abs(s.Y - t.Y) <= i && Math.abs(s.Z - t.Z) <= i && (s = l.SetTimeScale(o, r, n, a, 5), this.$De.set(e, s))
     }
     z8l() {
         var e = CommonParamById_1.configCommonParamById.GetFloatConfig("BattleSettlementTime") * TimeUtil_1.TimeUtil.InverseMillisecond;

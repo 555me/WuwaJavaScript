@@ -14,11 +14,11 @@ class TsSceneUiTag extends UE.Actor {
     ReceiveBeginPlay() {}
     ReceiveEndPlay() {}
     CalculateSquaredDistance() {
-        const e = CameraController_1.CameraController.Model;
+        const e = CameraController_1.CameraController.MainModel;
         if (!e) return 0;
         let r = void 0;
         if (this.CalculateCamera) {
-            const e = CameraController_1.CameraController.Model;
+            const e = CameraController_1.CameraController.MainModel;
             if (!e) return 0;
             r = e.CameraTransform
         } else {

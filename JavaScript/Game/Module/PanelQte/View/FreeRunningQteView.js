@@ -108,7 +108,7 @@ class FreeRunningQteView extends PanelQteView_1.PanelQteView {
             if (!e?.IsValid()) return !1;
             e = e.CharacterActorComponent?.Entity;
             if (!e) return !1;
-            if (!e.GetComponent(109)?.CanActivateFixHook()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("PanelQte", 67, "[FreeRunningQteView]Fix hook target not exist"), !1
+            if (!e.GetComponent(110)?.CanActivateFixHook()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("PanelQte", 67, "[FreeRunningQteView]Fix hook target not exist"), !1
         }
         return !0
     }

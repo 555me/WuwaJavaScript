@@ -42,10 +42,10 @@ let MotorcycleRoadWayComponent = class MotorcycleRoadWayComponent extends Entity
         return this.qqg && this.qqg.IsValid() || (this.qqg = ControllerHolder_1.ControllerHolder.TransportController.GetTransportSystem()), this.qqg
     }
     static get Dependencies() {
-        return [250, 220]
+        return [251, 221]
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(250), this.Lie = this.Entity.GetComponent(220), this.Lie?.ListenForTagAddOrRemove(motorBanRoadUnlimitedNitroTag, this.jqg), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.ntg), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.IVf), !0
+        return this.Hte = this.Entity.GetComponent(251), this.Lie = this.Entity.GetComponent(221), this.Lie?.ListenForTagAddOrRemove(motorBanRoadUnlimitedNitroTag, this.jqg), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.ntg), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.IVf), !0
     }
     OnEnd() {
         return this.Hte = void 0, this.Lie?.RemoveTagAddOrRemoveListener(motorBanRoadUnlimitedNitroTag, this.jqg), this.Lie = void 0, EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.ntg), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.IVf), !0
@@ -80,7 +80,7 @@ let MotorcycleRoadWayComponent = class MotorcycleRoadWayComponent extends Entity
         return this.nLg
     }
 };
-MotorcycleRoadWayComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(358)], MotorcycleRoadWayComponent), exports.MotorcycleRoadWayComponent = MotorcycleRoadWayComponent;
+MotorcycleRoadWayComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(362)], MotorcycleRoadWayComponent), exports.MotorcycleRoadWayComponent = MotorcycleRoadWayComponent;
 class NearestRoadway {
     constructor() {
         this.NearestPos = Vector_1.Vector.Create(), this.Roadway = void 0

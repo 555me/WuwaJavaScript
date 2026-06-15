@@ -585,7 +585,7 @@ class EditBattleTeamView extends UiTickViewBase_1.UiTickViewBase {
     }
     E4t(e) {
         var t;
-        return !(ModelManager_1.ModelManager.TowerModel.IsOpenFloorFormation() || ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon() || ControllerHolder_1.ControllerHolder.AdamSmasherController.IsInAdamSmasherDungeon() || !ModelManager_1.ModelManager.GameModeModel.IsMulti || (t = ModelManager_1.ModelManager.EditBattleTeamModel.IsInEditBattleTeam(e), ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e)?.IsTrialRole()) || t || !ModelManager_1.ModelManager.EditFormationModel.IsRoleDead(e))
+        return !ModelManager_1.ModelManager.TowerModel.IsOpenFloorFormation() && !ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon() && !(!ModelManager_1.ModelManager.GameModeModel.IsMulti || (t = ModelManager_1.ModelManager.EditBattleTeamModel.IsInEditBattleTeam(e), ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e)?.IsTrialRole()) || t || !ModelManager_1.ModelManager.EditFormationModel.IsRoleDead(e))
     }
     mGe(t) {
         var e = ModelManager_1.ModelManager.EditBattleTeamModel,

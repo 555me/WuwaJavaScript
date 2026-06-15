@@ -88,7 +88,7 @@ class GroupSkillCdInfo {
     }
     OnCountChanged() {
         if (this.sDe?.Valid) {
-            const i = this.sDe.Entity.GetComponent(187);
+            const i = this.sDe.Entity.GetComponent(188);
             var t;
             this.RemainingCount <= 0 ? (t = i.AddTagWithReturnHandle(this.CdTags), this.Oqn.push(t)) : (this.Oqn.forEach(t => {
                 i.RemoveBuffByHandle(t, -1, "技能CD结束移除")
@@ -97,12 +97,12 @@ class GroupSkillCdInfo {
         this.iQe()
     }
     InitCdTags(t) {
-        this.sDe = t, 0 < this.RemainingCount || 0 < this.Oqn.length || this.sDe?.Valid && (t = this.sDe.Entity.GetComponent(187).AddTagWithReturnHandle(this.CdTags), this.Oqn.push(t))
+        this.sDe = t, 0 < this.RemainingCount || 0 < this.Oqn.length || this.sDe?.Valid && (t = this.sDe.Entity.GetComponent(188).AddTagWithReturnHandle(this.CdTags), this.Oqn.push(t))
     }
     ClearCdTags(t) {
         if (this.sDe?.Id === t) {
             if (this.sDe?.Valid) {
-                const i = this.sDe.Entity.GetComponent(187);
+                const i = this.sDe.Entity.GetComponent(188);
                 this.Oqn.forEach(t => {
                     i.RemoveBuffByHandle(t, -1, "实体清理时移除技能CDTag")
                 })

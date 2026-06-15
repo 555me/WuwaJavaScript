@@ -90,11 +90,11 @@ let CommonNpcPerformComponent = CommonNpcPerformComponent_1 = class CommonNpcPer
         if (!t) return !(this.oin = !1);
         this.oin = !0, this.IsBaseRoleNpc = t.SpecialNpcPerformConfig?.Type === IComponent_1.ESpecialNpcType.BaseRoleNpc;
         var e = this.Entity.GetComponent(0);
-        return this.Mne = e.GetPbDataId(), this.Y8e = this.Entity.GetComponent(131), this.Lie = this.Entity.GetComponent(211), this.Lo = t, !0
+        return this.Mne = e.GetPbDataId(), this.Y8e = this.Entity.GetComponent(132), this.Lie = this.Entity.GetComponent(212), this.Lo = t, !0
     }
     OnStart() {
         var t;
-        return super.OnStart(), this.vir.DeepCopy(this.ActorComp.ActorForwardProxy), this.TurnActionController = new PawnTurnActionController_1.PawnTurnActionController(this.Entity), this.PerformGroupController = new NpcPerformGroupController_1.PerformGroupController(this.Entity), this.SightController = new NpcSightController_1.NpcSightController(this.Entity), this.InterestEventController = new NpcInterestEventController_1.NpcInterestEventController(this.Entity), this.ExpressionController = new NpcFacialExpressionController_1.NpcFacialExpressionController(this.Entity.Id), this.oin && (this.InitStateMachine(), this.Owner.IsA(UE.BP_BaseNPC_C.StaticClass()) && ((t = this.Owner).CanPlayerImpact = this.Lo.IsShowStrike, t.CanLookAtPlayer = this.Lo.IsStare, this.KBr = t.CanLookAtPlayer, this.Lo.NpcHitShow ? t.CanPlayerAttack = !0 : t.CanPlayerAttack = !1, this.oin) && (this.Lo.IsShowStrike || this.Lo.NpcHitShow) && t.HitCollision.OnComponentBeginOverlap.Add(this.rin), this.jBr = this.Entity.GetComponent(132), this.jBr && this.jBr.SetSightRange(DEFAULT_SIGHT_RANGE), this.Ore(), this.zLn = this.Entity.GetComponent(53), this.rzr = this.Entity.GetComponent(134)), !0
+        return super.OnStart(), this.vir.DeepCopy(this.ActorComp.ActorForwardProxy), this.TurnActionController = new PawnTurnActionController_1.PawnTurnActionController(this.Entity), this.PerformGroupController = new NpcPerformGroupController_1.PerformGroupController(this.Entity), this.SightController = new NpcSightController_1.NpcSightController(this.Entity), this.InterestEventController = new NpcInterestEventController_1.NpcInterestEventController(this.Entity), this.ExpressionController = new NpcFacialExpressionController_1.NpcFacialExpressionController(this.Entity.Id), this.oin && (this.InitStateMachine(), this.Owner.IsA(UE.BP_BaseNPC_C.StaticClass()) && ((t = this.Owner).CanPlayerImpact = this.Lo.IsShowStrike, t.CanLookAtPlayer = this.Lo.IsStare, this.KBr = t.CanLookAtPlayer, this.Lo.NpcHitShow ? t.CanPlayerAttack = !0 : t.CanPlayerAttack = !1, this.oin) && (this.Lo.IsShowStrike || this.Lo.NpcHitShow) && t.HitCollision.OnComponentBeginOverlap.Add(this.rin), this.jBr = this.Entity.GetComponent(133), this.jBr && this.jBr.SetSightRange(DEFAULT_SIGHT_RANGE), this.Ore(), this.zLn = this.Entity.GetComponent(53), this.rzr = this.Entity.GetComponent(135)), !0
     }
     OnActivate() {
         super.OnActivate(), this.HandleEntryPerform(), this.PerformGroupController.Init(), this.ExpressionController.Init(), this.InterestEventController.Init(), this.SightController.Init(), this.oin && (this.InitAiControllerType(), this.Cin(), this.StateMachine.Start(0), this.gin())
@@ -130,11 +130,11 @@ let CommonNpcPerformComponent = CommonNpcPerformComponent_1 = class CommonNpcPer
     gin() {
         if (this.Lo?.NpcMonsterClosePerform) {
             const e = new MonsterNearbySensory_1.MonsterNearbySensory;
-            e.Init(this.Lo.NpcMonsterClosePerform.Range), e.OnEnterSensoryRange = t => this.OnMonsterNearby(), e.OnExitSensoryRange = t => !(!e.CheckInRange() && 7 === this.StateMachine.CurrentState) || this.StateMachine.Switch(1), this.Ztn = this.Entity.GetComponent(133).AddSensoryInfo(e)
+            e.Init(this.Lo.NpcMonsterClosePerform.Range), e.OnEnterSensoryRange = t => this.OnMonsterNearby(), e.OnExitSensoryRange = t => !(!e.CheckInRange() && 7 === this.StateMachine.CurrentState) || this.StateMachine.Switch(1), this.Ztn = this.Entity.GetComponent(134).AddSensoryInfo(e)
         }
     }
     fin() {
-        0 <= this.Ztn && (this.Entity.GetComponent(133).RemoveSensoryInfo(this.Ztn), this.Ztn = -1)
+        0 <= this.Ztn && (this.Entity.GetComponent(134).RemoveSensoryInfo(this.Ztn), this.Ztn = -1)
     }
     OnPlayerAttack() {
         this.IsInPlot || 1 !== this.StateMachine.CurrentState || this.IdleState.OnPlayerAttack()
@@ -202,7 +202,7 @@ let CommonNpcPerformComponent = CommonNpcPerformComponent_1 = class CommonNpcPer
                     var s = ModelManager_1.ModelManager.CreatureModel;
                     for (const r of i) {
                         var h = s.GetEntityByPbDataId(r);
-                        h?.Valid && (h = h.Entity.GetComponent(202))?.Valid && h.SetUiOpenPerformance(t, e)
+                        h?.Valid && (h = h.Entity.GetComponent(203))?.Valid && h.SetUiOpenPerformance(t, e)
                     }
                 }
             }
@@ -219,7 +219,7 @@ let CommonNpcPerformComponent = CommonNpcPerformComponent_1 = class CommonNpcPer
         this.Lie && (t && !this.Lie.HasTag(-2044964178) && this.Lie.AddTag(-2044964178), !t) && this.Lie.HasTag(-2044964178) && this.Lie.RemoveTag(-2044964178)
     }
     nin() {
-        var t = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(220);
+        var t = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(221);
         return !!t && (t.HasTag(1408042260) || t.HasTag(64219164) || t.HasTag(1733479717))
     }
     Ein() {
@@ -304,5 +304,5 @@ let CommonNpcPerformComponent = CommonNpcPerformComponent_1 = class CommonNpcPer
         this.xwm !== t && ((this.xwm = t) ? (this.SightTarget(Global_1.Global.BaseCharacter.CharacterActorComponent, 1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.OnChangeRole)) : (this.SightTarget(void 0, 1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.OnChangeRole)))
     }
 };
-CommonNpcPerformComponent = CommonNpcPerformComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(202)], CommonNpcPerformComponent), exports.CommonNpcPerformComponent = CommonNpcPerformComponent;
+CommonNpcPerformComponent = CommonNpcPerformComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(203)], CommonNpcPerformComponent), exports.CommonNpcPerformComponent = CommonNpcPerformComponent;
 //# sourceMappingURL=CommonNpcPerformComponent.js.map

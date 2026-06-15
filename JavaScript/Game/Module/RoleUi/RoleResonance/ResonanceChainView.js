@@ -65,7 +65,7 @@ class ResonanceChainView extends UiTabViewBase_1.UiTabViewBase {
             this.Fq(), this.Zco();
             var t = [];
             for (let e = 0; e < RESONANCE_ITEM_COUNT; e++) t.push(this.Ptp(e));
-            this.xKt = new ResonanceChainInfoItem_1.ResonanceChainInfoItem, t.push(this.xKt.CreateByResourceIdAsync("UIItem_ResonanceChainInfo", this.RootItem)), await Promise.all(t), this.Hwp()
+            this.xKt = new ResonanceChainInfoItem_1.ResonanceChainInfoItem, t.push(this.xKt.CreateByResourceIdAsync("UIItem_ResonanceChainInfo", this.RootItem)), await Promise.all(t), this.zDp()
         }
     }
     Fq() {
@@ -73,15 +73,15 @@ class ResonanceChainView extends UiTabViewBase_1.UiTabViewBase {
         for (let e = 0; e < RESONANCE_ITEM_COUNT; e++) this.Fco[e] = this.GetItem(0 + e);
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.$pt.BindSequenceStartEvent(this.owt)
     }
-    Hwp() {
+    zDp() {
         var e = ControllerHolder_1.ControllerHolder.RenderModuleController.GetKuroCurrentUiSceneTransform(),
             t = EffectUtil_1.EffectUtil.GetEffectPath("DA_Fx_Group_UIScene_SystemNew_Line");
         this.EBf = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, e, t, "[ResonanceChainView.CreateSceneEffect]", void 0, 1)
     }
-    jwp(e) {
+    JDp(e) {
         void 0 !== this.EBf && EffectSystem_1.EffectSystem.SetEffectHidden(this.EBf, e, "[ResonanceChainView.SetEffectHidden]")
     }
-    $wp() {
+    ZDp() {
         void 0 !== this.EBf && (EffectSystem_1.EffectSystem.StopEffectById(this.EBf, "[ResonanceChainView.DestroySceneEffect]", !0), this.EBf = void 0)
     }
     Zco() {
@@ -94,10 +94,10 @@ class ResonanceChainView extends UiTabViewBase_1.UiTabViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateRoleResonanceDetailView, this.Hco), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleSystemChangeRole, this.Kco), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleInternalViewQuit, this.Qco)
     }
     OnBeforeShow() {
-        this.PlayMontageStart(), this.bl(), this.ShowItems(), this.jwp(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FinishGuideStepByEvent, "ResonanceChainGuide")
+        this.PlayMontageStart(), this.bl(), this.ShowItems(), this.JDp(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FinishGuideStepByEvent, "ResonanceChainGuide")
     }
     OnBeforeHide() {
-        this.jwp(!0)
+        this.JDp(!0)
     }
     ShowItems() {
         this.kco.forEach(e => {
@@ -151,7 +151,7 @@ class ResonanceChainView extends UiTabViewBase_1.UiTabViewBase {
         this.xKt.Update(e.GetDataId(), this.Vco, e.IsTrialRole())
     }
     OnBeforeDestroy() {
-        this.$wp(), this.kco = void 0, this.Fco = void 0, this.$pt = void 0, this.Zco()
+        this.ZDp(), this.kco = void 0, this.Fco = void 0, this.$pt = void 0, this.Zco()
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
         if (0 === e.length) Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "共鸣链聚焦引导extraParam字段配置错误", ["configParams", e]);

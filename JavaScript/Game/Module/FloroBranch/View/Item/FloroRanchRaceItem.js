@@ -8,10 +8,10 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class FloroRanchRaceItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.HAu = void 0, this.ewp = 0, this.kqe = () => {
+        super(...arguments), this.HAu = void 0, this.hDp = 0, this.kqe = () => {
             var e = {
                 SubDungeonData: this.HAu,
-                ActivityDataType: this.ewp
+                ActivityDataType: this.hDp
             };
             UiManager_1.UiManager.OpenView("FloroRanchRaceSelectView", e)
         }
@@ -28,7 +28,7 @@ class FloroRanchRaceItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     Refresh(e, t, i) {
-        this.HAu = e.SubDungeonData, this.ewp = e.ActivityDataType;
+        this.HAu = e.SubDungeonData, this.hDp = e.ActivityDataType;
         var r = this.HAu.RaceList,
             s = e.RaceId;
         if (this.GetSprite(1)?.SetUIActive(0 === s), 0 === s) {

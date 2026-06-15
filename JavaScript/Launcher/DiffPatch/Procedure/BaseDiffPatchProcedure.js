@@ -74,10 +74,10 @@ class BaseDiffPatchProcedure {
         let r = !0;
         try {
             var i = await t.HasContentOnRemote(),
-                a = (r = await t.DownloadManifests(i), r = await t.ResolveManifests(), await this.RegistryExtraPack(t, this.ViewMgr), this.GetPatchUpdateMode()),
+                a = (r = await t.DownloadManifests(i), r = await t.ResolveManifests(), await this.RegistryExtraPack(t, this.ViewMgr), await this.OnAfterResolveManifests(t), this.GetPatchUpdateMode()),
                 [, n, c] = await t.AnalyzeRequireFiles(a, this.IsFirstTimeUpdateForPackage(), o),
-                [_, u, h] = (await t.DownloadFiles(n, c, !1), await t.ExecutePatch());
-            await t.DownloadMissFiles(u, h, _, !1), await t.MoveSameFiles(), t.ProcessRecord()
+                [_, u, s] = (await t.DownloadFiles(n, c, !1), await t.ExecutePatch());
+            await t.DownloadMissFiles(u, s, _, !1), await t.MoveSameFiles(), t.ProcessRecord()
         } catch (e) {
             r = !1, e instanceof Error ? LauncherLog_1.LauncherLog.ErrorWithStack("下载资源出异常", e) : LauncherLog_1.LauncherLog.Error("下载资源出异常", ["error", e])
         }
@@ -119,16 +119,16 @@ class BaseDiffPatchProcedure {
             n = (i.s_step_id = "end_download_remote_config", new HotPatchLogReport_1.HotPatchLog);
         n.s_step_id = "check_remote_config";
         let c = t;
-        var _, u, h = void 0 === c || e > c.UpdateTime ? e : c.UpdateTime;
-        let s = 0,
+        var _, u, s = void 0 === c || e > c.UpdateTime ? e : c.UpdateTime;
+        let h = 0,
             L = 0;
-        for ([_, u] of o) void 0 === u.UpdateTime || "number" != typeof u.UpdateTime ? (LauncherLog_1.LauncherLog.Error("远程配置文件UpdateTime字段非法！"), n.s_url_prefix = _, n.s_step_result = "remote config field is illegal. field: UpdateTime", HotPatchLogReport_1.HotPatchLogReport.Report(n), L++) : u.UpdateTime < h && (LauncherLog_1.LauncherLog.Error("远程配置文件已过时！", ["prefix", _]), n.s_url_prefix = _, n.s_step_result = "out date", n.i_latest_time = h, n.i_out_date_time = u.UpdateTime, HotPatchLogReport_1.HotPatchLogReport.Report(n), s++);
+        for ([_, u] of o) void 0 === u.UpdateTime || "number" != typeof u.UpdateTime ? (LauncherLog_1.LauncherLog.Error("远程配置文件UpdateTime字段非法！"), n.s_url_prefix = _, n.s_step_result = "remote config field is illegal. field: UpdateTime", HotPatchLogReport_1.HotPatchLogReport.Report(n), L++) : u.UpdateTime < s && (LauncherLog_1.LauncherLog.Error("远程配置文件已过时！", ["prefix", _]), n.s_url_prefix = _, n.s_step_result = "out date", n.i_latest_time = s, n.i_out_date_time = u.UpdateTime, HotPatchLogReport_1.HotPatchLogReport.Report(n), h++);
         if (!c) {
-            if (s <= 0 && L <= 0) return a.success = !1, a.info = "failed, get all remote configs failed.", i.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(a), HotPatchLogReport_1.HotPatchLogReport.Report(i), 0;
-            if (!r) return s > L ? (a.success = !1, a.info = "failed, the most of remote configs is out of date.", i.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(a), HotPatchLogReport_1.HotPatchLogReport.Report(i), 2) : (a.success = !1, a.info = "failed, the most of remote config field is illegal.", i.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(a), HotPatchLogReport_1.HotPatchLogReport.Report(i), 3);
+            if (h <= 0 && L <= 0) return a.success = !1, a.info = "failed, get all remote configs failed.", i.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(a), HotPatchLogReport_1.HotPatchLogReport.Report(i), 0;
+            if (!r) return h > L ? (a.success = !1, a.info = "failed, the most of remote configs is out of date.", i.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(a), HotPatchLogReport_1.HotPatchLogReport.Report(i), 2) : (a.success = !1, a.info = "failed, the most of remote config field is illegal.", i.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(a), HotPatchLogReport_1.HotPatchLogReport.Report(i), 3);
             if (LauncherLog_1.LauncherLog.Info("所有远程配置更新时间戳字段都不可用，强行设置一个远程配置", ["configCount", o.size]), o.size <= 0) return LauncherLog_1.LauncherLog.Error("所有远程配置更新时间戳字段都不可用，并且没有获取到有效的配置个数。"), a.success = !1, a.info = "failed, can not assign a valid remote config.", i.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(a), HotPatchLogReport_1.HotPatchLogReport.Report(i), 0;
-            for (var [, g] of o) {
-                c = g;
+            for (var [, f] of o) {
+                c = f;
                 break
             }
         }
@@ -141,6 +141,9 @@ class BaseDiffPatchProcedure {
         return UE.BlueprintPathsLibrary.FileExists(r) && UE.KuroStaticLibrary.LoadFileToString(i, r) && UE.KuroLauncherLibrary.Decrypt((0, puerts_1.$unref)(i), a) ? (LauncherLog_1.LauncherLog.Info("灰度转版本..."), RemoteConfig_1.RemoteInfo.NewConfig = JSON.parse((0, puerts_1.$unref)(a)), 4) : (r = `${BaseConfigController_1.BaseConfigController.GetMixUri()}/${this.KSr.GetPlatform()}/config.json`, UrlPrefixDownload_1.UrlPrefixSelector.Init(), this.jSr || (UrlPrefixDownload_1.UrlPrefixSelector.Reset(), this.jSr = !0), i = UrlPrefixDownload_1.UrlPrefixSelector.GetAllPrefixList(), (a = new HotPatchLogReport_1.HotPatchLog).s_step_id = "start_download_remote_config", HotPatchLogReport_1.HotPatchLogReport.Report(a), a = {
             success: !0
         }, (o = new HotPatchLogReport_1.HotPatchLog).s_step_id = "end_download_remote_config", void 0 === (t = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.RemoteVersionUpdate, 0)) ? (LauncherLog_1.LauncherLog.Info("获取远程配置上次更新的本地记录失败！"), a.success = !1, a.info = "failed, can not get the last remote config update time from local record.", o.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(a), HotPatchLogReport_1.HotPatchLogReport.Report(o), 1) : (a = new Map, o = await this.yza(i, r, a), this.Eza(t, o, a, e)))
+    }
+    async OnAfterResolveManifests(e) {
+        return Promise.resolve()
     }
 }
 exports.BaseDiffPatchProcedure = BaseDiffPatchProcedure;

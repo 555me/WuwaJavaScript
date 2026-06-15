@@ -37,7 +37,7 @@ class PayShopItemBase extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
         super(), this.Pe = void 0, this.wqe = void 0, this.q3i = !1, this.hJ = ResourceSystem_1.ResourceSystem.InvalidId, this.G3i = void 0, this.ckn = "", this.Gsi = () => {
             HelpController_1.HelpController.OpenHelpById(PayShopDefine_1.MONTH_CARD_HELP_ID)
-        }, this.Drp = !1, this.N3i = !0, this.RefreshRedDotState = !0, this.wqe = t
+        }, this.Urp = !1, this.N3i = !0, this.RefreshRedDotState = !0, this.wqe = t
     }
     Init() {
         this.SetRootActor(this.wqe.GetOwner(), !0)
@@ -126,14 +126,14 @@ class PayShopItemBase extends UiPanelBase_1.UiPanelBase {
     K3i() {
         var t = this.Pe.GetShopTipsText?.(),
             i = this.GetText(4);
-        this.Drp && 0 < this.Pe.OnceBuyLimitCount ? (i.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "SingleBuyLimit", this.Pe.OnceBuyLimitCount)) : this.N3i && !StringUtils_1.StringUtils.IsEmpty(t) ? (i.SetUIActive(!0), i.SetText(t)) : i.SetUIActive(!1)
+        this.Urp && 0 < this.Pe.OnceBuyLimitCount ? (i.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "SingleBuyLimit", this.Pe.OnceBuyLimitCount)) : this.N3i && !StringUtils_1.StringUtils.IsEmpty(t) ? (i.SetUIActive(!0), i.SetText(t)) : i.SetUIActive(!1)
     }
     SetLeftTimeTextShowOnceBuy(t) {
         var i;
-        this.Drp = t, this.Pe && (t = this.Pe.OnceBuyLimitCount, (i = this.GetText(4)).SetUIActive(this.Drp && 0 < t), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "SingleBuyLimit", t))
+        this.Urp = t, this.Pe && (t = this.Pe.OnceBuyLimitCount, (i = this.GetText(4)).SetUIActive(this.Urp && 0 < t), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "SingleBuyLimit", t))
     }
     SetLeftTimeTextShowState(t) {
-        this.N3i = t, this.Pe && !this.Drp && (t = this.Pe.GetShopTipsText?.(), this.GetText(4).SetUIActive(this.N3i && !StringUtils_1.StringUtils.IsEmpty(t)))
+        this.N3i = t, this.Pe && !this.Urp && (t = this.Pe.GetShopTipsText?.(), this.GetText(4).SetUIActive(this.N3i && !StringUtils_1.StringUtils.IsEmpty(t)))
     }
     SetNameTextShowState(t) {
         this.GetText(5).SetUIActive(t)

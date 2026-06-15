@@ -36,11 +36,11 @@ class ItemDeliverView extends UiViewBase_1.UiViewBase {
                                             D8n: o.GetCurrentCount()
                                         }],
                                         m9n: o.GetNeedCount(),
-                                        V9n: Protocol_1.Aki.Protocol.V9n.Proto_ItemIds
+                                        V9n: Protocol_1.Aki.Protocol.V9n.$fp
                                     };
                                     switch (o.HandInType) {
                                         case "ItemIds":
-                                            r.V9n = Protocol_1.Aki.Protocol.V9n.Proto_ItemIds;
+                                            r.V9n = Protocol_1.Aki.Protocol.V9n.$fp;
                                             break;
                                         case "ItemType":
                                             r.V9n = Protocol_1.Aki.Protocol.V9n.H9n

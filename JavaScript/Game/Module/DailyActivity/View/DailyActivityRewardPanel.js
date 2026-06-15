@@ -16,7 +16,7 @@ class DailyActivityRewardPanel extends UiPanelBase_1.UiPanelBase {
             var t = this.DataAdapter;
             const i = t.GetCanRewardIdList();
             t.RequestReward(i, () => {
-                this.Yxp(i)
+                this.yGp(i)
             })
         }, this.d2t = () => {
             var t = new DailyActivityRewardItem_1.DailyActivityRewardItem;
@@ -62,7 +62,7 @@ class DailyActivityRewardPanel extends UiPanelBase_1.UiPanelBase {
         var i;
         0 !== this.s2t.length && (i = this.s2t[0])[0] <= t && (this.sqe(i[1]), this.s2t.shift())
     }
-    async zxp(i) {
+    async SGp(i) {
         let s = -1;
         for (let t = 0; t < this.avt.length; t++)
             if (this.avt[t].RewardId === i) {
@@ -71,13 +71,13 @@ class DailyActivityRewardPanel extends UiPanelBase_1.UiPanelBase {
             } var t;
         s < 0 || (t = this.H3e.GetLayoutItemList()[s]) && t.GetRootItem()?.IsValid() && (await t.PlayRewardAnimAsync(), t.RefreshSelf())
     }
-    async Jxp(t) {
-        t = t.map(async t => this.zxp(t));
+    async MGp(t) {
+        t = t.map(async t => this.SGp(t));
         await Promise.all(t)
     }
-    Yxp(t) {
+    yGp(t) {
         var i = new UiAsyncTask_1.UiAsyncTask("Reward", async () => {
-            await this.Jxp(t)
+            await this.MGp(t)
         });
         this.RunAsyncTask(i)
     }

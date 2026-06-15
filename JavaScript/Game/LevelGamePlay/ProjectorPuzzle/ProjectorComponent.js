@@ -44,7 +44,7 @@ let ProjectorComponent = ProjectorComponent_1 = class ProjectorComponent extends
         }
     }
     static get Dependencies() {
-        return [217, 0]
+        return [218, 0]
     }
     get ProjectorConfig() {
         return this.Lo
@@ -81,7 +81,7 @@ let ProjectorComponent = ProjectorComponent_1 = class ProjectorComponent extends
         return this.Lo = t, this.EIe = this.Entity.GetComponent(0), this.Lo ? ((t = ProjectorPatternById_1.configProjectorPatternById.GetConfig(this.Lo.ProjectorPatternId)) ? (this.wUC = t, this.K0h = t.ProjectedMeshPath ?? "", this.PUC = t.BackgroundDecalPath ?? "", this.AUC = this.Lo.BackgroundEntityId ?? 0, this.GUC(this.Lo.RotationTargetAngles ?? [])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorComponent找不到投影仪玩法配置", ["ProjectorPatternId", this.Lo.ProjectorPatternId]), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("ProjectorPuzzle", 100, "ProjectorComponent配置缺失", ["PbDataId", this.EIe?.GetPbDataId()]), !1)
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(217), this.BUC || (this.BUC = new CustomPromise_1.CustomPromise), this.Lo && this.wUC ? this.Hte ? this.Hte.GetIsSceneInteractionLoadCompleted() ? this.Rnn() : EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.Rnn) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorComponent缺少SceneItemActorComponent", ["PbDataId", this.EIe?.GetPbDataId()]), this.qUC(!1)) : this.qUC(!1), !0
+        return this.Hte = this.Entity.GetComponent(218), this.BUC || (this.BUC = new CustomPromise_1.CustomPromise), this.Lo && this.wUC ? this.Hte ? this.Hte.GetIsSceneInteractionLoadCompleted() ? this.Rnn() : EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.Rnn) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorComponent缺少SceneItemActorComponent", ["PbDataId", this.EIe?.GetPbDataId()]), this.qUC(!1)) : this.qUC(!1), !0
     }
     OnEnd() {
         return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.Rnn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.Rnn), this.OUC("[ProjectorComponent] End"), this.qUC(!1), !0
@@ -103,5 +103,5 @@ let ProjectorComponent = ProjectorComponent_1 = class ProjectorComponent extends
         this.BUC && !this.BUC.IsFulfilled() && this.BUC.SetResult(t)
     }
 };
-ProjectorComponent = ProjectorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(360)], ProjectorComponent), exports.ProjectorComponent = ProjectorComponent;
+ProjectorComponent = ProjectorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(364)], ProjectorComponent), exports.ProjectorComponent = ProjectorComponent;
 //# sourceMappingURL=ProjectorComponent.js.map

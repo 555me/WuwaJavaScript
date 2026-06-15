@@ -31,7 +31,7 @@ class Blackboard extends BehaviorTreeTagComponent_1.BehaviorTreeTagContainer {
             var e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.BoundParentTreeId);
             if (e) return e.GetBlackBoard().TaskMarkTableId
         }
-        return !this.UseInnerTrackIconId && this.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && this.IsChallengeUi() ? GeneralLogicTreeDefine_1.CHALLENGELEVELPLAY_TRACKICONID : this.fQt
+        return !this.UseInnerTrackIconId && this.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && this.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall && this.IsChallengeUi() ? GeneralLogicTreeDefine_1.CHALLENGELEVELPLAY_TRACKICONID : this.fQt
     }
     get IsTrackBoundToParent() {
         return void 0 !== this.BoundParentTreeId
@@ -66,6 +66,7 @@ class Blackboard extends BehaviorTreeTagComponent_1.BehaviorTreeTagContainer {
     }
     Init(e, t, i, r, s, o, n, a) {
         switch (this.BtType = e, this.TreeIncId = t, this.TreeConfigId = i, this.gQt = r, this.CurrentDungeonId = r, this.OnlineType = o, this.ZU_ = n, this.NoExpression = a, this.fQt = s, this.BtType) {
+            case Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall:
             case Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest:
                 this.TrackSource = 5;
                 break;
@@ -196,7 +197,7 @@ class Blackboard extends BehaviorTreeTagComponent_1.BehaviorTreeTagContainer {
         return this.ContainTag(17) && (t = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.TreeIncId))?.BindingExpressionHolder?.IsValid() ? t.BindingExpressionHolder.GetShowData(e) : this.CreateOriginalShowData(e)
     }
     CreateOriginalShowData(e = !0) {
-        var t = this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest ? ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.TreeConfigId)?.NameKey : void 0;
+        var t = this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest || this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall ? ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.TreeConfigId)?.NameKey : void 0;
         if (!e) return MissionViewDefine_1.BehaviorTreeViewShowData.Create(this.BtType, this.TreeIncId, this.TreeConfigId, this.IsChallengeUi(), this.TaskMarkTableId, this.ZU_, t, this.UiTrackTextInfo.MainTitle, this.UiTrackTextInfo.SubTitles, this.BoundParentTreeId);
         let i = void 0;
         var r, e = this.UiTrackTextInfo.MainTitle;

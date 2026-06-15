@@ -8,12 +8,16 @@ const Log_1 = require("../../../Core/Common/Log"),
     AreaByAreaId_1 = require("../../../Core/Define/ConfigQuery/AreaByAreaId"),
     AreaByCountryAndLevel_1 = require("../../../Core/Define/ConfigQuery/AreaByCountryAndLevel"),
     AreaByLevel_1 = require("../../../Core/Define/ConfigQuery/AreaByLevel"),
+    AreaFunctionById_1 = require("../../../Core/Define/ConfigQuery/AreaFunctionById"),
     AreaReportByAreaId_1 = require("../../../Core/Define/ConfigQuery/AreaReportByAreaId"),
     AreaReportByAreaIdAndStage_1 = require("../../../Core/Define/ConfigQuery/AreaReportByAreaIdAndStage"),
     MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang"),
     ConfigBase_1 = require("../../../Core/Framework/ConfigBase"),
     ExploreProgressDefine_1 = require("../ExploreProgress/ExploreProgressDefine");
 class AreaConfig extends ConfigBase_1.ConfigBase {
+    constructor() {
+        super(...arguments), this.nx0 = new Map
+    }
     GetAreaLocalName(e) {
         let r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e);
         return r = r || ""
@@ -31,6 +35,14 @@ class AreaConfig extends ConfigBase_1.ConfigBase {
     GetAreaAtmosphereInfo(e) {
         return AreaAtmosphereInfoById_1.configAreaAtmosphereInfoById.GetConfig(e)
     }
+    GetAreaFunction(e) {
+        var r, o = this.nx0.get(e);
+        return o || ((o = AreaFunctionById_1.configAreaFunctionById.GetConfig(e)) ? (r = JSON.parse(o.Data), o = {
+            Id: o.Id,
+            Desc: "",
+            Data: r
+        }, this.nx0.set(e, o), o) : void 0)
+    }
     GetAreaConfigByCountryAndLevel(e, r) {
         return AreaByCountryAndLevel_1.configAreaByCountryAndLevel.GetConfigList(e, r)
     }
@@ -46,13 +58,13 @@ class AreaConfig extends ConfigBase_1.ConfigBase {
             let e = a.Father,
                 r = 50;
             for (; n > ExploreProgressDefine_1.AREA_LEVEL && 0 < r;) {
-                var A = this.GetAreaInfo(e);
-                if (!A) break;
-                if ((e = A.Father) === o) {
+                var i = this.GetAreaInfo(e);
+                if (!i) break;
+                if ((e = i.Father) === o) {
                     Log_1.Log.CheckError() && Log_1.Log.Error("Area", 63, "区域配置->获取所属一级区域出现闭环，请联系策划检查配置", ["parentAreaId", e], ["areaId", o], ["level", n], ["ret", t]);
                     break
                 }
-                n = A.Level, t = A.Level === ExploreProgressDefine_1.AREA_LEVEL ? A.AreaId : 0, --r
+                n = i.Level, t = i.Level === ExploreProgressDefine_1.AREA_LEVEL ? i.AreaId : 0, --r
             }
             r <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error("Area", 63, "区域配置->获取所属一级区域次数超过上限，请联系策划检查配置", ["parentAreaId", e], ["areaId", o], ["level", n], ["ret", t]), n > ExploreProgressDefine_1.AREA_LEVEL && Log_1.Log.CheckError() && Log_1.Log.Error("Area", 63, "区域配置->获取所属一级区域,查找失败>请联系策划检查配置", ["areaId", o], ["level", n], ["ret", t])
         }

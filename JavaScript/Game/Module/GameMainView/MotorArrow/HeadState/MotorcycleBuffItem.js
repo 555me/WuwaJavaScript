@@ -58,7 +58,7 @@ class MotorcycleBattleBuff extends UiPanelBase_1.UiPanelBase {
         this.IsFree || (Time_1.Time.WorldTime > this.CloseTime && this.SetActive(!1), (e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Valid && (e = e.Entity.GetComponent(3).ActorLocationProxy, t = MathUtils_1.MathUtils.CommonTempVector, e.Addition(this.yB, t), this.RootItem?.SetUIRelativeLocation(t.ToUeVectorOld())))
     }
     RefreshHeadStateRotation() {
-        var e = CameraController_1.CameraController.CameraRotator,
+        var e = CameraController_1.CameraController.MainModel.CameraRotator,
             t = MathUtils_1.MathUtils.CommonTempRotator;
         t.Yaw = e.Yaw + 90, t.Roll = e.Pitch - 90, t.Pitch = 0, this.RootItem.SetUIRelativeRotation(t.ToUeRotator())
     }

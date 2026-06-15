@@ -39,6 +39,9 @@ class GiftPackage {
     get ShowType() {
         return this.showtype()
     }
+    get CheckGoodsMethod() {
+        return this.checkgoodsmethod()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -81,6 +84,10 @@ class GiftPackage {
     }
     showtype() {
         var t = this.J7.__offset(this.z7, 14);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    checkgoodsmethod() {
+        var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

@@ -43,7 +43,7 @@ let UiMotorRoleComponent = class UiMotorRoleComponent extends UiModelComponentBa
     }
     Refresh() {
         var e = this.Vxg.Model;
-        const i = this.Owner.CheckGetComponent(35);
+        const i = this.Owner.CheckGetComponent(36);
         if ("" !== i.GetAnimPath()) {
             const s = e.CheckGetComponent(15);
             this.Wxg(), this.qDg(i.GetAnimPath(), o => {
@@ -79,5 +79,5 @@ let UiMotorRoleComponent = class UiMotorRoleComponent extends UiModelComponentBa
         this.nlg !== UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.nlg), this.nlg = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue)
     }
 };
-UiMotorRoleComponent = __decorate([(0, UiModelComponentInterface_1.RegisterUiModelComponentImplements)(0), (0, UiModelComponentDefine_1.RegisterUiModelComponent)(37)], UiMotorRoleComponent), exports.UiMotorRoleComponent = UiMotorRoleComponent;
+UiMotorRoleComponent = __decorate([(0, UiModelComponentInterface_1.RegisterUiModelComponentImplements)(0), (0, UiModelComponentDefine_1.RegisterUiModelComponent)(38)], UiMotorRoleComponent), exports.UiMotorRoleComponent = UiMotorRoleComponent;
 //# sourceMappingURL=UiMotorRoleComponent.js.map

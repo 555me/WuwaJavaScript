@@ -145,7 +145,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
             }
         }, this.RecordMove = (t, e, r) => {
             var a, i, o;
-            CharacterGasDebugComponent_1.$qr && t?.Valid && this.Yqr(this.Entity) && (a = this.Entity, (i = new Array).push(CharacterGasDebugComponent_1.SecondsSinceStartup()), i.push(CharacterGasDebugComponent_1.Jqr(Date.now())), a?.GetComponent(105) ? i.push("角色") : i.push("怪物"), o = a?.CheckGetComponent(0).GetPbDataId(), i.push(o.toFixed(0)), o = a?.GetComponent(3).Actor.GetName(), i.push(o), i.push(e.toString()), i.push(ESkillGenreName[r]), o = a.GetComponent(185), i.push(o.GetCurrentValue(EAttributeId.Proto_Atk).toFixed()), i.push(o.GetCurrentValue(EAttributeId.Proto_Crit).toFixed()), i.push(o.GetCurrentValue(EAttributeId.Proto_CritDamage).toFixed()), i.push(o.GetCurrentValue(EAttributeId.Proto_Life).toFixed()), i.push(o.GetCurrentValue(EAttributeId.Proto_Def).toFixed()), i.push(o.GetCurrentValue(EAttributeId.Proto_DamageChange).toFixed()), CharacterGasDebugComponent_1.eGr.push(i.join(",")), CharacterGasDebugComponent_1.tGr(a, t.Entity, r))
+            CharacterGasDebugComponent_1.$qr && t?.Valid && this.Yqr(this.Entity) && (a = this.Entity, (i = new Array).push(CharacterGasDebugComponent_1.SecondsSinceStartup()), i.push(CharacterGasDebugComponent_1.Jqr(Date.now())), a?.GetComponent(105) ? i.push("角色") : i.push("怪物"), o = a?.CheckGetComponent(0).GetPbDataId(), i.push(o.toFixed(0)), o = a?.GetComponent(3).Actor.GetName(), i.push(o), i.push(e.toString()), i.push(ESkillGenreName[r]), o = a.GetComponent(186), i.push(o.GetCurrentValue(EAttributeId.Proto_Atk).toFixed()), i.push(o.GetCurrentValue(EAttributeId.Proto_Crit).toFixed()), i.push(o.GetCurrentValue(EAttributeId.Proto_CritDamage).toFixed()), i.push(o.GetCurrentValue(EAttributeId.Proto_Life).toFixed()), i.push(o.GetCurrentValue(EAttributeId.Proto_Def).toFixed()), i.push(o.GetCurrentValue(EAttributeId.Proto_DamageChange).toFixed()), CharacterGasDebugComponent_1.eGr.push(i.join(",")), CharacterGasDebugComponent_1.tGr(a, t.Entity, r))
         }, this.RecordInpuuAction = (e, r, a) => {
             if (CharacterGasDebugComponent_1.$qr && void 0 !== ESkillNeedRecordName[e] && this.Yqr(this.Entity) && this.Entity?.GetComponent(3).Active) {
                 var i = this.Entity;
@@ -198,7 +198,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
         return this.iCd.join(" ")
     }
     GetTagDebugStrings() {
-        return this.Entity.GetComponent(220)?.TagContainer.GetDebugString() ?? "找不到tag组件"
+        return this.Entity.GetComponent(221)?.TagContainer.GetDebugString() ?? "找不到tag组件"
     }
     AddSkillLogString(t, ...e) {
         this.rCd.length >= MAX_DEBUG_STRING_NUMS && this.rCd.shift();
@@ -263,7 +263,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
     }
     GetBuffEffectDebugString(t) {
         let e = "";
-        for (const r of this.Entity.GetComponent(187).BuffEffectManager.GetAllEffects()) this.cGr(t, String(r.BuffId)) && (e += `${r.constructor.name} buffId:${r.BuffId} handle:${r.ActiveHandleId}\n`);
+        for (const r of this.Entity.GetComponent(188).BuffEffectManager.GetAllEffects()) this.cGr(t, String(r.BuffId)) && (e += `${r.constructor.name} buffId:${r.BuffId} handle:${r.ActiveHandleId}\n`);
         return e
     }
     GetShieldDebugString(t = "") {
@@ -272,11 +272,11 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
             t = this.Entity.GetComponent(82);
         if (t)
             for (const [, o] of t.GetDebugShieldInfo()) 0 < i.length && !i.some(t => String(o.TemplateId).startsWith(t)) || (e = o.ShieldValue, r = o.Priority, a = o.TemplateId, this.Fqr.push(`Shield magnitude: ${e} priority: ${r} templateId: ` + a));
-        t = this.Entity.GetComponent(185)?.GetLockDebugString(i) ?? "";
+        t = this.Entity.GetComponent(186)?.GetLockDebugString(i) ?? "";
         return "\n\nShields:\n" + this.Fqr.join("\n") + t
     }
     GetAttributeDebugStrings() {
-        var e = this.Entity.GetComponent(185);
+        var e = this.Entity.GetComponent(186);
         if (!e) return "Invalid";
         let r = "";
         for (let t = 1; t < CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX; t++) {
@@ -292,7 +292,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
     }
     GetAllAttributeDebugStrings() {
         this.Vqr.length = 0;
-        var e = this.Entity.GetComponent(185);
+        var e = this.Entity.GetComponent(186);
         for (let t = 1; t < CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX; t++) {
             var r = e.GetBaseValue(t),
                 a = e.GetCurrentValue(t),
@@ -317,7 +317,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
         return t
     }
     GetAllAttributeDebugInfo() {
-        var a = this.Entity.GetComponent(185);
+        var a = this.Entity.GetComponent(186);
         if (!a) return "Invalid";
         let i = "";
         const o = this.ServerDebugInfo?.GSs;
@@ -367,7 +367,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
         return 50 < this.jqr.length && this.jqr.pop(), this.jqr.join("\n")
     }
     DebugResetBaseValue(t, e) {
-        t >= EAttributeId.Proto_Lv && t < CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX && this.Entity.GetComponent(185).SetBaseValue(t, e)
+        t >= EAttributeId.Proto_Lv && t < CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX && this.Entity.GetComponent(186).SetBaseValue(t, e)
     }
     static get IsServerLogOff() {
         return this.mGr
@@ -592,7 +592,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
     }
     GetCltBuffHandleSet() {
         const e = new Set;
-        return this.Entity.GetComponent(225)?.GetAllBuffs()?.forEach(t => e.add(t.Handle)), e
+        return this.Entity.GetComponent(226)?.GetAllBuffs()?.forEach(t => e.add(t.Handle)), e
     }
     Union(e, t) {
         t.forEach(t => !e.has(t) && e.add(t))
@@ -660,7 +660,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
         (i.GetComponent(0)?.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_SceneEntity || i.GetComponent(0)?.GetEntityType() === Protocol_1.Aki.Protocol.kks.HI_ && CharacterGasDebugComponent_1.C_g(i) || i.GetComponent(29)?.GetStatisticsEnable()) && (t = (.001 * (MathUtils_1.MathUtils.LongToNumber(r.WAs) - CharacterGasDebugComponent_1.CGr) - CharacterGasDebugComponent_1.sGr).toFixed(2), a = this.Jqr(r.WAs), this.RecordDamage(i, r, t, a), this.AGr(i, r, t, a), this.PGr(i, r, t, a), this.xGr(i, r))
     }
     static C_g(t) {
-        return !!t.GetComponent(271)
+        return !!t.GetComponent(272)
     }
     static xGr(e, r) {
         var a = e.GetComponent(0);
@@ -735,7 +735,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
                 u.push(n.Type), u.push(n.ConfigId), u.push(n.Name), u.push(o.XAs === Protocol_1.Aki.Protocol.XAs.Proto_FromBullet ? "子弹" : "Buff"), u.push(CharacterGasDebugComponent_1.Oom(o.KAs));
                 let t = ConfigManager_1.ConfigManager.BulletConfig.GetBulletData(i, MathUtils_1.MathUtils.LongToBigInt(o.Mjn).toString(), !1),
                     e = void 0;
-                t || (s = ControllerHolder_1.ControllerHolder.WorldController.GetCustomEntityId(i.Id, 1), (e = EntitySystem_1.EntitySystem.Get(s))?.Valid && (t = ConfigManager_1.ConfigManager.BulletConfig.GetBulletData(e, MathUtils_1.MathUtils.LongToBigInt(o.Mjn).toString()))), u.push(t?.BulletName ?? ""), u.push(o.QAs.toFixed()), u.push((o?.QKd?.Eip ?? 0).toFixed(2));
+                t || (s = ControllerHolder_1.ControllerHolder.WorldController.GetCustomEntityId(i.Id, 1), (e = EntitySystem_1.EntitySystem.Get(s))?.Valid && (t = ConfigManager_1.ConfigManager.BulletConfig.GetBulletData(e, MathUtils_1.MathUtils.LongToBigInt(o.Mjn).toString()))), u.push(t?.BulletName ?? ""), u.push(o.QAs.toFixed()), u.push((o?.QKd?.Iip ?? 0).toFixed(2));
                 n = MathUtils_1.MathUtils.LongToNumber(o.r5n);
                 u.push(n.toString());
                 let r = i.GetComponent(44)?.GetSkillInfo(n)?.SkillName,
@@ -765,14 +765,14 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
             }
         } else h = i.GetComponent(1)?.Owner?.ActorLabel, Log_1.Log.CheckError() && Log_1.Log.Error("Test", 20, "伤害配置为空", ["伤害ID", t], ["Name", h ?? ""])
     }
-    static qs0(t) {
-        return t.y6n === CharacterGasDebugComponent_1.Gs0 ? 0 : t.y6n || t.eSs
+    static YO0(t) {
+        return t.y6n === CharacterGasDebugComponent_1.zO0 ? 0 : t.y6n || t.eSs
     }
     static BGr(r, a, i, o, n) {
         for (let t = 0, e = attributeIdArray.length; t < e; t++) {
             for (const s of a)
                 if (s.tSs === attributeIdArray[t]) {
-                    i[o + t] = CharacterGasDebugComponent_1.qs0(s).toString();
+                    i[o + t] = CharacterGasDebugComponent_1.YO0(s).toString();
                     break
                 } for (const h of r)
                 if (h.tSs === attributeIdArray[t]) {
@@ -785,7 +785,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
         for (const i of t)
             for (let t = 0, e = attributeIdArray.length; t < e; t++)
                 if (i.tSs === attributeIdArray[t]) {
-                    r[a + t] = CharacterGasDebugComponent_1.qs0(i).toString();
+                    r[a + t] = CharacterGasDebugComponent_1.YO0(i).toString();
                     break
                 }
     }
@@ -802,7 +802,7 @@ CharacterGasDebugComponent.mGr = !1, CharacterGasDebugComponent.$qr = !1, Charac
     [1006, "1006(虚湮)"]
 ]), CharacterGasDebugComponent.SGr = new Array, CharacterGasDebugComponent.rGr = void 0, CharacterGasDebugComponent.nGr = (t, e) => t.TimeStamp - e.TimeStamp, CharacterGasDebugComponent.xie = (t, e) => {
     CharacterGasDebugComponent_1.gGr(t.Id, !0, !1), e && CharacterGasDebugComponent_1.gGr(e.Id, !1, !0)
-}, CharacterGasDebugComponent.EGr = new Array, CharacterGasDebugComponent.MGr = new Array, CharacterGasDebugComponent.Gs0 = -2147483648, CharacterGasDebugComponent.Qyn = !1, CharacterGasDebugComponent.sGr = 0, CharacterGasDebugComponent.Xyn = 0, CharacterGasDebugComponent.oVd = t => {
+}, CharacterGasDebugComponent.EGr = new Array, CharacterGasDebugComponent.MGr = new Array, CharacterGasDebugComponent.zO0 = -2147483648, CharacterGasDebugComponent.Qyn = !1, CharacterGasDebugComponent.sGr = 0, CharacterGasDebugComponent.Xyn = 0, CharacterGasDebugComponent.oVd = t => {
     CharacterGasDebugComponent_1.Qyn = t
 }, __decorate([CombatMessage_1.CombatNet.Listen("s3n", !0)], CharacterGasDebugComponent, "OnDamageRecordNotify", null), CharacterGasDebugComponent = CharacterGasDebugComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(24)], CharacterGasDebugComponent), exports.CharacterGasDebugComponent = CharacterGasDebugComponent;
 //# sourceMappingURL=CharacterGasDebugComponent.js.map

@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.HonamiStoryNewTipsView = void 0;
 const UE = require("ue"),
     AudioSystem_1 = require("../../../../Core/Audio/AudioSystem"),
+    CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
     Log_1 = require("../../../../Core/Common/Log"),
     ResourceSystem_1 = require("../../../../Core/Resource/ResourceSystem"),
     TimeUtil_1 = require("../../../Common/TimeUtil"),
@@ -11,9 +12,8 @@ const UE = require("ue"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiTickViewBase_1 = require("../../../Ui/Base/UiTickViewBase"),
     LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer"),
-    LguiUtil_1 = require("../../Util/LguiUtil"),
-    CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
-    SmallItemGrid_1 = require("../../Common/SmallItemGrid/SmallItemGrid");
+    SmallItemGrid_1 = require("../../Common/SmallItemGrid/SmallItemGrid"),
+    LguiUtil_1 = require("../../Util/LguiUtil");
 class HonamiStoryNewTipsView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
         super(...arguments), this.Q$l = void 0, this.SPe = void 0, this.rgi = !1
@@ -25,7 +25,8 @@ class HonamiStoryNewTipsView extends UiTickViewBase_1.UiTickViewBase {
             [2, UE.UIItem],
             [3, UE.UIText],
             [4, UE.UITexture],
-            [5, UE.UINiagara]
+            [5, UE.UINiagara],
+            [7, UE.UITexture]
         ]
     }
     ytp(e) {
@@ -65,9 +66,12 @@ class HonamiStoryNewTipsView extends UiTickViewBase_1.UiTickViewBase {
     OnStart() {
         var e, i, t, r = this.OpenParam,
             o = r.GetItemId();
-        void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("Item", 8, "新物品提示错误, 没有物品id!"), this.CloseMe()) : void 0 === (e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(o)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Item", 8, "新物品提示错误, 没有物品配置!", ["itemId", o]), this.CloseMe()) : (i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemQualityByConfig(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Name), (t = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryItem(o)) && 1 === t.ItemType ? (r = r.GetBuffTempIdList()[0].BuffId, r = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryBuffTemp(r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), r.DescSimple, ...r.DescSimpleArgs)) : t && 2 === t.ItemType && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.AttributesDescription), this.SetTextureByPath(i.AcquireNewItemQualityTexPath, this.GetTexture(4)), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe.BindSequenceCloseEvent(e => {
+        void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("Item", 8, "新物品提示错误, 没有物品id!"), this.CloseMe()) : void 0 === (e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(o)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Item", 8, "新物品提示错误, 没有物品配置!", ["itemId", o]), this.CloseMe()) : (i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemQualityByConfig(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Name), (t = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryItem(o)) && 1 === t.ItemType ? (r = r.GetBuffTempIdList()[0].BuffId, r = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryBuffTemp(r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), r.DescSimple, ...r.DescSimpleArgs)) : t && 2 === t.ItemType && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.AttributesDescription), this.k3i(i.TextureAcquireBg, i.TextureAcquireFlow), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe.BindSequenceCloseEvent(e => {
             "Golden" !== e && "Start01" !== e || this.CloseMe()
         }), (r = ConfigManager_1.ConfigManager.ItemConfig.GetMainTypeConfig(e.MainTypeId))?.IconFirstAchieve && this.SetTextureByPath(r.IconFirstAchieve, this.GetTexture(0)), this.ytp(o))
+    }
+    k3i(e, i) {
+        this.SetTextureByPath(e, this.GetTexture(4)), this.SetTextureByPath(i, this.GetTexture(7))
     }
     OnAfterShow() {
         this.SPe?.PlayLevelSequenceByName(this.rgi ? "Golden" : "Start01"), AudioSystem_1.AudioSystem.PostEvent("play_ui_honamistory_pick_up_normal")

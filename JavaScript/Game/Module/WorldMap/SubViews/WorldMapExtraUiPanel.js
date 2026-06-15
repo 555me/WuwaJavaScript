@@ -4,21 +4,32 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.WorldMapExtraUiPanel = void 0;
 const UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class WorldMapExtraUiPanel extends UiPanelBase_1.UiPanelBase {
-    constructor(e, a) {
-        super(), this.PanelName = e, this.ExtraUiPanelComponent = a, this.OpenParam = void 0
+    constructor(e, r) {
+        super(), this.PanelName = e, this.ExtraUiPanelComponent = r, this.OpenParam = void 0, this.ClickMarkItemRet = {
+            IsExtraUiLogic: !1,
+            IsNeedSelected: !0
+        }
     }
     GetScaleSlider() {}
     OnHandleShowParam(e) {}
-    OnClickEmpty(e) {}
-    OnClickMarkItem(e) {}
-    OnClickMarks(e, a) {}
+    OnClickEmpty(e) {
+        return !1
+    }
+    OnClickMarkItem(e) {
+        return this.ClickMarkItemRet
+    }
+    OnClickMarks(e, r) {
+        return !1
+    }
     GetIsEnableMapScale() {
         return !0
     }
     GetIsEnableMapCursorButton() {
         return !0
     }
-    OnPointerDrag(e) {}
+    OnPointerDrag(e) {
+        return !1
+    }
     CloseMe() {
         this.ExtraUiPanelComponent.CloseUi(this)
     }
@@ -31,9 +42,26 @@ class WorldMapExtraUiPanel extends UiPanelBase_1.UiPanelBase {
     GetMinMapScale() {
         return 0
     }
-    GetTileNum() {}
+    GetTileRange() {}
+    GetUnlockFogs() {}
     GetIsShowPlayerMark() {
         return !1
+    }
+    GetExtraMarkTypes() {
+        return []
+    }
+    GetExtraMarkIds() {}
+    GetIsShowAreaMarkProgress() {
+        return !1
+    }
+    GetIsCanAutoPilotTrack() {
+        return !1
+    }
+    GetStartSequenceInfo() {
+        return {
+            ResourceId: "",
+            SequenceType: "Start"
+        }
     }
 }
 exports.WorldMapExtraUiPanel = WorldMapExtraUiPanel;

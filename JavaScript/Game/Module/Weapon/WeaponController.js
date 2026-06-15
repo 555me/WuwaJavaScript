@@ -86,7 +86,7 @@ class WeaponController extends UiControllerBase_1.UiControllerBase {
                 const c = new CustomPromise_1.CustomPromise,
                     d = new CustomPromise_1.CustomPromise;
                 var _ = a.GetComponent(4),
-                    _ = (_ && (_.NeedSetUiScale = !0), a.CheckGetComponent(25)),
+                    _ = (_ && (_.NeedSetUiScale = !0), a.CheckGetComponent(26)),
                     s = s || _.WeaponConfigId;
                 let e = DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(22, s.toString());
                 void 0 === e && (e = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponModelTransformData(r));
@@ -119,7 +119,7 @@ class WeaponController extends UiControllerBase_1.UiControllerBase {
     }
     static OnSelectedWeaponChange(e, o, t, r = WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID, n = !1) {
         var a;
-        o.Model && ((a = o.Model).CheckGetComponent(25)?.SetWeaponData(e), a.CheckGetComponent(0)?.SetLoadingIconFollowState(n)), t.Model && t.Model.CheckGetComponent(25).SetWeaponData(e), WeaponController.Qil(e.GetModels(r), e.GetModelsIndex(r), e.GetTransformId(r), "WeaponCase", "WeaponScabbardCase", o.Model, t.Model, n, r !== WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID ? r : void 0)
+        o.Model && ((a = o.Model).CheckGetComponent(26)?.SetWeaponData(e), a.CheckGetComponent(0)?.SetLoadingIconFollowState(n)), t.Model && t.Model.CheckGetComponent(26).SetWeaponData(e), WeaponController.Qil(e.GetModels(r), e.GetModelsIndex(r), e.GetTransformId(r), "WeaponCase", "WeaponScabbardCase", o.Model, t.Model, n, r !== WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID ? r : void 0)
     }
     static PlayWeaponRenderingMaterial(e, o, t) {
         UiModelUtil_1.UiModelUtil.SetRenderingMaterial(o.Model, e), t && UiModelUtil_1.UiModelUtil.SetRenderingMaterial(t.Model, e)

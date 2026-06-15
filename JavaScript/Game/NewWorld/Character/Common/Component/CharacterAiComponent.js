@@ -59,7 +59,7 @@ class PathLineSegment {
 }
 let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.vFr = void 0, this.MFr = void 0, this.sxr = void 0, this.DisableAiHandle = void 0, this.EFr = new Map, this.Hte = void 0, this.SFr = void 0, this.yFr = "", this.sW1 = new Map, this.aW1 = !0, this.IFr = !1, this.TFr = void 0, this.LFr = new Array, this.DFr = new Set, this.dbd = new Map, this.jht = !1, this.RFr = !1, this.Mne = 0, this.HatredInitLocation = Vector_1.Vector.Create(), this.ydp = new Array, this.mRa = !1, this.bJe = () => {
+        super(...arguments), this.vFr = void 0, this.MFr = void 0, this.sxr = void 0, this.DisableAiHandle = void 0, this.EFr = new Map, this.Hte = void 0, this.SFr = void 0, this.yFr = "", this.sW1 = new Map, this.aW1 = !0, this.IFr = !1, this.TFr = void 0, this.LFr = new Array, this.DFr = new Set, this.dbd = new Map, this.jht = !1, this.RFr = !1, this.Mne = 0, this.HatredInitLocation = Vector_1.Vector.Create(), this.Rmp = new Array, this.mRa = !1, this.bJe = () => {
             this.MFr?.OnSkillEnd()
         }, this.CurrentAiBehaviorTree = void 0, this.UFr = void 0, this.Nza = (t, e) => {
             if (this.Fza(t, e)) switch ((0, IVar_1.getVarTypeByIndex)(e.iTs)) {
@@ -347,28 +347,28 @@ let CharacterAiComponent = CharacterAiComponent_1 = class CharacterAiComponent e
     }
     InitPathMovePoints(i) {
         if (Array.isArray(i.Points))
-            if (1 === i.Points.length) this.HatredInitLocation.DeepCopy(i.Points[0].Position), this.ydp.length = 0;
+            if (1 === i.Points.length) this.HatredInitLocation.DeepCopy(i.Points[0].Position), this.Rmp.length = 0;
             else {
-                let e = i.CircleMove ? i.Points.length === this.ydp.length : i.Points.length === this.ydp.length + 1;
+                let e = i.CircleMove ? i.Points.length === this.Rmp.length : i.Points.length === this.Rmp.length + 1;
                 var o = i.Points.length - 1;
                 if (e) {
                     for (let t = 0; t < o; ++t)
-                        if (!this.ydp[t].Start.Equals(i.Points[t].Position, MathUtils_1.MathUtils.KindaSmallNumber)) {
+                        if (!this.Rmp[t].Start.Equals(i.Points[t].Position, MathUtils_1.MathUtils.KindaSmallNumber)) {
                             e = !1;
                             break
-                        } e && i.CircleMove && (e = this.ydp[o].Start.Equals(i.Points[o].Position, MathUtils_1.MathUtils.KindaSmallNumber))
+                        } e && i.CircleMove && (e = this.Rmp[o].Start.Equals(i.Points[o].Position, MathUtils_1.MathUtils.KindaSmallNumber))
                 }
                 if (!e) {
-                    for (let t = this.ydp.length = 0; t < o; ++t) this.ydp.push(new PathLineSegment(i.Points[t].Position, i.Points[t + 1].Position));
-                    i.CircleMove && this.ydp.push(new PathLineSegment(i.Points[o].Position, i.Points[0].Position))
+                    for (let t = this.Rmp.length = 0; t < o; ++t) this.Rmp.push(new PathLineSegment(i.Points[t].Position, i.Points[t + 1].Position));
+                    i.CircleMove && this.Rmp.push(new PathLineSegment(i.Points[o].Position, i.Points[0].Position))
                 }
             }
-        else this.HatredInitLocation.DeepCopy(i.Points.Position), this.ydp.length = 0
+        else this.HatredInitLocation.DeepCopy(i.Points.Position), this.Rmp.length = 0
     }
     FindNearestInPathLine(t, e) {
-        if (0 === this.ydp.length) return !1;
+        if (0 === this.Rmp.length) return !1;
         let i = MathUtils_1.MathUtils.LargeNumber;
-        for (const o of this.ydp) i = o.FindNearestLocation(t, e, i);
+        for (const o of this.Rmp) i = o.FindNearestLocation(t, e, i);
         return !0
     }
 };

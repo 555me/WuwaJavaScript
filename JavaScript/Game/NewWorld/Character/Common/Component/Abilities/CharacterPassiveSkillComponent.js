@@ -32,7 +32,7 @@ let CharacterPassiveSkillComponent = class CharacterPassiveSkillComponent extend
         super(...arguments), this.xOr = void 0, this.wOr = void 0, this.BOr = void 0, this.H1m = void 0, this.bOr = new Map, this.nx = void 0, this.LockMap = new Set
     }
     OnInit() {
-        return this.xOr = this.Entity.CheckGetComponent(30), this.wOr = this.Entity.CheckGetComponent(187), this.BOr = this.Entity.GetComponent(222), this.H1m = this.Entity.GetComponent(3), this.nx = {
+        return this.xOr = this.Entity.CheckGetComponent(30), this.wOr = this.Entity.CheckGetComponent(188), this.BOr = this.Entity.GetComponent(223), this.H1m = this.Entity.GetComponent(3), this.nx = {
             SkillId: 0,
             Owner: this.Entity,
             BuffComp: this.wOr,
@@ -213,7 +213,7 @@ let CharacterPassiveSkillComponent = class CharacterPassiveSkillComponent extend
                         }
                         break;
                     case ESkillAction.AddBuff:
-                        var S = e.GetComponent(187),
+                        var S = e.GetComponent(188),
                             d = `被动技能${t}添加`;
                         for (const p of y.BuffId) S?.AddBuff(p, {
                             InstigatorId: this.wOr.CreatureDataId,
@@ -222,7 +222,7 @@ let CharacterPassiveSkillComponent = class CharacterPassiveSkillComponent extend
                         });
                         break;
                     case ESkillAction.RemoveBuff:
-                        var C = e.GetComponent(187),
+                        var C = e.GetComponent(188),
                             f = `被动技能${t}移除`;
                         for (let t = 0; t < y.BuffId.length; t++) {
                             var g = y.StackCount[t] ?? -1;
@@ -250,7 +250,7 @@ let CharacterPassiveSkillComponent = class CharacterPassiveSkillComponent extend
                         this.nx.SkillId = t, y.Formula?.Evaluate(s, this.nx);
                         break;
                     case ESkillAction.ReduceSkillCd:
-                        var A = e.CheckGetComponent(223);
+                        var A = e.CheckGetComponent(224);
                         if (A)
                             for (let t = 0; t < y.SkillId.length; t++) switch (y.CdResetType[t]) {
                                 case 0:

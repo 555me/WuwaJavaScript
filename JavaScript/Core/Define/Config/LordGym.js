@@ -22,8 +22,14 @@ class LordGym {
     get PlayId() {
         return this.playid()
     }
+    get GuidePlayId() {
+        return this.guideplayid()
+    }
     get GymTitle() {
         return this.gymtitle()
+    }
+    get FirstGuideGymTitle() {
+        return this.firstguidegymtitle()
     }
     get NewGymTitle() {
         return this.newgymtitle()
@@ -84,68 +90,77 @@ class LordGym {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    gymtitle(t) {
-        var i = this.J7.__offset(this.z7, 14),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    guideplayid() {
+        var t = this.J7.__offset(this.z7, 14);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    newgymtitle(t) {
+    gymtitle(t) {
         var i = this.J7.__offset(this.z7, 16),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    iconpath(t) {
+    firstguidegymtitle(t) {
         var i = this.J7.__offset(this.z7, 18),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    playdescription(t) {
+    newgymtitle(t) {
         var i = this.J7.__offset(this.z7, 20),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
+    iconpath(t) {
+        var i = this.J7.__offset(this.z7, 22),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    playdescription(t) {
+        var i = this.J7.__offset(this.z7, 24),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
     helpid() {
-        var t = this.J7.__offset(this.z7, 22);
+        var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetMonsterlistAt(t) {
         return this.monsterlist(t)
     }
     monsterlist(t) {
-        var i = this.J7.__offset(this.z7, 24);
+        var i = this.J7.__offset(this.z7, 28);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     monsterlistLength() {
-        var t = this.J7.__offset(this.z7, 24);
+        var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     monsterlistArray() {
-        var t = this.J7.__offset(this.z7, 24);
+        var t = this.J7.__offset(this.z7, 28);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     monsterlevel() {
-        var t = this.J7.__offset(this.z7, 26);
+        var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     lockcon() {
-        var t = this.J7.__offset(this.z7, 28);
+        var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     lockdescription(t) {
-        var i = this.J7.__offset(this.z7, 30),
+        var i = this.J7.__offset(this.z7, 34),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     filtertype() {
-        var t = this.J7.__offset(this.z7, 32);
+        var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
     isnew() {
-        var t = this.J7.__offset(this.z7, 34);
+        var t = this.J7.__offset(this.z7, 38);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     isdebug() {
-        var t = this.J7.__offset(this.z7, 36);
+        var t = this.J7.__offset(this.z7, 40);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
 }

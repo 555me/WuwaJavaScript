@@ -52,12 +52,12 @@ class LoadingController extends UiControllerBase_1.UiControllerBase {
     }
     static async Ivi() {
         var e, a, o = ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities();
-        for (const n of o) n.Valid && (e = n.Entity.GetComponent(187)) && e.AddBuff(CharacterBuffIds_1.buffId.Invisible, {
+        for (const n of o) n.Valid && (e = n.Entity.GetComponent(188)) && e.AddBuff(CharacterBuffIds_1.buffId.Invisible, {
             InstigatorId: e.CreatureDataId,
             Reason: "HandleRoleBuffChangeInLoading"
         });
         await NormalLoadingViewGlobalData_1.NormalLoadingViewGlobalData.FinishPromise?.Promise;
-        for (const i of o) i.Valid && (a = i.Entity.GetComponent(187)) && a.RemoveBuff(CharacterBuffIds_1.buffId.Invisible, -1, "HandleRoleBuffChangeInLoading")
+        for (const i of o) i.Valid && (a = i.Entity.GetComponent(188)) && a.RemoveBuff(CharacterBuffIds_1.buffId.Invisible, -1, "HandleRoleBuffChangeInLoading")
     }
     static async GameModeOpenLoading(e) {
         var a;

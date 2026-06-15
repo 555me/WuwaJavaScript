@@ -31,7 +31,7 @@ let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVi
         return this.Lo = t, !!this.Lo
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(217), !!this.Hte && (this.pUf.DeepCopy(this.Hte.ActorForwardProxy), !0)
+        return this.Hte = this.Entity.GetComponent(218), !!this.Hte && (this.pUf.DeepCopy(this.Hte.ActorForwardProxy), !0)
     }
     OnTick(t) {
         if (this.Lo)
@@ -50,6 +50,7 @@ let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVi
                 i.MaxAngleSpeed && 0 < i.MaxAngleSpeed && (t = i.MaxAngleSpeed / TimeUtil_1.TimeUtil.InverseMillisecond);
                 s = Rotator_1.Rotator.Create();
                 if (!n) {
+                    if (i.InvalidProcess === IComponent_1.ELookAtInvalidProcess.DoNothing) return;
                     n = Rotator_1.Rotator.Create();
                     this.pUf.Rotation(n), o !== this.Hte.Owner && this.pUf.DeepCopy(this.Hte.ActorForwardProxy);
                     const l = Rotator_1.Rotator.Create(o.K2_GetActorRotation());
@@ -76,5 +77,5 @@ let ProceduralVisualComponent = ProceduralVisualComponent_1 = class ProceduralVi
         }
     }
 };
-ProceduralVisualComponent = ProceduralVisualComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(352)], ProceduralVisualComponent), exports.ProceduralVisualComponent = ProceduralVisualComponent;
+ProceduralVisualComponent = ProceduralVisualComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(356)], ProceduralVisualComponent), exports.ProceduralVisualComponent = ProceduralVisualComponent;
 //# sourceMappingURL=ProceduralVisualComponent.js.map

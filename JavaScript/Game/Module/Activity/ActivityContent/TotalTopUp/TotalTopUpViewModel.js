@@ -65,8 +65,8 @@ class TotalTopUpPageViewModel {
         }))
     }
     static cBg() {
-        var e = ModelManager_1.ModelManager.WeekCardModel;
-        return !(!e || !e.GetIsWeekCardBuyOpen() || e.GetHasBuyWeekCard()) && (e = ModelManager_1.ModelManager.WeekCardModel.GetWeekCardGiftData(), 0 < (ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.GetGoodsScore(e?.GetPayShopGoods()?.GetGoodsId() ?? 0) ?? 0))
+        var e = ModelManager_1.ModelManager.WeekCardModel?.GetViewModel(0);
+        return !(!e || !e.IsBuyOpen() || e.IsBuy()) && 0 < (ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController?.GetGoodsScore(e.GetPayShopGoodsId() ?? 0) ?? 0)
     }
     dBg() {
         var e = ModelManager_1.ModelManager.PayShopModel?.GetPayShopTabData(3, 1);

@@ -45,7 +45,7 @@ class FollowShootAutoAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
         this.iKa(t)
     }
     iKa(t) {
-        t !== this.sDe && (this.m$e(), t?.Valid ? (this.sDe = t, this.n$t = this.sDe.Entity?.GetComponent(1), this.BPl = this.sDe.Entity?.GetComponent(238), this.c$e(), this.HGa()) : (this.sDe = void 0, this.n$t = void 0, this.BPl = void 0))
+        t !== this.sDe && (this.m$e(), t?.Valid ? (this.sDe = t, this.n$t = this.sDe.Entity?.GetComponent(1), this.BPl = this.sDe.Entity?.GetComponent(239), this.c$e(), this.HGa()) : (this.sDe = void 0, this.n$t = void 0, this.BPl = void 0))
     }
     HGa() {}
     OnDestroyed() {
@@ -137,10 +137,10 @@ class FollowShootAutoAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
             for (const k of m) {
                 var c = k.GetBulletInfo().BulletRowName;
                 if (i.CustomBulletTargetRowNameSet.Contains(c)) {
-                    c = k.CheckGetComponent(182);
+                    c = k.CheckGetComponent(183);
                     if (c) {
                         const e = d.op_Subtraction(c.ActorLocation).Size();
-                        e < t && (t = e, U = k.CheckGetComponent(182)?.Owner)
+                        e < t && (t = e, U = k.CheckGetComponent(183)?.Owner)
                     }
                 }
             }
@@ -158,7 +158,7 @@ class FollowShootAutoAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
                     case Protocol_1.Aki.Protocol.kks.Proto_Npc:
                         continue;
                     case Protocol_1.Aki.Protocol.kks.Proto_SceneItem:
-                        if (void 0 === O.Entity.GetComponent(167) || 7 !== f.GetBaseInfo().Camp) continue;
+                        if (void 0 === O.Entity.GetComponent(168) || 7 !== f.GetBaseInfo().Camp) continue;
                         t = h;
                         break;
                     case Protocol_1.Aki.Protocol.kks.Proto_Animal:

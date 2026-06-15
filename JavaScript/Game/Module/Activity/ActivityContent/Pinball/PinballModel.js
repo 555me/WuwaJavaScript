@@ -9,7 +9,7 @@ const ModelBase_1 = require("../../../../../Core/Framework/ModelBase"),
     PinballDefine_1 = require("./PinballDefine");
 class PinballModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.yof = -1, this.CurLevelConfigId = 0, this.CurLevelId = 0, this.avp = void 0, this.SelectRoleHandleList = [], this.CurrentFormationLevel = 0
+        super(...arguments), this.yof = -1, this.CurLevelConfigId = 0, this.CurLevelId = 0, this.Yyp = void 0, this.SelectRoleHandleList = [], this.CurrentFormationLevel = 0
     }
     SetActivityId(e) {
         this.yof = e
@@ -77,13 +77,13 @@ class PinballModel extends ModelBase_1.ModelBase {
         return ConfigManager_1.ConfigManager.InventoryConfig.GetPackageConfig(e).Capacity
     }
     SetBattleCenterRootItem(e) {
-        this.avp = e
+        this.Yyp = e
     }
     GetBattleCenterRootItem() {
-        return this.avp
+        return this.Yyp
     }
     ClearBattleCenterRootItem() {
-        this.avp = void 0
+        this.Yyp = void 0
     }
     GetSelectRoleFormationNumber(e) {
         return this.SelectRoleHandleList.indexOf(e) + 1
@@ -156,9 +156,9 @@ class PinballModel extends ModelBase_1.ModelBase {
         var t = t ?? e.length,
             r = [],
             n = e.filter(e => 0 === e.BuffType);
-        return n.sort((e, t) => t.Sort - e.Sort), r.push(...n), this.s_p(e, 3, r), this.s_p(e, 1, r), this.s_p(e, 2, r), r.slice(0, t)
+        return n.sort((e, t) => t.Sort - e.Sort), r.push(...n), this._up(e, 3, r), this._up(e, 1, r), this._up(e, 2, r), r.slice(0, t)
     }
-    s_p(e, t, r) {
+    _up(e, t, r) {
         var e = e.filter(e => e.BuffType === t);
         0 < e.length && (e = {
             BuffId: 0,

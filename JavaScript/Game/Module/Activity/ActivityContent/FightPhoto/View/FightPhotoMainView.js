@@ -60,20 +60,12 @@ class FightPhotoMainView extends UiTickViewBase_1.UiTickViewBase {
             for (; t.length < TEAM_MAX_NUMBER;) t.push(0);
             this.zAm = t, this.tFe.RefreshByData(this.zAm)
         }, this.Oye = t => {
-            if (!(t.length <= 0)) {
-                t = t.map(t => {
-                    return t > RoleDefine_1.ROBOT_DATA_MIN_ID ? ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(t).ParentId : t
-                });
-                if (new Set(t).size !== t.length) ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("SameRole");
-                else {
-                    if (this.Hwl.IsFinished) return !0;
-                    for (const e of t) {
-                        var i = this.Hwl.LevelGroupData.TargetRoleId;
-                        if (e === i) return !0
-                    }
-                }
-            }
-            return !1
+            if (t.length <= 0) return !1;
+            t = t.map(t => {
+                return t > RoleDefine_1.ROBOT_DATA_MIN_ID ? ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(t).ParentId : t
+            });
+            const i = new Set(t);
+            return i.size !== t.length ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("SameRole"), !1) : !!this.Hwl.IsFinished || this.Hwl.LevelGroupData.TargetRoleIds.every(t => i.has(t))
         }, this.dxl = () => {
             ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ErrorCode_600064_Text") : (ModelManager_1.ModelManager.LoadingModel.SetSpecifiedLoadingConfigId(this.Hwl.LoadingId), ActivityControllerHolder_1.ActivityControllerHolder.FightPhotoController.EnterFightPhotoDungeonDirectly(this.CNe.Id, this.Hwl.LevelId, this.Hwl.InstanceId, this.zAm))
         }, this.Q9d = () => {

@@ -21,23 +21,20 @@ class MingSuModel extends ModelBase_1.ModelBase {
         super(...arguments), this.wbi = new Map, this.U$C = new Set, this.Bbi = void 0, this.bbi = 0, this.UpgradeFlow = void 0, this.CurrentPreviewLevel = 0, this.qAr = 0, this.CurrentInteractCreatureDataLongId = void 0, this.nHf = new Set, this.qbi = 0, this.qdi = (e, t) => {
             var r, o;
             this.nHf.has(e) && (e = ConfigManager_1.ConfigManager.CollectItemConfig.GetDragonPoolConfigByCoreId(e)) && e.CanLevelUpTips && e.CanLevelUpTips.length === MingSuDefine_1.PLOTPARAM_NUM && this.VGf(e.Id) && (r = e.CanLevelUpTips[0], o = Number(e.CanLevelUpTips[1]), e = Number(e.CanLevelUpTips[2]), ControllerHolder_1.ControllerHolder.FlowController.StartFlow(r, o, e))
+        }, this.DSe = (e, t) => {
+            var r, o, n, i = ConfigManager_1.ConfigManager.CollectItemConfig.GetAllDragonPoolConfigList();
+            if (i)
+                for (const a of i) a.QuestId !== e || !(n = a.PlotStateList) || n.length <= t || 0 === (n = n[t]) || void 0 === n || !(n = ConfigManager_1.ConfigManager.CollectItemConfig.GetMingSuPlotConfigById(n)) || !n.CanLevelUpTips || n.CanLevelUpTips.length < MingSuDefine_1.PLOTPARAM_NUM || (r = n.CanLevelUpTips[0], o = Number(n.CanLevelUpTips[1]), n = Number(n.CanLevelUpTips[2]), ControllerHolder_1.ControllerHolder.FlowController.StartFlow(r, o, n))
         }
     }
     OnInit() {
-        this.InitData(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi);
-        var e = ConfigManager_1.ConfigManager.CollectItemConfig.GetAllDragonPoolConfigList();
-        if (void 0 !== e)
-            for (const t of e) this.nHf.add(t.CoreId);
-        return !0
+        return this.InitData(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange, this.DSe), !0
     }
     OnClear() {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi), !0
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange, this.DSe), !0
     }
     InitData() {
-        this.InitMingSuMap();
-        var e = ConfigManager_1.ConfigManager.CollectItemConfig.GetIsDragonPoolCompositeRewardIdList();
-        if (void 0 !== e)
-            for (const t of e) this.U$C.add(t)
+        this.cD0(), this.dD0(), this.mD0()
     }
     IsIdInDragonPoolCompositeRewardIdSet(e) {
         return this.U$C.has(e)
@@ -84,15 +81,25 @@ class MingSuModel extends ModelBase_1.ModelBase {
     DoUpdateDragonPoolInfoMap(e) {
         this.RefreshDragonPoolActiveStatus(e.k7n, e.HE_), this.RefreshDragonPoolLevel(e.k7n, e.F6n), this.RefreshDragonPoolHadCoreCount(e.k7n, e.KSs)
     }
-    InitMingSuMap() {
+    cD0() {
         var e = DragonPoolAll_1.configDragonPoolAll.GetConfigList();
         if (e)
             for (const r of e) {
-                var t = this.SQa(r.Id);
+                var t = this.gD0(r.Id);
                 this.wbi.set(r.Id, t)
             } else Log_1.Log.CheckDebug() && Log_1.Log.Debug("MingSuTi", 58, "龙池配置读取失败", ["dragonPoolConfigList", e])
     }
-    SQa(e) {
+    dD0() {
+        var e = ConfigManager_1.ConfigManager.CollectItemConfig.GetIsDragonPoolCompositeRewardIdList();
+        if (void 0 !== e)
+            for (const t of e) this.U$C.add(t)
+    }
+    mD0() {
+        var e = ConfigManager_1.ConfigManager.CollectItemConfig.GetAllDragonPoolConfigList();
+        if (void 0 !== e)
+            for (const t of e) this.nHf.add(t.CoreId)
+    }
+    gD0(e) {
         return new(e === MingSuDefine_1.DARK_COAST_POOL_CONFIG_ID ? DarkCoastDeliveryData_1.DarkCoastDeliveryData : MingSuInstance_1.MingSuInstance)(e)
     }
     GetDragonPoolInstanceById(e) {

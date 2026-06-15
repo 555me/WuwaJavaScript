@@ -12,28 +12,28 @@ const Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     PinballBattleHeadStateManager_1 = require("./PinballBattleHeadStateManager");
 class EntitySpawnTracker {
     constructor() {
-        this.fQp = new Set, this.SpawnedEntities = [], this.CQp = !1, this.OnAllSpawned = void 0
+        this.wo0 = new Set, this.SpawnedEntities = [], this.bo0 = !1, this.OnAllSpawned = void 0
     }
     Add(t) {
-        this.CQp || this.fQp.add(t)
+        this.bo0 || this.wo0.add(t)
     }
     Complete(t, i) {
-        i && this.SpawnedEntities.push(i), this.fQp.delete(t), this.pQp()
+        i && this.SpawnedEntities.push(i), this.wo0.delete(t), this.Po0()
     }
     MarkServerDone() {
-        this.CQp = !0, this.pQp()
+        this.bo0 = !0, this.Po0()
     }
-    pQp() {
-        this.CQp && 0 === this.fQp.size && (this.OnAllSpawned?.(), this.Reset())
+    Po0() {
+        this.bo0 && 0 === this.wo0.size && (this.OnAllSpawned?.(), this.Reset())
     }
     Reset() {
-        this.CQp = !1, this.fQp.clear(), this.SpawnedEntities.length = 0
+        this.bo0 = !1, this.wo0.clear(), this.SpawnedEntities.length = 0
     }
 }
 exports.EntitySpawnTracker = EntitySpawnTracker;
 class PinballBattleSubModel extends KscSubModelBase_1.KscSubModelBase {
     constructor() {
-        super(...arguments), this.WorldConfigCache = void 0, this.BulletDataTable = void 0, this.ShapeWorldDa = void 0, this.ShapeWorldBoundsDa = void 0, this.ShapeMaterialDt = void 0, this.PinballBattleHeadStateManager = new PinballBattleHeadStateManager_1.PinballBattleHeadStateManager, this.PinballPropertyConfigs = new Map, this.LoadedBuffDaMap = new Map, this.RoleBornBuffsMap = new Map, this.PinballMonsterAttrConfigs = new Map, this.Wvp = new Map, this.JOp = void 0, this.ComboEfficiency = 0, this.HNu = new Map, this.JgC = new Map, this.GameState = 0, this.LevelId = 0, this.CurWave = 1, this.UsedReviveTime = 0, this.MaxReviveTime = 0, this.FormationData = void 0, this.Score = 0, this.Combo = 0, this.LevelScoreTargetList = [], this.MaxScore = 0, this.StarInfo = [0, 0, 0], this.MonsterAttrRate = new Map, this.$cp = 1, this.TeamBuffList = void 0, this.PreloadFormationData = void 0, this.RoleTotalMap = new Map, this.DashTimes = 0, this.FullEnergyTimes = 0, this.AttackTimes = 0, this.BossSkillTimes = 0, this.FirstWaveMonsterTracker = new EntitySpawnTracker, this.CurWaveMachineTracker = new EntitySpawnTracker
+        super(...arguments), this.WorldConfigCache = void 0, this.BulletDataTable = void 0, this.ShapeWorldDa = void 0, this.ShapeWorldBoundsDa = void 0, this.ShapeMaterialDt = void 0, this.PinballBattleHeadStateManager = new PinballBattleHeadStateManager_1.PinballBattleHeadStateManager, this.PinballPropertyConfigs = new Map, this.LoadedBuffDaMap = new Map, this.RoleBornBuffsMap = new Map, this.PinballMonsterAttrConfigs = new Map, this.BSp = new Map, this.$5p = void 0, this.ComboEfficiency = 0, this.HNu = new Map, this.JgC = new Map, this.GameState = 0, this.LevelId = 0, this.CurWave = 1, this.UsedReviveTime = 0, this.MaxReviveTime = 0, this.FormationData = void 0, this.Score = 0, this.Combo = 0, this.LevelScoreTargetList = [], this.MaxScore = 0, this.StarInfo = [0, 0, 0], this.MonsterAttrRate = new Map, this.Ydp = 1, this.TeamBuffList = void 0, this.PreloadFormationData = void 0, this.RoleTotalMap = new Map, this.DashTimes = 0, this.FullEnergyTimes = 0, this.AttackTimes = 0, this.BossSkillTimes = 0, this.FirstWaveMonsterTracker = new EntitySpawnTracker, this.CurWaveMachineTracker = new EntitySpawnTracker
     }
     OnInit() {
         let t = void 0;
@@ -41,7 +41,7 @@ class PinballBattleSubModel extends KscSubModelBase_1.KscSubModelBase {
         return t = (t = i ? ConfigManager_1.ConfigManager.PinballBattleConfig.GetWorldConfigByMapId(i) : t) || ConfigManager_1.ConfigManager.PinballBattleConfig.GetWorldConfig(1), this.WorldConfigCache = t, this.PinballBattleHeadStateManager?.Init(), !0
     }
     OnClear() {
-        return this.WorldConfigCache = void 0, this.BulletDataTable = void 0, this.ShapeWorldDa = void 0, this.ShapeWorldBoundsDa = void 0, this.ShapeMaterialDt = void 0, this.JOp = void 0, this.PinballBattleHeadStateManager?.Clear(), this.PinballPropertyConfigs.clear(), this.LoadedBuffDaMap.clear(), this.RoleBornBuffsMap.clear(), this.PinballMonsterAttrConfigs.clear(), this.MonsterAttrRate.clear(), this.Wvp.clear(), this.GameState = 0, this.LevelId = 0, this.CurWave = 1, this.UsedReviveTime = 0, this.MaxReviveTime = 0, this.FormationData = void 0, this.Score = 0, this.Combo = 0, this.LevelScoreTargetList.length = 0, this.MaxScore = 0, this.StarInfo = [0, 0, 0], this.PreloadFormationData = void 0, this.RoleTotalMap.clear(), this.DashTimes = 0, this.FullEnergyTimes = 0, this.AttackTimes = 0, this.BossSkillTimes = 0, this.FirstWaveMonsterTracker.Reset(), this.CurWaveMachineTracker.Reset(), !0
+        return this.WorldConfigCache = void 0, this.BulletDataTable = void 0, this.ShapeWorldDa = void 0, this.ShapeWorldBoundsDa = void 0, this.ShapeMaterialDt = void 0, this.$5p = void 0, this.PinballBattleHeadStateManager?.Clear(), this.PinballPropertyConfigs.clear(), this.LoadedBuffDaMap.clear(), this.RoleBornBuffsMap.clear(), this.PinballMonsterAttrConfigs.clear(), this.MonsterAttrRate.clear(), this.BSp.clear(), this.GameState = 0, this.LevelId = 0, this.CurWave = 1, this.UsedReviveTime = 0, this.MaxReviveTime = 0, this.FormationData = void 0, this.Score = 0, this.Combo = 0, this.LevelScoreTargetList.length = 0, this.MaxScore = 0, this.StarInfo = [0, 0, 0], this.PreloadFormationData = void 0, this.RoleTotalMap.clear(), this.DashTimes = 0, this.FullEnergyTimes = 0, this.AttackTimes = 0, this.BossSkillTimes = 0, this.FirstWaveMonsterTracker.Reset(), this.CurWaveMachineTracker.Reset(), !0
     }
     GetSkillDtPath() {
         return this.WorldConfigCache?.SkillDtPath ?? ""
@@ -123,7 +123,7 @@ class PinballBattleSubModel extends KscSubModelBase_1.KscSubModelBase {
                 r = this.GetRoleIdByEntityId(s);
             r && (s = i.Get(s) ?? 0, (r = this.RoleTotalMap.get(r)) && (r.Damage = s), e += s)
         }
-        var t = e * this.$cp;
+        var t = e * this.Ydp;
         this.SetScore(t)
     }
     GetPayloadData() {
@@ -179,14 +179,14 @@ class PinballBattleSubModel extends KscSubModelBase_1.KscSubModelBase {
         i && (s = t.get(i) ?? 0, t.set(i, s + e))
     }
     GetDefaultAttrs(i) {
-        if (this.JOp) return this.JOp;
+        if (this.$5p) return this.$5p;
         var e = new Map;
         for (let t = 0; t < i.Num(); t++) {
             var s = i.GetKey(t),
                 r = i.Get(s);
             void 0 !== r && e.set(s, r)
         }
-        return this.JOp = e
+        return this.$5p = e
     }
     InitMonsterAttrConfigs() {
         var t = ConfigManager_1.ConfigManager.PinballBattleConfig.GetAllMonsterAttrConfigs();
@@ -198,7 +198,7 @@ class PinballBattleSubModel extends KscSubModelBase_1.KscSubModelBase {
     }
     SetLevelConfig(t) {
         t = t ? t.ScoreRatio : 0;
-        this.$cp = 1 + t * KscSubControllerBase_1.DIVIDED_TEN_THOUSAND
+        this.Ydp = 1 + t * KscSubControllerBase_1.DIVIDED_TEN_THOUSAND
     }
     GetMaxWave() {
         return ConfigManager_1.ConfigManager.PinballConfig?.GetPinballWaveConfigListByLevel(this.LevelId)?.length ?? 0
@@ -207,15 +207,15 @@ class PinballBattleSubModel extends KscSubModelBase_1.KscSubModelBase {
         return !!(this.FormationData && 0 < this.FormationData?.length) && this.FormationData[0].Q6n === t
     }
     SetRoleBaseAttrsRecord(t, i) {
-        let e = this.Wvp.get(t.Q6n);
-        e || (e = new Map, this.Wvp.set(t.Q6n, e)), e.set(2, i.get(2) ?? 0), e.set(7, i.get(7) ?? 0)
+        let e = this.BSp.get(t.Q6n);
+        e || (e = new Map, this.BSp.set(t.Q6n, e)), e.set(2, i.get(2) ?? 0), e.set(7, i.get(7) ?? 0)
     }
     GetRoleContribution(t, i) {
         var e = this.WorldConfigCache;
         if (!e) return 0;
         let s = i;
-        var i = this.Wvp.get(t.Q6n)?.get(7) ?? 0,
-            r = this.Wvp.get(t.Q6n)?.get(2) ?? 0;
+        var i = this.BSp.get(t.Q6n)?.get(7) ?? 0,
+            r = this.BSp.get(t.Q6n)?.get(2) ?? 0;
         return s *= i * r / e.DamageResultAttrRatio, 1 < e.DamageResultTeamRatios.length && (s *= this.IsRoleLeader(t.Q6n) ? e.DamageResultTeamRatios[0] : e.DamageResultTeamRatios[1]), 2 < e.DamageResultClassRatios.length && (i = ConfigManager_1.ConfigManager.PinballBattleConfig.GetRoleConfig(t.Q6n)) && 0 < i.PinballClass.length && (1 === (r = i.PinballClass[0]) ? s *= e.DamageResultClassRatios[0] : 2 === r ? s *= e.DamageResultClassRatios[1] : 3 === r && (s *= e.DamageResultClassRatios[2])), s *= 1 + t.NWC * e.DamageResultSkillRatio
     }
 }

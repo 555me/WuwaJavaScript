@@ -10,15 +10,15 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../../Util/Grid/GridProxyAbstract");
 class CyberPunkTaskSliderItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.sOn = void 0, this._8p = void 0, this.gOe = void 0, this.Xji = 0, this.Fy1 = () => {
-            this.sOn && this._8p && this._8p(this.sOn.Id)
+        super(...arguments), this.sOn = void 0, this.PKp = void 0, this.gOe = void 0, this.Xji = 0, this.Fy1 = () => {
+            this.sOn && this.PKp && this.PKp(this.sOn.Id)
         }
     }
     GetCurrentItemId() {
         return this.Xji
     }
     SetOnClaim(t) {
-        this._8p = t
+        this.PKp = t
     }
     Refresh(t, e, r) {
         this.sOn = t;

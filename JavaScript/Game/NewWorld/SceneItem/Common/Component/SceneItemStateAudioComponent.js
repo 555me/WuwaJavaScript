@@ -68,7 +68,7 @@ let SceneItemStateAudioComponent = SceneItemStateAudioComponent_1 = class SceneI
         }
     }
     static get Dependencies() {
-        return [217, 0]
+        return [218, 0]
     }
     OnInitData(t) {
         var t = t.GetParam(SceneItemStateAudioComponent_1)[0];
@@ -76,7 +76,7 @@ let SceneItemStateAudioComponent = SceneItemStateAudioComponent_1 = class SceneI
     }
     OnStart() {
         var t;
-        if (this.cen = this.Entity.GetComponent(146), !this.cen) return t = this.EIe.GetPbDataId(), Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 39, "StateComponent不存在", ["entityId", t]), !1;
+        if (this.cen = this.Entity.GetComponent(147), !this.cen) return t = this.EIe.GetPbDataId(), Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 39, "StateComponent不存在", ["entityId", t]), !1;
         switch (this.W1n = this.cen.StateTagId, this.N1n.Type === IComponent_1.EAkEventType.Box && this.J1n(this.N1n), this.z1n(), this.G1n) {
             case IComponent_1.EAudioRangeType.RangeComp:
                 EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal, this.Q1n) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal, this.Q1n);
@@ -85,7 +85,7 @@ let SceneItemStateAudioComponent = SceneItemStateAudioComponent_1 = class SceneI
                 this.Z1n(!0);
                 break;
             case IComponent_1.EAudioRangeType.SceneActorRefComp:
-                if (this.Men = this.Entity.GetComponent(176), !this.Men) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 39, "SceneItemReferenceComponent不存在", ["entityConfigId", this.EIe.GetPbDataId()]), !1;
+                if (this.Men = this.Entity.GetComponent(177), !this.Men) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 39, "SceneItemReferenceComponent不存在", ["entityConfigId", this.EIe.GetPbDataId()]), !1;
                 this.Men.AddOnPlayerOverlapCallback(this.Q1n)
         }
         return EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.Usi), !0
@@ -133,7 +133,7 @@ let SceneItemStateAudioComponent = SceneItemStateAudioComponent_1 = class SceneI
     }
     o_n(t, i) {
         var e;
-        this.N1n.Type === IComponent_1.EAkEventType.Default && t ? (e = this.Entity?.GetComponent(217)?.Owner)?.IsValid() ? (t = (0, AudioSystem_1.parseAudioEventPath)(t), t = AudioSystem_1.AudioSystem.PostEvent(t, e), 1 !== i && (this.K1n = t)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[PostDefaultAkEvent]未能获取到该实体对应的有效Actor", ["PbDataId", this.EIe?.GetPbDataId()]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[PostDefaultAkEvent]Path为空", ["PbDataId", this.EIe?.GetPbDataId()])
+        this.N1n.Type === IComponent_1.EAkEventType.Default && t ? (e = this.Entity?.GetComponent(218)?.Owner)?.IsValid() ? (t = (0, AudioSystem_1.parseAudioEventPath)(t), t = AudioSystem_1.AudioSystem.PostEvent(t, e), 1 !== i && (this.K1n = t)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[PostDefaultAkEvent]未能获取到该实体对应的有效Actor", ["PbDataId", this.EIe?.GetPbDataId()]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[PostDefaultAkEvent]Path为空", ["PbDataId", this.EIe?.GetPbDataId()])
     }
     i_n(t, i) {
         var e = this.N1n;
@@ -209,5 +209,5 @@ let SceneItemStateAudioComponent = SceneItemStateAudioComponent_1 = class SceneI
         this.j1n ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 39, "[AudioBox] 播放音频盒子", ["PbDataId", this.EIe?.GetPbDataId()], ["AkEventPath", this.j1n]), AudioController_1.AudioController.PostEvent(this.j1n, void 0, void 0, void 0, void 0, void 0, !0)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 39, "[AudioBox] 播放音频盒子失败, 缺少对应的AkEventPath配置", ["PbDataId", this.EIe?.GetPbDataId()])
     }
 };
-SceneItemStateAudioComponent = SceneItemStateAudioComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(144)], SceneItemStateAudioComponent), exports.SceneItemStateAudioComponent = SceneItemStateAudioComponent;
+SceneItemStateAudioComponent = SceneItemStateAudioComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(145)], SceneItemStateAudioComponent), exports.SceneItemStateAudioComponent = SceneItemStateAudioComponent;
 //# sourceMappingURL=SceneItemStateAudioComponent.js.map

@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.ActivityConditionGroupData = exports.ActivityTaskData = exports.taskStateToRewardStateResolver = exports.taskStateResolver = exports.activityViewStateSequence = exports.ACTIVITY_FILTER_ALL_ID = exports.ACTIVITY_PERMANENT_TAB_ID = exports.REDDOT_TOLERANCE = exports.ACTIVITYFIRSTUNLOCKFLAG = void 0;
+}), exports.ActivityConditionGroupData = exports.ActivityTaskData = exports.taskStateToRewardStateResolver = exports.taskStateResolver = exports.activityViewStateSequence = exports.ACTIVITY_NEWBIE_FILTER_TAB_TYPE = exports.ACTIVITY_RECOMMEND_FILTER_TAB_TYPE = exports.ACTIVITY_DEFAULT_NEWBIE_TAB_DAYS = exports.ACTIVITY_FILTER_ALL_ID = exports.ACTIVITY_PERMANENT_TAB_ID = exports.REDDOT_TOLERANCE = exports.ACTIVITYFIRSTUNLOCKFLAG = void 0;
 const Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     UiPopViewData_1 = require("../../Ui/Define/UiPopViewData");
-exports.ACTIVITYFIRSTUNLOCKFLAG = -100, exports.REDDOT_TOLERANCE = .1, exports.ACTIVITY_PERMANENT_TAB_ID = 999, exports.ACTIVITY_FILTER_ALL_ID = 999, exports.activityViewStateSequence = {
+exports.ACTIVITYFIRSTUNLOCKFLAG = -100, exports.REDDOT_TOLERANCE = .1, exports.ACTIVITY_PERMANENT_TAB_ID = 999, exports.ACTIVITY_FILTER_ALL_ID = 999, exports.ACTIVITY_DEFAULT_NEWBIE_TAB_DAYS = 7, exports.ACTIVITY_RECOMMEND_FILTER_TAB_TYPE = 1, exports.ACTIVITY_NEWBIE_FILTER_TAB_TYPE = 2, exports.activityViewStateSequence = {
     [0]: ["SideIn", "SideOut"],
     1: ["GlobalIn", "GlobalOut"]
 }, exports.taskStateResolver = {

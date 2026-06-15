@@ -128,5 +128,5 @@ let LevelTagComponent = class LevelTagComponent extends BaseTagComponent_1.BaseT
         return !1
     }
 };
-LevelTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(211)], LevelTagComponent), exports.LevelTagComponent = LevelTagComponent;
+LevelTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(212)], LevelTagComponent), exports.LevelTagComponent = LevelTagComponent;
 //# sourceMappingURL=LevelTagComponent.js.map

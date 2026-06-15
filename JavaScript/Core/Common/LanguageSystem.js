@@ -98,5 +98,10 @@ class LanguageSystem {
     static GetSpeechTypeByLanguageType(e) {
         return exports.languageSpeechMapping.get(e)
     }
+    static GetLanguageTypeByAudioCode(e) {
+        for (const a of languageList)
+            if (a.AudioCode === e) return a.LanguageType;
+        return 0
+    }
 }(exports.LanguageSystem = LanguageSystem).GmShowLanguageKey = !1, LanguageSystem.GmReplaceTextContent = "";
 //# sourceMappingURL=LanguageSystem.js.map

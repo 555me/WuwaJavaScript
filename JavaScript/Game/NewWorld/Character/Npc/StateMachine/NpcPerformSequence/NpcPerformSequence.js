@@ -46,7 +46,7 @@ class NpcPerformSequence {
     }
     Play(e) {
         var t;
-        this.IsValid() ? (this.IsPlaying() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[CollectionItemDisplay]尝试播放Npc表现Sequence时，Sequence正在播放中,停止后重新播放"), this.Oot()), (t = CameraController_1.CameraController.SequenceCamera.DisplayComponent.CineCamera).ResetSeqCineCamSetting(), this.AddBindingByTag(sequenceCameraTag, t), CameraController_1.CameraController.EnterCameraMode(1, 0), this.Vtr(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayNpcPerformSequence)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[CollectionItemDisplay]尝试播放Npc表现Sequence时，LevelSequencePlayer为空或不可用")
+        this.IsValid() ? (this.IsPlaying() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[CollectionItemDisplay]尝试播放Npc表现Sequence时，Sequence正在播放中,停止后重新播放"), this.Oot()), (t = CameraController_1.CameraController.MainModel.SequenceCamera.DisplayComponent.CineCamera).ResetSeqCineCamSetting(), this.AddBindingByTag(sequenceCameraTag, t), CameraController_1.CameraController.EnterCameraMode(1, 0), this.Vtr(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayNpcPerformSequence)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[CollectionItemDisplay]尝试播放Npc表现Sequence时，LevelSequencePlayer为空或不可用")
     }
     AddBindingByTag(e, t) {
         this.Ntr.AddBindingByTag(e, t, !1, !0)

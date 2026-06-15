@@ -10,6 +10,9 @@ class ItemMainType {
     get Id() {
         return this.id()
     }
+    get bShowInRecallInstance() {
+        return this.bshowinrecallinstance()
+    }
     get bShowInInventoryView() {
         return this.bshowininventoryview()
     }
@@ -50,47 +53,51 @@ class ItemMainType {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    bshowininventoryview() {
+    bshowinrecallinstance() {
         var t = this.J7.__offset(this.z7, 6);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
+    }
+    bshowininventoryview() {
+        var t = this.J7.__offset(this.z7, 8);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
     name(t) {
-        var i = this.J7.__offset(this.z7, 8),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
-    }
-    icon(t) {
         var i = this.J7.__offset(this.z7, 10),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    iconfirstachieve(t) {
+    icon(t) {
         var i = this.J7.__offset(this.z7, 12),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
+    iconfirstachieve(t) {
+        var i = this.J7.__offset(this.z7, 14),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
     packageid() {
-        var t = this.J7.__offset(this.z7, 14);
+        var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     bshowdescompose() {
-        var t = this.J7.__offset(this.z7, 16);
+        var t = this.J7.__offset(this.z7, 18);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     sequenceid() {
-        var t = this.J7.__offset(this.z7, 18);
-        return t ? this.J7.readInt32(this.z7 + t) : 0
-    }
-    usewayid() {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    destroyusewayid() {
+    usewayid() {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    bfiltersortvisible() {
+    destroyusewayid() {
         var t = this.J7.__offset(this.z7, 24);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    bfiltersortvisible() {
+        var t = this.J7.__offset(this.z7, 26);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
 }

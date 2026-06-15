@@ -34,10 +34,10 @@ class WorldEntity extends Entity_1.Entity {
                 return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsAlwaysTickHotFixConfig
             }
             if (n.IsLowFrequencyUpdateStrategy()) return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsStabilizeLowEntityGroupConfig;
-            var i = t.GetComponent(141),
-                l = t.GetComponent(306);
+            var i = t.GetComponent(142),
+                l = t.GetComponent(308);
             if (i && l) return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsMoveSceneItemEntityConfig;
-            l = t.GetComponent(349);
+            l = t.GetComponent(353);
             if (i && l) return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsMoveSceneItemEntityConfig;
             i = n.GetBaseInfo();
             i && void 0 !== i.Category.MonsterMatchType && (a = i?.Category.MonsterMatchType)
@@ -54,7 +54,7 @@ class WorldEntity extends Entity_1.Entity {
             case Protocol_1.Aki.Protocol.kks.Proto_Monster:
                 if (t instanceof WorldEntity) {
                     if (0 < o) return 652000002 === t.GetComponent(0).GetPbDataId() ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsBossEntityGroupConfig : GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsPlayerAlwaysTickConfig;
-                    if (t.GetComponent(238)) return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsPlayerAlwaysTickConfig
+                    if (t.GetComponent(239)) return GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsPlayerAlwaysTickConfig
                 }
                 return 2 <= a ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsBossEntityGroupConfig : GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsCharacterEntityGroupConfig;
             case Protocol_1.Aki.Protocol.kks.Proto_Npc:

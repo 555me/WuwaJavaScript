@@ -81,7 +81,7 @@ class PayShopRecommendView extends UiTabViewBase_1.UiTabViewBase {
             if (1 === t.RecommendType) e.TabViewName = PayShopDefine_1.recommendTabView[2];
             else if (2 === t.RecommendType) e.TabViewName = PayShopDefine_1.recommendTabView[3];
             else if (3 === t.RecommendType) {
-                if (!ModelManager_1.ModelManager.WeekCardModel.GetWeekCardIsOpen()) continue;
+                if (!ModelManager_1.ModelManager.WeekCardModel.GetViewModel(0).IsKindOpen()) continue;
                 e.TabViewName = PayShopDefine_1.recommendTabView[4]
             } else 4 === t.RecommendType && (e.TabViewName = PayShopDefine_1.recommendTabView[5]);
             var i = 4 === t.RecommendType || 2 === t.RecommendType ? t.RecommendId : void 0;

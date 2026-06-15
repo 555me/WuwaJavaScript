@@ -53,7 +53,7 @@ let NpcSitOnChairComponent = class NpcSitOnChairComponent extends EntityComponen
         this.c$u !== t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 42, "[NpcSitOnChairComponent] 切换阶段", ["Phase", t]), this.c$u = t)
     }
     OnStart() {
-        this.Hte = this.Entity.GetComponent(3), this.Gce = this.Entity.GetComponent(50), this.ph_ = this.Entity.GetComponent(51), this.oRe = this.Entity.GetComponent(190);
+        this.Hte = this.Entity.GetComponent(3), this.Gce = this.Entity.GetComponent(50), this.ph_ = this.Entity.GetComponent(51), this.oRe = this.Entity.GetComponent(191);
         var t = this.oRe?.MainAnimInstance;
         return t && UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLENPC) && (this.n$u = !0), !0
     }
@@ -68,7 +68,7 @@ let NpcSitOnChairComponent = class NpcSitOnChairComponent extends EntityComponen
         this.lAd = Time_1.Time.Now, this.m$u(t), this.f$u()
     }
     StartNpcSitOnChair(t) {
-        this.Hte && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 42, "[NpcSitOnChairComponent] StartNpcSitOnChair", ["PbDataId", this.Hte.CreatureData.GetPbDataId()]), this.Ry1 && this.Finish(), this.OPt = t, this.Gce?.CharacterMovement?.IsValid() ? (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.OPt.ChairEntityId), this.Man = t?.Entity?.GetComponent(212)?.GetSubEntityInteractLogicController(), this.Man && this.Man.IsSceneInteractionLoadCompleted() ? "" === this.OPt.MontagePath ? (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 42, "[NpcSitOnChairComponent] 无效的Montage路径", ["PbDataId", this.Hte.CreatureData.GetPbDataId()]), this.Finish()) : this._Ad(() => {
+        this.Hte && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 42, "[NpcSitOnChairComponent] StartNpcSitOnChair", ["PbDataId", this.Hte.CreatureData.GetPbDataId()]), this.Ry1 && this.Finish(), this.OPt = t, this.Gce?.CharacterMovement?.IsValid() ? (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.OPt.ChairEntityId), this.Man = t?.Entity?.GetComponent(213)?.GetSubEntityInteractLogicController(), this.Man && this.Man.IsSceneInteractionLoadCompleted() ? "" === this.OPt.MontagePath ? (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 42, "[NpcSitOnChairComponent] 无效的Montage路径", ["PbDataId", this.Hte.CreatureData.GetPbDataId()]), this.Finish()) : this._Ad(() => {
             this.Phase = 1, this.Ry1 = !0
         }, SIT_UP_TIME, this.lAd) : this.Finish()) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 42, "[NpcSitOnChairComponent] MoveComp不合法", ["PbDataId", this.Hte.CreatureData.GetPbDataId()]), this.Finish()))
     }
@@ -136,7 +136,7 @@ let NpcSitOnChairComponent = class NpcSitOnChairComponent extends EntityComponen
             Callback: t => {
                 if (2 === t) {
                     if (this.Man.Possess(this.Entity), this.Man.IgnoreCollision(), this.OPt?.TeleportEffect?.length) {
-                        var i = this.Entity?.GetComponent(241);
+                        var i = this.Entity?.GetComponent(242);
                         for (const e of this.OPt.TeleportEffect) i?.AddCue(e, {
                             Instant: !0
                         })
@@ -207,8 +207,8 @@ let NpcSitOnChairComponent = class NpcSitOnChairComponent extends EntityComponen
         this.hAd.IsNearlyZero() || this.kgd(this.hAd, "SetCloseChairLocation.移动离开椅子保底")
     }
     kgd(t, i) {
-        var e = this.Entity.GetComponent(190).GetMeshTransform();
-        this.Hte?.SetActorLocation(t.ToUeVector(), "[NpcSitOnChairComponent]" + i, !1), this.Entity.GetComponent(190)?.SetModelBuffer(e, MODEL_BUFFER_TIME)
+        var e = this.Entity.GetComponent(191).GetMeshTransform();
+        this.Hte?.SetActorLocation(t.ToUeVector(), "[NpcSitOnChairComponent]" + i, !1), this.Entity.GetComponent(191)?.SetModelBuffer(e, MODEL_BUFFER_TIME)
     }
     _Ad(t, i, e) {
         this.gtd();
@@ -244,7 +244,7 @@ let NpcSitOnChairComponent = class NpcSitOnChairComponent extends EntityComponen
     }
     DoSitDownAction(t) {
         var i;
-        t && (this.cz.Reset(), this.Gce.SetForceSpeed(this.cz), i = t.GetComponent(217), t = t.GetComponent(212), this.cz.DeepCopy(t.GetInteractPoint()), this.cz.Z += this.Hte.HalfHeight, t = this.Entity.GetComponent(190).GetMeshTransform(), this.cie.DeepCopy(i.ActorRotationProxy), this.cie.Yaw += 90, this.Hte.SetInputRotator(this.cie), this.Hte.SetActorLocationAndRotation(this.cz.ToUeVector(), this.cie.ToUeRotator(), "角色坐下", !1), this.Entity.GetComponent(190)?.SetModelBuffer(t, MODEL_BUFFER_TIME))
+        t && (this.cz.Reset(), this.Gce.SetForceSpeed(this.cz), i = t.GetComponent(218), t = t.GetComponent(213), this.cz.DeepCopy(t.GetInteractPoint()), this.cz.Z += this.Hte.HalfHeight, t = this.Entity.GetComponent(191).GetMeshTransform(), this.cie.DeepCopy(i.ActorRotationProxy), this.cie.Yaw += 90, this.Hte.SetInputRotator(this.cie), this.Hte.SetActorLocationAndRotation(this.cz.ToUeVector(), this.cie.ToUeRotator(), "角色坐下", !1), this.Entity.GetComponent(191)?.SetModelBuffer(t, MODEL_BUFFER_TIME))
     }
     L2r(t) {
         if (!t) return 0;
@@ -253,11 +253,11 @@ let NpcSitOnChairComponent = class NpcSitOnChairComponent extends EntityComponen
                 Context: "[NpcSitOnChairComponent.CalculateLeaveSitDownIndex]"
             }), this.cz.DeepCopy(this.Hte.InputDirectProxy), this.cz.IsNearlyZero()) return 0;
         this.cz.Normalize();
-        t = t.GetComponent(212).GetInteractController().SectorRange;
+        t = t.GetComponent(213).GetInteractController().SectorRange;
         return this.cz.DotProduct(this.Hte.ActorForwardProxy) > ZERO_EIGHT || !t ? 0 : (this.cz.CrossProduct(this.Hte.ActorForwardProxy, this.fz), 0 <= this.fz.Z ? t.Begin < -FOURTY_FIVE ? 1 : 0 : t.End > FOURTY_FIVE ? 2 : 0)
     }
     I$u(t) {
-        t = t.GetComponent(217);
+        t = t.GetComponent(218);
         if (!t) return 0;
         this.Hte.ActorLocationProxy.Subtraction(t.ActorLocationProxy, this.cz), this.cz.Z = 0, this.cz.Normalize();
         var i = this.cz.DotProduct(t.ActorRightProxy);
@@ -265,17 +265,17 @@ let NpcSitOnChairComponent = class NpcSitOnChairComponent extends EntityComponen
         return this.cz.CrossProduct(t.ActorRightProxy, this.fz), this.fz.Z < 0 && (e *= -1), e >= -FIVETY && e <= FIVETY ? 1 : e >= FIVETY && e <= ONE_HUNDRED_FOURTY ? 2 : e >= -ONE_HUNDRED_FOURTY && e <= -FIVETY ? 3 : (e < 0 && (e += MathUtils_1.PI_DEG_DOUBLE), e >= ONE_HUNDRED_FOURTY && e <= TWO_HUNDRED_TWENTY ? 4 : 0)
     }
     ResetCollision(t) {
-        this.Hte.Actor.CapsuleComponent.SetCollisionResponseToChannel(2, 2), t && (t = t.GetComponent(217)) && t.Entity && this.HTe(t, !1)
+        this.Hte.Actor.CapsuleComponent.SetCollisionResponseToChannel(2, 2), t && (t = t.GetComponent(218)) && t.Entity && this.HTe(t, !1)
     }
     FTe(t) {
-        t = t.GetComponent(217);
+        t = t.GetComponent(218);
         t && t.Entity && this.HTe(t, !0), this.Hte.Actor.CapsuleComponent.SetCollisionResponseToChannel(2, 0)
     }
     HTe(t, i) {
         var e = t.Entity.GetComponent(0)?.GetPbDataId() ?? 0,
             e = ModelManager_1.ModelManager.CreatureModel.GetOwnerEntity(e);
         let s = void 0;
-        s = e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e))?.Valid ? e.Entity.GetComponent(217) : t;
+        s = e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e))?.Valid ? e.Entity.GetComponent(218) : t;
         var e = (0, puerts_1.$ref)(void 0),
             h = (s.Owner.GetAttachedActors(e), (0, puerts_1.$unref)(e)),
             o = h.Num();

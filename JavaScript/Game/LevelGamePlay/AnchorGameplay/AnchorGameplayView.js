@@ -22,7 +22,7 @@ const UE = require("ue"),
     UiManager_1 = require("../../Ui/UiManager");
 class AnchorGameplayView extends CommonQteViewBase_1.CommonQteViewBase {
     constructor() {
-        super(...arguments), this.iJs = void 0, this.H_t = void 0, this.OHc = void 0, this.qHc = void 0, this.Sq1 = void 0, this.GHc = !1, this.LCa = Vector2D_1.Vector2D.Create(), this.FHc = 0, this.fS1 = void 0, this.SPe = void 0, this.U1e = 560, this.NHc = void 0, this.VHc = 100, this.jHc = -.05, this.zgd = 500, this.Jgd = -1, this.Zgd = !1, this.e0d = void 0, this.vKe = t => {
+        super(...arguments), this.iJs = void 0, this.H_t = void 0, this.OHc = void 0, this.qHc = void 0, this.Sq1 = void 0, this.GHc = !1, this.LCa = Vector2D_1.Vector2D.Create(), this.FHc = 0, this.SPe = void 0, this.U1e = 560, this.NHc = void 0, this.VHc = 100, this.jHc = -.05, this.zgd = 500, this.Jgd = -1, this.Zgd = !1, this.e0d = void 0, this.vKe = t => {
             var e, i, s;
             this.IsQteEnd || this.IsQtePause || !this.NHc || !this.GHc ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "[AnchorGameplayView] OnPointerDrag", ["IsQteEnd", this.IsQteEnd], ["IsQtePause", this.IsQtePause], ["MoveCurve", this.NHc], ["ClickedBtn", this.GHc]) : (t = t.pointerPosition, e = Vector2D_1.Vector2D.Create(), LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiPosition(t, e), i = (e.Y - this.LCa.Y) / this.U1e, this.FHc += -1 * i, this.FHc = MathUtils_1.MathUtils.Clamp(this.FHc, 0, 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "[AnchorGameplayView] OnPointerDrag", ["deltaPercentage", i], ["CurPercentage", this.FHc]), i = this.NHc.GetVectorValue(this.FHc), this.OHc.SetUIRelativeLocation(i), i = Vector2D_1.Vector2D.Create(this.OHc.GetLGUISpaceAbsolutePosition()), s = Vector2D_1.Vector2D.Create(e), Vector2D_1.Vector2D.Distance(i, s) > this.VHc || 1 === this.FHc ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "[AnchorGameplayView] OnPointerDrag Detach", ["position", t], ["itemPos", i], ["pointerPos", s], ["Dist", Vector2D_1.Vector2D.Distance(i, s)], ["DetachOffset", this.VHc]), this.GHc = !1, this.kxe()) : this.LCa.DeepCopy(e))
         }, this.pKe = t => {
@@ -30,7 +30,7 @@ class AnchorGameplayView extends CommonQteViewBase_1.CommonQteViewBase {
             LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiPosition(t, this.LCa), Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "[AnchorGameplayView] OnPointerBeginDrag")
         }, this.kxe = () => {
             var t;
-            2 !== this.fS1?.State && (1 !== this.FHc ? (t = this.NHc.GetVectorValue(0), this.OHc.SetUIRelativeLocation(t), this.FHc = 0) : (this.SPe?.PlayLevelSequenceByName("Success"), this.fS1.QteSuccess()))
+            2 !== this.CommonQteContext?.State && (1 !== this.FHc ? (t = this.NHc.GetVectorValue(0), this.OHc.SetUIRelativeLocation(t), this.FHc = 0) : (this.SPe?.PlayLevelSequenceByName("Success"), this.CommonQteContext.QteSuccess()))
         }, this.qOi = () => {
             this.GHc = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "[AnchorGameplayView]OnPress called")
         }, this.lG = () => {
@@ -69,31 +69,28 @@ class AnchorGameplayView extends CommonQteViewBase_1.CommonQteViewBase {
         super.OnStart(), this.Vi(), this.uYl(), this.qHc = this.GetButton(1), this.qHc.OnPointDownCallBack.Bind(this.qOi), this.qHc.OnPointUpCallBack.Bind(this.lG), this.OHc = this.qHc.GetOwner()?.GetComponentByClass(UE.UIItem.StaticClass()), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe.BindSequenceCloseEvent(this.$xt), this.FHc = 0, this.iJs.SetUIActive(!1)
     }
     OnBeforeDestroy() {
-        super.OnBeforeDestroy(), !this.IsQteEnd && this.fS1?.IsActive() && ControllerHolder_1.ControllerHolder.CommonQteController.StopQte(this.fS1.HandleId), this.OnRemoveEventListener(), this.SPe?.Clear()
+        super.OnBeforeDestroy(), this.OnRemoveEventListener(), this.SPe?.Clear()
     }
-    CommonQteEnd(t) {
-        this.fS1?.HandleId === t && this.HandleQteEnd()
-    }
-    HandleQteEnd() {
-        this.IsQteEnd || (this.IsQteEnd = !0, 1 !== this.FHc && (this.SPe?.StopCurrentSequence(), this.Zgd = !0, this.e0d = () => {
+    OnHandleQteEnd() {
+        1 !== this.FHc && (this.SPe?.StopCurrentSequence(), this.Zgd = !0, this.e0d = () => {
             this.SPe?.PlayLevelSequenceByName("Success")
-        }))
+        })
     }
     SetQteContext(t) {
-        t instanceof CommonQteDragContext_1.CommonQteDragContext && (this.fS1 = t, this.Sq1?.RefreshByActionOrAxis({
+        t instanceof CommonQteDragContext_1.CommonQteDragContext && (this.QteHandle = t.HandleId, this.CommonQteContext = t, this.Sq1?.RefreshByActionOrAxis({
             ActionOrAxisName: "UiLookUp"
-        }), Info_1.Info.IsInGamepad() ? this.Sq1?.Show() : this.Sq1?.Hide(), this.Bfc(), this.SetQteActive(t))
+        }), Info_1.Info.IsInGamepad() ? this.Sq1?.Show() : this.Sq1?.Hide(), this.RefreshUiOffset(), this.SetQteActive(t), this.PlayQteStart())
     }
     OnTick(t) {
-        this.Zgd ? this.t0d(t) : !this.IsQteStart || this.IsQteEnd || this.IsQtePause || (!this.fS1 || this.fS1.IsInvalid() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 31, "Qte界面Context已无效, 强制关闭界面", ["State", this.fS1?.State]), this.HandleQteEnd()) : (this.fS1.UpdateTime(t), ModelManager_1.ModelManager.CommonQteModel?.IsRefreshMode && this.Bfc()))
+        this.Zgd ? this.t0d(t) : !this.IsQteStart || this.IsQteEnd || this.IsQtePause || (!this.CommonQteContext || this.CommonQteContext.IsInvalid() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 31, "Qte界面Context已无效, 强制关闭界面", ["State", this.CommonQteContext?.State]), this.HandleQteEnd()) : (this.CommonQteContext.UpdateTime(t), ModelManager_1.ModelManager.CommonQteModel?.IsRefreshMode && this.RefreshUiOffset()))
     }
     t0d(t) {
         this.FHc += t * this.Jgd, this.FHc = MathUtils_1.MathUtils.Clamp(this.FHc, 0, 1);
         t = this.NHc.GetVectorValue(this.FHc);
         this.OHc.SetUIRelativeLocation(t), 1 === this.FHc && (this.Zgd = !1, this.e0d) && this.e0d()
     }
-    PlayQteStart() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 31, "[AnchorGameplayView] PlayQteStart"), !this.IsQteActive || this.IsQteEnd || this.IsQtePause || !this.fS1 ? Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 31, "[AnchorGameplayView] PlayQteStart", ["IsQteActive", this.IsQteActive], ["IsQteEnd", this.IsQteEnd], ["IsQtePause", this.IsQtePause], ["CommonQteContext", this.fS1?.HandleId]) : (this.IsQtePlayStart = !0, this.iJs.SetUIActive(!0), this.SPe?.PlayLevelSequenceByName("Start01"), ControllerHolder_1.ControllerHolder.CommonQteController.SetExpiredTimer(this.fS1))
+    OnPlayQteStart() {
+        this.iJs.SetUIActive(!0), this.SPe?.PlayLevelSequenceByName("Start01")
     }
     OnRemoveEventListener() {
         Info_1.Info.IsInGamepad() && this.$Hc()
@@ -104,9 +101,12 @@ class AnchorGameplayView extends CommonQteViewBase_1.CommonQteViewBase {
     $Hc() {
         ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiScroll1, this.WHc)
     }
-    Bfc() {
+    RefreshUiOffset() {
         var t;
-        this.fS1 && (t = this.fS1.GetUiConfig()) && (t = t.UIConfig, this.RootItem.SetAnchorAlign(t.AnchorHAlign, t.AnchorVAlign), this.RootItem.SetAnchorOffset(t.AnchorOffset))
+        this.CommonQteContext && (t = this.CommonQteContext.GetUiConfig()) && (t = t.UIConfig, this.RootItem.SetAnchorAlign(t.AnchorHAlign, t.AnchorVAlign), this.RootItem.SetAnchorOffset(t.AnchorOffset))
+    }
+    IsUseBaseAction() {
+        return !1
     }
 }
 exports.AnchorGameplayView = AnchorGameplayView;

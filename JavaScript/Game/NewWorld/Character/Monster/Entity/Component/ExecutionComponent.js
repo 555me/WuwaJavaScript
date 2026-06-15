@@ -26,8 +26,8 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     MAX_CHARACTERID = 9999;
 let ExecutionComponent = class ExecutionComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.W9p = void 0, this.K9p = void 0, this.Itn = void 0, this.vzi = void 0, this.Ttn = void 0, this.Ltn = (e, t) => {
-            var o = this.Entity.GetComponent(212);
+        super(...arguments), this.$Xp = void 0, this.WXp = void 0, this.Itn = void 0, this.vzi = void 0, this.Ttn = void 0, this.Ltn = (e, t) => {
+            var o = this.Entity.GetComponent(213);
             o ? (this.vzi = o.GetInteractController(), this.vzi ? t ? this.Dtn() ? this.Rtn() : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "队伍内没有符合处决条件的角色") : this.Itn && (this.vzi.RemoveClientInteractOption(this.Itn), this.Itn = void 0) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "Can not find interactController")) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "Can not find PawnInteractNewComponent")
         }
     }
@@ -35,10 +35,10 @@ let ExecutionComponent = class ExecutionComponent extends EntityComponent_1.Enti
         return !0
     }
     OnActivate() {
-        var e = this.Entity.GetComponent(220),
+        var e = this.Entity.GetComponent(221),
             t = this.Entity.GetComponent(0),
             o = t.GetMonsterComponent().FightConfigId;
-        this.Ttn = MonsterBattleConfById_1.configMonsterBattleConfById.GetConfig(o), this.W9p = e.ListenForTagAddOrRemove(-121513115, this.Ltn), this.K9p = e.ListenForTagAddOrRemove(-450292135, (e, t) => {
+        this.Ttn = MonsterBattleConfById_1.configMonsterBattleConfById.GetConfig(o), this.$Xp = e.ListenForTagAddOrRemove(-121513115, this.Ltn), this.WXp = e.ListenForTagAddOrRemove(-450292135, (e, t) => {
             t && this.StartExecution()
         }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "处决组件初始化完成", ["EntityId", this.Entity.Id], ["CreatureDataId", t.GetCreatureDataId()], ["PbDataId", t.GetPbDataId()], ["ExecutionId", this.Ttn.ExecutionId])
     }
@@ -93,7 +93,7 @@ let ExecutionComponent = class ExecutionComponent extends EntityComponent_1.Enti
         return !1
     }
     OnEnd() {
-        return this.W9p?.EndTask(), this.K9p?.EndTask(), !0
+        return this.$Xp?.EndTask(), this.WXp?.EndTask(), !0
     }
     StartExecution() {
         let t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
@@ -158,14 +158,14 @@ let ExecutionComponent = class ExecutionComponent extends EntityComponent_1.Enti
         return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "触发处决技能！", ["触发者", e.Id], ["处决对象", this.Entity.Id], ["是否成功执行", t]), t ?? !1
     }
     wtn(e) {
-        e = e.GetComponent(187);
+        e = e.GetComponent(188);
         e?.AddBuff(CharacterBuffIds_1.buffId.ChangeRoleBuff, {
             InstigatorId: e?.CreatureDataId,
             Reason: "处决换人"
         })
     }
     btn(e) {
-        e.GetComponent(187)?.RemoveBuff(CharacterBuffIds_1.buffId.ChangeRoleBuff, -1, "处决换人失败")
+        e.GetComponent(188)?.RemoveBuff(CharacterBuffIds_1.buffId.ChangeRoleBuff, -1, "处决换人失败")
     }
 };
 ExecutionComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(95)], ExecutionComponent), exports.ExecutionComponent = ExecutionComponent;

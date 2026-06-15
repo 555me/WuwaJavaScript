@@ -40,14 +40,14 @@ class SpecialItemController extends UiControllerBase_1.UiControllerBase {
         }
     }
     static IsSpecialItem(e) {
-        return 0 !== e && !!ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(e)?.SpecialItem
+        return !!ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(e)?.SpecialItem
     }
     static AllowReqUseSpecialItem(e) {
         e = ConfigManager_1.ConfigManager.SpecialItemConfig.GetConfig(e);
         if (!e) return !1;
         if (!e.UseInstance && ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()) return !1;
         if (!e.UseInMultiMode && ModelManager_1.ModelManager.GameModeModel.IsMulti) return !1;
-        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity.GetComponent(220);
+        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity.GetComponent(221);
         if (!t) return 0 === e.AllowTags.length;
         for (const o of e.AllowTags) {
             var r = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(o);
@@ -63,7 +63,7 @@ class SpecialItemController extends UiControllerBase_1.UiControllerBase {
         if (SpecialItemController.IsSpecialItem(e)) {
             var r = ConfigManager_1.ConfigManager.SpecialItemConfig.GetConfig(e);
             if (r) {
-                var l = t?.Entity?.GetComponent(220);
+                var l = t?.Entity?.GetComponent(221);
                 SpecialItemController.StopListenSpecialItemRelatedTags();
                 for (const a of r.AllowTags) {
                     var o = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(a);
@@ -78,7 +78,7 @@ class SpecialItemController extends UiControllerBase_1.UiControllerBase {
         }
     }
     static StopListenSpecialItemRelatedTags() {
-        var e = ModelManager_1.ModelManager.SpecialItemModel?.TagWatchedEntityHandle?.Entity?.GetComponent(220);
+        var e = ModelManager_1.ModelManager.SpecialItemModel?.TagWatchedEntityHandle?.Entity?.GetComponent(221);
         if (e)
             for (const t of ModelManager_1.ModelManager.SpecialItemModel.WatchedAllowTagIds) e.RemoveTagAddOrRemoveListener(t, SpecialItemController.egi);
         if (ModelManager_1.ModelManager.SpecialItemModel.WatchedAllowTagIds.clear(), e)
@@ -87,7 +87,7 @@ class SpecialItemController extends UiControllerBase_1.UiControllerBase {
     }
     static EquipSpecialItem(t, r = !0, l = !0, o = 0) {
         var e;
-        return !(!ModelManager_1.ModelManager.RouletteModel.IsExploreRouletteOpen() || ((e = ConfigManager_1.ConfigManager.SpecialItemConfig.GetConfig(t)) ? 0 !== e.SpecialItemType ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Item", 37, "特殊道具配置类型无法装备", ["Id", t], ["SpecialItemType", e.SpecialItemType]), 1) : ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t) <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Item", 37, "背包中没有对应特殊道具,无法切换", ["Id", t]), 1) : (ModelManager_1.ModelManager.SpecialItemModel.GetEquipSpecialItemId() !== t ? RouletteController_1.RouletteController.SaveExploreRouletteExtraItemId(t, e => {
+        return !(!ModelManager_1.ModelManager.RouletteModel.IsExploreRouletteOpen() || ((e = ConfigManager_1.ConfigManager.SpecialItemConfig.GetConfig(t)) ? 0 !== e.SpecialItemType ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Item", 37, "特殊道具配置类型无法装备", ["Id", t], ["SpecialItemType", e.SpecialItemType]), 1) : ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t) <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Item", 37, "背包中没有对应特殊道具,无法切换", ["Id", t]), 1) : (ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance() && RouletteController_1.RouletteController.TrySetExtraItemIdForReplace(t) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Item", 27, "[EquipSpecialItem] 替换模式下仅修改本地替换Id", ["ConfigId", t]), RouletteController_1.RouletteController.RefreshExploreSkillButton()) : ModelManager_1.ModelManager.SpecialItemModel.GetEquipSpecialItemId() !== t ? RouletteController_1.RouletteController.SaveExploreRouletteExtraItemId(t, e => {
             e && (r && RouletteController_1.RouletteController.EquipItemSetRequest(t, void 0, o), l) && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ItemEquiped")
         }) : r && RouletteController_1.RouletteController.EquipItemSetRequest(t, void 0, o), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Item", 37, "特殊道具不存在,请检查是否配置t.特殊道具", ["Id", t]), 1)))
     }

@@ -38,9 +38,9 @@ class ProgressPercentMachine {
 exports.ProgressPercentMachine = ProgressPercentMachine;
 class CommonBossStateMultiLayerView extends CommonBossStateView_1.CommonBossStateView {
     constructor() {
-        super(...arguments), this.YWC = 0, this.zWC = 1, this.JWC = 500, this.E5p = 100, this.ZWC = 100, this.eKC = 0, this.tKC = !0, this.iKC = 0, this.rKC = [], this.oKC = [], this.nKC = [], this.hSp = 0, this.sKC = 0, this.aKC = 0, this.hKC = new ProgressPercentMachine, this.lKC = 1, this._KC = -1, this.EHp = !1, this.uKC = void 0, this.cKC = void 0, this.b$a = !1, this.lSp = !1, this.OnBossHeathChanged = (t, s, i) => {
+        super(...arguments), this.YWC = 0, this.zWC = 1, this.JWC = 500, this.j$p = 100, this.ZWC = 100, this.eKC = 0, this.tKC = !0, this.iKC = 0, this.rKC = [], this.oKC = [], this.nKC = [], this.zMp = 0, this.sKC = 0, this.aKC = 0, this.hKC = new ProgressPercentMachine, this.lKC = 1, this._KC = -1, this.yYp = !1, this.uKC = void 0, this.cKC = void 0, this.b$a = !1, this.JMp = !1, this.OnBossHeathChanged = (t, s, i) => {
             this.dKC(Math.ceil(s / this.zWC)), this.RefreshHpAndShield(!0)
-        }, this.I5p = 0, this.IHp = 0, this.mKC = 0, this.gKC = 0
+        }, this.$$p = 0, this.SYp = 0, this.mKC = 0, this.gKC = 0
     }
     GetResourceId() {
         return "UiItem_BossStateMultiLayer_Prefab"
@@ -49,15 +49,15 @@ class CommonBossStateMultiLayerView extends CommonBossStateView_1.CommonBossStat
         super.OnRegisterComponent(), this.ComponentRegisterInfos.push([40, UE.UISprite], [41, UE.UIItem], [42, UE.UIText], [43, UE.UIItem], [44, UE.UIItem])
     }
     OnStart() {
-        super.OnStart(), this.uKC = this.GetSprite(40), this.cKC = this.GetText(42), this.ZWC = CommonParamById_1.configCommonParamById.GetFloatConfig("BossHpBarMultiLayer_SingleFadeDuration"), this.E5p = CommonParamById_1.configCommonParamById.GetFloatConfig("BossHpBarMultiLayer_MinDurationPerSegment"), this.JWC = CommonParamById_1.configCommonParamById.GetFloatConfig("BossHpBarMultiLayer_MaxFadeDuration");
+        super.OnStart(), this.uKC = this.GetSprite(40), this.cKC = this.GetText(42), this.ZWC = CommonParamById_1.configCommonParamById.GetFloatConfig("BossHpBarMultiLayer_SingleFadeDuration"), this.j$p = CommonParamById_1.configCommonParamById.GetFloatConfig("BossHpBarMultiLayer_MinDurationPerSegment"), this.JWC = CommonParamById_1.configCommonParamById.GetFloatConfig("BossHpBarMultiLayer_MaxFadeDuration");
         var t, i = CommonParamById_1.configCommonParamById.GetStringArrayConfig("BossHpBarMultiLayer_Colors"),
             s = CommonParamById_1.configCommonParamById.GetStringConfig("BossHpBarMultiLayer_WhiteBar"),
             h = (this.iKC = i.length, this.tKC = 0 < i.length && !i[0].startsWith("/Game/"), UE.Color.FromHex("ffffffff"));
         for (let s = 0; s < i.length; s++) this.tKC ? this.rKC.push(UE.Color.FromHex(i[s])) : (this.uKC.SetColor(h), this.SetHpBarColor(h), t = ResourceSystem_1.ResourceSystem.LoadAsync(i[s], UE.LGUISpriteData_BaseObject, t => {
-            this.nKC.splice(s, 1), t && t.IsValid() && (this.lSp || (this.oKC[s] = t, 0 === this.nKC.length && 0 !== this.sKC && (this.oKC.reverse(), this.fKC())))
+            this.nKC.splice(s, 1), t && t.IsValid() && (this.JMp || (this.oKC[s] = t, 0 === this.nKC.length && 0 !== this.sKC && (this.oKC.reverse(), this.fKC())))
         }), this.nKC[s] = t);
-        this.tKC && (this.rKC.reverse(), this.hSp = ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.LGUISpriteData_BaseObject, t => {
-            this.hSp = 0, t && t.IsValid() && (this.lSp || (this.uKC.SetSprite(t), this.uKC.SetHorizontalStretch(new UE.Vector2D(0, 0)), this.SetHpBarSprite(t), this.fKC()))
+        this.tKC && (this.rKC.reverse(), this.zMp = ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.LGUISpriteData_BaseObject, t => {
+            this.zMp = 0, t && t.IsValid() && (this.JMp || (this.uKC.SetSprite(t), this.uKC.SetHorizontalStretch(new UE.Vector2D(0, 0)), this.SetHpBarSprite(t), this.fKC()))
         }))
     }
     OnActivate() {
@@ -70,9 +70,9 @@ class CommonBossStateMultiLayerView extends CommonBossStateView_1.CommonBossStat
         this.b$a && this.Destroy()
     }
     OnBeforeDestroy() {
-        this.lSp = !0;
+        this.JMp = !0;
         for (const t of this.nKC) ResourceSystem_1.ResourceSystem.CancelAsyncLoad(t);
-        (this.nKC.length = 0) < this.hSp && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.hSp), super.OnBeforeDestroy()
+        (this.nKC.length = 0) < this.zMp && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.zMp), super.OnBeforeDestroy()
     }
     DestroyOverride() {
         return !1
@@ -118,13 +118,13 @@ class CommonBossStateMultiLayerView extends CommonBossStateView_1.CommonBossStat
             this.aKC = t;
             var s = Math.abs(this.sKC - this.aKC);
             if (1 === this.YWC) {
-                var i = Math.max(this.I5p, 0),
-                    i = Math.max(Math.floor(s / (i / this.E5p)), 1);
+                var i = Math.max(this.$$p, 0),
+                    i = Math.max(Math.floor(s / (i / this.j$p)), 1);
                 this.lKC < i && (this.lKC = i)
             } else if (1 < s) {
-                this.YWC = 1, this.I5p = this.JWC;
+                this.YWC = 1, this.$$p = this.JWC;
                 let t = 0;
-                s * this.ZWC > this.JWC ? (this.lKC = Math.max(Math.floor(s / (this.JWC / this.E5p)), 1), t = this.E5p) : (t = this.ZWC, this.lKC = 1);
+                s * this.ZWC > this.JWC ? (this.lKC = Math.max(Math.floor(s / (this.JWC / this.j$p)), 1), t = this.j$p) : (t = this.ZWC, this.lKC = 1);
                 var i = this.aKC < this.sKC ? -1 : 1,
                     h = this.CurrentBarPercent;
                 this.hKC.SetTargetPercent(-1 == i ? 0 : 1), this.hKC.SetCurrentPercent(h), this.hKC.SetDuration(t * (-1 == i ? h : 1 - h)), this.hKC.UpdateSpeed(!0)
@@ -137,7 +137,7 @@ class CommonBossStateMultiLayerView extends CommonBossStateView_1.CommonBossStat
     }
     vKC(t) {
         var s = this.aKC < this.sKC ? -1 : 1,
-            i = (this.EHp ? this.IHp === s && this.sKC !== t && (this._KC += s, this._KC < 0) && (this._KC = this.iKC - 1) : (this.EHp = !0, this._KC = this.iKC - 2), this.IHp = s, this._KC),
+            i = (this.yYp ? this.SYp === s && this.sKC !== t && (this._KC += s, this._KC < 0) && (this._KC = this.iKC - 1) : (this.yYp = !0, this._KC = this.iKC - 2), this.SYp = s, this._KC),
             i = i % this.iKC,
             h = i + s < 0 ? this.iKC - 1 : (i + s) % this.iKC;
         this.tKC ? (this.uKC.SetColor(this.rKC[-1 == s ? h : i]), this.SetHpBarColor(this.rKC[-1 == s ? i : h])) : (this.oKC[h] && this.oKC[h].IsValid() && (this.uKC.SetSprite(this.oKC[h]), this.uKC.SetHorizontalStretch(new UE.Vector2D(0, 0))), this.SetHpBarSprite(this.oKC[i])), this.uKC.SetUIActive(1 < t), this.uKC.SetFillAmount(1), 1 === this.YWC ? super.SetHpBarPercent(-1 == s ? 1 : 0) : super.SetHpBarPercent(this.CurrentBarPercent), LguiUtil_1.LguiUtil.SetLocalTextNew(this.cKC, "BossPilingActivity_BossHpVesselNum", t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, `Boss多管血条:管数更新 [${t}] ${s} cur/next:${i}/` + h)
@@ -153,7 +153,7 @@ class CommonBossStateMultiLayerView extends CommonBossStateView_1.CommonBossStat
     }
     SKC(t) {
         var s;
-        this.hKC.Update(t) ? (this.I5p -= t, t = this.hKC.GetCurPercent(), super.SetHpBarPercent(t), (-1 == (s = this.aKC < this.sKC ? -1 : 1) && t <= 0 || 1 == s && 1 <= t) && (this.pKC(), this.sKC !== this.aKC ? (this.hKC.SetTargetPercent(-1 == s ? 0 : 1), this.hKC.SetCurrentPercent(-1 == s ? 1 : 0), this.hKC.SetDuration(this.E5p)) : (t = this.$lt(), this.hKC.SetTargetPercent(t), this.hKC.SetCurrentPercent(-1 == s ? 1 : 0), this.hKC.SetDuration(this.E5p * (-1 == s ? 1 - t : t))), this.hKC.UpdateSpeed(!0))) : 1 === this.YWC && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "Boss多管血条:Single"), this.YWC = 0, this.RefreshHpAndShield(!1))
+        this.hKC.Update(t) ? (this.$$p -= t, t = this.hKC.GetCurPercent(), super.SetHpBarPercent(t), (-1 == (s = this.aKC < this.sKC ? -1 : 1) && t <= 0 || 1 == s && 1 <= t) && (this.pKC(), this.sKC !== this.aKC ? (this.hKC.SetTargetPercent(-1 == s ? 0 : 1), this.hKC.SetCurrentPercent(-1 == s ? 1 : 0), this.hKC.SetDuration(this.j$p)) : (t = this.$lt(), this.hKC.SetTargetPercent(t), this.hKC.SetCurrentPercent(-1 == s ? 1 : 0), this.hKC.SetDuration(this.j$p * (-1 == s ? 1 - t : t))), this.hKC.UpdateSpeed(!0))) : 1 === this.YWC && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "Boss多管血条:Single"), this.YWC = 0, this.RefreshHpAndShield(!1))
     }
     Tick(t) {
         super.Tick(t), this.SKC(t)

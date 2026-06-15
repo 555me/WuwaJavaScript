@@ -21,7 +21,7 @@ class MotorcycleDiyController extends ControllerBase_1.ControllerBase {
         return this.OnUnRegisterNetEvent(), !0
     }
     static OnRegisterNetEvent() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenSet, this.DQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe), Net_1.Net.Register(16775, MotorcycleDiyController.Pyf), Net_1.Net.Register(29090, MotorcycleDiyController.Ayf), Net_1.Net.Register(25678, MotorcycleDiyController.Dyf), Net_1.Net.Register(28458, MotorcycleDiyController.Uyf), Net_1.Net.Register(26109, MotorcycleDiyController.cwp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenSet, this.DQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe), Net_1.Net.Register(16775, MotorcycleDiyController.Pyf), Net_1.Net.Register(29090, MotorcycleDiyController.Ayf), Net_1.Net.Register(25678, MotorcycleDiyController.Dyf), Net_1.Net.Register(28458, MotorcycleDiyController.Uyf), Net_1.Net.Register(26109, MotorcycleDiyController.yDp)
     }
     static OnUnRegisterNetEvent() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenSet, this.DQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenUpdate, this.RQe), Net_1.Net.UnRegister(16775), Net_1.Net.UnRegister(29090), Net_1.Net.UnRegister(25678), Net_1.Net.UnRegister(28458)
@@ -32,10 +32,10 @@ class MotorcycleDiyController extends ControllerBase_1.ControllerBase {
             e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? ModelManager_1.ModelManager.MotorcycleDiyModel.UpdateMotorOutlookInfo(e) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15886))
         })
     }
-    static EquipMotorSkinRequest(e) {
-        var o = Protocol_1.Aki.Protocol.Apf.create();
-        o.Z7n = e, Net_1.Net.Call(17146, o, e => {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25016)
+    static EquipMotorSkinRequest(e, o) {
+        var r = Protocol_1.Aki.Protocol.Apf.create();
+        r.Z7n = e, Net_1.Net.Call(17146, r, e => {
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? o?.() : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25016))
         })
     }
     static EquipMotorOutLookRequest(e, o, r, t) {
@@ -45,38 +45,38 @@ class MotorcycleDiyController extends ControllerBase_1.ControllerBase {
         })
     }
     static CreateMotorOutlookPresetRequest(e, o, r, t, a) {
-        var l = Protocol_1.Aki.Protocol.FRp.create(),
+        var l = Protocol_1.Aki.Protocol.APp.create(),
             n = Protocol_1.Aki.Protocol.Xpf.create();
-        n.Gpf = e, n.Tvg = o, n.bvg = r, l.KRp = n, l.H8n = t, Net_1.Net.Call(17324, l, e => {
+        n.Gpf = e, n.Tvg = o, n.bvg = r, l.GPp = n, l.H8n = t, Net_1.Net.Call(17324, l, e => {
             var o, r;
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (r = (o = e.QRp).Qzg, ModelManager_1.ModelManager.MotorcycleDiyModel.UpdateCustomPresetInfo(o), a?.(r)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15431))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (r = (o = e.OPp).Qzg, ModelManager_1.ModelManager.MotorcycleDiyModel.UpdateCustomPresetInfo(o), a?.(r)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15431))
         })
     }
     static async CreateMotorOutlookPresetRequestAsync(e, o, r, t) {
-        var a = Protocol_1.Aki.Protocol.FRp.create(),
+        var a = Protocol_1.Aki.Protocol.APp.create(),
             l = Protocol_1.Aki.Protocol.Xpf.create(),
-            e = (l.Gpf = e, l.Tvg = o, l.bvg = r, a.KRp = l, a.H8n = t, await Net_1.Net.CallAsync(17324, a));
-        return e ? (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28910) : ModelManager_1.ModelManager.MotorcycleDiyModel.UpdateCustomPresetInfo(e.QRp), e.Q4n) : Protocol_1.Aki.Protocol.Q4n.Proto_UnKnownError
+            e = (l.Gpf = e, l.Tvg = o, l.bvg = r, a.GPp = l, a.H8n = t, await Net_1.Net.CallAsync(17324, a));
+        return e ? (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28910) : ModelManager_1.ModelManager.MotorcycleDiyModel.UpdateCustomPresetInfo(e.OPp), e.Q4n) : Protocol_1.Aki.Protocol.Q4n.Proto_UnKnownError
     }
     static DeleteMotorOutlookPresetRequest(o, r) {
-        var e = Protocol_1.Aki.Protocol.VRp.create();
+        var e = Protocol_1.Aki.Protocol.DPp.create();
         e.s5n = o, Net_1.Net.Call(29502, e, e => {
             e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.MotorcycleDiyModel.RemoveSingleCustomPresetInfo(o), r?.()) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21972))
         })
     }
     static async EditMotorOutlookPresetRequestAsync(e, o, r, t, a) {
-        var l = Protocol_1.Aki.Protocol.jRp.create(),
+        var l = Protocol_1.Aki.Protocol.BPp.create(),
             n = Protocol_1.Aki.Protocol.Xpf.create(),
-            o = (n.Gpf = o, n.Tvg = r, n.bvg = t, Protocol_1.Aki.Protocol.zRp.create()),
-            r = (o.s5n = e, o.KRp = n, o.H8n = a, l.XRp = o, await Net_1.Net.CallAsync(15756, l));
-        return r ? (r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 28910) : ModelManager_1.ModelManager.MotorcycleDiyModel.UpdateCustomPresetInfo(r.QRp), r.Q4n) : Protocol_1.Aki.Protocol.Q4n.Proto_UnKnownError
+            o = (n.Gpf = o, n.Tvg = r, n.bvg = t, Protocol_1.Aki.Protocol.VPp.create()),
+            r = (o.s5n = e, o.GPp = n, o.H8n = a, l.FPp = o, await Net_1.Net.CallAsync(15756, l));
+        return r ? (r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 28910) : ModelManager_1.ModelManager.MotorcycleDiyModel.UpdateCustomPresetInfo(r.OPp), r.Q4n) : Protocol_1.Aki.Protocol.Q4n.Proto_UnKnownError
     }
     static EditMotorOutlookPresetRequest(e, o, r, t, a, l) {
-        var n = Protocol_1.Aki.Protocol.jRp.create(),
+        var n = Protocol_1.Aki.Protocol.BPp.create(),
             i = Protocol_1.Aki.Protocol.Xpf.create(),
-            o = (i.Gpf = o, i.Tvg = r, i.bvg = t, Protocol_1.Aki.Protocol.zRp.create());
-        o.s5n = e, o.KRp = i, o.H8n = a, n.XRp = o, Net_1.Net.Call(15756, n, e => {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.MotorcycleDiyModel.UpdateCustomPresetInfo(e.QRp), l?.()) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28910))
+            o = (i.Gpf = o, i.Tvg = r, i.bvg = t, Protocol_1.Aki.Protocol.VPp.create());
+        o.s5n = e, o.GPp = i, o.H8n = a, n.FPp = o, Net_1.Net.Call(15756, n, e => {
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.MotorcycleDiyModel.UpdateCustomPresetInfo(e.OPp), l?.()) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28910))
         })
     }
     static EquipMotorStickerRequest(e, o) {
@@ -156,7 +156,7 @@ exports.MotorcycleDiyController = MotorcycleDiyController, (_a = MotorcycleDiyCo
     e && (ModelManager_1.ModelManager.MotorcycleDiyModel.UpdateMotorOutlookOwnedChange(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDiyInfoUpdate))
 }, MotorcycleDiyController.Uyf = e => {
     e && (ModelManager_1.ModelManager.MotorcycleDiyModel.UpdateMotorOutlookEquippedChange(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDiyInfoUpdate))
-}, MotorcycleDiyController.cwp = e => {
+}, MotorcycleDiyController.yDp = e => {
     e && (ModelManager_1.ModelManager.MotorcycleDiyModel.UpdateMotorOutlookFullChange(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDiyInfoUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDiyFullOutlookUpdate))
 };
 //# sourceMappingURL=MotorcycleDiyController.js.map

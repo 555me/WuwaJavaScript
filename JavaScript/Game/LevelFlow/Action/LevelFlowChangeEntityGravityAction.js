@@ -15,7 +15,7 @@ class LevelFlowChangeEntityGravityAction extends LevelFlowActionBase_1.LevelFlow
     }
     OnExecute() {
         var e, t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.E0);
-        t ? (e = t.Entity.GetComponent(0)) ? (e.GetEntityType() === Protocol_1.Aki.Protocol.kks.HI_ ? t.Entity.GetComponent(253)?.SetGravityDirectForVehicle(this.Axa) : t.Entity.GetComponent(50)?.SetGravityDirectWithoutRotate(this.Axa), this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, `EntityId: ${this.E0} not found CreatureDataComponent`), this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, `EntityId: ${this.E0} not found`), this.FinishExecute(!1))
+        t ? (e = t.Entity.GetComponent(0)) ? (e.GetEntityType() === Protocol_1.Aki.Protocol.kks.HI_ ? t.Entity.GetComponent(254)?.SetGravityDirectForVehicle(this.Axa) : t.Entity.GetComponent(50)?.SetGravityDirectWithoutRotate(this.Axa), this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, `EntityId: ${this.E0} not found CreatureDataComponent`), this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, `EntityId: ${this.E0} not found`), this.FinishExecute(!1))
     }
 }
 exports.LevelFlowChangeEntityGravityAction = LevelFlowChangeEntityGravityAction;

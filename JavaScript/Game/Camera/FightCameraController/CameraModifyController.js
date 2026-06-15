@@ -7,6 +7,7 @@ const UE = require("ue"),
     CurveBase_1 = require("../../../Core/Utils/Curve/CurveBase"),
     CurveUtils_1 = require("../../../Core/Utils/Curve/CurveUtils"),
     FNameUtil_1 = require("../../../Core/Utils/FNameUtil"),
+    UniqueLockingHandler_1 = require("../../../Core/Utils/LockingHandler/UniqueLockingHandler"),
     Quat_1 = require("../../../Core/Utils/Math/Quat"),
     Rotator_1 = require("../../../Core/Utils/Math/Rotator"),
     Vector_1 = require("../../../Core/Utils/Math/Vector"),
@@ -22,8 +23,7 @@ const UE = require("ue"),
     FightCameraLogicComponent_1 = require("../FightCameraLogicComponent"),
     CameraControllerBase_1 = require("./CameraControllerBase"),
     MODIFY_SMALL_LENGTH = 1,
-    INVALID_MODIFY_INSTANCE = -1,
-    banForcePlayModify = -2021512810;
+    INVALID_MODIFY_INSTANCE = -1;
 class ConstEvaluator {
     constructor(t) {
         this.Xe = t
@@ -34,19 +34,19 @@ class ConstEvaluator {
 }
 class CurveFloatEvaluator {
     constructor(t, i) {
-        this.kJo = t, this.tqp = i
+        this.kJo = t, this.$3p = i
     }
     GetValue(t) {
         t = this.kJo.GetVectorValue(t);
-        return "X" === this.tqp ? t.X : "Y" === this.tqp ? t.Y : t.Z
+        return "X" === this.$3p ? t.X : "Y" === this.$3p ? t.Y : t.Z
     }
 }
 class ConstVectorEvaluator {
     constructor(t) {
-        this.iqp = t
+        this.W3p = t
     }
     GetValue(t) {
-        return this.iqp
+        return this.W3p
     }
 }
 class CurveVectorEvaluator {
@@ -104,7 +104,7 @@ class CameraModify {
 }
 class CameraModifyController extends CameraControllerBase_1.CameraControllerBase {
     constructor(t) {
-        super(t), this.ModifyArmLengthLagSpeed = 0, this.ModifyArmOffsetLagSpeed = 0, this.ModifyCameraOffsetLagSpeed = 0, this.ModifyArmRotationLagSpeed = 0, this.ModifyFovLagSpeed = 0, this.ModifyInstance = 0, this._ue = -0, this.uue = void 0, this.cue = -0, this.mue = -0, this.due = -0, this.Cue = -0, this.gue = !1, this.fue = void 0, this.pue = void 0, this.vue = !1, this.IsModifyFadeOut = !1, this.CurrentBlendState = 0, this.ModifyFadeOutData = new CameraFadeOutData, this.ModifySettings = void 0, this.j1_ = void 0, this.ModifyMontage = void 0, this.Eue = void 0, this.ModifyArmLength = !1, this.ModifyArmOffset = !1, this.Sue = !1, this.cpa = !1, this.mpa = !1, this.dpa = !1, this.Iue = !1, this.$EC = void 0, this.Tue = void 0, this.QdC = void 0, this.Lue = "", this.Due = Vector_1.Vector.Create(), this.Rue = Vector_1.Vector.Create(), this.Uue = !1, this.Aue = !1, this.Pue = !1, this.Cpa = !0, this.gpa = !0, this.fpa = !0, this.rqp = new CameraBlendOutData, this.wue = Quat_1.Quat.Create(), this.ppa = 0, this.vpa = 0, this.Mpa = 0, this.WEC = new ModifyEndContext, this.bue = Rotator_1.Rotator.Create(), this.que = Rotator_1.Rotator.Create(), this.wdc = Rotator_1.Rotator.Create(), this.Fra = Vector_1.Vector.Create(), this.Nue = Rotator_1.Rotator.Create(), this.Rdc = Rotator_1.Rotator.Create(), this.Vue = new FightCameraLogicComponent_1.VirtualCamera, this.Hue = new FightCameraLogicComponent_1.VirtualCamera, this.jue = 0, this.Wue = Vector_1.Vector.Create(), this.Gue = Rotator_1.Rotator.Create(), this.EPn = Rotator_1.Rotator.Create(), this.Adc = Rotator_1.Rotator.Create(), this.Pdc = Rotator_1.Rotator.Create(), this.az = Quat_1.Quat.Create(), this.KJ = Quat_1.Quat.Create(), this.Lz = Vector_1.Vector.Create(), this.Qqm = !0, this.Kqm = !0, this.IsDebugCurveEval = !1, this.Gjs = () => {
+        super(t), this.ModifyArmLengthLagSpeed = 0, this.ModifyArmOffsetLagSpeed = 0, this.ModifyCameraOffsetLagSpeed = 0, this.ModifyArmRotationLagSpeed = 0, this.ModifyFovLagSpeed = 0, this.ModifyInstance = 0, this._ue = -0, this.uue = void 0, this.cue = -0, this.mue = -0, this.due = -0, this.Cue = -0, this.gue = !1, this.fue = void 0, this.pue = void 0, this.vue = !1, this.IsModifyFadeOut = !1, this.CurrentBlendState = 0, this.ModifyFadeOutData = new CameraFadeOutData, this.ModifySettings = void 0, this.j1_ = void 0, this.ModifyMontage = void 0, this.Eue = void 0, this.ModifyArmLength = !1, this.ModifyArmOffset = !1, this.Sue = !1, this.cpa = !1, this.mpa = !1, this.dpa = !1, this.Iue = !1, this.$EC = void 0, this.Tue = void 0, this.QdC = void 0, this.Lue = "", this.Due = Vector_1.Vector.Create(), this.Rue = Vector_1.Vector.Create(), this.Uue = !1, this.Aue = !1, this.Pue = !1, this.Cpa = !0, this.gpa = !0, this.fpa = !0, this.K3p = new CameraBlendOutData, this.wue = Quat_1.Quat.Create(), this.ppa = 0, this.vpa = 0, this.Mpa = 0, this.WEC = new ModifyEndContext, this.bue = Rotator_1.Rotator.Create(), this.que = Rotator_1.Rotator.Create(), this.wdc = Rotator_1.Rotator.Create(), this.Fra = Vector_1.Vector.Create(), this.Nue = Rotator_1.Rotator.Create(), this.Rdc = Rotator_1.Rotator.Create(), this.Vue = new FightCameraLogicComponent_1.VirtualCamera, this.Hue = new FightCameraLogicComponent_1.VirtualCamera, this.jue = 0, this.Wue = Vector_1.Vector.Create(), this.Gue = Rotator_1.Rotator.Create(), this.EPn = Rotator_1.Rotator.Create(), this.Adc = Rotator_1.Rotator.Create(), this.Pdc = Rotator_1.Rotator.Create(), this.az = Quat_1.Quat.Create(), this.KJ = Quat_1.Quat.Create(), this.Lz = Vector_1.Vector.Create(), this.Qqm = !0, this.Kqm = !0, this.IsDebugCurveEval = !1, this.Gjs = () => {
             this.ModifyMontage && this.ModifyMontage !== this.Eue?.GetCurrentActiveMontage() && this.EndModify(!0, !0)
         }, this.Kue = (t, i) => {
             this.ModifyMontage && this.ModifyMontage !== this.Eue?.GetCurrentActiveMontage() && this.EndModify(!0, !0)
@@ -114,13 +114,13 @@ class CameraModifyController extends CameraControllerBase_1.CameraControllerBase
             t === this.Tue?.EntityId && this.EndModify(!0, !1)
         }, this.CMl = (t, i) => {
             i?.Valid && i.Entity === this.QdC && this.EndModify(!0, !0)
-        }, this.KEC = (t, i, s, h, e, a) => {
-            e && a && (this.IsModified && this.$EC?.IsValid() && CameraUtility_1.CameraUtility.CheckFormationControlState(ModelManager_1.ModelManager.CharacterModel.GetHandle(this.$EC.EntityId), !0, !1) && this.EndModify(!0, !0), this.EndModifyFadeOut(!0))
+        }, this.KEC = (t, i, s, h, e, r) => {
+            e && r && (this.IsModified && this.$EC?.IsValid() && CameraUtility_1.CameraUtility.CheckFormationControlState(ModelManager_1.ModelManager.CharacterModel.GetHandle(this.$EC.EntityId), !0, !1) && this.EndModify(!0, !0), this.EndModifyFadeOut(!0))
         }, this.QEC = (t, i, s) => {
             if (s && this.IsModified)
                 for (const h of this.ModifySettings.ResetFinalArmLengthToDynamicValueList)
                     if (1 === h.ArmLengthDynamicValueType && h.SkillId === i) return this.WEC.Clear(), this.WEC.ArmLengthDynamicValueType = 1, this.WEC.SkillId = i, void this.EndModify(!0, !0, this.WEC)
-        }, this.Yue = !1, this.OnChangeRole = (t, i) => {
+        }, this.Yue = !1, this.qo0 = new UniqueLockingHandler_1.UniqueLockingHandler, this.OnChangeRole = (t, i) => {
             this.ModifySettings?.IsSwitchModifier || this.EndModify(!0, !0)
         }, this.Jue = 0
     }
@@ -149,23 +149,24 @@ class CameraModifyController extends CameraControllerBase_1.CameraControllerBase
         this.IsAiming = this.Camera.ContainsTag(428837378), this.IsAiming || this.zue(t)
     }
     get IsActivate() {
-        return super.IsActivate || !!this.ModifySettings?.IsForcePlayModify && !this.Camera.ContainsTag(banForcePlayModify)
+        return super.IsActivate || !!this.ModifySettings?.IsForcePlayModify
     }
     get IsModified() {
         return !!this.ModifySettings
     }
-    ApplyCameraModify(t, i, s, h, e, a, r, o, _, n, l, v) {
-        if (!super.IsActivate && (!a.IsForcePlayModify || this.Camera.ContainsTag(banForcePlayModify))) return INVALID_MODIFY_INSTANCE;
+    ApplyCameraModify(t, i, s, h, e, r, a, o, _, n, l, v) {
+        if (!super.IsActivate && !r.IsForcePlayModify) return INVALID_MODIFY_INSTANCE;
+        if (this.IsCameraModifyLocked()) return INVALID_MODIFY_INSTANCE;
         if (t && "None" !== t.TagName && !this.Camera.ContainsTag(t.TagId)) return INVALID_MODIFY_INSTANCE;
-        if (a.Priority < this.Jue) return INVALID_MODIFY_INSTANCE;
-        ++this.ModifyInstance, Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "ApplyCameraModify", ["tag", t?.TagName], ["montage", r?.GetName()], ["ArmLengthAddition", a.CameraOffsetAdditional], ["ModifyInstance", this.ModifyInstance]);
+        if (r.Priority < this.Jue) return INVALID_MODIFY_INSTANCE;
+        ++this.ModifyInstance, Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "ApplyCameraModify", ["tag", t?.TagName], ["montage", a?.GetName()], ["ArmLengthAddition", r.CameraOffsetAdditional], ["ModifyInstance", this.ModifyInstance]);
         var d = this.IsModified || this.IsModifyFadeOut,
-            u = (this.IsDebugCurveEval && d && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 104, "[CurveEval][Interrupt] 新 Modify 打断旧 Modify", ["prevModifyName", this.ModifySettings?.Name ?? "FadeOut"], ["newModifyName", a.ModifySettingsAdditional.Name], ["isModified", this.IsModified], ["isModifyFadeOut", this.IsModifyFadeOut]), this.IsModified && (this.ModifyArmLength || !!this.ModifySettings?.IsModifiedArmLength)),
+            u = (this.IsDebugCurveEval && d && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 104, "[CurveEval][Interrupt] 新 Modify 打断旧 Modify", ["prevModifyName", this.ModifySettings?.Name ?? "FadeOut"], ["newModifyName", r.ModifySettingsAdditional.Name], ["isModified", this.IsModified], ["isModifyFadeOut", this.IsModifyFadeOut]), this.IsModified && (this.ModifyArmLength || !!this.ModifySettings?.IsModifiedArmLength)),
             c = this.IsModified && (this.ModifyArmOffset || !!this.ModifySettings?.IsModifiedArmOffset),
             M = d && this.Iue,
             U = this.IsModified && (this.Uue || !!this.ModifySettings?.IsModifiedCameraFov),
-            f = this.IsModified && (this.Sue || !!this.ModifySettings?.IsModifiedCameraOffset);
-        return this.EndModify(!d, !1), this.gue = M, this.Jue = a.Priority, t && "None" !== t.TagName && (this.uue = t), this.Camera.CameraAdjustController.Lock(this), this.Camera.CameraGuideController.Lock(this), this.Camera.CopyVirtualCamera(this.Hue, this.Camera.CurrentCamera), d || this.Camera.CopyVirtualCamera(this.Vue, this.Hue), this.cue = i, this.mue = s, this.due = h, this.Cue = e, this.fue = o instanceof CurveBase_1.CurveBase ? o : CurveUtils_1.CurveUtils.CreateCurveByStruct(o), this.pue = _ instanceof CurveBase_1.CurveBase ? _ : CurveUtils_1.CurveUtils.CreateCurveByStruct(_), this._ue = 0, this.ModifySettings = new CameraModify(a), this.j1_ = r, this.$EC = v, this.ModifySettings.StopModifyOnMontageEnd && r instanceof UE.AnimMontage && (this.ModifyMontage = r, this.Eue = this.Gqn(n, v), this.Eue?.OnMontageStarted.Add(this.Xue), this.Eue?.OnMontageEnded.Add(this.Kue), this.Eue?.OnAllMontageInstancesEnded.Add(this.Gjs)), this.ModifyArmLength = u || !MathUtils_1.MathUtils.IsNearlyEqual(this.ModifySettings.ArmLengthAdditional, 0), this.ModifyArmOffset = c, this.Sue = f || !this.ModifySettings.CameraOffsetAdditional.IsNearlyZero(MathUtils_1.MathUtils.KindaSmallNumber), this.cpa = !MathUtils_1.MathUtils.IsNearlyZero(this.ModifySettings.ArmRotationAdditional.Pitch, MathUtils_1.MathUtils.KindaSmallNumber), this.mpa = !MathUtils_1.MathUtils.IsNearlyZero(this.ModifySettings.ArmRotationAdditional.Yaw, MathUtils_1.MathUtils.KindaSmallNumber), this.dpa = !MathUtils_1.MathUtils.IsNearlyZero(this.ModifySettings.ArmRotationAdditional.Roll, MathUtils_1.MathUtils.KindaSmallNumber), this.Iue = !!n, this.Tue = n, this.QdC = n?.GetEntityNoBlueprint(), this.Lue = l, this.Iue && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead, this.$ue), this.QdC?.Valid && this.XdC() && EventSystem_1.EventSystem.AddWithTarget(this.QdC, EventDefine_1.EEventName.VisionMorphEnd, this.CMl), this.jue = this.Camera.CameraAutoController.CurrentAutoCameraArmLengthAddition, this.Wue.DeepCopy(this.Camera.CameraAutoController.CurrentAutoCameraArmOffset), this.Uue = U || this.ModifySettings.IsModifiedCameraFov, this.Aue = this.ModifySettings.IsModifiedCameraLens, this.ModifySettings.OverrideCameraInput && ((this.cpa || this.ModifySettings.IsModifiedArmRotation && this.ModifySettings.IsModifiedArmRotationPitch) && this.Camera.CameraInputController.LockArmRotationPitch(this), (this.mpa || this.ModifySettings.IsModifiedArmRotation && this.ModifySettings.IsModifiedArmRotationYaw) && this.Camera.CameraInputController.LockArmRotationYaw(this), this.ModifyArmLength || this.ModifySettings.IsModifiedArmLength) && this.Camera.CameraInputController.LockArmLength(this), this.ModifySettings.IsLockInput && this.Camera.CameraInputController.Lock(this), (this.yue || this.ModifySettings.IsModifiedArmRotation) && this.Camera.CameraInputController.ResetCameraInput(), this.wue.Reset(), this.Cpa = !0, this.gpa = !0, this.fpa = !0, this.rqp.Reset(), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.PlayCameraLevelSequence, this.KEC) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlayCameraLevelSequence, this.KEC), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CharBeforeSkill, this.QEC) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharBeforeSkill, this.QEC), this.ModifyInstance
+            L = this.IsModified && (this.Sue || !!this.ModifySettings?.IsModifiedCameraOffset);
+        return this.EndModify(!d, !1), this.gue = M, this.Jue = r.Priority, t && "None" !== t.TagName && (this.uue = t), this.Camera.CameraAdjustController.Lock(this), this.Camera.CameraGuideController.Lock(this), this.Camera.CopyVirtualCamera(this.Hue, this.Camera.CurrentCamera), d || this.Camera.CopyVirtualCamera(this.Vue, this.Hue), this.cue = i, this.mue = s, this.due = h, this.Cue = e, this.fue = o instanceof CurveBase_1.CurveBase ? o : CurveUtils_1.CurveUtils.CreateCurveByStruct(o), this.pue = _ instanceof CurveBase_1.CurveBase ? _ : CurveUtils_1.CurveUtils.CreateCurveByStruct(_), this._ue = 0, this.ModifySettings = new CameraModify(r), this.j1_ = a, this.$EC = v, this.ModifySettings.StopModifyOnMontageEnd && a instanceof UE.AnimMontage && (this.ModifyMontage = a, this.Eue = this.Gqn(n, v), this.Eue?.OnMontageStarted.Add(this.Xue), this.Eue?.OnMontageEnded.Add(this.Kue), this.Eue?.OnAllMontageInstancesEnded.Add(this.Gjs)), this.ModifyArmLength = u || !MathUtils_1.MathUtils.IsNearlyEqual(this.ModifySettings.ArmLengthAdditional, 0), this.ModifyArmOffset = c, this.Sue = L || !this.ModifySettings.CameraOffsetAdditional.IsNearlyZero(MathUtils_1.MathUtils.KindaSmallNumber), this.cpa = !MathUtils_1.MathUtils.IsNearlyZero(this.ModifySettings.ArmRotationAdditional.Pitch, MathUtils_1.MathUtils.KindaSmallNumber), this.mpa = !MathUtils_1.MathUtils.IsNearlyZero(this.ModifySettings.ArmRotationAdditional.Yaw, MathUtils_1.MathUtils.KindaSmallNumber), this.dpa = !MathUtils_1.MathUtils.IsNearlyZero(this.ModifySettings.ArmRotationAdditional.Roll, MathUtils_1.MathUtils.KindaSmallNumber), this.Iue = !!n, this.Tue = n, this.QdC = n?.GetEntityNoBlueprint(), this.Lue = l, this.Iue && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnRoleDead, this.$ue), this.QdC?.Valid && this.XdC() && EventSystem_1.EventSystem.AddWithTarget(this.QdC, EventDefine_1.EEventName.VisionMorphEnd, this.CMl), this.jue = this.Camera.CameraAutoController.CurrentAutoCameraArmLengthAddition, this.Wue.DeepCopy(this.Camera.CameraAutoController.CurrentAutoCameraArmOffset), this.Uue = U || this.ModifySettings.IsModifiedCameraFov, this.Aue = this.ModifySettings.IsModifiedCameraLens, this.ModifySettings.OverrideCameraInput && ((this.cpa || this.ModifySettings.IsModifiedArmRotation && this.ModifySettings.IsModifiedArmRotationPitch) && this.Camera.CameraInputController.LockArmRotationPitch(this), (this.mpa || this.ModifySettings.IsModifiedArmRotation && this.ModifySettings.IsModifiedArmRotationYaw) && this.Camera.CameraInputController.LockArmRotationYaw(this), this.ModifyArmLength || this.ModifySettings.IsModifiedArmLength) && this.Camera.CameraInputController.LockArmLength(this), this.ModifySettings.IsLockInput && this.Camera.CameraInputController.Lock(this), (this.yue || this.ModifySettings.IsModifiedArmRotation) && this.Camera.CameraInputController.ResetCameraInput(), this.wue.Reset(), this.Cpa = !0, this.gpa = !0, this.fpa = !0, this.K3p.Reset(), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.PlayCameraLevelSequence, this.KEC) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlayCameraLevelSequence, this.KEC), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CharBeforeSkill, this.QEC) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharBeforeSkill, this.QEC), this.ModifyInstance
     }
     Zue(e) {
         if (this.IsModified) {
@@ -176,8 +177,8 @@ class CameraModifyController extends CameraControllerBase_1.CameraControllerBase
                 i = 0,
                 s = 0,
                 h = 0;
-            var a;
-            this._ue < this.mue ? (t = 1, h = this._ue / this.mue, i = 0 < this.mue ? this.fue.GetCurrentValue(this._ue / this.mue) : 1, s = 0 < this.mue ? this.fue.GetOffsetRate((this._ue - e) / this.mue, e / this.mue) : 1) : this._ue < this.mue + this.cue ? (t = 2, i = 1, s = 1) : (t = 3, a = this._ue - this.mue - this.cue, i = 0 < this.due ? this.pue.GetCurrentValue(a / this.due) : 1, s = 0 < this.due ? this.pue.GetOffsetRate((a - e) / this.due, e / this.due) : 1, this.Jue = 0), this.CurrentBlendState = t, this.ece(), this.tce(t, i, s), this.ice(t, i, s), this.oce(t, i, h), this.Vra(t, i, h), this.rce(t, i, h), this.nce(t, i, h), this.sce(t, i, h), this.ace(t, i, h), this._ue > this.mue + this.cue + this.due ? this.EndModify(!0, !1) : this.ModifySettings.StopModifyOnZoomInput && (this.ModifyArmLength || this.ModifySettings.IsModifiedArmLength) && this._q1() && this.EndModify(!0, !0)
+            var r;
+            this._ue < this.mue ? (t = 1, h = this._ue / this.mue, i = 0 < this.mue ? this.fue.GetCurrentValue(this._ue / this.mue) : 1, s = 0 < this.mue ? this.fue.GetOffsetRate((this._ue - e) / this.mue, e / this.mue) : 1) : this._ue < this.mue + this.cue ? (t = 2, i = 1, s = 1) : (t = 3, r = this._ue - this.mue - this.cue, i = 0 < this.due ? this.pue.GetCurrentValue(r / this.due) : 1, s = 0 < this.due ? this.pue.GetOffsetRate((r - e) / this.due, e / this.due) : 1, this.Jue = 0), this.CurrentBlendState = t, this.ece(), this.tce(t, i, s), this.ice(t, i, s), this.oce(t, i, h), this.Vra(t, i, h), this.rce(t, i, h), this.nce(t, i, h), this.sce(t, i, h), this.ace(t, i, h), this._ue > this.mue + this.cue + this.due ? this.EndModify(!0, !1) : this.ModifySettings.StopModifyOnZoomInput && (this.ModifyArmLength || this.ModifySettings.IsModifiedArmLength) && this._q1() && this.EndModify(!0, !0)
         }
     }
     tce(t, i, s) {
@@ -215,8 +216,8 @@ class CameraModifyController extends CameraControllerBase_1.CameraControllerBase
         if (this.ModifySettings.IsModifiedArmLength || this.ModifyArmLength) {
             let t = h,
                 i = 0;
-            var a = this.Camera.GetArmLengthWithSetting(this.Camera.CurrentCamera);
-            switch (i = this.ModifySettings.IsModifiedArmLength ? this.ModifySettings.ArmLength / a : this.Camera.GetArmLengthWithSettingAndZoom(this.Vue) / a, this.ModifyArmLength && (i += this.ModifySettings.ArmLengthAdditional / a, i = Math.max(i, this.Camera.CurrentCamera.MinArmLength / a)), s) {
+            var r = this.Camera.GetArmLengthWithSetting(this.Camera.CurrentCamera);
+            switch (i = this.ModifySettings.IsModifiedArmLength ? this.ModifySettings.ArmLength / r : this.Camera.GetArmLengthWithSettingAndZoom(this.Vue) / r, this.ModifyArmLength && (i += this.ModifySettings.ArmLengthAdditional / r, i = Math.max(i, this.Camera.CurrentCamera.MinArmLength / r)), s) {
                 case 1:
                     this.ModifySettings.IsUseArmLengthFloatCurve && (t = this.ModifySettings.ArmLengthFloatCurve.GetCurrentValue(e)), this.Camera.DesiredCamera.ZoomModifier = MathUtils_1.MathUtils.Lerp(this.Hue.ZoomModifier, i, t), this.ModifySettings.IsModifiedArmLength && (this.Camera.CameraAutoController.CurrentAutoCameraArmLengthAddition = MathUtils_1.MathUtils.Lerp(this.jue, 0, t));
                     break;
@@ -249,8 +250,8 @@ class CameraModifyController extends CameraControllerBase_1.CameraControllerBase
     }
     rce(i, s, h) {
         if (this.ModifySettings.IsModifiedCameraOffset || this.Sue) {
-            var e, a, r, o = Vector_1.Vector.Create();
-            this.ModifySettings.IsModifiedCameraOffset ? (e = this.ModifySettings.CameraOffsetEval.GetValue(this._ue), a = this.ModifySettings.IsModifiedCameraOffsetX ? e.X : this.Camera.CameraOffsetX, r = this.ModifySettings.IsModifiedCameraOffsetY ? e.Y : this.Camera.CameraOffsetY, e = this.ModifySettings.IsModifiedCameraOffsetZ ? e.Z : this.Camera.CameraOffsetZ, o.Set(a, r, e)) : (o.X = this.Camera.CameraOffsetX, o.Y = this.Camera.CameraOffsetY, o.Z = this.Camera.CameraOffsetZ), this.Sue && (a = this.ModifySettings.CameraOffsetAdditionalEval.GetValue(this._ue), o.X += a.X, o.Y += a.Y, o.Z += a.Z), this.IsDebugCurveEval && (r = this.Camera.DesiredCamera.CameraOffset, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 104, "[CurveEval][CameraOffset]", ["state", i], ["t", this._ue], ["alpha", s], ["targetX", o.X], ["targetY", o.Y], ["targetZ", o.Z], ["desiredX", r.X], ["desiredY", r.Y], ["desiredZ", r.Z]);
+            var e, r, a, o = Vector_1.Vector.Create();
+            this.ModifySettings.IsModifiedCameraOffset ? (e = this.ModifySettings.CameraOffsetEval.GetValue(this._ue), r = this.ModifySettings.IsModifiedCameraOffsetX ? e.X : this.Camera.CameraOffsetX, a = this.ModifySettings.IsModifiedCameraOffsetY ? e.Y : this.Camera.CameraOffsetY, e = this.ModifySettings.IsModifiedCameraOffsetZ ? e.Z : this.Camera.CameraOffsetZ, o.Set(r, a, e)) : (o.X = this.Camera.CameraOffsetX, o.Y = this.Camera.CameraOffsetY, o.Z = this.Camera.CameraOffsetZ), this.Sue && (r = this.ModifySettings.CameraOffsetAdditionalEval.GetValue(this._ue), o.X += r.X, o.Y += r.Y, o.Z += r.Z), this.IsDebugCurveEval && (a = this.Camera.DesiredCamera.CameraOffset, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 104, "[CurveEval][CameraOffset]", ["state", i], ["t", this._ue], ["alpha", s], ["targetX", o.X], ["targetY", o.Y], ["targetZ", o.Z], ["desiredX", a.X], ["desiredY", a.Y], ["desiredZ", a.Z]);
             let t = s;
             switch (i) {
                 case 1:
@@ -260,9 +261,9 @@ class CameraModifyController extends CameraControllerBase_1.CameraControllerBase
                     this.Camera.DesiredCamera.CameraOffset.DeepCopy(o);
                     break;
                 case 3:
-                    this.rqp.SetBlendOutCameraOffset(o);
+                    this.K3p.SetBlendOutCameraOffset(o);
                     var _ = Vector_1.Vector.Create(this.Camera.CameraOffsetX, this.Camera.CameraOffsetY, this.Camera.CameraOffsetZ);
-                    Vector_1.Vector.Lerp(this.rqp.CameraOffset, _, t, this.Camera.DesiredCamera.CameraOffset)
+                    Vector_1.Vector.Lerp(this.K3p.CameraOffset, _, t, this.Camera.DesiredCamera.CameraOffset)
             }
             this.Camera.IsModifiedCameraOffset = !0
         }
@@ -270,54 +271,54 @@ class CameraModifyController extends CameraControllerBase_1.CameraControllerBase
     nce(t, i, s) {
         this.bue.FromUeRotator(this.Camera.PlayerRotator), this.Iue && (this.Tue instanceof TsBaseCharacter_1.default && this.Tue.CharacterActorComponent?.Valid ? this.bue.FromUeRotator(this.Tue.CharacterActorComponent.ActorRotationProxy) : this.Tue instanceof TsBaseVehicle_1.default && this.Tue.VehicleActorComponent?.Valid && this.bue.FromUeRotator(this.Tue.VehicleActorComponent.ActorRotationProxy)), this.Camera.IsInNormalGravityMode() ? this.Nue.DeepCopy(this.lce()) : this.Nue.DeepCopy(this.xdc()), this.bue.Quaternion(this.az), this.Camera.GravityInverseQuat.Multiply(this.az, this.KJ), this.KJ.Rotator(this.Gue), this.bue.DeepCopy(this.Gue), GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Nue, this.Camera.GravityInverseQuat, this.Rdc), this.Spa(t, i, s, this.bue.Pitch, this.Rdc.Pitch), this.Epa(t, i, s, this.bue.Yaw, this.Rdc.Yaw), this.ypa(t, i, s, this.bue.Roll, this.Rdc.Roll)
     }
-    Spa(i, s, h, e, a) {
+    Spa(i, s, h, e, r) {
         if (!this.Camera.IsModifiedArmRotationPitch && (this.ModifySettings.IsModifiedArmRotation && this.ModifySettings.IsModifiedArmRotationPitch || this.cpa) && (this.ModifySettings.IsLockInput || !this.Pue)) {
-            this.Camera.IsInNormalGravityMode() ? this.ppa = this.Hue.ArmRotation.Pitch : this.ppa = GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Hue.ArmRotation, this.Camera.GravityInverseQuat, this.Gue).Pitch, this.oqp(e), this.cpa && (this.ppa += this.GetTargetRotatorAdditional(0)), this.Camera.IsModifiedArmRotationPitch = this.ModifySettings.IsModifiedArmRotationPitch || this.cpa;
+            this.Camera.IsInNormalGravityMode() ? this.ppa = this.Hue.ArmRotation.Pitch : this.ppa = GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Hue.ArmRotation, this.Camera.GravityInverseQuat, this.Gue).Pitch, this.Q3p(e), this.cpa && (this.ppa += this.GetTargetRotatorAdditional(0)), this.Camera.IsModifiedArmRotationPitch = this.ModifySettings.IsModifiedArmRotationPitch || this.cpa;
             let t = s;
             switch (this.Gue.DeepCopy(this.Camera.DesiredCamera.ArmRotation), this.Gue.Quaternion(this.az), i) {
                 case 1:
-                    var r;
-                    this.ModifySettings.IsUseArmRotationFloatCurve && (t = this.ModifySettings.ArmRotationFloatCurve.GetCurrentValue(h)), this.Camera.IsInNormalGravityMode() ? this.Camera.DesiredCamera.ArmRotation.Pitch = Rotator_1.Rotator.AxisLerp(this.Hue.ArmRotation.Pitch, this.ppa, t) : (r = GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Hue.ArmRotation, this.Camera.GravityInverseQuat, this.Gue).Pitch, GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, this.Camera.GravityInverseQuat, this.EPn), this.EPn.Pitch = Rotator_1.Rotator.AxisLerp(r, this.ppa, t), GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.Camera.GravityQuat, this.Camera.DesiredCamera.ArmRotation));
+                    var a;
+                    this.ModifySettings.IsUseArmRotationFloatCurve && (t = this.ModifySettings.ArmRotationFloatCurve.GetCurrentValue(h)), this.Camera.IsInNormalGravityMode() ? this.Camera.DesiredCamera.ArmRotation.Pitch = Rotator_1.Rotator.AxisLerp(this.Hue.ArmRotation.Pitch, this.ppa, t) : (a = GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Hue.ArmRotation, this.Camera.GravityInverseQuat, this.Gue).Pitch, GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, this.Camera.GravityInverseQuat, this.EPn), this.EPn.Pitch = Rotator_1.Rotator.AxisLerp(a, this.ppa, t), GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.Camera.GravityQuat, this.Camera.DesiredCamera.ArmRotation));
                     break;
                 case 2:
                     this.Camera.IsInNormalGravityMode() ? this.Camera.DesiredCamera.ArmRotation.Pitch = this.ppa : (GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, this.Camera.GravityInverseQuat, this.EPn), this.EPn.Pitch = this.ppa, GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.Camera.GravityQuat, this.Camera.DesiredCamera.ArmRotation));
                     break;
                 case 3:
-                    this.rqp.SetBlendOutArmRotationPitch(this.ppa), this.Camera.IsInNormalGravityMode() ? this.Camera.DesiredCamera.ArmRotation.Pitch = Rotator_1.Rotator.AxisLerp(this.rqp.ArmRotationPitch, a, t) : (GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, this.Camera.GravityInverseQuat, this.EPn), this.EPn.Pitch = Rotator_1.Rotator.AxisLerp(this.rqp.ArmRotationPitch, a, t), GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.Camera.GravityQuat, this.Camera.DesiredCamera.ArmRotation))
+                    this.K3p.SetBlendOutArmRotationPitch(this.ppa), this.Camera.IsInNormalGravityMode() ? this.Camera.DesiredCamera.ArmRotation.Pitch = Rotator_1.Rotator.AxisLerp(this.K3p.ArmRotationPitch, r, t) : (GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, this.Camera.GravityInverseQuat, this.EPn), this.EPn.Pitch = Rotator_1.Rotator.AxisLerp(this.K3p.ArmRotationPitch, r, t), GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.Camera.GravityQuat, this.Camera.DesiredCamera.ArmRotation))
             }
         }
     }
-    Epa(i, s, h, e, a) {
+    Epa(i, s, h, e, r) {
         if (!this.Camera.IsModifiedArmRotationYaw && (this.ModifySettings.IsModifiedArmRotation && this.ModifySettings.IsModifiedArmRotationYaw || this.mpa) && (this.ModifySettings.IsLockInput || !this.Pue)) {
-            this.Camera.IsInNormalGravityMode() ? this.vpa = this.Hue.ArmRotation.Yaw : this.vpa = GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Hue.ArmRotation, this.Camera.GravityInverseQuat, this.Gue).Yaw, this.nqp(e), this.mpa && (this.vpa += this.GetTargetRotatorAdditional(1)), this.Camera.IsModifiedArmRotationYaw = this.ModifySettings.IsModifiedArmRotationYaw || this.mpa;
+            this.Camera.IsInNormalGravityMode() ? this.vpa = this.Hue.ArmRotation.Yaw : this.vpa = GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Hue.ArmRotation, this.Camera.GravityInverseQuat, this.Gue).Yaw, this.X3p(e), this.mpa && (this.vpa += this.GetTargetRotatorAdditional(1)), this.Camera.IsModifiedArmRotationYaw = this.ModifySettings.IsModifiedArmRotationYaw || this.mpa;
             let t = s;
             switch (i) {
                 case 1:
-                    var r;
-                    this.ModifySettings.IsUseArmRotationFloatCurve && (t = this.ModifySettings.ArmRotationFloatCurve.GetCurrentValue(h)), this.Camera.IsInNormalGravityMode() ? this.Camera.DesiredCamera.ArmRotation.Yaw = Rotator_1.Rotator.AxisLerp(this.Hue.ArmRotation.Yaw, this.vpa, t) : (r = GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Hue.ArmRotation, this.Camera.GravityInverseQuat, this.Gue).Yaw, GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, this.Camera.GravityInverseQuat, this.EPn), this.EPn.Yaw = Rotator_1.Rotator.AxisLerp(r, this.vpa, t), GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.Camera.GravityQuat, this.Camera.DesiredCamera.ArmRotation));
+                    var a;
+                    this.ModifySettings.IsUseArmRotationFloatCurve && (t = this.ModifySettings.ArmRotationFloatCurve.GetCurrentValue(h)), this.Camera.IsInNormalGravityMode() ? this.Camera.DesiredCamera.ArmRotation.Yaw = Rotator_1.Rotator.AxisLerp(this.Hue.ArmRotation.Yaw, this.vpa, t) : (a = GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Hue.ArmRotation, this.Camera.GravityInverseQuat, this.Gue).Yaw, GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, this.Camera.GravityInverseQuat, this.EPn), this.EPn.Yaw = Rotator_1.Rotator.AxisLerp(a, this.vpa, t), GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.Camera.GravityQuat, this.Camera.DesiredCamera.ArmRotation));
                     break;
                 case 2:
                     this.Camera.IsInNormalGravityMode() ? this.Camera.DesiredCamera.ArmRotation.Yaw = this.vpa : (GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, this.Camera.GravityInverseQuat, this.EPn), this.EPn.Yaw = this.vpa, GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.Camera.GravityQuat, this.Camera.DesiredCamera.ArmRotation));
                     break;
                 case 3:
-                    this.rqp.SetBlendOutArmRotationYaw(this.vpa), this.Camera.IsInNormalGravityMode() ? this.Camera.DesiredCamera.ArmRotation.Yaw = Rotator_1.Rotator.AxisLerp(this.rqp.ArmRotationYaw, a, t) : (GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, this.Camera.GravityInverseQuat, this.EPn), this.EPn.Yaw = Rotator_1.Rotator.AxisLerp(this.rqp.ArmRotationYaw, a, t), GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.Camera.GravityQuat, this.Camera.DesiredCamera.ArmRotation))
+                    this.K3p.SetBlendOutArmRotationYaw(this.vpa), this.Camera.IsInNormalGravityMode() ? this.Camera.DesiredCamera.ArmRotation.Yaw = Rotator_1.Rotator.AxisLerp(this.K3p.ArmRotationYaw, r, t) : (GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, this.Camera.GravityInverseQuat, this.EPn), this.EPn.Yaw = Rotator_1.Rotator.AxisLerp(this.K3p.ArmRotationYaw, r, t), GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.Camera.GravityQuat, this.Camera.DesiredCamera.ArmRotation))
             }
         }
     }
-    ypa(i, s, h, e, a) {
+    ypa(i, s, h, e, r) {
         if (!this.Camera.IsModifiedArmRotationRoll && (this.ModifySettings.IsModifiedArmRotation && this.ModifySettings.IsModifiedArmRotationRoll || this.dpa)) {
-            this.Camera.IsInNormalGravityMode() ? this.Mpa = this.Hue.ArmRotation.Roll : this.Mpa = GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Hue.ArmRotation, this.Camera.GravityInverseQuat, this.Gue).Roll, this.sqp(e), this.dpa && (this.Mpa += this.GetTargetRotatorAdditional(2)), this.Camera.IsModifiedArmRotationRoll = this.ModifySettings.IsModifiedArmRotationRoll || this.dpa;
+            this.Camera.IsInNormalGravityMode() ? this.Mpa = this.Hue.ArmRotation.Roll : this.Mpa = GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Hue.ArmRotation, this.Camera.GravityInverseQuat, this.Gue).Roll, this.Y3p(e), this.dpa && (this.Mpa += this.GetTargetRotatorAdditional(2)), this.Camera.IsModifiedArmRotationRoll = this.ModifySettings.IsModifiedArmRotationRoll || this.dpa;
             let t = s;
             switch (i) {
                 case 1:
-                    var r;
-                    this.ModifySettings.IsUseArmRotationFloatCurve && (t = this.ModifySettings.ArmRotationFloatCurve.GetCurrentValue(h)), this.Camera.IsInNormalGravityMode() ? this.Camera.DesiredCamera.ArmRotation.Roll = Rotator_1.Rotator.AxisLerp(this.Hue.ArmRotation.Roll, this.Mpa, t) : (r = GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Hue.ArmRotation, this.Camera.GravityInverseQuat, this.Gue).Roll, GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, this.Camera.GravityInverseQuat, this.EPn), this.EPn.Roll = Rotator_1.Rotator.AxisLerp(r, this.Mpa, t), GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.Camera.GravityQuat, this.Camera.DesiredCamera.ArmRotation));
+                    var a;
+                    this.ModifySettings.IsUseArmRotationFloatCurve && (t = this.ModifySettings.ArmRotationFloatCurve.GetCurrentValue(h)), this.Camera.IsInNormalGravityMode() ? this.Camera.DesiredCamera.ArmRotation.Roll = Rotator_1.Rotator.AxisLerp(this.Hue.ArmRotation.Roll, this.Mpa, t) : (a = GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Hue.ArmRotation, this.Camera.GravityInverseQuat, this.Gue).Roll, GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, this.Camera.GravityInverseQuat, this.EPn), this.EPn.Roll = Rotator_1.Rotator.AxisLerp(a, this.Mpa, t), GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.Camera.GravityQuat, this.Camera.DesiredCamera.ArmRotation));
                     break;
                 case 2:
                     this.Camera.IsInNormalGravityMode() ? this.Camera.DesiredCamera.ArmRotation.Roll = this.Mpa : (GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, this.Camera.GravityInverseQuat, this.EPn), this.EPn.Roll = this.Mpa, GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.Camera.GravityQuat, this.Camera.DesiredCamera.ArmRotation));
                     break;
                 case 3:
-                    this.rqp.SetBlendOutArmRotationRoll(this.Mpa), this.Camera.IsInNormalGravityMode() ? this.Camera.DesiredCamera.ArmRotation.Roll = Rotator_1.Rotator.AxisLerp(this.rqp.ArmRotationRoll, a, t) : (GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, this.Camera.GravityInverseQuat, this.EPn), this.EPn.Roll = Rotator_1.Rotator.AxisLerp(this.rqp.ArmRotationRoll, a, t), GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.Camera.GravityQuat, this.Camera.DesiredCamera.ArmRotation))
+                    this.K3p.SetBlendOutArmRotationRoll(this.Mpa), this.Camera.IsInNormalGravityMode() ? this.Camera.DesiredCamera.ArmRotation.Roll = Rotator_1.Rotator.AxisLerp(this.K3p.ArmRotationRoll, r, t) : (GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, this.Camera.GravityInverseQuat, this.EPn), this.EPn.Roll = Rotator_1.Rotator.AxisLerp(this.K3p.ArmRotationRoll, r, t), GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.Camera.GravityQuat, this.Camera.DesiredCamera.ArmRotation))
             }
         }
     }
@@ -366,23 +367,23 @@ class CameraModifyController extends CameraControllerBase_1.CameraControllerBase
             this.Camera.IsModifiedFov = !0
         }
     }
-    ace(h, e, a) {
+    ace(h, e, r) {
         if (this.Aue) {
             let t = e,
                 i = void 0,
                 s = 0;
-            var r = this.ModifySettings.CameraLens;
+            var a = this.ModifySettings.CameraLens;
             switch (h) {
                 case 1:
-                    this.ModifySettings.IsUseLensFloatCurve && (t = this.ModifySettings.LensFloatCurve.GetCurrentValue(a)), i = MathUtils_1.MathUtils.Lerp(r.StartFStop, r.EndFStop, t), s = MathUtils_1.MathUtils.Lerp(r.RadialBlurStartIntensity, r.RadialBlurEndIntensity, t);
+                    this.ModifySettings.IsUseLensFloatCurve && (t = this.ModifySettings.LensFloatCurve.GetCurrentValue(r)), i = MathUtils_1.MathUtils.Lerp(a.StartFStop, a.EndFStop, t), s = MathUtils_1.MathUtils.Lerp(a.RadialBlurStartIntensity, a.RadialBlurEndIntensity, t);
                     break;
                 case 2:
-                    i = r.EndFStop, s = r.RadialBlurEndIntensity;
+                    i = a.EndFStop, s = a.RadialBlurEndIntensity;
                     break;
                 case 3:
-                    i = MathUtils_1.MathUtils.Lerp(r.EndFStop, r.StartFStop, t), s = MathUtils_1.MathUtils.Lerp(r.RadialBlurEndIntensity, r.RadialBlurStartIntensity, t)
+                    i = MathUtils_1.MathUtils.Lerp(a.EndFStop, a.StartFStop, t), s = MathUtils_1.MathUtils.Lerp(a.RadialBlurEndIntensity, a.RadialBlurStartIntensity, t)
             }
-            this.Camera.ApplyDepthOfField(i, void 0, void 0, void 0), this.Camera.ApplyRadialBlur(s, r.RadialBlurCenter, r.RadialBlurRadius, r.RadialBlurHardness, r.RadialBlurPassNumber, r.RadialBlurSampleNumber)
+            this.Camera.ApplyDepthOfField(i, void 0, void 0, void 0), this.Camera.ApplyRadialBlur(s, a.RadialBlurCenter, a.RadialBlurRadius, a.RadialBlurHardness, a.RadialBlurPassNumber, a.RadialBlurSampleNumber)
         }
     }
     EndModify(t, i, s = void 0) {
@@ -396,12 +397,12 @@ class CameraModifyController extends CameraControllerBase_1.CameraControllerBase
         t && (t = this.ModifyFadeOutData, i = this.Camera.DesiredCamera, t.ModifyZoomModifier && (i.ZoomModifier = t.FinalArmLength / this.Camera.GetArmLengthWithSetting(this.Camera.CurrentCamera), this.Camera.IsModifiedZoomModifier = !0, this.Camera.IsModifiedArmLength = !0), t.ModifyArmOffset && (i.ArmOffset = t.ArmOffset, this.Camera.IsModifiedArmOffset = !0), t.ModifyCameraOffset && (i.CameraOffset.X = this.Camera.CameraOffsetX, i.CameraOffset.Y = this.Camera.CameraOffsetY, i.CameraOffset.Z = this.Camera.CameraOffsetZ, this.Camera.IsModifiedCameraOffset = !0), t.ModifyArmRotationPitch && (this.Camera.IsInNormalGravityMode() ? i.ArmRotation.Pitch = t.ArmRotationPitch : (GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, this.Camera.GravityInverseQuat, this.EPn), this.EPn.Pitch = t.ArmRotationPitch, GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.Camera.GravityQuat, this.Camera.DesiredCamera.ArmRotation))), t.ModifyArmRotationYaw && (this.Camera.IsInNormalGravityMode() ? i.ArmRotation.Yaw = t.ArmRotationYaw : (GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, this.Camera.GravityInverseQuat, this.EPn), this.EPn.Yaw = t.ArmRotationYaw, GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.Camera.GravityQuat, this.Camera.DesiredCamera.ArmRotation))), t.ModifyArmRotationRoll && (this.Camera.IsInNormalGravityMode() ? i.ArmRotation.Roll = t.ArmRotationRoll : (GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, this.Camera.GravityInverseQuat, this.EPn), this.EPn.Roll = t.ArmRotationRoll, GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.Camera.GravityQuat, this.Camera.DesiredCamera.ArmRotation))), t.ModifyFov) && (i.Fov = t.Fov, this.Camera.IsModifiedFov = !0), this.IsModifyFadeOut = !1, this.ModifyFadeOutData.ModifyArmLength = !1, this.ModifyFadeOutData.ModifyArmOffset = !1, this.ModifyFadeOutData.ModifyArmRotationPitch = !1, this.ModifyFadeOutData.ModifyArmRotationYaw = !1, this.ModifyFadeOutData.ModifyArmRotationRoll = !1, this.ModifyFadeOutData.ModifyCameraOffset = !1, this.ModifyFadeOutData.ModifyFov = !1, this.ModifyFadeOutData.ModifyPlayerLocation = !1, this.ModifyFadeOutData.BlendOutCurve = void 0, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.PlayCameraLevelSequence, this.KEC) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlayCameraLevelSequence, this.KEC), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CharBeforeSkill, this.QEC) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharBeforeSkill, this.QEC)
     }
     zue(t) {
-        var i, s, h, e, a;
-        this.IsModifyFadeOut && (i = this.ModifyFadeOutData, s = this.Camera.CurrentCamera, h = this.Camera.DesiredCamera, this.ModifyFadeOutData.ElapsedTime += t, e = i.FadeOutTotalTime <= 0 ? 1 : i.BlendOutCurve ? i.BlendOutCurve.GetCurrentValue(i.ElapsedTime / i.FadeOutTotalTime) : MathUtils_1.MathUtils.Clamp(i.ElapsedTime / i.FadeOutTotalTime, 0, 1), i.ModifyZoomModifier && (this.Camera.IsModifiedZoomModifier ? (i.ModifyZoomModifier = !1, i.ModifyArmLength = !1) : (i.FinalArmLength = MathUtils_1.MathUtils.Clamp(i.FinalArmLength, this.Camera.CurrentCamera.MinArmLength, this.Camera.CurrentCamera.MaxArmLength), a = 0, i.ModifyArmLength = !1, [i.ModifyZoomModifier, a] = i.UseFadeOutTimeLerp ? this.FloatLerp(i.StartFinalArmLength, i.FinalArmLength, e, MathUtils_1.MathUtils.KindaSmallNumber) : this.FloatInterpTo(this.Camera.GetArmLengthWithSettingAndZoom(this.Camera.CurrentCamera, !1), i.FinalArmLength, t, this.ModifyArmLengthLagSpeed, MODIFY_SMALL_LENGTH), h.ZoomModifier = a / this.Camera.GetArmLengthWithSetting(this.Camera.CurrentCamera), this.Camera.IsModifiedZoomModifier = !0, this.Camera.IsModifiedArmLength = !0, this.Camera.DesiredCamera.ZoomModifier <= MathUtils_1.MathUtils.SmallNumber && this.Kqm && (this.Kqm = !1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 57, "[DebugZoomModifier UpdateModifyFadeOut]", ["DesiredCamera.ZoomModifier", this.Camera.DesiredCamera.ZoomModifier], ["finalArmLength", a], ["ArmLength", this.Camera.GetArmLengthWithSetting(this.Camera.CurrentCamera)], ["Anim", this.j1_?.GetName() ?? "None"], ["CameraConfigTags", this.Camera.CameraConfigController.GetCameraConfigTagsContent()]))), i.ModifyArmOffset && (this.Camera.IsModifiedArmOffset ? i.ModifyArmOffset = !1 : ([i.ModifyArmOffset, h.ArmOffset] = i.UseFadeOutTimeLerp ? this.VectorLerp(i.StartArmOffset, i.ArmOffset, e, MODIFY_SMALL_LENGTH) : this.VectorInterpTo(s.ArmOffset, i.ArmOffset, t, this.ModifyArmOffsetLagSpeed, MODIFY_SMALL_LENGTH), this.Camera.IsModifiedArmOffset = !0)), i.ModifyCameraOffset && (this.Camera.IsModifiedCameraOffset ? i.ModifyCameraOffset = !1 : (i.CameraOffset.X = this.Camera.CameraOffsetX, i.CameraOffset.Y = this.Camera.CameraOffsetY, i.CameraOffset.Z = this.Camera.CameraOffsetZ, [i.ModifyCameraOffset, h.CameraOffset] = i.UseFadeOutTimeLerp ? this.VectorLerp(i.StartCameraOffset, i.CameraOffset, e, MODIFY_SMALL_LENGTH) : this.VectorInterpTo(s.CameraOffset, i.CameraOffset, t, this.ModifyCameraOffsetLagSpeed, MODIFY_SMALL_LENGTH), this.Camera.IsModifiedCameraOffset = !0)), this.ece(), GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.CurrentCamera.ArmRotation, this.Camera.GravityInverseQuat, this.wdc), i.ModifyArmRotationPitch && (this.Camera.IsModifiedArmRotationPitch || this.Pue ? i.ModifyArmRotationPitch = !1 : this.Camera.IsInNormalGravityMode() ? [i.ModifyArmRotationPitch, h.ArmRotation.Pitch] = i.UseFadeOutTimeLerp ? this.RotationAxisLerp(i.StartArmRotationPitch, i.ArmRotationPitch, e, MODIFY_SMALL_LENGTH) : this.RotationAxisInterpTo(s.ArmRotation.Pitch, i.ArmRotationPitch, t, this.ModifyArmRotationLagSpeed, MODIFY_SMALL_LENGTH) : (a = 0, [i.ModifyArmRotationPitch, a] = i.UseFadeOutTimeLerp ? this.RotationAxisLerp(i.StartArmRotationPitch, i.ArmRotationPitch, e, MODIFY_SMALL_LENGTH) : this.RotationAxisInterpTo(this.wdc.Pitch, i.ArmRotationPitch, t, this.ModifyArmRotationLagSpeed, MODIFY_SMALL_LENGTH), GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, this.Camera.GravityInverseQuat, this.EPn), this.EPn.Pitch = a, GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.Camera.GravityQuat, this.Camera.DesiredCamera.ArmRotation))), i.ModifyArmRotationYaw && (this.Camera.IsModifiedArmRotationYaw || this.Pue ? i.ModifyArmRotationYaw = !1 : this.Camera.IsInNormalGravityMode() ? [i.ModifyArmRotationYaw, h.ArmRotation.Yaw] = i.UseFadeOutTimeLerp ? this.RotationAxisLerp(i.StartArmRotationYaw, i.ArmRotationYaw, e, MODIFY_SMALL_LENGTH) : this.RotationAxisInterpTo(s.ArmRotation.Yaw, i.ArmRotationYaw, t, this.ModifyArmRotationLagSpeed, MODIFY_SMALL_LENGTH) : (a = 0, [i.ModifyArmRotationYaw, a] = i.UseFadeOutTimeLerp ? this.RotationAxisLerp(i.StartArmRotationYaw, i.ArmRotationYaw, e, MODIFY_SMALL_LENGTH) : this.RotationAxisInterpTo(this.wdc.Yaw, i.ArmRotationYaw, t, this.ModifyArmRotationLagSpeed, MODIFY_SMALL_LENGTH), GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, this.Camera.GravityInverseQuat, this.EPn), this.EPn.Yaw = a, GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.Camera.GravityQuat, this.Camera.DesiredCamera.ArmRotation))), i.ModifyArmRotationRoll && (this.Camera.IsModifiedArmRotationRoll ? i.ModifyArmRotationRoll = !1 : this.Camera.IsInNormalGravityMode() ? [i.ModifyArmRotationRoll, h.ArmRotation.Roll] = i.UseFadeOutTimeLerp ? this.RotationAxisLerp(i.StartArmRotationRoll, i.ArmRotationRoll, e, MODIFY_SMALL_LENGTH) : this.RotationAxisInterpTo(s.ArmRotation.Roll, i.ArmRotationRoll, t, this.ModifyArmRotationLagSpeed, MODIFY_SMALL_LENGTH) : (a = 0, [i.ModifyArmRotationRoll, a] = i.UseFadeOutTimeLerp ? this.RotationAxisLerp(i.StartArmRotationRoll, i.ArmRotationRoll, e, MODIFY_SMALL_LENGTH) : this.RotationAxisInterpTo(this.wdc.Roll, i.ArmRotationRoll, t, this.ModifyArmRotationLagSpeed, MODIFY_SMALL_LENGTH), GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, this.Camera.GravityInverseQuat, this.EPn), this.EPn.Roll = a, GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.Camera.GravityQuat, this.Camera.DesiredCamera.ArmRotation))), this.IsDebugCurveEval && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 104, "[CurveEval][FadeOut] Modify FadeOut", ["desiredX", h.CameraOffset.X], ["desiredY", h.CameraOffset.Y], ["desiredZ", h.CameraOffset.Z], ["desiredPitch", h.ArmRotation.Pitch], ["desiredYaw", h.ArmRotation.Yaw], ["desiredRoll", h.ArmRotation.Roll]), i.ModifyFov && (this.Camera.IsModifiedFov ? i.ModifyFov = !1 : ([i.ModifyFov, h.Fov] = i.UseFadeOutTimeLerp ? this.FloatLerp(i.StartFov, i.Fov, e, MODIFY_SMALL_LENGTH) : this.FloatInterpTo(s.Fov, i.Fov, t, this.ModifyFovLagSpeed, MODIFY_SMALL_LENGTH), this.Camera.IsModifiedFov = !0)), i.ModifyPlayerLocation && ([i.ModifyPlayerLocation, i.PlayerLocation] = i.UseFadeOutTimeLerp ? this.VectorLerp(i.PlayerLocation, this.Camera.PlayerLocation, e, MODIFY_SMALL_LENGTH) : this.VectorInterpTo(i.PlayerLocation, this.Camera.PlayerLocation, t, this.ModifyCameraOffsetLagSpeed, MODIFY_SMALL_LENGTH), this.Camera.PlayerLocation.DeepCopy(i.PlayerLocation)), i.UseFadeOutTimeLerp && i.ElapsedTime > i.FadeOutTotalTime ? (this.IsModifyFadeOut = !1, this.EndModifyFadeOut()) : this.IsModifyFadeOut = i.ModifyArmLength || i.ModifyArmOffset || i.ModifyZoomModifier || i.ModifyCameraOffset || i.ModifyArmRotationPitch || i.ModifyArmRotationYaw || i.ModifyArmRotationRoll || i.ModifyFov || i.ModifyPlayerLocation)
+        var i, s, h, e, r;
+        this.IsModifyFadeOut && (i = this.ModifyFadeOutData, s = this.Camera.CurrentCamera, h = this.Camera.DesiredCamera, this.ModifyFadeOutData.ElapsedTime += t, e = i.FadeOutTotalTime <= 0 ? 1 : i.BlendOutCurve ? i.BlendOutCurve.GetCurrentValue(i.ElapsedTime / i.FadeOutTotalTime) : MathUtils_1.MathUtils.Clamp(i.ElapsedTime / i.FadeOutTotalTime, 0, 1), i.ModifyZoomModifier && (this.Camera.IsModifiedZoomModifier ? (i.ModifyZoomModifier = !1, i.ModifyArmLength = !1) : (i.FinalArmLength = MathUtils_1.MathUtils.Clamp(i.FinalArmLength, this.Camera.CurrentCamera.MinArmLength, this.Camera.CurrentCamera.MaxArmLength), r = 0, i.ModifyArmLength = !1, [i.ModifyZoomModifier, r] = i.UseFadeOutTimeLerp ? this.FloatLerp(i.StartFinalArmLength, i.FinalArmLength, e, MathUtils_1.MathUtils.KindaSmallNumber) : this.FloatInterpTo(this.Camera.GetArmLengthWithSettingAndZoom(this.Camera.CurrentCamera, !1), i.FinalArmLength, t, this.ModifyArmLengthLagSpeed, MODIFY_SMALL_LENGTH), h.ZoomModifier = r / this.Camera.GetArmLengthWithSetting(this.Camera.CurrentCamera), this.Camera.IsModifiedZoomModifier = !0, this.Camera.IsModifiedArmLength = !0, this.Camera.DesiredCamera.ZoomModifier <= MathUtils_1.MathUtils.SmallNumber && this.Kqm && (this.Kqm = !1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 57, "[DebugZoomModifier UpdateModifyFadeOut]", ["DesiredCamera.ZoomModifier", this.Camera.DesiredCamera.ZoomModifier], ["finalArmLength", r], ["ArmLength", this.Camera.GetArmLengthWithSetting(this.Camera.CurrentCamera)], ["Anim", this.j1_?.GetName() ?? "None"], ["CameraConfigTags", this.Camera.CameraConfigController.GetCameraConfigTagsContent()]))), i.ModifyArmOffset && (this.Camera.IsModifiedArmOffset ? i.ModifyArmOffset = !1 : ([i.ModifyArmOffset, h.ArmOffset] = i.UseFadeOutTimeLerp ? this.VectorLerp(i.StartArmOffset, i.ArmOffset, e, MODIFY_SMALL_LENGTH) : this.VectorInterpTo(s.ArmOffset, i.ArmOffset, t, this.ModifyArmOffsetLagSpeed, MODIFY_SMALL_LENGTH), this.Camera.IsModifiedArmOffset = !0)), i.ModifyCameraOffset && (this.Camera.IsModifiedCameraOffset ? i.ModifyCameraOffset = !1 : (i.CameraOffset.X = this.Camera.CameraOffsetX, i.CameraOffset.Y = this.Camera.CameraOffsetY, i.CameraOffset.Z = this.Camera.CameraOffsetZ, [i.ModifyCameraOffset, h.CameraOffset] = i.UseFadeOutTimeLerp ? this.VectorLerp(i.StartCameraOffset, i.CameraOffset, e, MODIFY_SMALL_LENGTH) : this.VectorInterpTo(s.CameraOffset, i.CameraOffset, t, this.ModifyCameraOffsetLagSpeed, MODIFY_SMALL_LENGTH), this.Camera.IsModifiedCameraOffset = !0)), this.ece(), GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.CurrentCamera.ArmRotation, this.Camera.GravityInverseQuat, this.wdc), i.ModifyArmRotationPitch && (this.Camera.IsModifiedArmRotationPitch || this.Pue ? i.ModifyArmRotationPitch = !1 : this.Camera.IsInNormalGravityMode() ? [i.ModifyArmRotationPitch, h.ArmRotation.Pitch] = i.UseFadeOutTimeLerp ? this.RotationAxisLerp(i.StartArmRotationPitch, i.ArmRotationPitch, e, MODIFY_SMALL_LENGTH) : this.RotationAxisInterpTo(s.ArmRotation.Pitch, i.ArmRotationPitch, t, this.ModifyArmRotationLagSpeed, MODIFY_SMALL_LENGTH) : (r = 0, [i.ModifyArmRotationPitch, r] = i.UseFadeOutTimeLerp ? this.RotationAxisLerp(i.StartArmRotationPitch, i.ArmRotationPitch, e, MODIFY_SMALL_LENGTH) : this.RotationAxisInterpTo(this.wdc.Pitch, i.ArmRotationPitch, t, this.ModifyArmRotationLagSpeed, MODIFY_SMALL_LENGTH), GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, this.Camera.GravityInverseQuat, this.EPn), this.EPn.Pitch = r, GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.Camera.GravityQuat, this.Camera.DesiredCamera.ArmRotation))), i.ModifyArmRotationYaw && (this.Camera.IsModifiedArmRotationYaw || this.Pue ? i.ModifyArmRotationYaw = !1 : this.Camera.IsInNormalGravityMode() ? [i.ModifyArmRotationYaw, h.ArmRotation.Yaw] = i.UseFadeOutTimeLerp ? this.RotationAxisLerp(i.StartArmRotationYaw, i.ArmRotationYaw, e, MODIFY_SMALL_LENGTH) : this.RotationAxisInterpTo(s.ArmRotation.Yaw, i.ArmRotationYaw, t, this.ModifyArmRotationLagSpeed, MODIFY_SMALL_LENGTH) : (r = 0, [i.ModifyArmRotationYaw, r] = i.UseFadeOutTimeLerp ? this.RotationAxisLerp(i.StartArmRotationYaw, i.ArmRotationYaw, e, MODIFY_SMALL_LENGTH) : this.RotationAxisInterpTo(this.wdc.Yaw, i.ArmRotationYaw, t, this.ModifyArmRotationLagSpeed, MODIFY_SMALL_LENGTH), GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, this.Camera.GravityInverseQuat, this.EPn), this.EPn.Yaw = r, GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.Camera.GravityQuat, this.Camera.DesiredCamera.ArmRotation))), i.ModifyArmRotationRoll && (this.Camera.IsModifiedArmRotationRoll ? i.ModifyArmRotationRoll = !1 : this.Camera.IsInNormalGravityMode() ? [i.ModifyArmRotationRoll, h.ArmRotation.Roll] = i.UseFadeOutTimeLerp ? this.RotationAxisLerp(i.StartArmRotationRoll, i.ArmRotationRoll, e, MODIFY_SMALL_LENGTH) : this.RotationAxisInterpTo(s.ArmRotation.Roll, i.ArmRotationRoll, t, this.ModifyArmRotationLagSpeed, MODIFY_SMALL_LENGTH) : (r = 0, [i.ModifyArmRotationRoll, r] = i.UseFadeOutTimeLerp ? this.RotationAxisLerp(i.StartArmRotationRoll, i.ArmRotationRoll, e, MODIFY_SMALL_LENGTH) : this.RotationAxisInterpTo(this.wdc.Roll, i.ArmRotationRoll, t, this.ModifyArmRotationLagSpeed, MODIFY_SMALL_LENGTH), GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.DesiredCamera.ArmRotation, this.Camera.GravityInverseQuat, this.EPn), this.EPn.Roll = r, GravityUtils_1.GravityUtils.GetRotatorInNormal(this.EPn, this.Camera.GravityQuat, this.Camera.DesiredCamera.ArmRotation))), this.IsDebugCurveEval && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 104, "[CurveEval][FadeOut] Modify FadeOut", ["desiredX", h.CameraOffset.X], ["desiredY", h.CameraOffset.Y], ["desiredZ", h.CameraOffset.Z], ["desiredPitch", h.ArmRotation.Pitch], ["desiredYaw", h.ArmRotation.Yaw], ["desiredRoll", h.ArmRotation.Roll]), i.ModifyFov && (this.Camera.IsModifiedFov ? i.ModifyFov = !1 : ([i.ModifyFov, h.Fov] = i.UseFadeOutTimeLerp ? this.FloatLerp(i.StartFov, i.Fov, e, MODIFY_SMALL_LENGTH) : this.FloatInterpTo(s.Fov, i.Fov, t, this.ModifyFovLagSpeed, MODIFY_SMALL_LENGTH), this.Camera.IsModifiedFov = !0)), i.ModifyPlayerLocation && ([i.ModifyPlayerLocation, i.PlayerLocation] = i.UseFadeOutTimeLerp ? this.VectorLerp(i.PlayerLocation, this.Camera.PlayerLocation, e, MODIFY_SMALL_LENGTH) : this.VectorInterpTo(i.PlayerLocation, this.Camera.PlayerLocation, t, this.ModifyCameraOffsetLagSpeed, MODIFY_SMALL_LENGTH), this.Camera.PlayerLocation.DeepCopy(i.PlayerLocation)), i.UseFadeOutTimeLerp && i.ElapsedTime > i.FadeOutTotalTime ? (this.IsModifyFadeOut = !1, this.EndModifyFadeOut()) : this.IsModifyFadeOut = i.ModifyArmLength || i.ModifyArmOffset || i.ModifyZoomModifier || i.ModifyCameraOffset || i.ModifyArmRotationPitch || i.ModifyArmRotationYaw || i.ModifyArmRotationRoll || i.ModifyFov || i.ModifyPlayerLocation)
     }
     Gqn(t, i) {
         let s = void 0;
-        return (s = t ? t.GetEntityNoBlueprint() : (t = i?.GetEntityNoBlueprint()?.GetComponent(0))?.IsVision() || t?.IsMonster() ? i?.GetEntityNoBlueprint() : this.Camera.CharacterEntityHandle.Entity)?.GetComponent(190)?.MainAnimInstance
+        return (s = t ? t.GetEntityNoBlueprint() : (t = i?.GetEntityNoBlueprint()?.GetComponent(0))?.IsVision() || t?.IsMonster() ? i?.GetEntityNoBlueprint() : this.Camera.CharacterEntityHandle.Entity)?.GetComponent(191)?.MainAnimInstance
     }
     XdC() {
         var t = this.QdC?.GetComponent(0);
@@ -412,13 +413,13 @@ class CameraModifyController extends CameraControllerBase_1.CameraControllerBase
         return Math.abs(t - i) < e ? [!1, i] : [!0, s]
     }
     VectorInterpTo(t, i, s, h, e) {
-        var a = Vector_1.Vector.Create(),
-            s = (MathUtils_1.MathUtils.VectorInterpTo(t, i, s, h, a), Vector_1.Vector.Create());
-        return t.Subtraction(i, s), s.GetAbsMax() < e ? (a.DeepCopy(i), [!1, a]) : [!0, a]
+        var r = Vector_1.Vector.Create(),
+            s = (MathUtils_1.MathUtils.VectorInterpTo(t, i, s, h, r), Vector_1.Vector.Create());
+        return t.Subtraction(i, s), s.GetAbsMax() < e ? (r.DeepCopy(i), [!1, r]) : [!0, r]
     }
     RotationInterpTo(t, i, s, h, e) {
-        var a = Rotator_1.Rotator.Create();
-        return MathUtils_1.MathUtils.RotatorInterpTo(t, i, s, h, a), t.Equals(i, e) ? (a.DeepCopy(i), [!1, a]) : [!0, a]
+        var r = Rotator_1.Rotator.Create();
+        return MathUtils_1.MathUtils.RotatorInterpTo(t, i, s, h, r), t.Equals(i, e) ? (r.DeepCopy(i), [!1, r]) : [!0, r]
     }
     RotationAxisInterpTo(t, i, s, h, e) {
         s = MathUtils_1.MathUtils.RotatorAxisInterpTo(t, i, s, h);
@@ -443,9 +444,6 @@ class CameraModifyController extends CameraControllerBase_1.CameraControllerBase
     StopCameraModify(t, i) {
         this.j1_ === t && this.ModifyInstance === i && this.EndModify(!0, !0)
     }
-    ForceStopModify(t) {
-        this.IsModified ? this.EndModify(t, t) : !t && this.IsModifyFadeOut && this.EndModifyFadeOut()
-    }
     GetTargetRotatorAdditional(t) {
         switch (t) {
             case 0:
@@ -458,14 +456,23 @@ class CameraModifyController extends CameraControllerBase_1.CameraControllerBase
                 return 0
         }
     }
-    oqp(t) {
+    Q3p(t) {
         this.ModifySettings.IsModifiedArmRotationPitch && (this.Cpa && (this.que.Pitch = t, this.Cpa = !1), this.ppa = this.que.Pitch + this.ModifySettings.ArmRotationPitchEval.GetValue(this._ue), this.IsDebugCurveEval) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 104, "[CurveEval][Rotation][Pitch]", ["t", this._ue], ["evalValue", this.ModifySettings.ArmRotationPitchEval.GetValue(this._ue)], ["startPitch", this.que.Pitch], ["targetPitch", this.ppa])
     }
-    nqp(t) {
+    X3p(t) {
         this.ModifySettings.IsModifiedArmRotationYaw && (this.gpa && (this.que.Yaw = t, this.gpa = !1), this.vpa = this.que.Yaw + this.ModifySettings.ArmRotationYawEval.GetValue(this._ue), this.IsDebugCurveEval) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 104, "[CurveEval][Rotation][Yaw]", ["t", this._ue], ["evalValue", this.ModifySettings.ArmRotationYawEval.GetValue(this._ue)], ["startYaw", this.que.Yaw], ["targetYaw", this.vpa])
     }
-    sqp(t) {
+    Y3p(t) {
         this.ModifySettings.IsModifiedArmRotationRoll && (this.fpa && (this.que.Roll = t, this.fpa = !1), this.Mpa = this.que.Roll + this.ModifySettings.ArmRotationRollEval.GetValue(this._ue), this.IsDebugCurveEval) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 104, "[CurveEval][Rotation][Roll]", ["t", this._ue], ["evalValue", this.ModifySettings.ArmRotationRollEval.GetValue(this._ue)], ["startRoll", this.que.Roll], ["targetRoll", this.Mpa])
+    }
+    LockCameraModify(t, i, s) {
+        this.qo0.Lock(t), this.IsModified && i && this.EndModify(!0, !0), this.IsModifyFadeOut && s && this.EndModifyFadeOut()
+    }
+    UnlockCameraModify(t) {
+        this.qo0.Unlock(t)
+    }
+    IsCameraModifyLocked() {
+        return !this.qo0.IsUnlocked()
     }
 }
 exports.CameraModifyController = CameraModifyController;

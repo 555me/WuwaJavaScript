@@ -10,7 +10,7 @@ const UE = require("ue"),
     MAX_VALUE = 9999;
 class NumberSelectComponent extends UiPanelBase_1.UiPanelBase {
     constructor(t) {
-        super(), this.Fwt = void 0, this.Vwt = void 0, this.Hwt = void 0, this.jwt = void 0, this.Pe = void 0, this.Wwt = 0, this.BY = 0, this.Kwt = MAX_VALUE, this.bY = 1, this.MMp = !1, this.Qwt = () => {
+        super(), this.Fwt = void 0, this.Vwt = void 0, this.Hwt = void 0, this.jwt = void 0, this.Pe = void 0, this.Wwt = 0, this.BY = 0, this.Kwt = MAX_VALUE, this.bY = 1, this.uIp = !1, this.Qwt = () => {
             this.SelectMax()
         }, this.Xwt = t => {
             this.Wwt = t, this.Vwt.SetInteractive(t !== this.Hwt.MaxValue), this.Fwt.SetInteractive(t !== this.Hwt.MinValue), this.GetButton(7).SetSelfInteractive(t !== this.Hwt.MaxValue);
@@ -46,8 +46,8 @@ class NumberSelectComponent extends UiPanelBase_1.UiPanelBase {
         var t = this.GetText(2),
             i = this.GetText(3),
             s = this.GetIfLimit(),
-            e = this.MMp ? this.bY : s ? 0 : 1,
-            h = this.MMp ? this.bY : 1;
+            e = this.uIp ? this.bY : s ? 0 : 1,
+            h = this.uIp ? this.bY : 1;
         t.SetText(e.toString()), i.SetText(this.BY.toString()), this.Hwt.SetMaxValue(this.BY, !1), this.Hwt.SetMinValue(e, !1), this.Hwt.SetValue(h, !1), this.Xwt(h), this.SetComponentLimitState(s)
     }
     SetMaxBtnShowState(t) {
@@ -105,7 +105,7 @@ class NumberSelectComponent extends UiPanelBase_1.UiPanelBase {
         this.bY = t
     }
     EnableUseCustomMinValue(t) {
-        this.MMp = t
+        this.uIp = t
     }
     Refresh(t) {
         this.BY = MathUtils_1.MathUtils.Clamp(t, this.bY, this.Kwt), this.Jwt()

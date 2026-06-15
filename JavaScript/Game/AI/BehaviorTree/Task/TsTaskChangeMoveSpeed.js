@@ -19,7 +19,7 @@ class TsTaskChangeMoveSpeed extends TsTaskAbortImmediatelyBase_1.default {
     ReceiveExecuteAI(s, t) {
         this.InitTsVariables();
         var e, i = s.AiController;
-        i ? ((i = i.CharActorComp) && (i = ActorUtils_1.ActorUtils.GetEntityByActor(i.Actor)) && (e = i.Entity.GetComponent(50)) && (this.TsResetDefault ? (i = i.Entity.GetComponent(188).MoveState, e.ResetMaxSpeed(i)) : (e.SetMaxSpeed(this.TsMoveSpeed), e.SetSpeedLock())), this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", s.GetClass().GetName()]), this.FinishExecute(!1))
+        i ? ((i = i.CharActorComp) && (i = ActorUtils_1.ActorUtils.GetEntityByActor(i.Actor)) && (e = i.Entity.GetComponent(50)) && (this.TsResetDefault ? (i = i.Entity.GetComponent(189).MoveState, e.ResetMaxSpeed(i)) : (e.SetMaxSpeed(this.TsMoveSpeed), e.SetSpeedLock())), this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", s.GetClass().GetName()]), this.FinishExecute(!1))
     }
 }
 exports.default = TsTaskChangeMoveSpeed;

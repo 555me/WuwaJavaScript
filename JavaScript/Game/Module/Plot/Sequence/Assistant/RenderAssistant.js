@@ -51,7 +51,7 @@ class RenderAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
                     n = a.CollectExtraTexture || i;
                 UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(r, !0, n) || (t = !1)
             }
-            this.Model.IsControlEntity || !this.Model.SequenceData.NeedSwitchMainCharacter || !this.Model.MainSeqCharacterMesh || UE.KuroMeshTextureFunctionLibrary.IsSkeletalMeshComponentStreamingComplete(this.Model.MainSeqCharacterMesh) || (t = !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "检查手动流送", ["是否流送完成", t])
+            this.Model.DoNotHandlePlayerForControlEntityMode || !this.Model.SequenceData.NeedSwitchMainCharacter || !this.Model.MainSeqCharacterMesh || UE.KuroMeshTextureFunctionLibrary.IsSkeletalMeshComponentStreamingComplete(this.Model.MainSeqCharacterMesh) || (t = !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "检查手动流送", ["是否流送完成", t])
         } else Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "当前画质等级不开启纹理流送");
         return t
     }
@@ -63,7 +63,7 @@ class RenderAssistant extends SeqBaseAssistant_1.SeqBaseAssistant {
                 var i = t.剧情资源.Get(e),
                     r = t.CollectExtraTexture || a;
                 UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(i, !1, r)
-            }!this.Model.IsControlEntity && this.Model.SequenceData.NeedSwitchMainCharacter && this.Model.MainSeqCharacterMesh && UE.KuroMeshTextureFunctionLibrary.HandleSkeletalMeshComponentStreaming(this.Model.MainSeqCharacterMesh, !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "关闭手动流送")
+            }!this.Model.DoNotHandlePlayerForControlEntityMode && this.Model.SequenceData.NeedSwitchMainCharacter && this.Model.MainSeqCharacterMesh && UE.KuroMeshTextureFunctionLibrary.HandleSkeletalMeshComponentStreaming(this.Model.MainSeqCharacterMesh, !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "关闭手动流送")
         } else Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "当前画质等级不开启纹理流送")
     }
     SetMotionBlurState(e) {

@@ -49,12 +49,12 @@ class RoleDevelopProjectSkillSlotItem extends UiPanelBase_1.UiPanelBase {
                 a = `Lv.${r}/` + l,
                 l = (l <= r ? LguiUtil_1.LguiUtil.SetLocalTextNew(t, "RoleProject_SkillLevel01", a) : LguiUtil_1.LguiUtil.SetLocalTextNew(t, "RoleProject_SkillLevel02", a), ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNode(i.SkillNodeId));
             let e = "";
-            e = 0 < l.SkillId ? ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConfigById(l.SkillId).Icon : l.PropertyNodeIcon, this.SetSpriteTransitionByPath(e, this.GetUiSpriteTransition(0)), this.$Np(l.SkillId)
+            e = 0 < l.SkillId ? ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConfigById(l.SkillId).Icon : l.PropertyNodeIcon, this.SetSpriteTransitionByPath(e, this.GetUiSpriteTransition(0)), this.I9p(l.SkillId)
         }
         r = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(i.RoleId);
         this.GetButton(3).SetSelfInteractive(r)
     }
-    $Np(e) {
+    I9p(e) {
         var i = this.GetItem(4),
             l = this.GetTexture(5),
             e = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConfigById(e).SkillShowTagType ?? 0;

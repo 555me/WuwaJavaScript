@@ -20,6 +20,7 @@ const UE = require("ue"),
     CommonBossStateMultiLayerView_1 = require("./CommonBossStateMultiLayerView"),
     CommonBossStateView_1 = require("./CommonBossStateView"),
     MergeMonsterHeadStateView_1 = require("./MergeMonsterHeadStateView"),
+    TowerMergeMonsterHeadStateView_1 = require("./TowerMergeMonsterHeadStateView"),
     bossStateViewClassMap = new Map([
         [1, CommonBossStateView_1.CommonBossStateView],
         [2, CommonBossStateDoubleView_1.CommonBossStateDoubleView],
@@ -27,12 +28,11 @@ const UE = require("ue"),
     ]);
 class BossStatePanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     constructor() {
-        super(...arguments), this.snC = new Set, this.anC = new Map, this.jvh = -1, this.Urt = void 0, this.Art = void 0, this.Prt = void 0, this.xrt = 0, this.wrt = 0, this.hnC = [], this.zpe = (t, e) => {
+        super(...arguments), this.snC = new Set, this.anC = new Map, this.jvh = -1, this.Urt = void 0, this.Art = void 0, this.Prt = void 0, this.H40 = void 0, this.xrt = 0, this.wrt = 0, this.hnC = [], this.zpe = (t, e) => {
             var i, s;
             e?.Valid && (i = e.Id, this.snC.has(i)) && (this.snC.delete(i), this.anC.delete(i), -1 < (s = this.hnC.indexOf(i)) && this.hnC.splice(s, 1), EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, e, EventDefine_1.EEventName.RemoveEntity, this.zpe), i === this.jvh) && this.IsTargetExist() && (this.qrt(!1), this.lnC())
         }, this.AQe = (t, e, i, s) => {
-            var n;
-            this.jvh !== t && !this._nC(this.jvh, t) || 2 !== (n = e.CueType) && 14 !== n && 37 !== n || this.Art?.ChangeBuff(e, i, s, t)
+            this.jvh !== t && !this._nC(this.jvh, t) || 2 !== e.CueType && 14 !== e.CueType || this.Art?.ChangeBuff(e, i, s, t)
         }, this.Nrt = t => {
             var e;
             ModelManager_1.ModelManager.BattleUiModel.UpdateBossStateArea(1, t.IsVisible), t.IsVisible ? this.Prt ? (this.Prt.Refresh(t), this.Prt.IsShowOrShowing || this.Prt.Show()) : (this.Prt = new MergeMonsterHeadStateView_1.MergeMonsterHeadStateView, this.Prt.Refresh(t), t = this.GetItem(0), e = BattleUiControl_1.BattleUiControl.Pool.GetSrcActor(this.Prt.GetResourceId()), e = LguiUtil_1.LguiUtil.DuplicateActor(e, t), this.Prt.NewByRootActorAsync(e).finally(() => {
@@ -40,8 +40,15 @@ class BossStatePanel extends BattleChildViewPanel_1.BattleChildViewPanel {
             })) : this.Prt && !this.Prt.IsHideOrHiding && (this.Prt.Refresh(void 0), this.Prt.Hide())
         }, this.Ort = t => {
             this.Prt && this.Prt.Info === t && this.Prt.OnHealthChanged()
+        }, this.j40 = t => {
+            var e;
+            ModelManager_1.ModelManager.BattleUiModel.UpdateBossStateArea(3, t.IsVisible), t.IsVisible ? this.H40 ? (this.H40.Refresh(t), this.H40.IsShowOrShowing || this.H40.Show()) : (this.H40 = new TowerMergeMonsterHeadStateView_1.TowerMergeMonsterHeadStateView, this.H40.Refresh(t), t = this.GetItem(0), e = BattleUiControl_1.BattleUiControl.Pool.GetSrcActor(this.H40.GetResourceId()), e = LguiUtil_1.LguiUtil.DuplicateActor(e, t), this.H40.NewByRootActorAsync(e).finally(() => {
+                this.H40.Info && this.H40.Show()
+            })) : this.H40 && !this.H40.IsHideOrHiding && (this.H40.Refresh(void 0), this.H40.Hide())
+        }, this.$40 = t => {
+            this.H40 && this.H40.Info === t && this.H40.OnHealthChanged()
         }, this.OnLanguageChange = () => {
-            this.Art?.OnLanguageChange(), this.Prt?.OnLanguageChange()
+            this.Art?.OnLanguageChange(), this.Prt?.OnLanguageChange(), this.H40?.OnLanguageChange()
         }, this.cF_ = t => {
             this.Art?.HideBossName(t)
         }
@@ -58,7 +65,7 @@ class BossStatePanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         await this.Frt(), this.cnC()
     }
     Reset() {
-        this.qrt(), this.lnC(), this.Hrt(), this.Art = void 0, ModelManager_1.ModelManager.BattleUiModel.UpdateBossStateArea(0, !1), ModelManager_1.ModelManager.BattleUiModel.UpdateBossStateArea(1, !1), super.Reset()
+        this.qrt(), this.lnC(), this.Hrt(), this.Art = void 0, ModelManager_1.ModelManager.BattleUiModel.UpdateBossStateArea(0, !1), ModelManager_1.ModelManager.BattleUiModel.UpdateBossStateArea(1, !1), ModelManager_1.ModelManager.BattleUiModel.UpdateBossStateArea(3, !1), super.Reset()
     }
     InitializeBossBarList() {
         var t = ModelManager_1.ModelManager.CreatureModel.GetAllEntities();
@@ -99,7 +106,7 @@ class BossStatePanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         this.Art && (e = EntitySystem_1.EntitySystem.Get(this.jvh), this.Art.Deactivate(e), t ? this.Art.Hide() : this.Art.HideWithAnim(), this.Art instanceof CommonBossStateDoubleView_1.CommonBossStateDoubleView ? (this.hnC.length = 0, this.Urt.delete(2)) : this.Art instanceof CommonBossStateMultiLayerView_1.CommonBossStateMultiLayerView && this.Urt.delete(3), this.Art = void 0, ModelManager_1.ModelManager.BattleUiModel.ExploreModeData.UpdateBossState(!1), ModelManager_1.ModelManager.BattleUiModel.UpdateBossStateArea(0, !1))
     }
     OnTickBattleChildViewPanel(t) {
-        BossStatePanel.vJe.Start(), this.cnC(), this.Art?.Tick(t), this.Prt?.Tick(t), BossStatePanel.vJe.Stop()
+        BossStatePanel.vJe.Start(), this.cnC(), this.Art?.Tick(t), this.Prt?.Tick(t), this.H40?.Tick(t), BossStatePanel.vJe.Stop()
     }
     OnChangeBossBar(t) {
         this.Art && (this.qrt(), this.lnC()), this.jvh = t;
@@ -160,10 +167,10 @@ class BossStatePanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         return 0 !== (i = e ? e.BossStateViewType : i) && !this.snC.has(t.Id) && (this.snC.add(t.Id), e?.ShowDistance && (e = e.ShowDistance * e.ShowDistance, this.anC.set(t.Id, e)), !0)
     }
     AddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnBuffAddUITexture, this.AQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMergeHeadStateVisibleChanged, this.Nrt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMergeHeadStateHealthChanged, this.Ort), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TextLanguageChange, this.OnLanguageChange), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GmHideMissionAndBossName, this.cF_)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnBuffAddUITexture, this.AQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMergeHeadStateVisibleChanged, this.Nrt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMergeHeadStateHealthChanged, this.Ort), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiTowerMergeHeadStateVisibleChanged, this.j40), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiTowerMergeHeadStateMonsterHpChanged, this.$40), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TextLanguageChange, this.OnLanguageChange), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GmHideMissionAndBossName, this.cF_)
     }
     RemoveEvents() {
-        EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnBuffAddUITexture, this.AQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMergeHeadStateVisibleChanged, this.Nrt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMergeHeadStateHealthChanged, this.Ort), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TextLanguageChange, this.OnLanguageChange), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GmHideMissionAndBossName, this.cF_)
+        EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnBuffAddUITexture, this.AQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMergeHeadStateVisibleChanged, this.Nrt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMergeHeadStateHealthChanged, this.Ort), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiTowerMergeHeadStateVisibleChanged, this.j40), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiTowerMergeHeadStateMonsterHpChanged, this.$40), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TextLanguageChange, this.OnLanguageChange), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GmHideMissionAndBossName, this.cF_)
     }
     OnCreateEntity(t) {
         t && this.dnC(t) && EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t, EventDefine_1.EEventName.RemoveEntity, this.zpe)

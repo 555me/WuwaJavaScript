@@ -28,7 +28,7 @@ let DurabilityComponent = class DurabilityComponent extends EntityComponent_1.En
         this.u1t = this.Entity.GetComponent(0), this.ac = 0, this.cmt = void 0;
         var t = this.u1t.GetPbEntityInitData(),
             t = (0, IComponent_1.getComponent)(t.ComponentsData, "DestructibleItem");
-        return t.DurabilityStateConfig?.NonDestructable || (this.DeadActions = t.DestructionActions), this.Entity.GetComponent(134).SetLogicRange(ConfigManager_1.ConfigManager.ManipulateConfig.SearchRange), !0
+        return t.DurabilityStateConfig?.NonDestructable || (this.DeadActions = t.DestructionActions), this.Entity.GetComponent(135).SetLogicRange(ConfigManager_1.ConfigManager.ManipulateConfig.SearchRange), !0
     }
     OnStart() {
         return this.Qlt = t => {
@@ -42,5 +42,5 @@ let DurabilityComponent = class DurabilityComponent extends EntityComponent_1.En
         0 !== this.ac || 0 < this.u1t.GetDurabilityValue() || (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSceneItemDurabilityEmpty, this.Entity), this.ac = 1)
     }
 };
-DurabilityComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(114)], DurabilityComponent), exports.DurabilityComponent = DurabilityComponent;
+DurabilityComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(115)], DurabilityComponent), exports.DurabilityComponent = DurabilityComponent;
 //# sourceMappingURL=DurablityComponent.js.map

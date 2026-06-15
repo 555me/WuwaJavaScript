@@ -10,18 +10,21 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     CLICKKEY = 1;
 class CommonH5Data extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.GmUrl = void 0, this.wer = !1, this.NWu = !1
+        super(...arguments), this.GmUrl = void 0, this.wer = !1, this.NWu = !1, this.H20 = !1
     }
     PhraseEx(t) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 27, "解析通用H5活动数据", ["ActivityData", t]);
         t = t.f4f;
-        void 0 !== t && this.ChangeServerRedDotState(t.qKc)
+        void 0 !== t && (this.ChangeServerRedDotState(t.qKc), this.H20 = t.Vx0)
     }
     GetBgPrefabPath() {
         return H5JumpActivityById_1.configH5JumpActivityById.GetConfig(this.Id)?.BgPath ?? ""
     }
     ChangeServerRedDotState(t) {
         this.wer = t
+    }
+    GetRewardClaimState() {
+        return this.H20
     }
     GetClickRedDotState() {
         return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, CLICKKEY, 0, 0)
@@ -34,6 +37,9 @@ class CommonH5Data extends ActivityData_1.ActivityBaseData {
     }
     GetExDataRedPointShowState() {
         return this.GetClickRedDotState() || this.wer && !this.NWu
+    }
+    GetExDataFinishShowState() {
+        return this.H20
     }
     GetRootUrl() {
         var t;

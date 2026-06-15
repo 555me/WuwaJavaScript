@@ -37,7 +37,7 @@ let MotorcycleRailComponent = MotorcycleRailComponent_1 = class MotorcycleRailCo
         return this.LEf = e.EnableConditions, this.Nxf = e.MaxAngle, e.MotorSlideDtName && (this.Brg = e.MotorSlideDtName), this.EIe = this.Entity.GetComponent(0), !!this.EIe && (this.Wxf(), !0)
     }
     OnInit() {
-        return this.Hte = this.Entity.GetComponent(217), this.zie = ModelManager_1.ModelManager.GameSplineModel?.LoadAndGetSplineComponent(this.EIe.GetPbDataId(), this.Entity.Id, 1), !(!this.zie?.IsValid() || (this.Hnr = ModelManager_1.ModelManager.GameSplineModel?.GetSplineActorBySplineId(this.EIe.GetPbDataId()), !this.Hnr?.IsValid()) || this.Hnr.SplineData?.Type !== IComponent_1.ESplineType.MotorSlide)
+        return this.Hte = this.Entity.GetComponent(218), this.zie = ModelManager_1.ModelManager.GameSplineModel?.LoadAndGetSplineComponent(this.EIe.GetPbDataId(), this.Entity.Id, 1), !(!this.zie?.IsValid() || (this.Hnr = ModelManager_1.ModelManager.GameSplineModel?.GetSplineActorBySplineId(this.EIe.GetPbDataId()), !this.Hnr?.IsValid()) || this.Hnr.SplineData?.Type !== IComponent_1.ESplineType.MotorSlide)
     }
     OnStart() {
         this.Entity.GetComponent(93) && !EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal, this.kRm) && EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal, this.kRm);
@@ -115,5 +115,5 @@ let MotorcycleRailComponent = MotorcycleRailComponent_1 = class MotorcycleRailCo
         this.krg || (this.krg = new MotorcycleRailMoveConfigs_1.MotorcycleRailMoveConfig), MotorcycleRailMoveUtils_1.MotorcycleRailMoveUtils.UpdateRailMoveConfig(this.Brg, this.krg, e), void 0 !== this.Nxf && (this.krg.DirectlyEnterRailConfig.EnterRailCondition.MaxAngleBetweenForwardAndRailTangent = this.Nxf, this.krg.JumpToRailConfig.EnterRailCondition.MaxAngleBetweenForwardAndRailTangent = this.Nxf)
     }
 };
-MotorcycleRailComponent.AllRailsThatPlayerInRange = new Set, MotorcycleRailComponent = MotorcycleRailComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(348)], MotorcycleRailComponent), exports.MotorcycleRailComponent = MotorcycleRailComponent;
+MotorcycleRailComponent.AllRailsThatPlayerInRange = new Set, MotorcycleRailComponent = MotorcycleRailComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(352)], MotorcycleRailComponent), exports.MotorcycleRailComponent = MotorcycleRailComponent;
 //# sourceMappingURL=MotorcycleRailComponent.js.map

@@ -12,7 +12,7 @@ const UE = require("ue"),
     PinballBattleTipsBase_1 = require("./PinballBattleTipsBase");
 class PinballBattleRoleSkillReleaseTips extends PinballBattleTipsBase_1.PinballBattleTipsBase {
     constructor() {
-        super(...arguments), this.Wke = [], this.HTp = void 0
+        super(...arguments), this.Wke = [], this.ZLp = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -22,17 +22,17 @@ class PinballBattleRoleSkillReleaseTips extends PinballBattleTipsBase_1.PinballB
     }
     async OnBeforeStartAsync() {
         var e = this.OpenParam;
-        this.jTp(e.RoleId), this.HTp = new GenericLayout_1.GenericLayout(this.GetLayoutBase(0), () => new PinballBattleRoleSkillTipsItem), await this.HTp?.RefreshByDataAsync(this.Wke)
+        this.ebp(e.RoleId), this.ZLp = new GenericLayout_1.GenericLayout(this.GetLayoutBase(0), () => new PinballBattleRoleSkillTipsItem), await this.ZLp?.RefreshByDataAsync(this.Wke)
     }
     AddNewRole(e) {
-        this.jTp(e) && this.RootItem && (this.HTp?.RefreshByData(this.Wke), this.ResetCloseTimer())
+        this.ebp(e) && this.RootItem && (this.ZLp?.RefreshByData(this.Wke), this.ResetCloseTimer())
     }
-    jTp(e) {
+    ebp(e) {
         return !this.Wke.includes(e) && (this.Wke.push(e), !0)
     }
     async OnBeforeHideAsync() {
         const t = [];
-        this.HTp?.GetLayoutItemList().forEach(e => {
+        this.ZLp?.GetLayoutItemList().forEach(e => {
             t.push(e.PlayCloseSequence())
         }), await Promise.all(t)
     }

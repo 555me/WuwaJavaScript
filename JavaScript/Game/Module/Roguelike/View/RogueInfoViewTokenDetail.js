@@ -149,7 +149,7 @@ class RogueInfoViewTokenDetail extends UiPanelBase_1.UiPanelBase {
         this.UiViewSequence = new UiViewSequence_1.UiBehaviorLevelSequence(this), this.AddUiBehavior(this.UiViewSequence)
     }
     async OnBeforeStartAsync() {
-        this.DetailItem = new CommonSelectItem_1.CommonSelectItem, await this.DetailItem.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.LoopScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.Oho), this.HLn && await this.et0(this.HLn.BuffEntryList)
+        this.DetailItem = new CommonSelectItem_1.CommonSelectItem, await this.DetailItem.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.LoopScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(1).GetOwner(), this.Oho), this.HLn && await this.eC0(this.HLn.BuffEntryList)
     }
     OnStart() {
         this.DetailItem.SetActive(!1)
@@ -162,7 +162,7 @@ class RogueInfoViewTokenDetail extends UiPanelBase_1.UiPanelBase {
         this.HLn?.IsBuffEntryEmpty() || (e = this.LoopScrollView?.UnsafeGetGridProxy(0)?.Data) && this.OnSelected(e, 0)
     }
     Update(e) {
-        e.length <= 0 && this.DetailItem?.SetActive(!1), this.LoopScrollView?.ReloadData(this.qZp(e))
+        e.length <= 0 && this.DetailItem?.SetActive(!1), this.LoopScrollView?.ReloadData(this.qg0(e))
     }
     OnSelected(e, t) {
         var i = this.LoopScrollView.GetSelectedGridIndex();
@@ -178,11 +178,11 @@ class RogueInfoViewTokenDetail extends UiPanelBase_1.UiPanelBase {
             void 0 === t || void 0 === (e = this.HLn.BuffEntryList.find(e => e.IncId === t.IncId)) ? this.DetailItem.SetActive(!1) : this.DetailItem.Update(e)
         }
     }
-    qZp(e) {
+    qg0(e) {
         return [...e].sort(this.Iap)
     }
-    async et0(e) {
-        await this.LoopScrollView.RefreshByDataAsync(this.qZp(e))
+    async eC0(e) {
+        await this.LoopScrollView.RefreshByDataAsync(this.qg0(e))
     }
 }
 exports.RogueInfoViewTokenDetail = RogueInfoViewTokenDetail;

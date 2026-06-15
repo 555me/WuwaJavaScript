@@ -20,7 +20,7 @@ class RoleSkinOrnamentItem extends GridProxyAbstract_1.GridProxyAbstract {
             this.KFC?.(this.Pe.GetItemId(), e.OrnamentId)
         }, this.XFC = e => {
             return this.AFC?.() !== e.SkinId || this.DFC?.() !== e.OrnamentId
-        }, this.pup = e => {
+        }, this.Ecp = e => {
             e = this.MFC.GetLayoutItemByKey(e);
             e && e.RefreshRedDotVisible()
         }
@@ -39,10 +39,10 @@ class RoleSkinOrnamentItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OrnamentRedDotRefresh, this.pup), this.MFC = new GenericLayout_1.GenericLayout(this.GetMultiTemplateLayout(6), this.IXf, this.GetItem(7).GetOwner())
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OrnamentRedDotRefresh, this.Ecp), this.MFC = new GenericLayout_1.GenericLayout(this.GetMultiTemplateLayout(6), this.IXf, this.GetItem(7).GetOwner())
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OrnamentRedDotRefresh, this.pup)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OrnamentRedDotRefresh, this.Ecp)
     }
     Refresh(e, t, i) {
         this.Pe = e, this.YFC(), this.RefreshView(), this.RefreshLayout()

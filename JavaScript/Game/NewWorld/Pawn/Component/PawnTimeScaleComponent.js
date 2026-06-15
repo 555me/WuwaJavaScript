@@ -90,13 +90,13 @@ class ForeverTimeScale {
 exports.ForeverTimeScale = ForeverTimeScale;
 let PawnTimeScaleComponent = PawnTimeScaleComponent_1 = class PawnTimeScaleComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.ActorComp = void 0, this.Xln = void 0, this.TimeScaleInternal = 1, this.DisableHandle = void 0, this.FreezeTimeScaleInternal = 1, this.Vhn = 1, this.TimeScaleList = new PriorityQueue_1.PriorityQueue(PawnTimeScaleComponent_1.CompareScalePriority), this.TimeScaleMap = new Map, this.Hhn = 1, this.ForeverTimeScaleLogicView = new PriorityQueue_1.PriorityQueue(PawnTimeScaleComponent_1.CompareScalePriority), this.ForeverTimeScaleViewOnly = new PriorityQueue_1.PriorityQueue(PawnTimeScaleComponent_1.CompareScalePriority), this.ForeverTimeScaleMap = new Map, this.R8p = new Map, this.L8p = new Map, this.NormalizeTimeScaleLocks = new Map
+        super(...arguments), this.ActorComp = void 0, this.Xln = void 0, this.TimeScaleInternal = 1, this.DisableHandle = void 0, this.FreezeTimeScaleInternal = 1, this.Vhn = 1, this.TimeScaleList = new PriorityQueue_1.PriorityQueue(PawnTimeScaleComponent_1.CompareScalePriority), this.TimeScaleMap = new Map, this.Hhn = 1, this.ForeverTimeScaleLogicView = new PriorityQueue_1.PriorityQueue(PawnTimeScaleComponent_1.CompareScalePriority), this.ForeverTimeScaleViewOnly = new PriorityQueue_1.PriorityQueue(PawnTimeScaleComponent_1.CompareScalePriority), this.ForeverTimeScaleMap = new Map, this.YKp = new Map, this.zKp = new Map, this.NormalizeTimeScaleLocks = new Map
     }
     static CompareScalePriority(e, t) {
         return e.SourceTypeGroup !== t.SourceTypeGroup ? t.SourceTypeGroup - e.SourceTypeGroup : e.Priority !== t.Priority ? t.Priority - e.Priority : e.TimeDilation !== t.TimeDilation ? e.TimeDilation - t.TimeDilation : t.EndTime - e.EndTime
     }
     OnInit() {
-        return this.TimeScaleList.Clear(), this.TimeScaleMap.clear(), this.ForeverTimeScaleLogicView.Clear(), this.ForeverTimeScaleViewOnly.Clear(), this.ForeverTimeScaleMap.clear(), this.Hhn = 1, this.R8p.clear(), !0
+        return this.TimeScaleList.Clear(), this.TimeScaleMap.clear(), this.ForeverTimeScaleLogicView.Clear(), this.ForeverTimeScaleViewOnly.Clear(), this.ForeverTimeScaleMap.clear(), this.Hhn = 1, this.YKp.clear(), !0
     }
     OnStart() {
         this.ActorComp = this.Entity.GetComponent(1), this.Xln = this.Entity.GetComponent(68);
@@ -139,18 +139,18 @@ let PawnTimeScaleComponent = PawnTimeScaleComponent_1 = class PawnTimeScaleCompo
     get FreezeTimeScale() {
         return this.FreezeTimeScaleInternal
     }
-    azp(e, t, i, s, r, o, n = !1) {
+    y_0(e, t, i, s, r, o, n = !1) {
         return PawnTimeScaleComponent_1.prototype.SetTimeScale.call(this, e, t, i, s, r, o, n)
     }
-    hzp(e) {
+    S_0(e) {
         PawnTimeScaleComponent_1.prototype.RemoveTimeScale.call(this, e)
     }
-    w8p(t, i, s, r = !1, o = !1) {
-        var e = this.R8p.get(t);
+    JKp(t, i, s, r = !1, o = !1) {
+        var e = this.YKp.get(t);
         if (!(e && 0 <= e.Handle && e.Scale === s && e.SourceType === i && e.NeedImmuneCheck === o)) {
-            this.lzp(t, !1);
+            this.M_0(t, !1);
             let e = -1;
-            o && this.Xln?.IsImmuneTimeScaleEffect() || (e = this.azp(1 / 0, s, void 0, 1 / 0, i)), this.R8p.set(t, {
+            o && this.Xln?.IsImmuneTimeScaleEffect() || (e = this.y_0(1 / 0, s, void 0, 1 / 0, i)), this.YKp.set(t, {
                 Handle: e,
                 Scale: s,
                 SourceType: i,
@@ -158,39 +158,39 @@ let PawnTimeScaleComponent = PawnTimeScaleComponent_1 = class PawnTimeScaleCompo
             }), r && this.OnTick(0)
         }
     }
-    lzp(e, t = !1) {
-        var i = this.R8p.get(e);
-        i && (0 <= i.Handle && this.hzp(i.Handle), this.R8p.delete(e), t) && this.OnTick(0)
+    M_0(e, t = !1) {
+        var i = this.YKp.get(e);
+        i && (0 <= i.Handle && this.S_0(i.Handle), this.YKp.delete(e), t) && this.OnTick(0)
     }
     AddPauseLock(e) {
-        this.w8p(e, 9, 0, !1, !0), this.L8p.set(e, this.R8p.get(e)?.Handle ?? -1)
+        this.JKp(e, 9, 0, !1, !0), this.zKp.set(e, this.YKp.get(e)?.Handle ?? -1)
     }
     RemovePauseLock(e) {
-        this.lzp(e), this.L8p.delete(e)
+        this.M_0(e), this.zKp.delete(e)
     }
     ImmunePauseLock() {
-        for (const t of this.L8p.keys()) {
-            var e = this.R8p.get(t);
-            e && 0 <= e.Handle && (this.hzp(e.Handle), e.Handle = -1, this.R8p.set(t, e), this.L8p.set(t, -1))
+        for (const t of this.zKp.keys()) {
+            var e = this.YKp.get(t);
+            e && 0 <= e.Handle && (this.S_0(e.Handle), e.Handle = -1, this.YKp.set(t, e), this.zKp.set(t, -1))
         }
     }
     ResumePauseLock() {
-        for (const e of this.L8p.keys()) this.w8p(e, 9, 0, !1, !0), this.L8p.set(e, this.R8p.get(e)?.Handle ?? -1)
+        for (const e of this.zKp.keys()) this.JKp(e, 9, 0, !1, !0), this.zKp.set(e, this.YKp.get(e)?.Handle ?? -1)
     }
     HasPauseLock() {
-        return 0 < this.L8p.size
+        return 0 < this.zKp.size
     }
     AddNormalizeTimeScaleLock(e, t = !1) {
-        this.w8p(e, 10, 1, t), this.NormalizeTimeScaleLocks.set(e, this.R8p.get(e)?.Handle ?? -1)
+        this.JKp(e, 10, 1, t), this.NormalizeTimeScaleLocks.set(e, this.YKp.get(e)?.Handle ?? -1)
     }
     RemoveNormalizeTimeScaleLock(e, t = !1) {
-        this.lzp(e, t), this.NormalizeTimeScaleLocks.delete(e)
+        this.M_0(e, t), this.NormalizeTimeScaleLocks.delete(e)
     }
     AddForceTimeScale(e, t, i = !1, s = 11) {
-        this.w8p(t, s, e, i)
+        this.JKp(t, s, e, i)
     }
     RemoveForceTimeScale(e, t = !1) {
-        this.lzp(e, t)
+        this.M_0(e, t)
     }
     GetTopForeverTimeScale(e) {
         e = this.GetTopForeverTimeScaleConfig(e);
@@ -217,5 +217,5 @@ let PawnTimeScaleComponent = PawnTimeScaleComponent_1 = class PawnTimeScaleCompo
 `)), e
     }
 };
-PawnTimeScaleComponent = PawnTimeScaleComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(135)], PawnTimeScaleComponent), exports.PawnTimeScaleComponent = PawnTimeScaleComponent;
+PawnTimeScaleComponent = PawnTimeScaleComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(136)], PawnTimeScaleComponent), exports.PawnTimeScaleComponent = PawnTimeScaleComponent;
 //# sourceMappingURL=PawnTimeScaleComponent.js.map

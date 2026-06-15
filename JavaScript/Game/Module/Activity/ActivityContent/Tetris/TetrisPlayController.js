@@ -19,16 +19,16 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     TetrisUtils_1 = require("./TetrisUtils");
 class TetrisPlayController {
     constructor() {
-        this.meC = new TetrisPlayData_1.TetrisBoardData, this.feC = new TetrisPlayData_1.TetrisScoreData, this.geC = new TetrisPlayData_1.TetrisGemData, this.CeC = [], this.HandShapes = [], this.CurrentLevelConfig = void 0, this.IsGameOver = !1, this.CurrentRoundIndex = 0, this.hFg = 0, this.CurrentDifficulty = 0, this.ApC = 0, this.DpC = void 0, this.hkC = 0, this.Qhp = "", this.lkC = 0, this._kC = "", this.ukC = "", this.pQu = 0, this.KbC = !1, this.xrp = !1, this.OnDataUpdate = void 0, this.OnCombo = void 0, this.OnRefillHandShapes = void 0, this.OnPlaceAnimation = void 0, this.OnRemoveAnimation = void 0, this.OnCleanAnimation = void 0, this.OnLoseBoardAnimation = void 0
+        this.meC = new TetrisPlayData_1.TetrisBoardData, this.feC = new TetrisPlayData_1.TetrisScoreData, this.geC = new TetrisPlayData_1.TetrisGemData, this.CeC = [], this.HandShapes = [], this.CurrentLevelConfig = void 0, this.IsGameOver = !1, this.CurrentRoundIndex = 0, this.hFg = 0, this.CurrentDifficulty = 0, this.ApC = 0, this.DpC = void 0, this.hkC = 0, this.Jlp = "", this.lkC = 0, this._kC = "", this.ukC = "", this.pQu = 0, this.KbC = !1, this.krp = !1, this.OnDataUpdate = void 0, this.OnCombo = void 0, this.OnRefillHandShapes = void 0, this.OnPlaceAnimation = void 0, this.OnRemoveAnimation = void 0, this.OnCleanAnimation = void 0, this.OnLoseBoardAnimation = void 0
     }
     InitLevel(t) {
-        this.hkC = Date.now(), this.Xhp(), this.lkC = 0, this._kC = "", this.ukC = "", this.pQu = 1, this.CurrentRoundIndex = 1, this.gAf(t), this.CVc(t), this.peC(), this.SendStartLogData()
+        this.hkC = Date.now(), this.Zlp(), this.lkC = 0, this._kC = "", this.ukC = "", this.pQu = 1, this.CurrentRoundIndex = 1, this.gAf(t), this.CVc(t), this.peC(), this.SendStartLogData()
     }
     SetUseDialogWinOnly(t) {
-        this.xrp = t
+        this.krp = t
     }
     ResetLevel(t) {
-        this.hkC = Date.now(), this.Xhp(), this.lkC = 0, this._kC = "", this.ukC = "", this.pQu = 1, this.CurrentRoundIndex = 1, this.meC.Reset(), this.feC.Reset(), this.geC.Reset(), this.HandShapes = [], this.IsGameOver = !1, this.ApC = 0, this.DpC = void 0, this.CVc(t), this.SendStartLogData()
+        this.hkC = Date.now(), this.Zlp(), this.lkC = 0, this._kC = "", this.ukC = "", this.pQu = 1, this.CurrentRoundIndex = 1, this.meC.Reset(), this.feC.Reset(), this.geC.Reset(), this.HandShapes = [], this.IsGameOver = !1, this.ApC = 0, this.DpC = void 0, this.CVc(t), this.SendStartLogData()
     }
     ClearCallBack() {
         this.OnDataUpdate = void 0, this.OnRefillHandShapes = void 0, this.OnPlaceAnimation = void 0, this.OnRemoveAnimation = void 0, this.OnCleanAnimation = void 0, this.OnLoseBoardAnimation = void 0, this.OnCombo = void 0
@@ -63,7 +63,7 @@ class TetrisPlayController {
         var i = this.CheckAndClear(),
             e = this.IsBoardEmpty(),
             r = this.Calculate(i.Lines, e, this.CurrentRoundIndex);
-        0 !== r && this.Brp();
+        0 !== r && this.qrp();
         const s = new Map;
         if (0 < i.CollectedGems.length && i.CollectedGems.forEach(t => {
                 this.geC.AddGem(t, 1);
@@ -137,7 +137,7 @@ class TetrisPlayController {
         })
     }
     SeC() {
-        if (this.CurrentLevelConfig && !this.xrp) {
+        if (this.CurrentLevelConfig && !this.krp) {
             var t, i, e = this.GetGameMode();
             if (1 === e) return this.GetCurrentScore() >= this.GetCurrentTarget().get(0);
             if (2 === e) {
@@ -212,7 +212,7 @@ class TetrisPlayController {
     }
     DoTakeBack() {
         var t;
-        this.DpC && (this.ApC++, t = this.GetCurrentScore(), this.meC.RestoreFromSnapshot(this.DpC.BoardCells), this.HandShapes = this.OpC(this.DpC.HandShapes), this.feC.RestoreFromSnapshot(this.DpC.ScoreSnapshot), this.geC.RestoreFromSnapshot(this.DpC.GemSnapshot), this.CurrentRoundIndex = this.DpC.CurrentRoundIndex, this.pQu = this.DpC.CurrentStageIndex ?? this.pQu, this.lkC = this.DpC.PlaceCount, this.IsGameOver = !1, t !== this.GetCurrentScore() && this.Brp(), this.NotifyUi(!1, !0))
+        this.DpC && (this.ApC++, t = this.GetCurrentScore(), this.meC.RestoreFromSnapshot(this.DpC.BoardCells), this.HandShapes = this.OpC(this.DpC.HandShapes), this.feC.RestoreFromSnapshot(this.DpC.ScoreSnapshot), this.geC.RestoreFromSnapshot(this.DpC.GemSnapshot), this.CurrentRoundIndex = this.DpC.CurrentRoundIndex, this.pQu = this.DpC.CurrentStageIndex ?? this.pQu, this.lkC = this.DpC.PlaceCount, this.IsGameOver = !1, t !== this.GetCurrentScore() && this.qrp(), this.NotifyUi(!1, !0))
     }
     OpC(t) {
         return t.map(t => {
@@ -395,7 +395,7 @@ class TetrisPlayController {
     GetCurrentScore() {
         return this.feC.GetScore()
     }
-    Brp() {
+    qrp() {
         var t = this.CurrentLevelConfig?.Id;
         t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTetrisScoreChanged, t, this.GetCurrentScore())
     }
@@ -534,12 +534,12 @@ class TetrisPlayController {
     mkC() {
         return this.hkC <= 0 ? 0 : Math.round((Date.now() - this.hkC) / 1e3)
     }
-    Xhp() {
+    Zlp() {
         var t = ModelManager_1.ModelManager.PlayerInfoModel?.GetId() ?? 0;
-        this.Qhp = t + "_" + Date.now()
+        this.Jlp = t + "_" + Date.now()
     }
-    Yhp() {
-        return this.Qhp.length <= 0 && this.Xhp(), this.Qhp
+    e1p() {
+        return this.Jlp.length <= 0 && this.Zlp(), this.Jlp
     }
     ckC(t) {
         return t.filter(t => void 0 !== t).map(t => t.ConfigId).join(",")
@@ -555,12 +555,12 @@ class TetrisPlayController {
     SendStartLogData() {
         var t, i = new LogReportDefine_1.TetrisStartLogEvent,
             e = this.CurrentLevelConfig;
-        e && (t = e.Id, i.i_activity_id = ActivityTetrisController_1.ActivityTetrisController.ActivityId, i.i_inst_id = t, i.i_type = e.Mode, i.i_first_pass = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData()?.CheckChallengeComplete(t) ? 1 : 0, i.s_trace_id = this.Yhp()), LogReportController_1.LogReportController.LogReport(i)
+        e && (t = e.Id, i.i_activity_id = ActivityTetrisController_1.ActivityTetrisController.ActivityId, i.i_inst_id = t, i.i_type = e.Mode, i.i_first_pass = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData()?.CheckChallengeComplete(t) ? 1 : 0, i.s_trace_id = this.e1p()), LogReportController_1.LogReportController.LogReport(i)
     }
     SendResultLogData(t) {
         var i, e, r = new LogReportDefine_1.TetrisResultLogEvent,
             s = this.CurrentLevelConfig;
-        s && (i = s.Id, e = this.dkC(), r.i_activity_id = ActivityTetrisController_1.ActivityTetrisController.ActivityId, r.i_inst_id = i, r.i_type = s.Mode, r.i_first_pass = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData()?.CheckChallengeComplete(i) ? 1 : 0, r.s_trace_id = this.Yhp(), r.i_if_back = 0 < this.ApC ? 1 : 0, r.i_inst_diff = this.CurrentDifficulty, r.i_result = t, r.i_display_mode = 2 === this.GetGameMode() ? 2 : 1, r.i_get_score = this.feC.GetScore(), r.i_combo_max = this.feC.GetMaxComboCount(), r.o_reward_items_new = this.gkC(), r.i_round = this.pQu, r.i_count = this.lkC, r.i_cost_time = this.mkC(), r.i_first_tab = this._kC, r.i_second_tab = this.ukC, r.o_line_end1 = e[0] ?? "", r.o_line_end2 = e[1] ?? "", r.o_line_end3 = e[2] ?? "", r.o_line_end4 = e[3] ?? "", r.o_line_end5 = e[4] ?? "", r.o_line_end6 = e[5] ?? ""), LogReportController_1.LogReportController.LogReport(r)
+        s && (i = s.Id, e = this.dkC(), r.i_activity_id = ActivityTetrisController_1.ActivityTetrisController.ActivityId, r.i_inst_id = i, r.i_type = s.Mode, r.i_first_pass = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData()?.CheckChallengeComplete(i) ? 1 : 0, r.s_trace_id = this.e1p(), r.i_if_back = 0 < this.ApC ? 1 : 0, r.i_inst_diff = this.CurrentDifficulty, r.i_result = t, r.i_display_mode = 2 === this.GetGameMode() ? 2 : 1, r.i_get_score = this.feC.GetScore(), r.i_combo_max = this.feC.GetMaxComboCount(), r.o_reward_items_new = this.gkC(), r.i_round = this.pQu, r.i_count = this.lkC, r.i_cost_time = this.mkC(), r.i_first_tab = this._kC, r.i_second_tab = this.ukC, r.o_line_end1 = e[0] ?? "", r.o_line_end2 = e[1] ?? "", r.o_line_end3 = e[2] ?? "", r.o_line_end4 = e[3] ?? "", r.o_line_end5 = e[4] ?? "", r.o_line_end6 = e[5] ?? ""), LogReportController_1.LogReportController.LogReport(r)
     }
     fkC(t, i) {
         t.o_line_start1 = i[0] ?? "", t.o_line_start2 = i[1] ?? "", t.o_line_start3 = i[2] ?? "", t.o_line_start4 = i[3] ?? "", t.o_line_start5 = i[4] ?? "", t.o_line_start6 = i[5] ?? "", t.o_line_start7 = i[6] ?? "", t.o_line_start8 = i[7] ?? "", t.o_line_end1 = i[0] ?? "", t.o_line_end2 = i[1] ?? "", t.o_line_end3 = i[2] ?? "", t.o_line_end4 = i[3] ?? "", t.o_line_end5 = i[4] ?? "", t.o_line_end6 = i[5] ?? "", t.o_line_end7 = i[6] ?? "", t.o_line_end8 = i[7] ?? ""
@@ -568,7 +568,7 @@ class TetrisPlayController {
     SendRoundLogData() {
         var t, i = new LogReportDefine_1.TetrisRoundLogEvent,
             e = this.CurrentLevelConfig;
-        e && (e = e.Id, t = this.dkC(), i.i_activity_id = ActivityTetrisController_1.ActivityTetrisController.ActivityId, i.i_inst_id = e, i.i_type = this.GetGameMode(), i.i_first_pass = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData()?.CheckChallengeComplete(e) ? 1 : 0, i.s_trace_id = this.Yhp(), i.i_if_back = 0 < this.ApC ? 1 : 0, i.i_inst_diff = this.CurrentDifficulty, i.i_round = this.pQu, i.i_result = 0, i.i_display_mode = 2 === this.GetGameMode() ? 2 : 1, i.i_get_score = this.feC.GetScore(), i.if_con_combo = 0 < this.feC.GetComboCount() ? 1 : 0, i.i_combo_max = this.feC.GetComboCount(), i.o_reward_items_new = this.gkC(), i.i_first_tab = this.ukC, i.i_count = this.lkC, i.i_cost_time = this.mkC(), this.fkC(i, t)), LogReportController_1.LogReportController.LogReport(i)
+        e && (e = e.Id, t = this.dkC(), i.i_activity_id = ActivityTetrisController_1.ActivityTetrisController.ActivityId, i.i_inst_id = e, i.i_type = this.GetGameMode(), i.i_first_pass = ActivityTetrisController_1.ActivityTetrisController.GetTetrisData()?.CheckChallengeComplete(e) ? 1 : 0, i.s_trace_id = this.e1p(), i.i_if_back = 0 < this.ApC ? 1 : 0, i.i_inst_diff = this.CurrentDifficulty, i.i_round = this.pQu, i.i_result = 0, i.i_display_mode = 2 === this.GetGameMode() ? 2 : 1, i.i_get_score = this.feC.GetScore(), i.if_con_combo = 0 < this.feC.GetComboCount() ? 1 : 0, i.i_combo_max = this.feC.GetComboCount(), i.o_reward_items_new = this.gkC(), i.i_first_tab = this.ukC, i.i_count = this.lkC, i.i_cost_time = this.mkC(), this.fkC(i, t)), LogReportController_1.LogReportController.LogReport(i)
     }
 }
 exports.TetrisPlayController = TetrisPlayController;

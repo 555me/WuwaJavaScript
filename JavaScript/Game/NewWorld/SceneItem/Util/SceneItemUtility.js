@@ -39,49 +39,49 @@ class SceneItemUtility {
     static HandleSceneItemStateActionByServerNotify(r, n, o) {
         ControllerHolder_1.ControllerHolder.LevelGeneralController.LevelEventLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 7, "执行EntityStateChangeAction，等待创建Entity", ["CreatureDataId", n], ["PlayerId", r.W5n], ["SessionId", r.w5n], ["StartIndex", r.K5n], ["EndIndex", r.mvs]), WaitEntityTask_1.WaitEntityTask.Create("SceneItemUtility.HandleSceneItemStateActionByServerNotify", n, e => {
             var t;
-            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(146)) && t.BehaviorMap && (t = t.BehaviorMap.get(o)) && (ControllerHolder_1.ControllerHolder.LevelGeneralController.LevelEventLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 7, "执行EntityStateChangeAction，Entity创建完毕", ["CreatureDataId", n], ["PlayerId", r.W5n], ["SessionId", r.w5n], ["StartIndex", r.K5n], ["EndIndex", r.mvs]), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, LevelGeneralContextDefine_1.EntityContext.Create(e.Id), r.W5n, r.w5n, r.K5n, r.mvs, r.sS_))
+            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(147)) && t.BehaviorMap && (t = t.BehaviorMap.get(o)) && (ControllerHolder_1.ControllerHolder.LevelGeneralController.LevelEventLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 7, "执行EntityStateChangeAction，Entity创建完毕", ["CreatureDataId", n], ["PlayerId", r.W5n], ["SessionId", r.w5n], ["StartIndex", r.K5n], ["EndIndex", r.mvs]), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, LevelGeneralContextDefine_1.EntityContext.Create(e.Id), r.W5n, r.w5n, r.K5n, r.mvs, r.sS_))
         }, LevelGeneralNetworks_1.WAIT_ENTITY_ERROR_TIME, !0, !0)
     }
     static HandleExploreInteractActionByServerNotify(r, n) {
         WaitEntityTask_1.WaitEntityTask.Create("SceneItemUtility.HandleExploreInteractActionByServerNotify", n, e => {
             var t;
-            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(163)) && (t = t.InteractActions) && (e = LevelGeneralContextDefine_1.EntityContext.Create(e.Id), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, e, r.W5n, r.w5n, r.K5n, r.mvs, r.sS_))
+            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(164)) && (t = t.InteractActions) && (e = LevelGeneralContextDefine_1.EntityContext.Create(e.Id), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, e, r.W5n, r.w5n, r.K5n, r.mvs, r.sS_))
         }, LevelGeneralNetworks_1.WAIT_ENTITY_ERROR_TIME, !0, !0)
     }
     static HandleSceneItemDestructibleActionByServerNotify(r, n) {
         WaitEntityTask_1.WaitEntityTask.Create("SceneItemUtility.HandleSceneItemDestructibleActionByServerNotify", n, e => {
             var t;
-            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(114)) && (t = t.DeadActions) && (e = LevelGeneralContextDefine_1.EntityContext.Create(e.Id), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, e, r.W5n, r.w5n, r.K5n, r.mvs, r.sS_))
+            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(115)) && (t = t.DeadActions) && (e = LevelGeneralContextDefine_1.EntityContext.Create(e.Id), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, e, r.W5n, r.w5n, r.K5n, r.mvs, r.sS_))
         }, LevelGeneralNetworks_1.WAIT_ENTITY_ERROR_TIME, !0, !0)
     }
     static HandleTimeTrackControlActionByServerNotify(r, n, o) {
         WaitEntityTask_1.WaitEntityTask.Create("SceneItemUtility.HandleTimeTrackControlActionByServerNotify", n, e => {
             var t;
-            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(147)) && (t = t.GetTargetActions(o)) && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, LevelGeneralContextDefine_1.EntityContext.Create(e.Id), r.W5n, r.w5n, r.K5n, r.mvs, r.sS_)
+            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(148)) && (t = t.GetTargetActions(o)) && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, LevelGeneralContextDefine_1.EntityContext.Create(e.Id), r.W5n, r.w5n, r.K5n, r.mvs, r.sS_)
         }, LevelGeneralNetworks_1.WAIT_ENTITY_ERROR_TIME, !0, !0)
     }
     static HandleLifeCycleStageActionByServerNotify(r, n, o) {
         WaitEntityTask_1.WaitEntityTask.Create("SceneItemUtility.HandleLifeCycleStageActionByServerNotify", n, e => {
             var t;
-            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(146)) && (t = t.GetLifeCycleStageActions(o)) && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, LevelGeneralContextDefine_1.EntityContext.Create(e.Id), r.W5n, r.w5n, r.K5n, r.mvs, r.sS_)
+            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(147)) && (t = t.GetLifeCycleStageActions(o)) && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, LevelGeneralContextDefine_1.EntityContext.Create(e.Id), r.W5n, r.w5n, r.K5n, r.mvs, r.sS_)
         }, LevelGeneralNetworks_1.WAIT_ENTITY_ERROR_TIME, !0, !0)
     }
     static HandleTrampleActivateActionByServerNotify(r, n, o) {
         WaitEntityTask_1.WaitEntityTask.Create("SceneItemUtility.HandleTrampleActivateActionByServerNotify", n, e => {
             var t;
-            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(165)) && (t = o ? t.ActivateActions : t.DeactivateActions) && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, LevelGeneralContextDefine_1.EntityContext.Create(e.Id), r.W5n, r.w5n, r.K5n, r.mvs, r.sS_)
+            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(166)) && (t = o ? t.ActivateActions : t.DeactivateActions) && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, LevelGeneralContextDefine_1.EntityContext.Create(e.Id), r.W5n, r.w5n, r.K5n, r.mvs, r.sS_)
         }, LevelGeneralNetworks_1.WAIT_ENTITY_ERROR_TIME, !0, !0)
     }
     static HandleBeamReceiveActionByServerNotify(r, n, o) {
         WaitEntityTask_1.WaitEntityTask.Create("SceneItemUtility.HandleBeamReceiveActionByServerNotify", n, e => {
             var t;
-            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(228)) && (t = t.GetBeamReceiveActions(o)) && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, LevelGeneralContextDefine_1.EntityContext.Create(e.Id), r.W5n, r.w5n, r.K5n, r.mvs, r.sS_)
+            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(229)) && (t = t.GetBeamReceiveActions(o)) && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, LevelGeneralContextDefine_1.EntityContext.Create(e.Id), r.W5n, r.w5n, r.K5n, r.mvs, r.sS_)
         }, LevelGeneralNetworks_1.WAIT_ENTITY_ERROR_TIME, !0, !0)
     }
     static HandleSceneItemStateChangeConditionActionByServerNotify(r, n, o, i) {
         WaitEntityTask_1.WaitEntityTask.Create("SceneItemUtility.HandleSceneItemStateChangeConditionActionByServerNotify", n, e => {
             var t;
-            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(146)) && (t = t.StateConfig?.StateChangeBehaviors) && (t = t[o].ConditionAction) && (t = t[i].Action, ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, LevelGeneralContextDefine_1.EntityContext.Create(e.Id), r.W5n, r.w5n, r.K5n, r.mvs, r.sS_))
+            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(147)) && (t = t.StateConfig?.StateChangeBehaviors) && (t = t[o].ConditionAction) && (t = t[i].Action, ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, LevelGeneralContextDefine_1.EntityContext.Create(e.Id), r.W5n, r.w5n, r.K5n, r.mvs, r.sS_))
         }, LevelGeneralNetworks_1.WAIT_ENTITY_ERROR_TIME, !0, !0)
     }
     static HandleHookLockPointActionByServerNotify(n, e, o) {
@@ -111,7 +111,7 @@ class SceneItemUtility {
     static HandleExploreSkillCustomActionByServerNotify(r, n) {
         WaitEntityTask_1.WaitEntityTask.Create("SceneItemUtility.HandleExploreSkillCustomActionByServerNotify", n, e => {
             var t;
-            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(163)) && (t = t.InteractActions) && (e = LevelGeneralContextDefine_1.EntityContext.Create(e.Id), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, e, r.W5n, r.w5n, r.K5n, r.mvs, r.sS_))
+            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(164)) && (t = t.InteractActions) && (e = LevelGeneralContextDefine_1.EntityContext.Create(e.Id), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, e, r.W5n, r.w5n, r.K5n, r.mvs, r.sS_))
         }, LevelGeneralNetworks_1.WAIT_ENTITY_ERROR_TIME, !0, !0)
     }
     static HandleTemplateSpawnerActionByServerNotify(a, e) {
@@ -146,19 +146,19 @@ class SceneItemUtility {
     static HandleFlowerPollutionActionByServerNotify(r, n, o) {
         WaitEntityTask_1.WaitEntityTask.Create("SceneItemUtility.HandleFlowerPollutionActionByServerNotify", n, e => {
             var t;
-            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(354)) && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(o === Protocol_1.Aki.Protocol.sap.Proto_EnterAction ? t.OnEnterPollutionRangeActions : t.OnLeavePollutionRangeActions, LevelGeneralContextDefine_1.EntityContext.Create(e.Id), r.W5n, r.w5n, r.K5n, r.mvs, r.sS_)
+            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(358)) && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(o === Protocol_1.Aki.Protocol.sap.Proto_EnterAction ? t.OnEnterPollutionRangeActions : t.OnLeavePollutionRangeActions, LevelGeneralContextDefine_1.EntityContext.Create(e.Id), r.W5n, r.w5n, r.K5n, r.mvs, r.sS_)
         }, LevelGeneralNetworks_1.WAIT_ENTITY_ERROR_TIME, !0, !0)
     }
     static HandleTargetGearHitPartByServerNotify(r, n, o) {
         WaitEntityTask_1.WaitEntityTask.Create("SceneItemUtility.HandleTargetGearHitPartByServerNotify", n, e => {
             var t;
-            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(153)) && (t = t.GetHitPartActions(o)) && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, LevelGeneralContextDefine_1.EntityContext.Create(e.Id), r.W5n, r.w5n, r.K5n, r.mvs, r.sS_)
+            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(154)) && (t = t.GetHitPartActions(o)) && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, LevelGeneralContextDefine_1.EntityContext.Create(e.Id), r.W5n, r.w5n, r.K5n, r.mvs, r.sS_)
         }, LevelGeneralNetworks_1.WAIT_ENTITY_ERROR_TIME, !0, !0)
     }
     static HandleEntityQuickHackSkillActionByServerNotify(r, n, o, i) {
         WaitEntityTask_1.WaitEntityTask.Create("SceneItemUtility.HandleEntityQuickHackSkillActionByServerNotify", n, e => {
             var t;
-            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(366)) && (t = t.GetQuickHackActions(o, i)) && (e = LevelGeneralContextDefine_1.EntityContext.Create(e.Id), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, e, r.W5n, r.w5n, r.K5n, r.mvs, r.sS_))
+            e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(n)) && (t = e.Entity.GetComponent(370)) && (t = t.GetQuickHackActions(o, i)) && (e = LevelGeneralContextDefine_1.EntityContext.Create(e.Id), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t, e, r.W5n, r.w5n, r.K5n, r.mvs, r.sS_))
         }, LevelGeneralNetworks_1.WAIT_ENTITY_ERROR_TIME, !0, !0)
     }
 }

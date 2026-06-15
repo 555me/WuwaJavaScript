@@ -17,7 +17,7 @@ const UE = require("ue"),
     MotorcycleDiyDefine_1 = require("../../MotorcycleDiyDefine");
 class MotorcycleDiyEditFrameTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.OnTabCameraClick = () => {}, this.OnSelectItemClick = () => {}, this.GetLocalPresetData = () => {}, this.OnEditPresetChanged = () => {}, this.kyf = void 0, this.VEg = [], this.ebl = void 0, this.mwp = void 0, this.qyf = () => {
+        super(...arguments), this.OnTabCameraClick = () => {}, this.OnSelectItemClick = () => {}, this.GetLocalPresetData = () => {}, this.OnEditPresetChanged = () => {}, this.kyf = void 0, this.VEg = [], this.ebl = void 0, this.MDp = void 0, this.qyf = () => {
             var e = new MotorcycleDiyEditFrameItem_1.MotorcycleDiyEditFrameItem;
             return e.OnClickToggleBack = this.HEg, e
         }, this.jEg = (e, t) => {
@@ -53,10 +53,10 @@ class MotorcycleDiyEditFrameTabView extends UiTabViewBase_1.UiTabViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.mwp = new MotorcycleDiyEditPresetPanel_1.MotorcycleDiyEditPresetPanel, await this.mwp.CreateThenShowByActorAsync(this.GetItem(13).GetOwner())
+        this.MDp = new MotorcycleDiyEditPresetPanel_1.MotorcycleDiyEditPresetPanel, await this.MDp.CreateThenShowByActorAsync(this.GetItem(13).GetOwner())
     }
     OnStart() {
-        this.kyf = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(2).GetOwner(), this.qyf, !0), this.GetButton(3).RootUIComp.SetUIActive(!1), this.GetItem(12).SetUIActive(!0), this.mwp.SetUiActive(!1)
+        this.kyf = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(2).GetOwner(), this.qyf, !0), this.GetButton(3).RootUIComp.SetUIActive(!1), this.GetItem(12).SetUIActive(!0), this.MDp.SetUiActive(!1)
     }
     OnBeforeShow() {
         this.kfo(!0), this.OnTabCameraClick?.(0)

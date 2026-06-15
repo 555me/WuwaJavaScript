@@ -89,13 +89,13 @@ class ComposeController extends UiControllerBase_1.UiControllerBase {
         else {
             const _ = await Net_1.Net.CallAsync(20420, Protocol_1.Aki.Protocol.gmm.create(t));
             if (_.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs) {
-                const i = [];
+                const l = [];
                 Object.keys(_.bMs).forEach(e => {
-                    i.push({
+                    l.push({
                         L8n: Number(e),
                         UVn: _.bMs[e]
                     })
-                }), ComposeController.zfm(i, o)
+                }), ComposeController.zfm(l, o)
             } else ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(_.Cvs, 29114), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ComposeFail)
         }
     }
@@ -122,7 +122,7 @@ class ComposeController extends UiControllerBase_1.UiControllerBase {
             o = (r.s5n = o, r.Q6n = t, r.m9n = e, r.AVn = ModelManager_1.ModelManager.ComposeModel.CurrentInteractCreatureDataLongId, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 49, "10275_请求合成道具"), await Net_1.Net.CallAsync(23848, Protocol_1.Aki.Protocol.rCs.create(r)));
         if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 49, "10275_请求合成道具返回"), o.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs) {
             let e = void 0;
-            (e = (e = (e = e || ModelManager_1.ModelManager.ComposeModel.GetStructureDataById(o.s5n)) || ModelManager_1.ModelManager.ComposeModel.GetReagentProductionDataById(o.s5n)) || ModelManager_1.ModelManager.ComposeModel.GetPurificationDataById(o.s5n)) && (e.LastRoleId = o.Q6n);
+            (e = (e = (e = (e = e || ModelManager_1.ModelManager.ComposeModel.GetStructureDataById(o.s5n)) || ModelManager_1.ModelManager.ComposeModel.GetReagentProductionDataById(o.s5n)) || ModelManager_1.ModelManager.ComposeModel.GetPurificationDataById(o.s5n)) || ModelManager_1.ModelManager.ComposeModel.GetCollectDataById(o.s5n)) && (e.LastRoleId = o.Q6n);
             t = o.MPs;
             0 !== o.EPs.length && t.push(...o.EPs), ComposeController.zfm(t)
         } else ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Cvs, 21127), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ComposeFail)
@@ -141,16 +141,16 @@ class ComposeController extends UiControllerBase_1.UiControllerBase {
             ToProgress: r,
             MaxProgress: s.Completeness
         }, _ = [a]), t.LastExp = r;
-        const i = [];
+        const l = [];
         for (const m of e) {
-            var l = m.L8n,
+            var i = m.L8n,
                 C = m.UVn,
-                l = new RewardItemData_1.RewardItemData(l, C);
-            i.push(l)
+                i = new RewardItemData_1.RewardItemData(i, C);
+            l.push(i)
         }
         o ? o() : ComposeController.PlayCompositeWorkingDisplay(() => {
-            ComposeController.ZIi(SUCCESS_AUDIO_ID), ComposeController.PlayCompositeLoopDisplay(), ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2004, !0, i, _)
-        }) || ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2004, !0, i, _), ModelManager_1.ModelManager.ComposeModel.UpdateComposeItemList(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ComposeSuccess)
+            ComposeController.ZIi(SUCCESS_AUDIO_ID), ComposeController.PlayCompositeLoopDisplay(), ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2004, !0, l, _)
+        }) || ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2004, !0, l, _), ModelManager_1.ModelManager.ComposeModel.UpdateComposeItemList(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ComposeSuccess)
     }
     static async SendExchangeItemRequest(e, o, t, r) {
         var n, a, s = new Protocol_1.Aki.Protocol.Np_,
@@ -169,12 +169,12 @@ class ComposeController extends UiControllerBase_1.UiControllerBase {
                 uGm: s,
                 tpc: a
             },
-            i = new Protocol_1.Aki.Protocol.d7p,
-            _ = (i.g7p = [_], Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 5, "请求批量置换"), await Net_1.Net.CallAsync(29807, Protocol_1.Aki.Protocol.d7p.create(i)));
+            l = new Protocol_1.Aki.Protocol.qQp,
+            _ = (l.OQp = [_], Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 5, "请求批量置换"), await Net_1.Net.CallAsync(29807, Protocol_1.Aki.Protocol.qQp.create(l)));
         if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 5, "请求批量置换返回"), _.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs) {
             let e = 0;
-            for (var [, l] of t) e += l / ComposeDefine_1.EXCHANGE_COUNT;
-            i = [], t = new RewardItemData_1.RewardItemData(o, e), t = (i.push(t), r ? r() : ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2004, !0, i, void 0), {
+            for (var [, i] of t) e += i / ComposeDefine_1.EXCHANGE_COUNT;
+            l = [], t = new RewardItemData_1.RewardItemData(o, e), t = (l.push(t), r ? r() : ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2004, !0, l, void 0), {
                 L8n: o,
                 UVn: e
             });
@@ -233,6 +233,9 @@ class ComposeController extends UiControllerBase_1.UiControllerBase {
     static CheckCanPurification(e) {
         return ModelManager_1.ModelManager.ComposeModel.CheckCanPurification(e)
     }
+    static CheckCanCollect(e) {
+        return ModelManager_1.ModelManager.ComposeModel.CheckCanCollect(e)
+    }
     static CheckCanExchange(e) {
         return ModelManager_1.ModelManager.ComposeModel.CheckCanExchange(e)
     }
@@ -272,7 +275,7 @@ class ComposeController extends UiControllerBase_1.UiControllerBase {
     }
     static async SendManufacture(e, o) {
         var t, r;
-        ModelManager_1.ModelManager.ComposeModel.CheckComposeMaterialEnough(e) ? (1 === ModelManager_1.ModelManager.ComposeModel.CurrentComposeListType && ModelManager_1.ModelManager.ComposeModel.CleanAddExp(), ModelManager_1.ModelManager.ComposeModel?.IsInPurificationList() ? (t = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(e).ItemId, r = [...ModelManager_1.ModelManager.ComposeModel.PurificationComposeMaterialList], ModelManager_1.ModelManager.ComposeModel.PurificationComposeMaterialList = void 0, await ComposeController.SendSynthesisItemRequestNew(t, o, r)) : await ComposeController.SendSynthesisItemRequest(e, ComposeController.GetCurrentRoleId(), o)) : ComposeController.PlayCompositeFailDisplay(() => {
+        ModelManager_1.ModelManager.ComposeModel.CheckComposeMaterialEnough(e) ? (1 === ModelManager_1.ModelManager.ComposeModel.CurrentComposeListType && ModelManager_1.ModelManager.ComposeModel.CleanAddExp(), ModelManager_1.ModelManager.ComposeModel?.IsInPurificationList() ? (t = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(e).ItemId, r = [...ModelManager_1.ModelManager.ComposeModel.GetCurrentComposeMaterialList()], ModelManager_1.ModelManager.ComposeModel.SetCurrentComposeMaterialList(void 0), await ComposeController.SendSynthesisItemRequestNew(t, o, r)) : await ComposeController.SendSynthesisItemRequest(e, ComposeController.GetCurrentRoleId(), o)) : ComposeController.PlayCompositeFailDisplay(() => {
             ComposeController.PlayCompositeLoopDisplay()
         })
     }
@@ -301,6 +304,8 @@ class ComposeController extends UiControllerBase_1.UiControllerBase {
                 return ModelManager_1.ModelManager.ComposeModel.GetStructureRoleId(e);
             case 3:
                 return ModelManager_1.ModelManager.ComposeModel.GetPurificationRoleId(e);
+            case 5:
+                return ModelManager_1.ModelManager.ComposeModel.GetCollectRoleId(e);
             default:
                 return 0
         }
@@ -366,7 +371,7 @@ class ComposeController extends UiControllerBase_1.UiControllerBase {
     static jqt() {
         if (this.YIi) {
             var e = EntitySystem_1.EntitySystem.Get(this.YIi);
-            if (e) return e.GetComponent(211)
+            if (e) return e.GetComponent(212)
         }
     }
 }(exports.ComposeController = ComposeController).iTi = void 0, ComposeController.tTi = void 0, ComposeController.oTi = void 0, ComposeController.rTi = void 0, ComposeController.YIi = void 0, ComposeController.Nqt = () => {

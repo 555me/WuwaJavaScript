@@ -64,7 +64,7 @@ class PhantomBattleController extends UiControllerBase_1.UiControllerBase {
         }
     }
     static SendPhantomPutOnRequest(e, t, r, n = -1, a = !1) {
-        if (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(220).HasTag(-1720844833)) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquipError);
+        if (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(221).HasTag(-1720844833)) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquipError);
         else if (PhantomUtil_1.PhantomUtil.IsInVisionSkill()) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquipError);
         else {
             var o = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem.GetConfigId,
@@ -90,7 +90,7 @@ class PhantomBattleController extends UiControllerBase_1.UiControllerBase {
         }
     }
     static SendPhantomAutoPutRequest(t, o, r) {
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 27, "10014_角色幻象一键装配请求!!!!"), ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(220).HasTag(-1720844833)) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling");
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 27, "10014_角色幻象一键装配请求!!!!"), ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(221).HasTag(-1720844833)) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling");
         else if (PhantomUtil_1.PhantomUtil.IsInVisionSkill()) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling");
         else {
             let e = !1;
@@ -112,7 +112,7 @@ class PhantomBattleController extends UiControllerBase_1.UiControllerBase {
         RoleController_1.RoleController.CheckCharacterInBattleTagAndShowTips() ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquipError) : ((o = new Protocol_1.Aki.Protocol.Pls).b9n = e, o.m9n = t, t = this.GetPhantomItemDataByUniqueId(e).GetPhantomSubProp(), (o = await Net_1.Net.CallAsync(28975, o)).Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 20979) : (PhantomBattleController.GetPhantomItemDataByUniqueId(o.xPs.b9n).SetData(o.xPs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionIdentify), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionIdentifyWithId, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVisionIdentifyDoAnimation, e, t)))
     }
     static PhantomSkinChangeRequest(t, o, r) {
-        if (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(220).HasTag(-1720844833)) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquipError);
+        if (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(221).HasTag(-1720844833)) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquipError);
         else if (PhantomUtil_1.PhantomUtil.IsInVisionSkill()) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("VisionSkilling"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomEquipError);
         else {
             let e = !1;

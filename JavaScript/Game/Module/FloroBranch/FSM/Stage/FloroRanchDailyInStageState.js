@@ -72,7 +72,7 @@ class FloroRanchDailyInStageState extends FloroRanchStateBase_1.FloroRanchStateB
                 e = new FloroRanchDayActionSettleTask_1.FloroRanchDayActionSettleTask(a.DSu);
                 break;
             case Protocol_1.Aki.Protocol.Mlu.mlu:
-                e = new FloroRanchRandomEventTask_1.FloroRanchRandomEventTask(a.DNp);
+                e = new FloroRanchRandomEventTask_1.FloroRanchRandomEventTask(a.o9p);
                 break;
             case Protocol_1.Aki.Protocol.Mlu.glu:
                 e = new FloroRanchGachaTask_1.FloroRanchGachaTask(a.glu);

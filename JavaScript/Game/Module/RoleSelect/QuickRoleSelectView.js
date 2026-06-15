@@ -21,7 +21,7 @@ const UE = require("ue"),
     TeamRoleGrid_1 = require("./TeamRoleGrid");
 class QuickRoleSelectViewData {
     constructor(i, e, t) {
-        this.UseWay = void 0, this.SelectedRoleList = void 0, this.RoleList = void 0, this.YellowTipText = "", this.IsNeedChangeBtnState = !1, this.CanUseSpecialTrialRole = !1, this.ShowDetailButton = !0, this.CanConfirm = void 0, this.OnConfirm = void 0, this.OnWaitLoadingConfirm = void 0, this.OnBack = void 0, this.OnHideFinish = void 0, this.OnRoleSelectFull = void 0, this.CanSelectRole = void 0, this.UseWay = i, this.SelectedRoleList = e, this.RoleList = t
+        this.UseWay = void 0, this.SelectedRoleList = void 0, this.RoleList = void 0, this.YellowTipText = "", this.IsNeedChangeBtnState = !1, this.CanUseSpecialTrialRole = !1, this.CanConfirm = void 0, this.OnConfirm = void 0, this.OnWaitLoadingConfirm = void 0, this.OnBack = void 0, this.OnHideFinish = void 0, this.OnRoleSelectFull = void 0, this.CanSelectRole = void 0, this.UseWay = i, this.SelectedRoleList = e, this.RoleList = t
     }
 }
 exports.QuickRoleSelectViewData = QuickRoleSelectViewData;
@@ -99,7 +99,7 @@ class QuickRoleSelectView extends UiViewBase_1.UiViewBase {
             for (const a of i) s.includes(a) || s.push(a);
             var i = 0 < s.length,
                 r = (this.GetItem(11).SetUIActive(!i), this.GetButton(3).RootUIComp.SetUIActive(i), "" !== this.Data.YellowTipText);
-            if (this.GetItem(16).SetUIActive(r && i), this.GetButton(12).RootUIComp.SetUIActive(this.Data.ShowDetailButton && !r && i), this.GetLoopScrollViewComponent(1).RootUIComp.SetUIActive(i), i) {
+            if (this.GetItem(16).SetUIActive(r && i), this.GetButton(12).RootUIComp.SetUIActive(!r && i), this.GetLoopScrollViewComponent(1).RootUIComp.SetUIActive(i), i) {
                 this.RoleScrollView.RefreshByData(s);
                 for (const l of t.values()) {
                     var o = this.RoleList.indexOf(l),
@@ -152,7 +152,7 @@ class QuickRoleSelectView extends UiViewBase_1.UiViewBase {
         this.Data = this.OpenParam, this.RoleScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1), this.GetItem(10).GetOwner(), this.cHe), this.LoadingSequencePlayer = new UiSequencePlayer_1.UiSequencePlayer(this.GetItem(13)), this.GetText(15)?.SetUIActive(-1 !== ModelManager_1.ModelManager.MowingTowerModel.CurrentOptionArea);
         var i = ModelManager_1.ModelManager.MowingTowerModel.AddLevel[0],
             i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), "MowTower_LevelTips", i, i), "" !== this.Data.YellowTipText);
-        this.GetButton(12).RootUIComp.SetUIActive(this.Data.ShowDetailButton && !i), this.GetItem(16)?.SetUIActive(i), this.GetText(17)?.SetText(this.Data.YellowTipText), this.RefreshRoleList()
+        this.GetButton(12).RootUIComp.SetUIActive(!i), this.GetItem(16)?.SetUIActive(i), this.GetText(17)?.SetText(this.Data.YellowTipText), this.RefreshRoleList()
     }
     RefreshRoleList() {
         this.RoleList = this.Data?.RoleList;

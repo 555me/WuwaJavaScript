@@ -77,7 +77,7 @@ class RhythmShipSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         RedDotController_1.RedDotController.UnBindGivenUi("RhythmShipTask", this.GetItem(10)), RedDotController_1.RedDotController.UnBindGivenUi("RhythmShipTimeLimitTask", this.GetItem(9))
     }
     OnRefreshView() {
-        this.GetText(8).SetText(ModelManager_1.ModelManager.RhythmShipModel.GetTaskProgressString(Protocol_1.Aki.Protocol._eC.Proto_Resident)), this.GetText(7).SetText(ModelManager_1.ModelManager.RhythmShipModel.GetTaskProgressString(Protocol_1.Aki.Protocol._eC.en0)), this.NDn(), this.Cxl()
+        this.GetText(8).SetText(ModelManager_1.ModelManager.RhythmShipModel.GetTaskProgressString(Protocol_1.Aki.Protocol._eC.Proto_Resident)), this.GetText(7).SetText(ModelManager_1.ModelManager.RhythmShipModel.GetTaskProgressString(Protocol_1.Aki.Protocol._eC.zx0)), this.NDn(), this.Cxl()
     }
     mGe() {
         var i = this.ActivityBaseData.GetTitle();

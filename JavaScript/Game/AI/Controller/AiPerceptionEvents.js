@@ -194,7 +194,7 @@ class AiPerceptionEvents {
     }
     OnSenseSceneItem(t) {
         var i;
-        this.dre && !this.gre.has(t.Entity.Id) && (i = t.Entity.GetComponent(114))?.Valid && i.IsDestroyed && (this.gre.add(t.Entity.Id), this.dre.Callback.Broadcast(t.Owner, !0))
+        this.dre && !this.gre.has(t.Entity.Id) && (i = t.Entity.GetComponent(115))?.Valid && i.IsDestroyed && (this.gre.add(t.Entity.Id), this.dre.Callback.Broadcast(t.Owner, !0))
     }
     Mre(t, i, s) {
         CombatLog_1.CombatLog.Info("Ai", this.Bte.CharActorComp.Entity, t, ["addIds", i], ["removeIds:", s])

@@ -6,8 +6,8 @@ const UE = require("ue"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 class RoguelikeActivityNormalInstButton extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Ee0 = void 0, this.Ie0 = () => {
-            this.Ee0?.()
+        super(...arguments), this.Ef0 = void 0, this.If0 = () => {
+            this.Ef0?.()
         }
     }
     OnRegisterComponent() {
@@ -17,11 +17,11 @@ class RoguelikeActivityNormalInstButton extends UiPanelBase_1.UiPanelBase {
             [2, UE.UIItem],
             [3, UE.UIItem]
         ], this.BtnBindInfo = [
-            [0, this.Ie0]
+            [0, this.If0]
         ]
     }
     SetButtonCallback(t) {
-        this.Ee0 = t
+        this.Ef0 = t
     }
     SetProcessingState(t) {
         this.GetItem(3).SetUIActive(t)

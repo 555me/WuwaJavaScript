@@ -14,7 +14,7 @@ const UE = require("ue"),
     RoleGiftUtil_1 = require("../RoleGiftUtil");
 class RoleGiftView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.RoleGiftData = void 0, this.t4f = void 0, this.mWt = void 0, this.BZa = void 0, this.t$p = void 0, this.VLp = () => {
+        super(...arguments), this.RoleGiftData = void 0, this.t4f = void 0, this.mWt = void 0, this.BZa = void 0, this.nJp = void 0, this.JAp = () => {
             var i, t = this.RoleGiftData;
             t ? (i = t.GetRoleTrialId()) ? (RoleGiftUtil_1.RoleGiftUtil.Debug("OnBtnCheckDetailClick", ["reason", "open_preview"], ["roleTrialId", i]), RoleController_1.RoleController.OpenRoleMainView(1, 0, [i])) : RoleGiftUtil_1.RoleGiftUtil.Debug("OnBtnCheckDetailClick", ["reason", "no_role_trial_id"], ["activityId", t.Id], ["roleId", t.GetRoleId()]) : RoleGiftUtil_1.RoleGiftUtil.Debug("OnBtnCheckDetailClick", ["reason", "no_gift_data"], ["activityId", this.ActivityBaseData?.Id])
         }, this.Hmf = () => {
@@ -40,14 +40,14 @@ class RoleGiftView extends ActivitySubViewBase_1.ActivitySubViewBase {
             this.t4f = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.t4f.SetData(this.ActivityBaseData), this.t4f.SetClickFunc(this.Hmf), this.mWt = new RoleDescribeComponent_1.RoleDescribeComponent;
             var i = this.mWt.CreateByActorAsync(this.GetItem(1).GetOwner()),
                 t = (this.BZa = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, this.BZa.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())),
-                e = (this.t$p = new ButtonItem_1.ButtonItem, this.t$p.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()));
+                e = (this.nJp = new ButtonItem_1.ButtonItem, this.nJp.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()));
             await Promise.all([this.t4f.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), i, t, e]);
             const o = this.ActivityBaseData;
             this.BZa.ButtonCallBack = () => {
                 ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityConditionView(o.Id)
             }, this.mWt?.SetUiActive(!0), this.mWt?.SetLookBtnActive(!0), this.mWt && (this.mWt.OnClickLookCallback = () => {
-                this.VLp()
-            }), this.t4f?.SetRewardComponentVisible(!1), this.t$p?.SetFunction(this.Hmf)
+                this.JAp()
+            }), this.t4f?.SetRewardComponentVisible(!1), this.nJp?.SetFunction(this.Hmf)
         }
     }
     OnStart() {
@@ -58,7 +58,7 @@ class RoleGiftView extends ActivitySubViewBase_1.ActivitySubViewBase {
     }
     bl() {
         var i, t = this.RoleGiftData;
-        t && (i = t.IsUnLock(), this.GetItem(3).SetUIActive(!i), i = i && !t.GetRewardHadGet(), this.t$p?.SetUiActive(i), this.t$p?.SetEnableClick(i), this.t$p?.SetRedDotVisible(i), this.t4f?.GetFunctional()?.SetUiActive(!1), this.t4f?.GetFunctional()?.SetFunctionRedDotVisible(i), this.GetItem(4).SetUIActive(t.GetRewardHadGet()), 0 < (i = t.GetRoleId())) && this.mWt?.Update(i)
+        t && (i = t.IsUnLock(), this.GetItem(3).SetUIActive(!i), i = i && !t.GetRewardHadGet(), this.nJp?.SetUiActive(i), this.nJp?.SetEnableClick(i), this.nJp?.SetRedDotVisible(i), this.t4f?.GetFunctional()?.SetUiActive(!1), this.t4f?.GetFunctional()?.SetFunctionRedDotVisible(i), this.GetItem(4).SetUIActive(t.GetRewardHadGet()), 0 < (i = t.GetRoleId())) && this.mWt?.Update(i)
     }
 }
 exports.RoleGiftView = RoleGiftView;

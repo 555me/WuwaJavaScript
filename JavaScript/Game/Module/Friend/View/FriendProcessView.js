@@ -21,7 +21,7 @@ const UE = require("ue"),
     FriendController_1 = require("../FriendController");
 class FriendProcessView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.H8t = void 0, this.j8t = void 0, this.W8t = void 0, this.K8t = void 0, this.Q8t = void 0, this.X8t = void 0, this.$8t = void 0, this.Y8t = void 0, this.g8t = void 0, this.gLt = void 0, this.Nr0 = () => {
+        super(...arguments), this.H8t = void 0, this.j8t = void 0, this.W8t = void 0, this.K8t = void 0, this.Q8t = void 0, this.X8t = void 0, this.$8t = void 0, this.Y8t = void 0, this.g8t = void 0, this.gLt = void 0, this.PA0 = () => {
             var e = ModelManager_1.ModelManager.FriendModel.GetSelectedPlayerOrItemInstance();
             e && ControllerHolder_1.ControllerHolder.KuroSdkController.OpenProfileCard(e.GetSdkUserId())
         }, this.J8t = (e, i, t) => {
@@ -67,7 +67,7 @@ class FriendProcessView extends UiViewBase_1.UiViewBase {
             [19, UE.UIText]
         ], this.BtnBindInfo = [
             [6, this.Z8t],
-            [18, this.Nr0]
+            [18, this.PA0]
         ]
     }
     OnAddEventListener() {

@@ -40,7 +40,7 @@ class UiConfig {
                         } s.push(InputMappingsDefine_1.actionMappings.Ui返回)
                 } else Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 37, "[UiConfig.SkipAnim] 配置错误,跳过动画功能前提为IsShortKeysExitView=True");
             a = UiLayerType_1.ELayerType[t.Type];
-            n = new UiViewInfo_1.UiViewInfo(r, a, o.Ctor, e, i, t.ObstructUi, t.AudioEvent, t.OpenAudioEvent, t.LoopAudioEvent, t.CloseAudioEvent, t.KeepLoopEvent, t.TimeDilation, t.ShowCursorType, t.CanOpenViewByShortcutKey, t.IsShortKeysExitView, o.SourceType, t.LoadAsync, t.NeedGC, t.IsFullScreen, UiLayerType_1.NORMAL_CONTAINER_TYPE & a ? ConfigManager_1.ConfigManager.UiViewConfig.GetUiNormalConfig(r).SortIndex : -1, t.CommonPopBg, t.CommonPopBgKey, t.ScenePath, t.IsPermanent, s, t.FunctionCondition, t.ScenePointTag), UiConfig.Jcr.set(r, n)
+            n = new UiViewInfo_1.UiViewInfo(r, a, o.Ctor, e, i, t.ObstructUi, t.AudioEvent, t.OpenAudioEvent, t.LoopAudioEvent, t.CloseAudioEvent, t.KeepLoopEvent, t.TimeDilation, t.ShowCursorType, t.CanOpenViewByShortcutKey, t.IsShortKeysExitView, o.SourceType, t.LoadAsync, t.NeedGC, t.IsFullScreen, UiLayerType_1.NORMAL_CONTAINER_TYPE & a ? ConfigManager_1.ConfigManager.UiViewConfig.GetUiNormalConfig(r).SortIndex : -1, t.CommonPopBg, t.CommonPopBgKey, t.ScenePath, t.ExtraScenePath, t.IsPermanent, s, t.FunctionCondition, t.ScenePointTag), UiConfig.Jcr.set(r, n)
         }
         return n
     }
@@ -57,7 +57,7 @@ class UiConfig {
     }
     static GetCsViewProxyInfo() {
         var e = this.Jcr.get("CsViewProxy");
-        return e || (e = UiViewStorage_1.UiViewStorage.GetUiTsInfo("CsViewProxy"), e = new UiViewInfo_1.UiViewInfo("CsViewProxy", UiLayerType_1.ELayerType.Normal, e.Ctor, "", "", [], "", "", "", "", !1, 1, 0, !1, !1, void 0, !1, !1, !1, -1, 0, "", "", !1, [], 0), this.Jcr.set("CsViewProxy", e), e)
+        return e || (e = UiViewStorage_1.UiViewStorage.GetUiTsInfo("CsViewProxy"), e = new UiViewInfo_1.UiViewInfo("CsViewProxy", UiLayerType_1.ELayerType.Normal, e.Ctor, "", "", [], "", "", "", "", !1, 1, 0, !1, !1, void 0, !1, !1, !1, -1, 0, "", "", [], !1, [], 0), this.Jcr.set("CsViewProxy", e), e)
     }
     static GetMemoryTag(e) {
         var i = ConfigManager_1.ConfigManager.UiViewConfig.GetUiShowConfig(e);

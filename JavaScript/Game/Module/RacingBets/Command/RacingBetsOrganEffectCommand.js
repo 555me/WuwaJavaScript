@@ -22,7 +22,7 @@ class RacingBetsOrganEffectCommand extends RacingBetsCommandBase_1.RacingBetsCom
         var e, a = new CustomPromise_1.CustomPromise,
             r = (UiManager_1.UiManager.OpenView("RacingBetsTerrainTip", [this.jHC.cqC, this.jHC.Kz_, a]), ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData().Id),
             n = ConfigManager_1.ConfigManager.RacingBetsConfig.GetPointTotal(r),
-            n = ((this.jHC.PUp - 1) % n + n) % n + 1,
+            n = ((this.jHC.zkp - 1) % n + n) % n + 1,
             r = ConfigManager_1.ConfigManager.RacingBetsConfig.GetPointIdBySortId(r, n),
             n = ConfigManager_1.ConfigManager.RacingBetsConfig.GetOrganConfig(this.jHC.cqC);
         r && n && n.ActiveSceneEffectPath && (e = (r = ModelManager_1.ModelManager.ChessModel.GetChessboardPoint(r)).GetPointLocation(), r = r.GetPointRotator(!0), r = new UE.TransformDouble(r.ToUeRotator(), e.ToUeVector(), Vector_1.Vector.OneVectorDouble), 0 !== (e = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, r, n.ActiveSceneEffectPath, "[RacingBetsOrganEffectCommand]", void 0, 3))) && ModelManager_1.ModelManager.RacingBetsModel.AddDungeonEffectHandle(e), await a.Promise

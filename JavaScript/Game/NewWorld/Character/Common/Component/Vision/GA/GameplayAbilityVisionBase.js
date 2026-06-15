@@ -55,19 +55,19 @@ class GameplayAbilityVisionBase {
         return this.Entity.GetComponent(3)
     }
     get AttributeComponent() {
-        return this.Entity.GetComponent(185)
+        return this.Entity.GetComponent(186)
     }
     get GameplayTagComponent() {
-        return this.Entity.GetComponent(220)
+        return this.Entity.GetComponent(221)
     }
     get SkillComponent() {
         return this.Entity.GetComponent(45)
     }
     get BuffComponent() {
-        return this.Entity.GetComponent(187)
+        return this.Entity.GetComponent(188)
     }
     get MoveComponent() {
-        return this.Entity.GetComponent(191)
+        return this.Entity.GetComponent(192)
     }
     get AudioComponent() {
         return this.Entity.GetComponent(56)

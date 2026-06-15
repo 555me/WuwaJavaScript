@@ -30,7 +30,7 @@ let SceneItemAiRacingMoveComponent = class SceneItemAiRacingMoveComponent extend
         super(...arguments), this.dK_ = void 0, this.zie = void 0, this.Hnr = void 0, this.mK_ = !1, this.Rne = void 0, this.Gce = void 0, this.fK_ = void 0, this.gK_ = void 0, this.CK_ = void 0, this.pK_ = void 0
     }
     OnStart() {
-        return this.Gce = this.Entity.GetComponent(141), !0
+        return this.Gce = this.Entity.GetComponent(142), !0
     }
     OnActivate() {
         this.ToggleTick(this.mK_, "OnActivate时检查EnableAiRace并开关Tick")
@@ -170,5 +170,5 @@ let SceneItemAiRacingMoveComponent = class SceneItemAiRacingMoveComponent extend
 ` : t
     }
 };
-SceneItemAiRacingMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(315)], SceneItemAiRacingMoveComponent), exports.SceneItemAiRacingMoveComponent = SceneItemAiRacingMoveComponent;
+SceneItemAiRacingMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(317)], SceneItemAiRacingMoveComponent), exports.SceneItemAiRacingMoveComponent = SceneItemAiRacingMoveComponent;
 //# sourceMappingURL=SceneItemAiRacingMoveComponent.js.map

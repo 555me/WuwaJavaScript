@@ -24,10 +24,10 @@ const UE = require("ue"),
     RoleSkinOrnamentItem_1 = require("./RoleSkinOrnamentItem");
 class RoleOrnamentTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.L9m = void 0, this.yil = void 0, this.AZs = void 0, this.LFC = void 0, this.bFC = void 0, this.ZAt = void 0, this.ukp = !1, this.wFC = () => {
+        super(...arguments), this.L9m = void 0, this.yil = void 0, this.AZs = void 0, this.LFC = void 0, this.bFC = void 0, this.ZAt = void 0, this.hFp = !1, this.wFC = () => {
             var e = new RoleSkinOrnamentItem_1.RoleSkinOrnamentItem;
             return e.SetClickOrnamentCallback(this.PFC), e.SetGetPreviewSkinIdFunc(this.AFC), e.SetGetPreviewOrnamentIdFunc(this.DFC), e
-        }, this.UFC = () => new RoleOrnamentObtainItem_1.RoleOrnamentObtainItem, this.nLp = () => {
+        }, this.UFC = () => new RoleOrnamentObtainItem_1.RoleOrnamentObtainItem, this.YPp = () => {
             this.GetItem(0).SetUIActive(!1)
         }, this.P4g = e => {
             0 === e && this.IsShowOrShowing && (this.oTl(), this.m4C())
@@ -72,12 +72,12 @@ class RoleOrnamentTabView extends UiTabViewBase_1.UiTabViewBase {
     async OnBeforeStartAsync() {
         this.L9m = this.ExtraParams, this.L9m.Bind(this.P4g), this.yil = new RoleOrnamentViewModel_1.RoleOrnamentViewModel, this.yil.Init(this.L9m.ViewData), this.yil.Bind(this.fTu), this.bFC = new RoleOrnamentHintItem, await this.bFC.CreateByActorAsync(this.GetItem(9).GetOwner()), this.ZAt = new ButtonItem_1.ButtonItem, await this.ZAt.CreateByActorAsync(this.GetItem(3).GetOwner()), this.ZAt.SetFunction(this.sOt), this.AZs = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), this.wFC, this.GetItem(10).GetOwner()), this.LFC = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(4), this.UFC, this.GetItem(5).GetOwner());
         var e = this.GetExtendToggle(2);
-        e.RootUIComp.SetUIActive(!0), e.SetToggleState(1), this.GetDraggable(8).RootUIComp.SetUIActive(!1), this.UiViewSequence.AddSequenceFinishEvent("UiOut", this.nLp)
+        e.RootUIComp.SetUIActive(!0), e.SetToggleState(1), this.GetDraggable(8).RootUIComp.SetUIActive(!1), this.UiViewSequence.AddSequenceFinishEvent("UiOut", this.YPp)
     }
     OnBeforeShow() {
         var e = this.L9m.GetModelState(),
-            e = (2 !== e && 3 !== e || (this.ukp = !0), this.L9m.ViewData);
-        e.SkipOrnamentCameraBlend && (this.ukp = !0, e.SkipOrnamentCameraBlend = !1), this.L9m.SetModelState(0), RoleController_1.RoleController.PlayRoleMontage(3, !1), this.FFC(), this.NFC(), this.kFC()
+            e = (2 !== e && 3 !== e || (this.hFp = !0), this.L9m.ViewData);
+        e.SkipOrnamentCameraBlend && (this.hFp = !0, e.SkipOrnamentCameraBlend = !1), this.L9m.SetModelState(0), RoleController_1.RoleController.PlayRoleMontage(3, !1), this.FFC(), this.NFC(), this.kFC()
     }
     OnBeforeHide() {
         this.L9m.EndCameraInput()
@@ -179,8 +179,8 @@ class RoleOrnamentTabView extends UiTabViewBase_1.UiTabViewBase {
         var i = this.yil.GetSelectedOrnamentId(),
             s = this.yil.GetSelectedSkinId(),
             n = this.eep(),
-            r = this.ukp,
-            e = (this.ukp && (this.ukp = !1), n ? "1001" : this.$FC(i, e)),
+            r = this.hFp,
+            e = (this.hFp && (this.hFp = !1), n ? "1001" : this.$FC(i, e)),
             i = this.WFC(i, s, n),
             s = UiCameraHandleData_1.UiCameraHandleData.NewByHandleName(i);
         s.ViewName = i, UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandle(s, !r, !r, e, !1, () => {

@@ -11,8 +11,10 @@ const UE = require("ue"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     ColorUtils_1 = require("../../../Utils/ColorUtils"),
     CombatLog_1 = require("../../../Utils/CombatLog"),
+    BulletPatternComponent_1 = require("../../Character/Common/Component/Skill/BulletPatternComponent"),
     BulletConstant_1 = require("../BulletConstant"),
     BulletCollisionUtil_1 = require("../BulletStaticMethod/BulletCollisionUtil"),
+    BulletKuroFastCollisionInfo_1 = require("../Model/BulletKuroFastCollisionInfo"),
     BulletActionBase_1 = require("./BulletActionBase");
 class BulletActionInitCollision extends BulletActionBase_1.BulletActionBase {
     constructor() {
@@ -102,9 +104,9 @@ class BulletActionInitCollision extends BulletActionBase_1.BulletActionBase {
             s = GlobalData_1.GlobalData.IsPlayInEditor && BulletConstant_1.BulletConstant.CollisionCompVisibleInEditor,
             l = i.GetComponentByClass(UE.KuroRegionDetectComponent.StaticClass()),
             e = l ?? i.AddComponentByClass(UE.KuroRegionDetectComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, s),
-            h = (this.CollisionInfo.RegionDetectComponent = e, i.GetComponentByClass(t)),
-            t = h ?? i.AddComponentByClass(t, !1, MathUtils_1.MathUtils.DefaultTransform, s);
-        this.CollisionInfo.RegionComponent = t, e.RegionMap.Set(BulletConstant_1.BulletConstant.RegionKey, t), s && (l || (e.CreationMethod = 3, i.FinishAddComponent(e, !1, MathUtils_1.MathUtils.DefaultTransform)), h || (t.CreationMethod = 3, i.FinishAddComponent(t, !1, MathUtils_1.MathUtils.DefaultTransform)))
+            o = (this.CollisionInfo.RegionDetectComponent = e, i.GetComponentByClass(t)),
+            t = o ?? i.AddComponentByClass(t, !1, MathUtils_1.MathUtils.DefaultTransform, s);
+        this.CollisionInfo.RegionComponent = t, e.RegionMap.Set(BulletConstant_1.BulletConstant.RegionKey, t), s && (l || (e.CreationMethod = 3, i.FinishAddComponent(e, !1, MathUtils_1.MathUtils.DefaultTransform)), o || (t.CreationMethod = 3, i.FinishAddComponent(t, !1, MathUtils_1.MathUtils.DefaultTransform)))
     }
     F5o() {
         var t = this.BulletInfo.BulletDataMain,
@@ -122,7 +124,18 @@ class BulletActionInitCollision extends BulletActionBase_1.BulletActionBase {
             var s = this.CollisionInfo.NeedHitObstacles,
                 l = this.BulletInfo.BulletDataMain.Base.IsOversizeForTrace;
             let t = !1;
-            (t = !this.CollisionInfo.HasObstaclesCollision && s ? !l : !l && this.BulletInfo.ActorComponent.NeedDetach && !this.BulletInfo.ActorComponent.NeedDetachForBaseMovement) && i.SetCollisionProfileName(BulletConstant_1.BulletConstant.ProfileNameOnlyBullet), this.BulletInfo.Actor.SetActorEnableCollision(!0)
+            (t = !this.CollisionInfo.HasObstaclesCollision && s ? !l : !l && this.BulletInfo.ActorComponent.NeedDetach && !this.BulletInfo.ActorComponent.NeedDetachForBaseMovement) && i.SetCollisionProfileName(BulletConstant_1.BulletConstant.ProfileNameOnlyBullet), this.BulletInfo.Actor.SetActorEnableCollision(!0), this.u70()
+        }
+    }
+    u70() {
+        var i = BulletPatternComponent_1.BulletPatternComponent.GetKuroFastCollisionAlgorithm();
+        if (i) {
+            var s = this.BulletInfo.AttackerTagComponent;
+            if (s) {
+                let t = !1;
+                var l = this.BulletInfo.BulletDataMain.Logic.Type;
+                2 === l ? t = s.HasTag(-1774581951) : 0 === l && (t = s.HasTag(-1067736824)), t && ((l = new BulletKuroFastCollisionInfo_1.BulletKuroFastCollisionInfo).RegisterCollision(this.BulletInfo, i), this.BulletInfo.KuroFastCollisionInfo = l)
+            }
         }
     }
     SetCollisionIgnoreChannels(t) {

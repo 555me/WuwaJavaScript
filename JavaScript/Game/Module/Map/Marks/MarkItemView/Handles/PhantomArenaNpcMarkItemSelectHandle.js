@@ -11,10 +11,10 @@ class PhantomArenaNpcMarkItemSelectHandle extends MarkItemSelectHandle_1.MarkIte
         super(...arguments), this.n9f = void 0, this.s9f = void 0
     }
     async LoadComponentAsync() {
-        return ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkTypeVisible(2, 45) ? (void 0 === this.s9f && (this.s9f = new PhantomArenaNpcMarkSelectComponent_1.PhantomArenaNpcMarkSelectComponent, await this.s9f?.CreateByPoolResourceIdAsync("UiItem_SoundRemnantArenaNpc_Select", this.Context.MarkRootItem)), this.ComponentInternal = this.s9f) : (void 0 === this.n9f && (this.n9f = new MarkSelectComponent_1.MarkSelectComponent, await this.n9f.CreateByPoolResourceIdAsync("UiItem_MarkChoose_Prefab", this.Context.MarkComponentContainer)), this.ComponentInternal = this.n9f), this.ComponentInternal
+        return ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkType(2, 45) ? (void 0 === this.s9f && (this.s9f = new PhantomArenaNpcMarkSelectComponent_1.PhantomArenaNpcMarkSelectComponent, await this.s9f?.CreateByPoolResourceIdAsync("UiItem_SoundRemnantArenaNpc_Select", this.Context.MarkRootItem)), this.ComponentInternal = this.s9f) : (void 0 === this.n9f && (this.n9f = new MarkSelectComponent_1.MarkSelectComponent, await this.n9f.CreateByPoolResourceIdAsync("UiItem_MarkChoose_Prefab", this.Context.MarkComponentContainer)), this.ComponentInternal = this.n9f), this.ComponentInternal
     }
     GetOrCreateComponent() {
-        return ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkTypeVisible(2, 45) ? (void 0 === this.s9f && this.LoadComponentAsync().then(() => {
+        return ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkType(2, 45) ? (void 0 === this.s9f && this.LoadComponentAsync().then(() => {
             this.ApplyModified()
         }), this.ComponentInternal = this.s9f) : (void 0 === this.n9f && this.LoadComponentAsync().then(() => {
             this.ApplyModified()

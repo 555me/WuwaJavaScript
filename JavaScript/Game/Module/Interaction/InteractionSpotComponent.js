@@ -37,11 +37,11 @@ const cpp_1 = require("cpp"),
     InteractionSpotView_1 = require("./View/InteractionSpotView");
 let InteractionSpotComponent = InteractionSpotComponent_1 = class InteractionSpotComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Hte = void 0, this.xJr = void 0, this.BJr = void 0, this.Eqi = void 0, this.n8 = "", this.SpotView = void 0, this.Lqi = void 0, this.zq1 = void 0, this.Jq1 = void 0, this.Zq1 = void 0, this.Lz = Vector_1.Vector.Create(), this.FNl = void 0, this.Kr = !1, this.e21 = !0, this.yB = void 0, this.qt0 = !1, this.Gt0 = !1, this.t21 = t => {
+        super(...arguments), this.Hte = void 0, this.xJr = void 0, this.BJr = void 0, this.Eqi = void 0, this.n8 = "", this.SpotView = void 0, this.Lqi = void 0, this.zq1 = void 0, this.Jq1 = void 0, this.Zq1 = void 0, this.Lz = Vector_1.Vector.Create(), this.FNl = void 0, this.Kr = !1, this.e21 = !0, this.yB = void 0, this.iE0 = !1, this.Rv0 = !1, this.Lv0 = !1, this.t21 = t => {
             t = ModelManager_1.ModelManager.InteractionModel?.GetInteractEntityByIndex(t);
-            this.qt0 = t === this.Entity.Id, this.SpotView?.SetIsSelect(this.qt0)
+            this.Rv0 = t === this.Entity.Id, this.SpotView?.SetIsSelect(this.Rv0)
         }, this.i21 = t => {
-            this.Gt0 = t, this.SpotView?.SetIsInEntityInteractRange(this.Gt0)
+            this.Lv0 = t, this.SpotView?.SetIsInEntityInteractRange(this.Lv0)
         }, this.DestroyShowSpotEvent = () => {
             this.Jq1 && (EnvironmentalPerceptionController_1.EnvironmentalPerceptionController.DestroyPlayerPerceptionEvent(this.Jq1), this.Jq1 = void 0)
         }, this.OnSceneItemStateChange = (t, e) => {
@@ -60,7 +60,7 @@ let InteractionSpotComponent = InteractionSpotComponent_1 = class InteractionSpo
         }
     }
     OnStart() {
-        this.Hte = this.Entity.GetComponent(1), this.xJr = this.Entity.GetComponent(130), this.BJr = this.Entity.GetComponent(212);
+        this.Hte = this.Entity.GetComponent(1), this.xJr = this.Entity.GetComponent(131), this.BJr = this.Entity.GetComponent(213);
         var t, e, i = this.Hte?.CreatureData?.GetPbEntityInitData();
         return !!i && ((e = (i = (0, IComponent_1.getComponent)(i.ComponentsData, "InteractComponent"))?.PointIconConfig?.MaxShowDistance) && (t = this.Entity.GameBudgetManagedToken, this.Jq1 = EnvironmentalPerceptionController_1.EnvironmentalPerceptionController.CreatePlayerPerceptionEvent(), this.Jq1.Init(e, t, () => {
             this.s21()
@@ -79,6 +79,9 @@ let InteractionSpotComponent = InteractionSpotComponent_1 = class InteractionSpo
     }
     DZs() {
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSelectHintChange, this.t21) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSelectHintChange, this.t21), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnInEntityInteractRangeChange, this.i21) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnInEntityInteractRangeChange, this.i21), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnAddDynamicOption, this.r21) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnAddDynamicOption, this.r21), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnRemoveDynamicOption, this.r21) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnRemoveDynamicOption, this.r21), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.TrackMark, this.o21) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrackMark, this.o21), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.UnTrackMark, this.n21) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnTrackMark, this.n21), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.OnSceneItemStateChange) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.OnSceneItemStateChange)
+    }
+    SetSuppressLongPressProgress(t) {
+        this.iE0 = t, this.SpotView?.SetSuppressLongPressProgress(t)
     }
     s21() {
         var t = this.Hte?.CreatureData?.GetPbDataId();
@@ -101,10 +104,10 @@ let InteractionSpotComponent = InteractionSpotComponent_1 = class InteractionSpo
     async u21() {
         var t = this.Hte?.CreatureData?.GetPbDataId(),
             e = (this.n8 = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiItem_InteractionSpot"), UiLayer_1.UiLayer.GetBattleViewUnit(1));
-        return this.Eqi = await UiActorPool_1.UiActorPool.GetAsync(this.n8, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] CreateSpotIcon: After GetAsync, ", ["pbDataId", t], ["hasUiPoolActor", !!this.Eqi], ["isDestroy", this.Kr]), this.Kr ? (UiActorPool_1.UiActorPool.RecycleAsync(this.Eqi, this.n8), !1) : (this.Eqi.Actor.SetActorHiddenInGame(!1), this.SpotView = new InteractionSpotView_1.InteractionSpotView, this.SpotView?.SetOwnerEntity(this.Entity), this.SpotView?.SetOwnerActor(this.Hte?.Owner), UiModel_1.UiModel.AddNpcIconViewUnit(this.SpotView), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] CreateSpotIcon: Before CreateByActorAsync, ", ["pbDataId", t], ["isDestroy", this.Kr]), await this.SpotView.CreateByActorAsync(this.Eqi.Actor), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] CreateSpotIcon: After CreateByActorAsync, ", ["pbDataId", t], ["isDestroy", this.Kr], ["hasSpotView", !!this.SpotView]), !this.Kr && (this.Ot0(), this._j1(), this.f21(), this.r21(!0), !0))
+        return this.Eqi = await UiActorPool_1.UiActorPool.GetAsync(this.n8, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] CreateSpotIcon: After GetAsync, ", ["pbDataId", t], ["hasUiPoolActor", !!this.Eqi], ["isDestroy", this.Kr]), this.Kr ? (UiActorPool_1.UiActorPool.RecycleAsync(this.Eqi, this.n8), !1) : (this.Eqi.Actor.SetActorHiddenInGame(!1), this.SpotView = new InteractionSpotView_1.InteractionSpotView, this.SpotView?.SetOwnerEntity(this.Entity), this.SpotView?.SetOwnerActor(this.Hte?.Owner), UiModel_1.UiModel.AddNpcIconViewUnit(this.SpotView), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] CreateSpotIcon: Before CreateByActorAsync, ", ["pbDataId", t], ["isDestroy", this.Kr]), await this.SpotView.CreateByActorAsync(this.Eqi.Actor), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] CreateSpotIcon: After CreateByActorAsync, ", ["pbDataId", t], ["isDestroy", this.Kr], ["hasSpotView", !!this.SpotView]), !this.Kr && (this.wv0(), this._j1(), this.f21(), this.r21(!0), !0))
     }
-    Ot0() {
-        this.SpotView && (this.SpotView.SetIsSelect(this.qt0), this.SpotView.SetIsInEntityInteractRange(this.Gt0))
+    wv0() {
+        this.SpotView && (this.SpotView.SetIsSelect(this.Rv0), this.SpotView.SetIsInEntityInteractRange(this.Lv0), this.SpotView.SetSuppressLongPressProgress(this.iE0))
     }
     Yfe() {
         const t = this.Hte?.CreatureData?.GetPbDataId();
@@ -130,7 +133,7 @@ let InteractionSpotComponent = InteractionSpotComponent_1 = class InteractionSpo
     Imu() {
         void 0 === InteractionSpotComponent_1.uoe && InteractionSpotComponent_1.k7r();
         var t = InteractionSpotComponent_1.uoe;
-        TraceElementCommon_1.TraceElementCommon.SetStartLocation(t, CameraController_1.CameraController.CameraLocation);
+        TraceElementCommon_1.TraceElementCommon.SetStartLocation(t, CameraController_1.CameraController.MainModel.CameraLocation);
         var e = this.Hte.ActorTransform.TransformPositionNoScale(this.e1c().ToUeVector()),
             e = (TraceElementCommon_1.TraceElementCommon.SetEndLocation(t, e), TraceElementCommon_1.TraceElementCommon.LineTrace(t, "InteractSpotLineTrace" + (this.Hte?.CreatureData.GetPbDataId() ?? 0)));
         this.SpotView?.SetIsObstruct(e)
@@ -168,5 +171,5 @@ let InteractionSpotComponent = InteractionSpotComponent_1 = class InteractionSpo
         return !!this.SpotView && this.e21
     }
 };
-InteractionSpotComponent.uoe = void 0, InteractionSpotComponent = InteractionSpotComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(328)], InteractionSpotComponent), exports.InteractionSpotComponent = InteractionSpotComponent;
+InteractionSpotComponent.uoe = void 0, InteractionSpotComponent = InteractionSpotComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(330)], InteractionSpotComponent), exports.InteractionSpotComponent = InteractionSpotComponent;
 //# sourceMappingURL=InteractionSpotComponent.js.map

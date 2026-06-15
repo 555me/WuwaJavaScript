@@ -8,7 +8,7 @@ const UE = require("ue"),
     SlidingBlocksUtil_1 = require("./SlidingBlocksUtil");
 class TetrisGridColumn {
     constructor(i, t) {
-        this.GameData = i, this.ColumnIndex = t, this.PLC = new Map, this.wgp = new Map
+        this.GameData = i, this.ColumnIndex = t, this.PLC = new Map, this.Qfp = new Map
     }
     Clear() {
         for (var [, i] of this.PLC) SlidingBlocksUtil_1.SlidingBlocksUtil.DestroyCube(i.CubeActor);
@@ -31,18 +31,18 @@ class TetrisGridColumn {
         return ++t
     }
     async TryFall(t) {
-        this.wgp.clear();
+        this.Qfp.clear();
         for (let i = this.GameData.GridSize.Y; 1 <= i; --i) {
             var r = i - .5,
                 l = this.PLC.get(r);
             if (l) {
                 let i = 0;
                 for (const s of t) l.Coord.Y < s && i++;
-                0 < i && this.wgp.set(l, i)
+                0 < i && this.Qfp.set(l, i)
             }
         }
         var i, o, e = [];
-        for ([i, o] of this.wgp) e.push(this.DLC(i, i.Coord.Y + o));
+        for ([i, o] of this.Qfp) e.push(this.DLC(i, i.Coord.Y + o));
         await Promise.all(e)
     }
     async DLC(i, t) {

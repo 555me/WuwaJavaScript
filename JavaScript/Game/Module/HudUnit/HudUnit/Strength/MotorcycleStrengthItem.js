@@ -133,7 +133,7 @@ class MotorcycleStrengthItem extends StrengthItemBase_1.StrengthItemBase {
         var t = !this.bld && (this.Rjt || this.Rhm && !this.uRl),
             i = !this.bld && this.Ruc.GetTargetVisible(),
             i = t || i;
-        this.TargetActive !== i && this.SetActive(i), this._5f && !t ? (this._5f = !1, this.StopTweenAnim(7), this.PlayTweenAnim(8)) : !this._5f && t && (this._5f = !0, this.StopTweenAnim(8), this.PlayTweenAnim(7)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "摩托车体力条显隐", ["visible", i], ["IsHideTag", this.bld], ["IsLock", this.Rjt], ["IsDriving", this.Rhm], ["IsFullState", this.uRl])
+        this.SetActive(i), this._5f && !t ? (this._5f = !1, this.StopTweenAnim(7), this.PlayTweenAnim(8)) : !this._5f && t && (this._5f = !0, this.StopTweenAnim(8), this.PlayTweenAnim(7)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 17, "摩托车体力条显隐", ["visible", i], ["IsHideTag", this.bld], ["IsLock", this.Rjt], ["IsDriving", this.Rhm], ["IsFullState", this.uRl])
     }
     wke() {
         this.GetItem(6)?.SetUIActive(this.Rjt)
@@ -150,7 +150,7 @@ class MotorcycleStrengthItem extends StrengthItemBase_1.StrengthItemBase {
     }
     g5f() {
         var t;
-        this.rtf = void 0, this.ClearMotorcycleTagTask(), (this.u5f || this.c5f) && (t = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData).IsDriving && (this.rtf = t.MotorcycleEntityHandle, this.rtf?.Valid ? (this.d5f = this.rtf.Entity.GetComponent(220), this.m5f = this.d5f?.HasTag(autoAcceleratorTagId) ?? !1, this.f5f = this.d5f?.HasTag(autoNitrogenTagId) ?? !1, this.ListenForMotorcycleTagAddOrRemove(this.d5f, autoAcceleratorTagId, this.C5f), this.ListenForMotorcycleTagAddOrRemove(this.d5f, autoNitrogenTagId, this.p5f)) : this.d5f = void 0)
+        this.rtf = void 0, this.ClearMotorcycleTagTask(), (this.u5f || this.c5f) && (t = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData).IsDriving && (this.rtf = t.MotorcycleEntityHandle, this.rtf?.Valid ? (this.d5f = this.rtf.Entity.GetComponent(221), this.m5f = this.d5f?.HasTag(autoAcceleratorTagId) ?? !1, this.f5f = this.d5f?.HasTag(autoNitrogenTagId) ?? !1, this.ListenForMotorcycleTagAddOrRemove(this.d5f, autoAcceleratorTagId, this.C5f), this.ListenForMotorcycleTagAddOrRemove(this.d5f, autoNitrogenTagId, this.p5f)) : this.d5f = void 0)
     }
     ListenForMotorcycleTagAddOrRemove(t, i, s) {
         t = t.ListenForTagAddOrRemove(i, s);
@@ -162,7 +162,7 @@ class MotorcycleStrengthItem extends StrengthItemBase_1.StrengthItemBase {
     }
     Buc(t = !1) {
         if (this.u5f || this.c5f) {
-            var i = this.rtf?.Entity?.GetComponent(267);
+            var i = this.rtf?.Entity?.GetComponent(268);
             if (i) {
                 if (this.c5f) {
                     if (this.f5f) return void this.kuc(4, 1, t);

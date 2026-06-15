@@ -18,7 +18,7 @@ class TsAnimNotifyWeaponHide extends TsAnimNotifyBase_1.default {
             e = e?.CharacterActorComponent?.Entity;
             if (!e?.Valid) return !1;
             if ("None" !== this.ActivateTag.TagName) {
-                var t = e.GetComponent(220);
+                var t = e.GetComponent(221);
                 if (t && !t.HasTag(this.ActivateTag.TagId)) return !1
             }
             e.GetComponent(88)?.HideWeapon(this.WeaponIndex, this.Hide, this.HideEffect, !1, this.UseHighPriority ? 1 : 0, "TsAnimNotifyWeaponHide")

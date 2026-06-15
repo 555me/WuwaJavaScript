@@ -86,19 +86,19 @@ class SequenceController extends ControllerWithAssistantBase_1.ControllerWithAss
             const e = new CustomPromise_1.CustomPromise,
                 r = new CustomPromise_1.CustomPromise,
                 o = new CustomPromise_1.CustomPromise;
-            this.bl0 = o, this.Qio.Load(t => {
-                t ? (this.zio.PreloadUi(r), this.Pl0(o), this.Kio.Load(t => {
+            this.m$0 = o, this.Qio.Load(t => {
+                t ? (this.zio.PreloadUi(r), this.g$0(o), this.Kio.Load(t => {
                     t ? this.$io.Load(t => {
                         t ? this.jio.IsWaitRenderData ? (this.Xio = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "检查手动流送：开始检查完成"), this.CheckSeqStreamingData()) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "检查手动流送：不检查完成"), this.CheckSeqStreamingData(), e.SetResult(!0)) : e.SetResult(!1)
                     }) : e.SetResult(!1)
                 })) : (ControllerHolder_1.ControllerHolder.FlowController.LogError("Sequence加载失败"), e.SetResult(!1), r.SetResult(!1), o.SetResult(!1))
             }), Promise.all([t, i, e.Promise, r.Promise, o.Promise]).then(t => {
                 t = t[0] && t[1] && t[2] && t[3] && t[4];
-                this.bl0 === o && (this.bl0 = void 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[剧情加载等待] Sequence加载-完成", ["result", t]), s(t)
+                this.m$0 === o && (this.m$0 = void 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[剧情加载等待] Sequence加载-完成", ["result", t]), s(t)
             })
         }
     }
-    static Pl0(s) {
+    static g$0(s) {
         var i = this.jio.SequenceData;
         if (i?.IsForceStreamSceneActor) {
             i = i.GeneratedData?.ActorRefs;
@@ -112,9 +112,9 @@ class SequenceController extends ControllerWithAssistantBase_1.ControllerWithAss
                     const r = () => {
                         e.OnCompleted.Remove(r), t && TimerSystem_1.TimerSystem.Has(t) && TimerSystem_1.TimerSystem.Remove(t), s.IsPending() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[剧情加载等待] 强制流送Actor-完成", ["loaded", e.GetLoadedCount()], ["requested", e.GetRequestedCount()]), s.SetResult(!0))
                     };
-                    e.OnCompleted.Add(r), 0 < this.Al0 && (t = TimerSystem_1.TimerSystem.Delay(() => {
-                        t = void 0, s.IsPending() && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[剧情加载等待] 强制流送Actor-超时", ["timeoutMs", this.Al0], ["loaded", e.GetLoadedCount()], ["requested", e.GetRequestedCount()]), s.SetResult(!0))
-                    }, this.Al0))
+                    e.OnCompleted.Add(r), 0 < this.f$0 && (t = TimerSystem_1.TimerSystem.Delay(() => {
+                        t = void 0, s.IsPending() && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[剧情加载等待] 强制流送Actor-超时", ["timeoutMs", this.f$0], ["loaded", e.GetLoadedCount()], ["requested", e.GetRequestedCount()]), s.SetResult(!0))
+                    }, this.f$0))
                 } else Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[剧情加载等待] 强制流送Actor跳过：非PartitionedWorld或子系统不可用"), s.SetResult(!0)
             } else s.SetResult(!0)
         } else s.SetResult(!0)
@@ -140,14 +140,14 @@ class SequenceController extends ControllerWithAssistantBase_1.ControllerWithAss
     }
     static ooo(t) {
         this.Jio.PreEachPlay(), this.Qio.PreEachPlay(), this.Kio.PreEachPlay(), this.Wio.PreEachPlay(), this.Yio.PreEachPlay(), this.Qio.Play(() => {
-            this.Wio.EachStop(), this.Qio.EachStop(), this.zio.EachStop(), this.Jio.EachStop(), this.Yio.EachStop(), this.jio.IsFinish() ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotSequenceEnd), t(!0)) : this.Gi0(t)
+            this.Wio.EachStop(), this.Qio.EachStop(), this.zio.EachStop(), this.Jio.EachStop(), this.Yio.EachStop(), this.jio.IsFinish() ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotSequenceEnd), t(!0)) : this.rT0(t)
         })
     }
-    static async Gi0(t) {
+    static async rT0(t) {
         var s = this.jio.NeedWaitSwitchSubLevelComplete;
-        this.jio.NeedWaitSwitchSubLevelComplete = !1, s && (s = this.jio.Config, await this.Oi0(), 3 !== this.jio.State || this.jio.Config !== s) || this.ooo(t)
+        this.jio.NeedWaitSwitchSubLevelComplete = !1, s && (s = this.jio.Config, await this.oT0(), 3 !== this.jio.State || this.jio.Config !== s) || this.ooo(t)
     }
-    static async Oi0() {
+    static async oT0() {
         if (ModelManager_1.ModelManager.SubLevelLoadingModel?.LoadSubLevelPromise) {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "Sequence间等待子关卡切换开始");
             const s = DEFAULT_WAIT_SUB_LEVEL_TIMEOUT_S;
@@ -172,7 +172,7 @@ class SequenceController extends ControllerWithAssistantBase_1.ControllerWithAss
     }
     static ioo() {
         if (!this.jio.IsEnding) {
-            this.bl0 && (this.bl0.SetResult(!1), this.bl0 = void 0), this.jio.ForceStreamHandle && (this.jio.ForceStreamHandle.Cancel(), this.jio.ForceStreamHandle = void 0), this.jio.State = 5, this.Wio.End(), this.Qio.End(), this.Kio.End(), this.zio.End(), this.$io.End(), this.Jio.End(), this.Yio.End();
+            this.m$0 && (this.m$0.SetResult(!1), this.m$0 = void 0), this.jio.ForceStreamHandle && (this.jio.ForceStreamHandle.Cancel(), this.jio.ForceStreamHandle = void 0), this.jio.State = 5, this.Wio.End(), this.Qio.End(), this.Kio.End(), this.zio.End(), this.$io.End(), this.Jio.End(), this.Yio.End();
             var t = (0, puerts_1.$ref)(UE.NewArray(UE.KuroPostProcessVolume)),
                 s = (UE.GameplayStatics.GetAllActorsOfClass(GlobalData_1.GlobalData.World, UE.KuroPostProcessVolume.StaticClass(), t), (0, puerts_1.$unref)(t)),
                 i = s.Num(),
@@ -276,5 +276,5 @@ class SequenceController extends ControllerWithAssistantBase_1.ControllerWithAss
         var t, s = this.jio.GetCurrentSequence();
         return s ? (t = this.jio.CurLevelSeqActor?.SequencePlayer?.GetCurrentTime().Time.FrameNumber.Value ?? 0, s.GetName() + "  Frame: " + t) : ""
     }
-}(exports.SequenceController = SequenceController).IsTickEvenPausedInternal = !0, SequenceController.Xio = void 0, SequenceController.bl0 = void 0, SequenceController.jio = void 0, SequenceController.Al0 = DEFAULT_WAIT_SUB_LEVEL_TIMEOUT_S * CommonDefine_1.MILLIONSECOND_PER_SECOND, SequenceController.GmForceCollectExtraTexture = !1;
+}(exports.SequenceController = SequenceController).IsTickEvenPausedInternal = !0, SequenceController.Xio = void 0, SequenceController.m$0 = void 0, SequenceController.jio = void 0, SequenceController.f$0 = DEFAULT_WAIT_SUB_LEVEL_TIMEOUT_S * CommonDefine_1.MILLIONSECOND_PER_SECOND, SequenceController.GmForceCollectExtraTexture = !1;
 //# sourceMappingURL=SequenceController.js.map

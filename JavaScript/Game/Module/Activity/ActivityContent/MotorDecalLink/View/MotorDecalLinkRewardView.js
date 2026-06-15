@@ -21,7 +21,7 @@ const UE = require("ue"),
     MotorDecalLinkUtil_1 = require("../MotorDecalLinkUtil");
 class MotorDecalLinkRewardView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.mwn = void 0, this.yil = void 0, this.pzC = [], this.iDm = void 0, this.LOe = 0, this.vzC = 0, this.yzC = [], this.SzC = void 0, this.MzC = 0, this.vhp = void 0, this.Nwp = void 0, this.yhp = void 0, this.nJa = (t, i) => {
+        super(...arguments), this.lqe = void 0, this.mwn = void 0, this.yil = void 0, this.pzC = [], this.iDm = void 0, this.LOe = 0, this.vzC = 0, this.yzC = [], this.SzC = void 0, this.MzC = 0, this.Elp = void 0, this.XDp = void 0, this.Ilp = void 0, this.nJa = (t, i) => {
             ("Sle" === t && "On" === i || "Change" === t && "On" === i) && (t = this.yil?.GetCurrentIpViewModel()) && this.RzC(t)
         }, this.EzC = t => {
             t === this.LOe && this.yil && this.Refresh(this.yil, !0)
@@ -69,7 +69,7 @@ class MotorDecalLinkRewardView extends UiViewBase_1.UiViewBase {
         var t = this.yil?.CaptionTitle ?? "",
             t = (this.lqe.SetTitleByTextIdAndArgNew(t), this.GetHorizontalLayout(10)),
             t = (t && (this.mwn = new GenericLayout_1.GenericLayout(t, this.H$m)), this.GetScrollViewWithScrollbar(3));
-        t && (this.iDm = new GenericScrollViewNew_1.GenericScrollViewNew(t, this.sDm)), this.vhp = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(13)), this.Nwp = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.yhp = this.GetScrollViewWithScrollbar(3).Content.GetComponentByClass(UE.UIInturnAnimController.StaticClass()), this.RootActor?.OnSequencePlayEvent.Bind(this.nJa), this.yzC = [this.GetExtendToggle(6), this.GetExtendToggle(8)], this.yil && (this.Refresh(this.yil, !0), t = this.yil?.GetCurrentIpViewModel()) && this.RzC(t)
+        t && (this.iDm = new GenericScrollViewNew_1.GenericScrollViewNew(t, this.sDm)), this.Elp = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(13)), this.XDp = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Ilp = this.GetScrollViewWithScrollbar(3).Content.GetComponentByClass(UE.UIInturnAnimController.StaticClass()), this.RootActor?.OnSequencePlayEvent.Bind(this.nJa), this.yzC = [this.GetExtendToggle(6), this.GetExtendToggle(8)], this.yil && (this.Refresh(this.yil, !0), t = this.yil?.GetCurrentIpViewModel()) && this.RzC(t)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityViewRefreshCurrent, this.EzC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.EzC)
@@ -80,18 +80,18 @@ class MotorDecalLinkRewardView extends UiViewBase_1.UiViewBase {
     TzC(i) {
         this.MzC = i, this.SzC?.(i);
         for (let t = 0; t < this.yzC.length; t++) t !== i && this.yzC[t]?.SetToggleState(0, !1);
-        this.Nwp?.PlayLevelSequenceByName("Sle")
+        this.XDp?.PlayLevelSequenceByName("Sle")
     }
     Refresh(t, i) {
         this.LzC(t);
         var e, s, t = t.GetCurrentIpViewModel();
         t && (s = this.GetTexture(5), e = t.GetNameLogoPath(), this.SetTextureByPath(e, s), MotorDecalLinkUtil_1.MotorDecalLinkUtil.Debug("Reward Logo", ["nameLogoPath", e]), this.bzC(t, i), s = t?.QuestViewModelList ?? [], this.iDm?.RefreshByData(s, () => {
-            this.yhp?.Play()
+            this.Ilp?.Play()
         }))
     }
     bzC(t, i) {
         var e, s, r, h;
-        t.IpId === this.vzC || (this.vzC = t.IpId, e = 1 <= (t = t.DecalTexturePaths ?? []).length, s = 2 <= t.length, r = t[0] ?? "", h = 2 <= t.length ? t[1] ?? "" : "", this.yzC[0]?.RootUIComp?.SetUIActive(e), e && r ? (this.GetTexture(7)?.SetUIActive(!0), this.SetTextureByPath(r, this.GetTexture(7))) : this.GetTexture(7)?.SetUIActive(!1), this.yzC[1]?.RootUIComp?.SetUIActive(s), s ? (this.GetTexture(9)?.SetUIActive(!0), this.SetTextureByPath(h, this.GetTexture(9))) : this.GetTexture(9)?.SetUIActive(!1), 1 <= t.length && (this.yzC[0]?.SetToggleState(1, !1), this.yzC[1]?.SetToggleState(0, !1), this.MzC = 0), i) || (this.vhp?.PlayLevelSequenceByName("Sle"), this.Nwp?.PlayLevelSequenceByName("Change"))
+        t.IpId === this.vzC || (this.vzC = t.IpId, e = 1 <= (t = t.DecalTexturePaths ?? []).length, s = 2 <= t.length, r = t[0] ?? "", h = 2 <= t.length ? t[1] ?? "" : "", this.yzC[0]?.RootUIComp?.SetUIActive(e), e && r ? (this.GetTexture(7)?.SetUIActive(!0), this.SetTextureByPath(r, this.GetTexture(7))) : this.GetTexture(7)?.SetUIActive(!1), this.yzC[1]?.RootUIComp?.SetUIActive(s), s ? (this.GetTexture(9)?.SetUIActive(!0), this.SetTextureByPath(h, this.GetTexture(9))) : this.GetTexture(9)?.SetUIActive(!1), 1 <= t.length && (this.yzC[0]?.SetToggleState(1, !1), this.yzC[1]?.SetToggleState(0, !1), this.MzC = 0), i) || (this.Elp?.PlayLevelSequenceByName("Sle"), this.XDp?.PlayLevelSequenceByName("Change"))
     }
     RzC(t) {
         var t = t.DecalPreviewPaths[this.MzC] ?? "",

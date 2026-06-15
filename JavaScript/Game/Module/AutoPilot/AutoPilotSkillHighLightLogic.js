@@ -36,11 +36,11 @@ class AutoPilotSkillHighLightLogic {
         this.Xng && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "主动触发玩家探索技能取消高亮"), this.Ezo())
     }
     NDc() {
-        var t = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity?.GetComponent(220);
+        var t = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity?.GetComponent(221);
         t && !t.HasTag(this.Nlg) && t.AddTag(this.Nlg)
     }
     VDc() {
-        var t = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity?.GetComponent(220);
+        var t = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity?.GetComponent(221);
         t && t.HasTag(this.Nlg) && t.RemoveTag(this.Nlg)
     }
     Izo() {

@@ -25,7 +25,7 @@ let SceneItemPickInteractComponent = SceneItemPickInteractComponent_1 = class Sc
         return t && (this.PGa = t.PickInteractType.AvailablePosEffect), !0
     }
     OnStart() {
-        return this.DGa = this.Entity.GetComponent(151), !0
+        return this.DGa = this.Entity.GetComponent(152), !0
     }
     get Index() {
         return this.DGa?.PutDownIndex
@@ -48,5 +48,5 @@ let SceneItemPickInteractComponent = SceneItemPickInteractComponent_1 = class Sc
         this.xGa.length = 0
     }
 };
-SceneItemPickInteractComponent = SceneItemPickInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(288)], SceneItemPickInteractComponent), exports.SceneItemPickInteractComponent = SceneItemPickInteractComponent;
+SceneItemPickInteractComponent = SceneItemPickInteractComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(289)], SceneItemPickInteractComponent), exports.SceneItemPickInteractComponent = SceneItemPickInteractComponent;
 //# sourceMappingURL=SceneItemPickInteractComponent.js.map

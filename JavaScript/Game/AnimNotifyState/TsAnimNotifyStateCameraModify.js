@@ -19,15 +19,15 @@ class TsAnimNotifyStateCameraModify extends UE.KuroAnimNotifyState {
     }
     K2_NotifyBegin(e, t, i) {
         var r = e.GetOwner();
-        return (r instanceof TsBaseCharacter_1.default || r instanceof TsBaseVehicle_1.default) && !!ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent?.Valid && !!(r = ModelManager_1.ModelManager.CreatureModel.GetEntityById(r.EntityId))?.Valid && (this.IsStopByCharacterType = !CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(r), !this.IsStopByCharacterType) && this.CheckAndPlayCameraModify(e, t, r)
+        return (r instanceof TsBaseCharacter_1.default || r instanceof TsBaseVehicle_1.default) && !!ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent?.Valid && !!(r = ModelManager_1.ModelManager.CreatureModel.GetEntityById(r.EntityId))?.Valid && (this.IsStopByCharacterType = !CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(r), !this.IsStopByCharacterType) && this.CheckAndPlayCameraModify(e, t, r)
     }
     K2_NotifyTick(e, t, i) {
         var r, s;
-        return !this.打断后继续 || ((r = e.GetOwner()) instanceof TsBaseCharacter_1.default || r instanceof TsBaseVehicle_1.default) && !!(s = ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent)?.Valid && (!!s.HasCameraModify() || !!(s = ModelManager_1.ModelManager.CreatureModel.GetEntityById(r.EntityId))?.Valid && !this.IsStopByCharacterType && this.CheckAndPlayCameraModify(e, t, s))
+        return !this.打断后继续 || ((r = e.GetOwner()) instanceof TsBaseCharacter_1.default || r instanceof TsBaseVehicle_1.default) && !!(s = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent)?.Valid && (!!s.HasCameraModify() || !!(s = ModelManager_1.ModelManager.CreatureModel.GetEntityById(r.EntityId))?.Valid && !this.IsStopByCharacterType && this.CheckAndPlayCameraModify(e, t, s))
     }
     K2_NotifyEnd(e, t) {
         var e = e.GetOwner();
-        return (e instanceof TsBaseCharacter_1.default || e instanceof TsBaseVehicle_1.default) && !!(e = ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent)?.Valid && (e.StopCameraModify(t, this.ModifyInstance), !0)
+        return (e instanceof TsBaseCharacter_1.default || e instanceof TsBaseVehicle_1.default) && !!(e = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent)?.Valid && (e.StopCameraModify(t, this.ModifyInstance), !0)
     }
     GetNotifyName() {
         return "ModifyANS镜头"
@@ -35,11 +35,11 @@ class TsAnimNotifyStateCameraModify extends UE.KuroAnimNotifyState {
     CheckAndPlayCameraModify(t, i, e) {
         t = t.GetOwner();
         if (!(t instanceof TsBaseCharacter_1.default || t instanceof TsBaseVehicle_1.default)) return !1;
-        var r = ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent;
+        var r = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent;
         if (!r?.Valid) return !1;
         if (CameraUtility_1.CameraUtility.CheckApplyCameraModifyCondition(e, this.相机修改配置, this.生效客户端类型, this.条件)) {
             let e = void 0;
-            0 !== this.生效客户端类型 && 1 !== this.生效客户端类型 && 6 !== this.生效客户端类型 && 9 !== this.生效客户端类型 && 10 !== this.生效客户端类型 && (e = t, 7 !== this.生效客户端类型) && 8 !== this.生效客户端类型 && 11 !== this.生效客户端类型 && 12 !== this.生效客户端类型 && (this.相机修改配置.IsLockInput = !0, this.相机修改配置.OverrideCameraInput = !0), this.ModifyInstance = r.ApplyCameraModify(this.Tag, MODIFY_TIME_LENGTH, this.淡入时间, this.淡出时间, this.相机修改配置, i, this.打断淡出时间, this.淡入曲线, this.淡出曲线, e, this.CameraAttachSocket, t)
+            0 !== this.生效客户端类型 && 1 !== this.生效客户端类型 && 6 !== this.生效客户端类型 && 13 !== this.生效客户端类型 && 9 !== this.生效客户端类型 && 10 !== this.生效客户端类型 && (e = t, 7 !== this.生效客户端类型) && 8 !== this.生效客户端类型 && 11 !== this.生效客户端类型 && 12 !== this.生效客户端类型 && (this.相机修改配置.IsLockInput = !0, this.相机修改配置.OverrideCameraInput = !0), this.ModifyInstance = r.ApplyCameraModify(this.Tag, MODIFY_TIME_LENGTH, this.淡入时间, this.淡出时间, this.相机修改配置, i, this.打断淡出时间, this.淡入曲线, this.淡出曲线, e, this.CameraAttachSocket, t)
         }
         return !0
     }

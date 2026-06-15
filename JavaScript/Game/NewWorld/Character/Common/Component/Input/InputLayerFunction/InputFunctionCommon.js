@@ -20,11 +20,11 @@ function createSkillCommand(e, t) {
 }
 
 function canResponseInput(e) {
-    return !!e.GetComponent(50)?.CanResponseInput() && !((e = e.GetComponent(220))?.HasAnyTag([-2044964178, 855966206, 504239013, -1159105522, -648310348, 1501154053]) || e?.HasTag(-2100129479) && !e.HasTag(2077247789))
+    return !!e.GetComponent(50)?.CanResponseInput() && !((e = e.GetComponent(221))?.HasAnyTag([-2044964178, 855966206, 504239013, -1159105522, -648310348, 1501154053]) || e?.HasTag(-2100129479) && !e.HasTag(2077247789))
 }
 
 function canVehicleResponseInput(e) {
-    return !!e.GetComponent(252)?.CanResponseInput() && !e.GetComponent(220)?.HasTag(1646668090)
+    return !!e.GetComponent(253)?.CanResponseInput() && !e.GetComponent(221)?.HasTag(1646668090)
 }
 
 function canCharacterResponseInput() {
@@ -35,7 +35,7 @@ function canCharacterResponseInput() {
 function createInputCommandFromDataTable(e, t, r) {
     var n = EntitySystem_1.EntitySystem.Get(e);
     if (n) {
-        var o = EntitySystem_1.EntitySystem.GetComponent(e, 220),
+        var o = EntitySystem_1.EntitySystem.GetComponent(e, 221),
             i = EntitySystem_1.EntitySystem.GetComponent(e, 44);
         if (o && i) {
             e = ModelManager_1.ModelManager.InputModel?.GetInputCommandTransformData(t, r);
@@ -54,7 +54,7 @@ function createInputCommandFromDataTable(e, t, r) {
 }
 
 function hasEnoughEnergy(e) {
-    e = e.GetComponent(185);
+    e = e.GetComponent(186);
     return e.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy4) >= e.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy4Max)
 }
 exports.createSkillCommand = createSkillCommand, exports.canResponseInput = canResponseInput, exports.canVehicleResponseInput = canVehicleResponseInput, exports.canCharacterResponseInput = canCharacterResponseInput, exports.createInputCommandFromDataTable = createInputCommandFromDataTable, exports.hasEnoughEnergy = hasEnoughEnergy;

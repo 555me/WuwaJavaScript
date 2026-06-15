@@ -23,7 +23,7 @@ let DungeonEntranceComponent = class DungeonEntranceComponent extends EntityComp
         }
     }
     OnStart() {
-        return this.cen = this.Entity.GetComponent(146), this.men = new Array, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.den), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStatePreChangeInSequence, this.gen), this.Cen(), !0
+        return this.cen = this.Entity.GetComponent(147), this.men = new Array, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.den), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStatePreChangeInSequence, this.gen), this.Cen(), !0
     }
     OnActivate() {
         return !0

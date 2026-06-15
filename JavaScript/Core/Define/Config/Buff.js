@@ -164,6 +164,9 @@ class Buff {
     get ExtraEffectCD() {
         return GameUtils_1.GameUtils.ConvertToArray(this.extraeffectcdLength(), this.extraeffectcd, this)
     }
+    get ExtraEffectCdForTarget() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.extraeffectcdfortargetLength(), this.extraeffectcdfortarget, this)
+    }
     get ExtraEffectRemoveStackNum() {
         return this.extraeffectremovestacknum()
     }
@@ -683,96 +686,111 @@ class Buff {
         var t = this.J7.__offset(this.z7, 106);
         return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
-    extraeffectremovestacknum() {
+    GetExtraeffectcdfortargetAt(t) {
+        return this.extraeffectcdfortarget(t)
+    }
+    extraeffectcdfortarget(t) {
+        var i = this.J7.__offset(this.z7, 108);
+        return i ? this.J7.readFloat32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+    }
+    extraeffectcdfortargetLength() {
         var t = this.J7.__offset(this.z7, 108);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    extraeffectcdfortargetArray() {
+        var t = this.J7.__offset(this.z7, 108);
+        return t ? new Float32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+    }
+    extraeffectremovestacknum() {
+        var t = this.J7.__offset(this.z7, 110);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetExtraeffectprobabilityAt(t) {
         return this.extraeffectprobability(t)
     }
     extraeffectprobability(t) {
-        var i = this.J7.__offset(this.z7, 110);
+        var i = this.J7.__offset(this.z7, 112);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     extraeffectprobabilityLength() {
-        var t = this.J7.__offset(this.z7, 110);
+        var t = this.J7.__offset(this.z7, 112);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     extraeffectprobabilityArray() {
-        var t = this.J7.__offset(this.z7, 110);
+        var t = this.J7.__offset(this.z7, 112);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetBuffactionAt(t) {
         return this.buffaction(t)
     }
     buffaction(t, i) {
-        var s = this.J7.__offset(this.z7, 112),
+        var s = this.J7.__offset(this.z7, 114),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
     buffactionLength() {
-        var t = this.J7.__offset(this.z7, 112);
+        var t = this.J7.__offset(this.z7, 114);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetTaglogicAt(t, i) {
         return this.taglogic(t)
     }
     taglogic(t, i) {
-        var s = this.J7.__offset(this.z7, 114);
+        var s = this.J7.__offset(this.z7, 116);
         return s ? (i || new IntArray_1.IntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
     }
     taglogicLength() {
-        var t = this.J7.__offset(this.z7, 114);
+        var t = this.J7.__offset(this.z7, 116);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     deadremove() {
-        var t = this.J7.__offset(this.z7, 116);
+        var t = this.J7.__offset(this.z7, 118);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
     GetRelatedattributebuffidAt(t) {
         return this.relatedattributebuffid(t)
     }
     relatedattributebuffid(t) {
-        var i = this.J7.__offset(this.z7, 118);
+        var i = this.J7.__offset(this.z7, 120);
         return i ? this.J7.readFloat64(this.J7.__vector(this.z7 + i) + 8 * t) : 0
     }
     relatedattributebuffidLength() {
-        var t = this.J7.__offset(this.z7, 118);
+        var t = this.J7.__offset(this.z7, 120);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     relatedattributebuffidArray() {
-        var t = this.J7.__offset(this.z7, 118);
+        var t = this.J7.__offset(this.z7, 120);
         return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     bonlylocaladd() {
-        var t = this.J7.__offset(this.z7, 120);
+        var t = this.J7.__offset(this.z7, 122);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     GetReplacebuffidsAt(t) {
         return this.replacebuffids(t)
     }
     replacebuffids(t) {
-        var i = this.J7.__offset(this.z7, 122);
+        var i = this.J7.__offset(this.z7, 124);
         return i ? this.J7.readFloat64(this.J7.__vector(this.z7 + i) + 8 * t) : 0
     }
     replacebuffidsLength() {
-        var t = this.J7.__offset(this.z7, 122);
+        var t = this.J7.__offset(this.z7, 124);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     replacebuffidsArray() {
-        var t = this.J7.__offset(this.z7, 122);
+        var t = this.J7.__offset(this.z7, 124);
         return t ? new Float64Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetReplaceconditionsAt(t) {
         return this.replaceconditions(t)
     }
     replaceconditions(t, i) {
-        var s = this.J7.__offset(this.z7, 124),
+        var s = this.J7.__offset(this.z7, 126),
             s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
     replaceconditionsLength() {
-        var t = this.J7.__offset(this.z7, 124);
+        var t = this.J7.__offset(this.z7, 126);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
 }

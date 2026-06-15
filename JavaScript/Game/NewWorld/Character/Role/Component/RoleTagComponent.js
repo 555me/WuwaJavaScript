@@ -25,7 +25,7 @@ let RoleTagComponent = class RoleTagComponent extends BaseTagComponent_1.BaseTag
             var e = this.Entity.GetComponent(0),
                 o = e.GetPlayerId(),
                 t = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsByPlayer(o),
-                o = FormationDataController_1.FormationDataController.GetPlayerEntity(o)?.GetComponent(220);
+                o = FormationDataController_1.FormationDataController.GetPlayerEntity(o)?.GetComponent(221);
             if (o) {
                 var n, r, t = t.some(e => e.EntityHandle?.Entity === this.Entity) && o,
                     a = new Map;
@@ -57,9 +57,9 @@ let RoleTagComponent = class RoleTagComponent extends BaseTagComponent_1.BaseTag
             }
             super.OnAnyTagChanged(e, o, t, n);
             n = this.Entity.GetComponent(0)?.GetPlayerId();
-            n && (FormationDataController_1.FormationDataController.GetPlayerEntity(n)?.GetComponent(214))?.OnTagChanged(e)
+            n && (FormationDataController_1.FormationDataController.GetPlayerEntity(n)?.GetComponent(215))?.OnTagChanged(e)
         }
     }
 };
-RoleTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(208)], RoleTagComponent), exports.RoleTagComponent = RoleTagComponent;
+RoleTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(209)], RoleTagComponent), exports.RoleTagComponent = RoleTagComponent;
 //# sourceMappingURL=RoleTagComponent.js.map

@@ -78,7 +78,7 @@ class DigitalHpHeadStateHeadState extends UiPanelBase_1.UiPanelBase {
         i.FromUeVector(t), this.RootItem?.SetUIRelativeLocation(i.ToUeVectorOld())
     }
     RefreshHeadStateRotation() {
-        var t = CameraController_1.CameraController.CameraRotator,
+        var t = CameraController_1.CameraController.MainModel.CameraRotator,
             i = MathUtils_1.MathUtils.CommonTempRotator;
         i.Yaw = t.Yaw + 90, i.Roll = t.Pitch - 90, i.Pitch = 0, this.RootItem.SetUIRelativeRotation(i.ToUeRotator())
     }

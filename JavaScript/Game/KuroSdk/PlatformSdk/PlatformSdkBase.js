@@ -374,8 +374,9 @@ class PlatformSdkBase {
     }
     GetCustomServerExtendsInfo() {
         var e = new KuroSdkData_1.OpenCustomerServiceExtendsInfo,
-            r = new KuroSdkData_1.OpenCustomerServiceExtendsInfoData;
-        return r.key = "version", r.label = "version", r.value = BaseConfigController_1.BaseConfigController.GetP4Version(), e.data = new Array, e.data.push(r), JSON.stringify(e)
+            r = new KuroSdkData_1.OpenCustomerServiceExtendsInfoData,
+            o = (r.key = "version", r.label = "version", r.value = BaseConfigController_1.BaseConfigController.GetP4Version(), new KuroSdkData_1.OpenCustomerServiceExtendsInfoData);
+        return o.key = "custom_info", o.label = "custom_info", o.value = PublicUtil_1.PublicUtil.GetExternalUrl("customer_info/", 3), e.data = new Array, e.data.push(r), e.data.push(o), JSON.stringify(e)
     }
     OpenExternalUrl(e) {
         UE.KismetSystemLibrary.LaunchURL(e)
@@ -478,6 +479,9 @@ class PlatformSdkBase {
     }
     GetExternalToken() {
         return ""
+    }
+    async GetExternalCollectionId() {
+        return Promise.resolve("")
     }
     OnClear() {}
     RecoverSdkData() {}

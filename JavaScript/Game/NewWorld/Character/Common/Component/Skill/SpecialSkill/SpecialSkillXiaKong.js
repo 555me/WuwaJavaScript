@@ -43,7 +43,7 @@ class SpecialSkillXiaKongSummoned {
         }
     }
     Init(t) {
-        t?.Valid && void 0 !== t.Entity && (this.EntityHandle = t, this.AnimComp = t.Entity.GetComponent(190), EventSystem_1.EventSystem.AddWithTarget(this.EntityHandle, EventDefine_1.EEventName.RemoveEntity, this.zpe))
+        t?.Valid && void 0 !== t.Entity && (this.EntityHandle = t, this.AnimComp = t.Entity.GetComponent(191), EventSystem_1.EventSystem.AddWithTarget(this.EntityHandle, EventDefine_1.EEventName.RemoveEntity, this.zpe))
     }
     Destroy() {
         this.EntityHandle?.Entity && EventSystem_1.EventSystem.RemoveWithTarget(this.EntityHandle, EventDefine_1.EEventName.RemoveEntity, this.zpe), this.EntityHandle = void 0, this.AnimComp = void 0
@@ -83,7 +83,7 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase {
                     ControllerHolder_1.ControllerHolder.CreatureController.SetActorMovable(_.Entity, !0, "同步幻影技能动作");
                     break
                 } var h;
-            i !== LOOP_SKILL_ID || s < LOOP_END_TIME || (i = LOOP_END_TIME - LOOP_START_TIME, i = s - Math.floor((s - LOOP_START_TIME) / i) * i, (h = EntitySystem_1.EntitySystem.GetComponent(t, 190))?.Valid && h.MontageSetPosition(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "夏空模拟端蒙太奇开始时间超过总长度，重设开始时间", ["修正前", s], ["修正后", i]))
+            i !== LOOP_SKILL_ID || s < LOOP_END_TIME || (i = LOOP_END_TIME - LOOP_START_TIME, i = s - Math.floor((s - LOOP_START_TIME) / i) * i, (h = EntitySystem_1.EntitySystem.GetComponent(t, 191))?.Valid && h.MontageSetPosition(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "夏空模拟端蒙太奇开始时间超过总长度，重设开始时间", ["修正前", s], ["修正后", i]))
         }, this.lF1 = (t, i) => {
             t !== i && this._F1(t)
         }, this.uF1 = (t, i) => {
@@ -96,7 +96,7 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase {
     OnStart() {
         this.Jh = this.SpecialSkillComponent.Entity, this.E0 = this.Jh.Id;
         var t = this.Jh.GetComponent(0);
-        this.Wpo = t.GetCreatureDataId(), this.TSo = this.Jh.GetComponent(45), this.a1c = this.Jh.GetComponent(192), this.Xte = this.Jh.GetComponent(208), this.Wwc = this.Jh.GetComponent(185), this.m1t = this.Jh.GetComponent(205), this.bx1 = [void 0, void 0, void 0, void 0], this.aO1 = ModelManager_1.ModelManager.CreatureModel.GetPlayerId() === t.GetPlayerId(), this.aO1 && (EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharUseSkill, this.BJe), EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.OnSkillEnd, this.bJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeChangeRole, this.lF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeUpdateSceneTeam, this.uF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie)), this.sk1(), this.lO1()
+        this.Wpo = t.GetCreatureDataId(), this.TSo = this.Jh.GetComponent(45), this.a1c = this.Jh.GetComponent(193), this.Xte = this.Jh.GetComponent(209), this.Wwc = this.Jh.GetComponent(186), this.m1t = this.Jh.GetComponent(206), this.bx1 = [void 0, void 0, void 0, void 0], this.aO1 = ModelManager_1.ModelManager.CreatureModel.GetPlayerId() === t.GetPlayerId(), this.aO1 && (EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharUseSkill, this.BJe), EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.OnSkillEnd, this.bJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeChangeRole, this.lF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeUpdateSceneTeam, this.uF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie)), this.sk1(), this.lO1()
     }
     sk1() {
         if (this.aO1) {
@@ -139,7 +139,7 @@ class SpecialSkillXiaKong extends SpecialSkillBase_1.SpecialSkillBase {
                 if (!t) {
                     var e = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Jh, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, i);
                     if (!e?.Valid) return;
-                    (t = e.Entity?.GetComponent(192)) && (this.bx1[i] = t)
+                    (t = e.Entity?.GetComponent(193)) && (this.bx1[i] = t)
                 }
                 return t ? (t.AddForceTimeScale(this.a1c.CurrentTimeScale, FORCE_TIME_SCALE_LOCK_KEY), t) : void 0
             }

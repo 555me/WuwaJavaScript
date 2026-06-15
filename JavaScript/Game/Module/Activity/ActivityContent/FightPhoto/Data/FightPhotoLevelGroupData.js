@@ -7,10 +7,11 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     ConfigManager_1 = require("../../../../../Manager/ConfigManager");
 class FightPhotoLevelGroupData {
     constructor(t) {
-        this.Lo = void 0, this.yPd = [], this.NAu = 0, this.Lo = t
+        this.Lo = void 0, this.yPd = [], this.NAu = 0, this.TD0 = [], this.Lo = t
     }
     PushFightPhotoLevel(t) {
-        this.yPd.push(t)
+        this.yPd.push(t);
+        for (const e of t.TargetRoles) this.TD0.includes(e) || this.TD0.push(e)
     }
     get LevelIdList() {
         return this.Lo.Difficulty
@@ -66,12 +67,11 @@ class FightPhotoLevelGroupData {
         return this.Lo.NumTextureAdd
     }
     get TargetRoleName() {
-        var t = this.Lo.TargetRole,
-            e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t);
-        return e ? e.Name : (Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "关卡组拍照目标不存在", ["levelGroupId", this.Lo.Id], ["roleId", t]), "")
+        var t, e;
+        return 1 < this.TD0.length ? this.Lo.TargetRoleListName : void 0 === (t = this.TD0[0]) ? "" : (e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t)) ? e.Name : (Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "关卡组拍照目标不存在", ["levelGroupId", this.Lo.Id], ["roleId", t]), "")
     }
-    get TargetRoleId() {
-        return this.Lo.TargetRole
+    get TargetRoleIds() {
+        return this.TD0
     }
 }
 exports.FightPhotoLevelGroupData = FightPhotoLevelGroupData;

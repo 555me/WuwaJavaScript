@@ -31,7 +31,7 @@ let MotorAnimationSyncComponent = MotorAnimationSyncComponent_1 = class MotorAni
     }
     OnActivate() {
         var t = super.OnActivate();
-        return this.Vog = this.Entity.CheckGetComponent(253), this.VehicleMovement = this.ActorComp.Owner.GetComponentByClass(UE.KuroVehicleMovementComponent.StaticClass()), t
+        return this.Vog = this.Entity.CheckGetComponent(254), this.VehicleMovement = this.ActorComp.Owner.GetComponentByClass(UE.KuroVehicleMovementComponent.StaticClass()), t
     }
     AfterTickInner(t) {
         super.AfterTickInner(t), this.Qog(), this.Kog()
@@ -81,5 +81,5 @@ let MotorAnimationSyncComponent = MotorAnimationSyncComponent_1 = class MotorAni
             }
     }
 };
-MotorAnimationSyncComponent.zog = (0, puerts_1.$ref)(void 0), MotorAnimationSyncComponent.Yog = void 0, MotorAnimationSyncComponent = MotorAnimationSyncComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(276)], MotorAnimationSyncComponent), exports.MotorAnimationSyncComponent = MotorAnimationSyncComponent;
+MotorAnimationSyncComponent.zog = (0, puerts_1.$ref)(void 0), MotorAnimationSyncComponent.Yog = void 0, MotorAnimationSyncComponent = MotorAnimationSyncComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(277)], MotorAnimationSyncComponent), exports.MotorAnimationSyncComponent = MotorAnimationSyncComponent;
 //# sourceMappingURL=MotorAnimationSyncComponent.js.map

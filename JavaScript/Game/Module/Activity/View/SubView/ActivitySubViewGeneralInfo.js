@@ -11,7 +11,7 @@ const UE = require("ue"),
     ActivitySubViewBase_1 = require("./ActivitySubViewBase");
 class ActivitySubViewGeneralInfo extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.ActivityBaseData = void 0, this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this.ANe = void 0, this.k5e = void 0, this.w$1 = !1, this.DFe = () => {
+        super(...arguments), this.ActivityBaseData = void 0, this.LNe = void 0, this.DNe = void 0, this.UNe = void 0, this.ANe = void 0, this.k5e = void 0, this.tmu = void 0, this.w$1 = !1, this.DFe = () => {
             this.k5e?.(this.ActivityBaseData)
         }
     }
@@ -33,7 +33,7 @@ class ActivitySubViewGeneralInfo extends ActivitySubViewBase_1.ActivitySubViewBa
     }
     OnStart() {
         var t, i, e = this.ActivityBaseData.LocalConfig;
-        e && (t = e.DescTheme, i = !StringUtils_1.StringUtils.IsEmpty(t), this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle()), this.LNe.SetSubTitleVisible(i), i && (i = e.DescThemeIcon, this.LNe.SetSubTitleByTextId(t), i) && this.LNe?.SetSubTitleIconByPath(i), t = e.Desc, this.DNe.SetContentByTextId(t), i = this.ActivityBaseData.GetPreviewReward(), this.UNe.SetTitleByTextId("CollectActivity_reward"), this.UNe.InitGridLayout(this.UNe.InitCommonGridItem), this.UNe.RefreshItemLayout(i), this.ANe.FunctionButton.SetFunction(this.DFe), this.ANe.FunctionButton.SetLocalTextNew("CollectActivity_reward"), this.OnRefreshView())
+        e && (t = e.DescTheme, i = !StringUtils_1.StringUtils.IsEmpty(t), this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle()), this.LNe.SetSubTitleVisible(i), i && (i = e.DescThemeIcon, this.LNe.SetSubTitleByTextId(t), i) && this.LNe?.SetSubTitleIconByPath(i), t = e.Desc, this.DNe.SetContentByTextId(t), i = this.ActivityBaseData.GetPreviewReward(), this.UNe.SetTitleByTextId("CollectActivity_reward"), this.UNe.ShowReceivedCallBack = this.tmu, this.UNe.InitGridLayout(this.UNe.InitCommonGridItem), this.UNe.RefreshItemLayout(i), this.ANe.FunctionButton.SetFunction(this.DFe), this.ANe.FunctionButton.SetLocalTextNew("CollectActivity_reward"), this.OnRefreshView())
     }
     OnRefreshView() {
         this.RefreshFunction(), this.RefreshTimerText()
@@ -57,6 +57,9 @@ class ActivitySubViewGeneralInfo extends ActivitySubViewBase_1.ActivitySubViewBa
     }
     SetClickFunc(t) {
         this.k5e = t
+    }
+    SetShowReceivedCallBack(t) {
+        this.tmu = t
     }
     SetFunctionRedDotVisible(t) {
         this.ANe?.SetFunctionRedDotVisible(t)

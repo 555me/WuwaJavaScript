@@ -81,6 +81,9 @@ const puerts_1 = require("puerts"),
     unitMax = 4294967295n,
     HOLD_ENTITY_TIMEOUT = 8e3;
 class CreatureController extends ControllerBase_1.ControllerBase {
+    static Dz0(e, t) {
+        Info_1.Info.IsPlayInEditor && (t = t ?? UE.KuroStaticLibrary.GetPlatformTimeInSeconds(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Loading", 109, "[LoadPhase] " + e, ["time", t])
+    }
     static get LeaveAoiFadeOutDuration() {
         var e;
         return void 0 === this.Mj1 && (e = GlobalConfigFromCsvByName_1.configGlobalConfigFromCsvByName.GetConfig("FadeOutDuration")?.Value, this.Mj1 = e ? parseFloat(e) : CreatureController.Ej1), this.Mj1
@@ -162,18 +165,18 @@ class CreatureController extends ControllerBase_1.ControllerBase {
         if (r === Protocol_1.Aki.Protocol.Fks.Proto_RemoveTypeResetByModeChange) return CreatureController.DestroyEntity(e, !1), a.RemoveEntity(t, "RemoveEntityInternal RemoveTypeResetByModeChange");
         let _ = r === Protocol_1.Aki.Protocol.Fks.Proto_RemoveTypeForce;
         if (_ || (r === Protocol_1.Aki.Protocol.Fks.Proto_RemoveTypeNormal && i !== Protocol_1.Aki.Protocol.kks.Proto_Npc && i !== Protocol_1.Aki.Protocol.kks.Proto_SceneItem && i !== Protocol_1.Aki.Protocol.kks.Proto_Animal && i !== Protocol_1.Aki.Protocol.kks.HI_ && (_ = !0), e.Entity.Active) || (_ = !0), i === Protocol_1.Aki.Protocol.kks.Proto_SceneItem) {
-            n = e.Entity.GetComponent(146);
+            n = e.Entity.GetComponent(147);
             if (l.GetModelComponent()?.AoiFadeOut) return this.AddDelayRemoveEntity(t, e), n.StartFadeOut(), !0
         }
         if (_ = i === Protocol_1.Aki.Protocol.kks.Proto_Player && ControllerHolder_1.ControllerHolder.SceneTeamController.TrySeamlessDelayRemoveEntity(e) ? !1 : _) return CreatureController.DestroyEntity(e), a.RemoveEntity(t, "RemoveEntityInternal forceRemove=true");
-        if (this.CheckEnableEntityLog(e) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[实体生命周期:删除实体] 延迟删除实体", ["Context", o], ["CreatureDataId", t], ["EntityId", e.Id], ["RemoveType", r]), this.AddDelayRemoveEntity(t, e), i === Protocol_1.Aki.Protocol.kks.Proto_Npc)(l = e.Entity.GetComponent(201)) ? l.HandlePendingDestroy() : CreatureController.DelayRemoveEntityFinished(e);
+        if (this.CheckEnableEntityLog(e) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[实体生命周期:删除实体] 延迟删除实体", ["Context", o], ["CreatureDataId", t], ["EntityId", e.Id], ["RemoveType", r]), this.AddDelayRemoveEntity(t, e), i === Protocol_1.Aki.Protocol.kks.Proto_Npc)(l = e.Entity.GetComponent(202)) ? l.HandlePendingDestroy() : CreatureController.DelayRemoveEntityFinished(e);
         else {
             if (i === Protocol_1.Aki.Protocol.kks.Proto_Animal) {
-                n = e.Entity.GetComponent(184);
+                n = e.Entity.GetComponent(185);
                 if (!n?.PendingDestroy) return CreatureController.DelayRemoveEntityFinished(e), !0;
                 n.HandlePendingDestroy()
             }
-            i === Protocol_1.Aki.Protocol.kks.HI_ ? e.Entity.GetComponent(249).HandlePendingDestroy() : r === Protocol_1.Aki.Protocol.Fks.Proto_RemoveTypeDrop ? (a = e.Entity.GetComponent(162)) && a.DestroyWithEffect() : i === Protocol_1.Aki.Protocol.kks.Proto_SceneItem && e.Entity.GetComponent(146).HandleDestroyState(r)
+            i === Protocol_1.Aki.Protocol.kks.HI_ ? e.Entity.GetComponent(250).HandlePendingDestroy() : r === Protocol_1.Aki.Protocol.Fks.Proto_RemoveTypeDrop ? (a = e.Entity.GetComponent(163)) && a.DestroyWithEffect() : i === Protocol_1.Aki.Protocol.kks.Proto_SceneItem && e.Entity.GetComponent(147).HandleDestroyState(r)
         }
         return !0
     }
@@ -230,7 +233,7 @@ class CreatureController extends ControllerBase_1.ControllerBase {
         var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(),
             r = e.f5n,
             o = e.W5n;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 16, "[CreatureController.LeaveSceneNotify] LeaveSceneNotify", ["leavePlayerId", o], ["myPlayerId]", t], ["option", r]), ModelManager_1.ModelManager.GameModeModel.Loading && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "[CreatureController.LeaveSceneNotify] 等待Loading(开始)"), Net_1.Net.PauseAllNotifyCallback(), await TaskSystem_1.TaskSystem.Promise, Net_1.Net.ResumeAllNotifyCallback(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("World", 3, "[CreatureController.LeaveSceneNotify] 等待Loading(完成)"), o !== t ? (ModelManager_1.ModelManager.CreatureModel.RemoveScenePlayerData(o), ModelManager_1.ModelManager.VehicleModel.RemoveOtherPlayerVehicleData(o), ModelManager_1.ModelManager.OnlineModel.RemovePlayerDisableHandles(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ScenePlayerLeaveScene, e.W5n)) : ModelManager_1.ModelManager.GameModeModel.HasGameModeData ? (ModelManager_1.ModelManager.GameModeModel.HasGameModeData = !1, ModelManager_1.ModelManager.GameModeModel.JoinSceneInfo = void 0, o === t && (ModelManager_1.ModelManager.CreatureModel.GetIsLoadingScene() ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 16, "[CreatureController.LeaveSceneNotify] 场景加载中") : (ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LeaveInstanceDungeon), Net_1.Net.PauseAllNotifyCallback(), (e = r ? CreatureController.ParseTravelConfig(r) : void 0) && await ControllerHolder_1.ControllerHolder.SeamlessTravelController.EnableSeamlessTravel(e), ModelManager_1.ModelManager.SeamlessTravelModel?.IsSeamlessTravel ? await ControllerHolder_1.ControllerHolder.SeamlessTravelController.PreLeaveLevel() : ((o = ModelManager_1.ModelManager.GameModeModel.SpecialTransitionPb?.Axd?.jxd) && await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(0, 3, "SpecialTransitionPb_FadeBackgroundFadeInEffectPb", o.$xd ?? 0, 0 === o.Hxd ? IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType.Black), t = ControllerHolder_1.ControllerHolder.LevelLoadingController.CheckIsOpen(3), e = ControllerHolder_1.ControllerHolder.BlackScreenFadeController.GetScreenColorType(), o = t && e === IAction_1.EFadeInScreenShowType.White ? "White" : "Black", t = ControllerHolder_1.ControllerHolder.SpecialTransitionController.IsTeleportPbLoadingMode(r?.Lxd), e = ControllerHolder_1.ControllerHolder.SpecialTransitionController.HasScreenEffectFadeIn(r?.Lxd), t && e ? await ControllerHolder_1.ControllerHolder.SpecialTransitionController.PlayFadeInEffectBeforeLeavingLevel(r.Lxd) : BlackScreenController_1.BlackScreenController.AddBlackScreen("None", "LeaveScene", o)), Net_1.Net.ResumeAllNotifyCallback(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DoLeaveLevel), ModelManager_1.ModelManager.SeamlessTravelModel.IsSeamlessTravel && SeamlessTravelController_1.SeamlessTravelController.PostLeaveLevel()))) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 3, "不存在场景数据，服务器下发LeaveSceneNotify流程有问题"), Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 16, "[CreatureController.LeaveSceneNotify] 副本Id不存在"))
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 16, "[CreatureController.LeaveSceneNotify] LeaveSceneNotify", ["leavePlayerId", o], ["myPlayerId]", t], ["option", r]), ModelManager_1.ModelManager.GameModeModel.Loading && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "[CreatureController.LeaveSceneNotify] 等待Loading(开始)"), Net_1.Net.PauseAllNotifyCallback(), await TaskSystem_1.TaskSystem.Promise, Net_1.Net.ResumeAllNotifyCallback(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("World", 3, "[CreatureController.LeaveSceneNotify] 等待Loading(完成)"), o !== t ? (ModelManager_1.ModelManager.CreatureModel.RemoveScenePlayerData(o), ModelManager_1.ModelManager.VehicleModel.RemoveOtherPlayerVehicleData(o), ModelManager_1.ModelManager.OnlineModel.RemovePlayerDisableHandles(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ScenePlayerLeaveScene, e.W5n)) : ModelManager_1.ModelManager.GameModeModel.HasGameModeData ? (ModelManager_1.ModelManager.GameModeModel.HasGameModeData = !1, ModelManager_1.ModelManager.GameModeModel.JoinSceneInfo = void 0, o === t && (ModelManager_1.ModelManager.CreatureModel.GetIsLoadingScene() ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 16, "[CreatureController.LeaveSceneNotify] 场景加载中") : (ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LeaveInstanceDungeon), Net_1.Net.PauseAllNotifyCallback(), (e = r ? CreatureController.ParseTravelConfig(r) : void 0) && await ControllerHolder_1.ControllerHolder.SeamlessTravelController.EnableSeamlessTravel(e), ModelManager_1.ModelManager.SeamlessTravelModel?.IsSeamlessTravel ? await ControllerHolder_1.ControllerHolder.SeamlessTravelController.PreLeaveLevel() : ((o = ModelManager_1.ModelManager.GameModeModel.SpecialTransitionPb?.Axd?.jxd) && await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(0, 3, "SpecialTransitionPb_FadeBackgroundFadeInEffectPb", o.$xd ?? 0, 0 === o.Hxd ? IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType.Black), t = ControllerHolder_1.ControllerHolder.LevelLoadingController.CheckIsOpen(3), e = ControllerHolder_1.ControllerHolder.BlackScreenFadeController.GetScreenColorType(), o = t && e === IAction_1.EFadeInScreenShowType.White ? "White" : "Black", ControllerHolder_1.ControllerHolder.SpecialTransitionController.IsTeleportPbLoadingMode(r?.Lxd) ? await ControllerHolder_1.ControllerHolder.SpecialTransitionController.PlayFadeInEffectBeforeLeavingLevel(r.Lxd) : BlackScreenController_1.BlackScreenController.AddBlackScreen("None", "LeaveScene", o)), Net_1.Net.ResumeAllNotifyCallback(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DoLeaveLevel), ModelManager_1.ModelManager.SeamlessTravelModel.IsSeamlessTravel && SeamlessTravelController_1.SeamlessTravelController.PostLeaveLevel()))) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 3, "不存在场景数据，服务器下发LeaveSceneNotify流程有问题"), Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 16, "[CreatureController.LeaveSceneNotify] 副本Id不存在"))
     }
     static async SceneLoadingFinishRequest(e) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 5, "世界加载完成", ["SceneId", e]);
@@ -303,10 +306,10 @@ class CreatureController extends ControllerBase_1.ControllerBase {
         if (a.HasGameModeData) Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[CreatureController.JoinSceneNotify] 未清理前一个场景的数据,就下发了JoinSceneNotify，服务器流程有问题");
         else if (ModelManager_1.ModelManager.GameModeModel.Loading) Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[CreatureController.JoinSceneNotify] 上一次Loading没有完成");
         else {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "[CreatureController.JoinSceneNotify] JoinSceneNotify"), Net_1.Net.PauseAllNotifyCallback(), await ModelManager_1.ModelManager.LoginModel.WaitLoginPromise(), LevelSequencePlayer_1.LevelSequencePlayer.SetBanned(!0);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "[CreatureController.JoinSceneNotify] JoinSceneNotify"), CreatureController.Dz0("JoinScene: Start"), Net_1.Net.PauseAllNotifyCallback(), CreatureController.Dz0("JoinScene:WaitLogin Start"), await ModelManager_1.ModelManager.LoginModel.WaitLoginPromise(), CreatureController.Dz0("JoinScene:WaitLogin End"), LevelSequencePlayer_1.LevelSequencePlayer.SetBanned(!0);
             var l = r.$Rs,
                 e = (a.JoinSceneInfo = l).d5n,
-                n = (ControllerHolder_1.ControllerHolder.GameModeController.CheckIsSameMapTravel(e) && (a.IsSameMapTraveling = !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ClearSceneBegin), await GlobalData_1.GlobalData.ClearSceneDone?.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "[CreatureController.JoinSceneNotify] 场景清理完成"), Net_1.Net.ResumeAllNotifyCallback(), CombatMessageController_1.CombatMessageController.FlushMessagePack(), a.LoadingPhase = 2, o.LeavingLevel = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "[CreatureController.JoinSceneNotify] Begin", ["InstanceId", e]), Protocol_1.Aki.Protocol.EC_.create());
+                n = (ControllerHolder_1.ControllerHolder.GameModeController.CheckIsSameMapTravel(e) && (a.IsSameMapTraveling = !0), CreatureController.Dz0("JoinScene:ClearScene Start"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ClearSceneBegin), await GlobalData_1.GlobalData.ClearSceneDone?.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "[CreatureController.JoinSceneNotify] 场景清理完成"), CreatureController.Dz0("JoinScene:ClearScene End"), Net_1.Net.ResumeAllNotifyCallback(), CombatMessageController_1.CombatMessageController.FlushMessagePack(), a.LoadingPhase = 2, o.LeavingLevel = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "[CreatureController.JoinSceneNotify] Begin", ["InstanceId", e]), Protocol_1.Aki.Protocol.EC_.create());
             if (n.brl = l.brl, Net_1.Net.Call(29653, n, () => {}), o.SetIsLoadingScene(!0), ControllerHolder_1.ControllerHolder.GameModeController.SetGameModeData(e, l.E7n))
                 if (CreatureController.ResumeId(MathUtils_1.MathUtils.LongToBigInt(r.HRs)), o.SetInstanceId(e), ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId = e, ModelManager_1.ModelManager.MapModel.LastHighLevelArea = l.bq1, o.InitEntityDataConfig(ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.MapConfigId)) {
                     PublicUtil_1.PublicUtil.RegisterEditorLocalConfig(), o.InitDynamicEntityDataConfig(), FormationDataController_1.FormationDataController.RefreshPlayerEntities(), o.SetWorldOwner(l.nIs), o.SetSceneId(l.BKn), o.SetSceneTraceId(MathUtils_1.MathUtils.LongToBigInt(l.brl));
@@ -348,7 +351,7 @@ class CreatureController extends ControllerBase_1.ControllerBase {
                     }
                     ModelManager_1.ModelManager.OnlineModel.ResetContinuingChallengeConfirmState(), a.SetBornInfo(e, t), TimeOfDayController_1.TimeOfDayController.SyncSceneTime(l.ARs.rjn, l.ARs.ojn, l.ARs.FRs);
                     i = Number(MathUtils_1.MathUtils.LongToBigInt(l.ARs.FRs));
-                    if (EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncSceneTime, l.ARs.rjn, l.ARs.ojn, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InitArea, l.wRs), o.SetRestoreEntityId(l.xRs), ControllerHolder_1.ControllerHolder.GameAudioController.UpdateAudioState(l.wSs), ModelManager_1.ModelManager.BulletModel.SceneBulletOwnerId = MathUtils_1.MathUtils.LongToNumber(l.tla), BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip()) IosAuditController_1.IosAuditController.Start(l);
+                    if (EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncSceneTime, l.ARs.rjn, l.ARs.ojn, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InitArea, l.wRs), o.SetRestoreEntityId(l.xRs), ControllerHolder_1.ControllerHolder.GameAudioController.UpdateAudioState(l.wSs), ModelManager_1.ModelManager.BulletModel.SceneBulletOwnerId = MathUtils_1.MathUtils.LongToNumber(l.tla), CreatureController.Dz0("JoinScene: End"), CreatureController.Dz0("GameProcedure:Login End"), CreatureController.Dz0("GameProcedure: End"), BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip()) IosAuditController_1.IosAuditController.Start(l);
                     else if (GameModeModel_1.GameModeModel.EnableLoadMapMode) {
                         n = ModelManager_1.ModelManager.GameModeModel.LoadMapControllerDynamicStreamingLevels.get(ModelManager_1.ModelManager.GameModeModel.MapPath);
                         if (n && 0 !== n.size) await ControllerHolder_1.ControllerHolder.LoadMapController.Load(ModelManager_1.ModelManager.GameModeModel.JoinSceneInfo);
@@ -409,7 +412,7 @@ class CreatureController extends ControllerBase_1.ControllerBase {
             C = e.eVg;
         if (this.CheckEnableEntityLog(i) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[实体生命周期:创建实体] CreateEntity(开始)", ["CreatureDataId", t], ["ConfigType", a], ["PbDataId", l], ["PrefabId", n], ["IsVisible", _], ["IsDisableByServer", C], ["Context", r]), SeamlessTravelController_1.SeamlessTravelController.WasRoleInSeamlessTraveling(t)) {
             const u = ModelManager_1.ModelManager.SeamlessTravelModel.GetSeamlessTravelRoleEntityHandle(t);
-            u?.Entity.GetComponent(146)?.StopFadeOut();
+            u?.Entity.GetComponent(147)?.StopFadeOut();
             var s = u?.Entity?.GetComponent(0);
             return s ? (ModelManager_1.ModelManager.CreatureModel.RemoveEntity(t, "无缝加载复用实体"), u.CreatureDataId = t, ModelManager_1.ModelManager.CreatureModel.AddEntity(t, u), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "[无缝加载:重新添加保留实体", ["creatureDataId", t]), ModelManager_1.ModelManager.CreatureModel.CheckSetPrefabEntity(u), s.SetCreatureDataId(t), s.SetLocation(e.l8n), s.SetRotation(e._8n), u) : void(Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 50, "无缝加载复用Entity失败"))
         }
@@ -435,7 +438,7 @@ class CreatureController extends ControllerBase_1.ControllerBase {
                         return void(Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "[实体生命周期:创建实体] 下发了不支持的实体类型, 创建实体失败。", ["CreatureDataId", t], ["ConfigType", a], ["PbDataId", l], ["PrefabId", n], ["EntityType", i]))
                 }
                 if (e?.Valid) {
-                    if (e.Entity.GetComponent(146)?.StopFadeOut(), o.AddEntity(t, e), ControllerHolder_1.ControllerHolder.CharacterController.InitData(e, e.Entity, d)) return CreatureController.SetEntityEnable(e.Entity, _ && !C, "CreatureController.CreateEntity"), o.AddLoadingEntity(e), o.AddOwnerEntityInfo(t), s = e.Entity.GetComponent(0), o.CheckSetPrefabEntity(e), this.CheckEnableEntityLog(e) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[实体生命周期:创建实体] 实体详细数据。", ["CreatureDataId", t], ["EntityId", e.Id], ["ConfigType", a], ["EntityType", s.GetEntityType()], ["PbDataId", l], ["PrefabId", n], ["ModelId", s.GetModelId()], ["ModelBlueprintPath", s.ModelBlueprintPath], ["Visible", s.GetVisible()], ["DisableByServer", s.IsDisableByServer()], ["PlayerId", s.GetPlayerId()], ["OwnerId", s.GetOwnerId()], ["Location", s.GetLocation()], ["Rotation", s.GetRotation()], ["Flag", e.Entity?.Flag]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CreateEntity, s, e), e;
+                    if (e.Entity.GetComponent(147)?.StopFadeOut(), o.AddEntity(t, e), ControllerHolder_1.ControllerHolder.CharacterController.InitData(e, e.Entity, d)) return CreatureController.SetEntityEnable(e.Entity, _ && !C, "CreatureController.CreateEntity"), o.AddLoadingEntity(e), o.AddOwnerEntityInfo(t), s = e.Entity.GetComponent(0), o.CheckSetPrefabEntity(e), this.CheckEnableEntityLog(e) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[实体生命周期:创建实体] 实体详细数据。", ["CreatureDataId", t], ["EntityId", e.Id], ["ConfigType", a], ["EntityType", s.GetEntityType()], ["PbDataId", l], ["PrefabId", n], ["ModelId", s.GetModelId()], ["ModelBlueprintPath", s.ModelBlueprintPath], ["Visible", s.GetVisible()], ["DisableByServer", s.IsDisableByServer()], ["PlayerId", s.GetPlayerId()], ["OwnerId", s.GetOwnerId()], ["Location", s.GetLocation()], ["Rotation", s.GetRotation()], ["Flag", e.Entity?.Flag]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CreateEntity, s, e), e;
                     Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "[实体生命周期:创建实体] InitData失败，创建实体失败。", ["CreatureDataId", t], ["ConfigType", a], ["PbDataId", l], ["PrefabId", n]), o.RemoveEntity(t, "CreateEntity执行InitData失败"), ControllerHolder_1.ControllerHolder.CharacterController.Destroy(e)
                 } else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "[实体生命周期:创建实体] entity.Valid=false，创建实体失败。", ["CreatureDataId", t], ["ConfigType", a], ["PbDataId", l], ["PrefabId", n])
             } else this.CheckEnableEntityLog(i) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 35, "[实体生命周期:创建实体] CreateEntity(平台拦截)", ["CreatureDataId", t], ["ConfigType", e.ZHn], ["PbDataId", e.v9n], ["EntityType", i], ["Context", r])
@@ -547,7 +550,7 @@ class CreatureController extends ControllerBase_1.ControllerBase {
         var e = ModelManager_1.ModelManager.CreatureModel,
             t = e.GetPlayerId();
         if (0 !== t) {
-            e.LeavingLevel = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "[CreatureController.OnLeaveLevel] OnLeaveLevel 开始"), ModelManager_1.ModelManager.SeamlessTravelModel.IsSeamlessTravel || CameraController_1.CameraController.FightCamera.LogicComponent.SetCharacter(void 0), ConfigManager_1.ConfigManager.WorldConfig.ClearCommonSkillData();
+            e.LeavingLevel = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "[CreatureController.OnLeaveLevel] OnLeaveLevel 开始"), ModelManager_1.ModelManager.SeamlessTravelModel.IsSeamlessTravel || CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.SetCharacter(void 0), ConfigManager_1.ConfigManager.WorldConfig.ClearCommonSkillData();
             try {
                 ModelManager_1.ModelManager.GameModeModel.IsSameMapTraveling && (r = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.WorldPartitionSubsystem.StaticClass())) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 18, "[CreatureController.OnLeaveLevel]ReloadActorStreamingCells"), r.ReloadActorStreamingCells(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameMode", 18, "[CreatureController.OnLeaveLevel]ReloadActorStreamingCells(完成)");
                 var r, o = e.GetAllEntities(),
@@ -570,11 +573,11 @@ class CreatureController extends ControllerBase_1.ControllerBase {
     }
     static ChangeLockTagByCreatureGenId(e, t) {
         var r;
-        for (const o of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) o.IsInit && o.Entity.GetComponent(0).GetOwnerId() === e && (r = o.Entity.GetComponent(116)) && r.ChangeLockTag(t)
+        for (const o of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) o.IsInit && o.Entity.GetComponent(0).GetOwnerId() === e && (r = o.Entity.GetComponent(117)) && r.ChangeLockTag(t)
     }
     static ChangeLockTagByTeleportPbDataId(e, t) {
         var r;
-        for (const o of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) o.IsInit && o.Entity.GetComponent(0).GetPbDataId() === e && (r = o.Entity.GetComponent(116)) && r.ChangeLockTag(t)
+        for (const o of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) o.IsInit && o.Entity.GetComponent(0).GetPbDataId() === e && (r = o.Entity.GetComponent(117)) && r.ChangeLockTag(t)
     }
     static LoadActorByPbModelConfig(e, t) {
         var r = UE.KismetSystemLibrary.Conv_SoftClassPathToSoftClassRef(UE.KismetSystemLibrary.MakeSoftObjectPath(e.BluePrintClass));
@@ -655,7 +658,7 @@ class CreatureController extends ControllerBase_1.ControllerBase {
                 ModelManager_1.ModelManager.LoadingModel?.SetSpecialCustomLoadingInfo(t.Qum);
                 break;
             case Protocol_1.Aki.Protocol.p5n.Proto_PlayFlow:
-                ControllerHolder_1.ControllerHolder.BlackScreenFadeController.NeedGuarantee = !1, ModelManager_1.ModelManager.GameModeModel.PlayFlowPb = t.Dt0
+                ControllerHolder_1.ControllerHolder.BlackScreenFadeController.NeedGuarantee = !1, ModelManager_1.ModelManager.GameModeModel.PlayFlowPb = t.Rp0
         }
         return e
     }
@@ -664,11 +667,11 @@ class CreatureController extends ControllerBase_1.ControllerBase {
     }
     static SetActorVisible(e, t, r, o, a, l = !1) {
         var n, i;
-        e?.Valid && (n = e.GetComponent(1), i = e.GetComponent(113), Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 28, "CreatureController.SetActorVisible", ["Visible", t], ["EntityId", e.Id], ["Reason", a]), n.SetActorVisible(t, a), n.SetCollisionEnable(r, a), i?.SetIsInGame(t), this.SetActorMovable(e, o, a), l) && CreatureController.gfr(e, t)
+        e?.Valid && (n = e.GetComponent(1), i = e.GetComponent(114), Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 28, "CreatureController.SetActorVisible", ["Visible", t], ["EntityId", e.Id], ["Reason", a]), n.SetActorVisible(t, a), n.SetCollisionEnable(r, a), i?.SetIsInGame(t), this.SetActorMovable(e, o, a), l) && CreatureController.gfr(e, t)
     }
     static SetActorMovable(e, t, r) {
-        var o, a = e.GetComponent(126),
-            l = e.GetComponent(127);
+        var o, a = e.GetComponent(127),
+            l = e.GetComponent(128);
         a && l && !t != !!(o = ModelManager_1.ModelManager.CreatureModel.ActorMovableHandleMap.get(e.Id)) && (t ? (a.Enable(o[0], r), l.Enable(o[1], r), ModelManager_1.ModelManager.CreatureModel.ActorMovableHandleMap.delete(e.Id)) : (o = [a.Disable(r), l.Disable(r)], ModelManager_1.ModelManager.CreatureModel.ActorMovableHandleMap.set(e.Id, o)))
     }
     static Cfr(e, t) {
@@ -710,7 +713,7 @@ class CreatureController extends ControllerBase_1.ControllerBase {
     static SetKawaiiEnable(e) {
         var t, r = ModelManager_1.ModelManager.CreatureModel;
         r.SetKawaiiMask(0 < e);
-        for (const o of r.GetAllEntities()) o.Valid && (t = o.Entity?.GetComponent(190))?.Actor?.Mesh && (0 < e ? t.Actor.Mesh.KuroLodMask &= CreatureModel_1.ENABLE_KAWAII_MASK : t.Actor.Mesh.KuroLodMask |= CreatureModel_1.DISABLE_KAWAII_MASK)
+        for (const o of r.GetAllEntities()) o.Valid && (t = o.Entity?.GetComponent(191))?.Actor?.Mesh && (0 < e ? t.Actor.Mesh.KuroLodMask &= CreatureModel_1.ENABLE_KAWAII_MASK : t.Actor.Mesh.KuroLodMask |= CreatureModel_1.DISABLE_KAWAII_MASK)
     }
     static OnModifyEntityCampNotify(e, t) {
         var r, o, a;
@@ -740,7 +743,7 @@ class CreatureController extends ControllerBase_1.ControllerBase {
     for (const o of e.QRs) {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntity(MathUtils_1.MathUtils.LongToNumber(o.s5n));
         if (!t?.Valid) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 19, "[CreatureController.MonsterAttributeArrayNotify] 更新Monster属性失败, Entity无效或不存在。", ["CreatureDataId", o.s5n]));
-        var r = t.Entity.GetComponent(185);
+        var r = t.Entity.GetComponent(186);
         if (r)
             for (const a of Object.keys(o.GSs)) r.SetBaseValue(Number(a), o.GSs[a])
     }
@@ -784,7 +787,7 @@ class CreatureController extends ControllerBase_1.ControllerBase {
 }, CreatureController.X0r = e => {
     var t = MathUtils_1.MathUtils.LongToNumber(e.F4n),
         r = ModelManager_1.ModelManager.CreatureModel.GetEntity(t);
-    r ? ((r = r.Entity.GetComponent(220))?.AddTag(1008164187), e.W5n !== ModelManager_1.ModelManager.CreatureModel.GetPlayerId() && (r?.AddTag(1961456719), r?.AddTag(1800978500))) : Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 29, "[CreatureController.AnimalDieNotify] 不存Entity。", ["CreatureDataId", t])
+    r ? ((r = r.Entity.GetComponent(221))?.AddTag(1008164187), e.W5n !== ModelManager_1.ModelManager.CreatureModel.GetPlayerId() && (r?.AddTag(1961456719), r?.AddTag(1800978500))) : Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 29, "[CreatureController.AnimalDieNotify] 不存Entity。", ["CreatureDataId", t])
 }, CreatureController.B0r = e => {
     var t = MathUtils_1.MathUtils.LongToNumber(e.F4n),
         r = ModelManager_1.ModelManager.CreatureModel.GetEntity(t);
@@ -829,7 +832,7 @@ class CreatureController extends ControllerBase_1.ControllerBase {
     var t = MathUtils_1.MathUtils.LongToNumber(e.F4n),
         r = ModelManager_1.ModelManager.CreatureModel.GetEntity(t);
     if (r) {
-        r = r.Entity?.GetComponent(191) ?? r.Entity?.GetComponent(252);
+        r = r.Entity?.GetComponent(192) ?? r.Entity?.GetComponent(253);
         if (r) {
             var o = Vector_1.Vector.Create(e.wI_);
             if (ModelManager_1.ModelManager.TeleportModel?.IsTeleport)

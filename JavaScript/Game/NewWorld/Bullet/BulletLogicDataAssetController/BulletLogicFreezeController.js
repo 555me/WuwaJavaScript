@@ -16,7 +16,7 @@ class BulletLogicFreezeController extends BulletLogicController_1.BulletLogicCon
             r = this.h7o.Tags.GameplayTags.Num();
         if (l || !(0 < r)) {
             for (let t = 0; t < r; ++t)
-                if (!l.GetComponent(220).HasTag(this.h7o.Tags.GameplayTags.Get(t)?.TagId)) return;
+                if (!l.GetComponent(221).HasTag(this.h7o.Tags.GameplayTags.Get(t)?.TagId)) return;
             BulletUtil_1.BulletUtil.FrozenBulletTime(this.a7o, this.h7o.FreezeTime)
         }
     }

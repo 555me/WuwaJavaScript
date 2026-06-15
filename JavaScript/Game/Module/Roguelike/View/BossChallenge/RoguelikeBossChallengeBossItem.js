@@ -29,7 +29,7 @@ class RoguelikeBossChallengeBossItem extends GridProxyAbstract_1.GridProxyAbstra
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     Refresh(e, t, s) {
-        this.CurrentData = e, this.me0(e.IsSpecial), this._Oe(e.State, e.IsSpecial), this.ge0(e.Id, s), this.fe0(e.State, e.IsSpecial), this.Ce0(s)
+        this.CurrentData = e, this.mf0(e.IsSpecial), this._Oe(e.State, e.IsSpecial), this.gf0(e.Id, s), this.ff0(e.State, e.IsSpecial), this.Cf0(s)
     }
     SetArrowVisible(e) {
         this.GetSprite(6).SetUIActive(e)
@@ -43,24 +43,25 @@ class RoguelikeBossChallengeBossItem extends GridProxyAbstract_1.GridProxyAbstra
     OnBeforeDestroy() {
         this.$pt?.Clear(), this.$pt = void 0, this.CurrentData = void 0
     }
-    me0(e) {
+    mf0(e) {
         this.GetItem(7).SetUIActive(!e), this.GetItem(8).SetUIActive(e)
     }
     _Oe(e, t) {
-        e = this.pe0(e);
+        e = this.pf0(e);
         e && (this.GetItem(0).SetUIActive(e.ShowUnlock), this.GetItem(2).SetUIActive(e.ShowFinished), (t ? this.GetTexture(9) : this.GetTexture(1)).SetUIActive(e.ShowEmptyIcon))
     }
-    ge0(e, t) {
-        0 === e ? this.GetTexture(3).SetUIActive(!1) : (e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueTowerConfig(e)) && e.PreviewIcon && this.SetTextureShowUntilLoaded(e.PreviewIcon, this.GetTexture(3))
+    gf0(e, t) {
+        e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueTowerConfig(e);
+        e && e.PreviewIcon && this.SetTextureByPath(e.PreviewIcon, this.GetTexture(3))
     }
-    fe0(e, t) {
+    ff0(e, t) {
         e = 1 === e;
         this.GetTexture(4).SetUIActive(this.ShowCurrentArrow && !t && e), this.GetTexture(10).SetUIActive(this.ShowCurrentArrow && t && e)
     }
-    Ce0(e) {
-        e < 0 || (e = this.ve0(e), (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e)) && this.SetSpriteByPath(e, this.GetSprite(5), !1))
+    Cf0(e) {
+        e < 0 || (e = this.vf0(e), (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e)) && this.SetSpriteByPath(e, this.GetSprite(5), !1))
     }
-    pe0(e) {
+    pf0(e) {
         switch (e) {
             case 2:
                 return {
@@ -78,7 +79,7 @@ class RoguelikeBossChallengeBossItem extends GridProxyAbstract_1.GridProxyAbstra
                 return
         }
     }
-    ve0(e) {
+    vf0(e) {
         return "SP_RoguelikeBossChallengeIndex" + e
     }
 }

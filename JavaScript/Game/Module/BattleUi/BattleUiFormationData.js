@@ -56,7 +56,7 @@ class BattleUiFormationData {
     AddFollower(t) {
         if (t !== this.ORn) {
             this.FRn();
-            var o = (this.ORn = t).Entity.GetComponent(238);
+            var o = (this.ORn = t).Entity.GetComponent(239);
             let e = o?.FollowShooterConfig?.AimType;
             e = e || (followerMap.get(t.PbDataId) ?? 0), this.doh = e, this.Dog = o?.FollowShooterConfig?.SightResId ?? "", this.goh(o?.GetEnable() ?? !1)
         }

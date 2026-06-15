@@ -37,7 +37,7 @@ class LevelFlowEnableSplineMoveModel extends LevelFlowActionBase_1.LevelFlowActi
             default:
                 return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 6, "EnableSplineMoveModel不接受此对象类型", ["Type", t.Target.Type]), void this.FinishExecute(!1)
         }
-        var l = o?.GetComponent(119);
+        var l = o?.GetComponent(120);
         l?.Valid ? ("Open" === t.Type ? l.StartSplineMove(t.SplineEntityId, t.Pattern) : l.EndSplineMove(t.SplineEntityId), this.FinishExecute(!0)) : this.FinishExecute(!1)
     }
 }

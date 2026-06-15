@@ -28,7 +28,7 @@ class MowingBuffNewBuffTipsView extends UiTickViewBase_1.UiTickViewBase {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), this._9a.DescriptionTextId, ...this._9a.DescriptionArgs)
     }
     RefreshQualityTexture() {
-        this.SetTextureByPath(this._9a.QualityTexPath, this.GetTexture(4))
+        this.SetTextureByPath(this._9a.QualityTexPath, this.GetTexture(4)), this.SetTextureByPath(this._9a.QualityFlowPath, this.GetTexture(7))
     }
     RefreshQualityNiagara() {
         var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(this._9a.IsGolden ? "NS_Fx_LGUI_Item_Golden" : "NS_Fx_LGUI_Item_Other");
@@ -44,7 +44,8 @@ class MowingBuffNewBuffTipsView extends UiTickViewBase_1.UiTickViewBase {
             [2, UE.UITexture],
             [3, UE.UIText],
             [4, UE.UITexture],
-            [5, UE.UINiagara]
+            [5, UE.UINiagara],
+            [7, UE.UITexture]
         ]
     }
     OnStart() {

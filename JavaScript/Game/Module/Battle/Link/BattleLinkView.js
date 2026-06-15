@@ -21,9 +21,9 @@ class BattleLinkView extends UiViewBase_1.UiViewBase {
             this.g8a ? (this.g8a = !1, this.$pt?.PlayLevelSequenceByName("StartLink")) : this.CloseMe()
         }, this.owt = e => {
             var t, i;
-            "StartLink" === e && (t = new UE.FName("CameraActor"), i = ModelManager_1.ModelManager.CameraModel.FightCamera.DisplayComponent.CameraActor) && (this.sJa(i), this.aJa(i), this.$pt.SetActorTag(e, t, i))
+            "StartLink" === e && (t = new UE.FName("CameraActor"), i = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.DisplayComponent.CameraActor) && (this.sJa(i), this.aJa(i), this.$pt.SetActorTag(e, t, i))
         }, this._cr = e => {
-            "StartLink" === e && (e = ModelManager_1.ModelManager.CameraModel.FightCamera.DisplayComponent.CameraActor) && this.hJa(e)
+            "StartLink" === e && (e = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.DisplayComponent.CameraActor) && this.hJa(e)
         }, this.n5a = e => {
             this.g8a = !0, this.ae = e, this.UiViewSequence?.StopSequenceByKey("Progress")
         }, this.p8a = () => {
@@ -47,7 +47,7 @@ class BattleLinkView extends UiViewBase_1.UiViewBase {
         this.g8a = !1, this.VJa = Time_1.Time.Now, this.$pt?.PlayLevelSequenceByName("StartLink")
     }
     OnBeforeHide() {
-        var e = ModelManager_1.ModelManager.CameraModel.FightCamera.DisplayComponent.CameraActor;
+        var e = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.DisplayComponent.CameraActor;
         e && this.hJa(e)
     }
     sJa(e) {

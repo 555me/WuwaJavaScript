@@ -68,7 +68,7 @@ class PlatformModel extends ModelBase_1.ModelBase {
         this.IsKeyFromGamepadKey(e.KeyName.toString()) && ((e = this.GetCurrentDeviceInputController()) ? MobileSwitchInputController_1.MobileSwitchInputController.SwitchToGamepad(e, "PressAnyKey") : Log_1.Log.CheckError() && Log_1.Log.Error("MobileInputSwitch", 10, "有手柄按钮输入但是识别不到对应的手柄设备"))
     }
     dWa(e) {
-        UE.KismetInputLibrary.Key_IsGamepadKey(e) ? this.RefreshPlatformByDevice("PressAnyKey") || Info_1.Info.SwitchInputControllerType(2, "PressAnyKey") : UE.KismetInputLibrary.Key_IsKeyboardKey(e) || UE.KismetInputLibrary.Key_IsMouseButton(e) ? Info_1.Info.SwitchInputControllerType(1, "PressAnyKey") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Platform", 87, "HandlePressAnyKeyInNotMobile:Touch", ["key", e.KeyName.toString()]), Info_1.Info.SwitchInputControllerType(5, "PressAnyKey"))
+        UE.KismetInputLibrary.Key_IsGamepadKey(e) ? this.RefreshPlatformByDevice("PressAnyKey") || Info_1.Info.SwitchInputControllerType(2, "PressAnyKey") : UE.KismetInputLibrary.Key_IsKeyboardKey(e) || UE.KismetInputLibrary.Key_IsMouseButton(e) ? Info_1.Info.SwitchInputControllerType(1, "PressAnyKey") : Info_1.Info.SwitchInputControllerType(5, "PressAnyKey")
     }
     OnPressAnyKey(e) {
         Info_1.Info.IsMobileInputModel() ? this.mWa(e) : this.dWa(e)

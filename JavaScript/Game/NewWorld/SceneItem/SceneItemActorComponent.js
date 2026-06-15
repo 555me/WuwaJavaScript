@@ -1,11 +1,11 @@
 "use strict";
 var SceneItemActorComponent_1, __decorate = this && this.__decorate || function(t, e, i, n) {
     var s, r = arguments.length,
-        o = r < 3 ? e : null === n ? n = Object.getOwnPropertyDescriptor(e, i) : n;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(t, e, i, n);
+        a = r < 3 ? e : null === n ? n = Object.getOwnPropertyDescriptor(e, i) : n;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(t, e, i, n);
     else
-        for (var a = t.length - 1; 0 <= a; a--)(s = t[a]) && (o = (r < 3 ? s(o) : 3 < r ? s(e, i, o) : s(e, i)) || o);
-    return 3 < r && o && Object.defineProperty(e, i, o), o
+        for (var o = t.length - 1; 0 <= o; o--)(s = t[o]) && (a = (r < 3 ? s(a) : 3 < r ? s(e, i, a) : s(e, i)) || a);
+    return 3 < r && a && Object.defineProperty(e, i, a), a
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
@@ -177,7 +177,7 @@ let SceneItemActorComponent = SceneItemActorComponent_1 = class SceneItemActorCo
     }
     OnStart() {
         var t;
-        return (void 0 !== this.Entity.GetComponent(169) || void 0 !== this.Entity.GetComponent(237)) && (this.OverrideStaticMeshFromSceneInteraction(), this.PhysicsMode = 0, (t = this.GetPrimitiveComponent()).SetCollisionEnabled(3), t = t?.BodyInstance) && (t.bLockXRotation = !1, t.bLockYRotation = !1, t.bLockZRotation = !1, t.LinearDamping = 1, t.AngularDamping = 1.5), this.gJl(), this.Vr(), !0
+        return (void 0 !== this.Entity.GetComponent(170) || void 0 !== this.Entity.GetComponent(238)) && (this.OverrideStaticMeshFromSceneInteraction(), this.PhysicsMode = 0, (t = this.GetPrimitiveComponent()).SetCollisionEnabled(3), t = t?.BodyInstance) && (t.bLockXRotation = !1, t.bLockYRotation = !1, t.bLockZRotation = !1, t.LinearDamping = 1, t.AngularDamping = 1.5), this.gJl(), this.Vr(), !0
     }
     gJl() {
         var t = this.CreatureDataInternal.GetPbDataId();
@@ -270,7 +270,7 @@ let SceneItemActorComponent = SceneItemActorComponent_1 = class SceneItemActorCo
             this.rmn ? this.gmn() : this.lua(), this.fmn(), TimerSystem_1.TimerSystem.Delay(() => {
                 this.RefreshShowActor()
             }, 250), this.kMl();
-            e = this.Entity.TimeDilation * (ModelManager_1.ModelManager.CharacterModel?.SelfCenteredTimeDilation ?? 1) * (this.Entity.GetComponent(219)?.CurrentTimeScale ?? 1);
+            e = this.Entity.TimeDilation * (ModelManager_1.ModelManager.CharacterModel?.SelfCenteredTimeDilation ?? 1) * (this.Entity.GetComponent(220)?.CurrentTimeScale ?? 1);
             this.UpdateAkFinalTimeScale(e, !0), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted), SceneInteractionManager_1.SceneInteractionManager.Get().EnableInteractionLevel(this.u9e), this.cca || (this.ToggleSceneInteractionVisible(!1, () => {
                 this.b4a()
             }, "SetupSceneInteractionWhenLoadCompleted, IsShowInternal is " + this.cca), this.cca = !0), UE.KuroDynamicGrassManager.GetInstance()?.SetGrassActorVisibleByEntity(this.CreatureData.GetPbDataId(), !1, this.ActorInternal)
@@ -359,6 +359,9 @@ let SceneItemActorComponent = SceneItemActorComponent_1 = class SceneItemActorCo
     GetActorInSceneInteractionOriginalRelTransform(t) {
         if (-1 !== this.u9e) return SceneInteractionManager_1.SceneInteractionManager.Get().GetActorOriginalRelTransform(this.u9e, t)
     }
+    GetRefActorsInSceneInteractionByTag(t) {
+        if (-1 !== this.u9e) return SceneInteractionManager_1.SceneInteractionManager.Get().GetRefSceneInteractionActorsByTag(this.u9e, t)
+    }
     GetAllActorsInSceneInteractionLevel() {
         if (-1 !== this.u9e) return SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionAllActorsInLevel(this.u9e)
     }
@@ -386,6 +389,9 @@ let SceneItemActorComponent = SceneItemActorComponent_1 = class SceneItemActorCo
     }
     SetActiveTagSequencePlaybackProgress(t, e) {
         -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().SetActiveTagSequencePlaybackProgress(this.u9e, t, e)
+    }
+    GetActiveTagSequenceDurationTime(t) {
+        if (-1 !== this.u9e) return SceneInteractionManager_1.SceneInteractionManager.Get().GetActiveTagSequenceDurationTime(this.u9e, t)
     }
     SetActiveTagSequenceDurationTime(t, e) {
         -1 !== this.u9e && SceneInteractionManager_1.SceneInteractionManager.Get().SetActiveTagSequenceDurationTime(this.u9e, t, e)
@@ -435,7 +441,7 @@ let SceneItemActorComponent = SceneItemActorComponent_1 = class SceneItemActorCo
         }
     }
     OnChangeTimeDilation(t) {
-        var t = t * (this.Entity.GetComponent(135)?.CurrentTimeScale ?? 1),
+        var t = t * (this.Entity.GetComponent(136)?.CurrentTimeScale ?? 1),
             e = (this.ActorInternal.CustomTimeDilation = t, this.GetInteractionMainActor());
         e?.IsValid() && e.SetTimeDilation(t)
     }
@@ -476,5 +482,5 @@ let SceneItemActorComponent = SceneItemActorComponent_1 = class SceneItemActorCo
         return this.CachedDesiredActorLocation.FromUeVector(e), this.IsChangingLocation = !0, t = t.SetActorTransformExceptSkeletalMesh(e, i, s, void 0, !0, !0), this.IsChangingLocation = !1, this.CheckIsForbidSettingLocAndRot(!0, !0), this.DebugMovementComp && this.DebugMovementComp.MarkDebugRecord(n + ".SetActorLocationAndRotationExceptMesh", 1), this.ResetTransformCachedTime(), t
     }
 };
-SceneItemActorComponent.Zsh = void 0, SceneItemActorComponent = SceneItemActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(217)], SceneItemActorComponent), exports.SceneItemActorComponent = SceneItemActorComponent;
+SceneItemActorComponent.Zsh = void 0, SceneItemActorComponent = SceneItemActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(218)], SceneItemActorComponent), exports.SceneItemActorComponent = SceneItemActorComponent;
 //# sourceMappingURL=SceneItemActorComponent.js.map

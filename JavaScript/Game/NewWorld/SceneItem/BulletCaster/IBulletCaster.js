@@ -28,7 +28,7 @@ class BulletCasterBase {
         this.sCl.length = 0, this.OnStop()
     }
     SetTimeDilationRespectOwnerEntity() {
-        var t = this.OwnerEntity.GetComponent(135),
+        var t = this.OwnerEntity.GetComponent(136),
             t = this.OwnerEntity.TimeDilation * (t?.CurrentTimeScale ?? 1);
         this.SetTimeDilation(t)
     }

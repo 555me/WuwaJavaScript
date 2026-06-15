@@ -9,8 +9,8 @@ const UE = require("ue"),
     RoleDevelopProjectWeaponRecommendItem_1 = require("./RoleDevelopProjectWeaponRecommendItem");
 class RoleDevelopProjectWeaponPanel extends RoleDevelopProjectBasePanel_1.RoleDevelopProjectBasePanel {
     constructor() {
-        super(...arguments), this.XGp = void 0, this.gSd = void 0, this.CSd = void 0, this.M7e = () => {
-            this.XGp = 1 === this.XGp ? 2 : 1, this.zGp()
+        super(...arguments), this.VVp = void 0, this.HVp = 0, this.gSd = void 0, this.CSd = void 0, this.M7e = () => {
+            this.VVp = 1 === this.VVp ? 2 : 1, this.jVp()
         }
     }
     OnRegisterComponent() {
@@ -26,14 +26,16 @@ class RoleDevelopProjectWeaponPanel extends RoleDevelopProjectBasePanel_1.RoleDe
         this.gSd.OnCommonItemCountAnyChange(e)
     }
     OnRefreshView(e) {
-        this.JGp(e), this.zGp()
+        var t = this.Data.GetId();
+        t === this.HVp && !e || (this.HVp = t, this.$Vp(), this.jVp())
     }
-    JGp(e = !1) {
-        void 0 !== this.XGp && !e || ((e = this.Data.GetDevelopRoleData().GetWeaponInstance()) && !ModelManager_1.ModelManager.WeaponModel.IsWeaponHighQuality(e) ? this.XGp = 2 : this.XGp = 1)
+    $Vp() {
+        var e = this.Data.GetDevelopRoleData().GetWeaponInstance();
+        e && !ModelManager_1.ModelManager.WeaponModel.IsWeaponHighQuality(e) ? this.VVp = 2 : this.VVp = 1
     }
-    zGp() {
+    jVp() {
         var e = this.Data;
-        this.gSd.SetUiActive(1 === this.XGp), this.CSd.SetUiActive(2 === this.XGp), (1 === this.XGp ? this.gSd : this.CSd).RefreshByData(e)
+        this.gSd.SetUiActive(1 === this.VVp), this.CSd.SetUiActive(2 === this.VVp), (1 === this.VVp ? this.gSd : this.CSd).RefreshByData(e)
     }
 }
 exports.RoleDevelopProjectWeaponPanel = RoleDevelopProjectWeaponPanel;

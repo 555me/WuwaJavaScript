@@ -58,11 +58,11 @@ class FurnitureCameraComponent {
     }
     t8g(e, r) {
         this.z5g = e;
-        var t = ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.PlayerComponent;
+        var t = ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.PlayerComponent;
         t && t.EnterFixSceneSubCamera(e.Pos, e.Rot, e.Fov, r.FadeInTime, 0, 1, void 0, 3, r.FadeInExp, 0, 0)
     }
     ExitFurnitureCamera() {
-        ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.PlayerComponent.ExitFixSceneSubCamera()
+        ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.PlayerComponent.ExitFixSceneSubCamera()
     }
     GetCameraMode() {
         return this.J5g

@@ -19,15 +19,15 @@ const UE = require("ue"),
     ]);
 class PinballShopItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ItemProxy = void 0, this.ItemBase = void 0, this.UDp = void 0, this.DDp = !1, this.Gsp = t => {
+        super(...arguments), this.ItemProxy = void 0, this.ItemBase = void 0, this.N2p = void 0, this.V2p = !1, this.Gsp = t => {
             var e = this.GetExtendToggle(1);
             e && e.SetToggleState(1, !1)
         }, this.Osp = t => {
             var e = this.GetExtendToggle(1);
             e && e.SetToggleState(0, !1)
-        }, this.Zep = t => {
+        }, this.otp = t => {
             var e;
-            this.ItemProxy?.RaycastTarget && ((e = this.ItemProxy.GoodsData) && 0 < (e = e.GetGoodsId()) && !ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked, e) && (ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked, e), ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked), 0 < (e = ModelManager_1.ModelManager.PinballModel?.ActivityData?.Id ?? 0) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e), this.xDp()), this.ItemProxy.OnBuyButtonClick())
+            this.ItemProxy?.RaycastTarget && ((e = this.ItemProxy.GoodsData) && 0 < (e = e.GetGoodsId()) && !ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked, e) && (ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked, e), ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked), 0 < (e = ModelManager_1.ModelManager.PinballModel?.ActivityData?.Id ?? 0) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e), this.H2p()), this.ItemProxy.OnBuyButtonClick())
         }
     }
     OnRegisterComponent() {
@@ -47,24 +47,24 @@ class PinballShopItem extends UiPanelBase_1.UiPanelBase {
             [12, UE.UIText],
             [13, UE.UISprite]
         ], this.BtnBindInfo = [
-            [1, this.Zep]
+            [1, this.otp]
         ]
     }
     OnStart() {
         this.ItemBase = new PinballItemView_1.PinballItemView;
         var t, e = this.GetExtendToggle(1);
         e && ((t = e.GetOwner()) && this.ItemBase.CreateThenShowByActorAsync(t).then(() => {
-            this.DDp = !0, this.xDp()
+            this.V2p = !0, this.H2p()
         }), e.bToggleOnSelect = !1, e.bCheckToggleSelected = !1, e.OnPointEnterCallBack.Bind(this.Gsp), e.OnPointExitCallBack.Bind(this.Osp))
     }
     OnBeforeDestroy() {
-        this.UDp = void 0, this.DDp = !1
+        this.N2p = void 0, this.V2p = !1
     }
     RefreshByData(t) {
-        (this.ItemProxy = t) && (this.UDp = t, this.xDp(), this.RefreshQualitySprite(), this.RefreshUtilityColor(), this.RefreshItemCost(), this.RefreshItemIcon(), this.RefreshPriceInfo(), this.RefreshTips(), this.RefreshLockState(), this.RefreshSoldOutState(), this.RefreshPurchaseLimit(), this.RefreshDiscount())
+        (this.ItemProxy = t) && (this.N2p = t, this.H2p(), this.RefreshQualitySprite(), this.RefreshUtilityColor(), this.RefreshItemCost(), this.RefreshItemIcon(), this.RefreshPriceInfo(), this.RefreshTips(), this.RefreshLockState(), this.RefreshSoldOutState(), this.RefreshPurchaseLimit(), this.RefreshDiscount())
     }
-    xDp() {
-        this.DDp && this.ItemBase && this.UDp && this.ItemBase.RefreshByShopData(this.UDp)
+    H2p() {
+        this.V2p && this.ItemBase && this.N2p && this.ItemBase.RefreshByShopData(this.N2p)
     }
     RefreshQualitySprite() {
         var t, e;
@@ -95,9 +95,9 @@ class PinballShopItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshSoldOutState() {
         var t, e;
-        this.ItemProxy && (e = this.GetItem(6), t = this.ItemProxy, e.SetUIActive(t.SoldOutItemVisible), t.SoldOutItemVisible) && t.SoldOutTextData && (e = this.x2p(e)) && GameplayShopUtil_1.GameplayShopUtil.SetText(e, t.SoldOutTextData)
+        this.ItemProxy && (e = this.GetItem(6), t = this.ItemProxy, e.SetUIActive(t.SoldOutItemVisible), t.SoldOutItemVisible) && t.SoldOutTextData && (e = this.y3p(e)) && GameplayShopUtil_1.GameplayShopUtil.SetText(e, t.SoldOutTextData)
     }
-    x2p(t) {
+    y3p(t) {
         var e = t.GetOwner();
         if (e) {
             e = e.GetComponentByClass(UE.UIText.StaticClass());

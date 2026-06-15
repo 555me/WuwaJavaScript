@@ -141,9 +141,9 @@ class RoleIconItem extends UiPanelBase_1.UiPanelBase {
         this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem)
     }
     Refresh(e) {
-        this.jPt = e.GetRoleConfig().QualityId, this.SetRoleIconByRoleIdOrSkinId(e.GetRoleConfig().RoleHeadIconBig, this.GetTexture(0), e.GetRoleId(), e.GetRoleSkinId(), void 0, "RoleRootView"), this.mFe(this.jPt), this.i2p(this.jPt)
+        this.jPt = e.GetRoleConfig().QualityId, this.SetRoleIconByRoleIdOrSkinId(e.GetRoleConfig().RoleHeadIconBig, this.GetTexture(0), e.GetRoleId(), e.GetRoleSkinId(), void 0, "RoleRootView"), this.mFe(this.jPt), this.lNp(this.jPt)
     }
-    i2p(e) {
+    lNp(e) {
         4 === e ? this.$pt.PlaySequencePurely("Purple") : 5 === e && this.$pt.PlaySequencePurely("Yellow")
     }
     PlaySelectSequence() {

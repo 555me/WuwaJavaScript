@@ -55,6 +55,9 @@ let UiDecorationLoadComponent = class UiDecorationLoadComponent extends UiModelC
     GetAnimClassPath() {
         return this.GetDecorationConfig(this.UiModelDataComponent.ModelConfigId).AnimBlueprint.ToAssetPathName()
     }
+    GetUiAnimClassPath() {
+        return this.GetDecorationConfig(this.UiModelDataComponent.ModelConfigId).UIAnimBlueprint.ToAssetPathName()
+    }
     IsSetMasterFollow() {
         return this.GetDecorationConfig(this.UiModelDataComponent.ModelConfigId).SetMasterFollow
     }
@@ -67,6 +70,9 @@ let UiDecorationLoadComponent = class UiDecorationLoadComponent extends UiModelC
     GetSubMeshName() {
         return this.GetDecorationConfig(this.UiModelDataComponent.ModelConfigId).SubMeshName
     }
+    GetAttachActorComponent() {
+        return this.UiAttachActorComponent
+    }
     SetAttachActorComponent(e) {
         this.UiAttachActorComponent = e
     }
@@ -75,8 +81,8 @@ let UiDecorationLoadComponent = class UiDecorationLoadComponent extends UiModelC
     }
     LoadModel(i, s, o = 0) {
         1 === this.UiModelDataComponent?.GetModelLoadState() && (this.CancelLoad(), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Character", 43, "取消上一个模型加载"), this.UiModelDataComponent?.ClearLoadingVisible(), i && this.UiModelDataComponent?.SetVisible(!1), this.UiModelDataComponent?.SetModelLoadState(1);
-        var e = this.GetAnimClassPath();
-        StringUtils_1.StringUtils.IsEmpty(e) ? this.OnPostLoadAnimClass(void 0, e, i, s, o) : this.zY1 = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Class, (e, t) => {
+        let e = this.GetUiAnimClassPath();
+        StringUtils_1.StringUtils.IsEmpty(e) && (e = this.GetAnimClassPath()), StringUtils_1.StringUtils.IsEmpty(e) ? this.OnPostLoadAnimClass(void 0, e, i, s, o) : this.zY1 = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Class, (e, t) => {
             this.zY1 = ResourceSystem_1.ResourceSystem.InvalidId, this.OnPostLoadAnimClass(e, t, i, s, o)
         }, 100, "Ui.UiSceneModel")
     }
@@ -100,5 +106,5 @@ let UiDecorationLoadComponent = class UiDecorationLoadComponent extends UiModelC
         this.MeshStreamTaskId !== MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID && (ControllerHolder_1.ControllerHolder.MeshStreamController.RemoveMeshStreamTask(this.MeshStreamTaskId), this.MeshStreamTaskId = MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID)
     }
 };
-UiDecorationLoadComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(41)], UiDecorationLoadComponent), exports.UiDecorationLoadComponent = UiDecorationLoadComponent;
+UiDecorationLoadComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(42)], UiDecorationLoadComponent), exports.UiDecorationLoadComponent = UiDecorationLoadComponent;
 //# sourceMappingURL=UIDecorationLoadComponent.js.map

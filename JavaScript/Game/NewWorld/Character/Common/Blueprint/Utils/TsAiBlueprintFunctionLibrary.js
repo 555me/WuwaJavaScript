@@ -23,7 +23,7 @@ class TsAiBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static CheckPlayerGameplayTag(t, e) {
         var a = Global_1.Global.BaseCharacter;
-        return !!a && !!(a = a.CharacterActorComponent.Entity.GetComponent(220)) && a.HasTag(e?.TagId)
+        return !!a && !!(a = a.CharacterActorComponent.Entity.GetComponent(221)) && a.HasTag(e?.TagId)
     }
     static RestartBehaviorTree(t) {
         t = EntitySystem_1.EntitySystem.GetComponent(t, 52);
@@ -45,43 +45,43 @@ class TsAiBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         return !!t && !!(t = t.TsAiController.AiController.NpcDecision) && t.CheckPlayerAttack
     }
     static UpdateInteractionComponent(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 131);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 132);
         t && t.ForceUpdate()
     }
     static OnPlayerAttack(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 201);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 202);
         t && t.OnPlayerAttack()
     }
     static OnPlayerImpact(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 201);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 202);
         t && t.OnPlayerImpact()
     }
     static OnPlayerAttackBegin(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 201);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 202);
         t && t.OnPlayerAttackBegin()
     }
     static OnPlayerImpactBegin(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 201);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 202);
         t && t.OnPlayerImpactBegin()
     }
     static OnPlayerAttackEnd(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 201);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 202);
         t && t.OnPlayerAttackEnd()
     }
     static OnPlayerImpactEnd(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 201);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 202);
         t && t.OnPlayerImpactEnd()
     }
     static UpdateNpcPerformData(t, e, a, r, i) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 201);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 202);
         t && ((0, puerts_1.$set)(e, t.IsBeingAttacked), (0, puerts_1.$set)(a, t.IsBeingImpacted), (0, puerts_1.$set)(r, t.CollisionDirection), (0, puerts_1.$set)(i, t.CollisionStrength))
     }
     static UpdateNpcStateData(t, e) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 201);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 202);
         t && (0, puerts_1.$set)(e, t.CurAnimState)
     }
     static GetAndResetNoTransitionSwitch(t) {
-        var e, t = EntitySystem_1.EntitySystem.GetComponent(t, 201);
+        var e, t = EntitySystem_1.EntitySystem.GetComponent(t, 202);
         return !!t && (e = t.IsNoTransitionSwitch, t.IsNoTransitionSwitch = !1, e)
     }
     static IsAiDriver(t) {

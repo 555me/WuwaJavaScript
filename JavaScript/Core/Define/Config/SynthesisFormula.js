@@ -44,6 +44,9 @@ class SynthesisFormula {
     get TypeId() {
         return this.typeid()
     }
+    get IsCollect() {
+        return this.iscollect()
+    }
     get Unlock() {
         return this.unlock()
     }
@@ -124,40 +127,44 @@ class SynthesisFormula {
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    unlock() {
+    iscollect() {
         var t = this.J7.__offset(this.z7, 28);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
+    }
+    unlock() {
+        var t = this.J7.__offset(this.z7, 30);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
     limitcount() {
-        var t = this.J7.__offset(this.z7, 30);
+        var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     permanentlimit() {
-        var t = this.J7.__offset(this.z7, 32);
+        var t = this.J7.__offset(this.z7, 34);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     GetRolelistAt(t) {
         return this.rolelist(t)
     }
     rolelist(t) {
-        var i = this.J7.__offset(this.z7, 34);
+        var i = this.J7.__offset(this.z7, 36);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     rolelistLength() {
-        var t = this.J7.__offset(this.z7, 34);
+        var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     rolelistArray() {
-        var t = this.J7.__offset(this.z7, 34);
+        var t = this.J7.__offset(this.z7, 36);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     composecontent(t) {
-        var i = this.J7.__offset(this.z7, 36),
+        var i = this.J7.__offset(this.z7, 38),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     composebackground(t) {
-        var i = this.J7.__offset(this.z7, 38),
+        var i = this.J7.__offset(this.z7, 40),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }

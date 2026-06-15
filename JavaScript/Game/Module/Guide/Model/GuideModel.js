@@ -11,6 +11,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     UiLayer_1 = require("../../../Ui/UiLayer"),
     UiManager_1 = require("../../../Ui/UiManager"),
     GuideController_1 = require("../GuideController"),
+    GuideTestUtil_1 = require("../GuideTestUtil"),
     GuideGroupInfo_1 = require("./GuideGroupInfo");
 class GuideModel extends ModelBase_1.ModelBase {
     constructor() {
@@ -154,17 +155,17 @@ class GuideModel extends ModelBase_1.ModelBase {
                 if (this.CanGroupInvoke(e)) {
                     var r, o, s = [];
                     for ([r, o] of this.CurrentGroupMap) {
-                        var d = ConfigManager_1.ConfigManager.GuideConfig.GetGroup(r);
-                        if (void 0 === d) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 64, "当前引导组缓存不存在客户端配置", ["组Id", r]));
-                        if (d.Priority > t.Priority) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "引导组当前缓存中存在更高优先级的引导, 不能触发新引导", ["当前组Id", e], ["高优先级组Id", r]));
+                        var u = ConfigManager_1.ConfigManager.GuideConfig.GetGroup(r);
+                        if (void 0 === u) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 64, "当前引导组缓存不存在客户端配置", ["组Id", r]));
+                        if (u.Priority > t.Priority) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "引导组当前缓存中存在更高优先级的引导, 不能触发新引导", ["当前组Id", e], ["高优先级组Id", r]));
                         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "新引导组优先级校验通过", ["当前组Id", r], ["新组Id", e], ["当前步骤Id", o.CurrentGuideStep?.Id], ["当前组ExcludeStepIdSet", o.BreakExcludeStepIdSet]);
                         let i = o.CurrentGuideStep?.Id ?? 0;
                         0 === i && (i = o.StepInfoList[0]?.Id ?? 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Guide", 95, "[TryGetGuideGroup.优先级校验] 当前引导步骤为0，使用第一个步骤Id", ["当前组Id", r], ["第一个步骤Id", i]), o.BreakExcludeStepIdSet?.has(i) && s.push(r)
                     }
                     var i = t.OnlineMode;
                     if (GuideController_1.GuideController.CheckAvailableWhenOnline(i)) {
-                        var u = t.OpenLimitCondition;
-                        if (!u || this.IsGmInvoke || ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(u.toString(), void 0)) {
+                        var d = t.OpenLimitCondition;
+                        if (!d || this.IsGmInvoke || ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(d.toString(), void 0)) {
                             var a = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
                             if (GuideModel.CheckDungeonAvailable(e, a)) {
                                 if (0 < s.length)
@@ -173,7 +174,7 @@ class GuideModel extends ModelBase_1.ModelBase {
                                 return this.CurrentGroupMap.set(n.Id, n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "创建引导组数据成功", ["组Id", e]), n
                             }
                             Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "引导组的副本Id与当前所在副本不匹配", ["组Id", e], ["当前所在副本Id", a])
-                        } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "引导组的入队条件组不通过", ["组Id", e], ["conditionGroupId", u])
+                        } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "引导组的入队条件组不通过", ["组Id", e], ["conditionGroupId", d])
                     } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 64, "引导组用于是否联机的情况不匹配", ["组Id", e], ["OnlineMode", i], ["是否处于联机", ModelManager_1.ModelManager.GameModeModel.IsMulti])
                 } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "引导组服务端已记录完成且未配置为可重复完成, 不能重复执行", ["组Id", e]);
             else Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "引导组的客户端配置不存在, 无法创建", ["组Id", e])
@@ -233,6 +234,7 @@ class GuideModel extends ModelBase_1.ModelBase {
         return Array.from(e)
     }
     static CheckDungeonAvailable(i, e, t = !1) {
+        if (GuideTestUtil_1.GuideTestUtil.CheckIsTestGroup(i)) return !0;
         i = ConfigManager_1.ConfigManager.GuideConfig?.GetGroup(i);
         if (i) {
             if (!i.DungeonSets || 0 === i.DungeonSets.length) return i.DungeonId.includes(e);

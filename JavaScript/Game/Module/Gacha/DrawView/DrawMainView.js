@@ -47,7 +47,7 @@ class DrawMainView extends GachaSceneView_1.GachaSceneView {
         ]
     }
     OnAfterOpenUiScene() {
-        this.AHt = CameraController_1.CameraController.Model.CurrentCameraActor;
+        this.AHt = CameraController_1.CameraController.MainModel.CurrentCameraActor;
         var e = ModelManager_1.ModelManager.GachaModel.CurGachaResult.length;
         let t = 1;
         ModelManager_1.ModelManager.GachaModel.CurGachaResult.forEach((e, i) => {
@@ -94,7 +94,7 @@ class DrawMainView extends GachaSceneView_1.GachaSceneView {
         }), this.DHt = void 0, this.SPe.Clear()
     }
     OnTick(e) {
-        this.PHt?.SceneCameraActor.IsValid() && ModelManager_1.ModelManager.CameraModel.CurrentCameraActor !== this.PHt.SceneCameraActor && !this.kHt && CameraController_1.CameraController.SetViewTarget(this.PHt.SceneCameraActor, "DrawMainView.OnTick"), this.QHt || this.XHt || this.kHt || (this.KHt += e, this.KHt >= 2 * CommonDefine_1.MILLIONSECOND_PER_SECOND && (this.SPe.PlayLevelSequenceByName("DrawTipsShow"), this.XHt = !0))
+        this.PHt?.SceneCameraActor.IsValid() && ModelManager_1.ModelManager.CameraModel.MainModel.CurrentCameraActor !== this.PHt.SceneCameraActor && !this.kHt && CameraController_1.CameraController.SetViewTarget(this.PHt.SceneCameraActor, "DrawMainView.OnTick"), this.QHt || this.XHt || this.kHt || (this.KHt += e, this.KHt >= 2 * CommonDefine_1.MILLIONSECOND_PER_SECOND && (this.SPe.PlayLevelSequenceByName("DrawTipsShow"), this.XHt = !0))
     }
     PlayShowSequence() {
         this.PHt.SetActorHiddenInGame(!0), this.GetButton(1).RootUIComp?.SetUIActive(!0), this.GetDraggable(0).GetOwner().GetComponentByClass(UE.UIItem.StaticClass()).SetUIActive(!1), this.DHt?.SequencePlayer.Play()

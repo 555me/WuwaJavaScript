@@ -45,7 +45,7 @@ class LevelEventCaptureRequest extends LevelGeneralBase_1.LevelEventBase {
                         o = (i(this.E0), ModelManager_1.ModelManager.VisionCaptureModel?.AllVisionEntityIds);
                     if (o)
                         for (const h of o.keys()) i(h);
-                    var o = EntitySystem_1.EntitySystem.Get(this.E0).GetComponent(217).ActorLocationProxy,
+                    var o = EntitySystem_1.EntitySystem.Get(this.E0).GetComponent(218).ActorLocationProxy,
                         s = Vector_1.Vector.Distance(o, l),
                         s = MathUtils_1.MathUtils.Clamp(s, e, p);
                     let n = MathUtils_1.MathUtils.GetNextPointWithDistance(l, o, s);
@@ -62,7 +62,7 @@ class LevelEventCaptureRequest extends LevelGeneralBase_1.LevelEventBase {
                             let e = !0;
                             for (const o of t) {
                                 var r = EntitySystem_1.EntitySystem.Get(o);
-                                r?.Valid && (this.kLe(a, o), r = r.GetComponent(159)) && (e ? (e = !1, r.ExecuteCapture(this.NLe, n)) : r.AfterCapture())
+                                r?.Valid && (this.kLe(a, o), r = r.GetComponent(160)) && (e ? (e = !1, r.ExecuteCapture(this.NLe, n)) : r.AfterCapture())
                             }
                             this.FinishExecute(!0)
                         } else this.FinishExecute(!1)
@@ -80,7 +80,7 @@ class LevelEventCaptureRequest extends LevelGeneralBase_1.LevelEventBase {
     }
     OLe(e) {
         var e = EntitySystem_1.EntitySystem.Get(e);
-        e && (e = e.GetComponent(159)) && e.ExecuteCapture(this.NLe)
+        e && (e = e.GetComponent(160)) && e.ExecuteCapture(this.NLe)
     }
     OnReset() {
         this.NLe = void 0, this.E0 = 0
@@ -94,15 +94,15 @@ class LevelEventCaptureRequest extends LevelGeneralBase_1.LevelEventBase {
                 var o, n, a = (0, puerts_1.$ref)(new UE.Vector2D(0, 0));
                 for (const l of r.keys()) t.includes(l) || (o = EntitySystem_1.EntitySystem.Get(l))?.Valid && (n = o.GetComponent(1).ActorLocation, UE.GameplayStatics.D_ProjectWorldToScreen(e, n, a, !1)) && t.push(o.Id)
             }
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "批量收集视口内的所有声骸 数量", ["", t.length]), this.R4p(t)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "批量收集视口内的所有声骸 数量", ["", t.length]), this.IYp(t)
         }
     }
-    static R4p(e) {
+    static IYp(e) {
         0 !== e.length && BattleNetController_1.BattleNetController.RequestBatchCaptureEntity(e).then(e => {
             if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "批量收集掉落的幻象 成功", ["", e.length]), 0 < e.length)
                 for (const r of e) {
                     var t = EntitySystem_1.EntitySystem.Get(r);
-                    t?.Valid && (t = t.GetComponent(159)) && t.AfterCapture(!0)
+                    t?.Valid && (t = t.GetComponent(160)) && t.AfterCapture(!0)
                 }
         })
     }

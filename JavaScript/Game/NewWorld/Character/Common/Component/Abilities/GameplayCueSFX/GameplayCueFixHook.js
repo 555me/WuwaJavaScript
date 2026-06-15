@@ -25,20 +25,20 @@ class GameplayCueFixHook extends GameplayCueBase_1.GameplayCueBase {
         this.$$o && (this.$$o.Destroy(), this.$$o = void 0), this.VWs?.RoleTeleport.Remove(this._1n), this.VWs = void 0
     }
     STl() {
-        return this.rim().GetCurrentTargetLocation().ToUeVector()
+        return this.tV0().GetCurrentTargetLocation().ToUeVector()
     }
     MTl() {
-        return this.rim().GetCurrentPathwayEndLocation().ToUeVector()
+        return this.tV0().GetCurrentPathwayEndLocation().ToUeVector()
     }
     yTl() {
-        return this.rim().GetIsInLastPathway()
+        return this.tV0().GetIsInLastPathway()
     }
     ETl() {
-        return this.rim().GetCurrentTargetEnterPortalCapture()
+        return this.tV0().GetCurrentTargetEnterPortalCapture()
     }
-    rim() {
+    tV0() {
         var t = this.EntityHandle.Entity.GetComponent(109);
-        return t || this.EntityHandle.Entity.GetComponent(253)?.Driver?.GetComponent(109)
+        return t || this.EntityHandle.Entity.GetComponent(254)?.Driver?.GetComponent(109)
     }
 }
 exports.GameplayCueFixHook = GameplayCueFixHook;

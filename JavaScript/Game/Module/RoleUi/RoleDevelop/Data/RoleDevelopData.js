@@ -10,7 +10,7 @@ const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     RoleDevelopRoleProspectData_1 = require("./RoleDevelopRoleProspectData");
 class RoleDevelopData {
     constructor(e) {
-        this.xe = 0, this.oGp = void 0, this.nGp = void 0, this.xe = e
+        this.xe = 0, this.z4p = void 0, this.J4p = void 0, this.xe = e
     }
     GetId() {
         return this.xe
@@ -18,12 +18,12 @@ class RoleDevelopData {
     GetDevelopRoleData() {
         var e = RoleDevelopUtil_1.RoleDevelopUtil.IsProspectRole(this.xe),
             o = e ? 1 : 0;
-        return this.oGp && this.oGp.GetRoleType() === o || (this.oGp = new(e ? RoleDevelopRoleProspectData_1.RoleDevelopRoleProspectData : RoleDevelopRoleData_1.RoleDevelopRoleData)(this.xe)), this.oGp
+        return this.z4p && this.z4p.GetRoleType() === o || (this.z4p = new(e ? RoleDevelopRoleProspectData_1.RoleDevelopRoleProspectData : RoleDevelopRoleData_1.RoleDevelopRoleData)(this.xe)), this.z4p
     }
     GetProjectData() {
         var e = RoleDevelopUtil_1.RoleDevelopUtil.IsProspectRole(this.xe),
             o = e ? 1 : 0;
-        return this.nGp && this.nGp.GetRoleType() === o || (o = this.GetDevelopRoleData(), this.nGp = new(e ? RoleDevelopProjectProspectData_1.RoleDevelopProjectProspectData : RoleDevelopProjectData_1.RoleDevelopProjectData)(this.xe, o)), this.nGp
+        return this.J4p && this.J4p.GetRoleType() === o || (o = this.GetDevelopRoleData(), this.J4p = new(e ? RoleDevelopProjectProspectData_1.RoleDevelopProjectProspectData : RoleDevelopProjectData_1.RoleDevelopProjectData)(this.xe, o)), this.J4p
     }
     GetHotRoleTag() {
         var e;

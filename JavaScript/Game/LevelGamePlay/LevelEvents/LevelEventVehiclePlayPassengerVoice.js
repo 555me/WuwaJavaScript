@@ -10,7 +10,7 @@ class LevelEventVehiclePlayPassengerVoice extends LevelGeneralBase_1.LevelEventB
     ExecuteNew(e, a) {
         var l = e;
         if (l) {
-            switch (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 42, "[LevelEventVehiclePlayPassengerVoice] 进入触发器"), Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(245)?.VehicleType) {
+            switch (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 42, "[LevelEventVehiclePlayPassengerVoice] 进入触发器"), Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(246)?.VehicleType) {
                 case "Gongduola":
                     if (ModelManager_1.ModelManager.GameAudioModel?.CheckRideSharingState()) return this.gZm(l) ? (ModelManager_1.ModelManager.GameAudioModel?.PlayRideSharingPlotAudio(l.TriggerType), void this.FinishExecute(!0)) : void this.FinishExecute(!1);
                     break;

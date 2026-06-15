@@ -30,10 +30,10 @@ class InstanceGameplayModeController extends ControllerBase_1.ControllerBase {
         0 !== (ModelManager_1.ModelManager.InstanceGameplayModeModel.DefaultCameraMode = e) && 1 === e && this.Rt1(t)
     }
     static Rt1(e) {
-        ModelManager_1.ModelManager.CameraModel.CreateFreeCamera(), ModelManager_1.ModelManager.CameraModel.FreeCamera.LogicComponent.InitConfig(e), ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(5)
+        ModelManager_1.ModelManager.CameraModel.MainModel.CreateFreeCamera(), ModelManager_1.ModelManager.CameraModel.MainModel.FreeCamera.LogicComponent.InitConfig(e), ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(5)
     }
     static bt1() {
-        ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(5), ModelManager_1.ModelManager.CameraModel.DestroyFreeCamera()
+        ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(5), ModelManager_1.ModelManager.CameraModel.MainModel.DestroyFreeCamera()
     }
     static DisableAllPlayerRole() {
         var e, t, n = ModelManager_1.ModelManager.CreatureModel.GetAllEntities();

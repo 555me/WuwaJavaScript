@@ -179,7 +179,7 @@ class SpringManorWeaponExhibitView extends UiViewBase_1.UiViewBase {
     Cmg(i) {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i);
         if (t) {
-            t = t.Entity.GetComponent(353);
+            t = t.Entity.GetComponent(357);
             if (t) return t;
             Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, `刷新场景物品展示模型失败，PbDataId: ${i}，Entity没有ActorComponent`)
         }

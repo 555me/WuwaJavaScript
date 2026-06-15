@@ -28,9 +28,9 @@ class StrengthHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
             this.vni && this.vni.SetVisible(!i, 1)
         }, this.jHg = (t, i) => {
             this.vni && this.vni.SetFirstPersonState(i)
-        }, this.JEp = (t, i) => {
+        }, this.YTp = (t, i) => {
             this.vni && this.vni.SetOverShoulderState(i)
-        }, this.gdp = (t, i) => {
+        }, this.Emp = (t, i) => {
             var e;
             i && (e = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData(), this.zAl(e)), this.vni && this.vni.UpdateMotorBarState(i)
         }
@@ -55,7 +55,7 @@ class StrengthHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
     }
     c$e(t) {
         var i;
-        t && (i = t.EntityHandle.Id, this.Rni !== i) && (this.Rni = i, this.X9e = t.EntityHandle, EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t.EntityHandle, EventDefine_1.EEventName.RemoveEntity, this.zpe), i = t.GameplayTagComponent) && (this.mdt(i, flyTag, this.UWi), this.mdt(i, motorcycleTag, this.UWi), this.mdt(i, mechanicalTag, this.UWi), this.mdt(i, -689911122, this.VQ_, !0), this.mdt(i, 591434694, this.jHg, !0), this.mdt(i, -967083046, this.JEp, !0), this.mdt(i, motorcycleFlyTag, this.gdp, !0), this.vni?.SetDriving(i.HasTag(motorcycleTag)))
+        t && (i = t.EntityHandle.Id, this.Rni !== i) && (this.Rni = i, this.X9e = t.EntityHandle, EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t.EntityHandle, EventDefine_1.EEventName.RemoveEntity, this.zpe), i = t.GameplayTagComponent) && (this.mdt(i, flyTag, this.UWi), this.mdt(i, motorcycleTag, this.UWi), this.mdt(i, mechanicalTag, this.UWi), this.mdt(i, -689911122, this.VQ_, !0), this.mdt(i, 591434694, this.jHg, !0), this.mdt(i, -967083046, this.YTp, !0), this.mdt(i, motorcycleFlyTag, this.Emp, !0), this.vni?.SetDriving(i.HasTag(motorcycleTag)))
     }
     m$e(t) {
         if (t?.Valid && this.Rni === t.Id) {

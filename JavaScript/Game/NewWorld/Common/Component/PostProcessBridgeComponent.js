@@ -92,5 +92,5 @@ let PostProcessBridgeComponent = PostProcessBridgeComponent_1 = class PostProces
         return this.jnn && (this.jnn.RemoveOnPlayerOverlapCallback(this.Znn), this.jnn = void 0), this.gU = !1, Info_1.Info.EnableForceTick || ComponentForceTickController_1.ComponentForceTickController.UnregisterTick(this), !0
     }
 };
-PostProcessBridgeComponent = PostProcessBridgeComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(118)], PostProcessBridgeComponent), exports.PostProcessBridgeComponent = PostProcessBridgeComponent;
+PostProcessBridgeComponent = PostProcessBridgeComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(119)], PostProcessBridgeComponent), exports.PostProcessBridgeComponent = PostProcessBridgeComponent;
 //# sourceMappingURL=PostProcessBridgeComponent.js.map

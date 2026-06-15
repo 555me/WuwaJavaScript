@@ -32,19 +32,19 @@ class LinkageRewardActivityController extends ActivityControllerBase_1.ActivityC
             const l = Protocol_1.Aki.Protocol.QZC.Proto_NormalCheckIn;
             var n = i.GetUnlockUnclaimedRewardIds(o);
             const s = i.GetUnlockUnclaimedRewardIds(l),
-                c = this.U5p(n, o),
-                _ = this.U5p(s, l);
+                c = this.z$p(n, o),
+                _ = this.z$p(s, l);
             if (0 < n.length && 0 < s.length) {
                 const v = [];
                 void this.GetRewardById(t, n[0], o, n, e => {
                     e ? (v.push(...c), this.GetRewardById(t, s[0], l, s, e => {
-                        e && v.push(..._), this.A5p(this.CYp(v)), a?.()
+                        e && v.push(..._), this.J$p(this.Kl0(v)), a?.()
                     })) : a?.()
                 })
             } else 0 < n.length ? this.GetRewardById(t, n[0], o, n, e => {
-                e && this.A5p(c), a?.()
+                e && this.J$p(c), a?.()
             }) : 0 < s.length ? this.GetRewardById(t, s[0], l, s, e => {
-                e && this.A5p(_), a?.()
+                e && this.J$p(_), a?.()
             }) : this.GetRewardById(t, e, r, [e], () => {
                 a?.()
             })
@@ -64,7 +64,7 @@ class LinkageRewardActivityController extends ActivityControllerBase_1.ActivityC
     static RSc(e) {
         return ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)
     }
-    static U5p(e, t) {
+    static z$p(e, t) {
         var r = new Map;
         for (const _ of e) {
             var a = ConfigManager_1.ConfigManager.LinkageRewardActivityConfig?.GetById(_);
@@ -82,10 +82,10 @@ class LinkageRewardActivityController extends ActivityControllerBase_1.ActivityC
         }
         return Array.from(r.values())
     }
-    static A5p(e) {
+    static J$p(e) {
         e.length <= 0 || ControllerHolder_1.ControllerHolder.ItemRewardController.OpenCommonRewardView(1009, e)
     }
-    static CYp(e) {
+    static Kl0(e) {
         var t = new Map;
         for (const i of e) {
             var r = i.ConfigId,

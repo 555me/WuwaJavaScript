@@ -26,7 +26,7 @@ const Time_1 = require("../../../Core/Common/Time"),
     COMMON_ROLE_STATE_MACHINE = "SM_RoleBeHit";
 class AiStateMachineGroup {
     constructor(t) {
-        this.Kre = 0, this.Qre = 0, this.Xre = 0, this.$re = 0, this.Entity = void 0, this.StateMachineComp = void 0, this.ActorComp = void 0, this.Yre = void 0, this.Jre = void 0, this.mCp = -1, this.gCp = -1, this.NodeMap = void 0, this.NodeMapByName = void 0, this.NodeDataMap = void 0, this.NodeReferenceMap = void 0, this.NodeOverrideMap = void 0, this.StateMachines = void 0, this.StateMachineMap = void 0, this.SwitchStateFrequencyMonitor = void 0, this.LastActivatedStates = void 0, this.Inited = !1, this.StateMachinesActivated = !1, this.AnyChange = !1, this.Rjd = 0, this.wjd = !1, this.zre = void 0, this.ErrorMessage = void 0, this.OnDeath = () => {
+        this.Kre = 0, this.Qre = 0, this.Xre = 0, this.$re = 0, this.Entity = void 0, this.StateMachineComp = void 0, this.ActorComp = void 0, this.Yre = void 0, this.Jre = void 0, this.Kpp = -1, this.Qpp = -1, this.NodeMap = void 0, this.NodeMapByName = void 0, this.NodeDataMap = void 0, this.NodeReferenceMap = void 0, this.NodeOverrideMap = void 0, this.StateMachines = void 0, this.StateMachineMap = void 0, this.SwitchStateFrequencyMonitor = void 0, this.LastActivatedStates = void 0, this.Inited = !1, this.StateMachinesActivated = !1, this.AnyChange = !1, this.Rjd = 0, this.wjd = !1, this.zre = void 0, this.ErrorMessage = void 0, this.OnDeath = () => {
             var t = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(this.Entity);
             if (t?.EntityType !== Protocol_1.Aki.Protocol.kks.Proto_Player && this.StateMachinesActivated) {
                 for (const i of this.StateMachines) i.Activated && i.Exit();
@@ -83,19 +83,19 @@ class AiStateMachineGroup {
         return this.Jre?.get(t)
     }
     SetMontagePredictEndParams(t, i) {
-        this.mCp = t, this.gCp = i, CombatLog_1.CombatLog.Info("StateMachineNew", this.Entity, "设置MontageTask先行结束时间参数", ["montageHash", t], ["duration", i])
+        this.Kpp = t, this.Qpp = i, CombatLog_1.CombatLog.Info("StateMachineNew", this.Entity, "设置MontageTask先行结束时间参数", ["montageHash", t], ["duration", i])
     }
     GetMontagePredictEndHash() {
-        return this.mCp
+        return this.Kpp
     }
     GetMontagePredictEndDuration() {
-        return this.gCp
+        return this.Qpp
     }
     HasValidMontagePredictEndParams() {
-        return -1 !== this.mCp && -1 !== this.gCp
+        return -1 !== this.Kpp && -1 !== this.Qpp
     }
     ClearMontagePredictEndParams() {
-        CombatLog_1.CombatLog.Info("StateMachineNew", this.Entity, "清除MontageTask先行结束时间参数", ["montageHash", this.mCp]), this.mCp = -1, this.gCp = -1
+        CombatLog_1.CombatLog.Info("StateMachineNew", this.Entity, "清除MontageTask先行结束时间参数", ["montageHash", this.Kpp]), this.Kpp = -1, this.Qpp = -1
     }
     RegisterNode(t) {
         var i;

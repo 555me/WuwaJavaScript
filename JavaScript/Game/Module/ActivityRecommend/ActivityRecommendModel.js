@@ -1,0 +1,151 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", {
+    value: !0
+}), exports.ActivityRecommendModel = void 0;
+const Log_1 = require("../../../Core/Common/Log"),
+    CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById"),
+    ModelBase_1 = require("../../../Core/Framework/ModelBase"),
+    MathUtils_1 = require("../../../Core/Utils/MathUtils"),
+    TimeUtil_1 = require("../../Common/TimeUtil"),
+    ConfigManager_1 = require("../../Manager/ConfigManager"),
+    ModelManager_1 = require("../../Manager/ModelManager"),
+    PERIOD_FILTER_TAB_TYPE = 3;
+class ActivityRecommendModel extends ModelBase_1.ModelBase {
+    constructor() {
+        super(...arguments), this.CurrentGroupId = 0, this.LatestBranch = 0, this.w$f = [], this.P$f = [], this.LV0 = new Map
+    }
+    OnInit() {
+        return this.CurrentGroupId = ConfigManager_1.ConfigManager.ActivityRecommendConfig?.GetCurrentGroupId() ?? 0, this.LatestBranch = CommonParamById_1.configCommonParamById.GetIntConfig("LatestBranch") ?? 0, this.w$f = CommonParamById_1.configCommonParamById.GetIntArrayConfig("BranchOneMainQuest") ?? [], this.P$f = CommonParamById_1.configCommonParamById.GetIntArrayConfig("BranchTwoMainQuest") ?? [], !0
+    }
+    OnClear() {
+        return this.CurrentGroupId = 0, this.LatestBranch = 0, this.w$f = [], this.P$f = [], this.LV0.clear(), !0
+    }
+    SetRecommendFallback(e) {
+        this.LV0.clear();
+        for (const r of e) {
+            var i = r.w6n ?? 0;
+            0 !== i && this.LV0.set(i, {
+                BeginShowTime: Number(MathUtils_1.MathUtils.LongToBigInt(r.wps)),
+                BeginOpenTime: Number(MathUtils_1.MathUtils.LongToBigInt(r.Pps))
+            })
+        }
+    }
+    GetActivityPreOpenTime(e) {
+        var i = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(e);
+        if (!i) {
+            i = this.LV0.get(e);
+            if (i && !(i.BeginShowTime <= TimeUtil_1.TimeUtil.GetServerTime())) return i.BeginOpenTime
+        }
+    }
+    GetRecommendDataList() {
+        var e = ConfigManager_1.ConfigManager.ActivityRecommendConfig;
+        if (!e) return [];
+        var i = {
+            ActivityCurrentUnFinishedList: [],
+            DailyUnFinishedList: [],
+            WeeklyUnFinishedList: [],
+            PeriodUnFinishedList: [],
+            ActivityCurrentFinishedList: [],
+            DailyFinishedList: [],
+            WeeklyFinishedList: [],
+            PeriodFinishedList: [],
+            PreOpenList: []
+        };
+        for (const _ of e.GetAllRecommend() ?? []) this.wov(_, i);
+        var r = (e, i) => e.Sort - i.Sort,
+            {
+                ActivityCurrentUnFinishedList: t,
+                DailyUnFinishedList: n,
+                WeeklyUnFinishedList: a,
+                PeriodUnFinishedList: s,
+                ActivityCurrentFinishedList: o,
+                DailyFinishedList: d,
+                WeeklyFinishedList: h,
+                PeriodFinishedList: l,
+                PreOpenList: M
+            } = i,
+            r = (t.sort(r), n.sort(r), a.sort(r), s.sort(r), o.sort(r), d.sort(r), h.sort(r), l.sort(r), M.sort((e, i) => e.PreOpenTime !== i.PreOpenTime ? e.PreOpenTime - i.PreOpenTime : e.Sort - i.Sort), [...t.map(e => e.Id), ...n.map(e => e.Id), ...a.map(e => e.Id), ...s.map(e => e.Id)]),
+            t = [...e.GetRecommendByType(4)].sort((e, i) => {
+                return e.Sort !== i.Sort ? e.Sort - i.Sort : (e = ModelManager_1.ModelManager.ExploreProgressModel.GetExploreAreaData(e.JumpParam), i = ModelManager_1.ModelManager.ExploreProgressModel.GetExploreAreaData(i.JumpParam), (e?.GetProgress() ?? 0) - (i?.GetProgress() ?? 0))
+            }).find(e => !ModelManager_1.ModelManager.ExploreProgressModel.GetExploreAreaData(e.JumpParam)?.IsReachMaxProgress);
+        return t && r.push(t.Id), r.push(...M.map(e => e.Id), ...o.map(e => e.Id), ...d.map(e => e.Id), ...h.map(e => e.Id), ...l.map(e => e.Id)), r
+    }
+    wov(e, i) {
+        switch (e.Type) {
+            case 5:
+                this.bov(e, i);
+                break;
+            case 6:
+                this.Pov(e, i);
+                break;
+            case 2:
+            case 3:
+                this.Aov(e, i)
+        }
+    }
+    bov(e, i) {
+        ModelManager_1.ModelManager.FunctionModel?.IsOpen(10023005) && (ModelManager_1.ModelManager.DailyActivityModel?.CheckIsFinish() ?? !1 ? i.DailyFinishedList : i.DailyUnFinishedList).push(e)
+    }
+    Pov(e, i) {
+        var r = ModelManager_1.ModelManager.FunctionModel?.IsOpen(10155) ?? !1,
+            t = ModelManager_1.ModelManager.WeeklyChallengeModel?.WeeklyConfigId ?? 0;
+        r && 0 !== t && (ModelManager_1.ModelManager.WeeklyChallengeModel?.CheckIsFinish() ?? !1 ? i.WeeklyFinishedList : i.WeeklyUnFinishedList).push(e)
+    }
+    Aov(e, i) {
+        var r, t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e.JumpParam);
+        t && t.CheckIfInShowTime() ? (r = !!t.FinishShowState, ((t.LocalConfig?.FilterTabType ?? ConfigManager_1.ConfigManager.ActivityConfig?.GetActivityConfig(e.JumpParam)?.FilterTabType) === PERIOD_FILTER_TAB_TYPE ? r ? i.PeriodFinishedList : i.PeriodUnFinishedList : r ? i.ActivityCurrentFinishedList : i.ActivityCurrentUnFinishedList).push(e)) : void 0 !== (t = this.GetActivityPreOpenTime(e.JumpParam)) && i.PreOpenList.push({
+            Id: e.Id,
+            Sort: e.Sort,
+            PreOpenTime: t
+        })
+    }
+    GetCurrentMainLineQuest() {
+        var r = ModelManager_1.ModelManager.QuestNewModel.GetQuestsByType(1);
+        if (0 < r.length) {
+            let e = 0,
+                i = 0;
+            for (const a of r) {
+                var t = this.w$f.includes(a.Id),
+                    n = this.P$f.includes(a.Id);
+                if (!t && !n) return a.Id;
+                n && (i = a.Id), t && (e = a.Id)
+            }
+            return i ? i : e
+        }
+        return 0
+    }
+    GetCurrentMainLineBranch() {
+        var i = ModelManager_1.ModelManager.QuestNewModel.GetQuestsByType(1);
+        if (0 < i.length) {
+            let e = !1;
+            for (const s of i) {
+                var r = this.w$f.includes(s.Id),
+                    t = this.P$f.includes(s.Id);
+                if (!r && !t) return this.LatestBranch;
+                t && (e = !0)
+            }
+            return e ? 2 : 1
+        }
+        let e = !1;
+        for (const o of ModelManager_1.ModelManager.QuestNewModel.FinishedMainQuests) {
+            var n = this.w$f.includes(o),
+                a = this.P$f.includes(o);
+            if (!n && !a) return this.LatestBranch;
+            a && (e = !0)
+        }
+        return e ? 2 : 1
+    }
+    GetDropPreviewRewardItemListForPreview(e) {
+        var i = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e),
+            r = [];
+        if (i && 0 < i.DropPreview.size)
+            for (var [t, n] of i.DropPreview) r.push([{
+                IncId: 0,
+                ItemId: t
+            }, n]);
+        else Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 95, "活动推荐->掉落包预览道具不存在", ["dropId:", e]);
+        return r
+    }
+}
+exports.ActivityRecommendModel = ActivityRecommendModel;
+//# sourceMappingURL=ActivityRecommendModel.js.map

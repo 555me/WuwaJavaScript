@@ -13,6 +13,9 @@ class RoleInfoLang {
     get StateGroupName() {
         return this.stategroupname()
     }
+    get InterruptEvent() {
+        return this.interruptevent()
+    }
     __init(t, e) {
         return this.z7 = t, this.J7 = e, this
     }
@@ -25,6 +28,11 @@ class RoleInfoLang {
     }
     stategroupname(t) {
         var e = this.J7.__offset(this.z7, 6),
+            e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    interruptevent(t) {
+        var e = this.J7.__offset(this.z7, 8),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }

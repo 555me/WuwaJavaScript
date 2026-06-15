@@ -81,12 +81,12 @@ class MovieModeController extends UiControllerBase_1.UiControllerBase {
             if ("Common" === e.MovieCameraConfig.MovieCameraType.Type) {
                 const i = e.MovieCameraConfig.MovieCameraType.RowName,
                     t = e.MovieCameraConfig.MovieCameraType.SpecElementIndex ?? -1;
-                ModelManager_1.ModelManager.CameraModel?.PlayMovieCamera(i, t, e => {
+                ModelManager_1.ModelManager.CameraModel?.MainModel.PlayMovieCamera(i, t, e => {
                     Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 87, "[电影镜头]通过MovieModeController进入常规电影镜头结果", ["success", e], ["RowName", i], ["InitialIndex", t])
                 })
             } else if ("Spec" === e.MovieCameraConfig.MovieCameraType.Type) {
                 const o = e.MovieCameraConfig.MovieCameraType.RowName;
-                ModelManager_1.ModelManager.CameraModel?.PlaySpecialMovieCamera(o, e => {
+                ModelManager_1.ModelManager.CameraModel?.MainModel.PlaySpecialMovieCamera(o, e => {
                     Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 87, "[电影镜头]通过MovieModeController进入特殊电影镜头结果", ["success", e], ["RowName", o])
                 })
             }
@@ -94,21 +94,21 @@ class MovieModeController extends UiControllerBase_1.UiControllerBase {
     }
     static async T0f() {
         const i = new CustomPromise_1.CustomPromise;
-        ModelManager_1.ModelManager.CameraModel?.StopMovieCamera(e => {
+        ModelManager_1.ModelManager.CameraModel?.MainModel.StopMovieCamera(e => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 87, "[电影镜头]通过MovieModeController离开电影镜头结果", ["success", e]), i.SetResult()
         }, "电影模式,停止电影镜头"), await i.Promise
     }
     static ResumeMovieCamera() {
-        ModelManager_1.ModelManager.CameraModel?.ResumeMovieCamera(), Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 87, "[电影镜头]通过MovieModeController恢复电影镜头播放")
+        ModelManager_1.ModelManager.CameraModel?.MainModel.ResumeMovieCamera(), Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 87, "[电影镜头]通过MovieModeController恢复电影镜头播放")
     }
     static async PlaySpecialMovieCamera(i) {
         const t = new CustomPromise_1.CustomPromise;
-        ModelManager_1.ModelManager.CameraModel?.PlaySpecialMovieCamera(i, e => {
+        ModelManager_1.ModelManager.CameraModel?.MainModel.PlaySpecialMovieCamera(i, e => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("MovieMode", 87, "[电影镜头]通过MovieModeController播放特殊电影镜头结果", ["success", e], ["specialRowName", i]), t.SetResult()
         }), await t.Promise
     }
     static IsPlayingSpecialMovieCamera(e) {
-        return ModelManager_1.ModelManager.CameraModel?.IsPlayingSpecialMovieCamera(e) ?? !1
+        return ModelManager_1.ModelManager.CameraModel?.MainModel.IsPlayingSpecialMovieCamera(e) ?? !1
     }
     static ResetMovieModeHideUi(e) {
         ModelManager_1.ModelManager.MovieModeModel?.IsFreezingUi || (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MovieModeHideUiChange, e), this.h_f?.ActivateTimer())

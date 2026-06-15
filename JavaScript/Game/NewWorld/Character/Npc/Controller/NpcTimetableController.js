@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.NpcTimetableController = exports.TimetableConfigData = exports.TimetableSavedData = exports.BehaviorTreeSavedData = exports.PatrolSavedData = void 0;
 const Log_1 = require("../../../../../Core/Common/Log"),
+    GlobalConfigFromCsvByName_1 = require("../../../../../Core/Define/ConfigQuery/GlobalConfigFromCsvByName"),
     ControllerBase_1 = require("../../../../../Core/Framework/ControllerBase"),
     Net_1 = require("../../../../../Core/Net/Net"),
     MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
@@ -58,10 +59,11 @@ class TimetableConfigData {
 exports.TimetableConfigData = TimetableConfigData;
 class NpcTimetableController extends ControllerBase_1.ControllerBase {
     static OnInit() {
-        return Net_1.Net.Register(16569, this.OnTimeScheduleTriggerNotify), !0
+        var e = GlobalConfigFromCsvByName_1.configGlobalConfigFromCsvByName.GetConfig("Schedule.MaxDelayTime")?.Value;
+        return this.MaxDelaySwitchTime = Number(e ?? 0), Net_1.Net.Register(16569, this.OnTimeScheduleTriggerNotify), Net_1.Net.Register(19219, this.OnTimeScheduleEndNotify), !0
     }
     static OnClear() {
-        return Net_1.Net.UnRegister(16569), !0
+        return Net_1.Net.UnRegister(16569), Net_1.Net.UnRegister(19219), !0
     }
     static GetTimeScheduleByCreatureId(e) {
         return this.TimeScheduleCache.get(e)
@@ -95,23 +97,32 @@ class NpcTimetableController extends ControllerBase_1.ControllerBase {
         e = e.GetComponent(0);
         return !!e && this.TimeScheduleCache.has(e.GetCreatureDataId())
     }
+    static GetMaxDelaySwitchTime() {
+        return this.MaxDelaySwitchTime
+    }
     static TestSwitchSchedule(e, t) {
         var a = this.ParseTimeScheduleFromId(e);
         if (a)
             for (const i of t) {
                 this.TimeScheduleCache.set(i, a);
                 var r = ModelManager_1.ModelManager.CreatureModel.GetEntity(i);
-                r?.Entity?.IsInit && r.Entity.GetComponent(200)?.SwitchTimetable(a, "Test")
+                r?.Entity?.IsInit && r.Entity.GetComponent(201)?.SwitchTimetable(a, "Test")
             }
     }
 }
-exports.NpcTimetableController = NpcTimetableController, (_a = NpcTimetableController).TimetableSavedDataMap = new Map, NpcTimetableController.TimeScheduleConfigDataMap = new Map, NpcTimetableController.TimeScheduleCache = new Map, NpcTimetableController.OnTimeScheduleTriggerNotify = e => {
+exports.NpcTimetableController = NpcTimetableController, (_a = NpcTimetableController).MaxDelaySwitchTime = 0, NpcTimetableController.TimetableSavedDataMap = new Map, NpcTimetableController.TimeScheduleConfigDataMap = new Map, NpcTimetableController.TimeScheduleCache = new Map, NpcTimetableController.OnTimeScheduleTriggerNotify = e => {
     var t = _a.GetTimetableConfigData(e.FhC);
     if (t)
         for (const r of e.PSs) {
             var a = MathUtils_1.MathUtils.LongToNumber(r),
                 a = (_a.TimeScheduleCache.set(a, t), _a.ClearTimetableSavedData(a, "Notify"), ModelManager_1.ModelManager.CreatureModel.GetEntity(a));
-            a?.Entity?.IsInit && a.Entity.GetComponent(200)?.SwitchTimetable(t, "Notify")
+            a?.Entity?.IsInit && a.Entity.GetComponent(201)?.SwitchTimetable(t, "Notify", !0)
         }
+}, NpcTimetableController.OnTimeScheduleEndNotify = e => {
+    for (const a of e.PSs) {
+        var t = MathUtils_1.MathUtils.LongToNumber(a),
+            t = (_a.TimeScheduleCache.delete(t), _a.ClearTimetableSavedData(t, "Notify"), ModelManager_1.ModelManager.CreatureModel.GetEntity(t));
+        t?.Entity?.IsInit && t.Entity.GetComponent(201)?.StopTimetable("Notify", !0)
+    }
 };
 //# sourceMappingURL=NpcTimetableController.js.map

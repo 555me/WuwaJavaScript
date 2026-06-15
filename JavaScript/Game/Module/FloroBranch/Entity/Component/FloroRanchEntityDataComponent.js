@@ -24,8 +24,8 @@ let FloroRanchEntityDataComponent = class FloroRanchEntityDataComponent extends 
     }
     RefreshEntityData(t) {
         this.EntityId = t.Tru, this.EntityType = t.h5n, this.LastPoint = this.Point, this.Point = t.Eps, this.ConfigId = t.s5n, this.StartStage = t.bru, this.StartDay = t.Rru, this.TagId = t.m5n, this.TagData.SetTagId(this.TagId);
-        var i = t.UJp;
-        i && this.TagData.SetDynamicParams(Number(MathUtils_1.MathUtils.LongToBigInt(i.DJp)), Number(MathUtils_1.MathUtils.LongToBigInt(i.xJp)), Number(MathUtils_1.MathUtils.LongToBigInt(i.BJp))), this.BJ1(t.Uru), this.Count = t.D8n, this.DailySaleData.SetAmount(Number(MathUtils_1.MathUtils.LongToBigInt(t.a7u)))
+        var i = t.bc0;
+        i && this.TagData.SetDynamicParams(Number(MathUtils_1.MathUtils.LongToBigInt(i.Pc0)), Number(MathUtils_1.MathUtils.LongToBigInt(i.Ac0)), Number(MathUtils_1.MathUtils.LongToBigInt(i.Uc0))), this.BJ1(t.Uru), this.Count = t.D8n, this.DailySaleData.SetAmount(Number(MathUtils_1.MathUtils.LongToBigInt(t.a7u)))
     }
     BJ1(t) {
         this.BuffMap.clear(), this.TipShowBuffList.length = 0, this.$Hu.length = 0;

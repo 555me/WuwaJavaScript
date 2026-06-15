@@ -46,7 +46,7 @@ const UE = require("ue"),
     GRID_FOCUS_CLAMP_TO_TITLE_RANGE = 3;
 class PhantomInteractEditView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Kda = void 0, this.mMf = void 0, this.uQf = void 0, this.bs_ = void 0, this.uwf = void 0, this.cwf = void 0, this.dwf = [], this.JPd = void 0, this.Hea = void 0, this.MGf = 0, this.mwf = [], this.fwf = [], this.ASg = [], this.nWf = 0, this.X1g = !1, this.u1p = new Map, this.swf = (t, ...e) => {
+        super(...arguments), this.Kda = void 0, this.mMf = void 0, this.uQf = void 0, this.bs_ = void 0, this.uwf = void 0, this.cwf = void 0, this.dwf = [], this.JPd = void 0, this.Hea = void 0, this.MGf = 0, this.mwf = [], this.fwf = [], this.ASg = [], this.nWf = 0, this.X1g = !1, this.g_p = new Map, this.swf = (t, ...e) => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, t, ...e)
         }, this.g8e = t => {
             return Number(t)
@@ -127,10 +127,10 @@ class PhantomInteractEditView extends UiViewBase_1.UiViewBase {
         this.Hea?.Clear(), this.Hea = void 0
     }
     OnBeforeShow() {
-        this.c1p(!1)
+        this.f_p(!1)
     }
     OnAfterHide() {
-        this.c1p(!0)
+        this.f_p(!0)
     }
     aHi() {
         this.JPd.SetOnSelectCall(this.C8e), this.JPd.SetShowType(1), this.JPd.InitScroll(allFilterOption, this.g8e, 0)
@@ -229,12 +229,12 @@ class PhantomInteractEditView extends UiViewBase_1.UiViewBase {
     prp() {
         EventSystem_1.EventSystem.HasWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharBeHitLocal, this.Lwe) && EventSystem_1.EventSystem.RemoveWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharBeHitLocal, this.Lwe)
     }
-    c1p(t) {
+    f_p(t) {
         for (const s of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities()) {
             var e, i = s.Entity;
-            i && !i.GetComponent(3)?.IsAutonomousProxy && (t ? void 0 !== (e = this.u1p.get(i.Id)) && (i.Enable(e, "PhantomInteractEditView_Show"), this.u1p.delete(i.Id)) : (e = i.Disable("PhantomInteractEditView_Show"), this.u1p.set(i.Id, e)))
+            i && !i.GetComponent(3)?.IsAutonomousProxy && (t ? void 0 !== (e = this.g_p.get(i.Id)) && (i.Enable(e, "PhantomInteractEditView_Show"), this.g_p.delete(i.Id)) : (e = i.Disable("PhantomInteractEditView_Show"), this.g_p.set(i.Id, e)))
         }
-        t && this.u1p.clear()
+        t && this.g_p.clear()
     }
 }
 exports.PhantomInteractEditView = PhantomInteractEditView;

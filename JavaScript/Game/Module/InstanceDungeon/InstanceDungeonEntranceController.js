@@ -182,13 +182,14 @@ class InstanceDungeonEntranceController extends UiControllerBase_1.UiControllerB
         var n = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceEntityId;
         n && (n = ModelManager_1.ModelManager.CreatureModel.GetEntityById(n))?.IsInit && (n = n.Entity.GetComponent(91)) ? n.RegisterRestoreCb(e) : e()
     }
-    static async oYa(e, n = !1, o = !0) {
-        return 1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetCommunicationRestrictedAsync(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId()) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CommunicationRectricted")), this.O3a(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Chat", 27, "PrivateChatRequest 通信受限"), !1) : ModelManager_1.ModelManager.GameModeModel.IsMulti || OnlineController_1.OnlineController.CheckPlatformCanopen() ? o && !ModelManager_1.ModelManager.SubPackageDownLoadModel.CheckOnlineHaveSubPackage() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "StartMatchRequest资源未下载"), !1) : ((o = new Protocol_1.Aki.Protocol.Eas).r6n = e, o.A9n = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId, o.U9n = n, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingId(e), Net_1.Net.Call(15267, o, e => {
+    static async oYa(e, n = !1) {
+        var o;
+        return 1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetCommunicationRestrictedAsync(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId()) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("CommunicationRectricted")), this.O3a(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Chat", 27, "PrivateChatRequest 通信受限"), !1) : ModelManager_1.ModelManager.GameModeModel.IsMulti || OnlineController_1.OnlineController.CheckPlatformCanopen() ? ModelManager_1.ModelManager.SubPackageDownLoadModel.CheckOnlineHaveSubPackage() ? ((o = new Protocol_1.Aki.Protocol.Eas).r6n = e, o.A9n = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId, o.U9n = n, ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingId(e), Net_1.Net.Call(15267, o, e => {
             e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 5, "协议接收", ["协议id", "10051" + Protocol_1.Aki.Protocol.yas.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15970) : (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SetMatchingState(1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMatchingBegin)))
-        }), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "AgreeJoinResultRequest未通过PS5平台会员检测"), !1)
+        }), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "StartMatchRequest资源未下载"), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "AgreeJoinResultRequest未通过PS5平台会员检测"), !1)
     }
-    static StartMatchRequest(e, n = !1, o = !0) {
-        this.oYa(e, n, o)
+    static StartMatchRequest(e, n = !1) {
+        this.oYa(e, n)
     }
     static CancelMatchRequest() {
         var e = new Protocol_1.Aki.Protocol.Tas;
@@ -476,7 +477,7 @@ exports.InstanceDungeonEntranceController = InstanceDungeonEntranceController, (
             default:
                 e = -421801185
         }
-        n = o.Entity.GetComponent(116);
+        n = o.Entity.GetComponent(117);
         n && n.ChangeLockTag(e)
     }
 }, InstanceDungeonEntranceController.mhi = e => {
@@ -501,7 +502,7 @@ exports.InstanceDungeonEntranceController = InstanceDungeonEntranceController, (
 }, InstanceDungeonEntranceController.OpenViewLimit = e => !InstanceDungeonEntranceController.CheckInstanceShieldView(e) || (BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip() ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("IOSCannotUseTips") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("InstanceDungeonShieldViewCantOpen"), !1), InstanceDungeonEntranceController.HandleTipsExitMatchId = 0, InstanceDungeonEntranceController.HandleExitMatch = !1, InstanceDungeonEntranceController.OpenEditBattleView = () => {
     const e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingId();
     var n, o, t;
-    ModelManager_1.ModelManager.LoadingModel.IsLoading ? _a.HandleExitMatch = !0 : (n = ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo()?.P5n, o = ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo()?.g8n, n && o ? (n = Vector_1.Vector.Create(n), o = Rotator_1.Rotator.Create(o), (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(245)) && t.VehicleEntity?.Valid && t.VehicleEntity.GetComponent(249)?.TryLeaveAtOnce(t.Entity, 1, "InstanceDungeonEntranceController.OpenEditBattleView"), ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayer({
+    ModelManager_1.ModelManager.LoadingModel.IsLoading ? _a.HandleExitMatch = !0 : (n = ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo()?.P5n, o = ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo()?.g8n, n && o ? (n = Vector_1.Vector.Create(n), o = Rotator_1.Rotator.Create(o), (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(246)) && t.VehicleEntity?.Valid && t.VehicleEntity.GetComponent(250)?.TryLeaveAtOnce(t.Entity, 1, "InstanceDungeonEntranceController.OpenEditBattleView"), ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayer({
         ClientReason: "InstanceDungeonEntranceController.OpenEditBattleView",
         TargetPosition: n.ToUeVector(),
         TargetRotation: o.ToUeRotator(),

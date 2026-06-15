@@ -37,6 +37,7 @@ const ModelManager_1 = require("../../../../Manager/ModelManager"),
     SpecialEnergyBarXiaKong_1 = require("./Role/SpecialEnergyBarXiaKong"),
     SpecialEnergyBarXiangLiYao_1 = require("./Role/SpecialEnergyBarXiangLiYao"),
     SpecialEnergyBarXigelika_1 = require("./Role/SpecialEnergyBarXigelika"),
+    SpecialEnergyBarXuanling_1 = require("./Role/SpecialEnergyBarXuanling"),
     SpecialEnergyBarYouNuo_1 = require("./Role/SpecialEnergyBarYouNuo"),
     SpecialEnergyBarZanni_1 = require("./Role/SpecialEnergyBarZanni"),
     SpecialEnergyBarZheZhi_1 = require("./Role/SpecialEnergyBarZheZhi"),
@@ -46,6 +47,8 @@ const ModelManager_1 = require("../../../../Manager/ModelManager"),
     SpecialEnergyBarPoint_1 = require("./SpecialEnergyBarPoint"),
     SpecialEnergyBarPointGraduate_1 = require("./SpecialEnergyBarPointGraduate"),
     SpecialEnergyBarSlot_1 = require("./SpecialEnergyBarSlot"),
+    SpecialEnergyBarThunder_1 = require("./Role/SpecialEnergyBarThunder"),
+    SpecialEnergyBarSuisui_1 = require("./Role/SpecialEnergyBarSuisui"),
     specialEnergyBarClassMap = new Map([
         [11, SpecialEnergyBarChun_1.SpecialEnergyBarChun],
         [150402, SpecialEnergyBarDengDeng_1.SpecialEnergyBarDengDeng],
@@ -78,7 +81,10 @@ const ModelManager_1 = require("../../../../Manager/ModelManager"),
         [110901, SpecialEnergyBarLuosela_1.SpecialEnergyBarLuosela],
         [151100, SpecialEnergyBarLuXi_1.SpecialEnergyBarLuXi],
         [130800, SpecialEnergyBarRuibeika_1.SpecialEnergyBarRuibeika],
-        [800400, SpecialEnergyBarSuizhe_1.SpecialEnergyBarSuizhe]
+        [800400, SpecialEnergyBarSuizhe_1.SpecialEnergyBarSuizhe],
+        [130900, SpecialEnergyBarThunder_1.SpecialEnergyBarThunder],
+        [161001, SpecialEnergyBarXuanling_1.SpecialEnergyBarXuanling],
+        [111001, SpecialEnergyBarSuisui_1.SpecialEnergyBarSuisui]
     ]),
     specialEnergyBarClassList = [SpecialEnergyBarPoint_1.SpecialEnergyBarPoint, SpecialEnergyBarSlot_1.SpecialEnergyBarSlot, SpecialEnergyBarPointGraduate_1.SpecialEnergyBarPointGraduate, SpecialEnergyBarMorph_1.SpecialEnergyBarMorph, SpecialEnergyBarMorph_1.SpecialEnergyBarMorph, SpecialEnergyBarMorphCountDown_1.SpecialEnergyBarMorphCountDown, SpecialEnergyBarJianXin_1.SpecialEnergyBarJianXin, SpecialEnergyBarSanHua_1.SpecialEnergyBarSanHua, SpecialEnergyBarChiXia_1.SpecialEnergyBarChiXia, SpecialEnergyBarMorphCountDown_1.SpecialEnergyBarMorphCountDown, SpecialEnergyBarJinXi_1.SpecialEnergyBarMorphJinXi, SpecialEnergyBarXiangLiYao_1.SpecialEnergyBarXiangLiYao, SpecialEnergyBarZheZhi_1.SpecialEnergyBarZheZhi];
 class RoleSpecialEnergyBar {

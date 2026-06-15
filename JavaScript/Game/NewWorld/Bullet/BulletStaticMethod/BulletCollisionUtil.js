@@ -71,7 +71,7 @@ class BulletCollisionUtil {
             const n = e.Entity;
             var o = t.BulletDataMain.Execution.TagIdOnVictimEnter;
             if (o) {
-                var i = n.GetComponent(220),
+                var i = n.GetComponent(221),
                     a = o.length;
                 if (0 < a && i?.Valid)
                     for (let t = 0; t < a; t++) {
@@ -82,7 +82,7 @@ class BulletCollisionUtil {
             if (1 === l.Type) {
                 var s, e = t.CollisionInfo,
                     _ = e.CharacterEntityMap.get(n);
-                void 0 === _ || ((s = n.GetComponent(3)) && (this.tHo(t, n, s.IsRoleAndCtrlByMe), 0 < _) && n.GetComponent(135)?.RemoveTimeScale(_), e.CharacterEntityMap.delete(n), t.CollisionInfo.IntervalMs <= 0 && e.ObjectsHitCurrent.delete(n.Id), e.CharacterEntityMap.size) || (e.HaveCharacterInBullet = !1)
+                void 0 === _ || ((s = n.GetComponent(3)) && (this.tHo(t, n, s.IsRoleAndCtrlByMe), 0 < _) && n.GetComponent(136)?.RemoveTimeScale(_), e.CharacterEntityMap.delete(n), t.CollisionInfo.IntervalMs <= 0 && e.ObjectsHitCurrent.delete(n.Id), e.CharacterEntityMap.size) || (e.HaveCharacterInBullet = !1)
             } else if (2 === l.Type) {
                 const n = ModelManager_1.ModelManager.BulletModel.GetBulletEntityById(l.BulletEntityId);
                 n && void 0 !== (_ = (s = t.CollisionInfo).BulletEntityMap.get(n)) && (0 < _ && BulletUtil_1.BulletUtil.RemoveTimeScale(t, _), s.BulletEntityMap.delete(n))
@@ -92,7 +92,7 @@ class BulletCollisionUtil {
     static EntityEnter(t, l) {
         var e = t.BulletDataMain.Execution.TagIdOnVictimEnter;
         if (e) {
-            var o = l.GetComponent(220),
+            var o = l.GetComponent(221),
                 i = e.length;
             if (0 < i && o?.Valid)
                 for (let t = 0; t < i; t++) {
@@ -102,15 +102,11 @@ class BulletCollisionUtil {
         }
     }
     static tHo(t, l, e) {
-        var e = l.GetComponent(0)?.IsRole() && !e,
-            o = t.BulletDataMain;
-        if (!e && o.Execution.GeIdApplyToVictim) {
-            var i = l.GetComponent(225);
-            if (i)
-                for (const r of o.Execution.GeIdApplyToVictim) {
-                    var a = i.GetBuffApplyTarget(r, t.AttackerCreatureDataComp.GetCreatureDataId());
-                    a && (a.RemoveBuffRefEntityId(r, l.Id), a.HasBuffRefEntityId(r)) || i.RemoveBuff(r, -1, "CharacterLeaveBulletUseBuff")
-                }
+        e = l.GetComponent(0)?.IsRole() && !e, t = t.BulletDataMain;
+        if (!e && t.Execution.GeIdApplyToVictim) {
+            var o = l.GetComponent(226);
+            if (o)
+                for (const i of t.Execution.GeIdApplyToVictim) o.RemoveBuff(i, -1, "BulletCollisionUtil.CharacterLeaveBulletUseBuff")
         }
     }
     static GetHitEffects(l, e, o, i, a, r, s, _, n) {
@@ -135,7 +131,7 @@ class BulletCollisionUtil {
     }
     static prh(t, l, e, o) {
         var i = t.EffectOnHit.get(9);
-        return !StringUtils_1.StringUtils.IsBlank(i) && e?.HasTag(501201e3) ? i : (e = t.EffectOnHit.get(12), !StringUtils_1.StringUtils.IsBlank(e) && o?.GetComponent(220)?.HasTag(412116357) ? e : t.EffectOnHit.get(l ? 7 : 4))
+        return !StringUtils_1.StringUtils.IsBlank(i) && e?.HasTag(501201e3) ? i : (e = t.EffectOnHit.get(12), !StringUtils_1.StringUtils.IsBlank(e) && o?.GetComponent(221)?.HasTag(412116357) ? e : t.EffectOnHit.get(l ? 7 : 4))
     }
     static Aha(t, l) {
         if (t && 0 < t.length && "None" !== t) return l && 0 < l.length && "None" !== l ? l : t
@@ -147,7 +143,7 @@ class BulletCollisionUtil {
         var o = l.BulletDataMain,
             _ = o.Render,
             n = 0 < l.CollisionInfo.DamageId,
-            u = e.Entity.GetComponent(220),
+            u = e.Entity.GetComponent(221),
             a = BulletCollisionUtil.GetHitEffects(e, _, a, i, n, o.Base.EnablePartHitAudio, t, u, l.Attacker);
         if (0 < a.size) {
             i = _.EffectOnHitConf.get(0);
@@ -157,7 +153,7 @@ class BulletCollisionUtil {
                 B = l.Attacker?.GetComponent(1),
                 n = l.Attacker?.GetComponent(56);
             let o = 2;
-            (0, RegisterComponent_1.isComponentInstance)(n, 204) && (o = n.CurrentPriority);
+            (0, RegisterComponent_1.isComponentInstance)(n, 205) && (o = n.CurrentPriority);
             var U = BulletStaticFunction_1.HitStaticFunction.CreateEffectContext(l.Attacker, l.EffectInfo.DisablePostProcess);
             const v = _.AudioOnHit;
             var C, f, h = (t, l) => {
@@ -178,7 +174,7 @@ class BulletCollisionUtil {
         } else if (l.Attacker?.GetComponent(68)?.ShouldOptimize) {
             o = l.Attacker.GetComponent(56);
             let t = 2;
-            (0, RegisterComponent_1.isComponentInstance)(o, 204) && (t = o.CurrentPriority), BulletStaticFunction_1.HitStaticFunction.PlayHitAudioByActor(e.Actor, _.AudioOnHit, t)
+            (0, RegisterComponent_1.isComponentInstance)(o, 205) && (t = o.CurrentPriority), BulletStaticFunction_1.HitStaticFunction.PlayHitAudioByActor(e.Actor, _.AudioOnHit, t)
         }
     }
     static PlayHitMesh(t, l, e, o, i) {
@@ -195,7 +191,7 @@ class BulletCollisionUtil {
         var s = a?.get(l),
             _ = t?.GetComponent(56);
         let n = 2;
-        if ((0, RegisterComponent_1.isComponentInstance)(_, 204) && (n = _.CurrentPriority), s && s.Size >= CharacterHitComponent_1.MAX_HIT_EFFECT_COUNT && (r = s.Pop(), EffectSystem_1.EffectSystem.IsValid(r))) EffectSystem_1.EffectSystem.ReplayEffect(r, "ReUseHitEffect", e), EffectSystem_1.EffectSystem.SetAdditionTimeScale(15, r, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation), s.Push(r), BulletStaticFunction_1.HitStaticFunction.PlayHitAudio(5, r, o, n);
+        if ((0, RegisterComponent_1.isComponentInstance)(_, 205) && (n = _.CurrentPriority), s && s.Size >= CharacterHitComponent_1.MAX_HIT_EFFECT_COUNT && (r = s.Pop(), EffectSystem_1.EffectSystem.IsValid(r))) EffectSystem_1.EffectSystem.ReplayEffect(r, "ReUseHitEffect", e), EffectSystem_1.EffectSystem.SetAdditionTimeScale(15, r, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation), s.Push(r), BulletStaticFunction_1.HitStaticFunction.PlayHitAudio(5, r, o, n);
         else {
             _ = BulletStaticFunction_1.HitStaticFunction.CreateEffectContext(t, i);
             if (r = EffectSystem_1.EffectSystem.SpawnUnloopedEffect(GlobalData_1.GlobalData.World, e, l, "[BulletCollisionUtil.ProcessHitEffect]", _, void 0, void 0, (t, l) => {
@@ -215,7 +211,7 @@ class BulletCollisionUtil {
             t = n ? (n.EnableHighLimit && BulletCollisionUtil.ye1(i, n.HighLimit, a), n.Scale) : Vector_1.Vector.OneVectorProxy, BulletCollisionUtil.oHo.Set(a, r.Quaternion(), t);
             n = i.Attacker?.GetComponent(68)?.HitEffectMap, a = i.Attacker?.GetComponent(1), r = i.Attacker?.GetComponent(56);
             let e = 2;
-            (0, RegisterComponent_1.isComponentInstance)(r, 204) && (e = r.CurrentPriority);
+            (0, RegisterComponent_1.isComponentInstance)(r, 205) && (e = r.CurrentPriority);
             r = BulletStaticFunction_1.HitStaticFunction.CreateEffectContext(i.Attacker, i.EffectInfo.DisablePostProcess);
             const u = s.AudioOnHit;
             let l = 0,

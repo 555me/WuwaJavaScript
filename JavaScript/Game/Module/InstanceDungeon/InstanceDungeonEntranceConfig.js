@@ -6,11 +6,14 @@ const Log_1 = require("../../../Core/Common/Log"),
     InstanceDungeonEntranceAll_1 = require("../../../Core/Define/ConfigQuery/InstanceDungeonEntranceAll"),
     InstanceDungeonEntranceById_1 = require("../../../Core/Define/ConfigQuery/InstanceDungeonEntranceById"),
     ConfigBase_1 = require("../../../Core/Framework/ConfigBase"),
-    InstanceDungeonEntranceFlowAdamSmasher_1 = require("./Define/InstanceDungeonEntranceFlowAdamSmasher"),
     InstanceDungeonEntranceFlowAbyss_1 = require("./Define/InstanceDungeonEntranceFlowAbyss"),
+    InstanceDungeonEntranceFlowAdamSmasher_1 = require("./Define/InstanceDungeonEntranceFlowAdamSmasher"),
     InstanceDungeonEntranceFlowAttached_1 = require("./Define/InstanceDungeonEntranceFlowAttached"),
     InstanceDungeonEntranceFlowFarmGold_1 = require("./Define/InstanceDungeonEntranceFlowFarmGold"),
     InstanceDungeonEntranceFlowLordGym_1 = require("./Define/InstanceDungeonEntranceFlowLordGym"),
+    InstanceDungeonEntranceFlowLordGymFirst_1 = require("./Define/InstanceDungeonEntranceFlowLordGymFirst"),
+    InstanceDungeonEntranceFlowLordGymSecond_1 = require("./Define/InstanceDungeonEntranceFlowLordGymSecond"),
+    InstanceDungeonEntranceFlowLordGymThird5_1 = require("./Define/InstanceDungeonEntranceFlowLordGymThird5"),
     InstanceDungeonEntranceFlowMowingRisk_1 = require("./Define/InstanceDungeonEntranceFlowMowingRisk"),
     InstanceDungeonEntranceFlowNormal_1 = require("./Define/InstanceDungeonEntranceFlowNormal"),
     InstanceDungeonEntranceFlowRoguelike_1 = require("./Define/InstanceDungeonEntranceFlowRoguelike"),
@@ -30,7 +33,7 @@ class InstanceDungeonEntranceConfig extends ConfigBase_1.ConfigBase {
         return this.MXa
     }
     OnInit() {
-        return this.hhi.set(1, new InstanceDungeonEntranceFlowNormal_1.InstanceDungeonEntranceFlowNormal), this.hhi.set(2, new InstanceDungeonEntranceFlowSkipEditFormation_1.InstanceDungeonEntranceFlowSkipEditFormation), this.hhi.set(6, new InstanceDungeonEntranceFlowRoguelike_1.InstanceDungeonEntranceFlowRoguelike), this.hhi.set(8, new InstanceDungeonEntranceFlowTowerDefence_1.InstanceDungeonEntranceFlowTowerDefense), this.hhi.set(9, new InstanceDungeonEntranceFlowAttached_1.InstanceDungeonEntranceFlowAttached), this.hhi.set(10, new InstanceDungeonEntranceFlowFarmGold_1.InstanceDungeonEntranceFlowFarmGold), this.hhi.set(12, new InstanceDungeonEntranceFlowMowingRisk_1.InstanceDungeonEntranceFlowMowingRisk), this.hhi.set(13, new InstanceDungeonEntranceFlowAbyss_1.InstanceDungeonEntranceFlowAbyss), this.hhi.set(15, new InstanceDungeonEntranceFlowTrapDefense_1.InstanceDungeonEntranceFlowTrapDefense), this.hhi.set(16, new InstanceDungeonEntranceFlowLordGym_1.InstanceDungeonEntranceFlowLordGym), this.hhi.set(18, new InstanceDungeonEntranceFlowAdamSmasher_1.InstanceDungeonEntranceFlowAdamSmasher), !0
+        return this.hhi.set(1, new InstanceDungeonEntranceFlowNormal_1.InstanceDungeonEntranceFlowNormal), this.hhi.set(2, new InstanceDungeonEntranceFlowSkipEditFormation_1.InstanceDungeonEntranceFlowSkipEditFormation), this.hhi.set(6, new InstanceDungeonEntranceFlowRoguelike_1.InstanceDungeonEntranceFlowRoguelike), this.hhi.set(8, new InstanceDungeonEntranceFlowTowerDefence_1.InstanceDungeonEntranceFlowTowerDefense), this.hhi.set(9, new InstanceDungeonEntranceFlowAttached_1.InstanceDungeonEntranceFlowAttached), this.hhi.set(10, new InstanceDungeonEntranceFlowFarmGold_1.InstanceDungeonEntranceFlowFarmGold), this.hhi.set(12, new InstanceDungeonEntranceFlowMowingRisk_1.InstanceDungeonEntranceFlowMowingRisk), this.hhi.set(13, new InstanceDungeonEntranceFlowAbyss_1.InstanceDungeonEntranceFlowAbyss), this.hhi.set(15, new InstanceDungeonEntranceFlowTrapDefense_1.InstanceDungeonEntranceFlowTrapDefense), this.hhi.set(16, new InstanceDungeonEntranceFlowLordGym_1.InstanceDungeonEntranceFlowLordGym), this.hhi.set(18, new InstanceDungeonEntranceFlowAdamSmasher_1.InstanceDungeonEntranceFlowAdamSmasher), this.hhi.set(20, new InstanceDungeonEntranceFlowLordGymFirst_1.InstanceDungeonEntranceFlowLordGymFirst), this.hhi.set(21, new InstanceDungeonEntranceFlowLordGymSecond_1.InstanceDungeonEntranceFlowLordGymSecond), this.hhi.set(19, new InstanceDungeonEntranceFlowLordGymThird5_1.InstanceDungeonEntranceFlowLordGymThird5), !0
     }
     GetConfig(n) {
         var e = InstanceDungeonEntranceById_1.configInstanceDungeonEntranceById.GetConfig(n);

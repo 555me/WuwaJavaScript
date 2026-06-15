@@ -59,5 +59,5 @@ let UiMotorDataComponent = class UiMotorDataComponent extends UiModelComponentBa
         return this.dWg
     }
 };
-UiMotorDataComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(35)], UiMotorDataComponent), exports.UiMotorDataComponent = UiMotorDataComponent;
+UiMotorDataComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(36)], UiMotorDataComponent), exports.UiMotorDataComponent = UiMotorDataComponent;
 //# sourceMappingURL=UiMotorDataComponent.js.map

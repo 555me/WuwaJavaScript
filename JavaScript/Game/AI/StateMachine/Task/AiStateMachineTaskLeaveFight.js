@@ -58,7 +58,7 @@ class AiStateMachineTaskLeaveFight extends AiStateMachineTask_1.AiStateMachineTa
                             },
                             ReturnFalseWhenNavigationFailed: !0
                         },
-                        h = (this.Node.MoveComponent.MoveAlongPath(s, "AiStateMachineTaskLeaveFight.OnEnter"), a.Entity.CheckGetComponent(113));
+                        h = (this.Node.MoveComponent.MoveAlongPath(s, "AiStateMachineTaskLeaveFight.OnEnter"), a.Entity.CheckGetComponent(114));
                     if (h.Valid) switch (this.Hne) {
                         case 1:
                             h.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Walk);

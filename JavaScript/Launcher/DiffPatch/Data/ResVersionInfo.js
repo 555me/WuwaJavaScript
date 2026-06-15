@@ -1,20 +1,20 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.LanguageVersionInfo = exports.OptionalDownloadVersionInfo = exports.ResourceVersionInfo = exports.LauncherVersionInfo = exports.ResVersionInfo = void 0;
+}), exports.LanguageVersionInfo = exports.RoleVoiceItemVersionInfo = exports.AggregatedManifestVersionInfo = exports.OptionalDownloadVersionInfo = exports.ResourceVersionInfo = exports.LauncherVersionInfo = exports.ResVersionInfo = void 0;
 const BaseDefine_1 = require("../../BaseConfig/BaseDefine"),
     Platform_1 = require("../../Platform/Platform"),
     LauncherLanguageLib_1 = require("../../Util/LauncherLanguageLib"),
     LauncherLog_1 = require("../../Util/LauncherLog"),
     LauncherStorageLib_1 = require("../../Util/LauncherStorageLib");
 class ResVersionInfo {
-    constructor(e, r, t) {
-        this.PackageVersion = e, this.RemoteVersion = r, this.RemoteManifestHashMap = t, this.VersionRecord = "", this.PackageVersionRecord = "", this.LocalCurrentVersion = "", this.NeedRevert = !1, this.Tgc = 4
+    constructor(e, t, r) {
+        this.PackageVersion = e, this.RemoteVersion = t, this.RemoteManifestHashMap = r, this.VersionRecord = "", this.PackageVersionRecord = "", this.LocalCurrentVersion = "", this.NeedRevert = !1, this.Tgc = 4
     }
     Init() {
         this.VersionRecord = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSavedString(this.GetVersionRecordKey(), "");
-        var [, e] = BaseDefine_1.VersionInfo.TryParse(this.PackageVersion), [, r] = BaseDefine_1.VersionInfo.TryParse(this.VersionRecord || this.PackageVersion), [, t] = BaseDefine_1.VersionInfo.TryParse(this.RemoteVersion);
-        this.Tgc = t.Patch + 4, this.NeedRevert = !BaseDefine_1.VersionInfo.LessThanOrEqual(r, t), this.PackageVersionRecord = r.ToString(2) + ".0", this.LocalCurrentVersion = BaseDefine_1.VersionInfo.PackageEquals(e, r) && this.VersionRecord || this.PackageVersion, LauncherLog_1.LauncherLog.Info("inited res version.", ["record", this.VersionRecord], ["remote", this.RemoteVersion], ["recordPackage", this.PackageVersionRecord], ["package", this.PackageVersion], ["localCurPackage", this.LocalCurrentVersion], ["needRevert", this.NeedRevert], ["res", this.GetResType()])
+        var [, e] = BaseDefine_1.VersionInfo.TryParse(this.PackageVersion), [, t] = BaseDefine_1.VersionInfo.TryParse(this.VersionRecord || this.PackageVersion), [, r] = BaseDefine_1.VersionInfo.TryParse(this.RemoteVersion);
+        this.Tgc = r.Patch + 4, this.NeedRevert = !BaseDefine_1.VersionInfo.LessThanOrEqual(t, r), this.PackageVersionRecord = t.ToString(2) + ".0", this.LocalCurrentVersion = BaseDefine_1.VersionInfo.PackageEquals(e, t) && this.VersionRecord || this.PackageVersion, LauncherLog_1.LauncherLog.Info("inited res version.", ["record", this.VersionRecord], ["remote", this.RemoteVersion], ["recordPackage", this.PackageVersionRecord], ["package", this.PackageVersion], ["localCurPackage", this.LocalCurrentVersion], ["needRevert", this.NeedRevert], ["res", this.GetResType()])
     }
     get NeedRevertVersion() {
         return this.NeedRevert
@@ -93,23 +93,41 @@ class ResourceVersionInfo extends ResVersionInfo {
 }
 exports.ResourceVersionInfo = ResourceVersionInfo;
 class OptionalDownloadVersionInfo extends ResVersionInfo {
-    constructor(e, r, t, s) {
-        super(e, r, t), this.KBm = "", this.ks0 = !1, this.KBm = s
+    constructor(e, t, r, s) {
+        super(e, t, r), this.PackKey = "", this.XF0 = !1, this.PackKey = s
     }
     GetResType() {
-        return "Option_" + this.KBm
+        return "Option_" + this.PackKey
     }
     ForceUpdate() {
-        this.ks0 = !0
+        this.XF0 = !0
     }
     SkipUpdate() {
-        return !this.VersionRecord && !this.ks0
+        return !this.VersionRecord && !this.XF0
     }
 }
 exports.OptionalDownloadVersionInfo = OptionalDownloadVersionInfo;
+class AggregatedManifestVersionInfo extends ResVersionInfo {
+    GetResType() {
+        return "Aggregated"
+    }
+    GetManifestFileName() {
+        return "ManifestAggregated"
+    }
+}
+exports.AggregatedManifestVersionInfo = AggregatedManifestVersionInfo;
+class RoleVoiceItemVersionInfo extends OptionalDownloadVersionInfo {
+    GetManifestFileName() {
+        return ""
+    }
+    GetPackKey() {
+        return this.PackKey
+    }
+}
+exports.RoleVoiceItemVersionInfo = RoleVoiceItemVersionInfo;
 class LanguageVersionInfo extends ResVersionInfo {
-    constructor(e, r, t, s) {
-        super(e, r, t), this.IRn = "", this.IRn = s
+    constructor(e, t, r, s) {
+        super(e, t, r), this.IRn = "", this.IRn = s
     }
     GetResType() {
         return "Lang_" + this.IRn

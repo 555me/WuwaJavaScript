@@ -30,7 +30,7 @@ class RoleDevelopProjectSkillPanel extends RoleDevelopProjectBasePanel_1.RoleDev
                 RoleId: t,
                 SkillNodeIndex: ConfigManager_1.ConfigManager.RoleDevConfig.GetDefaultSkillNodeIndex()
             }, UiManager_1.UiManager.OpenView("RoleSkillMergeView", e), e = this.Data.GetProjectData().IsSkillPlanFinished() ? 25 : 21, ControllerHolder_1.ControllerHolder.RoleController.LogRoleDevelopClick(t, 4, e))
-        }, this.MGp = () => new RoleDevelopProjectMaterialItem_1.RoleDevelopProjectMaterialItem
+        }, this.gVp = () => new RoleDevelopProjectMaterialItem_1.RoleDevelopProjectMaterialItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -56,9 +56,9 @@ class RoleDevelopProjectSkillPanel extends RoleDevelopProjectBasePanel_1.RoleDev
         ]
     }
     async OnBeforeStartAsync() {
-        this.s4e = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(12), this.MGp), await this.GLf(), await this.VGp()
+        this.s4e = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(12), this.gVp), await this.GLf(), await this.BVp()
     }
-    async VGp() {
+    async BVp() {
         var t = [];
         for (let e = 2; e <= 6; e++) {
             var i = new RoleDevelopProjectSkillSlotItem_1.RoleDevelopProjectSkillSlotItem;
@@ -69,13 +69,13 @@ class RoleDevelopProjectSkillPanel extends RoleDevelopProjectBasePanel_1.RoleDev
     async GLf() {
         this.vpm = new ButtonItem_1.ButtonItem, await this.vpm.CreateThenShowByActorAsync(this.GetItem(8).GetOwner()), this.vpm.SetFunction(this.syd), this.ypm = new ButtonItem_1.ButtonItem, await this.ypm.CreateThenShowByActorAsync(this.GetItem(10).GetOwner()), this.ypm.SetFunction(this.syd)
     }
-    HGp() {
+    kVp() {
         var t = this.Data.GetProjectData().GetSkillDevelopData();
         for (let e = 0; e < this.Qhd.length; e++) this.Qhd[e].Refresh(t[e])
     }
     AdC() {
-        var e = this.Data.GetProjectData().GetSkillDevelopProjectViewItems();
-        e.forEach(e => {
+        let e = [];
+        this.Data.GetProjectData().IsSkillPlanFinished() || (e = this.Data.GetProjectData().GetSkillDevelopProjectViewItems()).forEach(e => {
             var t = skillDevelopMaterialTypeToLogSubPageMap[e.GroupItem.Type];
             t && (e.LogSubPage = t, e.LogRoleId = this.Data.GetId(), e.LogMainPage = 4)
         }), this.s4e.RefreshByData(e), this.GetItem(16).SetUIActive(0 < e.length)
@@ -100,10 +100,10 @@ class RoleDevelopProjectSkillPanel extends RoleDevelopProjectBasePanel_1.RoleDev
         } else this.vpm.SetUiActive(!1), this.ypm.SetUiActive(!1), r.SetUIActive(!1)
     }
     OnCommonItemCountAnyChange(e) {
-        this.cGu(), this.s4e.RefreshWithoutDataSync()
+        for (const t of this.s4e.GetLayoutItemList()) t.HasItem(e) && t.RefreshSelf()
     }
     OnRefreshView(e) {
-        this.HGp(), this.AdC(), this.mGe(), this.cGu()
+        this.kVp(), this.AdC(), this.mGe(), this.cGu()
     }
 }
 exports.RoleDevelopProjectSkillPanel = RoleDevelopProjectSkillPanel;

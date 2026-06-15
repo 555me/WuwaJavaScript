@@ -43,7 +43,7 @@ class GameplayCueEffect extends GameplayCueMagnitude_1.GameplayCueMagnitude {
     OnCreate() {
         this.SetTargetMeshAndSocket(), this.EffectViewHandle = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, this.RelativeTransform.ToUeTransform(), this.GetPath(), "[GameplayCueEffect.OnCreate]", this.CreateEffectContext(), 0, t => {
             this.BeginCallback?.(), this.UseMagnitude() && EffectSystem_1.EffectSystem.FreezeHandle(t, !0)
-        }), this.y$o() && (this.EffectTimeScaleType = this.D9u(), this.CueComp.AddCueEffectToSet(this.EffectViewHandle, this.EffectTimeScaleType), this.AttachEffect(), this.I$o(), super.OnCreate())
+        }), this.y$o() && (this.EffectTimeScaleType = this.D9u(), this.CueComp.AddCueEffectToSet(this.EffectViewHandle, this.EffectTimeScaleType, this.CueConfig.HideRule), this.AttachEffect(), this.I$o(), super.OnCreate())
     }
     OnDestroy() {
         if (super.OnDestroy(), EffectSystem_1.EffectSystem.IsValid(this.EffectViewHandle)) switch (EffectSystem_1.EffectSystem.SetTimeScale(this.EffectViewHandle, 1), this.CueConfig.EndRule) {
@@ -86,7 +86,7 @@ class GameplayCueEffect extends GameplayCueMagnitude_1.GameplayCueMagnitude {
         return t.SkeletalMeshComp = this.TargetMesh, t.EntityId = this.EntityHandle.Id, t
     }
     kBu() {
-        var t = this.EntityHandle.Entity?.GetComponent(135);
+        var t = this.EntityHandle.Entity?.GetComponent(136);
         t && 0 === this.EffectTimeScaleType && EffectUtil_1.EffectUtil.ListenForeverTimeScale(this.EffectViewHandle, t)
     }
     S$o() {
@@ -119,7 +119,7 @@ class GameplayCueEffect extends GameplayCueMagnitude_1.GameplayCueMagnitude {
     T$o(t) {
         var e, s = this.CueConfig.TargetScaleUp[0],
             i = this.CueConfig.TargetScaleUp[1];
-        i <= s || (this.IsInitScaleEffect || (this.IsInitScaleEffect = !0, this.OriginScale = Vector_1.Vector.Create(t.D_GetActorScale3D()), this.EntityHandle.Entity?.GetComponent(314)?.IsEnableMorph() && (this.IsListenScaleChanged = !0, this.DWg())), e = (0, puerts_1.$ref)(new UE.Vector), UE.KismetSystemLibrary.GetComponentBounds(this.TargetMesh, (0, puerts_1.$ref)(new UE.Vector), e, (0, puerts_1.$ref)(0)), e = (e = (0, puerts_1.$unref)(e)).X / RATE * e.Y / RATE * e.Z / RATE, e = ((e = MathUtils_1.MathUtils.Clamp(e, VOLUME_MIN, VOLUME_MAX)) - VOLUME_MIN) / (VOLUME_MAX - VOLUME_MIN) * (i - s) + s, t.D_SetActorScale3D(this.OriginScale.ToUeVector().op_Multiply(e)))
+        i <= s || (this.IsInitScaleEffect || (this.IsInitScaleEffect = !0, this.OriginScale = Vector_1.Vector.Create(t.D_GetActorScale3D()), this.EntityHandle.Entity?.GetComponent(316)?.IsEnableMorph() && (this.IsListenScaleChanged = !0, this.DWg())), e = (0, puerts_1.$ref)(new UE.Vector), UE.KismetSystemLibrary.GetComponentBounds(this.TargetMesh, (0, puerts_1.$ref)(new UE.Vector), e, (0, puerts_1.$ref)(0)), e = (e = (0, puerts_1.$unref)(e)).X / RATE * e.Y / RATE * e.Z / RATE, e = ((e = MathUtils_1.MathUtils.Clamp(e, VOLUME_MIN, VOLUME_MAX)) - VOLUME_MIN) / (VOLUME_MAX - VOLUME_MIN) * (i - s) + s, t.D_SetActorScale3D(this.OriginScale.ToUeVector().op_Multiply(e)))
     }
     y$o() {
         var t;
@@ -132,7 +132,7 @@ class GameplayCueEffect extends GameplayCueMagnitude_1.GameplayCueMagnitude {
     }
     D9u() {
         var t;
-        return 0 < this.BuffHandleId && (t = (this.EntityHandle.Entity?.GetComponent(225))?.GetBuffByHandle(this.BuffHandleId)) && t.GetInstigator()?.GetComponent(0)?.IsRole() ? 1 : 0
+        return 0 < this.BuffHandleId && (t = (this.EntityHandle.Entity?.GetComponent(226))?.GetBuffByHandle(this.BuffHandleId)) && t.GetInstigator()?.GetComponent(0)?.IsRole() ? 1 : 0
     }
     gmd() {
         var t;

@@ -8,7 +8,9 @@ class TsAnimNotifyStateVolumeFogColor extends UE.KuroAnimNotifyState {
     constructor() {
         super(...arguments), this.MPCObject = void 0, this.ActiveColor = new UE.LinearColor(1, 1, 1, 1), this.bUseBlend = !1, this.BlendInDuration = .5, this.BlendOutDuration = .5, this.BlendInCurve = void 0, this.BlendOutCurve = void 0, this.OriginalColor = new UE.LinearColor(0, 0, 0, 0), this.BlendPhase = "done", this.BlendElapsed = 0, this.BlendOutStartColor = new UE.LinearColor(0, 0, 0, 0)
     }
-    Constructor() {}
+    Constructor() {
+        this.OriginalColor = new UE.LinearColor(0, 0, 0, 0), this.BlendPhase = "done", this.BlendElapsed = 0, this.BlendOutStartColor = new UE.LinearColor(0, 0, 0, 0)
+    }
     setColor(t, i) {
         UE.KismetMaterialLibrary.SetVectorParameterValue(t, this.MPCObject, FNameUtil_1.FNameUtil.GetDynamicFName(TsAnimNotifyStateVolumeFogColor.PARAM_NAME), i)
     }

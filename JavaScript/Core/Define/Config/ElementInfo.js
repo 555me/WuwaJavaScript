@@ -82,6 +82,9 @@ class ElementInfo {
     get ElementBallEffectPath() {
         return this.elementballeffectpath()
     }
+    get SpriteIcon1() {
+        return this.spriteicon1()
+    }
     get AudioEvent() {
         return this.audioevent()
     }
@@ -215,8 +218,13 @@ class ElementInfo {
             e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    audioevent(t) {
+    spriteicon1(t) {
         var e = this.J7.__offset(this.z7, 54),
+            e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    audioevent(t) {
+        var e = this.J7.__offset(this.z7, 56),
             e = e ? this.J7.__string(this.z7 + e, t) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }

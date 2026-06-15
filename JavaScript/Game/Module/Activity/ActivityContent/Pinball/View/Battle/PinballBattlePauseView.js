@@ -36,8 +36,8 @@ class PinballBattlePauseView extends UiViewBase_1.UiViewBase {
             let t = void 0;
             t = 2 === i ? 482 : 481;
             i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(t);
-            i.FunctionMap.set(2, this.hXC), ActivityControllerHolder_1.ActivityControllerHolder.PinballController.OpenPinballSmallConfirmBoxView(i)
-        }, this.hXC = () => {
+            i.FunctionMap.set(2, this.ZQC), ActivityControllerHolder_1.ActivityControllerHolder.PinballController.OpenPinballSmallConfirmBoxView(i)
+        }, this.ZQC = () => {
             ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController.RequestQuit(), this.CloseMe()
         }, this.JFe = () => {
             this.CloseMe()

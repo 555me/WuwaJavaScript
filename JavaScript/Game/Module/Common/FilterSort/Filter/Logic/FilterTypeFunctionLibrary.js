@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FilterTypeFunctionLibrary = void 0;
 const MultiTextLang_1 = require("../../../../../../Core/Define/ConfigQuery/MultiTextLang"),
     StringUtils_1 = require("../../../../../../Core/Utils/StringUtils"),
+    PublicUtil_1 = require("../../../../../Common/PublicUtil"),
     ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
     FishingDefine_1 = require("../../../../Activity/ActivityContent/Fishing/FishingDefine"),
     CalabashDefine_1 = require("../../../../Calabash/CalabashDefine"),
@@ -306,6 +307,14 @@ exports.FilterTypeFunctionLibrary = FilterTypeFunctionLibrary, (_a = FilterTypeF
             e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(n.Name),
             e = new FilterData_1.FilterItemData(t, e);
         e.ChangeColor = n?.Color, a.push(e)
+    }
+    return a
+}, FilterTypeFunctionLibrary.GetRoleLangCustomData = r => {
+    var a = new Array;
+    for (const e of r) {
+        var n = ConfigManager_1.ConfigManager.MenuBaseConfig.GetRoleLangCustomConfigById(e),
+            n = PublicUtil_1.PublicUtil.GetConfigTextByKey(n.Text);
+        a.push(new FilterData_1.FilterItemData(e, n))
     }
     return a
 };

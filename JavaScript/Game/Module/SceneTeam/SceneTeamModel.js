@@ -161,7 +161,7 @@ class SceneTeamModel extends ModelBase_1.ModelBase {
             var e = s?.EntityHandle,
                 t = this.YBi?.EntityHandle,
                 r = (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBeforeUpdateSceneTeam, e, t), e?.Entity);
-            if (r?.Valid && r.Active && r.GetComponent(220)?.HasAnyTag([-1384309247, -1388400236]) && (h = !1), s && s.CanControl()) e && e.Id === t?.Id ? this.YBi = s : (0 < s.GetGroupType() && ControllerHolder_1.ControllerHolder.SceneTeamController.SendSwitchRole(s), this.ChangeRole(s.GetCreatureDataId(), {
+            if (r?.Valid && r.Active && r.GetComponent(221)?.HasAnyTag([-1384309247, -1388400236]) && (h = !1), s && s.CanControl()) e && e.Id === t?.Id ? this.YBi = s : (0 < s.GetGroupType() && ControllerHolder_1.ControllerHolder.SceneTeamController.SendSwitchRole(s), this.ChangeRole(s.GetCreatureDataId(), {
                 UseGoBattleSkill: n,
                 AllowRefreshTransform: h
             }));
@@ -231,7 +231,7 @@ class SceneTeamModel extends ModelBase_1.ModelBase {
     OnRemoveEntity(e) {
         var t = e.Entity,
             r = t.GetComponent(0).GetCreatureDataId();
-        this.bhl.delete(r), e.Id === this.GetCurrentEntity?.Id && (this.LastEntityIsOnGround = t.GetComponent(113).PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground, ModelManager_1.ModelManager.GameModeModel.IsMulti || this.RefreshLastTransform(), this._Mm())
+        this.bhl.delete(r), e.Id === this.GetCurrentEntity?.Id && (this.LastEntityIsOnGround = t.GetComponent(114).PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground, ModelManager_1.ModelManager.GameModeModel.IsMulti || this.RefreshLastTransform(), this._Mm())
     }
     _Mm() {
         this.IsTeamReady = !1, this.LoadTeamPromise || (this.LoadTeamPromise = new GameModePromise_1.GameModePromise)

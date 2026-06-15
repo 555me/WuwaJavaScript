@@ -27,7 +27,8 @@ const UE = require("ue"),
     WheelTowerTeamInfoPanel_1 = require("../Component/RoundSelect/WheelTowerTeamInfoPanel"),
     WheelTowerTitleItem_1 = require("../Component/WheelTowerTitleItem"),
     NORMAL_TEAM_BG_LIGHT_PATH = "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/MowingTower/LevelMode/Normal/T_LevelModeNormalTeamBgLight.T_LevelModeNormalTeamBgLight",
-    ENDLESS_TEAM_BG_LIGHT_PATH = "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/MowingTower/LevelMode/Endless/T_LevelModeEndlessTeamBgLight.T_LevelModeEndlessTeamBgLight";
+    ENDLESS_TEAM_BG_LIGHT_PATH = "/Game/Aki/UI/UIResources/UiActivity/Image/Activity32/MowingTower/LevelMode/Endless/T_LevelModeEndlessTeamBgLight.T_LevelModeEndlessTeamBgLight",
+    TEXT_SCORE_MULTI_DESC = "NewTower_Scorept";
 class WheelTowerPrepareView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.lqe = void 0, this.ozg = void 0, this.nV_ = void 0, this.BossScrollView = void 0, this.BossHandBookButtonItem = void 0, this.BossBuffLayout = void 0, this.TeamFeatureLayout = void 0, this.AMo = () => {
@@ -84,7 +85,9 @@ class WheelTowerPrepareView extends UiViewBase_1.UiViewBase {
             [25, UE.UITexture],
             [23, UE.UIButtonComponent],
             [26, UE.UISprite],
-            [27, UE.UIItem]
+            [29, UE.UIItem],
+            [27, UE.UIItem],
+            [28, UE.UIText]
         ], this.BtnBindInfo = [
             [13, this.tPu],
             [23, this.YxC]
@@ -101,7 +104,7 @@ class WheelTowerPrepareView extends UiViewBase_1.UiViewBase {
         var e = ModelManager_1.ModelManager.WheelTowerModel.EndlessMode,
             t = (this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.AMo), this.BossScrollView = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(8), this.oof), this.BossScrollView.BindLateUpdate(e => {
                 TimerSystem_1.GameplayTimerSystem.Next(() => {
-                    this.GetItem(27) && this.GetItem(27).SetWidth(this.BossScrollView.ContentItem.Width)
+                    this.GetItem(29) && this.GetItem(29).SetWidth(this.BossScrollView.ContentItem.Width)
                 }), this.BossScrollView?.UnBindLateUpdate()
             }), this.BossBuffLayout = new GenericLayout_1.GenericLayout(this.GetLayoutBase(10), () => new WheelTowerBossBuffSmallItem_1.WheelTowerBossBuffSmallItem), this.TeamFeatureLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(11), () => new WheelTowerTeamFeatureItem_1.WheelTowerTeamFeatureItem), []),
             i = new WheelTowerTitleItem_1.WheelTowerTitleItem,
@@ -140,10 +143,9 @@ class WheelTowerPrepareView extends UiViewBase_1.UiViewBase {
             t = (this.qSC(t), e.SelectedRound),
             i = e.GetRoundScore(t),
             i = (this.GetText(5)?.SetText(i.toString()), ModelManager_1.ModelManager.WheelTowerModel.EndlessMode),
-            r = (this.GetText(6)?.SetUIActive(i), e.GetRoundBossRound(t)),
-            [e, t] = e.GetBossProgress(t),
-            r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "WheelTower_Endless_CurProgress", r, e, t), i ? "WheelTower_BossListTitle_Endless" : "WheelTower_BossListTitle_Normal");
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), r), this.lof(), this.cof()
+            e = (this.GetText(6)?.SetUIActive(i), e.GetRoundBossRound(t)),
+            t = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "WheelTower_Endless_CurProgress", e), i ? "WheelTower_BossListTitle_Endless" : "WheelTower_BossListTitle_Normal");
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), t), this.lof(), this.cof()
     }
     qSC(e) {
         var t = ConfigManager_1.ConfigManager.WheelTowerConfig.GetScoreLevelConfigById(e),
@@ -189,7 +191,7 @@ class WheelTowerPrepareView extends UiViewBase_1.UiViewBase {
                 ElementId: e.ElementId,
                 TagIdList: e.TagIdList
             });
-        this.ozg.Refresh(t), this.BossBuffLayout?.RefreshByData(e.ShowBuffIds), this.TeamFeatureLayout?.RefreshByData(e.RecommendTeamFeature)
+        this.ozg.Refresh(t), this.BossBuffLayout?.RefreshByData(e.ShowBuffIds), this.TeamFeatureLayout?.RefreshByData(e.RecommendTeamFeature), this.Ssv()
     }
     U0f() {
         ModelManager_1.ModelManager.RoleModel.ClearGamePlayRoleEdit("WheeTowerLoading");
@@ -213,6 +215,10 @@ class WheelTowerPrepareView extends UiViewBase_1.UiViewBase {
     }
     JxC() {
         this.GetButton(23).RootUIComp.SetUIActive(this.ZxC())
+    }
+    Ssv() {
+        var e, t = ModelManager_1.ModelManager.WheelTowerModel.SelectedBossId;
+        !(t <= 0) && (t = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(t)) ? (e = 0 < (t = t.DamegaRateShow), this.GetItem(27)?.SetUIActive(e), e && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(28), TEXT_SCORE_MULTI_DESC, t)) : this.GetItem(27)?.SetUIActive(!1)
     }
 }
 exports.WheelTowerPrepareView = WheelTowerPrepareView;

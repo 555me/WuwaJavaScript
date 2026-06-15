@@ -31,7 +31,7 @@ class PersonalOptionController extends UiControllerBase_1.UiControllerBase {
     static GetOptionFunc(e) {
         return 0 === this.v5i.size && this.InitOptionMap(), this.v5i.get(e)
     }
-    static async En0() {
+    static async AB0() {
         const e = PersonalOptionController.GetPersonalData();
         1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetUserGeneratedContentRestricted(e.ThirdUserId) ? ControllerHolder_1.ControllerHolder.KuroSdkController.OpenMessageBox(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId(), 3, 6, 3) : UiManager_1.UiManager.IsViewOpen("FriendProcessView") ? UiManager_1.UiManager.CloseViewAsync("FriendProcessView").then(() => {
             UiManager_1.UiManager.OpenView("PersonalRootView", e)
@@ -84,7 +84,7 @@ exports.PersonalOptionController = PersonalOptionController, (_a = PersonalOptio
 }, PersonalOptionController.L5i = () => {
     ModelManager_1.ModelManager.FunctionModel.IsOpen(10084) ? UiManager_1.UiManager.OpenView("PersonalBirthView") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("BirthdaySet_OpenCondition_Tips")
 }, PersonalOptionController.D5i = () => {
-    _a.En0()
+    _a.AB0()
 }, PersonalOptionController.R5i = () => {
     CommonInputViewController_1.CommonInputViewController.OpenSetPlayerRemarkNameInputView()
 }, PersonalOptionController.Vbf = () => {

@@ -70,5 +70,5 @@ let ClientConditionListenerComponent = ClientConditionListenerComponent_1 = clas
         ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(e.Actions, n), e.SendSelfEvent && (n = this.Entity.GetComponent(0), LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntitySendEvent(n.GetCreatureDataId(), e.SendSelfEvent))
     }
 };
-ClientConditionListenerComponent = ClientConditionListenerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(293)], ClientConditionListenerComponent), exports.ClientConditionListenerComponent = ClientConditionListenerComponent;
+ClientConditionListenerComponent = ClientConditionListenerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(295)], ClientConditionListenerComponent), exports.ClientConditionListenerComponent = ClientConditionListenerComponent;
 //# sourceMappingURL=ClientConditionListenerComponent.js.map

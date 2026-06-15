@@ -18,7 +18,7 @@ class PlotMontage {
     StopAllMontage() {
         for (const e of this.tj_)
             if (e.Valid) {
-                var o = e.Entity.GetComponent(202);
+                var o = e.Entity.GetComponent(203);
                 if (!o) return;
                 o.StopPerformMontage(1, {
                     Method: 0

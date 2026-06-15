@@ -23,7 +23,7 @@ class CharacterUtils {
         if (r?.Valid) {
             var t = r.Entity.GetComponent(0),
                 n = r.Entity.GetComponent(45),
-                M = r.Entity.GetComponent(220);
+                M = r.Entity.GetComponent(221);
             let e = void 0;
             r = t.GetMonsterComponent()?.FightConfigId, r = (r && (e = MonsterBattleConfById_1.configMonsterBattleConfById.GetConfig(r)), t.GetRoleId()), t = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(r);
             if (e = t ? MonsterBattleConfByRoleId_1.configMonsterBattleConfByRoleId.GetConfig(t) : e) {
@@ -102,6 +102,22 @@ class CharacterUtils {
                 return "CUSTOM_MOVEMENTMODE_FLOATING";
             default:
                 return "请补充自定义运动模式定义"
+        }
+    }
+    static GetVehicleMovementModeName(e) {
+        switch (e) {
+            case 0:
+                return "KURO_VEHICLE_MOVE_None";
+            case 1:
+                return "KURO_VEHICLE_MOVE_Falling";
+            case 2:
+                return "KURO_VEHICLE_MOVE_Shipping";
+            case 3:
+                return "KURO_VEHICLE_MOVE_Motorcycling";
+            case 4:
+                return "KURO_VEHICLE_MOVE_Custom";
+            default:
+                return "请补充载具运动模式定义"
         }
     }
 }

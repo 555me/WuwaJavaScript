@@ -37,7 +37,7 @@ const cpp_1 = require("cpp"),
     IS_WITH_EDITOR = cpp_1.KuroApplication.IsWithEditor() ? 1 : void 0;
 class BaseMoveCharacter {
     constructor() {
-        this.wDe = 0, this.Jh = void 0, this.Hte = void 0, this.rJo = void 0, this.bre = void 0, this.rBp = new Array, this.JLe = void 0, this.nJo = 0, this.sJo = !1, this.aJo = !1, this.lJo = 0, this._Jo = !1, this.uJo = Vector_1.Vector.Create(), this.cJo = !1, this.mJo = 0, this.dJo = 0, this.CJo = 0, this.jye = Vector_1.Vector.Create(), this.RTe = Vector_1.Vector.Create(), this.gJo = Vector_1.Vector.Create(), this.fJo = void 0, this.tKo = void 0, this.hse = void 0, this.mie = 0, this.Ero = !1, this.vJo = void 0, this.MJo = new PatrolMovePointsLogic_1.PatrolMovePointsLogic, this.EJo = new PatrolMoveLogic_1.PatrolMoveLogic, this.SJo = t => {
+        this.wDe = 0, this.Jh = void 0, this.Hte = void 0, this.rJo = void 0, this.bre = void 0, this.LGp = new Array, this.JLe = void 0, this.nJo = 0, this.sJo = !1, this.aJo = !1, this.lJo = 0, this._Jo = !1, this.uJo = Vector_1.Vector.Create(), this.cJo = !1, this.mJo = 0, this.dJo = 0, this.CJo = 0, this.jye = Vector_1.Vector.Create(), this.RTe = Vector_1.Vector.Create(), this.gJo = Vector_1.Vector.Create(), this.fJo = void 0, this.tKo = void 0, this.hse = void 0, this.mie = 0, this.Ero = !1, this.vJo = void 0, this.MJo = new PatrolMovePointsLogic_1.PatrolMovePointsLogic, this.EJo = new PatrolMoveLogic_1.PatrolMoveLogic, this.SJo = t => {
             this.vJo && this.vJo(t)
         }, this.PushMoveInfo = () => {
             var t = Protocol_1.Aki.Protocol.ecs.create(),
@@ -52,14 +52,14 @@ class BaseMoveCharacter {
         return this.MJo.TargetPoint.Position
     }
     Init(t) {
-        this.Jh = t, this.Hte = this.Jh.GetComponent(3), this.rJo = this.Jh.GetComponent(113), this.bre = this.Jh.GetComponent(52), this.wDe = this.Hte.CreatureData.GetPbDataId(), this.fJo = [], this.Ero = !1, this.MJo.Init(this.Hte), this.EJo.Init(this.Jh), EventSystem_1.EventSystem.HasWithTarget(this.Jh, EventDefine_1.EEventName.CharOnPositionStateChanged, this.xsa) || EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharOnPositionStateChanged, this.xsa)
+        this.Jh = t, this.Hte = this.Jh.GetComponent(3), this.rJo = this.Jh.GetComponent(114), this.bre = this.Jh.GetComponent(52), this.wDe = this.Hte.CreatureData.GetPbDataId(), this.fJo = [], this.Ero = !1, this.MJo.Init(this.Hte), this.EJo.Init(this.Jh), EventSystem_1.EventSystem.HasWithTarget(this.Jh, EventDefine_1.EEventName.CharOnPositionStateChanged, this.xsa) || EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharOnPositionStateChanged, this.xsa)
     }
     UpdateMove(t) {
         if (this.IsRunning)
             if (this.MJo.TargetPoint) {
                 if (this.mie += t, 1 < this.mie && (this.mie = 0, this.yJo()), GlobalData_1.GlobalData.IsPlayInEditor && MoveToLocationController_1.MoveToLocationController.DebugDraw && this.IJo(), this.Dlh(t), this.bre && this.MJo.FindNearestPointOnPath(this.jye)) {
                     this.bre.HatredInitLocation.DeepCopy(this.jye);
-                    for (const i of this.rBp) i.HatredInitLocation.DeepCopy(this.jye)
+                    for (const i of this.LGp) i.HatredInitLocation.DeepCopy(this.jye)
                 }
             } else this.MoveEnd(2)
     }
@@ -70,13 +70,13 @@ class BaseMoveCharacter {
         let h = this.EJo.UpdateMove(t),
             r = 0;
         for (; !h && this.IsRunning && r < WHILE_UPDATE_MOVE_POINT_COUNT;) {
-            if (r++, e = e || 0 <= this.MJo.TargetPoint.Index, this.TJo(), this.YIp(s, t)) return;
+            if (r++, e = e || 0 <= this.MJo.TargetPoint.Index, this.TJo(), this.QRp(s, t)) return;
             if (i = !0, !this.LJo()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "未能正常获取下个移动点，巡逻失败结束", ["EntityId", this.Jh.Id], ["PbDataId", this.wDe]), void this.MoveEnd(2);
             if (this.JLe?.ResetAllPoints) break;
             h = this.EJo.UpdateMove(t)
         }!s && this.EJo.ResetLastPointCondition() && this.DJo() && this.mqn(t), i && e && this.RJo(), this.cJo && t > MathCommon_1.MathCommon.KindaSmallNumber && this.UJo(t, i)
     }
-    YIp(t, i) {
+    QRp(t, i) {
         var e;
         return !!this.MJo.CheckMoveLastPoint() && (e = this.EJo.ResetLastPointCondition(), !t && e && this.mqn(i), this.JLe?.EnablePlayerAccurateMoveToTarget && (this.Hte?.ClearInput(), this.EJo.ForceSetToLastPatrolPoint(this.CurrentToLocation, i), this.rJo?.Valid) && CharacterUnifiedStateTypes_1.legalMoveStates.get(this.rJo.PositionState)?.has(CharacterUnifiedStateTypes_1.ECharMoveState.Stand) && this.rJo.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand), this.RJo(), this.MoveEnd(1), !0)
     }
@@ -117,8 +117,8 @@ class BaseMoveCharacter {
         if (this.Hte) {
             this.Ero = !0, this.JLe = i, this.lJo = i.TurnSpeed ?? DEFAULT_TURN_SPEED, this.aJo = i.Navigation && !i.IsFly, this.nJo = i.Distance ?? END_DISTANCE, this.vJo = i.Callback, i.ReturnTimeoutFailed && 0 !== i.ReturnTimeoutFailed ? (this.cJo = !0, this.mJo = i.ReturnTimeoutFailed, this.dJo = i.ReturnTimeoutFailed) : this.cJo = !1, this.MJo.UpdateMovePoints(i), this.bre?.InitPathMovePoints(i);
             var e = ModelManager_1.ModelManager.MonsterGroupPatrolModel?.GetMonsterInfoByEntityId(this.Jh.Id);
-            if (this.rBp.length = 0, e?.Group?.GroupInfo.size)
-                for (var [, s] of e.Group.GroupInfo) s.IsCaptain || (s = EntitySystem_1.EntitySystem.GetComponent(s.EntityId, 52)) && (s.InitPathMovePoints(i), this.rBp.push(s));
+            if (this.LGp.length = 0, e?.Group?.GroupInfo.size)
+                for (var [, s] of e.Group.GroupInfo) s.IsCaptain || (s = EntitySystem_1.EntitySystem.GetComponent(s.EntityId, 52)) && (s.InitPathMovePoints(i), this.LGp.push(s));
             this.sJo = this.MJo.TargetPoint?.PosState === CharacterUnifiedStateTypes_1.ECharPositionState.Air || i.IsFly, this.yJo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "开始巡逻", ["EntityId", this.Jh.Id], ["PbDataId", this.wDe], ["循环巡逻", i.Loop], ["环形巡逻", i.CircleMove ?? !1], ["飞行模式", this.sJo], ["寻路", this.aJo], ["容差", this.nJo], ["碰撞启用", this.Hte?.DisableCollisionHandle?.Empty]);
             var e = Vector_1.Vector.Dist2D(this.uJo, this.Hte.ActorLocationProxy);
             let t = !1;
@@ -179,10 +179,10 @@ class BaseMoveCharacter {
         this.MJo.TargetPoint && (i = this.Jh.GetComponent(50)) && (t = this.MJo.TargetPoint.MoveSpeed, this.sJo ? (this.Hte?.Actor.KuroSetMovementMode({
             Mode: 5,
             Context: "[BaseMoveCharacter.UpdateMoveStateAndSpeed]"
-        }), t && i.SetMaxSpeed(t)) : (t && i.SetMaxSpeed(t), (i = this.bJo(this.MJo.TargetPoint.MoveState)) && CharacterUnifiedStateTypes_1.legalMoveStates.get(this.rJo.PositionState).has(i) && (i === CharacterUnifiedStateTypes_1.ECharMoveState.Walk || i === CharacterUnifiedStateTypes_1.ECharMoveState.Run ? this.Iac(i) : i === CharacterUnifiedStateTypes_1.ECharMoveState.Sprint && this.Hte?.IsRoleAndCtrlByMe && this.Jh?.GetComponent(188)?.SprintPress(), this.rJo.SetMoveState(i))))
+        }), t && i.SetMaxSpeed(t)) : (t && i.SetMaxSpeed(t), (i = this.bJo(this.MJo.TargetPoint.MoveState)) && CharacterUnifiedStateTypes_1.legalMoveStates.get(this.rJo.PositionState).has(i) && (i === CharacterUnifiedStateTypes_1.ECharMoveState.Walk || i === CharacterUnifiedStateTypes_1.ECharMoveState.Run ? this.Iac(i) : i === CharacterUnifiedStateTypes_1.ECharMoveState.Sprint && this.Hte?.IsRoleAndCtrlByMe && this.Jh?.GetComponent(189)?.SprintPress(), this.rJo.SetMoveState(i))))
     }
     Iac(t) {
-        this.Hte?.IsRoleAndCtrlByMe && (0, RegisterComponent_1.isComponentInstance)(this.rJo, 188) && (this.rJo.MarkWalkOrRun(t === CharacterUnifiedStateTypes_1.ECharMoveState.Walk, !1), this.Eac = t === CharacterUnifiedStateTypes_1.ECharMoveState.Walk)
+        this.Hte?.IsRoleAndCtrlByMe && (0, RegisterComponent_1.isComponentInstance)(this.rJo, 189) && (this.rJo.MarkWalkOrRun(t === CharacterUnifiedStateTypes_1.ECharMoveState.Walk, !1), this.Eac = t === CharacterUnifiedStateTypes_1.ECharMoveState.Walk)
     }
     bJo(t) {
         if (t && this.rJo?.Valid) switch (t) {

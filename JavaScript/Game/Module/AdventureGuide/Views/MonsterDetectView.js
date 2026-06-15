@@ -35,7 +35,7 @@ const UE = require("ue"),
     NIGHT_MARE_TAG = 63;
 class MonsterDetectView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.O6e = void 0, this.k6e = void 0, this.H3e = void 0, this.F6e = 0, this.V6e = void 0, this.H6e = void 0, this.j6e = void 0, this.W6e = -1, this.K6e = void 0, this.Q6e = void 0, this.X6e = !0, this.L6e = 0, this.$6e = void 0, this.SPe = void 0, this.Anl = !1, this.xnl = 0, this.dqe = void 0, this.kDu = void 0, this.YVe = () => {
+        super(...arguments), this.O6e = void 0, this.k6e = void 0, this.H3e = void 0, this.F6e = 0, this.V6e = void 0, this.H6e = void 0, this.j6e = void 0, this.W6e = -1, this.K6e = void 0, this.Q6e = void 0, this.X6e = !0, this.L6e = 0, this.$6e = void 0, this.SPe = void 0, this.Anl = !1, this.xnl = 0, this.dqe = void 0, this.kDu = void 0, this.QE0 = void 0, this.XE0 = void 0, this.YE0 = void 0, this.YVe = () => {
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
         }, this.Y6e = () => {
             this.J6e()
@@ -58,10 +58,11 @@ class MonsterDetectView extends UiTabViewBase_1.UiTabViewBase {
                 },
                 t = (this.$6e?.Apply(t), this.$6e?.SetToggleInteractive(!1), MultiTextLang_1.configMultiTextLang.GetLocalTextNew(TextById_1.configTextById.GetConfig(AdventureGuideController_1.DETECT).TextContent)),
                 t = (this.j6e.SetText(t), i.IsLock ? (LguiUtil_1.LguiUtil.SetLocalText(this.GetText(4), AdventureGuideController_1.UNKNOWNTEXT), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i.Conf.AttributesDescriptionLock)) : (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i.Conf.AttributesDescriptionUnlock), this.J6e()), ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataConf(i.Conf.DangerType)),
-                e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataTextById(i.Conf.DangerType)), this.SetSpriteByPath(t.Icon, this.GetSprite(6), !1), i.Conf.ShowReward ? (this.GetItem(9).SetUIActive(!0), this.z6e(i.Conf.ShowReward, !1)) : this.GetItem(9).SetUIActive(!1), CommonParamById_1.configCommonParamById.GetIntArrayConfig("CanUpAbsorbDangerTypeList")),
-                t = CommonParamById_1.configCommonParamById.GetIntArrayConfig("CanUpAbsorbTypeDescription2List"),
-                e = e.includes(i.Conf.DangerType) && t.includes(i.Conf.TypeDescription2);
-            this.GetText(15)?.SetUIActive(e), this.GetButton(16)?.RootUIComp.SetUIActive(e)
+                e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataTextById(i.Conf.DangerType)), this.SetSpriteByPath(t.Icon, this.GetSprite(6), !1), i.Conf.ShowReward ? (this.GetItem(9).SetUIActive(!0), this.z6e(i.Conf.ShowReward, !1)) : this.GetItem(9).SetUIActive(!1), this.QE0?.includes(i.Conf.DangerType) && this.XE0?.includes(i.Conf.TypeDescription2)),
+                t = this.YE0?.includes(i.Conf.DangerType) && this.XE0?.includes(i.Conf.TypeDescription2),
+                i = this.GetText(15),
+                r = (e ? (r = ModelManager_1.ModelManager.CalabashModel.GetLeftIntensifyCaptureGuarantee(), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "UpAbsorptionTimeWithTagText", r), i?.SetUIActive(!0)) : t ? (r = ModelManager_1.ModelManager.CalabashModel.GetLeftLowCostIntensifyCaptureGuarantee(), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "UpAbsorptionTimeWithTagText", r), i?.SetUIActive(!0)) : i?.SetUIActive(!1), e || (t ?? !1));
+            this.GetButton(16)?.RootUIComp.SetUIActive(r)
         }, this.Z6e = e => {
             var i = new Array;
             for (const t of e) i.push(t);
@@ -126,7 +127,7 @@ class MonsterDetectView extends UiTabViewBase_1.UiTabViewBase {
             return e.BindCallback(this.RefreshByDetectingId), e
         }), this.O6e.SetAnimFinishDelegate(this.Pnl), this.$6e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this.$6e.Initialize(this.GetItem(14).GetOwner()), this.k6e = new Array, this.H3e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(8), this.YVe), this.V6e = new FilterSortEntrance_1.FilterSortEntrance(this.GetItem(0), this.Z6e), this.j6e = this.GetText(10), this.j6e.OnSelfLanguageChange.Bind(this.Y6e), this.Q6e = this.GetButton(1), this.F6e = ModelManager_1.ModelManager.AdventureGuideModel.GetCurDetectingMonsterConfId(), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         var e = ModelManager_1.ModelManager.CalabashModel.GetLeftIntensifyCaptureGuarantee();
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), "UpAbsorptionTimeWithTagText", e), this.Bnl(), this.dqe = new CommonSearchComponent_1.CommonSearchComponent(this.GetItem(17), this.Mbe, this.Tqe)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), "UpAbsorptionTimeWithTagText", e), this.QE0 = CommonParamById_1.configCommonParamById.GetIntArrayConfig("CanUpAbsorbDangerTypeList") ?? [], this.XE0 = CommonParamById_1.configCommonParamById.GetIntArrayConfig("CanUpAbsorbTypeDescription2List") ?? [], this.YE0 = CommonParamById_1.configCommonParamById.GetIntArrayConfig("CanUpAbsorbLowDangerTypeList") ?? [], this.Bnl(), this.dqe = new CommonSearchComponent_1.CommonSearchComponent(this.GetItem(17), this.Mbe, this.Tqe)
     }
     Bnl() {
         var e = this.ExtraParams,

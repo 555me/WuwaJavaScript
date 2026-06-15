@@ -173,10 +173,10 @@ let MotorcycleRailMoveComponent = class MotorcycleRailMoveComponent extends Enti
         return this.Org(!0), !0
     }
     OnInit(t) {
-        return this.Hte = this.Entity.GetComponent(250), this.EIe = this.Entity.GetComponent(0), !0
+        return this.Hte = this.Entity.GetComponent(251), this.EIe = this.Entity.GetComponent(0), !0
     }
     OnActivate() {
-        this.UpdateDefaultRailMoveConfig(), this.ph_ = this.Entity.GetComponent(253), this.Lie = this.Entity.GetComponent(257), this.aeu = this.Entity.GetComponent(241), this.$zo = this.Entity.GetComponent(260), this.B_g = this.Entity.GetComponent(33), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget, this.NEf) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget, this.NEf), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.OnVehicleBeenEntered) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.OnVehicleBeenEntered), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.OnVehicleBeenLeaved) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.OnVehicleBeenLeaved)
+        this.UpdateDefaultRailMoveConfig(), this.ph_ = this.Entity.GetComponent(254), this.Lie = this.Entity.GetComponent(258), this.aeu = this.Entity.GetComponent(242), this.$zo = this.Entity.GetComponent(261), this.B_g = this.Entity.GetComponent(33), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget, this.NEf) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget, this.NEf), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.OnVehicleBeenEntered) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, this.OnVehicleBeenEntered), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.OnVehicleBeenLeaved) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, this.OnVehicleBeenLeaved)
     }
     OnEnd() {
         return EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), this.XEf(), !0
@@ -261,7 +261,7 @@ let MotorcycleRailMoveComponent = class MotorcycleRailMoveComponent extends Enti
                 var o = this.QRm.GetIsMoveAlongSplineForward();
                 let t = void 0;
                 if (t = 0 === i ? o ? e.LeftTargetId : e.RightTargetId : o ? e.RightTargetId : e.LeftTargetId) {
-                    o = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(t)?.Entity?.GetComponent(348);
+                    o = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(t)?.Entity?.GetComponent(352);
                     if (o && o.GetRailSplineType() === IComponent_1.ESplineType.MotorSlide)
                         if (o.GetRailMoveConfig() || o.InitRailMoveConfig(this.GetRailMoveConfigUeData), o.CheckIsRailCanSwitch(this.QEf), o.GetRelativeSideOfTarget(this.QEf) === i) return o
                 }
@@ -299,7 +299,7 @@ let MotorcycleRailMoveComponent = class MotorcycleRailMoveComponent extends Enti
     }
     HCg(t, i, e) {
         var o;
-        this.EIe && (o = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(205)) && (i ? o.AddBuff(t, {
+        this.EIe && (o = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(206)) && (i ? o.AddBuff(t, {
             InstigatorId: this.EIe.GetCreatureDataId(),
             Reason: e,
             PreMessageId: this.EIe.MotorContextId
@@ -388,5 +388,5 @@ let MotorcycleRailMoveComponent = class MotorcycleRailMoveComponent extends Enti
         for (const t of MotorcycleRailComponent_1.MotorcycleRailComponent.AllRailsThatPlayerInRange) t.GetRailSplineType() === IComponent_1.ESplineType.MotorSlide && t.GetRailMoveConfig() && t.InitRailMoveConfig(this.GetRailMoveConfigUeData)
     }
 };
-MotorcycleRailMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(347)], MotorcycleRailMoveComponent), exports.MotorcycleRailMoveComponent = MotorcycleRailMoveComponent;
+MotorcycleRailMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(351)], MotorcycleRailMoveComponent), exports.MotorcycleRailMoveComponent = MotorcycleRailMoveComponent;
 //# sourceMappingURL=MotorcycleRailMoveComponent.js.map

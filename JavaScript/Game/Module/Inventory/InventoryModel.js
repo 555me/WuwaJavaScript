@@ -16,6 +16,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     ItemDefines_1 = require("../Item/Data/ItemDefines"),
     SkipTaskManager_1 = require("../SkipInterface/SkipTaskManager"),
+    InventoryDataProxy_1 = require("./InventoryDataProxy"),
     InventoryDefine_1 = require("./InventoryDefine"),
     CalabashSkinItemData_1 = require("./ItemData/CalabashSkinItemData"),
     CommonItemData_1 = require("./ItemData/CommonItemData"),
@@ -27,7 +28,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     CD_TIME_REASON = "限时物品主动添加倒计时 [ConfigId:{0}, UniqueId:{1}]";
 class InventoryModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Hci = 0, this.jci = void 0, this.Wci = 0, this.Kci = void 0, this.Qci = void 0, this.Xci = new Map, this.dWt = new Map, this.$ci = new Map, this.TBd = new Map, this.oLp = new Map, this.VQf = new Map, this.Yci = new Map, this.Jci = new Map, this.Zci = void 0, this.emi = new Set, this.tmi = new Map, this.IsConfirmDestruction = !1, this.Yfm = void 0, this.Uqu = new Map, this.ySd = void 0
+        super(...arguments), this.Hci = 0, this.jci = void 0, this.Wci = 0, this.Kci = void 0, this.Qci = void 0, this.Xci = new Map, this.dWt = new Map, this.$ci = new Map, this.TBd = new Map, this.XPp = new Map, this.VQf = new Map, this.Yci = new Map, this.Jci = new Map, this.Zci = void 0, this.emi = new Set, this.tmi = new Map, this.IsConfirmDestruction = !1, this.Jov = new InventoryDataProxy_1.NormalInventoryDataProxy(this), this.Zov = this.Jov, this.Yfm = void 0, this.Uqu = new Map, this.ySd = void 0
     }
     SetItemNeedCount(e) {
         this.Yfm = e
@@ -74,12 +75,7 @@ class InventoryModel extends ModelBase_1.ModelBase {
         this.Qci = e
     }
     GetOpenIdMainTypeConfig() {
-        var e = [];
-        for (const r of this.Qci) {
-            var t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemMainTypeConfig(r);
-            t?.bShowInInventoryView && e.push(t)
-        }
-        return e.sort((e, t) => e.SequenceId - t.SequenceId), e
+        return this.Zov.GetOpenIdMainTypeConfig()
     }
     GetCurrentMainTypeId() {
         var e = this.GetOpenIdMainTypeConfig();
@@ -242,7 +238,7 @@ class InventoryModel extends ModelBase_1.ModelBase {
     }
     NewOrnamentItemData(e) {
         var t;
-        this.oLp.get(e) || (t = new OrnamentItemData_1.OrnamentItemData(e, 1, 28), this.oLp.set(e, t), this.imi(t), this.nmi(t))
+        this.XPp.get(e) || (t = new OrnamentItemData_1.OrnamentItemData(e, 1, 28), this.XPp.set(e, t), this.imi(t), this.nmi(t))
     }
     ClearCommonItemData() {
         for (const r of this.Xci.values())
@@ -278,12 +274,12 @@ class InventoryModel extends ModelBase_1.ModelBase {
         this.TBd.clear()
     }
     ClearOrnamentItemData() {
-        for (const r of this.oLp.values()) {
+        for (const r of this.XPp.values()) {
             var e = r.GetMainType(),
                 t = r.GetType();
             this.ami(e), this.rmi(t)
         }
-        this.oLp.clear()
+        this.XPp.clear()
     }
     ClearAllItemData() {
         this.ClearCommonItemData(), this.ClearWeaponItemData(), this.ClearPhantomItemData(), this.ClearCalabashSkinItemData(), this.ClearOrnamentItemData(), this.Yci.clear(), this.Jci.clear(), this.VQf.clear()
@@ -366,17 +362,10 @@ class InventoryModel extends ModelBase_1.ModelBase {
         return this.Jci.get(e)
     }
     GetItemDataBaseByMainType(e) {
-        var t = new Set,
-            e = this.Jci.get(e);
-        if (e)
-            for (const r of e.GetSet()) r.IsValid() && t.add(r);
-        return t
+        return this.Zov.GetItemDataBaseByMainType(e)
     }
     GetInventoryItemGridCountByMainType(e) {
-        var t;
-        let r = 0;
-        for (const a of this.GetItemDataBaseByMainType(e)) 0 !== a.GetType() && (a instanceof CommonItemData_1.CommonItemData ? (t = a.GetMaxStackCount()) <= 0 || (r += Math.ceil(a.GetCount() / t)) : r += 1);
-        return r
+        return this.Zov.GetInventoryItemGridCountByMainType(e)
     }
     GetItemDataBaseByItemType(e) {
         var t = new Set,
@@ -450,9 +439,9 @@ class InventoryModel extends ModelBase_1.ModelBase {
             case 28:
                 return this.lFC(e);
             case 29:
-                return this.cbp(e);
+                return this.SUp(e);
             case 30:
-                return this.dbp(e);
+                return this.MUp(e);
             default:
                 return this.GetCommonItemCount(e, t)
         }
@@ -533,10 +522,10 @@ class InventoryModel extends ModelBase_1.ModelBase {
     lFC(e) {
         return ModelManager_1.ModelManager.RoleOrnamentModel.GetOrnamentCountById(e)
     }
-    cbp(e) {
+    SUp(e) {
         return ModelManager_1.ModelManager.PinballModel.IsRoleUnlock(e) ? 1 : 0
     }
-    dbp(e) {
+    MUp(e) {
         return ModelManager_1.ModelManager.PinballModel.GetWeaponItemCount(e)
     }
     TryAddNewCommonItem(e, t = 0) {
@@ -568,13 +557,13 @@ class InventoryModel extends ModelBase_1.ModelBase {
     }
     TryAddRedDotCommonItem(e, t = 0) {
         var r = this.GetCommonItemData(e, t);
-        return !!r && 0 !== (r = r.GetRedDotDisableRule()) && (0 !== t ? ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryAttributeItemRedDot, t) : 3 === r ? this.$gp(e) : ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryCommonItemRedDot, e), !0)
+        return !!r && 0 !== (r = r.GetRedDotDisableRule()) && (0 !== t ? ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryAttributeItemRedDot, t) : 3 === r ? this.PCp(e) : ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryCommonItemRedDot, e), !0)
     }
-    $gp(e) {
+    PCp(e) {
         var t = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_ItemBackpackFirstCheck);
         t.Has(e) || t.Set(e, 1)
     }
-    Wgp(e) {
+    ACp(e) {
         var t = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_ItemBackpackFirstCheck);
         return 1 === t.Get(e) && (t.Set(e, 0), !0)
     }
@@ -607,7 +596,7 @@ class InventoryModel extends ModelBase_1.ModelBase {
         return ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryAttributeItemRedDot, e)
     }
     RemoveRedDotCommonItem(e, t = 0) {
-        return 0 !== t ? this.RemoveRedDotAttributeItem(t) : (t = ModelManager_1.ModelManager.NewFlagModel.RemoveNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryCommonItemRedDot, e), e = this.Wgp(e), !(!t && !e || (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRemoveItemRedDot), 0)))
+        return 0 !== t ? this.RemoveRedDotAttributeItem(t) : (t = ModelManager_1.ModelManager.NewFlagModel.RemoveNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryCommonItemRedDot, e), e = this.ACp(e), !(!t && !e || (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRemoveItemRedDot), 0)))
     }
     RemoveRedDotAttributeItem(e) {
         return !!ModelManager_1.ModelManager.NewFlagModel.RemoveNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryAttributeItemRedDot, e) && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRemoveItemRedDot), !0)
@@ -712,6 +701,42 @@ class InventoryModel extends ModelBase_1.ModelBase {
     }
     GetPhantomManageSelectSet() {
         return this.ySd
+    }
+    SetInventoryDataProxy(e) {
+        this.Zov = e
+    }
+    ResetInventoryDataProxy() {
+        this.Zov = this.Jov
+    }
+    GetOpenIdMainTypeConfigBase() {
+        var e = [];
+        for (const r of this.Qci) {
+            var t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemMainTypeConfig(r);
+            t?.bShowInInventoryView && e.push(t)
+        }
+        return e.sort((e, t) => e.SequenceId - t.SequenceId), e
+    }
+    GetItemDataBaseByMainTypeBase(e) {
+        var t = new Set,
+            e = this.Jci.get(e);
+        if (e)
+            for (const r of e.GetSet()) r.IsValid() && t.add(r);
+        return t
+    }
+    GetInventoryItemGridCountByMainTypeBase(e) {
+        var t;
+        let r = 0;
+        for (const a of this.GetItemDataBaseByMainTypeBase(e)) 0 !== a.GetType() && (a instanceof CommonItemData_1.CommonItemData ? (t = a.GetMaxStackCount()) <= 0 || (r += Math.ceil(a.GetCount() / t)) : r += 1);
+        return r
+    }
+    IsNewCommonItemBase(e, t = 0) {
+        return 0 !== t ? ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryAttributeItemRedDot, t) : ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryCommonItemRedDot, e)
+    }
+    IsCommonItemHasRedDotBase(e, t = 0) {
+        return 0 !== t ? ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_ItemBackpackFirstCheck).GetContainer().has(t) : !!(t = this.GetCommonItemData(e, 0)) && 0 !== (t = t.GetRedDotDisableRule()) && (3 === t ? ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_ItemBackpackFirstCheck).GetContainer().has(e) : ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryCommonItemRedDot, e))
+    }
+    GetItemCountByConfigIdBase(e, t = 0) {
+        return this.GetItemCountByConfigId(e, t)
     }
 }
 exports.InventoryModel = InventoryModel;

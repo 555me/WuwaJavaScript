@@ -6,6 +6,7 @@ const AiStateMachineAction_1 = require("./Action/AiStateMachineAction"),
     AiStateMachineActionActivateSkillGroup_1 = require("./Action/AiStateMachineActionActivateSkillGroup"),
     AiStateMachineActionAddBuff_1 = require("./Action/AiStateMachineActionAddBuff"),
     AiStateMachineActionAddTagCount_1 = require("./Action/AiStateMachineActionAddTagCount"),
+    AiStateMachineActionCameraLockOn_1 = require("./Action/AiStateMachineActionCameraLockOn"),
     AiStateMachineActionChangeInstState_1 = require("./Action/AiStateMachineActionChangeInstState"),
     AiStateMachineActionCue_1 = require("./Action/AiStateMachineActionCue"),
     AiStateMachineActionDispatchGameEvent_1 = require("./Action/AiStateMachineActionDispatchGameEvent"),
@@ -24,6 +25,7 @@ const AiStateMachineAction_1 = require("./Action/AiStateMachineAction"),
     AiStateMachineConditionAttributeRate_1 = require("./Condition/AiStateMachineConditionAttributeRate"),
     AiStateMachineConditionBuffStack_1 = require("./Condition/AiStateMachineConditionBuffStack"),
     AiStateMachineConditionCheckGroupPatrol_1 = require("./Condition/AiStateMachineConditionCheckGroupPatrol"),
+    AiStateMachineConditionCheckGroupPerform_1 = require("./Condition/AiStateMachineConditionCheckGroupPerform"),
     AiStateMachineConditionCheckInstState_1 = require("./Condition/AiStateMachineConditionCheckInstState"),
     AiStateMachineConditionCheckLastState_1 = require("./Condition/AiStateMachineConditionCheckLastState"),
     AiStateMachineConditionCheckPositionState_1 = require("./Condition/AiStateMachineConditionCheckPositionState"),
@@ -58,6 +60,7 @@ const AiStateMachineAction_1 = require("./Action/AiStateMachineAction"),
     AiStateMachineTask_1 = require("./Task/AiStateMachineTask"),
     AiStateMachineTaskBeHitMontage_1 = require("./Task/AiStateMachineTaskBeHitMontage"),
     AiStateMachineTaskGroupPatrol_1 = require("./Task/AiStateMachineTaskGroupPatrol"),
+    AiStateMachineTaskGroupPerform_1 = require("./Task/AiStateMachineTaskGroupPerform"),
     AiStateMachineTaskLeaveFight_1 = require("./Task/AiStateMachineTaskLeaveFight"),
     AiStateMachineTaskMontage_1 = require("./Task/AiStateMachineTaskMontage"),
     AiStateMachineTaskMoveToTarget_1 = require("./Task/AiStateMachineTaskMoveToTarget"),
@@ -93,6 +96,9 @@ class AiStateMachineFactory {
                     break;
                 case 106:
                     t = new AiStateMachineTaskGroupPatrol_1.AiStateMachineTaskGroupPatrol(i, e);
+                    break;
+                case 107:
+                    t = new AiStateMachineTaskGroupPerform_1.AiStateMachineTaskGroupPerform(i, e);
                     break;
                 default:
                     t = new AiStateMachineTask_1.AiStateMachineTask(i, e)
@@ -212,6 +218,9 @@ error:` + t)
                 case 22:
                     t = new AiStateMachineActionDispatchGameEvent_1.AiStateMachineActionDispatchGameEvent(i, e);
                     break;
+                case 105:
+                    t = new AiStateMachineActionCameraLockOn_1.AiStateMachineActionCameraLockOn(i, e);
+                    break;
                 default:
                     t = new AiStateMachineAction_1.AiStateMachineAction(i, e)
             }
@@ -283,6 +292,9 @@ error:` + t)
                     break;
                 case 106:
                     n = new AiStateMachineConditionCheckGroupPatrol_1.AiStateMachineConditionCheckGroupPatrol(i, a, e);
+                    break;
+                case 109:
+                    n = new AiStateMachineConditionCheckGroupPerform_1.AiStateMachineConditionCheckGroupPerform(i, a, e);
                     break;
                 case 31:
                     n = new AiStateMachineConditionCheckLastState_1.AiStateMachineConditionCheckLastState(i, a, e);

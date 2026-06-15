@@ -12,7 +12,7 @@ class LevelConditionCheckEntityHasSceneItemAttributeTag extends LevelGeneralBase
             if (!t || 1 !== t.Type || void 0 === t.EntityId) return !1;
             n = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t.EntityId)
         } else n = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a.EntityId);
-        var s = n?.Entity?.GetComponent(220);
+        var s = n?.Entity?.GetComponent(221);
         if (s) switch (a.CheckType) {
             case 0:
                 return s.HasAllTag(a.Tags);

@@ -10,7 +10,7 @@ const UE = require("ue"),
     SlidingBlocksJoystick_1 = require("./SlidingBlocksJoystick");
 class MobileControlItem extends ControlItem_1.ControlItem {
     constructor() {
-        super(...arguments), this.TJe = void 0, this.N_p = void 0, this.V_p = void 0, this.H_p = void 0, this.nIu = () => {
+        super(...arguments), this.TJe = void 0, this.Qup = void 0, this.Xup = void 0, this.Yup = void 0, this.nIu = () => {
             ControllerHolder_1.ControllerHolder.InputController.InputAction(InputEnums_1.EInputAction.跳跃, 1)
         }, this.WJC = () => {
             ControllerHolder_1.ControllerHolder.InputController.InputAction(InputEnums_1.EInputAction.闪避, 1)
@@ -39,10 +39,10 @@ class MobileControlItem extends ControlItem_1.ControlItem {
         ]
     }
     async OnBeforeStartAsync() {
-        await super.OnBeforeStartAsync(), this.TJe = await this.KJC(), this.N_p = this.GetButton(1), this.V_p = this.GetButton(2), this.H_p = this.GetButton(3);
-        var t = this.H_p.GetOwner(),
+        await super.OnBeforeStartAsync(), this.TJe = await this.KJC(), this.Qup = this.GetButton(1), this.Xup = this.GetButton(2), this.Yup = this.GetButton(3);
+        var t = this.Yup.GetOwner(),
             t = (this.ClimbBtnItem = await this.NewButton(t), ModelManager_1.ModelManager.SlidingBlocksModel.GameData.PlayMode);
-        "MainLine" === t && (this.N_p?.RootUIComp.SetUIActive(!1), this.V_p?.RootUIComp.SetUIActive(!1))
+        "MainLine" === t && (this.Qup?.RootUIComp.SetUIActive(!1), this.Xup?.RootUIComp.SetUIActive(!1))
     }
     OnTick(t) {
         super.OnTick(t), this.TJe?.Tick(t)

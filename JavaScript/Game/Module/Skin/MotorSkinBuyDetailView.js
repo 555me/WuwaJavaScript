@@ -108,28 +108,28 @@ class MotorSkinBuyDetailView extends UiTickViewBase_1.UiTickViewBase {
         var t = this.OpenParam.GetCurrentGoodsData()?.GetMainReward() ?? [];
         let i = 0,
             e = MOTOR_FIXED_FRAME_ID;
-        var s = [],
-            o = [];
+        var o = [],
+            s = [];
         for (const h of t) {
             TotalTopUpDefine_1.TotalTopUpUtil.Debug("检查主奖励道具", ["ItemId", h[0].ItemId]);
             var r = h[0].ItemId,
                 n = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(r);
-            27 === n ? i = r : 25 === n ? e = r : 21 === n ? s.push(r) : 26 === n && o.push(r)
+            27 === n ? i = r : 25 === n ? e = r : 21 === n ? o.push(r) : 26 === n && s.push(r)
         }
         i ? MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadMotorBySkinId(i) : (t = {
             FrameId: e,
-            StickerIds: s,
-            DecorationIds: o
+            StickerIds: o,
+            DecorationIds: s
         }, MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadMotorByParam(t))
     }
     OnBeforeShow() {
-        MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!0), this.w8g(), this.Og()
+        MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.SetSoarWingEnabled(!0), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!0), this.w8g(), this.Og()
     }
     Og() {
         var t, i = this.C0t,
             e = i?.GetCurrentGoodsData(),
-            s = e?.GetMotorSkinData();
-        i && e && s && (s = s.GetMotorSkinShow()) && (e.GetCurrentGoodsData().SaveRemindState(TimeUtil_1.TimeUtil.GetServerTime()), e = e.GetIfCanBuy(), this.GetText(15).SetUIActive(e), this.GetButton(13).RootUIComp.SetUIActive(e), this.GetItem(17).SetUIActive(!e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), s.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), s.TypeDescription), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), s.Desc ?? ""), s = i.GetDiscountText(), this.GetText(16).SetUIActive("" !== s), this.GetText(16).SetText(s), this.fZf(i), s = i.GetIfDirect(), t = i.GetPriceData(), s ? this.GetText(15).SetText(i.GetDirectPriceText()) : t && this.GetText(15).SetText(t.NowPrice.toString()), (s = t?.OriginalPrice) && this.GetText(15).SetText(`<s>${s.toString()}</s>`), this.eMt(this.C0t), this.KWt(this.C0t), e ? this.D3g?.RefreshByGoodsId(this.x3g) : this.D3g?.SetUiActive(!1))
+            o = e?.GetMotorSkinData();
+        i && e && o && (o = o.GetMotorSkinShow()) && (e.GetCurrentGoodsData().SaveRemindState(TimeUtil_1.TimeUtil.GetServerTime()), e = e.GetIfCanBuy(), this.GetText(15).SetUIActive(e), this.GetButton(13).RootUIComp.SetUIActive(e), this.GetItem(17).SetUIActive(!e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), o.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), o.TypeDescription), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), o.Desc ?? ""), o = i.GetDiscountText(), this.GetText(16).SetUIActive("" !== o), this.GetText(16).SetText(o), this.fZf(i), o = i.GetIfDirect(), t = i.GetPriceData(), o ? this.GetText(15).SetText(i.GetDirectPriceText()) : t && this.GetText(15).SetText(t.NowPrice.toString()), (o = t?.OriginalPrice) && this.GetText(15).SetText(`<s>${o.toString()}</s>`), this.eMt(this.C0t), this.KWt(this.C0t), e ? this.D3g?.RefreshByGoodsId(this.x3g) : this.D3g?.SetUiActive(!1))
     }
     fZf(t) {
         var t = t.GetCurrentGoodsData()?.GetCurrentGoodsData().GetCountDownData();
@@ -137,9 +137,9 @@ class MotorSkinBuyDetailView extends UiTickViewBase_1.UiTickViewBase {
     }
     eMt(t) {
         var i = [];
-        for (const s of t.GetCurrentGoodsData().GetMainReward()) {
+        for (const o of t.GetCurrentGoodsData().GetMainReward()) {
             var e = new SkinRewardItemGrid_1.SkinRewardData;
-            e.ItemData = s, e.FinishState = !t.GetCurrentGoodsData().GetIfCanBuy(), i.push(e)
+            e.ItemData = o, e.FinishState = !t.GetCurrentGoodsData().GetIfCanBuy(), i.push(e)
         }
         this.c3a?.RefreshByData(i)
     }
@@ -159,7 +159,7 @@ class MotorSkinBuyDetailView extends UiTickViewBase_1.UiTickViewBase {
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))))
     }
     OnBeforeHide() {
-        this.CameraInputComponent.End(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!1)
+        this.CameraInputComponent.End(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.SetSoarWingEnabled(!1), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!1)
     }
     OnHandleReleaseScene() {
         MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.DestroyMotor()

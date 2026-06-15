@@ -6,12 +6,12 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol");
 
 function convertProtoToBossState(t) {
     switch (t) {
-        case Protocol_1.Aki.Protocol.Hzp.Proto_Completed:
+        case Protocol_1.Aki.Protocol.hu0.Proto_Completed:
             return 0;
-        case Protocol_1.Aki.Protocol.Hzp.Proto_Selectable:
+        case Protocol_1.Aki.Protocol.hu0.Proto_Selectable:
             return 1;
         default:
-            Protocol_1.Aki.Protocol.Hzp.Y5n;
+            Protocol_1.Aki.Protocol.hu0.Y5n;
             return 2
     }
 }

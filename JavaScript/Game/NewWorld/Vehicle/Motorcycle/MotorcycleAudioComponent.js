@@ -52,13 +52,13 @@ let MotorcycleAudioComponent = MotorcycleAudioComponent_1 = class MotorcycleAudi
             }), AudioSystem_1.AudioSystem.PostEvent("play_sfx_motor_crash", this.ActorComp.Owner), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[MotorAudio] MotorOnHit", ["LastMotorOnHitStrength", this.Qtg], ["LastMotorSpeed", this.Wtg]))
         }, this.Xtg = (t, i) => {
             i ? this.Vtg("play_sfx_motor_drift") : this.Vtg("play_sfx_motor_drift", !0)
-        }, this.h1p = (t, i) => {
+        }, this.c_p = (t, i) => {
             this.ActorComp && (-1809415382 === t ? this.Vtg("play_sfx_motor_gliding_loop", !i) : (this.Vtg("play_sfx_motor_gliding_nos_loop", !i), i ? AudioSystem_1.AudioSystem.PostEvent("play_sfx_motor_gliding_nos_start", this.ActorComp.Owner) : AudioSystem_1.AudioSystem.PostEvent("play_sfx_motor_gliding_nos_end", this.ActorComp.Owner)))
         }, this.Mvg = (t, i) => {
             this.Evg(i)
         }, this.Ytg = 0, this.lzf = 6, this._zf = (t, i) => {
             var o, s;
-            this.ActorComp && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[MotorAudio] MotorSubStateModeChange", ["newValue", t]), o = this.l1p(i), s = this.l1p(t), !o && s && (this.Ytg = 0, AudioSystem_1.AudioSystem.PostEvent("play_sfx_motor_takeoff", this.ActorComp.Owner), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[MotorAudio] 滞空音效", ["newValue", t]), o && !s && (this.Ytg = 0, AudioSystem_1.AudioSystem.PostEvent("play_sfx_motor_touchdown", this.ActorComp.Owner), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[MotorAudio] 滞空后落地音效", ["newValue", t]), 4 === t && this.Vtg("play_sfx_motor_burnout"), 4 === i && this.Vtg("play_sfx_motor_burnout", !0), this.lzf = t)
+            this.ActorComp && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[MotorAudio] MotorSubStateModeChange", ["newValue", t]), o = this.d_p(i), s = this.d_p(t), !o && s && (this.Ytg = 0, AudioSystem_1.AudioSystem.PostEvent("play_sfx_motor_takeoff", this.ActorComp.Owner), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[MotorAudio] 滞空音效", ["newValue", t]), o && !s && (this.Ytg = 0, AudioSystem_1.AudioSystem.PostEvent("play_sfx_motor_touchdown", this.ActorComp.Owner), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[MotorAudio] 滞空后落地音效", ["newValue", t]), 4 === t && this.Vtg("play_sfx_motor_burnout"), 4 === i && this.Vtg("play_sfx_motor_burnout", !0), this.lzf = t)
         }, this.SYf = 0, this.ztg = 0, this.Kxg = !1, this.Xxg = !1, this.hsg = 0
     }
     get Tkg() {
@@ -68,7 +68,7 @@ let MotorcycleAudioComponent = MotorcycleAudioComponent_1 = class MotorcycleAudi
         this.AYg = t
     }
     OnStart() {
-        return this.Gce = this.Entity.GetComponent(268), this.Lie = this.Entity.GetComponent(220), this.Ikg = this.Entity.GetComponent(269), this.osg = this.Gce?.VehicleMovement?.MotorFrontWheelHang.GPerCm ?? .07, this.ssg = this.Gce?.VehicleMovement?.MotorBackWheelHang.GPerCm ?? .07, !0
+        return this.Gce = this.Entity.GetComponent(269), this.Lie = this.Entity.GetComponent(221), this.Ikg = this.Entity.GetComponent(270), this.osg = this.Gce?.VehicleMovement?.MotorFrontWheelHang.GPerCm ?? .07, this.ssg = this.Gce?.VehicleMovement?.MotorBackWheelHang.GPerCm ?? .07, !0
     }
     OnTick(t) {
         var i;
@@ -78,7 +78,7 @@ let MotorcycleAudioComponent = MotorcycleAudioComponent_1 = class MotorcycleAudi
         return !0
     }
     Htg(t = !1) {
-        t || this.$tg ? t && this.$tg && (this.$tg = !1, this.Lie?.RemoveTagAddOrRemoveListener(312204375, this.Xtg), this.Lie?.RemoveTagAddOrRemoveListener(-595765206, this.Mvg), this.Lie?.RemoveTagAddOrRemoveListener(-1809415382, this.h1p), this.Lie?.RemoveTagAddOrRemoveListener(-605460490, this.h1p), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.MotorOnHit, this.Ktg), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.MotorSubStateModeChange, this._zf), FormationAttributeController_1.FormationAttributeController.RemoveValueListener(14, this.Pni), FormationAttributeController_1.FormationAttributeController.RemoveValueListener(14, this.bni)) : (this.$tg = !0, this.Lie?.AddTagAddOrRemoveListener(312204375, this.Xtg), this.Lie?.AddTagAddOrRemoveListener(-595765206, this.Mvg), this.Lie?.AddTagAddOrRemoveListener(-1809415382, this.h1p), this.Lie?.AddTagAddOrRemoveListener(-605460490, this.h1p), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.MotorOnHit, this.Ktg), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.MotorSubStateModeChange, this._zf), FormationAttributeController_1.FormationAttributeController.AddValueListener(14, this.Pni), FormationAttributeController_1.FormationAttributeController.AddMaxListener(14, this.bni))
+        t || this.$tg ? t && this.$tg && (this.$tg = !1, this.Lie?.RemoveTagAddOrRemoveListener(312204375, this.Xtg), this.Lie?.RemoveTagAddOrRemoveListener(-595765206, this.Mvg), this.Lie?.RemoveTagAddOrRemoveListener(-1809415382, this.c_p), this.Lie?.RemoveTagAddOrRemoveListener(-605460490, this.c_p), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.MotorOnHit, this.Ktg), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.MotorSubStateModeChange, this._zf), FormationAttributeController_1.FormationAttributeController.RemoveValueListener(14, this.Pni), FormationAttributeController_1.FormationAttributeController.RemoveValueListener(14, this.bni)) : (this.$tg = !0, this.Lie?.AddTagAddOrRemoveListener(312204375, this.Xtg), this.Lie?.AddTagAddOrRemoveListener(-595765206, this.Mvg), this.Lie?.AddTagAddOrRemoveListener(-1809415382, this.c_p), this.Lie?.AddTagAddOrRemoveListener(-605460490, this.c_p), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.MotorOnHit, this.Ktg), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.MotorSubStateModeChange, this._zf), FormationAttributeController_1.FormationAttributeController.AddValueListener(14, this.Pni), FormationAttributeController_1.FormationAttributeController.AddMaxListener(14, this.bni))
     }
     jtg() {
         this.ActorComp && (AudioSystem_1.AudioSystem.SetRtpcValue("motor_speed", 0, {
@@ -110,7 +110,7 @@ let MotorcycleAudioComponent = MotorcycleAudioComponent_1 = class MotorcycleAudi
     }
     Jtg(t) {
         var i;
-        this.ActorComp && (i = MathUtils_1.MathUtils.Clamp(this.Ytg + t * (this.l1p(this.lzf) ? 1 : -1) * MS_TO_SECOND, -IN_AIR_MAX_DURATION, IN_AIR_MAX_DURATION), this.Ytg !== i) && (this.Ytg = i, AudioSystem_1.AudioSystem.SetRtpcValue("motor_air_land_time_seconds", this.Ytg, {
+        this.ActorComp && (i = MathUtils_1.MathUtils.Clamp(this.Ytg + t * (this.d_p(this.lzf) ? 1 : -1) * MS_TO_SECOND, -IN_AIR_MAX_DURATION, IN_AIR_MAX_DURATION), this.Ytg !== i) && (this.Ytg = i, AudioSystem_1.AudioSystem.SetRtpcValue("motor_air_land_time_seconds", this.Ytg, {
             Actor: this.ActorComp.Owner,
             TransitionDuration: t
         }))
@@ -119,11 +119,11 @@ let MotorcycleAudioComponent = MotorcycleAudioComponent_1 = class MotorcycleAudi
         !this.ActorComp?.Owner || 0 === i && 0 === this.SYf || Math.abs(this.SYf - i) < SPEED_TOLERANCE && 0 !== this.SYf || (this.SYf = i, this.Gtg.DeepCopy(this.ActorComp.ActorVelocityProxy), AudioSystem_1.AudioSystem.SetRtpcValue("motor_speed", i, {
             Actor: this.ActorComp.Owner,
             TransitionDuration: t
-        }), Math.abs(i) < SPEED_TOLERANCE || this.l1p(this.lzf) ? this.Vtg("play_sfx_motor_wheel", !0) : this.Vtg("play_sfx_motor_wheel"))
+        }), Math.abs(i) < SPEED_TOLERANCE || this.d_p(this.lzf) ? this.Vtg("play_sfx_motor_wheel", !0) : this.Vtg("play_sfx_motor_wheel"))
     }
     TYf(t, i) {
         var o, s, e, r = this.Gce?.VehicleMovement;
-        this.ActorComp?.Owner && r && (o = r.GetCurrentMotorPower(), s = r.MotorAccelConfig.PowerAccel.ToMax, r = r.MotorAccelConfig.PowerAccel.ToMax, e = this.l1p(this.lzf) ? 1.6 : 1, i = MathUtils_1.MathUtils.Clamp(Math.abs(i) / r, 0, 1), 0 === (r = MathUtils_1.MathUtils.Clamp(-2500 * i * (i - 2) + o / s * 3e3 * e, 0, 6e3)) && 0 === this.ztg || Math.abs(this.ztg - r) < ACC_CHANGE_TOLERANCE && 0 !== this.ztg || (this.ztg = r, AudioSystem_1.AudioSystem.SetRtpcValue("motor_engine_speed", r, {
+        this.ActorComp?.Owner && r && (o = r.GetCurrentMotorPower(), s = r.MotorAccelConfig.PowerAccel.ToMax, r = r.MotorAccelConfig.PowerAccel.ToMax, e = this.d_p(this.lzf) ? 1.6 : 1, i = MathUtils_1.MathUtils.Clamp(Math.abs(i) / r, 0, 1), 0 === (r = MathUtils_1.MathUtils.Clamp(-2500 * i * (i - 2) + o / s * 3e3 * e, 0, 6e3)) && 0 === this.ztg || Math.abs(this.ztg - r) < ACC_CHANGE_TOLERANCE && 0 !== this.ztg || (this.ztg = r, AudioSystem_1.AudioSystem.SetRtpcValue("motor_engine_speed", r, {
             Actor: this.ActorComp.Owner,
             TransitionDuration: t
         })))
@@ -168,7 +168,7 @@ let MotorcycleAudioComponent = MotorcycleAudioComponent_1 = class MotorcycleAudi
     wkg() {
         var t = this.ActorComp?.Actor;
         if (!this.Gce?.VehicleMovement || !t) return "DirtSurface";
-        if (this.l1p(this.lzf)) return this.bkg;
+        if (this.d_p(this.lzf)) return this.bkg;
         if (this.Ikg?.InSwimArea) return this.uQ_();
         if (!this.Pkg()) return this.bkg;
         this.cz.DeepCopy(this.Tkg.Location);
@@ -202,7 +202,7 @@ let MotorcycleAudioComponent = MotorcycleAudioComponent_1 = class MotorcycleAudi
         }
         return "WaterSurface"
     }
-    l1p(t) {
+    d_p(t) {
         return 3 === t || 5 === t
     }
     SetAudioEventOverride(t, i) {
@@ -214,5 +214,5 @@ let MotorcycleAudioComponent = MotorcycleAudioComponent_1 = class MotorcycleAudi
         this.wXg.clear()
     }
 };
-MotorcycleAudioComponent.Lkg = Stats_1.Stat.Create("MotorcycleAudioComponent.DetectFloorHandle"), MotorcycleAudioComponent = MotorcycleAudioComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(305)], MotorcycleAudioComponent), exports.MotorcycleAudioComponent = MotorcycleAudioComponent;
+MotorcycleAudioComponent.Lkg = Stats_1.Stat.Create("MotorcycleAudioComponent.DetectFloorHandle"), MotorcycleAudioComponent = MotorcycleAudioComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(307)], MotorcycleAudioComponent), exports.MotorcycleAudioComponent = MotorcycleAudioComponent;
 //# sourceMappingURL=MotorcycleAudioComponent.js.map

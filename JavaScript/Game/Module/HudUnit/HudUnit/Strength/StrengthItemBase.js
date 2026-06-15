@@ -8,10 +8,10 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     BattleUiTweenAnimPlayer_1 = require("../../../BattleUi/Views/BattleUiTweenAnimPlayer");
 class StrengthItemBase extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.IsAfterStart = !1, this.RoleData = void 0, this.UiVisibleChanged = void 0, this.TagTaskList = [], this.TargetActive = !1, this.IsEnableStrengthItem = !0, this.TweenAnimPlayer = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer
+        super(...arguments), this.IsAfterStart = !1, this.RoleData = void 0, this.UiVisibleChanged = void 0, this.TagTaskList = [], this.IsEnableStrengthItem = !0, this.TweenAnimPlayer = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer
     }
     Init(t, e, i) {
-        this.RoleData = e, this.UiVisibleChanged = i, this.TargetActive = !1, this.InitAsync(t).catch(() => {})
+        this.RoleData = e, this.UiVisibleChanged = i, this.InitAsync(t).catch(() => {})
     }
     async InitAsync(t) {
         await this.CreateByResourceIdAsync(this.GetResourceId(), t)
@@ -30,9 +30,6 @@ class StrengthItemBase extends UiPanelBase_1.UiPanelBase {
     }
     OnBeforeDestroy() {
         this.OnRemoveEvents(), this.RefreshRoleData(void 0), this.IsAfterStart = !1, super.OnBeforeDestroy()
-    }
-    SetActive(t) {
-        this.TargetActive = t, super.SetActive(t)
     }
     RefreshRoleData(t) {
         this.RoleData !== t && (this.ClearTagTask(), this.OnRemoveEntityEvents(), this.RoleData = t, this.IsAfterStart) && (this.OnAddEntityEvents(), this.OnRefreshRoleData())

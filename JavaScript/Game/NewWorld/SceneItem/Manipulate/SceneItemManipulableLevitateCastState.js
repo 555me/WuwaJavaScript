@@ -59,7 +59,7 @@ class SceneItemManipulableLevitateCastState extends SceneItemManipulableCastStat
         return i = e > this.wsr ? this.Psr : i
     }
     GetCastPath(t = !1) {
-        t ? (CameraController_1.CameraController.CameraRotator.Vector(this.xsr), this.Asr = Vector_1.Vector.Create(this.SceneItem.ActorComp.ActorLocation)) : this.bVs();
+        t ? (CameraController_1.CameraController.MainModel.CameraRotator.Vector(this.xsr), this.Asr = Vector_1.Vector.Create(this.SceneItem.ActorComp.ActorLocation)) : this.bVs();
         var e = [];
         let i = Vector_1.Vector.Create(this.Asr);
         e.push(i);
@@ -81,7 +81,7 @@ class SceneItemManipulableLevitateCastState extends SceneItemManipulableCastStat
     bVs() {
         this.Asr = Vector_1.Vector.Create(this.SceneItem.ActorComp.ActorLocation);
         var t = Vector_1.Vector.Create(0, 0, 0),
-            e = (CameraController_1.CameraController.CameraRotator.Vector(t), void 0 === SceneItemManipulableLevitateCastState.bsr && this.koe(), Vector_1.Vector.Create(CameraController_1.CameraController.CameraLocation)),
+            e = (CameraController_1.CameraController.MainModel.CameraRotator.Vector(t), void 0 === SceneItemManipulableLevitateCastState.bsr && this.koe(), Vector_1.Vector.Create(CameraController_1.CameraController.MainModel.CameraLocation)),
             i = Vector_1.Vector.Create(e),
             t = (i.AdditionEqual(t.MultiplyEqual(this.PVs)), TraceElementCommon_1.TraceElementCommon.SetStartLocation(SceneItemManipulableLevitateCastState.bsr, e), TraceElementCommon_1.TraceElementCommon.SetEndLocation(SceneItemManipulableLevitateCastState.bsr, i), TraceElementCommon_1.TraceElementCommon.SphereTrace(SceneItemManipulableLevitateCastState.bsr, PROFILE_KEY));
         this.Psr = Vector_1.Vector.Create(i), t && SceneItemManipulableLevitateCastState.bsr.HitResult.bBlockingHit && TraceElementCommon_1.TraceElementCommon.GetHitLocation(SceneItemManipulableLevitateCastState.bsr.HitResult, 0, this.Psr), this.wsr = Vector_1.Vector.Dist(this.Asr, this.Psr), this.xsr = Vector_1.Vector.Create(this.Psr), this.xsr.SubtractionEqual(this.Asr), this.xsr.Normalize()

@@ -51,7 +51,7 @@ class LevelEventVehicleMoveWithPathLine extends LevelGeneralBase_1.LevelEventBas
     }
     guc() {
         if (Global_1.Global.BaseCharacter) {
-            var e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(245)?.VehicleEntity;
+            var e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(246)?.VehicleEntity;
             if (e) return e;
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 50, "获取玩家载具失败，玩家当前表现上并未乘坐载具")
         } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "获取玩家载具失败，找不到全局玩家角色")
@@ -69,11 +69,11 @@ class LevelEventVehicleMoveWithPathLine extends LevelGeneralBase_1.LevelEventBas
             switch (this.OPt.ControlType.Type) {
                 case "EnterPathMoving":
                     var e = this.OPt.SplineEntityId,
-                        t = this.Jh.GetComponent(121);
+                        t = this.Jh.GetComponent(122);
                     t?.SetExtraMoveParams(this.OPt.ControlType.ControlParams), t?.StartSplineMove(e, this.OPt.ControlType.Pattern);
                     break;
                 case "ExitPathMoving":
-                    t = this.OPt.SplineEntityId, e = this.Jh.GetComponent(121);
+                    t = this.OPt.SplineEntityId, e = this.Jh.GetComponent(122);
                     e?.ResetExtraMoveParams(), e?.EndSplineMove(t);
                     break;
                 default:

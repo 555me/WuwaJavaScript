@@ -58,7 +58,7 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AnyCharGravityDirectChanged, LevelPlayController.M6c), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, LevelPlayController.dLe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnRoleDead, LevelPlayController.Uku), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, LevelPlayController.nye), super.OnRemoveEvents()
     }
     static RegisterAssistant() {
-        this.AddAssistant(0, new GuideLineAssistant_1.GuideLineAssistant(Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay))
+        this.AddAssistant(0, new GuideLineAssistant_1.GuideLineAssistant([Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay]))
     }
     static cYt(e) {
         if (this.Assistants) return this.Assistants.get(e)
@@ -148,7 +148,7 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
                             g = new ConfirmBoxDefine_1.ConfirmBoxDataNew(64);
                             g.ShowPowerItem = !0, g.IsEscViewTriggerCallBack = !1, g.CanExecuteCloseFunc = e => 2 !== e || ModelManager_1.ModelManager.PowerModel.IsPowerEnough(L), g.SetTextArgs(L.toString());
                             const C = LevelPlayController.pcm(a); - 1 !== C && (g.SetBtnText(0, ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("Text_ButtonTextRetry_Text", "")), g.FunctionMap.set(1, () => {
-                                ModelManager_1.ModelManager.LevelPlayModel.IsInReceiveReward = !1, LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntityInteractOption(l, C, e => M.Entity?.GetComponent(212)?.GetInteractController()?.HandleInteractResponse(e.Q4n, e.UIs))
+                                ModelManager_1.ModelManager.LevelPlayModel.IsInReceiveReward = !1, LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntityInteractOption(l, C, e => M.Entity?.GetComponent(213)?.GetInteractController()?.HandleInteractResponse(e.Q4n, e.UIs))
                             })), g.FunctionMap.set(2, () => {
                                 LevelPlayController.Qpi(L) && LevelPlayController.RequestReceiveReward(l, 1, y)
                             }), g.DestroyFunction = () => {
@@ -192,7 +192,7 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
     static async Dku(e) {
         for (const t of await BattleNetController_1.BattleNetController.RequestBatchCaptureEntity(e)) {
             var r = EntitySystem_1.EntitySystem.Get(t),
-                l = r?.GetComponent(159);
+                l = r?.GetComponent(160);
             r?.Valid && l && l.AfterCapture()
         }
     }
@@ -205,7 +205,7 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
         if (0 < t.GameplayTags.Num()) {
             e = ActorUtils_1.ActorUtils.GetEntityByActor(e);
             if (!e?.Valid || !e.Entity?.Valid) return;
-            var a = e.Entity.CheckGetComponent(220);
+            var a = e.Entity.CheckGetComponent(221);
             if (!a) return;
             for (let e = 0, r = t.GameplayTags.Num(); e < r; ++e) {
                 var o = t.GameplayTags.Get(e);

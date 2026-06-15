@@ -53,7 +53,7 @@ let UiRoleHuluComponent = class UiRoleHuluComponent extends UiModelComponentBase
     }
     Refresh() {
         var e = this.dBr.Model,
-            t = e.CheckGetComponent(34),
+            t = e.CheckGetComponent(35),
             t = (t?.RefreshCurrentSkinData(this.mBr.RoleConfigId), t.ModelId);
         t !== e.CheckGetComponent(0)?.ModelConfigId && e.CheckGetComponent(2)?.LoadModelByModelId(t)
     }

@@ -27,12 +27,12 @@ class PinballBattleHeadStateUiBase extends UiPanelBase_1.UiPanelBase {
         this.RootItem?.SetUIItemScale(new UE.Vector(t, t, t))
     }
     UpdateHeadStateRotation() {
-        var t = ControllerHolder_1.ControllerHolder.CameraController.CameraRotator,
+        var t = ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraRotator,
             e = MathUtils_1.MathUtils.CommonTempRotator;
         e.Yaw = t.Yaw + 90, e.Roll = t.Pitch - 90, e.Pitch = 0, this.RootItem?.SetUIRelativeRotation(e.ToUeRotator())
     }
     CalculateScaleByDistance(t) {
-        var e = ControllerHolder_1.ControllerHolder.CameraController.CameraLocation,
+        var e = ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraLocation,
             e = Vector_1.Vector.DistSquared(e, t);
         return this.HeadStateScaleCurve ? this.HeadStateScaleCurve.GetFloatValue(e) : 1
     }

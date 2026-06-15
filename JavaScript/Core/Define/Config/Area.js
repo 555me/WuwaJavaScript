@@ -110,11 +110,20 @@ class Area {
     get IsEnableSceneInteractionEffects() {
         return this.isenablesceneinteractioneffects()
     }
-    __init(t, e) {
-        return this.z7 = t, this.J7 = e, this
+    get FunctionIDs() {
+        return GameUtils_1.GameUtils.ConvertToMap(this.functionidsLength(), this.functionidsKey, this.functionidsValue, this)
     }
-    static getRootAsArea(t, e) {
-        return (e || new Area).__init(t.readInt32(t.position()) + t.position(), t)
+    functionidsKey(t) {
+        return this.functionids(t)?.key()
+    }
+    functionidsValue(t) {
+        return this.functionids(t)?.value()
+    }
+    __init(t, i) {
+        return this.z7 = t, this.J7 = i, this
+    }
+    static getRootAsArea(t, i) {
+        return (i || new Area).__init(t.readInt32(t.position()) + t.position(), t)
     }
     areaid() {
         var t = this.J7.__offset(this.z7, 4);
@@ -133,9 +142,9 @@ class Area {
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     areaname(t) {
-        var e = this.J7.__offset(this.z7, 12),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        var i = this.J7.__offset(this.z7, 12),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     mapconfigid() {
         var t = this.J7.__offset(this.z7, 14);
@@ -146,9 +155,9 @@ class Area {
         return t ? this.J7.readInt32(this.z7 + t) : 8
     }
     title(t) {
-        var e = this.J7.__offset(this.z7, 18),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        var i = this.J7.__offset(this.z7, 18),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     father() {
         var t = this.J7.__offset(this.z7, 20);
@@ -158,8 +167,8 @@ class Area {
         return this.tag(t)
     }
     tag(t) {
-        var e = this.J7.__offset(this.z7, 22);
-        return e ? this.J7.readInt32(this.J7.__vector(this.z7 + e) + 4 * t) : 0
+        var i = this.J7.__offset(this.z7, 22);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     tagLength() {
         var t = this.J7.__offset(this.z7, 22);
@@ -181,12 +190,12 @@ class Area {
         var t = this.J7.__offset(this.z7, 28);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    GetWorldmonsterlevelmaxAt(t, e) {
+    GetWorldmonsterlevelmaxAt(t, i) {
         return this.worldmonsterlevelmax(t)
     }
-    worldmonsterlevelmax(t, e) {
-        var i = this.J7.__offset(this.z7, 30);
-        return i ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+    worldmonsterlevelmax(t, i) {
+        var e = this.J7.__offset(this.z7, 30);
+        return e ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     worldmonsterlevelmaxLength() {
         var t = this.J7.__offset(this.z7, 30);
@@ -205,9 +214,9 @@ class Area {
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     edgewallname(t) {
-        var e = this.J7.__offset(this.z7, 38),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        var i = this.J7.__offset(this.z7, 38),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     deliverymarktype() {
         var t = this.J7.__offset(this.z7, 40);
@@ -217,23 +226,23 @@ class Area {
         var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetEnterareatagsAt(t, e) {
+    GetEnterareatagsAt(t, i) {
         return this.enterareatags(t)
     }
-    enterareatags(t, e) {
-        var i = this.J7.__offset(this.z7, 44);
-        return i ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+    enterareatags(t, i) {
+        var e = this.J7.__offset(this.z7, 44);
+        return e ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     enterareatagsLength() {
         var t = this.J7.__offset(this.z7, 44);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetLeaveareatagsAt(t, e) {
+    GetLeaveareatagsAt(t, i) {
         return this.leaveareatags(t)
     }
-    leaveareatags(t, e) {
-        var i = this.J7.__offset(this.z7, 46);
-        return i ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+    leaveareatags(t, i) {
+        var e = this.J7.__offset(this.z7, 46);
+        return e ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
     }
     leaveareatagsLength() {
         var t = this.J7.__offset(this.z7, 46);
@@ -262,6 +271,17 @@ class Area {
     isenablesceneinteractioneffects() {
         var t = this.J7.__offset(this.z7, 58);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    GetFunctionidsAt(t, i) {
+        return this.functionids(t)
+    }
+    functionids(t, i) {
+        var e = this.J7.__offset(this.z7, 60);
+        return e ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+    }
+    functionidsLength() {
+        var t = this.J7.__offset(this.z7, 60);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
 }
 exports.Area = Area;

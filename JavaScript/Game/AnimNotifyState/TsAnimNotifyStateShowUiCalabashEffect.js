@@ -33,14 +33,14 @@ class TsAnimNotifyStateShowUiCalabashEffect extends UE.KuroEffectMakerANS {
                 if (!s) return !1;
                 s = s.GetHuluHandle().Model;
                 if (!s) return !1;
-                s = s.CheckGetComponent(34);
+                s = s.CheckGetComponent(35);
                 if (!s) return !1;
                 f = f.Model?.CheckGetComponent(6);
                 if (!f) return !1;
                 var o = t.GetOwner(),
                     n = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(void 0),
                     o = (n.SkeletalMeshComp = t, n.SourceObject = o, n.CreateFromType = 1, n.AnsSlotName = this.EffectSlotName, UE.KismetMathLibrary.Conv_VectorToVectorDouble(this.Location)),
-                    s = new UiEffectAnsContext_1.UiEffectAnsContext(s.EffectPath, t, this.SocketName, this.Attached, this.AttachLocationOnly, o, this.Rotation, new UE.VectorDouble(this.Scale), this.PlayOnEnd, !0, n, (t, e) => {
+                    s = new UiEffectAnsContext_1.UiEffectAnsContext(s.EffectPath, t, this.SocketName, this.Attached, this.AttachLocationOnly, o, this.Rotation, new UE.VectorDouble(this.Scale), this.PlayOnEnd, !0, n, TsAnimNotifyStateShowUiCalabashEffect.NameNone, (t, e) => {
                         EffectSystem_1.EffectSystem.IsValid(e) && this.ParamsMap.has(t) && (this.ParamsMap.get(t).EffectHandle = e)
                     });
                 f.AddAns("UiEffectAnsContext", s), this.ParamsMap.set(t, new AnimNotifyStateEffectParams(void 0, s, !1))

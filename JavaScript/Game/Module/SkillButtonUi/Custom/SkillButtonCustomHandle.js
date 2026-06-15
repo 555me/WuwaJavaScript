@@ -45,7 +45,7 @@ class SkillButtonCustomHandleHackFollowAttach extends SkillButtonCustomHandleBas
         super(...arguments), this.P2_ = void 0
     }
     OnInit() {
-        this.SkillButtonData && (this.P2_ = this.SkillButtonData.GetEntityHandle()?.Entity?.GetComponent(312))
+        this.SkillButtonData && (this.P2_ = this.SkillButtonData.GetEntityHandle()?.Entity?.GetComponent(314))
     }
     Refresh() {
         var t;
@@ -104,9 +104,9 @@ class SkillButtonCustomHandleDotIndicator extends SkillButtonCustomHandleBase {
     }
     Refresh() {
         var t;
-        this.SkillButtonData && (!(this.TagIds.length < 2 || 0 !== this.RO && this.SkillButtonData.GetActionType() !== this.RO) ? (t = this.SkillButtonData.GameplayTagComponent, this.SkillButtonData.IsEnableDotIndicator = t?.HasTag(this.TagIds[0]) ?? !1, this.SkillButtonData.DotIndicatorCount = t?.GetTagCount(this.TagIds[1]) ?? 0, this.SkillButtonData.DotIndicatorIconPath = this.xst, this.CustomHdModifyMark = !0, this.CustomHdMarkFrom = 5) : this.kAp())
+        this.SkillButtonData && (!(this.TagIds.length < 2 || 0 !== this.RO && this.SkillButtonData.GetActionType() !== this.RO) ? (t = this.SkillButtonData.GameplayTagComponent, this.SkillButtonData.IsEnableDotIndicator = t?.HasTag(this.TagIds[0]) ?? !1, this.SkillButtonData.DotIndicatorCount = t?.GetTagCount(this.TagIds[1]) ?? 0, this.SkillButtonData.DotIndicatorIconPath = this.xst, this.CustomHdModifyMark = !0, this.CustomHdMarkFrom = 5) : this.WBp())
     }
-    kAp() {
+    WBp() {
         this.SkillButtonData && (this.SkillButtonData.IsEnableDotIndicator = !1, this.SkillButtonData.DotIndicatorCount = 0, this.SkillButtonData.DotIndicatorIconPath = void 0)
     }
     RefreshByTagChanged() {

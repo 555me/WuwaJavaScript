@@ -26,7 +26,7 @@ class FloroRanchDungeonSelectView extends UiViewBase_1.UiViewBase {
             this.YAu = e, this.JAu?.RefreshRaceList(e)
         }, this.D5C = (e, i) => {
             0 === e && this.RefreshSkillItem(i)
-        }, this.XVp = e => {
+        }, this.h$p = e => {
             0 === e && this.RefreshSkillItemRedDot()
         }, this.ZAu = e => {
             this.XAu = e;
@@ -77,10 +77,10 @@ class FloroRanchDungeonSelectView extends UiViewBase_1.UiViewBase {
         this.GetSpine(7).GetOwner().GetComponentByClass(UE.UIItem.StaticClass()).SetRelativeScale3D(new UE.Vector(i, i, i)), this.GetSpine(7)?.SetAnimation(0, "idle", !0), this.GetItem(11)?.SetUIActive(!1), this.xpd = !1
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FloroRanchRaceRedDot, this.RefreshRaceList), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FloroRanchSkillChange, this.D5C), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FloroRanchSkillRedDotRefresh, this.XVp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FloroRanchRaceRedDot, this.RefreshRaceList), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FloroRanchSkillChange, this.D5C), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FloroRanchSkillRedDotRefresh, this.h$p)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FloroRanchRaceRedDot, this.RefreshRaceList), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FloroRanchSkillChange, this.D5C), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FloroRanchSkillRedDotRefresh, this.XVp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FloroRanchRaceRedDot, this.RefreshRaceList), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FloroRanchSkillChange, this.D5C), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FloroRanchSkillRedDotRefresh, this.h$p)
     }
     RefreshSkillItem(e) {
         this.wmo = e, this.lat?.Refresh(e)

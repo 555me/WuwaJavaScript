@@ -34,7 +34,7 @@ let NpcPasserbyComponent = class NpcPasserbyComponent extends EntityComponent_1.
         super(...arguments), this.Hte = void 0, this.oRe = void 0, this.Gce = void 0, this.Htn = 0, this.jtn = 0, this.szo = !1, this.sH1 = !1, this.tu = void 0, this.jnr = void 0, this.JLe = void 0, this.SBu = void 0, this.lf1 = !1, this.Ktn = Vector_1.Vector.Create(), this._f1 = DEFAULT_EXCEPTION_COUNTER_TIME, this.cf1 = !1
     }
     OnCreate(t) {
-        return this.lf1 = !1, this.Hte = this.Entity.CheckGetComponent(2), this.oRe = this.Entity.GetComponent(190), this.Gce = this.Entity.GetComponent(50), !(!this.Hte || !this.Gce)
+        return this.lf1 = !1, this.Hte = this.Entity.CheckGetComponent(2), this.oRe = this.Entity.GetComponent(191), this.Gce = this.Entity.GetComponent(50), !(!this.Hte || !this.Gce)
     }
     OnStart() {
         var t = this.Hte.CreatureData,
@@ -116,7 +116,7 @@ let NpcPasserbyComponent = class NpcPasserbyComponent extends EntityComponent_1.
         this.HC(this.Htn) && this.JLe && this.Gce.MoveAlongPath(this.JLe)
     }
     InitMatFromGenerator() {
-        this.SBu && this.Entity.GetComponent(201)?.MaterialController?.ApplyMaterialEffect(this.SBu)
+        this.SBu && this.Entity.GetComponent(202)?.MaterialController?.ApplyMaterialEffect(this.SBu)
     }
     TryEnableIK() {
         var t, e;

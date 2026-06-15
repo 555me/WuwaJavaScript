@@ -23,7 +23,7 @@ class GolemHackingLevelMainView extends UiTickViewBase_1.UiTickViewBase {
         }, this.oft = (e, i) => {
             var [t] = this.ActivityData.GetGroupState(e.Group);
             0 === t ? this.ActivityData.GetGroupLockTips(e.Group) : (this.CurSelected = i, UiManager_1.UiManager.OpenView("GolemHackingLevelDetailView", e))
-        }, this.rLp = () => {
+        }, this.QPp = () => {
             var e = new GolemHackingLevelGroupTab_1.GolemHackingLevelGroupTab;
             return e.OnClickedCallback = this.oft, e
         }, this.g3e = e => {
@@ -48,7 +48,7 @@ class GolemHackingLevelMainView extends UiTickViewBase_1.UiTickViewBase {
     OnStart() {
         this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.CaptionItem.SetCloseCallBack(this.J2i), this.CaptionItem.SetHelpCallBack(() => {
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(GolemHackingGameDefine_1.GOLEM_HACKING_HELP_ID)
-        }), this.LevelLayout = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3), this.rLp), this.ActivityData = ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.GetActivityData(), this.RefreshCurSelected()
+        }), this.LevelLayout = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3), this.QPp), this.ActivityData = ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.GetActivityData(), this.RefreshCurSelected()
     }
     RefreshCurSelected() {
         var i = this.ActivityData.GetLevelGroupList();

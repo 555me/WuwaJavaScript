@@ -110,7 +110,7 @@ class MonsterDeathEffectMachine {
         this.Hql && (1 === this.Vql ? (t = this.Hql.GetComponent(RenderConfig_1.RenderConfig.IdMaterialContainerV2)) && t.RemoveEffectFinishCallback(this.Kql) : 2 === this.Vql ? EventSystem_1.EventSystem.HasWithTarget(this.Hql, EventDefine_1.EEventName.OnRemoveMaterialControllerGroup, this.Kql) && EventSystem_1.EventSystem.RemoveWithTarget(this.Hql, EventDefine_1.EEventName.OnRemoveMaterialControllerGroup, this.Kql) : 3 === this.Vql && this.LSd && (TimerSystem_1.TimerSystem.Remove(this.LSd), this.LSd = void 0)), this.Vql = 0
     }
     eGl() {
-        this.Jh?.GetComponent(135)?.SetTimeScale(100, 0, void 0, DEATH_EFFECT_MAX_TIME, 13)
+        this.Jh?.GetComponent(136)?.SetTimeScale(100, 0, void 0, DEATH_EFFECT_MAX_TIME, 13)
     }
     tGl() {
         this.Qql(), this.jql = TimerSystem_1.TimerSystem.Delay(() => {

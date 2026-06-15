@@ -11,7 +11,7 @@ class RedDotBattleViewGachaButton extends RedDotBase_1.RedDotBase {
     OnCheck() {
         var e = ModelManager_1.ModelManager.GachaModel.CheckNewGachaPool(),
             t = this.Zxg(),
-            a = this.Xxp();
+            a = this.vGp();
         return e || t || a
     }
     Zxg() {
@@ -24,7 +24,7 @@ class RedDotBattleViewGachaButton extends RedDotBase_1.RedDotBase {
                     if (t && !a) return !0
                 } return !1
     }
-    Xxp() {
+    vGp() {
         var e = ModelManager_1.ModelManager.GachaModel.GachaInfoArray;
         if (e)
             for (const a of e)

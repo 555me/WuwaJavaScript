@@ -37,7 +37,7 @@ class RacingBetsModel extends ModelBase_1.ModelBase {
             }), this.IsDungeonPlaying = !1, this.LeaveDungeonOnEnd && InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest()
         }, this.OnDangoDungeonPreviewEnd = e => {
             this.LeaveDungeonOnEnd && InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest()
-        }, this.VqC = [], this.lmp = new Map, this.ne1 = [], this.Nx1 = void 0, this.Od1 = void 0, this.yO1 = !1, this.Kz1 = 0, this.Xz1 = 0
+        }, this.VqC = [], this.mgp = new Map, this.ne1 = [], this.Nx1 = void 0, this.Od1 = void 0, this.yO1 = !1, this.Kz1 = 0, this.Xz1 = 0
     }
     OnClear() {
         return this.NqC(), this.Fd1(), !0
@@ -318,26 +318,26 @@ class RacingBetsModel extends ModelBase_1.ModelBase {
     }
     AddPointEffect(e, t) {
         var a;
-        0 !== t.Handle && ((a = this.lmp.get(e) ?? []).push(t), this.lmp.set(e, a))
+        0 !== t.Handle && ((a = this.mgp.get(e) ?? []).push(t), this.mgp.set(e, a))
     }
     RefreshPointDynamicEffect(e) {
-        var t, a = this.lmp.get(e);
+        var t, a = this.mgp.get(e);
         a && 0 !== a.length && (a = a.find(e => EffectSystem_1.EffectSystem.IsValid(e.Handle) && 1 === e.Type)) && (t = ModelManager_1.ModelManager.ChessModel.GetChessboardPoint(e)) && (t = t.HasItem(), EffectSystem_1.EffectSystem.SetEffectHidden(a.Handle, t, `[RefreshPointDynamicEffect] Point ${e} has item: ` + t))
     }
     SetActivePointEffect(e, t, a) {
-        var n = this.lmp.get(e);
+        var n = this.mgp.get(e);
         n && 0 !== n.length && (n = n.find(e => EffectSystem_1.EffectSystem.IsValid(e.Handle) && e.Type === t)) && EffectSystem_1.EffectSystem.SetEffectHidden(n.Handle, !a, `[SetActivePointDynamicEffect] Point ${e} is active: ` + a)
     }
     RefreshPointsDynamicEffects(e) {
         for (const t of Array.from(new Set(e))) this.RefreshPointDynamicEffect(t)
     }
     GetPointEffectByType(e, t) {
-        e = this.lmp.get(e);
+        e = this.mgp.get(e);
         if (e && 0 !== e.length) return e.find(e => e.Type === t)
     }
     NqC() {
         for (const e of this.VqC) EffectSystem_1.EffectSystem.IsValid(e) && EffectSystem_1.EffectSystem.StopEffectById(e, "[RacingBetsModel.ClearDungeonEffects]", !0);
-        this.VqC.length = 0, this.lmp.clear()
+        this.VqC.length = 0, this.mgp.clear()
     }
     GetIsFromActivityOpenDungeon() {
         var e = this.yO1;
@@ -393,10 +393,10 @@ class RacingBetsModel extends ModelBase_1.ModelBase {
             LastViewedData: 0
         }
     }
-    static CPp() {
+    static Lxp() {
         return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RacingBetsSettlementMainViewRecord)
     }
-    static pPp(e) {
+    static bxp(e) {
         if (void 0 !== e && "object" == typeof e && !Array.isArray(e) && "[object Object]" === Object.prototype.toString.call(e))
             if ("number" == typeof e.SeasonId && Array.isArray(e.ViewedLegMatchIds)) {
                 var t = [];
@@ -408,25 +408,25 @@ class RacingBetsModel extends ModelBase_1.ModelBase {
             }
     }
     HasViewedSettlementMainView(e, t) {
-        var a = RacingBetsModel.pPp(RacingBetsModel.CPp());
+        var a = RacingBetsModel.bxp(RacingBetsModel.Lxp());
         return !(!a || a.SeasonId !== e) && a.ViewedLegMatchIds.includes(t)
     }
     MarkSettlementMainViewViewed(e, t) {
-        let a = RacingBetsModel.pPp(RacingBetsModel.CPp());
+        let a = RacingBetsModel.bxp(RacingBetsModel.Lxp());
         (a = a && a.SeasonId === e ? a : {
             SeasonId: e,
             ViewedLegMatchIds: []
         }).ViewedLegMatchIds.includes(t) || (a.ViewedLegMatchIds.push(t), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RacingBetsSettlementMainViewRecord, a))
     }
-    static zBp() {
+    static XOp() {
         return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RacingBetsBettingMainViewRecord)
     }
     HasEnteredBettingMainView(e, t) {
-        var a = RacingBetsModel.pPp(RacingBetsModel.zBp());
+        var a = RacingBetsModel.bxp(RacingBetsModel.XOp());
         return !(!a || a.SeasonId !== e) && a.ViewedLegMatchIds.includes(t)
     }
     MarkBettingMainViewEntered(e, t) {
-        let a = RacingBetsModel.pPp(RacingBetsModel.zBp());
+        let a = RacingBetsModel.bxp(RacingBetsModel.XOp());
         (a = a && a.SeasonId === e ? a : {
             SeasonId: e,
             ViewedLegMatchIds: []

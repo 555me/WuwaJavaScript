@@ -484,7 +484,7 @@ class MotorcycleDevelopModel extends ModelBase_1.ModelBase {
         return void 0 !== this.FAg
     }
     IsSwitchTechTreePlayerLocked() {
-        var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(220);
+        var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(221);
         return e.HasTag(-1371021686) || e.HasTag(1996802261) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_ForbiddenActionInFight_Text"), !0) : !!(e.HasTag(40422668) || e.HasTag(-1330336472) || e.HasTag(1566606455)) && (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_ForbiddenActionMidair_Text"), !0)
     }
 }

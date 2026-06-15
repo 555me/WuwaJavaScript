@@ -10,9 +10,6 @@ class RedDotRoguelikeShop extends RedDotBase_1.RedDotBase {
     OnGetEvents() {
         return [EventDefine_1.EEventName.RoguelikeDataUpdate, EventDefine_1.EEventName.RefreshAllPayShop, EventDefine_1.EEventName.RefreshGoods, EventDefine_1.EEventName.RefreshGoodsList, EventDefine_1.EEventName.RefreshPayShop, EventDefine_1.EEventName.CrossDay]
     }
-    IsAllEventParamAsUId() {
-        return !1
-    }
     OnCheck() {
         return ActivityRogueController_1.ActivityRogueController.RefreshActivityRedDot(), ModelManager_1.ModelManager.RoguelikeModel.CheckRoguelikeShopRedDot()
     }

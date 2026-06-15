@@ -84,5 +84,5 @@ let CharacterSpecialSkillComponent = class CharacterSpecialSkillComponent extend
         specialSkillTypes.get(i)?.SetOptimizeEnable(l)
     }
 };
-CharacterSpecialSkillComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(286)], CharacterSpecialSkillComponent), exports.CharacterSpecialSkillComponent = CharacterSpecialSkillComponent;
+CharacterSpecialSkillComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(287)], CharacterSpecialSkillComponent), exports.CharacterSpecialSkillComponent = CharacterSpecialSkillComponent;
 //# sourceMappingURL=CharacterSpecialSkillComponent.js.map

@@ -271,7 +271,8 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase {
         this.xQu = this.RootActor?.GetComponentByClass(UE.TsUiBlur_C.StaticClass()), this.xQu.SetEnableUiBlur(!1)
     }
     OnHandlePostLoadScene(i) {
-        this.Gsa <= 0 || (ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.Gsa) ? ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(this.Gsa) && (this._7i(this.Gsa), this.tHi?.Model) && PhantomBattleController_1.PhantomBattleController.SetMeshTransform(this.tHi) : this.B9i = void 0)
+        let t = 0;
+        0 === (t = 0 < this.Gsa && ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.Gsa) ? this.Gsa : t) && (this.B9i = void 0), 0 < t && ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(t) && (this._7i(t), PhantomBattleController_1.PhantomBattleController.SetMeshTransform(this.tHi))
     }
     async OnBeforeStartAsync() {
         var i = this.OpenParam,

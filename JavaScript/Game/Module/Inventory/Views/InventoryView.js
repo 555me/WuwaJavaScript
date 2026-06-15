@@ -39,15 +39,15 @@ const UE = require("ue"),
     ItemViewDefine_1 = require("./ItemViewDefine");
 class InventoryView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Kci = void 0, this.sdi = 0, this.xmi = [], this.JPt = void 0, this.adi = void 0, this.hdi = void 0, this.ldi = new Map, this._di = void 0, this.udi = void 0, this.cdi = [], this.mdi = new Map, this.Ivt = void 0, this.ddi = void 0, this.SPe = void 0, this.vxt = void 0, this.TipsButtonRelationMap = void 0, this.TipsButtonIndexMap = void 0, this.Cdi = void 0, this.gdi = 0, this.WGe = void 0, this.fdi = !1, this.pdi = !1, this.vdi = !1, this.Mdi = !1, this.InvalidItemTempList = [], this.IsInvalidItemViewShow = !1, this.Ixp = [], this.IsExpireConvertItemViewShow = !1, this.Edi = () => {
+        super(...arguments), this.Kci = void 0, this.sdi = 0, this.xmi = [], this.JPt = void 0, this.adi = void 0, this.hdi = void 0, this.ldi = new Map, this._di = void 0, this.udi = void 0, this.cdi = [], this.mdi = new Map, this.Ivt = void 0, this.ddi = void 0, this.SPe = void 0, this.vxt = void 0, this.TipsButtonRelationMap = void 0, this.TipsButtonIndexMap = void 0, this.Cdi = void 0, this.gdi = 0, this.WGe = void 0, this.fdi = !1, this.pdi = !1, this.vdi = !1, this.Mdi = !1, this.InvalidItemTempList = [], this.IsInvalidItemViewShow = !1, this.Qqp = [], this.IsExpireConvertItemViewShow = !1, this.Edi = () => {
             this.Sdi()
         }, this.ydi = t => {
             this.IsInvalidItemViewShow ? this.InvalidItemTempList.push(t) : this.Idi(t)
-        }, this.Txp = (t, e) => {
+        }, this.Xqp = (t, e) => {
             var i = new ItemExpiredAutoConvertTipsViewDefine_1.ItemExpiredAutoConvertTipsViewDefine;
             i.BeforeItemList = t, i.AfterItemList = e, i.TitleText = "AutoConvertText_1", i.BeforeTitleText = "AutoConvertText_2", i.AfterTitleText = "AutoConvertText_3", i.OnConfirmCallBack = () => {
-                this.Rxp()
-            }, this.Ixp.push(i), this.Rxp()
+                this.Yqp()
+            }, this.Qqp.push(i), this.Yqp()
         }, this.Tdi = () => {
             1 === this.gdi && this.SetViewMode(0)
         }, this.Ldi = () => {
@@ -74,13 +74,15 @@ class InventoryView extends UiViewBase_1.UiViewBase {
             var t = ConfigManager_1.ConfigManager.SpecialItemConfig.GetConfig(this.Kci?.GetConfigId() ?? 0),
                 t = 0 < (t?.Parameters?.length ?? 0) ? parseInt(t?.Parameters[0] ?? "0") : 0;
             ControllerHolder_1.ControllerHolder.QuestReviewController.OpenQuestReview(t)
+        }, this.mbp = () => {
+            ControllerHolder_1.ControllerHolder.QuestMultiLineController.OpenQuestMultiLineView(0, !1)
         }, this.wdi = () => {
             this.Bdi()
         }, this.bdi = () => {
             this.Bdi()
         }, this.qdi = () => {
             this.Bdi()
-        }, this.$8p = () => {
+        }, this.gQp = () => {
             this.Bdi()
         }, this.Gdi = t => {
             this.Bdi()
@@ -115,7 +117,7 @@ class InventoryView extends UiViewBase_1.UiViewBase {
         }, this.FNt = (t, e, i) => {
             this.fdi = !0;
             let s = t;
-            if (0 === this.gdi && (s = this.W8p(s)), 1 === this.gdi && (s.sort(this.SortViewDataSelectOn), this.SetDestroyAllSelectedState(void 0, !1)), this.cdi = s, this.jNt(s), this.pdi) this.Eud(s), this.Xpt(this.Hdi());
+            if (0 === this.gdi && (s = this.fQp(s)), 1 === this.gdi && (s.sort(this.SortViewDataSelectOn), this.SetDestroyAllSelectedState(void 0, !1)), this.cdi = s, this.jNt(s), this.pdi) this.Eud(s), this.Xpt(this.Hdi());
             else if (1 === i) this.Xpt(s[0]);
             else {
                 let t = void 0;
@@ -266,6 +268,10 @@ class InventoryView extends UiViewBase_1.UiViewBase {
             Function: this.Esu,
             Text: "Item_70140005_UseTip",
             Index: 0
+        }), this.TipsButtonRelationMap.set(7, {
+            Function: this.mbp,
+            Text: "HotKeyText_UseItemTips_Name",
+            Index: 0
         })
     }
     async OnBeforeStartAsync() {
@@ -301,10 +307,10 @@ class InventoryView extends UiViewBase_1.UiViewBase {
         t.SaveNewCommonItemConfigIdList(), t.SaveNewAttributeItemUniqueIdList(), t.SaveRedDotCommonItemConfigIdList(), t.SaveRedDotAttributeItemUniqueIdList()
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddWeaponItemList, this.wdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddPhantomItemList, this.bdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemoveWeaponItem, this.Gdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemovePhantomItem, this.Ndi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueChange, this.I3a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueBatchChange, this.GGu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUseBuffItem, this.Uft), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEquipBuffItemUpdate, this.X4l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemUse, this.e9e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSpecialItemUpdate, this.$di), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NotifyInvalidItem, this.ydi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NotifyExpireConvertItem, this.Txp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleDevTargetRoleIdChange, this.$8p), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleDevelopNeedItemsChanged, this.$8p)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddWeaponItemList, this.wdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddPhantomItemList, this.bdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemoveWeaponItem, this.Gdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemovePhantomItem, this.Ndi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueChange, this.I3a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueBatchChange, this.GGu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUseBuffItem, this.Uft), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEquipBuffItemUpdate, this.X4l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemUse, this.e9e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSpecialItemUpdate, this.$di), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NotifyInvalidItem, this.ydi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NotifyExpireConvertItem, this.Xqp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleDevTargetRoleIdChange, this.gQp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleDevelopNeedItemsChanged, this.gQp)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddWeaponItemList, this.wdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddPhantomItemList, this.bdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveWeaponItem, this.Gdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemovePhantomItem, this.Ndi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueChange, this.I3a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueBatchChange, this.GGu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUseBuffItem, this.Uft), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEquipBuffItemUpdate, this.X4l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemUse, this.e9e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSpecialItemUpdate, this.$di), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NotifyInvalidItem, this.ydi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NotifyExpireConvertItem, this.Txp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleDevTargetRoleIdChange, this.$8p), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleDevelopNeedItemsChanged, this.$8p)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddWeaponItemList, this.wdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddPhantomItemList, this.bdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveWeaponItem, this.Gdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemovePhantomItem, this.Ndi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueChange, this.I3a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueBatchChange, this.GGu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUseBuffItem, this.Uft), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEquipBuffItemUpdate, this.X4l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemUse, this.e9e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerUiTimeDilation, this.zze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSpecialItemUpdate, this.$di), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NotifyInvalidItem, this.ydi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NotifyExpireConvertItem, this.Xqp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleDevTargetRoleIdChange, this.gQp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleDevelopNeedItemsChanged, this.gQp)
     }
     Odi() {
         this.ldi.clear(), ModelManager_1.ModelManager.BuffItemModel.GetInCdBuffItemMap(this.ldi), this.ldi.size <= 0 ? this.lCi() : (this.Sdi(), TimerSystem_1.GameplayTimerSystem.Has(this.hdi) || (this.hdi = TimerSystem_1.GameplayTimerSystem.Forever(this.Edi, ItemViewDefine_1.REFRESH_CD_INTERVAL)), this.Fdi())
@@ -334,11 +340,11 @@ class InventoryView extends UiViewBase_1.UiViewBase {
             this.IsInvalidItemViewShow = !1, this.uCi()
         }), this.IsInvalidItemViewShow = !0, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
     }
-    Rxp() {
-        var t = this.Ixp.pop();
-        t && this.Lxp(t)
+    Yqp() {
+        var t = this.Qqp.pop();
+        t && this.zqp(t)
     }
-    Lxp(t) {
+    zqp(t) {
         UiManager_1.UiManager.OpenView("ItemExpiredAutoConvertTipsView", t)
     }
     Bdi() {
@@ -424,12 +430,12 @@ class InventoryView extends UiViewBase_1.UiViewBase {
         var i = 0 === this.gdi ? 1 : 2;
         this.adi.UpdateDataWithConfig(t, i, e)
     }
-    K8p() {
+    CQp() {
         var t = ModelManager_1.ModelManager.RoleDevelopModel;
         return !(!t || 0 === t.DevTargetRoleId) && ModelManager_1.ModelManager.InventoryModel.IsResourceOrMaterialTab()
     }
-    W8p(t) {
-        if (!this.K8p()) return t;
+    fQp(t) {
+        if (!this.CQp()) return t;
         var e = ModelManager_1.ModelManager.RoleDevelopModel,
             i = [],
             s = [];
@@ -669,7 +675,7 @@ class InventoryView extends UiViewBase_1.UiViewBase {
             e = t.GetConfigId(),
             t = t.GetUniqueId();
         const i = ItemTipsUtilTool_1.ItemTipsComponentUtilTool.GetTipsDataById(e, t);
-        switch (this.gdi) {
+        switch (i.ShowPreview = !1, this.vxt.SetPreviewVisible(-1 !== i.PreviewType), this.gdi) {
             case 1:
                 var s = i.GetWayData ?? [];
                 for (const i of s) i.Function = this.Jdi;

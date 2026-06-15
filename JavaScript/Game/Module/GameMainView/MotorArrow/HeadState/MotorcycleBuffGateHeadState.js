@@ -38,7 +38,7 @@ class MotorcycleBuffGateHeadState extends UiPanelBase_1.UiPanelBase {
         this.RootItem ? ((t = MathUtils_1.MathUtils.CommonTempVector).FromUeVector(e), this.RootItem?.SetUIRelativeLocation(t.ToUeVectorOld())) : this.UAe = e
     }
     RefreshHeadStateRotation() {
-        var e = CameraController_1.CameraController.CameraRotator,
+        var e = CameraController_1.CameraController.MainModel.CameraRotator,
             t = MathUtils_1.MathUtils.CommonTempRotator;
         t.Yaw = e.Yaw + 90, t.Roll = e.Pitch - 90, t.Pitch = 0, this.RootItem.SetUIRelativeRotation(t.ToUeRotator())
     }

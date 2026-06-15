@@ -111,7 +111,7 @@ class LevelLoadingController extends ControllerBase_1.ControllerBase {
                 case 6:
                     await this.Y2d(...a)
             }
-            LevelLoadingController.CEp(!0, r), ControllerHolder_1.ControllerHolder.WorldController.ManuallyGarbageCollection(4), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:打开流程结束", ["perfrom", o])
+            LevelLoadingController.AIp(!0, r), ControllerHolder_1.ControllerHolder.WorldController.ManuallyGarbageCollection(4), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:打开流程结束", ["perfrom", o])
         }
         return !0
     }
@@ -202,7 +202,7 @@ class LevelLoadingController extends ControllerBase_1.ControllerBase {
                 case 6:
                     Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 87, "LevelLoading:关闭SpecialTransition(开始)"), await this.z2d(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 87, "LevelLoading:关闭SpecialTransition(完成)")
             }
-            LevelLoadingController.CEp(!1, r)
+            LevelLoadingController.AIp(!1, r)
         }
     }
     static async fpi() {
@@ -235,7 +235,7 @@ class LevelLoadingController extends ControllerBase_1.ControllerBase {
     static CloseAllBlackScreenLoading() {
         LevelLoadingController.CloseLoading(0), LevelLoadingController.CloseLoading(2), LevelLoadingController.CloseLoading(8), ModelManager_1.ModelManager.LevelLoadingModel.FinishCameraShowPromise()
     }
-    static CEp(e, o) {
+    static AIp(e, o) {
         var r;
         o ? (r = Protocol_1.Aki.Protocol._jg.create({
             Sps: e,
@@ -283,7 +283,7 @@ class LevelLoadingController extends ControllerBase_1.ControllerBase {
                 t()
             }, 1, IAction_1.EFadeInScreenShowType.Black, !0, !0);
             let e = void 0;
-            !l.KeepFadeAfterTreeEnd && i && 6 === i.Type && (d = i) && d.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay && (e = d.TreeConfigId, Log_1.Log.CheckInfo()) && Log_1.Log.Info("BlackScreen", 45, "玩法内开启黑幕：", ["treeId", d.TreeConfigId]), ModelManager_1.ModelManager.CameraModel?.FightCamera?.LogicComponent?.ExitCameraHook(!1), l.TypeOverride ? (ModelManager_1.ModelManager.PlotModel.BlackScreenType = 1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewBgFadeBlackScreen, !0, () => {
+            !l.KeepFadeAfterTreeEnd && i && 6 === i.Type && (d = i) && d.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay && (e = d.TreeConfigId, Log_1.Log.CheckInfo()) && Log_1.Log.Info("BlackScreen", 45, "玩法内开启黑幕：", ["treeId", d.TreeConfigId]), ModelManager_1.ModelManager.CameraModel?.MainModel.FightCamera?.LogicComponent?.ExitCameraHook(!1), l.TypeOverride ? (ModelManager_1.ModelManager.PlotModel.BlackScreenType = 1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewBgFadeBlackScreen, !0, () => {
                 t()
             })) : (ModelManager_1.ModelManager.PlotModel.BlackScreenType = 0, l.ScreenType === IAction_1.EFadeInScreenShowType.White ? ModelManager_1.ModelManager.LoadingModel.ScreenEffect = 2 : (IAction_1.EFadeInScreenShowType.Black, ModelManager_1.ModelManager.LoadingModel.ScreenEffect = 1), l.FadeBackground ? ControllerHolder_1.ControllerHolder.SpecialTransitionController.OpenSpecialTransitionLoadingByFadeScreen(l.FadeBackground, l.Ease?.Duration, t) : ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, void 0, () => {
                 t()

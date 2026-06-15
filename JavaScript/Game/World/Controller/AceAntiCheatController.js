@@ -52,7 +52,7 @@ class AceAntiCheatController extends ControllerBase_1.ControllerBase {
             o = ModelManager_1.ModelManager.RoleModel?.GetRoleInstanceById(t.RoleId),
             i = o?.GetLevelData();
         e.txs = i?.GetBreachLevel() ?? 0, e.F6n = i?.GetLevel() ?? 0, e.U8n = i?.GetExp() ?? 0, e.Q6n = t.RoleId;
-        var r = ModelManager_1.ModelManager.CreatureModel.GetEntity(t.CreatureDataId)?.Entity?.GetComponent(185);
+        var r = ModelManager_1.ModelManager.CreatureModel.GetEntity(t.CreatureDataId)?.Entity?.GetComponent(186);
         if (r) {
             var a = [];
             for (let t = 1; t < CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX; t++) {
@@ -94,7 +94,7 @@ class AceAntiCheatController extends ControllerBase_1.ControllerBase {
                 var e = this.QTa(i),
                     o = (this.OTa.get(i.CreatureDataId).cLa = e, ModelManager_1.ModelManager.CreatureModel.GetEntity(i.CreatureDataId)),
                     o = o?.Entity;
-                o ? (o.GetComponent(185)?.AddGeneralListener(this.qbr), EventSystem_1.EventSystem.HasWithTarget(o, EventDefine_1.EEventName.CharDamage, this.Uie) || EventSystem_1.EventSystem.AddWithTarget(o, EventDefine_1.EEventName.CharDamage, this.Uie), this.GTa = !0, this.jhh(o.Id)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Net", 35, "StartColletRoleFightFlow roleEntity Error")
+                o ? (o.GetComponent(186)?.AddGeneralListener(this.qbr), EventSystem_1.EventSystem.HasWithTarget(o, EventDefine_1.EEventName.CharDamage, this.Uie) || EventSystem_1.EventSystem.AddWithTarget(o, EventDefine_1.EEventName.CharDamage, this.Uie), this.GTa = !0, this.jhh(o.Id)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Net", 35, "StartColletRoleFightFlow roleEntity Error")
             }
             this.mLa = Time_1.Time.WorldTime;
             t = ModelManager_1.ModelManager.CharacterModel.GetHandle(Global_1.Global.BaseCharacter?.EntityId ?? 0);
@@ -111,7 +111,7 @@ class AceAntiCheatController extends ControllerBase_1.ControllerBase {
             i.gLa = r, i.fLa = e, Net_1.Net.Call(24816, i, () => {});
             for (const s of this._La) {
                 var a = ModelManager_1.ModelManager.CreatureModel.GetEntity(s.CreatureDataId)?.Entity;
-                a ? (a.GetComponent(185)?.RemoveGeneralListener(this.qbr), EventSystem_1.EventSystem.RemoveWithTarget(a, EventDefine_1.EEventName.CharDamage, this.Uie), this.GTa = !1) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Net", 35, "StartColletRoleFightFlow roleEntity Error")
+                a ? (a.GetComponent(186)?.RemoveGeneralListener(this.qbr), EventSystem_1.EventSystem.RemoveWithTarget(a, EventDefine_1.EEventName.CharDamage, this.Uie), this.GTa = !1) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Net", 35, "StartColletRoleFightFlow roleEntity Error")
             }
             EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie), this.Whh(), this.OTa = void 0, this._La = void 0
         } else Log_1.Log.CheckError() && Log_1.Log.Error("Net", 35, "SendRoleFightFlowRequest List Error")
@@ -194,7 +194,7 @@ exports.AceAntiCheatController = AceAntiCheatController, (_a = AceAntiCheatContr
 }, AceAntiCheatController.VTa = 0, AceAntiCheatController.BTa = 0, AceAntiCheatController.qTa = 0, AceAntiCheatController.nun = 0, AceAntiCheatController.bTa = 0, AceAntiCheatController.wTa = !1, AceAntiCheatController.GTa = !1, AceAntiCheatController.kTa = 0, AceAntiCheatController._La = void 0, AceAntiCheatController.OTa = void 0, AceAntiCheatController.mLa = 0, AceAntiCheatController.dLa = void 0, AceAntiCheatController.qbr = (t, e, o) => {
     if (_a.OTa)
         for (const r of _a.OTa.keys()) {
-            const o = (ModelManager_1.ModelManager.CreatureModel.GetEntity(r)?.Entity?.GetComponent(185))?.GetCurrentValue(t) ?? 0;
+            const o = (ModelManager_1.ModelManager.CreatureModel.GetEntity(r)?.Entity?.GetComponent(186))?.GetCurrentValue(t) ?? 0;
             var i = _a.OTa.get(r).cLa.JTa[t - 1];
             i && i.s5n === t && i.e5n < o && (i.e5n = o)
         } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Net", 35, "SetNewAttrMaxValue FightRoleInfoMap nil")

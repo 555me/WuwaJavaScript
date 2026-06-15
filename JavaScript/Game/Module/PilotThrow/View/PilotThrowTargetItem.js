@@ -59,11 +59,11 @@ class PilotThrowTargetItem extends CommonMarkItem_1.CommonMarkItem {
         e !== this.uZm && (this.$pt?.StopPlayingSequence(), e ? (this.lZm?.SetUIActive(e), ModelManager_1.ModelManager.PilotThrowModel.CurrentInRangePoint = Vector_1.Vector.Create(this.TargetPosition.X, this.TargetPosition.Y, this.TargetPosition.Z)) : ModelManager_1.ModelManager.PilotThrowModel.CurrentInRangePoint = void 0, this.$pt?.PlayLevelSequenceByName(e ? "Lock_In_new" : "Lock_Out_new"), this.uZm = e, this.OnTargetInOutRange?.(e))
     }
     UpdateRotation() {
-        var t = ControllerHolder_1.ControllerHolder.CameraController.CameraRotator;
+        var t = ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraRotator;
         this.RootActorRotation.Yaw = t.Yaw + 90, this.RootActorRotation.Roll = t.Pitch - 90, this.RootActorRotation.Pitch = 0, this.RootItem.SetUIRelativeRotation(this.RootActorRotation.ToUeRotator())
     }
     UpdateScale() {
-        var t = Vector_1.Vector.Create(ControllerHolder_1.ControllerHolder.CameraController.CameraLocation),
+        var t = Vector_1.Vector.Create(ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraLocation),
             t = Vector_1.Vector.Dist(t, this.IZd) / 100,
             t = ModelManager_1.ModelManager.PilotThrowModel.Setting.缩放曲线.GetFloatValue(t);
         this.RootItem?.SetRelativeScale3D(new UE.Vector(t, t, t))

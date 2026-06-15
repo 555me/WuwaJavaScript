@@ -75,7 +75,7 @@ class LevelEventCharacterMove extends LevelGeneralBase_1.LevelEventBase {
     }
     tDe() {
         if (this.YLe = !0, this.$Le = ModelManager_1.ModelManager.CharacterModel?.GetHandleByEntity(Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()), !this.$Le?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventCharacterMove] 找不到玩家目标"), !1;
-        var e = this.$Le.Entity.GetComponent(191);
+        var e = this.$Le.Entity.GetComponent(192);
         if (e.IsMovingToLocation() && e.StopMoveWithCallback(1, "LevelEventCharacterMove.HandleMovePlayer"), LevelEventCharacterMove.rDe(!1), this.IsAsync) {
             const t = this.$Le,
                 r = this.zLe;
@@ -104,7 +104,7 @@ class LevelEventCharacterMove extends LevelGeneralBase_1.LevelEventBase {
     }
     static rDe(e) {
         var t, r, a, o, i, v = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint();
-        v?.Valid && (t = v.GetComponent(188), r = v.GetComponent(45), a = v.GetComponent(3), o = v.GetComponent(69), i = v.GetComponent(220), v = v.GetComponent(191), e ? (v?.StopMove(!1, "LevelEventCharacterMove.TogglePlayerControl"), v?.ResetMaxSpeed(t?.MoveState), a?.ClearInput(), o?.ClearMoveVectorCache(), o?.SetActive(!0), i?.RemoveTag(-1697149502), i?.RemoveTag(-541178966), i?.RemoveTag(-542518289), i?.RemoveTag(-2140742267), i?.RemoveTag(-1013832153)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, "LevelEventCharacterMove"), t?.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection && t?.ExitAimStatus(), r?.CurrentSkill && r.EndOwnerAndFollowSkills(), a?.ClearInput(), o?.ClearMoveVectorCache(), o?.SetActive(!1), i?.AddTag(-1697149502), i?.AddTag(-541178966), i?.AddTag(-542518289), i?.AddTag(-2140742267), i?.AddTag(-1013832153)), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag())
+        v?.Valid && (t = v.GetComponent(189), r = v.GetComponent(45), a = v.GetComponent(3), o = v.GetComponent(69), i = v.GetComponent(221), v = v.GetComponent(192), e ? (v?.StopMove(!1, "LevelEventCharacterMove.TogglePlayerControl"), v?.ResetMaxSpeed(t?.MoveState), a?.ClearInput(), o?.ClearMoveVectorCache(), o?.SetActive(!0), i?.RemoveTag(-1697149502), i?.RemoveTag(-541178966), i?.RemoveTag(-542518289), i?.RemoveTag(-2140742267), i?.RemoveTag(-1013832153)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, "LevelEventCharacterMove"), t?.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection && t?.ExitAimStatus(), r?.CurrentSkill && r.EndOwnerAndFollowSkills(), a?.ClearInput(), o?.ClearMoveVectorCache(), o?.SetActive(!1), i?.AddTag(-1697149502), i?.AddTag(-541178966), i?.AddTag(-542518289), i?.AddTag(-2140742267), i?.AddTag(-1013832153)), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag())
     }
 }(exports.LevelEventCharacterMove = LevelEventCharacterMove).eDe = (e, t, r, a, o) => {
     1 !== e ? (e = t?.Entity?.GetComponent(3), r ? ControllerHolder_1.ControllerHolder.TeleportController.TeleportToPositionNoLoading(a.ToUeVector(), e?.ActorRotation, "[LevelEventCharacterMove] 移动失败或超时，传送到目标位置").finally(() => {

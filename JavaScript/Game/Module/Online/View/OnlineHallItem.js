@@ -97,12 +97,12 @@ class OnlineHallItem extends GridProxyAbstract_1.GridProxyAbstract {
             l = this.GetInteractionGroup(8),
             n = this.GetText(9),
             r = (i.WorldLevel > s + r ? (l.SetInteractable(!1), s = i.WorldLevel - r, LguiUtil_1.LguiUtil.SetLocalText(n, "ApplyBtnDisable", s)) : (LguiUtil_1.LguiUtil.SetLocalText(n, "ApplyBtnEnable"), l.SetInteractable(!0)), i.PlayerCard);
-        0 < r && (s = BackgroundCardById_1.configBackgroundCardById.GetConfig(r), this.SetTextureByPath(s.LongCardPath, this.GetTexture(21))), this.Or0(i), this.sPa(i)
+        0 < r && (s = BackgroundCardById_1.configBackgroundCardById.GetConfig(r), this.SetTextureByPath(s.LongCardPath, this.GetTexture(21))), this.wA0(i), this.sPa(i)
     }
     UNi(i) {
         this.GetButton(4).RootUIComp.SetUIActive(i), this.GetItem(12).SetUIActive(i), this.GetItem(10).SetUIActive(!i)
     }
-    Or0(i) {
+    wA0(i) {
         var e;
         ControllerHolder_1.ControllerHolder.KuroSdkController?.NeedShowThirdPartyId() ? (e = "" !== (Info_1.Info.IsPs5Platform() ? i.PlayerDetails.Jxa : i.PlayerDetails.XboxUserId), this.GetTexture(23)?.SetUIActive(e), this.GetText(24)?.SetUIActive(e), e && (e = Info_1.Info.IsPs5Platform() ? i.PlayerDetails.Qxa : i.PlayerDetails.XboxOnlineId, this.GetText(24)?.SetText(e ?? "")), i = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyLogoTexturePath("40"), this.SetTextureByPath(i, this.GetTexture(23)), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyTextColor(0), this.GetText(24)?.SetColor(UE.Color.FromHex(e))) : (this.GetTexture(23)?.SetUIActive(!1), this.GetText(24)?.SetUIActive(!1))
     }

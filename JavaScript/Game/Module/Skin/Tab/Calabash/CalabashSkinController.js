@@ -57,7 +57,7 @@ class CalabashSkinController extends UiControllerBase_1.UiControllerBase {
     }
     static SelectedCalabashSkinChange(e, r, o, t = CalabashSkinDefine_1.DEFAULT_CALABASH_SKIN_CASE) {
         if (o) {
-            const a = o.CheckGetComponent(34);
+            const a = o.CheckGetComponent(35);
             a.SetSkinId(r, e);
             r = a.ModelId;
             const n = o.CheckGetComponent(1),

@@ -9,6 +9,7 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
     ItemGridBase_1 = require("../ItemGridBase/ItemGridBase"),
     MediumItemGridAddLevelComponent_1 = require("./MediumItemGridComponent/MediumItemGridAddLevelComponent"),
+    MediumItemGridArchiveComponent_1 = require("./MediumItemGridComponent/MediumItemGridArchiveComponent"),
     MediumItemGridBranchUpgradeComponent_1 = require("./MediumItemGridComponent/MediumItemGridBranchUpgradeComponent"),
     MediumItemGridBuffIconComponent_1 = require("./MediumItemGridComponent/MediumItemGridBuffIconComponent"),
     MediumItemGridChangeAbleComponent_1 = require("./MediumItemGridComponent/MediumItemGridChangeAbleComponent"),
@@ -112,7 +113,7 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase {
         this.UnBindReduceButtonCallback(), this.UnBindEmptySlotButtonCallback(), this.UnBindReduceLongPress()
     }
     Apply(e) {
-        this.ClearVisibleComponent(), this.ClearComponentList(), 1 === e.Type && this._wt(e), 6 === e.Type && this.xV_(e), 4 === e.Type && this.uwt(e), 3 === e.Type && this.cwt(e), 2 === e.Type && this.mwt(e), 5 === e.Type && this.Qzd(e), 7 === e.Type && this.lcC(e), this.RefreshComponentVisible(), this.RefreshComponentHierarchyIndex()
+        this.ClearVisibleComponent(), this.ClearComponentList(), 1 === e.Type && this._wt(e), 6 === e.Type && this.xV_(e), 4 === e.Type && this.uwt(e), 3 === e.Type && this.cwt(e), 2 === e.Type && this.mwt(e), 5 === e.Type && this.Qzd(e), 7 === e.Type && this.bl0(e), this.RefreshComponentVisible(), this.RefreshComponentHierarchyIndex()
     }
     _wt(e) {
         this.Data = e.Data, this.SetEmptySlotVisible(!0), this.UTt(void 0), this.dwt(void 0), this.Cwt(!1), this.SetBottomTextVisible(!1), this.SetExtendToggleEnable(!0), this.ApplyEmptyDisplay(e)
@@ -149,13 +150,13 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase {
             U = e.ChangeAble,
             k = e.IsUpGrade,
             y = e.TagPathList,
-            B = e.SubIconPath,
-            f = e.RightTopValue,
-            D = 3 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e.ItemConfigId),
-            A = e.IsBranchUpgrade,
+            A = e.SubIconPath,
+            B = e.RightTopValue,
+            f = 3 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e.ItemConfigId),
+            D = e.IsBranchUpgrade,
             b = e.IsRecommendVisible,
             V = e.WarningPanelInfo;
-        this.SetStartLevel(i), this.SetBuffSprite(m), this.SetLevelAndLock(r, n, s, D, d), this.SetRecommendVisible(b), this.SetItemPrice(e.ItemPrice), this.SetCoolDown(u, h), this.SetIsProhibit(p), this.SetReduceButton(a), this.SetGreenSelected(I), this.SetWarningIcon(C), this.SetCheckTickVisible(M), this.SetTimeFlagVisible(G), this.SetReceivedFlagVisible(l), this.SetRoleHead(_), this.SetSortIndex(g), this.SetIsDisable(S), this.SetRogueFinish(e.IsRogueFinish), this.SetIsMainVision(v), e.IsNewOverRedDot ? (this.SetNewVisible(t), this.SetRedDotVisible(!t && o)) : (this.SetRedDotVisible(o), this.SetNewVisible(!o && t)), this.SetVisionFetterGroup(c), this.SetVisionRoleHead(R), this.SetComposeIcon(q), this.SetComposeChangeAble(U), this.SetDangoRoleHead(T), this.SetUpGradeVisible(k), this.SetTagsInfo(y), this.SetSubIconPath(B), this.SetRightTopValueInfo(f), this.SetIsBranchUpgrade(A), this.SetWarningPanelInfo(V), this.ApplyPropBaseDisplay(e)
+        this.SetStartLevel(i), this.SetBuffSprite(m), this.SetLevelAndLock(r, n, s, f, d), this.SetRecommendVisible(b), this.SetItemPrice(e.ItemPrice), this.SetCoolDown(u, h), this.SetIsProhibit(p), this.SetReduceButton(a), this.SetGreenSelected(I), this.SetWarningIcon(C), this.SetCheckTickVisible(M), this.SetTimeFlagVisible(G), this.SetReceivedFlagVisible(l), this.SetRoleHead(_), this.SetSortIndex(g), this.SetIsDisable(S), this.SetRogueFinish(e.IsRogueFinish), this.SetIsMainVision(v), e.IsNewOverRedDot ? (this.SetNewVisible(t), this.SetRedDotVisible(!t && o)) : (this.SetRedDotVisible(o), this.SetNewVisible(!o && t)), this.SetVisionFetterGroup(c), this.SetVisionRoleHead(R), this.SetComposeIcon(q), this.SetComposeChangeAble(U), this.SetDangoRoleHead(T), this.SetUpGradeVisible(k), this.SetTagsInfo(y), this.SetSubIconPath(A), this.SetRightTopValueInfo(B), this.SetIsBranchUpgrade(D), this.SetWarningPanelInfo(V), this.ApplyPropBaseDisplay(e)
     }
     cwt(e) {
         var i = e.StarLevel,
@@ -187,14 +188,14 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase {
         e.IsTrialRoleVisible && (t = {
             IsTrialRole: e.IsTrialRoleVisible ?? !1,
             TrialRoleId: e.ItemConfigId ?? 0
-        }), this.SetTrialRoleRightBottomTagVisible(t), this.SetLevelAndLock(e.Level, e.IsShowLock, e.IsLevelTextUseChangeColor), this.SetNewVisible(e.IsNewVisible), this.fwt(e.ShowCostData), this.SetHalfAreaInfo(e.HalfAreaInfo), this.SetWeeklyRogueTag(e.IsShowWeeklyRogueTag), this.SetLevelAndStar(e.LvAndStar), this.SetRoleDevTag(e.RoleDevTag), this.SetRoleDevelopTagMark(e.IsRoleDevelopTagMark), this.SetAddLevel(e.AddLevel), this.SetRoleSkillBranch(e.SkillBranchIndex, e.ItemConfigId, e.IsTrialRoleVisible), this.ApplyCharacterBaseDisplay(e)
+        }), this.SetTrialRoleRightBottomTagVisible(t), this.SetLevelAndLock(e.Level, e.IsShowLock, e.IsLevelTextUseChangeColor), this.SetNewVisible(e.IsNewVisible), this.fwt(e.ShowCostData), this.SetHalfAreaInfo(e.HalfAreaInfo), this.SetWeeklyRogueTag(e.IsShowWeeklyRogueTag), this.SetLevelAndStar(e.LvAndStar), this.SetRoleDevTag(e.RoleDevTag), this.SetRoleDevelopTagMark(e.IsRoleDevelopTagMark), this.SetAddLevel(e.AddLevel), this.SetRoleSkillBranch(e.SkillBranchIndex, e.ItemConfigId, e.IsTrialRoleVisible), this.SetArchiveIcon(e.IsShowArchive), this.SetRoleSkillBranch(e.SkillBranchIndex), this.ApplyCharacterBaseDisplay(e)
     }
     Qzd(e) {
         this.ApplyForecastCharacterBaseDisplay(e)
     }
-    lcC(e) {
+    bl0(e) {
         var i, t = this.GetTexture(1);
-        0 === e.CardType ? (i = ConfigManager_1.ConfigManager.KurotatoConfig.GetWeaponConfigByWeaponId(e.Id).Icon, this.SetTextureByPath(i, t), this.SetBottomTextId(e.BottomTextId)) : (i = ConfigManager_1.ConfigManager.KurotatoConfig.GetItemConfigByItemId(e.Id).Icon, this.SetTextureByPath(i, t), this.SetBottomText(e.BottomText)), this.SetSkinQuality(void 0), this._cC(e), this.SetExtendToggleEnable(!0)
+        0 === e.CardType ? (i = ConfigManager_1.ConfigManager.KurotatoConfig.GetWeaponGroupConfigByWeaponId(e.Id).Icon, this.SetTextureByPath(i, t), this.SetBottomTextId(e.BottomTextId), this.SetBottomText(e.BottomText), this.SetSkinQuality(void 0)) : (i = ConfigManager_1.ConfigManager.KurotatoConfig.GetItemConfigByItemId(e.Id).Icon, this.SetTextureByPath(i, t), this.SetBottomTextId(e.BottomTextId), this.SetBottomText(e.BottomText), this.SetSkinQuality(void 0), this.SetRightTopValueInfo(e.RightTopValue)), this.SetNewVisible(e.IsNewVisible), this.SetIsDisable(e.IsDisable), this.SetLevelAndLock(void 0, e.IsDisable), this._cC(e), this.SetExtendToggleEnable(!0)
     }
     _cC(e) {
         var i = e.Id,
@@ -460,7 +461,7 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase {
                     break;
                 case 29:
                 case 30:
-                    this.VVp(e);
+                    this.t$p(e);
                     break;
                 default:
                     this.SetSkinQuality(void 0), this.dwt(i)
@@ -487,7 +488,7 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase {
         var i, t = this.GetSprite(8);
         void 0 === e ? t.SetUIActive(!1) : this.nwt === e ? t.SetUIActive(!0) : (this.GetSprite(0)?.SetUIActive(!1), i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e), i = ConfigManager_1.ConfigManager.CommonConfig.GetItemQualityById(i.QualityId), this.SetSpriteByPath(i.SkinQualityItemA, t, !1), t.SetUIActive(!0), this.nwt = e)
     }
-    VVp(e) {
+    t$p(e) {
         var i;
         e && e.ItemConfigId && (i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.ItemConfigId)) ? this.Wtd(e.IsQualityHidden, e.QualityId ?? i.QualityId, e.ItemConfigId, e.QualityIcon, e.QualityType ?? "TypeAGridQualitySpritePath") : this.GetSprite(0).SetUIActive(!1)
     }
@@ -561,6 +562,9 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase {
     }
     SetAddLevel(e) {
         this.RefreshComponent(MediumItemGridAddLevelComponent_1.MediumItemGridAddLevelComponent, void 0 !== e, e)
+    }
+    SetArchiveIcon(e) {
+        this.RefreshComponent(MediumItemGridArchiveComponent_1.MediumItemGridArchiveComponent, e, e)
     }
     SetWarningTips(e) {
         this.RefreshComponent(MediumItemGridWarningTipsComponent_1.MediumItemGridWarningTipsComponent, e, e)

@@ -39,13 +39,14 @@ class GeneralLogicTreeUtil {
     }
     static GetEntitySpeed(e) {
         let r = e?.Entity;
-        var t = e?.Entity?.GetComponent(245),
+        var t = e?.Entity?.GetComponent(246),
             t = (r = t && t.VehicleEntity ? t.VehicleEntity : r)?.GetComponent(1);
         return t ? t.SafeActorVelocityProxy ? t.SafeActorVelocityProxy.Size() : (Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 72, "GeneralLogicTreeUtil.GetEntitySpeed 获取速度时Actor无效", ["entityHandle", e], ["targetEntity", r]), 0) : 0
     }
     static GetNodeConfig(e, r, t) {
         let o = void 0;
         switch (e) {
+            case Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall:
             case Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest:
                 o = ModelManager_1.ModelManager.QuestNewModel.GetQuestNodeConfig(r, t);
                 break;
@@ -58,6 +59,7 @@ class GeneralLogicTreeUtil {
     static GetLogicTreeContainer(e, r) {
         let t = void 0;
         switch (e) {
+            case Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall:
             case Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest:
                 t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(r);
                 break;

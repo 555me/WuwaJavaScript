@@ -248,11 +248,11 @@ class ChatView extends UiTickViewBase_1.UiTickViewBase {
     }
     KSt(t) {
         var e;
-        t && t.CanChat() && (e = ModelManager_1.ModelManager.ChatModel.GetAllSortedChatRoom(), this.cyt(t, !0), this.K7e(t), this.Or0(t), this.sPa(t), this.WSt(t, e), this.eyt(t), this.vyt(!0), this.XSt(!0))
+        t && t.CanChat() && (e = ModelManager_1.ModelManager.ChatModel.GetAllSortedChatRoom(), this.cyt(t, !0), this.K7e(t), this.wA0(t), this.sPa(t), this.WSt(t, e), this.eyt(t), this.vyt(!0), this.XSt(!0))
     }
     QSt(t) {
         var e;
-        t && (e = ModelManager_1.ModelManager.ChatModel.GetAllSortedChatRoom(), this.WSt(t, e), this.eyt(t), this.Or0(void 0), this.sPa(void 0, !0), this.cyt(void 0, !1), this.K7e(void 0, !0), this.vyt(!1), this.XSt(!0))
+        t && (e = ModelManager_1.ModelManager.ChatModel.GetAllSortedChatRoom(), this.WSt(t, e), this.eyt(t), this.wA0(void 0), this.sPa(void 0, !0), this.cyt(void 0, !1), this.K7e(void 0, !0), this.vyt(!1), this.XSt(!0))
     }
     async eyt(t) {
         this.fyt();
@@ -349,7 +349,7 @@ class ChatView extends UiTickViewBase_1.UiTickViewBase {
                 if (e instanceof WorldTeamChatRoom_1.WorldChatRoom) return this.Cyt(), e
             }
     }
-    Or0(t) {
+    wA0(t) {
         var e, i;
         ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (e = void 0 !== t && "" !== t?.GetThirdPartyUserId(), this.GetTexture(21)?.SetUIActive(e), i = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyLogoTexturePath("40"), this.SetTextureByPath(i, this.GetTexture(21)), e && t ? (this.GetText(22)?.SetText(t.GetThirdPartyOnlineId()), this.GetText(22)?.SetUIActive(!0), i = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyTextColor(0), this.GetText(22)?.SetColor(UE.Color.FromHex(i))) : this.GetText(22)?.SetUIActive(!1)) : (this.GetTexture(21)?.SetUIActive(!1), this.GetText(22)?.SetUIActive(!1))
     }

@@ -40,5 +40,5 @@ let UiDangoCollisionComponent = class UiDangoCollisionComponent extends UiModelC
         t.Z += e * n, this.CollisionComponent.D_K2_SetWorldLocation(t, !1, void 0, !1), this.CollisionComponent.SetCollisionEnabled(1), this.CollisionComponent.SetCollisionObjectType(3), this.CollisionComponent.SetCollisionResponseToAllChannels(2), Info_1.Info.IsPlayInEditor && ue_1.LGUIBPLibrary.AddInstanceComponent(this.UiModelActorComponent.Actor, this.CollisionComponent)
     }
 };
-UiDangoCollisionComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(32)], UiDangoCollisionComponent), exports.UiDangoCollisionComponent = UiDangoCollisionComponent;
+UiDangoCollisionComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(33)], UiDangoCollisionComponent), exports.UiDangoCollisionComponent = UiDangoCollisionComponent;
 //# sourceMappingURL=UiDangoCollisionComponent.js.map

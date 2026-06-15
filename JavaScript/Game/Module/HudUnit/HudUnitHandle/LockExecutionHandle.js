@@ -54,7 +54,7 @@ class LockExecutionHandle extends HudUnitHandleBase_1.HudUnitHandleBase {
     }
     Woi() {
         var t, e;
-        this.sDe?.Valid && (t = this.Koi()) && (e = CameraController_1.CameraController.CameraLocation, !(Math.pow(e.X - t.X, 2) + Math.pow(e.Y - t.Y, 2) + Math.pow(e.Z - t.Z, 2) < this.Foi)) && HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(t, this.jma) ? (this.dce = !0, this.koi.GetRootItem().SetAnchorOffset(this.jma.ToUeVector2D(!0))) : this.dce = !1
+        this.sDe?.Valid && (t = this.Koi()) && (e = CameraController_1.CameraController.MainModel.CameraLocation, !(Math.pow(e.X - t.X, 2) + Math.pow(e.Y - t.Y, 2) + Math.pow(e.Z - t.Z, 2) < this.Foi)) && HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(t, this.jma) ? (this.dce = !0, this.koi.GetRootItem().SetAnchorOffset(this.jma.ToUeVector2D(!0))) : this.dce = !1
     }
     uoi() {
         this.koi ? (this.Woi(), this.dce ? this.koi.TryShow() : this.koi.TryHide(!0)) : this.foi()

@@ -39,7 +39,7 @@ let AiWeaponMovementComponent = class AiWeaponMovementComponent extends EntityCo
         return t?.WeaponId && (t = ModelManager_1.ModelManager.AiWeaponModel.GetStaticWeaponConfig(t.WeaponId), this.Whn = t.Mass), this.EnableMovement = !0, !(this.jhn = 0)
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(217), !0
+        return this.Hte = this.Entity.GetComponent(218), !0
     }
     OnTick(t) {
         this.EnableMovement && this.UpdateMovement(t)
@@ -61,7 +61,7 @@ let AiWeaponMovementComponent = class AiWeaponMovementComponent extends EntityCo
         e.FromConfigVector(this.EIe.GetInitLinearVelocity() ?? Vector_1.Vector.ZeroVector), e.IsNearlyZero() ? this.jhn = 2 : (this.Khn(), this.jhn = 1)
     }
     UpdateItemFall(t) {
-        (this.Qhn() || this.Xhn() || this.$hn()) && (this.jhn = 2, this.Yhn(), ModelManager_1.ModelManager.GameModeModel.IsMulti || this.Entity.GetComponent(171)?.CollectSampleAndSend(!0))
+        (this.Qhn() || this.Xhn() || this.$hn()) && (this.jhn = 2, this.Yhn(), ModelManager_1.ModelManager.GameModeModel.IsMulti || this.Entity.GetComponent(172)?.CollectSampleAndSend(!0))
     }
     UpdateItemStay(t) {
         this.EnableMovement = !1
@@ -97,5 +97,5 @@ let AiWeaponMovementComponent = class AiWeaponMovementComponent extends EntityCo
         return !!(this.Hte.StaticMesh.GetComponentVelocity().Z <= 0 && this.zhn(-ON_WATER_MAX_DIST))
     }
 };
-AiWeaponMovementComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(136)], AiWeaponMovementComponent), exports.AiWeaponMovementComponent = AiWeaponMovementComponent;
+AiWeaponMovementComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(137)], AiWeaponMovementComponent), exports.AiWeaponMovementComponent = AiWeaponMovementComponent;
 //# sourceMappingURL=AiWeaponMovementComponent.js.map

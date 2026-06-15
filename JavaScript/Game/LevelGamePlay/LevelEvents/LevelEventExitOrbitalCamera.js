@@ -8,7 +8,7 @@ const EventDefine_1 = require("../../Common/Event/EventDefine"),
     LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventExitOrbitalCamera extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, t) {
-        e ? ControllerHolder_1.ControllerHolder.CameraController.OrbitalCamera.PlayerComponent.StopCameraOrbital() : this.FinishExecute(!1)
+        e ? ControllerHolder_1.ControllerHolder.CameraController.MainModel.OrbitalCamera.PlayerComponent.StopCameraOrbital() : this.FinishExecute(!1)
     }
     OnUpdateGuarantee() {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemGuaranteeAction, this.Type, this.BaseContext, {

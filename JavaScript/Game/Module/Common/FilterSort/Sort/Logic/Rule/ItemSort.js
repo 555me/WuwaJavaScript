@@ -29,16 +29,16 @@ class ItemSort extends CommonSort_1.CommonSort {
             let e = 0,
                 i = 0;
             return t instanceof CommonItemData_1.CommonItemData && (e = t.IsLimitTimeItem() ? 1 : 0), (i = r instanceof CommonItemData_1.CommonItemData ? r.IsLimitTimeItem() ? 1 : 0 : i) - e
-        }, this.J9p = t => {
+        }, this.zXp = t => {
             t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.GetConfigId())?.ShowTypes?.at(0);
             return void 0 === t ? 0 : ConfigManager_1.ConfigManager.InventoryConfig.GetItemShowTypeConfig(t)?.ItemSort ?? 0
-        }, this.Z9p = (t, r, s) => {
-            t = this.J9p(t);
-            return this.J9p(r) - t
+        }, this.JXp = (t, r, s) => {
+            t = this.zXp(t);
+            return this.zXp(r) - t
         }
     }
     OnInitSortMap() {
-        this.SortMap.set(1, this.jDt), this.SortMap.set(4, this.QDt), this.SortMap.set(2, this.oRt), this.SortMap.set(3, this.KDt), this.SortMap.set(5, this.WDt), this.SortMap.set(6, this.rRt), this.SortMap.set(7, this.HDt), this.SortMap.set(8, this.nRt), this.SortMap.set(9, this.Z9p)
+        this.SortMap.set(1, this.jDt), this.SortMap.set(4, this.QDt), this.SortMap.set(2, this.oRt), this.SortMap.set(3, this.KDt), this.SortMap.set(5, this.WDt), this.SortMap.set(6, this.rRt), this.SortMap.set(7, this.HDt), this.SortMap.set(8, this.nRt), this.SortMap.set(9, this.JXp)
     }
 }
 exports.ItemSort = ItemSort;

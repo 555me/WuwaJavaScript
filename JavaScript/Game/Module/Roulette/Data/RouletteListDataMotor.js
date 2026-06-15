@@ -66,7 +66,7 @@ class RouletteListDataMotor extends RouletteListDataBase_1.RouletteListDataBase 
         return 0 === e.UnlockFuncId || ModelManager_1.ModelManager.FunctionModel.IsOpen(e.UnlockFuncId)
     }
     IsMainRouletteCanOpenView(e) {
-        return !(!this.IsRouletteOpen() || ((ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(220))?.HasAnyTag(ModelManager_1.ModelManager.RouletteModel.GetExploreRouletteBanTagIds()) || !ModelManager_1.ModelManager.LevelFuncFlagModel.GetFuncFlagEnable(1)) && (e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ExploreToolCantOpen"), 1))
+        return !(!this.IsRouletteOpen() || ((ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(221))?.HasAnyTag(ModelManager_1.ModelManager.RouletteModel.GetExploreRouletteBanTagIds()) || !ModelManager_1.ModelManager.LevelFuncFlagModel.GetFuncFlagEnable(1)) && (e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ExploreToolCantOpen"), 1))
     }
     CreateAssemblyGridData() {
         var e = new Map;

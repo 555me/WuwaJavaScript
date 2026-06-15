@@ -26,7 +26,7 @@ let RbItemComponent = class RbItemComponent extends RbBaseComponent_1.RbBaseComp
     }
     OnStart() {
         if (this.EIe = this.Entity.GetComponent(0), !this.EIe) return Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 31, "[RbItemComp] CreatureDataComp is null"), !1;
-        if (this.vsg = this.Entity.GetComponent(217), !this.vsg) return Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 31, "[RbItemComp] ActorCompInternal is null"), !1;
+        if (this.vsg = this.Entity.GetComponent(218), !this.vsg) return Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 31, "[RbItemComp] ActorCompInternal is null"), !1;
         var e = this.EIe?.RbItemInfo?.gff;
         if (e)
             for (const t of e) this.OccupiedCellIndex.push(new SceneItemJigsawBaseComponent_1.JigsawIndex(t.iPs, t.rPs));
@@ -58,5 +58,5 @@ let RbItemComponent = class RbItemComponent extends RbBaseComponent_1.RbBaseComp
         return this.vsg
     }
 };
-RbItemComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(340)], RbItemComponent), exports.RbItemComponent = RbItemComponent;
+RbItemComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(342)], RbItemComponent), exports.RbItemComponent = RbItemComponent;
 //# sourceMappingURL=RbItemComponent.js.map

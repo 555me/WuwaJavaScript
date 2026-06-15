@@ -2,7 +2,8 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.SequenceCamera = void 0;
-const Entity_1 = require("../../Core/Entity/Entity"),
+const Log_1 = require("../../Core/Common/Log"),
+    Entity_1 = require("../../Core/Entity/Entity"),
     GameBudgetAllocatorConfigCreator_1 = require("../World/Define/GameBudgetAllocatorConfigCreator"),
     SequenceCameraDisplayComponent_1 = require("./SequenceCameraDisplayComponent"),
     SequenceCameraPlayerComponent_1 = require("./SequenceCameraPlayerComponent");
@@ -19,8 +20,8 @@ class SequenceCamera extends Entity_1.Entity {
     get PlayerComponent() {
         return this.yme
     }
-    OnCreate() {
-        return !!this.AddComponent(SequenceCameraDisplayComponent_1.SequenceCameraDisplayComponent) && !!this.AddComponent(SequenceCameraPlayerComponent_1.SequenceCameraPlayerComponent) && (this.RegisterToGameBudgetController(void 0), !0)
+    OnCreate(e) {
+        return e ? !!this.AddComponent(SequenceCameraDisplayComponent_1.SequenceCameraDisplayComponent, 0, e) && !!this.AddComponent(SequenceCameraPlayerComponent_1.SequenceCameraPlayerComponent, 0, e) && (this.RegisterToGameBudgetController(void 0), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "Invalid CameraModelInstance on Create SequenceCamera"), !1)
     }
     OnStart() {
         return this.ele = this.GetComponent(9), this.yme = this.GetComponent(10), !0

@@ -10,7 +10,7 @@ const AudioById_1 = require("../../../../Core/Define/ConfigQuery/AudioById"),
     ConfigBase_1 = require("../../../../Core/Framework/ConfigBase");
 class AudioConfig extends ConfigBase_1.ConfigBase {
     constructor() {
-        super(...arguments), this.Yrp = void 0
+        super(...arguments), this.Zrp = void 0
     }
     GetAudioPath(o) {
         return AudioById_1.configAudioById.GetConfig(o)
@@ -22,13 +22,13 @@ class AudioConfig extends ConfigBase_1.ConfigBase {
         return RoleSkinAudioById_1.configRoleSkinAudioById.GetConfig(o)
     }
     GetRoleInfoConfig(o) {
-        if (!this.Yrp) {
-            this.Yrp = [];
+        if (!this.Zrp) {
+            this.Zrp = [];
             var e = RoleInfoAudioAll_1.configRoleInfoAudioAll.GetConfigList();
             if (e)
-                for (const i of e) this.Yrp.push(i.RoleId)
+                for (const i of e) this.Zrp.push(i.RoleId)
         }
-        if (this.Yrp.includes(o)) return RoleInfoAudioByRoleId_1.configRoleInfoAudioByRoleId.GetConfig(o)
+        if (this.Zrp.includes(o)) return RoleInfoAudioByRoleId_1.configRoleInfoAudioByRoleId.GetConfig(o)
     }
 }
 exports.AudioConfig = AudioConfig;

@@ -20,7 +20,7 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class OnlineProcessView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.H8t = void 0, this.j8t = void 0, this.W8t = void 0, this.K8t = void 0, this.Q8t = void 0, this.X8t = void 0, this.$8t = void 0, this.Y8t = void 0, this.g8t = void 0, this.gLt = void 0, this.Nr0 = () => {
+        super(...arguments), this.H8t = void 0, this.j8t = void 0, this.W8t = void 0, this.K8t = void 0, this.Q8t = void 0, this.X8t = void 0, this.$8t = void 0, this.Y8t = void 0, this.g8t = void 0, this.gLt = void 0, this.PA0 = () => {
             var e = ModelManager_1.ModelManager.OnlineModel.CachePlayerData?.ThirdPartyUserId;
             e && "" !== e && ControllerHolder_1.ControllerHolder.KuroSdkController.OpenProfileCard(e)
         }, this.J8t = (e, t, i) => {
@@ -63,7 +63,7 @@ class OnlineProcessView extends UiViewBase_1.UiViewBase {
             [19, UE.UIText]
         ], this.BtnBindInfo = [
             [6, this.Z8t],
-            [18, this.Nr0]
+            [18, this.PA0]
         ]
     }
     async OnBeforeStartAsync() {

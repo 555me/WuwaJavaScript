@@ -51,7 +51,7 @@ class GameplayAbilityVisionMorph extends GameplayAbilityVisionBase_1.GameplayAbi
         return !!this.VisionSkillComponent && this.VisionSkillComponent.HandlePress(i, t)
     }
     AU() {
-        return this.PreInit(), !!this.VisionEntity.IsInit && !(this.NeedNoActive() && this.VisionEntity.Entity.Active || (this.NeedNoAi() && this.VisionEntity.Entity.GetComponent(52)?.IsEnabled() ? (CombatLog_1.CombatLog.Error("Skill", this.VisionEntity.Entity, "变身幻象不能配置AI，请检查一下AI配置"), 1) : (this.VisionActorComponent = this.VisionEntity.Entity.GetComponent(3), this.g6c = this.VisionEntity.Entity.GetComponent(220), this.VisionBuffComponent = this.VisionEntity.Entity.GetComponent(187), this.fAr = this.VisionEntity.Entity.GetComponent(23), this.TSa = this.VisionEntity.Entity.GetComponent(191), this.VisionSkillComponent = this.VisionEntity.Entity.GetComponent(47), this.VisionSkillComponent.InitVisionSkill(this.EntityHandle, !0), 0)))
+        return this.PreInit(), !!this.VisionEntity.IsInit && !(this.NeedNoActive() && this.VisionEntity.Entity.Active || (this.NeedNoAi() && this.VisionEntity.Entity.GetComponent(52)?.IsEnabled() ? (CombatLog_1.CombatLog.Error("Skill", this.VisionEntity.Entity, "变身幻象不能配置AI，请检查一下AI配置"), 1) : (this.VisionActorComponent = this.VisionEntity.Entity.GetComponent(3), this.g6c = this.VisionEntity.Entity.GetComponent(221), this.VisionBuffComponent = this.VisionEntity.Entity.GetComponent(188), this.fAr = this.VisionEntity.Entity.GetComponent(23), this.TSa = this.VisionEntity.Entity.GetComponent(192), this.VisionSkillComponent = this.VisionEntity.Entity.GetComponent(47), this.VisionSkillComponent.InitVisionSkill(this.EntityHandle, !0), 0)))
     }
     aZo(i, t = this.VisionEntity) {
         t = t?.Entity?.GetComponent(3);

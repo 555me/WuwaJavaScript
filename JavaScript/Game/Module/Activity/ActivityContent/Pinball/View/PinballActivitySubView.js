@@ -19,9 +19,9 @@ const UE = require("ue"),
 class PinballActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
         super(...arguments), this.ActivityBaseData = void 0, this.CommonInfoPanel = void 0, this.o6C = void 0, this.n6C = void 0, this.cxl = void 0, this.DSe = e => {
-            this.GAp(e) && this.RefreshView()
-        }, this.D2p = e => {
-            0 !== e && !this.GAp(e) || this.BNe()
+            this.QBp(e) && this.RefreshView()
+        }, this.v3p = e => {
+            0 !== e && !this.QBp(e) || this.BNe()
         }, this.PWa = e => {
             e === this.ActivityBaseData?.Id && this.h6C()
         }, this.tWt = () => {
@@ -31,7 +31,7 @@ class PinballActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase {
             UiManager_1.UiManager.OpenView("PinballLimitedRewardView", this.ActivityBaseData)
         }, this.a6C = () => {
             UiManager_1.UiManager.OpenView("PinballPermanentRewardView", this.ActivityBaseData)
-        }, this.AIp = () => {
+        }, this.wRp = () => {
             var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(237);
             e.FunctionMap.set(2, () => {
                 UiManager_1.UiManager.OpenView("QuestView", this.ActivityBaseData.GetRecommendTaskId())
@@ -50,12 +50,12 @@ class PinballActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.PWa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange, this.DSe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestRedDotStateChange, this.D2p)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.PWa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange, this.DSe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestRedDotStateChange, this.v3p)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.PWa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange, this.DSe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestRedDotStateChange, this.D2p)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.PWa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange, this.DSe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestRedDotStateChange, this.v3p)
     }
-    GAp(e) {
+    QBp(e) {
         var t = this.ActivityBaseData;
         if (t) {
             if (t.GetRecommendTaskId() === e) return !0;
@@ -70,10 +70,10 @@ class PinballActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.CommonInfoPanel.SetData(this.ActivityBaseData);
         var e = [this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())],
             t = this.GetItem(6);
-        t && (this.cxl = new RecommendQuestTipsSubPanel_1.RecommendQuestTipsSubPanel, e.push(this.cxl.CreateThenShowByActorAsync(t.GetOwner()))), await Promise.all(e), this.cxl?.BindClickBtnTipsCallBack(this.AIp), this.o6C = new ButtonItem_1.ButtonItem(this.GetItem(1)), this.o6C.SetFunction(this.s6C), this.o6C.SetButtonAllowEventBubbleUp(!0), this.n6C = new ButtonItem_1.ButtonItem(this.GetItem(2)), this.n6C.SetFunction(this.a6C), this.n6C.SetButtonAllowEventBubbleUp(!0)
+        t && (this.cxl = new RecommendQuestTipsSubPanel_1.RecommendQuestTipsSubPanel, e.push(this.cxl.CreateThenShowByActorAsync(t.GetOwner()))), await Promise.all(e), this.cxl?.BindClickBtnTipsCallBack(this.wRp), this.o6C = new ButtonItem_1.ButtonItem(this.GetItem(1)), this.o6C.SetFunction(this.s6C), this.o6C.SetButtonAllowEventBubbleUp(!0), this.n6C = new ButtonItem_1.ButtonItem(this.GetItem(2)), this.n6C.SetFunction(this.a6C), this.n6C.SetButtonAllowEventBubbleUp(!0)
     }
     OnRefreshView() {
-        this.CommonInfoPanel?.OnRefreshView(), this._Fe(), this.h6C(), this.UIp()
+        this.CommonInfoPanel?.OnRefreshView(), this._Fe(), this.h6C(), this.PRp()
     }
     _Fe() {
         var e = this.CommonInfoPanel.GetFunctional(),
@@ -103,7 +103,7 @@ class PinballActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase {
             i = e.GetPermanentTaskList().some(e => e.IsUnclaimed);
         this.o6C?.SetRedDotVisible(t), this.n6C?.SetRedDotVisible(i), this.CommonInfoPanel?.SetFunctionRedDotVisible(e.IsMainHubEntranceHasRedDot())
     }
-    UIp() {
+    PRp() {
         var e, t;
         this.cxl && ((t = this.ActivityBaseData).GetRecommendTaskId() ? (e = !t.IsRecommendTaskFinished(), this.cxl.SetUiActive(e), e && (e = t.GetRecommendTaskDisplayName(), t = t.GetRecommendTaskTips(), StringUtils_1.StringUtils.IsEmpty(t) ? this.cxl.SetTipsTxt(e) : (t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t), t = StringUtils_1.StringUtils.IsEmpty(t) ? e : StringUtils_1.StringUtils.Format(t, e), this.cxl.SetTipsTxt(t)))) : this.cxl.SetUiActive(!1))
     }

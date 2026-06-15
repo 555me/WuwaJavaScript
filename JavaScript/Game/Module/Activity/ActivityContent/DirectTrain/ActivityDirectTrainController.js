@@ -23,7 +23,10 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     ActivityDirectTrainSubView_1 = require("./ActivityDirectTrainSubView");
 class ActivityDirectTrainController extends ActivityControllerBase_1.ActivityControllerBase {
     constructor() {
-        super(...arguments), this.nye = () => {
+        super(...arguments), this.AFe = (e, i) => {
+            if (e === Protocol_1.Aki.Protocol.uks.Proto_ThroughTrain)
+                for (const t of i) ModelManager_1.ModelManager.DirectTrainModel?.RefreshSubActivityCache(t)
+        }, this.nye = () => {
             let e = void 0;
             ModelManager_1.ModelManager.FunctionModel.IsOpen(10053) ? this.zca() : UiManager_1.UiManager.IsViewOpen("DirectTrainProView") || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "尝试开启直通车 (OnWorldDone)"), e = ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.TryOpenPro()), e ? e.finally(() => {
                 this.dzf()
@@ -35,8 +38,6 @@ class ActivityDirectTrainController extends ActivityControllerBase_1.ActivityCon
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 64, "OnThroughTrainForceRemindNotify", ["activityId", e.w6n]), ModelManager_1.ModelManager.ActivityDirectTrainModel.SetServerRemindActivityId(e.w6n)
         }, this.KB1 = e => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 64, "OnDirectTrainPreOpenCloseNotify", ["notify", e]), ControllerHolder_1.ControllerHolder.SplashScreenController.FinishCurTask(5), UiManager_1.UiManager.IsViewOpen("DirectTrainProView") && UiManager_1.UiManager.CloseView("DirectTrainProView"), ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.IsProOpen = !1, ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.EmitEventsForOther(!1)
-        }, this.K10 = e => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "OnDirectTrainInfoUpdateNotify", ["notify", e]), ModelManager_1.ModelManager.ActivityDirectTrainModel.UpdateDataFromNotify(e)
         }, this.XB1 = e => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 64, "OnDirectTrainInfoNotify", ["notify", e]), e.XU1 && 0 !== e.XU1.s5n && (ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.IsProOpen = !0, ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.EmitEventsForOther(!0), !LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.IsDirectTrainProOpened)) && ModelManager_1.ModelManager.GameModeModel.WorldDoneAndLoadingClosed && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 64, "OnDirectTrainInfoNotify，游戏流程进行中尝试开启界面", ["notify", e]), ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.TryOpenPro(!1))
         }
@@ -51,10 +52,10 @@ class ActivityDirectTrainController extends ActivityControllerBase_1.ActivityCon
         return !0
     }
     OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.itt), Net_1.Net.Register(17631, this.lU_), Net_1.Net.Register(28420, this.KB1), Net_1.Net.Register(24776, this.XB1), Net_1.Net.Register(16687, this.K10)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.itt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnReceiveActivityData, this.AFe), Net_1.Net.Register(17631, this.lU_), Net_1.Net.Register(28420, this.KB1), Net_1.Net.Register(24776, this.XB1)
     }
     OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.itt), Net_1.Net.UnRegister(17631), Net_1.Net.UnRegister(28420), Net_1.Net.UnRegister(24776), Net_1.Net.UnRegister(16687)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.itt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnReceiveActivityData, this.AFe), Net_1.Net.UnRegister(17631), Net_1.Net.UnRegister(28420), Net_1.Net.UnRegister(24776)
     }
     OnOpenView(e) {}
     OnCreateActivityData(e) {
@@ -92,7 +93,8 @@ class ActivityDirectTrainController extends ActivityControllerBase_1.ActivityCon
                     }
             }
             e ? ModelManager_1.ModelManager.ActivityDirectTrainModel.AlreadyStartView ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[直通车活动][SplashScreen]CheckIsStart->已经展示过") : 0 !== a ? (r = new SplashScreenTask_1.SplashScreenTask(3, 0, () => {
-                ModelManager_1.ModelManager.ActivityDirectTrainModel.AlreadyStartView = !0, ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(a)
+                var e = ModelManager_1.ModelManager.DirectTrainModel?.BuildSubActivityViewModel(a);
+                e ? UiManager_1.UiManager.OpenView("DirectTrainDetailView", e) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[直通车活动][SplashScreen]未找到子活动VM，丢弃本次splash", ["severRemindId", a]), SplashScreenController_1.SplashScreenController.FinishCurTask(3))
             }), SplashScreenController_1.SplashScreenController.PushSplashScreenTask(r, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 64, "[SplashScreen]CheckIsStart--PushSplashScreenTask", ["activityId", a])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[直通车活动][SplashScreen]CheckIsStart->没有remindId") : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 63, "[直通车活动][SplashScreen]CheckIsStart->", ["未满足启动的条件", i])
         }
     }

@@ -45,7 +45,7 @@ class RoleSkinTrailContentData {
 exports.RoleSkinTrailContentData = RoleSkinTrailContentData;
 class RoleSkinTrialData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.S7l = []
+        super(...arguments), this.TrialState = !1, this.S7l = []
     }
     PhraseEx(t) {
         this.S7l.length = 0;

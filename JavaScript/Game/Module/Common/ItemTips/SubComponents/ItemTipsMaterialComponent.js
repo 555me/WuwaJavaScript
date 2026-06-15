@@ -41,26 +41,26 @@ class TipsMaterialComponent extends ItemTipsBaseSubComponent_1.TipsBaseSubCompon
     Refresh(i) {
         var t = () => {
             var i = this.Pe,
-                t = (this.q8p(i), ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i.ConfigId)),
-                e = this.G8p(t?.ItemType);
-            this.O8p(i, t?.ItemType, e), this.F8p(i)
+                t = (this.aQp(i), ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i.ConfigId)),
+                e = this.hQp(t?.ItemType);
+            this.lQp(i, t?.ItemType, e), this._Qp(i)
         };
         this.Pe = i, ModelManager_1.ModelManager.ItemTipsModel.SetCurrentItemTipsData(i), this.InAsyncLoading() ? this.OperationMap.set("Refresh", t) : t()
     }
-    q8p(i) {
+    aQp(i) {
         var t = !StringUtils_1.StringUtils.IsEmpty(i.MaterialType),
             t = (t && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.MaterialType), this.GetText(0).SetUIActive(t), this.GetSprite(1).SetUIActive(void 0 !== i.FunctionSpritePath), i.FunctionSpritePath && this.SetSpriteByPath(i.FunctionSpritePath, this.GetSprite(1), !1), !StringUtils_1.StringUtils.IsEmpty(i.TxtEffect)),
             t = (t && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.TxtEffect, ...i.TxtEffectArgs), this.GetText(4).SetUIActive(t), !StringUtils_1.StringUtils.IsEmpty(i.TxtDescription));
         t && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i.TxtDescription), i.ExTxtDescription ? (this.GetText(13)?.SetText(i.ExTxtDescription), this.GetText(13)?.SetUIActive(!0)) : this.GetText(13)?.SetUIActive(!1), this.GetText(5).SetUIActive(t), this.xxt(i.LimitTimeTxt)
     }
-    G8p(i) {
+    hQp(i) {
         let t = !1;
         return t = void 0 !== i && !1 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemTypeConfig(i)?.ShowStock ? !0 : t
     }
-    O8p(i, t, e) {
+    lQp(i, t, e) {
         this.SetPanelNumVisible(!e), this.Pxt(this.GetWayDataList(i, t)), e || (t = i.Num, this.GetText(3).SetText(t.toString()), this.GetText(3).useChangeColor = 0 === t)
     }
-    F8p(i) {
+    _Qp(i) {
         var t = ModelManager_1.ModelManager.RoleDevelopModel,
             e = void 0 !== t && 0 !== t.DevTargetRoleId && t.IsDevelopRoleNeedItem(i.ConfigId),
             s = e ? t.GetDevelopRoleNeedItemCount(i.ConfigId) : 0,

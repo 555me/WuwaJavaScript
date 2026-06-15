@@ -34,7 +34,7 @@ class RouletteModel extends ModelBase_1.ModelBase {
         }
     }
     IsExploreRouletteOpen(e = !1) {
-        return !(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(220))?.HasAnyTag(this.GetExploreRouletteBanTagIds()) && ModelManager_1.ModelManager.LevelFuncFlagModel.GetFuncFlagEnable(1) ? ModelManager_1.ModelManager.FunctionModel.IsOpen(10026) : (e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ExploreToolCantOpen"), !1)
+        return !(ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(221))?.HasAnyTag(this.GetExploreRouletteBanTagIds()) && ModelManager_1.ModelManager.LevelFuncFlagModel.GetFuncFlagEnable(1) ? ModelManager_1.ModelManager.FunctionModel.IsOpen(10026) : (e && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ExploreToolCantOpen"), !1)
     }
     IsFunctionRouletteOpen() {
         return ModelManager_1.ModelManager.FunctionModel.IsOpen(10056)
@@ -143,7 +143,7 @@ class RouletteModel extends ModelBase_1.ModelBase {
     }
     IsExploreSkillHasNum() {
         var e;
-        return this.IsEquipItemSelectOn ? 0 !== this.CurrentEquipItemId && (1 === this.EquipItemType || (ConfigManager_1.ConfigManager.SpecialItemConfig.GetConfig(this.CurrentEquipItemId)?.NeedShowNum ?? !1)) : !!(e = this.UnlockExploreSkillDataMap.get(this.CurrentExploreSkillId)) && 0 < this.GetExploreSkillShowNumBySkillData(e)
+        return this.IsEquipItemSelectOn ? 1 === this.EquipItemType || (ConfigManager_1.ConfigManager.SpecialItemConfig.GetConfig(this.CurrentEquipItemId)?.NeedShowNum ?? !1) : !!(e = this.UnlockExploreSkillDataMap.get(this.CurrentExploreSkillId)) && 0 < this.GetExploreSkillShowNumBySkillData(e)
     }
     GetExploreSkillShowNum() {
         var e;
@@ -177,7 +177,7 @@ class RouletteModel extends ModelBase_1.ModelBase {
         return [0, 0]
     }
     IsEquipItemInBuffCd() {
-        return !!this.IsEquipItemSelectOn && 0 !== this.CurrentEquipItemId && !!ConfigManager_1.ConfigManager.BuffItemConfig.IsBuffItem(this.CurrentEquipItemId) && 0 < ModelManager_1.ModelManager.BuffItemModel.GetBuffItemRemainCdTime(this.CurrentEquipItemId) - TimeUtil_1.TimeUtil.TimeDeviation
+        return !!this.IsEquipItemSelectOn && !!ConfigManager_1.ConfigManager.BuffItemConfig.IsBuffItem(this.CurrentEquipItemId) && 0 < ModelManager_1.ModelManager.BuffItemModel.GetBuffItemRemainCdTime(this.CurrentEquipItemId) - TimeUtil_1.TimeUtil.TimeDeviation
     }
     IsEquippedItemBanReqUse() {
         return !!this.IsEquipItemSelectOn && !!ControllerHolder_1.ControllerHolder.SpecialItemController.IsSpecialItem(this.CurrentEquipItemId) && !ControllerHolder_1.ControllerHolder.SpecialItemController.AllowReqUseSpecialItem(this.CurrentEquipItemId)

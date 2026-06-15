@@ -53,7 +53,7 @@ class EavesdropMark extends UiPanelBase_1.UiPanelBase {
             this.SetActive(!0)
         }, this.fYe = () => {
             this.SetActive(!1)
-        }, GlobalData_1.GlobalData.World && (this.E$e = t, this.A2n = i, t = EntitySystem_1.EntitySystem.Get(i)) && (this.U2n = t.GetComponent(220), this.U2n.AddTagAddOrRemoveListener(normalTag, this.b2n), this.U2n.AddTagAddOrRemoveListener(startTakingTag, this.q2n), this.U2n.AddTagAddOrRemoveListener(endTag, this.G2n))
+        }, GlobalData_1.GlobalData.World && (this.E$e = t, this.A2n = i, t = EntitySystem_1.EntitySystem.Get(i)) && (this.U2n = t.GetComponent(221), this.U2n.AddTagAddOrRemoveListener(normalTag, this.b2n), this.U2n.AddTagAddOrRemoveListener(startTakingTag, this.q2n), this.U2n.AddTagAddOrRemoveListener(endTag, this.G2n))
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -73,7 +73,7 @@ class EavesdropMark extends UiPanelBase_1.UiPanelBase {
         this.T_e(), this.Swr(), void 0 !== t && SneakController_1.SneakController.IsSneaking && (this.$Ha < t && this.GetActive() ? this.SetActive(!1) : this.$Ha >= t && !this.GetActive() && this.SetActive(!0))
     }
     T_e() {
-        var t = CameraController_1.CameraController.CameraRotator,
+        var t = CameraController_1.CameraController.MainModel.CameraRotator,
             i = t.Yaw + 90,
             t = t.Pitch - 90,
             e = Rotator_1.Rotator.Create(this.RootItem.RelativeRotation);

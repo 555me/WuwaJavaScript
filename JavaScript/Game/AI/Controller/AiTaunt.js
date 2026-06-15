@@ -22,7 +22,7 @@ class AiTaunt {
         if (this.Dre && -1 !== this.Dre) {
             let t = !0;
             var i, s = EntitySystem_1.EntitySystem.Get(this.Dre);
-            (t = s?.Active && ((i = s.GetComponent(188))?.Valid && !i.IsInGame && (t = !1), (i = s.GetComponent(220))?.Valid || (t = !1), !i.HasTag(1008164187)) ? t : !1) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 57, "[AiTaunt]嘲讽施加者目前失效或者死亡，导致嘲讽结束：", ["被嘲讽者", this.Bte.CharAiDesignComp.Entity.Id], ["嘲讽者", this.Dre]), this.ClearCurrentTauntAndGe())
+            (t = s?.Active && ((i = s.GetComponent(189))?.Valid && !i.IsInGame && (t = !1), (i = s.GetComponent(221))?.Valid || (t = !1), !i.HasTag(1008164187)) ? t : !1) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 57, "[AiTaunt]嘲讽施加者目前失效或者死亡，导致嘲讽结束：", ["被嘲讽者", this.Bte.CharAiDesignComp.Entity.Id], ["嘲讽者", this.Dre]), this.ClearCurrentTauntAndGe())
         }
     }
     Clear() {
@@ -35,7 +35,7 @@ class AiTaunt {
         this.Clear(), this.Init(t)
     }
     ClearCurrentTauntAndGe() {
-        this.Bte.CharAiDesignComp.Entity.GetComponent(187)?.RemoveBuffByHandle(this.Rre), this.Are()
+        this.Bte.CharAiDesignComp.Entity.GetComponent(188)?.RemoveBuffByHandle(this.Rre), this.Are()
     }
     BindEvent() {
         this.Bte.CharAiDesignComp.Valid && (EventSystem_1.EventSystem.AddWithTarget(this.Bte.CharAiDesignComp.Entity, EventDefine_1.EEventName.AiTauntAddOrRemove, this.Ure), EventSystem_1.EventSystem.AddWithTarget(this.Bte.CharAiDesignComp.Entity, EventDefine_1.EEventName.AiHateTargetChanged, this.xre))

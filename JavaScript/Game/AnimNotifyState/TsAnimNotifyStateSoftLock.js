@@ -21,11 +21,11 @@ class TsAnimNotifyStateSoftLock extends UE.KuroAnimNotifyState {
         return t instanceof TsBaseCharacter_1.default && (this.DisableSoftLock(t), !0)
     }
     EnableSoftLock(t) {
-        void 0 === TsAnimNotifyStateSoftLock.CacheMap.get(t) && TsAnimNotifyStateSoftLock.CacheMap.set(t, ModelManager_1.ModelManager.CameraModel.EnableSoftLock("TsAnimNotifyStateSoftLock Enable"))
+        void 0 === TsAnimNotifyStateSoftLock.CacheMap.get(t) && TsAnimNotifyStateSoftLock.CacheMap.set(t, ModelManager_1.ModelManager.CameraModel.MainModel.EnableSoftLock("TsAnimNotifyStateSoftLock Enable"))
     }
     DisableSoftLock(t) {
         var e = TsAnimNotifyStateSoftLock.CacheMap.get(t);
-        void 0 !== e && (ModelManager_1.ModelManager.CameraModel.DisableSoftLock(e, "TsAnimNotifyStateSoftLock Disable"), TsAnimNotifyStateSoftLock.CacheMap.delete(t))
+        void 0 !== e && (ModelManager_1.ModelManager.CameraModel.MainModel.DisableSoftLock(e, "TsAnimNotifyStateSoftLock Disable"), TsAnimNotifyStateSoftLock.CacheMap.delete(t))
     }
     GetNotifyName() {
         return "开启镜头软锁"

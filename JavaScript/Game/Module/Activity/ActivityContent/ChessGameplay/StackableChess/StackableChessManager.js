@@ -15,7 +15,7 @@ class StackableChessManager {
     GetChessAgent(e, a) {
         if (0 === e) {
             e = a?.Entity;
-            if (e?.Valid) return e.GetComponent(317)
+            if (e?.Valid) return e.GetComponent(319)
         }
     }
     BatchTeleportItemsToPointSorted(e) {

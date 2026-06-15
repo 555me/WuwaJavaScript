@@ -30,7 +30,7 @@ class PhantomArenaNpcMarkItem extends ConfigMarkItem_1.ConfigMarkItem {
     }
     CheckCanShowView() {
         var e = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallengeByMarkId(this.MarkId);
-        return e ? !!ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkTypeVisible(this.MapType, this.MarkType) || e.IsWorldMapShowMark && super.CheckCanShowView() : (Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "PhantomArenaNpcMarkItem找不到对应的挑战数据", ["markId", this.MarkId]), !1)
+        return e ? !!ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkType(this.MapType, this.MarkType) || e.IsWorldMapShowMark && super.CheckCanShowView() : (Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "PhantomArenaNpcMarkItem找不到对应的挑战数据", ["markId", this.MarkId]), !1)
     }
 }
 exports.PhantomArenaNpcMarkItem = PhantomArenaNpcMarkItem;

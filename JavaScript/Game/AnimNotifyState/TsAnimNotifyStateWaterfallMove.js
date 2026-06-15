@@ -13,13 +13,13 @@ class TsAnimNotifyStateWaterfallMove extends UE.KuroAnimNotifyState {
         if (!r) return !1;
         if (!(r instanceof TsBaseVehicle_1.default)) return !1;
         e = r.VehicleActorComponent?.Entity;
-        const i = e?.GetComponent(263);
+        const i = e?.GetComponent(264);
         if (!i?.IsWaterfallMove) return !1;
-        var a = e?.GetComponent(257);
+        var a = e?.GetComponent(258);
         a?.RemoveTag(-1782915173), a?.AddTag(-360496329);
-        (e?.GetComponent(251))?.ConsumeRootMotion(), i.WaterfallHideVehicleAndPassenger(!0, "贡多拉攀瀑入水");
+        (e?.GetComponent(252))?.ConsumeRootMotion(), i.WaterfallHideVehicleAndPassenger(!0, "贡多拉攀瀑入水");
         a = Rotator_1.Rotator.Create();
-        return i.WaterfallDirect.Rotation(a), i.IsWaterfallDynamicGravity || (e?.GetComponent(250)).SetActorRotation(a.ToUeRotator(), "攀瀑进入二阶段设置旋转", !1), (e?.GetComponent(252)).MoveAlongPath({
+        return i.WaterfallDirect.Rotation(a), i.IsWaterfallDynamicGravity || (e?.GetComponent(251)).SetActorRotation(a.ToUeRotator(), "攀瀑进入二阶段设置旋转", !1), (e?.GetComponent(253)).MoveAlongPath({
             SplineId: i.WaterfallSplineId,
             SimulateRotation: !1,
             NeedSync: !1,
@@ -31,7 +31,7 @@ class TsAnimNotifyStateWaterfallMove extends UE.KuroAnimNotifyState {
     }
     K2_NotifyEnd(e, t) {
         var e = e.GetOwner();
-        return !!e && e instanceof TsBaseVehicle_1.default && !!(e = (e.VehicleActorComponent?.Entity)?.GetComponent(263))?.IsWaterfallMove && (e.EndWaterfallMove(), !0)
+        return !!e && e instanceof TsBaseVehicle_1.default && !!(e = (e.VehicleActorComponent?.Entity)?.GetComponent(264))?.IsWaterfallMove && (e.EndWaterfallMove(), !0)
     }
     GetNotifyName() {
         return "贡多拉攀瀑"

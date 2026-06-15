@@ -31,7 +31,9 @@ class GolemHackingController extends ActivityControllerBase_1.ActivityController
         return !1
     }
     GetActivityData() {
-        return ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.ActivityId)
+        var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.ActivityId);
+        if (e) return e;
+        Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 77, "GolemHackingActivityData数据更新错误，没有活动数据:", ["ActivityId:", this.ActivityId])
     }
     OnUiGameplayFinish(e) {
         ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.RequestFinishUiGameplay(Protocol_1.Aki.Protocol.h3s.Proto_GolemCrack, "" + e)
@@ -51,10 +53,10 @@ class GolemHackingController extends ActivityControllerBase_1.ActivityController
         }, UiManager_1.UiManager.OpenViewByPlot("GolemHackingGameView", i), e)
     }
     async RequestGolemCrackUpdate(e) {
-        if (this.GetActivityData().GetLevelInfo(e).State === Protocol_1.Aki.Protocol.PIp.Proto_GolemCrackFinished) Log_1.Log.CheckDebug() && Log_1.Log.Debug("GolemHacking", 77, "已完成骇入活动玩法 - 重复挑战", ["LevelId", e]);
+        if (this.GetActivityData().GetLevelInfo(e).State === Protocol_1.Aki.Protocol.bRp.Proto_GolemCrackFinished) Log_1.Log.CheckDebug() && Log_1.Log.Debug("GolemHacking", 77, "已完成骇入活动玩法 - 重复挑战", ["LevelId", e]);
         else {
-            var i = new Protocol_1.Aki.Protocol.TIp,
-                i = (i.w6n = this.ActivityId, i.wIp = new Protocol_1.Aki.Protocol.wIp, i.wIp.s5n = e, await Net_1.Net.CallAsync(22436, i));
+            var i = new Protocol_1.Aki.Protocol.ERp,
+                i = (i.w6n = this.ActivityId, i.LRp = new Protocol_1.Aki.Protocol.LRp, i.LRp.s5n = e, await Net_1.Net.CallAsync(22436, i));
             if (!i) return !1;
             if (i.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs) return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(i.G9n, 16579), !1;
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("GolemHacking", 77, "已完成骇入活动玩法 - 首次挑战", ["LevelId", e]), this.GetActivityData().OnLevelClear(e)

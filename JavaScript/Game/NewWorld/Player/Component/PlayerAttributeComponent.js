@@ -23,8 +23,8 @@ let PlayerAttributeComponent = class PlayerAttributeComponent extends BaseAttrib
     }
     UpdateCurrentValue(e) {
         super.UpdateCurrentValue(e);
-        for (const t of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsByPlayer(this.PlayerId)) ModelManager_1.ModelManager.CreatureModel.GetEntity(t.GetCreatureDataId())?.Entity?.GetComponent(185)?.UpdateCurrentValue(e)
+        for (const t of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsByPlayer(this.PlayerId)) ModelManager_1.ModelManager.CreatureModel.GetEntity(t.GetCreatureDataId())?.Entity?.GetComponent(186)?.UpdateCurrentValue(e)
     }
 };
-PlayerAttributeComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(213)], PlayerAttributeComponent), exports.PlayerAttributeComponent = PlayerAttributeComponent;
+PlayerAttributeComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(214)], PlayerAttributeComponent), exports.PlayerAttributeComponent = PlayerAttributeComponent;
 //# sourceMappingURL=PlayerAttributeComponent.js.map

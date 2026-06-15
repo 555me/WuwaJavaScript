@@ -26,5 +26,5 @@ class PotatoSubModel extends KscSubModelBase_1.KscSubModelBase {
     OnClear() {
         return this.HNu.clear(), this.WeaponKscEntityMap.clear(), this.DamageMap.clear(), !(this.GoldNum = 0)
     }
-}(exports.PotatoSubModel = PotatoSubModel).BulletDtPath = "/Game/Aki/Data/SimpleCombat/3_4Potato/CDT_KuroBulletData_PTT.CDT_KuroBulletData_PTT";
+}(exports.PotatoSubModel = PotatoSubModel).HitContextTextDaPath = "/Game/Aki/Data/SimpleCombat/3_4Potato/KSC_DA_HitContextText_PTT.KSC_DA_HitContextText_PTT", PotatoSubModel.BulletDtPath = "/Game/Aki/Data/SimpleCombat/3_4Potato/CDT_KuroBulletData_PTT.CDT_KuroBulletData_PTT";
 //# sourceMappingURL=PotatoSubModel.js.map

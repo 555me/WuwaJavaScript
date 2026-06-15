@@ -7,10 +7,10 @@ const ConfigManager_1 = require("../../Manager/ConfigManager"),
     ExploreStateData_1 = require("./ExploreStateData");
 class ExploreCountryData {
     constructor() {
-        this.CountryId = 0, this.Icon = "", this.TitleId = "", this.QVt = new Map, this.XVt = [], this.TOl = new Map
+        this.CountryId = 0, this.Icon = "", this.TitleId = "", this.SortIndex = 0, this.QVt = new Map, this.XVt = [], this.TOl = new Map
     }
     Initialize(t) {
-        this.CountryId = t.Id, this.TitleId = t.Title, this.Icon = t.Icon
+        this.CountryId = t.Id, this.TitleId = t.Title, this.Icon = t.Icon, this.SortIndex = t.SortIndex
     }
     AddExploreAreaData(t) {
         var e = t.AreaId,

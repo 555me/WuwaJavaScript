@@ -69,7 +69,7 @@ let SimpleNpcActorComponent = class SimpleNpcActorComponent extends BaseCharacte
         this.OnSetActorActive(!1, t)
     }
     OnChangeTimeDilation(t) {
-        var e = this.Entity.GetComponent(135)?.CurrentTimeScale ?? 1;
+        var e = this.Entity.GetComponent(136)?.CurrentTimeScale ?? 1;
         this.ActorInternal.CustomTimeDilation = t * e
     }
     OnSetActorActive(e, t) {
@@ -90,5 +90,5 @@ let SimpleNpcActorComponent = class SimpleNpcActorComponent extends BaseCharacte
         BlackboardController_1.BlackboardController.SetVectorValueByEntity(this.Entity.Id, INIT_LOCATION_KEY, t.X, t.Y, t.Z)
     }
 };
-SimpleNpcActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(209)], SimpleNpcActorComponent), exports.SimpleNpcActorComponent = SimpleNpcActorComponent;
+SimpleNpcActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(210)], SimpleNpcActorComponent), exports.SimpleNpcActorComponent = SimpleNpcActorComponent;
 //# sourceMappingURL=SimpleNpcActorComponent.js.map

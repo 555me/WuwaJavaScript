@@ -107,7 +107,7 @@ class ChatContent extends UiPanelBase_1.UiPanelBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChatPlayerInfoChanged, this.rSt)
     }
     Refresh(e) {
-        this.yOd = e, this.nSt(), this.Dke(), this.Oac(), this.sSt(), this.Or0()
+        this.yOd = e, this.nSt(), this.Dke(), this.Oac(), this.sSt(), this.wA0()
     }
     nSt() {
         var e = ModelManager_1.ModelManager.PersonalModel,
@@ -122,7 +122,7 @@ class ChatContent extends UiPanelBase_1.UiPanelBase {
             r.SetUIActive(e)
         }), s) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Chat", 5, "表情表找不到对应的Id", ["expressionId", t]), s.SetUIActive(!1), r)).SetUIActive(!1))
     }
-    Or0() {
+    wA0() {
         if (ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId()) {
             let e = this.yOd.ThirdOnlineId;
             var i = ModelManager_1.ModelManager.PersonalModel,

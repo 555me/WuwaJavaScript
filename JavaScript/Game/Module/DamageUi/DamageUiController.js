@@ -25,12 +25,12 @@ class DamageUiController extends ControllerBase_1.ControllerBase {
         return DamageUiManager_1.DamageUiManager.OnLeaveLevel(), this.StopUeDamageUiManager(), !0
     }
     static OnPreload() {
-        const t = new CustomPromise_1.CustomPromise;
+        const a = new CustomPromise_1.CustomPromise;
         return DamageUiManager_1.DamageUiManager.PreloadAsync().then(() => {
-            t.SetResult(!0)
+            a.SetResult(!0)
         }, e => {
-            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("CombatInfo", 17, "Preload异常", e, ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("CombatInfo", 17, "Preload异常", ["error", e]), t.SetResult(!1)
-        }), ["DamageUiController Preload", t]
+            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("CombatInfo", 17, "Preload异常", e, ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("CombatInfo", 17, "Preload异常", ["error", e]), a.SetResult(!1)
+        }), ["DamageUiController Preload", a]
     }
     static OnTick(e) {
         DamageUiManager_1.DamageUiManager.Tick(e)
@@ -62,8 +62,11 @@ class DamageUiController extends ControllerBase_1.ControllerBase {
     static StopUeDamageUiManager() {
         DamageUiManager_1.DamageUiManager.StopUeDamageUiManager()
     }
-    static SetUeDamageConfig(e, t = !1) {
-        DamageUiManager_1.DamageUiManager.SetUeDamageConfig(e, t)
+    static SetUeDamageConfig(e, a = !1) {
+        DamageUiManager_1.DamageUiManager.SetUeDamageConfig(e, a)
+    }
+    static UpdateKscWorld() {
+        DamageUiManager_1.DamageUiManager.UpdateKscWorld()
     }
 }
 exports.DamageUiController = DamageUiController, (_a = DamageUiController).nye = () => {
@@ -77,28 +80,28 @@ exports.DamageUiController = DamageUiController, (_a = DamageUiController).nye =
 }, DamageUiController.q2t = e => {
     e = EntitySystem_1.EntitySystem.Get(e);
     e && DamageUiController.m$e(e)
-}, DamageUiController.GUe = (e, t, a) => {
-    DamageUiController.c$e(t.Entity)
-}, DamageUiController.zpe = (e, t) => {
-    DamageUiController.m$e(t.Entity)
-}, DamageUiController.O2t = (e, t, a, n, i) => {
+}, DamageUiController.GUe = (e, a, t) => {
+    DamageUiController.c$e(a.Entity)
+}, DamageUiController.zpe = (e, a) => {
+    DamageUiController.m$e(a.Entity)
+}, DamageUiController.O2t = (e, a, t, n, i) => {
     var r = n.Damage,
         o = n.DamageData;
     switch (o.CalculateType) {
         case 0:
-            ModelManager_1.ModelManager.BattleUiModel.ExploreModeData.BeHit(t), DamageUiManager_1.DamageUiManager.ApplyDamage(n.Damage, n.Element, i, t, a.IsCritical, !1, o.DamageTextType, a.IsImmune ? BattleUiDefine_1.IMMUNITY_DAMAGE_TEXT : "", o.DamageTextAreaId);
+            ModelManager_1.ModelManager.BattleUiModel.ExploreModeData.BeHit(a), DamageUiManager_1.DamageUiManager.ApplyDamage(n.Damage, n.Element, i, a, t.IsCritical, !1, o.DamageTextType, t.IsImmune ? BattleUiDefine_1.IMMUNITY_DAMAGE_TEXT : "", o.DamageTextAreaId);
             break;
         case 1:
-            var s = t.GetComponent(3);
-            DamageUiManager_1.DamageUiManager.ApplyDamage(-r, 0, s.ActorLocation, t, !1, !0, o.DamageTextType, void 0, o.DamageTextAreaId)
+            var s = a.GetComponent(3);
+            DamageUiManager_1.DamageUiManager.ApplyDamage(-r, 0, s.ActorLocation, a, !1, !0, o.DamageTextType, void 0, o.DamageTextAreaId)
     }
-}, DamageUiController.G2t = (e, t, a) => {
-    a && (e = (a = EntitySystem_1.EntitySystem.Get(e)).GetComponent(3), DamageUiManager_1.DamageUiManager.ApplyDamage(-1, 0, e.ActorLocation, a, !1, !0, Number(t.Parameters[0]), t.Parameters[1], Number(t.Parameters[2] ?? 0)))
+}, DamageUiController.G2t = (e, a, t) => {
+    t && (e = (t = EntitySystem_1.EntitySystem.Get(e)).GetComponent(3), DamageUiManager_1.DamageUiManager.ApplyDamage(-1, 0, e.ActorLocation, t, !1, !0, Number(a.Parameters[0]), a.Parameters[1], Number(a.Parameters[2] ?? 0)))
 }, DamageUiController.XBo = () => {
     DamageUiManager_1.DamageUiManager.OnEditorPlatformChanged()
 }, DamageUiController.iJe = () => {
     var e = UiLayer_1.UiLayer.GetBattleViewUnit(0),
-        t = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(16);
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "设置伤害数字可见性", ["visible", t]), e.SetUIActive(t)
+        a = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(16);
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "设置伤害数字可见性", ["visible", a]), e.SetUIActive(a)
 };
 //# sourceMappingURL=DamageUiController.js.map

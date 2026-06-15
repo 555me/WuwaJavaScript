@@ -30,19 +30,19 @@ const UE = require("ue"),
     BROADCAST_TIME = 5e3;
 class MultiMotorMainView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.m_i = void 0, this.IT1 = new Map, this.Ps0 = new Set, this.LerpCurve = void 0, this.DefaultOffsetY = 0, this.GridItemHeight = 0, this.Jjs = void 0, this.JTf = 0, this.VYp = void 0, this.HYp = void 0, this.Pjp = () => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorParkour", 5, "ShowAfterMatchStart", ["StartFlowTime", ModelManager_1.ModelManager.MultiMotorModel.StartFlowTime]), this.GetItem(9).SetUIActive(!0), this.GetItem(8).SetUIActive(!0), this.ShowBroadcast(1), this.JTf = ModelManager_1.ModelManager.MultiMotorModel.StartFlowTime
-        }, this.Ajp = t => {
-            t = ModelManager_1.ModelManager.MultiMotorModel.GetLevelRankBattleMap()?.get(t) ?? 0;
-            this.ShowBroadcast(MultiMotorDefine_1.multiMotorRankToBroadcastGroup[t] ?? 3)
-        }, this.kjp = (t, i) => {
-            t === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (t = ConfigManager_1.ConfigManager.MultiMotorConfig.GetMotorBuffById(i)) && t.BroadcastGroup && this.ShowBroadcast(t.BroadcastGroup)
-        }, this.Ujp = () => {
-            this.Djp()
-        }, this.jYp = () => {
-            this.HYp = void 0, this.VYp.PlayLevelSequenceByName("Close")
-        }, this.$Yp = t => {
-            "Close" === t && this.GetItem(5).SetUIActive(!1)
+        super(...arguments), this.m_i = void 0, this.IT1 = new Map, this.qO0 = new Set, this.LerpCurve = void 0, this.DefaultOffsetY = 0, this.GridItemHeight = 0, this.Jjs = void 0, this.JTf = 0, this.r_0 = void 0, this.o_0 = void 0, this.si0 = () => {
+            this.GetItem(9).SetUIActive(!0), this.GetItem(8).SetUIActive(!0), this.ShowBroadcast(1), this.JTf = TimeUtil_1.TimeUtil.GetServerTimeStamp()
+        }, this.ai0 = e => {
+            e = ModelManager_1.ModelManager.MultiMotorModel.GetLevelRankBattleMap()?.get(e) ?? 0;
+            this.ShowBroadcast(MultiMotorDefine_1.multiMotorRankToBroadcastGroup[e] ?? 3)
+        }, this.ci0 = (e, t) => {
+            e === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (e = ConfigManager_1.ConfigManager.MultiMotorConfig.GetMotorBuffById(t)) && e.BroadcastGroup && this.ShowBroadcast(e.BroadcastGroup)
+        }, this.hi0 = () => {
+            this.li0()
+        }, this.n_0 = () => {
+            this.o_0 = void 0, this.r_0.PlayLevelSequenceByName("Close")
+        }, this.s_0 = e => {
+            "Close" === e && this.GetItem(5).SetUIActive(!1)
         }
     }
     OnRegisterComponent() {
@@ -60,104 +60,100 @@ class MultiMotorMainView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMotorRankInfoRefresh, this.Ujp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMotorStart, this.Pjp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMotorPassLine, this.Ajp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMotorBuffRefresh, this.kjp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMotorRankInfoRefresh, this.hi0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMotorStart, this.si0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMotorPassLine, this.ai0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMotorBuffRefresh, this.ci0)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMotorRankInfoRefresh, this.Ujp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMotorStart, this.Pjp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMotorPassLine, this.Ajp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMotorBuffRefresh, this.kjp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMotorRankInfoRefresh, this.hi0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMotorStart, this.si0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMotorPassLine, this.ai0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMotorBuffRefresh, this.ci0)
     }
     async OnBeforeStartAsync() {
         this.m_i = this.OpenParam;
-        var t = [];
-        t.push(this.D4m()), t.push(this.dAn()), this.Jjs = new MultiMotorParkourMapItem_1.MultiMotorParkourMapItem(this.m_i), t.push(this.Jjs.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), await Promise.all(t), this.VYp = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(5)), this.VYp.BindSequenceCloseEvent(this.$Yp), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(18, [5, 4, 7, 8, 3, 2, 11], !1)
+        var e = [];
+        e.push(this.D4m()), e.push(this.dAn()), this.Jjs = new MultiMotorParkourMapItem_1.MultiMotorParkourMapItem(this.m_i), e.push(this.Jjs.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), await Promise.all(e), this.r_0 = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(5)), this.r_0.BindSequenceCloseEvent(this.s_0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(18, [5, 4, 7, 3, 2, 11], !1)
     }
     OnBeforeDestroy() {
-        this.WYp(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(18, [5, 4, 7, 8, 3, 2, 11], !0)
+        this.a_0(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildrenVisible(18, [5, 4, 7, 3, 2, 11], !0)
     }
     async D4m() {
-        const i = new CustomPromise_1.CustomPromise;
-        var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("RacingBetsRankChangeCurve");
-        ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.CurveFloat, t => {
-            this.LerpCurve = t, i.SetResult(void 0)
-        }, 102, this.MemoryTag), await i.Promise
+        const t = new CustomPromise_1.CustomPromise;
+        var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("RacingBetsRankChangeCurve");
+        ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.CurveFloat, e => {
+            this.LerpCurve = e, t.SetResult(void 0)
+        }, 102, this.MemoryTag), await t.Promise
     }
     async dAn() {
         this.q4m();
-        var i = [],
-            e = (this.DefaultOffsetY = this.GetItem(4).GetAnchorOffsetY(), ModelManager_1.ModelManager.MultiMotorModel.GetLevelRankBattleMap());
-        if (e) {
-            let t = 0;
-            for (var [s] of e) i.push(this.Nn1(s, t++));
-            await Promise.all(i)
+        var t = [],
+            i = (this.DefaultOffsetY = this.GetItem(4).GetAnchorOffsetY(), ModelManager_1.ModelManager.MultiMotorModel.GetLevelRankBattleMap());
+        if (i) {
+            let e = 0;
+            for (var [s] of i) t.push(this.Nn1(s, e++));
+            await Promise.all(t)
         }
     }
     q4m() {
         this.GridItemHeight = this.GetItem(4).Height
     }
-    async Nn1(t, i) {
-        var e = this.RT1().GetOwner(),
+    async Nn1(e, t) {
+        var i = this.RT1().GetOwner(),
             s = new MultiMotorRankItem,
-            e = (await s.CreateThenShowByActorAsync(e), this.DefaultOffsetY - i * (this.GridItemHeight + ITEM_HEIGHT_INTERVAL));
-        s.InitPlayerId(t, this.LerpCurve, e), s.RefreshRankNumber(0), this.IT1.set(t, s)
+            i = (await s.CreateThenShowByActorAsync(i), this.DefaultOffsetY - t * (this.GridItemHeight + ITEM_HEIGHT_INTERVAL));
+        s.InitPlayerId(e, this.LerpCurve, i), s.RefreshRankNumber(0), this.IT1.set(e, s)
     }
     RT1() {
-        var t = this.GetItem(4);
-        return LguiUtil_1.LguiUtil.CopyItem(t, this.GetItem(3))
+        var e = this.GetItem(4);
+        return LguiUtil_1.LguiUtil.CopyItem(e, this.GetItem(3))
     }
     OnStart() {
-        this.GetItem(5).SetUIActive(!1), this.GetItem(4).SetUIActive(!1), this.xjp(), ModelManager_1.ModelManager.MoonTogetherModel.IsInMoonTogether = !0
+        this.GetItem(5).SetUIActive(!1), this.GetItem(4).SetUIActive(!1), this._i0(), ActivityControllerHolder_1.ActivityControllerHolder.MultiMotorController?.OnMultiMotorMainViewOpened()
     }
-    OnBeforeShow() {
-        ActivityControllerHolder_1.ActivityControllerHolder.MultiMotorController?.OnMultiMotorMainViewOpened()
+    _i0() {
+        this.GetItem(9).SetUIActive(!1), this.GetItem(8).SetUIActive(!1)
     }
-    xjp() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorParkour", 5, "ShowBeforeMatchStart"), this.GetItem(9).SetUIActive(!1), this.GetItem(8).SetUIActive(!1)
-    }
-    Djp() {
-        var t = ModelManager_1.ModelManager.MultiMotorModel.GetLevelRankBattleMap();
-        if (t)
-            for (const [s, h] of t) {
-                var i, e = this.IT1.get(s);
-                e || this.Ps0.has(s) ? (e?.RefreshRankNumber(h), i = this.DefaultOffsetY - (h - 1) * (this.GridItemHeight + ITEM_HEIGHT_INTERVAL), e?.RefreshOffsetY(i)) : (this.Ps0.add(s), e = this.IT1.size + this.Ps0.size - 1, this.Nn1(s, e).then(() => {
-                    this.Ps0.delete(s);
-                    var t, i = this.IT1.get(s);
-                    i && (i.RefreshRankNumber(h), t = this.DefaultOffsetY - (h - 1) * (this.GridItemHeight + ITEM_HEIGHT_INTERVAL), i.RefreshOffsetY(t))
+    li0() {
+        var e = ModelManager_1.ModelManager.MultiMotorModel.GetLevelRankBattleMap();
+        if (e)
+            for (const [s, r] of e) {
+                var t, i = this.IT1.get(s);
+                i || this.qO0.has(s) ? (i?.RefreshRankNumber(r), t = this.DefaultOffsetY - (r - 1) * (this.GridItemHeight + ITEM_HEIGHT_INTERVAL), i?.RefreshOffsetY(t)) : (this.qO0.add(s), i = this.IT1.size + this.qO0.size - 1, this.Nn1(s, i).then(() => {
+                    this.qO0.delete(s);
+                    var e, t = this.IT1.get(s);
+                    t && (t.RefreshRankNumber(r), e = this.DefaultOffsetY - (r - 1) * (this.GridItemHeight + ITEM_HEIGHT_INTERVAL), t.RefreshOffsetY(e))
                 }))
             }
     }
-    OnTick(t) {
-        this.Jjs.UpdatePlayerPosition(), this.sSt();
-        for (var [, i] of this.IT1) i.TickAccelerateCountdown(t)
+    OnTick(e) {
+        this.Jjs.UpdatePlayerPosition(), this.sSt()
     }
-    ShowBroadcast(t) {
-        var t = ConfigManager_1.ConfigManager.MultiMotorConfig.GetMotorBroadcastByGroup(t);
-        !t || t.length <= 0 || (t = t[Math.floor(MathUtils_1.MathUtils.GetRandomRange(0, t.length - 1))], LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), t.Speaker), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), t.Content), this.GetItem(5)?.SetUIActive(!0), this.VYp.PlayLevelSequenceByName("Start"), this.WYp(), this.HYp = TimerSystem_1.TimerSystem.Delay(this.jYp, BROADCAST_TIME))
+    ShowBroadcast(e) {
+        var e = ConfigManager_1.ConfigManager.MultiMotorConfig.GetMotorBroadcastByGroup(e);
+        !e || e.length <= 0 || (e = e[Math.floor(MathUtils_1.MathUtils.GetRandomRange(0, e.length - 1))], LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.Speaker), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e.Content), this.GetItem(5)?.SetUIActive(!0), this.r_0.PlayLevelSequenceByName("Start"), this.a_0(), this.o_0 = TimerSystem_1.TimerSystem.Delay(this.n_0, BROADCAST_TIME))
     }
-    WYp() {
-        this.HYp && (TimerSystem_1.TimerSystem.Remove(this.HYp), this.HYp = void 0)
+    a_0() {
+        this.o_0 && (TimerSystem_1.TimerSystem.Remove(this.o_0), this.o_0 = void 0)
     }
     sSt() {
-        var t, i, e;
-        0 !== this.JTf && (e = (TimeUtil_1.TimeUtil.GetServerTimeStamp() - this.JTf) * TimeUtil_1.TimeUtil.Millisecond, 0 !== Time_1.Time.FlowTimeDilation) && (t = ((t = Math.floor(e % TimeUtil_1.TimeUtil.Hour / TimeUtil_1.TimeUtil.Minute)) < 10 ? "0" : "") + t, i = ((i = Math.floor(e % TimeUtil_1.TimeUtil.Minute)) < 10 ? "0" : "") + i, e = ((e = Math.floor(100 * (e - Math.floor(e)))) < 10 ? "0" : "") + e, this.GetText(2)?.SetText(t + `:${i}:` + e))
+        var e, t, i;
+        0 !== this.JTf && (i = (TimeUtil_1.TimeUtil.GetServerTimeStamp() - this.JTf) * TimeUtil_1.TimeUtil.Millisecond, 0 !== Time_1.Time.FlowTimeDilation) && (e = ((e = Math.floor(i % TimeUtil_1.TimeUtil.Hour / TimeUtil_1.TimeUtil.Minute)) < 10 ? "0" : "") + e, t = ((t = Math.floor(i % TimeUtil_1.TimeUtil.Minute)) < 10 ? "0" : "") + t, i = ((i = Math.floor(100 * (i - Math.floor(i)))) < 10 ? "0" : "") + i, this.GetText(2)?.SetText(e + `:${t}:` + i))
     }
 }
 exports.MultiMotorMainView = MultiMotorMainView;
 class MultiMotorRankItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.PlayerId = 0, this.Bjp = 0, this.OffsetTween = void 0, this.LerpCurve = void 0, this.KYp = void 0, this.QYp = void 0, this.XYp = void 0, this.YYp = void 0, this.zYp = void 0, this.k_0 = 0, this.q_0 = 0, this.G_0 = 0, this.O_0 = 0, this.kjp = (t, i) => {
-            if (t === this.PlayerId) {
-                var e = ConfigManager_1.ConfigManager.MultiMotorConfig.GetMotorBuffById(i);
-                if (e) switch (e.EffectType) {
+        super(...arguments), this.PlayerId = 0, this.ui0 = 0, this.OffsetTween = void 0, this.LerpCurve = void 0, this.h_0 = void 0, this.l_0 = void 0, this.__0 = void 0, this.u_0 = void 0, this.c_0 = void 0, this.ci0 = (e, t) => {
+            if (e === this.PlayerId) {
+                var i = ConfigManager_1.ConfigManager.MultiMotorConfig.GetMotorBuffById(t);
+                if (i) switch (i.EffectType) {
                     case 1:
-                        this.ShowLeaderState(e.EffectTime);
+                        this.ShowLeaderState(i.EffectTime);
                         break;
                     case 2:
-                        this.ShowAccelerateState(e.EffectTime)
+                        this.ShowAccelerateState(i.EffectTime)
                 }
             }
-        }, this.Ajp = t => {
-            t === this.PlayerId && this.ShowFinishState()
-        }, this.M4m = t => {
-            this.GetOriginalItem().SetAnchorOffsetY(t)
+        }, this.ai0 = e => {
+            e === this.PlayerId && this.ShowFinishState()
+        }, this.M4m = e => {
+            this.GetOriginalItem().SetAnchorOffsetY(e)
         }
     }
     OnRegisterComponent() {
@@ -181,99 +177,87 @@ class MultiMotorRankItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.OffsetTween = new LguiIntTween_1.LguiIntTween, this.OffsetTween.BindUpdateTween(this.M4m);
-        var t = this.GetSprite(8);
-        this.k_0 = t.GetAnchorOffsetX(), this.KYp = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(9)), this.QYp = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(6)), this.XYp = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(7)), this.GetItem(6).SetUIActive(!1), this.GetItem(7).SetUIActive(!1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMotorBuffRefresh, this.kjp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMotorPassLine, this.Ajp), this.QYp.BindSequenceCloseEvent(t => {
-            "LeadClose" === t && this.GetItem(6).SetUIActive(!1)
-        }), this.XYp.BindSequenceCloseEvent(t => {
-            "GetClose" === t && this.GetItem(7).SetUIActive(!1)
+        this.OffsetTween = new LguiIntTween_1.LguiIntTween, this.OffsetTween.BindUpdateTween(this.M4m), this.h_0 = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(9)), this.l_0 = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(6)), this.__0 = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(7)), this.GetItem(6).SetUIActive(!1), this.GetItem(7).SetUIActive(!1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMotorBuffRefresh, this.ci0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMotorPassLine, this.ai0), this.l_0.BindSequenceCloseEvent(e => {
+            "LeadClose" === e && this.GetItem(6).SetUIActive(!1)
+        }), this.__0.BindSequenceCloseEvent(e => {
+            "GetClose" === e && this.GetItem(7).SetUIActive(!1)
         })
     }
     OnDestroy() {
-        this.OffsetTween.Destroy(), this.YYp && (TimerSystem_1.TimerSystem.Remove(this.YYp), this.YYp = void 0), this.zYp && (TimerSystem_1.TimerSystem.Remove(this.zYp), this.zYp = void 0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMotorBuffRefresh, this.kjp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMotorPassLine, this.Ajp)
+        this.OffsetTween.Destroy(), this.u_0 && (TimerSystem_1.TimerSystem.Remove(this.u_0), this.u_0 = void 0), this.c_0 && (TimerSystem_1.TimerSystem.Remove(this.c_0), this.c_0 = void 0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMotorBuffRefresh, this.ci0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMotorPassLine, this.ai0)
     }
-    RefreshRankNumber(t) {
-        this.Bjp = t, this.Bjp ? this.Djp() : this.GetSprite(3).SetUIActive(!1)
+    RefreshRankNumber(e) {
+        this.ui0 = e, this.ui0 ? this.li0() : this.GetSprite(3).SetUIActive(!1)
     }
-    InitPlayerId(t, i, e) {
-        this.PlayerId = t, this.LerpCurve = i, this.GetOriginalItem().SetAnchorOffsetY(e), this.qjp()
+    InitPlayerId(e, t, i) {
+        this.PlayerId = e, this.LerpCurve = t, this.GetOriginalItem().SetAnchorOffsetY(i), this.di0()
     }
-    ShowLeaderState(t) {
-        this.YYp && (TimerSystem_1.TimerSystem.Remove(this.YYp), this.YYp = void 0), this.GetItem(6)?.SetUIActive(!0), this.QYp.PlayLevelSequenceByName("Lead"), this.YYp = TimerSystem_1.TimerSystem.Delay(() => {
-            this.YYp = void 0, this.QYp.PlayLevelSequenceByName("LeadClose")
-        }, 1e3 * t)
+    ShowLeaderState(e) {
+        this.u_0 && (TimerSystem_1.TimerSystem.Remove(this.u_0), this.u_0 = void 0), this.GetItem(6)?.SetUIActive(!0), this.l_0.PlayLevelSequenceByName("Lead"), this.u_0 = TimerSystem_1.TimerSystem.Delay(() => {
+            this.u_0 = void 0, this.l_0.PlayLevelSequenceByName("LeadClose")
+        }, 1e3 * e)
     }
-    ShowAccelerateState(t) {
-        this.zYp && (TimerSystem_1.TimerSystem.Remove(this.zYp), this.zYp = void 0), this.GetItem(7)?.SetUIActive(!0), this.XYp.PlayLevelSequenceByName("Get");
-        var i = this.GetSprite(8);
-        i.SetAnchorOffsetX(this.k_0), this.q_0 = this.k_0 - i.Width, this.G_0 = 0, this.O_0 = 1e3 * t, this.zYp = TimerSystem_1.TimerSystem.Delay(() => {
-            this.zYp = void 0, this.XYp.PlayLevelSequenceByName("GetClose")
-        }, 1e3 * t)
-    }
-    TickAccelerateCountdown(t) {
-        this.O_0 <= 0 || (this.G_0 = Math.min(this.G_0 + t, this.O_0), t = this.G_0 / this.O_0, t = this.k_0 + t * (this.q_0 - this.k_0), this.GetSprite(8)?.SetAnchorOffsetX(t), this.G_0 >= this.O_0 && (this.O_0 = 0))
+    ShowAccelerateState(e) {
+        this.c_0 && (TimerSystem_1.TimerSystem.Remove(this.c_0), this.c_0 = void 0), this.GetItem(7)?.SetUIActive(!0), this.__0.PlayLevelSequenceByName("Get"), this.c_0 = TimerSystem_1.TimerSystem.Delay(() => {
+            this.c_0 = void 0, this.__0.PlayLevelSequenceByName("GetClose")
+        }, 1e3 * e)
     }
     ShowFinishState() {
-        this.GetItem(9).SetUIActive(!0), this.GetItem(10).SetUIActive(!0), this.GetItem(11).SetUIActive(!0), this.GetItem(12).SetUIActive(!0), this.GetItem(14).SetUIActive(!1), this.KYp.PlayLevelSequenceByName("Up");
-        var t = this.GetUiNiagara(15);
-        t && this.Bjp && (t.ColorParameter.Get("Color").Constant = new UE.LinearColor(UE.Color.FromHex(MultiMotorDefine_1.multiMotorFinishNiagaraColor[this.Bjp])), t.ColorParameter.Get("Line_Color").Constant = new UE.LinearColor(UE.Color.FromHex(MultiMotorDefine_1.multiMotorFinishNiagaraLineColor[this.Bjp]))), this.Hjp()
+        this.GetItem(9).SetUIActive(!0), this.GetItem(10).SetUIActive(!0), this.GetItem(11).SetUIActive(!0), this.GetItem(12).SetUIActive(!0), this.GetItem(14).SetUIActive(!1), this.h_0.PlayLevelSequenceByName("Up");
+        var e = this.GetUiNiagara(15);
+        e && this.ui0 && (e.ColorParameter.Get("Color").Constant = new UE.LinearColor(UE.Color.FromHex(MultiMotorDefine_1.multiMotorFinishNiagaraColor[this.ui0])), e.ColorParameter.Get("Line_Color").Constant = new UE.LinearColor(UE.Color.FromHex(MultiMotorDefine_1.multiMotorFinishNiagaraLineColor[this.ui0])))
     }
-    get Gjp() {
+    get mi0() {
         return ModelManager_1.ModelManager.PlayerInfoModel.GetId() === this.PlayerId
     }
-    qjp() {
-        var t = ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamListById(this.PlayerId);
-        if (t) {
-            this.GetText(0).SetText(t.Name);
-            var e = ModelManager_1.ModelManager.SceneTeamModel.GetTeamPlayerData(this.PlayerId)?.GetGroup(1)?.GetCurrentRole()?.RoleId ?? ModelManager_1.ModelManager.OnlineModel.GetWorldTeamPlayerFightInfo(this.PlayerId)?.CurRoleId ?? 0;
-            let i = void 0;
-            if (e) {
-                let t = 0;
-                t = this.Gjp ? ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinIdByRoleId(e) : ModelManager_1.ModelManager.OnlineModel.GetWorldTeamPlayerFightInfo(this.PlayerId)?.GetRoleInfoByConfigId(e)?.RoleSkinId ?? 0, i = (i = t ? ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(t)?.RoleHeadIconBig ?? void 0 : i) || (ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e)?.RoleHeadIconBig ?? void 0)
+    di0() {
+        var e = ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamListById(this.PlayerId);
+        if (e) {
+            this.GetText(0).SetText(e.Name);
+            var i = ModelManager_1.ModelManager.SceneTeamModel.GetTeamPlayerData(this.PlayerId)?.GetGroup(1)?.GetCurrentRole()?.RoleId ?? ModelManager_1.ModelManager.OnlineModel.GetWorldTeamPlayerFightInfo(this.PlayerId)?.CurRoleId ?? 0;
+            let t = void 0;
+            if (i) {
+                let e = 0;
+                e = this.mi0 ? ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinIdByRoleId(i) : ModelManager_1.ModelManager.OnlineModel.GetWorldTeamPlayerFightInfo(this.PlayerId)?.GetRoleInfoByConfigId(i)?.RoleSkinId ?? 0, t = (t = e ? ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e)?.RoleHeadIconBig ?? void 0 : t) || (ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i)?.RoleHeadIconBig ?? void 0)
             }
-            i && this.SetTextureByPath(i, this.GetTexture(1)), this.Ojp(t.PlayerNumber), this.Fjp(), this.Njp(t.PingState)
-        } else Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorParkour", 5, "联机摩托跑酷，属性排行Item初始化失败,有可能是玩家已退出玩法", ["PlayerId", this.PlayerId], ["RankNumber", this.Bjp]), this.I_0()
+            t && this.SetTextureByPath(t, this.GetTexture(1)), this.gi0(e.PlayerNumber), this.fi0(), this.Ci0(e.PingState)
+        } else Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 5, "联机摩托跑酷，属性排行Item初始化失败", ["PlayerId", this.PlayerId], ["RankNumber", this.ui0])
     }
-    I_0() {
-        var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_RankRoleHeadEmpty");
-        this.SetTextureByPath(t, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "PrefabTextItem_2689870187_Text"), this.GetSprite(2).SetUIActive(!1), this.GetItem(13).SetUIActive(!1), this.GetItem(14).SetUIActive(!1), this.GetSprite(4).SetUIActive(!1)
+    gi0(e) {
+        let t = void 0;
+        t = this.mi0 ? EditFormationDefine_1.SELF_ONLINE_INDEX : EditFormationDefine_1.OTHER_ONLINE_INDEX;
+        e = StringUtils_1.StringUtils.Format(t, e.toString()), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);
+        this.SetSpriteByPath(e, this.GetSprite(2), !1)
     }
-    Ojp(t) {
-        let i = void 0;
-        i = this.Gjp ? EditFormationDefine_1.SELF_ONLINE_INDEX : EditFormationDefine_1.OTHER_ONLINE_INDEX;
-        t = StringUtils_1.StringUtils.Format(i, t.toString()), t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t);
-        this.SetSpriteByPath(t, this.GetSprite(2), !1)
+    fi0() {
+        this.GetItem(13).SetUIActive(this.mi0), this.GetItem(14).SetUIActive(this.mi0)
     }
-    Fjp() {
-        var t = this.Gjp;
-        this.GetItem(13).SetUIActive(t), this.GetItem(14).SetUIActive(t), t && this.GetText(0).SetColor(UE.Color.FromHex(MultiMotorDefine_1.MULTIMOTOR_SELF_NAME_COLOR))
-    }
-    Njp(t) {
-        let i = void 0;
-        switch (t) {
+    Ci0(e) {
+        let t = void 0;
+        switch (e) {
             case Protocol_1.Aki.Protocol.r7s.Proto_UNKNOWN:
-                i = "SP_SignalUnknown";
+                t = "SP_SignalUnknown";
                 break;
             case Protocol_1.Aki.Protocol.r7s.Proto_POOR:
-                i = "SP_SignalPoor"
+                t = "SP_SignalPoor"
         }
-        var e, t = this.GetSprite(4);
-        i ? (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i), this.SetSpriteByPath(e, t, !1), t.SetUIActive(!0)) : t.SetUIActive(!1)
+        var i, e = this.GetSprite(4);
+        t ? (i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t), this.SetSpriteByPath(i, e, !1), e.SetUIActive(!0)) : e.SetUIActive(!1)
     }
-    Djp() {
-        this.Vjp()
+    li0() {
+        this.pi0(), this.vi0()
     }
-    Vjp() {
+    pi0() {
         this.GetSprite(3).SetUIActive(!0);
-        var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(MultiMotorDefine_1.multiMotorBattleRankSprite[this.Bjp]);
-        this.SetSpriteByPath(t, this.GetSprite(3), !1)
+        var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(MultiMotorDefine_1.multiMotorBattleRankSprite[this.ui0]);
+        this.SetSpriteByPath(e, this.GetSprite(3), !1)
     }
-    Hjp() {
-        this.Bjp && (this.GetItem(10).SetColor(UE.Color.FromHex(MultiMotorDefine_1.multiMotorFinishItem1RankColor[this.Bjp])), this.GetItem(11).SetColor(UE.Color.FromHex(MultiMotorDefine_1.multiMotorFinishItem2RankColor[this.Bjp])), this.GetItem(12).SetColor(UE.Color.FromHex(MultiMotorDefine_1.multiMotorFinishItem3RankColor[this.Bjp])), this.GetText(0).SetColor(UE.Color.FromHex(MultiMotorDefine_1.multiMotorNameRankColor[this.Bjp])))
+    vi0() {
+        this.ui0 && (this.GetItem(10).SetColor(UE.Color.FromHex(MultiMotorDefine_1.multiMotorFinishItem1RankColor[this.ui0])), this.GetItem(11).SetColor(UE.Color.FromHex(MultiMotorDefine_1.multiMotorFinishItem2RankColor[this.ui0])), this.GetItem(12).SetColor(UE.Color.FromHex(MultiMotorDefine_1.multiMotorFinishItem3RankColor[this.ui0])), this.mi0 ? this.GetText(0).SetColor(UE.Color.FromHex(MultiMotorDefine_1.MULTIMOTOR_SELF_NAME_COLOR)) : this.GetText(0).SetColor(UE.Color.FromHex(MultiMotorDefine_1.multiMotorNameRankColor[this.ui0])))
     }
-    RefreshOffsetY(t) {
-        var i = this.GetOriginalItem().GetAnchorOffsetY();
-        this.OffsetTween.PlayTween(i, t, TWEEN_DURATION)
+    RefreshOffsetY(e) {
+        var t = this.GetOriginalItem().GetAnchorOffsetY();
+        this.OffsetTween.PlayTween(t, e, TWEEN_DURATION)
     }
 }
 //# sourceMappingURL=MultiMotorMainView.js.map

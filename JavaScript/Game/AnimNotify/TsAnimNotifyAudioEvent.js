@@ -38,7 +38,7 @@ class TsAnimNotifyAudioEvent extends TsAnimNotifyBase_1.default {
         var o, r = t.GetOwner();
         if (r?.IsValid()) {
             if (r instanceof TsBaseCharacter_1.default)
-                if ((r.GetEntityNoBlueprint()?.GetComponent(220))?.HasTag(1654452863)) return;
+                if ((r.GetEntityNoBlueprint()?.GetComponent(221))?.HasTag(1654452863)) return;
             if (!GlobalData_1.GlobalData.GameInstance) return (o = AudioSystem_1.AudioSystem.GetAkComponent(r, {
                 SocketName: this.SocketName
             }))?.IsValid() ? void AudioSystem_1.AudioSystem.PostEvent(e, o) : void 0;

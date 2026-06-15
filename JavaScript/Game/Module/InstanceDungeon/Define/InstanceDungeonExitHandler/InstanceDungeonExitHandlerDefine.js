@@ -9,6 +9,7 @@ const AdamSmasherExitHandler_1 = require("./AdamSmasherExitHandler"),
     FightPhotoExitHandler_1 = require("./FightPhotoExitHandler"),
     FlagChallengeExitHandler_1 = require("./FlagChallengeExitHandler"),
     HonamiStoryExitHandler_1 = require("./HonamiStoryExitHandler"),
+    KurotatoExitHandler_1 = require("./KurotatoExitHandler"),
     LordGymExitHanlder_1 = require("./LordGymExitHanlder"),
     LordInInstanceExitHandler_1 = require("./LordInInstanceExitHandler"),
     MapRogueExitHandler_1 = require("./MapRogueExitHandler"),
@@ -41,6 +42,7 @@ exports.dungeonExitHandlerMap = new Map([
     [53, new RhythmShipExitHandler_1.RhythmShipExitHandler],
     [52, new FlagChallengeExitHandler_1.FlagChallengeExitHandler],
     [55, new BossPilingExithandler_1.BossPilingExitHandler],
-    [56, new AdamSmasherExitHandler_1.AdamSmasherExitHandler]
+    [56, new AdamSmasherExitHandler_1.AdamSmasherExitHandler],
+    [51, new KurotatoExitHandler_1.KurotatoExitHandler]
 ]);
 //# sourceMappingURL=InstanceDungeonExitHandlerDefine.js.map

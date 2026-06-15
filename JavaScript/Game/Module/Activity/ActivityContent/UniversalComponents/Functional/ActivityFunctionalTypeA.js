@@ -8,6 +8,7 @@ const UE = require("ue"),
     EventDefine_1 = require("../../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../../Common/Event/EventSystem"),
     LevelGeneralCommons_1 = require("../../../../../LevelGamePlay/LevelGeneralCommons"),
+    ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase"),
@@ -112,11 +113,15 @@ class ActivityFunctionalTypeA extends UiPanelBase_1.UiPanelBase {
             ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityConditionView(e)
         }
     }
-    SetPerformanceSubPackageLock(e, i) {
+    SetPerformanceSubPackageLock(n, s) {
         this.SetPanelConditionVisible(!0), this.SetActivatePanelConditionVisible(!1), this.SetLockConditionButtonVisible(!0), this.PanelLock.ButtonCallBack = () => {
-            for (const t of i)
-                if (ControllerHolder_1.ControllerHolder.ResourceManagerController.IsNeedReOpenMap(t)) return void ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenBlockNeedReLoginConfirm();
-            ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenSubPackageDownLoadConfirm(e, i)
+            for (const e of s) {
+                var t = ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(e);
+                if (t)
+                    for (const i of t.Area)
+                        if (ControllerHolder_1.ControllerHolder.ResourceManagerController.IsNeedReOpenMap(i)) return void ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenBlockNeedReLoginConfirm()
+            }
+            ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenSubPackageDownLoadConfirmBySubPackageIds(n, s)
         }
     }
     GetFunctionButtonItem() {

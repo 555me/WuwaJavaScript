@@ -63,21 +63,21 @@ let CharacterAttributeComponent = class CharacterAttributeComponent extends Base
             }
     }
     static AttributeChangedNotify(t, e) {
-        var r = t?.GetComponent(185);
+        var r = t?.GetComponent(186);
         if (t && r) {
             for (const i of e.GSs) CharacterAttributeTypes_1.stateAttributeIds.has(i.tSs) && (i.y6n = i.eSs), i.tSs && r.SyncValueFromServer(i.tSs, i.eSs, i.y6n);
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnServerAttributeChange, t.Id, e)
         }
     }
     static RecoverPropChangedNotify(t, e) {
-        var r = t?.GetComponent(185);
+        var r = t?.GetComponent(186);
         if (r) {
             var i = Time_1.Time.ServerCombatStopTime - Number(MathUtils_1.MathUtils.LongToBigInt(e.S6n));
             for (const s of e.GSs) r.SyncRecoverPropFromServer(s.E6n, s.y6n, s.I6n, s.L6n, Number(i))
         }
     }
     OnInit() {
-        return super.OnInit(), this.BuffComponent = this.Entity.CheckGetComponent(187), !0
+        return super.OnInit(), this.BuffComponent = this.Entity.CheckGetComponent(188), !0
     }
     OnStart() {
         this.Koa();
@@ -101,8 +101,8 @@ let CharacterAttributeComponent = class CharacterAttributeComponent extends Base
         this.InitializeGASAttributes && this.Gbr?.InternalApplyModToAttribute(t, e, r)
     }
     DispatchCurrentValueEventImplement(t, e, r) {
-        super.DispatchCurrentValueEventImplement(t, e, r), SceneTeamController_1.SceneTeamController.EmitAbilityEvent(this.Entity, 5, t, t, this.Entity, e, r)
+        super.DispatchCurrentValueEventImplement(t, e, r), SceneTeamController_1.SceneTeamController.EmitAbilityEvent(this.Entity, 6, t, t, this.Entity, e, r)
     }
 };
-__decorate([CombatMessage_1.CombatNet.Listen("OFn", !0)], CharacterAttributeComponent, "AttributeChangedNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("v3n", !0)], CharacterAttributeComponent, "RecoverPropChangedNotify", null), CharacterAttributeComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(186)], CharacterAttributeComponent), exports.CharacterAttributeComponent = CharacterAttributeComponent;
+__decorate([CombatMessage_1.CombatNet.Listen("OFn", !0)], CharacterAttributeComponent, "AttributeChangedNotify", null), __decorate([CombatMessage_1.CombatNet.Listen("v3n", !0)], CharacterAttributeComponent, "RecoverPropChangedNotify", null), CharacterAttributeComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(187)], CharacterAttributeComponent), exports.CharacterAttributeComponent = CharacterAttributeComponent;
 //# sourceMappingURL=CharacterAttributeComponent.js.map

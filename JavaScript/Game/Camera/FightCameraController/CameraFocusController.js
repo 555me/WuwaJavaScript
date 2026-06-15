@@ -12,7 +12,6 @@ const Info_1 = require("../../../Core/Common/Info"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../Common/Event/EventSystem"),
     Global_1 = require("../../Global"),
-    ModelManager_1 = require("../../Manager/ModelManager"),
     GravityUtils_1 = require("../../Utils/GravityUtils"),
     CameraUtility_1 = require("../CameraUtility"),
     CameraControllerBase_1 = require("./CameraControllerBase"),
@@ -56,7 +55,7 @@ class CameraFocusController extends CameraControllerBase_1.CameraControllerBase 
     }
     rza(t) {
         var i, s, h, a, e;
-        this.FQd() && this.Camera.IsTargetLocationValid && (this.Camera.IsModifiedArmRotationPitch && this.Camera.IsModifiedArmRotationYaw || ([i, s] = this.Camera.CharacterEntityHandle.Entity.GetComponent(69).GetCameraInput(), a = !(h = this.Camera.ContainsAnyTag([-1150819426, 1260125908])) && ModelManager_1.ModelManager.CameraModel.IsSoftLockEnable() && !this.ShouldSoftUnlock() && !this.CanMoveCameraInSoftLock(), e = this.Camera.PlayerLocation, this.Camera.TargetLocation.Subtraction(e, this.xzi), this.Mtl(t, h || this.Camera.IsSpecificLockTarget, a, i), this.Stl(t, h || this.Camera.IsSpecificLockTarget, a, s)))
+        this.FQd() && this.Camera.IsTargetLocationValid && (this.Camera.IsModifiedArmRotationPitch && this.Camera.IsModifiedArmRotationYaw || ([i, s] = this.Camera.CharacterEntityHandle.Entity.GetComponent(69).GetCameraInput(), a = !(h = this.Camera.ContainsAnyTag([-1150819426, 1260125908])) && this.CameraModel.IsSoftLockEnable() && !this.ShouldSoftUnlock() && !this.CanMoveCameraInSoftLock(), e = this.Camera.PlayerLocation, this.Camera.TargetLocation.Subtraction(e, this.xzi), this.Mtl(t, h || this.Camera.IsSpecificLockTarget, a, i), this.Stl(t, h || this.Camera.IsSpecificLockTarget, a, s)))
     }
     Mtl(t, _, i, l) {
         if (!this.Camera.IsModifiedArmRotationYaw) {
@@ -68,30 +67,30 @@ class CameraFocusController extends CameraControllerBase_1.CameraControllerBase 
                 n = (this.Ele.Yaw = Math.atan2(this.xzi.Y, this.xzi.X) * MathUtils_1.MathUtils.RadToDeg, MathUtils_1.MathUtils.WrapAngle(this.Camera.CameraRotation.Yaw - this.Ele.Yaw)),
                 r = 0 <= n ? 1 : -1;
             this.xzi.Rotation(this.Gue);
-            var M = GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Gue, this.Camera.GravityInverseQuat, this.Gue).Yaw,
+            var v = GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Gue, this.Camera.GravityInverseQuat, this.Gue).Yaw,
                 s = GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.CameraRotation, this.Camera.GravityInverseQuat, this.Gue).Yaw,
-                v = GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.CurrentCamera.ArmRotation, this.Camera.GravityInverseQuat, this.Gue).Yaw;
-            if (this.Camera.IsInNormalGravityMode() || (this.Ele.Yaw = M, n = MathUtils_1.MathUtils.WrapAngle(s - M), r = 0 <= n ? 1 : -1), _) {
+                S = GravityUtils_1.GravityUtils.GetRotatorInGravity(this.Camera.CurrentCamera.ArmRotation, this.Camera.GravityInverseQuat, this.Gue).Yaw;
+            if (this.Camera.IsInNormalGravityMode() || (this.Ele.Yaw = v, n = MathUtils_1.MathUtils.WrapAngle(s - v), r = 0 <= n ? 1 : -1), _) {
                 if (this.YawSignAdaptionOn) {
                     let t = 0;
-                    var M = l,
-                        _ = 0 <= (M *= Info_1.Info.IsInGamepad() ? this.HardLockInputYawSensitivityGamepad : this.HardLockInputYawSensitivity) ? 1 : -1;
+                    var v = l,
+                        _ = 0 <= (v *= Info_1.Info.IsInGamepad() ? this.HardLockInputYawSensitivityGamepad : this.HardLockInputYawSensitivity) ? 1 : -1;
                     0 === this.h_e && (this.h_e = r, this.Iic = Time_1.Time.Now), MathUtils_1.MathUtils.IsNearlyEqual(this.YawSignAdaptionLockDirection, LOCK_DIRECTION_LEFT) ? this.h_e = LOCK_DIRECTION_LEFT : MathUtils_1.MathUtils.IsNearlyEqual(this.YawSignAdaptionLockDirection, LOCK_DIRECTION_RIGHT) ? this.h_e = LOCK_DIRECTION_RIGHT : Time_1.Time.Now > this.Iic + this.YawSignAdaptionCooldown && this.h_e !== r && (this.h_e = r, this.Iic = Time_1.Time.Now);
                     let i = 0,
                         s = 180;
-                    if (MathUtils_1.MathUtils.Square(this.YawSignAdaptionDistanceThreshold) < this.xzi.SizeSquared() && (i = this.RelativeYawHardMin, s = this.RelativeYawHardMax), Math.abs(n) < i) t += this.h_e * i, _ === r && (t += M);
-                    else if (Math.abs(n) > s) t += this.h_e * s, _ !== r && (t += M);
+                    if (MathUtils_1.MathUtils.Square(this.YawSignAdaptionDistanceThreshold) < this.xzi.SizeSquared() && (i = this.RelativeYawHardMin, s = this.RelativeYawHardMax), Math.abs(n) < i) t += this.h_e * i, _ === r && (t += v);
+                    else if (Math.abs(n) > s) t += this.h_e * s, _ !== r && (t += v);
                     else {
-                        const S = n + M;
-                        r * S < 0 && (r === _ && 180 !== s && (l = MathUtils_1.MathUtils.WrapAngle(this.Ele.Yaw + this.h_e * s), M = MathUtils_1.MathUtils.WrapAngle(this.Ele.Yaw + this.h_e * i), o = Math.max(M, l), e = Math.min(M, l), a = !0), r !== _) && 0 !== i && (M = MathUtils_1.MathUtils.WrapAngle(this.Ele.Yaw + this.h_e * s), l = MathUtils_1.MathUtils.WrapAngle(this.Ele.Yaw + this.h_e * i), o = Math.max(l, M), e = Math.min(l, M), a = !0), t += S
+                        const M = n + v;
+                        r * M < 0 && (r === _ && 180 !== s && (l = MathUtils_1.MathUtils.WrapAngle(this.Ele.Yaw + this.h_e * s), v = MathUtils_1.MathUtils.WrapAngle(this.Ele.Yaw + this.h_e * i), o = Math.max(v, l), e = Math.min(v, l), a = !0), r !== _) && 0 !== i && (v = MathUtils_1.MathUtils.WrapAngle(this.Ele.Yaw + this.h_e * s), l = MathUtils_1.MathUtils.WrapAngle(this.Ele.Yaw + this.h_e * i), o = Math.max(l, v), e = Math.min(l, v), a = !0), t += M
                     }
                     t = MathUtils_1.MathUtils.Clamp(t, n - 179, n + 179), this.Ele.Yaw = MathUtils_1.MathUtils.WrapAngle(this.Ele.Yaw + t), h = r * this.CameraOffset
                 }
-            } else i ? (_ = this.Camera.CharacterEntityHandle.Entity.GetComponent(36)) && _?.ShowTarget?.Valid && (Math.abs(n) < this.RelativeYawSoftMin ? this.Ele.Yaw += r * this.RelativeYawSoftMin : Math.abs(n) > this.RelativeYawSoftMax ? this.Ele.Yaw += r * this.RelativeYawSoftMax : this.Ele.Yaw = s) : this.Ele.Yaw = v, h = r * this.CameraOffsetSoft;
-            const S = Math.abs(h - this.AddCameraOffsetY);
-            S > ARM_OFFSET_Y_SPEED * t ? this.AddCameraOffsetY = MathUtils_1.MathUtils.Lerp(this.AddCameraOffsetY, h, ARM_OFFSET_Y_SPEED * t / S) : this.AddCameraOffsetY = h;
-            l = MathUtils_1.MathUtils.Lerp(this.RelativeRotationLagRatioMin, this.RelativeRotationLagRatioMax, this.RelativeRotationLagRatioCurve.GetCurrentValue((this.xzi.Size2D() - this.RelativeRotationLagDistanceRangeMin) / (this.RelativeRotationLagDistanceRangeMax - this.RelativeRotationLagDistanceRangeMin))), M = MathUtils_1.MathUtils.Lerp(this.RelativeRotationLagYawSpeedMin, this.RelativeRotationLagYawSpeedMax, this.RelativeRotationLagYawCurve.GetCurrentValue(Math.abs(n) / this.RelativeRotationLagYawAngleRange));
-            this.Camera.IsInNormalGravityMode() ? this.Camera.DesiredCamera.ArmRotation.Yaw = MathUtils_1.MathUtils.RotatorAxisInterpTo(this.Camera.CurrentCamera.ArmRotation.Yaw, this.Ele.Yaw, t, l * M) : CameraUtility_1.CameraUtility.SetYawInGravity(this.Camera.DesiredCamera.ArmRotation, MathUtils_1.MathUtils.RotatorAxisInterpTo(v, this.Ele.Yaw, t, l * M), this.Camera.DesiredCamera.ArmRotation), a && (this.Camera.DesiredCamera.ArmRotation.Yaw = MathUtils_1.MathUtils.Clamp(this.Camera.DesiredCamera.ArmRotation.Yaw, e, o))
+            } else i ? (_ = this.Camera.CharacterEntityHandle.Entity.GetComponent(36)) && _?.ShowTarget?.Valid && (Math.abs(n) < this.RelativeYawSoftMin ? this.Ele.Yaw += r * this.RelativeYawSoftMin : Math.abs(n) > this.RelativeYawSoftMax ? this.Ele.Yaw += r * this.RelativeYawSoftMax : this.Ele.Yaw = s) : this.Ele.Yaw = S, h = r * this.CameraOffsetSoft;
+            const M = Math.abs(h - this.AddCameraOffsetY);
+            M > ARM_OFFSET_Y_SPEED * t ? this.AddCameraOffsetY = MathUtils_1.MathUtils.Lerp(this.AddCameraOffsetY, h, ARM_OFFSET_Y_SPEED * t / M) : this.AddCameraOffsetY = h;
+            l = MathUtils_1.MathUtils.Lerp(this.RelativeRotationLagRatioMin, this.RelativeRotationLagRatioMax, this.RelativeRotationLagRatioCurve.GetCurrentValue((this.xzi.Size2D() - this.RelativeRotationLagDistanceRangeMin) / (this.RelativeRotationLagDistanceRangeMax - this.RelativeRotationLagDistanceRangeMin))), v = MathUtils_1.MathUtils.Lerp(this.RelativeRotationLagYawSpeedMin, this.RelativeRotationLagYawSpeedMax, this.RelativeRotationLagYawCurve.GetCurrentValue(Math.abs(n) / this.RelativeRotationLagYawAngleRange));
+            this.Camera.IsInNormalGravityMode() ? this.Camera.DesiredCamera.ArmRotation.Yaw = MathUtils_1.MathUtils.RotatorAxisInterpTo(this.Camera.CurrentCamera.ArmRotation.Yaw, this.Ele.Yaw, t, l * v) : CameraUtility_1.CameraUtility.SetYawInGravity(this.Camera.DesiredCamera.ArmRotation, MathUtils_1.MathUtils.RotatorAxisInterpTo(S, this.Ele.Yaw, t, l * v), this.Camera.DesiredCamera.ArmRotation), a && (this.Camera.DesiredCamera.ArmRotation.Yaw = MathUtils_1.MathUtils.Clamp(this.Camera.DesiredCamera.ArmRotation.Yaw, e, o))
         }
     }
     Stl(t, h, a, e) {

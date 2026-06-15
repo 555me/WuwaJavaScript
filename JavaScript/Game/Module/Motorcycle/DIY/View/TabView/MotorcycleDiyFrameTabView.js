@@ -27,12 +27,12 @@ class MotorcycleDiyFrameTabView extends UiTabViewBase_1.UiTabViewBase {
         }, this.$Eg = () => {
             ModelManager_1.ModelManager.MotorcycleDiyModel.CollectRedDotOnViewOpen(1), this.kfo(!1)
         }, this.HEg = (e, i, t) => {
-            var r, o, a, s, n, l, M, h = ModelManager_1.ModelManager.MotorcycleDiyModel.GetFrameState(e);
-            4 === h ? (i.SetToggleState(0), (r = ModelManager_1.ModelManager.MotorcycleDiyModel.GetBanTips(1, e)) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorDIYWarning01", r[0], r[1])) : ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipFrameLockedByPlayer() && 2 === h ? (i.SetToggleState(0), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorDIYWarning02")) : (this.ebl && this.ebl.SetToggleState(0), this.ebl = i, this.ebl.SetToggleState(1), this.UiViewSequence.StopSequenceByKey("Switch"), this.UiViewSequence.PlaySequencePurely("Switch"), r = {
+            var r, o, a, n, s, l, M, _ = ModelManager_1.ModelManager.MotorcycleDiyModel.GetFrameState(e);
+            4 === _ ? (i.SetToggleState(0), (r = ModelManager_1.ModelManager.MotorcycleDiyModel.GetBanTips(1, e)) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorDIYWarning01", r[0], r[1])) : ModelManager_1.ModelManager.MotorcycleDiyModel.IsEquipFrameLockedByPlayer() && 2 === _ ? (i.SetToggleState(0), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorDIYWarning02")) : (this.ebl && this.ebl.SetToggleState(0), this.ebl = i, this.ebl.SetToggleState(1), this.UiViewSequence.StopSequenceByKey("Switch"), this.UiViewSequence.PlaySequencePurely("Switch"), r = {
                 FrameId: e,
                 StickerIds: ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedStickerIdList(),
                 DecorationIds: ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedDecorationIdList()
-            }, MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadMotorByParam(r), ModelManager_1.ModelManager.MotorcycleDiyModel.SetSelectFrame(e), 2 === h && ControllerHolder_1.ControllerHolder.MotorcycleDiyController.EquipMotorFrameRequest(e), this.OnSelectItemClick?.(1, 0, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDiyInfoRedDotUpdate), this.kfo(!1), i = this.GetItem(5), r = this.GetItem(9), o = this.GetItem(7), a = this.GetText(10), s = this.GetButton(8), n = this.GetText(11), M = this.GetText(4), l = this.GetText(6), i.SetUIActive(!1), r.SetUIActive(!1), o.SetUIActive(!1), s.RootUIComp.SetUIActive(!1), e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(e), LguiUtil_1.LguiUtil.SetLocalTextNew(l, e.SubTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(M, e.Title), i.SetUIActive(3 === h), (l = e.ItemAccess[0]) && (M = ConfigManager_1.ConfigManager.SkipInterfaceConfig.GetAccessPathConfig(l), this.Uou = l, i = M.SkipName, s.RootUIComp.SetUIActive(-1 !== i && 3 === h), o.SetUIActive(3 === h), r.SetUIActive(-1 === i && 3 === h), LguiUtil_1.LguiUtil.SetLocalTextNew(a, M.Description), LguiUtil_1.LguiUtil.SetLocalTextNew(n, M.Description)))
+            }, MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadMotorByParam(r), ModelManager_1.ModelManager.MotorcycleDiyModel.SetSelectFrame(e), 2 === _ && ControllerHolder_1.ControllerHolder.MotorcycleDiyController.EquipMotorFrameRequest(e), this.OnSelectItemClick?.(1, 0, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDiyInfoRedDotUpdate), this.kfo(!1), i = this.GetItem(5), r = this.GetItem(9), o = this.GetItem(7), a = this.GetText(10), n = this.GetButton(8), s = this.GetText(11), M = this.GetText(4), l = this.GetText(6), i.SetUIActive(!1), r.SetUIActive(!1), o.SetUIActive(!1), n.RootUIComp.SetUIActive(!1), e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(e), LguiUtil_1.LguiUtil.SetLocalTextNew(l, e.SubTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(M, e.Title), i.SetUIActive(3 === _), (l = e.ItemAccess[0]) && (M = ConfigManager_1.ConfigManager.SkipInterfaceConfig.GetAccessPathConfig(l), this.Uou = l, i = M.SkipName, n.RootUIComp.SetUIActive(-1 !== i && 3 === _), o.SetUIActive(3 === _), r.SetUIActive(-1 === i && 3 === _), LguiUtil_1.LguiUtil.SetLocalTextNew(a, M.Description), LguiUtil_1.LguiUtil.SetLocalTextNew(s, M.Description)))
         }, this.pmf = () => {
             this.Uou <= 0 || SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.Uou)
         }
@@ -58,7 +58,10 @@ class MotorcycleDiyFrameTabView extends UiTabViewBase_1.UiTabViewBase {
         this.kyf = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0), this.GetItem(2).GetOwner(), this.qyf, !0), this.GetButton(3).SetActive(!1)
     }
     OnBeforeShow() {
-        this.kfo(!0), this.OnTabCameraClick?.(0)
+        this.kfo(!0), this.OnTabCameraClick?.(0), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.SetSoarWingEnabled(!0)
+    }
+    OnBeforeHide() {
+        MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.SetSoarWingEnabled(!1)
     }
     AddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorDiyInfoUpdate, this.$Eg)
@@ -69,11 +72,18 @@ class MotorcycleDiyFrameTabView extends UiTabViewBase_1.UiTabViewBase {
     RefreshItemScrollView() {
         void 0 !== this.kyf && this.kfo(!0)
     }
+    EO0(e, i) {
+        for (const t of ConfigManager_1.ConfigManager.MotorDiyConfig.GetAllMotorSkinList())
+            if (t.BindFrame === e && e !== i) return !0;
+        return !1
+    }
     WEg() {
-        var e = [];
-        for (const r of ModelManager_1.ModelManager.MotorcycleDiyModel.GetCanUseFrameIdsInRegion()) {
-            var i, t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(r);
-            t && 0 !== ModelManager_1.ModelManager.MotorcycleDiyModel.GetFrameState(r) && ((i = new MotorcycleDiyDefine_1.MotorcycleDiyFrameItemData).ItemId = r, i.QualityId = t.QualityId, i.SortIndex = t.SortIndex, t = r === ModelManager_1.ModelManager.MotorcycleDiyModel.GetDefaultFrameId(), i.IsDefault = t, e.push(i))
+        var e = [],
+            i = ModelManager_1.ModelManager.MotorcycleDiyModel.GetCanUseFrameIdsInRegion(),
+            t = ModelManager_1.ModelManager.MotorcycleDiyModel.GetDefaultFrameId();
+        for (const a of i) {
+            var r, o = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(a);
+            !o || 0 === ModelManager_1.ModelManager.MotorcycleDiyModel.GetFrameState(a) || this.EO0(a, t) || ((r = new MotorcycleDiyDefine_1.MotorcycleDiyFrameItemData).ItemId = a, r.QualityId = o.QualityId, r.SortIndex = o.SortIndex, r.IsDefault = a === t, e.push(r))
         }
         return e
     }

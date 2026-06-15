@@ -16,7 +16,7 @@ class LevelConditionCheckAnimalParts extends LevelGeneralBase_1.LevelConditionBa
             a = ModelManager_1.ModelManager.CreatureModel.GetEntityById(r.EntityId)
         }
         if (!a?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 39, "对象Entity不合法"), !1;
-        var i = a.Entity.GetComponent(184);
+        var i = a.Entity.GetComponent(185);
         if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 39, "对象Entity缺少AnimalPerformComponent"), !1;
         let t = !1;
         switch (n.CheckType) {

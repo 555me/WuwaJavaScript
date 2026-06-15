@@ -21,7 +21,7 @@ let SceneItemAttachTargetComponent = SceneItemAttachTargetComponent_1 = class Sc
         super(...arguments), this.Lo = void 0, this.EIe = void 0, this.oln = void 0, this.rln = void 0, this.nln = void 0, this.Iln = void 0, this.zOc = void 0
     }
     static get Dependencies() {
-        return [217, 0]
+        return [218, 0]
     }
     OnInitData(t) {
         t = t.GetParam(SceneItemAttachTargetComponent_1)[0];
@@ -59,7 +59,7 @@ let SceneItemAttachTargetComponent = SceneItemAttachTargetComponent_1 = class Sc
         return !0
     }
     OnStart() {
-        return this.zOc = this.Entity.GetComponent(138), !!this.zOc || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[SceneItemAttachTargetComponent] Invalid DynamicAttachComp", ["PbDataId:", this.EIe?.GetPbDataId()]), !1)
+        return this.zOc = this.Entity.GetComponent(139), !!this.zOc || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[SceneItemAttachTargetComponent] Invalid DynamicAttachComp", ["PbDataId:", this.EIe?.GetPbDataId()]), !1)
     }
     OnActivate() {
         this.fln()
@@ -84,5 +84,5 @@ let SceneItemAttachTargetComponent = SceneItemAttachTargetComponent_1 = class Sc
         }
     }
 };
-SceneItemAttachTargetComponent = SceneItemAttachTargetComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(137)], SceneItemAttachTargetComponent), exports.SceneItemAttachTargetComponent = SceneItemAttachTargetComponent;
+SceneItemAttachTargetComponent = SceneItemAttachTargetComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(138)], SceneItemAttachTargetComponent), exports.SceneItemAttachTargetComponent = SceneItemAttachTargetComponent;
 //# sourceMappingURL=SceneItemAttachTargetComponent.js.map

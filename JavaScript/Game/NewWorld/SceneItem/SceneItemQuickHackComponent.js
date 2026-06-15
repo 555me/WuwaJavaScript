@@ -34,15 +34,15 @@ const UE = require("ue"),
     QuickHackController_1 = require("../../Module/QuickHack/QuickHackController");
 let SceneItemQuickHackComponent = class SceneItemQuickHackComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Wpo = 0, this.qap = 0, this.Oap = new Map, this.yip = [], this.Fap = void 0, this.Nap = !1, this.ldt = void 0, this._jp = void 0, this.vTp = !1, this.yTp = void 0, this.STp = 0, this.MTp = void 0, this.Hnr = void 0, this.zie = void 0, this._9r = void 0, this.rvi = 0, this.ETp = void 0, this.ITp = void 0, this.oNp = void 0, this.JKp = !1, this.Hap = () => {
+        super(...arguments), this.Wpo = 0, this.qap = 0, this.Oap = new Map, this.Sip = [], this.Fap = void 0, this.Nap = !1, this.ldt = void 0, this.xzp = void 0, this.wLp = !1, this.PLp = void 0, this.ALp = 0, this.ULp = void 0, this.Hnr = void 0, this.zie = void 0, this._9r = void 0, this.rvi = 0, this.DLp = void 0, this.xLp = void 0, this.z6p = void 0, this.Yr0 = !1, this.Hap = () => {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnQuickHackSceneItemStateChange)
-        }, this.ZKp = () => {
+        }, this.zr0 = () => {
             var t = ModelManager_1.ModelManager.QuickHackModel;
-            t.IsQuickHacking || t.IsCameraControlling || this.M10()
-        }, this.TTp = () => {
-            this.MTp?.Remove(), this.MTp = TimerSystem_1.GameplayTimerSystem.Next(this.RTp)
-        }, this.RTp = () => {
-            this.MTp = void 0, this.w9f()
+            t.IsQuickHacking || t.IsCameraControlling || this.bZ0()
+        }, this.BLp = () => {
+            this.ULp?.Remove(), this.ULp = TimerSystem_1.GameplayTimerSystem.Next(this.kLp)
+        }, this.kLp = () => {
+            this.ULp = void 0, this.w9f()
         }
     }
     OnInitData(t) {
@@ -56,7 +56,7 @@ let SceneItemQuickHackComponent = class SceneItemQuickHackComponent extends Enti
         for (const _ of i.Skills) {
             var r = _.Id;
             if (!this.Oap.has(r)) {
-                this.yip.push(r);
+                this.Sip.push(r);
                 var o = new Map;
                 this.Oap.set(r, o);
                 for (const f of _.Content) {
@@ -71,7 +71,7 @@ let SceneItemQuickHackComponent = class SceneItemQuickHackComponent extends Enti
                 }
             }
         }
-        var a = this.Entity.GetComponent(220);
+        var a = this.Entity.GetComponent(221);
         if (a) {
             if (0 < s.size) {
                 this.ldt = [];
@@ -81,11 +81,11 @@ let SceneItemQuickHackComponent = class SceneItemQuickHackComponent extends Enti
                 }
             }
             var e = i.LinkEffect;
-            e && (this.yTp = e, this.STp = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.RequiredState), this.ldt || (this.ldt = []), e = a.ListenForTagAddOrRemove(this.STp, this.TTp)) && this.ldt.push(e)
+            e && (this.PLp = e, this.ALp = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.RequiredState), this.ldt || (this.ldt = []), e = a.ListenForTagAddOrRemove(this.ALp, this.BLp)) && this.ldt.push(e)
         }
-        this.oNp = i.AutoClose;
+        this.z6p = i.AutoClose;
         e = i.IconOffset;
-        return e && (this._jp = Vector_1.Vector.Create(), this._jp.FromConfigVector(e)), !0
+        return e && (this.xzp = Vector_1.Vector.Create(), this.xzp.FromConfigVector(e)), !0
     }
     OnEnable() {
         this.w9f()
@@ -94,21 +94,21 @@ let SceneItemQuickHackComponent = class SceneItemQuickHackComponent extends Enti
         this.w9f()
     }
     OnEnd() {
-        this.MTp?.Remove(), this.MTp = void 0;
+        this.ULp?.Remove(), this.ULp = void 0;
         var t = this.rvi;
         if (EffectSystem_1.EffectSystem.IsValid(t) && EffectSystem_1.EffectSystem.StopEffectById(t, "SceneItemQuickHack.OnEnd", !0), this.Hnr?.IsValid() && ActorSystem_1.ActorSystem.Put("SceneItemQuickHack.OnEnd", this.Hnr), this.Hnr = void 0, this.ldt)
             for (const e of this.ldt) e.EndTask();
         return !0
     }
     GetSkillIdList() {
-        return this.yip
+        return this.Sip
     }
     GetHackIconOffset() {
-        return this._jp
+        return this.xzp
     }
     CheckCanHack(t) {
         if (!this.Nap) {
-            var e = this.Entity.GetComponent(220);
+            var e = this.Entity.GetComponent(221);
             if (e) {
                 t = this.Oap.get(t);
                 if (t)
@@ -119,22 +119,22 @@ let SceneItemQuickHackComponent = class SceneItemQuickHackComponent extends Enti
         return !1
     }
     StartHack(t) {
-        this.CheckCanHack(t) && (this.Nap = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnQuickHackSceneItemStateChange), this.qap <= 0 ? (this.jap(t), this.oNp !== IComponent_1.EQuickHackAutoCloseType.OnSkillSelected && this.oNp !== IComponent_1.EQuickHackAutoCloseType.OnUploadComplete || this.E10()) : (TimerSystem_1.FlowTimeTimerSystem.Delay(() => {
-            this.jap(t), this.JKp && (this.nVp(), this.M10())
-        }, this.qap), this.oNp === IComponent_1.EQuickHackAutoCloseType.OnSkillSelected ? this.E10() : this.oNp === IComponent_1.EQuickHackAutoCloseType.OnUploadComplete && this.I10()))
+        this.CheckCanHack(t) && (this.Nap = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnQuickHackSceneItemStateChange), this.qap <= 0 ? (this.jap(t), this.z6p !== IComponent_1.EQuickHackAutoCloseType.OnSkillSelected && this.z6p !== IComponent_1.EQuickHackAutoCloseType.OnUploadComplete || this.PZ0()) : (TimerSystem_1.FlowTimeTimerSystem.Delay(() => {
+            this.jap(t), this.Yr0 && (this.mjp(), this.bZ0())
+        }, this.qap), this.z6p === IComponent_1.EQuickHackAutoCloseType.OnSkillSelected ? this.PZ0() : this.z6p === IComponent_1.EQuickHackAutoCloseType.OnUploadComplete && this.AZ0()))
     }
-    E10() {
-        this.I10(), TimerSystem_1.TimerSystem.Next(() => {
-            this.JKp && (this.nVp(), this.M10())
+    PZ0() {
+        this.AZ0(), TimerSystem_1.TimerSystem.Next(() => {
+            this.Yr0 && (this.mjp(), this.bZ0())
         })
     }
-    I10() {
-        this.JKp || (this.JKp = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuickHackClose, this.ZKp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuickHackCameraControlClose, this.ZKp))
+    AZ0() {
+        this.Yr0 || (this.Yr0 = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuickHackClose, this.zr0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuickHackCameraControlClose, this.zr0))
     }
-    M10() {
-        this.JKp && (this.JKp = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuickHackClose, this.ZKp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuickHackCameraControlClose, this.ZKp))
+    bZ0() {
+        this.Yr0 && (this.Yr0 = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuickHackClose, this.zr0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuickHackCameraControlClose, this.zr0))
     }
-    nVp() {
+    mjp() {
         QuickHackController_1.QuickHackController.InteractFinish(), QuickHackController_1.QuickHackController.CloseQuickHackCameraControl()
     }
     jap(t) {
@@ -154,18 +154,18 @@ let SceneItemQuickHackComponent = class SceneItemQuickHackComponent extends Enti
         return this.qap
     }
     ShowGuideLine() {
-        return !!this.yTp && (this.vTp = !0, this.TTp(), !0)
+        return !!this.PLp && (this.wLp = !0, this.BLp(), !0)
     }
     StopGuideLine() {
-        this.yTp && (this.vTp = !1, this.TTp())
+        this.PLp && (this.wLp = !1, this.BLp())
     }
     w9f() {
-        var t = this.Entity.GetComponent(220);
-        t && (this.vTp && this.Active && t.HasTag(this.STp) ? this.LTp() : this.bTp())
+        var t = this.Entity.GetComponent(221);
+        t && (this.wLp && this.Active && t.HasTag(this.ALp) ? this.qLp() : this.GLp())
     }
-    LTp() {
-        if (this.yTp) {
-            var t = this.yTp.EffectPath;
+    qLp() {
+        if (this.PLp) {
+            var t = this.PLp.EffectPath;
             if (!StringUtils_1.StringUtils.IsBlank(t) && !EffectSystem_1.EffectSystem.IsValid(this.rvi)) {
                 var e = this.Entity.GetComponent(1);
                 if (e) {
@@ -184,12 +184,12 @@ let SceneItemQuickHackComponent = class SceneItemQuickHackComponent extends Enti
             }
         }
     }
-    bTp() {
+    GLp() {
         EffectSystem_1.EffectSystem.IsValid(this.rvi) && EffectSystem_1.EffectSystem.StopEffectById(this.rvi, "[QuickHack.StopGuideLineEffect]", !1)
     }
     U9f(t, e) {
-        this._9r && this.zie?.IsValid() && this.yTp && (this.ETp || (this.ETp = Vector_1.Vector.Create()), this.ITp || (this.ITp = Vector_1.Vector.Create()), this.ETp.FromConfigVector(this.yTp.StartPoint), this.ETp.AdditionEqual(t), this.ITp.FromConfigVector(this.yTp.EndPoint), e.RotateVector(this.ITp, this.ITp), this.ITp.AdditionEqual(t), this._9r.Empty(), this._9r.Add(this.ETp.ToUeVector()), this._9r.Add(this.ITp.ToUeVector()), this.zie.D_SetSplinePoints(this._9r, 1, !0))
+        this._9r && this.zie?.IsValid() && this.PLp && (this.DLp || (this.DLp = Vector_1.Vector.Create()), this.xLp || (this.xLp = Vector_1.Vector.Create()), this.DLp.FromConfigVector(this.PLp.StartPoint), this.DLp.AdditionEqual(t), this.xLp.FromConfigVector(this.PLp.EndPoint), e.RotateVector(this.xLp, this.xLp), this.xLp.AdditionEqual(t), this._9r.Empty(), this._9r.Add(this.DLp.ToUeVector()), this._9r.Add(this.xLp.ToUeVector()), this.zie.D_SetSplinePoints(this._9r, 1, !0))
     }
 };
-SceneItemQuickHackComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(366)], SceneItemQuickHackComponent), exports.SceneItemQuickHackComponent = SceneItemQuickHackComponent;
+SceneItemQuickHackComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(370)], SceneItemQuickHackComponent), exports.SceneItemQuickHackComponent = SceneItemQuickHackComponent;
 //# sourceMappingURL=SceneItemQuickHackComponent.js.map

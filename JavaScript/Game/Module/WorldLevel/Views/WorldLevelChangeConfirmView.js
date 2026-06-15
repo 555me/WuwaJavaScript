@@ -18,7 +18,7 @@ class WorldLevelChangeConfirmView extends UiViewBase_1.UiViewBase {
         }, this.Yko = () => {
             UiManager_1.UiManager.CloseView("WorldLevelChangeConfirmView")
         }, this.tWt = () => {
-            ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel > ModelManager_1.ModelManager.WorldLevelModel.WorldLevelChangeTarget ? Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(220)?.HasTag(1996802261) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(ConfigManager_1.ConfigManager.TextConfig.GetTextById("WorldLevelDownReject") ?? "") : WorldLevelController_1.WorldLevelController.SendWorldLevelDownRequest() : WorldLevelController_1.WorldLevelController.SendWorldLevelRegainRequest(), UiManager_1.UiManager.CloseView("WorldLevelChangeConfirmView")
+            ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel > ModelManager_1.ModelManager.WorldLevelModel.WorldLevelChangeTarget ? Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(221)?.HasTag(1996802261) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(ConfigManager_1.ConfigManager.TextConfig.GetTextById("WorldLevelDownReject") ?? "") : WorldLevelController_1.WorldLevelController.SendWorldLevelDownRequest() : WorldLevelController_1.WorldLevelController.SendWorldLevelRegainRequest(), UiManager_1.UiManager.CloseView("WorldLevelChangeConfirmView")
         }
     }
     OnRegisterComponent() {

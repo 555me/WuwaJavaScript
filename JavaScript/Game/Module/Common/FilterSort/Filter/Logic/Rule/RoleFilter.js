@@ -12,10 +12,12 @@ class RoleFilter extends CommonFilter_1.CommonFilter {
             return e.GetRoleConfig().WeaponType
         }, this.GetRoleTagIdList = e => {
             return ModelManager_1.ModelManager.RoleModel.GetRoleTagByRoleInfo(e.GetRoleConfig())
+        }, this.GetRoleLangCustom = e => {
+            return ModelManager_1.ModelManager.RoleLangCustomModel.GetRoleLangType(e.GetRoleId())
         }
     }
     OnInitFilterMap() {
-        this.FilterMap.set(1, this.GetElementConfigId), this.FilterMap.set(2, this.GetWeaponType), this.FilterMap.set(27, this.GetRoleTagIdList)
+        this.FilterMap.set(1, this.GetElementConfigId), this.FilterMap.set(2, this.GetWeaponType), this.FilterMap.set(27, this.GetRoleTagIdList), this.FilterMap.set(47, this.GetRoleLangCustom)
     }
 }
 class EditFormationRoleFilter extends(exports.RoleFilter = RoleFilter) {

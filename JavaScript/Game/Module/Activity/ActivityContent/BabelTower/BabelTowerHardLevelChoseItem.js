@@ -4,7 +4,6 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.BabelTowerHardLevelChoseItem = void 0;
 const UE = require("ue"),
     MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
-    StringUtils_1 = require("../../../../../Core/Utils/StringUtils"),
     TimeUtil_1 = require("../../../../Common/TimeUtil"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
@@ -13,7 +12,8 @@ const UE = require("ue"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract"),
     GenericLayout_1 = require("../../../Util/Layout/GenericLayout"),
-    LguiUtil_1 = require("../../../Util/LguiUtil");
+    LguiUtil_1 = require("../../../Util/LguiUtil"),
+    BabelTowerController_1 = require("./BabelTowerController");
 class BabelTowerHardLevelChoseItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.gQl = !1, this.dEc = !1, this.yq = 0, this.tFe = void 0, this.OnClickButtonCallBack = void 0, this.fbc = void 0, this.nqe = e => {
@@ -41,7 +41,9 @@ class BabelTowerHardLevelChoseItem extends GridProxyAbstract_1.GridProxyAbstract
             [14, UE.UIText],
             [15, UE.UITexture],
             [16, UE.UITexture],
-            [17, UE.UIItem]
+            [17, UE.UIItem],
+            [18, UE.UIItem],
+            [19, UE.UIItem]
         ], this.BtnBindInfo = [
             [0, this.nqe],
             [11, this.ifc]
@@ -51,16 +53,19 @@ class BabelTowerHardLevelChoseItem extends GridProxyAbstract_1.GridProxyAbstract
         this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8), this.nFe), this.fbc = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     Refresh(e, t, i) {
-        this.GetText(2).SetText(i + 1 + ""), this.yq = e.ELl, this.GetItem(9).SetUIActive(!1), this.GetItem(10).SetUIActive(!1);
-        let s = 1;
-        for (const o of e.Dt1) {
-            const r = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerBuff(o);
-            1 === s && (this.GetItem(9).SetUIActive(!0), this.SetTextureByPath(r.Texture, this.GetTexture(15))), 2 === s && (this.GetItem(10).SetUIActive(!0), this.SetTextureByPath(r.Texture, this.GetTexture(16))), s++
+        this.GetText(2).SetText(i + 1 + ""), this.yq = e.ELl;
+        var i = BabelTowerController_1.BabelTowerController.GetBabelTowerData().GetLevelPassTime(e.ELl),
+            s = e.dMs;
+        this.GetItem(9).SetUIActive(!1), this.GetItem(10).SetUIActive(!1);
+        let r = 1;
+        for (const h of e.Dt1) {
+            const o = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerBuff(h);
+            1 === r && (this.GetItem(9).SetUIActive(!0), this.SetTextureByPath(o.Texture, this.GetTexture(15))), 2 === r && (this.GetItem(10).SetUIActive(!0), this.SetTextureByPath(o.Texture, this.GetTexture(16))), r++
         }
-        const r = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(e.ELl);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), r.NameText), StringUtils_1.StringUtils.IsEmpty(r.DesText) ? this.GetText(4).SetUIActive(!1) : (this.GetText(4).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), r.DesText)), this.SetTextureByPath(r.Texture, this.GetTexture(1));
-        i = e.dMs, this.GetItem(5).SetUIActive(i), this.GetItem(6).SetUIActive(!i), this.GetButton(11).RootUIComp.SetUIActive(i), i && (this.GetText(7).SetText(e.jX_ + ""), this.tFe?.RefreshByData(e.xt1)), i = MathUtils_1.MathUtils.LongToNumber(e.yzs);
-        this.gQl = i <= TimeUtil_1.TimeUtil.GetServerTimeStamp(), this.GetItem(12).SetUIActive(this.gQl), this.GetItem(13).SetUIActive(!this.gQl), this.gQl || (e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat((i - TimeUtil_1.TimeUtil.GetServerTimeStamp()) * TimeUtil_1.TimeUtil.Millisecond), this.GetText(14).SetText(e.CountDownText)), this.dEc ? RedDotController_1.RedDotController.UnBindGivenUi("BabelTowerNewLevel", this.GetItem(17), this.yq) : this.dEc = !0, RedDotController_1.RedDotController.BindRedDot("BabelTowerNewLevel", this.GetItem(17), void 0, this.yq), ModelManager_1.ModelManager.BabelTowerModel.LevelChoseHandle === this.yq ? this.PlayLoopSequence() : this.StopLoopSequence()
+        const o = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(e.ELl);
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), o.NameText), this.SetTextureByPath(o.Texture, this.GetTexture(1)), this.GetItem(5).SetUIActive(s), this.GetItem(19).SetUIActive(s), this.GetItem(6).SetUIActive(!s), this.GetButton(11).RootUIComp.SetUIActive(s), s ? (this.GetText(7).SetText(e.jX_ + ""), this.tFe?.RefreshByData(e.xt1), this.GetText(4).SetText(TimeUtil_1.TimeUtil.GetTimeDataFormatWithHour(i))) : this.GetText(4).SetText("");
+        s = MathUtils_1.MathUtils.LongToNumber(e.yzs);
+        this.gQl = s <= TimeUtil_1.TimeUtil.GetServerTimeStamp(), this.GetItem(12).SetUIActive(this.gQl), this.GetItem(13).SetUIActive(!this.gQl), this.gQl || (i = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat((s - TimeUtil_1.TimeUtil.GetServerTimeStamp()) * TimeUtil_1.TimeUtil.Millisecond), this.GetText(14).SetText(i.CountDownText)), this.dEc ? RedDotController_1.RedDotController.UnBindGivenUi("BabelTowerNewLevel", this.GetItem(17), this.yq) : this.dEc = !0, RedDotController_1.RedDotController.BindRedDot("BabelTowerNewLevel", this.GetItem(17), void 0, this.yq), ModelManager_1.ModelManager.BabelTowerModel.LevelChoseHandle === this.yq ? this.PlayLoopSequence() : this.StopLoopSequence()
     }
     OnBeforeDestroy() {
         RedDotController_1.RedDotController.UnBindGivenUi("BabelTowerNewLevel", this.GetItem(17), this.yq)

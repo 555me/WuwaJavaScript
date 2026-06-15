@@ -55,6 +55,9 @@ class AreaTerminal {
     get GamePlayId() {
         return this.gameplayid()
     }
+    get RewardPreview() {
+        return this.rewardpreview()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -153,6 +156,10 @@ class AreaTerminal {
     }
     gameplayid() {
         var t = this.J7.__offset(this.z7, 34);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    rewardpreview() {
+        var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

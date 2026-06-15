@@ -17,7 +17,7 @@ let UiMotorLoadComponent = class UiMotorLoadComponent extends UiModelLoadCompone
         super(...arguments), this.fSf = void 0
     }
     OnInit() {
-        super.OnInit(), this.fSf = this.Owner.CheckGetComponent(35)
+        super.OnInit(), this.fSf = this.Owner.CheckGetComponent(36)
     }
     OnEnd() {
         super.OnEnd(), this.fSf = void 0
@@ -26,5 +26,5 @@ let UiMotorLoadComponent = class UiMotorLoadComponent extends UiModelLoadCompone
         this.fSf.SetSkinId(o), this.UiModelDataComponent.ModelConfigId = o, this.LoadFinishCallBack = t, n && i && this.fSf.SetRoleData(n, i), this.LoadModel(e, void 0, 1)
     }
 };
-UiMotorLoadComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(36)], UiMotorLoadComponent), exports.UiMotorLoadComponent = UiMotorLoadComponent;
+UiMotorLoadComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(37)], UiMotorLoadComponent), exports.UiMotorLoadComponent = UiMotorLoadComponent;
 //# sourceMappingURL=UiMotorLoadComponent.js.map

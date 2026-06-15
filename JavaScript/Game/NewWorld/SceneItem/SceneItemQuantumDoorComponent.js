@@ -41,7 +41,7 @@ let SceneItemQuantumDoorComponent = class SceneItemQuantumDoorComponent extends 
         }
     }
     OnStart() {
-        return this.vtn = this.Entity.GetComponent(93), this.Hte = this.Entity.GetComponent(217), this.vtn && this.Hte ? (this.mNg = FNameUtil_1.FNameUtil.GetDynamicFName("Passable"), this.fNg = FNameUtil_1.FNameUtil.GetDynamicFName("HitPositionWS"), this.gNg = FNameUtil_1.FNameUtil.GetDynamicFName("DiffusionProgress"), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.Nmn), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 93, "[QuantumDoorComp] 组件缺失"), !1)
+        return this.vtn = this.Entity.GetComponent(93), this.Hte = this.Entity.GetComponent(218), this.vtn && this.Hte ? (this.mNg = FNameUtil_1.FNameUtil.GetDynamicFName("Passable"), this.fNg = FNameUtil_1.FNameUtil.GetDynamicFName("HitPositionWS"), this.gNg = FNameUtil_1.FNameUtil.GetDynamicFName("DiffusionProgress"), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.Nmn), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 93, "[QuantumDoorComp] 组件缺失"), !1)
     }
     OnEnd() {
         return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.Nmn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.Nmn), this.uNg && (this.uNg.OnActorHit.Clear(), this.uNg = void 0), this.dNg && (TimerSystem_1.TimerSystem.Remove(this.dNg), this.dNg = void 0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.xrh) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerEnableChange, this.xrh), !0
@@ -62,5 +62,5 @@ let SceneItemQuantumDoorComponent = class SceneItemQuantumDoorComponent extends 
         return !(!e || !e.IsFollowShooterEnable()) && (e.GetFollowShooter()?.Entity?.GetComponent(0))?.SummonCfgId === FOLLOW_SHOOTER_ID
     }
 };
-SceneItemQuantumDoorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(355)], SceneItemQuantumDoorComponent), exports.SceneItemQuantumDoorComponent = SceneItemQuantumDoorComponent;
+SceneItemQuantumDoorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(359)], SceneItemQuantumDoorComponent), exports.SceneItemQuantumDoorComponent = SceneItemQuantumDoorComponent;
 //# sourceMappingURL=SceneItemQuantumDoorComponent.js.map

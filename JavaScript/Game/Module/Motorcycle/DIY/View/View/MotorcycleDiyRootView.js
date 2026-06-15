@@ -31,7 +31,7 @@ class MotorcycleDiyRootView extends UiViewBase_1.UiViewBase {
         super(...arguments), this.yvt = [], this.Ivt = void 0, this.Tvt = void 0, this.L6e = void 0, this.TDe = void 0, this.rSf = void 0, this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent, this.dIf = !0, this.mIf = !0, this.rmo = void 0, this.lIg = 0, this._Ig = 0, this.SHg = !1, this.DYg = !1, this.R6e = (e, t) => {
             var i = new MotorcycleTabItem_1.MotorcycleTabItem;
             return i.OnRegisterViewCallback = e => {
-                e && (e.OnTabCameraClick = this.uPg, e.OnSelectItemClick = this.Cwp)
+                e && (e.OnTabCameraClick = this.uPg, e.OnSelectItemClick = this.TDp)
             }, i
         }, this.uPg = e => {
             this.lIg = e, this.fIf(e), this.Ezf()
@@ -49,7 +49,7 @@ class MotorcycleDiyRootView extends UiViewBase_1.UiViewBase {
             return new CommonTabData_1.CommonTabData(e.Icon, new CommonTabTitleData_1.CommonTabTitleData(e.TabName))
         }, this.Kmf = () => {
             this.rSf.SetEnableClick(!1)
-        }, this.Cwp = (e, t, i) => {
+        }, this.TDp = (e, t, i) => {
             this.oSf(e, t, i)
         }, this.gIf = () => {
             this.mIf = !this.mIf, this.fIf(3), this.Ezf()

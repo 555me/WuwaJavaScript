@@ -27,7 +27,7 @@ let UiWeaponBreachDaComponent = class UiWeaponBreachDaComponent extends UiModelC
         }
     }
     OnInit() {
-        this.ywr = this.Owner.CheckGetComponent(0), this.n$t = this.Owner.CheckGetComponent(1), this.UBr = this.Owner.CheckGetComponent(25)
+        this.ywr = this.Owner.CheckGetComponent(0), this.n$t = this.Owner.CheckGetComponent(1), this.UBr = this.Owner.CheckGetComponent(26)
     }
     OnStart() {
         EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete, this.KY)
@@ -48,5 +48,5 @@ let UiWeaponBreachDaComponent = class UiWeaponBreachDaComponent extends UiModelC
         }
     }
 };
-UiWeaponBreachDaComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(26)], UiWeaponBreachDaComponent), exports.UiWeaponBreachDaComponent = UiWeaponBreachDaComponent;
+UiWeaponBreachDaComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(27)], UiWeaponBreachDaComponent), exports.UiWeaponBreachDaComponent = UiWeaponBreachDaComponent;
 //# sourceMappingURL=UiWeaponBreachDaComponent.js.map

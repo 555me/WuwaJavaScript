@@ -68,7 +68,7 @@ class VehicleConfig {
         this.AddOrRemoveTags(t, this.BornTagList, s)
     }
     AddOrRemoveTags(t, s, e) {
-        var i = t.GetComponent(220);
+        var i = t.GetComponent(221);
         if (i)
             if (e)
                 for (const r of s) i.AddTag(r);

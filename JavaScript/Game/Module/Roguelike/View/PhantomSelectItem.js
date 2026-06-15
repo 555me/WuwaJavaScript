@@ -14,7 +14,7 @@ const UE = require("ue"),
     LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
 class PhantomSelectItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor(t = !0) {
-        super(), this.RogueGainEntry = void 0, this.PhantomAttrLayout = void 0, this.Je0 = void 0, this.IsRaycastTarget = !0, this.NewUnlockAttrSet = new Set, this.CanToggleStateChange = void 0, this.SPe = void 0, this.vho = void 0, this.Mho = t => {
+        super(), this.RogueGainEntry = void 0, this.PhantomAttrLayout = void 0, this.Jf0 = void 0, this.IsRaycastTarget = !0, this.NewUnlockAttrSet = new Set, this.CanToggleStateChange = void 0, this.SPe = void 0, this.vho = void 0, this.Mho = t => {
             this.vho?.(this.RogueGainEntry.ConfigId)
         }, this.Eho = () => {
             return new PhantomAttrItem_1.PhantomAttrItem
@@ -28,7 +28,7 @@ class PhantomSelectItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Update(t) {
         var e = t.RogueGainEntry;
-        e.RoguelikeGainDataType === Protocol_1.Aki.Protocol.a8s.hxs && (this.RogueGainEntry = e, this.Je0 = t.RoguelikeInfo, this.RefreshPanel())
+        e.RoguelikeGainDataType === Protocol_1.Aki.Protocol.a8s.hxs && (this.RogueGainEntry = e, this.Jf0 = t.RoguelikeInfo, this.RefreshPanel())
     }
     SetToggleStateChangeCallback(t) {
         this.vho = t
@@ -80,7 +80,7 @@ class PhantomSelectItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Sho() {
         var t = new UiAsyncTask_1.UiAsyncTask("PhantomSelectItem.RefreshAffixEntryList", async () => {
-            if (await this.PhantomAttrLayout.RefreshByDataAsync(this.Ze0()), !(this.NewUnlockAttrSet.size <= 0)) {
+            if (await this.PhantomAttrLayout.RefreshByDataAsync(this.Zf0()), !(this.NewUnlockAttrSet.size <= 0)) {
                 let e = 0;
                 this.PhantomAttrLayout.BindLateUpdate(() => {
                     if (0 === e) e++;
@@ -102,8 +102,8 @@ class PhantomSelectItem extends GridProxyAbstract_1.GridProxyAbstract {
         });
         this.RunAsyncTask(t)
     }
-    Ze0() {
-        const e = this.Je0;
+    Zf0() {
+        const e = this.Jf0;
         return (this.RogueGainEntry.AffixEntryList ?? []).map(t => {
             return {
                 AffixEntry: t,

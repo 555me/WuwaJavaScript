@@ -47,6 +47,7 @@ class GeneralLogicTreeModel extends ModelBase_1.ModelBase {
         if (r) return r.Recover(i), r;
         let o = !this.IsWakeUp;
         switch (i.hps) {
+            case Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall:
             case Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest:
                 var s = ModelManager_1.ModelManager.QuestNewModel.GetQuest(i.sEs);
                 s ? (n = s.IsHideInTaskList || 11 === s.Type, r = new BaseBehaviorTree_1.BaseBehaviorTree(t, i.sEs, i.hps, s.DungeonId, s.QuestMarkId, s.OnlineType, s.GetUiPriority(), s.IsNewQuest, n), s.SetUpBehaviorTree(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "创建任务行为树时：任务不存在", ["任务Id", i.sEs]);
@@ -75,7 +76,7 @@ class GeneralLogicTreeModel extends ModelBase_1.ModelBase {
                     case 1:
                         e = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeMarkId(3)
                 }
-                GeneralLogicTreeDefine_1.tempInstanceTreeIdSetNeedCustomMark.has(i.sEs) && (e = GeneralLogicTreeDefine_1.TEMP_INSTANCE_TREE_CUSTOM_MARK_ID), o = !ModelManager_1.ModelManager.GameModeModel.WorldDone, r = new BaseBehaviorTree_1.BaseBehaviorTree(t, i.sEs, i.hps, ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), e, s.OnlineType, s.GetUiPriority()), s.SetUpBehaviorTree(r);
+                o = !ModelManager_1.ModelManager.GameModeModel.WorldDone, r = new BaseBehaviorTree_1.BaseBehaviorTree(t, i.sEs, i.hps, ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), e, s.OnlineType, s.GetUiPriority()), s.SetUpBehaviorTree(r);
                 break
             }
             default:

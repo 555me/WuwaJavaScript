@@ -58,7 +58,7 @@ let SceneItemStateComponent = class SceneItemStateComponent extends EntityCompon
             this.JQr = t.GetSummonerId(), this.nXr = this.Hte?.CreatureData.GetModelConfig(), this.s_n = !0, this.l_n = !0;
             var e = t.GetPbEntityInitData();
             if (e) {
-                this.Xte = this.Entity?.GetComponent(211), this.Wpo = t.GetCreatureDataId(), this.r_n = (0, IComponent_1.getComponent)(e.ComponentsData, "SceneItemLifeCycleComponent"), this.StateConfig = (0, IComponent_1.getComponent)(e.ComponentsData, "EntityStateComponent");
+                this.Xte = this.Entity?.GetComponent(212), this.Wpo = t.GetCreatureDataId(), this.r_n = (0, IComponent_1.getComponent)(e.ComponentsData, "SceneItemLifeCycleComponent"), this.StateConfig = (0, IComponent_1.getComponent)(e.ComponentsData, "EntityStateComponent");
                 var e = (0, IComponent_1.getComponent)(e.ComponentsData, "EntityStateComponent"),
                     i = (this.BehaviorMap = new Map, e),
                     s = e?.StateChangeBehaviors;
@@ -92,7 +92,7 @@ let SceneItemStateComponent = class SceneItemStateComponent extends EntityCompon
     }
     HandleDestroyState(t = void 0) {
         var e;
-        if (this.s_n = !1, this.Xte?.HasTag(-991879492) && (this.Xte?.RemoveTag(-991879492), this.UpdateState(-1278190765, !0)), this.Ukg(t), 3 !== this._ii || !this.r_n) return (t = this.Entity.GetComponent(176)) ? (e = (e = this.StateConfig?.State) ? GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e) : void 0, void(this.W1n !== e ? t.ResetToInitState(this.StateConfig.State, this.u_n) : ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(this.Entity))) : void 0;
+        if (this.s_n = !1, this.Xte?.HasTag(-991879492) && (this.Xte?.RemoveTag(-991879492), this.UpdateState(-1278190765, !0)), this.Ukg(t), 3 !== this._ii || !this.r_n) return (t = this.Entity.GetComponent(177)) ? (e = (e = this.StateConfig?.State) ? GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e) : void 0, void(this.W1n !== e ? t.ResetToInitState(this.StateConfig.State, this.u_n) : ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(this.Entity))) : void 0;
         void 0 === this.__n && ((e = this.r_n.DestroyStageConfig?.BulletId) && void 0 !== this.JQr && (t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.JQr), BulletController_1.BulletController.CreateBulletCustomTarget(t ? t.Entity : Global_1.Global.BaseCharacter, e.toString(), this.Hte.ActorTransform, {}, this.JUn)), (t = this.r_n.DestroyStageConfig?.PerformDuration) ? this.__n = TimerSystem_1.FlowTimeTimerSystem.Delay(() => {
             this.Entity?.Valid && (ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(this.Entity), this.__n = void 0)
         }, t * TimeUtil_1.TimeUtil.InverseMillisecond) : ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(this.Entity))
@@ -107,7 +107,7 @@ let SceneItemStateComponent = class SceneItemStateComponent extends EntityCompon
             }, i * TimeUtil_1.TimeUtil.InverseMillisecond) : BulletController_1.BulletController.CreateBulletCustomTarget(s ? s.Entity : Global_1.Global.BaseCharacter, e.toString(), this.Hte.ActorTransform, {}, this.JUn)
         }
         i = 0;
-        this.s_n = !1, 2096634051 !== t ? this.UpdateState(t, !0, !0) : (this.W1n = t, this._ii = 0, i = this.r_n?.CreateStageConfig.PerformDuration, t = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(-991879492), void 0 !== this.nXr?.场景交互物状态列表.Get(t) && (this.Xte.AddTag(-991879492), !this.Entity.GetComponent(217).GetIsSceneInteractionLoadCompleted()) ? EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn) : i >= MIN_DELAY_THRESHOLD ? this.I5a = TimerSystem_1.FlowTimeTimerSystem.Delay(() => {
+        this.s_n = !1, 2096634051 !== t ? this.UpdateState(t, !0, !0) : (this.W1n = t, this._ii = 0, i = this.r_n?.CreateStageConfig.PerformDuration, t = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(-991879492), void 0 !== this.nXr?.场景交互物状态列表.Get(t) && (this.Xte.AddTag(-991879492), !this.Entity.GetComponent(218).GetIsSceneInteractionLoadCompleted()) ? EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn) : i >= MIN_DELAY_THRESHOLD ? this.I5a = TimerSystem_1.FlowTimeTimerSystem.Delay(() => {
             this.T5a(!1)
         }, i * TimeUtil_1.TimeUtil.InverseMillisecond) : (LevelGeneralNetworks_1.LevelGeneralNetworks.RequestSetInitTagRequest(this.Wpo), this.s_n = !0))
     }
@@ -153,5 +153,5 @@ let SceneItemStateComponent = class SceneItemStateComponent extends EntityCompon
         }
     }
 };
-SceneItemStateComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(146)], SceneItemStateComponent), exports.SceneItemStateComponent = SceneItemStateComponent;
+SceneItemStateComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(147)], SceneItemStateComponent), exports.SceneItemStateComponent = SceneItemStateComponent;
 //# sourceMappingURL=SceneItemStateComponent.js.map

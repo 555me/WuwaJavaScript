@@ -12,7 +12,7 @@ class AiStateMachineTaskPatrol extends AiStateMachineTask_1.AiStateMachineTask {
         return this.MoveState = t.TaskPatrol.MoveState, this.OpenDebugMode = t.TaskPatrol.OpenDebugMode, !0
     }
     OnEnter(t) {
-        this.Bte = this.Node.AiComponent.AiController, this.Bte && (this.JLn = this.Bte.AiPatrol, this.$ie = this.JLn.GetConfig(), this.$ie) && (this.Jh = this.Bte.CharAiDesignComp.Entity, this.Gce = this.Jh.GetComponent(50), this.mBe = this.Jh.GetComponent(113), this.zLn = this.Jh.GetComponent(53), this.Hte = this.Bte.CharActorComp, this.zLn) ? this.ZLn() : this.$ne()
+        this.Bte = this.Node.AiComponent.AiController, this.Bte && (this.JLn = this.Bte.AiPatrol, this.$ie = this.JLn.GetConfig(), this.$ie) && (this.Jh = this.Bte.CharAiDesignComp.Entity, this.Gce = this.Jh.GetComponent(50), this.mBe = this.Jh.GetComponent(114), this.zLn = this.Jh.GetComponent(53), this.Hte = this.Bte.CharActorComp, this.zLn) ? this.ZLn() : this.$ne()
     }
     OnExit(t) {
         this.Node.TaskFinished || (this.zLn && this.$ie && this.zLn.PausePatrol(this.$ie.SplineEntityId, "AiStateMachineTaskPatrol"), this.eDn(), this.$ne()), this.Gce && (this.Gce.StopMoveNew("AiStateMachineTaskPatrol.OnExit"), this.Gce.IsSpecialMove = !1)

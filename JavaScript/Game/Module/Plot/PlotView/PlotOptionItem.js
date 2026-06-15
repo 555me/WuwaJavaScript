@@ -26,6 +26,8 @@ const UE = require("ue"),
     InteractConfirmController_1 = require("../../Interaction/SecondConfirm/InteractConfirmController"),
     TsInteractionUtils_1 = require("../../Interaction/TsInteractionUtils"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract"),
+    PlotController_1 = require("../PlotController"),
+    SequenceController_1 = require("../Sequence/SequenceController"),
     PlotView_1 = require("./PlotView"),
     PlotViewHud_1 = require("./PlotViewHud");
 class PlotOptionItem extends GridProxyAbstract_1.GridProxyAbstract {
@@ -44,14 +46,14 @@ class PlotOptionItem extends GridProxyAbstract_1.GridProxyAbstract {
             this.IsOptionConditionSatisfied() ? ModelManager_1.ModelManager.PlotModel.OptionEnable ? (ModelManager_1.ModelManager.PlotModel.OptionEnable = !1, this.aui = !0, this.$_i.PlayReleaseSequence().then(() => {
                 switch (this.Option?.OnClick?.(), this.$_i.SetRaycastTarget(!1), this.fzi) {
                     case 0:
-                        this.vzi ? (ControllerHolder_1.ControllerHolder.PlotController.EndInteraction("Flow" === this.Mzi.Type.Type), this.vzi.SecondConfirmHandle = TsInteractionUtils_1.TsInteractionUtils.HandleInteractionSecondConfirm(this.Mzi, this.vzi, this.Eom)) : ControllerHolder_1.ControllerHolder.PlotController.EndInteraction();
+                        this.vzi ? (PlotController_1.PlotController.EndInteraction("Flow" === this.Mzi.Type.Type), this.vzi.SecondConfirmHandle = TsInteractionUtils_1.TsInteractionUtils.HandleInteractionSecondConfirm(this.Mzi, this.vzi, this.Eom)) : PlotController_1.PlotController.EndInteraction();
                         break;
                     case 1:
-                        ModelManager_1.ModelManager.PlotModel.MarkGrayOption(this.Ezi, this.OptionIndex), ModelManager_1.ModelManager.SequenceModel?.IsPlaying ? ControllerHolder_1.ControllerHolder.SequenceController.SelectOption(this.OptionIndex, this.Ezi) : ControllerHolder_1.ControllerHolder.FlowController.FlowShowTalk.SelectOption(this.OptionIndex, this.Option.Config.Actions)
+                        ModelManager_1.ModelManager.PlotModel.MarkGrayOption(this.Ezi, this.OptionIndex), ModelManager_1.ModelManager.SequenceModel?.IsPlaying ? SequenceController_1.SequenceController.SelectOption(this.OptionIndex, this.Ezi) : ControllerHolder_1.ControllerHolder.FlowController.FlowShowTalk.SelectOption(this.OptionIndex, this.Option.Config.Actions)
                 }
             }, () => {})) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "剧情选项点击失效", ["index", this.OptionIndex], ["id", this.Ezi]) : (i = this.Mzi?.LockTips?.TidHintText ?? this.Option?.Config.OptionLockTip?.TidHintText) && (i = new StringBuilder_1.StringBuilder(InteractionModel_1.LOCK_TEXTURE_PREFIX, PublicUtil_1.PublicUtil.GetConfigTextByKey(i)), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByText(i.ToString()))
         }, this.Eom = (t, i, e) => {
-            ControllerHolder_1.ControllerHolder.PlotController.EndInteraction("Flow" === this.Mzi.Type.Type), this.vzi.SecondConfirmHandle === t && InteractConfirmController_1.InteractConfirmController.CheckHandleValid(t) && i && e && TsInteractionUtils_1.TsInteractionUtils.HandleInteractionOptionNew(this.Mzi, this.vzi), this.vzi.SecondConfirmHandle = 0
+            PlotController_1.PlotController.EndInteraction("Flow" === this.Mzi.Type.Type), this.vzi.SecondConfirmHandle === t && InteractConfirmController_1.InteractConfirmController.CheckHandleValid(t) && i && e && TsInteractionUtils_1.TsInteractionUtils.HandleInteractionOptionNew(this.Mzi, this.vzi), this.vzi.SecondConfirmHandle = 0
         }, this.yzi = t
     }
     OnRegisterComponent() {

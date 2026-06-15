@@ -45,6 +45,9 @@ class LogicNodeBase extends BehaviorNodeBase_1.BehaviorNodeBase {
                 case IQuest_1.ESpecialGamePlayConfigType.FreezeOnSight:
                     ControllerHolder_1.ControllerHolder.FreezeOnSightController.OpenFreezeOnSightGameplay();
                     break;
+                case IQuest_1.ESpecialGamePlayConfigType.FirstPersonTurret:
+                    ControllerHolder_1.ControllerHolder.FirstPersonTurretController.Start(this.Context);
+                    break;
                 default:
                     Log_1.Log.CheckError() && Log_1.Log.Error("World", 31, "未知特殊玩法类型", ["Type", i])
             }
@@ -58,7 +61,10 @@ class LogicNodeBase extends BehaviorNodeBase_1.BehaviorNodeBase {
                 SneakController_1.SneakController.EndSneaking();
                 break;
             case IQuest_1.ESpecialGamePlayConfigType.FreezeOnSight:
-                ControllerHolder_1.ControllerHolder.FreezeOnSightController.CloseFreezeOnSightGameplay()
+                ControllerHolder_1.ControllerHolder.FreezeOnSightController.CloseFreezeOnSightGameplay();
+                break;
+            case IQuest_1.ESpecialGamePlayConfigType.FirstPersonTurret:
+                ControllerHolder_1.ControllerHolder.FirstPersonTurretController.End()
         }
         this.Config.DisableOnline && this.L$t(!1), this.Config.DisableSkeletalAnimationCheck && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "a.Animation.AnimSeqSkeletonCheck true"), this.Config.LogicProgramSpecialProcess && this.Lam(!1), this.TrackLevelPlay && (ModelManager_1.ModelManager.GeneralLogicTreeModel.RemoveLevelPlayTrackBinding(this.TreeIncId, this.TrackLevelPlay.LevelPlayId), this.Blackboard?.RemoveTag(17, this.NodeId.toString())), this.Config?.DisableSystemPrompt && 0 < this.Config.DisableSystemPrompt.length && this.ZVg(!1), super.OnNodeDeActive(t)
     }

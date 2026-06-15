@@ -37,7 +37,8 @@ exports.dataTablePaths = new Map([
     [26, "/Game/Aki/Data/UiCameraAnimation/DT_UiCameraFightPhotographSetting.DT_UiCameraFightPhotographSetting"],
     [27, "/Game/Aki/Data/Level/Destructible/DestructibleTable.DestructibleTable"],
     [28, "/Game/Aki/Data/Character/DT_GameplayABPConfig.DT_GameplayABPConfig"],
-    [29, "/Game/Aki/Data/Entity/CDT_DecorationConfig.CDT_DecorationConfig"]
+    [29, "/Game/Aki/Data/Entity/CDT_DecorationConfig.CDT_DecorationConfig"],
+    [30, "/Game/Aki/Data/UiModel/DT_UiModelRotateSetting.DT_UiModelRotateSetting"]
 ]);
 class DataTableUtil {
     static GetDataTableRow(a, e) {

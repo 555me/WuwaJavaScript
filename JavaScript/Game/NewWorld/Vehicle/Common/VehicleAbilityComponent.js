@@ -14,9 +14,9 @@ const RegisterComponent_1 = require("../../../../Core/Entity/RegisterComponent")
     BaseAbilityComponent_1 = require("../../Character/Common/Component/Abilities/BaseAbilityComponent");
 let VehicleAbilityComponent = class VehicleAbilityComponent extends BaseAbilityComponent_1.BaseAbilityComponent {
     GetAbilitySystemComponent() {
-        var e = this.Entity.GetComponent(250);
+        var e = this.Entity.GetComponent(251);
         if (e) return e.Actor.TryAddTsAbilitySystemComponent(), e.Actor.AbilitySystemComponent
     }
 };
-VehicleAbilityComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(255)], VehicleAbilityComponent), exports.VehicleAbilityComponent = VehicleAbilityComponent;
+VehicleAbilityComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(256)], VehicleAbilityComponent), exports.VehicleAbilityComponent = VehicleAbilityComponent;
 //# sourceMappingURL=VehicleAbilityComponent.js.map

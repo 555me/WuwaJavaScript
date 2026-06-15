@@ -25,6 +25,9 @@ const UE = require("ue"),
     MAX_TIME_DELAY_ANIM = 2,
     MAX_COLLECT_PERIOD_DELAY_ANIM = .125;
 class UeSkeletalTickController {
+    static NotifyMovementPredictModeChanged(t) {
+        this.MovementPredictModeInternal = t, this.RefreshSkeletalMeshConfig()
+    }
     static iM1(t, i, e, s) {
         for (const o of t.SkeletalComps) o.SetUseProxyDataBuffer(i), o.bUseDelayComplete = i, o.bUseKuroParallel = e, o.bUseParallelSkelCtrlNodeEval = s
     }
@@ -66,7 +69,7 @@ class UeSkeletalTickController {
         this.ftc !== t && (this.ftc = t, this.RefreshSkeletalMeshConfig())
     }
     static get EnabledKuroParallel() {
-        return this.rM1
+        return this.rM1 && !this.MovementPredictModeInternal
     }
     static set EnabledKuroParallel(t) {
         this.rM1 !== t && (this.rM1 = t, this.RefreshSkeletalMeshConfig())
@@ -83,7 +86,7 @@ class UeSkeletalTickController {
     static set MainRoleParallel(t) {
         this.dGl = t, this.gU = !0
     }
-}(exports.UeSkeletalTickController = UeSkeletalTickController).Managers = new Set, UeSkeletalTickController.NotParallelManagers = new Set, UeSkeletalTickController.TickedManagers = new Array, UeSkeletalTickController.ftc = !0, UeSkeletalTickController.rM1 = !0, UeSkeletalTickController.yU1 = !1, UeSkeletalTickController.gU = !1, UeSkeletalTickController.dGl = !1;
+}(exports.UeSkeletalTickController = UeSkeletalTickController).MovementPredictModeInternal = !1, UeSkeletalTickController.Managers = new Set, UeSkeletalTickController.NotParallelManagers = new Set, UeSkeletalTickController.TickedManagers = new Array, UeSkeletalTickController.ftc = !0, UeSkeletalTickController.rM1 = !0, UeSkeletalTickController.yU1 = !1, UeSkeletalTickController.gU = !1, UeSkeletalTickController.dGl = !1;
 let UeSkeletalTickManageComponent = class UeSkeletalTickManageComponent extends EntityComponent_1.EntityComponent {
     constructor() {
         super(...arguments), this.Tsn = !1, this.Hte = void 0, this.I5r = void 0, this.d3r = -1, this.Lsn = !1, this.Dsn = 0, this.Rsn = void 0, this.MainSkelComp = void 0, this.mYs = void 0, this.ForceDisableAnimDelaySet = new Set, this.TickType = 0, this.SkeletalComps = new Array, this.Asn = new Array, this.gtc = new Array, this.yIC = new Set
@@ -127,7 +130,7 @@ let UeSkeletalTickManageComponent = class UeSkeletalTickManageComponent extends 
         return !0
     }
     OnActivate() {
-        this.Hte = this.Entity.GetComponent(1), this.I5r = this.Entity.GetComponent(113);
+        this.Hte = this.Entity.GetComponent(1), this.I5r = this.Entity.GetComponent(114);
         var i = this.Hte.Owner.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass()),
             e = i.Num();
         for (let t = 0; t < e; ++t) {
@@ -135,7 +138,7 @@ let UeSkeletalTickManageComponent = class UeSkeletalTickManageComponent extends 
             s instanceof UE.SkeletalMeshComponent && (s.bConsumeAllRootMotion = !0, s.MasterPoseComponent ? this.Asn.push(s) : (this.SkeletalComps.push(s), this.MainSkelComp ? s.PrerequisiteComp = this.MainSkelComp : this.MainSkelComp = s), this.mYs || (this.mYs = s.GetAnimInstance()))
         }
         this.mYs && this.mYs.SetDelayAnimTime(0, 0), PerformanceController_1.PerformanceController.IsEntityTickPerformanceTest ? this.TickMode = 1 : this.Psn();
-        var t = this.Entity.GetComponent(190);
+        var t = this.Entity.GetComponent(191);
         !this.Active && t && TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(5, !0, t.EndAnimNotifyStates), this.TickType = 1, this.Rsn = Stats_1.Stat.CreateNoFlameGraph("ProxyTick " + this.Hte?.Owner?.GetName())
     }
     OnEnd() {
@@ -144,7 +147,7 @@ let UeSkeletalTickManageComponent = class UeSkeletalTickManageComponent extends 
         return !0
     }
     OnTick(t) {
-        t = t * MathUtils_1.MathUtils.MillisecondToSecond * (this.Entity.GetComponent(135)?.CurrentTimeScale ?? 1);
+        t = t * MathUtils_1.MathUtils.MillisecondToSecond * (this.Entity.GetComponent(136)?.CurrentTimeScale ?? 1);
         1 < this.Entity.GetTickInterval() && 0 === this.ForceDisableAnimDelaySet.size ? this.mYs?.SetDelayAnimTime(Math.min(MAX_TIME_DELAY_ANIM, t), Math.min(MAX_COLLECT_PERIOD_DELAY_ANIM, t / 2)) : this.I5r?.IsInFighting ? this.mYs?.SetDelayAnimTime(0, MAX_TIME_DELAY_ANIM) : this.mYs?.SetDelayAnimTime(0, Math.min(MAX_COLLECT_PERIOD_DELAY_ANIM, t)), 3 === this.TickMode && this.TakeOverModeTick(t), this.Psn()
     }
     TakeOverModeTick(t) {
@@ -158,7 +161,7 @@ let UeSkeletalTickManageComponent = class UeSkeletalTickManageComponent extends 
     ProxyTick(t, i = !1) {
         if (1 === this.TickType || 2 === this.TickType) {
             this.Rsn?.Start(), this.d3r = Time_1.Time.Frame;
-            var e = this.Entity.GetComponent(135)?.CurrentTimeScale,
+            var e = this.Entity.GetComponent(136)?.CurrentTimeScale,
                 s = t * this.TimeDilation * (void 0 === e || this.Tsn && 0 === e ? 1 : e);
             this.mYs?.AddDeltaForDelayAnim(s), this.gtc.length = 0;
             for (const h of this.SkeletalComps) {
@@ -177,7 +180,7 @@ let UeSkeletalTickManageComponent = class UeSkeletalTickManageComponent extends 
     AfterProxyTick(t) {
         if (1 === this.TickType) {
             this.Rsn?.Start();
-            var i = this.Entity.GetComponent(135)?.CurrentTimeScale,
+            var i = this.Entity.GetComponent(136)?.CurrentTimeScale,
                 e = t * this.TimeDilation * (void 0 === i || this.Tsn && 0 === i ? 1 : i);
             if (this.Tsn && (this.Tsn = !1, this.d3r !== Time_1.Time.Frame))
                 for (const s of this.SkeletalComps) s.KuroTickComponentOutside(t);
@@ -231,5 +234,5 @@ let UeSkeletalTickManageComponent = class UeSkeletalTickManageComponent extends 
         i ? this.yIC.delete(t) : this.yIC.add(t), 4 === this.TickMode && t.SetComponentTickEnabled(this.Active && !this.yIC.has(t))
     }
 };
-UeSkeletalTickManageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(127)], UeSkeletalTickManageComponent), exports.UeSkeletalTickManageComponent = UeSkeletalTickManageComponent;
+UeSkeletalTickManageComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(128)], UeSkeletalTickManageComponent), exports.UeSkeletalTickManageComponent = UeSkeletalTickManageComponent;
 //# sourceMappingURL=UeSkeletalTickManageComponent.js.map

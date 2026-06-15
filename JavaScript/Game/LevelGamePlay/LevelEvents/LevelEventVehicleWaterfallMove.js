@@ -22,8 +22,8 @@ class LevelEventVehicleWaterfallMove extends LevelGeneralBase_1.LevelEventBase {
     }
     n0l(e, t) {
         var i, s, o, r = Global_1.Global.BaseCharacter?.CharacterActorComponent,
-            l = r?.Entity.GetComponent(245),
-            n = l?.VehicleEntity?.GetComponent(263);
+            l = r?.Entity.GetComponent(246),
+            n = l?.VehicleEntity?.GetComponent(264);
         n ? (s = new GameSplineComponent_1.GameSplineComponent(e.SplineEntityId)).Initialize() ? (i = s.GetNumberOfSplinePoints()) < 2 ? (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[LevelEventExecVehicleAction] 攀瀑样条点数量不合法", ["SplineId", e.SplineEntityId], ["PointNum", i]), this.FinishExecute(!1)) : (o = s.GetWorldLocationAtSplinePoint(i - 1), s = s.GetWorldLocationAtSplinePoint(i - 2), o.Subtraction(s, MathUtils_1.MathUtils.CommonTempVector), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(r, MathUtils_1.MathUtils.CommonTempVector), MathUtils_1.MathUtils.CommonTempVector.Normalize() ? (o = this._ic(e.ChangeGravity?.GravityDirection), n.TryEnterWaterfallMove({
             SplineId: e.SplineEntityId,
             Direct: Vector_1.Vector.Create(MathUtils_1.MathUtils.CommonTempVector),

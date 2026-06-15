@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.NewSoundDetectTabItemDungeonItem = exports.NewSoundDetectTabItemDungeonData = exports.NewSoundDetectTabItemTitleItem = exports.NewSoundDetectTabItemTitleData = void 0;
+}), exports.NewSoundDetectTabItemDungeonItem = exports.NewSoundDetectTabItemDungeonData = exports.NewSoundDetectPreOpenTitleItem = exports.NewSoundDetectPreOpenTitleData = exports.NewSoundDetectTabItemTitleItem = exports.NewSoundDetectTabItemTitleData = void 0;
 const UE = require("ue"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
     SyncGridProxyAbstract_1 = require("../../Util/Grid/SyncGridProxyAbstract"),
@@ -41,6 +41,36 @@ class NewSoundDetectTabItemTitleItem extends SyncGridProxyAbstract_1.SyncGridPro
     }
 }
 exports.NewSoundDetectTabItemTitleItem = NewSoundDetectTabItemTitleItem;
+class NewSoundDetectPreOpenTitleData {
+    constructor(t) {
+        this.Data = t, this.GetTemplateIndex = () => 2, this.OnClickCallBack = void 0, this.CreateProxy = () => {
+            var t = new NewSoundDetectPreOpenTitleItem;
+            return t.OnClickCallBack = this.OnClickCallBack, t
+        }
+    }
+}
+exports.NewSoundDetectPreOpenTitleData = NewSoundDetectPreOpenTitleData;
+class NewSoundDetectPreOpenTitleItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
+    constructor() {
+        super(...arguments), this.Cjg = 0, this.Lrt = !1, this.OnClickCallBack = void 0, this.Yai = t => {
+            this.OnClickCallBack?.(this.Cjg, !this.Lrt)
+        }
+    }
+    OnRegisterComponent() {
+        this.ComponentRegisterInfos = [
+            [0, UE.UIExtendToggle]
+        ], this.BtnBindInfo = [
+            [0, this.Yai]
+        ]
+    }
+    OnStart() {}
+    Refresh(t) {
+        this.Cjg = t.Area, this.Lrt = t.IsVisible;
+        t = t.IsVisible ? 1 : 0;
+        this.GetExtendToggle(0)?.SetToggleState(t, !1)
+    }
+}
+exports.NewSoundDetectPreOpenTitleItem = NewSoundDetectPreOpenTitleItem;
 class NewSoundDetectTabItemDungeonData {
     constructor(t) {
         this.Data = t, this.GetTemplateIndex = () => 1, this.CreateProxy = () => {

@@ -30,6 +30,9 @@ class CommonQteContextBase {
         var t = ModelManager_1.ModelManager.CommonQteModel?.GetQteHandleId();
         return this.HandleId === t || this.GroupHandleId === t
     }
+    IsResponsible() {
+        return this.IsActive() && this.IsPending()
+    }
     Response() {
         this.OnResponse()
     }

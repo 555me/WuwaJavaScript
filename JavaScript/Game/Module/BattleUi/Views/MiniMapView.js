@@ -26,7 +26,7 @@ class MiniMapView extends BattleVisibleChildView_1.BattleVisibleChildView {
             WorldMapController_1.WorldMapController.OpenView(1, !0)
         }, this.RefreshShow = () => {
             var e, i, t;
-            this.Out && (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)?.Valid && (t = t.Entity.GetComponent(3)) && (e = this.GetItem(1), i = this.GetSprite(2), t = -(t.ActorRotationProxy.Yaw + 90), Math.abs(this.hN_.Yaw - t) > PLAYER_ROTATE_UPDATE_THRESHOLD && (this.hN_.Yaw = t, e.SetUIRelativeRotation(this.hN_)), t = ModelManager_1.ModelManager.CameraModel.CameraRotator.Yaw, this.aN_.Yaw = this.lN_(-(t + 90)), i.SetUIRelativeRotation(this.aN_))
+            this.Out && (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)?.Valid && (t = t.Entity.GetComponent(3)) && (e = this.GetItem(1), i = this.GetSprite(2), t = -(t.ActorRotationProxy.Yaw + 90), Math.abs(this.hN_.Yaw - t) > PLAYER_ROTATE_UPDATE_THRESHOLD && (this.hN_.Yaw = t, e.SetUIRelativeRotation(this.hN_)), t = ModelManager_1.ModelManager.CameraModel.MainModel.CameraRotator.Yaw, this.aN_.Yaw = this.lN_(-(t + 90)), i.SetUIRelativeRotation(this.aN_))
         }, this.Vut = () => {
             this.d3r !== Time_1.Time.Frame && (this.d3r = Time_1.Time.Frame, MiniMapView.Hut.Start(), this.jut(), MiniMapView.Hut.Stop())
         }
@@ -56,8 +56,8 @@ class MiniMapView extends BattleVisibleChildView_1.BattleVisibleChildView {
         ]
     }
     lN_(e) {
-        if (0 === ModelManager_1.ModelManager.CameraModel.CameraMode && ModelManager_1.ModelManager.CameraModel.FightCamera && ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent) {
-            var i = ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent.CurrentCamera,
+        if (0 === ModelManager_1.ModelManager.CameraModel.MainModel.CameraMode && ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera && ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent) {
+            var i = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent.CurrentCamera,
                 t = i.YawLimitMin,
                 t = (i.YawLimitMax - t) % 360;
             if (MathUtils_1.MathUtils.IsNearlyZero(t) || MathUtils_1.MathUtils.IsNearlyEqual(t, 360)) return MathUtils_1.MathUtils.Clamp(MathUtils_1.MathUtils.WrapAngle(e), i.WorldYawMin, i.WorldYawMax)

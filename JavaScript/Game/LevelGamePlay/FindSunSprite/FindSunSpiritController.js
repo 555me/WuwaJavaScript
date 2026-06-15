@@ -23,7 +23,7 @@ class FindSunSpiritController {
     static StartFindSunSpirit(e, r, i = 0) {
         const o = ModelManager_1.ModelManager.FindSunSpiritModel;
         o.Config = e, o.ResetTimes = 0, o.OnFindSunSpiritFinish = r;
-        var r = ModelManager_1.ModelManager.CameraModel?.CurrentCameraActor,
+        var r = ModelManager_1.ModelManager.CameraModel?.MainModel.CurrentCameraActor,
             r = (r && (o.CurrentCameraActor = r, cpp_1.FKuroGameBudgetAllocatorInterface.AddAssistantActor(r), Log_1.Log.CheckInfo()) && Log_1.Log.Info("LevelPlay", 48, "虚影找日灵，添加当前相机为辅助Actor"), Vector_1.Vector.Create()),
             r = (r.FromConfigVector(e.Pos), o.LevelPosition = r, Rotator_1.Rotator.Create()),
             a = e.Direction,

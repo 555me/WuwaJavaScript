@@ -18,7 +18,7 @@ const UE = require("ue"),
     PersonalOptionItem_1 = require("./PersonalOptionItem");
 class PersonalOptionView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.H8t = void 0, this.g8t = void 0, this.gLt = void 0, this.Nr0 = () => {
+        super(...arguments), this.H8t = void 0, this.g8t = void 0, this.gLt = void 0, this.PA0 = () => {
             var e = ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId();
             e && ControllerHolder_1.ControllerHolder.KuroSdkController.OpenProfileCard(e)
         }, this.J8t = (e, t, i) => {
@@ -64,7 +64,7 @@ class PersonalOptionView extends UiViewBase_1.UiViewBase {
             [18, UE.UIButtonComponent],
             [19, UE.UIText]
         ], this.BtnBindInfo = [
-            [18, this.Nr0]
+            [18, this.PA0]
         ]
     }
     OnAddEventListener() {

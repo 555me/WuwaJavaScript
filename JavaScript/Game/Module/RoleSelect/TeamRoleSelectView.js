@@ -80,7 +80,7 @@ class TeamRoleSelectView extends UiViewBase_1.UiViewBase {
         }, this.cHe = () => {
             let i = void 0;
             return (i = void 0 !== this.Pe?.OverrideGridProxyCreate ? this.Pe.OverrideGridProxyCreate() : new TeamRoleGrid_1.TeamRoleGrid).IsHighlightIndex = this.IsHighlightIndex, i.IsShowGray = this.IsShowGray, i.BindOnExtendToggleStateChanged(this.ToggleFunction), i.BindOnCanExecuteChange(this.CanExecuteChangeFunction), i
-        }, this.IsHighlightIndex = i => i === this.Pe?.Position, this.IsShowGray = i => !this.Pe?.CanUseSpecialTrialRole || !RoleUtils_1.RoleUtils.IsSpecialTrialRole(i), this.ToggleFunction = i => {
+        }, this.IsHighlightIndex = i => i === this.Pe?.Position, this.IsShowGray = i => !this.Pe?.CanUseSpecialTrialRole && RoleUtils_1.RoleUtils.IsSpecialTrialRole(i), this.ToggleFunction = i => {
             var t;
             1 === i.State && ((t = this.CurSelectRole?.GetDataId()) && ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.delete(t), t = i.Data, this.CurSelectRole = t, this.Zlo(), i = this.Vlo.indexOf(t), this.Flo.SelectGridProxy(i), t = this.CurSelectRole.GetDataId(), ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.add(t), this.e1o(t), this.F8t(t), this.U5t(t), this.Pe?.OnRoleSelect?.(t))
         }, this.CanExecuteChangeFunction = (i, t, e) => {
@@ -262,8 +262,9 @@ class TeamRoleSelectView extends UiViewBase_1.UiViewBase {
         1 === this.Pe?.ForFunction ? (i = HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon(), t = ModelManager_1.ModelManager.FunctionModel.IsOpen(10111), this.GetButton(3).RootUIComp.SetUIActive(!i && t)) : this.GetButton(3).RootUIComp.SetUIActive(!0)
     }
     gFm() {
-        var i, t;
-        1 === this.Pe?.ForFunction ? this.GetButton(9).RootUIComp.SetUIActive(!1) : (i = this.CurSelectRole?.GetDataId(), (t = this.Pe?.GetDetailButtonVisible) ? this.GetButton(9).RootUIComp.SetUIActive(t(i)) : this.GetButton(9).RootUIComp.SetUIActive(!0))
+        let i = !1;
+        var t, e;
+        (i = !(!ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance() && 1 !== this.Pe?.ForFunction) || i) ? this.GetButton(9).RootUIComp.SetUIActive(!1): (t = this.CurSelectRole?.GetDataId(), (e = this.Pe?.GetDetailButtonVisible) ? this.GetButton(9).RootUIComp.SetUIActive(e(t)) : this.GetButton(9).RootUIComp.SetUIActive(!0))
     }
     Kdf() {
         var i = this.Pe?.ShowLockPanel?.(this.CurSelectRole.GetDataId()) ?? !1;

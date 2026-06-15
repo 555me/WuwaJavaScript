@@ -61,7 +61,7 @@ class BattleLinkController extends ControllerBase_1.ControllerBase {
                 e = ConfigManager_1.ConfigManager.BattleLinkConfig.GetLinkParam(1);
                 if (e) {
                     this.MLd = new Map;
-                    for (var [i, a] of e.LinkBuffRoleMap.entries()) AbilityEvent_1.AbilityEvent.Add(t, 3, i, this.ELd), this.MLd.set(i, a)
+                    for (var [i, a] of e.LinkBuffRoleMap.entries()) AbilityEvent_1.AbilityEvent.Add(t, 4, i, this.ELd), this.MLd.set(i, a)
                 }
                 this.ILd = t
             }
@@ -70,7 +70,7 @@ class BattleLinkController extends ControllerBase_1.ControllerBase {
     static Nmt() {
         if (this.zHa) {
             if (this.zHa = !1, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnUpdateSceneTeam, this.dLe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam, this.dLe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CharUseSkill, this.BJe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUseSkill, this.BJe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CharOnRoleDead, this.pr1) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnRoleDead, this.pr1), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnRevive, this.vr1) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRevive, this.vr1), ModelManager_1.ModelManager.BattleLinkModel.CheckInSpecialBattleLink() && this.ILd && this.MLd)
-                for (const e of this.MLd.keys()) AbilityEvent_1.AbilityEvent.Remove(this.ILd, 3, e, this.ELd);
+                for (const e of this.MLd.keys()) AbilityEvent_1.AbilityEvent.Remove(this.ILd, 4, e, this.ELd);
             this.ILd = void 0, this.MLd = void 0
         }
     }
@@ -94,7 +94,7 @@ class BattleLinkController extends ControllerBase_1.ControllerBase {
     }
     static UseLinkSkill(e) {
         var t, i;
-        e && (this.Zqi ? ModelManager_1.ModelManager.BattleLinkModel.HasLinkEntityId(e.Id) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]触发队友大招失败, 该entity已触发过", ["entityId", e.Id]) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]触发队友大招成功", ["MessageId", this.Zqi], ["entityId", e.Id]), e = e.GetComponent(187), t = MathUtils_1.MathUtils.LongToBigInt(this.Zqi), (i = CommonParamById_1.configCommonParamById.GetLong54Config("LinkSkillNotifyBuff")) && e.AddBuff(i, {
+        e && (this.Zqi ? ModelManager_1.ModelManager.BattleLinkModel.HasLinkEntityId(e.Id) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]触发队友大招失败, 该entity已触发过", ["entityId", e.Id]) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]触发队友大招成功", ["MessageId", this.Zqi], ["entityId", e.Id]), e = e.GetComponent(188), t = MathUtils_1.MathUtils.LongToBigInt(this.Zqi), (i = CommonParamById_1.configCommonParamById.GetLong54Config("LinkSkillNotifyBuff")) && e.AddBuff(i, {
             InstigatorId: e.CreatureDataId,
             Reason: "触发Link大招",
             PreMessageId: t
@@ -130,7 +130,7 @@ class BattleLinkController extends ControllerBase_1.ControllerBase {
         var e = ModelManager_1.ModelManager.BattleLinkModel,
             t = e?.GetSplitScreenMainBp(),
             i = e?.GetSplitScreenSeq();
-        t && i && this.awa ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]分屏Seq开始播放"), AudioSystem_1.AudioSystem.SetState("sp_rogue_link_vo_reuse_burst", "vo_reuse"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 42, "[BattleLink]Link分屏开始播放"), e.InitBeforeStart(), e.PlayRoleAnim(), AudioSystem_1.AudioSystem.SetState("game_rogue_link_state", "in_link"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 42, "[BattleLink]Link音乐切入"), e.PlayRoleLinkAudio(), this.Mth = new UE.Rotator, e = ControllerHolder_1.ControllerHolder.CameraController.CameraRotator, this.Mth.Pitch = e.Pitch, this.Mth.Yaw = e.Yaw, this.Mth.Roll = e.Roll, CameraController_1.CameraController.SequenceCamera.PlayerComponent.SetBlendTime(0, 0), CameraController_1.CameraController.SequenceCamera.PlayerComponent.StopSequence(), e = ModelManager_1.ModelManager.CameraModel.SequenceCamera.DisplayComponent.CineCamera, this.awa.SetSequence(i), this.GPe.Add(e), this.awa.SetBindingByTag(seqCameraTag, this.GPe, !1), this.GPe.Empty(), this.GPe.Add(t), this.awa.SetBindingByTag(characterTag, this.GPe, !1), this.GPe.Empty(), CameraController_1.CameraController.EnterCameraMode(1), t.SetActorHiddenInGame(!1), t.Start(), this.awa.SequencePlayer.OnFinished.Clear(), this.awa.SequencePlayer.OnFinished.Add(this.uwa), this.awa.SequencePlayer.Play(), RenderUtil_1.RenderUtil.BeginPSOSyncMode()) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]分屏Seq播放失败"), this.LinkExplosionEnd())
+        t && i && this.awa ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]分屏Seq开始播放"), AudioSystem_1.AudioSystem.SetState("sp_rogue_link_vo_reuse_burst", "vo_reuse"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 42, "[BattleLink]Link分屏开始播放"), e.InitBeforeStart(), e.PlayRoleAnim(), AudioSystem_1.AudioSystem.SetState("game_rogue_link_state", "in_link"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 42, "[BattleLink]Link音乐切入"), e.PlayRoleLinkAudio(), this.Mth = new UE.Rotator, e = ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraRotator, this.Mth.Pitch = e.Pitch, this.Mth.Yaw = e.Yaw, this.Mth.Roll = e.Roll, CameraController_1.CameraController.MainModel.SequenceCamera.PlayerComponent.SetBlendTime(0, 0), CameraController_1.CameraController.MainModel.SequenceCamera.PlayerComponent.StopSequence(), e = ModelManager_1.ModelManager.CameraModel.MainModel.SequenceCamera.DisplayComponent.CineCamera, this.awa.SetSequence(i), this.GPe.Add(e), this.awa.SetBindingByTag(seqCameraTag, this.GPe, !1), this.GPe.Empty(), this.GPe.Add(t), this.awa.SetBindingByTag(characterTag, this.GPe, !1), this.GPe.Empty(), CameraController_1.CameraController.EnterCameraMode(1), t.SetActorHiddenInGame(!1), t.Start(), this.awa.SequencePlayer.OnFinished.Clear(), this.awa.SequencePlayer.OnFinished.Add(this.uwa), this.awa.SequencePlayer.Play(), RenderUtil_1.RenderUtil.BeginPSOSyncMode()) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]分屏Seq播放失败"), this.LinkExplosionEnd())
     }
     static LinkExplosionStart() {
         UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag("BattleLinkController.LinkExplosionStart"), this.dgl = !0, this.tJa = BattleUiControl_1.BattleUiControl.SetBattleViewInvisible(), GameModeController_1.GameModeController.SetTimeDilation(0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]分屏假时停开始")
@@ -139,7 +139,7 @@ class BattleLinkController extends ControllerBase_1.ControllerBase {
         if (UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag("BattleLinkController.LinkExplosionStart"), this.dgl = !1, this.tJa && BattleUiControl_1.BattleUiControl.SetBattleViewVisible(this.tJa), this.tJa = void 0, GameModeController_1.GameModeController.SetTimeDilation(1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]分屏假时停结束"), ModelManager_1.ModelManager.BattleLinkModel?.ResetLinkSkillStatus(), this.Zqi) {
             var i, a = MathUtils_1.MathUtils.LongToBigInt(this.Zqi),
                 n = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity,
-                o = n.GetComponent(187);
+                o = n.GetComponent(188);
             let e = void 0,
                 t = void 0;
             if (ModelManager_1.ModelManager.BattleLinkModel?.CheckInDreamLink() ? (e = CommonParamById_1.configCommonParamById.GetLong54ArrayConfig("LinkBrustBuffs"), t = CommonParamById_1.configCommonParamById.GetLong54ArrayConfig("LinkBrustBullets")) : (i = ModelManager_1.ModelManager.BattleLinkModel?.GetLinkConfig()) && (e = i.BuffIdsInBrust, t = i.BulletIdsInBrust), e)
@@ -157,7 +157,7 @@ class BattleLinkController extends ControllerBase_1.ControllerBase {
     }
     static yBu() {
         if (this.vBu && 0 !== this.vBu.length) {
-            var e = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(187);
+            var e = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(188);
             if (e) {
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]离开Link爆发状态, 开始移除Link爆发Buff");
                 for (const t of this.vBu) e.RemoveBuff(t, -1, "离开Link爆发状态移除buff")
@@ -166,7 +166,7 @@ class BattleLinkController extends ControllerBase_1.ControllerBase {
         }
     }
     static SetPlayerUltraSkillEnable(e) {
-        var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(220);
+        var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(221);
         t && (e ? t.RemoveTag(-732810197) : t.AddTag(-732810197))
     }
     static ShowLinkButton(e, t) {
@@ -242,8 +242,8 @@ class BattleLinkController extends ControllerBase_1.ControllerBase {
 }, BattleLinkController.uwa = () => {
     _a.Zza = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]分屏Seq播放结束"), AudioSystem_1.AudioSystem.SetState("sp_rogue_link_vo_reuse_burst", "none"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 42, "[BattleLink]Link分屏播放结束");
     var e = ModelManager_1.ModelManager.BattleLinkModel?.GetSplitScreenMainBp(),
-        e = (e?.End(), e?.SetActorHiddenInGame(!0), ModelManager_1.ModelManager.CameraModel.SequenceCamera.DisplayComponent.CineCamera);
-    e.GetAttachParentActor() && e.K2_DetachFromActor(), CameraController_1.CameraController.ExitCameraMode(1), _a.Mth && (CameraController_1.CameraController.FightCamera.LogicComponent.SetRotation(_a.Mth), _a.Mth = void 0), _a.LinkExplosionEnd(), RenderUtil_1.RenderUtil.EndPSOSyncMode()
+        e = (e?.End(), e?.SetActorHiddenInGame(!0), ModelManager_1.ModelManager.CameraModel.MainModel.SequenceCamera.DisplayComponent.CineCamera);
+    e.GetAttachParentActor() && e.K2_DetachFromActor(), CameraController_1.CameraController.ExitCameraMode(1), _a.Mth && (CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.SetRotation(_a.Mth), _a.Mth = void 0), _a.LinkExplosionEnd(), RenderUtil_1.RenderUtil.EndPSOSyncMode()
 }, BattleLinkController.JAl = e => {
     ModelManager_1.ModelManager.BattleLinkModel?.HandleLinkingStateNotify(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]接收Link状态改变通知", ["status", e.sT_], ["msgId", e._Vn])
 }, BattleLinkController.ZAl = e => {

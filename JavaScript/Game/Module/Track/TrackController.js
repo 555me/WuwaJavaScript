@@ -40,11 +40,11 @@ class TrackController extends ControllerBase_1.ControllerBase {
 }
 exports.TrackController = TrackController, (_a = TrackController).gRo = r => {
     if (r) {
-        var t = r.GetComponent(173);
+        var t = r.GetComponent(174);
         if (t?.Valid && "Compass" !== t.TrackConfigType) {
             var n = r.GetComponent(1).CreatureData.GetPbEntityInitData(),
                 a = (0, IComponent_1.getComponent)(n.ComponentsData, "InteractComponent"),
-                e = r.GetComponent(211);
+                e = r.GetComponent(212);
             if (!e || !e.HasTag(1196894179)) {
                 let e = 3;
                 a && (e = a.Range / 100), TrackController.StartTrack({

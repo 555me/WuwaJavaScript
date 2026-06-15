@@ -37,5 +37,5 @@ let UiHuluSkinDataComponent = class UiHuluSkinDataComponent extends UiModelCompo
         return this.SkinIdInternal !== CalabashSkinDefine_1.CALABASH_SKIN_DEFAULT_ID ? ConfigManager_1.ConfigManager.SkinConfig.GetCalabashSkinConfig(this.SkinIdInternal).SwitchEffect : EffectUtil_1.EffectUtil.GetEffectPath(CalabashSkinDefine_1.CALABASH_SWITCH_EFFECT_ID)
     }
 };
-UiHuluSkinDataComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(34)], UiHuluSkinDataComponent), exports.UiHuluSkinDataComponent = UiHuluSkinDataComponent;
+UiHuluSkinDataComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(35)], UiHuluSkinDataComponent), exports.UiHuluSkinDataComponent = UiHuluSkinDataComponent;
 //# sourceMappingURL=UiHuluSkinDataComponent.js.map

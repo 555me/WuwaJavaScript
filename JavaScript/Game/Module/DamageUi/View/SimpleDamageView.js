@@ -38,7 +38,7 @@ class SimpleDamageView extends UiPanelBase_1.UiPanelBase {
             let i = r.GetRandomOffsetX(),
                 e = r.GetRandomOffsetY();
             h && (i *= CRITICAL_OFFSET_SCALE, e *= CRITICAL_OFFSET_SCALE);
-            s = ControllerHolder_1.ControllerHolder.CameraController.CameraLocation, s = Vector_1.Vector.DistSquared(s, this.uFt), s = MathUtils_1.MathUtils.RangeClamp(s, DamageUiManager_1.DamageUiManager.MinDamageOffsetDistance, DamageUiManager_1.DamageUiManager.MaxDamageOffsetDistance, DamageUiManager_1.DamageUiManager.MaxDamageOffsetScale, DamageUiManager_1.DamageUiManager.MinDamageOffsetScale), s = (this.cFt = i * s, this.mFt = e * s, !StringUtils_1.StringUtils.IsEmpty(_));
+            s = ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraLocation, s = Vector_1.Vector.DistSquared(s, this.uFt), s = MathUtils_1.MathUtils.RangeClamp(s, DamageUiManager_1.DamageUiManager.MinDamageOffsetDistance, DamageUiManager_1.DamageUiManager.MaxDamageOffsetDistance, DamageUiManager_1.DamageUiManager.MaxDamageOffsetScale, DamageUiManager_1.DamageUiManager.MinDamageOffsetScale), s = (this.cFt = i * s, this.mFt = e * s, !StringUtils_1.StringUtils.IsEmpty(_));
             let t = void 0;
             t = s ? (_ = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById(_), ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(_) ?? "") : n ? "+" + a : a.toString();
             _ = this.h7c();

@@ -141,8 +141,8 @@ class MapMarkContainer {
         this.vlh.Flush();
         var a, e = MapUtil_1.MapUtil.ConvertWorldPositionToIndex(e),
             i = MapUtil_1.MapUtil.GetUpdateAroundIndex(e);
-        for (const o of i) {
-            var s = this.nUi.get(o);
+        for (const M of i) {
+            var s = this.nUi.get(M);
             if (s)
                 for (const h of s) this.hUi.has(h.MarkId) || 11 === h.MarkType || this.hUi.set(h.MarkId, h)
         }
@@ -158,9 +158,9 @@ class MapMarkContainer {
             this.aUi.clear()
         }
         for (const _ of i) {
-            var M = this.nUi.get(_);
-            if (M)
-                for (const p of M) t(p)
+            var o = this.nUi.get(_);
+            if (o)
+                for (const p of o) t(p)
         }
     }
     GDl() {
@@ -179,6 +179,17 @@ class MapMarkContainer {
         for (const n of t) this.nUi.get(n)?.forEach(e => {
             var t;
             (a?.(e) ?? !0) && (t = 9 !== r.MarkType && 22 !== r.MarkType || !MathUtils_1.MathUtils.IsNearlyZero(r.WorldPosition.Z) ? Vector_1.Vector.DistSquared(e.WorldPosition, r.WorldPosition) : Vector2D_1.Vector2D.DistSquared(Vector2D_1.Vector2D.Create(e.WorldPosition.X, e.WorldPosition.Y), Vector2D_1.Vector2D.Create(r.WorldPosition.X, r.WorldPosition.Y))) <= s && i.push([e, t])
+        });
+        return 0 < i.length && i.sort((e, t) => e[1] - t[1]), i
+    }
+    FindNearbyMarkItemsByPosition(r, e, a) {
+        this.vlh.Flush();
+        var t = MapUtil_1.MapUtil.GetQueryNearestIndexSet(r, e);
+        const i = [],
+            s = e * e;
+        for (const n of t) this.nUi.get(n)?.forEach(e => {
+            var t;
+            (a?.(e) ?? !0) && (t = Vector_1.Vector.DistSquared(e.WorldPosition, r)) <= s && i.push([e, t])
         });
         return 0 < i.length && i.sort((e, t) => e[1] - t[1]), i
     }

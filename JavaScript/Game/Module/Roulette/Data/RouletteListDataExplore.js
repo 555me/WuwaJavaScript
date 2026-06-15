@@ -44,7 +44,7 @@ class RouletteListDataExplore extends RouletteListDataBase_1.RouletteListDataBas
             this.StopListenRelatedTags(), this.FGm(e)
         }, this._B_ = (e, t) => {
             var i, r;
-            this.xGm?.Entity?.GetComponent(208) && (i = this.BGm, (r = this.kGm)[i.indexOf(e)] = t, this.L5_(i, r))
+            this.xGm?.Entity?.GetComponent(209) && (i = this.BGm, (r = this.kGm)[i.indexOf(e)] = t, this.L5_(i, r))
         }
     }
     GetRouletteIdList() {
@@ -76,6 +76,9 @@ class RouletteListDataExplore extends RouletteListDataBase_1.RouletteListDataBas
     }
     aCe() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.xie)
+    }
+    SetExtraItemIdReplace(e) {
+        return !!this.IsRouletteReplace() && (this.OGm = e, !0)
     }
     IsRouletteReplace() {
         return !!this.uB_
@@ -120,7 +123,7 @@ class RouletteListDataExplore extends RouletteListDataBase_1.RouletteListDataBas
         for (const s of e) this.BGm.push(s.TagId), this.kGm.push(!1)
     }
     FGm(e) {
-        var t = e?.Entity?.GetComponent(208),
+        var t = e?.Entity?.GetComponent(209),
             i = (this.StopListenRelatedTags(), this.BGm),
             r = this.kGm;
         for (let e = 0; e < i.length; e++) {
@@ -132,7 +135,7 @@ class RouletteListDataExplore extends RouletteListDataBase_1.RouletteListDataBas
     StopListenRelatedTags() {
         var e = this.xGm;
         if (e) {
-            var t = e.Entity?.GetComponent(208);
+            var t = e.Entity?.GetComponent(209);
             if (t)
                 for (const i of this.BGm) t.RemoveTagAddOrRemoveListener(i, this._B_);
             this.xGm = void 0

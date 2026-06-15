@@ -12,18 +12,18 @@ class RoleDevelopWorldDropEnoughTipsController {
     }
     static xmr() {
         var o = ModelManager_1.ModelManager.RoleDevelopModel;
-        !o.IsWorldDropTipShowing && o.HasPendingWorldDropTip() && (RoleDevelopWorldDropEnoughTipsController.ci0() ? o.AdvanceWorldDropTipToNext() && UiManager_1.UiManager.OpenView("RoleDevelopWorldDropEnoughTips") : RoleDevelopWorldDropEnoughTipsController.di0())
+        !o.IsWorldDropTipShowing && o.HasPendingWorldDropTip() && (RoleDevelopWorldDropEnoughTipsController.lS0() ? o.AdvanceWorldDropTipToNext() && UiManager_1.UiManager.OpenView("RoleDevelopWorldDropEnoughTips") : RoleDevelopWorldDropEnoughTipsController._S0())
     }
-    static ci0() {
+    static lS0() {
         var o = ModelManager_1.ModelManager.ItemModel;
         return o.IsWaitItemListEmpty() && o.IsWaitPhantomListEmpty() && o.IsWaitVillageInfrTreeListEmpty() && !UiManager_1.UiManager.IsViewOpen("NewItemTipsView") && !UiManager_1.UiManager.IsViewOpen("PhantomTipsView") && !UiManager_1.UiManager.IsViewOpen("VillageInfrNewTipsView")
     }
-    static di0() {
-        RoleDevelopWorldDropEnoughTipsController.mi0 || (RoleDevelopWorldDropEnoughTipsController.mi0 = TimerSystem_1.TimerSystem.Forever(RoleDevelopWorldDropEnoughTipsController.gi0, WAIT_INTERVAL_MS, void 0, void 0, "RoleDevelopWorldDropEnoughTips.WaitNewItemTips"))
+    static _S0() {
+        RoleDevelopWorldDropEnoughTipsController.uS0 || (RoleDevelopWorldDropEnoughTipsController.uS0 = TimerSystem_1.TimerSystem.Forever(RoleDevelopWorldDropEnoughTipsController.cS0, WAIT_INTERVAL_MS, void 0, void 0, "RoleDevelopWorldDropEnoughTips.WaitNewItemTips"))
     }
-    static fi0() {
-        var o = RoleDevelopWorldDropEnoughTipsController.mi0;
-        o && (RoleDevelopWorldDropEnoughTipsController.mi0 = void 0, o.Remove())
+    static dS0() {
+        var o = RoleDevelopWorldDropEnoughTipsController.uS0;
+        o && (RoleDevelopWorldDropEnoughTipsController.uS0 = void 0, o.Remove())
     }
     static GetCurrentDisplayItemId() {
         return ModelManager_1.ModelManager.RoleDevelopModel?.GetWorldDropTipCurrentEntry()?.DisplayItemId
@@ -32,8 +32,8 @@ class RoleDevelopWorldDropEnoughTipsController {
         var o = ModelManager_1.ModelManager.RoleDevelopModel;
         o && (o.IsWorldDropTipShowing = !1), RoleDevelopWorldDropEnoughTipsController.xmr()
     }
-}(exports.RoleDevelopWorldDropEnoughTipsController = RoleDevelopWorldDropEnoughTipsController).mi0 = void 0, RoleDevelopWorldDropEnoughTipsController.gi0 = () => {
+}(exports.RoleDevelopWorldDropEnoughTipsController = RoleDevelopWorldDropEnoughTipsController).uS0 = void 0, RoleDevelopWorldDropEnoughTipsController.cS0 = () => {
     var o = ModelManager_1.ModelManager.RoleDevelopModel;
-    o && o.HasPendingWorldDropTip() ? RoleDevelopWorldDropEnoughTipsController.ci0() && (RoleDevelopWorldDropEnoughTipsController.fi0(), RoleDevelopWorldDropEnoughTipsController.xmr()) : RoleDevelopWorldDropEnoughTipsController.fi0()
+    o && o.HasPendingWorldDropTip() ? RoleDevelopWorldDropEnoughTipsController.lS0() && (RoleDevelopWorldDropEnoughTipsController.dS0(), RoleDevelopWorldDropEnoughTipsController.xmr()) : RoleDevelopWorldDropEnoughTipsController.dS0()
 };
 //# sourceMappingURL=RoleDevelopWorldDropEnoughTipsController.js.map

@@ -45,7 +45,7 @@ class TsKuroLevelPlayPointLight {
 }
 let FlowerPollutionComponent = FlowerPollutionComponent_1 = class FlowerPollutionComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.uYC = void 0, this.cYC = void 0, this.dYC = void 0, this.mYC = [], this.gYC = [], this.fYC = void 0, this.CYC = void 0, this.pYC = [], this.vYC = void 0, this.u1t = void 0, this.n$t = void 0, this.yYC = void 0, this.SYC = "", this.MYC = void 0, this.EYC = void 0, this.IYC = !1, this.OnEnterPollutionRangeActions = [], this.OnLeavePollutionRangeActions = [], this.Gcp = !1, this.TYC = (o, e) => {
+        super(...arguments), this.uYC = void 0, this.cYC = void 0, this.dYC = void 0, this.mYC = [], this.gYC = [], this.fYC = void 0, this.CYC = void 0, this.pYC = [], this.vYC = void 0, this.u1t = void 0, this.n$t = void 0, this.yYC = void 0, this.SYC = "", this.MYC = void 0, this.EYC = void 0, this.IYC = !1, this.OnEnterPollutionRangeActions = [], this.OnLeavePollutionRangeActions = [], this.Hdp = !1, this.TYC = (o, e) => {
             var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(o)?.Entity?.CheckGetComponent(0)?.GetBaseInfo(),
                 i = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataIdByPbDataId(o),
                 n = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataIdByPbDataId(e),
@@ -62,7 +62,7 @@ let FlowerPollutionComponent = FlowerPollutionComponent_1 = class FlowerPollutio
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 72, "[FlowerPollutionComponent]: OnLightUpPointLight: 实体信息缺失", ["EntityId", this.Entity.Id], ["SourcePbDataId", o], ["TargetPbDataId", e])
         }, this.RYC = (t, o) => {
             var e;
-            this.u1t && ((e = Protocol_1.Aki.Protocol.l$C.create()).d$C = this.u1t.GetCreatureDataId(), e.eKn = t, e.UWC = !o, this.dYC?.has(t) ? this.dYC?.set(t, o) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 72, "[FlowerPollutionComponent]: OnSplinePollutionStateChanged: SplinePbDataId not found", ["PbDataId", this.u1t.GetPbDataId()], ["SplinePbDataId", t], ["IsRemovePollution", !o]), Net_1.Net.Send(28938, e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Level", 72, "[FlowerPollutionComponent]: OnSplinePollutionStateChanged", ["PbDataId", this.u1t.GetPbDataId()], ["SplinePbDataId", t], ["IsRemovePollution", !o])
+            this.u1t && ((e = Protocol_1.Aki.Protocol.l$C.create()).d$C = this.u1t.GetCreatureDataId(), e.eKn = t, e.kWC = !o, this.dYC?.has(t) ? this.dYC?.set(t, o) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 72, "[FlowerPollutionComponent]: OnSplinePollutionStateChanged: SplinePbDataId not found", ["PbDataId", this.u1t.GetPbDataId()], ["SplinePbDataId", t], ["IsRemovePollution", !o]), Net_1.Net.Send(28938, e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Level", 72, "[FlowerPollutionComponent]: OnSplinePollutionStateChanged", ["PbDataId", this.u1t.GetPbDataId()], ["SplinePbDataId", t], ["IsRemovePollution", !o])
         }
     }
     OnInitData(t) {
@@ -80,9 +80,9 @@ let FlowerPollutionComponent = FlowerPollutionComponent_1 = class FlowerPollutio
     OnEnd() {
         return this.uYC?.SetResult(void 0), this.uYC = void 0, this.vYC?.clear(), this.vYC = void 0, this.fYC?.clear(), this.fYC = void 0, this.CYC?.Empty(), this.CYC = void 0, this.dYC?.clear(), this.dYC = void 0, this.n$t = void 0, this.MYC = void 0, ControllerHolder_1.ControllerHolder.LevelGamePlayController.UnregisterFollowerPollution(this), !0
     }
-    Ocp() {
+    jdp() {
         var t;
-        Global_1.Global.BaseCharacter && this.u1t && (t = this.Gcp, this.Gcp = this.EYC.IsPositionPolluted(this.EYC.MaxFlowerRadius, Global_1.Global.BaseCharacter.D_K2_GetActorLocation()), this.Gcp !== t) && ((t = Protocol_1.Aki.Protocol.Ysp.create()).d$C = this.u1t.GetCreatureDataId(), t.eap = this.Gcp ? Protocol_1.Aki.Protocol.sap.Proto_EnterAction : Protocol_1.Aki.Protocol.sap.Proto_ExitAction, Net_1.Net.Call(24358, t, t => {
+        Global_1.Global.BaseCharacter && this.u1t && (t = this.Hdp, this.Hdp = this.EYC.IsPositionPolluted(this.EYC.MaxFlowerRadius, Global_1.Global.BaseCharacter.D_K2_GetActorLocation()), this.Hdp !== t) && ((t = Protocol_1.Aki.Protocol.Zsp.create()).d$C = this.u1t.GetCreatureDataId(), t.rap = this.Hdp ? Protocol_1.Aki.Protocol.sap.Proto_EnterAction : Protocol_1.Aki.Protocol.sap.Proto_ExitAction, Net_1.Net.Call(24358, t, t => {
             t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrStateIsRunning && t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckError() && Log_1.Log.Error("Level", 72, "[FlowerPollutionComponent]: CheckPlayerInPollutionRange: Failed", ["ErrorCode", t?.Q4n], ["EntityId", this.Entity.Id])
         }))
     }
@@ -102,7 +102,7 @@ let FlowerPollutionComponent = FlowerPollutionComponent_1 = class FlowerPollutio
                     for (const a of this.mYC) {
                         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a);
                         if (e?.Valid && e?.Entity?.Valid) {
-                            var i = e?.Entity?.CheckGetComponent(146);
+                            var i = e?.Entity?.CheckGetComponent(147);
                             if (i) {
                                 var n = e?.Entity?.CheckGetComponent(1);
                                 if (n) {
@@ -130,7 +130,7 @@ let FlowerPollutionComponent = FlowerPollutionComponent_1 = class FlowerPollutio
                     }
                     o && this.CYC && (this.EYC.PointLights = this.CYC)
                 }
-                this.EYC.Update(), this.Ocp()
+                this.EYC.Update(), this.jdp()
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 72, "[FlowerPollutionComponent]: Component is not valid", ["EntityId", this.Entity.Id])
     }
     async bYC(t, e) {
@@ -190,14 +190,14 @@ let FlowerPollutionComponent = FlowerPollutionComponent_1 = class FlowerPollutio
             for (var [e, i] of this.dYC) o.Set(e, i);
         return this.EYC.SplineValues = o, this.n$t.Owner.FinishAddComponent(this.EYC, !1, void 0), this.EYC.OnLightUpPointLight.Add(this.TYC), this.EYC.OnSplinePollutionStateChanged.Add(this.RYC), !0
     }
-    iLp() {
+    KPp() {
         this.EYC?.IsValid() && (this.EYC.OnLightUpPointLight.Remove(this.TYC), this.EYC.OnSplinePollutionStateChanged.Remove(this.RYC), this.EYC.K2_DestroyComponent(this.EYC), this.EYC = void 0), this.yYC?.IsValid() && (ActorSystem_1.ActorSystem.Put(`FlowerPollutionComponent_${this.u1t?.GetPbDataId()}_OnEnd`, this.yYC), this.yYC = void 0)
     }
     ClearFlowerPollution() {
-        this.iLp();
+        this.KPp();
         var t = RenderDataManager_1.RenderDataManager.Get().GetSceneInteractionMaterialParameterCollection();
         t?.IsValid() && UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.World, t, pollutionCenterSizeName, new UE.LinearColor(0, 0, 1, 2e3))
     }
 };
-FlowerPollutionComponent.wYC = "LoadCircularPackingAlongSplinePrimaryDataAsset", FlowerPollutionComponent.uYC = "WaitEntitiesActivate", FlowerPollutionComponent.PYC = "AddFlowerPollutionComponent", FlowerPollutionComponent.IYC = "AsyncTasksDone", FlowerPollutionComponent.cYC = "WaitSelfEntityStart", FlowerPollutionComponent = FlowerPollutionComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(354)], FlowerPollutionComponent), exports.FlowerPollutionComponent = FlowerPollutionComponent;
+FlowerPollutionComponent.wYC = "LoadCircularPackingAlongSplinePrimaryDataAsset", FlowerPollutionComponent.uYC = "WaitEntitiesActivate", FlowerPollutionComponent.PYC = "AddFlowerPollutionComponent", FlowerPollutionComponent.IYC = "AsyncTasksDone", FlowerPollutionComponent.cYC = "WaitSelfEntityStart", FlowerPollutionComponent = FlowerPollutionComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(358)], FlowerPollutionComponent), exports.FlowerPollutionComponent = FlowerPollutionComponent;
 //# sourceMappingURL=FlowerPollutionComponent.js.map

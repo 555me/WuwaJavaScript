@@ -35,7 +35,7 @@ class GachaContentInfo {
 exports.GachaContentInfo = GachaContentInfo;
 class GachaModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.IsCacheShowNewNotify = !1, this.MWt = void 0, this.EWt = 0, this.SWt = void 0, this.yWt = void 0, this.IWt = void 0, this.TWt = !0, this.LWt = "", this.DWt = void 0, this.RWt = [], this.UWt = new Map, this.AWt = [], this.h_p = 0
+        super(...arguments), this.IsCacheShowNewNotify = !1, this.MWt = void 0, this.EWt = 0, this.SWt = void 0, this.yWt = void 0, this.IWt = void 0, this.TWt = !0, this.LWt = "", this.DWt = void 0, this.RWt = [], this.UWt = new Map, this.AWt = [], this.dup = 0
     }
     static IsLimit(e) {
         return 0 !== e.BeginTime || 0 !== e.EndTime
@@ -133,7 +133,7 @@ class GachaModel extends ModelBase_1.ModelBase {
         for (const e of this.yWt) this.IWt.add(e)
     }
     UpdateCount(e, o, r) {
-        this.h_p = r, this.EWt -= o;
+        this.dup = r, this.EWt -= o;
         for (const t of this.GachaInfoArray)
             if (t.Id === e) {
                 t.TodayTimes += o, t.TotalTimes += o;
@@ -161,7 +161,7 @@ class GachaModel extends ModelBase_1.ModelBase {
         const o = new CustomPromise_1.CustomPromise,
             r = this.GetGachaSequencePath(e);
         var t = ResourceSystem_1.ResourceSystem.LoadAsync(r, UE.LevelSequence, e => {
-                this.UWt.set(r, e), UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(e, !0, !0), o.SetResult(!0)
+                this.UWt.set(r, e), UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(e, !0), o.SetResult(!0)
             }, 100, "Ui.GachaUi"),
             t = (this.RWt.push(t), await o.Promise, ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e));
         const a = new CustomPromise_1.CustomPromise;
@@ -172,20 +172,20 @@ class GachaModel extends ModelBase_1.ModelBase {
     GetGachaSequencePath(e) {
         var o = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(e);
         if (2 === ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e)) {
-            e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewType(this.h_p), e = e ? ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(e) : void 0, e = void 0 === e || e.WeaponUseGachaAnim ? o.ShowSequence : WEAPON_DEFAULT_SEQID, e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaWeaponSeqConfigById(e);
+            e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewType(this.dup), e = e ? ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(e) : void 0, e = void 0 === e || e.WeaponUseGachaAnim ? o.ShowSequence : WEAPON_DEFAULT_SEQID, e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaWeaponSeqConfigById(e);
             if (e) return e.SequencePath
         }
         return ConfigManager_1.ConfigManager.GachaConfig.GetGachaSequenceConfigById(o.ShowSequence).SequencePath
     }
     GetGachaSequenceEndFrame(e) {
         var o;
-        return 2 !== ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e) ? 190 : (e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(e), o = void 0 === (o = (o = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewType(this.h_p)) ? ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(o) : void 0) || o.WeaponUseGachaAnim ? e.ShowSequence : WEAPON_DEFAULT_SEQID, ConfigManager_1.ConfigManager.GachaConfig.GetGachaWeaponSeqConfigById(o).BeforeEndFrame)
+        return 2 !== ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e) ? 190 : (e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaTextureInfo(e), o = void 0 === (o = (o = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewType(this.dup)) ? ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(o) : void 0) || o.WeaponUseGachaAnim ? e.ShowSequence : WEAPON_DEFAULT_SEQID, ConfigManager_1.ConfigManager.GachaConfig.GetGachaWeaponSeqConfigById(o).BeforeEndFrame)
     }
     ReleaseLoadGachaSequence() {
         for (const e of this.RWt) ResourceSystem_1.ResourceSystem.CancelAsyncLoad(e);
         for (const o of this.AWt) UiModelResourcesManager_1.UiModelResourcesManager.CancelUiModelResourceLoad(o);
         this.UWt.forEach(e => {
-            UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(e, !1, !0)
+            UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(e, !1)
         }), this.UWt.clear()
     }
     IsRolePool(e) {

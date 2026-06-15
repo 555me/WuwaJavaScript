@@ -153,9 +153,7 @@ class FloroRanchShopView extends UiViewBase_1.UiViewBase {
     tLu(t) {
         var i, e, o = ModelManager_1.ModelManager.FloroRanchGamePlayModel.DiamondData,
             o = (this.MOu.SetCurrencyData(o), this.TAu.D1u);
-        this.GetButton(1)?.RootUIComp.SetUIActive(o), o && (o = this.TAu.N2s[0].m9n, e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.DiamondData.GetAmount() >= o, (i = this.GetText(3)).SetText("-" + o), i.SetChangeColor(!e, i.changeColor), o = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCurrencyConfig(2), this.SetTextureByPath(o.GetSmallIcon(), this.GetTexture(2)), e = this.TAu.JOu, this.GetText(4)?.ShowTextNew(0 < e ? "Farm_Edit5" : "Farm_Edit4"), this.GetItem(29)?.SetUIActive(0 < e), this.GetText(30)?.SetText("" + e));
-        for (const r of this.XRu) r.SetSelectState(!1);
-        this.KRu.RefreshByDataAsync(this.ShopItemDataList).then(() => {
+        this.GetButton(1)?.RootUIComp.SetUIActive(o), o && (o = this.TAu.N2s[0].m9n, e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.DiamondData.GetAmount() >= o, (i = this.GetText(3)).SetText("-" + o), i.SetChangeColor(!e, i.changeColor), o = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCurrencyConfig(2), this.SetTextureByPath(o.GetSmallIcon(), this.GetTexture(2)), e = this.TAu.JOu, this.GetText(4)?.ShowTextNew(0 < e ? "Farm_Edit5" : "Farm_Edit4"), this.GetItem(29)?.SetUIActive(0 < e), this.GetText(30)?.SetText("" + e)), this.KRu.RefreshByDataAsync(this.ShopItemDataList).then(() => {
             this.Ypd(t), ControllerHolder_1.ControllerHolder.UiNavigationNewController.MarkViewHandleRefreshNavigationDirty()
         })
     }

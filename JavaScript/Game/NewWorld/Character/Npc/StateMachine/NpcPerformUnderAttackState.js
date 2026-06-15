@@ -5,6 +5,8 @@ Object.defineProperty(exports, "__esModule", {
 const CommonDefine_1 = require("../../../../../Core/Define/CommonDefine"),
     TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem"),
     Vector_1 = require("../../../../../Core/Utils/Math/Vector"),
+    EventDefine_1 = require("../../../../Common/Event/EventDefine"),
+    EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     NpcPerceptionReactionUtil_1 = require("./Common/NpcPerceptionReactionUtil"),
     NpcPerformBaseState_1 = require("./NpcPerformBaseState"),
     BUBBLE_TIME = 3;
@@ -13,7 +15,7 @@ class NpcPerformUnderAttackState extends NpcPerformBaseState_1.NpcPerformBaseSta
         super(...arguments), this.pir = !1, this.btr = 0, this.qtr = void 0, this.vir = Vector_1.Vector.Create(), this.Gtr = void 0
     }
     CanChangeFrom(e) {
-        var t = this.Owner.Entity.GetComponent(202);
+        var t = this.Owner.Entity.GetComponent(203);
         return this.pir && 1 === e && !t.IsInPlot
     }
     SetDefaultDirect(e) {
@@ -24,15 +26,17 @@ class NpcPerformUnderAttackState extends NpcPerformBaseState_1.NpcPerformBaseSta
     }
     OnEnter(e) {
         this.Gtr = e;
-        e = this.Owner.Entity.GetComponent(202);
-        e?.HasBrain && this.Owner.Entity.GetComponent(50)?.StopMove(!1), e?.StopPerformMontage(3, {
+        e = this.Owner.Entity.GetComponent(203);
+        e?.HasBrain && this.Owner.Entity.GetComponent(50)?.StopMove(!1), e?.IsMontagePlaying() && e.StopPerformMontage(3, {
             Method: 0,
             BlendOutTime: 0
         }), this.pir || TimerSystem_1.TimerSystem.Delay(() => {
             this.StateMachine.Switch(this.Gtr)
-        }, BUBBLE_TIME * CommonDefine_1.MILLIONSECOND_PER_SECOND), NpcPerceptionReactionUtil_1.NpcPerceptionReactionUtil.ShowHeadDialog(this.Owner.Entity, this.btr, this.qtr)
+        }, BUBBLE_TIME * CommonDefine_1.MILLIONSECOND_PER_SECOND), NpcPerceptionReactionUtil_1.NpcPerceptionReactionUtil.ShowHeadDialog(this.Owner.Entity, this.btr, this.qtr), EventSystem_1.EventSystem.EmitWithTarget(this.Owner, EventDefine_1.EEventName.OnNpcBeenAttackedStart)
     }
-    OnExit(e) {}
+    OnExit(e) {
+        EventSystem_1.EventSystem.EmitWithTarget(this.Owner, EventDefine_1.EEventName.OnNpcBeenAttackedEnd)
+    }
     OnDestroy() {}
 }
 exports.NpcPerformUnderAttackState = NpcPerformUnderAttackState;

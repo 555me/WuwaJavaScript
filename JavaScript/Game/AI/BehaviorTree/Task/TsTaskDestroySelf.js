@@ -25,7 +25,7 @@ class TsTaskDestroySelf extends TsTaskAbortImmediatelyBase_1.default {
         r ? (t = r.CharActorComp, o = r.CharActorComp.Entity.GetComponent(52), this.TsIsPause ? (o?.DisableAi("玩家主控权"), t.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player && TimerSystem_1.TimerSystem.Next(e => {
             var s = r.CharActorComp,
                 t = r.CharActorComp.Entity;
-            t.GetComponent(52) && (Global_1.Global.CharacterController.Possess(s.Actor), (s = t.GetComponent(191)) && s.StopMove(!1, "TsTaskDestroySelf.ReceiveExecuteAI"), (s = t.GetComponent(69)).ClearMoveVectorCache(), s.SetActive(!0))
+            t.GetComponent(52) && (Global_1.Global.CharacterController.Possess(s.Actor), (s = t.GetComponent(192)) && s.StopMove(!1, "TsTaskDestroySelf.ReceiveExecuteAI"), (s = t.GetComponent(69)).ClearMoveVectorCache(), s.SetActive(!0))
         })) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "已废弃的行为树任务节点", ["Type", e.GetClass().GetName()]), this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", e.GetClass().GetName()]), this.FinishExecute(!1))
     }
 }

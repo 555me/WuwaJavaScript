@@ -224,7 +224,7 @@ class EditFormationView extends UiTickViewBase_1.UiTickViewBase {
     }
     T5t(e) {
         var i = (ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(e))?.GetRoleSkinId();
-        void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[Game.EditFormationView] 没有皮肤ID", ["roleId", e]) : (e = ConfigManager_1.ConfigManager.AudioConfig?.GetRoleConfig(i)?.JoinTeamEvent) && (AudioSystem_1.AudioSystem.PostEvent(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[Game.EditFormationView] PostEvent", ["Event", e], ["skinId", i])
+        void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[Game.EditFormationView] 没有皮肤ID", ["roleId", e]) : (e = ConfigManager_1.ConfigManager.AudioConfig?.GetRoleConfig(i)?.JoinTeamEvent) && (AudioSystem_1.AudioSystem.PostEvent("play_ui_fx_spl_team_role_choose"), AudioSystem_1.AudioSystem.PostEvent(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[Game.EditFormationView] PostEvent", ["Event", e], ["skinId", i])
     }
     k4t(e) {
         var i = this.GetButton(8).GetOwner().GetComponentByClass(UE.UIItem.StaticClass());

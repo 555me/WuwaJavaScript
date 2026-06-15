@@ -56,7 +56,7 @@ class BornState extends VehicleStateBase_1.VehicleStateBase {
     }
     d2f() {
         var t = this.BlackBoard.RoadNetworkNavigationComponent.Entity;
-        t && t.Valid && (t = t.GetComponent(145)) && (t = t.GetAudioControlConfig()) && "Traffic" === t.Type && (this.BlackBoard.HornAudio = (0, AudioSystem_1.parseAudioEventPath)(t.HornAudio), this.BlackBoard.BrakingAudio = (0, AudioSystem_1.parseAudioEventPath)(t.BrakingAudio), this.BlackBoard.BrakingShortAudio = (0, AudioSystem_1.parseAudioEventPath)(t.BrakingShortAudio), this.BlackBoard.EngineAudio = (0, AudioSystem_1.parseAudioEventPath)(t.EngineAudio))
+        t && t.Valid && (t = t.GetComponent(146)) && (t = t.GetAudioControlConfig()) && "Traffic" === t.Type && (this.BlackBoard.HornAudio = (0, AudioSystem_1.parseAudioEventPath)(t.HornAudio), this.BlackBoard.BrakingAudio = (0, AudioSystem_1.parseAudioEventPath)(t.BrakingAudio), this.BlackBoard.BrakingShortAudio = (0, AudioSystem_1.parseAudioEventPath)(t.BrakingShortAudio), this.BlackBoard.EngineAudio = (0, AudioSystem_1.parseAudioEventPath)(t.EngineAudio))
     }
     ZNm(t) {
         Math.abs(t.X) < MathCommon_1.MathCommon.KindaSmallNumber && (t.X = 0), Math.abs(t.Y) < MathCommon_1.MathCommon.KindaSmallNumber && (t.Y = 0), Math.abs(t.Z) < MathCommon_1.MathCommon.KindaSmallNumber && (t.Z = 0)

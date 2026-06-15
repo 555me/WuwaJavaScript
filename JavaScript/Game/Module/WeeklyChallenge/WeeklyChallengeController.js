@@ -14,7 +14,7 @@ class WeeklyChallengeController extends UiControllerBase_1.UiControllerBase {
         return !0
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(20903, WeeklyChallengeController.Qgp)
+        Net_1.Net.Register(20903, WeeklyChallengeController.ICp)
     }
     static OnUnRegisterNetEvent() {
         Net_1.Net.UnRegister(20903)
@@ -27,17 +27,17 @@ class WeeklyChallengeController extends UiControllerBase_1.UiControllerBase {
     }
     static async RequestWeeklyFrameworkInfo() {
         var e;
-        return !!ModelManager_1.ModelManager.FunctionModel.IsOpen(10155) && (e = Protocol_1.Aki.Protocol.Cgp.create(), !!(e = await Net_1.Net.CallAsync(25913, e))) && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (ModelManager_1.ModelManager.WeeklyChallengeModel.RefreshData(e.Mgp), !0)
+        return !!ModelManager_1.ModelManager.FunctionModel.IsOpen(10155) && (e = Protocol_1.Aki.Protocol.Lfp.create(), !!(e = await Net_1.Net.CallAsync(25913, e))) && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (ModelManager_1.ModelManager.WeeklyChallengeModel.RefreshData(e.Ufp), !0)
     }
     static RequestWeeklyFrameworkScoreReward(r) {
-        var e = Protocol_1.Aki.Protocol.ygp.create();
+        var e = Protocol_1.Aki.Protocol.Pfp.create();
         e.B6n = r, Net_1.Net.Call(29040, e, e => {
             e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24088) : ModelManager_1.ModelManager.WeeklyChallengeModel.OnScoreTasksClaimed(r))
         })
     }
 }(exports.WeeklyChallengeController = WeeklyChallengeController).xkt = () => {
     ModelManager_1.ModelManager.WeeklyChallengeModel.InitGoalData(), WeeklyChallengeController.RequestWeeklyFrameworkInfo()
-}, WeeklyChallengeController.Qgp = e => {
-    ModelManager_1.ModelManager.WeeklyChallengeModel.RefreshData(e.Mgp)
+}, WeeklyChallengeController.ICp = e => {
+    ModelManager_1.ModelManager.WeeklyChallengeModel.RefreshData(e.Ufp)
 };
 //# sourceMappingURL=WeeklyChallengeController.js.map

@@ -22,7 +22,7 @@ class GameAudioModel extends ModelBase_1.ModelBase {
     }
     CheckAudioProbabilityInfo(t, o, e, i = !0, r = !0, n = !0) {
         if (!e) return !0;
-        var s = EntitySystem_1.EntitySystem.GetComponent(t, 314)?.GetMorphData()?.ModelId ?? 0;
+        var s = EntitySystem_1.EntitySystem.GetComponent(t, 316)?.GetMorphData()?.ModelId ?? 0;
         if (n && s && !ControllerHolder_1.ControllerHolder.GameAudioController.CheckMorphAudioPlay(s, o)) return !1;
         if (!e.TagProbability || 0 === e.TagProbability.Num()) {
             if (0 === e.DefaultCooldownTime) return EntityCooldownProbability_1.EntityCooldownProbability.GetProbability(e.DefaultProbability);
@@ -39,7 +39,7 @@ class GameAudioModel extends ModelBase_1.ModelBase {
         return d.CheckPlayAudio(o, e, i, r)
     }
     UpdateAudioCooldownRecord(t, o, e, i, r = !0) {
-        var n = EntitySystem_1.EntitySystem.GetComponent(t, 314)?.GetMorphData()?.ModelId ?? 0,
+        var n = EntitySystem_1.EntitySystem.GetComponent(t, 316)?.GetMorphData()?.ModelId ?? 0,
             t = this.kq1(t, n);
         this.u_l.get(t).UpdateCooldownRecord(o, e, i, r)
     }

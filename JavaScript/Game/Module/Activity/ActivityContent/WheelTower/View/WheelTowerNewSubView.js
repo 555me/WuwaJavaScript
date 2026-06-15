@@ -10,6 +10,7 @@ const UE = require("ue"),
     ControllerHolder_1 = require("../../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../../Manager/ModelManager"),
     UiManager_1 = require("../../../../../Ui/UiManager"),
+    ActivityControllerHolder_1 = require("../../../ActivityControllerHolder"),
     ActivitySubViewBase_1 = require("../../../View/SubView/ActivitySubViewBase"),
     ActivitySubViewGeneralInfo_1 = require("../../../View/SubView/ActivitySubViewGeneralInfo"),
     ActivityCircleButtonItem_1 = require("../../UniversalComponents/Functional/ActivityCircleButtonItem");
@@ -47,7 +48,7 @@ class WheelTowerNewSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         var e = [],
             i = this.GetItem(0),
             i = (this.P4c = new WheelTowerSubViewGeneralInfo, this.P4c.SetData(this.ActivityBaseData), e.push(this.P4c.CreateThenShowByActorAsync(i.GetOwner())), this.GetItem(4));
-        this.uuf = new ActivityCircleButtonItem_1.ActivityCircleButtonItem, e.push(this.uuf.CreateThenShowByActorAsync(i.GetOwner())), this.lXg = new ActivityCircleButtonItem_1.ActivityCircleButtonItem, e.push(this.lXg.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), e.push(this.GBg()), await Promise.all(e)
+        this.uuf = new ActivityCircleButtonItem_1.ActivityCircleButtonItem, e.push(this.uuf.CreateThenShowByActorAsync(i.GetOwner())), this.lXg = new ActivityCircleButtonItem_1.ActivityCircleButtonItem, e.push(this.lXg.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), e.push(this.GBg()), e.push(ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestMedalInfo()), await Promise.all(e)
     }
     OnStart() {
         this.P4c?.SetClickFunc(this.VWu), this.P4c?.SetBtnText("PrefabTextItem_3920397242_Text"), this.uuf?.SetOnClick(this.hoc), this.lXg?.SetOnClick(this.q_C), this.GetText(3).SetUIActive(!1), this.GetText(9).SetUIActive(!1), this.OnRefreshView()
@@ -92,7 +93,9 @@ class WheelTowerNewSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         this.uuf?.SetUiActive(t), t && (e = (t = ModelManager_1.ModelManager.WheelTowerModel).ActivityData.GetReceivedSeasonRewardIds().length, i = t.ActivityData.GetSeasonTaskList().length, this.lXg?.SetSubText(e + "/" + i), this.lXg?.SetRedDotVisible(t.ActivityData.ShouldShowSeasonRewardRedDot()), e = t.ActivityData.GetCurrentRewardProgress(), i = t.ActivityData.GetTotalRewardProgress(), this.uuf?.SetSubText(e + "/" + i), this.uuf?.SetRedDotVisible(this.ActivityBaseData.ShouldShowRewardRedDot()))
     }
     WGd() {
-        this.P4c?.SetFunctionRedDotVisible(this.ActivityBaseData.CheckFirstOpenPage())
+        var e = ModelManager_1.ModelManager.WheelTowerModel.ActivityData.GetCurrentSeasonId(),
+            e = this.ActivityBaseData.CheckFirstOpenPage() || ModelManager_1.ModelManager.WheelTowerModel.HasUnreadSeasonMedalRedDot(e);
+        this.P4c?.SetFunctionRedDotVisible(e)
     }
     SXg() {
         var e = this.ActivityBaseData.IsLevelUnlocked(!0),

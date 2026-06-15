@@ -72,7 +72,7 @@ class RewardPanelItem extends GridProxyAbstract_1.GridProxyAbstract {
         this._Ne = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid, this._Ne.Initialize(e)
     }
     Refresh(e, t, i) {
-        this.$Tt = e, this._Ne.RefreshByConfigId(this.$Tt.Id, this.$Tt.Num), this._Ne.SetReceivedVisible(this.$Tt.Received)
+        this.$Tt = e, this._Ne.RefreshByConfigId(this.$Tt.Id, this.$Tt.Num, void 0, this.$Tt.Received, this.$Tt.IsDoubleRewardVisible ?? !1), this._Ne.SetReceivedVisible(this.$Tt.Received)
     }
     OnBeforeDestroy() {
         this.$Tt = void 0

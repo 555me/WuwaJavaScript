@@ -65,7 +65,7 @@ class PinballTaskData {
 exports.PinballTaskData = PinballTaskData;
 class PinballActivityData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.Lko = new Map, this.RoleDataMap = new Map, this.zQp = new Map, this.hXp = new Map, this.lXp = new Map, this.gNC = new Map, this.Qcp = new Map, this.RNp = new Map, this.Xcp = [], this.x0f = new Map, this.Shp = 0, this.DWC = 0, this.Ycp = [], this.q6c = new Map, this.t6C = new Map, this.LEu = new Map, this.ShopId = 0, this.ue1 = [], this.YTf = void 0, this.ncp = void 0, this.LevelFormationMap = new Map
+        super(...arguments), this.Lko = new Map, this.RoleDataMap = new Map, this.vs0 = new Map, this.Aa0 = new Map, this.Ua0 = new Map, this.gNC = new Map, this.Zdp = new Map, this.z7p = new Map, this.emp = [], this.x0f = new Map, this.Tlp = 0, this.UWC = 0, this.tmp = [], this.q6c = new Map, this.t6C = new Map, this.LEu = new Map, this.ShopId = 0, this.ue1 = [], this.YTf = void 0, this._dp = void 0, this.LevelFormationMap = new Map
     }
     PhraseEx(t) {
         ModelManager_1.ModelManager.PinballModel.SetActivityId(this.Id);
@@ -73,7 +73,7 @@ class PinballActivityData extends ActivityData_1.ActivityBaseData {
         if (e) {
             for (const a of e.nPC) this.UpdateChapterData(a);
             for (const r of e.sPC) this.UpdateLevelData(r);
-            this.zcp();
+            this.imp();
             var i = e.fUs?.fUs;
             if (i && 0 < i.length)
                 for (const s of i) this.UpdateRoleByServerData(s);
@@ -81,7 +81,7 @@ class PinballActivityData extends ActivityData_1.ActivityBaseData {
             if (i && 0 < i.length)
                 for (const t of i) this.UpdateWeaponData(t);
             e = t.oPC, i = (e?.nAu && this.InitTaskData(e.nAu), PinballActivityByActivityId_1.configPinballActivityByActivityId.GetConfig(this.Id));
-            this.ShopId = i?.ShopId ?? DEFAULT_SHOP_ID, e?.mrp && this.zrp(e?.mrp), this.UpdateRoleWeaponRedDot()
+            this.ShopId = i?.ShopId ?? DEFAULT_SHOP_ID, e?.mrp && this.Jrp(e?.mrp), this.UpdateRoleWeaponRedDot()
         }
     }
     MZC(t) {
@@ -123,16 +123,16 @@ class PinballActivityData extends ActivityData_1.ActivityBaseData {
         for (const t of this.gNC.keys()) this.AddGmUnlockChapterId(t)
     }
     AddGmUnlockChapterId(t) {
-        this.Xcp.includes(t) || this.Xcp.push(t)
+        this.emp.includes(t) || this.emp.push(t)
     }
     RemoveGmUnlockChapterId(e) {
-        this.Xcp = this.Xcp.filter(t => t !== e)
+        this.emp = this.emp.filter(t => t !== e)
     }
     RemoveAllGmUnlockChapterId() {
-        this.Xcp = []
+        this.emp = []
     }
     IsGmUnlockChapter(t) {
-        return this.Xcp.includes(t)
+        return this.emp.includes(t)
     }
     SetGmPassedChapter(t, e) {
         t = this.gNC.get(t);
@@ -169,7 +169,7 @@ class PinballActivityData extends ActivityData_1.ActivityBaseData {
     }
     GetDailyChapterData() {
         for (const t of this.gNC.values())
-            if (t.LevelIds.includes(this.Shp)) return t
+            if (t.LevelIds.includes(this.Tlp)) return t
     }
     GetChapterData(t) {
         return this.gNC.get(t)
@@ -183,31 +183,31 @@ class PinballActivityData extends ActivityData_1.ActivityBaseData {
         var e, i = this.gNC.get(t);
         return i && (t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballChapterConfigById(t)) && (e = TimeUtil_1.TimeUtil.GetServerTime(), i.UnlockTime <= e) ? (i = t.PreChapterId, this.IsChapterPassed(i) ? 1 : 0) : -1
     }
-    zcp() {
-        if (0 === this.Qcp.size)
+    imp() {
+        if (0 === this.Zdp.size)
             for (const e of this.gNC.keys()) {
                 var t = this.GetChapterLockStatus(e);
-                this.Qcp.set(e, 1 === t)
+                this.Zdp.set(e, 1 === t)
             }
     }
     IsNewChapterUnlocked(t) {
-        this.LNp(t);
-        var e = this.RNp.get(t) ?? !1;
-        return e && this.RNp.set(t, !1), e
+        this.J7p(t);
+        var e = this.z7p.get(t) ?? !1;
+        return e && this.z7p.set(t, !1), e
     }
-    LNp(t) {
-        var e = this.Qcp.get(t) ?? !1,
+    J7p(t) {
+        var e = this.Zdp.get(t) ?? !1,
             i = 1 === this.GetChapterLockStatus(t);
-        i && e !== i && (this.RNp.set(t, !0), 0 === this.wNp(t)) && this.bNp(t, 1), this.Qcp.set(t, i)
+        i && e !== i && (this.z7p.set(t, !0), 0 === this.Z7p(t)) && this.e9p(t, 1), this.Zdp.set(t, i)
     }
-    wNp(t) {
+    Z7p(t) {
         return ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 0, t, 0)
     }
-    bNp(t, e) {
+    e9p(t, e) {
         ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, 0, t, 0, e)
     }
     HasNewChapterRedDot(t) {
-        return this.LNp(t), 1 === this.wNp(t)
+        return this.J7p(t), 1 === this.Z7p(t)
     }
     HasAnyNewChapterRedDot() {
         var t = this.GetDailyChapterData()?.ChapterId ?? 0;
@@ -219,7 +219,7 @@ class PinballActivityData extends ActivityData_1.ActivityBaseData {
         return !!this.HasNewChapterRedDot(t) && (this.SetChapterRedDotAsRead(t), !0)
     }
     SetChapterRedDotAsRead(t) {
-        this.bNp(t, 2), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
+        this.e9p(t, 2), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     IsChapterPassed(t) {
         if (0 !== t) {
@@ -234,30 +234,30 @@ class PinballActivityData extends ActivityData_1.ActivityBaseData {
         for (const t of this.x0f.keys()) this.AddGmUnlockLevelId(t)
     }
     AddGmUnlockLevelId(t) {
-        this.Ycp.includes(t) || this.Ycp.push(t)
+        this.tmp.includes(t) || this.tmp.push(t)
     }
     RemoveAllGmUnlockLevelId() {
-        this.Ycp = []
+        this.tmp = []
     }
     IsGmUnlockLevel(t) {
-        return this.Ycp.includes(t)
+        return this.tmp.includes(t)
     }
     UpdateLevelData(t) {
         let e = this.x0f.get(t.v9n);
         e || ((e = new PinballLevelData_1.PinballLevelRecordData).LevelId = t.v9n, e.ChapterId = this.GetChapterIdByLevel(t.v9n));
         var i, a = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(t.v9n),
-            r = (e.LevelShowType = a.Type, 4 === e.LevelShowType && (this.Shp = t.v9n), t.eNC),
+            r = (e.LevelShowType = a.Type, 4 === e.LevelShowType && (this.Tlp = t.v9n), t.eNC),
             s = t.ZFC,
             n = t.cPC,
             o = t.tNC;
-        r && (i = this.GetLevelMaxScore(t.v9n), 0 < r._PC ? (i = r._PC >= i, e.PassStatus = i ? 0 : 1) : e.PassStatus = 2, e.LevelScore = r._PC), s && (i = s.lPC, s = (r = this.BWC(i, a.StarCond)).length, i = a.StarCond.length, e.PassStatus = 0 < s ? i <= s ? 0 : 1 : 2, e.LevelStarConditionIds = r), n && (i = n.lPC, r = (s = this.BWC(i, a.StarCond)).length, i = a.StarCond.length, e.PassStatus = 0 < r ? i <= r ? 0 : 1 : 2, e.LevelStarConditionIds = s, e.LevelPassedTime = n.fAs), o && (this.DWC = o.iNC), this.x0f.set(t.v9n, e)
+        r && (i = this.GetLevelMaxScore(t.v9n), 0 < r._PC ? (i = r._PC >= i, e.PassStatus = i ? 0 : 1) : e.PassStatus = 2, e.LevelScore = r._PC), s && (i = s.lPC, s = (r = this.xWC(i, a.StarCond)).length, i = a.StarCond.length, e.PassStatus = 0 < s ? i <= s ? 0 : 1 : 2, e.LevelStarConditionIds = r), n && (i = n.lPC, r = (s = this.xWC(i, a.StarCond)).length, i = a.StarCond.length, e.PassStatus = 0 < r ? i <= r ? 0 : 1 : 2, e.LevelStarConditionIds = s, e.LevelPassedTime = n.fAs), o && (this.UWC = o.iNC), this.x0f.set(t.v9n, e)
     }
     GetDailyConfigId() {
-        return this.Shp
+        return this.Tlp
     }
     GetDailyRandomLevelId() {
         var t;
-        return 0 === this.DWC && (t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballActivityConfigByActivityId(this.Id)) && (this.DWC = t.DefaultDailyRandomId), this.DWC
+        return 0 === this.UWC && (t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballActivityConfigByActivityId(this.Id)) && (this.UWC = t.DefaultDailyRandomId), this.UWC
     }
     GetCurDailyRewardDropId() {
         let t = 0;
@@ -290,12 +290,12 @@ class PinballActivityData extends ActivityData_1.ActivityBaseData {
         t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(t);
         return t ? t.StarCond.length : 0
     }
-    kWC(t, e) {
+    BWC(t, e) {
         return !(e <= 0) && 0 < (t & 1 << e)
     }
-    BWC(t, e) {
+    xWC(t, e) {
         var i = [];
-        for (const a of e) this.kWC(t, a) && i.push(a);
+        for (const a of e) this.BWC(t, a) && i.push(a);
         return i
     }
     GetLevelMaxScore(t) {
@@ -444,12 +444,12 @@ class PinballActivityData extends ActivityData_1.ActivityBaseData {
             if (!e.IsFinished) return !1;
         return !0
     }
-    scp(e) {
+    udp(e) {
         e.sort((t, e) => t.TowerLevel !== e.TowerLevel ? e.TowerLevel - t.TowerLevel : t.CostTime - e.CostTime);
         for (let t = 0; t < e.length; t++) e[t].Ranking = t + 1
     }
-    acp() {
-        this.scp(this.ue1)
+    cdp() {
+        this.udp(this.ue1)
     }
     SetRankDataList(t) {
         if (this.ue1.length = 0, t && Array.isArray(t)) {
@@ -457,26 +457,26 @@ class PinballActivityData extends ActivityData_1.ActivityBaseData {
                 var e;
                 PinballRankData_1.PinballRankData.IsValidServerRankData(i) && ((e = new PinballRankData_1.PinballRankData(!1)).SetDataByServerInfo(i), this.ue1.push(e))
             }
-            this.acp()
+            this.cdp()
         }
-        this.ncp = void 0
+        this._dp = void 0
     }
     GetRankList() {
         var t = [...this.ue1],
             e = (this.YTf && this.YTf.HasData && t.push(this.YTf), t.length);
-        for (const i of this.hcp()) i.HasData && e < i.DisplayThreshold && t.push(i);
-        return this.scp(t), t
+        for (const i of this.ddp()) i.HasData && e < i.DisplayThreshold && t.push(i);
+        return this.udp(t), t
     }
-    hcp() {
-        if (!this.ncp) {
-            this.ncp = [];
+    ddp() {
+        if (!this._dp) {
+            this._dp = [];
             for (const i of ConfigManager_1.ConfigManager.PinballConfig?.GetAllPinballRankConfigList() ?? []) {
                 var t = i.Tower || 0,
                     e = new PinballRankData_1.PinballRankData(!1);
-                e.SetDataByConfig(t), e.HasData && this.ncp.push(e)
+                e.SetDataByConfig(t), e.HasData && this._dp.push(e)
             }
         }
-        return this.ncp
+        return this._dp
     }
     SetMyRankData(t) {
         this.YTf = new PinballRankData_1.PinballRankData(!0), this.YTf.SetMyRankData(t)
@@ -484,7 +484,7 @@ class PinballActivityData extends ActivityData_1.ActivityBaseData {
     GetMyRankData() {
         return this.YTf
     }
-    LDp() {
+    k2p() {
         let t = 0,
             e = 0,
             i = 0;
@@ -498,7 +498,7 @@ class PinballActivityData extends ActivityData_1.ActivityBaseData {
             CostTime: i
         }
     }
-    bDp(t) {
+    q2p(t) {
         var e, i = [];
         for (const a of t) a && (e = this.GetRoleData(a), i.push({
             RoleId: a,
@@ -506,7 +506,7 @@ class PinballActivityData extends ActivityData_1.ActivityBaseData {
         }));
         return i
     }
-    r4p(t) {
+    kHp(t) {
         let e = 0;
         for (const a of this.x0f.values())
             if (3 === a.LevelShowType && 0 === a.PassStatus) {
@@ -516,7 +516,7 @@ class PinballActivityData extends ActivityData_1.ActivityBaseData {
         const i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(e);
         return i?.FormationGroup ?? 0
     }
-    o4p(t) {
+    qHp(t) {
         t = this.LevelFormationMap.get(t) ?? [];
         if (0 < t.length) return t;
         for (const e of this.LevelFormationMap.values())
@@ -525,22 +525,22 @@ class PinballActivityData extends ActivityData_1.ActivityBaseData {
     }
     TryFillMyRankFormationFromLocal(e) {
         if (e.IsMyRank && !(0 < e.Formation.length)) {
-            let t = 0 < e.TowerLevel ? this.r4p(e.TowerLevel) : 0;
+            let t = 0 < e.TowerLevel ? this.kHp(e.TowerLevel) : 0;
             if (t <= 0) {
-                var i = this.LDp();
+                var i = this.k2p();
                 if (!i) return;
                 i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(i.LevelId);
                 t = i?.FormationGroup ?? 0
             }
-            i = this.o4p(t);
-            e.Formation = this.bDp(i)
+            i = this.qHp(t);
+            e.Formation = this.q2p(i)
         }
     }
     ApplyLocalTowerRankFallbackToMyRank(t) {
         var e;
-        t.HasData || (e = this.LDp()) && (t.Name = ModelManager_1.ModelManager.FunctionModel.GetPlayerName() ?? "", t.TowerLevel = e.TowerNum, t.CostTime = e.CostTime, t.HasData = !0)
+        t.HasData || (e = this.k2p()) && (t.Name = ModelManager_1.ModelManager.FunctionModel.GetPlayerName() ?? "", t.TowerLevel = e.TowerNum, t.CostTime = e.CostTime, t.HasData = !0)
     }
-    zrp(t) {
+    Jrp(t) {
         this.LevelFormationMap.clear();
         for (const e of t) this.LevelFormationMap.set(e.grp, e.C5n)
     }
@@ -562,25 +562,25 @@ class PinballActivityData extends ActivityData_1.ActivityBaseData {
         return t ? ModelManager_1.ModelManager.QuestNewModel.GetQuestName(t) || ((t = ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(t)?.TidName) ? PublicUtil_1.PublicUtil.GetConfigTextByKey(t) ?? "" : "") : ""
     }
     UpdateRoleWeaponRedDot() {
-        this.D7p(), this.zQp.clear();
+        this._Xp(), this.vs0.clear();
         for (const e of this.RoleDataMap.values()) {
             var t = e.GetId();
-            this.zQp.set(t, this.ZQp(t)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshPinballWeaponRedDot, t)
+            this.vs0.set(t, this.Ss0(t)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshPinballWeaponRedDot, t)
         }
     }
-    D7p() {
-        this.hXp.clear(), this.lXp.clear();
+    _Xp() {
+        this.Aa0.clear(), this.Ua0.clear();
         for (const e of this.Lko.values()) {
             var t;
-            0 === e.RoleId && (e.GetIsPersonWeapon() ? this.lXp.set(e.PersonType, e.Quality) : (t = this.hXp.get(e.Type) ?? 0, e.Quality > t && this.hXp.set(e.Type, e.Quality)))
+            0 === e.RoleId && (e.GetIsPersonWeapon() ? this.Ua0.set(e.PersonType, e.Quality) : (t = this.Aa0.get(e.Type) ?? 0, e.Quality > t && this.Aa0.set(e.Type, e.Quality)))
         }
     }
-    ZQp(t) {
+    Ss0(t) {
         var e, i, t = this.GetRoleData(t);
-        return t && !t.IsLocked() && (i = t.GetConfig(), t = t.GetWeaponData()?.Quality ?? 0, e = this.lXp.get(i.PersonWeaponType) ?? 0, i = this.hXp.get(i.WeaponType) ?? 0, t < (t = Math.max(e, i))) ? t : 0
+        return t && !t.IsLocked() && (i = t.GetConfig(), t = t.GetWeaponData()?.Quality ?? 0, e = this.Ua0.get(i.PersonWeaponType) ?? 0, i = this.Aa0.get(i.WeaponType) ?? 0, t < (t = Math.max(e, i))) ? t : 0
     }
     GetRoleWeaponMaxQuality(t) {
-        return this.zQp.get(t) ?? 0
+        return this.vs0.get(t) ?? 0
     }
     GetRoleWeaponRedDot(t) {
         return 0 < this.GetRoleWeaponMaxQuality(t)

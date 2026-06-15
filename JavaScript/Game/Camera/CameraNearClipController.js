@@ -30,7 +30,7 @@ exports.CameraAbsoluteNearClipConfig = CameraAbsoluteNearClipConfig;
 class CameraRelativeNearClipAction {
     constructor(e, r) {
         this.Id = e, this.NearClipConfig = r, this.k6C = !1, this.q6C = 0, this.Wnf = TickSystem_1.TickSystem.InvalidId, this.O6C = e => {
-            var r = ControllerHolder_1.ControllerHolder.CameraController.FightCamera?.LogicComponent;
+            var r = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera?.LogicComponent;
             r?.Valid && (r.FinalCameraDistance < this.NearClipConfig.Distance ? this.G6C(CameraModel_1.CAMER_DEFAULT_NEAR_CLIP) : this.G6C(r.FinalCameraDistance - this.NearClipConfig.Distance))
         }
     }

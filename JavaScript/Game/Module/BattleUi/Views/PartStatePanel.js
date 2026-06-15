@@ -8,21 +8,27 @@ const Log_1 = require("../../../../Core/Common/Log"),
     FNameUtil_1 = require("../../../../Core/Utils/FNameUtil"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
+    ModelManager_1 = require("../../../Manager/ModelManager"),
     PartState_1 = require("./PartState");
 class PartStatePanel {
     constructor() {
         this.smt = new Map, this.amt = (t, e, a) => {
-            var r = EntitySystem_1.EntitySystem.Get(t);
-            if (FNameUtil_1.FNameUtil.IsNothing(e)) r && (a ? this.ActivatePartStateByRole(r) : this.DestroyPartStateFromRole(r));
-            else if (r) {
-                var i, s = r.GetComponent(76).Parts;
+            var i = EntitySystem_1.EntitySystem.Get(t);
+            if (FNameUtil_1.FNameUtil.IsNothing(e)) i && (a ? this.ActivatePartStateByRole(i) : this.DestroyPartStateFromRole(i));
+            else if (i) {
+                var r, s = i.GetComponent(76).Parts;
                 if (!(s.length <= 0))
-                    for (const o of s) o.BoneName.op_Equality(e) && (a ? this.ActivatePartState(r, o) : (i = o.Index, this.DestroyPartState(t, i)))
+                    for (const o of s) o.BoneName.op_Equality(e) && (a ? this.ActivatePartState(i, o) : (r = o.Index, this.DestroyPartState(t, r)))
             }
         }
     }
     InitializePartStatePanel() {
-        this.Ore()
+        this.Ore(), this.oB0()
+    }
+    oB0() {
+        var t = ModelManager_1.ModelManager.CreatureModel.GetAllEntities();
+        if (t)
+            for (const e of t) e.IsInit && this.OnCreateEntity(e.Entity)
     }
     ResetPartStatePanel() {
         this.DestroyAllParStates(), this.kre()
@@ -39,8 +45,8 @@ class PartStatePanel {
             if (e) {
                 e = e.Parts;
                 if (e && 0 !== e.length) {
-                    var a, r = t.GetComponent(1).Owner.Mesh;
-                    for (const i of e) i.IsPartStateVisible && (a = i.PartSocketName, r.DoesSocketExist(a) ? this.ActivatePartState(t, i) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "[BattleView]激活部位血条时找不到部位插槽:", ["SocketName", a]))
+                    var a, i = t.GetComponent(1).Owner.Mesh;
+                    for (const r of e) r.IsPartStateVisible && (a = r.PartSocketName, i.DoesSocketExist(a) ? this.ActivatePartState(t, r) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 17, "[BattleView]激活部位血条时找不到部位插槽:", ["SocketName", a]))
                 }
             }
         }
@@ -82,8 +88,8 @@ class PartStatePanel {
     hmt(t, e) {
         var a = t.Id,
             t = new PartState_1.PartState(t, e);
-        let r = this.smt.get(a);
-        return r ? r.set(e.Index, t) : ((r = new Map).set(e.Index, t), this.smt.set(a, r)), t
+        let i = this.smt.get(a);
+        return i ? i.set(e.Index, t) : ((i = new Map).set(e.Index, t), this.smt.set(a, i)), t
     }
     GetPartState(t, e) {
         t = this.smt.get(t);

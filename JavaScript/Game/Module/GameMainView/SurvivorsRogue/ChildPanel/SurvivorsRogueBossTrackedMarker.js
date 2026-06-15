@@ -69,7 +69,7 @@ class SurvivorsRogueBossTrackedMarker extends UiPanelBase_1.UiPanelBase {
     UpdateTargetPosition(e) {
         var t, i = Global_1.Global.CharacterController,
             s = UE.GameplayStatics.D_ProjectWorldToScreen(i, e, this.ScreenPositionRef),
-            e = (s || ((e = (t = ModelManager_1.ModelManager.CameraModel.CameraTransform).InverseTransformPositionNoScale(e)).X = -e.X, t = t.TransformPositionNoScale(e), UE.GameplayStatics.D_ProjectWorldToScreen(i, t, this.ScreenPositionRef)), (0, puerts_1.$unref)(this.ScreenPositionRef));
+            e = (s || ((e = (t = ModelManager_1.ModelManager.CameraModel.MainModel.CameraTransform).InverseTransformPositionNoScale(e)).X = -e.X, t = t.TransformPositionNoScale(e), UE.GameplayStatics.D_ProjectWorldToScreen(i, t, this.ScreenPositionRef)), (0, puerts_1.$unref)(this.ScreenPositionRef));
         this.ScreenPosition.Set(e.X, e.Y), this.LastScreenPosition.Equals(this.ScreenPosition, 1) || (this.LastScreenPosition.DeepCopy(this.ScreenPosition), i = ModelManager_1.ModelManager.BattleUiModel, this.ScreenPosition.MultiplyEqual(i.ScreenPositionScale).AdditionEqual(i.ScreenPositionOffset).MultiplyEqual(this.PointTransport), this.InRange = this.ClampToEllipse(this.ScreenPosition, s), this.RootItem.SetAnchorOffset(this.ScreenPosition.ToUeVector2D()), this.InRange ? this.SetUiActive(!1) : (this.TempRotator.Reset(), this.TempRotator.Yaw = Math.atan2(this.ScreenPosition.Y, this.ScreenPosition.X) * RAD_2_DEG, this.DirectionArrow.SetUIRelativeRotation(this.TempRotator.ToUeRotator()), this.SetUiActive(!0)))
     }
     ClampToEllipse(e, t) {

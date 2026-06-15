@@ -34,6 +34,7 @@ const puerts_1 = require("puerts"),
     PlotAvg_1 = require("./Avg/PlotAvg"),
     PlotAudioModel_1 = require("./PlotAudioModel"),
     PlotCleanRange_1 = require("./PlotCleanRange"),
+    PlotController_1 = require("./PlotController"),
     PlotData_1 = require("./PlotData"),
     PlotGlobalConfig_1 = require("./PlotGlobalConfig"),
     PlotMontage_1 = require("./PlotMontage"),
@@ -65,19 +66,7 @@ const puerts_1 = require("puerts"),
     };
 class PlotConfig {
     constructor() {
-        this.DisableInput = !1, this.CanSkip = !1, this.CanSkipDebug = !1, this.CanInteractive = !1, this.CanPause = !1, this.CameraMode = void 0, this.AutoPlayState = 0, this.AutoPlayStateCache = 0, this.PlotLevel = void 0, this.SubtitleLevel = void 0, this.SubtitleStyleType = void 0, this.PlotViewName = void 0, this.ShouldSwitchMainRole = !1, this.PauseTime = !1, this.SkipTalkWhenFighting = !1, this.SkipHiddenBlackScreenAtEnd = !1, this.IsGmPlayPlotOnce = !1, this.IsPreStreaming = !1, this.IsSkipConfirmBoxShow = !0, this.ActivityGamePlayPlotConfig = void 0, this.PlayerSkinId = exports.INVALID_NUM, this.OverrideAudioLevel = void 0
-    }
-    get IsAutoPlay() {
-        return 0 !== this.AutoPlayState
-    }
-    set IsAutoPlay(t) {
-        this.AutoPlayState = t ? 1 : 0
-    }
-    get IsAutoPlayCache() {
-        return 0 !== this.AutoPlayStateCache
-    }
-    set IsAutoPlayCache(t) {
-        this.AutoPlayStateCache = t ? 1 : 0
+        this.DisableInput = !1, this.CanSkip = !1, this.CanSkipDebug = !1, this.CanInteractive = !1, this.CanPause = !1, this.CameraMode = void 0, this.AutoPlayState = 0, this.AutoPlayStateCache = 0, this.PlotLevel = void 0, this.SubtitleLevel = void 0, this.SubtitleStyleType = void 0, this.PlotViewName = void 0, this.ShouldSwitchMainRole = !1, this.PauseTime = !1, this.SkipTalkWhenFighting = !1, this.SkipHiddenBlackScreenAtEnd = !1, this.IsGmPlayPlotOnce = !1, this.IsPreStreaming = !1, this.IsSkipConfirmBoxShow = !0, this.ActivityGamePlayPlotConfig = void 0, this.PlayerSkinId = exports.INVALID_NUM, this.OverrideAudioLevel = void 0, this.HandlePlayerInControlEntityMode = !1
     }
     SetMode(t, e = !1) {
         switch (this.SkipHiddenBlackScreenAtEnd = t.DisableAutoFadeOut, this.IsGmPlayPlotOnce && (this.IsGmPlayPlotOnce = !1, this.SkipHiddenBlackScreenAtEnd = !1), t.Mode) {
@@ -98,7 +87,7 @@ class PlotConfig {
                 this.hRC(t);
                 break;
             case "ControlEntity":
-                this.yYp(t)
+                this.Yl0(t)
         }
         if (this.lRC(t), t.SubtitleStyle) switch (this.SubtitleStyleType = t.SubtitleStyle.Type, t.SubtitleStyle.Type) {
             case IAction_1.ESubtitleStyle.LevelA:
@@ -107,7 +96,7 @@ class PlotConfig {
             case IAction_1.ESubtitleStyle.NewLevelB:
                 this.SubtitleLevel = this.PlotLevel
         } else this.SubtitleStyleType = void 0, this.SubtitleLevel = this.PlotLevel;
-        this.PlayerSkinId = skinMap[t.MainCharacterSkin ?? "Default"], this.OverrideAudioLevel = t.OverrideAudioLevel
+        this.PlayerSkinId = skinMap[t.MainCharacterSkin ?? "Default"], this.OverrideAudioLevel = t.OverrideAudioLevel, this.HandlePlayerInControlEntityMode = t.EntityControlConfig?.IsControlPlayer ?? !1
     }
     GetPlotViewNameByMode(t) {
         if (!t.Mp4Mode) switch (t.Mode) {
@@ -132,24 +121,24 @@ class PlotConfig {
     oRC(t) {
         this.CameraMode = 0, this.CanInteractive = !1;
         var e = ModelManager_1.ModelManager.PlotModel.IsTeleportTransitionSeq;
-        this.CanSkip = CAN_SKIP && !t.NoSkip && !e || this.CanSkipDebug, this.DisableInput = !0, this.CanPause = !1, this.PlotLevel = "LevelA", this.AutoPlayState = this.AutoPlayStateCache, this.ShouldSwitchMainRole = !1, this.PauseTime = !0, this.SkipTalkWhenFighting = !1, ControllerHolder_1.ControllerHolder.PlotController.TogglePlotProtect(!0), ControllerHolder_1.ControllerHolder.PlotController.EnableViewControl(!1)
+        this.CanSkip = CAN_SKIP && !t.NoSkip && !e || this.CanSkipDebug, this.DisableInput = !0, this.CanPause = !1, this.PlotLevel = "LevelA", this.AutoPlayState = 2, this.ShouldSwitchMainRole = !1, this.PauseTime = !0, this.SkipTalkWhenFighting = !1, PlotController_1.PlotController.TogglePlotProtect(!0), PlotController_1.PlotController.EnableViewControl(!1)
     }
     nRC(t) {
         this.CameraMode = 0, this.CanInteractive = !0;
         var e = ModelManager_1.ModelManager.PlotModel.IsTeleportTransitionSeq;
-        this.CanSkip = CAN_SKIP && !t.NoSkip && !e || this.CanSkipDebug, this.DisableInput = !0, this.CanPause = !0, this.AutoPlayState = this.AutoPlayStateCache, this.PlotLevel = "LevelB", this.ShouldSwitchMainRole = !1, this.PauseTime = !0, this.SkipTalkWhenFighting = !1, ControllerHolder_1.ControllerHolder.PlotController.TogglePlotProtect(!0), ControllerHolder_1.ControllerHolder.PlotController.EnableViewControl(!1)
+        this.CanSkip = CAN_SKIP && !t.NoSkip && !e || this.CanSkipDebug, this.DisableInput = !0, this.CanPause = !0, this.AutoPlayState = this.AutoPlayStateCache, this.PlotLevel = "LevelB", this.ShouldSwitchMainRole = !1, this.PauseTime = !0, this.SkipTalkWhenFighting = !1, PlotController_1.PlotController.TogglePlotProtect(!0), PlotController_1.PlotController.EnableViewControl(!1)
     }
     sRC(t, e = !1) {
-        void 0 === t.UseFlowCamera ? this.CameraMode = 2 : this.CameraMode = t.UseFlowCamera ? 2 : 1, this.CanInteractive = !0, this.CanSkip = CAN_SKIP && !t.NoSkip || this.CanSkipDebug, this.DisableInput = !0, this.CanPause = !e, this.AutoPlayState = this.AutoPlayStateCache, this.PlotLevel = "LevelC", this.ShouldSwitchMainRole = t.IsSwitchMainRole, this.PauseTime = !e, this.SkipTalkWhenFighting = !1, this.ActivityGamePlayPlotConfig = t.SystemGameDialogConfigId, ControllerHolder_1.ControllerHolder.PlotController.TogglePlotProtect(!0), ControllerHolder_1.ControllerHolder.PlotController.EnableViewControl(ControllerHolder_1.ControllerHolder.FlowController.CheckViewControlBeginForC()), ControllerHolder_1.ControllerHolder.PlotController.HideSummonedEntity()
+        void 0 === t.UseFlowCamera ? this.CameraMode = 2 : this.CameraMode = t.UseFlowCamera ? 2 : 1, this.CanInteractive = !0, this.CanSkip = CAN_SKIP && !t.NoSkip || this.CanSkipDebug, this.DisableInput = !0, this.CanPause = !e, this.AutoPlayState = this.AutoPlayStateCache, this.PlotLevel = "LevelC", this.ShouldSwitchMainRole = t.IsSwitchMainRole, this.PauseTime = !e, this.SkipTalkWhenFighting = !1, this.ActivityGamePlayPlotConfig = t.SystemGameDialogConfigId, PlotController_1.PlotController.TogglePlotProtect(!0), PlotController_1.PlotController.EnableViewControl(ControllerHolder_1.ControllerHolder.FlowController.CheckViewControlBeginForC()), PlotController_1.PlotController.HideSummonedEntity()
     }
     aRC(t) {
-        this.CameraMode = 1, this.CanInteractive = !1, this.CanSkip = !1, this.DisableInput = !1, this.CanPause = !1, this.IsAutoPlay = !0, this.ShouldSwitchMainRole = !1, this.PlotLevel = "LevelD", this.PauseTime = !1, this.SkipTalkWhenFighting = t.Interruptible, this.SkipHiddenBlackScreenAtEnd = !0, ControllerHolder_1.ControllerHolder.PlotController.EnableViewControl(!1)
+        this.CameraMode = 1, this.CanInteractive = !1, this.CanSkip = !1, this.DisableInput = !1, this.CanPause = !1, this.AutoPlayState = 2, this.ShouldSwitchMainRole = !1, this.PlotLevel = "LevelD", this.PauseTime = !1, this.SkipTalkWhenFighting = t.Interruptible, this.SkipHiddenBlackScreenAtEnd = !0, PlotController_1.PlotController.EnableViewControl(!1)
     }
     hRC(t) {
-        this.CameraMode = 1, this.CanInteractive = !1, this.CanSkip = !1, this.DisableInput = !1, this.CanPause = !1, this.IsAutoPlay = !0, this.PlotLevel = "Prompt", this.PauseTime = !1, this.SkipTalkWhenFighting = t.Interruptible, this.SkipHiddenBlackScreenAtEnd = !0, ControllerHolder_1.ControllerHolder.PlotController.EnableViewControl(!1)
+        this.CameraMode = 1, this.CanInteractive = !1, this.CanSkip = !1, this.DisableInput = !1, this.CanPause = !1, this.AutoPlayState = this.AutoPlayStateCache, this.PlotLevel = "Prompt", this.PauseTime = !1, this.SkipTalkWhenFighting = t.Interruptible, this.SkipHiddenBlackScreenAtEnd = !0, PlotController_1.PlotController.EnableViewControl(!1)
     }
-    yYp(t) {
-        this.CameraMode = 1, this.CanInteractive = !1, this.CanSkip = !1, this.DisableInput = !1, this.CanPause = !1, this.IsAutoPlay = !0, this.ShouldSwitchMainRole = !1, this.PlotLevel = "ControlEntity", this.PauseTime = !1, this.SkipTalkWhenFighting = !1, ControllerHolder_1.ControllerHolder.PlotController.EnableViewControl(!1)
+    Yl0(t) {
+        this.CameraMode = 1, this.CanInteractive = !1, this.CanSkip = !1, this.DisableInput = 1 == t.EntityControlConfig?.IsControlPlayer, this.CanPause = !1, this.AutoPlayState = 2, this.ShouldSwitchMainRole = !1, this.PlotLevel = "ControlEntity", this.PauseTime = !1, this.SkipTalkWhenFighting = !1, PlotController_1.PlotController.EnableViewControl(!1)
     }
 }
 exports.PlotConfig = PlotConfig;
@@ -172,7 +161,7 @@ class PlotModel extends ModelBase_1.ModelBase {
         this.o$C = t
     }
     OnInit() {
-        return this.PlotConfig.IsAutoPlay = !0, this.IsInPlot = !1, this.IsInInteraction = !1, this.IsBackInteractionAfterFlow = !1, this.kYi = !1, this.SeamlessLockState = !1, this.AnsPreloadMark = !1, this.PlotGlobalConfig.Init(), this.PlotWeather.Init(), this.ResetAudioState(), this.ShouldShowDebugInfoOnView = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.ShowPlotDebugInfo, !1) ?? !1, !0
+        return this.PlotConfig.AutoPlayState = 2, this.IsInPlot = !1, this.IsInInteraction = !1, this.IsBackInteractionAfterFlow = !1, this.kYi = !1, this.SeamlessLockState = !1, this.AnsPreloadMark = !1, this.PlotGlobalConfig.Init(), this.PlotWeather.Init(), this.ResetAudioState(), this.ShouldShowDebugInfoOnView = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.ShowPlotDebugInfo, !1) ?? !1, !0
     }
     OnClear() {
         return this.PlotTextReplacer.Clear(), this.PlotWeather.Clear(), this.SeamlessLockState = !1, this.AnsPreloadMark = !1, !(this.IsTeleportTransitionSeq = !1)
@@ -224,7 +213,7 @@ class PlotModel extends ModelBase_1.ModelBase {
     }
     CenterTextTransition(t, e) {
         this.FYi === t ? e && e() : (this.FYi = t) ? LevelLoadingController_1.LevelLoadingController.OpenLoading(10, 3, "Plot_CenterTextTransition", () => {
-            ControllerHolder_1.ControllerHolder.PlotController.ClearUi(), UiManager_1.UiManager.OpenViewByPlot("PlotTransitionView", void 0, e)
+            PlotController_1.PlotController.ClearUi(), UiManager_1.UiManager.OpenViewByPlot("PlotTransitionView", void 0, e)
         }, .5) : UiManager_1.UiManager.CloseView("PlotTransitionView", () => {
             LevelLoadingController_1.LevelLoadingController.CloseLoading(10, "Plot_CenterTextTransition", e, .5)
         })
@@ -233,11 +222,11 @@ class PlotModel extends ModelBase_1.ModelBase {
         t ? (this.CenterText.Text = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(t.TidTalk), this.CenterText.AudioId = t.PlayVoice ? t.TidTalk : "", this.CenterText.Config = t.CenterTextConfig, this.CenterText.AutoClose = !0, this.CenterText.TalkAkEvent = t.TalkAkEvent, this.CenterText.TalkEndAkEvent = t.TalkEndAkEvent, this.CenterText.UniversalTone = t.UniversalTone, this.CenterText.Callback = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdatePlotCenterText)) : e()
     }
     ShowCenterText(t, e) {
-        t && (this.CenterText.Text = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(t.TidCenterText), this.CenterText.AudioId = "", this.CenterText.Config = t, this.CenterText.AutoClose = !0, this.CenterText.Callback = e, ControllerHolder_1.ControllerHolder.PlotController.HandleShowCenterText(!1))
+        t && (this.CenterText.Text = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(t.TidCenterText), this.CenterText.AudioId = "", this.CenterText.Config = t, this.CenterText.AutoClose = !0, this.CenterText.Callback = e, PlotController_1.PlotController.HandleShowCenterText(!1))
     }
     ShowCenterTextForTeleport() {
         var t;
-        this.PlayFlow && (t = ControllerHolder_1.ControllerHolder.PlotController.GetTalkItemsOfCenterTextForTeleport()) && t.TidCenterText && (this.CenterText.Text = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(t.TidCenterText), this.CenterText.Config = t, this.CenterText.Callback = this.OnShowCenterTextFinished, ControllerHolder_1.ControllerHolder.PlotController.HandleShowCenterText(!1))
+        this.PlayFlow && (t = PlotController_1.PlotController.GetTalkItemsOfCenterTextForTeleport()) && t.TidCenterText && (this.CenterText.Text = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(t.TidCenterText), this.CenterText.Config = t, this.CenterText.Callback = this.OnShowCenterTextFinished, PlotController_1.PlotController.HandleShowCenterText(!1))
     }
     ApplyPlotConfig(t = !1) {
         this.HYi(), this.jYi(), this.WYi(t), this.KYi(), this.QYi(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotConfigChanged)
@@ -277,7 +266,7 @@ class PlotModel extends ModelBase_1.ModelBase {
     }
     HYi() {
         var t, e;
-        "LevelD" !== this.PlotConfig.PlotLevel && "Prompt" !== this.PlotConfig.PlotLevel && Global_1.Global.BaseCharacter && (t = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(45), (e = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(330)) && (e.CanSkillInterrupt = !1), t?.Valid && t.StopAllSkills("PlotModel.StopMainCharacterSkill"), e) && (e.CanSkillInterrupt = !0)
+        "LevelD" !== this.PlotConfig.PlotLevel && "Prompt" !== this.PlotConfig.PlotLevel && Global_1.Global.BaseCharacter && (t = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(45), (e = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(332)) && (e.CanSkillInterrupt = !1), t?.Valid && t.StopAllSkills("PlotModel.StopMainCharacterSkill"), e) && (e.CanSkillInterrupt = !0)
     }
     KYi() {
         InputDistributeController_1.InputDistributeController.RefreshInputTag()
@@ -288,7 +277,7 @@ class PlotModel extends ModelBase_1.ModelBase {
     WYi(t = !1) {
         if (GlobalData_1.GlobalData.World) switch (this.PlotConfig.CameraMode) {
             case 0:
-                var e = CameraController_1.CameraController.SequenceCamera.GetComponent(10);
+                var e = CameraController_1.CameraController.MainModel.SequenceCamera.GetComponent(10);
                 e?.GetIsInCinematic() && !e?.GetIfNeedWaitInPlot() && e.StopSequence();
                 break;
             case 1:
@@ -299,7 +288,7 @@ class PlotModel extends ModelBase_1.ModelBase {
                 CameraController_1.CameraController.EnterDialogueMode(ControllerHolder_1.ControllerHolder.FlowController.GetInteractPoint(), t, e?.CenterOffsetPercent, e?.OffsetZ), CameraController_1.CameraController.ExitCameraMode(1, 0, 0, 0);
                 break;
             case 3:
-                CameraController_1.CameraController.SequenceCamera.PlayerComponent.GetIsInCinematic() && CameraController_1.CameraController.SequenceCamera.PlayerComponent.StopSequence(), CameraController_1.CameraController.SequenceCamera.DisplayComponent.CineCamera.ResetSeqCineCamSetting(), CameraController_1.CameraController.ExitDialogMode(), CameraController_1.CameraController.EnterCameraMode(1, 0, 0, PlotTemplate_1.BEGIN_WAIT_TIME)
+                CameraController_1.CameraController.MainModel.SequenceCamera.PlayerComponent.GetIsInCinematic() && CameraController_1.CameraController.MainModel.SequenceCamera.PlayerComponent.StopSequence(), CameraController_1.CameraController.MainModel.SequenceCamera.DisplayComponent.CineCamera.ResetSeqCineCamSetting(), CameraController_1.CameraController.ExitDialogMode(), CameraController_1.CameraController.EnterCameraMode(1, 0, 0, PlotTemplate_1.BEGIN_WAIT_TIME)
         }
     }
     QYi() {
@@ -347,7 +336,7 @@ class PlotModel extends ModelBase_1.ModelBase {
     }
     SaveCharacterLockOn() {
         var t;
-        this.JYi() && (t = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(220))?.HasTag(-1150819426)) && (this.GYi = !0)
+        this.JYi() && (t = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(221))?.HasTag(-1150819426)) && (this.GYi = !0)
     }
     RevertCharacterLockOn() {
         this.GYi && (this.GYi = !1, this.JYi()?.EnterLockDirection())

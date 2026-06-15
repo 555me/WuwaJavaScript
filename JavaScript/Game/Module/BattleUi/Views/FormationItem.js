@@ -123,7 +123,7 @@ class FormationItem extends BattleChildView_1.BattleChildView {
     }
     c$e(t) {
         var i;
-        EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.OnChangeRoleCoolDownChanged, this.qat), this.IsMyRole ? (i = t.GetComponent(220), this.d$e(i, 1414093614, this.jat), this.d$e(i, -2107968822, this.f51)) : (i = t.GetComponent(220), this.d$e(i, 166024319, this.Vat))
+        EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.OnChangeRoleCoolDownChanged, this.qat), this.IsMyRole ? (i = t.GetComponent(221), this.d$e(i, 1414093614, this.jat), this.d$e(i, -2107968822, this.f51)) : (i = t.GetComponent(221), this.d$e(i, 166024319, this.Vat))
     }
     d$e(t, i, e) {
         t = t.ListenForTagAddOrRemove(i, e);

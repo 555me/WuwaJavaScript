@@ -13,11 +13,11 @@ const UE = require("ue"),
     PinballRoleBdIconItem_1 = require("./PinballRoleBdIconItem");
 class PinballFormationItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.dFe = 0, this.jEp = !1, this.C6C = void 0, this.OnClickRoleBtnCallBack = void 0, this.ztC = () => {
+        super(...arguments), this.dFe = 0, this.oTp = !1, this.C6C = void 0, this.OnClickRoleBtnCallBack = void 0, this.ztC = () => {
             this.OnClickRoleBtnCallBack?.(this.dFe)
         }, this.p6C = () => {
             var i = ModelManager_1.ModelManager.PinballModel.ActivityData;
-            i && (this.jEp ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PinballFilterTrailClickTips") : (i = {
+            i && (this.oTp ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PinballFilterTrailClickTips") : (i = {
                 ActivityData: i,
                 RoleData: i.GetRoleData(this.dFe)
             }, UiManager_1.UiManager.OpenView("PinballWeaponEquipView", i)))
@@ -57,11 +57,11 @@ class PinballFormationItem extends UiPanelBase_1.UiPanelBase {
     }
     U5t() {
         var i, e, t;
-        this.dFe <= 0 ? (this.GetItem(4).SetUIActive(!1), this.GetItem(5).SetUIActive(!1), this.GetTexture(12).SetUIActive(!1)) : (t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(this.dFe)) && (this.jEp = t.IsTrail, this.GetItem(4).SetUIActive(this.jEp), this.GetItem(5).SetUIActive(!0), this.GetTexture(12).SetUIActive(!0), i = ConfigManager_1.ConfigManager.RoleConfig?.GetRoleConfig(t.RoleId)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), i.Name), this.C6C?.RefreshItem(t.Bd), this.jEp ? this.GetText(8).SetText("Lv." + t.InitLevelId) : this.GetText(8).SetText("Lv." + ModelManager_1.ModelManager.PinballModel.GetRoleLevel(this.dFe)), i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballClassConfigById(t.PinballClass[0]), t = ResourceSystem_1.ResourceSystem.Load(i.HoverBigIcon, UE.Texture), (e = this.GetTexture(12).GetOwner().GetComponentByClass(UE.UITextureTransitionComponent.StaticClass())).SetStateTexture(1, t), e.SetStateTexture(2, t), t = ResourceSystem_1.ResourceSystem.Load(i.BigIcon, UE.Texture), e.SetStateTexture(0, t))
+        this.dFe <= 0 ? (this.GetItem(4).SetUIActive(!1), this.GetItem(5).SetUIActive(!1), this.GetTexture(12).SetUIActive(!1)) : (t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(this.dFe)) && (this.oTp = t.IsTrail, this.GetItem(4).SetUIActive(this.oTp), this.GetItem(5).SetUIActive(!0), this.GetTexture(12).SetUIActive(!0), i = ConfigManager_1.ConfigManager.RoleConfig?.GetRoleConfig(t.RoleId)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), i.Name), this.C6C?.RefreshItem(t.Bd), this.oTp ? this.GetText(8).SetText("Lv." + t.InitLevelId) : this.GetText(8).SetText("Lv." + ModelManager_1.ModelManager.PinballModel.GetRoleLevel(this.dFe)), i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballClassConfigById(t.PinballClass[0]), t = ResourceSystem_1.ResourceSystem.Load(i.HoverBigIcon, UE.Texture), (e = this.GetTexture(12).GetOwner().GetComponentByClass(UE.UITextureTransitionComponent.StaticClass())).SetStateTexture(1, t), e.SetStateTexture(2, t), t = ResourceSystem_1.ResourceSystem.Load(i.BigIcon, UE.Texture), e.SetStateTexture(0, t))
     }
     a8l() {
         var i;
-        this.dFe <= 0 ? this.GetButton(9).RootUIComp.SetUIActive(!1) : this.jEp ? (i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(this.dFe), i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballWeaponConfigById(i.InitWeapon), this.GetButton(9).RootUIComp.SetUIActive(!0), this.SetTextureByPath(i.Icon, this.GetTexture(10))) : !(i = ModelManager_1.ModelManager.PinballModel.GetRoleWeapon(this.dFe)) || i.Id <= 0 ? this.GetButton(9).RootUIComp.SetUIActive(!1) : (this.GetButton(9).RootUIComp.SetUIActive(!0), this.SetTextureByPath(i.Icon, this.GetTexture(10)))
+        this.dFe <= 0 ? this.GetButton(9).RootUIComp.SetUIActive(!1) : this.oTp ? (i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(this.dFe), i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballWeaponConfigById(i.InitWeapon), this.GetButton(9).RootUIComp.SetUIActive(!0), this.SetTextureByPath(i.Icon, this.GetTexture(10))) : !(i = ModelManager_1.ModelManager.PinballModel.GetRoleWeapon(this.dFe)) || i.Id <= 0 ? this.GetButton(9).RootUIComp.SetUIActive(!1) : (this.GetButton(9).RootUIComp.SetUIActive(!0), this.SetTextureByPath(i.Icon, this.GetTexture(10)))
     }
 }
 exports.PinballFormationItem = PinballFormationItem;

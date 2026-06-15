@@ -13,23 +13,23 @@ class GongduolaConfig extends VehicleConfig_1.VehicleConfig {
     }
     Init() {
         var t;
-        return !!super.Init() && !!(t = this.VehicleEntity?.GetComponent(250)) && (this.InitGongduolaMovement(t.Actor.VehicleMovementComponent), this.InitGongduolaBaseInfo(), !0)
+        return !!super.Init() && !!(t = this.VehicleEntity?.GetComponent(251)) && (this.InitGongduolaMovement(t.Actor.VehicleMovementComponent), this.InitGongduolaBaseInfo(), !0)
     }
     InitGongduolaBaseInfo() {
-        var t = this.VehicleEntity?.GetComponent(263);
+        var t = this.VehicleEntity?.GetComponent(264);
         t && (t.SprintStopSpeedSquared = this.SprintStopSpeed * this.SprintStopSpeed, t.SprintCd = this.SprintCoolDown, t.SprintUsableCount = this.SprintMaxUsableCount)
     }
     InitGongduolaMovement(t) {
         t.RotaryInertia = this.RotaryIntertia, t.SpeedImpactFactor = this.SpeedImpactFactor, t.RotationImpactFactor = this.RotationImpactFactor, t.ExtraFrictionWhenExceedMaxSpeed = this.SprintExtraFriction, this.SetBaseStateMoveConfig(t), this.SetBuoyancyRelatedConfig(t);
-        t = this.VehicleEntity?.GetComponent(264);
+        t = this.VehicleEntity?.GetComponent(265);
         t && (t.TurnForwardInputMinX = this.TurnForwardInputMinX, t.TurnBackwardInputMaxX = this.TurnBackwardInputMaxX)
     }
     SetBaseStateMoveConfig(t) {
-        var i = this.VehicleEntity?.GetComponent(264);
+        var i = this.VehicleEntity?.GetComponent(265);
         i && (i.TurningForceInputFactor = this.BaseTurningForceForwardFactor, i.MaxForwardThreshold = this.BaseMaxForwardThreshold, i.MaxRightThreshold = this.BaseMaxRightThreshold), t.MaxSpeed = this.BaseMaxSpeed, t.MaxAcceleration = this.BaseMaxAcceleration, t.MinAcceleration = this.BaseMinAcceleration, t.MaxBackwardSpeed = this.BaseMaxBackwardSpeed, t.MaxBackwardAcceleration = this.BaseBackwardAcceleration, t.MaxBrakeAcceleration = this.BaseBrakeAcceleration, t.MaxRotationYawAcceleration = this.BaseMaxRotYawAcc, t.MinRotationYawAcceleration = this.BaseMinRotYawAcc, t.RotAngleCoef = this.BaseRotAngleCoef, t.RotSpeedCoef = this.BaseRotSpeedCoef, t.RotConstCoef = this.BaseRotConstCoef, t.MinFriction = this.BaseMinFriction, t.MaxFriction = this.BaseMaxFriction, t.MaxRotationSpeed = this.BaseMaxRotationSpeed, t.RotFrictionFactor = this.BaseRotFrictionFactor, t.StaticRotFriction = this.BaseStaticRotFriction
     }
     SetSprintStateMoveConfig(t) {
-        var i = this.VehicleEntity?.GetComponent(264);
+        var i = this.VehicleEntity?.GetComponent(265);
         i && (i.TurningForceInputFactor = this.SprintTurningForceForwardFactor, i.MaxForwardThreshold = this.SprintMaxForwardThreshold, i.MaxRightThreshold = this.SprintMaxRightThreshold), t.MaxSpeed = this.SprintMaxSpeed, t.MaxAcceleration = this.SprintMaxAcceleration, t.MinAcceleration = this.SprintMinAcceleration, t.MaxBackwardSpeed = this.SprintMaxBackwardSpeed, t.MaxBackwardAcceleration = this.SprintBackwardAcceleration, t.MaxBrakeAcceleration = this.SprintBrakeAcceleration, t.MaxRotationYawAcceleration = this.SprintMaxRotYawAcc, t.MinRotationYawAcceleration = this.SprintMinRotYawAcc, t.RotAngleCoef = this.SprintRotAngleCoef, t.RotSpeedCoef = this.SprintRotSpeedCoef, t.RotConstCoef = this.SprintRotConstCoef, t.MinFriction = this.SprintMinFriction, t.MaxFriction = this.SprintMaxFriction, t.MaxRotationSpeed = this.SprintMaxRotationSpeed, t.RotFrictionFactor = this.SprintRotFrictionFactor, t.StaticRotFriction = this.SprintStaticRotFriction
     }
     SetBuoyancyRelatedConfig(t) {

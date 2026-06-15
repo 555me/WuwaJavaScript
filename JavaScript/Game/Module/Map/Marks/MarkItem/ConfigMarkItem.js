@@ -94,7 +94,7 @@ class ConfigMarkItem extends MarkItem_1.MarkItem {
         var t;
         if ("number" == typeof this.TrackTarget) return 0 < (t = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(this.MarkId)?.AreaShowText ?? []).length ? t.map(t => ConfigManager_1.ConfigManager.MapConfig.GetLocalText(t)).join("-") : ModelManager_1.ModelManager.MapModel.GetMarkAreaText(this.MapId, this.TrackTarget)
     }
-    GDi(t) {
+    CheckInShowRange(t) {
         return this.MarkConfig.ShowRange[0] < t && this.MarkConfig.ShowRange[1] > t
     }
     get IsConditionShouldShow() {
@@ -109,7 +109,7 @@ class ConfigMarkItem extends MarkItem_1.MarkItem {
     }
     CheckCanShowView() {
         var t;
-        return this.CanConditionShowView() ? (t = this.GetCurrentMapShowScale(), t = this.GDi(t) || this.IsTracked, 2 !== this.MapType || (this.IsCanShowViewIntermediately !== (t = t || this.IsIgnoreScaleShow) && (this.NeedPlayShowOrHideSeq = t ? "ShowView" : "HideView"), t)) : this.IsTracked
+        return this.CanConditionShowView() ? (t = this.GetCurrentMapShowScale(), t = this.CheckInShowRange(t) || this.IsTracked, 2 !== this.MapType || (this.IsCanShowViewIntermediately !== (t = t || this.IsIgnoreScaleShow) && (this.NeedPlayShowOrHideSeq = t ? "ShowView" : "HideView"), t)) : this.IsTracked
     }
     R3l() {
         return !this.GamePlayIsFinish() || 1 === this.MarkConfig?.FinishIsShow || !!ModelManager_1.ModelManager.WorldMapModel.CompletedPlayPointMarkIsShow

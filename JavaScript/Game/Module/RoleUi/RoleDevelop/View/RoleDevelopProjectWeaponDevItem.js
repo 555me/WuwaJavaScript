@@ -21,15 +21,15 @@ const UE = require("ue"),
     };
 class RoleDevelopProjectWeaponDevItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.jGp = void 0, this.$Gp = void 0, this.s4e = void 0, this.vpm = void 0, this.ypm = void 0, this.oad = () => {
-            this.jGp?.(), this.Pe && ControllerHolder_1.ControllerHolder.RoleController.LogRoleDevelopClick(this.Pe.GetId(), 2, 10)
+        super(...arguments), this.Pe = void 0, this.qVp = void 0, this.GVp = void 0, this.s4e = void 0, this.vpm = void 0, this.ypm = void 0, this.oad = () => {
+            this.qVp?.(), this.Pe && ControllerHolder_1.ControllerHolder.RoleController.LogRoleDevelopClick(this.Pe.GetId(), 2, 10)
         }, this.y8i = () => {
             var e;
             this.Pe && (e = this.Pe.GetDevelopRoleData().GetWeaponInstance()) && 0 < (e = RoleDevelopUtil_1.RoleDevelopUtil.GetHotWeaponGachaIds(e.GetItemId(), !0)).length && UiManager_1.UiManager.OpenView("GachaMainView", e[0])
-        }, this.Bqe = () => new RoleDevelopProjectMaterialItem_1.RoleDevelopProjectMaterialItem, this.WGp = () => {
+        }, this.Bqe = () => new RoleDevelopProjectMaterialItem_1.RoleDevelopProjectMaterialItem, this.OVp = () => {
             var e, t;
             this.Pe && (t = this.Pe.GetDevelopRoleData().GetWeaponInstance()) && (e = t.GetIncId() ?? 0, t = t.GetItemId(), 0 < e ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemUid(e, t) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(t))
-        }, this.KGp = () => {
+        }, this.FVp = () => {
             var e, t;
             this.Pe && (t = this.Pe.GetDevelopRoleData().GetWeaponInstance()) && (e = ModelManager_1.ModelManager.WeaponSkinModel.GetSkinIdByRoleId(t.GetRoleId()), t = {
                 WeaponIncId: t.GetIncId(),
@@ -59,13 +59,13 @@ class RoleDevelopProjectWeaponDevItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.QGp(), this.dAn(), await this.Oa1()
+        this.NVp(), this.dAn(), await this.Oa1()
     }
-    QGp() {
-        this.$Gp = new SmallItemGrid_1.SmallItemGrid, this.$Gp.Initialize(this.GetItem(4).GetOwner()), this.$Gp.BindOnExtendToggleClicked(this.WGp)
+    NVp() {
+        this.GVp = new SmallItemGrid_1.SmallItemGrid, this.GVp.Initialize(this.GetItem(4).GetOwner()), this.GVp.BindOnExtendToggleClicked(this.OVp)
     }
     async Oa1() {
-        this.vpm = new ButtonItem_1.ButtonItem, await this.vpm.CreateThenShowByActorAsync(this.GetItem(7).GetOwner()), this.ypm = new ButtonItem_1.ButtonItem, await this.ypm.CreateThenShowByActorAsync(this.GetItem(8).GetOwner()), this.vpm.SetFunction(this.KGp), this.ypm.SetFunction(this.KGp)
+        this.vpm = new ButtonItem_1.ButtonItem, await this.vpm.CreateThenShowByActorAsync(this.GetItem(7).GetOwner()), this.ypm = new ButtonItem_1.ButtonItem, await this.ypm.CreateThenShowByActorAsync(this.GetItem(8).GetOwner()), this.vpm.SetFunction(this.FVp), this.ypm.SetFunction(this.FVp)
     }
     dAn() {
         this.s4e = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(9), this.Bqe)
@@ -75,7 +75,7 @@ class RoleDevelopProjectWeaponDevItem extends UiPanelBase_1.UiPanelBase {
     }
     RefreshWeaponView() {
         var e, t, i, o, r, s, a;
-        this.Pe && (e = this.Pe.GetDevelopRoleData(), r = this.Pe.GetProjectData(), s = e.GetWeaponInstance(), t = this.$Gp, o = e.GetWeaponLevel(), i = this.GetText(6), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.GetWeaponName()), t.SetToggleInteractive(void 0 !== s), this.GetItem(12).SetUIActive(void 0 !== s), s ? (a = {
+        this.Pe && (e = this.Pe.GetDevelopRoleData(), r = this.Pe.GetProjectData(), s = e.GetWeaponInstance(), t = this.GVp, o = e.GetWeaponLevel(), i = this.GetText(6), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.GetWeaponName()), t.SetToggleInteractive(void 0 !== s), this.GetItem(12).SetUIActive(void 0 !== s), s ? (a = {
             Type: 4,
             ItemConfigId: s.GetItemId(),
             BottomTextId: "Text_LevelShow_Text",
@@ -94,10 +94,10 @@ class RoleDevelopProjectWeaponDevItem extends UiPanelBase_1.UiPanelBase {
         }
     }
     OnCommonItemCountAnyChange(e) {
-        this.RefreshWeaponView(), this.s4e.RefreshWithoutDataSync()
+        for (const t of this.s4e.GetLayoutItemList()) t.HasItem(e) && t.RefreshSelf()
     }
     SetClickSwitchCallback(e) {
-        this.jGp = e
+        this.qVp = e
     }
 }
 exports.RoleDevelopProjectWeaponDevItem = RoleDevelopProjectWeaponDevItem;

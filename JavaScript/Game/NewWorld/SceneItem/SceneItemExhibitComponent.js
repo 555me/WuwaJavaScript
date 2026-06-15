@@ -46,7 +46,7 @@ let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExh
         return this.ExhibitData = e, this.ExhibitData || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "SceneItemExhibitComponent ExhibitData is undefined"), !0
     }
     OnStart() {
-        return this.ActorComp = this.Entity.GetComponent(217), this.CreatureDataComp = this.Entity.GetComponent(0), this.StateComponent = this.Entity.GetComponent(146), !0
+        return this.ActorComp = this.Entity.GetComponent(218), this.CreatureDataComp = this.Entity.GetComponent(0), this.StateComponent = this.Entity.GetComponent(147), !0
     }
     OnActivate() {
         EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.wAm)
@@ -214,5 +214,5 @@ let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExh
         return this.CreatureDataComp.ExhibitionItemId
     }
 };
-SceneItemExhibitComponent = SceneItemExhibitComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(353)], SceneItemExhibitComponent), exports.SceneItemExhibitComponent = SceneItemExhibitComponent;
+SceneItemExhibitComponent = SceneItemExhibitComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(357)], SceneItemExhibitComponent), exports.SceneItemExhibitComponent = SceneItemExhibitComponent;
 //# sourceMappingURL=SceneItemExhibitComponent.js.map

@@ -298,7 +298,7 @@ class LevelFlowTiTanData extends LevelFlowData_1.LevelFlowData {
         return Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.Id
     }
     Lpm() {
-        var e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(245);
+        var e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(246);
         return e && e.VehicleEntity ? e.VehicleEntity.Id : ModelManager_1.ModelManager.CreatureModel.GetEntityIdByPbDataId(VEHICLE_PB_DATA_ID)
     }
     Inm(e, l, o, i) {

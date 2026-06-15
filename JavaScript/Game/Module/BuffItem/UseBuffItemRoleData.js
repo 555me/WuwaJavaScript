@@ -77,14 +77,14 @@ class UseBuffItemRoleData {
                     f ? (a = this.J0t(e, f.RelatedProperty), void 0 === (n = f.CureBaseValue[0]) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("BuffItem", 37, "计算Buff道具治疗生命数值时，结算表对应行的CureBaseValue为空", ["Buff配置", t]) : (f = f.RateLv[0]) ? (f = f / TEN_THOUSANDTH_RATIO, r += n + a * f) : r += n) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("BuffItem", 37, "计算Buff道具治疗生命数值时，找不到结算表对应配置", ["结算表Id", h], ["Buff配置", t])
                 } else if (101 === o) {
                     if (s.length < 2) return r;
-                    var o = e.GetComponent(185),
+                    var o = e.GetComponent(186),
                         _ = Number(s[0]) / TEN_THOUSANDTH_RATIO,
                         o = o.GetCurrentValue(EAttributeId.l5n);
                     r += _ * o + Number(s[1])
                 } return r
     }
     J0t(t, e) {
-        return t.GetComponent(185).GetCurrentValue(e)
+        return t.GetComponent(186).GetCurrentValue(e)
     }
 }
 exports.UseBuffItemRoleData = UseBuffItemRoleData;

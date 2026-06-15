@@ -10,7 +10,7 @@ const UE = require("ue"),
     PreviewMinoItem_1 = require("./PreviewMinoItem");
 class NextTetrominoItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.sZC = void 0, this.oIp = void 0, this.aZC = []
+        super(...arguments), this.sZC = void 0, this.iRp = void 0, this.aZC = []
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -25,7 +25,7 @@ class NextTetrominoItem extends UiPanelBase_1.UiPanelBase {
     }
     OnTick(e) {
         var i = ModelManager_1.ModelManager.SlidingBlocksModel.GameData;
-        !i.CurSpawnTetrominoList || i.CurSpawnTetrominoListIndex >= i.CurSpawnTetrominoList.length || (i = i.CurSpawnTetrominoList[i.CurSpawnTetrominoListIndex], this.sZC !== i.Type && (this.sZC = i.Type, this.oIp = i.Board.BoardSize.X, this.hZC(i)))
+        !i.CurSpawnTetrominoList || i.CurSpawnTetrominoListIndex >= i.CurSpawnTetrominoList.length || (i = i.CurSpawnTetrominoList[i.CurSpawnTetrominoListIndex], this.sZC !== i.Type && (this.sZC = i.Type, this.iRp = i.Board.BoardSize.X, this.hZC(i)))
     }
     async hZC(e) {
         var i = [];
@@ -37,7 +37,7 @@ class NextTetrominoItem extends UiPanelBase_1.UiPanelBase {
     async lZC(e, i, t) {
         let r = this.aZC.find(e => e.IsUse);
         var s;
-        r || (r = new PreviewMinoItem_1.PreviewMinoItem, s = this.GetItem(1), s = LguiUtil_1.LguiUtil.CopyItem(s, s.GetParentAsUIItem()), await r.CreateByActorAsync(s.GetOwner()), this.aZC.push(r)), await r.StartShow(this.oIp, e, i, t)
+        r || (r = new PreviewMinoItem_1.PreviewMinoItem, s = this.GetItem(1), s = LguiUtil_1.LguiUtil.CopyItem(s, s.GetParentAsUIItem()), await r.CreateByActorAsync(s.GetOwner()), this.aZC.push(r)), await r.StartShow(this.iRp, e, i, t)
     }
 }
 exports.NextTetrominoItem = NextTetrominoItem;

@@ -72,7 +72,7 @@ class ExtraEffectBuffTransfer extends ExtraEffectBase_1.BuffEffect {
                 IsAbnormalDamage: o
             } = this.GetEffectiveMessageIds(s);
             if (void 0 !== a && void 0 !== h) {
-                s = t.GetComponent(225);
+                s = t.GetComponent(226);
                 if (s) {
                     var r = this.BuffTransferRecords.findIndex(e => e.RecordSkillMessageId === a),
                         n = this.BuffTransferRecords.findIndex(e => e.TargetSkillMessageId === a);

@@ -50,23 +50,26 @@ class RouletteController extends UiControllerBase_1.UiControllerBase {
     }
     static ExploreSkillSetRequest(e, t, o = !1) {
         if (this.CheckCanExploreSkillEquip(e)) {
-            const r = ModelManager_1.ModelManager.RouletteModel.GetCurrentExploreRouletteListData();
-            var n;
-            !r.IsExploreSkillIdAllowEquip(e) || void 0 === (n = ModelManager_1.ModelManager.RouletteModel.OnSettingExploreSkillIdList.at(-1)) && ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId === e || n === e ? t?.(!1) : (ModelManager_1.ModelManager.RouletteModel.OnSettingExploreSkillIdList.push(e), (n = new Protocol_1.Aki.Protocol.Cts).r5n = e, n.T0a = o, n.o6s = RouletteDefine_1.rouletteTypeDefine[r.RouletteType], Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "请求设置探索技能", ["skillId", e], ["RouletteType", r.RouletteType]), Net_1.Net.Call(26867, Protocol_1.Aki.Protocol.Cts.create(n), e => {
-                ModelManager_1.ModelManager.RouletteModel.OnSettingExploreSkillIdList.shift(), e ? e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId = e.r5n, r.EquipExploreSkillIdServer = e.r5n, t?.(!0)) : (t?.(!1), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 25083)) : t?.(!1)
+            const n = ModelManager_1.ModelManager.RouletteModel.GetCurrentExploreRouletteListData();
+            var r;
+            !n.IsExploreSkillIdAllowEquip(e) || void 0 === (r = ModelManager_1.ModelManager.RouletteModel.OnSettingExploreSkillIdList.at(-1)) && ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId === e || r === e ? t?.(!1) : (ModelManager_1.ModelManager.RouletteModel.OnSettingExploreSkillIdList.push(e), (r = new Protocol_1.Aki.Protocol.Cts).r5n = e, r.T0a = o, r.o6s = RouletteDefine_1.rouletteTypeDefine[n.RouletteType], Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "请求设置探索技能", ["skillId", e], ["RouletteType", n.RouletteType]), Net_1.Net.Call(26867, Protocol_1.Aki.Protocol.Cts.create(r), e => {
+                ModelManager_1.ModelManager.RouletteModel.OnSettingExploreSkillIdList.shift(), e ? e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId = e.r5n, n.EquipExploreSkillIdServer = e.r5n, t?.(!0)) : (t?.(!1), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 25083)) : t?.(!1)
             }))
         } else t?.(!1)
     }
     static SaveRouletteDataRequest(e, t) {
         var o = Protocol_1.Aki.Protocol.vts.create(),
-            n = new Protocol_1.Aki.Protocol.s6s;
-        n.KHn = e.RouletteIdList, n.QHn = e.ExtraItemId, n.$Ps = e.EquipExploreSkillId, o.TGm = n, o.o6s = RouletteDefine_1.rouletteTypeDefine[e.RouletteType], Net_1.Net.Call(15340, o, e => {
+            r = new Protocol_1.Aki.Protocol.s6s;
+        r.KHn = e.RouletteIdList, r.QHn = e.ExtraItemId, r.$Ps = e.EquipExploreSkillId, o.TGm = r, o.o6s = RouletteDefine_1.rouletteTypeDefine[e.RouletteType], Net_1.Net.Call(15340, o, e => {
             e ? e.G9n === Protocol_1.Aki.Protocol.Q4n.KRs ? (e.TGm && ModelManager_1.ModelManager.RouletteModel.UpdateRouletteDataByType(e.o6s, e.TGm), t?.(!0)) : (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 18777), t?.(!1)) : t?.(!1)
         })
     }
     static SaveExploreRouletteExtraItemId(e, t) {
         var o = ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap.get(0).GetRouletteListSaveData();
         o.ExtraItemId = e, this.SaveRouletteDataRequest(o, t)
+    }
+    static TrySetExtraItemIdForReplace(e) {
+        return ModelManager_1.ModelManager.RouletteModel.RouletteListDataMap.get(0).SetExtraItemIdReplace(e)
     }
     static FunctionOpenRequest(e) {
         0 !== e && void 0 !== e && (e = ModelManager_1.ModelManager.RouletteModel.GetFuncDataByFuncId(e)) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "轮盘请求打开界面", ["Function Id", e.UnlockCondition]), e.UnlockCondition ? ControllerHolder_1.ControllerHolder.FunctionController.OpenFunctionRelateView(e.UnlockCondition) : RouletteFunctionOpenController_1.RouletteFunctionOpenController.OpenRelateView(e.FuncId))
@@ -107,14 +110,14 @@ class RouletteController extends UiControllerBase_1.UiControllerBase {
     static OpenRouletteMainView(e) {
         UiManager_1.UiManager.OpenView("PhantomExploreView", e)
     }
-    static OpenAssemblyView(e = 0, t, o, n) {
-        var r;
-        return UiManager_1.UiManager.IsViewOpen("PhantomExploreSetView") || ((r = new RouletteAssemblyViewProxy_1.RouletteAssemblyViewProxy).OpenParam = {
+    static OpenAssemblyView(e = 0, t, o, r) {
+        var n;
+        return UiManager_1.UiManager.IsViewOpen("PhantomExploreSetView") || ((n = new RouletteAssemblyViewProxy_1.RouletteAssemblyViewProxy).OpenParam = {
             RouletteType: e,
-            SelectGridId: n,
+            SelectGridId: r,
             SelectGridIndex: t,
             EndSwitchSkillId: o
-        }, UiManager_1.UiManager.OpenView("PhantomExploreSetView", r)), !1
+        }, UiManager_1.UiManager.OpenView("PhantomExploreSetView", n)), !1
     }
     static CheckCanExploreSkillEquip(e) {
         var t = ConfigManager_1.ConfigManager.RouletteConfig.GetExploreConfigById(e);

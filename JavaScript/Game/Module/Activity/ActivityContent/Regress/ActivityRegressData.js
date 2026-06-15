@@ -15,7 +15,8 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     ActivityData_1 = require("../../ActivityData"),
-    RegressDefine_1 = require("./Base/RegressDefine");
+    RegressDefine_1 = require("./Base/RegressDefine"),
+    ACTIVITY_REGRESS_REWARD_BTN_CLICK_KEY = 100;
 class ActivityRegressData extends ActivityData_1.ActivityBaseData {
     constructor() {
         super(...arguments), this.zl1 = void 0, this.tda = new Map, this.ida = new Map, this.yfa = 0, this.CurrentUseTrialRole = 0, this.DisposableReward = !1, this.Urg = 0, this.xrg = void 0, this.lp1 = [RegressDefine_1.ERegressQuestionnaireType.Type1, RegressDefine_1.ERegressQuestionnaireType.Type2], this.Jl1 = new Map
@@ -122,7 +123,7 @@ class ActivityRegressData extends ActivityData_1.ActivityBaseData {
         return 0 === r ? "" : (e = TimeUtil_1.TimeUtil.GetServerTime(), e = (r = Math.max(r - e, TimeUtil_1.TimeUtil.TimeDeviation)) >= CommonDefine_1.SECOND_PER_HOUR ? 2 : 1, t = r >= CommonDefine_1.SECOND_PER_HOUR ? 1 : 0, TimeUtil_1.TimeUtil.GetCountDownDataFormat2(r, e, t).CountDownText ?? "")
     }
     GetExDataRedPointShowState() {
-        return !!this.IsActivityOpen() && (this.HasSignRewardCanClaimed() || this.CheckRegressScoreRewardReached() || this.CheckShowQuestionnaireRedDot() || this.CheckShopRedDot() || this.CheckTrialRoleRedDot() || this.CheckDisposableRewardRedDot() || this.HasReachableConstantTask())
+        return !!this.IsActivityOpen() && (this.HasSignRewardCanClaimed() || this.CheckRegressScoreRewardReached() || this.CheckShowQuestionnaireRedDot() || this.CheckShopRedDot() || this.CheckTrialRoleRedDot() || this.CheckDisposableRewardRedDot() || this.HasReachableConstantTask() || this.CheckRegressRewardBtnReached())
     }
     GetBossDoubleDropCount() {
         return this.zl1.tl1
@@ -277,6 +278,12 @@ class ActivityRegressData extends ActivityData_1.ActivityBaseData {
     }
     SetRegressScoreRewardReached(e) {
         this.zl1.Hca = this.zl1.Hca.concat(e), this.zl1.Bqf && (this.zl1.Tbf = this.zl1.Tbf.concat(e))
+    }
+    CheckRegressRewardBtnReached() {
+        return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, ACTIVITY_REGRESS_REWARD_BTN_CLICK_KEY, 0, 0)
+    }
+    SetRegressRewardBtnReached() {
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, ACTIVITY_REGRESS_REWARD_BTN_CLICK_KEY, 0, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RecallActivityInfoUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
     }
     GetRegressTaskProgressTuple() {
         var e = ModelManager_1.ModelManager.InventoryModel.GetCommonItemCount(20);

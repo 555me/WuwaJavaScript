@@ -19,6 +19,9 @@ class QuestTreeNode {
     get Name() {
         return this.name()
     }
+    get QuestChapterName() {
+        return this.questchaptername()
+    }
     get QuestType() {
         return this.questtype()
     }
@@ -42,6 +45,9 @@ class QuestTreeNode {
     }
     get UnlockConditions() {
         return GameUtils_1.GameUtils.ConvertToArray(this.unlockconditionsLength(), this.unlockconditions, this)
+    }
+    get ChapterName() {
+        return this.chaptername()
     }
     get AccessPath() {
         return this.accesspath()
@@ -101,106 +107,116 @@ class QuestTreeNode {
             s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    questtype() {
-        var t = this.J7.__offset(this.z7, 12);
-        return t ? this.J7.readInt32(this.z7 + t) : 0
+    questchaptername(t) {
+        var s = this.J7.__offset(this.z7, 12),
+            s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    nodetype() {
+    questtype() {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    mainquestnode() {
+    nodetype() {
         var t = this.J7.__offset(this.z7, 16);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    mainquestnode() {
+        var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetPrenodeAt(t) {
         return this.prenode(t)
     }
     prenode(t) {
-        var s = this.J7.__offset(this.z7, 18);
+        var s = this.J7.__offset(this.z7, 20);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     prenodeLength() {
-        var t = this.J7.__offset(this.z7, 18);
+        var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     prenodeArray() {
-        var t = this.J7.__offset(this.z7, 18);
+        var t = this.J7.__offset(this.z7, 20);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     nextnode() {
-        var t = this.J7.__offset(this.z7, 20);
+        var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     ischapterending() {
-        var t = this.J7.__offset(this.z7, 22);
+        var t = this.J7.__offset(this.z7, 24);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     GetIncludenodesAt(t) {
         return this.includenodes(t)
     }
     includenodes(t) {
-        var s = this.J7.__offset(this.z7, 24);
+        var s = this.J7.__offset(this.z7, 26);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     includenodesLength() {
-        var t = this.J7.__offset(this.z7, 24);
+        var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     includenodesArray() {
-        var t = this.J7.__offset(this.z7, 24);
+        var t = this.J7.__offset(this.z7, 26);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
     GetUnlockconditionsAt(t) {
         return this.unlockconditions(t)
     }
     unlockconditions(t) {
-        var s = this.J7.__offset(this.z7, 26);
+        var s = this.J7.__offset(this.z7, 28);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     unlockconditionsLength() {
-        var t = this.J7.__offset(this.z7, 26);
+        var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     unlockconditionsArray() {
-        var t = this.J7.__offset(this.z7, 26);
+        var t = this.J7.__offset(this.z7, 28);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
-    accesspath() {
-        var t = this.J7.__offset(this.z7, 28);
-        return t ? this.J7.readInt32(this.z7 + t) : 0
-    }
-    accessdesc(t) {
+    chaptername(t) {
         var s = this.J7.__offset(this.z7, 30),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    sortorder() {
+    accesspath() {
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    summary(t) {
+    accessdesc(t) {
         var s = this.J7.__offset(this.z7, 34),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    imagesmall(t) {
-        var s = this.J7.__offset(this.z7, 36),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    sortorder() {
+        var t = this.J7.__offset(this.z7, 36);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    imagesmallfemale(t) {
+    summary(t) {
         var s = this.J7.__offset(this.z7, 38),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    imagelarge(t) {
+    imagesmall(t) {
         var s = this.J7.__offset(this.z7, 40),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    imagelargefemale(t) {
+    imagesmallfemale(t) {
         var s = this.J7.__offset(this.z7, 42),
+            s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    imagelarge(t) {
+        var s = this.J7.__offset(this.z7, 44),
+            s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    imagelargefemale(t) {
+        var s = this.J7.__offset(this.z7, 46),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }

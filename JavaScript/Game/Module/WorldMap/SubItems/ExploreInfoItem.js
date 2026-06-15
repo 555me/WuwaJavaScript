@@ -6,10 +6,13 @@ const UE = require("ue"),
     Log_1 = require("../../../../Core/Common/Log"),
     LordGymEntranceSetAll_1 = require("../../../../Core/Define/ConfigQuery/LordGymEntranceSetAll"),
     MapNoteById_1 = require("../../../../Core/Define/ConfigQuery/MapNoteById"),
+    MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang"),
+    StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
+    ActivityControllerHolder_1 = require("../../Activity/ActivityControllerHolder"),
     MapDefine_1 = require("../../Map/MapDefine"),
     MapUtil_1 = require("../../Map/MapUtil"),
     MingSuDefine_1 = require("../../MingSu/MingSuDefine"),
@@ -75,7 +78,7 @@ class ExploreInfoItem extends UiPanelBase_1.UiPanelBase {
                         MapMarkId: e.MarkId
                     }
             }
-        }, this.t9f = (t, e) => {
+        }, this.CD0 = () => this.t9f(21, MingSuDefine_1.MENGZHOU_POOL_CONFIG_ID), this.t9f = (t, e) => {
             var i = MapNoteById_1.configMapNoteById.GetConfig(t);
             if (i && this.YYa(i)) {
                 var a = ModelManager_1.ModelManager.MingSuModel,
@@ -170,6 +173,21 @@ class ExploreInfoItem extends UiPanelBase_1.UiPanelBase {
                     MapNoteConfig: e
                 } : void 0
             }
+        }, this.FI0 = () => {
+            var t = ModelManager_1.ModelManager.SheriffModel.GetTodoCount();
+            if (void 0 !== t && 0 !== t) {
+                var e, i = MapNoteById_1.configMapNoteById.GetConfig(20);
+                if (i) return e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.Desc), {
+                    MapNoteId: 20,
+                    ClickCallBack: () => {
+                        this.VAd?.(() => {
+                            ActivityControllerHolder_1.ActivityControllerHolder.SheriffController?.OpenSheriffMap()
+                        })
+                    },
+                    MapNoteConfig: i,
+                    CustomDesc: StringUtils_1.StringUtils.Format(e, t.toString())
+                }
+            }
         }, this.g2l = () => {
             this.VAd?.(() => {
                 var t = this.p2l();
@@ -238,7 +256,7 @@ class ExploreInfoItem extends UiPanelBase_1.UiPanelBase {
         this.qfc !== t && (this.qfc = t, this.GetItem(5).SetUIActive(t))
     }
     A2l() {
-        return [this.WAd, this.KAd, this.XAd, this.N4o, this.O4o, this.uql, this.jAd, this.HAd, this.$Ad, this.yKa, this.QAd, this.yhm, this.i9f, this.r9f, this.oWC, this.sWC]
+        return [this.WAd, this.KAd, this.XAd, this.N4o, this.O4o, this.uql, this.jAd, this.HAd, this.$Ad, this.yKa, this.QAd, this.yhm, this.i9f, this.r9f, this.oWC, this.sWC, this.FI0, this.CD0]
     }
     D2l(t) {
         return !t.Disable && (0 === (t = t.ConditionId) || ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(t.toString(), void 0))
@@ -313,7 +331,7 @@ class ExploreInfoItem extends UiPanelBase_1.UiPanelBase {
         return t.every(t => e.CheckQuestFinished(t))
     }
     m5o(t, e) {
-        this.x3o.length > e ? (this.x3o[e].UpdateNoteItem(t.MapNoteId, t.ClickCallBack, t.MapMarkId), this.x3o[e].GetRootItem().SetUIActive(!0)) : (e = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(1), this.GetItem(0)), e = new WorldMapNoteItem_1.WorldMapNoteItem(e), this.x3o.push(e), e.UpdateNoteItem(t.MapNoteId, t.ClickCallBack, t.MapMarkId))
+        this.x3o.length > e ? (this.x3o[e].UpdateNoteItem(t.MapNoteId, t.ClickCallBack, t.MapMarkId, t.CustomDesc), this.x3o[e].GetRootItem().SetUIActive(!0)) : (e = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(1), this.GetItem(0)), e = new WorldMapNoteItem_1.WorldMapNoteItem(e), this.x3o.push(e), e.UpdateNoteItem(t.MapNoteId, t.ClickCallBack, t.MapMarkId, t.CustomDesc))
     }
     DestroyMapNotes() {
         for (const t of this.x3o) t.Destroy();

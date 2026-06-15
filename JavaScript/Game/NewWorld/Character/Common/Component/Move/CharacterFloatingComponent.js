@@ -304,7 +304,7 @@ let CharacterFloatingComponent = CharacterFloatingComponent_1 = class CharacterF
             this.InFloatingState && i !== CharacterUnifiedStateTypes_1.ECharMoveState.Floating && i !== CharacterUnifiedStateTypes_1.ECharMoveState.Rise && i !== CharacterUnifiedStateTypes_1.ECharMoveState.Drop && i !== CharacterUnifiedStateTypes_1.ECharMoveState.FloatingGround && (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["State", "None"], ["Reason", "UnifiedMoveState不是Flotaing/Rise/Drop/Walk"], ["newMoveState", i]), this.eUg())
         }, this.I3r = t => {
             var i;
-            t?.Valid && (i = t.GetComponent(188))?.Valid && (t = t.GetComponent(41))?.Valid && t.InFloatingState && (this.InFloatingState ? (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["PositionState", i.PositionState], ["Reason", "动作继承"]), this.StateComp.SetPositionState(i.PositionState)) : t.IsNearGround || this.MoveComp?.ActorComp?.Actor.KuroSetMovementMode({
+            t?.Valid && (i = t.GetComponent(189))?.Valid && (t = t.GetComponent(41))?.Valid && t.InFloatingState && (this.InFloatingState ? (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["PositionState", i.PositionState], ["Reason", "动作继承"]), this.StateComp.SetPositionState(i.PositionState)) : t.IsNearGround || this.MoveComp?.ActorComp?.Actor.KuroSetMovementMode({
                 Mode: 3,
                 Context: "[CharacterFloatingComponent.OnStateInherit] Falling"
             }))
@@ -327,7 +327,7 @@ let CharacterFloatingComponent = CharacterFloatingComponent_1 = class CharacterF
         }, this.Rng = void 0, this.Lng = void 0, this.$Pf = void 0
     }
     static get Dependencies() {
-        return [191]
+        return [192]
     }
     get IsFloating() {
         return this.InFloatingState
@@ -351,7 +351,7 @@ let CharacterFloatingComponent = CharacterFloatingComponent_1 = class CharacterF
         return !0
     }
     OnStart() {
-        return this.ActorComp = this.Entity.GetComponent(3), this.MoveComp = this.Entity.GetComponent(191), this.StateComp = this.Entity.GetComponent(188), this.TagComp = this.Entity.GetComponent(220), this.AnimComp = this.Entity.GetComponent(190), this.TimeScaleComp = this.Entity.GetComponent(192), this.CreatureDataComp = this.Entity.GetComponent(0), this.InputComp = this.Entity.GetComponent(69), this.CreatureDataComp?.Valid && ModelManager_1.ModelManager.CreatureModel.GetPlayerId() === this.CreatureDataComp.GetPlayerId() && (this.QPf(), this.wng(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeChangeRole, this.lF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.DVr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.P3r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoUpEnable, this.d8g)), this.ysg = this.Disable("悬浮组件默认禁用"), !0
+        return this.ActorComp = this.Entity.GetComponent(3), this.MoveComp = this.Entity.GetComponent(192), this.StateComp = this.Entity.GetComponent(189), this.TagComp = this.Entity.GetComponent(221), this.AnimComp = this.Entity.GetComponent(191), this.TimeScaleComp = this.Entity.GetComponent(193), this.CreatureDataComp = this.Entity.GetComponent(0), this.InputComp = this.Entity.GetComponent(69), this.CreatureDataComp?.Valid && ModelManager_1.ModelManager.CreatureModel.GetPlayerId() === this.CreatureDataComp.GetPlayerId() && (this.QPf(), this.wng(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeChangeRole, this.lF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.xie), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.DVr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.P3r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoUpEnable, this.d8g)), this.ysg = this.Disable("悬浮组件默认禁用"), !0
     }
     OnEnable() {
         CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId", this.Entity.Id], ["State", "Floating"], ["Reason", "OnEnable"]), this.OPg(!0), this.ClearCacheInputDirect(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget, this.oGr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.ene)
@@ -432,7 +432,7 @@ let CharacterFloatingComponent = CharacterFloatingComponent_1 = class CharacterF
         this.IsNearGround && this.TagComp?.HasTag(-1267021124) && this.TagComp?.RemoveTag(-1267021124), this.IsNearGround = !1, this.HasAirTag && this.TagComp?.HasTag(40422668) && this.TagComp?.RemoveTag(40422668), this.HasAirTag = !1, this.HasGroundTag && this.TagComp?.HasTag(-1898186757) && this.TagComp?.RemoveTag(-1898186757), this.HasGroundTag = !1
     }
     GetTargetDirectionProjection(t) {
-        ModelManager_1.ModelManager.CameraModel?.HasLockTarget() ? (ModelManager_1.ModelManager.CameraModel.GetLockTargetLocation(this.TempVector), this.TempVector.SubtractionEqual(this.ActorComp.ActorLocationProxy), this.TempVector.Normalize()) : (i = Global_1.Global.CharacterCameraManager.GetCameraRotation().VectorDouble(), this.TempVector.DeepCopy(i));
+        ModelManager_1.ModelManager.CameraModel?.MainModel.HasLockTarget() ? (ModelManager_1.ModelManager.CameraModel.MainModel.GetLockTargetLocation(this.TempVector), this.TempVector.SubtractionEqual(this.ActorComp.ActorLocationProxy), this.TempVector.Normalize()) : (i = Global_1.Global.CharacterCameraManager.GetCameraRotation().VectorDouble(), this.TempVector.DeepCopy(i));
         var i = this.MoveComp.GravityDirect;
         return Vector_1.Vector.VectorPlaneProject(this.TempVector, i, t), t.Normalize()
     }

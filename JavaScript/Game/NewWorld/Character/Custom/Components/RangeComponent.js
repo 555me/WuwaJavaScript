@@ -159,7 +159,7 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
         return this.bjo
     }
     OnInitData() {
-        this.EIe = this.Entity.GetComponent(0), this.Hte = this.Entity.GetComponent(1), this.Men = this.Entity.GetComponent(176);
+        this.EIe = this.Entity.GetComponent(0), this.Hte = this.Entity.GetComponent(1), this.Men = this.Entity.GetComponent(177);
         var t = this.EIe?.GetPbEntityInitData();
         return !!t && (this.XKs(t) ? (this.YKs(t), this.b7a(t), this.ooh(t), this.WKl(t), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "[RangeComponent] 初始化网络节省配置完成", ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()], ["ReqEntityAccessRange", this.WKs], ["ReqPlayerAccessRange", this.KKs]), this.Oen = new Map, this.Fen = !1, this.ken = new Set, this.eoh = new Set, this.$Tl = new Map, this.Hen = new Map, this.jen = new Set, this.ben = [], this.qen = [], this.Nen = [], this.wen = !1, this.xen = !1, this.Wen = new Map, this.EIe.PbInRangeEntityCreatureDataIds && this.ServerUpdateEntitiesInRangeOnline(!0, this.EIe.PbInRangeEntityCreatureDataIds), this.EIe.PbInRangePlayerIds && this.ServerUpdatePlayerInRangeOnline(!0, this.EIe.PbInRangePlayerIds), this.Kua = Stats_1.Stat.CreateNoFlameGraph("[RangeComp.BeginOverlap] CfgId:" + this.EIe?.GetPbDataId()), this.Xua = Stats_1.Stat.CreateNoFlameGraph("[RangeComp.EndOverlap] CfgId:" + this.EIe?.GetPbDataId()), this.Dzl = Stats_1.Stat.CreateNoFlameGraph("[RangeComp.SetupRangeActor] CfgId:" + this.EIe?.GetPbDataId()), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[RangeComponent] 范围数据出错", ["CreatureDataId", this.EIe.GetCreatureDataId()], ["ConfigId", this.EIe.GetPbDataId()], ["PlayerId", this.EIe.GetPlayerId()]), !1))
     }
@@ -526,7 +526,7 @@ let RangeComponent = RangeComponent_1 = class RangeComponent extends EntityCompo
             var s = this.ftn(t);
             if (s?.Valid) {
                 if (this.DP1(s)) return;
-                var h = s.Entity?.GetComponent(217);
+                var h = s.Entity?.GetComponent(218);
                 if (h && !h.IsReadyForOverlap && (t === h?.Owner || t === h.GetMainCollisionActor())) return
             }
             switch (this.bjo?.Type) {

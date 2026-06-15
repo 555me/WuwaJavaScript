@@ -73,11 +73,9 @@ class AchievementConfig extends ConfigBase_1.ConfigBase {
         var t;
         return 0 < (t = this.GetAchievementConfig(e).OverrideDropId) ? ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(t)?.DropPreview : (t = this.GetAchievementStarLevelConfig(this.GetAchievementLevel(e)).DropId, ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(t).DropPreview)
     }
-    GetAchievementGroupTitleId(e) {
-        return this.GetAchievementGroupConfig(e)?.Name ?? ""
-    }
     GetAchievementGroupTitle(e) {
-        return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.GetAchievementGroupTitleId(e))
+        e = this.GetAchievementGroupConfig(e);
+        return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Name)
     }
     GetAchievementGroupSort(e) {
         return this.GetAchievementGroupConfig(e).Sort

@@ -12,20 +12,10 @@ class MultiMotorExitHandler extends InstanceDungeonExitHandlerBase_1.InstanceDun
         return !!ActivityControllerHolder_1.ActivityControllerHolder.MultiMotorController?.CheckInMultiMotorParkourDungeon()
     }
     HandleExit(e) {
-        if (ModelManager_1.ModelManager.GameModeModel.IsMulti)
-            if (ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam()) ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MultiMotorHostCannotExit");
-            else {
-                const r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(4);
-                r.IsEscViewTriggerCallBack = !1, r.FunctionMap.set(2, () => {
-                    ControllerHolder_1.ControllerHolder.OnlineController.LeaveWorldTeamRequest(ModelManager_1.ModelManager.PlayerInfoModel.GetId() ?? 0)
-                }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r)
-            }
-        else {
-            const r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(4);
-            r.IsEscViewTriggerCallBack = !1, r.FunctionMap.set(2, () => {
-                ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon()
-            }), void ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r)
-        }
+        var r;
+        ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MultiMotorHostCannotExit") : ((r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(4)).IsEscViewTriggerCallBack = !1, r.FunctionMap.set(2, () => {
+            ControllerHolder_1.ControllerHolder.OnlineController.LeaveWorldTeamRequest(ModelManager_1.ModelManager.PlayerInfoModel.GetId() ?? 0)
+        }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r))
     }
 }
 exports.MultiMotorExitHandler = MultiMotorExitHandler;

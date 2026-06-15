@@ -3,7 +3,13 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.PhotographConfig = void 0;
 const Log_1 = require("../../../Core/Common/Log"),
+    FightPhotoFrameStyleAll_1 = require("../../../Core/Define/ConfigQuery/FightPhotoFrameStyleAll"),
+    FightPhotoFrameStyleById_1 = require("../../../Core/Define/ConfigQuery/FightPhotoFrameStyleById"),
     FightPhotoOptionAll_1 = require("../../../Core/Define/ConfigQuery/FightPhotoOptionAll"),
+    FightPhotoSetupAll_1 = require("../../../Core/Define/ConfigQuery/FightPhotoSetupAll"),
+    FightPhotoSetupById_1 = require("../../../Core/Define/ConfigQuery/FightPhotoSetupById"),
+    FightPhotoTabAll_1 = require("../../../Core/Define/ConfigQuery/FightPhotoTabAll"),
+    FightPhotoTabById_1 = require("../../../Core/Define/ConfigQuery/FightPhotoTabById"),
     PhotoDropDownBySetupType_1 = require("../../../Core/Define/ConfigQuery/PhotoDropDownBySetupType"),
     PhotoFilterAll_1 = require("../../../Core/Define/ConfigQuery/PhotoFilterAll"),
     PhotoFilterById_1 = require("../../../Core/Define/ConfigQuery/PhotoFilterById"),
@@ -55,6 +61,24 @@ class PhotographConfig extends ConfigBase_1.ConfigBase {
     }
     GetPhotoDropDownDataList(e) {
         return PhotoDropDownBySetupType_1.configPhotoDropDownBySetupType.GetConfigList(e)
+    }
+    GetAllFightPhotoTabConfig() {
+        return FightPhotoTabAll_1.configFightPhotoTabAll.GetConfigList()
+    }
+    GetFightPhotoTabConfigById(e) {
+        return FightPhotoTabById_1.configFightPhotoTabById.GetConfig(e)
+    }
+    GetAllFightPhotoSetupConfig() {
+        return FightPhotoSetupAll_1.configFightPhotoSetupAll.GetConfigList()
+    }
+    GetFightPhotoSetupConfigById(e) {
+        return FightPhotoSetupById_1.configFightPhotoSetupById.GetConfig(e)
+    }
+    GetAllFightPhotoFrameStyleConfig() {
+        return FightPhotoFrameStyleAll_1.configFightPhotoFrameStyleAll.GetConfigList()
+    }
+    GetFightPhotoFrameStyleConfigById(e) {
+        return FightPhotoFrameStyleById_1.configFightPhotoFrameStyleById.GetConfig(e)
     }
 }
 exports.PhotographConfig = PhotographConfig;

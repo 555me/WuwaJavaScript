@@ -119,15 +119,15 @@ class MotorDecalLinkMainViewModel {
 exports.MotorDecalLinkMainViewModel = MotorDecalLinkMainViewModel;
 class MotorDecalLinkIpViewModel {
     constructor() {
-        this.IpId = 0, this.ActivityId = 0, this.IpIndex = 0, this.StickerList = [], this.TaskIdList = [], this.xBp = "", this.BBp = "", this.MainPicturePath = "", this.QuestViewModelList = [], this.DecalTexturePaths = [], this.DecalPreviewPaths = [], this.fzC = new Map
+        this.IpId = 0, this.ActivityId = 0, this.IpIndex = 0, this.StickerList = [], this.TaskIdList = [], this.oOp = "", this.nOp = "", this.MainPicturePath = "", this.QuestViewModelList = [], this.DecalTexturePaths = [], this.DecalPreviewPaths = [], this.fzC = new Map
     }
     GetNameLogoPath() {
         var t = LanguageSystem_1.LanguageSystem.PackageLanguage === CommonDefine_1.CHS,
-            i = 0 < this.BBp.length;
-        return t && i ? this.BBp : this.xBp
+            i = 0 < this.nOp.length;
+        return t && i ? this.nOp : this.oOp
     }
     InitFromConfig(t, i) {
-        this.IpId = t.Id, this.IpIndex = i, this.StickerList = t.IpStickerList, this.xBp = t.IpNamePath ?? "", this.BBp = t.IpNamePathCN ?? "", this.MainPicturePath = t.BackgroundPath, this.TaskIdList = ConfigManager_1.ConfigManager.MotorDecalLinkConfig.GetTaskConfigListByIpId(t.Id).map(t => t.TaskId), this.CzC(), MotorDecalLinkUtil_1.MotorDecalLinkUtil.Debug("MotorDecalLinkIpViewModel初始化", ["ipId", this.IpId], ["defaultNameLogoPath", this.xBp], ["nameLogoPathCn", this.BBp], ["resolvedNameLogoPath", this.GetNameLogoPath()])
+        this.IpId = t.Id, this.IpIndex = i, this.StickerList = t.IpStickerList, this.oOp = t.IpNamePath ?? "", this.nOp = t.IpNamePathCN ?? "", this.MainPicturePath = t.BackgroundPath, this.TaskIdList = ConfigManager_1.ConfigManager.MotorDecalLinkConfig.GetTaskConfigListByIpId(t.Id).map(t => t.TaskId), this.CzC(), MotorDecalLinkUtil_1.MotorDecalLinkUtil.Debug("MotorDecalLinkIpViewModel初始化", ["ipId", this.IpId], ["defaultNameLogoPath", this.oOp], ["nameLogoPathCn", this.nOp], ["resolvedNameLogoPath", this.GetNameLogoPath()])
     }
     CzC() {
         this.DecalTexturePaths.length = 0, this.DecalPreviewPaths.length = 0;

@@ -21,10 +21,10 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class GachaAccumulateBonusView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.zz = void 0, this.hxp = 0, this.QJu = () => {
+        super(...arguments), this.zz = void 0, this.Dqp = 0, this.QJu = () => {
             this.CloseMe()
-        }, this.JDp = e => {
-            e === this.hxp && this.zz.RefreshView(e)
+        }, this.Iqp = e => {
+            e === this.Dqp && this.zz.RefreshView(e)
         }, this.xpt = () => {
             this.CloseMe()
         }
@@ -39,17 +39,17 @@ class GachaAccumulateBonusView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = this.OpenParam,
-            e = (this.hxp = e, ConfigManager_1.ConfigManager.GachaAccumulateConfig.GetGachaAccumulatePrefabPath(e)),
+            e = (this.Dqp = e, ConfigManager_1.ConfigManager.GachaAccumulateConfig.GetGachaAccumulatePrefabPath(e)),
             t = new GachaAccumulateBonusViewContent,
             e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e),
             e = (await t.CreateThenShowByPathAsync(e, this.GetItem(0)), (this.zz = t).SetOnClickBackButtonCallBack(this.xpt), UiManager_1.UiManager.GetViewByName("GachaMainView"));
         e && e.AddChildViewById(this.GetViewId())
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GachaAccumulateRewardClaimed, this.JDp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GachaAccumulateRewardClaimed, this.Iqp)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GachaAccumulateRewardClaimed, this.JDp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GachaAccumulateRewardClaimed, this.Iqp)
     }
     async OnPlayingStartSequenceAsync() {
         await this.zz.PlayStartSequence()
@@ -65,8 +65,8 @@ class GachaAccumulateBonusView extends UiViewBase_1.UiViewBase {
 exports.GachaAccumulateBonusView = GachaAccumulateBonusView;
 class GachaAccumulateBonusViewContent extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.rcr = void 0, this.eGe = void 0, this.lxp = () => {}, this.d2t = () => new GachaAccumulateRewardItem, this.xpt = () => {
-            this.lxp()
+        super(...arguments), this.rcr = void 0, this.eGe = void 0, this.xqp = () => {}, this.d2t = () => new GachaAccumulateRewardItem, this.xpt = () => {
+            this.xqp()
         }
     }
     OnRegisterComponent() {
@@ -91,7 +91,7 @@ class GachaAccumulateBonusViewContent extends UiPanelBase_1.UiPanelBase {
         await this.rcr.PlaySequenceAsync("Close", e)
     }
     SetOnClickBackButtonCallBack(e) {
-        this.lxp = e
+        this.xqp = e
     }
     RefreshView(e) {
         this.abn(e), this.v4e(e)
@@ -178,9 +178,9 @@ class GachaAccumulateRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.GetSprite(11).SetWidth(e)
     }
     Refresh(e, t, i) {
-        this.Pe = e, this.D8p(e), this.e6e(e), this._xp(e), this.Qbe(e), this.uxp(e), this.sbi(e), this.BNe(e), this.cxp(e)
+        this.Pe = e, this.rQp(e), this.e6e(e), this.Bqp(e), this.Qbe(e), this.kqp(e), this.sbi(e), this.BNe(e), this.qqp(e)
     }
-    cxp(e) {
+    qqp(e) {
         var t = this.GetSprite(11),
             i = ModelManager_1.ModelManager.GachaAccumulateModel.GetAccumulateData(e.AccumulateId).CurGachaNum,
             s = e.Data?.GachaNum ?? 0;
@@ -196,13 +196,13 @@ class GachaAccumulateRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         }, e.Count];
         this.U2i.Refresh(e)
     }
-    uxp(e) {
+    kqp(e) {
         var t = this.GetItem(7),
             i = this.GetItem(8),
             e = 2 === e.Data.Status || 1 === e.Data.Status;
         t.SetUIActive(!e), i.SetUIActive(e)
     }
-    D8p(e) {
+    rQp(e) {
         var t = 2 === e.Data.Status || 1 === e.Data.Status;
         this.GetItem(3).SetUIActive(!1), this.GetItem(4).SetUIActive(!1), this.GetItem(1).SetUIActive(!1), this.GetItem(2).SetUIActive(!1), (e.IfSpecial ? t ? this.GetItem(3) : this.GetItem(4) : t ? this.GetItem(1) : this.GetItem(2)).SetUIActive(!0)
     }
@@ -210,7 +210,7 @@ class GachaAccumulateRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
         var t = 2 === e.Data.Status;
         this.GetItem(14).SetUIActive(!1), this.GetItem(13).SetUIActive(!1), (e.IfSpecial ? this.GetItem(14) : this.GetItem(13)).SetUIActive(t)
     }
-    _xp(e) {
+    Bqp(e) {
         this.GetItem(9).SetUIActive(e.IfSpecial)
     }
     BNe(e) {

@@ -8,7 +8,7 @@ const UE = require("ue"),
     ICON_ROTATION_SPEED = 90;
 class CyberpunkLoadingView extends LoadingViewBase_1.LoadingViewBase {
     constructor() {
-        super(...arguments), this.w10 = 0, this.b10 = Rotator_1.Rotator.Create(0, 0, 0)
+        super(...arguments), this.hev = 0, this.lev = Rotator_1.Rotator.Create(0, 0, 0)
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -21,12 +21,12 @@ class CyberpunkLoadingView extends LoadingViewBase_1.LoadingViewBase {
     }
     UpdateProgressValue(e) {}
     OnTick(e) {
-        super.OnTick(e), this.P10(e)
+        super.OnTick(e), this._ev(e)
     }
-    P10(e) {
-        this.w10 = (this.w10 + ICON_ROTATION_SPEED * e / 1e3) % 360;
+    _ev(e) {
+        this.hev = (this.hev + ICON_ROTATION_SPEED * e / 1e3) % 360;
         e = this.GetSprite(1);
-        e && (this.b10.Yaw = this.w10, e.SetUIRelativeRotation(this.b10.ToUeRotator()))
+        e && (this.lev.Yaw = this.hev, e.SetUIRelativeRotation(this.lev.ToUeRotator()))
     }
 }
 exports.CyberpunkLoadingView = CyberpunkLoadingView;

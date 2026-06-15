@@ -7,8 +7,8 @@ const KSCBuffById_1 = require("../../../Core/Define/ConfigQuery/KSCBuffById"),
     KscUtil_1 = require("../KscUtil"),
     KscActionBase_1 = require("./KscActionBase");
 class KscActionBuffModifyLocal extends KscActionBase_1.KscActionBase {
-    constructor(s, i, t) {
-        super(0), this.KscEntityId = 0, this.IsAdd = !1, this.BuffId = 0, this.KscEntityId = s, this.IsAdd = i, this.BuffId = t
+    constructor(s, i, t, c) {
+        super(s), this.KscEntityId = 0, this.IsAdd = !1, this.BuffId = 0, this.KscEntityId = i, this.IsAdd = t, this.BuffId = c
     }
     async RunContent() {
         this.FKu(this.KscEntityId), await this.Promise?.Promise

@@ -16,12 +16,11 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
     GenericScrollViewNew_1 = require("../../Util/ScrollView/GenericScrollViewNew"),
     LordGymController_1 = require("../LordGymController"),
+    LordGymDefine_1 = require("../LordGymDefine"),
     LordGymLordEntranceItem_1 = require("./LordGymLordEntranceItem");
 class LordGymLordEntranceSelectView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.CaptionItem = void 0, this.LordEntranceScrollView = void 0, this.EntranceSetId = 0, this.SelectedEntranceId = 0, this.LordEntranceList = void 0, this.ConfirmButtonItem = void 0, this.ShopTextId = "Text_GymShopNew_Text", this.ConfirmTextId = "NewChallenge_Start", this.ShopTabIndex = PayShopDefine_1.NEW_LORD_GYM_TAB_INDEX, this.AMo = () => {
-            this.CloseMe()
-        }, this.dpt = () => {
+        super(...arguments), this.CaptionItem = void 0, this.LordEntranceScrollView = void 0, this.EntranceSetId = 0, this.SelectedEntranceId = 0, this.LordEntranceList = void 0, this.ConfirmButtonItem = void 0, this.ShopTextId = "Text_GymShopNew_Text", this.ConfirmTextId = "NewChallenge_Start", this.ShopTabIndex = PayShopDefine_1.NEW_LORD_GYM_TAB_INDEX, this.dpt = () => {
             var e = LordGymEntranceSetById_1.configLordGymEntranceSetById.GetConfig(this.EntranceSetId).HelpId;
             HelpController_1.HelpController.OpenHelpById(e)
         }, this.$xl = () => this.CreateItem(), this.OnLordEntranceToggleClick = e => {
@@ -47,7 +46,9 @@ class LordGymLordEntranceSelectView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         await LordGymController_1.LordGymController.LordGymInfoRequest();
         var e = this.OpenParam;
-        e && (this.EntranceSetId = e.EntranceSetId, e = LordGymEntranceSetById_1.configLordGymEntranceSetById.GetConfig(this.EntranceSetId)) && (this.LordEntranceList = e.LordEntranceList, this.ReBuildLordEntranceList(), this.LordEntranceScrollView = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.$xl, this.GetItem(2).GetOwner()), this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem, this.ConfirmButtonItem = new ButtonItem_1.ButtonItem, await Promise.all([this.LordEntranceScrollView?.RefreshByDataAsync(this.LordEntranceList), this.CaptionItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.ConfirmButtonItem.CreateThenShowByActorAsync(this.GetButton(5).RootUIComp.GetOwner())]), this.ConfirmButtonItem.SetFunction(this.xco), this.ConfirmButtonItem.SetLocalTextNew(this.ConfirmTextId), this.CaptionItem.SetCloseCallBack(this.AMo), this.CaptionItem.SetTitleByTextIdAndArgNew(e.Title), this.CaptionItem.SetHelpCallBack(this.dpt), this.InitSelect())
+        e && (this.EntranceSetId = e.EntranceSetId, this.EntranceSetId === LordGymDefine_1.FIRST_VIES_PARAM && (this.ShopTextId = "GymShopNew1.0_Text", this.ShopTabIndex = PayShopDefine_1.NEW_LORD_GYM_FIRST_TAB_INDEX), e = LordGymEntranceSetById_1.configLordGymEntranceSetById.GetConfig(this.EntranceSetId)) && (this.LordEntranceList = e.LordEntranceList, this.ReBuildLordEntranceList(), this.LordEntranceScrollView = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.$xl, this.GetItem(2).GetOwner()), this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem, this.ConfirmButtonItem = new ButtonItem_1.ButtonItem, await Promise.all([this.LordEntranceScrollView?.RefreshByDataAsync(this.LordEntranceList), this.CaptionItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.ConfirmButtonItem.CreateThenShowByActorAsync(this.GetButton(5).RootUIComp.GetOwner())]), this.ConfirmButtonItem.SetFunction(this.xco), this.ConfirmButtonItem.SetLocalTextNew(this.ConfirmTextId), this.CaptionItem.SetCloseCallBack(() => {
+            this.OnCloseBtnClick()
+        }), this.CaptionItem.SetTitleByTextIdAndArgNew(e.Title), this.CaptionItem.SetHelpCallBack(this.dpt), this.InitSelect())
     }
     InitSelect() {
         let t = 0;
@@ -68,12 +69,19 @@ class LordGymLordEntranceSelectView extends UiViewBase_1.UiViewBase {
     OnHandleReleaseScene() {
         UiSceneManager_1.UiSceneManager.DestroyLordSkeletalHandle()
     }
+    OnCloseBtnClick() {
+        this.CloseMe()
+    }
     CreateItem() {
         var e = new LordGymLordEntranceItem_1.LordGymLordEntranceItem;
         return e.OnToggleClick = this.OnLordEntranceToggleClick, e.CanExecuteChangeCallBack = this.CanLordEntranceToggleChange, e
     }
     SelectLordEntranceByIndex(e) {
         this.LordEntranceScrollView?.GetGenericLayout()?.SelectGridProxy(e), this.SelectedEntranceId = this.LordEntranceList[e], this.rPl()
+    }
+    ScrollEntranceIntoView(e) {
+        e = this.LordEntranceScrollView?.GetItemByIndex(e);
+        e && this.LordEntranceScrollView.LateScrollTo(e)
     }
     rPl() {
         ControllerHolder_1.ControllerHolder.LordGymController.LoadLordModelByEntranceId(this.SelectedEntranceId)

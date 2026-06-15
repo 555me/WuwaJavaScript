@@ -88,12 +88,12 @@ class AdviceController extends ControllerBase_1.ControllerBase {
     }
     static s9e() {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        if (e?.Valid && e.Entity.GetComponent(220).HasTag(1996802261)) return ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("BattleCannotOpenAdvice"), !0;
+        if (e?.Valid && e.Entity.GetComponent(221).HasTag(1996802261)) return ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("BattleCannotOpenAdvice"), !0;
         return !1
     }
     static a9e(e) {
         var r = EntitySystem_1.EntitySystem.Get(e);
-        0 < r.GetComponent(0).GetAdviceInfo().GetAdviceData().GetAdviceMotionId() && ModelManager_1.ModelManager.AdviceModel.GetAdviceMotionActor(e).PlayMotion(e), r.GetComponent(156)?.DoInteract()
+        0 < r.GetComponent(0).GetAdviceInfo().GetAdviceData().GetAdviceMotionId() && ModelManager_1.ModelManager.AdviceModel.GetAdviceMotionActor(e).PlayMotion(e), r.GetComponent(157)?.DoInteract()
     }
     static RequestCreateAdvice(e, r, t, o) {
         const n = new Protocol_1.Aki.Protocol.NXn;

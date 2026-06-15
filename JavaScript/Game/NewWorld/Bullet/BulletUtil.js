@@ -56,7 +56,7 @@ class BulletUtil {
         return e === t.AttackerActorComp ? !!(1 & t.BulletCamp) : !(!(t.BulletCamp & o) || 4 == o && this.DoesEntityContainsTag(e.Entity, -149285150))
     }
     static DoesEntityContainsTag(t, e) {
-        return !!t && (!!t.GetComponent(211)?.HasTag(e) || !!(t = t.GetComponent(220)) && t.HasTag(e))
+        return !!t && (!!t.GetComponent(212)?.HasTag(e) || !!(t = t.GetComponent(221)) && t.HasTag(e))
     }
     static GetCurrentRole(t) {
         return ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.SceneTeamModel.GetTeamItem(t.AttackerPlayerId, {
@@ -107,7 +107,7 @@ class BulletUtil {
     static BulletUnfrozen(t) {
         t.IsFrozen = !1;
         var e = t.ActorComponent,
-            o = t.Attacker?.GetComponent(135)?.GetTopForeverTimeScale(0) ?? ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation;
+            o = t.Attacker?.GetComponent(136)?.GetTopForeverTimeScale(0) ?? ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation;
         e.SetBulletCustomTimeDilation(o), BulletStaticFunction_1.BulletStaticFunction.SetBulletEffectTimeScale(t.EffectInfo, 1)
     }
     static FrozenCharacterBullet(t, e, o = 0) {
@@ -170,7 +170,7 @@ class BulletUtil {
         o.FromUeRotator(e.ActorRotationProxy);
         var l = t.BulletDataMain.Base.RelativeDirection;
         if (3 === l) return !1;
-        if ((0, RegisterComponent_1.isComponentInstance)(e, 3) && e.Entity.GetComponent(220)?.HasTag(855966206)) return !1;
+        if ((0, RegisterComponent_1.isComponentInstance)(e, 3) && e.Entity.GetComponent(221)?.HasTag(855966206)) return !1;
         var r = t.AttackerActorComp,
             a = Vector_1.Vector.Create();
         switch (l) {
@@ -190,11 +190,11 @@ class BulletUtil {
         return !0
     }
     static SetHitRotator(t, e, o) {
-        return BulletUtil.GetHitRotator(t, e, this.TmpRotator) && !e.Entity.GetComponent(220)?.HasTag(1447214865) && (this.TmpRotator2.Set(0, o, 0), this.TmpRotator.Quaternion(this.TmpQuat), this.TmpRotator2.Quaternion(this.TmpQuat2), this.TmpQuat.Multiply(this.TmpQuat2, this.TmpQuat), this.TmpQuat.Rotator(this.TmpRotator), e.SetActorRotation(this.TmpRotator.ToUeRotator(), this.constructor.name, !1), (0, RegisterComponent_1.isComponentInstance)(e, 3)) && e.SetInputRotator(this.TmpRotator), this.TmpRotator.ToUeRotator()
+        return BulletUtil.GetHitRotator(t, e, this.TmpRotator) && !e.Entity.GetComponent(221)?.HasTag(1447214865) && (this.TmpRotator2.Set(0, o, 0), this.TmpRotator.Quaternion(this.TmpQuat), this.TmpRotator2.Quaternion(this.TmpQuat2), this.TmpQuat.Multiply(this.TmpQuat2, this.TmpQuat), this.TmpQuat.Rotator(this.TmpRotator), e.SetActorRotation(this.TmpRotator.ToUeRotator(), this.constructor.name, !1), (0, RegisterComponent_1.isComponentInstance)(e, 3)) && e.SetInputRotator(this.TmpRotator), this.TmpRotator.ToUeRotator()
     }
     static GetOverrideHitAnimByAngle(t, e, o) {
         let l = e;
-        var e = (0, RegisterComponent_1.isComponentInstance)(t, 217),
+        var e = (0, RegisterComponent_1.isComponentInstance)(t, 218),
             r = ModelManager_1.ModelManager.BulletModel,
             a = r.SelfAdaptBeHitAnim.has(l);
         return (a || e) && (o = ((o - 180 - t.ActorRotationProxy.Yaw + QUARTER_PI_DEGREE) % 360 + 360) % 360, t = Math.floor(o / 90), a ? l = (r.HeavyHitAnim.has(l) ? r.Index2HeavyHitAnimMap : r.Index2LightHitAnimMap)[t] : e && (l = r.Index2HeavyHitAnimMap[t])), l

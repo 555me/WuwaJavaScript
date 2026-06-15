@@ -3,8 +3,8 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.CameraSubModeController = void 0;
 class CameraSubModeController {
-    Start() {
-        this.OnStart()
+    Start(t) {
+        this.OnStart(t)
     }
     Tick(t) {
         this.OnTick(t)
@@ -15,7 +15,7 @@ class CameraSubModeController {
     End() {
         this.OnEnd()
     }
-    OnStart() {}
+    OnStart(t) {}
     OnTick(t) {}
     OnAfterTick(t) {}
     OnEnd() {}

@@ -20,6 +20,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     UiManager_1 = require("../../../Ui/UiManager"),
     ControllerAssistantBase_1 = require("../../GeneralLogicTree/ControllerAssistant/ControllerAssistantBase"),
     LevelLoadingController_1 = require("../../LevelLoading/LevelLoadingController"),
+    PlotController_1 = require("../PlotController"),
     PlotSequenceInertiaKeeper_1 = require("../PlotSequenceInertiaKeeper"),
     FlowNetworks_1 = require("./FlowNetworks"),
     FlowSequence_1 = require("./FlowSequence"),
@@ -44,26 +45,23 @@ class FlowActionRunner extends ControllerAssistantBase_1.ControllerAssistantBase
         }, this.OXi = (t, i) => {
             this.AXi && this.AXi.Recycle(), this.UXi = void 0, this.nx && (this.nx.CurSubActionId = 0), this.AXi = void 0, i ? this.kXi() : this.Aca(!1)
         }, this.FXi = () => {
-            this.wXi?.Remove(), this.wXi = void 0, this.nx && (ControllerHolder_1.ControllerHolder.PlotController.ClearUi(this.nx.FlowIncId), ControllerHolder_1.ControllerHolder.PlotController.HideUi(!0, this.nx.FlowIncId), this.nx.CurShowTalk ? (this.FlowSequence.IsInit ? this.VXi() : this.HXi(), this.AXi?.InterruptExecute()) : this.DXi && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "跳过剧情: 行为", ["ActionId", this.DXi.ActionId]), this.RXi?.InterruptExecute()))
+            this.wXi?.Remove(), this.wXi = void 0, this.nx && (this.nx.CurShowTalk ? (this.FlowSequence.IsInit ? this.VXi() : this.HXi(), this.AXi?.InterruptExecute()) : this.DXi && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "跳过剧情: 行为", ["ActionId", this.DXi.ActionId]), this.RXi?.InterruptExecute()))
         }
     }
     OnDestroy() {
         this.nx = void 0, this.DXi = void 0, this.RXi = void 0, this.UXi = void 0, this.AXi = void 0
     }
-    IsSkipEnabled() {
-        return !0 === this.nx?.CanSkip
-    }
     GetInteractPoint() {
         let t = void 0;
         if (t = this.nx?.Context && 1 === this.nx.Context.Type ? EntitySystem_1.EntitySystem.Get(this.nx.Context.EntityId) : t) {
-            var i = t.GetComponent(212);
+            var i = t.GetComponent(213);
             if (i) return i.GetInteractController()?.GetInteractPoint()
         }
     }
     GetCameraOffsetConfig() {
         let t = void 0;
         if (t = this.nx?.Context && 1 === this.nx.Context.Type ? EntitySystem_1.EntitySystem.Get(this.nx.Context.EntityId) : t) {
-            var i = t.GetComponent(212);
+            var i = t.GetComponent(213);
             if (i) return i.GetInteractController()?.GetCameraOffsetConfig()
         }
     }
@@ -84,18 +82,23 @@ class FlowActionRunner extends ControllerAssistantBase_1.ControllerAssistantBase
         }
     }
     GXi() {
-        var t;
-        this.nx.IsBreakdown || this.TXi.length <= 0 ? this.jXi() : (t = this.TXi.pop()).Disabled || t.EdLocalDisabled ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "注释的行为 ", ["", t.Name]), this.GXi()) : (this.La0(t) && this.wa0(t), this.Aj_(t))
+        if (this.nx.IsBreakdown || this.TXi.length <= 0) this.jXi();
+        else {
+            const t = this.TXi.pop();
+            t.Disabled || t.EdLocalDisabled ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "注释的行为 ", ["", t.Name]), this.GXi()) : this.Z30(t) ? this.e40(t, () => {
+                this.Aj_(t)
+            }) : this.Aj_(t)
+        }
     }
     Aj_(t) {
         var i, e = ControllerHolder_1.ControllerHolder.FlowController.GetFlowAction(t.Name);
         e ? (this.DXi = t, this.nx.CurActionId = t.ActionId, i = e.GetAction(), (this.RXi = i).Runner = this, i.Callback = this.qXi, i.Execute(t, this.nx, e.IsAutoFinish)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "无客户端实现的剧情行为 ", ["", t.Name]), this.GXi())
     }
-    La0(t) {
+    Z30(t) {
         return !(!this.nx?.IsSegmentSkipping || "SetPlotMode" !== t.Name) && !0 === t.Params.NoSkip
     }
-    wa0(t) {
-        this.nx && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "跳过剧情: 遇到不可跳过SetPlotMode，恢复正常播放", ["Id", this.nx.FormatId], ["ActionId", t.ActionId]), t = this.nx.IsFadeSkip, this.wXi?.Remove(), this.wXi = void 0, this.nx.IsBackground = !1, this.nx.IsSegmentSkipping = !1, this.nx.IsFadeSkip = !1, ControllerHolder_1.ControllerHolder.PlotController.HideUi(!1, this.nx.FlowIncId), t) && (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !1, LevelLoadingController_1.LevelLoadingController.CloseLoading(0, "SkipPlot_" + this.nx.FormatId, void 0, exports.SKIP_FADE_TIME))
+    e40(t, i) {
+        this.nx && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "跳过剧情: 遇到不可跳过SetPlotMode，恢复正常播放", ["Id", this.nx.FormatId], ["ActionId", t.ActionId]), t = this.nx.IsFadeSkip, this.wXi?.Remove(), this.wXi = void 0, this.nx.IsBackground = !1, this.nx.IsSegmentSkipping = !1, this.nx.IsFadeSkip = !1, PlotController_1.PlotController.HideUi(!1), t ? (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !1, LevelLoadingController_1.LevelLoadingController.CloseLoading(0, "SkipPlot_" + this.nx.FormatId, i, exports.SKIP_FADE_TIME)) : i())
     }
     FinishFlow(t, i, e = !1) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "FinishFlow", ["reason", t], ["incId", i]), i && ModelManager_1.ModelManager.PlotModel.SetPendingPlotState(i, !0, !0, e) || !this.nx || i && this.nx.FlowIncId !== i || (this.nx.IsBreakdown = !0, this.CVa(this.nx.RollbackRecord), this.BackgroundActions(t, !1, e))
@@ -104,8 +107,8 @@ class FlowActionRunner extends ControllerAssistantBase_1.ControllerAssistantBase
         this.nx && (this.nx.IsServerNotify && FlowNetworks_1.FlowNetworks.RequestGmFinish(), this.nx.IsBreakdown = !0, this.BackgroundActions("GM强制中断剧情", !1, !0))
     }
     jXi() {
-        this.RXi?.Recycle(), this.RXi = void 0, this.AXi?.Recycle(), this.AXi = void 0, this.wXi?.Remove(), this.wXi = void 0, this.FlowSequence.Stop(!0), this.TXi.length = 0, this.DXi = void 0, this.UXi = void 0, ControllerHolder_1.ControllerHolder.PlotController.CloseAllUi(this.nx?.FlowIncId), this.KXi(() => {
-            this.QXi(), this.RunDeferredSeamlessFinalizeOnPlotEnd(), this.nx = void 0;
+        this.RXi?.Recycle(), this.RXi = void 0, this.AXi?.Recycle(), this.AXi = void 0, this.wXi?.Remove(), this.wXi = void 0, this.FlowSequence.Stop(!0), this.TXi.length = 0, this.DXi = void 0, this.UXi = void 0, ControllerHolder_1.ControllerHolder.PlotController.CloseAllUi(), this.KXi(() => {
+            this.QXi(), this.nx = void 0;
             var t = this.PXi;
             this.PXi = void 0, t?.()
         })
@@ -158,7 +161,7 @@ class FlowActionRunner extends ControllerAssistantBase_1.ControllerAssistantBase
         }) : t()
     }
     BackgroundActions(t, i = !0, e = !1, o = !1) {
-        this.nx && (this.nx.IsServerEnd = e, this.nx.IsBackground || (!this.nx.CanSkip && ModelManager_1.ModelManager.SequenceModel.IsPlaying ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "当前状态不可跳过") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "跳过剧情", ["原因", t], ["Id", this.nx.FormatId], ["ServerNotify", this.nx.IsServerNotify], ["ServerEnd", this.nx.IsServerEnd]), this.wXi?.Remove(), this.wXi = void 0, this.nx.IsBackground = !0, this.nx.IsSegmentSkipping = o, this.nx.HasSkipped = !0, this.nx.IsServerEnd = e, (this.nx.IsFadeSkip = i) ? (LevelLoadingController_1.LevelLoadingController.OpenLoading(0, 3, "SkipPlot_" + this.nx.FormatId, void 0, exports.SKIP_FADE_TIME), this.wXi = TimerSystem_1.TimerSystem.Delay(this.FXi, exports.SKIP_FADE_TIME * CommonDefine_1.MILLIONSECOND_PER_SECOND)) : this.FXi())))
+        this.nx && (this.nx.IsServerEnd = e, this.nx.IsBackground || (!this.nx.CanSkip && ModelManager_1.ModelManager.SequenceModel.IsPlaying ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "当前状态不可跳过") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "跳过剧情", ["原因", t], ["Id", this.nx.FormatId], ["ServerNotify", this.nx.IsServerNotify], ["ServerEnd", this.nx.IsServerEnd]), this.wXi?.Remove(), this.wXi = void 0, this.nx.IsBackground = !0, this.nx.IsSegmentSkipping = o, this.nx.HasSkipped = !0, this.nx.IsServerEnd = e, this.nx.IsFadeSkip = i, PlotController_1.PlotController.ClearUi(), PlotController_1.PlotController.HideUi(!0), i ? (LevelLoadingController_1.LevelLoadingController.OpenLoading(0, 3, "SkipPlot_" + this.nx.FormatId, void 0, exports.SKIP_FADE_TIME), this.wXi = TimerSystem_1.TimerSystem.Delay(this.FXi, exports.SKIP_FADE_TIME * CommonDefine_1.MILLIONSECOND_PER_SECOND)) : this.FXi())))
     }
     VXi() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "跳过剧情: 演出对话"), this.FlowSequence.Skip()
@@ -260,13 +263,13 @@ class FlowActionRunner extends ControllerAssistantBase_1.ControllerAssistantBase
         return !1
     }
     CollectSeamlessFinalize(t) {
-        return !(!this.nx || !this.nx.SeamlessPlot || this.nx.IsBackground || !this.HasPendingShowTalkOrSequenceDataAction() || (this.nx.AddDeferredFinalizeFlag(t), 0))
+        return !(!this.nx || !this.nx.SeamlessPlot || !this.HasPendingShowTalkOrSequenceDataAction() || (this.nx.AddDeferredFinalizeFlag(t), 0))
     }
     RunDeferredSeamlessFinalizeOnPlotEnd() {
         var t;
-        this.nx && 0 !== (t = this.nx.ConsumeDeferredFinalizeFlags()) && (4 & t && CameraController_1.CameraController.ExitCameraMode(1), 2 & t && (ControllerHolder_1.ControllerHolder.MovieModeController.ExitMovieMode({
+        this.nx && 0 !== (t = this.nx.ConsumeDeferredFinalizeFlags()) && (4 & t && CameraController_1.CameraController.ExitCameraMode(1), 2 & t && ControllerHolder_1.ControllerHolder.MovieModeController.ExitMovieMode({
             BlendTime: 0
-        }), ModelManager_1.ModelManager.SequenceModel.EnablingUiBlend = !1), 8 & t && ControllerHolder_1.ControllerHolder.PlotController.RemoveAspectTransformView(), 16 & t) && (ModelManager_1.ModelManager.PlotModel.SwitchCameraMode(1), CameraController_1.CameraController.FightCamera.LogicComponent.ResetArmLengthAndRotation(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.PlotTemplateCameraExitRotation.ToUeRotator()))
+        }), 8 & t && ControllerHolder_1.ControllerHolder.PlotController.RemoveAspectTransformView(), 16 & t) && (ModelManager_1.ModelManager.PlotModel.SwitchCameraMode(1), CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.ResetArmLengthAndRotation(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.PlotTemplateCameraExitRotation.ToUeRotator()))
     }
 }
 exports.FlowActionRunner = FlowActionRunner;

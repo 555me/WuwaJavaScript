@@ -64,6 +64,7 @@ function getGameplayCueClass(e, a) {
         case 22:
         case 24:
         case 37:
+        case 38:
             return a ? void 0 : GameplayCueUIEffect_1.GameplayCueUIEffect;
         case 5:
             return GameplayCueUIEffect_1.GameplayCueUIEffect;
@@ -153,7 +154,7 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
         var a = this.Sau.get(e);
         a && (a.Remove(e), 0 === a.CueHandleIds.size && (a.Destroy(), this.Rau(a)), this.Sau.delete(e))
     }
-    AddCueEffectToSet(e, a) {}
+    AddCueEffectToSet(e, a, r) {}
     GetEntityHandle() {}* GetAllCurrentCueRef() {
         var e = new Set;
         for (const a of this.Sau.values()) e.has(a) || (e.add(a), yield a)
@@ -228,5 +229,5 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
         e && 0 < e.CueConfig.Group && this.Eau.delete(e.CueConfig.Group)
     }
 };
-__decorate([CombatMessage_1.CombatNet.Listen("EJs", !0)], BaseGameplayCueComponent, "GameplayCueNotify", null), BaseGameplayCueComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(241)], BaseGameplayCueComponent), exports.BaseGameplayCueComponent = BaseGameplayCueComponent;
+__decorate([CombatMessage_1.CombatNet.Listen("EJs", !0)], BaseGameplayCueComponent, "GameplayCueNotify", null), BaseGameplayCueComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(242)], BaseGameplayCueComponent), exports.BaseGameplayCueComponent = BaseGameplayCueComponent;
 //# sourceMappingURL=BaseGameplayCueComponent.js.map

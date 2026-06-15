@@ -33,7 +33,7 @@ class RacingBetsDangoTransmitCommand extends RacingBetsCommandBase_1.RacingBetsC
                     High: i
                 })
             }
-            ChessController_1.ChessController.BatchTeleportItemsToPointSorted(n), 0 !== this.PDC.V2p && await ChessController_1.ChessController.ChessItemPerformAsync(this.PDC.V2p, 5);
+            ChessController_1.ChessController.BatchTeleportItemsToPointSorted(n), 0 !== this.PDC.w3p && await ChessController_1.ChessController.ChessItemPerformAsync(this.PDC.w3p, 5);
             var C = [...o, ...r];
             ModelManager_1.ModelManager.RacingBetsModel?.RefreshPointsDynamicEffects(C), await Promise.resolve()
         } else Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "无法获取当前赛季ID")

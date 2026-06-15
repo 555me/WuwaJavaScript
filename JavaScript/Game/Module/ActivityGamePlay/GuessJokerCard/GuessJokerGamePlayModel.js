@@ -256,7 +256,7 @@ class GuessJokerGamePlayModel extends ModelBase_1.ModelBase {
     EnterNpcPokerState(e) {
         e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
         if (!e || !e.Entity) return !1;
-        e.Entity.GetComponent(112)?.SyncLinkGameplayAnimBlueprint(2);
+        e.Entity.GetComponent(113)?.SyncLinkGameplayAnimBlueprint(2);
         var t = e.Entity.GetComponent(50);
         if (!t) return !1;
         t.IsRegionMoveMode = !0;
@@ -350,11 +350,11 @@ class GuessJokerGamePlayModel extends ModelBase_1.ModelBase {
     }
     Q8g(e) {
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)?.Entity;
-        return !!e && !!(e = e.GetComponent(212)) && !(!(e = e.GetSubEntityInteractLogicController()) || !e.IsSceneInteractionLoadCompleted())
+        return !!e && !!(e = e.GetComponent(213)) && !(!(e = e.GetSubEntityInteractLogicController()) || !e.IsSceneInteractionLoadCompleted())
     }
     GuessJokerDoSitDown(e, t) {
         var r, s, i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)?.Entity;
-        i && (r = i?.GetComponent(100), t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)?.Entity, r) && t && (s = t.GetComponent(212)?.GetSubEntityInteractLogicController()) && s.IsSceneInteractionLoadCompleted() && (s?.Possess(i), s?.IgnoreCollision(), r.DoSitDownAction(t), (s = i.GetComponent(190)?.MainAnimInstance)?.LogicParams && (s.LogicParams.SitDownType = 1, s.LogicParams.bSitDown = !0), this.EnterNpcPokerState(e))
+        i && (r = i?.GetComponent(100), t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)?.Entity, r) && t && (s = t.GetComponent(213)?.GetSubEntityInteractLogicController()) && s.IsSceneInteractionLoadCompleted() && (s?.Possess(i), s?.IgnoreCollision(), r.DoSitDownAction(t), (s = i.GetComponent(191)?.MainAnimInstance)?.LogicParams && (s.LogicParams.SitDownType = 1, s.LogicParams.bSitDown = !0), this.EnterNpcPokerState(e))
     }
     GetAllGuessJokerNpcIds() {
         var e = [];

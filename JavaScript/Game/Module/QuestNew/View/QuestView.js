@@ -41,13 +41,10 @@ const UE = require("ue"),
     QuestViewButton_1 = require("./QuestViewButton"),
     QuestViewStep_1 = require("./QuestViewStep"),
     ALL_QUEST_TYPE = 0,
-    LEVEL_HELP = 49,
-    TEMP_CYBERPUNK_TAG_ID = 12,
-    TEMP_CYBERPUNK_TAG_STRETCH_LEFT = 43,
-    TEMP_CYBERPUNK_TAG_HEIGHT = 44;
+    LEVEL_HELP = 49;
 class QuestView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.Hmu = new QuestViewButton_1.QuestViewButton, this.$mu = new QuestViewButton_1.QuestViewButton, this.AH1 = new FocusModeToggle_1.FocusModeToggle, this.su0 = 0, this.Nno = !1, this.Ono = !1, this.kno = 0, this.Fno = !1, this.Vno = [], this.Hno = [], this.jno = void 0, this.sOe = void 0, this.Wno = void 0, this.Ivt = void 0, this.Kno = 0, this.HGn = !1, this.QuestDescChangeLang = () => {
+        super(...arguments), this.Hmu = new QuestViewButton_1.QuestViewButton, this.$mu = new QuestViewButton_1.QuestViewButton, this.AH1 = new FocusModeToggle_1.FocusModeToggle, this.Nno = !1, this.Ono = !1, this.kno = 0, this.Fno = !1, this.Vno = [], this.Hno = [], this.jno = void 0, this.sOe = void 0, this.Wno = void 0, this.Ivt = void 0, this.Kno = 0, this.HGn = !1, this.QuestDescChangeLang = () => {
             var e;
             this.kno && (e = ModelManager_1.ModelManager.QuestNewModel.GetQuestDetails(this.kno), this.GetText(8).SetText(e))
         }, this.Oei = t => {
@@ -317,8 +314,7 @@ class QuestView extends UiTickViewBase_1.UiTickViewBase {
     }
     async OnBeforeStartAsync() {
         this.GetItem(3).SetUIActive(!1), this.GetItem(10).SetUIActive(!1), this.GetItem(5).SetUIActive(!1), this.GetText(13).SetUIActive(!0), this.GetItem(0).SetUIActive(!1), this.GetItem(16).SetUIActive(!1), this.GetButton(30).GetRootComponent().SetUIActive(!0), ModelManager_1.ModelManager.SubPackageDownLoadModel.UpdaterDownLoadSize(), ModelManager_1.ModelManager.SubPackageDownLoadModel.UpdaterFinishState(), this.UiViewSequence.AddSequenceStartEvent("Start", this.OnStartSequenceEvent), this.UiViewSequence.AddSequenceStartEvent("ShowView", this.OnStartSequenceEvent), this.UiViewSequence.AddSequenceStartEvent("Sle", this.Jno), this.Wno = [], this.sOe = [], this.Kno = this.OpenParam, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnQuestRedDotStateChange, 0), this.nso(), await this.sso(), await this.Hmu.CreateByActorAsync(this.GetItem(27).GetOwner(), this.OW1), this.Hmu.SetButtonText("InstanceDungeonEntranceCancelTrack", !0), this.Hmu.Hide(), await this.$mu.CreateByActorAsync(this.GetItem(1).GetOwner(), this.qW1), this.$mu.Hide(), await this.AH1.CreateByActorAsync(this.GetItem(28).GetOwner()), this.AH1.BindToggleCallback(this.PH1, this.xH1), this.AH1.Hide();
-        var e = this.GetSprite(24),
-            e = (this.su0 = e?.GetHeight() ?? 0, new LogReportDefine_1.QuestViewEnterLogEvent);
+        var e = new LogReportDefine_1.QuestViewEnterLogEvent;
         ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)
     }
     OnAfterShow() {
@@ -345,17 +341,22 @@ class QuestView extends UiTickViewBase_1.UiTickViewBase {
             for (const t of this.Hno) t.OnTick(e)
     }
     nso() {
-        const t = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.MapConfigId;
-        var e = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeConfigs()?.filter(e => {
-                return !!e.IsShowInQuestPanel || !!t && void 0 !== e.MapId.find(e => e === t)
-            }),
-            i = (e.sort((e, t) => {
-                e = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestMainTypeConfig(e.MainId), t = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestMainTypeConfig(t.MainId);
-                return e && t ? e.SortValue - t.SortValue : 0
-            }), this.Vno.length = 0, new Map);
+        let e = [];
+        if (ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.InstType === Protocol_1.Aki.Protocol.i4s.Proto_QuestRecall) e.push(ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeConfig(15));
+        else {
+            const r = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.MapConfigId;
+            e = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeConfigs()?.filter(e => {
+                return !!e.IsShowInQuestPanel || !!r && void 0 !== e.MapId.find(e => e === r)
+            })
+        }
+        e.sort((e, t) => {
+            e = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestMainTypeConfig(e.MainId), t = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestMainTypeConfig(t.MainId);
+            return e && t ? e.SortValue - t.SortValue : 0
+        }), this.Vno.length = 0;
+        var t = new Map;
         for (const n of e) {
-            var s, o, r = n.MainId;
-            i.get(r) || (i.set(r, !0), s = this.GetItem(9), s = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(16), s), (o = new QuestTypeItem_1.QuestTypeItem).Init(s, r, this.Oei), this.Hno.push(o), 7 === r && o.IsQuestEmpty()) || this.Vno.push(n)
+            var i, s, o = n.MainId;
+            t.get(o) || (t.set(o, !0), i = this.GetItem(9), i = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(16), i), (s = new QuestTypeItem_1.QuestTypeItem).Init(i, o, this.Oei), this.Hno.push(s), 7 === o && s.IsQuestEmpty()) || this.Vno.push(n)
         }
     }
     Yno(e) {
@@ -502,10 +503,8 @@ class QuestView extends UiTickViewBase_1.UiTickViewBase {
         } else t.SetUIActive(!1)
     }
     $Ma(e) {
-        var t, i, s = this.GetSprite(24),
-            o = this.GetItem(23),
-            e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
-        e && o && s && (e.TagId ? (t = QuestTagById_1.configQuestTagById.GetConfig(e.TagId)) ? (s?.SetStretchLeft(0), s?.SetStretchRight(0), s?.SetHeight(this.su0), (i = this.GetText(25)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.Text), i.SetUIActive(!0)), o.SetUIActive(!0), e.TagId === TEMP_CYBERPUNK_TAG_ID && (s?.SetStretchLeft(TEMP_CYBERPUNK_TAG_STRETCH_LEFT), s?.SetHeight(TEMP_CYBERPUNK_TAG_HEIGHT)), this.SetSpriteByPath(t.BgSpritePath, s, !1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到任务标签配置", ["questId", e.Id], ["TagId", e.TagId]) : o.SetUIActive(!1))
+        var t, i, s, o, e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
+        e && (t = this.GetItem(23)) && (e.TagId ? (i = QuestTagById_1.configQuestTagById.GetConfig(e.TagId)) ? ((s = this.GetText(25))?.SetText(""), (o = this.GetSprite(24)) && (this.SetSpriteByPath(i.BgSpritePath, o, i.UseOriginalSize), o.SetUIActive(!0)), s && (LguiUtil_1.LguiUtil.SetLocalTextNew(s, i.Text), s.SetUIActive(!0)), t.SetUIActive(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到任务标签配置", ["questId", e.Id], ["TagId", e.TagId]) : t.SetUIActive(!1))
     }
     GetGuideUiItemAndUiItemForShowEx(e) {
         if (!(1 < e.length || isNaN(Number(e[0])))) {

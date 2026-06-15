@@ -19,6 +19,12 @@ class KurotatoProperty {
     get ShowName() {
         return this.showname()
     }
+    get WeaponPropertyDesc() {
+        return this.weaponpropertydesc()
+    }
+    get WeaponPropertyDescParam() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.weaponpropertydescparamLength(), this.weaponpropertydescparam, this)
+    }
     get Priority() {
         return this.priority()
     }
@@ -27,6 +33,9 @@ class KurotatoProperty {
     }
     get DescParams() {
         return GameUtils_1.GameUtils.ConvertToArray(this.descparamsLength(), this.descparams, this)
+    }
+    get BasicValue() {
+        return this.basicvalue()
     }
     get Min() {
         return this.min()
@@ -42,6 +51,12 @@ class KurotatoProperty {
     }
     get ShowType() {
         return this.showtype()
+    }
+    get Precision() {
+        return this.precision()
+    }
+    get IsBlockFloat() {
+        return this.isblockfloat()
     }
     __init(t, s) {
         return this.z7 = t, this.J7 = s, this
@@ -68,12 +83,29 @@ class KurotatoProperty {
             s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
+    weaponpropertydesc(t) {
+        var s = this.J7.__offset(this.z7, 12),
+            s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    GetWeaponpropertydescparamAt(t) {
+        return this.weaponpropertydescparam(t)
+    }
+    weaponpropertydescparam(t, s) {
+        var r = this.J7.__offset(this.z7, 14),
+            r = r ? this.J7.__string(this.J7.__vector(this.z7 + r) + 4 * t, s) : null;
+        return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
+    }
+    weaponpropertydescparamLength() {
+        var t = this.J7.__offset(this.z7, 14);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
     priority() {
-        var t = this.J7.__offset(this.z7, 12);
+        var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     desc(t) {
-        var s = this.J7.__offset(this.z7, 14),
+        var s = this.J7.__offset(this.z7, 18),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
@@ -81,34 +113,46 @@ class KurotatoProperty {
         return this.descparams(t)
     }
     descparams(t, s) {
-        var r = this.J7.__offset(this.z7, 16),
+        var r = this.J7.__offset(this.z7, 20),
             r = r ? this.J7.__string(this.J7.__vector(this.z7 + r) + 4 * t, s) : null;
         return "string" == typeof r && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(r), r
     }
     descparamsLength() {
-        var t = this.J7.__offset(this.z7, 16);
+        var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
+    basicvalue() {
+        var t = this.J7.__offset(this.z7, 22);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
     min() {
-        var t = this.J7.__offset(this.z7, 18);
+        var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     max() {
-        var t = this.J7.__offset(this.z7, 20);
+        var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
     icon(t) {
-        var s = this.J7.__offset(this.z7, 22),
+        var s = this.J7.__offset(this.z7, 28),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
     roletype() {
-        var t = this.J7.__offset(this.z7, 24);
+        var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     showtype() {
-        var t = this.J7.__offset(this.z7, 26);
+        var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readInt32(this.z7 + t) : 1
+    }
+    precision() {
+        var t = this.J7.__offset(this.z7, 34);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    isblockfloat() {
+        var t = this.J7.__offset(this.z7, 36);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
     }
 }
 exports.KurotatoProperty = KurotatoProperty;

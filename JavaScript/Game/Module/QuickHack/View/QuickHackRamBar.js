@@ -8,79 +8,79 @@ const puerts_1 = require("puerts"),
     QuickHackDefine_1 = require("../QuickHackDefine");
 class QuickHackRamBar {
     constructor() {
-        this.gU = !1, this.le = 0, this.rne = 0, this.VFp = 0, this.N6e = 0, this.lBp = void 0, this._Bp = void 0, this.uBp = void 0, this.cBp = void 0, this.dBp = void 0, this.HFp = void 0, this.jFp = 0, this.$Fp = !1, this.WFp = 0, this.iVp = !1, this.KFp = -1, this.QFp = 0, this.XFp = [], this.YFp = void 0, this.zFp = void 0, this.JFp = () => {
-            if (this.gU && this.iVp)
-                if (this.QFp <= 0) this.ZFp();
+        this.gU = !1, this.le = 0, this.rne = 0, this.B6p = 0, this.N6e = 0, this.UGp = void 0, this.DGp = void 0, this.xGp = void 0, this.BGp = void 0, this.kGp = void 0, this.k6p = void 0, this.q6p = 0, this.G6p = !1, this.O6p = 0, this.ujp = !1, this.F6p = -1, this.N6p = 0, this.V6p = [], this.H6p = void 0, this.j6p = void 0, this.$6p = () => {
+            if (this.gU && this.ujp)
+                if (this.N6p <= 0) this.W6p();
                 else {
-                    var i = this.KFp - this.le;
-                    if (i < 0) this.ZFp();
+                    var i = this.F6p - this.le;
+                    if (i < 0) this.W6p();
                     else {
-                        this.KFp--, this.QFp--;
-                        var t = this.eNp(),
-                            s = (this.Xqe(this.uBp, t, this.le, i), this.le + i);
-                        this.Xqe(this.dBp, t, s, 1, !1);
-                        for (const h of this.XFp) h.Play();
-                        i = this.VFp - i - 1;
-                        this.Xqe(this.cBp, t, s + 1, i)
+                        this.F6p--, this.N6p--;
+                        var t = this.K6p(),
+                            s = (this.Xqe(this.xGp, t, this.le, i), this.le + i);
+                        this.Xqe(this.kGp, t, s, 1, !1);
+                        for (const h of this.V6p) h.Play();
+                        i = this.B6p - i - 1;
+                        this.Xqe(this.BGp, t, s + 1, i)
                     }
                 }
         }
     }
     Init(i, t, s, h, e, a) {
-        this.gU = !0, this.lBp = i, this._Bp = t, this.uBp = s, this.cBp = h, this.dBp = e, a?.IsValid() && (this.jFp = MathUtils_1.MathUtils.SecondToMillisecond / QuickHackDefine_1.QUICK_HACK_RAM_SELECTED_FRAME_PER_SECOND, this.HFp = a);
+        this.gU = !0, this.UGp = i, this.DGp = t, this.xGp = s, this.BGp = h, this.kGp = e, a?.IsValid() && (this.q6p = MathUtils_1.MathUtils.SecondToMillisecond / QuickHackDefine_1.QUICK_HACK_RAM_SELECTED_FRAME_PER_SECOND, this.k6p = a);
         var r = e.GetOwner().K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass()),
             o = r.Num();
-        for (let i = 0; i < o; i++) this.XFp.push(r.Get(i));
-        0 < this.XFp.length && (i = this.XFp[0].GetPlayTween()) && (t = (0, puerts_1.toManualReleaseDelegate)(this.JFp), this.zFp = i.RegisterOnComplete(t), this.YFp = i)
+        for (let i = 0; i < o; i++) this.V6p.push(r.Get(i));
+        0 < this.V6p.length && (i = this.V6p[0].GetPlayTween()) && (t = (0, puerts_1.toManualReleaseDelegate)(this.$6p), this.j6p = i.RegisterOnComplete(t), this.H6p = i)
     }
     Clear() {
-        this.gU = !1, this.le = 0, this.rne = 0, this.VFp = 0, this.N6e = 0, this.lBp = void 0, this._Bp = void 0, this.uBp = void 0, this.cBp = void 0, this.dBp = void 0, this.QFp = 0, this.HFp = void 0, this.jFp = 0, this.$Fp = !1, this.WFp = 0, this.KFp = -1, this.QFp = 0;
-        for (const i of this.XFp) i.Stop();
-        this.XFp.length = 0, this.YFp && this.zFp && this.YFp.UnregisterOnComplete(this.zFp), this.YFp = void 0, (this.zFp = void 0, puerts_1.releaseManualReleaseDelegate)(this.JFp)
+        this.gU = !1, this.le = 0, this.rne = 0, this.B6p = 0, this.N6e = 0, this.UGp = void 0, this.DGp = void 0, this.xGp = void 0, this.BGp = void 0, this.kGp = void 0, this.N6p = 0, this.k6p = void 0, this.q6p = 0, this.G6p = !1, this.O6p = 0, this.F6p = -1, this.N6p = 0;
+        for (const i of this.V6p) i.Stop();
+        this.V6p.length = 0, this.H6p && this.j6p && this.H6p.UnregisterOnComplete(this.j6p), this.H6p = void 0, (this.j6p = void 0, puerts_1.releaseManualReleaseDelegate)(this.$6p)
     }
     TickRamBar(i) {
         var t;
-        this.gU && this.$Fp && this.HFp?.IsValid() && !(this.jFp <= 0) && (t = this.WFp / this.jFp % QuickHackDefine_1.QUICK_HACK_RAM_SELECTED_MAX_FRAME, t = this.HFp.GetFloatValue(t), t = MathUtils_1.MathUtils.RangeClamp(t, 0, 1, QuickHackDefine_1.QUICK_HACK_RAM_SELECTED_Y_MIN, QuickHackDefine_1.QUICK_HACK_RAM_SELECTED_Y_MAX), this._Bp.SetAnchorOffsetY(t), this.WFp += i)
+        this.gU && this.G6p && this.k6p?.IsValid() && !(this.q6p <= 0) && (t = this.O6p / this.q6p % QuickHackDefine_1.QUICK_HACK_RAM_SELECTED_MAX_FRAME, t = this.k6p.GetFloatValue(t), t = MathUtils_1.MathUtils.RangeClamp(t, 0, 1, QuickHackDefine_1.QUICK_HACK_RAM_SELECTED_Y_MIN, QuickHackDefine_1.QUICK_HACK_RAM_SELECTED_Y_MAX), this.DGp.SetAnchorOffsetY(t), this.O6p += i)
     }
     RefreshRam(i, t, s = !1) {
         var h;
-        !this.gU || i < 0 || t < 0 || t < i || this.le === i && this.rne === t || (h = i < this.le ? this.le - i : 0, this.le = i, this.rne = t, this.VFp = this.rne > this.le ? this.rne - this.le : 0, this.rVp(s, h))
+        !this.gU || i < 0 || t < 0 || t < i || this.le === i && this.rne === t || (h = i < this.le ? this.le - i : 0, this.le = i, this.rne = t, this.B6p = this.rne > this.le ? this.rne - this.le : 0, this.cjp(s, h))
     }
     SelectRam(i) {
-        this.gU && this.N6e !== i && (this.N6e = i, this.oVp(), 0 < i ? this.tNp() : this.iNp())
+        this.gU && this.N6e !== i && (this.N6e = i, this.djp(), 0 < i ? this.Q6p() : this.X6p())
     }
-    oVp() {
-        var i = this.eNp(),
+    djp() {
+        var i = this.K6p(),
             t = this.le > this.N6e ? this.le - this.N6e : 0;
-        this.Xqe(this.lBp, i, 0, t), this.Xqe(this._Bp, i, t, this.N6e)
+        this.Xqe(this.UGp, i, 0, t), this.Xqe(this.DGp, i, t, this.N6e)
     }
-    rVp(i = !1, t = 0) {
-        var s = this.eNp(),
+    cjp(i = !1, t = 0) {
+        var s = this.K6p(),
             h = this.le > this.N6e ? this.le - this.N6e : 0;
-        if (this.Xqe(this.lBp, s, 0, h), this.Xqe(this._Bp, s, h, this.N6e), i && 0 < t) this.rNp(t);
+        if (this.Xqe(this.UGp, s, 0, h), this.Xqe(this.DGp, s, h, this.N6e), i && 0 < t) this.Y6p(t);
         else {
-            if (this.iVp) {
-                h = this.KFp - this.le;
-                if (0 <= h) return void this.Xqe(this.uBp, s, this.le, h);
-                for (const e of this.XFp) e.Stop()
+            if (this.ujp) {
+                h = this.F6p - this.le;
+                if (0 <= h) return void this.Xqe(this.xGp, s, this.le, h);
+                for (const e of this.V6p) e.Stop()
             }
-            this.ZFp()
+            this.W6p()
         }
     }
-    tNp() {
-        this.$Fp || (this.$Fp = !0, this._Bp.SetAnchorOffsetY(0), this.WFp = 0)
+    Q6p() {
+        this.G6p || (this.G6p = !0, this.DGp.SetAnchorOffsetY(0), this.O6p = 0)
     }
-    iNp() {
-        this.$Fp && (this.$Fp = !1)
+    X6p() {
+        this.G6p && (this.G6p = !1)
     }
-    rNp(i) {
+    Y6p(i) {
         var t;
-        this.iVp ? (this.QFp += i, 0 <= (t = this.KFp - this.le) && this.Xqe(this.uBp, this.eNp(), this.le, t)) : (this.iVp = !0, this.uBp.SetUIActive(!0), this.dBp.SetUIActive(!0), this.KFp = this.le + i - 1, this.QFp += i, this.JFp())
+        this.ujp ? (this.N6p += i, 0 <= (t = this.F6p - this.le) && this.Xqe(this.xGp, this.K6p(), this.le, t)) : (this.ujp = !0, this.xGp.SetUIActive(!0), this.kGp.SetUIActive(!0), this.F6p = this.le + i - 1, this.N6p += i, this.$6p())
     }
-    ZFp() {
-        this.iVp = !1, this.Xqe(this.cBp, this.eNp(), this.le, this.VFp), this.uBp.SetUIActive(!1), this.dBp.SetUIActive(!1), this.KFp = -1, this.QFp = 0
+    W6p() {
+        this.ujp = !1, this.Xqe(this.BGp, this.K6p(), this.le, this.B6p), this.xGp.SetUIActive(!1), this.kGp.SetUIActive(!1), this.F6p = -1, this.N6p = 0
     }
-    eNp() {
+    K6p() {
         return -this.rne / 2 * QuickHackDefine_1.QUICK_HACK_PER_RAM_WIDTH
     }
     Xqe(i, t, s, h, e = !0) {

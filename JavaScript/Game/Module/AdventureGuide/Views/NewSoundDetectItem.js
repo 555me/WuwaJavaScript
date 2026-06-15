@@ -17,7 +17,9 @@ const UE = require("ue"),
     LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer"),
     RoleDevelopItemRoleBadge_1 = require("../../Common/RoleDevelop/RoleDevelopItemRoleBadge"),
     ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine"),
+    EditBattleTeamController_1 = require("../../EditBattleTeam/EditBattleTeamController"),
     InstanceDungeonController_1 = require("../../InstanceDungeon/InstanceDungeonController"),
+    LordGymController_1 = require("../../LordGym/LordGymController"),
     LordGymDefine_1 = require("../../LordGym/LordGymDefine"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract"),
     GenericScrollViewNew_1 = require("../../Util/ScrollView/GenericScrollViewNew"),
@@ -37,23 +39,23 @@ class NewSoundDetectItemData {
 exports.NewSoundDetectItemData = NewSoundDetectItemData;
 class NewSoundDetectItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.T8e = void 0, this.Pe = void 0, this.ZAt = void 0, this.L8e = void 0, this.D8e = void 0, this.R8e = void 0, this.U8e = void 0, this.A8e = void 0, this.Z4_ = void 0, this.ELp = void 0, this.ILp = void 0, this.oO_ = void 0, this.x8p = void 0, this.YVe = () => {
+        super(...arguments), this.T8e = void 0, this.Pe = void 0, this.ZAt = void 0, this.L8e = void 0, this.D8e = void 0, this.R8e = void 0, this.U8e = void 0, this.A8e = void 0, this.Z4_ = void 0, this.DAp = void 0, this.xAp = void 0, this.oO_ = void 0, this.oQp = void 0, this.YVe = () => {
             return new NewSoundDetectRewardItem_1.NewSoundDetectRewardItem
         }, this.P8e = () => {
             if (ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("DungeonDetection");
             else if (6 === this.Pe.Conf?.Secondary || 62 === this.Pe.Conf?.Secondary) {
-                const o = this.Pe.Conf.SubDungeonId;
+                const i = this.Pe.Conf.SubDungeonId;
                 var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(94),
                     t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.Pe.Conf.Name);
                 e.SetTextArgs(t), e.FunctionMap.set(2, () => {
-                    var e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(o).FightFormationId,
+                    var e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(i).FightFormationId,
                         e = ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(e)?.AutoRole;
                     if (0 < (e?.length ?? 0)) {
                         var t = new Array;
-                        for (const i of e) t.push(ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleIdConfigByGroupId(i));
+                        for (const o of e) t.push(ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleIdConfigByGroupId(o));
                         e = {
                             Kah: this.Pe.Conf.Id
-                        }, e = (ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.Vah = e, InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(o, t, 0, 0), this.Pe.Conf.Secondary);
+                        }, e = (ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.Vah = e, InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(i, t, 0, 0), this.Pe.Conf.Secondary);
                         6 !== e && 62 !== e || ModelManager_1.ModelManager.AdventureGuideModel.SetRoleTutorialNew(this.Pe.Conf.Id)
                     } else Log_1.Log.CheckError() && Log_1.Log.Error("Role", 5, "未配置出战人物")
                 }), void ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
@@ -65,42 +67,45 @@ class NewSoundDetectItem extends GridProxyAbstract_1.GridProxyAbstract {
                 if (61 === this.Pe.Conf?.Secondary) {
                     if (ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel()) return void ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_600064_Text");
                     if (ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()) return void ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_200172_Text");
-                    t = this.Pe.Conf.AdditionalId, e = ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymEntranceConfig(t), t = (ModelManager_1.ModelManager.LordGymModel.EntranceEntityId = t, ModelManager_1.ModelManager.LordGymModel.EntryChallengeId = t, e.LordGymList), e = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(t[0]);
+                    t = this.Pe.Conf.AdditionalId, e = ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymEntranceConfig(t), e = (ModelManager_1.ModelManager.LordGymModel.EntranceEntityId = t, ModelManager_1.ModelManager.LordGymModel.EntryChallengeId = t, e.LordGymList), e = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(e[0]);
                     if (!e) return;
-                    if (3 === e.Version) return ModelManager_1.ModelManager.LordGymModel.SkipBossSelectInFlow = !0, void ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(LordGymDefine_1.THRID_ENTRANCE_ID)
+                    if (3 === e.Version) return ModelManager_1.ModelManager.LordGymModel.SkipBossSelectInFlow = !0, void ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(LordGymDefine_1.THIRD_ENTRANCE_ID);
+                    if (1 === e.Version) return ModelManager_1.ModelManager.LordGymModel.SkipBossSelectInFlow = !0, void LordGymController_1.LordGymController.OpenLordGymViaGuide(1, t);
+                    if (2 === e.Version) return ModelManager_1.ModelManager.LordGymModel.SkipBossSelectInFlow = !0, void LordGymController_1.LordGymController.OpenLordGymViaGuide(2, t);
+                    if (4 === e.Version) return void ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(LordGymDefine_1.THIRD5_ENTRANCE_ID)
                 }
                 0 === this.Pe.Type ? this.iql() : this.rql()
             }
         }, this.x8e = e => {
             if (63 !== this.Pe.Conf.Secondary && 64 !== this.Pe.Conf.Secondary) {
                 var t = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetShowReward(this.Pe.Conf.ShowRewardMap, e),
-                    i = ModelManager_1.ModelManager.AdventureGuideModel.IsDetectionFinished(this.Pe),
-                    o = new Array;
+                    o = ModelManager_1.ModelManager.AdventureGuideModel.IsDetectionFinished(this.Pe),
+                    i = new Array;
                 for (const n of t.keys()) {
                     var r = [{
                         IncId: 0,
                         ItemId: n
                     }, t.get(n)];
-                    o.push({
+                    i.push({
                         ItemData: r,
-                        HaveFinish: i
+                        HaveFinish: o
                     })
                 }
-                this.T8e.RefreshByData(o, this.w8e)
+                this.T8e.RefreshByData(i, this.w8e)
             }
         }, this.w8e = () => {
             this.T8e?.ContentItem && this.T8e?.ScrollToLeft(0)
         }, this.ru_ = () => {
             var t = [];
             for (const n of ConfigManager_1.ConfigManager.ConditionConfig.GetGroupConditionIds(this.Pe.Conf.LockCon)) {
-                var i, o = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionConfig(n);
+                var o, i = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionConfig(n);
                 let e = -1;
-                o.AccessId && (i = ConfigManager_1.ConfigManager.GetWayConfig.GetConfigById(o.AccessId), e = i.SkipName);
+                i.AccessId && (o = ConfigManager_1.ConfigManager.GetWayConfig.GetConfigById(i.AccessId), e = o.SkipName);
                 const r = {
                     ConditionId: n,
-                    ConditionTextId: o.Description,
+                    ConditionTextId: i.Description,
                     IsFinished: !1,
-                    AccessId: o.AccessId,
+                    AccessId: i.AccessId,
                     AccessType: e
                 };
                 t.push(r)
@@ -132,10 +137,10 @@ class NewSoundDetectItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     async OnBeforeStartAsync() {
-        this.ZAt = new ButtonItem_1.ButtonItem, await this.ZAt.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.ZAt.SetFunction(this.P8e), this.oO_ = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.YVe), this.D8e = new NewSoundLordItem_1.NewSoundLordItem, this.R8e = new NewSoundNormalItem_1.NewSoundNormalItem, this.U8e = new NewSoundTeachItem_1.NewSoundTeachItem, this.A8e = new NewSoundTowerItem_1.NewSoundTowerItem, this.Z4_ = new NewSoundWeeklyRogueItem_1.NewSoundWeeklyRogueItem, this.ELp = new NewSoundVisionItem_1.NewSoundVisionItem, this.ILp = new NewSoundNoSoundAreaItem_1.NewSoundNoSoundAreaItem, this.x8p = new RoleDevelopItemRoleBadge_1.RoleDevelopItemRoleBadge, await Promise.all([this.D8e.CreateByActorAsync(this.GetItem(2).GetOwner()), this.R8e.CreateByActorAsync(this.GetItem(5).GetOwner()), this.U8e.CreateByActorAsync(this.GetItem(4).GetOwner()), this.A8e.CreateByActorAsync(this.GetItem(3).GetOwner()), this.Z4_.CreateByActorAsync(this.GetItem(10).GetOwner()), this.ELp.CreateByActorAsync(this.GetItem(13).GetOwner()), this.ILp.CreateByActorAsync(this.GetItem(14).GetOwner()), this.x8p.CreateByActorAsync(this.GetItem(15).GetOwner())])
+        this.ZAt = new ButtonItem_1.ButtonItem, await this.ZAt.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.ZAt.SetFunction(this.P8e), this.oO_ = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.YVe), this.D8e = new NewSoundLordItem_1.NewSoundLordItem, this.R8e = new NewSoundNormalItem_1.NewSoundNormalItem, this.U8e = new NewSoundTeachItem_1.NewSoundTeachItem, this.A8e = new NewSoundTowerItem_1.NewSoundTowerItem, this.Z4_ = new NewSoundWeeklyRogueItem_1.NewSoundWeeklyRogueItem, this.DAp = new NewSoundVisionItem_1.NewSoundVisionItem, this.xAp = new NewSoundNoSoundAreaItem_1.NewSoundNoSoundAreaItem, this.oQp = new RoleDevelopItemRoleBadge_1.RoleDevelopItemRoleBadge, await Promise.all([this.D8e.CreateByActorAsync(this.GetItem(2).GetOwner()), this.R8e.CreateByActorAsync(this.GetItem(5).GetOwner()), this.U8e.CreateByActorAsync(this.GetItem(4).GetOwner()), this.A8e.CreateByActorAsync(this.GetItem(3).GetOwner()), this.Z4_.CreateByActorAsync(this.GetItem(10).GetOwner()), this.DAp.CreateByActorAsync(this.GetItem(13).GetOwner()), this.xAp.CreateByActorAsync(this.GetItem(14).GetOwner()), this.oQp.CreateByActorAsync(this.GetItem(15).GetOwner())])
     }
     SyncStart() {
-        this.ZAt = new ButtonItem_1.ButtonItem, this.ZAt.CreateThenShowByActor(this.GetItem(1).GetOwner()), this.ZAt.SetFunction(this.P8e), this.oO_ = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.YVe), this.D8e = new NewSoundLordItem_1.NewSoundLordItem, this.R8e = new NewSoundNormalItem_1.NewSoundNormalItem, this.U8e = new NewSoundTeachItem_1.NewSoundTeachItem, this.A8e = new NewSoundTowerItem_1.NewSoundTowerItem, this.Z4_ = new NewSoundWeeklyRogueItem_1.NewSoundWeeklyRogueItem, this.ELp = new NewSoundVisionItem_1.NewSoundVisionItem, this.ILp = new NewSoundNoSoundAreaItem_1.NewSoundNoSoundAreaItem, this.x8p = new RoleDevelopItemRoleBadge_1.RoleDevelopItemRoleBadge, this.D8e.CreateByActor(this.GetItem(2).GetOwner()), this.R8e.CreateByActor(this.GetItem(5).GetOwner()), this.U8e.CreateByActor(this.GetItem(4).GetOwner()), this.A8e.CreateByActor(this.GetItem(3).GetOwner()), this.Z4_.CreateByActor(this.GetItem(10).GetOwner()), this.ELp.CreateByActor(this.GetItem(13).GetOwner()), this.ILp.CreateByActor(this.GetItem(14).GetOwner()), this.x8p.CreateByActor(this.GetItem(15).GetOwner())
+        this.ZAt = new ButtonItem_1.ButtonItem, this.ZAt.CreateThenShowByActor(this.GetItem(1).GetOwner()), this.ZAt.SetFunction(this.P8e), this.oO_ = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0), this.YVe), this.D8e = new NewSoundLordItem_1.NewSoundLordItem, this.R8e = new NewSoundNormalItem_1.NewSoundNormalItem, this.U8e = new NewSoundTeachItem_1.NewSoundTeachItem, this.A8e = new NewSoundTowerItem_1.NewSoundTowerItem, this.Z4_ = new NewSoundWeeklyRogueItem_1.NewSoundWeeklyRogueItem, this.DAp = new NewSoundVisionItem_1.NewSoundVisionItem, this.xAp = new NewSoundNoSoundAreaItem_1.NewSoundNoSoundAreaItem, this.oQp = new RoleDevelopItemRoleBadge_1.RoleDevelopItemRoleBadge, this.D8e.CreateByActor(this.GetItem(2).GetOwner()), this.R8e.CreateByActor(this.GetItem(5).GetOwner()), this.U8e.CreateByActor(this.GetItem(4).GetOwner()), this.A8e.CreateByActor(this.GetItem(3).GetOwner()), this.Z4_.CreateByActor(this.GetItem(10).GetOwner()), this.DAp.CreateByActor(this.GetItem(13).GetOwner()), this.xAp.CreateByActor(this.GetItem(14).GetOwner()), this.oQp.CreateByActor(this.GetItem(15).GetOwner())
     }
     OnStart() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NewSoundAreaRefreshReward, this.x8e)
@@ -143,10 +148,10 @@ class NewSoundDetectItem extends GridProxyAbstract_1.GridProxyAbstract {
     nO_(e) {
         (e.TracingList?.includes(e.DetectRecordData.Conf.Id) ?? !1) && this.oO_?.PlayLevelSequenceByName("Track")
     }
-    Refresh(e, t, i) {
-        const o = e.DetectRecordData;
-        this.Pe = o, this.L8e?.SetUiActive(!1);
-        var r = o.Conf.Secondary;
+    Refresh(e, t, o) {
+        const i = e.DetectRecordData;
+        this.Pe = i, this.L8e?.SetUiActive(!1);
+        var r = i.Conf.Secondary;
         switch (r) {
             case 61:
                 this.D8e?.SetUiActive(!0), this.L8e = this.D8e;
@@ -163,51 +168,67 @@ class NewSoundDetectItem extends GridProxyAbstract_1.GridProxyAbstract {
                 break;
             case 7:
             case 21:
-                this.ELp?.SetUiActive(!0), this.L8e = this.ELp;
+                this.DAp?.SetUiActive(!0), this.L8e = this.DAp;
                 break;
             case 22:
-                this.ILp?.SetUiActive(!0), this.L8e = this.ILp;
+                this.xAp?.SetUiActive(!0), this.L8e = this.xAp;
                 break;
             default:
                 this.R8e?.SetUiActive(!0), this.L8e = this.R8e
         }
         this.L8e?.Update(e);
         var n = ModelManager_1.ModelManager.RoleDevelopModel,
-            s = void 0 !== this.x8p && void 0 !== n && 0 !== n.DevTargetRoleId && n.GetDevelopRoleDeficitDetectionIdSet().has(o.Conf.Id),
-            s = (this.x8p?.SetUiActive(s), s && this.x8p.SetRoleHeadIconPath(n.GetDevelopRoleSmallIconPath()), ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByData(o)),
-            n = s || !o.IsLock,
-            a = ModelManager_1.ModelManager.AdventureGuideModel.IsDetectionNewContentOpen(o);
-        this.GetItem(7).SetUIActive(s), this.ZAt?.SetUiActive(n), 63 === this.Pe.Conf.Secondary || 64 === this.Pe.Conf.Secondary || 61 === this.Pe.Conf.Secondary ? (this.GetItem(6).SetUIActive(!1), this.GetItem(11).SetUIActive(!n)) : (this.GetItem(6).SetUIActive(!n), this.GetItem(11).SetUIActive(!1)), 6 === r || 62 === r ? (n = ModelManager_1.ModelManager.AdventureGuideModel.IsRoleTutorialNew(o.Conf.Id) && !ModelManager_1.ModelManager.AdventureGuideModel.IsDetectionFinished(this.Pe), this.GetItem(9).SetUIActive(n)) : (r = !s && a, this.GetItem(9).SetUIActive(r));
-        let h = 0;
-        if (0 === o.Type) {
-            n = o.Conf;
-            if (n.SubDungeonId && !ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(n.SubDungeonId) && 6 === o.Conf.Secondary) return
-        } else {
-            s = o.Conf;
-            61 === o.Conf.Secondary && (h = s.AdditionalId)
-        }
+            s = void 0 !== this.oQp && void 0 !== n && 0 !== n.DevTargetRoleId && n.GetDevelopRoleDeficitDetectionIdSet().has(i.Conf.Id),
+            s = (this.oQp?.SetUiActive(s), s && this.oQp.SetRoleHeadIconPath(n.GetDevelopRoleSmallIconPath()), ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByData(i)),
+            n = s || !i.IsLock,
+            a = ModelManager_1.ModelManager.AdventureGuideModel.IsDetectionNewContentOpen(i);
+        this.GetItem(7).SetUIActive(s), this.ZAt?.SetUiActive(n), 63 === this.Pe.Conf.Secondary || 64 === this.Pe.Conf.Secondary || 61 === this.Pe.Conf.Secondary ? (this.GetItem(6).SetUIActive(!1), this.GetItem(11).SetUIActive(!n)) : (this.GetItem(6).SetUIActive(!n), this.GetItem(11).SetUIActive(!1)), 6 === r || 62 === r ? (n = ModelManager_1.ModelManager.AdventureGuideModel.IsRoleTutorialNew(i.Conf.Id) && !ModelManager_1.ModelManager.AdventureGuideModel.IsDetectionFinished(this.Pe), this.GetItem(9).SetUIActive(n)) : (r = !s && a, this.GetItem(9).SetUIActive(r));
         let l = 0;
-        h && (a = ModelManager_1.ModelManager.LordGymModel.GetHasFinishLord(h), l = a + 1), l = 0 !== l ? l : ModelManager_1.ModelManager.AdventureGuideModel.CurrentShowLevel;
-        var d = 63 === this.Pe.Conf.Secondary || 64 === this.Pe.Conf.Secondary ? ConfigManager_1.ConfigManager.AdventureModuleConfig.GetNightMareShowReward(this.Pe.Conf.ShowRewardMapCalabash) : ConfigManager_1.ConfigManager.AdventureModuleConfig.GetShowReward(o.Conf.ShowRewardMap, l);
+        if (0 === i.Type) {
+            n = i.Conf;
+            if (n.SubDungeonId && !ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(n.SubDungeonId) && 6 === i.Conf.Secondary) return
+        } else {
+            s = i.Conf;
+            61 === i.Conf.Secondary && (l = s.AdditionalId)
+        }
+        let h = 0;
+        l && (a = ModelManager_1.ModelManager.LordGymModel.GetHasFinishLord(l), h = a + 1), h = 0 !== h ? h : ModelManager_1.ModelManager.AdventureGuideModel.CurrentShowLevel;
+        var d = 63 === this.Pe.Conf.Secondary || 64 === this.Pe.Conf.Secondary ? ConfigManager_1.ConfigManager.AdventureModuleConfig.GetNightMareShowReward(this.Pe.Conf.ShowRewardMapCalabash) : ConfigManager_1.ConfigManager.AdventureModuleConfig.GetShowReward(i.Conf.ShowRewardMap, h);
         if (d) {
             var _ = ModelManager_1.ModelManager.AdventureGuideModel.IsDetectionFinished(this.Pe),
                 u = new Array;
             for (const g of d.keys()) {
-                const o = {
+                const i = {
                     ItemData: [{
                         IncId: 0,
                         ItemId: g
                     }, d.get(g)],
                     HaveFinish: _
                 };
-                u.push(o)
+                u.push(i)
             }
             this.T8e.RefreshByData(u, this.w8e), this.nO_(e), e.NightMareParam === e.DetectRecordData.Conf.Id && e.DetectRecordData?.IsLock && this.ru_()
         }
     }
     iql() {
-        var e, t;
-        ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByData(this.Pe) ? this.oql() : (e = ModelManager_1.ModelManager.AdventureGuideModel.GetSoundAreaDetectData(this.Pe.Conf.Id), t = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(e.Conf.DungeonId), ControllerHolder_1.ControllerHolder.AdventureGuideController.IsMarkUnlock(t.MarkId) && (ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(2 !== e.Conf.Secondary ? Protocol_1.Aki.Protocol.r8n.sxu : Protocol_1.Aki.Protocol.r8n.Proto_SilentArea, [e.Conf.DungeonId], this.Pe.Conf.Id)))
+        if (ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByData(this.Pe)) this.oql();
+        else {
+            var e = ModelManager_1.ModelManager.AdventureGuideModel.GetSoundAreaDetectData(this.Pe.Conf.Id),
+                t = this.Pe.Conf.JumpType ?? 0,
+                o = this.Pe.Conf.InstanceDungeonEntranceId ?? 0,
+                i = e.Conf.DungeonId;
+            if (1 === t) this.aI0(o, i);
+            else if (2 === t) {
+                const r = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(i);
+                void(ModelManager_1.ModelManager.MapModel.IsConfigMarkIdUnlock(r.MarkId) ? this.aI0(o, i) : (ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(2 !== e.Conf.Secondary ? Protocol_1.Aki.Protocol.r8n.sxu : Protocol_1.Aki.Protocol.r8n.Proto_SilentArea, [i], this.Pe.Conf.Id), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TeleportMarkNotUnlock")))
+            } else {
+                const r = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(i);
+                ControllerHolder_1.ControllerHolder.AdventureGuideController.IsMarkUnlock(r.MarkId) && (ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(2 !== e.Conf.Secondary ? Protocol_1.Aki.Protocol.r8n.sxu : Protocol_1.Aki.Protocol.r8n.Proto_SilentArea, [i], this.Pe.Conf.Id))
+            }
+        }
+    }
+    aI0(e, t) {
+        0 < e ? ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(e) : EditBattleTeamController_1.EditBattleTeamController.PlayerOpenEditBattleTeamView(t, !1, !1)
     }
     oql() {
         if (ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel()) ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("CantUseInMultiplayerMode");
@@ -220,8 +241,8 @@ class NewSoundDetectItem extends GridProxyAbstract_1.GridProxyAbstract {
         }
     }
     rql() {
-        var e;
-        ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByData(this.Pe) ? this.oql() : (e = ModelManager_1.ModelManager.AdventureGuideModel.GetSilentAreaDetectData(this.Pe.Conf.Id), ControllerHolder_1.ControllerHolder.AdventureGuideController.IsMarkUnlock(e.Conf.MarkId) && (ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(Protocol_1.Aki.Protocol.r8n.Proto_SilentArea, e.Conf.LevelPlayList, this.Pe.Conf.Id)))
+        var e, t, o, i;
+        ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByData(this.Pe) ? this.oql() : (e = ModelManager_1.ModelManager.AdventureGuideModel.GetSilentAreaDetectData(this.Pe.Conf.Id), t = this.Pe.Conf.JumpType ?? 0, o = this.Pe.Conf.InstanceDungeonEntranceId ?? 0, 1 === t ? (i = e.Conf.DungeonId ?? 0, this.aI0(o, i)) : 2 === t ? (i = e.Conf.DungeonId ?? 0, ModelManager_1.ModelManager.MapModel.IsConfigMarkIdUnlock(e.Conf.MarkId) ? this.aI0(o, i) : (ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(Protocol_1.Aki.Protocol.r8n.Proto_SilentArea, e.Conf.LevelPlayList, this.Pe.Conf.Id), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TeleportMarkNotUnlock"))) : ControllerHolder_1.ControllerHolder.AdventureGuideController.IsMarkUnlock(e.Conf.MarkId) && (ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(Protocol_1.Aki.Protocol.r8n.Proto_SilentArea, e.Conf.LevelPlayList, this.Pe.Conf.Id)))
     }
     nql() {
         ControllerHolder_1.ControllerHolder.AdventureGuideController.HandlePreOpenDetection(this.Pe.Conf.Id, this.Pe.Type, this.Pe.Conf.PreOpenId)

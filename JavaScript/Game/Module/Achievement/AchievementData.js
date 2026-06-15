@@ -197,9 +197,6 @@ class AchievementGroupData {
     GetTitle() {
         return ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementGroupTitle(this.xe)
     }
-    GetTitleId() {
-        return ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementGroupTitleId(this.xe)
-    }
     GetTexture() {
         return ConfigManager_1.ConfigManager.AchievementConfig.GetAchievementGroupIcon(this.xe)
     }

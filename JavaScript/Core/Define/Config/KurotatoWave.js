@@ -31,6 +31,9 @@ class KurotatoWave {
     get HasEndlessModeSelection() {
         return this.hasendlessmodeselection()
     }
+    get IsPowerWave() {
+        return this.ispowerwave()
+    }
     get MonsterSpawnGroup() {
         return GameUtils_1.GameUtils.ConvertToArray(this.monsterspawngroupLength(), this.monsterspawngroup, this)
     }
@@ -94,19 +97,23 @@ class KurotatoWave {
         var t = this.J7.__offset(this.z7, 18);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
+    ispowerwave() {
+        var t = this.J7.__offset(this.z7, 20);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
+    }
     GetMonsterspawngroupAt(t) {
         return this.monsterspawngroup(t)
     }
     monsterspawngroup(t) {
-        var s = this.J7.__offset(this.z7, 20);
+        var s = this.J7.__offset(this.z7, 22);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     monsterspawngroupLength() {
-        var t = this.J7.__offset(this.z7, 20);
+        var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     monsterspawngroupArray() {
-        var t = this.J7.__offset(this.z7, 20);
+        var t = this.J7.__offset(this.z7, 22);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }

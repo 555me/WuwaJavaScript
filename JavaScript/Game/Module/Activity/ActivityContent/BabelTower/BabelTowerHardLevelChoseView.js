@@ -11,7 +11,6 @@ const UE = require("ue"),
     UiViewBase_1 = require("../../../../Ui/Base/UiViewBase"),
     PopupCaptionItem_1 = require("../../../../Ui/Common/PopupCaptionItem"),
     UiManager_1 = require("../../../../Ui/UiManager"),
-    PayShopViewData_1 = require("../../../PayShop/PayShopData/PayShopViewData"),
     ScrollingTipsController_1 = require("../../../ScrollingTips/ScrollingTipsController"),
     LoopScrollView_1 = require("../../../Util/ScrollView/LoopScrollView"),
     BabelTowerController_1 = require("./BabelTowerController"),
@@ -25,13 +24,12 @@ class BabelTowerHardLevelChoseView extends UiViewBase_1.UiViewBase {
             }, UiManager_1.UiManager.OpenView("BabelTowerMainView", e, () => {
                 this.CloseMe()
             })) : this.CloseMe()
-        }, this.zDo = () => {
-            var e = new PayShopViewData_1.PayShopViewData;
-            e.PayShopId = 213, e.ShowShopIdList = [213], ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopView(e)
+        }, this.Y50 = () => {
+            UiManager_1.UiManager.OpenView("BabelTowerRankView", BabelTowerController_1.BabelTowerController.ActivityId)
         }, this.Ud_ = () => {
             BabelTowerController_1.BabelTowerController.GetBabelTowerData().CheckIfInOpenTime() ? UiManager_1.UiManager.OpenView("BabelTowerQuestView") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("BabelTowerIsNotOpen")
         }, this.Voc = e => {
-            BabelTowerController_1.BabelTowerController.SaveNewLevelClickData(e, 1), UiManager_1.UiManager.OpenView("BabelTowerDeTermSelectView", e)
+            BabelTowerController_1.BabelTowerController.SaveNewLevelClickData(e, 1), UiManager_1.UiManager.OpenView("BabelTowerDeTermSelectViewNew", e)
         }, this.sGe = () => {
             var e = new BabelTowerHardLevelChoseItem_1.BabelTowerHardLevelChoseItem;
             return e.OnClickButtonCallBack = this.Voc, e
@@ -52,8 +50,8 @@ class BabelTowerHardLevelChoseView extends UiViewBase_1.UiViewBase {
             [7, UE.UIText],
             [1, UE.UIArtText]
         ], this.BtnBindInfo = [
-            [4, this.zDo],
-            [2, this.Ud_]
+            [2, this.Y50],
+            [4, this.Ud_]
         ]
     }
     OnAddEventListener() {
@@ -63,34 +61,34 @@ class BabelTowerHardLevelChoseView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BabelTowerRefreshLevelInfo, this.ovc)
     }
     async OnBeforeStartAsync() {
-        this.Pe = this.OpenParam, this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.lqe.SetCloseCallBack(this.AMo), this.vVt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(8), this.GetItem(9).GetOwner(), this.sGe)
+        this.Pe = this.OpenParam, this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.lqe.SetCloseCallBack(this.AMo), this.vVt = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(8), this.GetItem(9).GetOwner(), this.sGe), await BabelTowerController_1.BabelTowerController.RequestRankDataList(BabelTowerController_1.BabelTowerController.GetBabelTowerData())
     }
     OnStart() {
-        this.GetItem(5).SetUIActive(!1), RedDotController_1.RedDotController.BindRedDot("BabelTowerQuestRedDot", this.GetItem(3)), this.Og()
+        RedDotController_1.RedDotController.BindRedDot("BabelTowerQuestRedDot", this.GetItem(5)), this.Og()
     }
     OnBeforeDestroy() {
-        RedDotController_1.RedDotController.UnBindGivenUi("BabelTowerQuestRedDot", this.GetItem(3))
+        RedDotController_1.RedDotController.UnBindGivenUi("BabelTowerQuestRedDot", this.GetItem(5))
     }
     OnBeforeShow() {
-        var t = ModelManager_1.ModelManager.BabelTowerModel.LevelChoseHandle;
-        if (t) {
+        var r = ModelManager_1.ModelManager.BabelTowerModel.LevelChoseHandle;
+        if (r) {
             for (let e = 0; e < this.rfc.length; e++)
-                if (this.rfc[e].ELl === t) {
+                if (this.rfc[e].ELl === r) {
                     this.vVt?.ScrollToGridIndex(e);
-                    const r = this.vVt.UnsafeGetGridProxy(e);
+                    const t = this.vVt.UnsafeGetGridProxy(e);
                     this.vVt?.BindLateUpdate(() => {
-                        r && (ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(r.GetRootItem(), !0), this.u6c !== r ? (this.u6c?.StopLoopSequence(), r.PlayLoopSequence()) : this.u6c.IsPlayingSequence() || r.PlayLoopSequence(), this.u6c = r), this.vVt?.UnBindLateUpdate()
+                        t && (ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(t.GetRootItem(), !0), this.u6c !== t ? (this.u6c?.StopLoopSequence(), t.PlayLoopSequence()) : this.u6c.IsPlayingSequence() || t.PlayLoopSequence(), this.u6c = t), this.vVt?.UnBindLateUpdate()
                     })
                 }
-        } else this.Og();
-        var e = BabelTowerController_1.BabelTowerController.GetBabelTowerData();
-        this.GetText(7).SetText(e.CurrentItemCount + ""), this.GetText(6).SetText("/" + ModelManager_1.ModelManager.BabelTowerModel.ItemCountMax)
+        } else this.Og()
     }
     Og() {
-        var e, t = BabelTowerController_1.BabelTowerController.GetBabelTowerData();
+        var e, r = BabelTowerController_1.BabelTowerController.GetBabelTowerData();
         this.rfc = [];
-        for ([, e] of t.HardLevelDataMap) this.rfc.push(e);
-        this.vVt?.RefreshByData(this.rfc), this.GetArtText(1).SetText(t.GetHardLevelStarText()), this.GetLoopScrollViewComponent(8).Content.GetComponentByClass(UE.UIInturnAnimController.StaticClass())?.Play()
+        for ([, e] of r.HardLevelDataMap) this.rfc.push(e);
+        this.vVt?.RefreshByData(this.rfc), this.GetArtText(1).SetText(r.GetHardLevelStarText());
+        var [r, t] = r.GetNormalQuestCount();
+        this.GetText(6).SetText("/" + t), this.GetText(7).SetText("" + r), this.GetLoopScrollViewComponent(8).Content.GetComponentByClass(UE.UIInturnAnimController.StaticClass())?.Play()
     }
     OnBeforeHide() {
         ModelManager_1.ModelManager.BabelTowerModel.LevelChoseHandle = 0

@@ -82,13 +82,13 @@ class LoginUdpDelay {
                 var n = [];
                 for (const r of (LoginUdpDelay.fFg = o).Probe) {
                     var i = GetAddressType(r.ip);
-                    "IPv4" === i || "IPv6" === i ? LoginUdpDelay.Hnp.push({
+                    "IPv4" === i || "IPv6" === i ? LoginUdpDelay.asp.push({
                         first: r.ip,
                         second: r
                     }) : "Domain" === i ? n.push(r) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 98, `invalid udp probe address: ${r.ip}, skip`)
                 }
                 o = await GetIP(n);
-                LoginUdpDelay.Hnp.push(...o)
+                LoginUdpDelay.asp.push(...o)
             }
         }
     }
@@ -107,7 +107,7 @@ class LoginUdpDelay {
     static tWr() {
         var e;
         void 0 !== LoginUdpDelay.fFg && LoginUdpDelay.fFg.ProbeOpen && (void 0 !== LoginUdpDelay.IRe && (TimerSystem_1.RealTimeTimerSystem.Remove(LoginUdpDelay.IRe), LoginUdpDelay.IRe = void 0), (e = () => {
-            for (const r of LoginUdpDelay.Hnp) {
+            for (const r of LoginUdpDelay.asp) {
                 const a = Date.now();
                 var e = LoginUdpDelay.gFg(a);
                 const t = (e, o) => {
@@ -132,5 +132,5 @@ class LoginUdpDelay {
             }
         })(), LoginUdpDelay.IRe = TimerSystem_1.RealTimeTimerSystem.Forever(e, 1e3 * LoginUdpDelay.fFg.ProbeInterval, 1, void 0, void 0, !1))
     }
-}(exports.LoginUdpDelay = LoginUdpDelay).mFg = "anonymous", LoginUdpDelay.Lgu = "", LoginUdpDelay.Hnp = [], LoginUdpDelay.IRe = void 0;
+}(exports.LoginUdpDelay = LoginUdpDelay).mFg = "anonymous", LoginUdpDelay.Lgu = "", LoginUdpDelay.asp = [], LoginUdpDelay.IRe = void 0;
 //# sourceMappingURL=LoginUdpDelay.js.map

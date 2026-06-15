@@ -37,7 +37,7 @@ class BulletBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static GetBulletActorById(t) {
         t = EntitySystem_1.EntitySystem.Get(t);
-        if (t?.Valid) return t.GetComponent(182).Owner
+        if (t?.Valid) return t.GetComponent(183).Owner
     }
     static DestroyBullet(t, e, r = !1) {
         return BulletController_1.BulletController.DestroyBullet(t, e, 0, r), !0

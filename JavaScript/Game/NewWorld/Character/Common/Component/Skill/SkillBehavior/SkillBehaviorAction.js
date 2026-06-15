@@ -151,7 +151,7 @@ class SkillBehaviorAction {
                 [l, i] = (0, SkillBehaviorMisc_1.getLocationAndDirection)(r.Owner);
                 break;
             case 5:
-                [l, i] = (0, SkillBehaviorMisc_1.getLocationAndDirection)(ModelManager_1.ModelManager.CameraModel.FightCamera.GetComponent(4).CameraActor);
+                [l, i] = (0, SkillBehaviorMisc_1.getLocationAndDirection)(ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.GetComponent(4).CameraActor);
                 break;
             case 6:
                 c = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(t.Entity.Id, e.BlackboardKey);
@@ -159,7 +159,7 @@ class SkillBehaviorAction {
                 break;
             case 7:
                 r = ControllerHolder_1.ControllerHolder.BlackboardController.GetIntValueByEntity(t.Entity.Id, e.BlackboardKey), c = EntitySystem_1.EntitySystem.Get(r);
-                c?.Valid && ([l, i] = (0, SkillBehaviorMisc_1.getLocationAndDirection)(c.GetComponent(182).Owner));
+                c?.Valid && ([l, i] = (0, SkillBehaviorMisc_1.getLocationAndDirection)(c.GetComponent(183).Owner));
                 break;
             case 8:
                 r = PhantomUtil_1.PhantomUtil.GetSummonedEntity(t.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, e.FollowIndex);
@@ -266,7 +266,7 @@ class SkillBehaviorAction {
         l = h.ToUeVector();
         v = e.Navigation;
         if (0 < v) {
-            var S = t.Entity.GetComponent(191),
+            var S = t.Entity.GetComponent(192),
                 p = Vector_1.Vector.Create();
             if (S.GravityUp.Multiply(v, p), !UE.NavigationSystemV1.D_K2_ProjectPointToNavigation(GlobalData_1.GlobalData.World, l, void 0, void 0, void 0, p.ToUeVector(), v)) {
                 S = (0, puerts_1.$ref)(void 0);
@@ -298,10 +298,10 @@ class SkillBehaviorAction {
                 a = ModelManager_1.ModelManager.CreatureModel.GetEntity(o.GetSummonerId());
                 break;
             case 3:
-                (t = tmpVector).FromUeVector(ModelManager_1.ModelManager.CameraModel.FightCamera.GetComponent(4).CameraActor.D_K2_GetActorLocation());
+                (t = tmpVector).FromUeVector(ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.GetComponent(4).CameraActor.D_K2_GetActorLocation());
                 break;
             case 4:
-                e.SkillComponent.SkillTarget === ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity ? (t = tmpVector).FromUeVector(ModelManager_1.ModelManager.CameraModel.FightCamera.GetComponent(4).CameraActor.D_K2_GetActorLocation()) : a = e.SkillComponent.SkillTarget;
+                e.SkillComponent.SkillTarget === ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity ? (t = tmpVector).FromUeVector(ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.GetComponent(4).CameraActor.D_K2_GetActorLocation()) : a = e.SkillComponent.SkillTarget;
                 break;
             case 5:
                 break;
@@ -360,10 +360,10 @@ class SkillBehaviorAction {
     static rZo(i, e) {
         SkillBehaviorAction.Q5g.Start();
         e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.Entity.Id);
-        CameraUtility_1.CameraUtility.CheckApplyCameraModifyCondition(e, i.CameraModifierSettings, i.CameraEffectiveClientType, i.CameraModifierConditions) && ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ApplyCameraModify(i.Tag, i.Duration, i.BlendInTime, i.BlendOutTime, i.CameraModifierSettings, void 0, i.BreakBlendOutTime, i.BlendInCurve, i.BlendOutCurve, void 0, i.CameraAttachSocket.toString()), SkillBehaviorAction.Q5g.Stop()
+        CameraUtility_1.CameraUtility.CheckApplyCameraModifyCondition(e, i.CameraModifierSettings, i.CameraEffectiveClientType, i.CameraModifierConditions) && ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ApplyCameraModify(i.Tag, i.Duration, i.BlendInTime, i.BlendOutTime, i.CameraModifierSettings, void 0, i.BreakBlendOutTime, i.BlendInCurve, i.BlendOutCurve, void 0, i.CameraAttachSocket.toString()), SkillBehaviorAction.Q5g.Stop()
     }
     static nZo(i, e) {
-        SkillBehaviorAction.Q5g.Start(), ControllerHolder_1.ControllerHolder.CameraController.SequenceCamera.PlayerComponent.PlayCameraSequence(i.CameraSequenceSettings, i.ResetLockOnCamera, i.AdditiveRotation, e.Entity.GetComponent(3).Actor, i.CameraAttachSocket, i.CameraDetectSocket, i.ExtraSphereLocation, i.ExtraDetectSphereRadius, i.IsShowExtraSphere, void 0, void 0, void 0, void 0, void 0, void 0, e.Entity.Id, e.Skill.SkillId), SkillBehaviorAction.Q5g.Stop()
+        SkillBehaviorAction.Q5g.Start(), ControllerHolder_1.ControllerHolder.CameraController.MainModel.SequenceCamera.PlayerComponent.PlayCameraSequence(i.CameraSequenceSettings, i.ResetLockOnCamera, i.AdditiveRotation, e.Entity.GetComponent(3).Actor, i.CameraAttachSocket, i.CameraDetectSocket, i.ExtraSphereLocation, i.ExtraDetectSphereRadius, i.IsShowExtraSphere, void 0, void 0, void 0, void 0, void 0, void 0, e.Entity.Id, e.Skill.SkillId), SkillBehaviorAction.Q5g.Stop()
     }
     static sZo(i, e) {
         e.Entity.GetComponent(3).Actor.KuroSetMovementMode({
@@ -400,10 +400,10 @@ class SkillBehaviorAction {
         let t = void 0;
         switch (i.BuffTarget) {
             case 0:
-                t = e.Entity.GetComponent(187);
+                t = e.Entity.GetComponent(188);
                 break;
             case 1:
-                t = e.SkillComponent.SkillTarget?.Entity?.GetComponent(187)
+                t = e.SkillComponent.SkillTarget?.Entity?.GetComponent(188)
         }
         var a;
         t && (i.Add ? (a = e.Skill.SkillBehaviorAnimNotifyMessageId || e.Skill.MNc, a = {
@@ -413,7 +413,7 @@ class SkillBehaviorAction {
         }, t.AddBuff(Number(i.BuffId), a)) : t.RemoveBuff(Number(i.BuffId), -1, "从技能行为移除Buff"))
     }
     static lZo(i, e) {
-        e = EntitySystem_1.EntitySystem.GetComponent(e.Entity.Id, 220);
+        e = EntitySystem_1.EntitySystem.GetComponent(e.Entity.Id, 221);
         e?.Valid && "None" !== i.Tag.TagName && (i.Add ? e.AddTag(i.Tag.TagId) : e.RemoveTag(i.Tag.TagId))
     }
     static _Zo(i, e) {
@@ -425,7 +425,7 @@ class SkillBehaviorAction {
         t?.Valid && t.PlaySkillMontageWithEndAbility(e.Skill, i.MontageIndex, i.StartSection, i.StartTime)
     }
     static K4_(i, e) {
-        var t = EntitySystem_1.EntitySystem.GetComponent(e.Entity.Id, 313);
+        var t = EntitySystem_1.EntitySystem.GetComponent(e.Entity.Id, 315);
         if (t?.Valid) {
             var a = i.UpdateCustomValue.ValueName,
                 l = a.Num();

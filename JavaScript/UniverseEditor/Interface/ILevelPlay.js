@@ -60,6 +60,7 @@ Object.defineProperty(exports, "__esModule", {
     function(e) {
         e[e.Virtual = 0] = "Virtual", e[e.Physical = 1] = "Physical"
     }(EFindSunSpiritGridState = exports.EFindSunSpiritGridState || (exports.EFindSunSpiritGridState = {})), exports.twoDimensionLevelTypeNames = {
-        marble: "弹珠关卡"
+        marble: "弹珠关卡",
+        dangoBrawl: "团子乱斗"
     };
 //# sourceMappingURL=ILevelPlay.js.map

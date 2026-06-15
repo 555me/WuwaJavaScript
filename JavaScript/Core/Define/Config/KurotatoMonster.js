@@ -40,6 +40,9 @@ class KurotatoMonster {
     get AttrShow() {
         return GameUtils_1.GameUtils.ConvertToArray(this.attrshowLength(), this.attrshow, this)
     }
+    get IsHideInBook() {
+        return this.ishideinbook()
+    }
     __init(t, s) {
         return this.z7 = t, this.J7 = s, this
     }
@@ -143,6 +146,10 @@ class KurotatoMonster {
     attrshowArray() {
         var t = this.J7.__offset(this.z7, 24);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+    }
+    ishideinbook() {
+        var t = this.J7.__offset(this.z7, 26);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
     }
 }
 exports.KurotatoMonster = KurotatoMonster;

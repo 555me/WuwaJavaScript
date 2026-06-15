@@ -17,13 +17,13 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     AnniversaryActivitySubView_1 = require("./AnniversaryActivitySubView");
 class AnniversaryActivityController extends ActivityControllerBase_1.ActivityControllerBase {
     constructor() {
-        super(...arguments), this.LOe = 0, this.Hoo = !1, this.hfp = new Set, this.lfp = !1, this.$5e = () => {
+        super(...arguments), this.LOe = 0, this.Hoo = !1, this.NCp = new Set, this.VCp = !1, this.$5e = () => {
             this.Hoo = !0, this.CheckOpenActivity()
-        }, this._fp = e => {
+        }, this.HCp = e => {
             if (0 !== this.LOe) {
-                0 === this.hfp.size && this.ufp();
+                0 === this.NCp.size && this.jCp();
                 for (const t of e)
-                    if (this.hfp.has(t)) {
+                    if (this.NCp.has(t)) {
                         this.CheckOpenActivity(!0);
                         break
                     }
@@ -49,10 +49,10 @@ class AnniversaryActivityController extends ActivityControllerBase_1.ActivityCon
         return !1
     }
     OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.$5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityOpen, this._fp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.wNe)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.$5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityOpen, this.HCp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.wNe)
     }
     OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.$5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityOpen, this._fp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.wNe)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.$5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityOpen, this.HCp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.wNe)
     }
     RequestThemePersonalScore(t) {
         const r = t.GetPersonalCanReceiveRewardIds();
@@ -68,17 +68,17 @@ class AnniversaryActivityController extends ActivityControllerBase_1.ActivityCon
             e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22206) : (t.UpdateWorldRewardIds(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAnniversaryActivityRewardUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id)))
         }))
     }
-    ufp() {
-        this.hfp.clear();
+    jCp() {
+        this.NCp.clear();
         var e = ConfigManager_1.ConfigManager.AnniversaryActivityConfig?.GetAnniversaryEntranceAll();
         if (e)
-            for (const t of e) this.hfp.add(t.ActivityId)
+            for (const t of e) this.NCp.add(t.ActivityId)
     }
     SetCheckedOpenActivity(e) {
-        this.lfp = e
+        this.VCp = e
     }
     CheckOpenActivity(t) {
-        if (!PublicUtil_1.PublicUtil.GetIsSilentLogin() && 0 !== this.LOe && this.Hoo && !ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && !this.lfp) {
+        if (!PublicUtil_1.PublicUtil.GetIsSilentLogin() && 0 !== this.LOe && this.Hoo && !ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && !this.VCp) {
             var r = ConfigManager_1.ConfigManager.AnniversaryActivityConfig?.GetAnniversaryEntranceAll();
             if (r) {
                 var i = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_AnniversaryActivityFirstClick);
@@ -90,8 +90,8 @@ class AnniversaryActivityController extends ActivityControllerBase_1.ActivityCon
                         break
                     }
                 }
-                e && (this.lfp = !0, r = new SplashScreenTask_1.SplashScreenTask(8, 0, () => {
-                    this.lfp = !1, TimerSystem_1.GameplayTimerSystem.Delay(() => {
+                e && (this.VCp = !0, r = new SplashScreenTask_1.SplashScreenTask(8, 0, () => {
+                    this.VCp = !1, TimerSystem_1.GameplayTimerSystem.Delay(() => {
                         ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(this.LOe)
                     }, 100)
                 }), ControllerHolder_1.ControllerHolder.SplashScreenController.PushSplashScreenTask(r, t))

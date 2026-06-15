@@ -14,7 +14,7 @@ class TsAnimNotifyHideBone extends TsAnimNotifyBase_1.default {
         super.Constructor()
     }
     K2_Notify(e, t) {
-        return this.IgnoreTsBaseCharacter ? MeshComponentUtils_1.MeshComponentUtils.HideBone(e, this.BoneName, this.Hide) : (e = e.GetOwner()) instanceof TsBaseCharacter_1.default && e.CharacterActorComponent && e.CharacterActorComponent.Entity.GetComponent(190)?.HideBone(FNameUtil_1.FNameUtil.GetDynamicFName(this.BoneName), this.Hide), !0
+        return this.IgnoreTsBaseCharacter ? MeshComponentUtils_1.MeshComponentUtils.HideBone(e, this.BoneName, this.Hide) : (e = e.GetOwner()) instanceof TsBaseCharacter_1.default && e.CharacterActorComponent && e.CharacterActorComponent.Entity.GetComponent(191)?.HideBone(FNameUtil_1.FNameUtil.GetDynamicFName(this.BoneName), this.Hide), !0
     }
     GetNotifyName() {
         return "隐藏骨骼"

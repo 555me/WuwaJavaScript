@@ -47,7 +47,7 @@ class CumulativeShopController extends ActivityControllerBase_1.ActivityControll
                     if (e) {
                         e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[Consumptive] response error", ["errorCode", e.Q4n]), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20641));
                         var t = this.GetCumulativeShopData();
-                        for (const r of e.xip) {
+                        for (const r of e.Bip) {
                             t.TaskDataMap.set(r.s5n, r);
                             var o = ConfigManager_1.ConfigManager.CumulativeShopConfig.GetCumulativeShopTaskConfig(r.s5n).TaskTab;
                             let e = t.TaskTabMap.get(o);
@@ -79,7 +79,7 @@ class CumulativeShopController extends ActivityControllerBase_1.ActivityControll
         })
     }
     static ConsumptiveActivityScoreRequest() {
-        var e = Protocol_1.Aki.Protocol.Vvp.create();
+        var e = Protocol_1.Aki.Protocol.USp.create();
         e.w6n = this.ActivityId, Net_1.Net.Call(18594, e, e => {
             e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22210) : (this.GetCumulativeShopData().TotalScore = e.Yma, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, this.ActivityId)))
         })

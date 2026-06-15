@@ -84,7 +84,7 @@ let SceneItemNearbyTrackingComponent = SceneItemNearbyTrackingComponent_1 = clas
         return this.Tvn = t.GetTrackingIsEnable(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 31, "[NearbyTracking OnCreate]", ["EntityId", t.GetPbDataId()], ["IsEnableValue", this.Tvn]), this.Lo = e, this.Lvn = e.TrackingType, this.E9 = this.Pvn(this.Lvn), void 0 !== this.E9 || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "组件OnCreate失败，追踪类型无法确定", ["EntityId", t.GetPbDataId()]), !1)
     }
     OnStart() {
-        return this.Lo?.IsEnableWhileUnlock && !this.Lo?.IsEnable && (this.Xte = this.Entity?.GetComponent(211), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange, this.w1n)), this.Lo?.IsEnbaleWhileHoming && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatedItemPosReset, this.Avn), !0
+        return this.Lo?.IsEnableWhileUnlock && !this.Lo?.IsEnable && (this.Xte = this.Entity?.GetComponent(212), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange, this.w1n)), this.Lo?.IsEnbaleWhileHoming && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatedItemPosReset, this.Avn), !0
     }
     OnEnd() {
         return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSceneItemNearbyTrackingEnd, this.Entity), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange, this.w1n) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange, this.w1n), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatedItemPosReset, this.Avn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatedItemPosReset, this.Avn), this.Dvn && TimerSystem_1.TimerSystem.Has(this.Dvn) && (TimerSystem_1.TimerSystem.Remove(this.Dvn), this.Dvn = void 0), "Compass" === this.Lvn?.Type && ControllerHolder_1.ControllerHolder.TreasureHuntController.RemoveCompassTrack(this.Entity.Id), !0
@@ -100,5 +100,5 @@ let SceneItemNearbyTrackingComponent = SceneItemNearbyTrackingComponent_1 = clas
         this.EnableTracking = !e
     }
 };
-SceneItemNearbyTrackingComponent = SceneItemNearbyTrackingComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(173)], SceneItemNearbyTrackingComponent), exports.SceneItemNearbyTrackingComponent = SceneItemNearbyTrackingComponent;
+SceneItemNearbyTrackingComponent = SceneItemNearbyTrackingComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(174)], SceneItemNearbyTrackingComponent), exports.SceneItemNearbyTrackingComponent = SceneItemNearbyTrackingComponent;
 //# sourceMappingURL=SceneItemNearbyTrackingComponent.js.map

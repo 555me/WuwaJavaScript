@@ -33,7 +33,7 @@ class LevelConditionCheckEntityCommonTagBySelf extends LevelGeneralBase_1.LevelC
             if (!UE.KuroStaticLibrary.IsImplementInterface(t.GetClass(), UE.BPI_CreatureInterface_C.StaticClass())) return !1;
             o = t, t = EntitySystem_1.EntitySystem.Get(o.GetEntityId());
             if (!t) return !1;
-            var i = t.GetComponent(211);
+            var i = t.GetComponent(212);
             if (!i) return !1;
             for (const s of n.TagIds)
                 if (!i.HasTag(s)) return !1

@@ -79,7 +79,7 @@ class LevelFlowMoveWithSpline extends LevelFlowActionBase_1.LevelFlowActionBase 
         }
     }
     SceneItemMoveAlongPath(e, t) {
-        var i = this.sDe?.Entity?.GetComponent(141);
+        var i = this.sDe?.Entity?.GetComponent(142);
         if (i) switch (t?.Type) {
             case IComponent_1.ESplineType.Patrol:
             case IComponent_1.ESplineType.ContinuesVariableSpeedMovement:
@@ -114,7 +114,7 @@ class LevelFlowMoveWithSpline extends LevelFlowActionBase_1.LevelFlowActionBase 
     VehicleMoveAlongPath(e, t) {
         var i = this.OPt?.SplineEntityId,
             o = this.sDe?.Entity;
-        i && (o = o && o.GetComponent(252)) ? (o.MoveAlongPath({
+        i && (o = o && o.GetComponent(253)) ? (o.MoveAlongPath({
             SplineId: i,
             SimulateRotation: this.OPt?.IsFollowStrictly,
             ForceToFirstPoint: !!this.OPt?.IsForceToFirstPoint,

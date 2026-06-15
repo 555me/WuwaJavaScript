@@ -91,7 +91,7 @@ class RoleOrnamentItemContent extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(t, e, i) {
         t = t.ShopRoleOrnamentData;
-        this.$8i = t, this.Zke(t), this.eyl(t), this.tyl(t), this.iyl(t), this.ryl(t), this.oyl(t), this.nyl(t), this.syl(t), this.FEl(t), this.VEl(t), this.HEl(t), this.JSl(t), this.nbl(t), this.f7l(t), this.CK1(t), this.KWt(t), this.l0p(t)
+        this.$8i = t, this.Zke(t), this.eyl(t), this.tyl(t), this.iyl(t), this.ryl(t), this.oyl(t), this.nyl(t), this.syl(t), this.FEl(t), this.VEl(t), this.HEl(t), this.JSl(t), this.nbl(t), this.f7l(t), this.CK1(t), this.KWt(t), this.Jvp(t)
     }
     KWt(t) {
         var e, i = this.GetItem(21);
@@ -139,7 +139,7 @@ class RoleOrnamentItemContent extends GridProxyAbstract_1.GridProxyAbstract {
         var e;
         (t = t && t.GetDiscountTimeData()) ? (this.GetItem(7).SetUIActive(!0), e = this.GetText(9), "string" == typeof t ? e.SetText(t) : LguiUtil_1.LguiUtil.SetLocalText(e, t.TextId, t.TimeValue)) : this.GetItem(7).SetUIActive(!1)
     }
-    l0p(t) {
+    Jvp(t) {
         var e = this.GetText(9);
         t ? (t = t.GetCurrentGoodsData()).HasDiscount() || (t.InUnPermanentSellTime() ? (this.GetItem(24).SetUIActive(!1), this.GetItem(7).SetUIActive(!0), e.SetUIActive(!0), "string" == typeof(t = t.GetEndTimeRemainData()) ? e.SetText(t) : LguiUtil_1.LguiUtil.SetLocalText(e, t.TextId, t.TimeValue)) : e.SetUIActive(!1)) : e.SetUIActive(!1)
     }

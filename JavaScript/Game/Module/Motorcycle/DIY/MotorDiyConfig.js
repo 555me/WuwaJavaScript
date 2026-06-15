@@ -12,11 +12,16 @@ const Log_1 = require("../../../../Core/Common/Log"),
     MotorLoadProjectAll_1 = require("../../../../Core/Define/ConfigQuery/MotorLoadProjectAll"),
     MotorLoadProjectById_1 = require("../../../../Core/Define/ConfigQuery/MotorLoadProjectById"),
     MotorQualityByQualityId_1 = require("../../../../Core/Define/ConfigQuery/MotorQualityByQualityId"),
+    MotorSkinAll_1 = require("../../../../Core/Define/ConfigQuery/MotorSkinAll"),
     MotorSkinById_1 = require("../../../../Core/Define/ConfigQuery/MotorSkinById"),
     MotorStickerById_1 = require("../../../../Core/Define/ConfigQuery/MotorStickerById"),
     MotorStickerPartById_1 = require("../../../../Core/Define/ConfigQuery/MotorStickerPartById"),
     ConfigBase_1 = require("../../../../Core/Framework/ConfigBase");
 class MotorDiyConfig extends ConfigBase_1.ConfigBase {
+    GetAllMotorSkinList() {
+        var o = MotorSkinAll_1.configMotorSkinAll.GetConfigList();
+        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 43, "MotorSkin表无效All"), []) : o
+    }
     GetMotorSkinConfig(o) {
         return MotorSkinById_1.configMotorSkinById.GetConfig(o)
     }

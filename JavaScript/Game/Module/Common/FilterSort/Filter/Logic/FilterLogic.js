@@ -95,7 +95,8 @@ class FilterLogic {
             43: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetPinballRoleBdData,
             44: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetPinballRoleClassData,
             45: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetPinballWeaponTypeData,
-            46: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetPinballWeaponQualityData
+            46: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetPinballWeaponQualityData,
+            47: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetRoleLangCustomData
         }
     }
     GetDataFuncByType(e) {
@@ -160,9 +161,9 @@ class FilterLogic {
             for (const L of e)(b(L) ? l : o).push(L);
         if (r && t) {
             let e = o;
-            var _, y, c, s = [];
+            var y, _, c, s = [];
             let r = !1;
-            for ([_, y] of n) y.size <= 0 || (r = !0, c = this.QLt(e, i, _, y), e = c.UnFindList, s.push(...c.FindList));
+            for ([y, _] of n) _.size <= 0 || (r = !0, c = this.QLt(e, i, y, _), e = c.UnFindList, s.push(...c.FindList));
             return r ? s.concat(l) : e.concat(l)
         }
         let p = o;

@@ -37,7 +37,7 @@ class PassiveEffects extends ExtraEffectBase_1.BuffEffect {
     }
     GetBuffHolderSkillTarget() {
         var e = this.OwnerBuffComponent?.GetEntity()?.CheckGetComponent(45)?.SkillTarget;
-        return e ? e.Entity.CheckGetComponent(225) : this.OwnerBuffComponent
+        return e ? e.Entity.CheckGetComponent(226) : this.OwnerBuffComponent
     }
 }
 exports.PassiveEffects = PassiveEffects;

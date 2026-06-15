@@ -10,7 +10,7 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class RoguelikeBossChallengeDebuffItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.CurrentData = void 0, this.$pt = void 0, this.LZp = () => {
+        super(...arguments), this.CurrentData = void 0, this.$pt = void 0, this.Lg0 = () => {
             this.CurrentData && UiManager_1.UiManager.OpenView("RoguelikeBossChallengeBuffDetailView", [this.CurrentData.BossId, this.CurrentData.Id])
         }
     }
@@ -24,7 +24,7 @@ class RoguelikeBossChallengeDebuffItem extends GridProxyAbstract_1.GridProxyAbst
             [5, UE.UIButtonComponent],
             [6, UE.UIItem]
         ], this.BtnBindInfo = [
-            [5, this.LZp]
+            [5, this.Lg0]
         ]
     }
     OnStart() {

@@ -61,7 +61,7 @@ let BaseMovementSyncComponent = BaseMovementSyncComponent_1 = class BaseMovement
             this.CustomPreTickInternal(t)
         }, this.CustomAfterTick = t => {
             this.CustomAfterTickInternal(t)
-        }, this.oXp = 0, this.ZHr = new Deque_1.Deque, this.TmpLocation = Vector_1.Vector.Create(), this.TmpLocation2 = Vector_1.Vector.Create(), this.TmpRotation = Rotator_1.Rotator.Create()
+        }, this.oa0 = 0, this.ZHr = new Deque_1.Deque, this.TmpLocation = Vector_1.Vector.Create(), this.TmpLocation2 = Vector_1.Vector.Create(), this.TmpRotation = Rotator_1.Rotator.Create()
     }
     DefaultEnableMovementSync() {
         return !1
@@ -76,7 +76,7 @@ let BaseMovementSyncComponent = BaseMovementSyncComponent_1 = class BaseMovement
         return this.EnableMovementSync = this.DefaultEnableMovementSync(), !0
     }
     OnStart() {
-        return this.ActorComp = this.Entity.GetComponent(1), this.TimeScaleComp = this.Entity.GetComponent(192), this.MoveComp = this.Entity.GetComponent(50), this.CreatureDataComp = this.Entity.GetComponent(0), ModelManager_1.ModelManager.CombatMessageModel.AddMoveSync(this) || CombatLog_1.CombatLog.Warn("Move", this.Entity, "重复添加移动同步"), !0
+        return this.ActorComp = this.Entity.GetComponent(1), this.TimeScaleComp = this.Entity.GetComponent(193), this.MoveComp = this.Entity.GetComponent(50), this.CreatureDataComp = this.Entity.GetComponent(0), ModelManager_1.ModelManager.CombatMessageModel.AddMoveSync(this) || CombatLog_1.CombatLog.Warn("Move", this.Entity, "重复添加移动同步"), !0
     }
     OnEnd() {
         return ModelManager_1.ModelManager.CombatMessageModel.DeleteMoveSync(this) || CombatLog_1.CombatLog.Warn("Move", this.Entity, "移除移动同步失败"), !(this.EnableMovementSync = !1)
@@ -108,7 +108,7 @@ let BaseMovementSyncComponent = BaseMovementSyncComponent_1 = class BaseMovement
     }
     CustomPreTickInternal(t) {
         var e;
-        this.ActorComp.IsMoveAutonomousProxy || this.Entity.GetComponent(220).HasTag(-648310348) || (this.IsPending = !1, this.PendingMoveInfos.length = 0, this.TickReplaySamples(), this.LastMoveAutonomousProxy && (e = Vector_1.Vector.Dist(this.LastLocation, this.ActorComp.ActorLocationProxy), Log_1.Log.CheckWarn() && Log_1.Log.Warn("MultiplayerCombat", 14, "ChangeControl", ["control", this.ActorComp.IsMoveAutonomousProxy], ["diffDistance", e]), this.ReportMoveDataDragDistance(e, !1)))
+        this.ActorComp.IsMoveAutonomousProxy || this.Entity.GetComponent(221).HasTag(-648310348) || (this.IsPending = !1, this.PendingMoveInfos.length = 0, this.TickReplaySamples(), this.LastMoveAutonomousProxy && (e = Vector_1.Vector.Dist(this.LastLocation, this.ActorComp.ActorLocationProxy), Log_1.Log.CheckWarn() && Log_1.Log.Warn("MultiplayerCombat", 14, "ChangeControl", ["control", this.ActorComp.IsMoveAutonomousProxy], ["diffDistance", e]), this.ReportMoveDataDragDistance(e, !1)))
     }
     GetIsMoving() {
         return !this.LastLocation.Equals(this.ActorComp.ActorLocationProxy) || !this.LastRotation.Equals(this.ActorComp.ActorRotationProxy)
@@ -146,11 +146,11 @@ let BaseMovementSyncComponent = BaseMovementSyncComponent_1 = class BaseMovement
         if (ModelManager_1.ModelManager.GameModeModel.IsMulti && this.ActorComp && this.ActorComp.IsAutonomousProxy)
             for (const e of t.WRs)
                 for (const i of e.iVn) {
-                    if (1 !== this.oXp && 1 === i.qWn) {
-                        e.QQp = !0, this.oXp = 1;
+                    if (1 !== this.oa0 && 1 === i.qWn) {
+                        e.fs0 = !0, this.oa0 = 1;
                         break
                     }
-                    this.oXp = i.qWn
+                    this.oa0 = i.qWn
                 }
     }
     CollectSampleAndSend(t = !1) {

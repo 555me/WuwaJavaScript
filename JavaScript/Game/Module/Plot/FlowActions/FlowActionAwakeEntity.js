@@ -10,16 +10,16 @@ const Log_1 = require("../../../../Core/Common/Log"),
     FlowActionServerAction_1 = require("./FlowActionServerAction");
 class FlowActionAwakeEntity extends FlowActionServerAction_1.FlowActionServerAction {
     constructor() {
-        super(...arguments), this.Task = void 0, this.eJp = void 0, this.W$i = t => {
-            if (this.Task = void 0, t || ControllerHolder_1.ControllerHolder.FlowController.LogError("加载实体失败"), this.eJp) {
+        super(...arguments), this.Task = void 0, this.Bu0 = void 0, this.W$i = t => {
+            if (this.Task = void 0, t || ControllerHolder_1.ControllerHolder.FlowController.LogError("加载实体失败"), this.Bu0) {
                 var o = new Array;
-                for (const e of this.eJp) {
+                for (const e of this.Bu0) {
                     var i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
                     i ? ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(i.Entity, !0, "FlowActionAwakeEntity.OnEntityReady") : o.push(e)
                 }
                 0 < o.length && ControllerHolder_1.ControllerHolder.FlowController.LogError("AwakeEntity失败的实体列表", ["pbDataIds", o])
             }
-            this.eJp = void 0, this.RecordAction(), this.FinishExecute(!0)
+            this.Bu0 = void 0, this.RecordAction(), this.FinishExecute(!0)
         }
     }
     OnExecute() {
@@ -38,14 +38,14 @@ class FlowActionAwakeEntity extends FlowActionServerAction_1.FlowActionServerAct
     Frd(t) {
         if (t) {
             for (const o of t) ControllerHolder_1.ControllerHolder.CreatureController.RecoverDensityEntity(o, "Plot");
-            this.eJp = t, this.Task = WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("FlowActionAwakeEntity.OnExecute", t, this.W$i, FlowActionUtils_1.WAIT_ENTITY_TIME, !1)
+            this.Bu0 = t, this.Task = WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("FlowActionAwakeEntity.OnExecute", t, this.W$i, FlowActionUtils_1.WAIT_ENTITY_TIME, !1)
         }
     }
     OnBackgroundExecute() {
         this.OnExecute()
     }
     OnInterruptExecute() {
-        this.Task?.Cancel(), this.Task = void 0, this.eJp = void 0, this.FinishExecute(!0)
+        this.Task?.Cancel(), this.Task = void 0, this.Bu0 = void 0, this.FinishExecute(!0)
     }
     OnRollback(t, o) {
         for (const e of t.ActionInfo.Params.EntityIds) {

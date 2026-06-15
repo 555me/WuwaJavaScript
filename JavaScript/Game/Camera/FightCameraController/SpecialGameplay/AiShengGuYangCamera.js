@@ -22,7 +22,7 @@ class AiShengGuYangCamera {
     get Hh() {
         return this.Ic?.IsValid() ? this.Ic.CameraComponent : void 0
     }
-    OnInit(t) {
+    OnInit(t, i) {
         this.Ic = t, this.Eme()
     }
     Update(t) {
@@ -57,7 +57,7 @@ class AiShengGuYangCamera {
             Mode: 5,
             CustomMode: 0,
             Context: "[AiShengGuYangCamera.OnInitInternal]"
-        }), this.Gce = i.Entity?.GetComponent(50), this.Gce?.Valid && (this.Gce.CanMoveFromInput = !1), this.Lie = i.Entity?.GetComponent(220), this.Lie?.Valid) && (this.Nce = i.Entity?.GetComponent(69), this.Nce?.Valid) && (this.Mme.Set(Vector_1.Vector.ZeroVectorProxy, Quat_1.Quat.Create(), Vector_1.Vector.OneVectorProxy), this.Fce?.IsValid() || (this.Fce = ActorSystem_1.ActorSystem.Get(UE.CommonEffectMoveSpline2_C.StaticClass(), this.Mme.ToUeTransform(), void 0), this.Vce = this.Fce.KuroMoveSpline), this.Oce?.IsValid() || (this.Oce = ActorSystem_1.ActorSystem.Get(TsGameSplineActor_1.default.StaticClass(), this.Mme.ToUeTransform(), void 0)), !this.kce?.IsValid()) && this.Oce.IsValid() && (this.kce = GameSplineUtils_1.GameSplineUtils.InitGameSplineBySplineEntity(MOVE_SPLINE_PB_DATA_ID, this.Oce))
+        }), this.Gce = i.Entity?.GetComponent(50), this.Gce?.Valid && (this.Gce.CanMoveFromInput = !1), this.Lie = i.Entity?.GetComponent(221), this.Lie?.Valid) && (this.Nce = i.Entity?.GetComponent(69), this.Nce?.Valid) && (this.Mme.Set(Vector_1.Vector.ZeroVectorProxy, Quat_1.Quat.Create(), Vector_1.Vector.OneVectorProxy), this.Fce?.IsValid() || (this.Fce = ActorSystem_1.ActorSystem.Get(UE.CommonEffectMoveSpline2_C.StaticClass(), this.Mme.ToUeTransform(), void 0), this.Vce = this.Fce.KuroMoveSpline), this.Oce?.IsValid() || (this.Oce = ActorSystem_1.ActorSystem.Get(TsGameSplineActor_1.default.StaticClass(), this.Mme.ToUeTransform(), void 0)), !this.kce?.IsValid()) && this.Oce.IsValid() && (this.kce = GameSplineUtils_1.GameSplineUtils.InitGameSplineBySplineEntity(MOVE_SPLINE_PB_DATA_ID, this.Oce))
     }
     Sme(t, i, s) {
         var s = UE.KismetMathLibrary.D_FindLookAtRotation(t.ToUeVector(), s.ToUeVector()),

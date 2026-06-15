@@ -37,7 +37,7 @@ let CustomAudioControlComponent = CustomAudioControlComponent_1 = class CustomAu
                 this.Q1n(!0);
                 break;
             case IComponent_1.EAudioRangeType.SceneActorRefComp:
-                if (this.Hi_ = this.Entity.GetComponent(176), !this.Hi_) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 39, "SceneItemReferenceComponent不存在", ["ConfigId", this.EIe?.GetPbDataId()]), !1;
+                if (this.Hi_ = this.Entity.GetComponent(177), !this.Hi_) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 39, "SceneItemReferenceComponent不存在", ["ConfigId", this.EIe?.GetPbDataId()]), !1;
                 this.Hi_.AddOnPlayerOverlapCallback(this.Q1n)
         }
         return !0
@@ -74,5 +74,5 @@ let CustomAudioControlComponent = CustomAudioControlComponent_1 = class CustomAu
         this.Wi_ && this.Qi_(!0)
     }
 };
-CustomAudioControlComponent = CustomAudioControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(145)], CustomAudioControlComponent), exports.CustomAudioControlComponent = CustomAudioControlComponent;
+CustomAudioControlComponent = CustomAudioControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(146)], CustomAudioControlComponent), exports.CustomAudioControlComponent = CustomAudioControlComponent;
 //# sourceMappingURL=CustomAudioControlComponent.js.map

@@ -41,7 +41,7 @@ let UiFormationRoleLoadComponent = class UiFormationRoleLoadComponent extends Ui
         return (this.pBr.RoleSkinId <= 0 ? ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.pBr.RoleConfigId) : ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(this.pBr.RoleSkinId).GetRoleSkinConfig()).UiScenePerformanceABP
     }
     GetStandAnimPath() {
-        var e = ConfigManager_1.ConfigManager.MotionConfig.GetPerformanceMotionConfigByPosition(this.pBr.RoleConfigId, this.VQC.Position);
+        var e = ConfigManager_1.ConfigManager.MotionConfig.GetPerformanceMotionConfigByPosition(this.pBr.RoleSkinId, this.VQC.Position);
         return e ? e.AniMontage : ""
     }
     LoadModel(l, e, h = 0) {

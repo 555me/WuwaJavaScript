@@ -22,6 +22,7 @@ class MultiMotorSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
             var i;
             ModelManager_1.ModelManager.GameModeModel.IsMulti && !ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MultiMotorOnlineDisable") : this.ActivityBaseData.GetPreGuideQuestFinishState() ? UiManager_1.UiManager.OpenView("MultiMotorChoseLevelView") : (i = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", i))
         }, this.R2e = () => {
+            ModelManager_1.ModelManager.MowingTowerModel.CurrentSelectActivityId = this.ActivityBaseData.Id;
             var i = this.ActivityBaseData,
                 t = i.GetLevelDataList();
             0 < t.length && (i = {
@@ -61,7 +62,7 @@ class MultiMotorSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     }
     OnStart() {}
     OnRefreshView() {
-        this.ActivityBaseData.LocalConfig && (this.Pqe(), this.mGe(), this.jqe(), this.VNe(), this._Oe(), this.ZPa(), this.iYp(), this.Cxl(), this.ws0())
+        this.ActivityBaseData.LocalConfig && (this.Pqe(), this.mGe(), this.jqe(), this.VNe(), this._Oe(), this.ZPa(), this.Bl0(), this.Cxl(), this.BO0())
     }
     Cxl() {
         var i = this.PwC();
@@ -72,7 +73,7 @@ class MultiMotorSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
             t = this.ActivityBaseData.CanPreOpen();
         return !i && t
     }
-    iYp() {
+    Bl0() {
         var i = this.ActivityBaseData;
         this.GetText(5)?.SetText(i.FinishedLevelCount.toString()), this.GetText(6)?.SetText("/" + i.TotalLevelCount.toString())
     }
@@ -80,7 +81,7 @@ class MultiMotorSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         var i = this.ActivityBaseData;
         this.GetItem(7)?.SetUIActive(i?.HasAnyRewardRedDot ?? !1)
     }
-    ws0() {
+    BO0() {
         var i = this.ActivityBaseData?.TaskDataMap;
         let t = 0,
             e = 0;

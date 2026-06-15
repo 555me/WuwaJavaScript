@@ -10,7 +10,7 @@ const UE = require("ue"),
 exports.TETRISGAME_HELP_ID = 581;
 class CaptionItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Sfp = () => {
+        super(...arguments), this.epp = () => {
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(exports.TETRISGAME_HELP_ID)
         }, this.dV1 = () => {
             ControllerHolder_1.ControllerHolder.SlidingBlocksController.SendGameEnd(6)
@@ -23,7 +23,7 @@ class CaptionItem extends UiPanelBase_1.UiPanelBase {
             [2, UE.UIButtonComponent],
             [3, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
-            [2, this.Sfp],
+            [2, this.epp],
             [3, this.dV1]
         ]
     }

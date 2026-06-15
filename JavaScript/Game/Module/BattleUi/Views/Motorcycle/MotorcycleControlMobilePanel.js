@@ -26,7 +26,7 @@ class MotorcycleControlMobilePanel extends MotorcycleControlPanelBase_1.Motorcyc
         ]
     }
     async OnBeforeStartAsync() {
-        this.InitChildType(45), await Promise.all([this.Xef(), this.XJe()])
+        this.InitChildType(46), await Promise.all([this.Xef(), this.XJe()])
     }
     async Xef() {
         this.aza = new MotorcycleSkillButtonMobilePanel_1.MotorcycleSkillButtonMobilePanel, await this.aza.CreateByActorAsync(this.GetItem(0).GetOwner())

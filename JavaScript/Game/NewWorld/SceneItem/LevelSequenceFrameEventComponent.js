@@ -67,5 +67,5 @@ let LevelSequenceFrameEventComponent = LevelSequenceFrameEventComponent_1 = clas
         t.ORs = ModelManager_1.ModelManager.CreatureModel.GetWorldOwner(), t.F4n = this.Wpo, t.Z4n = e, Net_1.Net.Call(24624, t, e => {})
     }
 };
-LevelSequenceFrameEventComponent = LevelSequenceFrameEventComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(177)], LevelSequenceFrameEventComponent), exports.LevelSequenceFrameEventComponent = LevelSequenceFrameEventComponent;
+LevelSequenceFrameEventComponent = LevelSequenceFrameEventComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(178)], LevelSequenceFrameEventComponent), exports.LevelSequenceFrameEventComponent = LevelSequenceFrameEventComponent;
 //# sourceMappingURL=LevelSequenceFrameEventComponent.js.map

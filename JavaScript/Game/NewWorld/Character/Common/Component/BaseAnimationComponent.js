@@ -39,7 +39,7 @@ const puerts_1 = require("puerts"),
     yAngleLimits = [-18 * MathUtils_1.MathUtils.DegToRad, 31 * MathUtils_1.MathUtils.DegToRad];
 let BaseAnimationComponent = class BaseAnimationComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Actor = void 0, this.Mesh = void 0, this.ActorComp = void 0, this.SightTargetItemId = 0, this.SightTargetPoint = void 0, this.SightTargetActor = void 0, this.HeadBaseYaw = 0, this.HeadBaseYawBuffer = 0, this.EnableSightDirectInternal = !1, this.IgnoreMontageBlinkCurve = !1, this.DisableBlink = !1, this.DisableHumanIk = !1, this.R2r = [...xAngleLimits], this.U2r = [...yAngleLimits], this.bQp = [...xAngleLimits], this.PQp = [...yAngleLimits], this.NoLimitForXAngle = !1, this.SightDirect = Vector_1.Vector.Create(), this.LookAtBlendSpaceVector2D = Vector2D_1.Vector2D.Create(), this.EnableBlendSpaceLookAtInner = !1, this.SightDirect2 = Vector_1.Vector.Create(), this.SightDirectIsEqual = !0, this.MainAnimInstanceInternal = void 0, this.SpecialAnimInstanceInternal = void 0, this.IsPlayer = !1, this.ForceDisableAnimOptimizationSet = new Set, this.DefaultVisibilityBasedAnimTickOption = 3, this.MontageManager = new MontageManager_1.MontageManager, this.NoUpdateMeshes = void 0, this.CurMontageTimerHandle = void 0
+        super(...arguments), this.Actor = void 0, this.Mesh = void 0, this.ActorComp = void 0, this.SightTargetItemId = 0, this.SightTargetPoint = void 0, this.SightTargetActor = void 0, this.HeadBaseYaw = 0, this.HeadBaseYawBuffer = 0, this.EnableSightDirectInternal = !1, this.IgnoreMontageBlinkCurve = !1, this.DisableBlink = !1, this.DisableHumanIk = !1, this.R2r = [...xAngleLimits], this.U2r = [...yAngleLimits], this.Ja0 = [...xAngleLimits], this.Za0 = [...yAngleLimits], this.NoLimitForXAngle = !1, this.SightDirect = Vector_1.Vector.Create(), this.LookAtBlendSpaceVector2D = Vector2D_1.Vector2D.Create(), this.EnableBlendSpaceLookAtInner = !1, this.SightDirect2 = Vector_1.Vector.Create(), this.SightDirectIsEqual = !0, this.MainAnimInstanceInternal = void 0, this.SpecialAnimInstanceInternal = void 0, this.IsPlayer = !1, this.ForceDisableAnimOptimizationSet = new Set, this.DefaultVisibilityBasedAnimTickOption = 3, this.MontageManager = new MontageManager_1.MontageManager, this.NoUpdateMeshes = void 0, this.CurMontageTimerHandle = void 0
     }
     static get Dependencies() {
         return [2, 0]
@@ -60,7 +60,7 @@ let BaseAnimationComponent = class BaseAnimationComponent extends EntityComponen
         return this.SpecialAnimInstanceInternal
     }
     OnInit() {
-        return this.R2r = [...xAngleLimits], this.U2r = [...yAngleLimits], this.bQp = [...xAngleLimits], this.PQp = [...yAngleLimits], this.MontageManager.Init(this), !0
+        return this.R2r = [...xAngleLimits], this.U2r = [...yAngleLimits], this.Ja0 = [...xAngleLimits], this.Za0 = [...yAngleLimits], this.MontageManager.Init(this), !0
     }
     OnClear() {
         return this.MontageManager.Clear(), this.NoUpdateMeshes?.clear(), !0
@@ -72,10 +72,10 @@ let BaseAnimationComponent = class BaseAnimationComponent extends EntityComponen
         EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.AnimCompActiveStateChange, !1)
     }
     SetSightLimit(t, i, e = !1) {
-        this.R2r = [t[0] * MathUtils_1.MathUtils.DegToRad, t[1] * MathUtils_1.MathUtils.DegToRad], this.U2r = [i[0] * MathUtils_1.MathUtils.DegToRad, i[1] * MathUtils_1.MathUtils.DegToRad], e && (this.bQp[0] = this.R2r[0], this.bQp[1] = this.R2r[1], this.PQp[0] = this.U2r[0], this.PQp[1] = this.U2r[1]), this.NoLimitForXAngle = this.R2r[0] <= -Math.PI && this.R2r[1] >= Math.PI
+        this.R2r = [t[0] * MathUtils_1.MathUtils.DegToRad, t[1] * MathUtils_1.MathUtils.DegToRad], this.U2r = [i[0] * MathUtils_1.MathUtils.DegToRad, i[1] * MathUtils_1.MathUtils.DegToRad], e && (this.Ja0[0] = this.R2r[0], this.Ja0[1] = this.R2r[1], this.Za0[0] = this.U2r[0], this.Za0[1] = this.U2r[1]), this.NoLimitForXAngle = this.R2r[0] <= -Math.PI && this.R2r[1] >= Math.PI
     }
     ResetSightLimit() {
-        this.R2r[0] = this.bQp[0], this.R2r[1] = this.bQp[1], this.U2r[0] = this.PQp[0], this.U2r[1] = this.PQp[1]
+        this.R2r[0] = this.Ja0[0], this.R2r[1] = this.Ja0[1], this.U2r[0] = this.Za0[0], this.U2r[1] = this.Za0[1]
     }
     SetHeadBaseYaw(t) {
         this.HeadBaseYaw = MathUtils_1.MathUtils.WrapAngle(t)
@@ -194,7 +194,7 @@ let BaseAnimationComponent = class BaseAnimationComponent extends EntityComponen
     }
     RefreshAnimOptimization() {
         if (this.Actor) {
-            var t = this.Entity.GetComponent(188)?.IsInFighting ?? !1,
+            var t = this.Entity.GetComponent(189)?.IsInFighting ?? !1,
                 i = 0 < this.ForceDisableAnimOptimizationSet.size,
                 e = i || t,
                 s = this.Actor.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass()),

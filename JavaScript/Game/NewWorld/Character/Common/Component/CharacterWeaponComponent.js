@@ -73,9 +73,9 @@ let CharacterWeaponComponent = class CharacterWeaponComponent extends EntityComp
             for (const t of this.QKr.CharacterWeapons) t.UpdateHideEffectStateInSelfCentered()
         }, this.I3r = (t, i) => {
             var e, s;
-            t?.Valid ? (e = t.GetComponent(88), this.vQr(), this.CheckAndHangWeapons(!1), (i ? (this.MQr(0), this) : (this.MQr(0), t = (i = t.GetComponent(220)).HasTag(this.oQr), s = this.Lie.HasTag(this.oQr), this.SyncParagliding(e, t || s), t && !s && (i.RemoveTag(this.oQr), this.Lie.AddTag(this.oQr)), e)).OpenParagliding(!1), this.SoarWing && e.SoarWing && (this.$gl(), this.SoarWing.GetAnimInstance()?.SyncAnimStates(e.SoarWing.GetAnimInstance()))) : this.OpenParagliding(!1)
+            t?.Valid ? (e = t.GetComponent(88), this.vQr(), this.CheckAndHangWeapons(!1), (i ? (this.MQr(0), this) : (this.MQr(0), t = (i = t.GetComponent(221)).HasTag(this.oQr), s = this.Lie.HasTag(this.oQr), this.SyncParagliding(e, t || s), t && !s && (i.RemoveTag(this.oQr), this.Lie.AddTag(this.oQr)), e)).OpenParagliding(!1), this.SoarWing && e.SoarWing && (this.$gl(), this.SoarWing.GetAnimInstance()?.SyncAnimStates(e.SoarWing.GetAnimInstance()))) : this.OpenParagliding(!1)
         }, this.EQr = (t, i) => {
-            !i || this.ParaglidingIsOpen || this.Entity.GetComponent(188).MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Glide || this.OpenParagliding(!0)
+            !i || this.ParaglidingIsOpen || this.Entity.GetComponent(189).MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.Glide || this.OpenParagliding(!0)
         }, this.SQr = (t, i) => {
             !i && this.ParaglidingIsOpen && (i = EffectSystem_1.EffectSystem.SpawnEffect(this.ActorComp.Actor, this.ActorComp.Actor.Mesh.D_GetSocketTransform(CharacterNameDefines_1.CharacterNameDefines.GLIDEING_SOCKETNAME, 1), "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_Huaxiang_End.DA_Fx_Group_Huaxiang_End", "[CharacterWeaponComponent.OnGlidingChanged]", new EffectContext_1.EffectContext(this.Entity.Id)), EffectSystem_1.EffectSystem.IsValid(i) && (i = EffectSystem_1.EffectSystem.GetEffectActor(i)) && i.IsValid() && i.K2_AttachToComponent(this.Paragliding, FNameUtil_1.FNameUtil.EMPTY, 0, 0, 0, !1), this.OpenParagliding(!1), this.Lie.RemoveTag(this.oQr))
         }, this.yQr = (t, i) => {
@@ -136,7 +136,7 @@ let CharacterWeaponComponent = class CharacterWeaponComponent extends EntityComp
         }), ConcomitantWeaponHelper_1.ConcomitantWeaponHelper.SyncWeaponToConcomitants(this.Entity), !0
     }
     OnStart() {
-        if (this.ActorComp = this.Entity.CheckGetComponent(3), this.oRe = this.Entity.GetComponent(190), this.Lie = this.Entity.GetComponent(220), this.y5r = this.Entity.GetComponent(56), this.I5r = this.Entity.GetComponent(188), this.Xjt = this.ActorComp.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player, this.zKr = this.Xjt || 4 === this.ActorComp.CreatureData.GetBaseInfo()?.Category.MonsterMatchType || !!ConcomitantWeaponHelper_1.ConcomitantWeaponHelper.GetConcomitantWeaponSubMeshNames(this.Entity), this.iQr = 0, this.AiItemMarkId = 0, !this.ActorComp) return !1;
+        if (this.ActorComp = this.Entity.CheckGetComponent(3), this.oRe = this.Entity.GetComponent(191), this.Lie = this.Entity.GetComponent(221), this.y5r = this.Entity.GetComponent(56), this.I5r = this.Entity.GetComponent(189), this.Xjt = this.ActorComp.CreatureData.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player, this.zKr = this.Xjt || 4 === this.ActorComp.CreatureData.GetBaseInfo()?.Category.MonsterMatchType || !!ConcomitantWeaponHelper_1.ConcomitantWeaponHelper.GetConcomitantWeaponSubMeshNames(this.Entity), this.iQr = 0, this.AiItemMarkId = 0, !this.ActorComp) return !1;
         this.Sba(), this.PQr(), this.xQr();
         var t = this.ActorComp.CreatureData.GetParaglidingSkinId(),
             t = (0 < t ? (t = ConfigManager_1.ConfigManager.SkinConfig.GetFlySkinConfig(t), this.wQr(t.ModelId)) : (t = ConfigManager_1.ConfigManager.SkinConfig.GetDefaultFlySkinModelId(1), this.wQr(t)), this.ActorComp.CreatureData.GetSoarWingSkinId());

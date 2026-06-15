@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.RegionalTerminalActivityData = void 0;
 const LogReportDefine_1 = require("../../../LogReport/LogReportDefine"),
     LevelGeneralCommons_1 = require("../../../../LevelGamePlay/LevelGeneralCommons"),
+    ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     RegionalTerminalGameplayData_1 = require("./RegionalTerminalGameplayData");
@@ -19,10 +20,11 @@ class RegionalTerminalActivityData extends RegionalTerminalGameplayData_1.Region
                 if (r) ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(this.b4c.Id), e?.(!0), t.i_type = 3, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t);
                 else if (ModelManager_1.ModelManager.SubPackageDownLoadModel.CheckActivityTeleportHaveSubPackage(this.b4c.Id)) ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityContentView(this.b4c), e?.(!0), this.b4c.GetPreGuideQuestFinishState() ? t.i_type = 4 : t.i_type = 2, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t);
                 else {
-                    r = this.b4c.LocalConfig.AreaList;
+                    r = this.b4c.LocalConfig.DownLoadSubPackageList;
                     for (const o of r)
-                        if (ControllerHolder_1.ControllerHolder.ResourceManagerController.IsNeedReOpenMap(o)) return void ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenBlockNeedReLoginConfirm();
-                    ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenSubPackageDownLoadConfirm(this.b4c.LocalConfig.AreaTips, r)
+                        for (const i of ConfigManager_1.ConfigManager.SubPackageConfig.GetDownLoadSubPackageById(o)?.Area ?? [])
+                            if (ControllerHolder_1.ControllerHolder.ResourceManagerController.IsNeedReOpenMap(i)) return void ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenBlockNeedReLoginConfirm();
+                    ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenSubPackageDownLoadConfirmBySubPackageIds(this.b4c.LocalConfig.AreaTips, r)
                 }
             } else e?.(!1);
         else e?.(!1)
@@ -44,6 +46,10 @@ class RegionalTerminalActivityData extends RegionalTerminalGameplayData_1.Region
     }
     GetLockState() {
         return !this.GetShowState() || !this.b4c?.IsUnLock()
+    }
+    GetRewardPreviewList() {
+        var e = super.GetRewardPreviewList();
+        return void 0 !== e && 0 < e.length || (e = this.b4c?.GetPreviewReward()) && 0 < e.length ? e : void 0
     }
     GetViewParams() {
         var e = this.GetLockState(),

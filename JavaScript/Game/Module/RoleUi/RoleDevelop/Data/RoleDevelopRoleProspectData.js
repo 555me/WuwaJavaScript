@@ -8,26 +8,26 @@ class RoleDevelopRoleProspectData extends RoleDevelopRoleBaseData_1.RoleDevelopR
     GetRoleType() {
         return 1
     }
-    hGp() {
+    tVp() {
         return ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(this.Id)
     }
     GetName() {
-        return this.hGp().RoleName
+        return this.tVp().RoleName
     }
     GetElementId() {
-        return this.hGp().ElementId
+        return this.tVp().ElementId
     }
     GetRoleIllustrationPath() {
-        return this.hGp().FormationRoleCard
+        return this.tVp().FormationRoleCard
     }
     GetRoleIconPath() {
-        return this.hGp().RoleHeadIcon
+        return this.tVp().RoleHeadIcon
     }
     GetRoleSmallIconPath() {
-        return this.hGp().RoleHeadIconSmall
+        return this.tVp().RoleHeadIconSmall
     }
     GetRoleCircleIconPath() {
-        return this.hGp().RoleHeadIconSmall
+        return this.tVp().RoleHeadIconSmall
     }
     GetKeyProperty() {
         return 0
@@ -48,13 +48,13 @@ class RoleDevelopRoleProspectData extends RoleDevelopRoleBaseData_1.RoleDevelopR
         return !0
     }
     GetRoleTargetLevel() {
-        return this.hGp().RoleGoalLevel
+        return this.tVp().RoleGoalLevel
     }
     GetRoleTargetBreachLevel() {
         return 0
     }
     GetWeaponType() {
-        return this.hGp().WeaponType
+        return this.tVp().WeaponType
     }
     GetWeaponInstance() {}
     GetWeaponName() {
@@ -70,7 +70,7 @@ class RoleDevelopRoleProspectData extends RoleDevelopRoleBaseData_1.RoleDevelopR
         return 0
     }
     GetWeaponTargetLevel() {
-        return this.hGp().WeaponGoalLevel
+        return this.tVp().WeaponGoalLevel
     }
     GetWeaponTargetBreachLevel() {
         return 0

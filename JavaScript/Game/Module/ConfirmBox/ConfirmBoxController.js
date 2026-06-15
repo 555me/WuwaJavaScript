@@ -63,6 +63,7 @@ class ConfirmBoxController extends UiControllerBase_1.UiControllerBase {
     [2, "ConfirmBoxMiddleWithoutItemView"],
     [3, "RacingBetsConfirmBoxView"],
     [4, "FloroRanchConfirmBoxView"],
-    [5, "CyberpunkConfirmBoxView"]
+    [5, "CyberpunkConfirmBoxView"],
+    [6, "KurotatoPopupSaveView"]
 ]);
 //# sourceMappingURL=ConfirmBoxController.js.map

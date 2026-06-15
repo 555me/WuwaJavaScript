@@ -13,7 +13,18 @@ const Vector_1 = require("../../../../../Core/Utils/Math/Vector"),
     ServerMarkItemView_1 = require("./ServerMarkItemView");
 class TaskMarkItemView extends ServerMarkItemView_1.ServerMarkItemView {
     constructor() {
-        super(...arguments), this.QuestStepId = 0, this.NRi = !1, this.ORi = !1, this.ige = !1
+        super(...arguments), this.QuestStepId = 0, this.NRi = !1, this.ORi = !1, this.ige = !1, this.Zbn = e => {
+            this.Holder?.UpdateMultiMapFloorSelectedState()
+        }
+    }
+    RegisterEvents() {
+        2 === this.Holder?.MapType && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSubMapChangedFromUpdate, this.Zbn)
+    }
+    UnRegisterEvents() {
+        2 === this.Holder?.MapType && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSubMapChangedFromUpdate, this.Zbn)
+    }
+    UpdateIcon() {
+        this.MarkItemChildIconHandle.Update(), this.MarkItemChildIconHandle.ApplyModified()
     }
     OnViewRefresh() {
         this.GetSprite(1).SetUIActive(!0), this.MarkItemRangeHandle.SetVisible(!1), this.bl()
@@ -35,24 +46,24 @@ class TaskMarkItemView extends ServerMarkItemView_1.ServerMarkItemView {
     IsRangeImageActive() {
         return this.Holder.MarkItemEntity.ViewLifeCircle.IsChildViewVisible(2)
     }
-    HRi(r, e = !1) {
+    HRi(s, e = !1) {
         if (this.NRi)
             if (this.Holder.IsCanShowView) {
-                var s, a = this.Holder,
+                var r, a = this.Holder,
                     n = a.RangeMarkShowDis,
                     h = n + 2;
                 let e = 0,
                     t = !1,
                     i = !0;
-                t = 0 !== a.RangeMarkShowDisUp || 0 !== a.RangeMarkShowDisDown ? (s = (r.Z - this.Holder.WorldPosition.Z) * MapDefine_1.FLOAT_0_01, e = Vector_1.Vector.Dist2D(r, this.Holder.WorldPosition) * MapDefine_1.FLOAT_0_01, i = s < a.RangeMarkShowDisUp && s > a.RangeMarkShowDisDown, e > n && s > a.RangeMarkShowDisUp && s < a.RangeMarkShowDisDown) : (e = Vector_1.Vector.Dist(r, this.Holder.WorldPosition) * MapDefine_1.FLOAT_0_01) > n, this.MarkItemTrackHandle.SetVisible(t && this.Holder.IsTracked), this.ige ? (this.HQl(!t), this.ige = !1) : this.HQl(e < h && i)
+                t = 0 !== a.RangeMarkShowDisUp || 0 !== a.RangeMarkShowDisDown ? (r = (s.Z - this.Holder.WorldPosition.Z) * MapDefine_1.FLOAT_0_01, e = Vector_1.Vector.Dist2D(s, this.Holder.WorldPosition) * MapDefine_1.FLOAT_0_01, i = r < a.RangeMarkShowDisUp && r > a.RangeMarkShowDisDown, e > n && r > a.RangeMarkShowDisUp && r < a.RangeMarkShowDisDown) : (e = Vector_1.Vector.Dist(s, this.Holder.WorldPosition) * MapDefine_1.FLOAT_0_01) > n, this.MarkItemTrackHandle.SetVisible(t && this.Holder.IsTracked), this.ige ? (this.HQl(!t), this.ige = !1) : this.HQl(e < h && i)
             } else this.HQl(!1);
         else this.MarkItemTrackHandle.SetVisible(this.Holder.IsTracked && !e)
     }
     HQl(e) {
         var t = this.Holder?.RawInstanceDungeonId;
         let i = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
-        var r = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(i);
-        0 < r.EntranceEntities.length && (i = r.EntranceEntities[0].DungeonId), 2 === this.Holder?.MapType ? (r = t !== i, this.jRi(e && !r)) : this.jRi(e)
+        var s = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(i);
+        0 < s.EntranceEntities.length && (i = s.EntranceEntities[0].DungeonId), 2 === this.Holder?.MapType ? (s = t !== i, this.jRi(e && !s)) : this.jRi(e)
     }
     jRi(e) {
         var t;

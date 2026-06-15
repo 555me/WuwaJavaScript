@@ -34,7 +34,7 @@ const UE = require("ue"),
     FAIL_OUTLINE_COLOR = "B33100FF";
 class ExploreRewardView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.$Tt = void 0, this.G0i = void 0, this.N0i = void 0, this.$0i = void 0, this.sOe = void 0, this.Y0i = void 0, this.J0i = void 0, this.z0i = void 0, this.TUl = void 0, this.dWs = void 0, this.Xzs = void 0, this.H5_ = void 0, this.Z0i = void 0, this.Iyn = void 0, this.hD_ = void 0, this.P_c = void 0, this.rv1 = void 0, this.Ilm = void 0, this.iZp = void 0, this.Het = [], this.efi = () => {
+        super(...arguments), this.$Tt = void 0, this.G0i = void 0, this.N0i = void 0, this.$0i = void 0, this.sOe = void 0, this.Y0i = void 0, this.J0i = void 0, this.z0i = void 0, this.TUl = void 0, this.dWs = void 0, this.Xzs = void 0, this.H5_ = void 0, this.Z0i = void 0, this.Iyn = void 0, this.hD_ = void 0, this.P_c = void 0, this.rv1 = void 0, this.Ilm = void 0, this.ig0 = void 0, this.Het = [], this.efi = () => {
             var t = this.N0i.ButtonInfoList;
             if (t && 0 < t?.length) {
                 let e = 0;
@@ -76,7 +76,7 @@ class ExploreRewardView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshRewardViewItemList, this.BYt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshRewardButton, this.efi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FriendApplyReceived, this.Yra), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FriendApplicationListUpdate, this.Yzs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FriendAdded, this.Yzs), this.UiViewSequence.RemoveSequenceFinishEvent("Success", this.Sp1), this.UiViewSequence.RemoveSequenceFinishEvent("Fail", this.Sp1)
     }
     async OnBeforeStartAsync() {
-        this.$Tt = this.OpenParam, this.G0i = this.$Tt.GetRewardInfo(), this.N0i = this.$Tt.GetExtendRewardInfo(), this.GetItem(5).SetUIActive(!1), this.G0i.IsBagFull && await this.$5_(), this.G0i.IsRecordVisible && this.N0i.ExploreRecordInfo && (this.H5_ && this.H5_.SetAdjustPanelVisible(!0), await this.tfi()), this.G0i.IsDescription && !StringUtils_1.StringUtils.IsEmpty(this.G0i.Description) && await this.ifi(), this.G0i.IsItemVisible && (this.N0i.ItemList && 0 < this.N0i.ItemList?.length ? await this.ofi() : void 0 === this.G0i.IsBagFull && await this.$5_()), this.G0i.IsShowOnlineChallengePlayer && await this.CWs(), this.G0i.IsExploreProgressVisible && this.N0i.ExploreBarDataList && await this.rfi(), this.N0i.TargetReached && 0 < this.N0i.TargetReached?.length && await this.nfi(), this.N0i.ScoreHalfArea && await this.LUl(), this.N0i.StateToggle && await this.sfi(), this.N0i.ScoreReached && await this.Tyn(), this.N0i.AccumulatedScoreData && await this.lD_(), this.N0i.ExploreFriendDataList && await this.Zzs(), this.N0i.BabelTowerSuccessData && await this.x_c(), this.N0i.DangoAbyssSuccessData && await this.ov1(), this.N0i.HonamiTowerSuccessData && await this.Tlm(), this.N0i.RoguelikeBossChallengeData && await this.rZp();
+        this.$Tt = this.OpenParam, this.G0i = this.$Tt.GetRewardInfo(), this.N0i = this.$Tt.GetExtendRewardInfo(), this.GetItem(5).SetUIActive(!1), this.G0i.IsBagFull && await this.$5_(), this.G0i.IsRecordVisible && this.N0i.ExploreRecordInfo && (this.H5_ && this.H5_.SetAdjustPanelVisible(!0), await this.tfi()), this.G0i.IsDescription && !StringUtils_1.StringUtils.IsEmpty(this.G0i.Description) && await this.ifi(), this.G0i.IsItemVisible && (this.N0i.ItemList && 0 < this.N0i.ItemList?.length ? await this.ofi() : void 0 === this.G0i.IsBagFull && await this.$5_()), this.G0i.IsShowOnlineChallengePlayer && await this.CWs(), this.G0i.IsExploreProgressVisible && this.N0i.ExploreBarDataList && await this.rfi(), this.N0i.TargetReached && 0 < this.N0i.TargetReached?.length && await this.nfi(), this.N0i.ScoreHalfArea && await this.LUl(), this.N0i.StateToggle && await this.sfi(), this.N0i.ScoreReached && await this.Tyn(), this.N0i.AccumulatedScoreData && await this.lD_(), this.N0i.ExploreFriendDataList && await this.Zzs(), this.N0i.BabelTowerSuccessData && await this.x_c(), this.N0i.DangoAbyssSuccessData && await this.ov1(), this.N0i.HonamiTowerSuccessData && await this.Tlm(), this.N0i.RoguelikeBossChallengeData && await this.rg0();
         var t = this.N0i.ButtonInfoList;
         if (t && 0 < t?.length) {
             let e = 0;
@@ -95,7 +95,7 @@ class ExploreRewardView extends UiViewBase_1.UiViewBase {
         this.$Tt.GetRewardInfo().IsSuccess ? this.UiViewSequence.PlaySequence("Success", !0) : this.UiViewSequence.PlaySequence("Fail", !0)
     }
     OnBeforeDestroy() {
-        this.G0i.OnCloseCallback?.(), this.$Tt = void 0, this.G0i = void 0, this.$0i?.Destroy(), this.$0i = void 0, this.sOe?.Destroy(), this.sOe = void 0, this.Y0i?.Destroy(), this.Y0i = void 0, this.z0i?.Destroy(), this.z0i = void 0, this.TUl?.Destroy(), this.TUl = void 0, this.Z0i?.Destroy(), this.Z0i = void 0, this.J0i?.Destroy(), this.J0i = void 0, this.iZp?.Destroy(), this.iZp = void 0, this.H5_?.Destroy(), this.H5_ = void 0;
+        this.G0i.OnCloseCallback?.(), this.$Tt = void 0, this.G0i = void 0, this.$0i?.Destroy(), this.$0i = void 0, this.sOe?.Destroy(), this.sOe = void 0, this.Y0i?.Destroy(), this.Y0i = void 0, this.z0i?.Destroy(), this.z0i = void 0, this.TUl?.Destroy(), this.TUl = void 0, this.Z0i?.Destroy(), this.Z0i = void 0, this.J0i?.Destroy(), this.J0i = void 0, this.ig0?.Destroy(), this.ig0 = void 0, this.H5_?.Destroy(), this.H5_ = void 0;
         for (const e of this.Het) e.Destroy();
         this.Het.length = 0, ModelManager_1.ModelManager.ItemRewardModel.ClearCurrentRewardData(), UiManager_1.UiManager.IsViewOpen("FriendApplyView") && UiManager_1.UiManager.CloseView("FriendApplyView")
     }
@@ -199,9 +199,9 @@ class ExploreRewardView extends UiViewBase_1.UiViewBase {
         var e, t = this.N0i.HonamiTowerSuccessData;
         t && (e = this.GetItem(20), this.Ilm = new RewardExploreHonamiTowerSuccessItem_1.RewardExploreHonamiTowerSuccessItem, await this.Ilm.CreateThenShowByResourceIdAsync("UiItem_HonamiStoryTowerResult", e), this.Ilm.Refresh(t))
     }
-    async rZp() {
+    async rg0() {
         var e, t = this.N0i.RoguelikeBossChallengeData;
-        t && (e = this.GetItem(20), this.iZp = new RewardExploreRoguelikeBossChallengeItem_1.RewardExploreRoguelikeBossChallengeItem, await this.iZp.CreateThenShowByResourceIdAsync("Uiitem_ResultRogueBattleData", e), this.iZp.Refresh(t))
+        t && (e = this.GetItem(20), this.ig0 = new RewardExploreRoguelikeBossChallengeItem_1.RewardExploreRoguelikeBossChallengeItem, await this.ig0.CreateThenShowByResourceIdAsync("Uiitem_ResultRogueBattleData", e), this.ig0.Refresh(t))
     }
     afi(e, t) {
         var i = this.GetItem(5),

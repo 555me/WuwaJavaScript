@@ -32,7 +32,7 @@ class BossPilingController extends ActivityControllerBase_1.ActivityControllerBa
             this.f4u(e.xkC), ModelManager_1.ModelManager.BossPilingModel.GetActivityData().UpdateDungeonBuff(e.xkC)
         }, this.e4C = e => {
             UiManager_1.UiManager.OpenView("BossPilingSettleView", e)
-        }, this.Gnp = e => {
+        }, this.Fnp = e => {
             ModelManager_1.ModelManager.BossPilingModel.GetActivityData().UpdateTaskData(e.nAu), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBossPilingReward)
         }
     }
@@ -57,7 +57,7 @@ class BossPilingController extends ActivityControllerBase_1.ActivityControllerBa
         if (e) return e
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(24820, this.z3C), Net_1.Net.Register(22534, this.J3C), Net_1.Net.Register(27072, this.Z3C), Net_1.Net.Register(23651, this.e4C), Net_1.Net.Register(25525, this.Gnp)
+        Net_1.Net.Register(24820, this.z3C), Net_1.Net.Register(22534, this.J3C), Net_1.Net.Register(27072, this.Z3C), Net_1.Net.Register(23651, this.e4C), Net_1.Net.Register(25525, this.Fnp)
     }
     OnUnRegisterNetEvent() {
         Net_1.Net.UnRegister(24820), Net_1.Net.UnRegister(22534), Net_1.Net.UnRegister(27072), Net_1.Net.UnRegister(23651), Net_1.Net.UnRegister(25525)

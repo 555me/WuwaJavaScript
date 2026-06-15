@@ -53,9 +53,9 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase {
     static OnUnRegisterNetEvent() {
         Net_1.Net.UnRegister(25852), Net_1.Net.UnRegister(22234)
     }
-    static pfp(o) {
+    static zCp(o) {
         var e, i = ModelManager_1.ModelManager.SlidingBlocksModel.GameData.Context;
-        i ? (e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeOwnerId(i.TreeIncId), e = Protocol_1.Aki.Protocol.Tgp.create({
+        i ? (e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeOwnerId(i.TreeIncId), e = Protocol_1.Aki.Protocol.Bfp.create({
             d9n: e ?? 0,
             C9n: MathUtils_1.MathUtils.BigIntToLong(i.TreeIncId),
             b5n: i.NodeId
@@ -70,19 +70,19 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase {
         if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 18, "StartGame失败，找不到原点位置实体配置"), !1;
         const t = ModelManager_1.ModelManager.SlidingBlocksModel;
         if (!await t.InitGameData(e, i, o)) return Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 18, "StartGame失败，初始化GameData失败"), !1;
-        SlidingBlocksController.aCp(o.TreeConfigId);
+        SlidingBlocksController.Wpp(o.TreeConfigId);
         e = t.GameData;
-        if (await SlidingBlocksController.iLC(), await SlidingBlocksController.rLC(), await SlidingBlocksController.E_p(e), e.CubeDestroyEffect = await SlidingBlocksController.PreloadCubeDestroyEffect(SlidingBlocksGlobal_1.SlidingBlocksGlobal.GetMinoDestroyEffectPath(e.PlayMode)), await SlidingBlocksController.aPp(e), "MainLine" !== e.PlayMode) {
+        if (await SlidingBlocksController.iLC(), await SlidingBlocksController.rLC(), await SlidingBlocksController.Pup(e), e.CubeDestroyEffect = await SlidingBlocksController.PreloadCubeDestroyEffect(SlidingBlocksGlobal_1.SlidingBlocksGlobal.GetMinoDestroyEffectPath(e.PlayMode)), await SlidingBlocksController.fxp(e), "MainLine" !== e.PlayMode) {
             const t = ModelManager_1.ModelManager.SlidingBlocksModel;
-            await UiManager_1.UiManager.OpenViewAsync("TetrisGameView"), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitCloseLoading(24), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "AfterLoading，倒计时开始", ["Mode", t.GameData.PlayMode]), await SlidingBlocksController.eIp(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "倒计时结束", ["Mode", t.GameData.PlayMode])
+            await UiManager_1.UiManager.OpenViewAsync("TetrisGameView"), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitCloseLoading(24), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "AfterLoading，倒计时开始", ["Mode", t.GameData.PlayMode]), await SlidingBlocksController.JTp(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "倒计时结束", ["Mode", t.GameData.PlayMode])
         } else await UiManager_1.UiManager.OpenViewAsync("TetrisGameView"), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitCloseLoading(24), await SlidingBlocksController.oLC(e);
         return t.EnterNextStage(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "StartGame", ["Mode", t.GameData.PlayMode]), !0
     }
-    static async eIp() {
+    static async JTp() {
         await UiManager_1.UiManager.OpenViewAsync("LevelGamePlayPrepareCountDown", {
             CountDownNum: 3,
             TidText: "TeddyBear_Start"
-        }), this.j2p = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.$2p), await this.j2p.Promise, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$2p)
+        }), this.x3p = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.B3p), await this.x3p.Promise, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.B3p)
     }
     static SendGameEnd(i) {
         var t = ModelManager_1.ModelManager.SlidingBlocksModel;
@@ -101,14 +101,14 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase {
                     o = !1;
                     break;
                 case 4:
-                    SlidingBlocksController.hPp(a), SlidingBlocksController.lPp(a)
+                    SlidingBlocksController.Cxp(a), SlidingBlocksController.pxp(a)
             }
             "Endless" === a.PlayMode && (e = !a.Targets?.length || (l = a.Targets[0].Score, a.Score >= l)), o ? (l = a.Context) ? (r = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeOwnerId(l.TreeIncId), (n = Protocol_1.Aki.Protocol.kIC.create()).d9n = r ?? 0, n.C9n = MathUtils_1.MathUtils.BigIntToLong(l.TreeIncId), n.b5n = l.NodeId, n.ulu = e, n.SMs = t.GameData.Score, Net_1.Net.Call(28682, n, e => {
                 e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && (e = ConfigManager_1.ConfigManager.ErrorCodeConfig.GetTextByErrorId(e.BEs), Log_1.Log.CheckError()) && Log_1.Log.Error("GeneralLogicTree", 18, e)
             })) : Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 18, "SendGameEnd:Context为空", ["reason", i]) : (a.ServerData.IsWin = !1, t.SwitchStage(4))
         }
     }
-    static async hPp(i) {
+    static async Cxp(i) {
         if (Global_1.Global.BaseCharacter) {
             i = SlidingBlocksGlobal_1.SlidingBlocksGlobal.GetDeadFailEffectPath(i.PlayMode);
             let e = new CustomPromise_1.CustomPromise;
@@ -123,9 +123,9 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase {
             }, o * TimeUtil_1.TimeUtil.InverseMillisecond), await e.Promise), EffectSystem_1.EffectSystem.StopEffectById(i, "SlidingBlocksController.PlayFailEffect", !0)
         }
     }
-    static async lPp(e) {
+    static async pxp(e) {
         var o;
-        Global_1.Global.BaseCharacter && (o = Global_1.Global.BaseCharacter.CharRenderingComponent, this._Pp = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.AddWithTarget(o, EventDefine_1.EEventName.OnRemoveMaterialController, this.var), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "开始溶解"), o.RemoveMaterialControllerDataWithEnding(e.CharacterOutlineEffectHandle), await this._Pp.Promise, EventSystem_1.EventSystem.RemoveWithTarget(o, EventDefine_1.EEventName.OnRemoveMaterialController, this.var), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "结束溶解"), Global_1.Global.BaseCharacter.SetActorHiddenInGame(!0))
+        Global_1.Global.BaseCharacter && (o = Global_1.Global.BaseCharacter.CharRenderingComponent, this.vxp = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.AddWithTarget(o, EventDefine_1.EEventName.OnRemoveMaterialController, this.var), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "开始溶解"), o.RemoveMaterialControllerDataWithEnding(e.CharacterOutlineEffectHandle), await this.vxp.Promise, EventSystem_1.EventSystem.RemoveWithTarget(o, EventDefine_1.EEventName.OnRemoveMaterialController, this.var), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "结束溶解"), Global_1.Global.BaseCharacter.SetActorHiddenInGame(!0))
     }
     static OnGameEnd(e) {
         "MainLine" === ModelManager_1.ModelManager.SlidingBlocksModel.GameData.PlayMode && ModelManager_1.ModelManager.SlidingBlocksModel.SwitchStage(4)
@@ -152,7 +152,7 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase {
     }
     static OnTick(e) {
         var o, i = ModelManager_1.ModelManager.SlidingBlocksModel;
-        i && (o = i.GameData, SlidingBlocksController.IJo(o), i.GameStage < 2 || (e = Time_1.Time.TimeDilation * e, 2 === i.GameStage && (SlidingBlocksController.sLC(e, o), SlidingBlocksController.aLC(o), SlidingBlocksController._LC(e, o), SlidingBlocksController.T_p(o), SlidingBlocksController.pLC(o)), SlidingBlocksController.hLC(e, o), SlidingBlocksController.lLC(e, o)))
+        i && (o = i.GameData, SlidingBlocksController.IJo(o), i.GameStage < 2 || (e = Time_1.Time.TimeDilation * e, 2 === i.GameStage && (SlidingBlocksController.sLC(e, o), SlidingBlocksController.aLC(o), SlidingBlocksController._LC(e, o), SlidingBlocksController.Uup(o), SlidingBlocksController.pLC(o)), SlidingBlocksController.hLC(e, o), SlidingBlocksController.lLC(e, o)))
     }
     static jJC(e, o) {
         o.SpeedUpTime += e * TimeUtil_1.TimeUtil.Millisecond;
@@ -178,7 +178,7 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase {
     }
     static uLC(e) {
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
-        return !(!e || !e.IsInit || !(e = e.Entity?.GetComponent(176)) || e.IsPlaying())
+        return !(!e || !e.IsInit || !(e = e.Entity?.GetComponent(177)) || e.IsPlaying())
     }
     static aLC(e) {
         var o, i;
@@ -190,7 +190,7 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase {
     static hLC(e, o) {
         for (var [, i] of o.TickMinos) i.OnTick(e)
     }
-    static T_p(i) {
+    static Uup(i) {
         if ("MainLine" !== i.PlayMode) {
             let o = !1;
             for (let e = .5; e < 2.5; e++) {
@@ -239,7 +239,7 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase {
     static aCe() {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SlidingBlockGameStageChanged, SlidingBlocksController.CLC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SlidingBlockSqueezePlayer, SlidingBlocksController.vLC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowTypeChange, this.lEa)
     }
-    static async ZEp(e) {
+    static async zTp(e) {
         let o = !0;
         switch (e.PlayMode) {
             case "MainLine":
@@ -247,20 +247,20 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase {
                 break;
             case "Normal":
             case "Endless":
-                o = await SlidingBlocksController.zTp(e)
+                o = await SlidingBlocksController.hbp(e)
         }
         o && SlidingBlocksController.GameplayFinishLogReport(e), TimerSystem_1.TimerSystem.Next(() => {
             ModelManager_1.ModelManager.SlidingBlocksModel.SwitchStage(o ? 5 : 2)
         })
     }
-    static uPp(e) {
+    static yxp(e) {
         for (const o of e.AllTetrominoList) o.Clear();
         e.AllTetrominoList.length = 0
     }
-    static async zTp(e) {
+    static async hbp(e) {
         var o = e.ServerData,
             i = 6 === e.GameEndReason;
-        if (i || (ControllerHolder_1.ControllerHolder.SlidingBlocksController.OpenAudio(o.IsWin ? e.AudioData.SuccessAudio : e.AudioData.FailAudio), l = o.IsWin ? 5 : 4, ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(l), this.W2p = GenericPromptDefine_1.genericPromptView[l], this.K2p = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnViewShow, this.Q2p), await this.K2p.Promise), o.IsWin) return await UiManager_1.UiManager.OpenViewAsync("TetrisSettlementView"), !0;
+        if (i || (ControllerHolder_1.ControllerHolder.SlidingBlocksController.OpenAudio(o.IsWin ? e.AudioData.SuccessAudio : e.AudioData.FailAudio), l = o.IsWin ? 5 : 4, ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(l), this.k3p = GenericPromptDefine_1.genericPromptView[l], this.q3p = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnViewShow, this.G3p), await this.q3p.Promise), o.IsWin) return await UiManager_1.UiManager.OpenViewAsync("TetrisSettlementView"), !0;
         const t = new CustomPromise_1.CustomPromise;
         var l = () => {
                 ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.RestartInstanceDungeon(), t.SetResult(!0), ControllerHolder_1.ControllerHolder.SlidingBlocksController.OpenAudio(e.AudioData.RestartAudio)
@@ -273,9 +273,9 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase {
         }), i.FunctionMap.set(1, o), i.FunctionMap.set(2, l), i.IsEscViewTriggerCallBack = !1, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)) : ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(485)).FunctionMap.set(0, o), i.FunctionMap.set(1, o), i.FunctionMap.set(2, l), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)), t.Promise
     }
     static async pLC(e) {
-        !e.WaitRemoveTetrominoList.length || e.IsProcessLineClear || (e.IsProcessLineClear = !0, await SlidingBlocksController.R_p(e), SlidingBlocksController.cPp(e), e.IsProcessLineClear = !1)
+        !e.WaitRemoveTetrominoList.length || e.IsProcessLineClear || (e.IsProcessLineClear = !0, await SlidingBlocksController.Dup(e), SlidingBlocksController.Sxp(e), e.IsProcessLineClear = !1)
     }
-    static cPp(e) {
+    static Sxp(e) {
         if (e.WaitRemoveTetrominoList.length) {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "开始清理待删除的Tetromino");
             for (const i of e.WaitRemoveTetrominoList) {
@@ -285,11 +285,11 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase {
             e.WaitRemoveTetrominoList.length = 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "待删除的Tetromino清理完成")
         }
     }
-    static async R_p(e) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "LineClear.开始消除检查"), this.bgp.length = 0;
+    static async Dup(e) {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "LineClear.开始消除检查"), this.Kfp.length = 0;
         var o, i, t, l = [];
-        for ([, o] of e.GridRows) o.CheckCanLineClear() && (l.push(o.TryExecuteLineClear(e)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "消除", ["y", o.RowIndex]), this.bgp.push(o.RowIndex));
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "LineClear.消除检查完毕"), this.bgp.length ? (await Promise.all(l), (t = (i = SlidingBlocksGlobal_1.SlidingBlocksGlobal.Setting.ScoreRule).Get(this.bgp.length)) ? e.Score += t : 4 <= this.bgp.length && (e.Score += i.Get(4) ?? 800), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "LineClear.消除后开始掉落"), await SlidingBlocksController.yLC(e, this.bgp), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "LineClear.消除后掉落完成")) : e.IsProcessLineClear = !1
+        for ([, o] of e.GridRows) o.CheckCanLineClear() && (l.push(o.TryExecuteLineClear(e)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "消除", ["y", o.RowIndex]), this.Kfp.push(o.RowIndex));
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "LineClear.消除检查完毕"), this.Kfp.length ? (await Promise.all(l), (t = (i = SlidingBlocksGlobal_1.SlidingBlocksGlobal.Setting.ScoreRule).Get(this.Kfp.length)) ? e.Score += t : 4 <= this.Kfp.length && (e.Score += i.Get(4) ?? 800), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "LineClear.消除后开始掉落"), await SlidingBlocksController.yLC(e, this.Kfp), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "LineClear.消除后掉落完成")) : e.IsProcessLineClear = !1
     }
     static async yLC(e, o) {
         var i, t = [];
@@ -326,7 +326,7 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase {
                 } await Promise.all(o)
         }
     }
-    static async E_p(e) {
+    static async Pup(e) {
         e = SlidingBlocksGlobal_1.SlidingBlocksGlobal.GetLineClearEffectPath(e.PlayMode);
         const o = new CustomPromise_1.CustomPromise;
         var i = "PreloadLineClearEffect",
@@ -343,7 +343,7 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase {
             }), i.Promise
         }
     }
-    static async aPp(e) {
+    static async fxp(e) {
         if (Global_1.Global.BaseCharacter) {
             var o = SlidingBlocksGlobal_1.SlidingBlocksGlobal.GetPlayerOutlineEffectPath(e.PlayMode);
             if (o && !StringUtils_1.StringUtils.IsBlank(o)) {
@@ -369,16 +369,16 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase {
         var o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.SequenceEntityPbDataId);
         if (!o) return Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 18, "PlaySequenceOnMainLineMode:找不到对应的Entity", ["pbDataId", e.SequenceEntityPbDataId]), !1;
         o.IsInit || (SlidingBlocksController.ELC = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.GUe), await SlidingBlocksController.ELC.Promise, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.GUe));
-        const i = o.Entity?.GetComponent(176);
+        const i = o.Entity?.GetComponent(177);
         if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 18, "PlaySequenceOnMainLineMode:找不到sceneItemReferenceComponent", ["pbDataId", e.SequenceEntityPbDataId]), !1;
         const t = new CustomPromise_1.CustomPromise;
         var l = TimerSystem_1.TimerSystem.Forever(() => {
             i.AllActorReady && t.SetResult()
         }, 1e3);
         await t.Promise, TimerSystem_1.TimerSystem.Remove(l);
-        const r = o.Entity?.GetComponent(220);
+        const r = o.Entity?.GetComponent(221);
         if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 18, "PlaySequenceOnMainLineMode:找不到sceneItemTagComponent", ["pbDataId", e.SequenceEntityPbDataId]), !1;
-        SlidingBlocksController.pfp();
+        SlidingBlocksController.zCp();
         const n = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.SequenceEntityInitState),
             a = new CustomPromise_1.CustomPromise;
         l = TimerSystem_1.TimerSystem.Forever(() => {
@@ -386,7 +386,7 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase {
         }, 100);
         return await a.Promise, TimerSystem_1.TimerSystem.Remove(l), !0
     }
-    static aCp(e) {
+    static Wpp(e) {
         var o = new LogReportDefine_1.TetrisGameTriggerLogEvent;
         o.i_config_id = e, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "玩法触发埋点上报", ["treeConfigId", e])
     }
@@ -429,14 +429,14 @@ class SlidingBlocksController extends ControllerBase_1.ControllerBase {
         }
     }
 }
-exports.SlidingBlocksController = SlidingBlocksController, (_a = SlidingBlocksController).cLC = Vector_1.Vector.Create(), SlidingBlocksController.ELC = void 0, SlidingBlocksController.bgp = [], SlidingBlocksController._Pp = void 0, SlidingBlocksController.W2p = void 0, SlidingBlocksController.K2p = void 0, SlidingBlocksController.j2p = void 0, SlidingBlocksController.NJC = e => {
+exports.SlidingBlocksController = SlidingBlocksController, (_a = SlidingBlocksController).cLC = Vector_1.Vector.Create(), SlidingBlocksController.ELC = void 0, SlidingBlocksController.Kfp = [], SlidingBlocksController.vxp = void 0, SlidingBlocksController.k3p = void 0, SlidingBlocksController.q3p = void 0, SlidingBlocksController.x3p = void 0, SlidingBlocksController.NJC = e => {
     ModelManager_1.ModelManager.SlidingBlocksModel.GameData.SetServerData(e)
 }, SlidingBlocksController.VJC = e => {
     ModelManager_1.ModelManager.SlidingBlocksModel.GameData.SetSettlementData(e), ModelManager_1.ModelManager.SlidingBlocksModel.SwitchStage(4)
-}, SlidingBlocksController.$2p = e => {
-    "LevelGamePlayPrepareCountDown" === e && _a.j2p?.SetResult()
+}, SlidingBlocksController.B3p = e => {
+    "LevelGamePlayPrepareCountDown" === e && _a.x3p?.SetResult()
 }, SlidingBlocksController.var = e => {
-    ModelManager_1.ModelManager.SlidingBlocksModel.GameData.CharacterOutlineEffectHandle === e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "溶解播完"), _a._Pp?.SetResult())
+    ModelManager_1.ModelManager.SlidingBlocksModel.GameData.CharacterOutlineEffectHandle === e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "溶解播完"), _a.vxp?.SetResult())
 }, SlidingBlocksController.lEa = (e, o) => {
     UiManager_1.UiManager.IsViewOpen("TetrisGameView") && UiManager_1.UiManager.CloseView("TetrisGameView", () => {
         UiManager_1.UiManager.OpenView("TetrisGameView", o)
@@ -449,20 +449,20 @@ exports.SlidingBlocksController = SlidingBlocksController, (_a = SlidingBlocksCo
         case 2:
             break;
         case 4:
-            SlidingBlocksController.ZEp(o);
+            SlidingBlocksController.zTp(o);
             break;
         case 5:
-            o.ServerData.IsWin && (_a.uPp(o), SlidingBlocksController.cPp(o));
+            o.ServerData.IsWin && (_a.yxp(o), SlidingBlocksController.Sxp(o));
             var i = Global_1.Global.BaseCharacter?.CharRenderingComponent;
             i && (i.RemoveMaterialControllerData(o.CharacterOutlineEffectHandle), o.CharacterOutlineEffectHandle = 0), Global_1.Global.BaseCharacter?.SetActorHiddenInGame(!1);
             break;
         case 6:
             i = Global_1.Global.BaseCharacter?.CharRenderingComponent;
-            i && EventSystem_1.EventSystem.HasWithTarget(i, EventDefine_1.EEventName.OnRemoveMaterialController, _a.var) && EventSystem_1.EventSystem.RemoveWithTarget(i, EventDefine_1.EEventName.OnRemoveMaterialController, _a.var), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnViewShow, _a.Q2p) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnViewShow, _a.Q2p), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CloseView, _a.$2p) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, _a.$2p), o.AreaLoop2EffectHandle && (EffectSystem_1.EffectSystem.StopEffectById(o.AreaLoop2EffectHandle, "SlidingBlocksController.GameEnd", !0), o.AreaLoop2EffectHandle = 0), _a.uPp(o), SlidingBlocksController.cPp(o), e.OnGameOver()
+            i && EventSystem_1.EventSystem.HasWithTarget(i, EventDefine_1.EEventName.OnRemoveMaterialController, _a.var) && EventSystem_1.EventSystem.RemoveWithTarget(i, EventDefine_1.EEventName.OnRemoveMaterialController, _a.var), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnViewShow, _a.G3p) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnViewShow, _a.G3p), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CloseView, _a.B3p) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, _a.B3p), o.AreaLoop2EffectHandle && (EffectSystem_1.EffectSystem.StopEffectById(o.AreaLoop2EffectHandle, "SlidingBlocksController.GameEnd", !0), o.AreaLoop2EffectHandle = 0), _a.yxp(o), SlidingBlocksController.Sxp(o), e.OnGameOver()
     }
     Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "OnGameStageChanged", ["stage", e.GameStage])
-}, SlidingBlocksController.Q2p = e => {
-    e === _a.W2p && _a.K2p?.SetResult()
+}, SlidingBlocksController.G3p = e => {
+    e === _a.k3p && _a.q3p?.SetResult()
 }, SlidingBlocksController.vLC = () => {
     SlidingBlocksController.SendGameEnd(4)
 }, SlidingBlocksController.MLC = (e, o, i) => {

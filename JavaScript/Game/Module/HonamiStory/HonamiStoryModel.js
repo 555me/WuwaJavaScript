@@ -381,7 +381,7 @@ class HonamiStoryModel extends ModelBase_1.ModelBase {
     }
     TryPickUp(t, o) {
         var i = this.GetBackPackData(2);
-        if (t.SetBackpackWidth(i.GetWidthCount()), this.IsPickUpViewOpened()) this.IsPickingUp = !1, (i = o.CheckGetComponent(212)) && i.SetInteractionState(!0, "HonamiStoryPickUp"), this.o2m(), this.PickedEntityId.clear();
+        if (t.SetBackpackWidth(i.GetWidthCount()), this.IsPickUpViewOpened()) this.IsPickingUp = !1, (i = o.CheckGetComponent(213)) && i.SetInteractionState(!0, "HonamiStoryPickUp"), this.o2m(), this.PickedEntityId.clear();
         else if (this.IsPickingUp) {
             for (const e of this.PickUpItemDataQueue)
                 if (e.ItemData.GetIncId() === t.GetIncId()) return;
@@ -406,18 +406,18 @@ class HonamiStoryModel extends ModelBase_1.ModelBase {
     }
     async n2m(t) {
         var o = await this.DoPickUpLogic(t);
-        this.PickUpTime = Time_1.Time.Now, o || ((o = t.EntitySelf.CheckGetComponent(212)) && o.SetInteractionState(!0, "HonamiStoryPickUp"), this.PickUpItemDataQueue.unshift(t)), this.OnPickUpEnd()
+        this.PickUpTime = Time_1.Time.Now, o || ((o = t.EntitySelf.CheckGetComponent(213)) && o.SetInteractionState(!0, "HonamiStoryPickUp"), this.PickUpItemDataQueue.unshift(t)), this.OnPickUpEnd()
     }
     async DoPickUpLogic(t) {
         var o = t.ItemData,
             i = this.GetBackPackData(2),
             i = HonamiStoryUtil_1.HonamiStoryUtil.FindFirstAvailablePosition(i.GetEmptyGridSet(), o, i.GetWidthCount()),
             t = (o.SetIsDragCross(i.IsCross), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPickUpHonamiStoryItem, o), t.EntitySelf);
-        return 0 <= i.Position ? (i = await this.PickUpFromWorld(o, i.Position), o.SetNewInBackpack(!0), this.yPm(o), this.PickedEntityId.add(t.Id), i) : (1 === o.GetItemType() && await this.TryQuickEquipOnEmpty(o) ? (o.SetNewInBackpack(!0), this.yPm(o), this.PickedEntityId.add(t.Id)) : ((i = t.CheckGetComponent(212)) && i.SetInteractionState(!0, "HonamiStoryPickUp"), this.o2m(), ModelManager_1.ModelManager.FunctionModel.IsOpen(10102) && ControllerHolder_1.ControllerHolder.FunctionController.OpenFunctionRelateView(10102), this.PickedEntityId.clear()), !0)
+        return 0 <= i.Position ? (i = await this.PickUpFromWorld(o, i.Position), o.SetNewInBackpack(!0), this.yPm(o), this.PickedEntityId.add(t.Id), i) : (1 === o.GetItemType() && await this.TryQuickEquipOnEmpty(o) ? (o.SetNewInBackpack(!0), this.yPm(o), this.PickedEntityId.add(t.Id)) : ((i = t.CheckGetComponent(213)) && i.SetInteractionState(!0, "HonamiStoryPickUp"), this.o2m(), ModelManager_1.ModelManager.FunctionModel.IsOpen(10102) && ControllerHolder_1.ControllerHolder.FunctionController.OpenFunctionRelateView(10102), this.PickedEntityId.clear()), !0)
     }
     o2m() {
         for (const o of this.PickUpItemDataQueue) {
-            var t = o.EntitySelf.CheckGetComponent(212);
+            var t = o.EntitySelf.CheckGetComponent(213);
             t && t.SetInteractionState(!0, "HonamiStoryPickUp")
         }
         this.PickUpItemDataQueue.length = 0

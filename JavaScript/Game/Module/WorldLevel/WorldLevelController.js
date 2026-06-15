@@ -72,7 +72,7 @@ exports.WorldLevelController = WorldLevelController, (_a = WorldLevelController)
 }, WorldLevelController.gxg = () => {
     EffectSystem_1.EffectSystem.IsValid(_a.rvi) && (EffectSystem_1.EffectSystem.StopEffectById(_a.rvi, "[WorldLevelUpView.RecycleEffect]", !0), _a.rvi = 0)
 }, WorldLevelController.Cxg = () => {
-    var e = Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(220)?.HasTag(1996802261);
+    var e = Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(221)?.HasTag(1996802261);
     EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsResponseWorldLevelChangeInFight, e ?? !1)
 }, WorldLevelController.pxg = () => {
     _a.SendWorldLevelDownRequest()

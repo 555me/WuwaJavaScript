@@ -97,7 +97,7 @@ class BuffItemControl extends UiControllerBase_1.UiControllerBase {
                     _ = a.GetConfigId,
                     l = ModelManager_1.ModelManager.RoleModel.GetRoleName(_),
                     a = a.EntityHandle,
-                    s = a?.Entity?.GetComponent(185);
+                    s = a?.Entity?.GetComponent(186);
                 let e = 0,
                     r = 0,
                     t = 0;

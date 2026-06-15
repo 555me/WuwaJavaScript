@@ -43,20 +43,20 @@ class LevelPickInteractController extends ControllerBase_1.ControllerBase {
     static EnterPickInteractModel(e, t = !1) {
         var i = e.Chessboard,
             r = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(i);
-        r ? (this.kHa = void 0, this.zOa = !0, this.A6l = 0, this.JOa = t, "Chessboard" === EntitySystem_1.EntitySystem.GetComponent(r.Id, 0)?.GetPbModelConfig()?.EntityType && (r = EntitySystem_1.EntitySystem.GetComponent(r.Id, 150)) && this.YOa(r), UiModel_1.UiModel.IsInMainView ? (UiManager_1.UiManager.OpenView("PickInteractionView"), this.Z7a(e), this.zla()) : (this.Ikl = e, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveBattleView, this.JDe))) : this.kHa || (this.kHa = WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("LevelPickInteractController.EnterPickInteractModel", i, () => {
+        r ? (this.kHa = void 0, this.zOa = !0, this.A6l = 0, this.JOa = t, "Chessboard" === EntitySystem_1.EntitySystem.GetComponent(r.Id, 0)?.GetPbModelConfig()?.EntityType && (r = EntitySystem_1.EntitySystem.GetComponent(r.Id, 151)) && this.YOa(r), UiModel_1.UiModel.IsInMainView ? (UiManager_1.UiManager.OpenView("PickInteractionView"), this.Z7a(e), this.zla()) : (this.Ikl = e, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveBattleView, this.JDe))) : this.kHa || (this.kHa = WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("LevelPickInteractController.EnterPickInteractModel", i, () => {
             LevelPickInteractController.EnterPickInteractModel(e, t)
         }, 6e4, !1))
     }
     static Z7a(e) {
         var t, i, e = e.CameraConfig;
-        e?.Type === IAction_1.EAdjustPlayerCamera.Fixed && (this.eHa = IAction_1.EAdjustPlayerCamera.Fixed, t = Vector_1.Vector.Create(), i = Rotator_1.Rotator.Create(), t.Set(e.CenterPos.X ?? 0, e.CenterPos.Y ?? 0, e.CenterPos.Z ?? 0), i.Set(e.CenterRot.Y ?? 0, e.CenterRot.Z ?? 0, e.CenterRot.X ?? 0), ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.PlayerComponent.EnterFixSceneSubCamera(t, i, e.Fov, e.FadeInTime, e.FadeOutTime, 1, () => {
+        e?.Type === IAction_1.EAdjustPlayerCamera.Fixed && (this.eHa = IAction_1.EAdjustPlayerCamera.Fixed, t = Vector_1.Vector.Create(), i = Rotator_1.Rotator.Create(), t.Set(e.CenterPos.X ?? 0, e.CenterPos.Y ?? 0, e.CenterPos.Z ?? 0), i.Set(e.CenterRot.Y ?? 0, e.CenterRot.Z ?? 0, e.CenterRot.X ?? 0), ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.PlayerComponent.EnterFixSceneSubCamera(t, i, e.Fov, e.FadeInTime, e.FadeOutTime, 1, () => {
             this.tHa()
         }))
     }
     static jPl(e = !1) {
         this.OnClosingView && (this.OnClosingView(), this.OnClosingView = void 0);
         let t = void 0;
-        0 === this.A6l && (t = this.eGa), this.eHa === IAction_1.EAdjustPlayerCamera.Fixed ? e ? (ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.RestoreCameraFromAdjust(), this.x6l(t)) : ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.RestoreCameraFromAdjust(void 0, () => {
+        0 === this.A6l && (t = this.eGa), this.eHa === IAction_1.EAdjustPlayerCamera.Fixed ? e ? (ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.RestoreCameraFromAdjust(), this.x6l(t)) : ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.RestoreCameraFromAdjust(void 0, () => {
             this.x6l(t)
         }) : this.x6l(t)
     }
@@ -75,7 +75,7 @@ class LevelPickInteractController extends ControllerBase_1.ControllerBase {
                     var t, i = e.GetComponent(31),
                         r = (i && (i.PreLeaveSitDownAction("ExitPickInteractModel"), e = e.GetComponent(3)) && (r = Vector_1.Vector.Create(), t = Vector_1.Vector.Create(), e.ActorForwardProxy.Multiply(50, r), e.ActorLocationProxy.Addition(r, t), e.SetActorLocation(t.ToUeVector(), "LevelPickInteract Leave Chair Offset")), i?.Chair);
                     if (r) {
-                        const n = r.GetComponent(212);
+                        const n = r.GetComponent(213);
                         n && (n.SetInteractionState(!1, "ExitPickInteractModel.Close"), TimerSystem_1.TimerSystem.Delay(() => {
                             n.SetInteractionState(!0, "ExitPickInteractModel.Resume")
                         }, 2e3))

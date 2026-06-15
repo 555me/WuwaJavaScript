@@ -197,7 +197,7 @@ class NodeTrackMark {
         let s = 0;
         switch (e) {
             case "Locations":
-                void 0 !== i && this.eXt?.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && (a = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t)) && 13 === a.InstSubType && (a = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestNodeAreaInfo(this.Yut, this.Jut)) && a.length > i && (s = a[i]);
+                void 0 === i || this.eXt?.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && this.eXt?.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall || (a = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t)) && 13 === a.InstSubType && (a = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestNodeAreaInfo(this.Yut, this.Jut)) && a.length > i && (s = a[i]);
                 break;
             case "Entities":
                 var a = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t);
@@ -337,7 +337,7 @@ class NodeTrackMark {
         }
     }
     cXt(i, r) {
-        if (this.eXt.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest) return [this.DungeonId, r];
+        if (this.eXt.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && this.eXt.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall) return [this.DungeonId, r];
         var s = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
             a = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(s);
         if (a) {

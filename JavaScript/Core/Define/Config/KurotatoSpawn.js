@@ -13,6 +13,12 @@ class KurotatoSpawn {
     get MonsterIds() {
         return GameUtils_1.GameUtils.ConvertToArray(this.monsteridsLength(), this.monsterids, this)
     }
+    get WaypointIds() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.waypointidsLength(), this.waypointids, this)
+    }
+    get WaypointLoop() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.waypointloopLength(), this.waypointloop, this)
+    }
     __init(t, s) {
         return this.z7 = t, this.J7 = s, this
     }
@@ -37,6 +43,36 @@ class KurotatoSpawn {
     monsteridsArray() {
         var t = this.J7.__offset(this.z7, 6);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+    }
+    GetWaypointidsAt(t) {
+        return this.waypointids(t)
+    }
+    waypointids(t) {
+        var s = this.J7.__offset(this.z7, 8);
+        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
+    }
+    waypointidsLength() {
+        var t = this.J7.__offset(this.z7, 8);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    waypointidsArray() {
+        var t = this.J7.__offset(this.z7, 8);
+        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+    }
+    GetWaypointloopAt(t) {
+        return this.waypointloop(t)
+    }
+    waypointloop(t) {
+        var s = this.J7.__offset(this.z7, 10);
+        return !!s && !!this.J7.readInt8(this.J7.__vector(this.z7 + s) + t)
+    }
+    waypointloopLength() {
+        var t = this.J7.__offset(this.z7, 10);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    waypointloopArray() {
+        var t = this.J7.__offset(this.z7, 10);
+        return t ? new Int8Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.KurotatoSpawn = KurotatoSpawn;

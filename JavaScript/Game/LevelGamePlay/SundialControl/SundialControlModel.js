@@ -46,7 +46,7 @@ class SundialControlModel extends ModelBase_1.ModelBase {
     }
     Nxe() {
         var t;
-        this.xxe || (this.xxe = !0, t = ControllerHolder_1.ControllerHolder.CameraController.WidgetCamera.DisplayComponent.CineCamera, this.wxe = t.D_K2_GetActorLocation(), this.Bxe = t.K2_GetActorRotation(), (t = this.Bxe.VectorDouble()).Normalize(MathCommon_1.MathCommon.SmallNumber), this.wxe = this.wxe.op_Addition(t.op_Multiply(200)))
+        this.xxe || (this.xxe = !0, t = ControllerHolder_1.ControllerHolder.CameraController.MainModel.WidgetCamera.DisplayComponent.CineCamera, this.wxe = t.D_K2_GetActorLocation(), this.Bxe = t.K2_GetActorRotation(), (t = this.Bxe.VectorDouble()).Normalize(MathCommon_1.MathCommon.SmallNumber), this.wxe = this.wxe.op_Addition(t.op_Multiply(200)))
     }
     InitRingActors(t) {
         this.bxe = [];

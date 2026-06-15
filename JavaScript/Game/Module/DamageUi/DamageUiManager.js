@@ -100,7 +100,7 @@ class DamageUiManager {
         if (this.YFa) {
             var i = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity;
             if (i?.Valid) {
-                var t = i.Entity?.GetComponent(192)?.CurrentTimeScale ?? 1;
+                var t = i.Entity?.GetComponent(193)?.CurrentTimeScale ?? 1;
                 for (const n of DamageUiManager.$2t) n.SetTimeScale(t)
             }
         }
@@ -122,7 +122,7 @@ class DamageUiManager {
             else a--;
             this.j2t.push(r)
         }
-        this.UeDamageUiManager && (i = ControllerHolder_1.ControllerHolder.CameraController.CameraLocation, this.UeDamageUiManager.Update(a * TimeUtil_1.TimeUtil.Millisecond, i.ToUeVector(), Global_1.Global.CharacterController))
+        this.UeDamageUiManager && (i = ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraLocation, this.UeDamageUiManager.Update(a * TimeUtil_1.TimeUtil.Millisecond, i.ToUeVector(), Global_1.Global.CharacterController))
     }
     static Q2t(a, e, i, t = -1) {
         let r = -1;
@@ -240,6 +240,9 @@ class DamageUiManager {
     }
     static SetUeDamageConfig(a, e = !1) {
         this.UeDamageUiManager ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "UeDamageUiManager已经初始化过，此时再设置DamageConfig不会生效") : (this.Bem = a, this.HideDamageCritEffect = e)
+    }
+    static UpdateKscWorld() {
+        this.UeDamageUiManager?.UpdateKscWorld()
     }
 }(exports.DamageUiManager = DamageUiManager).W2t = new Queue_1.Queue, DamageUiManager.j2t = [], DamageUiManager.TotalDamageViewNum = 0, DamageUiManager.$2t = new Set, DamageUiManager.V2t = new Array, DamageUiManager.F2t = new Map, DamageUiManager.H2t = !0, DamageUiManager.MinDamageOffsetScale = 0, DamageUiManager.MaxDamageOffsetScale = 0, DamageUiManager.MinDamageOffsetDistance = 0, DamageUiManager.MaxDamageOffsetDistance = 0, DamageUiManager.DamagePositionCache = void 0, DamageUiManager.k2t = void 0, DamageUiManager.SOm = new Map, DamageUiManager.Y2t = (0, puerts_1.$ref)(void 0), DamageUiManager.YFa = !1, DamageUiManager.EnableOptimization = !1, DamageUiManager.jVu = 0, DamageUiManager.HVu = new Set, DamageUiManager.rXd = new Map, DamageUiManager.sXd = [], DamageUiManager.oXd = 0, DamageUiManager.aXd = void 0, DamageUiManager.hXd = void 0, DamageUiManager.LFt = new Map([
     ["", 0],

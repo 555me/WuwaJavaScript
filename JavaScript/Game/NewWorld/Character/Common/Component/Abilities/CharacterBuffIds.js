@@ -68,5 +68,5 @@ Object.defineProperty(exports, "__esModule", {
     ["1403021001", 1403012],
     ["28000701", 280007050],
     ["28000702", 280007051]
-]), exports.specialIgnoreBullet = ["4000000003", "210000004", "80004012001", "80012901001", "80012901003", "80012901004", "80012901005", "80012901006", "80012901008", "80012901009", "200300046"], exports.checkBulletInSpecialList = checkBulletInSpecialList;
+]), exports.specialIgnoreBullet = ["4000000003", "210000004", "80004012001", "80012901001", "80012901003", "80012901004", "80012901005", "80012901006", "80012901008", "80012901009", "200300046", "200100013"], exports.checkBulletInSpecialList = checkBulletInSpecialList;
 //# sourceMappingURL=CharacterBuffIds.js.map

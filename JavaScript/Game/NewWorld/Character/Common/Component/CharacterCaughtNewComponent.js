@@ -48,7 +48,7 @@ class CaughtTriggerInfo {
     Init(t, i, e, s, h) {
         this.Jh = e.Entity, this.CaughtId = t, this.AYo = i, this.TriggerInfo = this.AYo.TriggerInfo;
         t = BulletUtil_1.BulletUtil.CreateBulletFromAN(e.Actor, this.TriggerInfo.BulletId, e.ActorTransform, h, !1, s.CaughtTriggerAnsMessageId);
-        this.BulletEntity = ModelManager_1.ModelManager.BulletModel?.GetBulletEntityById(t), this.BulletActorComponent = this.BulletEntity?.GetComponent(182), this.BulletEntity && (this.BulletEntity.GetBulletInfo().AddTagId(1481010069), this.Handle = t => {
+        this.BulletEntity = ModelManager_1.ModelManager.BulletModel?.GetBulletEntityById(t), this.BulletActorComponent = this.BulletEntity?.GetComponent(183), this.BulletEntity && (this.BulletEntity.GetBulletInfo().AddTagId(1481010069), this.Handle = t => {
             var i = t?.Target;
             this.BulletEntity && i?.Valid && this.BulletEntity.Id === t.BulletEntityId && ((t = i.GetComponent(0)).GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player && t.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Monster || s.TryCaught(this, i))
         }, EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.CharHitLocal, this.Handle))
@@ -60,7 +60,7 @@ class CaughtTriggerInfo {
 exports.CaughtTriggerInfo = CaughtTriggerInfo;
 class CaughtBindingInfo {
     constructor(t, i, e, s, h) {
-        this.CaughtId = "", this.AYo = void 0, this.BindingInfo = void 0, this.BulletEntityId = void 0, this.BulletActorComponent = void 0, this.Targets = [], this.CaughtId = t, this.AYo = i, this.BindingInfo = this.AYo.BindingInfo, this.BindingInfo.BulletId && (this.BulletEntityId = BulletUtil_1.BulletUtil.CreateBulletFromAN(e.Actor, this.BindingInfo.BulletId, e.ActorTransform, h, !1, s.CaughtBindingAnsMessageId)), this.BulletActorComponent = this.BulletEntity?.GetComponent(182)
+        this.CaughtId = "", this.AYo = void 0, this.BindingInfo = void 0, this.BulletEntityId = void 0, this.BulletActorComponent = void 0, this.Targets = [], this.CaughtId = t, this.AYo = i, this.BindingInfo = this.AYo.BindingInfo, this.BindingInfo.BulletId && (this.BulletEntityId = BulletUtil_1.BulletUtil.CreateBulletFromAN(e.Actor, this.BindingInfo.BulletId, e.ActorTransform, h, !1, s.CaughtBindingAnsMessageId)), this.BulletActorComponent = this.BulletEntity?.GetComponent(183)
     }
     get BulletEntity() {
         if (this.BulletEntityId) return EntitySystem_1.EntitySystem.Get(this.BulletEntityId)
@@ -79,10 +79,10 @@ let CharacterCaughtNewComponent = class CharacterCaughtNewComponent extends Enti
         }
     }
     OnInit() {
-        return this.Xte = this.Entity.GetComponent(220), this.m1t = this.Entity.GetComponent(187), !0
+        return this.Xte = this.Entity.GetComponent(221), this.m1t = this.Entity.GetComponent(188), !0
     }
     OnStart() {
-        this.HBr = this.Entity.GetComponent(188), this.Gce = this.Entity.GetComponent(191), this.cBe = this.Entity.GetComponent(45), this.Hte = this.Entity.GetComponent(3);
+        this.HBr = this.Entity.GetComponent(189), this.Gce = this.Entity.GetComponent(192), this.cBe = this.Entity.GetComponent(45), this.Hte = this.Entity.GetComponent(3);
         var t = this.Entity.GetComponent(0);
         return this.t4r = t?.GetEntityPropertyConfig(), this.f4r(), this.p4r(), this.i4r = this.Xte.ListenForTagAddOrRemove(1008164187, this._4r), this.ewr(), !0
     }
@@ -97,7 +97,7 @@ let CharacterCaughtNewComponent = class CharacterCaughtNewComponent extends Enti
         this.h4r = ConfigManager_1.ConfigManager.WorldConfig.GetCaughtDataInfo()
     }
     OnChangeTimeDilation(t) {
-        var i = this.Entity.GetComponent(135)?.CurrentTimeScale ?? 1;
+        var i = this.Entity.GetComponent(136)?.CurrentTimeScale ?? 1;
         this.Bv1 = t * i * TimeUtil_1.TimeUtil.Millisecond
     }
     OnTick(t) {
@@ -133,7 +133,7 @@ let CharacterCaughtNewComponent = class CharacterCaughtNewComponent extends Enti
     M4r(i, t) {
         if (!i) return !0;
         if (0 === i.Num()) return !0;
-        var e = t.GetComponent(220);
+        var e = t.GetComponent(221);
         for (let t = 0; t < i.Num(); t++) {
             var s = i.Get(t);
             if (s && e.HasTag(s.TagId)) return !0
@@ -211,7 +211,7 @@ let CharacterCaughtNewComponent = class CharacterCaughtNewComponent extends Enti
     }
     CheckCaught(t, i) {
         var e, s, h, o, a = i.GetComponent(0);
-        return !(a.IsRole() || a.IsMonster() && 4 === a.GetMonsterMatchType()) || (a = this.Xte, e = i.GetComponent(220), s = i.GetComponent(57), h = e.HasTag(501201e3), o = e.HasTag(-1800191060), a = a.HasTag(1105662407), e.HasTag(-648310348)) || !this.M4r(t.TriggerInfo.CaughtTargetTag, i) || !this.E4r(t.TriggerInfo.CaughtAimTarget, i.Id) || e.HasTag(943579542) ? 2 : !(h && o && a) && (h || e.HasTag(627353781) || s.A4r(this.Entity) || t.TriggerInfo.CaughtLevel < s.r4r) ? 1 : 0
+        return !(a.IsRole() || a.IsMonster() && 4 === a.GetMonsterMatchType()) || (a = this.Xte, e = i.GetComponent(221), s = i.GetComponent(57), h = e.HasTag(501201e3), o = e.HasTag(-1800191060), a = a.HasTag(1105662407), e.HasTag(-648310348)) || !this.M4r(t.TriggerInfo.CaughtTargetTag, i) || !this.E4r(t.TriggerInfo.CaughtAimTarget, i.Id) || e.HasTag(943579542) ? 2 : !(h && o && a) && (h || e.HasTag(627353781) || s.A4r(this.Entity) || t.TriggerInfo.CaughtLevel < s.r4r) ? 1 : 0
     }
     SetCaughtTriggerAnsInfo(t) {
         this.CaughtTriggerAnsMessageId = t
@@ -227,7 +227,7 @@ let CharacterCaughtNewComponent = class CharacterCaughtNewComponent extends Enti
                     if (e.Targets.length >= t.TriggerInfo.CaughtMxNumber) return;
                     this.CaughtTarget(e, i)
                 } else CombatLog_1.CombatLog.Info("Caught", this.Entity, "抓取目标至搁置", ["target EntityId", i.Id], ["target CreatureDataId", ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(i.Id)], ["CaughtId", t.CaughtId]), this.PendingCaughtList.set(t.CaughtId, [i, Time_1.Time.NowSeconds, 0]);
-                GlobalData_1.GlobalData.BpEventManager.CaughtEntity.Broadcast(this.Entity.Id, i.Id, t.CaughtId, 0), this.Entity.GetComponent(127)?.SetTakeOverTick(!0);
+                GlobalData_1.GlobalData.BpEventManager.CaughtEntity.Broadcast(this.Entity.Id, i.Id, t.CaughtId, 0), this.Entity.GetComponent(128)?.SetTakeOverTick(!0);
                 break;
             case 1:
                 GlobalData_1.GlobalData.BpEventManager.CaughtEntity.Broadcast(this.Entity.Id, i.Id, t.CaughtId, 1);
@@ -251,7 +251,7 @@ let CharacterCaughtNewComponent = class CharacterCaughtNewComponent extends Enti
     }
     CaughtTarget(i, t) {
         CombatLog_1.CombatLog.Info("Caught", this.Entity, "抓取目标", ["CaughtId", i.CaughtId], ["target EntityId", t.Id]);
-        var e = this.Entity.GetComponent(187);
+        var e = this.Entity.GetComponent(188);
         for (let t = 0; t < i.BindingInfo.SourceBuffIds.Num(); t++) e.AddBuff(Number(i.BindingInfo.SourceBuffIds.Get(t)), {
             InstigatorId: e.CreatureDataId,
             PreMessageId: this.CaughtBindingAnsMessageId,
@@ -324,7 +324,7 @@ let CharacterCaughtNewComponent = class CharacterCaughtNewComponent extends Enti
         TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.Fse, s), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.Fse, i), this.Fse.Radius = .3, this.Wxr = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.Fse, PROFILE_KEY2), this.Wxr && (TraceElementCommon_1.TraceElementCommon.GetHitLocation(this.Fse.HitResult, 0, this.n5t), this.n5t.Addition(Vector_1.Vector.Create(0, 0, t.ScaledHalfHeight + ADD_LENGTH), this.n5t), this.n5t.IsZero() || (CombatLog_1.CombatLog.Info("Caught", this.Entity, "被抓取结束时地面碰撞检测修正", ["FixPos", this.n5t], ["StartTrace", s], ["EndTrace", t.ActorLocation], ["ScaledHalfHeight", t.ScaledHalfHeight]), t.SetActorLocation(this.n5t.ToUeVector(), "抓取.结束被抓取", !1)))
     }
     w4r(t, i) {
-        var e = t.GetComponent(190);
+        var e = t.GetComponent(191);
         e ? e.GetCameraPosition(i) : i.DeepCopy(t.GetComponent(1).ActorLocationProxy)
     }
     A4r(t) {

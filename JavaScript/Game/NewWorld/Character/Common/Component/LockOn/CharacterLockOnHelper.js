@@ -6,15 +6,15 @@ const EventDefine_1 = require("../../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../../Common/Event/EventSystem");
 class EntityAddListener {
     constructor() {
-        this.vyp = void 0, this.yyp = void 0, this.tZ = !1, this.Jpe = (t, e, i) => {
-            e?.Valid && this.vyp && (this.yyp && !this.yyp(e) || this.vyp(e))
+        this.hMp = void 0, this.lMp = void 0, this.tZ = !1, this.Jpe = (t, e, i) => {
+            e?.Valid && this.hMp && (this.lMp && !this.lMp(e) || this.hMp(e))
         }
     }
     Init(t, e) {
-        this.tZ || (this.tZ = !0, this.vyp = t, this.yyp = e, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.Jpe))
+        this.tZ || (this.tZ = !0, this.hMp = t, this.lMp = e, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.Jpe))
     }
     Clear() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.Jpe), this.vyp = void 0, this.yyp = void 0
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.Jpe), this.hMp = void 0, this.lMp = void 0
     }
     static ListenMonsterAddOnce(e, i = 0) {
         const s = new EntityAddListener;

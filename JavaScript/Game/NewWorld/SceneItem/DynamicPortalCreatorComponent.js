@@ -41,7 +41,7 @@ let DynamicPortalCreatorComponent = DynamicPortalCreatorComponent_1 = class Dyna
         return this.Lo = t, "Bullet" === this.Lo.Model.Type && (this.Wla = this.Lo.Model, this.jla.push(this.Wla.TypeA.BulletId), this.jla.push(this.Wla.TypeB.BulletId)), !0
     }
     OnStart() {
-        return this.EIe = this.Entity.GetComponent(0), "Bullet" === this.Lo.Model.Type && (this.Xln = this.Entity.GetComponent(167)), !0
+        return this.EIe = this.Entity.GetComponent(0), "Bullet" === this.Lo.Model.Type && (this.Xln = this.Entity.GetComponent(168)), !0
     }
     OnActivate() {
         "Bullet" === this.Lo.Model.Type && this.$la()
@@ -59,5 +59,5 @@ let DynamicPortalCreatorComponent = DynamicPortalCreatorComponent_1 = class Dyna
         void 0 !== this.Xln && (this.Xln.RemoveComponentHitCondition(this, this.Qla), EventSystem_1.EventSystem.HasWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData, this.Kla)) && EventSystem_1.EventSystem.RemoveWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData, this.Kla)
     }
 };
-DynamicPortalCreatorComponent = DynamicPortalCreatorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(244)], DynamicPortalCreatorComponent), exports.DynamicPortalCreatorComponent = DynamicPortalCreatorComponent;
+DynamicPortalCreatorComponent = DynamicPortalCreatorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(245)], DynamicPortalCreatorComponent), exports.DynamicPortalCreatorComponent = DynamicPortalCreatorComponent;
 //# sourceMappingURL=DynamicPortalCreatorComponent.js.map

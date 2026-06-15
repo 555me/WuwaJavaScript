@@ -15,7 +15,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     ItemDefines_1 = require("../Item/Data/ItemDefines");
 class PlayerInfoModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.xe = 0, this.fXi = [], this.pXi = [], this.vXi = new Map, this.MXi = new Map, this.tMi = void 0, this.N3a = void 0, this.F3a = void 0, this.RandomSeed = 0
+        super(...arguments), this.xe = 0, this.fXi = [], this.pXi = [], this.vXi = new Map, this.MXi = new Map, this.tMi = void 0, this.N3a = void 0, this.F3a = void 0, this.RandomSeed = 0, this.NewbieGuideV2 = !1
     }
     GetId() {
         return this.xe

@@ -5,10 +5,9 @@ Object.defineProperty(exports, "__esModule", {
 const LanguageSystem_1 = require("../../../../Core/Common/LanguageSystem"),
     Log_1 = require("../../../../Core/Common/Log"),
     MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang"),
+    Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     MathUtils_1 = require("../../../../Core/Utils/MathUtils"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
-    LocalStorage_1 = require("../../../Common/LocalStorage"),
-    LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine"),
     TimeUtil_1 = require("../../../Common/TimeUtil"),
     LevelGeneralCommons_1 = require("../../../LevelGamePlay/LevelGeneralCommons"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
@@ -18,7 +17,7 @@ const LanguageSystem_1 = require("../../../../Core/Common/LanguageSystem"),
     PayShopGoodsPrice_1 = require("./PayShopGoodsPrice");
 class PayShopGoodsData {
     constructor() {
-        this.Id = 0, this.TabId = 0, this.ShopId = 0, this.ItemId = 0, this.ShopItemQuality = 0, this.ItemCount = 0, this.Locked = !1, this.yFi = !0, this.BuyLimit = 0, this.OnceBuyLimit = 0, this.BoughtCount = 0, this.Price = new PayShopGoodsPrice_1.PayShopGoodsPrice, this.UpdateType = 0, this.ShopItemType = 0, this.BeginTime = 0, this.EndTime = 0, this.BeginPromotionTime = 0, this.EndPromotionTime = 0, this.UpdateTime = 0, this.LabelId = 0, this.LabelBeginTime = 0, this.LabelEndTime = 0, this.Sort = 0, this.DiscountSort = 0, this.Show = !0, this.PromotionShow = 0, this.he = "", this.StageImage = "", this.IFi = 0, this.OBn = "", this.Kjs = !1, this.UnFinishedCondition = void 0, this.LimitBuyConditionId = 0, this.WZa = !1, this.yhh = "", this.gK1 = [], this.CloudGameTime = 0, this.CloudGameIcon = "", this.CloudGameDesc = "", this.pk = 0, this.ShowStageImage = "", this.DisclaimerText = "", this.ShowRecommendTag = !1, this.IsShowHaveNum = !1, this.IsBuyMaxButton = !1
+        this.Id = 0, this.TabId = 0, this.ShopId = 0, this.ItemId = 0, this.ShopItemQuality = 0, this.ItemCount = 0, this.Locked = !1, this.yFi = !0, this.BuyLimit = 0, this.OnceBuyLimit = 0, this.BoughtCount = 0, this.Price = new PayShopGoodsPrice_1.PayShopGoodsPrice, this.UpdateType = 0, this.ShopItemType = 0, this.BeginTime = 0, this.EndTime = 0, this.BeginPromotionTime = 0, this.EndPromotionTime = 0, this.UpdateTime = 0, this.LabelId = 0, this.LabelBeginTime = 0, this.LabelEndTime = 0, this.Sort = 0, this.DiscountSort = 0, this.Show = !0, this.PromotionShow = 0, this.he = "", this.StageImage = "", this.IFi = 0, this.OBn = "", this.Kjs = !1, this.UnFinishedCondition = void 0, this.LimitBuyConditionId = 0, this.WZa = !1, this.YL0 = 0, this.yhh = "", this.gK1 = [], this.CloudGameTime = 0, this.CloudGameIcon = "", this.CloudGameDesc = "", this.pk = 0, this.ShowStageImage = "", this.DisclaimerText = "", this.ShowRecommendTag = !1, this.IsShowHaveNum = !1, this.IsBuyMaxButton = !1, this.PayPackageType = void 0
     }
     Phrase(t) {
         this.Id = t.s5n, this.TabId = t.mBs, this.ShopId = t.tjn, this.ItemId = t.L8n, this.ShopItemQuality = t.ATs, this.ItemCount = t.n9n, this.Locked = t.pBs, this.yFi = t.LBs, this.BuyLimit = t.dBs, this.OnceBuyLimit = t.kYC, this.LimitBuyConditionId = t.GH1, this.BoughtCount = t.X7n, this.Price.Phrase(t.MBs), this.gK1 = t._51, this.BeginTime = Number(MathUtils_1.MathUtils.LongToBigInt(t.cps)), this.EndTime = Number(MathUtils_1.MathUtils.LongToBigInt(t.dps));
@@ -28,7 +27,7 @@ class PayShopGoodsData {
             if (!e) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Shop", 71, "活动商品对应的活动数据为空", ["goodsId", this.Id], ["activityId", i]));
             this.EndTime = e.EndShowTime
         }
-        this.BeginPromotionTime = Number(MathUtils_1.MathUtils.LongToBigInt(t.SBs)), this.EndPromotionTime = Number(MathUtils_1.MathUtils.LongToBigInt(t.EBs)), this.UpdateTime = Number(MathUtils_1.MathUtils.LongToBigInt(t.Lxs)), this.UpdateType = Number(t.OAs), this.ShopItemType = Number(t.yBs), this.pk = Number(MathUtils_1.MathUtils.LongToBigInt(t.JT_)), this.LabelId = t.uLu, this.LabelBeginTime = Number(MathUtils_1.MathUtils.LongToBigInt(t.IBs)), this.LabelEndTime = Number(MathUtils_1.MathUtils.LongToBigInt(t.TBs)), this.Sort = t.cBs, this.DiscountSort = t.VWC, this.PromotionShow = t.cLu, this.Kjs = t.iXc, this.WZa = t.zb_, this.StageImage = t._Bs, this.ShowStageImage = t.h2u, this.Show = t.mJc, this.DisclaimerText = t.Wzd, this.ShowRecommendTag = t.S9u, this.IsShowHaveNum = t.RAp, this.IsBuyMaxButton = t.LAp, this.MFi()
+        this.BeginPromotionTime = Number(MathUtils_1.MathUtils.LongToBigInt(t.SBs)), this.EndPromotionTime = Number(MathUtils_1.MathUtils.LongToBigInt(t.EBs)), this.UpdateTime = Number(MathUtils_1.MathUtils.LongToBigInt(t.Lxs)), this.UpdateType = Number(t.OAs), this.ShopItemType = Number(t.yBs), this.pk = Number(MathUtils_1.MathUtils.LongToBigInt(t.JT_)), this.LabelId = t.uLu, this.LabelBeginTime = Number(MathUtils_1.MathUtils.LongToBigInt(t.IBs)), this.LabelEndTime = Number(MathUtils_1.MathUtils.LongToBigInt(t.TBs)), this.Sort = t.cBs, this.DiscountSort = t.VWC, this.PromotionShow = t.cLu, this.Kjs = t.iXc, this.WZa = t.zb_, this.StageImage = t._Bs, this.ShowStageImage = t.h2u, this.Show = t.mJc, this.DisclaimerText = t.Wzd, this.ShowRecommendTag = t.S9u, this.IsShowHaveNum = t.kBp, this.IsBuyMaxButton = t.qBp, this.MFi(), this.zL0()
     }
     GetIfCanBuy() {
         if (this.IfRoleCallBackItem()) return !(!this.IfHaveRoleCallBackItemNeedRole() || !this.IfCanResonant());
@@ -83,7 +82,7 @@ class PayShopGoodsData {
         "" === t && (t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.ItemId).Name)), 1 < this.ItemCount && (i = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("GoodsName"), i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i), t = StringUtils_1.StringUtils.Format(i, t, this.ItemCount.toString())), this.OBn = LanguageSystem_1.LanguageSystem.PackageLanguage, this.he = t
     }
     PhraseFromPayPackageData(t) {
-        this.Id = t.Id, this.ItemId = t.ItemId, this.ItemCount = t.ItemCount, this.Locked = t.IsLock, this.yFi = t.IsCanBuy, this.BuyLimit = t.BuyLimit, this.BoughtCount = t.BoughtCount, this.Price.Id = t.PayId, this.BeginTime = t.BeginTime, this.EndTime = t.EndTime, this.UpdateTime = t.UpdateTime, this.pk = t.LastUpdateTime, this.UpdateType = t.UpdateType, this.ShopItemType = 1, this.LabelId = t.LabelId, this.LabelBeginTime = 0, this.LabelEndTime = 0, this.Sort = t.Sort, this.PromotionShow = 0, this.TabId = t.TabId, this.StageImage = t.StageImage, this.ShowStageImage = t.ShowStageImage, this.IFi = 1, this.WZa = t.IsRemind, this.CloudGameTime = t.CloudGameTime, this.CloudGameIcon = t.CloudGameIcon, this.CloudGameDesc = t.CloudGameDesc, 0 < t.BuyCondition && (this.UnFinishedCondition = [], this.UnFinishedCondition.push(t.BuyCondition)), this.yhh = t.ProductId, this.DisclaimerText = t.DisclaimerText, ModelManager_1.ModelManager.RechargeModel.SetRechargeInfo(t.PayId, t.Amount, t.ProductId), this.he = t.GetName()
+        this.Id = t.Id, this.ItemId = t.ItemId, this.ItemCount = t.ItemCount, this.Locked = t.IsLock, this.yFi = t.IsCanBuy, this.BuyLimit = t.BuyLimit, this.BoughtCount = t.BoughtCount, this.Price.Id = t.PayId, this.BeginTime = t.BeginTime, this.EndTime = t.EndTime, this.UpdateTime = t.UpdateTime, this.pk = t.LastUpdateTime, this.UpdateType = t.UpdateType, this.ShopItemType = 1, this.LabelId = t.LabelId, this.LabelBeginTime = 0, this.LabelEndTime = 0, this.Sort = t.Sort, this.PromotionShow = 0, this.TabId = t.TabId, this.StageImage = t.StageImage, this.ShowStageImage = t.ShowStageImage, this.IFi = 1, this.WZa = t.IsRemind, this.YL0 = t.VersionGroupId, this.CloudGameTime = t.CloudGameTime, this.CloudGameIcon = t.CloudGameIcon, this.CloudGameDesc = t.CloudGameDesc, this.PayPackageType = t.Type, 0 < t.BuyCondition && (this.UnFinishedCondition = [], this.UnFinishedCondition.push(t.BuyCondition)), this.yhh = t.ProductId, this.DisclaimerText = t.DisclaimerText, ModelManager_1.ModelManager.RechargeModel.SetRechargeInfo(t.PayId, t.Amount, t.ProductId), this.he = t.GetName(), this.zL0()
     }
     PhraseFromTempData(t, i) {
         this.ItemId = t, this.ItemCount = i, this.IFi = -1;
@@ -174,27 +173,45 @@ class PayShopGoodsData {
         return this.yhh
     }
     GetIfNeedRemind() {
-        var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GoodsRemindMap, void 0);
-        if (t) {
-            t = t.get(this.IFi);
-            if (t) {
-                t = t.get(this.Id);
-                if (0 < this.pk && void 0 !== t) {
-                    if (0 < t && t > this.pk && t < this.UpdateTime) return !1
-                } else if (void 0 !== t && 0 < t) return !1
-            }
+        if (0 < this.YL0) {
+            const i = this.JL0();
+            var t = i.Get(this.Id);
+            return this.WZa && t !== this.YL0
         }
+        const i = this.ZL0();
+        var t = i.Get(this.Id),
+            t = void 0 === t ? void 0 : t >>> 0,
+            e = Math.floor(this.pk / PayShopDefine_1.MS_PER_SECOND),
+            s = Math.floor(this.UpdateTime / PayShopDefine_1.MS_PER_SECOND);
+        if (0 < this.pk && void 0 !== t) {
+            if (0 < t && e < t && t < s) return !1
+        } else if (void 0 !== t && 0 < t) return !1;
         return this.WZa
     }
     SaveRemindState(t) {
-        let i = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GoodsRemindMap, void 0),
-            e = (i = i || new Map).get(this.IFi);
-        e || (e = new Map, i.set(this.IFi, e));
-        var s = e.get(this.Id);
+        if (0 < this.YL0) {
+            const i = this.JL0();
+            return i.Get(this.Id) === this.YL0 ? -1 : (i.Set(this.Id, this.YL0), 0)
+        }
+        const i = this.ZL0();
+        var e = i.Get(this.Id),
+            e = void 0 === e ? void 0 : e >>> 0,
+            s = Math.floor(this.pk / PayShopDefine_1.MS_PER_SECOND),
+            h = Math.floor(this.UpdateTime / PayShopDefine_1.MS_PER_SECOND);
         if (0 === this.pk) {
-            if (void 0 !== s && 0 < s) return -1
-        } else if (void 0 !== s && s > this.pk && s < this.UpdateTime) return -1;
-        return e.set(this.Id, t), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GoodsRemindMap, i), 0
+            if (void 0 !== e && 0 < e) return -1
+        } else if (void 0 !== e && s < e && e < h) return -1;
+        s = Math.floor(t / PayShopDefine_1.MS_PER_SECOND);
+        return i.Set(this.Id, 0 | s), 0
+    }
+    JL0() {
+        return ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_VersionPayGiftRedDot)
+    }
+    ZL0() {
+        return ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_NormalPayGiftRedDot)
+    }
+    zL0() {
+        0 < this.YL0 && 0 !== this.UpdateType && Log_1.Log.CheckError() && Log_1.Log.Error("Shop", 106, "版本礼包不应同时配置周期刷新", ["goodsId", this.Id], ["versionGroupId", this.YL0], ["updateType", this.UpdateType])
     }
     GetCouponList() {
         var t = [];

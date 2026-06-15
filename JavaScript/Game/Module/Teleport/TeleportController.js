@@ -94,7 +94,7 @@ class TeleportController extends ControllerBase_1.ControllerBase {
     }
     static async TeleportToPositionNoLoading(e, o, r, t = !0) {
         var a;
-        return Global_1.Global.BaseCharacter?.IsValid() ? ((a = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(245)?.IsDriver) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 79, "无加载传送: 传送时正在驾驶载具, 切换为载具传送接口", ["Reason", r]), e = {
+        return Global_1.Global.BaseCharacter?.IsValid() ? ((a = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(246)?.IsDriver) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 79, "无加载传送: 传送时正在驾驶载具, 切换为载具传送接口", ["Reason", r]), e = {
             ClientReason: r,
             TargetPosition: e,
             TargetRotation: o,
@@ -104,7 +104,7 @@ class TeleportController extends ControllerBase_1.ControllerBase {
     }
     static eNf() {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(1);
-        return !!e && !!e.Entity.CheckGetComponent(245).VehicleEntity
+        return !!e && !!e.Entity.CheckGetComponent(246).VehicleEntity
     }
     static Fkl(e, o, r, t) {
         var a, l = ModelManager_1.ModelManager.CreatureModel.GetEntity(e);

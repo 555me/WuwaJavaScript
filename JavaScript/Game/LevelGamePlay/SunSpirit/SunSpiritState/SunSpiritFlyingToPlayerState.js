@@ -52,7 +52,7 @@ class SunSpiritFlyingToPlayerState extends SunSpiritFlyingEffectState_1.SunSpiri
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: SunSpiritFlyingToPlayerState.OnEnter 找不到已有位置，重设飞行起点", ["SpiritConfigId", this.SunSpiritData.ConfigId]);
             var t = Vector_1.Vector.Create(),
                 i = Quat_1.Quat.Create();
-            if (!(ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(this.GearConfigId)?.Entity?.GetComponent(345))?.GetSunSpiritSocketLocAndRot(this.GearSocketIndex, t, i)) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: SunSpiritFlyingToPlayerState.OnEnter 重设飞行起点位置失败", ["SpiritConfigId", this.SunSpiritData.ConfigId]), !1;
+            if (!(ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(this.GearConfigId)?.Entity?.GetComponent(349))?.GetSunSpiritSocketLocAndRot(this.GearSocketIndex, t, i)) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: SunSpiritFlyingToPlayerState.OnEnter 重设飞行起点位置失败", ["SpiritConfigId", this.SunSpiritData.ConfigId]), !1;
             this.SunSpiritData.SetLocationAndRotation(t, i)
         }
         return !0

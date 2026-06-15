@@ -44,12 +44,12 @@ class MotorcycleSimpleMoveToRailMoveData extends MotorcycleRailMoveDataBase_1.Mo
             let t = this.NCg.SourceVel.DotProduct(i);
             (MathUtils_1.MathUtils.IsNearlyZero(t) || t < 0) && (t = this.T8f.DefaultMoveSpeed), t = MathUtils_1.MathUtils.Clamp(t, this.QRf.MinSpeed, this.QRf.MaxSpeed), i.Multiply(t, this.Anr), this.Ql = o / t
         }
-        var e, s, h = this.OwnerEntity.GetComponent(220);
+        var e, s, h = this.OwnerEntity.GetComponent(221);
         for ([e, s] of this.zRf.CommonConfig.ModifyVehicleTagsOnEnter) s ? h?.AddTag(e) : h?.RemoveTag(e);
         return !0
     }
     OnExit() {
-        var t, i, o = this.OwnerEntity.GetComponent(220);
+        var t, i, o = this.OwnerEntity.GetComponent(221);
         for ([t, i] of this.zRf.CommonConfig.ModifyVehicleTagsOnExit) i ? o?.AddTag(t) : o?.RemoveTag(t)
     }
     OnTick(t) {
@@ -71,7 +71,7 @@ class MotorcycleSimpleMoveToRailMoveData extends MotorcycleRailMoveDataBase_1.Mo
     }
     b8f(t) {
         var i, o;
-        this.ojo.EnableBlockingCheck && !this.IsFinishMove && (i = this.OwnerEntity.GetComponent(250), o = this.OwnerEntity.GetComponent(252), i && o && o.VehicleMovement) && (i = this.UEf, this.Yxg.Set(this.I1e, this.cce.Quaternion(), Vector_1.Vector.OneVectorProxy), this.UEf = !o.VehicleMovement.IsValidTransform(this.Yxg.ToUeTransform(), void 0), this.UEf ? (o = i ? Math.min(t, this.T8f.MaxDeltaTimeForMoveUpdate) : 0, this.I8f += o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 39, "[MotorcycleSimpleMoveToRailMoveData] Blocked", ["BlockingTime", this.I8f])) : this.I8f = 0)
+        this.ojo.EnableBlockingCheck && !this.IsFinishMove && (i = this.OwnerEntity.GetComponent(251), o = this.OwnerEntity.GetComponent(253), i && o && o.VehicleMovement) && (i = this.UEf, this.Yxg.Set(this.I1e, this.cce.Quaternion(), Vector_1.Vector.OneVectorProxy), this.UEf = !o.VehicleMovement.IsValidTransform(this.Yxg.ToUeTransform(), void 0), this.UEf ? (o = i ? Math.min(t, this.T8f.MaxDeltaTimeForMoveUpdate) : 0, this.I8f += o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 39, "[MotorcycleSimpleMoveToRailMoveData] Blocked", ["BlockingTime", this.I8f])) : this.I8f = 0)
     }
 }
 exports.MotorcycleSimpleMoveToRailMoveData = MotorcycleSimpleMoveToRailMoveData;

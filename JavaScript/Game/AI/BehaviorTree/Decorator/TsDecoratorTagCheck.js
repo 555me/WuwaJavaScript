@@ -35,7 +35,7 @@ class TsDecoratorTagCheck extends UE.BTDecorator_BlueprintBase {
             if (!t) return this.TsDebugLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("BehaviorTree", 6, "TagCheck false. Blackboard1"), !1;
             if (!(i = EntitySystem_1.EntitySystem.Get(t))?.Valid) return this.TsDebugLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("BehaviorTree", 6, "TagCheck false. Blackboard2"), !1
         }
-        var o = i.GetComponent(220);
+        var o = i.GetComponent(221);
         if (1 === this.TsLogic) {
             for (let t = this.TsCheckTags.length - 1; 0 <= t; --t) {
                 var s = this.TsCheckTags[t],

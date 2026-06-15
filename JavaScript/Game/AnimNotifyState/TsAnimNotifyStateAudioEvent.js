@@ -14,10 +14,10 @@ const UE = require("ue"),
     DEFAULT_FADE_DURATION = 500;
 class TsAnimNotifyStateAudioEvent extends UE.KuroAnimNotifyState {
     constructor() {
-        super(...arguments), this.AudioEvent = void 0, this.SocketName = void 0, this.Follow = !0, this.KeepAlive = !1, this.FadeDuration = DEFAULT_FADE_DURATION, this.FadeCurve = 4, this.TrailingAudioEvent = void 0, this.TagProbabilityInfo = void 0, this.NotifyDuration = 0, this.HandleMap = new UE.TMap
+        super(...arguments), this.AudioEvent = void 0, this.SocketName = void 0, this.Follow = !0, this.KeepAlive = !1, this.FadeDuration = DEFAULT_FADE_DURATION, this.FadeCurve = 4, this.TrailingAudioEvent = void 0, this.TagProbabilityInfo = void 0, this.NotifyDuration = 0, this.HandleMap = new Map
     }
     Constructor() {
-        this.NotifyDuration = 0
+        this.NotifyDuration = 0, this.HandleMap = new Map
     }
     GetNotifyName() {
         return this.AudioEvent ? "AudioEvent: " + (0, AudioSystem_1.parseAudioEventPath)(this.AudioEvent) : "AudioEvent"
@@ -28,7 +28,7 @@ class TsAnimNotifyStateAudioEvent extends UE.KuroAnimNotifyState {
         o = e.GetOuter();
         if (Info_1.Info.IsGameRunning()) {
             if (o instanceof TsBaseCharacter_1.default) {
-                if ((o.GetEntityNoBlueprint()?.GetComponent(220))?.HasTag(1654452863)) return !1;
+                if ((o.GetEntityNoBlueprint()?.GetComponent(221))?.HasTag(1654452863)) return !1;
                 o = o.CharacterActorComponent?.GetReplaceEffect(t);
                 t = o ?? t
             }
@@ -46,25 +46,25 @@ class TsAnimNotifyStateAudioEvent extends UE.KuroAnimNotifyState {
         var i, o = t.GetOwner();
         if (!o?.IsValid()) return !1;
         if (GlobalData_1.GlobalData.GameInstance) {
-            const s = this.HandleMap.Get(o);
+            const s = this.HandleMap.get(o);
             s && (AudioSystem_1.AudioSystem.ExecuteAction(s, 0, {
                 TransitionDuration: this.FadeDuration,
                 TransitionFadeCurve: this.FadeCurve
-            }), this.HandleMap.Remove(o), ControllerHolder_1.ControllerHolder.GameAudioController.RemoveEvent(o, s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 56, "[Game.AnimNotifyState] StopEvent", ["Handle", s], ["AnimNotify", this.GetName()], ["AnimSequence", UE.KismetSystemLibrary.GetPathName(e)], ["Owner", t.GetOwner()?.GetName()]), i = this.TrailingAudioEvent && (0, AudioSystem_1.parseAudioEventPath)(this.TrailingAudioEvent)) && this.PostAudioEvent(i, t, e)
+            }), this.HandleMap.delete(o), ControllerHolder_1.ControllerHolder.GameAudioController.RemoveEvent(o, s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 56, "[Game.AnimNotifyState] StopEvent", ["Handle", s], ["AnimNotify", this.GetName()], ["AnimSequence", UE.KismetSystemLibrary.GetPathName(e)], ["Owner", t.GetOwner()?.GetName()]), i = this.TrailingAudioEvent && (0, AudioSystem_1.parseAudioEventPath)(this.TrailingAudioEvent)) && this.PostAudioEvent(i, t, e)
         } else {
-            const s = this.HandleMap.Get(o);
+            const s = this.HandleMap.get(o);
             s && (AudioSystem_1.AudioSystem.ExecuteAction(s, 0, {
                 TransitionDuration: this.FadeDuration,
                 TransitionFadeCurve: this.FadeCurve
-            }), this.HandleMap.Remove(o))
+            }), this.HandleMap.delete(o))
         }
         return !0
     }
     PostAudioEvent(t, e, i) {
         var o, s = e.GetOwner();
-        if (s?.IsValid()) return GlobalData_1.GlobalData.GameInstance ? void(this.Follow ? (o = ControllerHolder_1.ControllerHolder.GameAudioController.PostEvent(s, t, this.SocketName)) && (this.HandleMap.Set(s, o), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 56, "[Game.AnimNotifyState] PostEvent", ["EventName", t], ["Handle", o], ["AnimNotify", this.GetName()], ["AnimSequence", UE.KismetSystemLibrary.GetPathName(i)], ["Owner", e.GetOwner()?.GetName()]) : (o = e.D_GetSocketTransform(this.SocketName), (o = AudioSystem_1.AudioSystem.PostEvent(t, o)) && (this.HandleMap.Set(s, o), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 56, "[Game.AnimNotifyState] PostEvent", ["EventName", t], ["Handle", o], ["AnimNotify", this.GetName()], ["AnimSequence", UE.KismetSystemLibrary.GetPathName(i)], ["Owner", e.GetOwner()?.GetName()]))) : (o = AudioSystem_1.AudioSystem.GetAkComponent(s, {
+        if (s?.IsValid()) return GlobalData_1.GlobalData.GameInstance ? void(this.Follow ? (o = ControllerHolder_1.ControllerHolder.GameAudioController.PostEvent(s, t, this.SocketName)) && (this.HandleMap.set(s, o), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 56, "[Game.AnimNotifyState] PostEvent", ["EventName", t], ["Handle", o], ["AnimNotify", this.GetName()], ["AnimSequence", UE.KismetSystemLibrary.GetPathName(i)], ["Owner", e.GetOwner()?.GetName()]) : (o = e.D_GetSocketTransform(this.SocketName), (o = AudioSystem_1.AudioSystem.PostEvent(t, o)) && (this.HandleMap.set(s, o), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 56, "[Game.AnimNotifyState] PostEvent", ["EventName", t], ["Handle", o], ["AnimNotify", this.GetName()], ["AnimSequence", UE.KismetSystemLibrary.GetPathName(i)], ["Owner", e.GetOwner()?.GetName()]))) : (o = AudioSystem_1.AudioSystem.GetAkComponent(s, {
             SocketName: this.SocketName
-        }))?.IsValid() ? void((i = AudioSystem_1.AudioSystem.PostEvent(t, o)) && this.HandleMap.Set(s, i)) : void 0
+        }))?.IsValid() ? void((i = AudioSystem_1.AudioSystem.PostEvent(t, o)) && this.HandleMap.set(s, i)) : void 0
     }
 }
 exports.default = TsAnimNotifyStateAudioEvent;

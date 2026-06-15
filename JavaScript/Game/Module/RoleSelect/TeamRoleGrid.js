@@ -57,9 +57,7 @@ class TeamRoleGrid extends TeamRoleGridBase_1.TeamRoleGridBase {
                 SkillBranchIndex: T < 0 ? void 0 : T
             },
             i = (this.Apply(n), a.IsTrialRole() ? this.SetLevelAndLock() : (r = !a || !ModelManager_1.ModelManager.EditBattleTeamModel.CanAddRoleToEditTeam(l), this.SetLevelAndLock(void 0, r)), a.GetLevelData().GetLevel() < ModelManager_1.ModelManager.MowingTowerModel.AddLevel[0]),
-            t = (-1 !== ModelManager_1.ModelManager.MowingTowerModel.AddLevel[0] && i && this.SetAddLevelComponent(ModelManager_1.ModelManager.MowingTowerModel.AddLevel[0], i), a.GetLevelData().GetLevel() < ModelManager_1.ModelManager.HonamiStoryModel.AddLevel[0]),
-            g = (-1 !== ModelManager_1.ModelManager.HonamiStoryModel.AddLevel[0] && t && this.SetAddLevelComponent(ModelManager_1.ModelManager.HonamiStoryModel.AddLevel[0], t), this.SetIsDisable(_), ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(l));
-        this.SetSelected(g, !0)
+            t = (-1 !== ModelManager_1.ModelManager.MowingTowerModel.AddLevel[0] && i && this.SetAddLevelComponent(ModelManager_1.ModelManager.MowingTowerModel.AddLevel[0], i), a.GetLevelData().GetLevel() < ModelManager_1.ModelManager.HonamiStoryModel.AddLevel[0]); - 1 !== ModelManager_1.ModelManager.HonamiStoryModel.AddLevel[0] && t && this.SetAddLevelComponent(ModelManager_1.ModelManager.HonamiStoryModel.AddLevel[0], t), _ ? this.SetIsDisable(!0) : (this.SetIsDisable(!1), g = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(l), this.SetSelected(g, !0))
     }
     OnForceSelected() {
         this.SetSelected(!0, !0)

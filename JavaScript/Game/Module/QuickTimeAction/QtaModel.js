@@ -24,11 +24,11 @@ class QtaModel extends ModelBase_1.ModelBase {
     OnLeaveLevel() {
         return this.ZEl = 0, this.ClearPreloadCache(), this.tIl?.clear(), !0
     }
-    CreateQtaContext(e, s = void 0, i = 0, o = void 0) {
-        var r = this.GetQtaConfig(e);
-        if (r) {
+    CreateQtaContext(e, s = void 0, i = 0, r = void 0) {
+        var o = this.GetQtaConfig(e);
+        if (o) {
             let t = void 0;
-            if (0 === r.BaseConfig.QtaType) return (t = new QtaCustomizationContext_1.QtaCustomizationContext).QtaId = e, t.Source = i, t.HandleId = ++this.ZEl, t.ResultCallback = s, t.ExtraParams = o, t.SetConfig(r), t
+            if (0 === o.BaseConfig.QtaType) return (t = new QtaCustomizationContext_1.QtaCustomizationContext).QtaId = e, t.Source = i, t.HandleId = ++this.ZEl, t.ResultCallback = s, t.ExtraParams = r, t.SetConfig(o), t
         }
     }
     SetCurrentQta(t) {
@@ -94,49 +94,48 @@ class QtaModel extends ModelBase_1.ModelBase {
     GetQtaPromptResource(t, e, s = !1) {
         if (!s) return this.WOC.get(t)?.get(e);
         let i = this.WOC.get(t),
-            o = (i || (i = new Map, this.WOC.set(t, i)), i.get(e));
-        return o || (o = {}, i.set(e, o)), o.CueIds = [], o
+            r = (i || (i = new Map, this.WOC.set(t, i)), i.get(e));
+        return r || (r = {}, i.set(e, r)), r.CueIds = [], r
     }
     LoadQtaResource(t) {
         var e;
         return this.WOC.has(t) ? [] : (this.XOC(e = [], t), e)
     }
     XOC(s, i) {
-        var t, o = this.GetQtaConfig(i);
-        if (o) {
+        var r = this.GetQtaConfig(i);
+        if (r) {
             let e = void 0;
-            for (let t = 0; t < o.BaseConfig.InputConfig.Num(); t++)(e = o.BaseConfig.InputConfig.Get(t).Icon.ToAssetPathName()) && "None" !== e && (e.includes(UI_EDITOR_PATH) && (e = e.replace(UI_EDITOR_PATH, UI_RESOURCES_PATH)), s.push(this.YOC(i, e, UE.LGUITexturePackerSpriteData)));
-            for (let t = 0; t < o.Prompt.Num(); t++) {
-                var r = o.Prompt.Get(t);
-                if (r?.PromptContent) {
-                    const n = r.PromptType;
+            for (let t = 0; t < r.BaseConfig.InputConfig.Num(); t++)(e = r.BaseConfig.InputConfig.Get(t).Icon.ToAssetPathName()) && "None" !== e && (e.includes(UI_EDITOR_PATH) && (e = e.replace(UI_EDITOR_PATH, UI_RESOURCES_PATH)), s.push(this.YOC(i, e, UE.LGUITexturePackerSpriteData)));
+            for (let t = 0; t < r.Prompt.Num(); t++) {
+                var o = r.Prompt.Get(t);
+                if (o?.PromptContent) {
+                    const n = o.PromptType;
                     var a = this.GetQtaPromptResource(i, n, !0);
                     if (a) {
-                        a.Audio = r.PromptContent.Audio.ToAssetPathName();
-                        for (let t = 0; t < r.PromptContent.Cue.Num(); t++) {
-                            var h = r.PromptContent.Cue.Get(t);
+                        a.Audio = o.PromptContent.Audio.ToAssetPathName();
+                        for (let t = 0; t < o.PromptContent.Cue.Num(); t++) {
+                            var h = o.PromptContent.Cue.Get(t);
                             0 < h && a.CueIds.push(MathUtils_1.MathUtils.LongToNumber(MathUtils_1.MathUtils.BigIntToLong(h)))
                         }
-                    }(e = r.PromptContent.ScreenEffectType1.ToAssetPathName()) && "None" !== e && s.push(this.zOC(i, n, e, UE.EffectScreenPlayData_C)), (e = r.PromptContent.ScreenEffectType2.ToAssetPathName()) && "None" !== e && ResourceSystem_1.ResourceSystem.LoadTypeAsync("EffectModelPostProcess_C", () => {
+                    }(e = o.PromptContent.ScreenEffectType1.ToAssetPathName()) && "None" !== e && s.push(this.zOC(i, n, e, UE.EffectScreenPlayData_C)), (e = o.PromptContent.ScreenEffectType2.ToAssetPathName()) && "None" !== e && ResourceSystem_1.ResourceSystem.LoadTypeAsync("EffectModelPostProcess_C", () => {
                         s.push(this.zOC(i, n, e, UE.EffectModelPostProcess_C))
-                    }), (e = r.PromptContent.CameraShake.ToAssetPathName()) && "None" !== e && s.push(this.zOC(i, n, e, UE.Class)), (e = r.PromptContent.GamepadShake.ToAssetPathName()) && "None" !== e && s.push(this.zOC(i, n, e, UE.KuroForceFeedbackEffect))
+                    }), (e = o.PromptContent.CameraShake.ToAssetPathName()) && "None" !== e && s.push(this.zOC(i, n, e, UE.Class)), (e = o.PromptContent.GamepadShake.ToAssetPathName()) && "None" !== e && s.push(this.zOC(i, n, e, UE.KuroForceFeedbackEffect))
                 }
             }
-            0 === o.BaseConfig.QtaType && (t = o.BaseConfig.CustomizationConfig?.DaConfig) && (t = t.ToAssetPathName()) && "None" !== t && s.push(this.YOC(i, t, UE.BP_QtaCustomizationBase_C))
         }
     }
-    async YOC(s, i, o) {
-        const r = new CustomPromise_1.CustomPromise;
-        return ResourceSystem_1.ResourceSystem.LoadAsync(i, o, t => {
+    async YOC(s, i, r) {
+        const o = new CustomPromise_1.CustomPromise;
+        return ResourceSystem_1.ResourceSystem.LoadAsync(i, r, t => {
             var e;
-            t ? (e = this.GetQtaUiResource(s, !0)) && (o.StaticClass().IsChildOf(UE.LGUITexturePackerSpriteData.StaticClass()) ? e.Icon = t : o.StaticClass().IsChildOf(UE.BP_QtaCustomizationBase_C.StaticClass()) && (e.Da = t)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 96, "Qta资源加载失败", ["qtaId", s], ["path", i]), r.SetResult(!!t)
-        }, 100), r.Promise
+            t ? (e = this.GetQtaUiResource(s, !0)) && r.StaticClass().IsChildOf(UE.LGUITexturePackerSpriteData.StaticClass()) && (e.Icon = t) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 96, "Qta资源加载失败", ["qtaId", s], ["path", i]), o.SetResult(!!t)
+        }, 100), o.Promise
     }
-    async zOC(s, i, o, r) {
+    async zOC(s, i, r, o) {
         const a = new CustomPromise_1.CustomPromise;
-        return ResourceSystem_1.ResourceSystem.LoadAsync(o, r, t => {
+        return ResourceSystem_1.ResourceSystem.LoadAsync(r, o, t => {
             var e;
-            t ? ((e = this.GetQtaPromptResource(s, i, !0)) && (r.StaticClass().IsChildOf(UE.EffectScreenPlayData_C.StaticClass()) ? e.ScreenEffect1 = t : r.StaticClass().IsChildOf(UE.EffectModelPostProcess_C.StaticClass()) ? (e.ScreenEffect2 = t, e.ScreenEffect2Path = o) : r.StaticClass().IsChildOf(UE.CameraShakeBase.StaticClass()) ? e.CameraShake = t : r.StaticClass().IsChildOf(UE.KuroForceFeedbackEffect.StaticClass()) && (e.GamepadShake = t)), a.SetResult(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 96, "Qta资源加载失败", ["qtaId", s], ["path", o]), a.SetResult(!1))
+            t ? ((e = this.GetQtaPromptResource(s, i, !0)) && (o.StaticClass().IsChildOf(UE.EffectScreenPlayData_C.StaticClass()) ? e.ScreenEffect1 = t : o.StaticClass().IsChildOf(UE.EffectModelPostProcess_C.StaticClass()) ? (e.ScreenEffect2 = t, e.ScreenEffect2Path = r) : o.StaticClass().IsChildOf(UE.CameraShakeBase.StaticClass()) ? e.CameraShake = t : o.StaticClass().IsChildOf(UE.KuroForceFeedbackEffect.StaticClass()) && (e.GamepadShake = t)), a.SetResult(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 96, "Qta资源加载失败", ["qtaId", s], ["path", r]), a.SetResult(!1))
         }, 100), a.Promise
     }
     ClearPreloadCache(t) {

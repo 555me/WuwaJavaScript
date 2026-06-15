@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.PhoneMsgTipViewA = void 0;
 const UE = require("ue"),
-    ConfigManager_1 = require("../../../Manager/ConfigManager"),
+    ModelManager_1 = require("../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
     LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
 class PhoneMsgTipViewA extends UiPanelBase_1.UiPanelBase {
@@ -27,7 +27,8 @@ class PhoneMsgTipViewA extends UiPanelBase_1.UiPanelBase {
     }
     OnRefreshByData(e) {
         this.wlf = e;
-        var s, e = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatPartnerConfig(this.wlf.WhichChat);
+        var s, e = this.wlf.WhichChat,
+            e = ModelManager_1.ModelManager.PhoneMsgModel.GetChatPartnerConfigNew(e);
         this.wlf && e && ((s = this.GetText(6)).bGameRichText = !0, s.richText = !0, s = e.Icon, this.SetTextureByPath(s, this.GetTexture(1)))
     }
     OnBeforeDestroy() {

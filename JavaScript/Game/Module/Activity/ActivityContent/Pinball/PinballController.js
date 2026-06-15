@@ -33,12 +33,12 @@ class PinballController extends ActivityControllerBase_1.ActivityControllerBase 
                 t = e.frp;
                 t && i.UpDateLevelFormationData(t), i.UpdateRoleWeaponRedDot()
             }
-        }, this.D2p = e => {
+        }, this.v3p = e => {
             var i, t = ModelManager_1.ModelManager.PinballModel?.ActivityData;
             t && (i = t.GetPreGuideQuestIds())?.length && (0 === e || i.includes(e)) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id)
-        }, this.hXC = () => !!this.CheckInPinballBattleDungeon() && (ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon(), !0)
+        }, this.ZQC = () => !!this.CheckInPinballBattleDungeon() && (ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon(), !0)
     }
-    NVp() {
+    e$p() {
         return !!ModelManager_1.ModelManager.GameModeModel?.IsMulti && (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("PinballMultiTips"), !0)
     }
     OnRegisterNetEvent() {
@@ -48,10 +48,10 @@ class PinballController extends ActivityControllerBase_1.ActivityControllerBase 
         Net_1.Net.UnRegister(19600)
     }
     OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestRedDotStateChange, this.D2p)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestRedDotStateChange, this.v3p)
     }
     OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestRedDotStateChange, this.D2p)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestRedDotStateChange, this.v3p)
     }
     async OnOpenSubView(e, i = 0) {
         return "PinballMainRootView" === e && await this.OpenMainRootView(), Promise.resolve(!1)
@@ -96,27 +96,27 @@ class PinballController extends ActivityControllerBase_1.ActivityControllerBase 
         }
     }
     async OpenLevelView(e, i) {
-        return !this.NVp() && (e = {
+        return !this.e$p() && (e = {
             ChildView: "PinballLevelView",
             LevelId: e,
             IsFromInstanceDungeon: i
         }, void 0 !== await UiManager_1.UiManager.OpenViewAsync("PinballMainRootView", e))
     }
     async OpenTowerLevelView(e, i) {
-        return !this.NVp() && (e = {
+        return !this.e$p() && (e = {
             ChildView: "PinballTowerLevelView",
             LevelId: e,
             IsFromInstanceDungeon: i
         }, void 0 !== await UiManager_1.UiManager.OpenViewAsync("PinballMainRootView", e))
     }
     async OpenDailyLevelView(e) {
-        return !this.NVp() && (e = {
+        return !this.e$p() && (e = {
             ChildView: "PinballDailyLevelView",
             IsFromInstanceDungeon: e
         }, void 0 !== await UiManager_1.UiManager.OpenViewAsync("PinballMainRootView", e))
     }
     async OpenMainRootView(e) {
-        if (this.NVp()) return !1;
+        if (this.e$p()) return !1;
         let i = e;
         return i = i || {
             ChildView: "PinballMainView"
@@ -148,18 +148,18 @@ class PinballController extends ActivityControllerBase_1.ActivityControllerBase 
         e = {
             BossTypeId: e,
             AddMask: !0,
-            CloseTime: this.kTp(5)
+            CloseTime: this.WLp(5)
         };
         UiManager_1.UiManager.OpenView("PinballBossComingTipsView", e)
     }
     ShowFailureTips(i) {
-        this.S6p();
+        this.NWp();
         var e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel?.WorldConfigCache?.SettleDelay ?? 0;
         TimerSystem_1.TimerSystem.Delay(() => {
             var e = {
                 CloseCallback: i,
                 AddMask: !0,
-                CloseTime: this.kTp(2)
+                CloseTime: this.WLp(2)
             };
             UiManager_1.UiManager.OpenView("PinballFailureTipsView", e)
         }, e)
@@ -168,36 +168,36 @@ class PinballController extends ActivityControllerBase_1.ActivityControllerBase 
         var t = UiManager_1.UiManager.GetViewByName("PinballRoleSkillReleaseTipsView");
         t ? t.AddNewRole(e) : (t = {
             RoleId: e,
-            CloseTime: this.kTp(4),
+            CloseTime: this.WLp(4),
             CloseCallback: i
         }, UiManager_1.UiManager.OpenView("PinballRoleSkillReleaseTipsView", t))
     }
     ShowSuccessTips(i) {
-        this.S6p();
+        this.NWp();
         var e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel?.WorldConfigCache?.SettleDelay ?? 0;
         TimerSystem_1.TimerSystem.Delay(() => {
             var e = {
                 CloseCallback: i,
                 AddMask: !0,
-                CloseTime: this.kTp(1)
+                CloseTime: this.WLp(1)
             };
             UiManager_1.UiManager.OpenView("PinballSuccessTipsView", e)
         }, e)
     }
-    S6p() {
+    NWp() {
         UiManager_1.UiManager.GetViewByName("CommonGameMainView")?.SetMaskItemActive(!0)
     }
     ShowBossSkillTips(e) {
         e = {
             TextId: e,
-            CloseTime: this.kTp(6)
+            CloseTime: this.WLp(6)
         };
         UiManager_1.UiManager.OpenView("PinballBossSkillTipsView", e)
     }
     ShowRoleSkillMaxTips(e) {
         e = {
             RoleId: e,
-            CloseTime: this.kTp(3),
+            CloseTime: this.WLp(3),
             MoveToBehind: !0
         };
         UiManager_1.UiManager.OpenView("PinballRoleSkillMaxTipsView", e)
@@ -208,11 +208,11 @@ class PinballController extends ActivityControllerBase_1.ActivityControllerBase 
             MaxWave: i,
             CloseCallback: t,
             AddMask: !0,
-            CloseTime: this.kTp(0)
+            CloseTime: this.WLp(0)
         };
         UiManager_1.UiManager.OpenView("PinballWaveStartTipsView", e)
     }
-    kTp(e) {
+    WLp(e) {
         return ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.WorldConfigCache?.TipsTime?.get(e)
     }
     r6C(e) {
@@ -257,7 +257,7 @@ class PinballController extends ActivityControllerBase_1.ActivityControllerBase 
     }
     OpenConfirmBackWorld() {
         var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(254);
-        e.FunctionMap.set(2, this.hXC), this.OpenPinballSmallConfirmBoxView(e)
+        e.FunctionMap.set(2, this.ZQC), this.OpenPinballSmallConfirmBoxView(e)
     }
     CheckInPinballBattleDungeon() {
         var e;

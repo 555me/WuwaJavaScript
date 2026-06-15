@@ -25,7 +25,7 @@ class PerformActionChangeMaterial extends(exports.PerformAction = PerformAction)
     }
     Register(t) {
         super.Register(t);
-        t = t.GetComponent(202);
+        t = t.GetComponent(203);
         this.NpcMatController = t.MaterialController
     }
     UnRegister() {

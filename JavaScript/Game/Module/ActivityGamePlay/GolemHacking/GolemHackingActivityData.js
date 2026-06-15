@@ -16,12 +16,12 @@ class GolemHackingActivityData extends ActivityData_1.ActivityBaseData {
         super(...arguments), this.LevelGroup = new Map, this.LevelUnlock = new Map, this.LevelInfo = new Map, this.CurrentConfigId = void 0
     }
     OnInit(t) {
-        t = t.LIp;
-        void 0 !== t && this.UpdateLevelInfo(t.bIp)
+        t = t.TRp;
+        void 0 !== t && this.UpdateLevelInfo(t.RRp)
     }
     PhraseEx(t) {
-        t = t.LIp;
-        void 0 !== t && this.UpdateLevelInfo(t.bIp)
+        t = t.TRp;
+        void 0 !== t && this.UpdateLevelInfo(t.RRp)
     }
     GetExDataRedPointShowState() {
         return this.CheckRedDot()
@@ -56,10 +56,10 @@ class GolemHackingActivityData extends ActivityData_1.ActivityBaseData {
     OnLevelClear(t) {
         var o = this.LevelUnlock.get(t);
         const e = this.LevelInfo.get(t);
-        if (e.State = Protocol_1.Aki.Protocol.PIp.Proto_GolemCrackFinished, o)
+        if (e.State = Protocol_1.Aki.Protocol.bRp.Proto_GolemCrackFinished, o)
             for (const r of o) {
                 const e = this.LevelInfo.get(r);
-                e.State === Protocol_1.Aki.Protocol.PIp.Proto_GolemCrackLocked && e.UnlockTime <= TimeUtil_1.TimeUtil.GetServerTime() && (e.State = Protocol_1.Aki.Protocol.PIp.Proto_GolemCrackUnlocked)
+                e.State === Protocol_1.Aki.Protocol.bRp.Proto_GolemCrackLocked && e.UnlockTime <= TimeUtil_1.TimeUtil.GetServerTime() && (e.State = Protocol_1.Aki.Protocol.bRp.Proto_GolemCrackUnlocked)
             }
     }
     GetGroupProgressState() {
@@ -71,7 +71,7 @@ class GolemHackingActivityData extends ActivityData_1.ActivityBaseData {
                 e += i.LevelGroup.length;
                 for (const c of i.LevelGroup) {
                     var n = this.LevelInfo.get(c);
-                    o += n.State === Protocol_1.Aki.Protocol.PIp.Proto_GolemCrackFinished ? 1 : 0, n.State !== Protocol_1.Aki.Protocol.PIp.Proto_GolemCrackFinished && (t = !1)
+                    o += n.State === Protocol_1.Aki.Protocol.bRp.Proto_GolemCrackFinished ? 1 : 0, n.State !== Protocol_1.Aki.Protocol.bRp.Proto_GolemCrackFinished && (t = !1)
                 }
             } if (0 < e && t) {
             var s = this.LevelGroup.get(GolemHackingGameDefine_1.GOLEM_HACKING_BONUS_LEVEL_GROUP_ID);
@@ -79,7 +79,7 @@ class GolemHackingActivityData extends ActivityData_1.ActivityBaseData {
                 e += s.LevelGroup.length;
                 for (const a of s.LevelGroup) {
                     var l = this.LevelInfo.get(a);
-                    o += l.State === Protocol_1.Aki.Protocol.PIp.Proto_GolemCrackFinished ? 1 : 0
+                    o += l.State === Protocol_1.Aki.Protocol.bRp.Proto_GolemCrackFinished ? 1 : 0
                 }
             }
         }
@@ -91,7 +91,7 @@ class GolemHackingActivityData extends ActivityData_1.ActivityBaseData {
         t = this.LevelGroup.get(t);
         for (const i of t.LevelGroup) {
             var r = this.LevelInfo.get(i);
-            o += r.State === Protocol_1.Aki.Protocol.PIp.Proto_GolemCrackFinished ? 1 : 0, e += r.State === Protocol_1.Aki.Protocol.PIp.Proto_GolemCrackLocked ? 1 : 0
+            o += r.State === Protocol_1.Aki.Protocol.bRp.Proto_GolemCrackFinished ? 1 : 0, e += r.State === Protocol_1.Aki.Protocol.bRp.Proto_GolemCrackLocked ? 1 : 0
         }
         return o === t.LevelGroup.length ? [2, o, o] : e === t.LevelGroup.length ? [0, e, e] : [1, o, t.LevelGroup.length]
     }
@@ -101,7 +101,7 @@ class GolemHackingActivityData extends ActivityData_1.ActivityBaseData {
         for ([t, o] of this.LevelGroup)
             if (t !== GolemHackingGameDefine_1.GOLEM_HACKING_BONUS_LEVEL_GROUP_ID) {
                 r.push(o);
-                for (const n of o.LevelGroup) this.LevelInfo.get(n).State !== Protocol_1.Aki.Protocol.PIp.Proto_GolemCrackFinished && (i = !1)
+                for (const n of o.LevelGroup) this.LevelInfo.get(n).State !== Protocol_1.Aki.Protocol.bRp.Proto_GolemCrackFinished && (i = !1)
             } return i && (e = this.LevelGroup.get(GolemHackingGameDefine_1.GOLEM_HACKING_BONUS_LEVEL_GROUP_ID), r.push(e)), r.sort((t, o) => t.Group - o.Group), r
     }
     GetGroupLevels(t) {
@@ -144,7 +144,7 @@ class GolemHackingActivityData extends ActivityData_1.ActivityBaseData {
         return !1
     }
     CheckLevelRedDot(t) {
-        if (this.LevelInfo.get(t)?.State === Protocol_1.Aki.Protocol.PIp.Proto_GolemCrackLocked) return !1;
+        if (this.LevelInfo.get(t)?.State === Protocol_1.Aki.Protocol.bRp.Proto_GolemCrackLocked) return !1;
         t = GolemCrackById_1.configGolemCrackById.GetConfig(t);
         if (!t) return !1;
         var o = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_GolemCrack);
@@ -154,7 +154,7 @@ class GolemHackingActivityData extends ActivityData_1.ActivityBaseData {
     }
     CheckIsUnlockWhenTimeUnlock(t) {
         for (const r of this.LevelGroup.get(t).LevelGroup)
-            for (var [o, e] of this.LevelUnlock) e.includes(r) && this.LevelInfo.get(o).State === Protocol_1.Aki.Protocol.PIp.Proto_GolemCrackFinished && (this.LevelInfo.get(r).State = Protocol_1.Aki.Protocol.PIp.Proto_GolemCrackUnlocked)
+            for (var [o, e] of this.LevelUnlock) e.includes(r) && this.LevelInfo.get(o).State === Protocol_1.Aki.Protocol.bRp.Proto_GolemCrackFinished && (this.LevelInfo.get(r).State = Protocol_1.Aki.Protocol.bRp.Proto_GolemCrackUnlocked)
     }
 }
 exports.GolemHackingActivityData = GolemHackingActivityData;

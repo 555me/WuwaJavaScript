@@ -11,67 +11,61 @@ const Log_1 = require("../../../Core/Common/Log"),
     InputEnums_1 = require("../../Input/InputEnums");
 class PhotoCameraHandler {
     Clear() {}
-    AddPitchInput(t) {}
-    AddYawInput(t) {}
+    AddPitchInput(e) {}
+    AddYawInput(e) {}
     ApplyCameraDelta() {}
-    SetFov(t) {}
+    SetFov(e) {}
     GetCameraInitializeFov() {
         return 0
     }
-    ClearInput() {}
 }
 class FightCameraHandler extends(exports.PhotoCameraHandler = PhotoCameraHandler) {
     constructor() {
-        super(...arguments), this.x4p = 0, this.BQd = 60, this.kQd = 90, this.dUo = 0, this.mUo = 0, this.B4p = 0, this.k4p = 0
+        super(...arguments), this.xYp = 0, this.BQd = 60, this.kQd = 90, this.dUo = 0, this.mUo = 0, this.BYp = 0, this.kYp = 0
     }
-    Init(t) {
-        t = t.CameraComponent;
-        this.x4p = t.FieldOfView, this.B4p = CommonParamById_1.configCommonParamById.GetIntConfig("CameraSourceMaxPitch"), this.k4p = CommonParamById_1.configCommonParamById.GetIntConfig("CameraSourceMinPitch"), this.BQd = CommonParamById_1.configCommonParamById.GetIntConfig("CaptureCollectCameraMinFov"), this.kQd = CommonParamById_1.configCommonParamById.GetIntConfig("CaptureCollectCameraMaxFov")
+    Init(e) {
+        e = e.CameraComponent;
+        this.xYp = e.FieldOfView, this.BYp = CommonParamById_1.configCommonParamById.GetIntConfig("CameraSourceMaxPitch"), this.kYp = CommonParamById_1.configCommonParamById.GetIntConfig("CameraSourceMinPitch"), this.BQd = CommonParamById_1.configCommonParamById.GetIntConfig("CaptureCollectCameraMinFov"), this.kQd = CommonParamById_1.configCommonParamById.GetIntConfig("CaptureCollectCameraMaxFov")
     }
     Clear() {
-        CameraController_1.CameraController.FightCamera.LogicComponent.DesiredCamera.Fov = this.x4p, this.ClearInput()
+        CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.DesiredCamera.Fov = this.xYp
     }
     GetCameraInitializeFov() {
-        return this.x4p
+        return this.xYp
     }
-    SetFov(t) {
-        t = MathUtils_1.MathUtils.Clamp(t, this.BQd, this.kQd);
-        CameraController_1.CameraController.FightCamera.LogicComponent.DesiredCamera.Fov = t
+    SetFov(e) {
+        e = MathUtils_1.MathUtils.Clamp(e, this.BQd, this.kQd);
+        CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.DesiredCamera.Fov = e
     }
-    MoveUp(t) {}
-    MoveRight(t) {}
-    MoveForward(t) {}
-    AddPitchInput(t) {
-        var e;
-        0 === t || (e = CameraController_1.CameraController.GetPlayerCameraManager().GetCameraRotation().Pitch, 0 < t && e >= this.B4p) || t < 0 && e <= this.k4p || (this.dUo = t)
+    MoveUp(e) {}
+    MoveRight(e) {}
+    MoveForward(e) {}
+    AddPitchInput(e) {
+        var t;
+        0 === e || (t = CameraController_1.CameraController.GetMainPlayerCameraManager().GetCameraRotation().Pitch, 0 < e && t >= this.BYp) || e < 0 && t <= this.kYp || (this.dUo = e)
     }
-    AddYawInput(t) {
-        0 !== t && (this.mUo = t)
+    AddYawInput(e) {
+        0 !== e && (this.mUo = e)
     }
     ApplyCameraDelta() {
-        var t;
-        0 === this.dUo && 0 === this.mUo || Global_1.Global.BaseCharacter && ((t = Global_1.Global.BaseCharacter.GetEntityNoBlueprint()?.GetComponent(69)) && (t.HandleInputAxis(InputEnums_1.EInputAxis.LookUp, -this.dUo), t.HandleInputAxis(InputEnums_1.EInputAxis.Turn, this.mUo)), this.dUo = 0, this.mUo = 0)
-    }
-    ClearInput() {
-        this.dUo = 0, this.mUo = 0;
-        var t = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(69);
-        t && (t.ClearSingleAxisInput(InputEnums_1.EInputAxis.LookUp, !1), t.ClearSingleAxisInput(InputEnums_1.EInputAxis.Turn, !1))
+        var e;
+        0 === this.dUo && 0 === this.mUo || Global_1.Global.BaseCharacter && ((e = Global_1.Global.BaseCharacter.GetEntityNoBlueprint()?.GetComponent(69)) && (e.HandleInputAxis(InputEnums_1.EInputAxis.LookUp, -this.dUo), e.HandleInputAxis(InputEnums_1.EInputAxis.Turn, this.mUo)), this.dUo = 0, this.mUo = 0)
     }
 }
 exports.FightCameraHandler = FightCameraHandler;
 class PhotographQuickModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.q4p = void 0
+        super(...arguments), this.qYp = void 0
     }
     GetHandler() {
-        return this.q4p
+        return this.qYp
     }
     ClearHandler() {
-        this.q4p?.Clear(), this.q4p = void 0
+        this.qYp?.Clear(), this.qYp = void 0
     }
     InitHandlerForCaptureCollect() {
-        var t, e = CameraController_1.CameraController.GetPlayerCameraManager().ViewTarget.Target;
-        e ? ((t = new FightCameraHandler).Init(e), this.q4p = t) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 96, "InitHandlerForCaptureCollect 缺少相机Actor")
+        var e, t = CameraController_1.CameraController.GetMainPlayerCameraManager().ViewTarget.Target;
+        t ? ((e = new FightCameraHandler).Init(t), this.qYp = e) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 96, "InitHandlerForCaptureCollect 缺少相机Actor")
     }
 }
 exports.PhotographQuickModel = PhotographQuickModel;

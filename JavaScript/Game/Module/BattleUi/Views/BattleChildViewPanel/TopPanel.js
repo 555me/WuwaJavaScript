@@ -57,7 +57,7 @@ const UE = require("ue"),
     battleUiChildren = [4, 3, 2, 1];
 class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     constructor() {
-        super(...arguments), this.Vet = void 0, this.Het = void 0, this.jet = void 0, this.Wet = void 0, this.Ket = void 0, this.ZB1 = void 0, this.dau = void 0, this.Qet = void 0, this.JOm = void 0, this.Xet = void 0, this.$et = void 0, this.Yet = void 0, this.Jet = void 0, this.zet = void 0, this.pCa = void 0, this.bG_ = void 0, this.SJ1 = void 0, this.H9a = void 0, this.w_c = void 0, this.wF1 = void 0, this.Zet = void 0, this.fDn = void 0, this.Sml = void 0, this.XWl = void 0, this.BMl = void 0, this.YWl = void 0, this.sQd = void 0, this.Rim = void 0, this.zom = void 0, this.bqm = void 0, this.pO_ = void 0, this.NL1 = void 0, this.laC = void 0, this._aC = void 0, this.uaC = void 0, this.caC = void 0, this.$WC = void 0, this.Oze = !1, this.Wot = !1, this.R10 = void 0, this.eet = t => {
+        super(...arguments), this.Vet = void 0, this.Het = void 0, this.jet = void 0, this.Wet = void 0, this.Ket = void 0, this.ZB1 = void 0, this.dau = void 0, this.Qet = void 0, this.JOm = void 0, this.Xet = void 0, this.$et = void 0, this.Yet = void 0, this.Jet = void 0, this.zet = void 0, this.pCa = void 0, this.bG_ = void 0, this.SJ1 = void 0, this.H9a = void 0, this.w_c = void 0, this.wF1 = void 0, this.Zet = void 0, this.fDn = void 0, this.Sml = void 0, this.XWl = void 0, this.BMl = void 0, this.YWl = void 0, this.sQd = void 0, this.Rim = void 0, this.zom = void 0, this.bqm = void 0, this.pO_ = void 0, this.NL1 = void 0, this.laC = void 0, this._aC = void 0, this.uaC = void 0, this.caC = void 0, this.$WC = void 0, this.Oze = !1, this.Wot = !1, this.sev = void 0, this.eet = t => {
             var e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t.Id);
             e && e.GetSilentAreaShowInfo() && this.zet.StartShow(t.Id, e)
         }, this.oet = (t, e) => {
@@ -247,23 +247,23 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         t && e ? this.zet.StartShow(e, t) : this.zet.EndShow()
     }
     zWl() {
-        this.L10().then(() => {
+        this.aev().then(() => {
             this.IsDestroyOrDestroying || (this.YWl?.ShowBattleVisibleChildView(), this.XWl?.ShowBattleVisibleChildView())
         })
     }
     async art() {
-        Info_1.Info.IsInGamepad() ? await this.L10() : this.GetItem(41)?.SetUIActive(!1)
+        Info_1.Info.IsInGamepad() ? await this.aev() : this.GetItem(41)?.SetUIActive(!1)
     }
     async lza() {
         ModelManager_1.ModelManager.SkillButtonUiModel.GamepadData?.RefreshButtonData(), await this.JWl(), await this.ZWl(), this.Wot = !0
     }
-    async L10() {
-        this.Wot || (this.R10 || (this.R10 = this.lza().finally(() => {
-            this.R10 = void 0
-        })), await this.R10)
+    async aev() {
+        this.Wot || (this.sev || (this.sev = this.lza().finally(() => {
+            this.sev = void 0
+        })), await this.sev)
     }
     async GetEntitySequenceButtonRootAsync() {
-        return Info_1.Info.IsInGamepad() ? this.GetItem(41) ? (await this.L10(), this.YWl?.GetPanelItem("EntitySequenceButtonRoot")) : void 0 : this.GetItem(39)
+        return Info_1.Info.IsInGamepad() ? this.GetItem(41) ? (await this.aev(), this.YWl?.GetPanelItem("EntitySequenceButtonRoot")) : void 0 : this.GetItem(39)
     }
     Gv1() {
         return ModelManager_1.ModelManager.RoguelikeModel.CheckInRoguelike() || ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsInWeeklyRogue() || ControllerHolder_1.ControllerHolder.MapRogueController.CheckInMapRogueInstance()
@@ -388,7 +388,7 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     }
     async Utt() {
         var t = this.GetItem(8);
-        (await this.BNp(t, "FunctionRole", 10001, !0)).BindOnClicked(this.mtt)
+        (await this.s9p(t, "FunctionRole", 10001, !0)).BindOnClicked(this.mtt)
     }
     async Att() {
         var t = this.GetItem(9);
@@ -437,7 +437,7 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
             };
         this.Zet = await this.NewStaticChildViewAsync(t.GetOwner(), BattleTowerButton_1.BattleTowerButton, e), this.Zet.BindOnClicked(this.ftt)
     }
-    async BNp(t, e = void 0, i = void 0, s = !1, a = !0, n = 3) {
+    async s9p(t, e = void 0, i = void 0, s = !1, a = !0, n = 3) {
         e = {
             RedDotName: e,
             FunctionType: i,

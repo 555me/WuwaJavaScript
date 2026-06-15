@@ -155,7 +155,7 @@ class VisionRecommendModel extends ModelBase_1.ModelBase {
         }, this.Jwu = (t, e, o) => {
             t = t.GetIfHaveRecommendSubProp(o), e = e.GetIfHaveRecommendSubProp(o);
             return t && !e ? -1 : e && !t ? 1 : 0
-        }, this.VDp = (t, e, o) => {
+        }, this.K2p = (t, e, o) => {
             var r = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleCostAttrRecommendInfo(o, t.GetCost())?.GetSubAttrRecommendInfo();
             if (!r || 0 === r.length) return 0;
             let i = 0;
@@ -189,13 +189,13 @@ class VisionRecommendModel extends ModelBase_1.ModelBase {
         }, this.UU1 = (t, e) => {
             t = t.GetCost();
             return e.GetCost() - t
-        }, this.HDp = (t, e) => e.GetIncrId() - t.GetIncrId(), this.jDp = (t, e, o) => {
-            t = this.$Dp(this.WDp(t), this.GetRoleCostAttrRecommendInfo(o, t.GetCost())?.GetMainAttrRecommendInfo() ?? []), o = this.$Dp(this.WDp(e), this.GetRoleCostAttrRecommendInfo(o, e.GetCost())?.GetMainAttrRecommendInfo() ?? []);
+        }, this.Q2p = (t, e) => e.GetIncrId() - t.GetIncrId(), this.X2p = (t, e, o) => {
+            t = this.Y2p(this.z2p(t), this.GetRoleCostAttrRecommendInfo(o, t.GetCost())?.GetMainAttrRecommendInfo() ?? []), o = this.Y2p(this.z2p(e), this.GetRoleCostAttrRecommendInfo(o, e.GetCost())?.GetMainAttrRecommendInfo() ?? []);
             return 0 === t && 0 === o ? 0 : o - t
-        }, this.KDp = (t, e, o) => {
-            t = this.$Dp(this.QDp(t), this.GetRoleCostAttrRecommendInfo(o, t.GetCost())?.GetSubAttrRecommendInfo() ?? []), o = this.$Dp(this.QDp(e), this.GetRoleCostAttrRecommendInfo(o, e.GetCost())?.GetSubAttrRecommendInfo() ?? []);
+        }, this.J2p = (t, e, o) => {
+            t = this.Y2p(this.Z2p(t), this.GetRoleCostAttrRecommendInfo(o, t.GetCost())?.GetSubAttrRecommendInfo() ?? []), o = this.Y2p(this.Z2p(e), this.GetRoleCostAttrRecommendInfo(o, e.GetCost())?.GetSubAttrRecommendInfo() ?? []);
             return 0 === t && 0 === o ? 0 : o - t
-        }, this.$Dp = (t, r) => 0 === t.length || 0 === r.length ? 0 : t.reduce((t, e) => {
+        }, this.Y2p = (t, r) => 0 === t.length || 0 === r.length ? 0 : t.reduce((t, e) => {
             var o = r.find(t => t.GetAttrId() === e);
             return t + (o ? o.GetUsage() : 0)
         }, 0), this.vLu = [this.Xwu, this.Ywu, this.zwu, this.Jwu, this.Zwu, this.jRt, this.CLu], this.yLu = [this.jFu, this.UU1, this.Ywu, this.zwu, this.Jwu, this.Zwu, this.jRt, this.CLu]
@@ -287,7 +287,7 @@ class VisionRecommendModel extends ModelBase_1.ModelBase {
                 e = 0,
                 o = 0;
             for (const a of i) 1 === a.Count ? t = a.GroupId : 0 === e ? e = a.GroupId : 0 === o && (o = a.GroupId);
-            this.XDp(r, t, e, o, n)
+            this.eqp(r, t, e, o, n)
         } else 1 === s ? this.MLu(r, e, t, o, n) : this.ELu(r, e, o, n);
         return n
     }
@@ -363,7 +363,7 @@ class VisionRecommendModel extends ModelBase_1.ModelBase {
             }), r
         }
     }
-    WDp(t) {
+    z2p(t) {
         t = t.GetPhantomMainProp();
         if (0 === t.length) return [];
         var e = [];
@@ -373,7 +373,7 @@ class VisionRecommendModel extends ModelBase_1.ModelBase {
         }
         return e
     }
-    QDp(t) {
+    Z2p(t) {
         var e = [];
         for (const r of t.GetPhantomSubProp()) {
             var o = r.Yws;
@@ -399,19 +399,19 @@ class VisionRecommendModel extends ModelBase_1.ModelBase {
         }
         return e
     }
-    XDp(o, r, i, s, n) {
+    eqp(o, r, i, s, n) {
         var a = this.Bo_(o);
         if (a) {
             let e = 0;
             var h = ModelManager_1.ModelManager.PhantomBattleModel.GetMaxCost(),
-                m = (this.TLu(a, [this.Xwu, this.zwu, this.Ywu, this.Zwu, this.VDp, this.jRt, this.HDp], o, r), this.qo_(n, 4, a, !0, []));
+                m = (this.TLu(a, [this.Xwu, this.zwu, this.Ywu, this.Zwu, this.K2p, this.jRt, this.Q2p], o, r), this.qo_(n, 4, a, !0, []));
             if (0 !== m && (e += ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(m).GetCost(), n[0] = m), !(e >= h)) {
-                var c = this.d5p(i, s),
-                    d = this.m5p(o, r, i, s, a);
+                var c = this.D$p(i, s),
+                    d = this.x$p(o, r, i, s, a);
                 let t = void 0;
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 90, "[VisionRecommendModel] 开始枚举套装方案，fetterCostPlanList 长度：" + c.length);
                 for (const u of c) {
-                    var M = this.g5p(u, o, r, i, s, d, m, e, h);
+                    var M = this.B$p(u, o, r, i, s, d, m, e, h);
                     if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 90, `[VisionRecommendModel] 方案组处理完成，当前分数：${M.Score}, 历史最高分：${t}, 选中声骸列表：` + JSON.stringify(M.SelectedList)), void 0 === t || M.Score > t) {
                         if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 90, `[VisionRecommendModel] >>> 发现更优方案！更新 maxScore 从 ${t} 到 ` + M.Score), M.SelectedList.forEach((t, e) => {
                                 n[e] = t
@@ -424,7 +424,7 @@ class VisionRecommendModel extends ModelBase_1.ModelBase {
         }
         return n
     }
-    d5p(t, e) {
+    D$p(t, e) {
         var o = [],
             r = ModelManager_1.ModelManager.CalabashModel.GetCalabashLevel();
         return r < 2 ? o.push([{
@@ -465,7 +465,7 @@ class VisionRecommendModel extends ModelBase_1.ModelBase {
             CostMap: costMap3210
         }])), o
     }
-    m5p(e, t, o, r, i) {
+    x$p(e, t, o, r, i) {
         var s = i.filter(t => t.GetFetterGroupId() === o),
             n = s.filter(t => t.GetIfHaveRecommendMainProp(e)),
             s = s.filter(t => !t.GetIfHaveRecommendMainProp(e)),
@@ -473,7 +473,7 @@ class VisionRecommendModel extends ModelBase_1.ModelBase {
             h = a.filter(t => t.GetIfHaveRecommendMainProp(e)),
             a = a.filter(t => !t.GetIfHaveRecommendMainProp(e)),
             i = i.filter(t => t.GetFetterGroupId() !== o && t.GetFetterGroupId() !== r);
-        return this.TLu(n, [this.Ywu, this.jDp, this.Zwu, this.VDp, this.KDp, this.jRt, this.HDp], e, t), this.TLu(h, [this.Ywu, this.jDp, this.Zwu, this.VDp, this.KDp, this.jRt, this.HDp], e, t), this.TLu(s, [this.Ywu, this.Zwu, this.VDp, this.KDp, this.jRt, this.HDp], e, t), this.TLu(a, [this.Ywu, this.Zwu, this.VDp, this.jRt, this.HDp], e, t), this.TLu(i, [this.Ywu, this.Zwu, this.HDp], e, t), {
+        return this.TLu(n, [this.Ywu, this.X2p, this.Zwu, this.K2p, this.J2p, this.jRt, this.Q2p], e, t), this.TLu(h, [this.Ywu, this.X2p, this.Zwu, this.K2p, this.J2p, this.jRt, this.Q2p], e, t), this.TLu(s, [this.Ywu, this.Zwu, this.K2p, this.J2p, this.jRt, this.Q2p], e, t), this.TLu(a, [this.Ywu, this.Zwu, this.K2p, this.jRt, this.Q2p], e, t), this.TLu(i, [this.Ywu, this.Zwu, this.Q2p], e, t), {
             HighGroupA: n,
             MidGroupA: s,
             HighGroupB: h,
@@ -481,7 +481,7 @@ class VisionRecommendModel extends ModelBase_1.ModelBase {
             GroupC: i
         }
     }
-    g5p(t, e, o, r, i, s, n, a, h) {
+    B$p(t, e, o, r, i, s, n, a, h) {
         let m = 0;
         var c = [n];
         let d = a;

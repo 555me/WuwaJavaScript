@@ -42,7 +42,7 @@ class TeleportContext {
 }(exports.TeleportContext = TeleportContext).yFf = 0;
 class TeleportModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.TFf = [], this.SFf = void 0, this.MFf = void 0, this.TAg = void 0, this.EFf = void 0, this.Bxe = void 0, this.bAg = void 0, this.RAg = void 0, this.zo0 = !1, this.IFf = !0
+        super(...arguments), this.TFf = [], this.SFf = void 0, this.MFf = void 0, this.TAg = void 0, this.EFf = void 0, this.Bxe = void 0, this.bAg = void 0, this.RAg = void 0, this.jx0 = !1, this.IFf = !0
     }
     get TeleportContext() {
         if (0 !== this.TFf.length) return this.TFf[this.TFf.length - 1]
@@ -72,10 +72,10 @@ class TeleportModel extends ModelBase_1.ModelBase {
         return this.RAg
     }
     get IsSkillBlocked() {
-        return this.zo0
+        return this.jx0
     }
     set IsSkillBlocked(e) {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 79, "传送: 设置是否禁止释放技能", ["IsSkillBlocked", e]), this.zo0 = e
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 79, "传送: 设置是否禁止释放技能", ["IsSkillBlocked", e]), this.jx0 = e
     }
     SetAllowTeleportByUi(e, t) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 79, "传送: 设置是否允许UI发起传送", ["AllowTeleport", e], ["Reason", t]), this.IFf = e

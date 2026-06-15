@@ -181,7 +181,8 @@ Object.defineProperty(exports, "__esModule", {
     "飞讯": "飞讯",
     "弹珠挡板": "弹珠挡板",
     "弹珠冲刺": "弹珠冲刺",
-    "全量点击继续": "全量点击继续"
+    "全量点击继续": "全量点击继续",
+    "案件进展": "案件进展"
 }, exports.axisMappings = {
     LookUp: "LookUp",
     LookUpRate: "LookUpRate",

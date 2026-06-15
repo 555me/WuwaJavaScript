@@ -65,10 +65,10 @@ class RoleDevelopProjectData extends RoleDevelopProjectBaseData_1.RoleDevelopPro
             a = this.GetRoleBreachLevel(),
             o = this.GetRoleTargetBreachLevel();
         for (let e = a + 1; e <= o; e++) {
-            var i, l = ConfigManager_1.ConfigManager.RoleConfig.GetRoleBreachConfig(r, e);
-            if (l)
-                for (var [n, s] of l.BreachConsume) this.IsShouldSkipItem(n) || ((i = t.get(n)) ? i.Count += s : t.set(n, {
-                    ItemId: n,
+            var i, n = ConfigManager_1.ConfigManager.RoleConfig.GetRoleBreachConfig(r, e);
+            if (n)
+                for (var [l, s] of n.BreachConsume) this.IsShouldSkipItem(l) || ((i = t.get(l)) ? i.Count += s : t.set(l, {
+                    ItemId: l,
                     Count: s
                 }))
         }
@@ -111,9 +111,9 @@ class RoleDevelopProjectData extends RoleDevelopProjectBaseData_1.RoleDevelopPro
             o = e.GetWeaponLevel(),
             e = e.GetWeaponExp();
         for (let e = o; e < a; e++) r += t.GetLevelExp(e);
-        return r = r + this.sGp() - e
+        return r = r + this.Z4p() - e
     }
-    sGp() {
+    Z4p() {
         var e = this.DevelopRoleData,
             r = e.GetWeaponInstance();
         return !r || (r = r.GetBreachLevel(), (e = e.GetWeaponTargetBreachLevel() - r) <= 0) ? 0 : e * (ConfigManager_1.ConfigManager.RoleDevConfig?.GetRoleDevStaticConfig()?.OverflowExperience ?? 1)
@@ -135,10 +135,10 @@ class RoleDevelopProjectData extends RoleDevelopProjectBaseData_1.RoleDevelopPro
             if (!ModelManager_1.ModelManager.WeaponModel.IsWeaponHighQuality(r)) return [];
             var o = r.GetWeaponConfig();
             for (let e = r.GetBreachLevel(); e < t; e++) {
-                var i, l = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponBreach(o.BreachId, e);
-                if (l)
-                    for (var [n, s] of l.Consume) this.IsShouldSkipItem(n) || ((i = a.get(n)) ? i.Count += s : a.set(n, {
-                        ItemId: n,
+                var i, n = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponBreach(o.BreachId, e);
+                if (n)
+                    for (var [l, s] of n.Consume) this.IsShouldSkipItem(l) || ((i = a.get(l)) ? i.Count += s : a.set(l, {
+                        ItemId: l,
                         Count: s
                     }))
             }
@@ -146,9 +146,9 @@ class RoleDevelopProjectData extends RoleDevelopProjectBaseData_1.RoleDevelopPro
             var r = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(this.GetId()).WeaponType,
                 h = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevWeaponItemConfig(r);
             for (let e = 0; e <= t; e++) {
-                var v, g = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponBreach(h.WeaponItemGroup, e);
-                if (g)
-                    for (var [M, u] of g.Consume) this.IsShouldSkipItem(M) || ((v = a.get(M)) ? v.Count += u : a.set(M, {
+                var g, v = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponBreach(h.WeaponItemGroup, e);
+                if (v)
+                    for (var [M, u] of v.Consume) this.IsShouldSkipItem(M) || ((g = a.get(M)) ? g.Count += u : a.set(M, {
                         ItemId: M,
                         Count: u
                     }))
@@ -174,35 +174,45 @@ class RoleDevelopProjectData extends RoleDevelopProjectBaseData_1.RoleDevelopPro
         if (a.length !== t.length) return Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 97, "LevelUpSkillNodeIndexList长度与PrefectSkillLevel长度不一致"), [];
         var o = [],
             i = [],
-            l = [],
-            n = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(r),
+            n = [],
+            l = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(r),
             s = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(r);
         for (let e = 0; e < a.length; e++) {
             var h = a[e],
-                h = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNodeByGroupIdAndIndex(n.SkillTreeGroupId, h).Id;
-            l.push(h), o.push(s ? ModelManager_1.ModelManager.RoleModel.GetRoleSkillTreeNodeLevel(r, h) : 1), i.push(t[e])
+                h = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNodeByGroupIdAndIndex(l.SkillTreeGroupId, h).Id;
+            n.push(h), o.push(s ? ModelManager_1.ModelManager.RoleModel.GetRoleSkillTreeNodeLevel(r, h) : 1), i.push(t[e])
         }
         e = e?.SkillTreeConfigArray;
         if (e)
             for (const u of e) {
-                var v = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNodeByGroupIdAndIndex(n.SkillTreeGroupId, u).Id;
-                l.push(v), o.push(s ? ModelManager_1.ModelManager.RoleModel.GetRoleSkillTreeNodeLevel(r, v) : 0), i.push(1)
+                var g = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNodeByGroupIdAndIndex(l.SkillTreeGroupId, u).Id;
+                n.push(g), o.push(s ? ModelManager_1.ModelManager.RoleModel.GetRoleSkillTreeNodeLevel(r, g) : 0), i.push(1)
             }
-        var g = [];
-        for (let e = 0; e < l.length; e++) {
+        var v = [];
+        for (let e = 0; e < n.length; e++) {
             var M = {
                 RoleId: r,
-                SkillNodeId: l[e],
+                SkillNodeId: n[e],
                 CurrentLevel: o[e],
                 TargetLevel: i[e],
                 Index: e
             };
-            g.push(M)
+            v.push(M)
         }
-        return g
+        return v
     }
     IsSkillPlanFinished() {
-        return !!ModelManager_1.ModelManager.RoleModel.IsRoleOwned(this.Id) && this.GetSkillDevelopData().every(e => e.CurrentLevel >= e.TargetLevel)
+        var r = this.Id;
+        if (!ModelManager_1.ModelManager.RoleModel.IsRoleOwned(r)) return !1;
+        var t = this.GetCultivateProject().PrefectSkillLevel ?? [],
+            a = ConfigManager_1.ConfigManager.RoleDevConfig.GetCanLevelUpSkillNodeIndexList(),
+            o = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(r);
+        for (let e = 0; e < a.length; e++) {
+            var i = a[e],
+                i = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNodeByGroupIdAndIndex(o.SkillTreeGroupId, i).Id;
+            if (ModelManager_1.ModelManager.RoleModel.GetRoleSkillTreeNodeLevel(r, i) < t[e]) return !1
+        }
+        return !0
     }
     GetSkillPlanNeedItems() {
         var e = new Map,
@@ -211,17 +221,17 @@ class RoleDevelopProjectData extends RoleDevelopProjectBaseData_1.RoleDevelopPro
             var t = i.SkillNodeId,
                 a = r ? ModelManager_1.ModelManager.RoleModel.GetRoleSkillTreeNodeLevel(this.Id, t) : i.CurrentLevel,
                 o = i.TargetLevel;
-            this.vKp(t, a, o, e)
+            this.fo0(t, a, o, e)
         }
         return Array.from(e.values())
     }
-    vKp(r, t, a, o) {
+    fo0(r, t, a, o) {
         if (!(a - t <= 0))
             for (let e = t + 1; e <= a; e++) {
-                var i, l = ConfigManager_1.ConfigManager.RoleSkillConfig.GetRoleSkillTreeConsume(r, e);
-                if (l)
-                    for (var [n, s] of l) this.IsShouldSkipItem(n) || ((i = o.get(n)) ? i.Count += s : o.set(n, {
-                        ItemId: n,
+                var i, n = ConfigManager_1.ConfigManager.RoleSkillConfig.GetRoleSkillTreeConsume(r, e);
+                if (n)
+                    for (var [l, s] of n) this.IsShouldSkipItem(l) || ((i = o.get(l)) ? i.Count += s : o.set(l, {
+                        ItemId: l,
                         Count: s
                     }))
             }

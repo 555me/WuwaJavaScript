@@ -37,6 +37,8 @@ const MapComponent_1 = require("../../Map/Base/MapComponent"),
     PunishReportPanel_1 = require("../SubViews/PunishReport/PunishReportPanel"),
     QuestPanel_1 = require("../SubViews/QuestPanel/QuestPanel"),
     SceneGameplayPanel_1 = require("../SubViews/SceneGameplayPanel/SceneGameplayPanel"),
+    SheriffCriminalPanel_1 = require("../SubViews/Sheriff/SheriffCriminalPanel"),
+    SheriffQuestPanel_1 = require("../SubViews/Sheriff/SheriffQuestPanel"),
     TeleportPanel_1 = require("../SubViews/TeleportPanel/TeleportPanel"),
     TemporaryTeleportPanel_1 = require("../SubViews/TemporaryTeleportPanel/TemporaryTeleportPanel"),
     TraceExploreEntityPanel_1 = require("../SubViews/TraceExploreEntityPanel/TraceExploreEntityPanel"),
@@ -89,7 +91,9 @@ const MapComponent_1 = require("../../Map/Base/MapComponent"),
         [WorldMapDefine_1.ESecondaryPanel.PhantomArenaNpcPanel, PhantomArenaNpcPanel_1.PhantomArenaNpcPanel],
         [WorldMapDefine_1.ESecondaryPanel.WheelTowerEntrancePanel, WheelTowerEntrancePanel_1.WheelTowerEntrancePanel],
         [WorldMapDefine_1.ESecondaryPanel.VillageInfrPanel, VillageInfrPanel_1.VillageInfrPanel],
-        [WorldMapDefine_1.ESecondaryPanel.VillageInfrTreePanel, VillageInfrTreePanel_1.VillageInfrTreePanel]
+        [WorldMapDefine_1.ESecondaryPanel.VillageInfrTreePanel, VillageInfrTreePanel_1.VillageInfrTreePanel],
+        [WorldMapDefine_1.ESecondaryPanel.SheriffCriminalPanel, SheriffCriminalPanel_1.SheriffCriminalPanel],
+        [WorldMapDefine_1.ESecondaryPanel.SheriffQuestPanel, SheriffQuestPanel_1.SheriffQuestPanel]
     ]);
 class WorldMapSecondaryUiComponent extends MapComponent_1.MapComponent {
     constructor() {
@@ -122,31 +126,31 @@ class WorldMapSecondaryUiComponent extends MapComponent_1.MapComponent {
     }
     ShowPanel(e, n, a = 1) {
         var r = e.GetSecondaryUiType();
-        this.EFo(r, n, e, a)
+        this.OpenUi(r, n, e, a)
     }
     ShowMarkMenu(e, n) {
-        this.EFo(WorldMapDefine_1.ESecondaryPanel.MarkMenuPanel, e, n)
+        this.OpenUi(WorldMapDefine_1.ESecondaryPanel.MarkMenuPanel, e, n)
     }
     ShowTrackMenu(e, n) {
-        this.EFo(WorldMapDefine_1.ESecondaryPanel.TrackMenuPanel, e, n)
+        this.OpenUi(WorldMapDefine_1.ESecondaryPanel.TrackMenuPanel, e, n)
     }
     ShowWorldMapNotePanel(e, n) {
-        this.EFo(WorldMapDefine_1.ESecondaryPanel.WorldMapNotePanel, e, n)
+        this.OpenUi(WorldMapDefine_1.ESecondaryPanel.WorldMapNotePanel, e, n)
     }
-    ShowMapMarkTogglePanel(e) {
-        this.EFo(WorldMapDefine_1.ESecondaryPanel.MapMarkTogglePanel, e)
+    ShowMapMarkTogglePanel(e, n, a) {
+        this.OpenUi(WorldMapDefine_1.ESecondaryPanel.MapMarkTogglePanel, e, n, a)
     }
     ShowMapPeriodicActivityPanel(e) {
-        this.EFo(WorldMapDefine_1.ESecondaryPanel.ActivityListPanel, e)
+        this.OpenUi(WorldMapDefine_1.ESecondaryPanel.ActivityListPanel, e)
     }
     ShowQuickNavigate(e, n) {
-        this.EFo(WorldMapDefine_1.ESecondaryPanel.QuickNavigatePanel, e, n)
+        this.OpenUi(WorldMapDefine_1.ESecondaryPanel.QuickNavigatePanel, e, n)
     }
-    async EFo(e, n, ...a) {
+    async OpenUi(e, n, ...a) {
         var r = WorldMapDefine_1.ESecondaryPanel[e];
-        let l = this.vFo.get(r);
-        l ? l.MarkForOpen() : (e = worldMapSecondaryPanelCtorMap.get(e), l = new e, this.vFo.set(r, l), l.MarkForOpen(), await l.CreateByResourceIdAsync(l.GetResourceId(), n));
-        e = l, r = this.NYa.Map;
+        let i = this.vFo.get(r);
+        i ? i.MarkForOpen() : (e = worldMapSecondaryPanelCtorMap.get(e), i = new e, this.vFo.set(r, i), i.MarkForOpen(), await i.CreateByResourceIdAsync(i.GetResourceId(), n));
+        e = i, r = this.NYa.Map;
         await e.ShowPanel(r, ...a)
     }
     CloseUi(e, n = !0) {
@@ -164,6 +168,10 @@ class WorldMapSecondaryUiComponent extends MapComponent_1.MapComponent {
             var n = this.NYa.Map;
             e.UpdateMap(n)
         }
+    }
+    CheckSecondaryUiIsOpen(e) {
+        e = WorldMapDefine_1.ESecondaryPanel[e];
+        return this.vFo?.get(e)?.IsUiOpen ?? !1
     }
 }
 exports.WorldMapSecondaryUiComponent = WorldMapSecondaryUiComponent;

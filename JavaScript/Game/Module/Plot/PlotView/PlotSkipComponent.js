@@ -15,7 +15,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine");
 class PlotSkipComponent {
     constructor(i, t, e, s, h, r, o) {
-        this.dce = !1, this.Zzi = void 0, this.eZi = StringUtils_1.EMPTY_STRING, this.tZi = !0, this.iZi = void 0, this.uCa = void 0, this.ro_ = !1, this.qPm = !1, this.xPC = !0, this.Unp = void 0, this.pLp = void 0, this.EnableSkipButton = t => {
+        this.dce = !1, this.Zzi = void 0, this.eZi = StringUtils_1.EMPTY_STRING, this.tZi = !0, this.iZi = void 0, this.uCa = void 0, this.ro_ = !1, this.qPm = !1, this.xPC = !0, this.xnp = void 0, this.bAp = void 0, this.EnableSkipButton = t => {
             if ((!t || ModelManager_1.ModelManager.PlotModel.PlotConfig.CanSkip) && this.dce !== t) {
                 this.dce = t;
                 let i = this.dce;
@@ -23,7 +23,7 @@ class PlotSkipComponent {
             }
         }, this.rZi = () => {
             var i;
-            this.dce && (this.NTt?.(), StringUtils_1.StringUtils.IsEmpty(this.uCa) ? ModelManager_1.ModelManager.PlotModel.PlotConfig.IsSkipConfirmBoxShow ? (this.tZi = !0, i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(180), this.Unp && (i.CustomPopType = this.Unp), this.pLp && (i.CustomResourceId = this.pLp), i.HasToggle = !0, i.ToggleText = this.eZi, i.SetToggleFunction(this.Cke), i.AttachView = this.iZi, i.FunctionMap.set(1, () => {
+            this.dce && (this.NTt?.(), StringUtils_1.StringUtils.IsEmpty(this.uCa) ? ModelManager_1.ModelManager.PlotModel.PlotConfig.IsSkipConfirmBoxShow ? (this.tZi = !0, i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(180), this.xnp && (i.CustomPopType = this.xnp), this.bAp && (i.CustomResourceId = this.bAp), i.HasToggle = !0, i.ToggleText = this.eZi, i.SetToggleFunction(this.Cke), i.AttachView = this.iZi, i.FunctionMap.set(1, () => {
                 this?.dce && (this.ro_ = !1, this.rsa?.())
             }), i.FunctionMap.set(2, () => {
                 this?.dce && (ModelManager_1.ModelManager.PlotModel.PlotConfig.IsSkipConfirmBoxShow = this.tZi, this.dce = !1, this.ro_ = !1, this.nZi?.())
@@ -38,7 +38,7 @@ class PlotSkipComponent {
             }, this.qPm = !0, UiManager_1.UiManager.OpenView("SummaryPopView", i)))
         }, this.Cke = i => {
             this?.dce && (this.tZi = !i)
-        }, this.Zzi = i, this.oZi = i.RootUIComp, this.nZi = t, this.NTt = e, this.rsa = h, this.iZi = s, this.Unp = r, this.pLp = o, this.dce = !1, this.uCa = void 0, this.Zzi.OnClickCallBack.Bind(this.rZi), this.eZi = ConfigManager_1.ConfigManager.TextConfig?.GetTextById("PlotSkipConfirmToggle"), StringUtils_1.StringUtils.IsEmpty(this.eZi) && (ControllerHolder_1.ControllerHolder.FlowController.LogError('剧情跳过二次确认框读不到Toggle文本 "PlotSkipConfirmToggle"'), this.eZi = "")
+        }, this.Zzi = i, this.oZi = i.RootUIComp, this.nZi = t, this.NTt = e, this.rsa = h, this.iZi = s, this.xnp = r, this.bAp = o, this.dce = !1, this.uCa = void 0, this.Zzi.OnClickCallBack.Bind(this.rZi), this.eZi = ConfigManager_1.ConfigManager.TextConfig?.GetTextById("PlotSkipConfirmToggle"), StringUtils_1.StringUtils.IsEmpty(this.eZi) && (ControllerHolder_1.ControllerHolder.FlowController.LogError('剧情跳过二次确认框读不到Toggle文本 "PlotSkipConfirmToggle"'), this.eZi = "")
     }
     OnClear() {
         this.dce = !1, this.Zzi?.OnClickCallBack.Unbind(), this.Zzi = void 0, this.oZi = void 0, this.iZi = void 0, this.uCa = void 0, this.nZi = void 0, this.NTt = void 0, this.rsa = void 0, this.ro_ && (this.ro_ = !1, ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView())

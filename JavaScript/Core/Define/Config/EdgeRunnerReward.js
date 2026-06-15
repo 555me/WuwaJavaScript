@@ -34,12 +34,6 @@ class EdgeRunnerReward {
     get SkipParam() {
         return GameUtils_1.GameUtils.ConvertToArray(this.skipparamLength(), this.skipparam, this)
     }
-    get SkipCondition() {
-        return this.skipcondition()
-    }
-    get HintText() {
-        return this.hinttext()
-    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -90,15 +84,6 @@ class EdgeRunnerReward {
     skipparamLength() {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
-    }
-    skipcondition() {
-        var t = this.J7.__offset(this.z7, 22);
-        return t ? this.J7.readInt32(this.z7 + t) : 0
-    }
-    hinttext(t) {
-        var i = this.J7.__offset(this.z7, 24),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }
 exports.EdgeRunnerReward = EdgeRunnerReward;

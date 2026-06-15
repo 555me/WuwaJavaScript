@@ -22,13 +22,14 @@ const UE = require("ue"),
     QuestRefMapBlockTable_1 = require("./Config/QuestRefMapBlockTable"),
     QuestRefVideoConfigTable_1 = require("./Config/QuestRefVideoConfigTable"),
     RecommendPackTable_1 = require("./Config/RecommendPackTable"),
-    ResourceDiffUpdater_1 = require("./Updater/ResourceDiffUpdater"),
+    RoleVoiceLanguageTable_1 = require("./Config/RoleVoiceLanguageTable"),
     ResourceUpdateUtils_1 = require("./ResourceUpdateUtils"),
+    ResourceDiffUpdater_1 = require("./Updater/ResourceDiffUpdater"),
     OPTIONAL_RESOURCE_DOWNLOAD_GRAY_BOX = "OptionalResourceDownloadGrayBox",
     MB_SIZE = 1048576n;
 class ResourceDiffUpdaterManager {
     static UpdatePlayerInfoFromHttpData(e = void 0, a = void 0) {
-        e = e || HotFixManager_1.HotFixManager.LaunchSubPackageHttpData, a = a || HotFixManager_1.HotFixManager.LoginData?.Uid, this.oTp = e?.NeedConfirmQuestIdSet ?? [], this.nTp = e?.CurrentBlockIdSet ?? [], this.sTp = e?.Sex ?? -1, this.aTp = e?.Positions ?? [], this.InitFinishedQuests(a, e?.Mp4FinishQuestFlag)
+        e = e || HotFixManager_1.HotFixManager.LaunchSubPackageHttpData, a = a || HotFixManager_1.HotFixManager.LoginData?.Uid, this.iLp = e?.NeedConfirmQuestIdSet ?? [], this.rLp = e?.CurrentBlockIdSet ?? [], this.oLp = e?.Sex ?? -1, this.nLp = e?.Positions ?? [], this.InitFinishedQuests(a, e?.Mp4FinishQuestFlag)
     }
     static InitFinishedQuests(e, a) {
         if (this.ino.clear(), void 0 === e) LauncherLog_1.LauncherLog.Warn("Optional package 用户SDK Uid未定义, 无法初始化已完成任务列表");
@@ -36,7 +37,7 @@ class ResourceDiffUpdaterManager {
             var t = (0, ResourceUpdateUtils_1.parseMp4FinishQuestFlagToSet)(a);
             LauncherLog_1.LauncherLog.Info(`Optional package 解析Mp4FinishQuestFlag: ${a}, QuestBitIds: ` + [...t]);
             for (const r of t) {
-                var o = this.K_p.GetById(r);
+                var o = this.ecp.GetById(r);
                 o && 1 === o.HasRefResource && this.ino.add(o.QuestId)
             }
             LauncherLog_1.LauncherLog.Info("Optional package 用户已完成任务列表(From Mp4FinishQuestFlag): " + [...this.ino])
@@ -49,10 +50,10 @@ class ResourceDiffUpdaterManager {
         }
     }
     static UpdateCurQuests(e) {
-        LauncherLog_1.LauncherLog.Info("Optional package 更新当前任务列表: " + e), this.oTp = e
+        LauncherLog_1.LauncherLog.Info("Optional package 更新当前任务列表: " + e), this.iLp = e
     }
     static AddCurQuests(e) {
-        this.oTp.includes(e) || this.oTp.push(e)
+        this.iLp.includes(e) || this.iLp.push(e)
     }
     static UpdateFinishedQuests(e) {
         LauncherLog_1.LauncherLog.Info("Optional package 更新已完成任务列表: " + e), this.ino.clear();
@@ -62,13 +63,13 @@ class ResourceDiffUpdaterManager {
         this.ino.add(e)
     }
     static UpdateCurrentBlockIds(e) {
-        LauncherLog_1.LauncherLog.Info("Optional package 更新当前地块列表: " + e), this.nTp = e
+        LauncherLog_1.LauncherLog.Info("Optional package 更新当前地块列表: " + e), this.rLp = e
     }
     static UpdateGender(e) {
-        LauncherLog_1.LauncherLog.Info("Optional package 更新性别: " + e), this.sTp = e
+        LauncherLog_1.LauncherLog.Info("Optional package 更新性别: " + e), this.oLp = e
     }
     static UpdatePositions(e) {
-        this.aTp = e
+        this.nLp = e
     }
     static Init() {
         for (const a of this.L2f.GetAll()) {
@@ -77,61 +78,64 @@ class ResourceDiffUpdaterManager {
         }
         this.tZ = !0
     }
-    static async CheckOptionalPacks(e, o) {
+    static async CheckOptionalPacks(o, r) {
         this.tZ || this.Init(), this.UpdatePlayerInfoFromHttpData(), LauncherLog_1.LauncherLog.Info("Optional package CheckOptionalPacks开始"), this.TraceId = Math.floor(1e6 * Math.random()), this.KXg = 2;
-        var a = new Date,
-            r = (this.StartTime = a.getTime(), LauncherStorageLib_1.LauncherStorageLib.DeleteGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserFinishedVideoList), Array.from(ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo.values())),
-            a = await this.AnalysisOptionPackManifests(r);
-        if (this.IsGrayBoxHit() && void 0 !== HotFixManager_1.HotFixManager.LaunchSubPackageHttpData && a) {
-            var i = [],
-                n = [];
+        var e = new Date,
+            i = (this.StartTime = e.getTime(), LauncherStorageLib_1.LauncherStorageLib.DeleteGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserFinishedVideoList), Array.from(ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo.values())),
+            e = await this.AnalysisOptionPackManifests(i);
+        if (this.IsGrayBoxHit() && void 0 !== HotFixManager_1.HotFixManager.LaunchSubPackageHttpData && e) {
+            var n = [],
+                s = [];
             let a = 0n,
                 t = 0n;
-            var s, c, [f, h] = this.CheckCoreBlockAndVideo(),
-                u = (LauncherStorageLib_1.LauncherStorageLib.SetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserFinishedVideoList, h), new Set);
-            for (const B of f) {
-                var p = this.D2f.GetById(B);
-                p ? u.add(p.PackName) : LauncherLog_1.LauncherLog.Warn("Optional package 地块ID不存在: " + B)
+            var c, f, [h, u] = this.CheckCoreBlockAndVideo(),
+                g = (LauncherStorageLib_1.LauncherStorageLib.SetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserFinishedVideoList, u), new Set);
+            for (const m of h) {
+                var p = this.D2f.GetById(m);
+                p ? g.add(p.PackName) : LauncherLog_1.LauncherLog.Warn("Optional package 地块ID不存在: " + m)
             }
-            LauncherLog_1.LauncherLog.Info("Optional package 核心包PackName列表: " + [...u]);
-            for ([s, c] of ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo) {
-                var [g, , , , , , _, , L] = c.AnalyzeRequireFiles();
+            LauncherLog_1.LauncherLog.Info("Optional package 核心包PackName列表: " + [...g]);
+            for ([c, f] of ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo) {
+                var [_, , , , , , l, , L] = f.AnalyzeRequireFiles();
                 let e = 0n;
-                for (const m of g) e += m.Size;
-                u.has(s) ? (t += e, i.push(c)) : c.ResourceVersionInfo.SkipUpdate() ? n.push(c) : (t += e, LauncherLog_1.LauncherLog.Info(`Optional package 已经下载过的地块资源包 ${s}, 会自动参与更新.`)), a += e, LauncherLog_1.LauncherLog.Info("Optional package.", ["地块资源包:", s], ["needSize:", Number(e / MB_SIZE) + " MB"], ["needSpace:", Number(_ / MB_SIZE) + " MB"], ["space.count", L], ["requires.count", g.length])
+                for (const I of _) e += I.Size;
+                g.has(c) ? (t += e, n.push(f)) : f.ResourceVersionInfo.SkipUpdate() ? s.push(f) : (t += e, LauncherLog_1.LauncherLog.Info(`Optional package 已经下载过的地块资源包 ${c}, 会自动参与更新.`)), a += e, LauncherLog_1.LauncherLog.Info("Optional package.", ["地块资源包:", c], ["needSize:", Number(e / MB_SIZE) + " MB"], ["needSpace:", Number(l / MB_SIZE) + " MB"], ["space.count", L], ["requires.count", _.length])
             }
-            const [S, w, b, v, P, O] = await this.CheckOldMp4Packs(h, !1, this.sTp);
-            LauncherLog_1.LauncherLog.Info(`Optional package 视频资源大小: Max: ${Number(P/MB_SIZE)} MB, Min: ${Number(O/MB_SIZE)} MB`), a += P, t += O;
-            var l, [, , , , f] = e.CalcNeedSizeInfo(),
-                h = (a += f, t += f, this.SetResSize(1, a), this.SetResSize(2, t), Number(a / MB_SIZE)),
-                f = Number(t / MB_SIZE),
-                d = (LauncherLog_1.LauncherLog.Info(`Optional package 全量包大小: ${h.toFixed(2)} MB, 精简包大小: ${f.toFixed(2)} MB`), (0, ProcedureUtil_1.isFirstTimeUpdateForPackage)() && (LauncherStorageLib_1.LauncherStorageLib.DeleteDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.SelectedMaxOrMinPackType), LauncherLog_1.LauncherLog.Info("Optional package 大版本变动，清除上次选包记录")), LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.SelectedMaxOrMinPackType, 0));
-            switch (0 === d ? (l = LauncherTable_1.TableReaderUtil.GetIntFromCommonConfig("DownloadDifference1", 2048), h - f < (h = LauncherTable_1.TableReaderUtil.GetIntFromCommonConfig("DownloadDifference2", 2048)) ? (this.ResUpdateState = 1, LauncherLog_1.LauncherLog.Info(`Optional package 选择下载全量包, 全量包与精简包大小差值小于阈值: ${h} MB`)) : f < l ? (this.ResUpdateState = 2, LauncherLog_1.LauncherLog.Info(`Optional package 选择下载精简包, 精简包大小小于阈值: ${l} MB`)) : (HotFixManager_1.HotFixManager.DownLoadViewChosePromise = new Promise(e => {
+            const [w, S, v, O, P, B] = await this.CheckOldMp4Packs(u, !1, this.oLp);
+            LauncherLog_1.LauncherLog.Info(`Optional package 视频资源大小: Max: ${Number(P/MB_SIZE)} MB, Min: ${Number(B/MB_SIZE)} MB`), a += P, t += B;
+            var [, , , , h] = o.CalcNeedSizeInfo(), u = (a += h, t += h, this.SetResSize(1, a), this.SetResSize(2, t), Number(a / MB_SIZE)), h = Number(t / MB_SIZE);
+            LauncherLog_1.LauncherLog.Info(`Optional package 全量包大小: ${u.toFixed(2)} MB, 精简包大小: ${h.toFixed(2)} MB`);
+            let e = !1;
+            (0, ProcedureUtil_1.isFirstTimeUpdateForPackage)() && (LauncherStorageLib_1.LauncherStorageLib.DeleteDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.SelectedMaxOrMinPackType), LauncherLog_1.LauncherLog.Info("Optional package 大版本变动，清除上次选包记录"));
+            var d, U = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.SelectedMaxOrMinPackType, 0);
+            switch (0 === U ? (d = LauncherTable_1.TableReaderUtil.GetIntFromCommonConfig("DownloadDifference1", 2048), u - h < (u = LauncherTable_1.TableReaderUtil.GetIntFromCommonConfig("DownloadDifference2", 2048)) ? (this.ResUpdateState = 1, e = !0, LauncherLog_1.LauncherLog.Info(`Optional package 选择下载全量包, 全量包与精简包大小差值小于阈值: ${u} MB`)) : h < d ? (this.ResUpdateState = 2, e = !0, LauncherLog_1.LauncherLog.Info(`Optional package 选择下载精简包, 精简包大小小于阈值: ${d} MB`)) : (HotFixManager_1.HotFixManager.DownLoadViewChosePromise = new Promise(e => {
                     HotFixManager_1.HotFixManager.DownLoadViewChoseDoneCallBack = e
-                }), o.SetDownLoadActive(!0), await HotFixManager_1.HotFixManager.DownLoadViewChosePromise, this.ResUpdateState = HotFixManager_1.HotFixManager.ResDownLoadType, this.KXg = 1, LauncherLog_1.LauncherLog.Info("Optional package 用户选择下载类型: " + this.ResUpdateState), this.ReportInitialResDownloadState(!1, !0)), LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.SelectedMaxOrMinPackType, this.ResUpdateState), LauncherLog_1.LauncherLog.Info("Optional package 记录玩家选择的包体类型: " + this.ResUpdateState)) : (this.ResUpdateState = 1 === d ? 1 : 2, LauncherLog_1.LauncherLog.Info("Optional package 使用玩家上次选择的包体类型: " + this.ResUpdateState)), this.ResUpdateState) {
+                }), r.SetDownLoadActive(!0), await HotFixManager_1.HotFixManager.DownLoadViewChosePromise, this.ResUpdateState = HotFixManager_1.HotFixManager.ResDownLoadType, this.KXg = 1, LauncherLog_1.LauncherLog.Info("Optional package 用户选择下载类型: " + this.ResUpdateState), this.ReportInitialResDownloadState(!1, !0)), LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.SelectedMaxOrMinPackType, this.ResUpdateState), LauncherLog_1.LauncherLog.Info("Optional package 记录玩家选择的包体类型: " + this.ResUpdateState)) : (this.ResUpdateState = 1 === U ? 1 : 2, LauncherLog_1.LauncherLog.Info("Optional package 使用玩家上次选择的包体类型: " + this.ResUpdateState), e = !0), e && (u = Number(this.GetResSize(this.ResUpdateState)), HotFixManager_1.HotFixManager.NeedDownLoadByte = u, (h = VideoResUpdate_1.VideoResUpdate.GetFreeSpace()) < u) && (LauncherLog_1.LauncherLog.Info(`Optional package 剩余空间不足, 需要: ${u} bytes, 剩余: ${h} bytes`), HotFixManager_1.HotFixManager.FreeSpaceCheckPromise = new Promise(e => {
+                    HotFixManager_1.HotFixManager.FreeSpaceCheckDoneCallBack = e
+                }), r.SetFreeSpaceTipsPopActive(!0), await HotFixManager_1.HotFixManager.FreeSpaceCheckPromise, LauncherLog_1.LauncherLog.Info("Optional package 剩余空间已满足，继续进入热更下载")), this.ResUpdateState) {
                 case 1:
-                    for (const I of r) I.ResourceVersionInfo.ForceUpdate();
-                    e.AppendResPackageInfo(r), e.RegisterExtraRequireFiles(S, w);
+                    for (const T of i) T.ResourceVersionInfo.ForceUpdate();
+                    o.AppendResPackageInfo(i), o.RegisterExtraRequireFiles(w, S);
                     break;
                 case 2:
-                    for (const C of i) C.ResourceVersionInfo.ForceUpdate();
+                    for (const x of n) x.ResourceVersionInfo.ForceUpdate();
                     LauncherLog_1.LauncherLog.Info("Optional package download min, Mounting complete download packs.");
-                    for (const T of n)
-                        if (T.IsCompleteDownload()) {
-                            var U, R, k, [M, D] = T.GetMountInfos();
-                            for (const x of M) UE.KuroPakMountStatic.UnmountPak(x);
-                            for ([U, R, k] of D) UE.KuroPakMountStatic.MountPak(U, k), Platform_1.Platform.IsCloudGame() || UE.KuroPakMountStatic.AddSha1Check(U, R)
-                        } e.AppendResPackageInfo(r), e.RegisterExtraRequireFiles(b, v);
+                    for (const V of s)
+                        if (V.IsCompleteDownload()) {
+                            var R, k, M, [D, b] = V.GetMountInfos();
+                            for (const C of D) UE.KuroPakMountStatic.UnmountPak(C);
+                            for ([R, k, M] of b) UE.KuroPakMountStatic.MountPak(R, M), Platform_1.Platform.IsCloudGame() || UE.KuroPakMountStatic.AddSha1Check(R, k)
+                        } o.AppendResPackageInfo(i), o.RegisterExtraRequireFiles(v, O);
                     break;
                 default:
                     LauncherLog_1.LauncherLog.Error("Optional package 未知下载选项: " + this.ResUpdateState)
             }
         } else {
-            LauncherLog_1.LauncherLog.Info("Optional package 不满足下载条件, 直接全量下载.;", ["GrayBoxHit", "" + this.IsGrayBoxHit()], ["HttpDataUndefined", "" + (void 0 === HotFixManager_1.HotFixManager.LaunchSubPackageHttpData)], ["AnalysisOptionPackManifestsSuccess", "" + a]), this.ResUpdateState = 1;
-            for (const t of r) t.ResourceVersionInfo.ForceUpdate();
-            e.AppendResPackageInfo(r);
-            const [S, w] = await this.CheckOldMp4Packs(this.x9g());
-            void e.RegisterExtraRequireFiles(S, w)
+            LauncherLog_1.LauncherLog.Info("Optional package 不满足下载条件, 直接全量下载.;", ["GrayBoxHit", "" + this.IsGrayBoxHit()], ["HttpDataUndefined", "" + (void 0 === HotFixManager_1.HotFixManager.LaunchSubPackageHttpData)], ["AnalysisOptionPackManifestsSuccess", "" + e]), this.ResUpdateState = 1;
+            for (const a of i) a.ResourceVersionInfo.ForceUpdate();
+            o.AppendResPackageInfo(i);
+            const [w, S] = await this.CheckOldMp4Packs(this.x9g());
+            void o.RegisterExtraRequireFiles(w, S)
         }
     }
     static async CheckOldMp4Packs(e, a = !1, t = -1) {
@@ -222,33 +226,33 @@ class ResourceDiffUpdaterManager {
     static U2f() {
         var e = new Set,
             a = new Set;
-        for (const c of this.aTp) {
+        for (const c of this.nLp) {
             var t = this.q2f(c.instanceId, new LauncherTable_1.Vector2D(c.x, c.y)); - 1 !== t && (e.add(t), LauncherLog_1.LauncherLog.Info(`登陆位置 ${c.x},${c.y} 依赖地块: ` + t))
         }
-        for (const f of this.nTp) e.add(f), LauncherLog_1.LauncherLog.Info("登陆依赖地块: " + f);
-        for (const h of this.oTp) {
+        for (const f of this.rLp) e.add(f), LauncherLog_1.LauncherLog.Info("登陆依赖地块: " + f);
+        for (const h of this.iLp) {
             var o = this.O2f.GetById(h)?.MapBlockId;
             if (void 0 !== o) {
                 for (const u of o) e.add(u);
                 LauncherLog_1.LauncherLog.Info(`任务 ${h} 依赖地块: ` + o)
             }
-            o = this.G2f(h, this.sTp);
+            o = this.G2f(h, this.oLp);
             if (0 < o.size) {
-                for (const p of o) a.add(p);
+                for (const g of o) a.add(g);
                 LauncherLog_1.LauncherLog.Info(`任务 ${h} 依赖视频: ` + [...o])
             }
         }
         var r = new Set,
             i = this.F2f.GetAll(),
             n = new Map;
-        for (const g of i)
-            for (const _ of g.Area) n.set(_, g);
-        for (const L of e) {
-            var s = n.get(L);
+        for (const p of i)
+            for (const _ of p.Area) n.set(_, p);
+        for (const l of e) {
+            var s = n.get(l);
             if (s) {
-                for (const l of s.Area) r.add(l);
-                LauncherLog_1.LauncherLog.Info(`地块 ${L} 属于地块组 ` + s.Area)
-            } else r.add(L)
+                for (const L of s.Area) r.add(L);
+                LauncherLog_1.LauncherLog.Info(`地块 ${l} 属于地块组 ` + s.Area)
+            } else r.add(l)
         }
         return LauncherLog_1.LauncherLog.Info(`依据登陆数据进核心包地块: ${[...r]}, Video: ` + [...a]), [r, a]
     }
@@ -281,7 +285,7 @@ class ResourceDiffUpdaterManager {
                     LauncherLog_1.LauncherLog.Info(`关键任务完成度进核心包: 完成任务: ${r.FinishQuest}, 未完成任务: ${r.UnfinishQuest}.`);
                     for (const i of r.VideoQuestId)
                         if (!this.ino.has(i))
-                            for (const n of this.G2f(i, this.sTp)) a.add(n);
+                            for (const n of this.G2f(i, this.oLp)) a.add(n);
                     for (const s of r.Source) {
                         var o = this.F2f.GetById(s);
                         if (o)
@@ -382,5 +386,8 @@ class ResourceDiffUpdaterManager {
     static GetDownLoadSubPackageTableById(e) {
         return this.F2f.GetById(e)
     }
-}(exports.ResourceDiffUpdaterManager = ResourceDiffUpdaterManager).D2f = new MapBlockInfoTable_1.MapBlockInfoTable, ResourceDiffUpdaterManager.L2f = new QuestRefVideoConfigTable_1.QuestRefVideoConfigTable, ResourceDiffUpdaterManager.N2f = new RecommendPackTable_1.RecommendPackTable, ResourceDiffUpdaterManager.O2f = new QuestRefMapBlockTable_1.QuestRefMapBlockTable, ResourceDiffUpdaterManager.F2f = new DownLoadSubPackageTable_1.DownLoadSubPackageTable, ResourceDiffUpdaterManager.K_p = new QuestRefVideoConfigTable_1.RefResourceQuestListTable, ResourceDiffUpdaterManager.tZ = !1, ResourceDiffUpdaterManager.P2f = new Map, ResourceDiffUpdaterManager.A2f = new Map, ResourceDiffUpdaterManager.w2f = new Map, ResourceDiffUpdaterManager.k2f = new Map, ResourceDiffUpdaterManager.ResUpdateState = 0, ResourceDiffUpdaterManager.TraceId = -1, ResourceDiffUpdaterManager.StartTime = -1, ResourceDiffUpdaterManager.KXg = 2, ResourceDiffUpdaterManager.oTp = [], ResourceDiffUpdaterManager.ino = new Set, ResourceDiffUpdaterManager.nTp = [], ResourceDiffUpdaterManager.sTp = -1, ResourceDiffUpdaterManager.aTp = [];
+    static GetRoleVoiceLanguageTableById(e) {
+        return this.gB0.GetById(e)
+    }
+}(exports.ResourceDiffUpdaterManager = ResourceDiffUpdaterManager).D2f = new MapBlockInfoTable_1.MapBlockInfoTable, ResourceDiffUpdaterManager.L2f = new QuestRefVideoConfigTable_1.QuestRefVideoConfigTable, ResourceDiffUpdaterManager.N2f = new RecommendPackTable_1.RecommendPackTable, ResourceDiffUpdaterManager.O2f = new QuestRefMapBlockTable_1.QuestRefMapBlockTable, ResourceDiffUpdaterManager.F2f = new DownLoadSubPackageTable_1.DownLoadSubPackageTable, ResourceDiffUpdaterManager.ecp = new QuestRefVideoConfigTable_1.RefResourceQuestListTable, ResourceDiffUpdaterManager.gB0 = new RoleVoiceLanguageTable_1.RoleVoiceLanguageTable, ResourceDiffUpdaterManager.tZ = !1, ResourceDiffUpdaterManager.P2f = new Map, ResourceDiffUpdaterManager.A2f = new Map, ResourceDiffUpdaterManager.w2f = new Map, ResourceDiffUpdaterManager.k2f = new Map, ResourceDiffUpdaterManager.ResUpdateState = 0, ResourceDiffUpdaterManager.TraceId = -1, ResourceDiffUpdaterManager.StartTime = -1, ResourceDiffUpdaterManager.KXg = 2, ResourceDiffUpdaterManager.iLp = [], ResourceDiffUpdaterManager.ino = new Set, ResourceDiffUpdaterManager.rLp = [], ResourceDiffUpdaterManager.oLp = -1, ResourceDiffUpdaterManager.nLp = [];
 //# sourceMappingURL=ResourceUpdateManager.js.map

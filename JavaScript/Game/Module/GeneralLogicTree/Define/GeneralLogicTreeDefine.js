@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.TEMP_INSTANCE_TREE_CUSTOM_MARK_ID = exports.tempInstanceTreeIdSetNeedCustomMark = exports.PunishReportSettlementViewParams = exports.MotorSettlementViewParams = exports.FlySettlementViewParams = exports.ChallengeCountDownViewParams = exports.ModifyTrackAreaConfig = exports.SilentAreaShowInfo = exports.TreeTrackTextExpressionInfo = exports.BtCustomUiConfig = exports.btChildQuestNodeStatusLogString = exports.btNodeStatusLogString = exports.btTypeLogString = exports.NodeInfo = exports.NPCFARAWAY_TIMERTYPE = exports.OUTRANGEFAILED_TIMERTYPE = exports.CHALLENGELEVELPLAY_TRACKICONID = exports.COMMONLEVELPLAY_TRACKICONID = exports.INVALID_INTERACTOPTION_ID = void 0;
+}), exports.PunishReportSettlementViewParams = exports.MotorSettlementViewParams = exports.FlySettlementViewParams = exports.ChallengeCountDownViewParams = exports.ModifyTrackAreaConfig = exports.SilentAreaShowInfo = exports.TreeTrackTextExpressionInfo = exports.BtCustomUiConfig = exports.btChildQuestNodeStatusLogString = exports.btNodeStatusLogString = exports.btTypeLogString = exports.NodeInfo = exports.NPCFARAWAY_TIMERTYPE = exports.OUTRANGEFAILED_TIMERTYPE = exports.CHALLENGELEVELPLAY_TRACKICONID = exports.COMMONLEVELPLAY_TRACKICONID = exports.INVALID_INTERACTOPTION_ID = void 0;
 const Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
     PublicUtil_1 = require("../../../Common/PublicUtil"),
     MissionViewDefine_1 = require("../../BattleUi/Views/MissionView/MissionViewDefine");
@@ -102,5 +102,5 @@ class PunishReportSettlementViewParams {
         this.TreeConfigId = t, this.States = o
     }
 }
-exports.PunishReportSettlementViewParams = PunishReportSettlementViewParams, exports.tempInstanceTreeIdSetNeedCustomMark = new Set([193000007, 193000008, 193000010, 193000011, 193000012, 1937e5, 171700001, 171700006]), exports.TEMP_INSTANCE_TREE_CUSTOM_MARK_ID = 29;
+exports.PunishReportSettlementViewParams = PunishReportSettlementViewParams;
 //# sourceMappingURL=GeneralLogicTreeDefine.js.map

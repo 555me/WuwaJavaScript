@@ -20,6 +20,9 @@ class PayShopGoods {
     constructor(t) {
         this.Pe = void 0, this.EFi = !1, this.PayShopId = 1, this.XOi = void 0, this.SFi = 0, this.PayShopId = t
     }
+    SetPayShopId(t) {
+        this.PayShopId = t
+    }
     SetGoodsData(t) {
         this.Pe = t, this.EFi = this.InSellTime(), this.XOi = new PayShopItemBase_1.PayShopItemBaseSt, this.XOi.PhraseFromPayItemData(this)
     }
@@ -377,6 +380,7 @@ class PayShopGoods {
             if (!this.CheckIfGiftPackage()) return 0;
             i = ConfigManager_1.ConfigManager.GiftPackageConfig.GetGiftPackageConfig(this.GetPackageRewardId());
             if (!i) return 0;
+            if (1 === i.CheckGoodsMethod) return 0;
             for (const r of i.Content) {
                 const t = r[0],
                     e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(t);
@@ -398,6 +402,7 @@ class PayShopGoods {
             if (!this.CheckIfGiftPackage()) return !1;
             t = ConfigManager_1.ConfigManager.GiftPackageConfig.GetGiftPackageConfig(this.GetPackageRewardId());
             if (!t) return !1;
+            if (1 === t.CheckGoodsMethod) return !1;
             for (const i of t.Content) {
                 var e = i[0];
                 if (14 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e)) return !0

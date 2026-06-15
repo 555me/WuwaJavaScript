@@ -24,7 +24,7 @@ const UE = require("ue"),
     POST_FX_PATH = "/Game/Aki/Effect/EffectGroup/Common/DA_Fx_Group_Post_SimpleLight.DA_Fx_Group_Post_SimpleLight";
 class PhantomInteractSummonView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.mMf = void 0, this.uQf = void 0, this.bMf = !1, this.wMf = new PhantomInteractViewModel_1.PhantomInteractDetailViewModel, this.rGi = void 0, this.Hea = void 0, this.EGf = void 0, this.Esg = 0, this.u1p = new Map, this.Vgt = () => {
+        super(...arguments), this.lqe = void 0, this.mMf = void 0, this.uQf = void 0, this.bMf = !1, this.wMf = new PhantomInteractViewModel_1.PhantomInteractDetailViewModel, this.rGi = void 0, this.Hea = void 0, this.EGf = void 0, this.Esg = 0, this.g_p = new Map, this.Vgt = () => {
             this.CloseMe()
         }, this.pMf = e => {
             this.mMf.SetSelectedItem(e.ItemIndex), 0 < e.MonsterId ? (PhantomInteractController_1.PhantomInteractController.BeginVisionSkill(e.MonsterId), this.CloseMe()) : PhantomInteractController_1.PhantomInteractController.OpenPhantomVisionEditView(e.ItemIndex, !0)
@@ -85,10 +85,10 @@ class PhantomInteractSummonView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeShow() {
         var e = ModelManager_1.ModelManager.PhantomInteractModel;
-        this.Refresh(e.InteractInfoData), this.uQf?.RefreshDetailPanel(!1), this.mMf?.SetSelectedItem(-1), this.rGi && RedDotController_1.RedDotController.BindRedDot("RedDotPhantomInteractEditEntry", this.rGi), this.c1p(!1)
+        this.Refresh(e.InteractInfoData), this.uQf?.RefreshDetailPanel(!1), this.mMf?.SetSelectedItem(-1), this.rGi && RedDotController_1.RedDotController.BindRedDot("RedDotPhantomInteractEditEntry", this.rGi), this.f_p(!1)
     }
     OnAfterHide() {
-        this.rGi && RedDotController_1.RedDotController.UnBindGivenUi("RedDotPhantomInteractEditEntry", this.rGi), this.c1p(!0)
+        this.rGi && RedDotController_1.RedDotController.UnBindGivenUi("RedDotPhantomInteractEditEntry", this.rGi), this.f_p(!0)
     }
     OnAfterDestroy() {
         ModelManager_1.ModelManager.PhantomInteractModel?.ReEnableAutoExposureOnViewClose()
@@ -99,12 +99,12 @@ class PhantomInteractSummonView extends UiViewBase_1.UiViewBase {
     prp() {
         EventSystem_1.EventSystem.HasWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharBeHitLocal, this.Lwe) && EventSystem_1.EventSystem.RemoveWithTarget(SceneTeamEvent_1.SceneTeam.Local, EventDefine_1.EEventName.CharBeHitLocal, this.Lwe)
     }
-    c1p(e) {
+    f_p(e) {
         for (const n of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities()) {
             var t, i = n.Entity;
-            i && !i.GetComponent(3)?.IsAutonomousProxy && (e ? void 0 !== (t = this.u1p.get(i.Id)) && (i.Enable(t, "PhantomInteractSummonView_Show"), this.u1p.delete(i.Id)) : (t = i.Disable("PhantomInteractSummonView_Show"), this.u1p.set(i.Id, t)))
+            i && !i.GetComponent(3)?.IsAutonomousProxy && (e ? void 0 !== (t = this.g_p.get(i.Id)) && (i.Enable(t, "PhantomInteractSummonView_Show"), this.g_p.delete(i.Id)) : (t = i.Disable("PhantomInteractSummonView_Show"), this.g_p.set(i.Id, t)))
         }
-        e && this.u1p.clear()
+        e && this.g_p.clear()
     }
 }(exports.PhantomInteractSummonView = PhantomInteractSummonView).LMf = () => {
     PhantomInteractController_1.PhantomInteractController.OpenPhantomVisionEditView(0, !0)

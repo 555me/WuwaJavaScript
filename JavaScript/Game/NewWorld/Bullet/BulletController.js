@@ -164,7 +164,8 @@ class BulletController extends ControllerBase_1.ControllerBase {
             l = e.Move.TrackTarget;
             if (4 === l || 3 === l) return 1;
             l = e.Execution;
-            if (l.InitGbGroup(), l.HasRebound) return 1
+            if (l.InitGbGroup(), l.HasRebound) return 1;
+            if (l.HasCollision) return 1
         }
         return t
     }

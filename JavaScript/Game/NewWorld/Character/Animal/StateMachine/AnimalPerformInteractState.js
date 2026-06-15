@@ -10,7 +10,7 @@ class AnimalPerformInteractState extends AnimalPerformStateBase_1.AnimalPerformS
     }
     OnExit(t) {
         var e;
-        this.EcologicalInterface?.IsValid() && ((e = this.Owner.GetComponent(220)).HasTag(502364103) && (e.RemoveTag(502364103), e.AddTag(1900394806)), e.RemoveTag(351576188), this.Owner.GetComponent(212)?.SetInteractionState(!0, "AnimalPerformInteractState OnExit"), this.EcologicalInterface.InteractEnd())
+        this.EcologicalInterface?.IsValid() && ((e = this.Owner.GetComponent(221)).HasTag(502364103) && (e.RemoveTag(502364103), e.AddTag(1900394806)), e.RemoveTag(351576188), this.Owner.GetComponent(213)?.SetInteractionState(!0, "AnimalPerformInteractState OnExit"), this.EcologicalInterface.InteractEnd())
     }
 }
 exports.AnimalPerformInteractState = AnimalPerformInteractState;

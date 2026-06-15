@@ -50,7 +50,7 @@ class RacingBetsGamePlayView extends UiViewBase_1.UiViewBase {
         }, this.an1 = e => {
             this.wT1(e)
         }, this.mmo = e => {
-            "RacingBetsGamePlayView" === e.ViewName && (e = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.GameplayMode, (e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetGameplayModeConfig(e)) && CameraController_1.CameraController.FreeCamera.LogicComponent.InitConfig(e.CameraParams), UiCameraAnimationController_1.UiCameraAnimationController.ExitUiCameraMode())
+            "RacingBetsGamePlayView" === e.ViewName && (e = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.GameplayMode, (e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetGameplayModeConfig(e)) && CameraController_1.CameraController.MainModel.FreeCamera.LogicComponent.InitConfig(e.CameraParams), UiCameraAnimationController_1.UiCameraAnimationController.ExitUiCameraMode())
         }, this.Akc = e => {
             this.tt1.SetActive(1 !== e)
         }, this.ip1 = () => {
@@ -243,7 +243,7 @@ class RacingBetsGamePlayView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsDiceAnim, this.ZT1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsDangoOrderRefresh, this.zT1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsPushBulletScreen, this.it1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRacingBetsDungeonDangoRankChange, this.an1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivateUiCameraAnimationHandle, this.mmo)
     }
     PopCameraHandle(e, i, t, s) {
-        UiCameraAnimationController_1.UiCameraAnimationController.DeepCopyCamera(CameraController_1.CameraController.FreeCamera.DisplayComponent.CameraActor), CameraController_1.CameraController.SetViewTarget(UiCameraAnimationManager_1.UiCameraAnimationManager.UiCamera?.GetCameraActor(), "RacingBetsGamePlayView"), UiCameraAnimationController_1.UiCameraAnimationController.PopCameraHandle(e, i, t, s)
+        UiCameraAnimationController_1.UiCameraAnimationController.DeepCopyCamera(CameraController_1.CameraController.MainModel.FreeCamera.DisplayComponent.CameraActor), CameraController_1.CameraController.SetViewTarget(UiCameraAnimationManager_1.UiCameraAnimationManager.UiCamera?.GetCameraActor(), "RacingBetsGamePlayView"), UiCameraAnimationController_1.UiCameraAnimationController.PopCameraHandle(e, i, t, s)
     }
     OnBeforeDestroy() {
         UE.GameplayStatics.SetGlobalTimeDilation(GlobalData_1.GlobalData.World, 1)

@@ -8,22 +8,20 @@ const UE = require("ue"),
     ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
     ButtonItem_1 = require("../../../../Common/Button/ButtonItem"),
     CommonItemSmallItemGrid_1 = require("../../../../Common/ItemGrid/CommonItemSmallItemGrid"),
-    ScrollingTipsController_1 = require("../../../../ScrollingTips/ScrollingTipsController"),
     SkipTaskManager_1 = require("../../../../SkipInterface/SkipTaskManager"),
     GridProxyAbstract_1 = require("../../../../Util/Grid/GridProxyAbstract"),
     GenericScrollViewNew_1 = require("../../../../Util/ScrollView/GenericScrollViewNew"),
     ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
 class CyberPunkTaskScrollItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.sOn = void 0, this.pWp = [], this.x_0 = 0, this.B_0 = "", this.bOe = void 0, this.uuf = void 0, this.JGe = () => {
+        super(...arguments), this.sOn = void 0, this.De0 = [], this.bOe = void 0, this.uuf = void 0, this.JGe = () => {
             var t = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
             return t.ShowReceivedCallBack = () => this.sOn?.Status === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken, t
         }, this.Fy1 = () => {
             var t = ActivityControllerHolder_1.ActivityControllerHolder.CyberPunkController?.GetCurrentActivityData()?.GetClaimableTaskIds();
             t?.length && ActivityControllerHolder_1.ActivityControllerHolder.CyberPunkController?.RequestTaskReward(t)
         }, this.Tu1 = () => {
-            if (0 < this.x_0 && !(ActivityControllerHolder_1.ActivityControllerHolder.CyberPunkController?.GetCurrentActivityData())?.IsFunctionUnlocked(this.x_0)) return void(this.B_0 && ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(this.B_0));
-            var t = parseInt(this.pWp[0], 10);
+            var t = parseInt(this.De0[0], 10);
             t <= 0 || (t = ConfigManager_1.ConfigManager.SkipInterfaceConfig?.GetAccessPathConfig(t)) && SkipTaskManager_1.SkipTaskManager.RunByConfigId(t.Id, t.Val1)
         }
     }
@@ -49,7 +47,7 @@ class CyberPunkTaskScrollItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(t, e, r) {
         this.sOn = t;
         var i = ConfigManager_1.ConfigManager.CyberPunkConfig?.GetEdgeRunnerRewardConfigById(t.Id);
-        i && (this.pWp = i.SkipParam ?? [], this.x_0 = i.SkipCondition ?? 0, this.B_0 = i.HintText ?? "", this.bOe?.RefreshByData(t.RewardList), this.T2e(t), this._Oe(t.Status, i.SkipType))
+        i && (this.De0 = i.SkipParam ?? [], this.bOe?.RefreshByData(t.RewardList), this.T2e(t), this._Oe(t.Status, i.SkipType))
     }
     GetKey(t, e) {
         return t.Id
@@ -60,9 +58,9 @@ class CyberPunkTaskScrollItem extends GridProxyAbstract_1.GridProxyAbstract {
     T2e(t) {
         this.GetText(4)?.SetText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.QuestName) ?? "");
         t = t.GetProgressText();
-        this.GetText(8)?.SetText(this.vWp(t))
+        this.GetText(8)?.SetText(this.xe0(t))
     }
-    vWp(t) {
+    xe0(t) {
         var e = t.split("/");
         return 2 !== e.length ? t : ([t, e] = e, `<color=#${parseInt(t,10)===parseInt(e,10)?"fefe22":"ffffff"}>${t}</color>/` + e)
     }
@@ -71,7 +69,7 @@ class CyberPunkTaskScrollItem extends GridProxyAbstract_1.GridProxyAbstract {
             i = t === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken,
             t = t === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskRunning,
             e = 0 < (e ?? 0),
-            o = 0 < this.pWp.length;
+            o = 0 < this.De0.length;
         this.GetSprite(2)?.SetUIActive(i), this.GetItem(3)?.SetUIActive(i), this.GetButton(0)?.RootUIComp?.SetUIActive(t && e && o), this.GetText(1)?.SetUIActive(t && (!e || !o)), (this.GetButton(7)?.RootUIComp)?.SetUIActive(r), this.uuf?.SetEnableClick(r), this.uuf?.SetRedDotVisible(!1), this.GetItem(6)?.SetUIActive(r)
     }
 }

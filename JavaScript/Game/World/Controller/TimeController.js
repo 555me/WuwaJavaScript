@@ -34,10 +34,10 @@ class TimeController extends ControllerBase_1.ControllerBase {
     static OnClear() {
         return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharBornFinished, this.NYs), void 0 !== this.FBe && (TimerSystem_1.TimerSystem.Remove(this.FBe), this.FBe = void 0), !0
     }
-    static Bmp(e) {
+    static $gp(e) {
         return e <= 0 ? 0 : MathUtils_1.MathUtils.Clamp(e, 0, 1)
     }
-    static kmp(e) {
+    static Wgp(e) {
         let t = 1,
             i = !1;
         for (const r of e) {
@@ -49,11 +49,11 @@ class TimeController extends ControllerBase_1.ControllerBase {
     static AddLock(e, t, i = 0) {
         return this.Qhh.has(e) ? (CombatLog_1.CombatLog.Error("Skill", e, "同一实体重复添加时停，将不被处理"), !1) : (this.Qhh.set(e, {
             StopMove: t,
-            TimeScale: this.Bmp(i)
-        }), EntitySystem_1.EntitySystem.Get(e)?.GetComponent(135)?.AddNormalizeTimeScaleLock(ABSOLUTE_TIME_STOP_SELF_LOCK), this.Khh(), !0)
+            TimeScale: this.$gp(i)
+        }), EntitySystem_1.EntitySystem.Get(e)?.GetComponent(136)?.AddNormalizeTimeScaleLock(ABSOLUTE_TIME_STOP_SELF_LOCK), this.Khh(), !0)
     }
     static RemoveLock(e) {
-        return !!this.Qhh.delete(e) && (EntitySystem_1.EntitySystem.Get(e)?.GetComponent(135)?.RemoveNormalizeTimeScaleLock(ABSOLUTE_TIME_STOP_SELF_LOCK), this.Khh(), !0)
+        return !!this.Qhh.delete(e) && (EntitySystem_1.EntitySystem.Get(e)?.GetComponent(136)?.RemoveNormalizeTimeScaleLock(ABSOLUTE_TIME_STOP_SELF_LOCK), this.Khh(), !0)
     }
     static Khh() {
         ModelManager_1.ModelManager.GameModeModel?.IsMulti && this.Qhh.clear();
@@ -64,11 +64,11 @@ class TimeController extends ControllerBase_1.ControllerBase {
         }
         for (const l of e) this.Qhh.delete(l);
         var i = 0 < this.Qhh.size,
-            r = this.qmp(),
-            o = this.kmp(this.Qhh.values());
-        this.$hh === i && !i && this.Gmp === r && this.Omp === o || (this.$hh = i, this.Gmp = r, this.Omp = o, this.$hh ? this.Xhh(r, o) : this.Yhh())
+            r = this.Kgp(),
+            o = this.Wgp(this.Qhh.values());
+        this.$hh === i && !i && this.Qgp === r && this.Xgp === o || (this.$hh = i, this.Qgp = r, this.Xgp = o, this.$hh ? this.Xhh(r, o) : this.Yhh())
     }
-    static qmp() {
+    static Kgp() {
         let e = !0;
         for (const t of this.Qhh.values())
             if (!t.StopMove) {
@@ -107,48 +107,48 @@ class TimeController extends ControllerBase_1.ControllerBase {
     }
     static Jhh(e, t, i) {
         this.Zll.add(e);
-        var r = e.Entity?.GetComponent(135),
+        var r = e.Entity?.GetComponent(136),
             o = e.Entity?.GetComponent(50);
-        r?.RemoveForceTimeScale(ABSOLUTE_TIME_STOP_TARGET_SCALE_LOCK), r?.RemovePauseLock(ABSOLUTE_TIME_STOP_TARGET_LOCK), o?.RemovePauseLock(ABSOLUTE_TIME_STOP_TARGET_LOCK), this.Nmp(e.Id), i <= 0 ? (r?.AddPauseLock(ABSOLUTE_TIME_STOP_TARGET_LOCK), t && o?.AddPauseLock(ABSOLUTE_TIME_STOP_TARGET_LOCK), BulletUtil_1.BulletUtil.FrozenCharacterBullet(e.Id)) : (r?.AddForceTimeScale(i, ABSOLUTE_TIME_STOP_TARGET_SCALE_LOCK, !1, 9), BulletUtil_1.BulletUtil.UnFrozenCharacterBullet(e.Id), t = this.Vmp(e.Id), BulletUtil_1.BulletUtil.SetCharacterBulletTimeScale(e.Id, i, t))
+        r?.RemoveForceTimeScale(ABSOLUTE_TIME_STOP_TARGET_SCALE_LOCK), r?.RemovePauseLock(ABSOLUTE_TIME_STOP_TARGET_LOCK), o?.RemovePauseLock(ABSOLUTE_TIME_STOP_TARGET_LOCK), this.zgp(e.Id), i <= 0 ? (r?.AddPauseLock(ABSOLUTE_TIME_STOP_TARGET_LOCK), t && o?.AddPauseLock(ABSOLUTE_TIME_STOP_TARGET_LOCK), BulletUtil_1.BulletUtil.FrozenCharacterBullet(e.Id)) : (r?.AddForceTimeScale(i, ABSOLUTE_TIME_STOP_TARGET_SCALE_LOCK, !1, 9), BulletUtil_1.BulletUtil.UnFrozenCharacterBullet(e.Id), t = this.Jgp(e.Id), BulletUtil_1.BulletUtil.SetCharacterBulletTimeScale(e.Id, i, t))
     }
     static zhh(e) {
         this.Zll.delete(e);
-        var t = e.Entity?.GetComponent(135);
-        t?.RemoveForceTimeScale(ABSOLUTE_TIME_STOP_TARGET_SCALE_LOCK), t?.RemovePauseLock(ABSOLUTE_TIME_STOP_TARGET_LOCK), (e.Entity?.GetComponent(50))?.RemovePauseLock(ABSOLUTE_TIME_STOP_TARGET_LOCK), BulletUtil_1.BulletUtil.UnFrozenCharacterBullet(e.Id), this.Nmp(e.Id)
+        var t = e.Entity?.GetComponent(136);
+        t?.RemoveForceTimeScale(ABSOLUTE_TIME_STOP_TARGET_SCALE_LOCK), t?.RemovePauseLock(ABSOLUTE_TIME_STOP_TARGET_LOCK), (e.Entity?.GetComponent(50))?.RemovePauseLock(ABSOLUTE_TIME_STOP_TARGET_LOCK), BulletUtil_1.BulletUtil.UnFrozenCharacterBullet(e.Id), this.zgp(e.Id)
     }
-    static Vmp(e) {
-        let t = this.Hmp.get(e);
-        return t || (t = new Map, this.Hmp.set(e, t)), t
+    static Jgp(e) {
+        let t = this.Zgp.get(e);
+        return t || (t = new Map, this.Zgp.set(e, t)), t
     }
-    static Nmp(e) {
-        var t = this.Hmp.get(e);
-        t && (BulletUtil_1.BulletUtil.RemoveCharacterBulletTimeScale(e, t), this.Hmp.delete(e))
+    static zgp(e) {
+        var t = this.Zgp.get(e);
+        t && (BulletUtil_1.BulletUtil.RemoveCharacterBulletTimeScale(e, t), this.Zgp.delete(e))
     }
     static AddTimeStopRequestLock(e, t = 0) {
-        return this.jmp.has(e) ? (CombatLog_1.CombatLog.Error("Skill", e, "同一实体重复添加副本时停请求，将不被处理"), !1) : (this.jmp.set(e, {
+        return this.efp.has(e) ? (CombatLog_1.CombatLog.Error("Skill", e, "同一实体重复添加副本时停请求，将不被处理"), !1) : (this.efp.set(e, {
             StopMove: !1,
-            TimeScale: this.Bmp(t)
-        }), this.$mp(), !0)
+            TimeScale: this.$gp(t)
+        }), this.tfp(), !0)
     }
     static RemoveTimeStopRequestLock(e) {
-        return !!this.jmp.delete(e) && (this.$mp(), !0)
+        return !!this.efp.delete(e) && (this.tfp(), !0)
     }
-    static $mp() {
-        var e = this.kmp(this.jmp.values());
-        0 === this.jmp.size ? this.$Xf() : 1 !== this.jmp.size && this.Wmp === e || this.jXf(e)
+    static tfp() {
+        var e = this.Wgp(this.efp.values());
+        0 === this.efp.size ? this.$Xf() : 1 !== this.efp.size && this.ifp === e || this.jXf(e)
     }
     static jXf(e) {
-        this.Wmp = e;
+        this.ifp = e;
         var t = ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation,
             i = MathUtils_1.MathUtils.Clamp(e, 0, 1),
             t = e <= 0 ? 0 : t * i;
         Time_1.Time.SetFlowTimeDilation(t);
-        for (const r of ModelManager_1.ModelManager.CreatureModel?.GetAllEntities() ?? []) r.IsInit && ((r.Entity?.GetComponent(187))?.AddPauseLock("ANS AbsoluteTimeStop", e), this.WXf.add(r));
+        for (const r of ModelManager_1.ModelManager.CreatureModel?.GetAllEntities() ?? []) r.IsInit && ((r.Entity?.GetComponent(188))?.AddPauseLock("ANS AbsoluteTimeStop", e), this.WXf.add(r));
         FormationAttributeController_1.FormationAttributeController.AddPauseLock("ANS AbsoluteTimeStop", e), SkillCdController_1.SkillCdController.Pause(0, e <= 0)
     }
     static $Xf() {
-        this.Wmp = 1, Time_1.Time.SetFlowTimeDilation(ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation);
-        for (const e of this.WXf)(e.Entity?.GetComponent(187))?.RemovePauseLock("ANS AbsoluteTimeStop");
+        this.ifp = 1, Time_1.Time.SetFlowTimeDilation(ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation);
+        for (const e of this.WXf)(e.Entity?.GetComponent(188))?.RemovePauseLock("ANS AbsoluteTimeStop");
         this.WXf.clear(), FormationAttributeController_1.FormationAttributeController.RemovePauseLock("ANS AbsoluteTimeStop"), SkillCdController_1.SkillCdController.Pause(0, !1)
     }
 }
@@ -171,7 +171,7 @@ exports.TimeController = TimeController, (_a = TimeController).vP_ = 0, TimeCont
         var t, i, r, o;
         e && (t = MathUtils_1.MathUtils.LongToNumber(e.D6n), i = MathUtils_1.MathUtils.LongToNumber(e.pGs), r = MathUtils_1.MathUtils.LongToNumber(e.SGs), o = MathUtils_1.MathUtils.LongToNumber(e.QL_), e = MathUtils_1.MathUtils.LongToNumber(e.MGs), _a.TimeCheck(t, i, r, o, e))
     }))
-}, TimeController.Qhh = new Map, TimeController.Zll = new Set, TimeController.Hmp = new Map, TimeController.$hh = !1, TimeController.Gmp = !0, TimeController.Omp = 0, TimeController.NYs = e => {
-    _a.$hh && (e = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(e))?.Valid && _a.Jhh(e, _a.Gmp, _a.Omp)
-}, TimeController.WXf = new Set, TimeController.jmp = new Map, TimeController.Wmp = 1;
+}, TimeController.Qhh = new Map, TimeController.Zll = new Set, TimeController.Zgp = new Map, TimeController.$hh = !1, TimeController.Qgp = !0, TimeController.Xgp = 0, TimeController.NYs = e => {
+    _a.$hh && (e = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(e))?.Valid && _a.Jhh(e, _a.Qgp, _a.Xgp)
+}, TimeController.WXf = new Set, TimeController.efp = new Map, TimeController.ifp = 1;
 //# sourceMappingURL=TimeController.js.map

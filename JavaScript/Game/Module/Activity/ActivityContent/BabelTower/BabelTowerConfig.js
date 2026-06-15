@@ -8,7 +8,9 @@ const BabelTowerBuffById_1 = require("../../../../../Core/Define/ConfigQuery/Bab
     BabelTowerDeTermByGroupId_1 = require("../../../../../Core/Define/ConfigQuery/BabelTowerDeTermByGroupId"),
     BabelTowerDeTermById_1 = require("../../../../../Core/Define/ConfigQuery/BabelTowerDeTermById"),
     BabelTowerDeTermMutexById_1 = require("../../../../../Core/Define/ConfigQuery/BabelTowerDeTermMutexById"),
+    BabelTowerLevelAll_1 = require("../../../../../Core/Define/ConfigQuery/BabelTowerLevelAll"),
     BabelTowerLevelById_1 = require("../../../../../Core/Define/ConfigQuery/BabelTowerLevelById"),
+    BabelTowerQuickByInstId_1 = require("../../../../../Core/Define/ConfigQuery/BabelTowerQuickByInstId"),
     BabelTowerTaskAll_1 = require("../../../../../Core/Define/ConfigQuery/BabelTowerTaskAll"),
     BabelTowerTaskByTaskId_1 = require("../../../../../Core/Define/ConfigQuery/BabelTowerTaskByTaskId"),
     ConfigBase_1 = require("../../../../../Core/Framework/ConfigBase");
@@ -39,6 +41,12 @@ class BabelTowerConfig extends ConfigBase_1.ConfigBase {
     }
     GetBabelTowerDeTermMutual(e) {
         return BabelTowerDeTermMutexById_1.configBabelTowerDeTermMutexById.GetConfig(e)
+    }
+    GetBabelTowerQuickByInstId(e) {
+        return BabelTowerQuickByInstId_1.configBabelTowerQuickByInstId.GetConfigList(e)
+    }
+    GetAllBabelTowerDifficultLevel(r) {
+        return BabelTowerLevelAll_1.configBabelTowerLevelAll.GetConfigList().filter(e => e.IsDifficult && e.ActivityId === r)
     }
 }
 exports.BabelTowerConfig = BabelTowerConfig;

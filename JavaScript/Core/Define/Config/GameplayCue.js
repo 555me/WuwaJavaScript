@@ -101,6 +101,9 @@ class GameplayCue {
     get Priority() {
         return this.priority()
     }
+    get HideRule() {
+        return this.hiderule()
+    }
     __init(t, s) {
         return this.z7 = t, this.J7 = s, this
     }
@@ -260,6 +263,10 @@ class GameplayCue {
     }
     priority() {
         var t = this.J7.__offset(this.z7, 64);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    hiderule() {
+        var t = this.J7.__offset(this.z7, 66);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

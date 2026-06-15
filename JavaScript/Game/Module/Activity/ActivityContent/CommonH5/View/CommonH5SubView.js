@@ -13,7 +13,9 @@ const UE = require("ue"),
     ActivitySubViewGeneralInfo_1 = require("../../../View/SubView/ActivitySubViewGeneralInfo");
 class CommonH5SubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.CommonInfoPanel = void 0, this.rcr = void 0, this.AOe = () => {
+        super(...arguments), this.CommonInfoPanel = void 0, this.rcr = void 0, this.tmu = () => {
+            return this.ActivityBaseData.GetRewardClaimState()
+        }, this.AOe = () => {
             this.BNe()
         }, this.Jk_ = () => {
             var e = this.ActivityBaseData;
@@ -30,7 +32,7 @@ class CommonH5SubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         var e = this.GetItem(0),
             i = this.ActivityBaseData,
             i = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync(i.GetBgPrefabPath(), e),
-            e = (this.rcr = new UiSequencePlayer_1.UiSequencePlayer(i.GetComponentByClass(UE.UIItem.StaticClass())), this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.CommonInfoPanel.SetData(this.ActivityBaseData), this.CommonInfoPanel.SetClickFunc(this.Jk_), this.GetItem(1).GetOwner());
+            e = (this.rcr = new UiSequencePlayer_1.UiSequencePlayer(i.GetComponentByClass(UE.UIItem.StaticClass())), this.CommonInfoPanel = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo, this.CommonInfoPanel.SetData(this.ActivityBaseData), this.CommonInfoPanel.SetClickFunc(this.Jk_), this.CommonInfoPanel.SetShowReceivedCallBack(this.tmu), this.GetItem(1).GetOwner());
         await this.CommonInfoPanel.CreateThenShowByActorAsync(e)
     }
     OnBeforeShow() {

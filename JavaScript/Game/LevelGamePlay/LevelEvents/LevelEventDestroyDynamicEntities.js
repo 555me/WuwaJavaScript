@@ -8,25 +8,25 @@ const EventDefine_1 = require("../../Common/Event/EventDefine"),
     LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventDestroyDynamicEntities extends LevelGeneralBase_1.LevelEventBase {
     constructor() {
-        super(...arguments), this.ahp = 0, this.hhp = !1
+        super(...arguments), this.ulp = 0, this.clp = !1
     }
     ExecuteInGm(e, t) {
         this.FinishExecute(!0)
     }
     ExecuteNew(e, t) {
         if (e && "VisionDisplay" === e.DestroyEntitiesConfig.Type) {
-            this.ahp = 0, this.hhp = !0;
+            this.ulp = 0, this.clp = !0;
             for (const i of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0)) {
                 var s = i.Entity;
-                s && s?.GetComponent(48) && (this.ahp++, EventSystem_1.EventSystem.EmitWithTarget(s, EventDefine_1.EEventName.VisionSummonEndByAction, () => {
-                    this.ahp--, this.lhp()
+                s && s?.GetComponent(48) && (this.ulp++, EventSystem_1.EventSystem.EmitWithTarget(s, EventDefine_1.EEventName.VisionSummonEndByAction, () => {
+                    this.ulp--, this.dlp()
                 }))
             }
-            this.hhp = !1, this.lhp()
+            this.clp = !1, this.dlp()
         }
     }
-    lhp() {
-        this.hhp || this.ahp <= 0 && (this.ahp = 0, this.FinishExecute(!0))
+    dlp() {
+        this.clp || this.ulp <= 0 && (this.ulp = 0, this.FinishExecute(!0))
     }
 }
 exports.LevelEventDestroyDynamicEntities = LevelEventDestroyDynamicEntities;

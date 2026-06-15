@@ -16,10 +16,10 @@ class MultiMotorData extends ActivityData_1.ActivityBaseData {
         super(...arguments), this.LevelDataMap = new Map, this.LevelBattleRankMap = new Map, this.TaskDataMap = new Map
     }
     PhraseEx(t) {
-        var e = t.d4p?.m4p ?? [],
-            e = (this.ncg(e), t.d4p?.C4p ?? []),
-            e = (this.Rjp(e), t.d4p?.g4p ?? []),
-            t = t.d4p?.f4p ?? [];
+        var e = t.YHp?.zHp ?? [],
+            e = (this.ncg(e), t.YHp?.ejp ?? []),
+            e = (this.ii0(e), t.YHp?.JHp ?? []),
+            t = t.YHp?.ZHp ?? [];
         this.gPd(e, t), ActivityControllerHolder_1.ActivityControllerHolder.MultiMotorController?.OnMultiMotorDataInit()
     }
     ncg(t) {
@@ -46,7 +46,7 @@ class MultiMotorData extends ActivityData_1.ActivityBaseData {
         }
         for (var [, a] of this.TaskDataMap) a.IsGlobalTask || this.LevelDataMap.get(a.LevelId)?.TaskList.push(a)
     }
-    Rjp(t) {
+    ii0(t) {
         for (const i of this.LevelDataMap) {
             var e = t.find(t => t.gG_ === i[0]);
             e && (i[1].UnlockTime = MathUtils_1.MathUtils.LongToNumber(e.KvC))
@@ -153,7 +153,7 @@ class MultiMotorLevelData {
 exports.MultiMotorLevelData = MultiMotorLevelData;
 class MultiMotorTaskData {
     constructor(t) {
-        this.TaskId = 0, this.RewardList = [], this.jGi = 0, this.Ljp = 0, this.wjp = 0, this.P1a = 0, this.bjp = 0, this.Status = 1, this.TaskId = t
+        this.TaskId = 0, this.RewardList = [], this.jGi = 0, this.ri0 = 0, this.oi0 = 0, this.P1a = 0, this.ni0 = 0, this.Status = 1, this.TaskId = t
     }
     RefreshByTaskInfo(t) {
         switch (t.Y4n) {
@@ -166,7 +166,7 @@ class MultiMotorTaskData {
             case Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish:
                 this.Status = 0
         }
-        this.Ljp = t.I6p, this.wjp = t.R6p, this.P1a = t.E6p, this.bjp = t.T6p;
+        this.ri0 = t.$Wp, this.oi0 = t.KWp, this.P1a = t.jWp, this.ni0 = t.WWp;
         t = this.Config;
         t && (this.RewardList = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(t.DropId))
     }
@@ -198,7 +198,7 @@ class MultiMotorTaskData {
         var t = this.Config;
         if (!t) return "";
         let e = "";
-        return t.PlayCount && (e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.PlayCountDes), e = StringUtils_1.StringUtils.Format(e, this.P1a.toString(), t.PlayCount.toString())), t.SpeedLap && (StringUtils_1.StringUtils.IsEmpty(e) || (e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MultiMotorTaskDesMiddle")), e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.SpeedLapDes), e = StringUtils_1.StringUtils.Format(e, this.bjp.toString(), t.SpeedLap.toString())), t.Champion && (StringUtils_1.StringUtils.IsEmpty(e) || (e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MultiMotorTaskDesMiddle")), e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.ChampionDes), e = StringUtils_1.StringUtils.Format(e, this.Ljp.toString(), t.Champion.toString())), t.FirstRunner && (StringUtils_1.StringUtils.IsEmpty(e) || (e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MultiMotorTaskDesMiddle")), e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.FirstRunnerDes), e = StringUtils_1.StringUtils.Format(e, this.wjp.toString(), t.FirstRunner.toString())), e
+        return t.PlayCount && (e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.PlayCountDes), e = StringUtils_1.StringUtils.Format(e, this.P1a.toString(), t.PlayCount.toString())), t.SpeedLap && (StringUtils_1.StringUtils.IsEmpty(e) || (e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MultiMotorTaskDesMiddle")), e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.SpeedLapDes), e = StringUtils_1.StringUtils.Format(e, this.ni0.toString(), t.SpeedLap.toString())), t.Champion && (StringUtils_1.StringUtils.IsEmpty(e) || (e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MultiMotorTaskDesMiddle")), e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.ChampionDes), e = StringUtils_1.StringUtils.Format(e, this.ri0.toString(), t.Champion.toString())), t.FirstRunner && (StringUtils_1.StringUtils.IsEmpty(e) || (e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MultiMotorTaskDesMiddle")), e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.FirstRunnerDes), e = StringUtils_1.StringUtils.Format(e, this.oi0.toString(), t.FirstRunner.toString())), e
     }
 }
 exports.MultiMotorTaskData = MultiMotorTaskData;

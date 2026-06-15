@@ -52,10 +52,10 @@ class RacingBetsSeasonData extends ActivityData_1.ActivityBaseData {
                 else
                     for (const r of a) this.gTc.set(r.Id, r), this.$Ic.push(r)
             }
-            this.lqp(), this.$Ic.sort((t, e) => t.BetsStartTime - e.BetsStartTime)
+            this.Z3p(), this.$Ic.sort((t, e) => t.BetsStartTime - e.BetsStartTime)
         }
     }
-    lqp() {
+    Z3p() {
         for (const e of this.fTc.values()) {
             var t = e.AdvancedNextGroupMatchId,
                 t = (0 !== t && this.GetGroupMatchData(t)?.PushSourceAdvancedGroupMatchId(e.Id), e.LoserNextGroupMatchId);
@@ -220,10 +220,10 @@ class RacingBetsSeasonData extends ActivityData_1.ActivityBaseData {
     GetMatchStateDisplayTextForLeg(t) {
         var e = t.GetLegMatchState(),
             a = this.IsFinalLegMatch(t.Id),
-            a = RacingBetsSeasonData.VUp(e, a);
+            a = RacingBetsSeasonData.Ykp(e, a);
         return a ? (t = t.GetLegRemindTime(), (1 === e || 2 === e) && 0 < t ? (e = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(a)) ? (t = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(t).CountDownText ?? "", StringUtils_1.StringUtils.Format(e, t)) : "" : ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(a) ?? "") : ""
     }
-    static VUp(t, e) {
+    static Ykp(t, e) {
         return 1 === t ? "Dango_ActivityPage_StatusTime_Bet" : 2 === t ? "Dango_ActivityPage_StatusTime_Wait" : 3 === t ? "Dango_ActivityPage_StatusTime_Race" : 4 === t || 5 === t ? e ? "Dango_ActivityPage_StatusTime_FinalRaceEnd" : "Dango_ActivityPage_StatusTime_RaceEnd" : (Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "当前比赛处于notOpen|end状态", ["state", t]), "")
     }
 }

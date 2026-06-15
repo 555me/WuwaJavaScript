@@ -65,10 +65,10 @@ class CommonQteController extends ControllerBase_1.ControllerBase {
                 if (t)
                     if (a) {
                         var i = this.NXu.get(s);
-                        if (i) return o.Resource = ModelManager_1.ModelManager.CommonQteModel?.GetQteResource(s), o.UiActor = i.GetRootActor(), i.SetQteContext(o), i.PlayQteStart(), void this.NXu?.delete(s)
+                        if (i) return o.Resource = ModelManager_1.ModelManager.CommonQteModel?.GetQteResource(s), o.UiActor = i.GetRootActor(), i.SetQteContext(o), void this.NXu?.delete(s)
                     } else if (r) {
                     var i = this.sS1.get(r);
-                    if (i) return o.Resource = ModelManager_1.ModelManager.CommonQteModel?.GetQteResource(s), i.SetQteContext(o), i.PlayQteStart(), void this.sS1?.delete(r)
+                    if (i) return o.Resource = ModelManager_1.ModelManager.CommonQteModel?.GetQteResource(s), i.SetQteContext(o), void this.sS1?.delete(r)
                 }
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 67, "Qte加载失败, 停止当前Qte", ["HandleId", o.HandleId], ["QteId", o.QteId], ["ViewName", r], ["ItemName", a], ["Success", t]), this.JEl()
             } else Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 67, "Qte预加载完成后, Qte已结束或已过期", ["HandleId", o.HandleId], ["CurrentQteHandleId", this.nx?.HandleId], ["QteId", o.QteId], ["CurrentQteId", this.nx?.QteId], ["IsInQte", this.zEl], ["IsQteValid", e], ["ViewName", r], ["ItemName", a]), a && ((i = this.NXu.get(s)) && !i.IsDestroyOrDestroying && i.Destroy(), this.NXu.delete(s)), r && (UiManager_1.UiManager.CloseView(r), this.sS1.delete(r)), ModelManager_1.ModelManager.CommonQteModel?.ClearPreloadCache(s)
@@ -93,7 +93,7 @@ class CommonQteController extends ControllerBase_1.ControllerBase {
             if (t)
                 for (var [i, o] of a.entries()) {
                     var s;
-                    ModelManager_1.ModelManager.CommonQteModel?.GetCommonQteItemName(i) ? (s = this.NXu?.get(i)) ? (o.Resource = ModelManager_1.ModelManager.CommonQteModel?.GetQteResource(i), o.UiActor = s.GetRootActor(), s.SetQteContext(o), s.PlayQteStart(), this.NXu?.delete(i)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "找不到对应的Item UI", ["QteId", i]), e = !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "找不到对应的ItemName", ["QteId", i]), e = !1)
+                    ModelManager_1.ModelManager.CommonQteModel?.GetCommonQteItemName(i) ? (s = this.NXu?.get(i)) ? (o.Resource = ModelManager_1.ModelManager.CommonQteModel?.GetQteResource(i), o.UiActor = s.GetRootActor(), s.SetQteContext(o), this.NXu?.delete(i)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "找不到对应的Item UI", ["QteId", i]), e = !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "找不到对应的ItemName", ["QteId", i]), e = !1)
                 } else e = !1;
             e || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "Qte组预加载失败, 停止当前Qte", ["HandleId", r.HandleId], ["QteGroupId", r.QteId], ["Success", t]), this.JEl())
         });
@@ -229,14 +229,14 @@ class CommonQteController extends ControllerBase_1.ControllerBase {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 67, "通用Qte预加载开始", ["HandleId", this.nx?.HandleId], ["qteIdList", t]), this.wfc = !0;
             var o = new Set,
                 s = new Map;
-            for (const g of t) {
-                var r = ModelManager_1.ModelManager.CommonQteModel?.GetCommonQteViewName(g);
+            for (const c of t) {
+                var r = ModelManager_1.ModelManager.CommonQteModel?.GetCommonQteViewName(c);
                 let t = void 0;
-                r || (t = ModelManager_1.ModelManager.CommonQteModel?.GetCommonQteItemName(g)), r && !i ? o.add(r) : t && s.set(g, t)
+                r || (t = ModelManager_1.ModelManager.CommonQteModel?.GetCommonQteItemName(c)), r && !i ? o.add(r) : t && s.set(c, t)
             }
             var a = Array.from(o),
                 n = [];
-            for (const M of a) UiManager_1.UiManager.IsViewOpen(M) && n.push(UiManager_1.UiManager.CloseViewAsync(M));
+            for (const M of a)(UiManager_1.UiManager.IsViewOpen(M) || UiManager_1.UiManager.IsViewHide(M)) && n.push(UiManager_1.UiManager.CloseViewAsync(M));
             await Promise.allSettled(n);
             var h = Info_1.Info.IsBuildDevelopmentOrDebug,
                 m = [];
@@ -253,10 +253,10 @@ class CommonQteController extends ControllerBase_1.ControllerBase {
                 f && (f.SetPreloadQte(Q), this.NXu.set(Q, f), v.push(f.CreateByResourceIdAsync(C)), h) && (this.CommonQteItemMapDebug || (this.CommonQteItemMapDebug = new Map), this.CommonQteItemMapDebug.set(Q, f))
             }
             await Promise.allSettled(v), Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 67, "通用Qte预加载界面完成", ["HandleId", this.nx?.HandleId], ["qteIdList", t]);
-            var c = [];
+            var g = [];
             for (const S of t)
-                for (const I of ModelManager_1.ModelManager.CommonQteModel.LoadQteResource(S)) c.push(I);
-            await Promise.all(c), Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 67, "通用Qte预加载全部完成", ["HandleId", this.nx?.HandleId], ["qteIdList", t]), this.wfc = !1
+                for (const I of ModelManager_1.ModelManager.CommonQteModel.LoadQteResource(S)) g.push(I);
+            await Promise.all(g), Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 67, "通用Qte预加载全部完成", ["HandleId", this.nx?.HandleId], ["qteIdList", t]), this.wfc = !1
         }
         return !0
     }

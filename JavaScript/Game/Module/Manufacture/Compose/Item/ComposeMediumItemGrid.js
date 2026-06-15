@@ -13,47 +13,59 @@ class ComposeMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
     OnDeselected(e) {
         this.SetSelected(!1)
     }
-    OnRefresh(e, o, r) {
-        var t = e.ConfigId,
-            a = 0 < e.IsUnlock;
-        let i = 0,
-            s = !0;
+    sov(e) {
+        var o = e.ConfigId;
+        let r = 0,
+            a = !0;
         switch (e.MainType) {
             case 1:
-                var m = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(e.ConfigId),
-                    m = (i = m?.ItemId ?? 0, e);
-                s = 35 === m.SubType || ComposeController_1.ComposeController.CheckCanReagentProduction(t);
+                var t = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(e.ConfigId),
+                    t = (r = t?.ItemId ?? 0, e);
+                35 !== t.SubType && (a = ComposeController_1.ComposeController.CheckCanReagentProduction(o));
                 break;
             case 2:
-                m = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(e.ConfigId), m = (i = m?.ItemId ?? 0, e);
-                s = ComposeController_1.ComposeController.CheckCanStructure(m.ConfigId);
+                t = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(e.ConfigId);
+                r = t?.ItemId ?? 0, a = ComposeController_1.ComposeController.CheckCanStructure(o);
                 break;
             case 3:
-                m = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(e.ConfigId), m = (i = m?.ItemId ?? 0, e);
-                0 === ModelManager_1.ModelManager.ComposeModel.GetPurificationDataById(m.ConfigId).IsUnlock ? s = !1 : s = ComposeController_1.ComposeController.CheckCanPurification(m.ConfigId);
+                t = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(e.ConfigId);
+                r = t?.ItemId ?? 0, a = 0 !== ModelManager_1.ModelManager.ComposeModel.GetPurificationDataById(o).IsUnlock && ComposeController_1.ComposeController.CheckCanPurification(o);
+                break;
+            case 5:
+                t = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(e.ConfigId);
+                r = t?.ItemId ?? 0, a = 0 !== ModelManager_1.ModelManager.ComposeModel.GetCollectDataById(o).IsUnlock && ComposeController_1.ComposeController.CheckCanCollect(o);
                 break;
             case 4:
-                i = e.ConfigId;
-                m = e;
-                0 !== ModelManager_1.ModelManager.ComposeModel.GetExchangeDataById(m.ConfigId).IsUnlock ? s = ComposeController_1.ComposeController.CheckCanExchange(m.ConfigId) : s = !1
+                r = e.ConfigId, a = 0 !== ModelManager_1.ModelManager.ComposeModel.GetExchangeDataById(o).IsUnlock && ComposeController_1.ComposeController.CheckCanExchange(o)
         }
-        var n, l, d = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i);
-        d && (l = e.IsLimitForever, n = {
-            IsLimitTimeItem: (n = 0 < e.TotalMakeCountInLimitTime) && l,
-            IsRefreshItem: n && !l,
-            BuffItem: d.ItemBuffType
-        }, l = {
+        return {
+            ItemConfigId: r,
+            IsEnable: a
+        }
+    }
+    OnRefresh(e, o, r) {
+        var a, t, i = 0 < e.IsUnlock,
+            {
+                ItemConfigId: n,
+                IsEnable: s
+            } = this.sov(e),
+            l = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(n);
+        l && (t = e.IsLimitForever, a = {
+            IsLimitTimeItem: (a = 0 < e.TotalMakeCountInLimitTime) && t,
+            IsRefreshItem: a && !t,
+            BuffItem: l.ItemBuffType
+        }, t = {
             Type: 4,
             Data: e,
-            ItemConfigId: i,
-            StarLevel: d.QualityId,
-            BottomTextId: d.Name,
-            IsProhibit: !a,
+            ItemConfigId: n,
+            StarLevel: l.QualityId,
+            BottomTextId: l.Name,
+            IsProhibit: !i,
             IsNewVisible: e.IsNew,
-            IsDisable: a && !s,
+            IsDisable: i && !s,
             IsOmitBottomText: !0,
-            ComposeIconTag: a ? n : void 0
-        }, this.Apply(l), this.SetSelected(o))
+            ComposeIconTag: i ? a : void 0
+        }, this.Apply(t), this.SetSelected(o))
     }
 }
 exports.ComposeMediumItemGrid = ComposeMediumItemGrid;

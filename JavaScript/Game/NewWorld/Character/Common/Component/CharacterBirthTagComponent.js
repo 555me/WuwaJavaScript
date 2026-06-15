@@ -1,11 +1,11 @@
 "use strict";
 var __decorate = this && this.__decorate || function(t, e, i, s) {
     var n, o = arguments.length,
-        r = o < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, e, i, s);
+        a = o < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(t, e, i, s);
     else
-        for (var h = t.length - 1; 0 <= h; h--)(n = t[h]) && (r = (o < 3 ? n(r) : 3 < o ? n(e, i, r) : n(e, i)) || r);
-    return 3 < o && r && Object.defineProperty(e, i, r), r
+        for (var r = t.length - 1; 0 <= r; r--)(n = t[r]) && (a = (o < 3 ? n(a) : 3 < o ? n(e, i, a) : n(e, i)) || a);
+    return 3 < o && a && Object.defineProperty(e, i, a), a
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
@@ -13,6 +13,7 @@ Object.defineProperty(exports, "__esModule", {
 const Log_1 = require("../../../../../Core/Common/Log"),
     EntityComponent_1 = require("../../../../../Core/Entity/EntityComponent"),
     RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent"),
+    GameplayTagUtils_1 = require("../../../../../Core/Utils/GameplayTagUtils"),
     ObjectUtils_1 = require("../../../../../Core/Utils/ObjectUtils"),
     IComponent_1 = require("../../../../../UniverseEditor/Interface/IComponent"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
@@ -30,28 +31,38 @@ let CharacterBirthTagComponent = class CharacterBirthTagComponent extends Entity
         return this.uKa && (this.cKa.length = 0, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WeatherChange, this.dIe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CrossHour, this.J5l)), !0
     }
     OnStart() {
-        this.Hte = this.Entity.GetComponent(3), this.Lie = this.Entity.GetComponent(220);
+        this.Hte = this.Entity.GetComponent(3), this.Lie = this.Entity.GetComponent(221);
         var t = this.Hte.CreatureData?.GetPbEntityInitData();
-        if (t && this.Lie && this.Hte && (this._Ka = (0, IComponent_1.getComponent)(t.ComponentsData, "AiComponent"), this._Ka)) switch (this._Ka.InitState?.Type) {
-            case 0:
-                this.Lie.AddTag(1927538016);
-                break;
-            case 1:
-                this.CKa(this._Ka.InitState);
-                break;
-            case 2:
-                this.Lie.AddTag(447365096);
-                break;
-            case 3:
-                this.Lie.AddTag(-1183618125);
-                break;
-            case 4:
-                this.Lie.AddTag(-1609174800);
-                break;
-            case 5:
-                this.Lie.AddTag(1694559440)
+        if (t && this.Lie && this.Hte && (this._Ka = (0, IComponent_1.getComponent)(t.ComponentsData, "AiComponent"), this._Ka)) {
+            switch (this._Ka.InitState?.Type) {
+                case 0:
+                    this.Lie.AddTag(1927538016);
+                    break;
+                case 1:
+                    this.CKa(this._Ka.InitState);
+                    break;
+                case 2:
+                    this.Lie.AddTag(447365096);
+                    break;
+                case 3:
+                    this.Lie.AddTag(-1183618125);
+                    break;
+                case 4:
+                    this.Lie.AddTag(-1609174800);
+                    break;
+                case 5:
+                    this.Lie.AddTag(1694559440)
+            }
+            this.HN0(this._Ka)
         }
         return !0
+    }
+    HN0(t) {
+        if (this.Lie && t.StateRepPerfList && 0 !== t.StateRepPerfList.length)
+            for (const i of t.StateRepPerfList) {
+                var e;
+                i.StateTag && ((e = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(i.StateTag)) ? this.Lie.HasTag(e.TagId) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("StateMachine", 102, "AddStateRepPerfTags: 添加状态机配置替换Tag", ["EntityId", this.Hte?.Entity.Id], ["Tag", i.StateTag], ["PbDataId", this.Hte?.CreatureData.GetPbDataId()]), this.Lie.AddTag(e.TagId)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("StateMachine", 102, "AddStateRepPerfTags: 无法找到状态机配置替换Tag", ["EntityId", this.Hte?.Entity.Id], ["StateTag", i.StateTag], ["PbDataId", this.Hte?.CreatureData.GetPbDataId()]))
+            }
     }
     CKa(e) {
         if (this.Lie && e) {
@@ -69,7 +80,8 @@ let CharacterBirthTagComponent = class CharacterBirthTagComponent extends Entity
                         continue
                     }
                 }
-                this.Lie.HasTag(s) || this.Lie.AddTag(s)
+                if (this.Lie.HasTag(s) || this.Lie.AddTag(s), e.EmotionBubbles)
+                    for (const o of e.EmotionBubbles) o && this.Entity.GetComponent(347)?.AddEmotionBubbleTagListener(o, s)
             }
             0 !== this.cKa.length && (this.uKa = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WeatherChange, this.dIe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CrossHour, this.J5l), this.mKa())
         }
@@ -83,5 +95,5 @@ let CharacterBirthTagComponent = class CharacterBirthTagComponent extends Entity
             }
     }
 };
-CharacterBirthTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(287)], CharacterBirthTagComponent), exports.CharacterBirthTagComponent = CharacterBirthTagComponent;
+CharacterBirthTagComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(288)], CharacterBirthTagComponent), exports.CharacterBirthTagComponent = CharacterBirthTagComponent;
 //# sourceMappingURL=CharacterBirthTagComponent.js.map

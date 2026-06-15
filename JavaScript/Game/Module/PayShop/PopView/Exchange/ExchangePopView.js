@@ -114,7 +114,7 @@ class ExchangePopView extends UiViewBase_1.UiViewBase {
     }
     Og() {
         var t = this.GetItem(2);
-        this.i4i.GetOriginalItem().SetUIParent(t), this.i4i.HideExchangePopViewElement(), this.Goods.GetGoodsData().HasOnceBuyLimit() && this.i4i.SetNeedShowOnceBuyLimit(!0), this.i4i.Refresh(this.Goods, !1, 0), this.SetEndTime(), this.SetInteractionGroup(), this.SetNameAndDescribe(), this.P3i(), this.K3i(), this.h4i(), this.nHp()
+        this.i4i.GetOriginalItem().SetUIParent(t), this.i4i.HideExchangePopViewElement(), this.Goods.GetGoodsData().HasOnceBuyLimit() && this.i4i.SetNeedShowOnceBuyLimit(!0), this.i4i.Refresh(this.Goods, !1, 0), this.SetEndTime(), this.SetInteractionGroup(), this.SetNameAndDescribe(), this.P3i(), this.K3i(), this.h4i(), this.oYp()
     }
     async ITt() {
         var t = [this.Goods.GetPriceData().CurrencyId],
@@ -172,7 +172,7 @@ class ExchangePopView extends UiViewBase_1.UiViewBase {
         let i = void 0;
         (i = this.o4i ? this.GetText(10) : this.GetText(16)).SetUIActive("" !== t), i.SetText(t), i?.SetColor(UE.Color.FromHex(COLOR))
     }
-    nHp() {
+    oYp() {
         var t = this.Goods.GetGoodsData();
         t.IsShowHaveNum ? (t = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t.ItemId), this.GetItem(17).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(18), "CurrentHoldText", t)) : this.GetItem(17).SetUIActive(!1)
     }

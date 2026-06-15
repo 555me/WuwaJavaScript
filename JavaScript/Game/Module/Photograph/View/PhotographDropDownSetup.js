@@ -3,7 +3,6 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.PhotographDropDownSetup = void 0;
 const UE = require("ue"),
-    Info_1 = require("../../../../Core/Common/Info"),
     LocalStorage_1 = require("../../../Common/LocalStorage"),
     LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
@@ -19,13 +18,13 @@ class PhotographDropDownSetup extends PhotographSetupBase_1.PhotographSetupBase 
     constructor() {
         super(...arguments), this.SPe = void 0, this.hbi = void 0, this.g8e = e => {
             return new LguiUtil_1.TableTextArgNew(e.TextId)
-        }, this.aHp = () => {
+        }, this.sYp = () => {
             this.MarkPhotoSetupRedDotAsRead(() => {
                 this.GetItem(2)?.SetUIActive(!1)
             })
-        }, this.ELt = (e, o) => {
-            var t;
-            8 === this.SetupValueType && PhotographController_1.PhotographController.SetPhotographOption(this.SetupConfig.ValueType, o.Id), this.SetupConfig.IsLocalStorage && ((t = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotographSetupOption) ?? new Map).set(this.SetupValueType, o.Id), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotographSetupOption, t))
+        }, this.ELt = (e, t) => {
+            var o;
+            8 === this.SetupValueType && PhotographController_1.PhotographController.SetPhotographOption(this.SetupConfig.ValueType, t.Id), this.SetupConfig.IsLocalStorage && ((o = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotographSetupOption) ?? new Map).set(this.SetupValueType, t.Id), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotographSetupOption, o))
         }
     }
     OnRegisterComponent() {
@@ -36,7 +35,7 @@ class PhotographDropDownSetup extends PhotographSetupBase_1.PhotographSetupBase 
         ]
     }
     async OnBeforeStartAsync() {
-        this.hbi = new CommonDropDown_1.CommonDropDown(this.GetItem(1), e => new OneTextDropDownItem_1.OneTextDropDownItem(e), e => new OneTextTitleItem_1.OneTextTitleItem(e)), await this.hbi.Init(), this.hbi.SetOnSelectCall(this.ELt), this.hbi.SetOnOpenCall(this.aHp)
+        this.hbi = new CommonDropDown_1.CommonDropDown(this.GetItem(1), e => new OneTextDropDownItem_1.OneTextDropDownItem(e), e => new OneTextTitleItem_1.OneTextTitleItem(e)), await this.hbi.Init(), this.hbi.SetOnSelectCall(this.ELt), this.hbi.SetOnOpenCall(this.sYp)
     }
     OnStart() {
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
@@ -52,13 +51,13 @@ class PhotographDropDownSetup extends PhotographSetupBase_1.PhotographSetupBase 
         e && e.SetUIActive(this.IsPhotoSetupRedDotVisible())
     }
     Refresh() {
-        var e, o;
-        this.SetupConfig = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoSetupConfig(this.SetupValueType), 2 === this.SetupConfig.Type && (e = this.SetupConfig.Name, o = this.GetText(0), LguiUtil_1.LguiUtil.SetLocalTextNew(o, e), this._bi())
+        var e, t;
+        this.SetupConfig = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoSetupConfig(this.SetupValueType), 2 === this.SetupConfig.Type && (e = this.SetupConfig.Name, t = this.GetText(0), LguiUtil_1.LguiUtil.SetLocalTextNew(t, e), this._bi())
     }
     _bi() {
-        var e = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoDropDownDataList(this.SetupValueType).filter(e => e.IsShowInLowDevice || !Info_1.Info.IsLowMemoryDevice);
-        const o = ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(this.SetupValueType);
-        this.hbi.InitScroll(e, this.g8e, e.findIndex(e => e.Id === o))
+        var e = ConfigManager_1.ConfigManager.PhotographConfig.GetPhotoDropDownDataList(this.SetupValueType);
+        const t = ModelManager_1.ModelManager.PhotographModel.GetPhotographOption(this.SetupValueType);
+        this.hbi.InitScroll(e, this.g8e, e.findIndex(e => e.Id === t))
     }
     OnBeforeDestroy() {
         this.SPe = void 0

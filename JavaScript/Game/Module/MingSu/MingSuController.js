@@ -47,7 +47,10 @@ class MingSuController extends UiControllerBase_1.UiControllerBase {
                     break;
                 case MingSuDefine_1.LAHAILUOSHENGXIA_POOL_CONFIG_ID:
                 case MingSuDefine_1.RILINGCOLLECT_POOL_CONFIG_ID:
-                    UiManager_1.UiManager.OpenView("LaHaiLuoCollectView", void 0, n)
+                    UiManager_1.UiManager.OpenView("LaHaiLuoCollectView", void 0, n);
+                    break;
+                case MingSuDefine_1.MENGZHOU_POOL_CONFIG_ID:
+                    UiManager_1.UiManager.OpenView("MengZhouCollectView", void 0, n)
             }
         }), !0
     }
@@ -99,7 +102,10 @@ class MingSuController extends UiControllerBase_1.UiControllerBase {
             ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2009, !0);
             break;
         case MingSuDefine_1.RILINGCOLLECT_POOL_CONFIG_ID:
-            ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2010, !0)
+            ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2010, !0);
+            break;
+        case MingSuDefine_1.MENGZHOU_POOL_CONFIG_ID:
+            ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2011, !0)
     }
 }, MingSuController.NGn = () => {
     switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("MingSuTi", 58, "[CollectionItemDisplay]当提交物品等级升至满级时,开始打开结算界面", ["CurrentDragonPoolId", ModelManager_1.ModelManager.MingSuModel.GetCurrentDragonPoolId()]), ModelManager_1.ModelManager.MingSuModel.GetCurrentDragonPoolId()) {
@@ -117,7 +123,10 @@ class MingSuController extends UiControllerBase_1.UiControllerBase {
             ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2009, !0);
             break;
         case MingSuDefine_1.RILINGCOLLECT_POOL_CONFIG_ID:
-            ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2010, !0)
+            ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2010, !0);
+            break;
+        case MingSuDefine_1.MENGZHOU_POOL_CONFIG_ID:
+            ItemRewardController_1.ItemRewardController.OpenCompositeRewardView(2011, !0)
     }
 };
 //# sourceMappingURL=MingSuController.js.map

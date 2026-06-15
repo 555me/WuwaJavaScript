@@ -90,7 +90,7 @@ let VehicleActorComponent = VehicleActorComponent_1 = class VehicleActorComponen
         return i.VehicleActorComponent = this, i.SetEntityId(this.Entity.Id), this.InitSizeInternal(), this.InitDefaultController(this.ActorInternal), this.SetInputFacing(this.ActorForwardProxy), this.SetActorVisible(!1, "[VehicleActorComponent.OnInit] 默认隐藏"), this.SetCollisionEnable(!1, "[VehicleActorComponent.OnInit] 默认关闭碰撞"), this.SetTickEnable(!1, "[VehicleActorComponent.OnInit] 默认关闭Tick"), this.cFr(), i.CharRenderingComponent.Init(i.RenderType), this.ActorInternal.SetPrimitiveBlueprintTypeName(new UE.FName(this.CreatureDataInternal.EntityPbModelConfigId)), GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen && (void 0 !== this.Entity.GameBudgetManagedToken ? cpp_1.FKuroGameBudgetAllocatorInterface.UpdateActor(this.Entity.GameBudgetConfig.GroupName, this.Entity.GameBudgetManagedToken, this.ActorInternal) : this.Entity.RegisterToGameBudgetController(this.ActorInternal)), JsModelManager_1.JsModelManager.UpdateEntityActor(this.Entity.Id, this.ActorInternal), !0
     }
     OnStart() {
-        return !!super.OnStart() && (this.InputComp = this.Entity.GetComponent(256), this.VehicleMoveComp = this.Entity.GetComponent(252), this.DebugMovementComp = this.Entity.GetComponent(33), !0)
+        return !!super.OnStart() && (this.InputComp = this.Entity.GetComponent(257), this.VehicleMoveComp = this.Entity.GetComponent(253), this.DebugMovementComp = this.Entity.GetComponent(33), !0)
     }
     OnActivate() {
         super.OnActivate(), this.SetActorVisible(!0, "[VehicleActorComponent.OnActivate] Visible"), this.SetCollisionEnable(!0, "[VehicleActorComponent.OnActivate] Visible"), this.SetTickEnable(!0, "[VehicleActorComponent.OnActivate] Visible"), this.Actor.VehicleMovementComponent.InitVehicleShapes(), ControllerHolder_1.ControllerHolder.WorldController.SetActorDataByCreature(this.CreatureDataInternal, this.ActorInternal);
@@ -120,12 +120,12 @@ let VehicleActorComponent = VehicleActorComponent_1 = class VehicleActorComponen
         } else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 7, "[CharacterActorComponent.OnInit] 缺少ModelConfig配置", ["CreatureDataId", e.GetCreatureDataId()], ["ModelId", t])
     }
     OnChangeTimeDilation(t) {
-        var e = this.Entity.GetComponent(135)?.CurrentTimeScale ?? 1;
+        var e = this.Entity.GetComponent(136)?.CurrentTimeScale ?? 1;
         this.ActorInternal.CustomTimeDilation = t * e
     }
     SetMoveAutonomous(t, e = "") {
         CombatLog_1.CombatLog.Info("Control", this.Entity, "设置移动主控", [e, t]), super.SetMoveAutonomous(t);
-        e = this.Entity.GetComponent(251);
+        e = this.Entity.GetComponent(252);
         e && (e.MainAnimInstance?.SetStateMachineNetMode(!t), e.SpecialAnimInstance?.SetStateMachineNetMode(!t))
     }
     cFr() {
@@ -194,10 +194,10 @@ let VehicleActorComponent = VehicleActorComponent_1 = class VehicleActorComponen
         this.Actor.RootComponent && (MathUtils_1.MathUtils.IsValidVector(t) ? (e = t.ToUeVectorOld(), this.Actor.RootComponent.ComponentVelocity = e, this.Actor.VehicleMovementComponent && (this.Actor.VehicleMovementComponent.Velocity = e), this.CachedActorVelocity.DeepCopy(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "Set Invalid Velocity", ["v", t]))
     }
     FixBornLocation(t = void 0, e = "FixBornLocation") {
-        this.Entity.GetComponent(249)?.FixBornLocation(t, e)
+        this.Entity.GetComponent(250)?.FixBornLocation(t, e)
     }
     EnterFirstPersonMode() {}
     ExitFirstPersonMode() {}
 };
-VehicleActorComponent.TmpVector = Vector_1.Vector.Create(0, 0, 0), VehicleActorComponent.TmpQuat = Quat_1.Quat.Create(), VehicleActorComponent = VehicleActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(250)], VehicleActorComponent), exports.VehicleActorComponent = VehicleActorComponent;
+VehicleActorComponent.TmpVector = Vector_1.Vector.Create(0, 0, 0), VehicleActorComponent.TmpQuat = Quat_1.Quat.Create(), VehicleActorComponent = VehicleActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(251)], VehicleActorComponent), exports.VehicleActorComponent = VehicleActorComponent;
 //# sourceMappingURL=VehicleActorComponent.js.map

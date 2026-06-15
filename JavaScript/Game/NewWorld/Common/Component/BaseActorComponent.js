@@ -90,7 +90,7 @@ let BaseActorComponent = class BaseActorComponent extends EntityComponent_1.Enti
         return this.CachedActorForward.Set(1, 0, 0), this.CachedActorRight.Set(0, 1, 0), this.CachedActorUp.Set(0, 0, 1), !0
     }
     OnStart() {
-        return this.MoveComp = this.Entity.GetComponent(50), this.VehicleMoveComp = this.Entity.GetComponent(252), this.vJ = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(this.Entity.Id), !0
+        return this.MoveComp = this.Entity.GetComponent(50), this.VehicleMoveComp = this.Entity.GetComponent(253), this.vJ = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(this.Entity.Id), !0
     }
     OnActivate() {
         this.ActorInternal.Kuro_SetRole(this.Orn ? 2 : 1), this.LastActorLocation.DeepCopy(this.ActorLocationProxy), this.LastActorRotation.DeepCopy(this.ActorRotationProxy), this.ActorInternal.SetActorHiddenInGame(!this.DisableActorHandle.Empty), this.ActorInternal.SetActorEnableCollision(this.DisableCollisionHandle.Empty)
@@ -325,7 +325,7 @@ let BaseActorComponent = class BaseActorComponent extends EntityComponent_1.Enti
                 var t = this.DisableActorHandle.Empty;
                 this.ActorInternal.SetActorHiddenInGame(!t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSetActorHidden, this.Entity.Id, t), this.vJ && EventSystem_1.EventSystem.EmitWithTarget(this.vJ, EventDefine_1.EEventName.OnSetActorHidden, this.Entity.Id, t)
             };
-            this.Entity.GetComponent(127) ? TimerSystem_1.TimerSystem.Next(() => {
+            this.Entity.GetComponent(128) ? TimerSystem_1.TimerSystem.Next(() => {
                 this.ActorInternal?.IsValid() && i()
             }) : i()
         }
@@ -343,7 +343,7 @@ let BaseActorComponent = class BaseActorComponent extends EntityComponent_1.Enti
         return this.DisableCollisionHandle.DumpDisableInfo()
     }
     DumpDisableTickInfo() {
-        var t = this.Entity.GetComponent(124);
+        var t = this.Entity.GetComponent(125);
         return t ? t.DumpDisableTickInfo() : ""
     }
     SetActorVisible(t, i) {
@@ -353,7 +353,7 @@ let BaseActorComponent = class BaseActorComponent extends EntityComponent_1.Enti
         t ? this.Frn && (this.EnableCollision(this.Frn), this.Frn = void 0) : this.Frn || (this.Frn = this.DisableCollision(i))
     }
     SetTickEnable(t, i) {
-        t ? this.Vrn && (this.Entity.GetComponent(124)?.EnableTickWithLog(this.Vrn, i), this.Vrn = void 0) : this.Vrn || (this.Vrn = this.Entity.GetComponent(124)?.DisableTickWithLog(i))
+        t ? this.Vrn && (this.Entity.GetComponent(125)?.EnableTickWithLog(this.Vrn, i), this.Vrn = void 0) : this.Vrn || (this.Vrn = this.Entity.GetComponent(125)?.DisableTickWithLog(i))
     }
     OnClear() {
         return this.SetCachedActorLocationWritable(!0), this.CreatureDataInternal && (this.CreatureDataInternal.Reset(), this.CreatureDataInternal = void 0), this.DisableActorHandle.Clear(), this.DisableCollisionHandle.Clear(), this.ResetAllCachedTime(), !0

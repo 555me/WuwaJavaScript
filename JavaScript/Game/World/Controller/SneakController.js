@@ -25,7 +25,7 @@ class SneakController extends ControllerBase_1.ControllerBase {
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe)
     }
     static B$t(e) {
-        var t = Global_1.Global.BaseCharacter.GetEntityNoBlueprint().GetComponent(187);
+        var t = Global_1.Global.BaseCharacter.GetEntityNoBlueprint().GetComponent(188);
         t?.Valid && (e ? t.AddBuff(CharacterBuffIds_1.buffId.StealthIgnoreHateBuff, {
             InstigatorId: t.CreatureDataId,
             Reason: "SneakController"

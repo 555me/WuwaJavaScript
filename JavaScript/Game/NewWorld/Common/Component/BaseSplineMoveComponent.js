@@ -64,7 +64,7 @@ class SplineMoveParams {
                 this.ConfigDaPath = i.SplineMoveConfigDaPath, this.IsAdaptiveClimbInput = i.IsAdaptiveClimbInput ?? !1, this.IsDisableStopAnim = i.IsDisableStopAnim ?? !1, this.IsAllowEarlyExitClimb = i.IsAllowEarlyExitClimb ?? !1;
                 break;
             case "AirPassage":
-                var h = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)?.Entity?.GetComponent(294);
+                var h = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)?.Entity?.GetComponent(296);
                 h?.SplineData ? (this.MaxSoarSplineSpeed = h.SplineData.SpeedLimit, this.MaxOffsetDist = h.SplineData.MovableRadius, this.SoarFriction = h.SplineData.Resistance, this.SoarSprintLimit = h.SplineData.SprintSpeedLimit) : (this.MaxSoarSplineSpeed = 3e3, this.SoarFriction = .5, this.SoarSprintLimit = 0), this.NeedLimitSoarTransform = !!i.Limit, i.Limit && (this.InputLimitAngle = i.Limit.DirectionAngleLimit, this.EdgeLimitCurve = new PowerCurve3_1.PowerCurve3(i.Limit.EdgeLimitCurveFactor));
                 break;
             case "MotorcycleTrack":
@@ -124,7 +124,7 @@ let BaseSplineMoveComponent = class BaseSplineMoveComponent extends EntityCompon
     }
     OnPositiveMovingChanged() {}
     OnStart() {
-        return this.DisableKey = this.Disable("[SplineMoveComponent.OnStart] 默认Disable"), this.ActorComp = this.Entity.GetComponent(1), this.TagComp = this.Entity.GetComponent(220), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.TeleportChangeLocation, this.OnTeleportWrapper), !0
+        return this.DisableKey = this.Disable("[SplineMoveComponent.OnStart] 默认Disable"), this.ActorComp = this.Entity.GetComponent(1), this.TagComp = this.Entity.GetComponent(221), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.TeleportChangeLocation, this.OnTeleportWrapper), !0
     }
     OnTick(t) {
         var i = this.CurrentSplineMoveParams;
@@ -236,12 +236,12 @@ let BaseSplineMoveComponent = class BaseSplineMoveComponent extends EntityCompon
     }
     UpdateSplineGravity(t = !1) {
         var i;
-        this.CurrentSplineMoveParams?.UseSplineGravity && (i = this.Entity.GetComponent(191), t ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "ResetSpline MoveGravity", ["Spline Id", this.CurrentSplineMoveParams?.Id], ["Actor", this.ActorComp.Owner.GetName()]), i?.SetGravityDirect(Vector_1.Vector.DownVectorProxy)) : (this.TmpVector.DeepCopy(this.CurrentSplineMoveParams.Spline.GetUpVectorAtSplineInputKey(this.SplineTimeKey, 1)), this.TmpVector.UnaryNegation(this.TmpVector), i?.SetGravityDirect(this.TmpVector)))
+        this.CurrentSplineMoveParams?.UseSplineGravity && (i = this.Entity.GetComponent(192), t ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "ResetSpline MoveGravity", ["Spline Id", this.CurrentSplineMoveParams?.Id], ["Actor", this.ActorComp.Owner.GetName()]), i?.SetGravityDirect(Vector_1.Vector.DownVectorProxy)) : (this.TmpVector.DeepCopy(this.CurrentSplineMoveParams.Spline.GetUpVectorAtSplineInputKey(this.SplineTimeKey, 1)), this.TmpVector.UnaryNegation(this.TmpVector), i?.SetGravityDirect(this.TmpVector)))
     }
     CheckAutoExitCurrentSpline() {
         var t, i;
         this.CurrentSplineMoveParams.AutoExitSplineDist <= 0 || (i = (t = this.CurrentSplineMoveParams.Spline).GetDistanceAlongSplineAtSplineInputKey(this.SplineTimeKey), this.IsPositiveMoving ? i > t.GetDistanceAlongSplineAtSplineInputKey(t.GetNumberOfSplinePoints()) - this.CurrentSplineMoveParams.AutoExitSplineDist && this.EndSplineMove(this.CurrentSplineMoveParams.Id) : i < this.CurrentSplineMoveParams.AutoExitSplineDist && this.EndSplineMove(this.CurrentSplineMoveParams.Id))
     }
 };
-BaseSplineMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(119)], BaseSplineMoveComponent), exports.BaseSplineMoveComponent = BaseSplineMoveComponent;
+BaseSplineMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(120)], BaseSplineMoveComponent), exports.BaseSplineMoveComponent = BaseSplineMoveComponent;
 //# sourceMappingURL=BaseSplineMoveComponent.js.map

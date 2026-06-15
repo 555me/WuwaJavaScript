@@ -15,7 +15,7 @@ class LevelEventRestoreFromVision extends LevelGeneralBase_1.LevelEventBase {
                 if (o) {
                     for (const i of o) {
                         const r = EntitySystem_1.EntitySystem.Get(i);
-                        if (r) return void r.GetComponent(220)?.AddTag(-2042072030)
+                        if (r) return void r.GetComponent(221)?.AddTag(-2042072030)
                     }
                     e.EndOwnerAndFollowSkills()
                 }

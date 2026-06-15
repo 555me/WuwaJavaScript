@@ -9,9 +9,9 @@ const UE = require("ue"),
     RoguelikeBossChallengeDebuffItem_1 = require("./RoguelikeBossChallengeDebuffItem");
 class RoguelikeBossChallengeDebuffListItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Se0 = void 0, this.Dwn = [], this.Te0 = e => {
+        super(...arguments), this.Sf0 = void 0, this.Dwn = [], this.Tf0 = e => {
             ModelManager_1.ModelManager.RoguelikeModel.UpdateDescModel(1 === e)
-        }, this.Re0 = () => new RoguelikeBossChallengeDebuffItem_1.RoguelikeBossChallengeDebuffItem
+        }, this.Rf0 = () => new RoguelikeBossChallengeDebuffItem_1.RoguelikeBossChallengeDebuffItem
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -20,15 +20,15 @@ class RoguelikeBossChallengeDebuffListItem extends UiPanelBase_1.UiPanelBase {
             [2, UE.UIItem],
             [3, UE.UIExtendToggle]
         ], this.BtnBindInfo = [
-            [3, this.Te0]
+            [3, this.Tf0]
         ]
     }
     OnStart() {
-        this.Se0 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.Re0, this.GetItem(2).GetOwner()), this.RefreshToggleState()
+        this.Sf0 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.Rf0, this.GetItem(2).GetOwner()), this.RefreshToggleState()
     }
     RefreshDebuffList(e, s) {
-        this.Dwn = e, this.Le0(), this.Se0?.RefreshByData(e, () => {
-            this.we0(s)
+        this.Dwn = e, this.Lf0(), this.Sf0?.RefreshByData(e, () => {
+            this.wf0(s)
         })
     }
     RefreshToggleState() {
@@ -36,26 +36,26 @@ class RoguelikeBossChallengeDebuffListItem extends UiPanelBase_1.UiPanelBase {
         this.GetExtendToggle(3)?.SetToggleState(e, !0)
     }
     OnDescModelChange() {
-        this.RefreshToggleState(), this.Le0(), this.Se0?.RefreshByData(this.Dwn)
+        this.RefreshToggleState(), this.Lf0(), this.Sf0?.RefreshByData(this.Dwn)
     }
     OnBeforeDestroy() {
-        this.Se0 = void 0, this.Dwn = []
+        this.Sf0 = void 0, this.Dwn = []
     }
-    Le0() {
+    Lf0() {
         var e = ModelManager_1.ModelManager.RoguelikeModel.GetDescModel();
         for (const s of this.Dwn) s.DescMode = e
     }
-    we0(e) {
-        this.Se0 && (this.Se0.ScrollToTop(0), this.be0(this.Se0.GetScrollItemList(), e))
+    wf0(e) {
+        this.Sf0 && (this.Sf0.ScrollToTop(0), this.bf0(this.Sf0.GetScrollItemList(), e))
     }
-    be0(e, s) {
+    bf0(e, s) {
         if (0 !== s)
             for (const t of e) t.IsCurrentBossBuff(s) && t.PlayStartSequence()
     }
     GetUiItemByIndex(e) {
-        if (this.Se0) {
-            var s = !0 === this.Se0.GetGenericLayout()?.IsLock;
-            if (!s) return this.Se0.GetScrollItemByIndex(e)
+        if (this.Sf0) {
+            var s = !0 === this.Sf0.GetGenericLayout()?.IsLock;
+            if (!s) return this.Sf0.GetScrollItemByIndex(e)
         }
     }
 }

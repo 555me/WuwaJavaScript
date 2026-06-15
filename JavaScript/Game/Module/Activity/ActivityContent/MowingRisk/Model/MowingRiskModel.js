@@ -263,7 +263,8 @@ class MowingRiskModel extends ModelBase_1.ModelBase {
             IconPath: e.GetBuffIconPathById(t),
             DescriptionTextId: e.GetBuffDescriptionTextIdById(t),
             DescriptionArgs: e.GetBuffDescriptionArgsById(t),
-            QualityTexPath: e.GetNewBuffQualityTexPathById(t)
+            QualityTexPath: e.GetNewBuffQualityTexPathById(t),
+            QualityFlowPath: e.GetNewBuffQualityFlowTexPathById(t)
         }
     }
     BuildInstanceSubtitleTextIdByInstanceId(t) {

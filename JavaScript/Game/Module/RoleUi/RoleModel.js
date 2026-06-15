@@ -38,7 +38,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     RoleViewAgent_1 = require("./View/AgentData/RoleViewAgent");
 class RoleModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.dco = new Map, this.Cco = new Map, this.kOf = new Map, this.qOf = new Map, this.gco = new Set, this.P9l = new Set, this.fco = new Map, this.pco = !1, this.vco = void 0, this.Mco = !1, this.RoleTrialIdList = new Set, this.c9f = new Map, this.nBC = new Map, this.VjC = "Normal", this.nip = new Set, this.sip = !1, this.OOf = !0, this.GOf = (t, r) => {
+        super(...arguments), this.dco = new Map, this.Cco = new Map, this.kOf = new Map, this.qOf = new Map, this.gco = new Set, this.P9l = new Set, this.fco = new Map, this.pco = !1, this.vco = void 0, this.Mco = !1, this.RoleTrialIdList = new Set, this.c9f = new Map, this.nBC = new Map, this.VjC = "Normal", this.sip = new Set, this.aip = !1, this.OOf = !0, this.GOf = (t, r) => {
             let o = -1,
                 n = -1;
             var i = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems(!0);
@@ -54,7 +54,7 @@ class RoleModel extends ModelBase_1.ModelBase {
                 o = t.GetLevelData();
             return r.GetLevel() !== o.GetLevel() ? o.GetLevel() - r.GetLevel() : e.GetRoleConfig().QualityId !== t.GetRoleConfig().QualityId ? t.GetRoleConfig().QualityId - e.GetRoleConfig().QualityId : e.GetRoleConfig().Priority !== t.GetRoleConfig().Priority ? t.GetRoleConfig().Priority - e.GetRoleConfig().Priority : -1
         }, this.yco = void 0, this.Ico = [], this.zyn = !1, this.xie = (e, t) => {
-            t && (t.Entity?.GetComponent(208)).RemoveTagAddOrRemoveListener(1733479717, this.Zyn), e && ((t = e.Entity?.GetComponent(208)).AddTagAddOrRemoveListener(1733479717, this.Zyn), this.zyn !== t.HasTag(1733479717)) && (this.zyn = !this.zyn, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterOrExitUltraSkill, this.zyn))
+            t && (t.Entity?.GetComponent(209)).RemoveTagAddOrRemoveListener(1733479717, this.Zyn), e && ((t = e.Entity?.GetComponent(209)).AddTagAddOrRemoveListener(1733479717, this.Zyn), this.zyn !== t.HasTag(1733479717)) && (this.zyn = !this.zyn, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterOrExitUltraSkill, this.zyn))
         }, this.Zyn = (e, t) => {
             1733479717 === e && (this.zyn = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterOrExitUltraSkill, t))
         }
@@ -914,14 +914,14 @@ class RoleModel extends ModelBase_1.ModelBase {
         return 0 === r ? -1 : this.GetRoleBranchIdList(e).findIndex(e => r === e)
     }
     StartRecordRoleSkillBranchChangeRequest() {
-        this.sip = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 开始记录角色技能分支修改请求")
+        this.aip = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 开始记录角色技能分支修改请求")
     }
     AddRoleSkillBranchChangeRequestRecord(e) {
-        this.sip && (this.nip.add(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 添加角色技能分支修改请求记录", ["roleId", e])
+        this.aip && (this.sip.add(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 添加角色技能分支修改请求记录", ["roleId", e])
     }
     StopRecordRoleSkillBranchChangeRequest() {
-        var e = Array.from(this.nip);
-        return this.nip.clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 停止记录角色技能分支修改请求", ["requestList", e]), e
+        var e = Array.from(this.sip);
+        return this.sip.clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 停止记录角色技能分支修改请求", ["requestList", e]), e
     }
     RedDotRoleOrnamentCondition() {
         return ModelManager_1.ModelManager.RoleOrnamentModel.CheckNewlyAcquiredOrnamentInMainView()

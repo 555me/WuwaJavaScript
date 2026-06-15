@@ -138,7 +138,7 @@ let CharacterSlideComponent = CharacterSlideComponent_1 = class CharacterSlideCo
         return this.RJr || (this.RJr = ResourceSystem_1.ResourceSystem.GetLoadedAsset(PreloadConstants_1.SLIDE_JUMP_ADD_MOVE_CURVE, UE.CurveFloat)), this.RJr
     }
     static get Dependencies() {
-        return [3, 191, 188]
+        return [3, 192, 189]
     }
     s2n(t) {
         let i = this.pJr.BaseAccForSpeedUp,
@@ -158,7 +158,7 @@ let CharacterSlideComponent = CharacterSlideComponent_1 = class CharacterSlideCo
             a = this.pJr.TurnSpeed;
         let o = -DEFAULT_SKI_MAX_TURN_ANGLE,
             _ = DEFAULT_SKI_MAX_TURN_ANGLE;
-        var n = this.Entity.GetComponent(120),
+        var n = this.Entity.GetComponent(121),
             n = (s.DeepCopy(this.Hte.ActorForwardProxy), n?.Active && (o = n.MinTurnAngle, _ = n.MaxTurnAngle, s.DeepCopy(n.SplineDirection)), Vector_1.Vector.DotProduct(s, this.SlideForward)),
             l = (this.SlideForward.Multiply(n, this.vHo), s.SubtractionEqual(this.vHo), s.Normalize(), this.SlideForward.CrossProduct(s, e), e.Normalize() || e.DeepCopy(this.Hte.ActorRightProxy), h.DeepCopy(this.Hte.InputDirectProxy), h.Normalize() ? e.Multiply(e.DotProduct(h), h) : h.Reset(), h.ContainsNaN() && Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 50, "滑雪输入中有NaN", ["Input", h]), r.DeepCopy(this.Hte.ActorVelocityProxy), r.Normalize() || r.DeepCopy(this.Hte.ActorForwardProxy), n = Vector_1.Vector.DotProduct(r, this.SlideForward), this.SlideForward.Multiply(n, this.vHo), r.SubtractionEqual(this.vHo), r.Normalize(), Math.acos(MathUtils_1.MathUtils.Clamp(r.DotProduct(s), -1, 1)) * MathUtils_1.MathUtils.RadToDeg),
             r = this.a2n(Math.sign(r.DotProduct(e)) * l),
@@ -173,7 +173,7 @@ let CharacterSlideComponent = CharacterSlideComponent_1 = class CharacterSlideCo
         return i
     }
     OnStart() {
-        if (this.Hte = this.Entity.GetComponent(3), this.Gce = this.Entity.GetComponent(191), this.oRe = this.Entity.GetComponent(190), this.osn = this.Entity.GetComponent(185), this.Nce = this.Entity.GetComponent(69), this.I5r = this.Entity.GetComponent(188), this.cBe = this.Entity.GetComponent(45), this.Lie = this.Entity.GetComponent(220), this.Lz.Reset(), this.lJr.Reset(), this.Lie?.Valid)
+        if (this.Hte = this.Entity.GetComponent(3), this.Gce = this.Entity.GetComponent(192), this.oRe = this.Entity.GetComponent(191), this.osn = this.Entity.GetComponent(186), this.Nce = this.Entity.GetComponent(69), this.I5r = this.Entity.GetComponent(189), this.cBe = this.Entity.GetComponent(45), this.Lie = this.Entity.GetComponent(221), this.Lz.Reset(), this.lJr.Reset(), this.Lie?.Valid)
             for (const i of CharacterSlideComponent_1.I2r) this.Cer.push(this.Lie.ListenForTagAnyCountChanged(i, t => {
                 this.Sri(i, t)
             })), this.Lie.HasTag(i) && this.uJr.add(i);
@@ -269,7 +269,7 @@ let CharacterSlideComponent = CharacterSlideComponent_1 = class CharacterSlideCo
                     if (s ? (this.exn = s.Components.Get(0), this.MJr = this.exn?.GetOwner(), this.I6g = s.ItemArray.Get(0), TraceElementCommon_1.TraceElementCommon.GetImpactNormal(s, 0, this.EJr)) : (this.exn = void 0, this.MJr = void 0, this.I6g = 0, this.EJr.Reset()), this.ixn()) {
                         if (this.SlideForward.DeepCopy(this.EJr), this.GroundNormal.DeepCopy(this.SlideForward), this.Sbd && UE.KuroStaticLibrary.SetBaseAndSaveBaseLocation(this.Hte.Actor.CharacterMovement, this.exn), this.I5r.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.NormalSki) {
                             if (!this.E2u()) return;
-                            i = ModelManager_1.ModelManager.TraceElementModel.GetActorTrace(), s = this.Entity.GetComponent(190);
+                            i = ModelManager_1.ModelManager.TraceElementModel.GetActorTrace(), s = this.Entity.GetComponent(191);
                             TraceElementCommon_1.TraceElementCommon.GetHitLocation(i.HitResult, 0, this.Lz), s?.SetLocationAndRotatorWithModelBuffer(this.Lz.ToUeVector(), this.Hte.ActorRotation, ENTER_SKI_BUFFER_TIME, "CharacterSlideComp.EnterSki"), this.Gce?.ActorComp?.Actor.KuroSetMovementMode({
                                 Mode: 6,
                                 CustomMode: CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SKI,

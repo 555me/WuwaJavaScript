@@ -33,7 +33,7 @@ class PhantomInteractController extends UiControllerBase_1.UiControllerBase {
     static BeginVisionSkill(e) {
         var t, n, o = ModelManager_1.ModelManager.PhantomInteractModel,
             r = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity;
-        r && (t = r.GetComponent(45), n = r.GetComponent(223), t) && n && (n = PhantomUtil_1.PhantomUtil.BeforeVisionSkillExecute(r, e), o.SetSummonMonsterId(e), t.BeginSkillAsync(InputDefine_1.SKILL_ID_SHOW_VISION, n))
+        r && (t = r.GetComponent(45), n = r.GetComponent(224), t) && n && (n = PhantomUtil_1.PhantomUtil.BeforeVisionSkillExecute(r, e), o.SetSummonMonsterId(e), t.BeginSkillAsync(InputDefine_1.SKILL_ID_SHOW_VISION, n))
     }
     static UpdateEquippedPhantom() {
         var t = ModelManager_1.ModelManager.PhantomInteractModel,

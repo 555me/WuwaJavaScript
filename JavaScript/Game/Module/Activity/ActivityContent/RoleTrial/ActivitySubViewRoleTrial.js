@@ -25,21 +25,21 @@ const UE = require("ue"),
     ActivityRoleTrialDefine_1 = require("./ActivityRoleTrialDefine");
 class ActivitySubViewRoleTrial extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.ActivityBaseData = void 0, this.LNe = void 0, this.DNe = void 0, this.j2e = void 0, this.UNe = void 0, this.ANe = void 0, this.Urf = void 0, this.ScrollDefaultWidth = 0, this.rsp = [void 0, void 0], this.osp = [void 0, void 0], this.nsp = [void 0, void 0], this.ssp = [void 0, void 0], this.fh0 = !1, this.CurrentRoleId = 0, this.iFe = void 0, this.oFe = t => {
+        super(...arguments), this.ActivityBaseData = void 0, this.LNe = void 0, this.DNe = void 0, this.j2e = void 0, this.UNe = void 0, this.ANe = void 0, this.Urf = void 0, this.ScrollDefaultWidth = 0, this.Knp = [void 0, void 0], this.Qnp = [void 0, void 0], this.Xnp = [void 0, void 0], this.Ynp = [void 0, void 0], this.IV0 = !1, this.CurrentRoleId = 0, this.iFe = void 0, this.oFe = t => {
             if (t === this.ActivityBaseData.Id) {
                 t = this.ActivityBaseData.RoleIdList;
-                this.ga0(t.length);
+                this.LN0(t.length);
                 let i = this.CurrentRoleId;
                 const e = 0 < t.length && !t.includes(i);
                 e && (i = t[0]), this.Urf.RefreshByData(t, () => {
-                    this.fa0(i, e), this.Ake(i), this.asp(), this.hsp()
+                    this.wN0(i, e), this.Ake(i), this.znp(), this.Jnp()
                 })
             }
-        }, this.hsp = () => {
+        }, this.Jnp = () => {
             let i = !1,
                 t = !1;
             var e, s;
-            this.rsp[0] && this.rsp[1] ? (i = 1 === this.Urf.IsItemFullyOutOfViewport(this.rsp[0], ActivityRoleTrialDefine_1.SCROLL_TOLERANCE), t = 2 === this.Urf.IsItemInViewport(this.rsp[1], ActivityRoleTrialDefine_1.SCROLL_TOLERANCE), this.nsp[0].SetUIActive(i), this.nsp[1].SetUIActive(t)) : (this.nsp[0]?.SetUIActive(!1), this.nsp[1]?.SetUIActive(!1)), this.osp[0] && this.osp[1] ? (e = 1 === this.Urf.IsItemFullyOutOfViewport(this.osp[0], ActivityRoleTrialDefine_1.SCROLL_TOLERANCE) && !i, s = 2 === this.Urf.IsItemInViewport(this.osp[1], ActivityRoleTrialDefine_1.SCROLL_TOLERANCE) && !t, this.ssp[0].SetUIActive(e), this.ssp[1].SetUIActive(s)) : (this.ssp[0]?.SetUIActive(!1), this.ssp[1]?.SetUIActive(!1))
+            this.Knp[0] && this.Knp[1] ? (i = 1 === this.Urf.IsItemFullyOutOfViewport(this.Knp[0], ActivityRoleTrialDefine_1.SCROLL_TOLERANCE), t = 2 === this.Urf.IsItemInViewport(this.Knp[1], ActivityRoleTrialDefine_1.SCROLL_TOLERANCE), this.Xnp[0].SetUIActive(i), this.Xnp[1].SetUIActive(t)) : (this.Xnp[0]?.SetUIActive(!1), this.Xnp[1]?.SetUIActive(!1)), this.Qnp[0] && this.Qnp[1] ? (e = 1 === this.Urf.IsItemFullyOutOfViewport(this.Qnp[0], ActivityRoleTrialDefine_1.SCROLL_TOLERANCE) && !i, s = 2 === this.Urf.IsItemInViewport(this.Qnp[1], ActivityRoleTrialDefine_1.SCROLL_TOLERANCE) && !t, this.Ynp[0].SetUIActive(e), this.Ynp[1].SetUIActive(s)) : (this.Ynp[0]?.SetUIActive(!1), this.Ynp[1]?.SetUIActive(!1))
         }, this.W2e = () => {
             return new ActivitySmallItemGrid_1.ActivitySmallItemGrid
         }, this.nFe = () => {
@@ -47,7 +47,7 @@ class ActivitySubViewRoleTrial extends ActivitySubViewBase_1.ActivitySubViewBase
             return i.ToggleCallBack = this.pqe, i
         }, this.pqe = (i, t) => {
             var e = this.ActivityBaseData.RoleIdList.indexOf(this.CurrentRoleId);
-            this.Urf.GetScrollItemByIndex(e)?.SetToggleState(!1), this.Ake(i), this.lsp(i), this.asp(), this.hsp(), this.sFe()
+            this.Urf.GetScrollItemByIndex(e)?.SetToggleState(!1), this.Ake(i), this.Znp(i), this.znp(), this.Jnp(), this.sFe()
         }, this.X2e = () => {
             var i = ConfigManager_1.ConfigManager.ActivityRoleTrialConfig.GetRoleTrialInfoConfigByRoleId(this.CurrentRoleId),
                 i = i?.TrialRoleId ? i.TrialRoleId : 0,
@@ -65,14 +65,14 @@ class ActivitySubViewRoleTrial extends ActivitySubViewBase_1.ActivitySubViewBase
         }, this.j41 = () => {
             var i = ConfigManager_1.ConfigManager.ActivityRoleTrialConfig.GetRoleTrialInfoConfigByRoleId(this.CurrentRoleId);
             ModelManager_1.ModelManager.GachaModel.CheckGachaValidByGachaId(i.GachaId) ? ControllerHolder_1.ControllerHolder.GachaController.CloseAndOpenGachaView("CommonActivityView", i.GachaId) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ErrorCode_1400017_Text")
-        }, this._sp = () => {
-            this.rsp[0] && this.Urf.ScrollTo(this.rsp[0])
-        }, this.usp = () => {
-            this.rsp[1] && this.Urf.ScrollToLeftByItem(this.rsp[1])
-        }, this.dsp = () => {
-            this.osp[0] && this.Urf.ScrollTo(this.osp[0])
-        }, this.msp = () => {
-            this.osp[1] && this.Urf.ScrollToLeftByItem(this.osp[1])
+        }, this.esp = () => {
+            this.Knp[0] && this.Urf.ScrollTo(this.Knp[0])
+        }, this.tsp = () => {
+            this.Knp[1] && this.Urf.ScrollToLeftByItem(this.Knp[1])
+        }, this.isp = () => {
+            this.Qnp[0] && this.Urf.ScrollTo(this.Qnp[0])
+        }, this.rsp = () => {
+            this.Qnp[1] && this.Urf.ScrollToLeftByItem(this.Qnp[1])
         }
     }
     OnRegisterComponent() {
@@ -108,10 +108,10 @@ class ActivitySubViewRoleTrial extends ActivitySubViewBase_1.ActivitySubViewBase
             [6, this.X2e],
             [11, this.aFe],
             [19, this.j41],
-            [23, this._sp],
-            [24, this.usp],
-            [25, this.dsp],
-            [26, this.msp]
+            [23, this.esp],
+            [24, this.tsp],
+            [25, this.isp],
+            [26, this.rsp]
         ]
     }
     OnSetData() {}
@@ -122,19 +122,19 @@ class ActivitySubViewRoleTrial extends ActivitySubViewBase_1.ActivitySubViewBase
             i = (this.UNe = new ActivityRewardList_1.ActivityRewardList, await this.UNe.CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(5)),
             i = (this.j2e = new ActivityRoleDescribeComponent_1.ActivityRoleDescribeComponent, await this.j2e.CreateThenShowByActorAsync(i.GetOwner()), this.GetItem(8)),
             i = (this.ANe = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.ActivityBaseData), await this.ANe.CreateThenShowByActorAsync(i.GetOwner()), this.GetScrollViewWithScrollbar(20));
-        this.Urf = new GenericScrollViewNew_1.GenericScrollViewNew(i, this.nFe), this.ScrollDefaultWidth = i.RootUIComp.GetWidth(), this.nsp = [this.GetButton(23)?.RootUIComp, this.GetButton(24)?.RootUIComp], this.ssp = [this.GetButton(25)?.RootUIComp, this.GetButton(26)?.RootUIComp], this.iFe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
+        this.Urf = new GenericScrollViewNew_1.GenericScrollViewNew(i, this.nFe), this.ScrollDefaultWidth = i.RootUIComp.GetWidth(), this.Xnp = [this.GetButton(23)?.RootUIComp, this.GetButton(24)?.RootUIComp], this.Ynp = [this.GetButton(25)?.RootUIComp, this.GetButton(26)?.RootUIComp], this.iFe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnStart() {
         var t = this.ActivityBaseData.LocalConfig,
             t = (this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle()), this.LNe.SetSubTitleVisible(!StringUtils_1.StringUtils.IsEmpty(t?.DescTheme)), t?.DescTheme && this.LNe.SetSubTitleByTextId(t.DescTheme), this.FNe(), this.UNe.SetTitleByTextId("CollectActivity_reward"), this.UNe.InitGridLayout(this.W2e), this.ANe.FunctionButton.SetFunction(this.hFe), this.ActivityBaseData.RoleIdList);
         if (0 !== t.length) {
             let i = t[0];
-            void 0 !== this.OpenParam ? i = this.OpenParam : this.ActivityBaseData.CurrentRoleId && t.includes(this.ActivityBaseData.CurrentRoleId) && (i = this.ActivityBaseData.CurrentRoleId), this.fh0 = this.ActivityBaseData.GetIsNewByRoleId(i), this.ga0(t.length), this.Urf.RefreshByData(t, () => {
-                this.rFe(i), this.asp(), this.hsp()
+            void 0 !== this.OpenParam ? i = this.OpenParam : this.ActivityBaseData.CurrentRoleId && t.includes(this.ActivityBaseData.CurrentRoleId) && (i = this.ActivityBaseData.CurrentRoleId), this.IV0 = this.ActivityBaseData.GetIsNewByRoleId(i), this.LN0(t.length), this.Urf.RefreshByData(t, () => {
+                this.rFe(i), this.znp(), this.Jnp()
             })
         }
     }
-    ga0(i) {
+    LN0(i) {
         var t = this.GetScrollViewWithScrollbar(20),
             e = this.GetHorizontalLayout(2),
             s = this.GetItem(21),
@@ -142,7 +142,7 @@ class ActivitySubViewRoleTrial extends ActivitySubViewBase_1.ActivitySubViewBase
         t.RootUIComp.SetWidth(s)
     }
     OnBeforeShow() {
-        if (this.Urf?.BindScrollValueChange(this.hsp), !this.fh0) {
+        if (this.Urf?.BindScrollValueChange(this.Jnp), !this.IV0) {
             var i = this.ActivityBaseData.RoleIdList;
             for (const e of i)
                 if (this.ActivityBaseData.GetIsNewByRoleId(e)) {
@@ -152,7 +152,7 @@ class ActivitySubViewRoleTrial extends ActivitySubViewBase_1.ActivitySubViewBase
                     break
                 }
         }
-        this.fh0 = !1
+        this.IV0 = !1
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.oFe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTrialRoleDataChanged, this.oFe)
@@ -180,14 +180,14 @@ class ActivitySubViewRoleTrial extends ActivitySubViewBase_1.ActivitySubViewBase
         var [i, t] = this.GetTimeVisibleAndRemainTime();
         this.LNe.SetTimeTextVisible(i), i && this.LNe.SetTimeTextByText(t)
     }
-    asp() {
+    znp() {
         var t = [],
             e = [],
             s = this.ActivityBaseData.RoleIdList;
         for (let i = 0; i < s.length; i++) 1 === this.ActivityBaseData.GetRewardStateByRoleId(s[i]) && t.push(i), this.ActivityBaseData.GetIsNewByRoleId(s[i]) && e.push(i);
-        this.rsp = 0 < t.length ? [this.Urf.GetItemByIndex(t[0]), this.Urf.GetItemByIndex(t[t.length - 1])] : [void 0, void 0], this.osp = 0 < e.length ? [this.Urf.GetItemByIndex(e[0]), this.Urf.GetItemByIndex(e[e.length - 1])] : [void 0, void 0]
+        this.Knp = 0 < t.length ? [this.Urf.GetItemByIndex(t[0]), this.Urf.GetItemByIndex(t[t.length - 1])] : [void 0, void 0], this.Qnp = 0 < e.length ? [this.Urf.GetItemByIndex(e[0]), this.Urf.GetItemByIndex(e[e.length - 1])] : [void 0, void 0]
     }
-    lsp(i) {
+    Znp(i) {
         this.ActivityBaseData.GetIsNewByRoleId(i) && (this.ActivityBaseData.SaveRemindTime(i), i = this.ActivityBaseData.RoleIdList.indexOf(i), this.Urf.GetScrollItemByIndex(i)?.MarkAsOld(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.ActivityBaseData.Id))
     }
     lFe(i) {
@@ -231,7 +231,7 @@ class ActivitySubViewRoleTrial extends ActivitySubViewBase_1.ActivitySubViewBase
         i = this.ActivityBaseData.RoleIdList.indexOf(i);
         0 <= i && this.Urf.GetScrollItemByIndex(i)?.SetToggleState(!0, !0)
     }
-    fa0(i, t) {
+    wN0(i, t) {
         var e = this.ActivityBaseData.RoleIdList,
             s = e.indexOf(i);
         for (let i = 0; i < e.length; i++) {
@@ -269,14 +269,14 @@ class RoleItem extends GridProxyAbstract_1.GridProxyAbstract {
         var i = ConfigManager_1.ConfigManager.ActivityRoleTrialConfig.GetRoleTrialInfoConfigByRoleId(this.RoleId),
             t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i.TrialRoleId),
             i = ConfigManager_1.ConfigManager.ActivityRoleTrialConfig.GetRoleTrialRoleConfigByRoleId(i.RoleId);
-        i.RoleIcon && (this.SetTextureShowUntilLoaded(i.RoleIcon, this.GetTexture(3)), this.SetTextureShowUntilLoaded(i.RoleIcon, this.GetTexture(5))), this.mFe(t.GetRoleConfig().QualityId), this.gsp()
+        i.RoleIcon && (this.SetTextureShowUntilLoaded(i.RoleIcon, this.GetTexture(3)), this.SetTextureShowUntilLoaded(i.RoleIcon, this.GetTexture(5))), this.mFe(t.GetRoleConfig().QualityId), this.osp()
     }
     mFe(i) {
         var t = this.GetSprite(1),
             i = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(i);
         t.SetColor(UE.Color.FromHex(i?.RoleTrialQualityColor ?? ""))
     }
-    gsp() {
+    osp() {
         var i = this.CNe.GetRewardStateByRoleId(this.RoleId),
             t = (this.GetItem(4).SetUIActive(1 === i), this.GetItem(6).SetUIActive(2 === i), this.CNe.GetIsNewByRoleId(this.RoleId));
         this.GetItem(7).SetUIActive(t && 0 === i)

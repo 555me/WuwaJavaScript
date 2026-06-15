@@ -14,8 +14,8 @@ class PlotInfo {
     constructor() {
         this.FlowListName = "", this.FlowId = 0, this.StateId = 0, this.StateActions = void 0, this.KeepMusic = !1, this.Context = void 0, this.IsServerNotify = !1, this.FlowIncId = void 0, this.IsBackground = !1, this.IsBreakdown = !1, this.IsServerEnd = !1, this.IsAsync = !1, this.PlotLevel = "LevelC", this.IsWaitAnim = !1, this.UiParam = void 0, this.CanBeAbandoned = !1, this.FadeBegin = void 0, this.Pos = void 0, this.KeepMainRolePose = !1, this.CheckPreload = !1, this.Seamless = !1, this.PreloadSequenceUiData = new Array, this.PromptStyle = void 0, this.BlockAudio = void 0, this.Callback = void 0, this.IsTeleportTransition = !1, this.tI1 = void 0
     }
-    Init(t, i, s, o, e, h, r, l, n, d = {}, v = !1, a = !1, c, I = !1, P, u = !1) {
-        this.FlowListName = s, this.FlowId = o, this.StateId = e, this.StateActions = h, this.KeepMusic = r, this.IsServerNotify = t, this.Context = l, this.FlowIncId = i, this.IsBackground = a, this.IsBreakdown = !1, this.IsAsync = n, this.UiParam = d, this.CanBeAbandoned = v, this.Pos = c, this.CheckPreload = I, this.Callback = P, this.IsTeleportTransition = u, this.Seamless = I, PlotInfo.AnalyzeLevel(this, h)
+    Init(t, i, s, o, e, h, r, l, d, n = {}, v = !1, a = !1, c, I = !1, P, u = !1) {
+        this.FlowListName = s, this.FlowId = o, this.StateId = e, this.StateActions = h, this.KeepMusic = r, this.IsServerNotify = t, this.Context = l, this.FlowIncId = i, this.IsBackground = a, this.IsBreakdown = !1, this.IsAsync = d, this.UiParam = n, this.CanBeAbandoned = v, this.Pos = c, this.CheckPreload = I, this.Callback = P, this.IsTeleportTransition = u, this.Seamless = I, PlotInfo.AnalyzeLevel(this, h)
     }
     static AnalyzeLevel(i, s) {
         let t = "LevelC",
@@ -24,14 +24,14 @@ class PlotInfo {
             h = !1,
             r = void 0,
             l = !1;
-        var n, d;
-        if (0 < s.length && "SetPlotMode" === (n = s[0]).Name && (n = n.Params, t = n.Mode, o = n.PromptStyle, e = n.WaitForPlayerMotionEnd ?? !1, h = n.NoUiEnterAnimation || i.Seamless, n.FastFadeIn && (r = n.FastFadeIn.ScreenType ?? IAction_1.EFadeInScreenShowType.Black), n.KeepMainRolePose) && (l = !0), !r && 1 < s.length && "FadeInScreen" === (n = s[1]).Name && (n = n.Params, r = n.ScreenType ?? IAction_1.EFadeInScreenShowType.Black), i.Seamless) {
+        var d, n;
+        if (0 < s.length && "SetPlotMode" === (d = s[0]).Name && (d = d.Params, t = d.Mode, o = d.PromptStyle, e = d.WaitForPlayerMotionEnd ?? !1, h = d.NoUiEnterAnimation || i.Seamless, d.FastFadeIn && (r = d.FastFadeIn.ScreenType ?? IAction_1.EFadeInScreenShowType.Black), d.KeepMainRolePose) && (l = !0), !r && 1 < s.length && "FadeInScreen" === (d = s[1]).Name && (d = d.Params, r = d.ScreenType ?? IAction_1.EFadeInScreenShowType.Black), i.Seamless) {
             let t = "";
-            for (const v of s) "SetPlotMode" === v.Name ? (d = v.Params, t = d.Mode) : "ShowTalk" !== v.Name || "LevelB" !== t && "LevelA" !== t || i.PreloadSequenceUiData.push(v.Params.SequenceDataAsset)
+            for (const v of s) "SetPlotMode" === v.Name ? (n = v.Params, t = n.Mode) : "ShowTalk" !== v.Name || "LevelB" !== t && "LevelA" !== t || i.PreloadSequenceUiData.push(v.Params.SequenceDataAsset)
         }
-        i.PlotLevel = t, i.IsWaitAnim = e, i.UiParam.DisableAnim = h, i.FadeBegin = r, i.KeepMainRolePose = l, "LevelD" !== t && "Prompt" !== t || i.UiParam.ViewName || (i.UiParam.ViewName = this.Lgp()), "Prompt" === t && (this.u3d(s, i), i.PromptStyle = o?.Type ?? IAction_1.EPromptStyle.Default)
+        i.PlotLevel = t, i.IsWaitAnim = e, i.UiParam.DisableAnim = h, i.FadeBegin = r, i.KeepMainRolePose = l, "LevelD" !== t && "Prompt" !== t || i.UiParam.ViewName || (i.UiParam.ViewName = this.Wfp()), "Prompt" === t && (this.u3d(s, i), i.PromptStyle = o?.Type ?? IAction_1.EPromptStyle.Default)
     }
-    static Lgp() {
+    static Wfp() {
         return ModelManager_1.ModelManager.SlidingBlocksModel.IsInGame ? "TetrisGameView" : UiModel_1.UiModel.MainViewName
     }
     static u3d(t, i) {
@@ -66,13 +66,13 @@ class PlotStateInfo {
 exports.PlotStateInfo = PlotStateInfo;
 class PlotResultInfo {
     constructor() {
-        this.FlowListName = "", this.FlowId = 0, this.StateId = 0, this.FlowIncId = 0, this.ResultCode = 0
+        this.FlowListName = "", this.FlowId = 0, this.StateId = 0, this.FlowIncId = 0, this.ResultCode = 0, this.tI1 = void 0
     }
     Reset() {
         this.ResultCode = 0
     }
     get FormatId() {
-        return StringUtils_1.StringUtils.Format("{0},{1},{2}", this.FlowListName, this.FlowId.toString(), this.StateId.toString())
+        return this.tI1 || (this.tI1 = StringUtils_1.StringUtils.Format("{0},{1},{2}", this.FlowListName, this.FlowId.toString(), this.StateId.toString())), this.tI1
     }
 }
 exports.PlotResultInfo = PlotResultInfo;

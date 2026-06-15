@@ -201,7 +201,7 @@ class SkillButtonUiMotorcycleGamepadData extends SkillButtonUiGamepadDataBase_1.
     rIo() {
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         if (t?.Valid) {
-            var e = t.Entity.CheckGetComponent(220),
+            var e = t.Entity.CheckGetComponent(221),
                 t = (this.ShootEnable = e.HasTag(-1785184580), this.CurStateTagId = 0, this.StateButtonTypeList = void 0, ModelManager_1.ModelManager.SkillButtonUiModel?.CurSkillButtonIndexData?.ButtonIndexConfig?.GamepadButtonTypeMap);
             if (t)
                 for (var [i, s] of t)

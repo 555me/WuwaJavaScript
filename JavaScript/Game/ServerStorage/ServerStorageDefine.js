@@ -58,6 +58,12 @@ exports.SERVER_STORAGE_SAVE_DELAY = 3e3, exports.serverStorageEntryRegistry = {
     [Protocol_1.Aki.Protocol.Wjg.Proto_ItemBackpackFirstCheck]: ServerStorageMap_1.ServerStorageMap,
     [Protocol_1.Aki.Protocol.Wjg.Proto_PhoneMsgChatShowRedDot]: ServerStorageSet_1.ServerStorageSet,
     [Protocol_1.Aki.Protocol.Wjg.Proto_GolemCrack]: ServerStorageMap_1.ServerStorageMap,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_QuestBranchSystem]: ServerStorageMap_1.ServerStorageMap,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_WheelTowerSeasonReview]: ServerStorageMap_1.ServerStorageMap,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_ThroughTrainFirstCheck]: ServerStorageSet_1.ServerStorageSet,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_VersionPayGiftRedDot]: ServerStorageMap_1.ServerStorageMap,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_NormalPayGiftRedDot]: ServerStorageMap_1.ServerStorageMap,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_FightPhotoTab]: ServerStorageSet_1.ServerStorageSet,
     [Protocol_1.Aki.Protocol.Wjg.Proto_FirstOpenDailyActivityTab]: ServerStorageMap_1.ServerStorageMap
 };
 //# sourceMappingURL=ServerStorageDefine.js.map

@@ -20,7 +20,7 @@ let CharacterGaitComponent = class CharacterGaitComponent extends EntityComponen
         super(...arguments), this.Hte = void 0, this.Gce = void 0, this.HBr = void 0
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(3), this.Gce = this.Entity.GetComponent(191), this.HBr = this.Entity.GetComponent(188), !(!this.Hte || !this.Gce || !this.HBr)
+        return this.Hte = this.Entity.GetComponent(3), this.Gce = this.Entity.GetComponent(192), this.HBr = this.Entity.GetComponent(189), !(!this.Hte || !this.Gce || !this.HBr)
     }
     OnTick(e) {
         var t, i;

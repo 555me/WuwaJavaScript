@@ -7,7 +7,7 @@ const ModelManager_1 = require("../../Manager/ModelManager"),
 class LevelConditionEntityState extends LevelGeneralBase_1.LevelConditionBase {
     CheckNew(e, a) {
         var t;
-        return !!e && (e = e, !!(t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.EntityId))?.Valid) && !!(t = t.Entity.GetComponent(211)) && (t = t.ContainsTagByName(e.State), "Eq" === e.Compare ? t : !t)
+        return !!e && (e = e, !!(t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.EntityId))?.Valid) && !!(t = t.Entity.GetComponent(212)) && (t = t.ContainsTagByName(e.State), "Eq" === e.Compare ? t : !t)
     }
 }
 exports.LevelConditionEntityState = LevelConditionEntityState;

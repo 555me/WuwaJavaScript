@@ -24,7 +24,7 @@ const UE = require("ue"),
     WeaponHandBookItem_1 = require("./WeaponHandBookItem");
 class WeaponHandBookView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.Ihd = void 0, this.Thd = void 0, this.bhd = void 0, this.V6e = void 0, this.Rhd = [], this.whd = [], this.Lhd = void 0, this.Phd = void 0, this.BO_ = 0, this.N2i = void 0, this.O2i = void 0, this.Y_p = void 0, this.NHe = 0, this.Vjs = !1, this.NPn = (i, e, t) => {
+        super(...arguments), this.lqe = void 0, this.Ihd = void 0, this.Thd = void 0, this.bhd = void 0, this.V6e = void 0, this.Rhd = [], this.whd = [], this.Lhd = void 0, this.Phd = void 0, this.BO_ = 0, this.N2i = void 0, this.O2i = void 0, this.ocp = void 0, this.NHe = 0, this.Vjs = !1, this.NPn = (i, e, t) => {
             var s = new WeaponHandBookItem_1.WeaponHandBookItem;
             return s.OnClickCallBack = this.Ahd, s
         }, this.C5e = () => {
@@ -103,19 +103,19 @@ class WeaponHandBookView extends UiViewBase_1.UiViewBase {
             [14, this.khd]
         ]
     }
-    async z_p() {
+    async ncp() {
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.lqe.SetCloseCallBack(() => {
             this.CloseMe()
         }), this.lqe.SetTitleByTextIdAndArgNew("HandBookEntrance_3_Name"), this.lqe.SetHelpBtnActive(!1)
     }
-    async J_p() {
-        this.Y_p = new WeaponDetailTipsComponent_1.WeaponDetailTipsComponent, await this.Y_p.CreateThenShowByActorAsync(this.GetItem(9).GetOwner()), this.Y_p.SetCanShowEquip(!1)
+    async scp() {
+        this.ocp = new WeaponDetailTipsComponent_1.WeaponDetailTipsComponent, await this.ocp.CreateThenShowByActorAsync(this.GetItem(9).GetOwner()), this.ocp.SetCanShowEquip(!1)
     }
-    async Z_p() {
+    async acp() {
         this.Thd = new WeaponHandBookDynamicItem_1.WeaponHandBookDynamicItem, this.Ihd = new DynScrollView_1.DynamicScrollView(this.GetUIDynScrollViewComponent(6), this.GetItem(7), this.Thd, this.NPn), await this.Ihd.Init()
     }
     async OnBeforeStartAsync() {
-        await Promise.all([this.z_p(), this.J_p(), this.Z_p()]), this.V6e = new FilterSortEntrance_1.FilterSortEntrance(this.GetItem(8), this.Z6e), this.bhd = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.C5e), this.N2i = UiSceneManager_1.UiSceneManager.InitWeaponObserver(this.Vjs), this.O2i = UiSceneManager_1.UiSceneManager.InitWeaponScabbardObserver()
+        await Promise.all([this.ncp(), this.scp(), this.acp()]), this.V6e = new FilterSortEntrance_1.FilterSortEntrance(this.GetItem(8), this.Z6e), this.bhd = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1), this.C5e), this.N2i = UiSceneManager_1.UiSceneManager.InitWeaponObserver(this.Vjs), this.O2i = UiSceneManager_1.UiSceneManager.InitWeaponScabbardObserver()
     }
     OnStart() {
         ModelManager_1.ModelManager.WeaponModel.SetCurSelectViewName(2), this.Rhd = ModelManager_1.ModelManager.HandBookModel.GetAllHandBookWeaponIdList(), this.whd = ModelManager_1.ModelManager.HandBookModel.GetAllHandBookWeaponSkinIdList(), this.bhd?.RefreshByData([0, 1], () => {
@@ -127,10 +127,10 @@ class WeaponHandBookView extends UiViewBase_1.UiViewBase {
     }
     Ohd() {
         var i;
-        this.NHe && ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(this.NHe) && (this.GetItem(17).SetUIActive(!0), i = 0 === this.BO_ && 1 === this.GetExtendToggle(14).GetToggleState() ? this.xhd.GetFullLevelWeaponData() : this.xhd, this.eup(i), i = ModelManager_1.ModelManager.HandBookModel.GetAllHandBookWeaponIdList().length, this.GetText(5)?.SetText(i.toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "WeaponHandBook_Weapon_Name"))
+        this.NHe && ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(this.NHe) && (this.GetItem(17).SetUIActive(!0), i = 0 === this.BO_ && 1 === this.GetExtendToggle(14).GetToggleState() ? this.xhd.GetFullLevelWeaponData() : this.xhd, this.hcp(i), i = ModelManager_1.ModelManager.HandBookModel.GetAllHandBookWeaponIdList().length, this.GetText(5)?.SetText(i.toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "WeaponHandBook_Weapon_Name"))
     }
-    eup(i) {
-        this.Y_p.UpdateComponent(i)
+    hcp(i) {
+        this.ocp.UpdateComponent(i)
     }
     qhd() {
         var i;

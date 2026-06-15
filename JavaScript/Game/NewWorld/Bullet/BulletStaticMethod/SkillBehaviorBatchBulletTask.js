@@ -167,7 +167,7 @@ class SkillBehaviorBatchBulletTask {
         var i = ResourceSystem_1.ResourceSystem.Load(i.ToAssetPathName(), UE.DAC_BatchCreateBullet_C),
             e = i.Base,
             r = new SkillBehaviorBatchBulletTask,
-            s = (r.wmo = s, r.OQt = t.GetComponent(3)?.Actor, StringUtils_1.NONE_STRING !== e.ContinueWithTag.TagName && (r.Xte = t.GetComponent(220)), r.tRr = t.GetComponent(44), r.Hhc = e.StopOnSkillEnd, t.GetComponent(313)),
+            s = (r.wmo = s, r.OQt = t.GetComponent(3)?.Actor, StringUtils_1.NONE_STRING !== e.ContinueWithTag.TagName && (r.Xte = t.GetComponent(221)), r.tRr = t.GetComponent(44), r.Hhc = e.StopOnSkillEnd, t.GetComponent(315)),
             h = (r.IQ_ = e.ContinueWithTag.TagId, r.xe = new Array, e.Id.Num());
         for (let t = 0; t < h; t++) r.xe.push(e.Id.Get(t));
         return r.ZZt = e.Interval, r.Vso = e.Number, 0 === i.BeginPos ? (t = i, r.bjo = BatchBulletPositionDotMatrix.Create(s, t.Shape)) : 1 === i.BeginPos ? (t = i, r.bjo = BatchBulletPositionCircle.Create(s, t.Shape), 0 === (t = r.bjo).AngleInterval && (t.AngleInterval = MathCommon_1.MathCommon.RoundAngle / r.Vso)) : 2 === i.BeginPos && (t = i, r.bjo = BatchBulletPositionSpline.Create(s, t.Shape, r)), r.EQ_ = 1 === e.StartMoving, r

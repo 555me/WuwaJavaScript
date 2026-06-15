@@ -26,6 +26,7 @@ const UE = require("ue"),
     LogReportDefine_1 = require("../LogReport/LogReportDefine"),
     RoleOrnamentDefine_1 = require("../Ornament/RoleOrnamentDefine"),
     VisionRecommendController_1 = require("../Phantom/PhantomBattle/VisionRecommendController"),
+    RoleLangCustomDefine_1 = require("../RoleLangCustomModel/RoleLangCustomDefine"),
     ScrollingTipsController_1 = require("../ScrollingTips/ScrollingTipsController"),
     UiRoleUtils_1 = require("../UiComponent/UiRoleUtils"),
     UiSceneManager_1 = require("../UiComponent/UiSceneManager"),
@@ -95,9 +96,9 @@ class RoleController extends UiControllerBase_1.UiControllerBase {
     }
     static CheckCharacterInBattleTag(e = !1) {
         var o = Global_1.Global.BaseCharacter;
-        return !(e && this.Rcp() || !o) && o.CharacterActorComponent.Entity.CheckGetComponent(220).HasTag(1996802261)
+        return !(e && this.Tdp() || !o) && o.CharacterActorComponent.Entity.CheckGetComponent(221).HasTag(1996802261)
     }
-    static Rcp() {
+    static Tdp() {
         var e = CommonParamById_1.configCommonParamById.GetIntArrayConfig("IgnoreInBattleTagInstSubTypeList") ?? [],
             o = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
         return Log_1.Log.CheckInfo() && Log_1.Log.Info("Role", 95, "检查无视战斗状态的副本列表", ["ignoreList", e], ["id", o]), 0 === o || !(!(o = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(o)) || !e.includes(o.InstSubType))
@@ -147,10 +148,10 @@ class RoleController extends UiControllerBase_1.UiControllerBase {
         o && o.SetActorHiddenInGame(!e)
     }
     static OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RedDotStart, RoleController.V1o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLoadingNetDataDone, RoleController.xkt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LeaveInstanceDungeon, RoleController.H1o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TextLanguageChange, RoleController.iZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnResponseCommonItemFinished, RoleController.ya0)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RedDotStart, RoleController.V1o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLoadingNetDataDone, RoleController.xkt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LeaveInstanceDungeon, RoleController.H1o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TextLanguageChange, RoleController.iZe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnResponseCommonItemFinished, RoleController.m30)
     }
     static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RedDotStart, RoleController.V1o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, RoleController.xkt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LeaveInstanceDungeon, RoleController.H1o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TextLanguageChange, RoleController.iZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnResponseCommonItemFinished, RoleController.ya0)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RedDotStart, RoleController.V1o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, RoleController.xkt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LeaveInstanceDungeon, RoleController.H1o), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TextLanguageChange, RoleController.iZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnResponseCommonItemFinished, RoleController.m30)
     }
     static async RequestRoleDevelopDependentData() {
         await Promise.all([ControllerHolder_1.ControllerHolder.HandBookController.RoleIllustratedInfoRequest(), RoleController.RequestRoleDevelopConfig(), ControllerHolder_1.ControllerHolder.HandBookController.SendIllustratedInfoRequestAsync([1])]), Log_1.Log.CheckInfo() && Log_1.Log.Info("RoleDev", 97, "培养依赖数据请求完成")
@@ -222,7 +223,7 @@ class RoleController extends UiControllerBase_1.UiControllerBase {
             for (const o of e.T5f) this.u9f(o.Q6n, o.b5f, !1)
         }), Net_1.Net.Register(25775, e => {
             for (const o of e.T5f) this.u9f(o.Q6n, o.b5f)
-        }), Net_1.Net.Register(24769, this.iGp), Net_1.Net.Register(26812, this.rGp), Net_1.Net.Register(25393, this.pFC), Net_1.Net.Register(18035, this.vFC), Net_1.Net.Register(23569, this.X9p), Net_1.Net.Register(28906, this.yFC)
+        }), Net_1.Net.Register(24769, this.X4p), Net_1.Net.Register(26812, this.Y4p), Net_1.Net.Register(25393, this.pFC), Net_1.Net.Register(18035, this.vFC), Net_1.Net.Register(23569, this.QXp), Net_1.Net.Register(28906, this.yFC)
     }
     static OnUnRegisterNetEvent() {
         Net_1.Net.UnRegister(29254), Net_1.Net.UnRegister(20460), Net_1.Net.UnRegister(29753), Net_1.Net.UnRegister(15230), Net_1.Net.UnRegister(26349), Net_1.Net.UnRegister(24328), Net_1.Net.UnRegister(18667), Net_1.Net.UnRegister(19214), Net_1.Net.UnRegister(27594), Net_1.Net.UnRegister(28786), Net_1.Net.UnRegister(27569), Net_1.Net.UnRegister(19169), Net_1.Net.UnRegister(28842), Net_1.Net.UnRegister(18648), Net_1.Net.UnRegister(28203), Net_1.Net.UnRegister(15119), Net_1.Net.UnRegister(29937), Net_1.Net.UnRegister(25775), Net_1.Net.UnRegister(25393), Net_1.Net.UnRegister(18035), Net_1.Net.UnRegister(23569), Net_1.Net.UnRegister(28906), Net_1.Net.UnRegister(24769), Net_1.Net.UnRegister(26812)
@@ -258,7 +259,7 @@ class RoleController extends UiControllerBase_1.UiControllerBase {
     }
     static SendRoleSkillQuickLevelUpRequest(o, r, t) {
         if (!RoleController.CheckCharacterInBattleTagAndShowTips() && !RoleUtils_1.RoleUtils.IsTrialRole(o)) {
-            var e = Protocol_1.Aki.Protocol.Zgp.create(),
+            var e = Protocol_1.Aki.Protocol.DCp.create(),
                 n = (e.Q6n = o, ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillTreeNode(r));
             e.r5n = n.SkillId, e.Ul1 = t;
             const l = ModelManager_1.ModelManager.RoleModel.GetRoleSkillTreeNodeLevel(o, r);
@@ -464,7 +465,7 @@ class RoleController extends UiControllerBase_1.UiControllerBase {
     static ModifyRoleSkillBranchInCurrentGamePlay(e, o, r = !0) {
         ModelManager_1.ModelManager.RoleModel.SetRoleSkillBranchGamePlayCache(e, o, ModelManager_1.ModelManager.RoleModel.RoleSkillBranchCacheType), r && (r = ConfigManager_1.ConfigManager.RoleConfig.GetSkillBranchConfigById(o), r = new LguiUtil_1.TableTextArgNew(r.Name), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("SkillBranch_Change_Temporary_Text", r)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 95, "[玩法技能分支] 角色技能分支在当前玩法编队界面下发生变化", ["ID", e], ["技能分支", o])
     }
-    static Ma0(e) {
+    static f30(e) {
         const r = ModelManager_1.ModelManager.RoleOrnamentModel,
             t = (r.UpdateOwnOrnament(e), []);
         e.forEach(e => {
@@ -483,7 +484,7 @@ class RoleController extends UiControllerBase_1.UiControllerBase {
         })
     }
     static CheckCanWearOrnamentAndShowTip() {
-        var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(220);
+        var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(221);
         return e.HasTag(-1371021686) || e.HasTag(1996802261) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_ForbiddenActionInFight_Text"), !1) : e.HasTag(-1504358738) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_ForbiddenActionInSwimming_Text"), !1) : e.HasTag(504239013) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_ForbiddenActionInClimbing_Text"), !1) : !e.HasTag(40422668) || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_ForbiddenActionMidair_Text"), !1)
     }
     static OpenOrnamentPreviewView(e, o) {
@@ -533,6 +534,18 @@ class RoleController extends UiControllerBase_1.UiControllerBase {
             e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24408) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleUpdateDevelopTarget请求无响应", ["response", e])
         })
     }
+    static async RequestPlayerVoiceLanguage() {
+        var e = new Protocol_1.Aki.Protocol.a9p,
+            e = await Net_1.Net.CallAsync(20065, e);
+        if (e.Q4n === RoleLangCustomDefine_1.ROLE_LANG_CUSTOM_NO_DATA_ERROR_CODE) await ModelManager_1.ModelManager.RoleLangCustomModel.UploadAllPlayerVoiceLanguage();
+        else if (ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 23859)) return !1;
+        return ModelManager_1.ModelManager.RoleLangCustomModel.GetServerVoiceData(e.c9p), !0
+    }
+    static async RequestPlayerRoleVoiceSet(e) {
+        var o = new Protocol_1.Aki.Protocol.l9p,
+            e = (o.c9p = e, await Net_1.Net.CallAsync(22440, o));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 27742)
+    }
     static OpenRoleDevelopView(e) {
         e = {
             RoleId: e
@@ -563,11 +576,11 @@ exports.RoleController = RoleController, (_a = RoleController).F1o = () => {
     var o = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
     if (2 === ModelManager_1.ModelManager.SceneTeamModel.GetCurrentGroupLivingState(o) && !_a.GO_()) return !1;
     return !0
-}, RoleController.ya0 = () => {
+}, RoleController.m30 = () => {
     var e = ModelManager_1.ModelManager.RoleOrnamentModel,
         o = (e.SetCommonItemFinished(), e.TakePendingOrnamentIdsForInit()),
         o = (void 0 !== o && ControllerHolder_1.ControllerHolder.InventoryController.InitOrnamentItemData(o), e.TakeAllPendingOrnamentUnlockBatches());
-    for (const r of o) RoleController.Ma0(r)
+    for (const r of o) RoleController.f30(r)
 }, RoleController.xkt = () => {
     RoleController.SendRoleFavorListRequest(), RoleController.RequestRoleDevelopDependentData()
 }, RoleController.V1o = () => {
@@ -589,24 +602,24 @@ exports.RoleController = RoleController, (_a = RoleController).F1o = () => {
     ModelManager_1.ModelManager.RoleModel.UpdateRoleSkinInfo(o, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleSkinChange, o)
 }, RoleController.pFC = e => {
     var o, r, e = e.gDC;
-    e && (o = e.cDC, r = e.dDC, e = e.AEp, ModelManager_1.ModelManager.RoleOrnamentModel.UpdateOwnOrnament(o), ModelManager_1.ModelManager.RoleOrnamentModel.UpdateWearOrnament(r), ModelManager_1.ModelManager.RoleOrnamentModel.UpdateNewlyAddedOrnament(e), ModelManager_1.ModelManager.RoleOrnamentModel.GetIsCommonItemFinished() ? ControllerHolder_1.ControllerHolder.InventoryController.InitOrnamentItemData(o) : ModelManager_1.ModelManager.RoleOrnamentModel.SetPendingOrnamentIdsForInit(o), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("RoleOrnament", 97, "饰品数据全量更新", ["拥有饰品", o], ["穿戴饰品", r])
+    e && (o = e.cDC, r = e.dDC, e = e.$Ip, ModelManager_1.ModelManager.RoleOrnamentModel.UpdateOwnOrnament(o), ModelManager_1.ModelManager.RoleOrnamentModel.UpdateWearOrnament(r), ModelManager_1.ModelManager.RoleOrnamentModel.UpdateNewlyAddedOrnament(e), ModelManager_1.ModelManager.RoleOrnamentModel.GetIsCommonItemFinished() ? ControllerHolder_1.ControllerHolder.InventoryController.InitOrnamentItemData(o) : ModelManager_1.ModelManager.RoleOrnamentModel.SetPendingOrnamentIdsForInit(o), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("RoleOrnament", 97, "饰品数据全量更新", ["拥有饰品", o], ["穿戴饰品", r])
 }, RoleController.vFC = e => {
     e = e.cDC;
-    ModelManager_1.ModelManager.RoleOrnamentModel.GetIsCommonItemFinished() ? RoleController.Ma0(e) : ModelManager_1.ModelManager.RoleOrnamentModel.AddPendingOrnamentUnlockBatch(e)
+    ModelManager_1.ModelManager.RoleOrnamentModel.GetIsCommonItemFinished() ? RoleController.f30(e) : ModelManager_1.ModelManager.RoleOrnamentModel.AddPendingOrnamentUnlockBatch(e)
 }, RoleController.yFC = e => {
     e = e.dDC;
     ModelManager_1.ModelManager.RoleOrnamentModel.UpdateWearOrnament(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnOrnamentChange), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleOrnament", 97, "饰品穿戴更新", ["infos", e])
-}, RoleController.X9p = e => {
+}, RoleController.QXp = e => {
     var o = MathUtils_1.MathUtils.LongToNumber(e.F4n);
     Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleOrnament", 97, "实体饰品变更", ["entityId", o], ["ornamentIds", e._DC?.uDC]);
-    o = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(o))?.Entity?.GetComponent(344);
+    o = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(o))?.Entity?.GetComponent(348);
     o && o.OnEntityDressOrnamentChangeNotify(e)
-}, RoleController.iGp = e => {
+}, RoleController.X4p = e => {
     Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "共鸣者培养目标更新", ["RoleId", e.Q6n]);
     var o, e = e.Q6n,
         r = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId;
     0 !== e && r !== e ? (o = ModelManager_1.ModelManager.RoleDevelopModel.GetRoleDevelopData(e)) ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("RoleProject_Tips14", o.GetDevelopRoleData().GetName()) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("RoleProject_Tips11") : 0 === e && 0 !== r && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("RoleProject_Tips15"), ModelManager_1.ModelManager.RoleDevelopModel.UpdateDevTargetRoleId(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoleDevTargetRoleIdChange)
-}, RoleController.rGp = e => {
+}, RoleController.Y4p = e => {
     Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "共鸣者培养配置更新");
     e = e.Pb_;
     e ? ModelManager_1.ModelManager.RoleDevelopModel.UpdateRoleDevConfig(e) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 97, "RoleDevelopConfigUpdateNotify Proto_Configs为空")

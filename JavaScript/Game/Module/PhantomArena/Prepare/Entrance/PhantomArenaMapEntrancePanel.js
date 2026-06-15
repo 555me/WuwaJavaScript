@@ -189,7 +189,7 @@ class PhantomArenaMapEntrancePanel extends WorldMapExtraUiPanel_1.WorldMapExtraU
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.Usa), this.lqe.SetTitleLocalText("PhantomBattle_1151"), ControllerHolder_1.ControllerHolder.HomeBtnController.CreateHomeBtnFromUiItem(this.GetItem(28), "WorldMapView")
     }
     OnBeforeShow() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapExtraMarkTypeVisibleChange, 45, !0), this.nOe(), this.eaf(), this.bDf(), this.ExtraUiPanelComponent.WorldMapUiComponent?.MultiFloorComponent.DeSelectMultiMapFloor(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "BvbMapPanelShow")
+        this.nOe(), this.eaf(), this.bDf(), this.ExtraUiPanelComponent.WorldMapUiComponent?.MultiFloorComponent.DeSelectMultiMapFloor(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "BvbMapPanelShow")
     }
     nOe() {
         var e, t, i = ModelManager_1.ModelManager.PhantomArenaModel.GetPermanentPhantomArenaActivityData();
@@ -225,7 +225,7 @@ class PhantomArenaMapEntrancePanel extends WorldMapExtraUiPanel_1.WorldMapExtraU
         RedDotController_1.RedDotController.UnBindGivenUi("RedDotPhantomArenaCollect", this.GetItem(24)), RedDotController_1.RedDotController.UnBindGivenUi("RedDotPhantomArenaRole", this.GetItem(23)), RedDotController_1.RedDotController.UnBindGivenUi("RedDotPhantomArenaTaskReward", this.GetItem(27))
     }
     OnBeforeDestroy() {
-        this.b3o?.OnDestroy(), this.q3o?.OnDestroy(), this.Ovt(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapExtraMarkTypeVisibleChange, 45, !1)
+        this.b3o?.OnDestroy(), this.q3o?.OnDestroy(), this.Ovt()
     }
     GetScaleSlider() {
         return this.GetSlider(1)
@@ -238,16 +238,17 @@ class PhantomArenaMapEntrancePanel extends WorldMapExtraUiPanel_1.WorldMapExtraU
         this.Vsf !== e && ((i = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallenge(e)) ? (t && (this.Nsf = e), a = this.fIg(e), i = i.Difficult, this.YUi !== a ? (this.YUi = a, this.ExtraUiPanelComponent.RefreshDragAndScaleParam(), await this.gIg(), this.Osf?.SelectGridProxyByKey(i, !0)) : this.Fsf !== i ? this.Osf?.SelectGridProxyByKey(i, !0) : (a = (ModelManager_1.ModelManager.PhantomArenaModel.GetPermanentPhantomArenaActivityData()?.GetDifficultChallengeIdsMap(this.YUi))?.get(i)) ? -1 !== (a = a.indexOf(e)) && t && (this.qsf?.SelectGridProxy(a, !0), this.qsf?.IsGridDisplaying(a) || this.qsf?.ScrollToGridIndexWithTween(a)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "SelectChallenge:当前难度对应的ChallengeIdList为空", ["difficult", i])) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "对应ChallengeId的Challenge为空", ["challengeId", e]))
     }
     OnClickEmpty(e) {
-        this.taf && this.u4o()
+        return this.taf && this.u4o(), !0
     }
     OnClickMarkItem(e) {
+        this.ClickMarkItemRet.IsExtraUiLogic = !0;
         var t, e = e.MarkId;
-        e ? (t = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallengeByMarkId(e)) ? this.o71(t.Id, !0) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "对应markId的Challenge为空", ["markId", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "markItem.MarkId为空")
+        return e ? (t = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallengeByMarkId(e)) ? this.o71(t.Id, !0) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "对应markId的Challenge为空", ["markId", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "markItem.MarkId为空"), this.ClickMarkItemRet
     }
     OnClickMarks(e, t) {
-        this.u4o?.(() => {
+        return this.u4o?.(() => {
             AudioSystem_1.AudioSystem.PostEvent("play_ui_ia_spl_map_click_com")
-        })
+        }), !0
     }
     u4o(e, t = !0) {
         this.taf ? this.cs1?.Close(e, t) : e?.()
@@ -262,7 +263,7 @@ class PhantomArenaMapEntrancePanel extends WorldMapExtraUiPanel_1.WorldMapExtraU
         return !this.taf
     }
     OnPointerDrag(e) {
-        this.taf && this.u4o()
+        return this.taf && this.u4o(), !0
     }
     GetDefaultMapScale() {
         return (ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleMapParamById(this.YUi))?.BigMapDefaultScale ?? 0
@@ -273,23 +274,8 @@ class PhantomArenaMapEntrancePanel extends WorldMapExtraUiPanel_1.WorldMapExtraU
     GetMinMapScale() {
         return (ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleMapParamById(this.YUi))?.BigMapMinScale ?? 0
     }
-    GetTileNum() {
-        var e = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleMapParamById(this.YUi);
-        if (e && !(e.TileRange.length < 4)) {
-            var t = {
-                MaxX: -1,
-                MinX: 1,
-                MaxY: -1,
-                MinY: 1
-            };
-            for (const n of e.TileRange) {
-                var i = n.split("_"),
-                    a = Number(i[0]),
-                    i = Number(i[1]);
-                t.MaxX = Math.max(a, t.MaxX), t.MinX = Math.min(a, t.MinX), t.MaxY = Math.max(i, t.MaxY), t.MinY = Math.min(i, t.MinY)
-            }
-            return t
-        }
+    GetExtraMarkTypes() {
+        return [45, 1]
     }
 }
 exports.PhantomArenaMapEntrancePanel = PhantomArenaMapEntrancePanel;

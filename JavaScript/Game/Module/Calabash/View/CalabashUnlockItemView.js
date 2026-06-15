@@ -32,7 +32,8 @@ class CalabashUnlockItemView extends UiTickViewBase_1.UiTickViewBase {
             [4, UE.UIButtonComponent],
             [5, UE.UIText],
             [6, UE.UIText],
-            [7, UE.UILayoutBase]
+            [7, UE.UILayoutBase],
+            [8, UE.UITexture]
         ], this.BtnBindInfo = [
             [4, this.FMt]
         ]
@@ -74,7 +75,7 @@ class CalabashUnlockItemView extends UiTickViewBase_1.UiTickViewBase {
     }
     UR1() {
         var e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemQualityConfig(this.NMt.UnlockQuality);
-        this.SetTextureByPath(e.VisionGetTipsBgPath, this.GetTexture(3))
+        this.SetTextureByPath(e.TextureVisionQuailtyBg, this.GetTexture(3)), this.SetTextureByPath(e.TextureVisionQuailtyFlow, this.GetTexture(8))
     }
     gXC() {
         var e;

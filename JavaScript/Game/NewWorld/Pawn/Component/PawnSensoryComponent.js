@@ -42,5 +42,5 @@ let PawnSensoryComponent = class PawnSensoryComponent extends EntityComponent_1.
         return this.Ioe.length = 0, this.Ahn?.Clear(), !0
     }
 };
-PawnSensoryComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(133)], PawnSensoryComponent), exports.PawnSensoryComponent = PawnSensoryComponent;
+PawnSensoryComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(134)], PawnSensoryComponent), exports.PawnSensoryComponent = PawnSensoryComponent;
 //# sourceMappingURL=PawnSensoryComponent.js.map

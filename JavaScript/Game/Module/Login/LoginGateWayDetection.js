@@ -32,69 +32,69 @@ class LoginGateWayPingTest {
 exports.LoginGateWayPingTest = LoginGateWayPingTest;
 class LoginGateWayDetection {
     constructor(s, i, t, e) {
-        this.gDp = 1, this.Host = "", this.Port = 0, this.fDp = [], this.CDp = !1, this.pDp = 0, this.Host = s, this.Port = i, this.gDp = t;
-        for (let t = 0; t < this.gDp; t++) {
+        this.I2p = 1, this.Host = "", this.Port = 0, this.T2p = [], this.R2p = !1, this.L2p = 0, this.Host = s, this.Port = i, this.I2p = t;
+        for (let t = 0; t < this.I2p; t++) {
             var o = new LoginGateWayPingTest(s, i, e);
-            this.fDp.push(o)
+            this.T2p.push(o)
         }
     }
     get IsSuccess() {
-        return this.CDp
+        return this.R2p
     }
     get AvgLatencyMs() {
-        return this.pDp
+        return this.L2p
     }
     async Start() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 63, "[登录网关]->网关检测开始", ["Host", this.Host], ["Port", this.Port]);
         var t = [];
-        for (const i of this.fDp) t.push(i.Start());
+        for (const i of this.T2p) t.push(i.Start());
         await Promise.all(t);
         let s = 0;
-        for (const e of this.fDp) 1 === e.GetResult() && (this.CDp = !0), s += e.PingCostMs;
-        this.pDp = s / this.gDp
+        for (const e of this.T2p) 1 === e.GetResult() && (this.R2p = !0), s += e.PingCostMs;
+        this.L2p = s / this.I2p
     }
     Stop() {
-        for (const t of this.fDp) t.Stop();
-        this.CDp = !1
+        for (const t of this.T2p) t.Stop();
+        this.R2p = !1
     }
 }
 exports.LoginGateWayDetection = LoginGateWayDetection;
 class LoginGateWayBatchDetection {
     constructor(t, s) {
-        this.d7C = 0, this.vDp = void 0, this.u7C = void 0, this.Nvr = 0, this.vDp = t, this.d7C = s
+        this.d7C = 0, this.b2p = void 0, this.u7C = void 0, this.Nvr = 0, this.b2p = t, this.d7C = s
     }
     async Start() {
         this.u7C = TimerSystem_1.TimerSystem.Delay(() => {
             this.Nvr = 3
         }, this.d7C);
         var t = [];
-        for (const s of this.vDp) {
+        for (const s of this.b2p) {
             if (3 === this.Nvr) break;
             t.push(s.Start())
         }
         if (await Promise.all(t), 3 === this.Nvr) Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 63, "[登录网关]->网关批量检测超时");
         else {
             this.y7C(), this.Nvr = 2;
-            for (const i of this.vDp)
+            for (const i of this.b2p)
                 if (i.IsSuccess) {
                     this.Nvr = 1;
                     break
-                } this.yDp()
+                } this.w2p()
         }
     }
-    yDp() {
+    w2p() {
         var t = [];
-        for (const s of this.vDp.sort((t, s) => t.AvgLatencyMs - s.AvgLatencyMs)) t.push(`IP:${s.Host}:${s.Port} Latency:${s.AvgLatencyMs} IsSuccess:` + s.IsSuccess);
+        for (const s of this.b2p.sort((t, s) => t.AvgLatencyMs - s.AvgLatencyMs)) t.push(`IP:${s.Host}:${s.Port} Latency:${s.AvgLatencyMs} IsSuccess:` + s.IsSuccess);
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 63, "[登录网关]->网关批量检测完成, 结果: ", ["测速结果", this.Nvr], ["测速详情:", t.join("\n")])
     }
     Stop() {
-        for (const t of this.vDp) t.Stop()
+        for (const t of this.b2p) t.Stop()
     }
     y7C() {
         void 0 !== this.u7C && (TimerSystem_1.TimerSystem.Remove(this.u7C), this.u7C = void 0)
     }
     PickSuccessAndSortByLatency() {
-        if (2 !== this.Nvr && 3 !== this.Nvr) return this.vDp.filter(t => t.IsSuccess).sort((t, s) => t.AvgLatencyMs - s.AvgLatencyMs)
+        if (2 !== this.Nvr && 3 !== this.Nvr) return this.b2p.filter(t => t.IsSuccess).sort((t, s) => t.AvgLatencyMs - s.AvgLatencyMs)
     }
     GetResult() {
         return this.Nvr

@@ -48,8 +48,8 @@ let CharacterWalkOnAirComponent = CharacterWalkOnAirComponent_1 = class Characte
     }
     OnStart() {
         this.Hte = this.Entity.GetComponent(3);
-        var t = this.Entity.GetComponent(220);
-        return !!t?.Valid && (this.Iz1 = this.Hte.Actor, this.Lie = t, !!this.Entity.GetComponent(191)?.Valid) && (this.k_(), this.mBe = this.Entity.GetComponent(188), !0)
+        var t = this.Entity.GetComponent(221);
+        return !!t?.Valid && (this.Iz1 = this.Hte.Actor, this.Lie = t, !!this.Entity.GetComponent(192)?.Valid) && (this.k_(), this.mBe = this.Entity.GetComponent(189), !0)
     }
     k_() {
         this.Sz1 = this.Lie.ListenForTagAddOrRemove(1970009389, this.RKr), this.CVu = this.Lie.ListenForTagAddOrRemove(-1384309247, this.pVu), this.BWc = this.Lie.ListenForTagAddOrRemove(-1371021686, this.kWc), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.DVr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged, this.Hqr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, this.Ilt)

@@ -58,10 +58,10 @@ let BasePerformComponent = class BasePerformComponent extends EntityComponent_1.
         }), this.Cj_
     }
     VolatileMontagePlay(e, t, o, r, n, i = 0, s = 0, a = !1, h = !1) {
-        var l = t.CompositeSections.Num();
-        let m = 0,
+        var m = t.CompositeSections.Num();
+        let l = 0,
             u = !0;
-        return 1 === l ? 0 < s ? m = s * t.SequenceLength * CommonDefine_1.MILLIONSECOND_PER_SECOND : 0 === s && (u = !1) : 3 === l && (0 < i ? m = i * CommonDefine_1.MILLIONSECOND_PER_SECOND : 0 === i && (u = !1)), this.vj_ = -1, this.pj_ = this.PlayPerformMontage(e, {
+        return 1 === m ? 0 < s ? l = s * t.SequenceLength * CommonDefine_1.MILLIONSECOND_PER_SECOND : 0 === s && (u = !1) : 3 === m && (0 < i ? l = i * CommonDefine_1.MILLIONSECOND_PER_SECOND : 0 === i && (u = !1)), this.vj_ = -1, this.pj_ = this.PlayPerformMontage(e, {
             MontageAsset: t,
             IsLoop: u,
             OnStartCallback: e => {
@@ -69,7 +69,7 @@ let BasePerformComponent = class BasePerformComponent extends EntityComponent_1.
             },
             OnPlayCallback: o,
             OnEndCallback: r,
-            Duration: 0 < m ? m : void 0,
+            Duration: 0 < l ? l : void 0,
             AnimStateParam: n,
             KeepOtherMontage: h
         }, void 0, void 0, a), this.pj_
@@ -102,6 +102,12 @@ let BasePerformComponent = class BasePerformComponent extends EntityComponent_1.
     }
     PerformSwitchState(e, t, o, r) {
         return this.gj_.DoAction(e, 3, t, o, r)
+    }
+    PerformStartMove(e, t, o, r) {
+        return this.gj_.DoAction(e, 4, t, o, r)
+    }
+    PerformStopMove(e, t, o, r) {
+        return this.gj_.DoAction(e, 5, t, o, r)
     }
     EnableAction(e, t) {
         return this.gj_.EnableAction(e, t)

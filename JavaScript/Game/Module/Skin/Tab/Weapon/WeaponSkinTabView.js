@@ -168,11 +168,11 @@ class WeaponSkinTabView extends UiTabViewBase_1.UiTabViewBase {
     kil(e) {
         var e = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(e),
             i = (this.N2i = UiSceneManager_1.UiSceneManager.InitWeaponObserver(), this.N2i.Model);
-        i.CheckGetComponent(25)?.SetWeaponData(e), i.CheckGetComponent(0)?.SetLoadingIconFollowState(!1)
+        i.CheckGetComponent(26)?.SetWeaponData(e), i.CheckGetComponent(0)?.SetLoadingIconFollowState(!1)
     }
     Nil(e) {
         e = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(e);
-        this.O2i = UiSceneManager_1.UiSceneManager.InitWeaponScabbardObserver(), this.O2i.Model.CheckGetComponent(25).SetWeaponData(e)
+        this.O2i = UiSceneManager_1.UiSceneManager.InitWeaponScabbardObserver(), this.O2i.Model.CheckGetComponent(26).SetWeaponData(e)
     }
     InitWeaponModel(e, i) {
         this.kil(e), this.Nil(e), this.dmo = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor()

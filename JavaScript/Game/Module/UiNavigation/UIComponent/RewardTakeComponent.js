@@ -6,10 +6,10 @@ const UiNavigationNewController_1 = require("../New/UiNavigationNewController"),
     HotKeyComponent_1 = require("./HotKeyComponent");
 class RewardTakeComponent extends HotKeyComponent_1.HotKeyComponent {
     constructor() {
-        super(...arguments), this.N5_ = 0, this.Nxo = void 0, this.XIp = void 0
+        super(...arguments), this.N5_ = 0, this.Nxo = void 0, this.KRp = void 0
     }
     SetDataCallback(t) {
-        this.XIp = t
+        this.KRp = t
     }
     OnPress(t) {
         var e;
@@ -18,7 +18,7 @@ class RewardTakeComponent extends HotKeyComponent_1.HotKeyComponent {
     OnRefreshSelfHotKeyState(t) {
         var e = this.GetBindButtonTag();
         if (e) {
-            var i = this.XIp ? this.XIp() : 0;
+            var i = this.KRp ? this.KRp() : 0;
             if (i <= 0) this.SetVisibleMode(2, !1);
             else {
                 if (this.N5_ <= 0) {
@@ -38,7 +38,7 @@ class RewardTakeComponent extends HotKeyComponent_1.HotKeyComponent {
         } else this.SetVisibleMode(2, !1)
     }
     OnClear() {
-        super.OnClear(), this.XIp = void 0, this.N5_ = 0, this.Nxo = void 0
+        super.OnClear(), this.KRp = void 0, this.N5_ = 0, this.Nxo = void 0
     }
 }
 exports.RewardTakeComponent = RewardTakeComponent;

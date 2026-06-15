@@ -111,14 +111,14 @@ class KeepFollowingMoveLogic {
         this.cz = Vector_1.Vector.Create(), this.fz = Vector_1.Vector.Create(), this.pz = Vector_1.Vector.Create(), this.tdc = Vector_1.Vector.Create(), this.hPd = Vector_1.Vector.Create(), this.jye = Vector_1.Vector.Create(), this.RTe = Vector_1.Vector.Create(), this.Jh = void 0, this.Hte = void 0, this.Gce = void 0, this.oRe = void 0, this.rJo = void 0, this.j5u = !1, this.H5u = void 0, this.$5u = !1, this.aO1 = !1, this.fKu = ASYNC_INTERVAL, this.CapsuleHeight = 0, this.W5u = !1, this.lJo = 0, this.K5u = 0, this.X5u = Vector_1.Vector.Create(), this.gKu = void 0, this.CKu = void 0, this.fEC = 0, this.CEC = !1, this.pEC = 0, this.J5u = 0, this.Z5u = CharacterUnifiedStateTypes_1.ECharMoveState.Walk, this.e6u = CharacterUnifiedStateTypes_1.ECharMoveState.Walk, this.t6u = 0, this.qad = 0, this.JQd = 0, this.kud = 0, this.vEC = CharacterUnifiedStateTypes_1.ECharMoveState.Walk, this.yEC = 0, this.xgd = Vector_1.Vector.Create(), this.ZQd = !1, this.SEC = [], this.MEC = 0, this.EEC = [], this.IEC = 0, this.WalkOffsetDistance = 0, this.RunOffsetDistance = 0, this.spu = new Map, this.n9g = !1, this.s9g = void 0, this.a9g = Vector_1.Vector.Create(), this.DqC = 0, this.xqC = 0
     }
     Init(t) {
-        this.Jh = t, this.Hte = this.Jh.GetComponent(3), this.rJo = this.Jh.GetComponent(113), this.Gce = this.Jh.GetComponent(50), this.oRe = this.Jh.GetComponent(190);
+        this.Jh = t, this.Hte = this.Jh.GetComponent(3), this.rJo = this.Jh.GetComponent(114), this.Gce = this.Jh.GetComponent(50), this.oRe = this.Jh.GetComponent(191);
         t = this.Hte?.CreatureData.GetEntityType();
         this.aO1 = t === Protocol_1.Aki.Protocol.kks.Proto_Player || t === Protocol_1.Aki.Protocol.kks.Proto_Npc, this.CapsuleHeight = 2 * (this.Hte.ScaledHalfHeight - this.Hte.ScaledRadius)
     }
     UpdateMove(t) {
-        this.j5u && (this.$5u && !this.W5u ? this.MoveEnd(1) : this._zp() ? (this.aO1 && (this.fKu < 0 ? (this.Gce?.MoveController.PushMoveInfo(), this.fKu = ASYNC_INTERVAL) : this.fKu -= t * Math.max(1, this.J5u * ASYNC_RATIO)), this.W5u && this.i6u(t), this.s9g?.SplineId && this.h9g(t), this.Gad(t)) : this.o6u())
+        this.j5u && (this.$5u && !this.W5u ? this.MoveEnd(1) : this.E_0() ? (this.aO1 && (this.fKu < 0 ? (this.Gce?.MoveController.PushMoveInfo(), this.fKu = ASYNC_INTERVAL) : this.fKu -= t * Math.max(1, this.J5u * ASYNC_RATIO)), this.W5u && this.i6u(t), this.s9g?.SplineId && this.h9g(t), this.Gad(t)) : this.o6u())
     }
-    _zp() {
+    E_0() {
         return !!this.H5u && (!!this.H5u.Leader?.Active || (this.H5u.Leader = Global_1.Global.BaseCharacter?.CharacterActorComponent, this.H5u.Leader?.Active ?? !1))
     }
     IsMoving() {
@@ -194,7 +194,7 @@ class KeepFollowingMoveLogic {
                             if (this.qad = 0, !this.ZQd && this.eKd(t, c, p, E)) return void this.Bgd(s, e, "检测到在范围内位移很小，保持跟随目标面向");
                             if (this.ZQd) return void this.Bgd(s, e, "站立下检测到在范围内位移很小，保持跟随目标面向")
                         }
-                        var h = s.Entity.GetComponent(113)?.MoveState,
+                        var h = s.Entity.GetComponent(114)?.MoveState,
                             c = this.rJo?.MoveState,
                             T = h === CharacterUnifiedStateTypes_1.ECharMoveState.Stand || p < E,
                             g = Vector_1.Vector.Dist(this.pz, this.fz),
@@ -324,7 +324,7 @@ class KeepFollowingMoveLogic {
             this.xgd.DeepCopy(t);
             t = this.H5u;
             if (t.MoveParams.TeleportEffectBuffId.length) {
-                var e = this.Jh?.GetComponent(241);
+                var e = this.Jh?.GetComponent(242);
                 for (const h of t.MoveParams.TeleportEffectBuffId) e?.AddCue(h, {
                     Instant: !0
                 })
@@ -443,9 +443,9 @@ class KeepFollowingMoveLogic {
     }
     h9g(t) {
         var i, s;
-        this.Hte && this.H5u?.Leader && (this.s9g && !(this.s9g.SplineId <= 0) && (i = this.LoadSplineAsset(this.s9g.SplineId)) && i.IsValid() ? (s = i.D_FindInputKeyClosestToWorldLocationInGravity(this.Hte.ActorLocationProxy.ToUeVector(), this.Hte.ActorGravityDirectProxy.ToUeVectorOld(), HEIGHT_LIMIT), s = Math.min(i.GetSplineLength() - 1, i.GetDistanceAlongSplineAtSplineInputKey(s)), this.s9g?.SingleLane ? this.DqC = Math.max(s, this.DqC) : this.DqC = s, Math.abs(this.DqC - i.GetSplineLength()) < END_DISTANCE ? (this.vsp(t, i), this.MoveEnd(1)) : (s = this.H5u.Leader, this.C9g(t, i, s, this.a9g), this.H5u.DebugDraw && KeepFollowingMoveLogic.cKr(this.a9g, ColorUtils_1.ColorUtils.LinearYellow), t = Math.sqrt(GravityUtils_1.GravityUtils.GetDistSquared2dForActor(s, s.ActorLocationProxy, this.a9g)), !this.n9g && t > this.s9g.MaxSplineDistanceRange ? this.n9g = !0 : this.n9g && t < this.s9g.MinSplineDistanceRange && (this.n9g = !1))) : this.n9g = !1)
+        this.Hte && this.H5u?.Leader && (this.s9g && !(this.s9g.SplineId <= 0) && (i = this.LoadSplineAsset(this.s9g.SplineId)) && i.IsValid() ? (s = i.D_FindInputKeyClosestToWorldLocationInGravity(this.Hte.ActorLocationProxy.ToUeVector(), this.Hte.ActorGravityDirectProxy.ToUeVectorOld(), HEIGHT_LIMIT), s = Math.min(i.GetSplineLength() - 1, i.GetDistanceAlongSplineAtSplineInputKey(s)), this.s9g?.SingleLane ? this.DqC = Math.max(s, this.DqC) : this.DqC = s, Math.abs(this.DqC - i.GetSplineLength()) < END_DISTANCE ? (this.Ssp(t, i), this.MoveEnd(1)) : (s = this.H5u.Leader, this.C9g(t, i, s, this.a9g), this.H5u.DebugDraw && KeepFollowingMoveLogic.cKr(this.a9g, ColorUtils_1.ColorUtils.LinearYellow), t = Math.sqrt(GravityUtils_1.GravityUtils.GetDistSquared2dForActor(s, s.ActorLocationProxy, this.a9g)), !this.n9g && t > this.s9g.MaxSplineDistanceRange ? this.n9g = !0 : this.n9g && t < this.s9g.MinSplineDistanceRange && (this.n9g = !1))) : this.n9g = !1)
     }
-    vsp(t, i) {
+    Ssp(t, i) {
         this.Hte.ClearInput(), this.a9g.FromUeVector(i.D_GetLocationAtDistanceAlongSpline(this.DqC, 1)), this.oRe && 1 < this.Jh.GetTickInterval() ? (i = this.oRe.GetMeshTransform(), this.Hte.FixBornLocation("拉回样条终点修正", !0, this.a9g, !1, !0), this.oRe.SetModelBuffer(i, t * CommonDefine_1.MILLIONSECOND_PER_SECOND * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)) : this.Hte.FixBornLocation("拉回样条终点修正", !0, this.a9g, !1, !0)
     }
     SetSplineDistanceParam(t) {

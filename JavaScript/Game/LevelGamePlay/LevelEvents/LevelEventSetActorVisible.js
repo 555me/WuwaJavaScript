@@ -13,10 +13,10 @@ const UE = require("ue"),
     LevelGeneralBase_1 = require("../LevelGeneralBase"),
     PATH_LENGTH = 3;
 class LevelEventSetActorVisible extends LevelGeneralBase_1.LevelEventBase {
-    static _i0(e) {
+    static aS0(e) {
         ModelManager_1.ModelManager.LevelGamePlayModel?.EndPlayHookedActors?.has(e) || (ModelManager_1.ModelManager.LevelGamePlayModel?.EndPlayHookedActors?.add(e), e.OnEndPlay.Add(LevelEventSetActorVisible.fge))
     }
-    static ui0(e) {
+    static hS0(e) {
         ModelManager_1.ModelManager.LevelGamePlayModel?.EndPlayHookedActors?.has(e) && (ModelManager_1.ModelManager.LevelGamePlayModel?.EndPlayHookedActors?.delete(e), e.OnEndPlay.Remove(LevelEventSetActorVisible.fge))
     }
     ExecuteNew(e, o) {
@@ -27,8 +27,8 @@ class LevelEventSetActorVisible extends LevelGeneralBase_1.LevelEventBase {
                 var a = EntitySystem_1.EntitySystem.Get(e.EntityId);
                 if (a?.Valid)
                     if (t.Targets && 0 !== t.Targets.length)
-                        if (a.GetComponent(217)?.Owner) {
-                            var r = a.GetComponent(176);
+                        if (a.GetComponent(218)?.Owner) {
+                            var r = a.GetComponent(177);
                             if (r) {
                                 var n = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroActorSubsystem.StaticClass()),
                                     i = t.SyncChildActor || !1;
@@ -48,7 +48,7 @@ class LevelEventSetActorVisible extends LevelGeneralBase_1.LevelEventBase {
                                                         if (U instanceof UE.BP_InteractFoliageActor_Base_C) return void U.SetVisible(t.Enable);
                                                         U.SetActorHiddenInGame(!t.Enable);
                                                         var c, E, _ = t.Enable ? 3 : 0;
-                                                        U instanceof UE.StaticMeshActor && (t.CollisionPreserve || (t.Enable ? U.SetLogicallyShow(3) : U.SetLogicallyHidden())), U instanceof UE.BP_KuroISMGroup_C && (t.Enable ? U.SeyLogicallyShowForAllChildren() : U.SeyLogicallyHiddenForAllChildren()), U.RootComponent?.IsValid() && U.RootComponent instanceof UE.MeshComponent && U.RootComponent.SetVisibility(t.Enable, i), U.RootComponent?.IsValid() && U.RootComponent instanceof UE.PrimitiveComponent && (c = U.RootComponent, t.CollisionPreserve ? t.Enable ? void 0 !== (E = ModelManager_1.ModelManager.LevelGamePlayModel?.PreservedCollisionProfileMap?.get(c)) ? (c.SetCollisionProfileName(E), ModelManager_1.ModelManager.LevelGamePlayModel?.PreservedCollisionProfileMap?.delete(c), LevelEventSetActorVisible.ui0(U)) : 0 === c.GetCollisionEnabled() && c.SetCollisionEnabled(_) : (E = c.GetCollisionProfileName()).op_Equality(CollisionDefine_1.CollisionProfile.Custom) ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, "[SetActorVisible]CollisionPreserve 暂不支持 Custom 预设的碰撞保留", ["RefPath", l], ["PbDataId", d]), c.SetCollisionEnabled(_)) : (ModelManager_1.ModelManager.LevelGamePlayModel?.PreservedCollisionProfileMap?.has(c) || (ModelManager_1.ModelManager.LevelGamePlayModel?.PreservedCollisionProfileMap?.set(c, E), LevelEventSetActorVisible._i0(U)), c.SetCollisionProfileName(CollisionDefine_1.CollisionProfile.NoCollision)) : c.SetCollisionEnabled(_), c.SetHiddenInGame(!t.Enable, i));
+                                                        U instanceof UE.StaticMeshActor && (t.CollisionPreserve || (t.Enable ? U.SetLogicallyShow(3) : U.SetLogicallyHidden())), U instanceof UE.BP_KuroISMGroup_C && (t.Enable ? U.SeyLogicallyShowForAllChildren() : U.SeyLogicallyHiddenForAllChildren()), U.RootComponent?.IsValid() && U.RootComponent instanceof UE.MeshComponent && U.RootComponent.SetVisibility(t.Enable, i), U.RootComponent?.IsValid() && U.RootComponent instanceof UE.PrimitiveComponent && (c = U.RootComponent, t.CollisionPreserve ? t.Enable ? void 0 !== (E = ModelManager_1.ModelManager.LevelGamePlayModel?.PreservedCollisionProfileMap?.get(c)) ? (c.SetCollisionProfileName(E), ModelManager_1.ModelManager.LevelGamePlayModel?.PreservedCollisionProfileMap?.delete(c), LevelEventSetActorVisible.hS0(U)) : 0 === c.GetCollisionEnabled() && c.SetCollisionEnabled(_) : (E = c.GetCollisionProfileName()).op_Equality(CollisionDefine_1.CollisionProfile.Custom) ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, "[SetActorVisible]CollisionPreserve 暂不支持 Custom 预设的碰撞保留", ["RefPath", l], ["PbDataId", d]), c.SetCollisionEnabled(_)) : (ModelManager_1.ModelManager.LevelGamePlayModel?.PreservedCollisionProfileMap?.has(c) || (ModelManager_1.ModelManager.LevelGamePlayModel?.PreservedCollisionProfileMap?.set(c, E), LevelEventSetActorVisible.aS0(U)), c.SetCollisionProfileName(CollisionDefine_1.CollisionProfile.NoCollision)) : c.SetCollisionEnabled(_), c.SetHiddenInGame(!t.Enable, i));
                                                         break;
                                                     case "SoundActor":
                                                         U instanceof UE.KuroAmbientSoundActor && U.RootComponent instanceof UE.KuroAmbientSoundComponent && (t.Enable ? U.RootComponent.PlaySound() : U.RootComponent.StopSound());

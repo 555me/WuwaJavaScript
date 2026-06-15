@@ -41,7 +41,7 @@ let CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent_1 = 
         super(...arguments), this.MeshDitherDetectConfig = void 0, this.B3g = 0, this.k3g = new Map, this.q3g = new PriorityQueue_1.PriorityQueue(CharacterMeshDitherDetectComponent_1.O3g), this.sDe = void 0, this.Hte = void 0, this.Gce = void 0, this.mWi = void 0, this.ysg = COMPONENT_DISABLE_KEY, this.G3g = !1, this.F3g = MAX_VALUE, this.N3g = Quat_1.Quat.Create(), this.V3g = Quat_1.Quat.Create(), this.H3g = Quat_1.Quat.Create(), this.j3g = Quat_1.Quat.Create(), this.$3g = Vector_1.Vector.Create(), this.W3g = Vector_1.Vector.Create(), this.Lz = Vector_1.Vector.Create(), this.dHo = Vector_1.Vector.Create(), this.Tz = Vector_1.Vector.Create(), this.Gue = Rotator_1.Rotator.Create(), this.j1g = Rotator_1.Rotator.Create(), this.EPn = Rotator_1.Rotator.Create(), this.KJ = Quat_1.Quat.Create()
     }
     static get Dependencies() {
-        return [3, 191]
+        return [3, 192]
     }
     get TraceCapsuleWidth() {
         return Math.max(0, (this.Hte?.Actor.CapsuleComponent?.GetScaledCapsuleRadius() ?? 0) + (this.MeshDitherDetectConfig?.CapsuleAdditionRadius ?? 0))
@@ -50,7 +50,7 @@ let CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent_1 = 
         return Math.max(0, (this.Hte?.Actor.CapsuleComponent?.GetScaledCapsuleHalfHeight() ?? 0) + (this.MeshDitherDetectConfig?.CapsuleAdditionHeight ?? 0))
     }
     OnStart() {
-        return super.OnStart(), this.Hte = this.Entity.GetComponent(3), this.Gce = this.Entity.GetComponent(191), this.sDe = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(this.Entity), this.ysg = this.Disable("[Mesh虚化检测]组件默认禁用"), !0
+        return super.OnStart(), this.Hte = this.Entity.GetComponent(3), this.Gce = this.Entity.GetComponent(192), this.sDe = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(this.Entity), this.ysg = this.Disable("[Mesh虚化检测]组件默认禁用"), !0
     }
     EnableDetectDither(t) {
         t = new MeshDitherDetectConfig(t, ++this.B3g);
@@ -83,7 +83,7 @@ let CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent_1 = 
     }
     K3g() {
         var t = this.J3g();
-        this.G3g = !!t, this.MeshDitherDetectConfig = t, this.G3g ? (this.ysg !== COMPONENT_DISABLE_KEY && (this.Enable(this.ysg, "[Mesh虚化检测]开启组件Tick功能"), this.ysg = COMPONENT_DISABLE_KEY), ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.SetIsDitherEffectEnable(!1)) : (this.ysg === COMPONENT_DISABLE_KEY && (this.ysg = this.Disable("[Mesh虚化检测]关闭组件Tick功能")), this.z3g(), ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.SetIsDitherEffectEnable(!0))
+        this.G3g = !!t, this.MeshDitherDetectConfig = t, this.G3g ? (this.ysg !== COMPONENT_DISABLE_KEY && (this.Enable(this.ysg, "[Mesh虚化检测]开启组件Tick功能"), this.ysg = COMPONENT_DISABLE_KEY), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.SetIsDitherEffectEnable(!1)) : (this.ysg === COMPONENT_DISABLE_KEY && (this.ysg = this.Disable("[Mesh虚化检测]关闭组件Tick功能")), this.z3g(), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.SetIsDitherEffectEnable(!0))
     }
     J3g() {
         for (; !this.q3g.Empty;) {
@@ -107,5 +107,5 @@ let CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent_1 = 
         return super.OnEnd(), this.Z3g(), this.Hte = void 0, !(this.Gce = void 0)
     }
 };
-CharacterMeshDitherDetectComponent.O3g = (t, i) => t.Priority === i.Priority ? -1 : i.Priority - t.Priority, CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(356)], CharacterMeshDitherDetectComponent), exports.CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent;
+CharacterMeshDitherDetectComponent.O3g = (t, i) => t.Priority === i.Priority ? -1 : i.Priority - t.Priority, CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(360)], CharacterMeshDitherDetectComponent), exports.CharacterMeshDitherDetectComponent = CharacterMeshDitherDetectComponent;
 //# sourceMappingURL=CharacterMeshDitherDetectComponent.js.map

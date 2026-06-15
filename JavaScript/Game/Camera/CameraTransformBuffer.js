@@ -43,7 +43,7 @@ class MotorCycleTransformBuffer {
         var s = this.aXf();
         if (!this.aXf() && !this.oXf) return !1;
         s && (this.oXf = !0, this.LGf = 0, this.iXf = this.Camera.LastFrameCameraArmLocationSocketName, this.rXf = this.Camera.CameraArmLocationSocketName), this.Camera.VehicleAnimationComponent.GetCameraPosition(this.cz, this.iXf), this.Camera.VehicleAnimationComponent.GetCameraPosition(this.fz, this.rXf), this.LGf += t;
-        s = this.$vp(), t = 0 < s ? MathUtils_1.MathUtils.Clamp(this.LGf / s, 0, 1) : 1;
+        s = this.xSp(), t = 0 < s ? MathUtils_1.MathUtils.Clamp(this.LGf / s, 0, 1) : 1;
         return this.oXf = t < 1, Vector_1.Vector.Lerp(this.cz, this.fz, t, i), !0
     }
     StopBufferPlayerLocation() {
@@ -52,7 +52,7 @@ class MotorCycleTransformBuffer {
     Q1g() {
         return this.Camera.ContainsAnyTag(lerpTimeTagList) && this.Camera.Fading ? this.Camera.FadeDuration : MOTORCYCLE_BUFFER_OUT_TIME
     }
-    $vp() {
+    xSp() {
         return this.Camera.ContainsAnyTag(lerpTimeTagList) && this.Camera.Fading ? this.Camera.FadeDuration : PLAYER_SOCKET_BUFFER_TIME
     }
 }

@@ -27,7 +27,7 @@ const UE = require("ue"),
     SHOP_HELP_ID = 627;
 class RoleOrnamentShowView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.OpenParam = void 0, this.BIl = void 0, this.$XC = void 0, this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent, this.lqe = void 0, this.dmo = void 0, this.m0p = void 0, this.qWt = void 0, this.Tu_ = 0, this.Iu_ = !1, this.hl0 = !1, this.Ll0 = void 0, this.g0p = () => new SkinRewardItemGrid_1.SkinRewardItemGrid, this.$Ge = () => {
+        super(...arguments), this.OpenParam = void 0, this.BIl = void 0, this.$XC = void 0, this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent, this.lqe = void 0, this.dmo = void 0, this.ryp = void 0, this.qWt = void 0, this.Tu_ = 0, this.Iu_ = !1, this.f70 = !1, this.c$0 = void 0, this.oyp = () => new SkinRewardItemGrid_1.SkinRewardItemGrid, this.$Ge = () => {
             this.CloseMe()
         }, this.dtt = () => {
             HelpController_1.HelpController.OpenHelpById(SHOP_HELP_ID)
@@ -37,24 +37,24 @@ class RoleOrnamentShowView extends UiTickViewBase_1.UiTickViewBase {
                 this.IsDestroyOrDestroying || this.GetItem(28).SetUIActive(!i)
             }, !0) : (this.GetItem(28).SetUIActive(!i), this.PlaySequence("UiIn", () => {}, !0)), this.GetItem(54)?.SetUIActive(i), this.x11(), this.JZC()
         }, this.zSl = () => {
-            var i = this.m0p;
+            var i = this.ryp;
             if (i && i.GetIfCanBuy()) {
                 const e = i.GetPayShopGoods();
-                e.SaveRemindState(TimeUtil_1.TimeUtil.GetServerTime()), this.f0p() ? this.Ryl(e) : ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(229)).FunctionMap.set(2, () => {
+                e.SaveRemindState(TimeUtil_1.TimeUtil.GetServerTime()), this.nyp() ? this.Ryl(e) : ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(229)).FunctionMap.set(2, () => {
                     this.Ryl(e)
                 }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i))
             }
         }, this.USe = i => {
             this.Og()
-        }, this.C0p = () => {
+        }, this.syp = () => {
             this.Og()
         }, this.t3i = (i, e, t) => {
-            var r = this.m0p?.GetPayShopGoods()?.GetGoodsId();
+            var r = this.ryp?.GetPayShopGoods()?.GetGoodsId();
             r && i === r && this.Og()
         }
     }
-    get ll0() {
-        return void 0 !== this.m0p
+    get C70() {
+        return void 0 !== this.ryp
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -112,30 +112,30 @@ class RoleOrnamentShowView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoods, this.t3i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PayShopGoodsBuy, this.C0p), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPayItemSuccess, this.USe)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoods, this.t3i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PayShopGoodsBuy, this.syp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPayItemSuccess, this.USe)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods, this.t3i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PayShopGoodsBuy, this.C0p), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPayItemSuccess, this.USe)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods, this.t3i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PayShopGoodsBuy, this.syp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPayItemSuccess, this.USe)
     }
     OnStart() {
         this.Fq(), this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.lqe.SetCloseCallBack(this.$Ge), this.lqe.SetTitleLocalText("UiDynamicTab_222_TabName"), this.lqe.SetTitleIcon("/Game/Aki/UI/UIResources/Common/Atlas/TabIcon/SP_IconRoleAccessoriesSkin.SP_IconRoleAccessoriesSkin");
-        var i = this.ll0;
-        this.lqe.SetHelpBtnActive(i), this.lqe.SetHomeBtnShowState(i), i && this.lqe.SetHelpCallBack(this.dtt), this.GetItem(7).SetUIActive(!1), this.GetItem(25).SetUIActive(!1), this.GetItem(13).SetUIActive(!1), this.GetButton(2).RootUIComp.SetUIActive(!1), this.GetItem(45)?.SetUIActive(!0), this.GetItem(46)?.SetUIActive(!1), this.GetItem(54)?.SetUIActive(!1), this.GetButton(3)?.RootUIComp.SetUIActive(!1), this.GetButton(4)?.RootUIComp.SetUIActive(!1), this.GetItem(51)?.SetUIActive(!1), this.GetItem(9).SetUIActive(!1), this.GetTexture(55).SetUIActive(!0), this.GetItem(56).SetUIActive(!1), this.GetText(16).SetUIActive(!1), this.GetItem(27).SetUIActive(!1), this.GetButton(17).RootUIComp.SetUIActive(!1), this.qWt = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(10), this.g0p)
+        var i = this.C70;
+        this.lqe.SetHelpBtnActive(i), this.lqe.SetHomeBtnShowState(i), i && this.lqe.SetHelpCallBack(this.dtt), this.GetItem(7).SetUIActive(!1), this.GetItem(25).SetUIActive(!1), this.GetItem(13).SetUIActive(!1), this.GetButton(2).RootUIComp.SetUIActive(!1), this.GetItem(45)?.SetUIActive(!0), this.GetItem(46)?.SetUIActive(!1), this.GetItem(54)?.SetUIActive(!1), this.GetButton(3)?.RootUIComp.SetUIActive(!1), this.GetButton(4)?.RootUIComp.SetUIActive(!1), this.GetItem(51)?.SetUIActive(!1), this.GetItem(9).SetUIActive(!1), this.GetTexture(55).SetUIActive(!0), this.GetItem(56).SetUIActive(!1), this.GetText(16).SetUIActive(!1), this.GetItem(27).SetUIActive(!1), this.GetButton(17).RootUIComp.SetUIActive(!1), this.qWt = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(10), this.oyp)
     }
     OnHandleLoadScene() {
         this.WXC(), this.F3f()
     }
     OnBeforeDestroy() {
-        this.wl0(), UiCameraManager_1.UiCameraManager.Get().DestroyUiCameraComponent(UiCameraControlRotationComponent_1.UiCameraControlRotationComponent), UiSceneManager_1.UiSceneManager.DestroyRoleSystemRoleActor(this.dmo), this.dmo = void 0
+        this.d$0(), UiCameraManager_1.UiCameraManager.Get().DestroyUiCameraComponent(UiCameraControlRotationComponent_1.UiCameraControlRotationComponent), UiSceneManager_1.UiSceneManager.DestroyRoleSystemRoleActor(this.dmo), this.dmo = void 0
     }
     OnBeforeShow() {
         this.x11(!1), this.Og(), this.CameraInputComponent.Start(), this.CameraInputComponent.TryActivate(), this.ZZC()
     }
     OnBeforeHide() {
-        this.CameraInputComponent.End(), this.wl0()
+        this.CameraInputComponent.End(), this.d$0()
     }
     Fq() {
-        this.$XC = this.OpenParam.OrnamentId, this.m0p = this.OpenParam.BuyDetailData;
+        this.$XC = this.OpenParam.OrnamentId, this.ryp = this.OpenParam.BuyDetailData;
         let i = this.OpenParam.SkinId;
         if (void 0 === i) {
             var e = ModelManager_1.ModelManager.RoleOrnamentModel.GetRoleOrnamentData(this.$XC).GetRoleSkinIds();
@@ -167,7 +167,7 @@ class RoleOrnamentShowView extends UiTickViewBase_1.UiTickViewBase {
             r = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(this.BIl),
             t = this.eep() ? t.HideUiCamera : t.UiCamera,
             r = (e = !ModelManager_1.ModelManager.RoleModel.IsMainRole(r.RoleId) || 1 === ConfigManager_1.ConfigManager.RoleConfig.GetMainRoleById(r.RoleId).Gender ? t[0] : t[1], UiCameraHandleData_1.UiCameraHandleData.NewByHandleName(e));
-        this.Ll0 = r, i ? (UiLayer_1.UiLayer.SetShowMaskLayer("RoleOrnamentShowView", !0), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandle(r, !0, !0, "1001", !0, () => {
+        this.c$0 = r, i ? (UiLayer_1.UiLayer.SetShowMaskLayer("RoleOrnamentShowView", !0), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandle(r, !0, !0, "1001", !0, () => {
             UiLayer_1.UiLayer.SetShowMaskLayer("RoleOrnamentShowView", !1)
         })) : UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandle(r, !1, !1)
     }
@@ -196,10 +196,10 @@ class RoleOrnamentShowView extends UiTickViewBase_1.UiTickViewBase {
     }
     Og() {
         var i;
-        this.$XC && (this.m0p?.GetPayShopGoods()?.SaveRemindState(TimeUtil_1.TimeUtil.GetServerTime()), i = ModelManager_1.ModelManager.RoleOrnamentModel.GetRoleOrnamentData(this.$XC), this.GetItem(33).SetUIActive(!1), this.GetItem(32).SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i.GetName()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), i.GetSubTitle()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), i.GetBgDescription()), this.SetTextureByPath(i.GetPreviewTextureInBuyView(), this.GetTexture(23)), this.SetTextureByPath(i.GetBuyPreviewQualityBgPath(), this.GetTexture(22)), this.GetItem(18).SetUIActive(!1), this.GetItem(20).SetUIActive(!1), this.p0p(), this.KWt(), this.v0p())
+        this.$XC && (this.ryp?.GetPayShopGoods()?.SaveRemindState(TimeUtil_1.TimeUtil.GetServerTime()), i = ModelManager_1.ModelManager.RoleOrnamentModel.GetRoleOrnamentData(this.$XC), this.GetItem(33).SetUIActive(!1), this.GetItem(32).SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i.GetName()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), i.GetSubTitle()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), i.GetBgDescription()), this.SetTextureByPath(i.GetPreviewTextureInBuyView(), this.GetTexture(23)), this.SetTextureByPath(i.GetBuyPreviewQualityBgPath(), this.GetTexture(22)), this.GetItem(18).SetUIActive(!1), this.GetItem(20).SetUIActive(!1), this.ayp(), this.KWt(), this.hyp())
     }
     KWt() {
-        var i = this.m0p,
+        var i = this.ryp,
             e = [];
         for (const a of i?.GetOtherReward() ?? []) {
             var t = new SkinRewardItemGrid_1.SkinRewardData;
@@ -208,10 +208,10 @@ class RoleOrnamentShowView extends UiTickViewBase_1.UiTickViewBase {
         var r = 0 !== e.length;
         this.qWt?.SetActive(r), this.GetItem(9).SetUIActive(r), r && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(50), "PrefabTextitem_RoleSkinExtraAcquisition_Text"), this.qWt?.RefreshByData(e))
     }
-    v0p() {
+    hyp() {
         var i = this.GetItem(56),
             e = this.GetText(57),
-            t = this.m0p;
+            t = this.ryp;
         !t || (t = t.GetCurrentGoodsData()).HasDiscount() || !t.InUnPermanentSellTime() ? i.SetUIActive(!1) : (i.SetUIActive(!0), e.SetUIActive(!0), "string" == typeof(t = t.GetEndTimeRemainData()) ? e.SetText(t) : LguiUtil_1.LguiUtil.SetLocalText(e, t.TextId, t.TimeValue))
     }
     g4C() {
@@ -228,16 +228,16 @@ class RoleOrnamentShowView extends UiTickViewBase_1.UiTickViewBase {
     ZZC() {
         ConfigManager_1.ConfigManager.RoleConfig.GetOrnamentConfig(this.$XC).UiRoleState && ControllerHolder_1.ControllerHolder.RoleController.PlayRoleMontage(13)
     }
-    wl0() {
-        this.Ll0 && (UiCameraAnimationManager_1.UiCameraAnimationManager.PopCameraHandle(this.Ll0), this.Ll0 = void 0)
+    d$0() {
+        this.c$0 && (UiCameraAnimationManager_1.UiCameraAnimationManager.PopCameraHandle(this.c$0), this.c$0 = void 0)
     }
     OnTick(i) {
         var e, t, r;
-        this.ll0 && (t = this.m0p.GetCurrentGoodsData()) && (r = t.GetGoodsData()?.Id ?? 0, e = t.HasDiscount(), t = t.InSellTime(), this.Tu_ !== r && (this.Tu_ = r, this.Iu_ = e, this.hl0 = t), this.Iu_ === e && this.hl0 === t || (this.Iu_ = e, this.hl0 = t, (r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(131)).FunctionMap.set(1, () => {
+        this.C70 && (t = this.ryp.GetCurrentGoodsData()) && (r = t.GetGoodsData()?.Id ?? 0, e = t.HasDiscount(), t = t.InSellTime(), this.Tu_ !== r && (this.Tu_ = r, this.Iu_ = e, this.f70 = t), this.Iu_ === e && this.f70 === t || (this.Iu_ = e, this.f70 = t, (r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(131)).FunctionMap.set(1, () => {
             this.CloseMe()
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r)))
     }
-    f0p() {
+    nyp() {
         var i = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(this.BIl)?.GetRoleId();
         return !i || void 0 !== ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(i)
     }
@@ -251,15 +251,15 @@ class RoleOrnamentShowView extends UiTickViewBase_1.UiTickViewBase {
         i ? (i = i.GetIfCanBuy(), this.GetItem(27).SetUIActive(!i)) : this.GetItem(27).SetUIActive(!1)
     }
     Nyl(i) {
-        i ? (i = this.f0p(), this.GetItem(13).SetUIActive(!i)) : this.GetItem(13).SetUIActive(!1)
+        i ? (i = this.nyp(), this.GetItem(13).SetUIActive(!i)) : this.GetItem(13).SetUIActive(!1)
     }
     syl() {
         var i, e = this.GetTexture(14);
-        e && this.m0p ? (i = this.m0p.GetIfDirect(), e.SetUIActive(!i), i || (i = this.m0p.GetPriceData(), this.SetItemIcon(e, i.CurrencyId))) : e?.SetUIActive(!1)
+        e && this.ryp ? (i = this.ryp.GetIfDirect(), e.SetUIActive(!i), i || (i = this.ryp.GetPriceData(), this.SetItemIcon(e, i.CurrencyId))) : e?.SetUIActive(!1)
     }
-    p0p() {
+    ayp() {
         var i;
-        this.m0p ? (i = this.m0p.GetIfCanBuy(), this.GetItem(51).SetUIActive(i), this.syl(), i = this.m0p.GetIfDirect(), this.GetText(58).SetUIActive(i), this.GetText(15).SetUIActive(!0), i ? (i = this.m0p.GetDirectPriceText(), this.GetText(15).SetText(i)) : (i = this.m0p.GetPriceData(), this.GetText(15).SetText(i.NowPrice.toString())), this.Oyl(this.m0p), this.Ywn(this.m0p), this.Nyl(this.m0p)) : this.GetItem(51).SetUIActive(!1)
+        this.ryp ? (i = this.ryp.GetIfCanBuy(), this.GetItem(51).SetUIActive(i), this.syl(), i = this.ryp.GetIfDirect(), this.GetText(58).SetUIActive(i), this.GetText(15).SetUIActive(!0), i ? (i = this.ryp.GetDirectPriceText(), this.GetText(15).SetText(i)) : (i = this.ryp.GetPriceData(), this.GetText(15).SetText(i.NowPrice.toString())), this.Oyl(this.ryp), this.Ywn(this.ryp), this.Nyl(this.ryp)) : this.GetItem(51).SetUIActive(!1)
     }
 }
 exports.RoleOrnamentShowView = RoleOrnamentShowView;

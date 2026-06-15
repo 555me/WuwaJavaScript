@@ -53,8 +53,8 @@ let SceneItemInhaledItemComponent = SceneItemInhaledItemComponent_1 = class Scen
         return this.Lo = t, this.etl = this.Lo.InhaledPerformance.InhaledTime * TimeUtil_1.TimeUtil.InverseMillisecond, this.Lo.InhaledInterruptionRecoveryTime && (this.mAl = this.Lo.InhaledInterruptionRecoveryTime * TimeUtil_1.TimeUtil.InverseMillisecond), !0
     }
     OnStart() {
-        this.Lie = this.Entity.GetComponent(220), this.Hte = this.Entity.GetComponent(217), this.Rne = this.Disable("SceneItemInhaledItemComponent 默认关闭Tick");
-        this.Entity.GetComponent(134).SetLogicRange(SENSORY_RANGE), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.g_n);
+        this.Lie = this.Entity.GetComponent(221), this.Hte = this.Entity.GetComponent(218), this.Rne = this.Disable("SceneItemInhaledItemComponent 默认关闭Tick");
+        this.Entity.GetComponent(135).SetLogicRange(SENSORY_RANGE), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.g_n);
         var t = this.Hte.CreatureData.GetBaseInfo();
         switch (t.Category.InhaledItemType) {
             case "LonelyDollPollutant":
@@ -114,5 +114,5 @@ let SceneItemInhaledItemComponent = SceneItemInhaledItemComponent_1 = class Scen
         this.Lie?.HasTag(-1152559349) ? this.NTl = t ? 2 : 0 : this.Lie?.HasTag(-3775711) ? this.NTl = t ? 3 : 1 : this.Lie?.HasTag(-1278190765) && (this.NTl = 4)
     }
 };
-SceneItemInhaledItemComponent = SceneItemInhaledItemComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(295)], SceneItemInhaledItemComponent), exports.SceneItemInhaledItemComponent = SceneItemInhaledItemComponent;
+SceneItemInhaledItemComponent = SceneItemInhaledItemComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(297)], SceneItemInhaledItemComponent), exports.SceneItemInhaledItemComponent = SceneItemInhaledItemComponent;
 //# sourceMappingURL=SceneItemInhaledItemComponent.js.map

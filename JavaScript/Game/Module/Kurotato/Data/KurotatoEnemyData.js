@@ -14,9 +14,9 @@ class KurotatoEnemyBasePropertyData {
 exports.KurotatoEnemyBasePropertyData = KurotatoEnemyBasePropertyData;
 class KurotatoEnemyCharacteristicData {
     constructor(t) {
-        this.Id = 0, this.IconPath = "", this.Name = "", this.Desc = "", this.Id = t;
+        this.Id = 0, this.IconPath = "", this.Title = "", this.Desc = "", this.Id = t;
         t = ConfigManager_1.ConfigManager.KurotatoConfig.GetMonsterTagById(t);
-        t && (this.IconPath = t.Icon, this.Name = t.Name)
+        t && (this.IconPath = t.Icon, this.Title = t.Name, this.Desc = t.Desc)
     }
 }
 exports.KurotatoEnemyCharacteristicData = KurotatoEnemyCharacteristicData;
@@ -25,7 +25,7 @@ class KurotatoEnemyDetailBookBigItemData {
         this.TargetLevel = 0, this.TabAllOrWave = 0, this.WaveMonsterIdToNum = new Map, this.MonsterGridItemDataList = [], this.CurSelectedGridItemData = void 0
     }
     GetMonsterGridItemDataList() {
-        return this.MonsterGridItemDataList
+        return this.MonsterGridItemDataList.sort((t, a) => a.RiskType - t.RiskType)
     }
 }
 class KurotatoEnemyDetailBookBigItemDataAll extends(exports.KurotatoEnemyDetailBookBigItemData = KurotatoEnemyDetailBookBigItemData) {
@@ -33,11 +33,11 @@ class KurotatoEnemyDetailBookBigItemDataAll extends(exports.KurotatoEnemyDetailB
         super(), this.RiskType = 0, this.TabAllOrWave = 0, this.TargetLevel = t, this.RiskType = a;
         a = ConfigManager_1.ConfigManager.KurotatoConfig.GetWaveByLevelId(t);
         if (a && 0 !== a.length)
-            for (const s of a)
-                for (const e of s?.MonsterSpawnGroup ?? []) {
-                    var o = ConfigManager_1.ConfigManager.KurotatoConfig.GetSpawnById(e);
-                    if (o)
-                        for (const i of o.MonsterIds) this.WaveMonsterIdToNum.has(i) || ConfigManager_1.ConfigManager.KurotatoConfig.GetMonsterTypeById(i)?.RiskType === this.RiskType && (this.WaveMonsterIdToNum.set(i, 1), this.MonsterGridItemDataList.push(new KurotatoEnemyData(i)))
+            for (const i of a)
+                for (const e of i?.MonsterSpawnGroup ?? []) {
+                    var o, s = ConfigManager_1.ConfigManager.KurotatoConfig.GetSpawnById(e);
+                    if (s)
+                        for (const r of s.MonsterIds) this.WaveMonsterIdToNum.has(r) || 4 !== (o = ConfigManager_1.ConfigManager.KurotatoConfig.GetMonsterTypeById(r))?.RiskType && 5 !== o?.RiskType && o?.RiskType === this.RiskType && (this.WaveMonsterIdToNum.set(r, 1), this.MonsterGridItemDataList.push(new KurotatoEnemyData(r)))
                 }
     }
 }
@@ -45,14 +45,17 @@ exports.KurotatoEnemyDetailBookBigItemDataAll = KurotatoEnemyDetailBookBigItemDa
 class KurotatoEnemyDetailBookBigItemDataWave extends KurotatoEnemyDetailBookBigItemData {
     constructor(t, a, o = 0) {
         super(), this.ThisWave = 0, this.WaveStatus = 1, this.WaveMonsterIdToNum = new Map, this.IsHighDiff = !1, this.TabAllOrWave = 1, this.TargetLevel = t, this.ThisWave = a, this.WaveStatus = a === o ? -1 : a < o ? 0 : 1;
-        var s, e, o = ConfigManager_1.ConfigManager.KurotatoConfig.GetMonsterByLevelIdAndWaveId(t, a);
+        o = ConfigManager_1.ConfigManager.KurotatoConfig.GetMonsterByLevelIdAndWaveId(t, a);
         if (o) {
-            for (const r of o.MonsterSpawnGroup) {
-                var i = ConfigManager_1.ConfigManager.KurotatoConfig.GetSpawnById(r);
-                if (i)
-                    for (const n of i.MonsterIds) this.WaveMonsterIdToNum.has(n) ? this.WaveMonsterIdToNum.set(n, this.WaveMonsterIdToNum.get(n) + 1) : this.WaveMonsterIdToNum.set(n, 1)
+            for (const e of o.MonsterSpawnGroup) {
+                var s = ConfigManager_1.ConfigManager.KurotatoConfig.GetSpawnById(e);
+                if (s)
+                    for (const r of s.MonsterIds) {
+                        var i = ConfigManager_1.ConfigManager.KurotatoConfig.GetMonsterTypeById(r);
+                        4 !== i?.RiskType && 5 !== i?.RiskType && (this.WaveMonsterIdToNum.has(r) ? this.WaveMonsterIdToNum.set(r, this.WaveMonsterIdToNum.get(r) + 1) : this.WaveMonsterIdToNum.set(r, 1))
+                    }
             }
-            for ([s, e] of this.WaveMonsterIdToNum) this.MonsterGridItemDataList.push(new KurotatoEnemyData(s, e))
+            for (const n of this.WaveMonsterIdToNum.keys()) this.MonsterGridItemDataList.push(new KurotatoEnemyData(n))
         }
     }
 }
@@ -65,7 +68,7 @@ class KurotatoEnemyData {
             this.Name = a.Name, this.Desc = a.Desc, this.IconPath = t.Icon, this.RiskType = t.RiskType, this.BodyType = t.BodyType, this.RiskTypeConfig = ConfigManager_1.ConfigManager.KurotatoConfig.GetMonsterRiskConfig(this.RiskType), this.BodyTypeConfig = ConfigManager_1.ConfigManager.KurotatoConfig.GetBodyTypeConfig(this.BodyType);
             var o, t = ConfigManager_1.ConfigManager.KurotatoConfig.GetBaseProperty(a.BasicProperty),
                 s = (t && (s = t.LifeMax, o = t.MoveSpeed, t = t.Atk, 0 < s && this.BasePropertyDataList.push(new KurotatoEnemyBasePropertyData(1, s)), 0 < o && this.BasePropertyDataList.push(new KurotatoEnemyBasePropertyData(2, o)), 0 < t) && this.BasePropertyDataList.push(new KurotatoEnemyBasePropertyData(3, t)), a.Tag);
-            for (const e of s) this.CharacteristicDataList.push(new KurotatoEnemyCharacteristicData(e))
+            for (const i of s) this.CharacteristicDataList.push(new KurotatoEnemyCharacteristicData(i))
         }
     }
     GetQualityPathGrid() {
@@ -76,11 +79,11 @@ class KurotatoEnemyData {
         if (!t) return [];
         var a = ModelManager_1.ModelManager.KurotatoModel.GetMonsterTagMap(),
             o = [];
-        for (const e of t.Tag) {
-            var s = a.get(e);
+        for (const i of t.Tag) {
+            var s = a.get(i);
             o.push(s.Icon)
         }
-        return [ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("MonsterTagUnStateIcon") ?? "MonsterTagUnStateIcon"]
+        return 0 === o.length && (t = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("MonsterTagUnStateIcon") ?? "", o.push(t)), o
     }
     GetRiskTypeText() {
         return this.RiskTypeConfig ? this.RiskTypeConfig.Name : ""

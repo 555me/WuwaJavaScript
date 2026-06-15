@@ -11,10 +11,10 @@ const puerts_1 = require("puerts"),
     Vector_1 = require("../../../../Core/Utils/Math/Vector"),
     MathUtils_1 = require("../../../../Core/Utils/MathUtils"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
-    CameraController_1 = require("../../../Camera/CameraController"),
     CameraUtility_1 = require("../../../Camera/CameraUtility"),
     GlobalData_1 = require("../../../GlobalData"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     RenderModuleController_1 = require("../../../Render/Manager/RenderModuleController"),
     UiLayer_1 = require("../../../Ui/UiLayer"),
@@ -96,14 +96,14 @@ class UiCameraHandleData {
     }
     GetTargetArmLength() {
         var t, i;
-        return ModelManager_1.ModelManager.CameraModel.GetSavedSeqCameraThings() ? 0 : this.bPo?.IsValid() ? (t = this.GetTargetActor())?.IsValid() && this.XAo.bTargetActorAsCenter ? (t = Vector_1.Vector.Create(t.D_K2_GetActorLocation()), i = Vector_1.Vector.Create(this.bPo.D_K2_GetActorLocation()), Vector_1.Vector.Dist2D(t, i)) : 0 : this.GetUiCameraAnimationConfig().ArmLength
+        return ModelManager_1.ModelManager.CameraModel.MainModel.GetSavedSeqCameraThings() ? 0 : this.bPo?.IsValid() ? (t = this.GetTargetActor())?.IsValid() && this.XAo.bTargetActorAsCenter ? (t = Vector_1.Vector.Create(t.D_K2_GetActorLocation()), i = Vector_1.Vector.Create(this.bPo.D_K2_GetActorLocation()), Vector_1.Vector.Dist2D(t, i)) : 0 : this.GetUiCameraAnimationConfig().ArmLength
     }
     GetTargetArmOffsetLocation() {
         var t;
-        return ModelManager_1.ModelManager.CameraModel.GetSavedSeqCameraThings() || this.qPo?.IsValid() ? Vector_1.Vector.ZeroVectorDouble : (t = this.GetUiCameraAnimationConfig(), new UE.VectorDouble(t.ArmOffsetLocation))
+        return ModelManager_1.ModelManager.CameraModel.MainModel.GetSavedSeqCameraThings() || this.qPo?.IsValid() ? Vector_1.Vector.ZeroVectorDouble : (t = this.GetUiCameraAnimationConfig(), new UE.VectorDouble(t.ArmOffsetLocation))
     }
     GetTargetArmOffsetRotation() {
-        if (ModelManager_1.ModelManager.CameraModel.GetSavedSeqCameraThings()) return Rotator_1.Rotator.ZeroRotator;
+        if (ModelManager_1.ModelManager.CameraModel.MainModel.GetSavedSeqCameraThings()) return Rotator_1.Rotator.ZeroRotator;
         if (this.bPo && this.XAo.bTargetActorAsCenter) {
             var t = this.GetTargetActor();
             if (t) return t = this.HPo(t.D_K2_GetActorLocation(), this.bPo.D_K2_GetActorLocation(), this.bPo.K2_GetActorRotation()), UE.KismetMathLibrary.D_FindLookAtRotation(this.bPo.D_K2_GetActorLocation(), t)
@@ -111,10 +111,10 @@ class UiCameraHandleData {
         return this.GetUiCameraAnimationConfig().ArmOffsetRotation
     }
     GetTargetArmCollisionTest() {
-        return !ModelManager_1.ModelManager.CameraModel.GetSavedSeqCameraThings() && !this.bPo?.IsValid() && this.GetUiCameraAnimationConfig().ArmCollisionTest
+        return !ModelManager_1.ModelManager.CameraModel.MainModel.GetSavedSeqCameraThings() && !this.bPo?.IsValid() && this.GetUiCameraAnimationConfig().ArmCollisionTest
     }
     GetTargetFieldOfView() {
-        var t = ModelManager_1.ModelManager.CameraModel.GetSavedSeqCameraThings();
+        var t = ModelManager_1.ModelManager.CameraModel.MainModel.GetSavedSeqCameraThings();
         return t ? t.FieldOfView : this.qPo?.IsValid() ? this.XAo.IsDynamicFov ? this.yDc(this.qPo.FieldOfView, this.qPo.AspectRatio) : this.qPo.FieldOfView : this.GetUiCameraAnimationConfig().CameraFieldOfView
     }
     yDc(t, i) {
@@ -125,15 +125,15 @@ class UiCameraHandleData {
         return MathCommon_1.MathCommon.RadianToDegree(i)
     }
     GetTargetFocalDistance() {
-        var t = ModelManager_1.ModelManager.CameraModel.GetSavedSeqCameraThings();
+        var t = ModelManager_1.ModelManager.CameraModel.MainModel.GetSavedSeqCameraThings();
         return t ? t.FocusSettings.ManualFocusDistance : this.qPo?.IsValid() ? this.qPo.FocusSettings.ManualFocusDistance : this.GetUiCameraAnimationConfig().FocalDistance
     }
     GetTargetAperture() {
-        var t = ModelManager_1.ModelManager.CameraModel.GetSavedSeqCameraThings();
+        var t = ModelManager_1.ModelManager.CameraModel.MainModel.GetSavedSeqCameraThings();
         return t ? t.CurrentAperture : this.qPo?.IsValid() ? this.qPo.CurrentAperture : this.GetUiCameraAnimationConfig().Aperture
     }
     GetTargetFocalRegion() {
-        return ModelManager_1.ModelManager.CameraModel.GetSavedSeqCameraThings() ? 0 : this.qPo?.IsValid() ? this.qPo.CurrentFocalRegion : this.GetUiCameraAnimationConfig().FocalRegion
+        return ModelManager_1.ModelManager.CameraModel.MainModel.GetSavedSeqCameraThings() ? 0 : this.qPo?.IsValid() ? this.qPo.CurrentFocalRegion : this.GetUiCameraAnimationConfig().FocalRegion
     }
     GetDefaultLocation() {
         if (this.ExternalTransform) return this.ExternalTransform.GetLocation();
@@ -155,7 +155,7 @@ class UiCameraHandleData {
         return this.kPo.Set(this.NPo.X, this.NPo.Y, e), this.kPo.ToUeVector()
     }
     GetTargetLocation() {
-        var t = ModelManager_1.ModelManager.CameraModel.GetSavedSeqCameraThings();
+        var t = ModelManager_1.ModelManager.CameraModel.MainModel.GetSavedSeqCameraThings();
         if (t) return t.CameraLocation;
         if (this.ExternalTransform) return this.ExternalTransform.GetLocation();
         var t = this.XAo.LocationType,
@@ -180,7 +180,7 @@ class UiCameraHandleData {
         if (t) {
             if (this.bPo?.IsValid()) return this.bPo.K2_GetActorRotation();
             if (!t.IsTrack) return t.Rotation;
-            var i = CameraController_1.CameraController.CameraLocation;
+            var i = ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraLocation;
             if (t.IsTrackWorldLocation) {
                 var e = t.TrackLocation;
                 const a = UE.KismetMathLibrary.FindLookAtRotation(i.ToUeVectorOld(), e);
@@ -198,7 +198,7 @@ class UiCameraHandleData {
         }
     }
     GetTargetRotation() {
-        var t = ModelManager_1.ModelManager.CameraModel.GetSavedSeqCameraThings();
+        var t = ModelManager_1.ModelManager.CameraModel.MainModel.GetSavedSeqCameraThings();
         if (t) return t.CameraRotation;
         t = this.ExternalTransform;
         if (t) return t.GetRotation().Rotator();
@@ -212,7 +212,7 @@ class UiCameraHandleData {
                 var e = this.GetTargetActor();
                 return e ? (e = e.D_GetTransform(), r = Rotator_1.Rotator.Create(0, i.Yaw, 0), UE.KismetMathLibrary.D_TransformRotation(e, r.ToUeRotator())) : i;
             case 1:
-                var e = CameraController_1.CameraController.FightCamera.GetComponent(5).CameraRotationInGravity.Yaw,
+                var e = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.GetComponent(5).CameraRotationInGravity.Yaw,
                     r = Rotator_1.Rotator.Create(0, e, 0);
                 return CameraUtility_1.CameraUtility.GetRotatorInNormal(r, r), r.ToUeRotator();
             case 3:

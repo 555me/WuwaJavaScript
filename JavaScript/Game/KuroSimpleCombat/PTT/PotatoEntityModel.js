@@ -48,7 +48,7 @@ class PotatoEntityModel extends PotatoEntityBaseModel {
 }(exports.PotatoEntityModel = PotatoEntityModel).NNu = new Pool_1.Pool(ENTITY_POOL_SIZE, () => new PotatoEntityModel);
 class PotatoActivityEntityModel extends PotatoEntityModel {
     constructor() {
-        super(...arguments), this.ConfigId = 0, this.DeathType = 0, this.BuffRadius = 0, this.BuffIds = void 0, this.SpawnIds = void 0, this.PolluteRadius = 0, this.IncId = 0
+        super(...arguments), this.ConfigId = 0, this.DeathType = 0, this.BuffRadius = 0, this.BuffIds = void 0, this.SpawnIds = void 0, this.PolluteRadius = 0, this.IncId = 0, this.SpawnConfigId = 0, this.SpawnConfigGroupIndex = 0
     }
     static InitFromConfigId(t) {
         let i = this.fAd.Get();
@@ -66,14 +66,14 @@ class PotatoActivityEntityModel extends PotatoEntityModel {
     InitFromProto(t, i) {
         super.InitFromProto(t, i);
         t = i.get("hwd").hwd;
-        this.ConfigId = t.v9n, t.ncC ? (this.EntityType = 1, this.DeathType = 0, this.BuffRadius = 0, this.BuffIds = void 0, this.SpawnIds = void 0, this.PolluteRadius = 0) : t.icC ? this.EntityType = 2 : t.ocC ? (this.EntityType = 3, this.IncId = t.ocC.w5n) : t.rcC && (this.EntityType = 4), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 17, "[Potato]InitFromProto", ["creatureId", this.Uid], ["EntityType", this.EntityType])
+        this.ConfigId = t.v9n, t.ncC ? (this.EntityType = 1, this.DeathType = 0, this.BuffRadius = 0, this.BuffIds = void 0, this.SpawnIds = void 0, this.PolluteRadius = 0, this.SpawnConfigId = t.ncC.Hl0 ?? 0, this.SpawnConfigGroupIndex = t.ncC.Iv0 ?? 0) : t.icC ? this.EntityType = 2 : t.ocC ? (this.EntityType = 3, this.IncId = t.ocC.w5n) : t.rcC ? this.EntityType = 4 : t.HvC && (this.EntityType = 5), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 17, "[Potato]InitFromProto", ["creatureId", this.Uid], ["EntityType", this.EntityType])
     }
     Update(t) {
         super.Update(t);
-        this.ConfigId = t.ConfigId, this.DeathType = t.DeathType, this.BuffRadius = t.BuffRadius, this.BuffIds = t.BuffIds, this.SpawnIds = t.SpawnIds, this.PolluteRadius = t.PolluteRadius
+        this.ConfigId = t.ConfigId, this.DeathType = t.DeathType, this.BuffRadius = t.BuffRadius, this.BuffIds = t.BuffIds, this.SpawnIds = t.SpawnIds, this.PolluteRadius = t.PolluteRadius, this.SpawnConfigId = t.SpawnConfigId, this.SpawnConfigGroupIndex = t.SpawnConfigGroupIndex
     }
     Reset() {
-        super.Reset(), this.ConfigId = 0, this.DeathType = 0, this.BuffRadius = 0, this.BuffIds = void 0, this.SpawnIds = void 0, this.PolluteRadius = 0
+        super.Reset(), this.ConfigId = 0, this.DeathType = 0, this.BuffRadius = 0, this.BuffIds = void 0, this.SpawnIds = void 0, this.PolluteRadius = 0, this.SpawnConfigId = 0, this.SpawnConfigGroupIndex = 0
     }
     Release() {
         this.Reset(), PotatoActivityEntityModel.fAd.Put(this)

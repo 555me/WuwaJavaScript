@@ -18,7 +18,7 @@ const Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     ComboTeachingDefine_1 = require("./ComboTeachingDefine");
 class ComboTeachingModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.AIt = 0, this.PIt = 0, this.xIt = !1, this.wIt = !1, this.nV1 = 0, this.bIt = 0, this.qIt = [], this.GIt = [], this.NIt = 0, this.OIt = !1, this.kIt = !1, this.FIt = 0, this.f10 = !1
+        super(...arguments), this.AIt = 0, this.PIt = 0, this.xIt = !1, this.wIt = !1, this.nV1 = 0, this.bIt = 0, this.qIt = [], this.GIt = [], this.NIt = 0, this.OIt = !1, this.kIt = !1, this.FIt = 0, this.cZ0 = !1
     }
     get BeforeJumpTime() {
         return this.FIt
@@ -87,18 +87,18 @@ class ComboTeachingModel extends ModelBase_1.ModelBase {
         return this.nV1
     }
     get InitStart() {
-        var e = this.f10;
-        return this.f10 = !1, e
+        var e = this.cZ0;
+        return this.cZ0 = !1, e
     }
     set InitStart(e) {
-        this.f10 = e
+        this.cZ0 = e
     }
     RefreshComboList(e) {
         this.CurrentNodeIndex = 0;
         const o = ConfigManager_1.ConfigManager.ComboTeachingConfig.GetComboTeachingConfig(e);
         e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), e = EntitySystem_1.EntitySystem.Get(e);
-        const t = e?.GetComponent(220),
-            i = e?.GetComponent(187);
+        const t = e?.GetComponent(221),
+            i = e?.GetComponent(188);
         this.AddTagList.forEach(e => {
             t?.RemoveTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))
         }), this.AddTagList.length = 0, ComboTeachingDefine_1.banKeyMap.forEach((e, t) => {
@@ -124,10 +124,10 @@ class ComboTeachingModel extends ModelBase_1.ModelBase {
         else {
             var e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(),
                 e = EntitySystem_1.EntitySystem.Get(e);
-            const t = e?.GetComponent(220),
+            const t = e?.GetComponent(221),
                 o = (this.AddTagList.forEach(e => {
                     t?.RemoveTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))
-                }), this.AddTagList.length = 0, e?.GetComponent(187));
+                }), this.AddTagList.length = 0, e?.GetComponent(188));
             this.AddBuffList.forEach(e => {
                 o?.GetBuffTotalStackById(e) && 0 < o?.GetBuffTotalStackById(e) && o?.RemoveBuff(e, -1, "ComboTeachingView.OnBeforeDestroy")
             }), this.AddBuffList.length = 0
@@ -181,7 +181,7 @@ class ComboTeachingModel extends ModelBase_1.ModelBase {
             i = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(),
             i = EntitySystem_1.EntitySystem.Get(i);
         if (0 < t.RemoveBuff.length) {
-            var r = i?.GetComponent(187);
+            var r = i?.GetComponent(188);
             for (const n of t.RemoveBuff) r?.GetBuffTotalStackById(n) && 0 < r?.GetBuffTotalStackById(n) && r?.RemoveBuff(n, -1, "ComboTeachingView.OnNodeStart")
         }
         if (0 < t.RemoveBullet.length) {
@@ -210,7 +210,7 @@ class ComboTeachingModel extends ModelBase_1.ModelBase {
             var i = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(),
                 i = PhantomUtil_1.PhantomUtil.GetSummonedEntityByOwnerId(i, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, o);
             if (i) {
-                var r = i.Entity?.GetComponent(187);
+                var r = i.Entity?.GetComponent(188);
                 if (r) {
                     for (const s of t.SummonRemoveBuff) r.RemoveBuff(s, -1, "ComboTeachingView.SummonRemoveBuff");
                     for (const n of t.SummonAddBuff) r.AddBuff(n, {

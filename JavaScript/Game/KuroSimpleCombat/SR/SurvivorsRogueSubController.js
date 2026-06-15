@@ -57,7 +57,7 @@ class SurvivorsRogueSubController extends KscSubControllerBase_1.KscSubControlle
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 17, "SurvivorsRogueSubController OnWorldDone");
         var e, r = ModelManager_1.ModelManager.BulletModel.GetKuroBulletWorld(),
             t = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity,
-            r = (t?.Valid ? (e = t.Entity.GetComponent(3).ActorLocation, r?.EnableFlatGroundByAbovePoint(e), this.gAd = t, this.dZr = t.Entity.GetComponent(223), this.cBe = t.Entity.GetComponent(45)) : KscLog_1.KscLog.Warn("Common", 17, KscEnv_1.KscEnv.KscWorld, "Ksc找不到玩家角色,未设置地面坐标"), this.xem.Init(), this.GetModel().KscPlayerHeadStateData);
+            r = (t?.Valid ? (e = t.Entity.GetComponent(3).ActorLocation, r?.EnableFlatGroundByAbovePoint(e), this.gAd = t, this.dZr = t.Entity.GetComponent(224), this.cBe = t.Entity.GetComponent(45)) : KscLog_1.KscLog.Warn("Common", 17, KscEnv_1.KscEnv.KscWorld, "Ksc找不到玩家角色,未设置地面坐标"), this.xem.Init(), this.GetModel().KscPlayerHeadStateData);
         r && this.xem.OnPlayerHpChange(r)
     }
     OnWorldReset() {

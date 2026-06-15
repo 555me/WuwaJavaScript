@@ -49,17 +49,17 @@ let MonsterBehaviorComponent = class MonsterBehaviorComponent extends EntityComp
         }
     }
     OnStart() {
-        this.Hte = this.Entity.CheckGetComponent(3), this.Xte = this.Entity.CheckGetComponent(220), this.tVr = this.Entity.CheckGetComponent(75), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.Kqr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.AiTaskWanderForResetEnd, this.qtn), this.N1t = this.Xte.ListenForTagAddOrRemove(1996802261, this.Ntn), this.S7a = this.Xte.ListenForTagAddOrRemove(1681491134, this.E7a);
+        this.Hte = this.Entity.CheckGetComponent(3), this.Xte = this.Entity.CheckGetComponent(221), this.tVr = this.Entity.CheckGetComponent(75), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.Kqr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.AiTaskWanderForResetEnd, this.qtn), this.N1t = this.Xte.ListenForTagAddOrRemove(1996802261, this.Ntn), this.S7a = this.Xte.ListenForTagAddOrRemove(1681491134, this.E7a);
         var t = this.Entity?.GetComponent(0),
             t = (this.Llt = 0 === t?.GetBaseInfo()?.Category?.MonsterMatchType, t?.GetMonsterComponent()?.FightConfigId);
         return t && (t = MonsterBattleConfById_1.configMonsterBattleConfById.GetConfig(t)) && t.FixedLocation && (this.K1_ = !0, this.Hte.NeedFixBornLocation = !1), !0
     }
     OnActivate() {
-        var t = !!this.Entity.GetComponent(238);
+        var t = !!this.Entity.GetComponent(239);
         ModelManager_1.ModelManager.GameModeModel.IsMulti || t || this.tVr?.SetEnableMovementSync(!1, "MonsterBehaviorComponent OnActivate"), this.K1_ && (MathUtils_1.MathUtils.CommonTempVector.DeepCopy(this.Hte.CreatureData.GetInitLocation()), this.Hte.Actor.KuroSetMovementMode({
             Mode: 5,
             Context: "怪物固定位置"
-        }), this.Hte.SetActorLocation(MathUtils_1.MathUtils.CommonTempVector.ToUeVector(), "怪物固定位置", !1), this.Entity.GetComponent(126)?.Disable("怪物固定位置"))
+        }), this.Hte.SetActorLocation(MathUtils_1.MathUtils.CommonTempVector.ToUeVector(), "怪物固定位置", !1), this.Entity.GetComponent(127)?.Disable("怪物固定位置"))
     }
     OnEnd() {
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.Kqr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.AiTaskWanderForResetEnd, this.qtn), this.N1t && this.N1t.EndTask(), this.N1t = void 0, this.S7a && (this.S7a.EndTask(), this.S7a = void 0), 0 !== this.y7a && (EffectSystem_1.EffectSystem.StopEffectById(this.y7a, "MonsterBehaviorComponent.OnEnd", !0), this.y7a = 0), !0

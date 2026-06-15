@@ -77,10 +77,10 @@ class AwardPanel extends UiPanelBase_1.UiPanelBase {
             r = (this.GetItem(10).SetUIActive(t), this.GetItem(11).SetUIActive(r), this.GetItem(12).SetUIActive(n), this.GetItem(13).SetUIActive(n), this.GetItem(14).SetUIActive(n), this.GetItem(8).SetUIActive(r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e), this.GetItem(6).SetUIActive(t), this.GetItem(4).SetUIActive(t), t && (n = i.RewardTime - TimeUtil_1.TimeUtil.GetServerTimeStamp(), this.w11(n), n <= 1) && (i.HasUnlock = !0), ConfigManager_1.ConfigManager.ActivityTimePointRewardConfig.GetTimePointRewardById(i.Id));
         if (r) {
             for (let e = 0; e < REWARD_COUNT; e++) this.TWC[e].RefreshState(i);
-            this.GetItem(0).SetUIActive(1 === i.RewardState), this.PXC(i)
+            this.GetItem(0).SetUIActive(1 === i.RewardState), this.LXC(i)
         }
     }
-    PXC(i) {
+    LXC(i) {
         for (let e = 0; e < REWARD_COUNT; e++) this.TWC[e].RefreshState(i)
     }
     w11(e) {

@@ -49,10 +49,10 @@ class TimeOfDayController extends UiControllerBase_1.UiControllerBase {
     }
     static gTo() {
         if (!Global_1.Global.BaseCharacter) return Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeOfDay", 27, "时间找不到角色"), !1;
-        if (ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeOfDay", 27, "时间在副本"), !1;
+        if (ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && !ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeOfDay", 27, "时间在副本"), !1;
         if (ModelManager_1.ModelManager.GameModeModel.IsMulti) return Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeOfDay", 27, "时间在联机"), !1;
         for (const e of ConfigManager_1.ConfigManager.TimeOfDayConfig.GetBanGamePlayTags())
-            if (e && Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity?.GetComponent(220)?.HasTag(e.TagId)) return Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeOfDay", 27, "时间在BanTag"), !1;
+            if (e && Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity?.GetComponent(221)?.HasTag(e.TagId)) return Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeOfDay", 27, "时间在BanTag"), !1;
         return !ModelManager_1.ModelManager.TimeOfDayModel.TimeRunLockState || (Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeOfDay", 26, "时间被锁定"), !1)
     }
     static CTo(e, t = !0) {

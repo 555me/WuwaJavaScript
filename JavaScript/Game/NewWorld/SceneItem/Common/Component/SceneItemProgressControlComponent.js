@@ -118,7 +118,7 @@ let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = cl
         return !0
     }
     OnStart() {
-        if (this.mBe = this.Entity.CheckGetComponent(146), this.Lie = this.Entity.CheckGetComponent(211), this.Hte = this.Entity.CheckGetComponent(217), !this.mBe || !this.Lie || !this.Hte) return !1;
+        if (this.mBe = this.Entity.CheckGetComponent(147), this.Lie = this.Entity.CheckGetComponent(212), this.Hte = this.Entity.CheckGetComponent(218), !this.mBe || !this.Lie || !this.Hte) return !1;
         switch (this.Lo.Control.Type) {
             case "CaptureStrategicPoint":
             case "CaptureStrategicPoint2":
@@ -127,7 +127,7 @@ let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = cl
                 break;
             case "ChargingDevice":
             case "TimedStrikeDevice":
-                this.$br = this.Entity.CheckGetComponent(167), this.$br && this.$br.RegisterComponent(this, this.Lo), EventSystem_1.EventSystem.AddWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData, this.Zln);
+                this.$br = this.Entity.CheckGetComponent(168), this.$br && this.$br.RegisterComponent(this, this.Lo), EventSystem_1.EventSystem.AddWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData, this.Zln);
                 break;
             case "MatchTargetChargingDevice":
                 this.boC()
@@ -455,12 +455,12 @@ let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = cl
     }
     MoC(t, e, i) {
         var s = new MatchTargetChargingOverlapActorInfo,
-            i = (s.EntityHandle = e, s.ArrayIndex = i, e.Entity?.GetComponent(217)),
+            i = (s.EntityHandle = e, s.ArrayIndex = i, e.Entity?.GetComponent(218)),
             r = (s.ActorLocation.DeepCopy(i.ActorLocationProxy), SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionAllActorsInLevel(i.GetSceneInteractionLevelHandleId()));
         if (r)
             for (let t = 0; t < r.Num(); t++) s.AllOverlapActors.push(r.Get(t));
         return s
     }
 };
-SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(142)], SceneItemProgressControlComponent), exports.SceneItemProgressControlComponent = SceneItemProgressControlComponent;
+SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(143)], SceneItemProgressControlComponent), exports.SceneItemProgressControlComponent = SceneItemProgressControlComponent;
 //# sourceMappingURL=SceneItemProgressControlComponent.js.map

@@ -44,9 +44,9 @@ class HomeBtnController extends ControllerBase_1.ControllerBase {
     static crm() {
         ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("HomeBtnTips_Unavailable")
     }
-    static CreateHomeBtnFromUiItem(e, r, a) {
-        var t, o;
-        ModelManager_1.ModelManager.HomeBtnModel.GetShowHomeBtn(r) ? (t = e.GetOwner()?.GetComponentByClass(UE.TsUiHomeHelper_C.StaticClass())) ? (o = this.NFf(r), t.CreateHomeBtn(o)) : Log_1.Log.CheckError() && Log_1.Log.Error("HomeBtn", 87, "父节点没有TsUiHomeHelper", ["displayName", e.GetDisplayName()]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("HomeBtn", 87, "传入的viewName不支持配置Home键或Home键功能被关闭", ["viewName", r], ["tag", a])
+    static CreateHomeBtnFromUiItem(e, r, a, t) {
+        var o, n;
+        ModelManager_1.ModelManager.HomeBtnModel.GetShowHomeBtn(r) ? (o = e.GetOwner()?.GetComponentByClass(UE.TsUiHomeHelper_C.StaticClass())) ? (n = this.NFf(r), o.CreateHomeBtn(n, t)) : Log_1.Log.CheckError() && Log_1.Log.Error("HomeBtn", 87, "父节点没有TsUiHomeHelper", ["displayName", e.GetDisplayName()]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("HomeBtn", 87, "传入的viewName不支持配置Home键或Home键功能被关闭", ["viewName", r], ["tag", a])
     }
     static CreateHomeBtnFromView(e) {
         var r, a;

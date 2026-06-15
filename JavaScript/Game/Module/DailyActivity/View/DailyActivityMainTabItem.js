@@ -8,7 +8,7 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
 class DailyActivityMainTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Esc = 1, this.Lh0 = void 0, this.OnToggleCallBack = void 0, this.kqe = t => {
+        super(...arguments), this.Esc = 1, this.X90 = void 0, this.OnToggleCallBack = void 0, this.kqe = t => {
             1 === t && this.OnToggleCallBack?.(this.Esc)
         }
     }
@@ -26,14 +26,14 @@ class DailyActivityMainTabItem extends GridProxyAbstract_1.GridProxyAbstract {
     Refresh(t, e, i) {
         this.Esc = t.TabType;
         var r = ConfigManager_1.ConfigManager.WeeklyChallengeConfig.GetActivityTabByType(t.TabType);
-        r && this.GetText(2).ShowTextNew(r.Tag), this.EUt(e), this.GetItem(3).SetUIActive(t.IsFinished), this.wh0(t.TabType)
+        r && this.GetText(2).ShowTextNew(r.Tag), this.EUt(e), this.GetItem(3).SetUIActive(t.IsFinished), this.Y90(t.TabType)
     }
-    wh0(t) {
+    Y90(t) {
         t = 1 === t ? "AdventureDailyActivityTabDaily" : "AdventureDailyActivityTabWeekly";
-        this.Lh0 !== t && (this.W8e(), RedDotController_1.RedDotController.BindRedDot(t, this.GetItem(4)), this.Lh0 = t)
+        this.X90 !== t && (this.W8e(), RedDotController_1.RedDotController.BindRedDot(t, this.GetItem(4)), this.X90 = t)
     }
     W8e() {
-        void 0 !== this.Lh0 && (RedDotController_1.RedDotController.UnBindRedDot(this.Lh0), this.Lh0 = void 0)
+        void 0 !== this.X90 && (RedDotController_1.RedDotController.UnBindRedDot(this.X90), this.X90 = void 0)
     }
     OnBeforeDestroy() {
         this.W8e()

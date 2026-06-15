@@ -10,7 +10,7 @@ class TsTaskSneakFail extends TsTaskAbortImmediatelyBase_1.default {
         super.Constructor()
     }
     ReceiveExecuteAI(e, s) {
-        e.AiController ? (ActorUtils_1.ActorUtils.GetEntityByActor(s)?.Entity?.GetComponent(220)?.TagContainer?.UpdateExactTag(3, -1951091619, 0), this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", e.GetClass().GetName()]), this.FinishExecute(!1))
+        e.AiController ? (ActorUtils_1.ActorUtils.GetEntityByActor(s)?.Entity?.GetComponent(221)?.TagContainer?.UpdateExactTag(3, -1951091619, 0), this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", e.GetClass().GetName()]), this.FinishExecute(!1))
     }
 }
 exports.default = TsTaskSneakFail;

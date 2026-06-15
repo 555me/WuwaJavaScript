@@ -24,6 +24,9 @@ class NewTowerSeasonSAward {
     get MotorPreviewId() {
         return this.motorpreviewid()
     }
+    get WeaponPreviewId() {
+        return this.weaponpreviewid()
+    }
     __init(t, r) {
         return this.z7 = t, this.J7 = r, this
     }
@@ -52,6 +55,10 @@ class NewTowerSeasonSAward {
     }
     motorpreviewid() {
         var t = this.J7.__offset(this.z7, 14);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    weaponpreviewid() {
+        var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

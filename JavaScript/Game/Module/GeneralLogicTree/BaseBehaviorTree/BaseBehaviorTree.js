@@ -326,7 +326,8 @@ class BaseBehaviorTree {
         return this.IsInTrackRange() ? this.GetRangeMarkSize(e) : 0
     }
     GetCurrentNodeShortcutShow() {
-        return this.BlackBoard.ContainTag(7) ? 2 : this.BlackBoard.ContainTag(15) ? 3 : this.CheckCanGiveUp() ? 1 : this.GetCurrentNodeCustomTrackBoard()?.TrackPhoneMessageBoard ? 5 : 0
+        var e;
+        return this.BlackBoard.ContainTag(7) ? 2 : this.BlackBoard.ContainTag(15) ? 3 : this.CheckCanGiveUp() ? 1 : (e = this.GetCurrentNodeCustomTrackBoard())?.TrackPhoneMessageBoard ? 5 : e?.TrackQuestBranchBoard ? 6 : e?.SheriffAnomalyProgressBoard ? 7 : 0
     }
     GetGiveUpText() {
         var e = this.GetProcessingCanGiveupFailedNode();
@@ -459,7 +460,7 @@ class DynamicFlowInfo {
     ClearDynamicFlowNpcList() {
         for (const t of this.hQt) {
             var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
-            e && (e = e.Entity.GetComponent(199)) && e.PlayDynamicFlowEnd()
+            e && (e = e.Entity.GetComponent(200)) && e.PlayDynamicFlowEnd()
         }
         this.hQt.splice(0, this.hQt.length)
     }

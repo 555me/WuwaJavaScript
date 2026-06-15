@@ -15,7 +15,7 @@ const UE = require("ue"),
     RacingBetsMatchTableTabItem_1 = require("./Item/RacingBetsMatchTable/RacingBetsMatchTableTabItem");
 class RacingBetsMatchTableView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.uqp = 1, this.HkC = void 0, this.jkC = void 0, this.$kC = void 0, this.B7t = void 0, this.n81 = e => {
+        super(...arguments), this.t4p = 1, this.HkC = void 0, this.jkC = void 0, this.$kC = void 0, this.B7t = void 0, this.n81 = e => {
             this.B7t?.SelectGridProxyByKey(e), this.ShowContent(e)
         }, this.Hwn = () => {
             var e = new RacingBetsMatchTableTabItem_1.RacingBetsMatchTableTabItem;
@@ -60,7 +60,7 @@ class RacingBetsMatchTableView extends UiViewBase_1.UiViewBase {
         return e[0]
     }
     async ShowContent(e) {
-        switch (this.uqp = e) {
+        switch (this.t4p = e) {
             case 1:
                 this.HkC || (this.HkC = new RacingBetsGroupMatchPanel_1.RacingBetsGroupMatchPanel, await this.HkC.CreateThenShowByResourceIdAsync("UiItem_MatchTableStateA", this.GetItem(4)));
                 break;
@@ -70,7 +70,7 @@ class RacingBetsMatchTableView extends UiViewBase_1.UiViewBase {
             case 3:
                 this.$kC || (this.$kC = new RacingBetsFinalMatchPanel_1.RacingBetsFinalMatchPanel, await this.$kC.CreateThenShowByResourceIdAsync("UiItem_MatchTableStateC", this.GetItem(4))), this.$kC?.PlayAnim()
         }
-        this.HkC?.SetActive(1 === this.uqp), this.jkC?.SetActive(2 === this.uqp), this.$kC?.SetActive(3 === this.uqp), this.GetItem(1)?.SetUIActive(3 === this.uqp)
+        this.HkC?.SetActive(1 === this.t4p), this.jkC?.SetActive(2 === this.t4p), this.$kC?.SetActive(3 === this.t4p), this.GetItem(1)?.SetUIActive(3 === this.t4p)
     }
 }
 exports.RacingBetsMatchTableView = RacingBetsMatchTableView;

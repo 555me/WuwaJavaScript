@@ -209,7 +209,7 @@ class OnlineTeamData {
 exports.OnlineTeamData = OnlineTeamData;
 class WorldTeamPlayerFightInfo {
     constructor(t, e, r, i, s, h, n, o) {
-        this.FGi = t, this.VGi = e, this.XGi = o, this.$Gi = r, Info_1.Info.IsPs5Platform() ? (this.$r0 = s, this.bSl = i) : (this.$r0 = h, this.bSl = n)
+        this.FGi = t, this.VGi = e, this.XGi = o, this.$Gi = r, Info_1.Info.IsPs5Platform() ? (this.xA0 = s, this.bSl = i) : (this.xA0 = h, this.bSl = n)
     }
     get PlayerId() {
         return this.VGi
@@ -240,7 +240,7 @@ class WorldTeamPlayerFightInfo {
         return this.bSl
     }
     get ThirdPartyId() {
-        return this.$r0
+        return this.xA0
     }
 }
 exports.WorldTeamPlayerFightInfo = WorldTeamPlayerFightInfo;

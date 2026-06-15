@@ -82,7 +82,7 @@ class FindSunSpiritPerformManager {
                 l = f.GetComponent(1),
                 v = l.ScaledHalfHeight,
                 S = Vector_1.Vector.Create();
-            this.w4f(d, v, S), s ? (v = Transform_1.Transform.Create(l.Owner.D_GetTransform()), _ = f.GetComponent(50)?.Disable("虚影找日灵固定位置") ?? 0, f = f.GetComponent(126)?.Disable("虚影找日灵固定位置") ?? 0, this.M4f.push({
+            this.w4f(d, v, S), s ? (v = Transform_1.Transform.Create(l.Owner.D_GetTransform()), _ = f.GetComponent(50)?.Disable("虚影找日灵固定位置") ?? 0, f = f.GetComponent(127)?.Disable("虚影找日灵固定位置") ?? 0, this.M4f.push({
                 EntityHandle: h,
                 Transform: v,
                 DisableMoveHandle: _,
@@ -229,7 +229,7 @@ class FindSunSpiritPerformManager {
         if (i && this.fMg(), this.v4f?.ClearFloor(), this.v4f = void 0, this.S4f?.Clear(), this.S4f = void 0, !i)
             for (const e of this.M4f) {
                 var t = e.EntityHandle;
-                t.Valid && ((t = t.Entity).GetComponent(50)?.Enable(e.DisableMoveHandle, "虚影找日灵固定位置"), t.GetComponent(126)?.Enable(e.DisableMoveTickHandle, "虚影找日灵固定位置"))
+                t.Valid && ((t = t.Entity).GetComponent(50)?.Enable(e.DisableMoveHandle, "虚影找日灵固定位置"), t.GetComponent(127)?.Enable(e.DisableMoveTickHandle, "虚影找日灵固定位置"))
             }
         for (const r of this.R9f.values()) r.Clear();
         for (const o of this.y4f.values()) o.Clear();

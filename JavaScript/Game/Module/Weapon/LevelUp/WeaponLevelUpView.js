@@ -125,9 +125,9 @@ class WeaponLevelUpView extends UiTabViewBase_1.UiTabViewBase {
         this.dji.Destroy(), this.Cji.Destroy(), this.o_d()
     }
     OnBeforeShow() {
-        this.izp(), this.bOo(), this.P5e(), this.k1o(), this.FOo()
+        this.p_0(), this.bOo(), this.P5e(), this.k1o(), this.FOo()
     }
-    izp() {
+    p_0() {
         if (this.POo && 0 !== this.POo.length) {
             var i = ModelManager_1.ModelManager.WeaponModel,
                 r = ModelManager_1.ModelManager.InventoryModel;

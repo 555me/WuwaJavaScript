@@ -163,7 +163,7 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase {
             t = (this.LoadAssetAsync(u.MainAsset, u.LoadPriority, !1, o, void 0, C), await o.Promise);
         if (_?.Stop(), !t) return Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 4, "[预加载] 预加载主要资源失败", ["CreatureDataId", u.CreatureDataComponent.GetCreatureDataId()]), u.DoCallback(2), l?.Stop(), n.Stop(), 2;
         if (!e?.Valid) return u.DoCallback(4), l?.Stop(), n.Stop(), 4;
-        var c = e.Entity.GetComponent(235),
+        var c = e.Entity.GetComponent(236),
             m = (c && (c.InitPreload(u), await c.InitMorph()), new Array);
         switch (d?.Start(), i.GetEntityConfigType()) {
             case Protocol_1.Aki.Protocol.rLs.F6n:
@@ -249,7 +249,7 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase {
             a = BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip();
         this.LoadAssetAsync(t, 101, !1, o, void 0, a);
         let i = await o.Promise;
-        return i && (this.zUg(e, t, r), o = new GameModePromise_1.GameModePromise, this.LoadAssetAsync(t, 101, !1, o, void 0, a), i = await o.Promise), i = i && await ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.LoadExtraAsset(r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 26, "[预加载][Plot] 剧情预载资源 --- 结束", ["id", e], ["result", i]), i ? 3 : 2
+        return i && (this.zUg(e, t, r), o = new GameModePromise_1.GameModePromise, this.LoadAssetAsync(t, 101, !1, o, void 0, a), i = await o.Promise), i = await ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.LoadExtraAsset(r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 26, "[预加载][Plot] 剧情预载资源 --- 结束", ["id", e], ["result", i]), i ? 3 : 2
     }
     static hI1(e, o, t) {
         var r, a = ModelManager_1.ModelManager.PreloadModelNew;
@@ -271,19 +271,19 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase {
                 });
                 for (const c of u) StringUtils_1.StringUtils.IsEmpty(c) || (s = PlotAudioById_1.configPlotAudioById.GetConfig(c)) && s.GenLipSync && (s = PlotAudioModel_1.PlotAudioModel.GetAudioMouthAnimName(s), a.PlotAssetManager.AddPath(o, s))
             }
-            "LevelC" === i && this.is0(f, n, o)
+            "LevelC" === i && this.hG0(f, n, o)
         } else "PlaySequenceData" === d.Name ? (_ = d.Params.Path) && a.PlotAssetManager.AddPath(o, _) : "PlayMovie" === d.Name && (f = d.Params, (r = ConfigManager_1.ConfigManager.VideoConfig.GetVideoData(f.VideoName)) ? (a.PlotAssetManager.AddPath(o, r.CgFile), t.VideoPath = r.CgFile) : Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 26, "[预加载][Plot] 视频数据不存在", ["视频名称", f.VideoName]))
     }
-    static is0(e, o, t) {
+    static hG0(e, o, t) {
         var r = ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager;
         for (const i of e.TalkItems)
             if (i.ActorMontageArray)
                 for (const n of i.ActorMontageArray) {
-                    var a = this.rs0(n, o);
+                    var a = this.lG0(n, o);
                     a && r.AddPath(t, a)
                 }
     }
-    static rs0(e, o) {
+    static lG0(e, o) {
         if (void 0 !== e.MontageId) {
             o = e.ActorIndex === o, e = e.IsAbpMontage ? ModelManager_1.ModelManager.PlotModel.GetAbpMontageConfig(e.MontageId, o) : ModelManager_1.ModelManager.PlotModel.GetMontageConfig(e.MontageId, o);
             if (e?.ActionMontage) return e.ActionMontage
@@ -303,13 +303,7 @@ class PreloadControllerNew extends ControllerBase_1.ControllerBase {
         return t ? (o.LoadStateMap.set(t.Id, 1), e = await this.nI1(t.Id), o.LoadStateMap.set(t.Id, e), e) : 0
     }
     static async PreloadPlotUi(e, o, t) {
-        var r = e + `,${o},` + t,
-            a = (Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 74, "[预加载][PlotUi] PreloadPlotUi开始", ["PlotId", r]), ModelManager_1.ModelManager.PreloadModelNew.PlotUiAssetManager);
-        try {
-            await a.PreloadPlotUiAsset(e, o, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 74, "[预加载][PlotUi] PreloadPlotUi结束", ["PlotId", r])
-        } catch (e) {
-            throw Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 74, "[预加载][PlotUi] PreloadPlotUi异常", ["PlotId", r], ["error", String(e)]), e
-        }
+        await ModelManager_1.ModelManager.PreloadModelNew.PlotUiAssetManager.PreloadPlotUiAsset(e, o, t)
     }
     static LoadAssetAsync(o, e, t, r, a, i = !1) {
         o.AddPromise(r), this.Apr(o, e, e => {

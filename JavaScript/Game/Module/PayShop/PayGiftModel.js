@@ -11,18 +11,21 @@ class PayGiftModel extends ModelBase_1.ModelBase {
     constructor() {
         super(...arguments), this.Version = "", this.lFi = [], this._Fi = [], this.uFi = new Map, this.cFi = new Map, this.mFi = new Array
     }
-    InitDataByServer(t, e = !1) {
-        if (0 !== t.length) {
+    InitDataByServer(a, s = !1) {
+        if (0 !== a.length) {
             this._Fi = [], this.lFi = [], this.mFi = [], this.uFi.clear(), this.cFi.clear();
-            var r = new Array;
-            for (const i of t) {
-                var a = new PayPackageData_1.PayPackageData;
-                a.Phrase(i), r.push(i.uBs), this.lFi.push(a), this._Fi.push(a.GetPayShopGoods()), this.uFi.set(a.Id, a.GetPayShopGoods()), this.cFi.set(a.Id, a), !this.mFi.includes(a.TabId) && a.ShowInShop() && this.mFi.push(a.TabId)
+            var i = new Array;
+            let t = 0,
+                e = 0,
+                r = 0;
+            for (const h of a) {
+                var o = new PayPackageData_1.PayPackageData;
+                o.Phrase(h), i.push(h.uBs), this.lFi.push(o), this._Fi.push(o.GetPayShopGoods()), this.uFi.set(o.Id, o.GetPayShopGoods()), this.cFi.set(o.Id, o), !this.mFi.includes(o.TabId) && o.ShowInShop() && this.mFi.push(o.TabId), 3 === o.ShopId ? t++ : 7 === o.ShopId ? e++ : r++
             }
-            if (e) {
-                var s = new Set;
-                for (const o of this.mFi) s.add(o);
-                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshGoodsList, s)
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Shop", 95, "[礼包商店区分] PayGiftModel.InitDataByServer bucket dist", ["Total", a.length], ["GiftBag", t], ["NewPlayerShop", e], ["Other", r]), s) {
+                var n = new Set;
+                for (const y of this.mFi) n.add(y);
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshGoodsList, n)
             }
         }
     }
@@ -56,6 +59,11 @@ class PayGiftModel extends ModelBase_1.ModelBase {
     }
     GetPayShopGoodsList() {
         return this._Fi
+    }
+    GetTabIdsByPayShopId(t) {
+        var e, r = new Set;
+        for (const a of this._Fi) a.PayShopId === t && ((e = a.GetGetPayGiftData()) && e.ShowInShop() && e.CanShowInShopTab()) && (7 === t && !a.CheckGoodIfShow() || r.add(a.GetTabId()));
+        return r
     }
     GetDataList() {
         return this.lFi

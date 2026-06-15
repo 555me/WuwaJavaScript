@@ -63,13 +63,13 @@ class NpcFlowLogic extends CharacterFlowLogic_1.CharacterFlowLogic {
     }
     HandleTalkAction(i, t) {
         if (!i) return !1;
-        this.MZi(t?.TalkAkEvent), this.xer = !1, t.Montage && i.GetComponent(199)?.TryPlayMontage(t.Montage.ActionMontage.Path);
+        this.MZi(t?.TalkAkEvent), this.xer = !1, t.Montage && i.GetComponent(200)?.TryPlayMontage(t.Montage.ActionMontage.Path);
         var e = t.PlayVoice ? PlotAudioById_1.configPlotAudioById.GetConfig(t.TidTalk) : void 0;
         if (e) this.Ber(e, t, i);
         else {
             if (t.UniversalTone) {
                 var e = t.UniversalTone.UniversalToneId,
-                    o = t.UniversalTone.TimberId || i.GetComponent(199)?.GetTimberId();
+                    o = t.UniversalTone.TimberId || i.GetComponent(200)?.GetTimberId();
                 if (o && e) {
                     var s = InterjectionByTimberIdAndUniversalToneId_1.configInterjectionByTimberIdAndUniversalToneId.GetConfig(o, e);
                     if (s) return this.ber(s, t, i), !0

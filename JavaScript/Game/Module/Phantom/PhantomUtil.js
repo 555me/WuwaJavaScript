@@ -99,7 +99,7 @@ class PhantomUtil {
         UiManager_1.UiManager.CloseAndOpenView(e, "VisionEquipmentView", t)
     }
     static IsInVisionSkill() {
-        var e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.GetComponent(220);
+        var e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.GetComponent(221);
         return !!e && (e.HasTag(-2100129479) || e.HasTag(-1369542279))
     }
     static BeforeVisionSkillExecute(e, t) {

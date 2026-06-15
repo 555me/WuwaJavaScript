@@ -90,7 +90,7 @@ class ScanTrackedMarks extends UiPanelBase_1.UiPanelBase {
                     s = UE.GameplayStatics.D_ProjectWorldToScreen(i, this.Umt, this.S$e);
                 if (!s) {
                     if (!this.nr1) return this.RootItem.SetUIActive(!1), void this.xmt(!0);
-                    var r = ModelManager_1.ModelManager.CameraModel.CameraTransform,
+                    var r = ModelManager_1.ModelManager.CameraModel.MainModel.CameraTransform,
                         a = r.InverseTransformPositionNoScale(this.Umt),
                         r = (a.X = -a.X, r.TransformPositionNoScale(a));
                     UE.GameplayStatics.D_ProjectWorldToScreen(i, r, this.S$e)

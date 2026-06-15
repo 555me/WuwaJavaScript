@@ -6,10 +6,10 @@ const DynamicMapMark_1 = require("../../../../../Core/Define/Config/DynamicMapMa
     MapMark_1 = require("../../../../../Core/Define/Config/MapMark"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../../Common/Event/EventSystem"),
-    ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
-    MapComponent_1 = require("../../Base/MapComponent");
+    MapComponent_1 = require("../../Base/MapComponent"),
+    MarkItemDataUtil_1 = require("../../Marks/MarkItemDataUtil");
 class MarkCommonGamePlayStateComponent extends MapComponent_1.MapComponent {
     constructor() {
         super(...arguments), this.HasRequestGamePlay = !1, this.OnLevelPlayStateUpdate = () => {
@@ -33,23 +33,13 @@ class MarkCommonGamePlayStateComponent extends MapComponent_1.MapComponent {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelPlayStateDetailUpdate, this.OnLevelPlayStateUpdate), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLevelPlayStateChange, this.EventUpdateLevelPlayState), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelPlayRewardDetailUpdate, this.OnLevelPlayStateUpdate)
     }
     dWl() {
-        var n = this.GetRelativeId(),
-            a = this.GetRelativeDungeonId();
-        if (void 0 !== n && void 0 !== a) {
-            let t = 0;
-            if (ModelManager_1.ModelManager.LevelPlayReportModel.IsCommonLevelPlayHide(a, n)) t = 3;
-            else {
-                let e = ModelManager_1.ModelManager.LevelPlayReportModel.IsCommonLevelPlayComplete(a, n);
-                a = this.ParentEntity.GetComponent(15)?.MapMarkConfig;
-                if (a && 29 === a.ObjectType)
-                    for (const r of a.AssociatedGameplayMarks) {
-                        var i = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(r);
-                        if (void 0 !== i && (e = e || ModelManager_1.ModelManager.LevelPlayReportModel.IsCommonLevelPlayComplete(i.RelativeDungeonId, i.RelativeId))) break
-                    }
-                e && (t = 2)
-            }
-            n = this.ParentEntity.GetComponent(10);
-            n.GamePlayState !== t && (n.GamePlayState = t, a = this.ParentEntity.GetComponent(15)?.Config?.MarkId) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CommonPlayMarkGamePlayStateUpdate, a)
+        var t = this.GetRelativeId(),
+            n = this.GetRelativeDungeonId();
+        if (void 0 !== t && void 0 !== n) {
+            n = ModelManager_1.ModelManager.LevelPlayReportModel.IsCommonLevelPlayHide(n, t);
+            let e = 0;
+            t = this.ParentEntity.GetComponent(15)?.Config?.MarkId, n = (n ? e = 3 : void 0 !== t && MarkItemDataUtil_1.MarkItemDataUtil.IsCommonGamePlayMarkComplete(t) && (e = 2), this.ParentEntity.GetComponent(10));
+            n.GamePlayState !== e && (n.GamePlayState = e, t) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CommonPlayMarkGamePlayStateUpdate, t)
         }
     }
     GetRelativeId() {

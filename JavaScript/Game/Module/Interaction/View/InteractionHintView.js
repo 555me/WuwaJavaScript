@@ -24,10 +24,11 @@ const UE = require("ue"),
     FishTipItem_1 = require("./FishTipItem"),
     InteractionGuide_1 = require("./InteractionGuide"),
     InteractionHint_1 = require("./InteractionHint"),
+    InteractionLongPressHud_1 = require("./InteractionLongPressHud"),
     LONG_PRESS_SHOW_TIME = 100;
 class InteractionHintView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.xqe = void 0, this.Eui = 0, this.Sui = void 0, this.yui = 1, this.Iui = 0, this.Tui = 0, this.Lui = 0, this.Dui = 0, this.Rui = InteractionDefine_1.LERP_TIME, this.C21 = -1, this.Uui = 0, this.Aui = void 0, this.Pui = [], this.xui = 0, this.wui = !1, this.Bui = void 0, this.bui = void 0, this.qui = void 0, this.ai_ = void 0, this.xut = 0, this.Gui = !1, this.Nui = 0, this.Oui = 0, this.kui = 0, this.Fui = !1, this.Vui = 0, this.Hui = void 0, this.jui = !1, this.IsHoverHint = !1, this.Wui = !1, this.YJs = !1, this.XQa = !1, this.ltp = void 0, this.IWp = [], this.TWp = 0, this.Kui = !1, this.nla = !1, this.lqt = () => {
+        super(...arguments), this.xqe = void 0, this.Eui = 0, this.Sui = void 0, this.yui = 1, this.Iui = 0, this.Tui = 0, this.Lui = 0, this.Dui = 0, this.Rui = InteractionDefine_1.LERP_TIME, this.C21 = -1, this.Uui = 0, this.Aui = void 0, this.Pui = [], this.xui = 0, this.wui = !1, this.Bui = void 0, this.bui = void 0, this.qui = void 0, this.ai_ = void 0, this.rE0 = void 0, this.oE0 = void 0, this.xut = 0, this.Gui = !1, this.Nui = 0, this.Oui = 0, this.kui = 0, this.Fui = !1, this.Vui = 0, this.Hui = void 0, this.jui = !1, this.IsHoverHint = !1, this.Wui = !1, this.YJs = !1, this.XQa = !1, this.dtp = void 0, this.Oe0 = [], this.Fe0 = 0, this.Kui = !1, this.nla = !1, this.lqt = () => {
             this.eci(), this.Jla(), this.zla()
         }, this.Mzt = () => {
             this.Lri()
@@ -35,17 +36,17 @@ class InteractionHintView extends UiTickViewBase_1.UiTickViewBase {
             this.CloseMe()
         }, this.Yui = () => {
             var t = new InteractionHint_1.InteractionHint;
-            return t.BindOnHover(this.Jui), t.BindOnUnHover(this.zui), t.BindOnPointDownCallback(this.stp), t.BindOnPointUpCallback(this.atp), t
+            return t.BindOnHover(this.Jui), t.BindOnUnHover(this.zui), t.BindOnPointDownCallback(this._tp), t.BindOnPointUpCallback(this.utp), t
         }, this.Jui = t => {
             this.IsHoverHint = !0;
             t = t.ActorIndex;
             this.Oei(t)
         }, this.zui = t => {
             this.IsHoverHint = !1, this.Hui?.SetSelected(!0)
-        }, this.stp = (t, i) => {
-            this._tp(!0, i)
-        }, this.atp = (t, i) => {
-            this._tp(!1, i)
+        }, this._tp = (t, i) => {
+            this.mtp(!0, i)
+        }, this.utp = (t, i) => {
+            this.mtp(!1, i)
         }, this.fZt = t => {
             t || (this.IsHoverHint = !1)
         }, this.tci = () => {
@@ -122,11 +123,11 @@ class InteractionHintView extends UiTickViewBase_1.UiTickViewBase {
         this.lci(), this.hi_(), this.Oei(0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInteractViewVisibleChanged, !0)
     }
     OnAfterHide() {
-        this.Hui = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInteractViewVisibleChanged, !1), this.utp()
+        this.Hui = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInteractViewVisibleChanged, !1), this.gtp(), this.rE0?.UnbindEntity(), this.nE0()
     }
-    _tp(t, i) {
+    mtp(t, i) {
         var e;
-        this.Gui = !1, this.Zui(), this.ltp && 0 <= i && i < this.ltp.length && (e = this.ltp[i], t ? e.OnPress() : e.OnRelease(), e.IsCompleted()) && (this.InteractPawn(i, !0), e.Reset())
+        this.Gui = !1, this.Zui(), this.dtp && 0 <= i && i < this.dtp.length && (e = this.dtp[i], t ? e.OnPress() : e.OnRelease(), e.IsCompleted()) && (this.InteractPawn(i, !0), e.Reset())
     }
     oci() {
         this.Gui = !0, this.wui = !0, this.kui = this.Pui.length, this.Nui = 0, this.Oui = 0;
@@ -142,11 +143,11 @@ class InteractionHintView extends UiTickViewBase_1.UiTickViewBase {
         this.aci(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 36, "[InteractionView]自动拾取-----结束", ["InteractLength", this.Pui.length]), this.$8a(this.Pui), this.wui = !1
     }
     InteractPawn(t, i = !1) {
-        if (this.RWp(t)) return this.LWp(t);
+        if (this.Ne0(t)) return this.Ve0(t);
         if (this.YJs) return !1;
         var e = this.Pui[t];
         if (!e?.Valid) return !1;
-        e = e.GetComponent(131);
+        e = e.GetComponent(132);
         if (!e?.IsPawnInteractive()) return !1;
         if (this.Hui)
             if (i) {
@@ -162,14 +163,14 @@ class InteractionHintView extends UiTickViewBase_1.UiTickViewBase {
         return !0
     }
     OnBeforeDestroy() {
-        this.Sui && (this.Sui.ClearChildren(), this.Sui = void 0), this.ai_?.Destroy(), this.ai_ = void 0, this.qui?.Destroy(), this.qui = void 0, this.Hui = void 0, this.Aui?.SetAnchorOffsetY(this.Vui), this.Aui = void 0, this.xqe && (this.xqe.ScrollSensitivity = this.Eui), this.Eui = 0, this.xqe = void 0, this.wui = !1, this.Pui.length = 0, this.Fui = !1, this.XQa = !1, this.ltp = void 0, this.IWp = [], this.TWp = 0, this.Zui(), this.gci()
+        this.Sui && (this.Sui.ClearChildren(), this.Sui = void 0), this.ai_?.Destroy(), this.ai_ = void 0, this.qui?.Destroy(), this.qui = void 0, this.rE0?.Destroy(), this.rE0 = void 0, this.nE0(), this.Hui = void 0, this.Aui?.SetAnchorOffsetY(this.Vui), this.Aui = void 0, this.xqe && (this.xqe.ScrollSensitivity = this.Eui), this.Eui = 0, this.xqe = void 0, this.wui = !1, this.Pui.length = 0, this.Fui = !1, this.XQa = !1, this.dtp = void 0, this.Oe0 = [], this.Fe0 = 0, this.Zui(), this.gci()
     }
     gci() {
         this.bui && TimerSystem_1.TimerSystem.Has(this.bui) && (TimerSystem_1.TimerSystem.Remove(this.bui), this.bui = void 0)
     }
     async $8a(t) {
-        var i = this.wWp(),
-            e = this.IWp.length;
+        var i = this.He0(),
+            e = this.Oe0.length;
         if (0 < e && 0 < t.length) {
             var s = [...t];
             for (let t = 0; t < e; t++) s.push(void 0);
@@ -178,11 +179,11 @@ class InteractionHintView extends UiTickViewBase_1.UiTickViewBase {
         if (this.Sui) {
             if (0 < e)
                 for (let t = 0; t < e; t++) {
-                    var n = this.TWp + t,
+                    var n = this.Fe0 + t,
                         h = this.Sui.GetLayoutItemByIndex(n);
-                    h && this.IWp[t] && h.RefreshByExternalInfo(this.IWp[t], n)
+                    h && this.Oe0[t] && h.RefreshByExternalInfo(this.Oe0[t], n)
                 }
-            await this.ctp();
+            await this.ftp();
             var r = MathUtils_1.MathUtils.Clamp(this.hLt, 0, Math.max(i - 1, 0)),
                 t = (this.Oei(r, !1), this.Hui && this.jui && (this.jui = !1, this.$ui()), this.Sui.GetDisplayGridNum()),
                 i = this.yui > this.Iui ? this.Iui : this.yui,
@@ -190,11 +191,11 @@ class InteractionHintView extends UiTickViewBase_1.UiTickViewBase {
             i !== r && (this.Lui = this.Tui + this.Dui * ((r - 1) / 2), this.Rui = 0, this.Wui = !0)
         }
     }
-    async ctp() {
-        this.utp(), this.ltp = [];
+    async ftp() {
+        this.gtp(), this.dtp = [];
         var e = [],
             s = [],
-            t = this.wWp();
+            t = this.He0();
         for (let i = 0; i < t; i++) {
             var n = i < this.Pui.length ? this.Pui[i] : void 0,
                 h = ModelManager_1.ModelManager.InteractionModel.GetOptionInstanceIdByIndex(i);
@@ -219,39 +220,41 @@ class InteractionHintView extends UiTickViewBase_1.UiTickViewBase {
                 }
             }
         }
-        return this.ltp = e, (await Promise.all(s)).every(t => t)
+        this.dtp = e;
+        var [i] = await Promise.all([Promise.all(s), this.sE0()]);
+        return i.every(t => t)
     }
-    utp() {
-        if (this.ltp) {
+    gtp() {
+        if (this.dtp) {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 79, "ResetInteractionProcessors");
-            for (const t of this.ltp) t.Reset()
+            for (const t of this.dtp) t.Reset()
         }
     }
     aci() {
-        this.Pui.length = 0, this.xui = this.pci(this.Pui), this.TWp = this.Pui.length;
+        this.Pui.length = 0, this.xui = this.pci(this.Pui), this.Fe0 = this.Pui.length;
         var t = ModelManager_1.ModelManager.InteractionModel;
-        t.HasExternalInteractInfos() ? this.IWp = [...t.GetExternalInteractInfos()] : this.IWp = []
+        t.HasExternalInteractInfos() ? this.Oe0 = [...t.GetExternalInteractInfos()] : this.Oe0 = []
     }
-    RWp(t) {
-        return t >= this.TWp && t < this.wWp()
+    Ne0(t) {
+        return t >= this.Fe0 && t < this.He0()
     }
-    wWp() {
-        return this.TWp + this.IWp.length
+    He0() {
+        return this.Fe0 + this.Oe0.length
     }
-    bWp(t) {
-        if (this.RWp(t)) return t = t - this.TWp, this.IWp[t]
+    je0(t) {
+        if (this.Ne0(t)) return t = t - this.Fe0, this.Oe0[t]
     }
-    LWp(t) {
-        t = this.bWp(t);
+    Ve0(t) {
+        t = this.je0(t);
         return !!t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 104, "[InteractionView] 触发外部交互", ["Id", t.Id], ["Text", t.Info.Text]), ModelManager_1.ModelManager.InteractionModel.TriggerExternalInteractCallback(t.Id), !0)
     }
     pci(t) {
         return ModelManager_1.ModelManager.InteractionModel.RefreshInteractEntities(t)
     }
     OnTick(t) {
-        if (this.Wui && (this.Rui < InteractionDefine_1.LERP_TIME ? (this.Rui += t, t = this.Aui.GetAnchorOffsetY(), t = MathUtils_1.MathUtils.Lerp(t, this.Lui, Math.min(this.Rui / InteractionDefine_1.LERP_TIME, 1)), this.Aui.SetAnchorOffsetY(t)) : this.Wui = !1), this.qui?.InAsyncLoading() || this.qui?.RefreshTextWidth(), this.ltp)
-            for (let t = 0; t < this.ltp.length; t++) {
-                var i = this.ltp[t];
+        if (this.Wui && (this.Rui < InteractionDefine_1.LERP_TIME ? (this.Rui += t, t = this.Aui.GetAnchorOffsetY(), t = MathUtils_1.MathUtils.Lerp(t, this.Lui, Math.min(this.Rui / InteractionDefine_1.LERP_TIME, 1)), this.Aui.SetAnchorOffsetY(t)) : this.Wui = !1), this.qui?.InAsyncLoading() || this.qui?.RefreshTextWidth(), this.dtp)
+            for (let t = 0; t < this.dtp.length; t++) {
+                var i = this.dtp[t];
                 if (i.IsLongPressType && i.IsCompleted()) {
                     this.InteractPawn(t, !0), i.Reset();
                     break
@@ -263,7 +266,7 @@ class InteractionHintView extends UiTickViewBase_1.UiTickViewBase {
             this.Zui();
             let t = this.ici();
             var i;
-            this.ltp && 0 <= this.hLt && this.hLt < this.ltp.length && ((i = this.ltp[this.hLt]).OnPress(), i.IsLongPressing) && (t = !1, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Interaction", 79, "当前选中项正在长按交互, 不启动自动拾取定时器"), t && (this.Bui = TimerSystem_1.TimerSystem.Delay(this.Oit, this.xut), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Interaction", 79, "开启自动拾取定时器")
+            this.dtp && 0 <= this.hLt && this.hLt < this.dtp.length && ((i = this.dtp[this.hLt]).OnPress(), i.IsLongPressing) && (t = !1, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Interaction", 79, "当前选中项正在长按交互, 不启动自动拾取定时器"), t && (this.Bui = TimerSystem_1.TimerSystem.Delay(this.Oit, this.xut), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Interaction", 79, "开启自动拾取定时器")
         }
     }
     Zui() {
@@ -271,22 +274,43 @@ class InteractionHintView extends UiTickViewBase_1.UiTickViewBase {
     }
     $ui() {
         var t;
-        this.Zui(), this.XQa && (this.XQa = !1, this.Gui || ModelManager_1.ModelManager.InteractionModel.InInteractCd() || this.GetActive() && this.Hui && (this.ltp && 0 <= this.hLt && this.hLt < this.ltp.length && ((t = this.ltp[this.hLt]).OnRelease(), t.IsCompleted()) && (this.InteractPawn(this.hLt, !0), t.Reset()), AudioSystem_1.AudioSystem.PostEvent("play_ui_ia_com_option"), t = Math.max(this.wWp() - 1, 0), this.hLt = Math.min(this.hLt, t)))
+        this.Zui(), this.XQa && (this.XQa = !1, this.Gui || ModelManager_1.ModelManager.InteractionModel.InInteractCd() || this.GetActive() && this.Hui && (this.dtp && 0 <= this.hLt && this.hLt < this.dtp.length && ((t = this.dtp[this.hLt]).OnRelease(), t.IsCompleted()) && (this.InteractPawn(this.hLt, !0), t.Reset()), AudioSystem_1.AudioSystem.PostEvent("play_ui_ia_com_option"), t = Math.max(this.He0() - 1, 0), this.hLt = Math.min(this.hLt, t)))
     }
     SelectHint(t) {
         let i = -1;
-        var e = this.wWp() - 1;
+        var e = this.He0() - 1;
         (i = t ? (i = this.hLt - 1) < 0 ? e : i : (i = this.hLt + 1) > e ? 0 : i) < 0 || (this.Uui = i, this.Oei(this.Uui))
     }
     Oei(i, t = !0) {
         if ((!t || i !== this.hLt) && !Info_1.Info.IsInTouch() && this.Sui) {
             let t = this.Sui.GetLayoutItemByIndex(i);
-            (t = t || this.Sui.GetLayoutItemByIndex(0)) && (this.Hui?.SetSelected(!1), this.ltp && 0 <= this.hLt && this.hLt < this.ltp.length && this.ltp[this.hLt].Reset(), this.ltp && i < this.ltp.length && this.ltp[i]?.IsLongPressType && t.ForceSetLongPressDisable(!0), this.Hui = t, this.hLt = i, this.Uui = -1, this.vci(), this.Sui.SelectGridProxy(i), this.xqe.ScrollTo(t.GetRootItem()))
+            (t = t || this.Sui.GetLayoutItemByIndex(0)) && (this.Hui?.SetSelected(!1), this.dtp && 0 <= this.hLt && this.hLt < this.dtp.length && this.dtp[this.hLt].Reset(), this.dtp && i < this.dtp.length && this.dtp[i]?.IsLongPressType && t.ForceSetLongPressDisable(!0), this.Hui = t, this.hLt = i, this.Uui = -1, this.vci(), this.Sui.SelectGridProxy(i), this.xqe.ScrollTo(t.GetRootItem()))
         }
     }
     vci() {
         var t;
         this.ici() ? (t = ModelManager_1.ModelManager.InteractionModel, this.Hui?.SetLongPressTime(t.AutoLongPressTime)) : this.Hui?.SetLongPressTime(0)
+    }
+    aE0() {
+        var t;
+        return !(!this.dtp || 1 !== this.dtp.length || !(t = this.dtp[0]).IsLongPressType || "TimeBackInteract" !== t.StyleType)
+    }
+    async hE0() {
+        var t, i;
+        return this.rE0 || ((t = this.GetItem(5)) ? (i = new InteractionLongPressHud_1.InteractionLongPressHud, await (this.rE0 = i).CreateThenShowByResourceIdAsync("UiItem_InteractLongPressHud", t, !1), i) : void 0)
+    }
+    async sE0() {
+        var t, i, e;
+        this.aE0() ? this.Pui[0]?.Valid ? (t = await this.hE0()) && (this.aE0() ? (i = this.Pui[0])?.Valid ? (e = this.dtp[0], t.SetContentTid(e.TidContent), t.BindEntity(i), this.lE0(i)) : (t.UnbindEntity(), this.nE0()) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 79, "[InteractionHintView] RefreshLongPressHud 异步加载后场景发生变化, 取消绑定", ["ProcessorCount", this.dtp?.length ?? 0], ["IsLongPressType", this.dtp?.[0]?.IsLongPressType ?? !1]), t.UnbindEntity(), this.nE0())) : (this.rE0?.UnbindEntity(), this.nE0()) : (this.rE0 && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 79, "[InteractionHintView] RefreshLongPressHud 不满足单选项长按场景, 跳过绑定", ["ProcessorCount", this.dtp?.length ?? 0], ["IsLongPressType", this.dtp?.[0]?.IsLongPressType ?? !1]), this.rE0.UnbindEntity()), this.nE0())
+    }
+    lE0(t) {
+        this.oE0 && this.oE0 !== t && this.oE0.Valid && this._E0(this.oE0, !1), this._E0(t, !0), this.oE0 = t
+    }
+    nE0() {
+        this.oE0?.Valid && this._E0(this.oE0, !1), this.oE0 = void 0
+    }
+    _E0(t, i) {
+        t.GetComponent(330)?.SetSuppressLongPressProgress(i)
     }
     lci() {
         var t = ModelManager_1.ModelManager.InteractionModel;

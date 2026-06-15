@@ -16,10 +16,10 @@ const AudioSystem_1 = require("../../../Core/Audio/AudioSystem"),
     ItemDefine_1 = require("./ItemDefine");
 class ItemController extends UiControllerBase_1.UiControllerBase {
     static OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLoadingNetDataDone, this.Q5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddCommonItem, ItemController.KCi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddWeaponItem, ItemController.QCi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddOrnamentItemList, ItemController.Fdp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLoadingNetDataDone, this.Q5e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddCommonItem, ItemController.KCi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddWeaponItem, ItemController.QCi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddOrnamentItemList, ItemController.Wmp)
     }
     static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, this.Q5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddCommonItem, ItemController.KCi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddWeaponItem, ItemController.QCi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddOrnamentItemList, ItemController.Fdp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLoadingNetDataDone, this.Q5e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddCommonItem, ItemController.KCi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddWeaponItem, ItemController.QCi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddOrnamentItemList, ItemController.Wmp)
     }
     static OpenItemTipsByItemId(e, t = !0, i = void 0) {
         var n = new ItemDefine_1.ItemTipsParam;
@@ -54,7 +54,7 @@ class ItemController extends UiControllerBase_1.UiControllerBase {
     var e = e.s5n,
         n = ModelManager_1.ModelManager.ItemModel;
     n.IsGotItem(e) || (i && ItemController.AddNewItemTip(e), n.AddGetItemConfigIdList(e))
-}, ItemController.Fdp = e => {
+}, ItemController.Wmp = e => {
     var t = ModelManager_1.ModelManager.ItemModel;
     for (const n of e) {
         var i = n[0].ItemId;

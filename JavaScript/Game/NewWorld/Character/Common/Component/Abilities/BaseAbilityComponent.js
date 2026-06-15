@@ -42,7 +42,7 @@ let BaseAbilityComponent = BaseAbilityComponent_1 = class BaseAbilityComponent e
         }
     }
     OnStart() {
-        return this.n$t = this.Entity.GetComponent(1), this.Pbr = this.GetAbilitySystemComponent(), this.Pbr.IsValid() ? (this.Pbr.SetComponentTickEnabled(!1), this.RefreshMeshAnim(), this.InitClass(), this.Xte = this.Entity.CheckGetComponent(220), this.vVs = this.CreateGameplayEventTask(this.SVs), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged, this._7_), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 19, "技能组件TsAbilityComponentInternal Add失败，AbilityComponent Start失败"), !1)
+        return this.n$t = this.Entity.GetComponent(1), this.Pbr = this.GetAbilitySystemComponent(), this.Pbr.IsValid() ? (this.Pbr.SetComponentTickEnabled(!1), this.RefreshMeshAnim(), this.InitClass(), this.Xte = this.Entity.CheckGetComponent(221), this.vVs = this.CreateGameplayEventTask(this.SVs), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged, this._7_), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 19, "技能组件TsAbilityComponentInternal Add失败，AbilityComponent Start失败"), !1)
     }
     OnEnd() {
         return this.vVs && this.vVs.EndTask(), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged, this._7_), !0

@@ -47,7 +47,7 @@ let GamePlayWalkingPatternComponent = GamePlayWalkingPatternComponent_1 = class 
         return this.Lo = t, !0
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(217), this.mBe = this.Entity.GetComponent(146), this.HFl = this.Disable("GamePlayWalkingPatternComponent 默认关闭Tick"), this.i3l(), this.r3l(), this.mSe(), this.t3l(this.mBe.StateTagId), this.Lo?.StayAwayFailConfig && (this.GCu = this.Lo.StayAwayFailConfig.SplineDistance, this.FCu = this.Lo.StayAwayFailConfig.StayAwayTime ?? -1), !0
+        return this.Hte = this.Entity.GetComponent(218), this.mBe = this.Entity.GetComponent(147), this.HFl = this.Disable("GamePlayWalkingPatternComponent 默认关闭Tick"), this.i3l(), this.r3l(), this.mSe(), this.t3l(this.mBe.StateTagId), this.Lo?.StayAwayFailConfig && (this.GCu = this.Lo.StayAwayFailConfig.SplineDistance, this.FCu = this.Lo.StayAwayFailConfig.StayAwayTime ?? -1), !0
     }
     i3l() {
         this.Hnr = ActorSystem_1.ActorSystem.Get(TsGameSplineActor_1.default.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble), this.zie = GameSplineUtils_1.GameSplineUtils.InitGameSplineBySplineEntity(this.Lo.SplineEntityId, this.Hnr);
@@ -143,5 +143,5 @@ let GamePlayWalkingPatternComponent = GamePlayWalkingPatternComponent_1 = class 
         }), void 0 === this.HFl && (this.HFl = this.Disable("GamePlayWalkingPatternComponent 请求完成后关闭Tick"))
     }
 };
-GamePlayWalkingPatternComponent = GamePlayWalkingPatternComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(302)], GamePlayWalkingPatternComponent), exports.GamePlayWalkingPatternComponent = GamePlayWalkingPatternComponent;
+GamePlayWalkingPatternComponent = GamePlayWalkingPatternComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(304)], GamePlayWalkingPatternComponent), exports.GamePlayWalkingPatternComponent = GamePlayWalkingPatternComponent;
 //# sourceMappingURL=GamePlayWalkingPatternComponent.js.map

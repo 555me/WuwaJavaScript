@@ -45,9 +45,10 @@ class BabelTowerDeTermSelectView extends UiViewBase_1.UiViewBase {
                         RoleList: t,
                         BuffList: r?.Dt1 ?? [-1, -1],
                         BuffCount: e.OptionalBabelBuffNum,
-                        StarNumber: o
+                        StarNumber: o,
+                        SkillBranchIdList: []
                     };
-                    e.IsDifficult ? UiManager_1.UiManager.OpenView("BabelTowerHardLevelInfoView", r) : UiManager_1.UiManager.OpenView("BabelTowerLevelInfoView", r)
+                    e.IsDifficult ? UiManager_1.UiManager.OpenView("BabelTowerHardLevelInfoViewNew", r) : UiManager_1.UiManager.OpenView("BabelTowerLevelInfoView", r)
                 }
             })
         }, this.Ud_ = () => {
@@ -138,15 +139,15 @@ class BabelTowerDeTermSelectView extends UiViewBase_1.UiViewBase {
         if (0 < r.FixBabelDeTermds?.length) {
             const s = [];
             let e = 1;
-            for (const a of r.FixBabelDeTermds) {
-                var o = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTerm(a);
+            for (const l of r.FixBabelDeTermds) {
+                var o = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTerm(l);
                 for (e = 1; o.Star > e;) s.push(0), e++;
-                for (s.push(a), e++; e <= 3;) s.push(0), e++;
+                for (s.push(l), e++; e <= 3;) s.push(0), e++;
                 var n = {
                     State: 3,
                     SelectIndex: ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectIndex++
                 };
-                ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.set(a, n)
+                ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.set(l, n)
             }
             t = {
                 IsNecessary: !0,
@@ -157,9 +158,9 @@ class BabelTowerDeTermSelectView extends UiViewBase_1.UiViewBase {
             this.tvc.push(t)
         }
         let s = [];
-        for (const l of r.BabelTowerDeTermMutexArray) {
+        for (const a of r.BabelTowerDeTermMutexArray) {
             s = [];
-            for (const h of ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTermMutual(l).MutexDeTermGroup) s.push(...this.gcc(h));
+            for (const h of ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTermMutual(a).MutexDeTermGroup) s.push(...this.gcc(h));
             var e = {
                 IsNecessary: !1,
                 AllDeTerm: s,
@@ -174,12 +175,12 @@ class BabelTowerDeTermSelectView extends UiViewBase_1.UiViewBase {
         var r, t, i = BabelTowerController_1.BabelTowerController.GetBabelTowerData(),
             o = [],
             n = [];
-        for (const l of ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTermByGroupId(e)) n.push(l);
+        for (const a of ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTermByGroupId(e)) n.push(a);
         n.sort((e, r) => e.Line !== r.Line ? e.Line - r.Line : e.Star - r.Star);
         let s = 1,
-            a = 1;
+            l = 1;
         for (const h of n) {
-            for (a !== h.Line && (a = h.Line, s = 1); h.Star > s;) o.push(0), s++;
+            for (l !== h.Line && (l = h.Line, s = 1); h.Star > s;) o.push(0), s++;
             o.push(h.Id), i.GetDeTermIsLock(h.Id) ? (r = {
                 State: 1,
                 SelectIndex: ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectIndex++
@@ -187,7 +188,7 @@ class BabelTowerDeTermSelectView extends UiViewBase_1.UiViewBase {
                 State: 2,
                 SelectIndex: ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectIndex++
             }, ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.set(h.Id, r)) : (t = {
-                State: 0,
+                State: 2,
                 SelectIndex: ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectIndex++
             }, ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.set(h.Id, t)), s++
         }
@@ -198,8 +199,8 @@ class BabelTowerDeTermSelectView extends UiViewBase_1.UiViewBase {
         var e = [];
         const t = ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo;
         let i = 0;
-        for (const [r, a] of t)
-            if (0 !== r && (2 === a.State || 3 === a.State)) {
+        for (const [r, l] of t)
+            if (0 !== r && (2 === l.State || 3 === l.State)) {
                 e.push(r);
                 const n = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTerm(r);
                 i += n.Star

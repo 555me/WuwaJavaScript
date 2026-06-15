@@ -77,7 +77,7 @@ class TrackTextExpressController {
         }, 100)
     }
     RQt(e, t, i) {
-        return 0 === i && t === Protocol_1.Aki.Protocol.BNs._5n && this.Yre.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && (i = ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()?.Id, this.Yre.TreeConfigId !== i) && !(!e.ContainTag(0) || e.ContainTag(2) || (t = GeneralLogicTreeController_1.GeneralLogicTreeController.GetNodeTrackText(this.Yre.TreeIncId, e.NodeId), StringUtils_1.StringUtils.IsEmpty(t)) || (ModelManager_1.ModelManager.GeneralLogicTreeModel.SaveUpdateInfo(this.Yre.TreeIncId, e.NodeId), 0))
+        return 0 === i && t === Protocol_1.Aki.Protocol.BNs._5n && (this.Yre.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest || this.Yre.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall) && (i = ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()?.Id, this.Yre.TreeConfigId !== i) && !(!e.ContainTag(0) || e.ContainTag(2) || (t = GeneralLogicTreeController_1.GeneralLogicTreeController.GetNodeTrackText(this.Yre.TreeIncId, e.NodeId), StringUtils_1.StringUtils.IsEmpty(t)) || (ModelManager_1.ModelManager.GeneralLogicTreeModel.SaveUpdateInfo(this.Yre.TreeIncId, e.NodeId), 0))
     }
     jJ1(e, t) {
         if (e instanceof LogicNodeBase_1.LogicNodeBase) switch (t) {

@@ -32,7 +32,7 @@ let CharacterSkillComponent = CharacterSkillComponent_1 = class CharacterSkillCo
         return !!super.OnInitData() && (this.ActorComp = this.Entity.GetComponent(3), CharacterSkillComponent_1.AZr || (CharacterSkillComponent_1.PZr = CommonParamById_1.configCommonParamById.GetIntConfig("jump_priority"), CharacterSkillComponent_1.xZr = CommonParamById_1.configCommonParamById.GetIntConfig("fly_priority"), CharacterSkillComponent_1.AZr = !0), !0)
     }
     OnInit() {
-        return !!super.OnInit() && (this.Gce = this.Entity.GetComponent(191), this.mBe = this.Entity.CheckGetComponent(188), this.oRe = this.Entity.GetComponent(190), !0)
+        return !!super.OnInit() && (this.Gce = this.Entity.GetComponent(192), this.mBe = this.Entity.CheckGetComponent(189), this.oRe = this.Entity.GetComponent(191), !0)
     }
     OnEnd() {
         return !!super.OnEnd() && (this.DZr = 0, void(this.RZr = 0) !== this.pZr && (TimerSystem_1.TimerSystem.Remove(this.pZr), this.pZr = void 0), !0)

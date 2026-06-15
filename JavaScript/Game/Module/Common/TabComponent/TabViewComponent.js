@@ -9,7 +9,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     UiTabViewStorage_1 = require("../../../Ui/UiTabViewStorage");
 class TabViewComponent {
     constructor(i, t = 0) {
-        this.Hbt = i, this.Cq1 = 0, this.pq1 = void 0, this.y9 = void 0, this.jbt = new Map, this.D9p = void 0, this.Wbt = (i, t) => {
+        this.Hbt = i, this.Cq1 = 0, this.pq1 = void 0, this.y9 = void 0, this.jbt = new Map, this.UXp = void 0, this.Wbt = (i, t) => {
             var e = this.pq1 ?? this.y9;
             t.DynamicTabName === e && (t = this.jbt.get(e)) && i.ViewData.SetAttachedView(t)
         }, this.Cq1 = t, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuideFocusNeedUiTabView, this.Wbt)
@@ -21,7 +21,7 @@ class TabViewComponent {
         for (const i of this.jbt.values()) i.Destroy();
         this.jbt.clear()
     }
-    x9p(i) {
+    AXp(i) {
         i = this.jbt.get(i);
         i && (i.IsCreateOrCreating || i.IsStarting ? Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTabModule", 10, "异步加载中,不执行页签隐藏", ["TabViewName", this.pq1]) : i.HideUiTabView(!0))
     }
@@ -34,8 +34,8 @@ class TabViewComponent {
         this.pq1 = h;
         let r = this.jbt.get(h);
         r ? (r.SetParams(i), r.SetExtraParams(s)) : (o = UiTabViewStorage_1.UiTabViewStorage.GetUiTabViewBase(t), (r = new o.CreateUiTabView).SetTabViewName(t), r.SetParams(i), r.SetExtraParams(s), this.Kbt(e, r), this.jbt.set(h, r), r.CreateByResourceIdAsync(o.ResourceId, this.Hbt).then(() => {
-            this.pq1 === h ? (void 0 !== this.D9p && this.x9p(this.D9p), this.D9p = h, r?.ShowUiTabViewFromToggle()) : r?.HideUiTabView(!0)
-        })), r.IsCreateOrCreating || r.IsStarting || (void 0 !== this.D9p && this.x9p(this.D9p), this.D9p = h, r.ShowUiTabViewFromToggle())
+            this.pq1 === h ? (void 0 !== this.UXp && this.AXp(this.UXp), this.UXp = h, r?.ShowUiTabViewFromToggle()) : r?.HideUiTabView(!0)
+        })), r.IsCreateOrCreating || r.IsStarting || (void 0 !== this.UXp && this.AXp(this.UXp), this.UXp = h, r.ShowUiTabViewFromToggle())
     }
     ToggleCallBack(i, t, e = void 0, s = void 0, o = void 0) {
         const h = this.vq1(t, o);

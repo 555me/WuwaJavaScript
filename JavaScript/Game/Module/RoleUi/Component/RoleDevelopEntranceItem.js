@@ -5,8 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 const UE = require("ue"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
-    UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
-    RoleUtils_1 = require("../RoleUtils");
+    UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 class RoleDevelopEntranceItem extends UiPanelBase_1.UiPanelBase {
     constructor(e) {
         super(), this.d1o = void 0, this.LPd = () => {
@@ -24,10 +23,9 @@ class RoleDevelopEntranceItem extends UiPanelBase_1.UiPanelBase {
         ]
     }
     RefreshView() {
-        var e = ModelManager_1.ModelManager.FunctionModel.IsOpen(10097) ?? !1,
-            r = this.d1o.GetCurSelectRoleId(),
+        var e, r = ModelManager_1.ModelManager.FunctionModel.IsOpen(10097) ?? !1,
             t = "RoleAttributeTabView" === this.d1o.GetCurSelectTabName();
-        e && t && !RoleUtils_1.RoleUtils.IsTrialRole(r) ? (this.RootItem.SetUIActive(!0), e = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId, t = this.GetTexture(1), r = this.GetTexture(2), e ? (r.SetUIActive(!0), t.SetUIActive(!1), this.SetTextureShowUntilLoaded(ModelManager_1.ModelManager.RoleDevelopModel.GetDevelopRoleSmallIconPath(), r)) : (r.SetUIActive(!1), t.SetUIActive(!0))) : this.RootItem.SetUIActive(!1)
+        r && t ? (this.RootItem.SetUIActive(!0), r = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId, t = this.GetTexture(1), e = this.GetTexture(2), r ? (e.SetUIActive(!0), t.SetUIActive(!1), this.SetTextureShowUntilLoaded(ModelManager_1.ModelManager.RoleDevelopModel.GetDevelopRoleSmallIconPath(), e)) : (e.SetUIActive(!1), t.SetUIActive(!0))) : this.RootItem.SetUIActive(!1)
     }
 }
 exports.RoleDevelopEntranceItem = RoleDevelopEntranceItem;

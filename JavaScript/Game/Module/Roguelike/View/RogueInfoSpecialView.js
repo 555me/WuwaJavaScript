@@ -11,7 +11,7 @@ const UE = require("ue"),
     RoguelikeSelectSpecialItem_1 = require("./RoguelikeSelectSpecialItem");
 class RogueInfoSpecialView extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Aho = void 0, this.UiViewSequence = void 0, this.wZp = (e, i) => {
+        super(...arguments), this.Aho = void 0, this.UiViewSequence = void 0, this.wg0 = (e, i) => {
             e = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRoguelikeSpecialConfig(e.ConfigId), i = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRoguelikeSpecialConfig(i.ConfigId), e = e ? ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguelikeMiraclecreationColorConfig(e.ColorType) : void 0, i = i ? ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguelikeMiraclecreationColorConfig(i.ColorType) : void 0, e = e?.Sort ?? 0;
             return (i?.Sort ?? 0) - e
         }, this.Pho = () => new RoguelikeSelectSpecialItem_1.RoguelikeSelectSpecialItem(this.xho), this.xho = (e, i) => {
@@ -30,7 +30,7 @@ class RogueInfoSpecialView extends UiPanelBase_1.UiPanelBase {
         this.Aho = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.Pho)
     }
     Refresh(e) {
-        e = [...e].sort(this.wZp);
+        e = [...e].sort(this.wg0);
         this.Aho.RefreshByData(e)
     }
 }

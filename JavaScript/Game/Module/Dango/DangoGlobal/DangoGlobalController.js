@@ -20,12 +20,12 @@ class DangoGlobalController extends ControllerBase_1.ControllerBase {
     }
     static ApplyDangoMoveCamera(e) {
         var o = ModelManager_1.ModelManager.DangoGlobalModel.Config;
-        5 === ModelManager_1.ModelManager.CameraModel.CameraMode && o && ControllerHolder_1.ControllerHolder.CameraController.FreeCamera.LogicComponent.ApplyCameraBlend(e, void 0, o.MovingCameraArmLength, o.MovingCameraBlendTime, o.MovingCameraCurve, o.MovingCameraFov)
+        5 === ModelManager_1.ModelManager.CameraModel.MainModel.CameraMode && o && ControllerHolder_1.ControllerHolder.CameraController.MainModel.FreeCamera.LogicComponent.ApplyCameraBlend(e, void 0, o.MovingCameraArmLength, o.MovingCameraBlendTime, o.MovingCameraCurve, o.MovingCameraFov)
     }
     static ApplyDangoBeforeMoveCamera(o, r) {
         var a = ModelManager_1.ModelManager.DangoGlobalModel.Config,
-            l = 5 === ModelManager_1.ModelManager.CameraModel.CameraMode,
-            e = ControllerHolder_1.ControllerHolder.CameraController.FreeCamera.DisplayComponent.CameraActor;
+            l = 5 === ModelManager_1.ModelManager.CameraModel.MainModel.CameraMode,
+            e = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FreeCamera.DisplayComponent.CameraActor;
         if (a && l && e?.IsValid()) {
             var l = a.BeforeMoveCameraArmLength,
                 t = Quat_1.Quat.Create(),
@@ -35,7 +35,7 @@ class DangoGlobalController extends ControllerBase_1.ControllerBase {
             if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Chess", 48, "BeforeMoveCameraDistance", ["distance", t]), t < a.BeforeMoveCameraTriggerDistance) r?.();
             else {
                 let e = 0;
-                e = t > a.BeforeMoveCameraFarDistance ? a.BeforeMoveCameraBlendTimeFar : MathUtils_1.MathUtils.RangeClamp(t, a.BeforeMoveCameraCloseDistanceEdgeMin, a.BeforeMoveCameraCloseDistanceEdgeMax, a.BeforeMoveCameraBlendTimeCloseMin, a.BeforeMoveCameraBlendTimeCloseMax), ControllerHolder_1.ControllerHolder.CameraController.FreeCamera.LogicComponent.ApplyCameraBlend(o, void 0, l, e, a.BeforeMoveCameraCurve, a.BeforeMoveCameraFov, r)
+                e = t > a.BeforeMoveCameraFarDistance ? a.BeforeMoveCameraBlendTimeFar : MathUtils_1.MathUtils.RangeClamp(t, a.BeforeMoveCameraCloseDistanceEdgeMin, a.BeforeMoveCameraCloseDistanceEdgeMax, a.BeforeMoveCameraBlendTimeCloseMin, a.BeforeMoveCameraBlendTimeCloseMax), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FreeCamera.LogicComponent.ApplyCameraBlend(o, void 0, l, e, a.BeforeMoveCameraCurve, a.BeforeMoveCameraFov, r)
             }
         } else r?.()
     }

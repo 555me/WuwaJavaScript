@@ -23,11 +23,11 @@ const UE = require("ue"),
     CyberPunkEntranceItem_1 = require("./Item/CyberPunkEntranceItem");
 class CyberPunkSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.LNe = void 0, this.B6p = void 0, this.k6p = void 0, this.q6p = void 0, this.G6p = void 0, this.S6_ = !0, this.PWa = e => {
+        super(...arguments), this.LNe = void 0, this.tKp = void 0, this.iKp = void 0, this.rKp = void 0, this.oKp = void 0, this.S6_ = !0, this.PWa = e => {
             this.ActivityBaseData && this.ActivityBaseData.Id === e && this.M3C()
-        }, this.L7p = () => {
+        }, this.oXp = () => {
             this.M3C()
-        }, this.O6p = () => {
+        }, this.nKp = () => {
             var e = ActivityControllerHolder_1.ActivityControllerHolder.CyberPunkController?.GetCurrentActivityData();
             if (e) {
                 var i = ConfigManager_1.ConfigManager.CyberPunkConfig?.GetEdgeRunnerConfigById(e.Id);
@@ -35,17 +35,17 @@ class CyberPunkSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
                     var t = i.EndQuestId;
                     if (0 < t)
                         if (3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(t)) return void ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Edgerunners_QuestFinish");
-                    e.IsFunctionUnlocked(1) ? (i = 2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(i.QuestId) ? i.QuestId : t, UiManager_1.UiManager.OpenView("QuestView", i)) : (t = ConfigManager_1.ConfigManager.CyberPunkConfig.GetEdgeRunnerUnlockConfigById(1)) && (e.IsFunctionPreUnlocked(1) ? this.T9p(t) : 2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(CyberPunkDefine_1.COLLAB_DIRECT_TRAIN_TASK_ID) || 3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(CyberPunkDefine_1.COLLAB_DIRECT_TRAIN_TASK_ID) ? this.N6p(t.ConditionGroup) : this.w7p())
+                    e.IsFunctionUnlocked(1) ? (i = 2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(i.QuestId) ? i.QuestId : t, UiManager_1.UiManager.OpenView("QuestView", i)) : (t = ConfigManager_1.ConfigManager.CyberPunkConfig.GetEdgeRunnerUnlockConfigById(1)) && (e.IsFunctionPreUnlocked(1) ? this.EXp(t) : 2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(CyberPunkDefine_1.COLLAB_DIRECT_TRAIN_TASK_ID) || 3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(CyberPunkDefine_1.COLLAB_DIRECT_TRAIN_TASK_ID) ? this.aKp(t.ConditionGroup) : this.nXp())
                 }
             }
-        }, this.V6p = () => {
+        }, this.hKp = () => {
             var e, i = ActivityControllerHolder_1.ActivityControllerHolder.CyberPunkController?.GetCurrentActivityData();
-            i && (0 < (e = this.q6p?.GetConfigId() ?? 0) ? ConfigManager_1.ConfigManager.CyberPunkConfig?.GetEdgeRunnerUnlockConfigById(e) : void 0) && (e = ConfigManager_1.ConfigManager.CyberPunkConfig.GetEdgeRunnerUnlockConfigById(5)) && (i.IsFunctionUnlocked(5) ? ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(CyberPunkDefine_1.ADAM_SMASHER_ENTRANCE_ID) : 2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(CyberPunkDefine_1.COLLAB_DIRECT_TRAIN_TASK_ID) || 3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(CyberPunkDefine_1.COLLAB_DIRECT_TRAIN_TASK_ID) ? this.N6p(e.ConditionGroup) : this.w7p())
-        }, this.H6p = () => {
+            i && (0 < (e = this.rKp?.GetConfigId() ?? 0) ? ConfigManager_1.ConfigManager.CyberPunkConfig?.GetEdgeRunnerUnlockConfigById(e) : void 0) && (e = ConfigManager_1.ConfigManager.CyberPunkConfig.GetEdgeRunnerUnlockConfigById(5)) && (i.IsFunctionUnlocked(5) ? ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(CyberPunkDefine_1.ADAM_SMASHER_ENTRANCE_ID) : 2 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(CyberPunkDefine_1.COLLAB_DIRECT_TRAIN_TASK_ID) || 3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(CyberPunkDefine_1.COLLAB_DIRECT_TRAIN_TASK_ID) ? this.aKp(e.ConditionGroup) : this.nXp())
+        }, this.lKp = () => {
             UiManager_1.UiManager.OpenView("CyberPunkTrialRoleView")
-        }, this.j6p = () => {
+        }, this._Kp = () => {
             UiManager_1.UiManager.OpenView("CyberPunkTaskView")
-        }, this.W3p = () => {
+        }, this.THp = () => {
             ControllerHolder_1.ControllerHolder.GachaController.OpenGachaView(CyberPunkDefine_1.TRIAL_ROLE_JUMPPOOL_ID)
         }
     }
@@ -58,26 +58,21 @@ class CyberPunkSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
             [4, UE.UIItem],
             [5, UE.UIItem],
             [6, UE.UIButtonComponent],
-            [7, UE.UIText],
-            [8, UE.SpineSkeletonAnimationComponent]
+            [7, UE.UIText]
         ], this.BtnBindInfo = [
-            [6, this.W3p]
+            [6, this.THp]
         ]
     }
     async OnBeforeStartAsync() {
         var e = ConfigManager_1.ConfigManager.CyberPunkConfig.GetAllEdgeRunnerUnlockConfigList(),
             i = this.GetItem(0);
-        this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, await Promise.all([this.LNe.CreateThenShowByActorAsync(i.GetOwner()), this.$6p(e)])
+        this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA, await Promise.all([this.LNe.CreateThenShowByActorAsync(i.GetOwner()), this.uKp(e)])
     }
     OnRefreshView() {
         this.mGe(), this.M3C(), this.S6_ ? this.S6_ = !1 : this.LevelSequencePlayer?.PlayOrReplaySequenceByName("Start")
     }
     OnStart() {
-        this.Pqe(), this.Ns0()
-    }
-    Ns0() {
-        var e = this.GetSpine(8);
-        e?.IsValid() && e.SetAnimation(0, "idle", !0)
+        this.Pqe()
     }
     Pqe() {
         var e = this.ActivityBaseData.LocalConfig.DescTheme,
@@ -89,50 +84,50 @@ class CyberPunkSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
         this.LNe && (this.LNe.SetActivityBaseData(this.ActivityBaseData), this.LNe.SetTitleByText(this.ActivityBaseData.GetTitle()), [e, i] = this.GetTimeVisibleAndRemainTime(), this.LNe.SetTimeTextVisible(e), e) && this.LNe.SetTimeTextByText(i)
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.PWa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCyberPunkItemUnLock, this.L7p)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.PWa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCyberPunkItemUnLock, this.oXp)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.PWa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCyberPunkItemUnLock, this.L7p)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.PWa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCyberPunkItemUnLock, this.oXp)
     }
-    async $6p(e) {
-        await Promise.all([this.W6p(), this.K6p(), this.Q6p(), this.X6p()])
+    async uKp(e) {
+        await Promise.all([this.cKp(), this.dKp(), this.mKp(), this.gKp()])
     }
-    async W6p() {
-        this.B6p = new CyberPunkEntranceItem_1.CyberPunkEntranceItem, this.B6p.SetOnClick(this.O6p), this.B6p.SetOnLockClick(this.O6p);
+    async cKp() {
+        this.tKp = new CyberPunkEntranceItem_1.CyberPunkEntranceItem, this.tKp.SetOnClick(this.nKp), this.tKp.SetOnLockClick(this.nKp);
         var e = ConfigManager_1.ConfigManager.CyberPunkConfig?.GetEdgeRunnerUnlockConfigById(1);
-        e && this.B6p.SetConfig(e), await this.B6p.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
+        e && this.tKp.SetConfig(e), await this.tKp.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
     }
-    async K6p() {
-        this.k6p = new CyberPunkEntranceItem_1.CyberPunkEntranceItem, this.k6p.SetOnClick(this.H6p), this.k6p.SetOnLockClick(this.H6p);
+    async dKp() {
+        this.iKp = new CyberPunkEntranceItem_1.CyberPunkEntranceItem, this.iKp.SetOnClick(this.lKp), this.iKp.SetOnLockClick(this.lKp);
         var e = ConfigManager_1.ConfigManager.CyberPunkConfig?.GetEdgeRunnerUnlockConfigById(3);
-        e && this.k6p.SetConfig(e), await this.k6p.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.k6p.BindRedDot("RedDotCyberPunkTrialRole")
+        e && this.iKp.SetConfig(e), await this.iKp.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.iKp.BindRedDot("RedDotCyberPunkTrialRole")
     }
-    async Q6p() {
-        this.q6p = new CyberPunkEntranceItem_1.CyberPunkEntranceItem, this.q6p.SetOnClick(this.V6p), this.q6p.SetOnLockClick(this.V6p);
+    async mKp() {
+        this.rKp = new CyberPunkEntranceItem_1.CyberPunkEntranceItem, this.rKp.SetOnClick(this.hKp), this.rKp.SetOnLockClick(this.hKp);
         var e = ConfigManager_1.ConfigManager.CyberPunkConfig?.GetEdgeRunnerUnlockConfigById(5);
-        e && this.q6p.SetConfig(e), await this.q6p.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), this.q6p.BindRedDot("RedDotCyberPunkBoss")
+        e && this.rKp.SetConfig(e), await this.rKp.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), this.rKp.BindRedDot("RedDotCyberPunkBoss")
     }
-    async X6p() {
-        this.G6p = new CyberPunkEntranceItem_1.CyberPunkEntranceItem, this.G6p.SetOnClick(this.j6p), this.G6p.SetOnLockClick(this.j6p);
+    async gKp() {
+        this.oKp = new CyberPunkEntranceItem_1.CyberPunkEntranceItem, this.oKp.SetOnClick(this._Kp), this.oKp.SetOnLockClick(this._Kp);
         var e = ConfigManager_1.ConfigManager.CyberPunkConfig?.GetEdgeRunnerUnlockConfigById(2);
-        e && this.G6p.SetConfig(e), await this.G6p.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()), this.G6p.BindRedDot("RedDotCyberPunkTask"), this.G6p.BindRedDot("RedDotCyberPunkReward")
+        e && this.oKp.SetConfig(e), await this.oKp.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()), this.oKp.BindRedDot("RedDotCyberPunkTask"), this.oKp.BindRedDot("RedDotCyberPunkReward")
     }
     M3C() {
-        this.Y6p(), this.z6p(this.B6p, 1), this.z6p(this.k6p, 2), this.z6p(this.q6p, 3), this.z6p(this.G6p, 4)
+        this.fKp(), this.CKp(this.tKp, 1), this.CKp(this.iKp, 2), this.CKp(this.rKp, 3), this.CKp(this.oKp, 4)
     }
-    Y6p() {
+    fKp() {
         var e, i = ActivityControllerHolder_1.ActivityControllerHolder.CyberPunkController?.GetCurrentActivityData();
-        i && (this.GetItem(1)?.SetUIActive(!i.IsFunctionUnlocked(1)), (e = 0 < (e = this.B6p?.GetConfigId() ?? 0) ? ConfigManager_1.ConfigManager.CyberPunkConfig.GetEdgeRunnerUnlockConfigById(e) : void 0) && (e = ConditionGroupById_1.configConditionGroupById.GetConfig(e.PreConditionGroup))?.HintText && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e.HintText), !(e = ConfigManager_1.ConfigManager.CyberPunkConfig?.GetEdgeRunnerConfigById(i.Id)) || (i = e.EndQuestId, 3 !== ModelManager_1.ModelManager.QuestNewModel.GetQuestState(i))) || this.GetItem(1)?.SetUIActive(!1)
+        i && (this.GetItem(1)?.SetUIActive(!i.IsFunctionUnlocked(1)), (e = 0 < (e = this.tKp?.GetConfigId() ?? 0) ? ConfigManager_1.ConfigManager.CyberPunkConfig.GetEdgeRunnerUnlockConfigById(e) : void 0) && (e = ConditionGroupById_1.configConditionGroupById.GetConfig(e.PreConditionGroup))?.HintText && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e.HintText), !(e = ConfigManager_1.ConfigManager.CyberPunkConfig?.GetEdgeRunnerConfigById(i.Id)) || (i = e.EndQuestId, 3 !== ModelManager_1.ModelManager.QuestNewModel.GetQuestState(i))) || this.GetItem(1)?.SetUIActive(!1)
     }
-    z6p(e, i) {
+    CKp(e, i) {
         var t;
-        !e || (t = e.GetConfigId()) <= 0 || (t = ConfigManager_1.ConfigManager.CyberPunkConfig.GetEdgeRunnerUnlockConfigById(t), t = this.J6p(t, i), i = this.$hp(i), e.Refresh(t, i))
+        !e || (t = e.GetConfigId()) <= 0 || (t = ConfigManager_1.ConfigManager.CyberPunkConfig.GetEdgeRunnerUnlockConfigById(t), t = this.pKp(t, i), i = this.Xlp(i), e.Refresh(t, i))
     }
-    J6p(e, i) {
+    pKp(e, i) {
         var t;
         return !(4 === i || (t = ActivityControllerHolder_1.ActivityControllerHolder.CyberPunkController?.GetCurrentActivityData()) && e && (1 === i && t.IsFunctionPreUnlocked(1) || (e = e.Id, t.IsEntranceUnlockedByProtocol(i, e) && (1 !== i && 3 !== i || !t || t.IsRecommendTaskAccepted()))))
     }
-    $hp(e) {
+    Xlp(e) {
         const i = ActivityControllerHolder_1.ActivityControllerHolder.CyberPunkController?.GetCurrentActivityData();
         if (!i) return "";
         switch (e) {
@@ -164,7 +159,7 @@ class CyberPunkSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
                 return ""
         }
     }
-    N6p(e) {
+    aKp(e) {
         if (!(e <= 0)) {
             var i = [];
             for (const a of ConfigManager_1.ConfigManager.ConditionConfig.GetGroupConditionIds(e)) {
@@ -184,7 +179,7 @@ class CyberPunkSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
             UiManager_1.UiManager.OpenView("CommonConditionView", n)
         }
     }
-    T9p(e) {
+    EXp(e) {
         var i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(501);
         let t = 0;
         e.RecommendTask.forEach(e => {
@@ -195,7 +190,7 @@ class CyberPunkSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
             ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(CyberPunkDefine_1.COLLAB_DIRECT_PRE_TRAIN_ACTIVITY_ID)
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)
     }
-    w7p() {
+    nXp() {
         var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(507);
         e.FunctionMap.set(2, () => {
             ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(CyberPunkDefine_1.COLLAB_DIRECT_TRAIN_ACTIVITY_ID)

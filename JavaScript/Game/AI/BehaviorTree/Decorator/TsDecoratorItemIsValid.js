@@ -23,7 +23,7 @@ class TsDecoratorItemIsValid extends UE.BTDecorator_BlueprintBase {
         if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type", e.GetClass().GetName()]), !1;
         this.InitTsVariables();
         e = r.CharActorComp, r = ControllerHolder_1.ControllerHolder.BlackboardController.GetIntValueByEntity(e.Entity.Id, this.TsItemBlackboardKey), r = EntitySystem_1.EntitySystem.Get(r);
-        return !(!r || r.GetComponent(157)?.IsSearchByOther(e.Entity.Id) || !SceneItemUtility_1.SceneItemUtility.GetBaseItemActor(r) || !r.Active)
+        return !(!r || r.GetComponent(158)?.IsSearchByOther(e.Entity.Id) || !SceneItemUtility_1.SceneItemUtility.GetBaseItemActor(r) || !r.Active)
     }
 }
 exports.default = TsDecoratorItemIsValid;

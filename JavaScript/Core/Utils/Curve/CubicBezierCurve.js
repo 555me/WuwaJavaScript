@@ -7,21 +7,21 @@ const MathUtils_1 = require("../MathUtils"),
     NEWTON_ITERATIONS = 6;
 class CubicBezierCurve extends CurveBase_1.CurveBase {
     constructor(...t) {
-        super(), this.X2p = 0, this.Y2p = 0, this.z2p = 1, this.J2p = 0, this.Z2p = 0, this.eqp = 1;
+        super(), this.O3p = 0, this.F3p = 0, this.N3p = 1, this.V3p = 0, this.H3p = 0, this.j3p = 1;
         var [t, s, i, e] = t;
-        this.z2p = 3 * t, this.Y2p = 3 * (i - t) - this.z2p, this.X2p = 1 - this.z2p - this.Y2p, this.eqp = 3 * s, this.Z2p = 3 * (e - s) - this.eqp, this.J2p = 1 - this.eqp - this.Z2p
+        this.N3p = 3 * t, this.F3p = 3 * (i - t) - this.N3p, this.O3p = 1 - this.N3p - this.F3p, this.j3p = 3 * s, this.H3p = 3 * (e - s) - this.j3p, this.V3p = 1 - this.j3p - this.H3p
     }
     GetCurrentValueInternal(s) {
         if (s <= 0) return 0;
         if (1 <= s) return 1;
         let i = s;
         for (let t = 0; t < NEWTON_ITERATIONS; t++) {
-            var e = ((this.X2p * i + this.Y2p) * i + this.z2p) * i - s;
+            var e = ((this.O3p * i + this.F3p) * i + this.N3p) * i - s;
             if (MathUtils_1.MathUtils.IsNearlyZero(Math.abs(e), MathUtils_1.MathUtils.KindaSmallNumber)) break;
-            var h = (3 * this.X2p * i + 2 * this.Y2p) * i + this.z2p;
+            var h = (3 * this.O3p * i + 2 * this.F3p) * i + this.N3p;
             i -= e / h
         }
-        return ((this.J2p * i + this.Z2p) * i + this.eqp) * i
+        return ((this.V3p * i + this.H3p) * i + this.j3p) * i
     }
 }
 exports.CubicBezierCurve = CubicBezierCurve;

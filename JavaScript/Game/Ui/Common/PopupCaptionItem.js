@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.PopupCaptionItem = void 0;
 const UE = require("ue"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
+    ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     CommonCurrencyItemListComponent_1 = require("../../Module/Common/CommonCurrencyItemListComponent"),
     LguiUtil_1 = require("../../Module/Util/LguiUtil"),
     UiPanelBase_1 = require("../Base/UiPanelBase"),
@@ -138,6 +139,9 @@ class PopupCaptionItem extends UiPanelBase_1.UiPanelBase {
     }
     GetTitleIconRootItem() {
         return this.GetItem(7)
+    }
+    CreateHomeBtn(t, e, i) {
+        ControllerHolder_1.ControllerHolder.HomeBtnController.CreateHomeBtnFromUiItem(this.GetItem(6), t, e, i)
     }
 }
 exports.PopupCaptionItem = PopupCaptionItem;

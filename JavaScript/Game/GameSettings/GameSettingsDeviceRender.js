@@ -434,12 +434,12 @@ class GameSettingsDeviceRender {
         }
     }
     static EnableDLSSG(e) {
-        this.Xn_ = 0 !== e, this.GAd = e, GameSettingsDeviceRender.Q10(this.Xn_), 0 === e ? (UE.StreamlineLibraryReflex.SetReflexMode(0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 47, "SetReflexMode 0")) : (UE.StreamlineLibraryReflex.SetReflexMode(3), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 47, "SetReflexMode 3")), GameSettingsDeviceRender.ApplyUnlimitedFrameRate(this.Xn_)
+        this.Xn_ = 0 !== e, this.GAd = e, GameSettingsDeviceRender.Ptv(this.Xn_), 0 === e ? (UE.StreamlineLibraryReflex.SetReflexMode(0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 47, "SetReflexMode 0")) : (UE.StreamlineLibraryReflex.SetReflexMode(3), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 47, "SetReflexMode 3")), GameSettingsDeviceRender.ApplyUnlimitedFrameRate(this.Xn_)
     }
     static IsEnableDLSSG() {
         return this.Xn_
     }
-    static Q10(e) {
+    static Ptv(e) {
         e = e ? 1 : 0;
         UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streamline.DLSSG.RetainResourcesWhenOff " + e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 47, "SetDLSSGRetainResourcesWhenOff", ["Value", e])
     }

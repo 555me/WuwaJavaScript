@@ -246,7 +246,7 @@ class EditSceneFormationView extends UiViewBase_1.UiViewBase {
     }
     T5t(e) {
         var i, t = (ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(e))?.GetRoleSkinId();
-        t ? (i = ConfigManager_1.ConfigManager.AudioConfig?.GetRoleConfig(t)?.JoinTeamEvent) && (AudioSystem_1.AudioSystem.PostEvent(i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[Game.EditFormationView] PostEvent", ["Event", i], ["skinId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[Game.EditFormationView] 没有皮肤ID", ["roleId", e])
+        t ? (i = ConfigManager_1.ConfigManager.AudioConfig?.GetRoleConfig(t)?.JoinTeamEvent) && (AudioSystem_1.AudioSystem.PostEvent("play_ui_fx_spl_team_role_choose"), AudioSystem_1.AudioSystem.PostEvent(i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[Game.EditFormationView] PostEvent", ["Event", i], ["skinId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[Game.EditFormationView] 没有皮肤ID", ["roleId", e])
     }
     v5t() {
         var e = ModelManager_1.ModelManager.EditFormationModel,

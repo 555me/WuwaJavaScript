@@ -34,7 +34,7 @@ class UiModelEffectPlayContext {
 exports.UiModelEffectPlayContext = UiModelEffectPlayContext;
 let UiModelEffectComponent = class UiModelEffectComponent extends UiModelComponentBase_1.UiModelComponentBase {
     constructor() {
-        super(...arguments), this.NeedSetUiScale = !1, this.led = new Set, this.Ywr = new Map, this.Jwr = void 0, this.rb1 = void 0, this.Onp = new Map, this.Zla = !0, this.e1a = .5, this.t1a = .5, this.OnAnsBegin = t => {
+        super(...arguments), this.NeedSetUiScale = !1, this.led = new Set, this.Ywr = new Map, this.Jwr = void 0, this.rb1 = void 0, this.Vnp = new Map, this.Zla = !0, this.e1a = .5, this.t1a = .5, this.OnAnsBegin = t => {
             this.PlayEffectByAnsContext(t)
         }, this.OnAnsEnd = t => {
             var e = t.EffectContext.AnsSlotName;
@@ -45,13 +45,13 @@ let UiModelEffectComponent = class UiModelEffectComponent extends UiModelCompone
         this.Jwr = this.Owner.CheckGetComponent(6), this.rb1 = this.Owner.CheckGetComponent(0)
     }
     OnTick(t) {
-        if (this.NeedSetUiScale && 0 !== this.Onp.size) {
+        if (this.NeedSetUiScale && 0 !== this.Vnp.size) {
             const o = [];
-            this.Onp.forEach((t, e) => {
+            this.Vnp.forEach((t, e) => {
                 var i;
                 EffectSystem_1.EffectSystem.IsValid(e) ? (i = EffectSystem_1.EffectSystem.GetSureNiagaraComponent(e)) && t && t.IsValid() && (t = t.K2_GetComponentScale().X, i.SetNiagaraVariableFloat("UiScale", t)) : o.push(e)
             });
-            for (const e of o) this.Onp.delete(e)
+            for (const e of o) this.Vnp.delete(e)
         }
     }
     OnStart() {
@@ -74,14 +74,14 @@ let UiModelEffectComponent = class UiModelEffectComponent extends UiModelCompone
     PlayEffectByPath(t, o, s, h, f, r, n, l, a, e, i) {
         e = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble, t, "[RoleAnimStateEffectManager.PlayEffect]", e || new EffectContext_1.EffectContext(void 0, o), 1, t => {
             var e, i = EffectSystem_1.EffectSystem.GetEffectActor(t);
-            i && i.IsValid() && (h && !f ? (i.K2_AttachToComponent(o, s, 0, 0, 0, !1), e = new UE.TransformDouble(n, r, l), i.D_K2_SetActorRelativeTransform(e, !1, void 0, !0)) : (e = o.D_GetSocketTransform(s, 0), i.D_K2_SetActorLocationAndRotation(e.TransformPosition(r), e.TransformRotation(n.Quaternion()).Rotator(), !1, void 0, !0), i.D_SetActorScale3D(l)), i.SetActorHiddenInGame(!this.Zla && !a), this.NeedSetUiScale) && this.Onp.set(t, o)
+            i && i.IsValid() && (h && !f ? (i.K2_AttachToComponent(o, s, 0, 0, 0, !1), e = new UE.TransformDouble(n, r, l), i.D_K2_SetActorRelativeTransform(e, !1, void 0, !0)) : (e = o.D_GetSocketTransform(s, 0), i.D_K2_SetActorLocationAndRotation(e.TransformPosition(r), e.TransformRotation(n.Quaternion()).Rotator(), !1, void 0, !0), i.D_SetActorScale3D(l)), i.SetActorHiddenInGame(!this.Zla && !a), this.NeedSetUiScale) && this.Vnp.set(t, o)
         }, i);
         return EffectSystem_1.EffectSystem.IsValid(e) && (this.led.add(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiModel", 97, "播放特效(ByPath)", ["effectPath", t], ["handle", e]), e
     }
     PlayEffectByContext(o) {
         var t = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, o.Transform, o.EffectPath, "[RoleAnimStateEffectManager.PlayEffect]", new EffectContext_1.EffectContext(void 0, o.AttachTargetComponent), o.EffectType, t => {
             var e, i = EffectSystem_1.EffectSystem.GetEffectActor(t);
-            i && i.IsValid() && (o.Attached && !o.AttachLocationOnly ? (i.K2_AttachToComponent(o.AttachTargetComponent, o.SocketName, o.LocationRule, o.RotationRule, o.ScaleRule, !1), e = new UE.TransformDouble(o.Rotator, o.Location, o.Scale), i.D_K2_SetActorRelativeTransform(e, !1, void 0, !0)) : (e = o.AttachTargetComponent.D_GetSocketTransform(o.SocketName, 0), i.D_K2_SetActorLocationAndRotation(e.TransformPosition(o.Location), e.TransformRotation(o.Rotator.Quaternion()).Rotator(), !1, void 0, !0), i.D_SetActorScale3D(o.Scale)), i.SetActorHiddenInGame(!this.Zla && !o.IsForceShow), this.NeedSetUiScale) && o.AttachTargetComponent && this.Onp.set(t, o.AttachTargetComponent)
+            i && i.IsValid() && (o.Attached && !o.AttachLocationOnly ? (i.K2_AttachToComponent(o.AttachTargetComponent, o.SocketName, o.LocationRule, o.RotationRule, o.ScaleRule, !1), e = new UE.TransformDouble(o.Rotator, o.Location, o.Scale), i.D_K2_SetActorRelativeTransform(e, !1, void 0, !0)) : (e = o.AttachTargetComponent.D_GetSocketTransform(o.SocketName, 0), i.D_K2_SetActorLocationAndRotation(e.TransformPosition(o.Location), e.TransformRotation(o.Rotator.Quaternion()).Rotator(), !1, void 0, !0), i.D_SetActorScale3D(o.Scale)), i.SetActorHiddenInGame(!this.Zla && !o.IsForceShow), this.NeedSetUiScale) && o.AttachTargetComponent && this.Vnp.set(t, o.AttachTargetComponent)
         }, o.Callback);
         return EffectSystem_1.EffectSystem.IsValid(t) && (this.led.add(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiModel", 97, "播放特效(ByContext)", ["effectPath", o.EffectPath], ["handle", t]), t
     }
@@ -100,7 +100,7 @@ let UiModelEffectComponent = class UiModelEffectComponent extends UiModelCompone
     DestroyAllEffect() {
         this.led && 0 !== this.led.size && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "销毁全部特效", ["effectCount", this.led.size], ["handles", [...this.led]]), this.led.forEach(t => {
             EffectSystem_1.EffectSystem.IsValid(t) && (EffectSystem_1.EffectSystem.SetEffectHidden(t, !0), EffectSystem_1.EffectSystem.StopEffectById(t, "[RoleAnimStateEffectManager.RecycleEffect]", !0))
-        }), this.led.clear(), this.Ywr.clear(), this.Onp.clear())
+        }), this.led.clear(), this.Ywr.clear(), this.Vnp.clear())
     }
     SetAllEffectShowState(e) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "设置全部特效显示状态", ["state", e], ["effectCount", this.led.size], ["handles", [...this.led]]), this.led.forEach(t => {
@@ -118,7 +118,7 @@ let UiModelEffectComponent = class UiModelEffectComponent extends UiModelCompone
         })
     }
     StopEffect(t, e = !0) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "停止特效", ["handle", t], ["bFastStop", e]), EffectSystem_1.EffectSystem.IsValid(t) && (EffectSystem_1.EffectSystem.StopEffectById(t, "[RoleAnimStateEffectManager.StopEffect]", e), !e) || this.led.delete(t), this.Onp.delete(t)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "停止特效", ["handle", t], ["bFastStop", e]), EffectSystem_1.EffectSystem.IsValid(t) && (EffectSystem_1.EffectSystem.StopEffectById(t, "[RoleAnimStateEffectManager.StopEffect]", e), !e) || this.led.delete(t), this.Vnp.delete(t)
     }
     EBd(t) {
         var e = t.EffectContext.AnsSlotName;

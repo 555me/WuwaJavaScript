@@ -8,6 +8,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     DragonPoolAll_1 = require("../../../Core/Define/ConfigQuery/DragonPoolAll"),
     DragonPoolByCoreId_1 = require("../../../Core/Define/ConfigQuery/DragonPoolByCoreId"),
     DragonPoolById_1 = require("../../../Core/Define/ConfigQuery/DragonPoolById"),
+    MingSuPlotById_1 = require("../../../Core/Define/ConfigQuery/MingSuPlotById"),
     ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class CollectItemConfig extends ConfigBase_1.ConfigBase {
     GetAllDragonPoolConfigList() {
@@ -18,6 +19,9 @@ class CollectItemConfig extends ConfigBase_1.ConfigBase {
     }
     GetDragonPoolConfigByCoreId(o) {
         return DragonPoolByCoreId_1.configDragonPoolByCoreId.GetConfig(o)
+    }
+    GetMingSuPlotConfigById(o) {
+        return MingSuPlotById_1.configMingSuPlotById.GetConfig(o)
     }
     GetDarkCoastDeliveryById(o) {
         var e = DarkCoastDeliveryById_1.configDarkCoastDeliveryById.GetConfig(o);

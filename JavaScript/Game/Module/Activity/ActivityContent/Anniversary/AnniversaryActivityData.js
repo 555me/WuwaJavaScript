@@ -20,14 +20,14 @@ const Log_1 = require("../../../../../Core/Common/Log"),
 exports.PERSONAL_ITEM_CONFIG_ID = 74;
 class AnniversaryActivityData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.p8C = new Map, this.v8C = [], this.y8C = [], this.vQp = new Set
+        super(...arguments), this.p8C = new Map, this.v8C = [], this.y8C = [], this.Do0 = new Set
     }
     PhraseEx(e) {
-        e && e.eqC && (this.v8C = e.eqC?.iqC ?? [], this.y8C = e.eqC?.rqC ?? []), this.S8C(), this.BTp(e.eqC?.OEp ?? []), TimerSystem_1.GameplayTimerSystem.Delay(() => {
+        e && e.eqC && (this.v8C = e.eqC?.iqC ?? [], this.y8C = e.eqC?.rqC ?? []), this.S8C(), this.$Lp(e.eqC?.ZIp ?? []), TimerSystem_1.GameplayTimerSystem.Delay(() => {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)
         }, TimerSystem_1.MIN_TIME)
     }
-    BTp(e) {
+    $Lp(e) {
         if (e && 0 !== e.length)
             for (const i of e) {
                 var r, t = i.s5n,
@@ -57,25 +57,25 @@ class AnniversaryActivityData extends ActivityData_1.ActivityBaseData {
                 }
                 e && this.p8C.set(r, e)
             }
-            this.yQp()
+            this.xo0()
         }
     }
     GetTargetSubActivityData(e) {
         if (this.p8C?.has(e)) return this.p8C.get(e)
     }
-    yQp() {
-        if (this.vQp.clear(), this.p8C)
+    xo0() {
+        if (this.Do0.clear(), this.p8C)
             for (const t of this.p8C.values()) {
                 var e = t.GetActivityId();
-                0 < e && this.vQp.add(e)
+                0 < e && this.Do0.add(e)
             }
         var r = CommonParamById_1.configCommonParamById.GetIntArrayConfig("AnniversaryRedDotRelativeActivityList");
         if (r)
-            for (const i of r) 0 < i && this.vQp.add(i);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[周年红点] 收集关联活动Id", ["ids", Array.from(this.vQp)])
+            for (const i of r) 0 < i && this.Do0.add(i);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[周年红点] 收集关联活动Id", ["ids", Array.from(this.Do0)])
     }
     IsRelativeActivityId(e) {
-        return this.vQp.has(e)
+        return this.Do0.has(e)
     }
     UpdatePersonalRewardIds(e) {
         for (const r of e) this.v8C.includes(r) || this.v8C.push(r)
@@ -163,7 +163,7 @@ class AnniversaryActivityData extends ActivityData_1.ActivityBaseData {
             if (r >= t.Id && !this.y8C.includes(t.Id)) return !0;
         for (const i of ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetPersonProgressCurveAll())
             if (this.TargetPersonalCanReceive(i.Id)) return !0;
-        for (const a of this.vQp)
+        for (const a of this.Do0)
             if (ModelManager_1.ModelManager.ActivityModel.GetActivityById(a)?.RedPointShowState) return !0;
         return !1
     }

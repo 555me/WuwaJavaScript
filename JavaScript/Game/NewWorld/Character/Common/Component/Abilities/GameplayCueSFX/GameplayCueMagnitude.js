@@ -21,7 +21,7 @@ class GameplayCueMagnitude extends GameplayCueBase_1.GameplayCueBase {
         this.one = this.CueConfig.Min, this.rne = this.CueConfig.Max
     }
     OnTick(t) {
-        super.OnTick(t), this.Z$o ? (t = this.iYo(), this.eYo(t, !1), t || (this.Z$o = 0)) : this.ajc ? MathUtils_1.MathUtils.IsNearlyEqual(this.Value, CameraController_1.CameraController.CameraRotator.Pitch) || this.eYo(CameraController_1.CameraController.CameraRotator.Pitch, !1) : this.P3f && this.eYo(Time_1.Time.FlowTime - this.JTf, !1)
+        super.OnTick(t), this.Z$o ? (t = this.iYo(), this.eYo(t, !1), t || (this.Z$o = 0)) : this.ajc ? MathUtils_1.MathUtils.IsNearlyEqual(this.Value, CameraController_1.CameraController.MainModel.CameraRotator.Pitch) || this.eYo(CameraController_1.CameraController.MainModel.CameraRotator.Pitch, !1) : this.P3f && this.eYo(Time_1.Time.FlowTime - this.JTf, !1)
     }
     OnCreate() {
         this.iqi(), this.Y$o = this.oYo()
@@ -37,11 +37,11 @@ class GameplayCueMagnitude extends GameplayCueBase_1.GameplayCueBase {
         return 0 !== this.CueConfig.Magni && !this.IsInstant
     }
     SyncMagnitude(t) {}
-    sbp() {
+    fUp() {
         return !!(this.$te && this.m1t && this.Xte)
     }
     oYo() {
-        if (!this.UseMagnitude() || !this.sbp()) return !1;
+        if (!this.UseMagnitude() || !this.fUp()) return !1;
         let t = 0;
         switch (this.CueConfig.Magni) {
             case 1:
@@ -60,7 +60,7 @@ class GameplayCueMagnitude extends GameplayCueBase_1.GameplayCueBase {
                 this.CueConfig.bListenAttr && (this.Z$o = this.BuffHandleId), t = this.iYo();
                 break;
             case 5:
-                this.ajc = this.CueConfig.bListenAttr, t = CameraController_1.CameraController.CameraRotator.Pitch;
+                this.ajc = this.CueConfig.bListenAttr, t = CameraController_1.CameraController.MainModel.CameraRotator.Pitch;
                 break;
             case 6:
                 this.JTf = Time_1.Time.FlowTime, this.P3f = !0, t = 0;
@@ -111,7 +111,7 @@ class GameplayCueMagnitude extends GameplayCueBase_1.GameplayCueBase {
         return 0 < i ? t / i : 0
     }
     iqi() {
-        this.$te = this.EntityHandle.Entity.GetComponent(185), this.m1t = this.EntityHandle.Entity.GetComponent(225), this.Xte = this.EntityHandle.Entity.GetComponent(220)
+        this.$te = this.EntityHandle.Entity.GetComponent(186), this.m1t = this.EntityHandle.Entity.GetComponent(226), this.Xte = this.EntityHandle.Entity.GetComponent(221)
     }
 }
 exports.GameplayCueMagnitude = GameplayCueMagnitude;

@@ -377,6 +377,34 @@ Object.defineProperty(exports, "__esModule", {
         GmSubType: "System",
         ParseType: "Server",
         Code: ""
+    },
+    StartCombatOperationCapture: {
+        CnName: "开始战斗操作录制",
+        GmType: "Other",
+        GmSubType: "System",
+        ParseType: "Client",
+        Code: "StartCombatOperationCapture"
+    },
+    StopCombatOperationCapture: {
+        CnName: "停止战斗操作录制",
+        GmType: "Other",
+        GmSubType: "System",
+        ParseType: "Client",
+        Code: "StopCombatOperationCapture"
+    },
+    StartCombatOperationReplay: {
+        CnName: "开始战斗录制回放",
+        GmType: "Other",
+        GmSubType: "System",
+        ParseType: "Client",
+        Code: "StartCombatOperationReplay"
+    },
+    StopCombatOperationReplay: {
+        CnName: "停止战斗录制回放",
+        GmType: "Other",
+        GmSubType: "System",
+        ParseType: "Client",
+        Code: "StopCombatOperationReplay"
     }
 };
 //# sourceMappingURL=IGm.js.map

@@ -24,14 +24,21 @@ class MotorcycleDiyFramePanel extends UiPanelBase_1.UiPanelBase {
             [1, UE.UIText],
             [2, UE.UITexture],
             [3, UE.UITexture],
-            [4, UE.UIItem]
+            [4, UE.UIItem],
+            [5, UE.UIItem]
         ], this.BtnBindInfo = [
             [0, this.Yyf]
         ]
     }
+    OnStart() {
+        this.SetEditable(!0)
+    }
     Refresh(e) {
         e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(e);
         this.SetTextureByPath(e.ModelIconPath, this.GetTexture(2)), this.GetItem(4).SetUIActive(ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotHasNewFrame())
+    }
+    SetEditable(e) {
+        this.GetItem(5).SetUIActive(!e)
     }
 }
 exports.MotorcycleDiyFramePanel = MotorcycleDiyFramePanel;

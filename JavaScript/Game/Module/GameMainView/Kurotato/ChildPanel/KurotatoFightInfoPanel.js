@@ -18,7 +18,7 @@ const UE = require("ue"),
 class KurotatoFightInfoPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.UUd = new SurvivorsRogueCollectionItem_1.SurvivorsRogueCollectionItem, this.xUd = void 0, this.Ubd = new SurvivorsRogueCollectionItem_1.SurvivorsRogueCollectionItem, this.Bbd = void 0, this.BUd = void 0, this.Obd = void 0, this.kUd = void 0, this.Gbd = void 0, this.Fbd = void 0, this.Nbd = void 0, this.CKd = void 0, this.jbd = void 0, this.NNd = 0, this.OUd = void 0, this.mNe = 0, this.ztm = 0, this.LastComboLevelIndex = 0, this._fe = !1, this.tHd = !1, this.ROm = 0, this.wOm = !1, this.Qbd = () => {
-            ControllerHolder_1.ControllerHolder.KurotatoController.OpenLeaveInstanceView()
+            ControllerHolder_1.ControllerHolder.KurotatoController.LeaveInstanceDungeon()
         }, this.xNi = () => {
             UiManager_1.UiManager.OpenView("MenuView")
         }, this.ucC = () => {

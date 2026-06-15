@@ -17,6 +17,9 @@ class FightPhotographView extends PhotographView_1.PhotographView {
             ControllerHolder_1.ControllerHolder.PhotographController.IsFightPhotoCanSettle() ? UiManager_1.UiManager.OpenView("FightPhotoResultView") : (ControllerHolder_1.ControllerHolder.PhotographController.CloseFightPhotographMode(), ControllerHolder_1.ControllerHolder.FilterSettingController.SetDefaultFilterSetting())
         }
     }
+    async OnBeforeStartAsync() {
+        ModelManager_1.ModelManager.FightPhotoModel.RefreshTabList(), await super.OnBeforeStartAsync()
+    }
     OnAfterShow() {
         super.OnAfterShow(), ModelManager_1.ModelManager.RenderModuleModel?.EnableForceTickCharRenderShell("FightPhotographView OnAfterShow"), AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "pause"), this.NDc()
     }
@@ -31,15 +34,15 @@ class FightPhotographView extends PhotographView_1.PhotographView {
         super.OnRemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NotifyBtFightPhotoTaskFinish, this.PPd)
     }
     OnBeforeDestroy() {
-        super.OnBeforeDestroy(), ModelManager_1.ModelManager.RenderModuleModel?.DisableForceTickCharRenderShell("FightPhotographView OnBeforeDestroy"), AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "none"), this.VDc()
+        ModelManager_1.ModelManager.RenderModuleModel?.DisableForceTickCharRenderShell("FightPhotographView OnBeforeDestroy"), AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "none"), this.VDc(), ControllerHolder_1.ControllerHolder.PhotographController.SetFightPhotographSetupOption(3, 0, !0), super.OnBeforeDestroy()
     }
     NDc() {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        e?.Valid && e.Entity?.Valid && (e = e.Entity.GetComponent(220)) && !e.HasTag(-561064175) && e.AddTag(-561064175)
+        e?.Valid && e.Entity?.Valid && (e = e.Entity.GetComponent(221)) && !e.HasTag(-561064175) && e.AddTag(-561064175)
     }
     VDc() {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        e?.Valid && e.Entity?.Valid && (e = e.Entity.GetComponent(220)) && e.HasTag(-561064175) && e.RemoveTag(-561064175)
+        e?.Valid && e.Entity?.Valid && (e = e.Entity.GetComponent(221)) && e.HasTag(-561064175) && e.RemoveTag(-561064175)
     }
 }
 exports.FightPhotographView = FightPhotographView;

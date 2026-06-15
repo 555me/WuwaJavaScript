@@ -23,7 +23,7 @@ class PinballLoadingView extends LoadingViewBase_1.LoadingViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.WBp(), await this.FjC()
+        this.jOp(), await this.FjC()
     }
     async FjC() {
         var e = this.GetScrollViewWithScrollbar(2),
@@ -43,7 +43,7 @@ class PinballLoadingView extends LoadingViewBase_1.LoadingViewBase {
     UpdateProgressValue(e) {
         this.SetTextProgressValue(1, e, "%")
     }
-    WBp() {
+    jOp() {
         var e = CommonParamById_1.configCommonParamById.GetStringArrayConfig("PinballLoadingDecorationTex"),
             i = [];
         if (e)

@@ -56,10 +56,10 @@ class RoguelikeController extends UiControllerBase_1.UiControllerBase {
         }), o.Promise
     }
     static OnAddOpenViewCheckFunction() {
-        UiManager_1.UiManager.AddOpenViewCheckFunction("RoguelikeActivityView", RoguelikeController.CheckCanOpen, "RoguelikeController.CheckCanOpen"), UiManager_1.UiManager.AddOpenViewCheckFunction("RoguelikeInstanceView", RoguelikeController.CheckCanOpen, "RoguelikeController.CheckCanOpen"), UiManager_1.UiManager.AddOpenViewCheckFunction("RoguelikeMemoryPlaceView", RoguelikeController.CheckCanOpen, "RoguelikeController.CheckCanOpen"), UiManager_1.UiManager.AddOpenViewCheckFunction("RoguelikeSelectRoleView", RoguelikeController.CheckCanOpen, "RoguelikeController.CheckCanOpen"), UiManager_1.UiManager.AddOpenViewCheckFunction("RoguelikeTokenOverView", RoguelikeController.CheckCanOpen, "RoguelikeController.CheckCanOpen"), UiManager_1.UiManager.AddOpenViewCheckFunction("RoguelikeSkillView", RoguelikeController.CheckCanOpen, "RoguelikeController.CheckCanOpen"), UiManager_1.UiManager.AddOpenViewCheckFunction("RoguelikeExitTips", RoguelikeController.CheckCanOpenExitTips, "RoguelikeController.CheckCanOpenExitTips"), UiManager_1.UiManager.AddOpenViewCheckFunction("RoguelikeEntranceView", RoguelikeController.CheckCanOpen, "RoguelikeController.CheckCanOpen"), UiManager_1.UiManager.AddOpenViewCheckFunction("RoguelikeAchieveView", RoguelikeController.Yi0, "RoguelikeController.CheckCanOpen")
+        UiManager_1.UiManager.AddOpenViewCheckFunction("RoguelikeActivityView", RoguelikeController.CheckCanOpen, "RoguelikeController.CheckCanOpen"), UiManager_1.UiManager.AddOpenViewCheckFunction("RoguelikeInstanceView", RoguelikeController.CheckCanOpen, "RoguelikeController.CheckCanOpen"), UiManager_1.UiManager.AddOpenViewCheckFunction("RoguelikeMemoryPlaceView", RoguelikeController.CheckCanOpen, "RoguelikeController.CheckCanOpen"), UiManager_1.UiManager.AddOpenViewCheckFunction("RoguelikeSelectRoleView", RoguelikeController.CheckCanOpen, "RoguelikeController.CheckCanOpen"), UiManager_1.UiManager.AddOpenViewCheckFunction("RoguelikeTokenOverView", RoguelikeController.CheckCanOpen, "RoguelikeController.CheckCanOpen"), UiManager_1.UiManager.AddOpenViewCheckFunction("RoguelikeSkillView", RoguelikeController.CheckCanOpen, "RoguelikeController.CheckCanOpen"), UiManager_1.UiManager.AddOpenViewCheckFunction("RoguelikeExitTips", RoguelikeController.CheckCanOpenExitTips, "RoguelikeController.CheckCanOpenExitTips"), UiManager_1.UiManager.AddOpenViewCheckFunction("RoguelikeEntranceView", RoguelikeController.CheckCanOpen, "RoguelikeController.CheckCanOpen"), UiManager_1.UiManager.AddOpenViewCheckFunction("RoguelikeAchieveView", RoguelikeController.fT0, "RoguelikeController.CheckCanOpen")
     }
     static OnRemoveOpenViewCheckFunction() {
-        UiManager_1.UiManager.RemoveOpenViewCheckFunction("RoguelikeActivityView", RoguelikeController.CheckCanOpen), UiManager_1.UiManager.RemoveOpenViewCheckFunction("RoguelikeInstanceView", RoguelikeController.CheckCanOpen), UiManager_1.UiManager.RemoveOpenViewCheckFunction("RoguelikeMemoryPlaceView", RoguelikeController.CheckCanOpen), UiManager_1.UiManager.RemoveOpenViewCheckFunction("RoguelikeSelectRoleView", RoguelikeController.CheckCanOpen), UiManager_1.UiManager.RemoveOpenViewCheckFunction("RoguelikeTokenOverView", RoguelikeController.CheckCanOpen), UiManager_1.UiManager.RemoveOpenViewCheckFunction("RogueInfoView", RoguelikeController.CheckCanOpen), UiManager_1.UiManager.RemoveOpenViewCheckFunction("RoguelikeSkillView", RoguelikeController.CheckCanOpen), UiManager_1.UiManager.RemoveOpenViewCheckFunction("RoguelikeEntranceView", RoguelikeController.CheckCanOpen), UiManager_1.UiManager.RemoveOpenViewCheckFunction("RoguelikeAchieveView", RoguelikeController.Yi0)
+        UiManager_1.UiManager.RemoveOpenViewCheckFunction("RoguelikeActivityView", RoguelikeController.CheckCanOpen), UiManager_1.UiManager.RemoveOpenViewCheckFunction("RoguelikeInstanceView", RoguelikeController.CheckCanOpen), UiManager_1.UiManager.RemoveOpenViewCheckFunction("RoguelikeMemoryPlaceView", RoguelikeController.CheckCanOpen), UiManager_1.UiManager.RemoveOpenViewCheckFunction("RoguelikeSelectRoleView", RoguelikeController.CheckCanOpen), UiManager_1.UiManager.RemoveOpenViewCheckFunction("RoguelikeTokenOverView", RoguelikeController.CheckCanOpen), UiManager_1.UiManager.RemoveOpenViewCheckFunction("RogueInfoView", RoguelikeController.CheckCanOpen), UiManager_1.UiManager.RemoveOpenViewCheckFunction("RoguelikeSkillView", RoguelikeController.CheckCanOpen), UiManager_1.UiManager.RemoveOpenViewCheckFunction("RoguelikeEntranceView", RoguelikeController.CheckCanOpen), UiManager_1.UiManager.RemoveOpenViewCheckFunction("RoguelikeAchieveView", RoguelikeController.fT0)
     }
     static async OpenBuffSelectViewByIdAsync(e) {
         var o, r = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeChooseDataById(e);
@@ -137,9 +137,9 @@ class RoguelikeController extends UiControllerBase_1.UiControllerBase {
             UiManager_1.UiManager.OpenView("RoguelikeSkillView", e)
         })
     }
-    static aZp(e, o) {
+    static ag0(e, o) {
         var r, l = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData()?.SeasonData;
-        void 0 !== o?.Xi0 && l && (r = o.Xi0, l.wzp = r), void 0 === o ? ModelManager_1.ModelManager.RoguelikeModel.CheckInRoguelike() && ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon() : o && (r = {
+        void 0 !== o?.gT0 && l && (r = o.gT0, l.K_0 = r), void 0 === o ? ModelManager_1.ModelManager.RoguelikeModel.CheckInRoguelike() && ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon() : o && (r = {
             ButtonTextId: "Rogue_TowerResult_Retry",
             DescriptionTextId: void 0,
             IsTimeDownCloseView: !(l = {
@@ -166,7 +166,7 @@ class RoguelikeController extends UiControllerBase_1.UiControllerBase {
             InstId: e,
             BossTotalCount: o.zT_,
             FinishedBossIdList: o.BVn,
-            CurrentBossId: o.Gzp
+            CurrentBossId: o.ru0
         }, l.RoguelikeBossChallengeData = r, ControllerHolder_1.ControllerHolder.ItemRewardController.OpenExploreRewardViewNew(l))
     }
     static async RoguelikeTalentInfoRequest(e) {
@@ -210,7 +210,7 @@ class RoguelikeController extends UiControllerBase_1.UiControllerBase {
     static RoguelikeResultRequest(e, o) {
         var r;
         this.Sao ? o?.(!1) : ((r = Protocol_1.Aki.Protocol.E_s.create()).r6n = e, Net_1.Net.Call(26843, r, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25662), o?.(!1)) : (e = e.dqs, this.jOp(e) ? o?.(!1) : (this.Sao = ModelManager_1.ModelManager.RoguelikeModel?.CheckInRoguelike(), UiManager_1.UiManager.OpenView("RoguelikeSettleView", e), o?.(!0)))
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25662), o?.(!1)) : (e = e.dqs, this.q5p(e) ? o?.(!1) : (this.Sao = ModelManager_1.ModelManager.RoguelikeModel?.CheckInRoguelike(), UiManager_1.UiManager.OpenView("RoguelikeSettleView", e), o?.(!0)))
         }))
     }
     static async RoguelikeInstExtraInfoRequest(e) {
@@ -244,49 +244,49 @@ class RoguelikeController extends UiControllerBase_1.UiControllerBase {
         })
     }
     static async RoguelikeAchieveSaveRecordRequest(e) {
-        var o = Protocol_1.Aki.Protocol.dzp.create(),
+        var o = Protocol_1.Aki.Protocol.U_0.create(),
             o = (o.T4d = e, await Net_1.Net.CallAsync(22740, o));
         return o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 26193), !1) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoguelikeArchiveSaved, e), !0)
     }
     static RoguelikeAchieveGiveUpRequest(o) {
-        var e = Protocol_1.Aki.Protocol.Rzp.create();
+        var e = Protocol_1.Aki.Protocol.$_0.create();
         Net_1.Net.Call(15197, e, e => {
             e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18735), o?.(!1)) : o?.(!0)
         })
     }
     static async RogueArchiveListRequest(e) {
-        var o = Protocol_1.Aki.Protocol.uzp.create(),
+        var o = Protocol_1.Aki.Protocol.P_0.create(),
             r = (o.UHn = e, await Net_1.Net.CallAsync(25771, o));
         if (!r) return [];
         if (r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 15625), [];
         var l = [];
-        for (let e = 0; e < r.xzp.length; e++) {
-            var t = r.xzp[e],
+        for (let e = 0; e < r.Z_0.length; e++) {
+            var t = r.Z_0[e],
                 n = new RogueArchiveInfoData_1.RogueArchiveInfoData;
             n.Update(t), n.Index = e, l.push(n)
         }
         return l
     }
     static RoguelikeBossChallengeStartRequest(e, o, r) {
-        var l = Protocol_1.Aki.Protocol.gzp.create();
+        var l = Protocol_1.Aki.Protocol.x_0.create();
         l.r6n = e, l.T4d = o, Net_1.Net.Call(26747, l, e => {
             e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16927), r?.(!1)) : r?.(!0)
         })
     }
     static RoguelikeBossChallengeSelectBossRequest(e, o) {
-        var r = Protocol_1.Aki.Protocol.Czp.create();
+        var r = Protocol_1.Aki.Protocol.k_0.create();
         r.s5n = e, Net_1.Net.Call(19037, r, e => {
             e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22909), o?.(!1)) : o?.(!0)
         })
     }
     static RoguelikeBossChallengeResultRequest(o, r) {
-        var e = Protocol_1.Aki.Protocol.Ezp.create();
+        var e = Protocol_1.Aki.Protocol.V_0.create();
         e.r6n = o, Net_1.Net.Call(22422, e, e => {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27307), this.aZp(o, void 0), r?.(!1)) : (this.aZp(o, e.qzp), r?.(!0))
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27307), this.ag0(o, void 0), r?.(!1)) : (this.ag0(o, e.iu0), r?.(!0))
         })
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(21458, RoguelikeController.yao), Net_1.Net.Register(19603, RoguelikeController.Iao), Net_1.Net.Register(26734, RoguelikeController.RoguelikeChooseDataNotify), Net_1.Net.Register(23079, RoguelikeController.Tao), Net_1.Net.Register(25650, RoguelikeController.Lao), Net_1.Net.Register(21909, RoguelikeController.RoguelikeTalentUnlockNotify), Net_1.Net.Register(22378, RoguelikeController.RoguelikeCurrencyNotify), Net_1.Net.Register(26766, RoguelikeController.RoguelikeCurrencyUpdateNotify), Net_1.Net.Register(18024, RoguelikeController.XMa), Net_1.Net.Register(24638, RoguelikeController.RoguelikeGainDataUpdateNotify), Net_1.Net.Register(19400, RoguelikeController.Sra), Net_1.Net.Register(17301, RoguelikeController.Tpl), Net_1.Net.Register(28077, RoguelikeController.hZp), Net_1.Net.Register(23686, RoguelikeController.lZp)
+        Net_1.Net.Register(21458, RoguelikeController.yao), Net_1.Net.Register(19603, RoguelikeController.Iao), Net_1.Net.Register(26734, RoguelikeController.RoguelikeChooseDataNotify), Net_1.Net.Register(23079, RoguelikeController.Tao), Net_1.Net.Register(25650, RoguelikeController.Lao), Net_1.Net.Register(21909, RoguelikeController.RoguelikeTalentUnlockNotify), Net_1.Net.Register(22378, RoguelikeController.RoguelikeCurrencyNotify), Net_1.Net.Register(26766, RoguelikeController.RoguelikeCurrencyUpdateNotify), Net_1.Net.Register(18024, RoguelikeController.XMa), Net_1.Net.Register(24638, RoguelikeController.RoguelikeGainDataUpdateNotify), Net_1.Net.Register(19400, RoguelikeController.Sra), Net_1.Net.Register(17301, RoguelikeController.Tpl), Net_1.Net.Register(28077, RoguelikeController.hg0), Net_1.Net.Register(23686, RoguelikeController.lg0)
     }
     static OnUnRegisterNetEvent() {
         Net_1.Net.UnRegister(21458), Net_1.Net.UnRegister(19603), Net_1.Net.UnRegister(26734), Net_1.Net.UnRegister(23079), Net_1.Net.UnRegister(25650), Net_1.Net.UnRegister(21909), Net_1.Net.UnRegister(22378), Net_1.Net.UnRegister(26766), Net_1.Net.UnRegister(18024), Net_1.Net.UnRegister(19400), Net_1.Net.UnRegister(24638), Net_1.Net.UnRegister(28077), Net_1.Net.UnRegister(23686)
@@ -350,10 +350,10 @@ exports.RoguelikeController = RoguelikeController, (_a = RoguelikeController).Sa
                 })
             })
         }
-    }), ItemRewardController_1.ItemRewardController.OpenExploreRewardView(ItemRewardDefine_1.ROGUE_INST_FIRST_REWARD_CONFIG, !0, e, void 0, void 0, o)) : _a.Sao && (_a.Sao = !1, _a.OpenRoguelikeActivityView()), _a.CurrentFlowId = 0, _a.CurrentFlowListName = "", _a.CurrentStateId = 0
+    }), ItemRewardController_1.ItemRewardController.OpenExploreRewardView(ItemRewardDefine_1.ROGUE_INST_FIRST_REWARD_CONFIG, !0, e, void 0, void 0, o), ModelManager_1.ModelManager.RoguelikeModel?.RecordRoguelikeShopRedDot(!1)) : _a.Sao && (_a.Sao = !1, _a.OpenRoguelikeActivityView()), _a.CurrentFlowId = 0, _a.CurrentFlowListName = "", _a.CurrentStateId = 0
 }, RoguelikeController.CheckCanOpen = () => {
     return ModelManager_1.ModelManager.RoguelikeModel?.CheckRogueIsOpen() ? ModelManager_1.ModelManager.GameModeModel?.IsMulti ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Rogue_Multi_Tip"), !1) : !_a.Sao || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Rogue_Function_Instance_End_Tip"), !1) : (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Rogue_Function_Not_Open_Tip"), !1)
-}, RoguelikeController.Yi0 = () => {
+}, RoguelikeController.fT0 = () => {
     return ModelManager_1.ModelManager.RoguelikeModel?.CheckRogueIsOpen() ? !ModelManager_1.ModelManager.GameModeModel?.IsMulti || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Rogue_Multi_Tip"), !1) : (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Rogue_Function_Not_Open_Tip"), !1)
 }, RoguelikeController.CheckCanOpenExitTips = () => !_a.Sao || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Rogue_Function_Instance_End_Tip"), !1), RoguelikeController.RoguelikeCurrencyNotify = e => {
     ModelManager_1.ModelManager.RoguelikeModel.RoguelikeCurrencyDictMap.clear();
@@ -399,16 +399,16 @@ exports.RoguelikeController = RoguelikeController, (_a = RoguelikeController).Sa
     UiManager_1.UiManager.OpenView("RogueCharacterRoomSelectView", e)
 }, RoguelikeController.Lao = e => {
     const o = e.dqs;
-    _a.jOp(o) || (_a.Sao = !ModelManager_1.ModelManager.RoguelikeModel?.CheckIsGuideDungeon(), o._qs ? TimerSystem_1.GameplayTimerSystem.Delay(() => {
+    _a.q5p(o) || (_a.Sao = !ModelManager_1.ModelManager.RoguelikeModel?.CheckIsGuideDungeon(), o._qs ? TimerSystem_1.GameplayTimerSystem.Delay(() => {
         UiManager_1.UiManager.OpenView("RoguelikeSettleView", o)
     }, 2e3) : UiManager_1.UiManager.OpenView("RoguelikeSettleView", o))
-}, RoguelikeController.jOp = e => 0 === e.r6n && (ModelManager_1.ModelManager.RoguelikeModel.CheckInRoguelike() && ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon(), !0), RoguelikeController.Tao = e => {
+}, RoguelikeController.q5p = e => 0 === e.r6n && (ModelManager_1.ModelManager.RoguelikeModel.CheckInRoguelike() && ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon(), !0), RoguelikeController.Tao = e => {
     ModelManager_1.ModelManager.RoguelikeModel.CurRoomCount = e.iqs, ModelManager_1.ModelManager.RoguelikeModel.TotalRoomCount = e.rqs, ModelManager_1.ModelManager.RoguelikeModel.CurRoomId = e.CL_;
     var o = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguelikeRoomPoolConfig(e.CL_),
         r = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRoguelikeRoomTypeConfigById(e.vqs);
     ModelManager_1.ModelManager.RoguelikeModel.CurRoomTypeId = r?.RoomType, ModelManager_1.ModelManager.RoguelikeModel.CurRoomType = r?.RoomTipsType, StringUtils_1.StringUtils.IsEmpty(o?.RoomsMusicState) ? ModelManager_1.ModelManager.RoguelikeModel.CurRoomMusicState = r?.RoomsMusicState : ModelManager_1.ModelManager.RoguelikeModel.CurRoomMusicState = o?.RoomsMusicState, 0 !== e.pqs ? ModelManager_1.ModelManager.WeatherModel.GetWorldWeatherActor().ChangeWeather(e.pqs, 0) : WeatherController_1.WeatherController.StopWeather(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Roguelike", 37, "[经典肉鸽] 房间信息变更", ["RoomId", e.CL_], ["RoomTypeId", e.vqs], ["RoomType", r?.RoomType], ["Progress", e.iqs + "/" + e.rqs])
 }, RoguelikeController.Iao = e => {
-    e.bzp && (ModelManager_1.ModelManager.RoguelikeModel.RogueModeType = e.Pzp, ModelManager_1.ModelManager.RoguelikeModel.RogueInfo = new RoguelikeInfo_1.RoguelikeInfo(e.bzp), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Roguelike", 37, "[经典肉鸽] 进入玩法", ["Mode", e.Pzp], ["Role", e.bzp.H2s?.v9n])
+    e.Q_0 && (ModelManager_1.ModelManager.RoguelikeModel.RogueModeType = e.X_0, ModelManager_1.ModelManager.RoguelikeModel.RogueInfo = new RoguelikeInfo_1.RoguelikeInfo(e.Q_0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Roguelike", 37, "[经典肉鸽] 进入玩法", ["Mode", e.X_0], ["Role", e.Q_0.H2s?.v9n])
 }, RoguelikeController.yao = n => {
     var e = new AsyncTask_1.AsyncTask("RoguelikeSubLevelChangeTask", async () => {
         ModelManager_1.ModelManager.SubLevelLoadingModel.ScreenEffect = 1;
@@ -426,11 +426,11 @@ exports.RoguelikeController = RoguelikeController, (_a = RoguelikeController).Sa
         return await RoguelikeController.Dao(), await LevelLoadingController_1.LevelLoadingController.WaitCloseLoading(15, "RoguelikeSubLevelNotify", 1), !0
     });
     TaskSystem_1.TaskSystem.AddTask(e), TaskSystem_1.TaskSystem.Run()
-}, RoguelikeController.hZp = e => {
-    UiManager_1.UiManager.GetViewByName("RoguelikeBossChallengeView") && UiManager_1.UiManager.CloseView("RoguelikeBossChallengeView"), UiManager_1.UiManager.OpenView("RoguelikeBossChallengeView", e.Bzp)
-}, RoguelikeController.lZp = e => {
+}, RoguelikeController.hg0 = e => {
+    UiManager_1.UiManager.GetViewByName("RoguelikeBossChallengeView") && UiManager_1.UiManager.CloseView("RoguelikeBossChallengeView"), UiManager_1.UiManager.OpenView("RoguelikeBossChallengeView", e.eu0)
+}, RoguelikeController.lg0 = e => {
     var o = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId;
-    _a.aZp(o, e.qzp)
+    _a.ag0(o, e.iu0)
 }, RoguelikeController.CreateCloseViewCallBack = (t, n) => {
     var e = t.$na?.Wna;
     if (!(void 0 === e || e.length <= 0)) {

@@ -73,7 +73,7 @@ class TsAnimNotifyStatePositionBranchTarget extends UE.KuroAnimNotifyState {
         let a = void 0;
         if (!(a = this.TsIsShareTarget && (r = h.Entity.GetComponent(0), r = ModelManager_1.ModelManager.CreatureModel.GetEntity(r.GetSummonerId())?.Entity, a = r?.GetComponent(44)) || e)) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "No SkillComponent", ["Actor", h.Owner?.GetName()]), !1;
         let o = paramMap.get(h.Entity.Id);
-        return (o = o || (paramPool.length ? paramPool.pop() : new PositionBranchTargetParams)).BaseActorComp = h, o.BaseUnifiedComp = h.Entity.GetComponent(113), o.BaseSkillComp = a, o.NowTime = 0, o.TotalTime = s, o.RefreshTarget(this.TsBlackboardKey, this.TsBlackboardType, this.TsBlackboardSocket) ? paramMap.set(t.GetEntityIdNoBlueprint(), o) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 6, "BranchTarget No Target"), !0
+        return (o = o || (paramPool.length ? paramPool.pop() : new PositionBranchTargetParams)).BaseActorComp = h, o.BaseUnifiedComp = h.Entity.GetComponent(114), o.BaseSkillComp = a, o.NowTime = 0, o.TotalTime = s, o.RefreshTarget(this.TsBlackboardKey, this.TsBlackboardType, this.TsBlackboardSocket) ? paramMap.set(t.GetEntityIdNoBlueprint(), o) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 6, "BranchTarget No Target"), !0
     }
     K2_NotifyTick(t, i, s) {
         return !(s < MathUtils_1.MathUtils.KindaSmallNumber || !((t = t.GetOwner()) instanceof TsBaseCharacter_1.default || t instanceof TsBaseVehicle_1.default) || !(t = paramMap.get(t.GetEntityIdNoBlueprint())) || (t.RefreshTarget(this.TsBlackboardKey, this.TsBlackboardType, this.TsBlackboardSocket) && (this.MoveToTarget(s, t), t.LastLocation.DeepCopy(t.BaseActorComp.ActorLocationProxy)), t.NowTime += s, 0))

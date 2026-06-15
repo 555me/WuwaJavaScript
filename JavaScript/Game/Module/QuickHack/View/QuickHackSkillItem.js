@@ -16,12 +16,12 @@ const UE = require("ue"),
     QuickHackDefine_1 = require("../QuickHackDefine");
 class QuickHackSkillItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.$pt = void 0, this.i6i = void 0, this.vq = !0, this.q$C = ResourceSystem_1.ResourceSystem.InvalidId, this.G$C = ResourceSystem_1.ResourceSystem.InvalidId, this.Lr0 = "", this.t$C = e => {
+        super(...arguments), this.$pt = void 0, this.i6i = void 0, this.vq = !0, this.q$C = ResourceSystem_1.ResourceSystem.InvalidId, this.G$C = ResourceSystem_1.ResourceSystem.InvalidId, this.vL0 = "", this.t$C = e => {
             this.$8d(e.IsSuccess)
         }, this.oFe = e => {
             this.eht(1 === e), 1 === e && this.i6i && QuickHackController_1.QuickHackController.SelectSkill(this.i6i)
         }, this.vjm = () => {
-            StringUtils_1.StringUtils.IsBlank(this.Lr0) || AudioSystem_1.AudioSystem.PostEvent(this.Lr0)
+            StringUtils_1.StringUtils.IsBlank(this.vL0) || AudioSystem_1.AudioSystem.PostEvent(this.vL0)
         }
     }
     OnRegisterComponent() {
@@ -45,7 +45,7 @@ class QuickHackSkillItem extends UiPanelBase_1.UiPanelBase {
         this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem), e.bLockStateOnSelect = !0, e.OnStateChange.Add(this.oFe), e.OnPointDownCallBack.Bind(this.vjm)
     }
     InitSelectSkillAudioPath(e) {
-        this.Lr0 = e
+        this.vL0 = e
     }
     PlayUseSkillSequence() {
         this.$pt && (this.$pt.StopPrevSequence(!1, !0), this.$pt.PlaySequencePurely("PitchOn"))

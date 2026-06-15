@@ -15,6 +15,8 @@ const UE = require("ue"),
     CommonQteFocusSingleButton_1 = require("../Item/CommonQteFocusSingleButton"),
     CommonQteFullScreenPullItem_1 = require("../Item/CommonQteFullScreenPullItem"),
     CommonQteLongPressItem_1 = require("../Item/CommonQteLongPressItem"),
+    CommonQteRingMatchTapItem_1 = require("../Item/CommonQteRingMatchTapItem"),
+    CommonQteRingTapItem_1 = require("../Item/CommonQteRingTapItem"),
     CommonQteRightScreenDragItem_1 = require("../Item/CommonQteRightScreenDragItem"),
     CommonQteSelectOptionPanel_1 = require("../Item/CommonQteSelectOptionPanel"),
     CommonQteSingleClickItem_1 = require("../Item/CommonQteSingleClickItem"),
@@ -120,7 +122,9 @@ class CommonQteModel extends ModelBase_1.ModelBase {
         if (e)
             if (0 === e.BaseConfig.QteType) {
                 if (1 === e.BaseConfig.SingleClickConfig.ViewType) return "UiItem_QteBtnSingleTap";
-                if (2 === e.BaseConfig.SingleClickConfig.ViewType) return "UiItem_FocusSingleButton"
+                if (2 === e.BaseConfig.SingleClickConfig.ViewType) return "UiItem_FocusSingleButton";
+                if (4 === e.BaseConfig.SingleClickConfig.ViewType) return "UiItem_QteBtnRingTab";
+                if (5 === e.BaseConfig.SingleClickConfig.ViewType) return "UiItem_QteBtnRingMatch"
             } else {
                 if (1 === e.BaseConfig.QteType) return "UiItem_QteBtnTapRapidly";
                 if (3 === e.BaseConfig.QteType) {
@@ -157,6 +161,10 @@ class CommonQteModel extends ModelBase_1.ModelBase {
                 return new CommonQteFullScreenPullItem_1.CommonQteFullScreenPullItem;
             case "UiItem_FocusSingleButton":
                 return new CommonQteFocusSingleButton_1.CommonQteFocusSingleButton;
+            case "UiItem_QteBtnRingTab":
+                return new CommonQteRingTapItem_1.CommonQteRingTapItem;
+            case "UiItem_QteBtnRingMatch":
+                return new CommonQteRingMatchTapItem_1.CommonQteRingMatchTapItem;
             case "UiItem_CompassRotate":
                 return new CommonQteCompassRotateItem_1.CommonQteCompassRotateItem;
             case "UiItem_FullScreenLongPress":

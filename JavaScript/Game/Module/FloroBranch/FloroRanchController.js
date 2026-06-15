@@ -40,7 +40,7 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
         UiManager_1.UiManager.OpenView("FloroRanchUnlockTipView")
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(17779, FloroRanchController.bnu), Net_1.Net.Register(23967, FloroRanchController.MVu), Net_1.Net.Register(18581, FloroRanchController.kl0)
+        Net_1.Net.Register(17779, FloroRanchController.bnu), Net_1.Net.Register(23967, FloroRanchController.MVu), Net_1.Net.Register(18581, FloroRanchController.CK0)
     }
     OnUnRegisterNetEvent() {
         Net_1.Net.UnRegister(17779), Net_1.Net.UnRegister(23967), Net_1.Net.UnRegister(18581)
@@ -105,7 +105,7 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
         })
     }
     static SendFloroRanchEventChoiceRequest(e, o, t, r, l) {
-        var n = Protocol_1.Aki.Protocol.PNp.create();
+        var n = Protocol_1.Aki.Protocol.t9p.create();
         n.w6n = e, n.vru = o, n.w5n = t, n.zru = r, Net_1.Net.Call(29420, n, e => {
             e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17721), l(void 0)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFloroRanchNextDayTaskRefresh, e.vlu), l(e)) : l(void 0)
         })
@@ -162,7 +162,7 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
         })
     }
     static SendFloroRanchOutRequest(e, o) {
-        var t = Protocol_1.Aki.Protocol.yr0.create();
+        var t = Protocol_1.Aki.Protocol.cw0.create();
         t.w6n = e, t.vru = o, Net_1.Net.Call(25454, t, e => {
             e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26793)
         })
@@ -230,7 +230,7 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
         case Protocol_1.Aki.Protocol.vEu.q9u:
             t.UpdateFloroRanchSubDungeonHistoryData(e.G9u), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FloroRanchSubInsHistoryUpdate)
     }
-}, FloroRanchController.MVu = e => {}, FloroRanchController.kl0 = e => {
+}, FloroRanchController.MVu = e => {}, FloroRanchController.CK0 = e => {
     var o;
     ModelManager_1.ModelManager.FloroRanchGamePlayModel.IsInGamePlay ? ((o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(537)).FunctionMap.set(1, () => {
         ModelManager_1.ModelManager.FloroRanchGamePlayModel.ExitGame(!1), UiManager_1.UiManager.CloseView("FloroRanchWeeklyMainView")

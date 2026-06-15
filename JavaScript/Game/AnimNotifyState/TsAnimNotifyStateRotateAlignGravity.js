@@ -29,7 +29,7 @@ class TsAnimNotifyStateRotateAlignGravity extends UE.KuroAnimNotifyState {
         if (!i) return !1;
         var r = i.MoveComp;
         if (!r) return !1;
-        var h = i.Entity.GetComponent(245);
+        var h = i.Entity.GetComponent(246);
         if (!h?.IsOnVehicle) {
             h = r.GravityUp, r = MathUtils_1.MathUtils.GetAngleByVectorDot(h, i.ActorUpProxy);
             if (!(Math.abs(r) < 1)) {
@@ -43,7 +43,7 @@ class TsAnimNotifyStateRotateAlignGravity extends UE.KuroAnimNotifyState {
     }
     K2_NotifyEnd(t, i) {
         var s, r, t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent) && !!(r = t.MoveComp) && (t.Entity.GetComponent(245)?.IsOnVehicle || (r = r.GravityUp, s = MathUtils_1.MathUtils.GetAngleByVectorDot(r, t.ActorUpProxy), Math.abs(s) < 1) || (this.TempVector.DeepCopy(t.ActorForwardProxy), s = t.ActorRightProxy, Vector_1.Vector.VectorPlaneProject(this.TempVector, r, this.TempVector2), this.TempVector2.IsNearlyZero() && s.CrossProduct(r, this.TempVector2), MathUtils_1.MathUtils.LookRotationForwardFirst(this.TempVector2, r, this.TempRotator), r = (s = t.Entity.GetComponent(190))?.GetMeshTransform(), t.SetActorRotation(this.TempRotator.ToUeRotator(), "TsAnimNotifyStateRotateAlignGravity.End", !1), s && r && s?.SetModelBuffer(r, this.ModelBufferTime)), !0)
+        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent) && !!(r = t.MoveComp) && (t.Entity.GetComponent(246)?.IsOnVehicle || (r = r.GravityUp, s = MathUtils_1.MathUtils.GetAngleByVectorDot(r, t.ActorUpProxy), Math.abs(s) < 1) || (this.TempVector.DeepCopy(t.ActorForwardProxy), s = t.ActorRightProxy, Vector_1.Vector.VectorPlaneProject(this.TempVector, r, this.TempVector2), this.TempVector2.IsNearlyZero() && s.CrossProduct(r, this.TempVector2), MathUtils_1.MathUtils.LookRotationForwardFirst(this.TempVector2, r, this.TempRotator), r = (s = t.Entity.GetComponent(191))?.GetMeshTransform(), t.SetActorRotation(this.TempRotator.ToUeRotator(), "TsAnimNotifyStateRotateAlignGravity.End", !1), s && r && s?.SetModelBuffer(r, this.ModelBufferTime)), !0)
     }
     GetNotifyName() {
         return "旋转对齐Up到重力反方向"

@@ -24,6 +24,12 @@ class UiAsyncTaskQueue {
             this.TaskQueue.Clear()
         }
     }
+    CancelPending() {
+        if (this.TaskQueue) {
+            for (let s = 0; s < this.TaskQueue.Size; s++) this.TaskQueue.Get(s)?.Cancel();
+            this.TaskQueue.Clear()
+        }
+    }
 }
 exports.UiAsyncTaskQueue = UiAsyncTaskQueue;
 //# sourceMappingURL=UiAsyncTaskQueue.js.map

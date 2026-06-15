@@ -109,7 +109,7 @@ class TeleportTransitionHelper extends TeleportContextHolder_1.TeleportContextHo
                 break;
             case Protocol_1.Aki.Protocol.p5n.Proto_PlayFlow: {
                 const e = this.TeleportContext.CgTeleportCompleted;
-                await TeleportTransitionHelper.PlayTransitionWithPlayFlow(o.Dt0, () => {
+                await TeleportTransitionHelper.PlayTransitionWithPlayFlow(o.Rp0, () => {
                     e?.SetResult(!0)
                 });
                 break
@@ -139,7 +139,7 @@ class TeleportTransitionHelper extends TeleportContextHolder_1.TeleportContextHo
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 87, "等待传送过渡: 特殊过度效果"), await ControllerHolder_1.ControllerHolder.SpecialTransitionController.CloseSpecialTransitionLoading(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 87, "等待传送过渡完成: 特殊过度效果");
                 break;
             case Protocol_1.Aki.Protocol.p5n.Proto_PlayFlow:
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 74, "等待传送过渡: 播放剧情"), await this.TeleportContext.CgTeleportCompleted?.Promise, await TeleportTransitionHelper.WaitPlayFlowFadeOut(o.Dt0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 74, "等待传送过渡完成: 播放剧情");
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 74, "等待传送过渡: 播放剧情"), await this.TeleportContext.CgTeleportCompleted?.Promise, await TeleportTransitionHelper.WaitPlayFlowFadeOut(o.Rp0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 74, "等待传送过渡完成: 播放剧情");
                 break;
             default:
                 await LevelLoadingController_1.LevelLoadingController.WaitCloseLoading(6)
@@ -226,7 +226,7 @@ class TeleportTransitionHelper extends TeleportContextHolder_1.TeleportContextHo
     }
     static async PlayTransitionWithPlayFlow(o, e) {
         var r, t;
-        o && o.xt0 ? (void 0 !== (r = o.Axd?.jxd)?.$xd && (t = 0 === r.Hxd ? IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType.Black, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(7, 3, "Teleport_PlayFlow_FadeIn", r.$xd, t)), ControllerHolder_1.ControllerHolder.FlowController.StartFlowForTeleportTransition(o.xt0.v5n, o.xt0.M5n, o.xt0.S5n, e), void 0 !== (t = r?.Wxd) && LevelLoadingController_1.LevelLoadingController.CloseLoading(7, "Teleport_PlayFlow_FadeIn", void 0, t)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 74, "传送过渡播放剧情: Proto_PlayFlowPb不合法"), e())
+        o && o.Lp0 ? (void 0 !== (r = o.Axd?.jxd)?.$xd && (t = 0 === r.Hxd ? IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType.Black, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(7, 3, "Teleport_PlayFlow_FadeIn", r.$xd, t)), ControllerHolder_1.ControllerHolder.FlowController.StartFlowForTeleportTransition(o.Lp0.v5n, o.Lp0.M5n, o.Lp0.S5n, e), void 0 !== (t = r?.Wxd) && LevelLoadingController_1.LevelLoadingController.CloseLoading(7, "Teleport_PlayFlow_FadeIn", void 0, t)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 74, "传送过渡播放剧情: Proto_PlayFlowPb不合法"), e())
     }
     static async WaitPlayFlowFadeOut(o) {
         var e, o = o?.Dxd?.Qxd;

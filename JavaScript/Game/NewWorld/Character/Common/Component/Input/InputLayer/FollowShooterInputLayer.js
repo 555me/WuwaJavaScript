@@ -27,7 +27,7 @@ class FollowShooterInputLayer extends InputLayer_1.InputLayer {
         s && s.InputComponentClass && ResourceSystem_1.ResourceSystem.LoadAsync(s.InputComponentClass.AssetPathName?.toString(), UE.Class, t => {
             this.Aia = s.AddComponentByClass(t, !1, MathUtils_1.MathUtils.DefaultTransform, !1), this.Aia.OwnerActor = s
         });
-        var e = t.GetComponent(220);
+        var e = t.GetComponent(221);
         if (e)
             for (var [n, u] of blockInputTagToActionMap) {
                 e.HasTag(n) && this.zY_.add(u);

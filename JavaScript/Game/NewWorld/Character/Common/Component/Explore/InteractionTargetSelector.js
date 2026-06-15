@@ -38,10 +38,10 @@ class InteractionTargetSelector {
             if (ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(t, e, h), 0 !== h.length) {
                 t = (0, puerts_1.$ref)(0), e = (0, puerts_1.$ref)(0);
                 Global_1.Global.CharacterController.GetViewportSize(t, e), this.DXe = (0, puerts_1.$unref)(t), this.RXe = (0, puerts_1.$unref)(e), this.rrg = this.DXe / 2, this.nrg = this.RXe / 2, this.srg = Number.MAX_VALUE, this.arg = Number.MAX_VALUE;
-                for (const n of h) {
-                    var o = n.Entity?.CheckGetComponent(1),
-                        _ = n.Entity?.CheckGetComponent(0);
-                    o?.Owner?.IsValid() && _ && (r && !LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(_.GetEntityOnlineInteractType(), !1) || !LockOnUtils_1.LockOnUtils.IsValidLockOnTarget(n, i, void 0, !0) || !(_ = LockOnUtils_1.LockOnUtils.GetLockOnTargetLocation(o.Owner)) || !this.lrg(_) || this.$9g(_, o.Owner) || this.arg > this.srg || (s = o.Owner, this.srg = this.arg))
+                for (const a of h) {
+                    var o = a.Entity?.CheckGetComponent(1),
+                        _ = a.Entity?.CheckGetComponent(0);
+                    o?.Owner?.IsValid() && _ && (r && !LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(_.GetEntityOnlineInteractType(), !1) || !LockOnUtils_1.LockOnUtils.IsValidLockOnTarget(a, i, void 0, !0) || !(_ = LockOnUtils_1.LockOnUtils.GetLockOnTargetLocation(o.Owner)) || !this.lrg(_) || this.$9g(_, o.Owner) || this.arg > this.srg || (s = o.Owner, this.srg = this.arg))
                 }
             }
         }
@@ -66,7 +66,8 @@ class InteractionTargetSelector {
         return !!UE.GameplayStatics.D_ProjectWorldToScreen(Global_1.Global.CharacterController, t, this.S$e, !1) && !((t = (0, puerts_1.$unref)(this.S$e)).X < 0 || t.X > this.DXe || t.Y < 0 || t.Y > this.RXe || (t = (e = t.X - this.rrg) * e + (e = t.Y - this.nrg) * e) > this.srg || (this.arg = t, 0))
     }
     o1h(t) {
-        return !!t.Valid && !(t.IsHookDisabled || t.Entity.GetComponent(146)?.IsInState(3) || t.Entity.GetComponent(0)?.GetRemoveState() || t.IsInCd)
+        var e;
+        return !!t.Valid && !(t.IsHookDisabled || (e = t.Entity.GetComponent(147), t.DisableInBornState && e?.IsInState(0)) || e?.IsInState(3) || t.Entity.GetComponent(0)?.GetRemoveState() || t.IsInCd)
     }
     QFg(t) {
         return "HookPullSoundBox" !== t.EntityType || !ModelManager_1.ModelManager.GameModeModel.IsMulti || ModelManager_1.ModelManager.PlayerInfoModel.GetId() === ModelManager_1.ModelManager.CreatureModel.GetWorldOwner()

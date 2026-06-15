@@ -153,9 +153,9 @@ class PinballSettleResultView extends UiViewBase_1.UiViewBase {
         this.OpenParam.IsWin ? this.GetItem(4)?.SetUIActive(!1) : (t = (t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(this.OpenParam.LevelId)) && 0 < t.TrailRole.length, this.GetItem(4)?.SetUIActive(!t), this.GetExtendToggle(18)?.SetToggleState(0))
     }
     RefreshButtons() {
-        this.Strategy?.RefreshButtons && this.Strategy.RefreshButtons(), this.GetButton(2)?.RootUIComp?.SetUIActive(this.gvp(10153)), this.GetButton(3)?.RootUIComp?.SetUIActive(this.gvp(10152))
+        this.Strategy?.RefreshButtons && this.Strategy.RefreshButtons(), this.GetButton(2)?.RootUIComp?.SetUIActive(this.oSp(10153)), this.GetButton(3)?.RootUIComp?.SetUIActive(this.oSp(10152))
     }
-    gvp(t) {
+    oSp(t) {
         var i;
         return !!ModelManager_1.ModelManager.FunctionModel.IsOpen(t) && !(!(t = ConfigManager_1.ConfigManager.FunctionConfig.GetFunctionCondition(t)) || (!(i = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionGroupConfig(t.OpenConditionId)) || 0 === i.GroupId.length || 1 < i.GroupId.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "检查弹射物语功能解锁条件组配置", ["ConditionGroupId", t.OpenConditionId]), 1) : (t = i.GroupId[0], (i = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionConfig(t)) ? (i = Number(i.LimitParams.get("SubInsId") ?? 0)) <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "弹射物语功能解锁条件配置解锁关卡ID不存在", ["conditionId", t]), 0) : this.OpenParam.LevelId === i && this.OpenParam.IsFirstPass : (Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "弹射物语功能解锁条件配置不存在", ["conditionId", t]), 1))))
     }

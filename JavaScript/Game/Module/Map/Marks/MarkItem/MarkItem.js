@@ -18,7 +18,7 @@ const UE = require("ue"),
     MapLogger_1 = require("../../Misc/MapLogger");
 class MarkItem {
     constructor(t, i, e, s = 1) {
-        this.IsVisible = !1, this.wDl = void 0, this.MapType = 2, this.kDi = 1, this.ShowPriority = 0, this.IsDestroy = !1, this.IsIgnoreScaleShow = !1, this.ConfigScale = 1, this.mfc = 1, this.CornerScaleVector = new UE.Vector(1, 1, 1), this.TrackFxScale = 1, this.FDi = void 0, this.WorldPositionVector = void 0, this.X__ = Vector2D_1.Vector2D.Create(0, 0), this.GridId = 0, this.NeedPlayShowOrHideSeq = void 0, this.h5l = void 0, this.IsStreaming = !0, this.gql = void 0, this.EnableCachePosition = !0, this.TrackSourceInner = 2, this.QDi = void 0, this.InnerView = void 0, this.xbt = "", this.XDi = !1, this.IsCanShowViewFinally = !1, this.MapType = i, this.kDi = e, this.QDi = t, this.TrackSourceInner = s, this.FDi = void 0, this.WorldPositionVector = Vector_1.Vector.Create()
+        this.IsVisible = !1, this.wDl = void 0, this.MapType = 2, this.kDi = 1, this.ShowPriority = 0, this.IsDestroy = !1, this.IsIgnoreScaleShow = !1, this.ConfigScale = 1, this.mfc = 1, this.CornerScaleVector = new UE.Vector(1, 1, 1), this.TrackFxScale = 1, this.FDi = void 0, this.WorldPositionVector = void 0, this.X__ = Vector2D_1.Vector2D.Create(0, 0), this.GridId = 0, this.NeedPlayShowOrHideSeq = void 0, this.NeedPlayStartSequence = !1, this.h5l = void 0, this.IsStreaming = !0, this.gql = void 0, this.EnableCachePosition = !0, this.TrackSourceInner = 2, this.QDi = void 0, this.InnerView = void 0, this.xbt = "", this.XDi = !1, this.IsCanShowViewFinally = !1, this.MapType = i, this.kDi = e, this.QDi = t, this.TrackSourceInner = s, this.FDi = void 0, this.WorldPositionVector = Vector_1.Vector.Create()
     }
     get MarkItemEntity() {
         return void 0 === this.wDl && MapLogger_1.MapLogger.ErrorOnce(this.MarkId ?? 0, 63, "没有初始化标记逻辑实体，请检查代码逻辑!", ["MarkId", this.MarkId], ["MarkType", this.MarkType]), this.wDl
@@ -186,7 +186,11 @@ class MarkItem {
             r = (this.CheckCanShowView() && r || i || e) && s;
         let h = t && r,
             a = (1 !== this.MarkItemType && (h &&= this.IsTempMapMarkShow()), this.IsCanShowView = h, this.IsTracked = this.IsTracking(), this.MarkId && (this.IsAutoPilotTracked = ModelManager_1.ModelManager.AutoPilotModel?.GetIsTracking(this.MarkId) ?? !1), !0);
-        a = !(!h || !t) && (1 === this.MapType && !this.IsTracked || (this.IsInAoiRange = !0), this.IsTracked || this.IsInAoiRange), this.MarkItemEntity.ViewLifeCircle.SetChildViewVisibility(9, this.MarkItemEntity.GamePlay.CanShowGravityChildIcon), ModelManager_1.ModelManager.MapModel?.HasExtraUiMarkType(this.MapType) && 1 !== this.MarkType && (a = ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkTypeVisible(this.MapType, this.MarkType)), this.MarkItemEntity.ViewLifeCircle.SetChildViewVisibility(0, a)
+        a = !(!h || !t) && (1 === this.MapType && !this.IsTracked || (this.IsInAoiRange = !0), this.IsTracked || this.IsInAoiRange), this.MarkItemEntity.ViewLifeCircle.SetChildViewVisibility(9, this.MarkItemEntity.GamePlay.CanShowGravityChildIcon), a = this.cI0(a), this.MarkItemEntity.ViewLifeCircle.SetChildViewVisibility(0, a)
+    }
+    cI0(t) {
+        let i = t;
+        return ModelManager_1.ModelManager.MapModel?.HasExtraUiMarkType(this.MapType) && (i = ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkType(this.MapType, this.MarkType)), i = (i = this.MarkId && ModelManager_1.ModelManager.MapModel?.HasExtraUiMarkId(this.MapType) ? i || ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkId(this.MapType, this.MarkId) : i) && this.CheckCanShowViewInExtraUi(), i = ModelManager_1.ModelManager.MapModel?.HasExtraUiTileRange(this.MapType) ? i && ModelManager_1.ModelManager.MapModel.IsInExtraUiTileRange(this.MapType, this.UiPosition) : i
     }
     CreateOrCycleView() {
         var t;
@@ -267,10 +271,13 @@ class MarkItem {
     CheckCanShowView() {
         return 2 === this.MapType
     }
+    CheckCanShowViewInExtraUi() {
+        return !0
+    }
     IsInConsistentDistrict(t = !1) {
         let i = void 0;
         var e, s = ModelManager_1.ModelManager.WorldMapModel.CurrentWorldMapConfigId;
-        return (i = t || 1 === this.MapType ? ModelManager_1.ModelManager.MapModel.GetDungeonMapConfigId(this.InstanceDungeonOrMapConfigId) : ModelManager_1.ModelManager.MapModel.GetDungeonLocateWorldMapId(this.InstanceDungeonOrMapConfigId)) !== s || (t = ModelManager_1.ModelManager.WorldMapModel.IsPlayerInActivityInstanceDungeon(), s = ModelManager_1.ModelManager.MapModel.CurrentMapConfigId, e = ModelManager_1.ModelManager.WorldMapModel.EnableInstanceDungeonFilterMark, t && e && s === i && 1 !== this.MarkType ? this.fbp() : ModelManager_1.ModelManager.WorldMapModel.IsPlayerInStoryInstanceDungeon() && 1 !== this.MarkType ? this.WMc() : (t = ConfigManager_1.ConfigManager.WorldMapConfig.IsMapInWorld(this.InstanceDungeonOrMapConfigId), 1 === this.MapType ? t ? this.AW_() : void 0 !== this.InstanceDungeonId && this.PW_() : ModelManager_1.ModelManager.WorldMapModel.IsPlayerInWorldInstanceDungeon() ? this.Klc(t) : this.AW_()))
+        return (i = t || 1 === this.MapType ? ModelManager_1.ModelManager.MapModel.GetDungeonMapConfigId(this.InstanceDungeonOrMapConfigId) : ModelManager_1.ModelManager.MapModel.GetDungeonLocateWorldMapId(this.InstanceDungeonOrMapConfigId)) !== s || (t = ModelManager_1.ModelManager.WorldMapModel.IsPlayerInActivityInstanceDungeon(), s = ModelManager_1.ModelManager.MapModel.CurrentMapConfigId, e = ModelManager_1.ModelManager.WorldMapModel.EnableInstanceDungeonFilterMark, t && e && s === i && 1 !== this.MarkType ? this.TUp() : ModelManager_1.ModelManager.WorldMapModel.IsPlayerInStoryInstanceDungeon() && 1 !== this.MarkType ? this.WMc() : (t = ConfigManager_1.ConfigManager.WorldMapConfig.IsMapInWorld(this.InstanceDungeonOrMapConfigId), 1 === this.MapType ? t ? this.AW_() : void 0 !== this.InstanceDungeonId && this.PW_() : ModelManager_1.ModelManager.WorldMapModel.IsPlayerInWorldInstanceDungeon() ? this.Klc(t) : this.AW_()))
     }
     AW_() {
         return 0 !== this.InstanceDungeonId && void 0 !== this.InstanceDungeonId && this.InstanceDungeonId !== ModelManager_1.ModelManager.WorldMapModel.CurrentWorldMapInstanceId
@@ -285,7 +292,7 @@ class MarkItem {
         var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(ModelManager_1.ModelManager.WorldMapModel.CurrentWorldMapInstanceId)?.MapMarkFilterRule ?? 0;
         return 0 !== t ? 1 === t && this.PW_() : (12 !== this.MarkType || 2 !== this.MapType) && (1 === this.MapType ? this.PW_() : this.AW_())
     }
-    fbp() {
+    TUp() {
         var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(ModelManager_1.ModelManager.WorldMapModel.CurrentWorldMapInstanceId)?.MapMarkFilterRule ?? 0;
         return (0 === t || 1 !== t) && void 0 === this.InstanceDungeonId || this.PW_()
     }
@@ -294,7 +301,7 @@ class MarkItem {
     }
     CheckCanShowInMultiMap() {
         var t;
-        return 1 === this.MapType || !(t = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(this.MarkId)) || 0 === t.MultiFloorShowCondition || 9 === this.MarkType || (this.IsMultiMap() ? this.GetIsSelectThisFloor() : void 0 === (t = ModelManager_1.ModelManager.WorldMapModel.WorldMapCurrentMultiMapId) || 0 === (ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigById(t)?.Floor ?? 0))
+        return 1 === this.MapType || 0 === ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(this.MarkId)?.MultiFloorShowCondition || 9 === this.MarkType || (this.IsMultiMap() ? this.GetIsSelectThisFloor() : void 0 === (t = ModelManager_1.ModelManager.WorldMapModel.WorldMapCurrentMultiMapId) || 0 === (ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigById(t)?.Floor ?? 0))
     }
     GetShowScale() {
         var t = this.GetCurrentMapShowScale();

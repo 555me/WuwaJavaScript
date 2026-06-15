@@ -32,7 +32,10 @@ function getGlobalConfig() {
         LevelPlayListDir: "Content/Data/LevelPlayList",
         LevelPlayListExportDir: "Content/Data/ExportLevelPlayList",
         TwoDimensionLevelListDir: "Content/Data/TowDimensionLevelList",
+        DangoBrawlObjectTemplateDir: "Content/Data/DangoBrawlObjectTemplate",
         MarbleLevelConfigPath: "Content/Data/Json/MarbleLevel.json",
+        DangoBrawlLevelConfigPath: "Content/Data/Json/DangoBrawlLevel.json",
+        DangoBrawlObjectTemplateConfigPath: "Content/Data/Json/DangoBrawlObjectTemplate.json",
         FunctionalTestDir: "Content/Data/FunctionalTest",
         FlowTemplateConfigPath: "Content/Data/Json/FlowTemplate.json",
         FlowTemplateCameraDir: "Content/Data/FlowTemplateCamera",
@@ -78,13 +81,19 @@ function getGlobalConfig() {
         RoadZonePath: "Content/Data/Json/RoadZone.json",
         UltraLeaveRadiusLevelPlayPath: "Content/Data/Json/UltraLeaveRadiusLevelPlay.json",
         AreaTeleportPath: "Content/Data/Json/AreaTeleportData.json",
+        SeqAreaPath: "Content/Data/Json/SeqAreaData.json",
+        DungeonAreaOwnerDataPath: "Content/Data/Json/DungeonAreaOwnerData.json",
+        DungeonAreaReachableDataPath: "Content/Data/Json/DungeonAreaReachableData.json",
         TimeSchedulePath: "Content/Data/Json/TimeSchedule.json",
-        AiBehaviorTreePath: "Content/Data/Json/AiBehaviorTree.json"
+        AiBehaviorTreePath: "Content/Data/Json/AiBehaviorTree.json",
+        RecallDataConfigPath: "Content/Data/Json/RecallData.json",
+        CombatOperationCaptureDir: "Content/Data/CombatOperationCapture"
     } : {
         FlowListDir: "../Config/Raw/Tables/k.可视化编辑/j.剧情",
         QuestListDir: "../Config/Raw/Tables/k.可视化编辑/r.任务",
         LevelPlayListDir: "../Config/Raw/Tables/k.可视化编辑/w.玩法",
         TwoDimensionLevelListDir: "../Config/Raw/Tables/k.可视化编辑/e.2D关卡配置",
+        DangoBrawlObjectTemplateDir: "../Config/Raw/Tables/k.可视化编辑/e.2D关卡配置/t.团子乱斗物体模板",
         TextLibraryDir: "../Config/Raw/Tables/w.文本库",
         CsvFileDir: "../Config/Raw/Tables/k.可视化编辑/c.Csv",
         LevelsDir: "../Config/Raw/Tables/k.可视化编辑/d.地图",
@@ -97,6 +106,7 @@ function getGlobalConfig() {
         EntityPerformanceDataPath: "../Config/Raw/Tables/k.可视化编辑/EntityPerformanceData.json",
         MarkedErrorCsvPath: "../Config/Raw/Tables/k.可视化编辑/MarkedErrorData.csv",
         BehaviorTreeFragmentDir: "../Config/Raw/Tables/k.可视化编辑/x.行为树片段",
+        CombatOperationCaptureDir: "../Config/Raw/Tables/k.可视化编辑/y.演示序列",
         FunctionalTestDir: "Content/Aki/UniverseEditor/FunctionalTest",
         AreaQuestTracking: "../Config/Raw/Tables/k.可视化编辑/AreaQuestTracking.json",
         LevelBuildingGrids: "../Config/Raw/Tables/k.可视化编辑/LevelBuildingGrids.json",
@@ -120,6 +130,8 @@ function getGlobalConfig() {
         OccupiedExportPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/OccupiedExport.json",
         FlowTemplateConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/FlowTemplate.json",
         MarbleLevelConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/MarbleLevel.json",
+        DangoBrawlLevelConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/DangoBrawlLevel.json",
+        DangoBrawlObjectTemplateConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/DangoBrawlObjectTemplate.json",
         FlowTemplateCameraConfgSourcePath: "../Config/Raw/Tables/k.可视化编辑/y.演出模板/FlowTemplateCamera.json",
         FlowTemplateCameraConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/FlowTemplateCamera.json",
         InteractOptionConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/InteractOption.json",
@@ -161,8 +173,12 @@ function getGlobalConfig() {
         AnsPerformDataPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/AnsPerformData.json",
         RoadZonePath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/RoadZone.json",
         AreaTeleportPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/AreaTeleportData.json",
+        SeqAreaPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/SeqAreaData.json",
+        DungeonAreaOwnerDataPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/DungeonAreaOwnerData.json",
+        DungeonAreaReachableDataPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/DungeonAreaReachableData.json",
         TimeSchedulePath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/TimeSchedule.json",
-        AiBehaviorTreePath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/AiBehaviorTree.json"
+        AiBehaviorTreePath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/AiBehaviorTree.json",
+        RecallDataConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/RecallData.json"
     }
 }
 exports.GLOBAL_CONFIG_PATH = (0, Init_1.isUe5)() ? "Content/Aki/Data/Json/Global.json" : "../Config/Raw/Tables/k.可视化编辑/Global.json", exports.USE_TEMP_PATH = "../Config/Raw/Tables/k.可视化编辑/__Temp__/UseTemp", exports.BRANCH_EXTENSIONS_DIR = "../Config/Raw/Tables/k.可视化编辑/b.BranchExtensions", exports.globalConfig = getGlobalConfig(), exports.globalConfigTemp = {
@@ -180,6 +196,7 @@ exports.GLOBAL_CONFIG_PATH = (0, Init_1.isUe5)() ? "Content/Aki/Data/Json/Global
     QuestListDir: "Content/Aki/UniverseEditorConfig/Quest",
     LevelPlayListDir: "Content/Aki/UniverseEditorConfig/LevelPlay",
     TwoDimensionLevelListDir: "Content/Aki/UniverseEditorConfig/TowDimensionLevel",
+    DangoBrawlObjectTemplateDir: "Content/Aki/UniverseEditorConfig/DangoBrawlObjectTemplate",
     TextLibraryDir: "Content/Data/Tables",
     CsvFileDir: "../Config/Raw/Tables/k.可视化编辑/c.Csv",
     TemplateDir: "Content/Aki/UniverseEditor/Template",
@@ -194,6 +211,8 @@ exports.GLOBAL_CONFIG_PATH = (0, Init_1.isUe5)() ? "Content/Aki/Data/Json/Global
     EntityDataConfigPath: "Content/Aki/UniverseEditorConfig/Json/EntityData.json",
     FlowTemplateConfigPath: "Content/Aki/UniverseEditorConfig/Json/FlowTemplate.json",
     MarbleLevelConfigPath: "Content/Aki/UniverseEditorConfig/Json/MarbleLevel.json",
+    DangoBrawlLevelConfigPath: "Content/Aki/UniverseEditorConfig/Json/DangoBrawlLevel.json",
+    DangoBrawlObjectTemplateConfigPath: "Content/Aki/UniverseEditorConfig/Json/DangoBrawlObjectTemplate.json",
     FlowTemplateCameraConfgSourcePath: "Content/Aki/UniverseEditorConfig/FlowTemplateCamera/FlowTemplateCamera.json",
     FlowTemplateCameraConfigPath: "Content/Aki/UniverseEditorConfig/Json/FlowTemplateCamera.json",
     TypeScriptRoot: "TypeScript/Src",
@@ -240,9 +259,14 @@ exports.GLOBAL_CONFIG_PATH = (0, Init_1.isUe5)() ? "Content/Aki/Data/Json/Global
     RoadZonePath: "Content/Aki/UniverseEditorConfig/Json/RoadZone.json",
     UltraLeaveRadiusLevelPlayPath: "Content/Aki/UniverseEditorConfig/Json/UltraLeaveRadiusLevelPlay.json",
     AreaTeleportPath: "Content/Aki/UniverseEditorConfig/Json/AreaTeleportData.json",
+    SeqAreaPath: "Content/Aki/UniverseEditorConfig/Json/SeqAreaData.json",
+    DungeonAreaOwnerDataPath: "Content/Aki/UniverseEditorConfig/Json/DungeonAreaOwnerData.json",
+    DungeonAreaReachableDataPath: "Content/Aki/UniverseEditorConfig/Json/DungeonAreaReachableData.json",
     TimeSchedulePath: "Content/Aki/UniverseEditorConfig/Json/TimeSchedule.json",
     AiBehaviorTreePath: "Content/Aki/UniverseEditorConfig/Json/AiBehaviorTree.json",
     QuestListExportDir: "Content/Aki/UniverseEditorConfig/Quest",
-    LevelPlayListExportDir: "Content/Aki/UniverseEditorConfig/LevelPlay"
+    LevelPlayListExportDir: "Content/Aki/UniverseEditorConfig/LevelPlay",
+    RecallDataConfigPath: "Content/Aki/UniverseEditorConfig/Json/RecallData.json",
+    CombatOperationCaptureDir: "Content/Aki/UniverseEditorConfig/CombatOperationCapture"
 };
 //# sourceMappingURL=IGlobal.js.map

@@ -30,7 +30,7 @@ class RhythmShipController extends ActivityControllerBase_1.ActivityControllerBa
                 for (const o of e.VZg) {
                     if (o.clu === Protocol_1.Aki.Protocol._eC.Proto_Resident)
                         for (const r of o.vlu) t.TaskInfoMap.set(r.s5n, r);
-                    if (o.clu === Protocol_1.Aki.Protocol._eC.en0)
+                    if (o.clu === Protocol_1.Aki.Protocol._eC.zx0)
                         for (const n of o.vlu) t.LimitTaskInfoMap.set(n.s5n, n);
                     EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmShipTaskRefresh);
                     for (const i of t.TaskTabList) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmShipTaskTabRefresh, i);

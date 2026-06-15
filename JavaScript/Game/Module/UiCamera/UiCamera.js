@@ -4,7 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.UiCamera = void 0;
 const Log_1 = require("../../../Core/Common/Log"),
     Stack_1 = require("../../../Core/Container/Stack"),
-    CameraController_1 = require("../../Camera/CameraController"),
+    ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     UiCameraPostEffectComponent_1 = require("./UiCameraComponent/UiCameraPostEffectComponent"),
     UiCameraSequenceComponent_1 = require("./UiCameraComponent/UiCameraSequenceComponent");
@@ -13,7 +13,7 @@ class UiCamera {
         this.CameraActor = void 0, this.CineCameraComponent = void 0, this.$Ro = new Map, this.YRo = new Stack_1.Stack, this.JRo = !1
     }
     Initialize() {
-        var e = CameraController_1.CameraController.WidgetCamera;
+        var e = ControllerHolder_1.ControllerHolder.CameraController.MainModel.WidgetCamera;
         return e ? (e = e.GetComponent(12)).Valid ? (e = e.CineCamera)?.IsValid() ? (this.CameraActor = e, this.CameraActor.SetTickableWhenPaused(!0), this.CineCameraComponent = e.GetCineCameraComponent(), this.CineCameraComponent?.SetTickableWhenPaused(!0), this.AddUiCameraComponent(UiCameraPostEffectComponent_1.UiCameraPostEffectComponent), this.AddUiCameraComponent(UiCameraSequenceComponent_1.UiCameraSequenceComponent), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCamera", 58, "初始化界面摄像机时，CameraActor不可用"), !1) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCamera", 58, "初始化界面摄像机时，找不到 WidgetCameraDisplayComponent 组件"), !1) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCamera", 58, "初始化界面摄像机时，找不到 widgetCamera 组件"), !1)
     }
     Destroy(e = 0, t = 0, r = 0) {
@@ -26,19 +26,19 @@ class UiCamera {
         this.CameraActor?.IsValid() && this.CameraActor.K2_SetActorRotation(e, !1)
     }
     Enter(e = 0, t = 0, r = 0, o) {
-        if (this.JRo) CameraController_1.CameraController.EnterCameraMode(2, e, t, r);
+        if (this.JRo) ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(2, e, t, r);
         else {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCamera", 58, "进入Ui相机", ["blendTime", e], ["blendFunction", t], ["blendExp", r]);
             for (const i of this.$Ro.values()) i.Activate();
-            CameraController_1.CameraController.EnterCameraMode(2, e, t, r, o), this.JRo = !0
+            ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(2, e, t, r, o), this.JRo = !0
         }
     }
     Exit(e = 0, t = 0, r = 0) {
         if (this.JRo) {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCamera", 58, "退出Ui相机", ["blendTime", e], ["blendFunction", t], ["blendExp", r]), ModelManager_1.ModelManager.CameraModel.LogicHideHeadEnabled ? CameraController_1.CameraController.ExitCameraMode(2, 0, 0, 0) : CameraController_1.CameraController.ExitCameraMode(2, e, t, r);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCamera", 58, "退出Ui相机", ["blendTime", e], ["blendFunction", t], ["blendExp", r]), ModelManager_1.ModelManager.CameraModel.MainModel.LogicHideHeadEnabled ? ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(2, 0, 0, 0) : ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(2, e, t, r);
             for (const o of this.$Ro.values()) o.Deactivate();
             this.ClearStructure(), this.JRo = !1
-        } else CameraController_1.CameraController.ExitCameraMode(2, e, t, r)
+        } else ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(2, e, t, r)
     }
     PushStructure(e) {
         if (e) return Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCamera", 45, "PushStructure:", ["this.UiCameraStructureStack.Peek()?.constructor.name", this.YRo.Peek()?.constructor.name], ["uiCameraStructureClass.name", e.name]), this.YRo.Peek()?.constructor.name === e.name ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCamera", 45, "PushStructure时，已经有相同的UiCameraStructure，直接返回此UiCameraStructure:", ["Name", this.YRo.Peek()?.constructor.name]), this.YRo.Peek()) : ((e = new e).Initialize(this), e.Activate(), this.YRo.Push(e), e)

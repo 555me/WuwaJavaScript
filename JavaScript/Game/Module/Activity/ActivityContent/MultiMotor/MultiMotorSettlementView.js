@@ -22,7 +22,7 @@ const UE = require("ue"),
     AUTO_LEAVE_TIME = 300;
 class MultiMotorSettlementView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
-        super(...arguments), this.Qjp = void 0, this.Xjp = void 0, this.Yjp = void 0, this.zjp = void 0, this.dWs = void 0, this.$Fe = void 0, this.wwe = () => {
+        super(...arguments), this.Ii0 = void 0, this.Ti0 = void 0, this.Ri0 = void 0, this.Li0 = void 0, this.dWs = void 0, this.$Fe = void 0, this.wwe = () => {
             ControllerHolder_1.ControllerHolder.OnlineController.LeaveWorldTeamRequest(ModelManager_1.ModelManager.PlayerInfoModel.GetId() ?? 0)
         }, this.Pwe = () => {
             ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.SettleViewButtonSuccessOnMultiCallBack()
@@ -44,16 +44,16 @@ class MultiMotorSettlementView extends UiTickViewBase_1.UiTickViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.Qjp = new Map;
+        this.Ii0 = new Map;
         const e = this.OpenParam;
         var t = [];
-        for (const n of e) this.Qjp.set(n.W5n, n);
+        for (const n of e) this.Ii0.set(n.W5n, n);
         var i = t => e.find(e => e.r3_ === t),
             r = i(1),
             s = i(2),
             i = i(3),
-            o = (this.Xjp = new MultiMotorSettlementPlayerChampionItem, r && (this.Xjp.PlayerId = r.W5n), t.push(this.Xjp.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.Yjp = new MultiMotorSettlementPlayerItem, s && (this.Yjp.PlayerId = s.W5n), t.push(this.Yjp.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), this.zjp = new MultiMotorSettlementPlayerItem, i && (this.zjp.PlayerId = i.W5n), t.push(this.zjp.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), this.GetItem(7));
-        this.dWs = new RewardExploreOnlineChallengePlayer_1.RewardExploreOnlineChallengePlayer, t.push(this.dWs.CreateByResourceIdAsync("UiItem_ChallengeAgain", o)), await Promise.all(t), this.Xjp.RefreshItemByData(r), this.Yjp.RefreshItemByData(s), this.zjp.RefreshItemByData(i), this.dWs.SetUiActive(!1)
+            o = (this.Ti0 = new MultiMotorSettlementPlayerChampionItem, r && (this.Ti0.PlayerId = r.W5n), t.push(this.Ti0.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.Ri0 = new MultiMotorSettlementPlayerItem, s && (this.Ri0.PlayerId = s.W5n), t.push(this.Ri0.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), this.Li0 = new MultiMotorSettlementPlayerItem, i && (this.Li0.PlayerId = i.W5n), t.push(this.Li0.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), this.GetItem(7));
+        this.dWs = new RewardExploreOnlineChallengePlayer_1.RewardExploreOnlineChallengePlayer, t.push(this.dWs.CreateByResourceIdAsync("UiItem_ChallengeAgain", o)), await Promise.all(t), this.Ti0.RefreshItemByData(r), this.Ri0.RefreshItemByData(s), this.Li0.RefreshItemByData(i), this.dWs.SetUiActive(!1)
     }
     OnStart() {
         var e = ModelManager_1.ModelManager.CreatureModel.IsMyWorld() ? "Text_ContinueChallenge_Text" : "Text_SuggestContinueChallenge_Text";
@@ -109,7 +109,7 @@ class MultiMotorSettlementPlayerItem extends UiPanelBase_1.UiPanelBase {
     RefreshTag(e) {
         this.GetText(1).SetUIActive(!0), this.GetText(2).SetUIActive(!0);
         var t, i = e.r3_;
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), `MultiMotor_Rank_${i}_Tag`), 1 === i && (e.L6p?.w6p || e.L6p?.b6p) ? (t = e.L6p?.w6p ? ABSOLUTE_RULE : DESTROYER, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t)) : e.dMs ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), `MultiMotor_Rank_${i}_Finish_Tag`) : this.GetText(2).SetUIActive(!1)
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), `MultiMotor_Rank_${i}_Tag`), 1 === i && (e.QWp?.XWp || e.QWp?.YWp) ? (t = e.QWp?.XWp ? ABSOLUTE_RULE : DESTROYER, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t)) : e.dMs ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), `MultiMotor_Rank_${i}_Finish_Tag`) : this.GetText(2).SetUIActive(!1)
     }
     RefreshRoleTexture(e) {
         e = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e);
@@ -161,9 +161,9 @@ class MultiMotorSettlementPlayerChampionItem extends MultiMotorSettlementPlayerI
         e && this.SetTextureByPath(e.RoleStand, this.GetTexture(0))
     }
     RefreshChampionInfo(e) {
-        this.Jjp(e.L6p.p4p)
+        this.wi0(e.QWp.tjp)
     }
-    Jjp(e) {
+    wi0(e) {
         this.GetText(9).SetText(e.toString())
     }
 }

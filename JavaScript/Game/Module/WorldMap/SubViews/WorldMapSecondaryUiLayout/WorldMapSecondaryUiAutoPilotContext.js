@@ -27,7 +27,7 @@ class WorldMapSecondaryUiAutoPilotContext {
             9 === t.MarkType && ((e = this.v3o?.GetMarkItem(9, t.MarkId)) ? ((e = e).IsCreated = !0, this.U8f(e, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("AutoPilot", 87, "获取不到创建的自定义标记", ["MarkId", t.MarkId]))
         }, this.HandleQuickGotoAutoPilot = () => {
             var t = ModelManager_1.ModelManager.AutoPilotModel?.GetFindPathResult();
-            t ? ((ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(245)?.IsDriver ? ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayerInVehicle({
+            t ? ((ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(246)?.IsDriver ? ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayerInVehicle({
                 ClientReason: "QuickGotoAutoPilot",
                 TargetPosition: t.StartPoint.ToUeVector(),
                 TargetRotation: t.GetStartRotator(),

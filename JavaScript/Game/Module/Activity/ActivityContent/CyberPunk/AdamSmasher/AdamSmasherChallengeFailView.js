@@ -11,11 +11,11 @@ const UE = require("ue"),
     AdamSmasherController_1 = require("./AdamSmasherController");
 class AdamSmasherChallengeFailView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.xOe = 0, this.e3t = void 0, this.KHp = void 0, this.bHl = void 0, this.QHp = () => {
+        super(...arguments), this.xOe = 0, this.e3t = void 0, this.Czp = void 0, this.bHl = void 0, this.pzp = () => {
             AdamSmasherController_1.AdamSmasherController.OpenAdamSmasherSelectView(), this.CloseMe()
         }, this.AHl = () => {
             AdamSmasherController_1.AdamSmasherController.ReChallenge(this.xOe), this.CloseMe()
-        }, this.Ul0 = () => {
+        }, this.WW0 = () => {
             ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon(), this.CloseMe()
         }
     }
@@ -39,8 +39,8 @@ class AdamSmasherChallengeFailView extends UiViewBase_1.UiViewBase {
     async OnBeforeStartAsync() {
         var e = this.OpenParam,
             e = (this.xOe = e?.StageId ?? 0, e?.IsActivityEnded ?? !1),
-            t = (this.KHp = new ButtonItem_1.ButtonItem, [this.KHp.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())]);
-        e ? this.GetItem(3)?.SetUIActive(!1) : (this.bHl = new ButtonItem_1.ButtonItem, t.push(this.bHl.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()))), await Promise.all(t), e ? (this.KHp.SetFunction(this.Ul0), this.KHp.SetLocalTextNew("Text_GymReturnToWorld_Text")) : (this.KHp.SetFunction(this.QHp), this.bHl.SetFunction(this.AHl), this.KHp.SetLocalTextNew("ConfirmBox_505_ButtonText_0"), this.bHl.SetLocalTextNew("Text_GymReChallenge_Text")), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "Text_GymFail_Text")
+            t = (this.Czp = new ButtonItem_1.ButtonItem, [this.Czp.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())]);
+        e ? this.GetItem(3)?.SetUIActive(!1) : (this.bHl = new ButtonItem_1.ButtonItem, t.push(this.bHl.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()))), await Promise.all(t), e ? (this.Czp.SetFunction(this.WW0), this.Czp.SetLocalTextNew("Text_GymReturnToWorld_Text")) : (this.Czp.SetFunction(this.pzp), this.bHl.SetFunction(this.AHl), this.Czp.SetLocalTextNew("ConfirmBox_505_ButtonText_0"), this.bHl.SetLocalTextNew("Text_GymReChallenge_Text")), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "Text_GymFail_Text")
     }
     OnStart() {
         this.e3t = new TrainingView_1.TrainingView, this.e3t.Show(this.GetHorizontalLayout(7))

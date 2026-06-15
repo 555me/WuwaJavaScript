@@ -46,20 +46,7 @@ const UE = require("ue"),
     ]);
 class ComboTeachingNode extends AutoAttachItem_1.AutoAttachItem {
     constructor() {
-        super(...arguments), this.VIt = InputEnums_1.EInputAction.None, this.Pe = void 0, this.HoldTime = -0, this.HasInit = !1, this.HasAdd = !1, this.SPe = void 0, this.KeyComponent = void 0, this.XBo = () => {
-            var i = this.Pe.Index,
-                s = this.Pe.Config,
-                e = 0 === s.KeyID[i]?.length || void 0 === s.KeyID[i];
-            if (!e) {
-                e = s.KeyID[i].split(";")[0];
-                this.VIt = KeyMap.get(e.split("#")[0]);
-                let t = ActionMap.get(e.split("#")[0]);
-                e = {
-                    ActionOrAxisName: t = 15111001 === s.Id && 1 === i ? Info_1.Info.IsInGamepad() ? "UI键盘F手柄A" : "UI左键点击" : t
-                };
-                this.KeyComponent?.RefreshByActionOrAxis(e)
-            }
-        }
+        super(...arguments), this.VIt = InputEnums_1.EInputAction.None, this.Pe = void 0, this.HoldTime = -0, this.SPe = void 0, this.KeyComponent = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -76,12 +63,6 @@ class ComboTeachingNode extends AutoAttachItem_1.AutoAttachItem {
             [10, UE.UIItem]
         ]
     }
-    OnBeforeShow() {
-        this.HasInit && !this.HasAdd && (this.HasAdd = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.XBo))
-    }
-    OnBeforeHide() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.XBo), this.HasAdd = !1
-    }
     async InitAsync() {
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.GetItem(9).SetUIActive(Info_1.Info.IsInKeyBoard()), this.KeyComponent = new InputMultiKeyItem_1.InputMultiKeyItem, Info_1.Info.IsInTouch() ? await this.KeyComponent.CreateByActorAsync(this.GetItem(9).GetOwner()) : await this.KeyComponent.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())
     }
@@ -97,21 +78,12 @@ class ComboTeachingNode extends AutoAttachItem_1.AutoAttachItem {
         })
     }
     InitNode() {
-        this.HasInit || this.HasAdd || (this.HasAdd = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.XBo)), this.HasInit = !0;
-        var i = this.Pe.Index,
-            s = this.Pe.Config,
-            e = this.Pe.IsHoldAction;
-        if (0 === s.KeyID[i]?.length || void 0 === s.KeyID[i]) this.RootItem.SetAlpha(0);
-        else {
-            var n = s.KeyID[i].split(";")[1],
-                h = s.KeyID[i].split(";")[0];
-            this.VIt = KeyMap.get(h.split("#")[0]);
-            let t = ActionMap.get(h.split("#")[0]);
-            var h = {
-                ActionOrAxisName: t = 15111001 === s.Id && 1 === i ? Info_1.Info.IsInGamepad() ? "UI键盘F手柄A" : "UI左键点击" : t
-            };
-            this.KeyComponent?.RefreshByActionOrAxis(h), e && this.SPe.PlayLevelSequenceByName("AutoLoop"), this.SPe.StopCurrentSequence(!1, !0), this.SPe.PlayLevelSequenceByName("Start"), n && (h = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), h = EntitySystem_1.EntitySystem.Get(h).GetComponent(45).GetSkillInfo(Number(n))) && this.SetSpriteByPath(h.SkillIcon?.AssetPathName?.toString(), this.GetSprite(0), !1, "ComboTeachingView"), s.IconTagText.length > i && "" !== s.IconTagText[i] && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), s.IconTagText[i]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), s.IconText[i]), LguiUtil_1.LguiUtil.ReplaceWildCard(this.GetText(7)), this.GetSprite(3).SetFillAmount(0), this.GetItem(4)?.SetUIActive(this.Pe.IsShowTag), this.GetSprite(3).SetUIActive(e), this.GetItem(10).SetUIActive(e)
-        }
+        var t, i, s = this.Pe.Index,
+            e = this.Pe.Config,
+            n = this.Pe.IsHoldAction;
+        0 === e.KeyID[s]?.length || void 0 === e.KeyID[s] ? this.RootItem.SetAlpha(0) : (t = e.KeyID[s].split(";")[1], i = e.KeyID[s].split(";")[0], this.VIt = KeyMap.get(i.split("#")[0]), i = {
+            ActionOrAxisName: ActionMap.get(i.split("#")[0])
+        }, this.KeyComponent?.RefreshByActionOrAxis(i), n && this.SPe.PlayLevelSequenceByName("AutoLoop"), this.SPe.StopCurrentSequence(!1, !0), this.SPe.PlayLevelSequenceByName("Start"), t && (i = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), i = EntitySystem_1.EntitySystem.Get(i).GetComponent(45).GetSkillInfo(Number(t))) && this.SetSpriteByPath(i.SkillIcon?.AssetPathName?.toString(), this.GetSprite(0), !1, "ComboTeachingView"), e.IconTagText.length > s && "" !== e.IconTagText[s] && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.IconTagText[s]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e.IconText[s]), LguiUtil_1.LguiUtil.ReplaceWildCard(this.GetText(7)), this.GetSprite(3).SetFillAmount(0), this.GetItem(4)?.SetUIActive(this.Pe.IsShowTag), this.GetSprite(3).SetUIActive(n), this.GetItem(10).SetUIActive(n))
     }
     Refresh() {
         var t;

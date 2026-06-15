@@ -13,6 +13,7 @@ const UE = require("ue"),
     ControllerHolder_1 = require("../../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../../Manager/ModelManager"),
     GravityUtils_1 = require("../../../../../Utils/GravityUtils"),
+    MotorcycleMoveComponent_1 = require("../../../../Vehicle/Motorcycle/MotorcycleMoveComponent"),
     CharacterUtils_1 = require("../../../CharacterUtils"),
     CharacterGasDebugComponent_1 = require("../../Component/Abilities/CharacterGasDebugComponent"),
     CharacterStatisticsComponent_1 = require("../../Component/Abilities/CharacterStatisticsComponent"),
@@ -20,13 +21,13 @@ const UE = require("ue"),
     SAVE_PATH = "Statistics/FightDataRecord/";
 class CharacterBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     Constructor() {}
-    static SetPartCollisionSwitch(t, e, r, a, i) {
-        t?.IsValid() && t.CharacterActorComponent?.Valid ? t.CharacterActorComponent.SetPartCollisionSwitch(e, r, a, i) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "传入的character为空1")
+    static SetPartCollisionSwitch(t, e, r, a, i, n) {
+        t?.IsValid() && t.CharacterActorComponent?.Valid ? t.CharacterActorComponent.SetPartCollisionSwitch(e, r, a, i, n) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "传入的character为空1")
     }
     static ResetPartCollisionSwitch(t, e) {
         var t = t.CharacterActorComponent,
             r = t.GetPartConf(e);
-        r && t.SetPartCollisionSwitch(e, r.IsBlockPawn, r.IsBulletDetect, r.IsBlockCamera)
+        r && t.SetPartCollisionSwitch(e, r.IsBlockPawn, r.IsBulletDetect, r.IsBlockCamera, r.IsActiveOcclusionDither)
     }
     static GetCharacterActorByEntityId(t) {
         t = EntitySystem_1.EntitySystem.Get(t);
@@ -70,8 +71,8 @@ class CharacterBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         CharacterStatisticsComponent_1.CharacterStatisticsComponent.HalfLengthRecordSquared = Math.pow(t, 2)
     }
     static SetCombatStarted(t, e, r, a, i, n, o, c, s) {
-        var C = new Array;
-        a && C.push(0), i && C.push(1), n && C.push(2), o && C.push(3), c && C.push(4), s && C.push(5), CharacterStatisticsComponent_1.CharacterStatisticsComponent.SetCombatStarted(t, C, e, r)
+        var l = new Array;
+        a && l.push(0), i && l.push(1), n && l.push(2), o && l.push(3), c && l.push(4), s && l.push(5), CharacterStatisticsComponent_1.CharacterStatisticsComponent.SetCombatStarted(t, l, e, r)
     }
     static SetTypeOpen(t, e, r, a, i, n) {
         var o = new Array;
@@ -102,7 +103,7 @@ class CharacterBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         return CharacterStatisticsComponent_1.CharacterStatisticsComponent.GetItemListViewCount()
     }
     static TestLeaveSplineMove(t) {
-        t.GetEntityNoBlueprint().GetComponent(120).EndSplineMove(1), CameraController_1.CameraController.FightCamera.LogicComponent.ExitCameraSpline()
+        t.GetEntityNoBlueprint().GetComponent(121).EndSplineMove(1), CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.ExitCameraSpline()
     }
     static GetBaseCharacterTransform() {
         var t = Global_1.Global.BaseCharacter?.CharacterActorComponent;
@@ -117,7 +118,7 @@ class CharacterBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static DetachFromHost(t, e, r) {
         var t = EntitySystem_1.EntitySystem.Get(t);
-        t?.Valid && (t = t.GetComponent(193))?.Valid && t.DetachFromHost(e, r, !0)
+        t?.Valid && (t = t.GetComponent(194))?.Valid && t.DetachFromHost(e, r, !0)
     }
     static GetCharacterGravityDirect() {
         return GravityUtils_1.GravityUtils.GetGravityDirectForActor(Global_1.Global.BaseCharacter?.CharacterActorComponent).ToUeVector()
@@ -127,7 +128,7 @@ class CharacterBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static SetGravityDirect(t, e) {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t);
-        t?.Valid && (t = t.Entity.GetComponent(191))?.Valid && t.SetGravityDirectByNumber(e.X, e.Y, e.Z)
+        t?.Valid && (t = t.Entity.GetComponent(192))?.Valid && t.SetGravityDirectByNumber(e.X, e.Y, e.Z)
     }
     static EnableSelfCentered(t, e, r) {
         CharacterBlueprintFunctionLibrary.ResumeTimeHandle?.Valid() && (CharacterBlueprintFunctionLibrary.ResumeTimeHandle.Remove(), CharacterBlueprintFunctionLibrary.ResumeTimeHandle = void 0);
@@ -147,7 +148,7 @@ class CharacterBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static GetEntityForeverTimeDilation(t) {
         CharacterBlueprintFunctionLibrary.EntityTimeDilation || (CharacterBlueprintFunctionLibrary.EntityTimeDilation = new UE.SEntityTimeDilation), CharacterBlueprintFunctionLibrary.EntityTimeDilation.SourceType = -1;
-        var t = EntitySystem_1.EntitySystem.GetComponent(t, 135);
+        var t = EntitySystem_1.EntitySystem.GetComponent(t, 136);
         return t?.Valid && (t = t.GetTopForeverTimeScaleConfig()) && (CharacterBlueprintFunctionLibrary.EntityTimeDilation.SourceType = t.SourceType, CharacterBlueprintFunctionLibrary.EntityTimeDilation.TimeDilation = t.TimeDilation), CharacterBlueprintFunctionLibrary.EntityTimeDilation
     }
     static GetSelfCenteredMode() {
@@ -167,23 +168,35 @@ class CharacterBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static SetCharacterDirectlySightLockEnableState(t, e) {
         t = EntitySystem_1.EntitySystem.Get(t);
-        t?.Valid && t.GetComponent(190)?.SetDirectlySightEnableState(e, "通过蓝图接口设置")
+        t?.Valid && t.GetComponent(191)?.SetDirectlySightEnableState(e, "通过蓝图接口设置")
     }
     static SetCharacterSightLockBoneLimit(t, e = -23, r = 23, a = -10, i = 13, n = 5, o = new UE.Vector(.3, -1, 0), c = new UE.Vector(.3, -1, 0)) {
         t = EntitySystem_1.EntitySystem.Get(t);
-        t?.Valid && t.GetComponent(190)?.SetSightBoneLimit(e, r, a, i, n, o, c)
+        t?.Valid && t.GetComponent(191)?.SetSightBoneLimit(e, r, a, i, n, o, c)
     }
     static RestoreSightLockBoneLimit(t) {
         t = EntitySystem_1.EntitySystem.Get(t);
-        t?.Valid && t.GetComponent(190)?.RestoreSightBoneLimit()
+        t?.Valid && t.GetComponent(191)?.RestoreSightBoneLimit()
     }
     static GetCharacterMovementModeInfo(t) {
         var e, t = EntitySystem_1.EntitySystem.Get(t);
-        return t?.Valid && (e = t.GetComponent(191)?.CharacterMovement)?.IsValid() && t.GetComponent(188)?.Valid ? "Mode: " + CharacterUtils_1.CharacterUtils.GetMovementModeName(e.MovementMode) + ", CustomMode: " + CharacterUtils_1.CharacterUtils.GetCustomMovementModeName(e.CustomMovementMode) : ""
+        return t?.Valid && (e = t.GetComponent(192)?.CharacterMovement)?.IsValid() && t.GetComponent(189)?.Valid ? "Mode: " + CharacterUtils_1.CharacterUtils.GetMovementModeName(e.MovementMode) + ", CustomMode: " + CharacterUtils_1.CharacterUtils.GetCustomMovementModeName(e.CustomMovementMode) : ""
     }
     static GetCharacterMovementStateInfo(t) {
         var t = EntitySystem_1.EntitySystem.Get(t);
-        return t?.Valid && (t.GetComponent(191)?.CharacterMovement)?.IsValid() && (t = t.GetComponent(188))?.Valid ? "PositionState: " + CharacterUnifiedStateTypes_1.ECharPositionState[t.PositionState] + ", MoveState: " + CharacterUnifiedStateTypes_1.ECharMoveState[t.MoveState] : ""
+        return t?.Valid && (t.GetComponent(192)?.CharacterMovement)?.IsValid() && (t = t.GetComponent(189))?.Valid ? "PositionState: " + CharacterUnifiedStateTypes_1.ECharPositionState[t.PositionState] + ", MoveState: " + CharacterUnifiedStateTypes_1.ECharMoveState[t.MoveState] : ""
+    }
+    static GetVehicleMovementModeInfo(t) {
+        var e, t = EntitySystem_1.EntitySystem.Get(t);
+        return t?.Valid && (e = (t = t.GetComponent(253))?.VehicleMovement, t?.Valid) && e?.IsValid() ? "Mode: " + CharacterUtils_1.CharacterUtils.GetVehicleMovementModeName(e.MovementMode) + ", " : ""
+    }
+    static GetVehicleMovementStateInfo(t) {
+        t = EntitySystem_1.EntitySystem.Get(t);
+        if (!t?.Valid) return "";
+        t = t.GetComponent(253);
+        if (!t?.Valid || !t.VehicleMovement?.IsValid()) return "";
+        let e = "";
+        return t instanceof MotorcycleMoveComponent_1.MotorcycleMoveComponent && (e = ", Drifting: " + (t.DriftingState ? "true" : "false")), "IsMoving: " + (t.IsMoving ? "true" : "false") + ", IsStandardGravity: " + (t.IsStandardGravity ? "true" : "false") + e
     }
 }
 CharacterBlueprintFunctionLibrary.ResumeTimeHandle = void 0, CharacterBlueprintFunctionLibrary.EntityTimeDilation = void 0, exports.default = CharacterBlueprintFunctionLibrary;

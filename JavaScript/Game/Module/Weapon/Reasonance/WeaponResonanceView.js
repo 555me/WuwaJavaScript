@@ -122,9 +122,9 @@ class WeaponResonanceView extends UiTabViewBase_1.UiTabViewBase {
         r = r ?? n, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.Desc, ...r)
     }
     OnBeforeShow() {
-        ModelManager_1.ModelManager.WeaponModel.SetCurSelectViewName(3), this.izp(), this.Refresh()
+        ModelManager_1.ModelManager.WeaponModel.SetCurSelectViewName(3), this.p_0(), this.Refresh()
     }
-    izp() {
+    p_0() {
         var e;
         !this.RHd && this.zOo && (e = this.zOo.GetCurrentSelectedData()) && (0 < e.IncId ? ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(e.IncId) || this.zOo.ClearSelectData() : ModelManager_1.ModelManager.InventoryModel.GetCommonItemCount(e.ItemId) <= 0 && this.zOo.ClearSelectData())
     }

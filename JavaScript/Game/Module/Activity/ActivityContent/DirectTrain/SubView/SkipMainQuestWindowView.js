@@ -3,17 +3,14 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.SkipMainQuestWindowView = void 0;
 const UE = require("ue"),
-    MultiTextLang_1 = require("../../../../../../Core/Define/ConfigQuery/MultiTextLang"),
-    ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../../Manager/ModelManager"),
     UiViewBase_1 = require("../../../../../Ui/Base/UiViewBase"),
     ButtonItem_1 = require("../../../../Common/Button/ButtonItem"),
-    LguiUtil_1 = require("../../../../Util/LguiUtil"),
-    ActivityDirectTrainHelper_1 = require("../ActivityDirectTrainHelper");
+    LguiUtil_1 = require("../../../../Util/LguiUtil");
 class SkipMainQuestWindowView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.I8a = void 0, this.vKt = void 0, this.vxl = void 0, this.Sxl = void 0, this.LOe = 0, this.dxl = () => {
-            this.CloseMe(), this.vxl?.()
+        super(...arguments), this.wgi = void 0, this.vKt = void 0, this.Sxl = void 0, this.LOe = 0, this.Yko = () => {
+            this.CloseMe()
         }, this.Mxl = () => {
             this.CloseMe(), this.Sxl?.()
         }
@@ -30,18 +27,13 @@ class SkipMainQuestWindowView extends UiViewBase_1.UiViewBase {
     OnStart() {
         var t = this.OpenParam,
             i = ModelManager_1.ModelManager.ActivityDirectTrainModel;
-        this.vxl = t?.GotoCallBack, this.Sxl = t?.SkipCallBack, this.LOe = t?.ActivityId, this.I8a = new ButtonItem_1.ButtonItem(this.GetButton(2).RootUIComp), this.I8a.SetFunction(this.dxl), this.vKt = new ButtonItem_1.ButtonItem(this.GetButton(3).RootUIComp), this.vKt.SetFunction(this.Mxl), this.PPl(i.GetSkipTipTitleTextId(this.LOe)), this.xPl(i.GetSkipTipContentTextId(this.LOe)), this.wPl()
+        this.Sxl = t?.SkipCallBack, this.LOe = t?.ActivityId, this.wgi = new ButtonItem_1.ButtonItem(this.GetButton(2).RootUIComp), this.wgi.SetFunction(this.Yko), this.wgi.SetLocalTextNew("ConfirmBox_1_ButtonText_0"), this.vKt = new ButtonItem_1.ButtonItem(this.GetButton(3).RootUIComp), this.vKt.SetFunction(this.Mxl), this.PPl(i.GetSkipTipTitleTextId(this.LOe)), this.xPl(i.GetSkipTipContentTextId(this.LOe))
     }
     xPl(t, ...i) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), t, i)
     }
     PPl(t, ...i) {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t, i)
-    }
-    wPl() {
-        var t, i, e = ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.GetRecommendQuestLinkId(this.LOe),
-            r = ModelManager_1.ModelManager.QuestNewModel?.GetQuestConfig(e);
-        r && (i = ConfigManager_1.ConfigManager.QuestNewConfig.GetChapterConfig(r.ChapterId)) && (t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.ChapterNum), i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.SectionNum), e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e)?.Name ?? MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r.TidName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "DirectTrainActivity_ChapterName", t, i, e))
     }
 }
 exports.SkipMainQuestWindowView = SkipMainQuestWindowView;

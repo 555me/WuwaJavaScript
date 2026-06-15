@@ -73,7 +73,7 @@ class PerformanceGmController {
     }
     static IgnoreBattle() {
         var e = Global_1.Global.BaseCharacter;
-        return !!e && !!(e = e.CharacterActorComponent.Entity.GetComponent(187)) && (e.AddBuff(CharacterBuffIds_1.buffId.IgnoreHateBuff, {
+        return !!e && !!(e = e.CharacterActorComponent.Entity.GetComponent(188)) && (e.AddBuff(CharacterBuffIds_1.buffId.IgnoreHateBuff, {
             InstigatorId: e.CreatureDataId,
             Reason: "IgnoreBattle"
         }), !0)
@@ -132,7 +132,7 @@ class PerformanceGmController {
         PerformanceController_1.PerformanceController.SetEntityTickPerformanceTest(e);
         var e = e ? 0 : 1,
             r = (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "a.ParallelAnimEvaluation " + e), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "a.ParallelAnimUpdate " + e), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "a.ParallelAnimInterpolation " + e), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "fx.Niagara.SystemSimulation.AllowASync " + e), ModelManager_1.ModelManager.CreatureModel.GetAllEntities());
-        for (let e = r.length - 1; 0 <= e; e--) r[e].Entity.GetComponent(127)?.SetTakeOverTick(!0);
+        for (let e = r.length - 1; 0 <= e; e--) r[e].Entity.GetComponent(128)?.SetTakeOverTick(!0);
         return !0
     }
 }(exports.PerformanceGmController = PerformanceGmController).EntityPerformanceTestPromise = void 0;

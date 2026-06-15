@@ -25,7 +25,7 @@ class RhythmShipData extends ActivityData_1.ActivityBaseData {
         for (const s of t.OZg?.VZg ?? []) {
             if (s.clu === Protocol_1.Aki.Protocol._eC.Proto_Resident)
                 for (const h of s.vlu) this.TaskInfoMap.set(h.s5n, h);
-            if (s.clu === Protocol_1.Aki.Protocol._eC.en0)
+            if (s.clu === Protocol_1.Aki.Protocol._eC.zx0)
                 for (const f of s.vlu) this.LimitTaskInfoMap.set(f.s5n, f)
         }
         this.RoleUnlockList = t.OZg?.gxf ?? [], this.RedDotInfo = t.OZg?.qKc ?? new Protocol_1.Aki.Protocol.neC, this.dEC()
@@ -61,7 +61,7 @@ class RhythmShipData extends ActivityData_1.ActivityBaseData {
         return !1
     }
     GetExDataRedPointShowState() {
-        return this.GetGotoRhythmShipBtnRedDotActive() || this.GetCanTaskGetReward(Protocol_1.Aki.Protocol._eC.Proto_Resident) || this.GetCanTaskGetReward(Protocol_1.Aki.Protocol._eC.en0)
+        return this.GetGotoRhythmShipBtnRedDotActive() || this.GetCanTaskGetReward(Protocol_1.Aki.Protocol._eC.Proto_Resident) || this.GetCanTaskGetReward(Protocol_1.Aki.Protocol._eC.zx0)
     }
     GetRecommendQuestId() {
         var t = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipActivity(this.Id)?.RecommendQuestId;

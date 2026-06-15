@@ -19,7 +19,7 @@ let RoleGrowComponent = class RoleGrowComponent extends EntityComponent_1.Entity
         super(...arguments), this.Xte = void 0, this.aCo = void 0, this.ion = 0
     }
     OnStart() {
-        this.Xte = this.Entity.CheckGetComponent(220), this.ron();
+        this.Xte = this.Entity.CheckGetComponent(221), this.ron();
         var e = this.Entity.CheckGetComponent(0),
             t = e.GetPlayerId(),
             t = ModelManager_1.ModelManager.PlayerInfoModel.GetId() === t,

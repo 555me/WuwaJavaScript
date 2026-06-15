@@ -71,7 +71,7 @@ class MenuViewData {
 exports.MenuViewData = MenuViewData;
 class MenuView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Bwi = [], this.bwi = [], this.qwi = void 0, this.Gwi = new MenuViewData, this.Xpt = void 0, this.lHa = void 0, this.feh = void 0, this.Jum = void 0, this.kQ_ = !1, this.XUg = void 0, this.Ivt = void 0, this.xqe = void 0, this.Nwi = void 0, this.Owi = void 0, this.Tfp = void 0, this.a7 = () => new MenuScrollItemData, this.kwi = () => {
+        super(...arguments), this.Bwi = [], this.bwi = [], this.qwi = void 0, this.Gwi = new MenuViewData, this.Xpt = void 0, this.lHa = void 0, this.feh = void 0, this.Jum = void 0, this.kQ_ = !1, this.XUg = void 0, this.Ivt = void 0, this.xqe = void 0, this.Nwi = void 0, this.Owi = void 0, this.a0p = void 0, this.a7 = () => new MenuScrollItemData, this.kwi = () => {
             this.Fwi()
         }, this.JBi = e => {
             e === GameSettingsDefine_1.EFunction.IMAGEQUALITY && this.X6d()
@@ -207,10 +207,10 @@ class MenuView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var e = this.OpenParam,
-            e = (this.Tfp = this.Rfp(e?.OpenScene), ModelManager_1.ModelManager.MenuModel);
+            e = (this.a0p = this.h0p(e?.OpenScene), ModelManager_1.ModelManager.MenuModel);
         e.CreateConfigByBaseConfig(), e.InitDataCache(), this.Jum = new UiSequencePlayer_1.UiSequencePlayer(this.GetItem(7)), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(8), "Settings_Applied_Tips"), GameSettingsController_1.GameSettingsController.OnUEGameUserSettingsUpdate(), this.qwi = new MenuScrollSettingContainerDynItem_1.MenuScrollSettingContainerDynItem, this.xqe = new DynScrollView_1.DynamicScrollView(this.GetUIDynScrollViewComponent(0), this.GetItem(2), this.qwi, this.Wwi), await this.xqe.Init(), this.Nwi = new Pool_1.Pool(CAPACITY, this.a7), await this.Ywi()
     }
-    Rfp(e) {
+    h0p(e) {
         if (1 === (e ?? 0)) return e => e.CanShowInLogin
     }
     OnAddEventListener() {
@@ -234,7 +234,7 @@ class MenuView extends UiViewBase_1.UiViewBase {
         (e !== this.Xpt ? (e?.SetDetailVisible(!1), e) : (this.Xpt?.SetDetailVisible(!1), this.Xpt))?.SetSelected(!1), this.lHa?.SetDetailTextVisible(!1), this.Xpt = void 0, this.lHa = void 0
     }
     async Ywi() {
-        this.Bwi = MenuController_1.MenuController.GetMainTypeList(this.Tfp);
+        this.Bwi = MenuController_1.MenuController.GetMainTypeList(this.a0p);
         var e = new CommonTabComponentData_1.CommonTabComponentData(this.R6e, this.Kwi, this.yqe);
         this.Ivt = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(1), e, this.$Ge), await this.Ivt.RefreshTabItemAsync(this.zKd())
     }
@@ -248,7 +248,7 @@ class MenuView extends UiViewBase_1.UiViewBase {
         }, () => {}))
     }
     Fwi() {
-        var e = MenuController_1.MenuController.GetTargetBaseConfigData(this.Gwi.MenuViewDataCurMainType, this.Tfp);
+        var e = MenuController_1.MenuController.GetTargetBaseConfigData(this.Gwi.MenuViewDataCurMainType, this.a0p);
         2 === this.Gwi.MenuViewDataCurMainType && (Platform_1.Platform.IsMobilePlatform() || Platform_1.Platform.IsPcPlatform()) ? (this.GetItem(3)?.SetUIActive(!0), this.Vwi()) : this.GetItem(3)?.SetUIActive(!1), this.Gwi.MenuViewDataLastSubType = 0, this.Jwi(), this.zwi(e)
     }
     jwi(e) {
@@ -308,9 +308,9 @@ class MenuView extends UiViewBase_1.UiViewBase {
     }
     async J6d() {
         var e;
-        ModelManager_1.ModelManager.MenuModel?.HasDataCache() ? (this.GetItem(7)?.SetUIActive(!0), this.Ivt?.SetCloseBtnShowState(!1), this.GetButton(6)?.RootUIComp.SetUIActive(!1), this.Jum?.PlaySequence("Progressing"), this.kQ_ || (this.kQ_ = !0, (e = await ModelManager_1.ModelManager.MenuModel.ApplyDataCache()) < 500 && await TimerSystem_1.GameplayTimerSystem.Wait(500 - e), this.eHp(), MenuController_1.MenuController.BeforeViewClose(), this.CloseMe())) : (this.eHp(), MenuController_1.MenuController.BeforeViewClose(), this.CloseMe())
+        ModelManager_1.ModelManager.MenuModel?.HasDataCache() ? (this.GetItem(7)?.SetUIActive(!0), this.Ivt?.SetCloseBtnShowState(!1), this.GetButton(6)?.RootUIComp.SetUIActive(!1), this.Jum?.PlaySequence("Progressing"), this.kQ_ || (this.kQ_ = !0, (e = await ModelManager_1.ModelManager.MenuModel.ApplyDataCache()) < 500 && await TimerSystem_1.GameplayTimerSystem.Wait(500 - e), this.ZXp(), MenuController_1.MenuController.BeforeViewClose(), this.CloseMe())) : (this.ZXp(), MenuController_1.MenuController.BeforeViewClose(), this.CloseMe())
     }
-    eHp() {
+    ZXp() {
         GameSettingsManager_1.GameSettingsManager.IsGameSettingsAppliedOnOpenLoading || GameSettingsManager_1.GameSettingsManager.RefreshLoginOverrideCache()
     }
 }

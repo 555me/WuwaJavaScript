@@ -26,7 +26,7 @@ class SceneItemManipulableTrackTargetCastToTargetState extends SceneItemManipula
             this.qsr = t
         }), this.Gsr = t.AngularVelocity, StringUtils_1.StringUtils.IsEmpty(t.AngularVelocityCurve) || ResourceSystem_1.ResourceSystem.LoadAsync(t.AngularVelocityCurve, UE.CurveFloat, t => {
             this.Nsr = t
-        }), this.Knr = Vector_1.Vector.Create(), (void 0 !== t.VelocityOffset ? (t = Rotator_1.Rotator.Create(t.VelocityOffset.Y ?? 0, t.VelocityOffset.Z ?? 0, t.VelocityOffset.X ?? 0), e = Rotator_1.Rotator.Create(CameraController_1.CameraController.CameraRotator), MathUtils_1.MathUtils.ComposeRotator(e, t, e), e) : CameraController_1.CameraController.CameraRotator).Vector(this.Knr), this.Knr.Normalize(), this.NeedNotifyServer) && LevelGamePlayController_1.LevelGamePlayController.ManipulatableBeCastOrDrop2Server(this.SceneItem.Entity.Id, Protocol_1.Aki.Protocol.Zw_.Proto_EControlStateLockEntityThrowing)
+        }), this.Knr = Vector_1.Vector.Create(), (void 0 !== t.VelocityOffset ? (t = Rotator_1.Rotator.Create(t.VelocityOffset.Y ?? 0, t.VelocityOffset.Z ?? 0, t.VelocityOffset.X ?? 0), e = Rotator_1.Rotator.Create(CameraController_1.CameraController.MainModel.CameraRotator), MathUtils_1.MathUtils.ComposeRotator(e, t, e), e) : CameraController_1.CameraController.MainModel.CameraRotator).Vector(this.Knr), this.Knr.Normalize(), this.NeedNotifyServer) && LevelGamePlayController_1.LevelGamePlayController.ManipulatableBeCastOrDrop2Server(this.SceneItem.Entity.Id, Protocol_1.Aki.Protocol.Zw_.Proto_EControlStateLockEntityThrowing)
     }
     OnTick(t) {
         super.OnTick(t), this.Timer += t;

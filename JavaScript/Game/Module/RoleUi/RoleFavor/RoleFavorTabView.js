@@ -14,23 +14,24 @@ const UE = require("ue"),
     UiManager_1 = require("../../../Ui/UiManager"),
     UiSceneManager_1 = require("../../UiComponent/UiSceneManager"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
-    RoleController_1 = require("../RoleController");
+    RoleController_1 = require("../RoleController"),
+    RoleLangCustomItem_1 = require("./RoleLangCustomItem");
 class RoleFavorTabView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.d1o = void 0, this.bl = () => {
+        super(...arguments), this.d1o = void 0, this.yl0 = void 0, this.bl = () => {
             var e = this.d1o.GetCurSelectRoleId(),
                 i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e),
-                e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e),
-                o = ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(e.Name),
-                t = this.GetText(1),
-                r = this.GetText(2),
-                a = this.GetText(0),
-                e = 9 !== e.PartyId,
-                e = (t.SetUIActive(e), r.SetUIActive(e), this.GetButton(6).RootUIComp.SetUIActive(e), this.GetButton(3).RootUIComp.SetUIActive(e), e ? a.SetText(o) : a.SetText(i.GetName()), i.GetFavorData()),
-                o = e.GetFavorLevel(),
-                a = (LguiUtil_1.LguiUtil.SetLocalText(t, "FavorLevel", o), ConfigManager_1.ConfigManager.RoleFavorConfig.GetFavorLevelConfig(o)),
-                i = e.GetFavorExp();
-            a ? LguiUtil_1.LguiUtil.SetLocalText(r, "RoleExp", i, a.LevelUpExp) : (t = ConfigManager_1.ConfigManager.RoleFavorConfig.GetFavorLevelConfig(o - 1).LevelUpExp, LguiUtil_1.LguiUtil.SetLocalText(r, "RoleExp", t, t)), this.BNe()
+                o = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e),
+                t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(o.Name),
+                r = this.GetText(1),
+                a = this.GetText(2),
+                n = this.GetText(0),
+                o = 9 !== o.PartyId,
+                o = (r.SetUIActive(o), a.SetUIActive(o), this.GetButton(6).RootUIComp.SetUIActive(o), this.GetButton(3).RootUIComp.SetUIActive(o), o ? n.SetText(t) : n.SetText(i.GetName()), i.GetFavorData()),
+                t = o.GetFavorLevel(),
+                n = (LguiUtil_1.LguiUtil.SetLocalText(r, "FavorLevel", t), ConfigManager_1.ConfigManager.RoleFavorConfig.GetFavorLevelConfig(t)),
+                i = o.GetFavorExp();
+            n ? LguiUtil_1.LguiUtil.SetLocalText(a, "RoleExp", i, n.LevelUpExp) : (r = ConfigManager_1.ConfigManager.RoleFavorConfig.GetFavorLevelConfig(t - 1).LevelUpExp, LguiUtil_1.LguiUtil.SetLocalText(a, "RoleExp", r, r)), this.BNe(), this.yl0.Refresh(e)
         }, this.BNe = () => {
             var e = this.d1o.GetCurSelectRoleData().GetFavorData();
             this.GetItem(7).SetUIActive(e.IsFavorItemCanUnlock(2)), this.GetItem(8).SetUIActive(e.IsFavorItemCanUnlock(0)), this.GetItem(9).SetUIActive(e.IsFavorItemCanUnlock(3)), this.GetItem(10).SetUIActive(e.IsFavorItemCanUnlock(4))
@@ -84,7 +85,8 @@ class RoleFavorTabView extends UiTabViewBase_1.UiTabViewBase {
             [7, UE.UIItem],
             [8, UE.UIItem],
             [9, UE.UIItem],
-            [10, UE.UIItem]
+            [10, UE.UIItem],
+            [11, UE.UIItem]
         ], this.BtnBindInfo = [
             [3, this.OnClickExperienceButton],
             [4, this.OnClickVoiceButton],
@@ -99,7 +101,7 @@ class RoleFavorTabView extends UiTabViewBase_1.UiTabViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateRoleFavorData, this.bl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleSystemChangeRole, this.bl)
     }
     async OnBeforeStartAsync() {
-        await ControllerHolder_1.ControllerHolder.RoleController.SendRoleFavorListRequestAsync()
+        this.yl0 = new RoleLangCustomItem_1.RoleLangCustomItem, await this.yl0.CreateThenShowByActorAsync(this.GetItem(11).GetOwner()), await ModelManager_1.ModelManager.RoleLangCustomModel.RequestServerVoiceData(), await ControllerHolder_1.ControllerHolder.RoleController.SendRoleFavorListRequestAsync()
     }
     OnStart() {
         this.d1o = this.ExtraParams, void 0 === this.d1o && Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleFavorTabView"])

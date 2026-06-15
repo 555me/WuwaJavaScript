@@ -7,7 +7,7 @@ const UE = require("ue"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class RoguelikeAchieveTogRoleRecordItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.VYc = void 0, this.sui = void 0, this.PZp = e => {
+        super(...arguments), this.VYc = void 0, this.sui = void 0, this.Pg0 = e => {
             this.VYc && this.sui?.(this.VYc, this.GridIndex, e)
         }
     }
@@ -18,14 +18,14 @@ class RoguelikeAchieveTogRoleRecordItem extends GridProxyAbstract_1.GridProxyAbs
             [2, UE.UIItem],
             [3, UE.UITexture]
         ], this.BtnBindInfo = [
-            [0, this.PZp]
+            [0, this.Pg0]
         ]
     }
     Refresh(e, t, i) {
-        this.VYc = e, this.AZp(e), this.UZp(e), this.EUt(t, !1)
+        this.VYc = e, this.Ag0(e), this.Ug0(e), this.EUt(t, !1)
     }
     OnStart() {
-        this.DZp(!1), this.EUt(!1, !1)
+        this.Dg0(!1), this.EUt(!1, !1)
     }
     OnBeforeDestroy() {
         this.VYc = void 0, this.sui = void 0
@@ -39,19 +39,19 @@ class RoguelikeAchieveTogRoleRecordItem extends GridProxyAbstract_1.GridProxyAbs
     OnDeselected(e) {
         this.EUt(!1, e)
     }
-    AZp(e) {
+    Ag0(e) {
         e = e.ArchiveInfoData?.ShowIndex;
         void 0 === e || e <= 0 ? this.GetText(1)?.SetText("") : this.GetText(1)?.SetText(e.toString().padStart(2, "0"))
     }
-    UZp(e) {
+    Ug0(e) {
         var t, i, e = e.ArchiveInfoData?.RoguelikeInfo?.RoleEntry.ConfigId ?? 0;
-        !(e <= 0) && (t = (i = (e = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeRoleData(e))?.GetRoleConfig())?.RoleHeadIconCircle, e) && i && t ? (i = e.GetRoleSkinId(), this.DZp(!0), this.SetRoleSkinIcon(t, this.GetTexture(3), i)) : this.DZp(!1)
+        !(e <= 0) && (t = (i = (e = ModelManager_1.ModelManager.RoguelikeModel.GetRoguelikeRoleData(e))?.GetRoleConfig())?.RoleHeadIconCircle, e) && i && t ? (i = e.GetRoleSkinId(), this.Dg0(!0), this.SetRoleSkinIcon(t, this.GetTexture(3), i)) : this.Dg0(!1)
     }
     EUt(e, t) {
         e = e ? 1 : 0;
         this.GetExtendToggle(0)?.SetToggleStateForce(e, t)
     }
-    DZp(e) {
+    Dg0(e) {
         this.GetItem(2)?.SetUIActive(e), this.GetTexture(3)?.SetUIActive(e)
     }
 }

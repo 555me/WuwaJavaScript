@@ -10,7 +10,7 @@ class TsAnimNotifyStatePositionTarget extends UE.KuroAnimNotifyState {
         super(...arguments), this.最大速度 = 500, this.速度变化曲线 = void 0, this.最小距离 = -0, this.达成条件后终止逻辑 = !1, this.经过时间 = -0, this.速度 = void 0, this.TmpVector = void 0, this.终止逻辑 = !1
     }
     Constructor() {
-        this.速度 = void 0, this.TmpVector = void 0
+        this.经过时间 = -0, this.速度 = void 0, this.TmpVector = void 0, this.终止逻辑 = !1
     }
     K2_NotifyBegin(t, i, s) {
         this.Init();

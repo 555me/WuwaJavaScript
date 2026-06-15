@@ -70,6 +70,9 @@ class SpecialEnergyBarSlot extends SpecialEnergyBarBase_1.SpecialEnergyBarBase {
     SetFullEffectVisible(t, e) {
         this.SlotItemList[t]?.SetFullEffectVisible(e)
     }
+    SetUseEffectMode(t) {
+        for (const e of this.SlotItemList) e.SetUseEffectMode(t)
+    }
 }
 exports.SpecialEnergyBarSlot = SpecialEnergyBarSlot;
 //# sourceMappingURL=SpecialEnergyBarSlot.js.map

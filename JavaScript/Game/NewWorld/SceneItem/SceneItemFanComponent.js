@@ -100,7 +100,7 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
                 (t = this.QCn ? this : this.ACn) && (i || (this.RGn = s), t.$Cn(i, this), this.RGn = void 0)
             }
         }, this.YCn = void 0, this.JCn = void 0, this.RGn = void 0, this.zCn = void 0, this.ZCn = !1, this.egn = (i, s, t) => {
-            const h = i.GetComponent(164);
+            const h = i.GetComponent(165);
             if (s && !this.tgn && h) h.ign();
             else {
                 if (h)
@@ -114,19 +114,19 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
                         } else if (!this.NCn.get(i.Id)) return
                     } else this.NCn.set(i.Id, s);
                 var e;
-                t ? (t = i.GetComponent(211)) && (s ? (t.RemoveServerTagByIdLocal(-1152559349, ""), t.HasTag(-3775711) || t.AddServerTagByIdLocal(-3775711, "")) : (t.RemoveServerTagByIdLocal(-3775711, ""), t.HasTag(-1152559349) || t.AddServerTagByIdLocal(-1152559349, "")), this.NCn.set(i.Id, s)) : (t = this.n$t.CreatureData.GetCreatureDataId(), (e = i.GetComponent(0)?.GetCreatureDataId()) && this.rgn(t, e, s, t => {
+                t ? (t = i.GetComponent(212)) && (s ? (t.RemoveServerTagByIdLocal(-1152559349, ""), t.HasTag(-3775711) || t.AddServerTagByIdLocal(-3775711, "")) : (t.RemoveServerTagByIdLocal(-3775711, ""), t.HasTag(-1152559349) || t.AddServerTagByIdLocal(-1152559349, "")), this.NCn.set(i.Id, s)) : (t = this.n$t.CreatureData.GetCreatureDataId(), (e = i.GetComponent(0)?.GetCreatureDataId()) && this.rgn(t, e, s, t => {
                     0 !== t?.G9n ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 36, "SendBaoziStateRequest Failed", ["ErrorCode", t?.G9n]) : (this.NCn.set(i.Id, s), !s && h && h.lgn(!1, !1))
                 }))
             }
         }, this.ngn = 0, this.oFe = (t, i) => {
             if (-511894810 === t && (this.ACn?.sgn(this.Entity.Id, i), i) && this.agn(), -3775711 === t && i) {
                 if (this.QCn && (this.hgn || (this.hgn = !0, this.tgn ? this.Tgn(void 0, !0) : this.ngn = 5e3, Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 36, "[SceneItemFanComponent] Root Active", ["EntityId", this.Entity.Id])), this.PCn))
-                    for (const s of this.PCn) s?.GetComponent(164)?.lgn(!1, !1);
+                    for (const s of this.PCn) s?.GetComponent(165)?.lgn(!1, !1);
                 this.lgn(!0)
             } else - 1152559349 === t && i && this.lgn(!1, !1);
             if (this.QCn && (-1152559349 === t || 1298716444 === t) && i) {
                 if (this.PCn)
-                    for (const h of this.PCn) h?.GetComponent(164)?.agn();
+                    for (const h of this.PCn) h?.GetComponent(165)?.agn();
                 1298716444 === t && this.sAn()
             }
             if (i)
@@ -146,7 +146,7 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
                     this.ngn -= i;
                     let t = !0;
                     for (const r of this.PCn) {
-                        var h = r.GetComponent(164);
+                        var h = r.GetComponent(165);
                         if (h && !this.tgn && !h.dce()) {
                             t = !1;
                             break
@@ -158,7 +158,7 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
                     for (let t = this.zCn.length - 1; - 1 < t; t--) {
                         var e, o = this.zCn[t],
                             n = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(o);
-                        n?.Valid && n.Entity && ((e = n.Entity.GetComponent(164)) ? e.Valid && e.SceneInteractionLoadCompleted && (e.SetRoot(this), this.PCn.includes(n.Entity) || this.PCn.push(n.Entity), this.zCn.splice(t, 1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Level", 36, "[Fan.WaitChild]Remove WaitChildId", ["ChildId", o]) : (this.zCn.splice(t, 1), this.PCn.includes(n.Entity) || this.PCn.push(n.Entity)))
+                        n?.Valid && n.Entity && ((e = n.Entity.GetComponent(165)) ? e.Valid && e.SceneInteractionLoadCompleted && (e.SetRoot(this), this.PCn.includes(n.Entity) || this.PCn.push(n.Entity), this.zCn.splice(t, 1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Level", 36, "[Fan.WaitChild]Remove WaitChildId", ["ChildId", o]) : (this.zCn.splice(t, 1), this.PCn.includes(n.Entity) || this.PCn.push(n.Entity)))
                     }
                     0 === this.zCn.length && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 36, "[Fan.WaitChild]Clear WaitChildIds", ["EntityId", this.Entity.Id]), this.zCn = void 0, this.Lgn())
                 }
@@ -180,8 +180,8 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
         return this.yCn = 360 / this.MCn, this.RCn = this.yCn / this.Pnr * TimeUtil_1.TimeUtil.InverseMillisecond, !0
     }
     OnStart() {
-        if (this.Entity.GetComponent(167).RegisterComponent(this), this.FCn || EventSystem_1.EventSystem.AddWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData, this.$dn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn), this.Entity.GetComponent(134)?.SetLogicRange(FAN_LOGIC_RANGE), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.EnterLogicRange, this.Jsn), this.n$t = this.Entity.GetComponent(217), !this.n$t) return !1;
-        if (this.Xte = this.Entity.GetComponent(211), this.kCn = this.Entity.GetComponent(174), this.jnn = this.Entity.GetComponent(93), 0 < this.TCn.size) {
+        if (this.Entity.GetComponent(168).RegisterComponent(this), this.FCn || EventSystem_1.EventSystem.AddWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData, this.$dn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn), this.Entity.GetComponent(135)?.SetLogicRange(FAN_LOGIC_RANGE), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.EnterLogicRange, this.Jsn), this.n$t = this.Entity.GetComponent(218), !this.n$t) return !1;
+        if (this.Xte = this.Entity.GetComponent(212), this.kCn = this.Entity.GetComponent(175), this.jnn = this.Entity.GetComponent(93), 0 < this.TCn.size) {
             for (const i of this.TCn)
                 if (this.Xte?.HasTag(i[0])) {
                     this.LCn = i[1];
@@ -265,7 +265,7 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
                 if (a !== this.RGn) {
                     a = ModelManager_1.ModelManager.SceneInteractionModel.GetEntityByBaseItem(a);
                     if (a?.Id !== this.Entity.Id) {
-                        var f = a?.Entity?.GetComponent(164);
+                        var f = a?.Entity?.GetComponent(165);
                         if (f) {
                             if (s) {
                                 i = !0;
@@ -290,7 +290,7 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
             if (this.wCn = Rotator_1.Rotator.Create(), 0 !== this._se) {
                 var t = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(this._se);
                 if (t) {
-                    t = t.Entity.GetComponent(217);
+                    t = t.Entity.GetComponent(218);
                     if (t) return t.ActorLocationProxy.Subtraction(this.n$t.ActorLocationProxy, this.cz), void MathUtils_1.MathUtils.LookRotationUpFirst(this.cz, this.h0n(), this.wCn)
                 }
             }
@@ -335,16 +335,16 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
                 e = n.Y,
                 o = n.Z;
             for (const a of this.PCn) {
-                var r = a.GetComponent(217);
+                var r = a.GetComponent(218);
                 r && (n = r.ActorLocationProxy, t = Math.min(t, n.X), i = Math.min(i, n.Y), s = Math.min(s, n.Z), h = Math.max(h, n.X), e = Math.max(e, n.Y), o = Math.max(o, n.Z))
             }
             if (this.OCn = Math.sqrt(Math.pow(h - t, 2) + Math.pow(e - i, 2) + Math.pow(o - s, 2)) + FAN_MAX_TRACE_LENGTH_OFFSET, this.xCn = new Set, this._9r = new Array, this.qCn = new Array, this.Hgn = Vector_1.Vector.Create(), this.jgn = Vector_1.Vector.Create(), this.Wgn = Vector_1.Vector.Create(), this.Kgn = Quat_1.Quat.Create(), this.Qgn = Quat_1.Quat.Create(), this.Xgn = Quat_1.Quat.Create(), this.$gn = Vector_1.Vector.Create(), this.Ygn = Vector_1.Vector.Create(), this.Jgn = Vector_1.Vector.Create(), this.pTa = Vector_1.Vector.Create(), this.GCn = new SporeStruct, this.GCn.Init(this.egn), this.NCn = new Map, this.cgn = new Array, this.mgn = new Array, this.dgn = new Array, this.XYs = new Array, this.YYs = new Array, this.Cgn = new Array, this.ggn = UE.NewArray(UE.VectorDouble), this.hgn = this.Xte.HasTag(-3775711), this.hgn && this.PCn)
-                for (const f of this.PCn) f?.GetComponent(164)?.zYs();
+                for (const f of this.PCn) f?.GetComponent(165)?.zYs();
             TimerSystem_1.TimerSystem.Next(() => {
                 this.hgn && this.Tgn(void 0, !0), this.Zgn()
             }), this._gn();
             for (const v of this.PCn) {
-                var _ = v.GetComponent(164);
+                var _ = v.GetComponent(165);
                 _ && _._gn()
             }
         }
@@ -399,7 +399,7 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
         }
         this.mgn && (this.mgn.length = 0);
         for (const e of this.PCn) {
-            var t = e.GetComponent(164);
+            var t = e.GetComponent(165);
             t && t.Zgn(0)
         }
     }
@@ -418,15 +418,15 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
     }
     agn() {
         this.Xte?.RemoveTag(1174613996), this.Xte?.RemoveTag(942900915), this.Xte?.RemoveTag(-216276934);
-        var t = this.kCn?.EntityInSocket?.Entity?.GetComponent(211);
-        t && (t.RemoveTag(1174613996), t.RemoveTag(942900915), t.RemoveTag(-216276934)), 0 !== this.ugn && ((t = EntitySystem_1.EntitySystem.GetComponent(this.ugn, 211)) && (t.RemoveTag(1174613996), t.RemoveTag(942900915), t.RemoveTag(-216276934)), this.ugn = 0)
+        var t = this.kCn?.EntityInSocket?.Entity?.GetComponent(212);
+        t && (t.RemoveTag(1174613996), t.RemoveTag(942900915), t.RemoveTag(-216276934)), 0 !== this.ugn && ((t = EntitySystem_1.EntitySystem.GetComponent(this.ugn, 212)) && (t.RemoveTag(1174613996), t.RemoveTag(942900915), t.RemoveTag(-216276934)), this.ugn = 0)
     }
     zYs() {
         this.Xte && !this.Xte.HasTag(-1018185327) && this.Xte.AddTag(1174613996)
     }
     lgn(t, i = void 0) {
         var s;
-        this.a0n() || !this.ACn?.Xte?.HasTag(-1152559349) && !this.ACn?.Xte?.HasTag(1298716444) && (this.Xte && (t ? (this.Xte.RemoveTag(1174613996), this.Xte.HasTag(942900915) || this.Xte.AddTag(942900915), i ? this.Xte.HasTag(-216276934) || this.Xte.AddTag(-216276934) : void 0 !== i && this.Xte.RemoveTag(-216276934)) : (this.Xte.HasTag(1174613996) || this.Xte.AddTag(1174613996), this.Xte.RemoveTag(942900915), this.Xte.RemoveTag(-216276934))), s = this.kCn?.EntityInSocket?.Entity?.GetComponent(211)) && (this.ugn = this.kCn.EntityInSocket.Entity.Id, t ? (s.RemoveTag(1174613996), s.HasTag(942900915) || s.AddTag(942900915), i ? s.HasTag(-216276934) || s.AddTag(-216276934) : void 0 !== i && s.RemoveTag(-216276934)) : (s.HasTag(1174613996) || s.AddTag(1174613996), s.RemoveTag(942900915), s.RemoveTag(-216276934)))
+        this.a0n() || !this.ACn?.Xte?.HasTag(-1152559349) && !this.ACn?.Xte?.HasTag(1298716444) && (this.Xte && (t ? (this.Xte.RemoveTag(1174613996), this.Xte.HasTag(942900915) || this.Xte.AddTag(942900915), i ? this.Xte.HasTag(-216276934) || this.Xte.AddTag(-216276934) : void 0 !== i && this.Xte.RemoveTag(-216276934)) : (this.Xte.HasTag(1174613996) || this.Xte.AddTag(1174613996), this.Xte.RemoveTag(942900915), this.Xte.RemoveTag(-216276934))), s = this.kCn?.EntityInSocket?.Entity?.GetComponent(212)) && (this.ugn = this.kCn.EntityInSocket.Entity.Id, t ? (s.RemoveTag(1174613996), s.HasTag(942900915) || s.AddTag(942900915), i ? s.HasTag(-216276934) || s.AddTag(-216276934) : void 0 !== i && s.RemoveTag(-216276934)) : (s.HasTag(1174613996) || s.AddTag(1174613996), s.RemoveTag(942900915), s.RemoveTag(-216276934)))
     }
     qWs(t) {
         for (const i of this._9r)
@@ -507,10 +507,10 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
                     if (C?.Id !== this.Entity.Id)
                         if (C && o.has(C?.Id)) {
                             if (C) {
-                                var I = C.Entity.GetComponent(164);
+                                var I = C.Entity.GetComponent(165);
                                 if (!I || !I.a0n()) {
                                     if (s && (h = !0), I) {
-                                        var p = I.Entity.GetComponent(217)?.ActorLocationProxy;
+                                        var p = I.Entity.GetComponent(218)?.ActorLocationProxy;
                                         p && (this.pgn = Vector_1.Vector.Dist(p, this.n$t.ActorLocationProxy)), s || (e = I, o.delete(C.Id), TraceElementCommon_1.TraceElementCommon.GetHitLocation(m, t, r.HitLocation));
                                         break
                                     }
@@ -520,7 +520,7 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
                         } else s || (TraceElementCommon_1.TraceElementCommon.GetHitLocation(m, t, r.HitLocation), i = r.HitLocation, s = !0)
                 }
             }
-            if (e && (n = e.Entity.GetComponent(217)?.ActorLocationProxy) && (this.fgn = Vector_1.Vector.Dist(n, this.n$t.ActorLocationProxy)), r.IsBlockInMiddle = h, i) {
+            if (e && (n = e.Entity.GetComponent(218)?.ActorLocationProxy) && (this.fgn = Vector_1.Vector.Dist(n, this.n$t.ActorLocationProxy)), r.IsBlockInMiddle = h, i) {
                 t = Vector_1.Vector.Dist(i, this.BCn);
                 if (e) t < this.fgn && (this.fgn = t);
                 else {
@@ -530,10 +530,10 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
             }
             if (0 < this.fgn) {
                 let t = 0;
-                for (const L of d) L && o.has(L.Id) && (f = L.Entity.GetComponent(217)) && (f = Vector_1.Vector.Dist(this.n$t.ActorLocationProxy, f.ActorLocationProxy)) < this.fgn && (i && f > t && (t = f), o.delete(L.Id), _) && (v = L.Entity.GetComponent(0)?.GetCreatureDataId()) && (_.SporeEntityIds.push(v), _.SporeEntityLength.push(_.Length + f));
+                for (const L of d) L && o.has(L.Id) && (f = L.Entity.GetComponent(218)) && (f = Vector_1.Vector.Dist(this.n$t.ActorLocationProxy, f.ActorLocationProxy)) < this.fgn && (i && f > t && (t = f), o.delete(L.Id), _) && (v = L.Entity.GetComponent(0)?.GetCreatureDataId()) && (_.SporeEntityIds.push(v), _.SporeEntityLength.push(_.Length + f));
                 i && 0 < t && (this.fgn = t)
             } else
-                for (const F of d) F && o.has(F.Id) && (o.delete(F.Id), c = F.Entity.GetComponent(217)) && ((c = Vector_1.Vector.Dist(c.ActorLocationProxy, this.n$t.ActorLocationProxy)) > this.fgn && (this.fgn = c), _) && (l = F.Entity.GetComponent(0)?.GetCreatureDataId()) && (_.SporeEntityIds.push(l), _.SporeEntityLength.push(_.Length + c));
+                for (const F of d) F && o.has(F.Id) && (o.delete(F.Id), c = F.Entity.GetComponent(218)) && ((c = Vector_1.Vector.Dist(c.ActorLocationProxy, this.n$t.ActorLocationProxy)) > this.fgn && (this.fgn = c), _) && (l = F.Entity.GetComponent(0)?.GetCreatureDataId()) && (_.SporeEntityIds.push(l), _.SporeEntityLength.push(_.Length + c));
             return e
         }
     }
@@ -545,7 +545,7 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
         if (!this.QCn) return !!this.ACn && this.ACn.IsAnyRotating;
         if (this.PCn)
             for (const i of this.PCn) {
-                var t = i.GetComponent(164);
+                var t = i.GetComponent(165);
                 if (t && 0 < t.Mgn) return !0
             }
         return !1
@@ -555,7 +555,7 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
     }
     _va() {
         var t, i, s = this.Entity.GetComponent(0)?.GetPbDataId() ?? 0;
-        0 !== s && (t = ModelManager_1.ModelManager.CreatureModel.GetOwnerEntity(s)) && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)) && (i = t.Entity?.GetComponent(164)) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 36, "[FanComponent] TryToResetRoot Successs", ["EntityId", this.Entity.Id]), (this.ACn = i).cva(this, s))
+        0 !== s && (t = ModelManager_1.ModelManager.CreatureModel.GetOwnerEntity(s)) && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)) && (i = t.Entity?.GetComponent(165)) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 36, "[FanComponent] TryToResetRoot Successs", ["EntityId", this.Entity.Id]), (this.ACn = i).cva(this, s))
     }
     cva(t, i) {
         var s;
@@ -577,7 +577,7 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
                 this.o0n = !1;
                 var h = this.mgn.length;
                 for (let t = i + 1; t < this._9r.length; t++) {
-                    var e = EntitySystem_1.EntitySystem.GetComponent(this._9r[t].EntityId, 164);
+                    var e = EntitySystem_1.EntitySystem.GetComponent(this._9r[t].EntityId, 165);
                     e && e.Zgn(0), this.fTn(t, !0, 2), t < h && this.mgn[t].ClearSplinePoints()
                 }
             }
@@ -615,7 +615,7 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
         this.QCn || (this.ACn?.qWs(this.Entity.Id) && this.ACn?.Tgn(), this.Xte?.RemoveTag(-687845e3))
     }
     T0n(t) {
-        0 < t ? (t = this._9r[t - 1], (t = (ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t.EntityId))?.Entity?.GetComponent(164)) && t.Zgn()) : this.Zgn()
+        0 < t ? (t = this._9r[t - 1], (t = (ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t.EntityId))?.Entity?.GetComponent(165)) && t.Zgn()) : this.Zgn()
     }
     r0n() {
         return this.HCn ? (this.Dgn || (this.Dgn = Rotator_1.Rotator.Create()), this.Dgn.DeepCopy(this.HCn.K2_GetActorRotation()), this.Dgn) : this.n$t.ActorRotationProxy
@@ -631,12 +631,12 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
     }
     Rtn() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 36, "[SceneItemFanComponent]CreateInteractOption", ["EntityId", this.Entity.Id]);
-        var t, i, s, h = this.Entity.GetComponent(212);
+        var t, i, s, h = this.Entity.GetComponent(213);
         h ? (h = h.GetInteractController()) ? (t = new CodeDefineLevelConditionInfo_1.LevelConditionGroup, this.VCn && ((i = new CodeDefineLevelConditionInfo_1.LevelCodeConditionCheckGroupInfo).ConditionGroup = this.VCn, t.Conditions.push(i)), (i = new LevelGameplayActionsDefine_1.ActionInteractFan).EntityId = this.Entity.Id, t.Type = 0, (s = new CodeDefineLevelConditionInfo_1.LevelConditionCheckFanIsNotRotatingInfo).EntityId = this.Entity.Id, t.Conditions.push(s), this.QCn && ((s = new CodeDefineLevelConditionInfo_1.LevelConditionCheckEntityTagInfo).EntityId = this.Entity.Id, s.IsContain = !0, s.TagId = -1152559349, t.Conditions.push(s)), this.Itn = h.AddClientInteractOption(i, t, "Direct", this.Agn, this.Pgn, 2)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 36, "[SceneItemFanComponent]CreateInteractOption Failed_1", ["EntityId", this.Entity.Id]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 36, "[SceneItemFanComponent]CreateInteractOption Failed_0", ["EntityId", this.Entity.Id])
     }
     l0n() {
         var t;
-        this.Itn && (t = this.Entity.GetComponent(212)) && (t = t.GetInteractController()) && (t.RemoveClientInteractOption(this.Itn), this.Itn = void 0)
+        this.Itn && (t = this.Entity.GetComponent(213)) && (t = t.GetInteractController()) && (t.RemoveClientInteractOption(this.Itn), this.Itn = void 0)
     }
     set o0n(t) {
         this.wgn !== t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 36, "[SceneItemFanComponent] Set IsSplineMoving", ["Value", t]), this.wgn = t, this.wgn || (this.bgn = !1, this.GCn?.NeedTick() && this.GCn?.Clear(!0), this.Bgn && (this.Bgn = !1, this.Tgn())))
@@ -662,7 +662,7 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
             n = void 0,
             r = -1;
         if (-1 < this.xgn && this.xgn < this._9r.length) {
-            e && (this.o0n = !0, !this.bgn) && this.xgn < this.dgn.length && (e = this.dgn[this.xgn], EffectSystem_1.EffectSystem.SetEffectIgnoreVisibilityOptimize(e, !0), -1 < (e = this.XYs.indexOf(e))) && (this.XYs.splice(e, 1), this.YYs.splice(e, 1)), 0 < this.xgn && (e = this.dgn[this.xgn - 1], this.XYs.includes(e) || (this.XYs.push(e), this.YYs.push(WAIT_RESUME_IGNORE_VISIBILITY_OPTIMIZE_TIME))), 0 === this.xgn ? this.lgn(!0, !0) : (e = this._9r[this.xgn - 1].EntityId, (e = EntitySystem_1.EntitySystem.GetComponent(e, 164)) && this.xgn < this._9r.length && (this.xgn === this._9r.length - 1 ? e.lgn(!0, this._9r[this.xgn].IsBlockInMiddle) : e.lgn(!0, !0)));
+            e && (this.o0n = !0, !this.bgn) && this.xgn < this.dgn.length && (e = this.dgn[this.xgn], EffectSystem_1.EffectSystem.SetEffectIgnoreVisibilityOptimize(e, !0), -1 < (e = this.XYs.indexOf(e))) && (this.XYs.splice(e, 1), this.YYs.splice(e, 1)), 0 < this.xgn && (e = this.dgn[this.xgn - 1], this.XYs.includes(e) || (this.XYs.push(e), this.YYs.push(WAIT_RESUME_IGNORE_VISIBILITY_OPTIMIZE_TIME))), 0 === this.xgn ? this.lgn(!0, !0) : (e = this._9r[this.xgn - 1].EntityId, (e = EntitySystem_1.EntitySystem.GetComponent(e, 165)) && this.xgn < this._9r.length && (this.xgn === this._9r.length - 1 ? e.lgn(!0, this._9r[this.xgn].IsBlockInMiddle) : e.lgn(!0, !0)));
             let t = void 0,
                 i = void 0,
                 s = void 0;
@@ -721,5 +721,5 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
         h.hKn = MathUtils_1.MathUtils.NumberToLong(t), h.WHn = i ? 1 : 0, Net_1.Net.Call(29536, h, s)
     }
 };
-SceneItemFanComponent.C0n = new Array, SceneItemFanComponent = SceneItemFanComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(164)], SceneItemFanComponent), exports.SceneItemFanComponent = SceneItemFanComponent;
+SceneItemFanComponent.C0n = new Array, SceneItemFanComponent = SceneItemFanComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(165)], SceneItemFanComponent), exports.SceneItemFanComponent = SceneItemFanComponent;
 //# sourceMappingURL=SceneItemFanComponent.js.map

@@ -14,11 +14,12 @@ const Queue_1 = require("../../../Core/Container/Queue"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
     ModelManager_1 = require("../../Manager/ModelManager"),
     HonamiStoryLoadingChecker_1 = require("./Checker/HonamiStoryLoadingChecker"),
+    LordGymLoadingChecker_1 = require("./Checker/LordGymLoadingChecker"),
     LoadingController_1 = require("./LoadingController"),
     LoadingDefine_1 = require("./LoadingDefine");
 class LoadingModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.ScreenEffect = void 0, this.TargetTeleportId = 0, this.Tvi = 0, this.Ohi = 0, this.Lvi = !0, this.ypi = !1, this.Speed = 0, this.SpeedRate = 1, this.ReachHandleQueue = new Queue_1.Queue, this.CurrentProgress = 0, this.NextProgress = 0, this.Dvi = !1, this.Rvi = !1, this.dla = void 0, this.LoadingTexturePathOverride = void 0, this.Cla = void 0, this.gla = void 0, this.gwm = [new HonamiStoryLoadingChecker_1.HonamiStoryLoadingChecker], this.BGc = void 0, this.Fu1 = void 0, this.etd = void 0, this.Kr0 = void 0
+        super(...arguments), this.ScreenEffect = void 0, this.TargetTeleportId = 0, this.Tvi = 0, this.Ohi = 0, this.Lvi = !0, this.ypi = !1, this.Speed = 0, this.SpeedRate = 1, this.ReachHandleQueue = new Queue_1.Queue, this.CurrentProgress = 0, this.NextProgress = 0, this.Dvi = !1, this.Rvi = !1, this.dla = void 0, this.LoadingTexturePathOverride = void 0, this.Cla = void 0, this.gla = void 0, this.gwm = [new HonamiStoryLoadingChecker_1.HonamiStoryLoadingChecker, new LordGymLoadingChecker_1.LordGymLoadingChecker], this.BGc = void 0, this.Fu1 = void 0, this.etd = void 0, this.XD0 = void 0
     }
     get TipTime() {
         return this.Tvi || (this.Tvi = ConfigManager_1.ConfigManager.LoadingConfig.GetLoadingTipsTime()), this.Tvi
@@ -74,12 +75,12 @@ class LoadingModel extends ModelBase_1.ModelBase {
     }
     GetOpenLoadingViewName() {
         var e;
-        return void 0 !== this.Kr0 && this.Kr0 === IAction_1.ECustomScreenLoading.Cyberpunk ? "CyberpunkLoadingView" : this.Fu1 ? "RoleLoadingView" : (e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), this.Dd1(e, !0) || this.Dd1(this.LastInstanceId, !1) || "LoadingView")
+        return void 0 !== this.XD0 && this.XD0 === IAction_1.ECustomScreenLoading.Cyberpunk ? "CyberpunkLoadingView" : this.Fu1 ? "RoleLoadingView" : (e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), this.Dd1(e, !0) || this.Dd1(this.LastInstanceId, !1) || "LoadingView")
     }
     Dd1(e, i) {
         if (!(e <= 0)) {
-            var t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e);
-            if (t) return this.mpm(e) || (e = t.InstSubType, (e = LoadingDefine_1.dungeonToLoadingViewMap.get(e)) && (i || !e.IgnoreExitLoading) && (!e.WorldSubType || e.WorldSubType === t.WorldDungeonSubType) ? e.View : void 0)
+            var t, o = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e);
+            if (o) return this.mpm(e) || (t = o.InstSubType, (t = LoadingDefine_1.dungeonToLoadingViewMap.get(t)) && (i || !t.IgnoreExitLoading) && (!t.Filter || t.Filter(e)) && (!t.WorldSubType || t.WorldSubType === o.WorldDungeonSubType) ? t.View : void 0)
         }
     }
     mpm(e) {
@@ -122,10 +123,10 @@ class LoadingModel extends ModelBase_1.ModelBase {
         this.etd = void 0
     }
     SetCustomLoadingViewType(e) {
-        this.Kr0 = e
+        this.XD0 = e
     }
     GetCustomLoadingViewType() {
-        return this.Kr0
+        return this.XD0
     }
     SetSpecialCustomLoadingInfo(e) {
         var e = e.Kum;
@@ -134,7 +135,7 @@ class LoadingModel extends ModelBase_1.ModelBase {
         }, ModelManager_1.ModelManager.HonamiStoryModel.SetMainTaskLoadingData(e))
     }
     OnClear() {
-        return this.ypi = !1, this.Dvi = !1, this.Kr0 = void 0, this.ReachHandleQueue.Clear(), !0
+        return this.ypi = !1, this.Dvi = !1, this.XD0 = void 0, this.ReachHandleQueue.Clear(), !0
     }
 }
 exports.LoadingModel = LoadingModel;

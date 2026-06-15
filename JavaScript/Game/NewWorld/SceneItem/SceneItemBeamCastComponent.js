@@ -89,16 +89,16 @@ let SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = class SceneItemB
         }
     }
     OnStart() {
-        if (this.vtn = this.Entity.GetComponent(93), this.mBe = this.Entity.GetComponent(146), this.Hte = this.Entity.GetComponent(217), this.Lie = this.Entity.GetComponent(211), !(this.vtn && this.mBe && this.Hte && this.Lie)) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[BeamCastComp] 组件缺失", ["PbDataId", this.EIe?.GetPbDataId()], ["RangeComponent", !!this.vtn], ["SceneItemStateComponent", !!this.mBe], ["SceneItemActorComponent", !!this.Hte], ["EntityCommonTagComponent", !!this.Lie]), !1;
+        if (this.vtn = this.Entity.GetComponent(93), this.mBe = this.Entity.GetComponent(147), this.Hte = this.Entity.GetComponent(218), this.Lie = this.Entity.GetComponent(212), !(this.vtn && this.mBe && this.Hte && this.Lie)) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[BeamCastComp] 组件缺失", ["PbDataId", this.EIe?.GetPbDataId()], ["RangeComponent", !!this.vtn], ["SceneItemStateComponent", !!this.mBe], ["SceneItemActorComponent", !!this.Hte], ["EntityCommonTagComponent", !!this.Lie]), !1;
         if (this.Lo.Reflection) {
-            if (this.zdC = this.Entity.GetComponent(228), !this.zdC) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 93, "[BeamCastComp] 光线接收组件缺失，无法进行反射", ["PbDataId", this.EIe?.GetPbDataId()]), !1;
+            if (this.zdC = this.Entity.GetComponent(229), !this.zdC) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 93, "[BeamCastComp] 光线接收组件缺失，无法进行反射", ["PbDataId", this.EIe?.GetPbDataId()]), !1;
             EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamReflectStop, this.imC), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamReflectStart, this.emC)
         }
         return this.Tmn = new Set, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal, this.Nmn), !0
     }
     OnActivate() {
         this.Omn("[BeamCastComp] 初始停止Tick");
-        var t = this.Entity.GetComponent(135)?.CurrentTimeScale ?? 1;
+        var t = this.Entity.GetComponent(136)?.CurrentTimeScale ?? 1;
         this.nxe = this.TimeDilation * t, this.Hte.GetIsSceneInteractionLoadCompleted() ? this.Rnn() : EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn)
     }
     OnEnd() {
@@ -111,7 +111,7 @@ let SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = class SceneItemB
         !this.kmn() || this.Tmn.size < 0 || (this.Lo.Reflection && this.zdC ? (0 === this.vwC ? this.tmC() : this.Fmn(!1), this.vwC++, this.vwC %= 2) : this.Fmn(!1))
     }
     OnChangeTimeDilation(t) {
-        var e = this.Entity.GetComponent(135)?.CurrentTimeScale ?? 1;
+        var e = this.Entity.GetComponent(136)?.CurrentTimeScale ?? 1;
         this.nxe = t * e;
         for (const i of this.a$m) i.BeamEffectHandle && EffectSystem_1.EffectSystem.IsValid(i.BeamEffectHandle) && EffectSystem_1.EffectSystem.SetTimeScale(i.BeamEffectHandle, this.nxe), i.HitEffectHandle && EffectSystem_1.EffectSystem.IsValid(i.HitEffectHandle) && EffectSystem_1.EffectSystem.SetTimeScale(i.HitEffectHandle, this.nxe), i.StartEffectHandle && EffectSystem_1.EffectSystem.IsValid(i.StartEffectHandle) && EffectSystem_1.EffectSystem.SetTimeScale(i.StartEffectHandle, this.nxe)
     }
@@ -299,5 +299,5 @@ let SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = class SceneItemB
         this.SceneInteractionActor && ((t = MathUtils_1.MathUtils.CommonTempRotator).FromUeRotator(this.Hte.ActorTransform.InverseTransformRotation(this.gii.Quaternion().ToUeQuat()).Rotator()), e = MathUtils_1.MathUtils.CommonTempQuat, t.AdditionEqual(this.gpC), e.FromUeQuat(this.Hte.ActorTransform.TransformRotation(t.Quaternion().ToUeQuat())), e.GetForwardVector(this.ZdC))
     }
 };
-SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(230)], SceneItemBeamCastComponent), exports.SceneItemBeamCastComponent = SceneItemBeamCastComponent;
+SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(231)], SceneItemBeamCastComponent), exports.SceneItemBeamCastComponent = SceneItemBeamCastComponent;
 //# sourceMappingURL=SceneItemBeamCastComponent.js.map

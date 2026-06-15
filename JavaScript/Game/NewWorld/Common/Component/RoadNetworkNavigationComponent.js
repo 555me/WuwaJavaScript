@@ -87,7 +87,7 @@ let RoadNetworkNavigationComponent = RoadNetworkNavigationComponent_1 = class Ro
     OnInitData(t) {
         var e = t.GetParam(RoadNetworkNavigationComponent_1)[0],
             e = (this.Lo = e, this.Lo.ObstacleConfig.ExtraObstacleDetectionRange),
-            e = ("Box" === e?.Type && (this.w6f = e), this.Pig = this.Lo.BasicConfig.HitEffect, this.Dig = new EffectContext_1.EffectContext(this.Entity.Id), this.wDe = t.PbDataId, this.Wpo = t.CreatureDataId, this.u1t = this.Entity.GetComponent(0), this.Nln = this.Entity.GetComponent(171), this.n$t = this.Entity.GetComponent(217), this.XPg = this.Entity.GetComponent(134), this.u1t.ComponentDataMap.get("$wm")?.$wm?.lqm);
+            e = ("Box" === e?.Type && (this.w6f = e), this.Pig = this.Lo.BasicConfig.HitEffect, this.Dig = new EffectContext_1.EffectContext(this.Entity.Id), this.wDe = t.PbDataId, this.Wpo = t.CreatureDataId, this.u1t = this.Entity.GetComponent(0), this.Nln = this.Entity.GetComponent(172), this.n$t = this.Entity.GetComponent(218), this.XPg = this.Entity.GetComponent(135), this.u1t.ComponentDataMap.get("$wm")?.$wm?.lqm);
         return e && e.uPm && e.fom && ControllerHolder_1.ControllerHolder.VehicleStreamController.RegisterVehicleTeamMember(this.Wpo, this.wDe, e.uPm, e.cPm, e.fom, e.gom, Vector_1.Vector.Create(this.u1t.ServerStartLocation), Rotator_1.Rotator.Create(this.u1t.GetRotation()), this.Lo.BasicConfig), this.u1t.SetVisible(!1), !0
     }
     OnActivate() {
@@ -139,7 +139,7 @@ let RoadNetworkNavigationComponent = RoadNetworkNavigationComponent_1 = class Ro
         Global_1.Global.BaseCharacter && Global_1.Global.BaseCharacter.EntityId === t && (this.wig = !1)
     }
     I_g() {
-        return ((Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity)?.GetComponent(245))?.VehicleEntity
+        return ((Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity)?.GetComponent(246))?.VehicleEntity
     }
     xig() {
         var t = this.I_g();
@@ -217,5 +217,5 @@ let RoadNetworkNavigationComponent = RoadNetworkNavigationComponent_1 = class Ro
         this.n3m && (t ? (this.Mag.delete(e), this.Mag.size || this.n3m.IsComponentTickEnabled() || (this.n3m.SetComponentTickEnabled(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "SetModelBufferComponentTickable", ["PbDataId", this.wDe], ["CreatureDataId", this.Wpo], ["source", e], ["enable", !0]))) : (this.Mag.set(e, !0), this.n3m.IsComponentTickEnabled() && (this.n3m.SetComponentTickEnabled(!1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("VehicleStream", 18, "SetModelBufferComponentTickable", ["PbDataId", this.wDe], ["CreatureDataId", this.Wpo], ["source", e], ["enable", !1])))
     }
 };
-RoadNetworkNavigationComponent = RoadNetworkNavigationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(349)], RoadNetworkNavigationComponent), exports.RoadNetworkNavigationComponent = RoadNetworkNavigationComponent;
+RoadNetworkNavigationComponent = RoadNetworkNavigationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(353)], RoadNetworkNavigationComponent), exports.RoadNetworkNavigationComponent = RoadNetworkNavigationComponent;
 //# sourceMappingURL=RoadNetworkNavigationComponent.js.map

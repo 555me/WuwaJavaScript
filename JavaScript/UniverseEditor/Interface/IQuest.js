@@ -29,7 +29,7 @@ Object.defineProperty(exports, "__esModule", {
         e.Stalking = "Stalking", e.FreezeOnSight = "FreezeOnSight", e.FirstPersonTurret = "FirstPersonTurret"
     }(ESpecialGamePlayConfigType = exports.ESpecialGamePlayConfigType || (exports.ESpecialGamePlayConfigType = {})),
     function(e) {
-        e.GradingSystem = "GradingSystem", e.TrapDefense = "TrapDefense", e.SurvivorsRouge = "SurvivorsRouge", e.GameDifficulty = "GameDifficulty", e.LinkSystem = "LinkSystem", e.MotorRacing = "MotorRacing", e.NightmareSettlement = "NightmareSettlement", e.MotorFight = "MotorFight", e.Kurotato = "Kurotato", e.FlagChallenge = "FlagChallenge", e.Flipper = "Flipper", e.RogueTowerTrial = "RogueTowerTrial"
+        e.GradingSystem = "GradingSystem", e.TrapDefense = "TrapDefense", e.SurvivorsRouge = "SurvivorsRouge", e.GameDifficulty = "GameDifficulty", e.LinkSystem = "LinkSystem", e.MotorRacing = "MotorRacing", e.NightmareSettlement = "NightmareSettlement", e.MotorFight = "MotorFight", e.Kurotato = "Kurotato", e.FlagChallenge = "FlagChallenge", e.Flipper = "Flipper", e.RogueTowerTrial = "RogueTowerTrial", e.KuroSimpleCombatKillMonster = "KuroSimpleCombatKillMonster"
     }(EEnableSystemType = exports.EEnableSystemType || (exports.EEnableSystemType = {})),
     function(e) {
         e.Score = "Score", e.Grade = "Grade", e.Wave = "Wave", e.CustomVar = "CustomVar"
@@ -68,7 +68,7 @@ Object.defineProperty(exports, "__esModule", {
         e.DamagePoint = "DamagePoint", e.DamagePercentage = "DamagePercentage"
     }(EPlayerDamageInfoType = exports.EPlayerDamageInfoType || (exports.EPlayerDamageInfoType = {})),
     function(e) {
-        e.DoInteract = "DoInteract", e.ReachArea = "ReachArea", e.Kill = "Kill", e.GetItem = "GetItem", e.UseSkill = "UseSkill", e.GetSkill = "GetSkill", e.PlayFlow = "PlayFlow", e.DetectCombatState = "DetectCombatState", e.Parkour = "Parkour", e.Timer = "Timer", e.HandInItems = "HandInItems", e.NewHandInItems = "NewHandInItems", e.MonsterCreator = "MonsterCreator", e.InformationViewCheck = "InformationViewCheck", e.UseItem = "UseItem", e.CheckEntityState = "CheckEntityState", e.CheckLevelPlay = "CheckLevelPlay", e.CheckUiGame = "CheckUiGame", e.FinishDungeon = "FinishDungeon", e.WaitTime = "WaitTime", e.ScheduleTime = "ScheduleTime", e.ReadMail = "ReadMail", e.Guide = "Guide", e.EnterDungeon = "EnterDungeon", e.LeaveDungeon = "LeaveDungeon", e.CheckTargetBattleAttribute = "CheckTargetBattleAttribute", e.WaitBattleCondition = "WaitBattleCondition", e.CompareVar = "CompareVar", e.CompareActorVar = "CompareActorVar", e.ReceiveTelecom = "ReceiveTelecom", e.ShowUi = "ShowUi", e.TakePhoto = "TakePhoto", e.TakePhoto2 = "TakePhoto2", e.VisionSystem = "VisionSystem", e.ParallaxAlign = "ParallaxAlign", e.CheckConditionGroup = "CheckConditionGroup", e.CheckActivityState = "CheckActivityState", e.CheckPlayerInput = "CheckPlayerInput", e.AwakeAndLoadEntity = "AwakeAndLoadEntity", e.WalkingPattern = "WalkingPattern", e.DetectCombatState2 = "DetectCombatState2", e.FinishBvbChallenge = "FinishBvbChallenge", e.FinishTrapDefense = "FinishTrapDefense", e.CheckTrapDefenseEvent = "CheckTrapDefenseEvent", e.ProgramSpecialProcess = "ProgramSpecialProcess", e.WaitUntilLevelSequenceReachMark = "WaitUntilLevelSequenceReachMark", e.FinishSurvivorsRouge = "FinishSurvivorsRouge", e.TakePicturesWithTimeScale = "TakePicturesWithTimeScale", e.FinishRollBlock = "FinishRollBlock", e.ReadPhoneMessage = "ReadPhoneMessage", e.ListenToEvent = "ListenToEvent", e.AtomicProcess = "AtomicProcess", e.UseWeatherSwitch = "UseWeatherSwitch", e.FinishRhythmSpaceship = "FinishRhythmSpaceship", e.FinishFlipper = "FinishFlipper", e.FinishKurotato = "FinishKurotato", e.CheckSpringFestivalGameplayCompleted = "CheckSpringFestivalGameplayCompleted", e.FinishTetris = "FinishTetris", e.FinishArcadeGameplay = "FinishArcadeGameplay"
+        e.DoInteract = "DoInteract", e.ReachArea = "ReachArea", e.Kill = "Kill", e.GetItem = "GetItem", e.UseSkill = "UseSkill", e.GetSkill = "GetSkill", e.PlayFlow = "PlayFlow", e.DetectCombatState = "DetectCombatState", e.Parkour = "Parkour", e.Timer = "Timer", e.HandInItems = "HandInItems", e.NewHandInItems = "NewHandInItems", e.MonsterCreator = "MonsterCreator", e.InformationViewCheck = "InformationViewCheck", e.UseItem = "UseItem", e.CheckEntityState = "CheckEntityState", e.CheckLevelPlay = "CheckLevelPlay", e.CheckUiGame = "CheckUiGame", e.FinishDungeon = "FinishDungeon", e.WaitTime = "WaitTime", e.ScheduleTime = "ScheduleTime", e.ReadMail = "ReadMail", e.Guide = "Guide", e.EnterDungeon = "EnterDungeon", e.LeaveDungeon = "LeaveDungeon", e.CheckTargetBattleAttribute = "CheckTargetBattleAttribute", e.WaitBattleCondition = "WaitBattleCondition", e.CompareVar = "CompareVar", e.CompareActorVar = "CompareActorVar", e.ReceiveTelecom = "ReceiveTelecom", e.ShowUi = "ShowUi", e.TakePhoto = "TakePhoto", e.TakePhoto2 = "TakePhoto2", e.VisionSystem = "VisionSystem", e.ParallaxAlign = "ParallaxAlign", e.CheckConditionGroup = "CheckConditionGroup", e.CheckActivityState = "CheckActivityState", e.CheckPlayerInput = "CheckPlayerInput", e.AwakeAndLoadEntity = "AwakeAndLoadEntity", e.WalkingPattern = "WalkingPattern", e.DetectCombatState2 = "DetectCombatState2", e.FinishBvbChallenge = "FinishBvbChallenge", e.FinishTrapDefense = "FinishTrapDefense", e.CheckTrapDefenseEvent = "CheckTrapDefenseEvent", e.ProgramSpecialProcess = "ProgramSpecialProcess", e.WaitUntilLevelSequenceReachMark = "WaitUntilLevelSequenceReachMark", e.FinishSurvivorsRouge = "FinishSurvivorsRouge", e.TakePicturesWithTimeScale = "TakePicturesWithTimeScale", e.FinishRollBlock = "FinishRollBlock", e.ReadPhoneMessage = "ReadPhoneMessage", e.ListenToEvent = "ListenToEvent", e.AtomicProcess = "AtomicProcess", e.UseWeatherSwitch = "UseWeatherSwitch", e.FinishRhythmSpaceship = "FinishRhythmSpaceship", e.FinishFlipper = "FinishFlipper", e.FinishKurotato = "FinishKurotato", e.CheckSpringFestivalGameplayCompleted = "CheckSpringFestivalGameplayCompleted", e.FinishTetris = "FinishTetris", e.FinishArcadeGameplay = "FinishArcadeGameplay", e.FinishKuroSimpleCombatKillMonster = "FinishKuroSimpleCombatKillMonster", e.CrossSceneSyncKillMonster = "CrossSceneSyncKillMonster"
     }(EChildQuest = exports.EChildQuest || (exports.EChildQuest = {}));
 const childQuestAll = Object.values(EChildQuest);
 
@@ -145,7 +145,9 @@ exports.childQuestForQuest = new Set(childQuestAll), exports.childQuestForLevelP
         CheckSpringFestivalGameplayCompleted: {},
         FinishTetris: {},
         FinishFlipper: {},
-        FinishArcadeGameplay: {}
+        FinishArcadeGameplay: {},
+        FinishKuroSimpleCombatKillMonster: {},
+        CrossSceneSyncKillMonster: {}
     }, exports.childQuestsForTest = [], (EPhoneMessageProgressType = exports.EPhoneMessageProgressType || (exports.EPhoneMessageProgressType = {})).CompleteMessage = "CompleteMessage",
     function(e) {
         e.NormalSkill = "NormalSkill", e.VisionSkill = "VisionSkill", e.CharacterFightSkill = "CharacterFightSkill"
@@ -216,7 +218,7 @@ exports.childQuestForQuest = new Set(childQuestAll), exports.childQuestForLevelP
         e.Prepare = "Prepare", e.Battle = "Battle", e.End = "End", e.ChestReward = "ChestReward", e.ChooseWeapon = "ChooseWeapon", e.ChooseItem = "ChooseItem", e.Shopping = "Shopping"
     }(ESurvivorsRougeConditionStep = exports.ESurvivorsRougeConditionStep || (exports.ESurvivorsRougeConditionStep = {})),
     function(e) {
-        e.Battle = "Battle", e.SaveRole = "SaveRole", e.ChestReward = "ChestReward", e.UpgradeReward = "UpgradeReward", e.Shopping = "Shopping", e.UpdateBatch = "UpdateBatch"
+        e.Prepare = "Prepare", e.Battle = "Battle", e.End = "End", e.SaveRole = "SaveRole", e.ChestReward = "ChestReward", e.UpgradeReward = "UpgradeReward", e.Shopping = "Shopping", e.UpdateBatch = "UpdateBatch"
     }(EKurotatoConditionStep = exports.EKurotatoConditionStep || (exports.EKurotatoConditionStep = {})), (ERhythmSpaceshipConditionStep = exports.ERhythmSpaceshipConditionStep || (exports.ERhythmSpaceshipConditionStep = {})).Interact = "Interact", (EFlipperConditionStep = exports.EFlipperConditionStep || (exports.EFlipperConditionStep = {})).Fight = "Fight",
     function(e) {
         e.Normal = "Normal", e.Attack = "Attack", e.Trigger = "Trigger"
@@ -324,7 +326,8 @@ exports.questCnNameToType = questCnNameToType, exports.questTypeToCnName = quest
     24: "七丘",
     25: "隐海试验场",
     26: "拉海洛",
-    27: "无尽宴会"
+    27: "无尽宴会",
+    28: "玄方地界"
 };
 const questRegionCnNameMap = createQuestRegionCnNameMap();
 

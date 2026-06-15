@@ -32,8 +32,8 @@ const BTN_E_CONFIG = 141201,
     locUsedTagB = [237349685, 1007378404, 382975799, 227367423];
 class SpecialEnergyBarXigelika extends SpecialEnergyBarBase_1.SpecialEnergyBarBase {
     constructor() {
-        super(...arguments), this.$Hf = void 0, this.ryC = new Array(4).fill(!1), this.oyC = new Array(4).fill(!1), this.MDC = new Array(4).fill(-1), this.nyC = new Array(4).fill(!1), this.syC = new Array(4).fill(!1), this.EDC = new Array(2).fill(!1), this.ayC = [], this.wZt = [], this.RRC = !1, this.LRC = void 0, this.dhp = !1, this.mhp = (t, i) => {
-            i || (this.dhp = !0)
+        super(...arguments), this.$Hf = void 0, this.ryC = new Array(4).fill(!1), this.oyC = new Array(4).fill(!1), this.MDC = new Array(4).fill(-1), this.nyC = new Array(4).fill(!1), this.syC = new Array(4).fill(!1), this.EDC = new Array(2).fill(!1), this.ayC = [], this.wZt = [], this.RRC = !1, this.LRC = void 0, this.Clp = !1, this.plp = (t, i) => {
+            i || (this.Clp = !0)
         }, this.mNC = (t, i, s) => {
             this.cyC(), this.myC()
         }, this.lyC = (t, i, s) => {
@@ -87,7 +87,7 @@ class SpecialEnergyBarXigelika extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
     AddEvents() {
         super.AddEvents(), this.K0C(locTagA, this.ryC, this.uyC), this.K0C(locTagB, this.oyC, this.uyC), this.K0C(locUsedTagA, this.nyC, this.dyC), this.K0C(locUsedTagB, this.syC, this.dyC), this.ListenForAttributeChanged(ENERGY_B_ATTR_ID, this.mNC), this.ListenForAttributeChanged(ENERGY_C_ATTR_ID, this.lyC), this.ListenForAttributeChanged(ENERGY_C_MAX_ATTR_ID, this.lyC), this.ListenForTagAddOrRemoveChanged(-1351112970, (t, i) => {
             this.yyC(), i || this.TweenAnimPlayer?.PlayTweenAnim(23)
-        }), this.ListenForTagAddOrRemoveChanged(541004825, this.mhp), this.ListenForTagAddOrRemoveChanged(1840708227, this.mhp)
+        }), this.ListenForTagAddOrRemoveChanged(541004825, this.plp), this.ListenForTagAddOrRemoveChanged(1840708227, this.plp)
     }
     _yC() {
         var t = this.SyC(),
@@ -116,9 +116,9 @@ class SpecialEnergyBarXigelika extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
         for (let i = 0; i < 4; i++) {
             var n, l, T, c = this.MDC[i];
             let t = s[i] ? 0 : e[i] ? 1 : -1;
-            (i <= 1 && a || 1 < i && _) && (t += 2), h[i] ? t = 4 : r[i] && (t = 5), 0 <= t ? (this.ayC[2 * i].SetUIActive(t % 2 == 0), this.ayC[2 * i + 1].SetUIActive(t % 2 == 1), c < 0 && 0 <= t && t < 2 && this.TweenAnimPlayer?.PlayTweenAnim(13 + i), T = c !== t && (0 === i && !a || 2 === i && !_), n = c !== t && c < 2 && (0 === i && a || 2 === i && _), l = c !== t && i % 2 == 0, c = c !== t && i % 2 == 1, T = T || n || c || o || this.dhp, o = l, T && 2 <= t && t <= 3 && this.TweenAnimPlayer?.PlayTweenAnim(17 + i)) : (this.ayC[2 * i].SetUIActive(!1), this.ayC[2 * i + 1].SetUIActive(!1)), this.MDC[i] = t
+            (i <= 1 && a || 1 < i && _) && (t += 2), h[i] ? t = 4 : r[i] && (t = 5), 0 <= t ? (this.ayC[2 * i].SetUIActive(t % 2 == 0), this.ayC[2 * i + 1].SetUIActive(t % 2 == 1), c < 0 && 0 <= t && t < 2 && this.TweenAnimPlayer?.PlayTweenAnim(13 + i), T = c !== t && (0 === i && !a || 2 === i && !_), n = c !== t && c < 2 && (0 === i && a || 2 === i && _), l = c !== t && i % 2 == 0, c = c !== t && i % 2 == 1, T = T || n || c || o || this.Clp, o = l, T && 2 <= t && t <= 3 && this.TweenAnimPlayer?.PlayTweenAnim(17 + i)) : (this.ayC[2 * i].SetUIActive(!1), this.ayC[2 * i + 1].SetUIActive(!1)), this.MDC[i] = t
         }
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "西格莉卡能量条 图标", ["state", this.MDC], ["2fx", this.dhp], ["sunIcon", s], ["moonIcon", e], ["sunHead", h], ["moonHead", r]), this.dhp = !1
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "西格莉卡能量条 图标", ["state", this.MDC], ["2fx", this.Clp], ["sunIcon", s], ["moonIcon", e], ["sunHead", h], ["moonHead", r]), this.Clp = !1
     }
     myC() {
         var i = this.nyC,

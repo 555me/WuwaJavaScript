@@ -10,7 +10,9 @@ class TsAnimNotifyStateInteractionRotateToLocation extends UE.KuroAnimNotifyStat
     constructor() {
         super(...arguments), this.RotateSpeed = -0, this.Rotator = -0
     }
-    Constructor() {}
+    Constructor() {
+        this.RotateSpeed = -0, this.Rotator = -0
+    }
     K2_NotifyBegin(t, e, r) {
         t = t.GetOwner();
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
@@ -25,7 +27,7 @@ class TsAnimNotifyStateInteractionRotateToLocation extends UE.KuroAnimNotifyStat
     }
     K2_NotifyTick(t, e, r) {
         var t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity?.GetComponent(191)) && (t.SmoothCharacterRotationByValue(0, this.Rotator, 0, this.RotateSpeed, r, "TsAnimNotifyStateInteractionRotateToLocation"), !0)
+        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity?.GetComponent(192)) && (t.SmoothCharacterRotationByValue(0, this.Rotator, 0, this.RotateSpeed, r, "TsAnimNotifyStateInteractionRotateToLocation"), !0)
     }
     GetNotifyName() {
         return "设置交互动作旋转和位置"

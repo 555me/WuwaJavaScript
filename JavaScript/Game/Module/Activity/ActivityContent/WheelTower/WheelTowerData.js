@@ -46,7 +46,7 @@ class EnergyInfo {
 exports.EnergyInfo = EnergyInfo;
 class WheelTowerData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.CycleId = -1, this.CycleBeginTime = -1, this.CycleEndTime = -1, this.x0f = new Map, this.B0f = new Map, this.QY = new Map, this.Y5c = 1, this.GfC = 0, this.UG_ = 0, this.FfC = new Map, this.NfC = [], this.N_C = new Map, this.IsRequestedRecommendLineUp = !1
+        super(...arguments), this.CycleId = -1, this.CycleBeginTime = -1, this.CycleEndTime = -1, this.x0f = new Map, this.B0f = new Map, this.QY = new Map, this.Y5c = 1, this.GfC = 0, this.UG_ = 0, this.FfC = new Map, this.NfC = [], this.N_C = new Map, this.IsRequestedRecommendLineUp = !1, this.wsv = new Map, this.bsv = new Map
     }
     PhraseEx(e) {
         ModelManager_1.ModelManager.WheelTowerModel.SetActivityId(this.Id);
@@ -120,10 +120,10 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData {
         this.B0f.clear(), e?.forEach(e => {
             var t = 0 !== ConfigManager_1.ConfigManager.WheelTowerConfig.GetLevelConfigById(e.gG_).Diff,
                 r = new Map;
-            for (const s of Object.keys(e.Kif)) {
-                var i = e.Kif[s],
-                    n = this.CheckMainCharacterCorrect(Number(s));
-                r.set(n, i)
+            for (const n of Object.keys(e.Kif)) {
+                var i = e.Kif[n],
+                    s = this.CheckMainCharacterCorrect(Number(n));
+                r.set(s, i)
             }
             this.B0f.set(t, this.G0f(r, e.Qif))
         })
@@ -285,7 +285,7 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData {
         var t = CommonParamById_1.configCommonParamById.GetIntConfig("NewTowerScoreItem") ?? 0,
             r = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t),
             i = [];
-        for (const n of e) !this.NfC.includes(n.Id) && r >= n.Score && i.push(n.Id);
+        for (const s of e) !this.NfC.includes(s.Id) && r >= s.Score && i.push(s.Id);
         return i
     }
     IsSeasonScoreRewardReceived(e) {
@@ -296,13 +296,13 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData {
             t = 0 !== ConfigManager_1.ConfigManager.WheelTowerConfig.GetLevelConfigById(t).Diff,
             r = this.GetLevelRecord(t);
         r.Qif.push(e.erf), r.Wif = e.erf.Zif;
-        const n = this.B0f.get(t);
+        const s = this.B0f.get(t);
         (e.erf?.Jif)?.forEach(e => {
             const t = ModelManager_1.ModelManager.WheelTowerModel.TryGetRealRoleId(e.Q6n);
             var r = ModelManager_1.ModelManager.WheelTowerModel.GetRoleCost(t),
-                i = n.RoleEnergyMap.get(t);
-            n.RoleEnergyMap.set(t, i - r), 0 !== e.Qtm && n.WeaponEnergyMap.set(e.Qtm, t), e.zif.forEach(e => {
-                0 !== e && n.PhantomEnergyMap.set(e, t)
+                i = s.RoleEnergyMap.get(t);
+            s.RoleEnergyMap.set(t, i - r), 0 !== e.Qtm && s.WeaponEnergyMap.set(e.Qtm, t), e.zif.forEach(e => {
+                0 !== e && s.PhantomEnergyMap.set(e, t)
             })
         }), r.SMs = e.emf, r.zdf < e.emf && (r.zdf = e.emf)
     }
@@ -313,12 +313,12 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData {
         this.jng(), e.forEach(e => {
             var t = 0 !== ConfigManager_1.ConfigManager.WheelTowerConfig.GetLevelConfigById(e.gG_).Diff,
                 r = new Map;
-            for (const s of Object.keys(e.Kif)) {
-                var i = e.Kif[s];
-                r.set(Number(s), i)
+            for (const n of Object.keys(e.Kif)) {
+                var i = e.Kif[n];
+                r.set(Number(n), i)
             }
-            var n = this.G0f(r, this.x0f.get(t).Qif);
-            this.B0f.set(t, n)
+            var s = this.G0f(r, this.x0f.get(t).Qif);
+            this.B0f.set(t, s)
         })
     }
     OnTaskClaim(e) {
@@ -385,7 +385,7 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData {
         return 0 < this.GetCanReceiveSeasonRewardIds().length || 0 < this.GetCanReceiveSeasonScoreRewardIds().length
     }
     GetExDataRedPointShowState() {
-        return !!this.IsInCycle() && (this.CheckFirstOpenPage() || this.ShouldShowSeasonRewardRedDot() || this.ShouldShowRewardRedDot())
+        return !!this.IsInCycle() && (this.CheckFirstOpenPage() || this.ShouldShowSeasonRewardRedDot() || this.ShouldShowRewardRedDot() || ModelManager_1.ModelManager.WheelTowerModel.HasUnreadSeasonMedalRedDot(this.Y5c))
     }
     GetExDataFinishShowState() {
         var e, t;
@@ -397,6 +397,53 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData {
     }
     GetLevelRecommendTeam(e, t) {
         return this.N_C.get(e)?.get(t) ?? []
+    }
+    Psv(e) {
+        var t = this.bsv.get(e);
+        return t || ((t = ConfigManager_1.ConfigManager.WheelTowerConfig.GetMedalConfigListByGroupId(e)) && 0 !== t.length ? (t = [...t].sort((e, t) => e.Target - t.Target), this.bsv.set(e, t), t) : [])
+    }
+    Asv(e, t, r, i, s) {
+        var n = this.Psv(e);
+        let a = 0,
+            o = 0,
+            h = 0,
+            d = !1;
+        if (0 < n.length) {
+            let e = !1;
+            for (const _ of n) {
+                if (!(_.Target <= i)) {
+                    o = _.Id, h = _.Target, e = !0;
+                    break
+                }
+                a = _.Id
+            }
+            e || (d = !0, h = n[n.length - 1].Target)
+        }
+        return {
+            GroupId: e,
+            SeasonId: t,
+            CycleId: r,
+            Progress: i,
+            CompleteTime: s,
+            CurrentMedalId: a,
+            NextMedalId: o,
+            CurrentTarget: h,
+            IsMaxLevel: d
+        }
+    }
+    ParseMedalInfos(e) {
+        if (this.wsv.clear(), e)
+            for (const r of e) {
+                var t = this.Asv(r.nrv, r.UHn, r.bN_, r.nvs, MathUtils_1.MathUtils.LongToNumber(r.i4m));
+                this.wsv.set(t.GroupId, t)
+            }
+    }
+    GetMedalGroupData(e) {
+        var t = this.wsv.get(e);
+        return t || (0 !== (t = this.Psv(e)).length ? (t = t[0], this.Asv(e, t.SeasonId, t.CycleId, 0, 0)) : void 0)
+    }
+    GetAllMedalGroupData() {
+        return Array.from(this.wsv.values())
     }
 }
 exports.WheelTowerData = WheelTowerData;

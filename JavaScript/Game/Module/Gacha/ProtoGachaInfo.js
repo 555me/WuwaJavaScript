@@ -16,7 +16,7 @@ class ProtoGachaPoolInfo {
 exports.ProtoGachaPoolInfo = ProtoGachaPoolInfo;
 class ProtoGachaInfo {
     constructor(t) {
-        this.Id = 0, this.TodayTimes = 0, this.TotalTimes = 0, this.ItemId = 0, this.GachaConsumes = void 0, this.UsePoolId = 0, this.bKt = [], this.BeginTime = 0, this.EndTime = 0, this.DailyLimitTimes = 0, this.TotalLimitTimes = 0, this.ResourcesId = "", this.GroupId = 0, this.Sort = 0, this.GachaAccumulateId = 0, this.Id = t.s5n, this.TodayTimes = t._9n, this.TotalTimes = t.u9n, this.ItemId = t.L8n, this.GachaConsumes = t.WUs, this.UsePoolId = t.KUs, this.GachaAccumulateId = t.dMp;
+        this.Id = 0, this.TodayTimes = 0, this.TotalTimes = 0, this.ItemId = 0, this.GachaConsumes = void 0, this.UsePoolId = 0, this.bKt = [], this.BeginTime = 0, this.EndTime = 0, this.DailyLimitTimes = 0, this.TotalLimitTimes = 0, this.ResourcesId = "", this.GroupId = 0, this.Sort = 0, this.GachaAccumulateId = 0, this.Id = t.s5n, this.TodayTimes = t._9n, this.TotalTimes = t.u9n, this.ItemId = t.L8n, this.GachaConsumes = t.WUs, this.UsePoolId = t.KUs, this.GachaAccumulateId = t.iIp;
         var i = t.QUs;
         if (i)
             for (const s of i) this.bKt.push(new ProtoGachaPoolInfo(s));

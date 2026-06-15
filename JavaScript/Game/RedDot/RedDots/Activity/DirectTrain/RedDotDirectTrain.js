@@ -36,7 +36,7 @@ class RedDotDirectTrainProEntry extends RedDotBase_1.RedDotBase {
         return !1
     }
     OnCheck(e) {
-        return !!ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.IsProOpen && ModelManager_1.ModelManager.ActivityDirectTrainModel.CheckDirectTrainProEntryRedDot()
+        return !!ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.IsProOpen && (ModelManager_1.ModelManager.DirectTrainModel?.HasUnReadSubActivity() ?? !1)
     }
 }
 exports.RedDotDirectTrainProEntry = RedDotDirectTrainProEntry;

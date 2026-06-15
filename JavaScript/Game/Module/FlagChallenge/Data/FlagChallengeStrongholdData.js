@@ -60,7 +60,7 @@ class FlagChallengeStrongholdData {
     }
     CanTeleport() {
         var e = this.GetMarkId();
-        return !!e && (e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e), !!(e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.EntityConfigId))) && 2 === e.Entity?.GetComponent(146)?.State
+        return !!e && (e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e), !!(e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.EntityConfigId))) && 2 === e.Entity?.GetComponent(147)?.State
     }
     IsUnlocked() {
         return ModelManager_1.ModelManager.FlagChallengeModel.IsTeleportUnlock(this.GetMarkId())

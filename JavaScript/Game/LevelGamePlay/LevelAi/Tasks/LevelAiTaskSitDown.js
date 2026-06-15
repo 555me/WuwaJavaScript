@@ -37,15 +37,15 @@ class LevelAiTaskSitDown extends LevelAiTask_1.LevelAiTask {
         }
     }
     T0m(e) {
-        (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.TargetNpcId)?.Entity)?.GetComponent(334)?.StartSwing(e.SwingDa, e.EntityId, e.SkipSitDown)
+        (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.TargetNpcId)?.Entity)?.GetComponent(336)?.StartSwing(e.SwingDa, e.EntityId, e.SkipSitDown)
     }
     b0m(e) {
-        (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.TargetNpcId)?.Entity)?.GetComponent(334)?.ExitLoopSwing()
+        (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.TargetNpcId)?.Entity)?.GetComponent(336)?.ExitLoopSwing()
     }
     I0m(e) {
         var i = e.PosEntityId;
         if (this.jTe = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i), this.jTe) {
-            var t = this.jTe.Entity.GetComponent(212);
+            var t = this.jTe.Entity.GetComponent(213);
             if (t) {
                 var t = t.GetSubEntityInteractLogicController(),
                     s = this.CreatureDataComponent.Entity.GetComponent(1),

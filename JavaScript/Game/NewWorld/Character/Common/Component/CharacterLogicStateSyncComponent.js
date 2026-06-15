@@ -42,7 +42,7 @@ let CharacterLogicStateSyncComponent = class CharacterLogicStateSyncComponent ex
         }
     }
     OnStart() {
-        return this.Hte = this.Entity.CheckGetComponent(3), this.I5r = this.Entity.CheckGetComponent(188), this.Xjt = this.Entity.GetComponent(0).IsRole(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharSwitchControl, this.OnSwitchControl), this.Xjt && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoUp, this.erC), !0
+        return this.Hte = this.Entity.CheckGetComponent(3), this.I5r = this.Entity.CheckGetComponent(189), this.Xjt = this.Entity.GetComponent(0).IsRole(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharSwitchControl, this.OnSwitchControl), this.Xjt && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoUp, this.erC), !0
     }
     OnActivate() {
         CombatMessageController_1.CombatMessageController.RegisterAfterTick(this, this.U9r);

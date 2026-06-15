@@ -22,16 +22,16 @@ class GameBudgetInterfaceController extends ControllerBase_1.ControllerBase {
         return this.wPa
     }
     static OnInit() {
-        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.yK), this.TK = GameBudgetModeDefine_1.gameBudgetModeNone, this.UHp(this.TK), super.OnInit()
+        return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.yK), this.TK = GameBudgetModeDefine_1.gameBudgetModeNone, this.tzp(this.TK), super.OnInit()
     }
-    static UHp(e) {
+    static tzp(e) {
         PerfSight_1.PerfSight.IsEnable && cpp_1.FKuroPerfSightHelper.BeginExtTag(e.GameBudgetModeName), e.OnEnterMode()
     }
-    static AHp(e) {
+    static izp(e) {
         PerfSight_1.PerfSight.IsEnable && cpp_1.FKuroPerfSightHelper.EndExtTag(e.GameBudgetModeName), e.OnExitMode()
     }
     static OnClear() {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.yK), this.SequenceCamera = void 0, this.AHp(this.TK), super.OnClear()
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged, this.yK), this.SequenceCamera = void 0, this.izp(this.TK), super.OnClear()
     }
     static InitializeEnvironment(e) {
         cpp_1.FKuroGameBudgetAllocatorInterface.InitializeEnvironment(e), cpp_1.FKuroGameBudgetAllocatorInterface.SetUpdateCompensateEnable(0), this.DK && cpp_1.FKuroGameBudgetAllocatorInterface.UpdateMinUpdateFIFOBudgetTime(this.DK), this.RK.Initialize()
@@ -93,7 +93,7 @@ class GameBudgetInterfaceController extends ControllerBase_1.ControllerBase {
         this.IsInPlot = e, this.PK()
     }
     static TryUpdateCenterRoleOffset(e) {
-        e = e.GetComponent(314)?.GetCenterActorLocationOffset();
+        e = e.GetComponent(316)?.GetCenterActorLocationOffset();
         e && this.SetCenterActorLocationOffset(e)
     }
     static PK() {
@@ -104,7 +104,7 @@ class GameBudgetInterfaceController extends ControllerBase_1.ControllerBase {
         return this.TK.Mode
     }
     static BK(e) {
-        this.TK !== e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 36, "[GameBudget]时间预算管理模式更改", ["NewModel", e.GameBudgetModeName], ["OldModel", this.TK.GameBudgetModeName]), this.AHp(this.TK), this.TK = e, this.UHp(this.TK))
+        this.TK !== e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 36, "[GameBudget]时间预算管理模式更改", ["NewModel", e.GameBudgetModeName], ["OldModel", this.TK.GameBudgetModeName]), this.izp(this.TK), this.TK = e, this.tzp(this.TK))
     }
     static OnBudgetModelChange(e) {
         this.BK(e)

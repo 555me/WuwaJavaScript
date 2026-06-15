@@ -4,8 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.UiCameraPhotographerStructure = void 0;
 const UE = require("ue"),
     ActorSystem_1 = require("../../../../Core/Actor/ActorSystem"),
-    CameraController_1 = require("../../../Camera/CameraController"),
     Global_1 = require("../../../Global"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     PhotographDefine_1 = require("../../Photograph/PhotographDefine"),
     UiCameraStructure_1 = require("./UiCameraStructure");
 class UiCameraPhotographerStructure extends UiCameraStructure_1.UiCameraStructure {
@@ -37,11 +37,11 @@ class UiCameraPhotographerStructure extends UiCameraStructure_1.UiCameraStructur
         this.$Uo?.IsValid() && (this.$Uo.DeactivateCamera(), ActorSystem_1.ActorSystem.Put("UiCameraPhotographerStructure.DestroyPhotographer", this.$Uo)), this.$Uo = void 0
     }
     DWi() {
-        var t = CameraController_1.CameraController.FightCamera;
+        var t = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera;
         if (t) return t.GetComponent(5)
     }
     JUo() {
-        var t = CameraController_1.CameraController.FightCamera;
+        var t = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera;
         if (t) {
             t = t.GetComponent(4);
             if (t.Valid) return t.CameraActor

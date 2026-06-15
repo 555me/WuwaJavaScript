@@ -21,7 +21,7 @@ const UE = require("ue"),
     PayShopTagItem_1 = require("./PayShopTagItem");
 class PayShopItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.d3i = !1, this.C3i = !1, this.Pe = void 0, this.g3i = void 0, this.f3i = !1, this.p3i = 0, this.v3i = !1, this.M3i = "", this.E3i = 0, this.S3i = !1, this.y3i = !1, this.Tap = !1, this.I3i = !1, this.T3i = !1, this.L3i = !1, this.D3i = !0, this.K71 = !1, this.RMa = void 0, this.ETf = void 0, this.Lap = void 0, this.Tbp = void 0, this._0p = void 0, this.u0p = !1, this.c0p = "", this.jbe = () => {
+        super(...arguments), this.d3i = !1, this.C3i = !1, this.Pe = void 0, this.g3i = void 0, this.f3i = !1, this.p3i = 0, this.v3i = !1, this.M3i = "", this.E3i = 0, this.S3i = !1, this.y3i = !1, this.Tap = !1, this.I3i = !1, this.T3i = !1, this.L3i = !1, this.D3i = !0, this.K71 = !1, this.RMa = void 0, this.ETf = void 0, this.Lap = void 0, this.DUp = void 0, this.Zvp = void 0, this.eyp = !1, this.typ = "", this.jbe = () => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:ShopItem 点击商品", ["Id", this.Pe.GetGoodsData().Id]), ControllerHolder_1.ControllerHolder.PayShopController.OpenBuyViewByGoodsId(this.Pe, this.ETf), this.RMa && this.RMa(this, this.Pe)
         }, this.R3i = () => {
             if (this.Pe && this.IsUiActiveInHierarchy()) {
@@ -87,7 +87,7 @@ class PayShopItem extends GridProxyAbstract_1.GridProxyAbstract {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DiscountShopTimerRefresh, this.R3i)
     }
     Refresh(t, i, e) {
-        t instanceof PayShopGoods_1.PayShopGoods && (this.Pe = t, this.g3i.Refresh(t.ConvertToPayShopBaseSt(), i, e), this.Z9e(), this.U3i(), this.B2t(), this.A3i(), this.P3i(), this.x3i(), this.Svt(), this.b3i(), this.w3i(), this.B3i(), this.wap(), this.Rbp(), this.d0p())
+        t instanceof PayShopGoods_1.PayShopGoods && (this.Pe = t, this.g3i.Refresh(t.ConvertToPayShopBaseSt(), i, e), this.Z9e(), this.U3i(), this.B2t(), this.A3i(), this.P3i(), this.x3i(), this.Svt(), this.b3i(), this.w3i(), this.B3i(), this.wap(), this.xUp(), this.iyp())
     }
     SetNeedShowOnceBuyLimit(t) {
         this.g3i.SetLeftTimeTextShowOnceBuy(t)
@@ -122,34 +122,34 @@ class PayShopItem extends GridProxyAbstract_1.GridProxyAbstract {
             this.Lap.SetUiActive(this.Tap)
         })) : this.Lap?.SetUiActive(this.Tap)
     }
-    Rbp() {
+    xUp() {
         var t = this.Pe.PayShopId;
         if (PayShopDefine_1.payShopCumulativeTabTypeSet.has(t)) {
             const i = this.Pe.GetItemData().ItemId;
             t = this.GetItem(19).GetOwner();
-            if (this.Tbp) this.Tbp.RefreshCheckButtonVisibility(i);
+            if (this.DUp) this.DUp.RefreshCheckButtonVisibility(i);
             else {
                 const e = new CumulativePayshopContentPanel_1.CumulativePayShopContentPanel;
-                void(this.Tbp = e).CreateByActorAsync(t).then(() => {
+                void(this.DUp = e).CreateByActorAsync(t).then(() => {
                     e.SetUiActive(!0), e.RefreshCheckButtonVisibility(i)
                 })
             }
         }
     }
-    d0p() {
+    iyp() {
         var t = this.Pe.GetItemData().ItemId,
             i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(t),
             e = PayShopDefine_1.payShopNeedOrnamentRoleIconShopSet.has(this.Pe.PayShopId);
-        this.u0p = e && 28 === i, !this.u0p || !(e = ModelManager_1.ModelManager.RoleOrnamentModel.GetRoleOrnamentData(t)?.GetRoleSkinIds()?.[0]) || (t = ((i = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e)?.RoleId) ? ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i) : void 0)?.RoleHeadIconCircle ?? "", StringUtils_1.StringUtils.IsEmpty(t)) ? (this.c0p = "", this._0p?.SetUiActive(!1)) : this.u0p && !this._0p ? (this._0p = new PayShopRoleRoundIconItem_1.PayShopRoleRoundIconItem, this._0p.CreateThenShowByResourceIdAsync("UiItem_ItemBaseC1Head", this.GetItem(19)).then(() => {
-            this.d0p()
-        })) : (this._0p?.SetUiActive(this.u0p), this.c0p !== t && (this.c0p = t, this._0p?.SetIconByPath(t)))
+        this.eyp = e && 28 === i, !this.eyp || !(e = ModelManager_1.ModelManager.RoleOrnamentModel.GetRoleOrnamentData(t)?.GetRoleSkinIds()?.[0]) || (t = ((i = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e)?.RoleId) ? ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i) : void 0)?.RoleHeadIconCircle ?? "", StringUtils_1.StringUtils.IsEmpty(t)) ? (this.typ = "", this.Zvp?.SetUiActive(!1)) : this.eyp && !this.Zvp ? (this.Zvp = new PayShopRoleRoundIconItem_1.PayShopRoleRoundIconItem, this.Zvp.CreateThenShowByResourceIdAsync("UiItem_ItemBaseC1Head", this.GetItem(19)).then(() => {
+            this.iyp()
+        })) : (this.Zvp?.SetUiActive(this.eyp), this.typ !== t && (this.typ = t, this.Zvp?.SetIconByPath(t)))
     }
     A3i() {
         var t = this.Pe.GetDiscountLabel();
         if (0 < t && this.Pe.InLabelShowTime() && this.p3i !== t) {
             this.p3i = t;
             const i = ConfigManager_1.ConfigManager.PayShopConfig.GetShopDiscountLabel(t);
-            if (3 === this.Pe.PayShopId) {
+            if (PayShopDefine_1.payGiftRoutedShopSet.has(this.Pe.PayShopId)) {
                 this.GetItem(4).SetUIActive(!1);
                 const e = new PayShopTagItem_1.PayShopTagItem;
                 t = PayShopDefine_1.payShopTagTypeToResourceId[t];
@@ -183,7 +183,7 @@ class PayShopItem extends GridProxyAbstract_1.GridProxyAbstract {
     U3i() {
         var t = this.GetItem(1),
             i = this.Pe.HasDiscount();
-        if (i && 3 === this.Pe.PayShopId) {
+        if (i && PayShopDefine_1.payGiftRoutedShopSet.has(this.Pe.PayShopId)) {
             t?.SetUIActive(!1);
             var e = 0 !== this.Pe.GetDiscountLabel();
             if (!this.K71 && !e) {

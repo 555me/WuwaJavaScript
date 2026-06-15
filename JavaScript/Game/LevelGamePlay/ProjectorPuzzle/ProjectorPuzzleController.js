@@ -39,25 +39,25 @@ class ProjectorPuzzleController {
     static async NUC(t) {
         var e = await t.WaitForMeshReady(),
             o = ModelManager_1.ModelManager.ProjectorModel;
-        o?.IsActive && (e ? (e = t.AttachActor, o && e?.IsValid() ? (o.AttachActor = e, this.lQC(e, o.InitialAttachRelativeRotator), this.lip(t, o) && this.m0C(t.BackgroundEntityId, t.BackgroundDecalPath) ? ModelManager_1.ModelManager.ProjectorModel?.IsActive && UiManager_1.UiManager.OpenView("ProjectorPuzzleView") : this.CloseGameplay(!0, !0, !1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorPuzzle启动失败，挂点Actor无效"), this.CloseGameplay(!0, !0, !1))) : this.CloseGameplay(!0, !0, !1))
+        o?.IsActive && (e ? (e = t.AttachActor, o && e?.IsValid() ? (o.AttachActor = e, this.lQC(e, o.InitialAttachRelativeRotator), this._ip(t, o) && this.m0C(t.BackgroundEntityId, t.BackgroundDecalPath) ? ModelManager_1.ModelManager.ProjectorModel?.IsActive && UiManager_1.UiManager.OpenView("ProjectorPuzzleView") : this.CloseGameplay(!0, !0, !1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorPuzzle启动失败，挂点Actor无效"), this.CloseGameplay(!0, !0, !1))) : this.CloseGameplay(!0, !0, !1))
     }
     static FUC(t, o) {
         var e, r, a, i = (t, ...e) => {
                 Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, t, ...e), o(!1)
             },
             t = EntitySystem_1.EntitySystem.Get(t);
-        return t ? (t = t.GetComponent(360)) ? (e = t.ProjectorConfig) ? t.Pattern ? !(r = t.TargetRotators) || r.length <= 0 ? i("ProjectorPuzzle启动失败，RotationTargetAngles为空") : t.MeshPath ? (r = t.BackgroundEntityId, a = t.BackgroundDecalPath, r && a ? t : i("ProjectorPuzzle启动失败，背景板配置缺失", ["BackgroundEntityId", r], ["BackgroundDecalPath", a])) : i("ProjectorPuzzle启动失败，被投影物mesh为空") : i("ProjectorPuzzle启动失败，找不到投影仪玩法配置", ["ProjectorPatternId", e.ProjectorPatternId]) : i("ProjectorPuzzle启动失败，缺少ProjectorComponent配置") : i("ProjectorPuzzle启动失败，缺少ProjectorComponent组件") : i("ProjectorPuzzle启动失败，实体不存在")
+        return t ? (t = t.GetComponent(364)) ? (e = t.ProjectorConfig) ? t.Pattern ? !(r = t.TargetRotators) || r.length <= 0 ? i("ProjectorPuzzle启动失败，RotationTargetAngles为空") : t.MeshPath ? (r = t.BackgroundEntityId, a = t.BackgroundDecalPath, r && a ? t : i("ProjectorPuzzle启动失败，背景板配置缺失", ["BackgroundEntityId", r], ["BackgroundDecalPath", a])) : i("ProjectorPuzzle启动失败，被投影物mesh为空") : i("ProjectorPuzzle启动失败，找不到投影仪玩法配置", ["ProjectorPatternId", e.ProjectorPatternId]) : i("ProjectorPuzzle启动失败，缺少ProjectorComponent配置") : i("ProjectorPuzzle启动失败，缺少ProjectorComponent组件") : i("ProjectorPuzzle启动失败，实体不存在")
     }
     static CloseGameplay(t = !1, e = !0, o = !1) {
         var r, a, i, _ = ModelManager_1.ModelManager.ProjectorModel;
         _ && _.IsActive && (t = t ? _.FinishCallback : void 0, r = _.BackgroundDecalEffectId, a = this._QC, i = this.uQC, this.sQC(), this.aQC("[ProjectorPuzzleController] ClearPendingBeforeCloseGameplay"), this.hQC(), EffectSystem_1.EffectSystem.IsValid(r) ? (EffectSystem_1.EffectSystem.StopEffectById(r, "[ProjectorPuzzleController] DelayStopBackgroundDecal", !1), a?.IsValid() ? (this.dQC = a, this.mQC = i, this.gQC(), this.fQC = TimerSystem_1.TimerSystem.Delay(() => {
             this.fQC = void 0, this.aQC("[ProjectorPuzzleController] DelayRemoveAssistantActor"), this.hQC()
-        }, BACKGROUND_DECAL_DELAY_REMOVE_ASSISTANT_ACTOR, void 0, "[ProjectorPuzzleController] DelayRemoveAssistantActor")) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorPuzzle准备延迟移除辅助Actor时对象已失效", ["BackgroundEntityId", i])) : a?.IsValid() && cpp_1.FKuroGameBudgetAllocatorInterface.RemoveAssistantActor(a), this._QC = void 0, this.uQC = 0, this._ip(), this.uip(_), _.Reset(), e && UiManager_1.UiManager.CloseView("ProjectorPuzzleView"), t?.(o))
+        }, BACKGROUND_DECAL_DELAY_REMOVE_ASSISTANT_ACTOR, void 0, "[ProjectorPuzzleController] DelayRemoveAssistantActor")) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorPuzzle准备延迟移除辅助Actor时对象已失效", ["BackgroundEntityId", i])) : a?.IsValid() && cpp_1.FKuroGameBudgetAllocatorInterface.RemoveAssistantActor(a), this._QC = void 0, this.uQC = 0, this.uip(), this.cip(_), _.Reset(), e && UiManager_1.UiManager.CloseView("ProjectorPuzzleView"), t?.(o))
     }
     static ResetGameplay() {
         var t = ModelManager_1.ModelManager.ProjectorModel,
             e = t?.AttachActor;
-        t && t.IsActive && e?.IsValid() && (t.IsCompleted = !1, this._ip(), t.ResetInputState(), this.cQC(e, t.InitialAttachRelativeRotator))
+        t && t.IsActive && e?.IsValid() && (t.IsCompleted = !1, this.uip(), t.ResetInputState(), this.cQC(e, t.InitialAttachRelativeRotator))
     }
     static BeginInput(t, e, o, r) {
         var a = ModelManager_1.ModelManager.ProjectorModel;
@@ -73,7 +73,7 @@ class ProjectorPuzzleController {
     }
     static Update(t, e = 0) {
         var o = ModelManager_1.ModelManager.ProjectorModel;
-        o?.IsActive && !o.IsCompleted && (Math.abs(e) > MathUtils_1.MathUtils.SmallNumber && this.yMC(e, t), this.C0C(), this.cip(), this.dip(t))
+        o?.IsActive && !o.IsCompleted && (Math.abs(e) > MathUtils_1.MathUtils.SmallNumber && this.yMC(e, t), this.C0C(), this.dip(), this.mip(t))
     }
     static UpdateStickRotation(t, e, o) {
         var r, a = ModelManager_1.ModelManager.ProjectorModel,
@@ -82,7 +82,7 @@ class ProjectorPuzzleController {
     }
     static m0C(t, e) {
         var o, r, a, i = ModelManager_1.ModelManager.ProjectorModel;
-        return !(!i?.IsActive || ((r = (ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(t))?.Entity) && r.IsInit ? (o = (r = r.GetComponent(217))?.Owner)?.IsValid() ? (r = r?.GetActorInSceneInteraction(BACKGROUND_DECAL_ATTACH_ACTOR_KEY))?.IsValid() ? ((a = new UE.TransformDouble).SetLocation(r.D_K2_GetActorLocation()), a.SetRotation(r.K2_GetActorQuaternion()), a = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, a, e, "[ProjectorPuzzleController] SpawnBackgroundDecal"), EffectSystem_1.EffectSystem.IsValid(a) ? (EffectSystem_1.EffectSystem.GetEffectActor(a)?.K2_AttachToActor(r, void 0, 2, 2, 2, !1), i.BackgroundDecalEffectId = a, i.BackgroundActor = o, this.uQC = t, this._QC = r, cpp_1.FKuroGameBudgetAllocatorInterface.AddAssistantActor(r), 0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorPuzzle背景贴花加载失败", ["decalPath", e], ["BackgroundEntityId", t], ["EffectcID", a]), 1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorPuzzle背景贴花挂点Actor无效", ["BackgroundEntityId", t], ["AttachActorKey", BACKGROUND_DECAL_ATTACH_ACTOR_KEY]), 1) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorPuzzle背景板Actor无效", ["BackgroundEntityId", t]), 1) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorPuzzle背景板实体无效", ["BackgroundEntityId", t]), 1)))
+        return !(!i?.IsActive || ((r = (ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(t))?.Entity) && r.IsInit ? (o = (r = r.GetComponent(218))?.Owner)?.IsValid() ? (r = r?.GetActorInSceneInteraction(BACKGROUND_DECAL_ATTACH_ACTOR_KEY))?.IsValid() ? ((a = new UE.TransformDouble).SetLocation(r.D_K2_GetActorLocation()), a.SetRotation(r.K2_GetActorQuaternion()), a = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, a, e, "[ProjectorPuzzleController] SpawnBackgroundDecal"), EffectSystem_1.EffectSystem.IsValid(a) ? (EffectSystem_1.EffectSystem.GetEffectActor(a)?.K2_AttachToActor(r, void 0, 2, 2, 2, !1), i.BackgroundDecalEffectId = a, i.BackgroundActor = o, this.uQC = t, this._QC = r, cpp_1.FKuroGameBudgetAllocatorInterface.AddAssistantActor(r), 0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorPuzzle背景贴花加载失败", ["decalPath", e], ["BackgroundEntityId", t], ["EffectcID", a]), 1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorPuzzle背景贴花挂点Actor无效", ["BackgroundEntityId", t], ["AttachActorKey", BACKGROUND_DECAL_ATTACH_ACTOR_KEY]), 1) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorPuzzle背景板Actor无效", ["BackgroundEntityId", t]), 1) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorPuzzle背景板实体无效", ["BackgroundEntityId", t]), 1)))
     }
     static gQC() {
         var t, e;
@@ -156,19 +156,19 @@ class ProjectorPuzzleController {
     static cQC(t, e) {
         t.K2_SetActorRelativeRotation(e.ToUeRotator(), !1, void 0, !1)
     }
-    static dip(t) {
+    static mip(t) {
         var e, o, r, a, i = ModelManager_1.ModelManager.ProjectorModel;
         i?.IsActive && (e = i.AttachActor)?.IsValid() && (o = i.FrameDragAngle, r = i.FrameStickAngle, i.FrameDragAngle = 0, i.FrameStickAngle = 0, t = t * MathUtils_1.MathUtils.MillisecondToSecond, (a = o + r > MathUtils_1.MathUtils.SmallNumber && 0 < t) && i.RotationAudioHandle <= 0 ? i.RotationAudioHandle = AudioSystem_1.AudioSystem.PostEvent(ROTATION_LOOP_AUDIO_EVENT, e) : !a && 0 < i.RotationAudioHandle && (AudioSystem_1.AudioSystem.ExecuteAction(i.RotationAudioHandle, 0), i.RotationAudioHandle = 0), 0 < t) && (i = (a = i.RotationSpeed * MathCommon_1.MathCommon.DegToRad) > MathUtils_1.MathUtils.SmallNumber ? MathUtils_1.MathUtils.Clamp(r / t / a, 0, 1) : 0, r = DRAG_RTPC_MAX_ANGULAR_VELOCITY > MathUtils_1.MathUtils.SmallNumber ? MathUtils_1.MathUtils.Clamp(o / t / DRAG_RTPC_MAX_ANGULAR_VELOCITY, 0, 1) : 0, a = Math.max(i, r), AudioSystem_1.AudioSystem.SetRtpcValue(ROTATION_RTPC_NAME, a, {
             Actor: e
         }))
     }
-    static _ip() {
+    static uip() {
         var t = ModelManager_1.ModelManager.ProjectorModel;
         t && (0 < t.RotationAudioHandle && (AudioSystem_1.AudioSystem.ExecuteAction(t.RotationAudioHandle, 0), t.RotationAudioHandle = 0), t.FrameDragAngle = 0, t.FrameStickAngle = 0, (t = t.AttachActor)?.IsValid()) && AudioSystem_1.AudioSystem.SetRtpcValue(ROTATION_RTPC_NAME, 0, {
             Actor: t
         })
     }
-    static lip(a, t) {
+    static _ip(a, t) {
         var e = a.ProjectedActor;
         if (!e?.IsValid()) return !1;
         e = e.StaticMeshComponent?.StaticMesh;
@@ -182,7 +182,7 @@ class ProjectorPuzzleController {
                 if (i.IsValid() && _.IsValid())
                     if (t?.IsValid())
                         if (a.Valid) {
-                            var o = a.Entity.GetComponent(217);
+                            var o = a.Entity.GetComponent(218);
                             if (o) {
                                 o = o.GetActorInSceneInteraction(SPOT_LIGHT_KEY);
                                 if (o?.IsValid()) {
@@ -191,19 +191,19 @@ class ProjectorPuzzleController {
                                         for (let t = 0; t < _.GetNumMaterials(); t++) _.SetMaterial(t, r);
                                         t = Vector_1.Vector.Create(o.D_K2_GetActorLocation()), o = new UE.LinearColor(t.X, t.Y, t.Z, 0), t = (r.SetVectorParameterValue(SHADOW_COMPENSATION_LIGHT_POINT_POS_NAME, o), a.ProjectedActor);
                                         t?.IsValid() && (i.D_K2_SetActorLocationAndRotation(t.D_K2_GetActorLocation(), t.K2_GetActorRotation(), !1, void 0, !1), i.D_SetActorScale3D(new UE.VectorDouble(SHADOW_COMPENSATION_SCALE, SHADOW_COMPENSATION_SCALE, SHADOW_COMPENSATION_SCALE)))
-                                    } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorPuzzle阴影补偿动态材质实例创建失败"), this.uip(e)
-                                } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorComponent找不到Light挂点Actor", ["Key", SPOT_LIGHT_KEY]), this.uip(e)
-                            } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorComponent找不到SceneItemActorComponent组件"), this.uip(e)
-                        } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorPuzzle阴影补偿材质回调时ProjectorComponent已失效"), this.uip(e);
-            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorPuzzle阴影补偿材质加载失败", ["MaterialPath", SHADOW_COMPENSATION_MATERIAL_PATH]), this.uip(e);
+                                    } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorPuzzle阴影补偿动态材质实例创建失败"), this.cip(e)
+                                } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorComponent找不到Light挂点Actor", ["Key", SPOT_LIGHT_KEY]), this.cip(e)
+                            } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorComponent找不到SceneItemActorComponent组件"), this.cip(e)
+                        } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorPuzzle阴影补偿材质回调时ProjectorComponent已失效"), this.cip(e);
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("ProjectorPuzzle", 100, "ProjectorPuzzle阴影补偿材质加载失败", ["MaterialPath", SHADOW_COMPENSATION_MATERIAL_PATH]), this.cip(e);
             else e.ShadowCompensationActor = void 0
         }), t.ShadowCompensationActor = i, !0) : (ActorSystem_1.ActorSystem.Put("[ProjectorPuzzleController] ShadowActorNoMeshComp", i), !1)
     }
-    static cip() {
+    static dip() {
         var t, e = ModelManager_1.ModelManager.ProjectorModel;
         e?.IsActive && (t = e.ShadowCompensationActor)?.IsValid() && (e = e.AttachActor)?.IsValid() && (e = e.K2_GetActorRotation(), t.K2_SetActorRotation(e, !1))
     }
-    static uip(t) {
+    static cip(t) {
         var e = t.ShadowCompensationActor;
         e?.IsValid() && ActorSystem_1.ActorSystem.Put("[ProjectorPuzzleController] ReleaseShadowCompensationActor", e), t.ShadowCompensationActor = void 0
     }

@@ -14,7 +14,7 @@ class PhantomArenaNpcMarkItemView extends ConfigMarkItemView_1.ConfigMarkItemVie
         this.Rsf = new PhantomArenaMapNpcUi_1.PhantomArenaMapNpcUi, await this.Rsf.CreateThenShowByResourceIdAsync("UiItem_SoundRemnantArenaNpc", this.RootItem), this.GetItem(0)?.SetUIActive(!0), this.Rsf?.SetActive(!1)
     }
     OnSafeUpdate(e, t, a) {
-        ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkTypeVisible(this.Holder.MapType, this.Holder.MarkType) ?? !1 ? (this.GetItem(0)?.SetUIActive(!1), this.Rsf?.SetData(this.Holder.MarkId), this.Rsf?.SetActive(!0)) : (this.GetItem(0)?.SetUIActive(!0), this.Rsf?.SetActive(!1))
+        ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkType(this.Holder.MapType, this.Holder.MarkType) ?? !1 ? (this.GetItem(0)?.SetUIActive(!1), this.Rsf?.SetData(this.Holder.MarkId), this.Rsf?.SetActive(!0)) : (this.GetItem(0)?.SetUIActive(!0), this.Rsf?.SetActive(!1))
     }
     CreateSelectHandle(e) {
         return new PhantomArenaNpcMarkItemSelectHandle_1.PhantomArenaNpcMarkItemSelectHandle(e)

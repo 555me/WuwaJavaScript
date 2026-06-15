@@ -51,7 +51,7 @@ class RacingBetsDiceCommand extends RacingBetsCommandBase_1.RacingBetsCommandBas
     }
     async qG1() {
         var e, i;
-        this.IsAborted || (AudioSystem_1.AudioSystem.PostEvent("play_ui_fx_spl_rsnt_weapon_cam_in"), e = 0 === Time_1.Time.TimeDilation ? 1 : Time_1.Time.TimeDilation, e = RacingBetsDefine_1.RACING_BETS_FREE_CAMERA_TO_DICE_CAMERA_TIME / e, this.Location.FromUeVector(this.$v1.D_K2_GetActorLocation()), this.Rotator.FromUeRotator(this.$v1.K2_GetActorRotation()), i = this.CU1(this.$v1.GetCineCameraComponent()), ControllerHolder_1.ControllerHolder.CameraController.FreeCamera.LogicComponent.ApplyCameraBlend(this.Location, this.Rotator, 0, e, ModelManager_1.ModelManager.DangoGlobalModel.Config.BeforeMoveCameraCurve, i, void 0), await TimerSystem_1.FlowTimeTimerSystem.Wait(e * TimeUtil_1.TimeUtil.InverseMillisecond))
+        this.IsAborted || (AudioSystem_1.AudioSystem.PostEvent("play_ui_fx_spl_rsnt_weapon_cam_in"), e = 0 === Time_1.Time.TimeDilation ? 1 : Time_1.Time.TimeDilation, e = RacingBetsDefine_1.RACING_BETS_FREE_CAMERA_TO_DICE_CAMERA_TIME / e, this.Location.FromUeVector(this.$v1.D_K2_GetActorLocation()), this.Rotator.FromUeRotator(this.$v1.K2_GetActorRotation()), i = this.CU1(this.$v1.GetCineCameraComponent()), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FreeCamera.LogicComponent.ApplyCameraBlend(this.Location, this.Rotator, 0, e, ModelManager_1.ModelManager.DangoGlobalModel.Config.BeforeMoveCameraCurve, i, void 0), await TimerSystem_1.FlowTimeTimerSystem.Wait(e * TimeUtil_1.TimeUtil.InverseMillisecond))
     }
     async eb1() {
         var e;

@@ -26,7 +26,7 @@ class AiWeaponNet {
     }
     SendHoldWeaponPushOnSafe(e, t) {
         var r = EntitySystem_1.EntitySystem.Get(t);
-        return !!r && !!r.GetComponent(157).CanBeUsed() && this.SendHoldWeaponPush(e, t)
+        return !!r && !!r.GetComponent(158).CanBeUsed() && this.SendHoldWeaponPush(e, t)
     }
     SendHoldWeaponPush(e, t) {
         var r = new Protocol_1.Aki.Protocol.Jcs;

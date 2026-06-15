@@ -236,7 +236,7 @@ class WeeklyRogueController extends ActivityControllerBase_1.ActivityControllerB
     cJu() {
         if (ModelManager_1.ModelManager.WeeklyRogueModel?.CheckIsInWeeklyRogue()) {
             var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity,
-                o = e.GetComponent(187),
+                o = e.GetComponent(188),
                 r = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.GetCycleConfig()?.LinkId;
             if (r) {
                 r = ConfigManager_1.ConfigManager.BattleLinkConfig?.GetLinkDataConfig(r);
@@ -262,7 +262,7 @@ class WeeklyRogueController extends ActivityControllerBase_1.ActivityControllerB
     yBu() {
         if (this.vBu && 0 !== this.vBu.length) {
             if (ModelManager_1.ModelManager.WeeklyRogueModel?.CheckIsInWeeklyRogue()) {
-                var e = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(187);
+                var e = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(188);
                 if (e) {
                     Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 17, "周常肉鸽离开Link爆发状态, 移除Buff");
                     for (const o of this.vBu) e.RemoveBuff(o, -1, "周常肉鸽离开Link爆发状态")

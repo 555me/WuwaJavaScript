@@ -24,7 +24,7 @@ let VehicleMovementSyncComponent = VehicleMovementSyncComponent_1 = class Vehicl
         super(...arguments), this.InputComp = void 0, this.VehicleMoveComp = void 0, this.PerformComp = void 0, this.Li_ = 0
     }
     OnStart() {
-        return !!super.OnStart() && (this.InputComp = this.Entity.GetComponent(256), this.VehicleMoveComp = this.Entity.GetComponent(252), this.PerformComp = this.Entity.GetComponent(249), this.SingleModeSendInterval = this.GetSingleModeMoveSyncInterval(), !0)
+        return !!super.OnStart() && (this.InputComp = this.Entity.GetComponent(257), this.VehicleMoveComp = this.Entity.GetComponent(253), this.PerformComp = this.Entity.GetComponent(250), this.SingleModeSendInterval = this.GetSingleModeMoveSyncInterval(), !0)
     }
     DefaultEnableMovementSync() {
         return !0
@@ -61,5 +61,5 @@ let VehicleMovementSyncComponent = VehicleMovementSyncComponent_1 = class Vehicl
         return "Motorcycle" !== this.PerformComp?.VehicleType ? 1 : MOTORCYCLE_MOVE_SYNC_INTERVAL
     }
 };
-VehicleMovementSyncComponent.VehiclePathRatioSyncInterval = 2, VehicleMovementSyncComponent = VehicleMovementSyncComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(259)], VehicleMovementSyncComponent), exports.VehicleMovementSyncComponent = VehicleMovementSyncComponent;
+VehicleMovementSyncComponent.VehiclePathRatioSyncInterval = 2, VehicleMovementSyncComponent = VehicleMovementSyncComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(260)], VehicleMovementSyncComponent), exports.VehicleMovementSyncComponent = VehicleMovementSyncComponent;
 //# sourceMappingURL=VehicleMovementSyncComponent.js.map

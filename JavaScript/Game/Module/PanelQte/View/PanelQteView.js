@@ -61,7 +61,7 @@ class PanelQteView extends UiTickViewBase_1.UiTickViewBase {
     }
     PlayCameraShake() {
         var e;
-        this.CameraShakeType && (e = ModelManager_1.ModelManager.CameraModel.CameraLocation, CameraController_1.CameraController.PlayWorldCameraShake(this.CameraShakeType, e.ToUeVector(), 0, CAMERA_SHAKE_OUTER_RADIUS, 1, !1))
+        this.CameraShakeType && (e = ModelManager_1.ModelManager.CameraModel.MainModel.CameraLocation, CameraController_1.CameraController.PlayWorldCameraShake(this.CameraShakeType, e.ToUeVector(), 0, CAMERA_SHAKE_OUTER_RADIUS, 1, !1))
     }
     ClearCameraShake() {
         this.CameraShakeOnInput = !1, this.CameraShakeType = void 0, this.LoadCameraShakeHandleId !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.LoadCameraShakeHandleId), this.LoadCameraShakeHandleId = ResourceSystem_1.ResourceSystem.InvalidId)
@@ -71,7 +71,7 @@ class PanelQteView extends UiTickViewBase_1.UiTickViewBase {
     }
     AddBuff() {
         var e, t, i;
-        this.BuffId && !(Time_1.Time.WorldTime < this.BuffEnableTime) && (this.BuffEnableTime = Time_1.Time.WorldTime + this.BuffCd, t = (e = ModelManager_1.ModelManager.PanelQteModel.GetContext()).GetSourceEntity()) && (i = t.GetComponent(0).GetCreatureDataId(), t.GetComponent(187)?.AddBuff(this.BuffId, {
+        this.BuffId && !(Time_1.Time.WorldTime < this.BuffEnableTime) && (this.BuffEnableTime = Time_1.Time.WorldTime + this.BuffCd, t = (e = ModelManager_1.ModelManager.PanelQteModel.GetContext()).GetSourceEntity()) && (i = t.GetComponent(0).GetCreatureDataId(), t.GetComponent(188)?.AddBuff(this.BuffId, {
             InstigatorId: i,
             Reason: "界面QTE输入时添加",
             PreMessageId: e.PreMessageId

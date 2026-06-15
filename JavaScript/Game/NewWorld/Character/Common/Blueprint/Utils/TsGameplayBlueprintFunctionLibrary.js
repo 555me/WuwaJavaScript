@@ -62,37 +62,37 @@ const puerts_1 = require("puerts"),
 class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     Constructor() {}
     static ContainsTag(t, e) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 220);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 221);
         return !(!t?.Valid || !e) && t.HasTag(e.TagId)
     }
     static AddTag(t, e) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 220);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 221);
         t?.Valid && e && t.AddTag(e.TagId)
     }
     static AddTagWithDuration(t, e, i) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 187);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 188);
         !t?.Valid || !i || e <= 0 || t.AddTagWithReturnHandle([i.TagId], e)
     }
     static AddTagByName(t, e) {
-        var i = EntitySystem_1.EntitySystem.GetComponent(t, 220);
+        var i = EntitySystem_1.EntitySystem.GetComponent(t, 221);
         i?.Valid && void 0 !== (e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)) && (i.AddTag(e), i = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(t), t = StringUtils_1.StringUtils.Format("GmAddTag {0} {1} 1", i.toString(), e.toString()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RunGm, t))
     }
     static RemoveTag(t, e) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 220);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 221);
         t?.Valid && e && t.RemoveTag(e.TagId)
     }
     static RemoveTagByName(t, e) {
-        var i = EntitySystem_1.EntitySystem.GetComponent(t, 220);
+        var i = EntitySystem_1.EntitySystem.GetComponent(t, 221);
         i?.Valid && void 0 !== (e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)) && (i.RemoveTag(e), i = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(t), t = StringUtils_1.StringUtils.Format("GmRemoveTag {0} {1}", i.toString(), e.toString()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RunGm, t))
     }
     static AddCue(t, e, i) {
-        var r = EntitySystem_1.EntitySystem.GetComponent(e, 241);
+        var r = EntitySystem_1.EntitySystem.GetComponent(e, 242);
         r?.Valid && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t || e), r.AddCue(Number(i), {
             Instigator: t
         }))
     }
     static RemoveCue(t, e) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 241);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 242);
         t?.Valid && t.RemoveCue(Number(e))
     }
     static SetGameplayCueEffectForceRecycle(t, e) {
@@ -103,11 +103,11 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         return EntitySystem_1.EntitySystem.GetComponent(t, 3)?.IsAutonomousProxy ?? !1
     }
     static RemoveActiveGameplayEffect(t, e, i = -1) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 187);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 188);
         return !!t?.Valid && 0 < t.RemoveBuffByHandle(e.Handle, i)
     }
     static RemoveBuffByTag(t, e) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 187);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 188);
         t?.Valid && e && t.RemoveBuffByTag(e.TagId, "蓝图通过Tag移除Buff")
     }
     static AddPassiveSkill(t, e) {
@@ -120,7 +120,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     static SetPassiveGaSkillId(t, e) {}
     static AddBuffForDebug(t, e, i) {
         var r, t = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(t);
-        t && ((r = EntitySystem_1.EntitySystem.GetComponent(e, 225)) ? r.AddBuffForDebug(Number(i), {
+        t && ((r = EntitySystem_1.EntitySystem.GetComponent(e, 226)) ? r.AddBuffForDebug(Number(i), {
             InstigatorId: t,
             Reason: "AddBuffForDebug"
         }) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 19, "添加buff对象没有BuffComponent", ["TargetEntityId", e], ["BuffId", i]))
@@ -152,7 +152,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
                 var l = EntitySystem_1.EntitySystem.GetComponent(i, 44)?.GetSkill(Number(a));
                 let t = l?.MNc,
                     e = l?.AbilityClass?.GetName();
-                t || (l = EntitySystem_1.EntitySystem.GetComponent(i, 0).GetSummonerId(), e = (0 < l ? (l = (ModelManager_1.ModelManager.CreatureModel.GetEntity(l)?.Entity)?.GetComponent(44), t = l?.GetSkill(Number(a))?.MNc, l?.GetSkill(Number(a))) : (l = TsGameplayBlueprintFunctionLibrary.TryGetSummonedEntitySkill(i, Number(a)), t = l?.MNc, l))?.AbilityClass?.GetName()), r instanceof TsBaseCharacter_1.default && ((i = r.CharacterActorComponent.Entity.CheckGetComponent(187)) ? i.AddBuff(Number(n), {
+                t || (l = EntitySystem_1.EntitySystem.GetComponent(i, 0).GetSummonerId(), e = (0 < l ? (l = (ModelManager_1.ModelManager.CreatureModel.GetEntity(l)?.Entity)?.GetComponent(44), t = l?.GetSkill(Number(a))?.MNc, l?.GetSkill(Number(a))) : (l = TsGameplayBlueprintFunctionLibrary.TryGetSummonedEntitySkill(i, Number(a)), t = l?.MNc, l))?.AbilityClass?.GetName()), r instanceof TsBaseCharacter_1.default && ((i = r.CharacterActorComponent.Entity.CheckGetComponent(188)) ? i.AddBuff(Number(n), {
                     InstigatorId: s,
                     Reason: `技能${a}GA${e}的buff添加`,
                     PreMessageId: t,
@@ -162,15 +162,15 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         }
     }
     static RemoveBuffById(t, e, i) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 225);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 226);
         t?.Valid && t.RemoveBuff(Number(e), i, "从蓝图移除Buff")
     }
     static GetBuffCountById(t, e, i) {
-        t = EntitySystem_1.EntitySystem.Get(t).GetComponent(225);
+        t = EntitySystem_1.EntitySystem.Get(t).GetComponent(226);
         return t?.Valid ? t.GetBuffTotalStackById(Number(e), i) : 0
     }
     static AddGameplayCueLocal(t, e, i) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 225);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 226);
         t?.Valid && (i = [Number(i)], t.AddGameplayCue(i, e, "蓝图AddGameplayCueLocal"))
     }
     static GetGeDebugString(t) {
@@ -192,7 +192,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         return EntitySystem_1.EntitySystem.GetComponent(t, 82)?.GetShieldValue(e) ?? 0
     }
     static GetBuffDebugStringsNoBlueprint(t, e = "") {
-        var i = EntitySystem_1.EntitySystem.GetComponent(t, 187),
+        var i = EntitySystem_1.EntitySystem.GetComponent(t, 188),
             t = EntitySystem_1.EntitySystem.GetComponent(t, 24);
         return (i?.GetDebugBuffString(e) ?? "未找到buff组件") + "\n" + t?.GetShieldDebugString()
     }
@@ -253,7 +253,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         for (const o of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) r.has(o.Id) || (t = (t = o?.Entity?.GetComponent(3)?.Actor?.GetName()) ? `${o.constructor.name}_${o.Id}[${t}]` : o.constructor.name + "_" + o.Id, t = new UE.Layer(e, o.Id + "," + t), e.AddItem(t))
     }
     static GetEntityActorName(t) {
-        if (t) return t.GetComponent(225) && t.GetComponent(44) && t.GetComponent(1) ? t.GetComponent(1)?.Owner?.GetName() : Info_1.Info.IsPlayInEditor && t?.GetComponent(225)?.IsTeamBuffComponent() ? "PlayerEntity" : void 0
+        if (t) return t.GetComponent(226) && t.GetComponent(44) && t.GetComponent(1) ? t.GetComponent(1)?.Owner?.GetName() : Info_1.Info.IsPlayInEditor && t?.GetComponent(226)?.IsTeamBuffComponent() ? "PlayerEntity" : void 0
     }
     static RefreshEntityComboBox(e) {
         var t, i = e.GetOptionCount(),
@@ -282,7 +282,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static RefreshBuffListView(t, e, i = "") {
         var r = [...i.matchAll(/[0-9]+/g)].map(t => t[0] ?? ""),
-            n = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(225);
+            n = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(226);
         if (n) {
             var a, o, s = e.GetListItems(),
                 l = new Set;
@@ -292,14 +292,14 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
                 void 0 === c || l.has(c.Handle) || 0 < r.length && !r.some(t => String(c.Id).startsWith(t)) ? e.RemoveItem(y) : l.add(c.Handle)
             }
             for (const u of n.GetAllBuffs()) l.has(u.Handle) || 0 < r.length && !r.some(t => String(u.Id).startsWith(t)) || (a = new UE.Layer(e, t + "," + u.Handle), e.AddItem(a));
-            if ((0, RegisterComponent_1.isComponentInstance)(n, 205) && n.GetFormationBuffComp())
+            if ((0, RegisterComponent_1.isComponentInstance)(n, 206) && n.GetFormationBuffComp())
                 for (const _ of n.GetFormationBuffComp().GetAllBuffs()) l.has(_.Handle) || 0 < r.length && !r.some(t => String(_.Id).startsWith(t)) || (o = new UE.Layer(e, t + "," + _.Handle), e.AddItem(o))
         } else e.ClearListItems()
     }
     static GetDebugBuff(t, e) {
-        var t = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(225),
+        var t = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(226),
             i = t?.GetBuffByHandle(e);
-        return i || (!i && (0, RegisterComponent_1.isComponentInstance)(t, 205) ? t.GetFormationBuffComp().GetBuffByHandle(e) : void 0)
+        return i || (!i && (0, RegisterComponent_1.isComponentInstance)(t, 206) ? t.GetFormationBuffComp().GetBuffByHandle(e) : void 0)
     }
     static GetBuffIdByHandle(t, e) {
         t = TsGameplayBlueprintFunctionLibrary.GetDebugBuff(t, e);
@@ -310,7 +310,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static GetBuffDescByHandle(t, e) {
         t = TsGameplayBlueprintFunctionLibrary.GetDebugBuff(t, e), e = t?.Config?.Desc ?? "Invalid";
-        return (0, RegisterComponent_1.isComponentInstance)(t?.GetOwnerBuffComponent(), 214) ? `【编队buff】
+        return (0, RegisterComponent_1.isComponentInstance)(t?.GetOwnerBuffComponent(), 215) ? `【编队buff】
 ` + e : e
     }
     static GetBuffActivateByHandle(t, e) {
@@ -350,7 +350,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
             n += `附加标签 ${GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)}
 `
         });
-        for (const o of i.BuffEffectManager?.GetEffectsByHandle(a.Handle) ?? []) n += `持续效果 ${""}(cd:${(i.GetBuffEffectCd(o.BuffId,o.Index)/CommonDefine_1.MILLIONSECOND_PER_SECOND).toFixed(1)}s)
+        for (const o of i.BuffEffectManager?.GetEffectsByHandle(a.Handle) ?? []) n += `持续效果 ${""}(cd:${(i.GetBuffEffectCd(o.BuffId,o.Index)/CommonDefine_1.MILLIONSECOND_PER_SECOND).toFixed(1)}s${i.GetTargetCdDebugStr(o.BuffId,o.Index)})
 `;
         for (const s of a.Config.EffectInfos) {
             var r = s.ExecutionEffect;
@@ -396,10 +396,10 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         EntitySystem_1.EntitySystem.GetComponent(t, 24)?.DebugResetBaseValue(e, i)
     }
     static GetAttributeCurrentValue(t, e) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 185)?.GetCurrentValue(e)
+        return EntitySystem_1.EntitySystem.GetComponent(t, 186)?.GetCurrentValue(e)
     }
     static GetAttributeBaseValue(t, e) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 185)?.GetBaseValue(e)
+        return EntitySystem_1.EntitySystem.GetComponent(t, 186)?.GetBaseValue(e)
     }
     static SetRageModeId(t, e) {
         EntitySystem_1.EntitySystem.GetComponent(t, 68)?.SetRageModeId(e)
@@ -844,7 +844,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         t?.Valid && t.EndSkillMontage(Number(e), i)
     }
     static BeginAddMoveByInputDirect(t, e, i, r, n) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 286)?.SpecialSkill;
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 287)?.SpecialSkill;
         t && t.BeginAddMoveByInputDirect?.(e, i, r, n)
     }
     static BeginAbsoluteTimeStop(t, e, i = !0) {
@@ -860,19 +860,19 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         SkillUtils_1.SkillUtils.EndTimeStopRequest(t)
     }
     static EndAddMoveByInputDirect(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 286)?.SpecialSkill;
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 287)?.SpecialSkill;
         t && t.EndAddMoveByInputDirect?.()
     }
     static CanActivateFixHook(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 109);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 110);
         return !!t?.Valid && t.CanActivateFixHook()
     }
     static FixHookTargetLocation(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 109);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 110);
         if (t?.Valid) return t.GetCurrentTargetLocation().ToUeVector()
     }
     static FixHookTargetPathways(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 109);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 110);
         if (t?.Valid) {
             var e = t.GetCurrentPathways();
             if (e) {
@@ -885,55 +885,55 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         }
     }
     static FixHookTargetEnterPortalCapture(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 109);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 110);
         if (t?.Valid) return t.GetCurrentTargetEnterPortalCapture()
     }
     static FixHookTargetActor(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 109);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 110);
         if (t?.Valid) return t.GetCurrentTargetActor()
     }
     static FixHookTargetIsSuiGuangType(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 109);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 110);
         return !!t?.Valid && t.GetTargetIsSuiGuangType()
     }
     static GetHookTargetType(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 109);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 110);
         return t?.Valid ? t.GetTargetType() : 0
     }
     static FixHookTargetForward(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 109);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 110);
         if (t?.Valid) return t.GetCurrentTargetForward()
     }
     static NextFixHookTargetLocation(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 109);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 110);
         if (t?.Valid) return t.GetNextTargetLocation()
     }
     static FixHookTargetInheritSpeed(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 109);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 110);
         return !!t?.Valid && t.GetInheritSpeed()
     }
     static FixHookTargetIsClimb(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 109);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 110);
         return !!t?.Valid && t.GetIsClimb()
     }
     static SetIsHookEndByInterrupt(t, e) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 109);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 110);
         t?.Valid && t.SetIsHookEndByInterrupt(e)
     }
     static FixHookIsSummitPoint(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 109);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 110);
         return !!t?.Valid && (t.GetCurrentTarget()?.IsSummitPoint ?? !1)
     }
     static FixHookIsNormalPoint(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 109);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 110);
         return !!t?.Valid && (t.GetCurrentTarget()?.IsNormalHookPoint ?? !1)
     }
     static GetHookOverrideSpeed(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 109);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 110);
         return t?.Valid ? t.GetCurrentTarget()?.HookOverrideSpeed ?? -1 : -1
     }
     static FixHookIsGravityPoint(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 109);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 110);
         return !!t?.Valid && (t.GetCurrentTarget()?.IsGravityHookPoint ?? !1)
     }
     static FixHookTargetEntityId(t) {
@@ -941,22 +941,22 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         if (t) return t.Id
     }
     static SlashHookPointHasLookAtConfig(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 109);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 110);
         return !!t?.Valid && void 0 !== t.GetCurrentTarget()?.GetSlashHookCharacterLookAtPoint()
     }
     static SlashHookPointCharacterLookAtPoint(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 109);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 110);
         return t?.Valid ? (t.GetCurrentTarget()?.GetSlashHookCharacterLookAtPoint() ?? Vector_1.Vector.ZeroVectorProxy).ToUeVector() : Vector_1.Vector.ZeroVectorDouble
     }
     static SlashHookPointIsTakeOverCamera(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 109);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 110);
         return !!t?.Valid && (t.GetCurrentTarget()?.GetLevelPlayTakeOverCamera() ?? !1)
     }
     static SlashHookPointSafePointLoc(t) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 109)?.GetCurrentTarget()?.GetSafePointLocation().ToUeVector() ?? Vector_1.Vector.ZeroVectorDouble
+        return EntitySystem_1.EntitySystem.GetComponent(t, 110)?.GetCurrentTarget()?.GetSafePointLocation().ToUeVector() ?? Vector_1.Vector.ZeroVectorDouble
     }
     static SlashHookPointSafePointRot(t) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 109)?.GetCurrentTarget()?.GetSafePointRotation().ToUeRotator() ?? Rotator_1.Rotator.ZeroRotator
+        return EntitySystem_1.EntitySystem.GetComponent(t, 110)?.GetCurrentTarget()?.GetSafePointRotation().ToUeRotator() ?? Rotator_1.Rotator.ZeroRotator
     }
     static StartChargeSlash(t) {
         t = EntitySystem_1.EntitySystem.GetComponent(t, 92);
@@ -996,55 +996,55 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         t?.Valid && t.SetVisible(e)
     }
     static GetCharUnifiedMoveState(t) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 113)?.MoveState
+        return EntitySystem_1.EntitySystem.GetComponent(t, 114)?.MoveState
     }
     static GetCharUnifiedPositionState(t) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 113)?.PositionState
+        return EntitySystem_1.EntitySystem.GetComponent(t, 114)?.PositionState
     }
     static ExitHitState(t) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 188)?.ExitHitState()
+        EntitySystem_1.EntitySystem.GetComponent(t, 189)?.ExitHitState()
     }
     static SetDirectionState(t, e) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 113)?.SetDirectionState(e)
+        EntitySystem_1.EntitySystem.GetComponent(t, 114)?.SetDirectionState(e)
     }
     static GetDirectionState(t) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 113)?.DirectionState
+        return EntitySystem_1.EntitySystem.GetComponent(t, 114)?.DirectionState
     }
     static GetIsInGame(t) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 113)?.IsInGame ?? !1
+        return EntitySystem_1.EntitySystem.GetComponent(t, 114)?.IsInGame ?? !1
     }
     static SprintPress(t) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 188)?.SprintPress()
+        EntitySystem_1.EntitySystem.GetComponent(t, 189)?.SprintPress()
     }
     static SprintRelease(t) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 188)?.SprintRelease()
+        EntitySystem_1.EntitySystem.GetComponent(t, 189)?.SprintRelease()
     }
     static StandPress(t) {
-        var e = EntitySystem_1.EntitySystem.GetComponent(t, 113);
+        var e = EntitySystem_1.EntitySystem.GetComponent(t, 114);
         e && e.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && EntitySystem_1.EntitySystem.GetComponent(t, 3)?.CreatureData.IsRole() && e.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand)
     }
     static SwingPress(t) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 188)?.SwingPress()
+        EntitySystem_1.EntitySystem.GetComponent(t, 189)?.SwingPress()
     }
     static SwingRelease(t) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 188)?.SwingRelease()
+        EntitySystem_1.EntitySystem.GetComponent(t, 189)?.SwingRelease()
     }
     static CustomSetWalkOrRun(t, e) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 188)?.CustomSetWalkOrRun(e)
+        EntitySystem_1.EntitySystem.GetComponent(t, 189)?.CustomSetWalkOrRun(e)
     }
     static EnterAimStatus(t, e) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 188)?.EnterAimStatus(e)
+        EntitySystem_1.EntitySystem.GetComponent(t, 189)?.EnterAimStatus(e)
     }
     static ExitAimStatus(t) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 188)?.ExitAimStatus()
+        EntitySystem_1.EntitySystem.GetComponent(t, 189)?.ExitAimStatus()
     }
     static EnableEntity(t, e) {}
     static UpdateAnimInfoHit(t, e) {
-        var i, r, n = EntitySystem_1.EntitySystem.GetComponent(t, 190);
+        var i, r, n = EntitySystem_1.EntitySystem.GetComponent(t, 191);
         n?.Valid && (t = EntitySystem_1.EntitySystem.GetComponent(t, 68)) && (e = e, n = n.AnimLogicParamsSetter, i = t.GetAcceptedNewBeHitAndReset(), n.AcceptedNewBeHit !== i && (n.AcceptedNewBeHit = i, e.AcceptedNewBeHitRef = i), r = t.BeHitAnim, n.BeHitAnim !== r && (n.BeHitAnim = r, e.BeHitAnimRef = r), i = t.GetEnterFkAndReset(), n.EnterFk !== i && (n.EnterFk = i, e.EnterFkRef = i), i = t.GetDoubleHitInAir(), n.DoubleHitInAir !== i) && (n.DoubleHitInAir = i, e.DoubleHitInAirRef = i)
     }
     static UpdateAnimInfoFk(e, i) {
-        var r = EntitySystem_1.EntitySystem.GetComponent(e, 190);
+        var r = EntitySystem_1.EntitySystem.GetComponent(e, 191);
         if (r?.Valid) {
             e = EntitySystem_1.EntitySystem.GetComponent(e, 68);
             if (e) {
@@ -1055,12 +1055,12 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         }
     }
     static UpdateAnimInfoUnifiedState(t, e) {
-        var i, r = EntitySystem_1.EntitySystem.GetComponent(t, 190);
-        r?.Valid && (t = EntitySystem_1.EntitySystem.GetComponent(t, 113)) && (e = e, r = r.AnimLogicParamsSetter, i = t.MoveState, r.CharMoveState !== i && (r.CharMoveState = i, e.CharMoveStateRef = i), i = t.PositionState, r.CharPositionState !== i && (r.CharPositionState = i, e.CharPositionStateRef = i), i = t.DirectionState, r.CharCameraState !== i) && (r.CharCameraState = i, e.CharCameraStateRef = i)
+        var i, r = EntitySystem_1.EntitySystem.GetComponent(t, 191);
+        r?.Valid && (t = EntitySystem_1.EntitySystem.GetComponent(t, 114)) && (e = e, r = r.AnimLogicParamsSetter, i = t.MoveState, r.CharMoveState !== i && (r.CharMoveState = i, e.CharMoveStateRef = i), i = t.PositionState, r.CharPositionState !== i && (r.CharPositionState = i, e.CharPositionStateRef = i), i = t.DirectionState, r.CharCameraState !== i) && (r.CharCameraState = i, e.CharCameraStateRef = i)
     }
     static UpdateAnimInfoUnifiedStateRoleNpc(t, e) {
-        var i = EntitySystem_1.EntitySystem.GetComponent(t, 190);
-        i?.Valid && (t = EntitySystem_1.EntitySystem.GetComponent(t, 113)) && (e = e, i = i.AnimLogicParamsSetter, t = t.MoveState, i.CharMoveState !== t) && (i.CharMoveState = t, e.CharMoveStateRef = t)
+        var i = EntitySystem_1.EntitySystem.GetComponent(t, 191);
+        i?.Valid && (t = EntitySystem_1.EntitySystem.GetComponent(t, 114)) && (e = e, i = i.AnimLogicParamsSetter, t = t.MoveState, i.CharMoveState !== t) && (i.CharMoveState = t, e.CharMoveStateRef = t)
     }
     static GetIsCharRotateWithCameraWhenManipulate(t) {
         t = EntitySystem_1.EntitySystem.GetComponent(t, 72);
@@ -1071,11 +1071,11 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         return !!t?.Valid && t.IsUseCatapultUpAnim
     }
     static GetNextMultiSkillId(t, e) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 223);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 224);
         return t?.Valid ? t.GetNextMultiSkillId(e) : 0
     }
     static GetNextMultiSkillIdNew(t, e) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 223);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 224);
         return t?.Valid ? t.GetNextMultiSkillId(e) : 0
     }
     static GetManipulateInteractTargetCanInteract(t) {
@@ -1083,11 +1083,11 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         return !t || t.CheckCurrentTargetCanInteract()
     }
     static GetHookInteractTargetCanInteract(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 109);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 110);
         return !t || t.CheckNextTargetCanInteract()
     }
     static GetHookInteractTargetIsIgnorePlayerCollision(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 109);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 110);
         return !!t && t.GetNextTargetIsIgnorePlayerCollision()
     }
     static StartManipulateInteract(t) {
@@ -1131,7 +1131,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         t?.Valid && t.LockOnSpecifyTarget(e)
     }
     static IsSkillInCd(t, e) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 223);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 224);
         return !!t?.Valid && t.IsSkillInCd(e)
     }
     static SendHookSkillUseLogData(t, e) {
@@ -1151,7 +1151,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static DynamicAttachEntityToActor(e, i, r) {
         var n = EntitySystem_1.EntitySystem.Get(e),
-            e = EntitySystem_1.EntitySystem.GetComponent(e, 138);
+            e = EntitySystem_1.EntitySystem.GetComponent(e, 139);
         if (n && e) {
             let t = new UE.TransformDouble;
             var a, i = EntitySystem_1.EntitySystem.Get(i),
@@ -1178,7 +1178,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         return t
     }
     static StartInhalation(t, e, i, r, n, a) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 297);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 299);
         if (t?.Valid) {
             var o = [],
                 s = (0, puerts_1.$unref)(a);
@@ -1187,7 +1187,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         }
     }
     static StopInhalation(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 297);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 299);
         t?.Valid && t.StopInhalation()
     }
     static ChangeBlueprintVariablesRef(e, t) {
@@ -1232,7 +1232,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
             t = new Array;
             if (ModelManager_1.ModelManager.CreatureModel.GetEntitiesWithPbDataId(e, t), 0 !== t.length) {
                 if ((t[0]?.Entity?.GetComponent(0))?.IsVehicle()) {
-                    const i = t[0]?.Entity?.GetComponent(250)?.DebugMovementComp;
+                    const i = t[0]?.Entity?.GetComponent(251)?.DebugMovementComp;
                     return i?.SetDebug(!0), i?.UeDebugComp
                 }
                 const i = t[0]?.Entity?.GetComponent(3)?.DebugMovementComp;
@@ -1264,7 +1264,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static GetEntityDeltaMillisecond(t) {
         t = EntitySystem_1.EntitySystem.Get(t);
-        return t ? Time_1.Time.DeltaTime * t.TimeDilation * (t.GetComponent(135)?.CurrentTimeScale ?? 1) : 1
+        return t ? Time_1.Time.DeltaTime * t.TimeDilation * (t.GetComponent(136)?.CurrentTimeScale ?? 1) : 1
     }
     static SyncTwoEntityLocationAndRotation(t, e) {
         var t = ModelManager_1.ModelManager.CharacterModel?.GetHandle(t),
@@ -1276,17 +1276,17 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         if (t?.IsInit) return t.GetComponent(1)?.Owner
     }
     static FishingBoatSprint(t, e, i, r) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 309);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 311);
         t?.Valid && t.FishingBoatEnterSprint(e, i, r)
     }
     static FishingBoatSkill(t) {
         ControllerHolder_1.ControllerHolder.FishingController.BeginFishingSkill(t)
     }
     static GetCharacterMorphType(t) {
-        return EntitySystem_1.EntitySystem.GetComponent(t, 314)?.GetMorphType() ?? 0
+        return EntitySystem_1.EntitySystem.GetComponent(t, 316)?.GetMorphType() ?? 0
     }
     static SetCharacterMorphType(t, e) {
-        EntitySystem_1.EntitySystem.GetComponent(t, 314)?.SetMorphType(e)
+        EntitySystem_1.EntitySystem.GetComponent(t, 316)?.SetMorphType(e)
     }
     static SetSpecialEnergyAttrValue(t, e, i) {
         AbilityUtils_1.AbilityUtils.SetSpecialEnergyAttrValue(t, e, i)
@@ -1312,7 +1312,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static IsEnemy(t, e) {
         var e = e.GetEntityNoBlueprint();
-        return t instanceof TsBaseCharacter_1.default && !e?.GetComponent(220)?.HasTag(-149285150) && !!(t = t.GetEntityNoBlueprint()?.GetComponent(0)) && !!(e = e?.GetComponent(0)) && (t = t.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player ? t.GetEntityCamp() : 0, e = e.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player ? e.GetEntityCamp() : 0, 4 == 2 * CampUtils_1.CampUtils.GetCampRelationship(t, e))
+        return t instanceof TsBaseCharacter_1.default && !e?.GetComponent(221)?.HasTag(-149285150) && !!(t = t.GetEntityNoBlueprint()?.GetComponent(0)) && !!(e = e?.GetComponent(0)) && (t = t.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player ? t.GetEntityCamp() : 0, e = e.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player ? e.GetEntityCamp() : 0, 4 == 2 * CampUtils_1.CampUtils.GetCampRelationship(t, e))
     }
     static SetWalkOffLedge(t, e) {
         t = EntitySystem_1.EntitySystem.GetComponent(t, 50);
@@ -1348,14 +1348,14 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static ChangeFlyingFeatherMove(t) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 42, "[FlyingFeather] 飞雷神转成移动状态");
-        var e = EntitySystem_1.EntitySystem.GetComponent(t, 220),
-            t = EntitySystem_1.EntitySystem.GetComponent(t, 109);
+        var e = EntitySystem_1.EntitySystem.GetComponent(t, 221),
+            t = EntitySystem_1.EntitySystem.GetComponent(t, 110);
         e && t?.GetIsHooking() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 42, "[FlyingFeather] 添加飞雷神移动中Tag"), e.HasTag(-1281048221) || e.AddTag(-1281048221))
     }
     static GetFlyingFeatherTargetId(t) {
         if (t instanceof TsBaseCharacter_1.default) {
             var t = t.EntityId,
-                t = EntitySystem_1.EntitySystem.GetComponent(t, 109),
+                t = EntitySystem_1.EntitySystem.GetComponent(t, 110),
                 e = t?.GetCurrentTarget()?.GetHookBindEntityConfig();
             if (t && e) {
                 t = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(e);
@@ -1365,12 +1365,12 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static AddFlyingFeatherTargetTag(t, e) {
         var i, e = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(Number(e));
-        if (e) return (i = e.Entity?.GetComponent(220))?.HasTag(t.TagId) || i?.AddTag(t.TagId), (e.Entity?.GetComponent(1))?.Owner
+        if (e) return (i = e.Entity?.GetComponent(221))?.HasTag(t.TagId) || i?.AddTag(t.TagId), (e.Entity?.GetComponent(1))?.Owner
     }
     static UpdateFlyingFeather(t, e) {
         if (t instanceof TsBaseCharacter_1.default) {
             var i = t.EntityId,
-                r = EntitySystem_1.EntitySystem.GetComponent(i, 109),
+                r = EntitySystem_1.EntitySystem.GetComponent(i, 110),
                 n = r?.GetCurrentTargetActor();
             if (r && n) {
                 r = t.CharacterActorComponent.ActorLocationProxy, n = n.D_K2_GetActorLocation(), i = (BlackboardController_1.BlackboardController.SetVectorValueByEntity(i, e, n.X, n.Y, n.Z), TsGameplayBlueprintFunctionLibrary.GetFlyingFeatherTargetId(t));
@@ -1386,14 +1386,14 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CheckClientEvent, t)
     }
     static GetDriverEntityId(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 249)?.Driver;
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 250)?.Driver;
         return t ? t.Id : 0
     }
     static StartCableWayMove(e, i) {
         const r = EntitySystem_1.EntitySystem.Get(e);
         var t;
-        ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(r)?.Valid ? e !== Global_1.Global.BaseCharacter?.GetEntityIdNoBlueprint() ? Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "开始索道移动失败，实体为非主控角色", ["id", e]) : (t = EntitySystem_1.EntitySystem.GetComponent(e, 109)?.GetCurrentTarget()) && "CableWay" === t.GetHookInteractType() ? (t = t.GetHookInteractConfig().SplineEntityId, ControllerHolder_1.ControllerHolder.SplineMoveTaskController.GetEntityCurSplineMoveTask(e) && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 31, "开始索道移动时，角色还有样条任务未结束，清理旧任务", ["id", e]), ControllerHolder_1.ControllerHolder.SplineMoveTaskController.EndEntityTasks(e)), r?.GetComponent(220)?.AddTag(-82341994), (r?.GetComponent(40))?.StartRailSlide(t, "/Game/Aki/Data/Level/RailSlide/DA_Strop.DA_Strop", t => {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 31, "索道移动结束", ["id", e]), r?.GetComponent(220)?.RemoveTag(-82341994), i.Callback.Broadcast(t)
+        ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(r)?.Valid ? e !== Global_1.Global.BaseCharacter?.GetEntityIdNoBlueprint() ? Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "开始索道移动失败，实体为非主控角色", ["id", e]) : (t = EntitySystem_1.EntitySystem.GetComponent(e, 110)?.GetCurrentTarget()) && "CableWay" === t.GetHookInteractType() ? (t = t.GetHookInteractConfig().SplineEntityId, ControllerHolder_1.ControllerHolder.SplineMoveTaskController.GetEntityCurSplineMoveTask(e) && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 31, "开始索道移动时，角色还有样条任务未结束，清理旧任务", ["id", e]), ControllerHolder_1.ControllerHolder.SplineMoveTaskController.EndEntityTasks(e)), r?.GetComponent(221)?.AddTag(-82341994), (r?.GetComponent(40))?.StartRailSlide(t, "/Game/Aki/Data/Level/RailSlide/DA_Strop.DA_Strop", t => {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 31, "索道移动结束", ["id", e]), r?.GetComponent(221)?.RemoveTag(-82341994), i.Callback.Broadcast(t)
         })) : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "开始索道移动失败，当前目标不是索道", ["id", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "开始索道移动失败，实体无效", ["id", e])
     }
     static StopCableWayMove(t) {
@@ -1401,7 +1401,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(e)?.Valid ? t !== Global_1.Global.BaseCharacter?.GetEntityIdNoBlueprint() ? Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "结束索道移动失败，实体为非主控角色", ["id", t]) : (e?.GetComponent(40))?.SetExitSplineRailSlide("GA主动停止") : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "结束索道移动失败，实体无效", ["id", t])
     }
     static GetBuffInstigatorId(t, e, i) {
-        t = ((EntitySystem_1.EntitySystem.Get(t)?.GetComponent(225))?.GetBuffById(e))?.GetInstigator();
+        t = ((EntitySystem_1.EntitySystem.Get(t)?.GetComponent(226))?.GetBuffById(e))?.GetInstigator();
         if (!t) return -1;
         if (i) {
             e = t.GetComponent(0)?.GetSummonerId();
@@ -1413,7 +1413,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         return t.Id
     }
     static SetSubMeshOrder(t, e, i, r, n, a) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 239);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 240);
         t?.Valid && t.SetSubMeshOrder(e, i, r, n, a * MathUtils_1.MathUtils.SecondToMillisecond)
     }
     static GetPilotThrowSpeed() {
@@ -1433,12 +1433,12 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static OpenPilotThrowGameplayCamera(t) {
         var e, i = EntitySystem_1.EntitySystem.GetComponent(t, 92);
-        i?.Valid ? "PilotThrow" !== (e = i?.GetHookInteractConfig())?.Type ? Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "开启铁驭玩法相机失败, 当前探索组件正在交互的目标交互类型不合法", ["EHookInteractType", e?.Type]) : (ControllerHolder_1.ControllerHolder.PilotThrowController.EnterInteractHookPoint(i.EntityConfigId, e.TitanEntityId, e.TargetList), ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.EnterSpecialGameplayCamera(1)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 79, "[TsExploreComponentBlueprintFunctionLibrary]开启铁驭玩法相机失败", ["TargetEntityId", t])
+        i?.Valid ? "PilotThrow" !== (e = i?.GetHookInteractConfig())?.Type ? Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "开启铁驭玩法相机失败, 当前探索组件正在交互的目标交互类型不合法", ["EHookInteractType", e?.Type]) : (ControllerHolder_1.ControllerHolder.PilotThrowController.EnterInteractHookPoint(i.EntityConfigId, e.TitanEntityId, e.TargetList), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.EnterSpecialGameplayCamera(1)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 79, "[TsExploreComponentBlueprintFunctionLibrary]开启铁驭玩法相机失败", ["TargetEntityId", t])
     }
     static GetCurrentTargetPilotSkeletalMeshComponent(t) {
         var e = EntitySystem_1.EntitySystem.Get(t);
         if (ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(e)?.Valid) {
-            e = EntitySystem_1.EntitySystem.GetComponent(t, 109)?.GetCurrentTarget();
+            e = EntitySystem_1.EntitySystem.GetComponent(t, 110)?.GetCurrentTarget();
             if (e && "PilotThrow" === e.GetHookInteractType()) {
                 e = e.GetHookInteractConfig(), e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e?.TitanEntityId)?.Entity;
                 if (e && e.Valid) {
@@ -1453,7 +1453,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         return ModelManager_1.ModelManager.PilotThrowModel.CurrentInRangePoint?.ToUeVector() ?? Vector_1.Vector.ZeroVectorDouble
     }
     static GetVehicleCatapultUnitRisingTime(t) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 336)?.GetCatapultUnit();
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 338)?.GetCatapultUnit();
         return t ? t.RisingTime : 0
     }
     static GuessJokerNpcTurnToIdlePerform() {
@@ -1486,22 +1486,22 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         }))
     }
     static XigelikaAddBean(t, e) {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 286);
+        t = EntitySystem_1.EntitySystem.GetComponent(t, 287);
         if (!t?.Valid || !t.SpecialSkill) return 0;
         let i = 0;
         t = t.SpecialSkill;
         return i = t instanceof SpecialSkillXigelika_1.SpecialSkillXigelika ? t.AddBean(e) : i
     }
     static XigelikaGetBeanResultant(t) {
-        var t = EntitySystem_1.EntitySystem.GetComponent(t, 286);
+        var t = EntitySystem_1.EntitySystem.GetComponent(t, 287);
         return t?.Valid && t.SpecialSkill && (t = t.SpecialSkill) instanceof SpecialSkillXigelika_1.SpecialSkillXigelika ? t.GetBeanResultant() : 0
     }
     static XigelikaConsumeBean(t) {
-        var t = EntitySystem_1.EntitySystem.GetComponent(t, 286);
+        var t = EntitySystem_1.EntitySystem.GetComponent(t, 287);
         t?.Valid && t.SpecialSkill && (t = t.SpecialSkill) instanceof SpecialSkillXigelika_1.SpecialSkillXigelika && t.ConsumeBean()
     }
     static XigelikaResetBean(t) {
-        var t = EntitySystem_1.EntitySystem.GetComponent(t, 286);
+        var t = EntitySystem_1.EntitySystem.GetComponent(t, 287);
         t?.Valid && t.SpecialSkill && (t = t.SpecialSkill) instanceof SpecialSkillXigelika_1.SpecialSkillXigelika && t.ResetBean()
     }
     static FunctionOpen(t) {

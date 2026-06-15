@@ -69,6 +69,9 @@ class KSCDamage {
     get Knocked() {
         return this.knocked()
     }
+    get CritAttrType() {
+        return this.critattrtype()
+    }
     __init(t, e) {
         return this.z7 = t, this.J7 = e, this
     }
@@ -158,6 +161,10 @@ class KSCDamage {
     knocked() {
         var t = this.J7.__offset(this.z7, 44);
         return !!t && !!this.J7.readInt8(this.z7 + t)
+    }
+    critattrtype() {
+        var t = this.J7.__offset(this.z7, 46);
+        return t ? this.J7.readInt32(this.z7 + t) : 8
     }
 }
 exports.KSCDamage = KSCDamage;

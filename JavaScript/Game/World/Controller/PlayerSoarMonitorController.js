@@ -35,7 +35,7 @@ class PlayerSoarMonitorController extends ControllerBase_1.ControllerBase {
     }
     static GA_() {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        e ? (e = e.Entity.GetComponent(188), this.IsPlayerSoar = !!e && e.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar) : this.IsPlayerSoar = !1
+        e ? (e = e.Entity.GetComponent(189), this.IsPlayerSoar = !!e && e.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar) : this.IsPlayerSoar = !1
     }
     static GJl() {
         var e = this.IsPlayerSoar && this.FJl();
@@ -43,7 +43,7 @@ class PlayerSoarMonitorController extends ControllerBase_1.ControllerBase {
     }
     static FJl() {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        return !!e && !!((e = e.Entity.GetComponent(191)) && e.GetHeightAboveGround(this.HeightThreshould + 1) > this.HeightThreshould)
+        return !!e && !!((e = e.Entity.GetComponent(192)) && e.GetHeightAboveGround(this.HeightThreshould + 1) > this.HeightThreshould)
     }
 }(exports.PlayerSoarMonitorController = PlayerSoarMonitorController).OJl = !1, PlayerSoarMonitorController.kJl = !1, PlayerSoarMonitorController.POc = PlayerSoarMonitorFilter_1.PlayerSoarMonitorFilter.Create();
 //# sourceMappingURL=PlayerSoarMonitorController.js.map

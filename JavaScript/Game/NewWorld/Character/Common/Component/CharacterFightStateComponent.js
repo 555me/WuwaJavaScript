@@ -19,7 +19,7 @@ let CharacterFightStateComponent = class CharacterFightStateComponent extends En
         super(...arguments), this._Xe = 0, this.rJo = void 0, this.CurrentState = 0, this.SubStatePriority = 0, this.IsLocal = !1, this.WaitConfirm = !1, this.CurrentHandle = 0
     }
     OnStart() {
-        return this.rJo = this.Entity.GetComponent(188), !0
+        return this.rJo = this.Entity.GetComponent(189), !0
     }
     PreSwitchRemoteFightState(t) {
         var e = t >> 8,

@@ -27,7 +27,7 @@ const MONTAGE_BLEND_TIME = .2,
     BURST_LOCK_KEY = "Skill.BurstLock";
 class Skill {
     constructor() {
-        this.Dzo = Stats_1.Stat.Create("Add Spec Tag"), this.Rzo = Stats_1.Stat.Create("Add InSkill Tag"), this.Uzo = Stats_1.Stat.Create("Add Spec Buff"), this.f8g = Stats_1.Stat.Create("Remove Spec Buff"), this.Azo = Stats_1.Stat.Create("Remove Spec Buff&Tag"), this.Pzo = Stats_1.Stat.Create("Remove InSkill Tag"), this.xzo = Stats_1.Stat.Create("Add Spec EndBuff"), this.g8g = Stats_1.Stat.Create("Remove Spec EndBuff"), this.ActiveAbility = void 0, this.wzo = void 0, this.Bzo = void 0, this.MontageContextId = void 0, this.PreContextId = void 0, this.ANc = void 0, this.BattleContext = void 0, this.SkillBehaviorAnimNotifyMessageId = void 0, this.FightStateHandle = 0, this.bzo = 0, this.qzo = !1, this.Gzo = !1, this.Nzo = void 0, this.kzo = [], this.CIg = 0, this.Vzo = void 0, this.Hzo = void 0, this.jzo = void 0, this.CurrentMontageIndex = exports.MONTAGE_INVALID_INDEX, this.NeedPlayMontageIndex = exports.MONTAGE_INVALID_INDEX, this.Wzo = [], this.Kzo = new Map, this.E8p = void 0, this.oGl = 0, this.ExtraTargetLocation = void 0, this.Xzo = 0, this.EndSkillInfo = void 0, this.cBe = void 0, this.$zo = void 0, this.Lie = void 0, this.Hte = void 0, this.C51 = void 0, this.vHr = void 0
+        this.Dzo = Stats_1.Stat.Create("Add Spec Tag"), this.Rzo = Stats_1.Stat.Create("Add InSkill Tag"), this.Uzo = Stats_1.Stat.Create("Add Spec Buff"), this.f8g = Stats_1.Stat.Create("Remove Spec Buff"), this.Azo = Stats_1.Stat.Create("Remove Spec Buff&Tag"), this.Pzo = Stats_1.Stat.Create("Remove InSkill Tag"), this.xzo = Stats_1.Stat.Create("Add Spec EndBuff"), this.g8g = Stats_1.Stat.Create("Remove Spec EndBuff"), this.ActiveAbility = void 0, this.wzo = void 0, this.Bzo = void 0, this.MontageContextId = void 0, this.PreContextId = void 0, this.ANc = void 0, this.BattleContext = void 0, this.SkillBehaviorAnimNotifyMessageId = void 0, this.FightStateHandle = 0, this.bzo = 0, this.qzo = !1, this.Gzo = !1, this.Nzo = void 0, this.kzo = [], this.CIg = 0, this.Vzo = void 0, this.Hzo = void 0, this.jzo = void 0, this.CurrentMontageIndex = exports.MONTAGE_INVALID_INDEX, this.NeedPlayMontageIndex = exports.MONTAGE_INVALID_INDEX, this.Wzo = [], this.Kzo = new Map, this.KKp = void 0, this.oGl = 0, this.ExtraTargetLocation = void 0, this.Xzo = 0, this.EndSkillInfo = void 0, this.cBe = void 0, this.$zo = void 0, this.Lie = void 0, this.Hte = void 0, this.C51 = void 0, this.vHr = void 0
     }
     get MNc() {
         return this.ANc
@@ -79,7 +79,7 @@ class Skill {
         this.oGl = t
     }
     Initialize(t, i, s) {
-        this.cBe = s, this.$zo = s.Entity.GetComponent(187), this.Lie = s.Entity.GetComponent(220), this.Hte = s.Entity.GetComponent(3), this.C51 = s.Entity.GetComponent(27), this.vHr = s.Entity.GetComponent(135), this.bzo = t, this.Nzo = i, this.qzo = !1, this.EndSkillInfo = new EndSkillInfo_1.EndSkillInfo, this.oGl = i.InterruptLevel, this.CIg = 0;
+        this.cBe = s, this.$zo = s.Entity.GetComponent(188), this.Lie = s.Entity.GetComponent(221), this.Hte = s.Entity.GetComponent(3), this.C51 = s.Entity.GetComponent(27), this.vHr = s.Entity.GetComponent(136), this.bzo = t, this.Nzo = i, this.qzo = !1, this.EndSkillInfo = new EndSkillInfo_1.EndSkillInfo, this.oGl = i.InterruptLevel, this.CIg = 0;
         for (let t = i.SkillTag.Num() - 1; 0 <= t; t--) {
             var e = i.SkillTag.Get(t),
                 e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e?.TagName);
@@ -88,7 +88,7 @@ class Skill {
         1 === i.SkillMode && this.Yzo(), this.Jzo()
     }
     Clear() {
-        return this.Active && this.EndSkill(), this.I8p(), this.Hzo && (this.cBe.Entity.GetComponent(19).ClearAbility(this.Hzo), this.Hzo = void 0), this.cBe = void 0, this.$zo = void 0, this.Lie = void 0, this.Nzo = void 0, this.ActiveAbility = void 0, this.wzo = void 0, this.qzo = !1, this.jzo = void 0, this.Vzo = void 0, this.NeedPlayMontageIndex = exports.MONTAGE_INVALID_INDEX, !0
+        return this.Active && this.EndSkill(), this.QKp(), this.Hzo && (this.cBe.Entity.GetComponent(19).ClearAbility(this.Hzo), this.Hzo = void 0), this.cBe = void 0, this.$zo = void 0, this.Lie = void 0, this.Nzo = void 0, this.ActiveAbility = void 0, this.wzo = void 0, this.qzo = !1, this.jzo = void 0, this.Vzo = void 0, this.NeedPlayMontageIndex = exports.MONTAGE_INVALID_INDEX, !0
     }
     Yzo() {
         let t = this.SkillInfo.SkillGA.AssetPathName.toString();
@@ -175,14 +175,14 @@ class Skill {
         return !this.Active && (this.CurrentMontageIndex = exports.MONTAGE_INVALID_INDEX, this.qzo = !0, this.Gzo = !1, this.MNc = ModelManager_1.ModelManager.CombatMessageModel.GenMessageId(), this.MontageContextId = void 0, this.EndSkillInfo?.Reset(), !0)
     }
     BeginSkillBuffAndTag(i) {
-        if (this.Xzo = i, this.IsSimulated || this.T8p(), this.Dzo.Start(), this.$zo && (t = this.$zo.AddTagWithReturnHandle(this.SkillTagIds), this.Wzo.push(t)), this.Dzo.Stop(), this.Lie && this.SkillInfo.GroupId === BaseSkillComponent_1.SKILL_GROUP_MAIN && (this.Rzo.Start(), this.SkillInfo.IsFullBodySkill ? this.Lie.AddTag(1996624497) : this.Lie.AddTag(704115290), this.Rzo.Stop()), this.$zo && !this.IsSimulated) {
+        if (this.Xzo = i, this.IsSimulated || this.XKp(), this.Dzo.Start(), this.$zo && (t = this.$zo.AddTagWithReturnHandle(this.SkillTagIds), this.Wzo.push(t)), this.Dzo.Stop(), this.Lie && this.SkillInfo.GroupId === BaseSkillComponent_1.SKILL_GROUP_MAIN && (this.Rzo.Start(), this.SkillInfo.IsFullBodySkill ? this.Lie.AddTag(1996624497) : this.Lie.AddTag(704115290), this.Rzo.Stop()), this.$zo && !this.IsSimulated) {
             this.Uzo.Start(), 0 < Math.abs(this.SkillInfo.StrengthCost) && (t = this.$zo.AddBuffLocal(CharacterBuffIds_1.buffId.SkillStrengthForbidden, {
                 InstigatorId: this.$zo.CreatureDataId,
                 Reason: `技能${this.SkillId}存在体力消耗`,
                 PreMessageId: this.MNc
             }), this.Wzo.push(t));
             var t = this.$zo.AddAttributeRateModifierLocal(EAttributeId.Proto_SkillToughRatio, this.SkillInfo.ToughRatio - 1, `技能${this.SkillId}技能状态韧性系数`);
-            this.Wzo.push(t), 0 < this.SkillInfo.ImmuneFallDamageTime && (t = this.$zo.AddBuffLocal(CharacterBuffIds_1.buffId.FallImmune, {
+            this.Wzo.push(t), this.SkillInfo.GroupId === BaseSkillComponent_1.SKILL_GROUP_MAIN && 0 < this.SkillInfo.ImmuneFallDamageTime && (t = this.$zo.AddBuffLocal(CharacterBuffIds_1.buffId.FallImmune, {
                 InstigatorId: this.$zo.CreatureDataId,
                 Duration: this.SkillInfo.ImmuneFallDamageTime,
                 Reason: `技能${this.SkillId}跌落伤害保护`,
@@ -210,7 +210,7 @@ class Skill {
     }
     EndSkill() {
         if (!this.Active) return !1;
-        if (this.I8p(), this.InterruptLevel = this.SkillInfo.InterruptLevel, this.qzo = !1, this.ActiveAbility = void 0, this.cBe.FightStateComp?.ExitState(this.FightStateHandle), this.eZo(), this.Zzo(), this.Azo.Start(), this.Wzo.forEach(t => {
+        if (this.QKp(), this.InterruptLevel = this.SkillInfo.InterruptLevel, this.qzo = !1, this.ActiveAbility = void 0, this.cBe.FightStateComp?.ExitState(this.FightStateHandle), this.eZo(), this.Zzo(), this.Azo.Start(), this.Wzo.forEach(t => {
                 this.$zo?.RemoveBuffByHandle(t, -1, "技能结束移除")
             }), this.Wzo.length = 0, this.Azo.Stop(), this.Lie && this.SkillInfo.GroupId === BaseSkillComponent_1.SKILL_GROUP_MAIN && (this.Pzo.Start(), this.SkillInfo.IsFullBodySkill ? this.Lie.RemoveTag(1996624497) : this.Lie.RemoveTag(704115290), this.Pzo.Stop()), this.SkillBehaviorAnimNotifyMessageId = void 0, this.$zo && !this.IsSimulated) {
             this.xzo.Start();
@@ -260,16 +260,16 @@ class Skill {
         for (const i of this.Kzo.values())
             for (const s of i) EffectSystem_1.EffectSystem.IsValid(s.EffectHandle) && EffectSystem_1.EffectSystem.SetEffectHidden(s.EffectHandle, t, "Skill")
     }
-    T8p() {
-        this.I8p();
+    XKp() {
+        this.QKp();
         var t = this.SkillInfo.BurstLockTime;
         const i = this.vHr;
         t <= 0 || !i || (t = TimerSystem_1.TimerSystem.Delay(() => {
-            this.E8p = void 0, i.RemoveNormalizeTimeScaleLock(BURST_LOCK_KEY)
-        }, t * TimeUtil_1.TimeUtil.InverseMillisecond)) && (this.E8p = t, i.AddNormalizeTimeScaleLock(BURST_LOCK_KEY, !0))
+            this.KKp = void 0, i.RemoveNormalizeTimeScaleLock(BURST_LOCK_KEY)
+        }, t * TimeUtil_1.TimeUtil.InverseMillisecond)) && (this.KKp = t, i.AddNormalizeTimeScaleLock(BURST_LOCK_KEY, !0))
     }
-    I8p() {
-        this.E8p && (TimerSystem_1.TimerSystem.Remove(this.E8p), this.E8p = void 0), this.vHr?.RemoveNormalizeTimeScaleLock(BURST_LOCK_KEY)
+    QKp() {
+        this.KKp && (TimerSystem_1.TimerSystem.Remove(this.KKp), this.KKp = void 0), this.vHr?.RemoveNormalizeTimeScaleLock(BURST_LOCK_KEY)
     }
     $La() {
         var t = this.cBe.Entity.GetComponent(0).ComponentDataMap.get("Vys")?.Vys;

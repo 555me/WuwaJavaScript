@@ -7,43 +7,43 @@ const TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 class PlotAutoPlayComponent {
     constructor() {
-        this.H5e = void 0, this.xOi = void 0, this.DXd = 0, this.$pt = void 0, this.o$p = void 0, this.n$p = void 0, this.Tmp = void 0, this.Rmp = void 0, this.Yai = t => {
+        this.H5e = void 0, this.xOi = void 0, this.DXd = 0, this.$pt = void 0, this.hJp = void 0, this.lJp = void 0, this.Bgp = void 0, this.kgp = void 0, this.Yai = t => {
             this.ChangeAutoPlay(1 === t)
         }
     }
     Init(t) {
-        this.H5e = t.Toggle, this.DXd = t.WaitTime, this.o$p = t.AutoInSeqName, this.n$p = t.AutoOutSeqName, this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.H5e.RootUIComp), this.Tmp = t.CheckTalkFinishedDelegate, this.Rmp = t.ContinueToNextTalkDelegate, this.H5e.OnStateChange.Add(this.Yai), this.UpdateAutoPlayToggle()
+        this.H5e = t.Toggle, this.DXd = t.WaitTime, this.hJp = t.AutoInSeqName, this.lJp = t.AutoOutSeqName, this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.H5e.RootUIComp), this.Bgp = t.CheckTalkFinishedDelegate, this.kgp = t.ContinueToNextTalkDelegate, this.H5e.OnStateChange.Add(this.Yai), this.UpdateAutoPlayToggle()
     }
     ChangeAutoPlay(t) {
         var e = ModelManager_1.ModelManager.PlotModel.PlotConfig;
-        0 !== e.AutoPlayState !== t && (e.AutoPlayState = t ? 1 : 0, e.AutoPlayStateCache = e.AutoPlayState, this.UpdateAutoPlayToggle(), e = this.IsTalkFinished(), t ? e && this.Rmp?.() : this.Feo())
+        0 !== e.AutoPlayState !== t && (e.AutoPlayState = t ? 1 : 0, e.AutoPlayStateCache = e.AutoPlayState, this.UpdateAutoPlayToggle(), e = this.IsTalkFinished(), t ? e && this.kgp?.() : this.Feo())
     }
     UpdateAutoPlayToggle() {
         var t = 0 !== ModelManager_1.ModelManager.PlotModel.PlotConfig.AutoPlayState;
-        this.H5e.SetToggleState(t ? 1 : 0), this.$pt && (t && this.o$p ? (this.$pt.StopCurrentSequence(), this.$pt.PlayOrReplaySequenceByName(this.o$p)) : !t && this.n$p && (this.$pt.StopCurrentSequence(), this.$pt.PlayOrReplaySequenceByName(this.n$p)))
+        this.H5e.SetToggleState(t ? 1 : 0), this.$pt && (t && this.hJp ? (this.$pt.StopCurrentSequence(), this.$pt.PlayOrReplaySequenceByName(this.hJp)) : !t && this.lJp && (this.$pt.StopCurrentSequence(), this.$pt.PlayOrReplaySequenceByName(this.lJp)))
     }
     SetToggleActive(t) {
         this.H5e.RootUIComp.SetUIActive(t)
     }
     MuteAutoPlay(t) {
-        t ? (ModelManager_1.ModelManager.PlotModel.PlotConfig.AutoPlayState = 0, this.Feo(), this.UpdateAutoPlayToggle()) : ((t = ModelManager_1.ModelManager.PlotModel.PlotConfig).AutoPlayState = t.AutoPlayStateCache, this.UpdateAutoPlayToggle(), 0 !== t.AutoPlayState && this.IsTalkFinished() && this.Rmp?.())
+        t ? (ModelManager_1.ModelManager.PlotModel.PlotConfig.AutoPlayState = 0, this.Feo(), this.UpdateAutoPlayToggle()) : ((t = ModelManager_1.ModelManager.PlotModel.PlotConfig).AutoPlayState = t.AutoPlayStateCache, this.UpdateAutoPlayToggle(), 0 !== t.AutoPlayState && this.IsTalkFinished() && this.kgp?.())
     }
     TryDelayPlayNextTalk() {
-        return !!this.GetIsAutoPlay() && !!this.IsTalkFinished() && (this.Lmp(), !0)
+        return !!this.GetIsAutoPlay() && !!this.IsTalkFinished() && (this.qgp(), !0)
     }
-    Lmp() {
+    qgp() {
         this.Feo(), this.xOi = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            this.Feo(), this.Rmp?.()
+            this.Feo(), this.kgp?.()
         }, this.DXd)
     }
     Feo() {
         this.xOi && (TimerSystem_1.GameplayTimerSystem.Remove(this.xOi), this.xOi = void 0)
     }
     Clear() {
-        this.Feo(), this.Tmp = void 0, this.Rmp = void 0
+        this.Feo(), this.Bgp = void 0, this.kgp = void 0
     }
     IsTalkFinished() {
-        return this.Tmp?.() ?? !1
+        return this.Bgp?.() ?? !1
     }
     GetIsAutoPlay() {
         return 0 !== ModelManager_1.ModelManager.PlotModel.PlotConfig.AutoPlayState

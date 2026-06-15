@@ -3,7 +3,10 @@ Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.KurotatoCountDownTipsPanel = void 0;
 const UE = require("ue"),
+    TickSystem_1 = require("../../../../../Core/Tick/TickSystem"),
     TimeUtil_1 = require("../../../../Common/TimeUtil"),
+    EventDefine_1 = require("../../../../Common/Event/EventDefine"),
+    EventSystem_1 = require("../../../../Common/Event/EventSystem"),
     UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
     LOW_TIME_RATIO = .1;
 class KurotatoCountDownTipsPanel extends UiPanelBase_1.UiPanelBase {
@@ -31,13 +34,12 @@ class KurotatoCountDownTipsPanel extends UiPanelBase_1.UiPanelBase {
         this.Hide()
     }
     InitCountDown(t) {
-        this.oUe = t, this.mNe = t, this._fe = !0, this.HLp(!1)
+        this.oUe = t, this.mNe = t, this._fe = !0, this.ZAp(!1), this.GetText(3).SetText(Math.ceil(this.mNe).toString())
     }
     OnTick(t) {
-        var i;
-        this.tHd && this._fe && ((i = this.mNe) <= 0 ? (this.GetText(3).SetText("0"), this._fe = !1) : (this.GetText(3).SetText(Math.floor(i).toString()), this.HLp(i <= this.oUe * LOW_TIME_RATIO), i -= t * TimeUtil_1.TimeUtil.Millisecond, this.mNe = i))
+        this.tHd && this._fe && (TickSystem_1.TickSystem.IsPaused || (t = Math.max(this.mNe - t * TimeUtil_1.TimeUtil.Millisecond, 0), (this.mNe = t) <= 0 ? (this.GetText(3).SetText(Math.ceil(this.mNe).toString()), this.ZAp(t <= this.oUe * LOW_TIME_RATIO), this._fe = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnWaveCountDownFinish)) : (this.GetText(3).SetText(Math.ceil(this.mNe).toString()), this.ZAp(t <= this.oUe * LOW_TIME_RATIO))))
     }
-    HLp(t) {
+    ZAp(t) {
         this.GetItem(0).SetUIActive(t), this.GetTexture(1).SetChangeColor(!t, this.GetTexture(1).changeColor), this.GetTexture(2).SetChangeColor(!t, this.GetTexture(2).changeColor)
     }
 }

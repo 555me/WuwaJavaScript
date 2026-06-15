@@ -21,29 +21,43 @@ class GameSplineComponent {
         var t = this.SplineEntityData.Transform.Pos,
             t = (this.Wye.Set(t.X ?? 0, t.Y ?? 0, t.Z ?? 0), this.SplineEntityData.Transform.Rot);
         if (this.Kye.Set(t?.Y ?? 0, t?.Z ?? 0, t?.X ?? 0), this.Kye.Quaternion().RotateVector(Vector_1.Vector.ForwardVectorProxy, this.Qye), this.Qye.Normalize(), Vector_1.Vector.UpVectorProxy.CrossProduct(this.Qye, this.$ye), this.$ye.Normalize(), this.Qye.CrossProduct(this.$ye, this.Xye), this.Xye.Normalize(), this.SplineComponentData = (0, IComponent_1.getComponent)(this.SplineEntityData.ComponentsData, "SplineComponent"), !this.SplineComponentData) return Log_1.Log.CheckError() && Log_1.Log.Error("Level", 42, "[GameSplineComponent.Initialize] 无法找到样条组件配置", ["SplineEntityId", this.SplineId]), !1;
-        if (this.Hye = this.SplineComponentData.Option, this.Option.Type === IComponent_1.ESplineType.Patrol || this.Option.Type === IComponent_1.ESplineType.LevelAI)
-            for (let t = 0; t < this.Option.Points.length; t++) {
-                var i = new AiPatrolController_1.PatrolPoint,
-                    e = (i.IsMain = !0, i.Point = Vector_1.Vector.Create(this.GetWorldLocationAtSplinePoint(t)), this.Option.Points[t]),
-                    s = (i.MoveState = e.MoveState, i.MoveSpeed = e.MoveSpeed, i.CharPositionState = e.CharPositionState, e),
-                    s = (s && (i.IsIgnorePoint = s.IgnorePoint ?? !1, i.StayTime = s.StayTime ?? 0, i.IsHide = s.IsHide ?? !1), e.Actions);
-                s && (i.Actions = s), this.PathPoint.push(i)
-            }
+        this.Hye = this.SplineComponentData.Option;
+        for (let t = 0; t < this.Option.Points.length; t++) this.xc0(t);
         return !0
     }
     InitializeByEntityData(t) {
         this.SplineEntityData = t;
         t = this.SplineEntityData.Transform.Pos, this.Wye.Set(t.X ?? 0, t.Y ?? 0, t.Z ?? 0), t = this.SplineEntityData.Transform.Rot;
         if (this.Kye.Set(t?.Y ?? 0, t?.Z ?? 0, t?.X ?? 0), this.Kye.Quaternion().RotateVector(Vector_1.Vector.ForwardVectorProxy, this.Qye), this.Qye.Normalize(), Vector_1.Vector.UpVectorProxy.CrossProduct(this.Qye, this.$ye), this.$ye.Normalize(), this.Qye.CrossProduct(this.$ye, this.Xye), this.Xye.Normalize(), this.SplineComponentData = (0, IComponent_1.getComponent)(this.SplineEntityData.ComponentsData, "SplineComponent"), !this.SplineComponentData) return Log_1.Log.CheckError() && Log_1.Log.Error("Level", 42, "[GameSplineComponent.Initialize] 无法找到样条组件配置", ["SplineEntityId", this.SplineId]), !1;
-        if (this.Hye = this.SplineComponentData.Option, this.Option.Type === IComponent_1.ESplineType.Patrol || this.Option.Type === IComponent_1.ESplineType.LevelAI)
-            for (let t = 0; t < this.Option.Points.length; t++) {
-                var i = new AiPatrolController_1.PatrolPoint,
-                    e = (i.IsMain = !0, i.Point = Vector_1.Vector.Create(this.GetWorldLocationAtSplinePoint(t)), this.Option.Points[t]),
-                    s = (i.MoveState = e.MoveState, i.MoveSpeed = e.MoveSpeed, i.CharPositionState = e.CharPositionState, e),
-                    s = (s && (i.IsIgnorePoint = s.IgnorePoint ?? !1, i.StayTime = s.StayTime ?? 0, i.IsHide = s.IsHide ?? !1), e.Actions);
-                s && (i.Actions = s), this.PathPoint.push(i)
-            }
+        this.Hye = this.SplineComponentData.Option;
+        for (let t = 0; t < this.Option.Points.length; t++) this.xc0(t);
         return !0
+    }
+    Bc0(t, i) {
+        var e = new AiPatrolController_1.PatrolPoint,
+            t = (e.IsMain = !0, e.Point = Vector_1.Vector.Create(this.GetWorldLocationAtSplinePoint(t)), e.MoveState = i.MoveState, e.MoveSpeed = i.MoveSpeed, e.CharPositionState = i.CharPositionState, e.OffsetRadius = i.PointOffsetConfig?.Radius ?? 0, i.PointOffsetConfig?.Normal && (e.OffsetNormal = Vector_1.Vector.Create(), e.OffsetNormal.FromConfigVector(i.PointOffsetConfig.Normal)), i.Actions);
+        t && (e.Actions = t), this.PathPoint.push(e)
+    }
+    kc0(t, i) {
+        var e = new AiPatrolController_1.PatrolPoint,
+            t = (e.IsMain = !0, e.Point = Vector_1.Vector.Create(this.GetWorldLocationAtSplinePoint(t)), e.MoveState = i.MoveState, e.MoveSpeed = i.MoveSpeed, e.CharPositionState = i.CharPositionState, e.IsIgnorePoint = i.IgnorePoint ?? !1, e.StayTime = i.StayTime ?? 0, e.IsHide = i.IsHide ?? !1, i.Actions);
+        t && (e.Actions = t), this.PathPoint.push(e)
+    }
+    qc0(t) {
+        var i = new AiPatrolController_1.PatrolPoint;
+        i.IsMain = !0, i.Point = Vector_1.Vector.Create(this.GetWorldLocationAtSplinePoint(t)), this.PathPoint.push(i)
+    }
+    xc0(t) {
+        switch (this.Option.Type) {
+            case IComponent_1.ESplineType.LevelAI:
+                this.Bc0(t, this.Option.Points[t]);
+                break;
+            case IComponent_1.ESplineType.Patrol:
+                this.kc0(t, this.Option.Points[t]);
+                break;
+            default:
+                this.qc0(t)
+        }
     }
     get Option() {
         return this.Hye
@@ -62,49 +76,44 @@ class GameSplineComponent {
         var s = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(this.SplineId, t),
             i = ModelManager_1.ModelManager.GameSplineModel.GetSplineActorBySplineId(this.SplineId);
         if (!ObjectUtils_1.ObjectUtils.IsValid(s) || !ObjectUtils_1.ObjectUtils.IsValid(i)) return Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "[NpcPasserbyComponent] Spline获取失败", ["SplineEntityId", this.SplineId]), !1;
-        var o = i,
-            i = s.GetNumberOfSplinePoints(),
-            r = this.PathPoint;
-        r.length = 0, r.splice(0, r.length), this.MainPointIndexArray = new Array;
+        var i = s.GetNumberOfSplinePoints(),
+            n = this.PathPoint;
+        n.length = 0, n.splice(0, n.length), this.MainPointIndexArray = new Array;
         for (let t = 0, e = i; t < e; t++) {
-            var n = s.D_GetLocationAtSplinePoint(t, 1),
-                h = new AiPatrolController_1.PatrolPoint,
-                n = (h.IsMain = !0, h.Point = Vector_1.Vector.Create(n), o.SplineData),
-                n = (h.MoveState = n.Points[t].MoveState, h.MoveSpeed = n.Points[t].MoveSpeed, h.CharPositionState = n.Points[t].CharPositionState, h.IsIgnorePoint = n.Points[t].IgnorePoint ?? !1, h.StayTime = n.Points[t].StayTime ?? 0, h.IsHide = n.Points[t].IsHide ?? !1, n.Points[t].Actions);
-            n && (h.Actions = n), this.MainPointIndexArray.push(r.length), r.push(h);
+            this.xc0(t);
+            var h = s.D_GetLocationAtSplinePoint(t, 1);
+            n[n.length - 1].Point.FromUeVector(h), this.MainPointIndexArray.push(n.length - 1);
             let i = s.GetDirectionAtSplinePoint(t, 1);
             if (t < e - 1) {
-                var n = s.GetDistanceAlongSplineAtSplinePoint(t),
-                    l = s.GetDistanceAlongSplineAtSplinePoint(t + 1);
-                for (let t = n + SAMPLE_STEP_DIST; t < l - SAMPLE_STEP_DIST; t += SAMPLE_STEP_DIST) {
-                    var a, _ = s.GetDirectionAtDistanceAlongSpline(t, 1);
-                    MathUtils_1.MathUtils.GetAngleByVectorDot(i, _) < SAMPLE_ANGLE_LIMIT || (i = _, _ = s.D_GetLocationAtDistanceAlongSpline(t, 1), (a = new AiPatrolController_1.PatrolPoint).IsMain = !1, a.Point = Vector_1.Vector.Create(_), r.push(a))
+                var h = s.GetDistanceAlongSplineAtSplinePoint(t),
+                    o = s.GetDistanceAlongSplineAtSplinePoint(t + 1);
+                for (let t = h + SAMPLE_STEP_DIST; t < o - SAMPLE_STEP_DIST; t += SAMPLE_STEP_DIST) {
+                    var r, l = s.GetDirectionAtDistanceAlongSpline(t, 1);
+                    MathUtils_1.MathUtils.GetAngleByVectorDot(i, l) < SAMPLE_ANGLE_LIMIT || (i = l, l = s.D_GetLocationAtDistanceAlongSpline(t, 1), (r = new AiPatrolController_1.PatrolPoint).IsMain = !1, r.Point = Vector_1.Vector.Create(l), n.push(r))
                 }
             }
         }
         return this.IsInitSubPoint = !0, ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(this.SplineId, t), !0
     }
-    InitializeWithSplineCurve(e, s, o = !0) {
+    InitializeWithSplineCurve(e, s, n = !0) {
         if (this.SplineComponentData = s, !this.SplineComponentData) return Log_1.Log.CheckError() && Log_1.Log.Error("Level", 42, "[GameSplineComponent.Initialize] 无法找到样条组件配置", ["SplineEntityId", this.SplineId]), !1;
         this.Hye = this.SplineComponentData.Option;
         var s = e.GetSplinePointsNum(),
-            r = this.PathPoint;
-        r.length = 0, r.splice(0, r.length), this.MainPointIndexArray = new Array;
+            h = this.PathPoint;
+        h.length = 0, h.splice(0, h.length), this.MainPointIndexArray = new Array;
         for (let t = 0, i = s; t < i; t++) {
-            var n = Vector_1.Vector.Create(),
-                h = (e.GetWorldLocationAtSplinePoint(t, n), new AiPatrolController_1.PatrolPoint),
-                n = (h.IsMain = !0, h.Point = Vector_1.Vector.Create(n), this.SplineComponentData.Option),
-                n = (h.MoveState = n.Points[t].MoveState, h.MoveSpeed = n.Points[t].MoveSpeed, h.IsIgnorePoint = n.Points[t].IgnorePoint ?? !1, h.StayTime = n.Points[t].StayTime ?? 0, h.IsHide = n.Points[t].IsHide ?? !1, n.Points[t].Actions);
-            if (n && (h.Actions = n), this.MainPointIndexArray.push(r.length), r.push(h), o) {
+            this.xc0(t);
+            var o = this.PathPoint[this.PathPoint.length - 1].Point;
+            if (e.GetWorldLocationAtSplinePoint(t, o), this.MainPointIndexArray.push(this.PathPoint.length - 1), n) {
                 e.GetDirectionAtSplinePoint(t, 1, this.jye);
-                var l = this.jye;
+                var r = this.jye;
                 if (t < i - 1) {
-                    var n = e.GetDistanceAlongSplineAtSplinePoint(t),
-                        a = e.GetDistanceAlongSplineAtSplinePoint(t + 1);
-                    for (let t = n + SAMPLE_STEP_DIST; t < a - SAMPLE_STEP_DIST; t += SAMPLE_STEP_DIST) {
+                    var o = e.GetDistanceAlongSplineAtSplinePoint(t),
+                        l = e.GetDistanceAlongSplineAtSplinePoint(t + 1);
+                    for (let t = o + SAMPLE_STEP_DIST; t < l - SAMPLE_STEP_DIST; t += SAMPLE_STEP_DIST) {
                         e.GetDirectionAtDistanceAlongSpline(t, 1, this.RTe);
-                        var _, p = this.RTe;
-                        MathUtils_1.MathUtils.GetAngleByVectorDot(l, p) < SAMPLE_ANGLE_LIMIT || (l.DeepCopy(p), p = Vector_1.Vector.Create(), e.GetWorldLocationAtDistanceAlongSpline(t, p), (_ = new AiPatrolController_1.PatrolPoint).IsMain = !1, _.Point = p, r.push(_))
+                        var a, _ = this.RTe;
+                        MathUtils_1.MathUtils.GetAngleByVectorDot(r, _) < SAMPLE_ANGLE_LIMIT || (r.DeepCopy(_), _ = Vector_1.Vector.Create(), e.GetWorldLocationAtDistanceAlongSpline(t, _), (a = new AiPatrolController_1.PatrolPoint).IsMain = !1, a.Point = _, h.push(a))
                     }
                 }
             }

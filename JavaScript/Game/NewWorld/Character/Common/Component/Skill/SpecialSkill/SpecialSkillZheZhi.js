@@ -29,12 +29,12 @@ class SpecialSkillZheZhi extends SpecialSkillBase_1.SpecialSkillBase {
         this.f2a = this.SpecialSkillComponent.Entity, this.n$t = this.f2a.GetComponent(3);
         var e = this.f2a.GetComponent(0);
         if (e.GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetPlayerId()) {
-            this.Xte = this.f2a?.GetComponent(220);
+            this.Xte = this.f2a?.GetComponent(221);
             for (let t = 1; t < HE_MAX_COUNT + 1; t++) {
                 const s = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.f2a, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, t);
                 if (!s) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "折枝伴生物初始化失败", ["CurGetPosition", t], ["ZhezhiEntityId", this.f2a.Id], ["ZhezhiCreatureDataId", e?.GetCreatureDataId()], ["CustomServerEntityIds", e?.CustomServerEntityIds]));
                 this.M2a.set(t, s);
-                var i = s.Entity.GetComponent(134);
+                var i = s.Entity.GetComponent(135);
                 i.SetLogicRange(HE_ACTIVE_DIS), i.CreatePerceptionEvent(HE_ACTIVE_DIS, s.Entity?.GameBudgetManagedToken, () => {
                     this.S2a.add(s)
                 }, () => {
@@ -58,7 +58,7 @@ class SpecialSkillZheZhi extends SpecialSkillBase_1.SpecialSkillBase {
                 l = 0;
             this.V2a(), this.M2a.forEach((t, e) => {
                 var i = t.Entity,
-                    s = i?.GetComponent(220);
+                    s = i?.GetComponent(221);
                 i && i.Active && this.S2a.has(t) && s?.HasTag(activeTag) && (t = i.GetComponent(3), s = UE.GameplayStatics.D_ProjectWorldToScreen(Global_1.Global.CharacterController, t.ActorLocationProxy.ToUeVector(), this.fii, !0), i = (0, puerts_1.$unref)(this.fii), s && 0 < i.X && i.X < this.D2a && 0 < i.Y && i.Y < this.A2a ? (this.L2a.Set(i.X - this.D2a / 2, (i.Y - this.A2a / 2) / 10), (s = this.L2a.SizeSquared()) < r && (h = e, r = s)) : (i = Vector_1.Vector.DistSquared(t.ActorLocationProxy, this.n$t.ActorLocationProxy)) < a && (l = e, a = i))
             });
             var t = 0 < h ? h : l;

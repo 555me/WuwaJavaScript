@@ -43,7 +43,7 @@ const SummonCfgById_1 = require("../../../../../../Core/Define/ConfigQuery/Summo
     });
 let CharacterVisionComponent = class CharacterVisionComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.VJm = void 0, this.H2p = void 0, this.aen = new Map, this.HJm = [], this.Bhh = void 0, this.YTc = void 0, this.cC = -1, this.bpr = t => {
+        super(...arguments), this.VJm = void 0, this.b3p = void 0, this.aen = new Map, this.HJm = [], this.Bhh = void 0, this.YTc = void 0, this.cC = -1, this.bpr = t => {
             for (const e of this.aen.values()) e.TeleportStart();
             t && this.VJm?.forEach(t => {
                 t = t.Z5n, t = ModelManager_1.ModelManager.CreatureModel.GetEntity(MathUtils_1.MathUtils.LongToNumber(t));
@@ -63,8 +63,8 @@ let CharacterVisionComponent = class CharacterVisionComponent extends EntityComp
     OnStart() {
         var t = this.Entity.GetComponent(0).ComponentDataMap.get("uys"),
             e = t?.uys?.CIs,
-            t = t?.uys?.QBp,
-            e = (this.VJm || (this.VJm = e ? [...e] : []), this.H2p || (this.H2p = t), this.jJm(), this.Entity.GetComponent(220));
+            t = t?.uys?.WOp,
+            e = (this.VJm || (this.VJm = e ? [...e] : []), this.b3p || (this.b3p = t), this.jJm(), this.Entity.GetComponent(221));
         e && (this.YTc = e.ListenForTagAnyCountChanged(exports.visionTriggerTag, (t, e, i, o) => {
             o < t && SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.ActivateAbilityVision, i)
         }));
@@ -82,7 +82,7 @@ let CharacterVisionComponent = class CharacterVisionComponent extends EntityComp
         for (const e of this.aen.values()) e.Tick(t)
     }
     SetVisionData(t) {
-        this.VJm = [...t.CIs], this.H2p = t.QBp, this.jJm()
+        this.VJm = [...t.CIs], this.b3p = t.WOp, this.jJm()
     }
     GetVisionLevel() {
         return (this.VJm?.[this.GetCurrentPosition()])?.ATs ?? 0
@@ -113,7 +113,7 @@ let CharacterVisionComponent = class CharacterVisionComponent extends EntityComp
         return this.HJm[t ?? this.GetCurrentPosition()] || 0
     }
     GetVisionControlSkillId() {
-        return this.H2p?.r5n ?? 0
+        return this.b3p?.r5n ?? 0
     }
     HandlePress(t, e) {
         for (const i of this.aen.values())
@@ -142,7 +142,7 @@ let CharacterVisionComponent = class CharacterVisionComponent extends EntityComp
             }
             this.HJm = this.VJm.map(t => t.r5n)
         } else this.HJm = [];
-        e ? (this.SetCurrentPosition(i), this.Entity.GetComponent(223)?.ModifyCdInfo(PhantomUtil_1.PhantomUtil.GetSkillGroupId(e.r5n), PhantomUtil_1.PhantomUtil.GetSkillCd(e.r5n))) : this.SetCurrentPosition(-1)
+        e ? (this.SetCurrentPosition(i), this.Entity.GetComponent(224)?.ModifyCdInfo(PhantomUtil_1.PhantomUtil.GetSkillGroupId(e.r5n), PhantomUtil_1.PhantomUtil.GetSkillCd(e.r5n))) : this.SetCurrentPosition(-1)
     }
     Fhh() {
         var t;

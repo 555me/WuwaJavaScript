@@ -25,24 +25,22 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     HEALTH_ID = 3;
 class SpringManorModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.LOe = 0, this.GUe = (e, r, t) => {
-            r = r.Entity.GetComponent(0).GetPbDataId();
-            ModelManager_1.ModelManager.GuessJokerGamePlayModel.CheckIsGuessJokerEntityId(r) ? (ModelManager_1.ModelManager.GuessJokerGamePlayModel.EnterNpcPokerState(r), ModelManager_1.ModelManager.GuessJokerGamePlayModel.HideGuessJokerNpc(r)) : ModelManager_1.ModelManager.DrinksModel.CheckIsDrinksEntity(r) && ModelManager_1.ModelManager.DrinksModel.HideNpcByEntityId(r)
-        }, this.zpe = (e, r) => {
-            r = r.Entity.GetComponent(0).GetPbDataId();
-            ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetAllGuessJokerNpcIds().includes(r) && ModelManager_1.ModelManager.GuessJokerGamePlayModel.ClearHideJokerNpcRecord(r)
+        super(...arguments), this.LOe = 0, this.GUe = (e, t, r) => {
+            this.CheckInInstance() && (t = t.Entity.GetComponent(0).GetPbDataId(), ModelManager_1.ModelManager.GuessJokerGamePlayModel.CheckIsGuessJokerEntityId(t) ? (ModelManager_1.ModelManager.GuessJokerGamePlayModel.EnterNpcPokerState(t), ModelManager_1.ModelManager.GuessJokerGamePlayModel.HideGuessJokerNpc(t)) : ModelManager_1.ModelManager.DrinksModel.CheckIsDrinksEntity(t) && ModelManager_1.ModelManager.DrinksModel.HideNpcByEntityId(t))
+        }, this.zpe = (e, t) => {
+            this.CheckInInstance() && (t = t.Entity.GetComponent(0).GetPbDataId(), ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetAllGuessJokerNpcIds().includes(t)) && ModelManager_1.ModelManager.GuessJokerGamePlayModel.ClearHideJokerNpcRecord(t)
         }, this.G0g = !1, this.F0g = 0, this.xxg = 0, this.jkg = void 0, this.ikg = 0, this.$kg = void 0, this.wOg = void 0, this.Hvg = () => {
             var e = this.GetAtmosphereLevel(),
-                r = this.ActivityData.GetAtmosphere(),
-                t = this.GetNextLevel();
+                t = this.ActivityData.GetAtmosphere(),
+                r = this.GetNextLevel();
             return {
                 Level: e,
-                CurLevelAtmosphere: r,
-                CurLevelMaxAtmosphere: this.GetLevelNeedExp(t)
+                CurLevelAtmosphere: t,
+                CurLevelMaxAtmosphere: this.GetLevelNeedExp(r)
             }
-        }, this.pqg = (e, r, t, i, n) => {
-            ModelManager_1.ModelManager.ActivityModel.SaveActivityData(e, r, t, i, n)
-        }, this.vqg = (e, r, t, i, n) => ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(e, r, t, i, n), this.yqg = () => {
+        }, this.pqg = (e, t, r, i, n) => {
+            ModelManager_1.ModelManager.ActivityModel.SaveActivityData(e, t, r, i, n)
+        }, this.vqg = (e, t, r, i, n) => ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(e, t, r, i, n), this.yqg = () => {
             var e = this.ActivityData;
             return e && e.IsFunctionUnlocked(3)
         }, this.Sqg = () => {
@@ -88,33 +86,33 @@ class SpringManorModel extends ModelBase_1.ModelBase {
         for (const e of ConfigManager_1.ConfigManager.SpringManorConfig.GetAllMainTaskConfig())
             if (3 !== ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e.QuestId)) return e
     }
-    GetMainQuestRemainTimeText(e, r) {
+    GetMainQuestRemainTimeText(e, t) {
         e = ConfigManager_1.ConfigManager.SpringManorConfig.GetMainTaskConfigByQuestId(e);
         if (void 0 !== e) {
-            var t, i = this.ActivityData;
-            if (i) return i = i.BeginOpenTime, t = TimeUtil_1.TimeUtil.GetServerTime(), (i = i + e.OpenDay * TimeUtil_1.TimeUtil.OneDaySeconds - t) <= 0 ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.LockDesc) : (t = this.N0g(i), void 0 !== r && void 0 !== t ? (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r), StringUtils_1.StringUtils.Format(e, t)) : t)
+            var r, i = this.ActivityData;
+            if (i) return i = i.BeginOpenTime, r = TimeUtil_1.TimeUtil.GetServerTime(), (i = i + e.OpenDay * TimeUtil_1.TimeUtil.OneDaySeconds - r) <= 0 ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.LockDesc) : (r = this.N0g(i), void 0 !== t && void 0 !== r ? (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t), StringUtils_1.StringUtils.Format(e, r)) : r)
         }
     }
     N0g(e) {
-        var r = (e = e <= 1 ? 1 : e) >= CommonDefine_1.SECOND_PER_DAY ? 3 : e >= CommonDefine_1.SECOND_PER_HOUR ? 2 : 1,
-            t = e >= CommonDefine_1.SECOND_PER_DAY ? 2 : e >= CommonDefine_1.SECOND_PER_HOUR ? 1 : 0;
-        return TimeUtil_1.TimeUtil.GetCountDownDataFormat2(e, r, t).CountDownText
+        var t = (e = e <= 1 ? 1 : e) >= CommonDefine_1.SECOND_PER_DAY ? 3 : e >= CommonDefine_1.SECOND_PER_HOUR ? 2 : 1,
+            r = e >= CommonDefine_1.SECOND_PER_DAY ? 2 : e >= CommonDefine_1.SECOND_PER_HOUR ? 1 : 0;
+        return TimeUtil_1.TimeUtil.GetCountDownDataFormat2(e, t, r).CountDownText
     }
     GetMainQuestId() {
         var e = this.GetFirstUnFinishedMainQuestConfig();
         if (void 0 !== e) return e.QuestId
     }
     GetMainQuestIdList() {
-        const r = [];
+        const t = [];
         return ConfigManager_1.ConfigManager.SpringManorConfig.GetAllMainTaskConfig()?.forEach(e => {
-            3 !== ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e.QuestId) && r.push(e.QuestId)
-        }), r
+            3 !== ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e.QuestId) && t.push(e.QuestId)
+        }), t
     }
     GetSubQuestList() {
-        const r = [];
+        const t = [];
         return ConfigManager_1.ConfigManager.SpringManorConfig.GetAllSubTaskConfig()?.forEach(e => {
-            ModelManager_1.ModelManager.QuestNewModel.GetQuest(e.QuestId) && r.push(e.QuestId)
-        }), r
+            ModelManager_1.ModelManager.QuestNewModel.GetQuest(e.QuestId) && t.push(e.QuestId)
+        }), t
     }
     HasAnyQuest() {
         return 0 < this.GetMainQuestIdList().length || 0 < this.GetSubQuestList().length
@@ -126,11 +124,11 @@ class SpringManorModel extends ModelBase_1.ModelBase {
         e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
         return !!e && e.Status !== Protocol_1.Aki.Protocol.hTs.Proto_InActive
     }
-    IsMainQuest(r) {
-        return ConfigManager_1.ConfigManager.SpringManorConfig.GetAllMainTaskConfig().some(e => e.QuestId === r)
+    IsMainQuest(t) {
+        return ConfigManager_1.ConfigManager.SpringManorConfig.GetAllMainTaskConfig().some(e => e.QuestId === t)
     }
-    IsSubQuest(r) {
-        return ConfigManager_1.ConfigManager.SpringManorConfig.GetAllSubTaskConfig().some(e => e.QuestId === r)
+    IsSubQuest(t) {
+        return ConfigManager_1.ConfigManager.SpringManorConfig.GetAllSubTaskConfig().some(e => e.QuestId === t)
     }
     IsActivityQuest(e) {
         return this.IsMainQuest(e) || this.IsSubQuest(e)
@@ -156,8 +154,8 @@ class SpringManorModel extends ModelBase_1.ModelBase {
     GetCurrentTrackRewardPosition() {
         return this.jkg
     }
-    SetCurrentTrackRewardId(e, r) {
-        this.xxg = e, this.jkg = r
+    SetCurrentTrackRewardId(e, t) {
+        this.xxg = e, this.jkg = t
     }
     ClearCurrentTrackRewardId() {
         this.xxg = 0, this.jkg = void 0
@@ -168,8 +166,8 @@ class SpringManorModel extends ModelBase_1.ModelBase {
     GetCurrentTrackGetWayPosition() {
         return this.$kg
     }
-    SetCurrentTrackGetWayId(e, r) {
-        this.ikg = e, this.$kg = r
+    SetCurrentTrackGetWayId(e, t) {
+        this.ikg = e, this.$kg = t
     }
     ClearCurrentTrackGetWayId() {
         this.ikg = 0, this.$kg = void 0
@@ -178,44 +176,44 @@ class SpringManorModel extends ModelBase_1.ModelBase {
         return 0 !== this.xxg || 0 !== this.ikg
     }
     CheckPositionIsInAutoEndRange(e) {
-        var r = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
-        return !!r && (r = this.pW1(r, e), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 90, "" + r), r < SpringManorDefine_1.AUTO_END_TRACK_DISTANCE)
+        var t = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
+        return !!t && (t = this.pW1(t, e), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 90, "" + t), t < SpringManorDefine_1.AUTO_END_TRACK_DISTANCE)
     }
-    pW1(e, r) {
-        return Math.round(Vector_1.Vector.Distance(r, e) * MapDefine_1.FLOAT_0_01)
+    pW1(e, t) {
+        return Math.round(Vector_1.Vector.Distance(t, e) * MapDefine_1.FLOAT_0_01)
     }
     GetQuestTrackDistanceText(e) {
-        var r = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
-        if (r && r.HasBehaviorTree()) {
+        var t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
+        if (t && t.HasBehaviorTree()) {
             e = this.GetQuestCurNodeId(e);
             if (e)
-                if (ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.IsShowNodeTrackDistance(r.TreeId, e)) {
-                    var t = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(r.TreeId);
-                    if (t) {
+                if (ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.IsShowNodeTrackDistance(t.TreeId, e)) {
+                    var r = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t.TreeId);
+                    if (r) {
                         var i = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
-                            i = MapUtil_1.MapUtil.GetDungeonsRelation(i, t.DungeonId);
+                            i = MapUtil_1.MapUtil.GetDungeonsRelation(i, r.DungeonId);
                         if (3 !== i) {
-                            t = r.GetTrackDistance(e);
-                            if (!r.IsInTrackRange() && t) return StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_Meter_Text"), t.toString())
+                            r = t.GetTrackDistance(e);
+                            if (!t.IsInTrackRange() && r) return StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_Meter_Text"), r.toString())
                         }
                     }
                 }
         }
     }
     GetQuestTrackPosition(e) {
-        var r = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
-        if (r && r.HasBehaviorTree()) {
+        var t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
+        if (t && t.HasBehaviorTree()) {
             e = this.GetQuestCurNodeId(e);
-            if (e) return r.GetNodeTrackPosition(e)
+            if (e) return t.GetNodeTrackPosition(e)
         }
     }
     GetQuestCurNodeId(e) {
         e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
         if (e && e.HasBehaviorTree()) {
-            var r = e.IsSuspend();
-            if (!r) {
-                r = e.GetCurrentActiveChildQuestNode();
-                if (r) return r.NodeId
+            var t = e.IsSuspend();
+            if (!t) {
+                t = e.GetCurrentActiveChildQuestNode();
+                if (t) return t.NodeId
             }
         }
     }
@@ -230,23 +228,23 @@ class SpringManorModel extends ModelBase_1.ModelBase {
         return this.GetLevelNextLevel(e)
     }
     GetLevelNextLevel(e) {
-        var r = this.GetMaxLevel();
-        return e < r ? e + 1 : r
+        var t = this.GetMaxLevel();
+        return e < t ? e + 1 : t
     }
     GetCanClaimedLevelIdList() {
         var e = ConfigManager_1.ConfigManager.SpringManorConfig.GetLevelConfigByActivityId(this.LOe),
-            r = [],
-            t = this.GetAtmosphereLevel();
-        for (const i of e) this.ActivityData.IsLevelRewardClaimed(i.Id) || t < i.Id || 0 !== i.DropId && r.push(i.Id);
-        return r
+            t = [],
+            r = this.GetAtmosphereLevel();
+        for (const i of e) this.ActivityData.IsLevelRewardClaimed(i.Id) || r < i.Id || 0 !== i.DropId && t.push(i.Id);
+        return t
     }
     GetAtmosphereLevelStage(e) {
-        let r = 1;
-        for (const t of SpringManorDefine_1.atmosphereLevelList) {
-            if (e < t) break;
-            r++
+        let t = 1;
+        for (const r of SpringManorDefine_1.atmosphereLevelList) {
+            if (e < r) break;
+            t++
         }
-        return r
+        return t
     }
     SetAtmosphereStageUpParam(e) {
         this.wOg = e
@@ -260,17 +258,17 @@ class SpringManorModel extends ModelBase_1.ModelBase {
     }
     GetTotalLevelData() {
         var e = this.GetMaxLevel(),
-            r = [];
+            t = [];
         for (const i of ConfigManager_1.ConfigManager.SpringManorConfig.GetLevelConfigByActivityId(this.LOe)) {
-            var t = {
+            var r = {
                 Level: i.Level,
                 ExpLevel: i.AtmosphereNeed,
                 ExpNext: i.AtmosphereNext,
                 IsMax: i.Level >= e
             };
-            r.push(t)
+            t.push(r)
         }
-        return r
+        return t
     }
     GetMaxLevel() {
         return ConfigManager_1.ConfigManager.SpringManorConfig.GetLevelConfigByActivityId(this.LOe).length
@@ -283,62 +281,62 @@ class SpringManorModel extends ModelBase_1.ModelBase {
     }
     GetLevelConfig(e) {
         if (!(e < 1)) {
-            var r = ConfigManager_1.ConfigManager.SpringManorConfig.GetLevelConfigByActivityId(this.LOe);
-            if (!(e > r.length)) return r[e - 1]
+            var t = ConfigManager_1.ConfigManager.SpringManorConfig.GetLevelConfigByActivityId(this.LOe);
+            if (!(e > t.length)) return t[e - 1]
         }
     }
     ScoreToLevel(e) {
-        var r = ConfigManager_1.ConfigManager.SpringManorConfig.GetLevelConfigByActivityId(this.LOe);
-        let t = r.length;
-        for (const i of r) {
-            if (e < i.AtmosphereNeed) return t;
-            t = i.Level
+        var t = ConfigManager_1.ConfigManager.SpringManorConfig.GetLevelConfigByActivityId(this.LOe);
+        let r = t.length;
+        for (const i of t) {
+            if (e < i.AtmosphereNeed) return r;
+            r = i.Level
         }
-        return t
+        return r
     }
     IsQuestTracking(e) {
         return 0 < e && (e = ConfigManager_1.ConfigManager.SpringManorConfig.GetConditionGroupQuestId(e), this.IsCurrentTrackQuest(e))
     }
     async TeleportPlayerToEntity(e) {
-        var r, e = ConfigManager_1.ConfigManager.SpringManorConfig?.GetSpringManorBookItemById(e);
-        e && (r = this._Rr(e.TeleportEntityId)) && (e = e.TeleportRotator, e = Rotator_1.Rotator.Create(Number(e[0]), Number(e[1]), Number(e[2])), await ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayer({
+        var t, e = ConfigManager_1.ConfigManager.SpringManorConfig?.GetSpringManorBookItemById(e);
+        e && (t = this._Rr(e.TeleportEntityId)) && (e = e.TeleportRotator, e = Rotator_1.Rotator.Create(Number(e[0]), Number(e[1]), Number(e[2])), await ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayer({
             ClientReason: "SpringManorModel.TeleportPlayerToEntity",
-            TargetPosition: WorldGlobal_1.WorldGlobal.ToUeVector(r),
+            TargetPosition: WorldGlobal_1.WorldGlobal.ToUeVector(t),
             TargetRotation: e.ToUeRotator(),
             TeleportMode: 1
         }))
     }
     _Rr(e) {
-        var r = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
-        if (!r) return (e = ModelManager_1.ModelManager.CreatureModel.GetEntityData(e)) && e.Transform && e.Transform.Pos ? Vector_1.Vector.Create(e.Transform.Pos.X ?? 0, e.Transform.Pos.Y ?? 0, e.Transform.Pos.Z ?? 0) : void 0;
-        if (r?.IsInit) {
-            e = r.Entity.GetComponent(1)?.ActorLocationProxy;
+        var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
+        if (!t) return (e = ModelManager_1.ModelManager.CreatureModel.GetEntityData(e)) && e.Transform && e.Transform.Pos ? Vector_1.Vector.Create(e.Transform.Pos.X ?? 0, e.Transform.Pos.Y ?? 0, e.Transform.Pos.Z ?? 0) : void 0;
+        if (t?.IsInit) {
+            e = t.Entity.GetComponent(1)?.ActorLocationProxy;
             if (!e) return e
         }
-        return Vector_1.Vector.Create(r.Entity.GetComponent(0).GetLocation())
+        return Vector_1.Vector.Create(t.Entity.GetComponent(0).GetLocation())
     }
     CheckAnyBookItemRedDot() {
         return this.CheckBookItemRedDot(2) || this.CheckBookItemRedDot(0) || this.CheckBookItemRedDot(1)
     }
     CheckBookItemRedDot(e) {
-        var r = this.ActivityData;
-        if (r && r.IsFunctionUnlocked(2 === e ? 8 : 7)) {
+        var t = this.ActivityData;
+        if (t && t.IsFunctionUnlocked(2 === e ? 8 : 7)) {
             e = ConfigManager_1.ConfigManager.SpringManorConfig?.GetSpringManorBrochureByActivityAndType(this.LOe, e);
             if (e)
-                for (const t of e.BookItemIds)
-                    if (1 === r.GetBookItemStateById(t)) return !0
+                for (const r of e.BookItemIds)
+                    if (1 === t.GetBookItemStateById(r)) return !0
         }
         return !1
     }
     GetFunctionUnlockRemainText(e) {
         e = ConfigManager_1.ConfigManager.SpringManorConfig?.GetFunctionConfigById(e);
         if (e) {
-            var r = this.ActivityData;
-            if (r) {
-                var r = r.BeginOpenTime,
-                    t = TimeUtil_1.TimeUtil.GetServerTime(),
-                    r = r + e.OpenDay * TimeUtil_1.TimeUtil.OneDaySeconds;
-                if (!(r < t)) return this.N0g(r - t)
+            var t = this.ActivityData;
+            if (t) {
+                var t = t.BeginOpenTime,
+                    r = TimeUtil_1.TimeUtil.GetServerTime(),
+                    t = t + e.OpenDay * TimeUtil_1.TimeUtil.OneDaySeconds;
+                if (!(t < r)) return this.N0g(t - r)
             }
         }
     }

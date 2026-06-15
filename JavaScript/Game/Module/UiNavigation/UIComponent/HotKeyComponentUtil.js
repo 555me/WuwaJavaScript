@@ -9,14 +9,14 @@ exports.cacheKey2CompMap = {
     RewardTakeDataCallback: RewardTakeComponent_1.RewardTakeComponent
 };
 class HotKeyComponentUtil {
-    static $Ip(t, e) {
+    static HRp(t, e) {
         var o = [];
         if (t?.HotKeyItemSet)
             for (const a of t.HotKeyItemSet)
                 for (const n of a.GetHotKeyComponentArray()) n instanceof e && o.push(n);
         return o
     }
-    static WIp(t) {
+    static jRp(t) {
         if (t?.IsValid()) {
             t = t.GetOwner();
             if (t?.IsValid()) return t.GetComponentByClass(UE.TsUiNavigationPanelConfig_C.StaticClass())
@@ -24,25 +24,25 @@ class HotKeyComponentUtil {
     }
     static SetupComponents(t, e, o) {
         if (!Info_1.Info.IsInTouch()) {
-            t = this.WIp(t);
+            t = this.jRp(t);
             if (t) {
                 var a = exports.cacheKey2CompMap[e],
-                    n = this.$Ip(t, a);
+                    n = this.HRp(t, a);
                 if (0 < n.length)
                     for (const r of n) r instanceof a && r.SetDataCallback(o);
-                else this.KIp(t, e, a, o)
+                else this.$Rp(t, e, a, o)
             }
         }
     }
     static ExecuteOnComponents(t, e, o) {
-        return Info_1.Info.IsInTouch() ? 0 : (t = this.WIp(t), this.QIp(t, e, o))
+        return Info_1.Info.IsInTouch() ? 0 : (t = this.jRp(t), this.WRp(t, e, o))
     }
-    static QIp(t, e, o) {
-        t = this.$Ip(t, e);
+    static WRp(t, e, o) {
+        t = this.HRp(t, e);
         for (const a of t) o(a);
         return t.length
     }
-    static KIp(t, e, o, a) {
+    static $Rp(t, e, o, a) {
         t.CacheHotKeyComponentCallbackMap || (t.CacheHotKeyComponentCallbackMap = new Map), t.CacheHotKeyComponentCallbackMap.set(e, t => {
             for (const e of t.GetHotKeyComponentArray()) e instanceof o && e.SetDataCallback(a)
         })

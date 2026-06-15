@@ -67,7 +67,7 @@ class MotorcycleMusicPlayerController extends ControllerBase_1.ControllerBase {
             if (r) {
                 this.StopMusic();
                 const o = AudioSystem_1.AudioSystem.PostEvent(r.MusicEvent, Global_1.Global.CharacterCameraManager, {
-                    CallbackMask: 1048577,
+                    CallbackMask: 1,
                     CallbackHandler: (e, t) => {
                         0 === e && o === this.xDm && this.Ivg()
                     }

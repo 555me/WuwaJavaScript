@@ -67,5 +67,5 @@ let CharacterSkillTriggerComponent = class CharacterSkillTriggerComponent extend
         this.pVs(e, t)
     }
 };
-CharacterSkillTriggerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(224)], CharacterSkillTriggerComponent), exports.CharacterSkillTriggerComponent = CharacterSkillTriggerComponent;
+CharacterSkillTriggerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(225)], CharacterSkillTriggerComponent), exports.CharacterSkillTriggerComponent = CharacterSkillTriggerComponent;
 //# sourceMappingURL=CharacterSkillTriggerComponent.js.map

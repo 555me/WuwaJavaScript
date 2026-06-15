@@ -17,7 +17,7 @@ class MobileDiffPatchProcedure extends BaseDiffPatchProcedure_1.BaseDiffPatchPro
         let i = !0;
         try {
             var o = await a.HasContentOnRemote(),
-                c = (i = await a.DownloadManifests(o), i = await a.ResolveManifests(), await this.RegistryExtraPack(a, this.ViewMgr), this.GetPatchUpdateMode()),
+                c = (i = await a.DownloadManifests(o), i = await a.ResolveManifests(), await this.RegistryExtraPack(a, this.ViewMgr), await this.OnAfterResolveManifests(a), this.GetPatchUpdateMode()),
                 [, s, u, n] = await a.AnalyzeRequireFiles(c, this.IsFirstTimeUpdateForPackage(), t);
             this.IsFirstTimeUpdateForPackage() && LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.MajorVerPatchMode, n);
             let r = 0n;

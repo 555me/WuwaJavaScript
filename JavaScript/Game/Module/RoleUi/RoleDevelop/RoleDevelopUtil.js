@@ -8,7 +8,6 @@ const Log_1 = require("../../../../Core/Common/Log"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
-    ActivityDoubleRewardController_1 = require("../../Activity/ActivityContent/DoubleReward/ActivityDoubleRewardController"),
     ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine"),
     ExploreProgressDefine_1 = require("../../ExploreProgress/ExploreProgressDefine"),
     SkipTaskManager_1 = require("../../SkipInterface/SkipTaskManager"),
@@ -65,8 +64,8 @@ class RoleDevelopUtil {
     }
     static SortItemsByQuality(e) {
         return e.sort((e, o) => {
-            var t = this.IsUnknownItem(e.ItemId);
-            return t !== this.IsUnknownItem(o.ItemId) ? t ? -1 : 1 : (t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.ItemId), e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(o.ItemId), (t?.QualityId ?? 0) - (e?.QualityId ?? 0))
+            e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.ItemId), o = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(o.ItemId);
+            return (e?.QualityId ?? 0) - (o?.QualityId ?? 0)
         })
     }
     static CalcUpgradeNeedItems(e, o, t) {
@@ -95,7 +94,7 @@ class RoleDevelopUtil {
     }
     static BuildGroupItemDataByNeedItems(e, o = !1, t = !0, r = !1) {
         var n, i, a, l = new Map;
-        for (const _ of e) this.IsUnknownItem(_.ItemId) ? void 0 !== _.Type && (n = "" + _.Type, this.MKp(l, n, _.Type, _)) : (n = ConfigManager_1.ConfigManager.RoleDevConfig.GetItemJumpGroupConfig(_.ItemId)) && (i = _.Type ?? n.ItemType, a = o ? i + "_" + n.SubGroup : "" + i, this.MKp(l, a, i, _));
+        for (const _ of e) void 0 !== _.Type ? (n = "" + _.Type, this.vo0(l, n, _.Type, _)) : (n = ConfigManager_1.ConfigManager.RoleDevConfig.GetItemJumpGroupConfig(_.ItemId)) && (i = n.ItemType, a = o ? i + "_" + n.SubGroup : "" + i, this.vo0(l, a, i, _));
         if (r) {
             var s, g, u = ModelManager_1.ModelManager.InventoryModel;
             for ([s, g] of l) {
@@ -110,7 +109,7 @@ class RoleDevelopUtil {
         e = Array.from(l.values());
         return t && e.sort((e, o) => e.Type - o.Type), e
     }
-    static MKp(e, o, t, r) {
+    static vo0(e, o, t, r) {
         let n = e.get(o);
         n || (n = {
             Type: t,
@@ -191,21 +190,6 @@ class RoleDevelopUtil {
     static GetDefaultRecommendFetterGroupId(e) {
         e = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleFetterRecommendInfo(e);
         return e ? (RoleDevelopUtil.SortVisionFetterRecommendInfo(e), e[0].GetRecommendFetterGroupId()) : 0
-    }
-    static GetDefaultRecommendFetterGroupIdList(e) {
-        var o = [],
-            e = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleFetterRecommendInfo(e);
-        if (e && 0 !== e.length) {
-            RoleDevelopUtil.SortVisionFetterRecommendInfo(e);
-            var e = e[0],
-                t = e.GetRecommendFetterGroupId(),
-                r = e.GetFetterType(),
-                n = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevStaticConfig();
-            if (n.PhantomSpecialGroupList.includes(t))
-                for (const i of e.GetFetterCountList()) o.push(i.GroupId);
-            else ConfigManager_1.ConfigManager.RoleDevConfig?.GetPhantomJumpGroupConfig(t) && (o.push(t), 1 === r) && 0 < (n = e.GetSpecialFetterSubGroupId()) && ConfigManager_1.ConfigManager.RoleDevConfig?.GetPhantomJumpGroupConfig(n) && o.push(n)
-        }
-        return o
     }
     static SortVisionFetterRecommendInfo(e) {
         return e.sort((e, o) => o.GetUsage() - e.GetUsage()), e
@@ -352,24 +336,24 @@ class RoleDevelopUtil {
         if (ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()) return ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("DungeonDetection"), !1;
         if (0 < o && o <= e.length) {
             o = e[o - 1];
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "[RoleDevJump] 优先检索", ["id", o]), this.pGp(o)) return !0
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "[RoleDevJump] 优先检索", ["id", o]), this.uVp(o)) return !0
         }
         for (const t of e)
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "[RoleDevJump] 依次检索", ["id", t]), this.pGp(t)) return !0;
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "[RoleDevJump] 开阔探测-玩法探测跳转 所有id均未成功，回退到最后一个"), this.pGp(e[e.length - 1], !0)
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "[RoleDevJump] 依次检索", ["id", t]), this.uVp(t)) return !0;
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "[RoleDevJump] 开阔探测-玩法探测跳转 所有id均未成功，回退到最后一个"), this.uVp(e[e.length - 1], !0)
     }
     static HandleDungeonDetectionJump(e, o) {
         if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "[RoleDevJump] 开阔探测-副本探测跳转", ["ids", e], ["priorityIndex", o]), !e || 0 === e.length) return !1;
         if (ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()) return ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("DungeonDetection"), !1;
         if (0 < o && o <= e.length) {
             o = e[o - 1];
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "[RoleDevJump] 优先检索", ["id", o]), this.vGp(o)) return !0
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "[RoleDevJump] 优先检索", ["id", o]), this.cVp(o)) return !0
         }
         for (const t of e)
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "[RoleDevJump] 依次检索", ["id", t]), this.vGp(t)) return !0;
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "[RoleDevJump] 开阔探测-副本探测跳转 所有id均未成功，回退到最后一个"), this.vGp(e[e.length - 1], !0)
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "[RoleDevJump] 依次检索", ["id", t]), this.cVp(t)) return !0;
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "[RoleDevJump] 开阔探测-副本探测跳转 所有id均未成功，回退到最后一个"), this.cVp(e[e.length - 1], !0)
     }
-    static yGp(e, o, t) {
+    static dVp(e, o, t) {
         if (ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel()) return !1;
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "[RoleDevJump] 尝试提前开放探测跳转", ["detectionId", e], ["soundAreaType", o], ["preOpenId", t]);
         var r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(380);
@@ -377,24 +361,24 @@ class RoleDevelopUtil {
             ControllerHolder_1.ControllerHolder.AdventureGuideController.HandlePreOpenDetection(e, o, t)
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r), !0
     }
-    static _l0(e) {
+    static y70(e) {
         var o = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e);
         return !!o && (ControllerHolder_1.ControllerHolder.WorldMapController.FocalMarkItem(o.ObjectType, e), !0)
     }
-    static vGp(e, o = !1) {
+    static cVp(e, o = !1) {
         if (!e) return !1;
         var t = ModelManager_1.ModelManager.AdventureGuideModel.GetSoundAreaDetectData(e);
         if (!t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "[RoleDevJump] 未找到副本探测数据", ["confId", e]), !1;
         var r = ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByRecord(t);
         if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "[RoleDevJump] 副本探测数据", ["confId", e], ["isLock", t.IsLock], ["preOpenActive", r], ["dungeonId", t.Conf.DungeonId]), t.IsLock) {
-            if (r) return this.yGp(t.Conf.Id, 0, t.Conf.PreOpenId);
+            if (r) return this.dVp(t.Conf.Id, 0, t.Conf.PreOpenId);
             if (o) {
                 const n = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(t.Conf.DungeonId);
-                if (n) return this._l0(n.MarkId)
+                if (n) return this.y70(n.MarkId)
             }
             return !1
         }
-        if (r) return this.yGp(t.Conf.Id, 0, t.Conf.PreOpenId);
+        if (r) return this.dVp(t.Conf.Id, 0, t.Conf.PreOpenId);
         const n = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(t.Conf.DungeonId);
         if (!n) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "[RoleDevJump] 副本没有副本入口配置", ["dungeonId", t.Conf.DungeonId]), !1;
         if (!o) {
@@ -404,38 +388,31 @@ class RoleDevelopUtil {
         e = 2 !== t.Conf.Secondary ? Protocol_1.Aki.Protocol.r8n.sxu : Protocol_1.Aki.Protocol.r8n.Proto_SilentArea;
         return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "[RoleDevJump] 请求副本探测", ["detectionType", e], ["dungeonId", t.Conf.DungeonId], ["confId", t.Conf.Id]), ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(e, [t.Conf.DungeonId], t.Conf.Id), !0
     }
-    static pGp(e, o = !1) {
+    static uVp(e, o = !1) {
         if (!e) return !1;
         var t = ModelManager_1.ModelManager.AdventureGuideModel.GetSilentAreaDetectData(e);
         if (!t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "[RoleDevJump] 未找到玩法探测数据", ["confId", e]), !1;
         var r = ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByRecord(t);
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "[RoleDevJump] 玩法探测数据", ["confId", e], ["isLock", t.IsLock], ["preOpenActive", r], ["markId", t.Conf.MarkId]), t.IsLock) return r ? this.yGp(t.Conf.Id, 1, t.Conf.PreOpenId) : !!o && this._l0(t.Conf.MarkId);
-        if (r) return this.yGp(t.Conf.Id, 1, t.Conf.PreOpenId);
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "[RoleDevJump] 玩法探测数据", ["confId", e], ["isLock", t.IsLock], ["preOpenActive", r], ["markId", t.Conf.MarkId]), t.IsLock) return r ? this.dVp(t.Conf.Id, 1, t.Conf.PreOpenId) : !!o && this.y70(t.Conf.MarkId);
+        if (r) return this.dVp(t.Conf.Id, 1, t.Conf.PreOpenId);
         if (!o) {
             if (!ControllerHolder_1.ControllerHolder.AdventureGuideController.IsMarkUnlock(t.Conf.MarkId)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "[RoleDevJump] 玩法入口标记未解锁", ["markId", t.Conf.MarkId]), !1;
             if (!ModelManager_1.ModelManager.MapModel.CheckTeleportUnlocked(t.Conf.MarkId)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "[RoleDevJump] 玩法传送点未解锁", ["markId", t.Conf.MarkId]), !1
         }
         return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 97, "[RoleDevJump] 请求玩法探测", ["confId", t.Conf.Id], ["levelPlayList", t.Conf.LevelPlayList]), ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(Protocol_1.Aki.Protocol.r8n.Proto_SilentArea, t.Conf.LevelPlayList, t.Conf.Id), !0
     }
-    static IsDungeonShowDouble(e) {
-        var o = ActivityDoubleRewardController_1.ActivityDoubleRewardController.GetAdventureUpActivity(e);
-        return !!(o && 0 < o.LeftUpCount) || !!ModelManager_1.ModelManager.ActivityRegressModel.IsHasDoubleDrop(e)
-    }
-    static GetDungeonTypesByItemDetection(e) {
-        var o = new Set,
-            t = ModelManager_1.ModelManager.AdventureGuideModel,
-            r = ConfigManager_1.ConfigManager.RoleDevConfig;
-        for (const a of e)
-            if (!this.IsUnknownItem(a.ItemId)) {
-                var n = r.GetItemJumpGroupConfig(a.ItemId);
-                if (n) {
-                    var i = n.DetectionType;
-                    for (const l of n.DetectionID) {
-                        let e = void 0;
-                        1 === i ? e = t.GetSoundAreaDetectData(l)?.Conf?.Secondary : 2 === i && (e = t.GetSilentAreaDetectData(l)?.Conf?.Secondary), void 0 !== e && o.add(e)
-                    }
-                }
-            } return [...o]
+    static GetDungeonTypesForMaterial(e) {
+        switch (e) {
+            case 1:
+            case 2:
+                return [19];
+            case 4:
+                return [4];
+            case 5:
+                return [7];
+            default:
+                return []
+        }
     }
 }
 exports.RoleDevelopUtil = RoleDevelopUtil;

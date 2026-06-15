@@ -36,7 +36,7 @@ class BossPilingTeamPanel extends UiPanelBase_1.UiPanelBase {
                 ModelManager_1.ModelManager.RoleModel.IsMainRole(i) && (t = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId()) !== i && void 0 !== t && (this.RoleData[e] = t)
             }
             this.RefreshRoleList()
-        }, this.YVp = e => {
+        }, this.l$p = e => {
             this.TagChangeRoleSet.add(e)
         }
     }
@@ -65,10 +65,10 @@ class BossPilingTeamPanel extends UiPanelBase_1.UiPanelBase {
         for (let e = this.RoleData.length; e < 3; e++) this.RoleData.push(0);
         this.TagData = [...e.SelectedTagBranchIds];
         for (let e = this.RoleData.length; e < 3; e++) this.TagData.push(0);
-        this.RefreshRoleList(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.YVp)
+        this.RefreshRoleList(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.l$p)
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.YVp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleChangeEnd, this.Ylo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.l$p)
     }
     GetTeamListResult() {
         return [this.RoleData, this.TagData]

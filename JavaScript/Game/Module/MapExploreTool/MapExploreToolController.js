@@ -44,7 +44,7 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase {
         })
     }
     static IAi(e, o) {
-        ModelManager_1.ModelManager.MapExploreToolModel.SetCharExploreSkillBusy(!1), o || (ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.CharId)?.Entity?.GetComponent(223))?.ModifyCdTime([e.SkillId], 0, -1)
+        ModelManager_1.ModelManager.MapExploreToolModel.SetCharExploreSkillBusy(!1), o || (ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.CharId)?.Entity?.GetComponent(224))?.ModifyCdTime([e.SkillId], 0, -1)
     }
     static EAi(e) {
         if (ModelManager_1.ModelManager.MapExploreToolModel.GetCharExploreSkillBusy()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 39, "[MapExploreTool] 使用过快，当前仍在请求使用探索工具中", ["UsingInfo", e]), !1;
@@ -52,12 +52,12 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase {
         if (ControllerHolder_1.ControllerHolder.FormationDataController.GlobalIsInFight) return this.RAi(e, "ExploreFighting"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 63, "[MapExploreTool] 战斗状态中", ["UsingInfo", e]), !1;
         var o = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.CharId),
             r = o?.Entity?.GetComponent(3),
-            a = o?.Entity?.GetComponent(188);
+            a = o?.Entity?.GetComponent(189);
         if (!o || !r || !a) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 39, "[MapExploreTool] 使用者异常", ["UsingInfo", e]), !1;
         if (!r.IsAutonomousProxy) return this.RAi(e, "OnylHostUse"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 39, "[MapExploreTool] 非主控使用", ["UsingInfo", e]), !1;
-        r = o?.Entity?.GetComponent(245), r = r?.IsOnVehicle && "Motorcycle" === r?.VehicleType;
+        r = o?.Entity?.GetComponent(246), r = r?.IsOnVehicle && "Motorcycle" === r?.VehicleType;
         if (a.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Ground) {
-            a = o?.Entity?.GetComponent(220);
+            a = o?.Entity?.GetComponent(221);
             if (!r || !a?.HasTag(-433207812)) return this.RAi(e, "ExploreStateError"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 39, "[MapExploreTool] 非贴地使用", ["UsingInfo", e]), !1
         }
         o = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), r = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(o);

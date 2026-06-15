@@ -33,7 +33,7 @@ class BattleQteContext {
     }
     static jUe(a, t, r, i) {
         if (r) {
-            var s = a.GetComponent(220);
+            var s = a.GetComponent(221);
             let e = !0,
                 o = void 0;
             if (s) {
@@ -58,7 +58,7 @@ class BattleQteContext {
                 let e = void 0;
                 var m = t.AddBuffs,
                     c = m.Num();
-                if (0 < c && (e = e ?? a.GetComponent(187)))
+                if (0 < c && (e = e ?? a.GetComponent(188)))
                     for (let t = 0; t < c; t++) {
                         var C = Number(m.Get(t));
                         e.AddBuff(C, {
@@ -69,7 +69,7 @@ class BattleQteContext {
                     }
                 var h = t.RemoveBuffs,
                     u = h.Num();
-                if (0 < u && (e = e ?? a.GetComponent(187)))
+                if (0 < u && (e = e ?? a.GetComponent(188)))
                     for (let t = 0; t < u; t++) {
                         var f = Number(h.Get(t));
                         e.RemoveBuff(f, -1, "战斗Qte结束时移除buff", r)

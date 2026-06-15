@@ -6,6 +6,7 @@ const MotionById_1 = require("../../../Core/Define/ConfigQuery/MotionById"),
     MotionByRoleId_1 = require("../../../Core/Define/ConfigQuery/MotionByRoleId"),
     MotionByRoleIdAndType_1 = require("../../../Core/Define/ConfigQuery/MotionByRoleIdAndType"),
     MotionBySkinId_1 = require("../../../Core/Define/ConfigQuery/MotionBySkinId"),
+    MotionBySkinIdAndType_1 = require("../../../Core/Define/ConfigQuery/MotionBySkinIdAndType"),
     MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang"),
     ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class MotionConfig extends ConfigBase_1.ConfigBase {
@@ -22,10 +23,10 @@ class MotionConfig extends ConfigBase_1.ConfigBase {
         return MotionByRoleIdAndType_1.configMotionByRoleIdAndType.GetConfigList(o, e)
     }
     GetPerformanceMotionConfigByPosition(o, e) {
-        o = MotionByRoleIdAndType_1.configMotionByRoleIdAndType.GetConfigList(o, 2);
+        o = MotionBySkinIdAndType_1.configMotionBySkinIdAndType.GetConfigList(o, 2);
         if (o)
-            for (const t of o)
-                if (t.Sort === e) return t
+            for (const n of o)
+                if (n.Sort === e) return n
     }
     GetMotionTitle(o) {
         o = this.GetMotionConfig(o);

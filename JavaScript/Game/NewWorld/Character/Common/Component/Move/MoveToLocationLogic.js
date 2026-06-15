@@ -44,14 +44,14 @@ class MoveToLocation {
         return this.nRi
     }
     Init(t) {
-        this.Jh = t, this.Hte = this.Jh.GetComponent(3), this.mBe = this.Jh.GetComponent(113), this.oRe = this.Jh.GetComponent(190), this.wDe = this.Hte.CreatureData.GetPbDataId()
+        this.Jh = t, this.Hte = this.Jh.GetComponent(3), this.mBe = this.Jh.GetComponent(114), this.oRe = this.Jh.GetComponent(191), this.wDe = this.Hte.CreatureData.GetPbDataId()
     }
     SetMoveToLocation(t) {
         return !!t && (this.ht(), this.uqn(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "开始移动。", ["PbDataId", this.Hte.CreatureData.GetPbDataId()], ["EntityId", this.Hte.Entity.Id], ["Config", t], ["CollisionEnable", this.Hte.DisableCollisionHandle?.Empty]), !0)
     }
     UpdateMove(t) {
         var i;
-        this.hqn && (MoveToLocationController_1.MoveToLocationController.DebugDraw && GlobalData_1.GlobalData.IsPlayInEditor && this.IJo(), this.mie += t, this.mie > MOVE_STATE_CHANGE_SECOND && (this.mie = 0, this.yJo()), !(i = this.UpdateMoveToDirection()) && 0 === this.B$a && this.wXp(t) ? this.B$a = TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(0, !0, () => {
+        this.hqn && (MoveToLocationController_1.MoveToLocationController.DebugDraw && GlobalData_1.GlobalData.IsPlayInEditor && this.IJo(), this.mie += t, this.mie > MOVE_STATE_CHANGE_SECOND && (this.mie = 0, this.yJo()), !(i = this.UpdateMoveToDirection()) && 0 === this.B$a && this.fh0(t) ? this.B$a = TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(0, !0, () => {
             this.B$a = 0, this.ResetPullbackLocation()
         }) : i ? (!this.cqn() || this.hqn.ResetCondition && !this.hqn.ResetCondition() || this.mqn(t), this.MoveEnd(1)) : this.hqn.ReturnTimeoutFailed && t > MathCommon_1.MathCommon.KindaSmallNumber && this.UJo(t))
     }
@@ -117,7 +117,7 @@ class MoveToLocation {
         var t = this.Hte.ActorVelocityProxy.Size();
         MoveToLocation.jye.MultiplyEqual(t), this.Hte.ActorVelocityProxy.Set(MoveToLocation.jye.X, MoveToLocation.jye.Y, MoveToLocation.jye.Z)
     }
-    wXp(t) {
+    fh0(t) {
         var i, o, s = this.hqn;
         return !(!s?.ForceResetOnLargeDelta || !s.ReferencePosition || 1 <= this.KJo.Size() || this.nRi <= s.Distance + RESET_LOCATION_TOLERANCE || (i = this.Jh?.GetTickInterval() ?? 1) <= 1 && t < .18 || (o = Math.sqrt(GravityUtils_1.GravityUtils.GetDistSquared2dForActor(this.Hte, this.Hte.ActorLocationProxy, this.Hte.LastActorLocation))) < s.LargeDeltaResetMinMove || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[MoveToLocation] ForceResetForLargeDelta", ["PbDataId", this.wDe], ["EntityId", this.Jh.Id], ["deltaSeconds", t], ["TickInterval", i], ["MovedDist", o], ["CurrentDistance", this.nRi], ["TargetLocation", s.Position], ["ActorLocation", this.Hte.ActorLocationProxy], ["LastActorLocation", this.Hte.LastActorLocation]), 0))
     }

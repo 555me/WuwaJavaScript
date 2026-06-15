@@ -60,7 +60,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary {
         return !!t && t.GetPbDataId() === e
     }
     static ActorHasSceneItemTag(t, e) {
-        return ActorUtils_1.ActorUtils.GetEntityByActor(t).Entity.GetComponent(211).HasTag(e)
+        return ActorUtils_1.ActorUtils.GetEntityByActor(t).Entity.GetComponent(212).HasTag(e)
     }
     static GetControlVisionEntityId(t) {
         var e = EntitySystem_1.EntitySystem.Get(t);
@@ -174,7 +174,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static GetEntityDestructible(t) {
         var e = EntitySystem_1.EntitySystem.Get(t);
-        return e ? void 0 !== e.GetComponent(114) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 39, "无法找到实体", ["entityId", t]), !1)
+        return e ? void 0 !== e.GetComponent(115) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 39, "无法找到实体", ["entityId", t]), !1)
     }
     static AddPrivateTags(t, e) {
         var e = (0, puerts_1.$unref)(e),
@@ -544,7 +544,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary {
         return e?.IsValid() ? t?.IsValid() ? UE.KuroStaticLibrary.IsImplementInterface(t.GetClass(), UE.BPI_CreatureInterface_C.StaticClass()) ? (t = t, EntitySystem_1.EntitySystem.Get(t.GetEntityId()).GetComponent(1).EnableCollision(r)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "Actor未实现接口CreatureInterface"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "actor无效, EnableCreatureCollision失败。", ["CallObject", e?.GetName()], ["handle", r]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "callObject无效, EnableCreatureCollision失败。", ["Handle", r]), !1)
     }
     static SetCameraShakeModify(t) {
-        ModelManager_1.ModelManager.CameraModel.SetCameraShakeModify(t)
+        ModelManager_1.ModelManager.CameraModel.MainModel.SetCameraShakeModify(t)
     }
     static GetFormationAllEntityId() {
         var t = UE.NewMap(UE.BuiltinInt, UE.BuiltinBool);
@@ -644,14 +644,14 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static SetPlayerFollowerCustomEntityId(t, e) {
         var r = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        (ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(r)?.GetComponent(240)?.GetOrCreateHandler(IFollow_1.EPlayerFollowerHandlerType.FollowShooter))?.AddFollowShooterCustomEntityId(t, e)
+        (ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(r)?.GetComponent(241)?.GetOrCreateHandler(IFollow_1.EPlayerFollowerHandlerType.FollowShooter))?.AddFollowShooterCustomEntityId(t, e)
     }
     static RemovePlayerFollowerCustomEntityId(t) {
         var e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        (ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(240)?.GetOrCreateHandler(IFollow_1.EPlayerFollowerHandlerType.FollowShooter))?.RemoveFollowShooterCustomEntityId(t)
+        (ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(241)?.GetOrCreateHandler(IFollow_1.EPlayerFollowerHandlerType.FollowShooter))?.RemoveFollowShooterCustomEntityId(t)
     }
     static GetFollowerShooterConfig(t) {
-        return EntitySystem_1.EntitySystem.Get(t)?.CheckGetComponent(238)?.FollowShooterConfig
+        return EntitySystem_1.EntitySystem.Get(t)?.CheckGetComponent(239)?.FollowShooterConfig
     }
     static GetPlayerFollowerMotor() {
         var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
@@ -706,7 +706,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary {
     static IsBulletCreateByFollowShooter(t) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 79, "IsBulletCreateByFollowShooter");
         t = ModelManager_1.ModelManager.BulletModel.GetBulletEntityById(t)?.GetBulletInfo()?.Attacker;
-        return !!t?.Valid && void 0 !== t.GetComponent(238)
+        return !!t?.Valid && void 0 !== t.GetComponent(239)
     }
     static CheckIsRoleTriggerActor(t) {
         return t === RoleTriggerController_1.RoleTriggerController.GetMyRoleTrigger()

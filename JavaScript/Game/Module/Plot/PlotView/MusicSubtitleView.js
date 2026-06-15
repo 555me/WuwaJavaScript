@@ -73,7 +73,7 @@ class MusicSubtitleView extends UiTickViewBase_1.UiTickViewBase {
             CallbackHandler: (i, t) => {
                 0 === i ? this.EFc !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (this.EFc = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[MusicSubtitle] 音乐字幕播放结束", ["akEvent", this.Bln]), this.CloseMe()) : 3 === i && (this.sye = !0, this.ResetAudioStartTime(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Plot", 26, "[MusicSubtitle] 音乐字幕播放开始", ["akEvent", this.Bln], ["StartTime", this.Svo])
             },
-            CallbackMask: 1048585
+            CallbackMask: 9
         }), this.EFc !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 56, "[MusicSubtitle][Game.Action] PostEvent", ["Event", this.Bln]) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[MusicSubtitle] 音乐字幕播放失败", ["akEvent", this.Bln]), this.CloseMe()))
     }
     OnAfterHide() {

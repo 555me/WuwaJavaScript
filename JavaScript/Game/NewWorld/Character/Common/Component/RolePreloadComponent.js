@@ -27,6 +27,7 @@ const cpp_1 = require("cpp"),
     BaseConfigController_1 = require("../../../../../Launcher/BaseConfig/BaseConfigController"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
+    IComponent_1 = require("../../../../../UniverseEditor/Interface/IComponent"),
     PreloadDefine_1 = require("../../../../Preload/PreloadDefine"),
     CombatLog_1 = require("../../../../Utils/CombatLog"),
     PreloadControllerNew_1 = require("../../../../World/Controller/PreloadControllerNew"),
@@ -40,7 +41,7 @@ let RolePreloadComponent = RolePreloadComponent_1 = class RolePreloadComponent e
         }
     }
     OnInitData() {
-        return PreloadDefine_1.PreloadSetting.UseNewPreload && (this.tRr = this.Entity.GetComponent(44), this.u1t = this.Entity.GetComponent(0), this.Entity.GetComponent(220).ListenForTagAddOrRemove(1996802261, this.YJr)), !0
+        return PreloadDefine_1.PreloadSetting.UseNewPreload && (this.tRr = this.Entity.GetComponent(44), this.u1t = this.Entity.GetComponent(0), this.Entity.GetComponent(221).ListenForTagAddOrRemove(1996802261, this.YJr)), !0
     }
     OnTick(e) {
         var o = Time_1.Time.Frame;
@@ -58,7 +59,7 @@ let RolePreloadComponent = RolePreloadComponent_1 = class RolePreloadComponent e
         }
     }
     InitPreload(e) {
-        this.XJr = e, this.tRr && (RolePreloadComponent_1.uH1.Start(), this.SGn(), this.EGn(), this.PreInitMorph(), this.zJr(), this.ZJr(), RolePreloadComponent_1.uH1.Stop())
+        this.XJr = e, this.tRr && (RolePreloadComponent_1.uH1.Start(), this.SGn(), this.EGn(), this.PreInitMorph(), this.zJr(), this.ZJr(), this.dL0(), RolePreloadComponent_1.uH1.Stop())
     }
     GetFightInfo() {
         return this.fGn
@@ -204,6 +205,21 @@ let RolePreloadComponent = RolePreloadComponent_1 = class RolePreloadComponent e
         }
         RolePreloadComponent_1.cH1.Stop()
     }
+    dL0() {
+        var e = this.XJr,
+            o = this.u1t.GetPbEntityInitData();
+        if (o?.ComponentsData) {
+            o = (0, IComponent_1.getComponent)(o.ComponentsData, "AiComponent");
+            if (o && !o.Disabled) {
+                o = o.StateRepPerfList;
+                if (o && 0 !== o.length)
+                    for (const r of o) {
+                        var t = r.ReplacePerformance;
+                        t && "MontagePath" === t.Type && (t = t).MontagePath?.length && (e.MainAsset.AddAsset(1, t.MontagePath), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Preload", 102, "InitStateRepPerf预加载替换蒙太奇", ["StateTag", r.StateTag], ["MontagePath", t.MontagePath])
+                    }
+            }
+        }
+    }
     kk_(e) {
         var o;
         if (!this.PreloadSkillIds.has(e)) return (o = PreloadControllerNew_1.PreloadControllerNew.CollectAssetBySkillId(this.XJr, e, !1)) && this.PreloadSkillIds.add(e), o
@@ -216,7 +232,7 @@ let RolePreloadComponent = RolePreloadComponent_1 = class RolePreloadComponent e
             var o = this.fGn.MorphModelInfoMap;
             if (0 < o.Num()) {
                 this.XJr.HasMorphAssets = !0, this.Entity.GetComponent(27)?.SetHasMorphMontage(!0);
-                var t = this.Entity.GetComponent(314),
+                var t = this.Entity.GetComponent(316),
                     r = ResourceSystem_1.ResourceSystem.Load(DataTableUtil_1.dataTablePaths.get(0), UE.DataTable),
                     i = new Set;
                 this.XJr.MorphAssetsPaths = i;
@@ -274,5 +290,5 @@ let RolePreloadComponent = RolePreloadComponent_1 = class RolePreloadComponent e
         return this.T8_
     }
 };
-RolePreloadComponent.t31 = new TimeLimit_1.TimeLimit(TIME_LIMIT_MICRO_SECOND), RolePreloadComponent.K7g = -1, RolePreloadComponent.uH1 = Stats_1.Stat.Create("Preload.InitPreload"), RolePreloadComponent.r31 = Stats_1.Stat.Create("Preload.PreloadSkill"), RolePreloadComponent.R6l = Stats_1.Stat.Create("Preload.PreloadBullet1"), RolePreloadComponent.w6l = Stats_1.Stat.Create("Preload.PreloadBullet2"), RolePreloadComponent.P6l = Stats_1.Stat.Create("Preload.PreloadBulletGetDataTableAllRow"), RolePreloadComponent.n31 = Stats_1.Stat.Create("Preload.LoadBulletAsync"), RolePreloadComponent.o31 = Stats_1.Stat.Create("Preload.LoadSkillAsync"), RolePreloadComponent.cH1 = Stats_1.Stat.Create("Preload.PreloadHitEffect"), RolePreloadComponent.yRc = Stats_1.Stat.Create("Preload.PreloadMorphCollectAssetByModelId"), RolePreloadComponent.SRc = Stats_1.Stat.Create("Preload.PreloadMorphLoadAssetAsync"), RolePreloadComponent = RolePreloadComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(235)], RolePreloadComponent), exports.RolePreloadComponent = RolePreloadComponent;
+RolePreloadComponent.t31 = new TimeLimit_1.TimeLimit(TIME_LIMIT_MICRO_SECOND), RolePreloadComponent.K7g = -1, RolePreloadComponent.uH1 = Stats_1.Stat.Create("Preload.InitPreload"), RolePreloadComponent.r31 = Stats_1.Stat.Create("Preload.PreloadSkill"), RolePreloadComponent.R6l = Stats_1.Stat.Create("Preload.PreloadBullet1"), RolePreloadComponent.w6l = Stats_1.Stat.Create("Preload.PreloadBullet2"), RolePreloadComponent.P6l = Stats_1.Stat.Create("Preload.PreloadBulletGetDataTableAllRow"), RolePreloadComponent.n31 = Stats_1.Stat.Create("Preload.LoadBulletAsync"), RolePreloadComponent.o31 = Stats_1.Stat.Create("Preload.LoadSkillAsync"), RolePreloadComponent.cH1 = Stats_1.Stat.Create("Preload.PreloadHitEffect"), RolePreloadComponent.yRc = Stats_1.Stat.Create("Preload.PreloadMorphCollectAssetByModelId"), RolePreloadComponent.SRc = Stats_1.Stat.Create("Preload.PreloadMorphLoadAssetAsync"), RolePreloadComponent = RolePreloadComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(236)], RolePreloadComponent), exports.RolePreloadComponent = RolePreloadComponent;
 //# sourceMappingURL=RolePreloadComponent.js.map

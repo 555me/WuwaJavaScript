@@ -13,7 +13,7 @@ const Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     WuWuTaskPackData_1 = require("./WuWuTaskPackData");
 class WuWuLogisticsActivityData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.QY = new Map, this.hnp = new Map
+        super(...arguments), this.QY = new Map, this._np = new Map
     }
     PhraseEx(t) {
         if (t) {
@@ -22,7 +22,7 @@ class WuWuLogisticsActivityData extends ActivityData_1.ActivityBaseData {
                 if (t.nAu)
                     for (const r of t.nAu) this.UpdateTaskData(r, 0);
                 if (t.oqC)
-                    for (const e of t.oqC) this.lnp(e)
+                    for (const e of t.oqC) this.unp(e)
             }
         }
     }
@@ -33,12 +33,12 @@ class WuWuLogisticsActivityData extends ActivityData_1.ActivityBaseData {
             t || (t = new WuWuTaskData_1.WuWuTaskData, this.QY.set(a, t)), t.TaskId = a, t.TaskPackId = e, t.Progress = r.lMs ?? 0, t.TargetProgress = r.j6n ?? 0, t.State = this.e6C(r.H6n)
         }
     }
-    lnp(t) {
+    unp(t) {
         if (t) {
             var e = t.nqC;
-            let r = this.hnp.get(e);
+            let r = this._np.get(e);
             if (!r) {
-                r = new WuWuTaskPackData_1.WuWuTaskPackData, this.hnp.set(e, r);
+                r = new WuWuTaskPackData_1.WuWuTaskPackData, this._np.set(e, r);
                 var a = ConfigManager_1.ConfigManager.WuWuLogisticsConfig?.GetAllTaskPackage();
                 if (a) {
                     let t = 0;
@@ -49,7 +49,7 @@ class WuWuLogisticsActivityData extends ActivityData_1.ActivityBaseData {
                     r.PrePackCfgId = t
                 }
             }
-            r.TaskPackId = e, r.UnlockTime = MathUtils_1.MathUtils.LongToNumber(t.KvC), r.HadReward = t.Lip
+            r.TaskPackId = e, r.UnlockTime = MathUtils_1.MathUtils.LongToNumber(t.KvC), r.HadReward = t.bip
         }
     }
     e6C(t) {
@@ -66,7 +66,7 @@ class WuWuLogisticsActivityData extends ActivityData_1.ActivityBaseData {
         return this.QY.get(t)
     }
     GetTaskPackById(t) {
-        return this.hnp.get(t)
+        return this._np.get(t)
     }
     HasRewardToClaim() {
         for (const t of this.QY.values())
@@ -75,14 +75,14 @@ class WuWuLogisticsActivityData extends ActivityData_1.ActivityBaseData {
     }
     GetCompletedPackCount() {
         let t = 0;
-        for (const r of this.hnp.values()) this.TargetPackIsFullyRewarded(r.TaskPackId) && t++;
+        for (const r of this._np.values()) this.TargetPackIsFullyRewarded(r.TaskPackId) && t++;
         return t
     }
     GetTotalTaskCount() {
         return this.QY.size
     }
     GetTotalTaskPackCount() {
-        return this.hnp.size
+        return this._np.size
     }
     TargetPackIsAllCompleted(t) {
         t = ConfigManager_1.ConfigManager.WuWuLogisticsConfig?.GetWeekTaskByWrapId(t);

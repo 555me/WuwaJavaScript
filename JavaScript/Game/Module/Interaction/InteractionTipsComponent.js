@@ -28,14 +28,14 @@ const UE = require("ue"),
     InteractionTipsView_1 = require("./View/InteractionTipsView");
 let InteractionTipsComponent = class InteractionTipsComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Hte = void 0, this.xJr = void 0, this.Eqi = void 0, this.n8 = "", this.TipsView = void 0, this.Lqi = void 0, this.L4p = void 0, this.Zq1 = void 0, this.Lz = Vector_1.Vector.Create(), this.Kr = !1, this.e21 = !0, this.yB = void 0, this.OnSceneItemStateChange = (t, e) => {
+        super(...arguments), this.Hte = void 0, this.xJr = void 0, this.Eqi = void 0, this.n8 = "", this.TipsView = void 0, this.Lqi = void 0, this.LYp = void 0, this.Zq1 = void 0, this.Lz = Vector_1.Vector.Create(), this.Kr = !1, this.e21 = !0, this.yB = void 0, this.OnSceneItemStateChange = (t, e) => {
             -1278190765 === t && (this.DZs(), this.Yfe())
-        }, this.w4p = (t, e) => {
+        }, this.wYp = (t, e) => {
             t ? (!e && SceneItemCaptureController_1.SceneItemCaptureController.CanQuickCollect(this.Entity) || e === this.GetEntityModelType()) && (this.s21(), this.TipsView?.SetEnable(!0)) : e && e !== this.GetEntityModelType() || (this.e21 = !1, this.TipsView?.SetEnable(!1), this.Yfe())
-        }, this.P4p = void 0
+        }, this.PYp = void 0
     }
     OnStart() {
-        this.Hte = this.Entity.GetComponent(1), this.xJr = this.Entity.GetComponent(130);
+        this.Hte = this.Entity.GetComponent(1), this.xJr = this.Entity.GetComponent(131);
         var t = this.Hte?.CreatureData?.GetPbEntityInitData();
         return !!t && (void 0 !== (t = (0, IComponent_1.getComponent)(t.ComponentsData, "InteractComponent")?.PointIconConfig?.Offset) && (this.yB = Vector_1.Vector.Create(), this.yB.FromConfigVector(t)), this.LZs(), !0)
     }
@@ -43,10 +43,10 @@ let InteractionTipsComponent = class InteractionTipsComponent extends EntityComp
         return this.DZs(), this.Yfe(), !0
     }
     LZs() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShowItemTips, this.w4p), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.OnSceneItemStateChange)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShowItemTips, this.wYp), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.OnSceneItemStateChange)
     }
     DZs() {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ShowItemTips, this.w4p) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowItemTips, this.w4p), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.OnSceneItemStateChange) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.OnSceneItemStateChange)
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ShowItemTips, this.wYp) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowItemTips, this.wYp), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.OnSceneItemStateChange) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.OnSceneItemStateChange)
     }
     s21() {
         this.TipsView || this.Zq1 || (this.Zq1 = new CustomPromise_1.CustomPromise, this.l21())
@@ -54,14 +54,14 @@ let InteractionTipsComponent = class InteractionTipsComponent extends EntityComp
     async l21() {
         this.Kr = !1, this.e21 = !0;
         var t = this.Hte?.CreatureData?.GetPbDataId();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 96, "等待物品提示圈创建", ["pbDataId", t]), await this.U4p(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 96, "等待物品提示圈创建", ["pbDataId", t]), this.Zq1 ? this.Zq1.SetResult() : this.Yfe()
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 96, "等待物品提示圈创建", ["pbDataId", t]), await this.UYp(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 96, "等待物品提示圈创建", ["pbDataId", t]), this.Zq1 ? this.Zq1.SetResult() : this.Yfe()
     }
-    async U4p() {
-        return UiManager_1.UiManager.IsInited || (this.Lqi = new CustomPromise_1.CustomPromise, this.L4p = () => {
-            this.Lqi.SetResult(void 0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UiManagerInit, this.L4p)
-        }, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UiManagerInit, this.L4p), await this.Lqi.Promise), this.A4p()
+    async UYp() {
+        return UiManager_1.UiManager.IsInited || (this.Lqi = new CustomPromise_1.CustomPromise, this.LYp = () => {
+            this.Lqi.SetResult(void 0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UiManagerInit, this.LYp)
+        }, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UiManagerInit, this.LYp), await this.Lqi.Promise), this.AYp()
     }
-    async A4p() {
+    async AYp() {
         this.n8 = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiItem_LuoselaTargetSpot");
         var t = UiLayer_1.UiLayer.GetBattleViewUnit(2);
         return this.Eqi = await UiActorPool_1.UiActorPool.GetAsync(this.n8, t), this.Kr ? (UiActorPool_1.UiActorPool.RecycleAsync(this.Eqi, this.n8), !1) : (this.Eqi.Actor.SetActorHiddenInGame(!1), this.TipsView = new InteractionTipsView_1.InteractionTipsView, this.TipsView?.SetOwnerEntity(this.Entity), await this.TipsView.CreateByActorAsync(this.Eqi.Actor), !this.Kr && (this._j1(), this.e21 && this.TipsView?.SetEnable(!0), !0))
@@ -94,15 +94,15 @@ let InteractionTipsComponent = class InteractionTipsComponent extends EntityComp
     }
     e1c() {
         var t;
-        return void 0 === this.yB && ((t = this.Entity.GetComponent(159))?.MeshHalfHeight ? this.yB = Vector_1.Vector.Create(0, 0, t.MeshHalfHeight) : ((t = this.c21()).IsA(UE.StaticMeshComponent.StaticClass()) ? this.Lz.FromUeVector(t.D_K2_GetComponentLocation()) : this.Lz.DeepCopy(this.g21()), t = (this.xJr?.GetHeadStateOffset() ?? 0) + ConfigManager_1.ConfigManager.NpcIconConfig.GetNpcIconLocationOffsetZ(), this.yB = Vector_1.Vector.Create(0, 0, t), this.yB.AdditionEqual(this.Lz), this.yB.SubtractionEqual(this.Hte.ActorLocationProxy))), this.yB
+        return void 0 === this.yB && ((t = this.Entity.GetComponent(160))?.MeshHalfHeight ? this.yB = Vector_1.Vector.Create(0, 0, t.MeshHalfHeight) : ((t = this.c21()).IsA(UE.StaticMeshComponent.StaticClass()) ? this.Lz.FromUeVector(t.D_K2_GetComponentLocation()) : this.Lz.DeepCopy(this.g21()), t = (this.xJr?.GetHeadStateOffset() ?? 0) + ConfigManager_1.ConfigManager.NpcIconConfig.GetNpcIconLocationOffsetZ(), this.yB = Vector_1.Vector.Create(0, 0, t), this.yB.AdditionEqual(this.Lz), this.yB.SubtractionEqual(this.Hte.ActorLocationProxy))), this.yB
     }
     IsTipsViewShow() {
         return !!this.TipsView && this.e21
     }
     GetEntityModelType() {
         var t;
-        return this.P4p || (t = this.Entity.GetComponent(0)?.GetPbModelConfig()) && (this.P4p = t.EntityType), this.P4p
+        return this.PYp || (t = this.Entity.GetComponent(0)?.GetPbModelConfig()) && (this.PYp = t.EntityType), this.PYp
     }
 };
-InteractionTipsComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(329)], InteractionTipsComponent), exports.InteractionTipsComponent = InteractionTipsComponent;
+InteractionTipsComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(331)], InteractionTipsComponent), exports.InteractionTipsComponent = InteractionTipsComponent;
 //# sourceMappingURL=InteractionTipsComponent.js.map

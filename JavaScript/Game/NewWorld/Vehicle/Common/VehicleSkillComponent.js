@@ -21,10 +21,10 @@ let VehicleSkillComponent = class VehicleSkillComponent extends BaseSkillCompone
         super(...arguments), this.Jzr = Stats_1.Stat.Create("Vehicle DoSkillBegin Target&Rotation"), this.oRe = void 0, this.Gce = void 0, this.fBf = void 0
     }
     static get Dependencies() {
-        return [250]
+        return [251]
     }
     OnInit() {
-        return !!super.OnInit() && (this.oRe = this.Entity.GetComponent(251), this.Gce = this.Entity.GetComponent(252), this.fBf = this.ActorComp, !0)
+        return !!super.OnInit() && (this.oRe = this.Entity.GetComponent(252), this.Gce = this.Entity.GetComponent(253), this.fBf = this.ActorComp, !0)
     }
     GetMainAnimInstance() {
         return this.oRe.MainAnimInstance

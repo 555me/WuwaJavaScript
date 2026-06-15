@@ -2,13 +2,17 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.DailyActivityModel = void 0;
-const Protocol_1 = require("../../../Core/Define/Net/Protocol"),
+const CommonDefine_1 = require("../../../Core/Define/CommonDefine"),
+    MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang"),
+    Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     MathUtils_1 = require("../../../Core/Utils/MathUtils"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../Common/Event/EventSystem"),
+    TimeUtil_1 = require("../../Common/TimeUtil"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
     ModelManager_1 = require("../../Manager/ModelManager"),
+    ItemHintDefine_1 = require("../ItemHint/ItemHintDefine"),
     DailyActivityTaskItem_1 = require("./DailyActivityTask/DailyActivityTaskItem");
 class DailyActivityModel extends ModelBase_1.ModelBase {
     constructor() {
@@ -35,6 +39,35 @@ class DailyActivityModel extends ModelBase_1.ModelBase {
     set RewardData(t) {
         this.Nkt = t
     }
+    ShouldShowLivenessRewardDoubleTag(t) {
+        return t === ItemHintDefine_1.EXP_ITEM_ID && this.IsUnionExpDoubleBonusActive()
+    }
+    IsUnionExpDoubleBonusActive() {
+        return 0 < this.GetUnionExpDoubleBonusEndTime()
+    }
+    GetUnionExpDoubleBonusEndTime() {
+        var t = ModelManager_1.ModelManager.ActivityModel.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_NewPlayerSupportActivityV2),
+            e = TimeUtil_1.TimeUtil.GetServerTime();
+        let i = 0;
+        for (const n of t) {
+            var r = n;
+            r.CheckIfInShowTime() && 0 < (r = r.NbLivenessEndShowTime) && e < r && r > i && (i = r)
+        }
+        return i
+    }
+    TryGetActiveLivenessUnionExpBonusSplitRule() {
+        if (this.IsUnionExpDoubleBonusActive()) return {
+            BonusPercent: 50
+        }
+    }
+    GetUnionExpDoubleBonusRemainArgForBanner() {
+        var t = this.GetUnionExpDoubleBonusEndTime();
+        if (!(t <= 0)) {
+            var e, i = TimeUtil_1.TimeUtil.GetServerTime(),
+                t = Math.max(t - i, 0);
+            if (!(t <= 0)) return t <= TimeUtil_1.TimeUtil.Minute ? MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_RefreshText_Text01") ?? "" : (i = t >= CommonDefine_1.SECOND_PER_DAY ? 3 : t >= CommonDefine_1.SECOND_PER_HOUR ? 2 : 1, e = t >= CommonDefine_1.SECOND_PER_DAY ? 2 : t >= CommonDefine_1.SECOND_PER_HOUR ? 1 : 0, TimeUtil_1.TimeUtil.GetCountDownDataFormat2(t, i, e).CountDownText ?? "")
+        }
+    }
     OnInit() {
         return !0
     }
@@ -52,10 +85,10 @@ class DailyActivityModel extends ModelBase_1.ModelBase {
         var t = ConfigManager_1.ConfigManager.DailyActivityConfig.GetAllActivityGoalData();
         for (const r of t) {
             var e = [];
-            for (const s of ConfigManager_1.ConfigManager.DailyActivityConfig.GetDropShowInfo(r.DropId).entries()) e.push([{
+            for (const n of ConfigManager_1.ConfigManager.DailyActivityConfig.GetDropShowInfo(r.DropId).entries()) e.push([{
                 IncId: 0,
-                ItemId: s[0]
-            }, s[1]]);
+                ItemId: n[0]
+            }, n[1]]);
             var i = {
                 Id: r.Id,
                 Goal: r.Goal,
@@ -94,14 +127,14 @@ class DailyActivityModel extends ModelBase_1.ModelBase {
             var i = r.xxs.includes(t.Id);
             t.Achieved = i, t.State = this.GetActivityGoalState(t.Goal, i)
         }), this.AreaId = r.p6n, this.qkt = [];
-        for (const s of r.cMs) {
+        for (const n of r.cMs) {
             var t = new DailyActivityTaskItem_1.DailyActiveTaskData,
-                e = (t.TaskId = s.s5n, t.CurrentProgress = s.lMs, t.TargetProgress = s.j6n, t.IsFunctionUnlock = s.bxs, s.dMs ? s.mMs ? t.TaskState = 3 : t.TaskState = 1 : t.TaskState = 2, ConfigManager_1.ConfigManager.DailyActivityConfig.GetActivityTaskConfigById(s.s5n)),
+                e = (t.TaskId = n.s5n, t.CurrentProgress = n.lMs, t.TargetProgress = n.j6n, t.IsFunctionUnlock = n.bxs, n.dMs ? n.mMs ? t.TaskState = 3 : t.TaskState = 1 : t.TaskState = 2, ConfigManager_1.ConfigManager.DailyActivityConfig.GetActivityTaskConfigById(n.s5n)),
                 i = (t.Sort = e.SortRank, []);
-            for (const a of e.TaskReward.entries()) i.push([{
-                ItemId: a[0],
+            for (const s of e.TaskReward.entries()) i.push([{
+                ItemId: s[0],
                 IncId: 0
-            }, a[1]]);
+            }, s[1]]);
             t.RewardItemList = i, this.qkt.push(t)
         }
         this.SortTaskDataList(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DailyActivityRefresh), this.EmitDailyActivityStateCheck()
@@ -113,9 +146,9 @@ class DailyActivityModel extends ModelBase_1.ModelBase {
             e && (e.Achieved = !0, e.State = this.GetActivityGoalState(e.Goal, !0))
         }
         this.AreaId = t.p6n;
-        for (const s of t.cMs) {
-            var i = this.qkt.find(t => t.TaskId === s.s5n);
-            i.CurrentProgress = s.lMs, s.dMs ? s.mMs ? i.TaskState = 3 : i.TaskState = 1 : i.TaskState = 2
+        for (const n of t.cMs) {
+            var i = this.qkt.find(t => t.TaskId === n.s5n);
+            i.CurrentProgress = n.lMs, n.dMs ? n.mMs ? i.TaskState = 3 : i.TaskState = 1 : i.TaskState = 2
         }
         this.SortTaskDataList(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DailyActivityTaskUpdate), this.EmitDailyActivityStateCheck()
     }

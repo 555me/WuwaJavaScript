@@ -24,9 +24,9 @@ class RoguelikeResultRecordItem extends UiPanelBase_1.UiPanelBase {
 }
 class RewardExploreRoguelikeBossChallengeItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.oZp = void 0, this.nZp = void 0, this.sZp = () => {
-            if (this.nZp) {
-                var i = this.nZp.GetLayoutItemList(),
+        super(...arguments), this.og0 = void 0, this.ng0 = void 0, this.sg0 = () => {
+            if (this.ng0) {
+                var i = this.ng0.GetLayoutItemList(),
                     s = i.length - 1;
                 for (let e = 0; e < i.length; e++) i[e].SetArrowVisible(e < s)
             }
@@ -41,12 +41,12 @@ class RewardExploreRoguelikeBossChallengeItem extends UiPanelBase_1.UiPanelBase 
         ]
     }
     async OnBeforeStartAsync() {
-        this.oZp = new RoguelikeResultRecordItem, await this.oZp.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
+        this.og0 = new RoguelikeResultRecordItem, await this.og0.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
         var e = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_RougueBossItem", this.GetHorizontalLayout(1).RootUIComp);
-        this.nZp = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.oof, e)
+        this.ng0 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.oof, e)
     }
     Refresh(e) {
-        this.oZp?.Refresh(e), this.cof(e)
+        this.og0?.Refresh(e), this.cof(e)
     }
     cof(i) {
         var e = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueInstConfig(i.InstId);
@@ -57,11 +57,11 @@ class RewardExploreRoguelikeBossChallengeItem extends UiPanelBase_1.UiPanelBase 
                 var o = new RoguelikeBossChallengeDefine_1.RoguelikeBossChallengeBossData;
                 e < i.FinishedBossIdList.length ? (o.Id = i.FinishedBossIdList[e], o.State = 0) : e === i.FinishedBossIdList.length && void 0 !== i.CurrentBossId && 0 !== i.CurrentBossId ? (o.Id = i.CurrentBossId, o.State = 1) : (o.Id = 0, o.State = 2), o.IsSpecial = s === e, t.push(o)
             }
-            this.nZp?.RefreshByData(t, this.sZp)
+            this.ng0?.RefreshByData(t, this.sg0)
         }
     }
     OnBeforeDestroy() {
-        this.oZp = void 0, this.nZp = void 0
+        this.og0 = void 0, this.ng0 = void 0
     }
 }
 exports.RewardExploreRoguelikeBossChallengeItem = RewardExploreRoguelikeBossChallengeItem;

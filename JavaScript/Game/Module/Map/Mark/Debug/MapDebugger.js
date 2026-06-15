@@ -101,7 +101,7 @@ Ui坐标X:${r.UiPosition.X.toFixed(2)},Ui坐标Y:${r.UiPosition.Y.toFixed(2)},Ui
 ---标记信息End---`
     }
     static PrintMarkItemDumpInfo(e, r) {
-        MapLogger_1.MapLogger.Error(63, "地图调试信息->当前标记ItemDump信息", ["标记信息", MapDebugger.I4c(e, r)])
+        MapLogger_1.MapLogger.Debug(63, "地图调试信息->当前标记ItemDump信息", ["标记信息", MapDebugger.I4c(e, r)])
     }
     static PrintTrackDataInfo(e, r) {
         r = `

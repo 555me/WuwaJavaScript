@@ -32,7 +32,7 @@ class VillageInfrController extends ActivityControllerBase_1.ActivityControllerB
         return ModelManager_1.ModelManager.VillageInfrModel.SetActivityData(r), r
     }
     OnRegisterNetEvent() {
-        Net_1.Net.Register(19473, VillageInfrController.Ymf), Net_1.Net.Register(28013, VillageInfrController.y9C), Net_1.Net.Register(19471, VillageInfrController.S9C), Net_1.Net.Register(28049, VillageInfrController.Ucp), Net_1.Net.Register(23740, VillageInfrController.M5p)
+        Net_1.Net.Register(19473, VillageInfrController.Ymf), Net_1.Net.Register(28013, VillageInfrController.y9C), Net_1.Net.Register(19471, VillageInfrController.S9C), Net_1.Net.Register(28049, VillageInfrController.qdp), Net_1.Net.Register(23740, VillageInfrController.V$p)
     }
     OnUnRegisterNetEvent() {
         Net_1.Net.UnRegister(19473), Net_1.Net.UnRegister(28013), Net_1.Net.UnRegister(19471), Net_1.Net.UnRegister(28049), Net_1.Net.UnRegister(23740)
@@ -88,7 +88,7 @@ class VillageInfrController extends ActivityControllerBase_1.ActivityControllerB
         };
         return UiManager_1.UiManager.OpenViewAsync("VillageInfrWorldBuildView", e)
     }
-}(exports.VillageInfrController = VillageInfrController).M5p = e => {
+}(exports.VillageInfrController = VillageInfrController).V$p = e => {
     ModelManager_1.ModelManager.VillageInfrModel.SetData(e.F3m)
 }, VillageInfrController.Ymf = e => {
     ModelManager_1.ModelManager.VillageInfrModel.UpdateActivityTask(e.vlu)
@@ -96,8 +96,8 @@ class VillageInfrController extends ActivityControllerBase_1.ActivityControllerB
     ModelManager_1.ModelManager.VillageInfrModel.SetAllTreeData(e.$Es)
 }, VillageInfrController.S9C = e => {
     ModelManager_1.ModelManager.VillageInfrModel.SetVillageData(e.j3m)
-}, VillageInfrController.Ucp = e => {
-    ModelManager_1.ModelManager.VillageInfrModel.SetAllTreeFinishConditionData(e.rap)
+}, VillageInfrController.qdp = e => {
+    ModelManager_1.ModelManager.VillageInfrModel.SetAllTreeFinishConditionData(e.Jsp)
 }, VillageInfrController.KCi = (e, r) => {
     ModelManager_1.ModelManager.VillageInfrModel.CanShowNewTip(e.s5n, e.m9n) && (e = ConfigManager_1.ConfigManager.VillageInfrConfig.GetTreeIdByItemId(e.s5n), ModelManager_1.ModelManager.ItemModel.PushWaitVillageInfrTree(e))
 }, VillageInfrController.qdi = (e, r, t) => {

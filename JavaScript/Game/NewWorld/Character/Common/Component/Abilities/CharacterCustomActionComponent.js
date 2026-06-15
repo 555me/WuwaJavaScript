@@ -83,7 +83,7 @@ class CustomMoveToLocation extends CustomActionBase {
             Loop: !1,
             Callback: t => {
                 var i = this.oRe?.GetMeshTransform?.();
-                i && (this.Gce.ActorComp?.SetActorLocation(this.Due.ToUeVector(), "[CharacterCustomActionComponent]", !1), this.oRe?.SetModelBuffer?.(i, this.aHg)), this.Gce.Entity.GetComponent(188)?.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand), this.Finish(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][MoveToLocation] 向目标点移动完成", ["EntityId", this.Gce.Entity.Id], ["point", this.Due])
+                i && (this.Gce.ActorComp?.SetActorLocation(this.Due.ToUeVector(), "[CharacterCustomActionComponent]", !1), this.oRe?.SetModelBuffer?.(i, this.aHg)), this.Gce.Entity.GetComponent(189)?.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand), this.Finish(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][MoveToLocation] 向目标点移动完成", ["EntityId", this.Gce.Entity.Id], ["point", this.Due])
             },
             ReturnTimeoutFailed: 2,
             ReturnFalseWhenNavigationFailed: !1,
@@ -133,22 +133,22 @@ class CustomPlayMontage extends CustomActionBase {
 exports.CustomPlayMontage = CustomPlayMontage;
 class CustomWaitMontageEnd extends CustomActionBase {
     constructor(t, i, s, o, e) {
-        super(), this.ph_ = t, this.oRe = i, this.lcp = s, this._cp = o, this.Callback = e, this._rC = !1
+        super(), this.ph_ = t, this.oRe = i, this.gdp = s, this.fdp = o, this.Callback = e, this._rC = !1
     }
     OnRunAction() {
         if (this.oRe && this.ph_)
-            if (this._cp || this.lcp) {
+            if (this.fdp || this.gdp) {
                 if (this.grC(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION)) {
-                    if (this.lcp) {
-                        const t = this.ucp();
+                    if (this.gdp) {
+                        const t = this.Cdp();
                         return void(t || this.Finish(!0))
                     }
-                    if (this._cp) {
-                        const t = this.ccp();
+                    if (this.fdp) {
+                        const t = this.pdp();
                         return void(t || this.Finish(!0))
                     }
                 }
-                const t = this.dcp();
+                const t = this.vdp();
                 t || this.Finish(!0)
             } else this.Finish(!0);
         else this.Finish(!1)
@@ -159,21 +159,21 @@ class CustomWaitMontageEnd extends CustomActionBase {
     OnFinish(t) {
         this._rC = !1, this.oRe?.MainAnimInstance?.OnMontageEnded.Clear()
     }
-    dcp() {
+    vdp() {
         return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][WaitMontageEnd] 等待播完当次循环后执行行为", ["EntityId", this.oRe.Entity.Id]), this.oRe?.MainAnimInstance?.OnMontageEnded.Add(() => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][WaitMontageEnd] WaitNextEndSection播完，Finish", ["EntityId", this.oRe.Entity.Id]), this.Finish(!0)
         }), 0 < (this.ph_?.StopPerformMontage(2, {
             Method: 1
         }) ?? 0)
     }
-    ucp() {
+    Cdp() {
         return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][WaitMontageEnd] 等待播完当前End片段后执行行为", ["EntityId", this.oRe.Entity.Id]), this.oRe?.MainAnimInstance?.OnMontageEnded.Add(() => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][WaitMontageEnd] WaitLoopToEnd播完End，Finish", ["EntityId", this.oRe.Entity.Id]), this.Finish(!0)
         }), 0 < (this.ph_?.StopPerformMontage(2, {
             Method: 4
         }) ?? 0)
     }
-    ccp() {
+    pdp() {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][WaitMontageEnd] 等待播完当前Loop片段后执行行为", ["EntityId", this.oRe.Entity.Id]);
         var t = this.ph_?.StopPerformMontage(2, {
             Method: 4
@@ -218,7 +218,7 @@ let CharacterCustomActionComponent = class CharacterCustomActionComponent extend
         super(...arguments), this.pLe = "[CharacterCustomActionComponent] Input Limited Action", this.Hte = void 0, this.Gce = void 0, this.oRe = void 0, this.cBe = void 0, this.mBe = void 0, this.Nce = void 0, this.Lie = void 0, this.Vwm = new Queue_1.Queue
     }
     OnStart() {
-        return this.Hte = this.Entity.CheckGetComponent(3), this.oRe = this.Entity.GetComponent(190), this.Gce = this.Entity.GetComponent(191), this.cBe = this.Entity.GetComponent(45), this.mBe = this.Entity.GetComponent(188), this.Nce = this.Entity.GetComponent(69), this.Lie = this.Entity.GetComponent(220), !0
+        return this.Hte = this.Entity.CheckGetComponent(3), this.oRe = this.Entity.GetComponent(191), this.Gce = this.Entity.GetComponent(192), this.cBe = this.Entity.GetComponent(45), this.mBe = this.Entity.GetComponent(189), this.Nce = this.Entity.GetComponent(69), this.Lie = this.Entity.GetComponent(221), !0
     }
     OnTick(t) {
         for (; !this.Vwm.Empty;) {

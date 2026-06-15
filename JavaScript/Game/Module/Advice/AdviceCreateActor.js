@@ -42,7 +42,7 @@ class AdviceCreateActor {
     E9e() {
         var t, i, e, s = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceDefaultModelConfig(),
             s = ModelUtil_1.ModelUtil.GetModelConfig(s);
-        s && (s = s.场景交互物) && (t = Vector_1.Vector.Create(), i = Rotator_1.Rotator.Create(), t.DeepCopy(Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy), t.Z = t.Z - Global_1.Global.BaseCharacter.CharacterActorComponent.Actor.CapsuleComponent.GetScaledCapsuleHalfHeight(), i.DeepCopy(Global_1.Global.BaseCharacter.CharacterActorComponent.ActorRotationProxy), e = ModelManager_1.ModelManager.CameraModel.CurrentCameraActor, i.Yaw = e.D_GetTransform().Rotator().Yaw + 90, this.u9e = SceneInteractionManager_1.SceneInteractionManager.Get().CreateSceneInteractionLevel(s.AssetPathName?.toString(), 0, t.ToUeVector(), i.ToUeRotator(), () => {}))
+        s && (s = s.场景交互物) && (t = Vector_1.Vector.Create(), i = Rotator_1.Rotator.Create(), t.DeepCopy(Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy), t.Z = t.Z - Global_1.Global.BaseCharacter.CharacterActorComponent.Actor.CapsuleComponent.GetScaledCapsuleHalfHeight(), i.DeepCopy(Global_1.Global.BaseCharacter.CharacterActorComponent.ActorRotationProxy), e = ModelManager_1.ModelManager.CameraModel.MainModel.CurrentCameraActor, i.Yaw = e.D_GetTransform().Rotator().Yaw + 90, this.u9e = SceneInteractionManager_1.SceneInteractionManager.Get().CreateSceneInteractionLevel(s.AssetPathName?.toString(), 0, t.ToUeVector(), i.ToUeRotator(), () => {}))
     }
     M9e() {
         this.ActorInternal || (this.ActorInternal = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble, void 0), this.SkeletalMeshInternal = this.ActorInternal.AddComponentByClass(UE.SkeletalMeshComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1), this.l9e = this.ActorInternal.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1), this.SkeletalMeshInternal.SetEnableGravity(!1), this.SkeletalMeshInternal.SetCollisionEnabled(0), this.SkeletalMeshInternal.SetSimulatePhysics(!1), this.l9e.Init(0)), this.SkeletalMeshInternal.SetHiddenInGame(!0), this.SkeletalMeshInternal.Stop(), this.RefreshPosition(), this.ActorInternal.OnDestroyed.Add(this.v9e)
@@ -50,7 +50,7 @@ class AdviceCreateActor {
     RefreshPosition() {
         var t = Vector_1.Vector.Create(),
             i = Rotator_1.Rotator.Create(),
-            e = (t.DeepCopy(Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy), t.Z = t.Z - Global_1.Global.BaseCharacter.CharacterActorComponent.Actor.CapsuleComponent.GetScaledCapsuleHalfHeight(), i.DeepCopy(Global_1.Global.BaseCharacter.CharacterActorComponent.ActorRotationProxy), ModelManager_1.ModelManager.CameraModel.CurrentCameraActor);
+            e = (t.DeepCopy(Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy), t.Z = t.Z - Global_1.Global.BaseCharacter.CharacterActorComponent.Actor.CapsuleComponent.GetScaledCapsuleHalfHeight(), i.DeepCopy(Global_1.Global.BaseCharacter.CharacterActorComponent.ActorRotationProxy), ModelManager_1.ModelManager.CameraModel.MainModel.CurrentCameraActor);
         i.Yaw = e.D_GetTransform().Rotator().Yaw + 90, this.ActorInternal.D_K2_SetActorLocation(t.ToUeVector(), !1, void 0, !0), this.ActorInternal.K2_SetActorRotation(i.ToUeRotator(), !1)
     }
     S9e(t) {

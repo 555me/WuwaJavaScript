@@ -35,7 +35,7 @@ class FollowShooterDrone {
         let n = !1;
         var e = ActorUtils_1.ActorUtils.GetEntityByActor(e, !1);
         if (e?.Valid && e.Entity?.Valid) {
-            var s = e.Entity.CheckGetComponent(220);
+            var s = e.Entity.CheckGetComponent(221);
             if (!s) return;
             for (let o = 0, e = a.AutoShootGameplayTagContainer.GameplayTags.Num(); o < e; ++o) {
                 var c = a.AutoShootGameplayTagContainer.GameplayTags.Get(o);
@@ -50,7 +50,7 @@ class FollowShooterDrone {
     static ShouldUpdateRotationToAimAtLockOnTarget(e, o) {
         let t = void 0;
         "number" == typeof o ? t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(o) : o?.IsA(UE.Actor.StaticClass()) && (t = ActorUtils_1.ActorUtils.GetEntityByActor(o, !1));
-        var r = t?.Entity?.CheckGetComponent(220);
+        var r = t?.Entity?.CheckGetComponent(221);
         if (!r) return !1;
         for (let o = 0; o < e.StopUpdateRotationWhileHasTags.GameplayTags.Num(); ++o) {
             var a = e.StopUpdateRotationWhileHasTags.GameplayTags.Get(o);
@@ -58,7 +58,7 @@ class FollowShooterDrone {
         }
         return !0
     }
-    static ji0(o, e, t, r, a, i, l, n) {
+    static lT0(o, e, t, r, a, i, l, n) {
         var s;
         FollowShooterDrone.ShouldUpdateRotationToAimAtLockOnTarget(n, a.Id) && (s = (0, FollowShooterAttachStrategies_1.getSceneComponentAttachStrategy)(i), s = (0, FollowShooterAttachStrategies_1.getFollowShooterAttachStrategy)(s), o = {
             DeltaTimeMs: o,
@@ -92,9 +92,9 @@ class FollowShooterDrone {
         } else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 72, "AttachToByConfig 参数错误", ["TagId", e])
     }
     static ClearStrategyStatesForOwner(o, e) {
-        FollowShooterDrone.Kuf(o, e, FollowShooterDrone.$i0.bind(FollowShooterDrone))
+        FollowShooterDrone.Kuf(o, e, FollowShooterDrone._T0.bind(FollowShooterDrone))
     }
-    static $i0(o, e, t, r) {
+    static _T0(o, e, t, r) {
         (0, FollowShooterAttachStrategies_1.clearFollowShooterAttachStrategiesStateForSceneComponent)(e)
     }
     static SetHiddenInGame(o, e, t, r, a) {
@@ -102,17 +102,17 @@ class FollowShooterDrone {
     }
     static UpdateTransformToAimAtLockOnTarget(o, e, t, r, a) {
         var i = LockOnUtils_1.LockOnUtils.GetLockOnTargetLocation(e);
-        i && (i = new FollowShooterAttachStrategies_1.LockOnAimTarget(i), FollowShooterDrone.Kuf(o, r, FollowShooterDrone.ji0.bind(FollowShooterDrone, a, i, e, t)))
+        i && (i = new FollowShooterAttachStrategies_1.LockOnAimTarget(i), FollowShooterDrone.Kuf(o, r, FollowShooterDrone.lT0.bind(FollowShooterDrone, a, i, e, t)))
     }
     static UpdateTransformToCameraForward(o, e, t, r) {
         var a = t?.LockOnConfig.CameraForwardDistance ?? 0,
             a = new FollowShooterAttachStrategies_1.CameraAimTarget(a, e);
-        FollowShooterDrone.Kuf(o, t, FollowShooterDrone.ji0.bind(FollowShooterDrone, r, a, void 0, void 0))
+        FollowShooterDrone.Kuf(o, t, FollowShooterDrone.lT0.bind(FollowShooterDrone, r, a, void 0, void 0))
     }
     static async AsyncStartShootAtTargets(o, e, t, r, a) {
         var o = EntitySystem_1.EntitySystem.Get(o),
             i = o?.CheckGetComponent(1)?.Owner,
-            l = o?.CheckGetComponent(220);
+            l = o?.CheckGetComponent(221);
         const n = o?.CheckGetComponent(44);
         if (i?.IsValid() && e?.IsValid() && 0 !== t.length && r?.IsValid() && l && n) {
             var s = UE.AIBlueprintHelperLibrary.GetAIController(i);

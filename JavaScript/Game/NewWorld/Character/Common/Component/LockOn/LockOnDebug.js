@@ -29,9 +29,9 @@ class LockOnDebugData {
             case 2:
                 a = LockOnDebugData.bAf
         }
-        UE.KismetSystemLibrary.D_DrawDebugArrow(GlobalData_1.GlobalData.World, t.GetComponent(1)?.ActorLocationProxy.ToUeVector(), this.Due.ToUeVector(), ARROW_SIZE, a), this.ShowTip && ((t = Vector_1.Vector.Create(this.Due.X, this.Due.Y, this.Due.Z)).Z += this.EDp(e), UE.KismetSystemLibrary.D_DrawDebugString(GlobalData_1.GlobalData.World, t.ToUeVector(), this.ShowTip, void 0, a))
+        UE.KismetSystemLibrary.D_DrawDebugArrow(GlobalData_1.GlobalData.World, t.GetComponent(1)?.ActorLocationProxy.ToUeVector(), this.Due.ToUeVector(), ARROW_SIZE, a), this.ShowTip && ((t = Vector_1.Vector.Create(this.Due.X, this.Due.Y, this.Due.Z)).Z += this.U2p(e), UE.KismetSystemLibrary.D_DrawDebugString(GlobalData_1.GlobalData.World, t.ToUeVector(), this.ShowTip, void 0, a))
     }
-    EDp(t) {
+    U2p(t) {
         t = (t?.GetComponent(3)?.Actor)?.CapsuleComponent?.GetScaledCapsuleHalfHeight();
         return t && 0 < t ? t + DEBUG_TEXT_EXTRA_Z_OFFSET : DEBUG_TEXT_FALLBACK_Z_OFFSET
     }
@@ -49,7 +49,7 @@ class LockOnDebug {
         LockOnDebug.IsShowDebugLine && (e = new LockOnDebugData(t), LockOnDebug.tJo.set(t, e))
     }
     static SetDebugString(t, e, a, o, i) {
-        LockOnDebug.IsShowDebugLine && (t = LockOnDebug.tJo.get(t)) && (t.ShowTip = "角度：" + LockOnDebug.FYg(e) + "\n距离：" + LockOnDebug.FYg(a) + "\n移动方向：" + LockOnDebug.IDp(o), i) && (t.ShowTip += "\n实际方向：" + LockOnDebug.IDp(i))
+        LockOnDebug.IsShowDebugLine && (t = LockOnDebug.tJo.get(t)) && (t.ShowTip = "角度：" + LockOnDebug.FYg(e) + "\n距离：" + LockOnDebug.FYg(a) + "\n移动方向：" + LockOnDebug.D2p(o), i) && (t.ShowTip += "\n实际方向：" + LockOnDebug.D2p(i))
     }
     static SetDebugArrow(t, e) {
         LockOnDebug.IsShowDebugLine && (t = LockOnDebug.tJo.get(t)) && (t.ColorType = e)
@@ -57,7 +57,7 @@ class LockOnDebug {
     static FYg(t) {
         return t.toFixed(2)
     }
-    static IDp(t) {
+    static D2p(t) {
         return `X=${LockOnDebug.FYg(t.X)}, ` + `Y=${LockOnDebug.FYg(t.Y)}, ` + "Z=" + LockOnDebug.FYg(t.Z)
     }
     static Tick(t) {

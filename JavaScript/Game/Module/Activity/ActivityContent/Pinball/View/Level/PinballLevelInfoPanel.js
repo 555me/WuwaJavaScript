@@ -22,8 +22,8 @@ class PinballLevelInfoPanel extends UiPanelBase_1.UiPanelBase {
             return new PinballLevelInfoStarItem_1.PinballLevelInfoStarItem
         }, this.W2e = () => {
             var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
-            return e.ShowReceivedCallBack = this.edp, e
-        }, this.edp = e => !!this.Pe && (this.Pe.RewardReceived ?? !1), this.ENC = () => {
+            return e.ShowReceivedCallBack = this.nmp, e
+        }, this.nmp = e => !!this.Pe && (this.Pe.RewardReceived ?? !1), this.ENC = () => {
             ActivityControllerHolder_1.ActivityControllerHolder.PinballController.OpenMonsterDetailView(this.Pe.RealLevelId)
         }, this.Qho = () => {
             var e = {

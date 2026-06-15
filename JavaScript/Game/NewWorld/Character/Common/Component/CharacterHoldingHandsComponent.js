@@ -87,7 +87,7 @@ let CharacterHoldingHandsComponent = CharacterHoldingHandsComponent_1 = class Ch
             t === this.Entity.Id && listenSkillIds.has(i) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 82, "[CharacterHoldingHandsComponent.OnSillEndByInterrupt]", ["entityId", t], ["skillId", i]), this.CanSkillInterrupt) && this.ReleaseAllHands("邀请技能被打断")
         }, this.OnStateInherit = (t, i) => {
             if (t?.Valid && !i) {
-                var s = t.GetComponent(330);
+                var s = t.GetComponent(332);
                 if (s)
                     for (const r of this.zKu) {
                         var e = r[0],
@@ -115,11 +115,11 @@ let CharacterHoldingHandsComponent = CharacterHoldingHandsComponent_1 = class Ch
     OnStart() {
         this.EIe = this.Entity.CheckGetComponent(0);
         var t = this.EIe.GetEntityType();
-        return t !== Protocol_1.Aki.Protocol.kks.Proto_Monster || this.EIe.IsCharacterMonster() ? (this.aO1 = t === Protocol_1.Aki.Protocol.kks.Proto_Player, this.ActorComp = this.Entity.CheckGetComponent(3), this.oRe = this.Entity.CheckGetComponent(190), this.Lie = this.Entity.CheckGetComponent(220), this.I5r = this.Entity.CheckGetComponent(113), this.MoveComp = this.Entity.CheckGetComponent(50), this.cBe = this.Entity.GetComponent(44), this.SkelMesh = this.ActorComp?.Actor.Mesh, this.AnimInstance = this.oRe?.MainAnimInstance) : this.Disable("[CharacterHoldingHandsComponent.OnStart]"), !0
+        return t !== Protocol_1.Aki.Protocol.kks.Proto_Monster || this.EIe.IsCharacterMonster() ? (this.aO1 = t === Protocol_1.Aki.Protocol.kks.Proto_Player, this.ActorComp = this.Entity.CheckGetComponent(3), this.oRe = this.Entity.CheckGetComponent(191), this.Lie = this.Entity.CheckGetComponent(221), this.I5r = this.Entity.CheckGetComponent(114), this.MoveComp = this.Entity.CheckGetComponent(50), this.cBe = this.Entity.GetComponent(44), this.SkelMesh = this.ActorComp?.Actor.Mesh, this.AnimInstance = this.oRe?.MainAnimInstance) : this.Disable("[CharacterHoldingHandsComponent.OnStart]"), !0
     }
     OnActivate() {
         var t, i = this.oRe?.MainAnimInstance;
-        UE.KuroStaticLibrary.IsObjectClassByName(i, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLENPC) || UE.KuroStaticLibrary.IsObjectClassByName(i, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) ? this.EIe?.HoldHandTargetEntityId && !this.EIe?.HoldHandIsFollow && (i = this.EIe.GetCreatureDataId().toString() + this.EIe?.HoldHandTargetEntityId.toString(), t = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.EIe?.HoldHandTargetEntityId))?.Entity?.GetComponent(330)) && (HoldingHandsController_1.HoldingHandsController.AddBinding(i, this, t, this.EIe.HoldHandType).NoLerpNextUpdate = !0) : this.Disable("[CharacterHoldingHandsComponent.OnActivate]")
+        UE.KuroStaticLibrary.IsObjectClassByName(i, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLENPC) || UE.KuroStaticLibrary.IsObjectClassByName(i, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE) ? this.EIe?.HoldHandTargetEntityId && !this.EIe?.HoldHandIsFollow && (i = this.EIe.GetCreatureDataId().toString() + this.EIe?.HoldHandTargetEntityId.toString(), t = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.EIe?.HoldHandTargetEntityId))?.Entity?.GetComponent(332)) && (HoldingHandsController_1.HoldingHandsController.AddBinding(i, this, t, this.EIe.HoldHandType).NoLerpNextUpdate = !0) : this.Disable("[CharacterHoldingHandsComponent.OnActivate]")
     }
     OnEnd() {
         return this.ReleaseAllHands("实体销毁", !0, !1), this.TryRemoveEvents(), !0
@@ -274,7 +274,7 @@ let CharacterHoldingHandsComponent = CharacterHoldingHandsComponent_1 = class Ch
                     }), h.ActorComp.ActorLocationProxy),
                     s = i.ActorComp.ActorLocationProxy,
                     e = i.cz,
-                    t = (t.Subtraction(s, e), e.Normalize(), e.MultiplyEqual(i.Params.InvitationEndDistance), s.Addition(e, h.YJo), h.Entity.GetComponent(113)?.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Walk), {
+                    t = (t.Subtraction(s, e), e.Normalize(), e.MultiplyEqual(i.Params.InvitationEndDistance), s.Addition(e, h.YJo), h.Entity.GetComponent(114)?.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Walk), {
                         Index: 0,
                         Position: h.YJo,
                         MoveState: IComponent_1.EPatrolMoveState.Walk,
@@ -457,5 +457,5 @@ let CharacterHoldingHandsComponent = CharacterHoldingHandsComponent_1 = class Ch
         }
     }
 };
-CharacterHoldingHandsComponent.k2u = void 0, CharacterHoldingHandsComponent = CharacterHoldingHandsComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(330)], CharacterHoldingHandsComponent), exports.CharacterHoldingHandsComponent = CharacterHoldingHandsComponent;
+CharacterHoldingHandsComponent.k2u = void 0, CharacterHoldingHandsComponent = CharacterHoldingHandsComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(332)], CharacterHoldingHandsComponent), exports.CharacterHoldingHandsComponent = CharacterHoldingHandsComponent;
 //# sourceMappingURL=CharacterHoldingHandsComponent.js.map

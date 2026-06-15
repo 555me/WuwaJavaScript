@@ -30,8 +30,8 @@ class MotorcycleDiyStickerTabView extends UiTabViewBase_1.UiTabViewBase {
             var e = new MotorcycleDiyStickerDecoItem_1.MotorcycleDiyStickerDecoItem;
             return e.OnClickToggleBack = this.$yf, e
         }, this.Wyf = (e, i) => {
-            var t = this.iHp(e),
-                r = this.iHp(i);
+            var t = this.tYp(e),
+                r = this.tYp(i);
             return t !== r ? t - r : (t = e.QualityId) !== (r = i.QualityId) ? r - t : (r = e.SortIndex, i.SortIndex - r)
         }, this.Qyf = () => {
             ModelManager_1.ModelManager.MotorcycleDiyModel.CollectRedDotOnViewOpen(2, this.Nyf), this.kfo(this.Nyf, !1)
@@ -101,7 +101,7 @@ class MotorcycleDiyStickerTabView extends UiTabViewBase_1.UiTabViewBase {
         }
         return r
     }
-    iHp(e) {
+    tYp(e) {
         var i;
         return 0 === e.ItemId ? 0 : 1 === (i = ModelManager_1.ModelManager.MotorcycleDiyModel.GetStickerState(e.ItemId)) ? 1 : ModelManager_1.ModelManager.MotorcycleDiyModel.CheckRedDotInViewOpenCache(e.ItemId) ? 2 : 2 === i ? 3 : 3 === i ? 4 : 4 === i ? 5 : 6
     }

@@ -35,7 +35,7 @@ class SyncSplineMoveController extends ControllerBase_1.ControllerBase {
     }
     static RecvSyncSceneItemSplineMoveStatus(e, o) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[SyncSplineMoveController.RecvSyncSceneItemSplineMoveStatus] 接收同步场景物件样条移动信息", ["CreatureDataId", o.F4n], ["SplineId", o.dTs], ["Status", splineMoveStatusLogString[o.bAc]], ["RuntimeData", o.yAc], ["Config", o.vAc]);
-        var t = e.GetComponent(141);
+        var t = e.GetComponent(142);
         if (t?.Valid) switch (o.bAc) {
             case Protocol_1.Aki.Protocol.bAc.Proto_MoveStatusMoving:
                 t.OnRecvSyncSplineMoving(o.dTs, o.vAc, o.yAc);
@@ -86,7 +86,7 @@ class SyncSplineMoveController extends ControllerBase_1.ControllerBase {
         r ? (r = r.GetCreatureDataId(), (n = Protocol_1.Aki.Protocol.gAc.create()).F4n = MathUtils_1.MathUtils.NumberToLong(r), n.dTs = o, n.LAc = t, Net_1.Net.Call(27859, n, () => {})) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 50, "[SyncSplineMoveController.MoveSplineStatusNotify] 结束时无法获取对应实体CreatureData", ["EntityId", e.Id], ["SplineId", o], ["IsInterrupt", t])
     }
     static SyncVehicleMoveAlongPath(o, t) {
-        var e, n = o.GetComponent(252);
+        var e, n = o.GetComponent(253);
         n && ((e = n.GetMovingSplineId()) && e !== t && n.StopMove(), n.MoveAlongPath({
             SplineId: t,
             StartFromNearest: !0,
@@ -96,7 +96,7 @@ class SyncSplineMoveController extends ControllerBase_1.ControllerBase {
         }))
     }
     static SyncVehicleStopMove(e) {
-        e = e.GetComponent(252);
+        e = e.GetComponent(253);
         e && e.StopMove()
     }
 }

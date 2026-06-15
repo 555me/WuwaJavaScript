@@ -18,7 +18,7 @@ class GameplayCueGhost extends GameplayCueBase_1.GameplayCueBase {
     }
     OnCreate() {
         var t;
-        this.IsInstant ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 67, "瞬间型Buff不支持配置残影特效", ["BuffId", this.BuffId], ["CueId", this.CueConfig.Id]) : ((t = Transform_1.Transform.Create()).SetLocation(this.ActorInternal.D_K2_GetActorLocation()), this.m$o = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, t.ToUeTransform(), this.GetPath(), "[GameplayCueGhost.OnCreate]", this.z5a(), 0), this.mHm = this.D9u(), this.CueComp.AddCueEffectToSet(this.m$o, this.mHm))
+        this.IsInstant ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 67, "瞬间型Buff不支持配置残影特效", ["BuffId", this.BuffId], ["CueId", this.CueConfig.Id]) : ((t = Transform_1.Transform.Create()).SetLocation(this.ActorInternal.D_K2_GetActorLocation()), this.m$o = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, t.ToUeTransform(), this.GetPath(), "[GameplayCueGhost.OnCreate]", this.z5a(), 0), this.mHm = this.D9u(), this.CueComp.AddCueEffectToSet(this.m$o, this.mHm, this.CueConfig.HideRule))
     }
     OnDestroy() {
         this.m$o && EffectSystem_1.EffectSystem.IsValid(this.m$o) && (EffectSystem_1.EffectSystem.StopEffectById(this.m$o, "[GameplayCueGhost.OnDestroy]", !1), this.m$o = 0)
@@ -29,7 +29,7 @@ class GameplayCueGhost extends GameplayCueBase_1.GameplayCueBase {
     }
     D9u() {
         var t;
-        return 0 < this.BuffHandleId && (t = (this.EntityHandle.Entity?.GetComponent(225))?.GetBuffByHandle(this.BuffHandleId)) && t.GetInstigator()?.GetComponent(0)?.IsRole() ? 1 : 0
+        return 0 < this.BuffHandleId && (t = (this.EntityHandle.Entity?.GetComponent(226))?.GetBuffByHandle(this.BuffHandleId)) && t.GetInstigator()?.GetComponent(0)?.IsRole() ? 1 : 0
     }
 }
 exports.GameplayCueGhost = GameplayCueGhost;

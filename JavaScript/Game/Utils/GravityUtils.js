@@ -177,7 +177,7 @@ class GravityUtils {
         t?.ActorInitNotStandardGravity && (t = t.ActorInitGravityRotation.RotateVector(r.ToUeVectorOld()), r.DeepCopy(t))
     }
     static GetMoveComponentForActor(t) {
-        return t?.MoveComp ? t.MoveComp : t?.Entity?.GetComponent(252)
+        return t?.MoveComp ? t.MoveComp : t?.Entity?.GetComponent(253)
     }
     static GetRotatorInGravity(t, r, i) {
         return t.Quaternion(this.TmpQuat), r.Multiply(this.TmpQuat, this.TmpQuat2), this.TmpQuat2.Rotator(i), i

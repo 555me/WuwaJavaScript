@@ -175,6 +175,18 @@ class QualityInfo {
     get TypeAItemTipsEffectColor() {
         return this.typeaitemtipseffectcolor()
     }
+    get TextureAcquireFlow() {
+        return this.textureacquireflow()
+    }
+    get TextureAcquireBg() {
+        return this.textureacquirebg()
+    }
+    get TextureVisionQuailtyFlow() {
+        return this.texturevisionquailtyflow()
+    }
+    get TextureVisionQuailtyBg() {
+        return this.texturevisionquailtybg()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -456,6 +468,26 @@ class QualityInfo {
     }
     typeaitemtipseffectcolor(t) {
         var i = this.J7.__offset(this.z7, 114),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    textureacquireflow(t) {
+        var i = this.J7.__offset(this.z7, 116),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    textureacquirebg(t) {
+        var i = this.J7.__offset(this.z7, 118),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    texturevisionquailtyflow(t) {
+        var i = this.J7.__offset(this.z7, 120),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    texturevisionquailtybg(t) {
+        var i = this.J7.__offset(this.z7, 122),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }

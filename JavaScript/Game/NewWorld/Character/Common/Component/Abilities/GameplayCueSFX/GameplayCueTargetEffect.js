@@ -9,17 +9,17 @@ const FNameUtil_1 = require("../../../../../../../Core/Utils/FNameUtil"),
     GameplayCueEffect_1 = require("./GameplayCueEffect");
 class GameplayCueTargetEffect extends GameplayCueEffect_1.GameplayCueEffect {
     constructor() {
-        super(...arguments), this.Die = void 0, this.hbp = ""
+        super(...arguments), this.Die = void 0, this.CUp = ""
     }
     OnTick(e) {
-        super.OnTick(e), this.lbp()
+        super.OnTick(e), this.pUp()
     }
     SetTargetMeshAndSocket() {
         var {
             Target: e,
             TargetSocket: t
-        } = this.M9p();
-        if (this.Die = e, this.hbp = t, e?.Entity?.Valid) {
+        } = this.yXp();
+        if (this.Die = e, this.CUp = t, e?.Entity?.Valid) {
             var e = e.Entity.GetComponent(3);
             if (e) return this.TargetMesh = e.Actor.Mesh, e = t || this.CueConfig.Socket, this.TargetSocket = FNameUtil_1.FNameUtil.GetDynamicFName(e), void(this.TargetMesh?.DoesSocketExist(this.TargetSocket) || (this.TargetSocket = CharacterNameDefines_1.CharacterNameDefines.HIT_CASE_NAME))
         }
@@ -29,10 +29,10 @@ class GameplayCueTargetEffect extends GameplayCueEffect_1.GameplayCueEffect {
         var t;
         EffectSystem_1.EffectSystem.IsValid(this.EffectViewHandle) && (t = EffectSystem_1.EffectSystem.GetEffectActor(this.EffectViewHandle)) && (this.Die?.Entity?.Valid ? (t.SetActorHiddenInGame(!1), t.K2_AttachToComponent(this.TargetMesh, this.TargetSocket, this.CueConfig.LocRule, this.CueConfig.RotaRule, this.CueConfig.SclRule, !1)) : t.SetActorHiddenInGame(!0))
     }
-    M9p() {
-        return 1 === GameplayCueController_1.GameplayCueController.GetTargetSourceType(this.CueConfig.Parameters) ? this.E9p() : this.I9p()
+    yXp() {
+        return 1 === GameplayCueController_1.GameplayCueController.GetTargetSourceType(this.CueConfig.Parameters) ? this.SXp() : this.MXp()
     }
-    I9p() {
+    MXp() {
         let e = void 0,
             t = "";
         var r = this.EntityHandle.Entity?.GetComponent(36),
@@ -42,7 +42,7 @@ class GameplayCueTargetEffect extends GameplayCueEffect_1.GameplayCueEffect {
             TargetSocket: t
         }
     }
-    E9p() {
+    SXp() {
         let e = void 0,
             t = "";
         var r = this.EntityHandle.Entity?.GetComponent(45);
@@ -51,12 +51,12 @@ class GameplayCueTargetEffect extends GameplayCueEffect_1.GameplayCueEffect {
             TargetSocket: t
         }
     }
-    lbp() {
+    pUp() {
         var {
             Target: e,
             TargetSocket: t
-        } = this.M9p();
-        e === this.Die && t === this.hbp || this.RefreshEffectStatus(!1)
+        } = this.yXp();
+        e === this.Die && t === this.CUp || this.RefreshEffectStatus(!1)
     }
 }
 exports.GameplayCueTargetEffect = GameplayCueTargetEffect;

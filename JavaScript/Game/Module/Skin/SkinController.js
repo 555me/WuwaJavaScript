@@ -82,8 +82,7 @@ class SkinController extends UiControllerBase_1.UiControllerBase {
             WeaponId: n.GetIncId(),
             NeedLoadRole: !0,
             SelectRoleSkinId: i,
-            OrnamentId: e,
-            SkipOrnamentCameraBlend: !0
+            OrnamentId: e
         }, UiManager_1.UiManager.OpenView("SkinRootView", t))
     }
     static OnAddEvents() {
@@ -109,7 +108,7 @@ class SkinController extends UiControllerBase_1.UiControllerBase {
         })
     }
     static CheckCanWearSkinAndShowTip() {
-        var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(220);
+        var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(221);
         return e.HasTag(-1371021686) || e.HasTag(1996802261) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_ForbiddenActionInFight_Text"), !1) : e.HasTag(-1504358738) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_ForbiddenActionInSwimming_Text"), !1) : e.HasTag(504239013) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_ForbiddenActionInClimbing_Text"), !1) : !e.HasTag(40422668) || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_ForbiddenActionMidair_Text"), !1)
     }
 }(exports.SkinController = SkinController).xkt = () => {

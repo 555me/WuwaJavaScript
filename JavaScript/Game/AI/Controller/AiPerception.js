@@ -112,7 +112,7 @@ class AiPerception {
         let a = 0,
             f = 0;
         (this.Uoe || this.Aoe) && (this.Lz.FromUeVector(this.Bte.CharActorComp.ActorRotation.UnrotateVectorDouble(this.Lz.ToUeVector())), this.Uoe && (a = MathUtils_1.MathUtils.RadToDeg * Math.atan2(this.Lz.Y, this.Lz.X)), this.Aoe) && (f = MathUtils_1.MathUtils.RadToDeg * Math.asin(this.Lz.Z / Math.sqrt(o)));
-        var e = t.GetComponent(113),
+        var e = t.GetComponent(114),
             _ = e?.Valid ? e.PositionState : CharacterUnifiedStateTypes_1.ECharPositionState.Ground,
             c = e?.Valid ? e.MoveState : CharacterUnifiedStateTypes_1.ECharMoveState.Other;
         TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.uoe, h), this.Toe.clear();

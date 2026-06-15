@@ -19,15 +19,15 @@ const puerts_1 = require("puerts"),
     PinballRoleHeadItem_1 = require("../Role/PinballRoleHeadItem");
 class PinballBattleRoleInfoView extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.OpenParam = void 0, this.tFe = void 0, this.kXC = void 0, this.qXC = void 0, this.GXC = void 0, this.RA_ = void 0, this.wKp = 0, this.bKp = 0, this.WQp = void 0, this.a5C = () => {
+        super(...arguments), this.OpenParam = void 0, this.tFe = void 0, this.kXC = void 0, this.qXC = void 0, this.GXC = void 0, this.RA_ = void 0, this.fr0 = 0, this.Cr0 = 0, this.ms0 = void 0, this.a5C = () => {
             var t = new PinballRoleHeadItem_1.PinballRoleHeadItem;
             return t.OnSelectCallBack = this.h5C, t
         }, this.h5C = t => {
-            this.KQp(t), this.Ake(t.RoleConfig);
+            this.gs0(t), this.Ake(t.RoleConfig);
             var e = ConfigManager_1.ConfigManager.PinballConfig.GetPinballBdConfigById(t.RoleConfig.Bd);
             this.TrySetTextureByPath(e?.MiddleIcon, this.GetTexture(0)), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), ModelManager_1.ModelManager.PinballModel?.GetRoleNameByPinballRoleConfig(t.RoleConfig)), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(2), "Pinball_Character_List_01", t.RoleConfig.IsTrail ? t.RoleConfig.InitLevelId : ModelManager_1.ModelManager.PinballModel?.GetRoleLevel(t.RoleConfig.Id));
             var i, s, r, l, e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.GetKscEntityByRoleId(t.RoleConfig.Id);
-            e ? (e = e.KscEntity?.GetSkillComp()) ? (i = e.AttrSet_) ? (l = (s = i.Attrs_.Get(3) ?? 0) / (r = i.Attrs_.Get(2) ?? 0), this.GetSprite(4)?.SetWidth(l * this.wKp), this.GetText(3)?.SetText(s + "/" + r), l = i.Attrs_.Get(4) ?? 0, s = i.Attrs_.Get(50) ?? 0, this.GetItem(19).SetUIActive(0 < l), this.GetSprite(6).SetUIActive(0 < l), 0 < l && (r = l / s, this.GetSprite(6).SetWidth(r * this.bKp), this.GetText(5).SetText(l + "/" + s)), r = t.RoleConfig.SkillDisplayList, this.qXC?.RefreshByData(r), l = this.OXC(i.Attrs_), this.GXC?.RefreshByData(l), this.FXC(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 90, "找不到角色id对应的技能属性组件！RoleId：" + t.RoleConfig.Id) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 90, "找不到角色id对应的技能组件！RoleId：" + t.RoleConfig.Id) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 90, "找不到角色id对应的KSC实体！RoleId：" + t.RoleConfig.Id)
+            e ? (e = e.KscEntity?.GetSkillComp()) ? (i = e.AttrSet_) ? (l = (s = i.Attrs_.Get(3) ?? 0) / (r = i.Attrs_.Get(2) ?? 0), this.GetSprite(4)?.SetWidth(l * this.fr0), this.GetText(3)?.SetText(s + "/" + r), l = i.Attrs_.Get(4) ?? 0, s = i.Attrs_.Get(50) ?? 0, this.GetItem(19).SetUIActive(0 < l), this.GetSprite(6).SetUIActive(0 < l), 0 < l && (r = l / s, this.GetSprite(6).SetWidth(r * this.Cr0), this.GetText(5).SetText(l + "/" + s)), r = t.RoleConfig.SkillDisplayList, this.qXC?.RefreshByData(r), l = this.OXC(i.Attrs_), this.GXC?.RefreshByData(l), this.FXC(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 90, "找不到角色id对应的技能属性组件！RoleId：" + t.RoleConfig.Id) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 90, "找不到角色id对应的技能组件！RoleId：" + t.RoleConfig.Id) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 90, "找不到角色id对应的KSC实体！RoleId：" + t.RoleConfig.Id)
         }, this.NXC = () => {
             var t = new PinballBattleRoleDetailTabItem;
             return t.OnSelectCallBack = this.VXC, t
@@ -75,7 +75,7 @@ class PinballBattleRoleInfoView extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.aTd(), this.HXC(), this.K4C(), this.jXC(), this.cfp(), this.wKp = this.GetSprite(4)?.GetWidth() ?? 0, this.bKp = this.GetSprite(6)?.GetWidth() ?? 0
+        this.aTd(), this.HXC(), this.K4C(), this.jXC(), this.$Cp(), this.fr0 = this.GetSprite(4)?.GetWidth() ?? 0, this.Cr0 = this.GetSprite(6)?.GetWidth() ?? 0
     }
     OnBeforeShow() {
         var e = [];
@@ -96,8 +96,8 @@ class PinballBattleRoleInfoView extends UiPanelBase_1.UiPanelBase {
     aTd() {
         this.tFe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(17), this.a5C)
     }
-    KQp(t) {
-        this.WQp && (this.WQp.IsSelected = !1, this.tFe?.RefreshGridProxyByKey(this.WQp.RoleConfig.Id)), t.IsSelected = !0, this.WQp = t, this.tFe?.RefreshGridProxyByKey(t.RoleConfig.Id)
+    gs0(t) {
+        this.ms0 && (this.ms0.IsSelected = !1, this.tFe?.RefreshGridProxyByKey(this.ms0.RoleConfig.Id)), t.IsSelected = !0, this.ms0 = t, this.tFe?.RefreshGridProxyByKey(t.RoleConfig.Id)
     }
     FXC(t) {
         var e = (0, puerts_1.$ref)(UE.NewMap(UE.KSC_DA_Buff, UE.BuiltinInt)),
@@ -162,7 +162,7 @@ class PinballBattleRoleInfoView extends UiPanelBase_1.UiPanelBase {
     jXC() {
         this.GXC = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(12), this.zLg)
     }
-    cfp() {
+    $Cp() {
         this.RA_ = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(14), this.gDo)
     }
 }

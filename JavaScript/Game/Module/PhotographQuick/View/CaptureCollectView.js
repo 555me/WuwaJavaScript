@@ -39,7 +39,7 @@ const UE = require("ue"),
     CHANGE_FOV_INTERVAL = 100;
 class CaptureCollectView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.vQi = void 0, this.SQi = void 0, this.yQi = 0, this.cSl = !1, this.mSl = !0, this.BQd = PhotographDefine_1.MIN_FOV, this.kQd = PhotographDefine_1.MAX_FOV, this.Phm = 1, this.lqe = void 0, this.pdC = new PopupCaptionToggleItem_1.PopupCaptionToggleItem, this.TweenAnimPlayer = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer, this.rzp = !1, this.O4p = void 0, this.cci = (t, e) => {
+        super(...arguments), this.vQi = void 0, this.SQi = void 0, this.yQi = 0, this.cSl = !1, this.mSl = !0, this.BQd = PhotographDefine_1.MIN_FOV, this.kQd = PhotographDefine_1.MAX_FOV, this.Phm = 1, this.lqe = void 0, this.pdC = new PopupCaptionToggleItem_1.PopupCaptionToggleItem, this.TweenAnimPlayer = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer, this.hc0 = !1, this.OYp = void 0, this.cci = (t, e) => {
             var i;
             0 !== e && (i = this.GetSlider(5)).SetValue(i.Value + e * this.Phm, !0)
         }, this.O8i = (t, e) => {
@@ -66,9 +66,9 @@ class CaptureCollectView extends UiViewBase_1.UiViewBase {
                 this.SQi = t
             }
         }, this.Pgt = () => {
-            this.cSl = !1, PhotographQuickController_1.PhotographQuickController.Model.GetHandler()?.ClearInput()
+            this.cSl = !1
         }, this.xgt = () => {
-            this.SQi = void 0, this.cSl || this.dSl(!0), PhotographQuickController_1.PhotographQuickController.Model.GetHandler()?.ClearInput()
+            this.SQi = void 0, this.cSl || this.dSl(!0)
         }, this.qQi = () => {
             this.GQi(), this.vQi = TimerSystem_1.GameplayTimerSystem.Forever(this.NQi, CHANGE_FOV_INTERVAL)
         }, this.OQi = () => {
@@ -86,9 +86,9 @@ class CaptureCollectView extends UiViewBase_1.UiViewBase {
         }, this.jQi = () => {
             this.AQi(-1)
         }, this.dV1 = () => {
-            this.rzp || (this.OQp?.SetResult(2), this.H4p && this.O4p?.IsValid() && (this.O4p.K2_DestroyActor(), this.O4p = void 0), this.CloseMe())
-        }, this.V4p = !1, this.KQi = () => {
-            !this.rzp && this.IsShowOrShowing && (this.rzp = !0, this.OQp?.SetResult(1), this.V4p ? (this.SetUiActive(!1), PhotographController_1.PhotographController.ScreenShot({
+            this.hc0 || (this.fn0?.SetResult(2), this.HYp && this.OYp?.IsValid() && (this.OYp.K2_DestroyActor(), this.OYp = void 0), this.CloseMe())
+        }, this.VYp = !1, this.KQi = () => {
+            this.hc0 || (this.hc0 = !0, this.fn0?.SetResult(1), this.VYp ? (this.SetUiActive(!1), PhotographController_1.PhotographController.ScreenShot({
                 ScreenShot: !0,
                 PrepareFullScreenShot: !0,
                 IsHiddenBattleView: !1,
@@ -96,16 +96,16 @@ class CaptureCollectView extends UiViewBase_1.UiViewBase {
                 GachaData: void 0,
                 FragmentMemory: void 0,
                 RoleSkinData: void 0
-            })) : this.a10())
+            })) : this.Qz0())
         }, this.Bnu = () => {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 96, "洛瑟菈拍照 结束", ["", this.H4p]), this.xOi = TimerSystem_1.TimerSystem.Delay(() => {
-                this.xOi = void 0, this.ozp()
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 96, "洛瑟菈拍照 结束", ["", this.HYp]), this.xOi = TimerSystem_1.TimerSystem.Delay(() => {
+                this.xOi = void 0, this.lc0()
             }, 50)
-        }, this.xOi = void 0, this.OQp = void 0, this.H4p = !1, this.Pln = 0, this.$4p = () => {
-            !this.IsShowOrShowing || Time_1.Time.Now - this.Pln < 500 || (this.Pln = Time_1.Time.Now, this.N4p(!this.H4p), this.O4p) || ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_PhotoCutFilterPostProcess_C", () => {
-                this.W4p()
+        }, this.xOi = void 0, this.fn0 = void 0, this.HYp = !1, this.Pln = 0, this.$Yp = () => {
+            Time_1.Time.Now - this.Pln < 500 || (this.Pln = Time_1.Time.Now, this.NYp(!this.HYp), this.OYp) || ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_PhotoCutFilterPostProcess_C", () => {
+                this.WYp()
             })
-        }, this.K4p = new UE.FName("CameraClipMaskInt"), this.Q4p = -1
+        }, this.KYp = new UE.FName("CameraClipMaskInt"), this.QYp = -1
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -124,41 +124,41 @@ class CaptureCollectView extends UiViewBase_1.UiViewBase {
             [12, UE.UIItem]
         ], this.BtnBindInfo = [
             [2, this.KQi],
-            [3, this.$4p],
+            [3, this.$Yp],
             [4, this.HQi],
             [6, this.jQi]
         ]
     }
     async OnBeforeStartAsync() {
-        this.SetQtaParam(this.OpenParam), this.V4p = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.ShouldSaveCaptureCollectFlag, !1) ?? !1, this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.lqe.SetHelpBtnActive(!1), this.lqe.SetCloseCallBack(this.dV1), await this.pdC.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.pdC.InitToggleState(this.V4p ? 1 : 0), this.pdC.SetClickToggleCallback(t => {
-            this.X4p(1 === t)
+        this.SetQtaParam(this.OpenParam), this.VYp = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.ShouldSaveCaptureCollectFlag, !1) ?? !1, this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.lqe.SetHelpBtnActive(!1), this.lqe.SetCloseCallBack(this.dV1), await this.pdC.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.pdC.InitToggleState(this.VYp ? 1 : 0), this.pdC.SetClickToggleCallback(t => {
+            this.XYp(1 === t)
         }), this.yQi = CommonParamById_1.configCommonParamById.GetIntConfig("ControlCameraRate") / CommonDefine_1.PERCENTAGE_FACTOR, this.BQd = CommonParamById_1.configCommonParamById.GetIntConfig("CaptureCollectCameraMinFov"), this.kQd = CommonParamById_1.configCommonParamById.GetIntConfig("CaptureCollectCameraMaxFov"), this.Phm = CommonParamById_1.configCommonParamById.GetFloatConfig("CommonCameraZoomSpeed") ?? 1;
         var t = CommonParamById_1.configCommonParamById.GetStringConfig("PhotographDAPath");
         0 !== t?.length && ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.KuroSequenceConsoleCommandDataAsset, t => {
             UE.KuroSequencePerformanceManager.OpenKuroPerformanceModeInPhotographModel(t)
-        }, 100, this.MemoryTag), CaptureCollectView.Y4p && ((t = CaptureCollectView.Y4p.deref())?.IsValid() && t.K2_DestroyActor(), CaptureCollectView.Y4p = void 0), this.TweenAnimPlayer.InitTweenAnim(8, this.GetItem(8)), this.TweenAnimPlayer.InitTweenAnim(9, this.GetItem(9)), this.TweenAnimPlayer.InitTweenAnim(12, this.GetItem(12))
+        }, 100, this.MemoryTag), CaptureCollectView.YYp && ((t = CaptureCollectView.YYp.deref())?.IsValid() && t.K2_DestroyActor(), CaptureCollectView.YYp = void 0), this.TweenAnimPlayer.InitTweenAnim(8, this.GetItem(8)), this.TweenAnimPlayer.InitTweenAnim(9, this.GetItem(9)), this.TweenAnimPlayer.InitTweenAnim(12, this.GetItem(12))
     }
     OnStart() {
-        this.z4p(PhotographDefine_1.MAX_LOD_BIAS)
+        this.zYp(PhotographDefine_1.MAX_LOD_BIAS)
     }
     OnBeforeDestroy() {
         this.GQi(), this.Feo(), PhotographQuickController_1.PhotographQuickController.Reset(), ModelManager_1.ModelManager.LoadingModel.IsShowUidView = !0, UE.KuroSequencePerformanceManager.CloseKuroPerformanceMode()
     }
     OnAfterDestroy() {
-        this.z4p(PhotographDefine_1.DEFAULT_LOD_BIAS), this.O4p?.IsValid() && (CaptureCollectView.Y4p = new WeakRef(this.O4p)), this.OQp && (this.OQp.Finish(), this.OQp = void 0)
+        this.zYp(PhotographDefine_1.DEFAULT_LOD_BIAS), this.OYp?.IsValid() && (CaptureCollectView.YYp = new WeakRef(this.OYp)), this.fn0 && (this.fn0.Finish(), this.fn0 = void 0)
     }
     async OnPlayingStartSequenceAsync() {
         await this.TweenAnimPlayer.PlayTweenAnimAsync(8)
     }
     async OnPlayingHideSequenceAsync() {
-        this.V4p && await this.TweenAnimPlayer.PlayTweenAnimAsync(9)
+        this.VYp && await this.TweenAnimPlayer.PlayTweenAnimAsync(9)
     }
     async OnPlayingCloseSequenceAsync() {
-        this.V4p && await this.TweenAnimPlayer.PlayTweenAnimAsync(9)
+        this.VYp && await this.TweenAnimPlayer.PlayTweenAnimAsync(9)
     }
-    z4p(t) {
+    zYp(t) {
         var e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity;
-        e?.Valid && e.GetComponent(127)?.SetLodBias(t)
+        e?.Valid && e.GetComponent(128)?.SetLodBias(t)
     }
     OnAddEventListener() {
         var t = this.GetSlider(5),
@@ -178,12 +178,12 @@ class CaptureCollectView extends UiViewBase_1.UiViewBase {
         PhotographQuickController_1.PhotographQuickController.InitHandlerForCaptureCollect()
     }
     OnBeforeShow() {
-        this.GetItem(10).SetUIActive(this.H4p), this.GetItem(11).SetUIActive(!this.H4p), PhotographQuickController_1.PhotographQuickController.Model.GetHandler() && (this.Do0(!0), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), Info_1.Info.IsMobileInputModel() && InputDistributeController_1.InputDistributeController.BindTouches([InputMappingsDefine_1.touchIdMappings.Touch1, InputMappingsDefine_1.touchIdMappings.Touch2], this.Eqt), ControllerHolder_1.ControllerHolder.EyeProtectController.SwitchFilter(!1), this.ZQi(), this.J4p(!0))
+        this.GetItem(10).SetUIActive(this.HYp), this.GetItem(11).SetUIActive(!this.HYp), PhotographQuickController_1.PhotographQuickController.Model.GetHandler() && (this.KU0(!0), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), Info_1.Info.IsMobileInputModel() && InputDistributeController_1.InputDistributeController.BindTouches([InputMappingsDefine_1.touchIdMappings.Touch1, InputMappingsDefine_1.touchIdMappings.Touch2], this.Eqt), ControllerHolder_1.ControllerHolder.EyeProtectController.SwitchFilter(!1), this.ZQi(), this.JYp(!0))
     }
     OnAfterHide() {
-        this.Do0(!1), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), Info_1.Info.IsMobileInputModel() && InputDistributeController_1.InputDistributeController.UnBindTouches([InputMappingsDefine_1.touchIdMappings.Touch1, InputMappingsDefine_1.touchIdMappings.Touch2], this.Eqt), ControllerHolder_1.ControllerHolder.MenuController.OpenAllFilter(), PhotographQuickController_1.PhotographQuickController.Reset(), this.J4p(!1), this.H4p && this.N4p(!1)
+        this.KU0(!1), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), Info_1.Info.IsMobileInputModel() && InputDistributeController_1.InputDistributeController.UnBindTouches([InputMappingsDefine_1.touchIdMappings.Touch1, InputMappingsDefine_1.touchIdMappings.Touch2], this.Eqt), ControllerHolder_1.ControllerHolder.MenuController.OpenAllFilter(), PhotographQuickController_1.PhotographQuickController.Reset(), this.JYp(!1), this.HYp && this.NYp(!1)
     }
-    Do0(t) {
+    KU0(t) {
         t ? UiProhibitFightInputCenter_1.UiProhibitFightInputCenter.RegisterExtraRefreshData(this.Info.Name, this) : UiProhibitFightInputCenter_1.UiProhibitFightInputCenter.UnRegisterExtraRefreshData(this.Info.Name)
     }
     CheckCondition() {
@@ -217,33 +217,33 @@ class CaptureCollectView extends UiViewBase_1.UiViewBase {
             t = e.GetValue() + t;
         e.SetValue(t, !0)
     }
-    X4p(t) {
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.ShouldSaveCaptureCollectFlag, t), this.V4p = t
+    XYp(t) {
+        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.ShouldSaveCaptureCollectFlag, t), this.VYp = t
     }
-    async a10() {
-        AudioSystem_1.AudioSystem.PostEvent("play_ui_camera_shot"), await this.TweenAnimPlayer.PlayTweenAnimAsync(12), this.IsDestroyOrDestroying || this.ozp()
+    async Qz0() {
+        AudioSystem_1.AudioSystem.PostEvent("play_ui_camera_shot"), await this.TweenAnimPlayer.PlayTweenAnimAsync(12), this.IsDestroyOrDestroying || this.lc0()
     }
-    ozp() {
-        SceneItemCaptureController_1.SceneItemCaptureController.CollectItemsInViewport(), LevelEventCaptureRequest_1.LevelEventCaptureRequest.CollectInViewport(), this.H4p && (this.N4p(!1), this.j4p()), this.CloseMe()
+    lc0() {
+        SceneItemCaptureController_1.SceneItemCaptureController.CollectItemsInViewport(), LevelEventCaptureRequest_1.LevelEventCaptureRequest.CollectInViewport(), this.HYp && (this.NYp(!1), this.jYp()), this.CloseMe()
     }
     Feo() {
         this.xOi && (TimerSystem_1.TimerSystem.Remove(this.xOi), this.xOi = void 0)
     }
     SetQtaParam(t) {
-        this.OQp = new QtaDefine_1.QtaViewHandler(t)
+        this.fn0 = new QtaDefine_1.QtaViewHandler(t)
     }
-    J4p(t) {
+    JYp(t) {
         ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(13, 19, !t), t ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShowItemTips, !0, ""), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HideInteractView)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShowItemTips, !1, ""), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InteractionViewUpdate))
     }
-    W4p() {
-        this.O4p = ActorSystem_1.ActorSystem.Get(UE.BP_PhotoCutFilterPostProcess_C.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble), this.Q4p = this.O4p.CameraClipMaskInt, this.O4p.SetUpPostProcess(), this.H4p && !this.rzp && this.N4p(this.H4p)
+    WYp() {
+        this.OYp = ActorSystem_1.ActorSystem.Get(UE.BP_PhotoCutFilterPostProcess_C.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble), this.QYp = this.OYp.CameraClipMaskInt, this.OYp.SetUpPostProcess(), this.HYp && !this.hc0 && this.NYp(this.HYp)
     }
-    N4p(t) {
-        this.H4p = t, this.O4p && (this.GetItem(10).SetUIActive(this.H4p), this.GetItem(11).SetUIActive(!this.H4p), this.O4p.PostProcessMI?.SetScalarParameterValue(this.K4p, t ? this.Q4p : 0), this.O4p.IsTickEnd = !1, this.O4p.UseScreenUV = t, this.O4p.SwitchScreenUV(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 96, "洛瑟菈拍照 fx", ["", t])
+    NYp(t) {
+        this.HYp = t, this.OYp && (this.GetItem(10).SetUIActive(this.HYp), this.GetItem(11).SetUIActive(!this.HYp), this.OYp.PostProcessMI?.SetScalarParameterValue(this.KYp, t ? this.QYp : 0), this.OYp.IsTickEnd = !1, this.OYp.UseScreenUV = t, this.OYp.SwitchScreenUV(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 96, "洛瑟菈拍照 fx", ["", t])
     }
-    j4p() {
+    jYp() {
         var t, e;
-        this.O4p && (e = (t = Global_1.Global.CharacterCameraManager).ViewTarget.Target?.GetComponentByClass(UE.CameraComponent.StaticClass())) && (this.O4p.UseScreenUV = !1, this.O4p.SwitchScreenUV(), this.O4p.UpdateFxParams(t.D_GetCameraLocation(), t.GetCameraRotation(), e.AspectRatio, e.FieldOfView), this.O4p.SetUpPostProcess(), this.O4p.DelayToFadeOut())
+        this.OYp && (e = (t = Global_1.Global.CharacterCameraManager).ViewTarget.Target?.GetComponentByClass(UE.CameraComponent.StaticClass())) && (this.OYp.UseScreenUV = !1, this.OYp.SwitchScreenUV(), this.OYp.UpdateFxParams(t.D_GetCameraLocation(), t.GetCameraRotation(), e.AspectRatio, e.FieldOfView), this.OYp.SetUpPostProcess(), this.OYp.DelayToFadeOut())
     }
-}(exports.CaptureCollectView = CaptureCollectView).Y4p = void 0;
+}(exports.CaptureCollectView = CaptureCollectView).YYp = void 0;
 //# sourceMappingURL=CaptureCollectView.js.map

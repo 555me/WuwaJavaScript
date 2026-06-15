@@ -33,7 +33,7 @@ class BattleLogicController extends ControllerBase_1.ControllerBase {
                     this.l0r.Start(), this._0r(a), this.l0r.Stop();
                     let e = !1;
                     t.aRs.forEach(t => {
-                        t.hRs && t.W5n === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (this.u0r.Start(), o.GetComponent(193)?.DetachFromHost(!0, !1, !1), o.Disable("[BattleLogicController.BattleLogicController] 被收服的Entity先隐藏"), this.u0r.Stop(), e = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnRoleDead, o.Id), EventSystem_1.EventSystem.EmitWithTarget(o, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf))
+                        t.hRs && t.W5n === ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (this.u0r.Start(), o.GetComponent(194)?.DetachFromHost(!0, !1, !1), o.Disable("[BattleLogicController.BattleLogicController] 被收服的Entity先隐藏"), this.u0r.Stop(), e = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnRoleDead, o.Id), EventSystem_1.EventSystem.EmitWithTarget(o, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf))
                     }), e || (this.c0r.Start(), o.GetComponent(17)?.ExecuteDeath(r), this.c0r.Stop());
                     break
                 }
@@ -49,7 +49,7 @@ class BattleLogicController extends ControllerBase_1.ControllerBase {
         e?.Valid && e.Entity ? this.ExecuteEntityLivingStatus(e.Entity, t) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 19, "[CreatureController.EntityLivingStatusNotify] EntityLivingStatusNotify失败, Entity无效或不存在。", ["CreatureDataId", t.s5n])
     }
     static d0r(t) {
-        t?.Valid && (t.IsInit ? t?.Entity?.GetComponent(206)?.ExecuteRevive() : (t.Entity?.GetComponent(0))?.SetLivingStatus(Protocol_1.Aki.Protocol.JEs.Proto_Alive))
+        t?.Valid && (t.IsInit ? t?.Entity?.GetComponent(207)?.ExecuteRevive() : (t.Entity?.GetComponent(0))?.SetLivingStatus(Protocol_1.Aki.Protocol.JEs.Proto_Alive))
     }
     static _0r(t) {
         t = t.Entity.GetComponent(1)?.Owner;

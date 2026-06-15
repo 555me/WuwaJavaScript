@@ -72,10 +72,10 @@ let SceneItemDynamicAttachTargetComponent = class SceneItemDynamicAttachTargetCo
         }
     }
     static get Dependencies() {
-        return [217, 0]
+        return [218, 0]
     }
     OnInitData(t) {
-        return this.EIe = this.Entity.GetComponent(0), this.Hte = this.Entity.GetComponent(217), !!this.Hte || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[DynamicAttachComp] Invalid ActorComp", ["PbDataId:", this.EIe?.GetPbDataId()]), !1)
+        return this.EIe = this.Entity.GetComponent(0), this.Hte = this.Entity.GetComponent(218), !!this.Hte || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[DynamicAttachComp] Invalid ActorComp", ["PbDataId:", this.EIe?.GetPbDataId()]), !1)
     }
     OnActivate() {
         this.Sln = !0, 0 !== this.yln && this.fln()
@@ -120,7 +120,7 @@ let SceneItemDynamicAttachTargetComponent = class SceneItemDynamicAttachTargetCo
         } else EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity, this.hln) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.hln)
     }
     Lln(e) {
-        var i = e.Entity?.GetComponent(217);
+        var i = e.Entity?.GetComponent(218);
         if (i)
             if (this.rln && !i?.GetIsSceneInteractionLoadCompleted()) EventSystem_1.EventSystem.HasWithTarget(e.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.cln) || EventSystem_1.EventSystem.AddWithTarget(e.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.cln);
             else {
@@ -140,7 +140,7 @@ let SceneItemDynamicAttachTargetComponent = class SceneItemDynamicAttachTargetCo
             t = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.Tln)
         }
         t && !EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.RemoveEntity, this._ln) && EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, t, EventDefine_1.EEventName.RemoveEntity, this._ln), t?.Entity && EventSystem_1.EventSystem.HasWithTarget(t.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.cln) && EventSystem_1.EventSystem.RemoveWithTarget(t.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.cln);
-        var e = t?.Entity?.GetComponent(217);
+        var e = t?.Entity?.GetComponent(218);
         let i = void 0;
         i = this.rln && e?.GetIsSceneInteractionLoadCompleted() ? e?.GetActorInSceneInteraction(this.rln) : e?.Owner, this.gln(i)
     }
@@ -221,5 +221,5 @@ let SceneItemDynamicAttachTargetComponent = class SceneItemDynamicAttachTargetCo
         t.F4n = this.Hte.CreatureData.GetCreatureDataId(), t.s6n = Protocol_1.Aki.Protocol.nFs.Proto_AttachTargetNone, Net_1.Net.Call(28932, t, () => {})
     }
 };
-SceneItemDynamicAttachTargetComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(138)], SceneItemDynamicAttachTargetComponent), exports.SceneItemDynamicAttachTargetComponent = SceneItemDynamicAttachTargetComponent;
+SceneItemDynamicAttachTargetComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(139)], SceneItemDynamicAttachTargetComponent), exports.SceneItemDynamicAttachTargetComponent = SceneItemDynamicAttachTargetComponent;
 //# sourceMappingURL=SceneItemDynamicAttachTargetComponent.js.map

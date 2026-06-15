@@ -165,7 +165,7 @@ class CharRenderingComponent extends UE.KuroCharRenderingComponent {
     GetTimeDilation(e = void 0) {
         let t = RenderModuleController_1.RenderModuleController.IsGamePaused ? 0 : RenderModuleController_1.RenderModuleController.GlobalTimeDilation;
         var i;
-        return 0 === t ? 0 : (this.LogicOwner && this.IsLogicOwnerTsEffectActor ? EffectEnvironment_1.EffectEnvironment.OpenCppOptimize ? (i = this.LogicOwner, t *= i.GetTimeScale()) : (i = this.LogicOwner, t *= i.GetTimeScale()) : (i = this.CachedOwnerEntity?.GetComponent(192)) && (1 < (i = this.CachedOwnerEntity.TimeDilation * i.CurrentTimeScale) ? t *= i : e && (e.LogicalTimeDilation = i)), t)
+        return 0 === t ? 0 : (this.LogicOwner && this.IsLogicOwnerTsEffectActor ? EffectEnvironment_1.EffectEnvironment.OpenCppOptimize ? (i = this.LogicOwner, t *= i.GetTimeScale()) : (i = this.LogicOwner, t *= i.GetTimeScale()) : (i = this.CachedOwnerEntity?.GetComponent(193)) && (1 < (i = this.CachedOwnerEntity.TimeDilation * i.CurrentTimeScale) ? t *= i : e && (e.LogicalTimeDilation = i)), t)
     }
     GetInWater(e = 2) {
         return this.GetComponent(RenderConfig_1.RenderConfig.IdSceneInteraction)?.GetInWater(e)

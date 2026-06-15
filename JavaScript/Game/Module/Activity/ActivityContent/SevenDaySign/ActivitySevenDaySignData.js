@@ -10,10 +10,10 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     ActivityData_1 = require("../../ActivityData");
 class ActivitySevenDaySignData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.B3e = void 0
+        super(...arguments), this.B3e = void 0, this.sq0 = !1
     }
     PhraseEx(t) {
-        this.B3e = t.Ops.pps, Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 37, "[ActivitySevenDaySign][Phrase]签到活动签到状态打印", ["ActivityId", this.Id], ["SignStateList", this.B3e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, this.Id)
+        this.B3e = t.Ops.pps, this.sq0 = t.Ops.SP0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 37, "[ActivitySevenDaySign][Phrase]签到活动签到状态打印", ["ActivityId", this.Id], ["SignStateList", this.B3e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, this.Id)
     }
     GetExDataFinishShowState() {
         return !this.B3e.some(t => t !== Protocol_1.Aki.Protocol.zps.ovs)
@@ -24,7 +24,14 @@ class ActivitySevenDaySignData extends ActivityData_1.ActivityBaseData {
         return !1
     }
     UpdateActivityData(t) {
-        this.B3e[t.c5n] = t.zps, Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 37, "[ActivitySevenDaySign][UpdateData]签到活动签到状态改变", ["ActivityId", this.Id], ["SignIndex", t.c5n], ["SignState", t.zps], ["SignStateList", this.B3e])
+        this.B3e[t.c5n] = t.zps, this.CheckGrandRewardRefresh(t.c5n), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 37, "[ActivitySevenDaySign][UpdateData]签到活动签到状态改变", ["ActivityId", this.Id], ["SignIndex", t.c5n], ["SignState", t.zps], ["SignStateList", this.B3e])
+    }
+    CheckGrandRewardRefresh(e) {
+        var t = ConfigManager_1.ConfigManager.ActivitySevenDaySignConfig?.GetActivitySignById(this.Id);
+        !t || t.GrandRewardId.length <= 0 || -1 !== t.GrandRewardId.findIndex(t => {
+            t = ConfigManager_1.ConfigManager.ActivitySignGrandRewardConfig.GetById(t);
+            return t && t.GrandRewardIndex - 1 === e
+        }) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivitySignGrandRewardRefresh)
     }
     SetRewardToGotState(t) {
         this.B3e[t] = Protocol_1.Aki.Protocol.zps.ovs
@@ -46,6 +53,12 @@ class ActivitySevenDaySignData extends ActivityData_1.ActivityBaseData {
     GetImportantRewardType() {
         var t = ConfigManager_1.ConfigManager.ActivitySevenDaySignConfig?.GetActivitySignById(this.Id);
         return t ? t.ImportantRewardType : 0
+    }
+    SetFreeRewardIsGet(t) {
+        this.sq0 = t
+    }
+    GetFreeRewardIsGet() {
+        return this.sq0
     }
 }
 exports.ActivitySevenDaySignData = ActivitySevenDaySignData;

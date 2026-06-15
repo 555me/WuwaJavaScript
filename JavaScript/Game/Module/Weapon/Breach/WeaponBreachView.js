@@ -74,7 +74,7 @@ class WeaponBreachView extends UiTabViewBase_1.UiTabViewBase {
             var t = this.N2i.Model,
                 t = (UiModelUtil_1.UiModelUtil.PlayEffectAtRootComponent(t, "WeaponBreachEffect"), WeaponController_1.WeaponController.PlayWeaponRenderingMaterial("WeaponBreachMaterialController", this.N2i, this.O2i), ConfigManager_1.ConfigManager.RoleConfig.GetWeaponBreachDaDelayTime());
             TimerSystem_1.GameplayTimerSystem.Delay(() => {
-                this.N2i?.Model?.CheckGetComponent(26)?.RefreshWeaponBreachDa(e, i), this.O2i?.Model?.CheckGetComponent(26)?.RefreshWeaponBreachDa(e, i), this.dmo?.Model?.CheckGetComponent(19)?.RefreshWeaponDa()
+                this.N2i?.Model?.CheckGetComponent(27)?.RefreshWeaponBreachDa(e, i), this.O2i?.Model?.CheckGetComponent(27)?.RefreshWeaponBreachDa(e, i), this.dmo?.Model?.CheckGetComponent(19)?.RefreshWeaponDa()
             }, t)
         })
     }

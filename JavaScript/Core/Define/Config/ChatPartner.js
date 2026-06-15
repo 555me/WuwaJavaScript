@@ -10,6 +10,12 @@ class ChatPartner {
     get Id() {
         return this.id()
     }
+    get PartnerId() {
+        return this.partnerid()
+    }
+    get ImageId() {
+        return this.imageid()
+    }
     get Icon() {
         return this.icon()
     }
@@ -31,48 +37,70 @@ class ChatPartner {
     get PeopleNum() {
         return this.peoplenum()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    get TypeFilter() {
+        return this.typefilter()
     }
-    static getRootAsChatPartner(t, s) {
-        return (s || new ChatPartner).__init(t.readInt32(t.position()) + t.position(), t)
+    get RegionFilter() {
+        return this.regionfilter()
+    }
+    __init(t, i) {
+        return this.z7 = t, this.J7 = i, this
+    }
+    static getRootAsChatPartner(t, i) {
+        return (i || new ChatPartner).__init(t.readInt32(t.position()) + t.position(), t)
     }
     id() {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
+    partnerid() {
+        var t = this.J7.__offset(this.z7, 6);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    imageid() {
+        var t = this.J7.__offset(this.z7, 8);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
     icon(t) {
-        var s = this.J7.__offset(this.z7, 6),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        var i = this.J7.__offset(this.z7, 10),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     iconmid(t) {
-        var s = this.J7.__offset(this.z7, 8),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        var i = this.J7.__offset(this.z7, 12),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     iconsmall(t) {
-        var s = this.J7.__offset(this.z7, 10),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        var i = this.J7.__offset(this.z7, 14),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     name(t) {
-        var s = this.J7.__offset(this.z7, 12),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        var i = this.J7.__offset(this.z7, 16),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     isgroupchat() {
-        var t = this.J7.__offset(this.z7, 14);
+        var t = this.J7.__offset(this.z7, 18);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     desc(t) {
-        var s = this.J7.__offset(this.z7, 16),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        var i = this.J7.__offset(this.z7, 20),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     peoplenum() {
-        var t = this.J7.__offset(this.z7, 18);
+        var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    typefilter() {
+        var t = this.J7.__offset(this.z7, 24);
+        return t ? this.J7.readInt32(this.z7 + t) : 1001
+    }
+    regionfilter() {
+        var t = this.J7.__offset(this.z7, 26);
+        return t ? this.J7.readInt32(this.z7 + t) : 2001
     }
 }
 exports.ChatPartner = ChatPartner;

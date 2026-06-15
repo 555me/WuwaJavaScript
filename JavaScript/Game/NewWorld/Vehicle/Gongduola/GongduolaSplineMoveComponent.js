@@ -49,12 +49,12 @@ let GongduolaSplineMoveComponent = class GongduolaSplineMoveComponent extends Ve
     }
     ApplySplineMoveDaConfig() {
         var t;
-        this.ExtraMoveParams && (t = this.Entity.GetComponent(263))?.Config instanceof GongduolaConfig_1.GongduolaConfig && (t.Config.BaseMaxSpeed = this.ExtraMoveParams.ForwardSpeed, t.Config.BaseMaxAcceleration = this.ExtraMoveParams.ForwardAcceleration, t.RefreshMoveConfigFromVehicleConfig(), t.SetEnableInputSprint(!this.ExtraMoveParams.DisableSprint))
+        this.ExtraMoveParams && (t = this.Entity.GetComponent(264))?.Config instanceof GongduolaConfig_1.GongduolaConfig && (t.Config.BaseMaxSpeed = this.ExtraMoveParams.ForwardSpeed, t.Config.BaseMaxAcceleration = this.ExtraMoveParams.ForwardAcceleration, t.RefreshMoveConfigFromVehicleConfig(), t.SetEnableInputSprint(!this.ExtraMoveParams.DisableSprint))
     }
     ResetSplineMoveDaConfig() {
-        var t = this.Entity.GetComponent(263);
+        var t = this.Entity.GetComponent(264);
         t?.ResetVehicleConfig(!0), t?.SetEnableInputSprint(!0)
     }
 };
-GongduolaSplineMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(122)], GongduolaSplineMoveComponent), exports.GongduolaSplineMoveComponent = GongduolaSplineMoveComponent;
+GongduolaSplineMoveComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(123)], GongduolaSplineMoveComponent), exports.GongduolaSplineMoveComponent = GongduolaSplineMoveComponent;
 //# sourceMappingURL=GongduolaSplineMoveComponent.js.map

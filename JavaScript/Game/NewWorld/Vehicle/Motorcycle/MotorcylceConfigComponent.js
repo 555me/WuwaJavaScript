@@ -53,8 +53,8 @@ let MotorcycleConfigComponent = class MotorcycleConfigComponent extends EntityCo
         }
     }
     OnStart() {
-        if (this.Lie = this.Entity.GetComponent(257), !this.Lie) return !1;
-        if (this.ACd = this.Entity.GetComponent(250)?.Actor, !this.ACd.GetConfigDataNameTagMap) return !1;
+        if (this.Lie = this.Entity.GetComponent(258), !this.Lie) return !1;
+        if (this.ACd = this.Entity.GetComponent(251)?.Actor, !this.ACd.GetConfigDataNameTagMap) return !1;
         this.hId = this.ACd.VehicleMovementComponent.MotorConfigHelper, this.hId || (this.hId = UE.NewObject(UE.KuroConfigHelper.StaticClass(), this.ACd.VehicleMovementComponent, "MotorConfigHelper"), this.ACd.VehicleMovementComponent.MotorConfigHelper = this.hId);
         var t, i = (0, puerts_1.$ref)(void 0),
             o = (UE.DataTableFunctionLibrary.GetDataTableRowNames(this.ACd.VehicleMovementComponent?.MotorConfigDataTable, i), (0, puerts_1.$unref)(i)),
@@ -76,7 +76,7 @@ let MotorcycleConfigComponent = class MotorcycleConfigComponent extends EntityCo
             }
         }
         for ([t] of this.pBf) this.Lie.AddTagAddOrRemoveListener(t, this.UWi);
-        var i = this.Entity.GetComponent(249)?.Config?.Asset;
+        var i = this.Entity.GetComponent(250)?.Config?.Asset;
         return i && (i = i.ConfigDataTable) && (this.ACd.VehicleMovementComponent.MotorConfigDataTable = i), !0
     }
     OnEnd() {
@@ -84,5 +84,5 @@ let MotorcycleConfigComponent = class MotorcycleConfigComponent extends EntityCo
         return !0
     }
 };
-MotorcycleConfigComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(272)], MotorcycleConfigComponent), exports.MotorcycleConfigComponent = MotorcycleConfigComponent;
+MotorcycleConfigComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(273)], MotorcycleConfigComponent), exports.MotorcycleConfigComponent = MotorcycleConfigComponent;
 //# sourceMappingURL=MotorcylceConfigComponent.js.map

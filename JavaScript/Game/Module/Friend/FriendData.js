@@ -68,7 +68,7 @@ class RecentlyTeamData {
 exports.RecentlyTeamData = RecentlyTeamData;
 class FriendData {
     constructor() {
-        this.xe = 0, this.he = "", this.B8 = 0, this.K6t = 0, this.Q6t = 0, this.WVt = 0, this.$ac = 0, this.bu1 = 0, this.X6t = !1, this.$6t = 0, this.Y6t = void 0, this.Debug = !1, this.WorldLevel = 0, this.TeamMemberCount = 0, this.Signature = "", this.CurCard = 0, this.RoleShowList = [], this.CardShowList = [], this.Birthday = 0, this.IsBirthdayDisplay = !1, this.Deactivation = !1, this.CardUnlockList = [], this.$xa = "", this.Xxa = "", this.Yxa = !1, this.zxa = "", this.Fr0 = ""
+        this.xe = 0, this.he = "", this.B8 = 0, this.K6t = 0, this.Q6t = 0, this.WVt = 0, this.$ac = 0, this.bu1 = 0, this.X6t = !1, this.$6t = 0, this.Y6t = void 0, this.Debug = !1, this.WorldLevel = 0, this.TeamMemberCount = 0, this.Signature = "", this.CurCard = 0, this.RoleShowList = [], this.CardShowList = [], this.Birthday = 0, this.IsBirthdayDisplay = !1, this.Deactivation = !1, this.CardUnlockList = [], this.$xa = "", this.Xxa = "", this.Yxa = !1, this.zxa = "", this.bA0 = ""
     }
     async SetFriendDataAttribute(t) {
         await this.SetPlayerBasicInfo(t.YVn), this.Y6t = t.JVn, this.Y6t || (t = ModelManager_1.ModelManager.FriendModel.GetFriendById(t.YVn.W5n), this.Y6t = t?.Y6t)
@@ -83,7 +83,7 @@ class FriendData {
         }
         this.CardShowList = e.SSs, this.CardUnlockList = [], e.SSs.forEach(t => {
             this.CardUnlockList.push(new PersonalDefine_1.PersonalCardData(t, !0, !0))
-        }), this.Birthday = e.ZVn, this.IsBirthdayDisplay = e.ySs, this.Deactivation = e.cId, e.Jxa && (this.$xa = e.Jxa, this.Xxa = e.Qxa, this.zxa = e.ywa, this.Fr0 = this.zxa, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Friend", 27, "FriendSdkData", ["SdkUserId", this.$xa], ["SdkOnlineId", this.Xxa], ["this.SdkAccountId", this.zxa]), StringUtils_1.StringUtils.IsEmpty(this.$xa) || await this.RefreshSdkBlockState()), e.XboxUserId && (this.$xa = e.XboxUserId, this.Xxa = e.XboxOnlineId, this.zxa = e.XboxAccountId, this.Fr0 = this.$xa, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Friend", 27, "FriendSdkData", ["SdkUserId", this.$xa], ["SdkOnlineId", this.Xxa], ["this.SdkAccountId", this.zxa]), StringUtils_1.StringUtils.IsEmpty(this.$xa) || await this.RefreshSdkBlockState(), ModelManager_1.ModelManager.KuroSdkModel.RefreshPlayerChatPermission(this.PlayerId, this.$xa))
+        }), this.Birthday = e.ZVn, this.IsBirthdayDisplay = e.ySs, this.Deactivation = e.cId, e.Jxa && (this.$xa = e.Jxa, this.Xxa = e.Qxa, this.zxa = e.ywa, this.bA0 = this.zxa, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Friend", 27, "FriendSdkData", ["SdkUserId", this.$xa], ["SdkOnlineId", this.Xxa], ["this.SdkAccountId", this.zxa]), StringUtils_1.StringUtils.IsEmpty(this.$xa) || await this.RefreshSdkBlockState()), e.XboxUserId && (this.$xa = e.XboxUserId, this.Xxa = e.XboxOnlineId, this.zxa = e.XboxAccountId, this.bA0 = this.$xa, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Friend", 27, "FriendSdkData", ["SdkUserId", this.$xa], ["SdkOnlineId", this.Xxa], ["this.SdkAccountId", this.zxa]), StringUtils_1.StringUtils.IsEmpty(this.$xa) || await this.RefreshSdkBlockState(), ModelManager_1.ModelManager.KuroSdkModel.RefreshPlayerChatPermission(this.PlayerId, this.$xa))
     }
     async RefreshSdkBlockState() {
         var t = await ModelManager_1.ModelManager.KuroSdkModel.GetSdkBlockUserMap();
@@ -154,7 +154,7 @@ class FriendData {
         return this.$xa
     }
     GetAvoidId() {
-        return this.Fr0
+        return this.bA0
     }
     IfSdkCanShowFriend() {
         var t = ControllerHolder_1.ControllerHolder.KuroSdkController.GetSdkFriendOnlyState(),

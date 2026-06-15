@@ -61,6 +61,12 @@ class HonamiStoryItemQuality {
     get FilterIconPath() {
         return this.filtericonpath()
     }
+    get TextureAcquireFlow() {
+        return this.textureacquireflow()
+    }
+    get TextureAcquireBg() {
+        return this.textureacquirebg()
+    }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
     }
@@ -153,6 +159,16 @@ class HonamiStoryItemQuality {
     }
     filtericonpath(t) {
         var i = this.J7.__offset(this.z7, 38),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    textureacquireflow(t) {
+        var i = this.J7.__offset(this.z7, 40),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    textureacquirebg(t) {
+        var i = this.J7.__offset(this.z7, 42),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }

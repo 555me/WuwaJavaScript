@@ -41,17 +41,17 @@ let CharacterAnimationSyncComponent = CharacterAnimationSyncComponent_1 = class 
     }
     get MainAnimInstance() {
         var t;
-        return this.qwr || (t = this.Entity.GetComponent(49), this.qwr = t?.MainAnimInstance, this.qwr) || (t = this.Entity.GetComponent(251), this.qwr = t?.MainAnimInstance), this.qwr
+        return this.qwr || (t = this.Entity.GetComponent(49), this.qwr = t?.MainAnimInstance, this.qwr) || (t = this.Entity.GetComponent(252), this.qwr = t?.MainAnimInstance), this.qwr
     }
     get _wl() {
         var t;
-        return this.hwl || (t = this.Entity.GetComponent(49), this.hwl = t?.SpecialAnimInstance, this.hwl) || (t = this.Entity.GetComponent(251), this.hwl = t?.SpecialAnimInstance), this.hwl
+        return this.hwl || (t = this.Entity.GetComponent(49), this.hwl = t?.SpecialAnimInstance, this.hwl) || (t = this.Entity.GetComponent(252), this.hwl = t?.SpecialAnimInstance), this.hwl
     }
     OnEnd() {
         return CombatMessageController_1.CombatMessageController.UnregisterAfterTick(this), !0
     }
     OnActivate() {
-        if (CombatMessageController_1.CombatMessageController.RegisterAfterTick(this, this.X3r), this.ActorComp = this.Entity.CheckGetComponent(1), this.Lie = this.Entity.GetComponent(220), this.EIe = this.Entity.GetComponent(0), this.Entity.GetComponent(314)?.IsEnableMorph() && (this.F4u = this.EIe?.GetModelConfig().ID ?? 0), this.J3r(), this.Lie)
+        if (CombatMessageController_1.CombatMessageController.RegisterAfterTick(this, this.X3r), this.ActorComp = this.Entity.CheckGetComponent(1), this.Lie = this.Entity.GetComponent(221), this.EIe = this.Entity.GetComponent(0), this.Entity.GetComponent(316)?.IsEnableMorph() && (this.F4u = this.EIe?.GetModelConfig().ID ?? 0), this.J3r(), this.Lie)
             for (const i of animationTagList) {
                 var t = this.Lie.ListenForTagAddOrRemove(i, this.Y3r);
                 this.Q3r.push(t)
@@ -81,7 +81,7 @@ let CharacterAnimationSyncComponent = CharacterAnimationSyncComponent_1 = class 
                 }
             }
             var a = t?.cys?.fIs,
-                o = this.Entity.GetComponent(190);
+                o = this.Entity.GetComponent(191);
             if (o && a && 0 < a.length)
                 for (const s of a) o.HideBone(FNameUtil_1.FNameUtil.GetDynamicFName(s.sWn), !s.aWn, !1)
         }

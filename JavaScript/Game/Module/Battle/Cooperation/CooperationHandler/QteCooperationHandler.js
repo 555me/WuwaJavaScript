@@ -11,7 +11,7 @@ class QteCooperationHandler {
             r = r.EntityHandle,
             o = e.Entity.GetComponent(108),
             t = r.Entity.GetComponent(108),
-            n = e.Entity.GetComponent(220);
+            n = e.Entity.GetComponent(221);
         if (!o || !t) return !1;
         var a = t.GetQteTagData();
         if (!a) return !1;

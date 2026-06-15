@@ -9,10 +9,10 @@ const UE = require("ue"),
     RoguelikePopularEntryItem_1 = require("./RoguelikePopularEntryItem");
 class RoguelikePopularEntriesGroup extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.h2C = void 0, this.l2C = void 0, this._2C = void 0, this.SHC = void 0, this.MHC = void 0, this.EHC = void 0, this.$tp = void 0, this.IsLastGroup = void 0, this.u2C = () => {
+        super(...arguments), this.Pe = void 0, this.h2C = void 0, this.l2C = void 0, this._2C = void 0, this.SHC = void 0, this.MHC = void 0, this.EHC = void 0, this.Wtp = void 0, this.IsLastGroup = void 0, this.u2C = () => {
             return new RoguelikePopularEntryItem_1.RoguelikePopularEntryItem
         }, this.c2C = i => {
-            this.$tp.StopPlayingSequence(!1, !0), this.$tp.PlayOrReplaySequenceByName(i ? "Close" : "Start"), this.d2C().forEach(t => {
+            this.Wtp.StopPlayingSequence(!1, !0), this.Wtp.PlayOrReplaySequenceByName(i ? "Close" : "Start"), this.d2C().forEach(t => {
                 t.SetActiveState(i)
             })
         }, this.m2C = i => {
@@ -38,7 +38,7 @@ class RoguelikePopularEntriesGroup extends GridProxyAbstract_1.GridProxyAbstract
     }
     async OnBeforeStartAsync() {
         var t = [];
-        this.SHC = new RoguelikePopularEntryItem_1.RoguelikePopularEntryItem, this.SHC.IsValid = !1, t.push(this.SHC.CreateByActorAsync(this.GetItem(3).GetOwner())), this.MHC = new RoguelikePopularEntryItem_1.RoguelikePopularEntryItem, this.MHC.IsValid = !1, t.push(this.MHC.CreateByActorAsync(this.GetItem(4).GetOwner())), this.EHC = new RoguelikePopularEntryItem_1.RoguelikePopularEntryItem, this.EHC.IsValid = !1, t.push(this.EHC.CreateByActorAsync(this.GetItem(5).GetOwner())), await Promise.all(t), this.$tp = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(9)), this.GetItem(9).SetUIActive(!0)
+        this.SHC = new RoguelikePopularEntryItem_1.RoguelikePopularEntryItem, this.SHC.IsValid = !1, t.push(this.SHC.CreateByActorAsync(this.GetItem(3).GetOwner())), this.MHC = new RoguelikePopularEntryItem_1.RoguelikePopularEntryItem, this.MHC.IsValid = !1, t.push(this.MHC.CreateByActorAsync(this.GetItem(4).GetOwner())), this.EHC = new RoguelikePopularEntryItem_1.RoguelikePopularEntryItem, this.EHC.IsValid = !1, t.push(this.EHC.CreateByActorAsync(this.GetItem(5).GetOwner())), await Promise.all(t), this.Wtp = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(9)), this.GetItem(9).SetUIActive(!0)
     }
     OnStart() {
         this.h2C = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0), this.u2C), this.l2C = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.u2C), this._2C = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.u2C)

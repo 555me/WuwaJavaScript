@@ -56,9 +56,9 @@ class TrackedMark extends UiPanelBase_1.UiPanelBase {
         }, this.Tct = t => {
             "Start" === t ? this.PCt = !1 : "Close" === t && this.RootItem?.SetUIActive(!1)
         }, this.VZa = [2, 4, 3], this.$Ct = t => {
-            t !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest || this.IsInTrackRange || this.YCt()
+            t !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && t !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall || this.IsInTrackRange || this.YCt()
         }, this.JCt = (t, i, e) => {
-            6 === t.Type && t.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && this.YCt()
+            6 !== t.Type || t.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && t.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall || this.YCt()
         }, this.zCt = t => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 39, "[TrackedMark] [疑难杂症] 播放点声源特效", ["MarkId", this.MCt], ["EffectDuration", t], ["TrackType", this.WCt], ["UIActiveSelf", this.RootItem?.IsUIActiveSelf()]), 1 !== this.WCt || t <= 0 || this.RootItem.IsUIActiveSelf() && (this.ZCt(), this.GCt = t / CommonDefine_1.MILLIONSECOND_PER_SECOND, this.NCt = 0, this.NiagaraNeedActivateNextTick = !0)
         }, this.YCt = () => {
@@ -70,7 +70,7 @@ class TrackedMark extends UiPanelBase_1.UiPanelBase {
             }
         }, this.egt = (t, i, e, s, h) => {
             t === this.ECt && s === this.MCt && (this.IsInTrackRange = h, this.BCt?.SetUIActive(!h))
-        }, GlobalData_1.GlobalData.World && (this.ECt = t.TrackSource, this.xst = t.IconPath, this.vCt = t.ShowGroupId, this.MCt = t.Id, this.ohl = t.MarkType ?? 0, this.SJf = t.WeakTrack ?? !1, t.TaskMarkConfigId && (i = ConfigManager_1.ConfigManager.MapConfig.GetTaskMarkConfig(t.TaskMarkConfigId)) && (this.MJf = !0, this.EJf = i.MarkRingPic, this.IJf = i.MarkIcon, this.TJf = i.RingColor, this.bJf = i.SmallHaloColor, this.RJf = i.LargeHaloColor, this.MJf = !(StringUtils_1.StringUtils.IsBlank(this.EJf) || StringUtils_1.StringUtils.IsBlank(this.IJf) || StringUtils_1.StringUtils.IsBlank(this.bJf) || StringUtils_1.StringUtils.IsBlank(this.RJf))), (i = ModelManager_1.ModelManager.MapModel.GetDynamicMark(this.MCt)) instanceof MapDefine_1.QuestMarkCreateInfo && (this.Wza = new TaskTrackedMarkItem_1.TaskTrackedMarkItem(i, this.ECt)), -1 !== t.TrackAutoCancelDistance && void 0 !== t.TrackAutoCancelDistance && (this.ihl = t.TrackAutoCancelDistance * MapDefine_1.FLOAT_0_01), this.rhl = !1, this.MarkHideDis = t.TrackHideDis, this.TrackTarget = t.TrackTarget, this.$pl = t.TrackInstanceId ?? ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id, this.IsInTrackRange = t.IsInTrackRange ?? !1, this.ACt = t.AutoHideTrack ?? !1, this.kCt = CommonParamById_1.configCommonParamById.GetIntConfig("QuestMarkTrackStayTime") ?? 10, this.yB = t.Offset ?? Vector_1.Vector.Create(), this.GCt = 0, this.NCt = 0, this.NiagaraNeedActivateNextTick = !1, this.IsSubTrack = t.IsSubTrack ?? !1, this.WCt = t.TrackType ?? 0, 1 === this.WCt ? (this.FCt = !0, this.IsForceHideDirection = !0, this.jCt = !0, this.HCt = !0, i = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.MCt)?.Entity?.GetComponent(173), this.KCt = (i?.AudioPointNearRadius ?? 0) * MapDefine_1.FLOAT_0_01, this.QCt = (i?.AudioPointMiddleRadius ?? 0) * MapDefine_1.FLOAT_0_01, this.XCt = (i?.AudioPointFarRadius ?? 0) * MapDefine_1.FLOAT_0_01) : (this.FCt = !1, this.IsForceHideDirection = !1, this.jCt = !1, this.HCt = !1), this.TempTrackPosition = Vector_1.Vector.Create(), this.ScreenPosition = Vector2D_1.Vector2D.Create(), this.LastScreenPosition = Vector2D_1.Vector2D.Create(), this.TempRotator = Rotator_1.Rotator.Create(), t = UiLayer_1.UiLayer.UiRootItem, this.y$e = Math.min(TrackDefine_1.MAX_A, ((t?.GetWidth() ?? 0) - TrackDefine_1.MARGIN_A) / 2), this.I$e = Math.min(TrackDefine_1.MAX_B, ((t?.GetHeight() ?? 0) - TrackDefine_1.MARGIN_B) / 2), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TaskRangeTrackStateChange, this.egt))
+        }, GlobalData_1.GlobalData.World && (this.ECt = t.TrackSource, this.xst = t.IconPath, this.vCt = t.ShowGroupId, this.MCt = t.Id, this.ohl = t.MarkType ?? 0, this.SJf = t.WeakTrack ?? !1, t.TaskMarkConfigId && (i = ConfigManager_1.ConfigManager.MapConfig.GetTaskMarkConfig(t.TaskMarkConfigId)) && (this.MJf = !0, this.EJf = i.MarkRingPic, this.IJf = i.MarkIcon, this.TJf = i.RingColor, this.bJf = i.SmallHaloColor, this.RJf = i.LargeHaloColor, this.MJf = !(StringUtils_1.StringUtils.IsBlank(this.EJf) || StringUtils_1.StringUtils.IsBlank(this.IJf) || StringUtils_1.StringUtils.IsBlank(this.bJf) || StringUtils_1.StringUtils.IsBlank(this.RJf))), (i = ModelManager_1.ModelManager.MapModel.GetDynamicMark(this.MCt)) instanceof MapDefine_1.QuestMarkCreateInfo && (this.Wza = new TaskTrackedMarkItem_1.TaskTrackedMarkItem(i, this.ECt)), -1 !== t.TrackAutoCancelDistance && void 0 !== t.TrackAutoCancelDistance && (this.ihl = t.TrackAutoCancelDistance * MapDefine_1.FLOAT_0_01), this.rhl = !1, this.MarkHideDis = t.TrackHideDis, this.TrackTarget = t.TrackTarget, this.$pl = t.TrackInstanceId ?? ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id, this.IsInTrackRange = t.IsInTrackRange ?? !1, this.ACt = t.AutoHideTrack ?? !1, this.kCt = CommonParamById_1.configCommonParamById.GetIntConfig("QuestMarkTrackStayTime") ?? 10, this.yB = t.Offset ?? Vector_1.Vector.Create(), this.GCt = 0, this.NCt = 0, this.NiagaraNeedActivateNextTick = !1, this.IsSubTrack = t.IsSubTrack ?? !1, this.WCt = t.TrackType ?? 0, 1 === this.WCt ? (this.FCt = !0, this.IsForceHideDirection = !0, this.jCt = !0, this.HCt = !0, i = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.MCt)?.Entity?.GetComponent(174), this.KCt = (i?.AudioPointNearRadius ?? 0) * MapDefine_1.FLOAT_0_01, this.QCt = (i?.AudioPointMiddleRadius ?? 0) * MapDefine_1.FLOAT_0_01, this.XCt = (i?.AudioPointFarRadius ?? 0) * MapDefine_1.FLOAT_0_01) : (this.FCt = !1, this.IsForceHideDirection = !1, this.jCt = !1, this.HCt = !1), this.TempTrackPosition = Vector_1.Vector.Create(), this.ScreenPosition = Vector2D_1.Vector2D.Create(), this.LastScreenPosition = Vector2D_1.Vector2D.Create(), this.TempRotator = Rotator_1.Rotator.Create(), t = UiLayer_1.UiLayer.UiRootItem, this.y$e = Math.min(TrackDefine_1.MAX_A, ((t?.GetWidth() ?? 0) - TrackDefine_1.MARGIN_A) / 2), this.I$e = Math.min(TrackDefine_1.MAX_B, ((t?.GetHeight() ?? 0) - TrackDefine_1.MARGIN_B) / 2), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TaskRangeTrackStateChange, this.egt))
     }
     Initialize(t) {
         this.CreateThenShowByResourceIdAsync("UiItem_TrackedMarkMain", t, !0)
@@ -134,8 +134,8 @@ class TrackedMark extends UiPanelBase_1.UiPanelBase {
             h = this.Ulg();
         let r = !1;
         e && "number" == typeof this.TrackTarget && (r = ModelManager_1.ModelManager.MapModel.IsMarkHideByServer(e, this.TrackTarget)), s && h && (r ||= ModelManager_1.ModelManager.LevelPlayReportModel.IsCommonLevelPlayHide(h, s));
-        e = i || r, h = MarkItemDataUtil_1.MarkItemDataUtil.GetMarkTopRightIconPath(this.MCt, this.ohl, e, !1);
-        h ? (t?.SetUIActive(!0), t && this.SetSpriteByPath(h, t, !1)) : t?.SetUIActive(!1)
+        e = i || r, h = 29 === this.ohl && MarkItemDataUtil_1.MarkItemDataUtil.IsCommonGamePlayMarkComplete(this.MCt), s = MarkItemDataUtil_1.MarkItemDataUtil.GetMarkTopRightIconPath(this.MCt, this.ohl, e, h);
+        s ? (t?.SetUIActive(!0), t && this.SetSpriteByPath(s, t, !1)) : t?.SetUIActive(!1)
     }
     UQu() {
         var t = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(this.MCt);
@@ -184,7 +184,7 @@ class TrackedMark extends UiPanelBase_1.UiPanelBase {
         var i, e = Global_1.Global.CharacterController,
             s = this.TempTrackPosition.ToUeVector(),
             h = UE.GameplayStatics.D_ProjectWorldToScreen(e, s, this.ScreenPositionRef),
-            s = (h || ((s = (i = ModelManager_1.ModelManager.CameraModel.CameraTransform).InverseTransformPositionNoScale(s)).X = -s.X, i = i.TransformPositionNoScale(s), UE.GameplayStatics.D_ProjectWorldToScreen(e, i, this.ScreenPositionRef)), (0, puerts_1.$unref)(this.ScreenPositionRef));
+            s = (h || ((s = (i = ModelManager_1.ModelManager.CameraModel.MainModel.CameraTransform).InverseTransformPositionNoScale(s)).X = -s.X, i = i.TransformPositionNoScale(s), UE.GameplayStatics.D_ProjectWorldToScreen(e, i, this.ScreenPositionRef)), (0, puerts_1.$unref)(this.ScreenPositionRef));
         this.ScreenPosition.Set(s.X, s.Y), this.LastScreenPosition.Equals(this.ScreenPosition, 1) && !this.NiagaraNeedActivateNextTick || (this.LastScreenPosition.DeepCopy(this.ScreenPosition), e = ModelManager_1.ModelManager.BattleUiModel, this.ScreenPosition.MultiplyEqual(e.ScreenPositionScale).AdditionEqual(e.ScreenPositionOffset).MultiplyEqual(this.PointTransport), this.InRange = this.ClampToEllipse(this.ScreenPosition, h), i = this.ScreenPosition.AdditionEqual(TrackDefine_1.center), this.RootItem.SetAnchorOffset(i.ToUeVector2D()), s = this.GetItem(2), this.InRange || this.IsInTrackRange || this.IsForceHideDirection ? s?.SetUIActive(!1) : (this.TempRotator.Reset(), this.TempRotator.Yaw = Math.atan2(this.ScreenPosition.Y, this.ScreenPosition.X) * TrackDefine_1.RAD_2_DEG, s?.SetUIRelativeRotation(this.TempRotator.ToUeRotator()), s?.SetUIActive(!0)), e = this.GetUiNiagara(5), this.InRange || 1 !== this.WCt ? e?.SetNiagaraVarFloat(VARNAME_WAVE_ROTATION, .25) : (h = Math.atan2(this.ScreenPosition.Y, this.ScreenPosition.X) / (2 * Math.PI), e?.SetNiagaraVarFloat(VARNAME_WAVE_ROTATION, h)))
     }
     MoveTowards(t, i, e) {
@@ -202,13 +202,13 @@ class TrackedMark extends UiPanelBase_1.UiPanelBase {
         if (this.Wza && this.Wza.TargetInDiffWorld()) return !1;
         if (!ModelManager_1.ModelManager.TrackModel.CanShowInGroup(this.vCt, this.LCt) || !this.ShouldShowTrackMark) return !1;
         if ("number" == typeof this.TrackTarget && !ModelManager_1.ModelManager.CreatureModel.CheckEntityVisible(this.TrackTarget)) return !1;
-        if (ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()) {
+        if (!ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() || ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance()) return ModelManager_1.ModelManager.TrackModel.IsTracking(this.ECt, this.MCt);
+        {
             let t = !1;
             for (const i of this.VZa)
                 if (t = t || ModelManager_1.ModelManager.TrackModel.IsTracking(i, this.MCt)) break;
             return t
         }
-        return ModelManager_1.ModelManager.TrackModel.IsTracking(this.ECt, this.MCt)
     }
     ClampToEllipse(t, i) {
         var e = t.X,

@@ -33,7 +33,7 @@ class TsTaskRandomNavMeshPathMove extends TsTaskAbortImmediatelyBase_1.default {
                 r = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(s.CharAiDesignComp.Entity.Id, this.TsBlackboardLocation);
             if (r) {
                 this.SelectedTargetLocation = WorldGlobal_1.WorldGlobal.ToUeVector(r), this.FindRandomPath(t, e.ActorLocation, this.SelectedTargetLocation), this.FoundPath = 0 < this.NavigationPath.length, this.CurrentNavigationIndex = 1;
-                var o = s.CharAiDesignComp?.Entity.GetComponent(188);
+                var o = s.CharAiDesignComp?.Entity.GetComponent(189);
                 if (o?.Valid) switch (this.TsMoveState) {
                     case 1:
                         o.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Walk);

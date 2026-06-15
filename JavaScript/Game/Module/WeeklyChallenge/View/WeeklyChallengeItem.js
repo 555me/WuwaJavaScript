@@ -39,7 +39,7 @@ class WeeklyChallengeItem extends GridProxyAbstract_1.GridProxyAbstract {
             }
         }, this.mji = () => {
             void 0 !== this.OMt && HelpController_1.HelpController.OpenHelpById(this.OMt.HelpId)
-        }, this.C6p = () => {
+        }, this.qWp = () => {
             var e;
             ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("DungeonDetection") : void 0 !== this.OMt && ((e = new LogReportDefine_1.WeeklyChallengeGoToClickLogData).i_activity_id = this.OMt.Id, e.i_activity_type = this.OMt.ActivityType, e.i_unlock = this.Ybc ? 1 : 0, LogReportController_1.LogReportController.LogReport(e), SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.OMt.AccessPathId))
         }
@@ -63,7 +63,7 @@ class WeeklyChallengeItem extends GridProxyAbstract_1.GridProxyAbstract {
             [14, UE.UIItem],
             [15, UE.UISprite]
         ], this.BtnBindInfo = [
-            [0, this.C6p],
+            [0, this.qWp],
             [3, this.mji]
         ]
     }

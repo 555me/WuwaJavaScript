@@ -470,9 +470,9 @@ class ActivityRegressModel extends ModelBase_1.ModelBase {
         if (e) return [6];
         switch (t) {
             case 0:
-                return [0, 3, 1, 2];
+                return [0, 3, 2];
             case 1:
-                return ModelManager_1.ModelManager.ActivityRegressModel.GetGachaPoolUpPool().length <= 0 ? [3, 1, 5] : [3, 1, 4, 5]
+                return [3]
         }
         return []
     }

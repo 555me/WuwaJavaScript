@@ -65,8 +65,8 @@ class ConditionEventPair {
         }
     }
     InitConditions(t, i, s) {
-        this.Clear(), this.Qte = new AiConditions(t), this.EventBinder = i, this.Xte = s.Entity.GetComponent(220), this.$te = s.Entity.GetComponent(185), this.eie = this.Qte.Tags.size + this.Qte.Attributes.size + this.Qte.AttributeRates.length;
-        var h = s.Entity.GetComponent(220);
+        this.Clear(), this.Qte = new AiConditions(t), this.EventBinder = i, this.Xte = s.Entity.GetComponent(221), this.$te = s.Entity.GetComponent(186), this.eie = this.Qte.Tags.size + this.Qte.Attributes.size + this.Qte.AttributeRates.length;
+        var h = s.Entity.GetComponent(221);
         if (h)
             for (var [e] of this.Qte.Tags) {
                 e = h.ListenForTagAnyCountChanged(e, this.hie(e));

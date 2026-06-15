@@ -184,14 +184,14 @@ class AiMiSiHudUnit extends HudUnitBase_1.HudUnitBase {
     }
     kUg() {
         var i, t;
-        this.Pe.InFight && !this.qrC ? this.FrC(0) : (i = ControllerHolder_1.ControllerHolder.CameraController.CameraRotator.Pitch) > this.MUg ? (t = MathUtils_1.MathUtils.RangeClamp(i, this.MUg, this.EUg, 0, -this.ArC), this.FrC(t)) : i < this.TUg ? (t = MathUtils_1.MathUtils.RangeClamp(i, this.IUg, this.TUg, this.ArC, 0), this.FrC(t)) : this.FrC(0)
+        this.Pe.InFight && !this.qrC ? this.FrC(0) : (i = ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraRotator.Pitch) > this.MUg ? (t = MathUtils_1.MathUtils.RangeClamp(i, this.MUg, this.EUg, 0, -this.ArC), this.FrC(t)) : i < this.TUg ? (t = MathUtils_1.MathUtils.RangeClamp(i, this.IUg, this.TUg, this.ArC, 0), this.FrC(t)) : this.FrC(0)
     }
     FrC(i) {
         0 === i && 0 !== this.BrC.Roll ? (this.BrC.Roll = 0, this.krC = !0) : .01 < Math.abs(this.BrC.Roll - i) && (this.BrC.Roll = i, this.krC = !0)
     }
     GrC(i) {
         let t = 0;
-        t = this.Pe.InFight && !this.qrC ? 0 : ControllerHolder_1.ControllerHolder.CameraController.CameraRotator.Yaw, this.xrC.Update(i, t) && (i = this.xrC.CurValue * this.PrC, this.BrC.Pitch !== i) && (this.BrC.Pitch = i, this.krC = !0)
+        t = this.Pe.InFight && !this.qrC ? 0 : ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraRotator.Yaw, this.xrC.Update(i, t) && (i = this.xrC.CurValue * this.PrC, this.BrC.Pitch !== i) && (this.BrC.Pitch = i, this.krC = !0)
     }
     cKu() {
         var i, t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy;
@@ -233,7 +233,7 @@ class AiMiSiHudUnit extends HudUnitBase_1.HudUnitBase {
     }
     PFg() {
         var i;
-        this.lUg && (i = ControllerHolder_1.ControllerHolder.CameraController.CameraRotator.Yaw % this.IFg / this.IFg, Math.abs(this.NoC - i) < .001 || (this.NoC = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[AiMiSiHud]NameSliderX", ["", i]), this.SFg.SetCustomMaterialScalarParameter(this.LFg, i), this.MFg.SetCustomMaterialScalarParameter(this.LFg, -i), this.EFg.SetCustomMaterialScalarParameter(this.LFg, i)))
+        this.lUg && (i = ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraRotator.Yaw % this.IFg / this.IFg, Math.abs(this.NoC - i) < .001 || (this.NoC = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[AiMiSiHud]NameSliderX", ["", i]), this.SFg.SetCustomMaterialScalarParameter(this.LFg, i), this.MFg.SetCustomMaterialScalarParameter(this.LFg, -i), this.EFg.SetCustomMaterialScalarParameter(this.LFg, i)))
     }
     AFg() {
         var i = Math.round(this.DrC) % this.TFg / this.TFg;

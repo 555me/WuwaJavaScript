@@ -15,7 +15,7 @@ class LevelConditionCheckEnemyTag extends LevelGeneralBase_1.LevelConditionBase 
                 var t = e.LimitParams.get("Tag");
                 if (t) {
                     for (const o of n[0])
-                        if ((EntitySystem_1.EntitySystem.Get(o)?.GetComponent(220))?.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t))) return !0
+                        if ((EntitySystem_1.EntitySystem.Get(o)?.GetComponent(221))?.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t))) return !0
                 } else Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, `配置错误！条件${e.Id}的tag参数不符合条件类型${LevelGeneralDefine_1.ELevelGeneralCondition.CheckEnemyTag}的定义`)
             } return !1
     }

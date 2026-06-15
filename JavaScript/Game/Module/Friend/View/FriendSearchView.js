@@ -21,7 +21,7 @@ const puerts_1 = require("puerts"),
 class FriendSearchView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.n9t = void 0, this.s9t = [], this.Zxa = 0, this.a9t = void 0, this.ePa = () => {
-            this.Zxa = 0 === this.Zxa ? 1 : 0, this.tPa(), this.Nah(), this.Vr0(), this.Iwn()
+            this.Zxa = 0 === this.Zxa ? 1 : 0, this.tPa(), this.Nah(), this.AA0(), this.Iwn()
         }, this.fGe = () => {
             return new FriendItem_1.FriendItem(this.Info.Name)
         }, this.h9t = () => {
@@ -75,7 +75,7 @@ class FriendSearchView extends UiViewBase_1.UiViewBase {
             [6, this.ePa]
         ]
     }
-    Vr0() {
+    AA0() {
         var e, t;
         1 === this.Zxa ? (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartySearchColor(0), t = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartySearchColor(1), this.GetSprite(10).SetColor(UE.Color.FromHex(e)), this.GetSprite(11).SetColor(UE.Color.FromHex(t))) : (this.GetSprite(10).SetColor(UE.Color.FromHex("E8E8E6FF")), this.GetSprite(11).SetColor(UE.Color.FromHex("FFFFFFFF")))
     }
@@ -119,7 +119,7 @@ class FriendSearchView extends UiViewBase_1.UiViewBase {
         this.GetInputText(0).OnTextChange.Unbind(), ModelManager_1.ModelManager.FriendModel.ResetShowingView()
     }
     u8t() {
-        0 < this.s9t.length && this.n9t.RefreshByData(this.s9t), this.d9t(), this.tPa(), this.Nah(), this.Vr0(), this.Iwn()
+        0 < this.s9t.length && this.n9t.RefreshByData(this.s9t), this.d9t(), this.tPa(), this.Nah(), this.AA0(), this.Iwn()
     }
     d9t() {
         this.GetInputText(0).SetText(""), this.h9t(), this.GetItem(5).SetUIActive(this.s9t.length <= 0), this.GetLoopScrollViewComponent(4).RootUIComp.SetUIActive(0 < this.s9t.length)

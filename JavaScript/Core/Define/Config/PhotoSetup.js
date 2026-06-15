@@ -59,9 +59,6 @@ class PhotoSetup {
     get Unit() {
         return this.unit()
     }
-    get IsShowInPS5() {
-        return this.isshowinps5()
-    }
     __init(t, s) {
         return this.z7 = t, this.J7 = s, this
     }
@@ -155,10 +152,6 @@ class PhotoSetup {
         var s = this.J7.__offset(this.z7, 32),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
-    }
-    isshowinps5() {
-        var t = this.J7.__offset(this.z7, 34);
-        return !t || !!this.J7.readInt8(this.z7 + t)
     }
 }
 exports.PhotoSetup = PhotoSetup;

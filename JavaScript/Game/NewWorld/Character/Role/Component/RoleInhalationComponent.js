@@ -28,7 +28,7 @@ let RoleInhalationComponent = class RoleInhalationComponent extends EntityCompon
         ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(this.Xel, 15, this.DKo);
         for (const r of this.DKo) {
             var i, e = r.Entity;
-            e?.Valid && this.zel(e, !1) && ((i = e.GetComponent(295)).StartInhalation(this.Entity), this.Yel.add(i), i = e.GetComponent(0)) && GlobalData_1.GlobalData.BpEventManager.开始吸取污染物.Broadcast(i.GetPbDataId())
+            e?.Valid && this.zel(e, !1) && ((i = e.GetComponent(297)).StartInhalation(this.Entity), this.Yel.add(i), i = e.GetComponent(0)) && GlobalData_1.GlobalData.BpEventManager.开始吸取污染物.Broadcast(i.GetPbDataId())
         }
         for (const n of this.Yel) {
             var o;
@@ -36,9 +36,9 @@ let RoleInhalationComponent = class RoleInhalationComponent extends EntityCompon
         }
     }
     zel(t, i) {
-        var e = t.GetComponent(295),
-            o = t.GetComponent(217),
-            r = t.GetComponent(211);
+        var e = t.GetComponent(297),
+            o = t.GetComponent(218),
+            r = t.GetComponent(212);
         if (void 0 === e || void 0 === o || void 0 === r) return !1;
         if (r.HasTag(-991879492)) return !1;
         if (this.Yel.has(e) && !i) return !1;
@@ -47,8 +47,8 @@ let RoleInhalationComponent = class RoleInhalationComponent extends EntityCompon
         if (Vector_1.Vector.Dist(t, o) > this.Xel) return !1;
         if (e.IsHaling && !i) return !1;
         if (-1 !== this.Wgl && !this.$el) {
-            CameraController_1.CameraController.CameraRotator.Vector(this.r7r), this.r7r.Normalize();
-            t = Vector_1.Vector.Create(0, 0, 0), i = (o.Subtraction(CameraController_1.CameraController.CameraLocation, t), t.Normalize(), MathUtils_1.MathUtils.DotProduct(t, this.r7r));
+            CameraController_1.CameraController.MainModel.CameraRotator.Vector(this.r7r), this.r7r.Normalize();
+            t = Vector_1.Vector.Create(0, 0, 0), i = (o.Subtraction(CameraController_1.CameraController.MainModel.CameraLocation, t), t.Normalize(), MathUtils_1.MathUtils.DotProduct(t, this.r7r));
             if (i < Math.cos(this.Wgl * Math.PI / 180)) return !1
         }
         if (this.jgl && 0 < this.jgl.length)
@@ -68,5 +68,5 @@ let RoleInhalationComponent = class RoleInhalationComponent extends EntityCompon
         }
     }
 };
-RoleInhalationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(297)], RoleInhalationComponent), exports.RoleInhalationComponent = RoleInhalationComponent;
+RoleInhalationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(299)], RoleInhalationComponent), exports.RoleInhalationComponent = RoleInhalationComponent;
 //# sourceMappingURL=RoleInhalationComponent.js.map

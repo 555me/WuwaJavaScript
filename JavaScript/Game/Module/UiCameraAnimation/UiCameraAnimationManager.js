@@ -303,7 +303,7 @@ class UiCameraAnimationManager {
     }
     static ResetFightCameraRotation() {
         var a;
-        !Global_1.Global.BaseCharacter || (a = ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent).CameraGuideController?.IsLockCameraInput() || (a.SetRotation(CameraUtility_1.CameraUtility.GetCameraDefaultFocusUeRotator()), a.ResetFightCameraLogic(!1))
+        !Global_1.Global.BaseCharacter || (a = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent).CameraGuideController?.IsLockCameraInput() || (a.SetRotation(CameraUtility_1.CameraUtility.GetCameraDefaultFocusUeRotator()), a.ResetFightCameraLogic(!1))
     }
 }(exports.UiCameraAnimationManager = UiCameraAnimationManager).LPo = 0, UiCameraAnimationManager.aPo = new Map, UiCameraAnimationManager.SAl = new Set, UiCameraAnimationManager.lPo = new Stack_1.Stack, UiCameraAnimationManager.CurrentCameraHandle = void 0, UiCameraAnimationManager.pPo = void 0, UiCameraAnimationManager.EPo = void 0, UiCameraAnimationManager.LoadingViewCameraAnimationLength = 0, UiCameraAnimationManager.LoadingViewManualFocusDistance = 0, UiCameraAnimationManager.LoadingViewAperture = void 0, UiCameraAnimationManager.IPo = new Map, UiCameraAnimationManager.TPo = new Map, UiCameraAnimationManager.UiCamera = void 0, UiCameraAnimationManager.UiCameraSpringStructure = void 0, UiCameraAnimationManager.UiCameraPostEffectComponent = void 0, UiCameraAnimationManager.UiCameraSequenceComponent = void 0, UiCameraAnimationManager.UiCameraDebugTool = void 0, UiCameraAnimationManager.Mxd = new Map;
 //# sourceMappingURL=UiCameraAnimationManager.js.map

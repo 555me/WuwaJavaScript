@@ -203,5 +203,5 @@ let CharacterCustomValueComponent = CharacterCustomValueComponent_1 = class Char
         } else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "[自定义值]AN配置的key在DT表中找不到对应的行", ["Key", r], ["Actor", this.Entity.GetComponent(1)?.Owner?.GetName()])
     }
 };
-CharacterCustomValueComponent.Q4_ = new Map, CharacterCustomValueComponent = CharacterCustomValueComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(313)], CharacterCustomValueComponent), exports.CharacterCustomValueComponent = CharacterCustomValueComponent;
+CharacterCustomValueComponent.Q4_ = new Map, CharacterCustomValueComponent = CharacterCustomValueComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(315)], CharacterCustomValueComponent), exports.CharacterCustomValueComponent = CharacterCustomValueComponent;
 //# sourceMappingURL=CharacterCustomValueComponent.js.map

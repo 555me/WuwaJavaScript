@@ -9,7 +9,7 @@ var CharacterActorComponent_1, __decorate = this && this.__decorate || function(
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.CharacterActorComponent = exports.LockOnConfig = exports.LockOnPart = exports.FIX_SPAWN_TRACE_HEIGHT = void 0;
+}), exports.CharacterActorComponent = exports.OcclusionDitherConfig = exports.CameraLockOnConfig = exports.LockOnConfig = exports.LockOnPart = exports.FIX_SPAWN_TRACE_HEIGHT = void 0;
 const cpp_1 = require("cpp"),
     puerts_1 = require("puerts"),
     UE = require("ue"),
@@ -32,6 +32,7 @@ const cpp_1 = require("cpp"),
     Rotator_1 = require("../../../../../Core/Utils/Math/Rotator"),
     Vector_1 = require("../../../../../Core/Utils/Math/Vector"),
     MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
+    CameraCollision_1 = require("../../../../Camera/CameraCollision"),
     CameraController_1 = require("../../../../Camera/CameraController"),
     TsBaseCharacter_1 = require("../../../../Character/TsBaseCharacter"),
     EventDefine_1 = require("../../../../Common/Event/EventDefine"),
@@ -71,13 +72,25 @@ class LockOnConfig {
     }
 }
 exports.LockOnConfig = LockOnConfig;
+class CameraLockOnConfig {
+    constructor(t) {
+        this.IsEnabled = !1, this.CameraLockOnBoneName = "", this.IsEnabled = t.IsEnabled, this.CameraLockOnBoneName = t.CameraLockOnBoneName
+    }
+}
+exports.CameraLockOnConfig = CameraLockOnConfig;
+class OcclusionDitherConfig {
+    constructor(t) {
+        this.IsEnableOcclusionDither = !1, this.OcclusionDitherValue = 0, this.OcclusionDitherInterpSpeed = 0, this.IgnoreOcclusionDitherTag = void 0, this.IsEnableOcclusionDither = t.bEnableOcclusionDither, this.OcclusionDitherValue = t.OcclusionDitherValue, this.OcclusionDitherInterpSpeed = t.OcclusionDitherInterpSpeed, this.IgnoreOcclusionDitherTag = "None" === t.IgnoreOcclusionDitherTag.TagName ? void 0 : t.IgnoreOcclusionDitherTag
+    }
+}
+exports.OcclusionDitherConfig = OcclusionDitherConfig;
 let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorComponent extends BaseCharacterComponent_1.BaseCharacterComponent {
     constructor() {
         super(...arguments), this.Oea = void 0, this.V2r = Vector_1.Vector.Create(0, 0, 0), this.H2r = Rotator_1.Rotator.Create(0, 0, 0), this.j2r = Vector_1.Vector.Create(1, 0, 0), this.UseControllerRotation = !1, this.NewestInputFacingType = 0, this.OverrideTurnSpeed = 0, this.DisableKey = void 0, this.IsSummonsAndCtrlByMe = !1, this.Q2r = Vector_1.Vector.Create(0, 0, 0), this.X2r = !0, this.$2r = !1, this.Y2r = !1, this.J2r = 0, this.z2r = !0, this.rDn = 3, this.NNn = void 0, this.poa = void 0, this.kNn = !1, this.Lz = Vector_1.Vector.Create(), this.IsChangingMeshAnim = !1, this.ShowDebug = !1, this.Z2r = void 0, this.IsPartHitInternal = !1, this.eFr = !1, this.NeedFixBornLocation = !0, this.v9e = () => {
             !this.CreatureDataInternal || this.CreatureDataInternal.GetRemoveState() || Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "Entity还没销毁，Actor已经被销毁了，需检查造物点是否会使生成的实体掉出边界外", ["CreatureData", this.CreatureDataInternal.GetCreatureDataId()], ["ConfigType", this.CreatureDataInternal.GetEntityConfigType()], ["PbDataId", this.CreatureDataInternal.GetPbDataId()])
         }, this.iFr = () => {
             !this.eFr && this.NeedFixBornLocation && (this.eFr = !0, this.oFr())
-        }, this.rFr = new Map, this.nFr = new Map, this.sFr = void 0, this.AimParts = new Map, this.LockOnParts = new Map, this.LockOnConfig = void 0, this.StartHideDistance = 0, this.CompleteHideDistance = 0, this.StartDitherValue = 0, this.aFr = new Map, this.nDn = [!1, 0], this.DisableMeshCollisionEnabledHandle = void 0, this.hFr = void 0, this.DisableMeshCollisionObjectTypeHandle = void 0, this.MeshHandleForCollisionType = void 0, this.q61 = () => {
+        }, this.rFr = new Map, this.nFr = new Map, this.sFr = void 0, this.AimParts = new Map, this.LockOnParts = new Map, this.LockOnConfig = void 0, this.CameraLockOnConfig = void 0, this.OcclusionDitherConfig = void 0, this.StartHideDistance = 0, this.CompleteHideDistance = 0, this.StartDitherValue = 0, this.aFr = new Map, this.nDn = [!1, 0], this.DisableMeshCollisionEnabledHandle = void 0, this.hFr = void 0, this.DisableMeshCollisionObjectTypeHandle = void 0, this.MeshHandleForCollisionType = void 0, this.q61 = () => {
             this.G61()
         }, this.FNn = t => {
             1 === t && this.kNn ? (this.Entity.UnregisterFromGameBudgetController(), this.VNn(this.ActorLocation)) : 4 === t && this.NNn && (TimerSystem_1.TimerSystem.Remove(this.NNn), this.NNn = void 0, this.kNn ? this.dFr() : this.HNn())
@@ -229,7 +242,7 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
     OnStart() {
         super.OnStart(), AoiController_1.AoiController.AddMonsterSizeTag(this.Entity);
         var t, e = this.Actor;
-        return this.DebugMovementComp = this.Entity.GetComponent(33), e ? ((t = this.GetBodyTagFromBodyType(this.CreatureData.GetRoleConfig()?.RoleBody)) && this.Entity.GetComponent(220)?.AddTag(t), Info_1.Info.IsBuildShipping || ((t = GlobalData_1.GlobalData.BpFightManager).添加Debug的对象(this.Actor), t.AddDebugEntity(this.Entity.Id, UE.KismetSystemLibrary.GetObjectName(this.Actor))), this.uFr(), e.SetPrimitiveEntityType(RenderConfig_1.RenderConfig.GetEntityRenderPriority(this.IsBoss, this.EntityType)), GlobalData_1.GlobalData.IsPlayInEditor && (t = e.TsCharacterDebugComponent) && (t.DebugCreatureId = this.CreatureDataInternal.GetOwnerId(), t.DebugEntityId = this.Entity.Id), this.cFr(), ModelManager_1.ModelManager.SundryModel.RoleMoveDebugLogOn && this.IsRoleAndCtrlByMe && (e.RootComponent.bKuroMoveDebugLog = !0), CameraController_1.CameraController.LoadCharacterCameraConfig(e.DtCameraConfig), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FixBornLocation, this.iFr), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 3, "[CharacterActorComponent.OnInit] 加载actor失败。", ["EntityId", this.Entity.Id], ["CreatureDataId", this.CreatureDataInternal.GetCreatureDataId()], ["PlayerId", this.CreatureDataInternal.GetPlayerId()], ["PbDataId", this.CreatureData.GetPbDataId()]), !1)
+        return this.DebugMovementComp = this.Entity.GetComponent(33), e ? ((t = this.GetBodyTagFromBodyType(this.CreatureData.GetRoleConfig()?.RoleBody)) && this.Entity.GetComponent(221)?.AddTag(t), Info_1.Info.IsBuildShipping || ((t = GlobalData_1.GlobalData.BpFightManager).添加Debug的对象(this.Actor), t.AddDebugEntity(this.Entity.Id, UE.KismetSystemLibrary.GetObjectName(this.Actor))), this.uFr(), e.SetPrimitiveEntityType(RenderConfig_1.RenderConfig.GetEntityRenderPriority(this.IsBoss, this.EntityType)), GlobalData_1.GlobalData.IsPlayInEditor && (t = e.TsCharacterDebugComponent) && (t.DebugCreatureId = this.CreatureDataInternal.GetOwnerId(), t.DebugEntityId = this.Entity.Id), this.cFr(), ModelManager_1.ModelManager.SundryModel.RoleMoveDebugLogOn && this.IsRoleAndCtrlByMe && (e.RootComponent.bKuroMoveDebugLog = !0), CameraController_1.CameraController.LoadCharacterCameraConfig(e.DtCameraConfig), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FixBornLocation, this.iFr), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 3, "[CharacterActorComponent.OnInit] 加载actor失败。", ["EntityId", this.Entity.Id], ["CreatureDataId", this.CreatureDataInternal.GetCreatureDataId()], ["PlayerId", this.CreatureDataInternal.GetPlayerId()], ["PbDataId", this.CreatureData.GetPbDataId()]), !1)
     }
     OnActivate() {
         var t = this.Entity.GetComponent(0).ActorVisible;
@@ -254,11 +267,11 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
         this.OnSetActorActive(!1, t)
     }
     OnChangeTimeDilation(t) {
-        var e = this.Entity.GetComponent(135)?.CurrentTimeScale ?? 1;
+        var e = this.Entity.GetComponent(136)?.CurrentTimeScale ?? 1;
         this.ActorInternal.CustomTimeDilation = t * e
     }
     dFr() {
-        this.ActorInternal ? GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen && (void 0 !== this.Entity.GameBudgetManagedToken ? (cpp_1.FKuroGameBudgetAllocatorInterface.UpdateActor(this.Entity.GameBudgetConfig.GroupName, this.Entity.GameBudgetManagedToken, this.ActorInternal), this.G61()) : (this.Entity.RegisterToGameBudgetController(this.ActorInternal), this.Entity.GetComponent(134)?.RegisterPerceptionEvent()), this.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Player || this.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Vision || this.IsSummonsAndCtrlByMe ? cpp_1.FKuroGameBudgetAllocatorInterface.SetActorCavernMode(this.Entity.GameBudgetConfig.GroupName, this.Entity.GameBudgetManagedToken, 3) : cpp_1.FKuroGameBudgetAllocatorInterface.SetActorCavernMode(this.Entity.GameBudgetConfig.GroupName, this.Entity.GameBudgetManagedToken, this.Entity.IsEncloseSpace ? 2 : 1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 24, "[CharacterActorComponent.OnActivate] 没有找到Actor", ["EntityId", this.Entity.Id], ["CreatureDataId", this.CreatureDataInternal.GetCreatureDataId()], ["PlayerId", this.CreatureDataInternal.GetPlayerId()], ["PbDataId", this.CreatureData.GetPbDataId()]), JsModelManager_1.JsModelManager.UpdateEntityActor(this.Entity.Id, this.ActorInternal)
+        this.ActorInternal ? GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen && (void 0 !== this.Entity.GameBudgetManagedToken ? (cpp_1.FKuroGameBudgetAllocatorInterface.UpdateActor(this.Entity.GameBudgetConfig.GroupName, this.Entity.GameBudgetManagedToken, this.ActorInternal), this.G61()) : (this.Entity.RegisterToGameBudgetController(this.ActorInternal), this.Entity.GetComponent(135)?.RegisterPerceptionEvent()), this.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Player || this.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Vision || this.IsSummonsAndCtrlByMe ? cpp_1.FKuroGameBudgetAllocatorInterface.SetActorCavernMode(this.Entity.GameBudgetConfig.GroupName, this.Entity.GameBudgetManagedToken, 3) : cpp_1.FKuroGameBudgetAllocatorInterface.SetActorCavernMode(this.Entity.GameBudgetConfig.GroupName, this.Entity.GameBudgetManagedToken, this.Entity.IsEncloseSpace ? 2 : 1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 24, "[CharacterActorComponent.OnActivate] 没有找到Actor", ["EntityId", this.Entity.Id], ["CreatureDataId", this.CreatureDataInternal.GetCreatureDataId()], ["PlayerId", this.CreatureDataInternal.GetPlayerId()], ["PbDataId", this.CreatureData.GetPbDataId()]), JsModelManager_1.JsModelManager.UpdateEntityActor(this.Entity.Id, this.ActorInternal)
     }
     OnSetActorActive(e, t) {
         if (super.OnSetActorActive(e, t), e && this.MoveComp?.StopMove(!e), this.Actor?.IsValid()) {
@@ -315,7 +328,7 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
     }
     SetActorVelocity(t) {
         var e;
-        this.Actor.RootComponent && (MathUtils_1.MathUtils.IsValidVector(t) ? (e = t.ToUeVectorOld(), this.Actor.RootComponent.ComponentVelocity = e, this.Actor.CharacterMovement && (this.Actor.CharacterMovement.Velocity = e), this.CachedActorVelocity.DeepCopy(t), this.Entity.GetComponent(126)?.CacheVelocityInfo("SetActorVelocity"), GravityUtils_1.GravityUtils.GetZnInGravityForActor(this, t) < -1e4 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 6, "1117317 Bug追踪，设置速度", ["Name", this.Actor.GetName()], ["Velocity", t])) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "Set Invalid Velocity", ["v", t]))
+        this.Actor.RootComponent && (MathUtils_1.MathUtils.IsValidVector(t) ? (e = t.ToUeVectorOld(), this.Actor.RootComponent.ComponentVelocity = e, this.Actor.CharacterMovement && (this.Actor.CharacterMovement.Velocity = e), this.CachedActorVelocity.DeepCopy(t), this.Entity.GetComponent(127)?.CacheVelocityInfo("SetActorVelocity"), GravityUtils_1.GravityUtils.GetZnInGravityForActor(this, t) < -1e4 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 6, "1117317 Bug追踪，设置速度", ["Name", this.Actor.GetName()], ["Velocity", t])) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "Set Invalid Velocity", ["v", t]))
     }
     get IsActorMoveInfoCache() {
         return !(this.CachedLocationTime < Time_1.Time.Frame || this.CachedRotationTime < Time_1.Time.Frame || this.CachedVelocityTime < Time_1.Time.Frame)
@@ -416,7 +429,7 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
                     for (let t = 0; t < e; t++) {
                         var s, o = this.Actor.Mesh.GetChildComponent(t),
                             r = o.GetName();
-                        o.IsA(UE.CapsuleComponent.StaticClass()) || o.IsA(UE.BoxComponent.StaticClass()) ? (s = this.rFr.get(r), this.nFr.set(r, o), s ? (C = !0, o.bGenerateOverlapEvents = !0, s.IsBlockPawn || this.SetPartPassiveCollision(o, !1), this.SetPartCollisionSwitch(r, s.IsBlockPawn, s.IsBulletDetect, s.IsBlockCamera)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "部位缺少配置", ["PartHitEffect路径", _], ["Component Name", r])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "部位组件不是碰撞体类型", ["Component Name", r])
+                        o.IsA(UE.CapsuleComponent.StaticClass()) || o.IsA(UE.BoxComponent.StaticClass()) ? (s = this.rFr.get(r), this.nFr.set(r, o), s ? (C = !0, o.bGenerateOverlapEvents = !0, s.IsBlockPawn || this.SetPartPassiveCollision(o, !1), this.SetPartCollisionSwitch(r, s.IsBlockPawn, s.IsBulletDetect, s.IsBlockCamera, s.IsActiveOcclusionDither)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "部位缺少配置", ["PartHitEffect路径", _], ["Component Name", r])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "部位组件不是碰撞体类型", ["Component Name", r])
                     }
                     e = this.sFr.AimParts.Num(), this.AimParts.clear();
                     for (let t = 0; t < e; ++t) {
@@ -432,7 +445,7 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
                         var n;
                         this.LockOnParts.get(c.toString()) || this.Actor.Mesh.DoesSocketExist(c) && (n = new LockOnPart(c), this.LockOnParts.set(n.BoneNameString, n))
                     }
-                    this.StartHideDistance = this.sFr.StartHideDistance, this.CompleteHideDistance = this.sFr.CompleteHideDistance, this.StartDitherValue = this.sFr.StartDitherValue, this.LockOnConfig = new LockOnConfig(this.sFr.LockOnConfig)
+                    this.StartHideDistance = this.sFr.StartHideDistance, this.CompleteHideDistance = this.sFr.CompleteHideDistance, this.StartDitherValue = this.sFr.StartDitherValue, this.LockOnConfig = new LockOnConfig(this.sFr.LockOnConfig), this.CameraLockOnConfig = new CameraLockOnConfig(this.sFr.CameraLockOnConfig), this.OcclusionDitherConfig = new OcclusionDitherConfig(this.sFr.OcclusionDitherConfig)
                 } else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "没配置PartHit", ["BP路径", e], ["Actor是否为空", void 0 === this.Actor]);
                 this.Actor.CapsuleComponent.CanCharacterStepUpOn = 0, this.gFr(C), CharacterActorComponent_1.pFr.Stop()
             }
@@ -458,7 +471,7 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
     SetMoveAutonomous(t, e = "") {
         CombatLog_1.CombatLog.Info("Control", this.Entity, "设置移动主控", [e, t]);
         var e = this.Y2r,
-            i = (super.SetMoveAutonomous(t), this.Entity.GetComponent(190));
+            i = (super.SetMoveAutonomous(t), this.Entity.GetComponent(191));
         i && (i.MainAnimInstance?.SetStateMachineNetMode(!t), i.SpecialAnimInstance?.SetStateMachineNetMode(!t)), t !== e && (this.IsAutonomousProxy && ((i = this.MoveComp) && (i.StopAllAddMove(), i.SetAddMoveOffset(void 0), i.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy)), this.Entity.GetComponent(75)?.ClearReplaySamples()), this.Entity.GetComponent(55)?.ClearOrders())
     }
     GetMapPartCollision() {
@@ -477,9 +490,9 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
     IsPartComponentEnable(t) {
         return !this.aFr.has(t) || this.aFr.get(t)
     }
-    SetPartCollisionSwitch(t, e, i, s) {
-        var o, r = this.nFr.get(t);
-        r?.IsValid() ? (this.fFr(r), (o = CollisionUtils_1.CollisionUtils.GetCollisionResponseContainer()).Pawn = o.GameTraceChannel5 = o.GameTraceChannel8 = e ? 2 : 1, o.Camera = s ? 2 : 1, o.GameTraceChannel6 = o.GameTraceChannel16 = i ? 1 : 0, this.aFr.set(t, i), r.SetCollisionResponseToChannels(o)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "碰撞体不存在", ["name", t], ["character name", this.Actor.GetName()])
+    SetPartCollisionSwitch(t, e, i, s, o) {
+        var r, h = this.nFr.get(t);
+        h?.IsValid() ? (this.fFr(h), (r = CollisionUtils_1.CollisionUtils.GetCollisionResponseContainer()).Pawn = r.GameTraceChannel5 = r.GameTraceChannel8 = e ? 2 : 1, r.Camera = s ? 2 : 1, r.GameTraceChannel6 = r.GameTraceChannel16 = i ? 1 : 0, o ? -1 !== (e = h.ComponentTags.FindIndex(CameraCollision_1.CameraCollision.TagIgnoreOcclusionDither)) && h.ComponentTags.RemoveAt(e) : h.ComponentTags.Add(CameraCollision_1.CameraCollision.TagIgnoreOcclusionDither), this.aFr.set(t, i), h.SetCollisionResponseToChannels(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "碰撞体不存在", ["name", t], ["character name", this.Actor.GetName()])
     }
     GetPartConf(t) {
         return this.rFr.get(t)
@@ -487,7 +500,7 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
     mFr() {
         var t = this.Entity.GetComponent(0)?.GetEntityType();
         if (Protocol_1.Aki.Protocol.kks.Proto_Monster === t) {
-            var e = this.Entity.GetComponent(220);
+            var e = this.Entity.GetComponent(221);
             if (this.LockOnConfig?.IsOpened) {
                 CharacterLockOnComponent_1.CharacterLockOnComponent.EnhancedEntityIds.add(this.Entity.Id);
                 for (const s of BaseLockOnComponent_1.lockOnEnhancedTags) e?.AddTag(s)
@@ -511,7 +524,7 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
     }
     get WanderDirectionType() {
         var t;
-        return 3 === this.rDn && (t = this.Entity.GetComponent(191)?.MovementData, this.rDn = t?.WanderDirection ?? 0), this.rDn
+        return 3 === this.rDn && (t = this.Entity.GetComponent(192)?.MovementData, this.rDn = t?.WanderDirection ?? 0), this.rDn
     }
     GetWanderDirection(t, e, i) {
         return this.Lz.DeepCopy(t), 1 === i && this.Lz.MultiplyEqual(-1), 2 !== this.WanderDirectionType || (t = MathUtils_1.MathUtils.WrapAngle(MathUtils_1.MathUtils.GetAngleByVector2D(this.Lz) - this.ActorRotationProxy.Yaw), Math.abs(Math.abs(t) - 90) < MAX_NO_ROTATER_ANGLE) || (this.Lz.CrossProduct(this.ActorUpProxy, this.Lz), 0 < e.Y && this.Lz.MultiplyEqual(-1)), this.Lz
@@ -582,7 +595,7 @@ let CharacterActorComponent = CharacterActorComponent_1 = class CharacterActorCo
     }
     G61() {
         var t, e;
-        GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen && this.Entity.GameBudgetConfig && this.Entity.GameBudgetManagedToken && (t = this.Entity.GetComponent(188)?.IsInFighting, e = !!this.Entity.GetComponent(191)?.BasePlatform, cpp_1.FKuroGameBudgetAllocatorInterface.MarkActorInFighting(this.Entity.GameBudgetConfig.GroupName, this.Entity.GameBudgetManagedToken, t || e))
+        GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen && this.Entity.GameBudgetConfig && this.Entity.GameBudgetManagedToken && (t = this.Entity.GetComponent(189)?.IsInFighting, e = !!this.Entity.GetComponent(192)?.BasePlatform, cpp_1.FKuroGameBudgetAllocatorInterface.MarkActorInFighting(this.Entity.GameBudgetConfig.GroupName, this.Entity.GameBudgetManagedToken, t || e))
     }
     GetSocketTransform(t) {
         if (!this.Entity.IsInit) return this.CreatureData.D_GetTransform();

@@ -40,6 +40,27 @@ class LevelFlowExecClientBattleAction extends LevelFlowActionBase_1.LevelFlowAct
                     this.FinishExecute(!0)
                 }, () => {
                     this.FinishExecute(!1)
+                });
+                break;
+            case "GroupAiCommunicate":
+                LevelEventExecClientBattleAction_1.LevelEventExecClientBattleAction.HandleGroupAiCommunicate(this.pDe.ClientBattleOption, () => {
+                    this.FinishExecute(!0)
+                }, () => {
+                    this.FinishExecute(!1)
+                });
+                break;
+            case "MonsterNpcInteract":
+                LevelEventExecClientBattleAction_1.LevelEventExecClientBattleAction.HandleMonsterNpcInteract(this.pDe.ClientBattleOption, () => {
+                    this.FinishExecute(!0)
+                }, () => {
+                    this.FinishExecute(!1)
+                });
+                break;
+            case "ChangeAnimalEmotionBubble":
+                LevelEventExecClientBattleAction_1.LevelEventExecClientBattleAction.HandleChangeAnimalEmotionBubble(this.pDe.ClientBattleOption, () => {
+                    this.FinishExecute(!0)
+                }, () => {
+                    this.FinishExecute(!1)
                 })
         } else this.FinishExecute(!1)
     }

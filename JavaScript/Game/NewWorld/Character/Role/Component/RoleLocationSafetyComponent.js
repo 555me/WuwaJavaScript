@@ -95,11 +95,11 @@ let RoleLocationSafetyComponent = class RoleLocationSafetyComponent extends Enti
         }
     }
     static get Dependencies() {
-        return [3, 188]
+        return [3, 189]
     }
     OnStart() {
-        this.Hte = this.Entity.GetComponent(3), this.rJo = this.Entity.GetComponent(188), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart, this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, this.Ilt), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.ElevatorMove, this.Vma), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharGravityDirectChanged, this.mon), this.uJr.clear();
-        var t = this.Entity.GetComponent(220);
+        this.Hte = this.Entity.GetComponent(3), this.rJo = this.Entity.GetComponent(189), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart, this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, this.Ilt), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.ElevatorMove, this.Vma), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharGravityDirectChanged, this.mon), this.uJr.clear();
+        var t = this.Entity.GetComponent(221);
         if (t) {
             for (const e of disableTags) t.HasTag(e) && this.uJr.add(e), this.vri.push(t.ListenForTagAddOrRemove(e, this.don));
             0 < this.uJr.size && (this.sxr = this.Disable("[RoleLocationSafetyComponent.OnDisableTagsChanged]"))
@@ -136,7 +136,7 @@ let RoleLocationSafetyComponent = class RoleLocationSafetyComponent extends Enti
     }
     Hma() {
         var t;
-        this.rJo.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground || this.Con(this.Hte.ActorLocationProxy) ? ((t = this.con(this.Hte.ActorLocationProxy)) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "Not Safety.", ["Actor", this.Hte?.Actor.GetName()], ["Location", this.Hte?.ActorLocationProxy], ["HalfHeight", this.Hte?.DefaultHalfHeight], ["Radius", this.Hte?.DefaultRadius], ["Count", this.lon]), t ? this.Entity.GetComponent(187)?.GetBuffById(CharacterBuffIds_1.buffId.ElevatorBuff) || (this.rJo.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && (this.Pya.IsSafety = !0, this.Pya.SafetyLocation.DeepCopy(this.Hte.ActorLocationProxy)), this.lon = 0) : ++this.lon >= this.Uya && (this.lon = 0, this.BackToSafetyPlace())) : WorldController_1.WorldController.RequestToNearestTeleport()
+        this.rJo.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground || this.Con(this.Hte.ActorLocationProxy) ? ((t = this.con(this.Hte.ActorLocationProxy)) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "Not Safety.", ["Actor", this.Hte?.Actor.GetName()], ["Location", this.Hte?.ActorLocationProxy], ["HalfHeight", this.Hte?.DefaultHalfHeight], ["Radius", this.Hte?.DefaultRadius], ["Count", this.lon]), t ? this.Entity.GetComponent(188)?.GetBuffById(CharacterBuffIds_1.buffId.ElevatorBuff) || (this.rJo.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && (this.Pya.IsSafety = !0, this.Pya.SafetyLocation.DeepCopy(this.Hte.ActorLocationProxy)), this.lon = 0) : ++this.lon >= this.Uya && (this.lon = 0, this.BackToSafetyPlace())) : WorldController_1.WorldController.RequestToNearestTeleport()
     }
     OnAfterTick(t) {
         MathUtils_1.MathUtils.IsValidVector(this.Hte.ActorLocationProxy) ? this.Qia.DeepCopy(this.Hte.ActorLocationProxy) : (Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "Safety: InValid Location", ["Character", this.Hte?.Actor.GetName()], ["ErrorLocation", this.Hte?.ActorLocationProxy]), TeleportController_1.TeleportController.TeleportToPositionNoLoading(this.Qia.ToUeVector(), void 0, "RoleLocationSafetyComponent.OnAfterTick").finally(void 0)), MathUtils_1.MathUtils.IsValidRotator(this.Hte.ActorRotationProxy) ? this.Kia.DeepCopy(this.Hte.ActorRotationProxy) : (Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "Safety: InValid Rotator", ["Character", this.Hte?.Actor.GetName()], ["ErrorRotator", this.Hte?.ActorRotationProxy]), this.Hte.SetActorRotation(this.Kia.ToUeRotator(), "RoleSafetyNotValid", !1))

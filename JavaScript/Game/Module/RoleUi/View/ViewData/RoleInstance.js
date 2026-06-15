@@ -74,7 +74,7 @@ class RoleInstance extends RoleDataBase_1.RoleDataBase {
         }
         a.SetSkillNodeStateData(n), this.RefreshRoleAttr(t.bws, t.Bws);
         for (const _ of t._xs) this.RefreshResonance(_);
-        this.GetResonanceData().SetResonantChainGroupIndex(t.mxs), this.SetRoleSkinId(t.Z7n), this.SetBackgroundMusicEnabled(t.FWc), ModelManager_1.ModelManager.RoleLangCustomModel.GetStartLoadingInited() && ModelManager_1.ModelManager.RoleLangCustomModel.ApplyPlayerVoice(t.Q6n)
+        this.GetResonanceData().SetResonantChainGroupIndex(t.mxs), this.SetRoleSkinId(t.Z7n), this.SetBackgroundMusicEnabled(t.FWc), ModelManager_1.ModelManager.RoleLangCustomModel.GetStartLoadingInited() && ModelManager_1.ModelManager.RoleLangCustomModel.ApplyPlayerVoice(t.Q6n, !0)
     }
     RefreshResonance(e) {
         var t = this.GetResonanceData(),

@@ -29,11 +29,10 @@ class PhoneMsgPanelViewSmall extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.Mlf = new PhoneSystemChatPanel_1.PhoneSystemChatPanel, this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Zzf = new PhoneMsgTipViewA_1.PhoneMsgTipViewA;
-        var e = [this.Mlf.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.Zzf.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())];
-        await Promise.all(e), this.wlf = this.OpenParam, this.wlf && (this.GetItem(3).SetUIActive(this.wlf.NeedShowTips), this.wlf.ShortMessage) ? (this.wlf.NeedShowTips && this.Zzf.OnRefreshByData(this.wlf.ShortMessage), this.GetButton(1)?.RootUIComp.SetUIActive(!1), this.wlf.NeedForceReadAllMsg ? this.Mlf && (this.Mlf.OnMsgReadFinished = () => {
+        var e;
+        ModelManager_1.ModelManager.PhoneMsgModel.IsChatShowInitDone ? (this.Mlf = new PhoneSystemChatPanel_1.PhoneSystemChatPanel, this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.Zzf = new PhoneMsgTipViewA_1.PhoneMsgTipViewA, e = [this.Mlf.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.Zzf.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())], await Promise.all(e), this.wlf = this.OpenParam, this.wlf && (this.GetItem(3).SetUIActive(this.wlf.NeedShowTips), this.wlf.ShortMessage) ? (this.wlf.NeedShowTips && this.Zzf.OnRefreshByData(this.wlf.ShortMessage), this.GetButton(1)?.RootUIComp.SetUIActive(!1), this.wlf.NeedForceReadAllMsg ? this.Mlf && (this.Mlf.OnMsgReadFinished = () => {
             this.GetButton(1)?.RootUIComp.SetUIActive(!0)
-        }) : this.GetButton(1)?.RootUIComp.SetUIActive(!0)) : this.CloseMe()
+        }) : this.GetButton(1)?.RootUIComp.SetUIActive(!0)) : this.CloseMe()) : (Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43, "聊天气泡&背景未初始化完成，不能打开手机通讯大界面。"), this.CloseMe())
     }
     OnStart() {
         var e, i;

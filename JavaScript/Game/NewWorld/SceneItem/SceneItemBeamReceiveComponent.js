@@ -30,7 +30,7 @@ let SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent_1 = class Scen
             this.Lo?.ReceiveTarget && ((e = this.Hte.GetReferenceActor(this.Lo.ReceiveTarget)) ? this.SwC = e : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 93, "[BeamReceiveComp] 限定光线接收对象不存在，将不设置接收对象限制", ["PbDataId", this.EIe?.GetPbDataId()], ["CreatureDataId", this.EIe?.GetCreatureDataId()], ["ReceiveTarget", this.Lo.ReceiveTarget]))
         }, this.zmn = e => {
             var t = this.EIe.GetEntityOnlineInteractType();
-            LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(t) && 1 !== this.$mn && (this.ywC = e, (t = this.ywC?.Entity?.GetComponent(230)) && (this.rmC = t), this.SwC ? (this.MwC() && this.EwC(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastActorChange, this.IwC) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastActorChange, this.IwC)) : this.EwC())
+            LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(t) && 1 !== this.$mn && (this.ywC = e, (t = this.ywC?.Entity?.GetComponent(231)) && (this.rmC = t), this.SwC ? (this.MwC() && this.EwC(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastActorChange, this.IwC) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastActorChange, this.IwC)) : this.EwC())
         }, this.IwC = () => {
             var e;
             this.SwC && this.rmC && ((e = this.SwC === this.rmC.GetBeamCastingActor(0)) && 0 === this.$mn ? this.EwC() : e || 0 === this.$mn || this.TwC(!1, !0, this.ywC))
@@ -47,13 +47,13 @@ let SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent_1 = class Scen
         return e ? (this.Lo = e, this.Ymn = this.Lo.Duration * BattleUiDefine_1.SECOND_TO_MILLISECOND, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[BeamReceiveComp] 组件配置缺失", ["PbDataId", this.EIe?.GetPbDataId()]), !1)
     }
     OnActivate() {
-        this.Hte = this.Entity.GetComponent(217), this.Lie = this.Entity.GetComponent(211), this.Hte.GetIsSceneInteractionLoadCompleted() ? this.Rnn() : EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.Rnn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStart, this.zmn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStop, this.idn)
+        this.Hte = this.Entity.GetComponent(218), this.Lie = this.Entity.GetComponent(212), this.Hte.GetIsSceneInteractionLoadCompleted() ? this.Rnn() : EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.Rnn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStart, this.zmn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStop, this.idn)
     }
     OnEnd() {
         return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStart, this.zmn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStart, this.zmn), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStop, this.idn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastStop, this.idn), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastActorChange, this.IwC) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.BeamCastActorChange, this.IwC), this.rmC = void 0, !(this.SwC = void 0)
     }
     OnChangeTimeDilation(e) {
-        this.Jmn && TimerSystem_1.TimerSystem.Has(this.Jmn) && (0 == (e = e * (this.Entity.GetComponent(135)?.CurrentTimeScale ?? 1)) ? TimerSystem_1.TimerSystem.IsPause(this.Jmn) || TimerSystem_1.TimerSystem.Pause(this.Jmn) : 0 < e && (TimerSystem_1.TimerSystem.IsPause(this.Jmn) && TimerSystem_1.TimerSystem.Resume(this.Jmn), TimerSystem_1.TimerSystem.ChangeDilation(this.Jmn, e)))
+        this.Jmn && TimerSystem_1.TimerSystem.Has(this.Jmn) && (0 == (e = e * (this.Entity.GetComponent(136)?.CurrentTimeScale ?? 1)) ? TimerSystem_1.TimerSystem.IsPause(this.Jmn) || TimerSystem_1.TimerSystem.Pause(this.Jmn) : 0 < e && (TimerSystem_1.TimerSystem.IsPause(this.Jmn) && TimerSystem_1.TimerSystem.Resume(this.Jmn), TimerSystem_1.TimerSystem.ChangeDilation(this.Jmn, e)))
     }
     Zmn(e) {
         switch (e) {
@@ -78,7 +78,7 @@ let SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent_1 = class Scen
         var e;
         3 !== this.$mn && (0 === this.Ymn ? this.NBC(this.ywC) : this.Jmn && TimerSystem_1.TimerSystem.Has(this.Jmn) || (this.Jmn = TimerSystem_1.TimerSystem.Delay(() => {
             this.NBC(this.ywC)
-        }, this.Ymn), this.Jmn && (e = this.Entity.GetComponent(135)?.CurrentTimeScale ?? 1, 0 == (e = this.TimeDilation * e) ? TimerSystem_1.TimerSystem.Pause(this.Jmn) : 0 < e && TimerSystem_1.TimerSystem.ChangeDilation(this.Jmn, e))))
+        }, this.Ymn), this.Jmn && (e = this.Entity.GetComponent(136)?.CurrentTimeScale ?? 1, 0 == (e = this.TimeDilation * e) ? TimerSystem_1.TimerSystem.Pause(this.Jmn) : 0 < e && TimerSystem_1.TimerSystem.ChangeDilation(this.Jmn, e))))
     }
     OnNotifyBeamReceive(e) {
         e.SDC ? this.MwC() && this.tdn() : (this.TwC(!1, !1, this.ywC), this.$mn = 2)
@@ -114,5 +114,5 @@ let SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent_1 = class Scen
         return 0 !== this.$mn
     }
 };
-SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(228)], SceneItemBeamReceiveComponent), exports.SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent;
+SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(229)], SceneItemBeamReceiveComponent), exports.SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent;
 //# sourceMappingURL=SceneItemBeamReceiveComponent.js.map

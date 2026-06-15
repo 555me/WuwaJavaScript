@@ -21,23 +21,23 @@ const Log_1 = require("../../../../../../Core/Common/Log"),
     TriggerType_1 = require("./Trigger/TriggerType");
 
 function checkRoleAttr(e, t, r, n) {
-    var o = (e?.GetComponent(185))?.GetCurrentValue(r);
+    var o = (e?.GetComponent(186))?.GetCurrentValue(r);
     return o ? 0 === t ? o < n ? 1 : 0 : 1 === t ? o === n ? 1 : 0 : 2 === t && n < o ? 1 : 0 : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 85, "被动获取不到属性", ["owner", e?.Id], ["attrId", r]), 0)
 }
 const builtinFunc = {
     GetTags: e => {
         var t = [];
-        for (const r of e.CheckGetComponent(220).TagContainer.GetAllExactTags() ?? []) t.push(GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(r));
+        for (const r of e.CheckGetComponent(221).TagContainer.GetAllExactTags() ?? []) t.push(GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(r));
         return t
     },
     GetAttributeByID(e, t) {
-        return e.CheckGetComponent(185).GetCurrentValue(t)
+        return e.CheckGetComponent(186).GetCurrentValue(t)
     },
     HasInt: (e, t) => !(!t || 0 === t.length) && t.includes(e),
     MatchAnyInt: (e, t) => !(!e || !t || 0 === e.length || 0 === t.length) && e.some(e => t.includes(e)),
     MatchAllInt: (e, t) => !(!e || !t || 0 === e.length || 0 === t.length) && e.every(e => t.includes(e)),
-    MatchAnyTag: (e, t) => e.CheckGetComponent(220).HasAnyTag(t.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))),
-    MatchAllTags: (e, t) => e.CheckGetComponent(220).HasAllTag(t.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))),
+    MatchAnyTag: (e, t) => e.CheckGetComponent(221).HasAnyTag(t.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))),
+    MatchAllTags: (e, t) => e.CheckGetComponent(221).HasAllTag(t.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))),
     GetShieldValue: e => e.CheckGetComponent(82)?.ShieldTotal ?? 0,
     Distance: (e, t) => {
         var r = ModelManager_1.ModelManager.CreatureModel,
@@ -57,24 +57,24 @@ const builtinFunc = {
     },
     GetBattleScore: () => ModelManager_1.ModelManager.BattleScoreModel.GetCurScore(),
     GetBuffStack: (e, t) => {
-        var r = e.CheckGetComponent(205),
+        var r = e.CheckGetComponent(206),
             t = Number(t);
-        return r ? (r.GetFormationBuffComp()?.GetFormationBuffTotalStackById(t) ?? 0) + (r.GetBuffTotalStackById(t) ?? 0) : e.CheckGetComponent(225)?.GetBuffTotalStackById(t) ?? 0
+        return r ? (r.GetFormationBuffComp()?.GetFormationBuffTotalStackById(t) ?? 0) + (r.GetBuffTotalStackById(t) ?? 0) : e.CheckGetComponent(226)?.GetBuffTotalStackById(t) ?? 0
     },
     MatchAnyBattleFlags: (e, t) => !(!e || !t || 0 === e.length || 0 === t.length) && e.some(e => t.includes(e)),
-    GetTagStackCount: (e, t) => e.GetComponent(220)?.GetTagCount(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t)) ?? 0,
+    GetTagStackCount: (e, t) => e.GetComponent(221)?.GetTagCount(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t)) ?? 0,
     MatchAnyBuff: (e, t, r = !1) => {
-        const n = e?.GetComponent(225);
+        const n = e?.GetComponent(226);
         return !(!n || !t || 0 === t.length) && t.some(e => n.HasBuff(e, r))
     },
     MatchAllBuff: (e, t, r = !1) => {
-        const n = e?.GetComponent(225);
+        const n = e?.GetComponent(226);
         return !(!n || !t || 0 === t.length) && t.every(e => n.HasBuff(e, r))
     },
     GetMaxTagCountIndex: (e, t) => {
         let r = 0,
             n = 0;
-        const o = e.GetComponent(220);
+        const o = e.GetComponent(221);
         return o && t && 0 !== t.length && t.forEach((e, t) => {
             e = o.GetTagCount(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e));
             e > n && (n = e, r = t)
@@ -90,10 +90,10 @@ const builtinFunc = {
     },
     GetContainTagEntityCount: (e, t, r) => {
         let n = 0;
-        if (0 === t) return e.GetComponent(220)?.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(r)) ? 1 : 0;
+        if (0 === t) return e.GetComponent(221)?.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(r)) ? 1 : 0;
         var o = ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(),
             a = e.GetComponent(0).GetPlayerId();
-        for (const i of o) 1 === t && i.Entity?.GetComponent(0).GetPlayerId() !== a || i.Entity?.GetComponent(220)?.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(r)) && n++;
+        for (const i of o) 1 === t && i.Entity?.GetComponent(0).GetPlayerId() !== a || i.Entity?.GetComponent(221)?.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(r)) && n++;
         return n
     },
     GetArrayElement: (e, t) => 0 <= t && t < e.length ? e[t] : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 85, "被动获取数组元素异常index不合法", ["index", t], ["array", e]), 0)

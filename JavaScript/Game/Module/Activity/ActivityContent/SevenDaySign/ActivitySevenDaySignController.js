@@ -12,6 +12,7 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
     ActivityControllerBase_1 = require("../../ActivityControllerBase"),
     ActivitySevenDaySignView_1 = require("../../View/SubView/ActivitySevenDaySignView"),
+    ActivitySubViewNewcomerSignIn_1 = require("../NewcomerSignIn/ActivitySubViewNewcomerSignIn"),
     ActivitySevenDaySignData_1 = require("./ActivitySevenDaySignData"),
     ActivitySubViewSevenDayVersionSign_1 = require("./ActivitySubViewSevenDayVersionSign");
 class ActivitySevenDaySignController extends ActivityControllerBase_1.ActivityControllerBase {
@@ -35,6 +36,8 @@ class ActivitySevenDaySignController extends ActivityControllerBase_1.ActivityCo
                 return t.PrefabResource;
             case 2:
                 return "UiItem_VersionSignIn";
+            case 3:
+                return "UiView_NewcomerSignIn";
             default:
                 return Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "签到活动类型配置错误", ["Type", t.Type]), ""
         }
@@ -47,6 +50,8 @@ class ActivitySevenDaySignController extends ActivityControllerBase_1.ActivityCo
                 return new ActivitySevenDaySignView_1.ActivitySevenDaySignView;
             case 2:
                 return new ActivitySubViewSevenDayVersionSign_1.ActivitySubViewSevenDayVersionSign;
+            case 3:
+                return new ActivitySubViewNewcomerSignIn_1.ActivitySubViewNewcomerSignIn;
             default:
                 return Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "签到活动类型配置错误", ["Type", t.Type]), new ActivitySevenDaySignView_1.ActivitySevenDaySignView
         }
@@ -61,6 +66,12 @@ class ActivitySevenDaySignController extends ActivityControllerBase_1.ActivityCo
         var e = Protocol_1.Aki.Protocol.I$n.create();
         e.w6n = t, e.c5n = i, Net_1.Net.Call(24390, e, e => {
             e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27466) : (ModelManager_1.ModelManager.ActivityModel.GetActivityById(t).SetRewardToGotState(i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t))
+        })
+    }
+    static GetActivityFreeDrop(t) {
+        var e = Protocol_1.Aki.Protocol.sP0.create();
+        e.w6n = t, Net_1.Net.Call(19770, e, e => {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17310) : ModelManager_1.ModelManager.ActivityModel.GetActivityById(t).SetFreeRewardIsGet(!0)
         })
     }
 }

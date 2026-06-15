@@ -6,8 +6,8 @@ const puerts_1 = require("puerts"),
     UE = require("ue"),
     CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
     ResourceSystem_1 = require("../../../../Core/Resource/ResourceSystem"),
-    CameraController_1 = require("../../../Camera/CameraController"),
     GlobalData_1 = require("../../../GlobalData"),
+    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     UiLayerType_1 = require("../../../Ui/Define/UiLayerType"),
     UiLayer_1 = require("../../../Ui/UiLayer"),
     BlackScreenView_1 = require("../../UiCameraAnimation/View/BlackScreenView"),
@@ -86,7 +86,7 @@ class UiCameraSequenceComponent extends UiCameraComponent_1.UiCameraComponent {
         e.HasBindingTag(BLACK_TEXTURE_TAG, !0) && this.QUo().then(e => {
             e = e.GetBlackScreenTextureActor();
             i.AddBindingByTag(BLACK_TEXTURE_TAG, e)
-        }, () => {}), e.HasBindingTag(UI_CAMERA, !0) && i.AddBindingByTag(UI_CAMERA, this.CameraActor), e.HasBindingTag(FIGHT_CAMERA, !0) && (e = CameraController_1.CameraController.FightCamera.GetComponent(4).CameraActor, i.AddBindingByTag(FIGHT_CAMERA, e))
+        }, () => {}), e.HasBindingTag(UI_CAMERA, !0) && i.AddBindingByTag(UI_CAMERA, this.CameraActor), e.HasBindingTag(FIGHT_CAMERA, !0) && (e = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.GetComponent(4).CameraActor, i.AddBindingByTag(FIGHT_CAMERA, e))
     }
     async QUo() {
         var e;

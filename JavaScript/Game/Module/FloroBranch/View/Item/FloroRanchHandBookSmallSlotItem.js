@@ -11,7 +11,7 @@ const UE = require("ue"),
     FloroRanchToyLevelItem_1 = require("./FloroRanchToyLevelItem");
 class FloroRanchHandBookSmallSlotItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Data = void 0, this.ewp = 0, this.Ueg = void 0, this.Zqe = t => {}, this.N8e = () => {
+        super(...arguments), this.Data = void 0, this.hDp = 0, this.Ueg = void 0, this.Zqe = t => {}, this.N8e = () => {
             var t;
             this.Data instanceof FloroRanchUnlockCardData_1.FloroRanchUnlockCardData && (t = this.Data.GetCardData()) && AudioSystem_1.AudioSystem.PostEvent(t.Video), this.Zqe?.(this)
         }
@@ -46,13 +46,13 @@ class FloroRanchHandBookSmallSlotItem extends GridProxyAbstract_1.GridProxyAbstr
         this.GetItem(3)?.SetUIActive(!1), this.GetItem(5)?.SetUIActive(!1), this.GetSprite(7)?.SetUIActive(!1), this.GetSprite(9)?.SetUIActive(!1)
     }
     SetActivityDataType(t) {
-        this.ewp = t
+        this.hDp = t
     }
     async RefreshAsync(t, a, i) {
         var s = (this.Data = t).IsUnLock;
         let o = 0,
             e = "";
-        var h, r = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.ewp),
+        var h, r = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.hDp),
             t = (t instanceof FloroRanchUnlockCardData_1.FloroRanchUnlockCardData ? (h = t.GetCardData(), o = h.GetRarity(), e = h.GetIcon(), this.GetItem(12)?.SetUIActive(h.IsSpecialPhantom), this.GetItem(13)?.SetUIActive(r?.IsUnlockDataHasNewTag(t) ?? !1), this.GetItem(14)?.SetUIActive(!1), this.Ueg.SetActive(!1)) : t instanceof FloroRanchUnlockToyData_1.FloroRanchUnlockToyData && (h = t.GetToyData(), o = h.GetRarity(), e = h.GetIcon(), this.GetItem(12)?.SetUIActive(!1), this.GetItem(13)?.SetUIActive(r?.IsUnlockDataHasNewTag(t) ?? !1), (r = h.GetToyRaceData()) ? (this.GetItem(14)?.SetUIActive(!0), this.SetTextureShowUntilLoaded(r.SmallIcon, this.GetTexture(15))) : this.GetItem(14)?.SetUIActive(!1), this.Ueg.SetActive(!1)), ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRarity(o));
         this.GetTexture(2)?.SetUIActive(s), this.GetItem(11)?.SetUIActive(!s), this.GetRootItem().SetAlpha(0), await this.SetSpriteAsync(t.GetRaritySmallBg(), this.GetSprite(1), !1), await this.SetTextureAsync(e, this.GetTexture(2)), await this.SetTextureAsync(e, this.GetTexture(10))
     }
@@ -60,7 +60,7 @@ class FloroRanchHandBookSmallSlotItem extends GridProxyAbstract_1.GridProxyAbstr
         this.Zqe = t
     }
     OnSelected() {
-        this.GetItem(13)?.SetUIActive(!1), this.GetExtendToggle(0).SetToggleStateForce(1), this.Data.IsUnLock && ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.ewp)?.MarkUnlockDataAsViewed(this.Data)
+        this.GetItem(13)?.SetUIActive(!1), this.GetExtendToggle(0).SetToggleStateForce(1), this.Data.IsUnLock && ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.hDp)?.MarkUnlockDataAsViewed(this.Data)
     }
     OnDeselected() {
         this.GetExtendToggle(0).SetToggleStateForce(0)

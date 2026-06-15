@@ -75,5 +75,5 @@ let PasserbyGeneratorComponent = class PasserbyGeneratorComponent extends Entity
         }
     }
 };
-PasserbyGeneratorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(227)], PasserbyGeneratorComponent), exports.PasserbyGeneratorComponent = PasserbyGeneratorComponent;
+PasserbyGeneratorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(228)], PasserbyGeneratorComponent), exports.PasserbyGeneratorComponent = PasserbyGeneratorComponent;
 //# sourceMappingURL=PasserbyGeneratorComponent.js.map

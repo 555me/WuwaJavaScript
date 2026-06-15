@@ -44,7 +44,8 @@ const cpp_1 = require("cpp"),
     LauncherLog_1 = require("./Util/LauncherLog"),
     LauncherSerialize_1 = require("./Util/LauncherSerialize"),
     LauncherStorageLib_1 = require("./Util/LauncherStorageLib"),
-    ProcedureUtil_1 = require("./Util/ProcedureUtil");
+    ProcedureUtil_1 = require("./Util/ProcedureUtil"),
+    OHDiffPatchProcedure_1 = require("./DiffPatch/Procedure/OHDiffPatchProcedure");
 class HotPatch {
     static Start(e, t) {
         UE.KuroRenderingRuntimeBPPluginBPLibrary.SetSceneRenderingState(e, !0), UE.KismetSystemLibrary.ExecuteConsoleCommand(e, "r.fog 1");
@@ -67,8 +68,8 @@ class HotPatch {
     static StartLogin() {
         HotPatch.USr.MountGamePak(), LauncherLog_1.LauncherLog.Info("Game Pak mounted, preloading Blueprint Types."), UE.KuroLauncherLibrary.ReloadShaderLibrary(), UE.KuroLauncherLibrary.PreloadRequiredBp(), UE.KuroStaticLibrary.IsEditor(HotPatch.USr) || UE.KismetSystemLibrary.ExecuteConsoleCommand(HotPatch.USr.GetWorld(), "DisableAllScreenMessages"), UE.Actor.SetKuroNetMode(1), LauncherLog_1.LauncherLog.Info("Launch success, ready to call main. Byebye launcher."), BaseConfigController_1.BaseConfigController.LoadConfigVersion(), BaseConfigController_1.BaseConfigController.LoadPatchBuildInfo(!0), UE.WwiseExternalSourceStatics.InitExternalSourceConfigs(), UE.PuertsBlueprintLibrary.SetEnableBlueprintBind(!0), require("../Game/Main")
     }
-    static PSr(e) {
-        UE.KismetSystemLibrary.ControlScreensaver(!0), HotPatch.State = 3, LauncherLog_1.LauncherLog.Info("热更完成"), HotPatch.HotFixSceneManager.Destroy(), Platform_1.Platform.IsCloudGameRunningHotPatch() ? AppUtil_1.AppUtil.QuitGameOnPatchSuccess("HotPatchFinish") : HotPatch.StartLogin()
+    static PSr(e, t) {
+        UE.KismetSystemLibrary.ControlScreensaver(!0), HotPatch.State = 3, LauncherLog_1.LauncherLog.Info("热更完成"), HotPatch.HotFixSceneManager.Destroy(), e && t instanceof OHDiffPatchProcedure_1.OpenHarmonyDiffPatchProcedure && t.CleanupPresetResources(), Platform_1.Platform.IsCloudGameRunningHotPatch() ? AppUtil_1.AppUtil.QuitGameOnPatchSuccess("HotPatchFinish") : HotPatch.StartLogin()
     }
     static async ProcessLineDiff(e) {
         UE.KismetSystemLibrary.ControlScreensaver(!1), LauncherLog_1.LauncherLog.Info("热更开始"), HotPatch.State = 1;
@@ -129,7 +130,7 @@ class HotPatch {
         u.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(d), HotPatchLogReport_1.HotPatchLogReport.Report(u);
         o = UE.KuroLauncherLibrary.IsSeparateVideo();
         let s = void 0;
-        s = new("Android" === n ? AndroidDiffPatchProcedure_1.AndroidDiffPatchProcedure : "IOS" === n ? IosDiffPatchProcedure_1.IosDiffPatchProcedure : OhtersDiffPatchProcedure_1.OthersDiffPatchProcedure)(HotPatch.xSr, r), VideoResUpdate_1.VideoResUpdate.Init(HotPatch.xSr, o, !UE.KuroStaticLibrary.DirectoryExists(HotPatch.xSr.GetPatchSaveDir())), HotPatchKuroSdk_1.HotPatchKuroSdk.ReportEvent(SdkReportData_1.HotPatchReportData.CreateData(1, new Map([
+        s = new("Android" === n ? AndroidDiffPatchProcedure_1.AndroidDiffPatchProcedure : "OpenHarmony" === n ? OHDiffPatchProcedure_1.OpenHarmonyDiffPatchProcedure : "IOS" === n ? IosDiffPatchProcedure_1.IosDiffPatchProcedure : OhtersDiffPatchProcedure_1.OthersDiffPatchProcedure)(HotPatch.xSr, r), VideoResUpdate_1.VideoResUpdate.Init(HotPatch.xSr, o, !UE.KuroStaticLibrary.DirectoryExists(HotPatch.xSr.GetPatchSaveDir())), HotPatchKuroSdk_1.HotPatchKuroSdk.ReportEvent(SdkReportData_1.HotPatchReportData.CreateData(1, new Map([
             ["eventParams", "update_start"]
         ])));
         d = new HotPatchLogReport_1.HotPatchLog;
@@ -175,7 +176,8 @@ class HotPatch {
                             o = (u.s_step_id = "launcher_hp_update_launcher", HotPatchLogReport_1.HotPatchLogReport.Report(u), new UrlPrefixDownload_1.UrlPrefixDownload),
                             P = new UpdateEvent_1.UpdateReportEvent("launcher"),
                             d = new UpdateEvent_1.UpdateUiEvent(r, "launcher"),
-                            u = new DiffUpdate_1.DiffUpdate([ResPackageInfo_1.ResPackageInfo.LauncherInfo], o, d, P);
+                            u = [ResPackageInfo_1.ResPackageInfo.LauncherInfo],
+                            u = (ResPackageInfo_1.ResPackageInfo.AggregatedManifestInfo && u.push(ResPackageInfo_1.ResPackageInfo.AggregatedManifestInfo), new DiffUpdate_1.DiffUpdate(u, o, d, P));
                         if (await s.UpdateResource(!1, u, !0)) {
                             o = new HotPatchLogReport_1.HotPatchLog, d = (o.s_step_id = "launcher_hp_mount_launcher", HotPatchLogReport_1.HotPatchLogReport.Report(o), HotPatchKuroSdk_1.HotPatchKuroSdk.ReportEvent(SdkReportData_1.HotPatchReportData.CreateData(5, new Map([
                                 ["eventParams", "update_launcher"]
@@ -214,7 +216,7 @@ class HotPatch {
                                             ])));
                                             o = new HotPatchLogReport_1.HotPatchLog, u = (o.s_step_id = "launcher_hp_mount_resource", HotPatchLogReport_1.HotPatchLogReport.Report(o), l.MountFiles(), VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() && VideoResUpdate_1.VideoResUpdate.MountPaks(), HotPatchKuroSdk_1.HotPatchKuroSdk.ReportEvent(SdkReportData_1.HotPatchReportData.CreateData(5, new Map([
                                                 ["eventParams", "mount_pak"]
-                                            ]))), new HotPatchLogReport_1.HotPatchLog), d = (u.s_step_id = "launcher_hp_procedure_complete", HotPatchLogReport_1.HotPatchLogReport.Report(u), HotPatchLogReport_1.HotPatchLoginReport.Report(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("update_check_passed", "success")), await s.Complete(), LauncherLog_1.LauncherLog.Info("热更流程执行完毕，开始进入游戏场景"), HotPatchLogReport_1.HotPatchLogReport.ReportLogin(HotPatchLogReport_1.LoginLogEventDefine.Update, "update_success"), h.success = !0, p.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(h), HotPatchLogReport_1.HotPatchLogReport.Report(p), new HotPatchLogReport_1.HotPatchLog), P = (d.s_step_id = "launcher_hp_check_driver", HotPatchLogReport_1.HotPatchLogReport.Report(d), await HotPatch.wSr(r), new HotPatchLogReport_1.HotPatchLog), n = (P.s_step_id = "launcher_hp_compile_shader", HotPatchLogReport_1.HotPatchLogReport.Report(P), await HotPatch.BSr(r), new HotPatchLogReport_1.HotPatchLog), o = (n.s_step_id = "launcher_hp_close_view", HotPatchLogReport_1.HotPatchLogReport.Report(n), await r.CloseHotFix(), new HotPatchLogReport_1.HotPatchLog), l = (o.s_step_id = "launcher_hp_call_finish", HotPatchLogReport_1.HotPatchLogReport.Report(o), HotPatch.PSr(!0), new HotPatchLogReport_1.HotPatchLog);
+                                            ]))), new HotPatchLogReport_1.HotPatchLog), d = (u.s_step_id = "launcher_hp_procedure_complete", HotPatchLogReport_1.HotPatchLogReport.Report(u), HotPatchLogReport_1.HotPatchLoginReport.Report(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("update_check_passed", "success")), await s.Complete(), LauncherLog_1.LauncherLog.Info("热更流程执行完毕，开始进入游戏场景"), HotPatchLogReport_1.HotPatchLogReport.ReportLogin(HotPatchLogReport_1.LoginLogEventDefine.Update, "update_success"), h.success = !0, p.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(h), HotPatchLogReport_1.HotPatchLogReport.Report(p), new HotPatchLogReport_1.HotPatchLog), P = (d.s_step_id = "launcher_hp_check_driver", HotPatchLogReport_1.HotPatchLogReport.Report(d), await HotPatch.wSr(r), new HotPatchLogReport_1.HotPatchLog), n = (P.s_step_id = "launcher_hp_compile_shader", HotPatchLogReport_1.HotPatchLogReport.Report(P), await HotPatch.BSr(r), new HotPatchLogReport_1.HotPatchLog), o = (n.s_step_id = "launcher_hp_close_view", HotPatchLogReport_1.HotPatchLogReport.Report(n), await r.CloseHotFix(), new HotPatchLogReport_1.HotPatchLog), l = (o.s_step_id = "launcher_hp_call_finish", HotPatchLogReport_1.HotPatchLogReport.Report(o), HotPatch.PSr(!0, s), new HotPatchLogReport_1.HotPatchLog);
                                             l.s_step_id = "launcher_hp_all_complete", HotPatchLogReport_1.HotPatchLogReport.Report(l), HotFixManager_1.HotFixManager.LoginData && HotPatchLogReport_1.HotPatchLoginReport.ReportGameLoadComplete(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("game_load_complete", "success", "game_load_complete", HotFixManager_1.HotFixManager.LoginData.Uid)), PreDownloadManager_1.PreDownloadManager.Get()
                                         }
                                     } else HotPatchKuroSdk_1.HotPatchKuroSdk.ReportEvent(SdkReportData_1.HotPatchReportData.CreateData(6, new Map([

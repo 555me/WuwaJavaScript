@@ -20,7 +20,7 @@ class LevelFlowRestorePlayerCameraAdjustment extends LevelFlowActionBase_1.Level
         this.OPt || this.FinishExecute(!1);
         var e, t, r = Global_1.Global.BaseCharacter,
             r = (r && this.OPt?.ResetFocus && (e = this.OPt.ResetFocus.FadeInTime, t = ConfigCurveUtils_1.ConfigCurveUtils.CreateCurveByBaseCurve(this.OPt.ResetFocus.FadeInCurve), r.GetEntityNoBlueprint().GetComponent(36).ResetPitch(e, t)), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 38, "离开相机调整"), this.OPt?.ResetFocus?.FadeInTime);
-        ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.RestoreCameraFromAdjust(r), r && 0 < r ? this.TDe = TimerSystem_1.GameplayTimerSystem.Delay(() => {
+        ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.RestoreCameraFromAdjust(r), r && 0 < r ? this.TDe = TimerSystem_1.GameplayTimerSystem.Delay(() => {
             this.FinishExecute(!0)
         }, r * MathUtils_1.MathUtils.SecondToMillisecond) : this.FinishExecute(!0)
     }

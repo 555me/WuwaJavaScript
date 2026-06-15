@@ -24,9 +24,9 @@ class AwakeAndLoadEntityNode extends TickBehaviorNode_1.TickBehaviorNode {
                         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i);
                         if (e) {
                             if (!e.IsInit) return;
-                            var t = e.Entity.GetComponent(169);
+                            var t = e.Entity.GetComponent(170);
                             if (t && !t.LoadingBaseConfigFinish) return;
-                            t = e.Entity.GetComponent(217);
+                            t = e.Entity.GetComponent(218);
                             if (this.pzd && t && !t.GetIsSceneInteractionLoadCompleted()) return
                         } else Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 18, "GeneralLogicTree.AwakeAndLoadEntityNode AOI范围外的实体", ["TreeConfigId", this.TreeConfigId], ["NodeId", this.NodeId], ["pbDataId", i])
                     } else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 18, "GeneralLogicTree.AwakeAndLoadEntityNode 找不到实体配置", ["entityId", i]);

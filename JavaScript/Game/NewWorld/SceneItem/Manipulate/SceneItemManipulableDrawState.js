@@ -30,7 +30,7 @@ class SceneItemManipulableDrawState extends SceneItemManipulableBaseState_1.Scen
         this.SceneItem.ActivatedOutlet?.Valid && this.SceneItem.ClearAttachOutletInfo(), this.StartCameraShake(this.pYi), this.StartGamepadShake(this.ZCg), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddSubCameraTag, this.Znr), this.SceneItem.ActorComp.PhysicsMode = 0, this.Timer = 0, this.esr = this.SceneItem.GetDrawStartLocation().ToUeVector(), this.tsr = this.SceneItem.ActorComp.ActorRotation, this.bga = !1, this.EnterCallback && this.EnterCallback()
     }
     OnTick(t) {
-        return this.SceneItem.PlayingMatchSequence || (this.Timer += t, t = this.osr(), this.SceneItem.ActorComp.SetActorLocationAndRotation(t.Loc, t.Rot, "[ManipulableDrawState.Tick]", !0)), !0
+        return this.SceneItem.PlayingMatchSequence || this.SceneItem.IsEnableTargetLocationCalculation && (this.Timer += t, t = this.osr(), this.SceneItem.ActorComp.SetActorLocationAndRotation(t.Loc, t.Rot, "[ManipulableDrawState.Tick]", !0)), !0
     }
     OnExit() {
         this.StopCameraShake(), this.StopGamepadShake(this.ZCg), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemoveSubCameraTag, this.Znr)
@@ -47,7 +47,7 @@ class SceneItemManipulableDrawState extends SceneItemManipulableBaseState_1.Scen
             a = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorTransform,
             r = a.TransformPositionNoScale(r);
         let h = UE.KismetMathLibrary.ComposeRotators(this.SceneItem.ConfigHoldRotator, a.Rotator());
-        var a = this.SceneItem.Entity.GetComponent(151);
+        var a = this.SceneItem.Entity.GetComponent(152);
         a?.Valid && (a = new UE.Rotator(0, -a.Rotation, 0), h = UE.KismetMathLibrary.ComposeRotators(a, h));
         let o = r,
             l = h;

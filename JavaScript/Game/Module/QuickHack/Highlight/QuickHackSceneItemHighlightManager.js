@@ -5,19 +5,19 @@ Object.defineProperty(exports, "__esModule", {
 const QuickHackHighlightManager_1 = require("./QuickHackHighlightManager");
 class QuickHackSceneItemHighlightManager extends QuickHackHighlightManager_1.QuickHackHighlightManager {
     constructor() {
-        super(...arguments), this.fTp = new Set, this.CTp = new Set
+        super(...arguments), this.RLp = new Set, this.LLp = new Set
     }
     RefreshTargetsHighlight(e, t) {
-        for (const i of e) this.pTp(i);
-        for (const s of t) this.pTp(s)
+        for (const i of e) this.bLp(i);
+        for (const s of t) this.bLp(s)
     }
     RemoveAllHighlight() {
-        for (const e of this.CTp) e?.Entity?.GetComponent(366)?.StopGuideLine();
-        this.CTp.clear(), this.fTp.clear()
+        for (const e of this.LLp) e?.Entity?.GetComponent(370)?.StopGuideLine();
+        this.LLp.clear(), this.RLp.clear()
     }
-    pTp(e) {
+    bLp(e) {
         var t = e.Id;
-        this.fTp.has(t) || (this.fTp.add(t), (t = e?.Entity?.GetComponent(366)) && t.ShowGuideLine() && this.CTp.add(e))
+        this.RLp.has(t) || (this.RLp.add(t), (t = e?.Entity?.GetComponent(370)) && t.ShowGuideLine() && this.LLp.add(e))
     }
 }
 exports.QuickHackSceneItemHighlightManager = QuickHackSceneItemHighlightManager;

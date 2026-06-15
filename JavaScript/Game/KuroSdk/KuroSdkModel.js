@@ -32,7 +32,7 @@ const UE = require("ue"),
     DEFAULTEMPTY = " ";
 class KuroSdkModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.ReportedInitState = !1, this.TSe = void 0, this.LSe = new Map, this.rba = new Map, this.CanUseSdk = !1, this.CurrentPayItemName = "", this.SdkGetFocusState = !1, this.SdkBlockUserMap = new Map, this.kxa = !1, this.PlayStationPlayOnlyState = !1, this.XboxPlayOnlyState = !1, this.UserId = void 0, this.OnlineId = void 0, this.OFa = -1, this.kFa = void 0, this.AccountId = void 0, this.CurrentPayingOrderId = "", this.NeedOpenReviewState = !1, this.ReviewDelay = 0, this.CurrentReviewId = 0, this.NeedReviewConfirmBox = !1, this.QueryPromise = void 0, this.W3l = void 0, this.jrd = void 0, this.NoticeRedDotState = !1, this.NoticeSign = "1", this.GmIntroductionLink = "", this.IntroductionNoticeState = !1, this.a0d = [], this.cn0 = new Map
+        super(...arguments), this.ReportedInitState = !1, this.TSe = void 0, this.LSe = new Map, this.rba = new Map, this.CanUseSdk = !1, this.CurrentPayItemName = "", this.SdkGetFocusState = !1, this.SdkBlockUserMap = new Map, this.kxa = !1, this.PlayStationPlayOnlyState = !1, this.XboxPlayOnlyState = !1, this.UserId = void 0, this.OnlineId = void 0, this.OFa = -1, this.kFa = void 0, this.AccountId = void 0, this.CurrentPayingOrderId = "", this.NeedOpenReviewState = !1, this.ReviewDelay = 0, this.CurrentReviewId = 0, this.NeedReviewConfirmBox = !1, this.QueryPromise = void 0, this.W3l = void 0, this.jrd = void 0, this.NoticeRedDotState = !1, this.NoticeSign = "1", this.GmIntroductionLink = "", this.IntroductionNoticeState = !1, this.a0d = [], this.fB0 = new Map
     }
     OnInit() {
         return this.CanUseSdk = UE.KuroStaticLibrary.IsModuleLoaded("KuroSDK") && BaseConfigController_1.BaseConfigController.GetPublicValue("UseSDK") === KuroSdkDefine_1.USESDK, KuroSdkReport_1.KuroSdkReport.Init(), this.oba(), this.InitProgressActivityList(), !0
@@ -324,11 +324,11 @@ class KuroSdkModel extends ModelBase_1.ModelBase {
     }
     RefreshPlayerChatPermission(t, e) {
         ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPermission(e, 0, e => {
-            this.cn0.set(t, e)
+            this.fB0.set(t, e)
         })
     }
     GetPlayerChatPermission(e) {
-        return this.cn0.get(e) ?? !0
+        return this.fB0.get(e) ?? !0
     }
     GetRoomRestriction() {
         var e = ModelManager_1.ModelManager.OnlineModel.GetGameJoinTypeToPlayStationJoinType();

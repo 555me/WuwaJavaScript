@@ -49,7 +49,7 @@ class CharacterWeapon {
     }
     UpdateHideEffectStateInSelfCentered() {
         var e;
-        this.EntityId && EffectSystem_1.EffectSystem.IsValid(this.WeaponHideEffect) && (e = EntitySystem_1.EntitySystem.GetComponent(this.EntityId, 135))?.Valid && (e = e.GetTopForeverTimeScaleConfig(0)) && EffectSystem_1.EffectSystem.SetAdditionTimeScale(e.SourceType, this.WeaponHideEffect, e.TimeDilation)
+        this.EntityId && EffectSystem_1.EffectSystem.IsValid(this.WeaponHideEffect) && (e = EntitySystem_1.EntitySystem.GetComponent(this.EntityId, 136))?.Valid && (e = e.GetTopForeverTimeScaleConfig(0)) && EffectSystem_1.EffectSystem.SetAdditionTimeScale(e.SourceType, this.WeaponHideEffect, e.TimeDilation)
     }
 }
 exports.CharacterWeapon = CharacterWeapon;

@@ -25,23 +25,23 @@ const UE = require("ue"),
     RogueArchiveInfoData_1 = require("../Define/RogueArchiveInfoData");
 class RoguelikeSettleView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.RecordItemList = [], this.SkillPointRewardItem = void 0, this.OutSideRewardItem = void 0, this._t0 = void 0, this.cl0 = !0, this.ut0 = () => {
+        super(...arguments), this.RecordItemList = [], this.SkillPointRewardItem = void 0, this.OutSideRewardItem = void 0, this._C0 = void 0, this.K70 = !0, this.uC0 = () => {
             var e = this.OpenParam;
-            e.Uzp === Protocol_1.Aki.Protocol.Uzp.Proto_CanSave && this.ct0(e.Dzp)
-        }, this.ne0 = () => {
-            this.OpenParam.Uzp = Protocol_1.Aki.Protocol.Uzp.Proto_Saved, this._t0?.SetLocalTextNew("Rogue_NormalResult_Saved"), this._t0?.SetEnableClick(!1)
+            e.z_0 === Protocol_1.Aki.Protocol.z_0.Proto_CanSave && this.cC0(e.J_0)
+        }, this.nf0 = () => {
+            this.OpenParam.z_0 = Protocol_1.Aki.Protocol.z_0.Proto_Saved, this._C0?.SetLocalTextNew("Rogue_NormalResult_Saved"), this._C0?.SetEnableClick(!1)
         }, this.plo = () => {
             const e = this.OpenParam;
-            var t = e.Uzp;
+            var t = e.z_0;
             const i = () => {
                 ModelManager_1.ModelManager.RoguelikeModel?.CheckInRoguelike() ? InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.LeaveInstanceDungeon().finally(() => {
                     UiManager_1.UiManager.IsViewShow(this.Info.Name) && this.CloseMe()
                 }) : this.CloseMe()
             };
             var s = () => {
-                this.ct0(e.Dzp)
+                this.cC0(e.J_0)
             };
-            t === Protocol_1.Aki.Protocol.Uzp.Proto_CanSave ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(516)).FunctionMap.set(1, () => {
+            t === Protocol_1.Aki.Protocol.z_0.Proto_CanSave ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(516)).FunctionMap.set(1, () => {
                 ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeAchieveGiveUpRequest(i)
             }), t.FunctionMap.set(2, s), t.IsEscViewTriggerCallBack = !1, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : i()
         }
@@ -77,16 +77,16 @@ class RoguelikeSettleView extends UiViewBase_1.UiViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.SkillPointRewardItem = new RoguelikeSettleCurrencyItem, await this.SkillPointRewardItem.CreateThenShowByActorAsync(this.GetItem(18).GetOwner()), this.OutSideRewardItem = new RoguelikeSettleCurrencyItem, await this.OutSideRewardItem.CreateThenShowByActorAsync(this.GetItem(16).GetOwner()), this._t0 = new ButtonItem_1.ButtonItem(this.GetItem(23)), this._t0.SetFunction(this.ut0)
+        this.SkillPointRewardItem = new RoguelikeSettleCurrencyItem, await this.SkillPointRewardItem.CreateThenShowByActorAsync(this.GetItem(18).GetOwner()), this.OutSideRewardItem = new RoguelikeSettleCurrencyItem, await this.OutSideRewardItem.CreateThenShowByActorAsync(this.GetItem(16).GetOwner()), this._C0 = new ButtonItem_1.ButtonItem(this.GetItem(23)), this._C0.SetFunction(this.uC0)
     }
     OnAfterShow() {
-        this.cl0 && (this.cl0 = !1, this.SkillPointRewardItem.StartAnim(), this.OutSideRewardItem.StartAnim())
+        this.K70 && (this.K70 = !1, this.SkillPointRewardItem.StartAnim(), this.OutSideRewardItem.StartAnim())
     }
     OnStart() {
-        this.pie(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeArchiveSaved, this.ne0)
+        this.pie(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeArchiveSaved, this.nf0)
     }
     OnBeforeDestroy() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoguelikeArchiveSaved, this.ne0), this.RecordItemList.forEach(e => {
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoguelikeArchiveSaved, this.nf0), this.RecordItemList.forEach(e => {
             e.Destroy()
         }), this.RecordItemList = []
     }
@@ -118,10 +118,10 @@ class RoguelikeSettleView extends UiViewBase_1.UiViewBase {
             h = 0;
         var l = ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId();
         for (const a of s) Number(a) === l.SkillPoint ? r = e.nBs[a] : Number(a) === l.TokenItem ? n = e.nBs[a] : Number(a) === l.InsideCurrency && (h = e.nBs[a]);
-        o = new RoguelikeSettleRecordItem(0, e.hqs), o.CreateThenShowByActorAsync(this.GetItem(12).GetOwner()), s = new RoguelikeSettleRecordItem(1, e.lqs), s.CreateThenShowByActorAsync(t.GetOwner()), t = new RoguelikeSettleRecordItem(2, h), t.CreateThenShowByActorAsync(i.GetOwner()), this.RecordItemList = [o, s, t], this.SkillPointRewardItem.Refresh(l.SkillPoint, r, e.cqs), this.OutSideRewardItem.Refresh(l.TokenItem, n, e.cqs), i = e.Uzp, o = i !== Protocol_1.Aki.Protocol.Uzp.Proto_CantSave;
-        this._t0?.SetUiActive(o), o && (i === Protocol_1.Aki.Protocol.Uzp.Proto_Saved ? (this._t0?.SetLocalTextNew("Rogue_NormalResult_Saved"), this._t0?.SetEnableClick(!1)) : (this._t0?.SetLocalTextNew("Rogue_NormalResult_CanSave"), this._t0?.SetEnableClick(!0)))
+        o = new RoguelikeSettleRecordItem(0, e.hqs), o.CreateThenShowByActorAsync(this.GetItem(12).GetOwner()), s = new RoguelikeSettleRecordItem(1, e.lqs), s.CreateThenShowByActorAsync(t.GetOwner()), t = new RoguelikeSettleRecordItem(2, h), t.CreateThenShowByActorAsync(i.GetOwner()), this.RecordItemList = [o, s, t], this.SkillPointRewardItem.Refresh(l.SkillPoint, r, e.cqs), this.OutSideRewardItem.Refresh(l.TokenItem, n, e.cqs), i = e.z_0, o = i !== Protocol_1.Aki.Protocol.z_0.Proto_CantSave;
+        this._C0?.SetUiActive(o), o && (i === Protocol_1.Aki.Protocol.z_0.Proto_Saved ? (this._C0?.SetLocalTextNew("Rogue_NormalResult_Saved"), this._C0?.SetEnableClick(!1)) : (this._C0?.SetLocalTextNew("Rogue_NormalResult_CanSave"), this._C0?.SetEnableClick(!0)))
     }
-    ct0(t) {
+    cC0(t) {
         new UiAsyncTask_1.UiAsyncTask("RoguelikeSettleView.OpenRoguelikeAchieveView", async () => {
             var e = new RogueArchiveInfoData_1.RogueArchiveInfoData,
                 e = (t && e.Update(t), {

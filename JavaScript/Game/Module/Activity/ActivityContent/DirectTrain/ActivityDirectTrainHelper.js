@@ -18,7 +18,6 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     QuestController_1 = require("../../../QuestNew/Controller/QuestController"),
     SplashScreenController_1 = require("../../../SplashScreen/SplashScreenController"),
     SplashScreenTask_1 = require("../../../SplashScreen/SplashScreenTask"),
-    ActivityDirectTrainData_1 = require("./ActivityDirectTrainData"),
     ActivityDirectTrainDefine_1 = require("./ActivityDirectTrainDefine");
 class ActivityDirectTrainHelper {
     static get IsInValidInstance() {
@@ -26,7 +25,8 @@ class ActivityDirectTrainHelper {
         return Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 64, "判断当前副本是否在白名单中", ["instanceId", ModelManager_1.ModelManager.CreatureModel.GetInstanceId()], ["whiteList", e]), e.includes(ModelManager_1.ModelManager.CreatureModel.GetInstanceId())
     }
     static IsGetActivityRewards(e) {
-        return ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)?.FinishShowState ?? !1
+        e = ModelManager_1.ModelManager.ActivityDirectTrainModel.GetSkipQuestId(e);
+        return ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(e)
     }
     static GetRecommendQuestLinkId(e) {
         var r = ConfigManager_1.ConfigManager.ActivityDirectTrainConfig.GetDirectTrainActivityConfById(e).RecommendQuestLinkList;
@@ -42,10 +42,9 @@ class ActivityDirectTrainHelper {
     }
     static async TryOpenPro(e = !0) {
         var r, t;
-        PublicUtil_1.PublicUtil.GetIsSilentLogin() || (this.IsInValidInstance ? (r = await ActivityDirectTrainHelper.RequestDirectTrainInfoBeforeActivityOpen(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 64, "RequestDirectTrainInfoBeforeActivityOpen", ["activityData", r], ["isByTask", e]), (t = ModelManager_1.ModelManager.ActivityDirectTrainModel).LoadDataFromInfoProto(r), r = t.HasValidDirectTrainProData, ActivityDirectTrainHelper.IsProOpen = r, ActivityDirectTrainHelper.EmitEventsForOther(r), r ? e ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "尝试以SplashScreenTask打开直通车"), LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.IsDirectTrainProOpened) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "LocalStorage中直通车Pro已打开过，跳过") : (t = new SplashScreenTask_1.SplashScreenTask(5, 0, () => {
-            var e;
-            ModelManager_1.ModelManager.FunctionModel.IsOpen(10053) || (e = ActivityDirectTrainData_1.ActivityDirectTrainProParam.LoadDataFromModel(), UiManager_1.UiManager.OpenView("DirectTrainProView", e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.IsDirectTrainProOpened, !0))
-        }), SplashScreenController_1.SplashScreenController.PushSplashScreenTask(t))) : (r = ActivityDirectTrainData_1.ActivityDirectTrainProParam.LoadDataFromModel(), UiManager_1.UiManager.OpenView("DirectTrainProView", r), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.IsDirectTrainProOpened, !0)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "尝试打开直通车，但服务器没有返回有效的活动数据")) : this.EmitEventsForOther(!1))
+        PublicUtil_1.PublicUtil.GetIsSilentLogin() || (this.IsInValidInstance ? (r = await ActivityDirectTrainHelper.RequestDirectTrainInfoBeforeActivityOpen(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 64, "RequestDirectTrainInfoBeforeActivityOpen", ["activityData", r], ["isByTask", e]), (t = ModelManager_1.ModelManager.ActivityDirectTrainModel).LoadDataFromInfoProto(r), ModelManager_1.ModelManager.DirectTrainModel?.LoadFromProInfoProto(r), r = t.HasValidDirectTrainProData, ActivityDirectTrainHelper.IsProOpen = r, ActivityDirectTrainHelper.EmitEventsForOther(r), r ? e ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "尝试以SplashScreenTask打开直通车"), LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.IsDirectTrainProOpened) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "LocalStorage中直通车Pro已打开过，跳过") : (t = new SplashScreenTask_1.SplashScreenTask(5, 0, () => {
+            ModelManager_1.ModelManager.FunctionModel.IsOpen(10053) || (UiManager_1.UiManager.OpenView("DirectTrainProView"), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.IsDirectTrainProOpened, !0))
+        }), SplashScreenController_1.SplashScreenController.PushSplashScreenTask(t))) : (UiManager_1.UiManager.OpenView("DirectTrainProView"), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.IsDirectTrainProOpened, !0)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "尝试打开直通车，但服务器没有返回有效的活动数据")) : this.EmitEventsForOther(!1))
     }
     static async RequestDirectTrainInfoBeforeActivityOpen() {
         var e = Protocol_1.Aki.Protocol.$U1.create(),

@@ -9,6 +9,7 @@ const UE = require("ue"),
     ConfigManager_1 = require("../../../Manager/ConfigManager"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
     ItemTipsAbyssDangoComponent_1 = require("../../Dango/DangoAbyss/View/ItemTipsAbyssDangoComponent"),
+    SkipTaskManager_1 = require("../../SkipInterface/SkipTaskManager"),
     LguiUtil_1 = require("../../Util/LguiUtil"),
     LevelSequencePlayer_1 = require("../LevelSequencePlayer"),
     ItemTipsCharacterComponent_1 = require("./SubComponents/ItemTipsCharacterComponent"),
@@ -56,14 +57,16 @@ class ItemTipsComponent extends UiPanelBase_1.UiPanelBase {
 exports.ItemTipsComponent = ItemTipsComponent;
 class ItemTipsComponentContentComponent extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.ItemType = void 0, this.axt = void 0, this.hxt = new Map, this.lxt = new Map([
+        super(...arguments), this.ItemType = void 0, this.axt = void 0, this.hxt = new Map, this.fG0 = -1, this.qTt = 0, this.lxt = new Map([
             [0, ItemTipsMaterialComponent_1.TipsMaterialComponent],
             [1, ItemTipsWeaponComponent_1.TipsWeaponComponent],
             [2, ItemTipsVisionComponent_1.TipsVisionComponent],
             [3, ItemTipsCharacterComponent_1.ItemTipsCharacterComponent],
             [6, ItemTipsAbyssDangoComponent_1.ItemTipsAbyssDangoComponent],
             [9, ItemTipsMaterialComponent_1.TipsMaterialComponent]
-        ])
+        ]), this.CG0 = () => {
+            SkipTaskManager_1.SkipTaskManager.Run(this.fG0, this.qTt)
+        }
     }
     GetComponentByType(e) {
         if (!this.hxt.has(e)) {
@@ -87,6 +90,12 @@ class ItemTipsComponentContentComponent extends UiPanelBase_1.UiPanelBase {
     SetTipsNumShow(e) {
         void 0 !== this.ItemType && this.GetComponentByType(this.ItemType).SetPanelNumVisible(e)
     }
+    GetTipsPreviewType() {
+        return this.fG0
+    }
+    GetTipsItemConfigId() {
+        return this.qTt
+    }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
             [0, UE.UIText],
@@ -96,11 +105,14 @@ class ItemTipsComponentContentComponent extends UiPanelBase_1.UiPanelBase {
             [4, UE.UIItem],
             [5, UE.UIText],
             [6, UE.UITexture],
-            [7, UE.UIItem]
+            [7, UE.UIItem],
+            [8, UE.UIButtonComponent]
+        ], this.BtnBindInfo = [
+            [8, this.CG0]
         ]
     }
     OnStart() {
-        this.GetTexture(1).SetUIActive(!1)
+        this.GetTexture(1).SetUIActive(!1), this.GetButton(8).RootUIComp.SetUIActive(!1)
     }
     OnBeforeDestroy() {
         this.hxt.forEach((e, t) => {
@@ -108,10 +120,10 @@ class ItemTipsComponentContentComponent extends UiPanelBase_1.UiPanelBase {
         }), this.hxt.clear(), this.axt && (this.axt = void 0)
     }
     Refresh(e) {
-        void 0 !== this.ItemType && this.SetTipsComponentVisibleByType(this.ItemType, !1), this.ItemType = e.ItemType, this._xt(e), this.RefreshTipsComponentByType(e), this.SetActive(!0)
+        void 0 !== this.ItemType && this.SetTipsComponentVisibleByType(this.ItemType, !1), this.ItemType = e.ItemType, this.qTt = e.ConfigId, this.fG0 = e.PreviewType, this._xt(e), this.RefreshTipsComponentByType(e), this.SetActive(!0)
     }
     _xt(e) {
-        this.ZC1(e), this.e01(e), this.t01(e), this.uxt(e.ConfigId)
+        this.ZC1(e), this.e01(e), this.t01(e), this.pG0(e), this.uxt(e.ConfigId)
     }
     ZC1(e) {
         var t, i = this.GetText(0);
@@ -125,6 +137,9 @@ class ItemTipsComponentContentComponent extends UiPanelBase_1.UiPanelBase {
         this.GetTexture(2).SetUIActive(!1), this.GetTexture(6).SetUIActive(!1);
         let t = this.GetTexture(2);
         e.IsShowIconBig() && (t = this.GetTexture(6)), e.IsIconByType ? t.SetUIActive(!1) : (t.SetUIActive(!0), this.SetItemIcon(t, e.ConfigId))
+    }
+    pG0(e) {
+        this.GetButton(8).RootUIComp.SetUIActive(-1 !== e.PreviewType && e.ShowPreview)
     }
     uxt(e) {
         var t = this.GetText(5);

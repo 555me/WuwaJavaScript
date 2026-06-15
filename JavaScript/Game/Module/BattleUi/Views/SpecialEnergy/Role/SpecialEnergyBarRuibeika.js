@@ -42,7 +42,7 @@ const BTN_ULTCONFIG = 130801,
     ENERGY_MAX_ATTR_ULT = CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy3Max;
 class SpecialEnergyBarRuibeika extends SpecialEnergyBarBase_1.SpecialEnergyBarBase {
     constructor() {
-        super(...arguments), this.B1c = void 0, this.wZt = [], this.zs0 = [], this.Js0 = [], this.lr0 = new MotorcyclePercentMachine_1.MotorcyclePercentMachine, this.typ = 1, this._r0 = 1, this._ii = 0, this.uep = 1, this.Zs0 = !1, this.ea0 = !1, this.ta0 = !1, this.ia0 = 0, this.TDe = void 0, this.ur0 = void 0, this.cr0 = 0, this.dr0 = 0, this.mu0 = !1
+        super(...arguments), this.B1c = void 0, this.wZt = [], this.bF0 = [], this.PF0 = [], this.tL0 = new MotorcyclePercentMachine_1.MotorcyclePercentMachine, this.jSp = 1, this.iL0 = 1, this._ii = 0, this.uep = 1, this.AF0 = !1, this.UF0 = !1, this.DF0 = !1, this.xF0 = 0, this.TDe = void 0, this.rL0 = void 0, this.oL0 = 0, this.nL0 = 0, this.mav = !1
     }
     OnRegisterComponent() {
         var i = new Map([
@@ -56,9 +56,9 @@ class SpecialEnergyBarRuibeika extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
     }
     async OnBeforeStartAsync() {
         var t = [];
-        this.B1c = new SpecialEnergyBarSlotItem_1.SpecialEnergyBarSlotItem, t.push(this.B1c.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), t.push(this.InitKeyItem(this.GetItem(13))), await Promise.all(t), this.Cr0(this.zs0, 2, 1, 1), this.Cr0(this.Js0, 4, 3, 2), await super.OnBeforeStartAsync()
+        this.B1c = new SpecialEnergyBarSlotItem_1.SpecialEnergyBarSlotItem, t.push(this.B1c.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), t.push(this.InitKeyItem(this.GetItem(13))), await Promise.all(t), this.lL0(this.bF0, 2, 1, 1), this.lL0(this.PF0, 4, 3, 2), await super.OnBeforeStartAsync()
     }
-    Cr0(i, t, s, e) {
+    lL0(i, t, s, e) {
         var h = this.GetItem(t),
             r = this.GetItem(s);
         for (let t = 0; t < 34; t++) {
@@ -73,20 +73,20 @@ class SpecialEnergyBarRuibeika extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
                 i && this.Owt(s)
             },
             t = (this.ListenForTagAddOrRemoveChanged(-729811300, t(0)), this.ListenForTagAddOrRemoveChanged(-1803752494, t(1)), this.ListenForTagAddOrRemoveChanged(-705162633, t(2)), this.ListenForTagAddOrRemoveChanged(1436798628, (t, i) => {
-                this.ra0(i)
+                this.BF0(i)
             }), s => (t, i) => {
-                i && this.mr0(s)
+                i && this.sL0(s)
             });
         this.ListenForTagAddOrRemoveChanged(1488190348, t(1)), this.ListenForTagAddOrRemoveChanged(1447974666, t(2)), this.ListenForTagAddOrRemoveChanged(1792016084, t(3)), this.ListenForTagAddOrRemoveChanged(-89140589, (t, i) => {
             i && this.TweenAnimPlayer?.PlayTweenAnim(23)
-        }), this.typ = this.AttributeComponent.GetCurrentValue(ENERGY_MAX_ATTR_DOT), this.gr0(this.AttributeComponent.GetCurrentValue(ENERGY_ATTR_DOT)), this._r0 = this.AttributeComponent.GetCurrentValue(ENERGY_MAX_ATTR_ULT), this.fr0(this.AttributeComponent.GetCurrentValue(ENERGY_ATTR_ULT)), this.ListenForAttributeChanged(ENERGY_ATTR_DOT, (t, i, s) => {
-            this.gr0(i)
+        }), this.jSp = this.AttributeComponent.GetCurrentValue(ENERGY_MAX_ATTR_DOT), this.aL0(this.AttributeComponent.GetCurrentValue(ENERGY_ATTR_DOT)), this.iL0 = this.AttributeComponent.GetCurrentValue(ENERGY_MAX_ATTR_ULT), this.hL0(this.AttributeComponent.GetCurrentValue(ENERGY_ATTR_ULT)), this.ListenForAttributeChanged(ENERGY_ATTR_DOT, (t, i, s) => {
+            this.aL0(i)
         }), this.ListenForAttributeChanged(ENERGY_MAX_ATTR_DOT, (t, i, s) => {
-            this.typ = i
+            this.jSp = i
         }), this.ListenForAttributeChanged(ENERGY_ATTR_ULT, (t, i, s) => {
-            this.fr0(i)
+            this.hL0(i)
         }), this.ListenForAttributeChanged(ENERGY_MAX_ATTR_ULT, (t, i, s) => {
-            this._r0 = i
+            this.iL0 = i
         })
     }
     OnStart() {
@@ -100,7 +100,7 @@ class SpecialEnergyBarRuibeika extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
     }
     Owt(t, i = !1) {
         var s;
-        this._ii === t && !i || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "瑞贝卡能量条 状态改变", ["new", t], ["old", this._ii]), s = this._ii, 2 === (this._ii = t) ? (this.mu0 = !1, this.sZf(this.wZt[1]), this.KeyItem?.RefreshKeyEnable(!1, !0), 2 === s && !i || this.PlayTweenAnim(16), this.fr0(this.AttributeComponent.GetCurrentValue(ENERGY_ATTR_ULT)), this.mr0(0)) : (this.sZf(this.wZt[0]), this.KeyItem?.RefreshKeyEnable(this.GetKeyEnable(), !0), this.GetItem(6)?.SetUIActive(0 === t), this.GetItem(7)?.SetUIActive(1 === t), this.GetItem(1)?.SetUIActive(!this.Zs0), this.GetItem(3)?.SetUIActive(this.Zs0), 2 !== s && !i || this.PlayTweenAnim(17), this.PlayTweenAnim(0 === t ? 14 : 15), this.gr0(this.AttributeComponent.GetCurrentValue(ENERGY_ATTR_DOT), !0)))
+        this._ii === t && !i || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "瑞贝卡能量条 状态改变", ["new", t], ["old", this._ii]), s = this._ii, 2 === (this._ii = t) ? (this.mav = !1, this.sZf(this.wZt[1]), this.KeyItem?.RefreshKeyEnable(!1, !0), 2 === s && !i || this.PlayTweenAnim(16), this.hL0(this.AttributeComponent.GetCurrentValue(ENERGY_ATTR_ULT)), this.sL0(0)) : (this.sZf(this.wZt[0]), this.KeyItem?.RefreshKeyEnable(this.GetKeyEnable(), !0), this.GetItem(6)?.SetUIActive(0 === t), this.GetItem(7)?.SetUIActive(1 === t), this.GetItem(1)?.SetUIActive(!this.AF0), this.GetItem(3)?.SetUIActive(this.AF0), 2 !== s && !i || this.PlayTweenAnim(17), this.PlayTweenAnim(0 === t ? 14 : 15), this.aL0(this.AttributeComponent.GetCurrentValue(ENERGY_ATTR_DOT), !0)))
     }
     sZf(t) {
         t && (this.Config = t, this.KeyItem?.SetConfig(t), this.KeyItem?.SwitchToKeyInfoList(this.Config.KeyInfoList))
@@ -108,17 +108,17 @@ class SpecialEnergyBarRuibeika extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
     xHe() {
         this.TDe && (TimerSystem_1.TimerSystem.Remove(this.TDe), this.TDe = void 0)
     }
-    ra0(t) {
-        this.ea0 = t, this.ta0 = !0, 0 === this.ia0 && (this.ia0 = Math.max(this.Js0[0]?.GetAniUseDuration() ?? .2, .2)), this.TDe = TimerSystem_1.TimerSystem.Delay(() => {
-            this.TDe = void 0, this.IsShowOrShowing && this.oa0()
-        }, this.ia0 * MathUtils_1.MathUtils.SecondToMillisecond, void 0, void 0, !0, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)
+    BF0(t) {
+        this.UF0 = t, this.DF0 = !0, 0 === this.xF0 && (this.xF0 = Math.max(this.PF0[0]?.GetAniUseDuration() ?? .2, .2)), this.TDe = TimerSystem_1.TimerSystem.Delay(() => {
+            this.TDe = void 0, this.IsShowOrShowing && this.kF0()
+        }, this.xF0 * MathUtils_1.MathUtils.SecondToMillisecond, void 0, void 0, !0, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)
     }
-    oa0() {
-        this.ta0 = !1, this.Zs0 = this.ea0, this.xHe(), this.GetItem(1)?.SetUIActive(!this.Zs0), this.GetItem(3)?.SetUIActive(this.Zs0), this.gr0(this.AttributeComponent.GetCurrentValue(ENERGY_ATTR_DOT), !0)
+    kF0() {
+        this.DF0 = !1, this.AF0 = this.UF0, this.xHe(), this.GetItem(1)?.SetUIActive(!this.AF0), this.GetItem(3)?.SetUIActive(this.AF0), this.aL0(this.AttributeComponent.GetCurrentValue(ENERGY_ATTR_DOT), !0)
     }
-    gr0(t, i = !1) {
-        var t = t / this.typ,
-            s = (this.ta0 && 1 < t * this.Js0.length && this.oa0(), this.Zs0 ? this.Js0 : this.zs0),
+    aL0(t, i = !1) {
+        var t = t / this.jSp,
+            s = (this.DF0 && 1 < t * this.PF0.length && this.kF0(), this.AF0 ? this.PF0 : this.bF0),
             e = t * s.length;
         i && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, `瑞贝卡能量条 UpdateNorDot ${this._ii} v:${e} ` + t);
         for (let t = 0; t < s.length; ++t) s[t].SetVisible(t < e, 0 === this._ii, i)
@@ -126,15 +126,15 @@ class SpecialEnergyBarRuibeika extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
     OnBarPercentChanged() {
         this.B1c?.UpdatePercent(this.PercentMachine.GetCurPercent(), this.GetKeyEnable()), 2 !== this._ii && this.KeyItem?.RefreshKeyEnable(this.GetKeyEnable(), !1)
     }
-    fr0(t) {
-        t /= this._r0;
-        this.GetSprite(9)?.SetFillAmount(t), this.mu0 || this.GetItem(24)?.SetUIActive(!0), this.GetItem(24)?.SetAnchorOffsetX(this.uep * (t - .5))
+    hL0(t) {
+        t /= this.iL0;
+        this.GetSprite(9)?.SetFillAmount(t), this.mav || this.GetItem(24)?.SetUIActive(!0), this.GetItem(24)?.SetAnchorOffsetX(this.uep * (t - .5))
     }
-    mr0(t) {
-        this.dr0 !== t && (this.mu0 = !1, this.dr0 = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "瑞贝卡能量条 UltLv", ["", t]), 1 === t ? this.cr0 = 18 : 2 === t ? (this.PlayTweenAnim(19), this.cr0 = 20) : 3 === t && (this.PlayTweenAnim(21), this.cr0 = 22), this.GetSprite(10)?.SetUIActive(1 === t), this.GetSprite(11)?.SetUIActive(2 === t), this.GetSprite(12)?.SetUIActive(3 === t), this.GetItem(25)?.SetUIActive(3 !== t), this.GetItem(26)?.SetUIActive(!1), 0 < t) && (this.lr0.Init(0, +MathUtils_1.MathUtils.SecondToMillisecond), this.lr0.SetTargetPercent(1), this.ur0 = this.GetSprite(10 + t - 1), this.ur0?.SetFillAmount(0), this.KeyItem?.RefreshKeyEnable(!1, !0))
+    sL0(t) {
+        this.nL0 !== t && (this.mav = !1, this.nL0 = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "瑞贝卡能量条 UltLv", ["", t]), 1 === t ? this.oL0 = 18 : 2 === t ? (this.PlayTweenAnim(19), this.oL0 = 20) : 3 === t && (this.PlayTweenAnim(21), this.oL0 = 22), this.GetSprite(10)?.SetUIActive(1 === t), this.GetSprite(11)?.SetUIActive(2 === t), this.GetSprite(12)?.SetUIActive(3 === t), this.GetItem(25)?.SetUIActive(3 !== t), this.GetItem(26)?.SetUIActive(!1), 0 < t) && (this.tL0.Init(0, +MathUtils_1.MathUtils.SecondToMillisecond), this.tL0.SetTargetPercent(1), this.rL0 = this.GetSprite(10 + t - 1), this.rL0?.SetFillAmount(0), this.KeyItem?.RefreshKeyEnable(!1, !0))
     }
     Tick(t) {
-        super.Tick(t), this.lr0.Update(t) && (this.ur0?.SetFillAmount(this.lr0.GetCurPercent()), 1 <= this.lr0.GetCurPercent()) && (2 === this._ii && this.dr0 <= 2 && this.KeyItem?.RefreshKeyEnable(!0, !0), this.GetItem(26)?.SetUIActive(!0), 3 === this.dr0 && (this.mu0 = !0), this.PlayTweenAnim(this.cr0))
+        super.Tick(t), this.tL0.Update(t) && (this.rL0?.SetFillAmount(this.tL0.GetCurPercent()), 1 <= this.tL0.GetCurPercent()) && (2 === this._ii && this.nL0 <= 2 && this.KeyItem?.RefreshKeyEnable(!0, !0), this.GetItem(26)?.SetUIActive(!0), 3 === this.nL0 && (this.mav = !0), this.PlayTweenAnim(this.oL0))
     }
 }
 exports.SpecialEnergyBarRuibeika = SpecialEnergyBarRuibeika;

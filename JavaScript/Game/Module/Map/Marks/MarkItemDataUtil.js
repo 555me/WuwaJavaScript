@@ -51,6 +51,19 @@ class MarkItemDataUtil {
             if (ModelManager_1.ModelManager.VillageInfrModel.GetCanTreeLevelUp(o.Id)) return ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_InfrastructureUpgradeIcon")
         }
     }
+    static IsCommonGamePlayMarkComplete(r) {
+        r = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(r);
+        if (r) {
+            var e = ModelManager_1.ModelManager.LevelPlayReportModel;
+            if (e.IsCommonLevelPlayComplete(r.RelativeDungeonId, r.RelativeId)) return !0;
+            if (29 === r.ObjectType)
+                for (const a of r.AssociatedGameplayMarks) {
+                    var o = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(a);
+                    if (void 0 !== o && e.IsCommonLevelPlayComplete(o.RelativeDungeonId, o.RelativeId)) return !0
+                }
+        }
+        return !1
+    }
 }(exports.MarkItemDataUtil = MarkItemDataUtil).pNa = new Map([
     [Protocol_1.Aki.Protocol.w5s.ENUMS.Proto_None, 0],
     [Protocol_1.Aki.Protocol.w5s.ENUMS.Proto_Custom, 9],

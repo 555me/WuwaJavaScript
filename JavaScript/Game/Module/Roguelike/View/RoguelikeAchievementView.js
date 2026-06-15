@@ -69,14 +69,14 @@ class RoguelikeAchievementItem extends GridProxyAbstract_1.GridProxyAbstract {
 exports.RoguelikeAchievementItem = RoguelikeAchievementItem;
 class RoguelikeAchievementView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.TabComponent = void 0, this.AchievementGroupDataList = [], this.AchievementScrollView = void 0, this.Tcp = 0, this.OnAchievementDataWithIdNotify = e => {
+        super(...arguments), this.TabComponent = void 0, this.AchievementGroupDataList = [], this.AchievementScrollView = void 0, this.Adp = 0, this.OnAchievementDataWithIdNotify = e => {
             this.pqe(this.TabComponent.GetSelectedIndex())
         }, this.kho = () => {
             var e = new RoguelikeAchievementItem;
             return e.OnBtnRewardClick = this.FKa, e
         }, this.FKa = () => {
             var e = [];
-            for (const t of ModelManager_1.ModelManager.AchievementModel.GetGroupAchievements(this.Tcp)) 1 === t.GetFinishState() && 0 < t.GetRewards().length && e.push(t.GetId());
+            for (const t of ModelManager_1.ModelManager.AchievementModel.GetGroupAchievements(this.Adp)) 1 === t.GetFinishState() && 0 < t.GetRewards().length && e.push(t.GetId());
             e.length <= 0 || AchievementController_1.AchievementController.RequestGetMultiAchievementReward(e, [])
         }, this.CloseClick = () => {
             UiManager_1.UiManager.CloseView(this.Info.Name)
@@ -87,7 +87,7 @@ class RoguelikeAchievementView extends UiViewBase_1.UiViewBase {
             this.RefreshAchievementList(e)
         }, this.yqe = e => {
             e = this.AchievementGroupDataList[e];
-            return this.Ia0(e)
+            return this.$30(e)
         }
     }
     OnRegisterComponent() {
@@ -123,14 +123,14 @@ class RoguelikeAchievementView extends UiViewBase_1.UiViewBase {
     }
     zKd(e) {
         var t = new CommonTabItemBase_1.CommonTabItemData;
-        return t.RedDotName = "RoguelikeAchievementGroup", t.RedDotUid = e.GetId(), t.Data = this.Ia0(e), t
+        return t.RedDotName = "RoguelikeAchievementGroup", t.RedDotUid = e.GetId(), t.Data = this.$30(e), t
     }
-    Ia0(e) {
-        return new CommonTabData_1.CommonTabData(e.GetTexture(), new CommonTabTitleData_1.CommonTabTitleData(e.GetTitleId()))
+    $30(e) {
+        return new CommonTabData_1.CommonTabData(e.GetTexture(), new CommonTabTitleData_1.CommonTabTitleData(e.GetTitle()))
     }
     RefreshAchievementList(e) {
-        this.Tcp = e.GetId();
-        e = ModelManager_1.ModelManager.AchievementModel.GetGroupAchievements(this.Tcp);
+        this.Adp = e.GetId();
+        e = ModelManager_1.ModelManager.AchievementModel.GetGroupAchievements(this.Adp);
         e.sort((e, t) => t.GetFinishSort() - e.GetFinishSort()), this.AchievementScrollView.RefreshByData(e, () => {
             var e = this.AchievementScrollView.GetScrollItemByIndex(0);
             e && this.AchievementScrollView.LateScrollTo(e.GetRootItem())

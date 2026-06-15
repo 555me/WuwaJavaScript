@@ -32,7 +32,7 @@ let TriggerComponent = TriggerComponent_1 = class TriggerComponent extends Entit
     OnInitData(e) {
         var e = e.GetParam(TriggerComponent_1)[0],
             e = e || void 0,
-            t = this.Entity.GetComponent(134);
+            t = this.Entity.GetComponent(135);
         return t && !t.LogicRange && t.SetLogicRange(300), this.Lo = e, this.EIe = this.Entity.GetComponent(0), this.HYo = this.EIe.GetPbDataId(), !0
     }
     OnStart() {

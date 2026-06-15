@@ -124,6 +124,10 @@ exports.childQuestNodeType = {
     [IQuest_1.EChildQuest.FinishFlipper]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode),
     [IQuest_1.EChildQuest.FinishKurotato]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode),
     [IQuest_1.EChildQuest.FinishTetris]: new NodeTypeData(SlidingBlocksNode_1.SlidingBlocksNode),
-    [IQuest_1.EChildQuest.FinishArcadeGameplay]: new NodeTypeData(FinishArcadeGameplayNode_1.FinishArcadeGameplayNode)
+    [IQuest_1.EChildQuest.FinishArcadeGameplay]: new NodeTypeData(FinishArcadeGameplayNode_1.FinishArcadeGameplayNode),
+    [IQuest_1.EChildQuest.NewHandInItems]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode),
+    [IQuest_1.EChildQuest.ListenToEvent]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode),
+    [IQuest_1.EChildQuest.FinishKuroSimpleCombatKillMonster]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode),
+    [IQuest_1.EChildQuest.CrossSceneSyncKillMonster]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode)
 }, exports.newNodeObj = newNodeObj;
 //# sourceMappingURL=NodeTypeDefine.js.map

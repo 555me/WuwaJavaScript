@@ -14,7 +14,7 @@ class SpringManorMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy {
         await Promise.all([this.Apg(), this.Dpg(), this.Upg()])
     }
     async Apg() {
-        this.MainHudPanel = await this.CreateChildPanel("UiView_Spring26Hud", this.View.GetContentPanel(), SpringManorMainHudPanel_1.SpringManorMainHudPanel, !0, !0, 45)
+        this.MainHudPanel = await this.CreateChildPanel("UiView_Spring26Hud", this.View.GetContentPanel(), SpringManorMainHudPanel_1.SpringManorMainHudPanel, !0, !0, 46)
     }
     async Dpg() {
         !Info_1.Info.IsInTouch() || this.MobileSkillPanel || await this.nXc()

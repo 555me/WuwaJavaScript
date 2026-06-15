@@ -24,7 +24,7 @@ const Json_1 = require("../../../Core/Common/Json"),
     MapLogger_1 = require("./Misc/MapLogger");
 class MapModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.MDi = 0, this.EDi = void 0, this.SDi = void 0, this.yDi = void 0, this.IDi = void 0, this.TDi = void 0, this.LDi = void 0, this.Nhl = void 0, this.DDi = void 0, this.Kpc = void 0, this.UDi = void 0, this.UvC = new Set, this.ADi = void 0, this.SSl = void 0, this.PDi = void 0, this.K4u = [], this.UnlockMapBlockIds = [], this.LastSafeLocation = Vector_1.Vector.Create(), this.CacheEnrichmentAreaWorldMapCircle = void 0, this.CacheEnrichmentAreaEntityId = 0, this.HonamiScanMarkInfo = new Map, this.Wcl = void 0, this.Qcl = void 0, this.MapLifeEventListenerTriggerMap = void 0, this.Qcc = [], this.Tj1 = new Set, this.of1 = new Map, this.rQd = void 0, this.LastHighLevelAreaInner = void 0, this.hAg = void 0, this.yW1 = new Map, this.SW1 = new TrimLru_1.TrimLru(3)
+        super(...arguments), this.MDi = 0, this.EDi = void 0, this.SDi = void 0, this.yDi = void 0, this.IDi = void 0, this.TDi = void 0, this.LDi = void 0, this.Nhl = void 0, this.DDi = void 0, this.Kpc = void 0, this.UDi = void 0, this.UvC = new Set, this.ADi = void 0, this.SSl = void 0, this.PDi = void 0, this.K4u = [], this.UnlockMapBlockIds = [], this.LastSafeLocation = Vector_1.Vector.Create(), this.CacheEnrichmentAreaWorldMapCircle = void 0, this.CacheEnrichmentAreaEntityId = 0, this.HonamiScanMarkInfo = new Map, this.Wcl = void 0, this.Qcl = void 0, this.MapLifeEventListenerTriggerMap = void 0, this.Qcc = [], this.Tj1 = new Set, this.of1 = new Map, this.rQd = void 0, this.LastHighLevelAreaInner = void 0, this.hAg = void 0, this.uI0 = void 0, this.Q80 = void 0, this.yW1 = new Map, this.SW1 = new TrimLru_1.TrimLru(3)
     }
     get LastHighLevelArea() {
         return this.LastHighLevelAreaInner
@@ -33,13 +33,13 @@ class MapModel extends ModelBase_1.ModelBase {
         this.LastHighLevelAreaInner = e
     }
     OnInit() {
-        return this.EDi = new Map, this.LDi = new Map, this.Nhl = new Map, this.DDi = new Map, this.ADi = new Map, this.SSl = new Set, this.UDi = new Map, this.TDi = new Map, this.SDi = new Map, this.yDi = new Map, this.IDi = new Map, this.PDi = new Map, this.MapLifeEventListenerTriggerMap = new Map, this.Wcl = new Map, this.Qcl = new Map, this.UnlockMapBlockIds = [], this.of1 = new Map, this.rQd = new Map, this.hAg = new Map, this.hAg.set(1, new Set), this.hAg.set(2, new Set), this.InitTeleportMarkQueryCache(), !0
+        return this.EDi = new Map, this.LDi = new Map, this.Nhl = new Map, this.DDi = new Map, this.ADi = new Map, this.SSl = new Set, this.UDi = new Map, this.TDi = new Map, this.SDi = new Map, this.yDi = new Map, this.IDi = new Map, this.PDi = new Map, this.MapLifeEventListenerTriggerMap = new Map, this.Wcl = new Map, this.Qcl = new Map, this.UnlockMapBlockIds = [], this.of1 = new Map, this.rQd = new Map, this.hAg = new Map, this.uI0 = new Map, this.Q80 = new Map, this.InitTeleportMarkQueryCache(), !0
     }
     OnChangeMode() {
         return ModelManager_1.ModelManager.TrackModel.ClearTrackData(), ModelManager_1.ModelManager.MapModel.SetCurTrackMark(void 0), !0
     }
     OnClear() {
-        return this.EDi.clear(), this.LDi.clear(), this.Nhl.clear(), this.DDi.clear(), this.ADi.clear(), this.SSl.clear(), this.SDi.clear(), this.yDi.clear(), this.IDi.clear(), this.PDi.clear(), this.Wcl.clear(), this.Qcl.clear(), this.of1.clear(), this.rQd.clear(), this.hAg.clear(), this.EDi = void 0, this.LDi = void 0, this.Nhl = void 0, this.DDi = void 0, this.ADi = void 0, this.SSl = void 0, this.Kpc = void 0, this.CacheEnrichmentAreaWorldMapCircle = void 0, this.CacheEnrichmentAreaEntityId = 0, !(this.hAg = void 0)
+        return this.EDi.clear(), this.LDi.clear(), this.Nhl.clear(), this.DDi.clear(), this.ADi.clear(), this.SSl.clear(), this.SDi.clear(), this.yDi.clear(), this.IDi.clear(), this.PDi.clear(), this.Wcl.clear(), this.Qcl.clear(), this.of1.clear(), this.rQd.clear(), this.EDi = void 0, this.LDi = void 0, this.Nhl = void 0, this.DDi = void 0, this.ADi = void 0, this.SSl = void 0, this.Kpc = void 0, this.CacheEnrichmentAreaWorldMapCircle = void 0, this.CacheEnrichmentAreaEntityId = 0, this.hAg = void 0, this.uI0 = void 0, !(this.Q80 = void 0)
     }
     GetUnlockedTeleportMap() {
         return this.LDi
@@ -319,7 +319,7 @@ class MapModel extends ModelBase_1.ModelBase {
     }
     IsInstanceTeleportUnlock(e) {
         var t = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e);
-        return !(!t || 0 === t.InstanceDungeonId || !ConfigManager_1.ConfigManager.MapConfig.GetIsInstanceTeleporterExist(e) || void 0 === (t = ConfigManager_1.ConfigManager.MapConfig.GetInstEntityTeleportConfigById(e)) || !(e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.EntityConfigId)) || -3775711 !== e.Entity?.GetComponent(146)?.StateTagId)
+        return !(!t || 0 === t.InstanceDungeonId || !ConfigManager_1.ConfigManager.MapConfig.GetIsInstanceTeleporterExist(e) || void 0 === (t = ConfigManager_1.ConfigManager.MapConfig.GetInstEntityTeleportConfigById(e)) || !(e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.EntityConfigId)) || -3775711 !== e.Entity?.GetComponent(147)?.StateTagId)
     }
     GetAllUnlockedFogs() {
         return this.Nhl
@@ -353,10 +353,10 @@ class MapModel extends ModelBase_1.ModelBase {
         return void 0 !== e && (1 === e.FogShow || this.CheckFogUnlocked(e?.FogHide, e.RelativeDungeonId))
     }
     SetUnlockMultiMapIds(e) {
-        this.K4u = e
+        this.K4u = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MultiMapUnlockChanged)
     }
     AddUnlockMultiMapIds(e) {
-        this.K4u = Array.from(new Set([...this.K4u, ...e]))
+        this.K4u = Array.from(new Set([...this.K4u, ...e])), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MultiMapUnlockChanged)
     }
     SetUnlockMapBlockIds(e) {
         this.UnlockMapBlockIds = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MiniMapForceUpdate)
@@ -670,6 +670,8 @@ class MapModel extends ModelBase_1.ModelBase {
             MapId: i.MapId,
             InstanceDungeonId: i.RelativeDungeonId,
             Gravity: i.GravityFlip,
+            MultiMapId: i.MultiMapFloorId,
+            ConnectMultiMapIds: i.ConnetMultiMapFloorId,
             WorldPosition: t
         }, t = MapUtil_1.MapUtil.ConvertWorldPositionToIndex(t), (r = this.yW1.get(t)) ? r.add(e) : (r = (new Set).add(e), this.yW1.set(t, r)))
     }
@@ -711,11 +713,24 @@ class MapModel extends ModelBase_1.ModelBase {
                 r = [];
                 n = CommonParamById_1.configCommonParamById.GetIntConfig("QuickTransferRange") * MapDefine_1.UNIT, s = MapUtil_1.MapUtil.GetQueryNearestIndexSet(M, n);
                 const h = n * n;
-                for (const d of s) this.yW1.get(d)?.forEach(e => {
+                for (const l of s) this.yW1.get(l)?.forEach(e => {
                     var t = Vector_1.Vector.DistSquared(e.WorldPosition, M);
                     t <= h && r.push([e, t])
                 });
-                this.SW1.Put(e, r), r.sort((e, t) => e[1] - t[1])
+                this.SW1.Put(e, r);
+                n = ConfigManager_1.ConfigManager.MapConfig.GetConfigMarkMap().get(e);
+                const d = n ? MapModel.M70(n.MultiMapFloorId, n.ConnetMultiMapFloorId) : 0,
+                    f = 0 !== d;
+                s = CommonParamById_1.configCommonParamById.GetIntConfig("SameLayerQuickTransferRange") * MapDefine_1.UNIT;
+                const g = s * s;
+                r.sort((e, t) => {
+                    if (f) {
+                        var r = e[1] <= g && MapModel.M70(e[0].MultiMapId, e[0].ConnectMultiMapIds) === d ? 0 : 1,
+                            i = t[1] <= g && MapModel.M70(t[0].MultiMapId, t[0].ConnectMultiMapIds) === d ? 0 : 1;
+                        if (r != i) return r - i
+                    }
+                    return e[1] - t[1]
+                })
             }
             for ([o] of r)
                 if (a?.(o) ?? !0) return Vector_1.Vector.DistSquared(i, M) <= Vector_1.Vector.DistSquared(o.WorldPosition, M) ? {
@@ -733,6 +748,9 @@ class MapModel extends ModelBase_1.ModelBase {
             TargetMarkType: t,
             FailedReason: 0
         }
+    }
+    static M70(e, t) {
+        return 0 === e && 0 < t.length ? t[0] : e
     }
     GetEntityIdToMarkType(e) {
         return this.rQd?.get(e)
@@ -752,18 +770,48 @@ class MapModel extends ModelBase_1.ModelBase {
     ClearHonamiScanMarkInfo() {
         this.HonamiScanMarkInfo.clear()
     }
-    UpdateExtraUiMarkTypeVisible(e, t, r) {
-        r ? this.hAg?.get(e)?.add(t) : this.hAg?.get(e)?.delete(t)
+    InitExtraUiMarkType(e) {
+        this.hAg?.set(e, new Set)
+    }
+    AddExtraUiMarkType(e, t) {
+        this.hAg?.has(e) || this.InitExtraUiMarkType(e), this.hAg?.get(e)?.add(t)
     }
     HasExtraUiMarkType(e) {
-        e = this.hAg?.get(e);
-        return !!e && 0 < e.size
+        return void 0 !== this.hAg?.get(e)
     }
-    IsExtraUiMarkTypeVisible(e, t) {
+    IsExtraUiMarkType(e, t) {
         return this.hAg?.get(e)?.has(t) ?? !1
     }
     ClearExtraUiMarkType(e) {
-        this.hAg?.get(e)?.clear()
+        this.hAg?.delete(e)
+    }
+    InitExtraUiMarkId(e) {
+        this.uI0?.set(e, new Set)
+    }
+    AddExtraUiMarkId(e, t) {
+        this.uI0?.has(e) || this.InitExtraUiMarkId(e), this.uI0?.get(e)?.add(t)
+    }
+    HasExtraUiMarkId(e) {
+        return void 0 !== this.uI0?.get(e)
+    }
+    IsExtraUiMarkId(e, t) {
+        return this.uI0?.get(e)?.has(t) ?? !1
+    }
+    ClearExtraUiMarkId(e) {
+        this.uI0?.delete(e)
+    }
+    SetExtraUiTileRange(e, t) {
+        this.Q80?.set(e, t)
+    }
+    ClearExtraUiTileRange(e) {
+        this.Q80?.delete(e)
+    }
+    HasExtraUiTileRange(e) {
+        return this.Q80?.has(e) ?? !1
+    }
+    IsInExtraUiTileRange(e, t) {
+        var r, e = this.Q80?.get(e);
+        return !e || (r = Math.ceil(t.X / MapDefine_1.DETAIL_TILE_REALSIZE), t = Math.ceil(t.Y / MapDefine_1.DETAIL_TILE_REALSIZE), r >= e.MinX && r <= e.MaxX && t >= e.MinY && t <= e.MaxY)
     }
 }
 exports.MapModel = MapModel;

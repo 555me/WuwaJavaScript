@@ -46,7 +46,7 @@ class PhantomArenaBattleController extends UiControllerBase_1.UiControllerBase {
     static s2u() {
         var e = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity;
         if (e) {
-            for (const t of [39, 84, 20, 203, 190, 88, 36, 72, 64, 235, 127]) e.GetComponent(t)?.Disable(PhantomArenaDefine_2.ENTITY_COMPONENT_DISABLE_KEY);
+            for (const t of [39, 84, 20, 204, 191, 88, 36, 72, 64, 236, 128]) e.GetComponent(t)?.Disable(PhantomArenaDefine_2.ENTITY_COMPONENT_DISABLE_KEY);
             var o = Global_1.Global.BaseCharacter.CharacterActorComponent.Actor;
             o.CapsuleComponent.SetCollisionResponseToAllChannels(0), o.Mesh.SetCollisionResponseToAllChannels(0), o.CapsuleComponent.SetCollisionResponseToChannel(0, 2), o.Mesh.SetCollisionResponseToChannel(0, 2)
         }

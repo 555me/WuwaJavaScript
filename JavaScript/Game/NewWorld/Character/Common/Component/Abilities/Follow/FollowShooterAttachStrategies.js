@@ -46,10 +46,10 @@ class DirectAttachStrategy {
 }
 class SocketTrackingStrategy {
     constructor() {
-        this.Fi0 = new Map
+        this.nT0 = new Map
     }
     OnAttach(t, e, o) {
-        this.Fi0.set(t, {
+        this.nT0.set(t, {
             TargetComponent: new WeakRef(o),
             SocketName: e.Socket
         });
@@ -57,30 +57,30 @@ class SocketTrackingStrategy {
         t.D_K2_SetWorldTransform(o, !1, void 0, !0)
     }
     OnDetach(t, e) {
-        this.Fi0.delete(t)
+        this.nT0.delete(t)
     }
     ClearForSceneComponent(t) {
-        this.Fi0.delete(t)
+        this.nT0.delete(t)
     }
     UpdateTransform(t, e) {
-        var o = this.Ni0(t);
+        var o = this.sT0(t);
         if (o) {
             var r, a = o.TargetComponent.deref();
-            if (a?.IsValid()) return a = a.D_K2_GetComponentLocation(), a = e.AimTarget.ComputeTargetWorldRotator(a, e.RotateOffset), r = this.Vi0(t, o) ?? t.K2_GetComponentRotation(), e = (r = UE.KismetMathLibrary.RInterpTo(r, a, e.DeltaTimeMs / CommonDefine_1.MILLIONSECOND_PER_SECOND, e.RotationInterpSpeed)).Quaternion().AngularDistance(a.Quaternion()) * MathCommon_1.MathCommon.RadToDeg, (a = this.Hi0(o, r)) && t.D_K2_SetWorldTransform(a, !1, void 0, !0), e
+            if (a?.IsValid()) return a = a.D_K2_GetComponentLocation(), a = e.AimTarget.ComputeTargetWorldRotator(a, e.RotateOffset), r = this.aT0(t, o) ?? t.K2_GetComponentRotation(), e = (r = UE.KismetMathLibrary.RInterpTo(r, a, e.DeltaTimeMs / CommonDefine_1.MILLIONSECOND_PER_SECOND, e.RotationInterpSpeed)).Quaternion().AngularDistance(a.Quaternion()) * MathCommon_1.MathCommon.RadToDeg, (a = this.hT0(o, r)) && t.D_K2_SetWorldTransform(a, !1, void 0, !0), e
         }
     }
-    Ni0(t) {
-        var e = this.Fi0.get(t);
+    sT0(t) {
+        var e = this.nT0.get(t);
         if (e) {
             if (e.TargetComponent.deref()?.IsValid()) return e;
-            this.Fi0.delete(t)
+            this.nT0.delete(t)
         }
     }
-    Hi0(t, e) {
+    hT0(t, e) {
         var o = t.TargetComponent.deref();
         if (o?.IsValid()) return t = o.D_GetSocketTransform(t.SocketName, 2), o = o.D_K2_GetComponentToWorld(), e = UE.KismetMathLibrary.MakeTransformDouble(o.GetLocation(), e, o.GetScale3D().op_ToVector()), UE.KismetMathLibrary.D_ComposeTransforms(t, e)
     }
-    Vi0(t, e) {
+    aT0(t, e) {
         var o = e.TargetComponent.deref();
         if (o?.IsValid()) return o = o.D_GetSocketTransform(e.SocketName, 2), e = t.K2_GetComponentRotation(), t = o.GetRotation().Inverse(), e.Quaternion().op_Multiply(t).Rotator()
     }

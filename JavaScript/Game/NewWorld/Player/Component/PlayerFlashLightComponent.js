@@ -51,7 +51,7 @@ let PlayerFlashLightComponent = class PlayerFlashLightComponent extends EntityCo
         }
     }
     OnStart() {
-        return this.TagComp = this.Entity.CheckGetComponent(215), this.sxr = this.Disable("OnStart"), this.tWC = this.TagComp.ListenForTagAddOrRemove(-1745505476, (t, i) => {
+        return this.TagComp = this.Entity.CheckGetComponent(216), this.sxr = this.Disable("OnStart"), this.tWC = this.TagComp.ListenForTagAddOrRemove(-1745505476, (t, i) => {
             this.EnableFlashLight(i)
         }), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld, this.OnClearWorld), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.OnWorldDone), !0
     }
@@ -96,5 +96,5 @@ let PlayerFlashLightComponent = class PlayerFlashLightComponent extends EntityCo
         }
     }
 };
-PlayerFlashLightComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(363)], PlayerFlashLightComponent), exports.PlayerFlashLightComponent = PlayerFlashLightComponent;
+PlayerFlashLightComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(367)], PlayerFlashLightComponent), exports.PlayerFlashLightComponent = PlayerFlashLightComponent;
 //# sourceMappingURL=PlayerFlashLightComponent.js.map

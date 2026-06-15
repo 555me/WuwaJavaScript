@@ -46,8 +46,8 @@ class MotorcycleControlHudPanel extends BattleVisibleChildView_1.BattleVisibleCh
             this.SetVisible(1, t)
         }, this.J6f = t => {
             0 === this.X6f && 0 !== t ? (this.SPe?.IsPlayingSequence("BoostOut") && this.SPe?.StopSequenceByKey("BoostOut"), this.SPe?.PlayLevelSequenceByName("BoostIn")) : 0 !== this.X6f && 0 === t && (this.SPe?.IsPlayingSequence("BoostIn") && this.SPe?.StopSequenceByKey("BoostIn"), this.SPe?.PlayLevelSequenceByName("BoostOut")), this.Z6f(t)
-        }, this.e2p = !1, this.t2p = (t, i) => {
-            5 === t && (this.e2p = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData()?.SpecialStateMap.get(t) ?? !1)
+        }, this.aNp = !1, this.hNp = (t, i) => {
+            5 === t && (this.aNp = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData()?.SpecialStateMap.get(t) ?? !1)
         }, this.MbC = void 0, this.EbC = !1, this.EZf = t => {
             this.SZf && UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.World, this.SZf, FNameUtil_1.FNameUtil.GetDynamicFName("MainColor"), t), this.i3f?.SetMainColor(t), this.r3f?.SetMainColor(t)
         }, this.IZf = t => {
@@ -62,6 +62,8 @@ class MotorcycleControlHudPanel extends BattleVisibleChildView_1.BattleVisibleCh
             this.i3f?.SetNumTextStrokeColor(t)
         }, this.p5g = t => {
             this.i3f?.SetNumTextGlowColor(t)
+        }, this.arv = t => {
+            this.SZf && UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.World, this.SZf, FNameUtil_1.FNameUtil.GetDynamicFName("DecoColor"), t)
         }
     }
     async Init(t, i) {
@@ -103,10 +105,10 @@ class MotorcycleControlHudPanel extends BattleVisibleChildView_1.BattleVisibleCh
         this.MZf.length = 0
     }
     Ore() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleHudVisibleChanged, this.K6f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleHudColorStateChanged, this.J6f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiRoleSpecialStateChanged, this.t2p)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleHudVisibleChanged, this.K6f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleHudColorStateChanged, this.J6f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiRoleSpecialStateChanged, this.hNp)
     }
     kre() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleHudVisibleChanged, this.K6f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleHudColorStateChanged, this.J6f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiRoleSpecialStateChanged, this.t2p)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleHudVisibleChanged, this.K6f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiMotorcycleHudColorStateChanged, this.J6f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiRoleSpecialStateChanged, this.hNp)
     }
     Rtf(t) {
         if (this.stf = TICK_INTERVAL, this.rtf === ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.MotorcycleEntityHandle && this.rtf?.Valid || this.wtf(), this.Ggm) {
@@ -122,7 +124,7 @@ class MotorcycleControlHudPanel extends BattleVisibleChildView_1.BattleVisibleCh
     }
     wtf() {
         var t = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData;
-        this.rtf = t.MotorcycleEntityHandle, this.rtf?.Valid ? (this.Ggm = this.rtf.Entity.GetComponent(250), this.IbC(), t = this.rtf.Entity.GetComponent(220), this.MbC = t.ListenForTagAddOrRemove(-1809415382, (t, i) => {
+        this.rtf = t.MotorcycleEntityHandle, this.rtf?.Valid ? (this.Ggm = this.rtf.Entity.GetComponent(251), this.IbC(), t = this.rtf.Entity.GetComponent(221), this.MbC = t.ListenForTagAddOrRemove(-1809415382, (t, i) => {
             this.EbC = i, this.r3f?.SetSoarMode(i)
         }), this.EbC = t.HasTag(-1809415382), this.r3f.SetSoarMode(this.EbC)) : (this.Ggm = void 0, this.IbC())
     }
@@ -138,7 +140,7 @@ class MotorcycleControlHudPanel extends BattleVisibleChildView_1.BattleVisibleCh
     }
     e7f(t, i = !1) {
         var e = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-        e && (e = ControllerHolder_1.ControllerHolder.CameraController.CameraRotator.Yaw * MathCommon_1.MathCommon.DegToRad - e.ActorForwardProxy.HeadingAngle(), Math.abs(e) < this.O9f ? this.j9f(0, i) : this.j9f(1, i), i || this.V9f.Update(t)) && this.GetRootItem().SetAlpha(this.V9f.GetCurPercent())
+        e && (e = ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraRotator.Yaw * MathCommon_1.MathCommon.DegToRad - e.ActorForwardProxy.HeadingAngle(), Math.abs(e) < this.O9f ? this.j9f(0, i) : this.j9f(1, i), i || this.V9f.Update(t)) && this.GetRootItem().SetAlpha(this.V9f.GetCurPercent())
     }
     j9f(t, i = !1) {
         t === this.q9f && !i || (t = 0 === (this.q9f = t) ? 1 : this.F9f, i ? this.V9f.Init(t, this.G9f) : this.V9f.SetTargetPercent(t))
@@ -163,8 +165,8 @@ class MotorcycleControlHudPanel extends BattleVisibleChildView_1.BattleVisibleCh
         }), i.Promise
     }
     LZf() {
-        var i = ["MotorHudMainColor", "MotorHudColorA", "MotorHudColorB", "MotorHudPointerColor", "MotorHudTextColor", "MotorHudTextStrokeColor", "MotorHudTextGlowColor"],
-            e = [this.EZf, this.IZf, this.TZf, this.bZf, this.g5g, this.C5g, this.p5g];
+        var i = ["MotorHudMainColor", "MotorHudColorA", "MotorHudColorB", "MotorHudPointerColor", "MotorHudTextColor", "MotorHudTextStrokeColor", "MotorHudTextGlowColor", "MotorHudDecoColor"],
+            e = [this.EZf, this.IZf, this.TZf, this.bZf, this.g5g, this.C5g, this.p5g, this.arv];
         for (let t = 0; t < i.length; t++) {
             var s = new SpeedColorObj,
                 o = (s.UpdateFunc = e[t], CommonParamById_1.configCommonParamById.GetStringArrayConfig(i[t]));
@@ -174,7 +176,7 @@ class MotorcycleControlHudPanel extends BattleVisibleChildView_1.BattleVisibleCh
         }
     }
     fSg(t) {
-        var i = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsInFirstPersonMode() && !this.e2p;
+        var i = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsInFirstPersonMode() && !this.aNp;
         this.oHf !== i && ((this.oHf = i) ? this.SPe?.PlaySequencePurely("FPVIn") : this.SPe?.PlaySequencePurely("FPVOut")), i ? 0 === (i = ModelManager_1.ModelManager.InputModel.GetAxisValues().get(InputEnums_1.EInputAxis.MoveRight) ?? 0) ? (this.lSg = 0, this.Pnr = this.dSg) : (this.lSg = 0 < i ? -this.uSg : this.uSg, this.Pnr = this.cSg) : (this.lSg = 0, this.Pnr = this.mSg), this._Sg !== this.lSg && (this._Sg < this.lSg ? (this._Sg += this.Pnr * t, this._Sg = Math.min(this._Sg, this.lSg)) : (this._Sg -= this.Pnr * t, this._Sg = Math.max(this._Sg, this.lSg)), this.Gue.Yaw = this._Sg, this.hSg?.SetUIRelativeRotation(this.Gue))
     }
 }

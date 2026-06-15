@@ -55,7 +55,7 @@ class FormationRoleView extends UiPanelBase_1.UiPanelBase {
             i.has(t) && -1 !== i.get(t).findIndex(i => i === e) && this.DSc()
         }, this.rAt = (i, t) => {
             this.vlm && i && !Info_1.Info.IsInGamepad() && this.MouseCancelDrag()
-        }, this.XSp = i => {
+        }, this.GEp = i => {
             i === this.Mne && this.C9f(this.Mne ?? 0, this.q5t ?? ModelManager_1.ModelManager.PlayerInfoModel.GetId())
         }, this.tBC = i => {
             var t = ModelManager_1.ModelManager.InstanceDungeonModel;
@@ -123,10 +123,10 @@ class FormationRoleView extends UiPanelBase_1.UiPanelBase {
         this.b5t = i
     }
     OnBeforeShow() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TowerDefensePhantomChanged, this.kzs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshFormationDango, this.Cwc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputAnyKey, this.rAt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.XSp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TowerDefensePhantomChanged, this.kzs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshFormationDango, this.Cwc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputAnyKey, this.rAt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.GEp)
     }
     OnBeforeHide() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TowerDefensePhantomChanged, this.kzs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshFormationDango, this.Cwc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputAnyKey, this.rAt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.XSp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TowerDefensePhantomChanged, this.kzs), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshFormationDango, this.Cwc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputAnyKey, this.rAt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged, this.GEp)
     }
     async OnBeforeStartAsync() {
         var i = [];

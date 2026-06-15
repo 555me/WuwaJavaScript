@@ -15,11 +15,11 @@ const puerts_1 = require("puerts"),
     StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
     PublicUtil_1 = require("../../../Common/PublicUtil"),
     Global_1 = require("../../../Global"),
-    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase"),
     UiLayer_1 = require("../../../Ui/UiLayer"),
     LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer"),
+    PlotController_1 = require("../PlotController"),
     VELOCITY_FOLLOW = .01,
     ARM_LENGTH_MIN = 100,
     ARM_LENGTH_MAX = 350,
@@ -95,7 +95,7 @@ class PlotPortraitItem extends UiPanelBase_1.UiPanelBase {
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnBeforeShow() {
-        switch (this.Qzi(), this.sKe = ControllerHolder_1.ControllerHolder.PlotController.AddTick(this.OnTick), this.Pzi.Type) {
+        switch (this.Qzi(), this.sKe = PlotController_1.PlotController.AddTick(this.OnTick), this.Pzi.Type) {
             case 0:
                 this.Xzi();
                 break;
@@ -124,7 +124,7 @@ class PlotPortraitItem extends UiPanelBase_1.UiPanelBase {
         await this.SPe.PlaySequenceAsync("Close", t), this.Gzi = !1
     }
     OnAfterHide() {
-        ControllerHolder_1.ControllerHolder.PlotController.RemoveTick(this.sKe)
+        PlotController_1.PlotController.RemoveTick(this.sKe)
     }
     OnBeforeDestroy() {
         this.SPe.Clear(), this.SPe = void 0, this.wk = void 0, this.he = void 0, this.Ozi = void 0, this.zZt = 0, this.sKe = 0
@@ -157,7 +157,7 @@ class PlotPortraitItem extends UiPanelBase_1.UiPanelBase {
             i = (0, puerts_1.$ref)(void 0),
             i = (UE.GameplayStatics.D_ProjectWorldToScreen(Global_1.Global.CharacterController, t, i, !0), (0, puerts_1.$unref)(i)),
             e = UiLayer_1.UiLayer.UiRootItem.GetCanvasScaler(),
-            e = (this.xzi = e.ConvertPositionFromViewportToLGUICanvas(i), this.xzi.Y = UiLayer_1.UiLayer.UiRootItem.Height / 2, ModelManager_1.ModelManager.CameraModel.CameraLocation);
+            e = (this.xzi = e.ConvertPositionFromViewportToLGUICanvas(i), this.xzi.Y = UiLayer_1.UiLayer.UiRootItem.Height / 2, ModelManager_1.ModelManager.CameraModel.MainModel.CameraLocation);
         e && (i = Math.pow(e.X - t.X, 2) + Math.pow(e.Y - t.Y, 2) + Math.pow(e.Z - t.Z, 2), (i = Math.sqrt(i)) < ARM_LENGTH_MIN ? this.xzi.X -= (ARM_LENGTH_MIN - i) * HORI_DEC_RATIO : i > ARM_LENGTH_MAX && (this.xzi.X += (i - ARM_LENGTH_MAX) * HORI_INC_RATIO, e = MathUtils_1.MathUtils.Clamp(1 - (i - ARM_LENGTH_MAX) * SCALE_RATIO, .5, 1), this.wzi ? this.wzi.Set(e, e, e) : this.wzi = new UE.Vector(e)))
     }
     jzi(t) {

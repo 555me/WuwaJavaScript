@@ -6,7 +6,7 @@ const Protocol_1 = require("../../../../../../../Core/Define/Net/Protocol");
 exports.initExecutionIds = new Set([24, 52]), exports.periodExecutionIds = new Set([28, 29, 102, 34, 26, 58, 4, 5, 30, 13, 101, 65, 67, 1102, 69, 104, 90, 106, 123]);
 class EffectLimits {
     constructor() {
-        this.ExtraEffectCd = -0, this.ExtraEffectRemoveStackNum = 0, this.ExtraEffectProbability = -0
+        this.ExtraEffectCd = -0, this.ExtraEffectCdForTarget = -0, this.ExtraEffectRemoveStackNum = 0, this.ExtraEffectProbability = -0
     }
 }
 exports.EffectLimits = EffectLimits;
@@ -27,7 +27,7 @@ class RequirementPayload {
 exports.RequirementPayload = RequirementPayload;
 class ExtraEffectParameters {
     constructor() {
-        this.ExtraEffectId = 2, this.ExtraEffectParameters = void 0, this.ExtraEffectGrowParameters1 = void 0, this.ExtraEffectGrowParameters2 = void 0, this.ExtraEffectRequirement = void 0, this.ExtraEffectRequirementPara = void 0, this.ExtraEffectRequirementSetting = 0, this.ExtraEffectCd = void 0, this.ExtraEffectRemoveStackNum = 0, this.ExtraEffectProbability = void 0, this.ExecutionEffect = void 0
+        this.ExtraEffectId = 2, this.ExtraEffectParameters = void 0, this.ExtraEffectGrowParameters1 = void 0, this.ExtraEffectGrowParameters2 = void 0, this.ExtraEffectRequirement = void 0, this.ExtraEffectRequirementPara = void 0, this.ExtraEffectRequirementSetting = 0, this.ExtraEffectCd = void 0, this.ExtraEffectCdForTarget = void 0, this.ExtraEffectRemoveStackNum = 0, this.ExtraEffectProbability = void 0, this.ExecutionEffect = void 0
     }
 }
 exports.ExtraEffectParameters = ExtraEffectParameters;

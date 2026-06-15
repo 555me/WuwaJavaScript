@@ -40,12 +40,12 @@ class EndShowProcess extends PendingProcess {
 }
 class GuideLineAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
     constructor(t) {
-        super(), this.CVs = 0, this._ro = void 0, this.uro = void 0, this.UYt = [], this.QZe = void 0, this.cro = 0, this.mro = UE.NewArray(UE.VectorDouble), this.dro = Vector_1.Vector.Create(), this.Cro = Vector_1.Vector.Create(QUERY_VALUE, QUERY_VALUE, QUERY_VALUE), this.gro = 0, this.fro = 0, this.pro = -0, this.vro = 0, this.Mro = -0, this.Ero = !1, this.Sro = !1, this.ero = (t, e) => {
+        super(), this.tnv = [], this.inv = 0, this._ro = void 0, this.uro = void 0, this.UYt = [], this.QZe = void 0, this.cro = 0, this.mro = UE.NewArray(UE.VectorDouble), this.dro = Vector_1.Vector.Create(), this.Cro = Vector_1.Vector.Create(QUERY_VALUE, QUERY_VALUE, QUERY_VALUE), this.gro = 0, this.fro = 0, this.pro = -0, this.vro = 0, this.Mro = -0, this.Ero = !1, this.Sro = !1, this.ero = (t, e) => {
             210004 === e && ModelManager_1.ModelManager.GeneralLogicTreeModel.UpdateGuideLineStartShowTime()
         }, this.$Ct = t => {
-            t === this.CVs && (ModelManager_1.ModelManager.GeneralLogicTreeModel.UpdateGuideLineStartShowTime(), this.CheckCanShowGuideLine()) && this.yro()
+            this.tnv.includes(t) && (this.inv = t, ModelManager_1.ModelManager.GeneralLogicTreeModel.UpdateGuideLineStartShowTime(), this.CheckCanShowGuideLine()) && this.yro()
         }, this.DQt = (t, e, i) => {
-            6 === t.Type && (this.lzs()?.Id ?? 0) === t.TreeConfigId && i === Protocol_1.Aki.Protocol.BNs._5n && this.$Ct(t.BtType)
+            6 === t.Type && (this.lzs(t.BtType)?.Id ?? 0) === t.TreeConfigId && i === Protocol_1.Aki.Protocol.BNs._5n && this.$Ct(t.BtType)
         }, this.SpawnQuestGuideLine = () => {
             this.Tro(), ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_Fx_WayFinding_C", () => {
                 this._ro = ActorSystem_1.ActorSystem.Get(UE.BP_Fx_WayFinding_C.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble)
@@ -54,7 +54,7 @@ class GuideLineAssistant extends ControllerAssistantBase_1.ControllerAssistantBa
             this.QZe = void 0, (this.UYt.length = 0) < this.vro && this.UYt.push(new EndShowProcess), this.UYt.push(new StartShowProcess), this.Sro = !0
         }, this.Iro = () => {
             this.QZe.Finished = !0, this.UYt.shift(), this.QZe = void 0
-        }, this.CVs = t
+        }, this.tnv = t, this.inv = this.tnv[0] ?? 0
     }
     OnInit() {}
     OnDestroy() {
@@ -161,16 +161,17 @@ class GuideLineAssistant extends ControllerAssistantBase_1.ControllerAssistantBa
     Pro(t) {
         return this.Ero !== t && (this.Ero = t, !0)
     }
-    lzs() {
-        let t = void 0;
-        switch (this.CVs) {
+    lzs(t = this.inv) {
+        let e = void 0;
+        switch (t) {
+            case Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall:
             case Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest:
-                t = ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest();
+                e = ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest();
                 break;
             case Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay:
-                t = ModelManager_1.ModelManager.LevelPlayModel.GetTrackLevelPlayInfo()
+                e = ModelManager_1.ModelManager.LevelPlayModel.GetTrackLevelPlayInfo()
         }
-        return t
+        return e
     }
 }
 exports.GuideLineAssistant = GuideLineAssistant;

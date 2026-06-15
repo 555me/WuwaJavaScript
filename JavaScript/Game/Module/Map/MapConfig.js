@@ -140,11 +140,15 @@ class MapConfig extends ConfigBase_1.ConfigBase {
                 SortIndex: ConfigManager_1.ConfigManager.ExploreProgressConfig.GetStateConfigByStateId(e).SortIndex,
                 AreaNavigateList: []
             }), i.StateMap.get(e).AreaNavigateList.push(r)), i.AreaNavigateList.push(r)
-        }), this.MYa.forEach(e => {
-            e.AreaNavigateList.sort((e, r) => {
-                var i = e.SortIndex ?? 0,
-                    t = r.SortIndex ?? 0;
-                return i !== t ? i - t : e.AreaId - r.AreaId
+        });
+        const r = (e, r) => {
+            var i = e.SortIndex ?? 0,
+                t = r.SortIndex ?? 0;
+            return i !== t ? i - t : e.AreaId - r.AreaId
+        };
+        this.MYa.forEach(e => {
+            e.AreaNavigateList.sort(r), e.StateMap?.forEach(e => {
+                e.AreaNavigateList.sort(r)
             })
         })
     }

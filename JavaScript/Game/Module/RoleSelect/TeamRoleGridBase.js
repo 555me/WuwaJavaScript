@@ -9,37 +9,42 @@ class TeamRoleGridBase extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGr
     constructor() {
         super(...arguments), this.IsHighlightIndex = void 0, this.IsShowGray = void 0
     }
-    OnRefresh(o, e, t) {
-        var r = o.GetLevelData(),
-            i = o.GetDataId(),
-            a = ModelManager_1.ModelManager.RoleSelectModel.GetRoleIndex(i),
-            d = o.IsTrialRole(),
-            s = this.IsHighlightIndex?.(a);
-        let l = !1,
-            n = !1;
+    OnRefresh(t, e, i) {
+        var r = t.GetLevelData(),
+            o = t.GetDataId(),
+            a = ModelManager_1.ModelManager.EditFormationModel,
+            s = ModelManager_1.ModelManager.RoleSelectModel.GetRoleIndex(o);
+        let d = !1;
+        var l = t.IsTrialRole(),
+            a = (l || (d = a.IsRoleDead(o)), this.IsHighlightIndex?.(s));
+        let n = !1,
+            M = !1;
         if (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId) {
-            var M = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId);
-            let e = M.RecommendRole;
-            l = e.includes(o.GetRoleId()), e = M.RecommendRoleBottom, n = e.includes(o.GetRoleId())
+            var m = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId);
+            let e = m.RecommendRole;
+            n = e.includes(t.GetRoleId()), e = m.RecommendRoleBottom, M = e.includes(t.GetRoleId())
         }
-        M = ModelManager_1.ModelManager.RoleModel.GetRoleCurrentBranchIndex(i), d = {
-            Type: 2,
-            ItemConfigId: i,
-            SkinId: o.GetRoleSkinId(),
-            IsTrialRoleVisible: d,
-            BottomTextId: "Text_LevelShow_Text",
-            BottomTextParameter: [r.GetLevel()],
-            Index: 0 < a ? a : void 0,
-            HighlightIndex: s,
-            ElementId: o.GetRoleConfig().ElementId,
-            Data: o,
-            IsRecommendVisible: l,
-            IsRecommendBottomVisible: n,
-            SkillBranchIndex: M < 0 ? void 0 : M
-        }, this.Apply(this.GetRoleParameters(d, o)), this.ExtraRefreshFunc(o), o.IsTrialRole() ? this.SetLevelAndLock() : (r = !o || !ModelManager_1.ModelManager.EditBattleTeamModel.CanAddRoleToEditTeam(i), this.SetLevelAndLock(void 0, r)), a = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(i);
-        this.SetSelected(a, !0)
+        var m = this.IsShowGray?.(t.GetDataId()) ?? !1,
+            h = ModelManager_1.ModelManager.RoleModel.GetRoleCurrentBranchIndex(o),
+            l = {
+                Type: 2,
+                ItemConfigId: o,
+                SkinId: t.GetRoleSkinId(),
+                IsTrialRoleVisible: l,
+                BottomTextId: "Text_LevelShow_Text",
+                BottomTextParameter: [r.GetLevel()],
+                Index: 0 < s ? s : void 0,
+                HighlightIndex: a,
+                ElementId: t.GetRoleConfig().ElementId,
+                Data: t,
+                IsDisable: d,
+                IsRecommendVisible: n,
+                IsRecommendBottomVisible: M,
+                SkillBranchIndex: h < 0 ? void 0 : h
+            };
+        this.Apply(this.GetRoleParameters(l, t)), this.ExtraRefreshFunc(t), t.IsTrialRole() ? this.SetLevelAndLock() : (r = !t || !ModelManager_1.ModelManager.EditBattleTeamModel.CanAddRoleToEditTeam(o), this.SetLevelAndLock(void 0, r)), m ? this.SetIsDisable(!0) : (this.SetIsDisable(!1), s = ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.has(o), this.SetSelected(s, !0))
     }
-    GetRoleParameters(e, o) {
+    GetRoleParameters(e, t) {
         return e
     }
     ExtraRefreshFunc(e) {}

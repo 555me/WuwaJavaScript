@@ -30,7 +30,7 @@ class PlotInteractComponentBase extends HotKeyComponent_1.HotKeyComponent {
         StringUtils_1.StringUtils.IsEmpty(t) || (e = e.GetActiveListenerByTag(t), this.Nxo = e, t = this.Nxo?.IsListenerActive() ?? !1, e = ModelManager_1.ModelManager.PlotModel.CanControlView && this.CheckAxisCanInput() && this.t_h(), this.SetVisibleMode(2, t && e))
     }
     t_h() {
-        return 0 === ModelManager_1.ModelManager.CameraModel.CameraMode
+        return 0 === ModelManager_1.ModelManager.CameraModel.MainModel.CameraMode
     }
     CheckAxisCanInput() {
         return !0

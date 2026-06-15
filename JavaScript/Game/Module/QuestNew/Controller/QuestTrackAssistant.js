@@ -19,31 +19,27 @@ const Log_1 = require("../../../../Core/Common/Log"),
     ScrollingTipsController_1 = require("../../ScrollingTips/ScrollingTipsController");
 class QuestTrackAssistant extends ControllerAssistantBase_1.ControllerAssistantBase {
     constructor() {
-        super(...arguments), this.Hro = e => {
-            0 !== e.B5n && ModelManager_1.ModelManager.QuestNewModel.SetQuestTrackState(e.B5n, !0)
-        }, this.bMe = (e, r) => {
-            1 === r && (r = ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest, r?.TreeId))
+        super(...arguments), this.bMe = (e, r) => {
+            var t;
+            1 === r && (t = 15 === (r = ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest())?.Type ? Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall : Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, t, r?.TreeId))
         }, this.jro = (e, r, t) => {
             var o = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(e);
-            if (o && o.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest) {
-                var n = ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest();
-                if (n && n.TreeId === e) switch (t) {
+            let n = Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest;
+            if (ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance() && (n = Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall), o && o.BtType === n) {
+                var i = ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest();
+                if (i && i.TreeId === e) switch (t) {
                     case 1:
-                        this.RequestTrackQuest(n.Id, !1, 2);
+                        this.RequestTrackQuest(i.Id, !1, 2);
                         break;
                     case 2:
-                        n.SetTrack(!1)
+                        i.SetTrack(!1)
                 }
             }
         }
     }
     OnDestroy() {}
-    OnRegisterNetEvent() {
-        Net_1.Net.Register(20346, this.Hro)
-    }
-    OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(20346)
-    }
+    OnRegisterNetEvent() {}
+    OnUnRegisterNetEvent() {}
     OnAddEvents() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeSuspend, this.jro), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.任务追踪, this.bMe)
     }
@@ -65,15 +61,28 @@ class QuestTrackAssistant extends ControllerAssistantBase_1.ControllerAssistantB
                 if (!i.IsInFocusOnQuest(e)) return ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("FocusModeCanNotTrackOtherQuest"), n?.(), 4
             } else if (!s.CanShowTrackExpression()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 18, "QuestTrackAssistant.RequestTrackQuest,任务不可显示追踪表现", ["questId", e]), n?.(), 3
         }
-        ModelManager_1.ModelManager.QuestNewModel.SetQuestTrackState(e, r, o), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsNotifyQuestTrackState, e, r, o);
-        i = Protocol_1.Aki.Protocol.l1s.create({
-            B5n: e,
-            fHn: r ? 1 : 2,
-            gHn: t
-        });
-        return Net_1.Net.Call(21924, i, e => {
-            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 25802), n?.()
-        }), 0
+        return ModelManager_1.ModelManager.QuestNewModel.SetQuestTrackState(e, r, o), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsNotifyQuestTrackState, e, r, o), this.GO0(e, r, t, n), 0
+    }
+    GO0(e, r, t, o) {
+        if (15 === ModelManager_1.ModelManager.QuestNewModel.GetQuest(e).Type) {
+            const n = Protocol_1.Aki.Protocol.KS0.create({
+                cM0: e,
+                fHn: r ? 1 : 2,
+                gHn: t
+            });
+            void Net_1.Net.Call(24256, n, e => {
+                e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 16811), o?.())
+            })
+        } else {
+            const n = Protocol_1.Aki.Protocol.l1s.create({
+                B5n: e,
+                fHn: r ? 1 : 2,
+                gHn: t
+            });
+            Net_1.Net.Call(21924, n, e => {
+                e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 25802), o?.()
+            })
+        }
     }
     TryChangeTrackedQuest(e) {
         var r = ModelManager_1.ModelManager.QuestNewModel;
@@ -107,6 +116,9 @@ class QuestTrackAssistant extends ControllerAssistantBase_1.ControllerAssistantB
             }
         }
         return !1
+    }
+    OnTraceQuestNotify(e) {
+        0 !== e && ModelManager_1.ModelManager.QuestNewModel.SetQuestTrackState(e, !0)
     }
 }
 exports.QuestTrackAssistant = QuestTrackAssistant;

@@ -8,11 +8,16 @@ const UE = require("ue"),
     GenericLayout_1 = require("../../Util/Layout/GenericLayout"),
     LayoutButtonItem_1 = require("../Button/LayoutButtonItem"),
     ItemTipsComponent_1 = require("./ItemTipsComponent"),
-    ItemTipsLockState_1 = require("./SubComponents/ItemTipsLockState");
+    ItemTipsLockState_1 = require("./SubComponents/ItemTipsLockState"),
+    SkipTaskManager_1 = require("../../SkipInterface/SkipTaskManager");
 class ItemTipsWithButtonComponent extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.GXs = void 0, this.Mxt = void 0, this.au_ = void 0, this.Dxt = void 0, this.W2e = () => {
             return new LayoutButtonItem_1.LayoutButtonItem
+        }, this.aFo = () => {
+            var t = this.GXs.GetTipsPreviewType(),
+                e = this.GXs.GetTipsItemConfigId();
+            SkipTaskManager_1.SkipTaskManager.Run(t, e)
         }
     }
     OnRegisterComponent() {
@@ -20,14 +25,18 @@ class ItemTipsWithButtonComponent extends UiPanelBase_1.UiPanelBase {
             [0, UE.UIItem],
             [1, UE.UIHorizontalLayout],
             [2, UE.UIItem],
-            [3, UE.UIItem]
+            [3, UE.UIItem],
+            [4, UE.UIItem],
+            [5, UE.UIButtonComponent]
+        ], this.BtnBindInfo = [
+            [5, this.aFo]
         ]
     }
     async OnBeforeStartAsync() {
-        this.GXs = new ItemTipsComponent_1.ItemTipsComponentContentComponent, await this.GXs.CreateByActorAsync(this.GetItem(0).GetOwner()), this.Dxt = new ItemTipsLockState_1.ItemTipsLockState, await this.Dxt.Init(this.GetItem(3)), this.Dxt.SetActive(!1)
+        this.GXs = new ItemTipsComponent_1.ItemTipsComponentContentComponent, await this.GXs.CreateByActorAsync(this.GetItem(0).GetOwner()), this.Dxt = new ItemTipsLockState_1.ItemTipsLockState, await this.Dxt.Init(this.GetItem(3)), this.Dxt.SetActive(!1), this.GetItem(4).SetUIActive(!1)
     }
     OnStart() {
-        this.Mxt = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.W2e)
+        this.Mxt = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1), this.W2e, this.GetItem(2).GetOwner())
     }
     OnBeforeDestroy() {
         this.GXs.Destroy(), this.Mxt.ClearChildren()
@@ -72,6 +81,9 @@ class ItemTipsWithButtonComponent extends UiPanelBase_1.UiPanelBase {
     }
     SetLockStateVisible(t = !1) {
         this.Dxt.SetActive(t)
+    }
+    SetPreviewVisible(t = !1) {
+        this.GetItem(4).SetUIActive(t)
     }
 }
 exports.ItemTipsWithButtonComponent = ItemTipsWithButtonComponent;

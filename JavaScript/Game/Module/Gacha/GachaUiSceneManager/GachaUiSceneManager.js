@@ -17,7 +17,7 @@ class GachaUiSceneManager {
         }), await e.Promise, GlobalData_1.GlobalData.World && CameraController_1.CameraController.EnterCameraMode(2, 0, 2, 0), !0
     }
     static async CloseUiScene() {
-        return await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", "GachaScene"), GlobalData_1.GlobalData.World && (CameraController_1.CameraController.ExitCameraMode(2, 0, 2, 0), CameraController_1.CameraController.WidgetCamera.GetComponent(12).CineCamera.CameraComponent.SetFieldOfView(90)), UiSceneManager_1.UiSceneManager.ForceCloseUiScene(), BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", "GachaScene"), !0
+        return await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync("Start", "GachaScene"), GlobalData_1.GlobalData.World && (CameraController_1.CameraController.ExitCameraMode(2, 0, 2, 0), CameraController_1.CameraController.MainModel.WidgetCamera.GetComponent(12).CineCamera.CameraComponent.SetFieldOfView(90)), UiSceneManager_1.UiSceneManager.ForceCloseUiScene(), BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", "GachaScene"), !0
     }
 }
 exports.GachaUiSceneManager = GachaUiSceneManager;

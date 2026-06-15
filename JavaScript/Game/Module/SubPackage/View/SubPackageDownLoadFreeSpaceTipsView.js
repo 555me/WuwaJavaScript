@@ -19,7 +19,7 @@ class SubPackageDownLoadFreeSpaceTipsView extends UiViewBase_1.UiViewBase {
         }, this.L3e = () => {
             var e = VideoResUpdate_1.VideoResUpdate.GetFreeSpace();
             ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageSpace(this.KFm) - ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageHaveDownLoadSpace(this.KFm) < e ? (ControllerHolder_1.ControllerHolder.SubPackageController.PrioritySubPackageDownLoading([this.KFm]), this.CloseMe()) : (this.Og(), this.ZGe())
-        }, this.IQp = () => {
+        }, this.Ao0 = () => {
             this.Og(), this.ZGe()
         }
     }
@@ -38,10 +38,10 @@ class SubPackageDownLoadFreeSpaceTipsView extends UiViewBase_1.UiViewBase {
         ]
     }
     OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshSubPackClearData, this.IQp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshSubPackClearData, this.Ao0)
     }
     OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackClearData, this.IQp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackClearData, this.Ao0)
     }
     OnStart() {
         this.KFm = this.OpenParam, ModelManager_1.ModelManager.SubPackageDownLoadModel.HaveTipsOutOfSpaceList.push(this.KFm);

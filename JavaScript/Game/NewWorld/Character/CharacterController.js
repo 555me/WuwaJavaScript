@@ -98,8 +98,8 @@ class CharacterController extends ControllerBase_1.ControllerBase {
         return t?.Valid && (t = t.GetComponent(1)) ? t.Owner : void 0
     }
     static GetActorComponent(t) {
-        let e = t.Entity.GetComponent(217);
-        return e = (e = e || t.Entity.GetComponent(2)) || t.Entity.GetComponent(250)
+        let e = t.Entity.GetComponent(218);
+        return e = (e = e || t.Entity.GetComponent(2)) || t.Entity.GetComponent(251)
     }
     static GetTsBaseCharacterByEntity(t) {
         return t.Entity.GetComponent(3)?.Actor

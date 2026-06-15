@@ -32,7 +32,7 @@ class QuickHackSkillConditionHelper {
             ["CheckAnyMonsterTypeMatch", [EventDefine_1.EEventName.OnQuickHackTargetChange]],
             ["CheckAnySceneItemCanHack", [EventDefine_1.EEventName.OnQuickHackTargetChange, EventDefine_1.EEventName.OnQuickHackSceneItemStateChange]],
             ["CheckAnyTargetNotBeenUsedSkill", [EventDefine_1.EEventName.OnQuickHackTargetChange, EventDefine_1.EEventName.OnQuickHackCurrentRamChange]]
-        ]), this.Yzp = new Map([
+        ]), this.Au0 = new Map([
             [0, ["CheckAnyMonsterTypeMatch", "CheckAnyTargetNotBeenUsedSkill"]],
             [1, ["CheckAnySceneItemCanHack", "CheckAnyTargetNotBeenUsedSkill"]],
             [2, ["CheckAnyTargetNotBeenUsedSkill"]]
@@ -61,7 +61,7 @@ class QuickHackSkillConditionHelper {
         }
     }
     GetTargetExtraConditions(e) {
-        return this.Yzp.get(e)
+        return this.Au0.get(e)
     }
 }
 exports.QuickHackSkillConditionHelper = QuickHackSkillConditionHelper;

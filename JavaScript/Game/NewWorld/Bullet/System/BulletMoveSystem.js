@@ -122,7 +122,7 @@ class BulletMoveSystem extends BulletSystemBase_1.BulletSystemBase {
     QWo(t) {
         var e, l, o, r, a, i = t.MoveInfo,
             _ = this.KWo(t);
-        _?.Valid && (e = BulletPool_1.BulletPool.CreateVector(), i.FollowTargetBottom ? (r = (l = _.Entity.GetComponent(191)).ActorComp.ActorLocation, a = Math.min(i.MinFollowHeight, MIN_HEIGHT_FOLLOW_TARGET), o = l.GetHeightAboveGround(a), e.Set(r.X, r.Y, r.Z - Math.min(a, o) - l.ActorComp.HalfHeight)) : (r = t.BulletDataMain?.Move.TrackTargetBone, a = BulletUtil_1.BulletUtil.GetTargetLocation(_, FNameUtil_1.FNameUtil.GetDynamicFName(r) ?? FNameUtil_1.FNameUtil.EMPTY, t), e.FromUeVector(a)), i.SpeedFollowTarget < 1 ? (Vector_1.Vector.Lerp(t.ActorComponent.ActorLocationProxy, e, i.SpeedFollowTarget, i.LocationFollowTarget), t.SetActorLocation(i.LocationFollowTarget)) : t.SetActorLocation(e), BulletPool_1.BulletPool.RecycleVector(e))
+        _?.Valid && (e = BulletPool_1.BulletPool.CreateVector(), i.FollowTargetBottom ? (r = (l = _.Entity.GetComponent(192)).ActorComp.ActorLocation, a = Math.min(i.MinFollowHeight, MIN_HEIGHT_FOLLOW_TARGET), o = l.GetHeightAboveGround(a), e.Set(r.X, r.Y, r.Z - Math.min(a, o) - l.ActorComp.HalfHeight)) : (r = t.BulletDataMain?.Move.TrackTargetBone, a = BulletUtil_1.BulletUtil.GetTargetLocation(_, FNameUtil_1.FNameUtil.GetDynamicFName(r) ?? FNameUtil_1.FNameUtil.EMPTY, t), e.FromUeVector(a)), i.SpeedFollowTarget < 1 ? (Vector_1.Vector.Lerp(t.ActorComponent.ActorLocationProxy, e, i.SpeedFollowTarget, i.LocationFollowTarget), t.SetActorLocation(i.LocationFollowTarget)) : t.SetActorLocation(e), BulletPool_1.BulletPool.RecycleVector(e))
     }
     VWo(t) {
         var e = this.KWo(t),
@@ -136,7 +136,7 @@ class BulletMoveSystem extends BulletSystemBase_1.BulletSystemBase {
             var r = this.KWo(e);
             let t = void 0;
             if (1 < o) {
-                o = r?.Entity?.GetComponent(191);
+                o = r?.Entity?.GetComponent(192);
                 if (!o?.Valid) return;
                 var a = BulletPool_1.BulletPool.CreateVector(),
                     i = BulletPool_1.BulletPool.CreateVector(),
@@ -149,7 +149,7 @@ class BulletMoveSystem extends BulletSystemBase_1.BulletSystemBase {
                 o = e.BulletDataMain?.Move.TrackTargetBone;
                 t = BulletUtil_1.BulletUtil.GetTargetLocation(r, StringUtils_1.StringUtils.IsNothing(o) ? e.SkillBoneName : FNameUtil_1.FNameUtil.GetDynamicFName(o), e)
             }
-            t && (r?.Entity.GetComponent(220)?.HasTag(1008164187) ? e.OnTargetInValid() : 0 !== l.TrackParams[0].X ? this.XWo(e, t) : 0 === l.TrackParams[0].Y && 0 === l.TrackParams[0].Z || this.$Wo(e, t))
+            t && (r?.Entity.GetComponent(221)?.HasTag(1008164187) ? e.OnTargetInValid() : 0 !== l.TrackParams[0].X ? this.XWo(e, t) : 0 === l.TrackParams[0].Y && 0 === l.TrackParams[0].Z || this.$Wo(e, t))
         }
     }
     XWo(e, l) {

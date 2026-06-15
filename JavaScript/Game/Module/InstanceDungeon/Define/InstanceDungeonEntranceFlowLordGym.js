@@ -13,15 +13,15 @@ class InstanceDungeonEntranceFlowLordGym extends InstanceDungeonEntranceFlowBase
         this.AddStep(() => {
             var e;
             ControllerHolder_1.ControllerHolder.LordGymController.IsInLordGymDungeon() ? (e = {
-                LordEntranceSetId: LordGymDefine_1.THRID_VIES_PARAM,
+                LordEntranceSetId: LordGymDefine_1.THIRD_VIES_PARAM,
                 LordEntranceId: ModelManager_1.ModelManager.LordGymModel.EntranceEntityId,
                 IsPlaySpecialSequence: !0
             }, ControllerHolder_1.ControllerHolder.TowerController.ClearAllHatredInTower(), UiManager_1.UiManager.OpenView("LordGymThirdDifficultySelectView", e)) : ModelManager_1.ModelManager.LordGymModel.SkipBossSelectInFlow ? (ModelManager_1.ModelManager.LordGymModel.SkipBossSelectInFlow = !1, e = {
-                LordEntranceSetId: LordGymDefine_1.THRID_VIES_PARAM,
+                LordEntranceSetId: LordGymDefine_1.THIRD_VIES_PARAM,
                 LordEntranceId: ModelManager_1.ModelManager.LordGymModel.EntranceEntityId,
                 IsPlaySpecialSequence: !0
             }, UiManager_1.UiManager.OpenView("LordGymThirdDifficultySelectView", e)) : (e = {
-                EntranceSetId: LordGymDefine_1.THRID_VIES_PARAM,
+                EntranceSetId: LordGymDefine_1.THIRD_VIES_PARAM,
                 IsPlaySpecialSequence: !0,
                 NeedBlackScreenAnim: !1
             }, UiManager_1.UiManager.OpenView("LordGymThirdBossSelectView", e))

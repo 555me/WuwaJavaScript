@@ -49,7 +49,7 @@ class MoraleBattleModel extends ModelBase_1.ModelBase {
     }
     GetTempMoraleMaxLevel() {
         var t = this.jW1();
-        return t ? (this.r2u || (this.r2u = !0, ((ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity)?.GetComponent(187))?.HasBuff(EXTRA_TEMP_MORALE_MAX_LEVEL_BUFF_ID) ? this.o2u = !0 : this.o2u = !1), this.o2u ? t.length : Math.max(1, t.length - EXTRA_TEMP_MORALE_MAX_LEVEL)) : 1
+        return t ? (this.r2u || (this.r2u = !0, ((ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity)?.GetComponent(188))?.HasBuff(EXTRA_TEMP_MORALE_MAX_LEVEL_BUFF_ID) ? this.o2u = !0 : this.o2u = !1), this.o2u ? t.length : Math.max(1, t.length - EXTRA_TEMP_MORALE_MAX_LEVEL)) : 1
     }
     GetMoraleMaxExp() {
         return 0 === this.Squ && (this.Squ = this.GetLevelExp(this.GetMoraleMaxLevel())), this.Squ

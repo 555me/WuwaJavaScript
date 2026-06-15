@@ -48,8 +48,8 @@ class FloroRanchRandomEventView extends UiViewBase_1.UiViewBase {
                     if (0 < t) {
                         var a = i.ToyRelateQuality;
                         let e = 0;
-                        for (const M of ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetShowToyEntityList()) {
-                            var n = M.CheckGetComponent(3);
+                        for (const d of ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetShowToyEntityList()) {
+                            var n = d.CheckGetComponent(3);
                             !n?.ToyData?.CheckCanSell() || 0 < a && n.ToyData.GetToyQualityData().Id !== a || e++
                         }
                         if (e < t) return void ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_EventBlockTip")
@@ -57,19 +57,19 @@ class FloroRanchRandomEventView extends UiViewBase_1.UiViewBase {
                     var t = o - t;
                     if (0 < t)
                         if (ModelManager_1.ModelManager.FloroRanchGamePlayModel.EnableToyCount - ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurToyCount() < t) return (t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(520)).FunctionMap.set(2, () => {
-                            this._Jp(r)
+                            this.Gc0(r)
                         }), void ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t);
                     var s = i.GetToyRelateQuality;
                     if (0 < s) {
-                        var h, l, _, d = ModelManager_1.ModelManager.FloroRanchGamePlayModel.Races;
+                        var h, l, _, M = ModelManager_1.ModelManager.FloroRanchGamePlayModel.Races;
                         let e = 0;
-                        for ([h, l] of ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchToyDataMap()) l.GetRarity() === s && r.IsToyUnlocked(h) && (1 === (_ = l.GetToyType()) || 2 === _ && d.includes(l.GetRace())) && e++;
+                        for ([h, l] of ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchToyDataMap()) l.GetRarity() === s && r.IsToyUnlocked(h) && (1 === (_ = l.GetToyType()) || 2 === _ && M.includes(l.GetRace())) && e++;
                         let i = 0;
                         for (const g of ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetShowToyEntityList()) g.CheckGetComponent(3)?.ToyData?.GetToyQualityData().Id === s && i++;
                         if (e - i < o) return void ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("WeeklyFarm_SameToyTip")
                     }
                 }
-                this._Jp(r)
+                this.Gc0(r)
             }
         }, this.bDu = (e, i) => {
             this.IDu !== i && (this.IDu = i, this.iO1.SelectGridProxy(e), this.GetButton(8).SetSelfInteractive(!0))
@@ -119,8 +119,9 @@ class FloroRanchRandomEventView extends UiViewBase_1.UiViewBase {
         }
     }
     OnBeforeShow() {
-        var e, i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurrentActivityData();
-        this.GetButton(8).SetSelfInteractive(0 !== this.IDu), this.GetSpine(4).SetAnimation(0, "idle", !0), this.$zc(), this.xQu.SetEnableUiBlur(!0), this.GetVerticalLayout(6).GetOwner().GetComponentByClass(UE.UIInturnAnimController.StaticClass())?.Play(), i && (e = (i = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRandomAudioDataByType(4, i.GetVoiceCharacterType()))?.GetAudioText(), i = i?.GetAudioEvent(), e ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e), i && (this.Zge = AudioSystem_1.AudioSystem.PostEvent(i)), this.GetItem(2)?.SetUIActive(!0)) : this.GetItem(2)?.SetUIActive(!1))
+        var e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurrentActivityData(),
+            i = ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchWeeklyEventById(this.pIa.J2s);
+        this.GetText(1)?.ShowTextNew(i.Title), this.GetButton(8).SetSelfInteractive(0 !== this.IDu), this.GetSpine(4).SetAnimation(0, "idle", !0), this.$zc(), this.xQu.SetEnableUiBlur(!0), this.GetVerticalLayout(6).GetOwner().GetComponentByClass(UE.UIInturnAnimController.StaticClass())?.Play(), e && (e = (i = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRandomAudioDataByType(4, e.GetVoiceCharacterType()))?.GetAudioText(), i = i?.GetAudioEvent(), e ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e), i && (this.Zge = AudioSystem_1.AudioSystem.PostEvent(i)), this.GetItem(2)?.SetUIActive(!0)) : this.GetItem(2)?.SetUIActive(!1))
     }
     OnBeforeHide() {
         this.xQu.SetEnableUiBlur(!1), 0 !== this.Zge && (AudioSystem_1.AudioSystem.ExecuteAction(this.Zge, 0), this.Zge = 0)
@@ -140,7 +141,7 @@ class FloroRanchRandomEventView extends UiViewBase_1.UiViewBase {
         e = this.Juu.get(e);
         e && e.SetInfoPanelActive(!1)
     }
-    _Jp(e) {
+    Gc0(e) {
         var e = e.Id,
             i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId;
         FloroRanchController_1.FloroRanchController.SendFloroRanchEventChoiceRequest(e, i, this.pIa.w5n, this.IDu, e => {

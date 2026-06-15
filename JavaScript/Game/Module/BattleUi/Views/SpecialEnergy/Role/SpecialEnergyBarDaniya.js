@@ -13,13 +13,13 @@ const UE = require("ue"),
     SpecialEnergyBarSlot_1 = require("../SpecialEnergyBarSlot");
 class SpecialEnergyBarDaniyaSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBarSlot {
     constructor() {
-        super(...arguments), this.StateA = !1, this.$ap = !1
+        super(...arguments), this.StateA = !1, this.Thp = !1
     }
     GetKeyEnable() {
-        return this.$ap
+        return this.Thp
     }
     RefreshSlotKeyEnable(t, i = !1) {
-        t === this.$ap && !i || (this.$ap = t, this.KeyItem?.RefreshKeyEnable(t, i))
+        t === this.Thp && !i || (this.Thp = t, this.KeyItem?.RefreshKeyEnable(t, i))
     }
     RefreshBarPercent(t = !1) {
         var i = this.PercentMachine.GetCurPercent(),
@@ -41,14 +41,14 @@ const CONFIG_INFO_B = 121102,
     ENERGY_R2_MAX = CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy3Max;
 class SpecialEnergyBarDaniya extends SpecialEnergyBarBase_1.SpecialEnergyBarBase {
     constructor() {
-        super(...arguments), this.L0C = void 0, this.b0C = void 0, this._ii = 0, this.aep = [], this.hep = [], this.KBp = [], this.lep = void 0, this.p4u = void 0, this._ep = void 0, this.uep = 1, this.iHr = 0, this.x0C = (t, i) => {
+        super(...arguments), this.L0C = void 0, this.b0C = void 0, this._ii = 0, this.aep = [], this.hep = [], this.$Op = [], this.lep = void 0, this.p4u = void 0, this._ep = void 0, this.uep = 1, this.iHr = 0, this.x0C = (t, i) => {
             this._Oe()
         }, this.Btp = (t, i) => {
             i && (i = -691094278 === t ? 10 : 12, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "达妮娅能量条 OnPlayAnim", ["10:ToB,12:ToA", i]), this.PlayTweenAnim(i))
         }, this.q0C = (t, i, s) => {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "达妮娅能量条 能量64", ["", i]), this.cep(i)
-        }, this.fdp = (t, i) => {
-            this.Cdp()
+        }, this.vmp = (t, i) => {
+            this.ymp()
         }, this.dep = (t, i, s) => {
             this.mep(i)
         }, this.O0C = (t, i) => {
@@ -89,7 +89,7 @@ class SpecialEnergyBarDaniya extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
     }
     OnStart() {
         this.BP_(this.aep, 3, 2), this.BP_(this.hep, 8, 7);
-        for (let t = 17; t <= 20; t++) this.KBp.push(this.GetItem(t));
+        for (let t = 17; t <= 20; t++) this.$Op.push(this.GetItem(t));
         for (let t = 9; t <= 12; t++) this.InitTweenAnim(t);
         this.lep = this.GetSprite(6), this._Oe(!0), this.j0C && this.vep || (this.p4u.SetFillAmount(0), this._ep.SetUIActive(!1)), this.PlayTweenAnim(0 === this._ii ? 12 : 10)
     }
@@ -97,9 +97,9 @@ class SpecialEnergyBarDaniya extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
         this.TweenAnimPlayer?.Clear(!0), super.ClearAllTweenAnim()
     }
     AddEvents() {
-        super.AddEvents(), this.ListenForTagAddOrRemoveChanged(-667955792, this.x0C), this.ListenForTagAddOrRemoveChanged(-1858618066, this.x0C), this.ListenForTagAddOrRemoveChanged(-691094278, this.Btp), this.ListenForTagAddOrRemoveChanged(1295960075, this.Btp), this.ListenForTagAddOrRemoveChanged(-611340180, this.fdp), this.Cdp(), this.ListenForTagAddOrRemoveChanged(-1112646384, this.O0C), this.ListenForTagAddOrRemoveChanged(930340490, this.O0C), this.AttributeComponent.AddListener(ENERGY_STAR, this.q0C), this.AttributeComponent.AddListener(ENERGY_R2, this.dep)
+        super.AddEvents(), this.ListenForTagAddOrRemoveChanged(-667955792, this.x0C), this.ListenForTagAddOrRemoveChanged(-1858618066, this.x0C), this.ListenForTagAddOrRemoveChanged(-691094278, this.Btp), this.ListenForTagAddOrRemoveChanged(1295960075, this.Btp), this.ListenForTagAddOrRemoveChanged(-611340180, this.vmp), this.ymp(), this.ListenForTagAddOrRemoveChanged(-1112646384, this.O0C), this.ListenForTagAddOrRemoveChanged(930340490, this.O0C), this.AttributeComponent.AddListener(ENERGY_STAR, this.q0C), this.AttributeComponent.AddListener(ENERGY_R2, this.dep)
     }
-    Cdp() {
+    ymp() {
         var t = this.iHr;
         if (this.iHr = this.TagComponent?.HasTag(-611340180) ? PCT_STAR_BAR_BUFFID2 : PCT_STAR_BAR_BUFFID1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "达妮娅能量条 更新buffId", ["", this.iHr]), t !== this.iHr) {
             var i = (i, s) => {
@@ -107,11 +107,11 @@ class SpecialEnergyBarDaniya extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
                 },
                 s = this.iHr === PCT_STAR_BAR_BUFFID2;
             i(this.aep, s ? 5 : 3), i(this.hep, s ? 5 : 3);
-            for (const h of this.KBp) h.SetUIActive(s);
+            for (const h of this.$Op) h.SetUIActive(s);
             this.cep(this.AttributeComponent.GetCurrentValue(ENERGY_STAR))
         }
         i = this.RoleData?.EntityHandle?.Entity;
-        i && (0 !== t && AbilityEvent_1.AbilityEvent.Remove(i, 3, t, this.W0C), AbilityEvent_1.AbilityEvent.Add(i, 3, this.iHr, this.W0C)), this.$0C = void 0, this.G0C()
+        i && (0 !== t && AbilityEvent_1.AbilityEvent.Remove(i, 4, t, this.W0C), AbilityEvent_1.AbilityEvent.Add(i, 4, this.iHr, this.W0C)), this.$0C = void 0, this.G0C()
     }
     cep(i) {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "达妮娅能量条 RefreshStarItems");
@@ -148,7 +148,7 @@ class SpecialEnergyBarDaniya extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
     OnBeforeDestroy() {
         this.aep.length = 0, this.hep.length = 0;
         var t = this.RoleData?.EntityHandle?.Entity;
-        t && AbilityEvent_1.AbilityEvent.Remove(t, 3, this.iHr, this.W0C), super.OnBeforeDestroy()
+        t && AbilityEvent_1.AbilityEvent.Remove(t, 4, this.iHr, this.W0C), super.OnBeforeDestroy()
     }
 }
 exports.SpecialEnergyBarDaniya = SpecialEnergyBarDaniya;

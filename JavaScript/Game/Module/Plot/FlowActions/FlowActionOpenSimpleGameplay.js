@@ -30,7 +30,14 @@ class FlowActionOpenSimpleGameplay extends FlowActionBase_1.FlowActionBase {
             case "DaemonHack":
                 ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.OpenGameplayViewByPlot(e.GameplayConfig.Ids, e => {
                     e && this.FinishExecute(!0)
-                }, e.GameplayConfig.FinishOnClose ?? !1)
+                }, e.GameplayConfig.FinishOnClose ?? !1);
+                break;
+            case "QteHourglass":
+                t = {
+                    Config: e.GameplayConfig,
+                    AutoStartQte: !1
+                };
+                UiManager_1.UiManager.OpenView("QteHourglassView", t), this.FinishExecute(!0)
         }
     }
     OnInterruptExecute() {

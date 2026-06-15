@@ -4,11 +4,9 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.CommonQteSelectOptionPanel = void 0;
 const UE = require("ue"),
     Info_1 = require("../../../../Core/Common/Info"),
-    Log_1 = require("../../../../Core/Common/Log"),
     Vector2D_1 = require("../../../../Core/Utils/Math/Vector2D"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
-    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
     CommonQteSelectOptionContext_1 = require("../CommonQte/CommonQteSelectOptionContext"),
     CommonQteItemBase_1 = require("./CommonQteItemBase"),
@@ -17,7 +15,7 @@ const UE = require("ue"),
     OPTION_ITEM_OFFSET = 112;
 class CommonQteSelectOptionPanel extends CommonQteItemBase_1.CommonQteItemBase {
     constructor() {
-        super(...arguments), this.pQc = 0, this.iIl = -1, this.fS1 = void 0, this.vQc = [], this.SQc = [], this.Tyr = void 0, this.MQc = void 0, this.lqt = () => {
+        super(...arguments), this.pQc = 0, this.vQc = [], this.SQc = [], this.Tyr = void 0, this.MQc = void 0, this.lqt = () => {
             this.RefreshOnInputControllerChange()
         }
     }
@@ -56,37 +54,37 @@ class CommonQteSelectOptionPanel extends CommonQteItemBase_1.CommonQteItemBase {
     async OnBeforeStartAsync() {
         var t = ModelManager_1.ModelManager.CommonQteModel?.GetCommonQteConfig(this.pQc)?.BaseConfig.SelectOptionConfig;
         if (t) {
-            var s = [],
+            var i = [],
                 o = t.UIConfigList,
-                h = Math.min(MAX_OPTION_NUM, o.Num());
+                n = Math.min(MAX_OPTION_NUM, o.Num());
             let e = void 0,
-                i = void 0;
-            Info_1.Info.IsInTouch() ? e = [this.GetItem(0), this.GetItem(1), this.GetItem(2), this.GetItem(3)] : (e = [this.GetItem(0), this.GetItem(1), this.GetItem(2), this.GetItem(3)], i = [this.GetItem(6), this.GetItem(7), this.GetItem(8), this.GetItem(9)]);
-            for (let t = 0; t < h; t++) {
-                var n = o.Get(t),
+                s = void 0;
+            Info_1.Info.IsInTouch() ? e = [this.GetItem(0), this.GetItem(1), this.GetItem(2), this.GetItem(3)] : (e = [this.GetItem(0), this.GetItem(1), this.GetItem(2), this.GetItem(3)], s = [this.GetItem(6), this.GetItem(7), this.GetItem(8), this.GetItem(9)]);
+            for (let t = 0; t < n; t++) {
+                var h = o.Get(t),
                     r = e[t],
                     m = new CommonQteSelectOptionItem_1.CommonQteSelectOptionItem;
-                m.Init(t, n, this), this.vQc.push(m), s.push(m.CreateByActorAsync(r.GetOwner())), i && (m = i[t], (r = new CommonQteSelectOptionItem_1.CommonQteSelectOptionItem).Init(t, n, this), this.SQc.push(r), s.push(r.CreateByActorAsync(m.GetOwner())))
+                m.Init(t, h, this), this.vQc.push(m), i.push(m.CreateByActorAsync(r.GetOwner())), s && (m = s[t], (r = new CommonQteSelectOptionItem_1.CommonQteSelectOptionItem).Init(t, h, this), this.SQc.push(r), i.push(r.CreateByActorAsync(m.GetOwner())))
             }
-            for (let t = h; t < e.length; t++) e[t]?.SetUIActive(!1);
-            if (i)
-                for (let t = h; t < i.length; t++) i[t]?.SetUIActive(!1);
-            await Promise.all(s)
+            for (let t = n; t < e.length; t++) e[t]?.SetUIActive(!1);
+            if (s)
+                for (let t = n; t < s.length; t++) s[t]?.SetUIActive(!1);
+            await Promise.all(i)
         }
     }
     OnStart() {
         super.OnStart(), Info_1.Info.IsInTouch() ? (this.Tyr = this.GetSlider(5), this.GetItem(4)?.SetUIActive(!1)) : (this.Tyr = this.GetSlider(11), this.MQc = this.GetSlider(13), this.GetItem(10)?.SetUIActive(!1), this.GetItem(12)?.SetUIActive(!1), this.SetAttachRootItem(this.GetItem(16))), this.IQc(), this.RefreshOnInputControllerChange(), this.SetUiActive(!1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, this.lqt)
     }
     OnBeforeDestroy() {
-        super.OnBeforeDestroy(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.lqt), !this.IsQteEnd && this.fS1?.IsActive() && ControllerHolder_1.ControllerHolder.CommonQteController.StopQte(this.fS1.HandleId);
+        super.OnBeforeDestroy(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, this.lqt);
         for (const t of this.vQc) t.Destroy();
         this.vQc.length = 0;
         for (const e of this.SQc) e.Destroy();
-        this.SQc.length = 0, this.fS1 = void 0, this.iIl = -1
+        this.SQc.length = 0
     }
     RefreshOnInputControllerChange() {
         var t;
-        0 !== this.SQc.length && (t = Info_1.Info.IsInGamepad(), this.GetItem(4)?.SetUIActive(!t), this.GetItem(14)?.SetUIActive(!t), this.GetItem(5)?.SetUIActive(t), this.GetItem(15)?.SetUIActive(t), this.fS1?.IsPermanent ?? !0 ? (this.GetItem(10)?.SetUIActive(!1), this.GetItem(12)?.SetUIActive(!1)) : (this.GetItem(10)?.SetUIActive(!t), this.GetItem(12)?.SetUIActive(t)))
+        0 !== this.SQc.length && (t = Info_1.Info.IsInGamepad(), this.GetItem(4)?.SetUIActive(!t), this.GetItem(14)?.SetUIActive(!t), this.GetItem(5)?.SetUIActive(t), this.GetItem(15)?.SetUIActive(t), this.CommonQteContext?.IsPermanent ?? !0 ? (this.GetItem(10)?.SetUIActive(!1), this.GetItem(12)?.SetUIActive(!1)) : (this.GetItem(10)?.SetUIActive(!t), this.GetItem(12)?.SetUIActive(t)))
     }
     IQc() {
         switch (this.vQc.length) {
@@ -100,35 +98,25 @@ class CommonQteSelectOptionPanel extends CommonQteItemBase_1.CommonQteItemBase {
                 this.vQc[1].SetAnchorOffsetX(OPTION_ITEM_OFFSET), this.vQc[2].SetAnchorOffsetX(OPTION_ITEM_OFFSET)
         }
     }
+    IsContextMatched(t) {
+        return t instanceof CommonQteSelectOptionContext_1.CommonQteSelectOptionContext
+    }
     SetQteContext(t) {
         if (t instanceof CommonQteSelectOptionContext_1.CommonQteSelectOptionContext) {
-            this.iIl = t.HandleId, (this.fS1 = t).IsPermanent || (Info_1.Info.IsInTouch() ? this.GetItem(4) : (this.GetItem(10)?.SetUIActive(!0), this.GetItem(12)))?.SetUIActive(!0), t.IsAttachToActor() && (Info_1.Info.IsInTouch() ? this.GetItem(6) : (this.GetItem(14)?.SetAnchorOffset(Vector2D_1.Vector2D.ZeroVector), this.GetItem(15)))?.SetAnchorOffset(Vector2D_1.Vector2D.ZeroVector);
+            this.QteHandle = t.HandleId, (this.CommonQteContext = t).IsPermanent || (Info_1.Info.IsInTouch() ? this.GetItem(4) : (this.GetItem(10)?.SetUIActive(!0), this.GetItem(12)))?.SetUIActive(!0), t.IsAttachToActor() && (Info_1.Info.IsInTouch() ? this.GetItem(6) : (this.GetItem(14)?.SetAnchorOffset(Vector2D_1.Vector2D.ZeroVector), this.GetItem(15)))?.SetAnchorOffset(Vector2D_1.Vector2D.ZeroVector);
             for (const e of this.vQc) e.SetQteContext(t);
-            for (const i of this.SQc) i.SetQteContext(t);
-            this.SetQteActive(t)
+            for (const s of this.SQc) s.SetQteContext(t);
+            this.SetQteActive(t), this.PlayQteStart()
         }
     }
-    PlayQteStart() {
-        if (this.IsQteActive && !this.IsQteEnd && !this.IsQtePause && this.fS1) {
-            this.IsQteStart = !0, this.IsQtePlayStart = !0, this.IsQteInteractive = !0, this.SetUiActive(!0);
-            for (const t of this.vQc) t.PlayQteStart();
-            for (const e of this.SQc) e.PlayQteStart();
-            ControllerHolder_1.ControllerHolder.CommonQteController.SetExpiredTimer(this.fS1)
-        }
+    OnPlayQteStart() {
+        this.IsQteStart = !0, this.IsQteInteractive = !0, this.SetUiActive(!0);
+        for (const t of this.vQc) t.PlayQteStart();
+        for (const e of this.SQc) e.PlayQteStart()
     }
-    RefreshOnBattleUiVisibleChanged() {
-        var t;
-        this.IsAttaching || 0 === this.fS1?.Source && (t = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(20), this.SetActive(t))
-    }
-    CommonQteEnd(t) {
-        this.iIl === t && this.HandleQteEnd()
-    }
-    HandleQteEnd() {
-        if (!this.IsQteEnd) {
-            this.IsQteEnd = !0, this.ClearTickTimer();
-            for (const t of [...this.vQc]) t.PlayQteEnd();
-            for (const e of [...this.SQc]) e.PlayQteEnd()
-        }
+    OnHandleQteEnd() {
+        for (const t of [...this.vQc]) t.PlayQteEnd();
+        for (const e of [...this.SQc]) e.PlayQteEnd()
     }
     OnOptionItemPlayEnded(t) {
         const e = this.vQc.indexOf(t);
@@ -138,14 +126,12 @@ class CommonQteSelectOptionPanel extends CommonQteItemBase_1.CommonQteItemBase {
         }
         0 === this.vQc.length && 0 === this.SQc.length && this.Destroy()
     }
-    OnQtePause() {
-        this.fS1 && ControllerHolder_1.ControllerHolder.CommonQteController.PauseQte(this.fS1.HandleId)
+    OnTickQteItem(t) {
+        var e;
+        this.CommonQteContext.IsPermanent || (e = this.CommonQteContext?.GetRemainingTimeProgress() ?? 1, this.Tyr?.SetValue(e), this.MQc?.SetValue(e))
     }
-    OnQteResume() {
-        this.IsQtePlayStart || this.PlayQteStart(), this.fS1 && ControllerHolder_1.ControllerHolder.CommonQteController.ResumeQte(this.fS1.HandleId)
-    }
-    OnTick(t) {
-        this.RootItem?.IsValid() ? !this.IsQteStart || this.IsQteEnd || this.IsQtePause || (!this.fS1 || this.fS1.IsInvalid() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "Qte界面Context已无效, 强制关闭界面", ["State", this.fS1?.State]), this.HandleQteEnd()) : (this.fS1.UpdateTime(t), this.fS1.IsPermanent || (t = this.fS1?.GetRemainingTimeProgress() ?? 1, this.Tyr?.SetValue(t), this.MQc?.SetValue(t)))) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "Item已销毁, 强制停止Qte"), this.HandleQteEnd())
+    IsUseBaseAction() {
+        return !1
     }
 }
 exports.CommonQteSelectOptionPanel = CommonQteSelectOptionPanel;

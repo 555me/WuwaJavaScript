@@ -36,7 +36,7 @@ let CharacterShieldComponent = class CharacterShieldComponent extends EntityComp
         return this.Qjr
     }
     OnStart() {
-        return this.m1t = this.Entity.CheckGetComponent(187), this.Xte = this.Entity.CheckGetComponent(220), !0
+        return this.m1t = this.Entity.CheckGetComponent(188), this.Xte = this.Entity.CheckGetComponent(221), !0
     }
     OnActivate() {
         this.Kjr.clear(), this.Qjr = 0;
@@ -79,7 +79,7 @@ let CharacterShieldComponent = class CharacterShieldComponent extends EntityComp
         this.m1t.TriggerEvents(8, this.m1t, {})
     }
     o8d(e, t, i, o) {
-        SceneTeamController_1.SceneTeamController.EmitAbilityEvent(this.Entity, 4, AbilityEvent_1.DEFAULT_KEY, this.Entity, e, t, i, o)
+        SceneTeamController_1.SceneTeamController.EmitAbilityEvent(this.Entity, 5, AbilityEvent_1.DEFAULT_KEY, this.Entity, e, t, i, o)
     }
     GetDebugShieldInfo() {
         return this.Kjr.entries()

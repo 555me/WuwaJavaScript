@@ -141,6 +141,7 @@ class Quest extends LogicTreeContainer_1.LogicTreeContainer {
         }), this.Jro = ModelManager_1.ModelManager.MapModel.CreateMapMark(i))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 49, "给任务添加地图标记时,找不到对应的实体", ["任务Id:", this.Id], ["实体Id", t])
     }
     CanShowInUiPanel() {
+        if (15 === this.Type && !ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance()) return !1;
         if (this.IsQuestCanPreShow()) return !0;
         if ((this.Status === Protocol_1.Aki.Protocol.hTs.Proto_InActive || this.Status === Protocol_1.Aki.Protocol.hTs.CTs) && (this.LockByLackResource || this.LockByFocusMode)) return !this.IsHideInTaskList && 11 !== this.Type || 3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestSpecialState(this.Id) && void 0 !== HiddenQuestWhiteByQuestId_1.configHiddenQuestWhiteByQuestId.GetConfig(this.Id);
         if (this.Status !== Protocol_1.Aki.Protocol.hTs.nvs) return !1;

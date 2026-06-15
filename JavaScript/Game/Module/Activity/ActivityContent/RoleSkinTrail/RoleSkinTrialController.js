@@ -14,12 +14,25 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     InstanceDungeonEntranceController_1 = require("../../../InstanceDungeon/InstanceDungeonEntranceController"),
     ItemRewardController_1 = require("../../../ItemReward/ItemRewardController"),
     ItemRewardDefine_1 = require("../../../ItemReward/ItemRewardDefine"),
+    ActivityController_1 = require("../../ActivityController"),
     ActivityControllerBase_1 = require("../../ActivityControllerBase"),
     RoleSkinTrialData_1 = require("./RoleSkinTrialData"),
     RoleSkinTrialSubView_1 = require("./RoleSkinTrialSubView");
 class RoleSkinTrialController extends ActivityControllerBase_1.ActivityControllerBase {
     constructor() {
-        super(...arguments), this.p7l = e => {
+        super(...arguments), this.nye = () => {
+            if (RoleSkinTrialController.Nx0 && !ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance()) {
+                var e = ModelManager_1.ModelManager.ActivityModel.GetActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_RoleSkinTrialActivity);
+                RoleSkinTrialController.Nx0 = !1;
+                for (const n of e) {
+                    var r = n;
+                    if (r.TrialState) {
+                        r.TrialState = !1, ActivityController_1.ActivityController.OpenActivityById(n.Id);
+                        break
+                    }
+                }
+            }
+        }, this.p7l = e => {
             e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23797), e = {
                 ButtonTextId: "ConfirmBox_250_ButtonText_0",
                 DescriptionTextId: void 0,
@@ -50,6 +63,12 @@ class RoleSkinTrialController extends ActivityControllerBase_1.ActivityControlle
     OnUnRegisterNetEvent() {
         Net_1.Net.UnRegister(23797)
     }
+    OnAddEvents() {
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.nye)
+    }
+    OnRemoveEvents() {
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.nye)
+    }
     static CheckIfInRoleSkinTrialInstance() {
         var e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
             e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e);
@@ -62,15 +81,15 @@ class RoleSkinTrialController extends ActivityControllerBase_1.ActivityControlle
         })
     }
     static EnterRoleTrialDungeonDirectly(e, r, n) {
-        r = {
+        var t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(r);
+        t && (t.TrialState = !0, t = {
             w6n: r,
             v7l: n
-        };
-        ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.y7l = r, InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(e, [], 0, 0)
+        }, RoleSkinTrialController.Nx0 = !0, ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.y7l = t, InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(e, [], 0, 0))
     }
     static RequestRoleSkinTrialUiEndPush() {
         var e = Protocol_1.Aki.Protocol.Wp_.create();
         Net_1.Net.Send(23705, e)
     }
-}(exports.RoleSkinTrialController = RoleSkinTrialController).CurrentActivityId = 0;
+}(exports.RoleSkinTrialController = RoleSkinTrialController).Nx0 = !1;
 //# sourceMappingURL=RoleSkinTrialController.js.map

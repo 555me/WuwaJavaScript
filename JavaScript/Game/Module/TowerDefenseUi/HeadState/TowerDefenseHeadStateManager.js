@@ -40,7 +40,7 @@ class TowerDefenseHeadStateManager {
         this.ZQu.length = 0;
         for (const s of this.eKu) s.RefreshHpAndShield();
         this.eKu.length = 0, this.tue.length = 0;
-        var t = ControllerHolder_1.ControllerHolder.CameraController.CameraLocation;
+        var t = ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraLocation;
         for (const o of this.rlt.values()) o.RefreshDistance(t), o.DistanceSquared < this.Hri && o.DistanceSquared > this.Lin ? (o.SetVisible(!0), o.Tick(e), this.tue.push(o)) : o.SetVisible(!1);
         for (const r of this.tKu) r.Destroy();
         if (this.tKu.length = 0, this.oYu?.GetIsEnable() && (this.oYu.ClearDynamicBatchMesh(), 0 < this.tue.length)) {

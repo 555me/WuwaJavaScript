@@ -40,7 +40,7 @@ class ItemUseLogic {
         if (!t) return !1;
         if (t.GetConfigId > RoleDefine_1.ROBOT_DATA_MIN_ID) ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("NoneRole");
         else {
-            t = (t?.EntityHandle?.Entity)?.GetComponent(185);
+            t = (t?.EntityHandle?.Entity)?.GetComponent(186);
             if (!t) return !1;
             var n = Math.ceil(t.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life));
             Math.ceil(t.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n)) <= n ? (t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("HpFull"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(t)) : BuffItemControl_1.BuffItemControl.RequestUseBuffItem(e, r, o)
@@ -48,9 +48,9 @@ class ItemUseLogic {
         return !0
     }
     static ParametersItemUse(e, r, o, t) {
-        o === ItemDefines_1.EItemFunctionType.SkipTask && ItemUseLogic.Kgp(e, r, t)
+        o === ItemDefines_1.EItemFunctionType.SkipTask && ItemUseLogic.UCp(e, r, t)
     }
-    static Kgp(e, r, o) {
+    static UCp(e, r, o) {
         SkipTaskManager_1.SkipTaskManager.RunByConfigId(o)
     }
 }

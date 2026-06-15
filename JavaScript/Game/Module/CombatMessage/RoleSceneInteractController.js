@@ -18,7 +18,7 @@ const Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     CombatMessage_1 = require("./CombatMessage");
 class RoleSceneInteractController extends ControllerBase_1.ControllerBase {
     static OnHookMoveNotify(e, t) {
-        var o = e?.GetComponent(109);
+        var o = e?.GetComponent(110);
         if (o?.Valid) {
             if ("CIl" === t.j6n) o.SimulateHookTargetEntity = void 0, o.SimulateHookTargetLocation || (o.SimulateHookTargetLocation = Vector_1.Vector.Create()), o.SimulateHookTargetLocation.X = t.CIl.X, o.SimulateHookTargetLocation.Y = t.CIl.Y, o.SimulateHookTargetLocation.Z = t.CIl.Z;
             else if ("TVn" === t.j6n) {

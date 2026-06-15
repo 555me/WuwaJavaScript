@@ -23,13 +23,13 @@ class InputListenerHandle {
 }
 class LazyConditionBase {
     constructor(t) {
-        this.TagComp = void 0, this.AttributeComp = void 0, this.Entity = void 0, this.ldt = [], this.R7g = [], this.yOC = [], this.EXp = new Map, this.SOC = [], this.ConditionFormula = "", this.ConditionPayloadId = 0, this.Q8e = void 0, this.ConditionResultList = [], this.CurrentResult = !1, this.Jze = () => {
+        this.TagComp = void 0, this.AttributeComp = void 0, this.Entity = void 0, this.ldt = [], this.R7g = [], this.yOC = [], this._h0 = new Map, this.SOC = [], this.ConditionFormula = "", this.ConditionPayloadId = 0, this.Q8e = void 0, this.ConditionResultList = [], this.CurrentResult = !1, this.Jze = () => {
             this.Q8e(!1, this.ConditionPayloadId)
         }, this.ene = (t, i) => {
-            var e = this.EXp.get(1);
+            var e = this._h0.get(1);
             void 0 !== e && this.ConditionCheckEvent(e)
-        }, this.IXp = (t, i) => {
-            var e = this.EXp.get(2);
+        }, this.uh0 = (t, i) => {
+            var e = this._h0.get(2);
             void 0 !== e && this.ConditionCheckEvent(e)
         }, this.BooleanListSolver = void 0, t ? this.Q8e = t : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 96, "LazyCondition 缺少回调参数")
     }
@@ -37,7 +37,7 @@ class LazyConditionBase {
         this.TagComp = t, this.AttributeComp = i
     }
     SetParamWithEntity(t) {
-        t && (this.Entity = t, this.TagComp = t.GetComponent(220), this.AttributeComp = t.GetComponent(185))
+        t && (this.Entity = t, this.TagComp = t.GetComponent(221), this.AttributeComp = t.GetComponent(186))
     }
     SetCondition(i, t = !0) {
         if (this.Q8e) {
@@ -66,7 +66,7 @@ class LazyConditionBase {
                         this.ConditionAttribute(s, h)
                     }, this.AttributeComp.AddListener(h.AttributeId1, e), this.R7g.push(new AttributeListenerHandle(h.AttributeId1, e)), 0 < h.AttributeId2 && (this.AttributeComp.AddListener(h.AttributeId2, e), this.R7g.push(new AttributeListenerHandle(h.AttributeId2, e)))) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 96, "LazyCondition 缺少AttributeComp") : 3 === h.ConditionType ? h.ActionName ? (e = (t, i) => {
                         this.ConditionInput(s, h, i)
-                    }, InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit(h.ActionName, e), this.yOC.push(new InputListenerHandle(h.ActionName, e))) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 96, "LazyCondition 缺少ActionName") : 4 === h.ConditionType && (this.Entity ? this.EXp.has(h.EventName) || (this.EXp.set(h.EventName, s), 0 === h.EventName ? EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.Jze) : 1 === h.EventName ? EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.ene) : 2 === h.EventName && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CameraModeChanged, this.IXp)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 96, "LazyCondition 缺少Entity"))
+                    }, InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit(h.ActionName, e), this.yOC.push(new InputListenerHandle(h.ActionName, e))) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 96, "LazyCondition 缺少ActionName") : 4 === h.ConditionType && (this.Entity ? this._h0.has(h.EventName) || (this._h0.set(h.EventName, s), 0 === h.EventName ? EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.Jze) : 1 === h.EventName ? EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.ene) : 2 === h.EventName && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CameraModeChanged, this.uh0)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 96, "LazyCondition 缺少Entity"))
                 }
                 t && this.ForceCheckOnce()
             }
@@ -137,7 +137,7 @@ class LazyConditionBase {
             this.R7g.length = 0
         }
         for (const e of this.yOC) InputDistributeController_1.InputDistributeController.UnBindActionIgnoreLimit(e.ActionName, e.Callback);
-        this.yOC.length = 0, this.Entity && (EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.Jze) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.Jze), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.ene)) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.ene), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CameraModeChanged, this.IXp) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CameraModeChanged, this.IXp), this.SOC.length = 0, this.ConditionResultList.length = 0
+        this.yOC.length = 0, this.Entity && (EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.Jze) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.Jze), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.ene)) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd, this.ene), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CameraModeChanged, this.uh0) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CameraModeChanged, this.uh0), this.SOC.length = 0, this.ConditionResultList.length = 0
     }
 }
 exports.LazyConditionBase = LazyConditionBase;

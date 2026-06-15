@@ -11,7 +11,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     RacingBetsDefine_1 = require("../RacingBetsDefine");
 class RacingBetsLegMatchData {
     constructor() {
-        this.FFe = 0, this.KIc = !1, this.XIc = 0, this.YIc = 0, this.zIc = 0, this.JIc = 0, this.PM1 = !1, this.ZIc = 0, this.eTc = StringUtils_1.EMPTY_STRING, this.tTc = 0, this.Qs1 = 0, this.DDC = 0, this.vS1 = 0, this.iTc = 0, this.rTc = 0, this.oTc = 0, this.nTc = 0, this.sTc = void 0, this.aTc = [], this.Uxc = void 0, this.Bxc = [], this.XBp = [], this.UDC = void 0
+        this.FFe = 0, this.KIc = !1, this.XIc = 0, this.YIc = 0, this.zIc = 0, this.JIc = 0, this.PM1 = !1, this.ZIc = 0, this.eTc = StringUtils_1.EMPTY_STRING, this.tTc = 0, this.Qs1 = 0, this.DDC = 0, this.vS1 = 0, this.iTc = 0, this.rTc = 0, this.oTc = 0, this.nTc = 0, this.sTc = void 0, this.aTc = [], this.Uxc = void 0, this.Bxc = [], this.KOp = [], this.UDC = void 0
     }
     get Id() {
         return this.FFe
@@ -120,7 +120,7 @@ class RacingBetsLegMatchData {
                     DangoPointCase: "DangoCase7",
                     DangoCamera: "Camera_DangoFocus_7",
                     IsAbuDango: !0
-                }, this.XBp.push(this.UDC)) : (a = "DangoCase" + (t + 1), i = "Camera_DangoFocus_" + (t + 1), s = RacingBetsDefine_1.racingBetsDangoOddsOffsetList[t], a = {
+                }, this.KOp.push(this.UDC)) : (a = "DangoCase" + (t + 1), i = "Camera_DangoFocus_" + (t + 1), s = RacingBetsDefine_1.racingBetsDangoOddsOffsetList[t], a = {
                     UiModelUseWay: 15,
                     DangoId: h.s5n,
                     Odds: h.YZ_,
@@ -128,7 +128,7 @@ class RacingBetsLegMatchData {
                     DangoCamera: i,
                     DangoOffset: s,
                     IsAbuDango: !1
-                }, this.Bxc.push(a), this.XBp.push(a), t++)
+                }, this.Bxc.push(a), this.KOp.push(a), t++)
             }
         } else
             for (const r of e) {
@@ -151,7 +151,7 @@ class RacingBetsLegMatchData {
         var t = this.GetLegMatchState();
         return 4 === t || 5 === t
     }
-    YBp(t) {
+    QOp(t) {
         return ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsGroupMatchData(t)?.ShortName ?? StringUtils_1.EMPTY_STRING
     }
     FQC() {
@@ -177,8 +177,8 @@ class RacingBetsLegMatchData {
                     LegMatchType: this.Type,
                     IsChampion: s && 0 === t,
                     ResultShowType: h,
-                    AdvancedNextMatchName: 0 < r ? this.YBp(r) : StringUtils_1.EMPTY_STRING,
-                    LoserNextMatchName: 0 < n ? this.YBp(n) : StringUtils_1.EMPTY_STRING
+                    AdvancedNextMatchName: 0 < r ? this.QOp(r) : StringUtils_1.EMPTY_STRING,
+                    LoserNextMatchName: 0 < n ? this.QOp(n) : StringUtils_1.EMPTY_STRING
                 };
             i.push(g)
         }
@@ -193,7 +193,7 @@ class RacingBetsLegMatchData {
         Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 58, "RacingBetsLegMatchData Invalid DangoId", ["MatchId", this.Id], ["DangoId", t])
     }
     GetAllDangoActorDataList() {
-        return this.XBp
+        return this.KOp
     }
     GetOddsRewardCount() {
         return Math.ceil(this.BetGearCash * this.Odds / 100)

@@ -30,7 +30,7 @@ class HotFixDownLoadView extends LaunchComponentsAction_1.LaunchComponentsAction
             LauncherLog_1.LauncherLog.Info("HotFixDownLoadView ClickBtnCallback", ["this.SelectTabIndex", this.HF1]), HotFixManager_1.HotFixManager.ResDownLoadType = this.HF1;
             var t = Number(ResourceUpdateManager_1.ResourceDiffUpdaterManager.GetResSize(this.HF1)),
                 e = (HotFixManager_1.HotFixManager.NeedDownLoadByte = t, VideoResUpdate_1.VideoResUpdate.GetFreeSpace());
-            t <= e ? HotFixManager_1.HotFixManager.DownLoadViewChoseDoneCallBack?.() : this.SetFreeSpaceTipsPopActive(!0), this.SetActive(!1)
+            t <= e ? (HotFixManager_1.HotFixManager.DownLoadViewChoseDoneCallBack?.(), HotFixManager_1.HotFixManager.FreeSpaceCheckDoneCallBack?.()) : this.SetFreeSpaceTipsPopActive(!0), this.SetActive(!1)
         }), t.SetText("Download_DownLoadBtnText");
         this.AttachElement(9, HotFixBtnUiItem_1.HotFixBtnUiItem).BindClickCallback(() => {
             this.SetClearSubPackagePopActiveCallBack?.(!0, () => {

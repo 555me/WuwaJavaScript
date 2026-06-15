@@ -18,7 +18,7 @@ exports.stateResolver = {
 };
 class ActivityRoleTrialData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.RoleTrialTaskList = [], this.RoleIdList = [], this.RoleTrialIdList = [], this.RoleBeginEndTimeMap = new Map, this.TrialToIdMap = new Map, this.Z2e = new Map, this.isp = new Map, this.CurrentRoleId = 0, this.eFe = 0
+        super(...arguments), this.RoleTrialTaskList = [], this.RoleIdList = [], this.RoleTrialIdList = [], this.RoleBeginEndTimeMap = new Map, this.TrialToIdMap = new Map, this.Z2e = new Map, this.Wnp = new Map, this.CurrentRoleId = 0, this.eFe = 0
     }
     SetRoleTrialState(t) {
         this.eFe = t
@@ -72,14 +72,14 @@ class ActivityRoleTrialData extends ActivityData_1.ActivityBaseData {
         }
     }
     GetIsNewByRoleId(t) {
-        return this.isp.get(t) ?? !1
+        return this.Wnp.get(t) ?? !1
     }
     RefreshIsNewMap() {
         var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleTrialRemindMap, void 0);
         for (const o of this.RoleTrialTaskList) {
             var e, i = o.Q6n,
                 r = this.RoleBeginEndTimeMap.get(i);
-            r ? (e = TimeUtil_1.TimeUtil.GetServerTime()) < r[0] || e >= r[1] ? this.isp.set(i, !1) : (e = t?.get(this.Id)?.get(i), this.isp.set(i, !(e && e >= r[0]))) : this.isp.set(i, !1)
+            r ? (e = TimeUtil_1.TimeUtil.GetServerTime()) < r[0] || e >= r[1] ? this.Wnp.set(i, !1) : (e = t?.get(this.Id)?.get(i), this.Wnp.set(i, !(e && e >= r[0]))) : this.Wnp.set(i, !1)
         }
     }
     GetConfigByRoleAndInstance(t, e) {
@@ -94,7 +94,7 @@ class ActivityRoleTrialData extends ActivityData_1.ActivityBaseData {
     GetExDataRedPointShowState() {
         for (var [t, e] of this.Z2e)
             if (1 === e && this.RoleIdList.includes(t)) return !0;
-        for (var [i, r] of this.isp)
+        for (var [i, r] of this.Wnp)
             if (r && this.RoleIdList.includes(i)) return !0;
         return !1
     }
@@ -102,14 +102,14 @@ class ActivityRoleTrialData extends ActivityData_1.ActivityBaseData {
         if (0 === this.Z2e.size) return !1;
         for (const t of this.Z2e.values())
             if (2 !== t) return !1;
-        for (const e of this.isp.values())
+        for (const e of this.Wnp.values())
             if (e) return !1;
         return !0
     }
     SaveRemindTime(t) {
         let e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleTrialRemindMap, void 0),
             i = (e = e || new Map).get(this.Id);
-        i || (i = new Map, e.set(this.Id, i)), i.set(t, TimeUtil_1.TimeUtil.GetServerTime()), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleTrialRemindMap, e), this.isp.set(t, !1)
+        i || (i = new Map, e.set(this.Id, i)), i.set(t, TimeUtil_1.TimeUtil.GetServerTime()), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleTrialRemindMap, e), this.Wnp.set(t, !1)
     }
 }
 exports.ActivityRoleTrialData = ActivityRoleTrialData;

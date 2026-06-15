@@ -12,7 +12,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     TICK_INTERVAL_FRAME_AT_MORE = 2;
 class BuffItemSimpleContainer {
     constructor() {
-        this.dkn = [], this.gkn = new Map, this.fkn = [], this._nt = [], this.nQp = new BuffItemPool_1.BuffItemPool, this.pkn = void 0, this.aa = 0, this.rJl = !1, this.PGl = 0
+        this.dkn = [], this.gkn = new Map, this.fkn = [], this._nt = [], this.so0 = new BuffItemPool_1.BuffItemPool, this.pkn = void 0, this.aa = 0, this.rJl = !1, this.PGl = 0
     }
     Init(t, e = MAX_ITEM_COUNT, i = !1) {
         this.pkn = t, this.aa = e, this.rJl = i
@@ -28,7 +28,7 @@ class BuffItemSimpleContainer {
             }
             for (let t = this._nt.length - 1; 0 <= t; t--) {
                 var r = this._nt[t];
-                r.TickHiding(e) || (this._nt.splice(t, 1), r.GetRootItem().SetHierarchyIndex(this.dkn.length + this._nt.length), this.nQp.RecycleBuffItem(r))
+                r.TickHiding(e) || (this._nt.splice(t, 1), r.GetRootItem().SetHierarchyIndex(this.dkn.length + this._nt.length), this.so0.RecycleBuffItem(r))
             }
         }
     }
@@ -92,7 +92,7 @@ class BuffItemSimpleContainer {
         i < 0 || (this.dkn.splice(i, 1), i < this.aa && (this.DeactivateBuffItem(t, e), this.dkn.length >= this.aa) && ((i = this.dkn[this.aa - 1]).BuffItem && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "有残留的buffItem引用", ["cueId", i.BuffCueConfig?.Id]), i.BuffItem = this.cst(i.BuffCueConfig), this.mst(i, this.aa - 1, !1)), this.Ikn(t))
     }
     cst(t) {
-        return this.nQp.GetBuffItem(this.pkn, t)
+        return this.so0.GetBuffItem(this.pkn, t)
     }
     mst(t, e, i = !1) {
         var r = t.BuffItem;
@@ -100,13 +100,13 @@ class BuffItemSimpleContainer {
     }
     DeactivateBuffItem(t, e = !1) {
         var i = t.BuffItem;
-        i && (t.BuffItem = void 0, e ? (i.DeactivateWithCloseAnim(), this._nt.push(i)) : (i.Deactivate(), i.GetRootItem().SetHierarchyIndex(this.dkn.length + this._nt.length), this.nQp.RecycleBuffItem(i)))
+        i && (t.BuffItem = void 0, e ? (i.DeactivateWithCloseAnim(), this._nt.push(i)) : (i.Deactivate(), i.GetRootItem().SetHierarchyIndex(this.dkn.length + this._nt.length), this.so0.RecycleBuffItem(i)))
     }
     ClearAll() {
         for (const t of this.dkn) t.BuffItem?.DestroyCompatible();
         this.dkn.length = 0, this.gkn.clear(), this.fkn.length = 0;
         for (const e of this._nt) e.Deactivate(), e.DestroyCompatible();
-        this._nt.length = 0, this.nQp.Clear(), this.PGl = 0
+        this._nt.length = 0, this.so0.Clear(), this.PGl = 0
     }
 }
 exports.BuffItemSimpleContainer = BuffItemSimpleContainer;

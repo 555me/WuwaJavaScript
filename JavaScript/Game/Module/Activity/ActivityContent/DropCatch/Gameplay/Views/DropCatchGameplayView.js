@@ -28,7 +28,7 @@ class DropCatchGameplayView extends UiTickViewBase_1.UiTickViewBase {
         super(...arguments), this.MSr = void 0, this.CQg = void 0, this.QuC = void 0, this.XuC = void 0, this.vQg = void 0, this.rQg = void 0, this.yQg = [], this.YuC = [], this.JuC = void 0, this.NEC = void 0, this.xYg = void 0, this.zuC = void 0, this.aIC = 1, this.hIC = 0, this.lIC = void 0, this._IC = [
             ["idle_L", "idle_R"],
             ["happy_L", "happy_R"]
-        ], this.ysp = void 0, this.EQg = () => {
+        ], this.Msp = void 0, this.EQg = () => {
             this.PlaySequence("Use"), AudioSystem_1.AudioSystem.PostEvent("play_ui_goldcatch_efx_energy_use"), this.MSr.UseRoleSkill()
         }, this.IQg = () => {
             UiManager_1.UiManager.OpenView("DropCatchGameplayPauseView", this.MSr)
@@ -74,11 +74,11 @@ class DropCatchGameplayView extends UiTickViewBase_1.UiTickViewBase {
     OnStart() {
         this.ZuC(), this.bQg()
     }
-    async Ssp() {
+    async Esp() {
         var t = this.MSr.GetGameplayConfig()?.BgRoleId ?? 0;
-        t <= 0 ? this.ysp ? this.ysp.Hide() : this.GetItem(24)?.SetUIActive(!1) : (t = {
+        t <= 0 ? this.Msp ? this.Msp.Hide() : this.GetItem(24)?.SetUIActive(!1) : (t = {
             RoleId: t
-        }, this.ysp ? (this.ysp.OpenParam = t, this.ysp.Show()) : (this.ysp = new DropCatchGameplayRoleView_1.DropCatchGameplayRoleView, await this.ysp.CreateThenShowByActorAsync(this.GetItem(24).GetOwner(), t)), this.ysp.PlayAnimation("idle_L"))
+        }, this.Msp ? (this.Msp.OpenParam = t, this.Msp.Show()) : (this.Msp = new DropCatchGameplayRoleView_1.DropCatchGameplayRoleView, await this.Msp.CreateThenShowByActorAsync(this.GetItem(24).GetOwner(), t)), this.Msp.PlayAnimation("idle_L"))
     }
     bQg() {
         this.JuC || (this.JuC = new DropCatchGameplayPanelViewPool, this.JuC.Init(async () => {
@@ -99,7 +99,7 @@ class DropCatchGameplayView extends UiTickViewBase_1.UiTickViewBase {
         this.JuC?.RecycleAll(), this.NEC?.RecycleAll()
     }
     async ResetView(t) {
-        this.PQg(), this.UpdateScore(), this.UpdateRemainTime(), this.UpdateRoleSkillState(), this.UpdateRoleEnergy(), this.HideMsgView(), this.wQg(), this.RefreshCrazyMode(!1), this.GetText(16)?.SetUIActive(this.MSr.GetEnableDebug()), this.xYg?.Destroy(), this.xYg = void 0, this.LgC(), this.bgC(), this.gFm(), this.GetItem(21)?.SetUIActive(!1), t && this.UiViewSequence?.StopPrevSequence(!1), this.CQg?.Reset(), await Promise.all([this.t5t(), this.Ssp()])
+        this.PQg(), this.UpdateScore(), this.UpdateRemainTime(), this.UpdateRoleSkillState(), this.UpdateRoleEnergy(), this.HideMsgView(), this.wQg(), this.RefreshCrazyMode(!1), this.GetText(16)?.SetUIActive(this.MSr.GetEnableDebug()), this.xYg?.Destroy(), this.xYg = void 0, this.LgC(), this.bgC(), this.gFm(), this.GetItem(21)?.SetUIActive(!1), t && this.UiViewSequence?.StopPrevSequence(!1), this.CQg?.Reset(), await Promise.all([this.t5t(), this.Esp()])
     }
     async CreateFloatEffView(t, i) {
         var e, s = this.MSr.GetGameplayLogic()?.GetGameplayRoleMgr().GetRole()?.GetFloatEffPos();

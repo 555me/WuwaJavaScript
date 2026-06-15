@@ -13,5 +13,5 @@ Object.defineProperty(exports, "__esModule", {
 const EntityComponent_1 = require("../../../Core/Entity/EntityComponent"),
     RegisterComponent_1 = require("../../../Core/Entity/RegisterComponent");
 let SceneItemGroupAiComponent = class SceneItemGroupAiComponent extends EntityComponent_1.EntityComponent {};
-SceneItemGroupAiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(291)], SceneItemGroupAiComponent), exports.SceneItemGroupAiComponent = SceneItemGroupAiComponent;
+SceneItemGroupAiComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(292)], SceneItemGroupAiComponent), exports.SceneItemGroupAiComponent = SceneItemGroupAiComponent;
 //# sourceMappingURL=SceneItemGroupAiComponent.js.map

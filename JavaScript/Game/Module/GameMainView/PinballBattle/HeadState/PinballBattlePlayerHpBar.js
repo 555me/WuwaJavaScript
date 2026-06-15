@@ -15,17 +15,17 @@ const puerts_1 = require("puerts"),
     maxShieldType = 50;
 class PinballBattlePlayerHpBar extends PinballBattleHeadStateUiBase_1.PinballBattleHeadStateUiBase {
     constructor() {
-        super(...arguments), this.dFe = void 0, this.zgC = void 0, this.ZgC = void 0, this.GTp = 0, this.dLp = void 0, this.rUp = void 0, this.oCC = void 0, this.oUp = void 0, this.nUp = (t, e) => {
-            this.sUp()
-        }, this.cqp = (t, e) => {
+        super(...arguments), this.dFe = void 0, this.zgC = void 0, this.ZgC = void 0, this.QLp = 0, this.EAp = void 0, this.dkp = void 0, this.oCC = void 0, this.mkp = void 0, this.gkp = (t, e) => {
+            this.fkp()
+        }, this.i4p = (t, e) => {
             this.dFe === t && this.SetUiActive(e)
-        }, this.MCp = t => {
-            this.dFe === t && this.NTp?.AddRoleChargeMaxEffectBuff(t)
-        }, this.ECp = t => {
-            this.dFe === t && this.NTp?.RemoveRoleChargeMaxEffectBuff(t)
+        }, this.t0p = t => {
+            this.dFe === t && this.zLp?.AddRoleChargeMaxEffectBuff(t)
+        }, this.i0p = t => {
+            this.dFe === t && this.zLp?.RemoveRoleChargeMaxEffectBuff(t)
         }
     }
-    get NTp() {
+    get zLp() {
         return ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController
     }
     OnRegisterComponent() {
@@ -44,43 +44,43 @@ class PinballBattlePlayerHpBar extends PinballBattleHeadStateUiBase_1.PinballBat
         await super.OnBeforeStartAsync()
     }
     OnStart() {
-        this.zgC = this.GetSprite(4), this.ZgC = this.GetSprite(3), this.GTp = this.zgC?.Width ?? 0;
+        this.zgC = this.GetSprite(4), this.ZgC = this.GetSprite(3), this.QLp = this.zgC?.Width ?? 0;
         var t = new UE.Rotator(180, 0, 0);
-        this.RootItem?.SetUIRelativeRotation(t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballRoleChargeMax, this.MCp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballRoleUseSkill, this.ECp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballRoleStateChange, this.cqp), super.OnStart()
+        this.RootItem?.SetUIRelativeRotation(t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballRoleChargeMax, this.t0p), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballRoleUseSkill, this.i0p), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballRoleStateChange, this.i4p), super.OnStart()
     }
     OnBeforeDestroy() {
-        super.OnBeforeDestroy(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballRoleChargeMax, this.MCp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballRoleUseSkill, this.ECp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballRoleStateChange, this.cqp), this.dLp?.Destroy(), this.rUp?.Destroy(), this.UnBindShieldDelegate()
+        super.OnBeforeDestroy(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballRoleChargeMax, this.t0p), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballRoleUseSkill, this.i0p), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballRoleStateChange, this.i4p), this.EAp?.Destroy(), this.dkp?.Destroy(), this.UnBindShieldDelegate()
     }
     OnUpdateByHeadInfo(t) {
         void 0 === this.dFe && (e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel, this.dFe = e.GetRoleIdByEntityId(t.EntityId), e = e.KscEntities.get(t.EntityId)?.KscEntity?.SkillComp_?.AttrSet_, this.oCC = e) && this.BindShieldDelegate(e), this.UpdateHeadStateLocation(t.Location);
         var e = t.CurHp / t.MaxHp,
-            t = this.mLp(e);
-        this.gLp(t)
+            t = this.IAp(e);
+        this.TAp(t)
     }
-    mLp(t) {
-        return MathUtils_1.MathUtils.Lerp(-this.GTp, HP_BAR_DEFAULT_OFFSET_X, t)
+    IAp(t) {
+        return MathUtils_1.MathUtils.Lerp(-this.QLp, HP_BAR_DEFAULT_OFFSET_X, t)
     }
-    gLp(t, e = .3) {
+    TAp(t, e = .3) {
         var i;
-        this.zgC && (this.dLp || (this.dLp = new LguiFloatTween_1.LguiFloatTween), i = this.zgC.GetAnchorOffsetX() ?? 0, Math.abs(i - t) < .01 || (this.dLp.BindUpdateTween(t => {
+        this.zgC && (this.EAp || (this.EAp = new LguiFloatTween_1.LguiFloatTween), i = this.zgC.GetAnchorOffsetX() ?? 0, Math.abs(i - t) < .01 || (this.EAp.BindUpdateTween(t => {
             this.zgC?.SetAnchorOffsetX(t)
-        }), this.dLp.PlayTween(i, t, e)))
+        }), this.EAp.PlayTween(i, t, e)))
     }
     BindShieldDelegate(t) {
-        this.UnBindShieldDelegate(), this.oUp = (0, puerts_1.toManualReleaseDelegate)(this.nUp), t.AssignAttrListen(curShieldType, this.oUp), t.AssignAttrListen(maxShieldType, this.oUp), this.sUp(!0)
+        this.UnBindShieldDelegate(), this.mkp = (0, puerts_1.toManualReleaseDelegate)(this.gkp), t.AssignAttrListen(curShieldType, this.mkp), t.AssignAttrListen(maxShieldType, this.mkp), this.fkp(!0)
     }
     UnBindShieldDelegate() {
-        void 0 !== this.oCC && (this.oCC.RemoveAttrListen(curShieldType, this.oUp), this.oCC.RemoveAttrListen(maxShieldType, this.oUp), (0, puerts_1.releaseManualReleaseDelegate)(this.nUp), this.oUp = void 0)
+        void 0 !== this.oCC && (this.oCC.RemoveAttrListen(curShieldType, this.mkp), this.oCC.RemoveAttrListen(maxShieldType, this.mkp), (0, puerts_1.releaseManualReleaseDelegate)(this.gkp), this.mkp = void 0)
     }
-    hUp(t, e = .3) {
+    pkp(t, e = .3) {
         var i;
-        this.ZgC && (this.rUp || (this.rUp = new LguiFloatTween_1.LguiFloatTween), i = this.ZgC.GetFillAmount() ?? 0, Math.abs(i - t) < .001 || (this.rUp.BindUpdateTween(t => {
+        this.ZgC && (this.dkp || (this.dkp = new LguiFloatTween_1.LguiFloatTween), i = this.ZgC.GetFillAmount() ?? 0, Math.abs(i - t) < .001 || (this.dkp.BindUpdateTween(t => {
             this.ZgC?.SetFillAmount(t)
-        }), this.rUp.PlayTween(i, t, e)))
+        }), this.dkp.PlayTween(i, t, e)))
     }
-    sUp(t) {
+    fkp(t) {
         var e;
-        this.oCC && this.ZgC && (e = (this.oCC.Attrs_.Get(curShieldType) ?? 0) / (this.oCC.Attrs_.Get(maxShieldType) ?? 1), t ? this.ZgC.SetFillAmount(e) : this.hUp(e))
+        this.oCC && this.ZgC && (e = (this.oCC.Attrs_.Get(curShieldType) ?? 0) / (this.oCC.Attrs_.Get(maxShieldType) ?? 1), t ? this.ZgC.SetFillAmount(e) : this.pkp(e))
     }
 }
 exports.PinballBattlePlayerHpBar = PinballBattlePlayerHpBar;

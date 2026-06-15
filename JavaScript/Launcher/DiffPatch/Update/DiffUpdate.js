@@ -44,12 +44,12 @@ class DiffUpdate {
         LauncherLog_1.LauncherLog.Info("check has content on remote", ["forceUpdate", this.T1a], ["updateType", EUpdateType[this.sOc]]);
         var e, t = "diffUpdate_checkContentOnRemote",
             i = (this.Agc && ((e = new HotPatchLogReport_1.HotPatchLog).s_step_id = t, this.Agc.Start(e)), await this.Rgc?.ShowInfo(!1, "CheckResourceVersion", !0), await this.Rgc?.WaitFrame(), new Array);
-        for (const n of this.Lgc) {
-            var a = n.GetManifestHash(),
-                o = n.GetManifestSavePath(),
-                s = n.GetRemoteManifestRoute(),
+        for (const r of this.Lgc) {
+            var a = r.GetManifestHash(),
+                o = r.GetManifestSavePath(),
+                s = r.GetRemoteManifestRoute(),
                 o = this.xgc(o, a, s);
-            o && i.push(o), n.MustRevertVersion() && (a = n.GetRevertManifestHash(), s = n.GetRevertManifestPath(), o = n.GetRemoteRevertManifestRoute(), s = this.xgc(s, a, o)) && i.push(s)
+            o && i.push(o), r.MustRevertVersion() && (a = r.GetRevertManifestHash(), s = r.GetRevertManifestPath(), o = r.GetRemoteRevertManifestRoute(), s = this.xgc(s, a, o)) && i.push(s)
         }
         return this.Agc && ((e = new HotPatchLogReport_1.HotPatchLog).s_step_id = t, this.Agc.End(e)), i
     }
@@ -88,50 +88,74 @@ class DiffUpdate {
         var e = "diffUpdate_resolveManifests",
             t = new HotPatchLogReport_1.HotPatchLog;
         t.s_step_id = e, this.Agc?.Start(t), await this.Rgc?.ShowInfo(!1, "ResolveIndexFile"), await this.Rgc?.WaitFrame();
-        for (const s of this.Lgc)
-            if (s.NeedProcessUpdate(this.T1a)) {
-                var i = !1;
-                let e = "";
-                if (s.GetManifestHash()) {
-                    var a = s.GetManifestSavePath();
-                    if ([i, e] = this.Ugc(a), !i) return !1
-                }
-                let t = void 0;
-                var o, a = !1;
-                if (s.MustRevertVersion()) {
-                    if ([a, t] = this.Ugc(s.GetRevertManifestPath()), !a) return !1;
-                    if (!t || t.length <= 0) continue
-                }!e || e.length <= 0 || (i = LauncherSerialize_1.LauncherJson.Parse(e), o = t && 0 < t.length ? LauncherSerialize_1.LauncherJson.Parse(t) : void 0, s.SetManifest(i, o), s.CollectAllFiles())
-            } t = new HotPatchLogReport_1.HotPatchLog;
+        for (const n of this.Lgc)
+            if (n.NeedProcessUpdate(this.T1a))
+                if (n.IsAggregatedManifest()) {
+                    if (!n.GetManifestHash()) continue;
+                    LauncherLog_1.LauncherLog.Info("解析聚合清单", ["manifest", n.GetManifestSavePath()]);
+                    var [i, a] = this.Ugc(n.GetManifestSavePath());
+                    if (!i || !a) return !1;
+                    let e = void 0;
+                    if (n.MustRevertVersion()) {
+                        var [i, o] = this.Ugc(n.GetRevertManifestPath());
+                        if (!i) return !1;
+                        e = o
+                    }
+                    ResPackageInfo_1.ResPackageInfo.BuildAggregatedItems(a, e)
+                } else {
+                    i = !1;
+                    let e = "";
+                    if (n.GetManifestHash()) {
+                        o = n.GetManifestSavePath();
+                        if ([i, e] = this.Ugc(o), !i) return !1
+                    }
+                    let t = void 0;
+                    var s, r, a = !1;
+                    if (n.MustRevertVersion()) {
+                        if ([a, t] = this.Ugc(n.GetRevertManifestPath()), !a) return !1;
+                        if (!t || t.length <= 0) continue
+                    }!e || e.length <= 0 || (s = LauncherSerialize_1.LauncherJson.Parse(e), r = t && 0 < t.length ? LauncherSerialize_1.LauncherJson.Parse(t) : void 0, n.SetManifest(s, r), n.CollectAllFiles())
+                } t = new HotPatchLogReport_1.HotPatchLog;
         return t.s_step_id = e, this.Agc?.End(t), !0
+    }
+    ForEachExpectedTargetFile(e) {
+        for (const t of this.Lgc) t.NeedProcessUpdate(this.T1a) && t.EnumerateExpectedTargetFiles(e)
+    }
+    ForEachExpectedExtraTargetFile(e) {
+        if (this.R2f && 0 < this.R2f.length)
+            for (const a of this.R2f) {
+                var t = a.LocalPath.replace(/\\/g, "/"),
+                    i = t.lastIndexOf("/");
+                e(t.substring(i + 1), a.Hash, a.Size, a.LocalPath)
+            }
     }
     async AnalyzeRequireFiles(e = EUpdateMode.All, t = !1, i = !1) {
         LauncherLog_1.LauncherLog.Info("analyze all resource files", ["forceUpdate", this.T1a], ["updateType", EUpdateType[this.sOc]]);
-        var a, o, s, n, r = "diffUpdate_analyze_res_files",
+        var a, o, s, r, n = "diffUpdate_analyze_res_files",
             h = new HotPatchLogReport_1.HotPatchLog,
-            h = (h.s_step_id = r, this.Agc?.Start(h), new HotPatchLogReport_1.HotPatchLog);
-        h.s_step_id = r, await this.Rgc?.ShowInfo(!0, void 0), await this.Rgc?.WaitFrame();
+            h = (h.s_step_id = n, this.Agc?.Start(h), new HotPatchLogReport_1.HotPatchLog);
+        h.s_step_id = n, await this.Rgc?.ShowInfo(!0, void 0), await this.Rgc?.WaitFrame();
         let c = 0n,
             d = 0n,
             p = 0n,
             l = [],
             u = [];
-        for (const x of this.Lgc) x.NeedProcessUpdate(this.T1a) && ([a, , , o, s, n] = x.AnalyzeRequireFiles(), d += s, p += o, c += n, u = u.concat(a));
+        for (const x of this.Lgc) x.NeedProcessUpdate(this.T1a) && ([a, , , o, s, r] = x.AnalyzeRequireFiles(), d += s, p += o, c += r, u = u.concat(a));
         l = l.concat(this.b2f), u = u.concat(this.R2f);
         let f = d,
             _ = d - p;
-        for (const P of l) f += P.ExpectSize, _ += P.GetLocalSize();
-        var w, L, g, r = ResPackageInfo_1.ResPackageInfo.GetResSaveDir(),
-            [U, v] = ResPackageInfo_1.ResPackageInfo.GetTotalAndFreeSpace(r),
+        for (const E of l) f += E.ExpectSize, _ += E.GetLocalSize();
+        var w, L, g, n = ResPackageInfo_1.ResPackageInfo.GetResSaveDir(),
+            [U, v] = ResPackageInfo_1.ResPackageInfo.GetTotalAndFreeSpace(n),
             T = f - _ + 10n * 1024n * 1024n,
             D = T < v;
         if (e === EUpdateMode.All || e === EUpdateMode.Diff) {
             if (D) return this.Agc?.End(h), [!0, u, T, EUpdateMode.Diff, _, f];
             if (e === EUpdateMode.Diff) return LauncherLog_1.LauncherLog.Info("only analyze resource files for diff path."), this.Agc?.End(h), [!1, u, T, EUpdateMode.Diff, _, f];
-            LauncherLog_1.LauncherLog.Info("re analyze all resource files, because space not enough.", ["path", r], ["totalSpace", U], ["freeSpace", v], ["needSpace", T], ["forceUpdate", this.T1a], ["updateType", EUpdateType[this.sOc]]);
+            LauncherLog_1.LauncherLog.Info("re analyze all resource files, because space not enough.", ["path", n], ["totalSpace", U], ["freeSpace", v], ["needSpace", T], ["forceUpdate", this.T1a], ["updateType", EUpdateType[this.sOc]]);
             var y = new HotPatchLogReport_1.HotPatchLog;
             y.s_step_id = "diffUpdate_reanalyze_res_files", y.s_step_result = LauncherSerialize_1.LauncherJson.Stringify({
-                Path: r,
+                Path: n,
                 TotalSpace: U,
                 FreeSpace: v,
                 NeedSpace: T
@@ -139,7 +163,7 @@ class DiffUpdate {
         }
         if (Platform_1.Platform.IsMobilePlatform() && t && !i && e === EUpdateMode.All) {
             let e = 0n;
-            for (const E of u) e += E.Size;
+            for (const P of u) e += P.Size;
             y = c;
             if (await this.CheckUsedPatch(T, e, y)) return LauncherLog_1.LauncherLog.Info("Selected patch mode after cleaning space "), this.Agc?.End(h), [!0, u, T, EUpdateMode.Diff, _, f]
         }
@@ -147,7 +171,7 @@ class DiffUpdate {
         for (const H of this.Lgc) H.NeedProcessUpdate(this.T1a) && ([w, , , L, g] = H.AnalyzeRequireFiles(!0), d += g, p += L, u = u.concat(w));
         l = l.concat(this.b2f), u = u.concat(this.R2f), f = d, _ = d - p;
         for (const R of l) f += R.ExpectSize, _ += R.GetLocalSize();
-        return [U, v] = ResPackageInfo_1.ResPackageInfo.GetTotalAndFreeSpace(r), D = (T = f - _ + 10n * 1024n * 1024n) < v, LauncherLog_1.LauncherLog.Info("analyze space of all resource files is not enough.", ["path", r], ["totalSpace", U], ["freeSpace", v], ["needSpace", T], ["forceUpdate", this.T1a], ["updateType", EUpdateType[this.sOc]]), this.Agc?.End(h), [D, u, T, EUpdateMode.Full, _, f]
+        return [U, v] = ResPackageInfo_1.ResPackageInfo.GetTotalAndFreeSpace(n), D = (T = f - _ + 10n * 1024n * 1024n) < v, LauncherLog_1.LauncherLog.Info("analyze space of all resource files is not enough.", ["path", n], ["totalSpace", U], ["freeSpace", v], ["needSpace", T], ["forceUpdate", this.T1a], ["updateType", EUpdateType[this.sOc]]), this.Agc?.End(h), [D, u, T, EUpdateMode.Full, _, f]
     }
     async DownloadFiles(e, t, i = !1) {
         LauncherLog_1.LauncherLog.Info("begin download files.", ["fileCount", e.length], ["bgDownload", i], ["forceUpdate", this.T1a], ["updateType", EUpdateType[this.sOc]]);
@@ -158,17 +182,17 @@ class DiffUpdate {
         a = BigInt(2097152);
         let s = 0n;
         for (const c of e) {
-            var n = new RequireFileInfo_1.DestFileInfo(c.LocalPath, c.LocalPath, c.Size, c.RemoteRoute, c.Hash);
-            s += n.GetLocalSize()
+            var r = new RequireFileInfo_1.DestFileInfo(c.LocalPath, c.LocalPath, c.Size, c.RemoteRoute, c.Hash);
+            s += r.GetLocalSize()
         }
         LauncherLog_1.LauncherLog.Info("begin download files, space info.", ["needSpace", t], ["localSaved", s]);
-        var r = new HotPatchLogReport_1.HotPatchLog,
-            h = (r.s_step_id = "diffUpdate_download_files_space_info", {
+        var n = new HotPatchLogReport_1.HotPatchLog,
+            h = (n.s_step_id = "diffUpdate_download_files_space_info", {
                 NeedSpace: t,
                 LocalSaved: s
             }),
-            h = (r.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(h), this.Agc?.Event(r), s = (s = t - s) >= a ? s : a, await this.DoesSavedDirHaveEnoughSpace(s));
-        return !!h && ((r = new HotPatchLogReport_1.HotPatchLog).s_step_id = "diffUpdate_download_files_spaceEnough", this.Agc?.Event(r), await this.Rgc?.ShowInfo(!0, void 0), i ? (t = await this.Dgc(e), await this.Rgc?.WaitFrame(), this.Agc?.End(o), t) : (a = await this.Bgc(e), await this.Rgc?.WaitFrame(), this.Agc?.End(o), a))
+            h = (n.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(h), this.Agc?.Event(n), s = (s = t - s) >= a ? s : a, await this.DoesSavedDirHaveEnoughSpace(s));
+        return !!h && ((n = new HotPatchLogReport_1.HotPatchLog).s_step_id = "diffUpdate_download_files_spaceEnough", this.Agc?.Event(n), await this.Rgc?.ShowInfo(!0, void 0), i ? (t = await this.Dgc(e), await this.Rgc?.WaitFrame(), this.Agc?.End(o), t) : (a = await this.Bgc(e), await this.Rgc?.WaitFrame(), this.Agc?.End(o), a))
     }
     async ExecutePatch() {
         LauncherLog_1.LauncherLog.Info("begin to execute patch res.", ["forceUpdate", this.T1a], ["updateType", EUpdateType[this.sOc]]);
@@ -180,23 +204,23 @@ class DiffUpdate {
             o = [],
             s = !1;
         for (const _ of this.Lgc) _.NeedProcessUpdate(this.T1a) && _.NeedPatch() && (s || (await this.Rgc?.ShowInfo(!0, void 0), s = !0), a += _.PatchTotalSize());
-        let n = !0,
-            r = 0n,
+        let r = !0,
+            n = 0n,
             h = 0n;
         const c = e => {
-            e < h && n && (r += h), h = e;
-            var e = +Number(r + h) / Number(a),
+            e < h && r && (n += h), h = e;
+            var e = +Number(n + h) / Number(a),
                 t = (LauncherLog_1.LauncherLog.Debug("patch 进度", ["progress", e]), "" + (100 * e).toFixed(0));
-            this.Rgc?.UpdateProgress(!0, e, "BinPatchProgress", t), this.Rgc?.IsCompatible() && this.Rgc?.UpdatePatchProgress(0n, r + h, a, 0n)
+            this.Rgc?.UpdateProgress(!0, e, "BinPatchProgress", t), this.Rgc?.IsCompatible() && this.Rgc?.UpdatePatchProgress(0n, n + h, a, 0n)
         };
         var d = async (e, t) => {
             return await this.Rgc?.ShowDialog(!0, "HotFixTipsTitle", "BinPatchFailed", "HotFixQuit", "HotFixRetry", void 0, "" + TsPatchApi_1.EKuroPatchResult[e]).catch(e => {
                 LauncherLog_1.LauncherLog.ErrorWithStack("弹窗异常（二进制Patch失败）", e)
-            }) ? (n = !1, t()) : (i = !1, this.sOc === EUpdateType.NormalUpdate && AppUtil_1.AppUtil.QuitGame("bin patch failed"), await this.Rgc?.WaitFrame(), {
+            }) ? (r = !1, t()) : (i = !1, this.sOc === EUpdateType.NormalUpdate && AppUtil_1.AppUtil.QuitGame("bin patch failed"), await this.Rgc?.WaitFrame(), {
                 Success: !0
             })
         };
-        for (const w of this.Lgc) w.NeedProcessUpdate(this.T1a) && w.NeedPatch() && (n = !0, await (0, ProcedureUtil_1.whetherRepeatDoOnFailedAsync)(async () => {
+        for (const w of this.Lgc) w.NeedProcessUpdate(this.T1a) && w.NeedPatch() && (r = !0, await (0, ProcedureUtil_1.whetherRepeatDoOnFailedAsync)(async () => {
             var [e, t, i] = await w.ExecutePatch(c);
             return e && (o = o.concat(i)), {
                 Success: e,
@@ -220,18 +244,18 @@ class DiffUpdate {
         if (s.s_step_id = o, !i) return this.Agc?.End(s), !0;
         if (e.length <= 0) return this.Agc?.End(s), !0;
         o = BigInt(2097152);
-        let n = 0n;
+        let r = 0n;
         for (const d of e) {
-            var r = new RequireFileInfo_1.DestFileInfo(d.LocalPath, d.LocalPath, d.Size, d.RemoteRoute, d.Hash);
-            n += r.GetLocalSize()
+            var n = new RequireFileInfo_1.DestFileInfo(d.LocalPath, d.LocalPath, d.Size, d.RemoteRoute, d.Hash);
+            r += n.GetLocalSize()
         }
-        LauncherLog_1.LauncherLog.Info("will download miss files, space info.", ["needSpace", t], ["localSaved", n]);
+        LauncherLog_1.LauncherLog.Info("will download miss files, space info.", ["needSpace", t], ["localSaved", r]);
         var i = new HotPatchLogReport_1.HotPatchLog,
             h = (i.s_step_id = "diffUpdate_download_missing_files_space_info", {
                 NeedSpace: t,
-                LocalSaved: n
+                LocalSaved: r
             }),
-            h = (i.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(h), this.Agc?.Event(i), n = (n = t - n) >= o ? n : o, await this.DoesSavedDirHaveEnoughSpace(n));
+            h = (i.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(h), this.Agc?.Event(i), r = (r = t - r) >= o ? r : o, await this.DoesSavedDirHaveEnoughSpace(r));
         if (!h) return !1;
         i = new HotPatchLogReport_1.HotPatchLog;
         i.s_step_id = "diffUpdate_download_missing_files_spaceEnough", this.Agc?.Event(i), await this.Rgc?.ShowInfo(!0, void 0);
@@ -282,7 +306,7 @@ class DiffUpdate {
         for (const s of this.Lgc)
             if (s.NeedProcessUpdate(this.T1a)) {
                 var e, t, i, [a, o] = s.GetMountInfos();
-                for (const n of a) UE.KuroPakMountStatic.UnmountPak(n);
+                for (const r of a) UE.KuroPakMountStatic.UnmountPak(r);
                 for ([e, t, i] of o) UE.KuroPakMountStatic.MountPak(e, i), Platform_1.Platform.IsCloudGame() || UE.KuroPakMountStatic.AddSha1Check(e, t)
             } Platform_1.Platform.IsCloudGame() || UE.KuroPakMountStatic.StartSha1Check()
     }
@@ -294,15 +318,15 @@ class DiffUpdate {
             var a, o, s;
             p.NeedProcessUpdate(this.T1a) && ([a, , , o, s] = p.AnalyzeRequireFiles(), e += s, t += o, i = i.concat(a))
         }
-        let n = e - t;
-        for (const l of this.b2f) e += l.ExpectSize, n += l.GetLocalSize();
-        let r = 0n;
-        for (const u of i) r += u.Size;
-        for (const f of this.R2f) r += f.Size;
+        let r = e - t;
+        for (const l of this.b2f) e += l.ExpectSize, r += l.GetLocalSize();
+        let n = 0n;
+        for (const u of i) n += u.Size;
+        for (const f of this.R2f) n += f.Size;
         var h = ResPackageInfo_1.ResPackageInfo.GetResSaveDir(),
             [, c] = ResPackageInfo_1.ResPackageInfo.GetTotalAndFreeSpace(h),
-            d = e - n + 10n * 1024n * 1024n;
-        return LauncherLog_1.LauncherLog.Info("calc need size info.", ["path", h], ["needSize", d], ["freeSize", c], ["savedSize", n], ["totalNeed", e], ["totalReqFileSize", r]), [d, c, n, e, r]
+            d = e - r + 10n * 1024n * 1024n;
+        return LauncherLog_1.LauncherLog.Info("calc need size info.", ["path", h], ["needSize", d], ["freeSize", c], ["savedSize", r], ["totalNeed", e], ["totalReqFileSize", n]), [d, c, r, e, n]
     }
     Stop() {
         this.Pgc = !0, this.wgc?.CancelDownload(), this.JSr?.Cancel()
@@ -320,10 +344,10 @@ class DiffUpdate {
     async Bgc(e) {
         let h = 0n;
         const i = [];
-        for (const n of e) {
+        for (const r of e) {
             var t = new UrlPrefixDownload_1.RequestFileInfo,
-                t = (t.FileName = n.LocalPath, t.SavePath = n.LocalPath, t.HashString = n.Hash, t.Size = n.Size, t.Url = n.RemoteRoute, t.bUseDownloadCache = !0, i.push(t), t.SavePath.substring(0, t.SavePath.lastIndexOf("/")));
-            UE.BlueprintPathsLibrary.DirectoryExists(t) || UE.KuroLauncherLibrary.MakeDirectory(t), h += n.Size
+                t = (t.FileName = r.LocalPath, t.SavePath = r.LocalPath, t.HashString = r.Hash, t.Size = r.Size, t.Url = r.RemoteRoute, t.bUseDownloadCache = !0, i.push(t), t.SavePath.substring(0, t.SavePath.lastIndexOf("/")));
+            UE.BlueprintPathsLibrary.DirectoryExists(t) || UE.KuroLauncherLibrary.MakeDirectory(t), h += r.Size
         }
         const c = 0n;
         let d = 0,
@@ -335,7 +359,7 @@ class DiffUpdate {
             a = (e, t, i, a, o) => {
                 _.set(e, o);
                 let s = 0n;
-                for (var [n, r] of _) s += r;
+                for (var [r, n] of _) s += n;
                 f += i;
                 var e = (new Date).getTime(),
                     o = e - p;
@@ -380,10 +404,10 @@ class DiffUpdate {
             i = new HotPatchLogReport_1.HotPatchLog;
         i.s_step_id = t, this.Agc?.Start(i);
         const o = new Array;
-        let r = 0n;
+        let n = 0n;
         for (const y of e) {
             var a = new UrlPrefixDownload_1.RequestFileInfo,
-                a = (a.FileName = y.LocalPath, a.SavePath = y.LocalPath, a.Url = y.RemoteRoute, a.Size = y.Size, a.HashString = y.Hash, a.bUseDownloadCache = !0, r += y.Size, o.push(a), a.SavePath.substring(0, a.SavePath.lastIndexOf("/")));
+                a = (a.FileName = y.LocalPath, a.SavePath = y.LocalPath, a.Url = y.RemoteRoute, a.Size = y.Size, a.HashString = y.Hash, a.bUseDownloadCache = !0, n += y.Size, o.push(a), a.SavePath.substring(0, a.SavePath.lastIndexOf("/")));
             UE.BlueprintPathsLibrary.DirectoryExists(a) || UE.KuroLauncherLibrary.MakeDirectory(a)
         }
         let h = 0n,
@@ -396,14 +420,14 @@ class DiffUpdate {
             _ = 0n;
         const s = (e, t, i, a, o) => {
             d.set(e, o), c = 0n;
-            for (var [s, n] of d) c += n;
+            for (var [s, r] of d) c += r;
             h = c, _ += i;
-            e = (new Date).getTime(), o = e - l, (f -= o) < 0 && e !== p && (f = 500, u = 1000n * _ / (BigInt(e) - BigInt(p)), _ = 0n, p = e), l = e, i = 100n * c / r, o = Number(i) / 100;
-            this.Rgc?.UpdatePatchDownProgress(!1, o, t, LauncherTextLib_1.LauncherTextLib.DownloadSpeedFormat(u), LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(c), LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(r)).catch(e => {
+            e = (new Date).getTime(), o = e - l, (f -= o) < 0 && e !== p && (f = 500, u = 1000n * _ / (BigInt(e) - BigInt(p)), _ = 0n, p = e), l = e, i = 100n * c / n, o = Number(i) / 100;
+            this.Rgc?.UpdatePatchDownProgress(!1, o, t, LauncherTextLib_1.LauncherTextLib.DownloadSpeedFormat(u), LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(c), LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(n)).catch(e => {
                 LauncherLog_1.LauncherLog.ErrorWithStack("ui显示评估进度出现异常", e)
             })
         };
-        let n = !1,
+        let r = !1,
             w = !1,
             L = 0;
         if (this.tyr = e => {
@@ -411,7 +435,7 @@ class DiffUpdate {
             }, i = await this.ryr(async () => {
                 this.wgc = new UrlPrefixDownload_1.UrlPrefixDownload;
                 var e = await this.wgc.StartEvaluatePrefix(o, !0, s);
-                return n = e.Complete, L = e.FileIndex, LauncherLog_1.LauncherLog.Info("评估结束", ["completeEvaluate", n], ["startIndex", L], ["fileCount", o.length]), L >= o.length ? {
+                return r = e.Complete, L = e.FileIndex, LauncherLog_1.LauncherLog.Info("评估结束", ["completeEvaluate", r], ["startIndex", L], ["fileCount", o.length]), L >= o.length ? {
                     Success: w = !0,
                     DownloadState: DownloadDefine_1.EDownloadState.Success,
                     HttpCode: 0
@@ -431,13 +455,13 @@ class DiffUpdate {
         const v = UE.NewArray(UE.KuroRequestDownloadInfo);
         let T = 0;
         h = 0n;
-        for (const P of o) ++T < L ? h += P.Size : T === L && c - h === P.Size ? h += P.Size : ((g = new UE.KuroRequestDownloadInfo).FileName = P.FileName, g.HashString = P.HashString, g.SavePath = P.SavePath, g.Size = P.Size, g.Url = P.Url, v.Add(g));
+        for (const E of o) ++T < L ? h += E.Size : T === L && c - h === E.Size ? h += E.Size : ((g = new UE.KuroRequestDownloadInfo).FileName = E.FileName, g.HashString = E.HashString, g.SavePath = E.SavePath, g.Size = E.Size, g.Url = E.Url, v.Add(g));
         this.JSr = void 0;
         const D = (e, t) => {
             var i, a = o[e]?.FileName;
-            a && (a = cpp_1.KuroApplication.IsBuildShipping() ? o[e]?.HashString : a, i = (e = (new Date).getTime()) - l, (f -= i) < 0 && (f = 500, u = BigInt(this.JSr.GetBpsSpeed())), l = e, i = 100n * (c = h + t) / r, e = Number(i) / 100, this.Rgc?.UpdatePatchDownProgress(!1, e, a, LauncherTextLib_1.LauncherTextLib.DownloadSpeedFormat(u), LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(c), LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(r)).catch(e => {
+            a && (a = cpp_1.KuroApplication.IsBuildShipping() ? o[e]?.HashString : a, i = (e = (new Date).getTime()) - l, (f -= i) < 0 && (f = 500, u = BigInt(this.JSr.GetBpsSpeed())), l = e, i = 100n * (c = h + t) / n, e = Number(i) / 100, this.Rgc?.UpdatePatchDownProgress(!1, e, a, LauncherTextLib_1.LauncherTextLib.DownloadSpeedFormat(u), LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(c), LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(n)).catch(e => {
                 LauncherLog_1.LauncherLog.ErrorWithStack("ui显示下载进度出现异常", e)
-            }), this.Rgc?.TryShowNoticeWindowOnce) && this.Rgc.TryShowNoticeWindowOnce(r, "调用位置: DiffUpdate.UseBgDownload")
+            }), this.Rgc?.TryShowNoticeWindowOnce) && this.Rgc.TryShowNoticeWindowOnce(n, "调用位置: DiffUpdate.UseBgDownload")
         };
         this.tyr = e => {
             LauncherLog_1.LauncherLog.Info("原始等待(promise3)被调用！")
@@ -454,27 +478,27 @@ class DiffUpdate {
         return e.s_step_id = t, this.Agc?.End(e), i
     }
     async ryr(i, s) {
-        let n = !1,
-            r = !1;
+        let r = !1,
+            n = !1;
         return await (0, ProcedureUtil_1.whetherRepeatDoOnFailedAsync)(async () => {
             var e = AppUtil_1.AppUtil.GetNetworkConnectionType();
             if (e === NetworkDefine_1.ENetworkType.Cell && this.zSr !== e && this.iyr(e), this.zSr = e, this.zSr === NetworkDefine_1.ENetworkType.Cell && !this.oyr) {
                 const t = this.eyr ? this.oyr : await new Promise(e => {
                     LauncherLog_1.LauncherLog.Info("等待用户做出选择(doDownload promise)..."), this.tyr = e
                 });
-                if (!t) return n = !1, this.sOc === EUpdateType.NormalUpdate && (LauncherLog_1.LauncherLog.Info("退出应用"), AppUtil_1.AppUtil.QuitGame("Download failed")), await this.Rgc?.WaitFrame(), {
+                if (!t) return r = !1, this.sOc === EUpdateType.NormalUpdate && (LauncherLog_1.LauncherLog.Info("退出应用"), AppUtil_1.AppUtil.QuitGame("Download failed")), await this.Rgc?.WaitFrame(), {
                     Success: !1
                 }
             }
             this.ZSr = !1;
-            const t = await i(r);
-            return n = t.Success, {
+            const t = await i(n);
+            return r = t.Success, {
                 Success: t.Success,
                 Others: t
             }
         }, async (e, t) => {
             if (this.sOc !== EUpdateType.NormalUpdate && this.Pgc) return {
-                Success: !(n = !1)
+                Success: !(r = !1)
             };
             LauncherLog_1.LauncherLog.Info("下载失败，进入处理重试逻辑");
             let i = DownloadDefine_1.EDownloadState.None,
@@ -484,7 +508,7 @@ class DiffUpdate {
                 const o = this.eyr ? this.oyr : await new Promise(e => {
                     LauncherLog_1.LauncherLog.Info("等待用户做出选择(failedToRetry promise)..."), this.tyr = e
                 });
-                return o ? (r = !0, LauncherLog_1.LauncherLog.Info("重试下载"), t()) : (n = !1, this.sOc === EUpdateType.NormalUpdate && (LauncherLog_1.LauncherLog.Info("退出应用"), AppUtil_1.AppUtil.QuitGame("Download failed")), await this.Rgc?.WaitFrame(), {
+                return o ? (n = !0, LauncherLog_1.LauncherLog.Info("重试下载"), t()) : (r = !1, this.sOc === EUpdateType.NormalUpdate && (LauncherLog_1.LauncherLog.Info("退出应用"), AppUtil_1.AppUtil.QuitGame("Download failed")), await this.Rgc?.WaitFrame(), {
                     Success: !0
                 })
             }
@@ -494,10 +518,10 @@ class DiffUpdate {
             const o = await s(e).catch(e => {
                 LauncherLog_1.LauncherLog.ErrorWithStack("弹窗提示失败异常", e)
             });
-            return o ? (r = !0, t()) : (n = !1, this.sOc === EUpdateType.NormalUpdate && AppUtil_1.AppUtil.QuitGame("Download failed"), await this.Rgc?.WaitFrame(), {
+            return o ? (n = !0, t()) : (r = !1, this.sOc === EUpdateType.NormalUpdate && AppUtil_1.AppUtil.QuitGame("Download failed"), await this.Rgc?.WaitFrame(), {
                 Success: !0
             })
-        }, this.sOc !== EUpdateType.NormalUpdate), n
+        }, this.sOc !== EUpdateType.NormalUpdate), r
     }
     async nyr(e, t, a, o, s = !1) {
         return new Promise(i => {
@@ -524,14 +548,14 @@ class DiffUpdate {
                 a = (0, puerts_1.$unref)(a),
                 e = t <= a,
                 s = new HotPatchLogReport_1.HotPatchLog,
-                n = (s.s_step_id = "check_have_enough_space", {
+                r = (s.s_step_id = "check_have_enough_space", {
                     IsEnough: e,
                     Path: i,
                     NeedSize: t.toString(),
                     TotalSize: o.toString(),
                     FreeSize: a.toString()
                 });
-            if (s.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(n), this.Agc?.Event(s), !e) {
+            if (s.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(r), this.Agc?.Event(s), !e) {
                 if (!this.Rgc) throw new Error(`磁盘空间不足！path:${i}, total:${o}, free:${a}, need:` + t);
                 this.InvokeSpaceNotEnoughHandlers(t, a, !1);
                 let e = !1;
@@ -543,6 +567,10 @@ class DiffUpdate {
     }
     RegisterExtraRequireFiles(e, t) {
         this.b2f = e, this.R2f = t
+    }
+    RemoveExtraRequireFiles(t) {
+        var e = this.R2f.length;
+        return this.R2f = this.R2f.filter(e => !t(e.LocalPath)), this.b2f = this.b2f.filter(e => !t(e.FilePath)), e - this.R2f.length
     }
     AppendResPackageInfo(e) {
         for (const t of e) this.Lgc.includes(t) || this.Lgc.push(t)

@@ -22,7 +22,7 @@ const UE = require("ue"),
     SlidingBlocksUtil_1 = require("./SlidingBlocksUtil");
 class Tetromino {
     constructor(t, i, e, s, h, o, r) {
-        this.TetrominoType = t, this.BoardType = i, this.b_p = e, this.w_p = s, this.P_p = h, this.Ife = o, this.ac = 0, this.PLC = new Map, this.tIp = void 0, this.AnchorCoord = Vector2D_1.Vector2D.Create(), this.AnchorLocalCoord = Vector2D_1.Vector2D.Create(), this.GeometricConfigCoord = Vector2D_1.Vector2D.Create(), this.A_p = 0, this.U_p = 0, this.kLC = 0, this.D_p = 0, this.x_p = 0, this.vfp = !1, this.qLC = Vector2D_1.Vector2D.Create(), this.OLC = new Map, this.jye = Vector_1.Vector.Create(), this.GLC = Vector2D_1.Vector2D.Create(), this.FLC = (t, i, e) => {
+        this.TetrominoType = t, this.BoardType = i, this.Bup = e, this.kup = s, this.qup = h, this.Ife = o, this.ac = 0, this.PLC = new Map, this.ZTp = void 0, this.AnchorCoord = Vector2D_1.Vector2D.Create(), this.AnchorLocalCoord = Vector2D_1.Vector2D.Create(), this.GeometricConfigCoord = Vector2D_1.Vector2D.Create(), this.Gup = 0, this.Oup = 0, this.kLC = 0, this.Fup = 0, this.Nup = 0, this.JCp = !1, this.qLC = Vector2D_1.Vector2D.Create(), this.OLC = new Map, this.jye = Vector_1.Vector.Create(), this.GLC = Vector2D_1.Vector2D.Create(), this.FLC = (t, i, e) => {
             var s = i - this.AnchorLocalCoord.X,
                 h = e - this.AnchorLocalCoord.Y,
                 o = ModelManager_1.ModelManager.SlidingBlocksModel,
@@ -30,8 +30,8 @@ class Tetromino {
             if (!o?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 18, "Tetromino.AddMino：创建cubeActor失败", ["styleName", t], ["coord", `(${s},${h})`]), !1;
             o.SetActorHiddenInGame(!0);
             t = new Mino_1.Mino(t, Vector2D_1.Vector2D.Create(s, h), o, 1);
-            return this.PLC.set(SlidingBlocksUtil_1.SlidingBlocksUtil.GetCoordKey(s, h), t), this.GeometricConfigCoord.X === i && this.GeometricConfigCoord.Y === e && (this.tIp = t), !0
-        }, this.kLC = r * TimeUtil_1.TimeUtil.InverseMillisecond, this.D_p = s
+            return this.PLC.set(SlidingBlocksUtil_1.SlidingBlocksUtil.GetCoordKey(s, h), t), this.GeometricConfigCoord.X === i && this.GeometricConfigCoord.Y === e && (this.ZTp = t), !0
+        }, this.kLC = r * TimeUtil_1.TimeUtil.InverseMillisecond, this.Fup = s
     }
     get OriginTransform() {
         return ModelManager_1.ModelManager.SlidingBlocksModel.GameData.OriginTransform
@@ -40,22 +40,22 @@ class Tetromino {
         return this.kLC
     }
     get RotateState() {
-        return this.A_p
+        return this.Gup
     }
     get GeometricCenterMino() {
-        return this.tIp
+        return this.ZTp
     }
     Clear() {
         for (var [, t] of this.PLC) SlidingBlocksUtil_1.SlidingBlocksUtil.DestroyCube(t.CubeActor);
-        this.PLC.clear(), this.tIp = void 0
+        this.PLC.clear(), this.ZTp = void 0
     }
     Init(t, i, e) {
-        for (this.iIp(), this.rIp(), this.NLC(i, e), SlidingBlocksUtil_1.SlidingBlocksUtil.FillMinoMapByGridConfig(t.Grids, t.BoardSize.X, this.FLC); this.A_p !== this.b_p;) this.Rotate(!1);
-        this.ikp(), this.Pgp();
+        for (this.eRp(), this.tRp(), this.NLC(i, e), SlidingBlocksUtil_1.SlidingBlocksUtil.FillMinoMapByGridConfig(t.Grids, t.BoardSize.X, this.FLC); this.Gup !== this.Bup;) this.Rotate(!1);
+        this.eFp(), this.Xfp();
         for (var [, s] of this.PLC) s.CubeActor.SetActorHiddenInGame(!1);
         this.SetState(this.Ife)
     }
-    iIp() {
+    eRp() {
         switch (this.BoardType) {
             case 2:
                 this.AnchorLocalCoord.Set(1, 1);
@@ -70,7 +70,7 @@ class Tetromino {
                 this.AnchorLocalCoord.Set(2.5, 2.5)
         }
     }
-    rIp() {
+    tRp() {
         switch (this.BoardType) {
             case 2:
                 this.GeometricConfigCoord.Set(0, 1);
@@ -99,7 +99,7 @@ class Tetromino {
                 this.AnchorCoord.Set(t, i ?? -.5)
         }
     }
-    async Pgp() {
+    async Xfp() {
         var t, i = ModelManager_1.ModelManager.SlidingBlocksModel.GameData,
             e = [],
             s = [];
@@ -127,18 +127,18 @@ class Tetromino {
     }
     CreateTrailEffect() {
         var t = SlidingBlocksGlobal_1.SlidingBlocksGlobal.GetMoveTrailEffectPath(ModelManager_1.ModelManager.SlidingBlocksModel.GameData.PlayMode);
-        this.x_p = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, this.OriginTransform.ToUeTransform(), t, "Tetromino.Init", void 0, 3), EffectSystem_1.EffectSystem.RegisterCustomCheckOwnerFunc(this.x_p, () => 5 <= this.ac)
+        this.Nup = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, this.OriginTransform.ToUeTransform(), t, "Tetromino.Init", void 0, 3), EffectSystem_1.EffectSystem.RegisterCustomCheckOwnerFunc(this.Nup, () => 5 <= this.ac)
     }
     OnTick(t, i) {
-        this.yfp(t, i)
+        this.ZCp(t, i)
     }
-    yfp(t, i) {
+    ZCp(t, i) {
         switch (this.ac) {
             case 1:
                 this.VLC(t, i);
                 break;
             case 3:
-                i.Score += Math.floor(this.kLC * TimeUtil_1.TimeUtil.Millisecond), this.k_p(i, this.AnchorCoord.Y + 1), ControllerHolder_1.ControllerHolder.SlidingBlocksController.OpenAudio(i.AudioData.TetrominoStartFallAudio);
+                i.Score += Math.floor(this.kLC * TimeUtil_1.TimeUtil.Millisecond), this.Hup(i, this.AnchorCoord.Y + 1), ControllerHolder_1.ControllerHolder.SlidingBlocksController.OpenAudio(i.AudioData.TetrominoStartFallAudio);
                 break;
             case 4:
                 this.HLC(t, i);
@@ -155,41 +155,41 @@ class Tetromino {
             e = this.GeometricCenterMino.Coord,
             e = (this.GetMinoCoordInGrid(e.X, e.Y, this.GLC), i - this.GLC.X),
             i = this.AnchorCoord.X + e;
-        this.rkp(this.GLC, i, this.AnchorCoord.Y), this.WLC(e + this.GLC.X, this.GLC.Y) && ControllerHolder_1.ControllerHolder.SlidingBlocksController.OpenAudio(t.AudioData.RotateAudio)
+        this.tFp(this.GLC, i, this.AnchorCoord.Y), this.WLC(e + this.GLC.X, this.GLC.Y) && ControllerHolder_1.ControllerHolder.SlidingBlocksController.OpenAudio(t.AudioData.RotateAudio)
     }
     SkipAimingStage() {
         this.SetState(3)
     }
-    k_p(t, i) {
-        return 0 !== this.YRC(this.AnchorCoord.X, i) ? (this.SetState(5), !1) : (this.U_p = i, this.SetState(4), !0)
+    Hup(t, i) {
+        return 0 !== this.YRC(this.AnchorCoord.X, i) ? (this.SetState(5), !1) : (this.Oup = i, this.SetState(4), !0)
     }
     HLC(t, i) {
-        var e, s = this.q_p(t),
+        var e, s = this.jup(t),
             s = MathCommon_1.MathCommon.Clamp(s * t * TimeUtil_1.TimeUtil.Millisecond, 0, 1),
             s = this.AnchorCoord.Y + s;
-        s < this.U_p ? (this.eLC(i.PlayerCoord, this.AnchorCoord.X, this.U_p) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SlidingBlockSqueezePlayer), this.AnchorCoord.Y = s) : (e = this.U_p, this.k_p(i, this.U_p + 1) ? this.AnchorCoord.Y = s : this.AnchorCoord.Y = e), this.KLC(), this.G_p(), 5 === this.ac && this.yfp(t, i)
+        s < this.Oup ? (this.eLC(i.PlayerCoord, this.AnchorCoord.X, this.Oup) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SlidingBlockSqueezePlayer), this.AnchorCoord.Y = s) : (e = this.Oup, this.Hup(i, this.Oup + 1) ? this.AnchorCoord.Y = s : this.AnchorCoord.Y = e), this.KLC(), this.$up(), 5 === this.ac && this.ZCp(t, i)
     }
-    G_p() {
-        var t = EffectSystem_1.EffectSystem.GetEffectActor(this.x_p);
+    $up() {
+        var t = EffectSystem_1.EffectSystem.GetEffectActor(this.Nup);
         t?.IsValid() && (SlidingBlocksUtil_1.SlidingBlocksUtil.GetWorldLocationByCoord(this.AnchorCoord.X, this.AnchorCoord.Y, this.OriginTransform, this.jye), t.D_K2_SetActorLocation(this.jye.ToUeVector(), !1, void 0, !1))
     }
-    q_p(t) {
-        return this.P_p ? (this.D_p += t * this.P_p * TimeUtil_1.TimeUtil.Millisecond, this.D_p) : this.w_p
+    jup(t) {
+        return this.qup ? (this.Fup += t * this.qup * TimeUtil_1.TimeUtil.Millisecond, this.Fup) : this.kup
     }
     async QLC(t) {
-        if (!this.vfp) {
-            this.vfp = !0, EffectSystem_1.EffectSystem.StopEffectById(this.x_p, "Tetromino.OnFallingFinished", !0);
+        if (!this.JCp) {
+            this.JCp = !0, EffectSystem_1.EffectSystem.StopEffectById(this.Nup, "Tetromino.OnFallingFinished", !0);
             var i, e = [];
             for ([, i] of this.PLC) {
                 this.GetMinoCoordInGrid(i.Coord.X, i.Coord.Y, i.Coord);
                 var s = t.AddMinoData(i.Coord.X, i.Coord.Y, i, "TetrominoLock");
                 if ("MainLine" !== t.PlayMode && !s && i.Coord.Y < 0) return void ControllerHolder_1.ControllerHolder.SlidingBlocksController.SendGameEnd(5);
-                e.push(this.O_p(t, i.Coord.X, i.Coord.Y))
+                e.push(this.Wup(t, i.Coord.X, i.Coord.Y))
             }
             ModelManager_1.ModelManager.SlidingBlocksModel.SetCurTetromino(void 0), t.NextTetrominoSpawnCd = SlidingBlocksGlobal_1.SlidingBlocksGlobal.Setting.SpawnNextTetrominoInterval * TimeUtil_1.TimeUtil.InverseMillisecond, e.length && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "等待播放锁定特效", ["type", this.TetrominoType]), await Promise.all(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("SlidingBlocks", 18, "锁定特效播放完毕", ["type", this.TetrominoType]), t.RemoveTetromino(this), this.SetState(6)
         }
     }
-    async O_p(e, s, h) {
+    async Wup(e, s, h) {
         if (ModelManager_1.ModelManager.SlidingBlocksModel.CheckGridOccupiedUnderCoord(s, h)) {
             var o = SlidingBlocksGlobal_1.SlidingBlocksGlobal.GetTetrominoLockEffectPath(e.PlayMode),
                 s = SlidingBlocksUtil_1.SlidingBlocksUtil.GetWorldLocationByCoord(s, h, e.OriginTransform);
@@ -206,9 +206,9 @@ class Tetromino {
         }
     }
     WLC(t, i) {
-        return !!this.F_p(t, i) && (this.AnchorCoord.X += t, this.AnchorCoord.Y += i, this.KLC(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "MoveByStep", ["x", t], ["y", i]), !0)
+        return !!this.Kup(t, i) && (this.AnchorCoord.X += t, this.AnchorCoord.Y += i, this.KLC(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "MoveByStep", ["x", t], ["y", i]), !0)
     }
-    F_p(t, i) {
+    Kup(t, i) {
         return !(!t && !i) && 0 === this.YRC(this.AnchorCoord.X + t, this.AnchorCoord.Y + i)
     }
     YRC(t, i) {
@@ -223,10 +223,10 @@ class Tetromino {
         for (var [, t] of this.PLC) this.GetMinoCoordInGrid(t.Coord.X, t.Coord.Y, this.qLC), this.UpdateMinoWorldLocation(t, this.qLC.X, this.qLC.Y)
     }
     eLC(t, i, e) {
-        t = this.dPp(t, i, e);
+        t = this.Mxp(t, i, e);
         return ModelManager_1.ModelManager.SlidingBlocksModel.CheckGridOccupiedUnderPlayer() ? void 0 !== t : (!t || !(i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(38)) || 2 !== (e = i.GetTsClimbState()?.攀爬状态 ?? 0) && 1 !== e || (i.ClimbPress(!1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "Tetromino压住玩家，退出攀爬", ["type", this.TetrominoType])), !1)
     }
-    dPp(t, i, e) {
+    Mxp(t, i, e) {
         for (var [, s] of this.PLC)
             if (this.GetMinoCoordInGrid(s.Coord.X, s.Coord.Y, this.qLC, i, e), this.qLC.Set(this.qLC.X, this.qLC.Y), t.Equals(this.qLC)) return s
     }
@@ -241,9 +241,9 @@ class Tetromino {
             }
             this.PLC.clear();
             for (var [h, o] of this.OLC) this.PLC.set(h, o), this.GetMinoCoordInGrid(o.Coord.X, o.Coord.Y, this.qLC);
-            t && this.ikp(), this.KLC()
+            t && this.eFp(), this.KLC()
         }
-        return this.A_p = (this.A_p + 1) % 4, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "Rotate", ["TetrominoType", this.TetrominoType], ["RotateState", this.A_p]), i
+        return this.Gup = (this.Gup + 1) % 4, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "Rotate", ["TetrominoType", this.TetrominoType], ["RotateState", this.Gup]), i
     }
     zLC() {
         return this.TetrominoType !== SlidingBlocksDefine_1.ETetrominoType.O块
@@ -253,7 +253,7 @@ class Tetromino {
         this.TetrominoType === SlidingBlocksDefine_1.ETetrominoType.I块 ? (this.JLC(this.GLC), e = t.Coord.X - this.GLC.X, s = t.Coord.Y - this.GLC.Y, this.ZLC(e, s, i), this.ZLC(this.GLC.X, this.GLC.Y, this.GLC), i.AdditionEqual(this.GLC)) : this.ZLC(t.Coord.X, t.Coord.Y, i)
     }
     JLC(t) {
-        switch (this.A_p) {
+        switch (this.Gup) {
             case 0:
                 t.Set(0, .5);
                 break;
@@ -270,7 +270,7 @@ class Tetromino {
     ZLC(t, i, e, s = !0) {
         s ? e.Set(-i, t) : e.Set(i, -t)
     }
-    rkp(t, e, s) {
+    tFp(t, e, s) {
         var i = SlidingBlocksGlobal_1.SlidingBlocksGlobal.Setting,
             h = ModelManager_1.ModelManager.SlidingBlocksModel.GameData,
             o = h.GridMinX,
@@ -296,8 +296,8 @@ class Tetromino {
         s = s.PrepareAreaMaxY - .5;
         return h >= s ? 0 : s - h
     }
-    ikp(t, i) {
-        return this.rkp(this.GLC, t, i), this.WLC(this.GLC.X, this.GLC.Y)
+    eFp(t, i) {
+        return this.tFp(this.GLC, t, i), this.WLC(this.GLC.X, this.GLC.Y)
     }
     GetMinoCoordInGrid(t, i, e, s, h) {
         s = s ?? this.AnchorCoord.X, h = h ?? this.AnchorCoord.Y;

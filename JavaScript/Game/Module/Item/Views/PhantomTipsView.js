@@ -33,7 +33,8 @@ class PhantomTipsView extends UiViewBase_1.UiViewBase {
             [7, UE.UINiagara],
             [8, UE.UIButtonComponent],
             [9, UE.UIItem],
-            [10, UE.UIItem]
+            [10, UE.UIItem],
+            [11, UE.UITexture]
         ]
     }
     async Tep() {
@@ -62,7 +63,7 @@ class PhantomTipsView extends UiViewBase_1.UiViewBase {
     Hqe(i) {
         var t = ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(i.GetQuality()),
             e = this.GetText(0),
-            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(e, i.GetMonsterName()), this.GetText(1).SetText(i.GetCost().toString()), this.Iep.RefreshByData(i.GetConfigId(!0)), this.SetTextureByPath(t.AcquireNewItemQualityTexPath, this.GetTexture(3)), this.rgi = 5 === t?.Id, ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(i.GetFetterGroupId()));
+            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(e, i.GetMonsterName()), this.GetText(1).SetText(i.GetCost().toString()), this.Iep.RefreshByData(i.GetConfigId(!0)), this.SetTextureByPath(t.TextureAcquireBg, this.GetTexture(3)), this.SetTextureByPath(t.TextureAcquireFlow, this.GetTexture(11)), this.rgi = 5 === t?.Id, ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupById(i.GetFetterGroupId()));
         this.bxt.Update(e), this.fvt(i), this.Soh(t)
     }
     _Oe(i) {

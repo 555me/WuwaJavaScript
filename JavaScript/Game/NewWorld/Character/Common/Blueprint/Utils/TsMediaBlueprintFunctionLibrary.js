@@ -46,7 +46,7 @@ class TsMediaBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         EntitySystem_1.EntitySystem.GetComponent(t, 54)?.PostAudioEvent(e)
     }
     static EmitFootOnTheGroundEvent() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCharFootOnTheGround)
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCharFootOnTheGround, !1)
     }
 }
 exports.default = TsMediaBlueprintFunctionLibrary;

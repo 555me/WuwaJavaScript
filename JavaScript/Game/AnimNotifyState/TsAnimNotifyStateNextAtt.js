@@ -13,7 +13,7 @@ class TsAnimNotifyStateNextAtt extends UE.KuroAnimNotifyState {
     }
     K2_NotifyEnd(t, e) {
         var r, t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && (r = t.CharacterActorComponent?.Entity?.GetComponent(45), t = t.CharacterActorComponent?.Entity?.GetComponent(187), !r?.IsSkillMontageInvalid(e.GetName())) && (r?.Valid && r.SetSkillAcceptInput(!1), t?.Valid && t.HasBuffAuthority() && t.RemoveBuff(CharacterBuffIds_1.buffId.GoDown, -1, "从TsAnimNotifyStateNextAtt移除Buff"), !0)
+        return t instanceof TsBaseCharacter_1.default && (r = t.CharacterActorComponent?.Entity?.GetComponent(45), t = t.CharacterActorComponent?.Entity?.GetComponent(188), !r?.IsSkillMontageInvalid(e.GetName())) && (r?.Valid && r.SetSkillAcceptInput(!1), t?.Valid && t.HasBuffAuthority() && t.RemoveBuff(CharacterBuffIds_1.buffId.GoDown, -1, "从TsAnimNotifyStateNextAtt移除Buff"), !0)
     }
     GetNotifyName() {
         return "下一个技能"

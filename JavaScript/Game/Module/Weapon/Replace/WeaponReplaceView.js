@@ -49,7 +49,7 @@ class WeaponReplaceView extends UiViewBase_1.UiViewBase {
             var t = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByRoleDataId(this.RoleDataId),
                 i = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(e);
             const r = t.GetRoleId();
-            var o, t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(220);
+            var o, t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(221);
             ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem?.GetConfigId === r && t?.Valid && t.HasTag(202314845) ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TagCantSwitchWeapon") : i.HasRole() ? (t = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponName(i.GetWeaponConfig().WeaponName), i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i.GetRoleId()).GetName(), (o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(22)).SetTextArgs(t, i), o.FunctionMap.set(2, () => {
                 WeaponController_1.WeaponController.SendPbEquipTakeOnRequest(r, WeaponDefine_1.WEAPON_EQUIPTYPE, e)
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o)) : WeaponController_1.WeaponController.SendPbEquipTakeOnRequest(r, WeaponDefine_1.WEAPON_EQUIPTYPE, e)

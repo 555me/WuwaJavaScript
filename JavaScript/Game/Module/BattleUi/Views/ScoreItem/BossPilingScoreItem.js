@@ -19,9 +19,9 @@ const UE = require("ue"),
     scoreSpritePathList = ["/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity33/BossPiling/Game/SP_BossPilingGameScoreBGrey.SP_BossPilingGameScoreBGrey", "/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity33/BossPiling/Game/SP_BossPilingGameScoreB.SP_BossPilingGameScoreB", "/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity33/BossPiling/Game/SP_BossPilingGameScoreA.SP_BossPilingGameScoreA", "/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity33/BossPiling/Game/SP_BossPilingGameScoreS.SP_BossPilingGameScoreS", "/Game/Aki/UI/UIResources/UiActivity/Atlas/Activity33/BossPiling/Game/SP_BossPilingGameScoreSS.SP_BossPilingGameScoreSS"];
 class BossPilingScoreItem extends BaseScoreItem_1.BaseScoreItem {
     constructor() {
-        super(...arguments), this.MKC = -1, this.EKC = -1, this.IKC = void 0, this.TKC = void 0, this.RKC = [], this.LKC = 0, this.bKC = 0, this.wKC = new RogueScoreMachine_1.RogueScoreMachine, this.Pst = void 0, this.PKC = void 0, this.AKC = void 0, this.Dmt = void 0, this.UKC = void 0, this.DKC = [], this.SPe = void 0, this.xKC = !1, this.Xtp = void 0, this.FWe = () => {
+        super(...arguments), this.MKC = -1, this.EKC = -1, this.IKC = void 0, this.TKC = void 0, this.RKC = [], this.LKC = 0, this.bKC = 0, this.wKC = new RogueScoreMachine_1.RogueScoreMachine, this.Pst = void 0, this.PKC = void 0, this.AKC = void 0, this.Dmt = void 0, this.UKC = void 0, this.DKC = [], this.SPe = void 0, this.xKC = !1, this.Ytp = void 0, this.FWe = () => {
             this.dSe(), this.xHe();
-            var [i] = this.Ytp();
+            var [i] = this.ztp();
             0 === i ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "Boss打桩评分初始化: Loading结束时效评分数据已无效") : this.RootItem.IsUIActiveSelf() ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "Boss打桩评分初始化: 已激活") : (this.ShowScore(), this.OnTick(0))
         }, this.HIn = (e, t) => {
             if (this.MKC !== e)
@@ -68,7 +68,7 @@ class BossPilingScoreItem extends BaseScoreItem_1.BaseScoreItem {
     async OnHideAsyncImplementImplement() {
         await this.SPe.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise)
     }
-    Ytp() {
+    ztp() {
         for (var [i, e] of ModelManager_1.ModelManager.BattleScoreModel.GetScoreMap())
             if (0 < e && this.IsValidScore(i)) return [i, e];
         for (var [t, s] of ModelManager_1.ModelManager.BattleScoreModel.GetScoreEnableMap())
@@ -76,14 +76,14 @@ class BossPilingScoreItem extends BaseScoreItem_1.BaseScoreItem {
         return [0, 0]
     }
     oDu() {
-        var [i, e] = this.Ytp();
-        0 !== i && this.OnBattleScoreChanged(i, e), 0 === i ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.UKC, "BossPilingActivity_Dungeon20", "0") : ModelManager_1.ModelManager.GameModeModel.Loading ? this.ztp() : (this.ShowScore(), this.OnTick(0))
+        var [i, e] = this.ztp();
+        0 !== i && this.OnBattleScoreChanged(i, e), 0 === i ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.UKC, "BossPilingActivity_Dungeon20", "0") : ModelManager_1.ModelManager.GameModeModel.Loading ? this.Jtp() : (this.ShowScore(), this.OnTick(0))
     }
     xHe() {
-        this.Xtp && (TimerSystem_1.TimerSystem.Remove(this.Xtp), this.Xtp = void 0)
+        this.Ytp && (TimerSystem_1.TimerSystem.Remove(this.Ytp), this.Ytp = void 0)
     }
-    ztp() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe), this.Xtp = TimerSystem_1.TimerSystem.Delay(() => {
+    Jtp() {
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.FWe), this.Ytp = TimerSystem_1.TimerSystem.Delay(() => {
             this.xHe(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "Boss打桩评分初始化: 超时尝试激活"), this.FWe()
         }, 5e3)
     }

@@ -115,5 +115,5 @@ let SceneItemMovementSyncComponent = class SceneItemMovementSyncComponent extend
         return (n.Z4n = e) !== ESceneItemParamKey.Proto_SceneItemBBKey_ManipulatableState ? (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 19, "[ModifyState] 未知的黑板值字段", ["creatureId", this.CreatureDataComp?.GetCreatureDataId()], ["entityId", this.Entity.Id], ["pbDataId", this.CreatureDataComp?.GetPbDataId()], ["stateType", e], ["stateId", t], ["reason", o]), !1) : (n.V8n = t, n.e5n = "V8n", r.C6n = [n], Net_1.Net.Call(15418, r, () => {}), this.CollectSampleAndSend(!0), !0)
     }
 };
-SceneItemMovementSyncComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(171)], SceneItemMovementSyncComponent), exports.SceneItemMovementSyncComponent = SceneItemMovementSyncComponent;
+SceneItemMovementSyncComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(172)], SceneItemMovementSyncComponent), exports.SceneItemMovementSyncComponent = SceneItemMovementSyncComponent;
 //# sourceMappingURL=SceneItemMovementSyncComponent.js.map

@@ -23,13 +23,13 @@ exports.descQtaState = new Map([
 ]);
 class QtaViewHandler {
     constructor(t) {
-        this.LXp = 0, this.QtaViewParam = void 0, t && t.QtaHandleId || Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 96, "QtaViewParam:参数无效"), this.QtaViewParam = t
+        this.mh0 = 0, this.QtaViewParam = void 0, t && t.QtaHandleId || Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 96, "QtaViewParam:参数无效"), this.QtaViewParam = t
     }
     SetResult(t) {
-        this.LXp = t
+        this.mh0 = t
     }
     Finish() {
-        this.QtaViewParam && this.QtaViewParam.FinishCallback?.(this.QtaViewParam.QtaHandleId, this.LXp)
+        this.QtaViewParam && this.QtaViewParam.FinishCallback?.(this.QtaViewParam.QtaHandleId, this.mh0)
     }
 }
 exports.QtaViewHandler = QtaViewHandler;

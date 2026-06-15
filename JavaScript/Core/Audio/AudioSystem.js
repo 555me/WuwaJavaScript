@@ -124,7 +124,7 @@ class AudioSystem {
     }
     static SetSwitch(t, e, o) {
         this.h8.Enqueue(() => {
-            o?.IsValid() ? UE.KuroAudioStatics.SetSwitch(t, e, o) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 56, "[Core.AudioSystem] 绑定的 Actor 已失效，跳过执行")
+            UE.KuroAudioStatics.SetSwitch(t, e, o)
         })
     }
     static SetState(t, e) {
@@ -149,7 +149,7 @@ class AudioSystem {
     }
     static StopAll(t) {
         this.h8.Enqueue(() => {
-            t?.IsValid() ? UE.KuroAudioStatics.StopAll(t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 56, "[Core.AudioSystem] 绑定的 Actor 已失效，跳过执行")
+            UE.KuroAudioStatics.StopAll(t)
         })
     }
     static GetAkComponent(t, e = {}) {

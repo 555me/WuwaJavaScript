@@ -79,8 +79,8 @@ class WorldMapUiEntity extends MapEntity_1.MapEntity {
         void 0 !== (this.jYa = t) && this.RecalculateMapSize()
     }
     RecalculateMapSize() {
-        var t = this.Map.GetRootItem();
-        this.MapSize = Vector2D_1.Vector2D.Create(t.GetWidth(), t.GetHeight())
+        var t = this.Map.MapTileMgr.GetMapSizeOverride();
+        t ? this.MapSize = t : (t = this.Map.GetRootItem(), this.MapSize = Vector2D_1.Vector2D.Create(t.GetWidth(), t.GetHeight()))
     }
     get ViewPortSize() {
         return this.PropertyMap.tryGet(0) ?? Vector2D_1.Vector2D.ZeroVector

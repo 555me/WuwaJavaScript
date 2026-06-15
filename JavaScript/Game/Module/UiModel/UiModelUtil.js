@@ -67,7 +67,7 @@ class UiModelUtil {
         e.CheckGetComponent(1)?.SetTransformByTag("MonsterCase")
     }
     static SelectDangoActor(e, t) {
-        e.Model.CheckGetComponent(33)?.ReplaceSelectMaterial(t)
+        e.Model.CheckGetComponent(34)?.ReplaceSelectMaterial(t)
     }
     static DangoFadeIn(e, t = "RoleFadeInCurve", r) {
         var e = e.Model.CheckGetComponent(8),
@@ -89,9 +89,6 @@ class UiModelUtil {
     }
     static SetDitherEffect(e, t) {
         e.CheckGetComponent(0)?.SetDitherEffect(t)
-    }
-    static StopFade(e) {
-        e.CheckGetComponent(8)?.StopFade()
     }
     static GetRoleMorphConfigMap(e, t) {
         e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleMorphConfigList(e, t);

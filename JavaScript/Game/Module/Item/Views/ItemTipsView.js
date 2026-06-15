@@ -56,7 +56,7 @@ class ItemTipsView extends UiViewBase_1.UiViewBase {
                     await this.Ncg(i);
                     break;
                 case "PinballTipsItem":
-                    await this.HVp(i)
+                    await this.i$p(i)
             }
         }
     }
@@ -86,7 +86,7 @@ class ItemTipsView extends UiViewBase_1.UiViewBase {
             this.CloseMe()
         }, (this.TipsProxy = i).Refresh(e)
     }
-    async HVp(e) {
+    async i$p(e) {
         var i = new PinballItemTipComponent_1.PinballItemTipComponent;
         await i.CreateByResourceIdAsync("UiItem_TipsScreenTips", this.GetItem(1)), (this.TipsProxy = i).Refresh(e)
     }

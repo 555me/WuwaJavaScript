@@ -93,7 +93,7 @@ class ComposePopupGridItem extends GridProxyAbstract_1.GridProxyAbstract {
             o = 0 === e;
         if (this.GetItem(0)?.SetUIActive(t), this.GetItem(11)?.SetUIActive(t), this.GetItem(6)?.SetUIActive(i), this.GetItem(12)?.SetUIActive(r), this.GetItem(13)?.SetUIActive(3 === e && this.bdm.Item.ItemId !== ItemDefines_1.EItemId.Gold), this.tgm?.SetUiActive(o), this.igm?.SetUiActive(r && !o), o) {
             let t = void 0;
-            t = this.bdm.Item.ItemId === ItemDefines_1.EItemId.Gold ? "AutoSynthesis_GetCellCreditBtn_Text" : "PrefabTextItem_4115765186_Text", this.tgm?.SetShowText(t)
+            t = this.bdm.Item.ItemId === ItemDefines_1.EItemId.Gold ? "AutoSynthesis_GetCellCreditBtn_Text" : ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaByItemId(this.bdm.Item.ItemId)?.IsCollect ? "GatherCraft_Btn" : "PrefabTextItem_4115765186_Text", this.tgm?.SetShowText(t)
         } else if (r) {
             let t = void 0;
             t = 1 === e ? "AutoSynthesis_ConversionBtn_Text" : "AutoSynthesis_TrackBtn_Text", this.igm?.SetShowText(t)

@@ -27,8 +27,8 @@ class LevelConditionCheckEntityGravityDirection extends LevelGeneralBase_1.Level
         return Vector_1.Vector.Create(0, 0, 0)
     }
     $j_(e) {
-        var t, i = e.Entity.GetComponent(191);
-        return (i = i || e.Entity.GetComponent(252)) ? MathUtils_1.MathUtils.RoundVector(i.GravityDirect, LevelConditionCheckEntityGravityDirection.L$C) : (i = e.Entity.GetComponent(1)) ? (t = Vector_1.Vector.Create(0, 0, 0), i.ActorQuatProxy.RotateVector(LevelConditionCheckEntityGravityDirection.Wj_, t), MathUtils_1.MathUtils.RoundVector(t, LevelConditionCheckEntityGravityDirection.L$C)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72, "[CheckEntityGravityDirection] 实体获取BaseActorComponent失败", ["entityHandle", e]))
+        var t, i = e.Entity.GetComponent(192);
+        return (i = i || e.Entity.GetComponent(253)) ? MathUtils_1.MathUtils.RoundVector(i.GravityDirect, LevelConditionCheckEntityGravityDirection.L$C) : (i = e.Entity.GetComponent(1)) ? (t = Vector_1.Vector.Create(0, 0, 0), i.ActorQuatProxy.RotateVector(LevelConditionCheckEntityGravityDirection.Wj_, t), MathUtils_1.MathUtils.RoundVector(t, LevelConditionCheckEntityGravityDirection.L$C)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72, "[CheckEntityGravityDirection] 实体获取BaseActorComponent失败", ["entityHandle", e]))
     }
     rLd(t, i, r) {
         var e = LevelGamePlayUtils_1.LevelGamePlayUtils.GetCheckTargetConditionEntityHandles(t.Target, i, r);

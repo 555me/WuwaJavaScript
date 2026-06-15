@@ -47,10 +47,10 @@ let BaseExploreComponent = class BaseExploreComponent extends EntityComponent_1.
         this.FocusTargetLegalInternal = t
     }
     static get Dependencies() {
-        return [1, 44, 220]
+        return [1, 44, 221]
     }
     OnStart() {
-        return this.ActorComponent = this.Entity.GetComponent(1), this.SkillComponent = this.Entity.GetComponent(44), this.TagComponent = this.Entity.GetComponent(220), this.CheckDisableComponent() ? this.Disable("CheckDisableComponent") : Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, this.LogKey + "OnExploreComponentStart", ["ClientEntityId", this.Entity.Id], ["PendingHighlightSkill", !!this.PendingHighlightSkill]), !0
+        return this.ActorComponent = this.Entity.GetComponent(1), this.SkillComponent = this.Entity.GetComponent(44), this.TagComponent = this.Entity.GetComponent(221), this.CheckDisableComponent() ? this.Disable("CheckDisableComponent") : Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, this.LogKey + "OnExploreComponentStart", ["ClientEntityId", this.Entity.Id], ["PendingHighlightSkill", !!this.PendingHighlightSkill]), !0
     }
     CheckDisableComponent() {
         return !1
@@ -65,7 +65,7 @@ let BaseExploreComponent = class BaseExploreComponent extends EntityComponent_1.
         return Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, this.LogKey + "OnExploreComponentEnable", ["EntityId", this.Entity.Id], ["ExploreComponentEnabled", this.ExploreComponentEnabled], ["Reason", t]), !this.ExploreComponentEnabled && (ModelManager_1.ModelManager.ExploreModel.RegisterExploreComponent(this), this.ExploreComponentEnabled = !0, this.InitHighlightHandle(), !0)
     }
     OnExploreComponentDisable(t) {
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, this.LogKey + "OnExploreComponentDisable", ["EntityId", this.Entity.Id], ["ExploreComponentEnabled", this.ExploreComponentEnabled], ["Reason", t]), !(!this.ExploreComponentEnabled || (this.SendHookEndRequest(), this.InteractingTarget = void 0, this.CancelLockTarget("OnExploreComponentDisable", !0), this.ExploreComponentEnabled = !1))
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, this.LogKey + "OnExploreComponentDisable", ["EntityId", this.Entity.Id], ["ExploreComponentEnabled", this.ExploreComponentEnabled], ["Reason", t]), !(!this.ExploreComponentEnabled || (this.InteractingTarget?.ChangeHookPointState(0), this.SendHookEndRequest(this.InteractingTarget), this.InteractingTarget = void 0, this.CancelLockTarget("OnExploreComponentDisable", !0), this.ExploreComponentEnabled = !1))
     }
     OnExploreComponentTick(t) {}
     OnDetectedTargetChanged(t) {}
@@ -77,7 +77,7 @@ let BaseExploreComponent = class BaseExploreComponent extends EntityComponent_1.
     }
     SetFocusTarget(t, e = !0) {
         var i = this.FocusTarget;
-        this.FocusTargetLegal = !!t?.Valid && e, this.FocusTarget = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, this.LogKey + "设置当前交互目标", ["TargetEntityConfigId", t?.EntityConfigId], ["TargetLegal", !!t?.Valid && e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ExploreComponentTargetChanged), this.OnDetectedTargetChanged(i)
+        this.FocusTargetLegal = !!t?.Valid && e, this.FocusTarget = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, this.LogKey + "设置当前交互目标", ["TargetEntityConfigId", t?.EntityConfigId], ["TargetLegal", !!t?.Valid && e], ["Type", t?.Valid ? t.GetHookInteractType() : "None"]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ExploreComponentTargetChanged), this.OnDetectedTargetChanged(i)
     }
     GetInteractingTargetLocation() {
         return this.ActorComponent?.IsAutonomousProxy ? this.InteractingTarget?.HookLocation : this.SimulateInteractingTarget?.HookLocation ?? this.SimulateInteractingTargetLocation
@@ -116,38 +116,36 @@ let BaseExploreComponent = class BaseExploreComponent extends EntityComponent_1.
         var i = this.CurrentIconHighlightTagId;
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, this.LogKey + "更新按钮高亮Tag", ["Add", t], ["EntityId", this.Entity.Id], ["CurrentIconHighlightTagId", this.CurrentIconHighlightTagId], ["TryAddTagId", e], ["HasTag", e && this.TagComponent.HasTag(e)]), 0 !== i && (t ? (i && e !== i && this.TagComponent.HasTag(i) && this.TagComponent.RemoveTag(i), e && !this.TagComponent.HasTag(e) && (this.TagComponent.AddTag(e), this.CurrentIconHighlightTagId = e)) : this.CurrentIconHighlightTagId && this.TagComponent.HasTag(this.CurrentIconHighlightTagId) && (this.TagComponent.RemoveTag(this.CurrentIconHighlightTagId), this.CurrentIconHighlightTagId = void 0))
     }
-    SendFixHookPush() {
+    SendHookMovePush() {
         var t = this.InteractingTarget;
         t?.Valid && this.ActorComponent.IsAutonomousProxy && RoleSceneInteractController_1.RoleSceneInteractController.SendHookMovePush(this.Entity, t)
     }
-    SendHookTargetRequest(e) {
-        const i = this.InteractingTarget;
+    SendHookTargetRequest(e, i) {
         var t;
-        i?.Valid && this.ActorComponent.IsAutonomousProxy && ((t = Protocol_1.Aki.Protocol.dms.create()).F4n = MathUtils_1.MathUtils.NumberToLong(i.Entity.GetComponent(0).GetCreatureDataId()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, this.LogKey + "SendHookTargetRequest", ["EntityConfigId", i.EntityConfigId]), FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(0, i), Net_1.Net.Call(19182, t, t => {
-            switch (t.Q4n) {
+        e?.Valid && this.ActorComponent.IsAutonomousProxy && ((t = Protocol_1.Aki.Protocol.dms.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e.Entity.GetComponent(0).GetCreatureDataId()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, this.LogKey + "SendHookTargetRequest", ["EntityConfigId", e.EntityConfigId]), FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(0, e), Net_1.Net.Call(19182, t, t => {
+            switch (t?.Q4n) {
                 case Protocol_1.Aki.Protocol.Q4n.KRs:
                 case Protocol_1.Aki.Protocol.Q4n.Proto_HookLockPointLocked:
                 case Protocol_1.Aki.Protocol.Q4n.Proto_HookLockPointConditionNotMet:
                     break;
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneEntityNotExist:
-                    Log_1.Log.CheckError() && Log_1.Log.Error("Character", 79, "SendHookTargetRequest错误, 钩锁点不存在", ["EntityConfigId", i?.EntityConfigId], ["ServerEntityId", i?.ServerEntityId]);
+                    Log_1.Log.CheckError() && Log_1.Log.Error("Character", 79, "SendHookTargetRequest错误, 钩锁点不存在", ["EntityConfigId", e.EntityConfigId], ["ServerEntityId", e.ServerEntityId]);
                     break;
                 default:
-                    Log_1.Log.CheckError() && Log_1.Log.Error("Character", 79, "SendHookTargetRequest错误", ["EntityConfigId", i?.EntityConfigId], ["ServerEntityId", i?.ServerEntityId], ["Q4n", t.Q4n])
+                    Log_1.Log.CheckError() && Log_1.Log.Error("Character", 79, "SendHookTargetRequest错误", ["EntityConfigId", e.EntityConfigId], ["ServerEntityId", e.ServerEntityId], ["Q4n", t?.Q4n])
             }
-            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && e?.()
+            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && i?.()
         }))
     }
-    SendHookEndRequest() {
-        var t = this.InteractingTarget;
+    SendHookEndRequest(t) {
         if (t?.Valid && this.ActorComponent.IsAutonomousProxy) {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, this.LogKey + "SendHookEndRequest", ["EntityConfigId", t.EntityConfigId]);
             var e = t.Entity.GetComponent(0).GetCreatureDataId();
             const i = Protocol_1.Aki.Protocol.DC_.create();
-            if (i.F4n = MathUtils_1.MathUtils.NumberToLong(e), i.Zlh = this.IsHookEndByInterrupt ? Protocol_1.Aki.Protocol.Zlh.Proto_Midway : Protocol_1.Aki.Protocol.Zlh.Proto_Endpoint, FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(this.IsHookEndByInterrupt ? 1 : 2, t), Net_1.Net.Call(29303, i, t => {}), t?.WillBeDestroyedAfterHook) {
+            if (i.F4n = MathUtils_1.MathUtils.NumberToLong(e), i.Zlh = this.IsHookEndByInterrupt ? Protocol_1.Aki.Protocol.Zlh.Proto_Midway : Protocol_1.Aki.Protocol.Zlh.Proto_Endpoint, FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(this.IsHookEndByInterrupt ? 1 : 2, t), Net_1.Net.Call(29303, i, t => {}), t.WillBeDestroyedAfterHook) {
                 const i = Protocol_1.Aki.Protocol.Wgs.create();
                 i.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(20887, i, t => {})
-            } else t?.WillBeHideAfterHook && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t.Entity, !1, this.LogKey + "SendHookEndRequest", !0)
+            } else t.WillBeHideAfterHook && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t.Entity, !1, this.LogKey + "SendHookEndRequest", !0)
         }
     }
 };

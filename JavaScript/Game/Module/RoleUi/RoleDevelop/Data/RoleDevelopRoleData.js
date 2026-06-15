@@ -14,7 +14,7 @@ class RoleDevelopRoleData extends RoleDevelopRoleBaseData_1.RoleDevelopRoleBaseD
     h9d() {
         return ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.Id)
     }
-    aGp() {
+    eVp() {
         return ModelManager_1.ModelManager.RoleModel.IsRoleOwned(this.Id)
     }
     FUu() {
@@ -53,19 +53,19 @@ class RoleDevelopRoleData extends RoleDevelopRoleBaseData_1.RoleDevelopRoleBaseD
         return ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(this.Id).KeyProperty
     }
     GetRoleLevel() {
-        return this.aGp() ? this.h9d().GetLevelData().GetLevel() : 1
+        return this.eVp() ? this.h9d().GetLevelData().GetLevel() : 1
     }
     GetRoleBreachLevel() {
-        return this.aGp() ? this.h9d().GetLevelData().GetBreachLevel() : 0
+        return this.eVp() ? this.h9d().GetLevelData().GetBreachLevel() : 0
     }
     GetRoleExp() {
-        return this.aGp() ? this.h9d().GetLevelData().GetExp() : 0
+        return this.eVp() ? this.h9d().GetLevelData().GetExp() : 0
     }
     IsRoleMaxLevel() {
-        return !!this.aGp() && this.h9d().GetLevelData().GetRoleIsMaxLevel()
+        return !!this.eVp() && this.h9d().GetLevelData().GetRoleIsMaxLevel()
     }
     IsRoleNeedBreakUp() {
-        return !this.aGp() || this.h9d().GetLevelData().GetRoleNeedBreakUp()
+        return !this.eVp() || this.h9d().GetLevelData().GetRoleNeedBreakUp()
     }
     GetRoleTargetLevel() {
         return this.GetCultivateProject().RoleLevel
@@ -77,7 +77,7 @@ class RoleDevelopRoleData extends RoleDevelopRoleBaseData_1.RoleDevelopRoleBaseD
         return ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(this.Id).WeaponType
     }
     GetWeaponInstance() {
-        if (this.aGp()) return ModelManager_1.ModelManager.WeaponModel.GetWeaponInstanceByRoleId(this.Id)
+        if (this.eVp()) return ModelManager_1.ModelManager.WeaponModel.GetWeaponInstanceByRoleId(this.Id)
     }
     GetWeaponName() {
         var e = this.GetWeaponInstance();

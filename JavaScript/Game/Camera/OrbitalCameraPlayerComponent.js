@@ -27,11 +27,17 @@ const UE = require("ue"),
     SEQUENCE_CAMERA = new UE.FName("SequenceCamera");
 let OrbitalCameraPlayerComponent = class OrbitalCameraPlayerComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.ZPr = void 0, this.nZo = void 0, this.exr = void 0, this.txr = void 0, this.ixr = void 0, this._ae = Vector_1.Vector.Create(), this.uae = Vector_1.Vector.Create(), this.oxr = Vector_1.Vector.Create(), this.nJo = -0, this.ose = -0, this.rxr = -0, this.nxr = -0, this.GPe = UE.NewArray(UE.Actor), this.m5i = new UE.FrameTime, this.Lz = Vector_1.Vector.Create(), this.sxr = void 0, this.OnModeChanged = (t, e) => {
+        super(...arguments), this.xL0 = void 0, this.ZPr = void 0, this.nZo = void 0, this.exr = void 0, this.txr = void 0, this.ixr = void 0, this._ae = Vector_1.Vector.Create(), this.uae = Vector_1.Vector.Create(), this.oxr = Vector_1.Vector.Create(), this.nJo = -0, this.ose = -0, this.rxr = -0, this.nxr = -0, this.GPe = UE.NewArray(UE.Actor), this.m5i = new UE.FrameTime, this.Lz = Vector_1.Vector.Create(), this.sxr = void 0, this.OnModeChanged = (t, e) => {
             4 === t ? this.sxr && (this.Enable(this.sxr, "[OrbitalCameraPlayerComponent.OnModeChanged] newMode === Orbital"), this.sxr = void 0) : 4 !== e || this.sxr || (this.sxr = this.Disable("[OrbitalCameraPlayerComponent.OnModeChanged] oldMode === Orbital"))
         }, this.axr = (t, e) => {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 6, "Orbital LoadComplete"), e === this.ixr && (this.nZo = t, this.Vtr())
         }
+    }
+    get CameraModel() {
+        return this.xL0
+    }
+    OnCreate(t) {
+        return this.xL0 = t, !0
     }
     OnStart() {
         return this.ZPr = this.Entity.GetComponent(9), this.sxr = this.Disable("[OrbitalCameraPlayerComponent.OnStart]"), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CameraModeChanged, this.OnModeChanged), !0
@@ -57,7 +63,7 @@ let OrbitalCameraPlayerComponent = class OrbitalCameraPlayerComponent extends En
     }
     StopCameraOrbital() {
         if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 6, "Orbital Stop"), this.ixr || this.nZo) {
-            if (ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.SetRotation(CameraUtility_1.CameraUtility.GetCameraDefaultFocusUeRotator()), ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(4, this.rxr), this.nZo && (this.nZo = void 0), this.exr) {
+            if (this.CameraModel.FightCamera.LogicComponent.SetRotation(CameraUtility_1.CameraUtility.GetCameraDefaultFocusUeRotator()), ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(4, this.rxr, 0, 0, () => {}, this.CameraModel.CameraName), this.nZo && (this.nZo = void 0), this.exr) {
                 this.txr.Stop();
                 const t = this.exr;
                 TimerSystem_1.TimerSystem.Next(() => {
@@ -72,7 +78,7 @@ let OrbitalCameraPlayerComponent = class OrbitalCameraPlayerComponent extends En
     }
     Vtr() {
         var t = new UE.MovieSceneSequencePlaybackSettings;
-        t.bDisableMovementInput = !1, t.bDisableLookAtInput = !1, this.exr = ActorSystem_1.ActorSystem.Get(UE.LevelSequenceActor.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble, void 0, !1), this.exr.PlaybackSettings = t, this.exr.SetSequence(this.nZo), this.exr.bOverrideInstanceData = !0, this.txr = this.exr.SequencePlayer, this.txr.Play(), this.txr.SetPlayRate(0), this.txr.Pause(), this.GPe.Add(this.ZPr.CineCamera), this.exr.SetBindingByTag(SEQUENCE_CAMERA, this.GPe, !1), this.GPe.Empty(), this.nxr = this.txr.GetEndTime().Time.FrameNumber.Value, ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(4, this.ose, 0)
+        t.bDisableMovementInput = !1, t.bDisableLookAtInput = !1, this.exr = ActorSystem_1.ActorSystem.Get(UE.LevelSequenceActor.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble, void 0, !1), this.exr.PlaybackSettings = t, this.exr.SetSequence(this.nZo), this.exr.bOverrideInstanceData = !0, this.txr = this.exr.SequencePlayer, this.txr.Play(), this.txr.SetPlayRate(0), this.txr.Pause(), this.GPe.Add(this.ZPr.CineCamera), this.exr.SetBindingByTag(SEQUENCE_CAMERA, this.GPe, !1), this.GPe.Empty(), this.nxr = this.txr.GetEndTime().Time.FrameNumber.Value, ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(4, this.ose, 0, 0, () => {}, !1, this.CameraModel.CameraName)
     }
     hxr() {
         var t;
@@ -83,6 +89,9 @@ let OrbitalCameraPlayerComponent = class OrbitalCameraPlayerComponent extends En
             e = Math.floor(t),
             t = t - e;
         return this.m5i.FrameNumber.Value = e, this.m5i.SubFrame = t, this.m5i
+    }
+    OnClear() {
+        return !(this.xL0 = void 0)
     }
 };
 OrbitalCameraPlayerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(6)], OrbitalCameraPlayerComponent), exports.OrbitalCameraPlayerComponent = OrbitalCameraPlayerComponent;

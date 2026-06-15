@@ -32,7 +32,7 @@ const UE = require("ue"),
     forbidMoveTagId = 1616400338;
 class CenterPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     constructor() {
-        super(...arguments), this.MJe = void 0, this.EJe = void 0, this.SJe = void 0, this.yJe = [], this.IJe = 0, this.TJe = void 0, this.LJe = void 0, this.d_g = !1, this.Blg = void 0, this.UJe = void 0, this.$vf = void 0, this.X9e = void 0, this.H7m = void 0, this.t3p = void 0, this.Ttg = () => {
+        super(...arguments), this.MJe = void 0, this.EJe = void 0, this.SJe = void 0, this.yJe = [], this.IJe = 0, this.TJe = void 0, this.LJe = void 0, this.d_g = !1, this.Blg = void 0, this.UJe = void 0, this.$vf = void 0, this.X9e = void 0, this.H7m = void 0, this.x9p = void 0, this.Ttg = () => {
             this.klg()
         }, this.kJe = () => {
             var t = this.ChildViewData.GetChildVisible(17);
@@ -47,7 +47,7 @@ class CenterPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
             this.GetItem(0).SetUIActive(t), this.GetItem(1).SetUIActive(t), this.GetItem(2).SetUIActive(t)
         }, this.fHe = () => {
             var t = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData();
-            this.X9e = t.EntityHandle, this.jJe()
+            this.X9e = t.EntityHandle, this.jJe(), this.$vf?.ChangeRole()
         }, this.jef = void 0, this.$ef = void 0, this.t3f = void 0, this.Wef = () => {
             this.Qef(), this.lxg()
         }, this.Clg = (t, e) => {
@@ -78,10 +78,10 @@ class CenterPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         this.kJe(), this.X9e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity
     }
     async InitializeAsync() {
-        await Promise.all([this.WJe(), this.KJe(), this.QJe(), this.$7m(), this.i3p(), this.XJe()]), this.GetItem(2).SetUIActive(!1), Info_1.Info.IsInTouch() && this.GetItem(4).SetUIActive(!1), this.klg(), this.Qef()
+        await Promise.all([this.WJe(), this.KJe(), this.QJe(), this.$7m(), this.B9p(), this.XJe()]), this.GetItem(2).SetUIActive(!1), Info_1.Info.IsInTouch() && this.GetItem(4).SetUIActive(!1), this.klg(), this.Qef()
     }
     OnShowBattleChildViewPanel() {
-        this.TJe?.ShowBattleVisibleChildView(), this.lxg(), this.MJe?.OnShowBattleChildViewPanel(), this.H7m?.OnShowBattleChildViewPanel(), this.$ef?.OnShowBattleChildViewPanel(), this.t3p?.OnShowBattleChildViewPanel()
+        this.TJe?.ShowBattleVisibleChildView(), this.lxg(), this.MJe?.OnShowBattleChildViewPanel(), this.H7m?.OnShowBattleChildViewPanel(), this.$ef?.OnShowBattleChildViewPanel(), this.x9p?.OnShowBattleChildViewPanel()
     }
     OnHideBattleChildViewPanel() {
         this.TJe?.HideBattleVisibleChildView(), this.MJe?.OnHideBattleChildViewPanel(), this.H7m?.OnHideBattleChildViewPanel(), this.$ef?.OnHideBattleChildViewPanel()
@@ -100,7 +100,7 @@ class CenterPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         CenterPanel.$Je.Start(), this.TJe?.Tick(t), this.LJe?.Tick(t), this.jef?.Tick(t), this.$ef?.Tick(t), this.t3f?.Tick(t), this.Xqg?.Tick(t), CenterPanel.$Je.Stop(), CenterPanel.YJe.Start(), this.SJe.Update(t), this.qlg(), this.$vf?.Tick(t), CenterPanel.YJe.Stop()
     }
     OnAfterTickBattleChildViewPanel(t) {
-        CenterPanel.JJe.Start(), this.MJe?.Update(t), CenterPanel.JJe.Stop(), CenterPanel.zJe.Start(), this.EJe.Update(), CenterPanel.zJe.Stop(), CenterPanel.ZJe.Start(), this.eze(), CenterPanel.ZJe.Stop(), CenterPanel.W7m.Start(), this.H7m?.Update(t), CenterPanel.W7m.Stop(), CenterPanel.r3p.Start(), this.t3p?.Update(), CenterPanel.r3p.Stop()
+        CenterPanel.JJe.Start(), this.MJe?.Update(t), CenterPanel.JJe.Stop(), CenterPanel.zJe.Start(), this.EJe.Update(), CenterPanel.zJe.Stop(), CenterPanel.ZJe.Start(), this.eze(), CenterPanel.ZJe.Stop(), CenterPanel.W7m.Start(), this.H7m?.Update(t), CenterPanel.W7m.Stop(), CenterPanel.k9p.Start(), this.x9p?.Update(), CenterPanel.k9p.Stop()
     }
     Olg(t) {
         var e;
@@ -140,8 +140,9 @@ class CenterPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
         var t = this.GetItem(0);
         this.H7m = await this.NewStaticChildViewAsync(t.GetOwner(), AutoPilotTrackedMarksView_1.AutoPilotTrackedMarksView)
     }
-    async i3p() {
-        this.t3p = await this.NewStaticChildViewAsync(this.RootItem.GetOwner(), QuickHackMarksView_1.QuickHackMarksView)
+    async B9p() {
+        var t = this.GetItem(0);
+        this.x9p = await this.NewStaticChildViewAsync(t.GetOwner(), QuickHackMarksView_1.QuickHackMarksView)
     }
     async XJe() {
         var t;
@@ -185,5 +186,5 @@ class CenterPanel extends BattleChildViewPanel_1.BattleChildViewPanel {
     zqg() {
         ModelManager_1.ModelManager.BattleUiModel.SlideControlData.GetVisible() ? (this.Xqg || (this.Xqg = new BattleSkillSlideControlItem_1.BattleSkillSlideControlItem, this.Xqg.CreateByResourceIdAsync("UiItem_AimisiFlyControl", this.RootItem)), this.Xqg.SetComponentActive(!0)) : this.Xqg && this.Xqg.SetComponentActive(!1)
     }
-}(exports.CenterPanel = CenterPanel).JJe = Stats_1.Stat.Create("[BattleView]CenterPanelTick1"), CenterPanel.zJe = Stats_1.Stat.Create("[BattleView]CenterPanelTick2"), CenterPanel.$Je = Stats_1.Stat.Create("[BattleView]CenterPanelTick5"), CenterPanel.ZJe = Stats_1.Stat.Create("[BattleView]CenterPanelTick6"), CenterPanel.YJe = Stats_1.Stat.Create("[BattleView]CenterPanelTick9"), CenterPanel.W7m = Stats_1.Stat.Create("[BattleView]CenterPanelTick7"), CenterPanel.r3p = Stats_1.Stat.Create("[BattleView]CenterPanelTick8");
+}(exports.CenterPanel = CenterPanel).JJe = Stats_1.Stat.Create("[BattleView]CenterPanelTick1"), CenterPanel.zJe = Stats_1.Stat.Create("[BattleView]CenterPanelTick2"), CenterPanel.$Je = Stats_1.Stat.Create("[BattleView]CenterPanelTick5"), CenterPanel.ZJe = Stats_1.Stat.Create("[BattleView]CenterPanelTick6"), CenterPanel.YJe = Stats_1.Stat.Create("[BattleView]CenterPanelTick9"), CenterPanel.W7m = Stats_1.Stat.Create("[BattleView]CenterPanelTick7"), CenterPanel.k9p = Stats_1.Stat.Create("[BattleView]CenterPanelTick8");
 //# sourceMappingURL=CenterPanel.js.map

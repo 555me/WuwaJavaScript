@@ -110,6 +110,9 @@ class DungeonDetection {
     get PhantomFetterGroup() {
         return GameUtils_1.GameUtils.ConvertToArray(this.phantomfettergroupLength(), this.phantomfettergroup, this)
     }
+    get WeaponFetterGroup() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.weaponfettergroupLength(), this.weaponfettergroup, this)
+    }
     get PeriodicityChallengeType() {
         return this.periodicitychallengetype()
     }
@@ -124,6 +127,12 @@ class DungeonDetection {
     }
     get LeftBgTexture() {
         return this.leftbgtexture()
+    }
+    get JumpType() {
+        return this.jumptype()
+    }
+    get InstanceDungeonEntranceId() {
+        return this.instancedungeonentranceid()
     }
     __init(t, i) {
         return this.z7 = t, this.J7 = i, this
@@ -309,28 +318,51 @@ class DungeonDetection {
         var t = this.J7.__offset(this.z7, 62);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
-    periodicitychallengetype() {
-        var t = this.J7.__offset(this.z7, 64);
-        return t ? this.J7.readInt32(this.z7 + t) : 0
+    GetWeaponfettergroupAt(t) {
+        return this.weaponfettergroup(t)
     }
-    detectiontitlepanel() {
+    weaponfettergroup(t) {
+        var i = this.J7.__offset(this.z7, 64);
+        return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
+    }
+    weaponfettergroupLength() {
+        var t = this.J7.__offset(this.z7, 64);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    weaponfettergroupArray() {
+        var t = this.J7.__offset(this.z7, 64);
+        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+    }
+    periodicitychallengetype() {
         var t = this.J7.__offset(this.z7, 66);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    leftbgsprite(t) {
-        var i = this.J7.__offset(this.z7, 68),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    detectiontitlepanel() {
+        var t = this.J7.__offset(this.z7, 68);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    rightbgsprite(t) {
+    leftbgsprite(t) {
         var i = this.J7.__offset(this.z7, 70),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    leftbgtexture(t) {
+    rightbgsprite(t) {
         var i = this.J7.__offset(this.z7, 72),
             i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    leftbgtexture(t) {
+        var i = this.J7.__offset(this.z7, 74),
+            i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    jumptype() {
+        var t = this.J7.__offset(this.z7, 76);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    instancedungeonentranceid() {
+        var t = this.J7.__offset(this.z7, 78);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }
 exports.DungeonDetection = DungeonDetection;

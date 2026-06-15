@@ -16,11 +16,8 @@ class SpecialSkillRebecca extends SpecialSkillAimingBase_1.SpecialSkillAimingBas
     get SwitchLockTargetEventName() {
         return EventDefine_1.EEventName.SpecialSkillRebeccaSwitchLockTarget
     }
-    OnStart() {
-        this.cBe = this.SpecialSkillComponent.Entity.GetComponent(45), this.cZr = this.SpecialSkillComponent.Entity.GetComponent(35), super.OnStart()
-    }
     OnAimingStart() {
-        this.cBe && (this.cBe.SkillTarget = void 0, this.cBe.SkillTargetSocket = ""), this.LockOn()
+        this.cBe = this.SpecialSkillComponent.Entity.GetComponent(45), this.cZr = this.SpecialSkillComponent.Entity.GetComponent(35)
     }
     LockOn() {
         this.LockOnRect(this.Distance, this.MIa, this.SIa)

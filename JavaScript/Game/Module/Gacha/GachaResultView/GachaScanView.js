@@ -44,7 +44,7 @@ const UE = require("ue"),
 exports.SCENE_CAMERA_TAG = new UE.FName("SequenceCamera"), exports.SCENE_ROLE_TAG = new UE.FName("Role");
 class GachaScanView extends GachaSceneView_1.GachaSceneView {
     constructor() {
-        super(...arguments), this.GachaResult = void 0, this.CurIndex = 0, this.LastIndex = -1, this.xWt = void 0, this.JWt = void 0, this.SPe = void 0, this.zWt = void 0, this.ZWt = void 0, this.b2t = void 0, this.eKt = void 0, this.tKt = void 0, this.iKt = void 0, this.oKt = void 0, this.exe = void 0, this.$be = void 0, this.NWt = void 0, this.rKt = 0, this.nKt = 0, this.sKt = 0, this.aKt = 0, this.hKt = void 0, this.lKt = 0, this._Kt = !1, this.uKt = void 0, this.cKt = void 0, this.mKt = 190, this.dKt = 190, this.CKt = !1, this.gKt = void 0, this.C4_ = !1, this.NHu = 0, this.OWt = () => {
+        super(...arguments), this.GachaResult = void 0, this.CurIndex = 0, this.LastIndex = -1, this.xWt = void 0, this.JWt = void 0, this.SPe = void 0, this.zWt = void 0, this.ZWt = void 0, this.b2t = void 0, this.eKt = void 0, this.tKt = void 0, this.iKt = void 0, this.oKt = void 0, this.exe = void 0, this.$be = void 0, this.NWt = void 0, this.rKt = 0, this.nKt = 0, this.sKt = 0, this.aKt = 0, this.hKt = void 0, this.lKt = 0, this._Kt = !1, this.uKt = void 0, this.cKt = void 0, this.mKt = 190, this.dKt = 190, this.CKt = !1, this.r90 = !1, this.gKt = void 0, this.C4_ = !1, this.NHu = 0, this.OWt = () => {
             var e, i = 5 <= this.lKt && ChannelController_1.ChannelController.CouldShare();
             this.GetItem(18)?.SetUIActive(i), i && (i = ShareRewardById_1.configShareRewardById.GetConfig(2 === ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(this.fKt().e9n.L8n) ? 4 : 3), e = ModelManager_1.ModelManager.ChannelModel.CouldGetShareReward(i.Id), this.GetItem(20)?.SetUIActive(e), e) && (e = [...i.Reward][0], this.NWt?.SetItemInfo(e[0], e[1]))
         }, this.pKt = () => {
@@ -76,6 +76,8 @@ class GachaScanView extends GachaSceneView_1.GachaSceneView {
             }
         }, this.$An = e => {
             this.$be && "GachaStart" === e && this.GetHorizontalLayout(6).GetOwner().GetComponentByClass(UE.UIInturnAnimController.StaticClass()).Play("", this.$be.GetDisplayCount())
+        }, this.Rz0 = e => {
+            "Show" === e && this.r90 && (this.CKt = !0)
         }
     }
     fKt() {
@@ -127,7 +129,7 @@ class GachaScanView extends GachaSceneView_1.GachaSceneView {
             return 5 === ModelManager_1.ModelManager.GachaModel.GetGachaQuality(e)
         }) && (e = (await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_FiveStar", this.GetItem(12))).GetComponentByClass(UE.UIItem.StaticClass()), this.zWt = new LevelSequencePlayer_1.LevelSequencePlayer(e), this.zWt.BindSequenceCloseEvent(() => {
             this.GetItem(12).SetUIActive(!1), this.AfterFiveStarAnimation()
-        })), this.gKt = CameraController_1.CameraController.Model.CurrentCameraActor
+        })), this.gKt = CameraController_1.CameraController.MainModel.CurrentCameraActor
     }
     OnAfterOpenUiScene() {
         this.exe = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("SceneCamera1"), 0), this.eKt = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("Flash1"), 0), this.tKt = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("BurstGold"), 0), this.iKt = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("BurstPurple"), 0), this.oKt = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("BurstWhite"), 0), this.hKt = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("UpdateInteractBP"), 0), this.hKt.SetTickableWhenPaused(!0), this.eKt.K2_AttachToActor(this.exe, void 0, 2, 2, 2, !1), this.tKt.K2_AttachToActor(this.exe, void 0, 2, 2, 2, !1), this.iKt.K2_AttachToActor(this.exe, void 0, 2, 2, 2, !1), this.oKt.K2_AttachToActor(this.exe, void 0, 2, 2, 2, !1);
@@ -232,9 +234,9 @@ class GachaScanView extends GachaSceneView_1.GachaSceneView {
             }
             this.CKt = !1, 1 === s ? (this.SPe.OnPause.Add(() => {
                 this.CKt = !0
-            }), a = this.SPe.GetStartTime().Time, this.SPe.PlayTo(new UE.MovieSceneSequencePlaybackParams(a, 0, "A", 2, 0))) : (this.SPe.OnFinished.Add(() => {
-                this.CKt = !0
-            }), this.SPe.Play()), this.cKt && (TimerSystem_1.GameplayTimerSystem.Remove(this.cKt), this.cKt = void 0);
+            }), a = this.SPe.GetStartTime().Time, this.SPe.PlayTo(new UE.MovieSceneSequencePlaybackParams(a, 0, "A", 2, 0))) : (this.SPe.OnPause.Add(() => {
+                this.r90 || (this.r90 = !0, this.SPe?.Play())
+            }), this.r90 = !1, r = this.SPe.GetStartTime().Time, this.SPe.PlayTo(new UE.MovieSceneSequencePlaybackParams(r, 0, "A", 2, 0))), this.cKt && (TimerSystem_1.GameplayTimerSystem.Remove(this.cKt), this.cKt = void 0);
             let i = 120;
             switch (s) {
                 case 1:
@@ -252,7 +254,7 @@ class GachaScanView extends GachaSceneView_1.GachaSceneView {
     LKt() {
         var e = this.MKt?.Model,
             i = this.EKt?.Model;
-        e && UiModelUtil_1.UiModelUtil.SetVisible(e, !1), i && UiModelUtil_1.UiModelUtil.SetVisible(i, !1)
+        e && UiModelUtil_1.UiModelUtil.SetVisible(e, !1), i && UiModelUtil_1.UiModelUtil.SetVisible(i, !1), this.DKt()
     }
     RKt() {
         var e = this.fKt().e9n.L8n,
@@ -329,7 +331,7 @@ class GachaScanView extends GachaSceneView_1.GachaSceneView {
         super.OnBeforeShow(), BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", "GachaSkip"), UiSceneManager_1.UiSceneManager.InitGachaItemObserver(), this.MKt = UiSceneManager_1.UiSceneManager.GetGachaItemObserver(), ModelManager_1.ModelManager.WeaponModel.SetCurSelectViewName(5), this.EKt = UiSceneManager_1.UiSceneManager.InitWeaponScabbardObserver();
         var e = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("GachaBP"), 0),
             e = (e?.IsSkip || e.WhiteScreenOff(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.KuroBloomEnable 1"), this.uKt = ResourceSystem_1.ResourceSystem.Load("/Game/Aki/Data/GaCha/GachaWeaponTransform.GachaWeaponTransform", UE.DataTable, this.MemoryTag), this.IKt(), this.OpenParam);
-        this._Kt = e && e.IsOnlyShowGold, this._Kt ? (this.CurIndex = -1, e = this.AKt(), this.CurIndex = 0 < e ? e : 0) : this.CurIndex = 0, this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(6)), this.ZWt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.mKt = CommonParamById_1.configCommonParamById.GetIntConfig("GachaRoleBeforeEndFrame") ?? this.mKt, this.dKt = CommonParamById_1.configCommonParamById.GetIntConfig("GachaWeaponBeforeEndFrame") ?? this.dKt, this.Refresh()
+        this._Kt = e && e.IsOnlyShowGold, this._Kt ? (this.CurIndex = -1, e = this.AKt(), this.CurIndex = 0 < e ? e : 0) : this.CurIndex = 0, this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(6)), this.ZWt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.ZWt.BindSequenceCloseEvent(this.Rz0), this.mKt = CommonParamById_1.configCommonParamById.GetIntConfig("GachaRoleBeforeEndFrame") ?? this.mKt, this.dKt = CommonParamById_1.configCommonParamById.GetIntConfig("GachaWeaponBeforeEndFrame") ?? this.dKt, this.Refresh()
     }
     OnBeforeHideImplement() {
         GameSettingsManager_1.GameSettingsManager.ReApply(GameSettingsDefine_1.EFunction.BLOOM), this.hKt?.IsValid() && this.hKt?.EndGachaScene(), ModelManager_1.ModelManager.WeaponModel.SetCurSelectViewName(0)

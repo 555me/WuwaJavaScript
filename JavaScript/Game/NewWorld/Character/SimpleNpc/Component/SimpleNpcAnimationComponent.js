@@ -28,7 +28,7 @@ let SimpleNpcAnimationComponent = class SimpleNpcAnimationComponent extends Base
         super(...arguments), this.ActorComp = void 0, this.SlopeStepPeriodicCurve = void 0, this.SlopeStepSizeCurve = void 0, this.n3r = Vector_1.Vector.Create(), this.s3r = void 0, this.az = Quat_1.Quat.Create(), this.h3r = Vector_1.Vector.Create(), this.l3r = Vector_1.Vector.Create(), this.g3r = 0, this.p3r = -1
     }
     static get Dependencies() {
-        return [209, 0]
+        return [210, 0]
     }
     x3r() {
         0 < this.p3r ? this.p3r-- : 0 === this.p3r && (this.ActorComp.EnableActor(this.g3r), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 57, "人物上场隐藏一帧 【隐藏结束】", ["Entity:", this.Entity.Id]), this.g3r = void 0, this.ActorComp.Actor.Mesh.VisibilityBasedAnimTickOption = this.DefaultVisibilityBasedAnimTickOption, this.p3r = -1)
@@ -38,7 +38,7 @@ let SimpleNpcAnimationComponent = class SimpleNpcAnimationComponent extends Base
         return super.OnInit(), this.SlopeStepPeriodicCurve = ResourceSystem_1.ResourceSystem.GetLoadedAsset(PreloadConstants_1.ANGLE_TO_STEP_FREQUENCY_CURVE_PATH, UE.CurveFloat), this.SlopeStepSizeCurve = ResourceSystem_1.ResourceSystem.GetLoadedAsset(PreloadConstants_1.ANGLE_TO_STEP_LENGTH_CURVE_PATH, UE.CurveFloat), !(!this.SlopeStepPeriodicCurve || !this.SlopeStepSizeCurve || ((t = this.Entity.GetComponent(0).GetModelConfig().注释时的抬升角度) && (this.s3r = Quat_1.Quat.Create(), Quat_1.Quat.FindBetween(Vector_1.Vector.ForwardVectorProxy, Vector_1.Vector.Create(Math.cos(t * MathUtils_1.MathUtils.DegToRad), 0, Math.sin(t * MathUtils_1.MathUtils.DegToRad)), this.s3r)), 0))
     }
     OnStart() {
-        return this.ActorComp = this.Entity.CheckGetComponent(209), this.ActorComp.Actor?.Mesh ? (this.Actor = this.ActorComp.Actor, this.Mesh = this.Actor.Mesh, this.GetAnimInstanceFromMesh(), !!this.MainAnimInstanceInternal && (this.InitBaseInfo(), this.CheckNpcAnimationAssets(), !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "模型仍未初始化", ["Entity", this.Entity.Id]), !1)
+        return this.ActorComp = this.Entity.CheckGetComponent(210), this.ActorComp.Actor?.Mesh ? (this.Actor = this.ActorComp.Actor, this.Mesh = this.Actor.Mesh, this.GetAnimInstanceFromMesh(), !!this.MainAnimInstanceInternal && (this.InitBaseInfo(), this.CheckNpcAnimationAssets(), !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "模型仍未初始化", ["Entity", this.Entity.Id]), !1)
     }
     InitBaseInfo() {
         this.SightDirect.DeepCopy(Vector_1.Vector.RightVectorProxy), this.SightDirect2.DeepCopy(Vector_1.Vector.RightVectorProxy), this.IsPlayer = !1, this.DefaultVisibilityBasedAnimTickOption = 3, this.Grn()
@@ -50,7 +50,7 @@ let SimpleNpcAnimationComponent = class SimpleNpcAnimationComponent extends Base
         super.OnTick(t), this.x3r(), this.b3r(t)
     }
     OnDisable() {
-        0 <= this.p3r && (this.ActorComp.EnableActor(this.g3r), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 57, "人物上场隐藏一帧 【组件Disable 隐藏结束】", ["Entity:", this.Entity.Id]), this.p3r = -1, this.Entity.GetComponent(202)?.AnyIdleLoopMontagePlaying || this.MainAnimInstanceInternal?.IsValid() && (this.MontageManager.StopMontage({
+        0 <= this.p3r && (this.ActorComp.EnableActor(this.g3r), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 57, "人物上场隐藏一帧 【组件Disable 隐藏结束】", ["Entity:", this.Entity.Id]), this.p3r = -1, this.Entity.GetComponent(203)?.AnyIdleLoopMontagePlaying || this.MainAnimInstanceInternal?.IsValid() && (this.MontageManager.StopMontage({
             Method: 0,
             BlendOutTime: 0
         }), UE.KuroAnimLibrary.EndAnimNotifyStates(this.MainAnimInstanceInternal))
@@ -86,5 +86,5 @@ let SimpleNpcAnimationComponent = class SimpleNpcAnimationComponent extends Base
         }(0, puerts_1.$unref)(h)
     }
 };
-SimpleNpcAnimationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(210)], SimpleNpcAnimationComponent), exports.SimpleNpcAnimationComponent = SimpleNpcAnimationComponent;
+SimpleNpcAnimationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(211)], SimpleNpcAnimationComponent), exports.SimpleNpcAnimationComponent = SimpleNpcAnimationComponent;
 //# sourceMappingURL=SimpleNpcAnimationComponent.js.map

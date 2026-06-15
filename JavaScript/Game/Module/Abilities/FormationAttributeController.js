@@ -100,7 +100,7 @@ class FormationAttributeController extends ControllerBase_1.ControllerBase {
     static QBe(r) {
         let t = this.XBe.get(r);
         return t || (t = () => {
-            var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.CheckGetComponent(220),
+            var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.CheckGetComponent(221),
                 e = this.Model.GetConfig(r);
             e && t && (t.HasAnyTag(e.ForbidIncreaseTags) ? this.AddSpeedModifier("TagForbidIncrease", r, 1, -1 / 0) : this.RemoveSpeedModifier("TagForbidIncrease", r), t.HasAnyTag(e.ForbidDecreaseTags) ? this.AddSpeedModifier("TagForbidDecrease", r, 2, -1 / 0) : this.RemoveSpeedModifier("TagForbidDecrease", r))
         }, this.XBe.set(r, t)), t
@@ -247,7 +247,7 @@ exports.FormationAttributeController = FormationAttributeController, (_a = Forma
     if (_a.ConfigList)
         for (const n of _a.ConfigList.values()) {
             var r = n.Id,
-                i = t.Entity.CheckGetComponent(220);
+                i = t.Entity.CheckGetComponent(221);
             if (i) {
                 var o = _a.Model.GetConfig(r);
                 for (const h of o?.ForbidIncreaseTags) {

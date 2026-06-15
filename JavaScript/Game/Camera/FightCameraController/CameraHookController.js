@@ -4,7 +4,6 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.CameraHookController = void 0;
 const Vector_1 = require("../../../Core/Utils/Math/Vector"),
     MathUtils_1 = require("../../../Core/Utils/MathUtils"),
-    ModelManager_1 = require("../../Manager/ModelManager"),
     CameraControllerBase_1 = require("./CameraControllerBase");
 class GazeParams {
     constructor(t, s = !1) {
@@ -25,7 +24,7 @@ class CameraHookController extends CameraControllerBase_1.CameraControllerBase {
         this.WI = !1, 0 !== this.f_e && this.B_e(t)
     }
     w_e() {
-        this.f_e = 1, this.H6 = 0, this.p_e = 0, this.A_e.DeepCopy(this.Camera.CameraForward), this.wpl.LockCamera && (ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent.CameraInputController.Lock(this), ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent.CameraFocusController.Lock(this))
+        this.f_e = 1, this.H6 = 0, this.p_e = 0, this.A_e.DeepCopy(this.Camera.CameraForward), this.wpl.LockCamera && (this.CameraModel.FightCamera.LogicComponent.CameraInputController.Lock(this), this.CameraModel.FightCamera.LogicComponent.CameraFocusController.Lock(this))
     }
     UpdateCustomEnableCondition() {
         return this.WI
@@ -69,7 +68,7 @@ class CameraHookController extends CameraControllerBase_1.CameraControllerBase {
         t.Subtraction(s, this.x_e), this.x_e.Normalize(), Math.abs(this.x_e.X) < MathUtils_1.MathUtils.SmallNumber && Math.abs(this.x_e.Y) < MathUtils_1.MathUtils.SmallNumber && (this.x_e = Vector_1.Vector.ZeroVectorProxy)
     }
     B_e(t = !0) {
-        this.WI = !1, 1 !== this.f_e && 2 !== this.f_e || !this.U_e?.Valid || void 0 === this.wpl?.FadeOutTime ? (ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent.CameraInputController.Unlock(this), ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent.CameraFocusController.Unlock(this)) : (this.f_e = 3, this.p_e = t ? 0 : this.wpl.FadeOutTime, this.P_e.DeepCopy(this.Camera.CameraForward))
+        this.WI = !1, 1 !== this.f_e && 2 !== this.f_e || !this.U_e?.Valid || void 0 === this.wpl?.FadeOutTime ? (this.CameraModel.FightCamera.LogicComponent.CameraInputController.Unlock(this), this.CameraModel.FightCamera.LogicComponent.CameraFocusController.Unlock(this)) : (this.f_e = 3, this.p_e = t ? 0 : this.wpl.FadeOutTime, this.P_e.DeepCopy(this.Camera.CameraForward))
     }
 }
 exports.CameraHookController = CameraHookController;

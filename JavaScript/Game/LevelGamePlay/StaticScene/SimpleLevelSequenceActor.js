@@ -56,8 +56,8 @@ class DefaultLevelSequencePlayParam {
 exports.DefaultLevelSequencePlayParam = DefaultLevelSequencePlayParam;
 class SimpleLevelSequenceActor {
     constructor(t) {
-        this.bPe = void 0, this.qPe = void 0, this.Oxr = void 0, this.jnf = void 0, this.Tae = void 0, this.GPe = UE.NewArray(UE.Actor), this.NPe = 0, this.OPe = 0, this.kPe = 0, this.FPe = 0, this.VPe = 0, this.HPe = 0, this.jPe = 0, this.WPe = 0, this.KPe = !1, this.QPe = !1, this.XPe = !1, this.$Pe = "", this.qQc = "", this.rT1 = !1, this.oT1 = -1, this.nT1 = 1, this.sT1 = void 0, this.aT1 = 0, this.YPe = !1, this.JPe = !1, this.Z10 = !1, this.X2n = !1, this.jNf = !1, this.zPe = 1, this.exe = void 0, this.txe = !1, this.ixe = 0, this.oxe = 0, this.rxe = !1, this.nxe = 1, this.sxe = !1, this.$nf = void 0, this.Wnf = TickSystem_1.TickSystem.InvalidId, this.Ikf = !1, this.Fse = void 0, this.rlf = Rotator_1.Rotator.Create(), this.cie = Rotator_1.Rotator.Create(), this.e7o = Quat_1.Quat.Create(), this.cz = Vector_1.Vector.Create(), this.fz = Vector_1.Vector.Create(), this.pz = Vector_1.Vector.Create(), this.tdc = Vector_1.Vector.Create(), this.Mme = new UE.TransformDouble(new UE.Rotator(0, 0, 0), new UE.VectorDouble(0, 0, 0), new UE.VectorDouble(1, 1, 1)), this.sZu = void 0, this.uIn = void 0, this.Otr = void 0, this.hT1 = () => {
-            ControllerHolder_1.ControllerHolder.CameraController.SequenceCamera.GetComponent(10)?.GetIsInCinematic() || this.sxe ? this.PlayLevelSequence() : this.XPe || !this.hxe ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 45, "DoPlayToMark为JumpToEnd或者没有camera轨道", ["CameraMode", ModelManager_1.ModelManager.CameraModel?.CameraMode]), this.PlayLevelSequence()) : (this.YPe ? Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 45, "DoPlayToMark非首次绑定", ["CameraMode", ModelManager_1.ModelManager.CameraModel?.CameraMode]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 45, "DoPlayToMark首次绑定", ["CameraMode", ModelManager_1.ModelManager.CameraModel?.CameraMode]), 1 === this.jPe ? this.lxe(this.ixe, this.VPe, this.NPe, this.OPe, () => {
+        this.bPe = void 0, this.qPe = void 0, this.Oxr = void 0, this.jnf = void 0, this.Tae = void 0, this.GPe = UE.NewArray(UE.Actor), this.NPe = 0, this.OPe = 0, this.kPe = 0, this.FPe = 0, this.VPe = 0, this.HPe = 0, this.jPe = 0, this.WPe = 0, this.KPe = !1, this.QPe = !1, this.XPe = !1, this.$Pe = "", this.qQc = "", this.rT1 = !1, this.oT1 = -1, this.nT1 = 1, this.sT1 = void 0, this.aT1 = 0, this.YPe = !1, this.JPe = !1, this.erv = !1, this.X2n = !1, this.jNf = !1, this.zPe = 1, this.exe = void 0, this.txe = !1, this.ixe = 0, this.oxe = 0, this.rxe = !1, this.nxe = 1, this.sxe = !1, this.$nf = void 0, this.Wnf = TickSystem_1.TickSystem.InvalidId, this.Ikf = !1, this.Fse = void 0, this.rlf = Rotator_1.Rotator.Create(), this.cie = Rotator_1.Rotator.Create(), this.e7o = Quat_1.Quat.Create(), this.cz = Vector_1.Vector.Create(), this.fz = Vector_1.Vector.Create(), this.pz = Vector_1.Vector.Create(), this.tdc = Vector_1.Vector.Create(), this.Mme = new UE.TransformDouble(new UE.Rotator(0, 0, 0), new UE.VectorDouble(0, 0, 0), new UE.VectorDouble(1, 1, 1)), this.sZu = void 0, this.uIn = void 0, this.Otr = void 0, this.hT1 = () => {
+            ControllerHolder_1.ControllerHolder.CameraController.MainModel.SequenceCamera.GetComponent(10)?.GetIsInCinematic() || this.sxe ? this.PlayLevelSequence() : this.XPe || !this.hxe ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 45, "DoPlayToMark为JumpToEnd或者没有camera轨道", ["CameraMode", ModelManager_1.ModelManager.CameraModel?.MainModel.CameraMode]), this.PlayLevelSequence()) : (this.YPe ? Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 45, "DoPlayToMark非首次绑定", ["CameraMode", ModelManager_1.ModelManager.CameraModel?.MainModel.CameraMode]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 45, "DoPlayToMark首次绑定", ["CameraMode", ModelManager_1.ModelManager.CameraModel?.MainModel.CameraMode]), 1 === this.jPe ? this.lxe(this.ixe, this.VPe, this.NPe, this.OPe, () => {
                 this._xe()
             }, () => {
                 this.PlayLevelSequence()
@@ -65,7 +65,7 @@ class SimpleLevelSequenceActor {
                 this.PlayLevelSequence()
             }))
         }, this.B_e = () => {
-            this.exe = void 0, ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.CameraInputController.Unlock(this), this.rxe = !1, ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(8, "SimpleLevelSequenceProcess"), this.Wnf !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.Wnf), this.Wnf = TickSystem_1.TickSystem.InvalidId), this.$nf && this.$nf.BindSetting.IsBindToTarget() && this.Oxr?.K2_DetachFromActor(1, 1, 1), this.$nf = void 0, this.JPe || ModelManager_1.ModelManager.StaticSceneModel.IsForceKeepUi || ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.DisplayComponent.SetUiActive(!0)
+            this.exe = void 0, ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.CameraInputController.Unlock(this), this.rxe = !1, ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(8, "SimpleLevelSequenceProcess"), this.Wnf !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.Wnf), this.Wnf = TickSystem_1.TickSystem.InvalidId), this.$nf && this.$nf.BindSetting.IsBindToTarget() && this.Oxr?.K2_DetachFromActor(1, 1, 1), this.$nf = void 0, this.JPe || ModelManager_1.ModelManager.StaticSceneModel.IsForceKeepUi || ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.DisplayComponent.SetUiActive(!0)
         }, this.Qnf = i => {
             if (this.qPe?.IsValid() && (!this.X2n || this.jNf)) {
                 this.jNf = !1, this.qPe.bOverrideInstanceData = !0;
@@ -107,7 +107,7 @@ class SimpleLevelSequenceActor {
         this.JPe = t ?? !1
     }
     SetCanPlayInLoading(t) {
-        this.Z10 = t
+        this.erv = t
     }
     GetPlayer() {
         return this.qPe?.SequencePlayer
@@ -124,7 +124,7 @@ class SimpleLevelSequenceActor {
     ForceSwitchSceneCamera(t) {
         return this.qPe?.IsValid() ? this.hxe ? (this.sxe = !0, t ? (this.txe = !0, this._xe(() => {
             UiManager_1.UiManager.OpenView("TimeTrackControlView", void 0, t => {
-                t ? ControllerHolder_1.ControllerHolder.CameraController.Model.IsToSceneCameraMode() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 45, "时间控制装置启动请求:失败，IsToSceneCameraMode"), TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), ControllerHolder_1.ControllerHolder.TimeTrackController.HandleTimeTrackControlViewClose(), UiManager_1.UiManager.GetViewByName("TimeTrackControlView")?.CloseMe(), ControllerHolder_1.ControllerHolder.TimeTrackController.FinishCallback(!1)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 45, "时间控制装置启动请求:失败，OpenView(EUiViewName.TimeTrackControlView"), TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), ControllerHolder_1.ControllerHolder.TimeTrackController.HandleTimeTrackControlViewClose(), ControllerHolder_1.ControllerHolder.TimeTrackController.FinishCallback(!1))
+                t ? ControllerHolder_1.ControllerHolder.CameraController.MainModel.IsToSceneCameraMode() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 45, "时间控制装置启动请求:失败，IsToSceneCameraMode"), TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), ControllerHolder_1.ControllerHolder.TimeTrackController.HandleTimeTrackControlViewClose(), UiManager_1.UiManager.GetViewByName("TimeTrackControlView")?.CloseMe(), ControllerHolder_1.ControllerHolder.TimeTrackController.FinishCallback(!1)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 45, "时间控制装置启动请求:失败，OpenView(EUiViewName.TimeTrackControlView"), TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), ControllerHolder_1.ControllerHolder.TimeTrackController.HandleTimeTrackControlViewClose(), ControllerHolder_1.ControllerHolder.TimeTrackController.FinishCallback(!1))
             })
         })) : (this.txe = !1, this.dxe()), !0) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 45, "时间控制装置启动请求:失败，!this.HasCameraTrack"), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 45, "时间控制装置启动请求:失败，!this.Director?.IsValid()"), !1)
     }
@@ -196,7 +196,7 @@ class SimpleLevelSequenceActor {
         this.sT1 = e, this.rT1 = t, this.oT1 = i, this.zPe = 3, this.gxe()
     }
     gxe() {
-        this.Z10 || ModelManager_1.ModelManager.GameModeModel.WorldDoneAndLoadingClosed ? this.hT1() : EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.hT1) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.hT1)
+        this.erv || ModelManager_1.ModelManager.GameModeModel.WorldDoneAndLoadingClosed ? this.hT1() : EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.hT1) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.hT1)
     }
     PlayLevelSequence() {
         switch (this.zPe) {
@@ -259,21 +259,21 @@ class SimpleLevelSequenceActor {
     }
     vxe() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 33, "SimpleLevelSequenceActor OnSequenceStop", ["levelSequence", this.bPe.GetName()]), this.uIn?.(this.Ikf), this.qPe?.IsValid() && !this.XPe && (1 !== this.WPe || this.sxe ? this.Exe() : this.lxe(this.oxe, this.HPe, this.kPe, this.FPe, () => {
-            ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.PlayerComponent.ExitSceneSubCamera(this.exe, void 0, this.WPe)
+            ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.PlayerComponent.ExitSceneSubCamera(this.exe, void 0, this.WPe)
         }, () => {
             this.Exe()
         }))
     }
     pxe() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 33, "SimpleLevelSequenceActor OnSequencePause", ["levelSequence", this.bPe.GetName()]), this.sZu?.(), this.XPe || 0 === this.zPe || (1 !== this.WPe || this.sxe ? this.Exe() : this.lxe(this.oxe, this.HPe, this.kPe, this.FPe, () => {
-            ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.PlayerComponent.ExitSceneSubCamera(this.exe, void 0, this.WPe)
+            ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.PlayerComponent.ExitSceneSubCamera(this.exe, void 0, this.WPe)
         }, () => {
             this.Exe()
         }))
     }
     Mxe() {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 33, "SimpleLevelSequenceActor OnSequenceFinish", ["levelSequence", this.bPe.GetName()]), this.Otr?.(), this.XPe || (1 !== this.WPe || this.sxe ? this.Exe() : this.lxe(this.oxe, this.HPe, this.kPe, this.FPe, () => {
-            ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.PlayerComponent.ExitSceneSubCamera(this.exe, void 0, this.WPe)
+            ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.PlayerComponent.ExitSceneSubCamera(this.exe, void 0, this.WPe)
         }, () => {
             this.Exe()
         }))
@@ -292,21 +292,21 @@ class SimpleLevelSequenceActor {
                 } return !!h || (Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 33, "mark配置不合法", ["levelSequence", this.bPe.GetName()], ["mark", i]), !1)
     }
     _xe(t = () => {}) {
-        this.qPe?.IsValid() ? ModelManager_1.ModelManager.PlotModel.IsInHighLevelPlot() ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 45, "SimpleLevelSeqeunce:演出中触发了场景镜头切换 请检查配置"), t()) : (this.JPe || ModelManager_1.ModelManager.StaticSceneModel.IsForceKeepUi || this.IsPlaying() || ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.DisplayComponent.SetUiActive(!1), this.exe?.IsBinding || (this.exe = ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.DisplayComponent.GetUnBoundSceneCamera(0), this.exe.IsKeepUi = this.JPe, this.KPe ? this.exe.FadeIn = 0 !== this.NPe ? this.NPe : this.VPe : this.exe.FadeIn = 0, this.QPe ? this.exe.FadeOut = 0 !== this.FPe ? this.FPe : this.HPe : this.exe.FadeOut = 0), this.GPe.Empty(), this.GPe.Add(this.exe.Camera), this.qPe.SetBindingByTag(CAMERA_TAG, this.GPe, !0), 3 === ModelManager_1.ModelManager.CameraModel.CameraMode ? (this.YPe = !0, this.exe.IsBinding = !0, ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.PlayerComponent.EnterSceneSubCamera(this.exe), t()) : this.sxe ? 1 === this.jPe ? this.lxe(this.ixe, this.VPe, this.NPe, this.OPe, () => {
+        this.qPe?.IsValid() ? ModelManager_1.ModelManager.PlotModel.IsInHighLevelPlot() ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 45, "SimpleLevelSeqeunce:演出中触发了场景镜头切换 请检查配置"), t()) : (this.JPe || ModelManager_1.ModelManager.StaticSceneModel.IsForceKeepUi || this.IsPlaying() || ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.DisplayComponent.SetUiActive(!1), this.exe?.IsBinding || (this.exe = ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.DisplayComponent.GetUnBoundSceneCamera(0), this.exe.IsKeepUi = this.JPe, this.KPe ? this.exe.FadeIn = 0 !== this.NPe ? this.NPe : this.VPe : this.exe.FadeIn = 0, this.QPe ? this.exe.FadeOut = 0 !== this.FPe ? this.FPe : this.HPe : this.exe.FadeOut = 0), this.GPe.Empty(), this.GPe.Add(this.exe.Camera), this.qPe.SetBindingByTag(CAMERA_TAG, this.GPe, !0), 3 === ModelManager_1.ModelManager.CameraModel.MainModel.CameraMode ? (this.YPe = !0, this.exe.IsBinding = !0, ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.PlayerComponent.EnterSceneSubCamera(this.exe), t()) : this.sxe ? 1 === this.jPe ? this.lxe(this.ixe, this.VPe, this.NPe, this.OPe, () => {
             ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(3, 0, 0, 0, () => {
-                ControllerHolder_1.ControllerHolder.CameraController.Model.IsToSceneCameraMode() ? t() : (TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), ControllerHolder_1.ControllerHolder.TimeTrackController.HandleTimeTrackControlViewClose())
+                ControllerHolder_1.ControllerHolder.CameraController.MainModel.IsToSceneCameraMode() ? t() : (TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), ControllerHolder_1.ControllerHolder.TimeTrackController.HandleTimeTrackControlViewClose())
             }, !0)
         }) : ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(3, this.NPe ?? 1, 0, 0, () => {
-            ControllerHolder_1.ControllerHolder.CameraController.Model.IsToSceneCameraMode() ? t() : (TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), ControllerHolder_1.ControllerHolder.TimeTrackController.HandleTimeTrackControlViewClose())
+            ControllerHolder_1.ControllerHolder.CameraController.MainModel.IsToSceneCameraMode() ? t() : (TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), ControllerHolder_1.ControllerHolder.TimeTrackController.HandleTimeTrackControlViewClose())
         }, !0) : (ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(3, 1 === this.jPe ? 0 : this.NPe ?? 1, 0, 0), t(), this.YPe = !0, this.exe.IsBinding = !0)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCore", 45, "SimpleLevelSeqeunce:EnterSceneCamera Director为空"), t())
     }
     dxe() {
         this.qPe.ResetBindings(), this.YPe = !1, this.exe?.IsBinding ? this.sxe ? 1 === this.WPe ? this.lxe(this.ixe, this.VPe, this.NPe, this.OPe, () => {
-            this.exe.FadeOut = 0, ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.PlayerComponent.ExitSceneSubCamera(this.exe, this.B_e, this.WPe)
-        }) : (this.exe.FadeOut = 0 !== this.FPe ? this.FPe : this.HPe, ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.PlayerComponent.ExitSceneSubCamera(this.exe, this.B_e, this.WPe)) : 1 === this.WPe ? this.B_e() : ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.PlayerComponent.ExitSceneSubCamera(this.exe, this.B_e, this.WPe) : this.B_e()
+            this.exe.FadeOut = 0, ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.PlayerComponent.ExitSceneSubCamera(this.exe, this.B_e, this.WPe)
+        }) : (this.exe.FadeOut = 0 !== this.FPe ? this.FPe : this.HPe, ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.PlayerComponent.ExitSceneSubCamera(this.exe, this.B_e, this.WPe)) : 1 === this.WPe ? this.B_e() : ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.PlayerComponent.ExitSceneSubCamera(this.exe, this.B_e, this.WPe) : this.B_e()
     }
     lxe(t, i, s, h, e = () => {}, r = () => {}) {
-        ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.CameraInputController.Lock(this), this.rxe = !0, ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(8, 3, "SimpleLevelSequenceProcess", () => {
+        ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.CameraInputController.Lock(this), this.rxe = !0, ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(8, 3, "SimpleLevelSequenceProcess", () => {
             e && e(), i <= 0 ? (r && r(), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(8, "SimpleLevelSequenceProcess", void 0, h ?? 0)) : TimerSystem_1.TimerSystem.Delay(() => {
                 r && r(), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(8, "SimpleLevelSequenceProcess", void 0, h ?? 0)
             }, (i ?? 0) * MathUtils_1.MathUtils.SecondToMillisecond)
@@ -316,13 +316,13 @@ class SimpleLevelSequenceActor {
         t !== this.bPe && (this.bPe = t, this.qPe.SetSequence(t))
     }
     Clear() {
-        if (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.hT1) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.hT1), this.exe && (this.exe.IsBinding && (this.JPe || ModelManager_1.ModelManager.StaticSceneModel.IsForceKeepUi || this.txe || ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.DisplayComponent.SetUiActive(!0), ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.PlayerComponent.ExitSceneSubCamera(this.exe)), ControllerHolder_1.ControllerHolder.CameraController.SceneCamera.DisplayComponent.RemoveBoundSceneCamera(this.exe)), this.aT1 && (UE.KuroSequenceRuntimeFunctionLibrary.StopEasingPlayRate(this.qPe, this.aT1), this.aT1 = 0), this.qPe?.IsValid()) {
+        if (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.hT1) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, this.hT1), this.exe && (this.exe.IsBinding && (this.JPe || ModelManager_1.ModelManager.StaticSceneModel.IsForceKeepUi || this.txe || ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.DisplayComponent.SetUiActive(!0), ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.PlayerComponent.ExitSceneSubCamera(this.exe)), ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.DisplayComponent.RemoveBoundSceneCamera(this.exe)), this.aT1 && (UE.KuroSequenceRuntimeFunctionLibrary.StopEasingPlayRate(this.qPe, this.aT1), this.aT1 = 0), this.qPe?.IsValid()) {
             const t = this.qPe;
             t.SequencePlayer?.Stop(), TimerSystem_1.TimerSystem.Next(() => {
                 ActorSystem_1.ActorSystem.Put("SimpleLevelSequenceActor.Clear", t)
             }), this.qPe = void 0
         }
-        this.Fse?.IsValid() && (this.Fse.Dispose(), this.Fse = void 0), this.rxe && (ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.CameraInputController.Unlock(this), this.rxe = !1), this.ClearOnPausedCallback()
+        this.Fse?.IsValid() && (this.Fse.Dispose(), this.Fse = void 0), this.rxe && (ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.CameraInputController.Unlock(this), this.rxe = !1), this.ClearOnPausedCallback()
     }
     PlayToMarkByCheckWay(t, i, s, h, e) {
         if (this.Cxe(t)) {

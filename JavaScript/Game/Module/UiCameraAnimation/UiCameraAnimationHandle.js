@@ -55,13 +55,13 @@ class UiCameraAnimationHandle {
                         else {
                             Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "激活界面镜头状态时，当前界面不在加载中，所以停止模糊效果", ["HandleData", this.$Ao.ToString()]), this.IsViewInLoading = !1, this.JAo.Stop();
                             const s = ModelManager_1.ModelManager.CameraModel,
-                                m = s.GetSavedSeqCameraThings();
+                                m = s.MainModel.GetSavedSeqCameraThings();
                             m || this.SetCameraFocalDistance(this.$Ao.GetTargetFocalDistance()), this.SetCameraAperture(this.$Ao.GetTargetAperture()), e && this.rPo(t.BlendInSequence, t.BlendInPlayRate, t.bBlendInSequenceReverse)
                         }
                         this.ZRo = !0;
                         const s = ModelManager_1.ModelManager.CameraModel,
-                            m = s.GetSavedSeqCameraThings();
-                        m && s.ResetSavedSeqCameraThings(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivateUiCameraAnimationHandle, a)
+                            m = s.MainModel.GetSavedSeqCameraThings();
+                        m && s.MainModel.ResetSavedSeqCameraThings(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivateUiCameraAnimationHandle, a)
                     } else Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "激活界面镜头状态时，找不到对应位置或旋转，可能是对应目标无法找到", ["HandleData", this.$Ao.ToString()], ["ReplaceCameraTag", this.$Ao.ReplaceCameraTag], ["ReplaceCameraIsValid", this.$Ao.GetReplaceCameraActor()?.IsValid()]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivateUiCameraAnimationHandleFail, this.$Ao), this.Deactivate()
                 } else EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivateUiCameraAnimationHandleFail, this.$Ao), this.Deactivate()
             }
@@ -80,7 +80,7 @@ class UiCameraAnimationHandle {
         var e, t, n, r, s, m, o = this.$Ao.GetUiCameraAnimationConfig();
         o ? (e = (this.XAo = o).BlendOutCameraSequence, t = o.BlendOutCameraSequencePlayRate, o = o.bRevertBlendOutCameraSequence, this.YAo = i, 0 === this.iPo(e, t, o, () => {
             this.tPo()
-        }) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "还原界面镜头状态时，填了BlendOutCameraSequence，会直接播放Sequence而不会进行其他线性变化计算", ["HandleData", this.$Ao.ToString()]) : (e = this.XAo.BlendOutTime, t = this.XAo.BlendOutFunction, o = this.XAo.BlendOutExp, n = this.XAo.bResetCameraTransform, r = this.XAo.BlendOutSequence, s = this.XAo.bBlendOutSequenceReverse, m = this.XAo.BlendOutPlayRate, Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "还原镜头至战斗镜头", ["HandleData", this.$Ao.ToString()]), n && UiCameraAnimationManager_1.UiCameraAnimationManager.ResetFightCameraRotation(), UiCameraAnimationManager_1.UiCameraAnimationManager.UiCamera.Exit(e, t, o), n && ModelManager_1.ModelManager.CameraModel?.FightCamera?.LogicComponent?.ForceTickOutSide(), this.zAo = !0, a && UE.KismetSystemLibrary.IsValidSoftObjectReference(r) ? this.rPo(r, m, s).then(() => {
+        }) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "还原界面镜头状态时，填了BlendOutCameraSequence，会直接播放Sequence而不会进行其他线性变化计算", ["HandleData", this.$Ao.ToString()]) : (e = this.XAo.BlendOutTime, t = this.XAo.BlendOutFunction, o = this.XAo.BlendOutExp, n = this.XAo.bResetCameraTransform, r = this.XAo.BlendOutSequence, s = this.XAo.bBlendOutSequenceReverse, m = this.XAo.BlendOutPlayRate, Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "还原镜头至战斗镜头", ["HandleData", this.$Ao.ToString()]), n && UiCameraAnimationManager_1.UiCameraAnimationManager.ResetFightCameraRotation(), UiCameraAnimationManager_1.UiCameraAnimationManager.UiCamera.Exit(e, t, o), n && ModelManager_1.ModelManager.CameraModel?.MainModel.FightCamera?.LogicComponent?.ForceTickOutSide(), this.zAo = !0, a && UE.KismetSystemLibrary.IsValidSoftObjectReference(r) ? this.rPo(r, m, s).then(() => {
             UiCameraAnimationManager_1.UiCameraAnimationManager.UiCameraSequenceComponent.AddUiCameraSequenceFinishedCallback(this.ePo)
         }, () => {}) : this.tPo())) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("CameraAnimation", 58, "找不到镜头配置，强制还原镜头至战斗镜头", ["HandleData", this.$Ao.ToString()]), i && i(), this.Reset())
     }

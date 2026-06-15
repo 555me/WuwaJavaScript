@@ -25,10 +25,11 @@ const Log_1 = require("../../../../Core/Common/Log"),
     GeneralLogicTreeConfigUtil_1 = require("../../GeneralLogicTree/GeneralLogicTreeConfigUtil"),
     QuestController_1 = require("../Controller/QuestController"),
     QuestDefine_1 = require("../QuestDefine"),
+    IQuestTrackSlot_1 = require("./IQuestTrackSlot"),
     QuestTypeDefine_1 = require("./Quest/QuestTypeDefine");
 class QuestNewModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.eno = void 0, this.tno = void 0, this.ino = void 0, this.FinishedMainQuests = [], this.nVa = void 0, this.OF1 = void 0, this.j7u = new Set, this.TH1 = void 0, this.ono = void 0, this.rno = void 0, this.sno = void 0, this.CurShowUpdateTipsQuest = void 0, this.bH1 = 0, this.ano = void 0, this.ActivityIdsByQuestId = void 0, this.ActivityStatesByQuestId = new Map, this.IsServerNotifyEnd = !1, this.ServerNotifyEndQuestId = 0, this.IsLackQuestVideoResource = !1, this.QuestVideoResourceDownloadFinished = !1, this.QuestIdToExternalAddedQuestMarkId = void 0, this.Zpi = e => {
+        super(...arguments), this.eno = void 0, this.tno = void 0, this.ino = void 0, this.FinishedMainQuests = [], this.nVa = void 0, this.OF1 = void 0, this.j7u = new Set, this.TH1 = void 0, this.ono = void 0, this.rno = void 0, this.rnv = new IQuestTrackSlot_1.DefaultQuestTrackSlot, this.onv = void 0, this.nnv = void 0, this.CurShowUpdateTipsQuest = void 0, this.bH1 = 0, this.ano = void 0, this.ActivityIdsByQuestId = void 0, this.ActivityStatesByQuestId = new Map, this.IsServerNotifyEnd = !1, this.ServerNotifyEndQuestId = 0, this.IsLackQuestVideoResource = !1, this.QuestVideoResourceDownloadFinished = !1, this.QuestIdToExternalAddedQuestMarkId = void 0, this.Zpi = e => {
             for (const t of JSON.parse(e).Quests) this.ono.set(t.Id, t), t.Tree && GeneralLogicTreeConfigUtil_1.GeneralLogicTreeConfigUtil.InitBehaviorNodeConfig(this.rno, t.Id, t.Tree)
         }, this.SortQuestInView = (e, t) => {
             var i = [];
@@ -50,7 +51,7 @@ class QuestNewModel extends ModelBase_1.ModelBase {
             for (var [, e] of this.eno) e.Destroy();
             this.eno.clear(), this.eno = void 0
         }
-        return this.sno = void 0, this.ono?.clear(), this.ono = void 0, this.rno?.clear(), this.rno = void 0, this.tno?.clear(), this.tno = void 0, this.ino?.clear(), this.ino = void 0, this.nVa?.clear(), this.nVa = void 0, this.OF1?.clear(), this.OF1 = void 0, this.TH1?.clear(), this.TH1 = void 0, this.ActivityIdsByQuestId?.clear(), this.ActivityIdsByQuestId = void 0, this.ActivityStatesByQuestId?.clear(), this.IsServerNotifyEnd = !1, this.ServerNotifyEndQuestId = 0, this.FinishedMainQuests = [], this.QuestIdToExternalAddedQuestMarkId?.clear(), !0
+        return this.rnv.SetTrack(void 0), this.onv = void 0, this.ono?.clear(), this.ono = void 0, this.rno?.clear(), this.rno = void 0, this.tno?.clear(), this.tno = void 0, this.ino?.clear(), this.ino = void 0, this.nVa?.clear(), this.nVa = void 0, this.OF1?.clear(), this.OF1 = void 0, this.TH1?.clear(), this.TH1 = void 0, this.ActivityIdsByQuestId?.clear(), this.ActivityIdsByQuestId = void 0, this.ActivityStatesByQuestId?.clear(), this.IsServerNotifyEnd = !1, this.ServerNotifyEndQuestId = 0, this.FinishedMainQuests = [], this.QuestIdToExternalAddedQuestMarkId?.clear(), !0
     }
     OnLeaveLevel() {
         return !0
@@ -106,18 +107,36 @@ class QuestNewModel extends ModelBase_1.ModelBase {
         return this.GetCurTrackedQuest()?.Id === e
     }
     GetCurTrackedQuest() {
-        return this.sno
+        return this.snv().GetTrack()
+    }
+    AttachTrackSlot(e) {
+        this.onv ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 27, "[追踪槽] 重复 Attach，已忽略") : (this.onv = e, (e = this.rnv.GetTrack()) && (this.nnv = e).SetTrack(!1, 0))
+    }
+    DetachTrackSlot() {
+        var e;
+        this.onv = void 0, this.nnv && (e = this.nnv, this.nnv = void 0, e.IsProgressing) && this.rnv.GetTrack()?.Id === e.Id && e.SetTrack(!0, 0)
+    }
+    snv() {
+        return this.onv ?? this.rnv
     }
     SetQuestTrackState(e, t, i = 0) {
+        var r = this.snv();
         if (t) {
             t = this.GetQuest(e);
             if (t?.IsProgressing) {
-                if (this.sno) {
-                    if (this.sno.Id === t.Id) return;
-                    this.sno.SetTrack(!1, i)
-                }(this.sno = t).SetTrack(!0, i)
+                if (r.Accept(t)) {
+                    var s = r.GetTrack();
+                    if (s) {
+                        if (s.Id === t.Id) return;
+                        s.SetTrack(!1, i)
+                    }
+                    r.SetTrack(t), t.SetTrack(!0, i)
+                }
             } else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 18, "更新任务追踪时,找不到进行中的任务", ["任务Id", e])
-        } else this.sno && this.sno.Id === e && (this.sno.SetTrack(!1, i), this.sno = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CurTrackQuestUnTrackedCheck))
+        } else {
+            s = r.GetTrack();
+            s && s.Id === e && (s.SetTrack(!1, i), r.SetTrack(void 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CurTrackQuestUnTrackedCheck))
+        }
     }
     GetCurQuestTrackPosition(e = 0, t) {
         var i = this.GetCurTrackedQuest();
@@ -458,8 +477,8 @@ class QuestNewModel extends ModelBase_1.ModelBase {
                 var s = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetBlockBelongToSubPackage(n);
                 if (5 !== ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemStateById(s)) return t = !1, this.OKm.set(e, t), t
             }
-            for (const u of r) {
-                var o = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetVideoBelongToSubPackage(u);
+            for (const a of r) {
+                var o = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetVideoBelongToSubPackage(a);
                 if (0 < o && 5 !== ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadItemStateById(o)) return t = !1, this.OKm.set(e, t), t
             }
             t = !0, this.OKm.set(e, t)

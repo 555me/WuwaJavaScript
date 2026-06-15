@@ -14,17 +14,17 @@ const UE = require("ue"),
     e[e.Low = 0] = "Low", e[e.Medium = 1] = "Medium", e[e.High = 2] = "High", e[e.Highest = 3] = "Highest"
 }(EQualityHierarchyLevel = EQualityHierarchyLevel || {});
 class HierarchyLoadingController extends ControllerBase_1.ControllerBase {
-    static zIp(e) {
-        e = (Info_1.Info.IsPcOrGamepadPlatform() ? this.JIp : this.ZIp).get(e);
-        return null != e && this.eTp.get(e) || []
+    static XRp(e) {
+        e = (Info_1.Info.IsPcOrGamepadPlatform() ? this.YRp : this.zRp).get(e);
+        return null != e && this.JRp.get(e) || []
     }
-    static tTp() {
+    static ZRp() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 94, "触发datalayer切换");
         var e = UE.GameUserSettings.GetGameUserSettings();
         if (e) {
             var e = e.GetGameQualitySettingLevel(),
-                r = this.zIp(e);
-            for (const t of this.iTp) r.includes(t) ? RenderModuleController_1.RenderModuleController.SetWorldPartitionDataLayerState(t, !1) : RenderModuleController_1.RenderModuleController.SetWorldPartitionDataLayerState(t, !0)
+                r = this.XRp(e);
+            for (const t of this.eLp) r.includes(t) ? RenderModuleController_1.RenderModuleController.SetWorldPartitionDataLayerState(t, !1) : RenderModuleController_1.RenderModuleController.SetWorldPartitionDataLayerState(t, !0)
         } else Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 94, "GetGameUserSettings失败")
     }
     static OnInit() {
@@ -40,26 +40,26 @@ class HierarchyLoadingController extends ControllerBase_1.ControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetImageQualityWithValue, this.SKo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EndTravelMap, this.qMg)
     }
 }
-exports.HierarchyLoadingController = HierarchyLoadingController, (_a = HierarchyLoadingController).iTp = ["DataLayerRuntime_HideInLow", "DataLayerRuntime_HideInMedium", "DataLayerRuntime_HideInHigh"], HierarchyLoadingController.eTp = new Map([
-    [EQualityHierarchyLevel.Low, [_a.iTp[0], _a.iTp[1], _a.iTp[2]]],
-    [EQualityHierarchyLevel.Medium, [_a.iTp[1], _a.iTp[2]]],
-    [EQualityHierarchyLevel.High, [_a.iTp[2]]]
-]), HierarchyLoadingController.JIp = new Map([
+exports.HierarchyLoadingController = HierarchyLoadingController, (_a = HierarchyLoadingController).eLp = ["DataLayerRuntime_HideInLow", "DataLayerRuntime_HideInMedium", "DataLayerRuntime_HideInHigh"], HierarchyLoadingController.JRp = new Map([
+    [EQualityHierarchyLevel.Low, [_a.eLp[0], _a.eLp[1], _a.eLp[2]]],
+    [EQualityHierarchyLevel.Medium, [_a.eLp[1], _a.eLp[2]]],
+    [EQualityHierarchyLevel.High, [_a.eLp[2]]]
+]), HierarchyLoadingController.YRp = new Map([
     [0, EQualityHierarchyLevel.Low],
     [1, EQualityHierarchyLevel.Low],
-    [2, EQualityHierarchyLevel.Low],
-    [3, EQualityHierarchyLevel.Medium],
-    [4, EQualityHierarchyLevel.High],
+    [2, EQualityHierarchyLevel.Medium],
+    [3, EQualityHierarchyLevel.High],
+    [4, EQualityHierarchyLevel.Highest],
     [5, EQualityHierarchyLevel.Highest]
-]), HierarchyLoadingController.ZIp = new Map([
+]), HierarchyLoadingController.zRp = new Map([
     [0, EQualityHierarchyLevel.Low],
     [1, EQualityHierarchyLevel.Low],
-    [2, EQualityHierarchyLevel.Low],
-    [3, EQualityHierarchyLevel.Medium],
-    [4, EQualityHierarchyLevel.High]
+    [2, EQualityHierarchyLevel.Medium],
+    [3, EQualityHierarchyLevel.High],
+    [4, EQualityHierarchyLevel.Highest]
 ]), HierarchyLoadingController.SKo = e => {
-    _a.tTp()
+    _a.ZRp()
 }, HierarchyLoadingController.qMg = () => {
-    _a.tTp()
+    _a.ZRp()
 };
 //# sourceMappingURL=HierarchyLoadingController.js.map

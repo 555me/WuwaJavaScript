@@ -44,7 +44,7 @@ class PlotBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
     }
     static ExecuteEntitySequenceEvents(e, r) {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r);
-        t?.IsInit ? t.Entity?.GetComponent(177)?.ExecuteEvent(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 26, "场景引用Sequence帧事件找不到实体", ["key", e], ["id", r])
+        t?.IsInit ? t.Entity?.GetComponent(178)?.ExecuteEvent(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 26, "场景引用Sequence帧事件找不到实体", ["key", e], ["id", r])
     }
     static TriggerCutChange() {
         SequenceController_1.SequenceController.TriggerCutChange()
@@ -133,7 +133,7 @@ class PlotBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
         ModelManager_1.ModelManager.GravityFlipModel.GravityFlipComp?.RemoveInteractTag()
     }
     static TriggerTagToInteractingGravityMachine(e) {
-        var r = ModelManager_1.ModelManager.GravityFlipModel.GravityFlipEntity?.GetComponent(220),
+        var r = ModelManager_1.ModelManager.GravityFlipModel.GravityFlipEntity?.GetComponent(221),
             e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.TagName);
         r?.HasTag(e) && r?.RemoveTag(e), r?.AddTag(e)
     }

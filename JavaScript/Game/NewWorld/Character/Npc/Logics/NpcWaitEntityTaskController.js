@@ -72,13 +72,13 @@ class NpcWaitEntityTask {
         } else this.Phase = 3
     }
     TryExecuteWithSceneItemActor(t) {
-        t.GetComponent(217)?.GetIsSceneInteractionLoadCompleted() ? this.Execute(t) : EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.OnSceneItemLoadComplete)
+        t.GetComponent(218)?.GetIsSceneInteractionLoadCompleted() ? this.Execute(t) : EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.OnSceneItemLoadComplete)
     }
     TryReset(t) {
         t.GetComponent(0) && this.Reset(t)
     }
     Reset(t) {
-        t.GetComponent(217)?.GetIsSceneInteractionLoadCompleted()
+        t.GetComponent(218)?.GetIsSceneInteractionLoadCompleted()
     }
     Execute(t) {
         this.Finish()
@@ -86,13 +86,13 @@ class NpcWaitEntityTask {
 }
 class NpcIgnoreCollisionTask extends NpcWaitEntityTask {
     Reset(t) {
-        t.GetComponent(217)?.GetIsSceneInteractionLoadCompleted() && this.IJa(t, !1)
+        t.GetComponent(218)?.GetIsSceneInteractionLoadCompleted() && this.IJa(t, !1)
     }
     Execute(t) {
         this.IJa(t, !0), this.Finish()
     }
     IJa(t, e) {
-        var i, t = t.GetComponent(217),
+        var i, t = t.GetComponent(218),
             s = this.NpcEntity?.GetComponent(2);
         t && s && (i = t.GetInteractCollisionActor())?.IsValid() ? (s.Actor.IgnoreActorWhenMoving(i, e, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "忽视场景物体碰撞", ["NpcPbDataId", s.CreatureData.GetPbDataId()], ["SceneItemPbDataId", t.CreatureData.GetPbDataId()], ["Ignore", e])) : this.Phase = 3
     }

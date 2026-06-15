@@ -12,7 +12,7 @@ const UE = require("ue"),
     AiStateMachineTask_1 = require("./AiStateMachineTask");
 class AiStateMachineTaskMontage extends AiStateMachineTask_1.AiStateMachineTask {
     constructor() {
-        super(...arguments), this.ise = "", this.Ine = !1, this.ose = 0, this.fCp = !1, this.Jzp = !1, this.Rne = void 0, this.rse = void 0, this.Dne = !1, this.Playing = !1, this.RemainedTrigger = -1, this.CCp = -1, this.pCp = -1, this.Une = () => {
+        super(...arguments), this.ise = "", this.Ine = !1, this.ose = 0, this.Xpp = !1, this.ConfigReplaceTagId = 0, this.ConfigReplaceTagName = "", this.cL0 = void 0, this.Du0 = !1, this.Rne = void 0, this.rse = void 0, this.Dne = !1, this.Playing = !1, this.RemainedTrigger = -1, this.Ypp = -1, this.zpp = -1, this.Une = () => {
             this.Dne = !1, this.Node.Activated && (this.Ine && this.Rne && (this.Node.ActorComponent.EnableActor(this.Rne), this.Rne = void 0), this.Node.MoveComponent.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy))
         }, this.nse = t => {
             this.Node.TaskFinished = !0, this.rse = void 0
@@ -24,14 +24,14 @@ class AiStateMachineTaskMontage extends AiStateMachineTask_1.AiStateMachineTask 
         return !!this.rse || this.Node.TaskFinished
     }
     OnInit(t) {
-        this.ise = t.TaskMontage.MontageName, this.Ine = t.TaskMontage.HideOnLoading, this.ose = .001 * t.TaskMontage.BlendInTime, this.fCp = t.TaskMontage.ForcePush2Server, this.Jzp = !1;
-        t = this.Node.MontageComponent.GetMontagePathByName(this.ise);
-        return t ? this.CCp = UE.GASBPLibrary.FnvHash(t) : (this.CCp = -1, CombatLog_1.CombatLog.Warn("StateMachineNew", this.Node?.Entity, "MontageTask获取蒙太奇HashID失败", ["MontageName", this.ise])), !0
+        this.ise = t.TaskMontage.MontageName, this.Ine = t.TaskMontage.HideOnLoading, this.ose = .001 * t.TaskMontage.BlendInTime, this.Xpp = t.TaskMontage.ForcePush2Server, this.ConfigReplaceTagId = t.TaskMontage.ConfigReplaceTagId, this.ConfigReplaceTagName = t.TaskMontage.ConfigReplaceTagName, this.Du0 = !1, this.ConfigReplaceTagName && (this.cL0 = this.Node.FindStateRepPerfConfig(this.ConfigReplaceTagName), "MontagePath" === this.cL0?.Type ? (t = this.cL0).MontagePath && (i = UE.BlueprintPathsLibrary.GetBaseFilename(t.MontagePath)) && (s = this.ise, this.ise = i, CombatLog_1.CombatLog.Info("StateMachineNew", this.Node?.Entity, "MontageTask蒙太奇替换成功", ["原MontageName", s], ["新MontageName", i], ["Path", t.MontagePath])) : this.cL0 && CombatLog_1.CombatLog.Error("StateMachineNew", this.Node?.Entity, "MontageTask替换配置错误，替换配置不生效", ["节点", this.Node.Name], ["ConfigReplaceTagName", this.ConfigReplaceTagName], ["配置覆盖Type", this.cL0.Type]));
+        var i, s = this.Node.MontageComponent.GetMontagePathByName(this.ise);
+        return s ? this.Ypp = UE.GASBPLibrary.FnvHash(s) : (this.Ypp = -1, CombatLog_1.CombatLog.Warn("StateMachineNew", this.Node?.Entity, "MontageTask获取蒙太奇HashID失败", ["MontageName", this.ise])), !0
     }
     OnEnter(i) {
-        if (this.fCp && !this.Jzp && (this.Node.MontageComponent.AddForcePushMontage(this.ise), this.Jzp = !0, CombatLog_1.CombatLog.Info("StateMachineNew", this.Node?.Entity, "注册蒙太奇到ForcePushMontageSet", ["MontageName", this.ise])), this.Node.TagComponent.HasTag(1008164187)) this.Node.TaskFinished = !0;
+        if (this.Xpp && !this.Du0 && (this.Node.MontageComponent.AddForcePushMontage(this.ise), this.Du0 = !0, CombatLog_1.CombatLog.Info("StateMachineNew", this.Node?.Entity, "注册蒙太奇到ForcePushMontageSet", ["MontageName", this.ise])), this.Node.TagComponent.HasTag(1008164187)) this.Node.TaskFinished = !0;
         else {
-            this.Node.SkillComponent.StopGroup1Skill("AiStateMachineTaskMontage.OnEnter"), this.Node.TaskFinished = !1, this.Dne = !0, this.Playing = !1, (this.pCp = -1) !== this.CCp && (s = this.Node.Owner).HasValidMontagePredictEndParams() && s.GetMontagePredictEndHash() === this.CCp && (CombatLog_1.CombatLog.Info("StateMachineNew", this.Node?.Entity, "MontageTask OnEnter清除残留的先行结束参数", ["montage", this.ise], ["MontageHash", this.CCp]), s.ClearMontagePredictEndParams());
+            this.Node.SkillComponent.StopGroup1Skill("AiStateMachineTaskMontage.OnEnter"), this.Node.TaskFinished = !1, this.Dne = !0, this.Playing = !1, (this.zpp = -1) !== this.Ypp && (s = this.Node.Owner).HasValidMontagePredictEndParams() && s.GetMontagePredictEndHash() === this.Ypp && (CombatLog_1.CombatLog.Info("StateMachineNew", this.Node?.Entity, "MontageTask OnEnter清除残留的先行结束参数", ["montage", this.ise], ["MontageHash", this.Ypp]), s.ClearMontagePredictEndParams());
             var s = this.Node.MontageComponent;
             if (this.rse || (this.Ine && !this.Rne && (this.Rne = this.Node.ActorComponent.DisableActor("状态机加载动作")), this.rse = s.CreateTaskWithName(this.ise, this.Une, this.nse, this.ose), this.rse && s.SetMontageTaskRemainCb(this.rse, this.sbu)), this.rse) {
                 this.Playing = !0;
@@ -43,10 +43,10 @@ class AiStateMachineTaskMontage extends AiStateMachineTask_1.AiStateMachineTask 
     }
     OnExit(t) {
         var i;
-        this.Ine && this.Dne && this.Rne && (this.Node.ActorComponent.EnableActor(this.Rne), this.Rne = void 0), -1 !== this.CCp && (i = this.Node.Owner).HasValidMontagePredictEndParams() && i.GetMontagePredictEndHash() === this.CCp && (CombatLog_1.CombatLog.Info("StateMachineNew", this.Node?.Entity, "MontageTask OnExit清除残留的先行结束参数", ["montage", this.ise], ["MontageHash", this.CCp]), i.ClearMontagePredictEndParams()), this.Node.MontageComponent.EndMontageTask(this.rse), this.rse = void 0, this.Node.TaskFinished = !1, this.Playing = !1
+        this.Ine && this.Dne && this.Rne && (this.Node.ActorComponent.EnableActor(this.Rne), this.Rne = void 0), -1 !== this.Ypp && (i = this.Node.Owner).HasValidMontagePredictEndParams() && i.GetMontagePredictEndHash() === this.Ypp && (CombatLog_1.CombatLog.Info("StateMachineNew", this.Node?.Entity, "MontageTask OnExit清除残留的先行结束参数", ["montage", this.ise], ["MontageHash", this.Ypp]), i.ClearMontagePredictEndParams()), this.Node.MontageComponent.EndMontageTask(this.rse), this.rse = void 0, this.Node.TaskFinished = !1, this.Playing = !1
     }
     OnTick(t) {
-        this.Node.MontageComponent.GetMontageTimeRemaining(this.rse), this.yCp(t)
+        this.Node.MontageComponent.GetMontageTimeRemaining(this.rse), this.Zpp(t)
     }
     OnClear() {
         this.rse && this.Node.MontageComponent.EndMontageTask(this.rse), this.rse = void 0
@@ -69,9 +69,9 @@ class AiStateMachineTaskMontage extends AiStateMachineTask_1.AiStateMachineTask 
     GetNameByCurrentHandle() {
         if (this.rse) return this.hbu(this.rse)
     }
-    yCp(t) {
+    Zpp(t) {
         var i;
-        this.Playing && !this.Dne && (-1 === this.pCp && -1 !== this.CCp && (i = this.Node.Owner).HasValidMontagePredictEndParams() && i.GetMontagePredictEndHash() === this.CCp && (this.pCp = i.GetMontagePredictEndDuration(), CombatLog_1.CombatLog.Info("StateMachineNew", this.Node?.Entity, "MontageTask先行结束时间应用", ["montage", this.ise], ["MontageHash", this.CCp], ["duration", this.pCp]), i.ClearMontagePredictEndParams()), 0 < this.pCp) && this.Node.ElapseTime >= this.pCp && (CombatLog_1.CombatLog.Info("StateMachineNew", this.Node?.Entity, "MontageTask先行结束时间到，结束蒙太奇", ["montage", this.ise], ["MontageHash", this.CCp], ["elapsed", this.Node.ElapseTime], ["duration", this.pCp]), this.Ine && this.Dne && this.Rne && (this.Node.ActorComponent.EnableActor(this.Rne), this.Rne = void 0), this.Node.MontageComponent.EndMontageTask(this.rse), this.nse(!0))
+        this.Playing && !this.Dne && (-1 === this.zpp && -1 !== this.Ypp && (i = this.Node.Owner).HasValidMontagePredictEndParams() && i.GetMontagePredictEndHash() === this.Ypp && (this.zpp = i.GetMontagePredictEndDuration(), CombatLog_1.CombatLog.Info("StateMachineNew", this.Node?.Entity, "MontageTask先行结束时间应用", ["montage", this.ise], ["MontageHash", this.Ypp], ["duration", this.zpp]), i.ClearMontagePredictEndParams()), 0 < this.zpp) && this.Node.ElapseTime >= this.zpp && (CombatLog_1.CombatLog.Info("StateMachineNew", this.Node?.Entity, "MontageTask先行结束时间到，结束蒙太奇", ["montage", this.ise], ["MontageHash", this.Ypp], ["elapsed", this.Node.ElapseTime], ["duration", this.zpp]), this.Ine && this.Dne && this.Rne && (this.Node.ActorComponent.EnableActor(this.Rne), this.Rne = void 0), this.Node.MontageComponent.EndMontageTask(this.rse), this.nse(!0))
     }
 }
 exports.AiStateMachineTaskMontage = AiStateMachineTaskMontage;

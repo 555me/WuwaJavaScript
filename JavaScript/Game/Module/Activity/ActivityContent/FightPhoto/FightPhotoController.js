@@ -32,7 +32,7 @@ class FightPhotoController extends ActivityControllerBase_1.ActivityControllerBa
             var e;
             this.SPd && this.CheckInFightPhotoDungeon() && (UiManager_1.UiManager.OpenView("FightPhotoFocusView"), ControllerHolder_1.ControllerHolder.FilterSettingController.SetDefaultFilterSetting(), (e = this.KQd()) < MAX_STEP_NUM) && this.QQd < e && (this.QQd = e, this.ShowFightPhotoTips(exports.stepTextIdList[e]))
         }, this.nye = () => {
-            this.SPd && this.SPd.IsNeedShowFightPhotoMainView && this.tHu(), this.CheckInFightPhotoDungeon() && (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ForceNoPerBoneMotionBlur 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "fx.Niagara.FixScaleZeroProblem 1"))
+            this.SPd && this.SPd.IsNeedShowFightPhotoMainView && this.tHu(), this.CheckInFightPhotoDungeon() && (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ForceNoPerBoneMotionBlur 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "fx.Niagara.FixScaleZeroProblem 1"), ModelManager_1.ModelManager.FightPhotoModel.InitDefaultSetupOption())
         }, this.g3e = e => {
             var t;
             this.SPd && e.has(this.SPd.Id) && this.CheckInFightPhotoDungeon() && (e = () => {
@@ -80,11 +80,11 @@ class FightPhotoController extends ActivityControllerBase_1.ActivityControllerBa
     GetActivityData() {
         return this.SPd || Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "战斗拍照活动数据为空"), this.SPd
     }
-    async EnterFightPhotoDungeonDirectly(e, t, o, i) {
+    async EnterFightPhotoDungeonDirectly(e, t, o, r) {
         e = {
             w6n: e,
             gG_: t
-        }, ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.NLd = e, e = await InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(o, i, 0, 0);
+        }, ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.NLd = e, e = await InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(o, r, 0, 0);
         e ? this.GetActivityData().SetCurrentLevelId(t) : ModelManager_1.ModelManager.LoadingModel.ClearSpecifiedLoadingConfig()
     }
     RequestTaskReward(e) {
@@ -106,6 +106,10 @@ class FightPhotoController extends ActivityControllerBase_1.ActivityControllerBa
     }
     LeaveInstanceDungeon() {
         this.CheckInFightPhotoDungeon() && (ModelManager_1.ModelManager.PhotographModel.SetPhotographTimeDilation(1), AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "none"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ForceNoPerBoneMotionBlur 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "fx.Niagara.FixScaleZeroProblem 0"), this.SPd && !this.SPd.CheckIfClose() && (this.SPd.IsNeedShowFightPhotoMainView = !0), ControllerHolder_1.ControllerHolder.PhotographController.ClearAllSavedFightPhotos(), ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest(), this.QQd = 0)
+    }
+    async EnterNextLevel(e) {
+        var t = this.GetActivityData();
+        t && (e = t.GetLevelDataById(e)) && e.IsUnLock && this.CheckInFightPhotoDungeon() && (ModelManager_1.ModelManager.PhotographModel.SetPhotographTimeDilation(1), AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "none"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ForceNoPerBoneMotionBlur 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "fx.Niagara.FixScaleZeroProblem 0"), ControllerHolder_1.ControllerHolder.PhotographController.ClearAllSavedFightPhotos(), this.QQd = 0, await ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest()) && (ModelManager_1.ModelManager.LoadingModel.SetSpecifiedLoadingConfigId(e.LoadingId), await this.EnterFightPhotoDungeonDirectly(t.Id, e.LevelId, e.InstanceId, e.GetRoleIdList()))
     }
     tHu() {
         var e = new SplashScreenTask_1.SplashScreenTask(0, 1, () => {

@@ -6,6 +6,7 @@ const UE = require("ue"),
     ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../../Manager/ModelManager"),
+    ActivityDoubleRewardController_1 = require("../../../Activity/ActivityContent/DoubleReward/ActivityDoubleRewardController"),
     AdventureGuideController_1 = require("../../../AdventureGuide/AdventureGuideController"),
     ButtonItem_1 = require("../../../Common/Button/ButtonItem"),
     GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract"),
@@ -15,7 +16,7 @@ const UE = require("ue"),
     RoleDevelopProjectMaterialListItem_1 = require("./RoleDevelopProjectMaterialListItem");
 class RoleDevelopProjectMaterialItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.fGt = void 0, this.DLu = void 0, this.SGp = void 0, this.MGp = () => new RoleDevelopProjectMaterialListItem_1.RoleDevelopProjectMaterialListItem, this.IOe = () => {
+        super(...arguments), this.fGt = void 0, this.DLu = void 0, this.mVp = void 0, this.gVp = () => new RoleDevelopProjectMaterialListItem_1.RoleDevelopProjectMaterialListItem, this.IOe = () => {
             var t = this.fGt;
             if (t) {
                 var r = t.GroupItem;
@@ -41,7 +42,7 @@ class RoleDevelopProjectMaterialItem extends GridProxyAbstract_1.GridProxyAbstra
         ]
     }
     async OnBeforeStartAsync() {
-        this.DLu = new ButtonItem_1.ButtonItem, await this.DLu.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), this.DLu.SetFunction(this.IOe), this.SGp = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.MGp)
+        this.DLu = new ButtonItem_1.ButtonItem, await this.DLu.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), this.DLu.SetFunction(this.IOe), this.mVp = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.gVp)
     }
     Refresh(e, t, r) {
         this.fGt = e, this.Dke()
@@ -51,11 +52,11 @@ class RoleDevelopProjectMaterialItem extends GridProxyAbstract_1.GridProxyAbstra
             t = e.GroupItem,
             r = ConfigManager_1.ConfigManager.RoleDevConfig.GetTypeManageConfig(t.Type),
             r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), r.TypeDescribe), RoleDevelopUtil_1.RoleDevelopUtil.SortItemsByQuality([...t.Items])),
-            r = (this.SGp.RefreshByData(r), this.EGp(e), RoleDevelopUtil_1.RoleDevelopUtil.CheckIsItemsHaveUnknownMaterial(t.Items)),
+            r = (this.mVp.RefreshByData(r), this.fVp(e), RoleDevelopUtil_1.RoleDevelopUtil.CheckIsItemsHaveUnknownMaterial(t.Items)),
             e = RoleDevelopUtil_1.RoleDevelopUtil.CheckIsAllNeedItemsEnough(t.Items);
-        this.GetItem(6).SetUIActive(e && !r), this.DLu.SetUiActive(!r), this.DLu.SetLocalTextNew(r ? "RoleProject_Access_None" : "RoleProject_Button03"), this.DLu.SetEnableClick(!r), this.GetItem(5).SetUIActive(r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "RoleProject_Access_None"), this.GetItem(8).SetUIActive(ModelManager_1.ModelManager.RoleDevelopModel.IsItemGroupCanBeSupplemented(t)), this.HNp()
+        this.GetItem(6).SetUIActive(e && !r), this.DLu.SetUiActive(!r), this.DLu.SetLocalTextNew(r ? "RoleProject_Access_None" : "RoleProject_Button03"), this.DLu.SetEnableClick(!r), this.GetItem(5).SetUIActive(r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "RoleProject_Access_None"), this.GetItem(8).SetUIActive(ModelManager_1.ModelManager.RoleDevelopModel.IsItemGroupCanBeSupplemented(t)), this.M9p()
     }
-    EGp(e) {
+    fVp(e) {
         e = e.GroupItem;
         const t = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevStaticConfig()?.UnknownItemId;
         var r, e = e.Items.some(e => {
@@ -64,16 +65,23 @@ class RoleDevelopProjectMaterialItem extends GridProxyAbstract_1.GridProxyAbstra
             i = this.GetText(1);
         e ? (i.SetUIActive(!0), e = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeShareConfig(1), r = ModelManager_1.ModelManager.ExchangeRewardModel.GetExchangeRewardShareCount(1), r = (e = e.MaxCount) - r, LguiUtil_1.LguiUtil.SetLocalText(i, AdventureGuideController_1.RECEIVED_COUNT, r + "/" + e)) : i.SetUIActive(!1)
     }
-    HNp() {
+    M9p() {
         var t = this.fGt.GroupItem;
         if (t.Items.every(e => RoleDevelopUtil_1.RoleDevelopUtil.IsUnknownItem(e.ItemId))) this.GetItem(9).SetUIActive(!1);
         else {
             let e = !1;
-            for (const r of RoleDevelopUtil_1.RoleDevelopUtil.GetDungeonTypesByItemDetection(t.Items))
-                if (RoleDevelopUtil_1.RoleDevelopUtil.IsDungeonShowDouble(r)) {
+            for (const i of RoleDevelopUtil_1.RoleDevelopUtil.GetDungeonTypesForMaterial(t.Type)) {
+                var r = ActivityDoubleRewardController_1.ActivityDoubleRewardController.GetAdventureUpActivity(i);
+                if (r && 0 < r.LeftUpCount) {
                     e = !0;
                     break
-                } this.GetItem(9).SetUIActive(e)
+                }
+                if (ModelManager_1.ModelManager.ActivityRegressModel.IsHasDoubleDrop(i)) {
+                    e = !0;
+                    break
+                }
+            }
+            this.GetItem(9).SetUIActive(e)
         }
     }
     HasItem(t) {

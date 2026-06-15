@@ -16,6 +16,9 @@ class KurotatoMonsterTag {
     get Name() {
         return this.name()
     }
+    get Desc() {
+        return this.desc()
+    }
     __init(t, s) {
         return this.z7 = t, this.J7 = s, this
     }
@@ -33,6 +36,11 @@ class KurotatoMonsterTag {
     }
     name(t) {
         var s = this.J7.__offset(this.z7, 8),
+            s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    desc(t) {
+        var s = this.J7.__offset(this.z7, 10),
             s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }

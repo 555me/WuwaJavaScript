@@ -24,13 +24,13 @@ let CharacterRollComponent = class CharacterRollComponent extends EntityComponen
         }
     }
     static get Dependencies() {
-        return [191]
+        return [192]
     }
     OnInit(e) {
         return !0
     }
     OnStart() {
-        return this.Gce = this.Entity.GetComponent(191), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveRoll, this.Uxa), !0
+        return this.Gce = this.Entity.GetComponent(192), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveRoll, this.Uxa), !0
     }
     OnEnd() {
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveRoll, this.Uxa), !0

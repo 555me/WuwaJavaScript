@@ -114,7 +114,7 @@ class PhantomInteractEditViewModel {
         this.GridViewModelMap.clear();
         for (const h of t) {
             var i = new PhantomInteractEditGridViewModel(h);
-            i.IsInArea = this.qEp(h.InteractAreaList), this.GridViewModelMap.set(h.MonsterId, i)
+            i.IsInArea = this.zIp(h.InteractAreaList), this.GridViewModelMap.set(h.MonsterId, i)
         }
         var e, s;
         for (const r of this.twf) this.GridViewModelMap.has(r) || ((e = new PhantomInteractDefine_1.PhantomInteractGridData).LoadLockData(r), (s = new PhantomInteractEditGridViewModel(e)).IsInArea = !0, this.GridViewModelMap.set(e.MonsterId, s));
@@ -149,7 +149,7 @@ class PhantomInteractEditViewModel {
         let t = this.rwf.length = 0;
         for (const s of this.I0g) {
             var i = this.GridViewModelMap.get(s);
-            i && this._wf(i) && (this.T0g.push(i.MonsterId), this.qEp(i.InteractAreaList) ? (this.iwf.push(i.MonsterId), i.IsUnlocked && t++) : this.rwf.push(i.MonsterId))
+            i && this._wf(i) && (this.T0g.push(i.MonsterId), this.zIp(i.InteractAreaList) ? (this.iwf.push(i.MonsterId), i.IsUnlocked && t++) : this.rwf.push(i.MonsterId))
         }
         0 === this.iwf.length ? this.GridsDataList = [{
             TitleType: 0,
@@ -174,10 +174,10 @@ class PhantomInteractEditViewModel {
         var i = [],
             e = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopList();
         if (e)
-            for (const h of e) this.qEp(h.InteractAreaList) && i.push(h.MonsterId);
+            for (const h of e) this.zIp(h.InteractAreaList) && i.push(h.MonsterId);
         return this.swf("[声骸显像]加载当前地区推荐声骸", ["当前所属的所有区域", t], ["推荐声骸列表", i]), i
     }
-    qEp(t) {
+    zIp(t) {
         for (const i of t)
             if (this.vGf.has(i)) return !0;
         return !1

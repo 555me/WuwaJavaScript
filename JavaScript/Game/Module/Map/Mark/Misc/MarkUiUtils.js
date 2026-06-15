@@ -44,58 +44,84 @@ class MarkUiUtils {
         }
         return (WorldMapSecondaryUiDefine_1.markPanelTypeMap.get(e.MarkType) ?? WorldMapDefine_1.ESecondaryPanel.GeneralPanel) === WorldMapDefine_1.ESecondaryPanel.GeneralPanel
     }
-    static FindNearbyValidGotoMark(e, o) {
-        var r = CommonParamById_1.configCommonParamById.GetIntConfig("QuickTransferRange") * MapDefine_1.UNIT,
-            e = e.FindNearbyMarkItems(o, r, e => {
+    static FindNearbyValidGotoMark(e, n) {
+        var r = CommonParamById_1.configCommonParamById.GetIntConfig("QuickTransferRange") * MapDefine_1.UNIT;
+        const o = n.GetMultiMapId();
+        var a, i = 0 !== o,
+            e = e.FindNearbyMarkItems(n, r, e => {
                 var r, a;
-                return !!e.MarkItemEntity?.GamePlay.InGravityLayer && (r = e.MarkItemEntity?.GamePlay.Gravity, 0 === (a = o.MarkItemEntity?.GamePlay.Gravity) ? e !== o : e !== o && r === a)
+                return !!e.MarkItemEntity?.GamePlay.InGravityLayer && (r = e.MarkItemEntity?.GamePlay.Gravity, 0 === (a = n.MarkItemEntity?.GamePlay.Gravity) ? e !== n : e !== n && r === a)
             });
-        for (const [o] of e) {
-            if (o instanceof TeleportMarkItem_1.TeleportMarkItem && !o.IsLocked && o.CanConditionShowView()) return o;
-            if (o instanceof TemporaryTeleportMarkItem_1.TemporaryTeleportMarkItem) return o;
-            if ((o instanceof FixedSceneGamePlayMarkItem_1.FixedSceneGameplayMarkItem || o instanceof SceneGameplayMarkItem_1.SceneGameplayMarkItem) && !o.IsLocked && !o.IsLordGym()) {
-                var a = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(o.MarkConfig.RelativeId);
-                if (a && !a.IsClose)
-                    if (!ModelManager_1.ModelManager.MapModel.IsLevelPlayOccupied(a.Id).IsOccupied) return o
+        if (i) {
+            r = CommonParamById_1.configCommonParamById.GetIntConfig("SameLayerQuickTransferRange") * MapDefine_1.UNIT;
+            const M = r * r;
+            e.sort((e, r) => {
+                var a = e[1] <= M && e[0].GetMultiMapId() === o ? 0 : 1,
+                    n = r[1] <= M && r[0].GetMultiMapId() === o ? 0 : 1;
+                return a != n ? a - n : e[1] - r[1]
+            })
+        }
+        for ([a] of e) {
+            if (a instanceof TeleportMarkItem_1.TeleportMarkItem && !a.IsLocked && a.CanConditionShowView()) return a;
+            if (a instanceof TemporaryTeleportMarkItem_1.TemporaryTeleportMarkItem) return a;
+            if ((a instanceof FixedSceneGamePlayMarkItem_1.FixedSceneGameplayMarkItem || a instanceof SceneGameplayMarkItem_1.SceneGameplayMarkItem) && !a.IsLocked && !a.IsLordGym()) {
+                var t = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(a.MarkConfig.RelativeId);
+                if (t && !t.IsClose)
+                    if (!ModelManager_1.ModelManager.MapModel.IsLevelPlayOccupied(t.Id).IsOccupied) return a
             }
-            if (o.MarkItemEntity.IsConfigMark) {
-                a = o;
-                if (1 === a.MarkConfig.EnableQuickTransfer && !a.IsLocked && a.CanConditionShowView()) return a
+            if (a.MarkItemEntity.IsConfigMark) {
+                t = a;
+                if (1 === t.MarkConfig.EnableQuickTransfer && !t.IsLocked && t.CanConditionShowView()) return t
             }
         }
     }
-    static QuickGotoTeleport(r, a, o) {
-        const n = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
-        if (n) {
+    static FindNearbyValidGotoMarkByPosition(e, r) {
+        var a, n = CommonParamById_1.configCommonParamById.GetIntConfig("QuickTransferRange") * MapDefine_1.UNIT;
+        for ([a] of e.FindNearbyMarkItemsByPosition(r, n)) {
+            if (a instanceof TeleportMarkItem_1.TeleportMarkItem && !a.IsLocked && a.CanConditionShowView()) return a.MarkConfigId;
+            if ((a instanceof FixedSceneGamePlayMarkItem_1.FixedSceneGameplayMarkItem || a instanceof SceneGameplayMarkItem_1.SceneGameplayMarkItem) && !a.IsLocked && !a.IsLordGym()) {
+                var o = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(a.MarkConfig.RelativeId);
+                if (o && !o.IsClose)
+                    if (!ModelManager_1.ModelManager.MapModel.IsLevelPlayOccupied(o.Id).IsOccupied) return a.MarkConfigId
+            }
+            if (a.MarkItemEntity.IsConfigMark) {
+                o = a;
+                if (1 === o.MarkConfig.EnableQuickTransfer && !o.IsLocked && o.CanConditionShowView()) return o.MarkConfigId
+            }
+        }
+    }
+    static QuickGotoTeleport(r, a, n) {
+        const o = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
+        if (o) {
             const M = () => {
                 TrackHelper_1.TrackHelper.SetMarkItemTrack(r)
             };
             let e = !0;
             if (e = a instanceof TeleportMarkItem_1.TeleportMarkItem ? !a.IsLocked : e) {
                 const l = () => {
-                        a instanceof TemporaryTeleportMarkItem_1.TemporaryTeleportMarkItem && MapController_1.MapController.RequestTeleportToTargetByTemporaryTeleport(a.TeleportId, o), a.MarkItemEntity.IsConfigMark && WorldMapController_1.WorldMapController.TryTeleport(a.MarkConfigId, o)
+                        a instanceof TemporaryTeleportMarkItem_1.TemporaryTeleportMarkItem && MapController_1.MapController.RequestTeleportToTargetByTemporaryTeleport(a.TeleportId, n), a.MarkItemEntity.IsConfigMark && WorldMapController_1.WorldMapController.TryTeleport(a.MarkConfigId, n)
                     },
                     m = () => {
                         M(), l()
                     };
-                var t, i = () => {
+                var i, t = () => {
                     var e = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id;
-                    !MarkUiUtils.IsDungeonBelongDiffMap(e, r.MapId) && Vector_1.Vector.DistSquared(n, r.WorldPosition) <= Vector_1.Vector.DistSquared(a.WorldPosition, r.WorldPosition) ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(223)).FunctionMap.set(2, () => {
+                    !MarkUiUtils.IsDungeonBelongDiffMap(e, r.MapId) && Vector_1.Vector.DistSquared(o, r.WorldPosition) <= Vector_1.Vector.DistSquared(a.WorldPosition, r.WorldPosition) ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(223)).FunctionMap.set(2, () => {
                         m()
                     }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : m()
                 };
-                !ModelManager_1.ModelManager.WorldMapModel.HideQuickTransferConfirmBox ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(216)).HasToggle = !0, t.ToggleTextKey = "Text_FastTravelConfirmToggle_text", t.SetToggleFunction(e => {
+                !ModelManager_1.ModelManager.WorldMapModel.HideQuickTransferConfirmBox ? ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(216)).HasToggle = !0, i.ToggleTextKey = "Text_FastTravelConfirmToggle_text", i.SetToggleFunction(e => {
                     ModelManager_1.ModelManager.WorldMapModel.HideQuickTransferConfirmBox = e
-                }), t.FunctionMap.set(1, () => {
+                }), i.FunctionMap.set(1, () => {
                     ModelManager_1.ModelManager.WorldMapModel.HideQuickTransferConfirmBox = !1
-                }), t.FunctionMap.set(2, i), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : i()
+                }), i.FunctionMap.set(2, t), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)) : t()
             }
         } else Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "[地图系统]MarkUiUtils->没有玩家坐标，快速前往失败", ["markId", a.MarkId])
     }
     static IsDungeonBelongDiffMap(e, r) {
         var a = ConfigManager_1.ConfigManager.WorldMapConfig.GetDungeonConfig(e),
-            o = ConfigManager_1.ConfigManager.WorldMapConfig.GetDungeonConfig(r);
-        return (a?.MapConfigId ?? e) !== (o?.MapConfigId ?? r)
+            n = ConfigManager_1.ConfigManager.WorldMapConfig.GetDungeonConfig(r);
+        return (a?.MapConfigId ?? e) !== (n?.MapConfigId ?? r)
     }
 }(exports.MarkUiUtils = MarkUiUtils).E8a = new Map([
     [0, !0],

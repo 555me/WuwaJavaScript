@@ -127,7 +127,7 @@ class TsInteractionUtils {
             if (t) {
                 t = ModelManager_1.ModelManager.CreatureModel.GetEntity(o);
                 if (t) {
-                    t = t.Entity.GetComponent(212);
+                    t = t.Entity.GetComponent(213);
                     if (t) {
                         t = t.GetInteractController();
                         if (t) {

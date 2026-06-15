@@ -12,7 +12,7 @@ class TsAnimNotifyStateRotateMesh extends UE.KuroAnimNotifyState {
         super(...arguments), this.旋转速度 = 100, this.是否自动朝向目标 = !1, this.是否平滑旋转 = !1, this.是否接受输入控制 = !1, this.BaseChar = void 0, this.TmpVector = void 0, this.ActorTransform = void 0
     }
     Constructor() {
-        this.TmpVector = void 0, this.ActorTransform = void 0
+        this.BaseChar = void 0, this.TmpVector = void 0, this.ActorTransform = void 0
     }
     K2_NotifyBegin(t, i, s) {
         this.Init();

@@ -103,7 +103,7 @@ class DangoMonopolyGridInfoPanel extends UiPanelBase_1.UiPanelBase {
         this.RootActorRotation && (i = i - 90, t = t + 90, e = MathUtils_1.MathUtils.IsNearlyEqual(this.RootActorRotation.Roll, i, .001), s = MathUtils_1.MathUtils.IsNearlyEqual(this.RootActorRotation.Yaw, t, .001), e && s || (this.RootActorRotation.Roll = i, this.RootActorRotation.Pitch = 0, this.RootActorRotation.Yaw = t, this.RootItem.SetUIWorldRotation(this.RootActorRotation)))
     }
     UpdateCameraFace() {
-        var t = CameraController_1.CameraController.CameraRotator;
+        var t = CameraController_1.CameraController.MainModel.CameraRotator;
         t && this.UpdateRotation(t.Yaw, t.Pitch)
     }
     UpdateHeight() {

@@ -24,9 +24,7 @@ const UE = require("ue"),
     LordGymDifficultyItem_1 = require("./LordGymDifficultyItem");
 class LordGymDifficultySelectView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.CaptionItem = void 0, this.LordEntranceSetId = 0, this.LordEntranceId = 0, this.LordList = void 0, this.LordDifficultyScrollView = void 0, this.bOe = void 0, this.SelectedLordId = 0, this.AMo = () => {
-            this.CloseMe()
-        }, this.dpt = () => {
+        super(...arguments), this.CaptionItem = void 0, this.LordEntranceSetId = 0, this.LordEntranceId = 0, this.LordList = void 0, this.LordDifficultyScrollView = void 0, this.bOe = void 0, this.SelectedLordId = 0, this.dpt = () => {
             var e = LordGymEntranceSetById_1.configLordGymEntranceSetById.GetConfig(this.LordEntranceSetId).HelpId;
             HelpController_1.HelpController.OpenHelpById(e)
         }, this.Nxl = () => this.CreateItem(), this.rOe = () => {
@@ -34,7 +32,12 @@ class LordGymDifficultySelectView extends UiViewBase_1.UiViewBase {
         }, this.Hxl = () => {
             this.OnStartChallenge()
         }, this.qPl = () => {
-            UiManager_1.UiManager.OpenView("LordGymChallengeRecordView", this.LordEntranceId)
+            var e = ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymConfig(this.SelectedLordId),
+                e = {
+                    EntranceId: this.LordEntranceId,
+                    Difficulty: e?.Difficulty ?? 0
+                };
+            UiManager_1.UiManager.OpenView("LordGymChallengeRecordView", e)
         }, this.CanLordDifficultyToggleChange = e => e !== this.LordDifficultyScrollView.GetSelectedGridIndex(), this.OnLordDifficultyToggleClick = e => {
             this.CanLordDifficultyToggleChange(e) && this.SelectLordDifficultyByIndex(e)
         }
@@ -59,7 +62,9 @@ class LordGymDifficultySelectView extends UiViewBase_1.UiViewBase {
         ], this.BtnBindInfo = [
             [10, this.Hxl],
             [7, this.qPl],
-            [14, this.AMo]
+            [14, () => {
+                this.OnCloseBtnClick()
+            }]
         ]
     }
     async OnBeforeStartAsync() {
@@ -71,6 +76,9 @@ class LordGymDifficultySelectView extends UiViewBase_1.UiViewBase {
     }
     OnHandleReleaseScene() {
         UiSceneManager_1.UiSceneManager.DestroyLordSkeletalHandle()
+    }
+    OnCloseBtnClick() {
+        this.CloseMe()
     }
     CreateItem() {
         var e = new LordGymDifficultyItem_1.LordGymDifficultyItem;

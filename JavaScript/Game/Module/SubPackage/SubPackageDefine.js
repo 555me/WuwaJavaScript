@@ -15,6 +15,7 @@ class SubPackageDownLoadViewOpenData {
 }
 exports.SubPackageDownLoadViewOpenData = SubPackageDownLoadViewOpenData, exports.clearTypeToTipsNumber = {
     [3]: 1,
-    2: 2
+    2: 2,
+    5: 3
 }, exports.KEY_SUBPACKAGE_ID = 1;
 //# sourceMappingURL=SubPackageDefine.js.map

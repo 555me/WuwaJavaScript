@@ -21,6 +21,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     UiModel_1 = require("../../../Ui/UiModel"),
     TutorialController_1 = require("../../Tutorial/TutorialController"),
     GuideDefine_1 = require("../GuideDefine"),
+    GuideTestUtil_1 = require("../GuideTestUtil"),
     UiBehaviorGuideFocus_1 = require("../Views/UiBehaviorGuideFocus"),
     GuideViewData_1 = require("./GuideViewData"),
     TutorialListInfo_1 = require("./TutorialListInfo"),
@@ -144,13 +145,14 @@ class GuideStepInfo {
         return !1
     }
     hzt() {
-        var i = ConfigManager_1.ConfigManager.GuideConfig.GetGuideFocus(this.Id),
-            e = i.ViewName;
-        if (!e) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "聚焦引导步骤未配置界面名称", ["步骤Id", i.GuideId]), !1;
-        var t = UiConfig_1.UiConfig.TryGetViewInfo(e);
-        if (!t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[GuideStepInfo.CanEnterExecuting] 失败 取不到ViewInfo", ["ViewName", e]), !1;
-        let s = void 0;
-        return t.Type === UiLayerType_1.ELayerType.Float ? (s = UiModel_1.UiModel.GetFloatView(e)) || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[CanEnterExecuting.GetFloatView] No float view") : s = UiModel_1.UiModel.GetTopView(t.Type), s ? s.Info.Name !== e ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "当前打开的界面与聚焦步骤的目标界面不一致", ["当前打开界面", s.Info.Name], ["聚焦引导目标界面", e], ["步骤Id", i.GuideId]), !1) : (i.DynamicTabName ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GuideFocusNeedUiTabView, this, i) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 53, "设置引导attachedview", ["当前打开界面", s.Info.Name], ["界面id", s.ComponentId], ["步骤Id", i.GuideId]), this.ViewData.SetAttachedView(s)), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[GuideStepInfo.CanEnterExecuting] 失败 没有top view", ["ViewType", t.Type]), !1)
+        var i = ConfigManager_1.ConfigManager.GuideConfig.GetGuideFocus(this.Id);
+        let e = i.ViewName;
+        var t = i.DynamicTabName;
+        if (GuideTestUtil_1.GuideTestUtil.CheckIsTestStep(this.Id) && (s = GuideTestUtil_1.GuideTestUtil.GuideTestParams, e = s.ViewName), !e) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "聚焦引导步骤未配置界面名称", ["步骤Id", i.GuideId]), !1;
+        var s = UiConfig_1.UiConfig.TryGetViewInfo(e);
+        if (!s) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[GuideStepInfo.CanEnterExecuting] 失败 取不到ViewInfo", ["ViewName", e]), !1;
+        let a = void 0;
+        return s.Type === UiLayerType_1.ELayerType.Float ? (a = UiModel_1.UiModel.GetFloatView(e)) || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[CanEnterExecuting.GetFloatView] No float view") : a = UiModel_1.UiModel.GetTopView(s.Type), a ? a.Info.Name !== e ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "当前打开的界面与聚焦步骤的目标界面不一致", ["当前打开界面", a.Info.Name], ["聚焦引导目标界面", e], ["步骤Id", i.GuideId]), !1) : (t ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GuideFocusNeedUiTabView, this, i) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 53, "设置引导attachedview", ["当前打开界面", a.Info.Name], ["界面id", a.ComponentId], ["步骤Id", i.GuideId]), this.ViewData.SetAttachedView(a)), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[GuideStepInfo.CanEnterExecuting] 失败 没有top view", ["ViewType", s.Type]), !1)
     }
     RQl() {
         return !!UiTimeDilation_1.UiTimeDilation.IsUiTimeDilated || void 0 === UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Pop) && "BattleView" === UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Normal)?.Info?.Name

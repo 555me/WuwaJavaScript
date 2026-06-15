@@ -52,7 +52,7 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
         return !0
     }
     OnStart() {
-        return this.EIe = this.Entity.GetComponent(0), this.C6_ = this.Entity.GetComponent(235), this.Hte = this.Entity.GetComponent(3), this.Gce = this.Entity.GetComponent(191), this.Lie = this.Entity.GetComponent(220), this.nnf = this.Entity.GetComponent(190), this.aBg = this.Entity.GetComponent(41), this.p6_(), this.qQ_ && (this.Lie && (this.HIu = this.Lie.ListenForTagAddOrRemove(-1867735064, this.QIu)), this.Hte?.IsRoleAndCtrlByMe && this.ZFu(), this.cz = Vector_1.Vector.Create()), !0
+        return this.EIe = this.Entity.GetComponent(0), this.C6_ = this.Entity.GetComponent(236), this.Hte = this.Entity.GetComponent(3), this.Gce = this.Entity.GetComponent(192), this.Lie = this.Entity.GetComponent(221), this.nnf = this.Entity.GetComponent(191), this.aBg = this.Entity.GetComponent(41), this.p6_(), this.qQ_ && (this.Lie && (this.HIu = this.Lie.ListenForTagAddOrRemove(-1867735064, this.QIu)), this.Hte?.IsRoleAndCtrlByMe && this.ZFu(), this.cz = Vector_1.Vector.Create()), !0
     }
     OnEnd() {
         var t;
@@ -342,5 +342,5 @@ let CharacterMorphComponent = CharacterMorphComponent_1 = class CharacterMorphCo
         }))
     }
 };
-CharacterMorphComponent.KIu = Stats_1.Stat.Create("[CharacterMorphComponent]SetMorphType"), CharacterMorphComponent.G5g = Stats_1.Stat.Create("[CharacterMorphComponent]UpdateModel"), CharacterMorphComponent.F5g = Stats_1.Stat.Create("[CharacterMorphComponent]UpdateMovement"), CharacterMorphComponent.N5g = Stats_1.Stat.Create("[CharacterMorphComponent]UpdateComponents"), CharacterMorphComponent = CharacterMorphComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(314)], CharacterMorphComponent), exports.CharacterMorphComponent = CharacterMorphComponent;
+CharacterMorphComponent.KIu = Stats_1.Stat.Create("[CharacterMorphComponent]SetMorphType"), CharacterMorphComponent.G5g = Stats_1.Stat.Create("[CharacterMorphComponent]UpdateModel"), CharacterMorphComponent.F5g = Stats_1.Stat.Create("[CharacterMorphComponent]UpdateMovement"), CharacterMorphComponent.N5g = Stats_1.Stat.Create("[CharacterMorphComponent]UpdateComponents"), CharacterMorphComponent = CharacterMorphComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(316)], CharacterMorphComponent), exports.CharacterMorphComponent = CharacterMorphComponent;
 //# sourceMappingURL=CharacterMorphComponent.js.map

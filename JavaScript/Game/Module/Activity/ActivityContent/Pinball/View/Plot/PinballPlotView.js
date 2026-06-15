@@ -32,7 +32,7 @@ class PinballPlotView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
         super(...arguments), this.CurrentContent = void 0, this.OptionItemDataList = [], this.SelectionItemDataList = [], this.AvgCharacterMap = new Map, this.PosItemMap = new Map, this.SelectionItemList = [], this.OptionLayout = void 0, this.TextScrollComponent = new PlotTextScrollComponent_1.PlotTextScrollComponent, this.OptionComponent = new PlotOptionComponent_1.PlotOptionComponent, this.DialogTextWriterComponent = new PlotTextWriterComponent_1.PlotTextWriterComponent, this.CenterTextWriterComponent = new PlotTextWriterComponent_1.PlotTextWriterComponent, this.WaitingProxyComponent = new PlotWaitingProxyComponent_1.PlotWaitingProxyComponent, this.AutoPlayComponent = new PlotAutoPlayComponent_1.PlotAutoPlayComponent, this.PlotTextAkComponent = new PlotTextAkComponent_1.PlotTextAkComponent, this.SkipComp = void 0, this.WaitingItemSeqPlayer = void 0, this.Wpu = (t, e) => {
             "Switch_In" === e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPinballBattleViewSwitchIn)
-        }, this.f8p = () => {
+        }, this.FKp = () => {
             this.GetItem(7).SetUIActive(!1)
         }, this.Neo = () => {
             this.SkipComp.EnableSkipButton(!1);
@@ -72,9 +72,9 @@ class PinballPlotView extends UiTickViewBase_1.UiTickViewBase {
             this.OTC()
         }, this.GTC = () => {
             this.OTC()
-        }, this.ymp = () => !(this.TextScrollComponent.GetIsPlaying() || this.DialogTextWriterComponent.GetIsPlaying() || this.CenterTextWriterComponent.GetIsPlaying() || this.WaitingProxyComponent.GetIsWaiting()), this.Smp = () => {
-            this.Mmp()
-        }, this.Emp = () => {
+        }, this.Pgp = () => !(this.TextScrollComponent.GetIsPlaying() || this.DialogTextWriterComponent.GetIsPlaying() || this.CenterTextWriterComponent.GetIsPlaying() || this.WaitingProxyComponent.GetIsWaiting()), this.Agp = () => {
+            this.Ugp()
+        }, this.Dgp = () => {
             this.AutoPlayComponent.TryDelayPlayNextTalk()
         }
     }
@@ -154,7 +154,7 @@ class PinballPlotView extends UiTickViewBase_1.UiTickViewBase {
     }
     OnStart() {
         var t = this.GetLayoutBase(20);
-        this.OptionLayout = new GenericLayout_1.GenericLayout(t, this.BTC), this.QTC(), this.Xap(), this.Yap(), this.YTC(), this.zTC(), this.JTC(), this.zap(), this.Imp(), this.GetItem(7).SetUIActive(!1), this.GetItem(25).SetUIActive(!1), this.UiViewSequence.AddSequenceFinishEvent("Scene_Out", this.f8p), this.UiViewSequence.StartSequenceName = "Switch_In", this.UiViewSequence.CloseSequenceName = "Switch_Out", this.RootActor.OnSequencePlayEvent.Bind(this.Wpu)
+        this.OptionLayout = new GenericLayout_1.GenericLayout(t, this.BTC), this.QTC(), this.Zhp(), this.elp(), this.YTC(), this.zTC(), this.JTC(), this.tlp(), this.xgp(), this.GetItem(7).SetUIActive(!1), this.GetItem(25).SetUIActive(!1), this.UiViewSequence.AddSequenceFinishEvent("Scene_Out", this.FKp), this.UiViewSequence.StartSequenceName = "Switch_In", this.UiViewSequence.CloseSequenceName = "Switch_Out", this.RootActor.OnSequencePlayEvent.Bind(this.Wpu)
     }
     OnAddEventListener() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotConfigChanged, this.Neo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotStartShowTalk, this.Dvo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearPlotSubtitle, this.rto), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.HidePlotUi, this.Qzi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShowPlotSubtitleOptions, this.ShowOptions), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdatePlotSubtitle, this.vTC), this.SkipComp.AddEventListener()
@@ -183,27 +183,27 @@ class PinballPlotView extends UiTickViewBase_1.UiTickViewBase {
         };
         this.TextScrollComponent.Init(t)
     }
-    Xap() {
+    Zhp() {
         var t = this.GetText(10),
             e = t.GetOwner(),
             t = {
                 TextComponent: t,
                 TextAnimComp: e.GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()),
                 TweenComp: e.GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()),
-                OnAnimCompleteDelegate: this.Emp,
-                OnStopDelegate: this.Emp
+                OnAnimCompleteDelegate: this.Dgp,
+                OnStopDelegate: this.Dgp
             };
         this.DialogTextWriterComponent.Init(t)
     }
-    Yap() {
+    elp() {
         var t = this.GetText(26),
             e = t.GetOwner(),
             t = {
                 TextComponent: t,
                 TextAnimComp: e.GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()),
                 TweenComp: e.GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()),
-                OnAnimCompleteDelegate: this.Emp,
-                OnStopDelegate: this.Emp
+                OnAnimCompleteDelegate: this.Dgp,
+                OnStopDelegate: this.Dgp
             };
         this.CenterTextWriterComponent.Init(t)
     }
@@ -223,17 +223,17 @@ class PinballPlotView extends UiTickViewBase_1.UiTickViewBase {
         };
         this.WaitingProxyComponent.Init(t)
     }
-    zap() {
+    tlp() {
         this.WaitingItemSeqPlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(23))
     }
-    Imp() {
+    xgp() {
         var t = {
             Toggle: this.GetExtendToggle(1),
             WaitTime: PlotComponentUtils_1.PlotComponentUtils.GetAutoPlayEndWaitTime(!1),
             AutoInSeqName: "Auto_In",
             AutoOutSeqName: "Auto_Out",
-            CheckTalkFinishedDelegate: this.ymp,
-            ContinueToNextTalkDelegate: this.Smp
+            CheckTalkFinishedDelegate: this.Pgp,
+            ContinueToNextTalkDelegate: this.Agp
         };
         this.AutoPlayComponent.Init(t)
     }
@@ -245,39 +245,39 @@ class PinballPlotView extends UiTickViewBase_1.UiTickViewBase {
             var e = this.CurrentContent,
                 i = "AvgCenterText" === e.Type,
                 n = this.GetItem(7).IsUIActiveSelf();
-            if (i && n ? this.UiViewSequence?.PlaySequence("Scene_Out") : i || n || (this.GetItem(7).SetUIActive(!0), this.UiViewSequence?.PlaySequence("Scene_In")), this.GetItem(25).SetUIActive(i), i) this.Jap(e);
+            if (i && n ? this.UiViewSequence?.PlaySequence("Scene_Out") : i || n || (this.GetItem(7).SetUIActive(!0), this.UiViewSequence?.PlaySequence("Scene_In")), this.GetItem(25).SetUIActive(i), i) this.ilp(e);
             else {
                 n = e.WhoId;
                 let t = void 0;
                 (t = n ? PlotAvgUtils_1.PlotAvgUtils.GetAvgTalkerConfigByTalkerId(n) : t) ? (this.GetItem(24).SetUIActive(!0), i = PublicUtil_1.PublicUtil.GetConfigIdByTable(0, n), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), i)) : this.GetItem(24).SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), e.TidTalk);
                 var o, s, i = this.DialogTextWriterComponent.GetTextComponent();
-                i && (o = PlotComponentUtils_1.PlotComponentUtils.GetTextWriterAnimSpeed(!1), s = PlotComponentUtils_1.PlotComponentUtils.GetTextScrollDelayCharNum(), i = PlotComponentUtils_1.PlotComponentUtils.GetTextWriterAnimDuration(e, i, o), this.DialogTextWriterComponent.SetPlayDuration(i), this.DialogTextWriterComponent.Play(), this.TextScrollComponent.SetDelayCharNum(s), this.TextScrollComponent.SetCharReadSpeed(o), this.TextScrollComponent.PlayNextFrame(), i = PlotComponentUtils_1.PlotComponentUtils.GetTalkWaitTime(e), this.WaitingProxyComponent.Wait(i), s = this.enp(e, n, t), this.eRC(s), this.PlotTextAkComponent.PlayTalkItemStartEvent(e))
+                i && (o = PlotComponentUtils_1.PlotComponentUtils.GetTextWriterAnimSpeed(!1), s = PlotComponentUtils_1.PlotComponentUtils.GetTextScrollDelayCharNum(), i = PlotComponentUtils_1.PlotComponentUtils.GetTextWriterAnimDuration(e, i, o), this.DialogTextWriterComponent.SetPlayDuration(i), this.DialogTextWriterComponent.Play(), this.TextScrollComponent.SetDelayCharNum(s), this.TextScrollComponent.SetCharReadSpeed(o), this.TextScrollComponent.PlayNextFrame(), i = PlotComponentUtils_1.PlotComponentUtils.GetTalkWaitTime(e), this.WaitingProxyComponent.Wait(i), s = this.inp(e, n, t), this.eRC(s), this.PlotTextAkComponent.PlayTalkItemStartEvent(e))
             }
         }
     }
-    Jap(t) {
+    ilp(t) {
         var e, i = this.CenterTextWriterComponent.GetTextComponent();
         i && (e = t.TidTalk, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(26), e), e = PlotComponentUtils_1.PlotComponentUtils.GetTextWriterAnimSpeed(!1), t = PlotComponentUtils_1.PlotComponentUtils.GetTextWriterAnimDuration(t, i, e), this.CenterTextWriterComponent.SetPlayDuration(t), this.CenterTextWriterComponent.Play())
     }
-    enp(t, e, i) {
+    inp(t, e, i) {
         var n = new Set;
         switch (t.Type) {
             case "AvgTalk":
-                this.tnp(t, e, i, n);
+                this.rnp(t, e, i, n);
                 break;
             case "AvgEnter":
-                this.inp(t, n);
+                this.onp(t, n);
                 break;
             case "AvgExit":
-                this.rnp(t)
+                this.nnp(t)
         }
         return n
     }
-    tnp(t, e, i, n) {
+    rnp(t, e, i, n) {
         var o = t.PositionConfig;
-        e && i && o && (i.IsGroup ? this.onp(t, n) : (t = (i = t.AvgRoleConfig).AnimationType, i = i.IsAnimationLoop ?? !0, this.nnp(e, o, t, i, n)))
+        e && i && o && (i.IsGroup ? this.snp(t, n) : (t = (i = t.AvgRoleConfig).AnimationType, i = i.IsAnimationLoop ?? !0, this.anp(e, o, t, i, n)))
     }
-    onp(t, e) {
+    snp(t, e) {
         var i, t = t.Actions;
         if (t && 0 !== t.length)
             for (const n of t)
@@ -289,7 +289,7 @@ class PinballPlotView extends UiTickViewBase_1.UiTickViewBase {
                         IsLoop: o.IsAnimationLoop ?? !0
                     }, ModelManager_1.ModelManager.PlotModel.PlotAvg.AvgCharacterEnterOrChangeAnim(i), e.add(o.RoleId))
     }
-    nnp(t, e, i, n, o) {
+    anp(t, e, i, n, o) {
         o.add(t);
         o = {
             CharacterId: t,
@@ -299,7 +299,7 @@ class PinballPlotView extends UiTickViewBase_1.UiTickViewBase {
         };
         ModelManager_1.ModelManager.PlotModel.PlotAvg.AvgCharacterEnterOrChangeAnim(o)
     }
-    inp(t, e) {
+    onp(t, e) {
         var i, n = t.WhoId;
         n && (e.add(n), i = (e = t.AvgRoleConfig).AnimationType, e = e.IsAnimationLoop ?? !1, n = {
             CharacterId: n,
@@ -308,7 +308,7 @@ class PinballPlotView extends UiTickViewBase_1.UiTickViewBase {
             IsLoop: e
         }, ModelManager_1.ModelManager.PlotModel.PlotAvg.AvgCharacterEnterAsync(n))
     }
-    rnp(t) {
+    nnp(t) {
         t = t.WhoId;
         t && ModelManager_1.ModelManager.PlotModel.PlotAvg.AvgCharacterExitAsync(t)
     }
@@ -316,9 +316,9 @@ class PinballPlotView extends UiTickViewBase_1.UiTickViewBase {
         this.CurrentContent && this.PlotTextAkComponent.PlayTalkItemEndEvent(this.CurrentContent), this.CurrentContent = void 0, this.TextScrollComponent.Stop(), this.OptionComponent.HideOptions(), this.DialogTextWriterComponent.Stop(), this.CenterTextWriterComponent.Stop(), this.WaitingProxyComponent.Cancel()
     }
     OTC() {
-        !this.CurrentContent || this.WaitingProxyComponent.GetIsWaiting() || (this.CenterTextWriterComponent.GetIsPlaying() ? this.CenterTextWriterComponent.JumpToEnd() : this.DialogTextWriterComponent.GetIsPlaying() || this.TextScrollComponent.GetIsPlaying() ? this.XPe() : this.Mmp())
+        !this.CurrentContent || this.WaitingProxyComponent.GetIsWaiting() || (this.CenterTextWriterComponent.GetIsPlaying() ? this.CenterTextWriterComponent.JumpToEnd() : this.DialogTextWriterComponent.GetIsPlaying() || this.TextScrollComponent.GetIsPlaying() ? this.XPe() : this.Ugp())
     }
-    Mmp() {
+    Ugp() {
         ControllerHolder_1.ControllerHolder.FlowController.FlowShowTalk.SubmitSubtitle(this.CurrentContent)
     }
     XPe() {

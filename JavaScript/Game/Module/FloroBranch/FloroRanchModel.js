@@ -18,7 +18,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     FloroRanchToyData_1 = require("./Data/FloroRanchToyData");
 class FloroRanchModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.Yjm = new Map, this.Rnu = new Map, this.wnu = new Map, this.zmu = new Map, this.DRu = new Map, this.yDu = new Map, this.Kbp = new Map, this.Qbp = new Map, this.Xbp = new Map, this.Ybp = new Map, this.zbp = new Map, this.Jbp = void 0, this.Zbp = void 0, this.OWc = 1e5
+        super(...arguments), this.Yjm = new Map, this.Rnu = new Map, this.wnu = new Map, this.zmu = new Map, this.DRu = new Map, this.yDu = new Map, this.tDp = new Map, this.iDp = new Map, this.rDp = new Map, this.oDp = new Map, this.nDp = new Map, this.sDp = void 0, this.aDp = void 0, this.OWc = 1e5
     }
     SetActivityData(a, o) {
         this.Yjm.has(a) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("FloroRanch", 78, "ActivityData already exists", ["activityType", a]) : this.Yjm.set(a, o)
@@ -64,12 +64,12 @@ class FloroRanchModel extends ModelBase_1.ModelBase {
             t.push(o), a.set(r.Type, t)
         }
     }
-    n2p(a, o) {
+    $Np(a, o) {
         return this.zmu.size <= 0 && this.Jmu(), this.zmu.get(a)?.get(o)
     }
     GetFloroRanchRandomAudioDataByType(a, o = 0) {
-        let t = this.n2p(o, a);
-        if (!(void 0 === (t = (!t || t.length <= 0) && 0 !== o ? this.n2p(0, a) : t) || t.length <= 0)) return ObjectUtils_1.ObjectUtils.GetRandomArrayItem(t);
+        let t = this.$Np(o, a);
+        if (!(void 0 === (t = (!t || t.length <= 0) && 0 !== o ? this.$Np(0, a) : t) || t.length <= 0)) return ObjectUtils_1.ObjectUtils.GetRandomArrayItem(t);
         Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 78, "Invalid FloroRanchAudio", ["type", a], ["characterType", o])
     }
     BRu() {
@@ -97,77 +97,77 @@ class FloroRanchModel extends ModelBase_1.ModelBase {
         return void 0 === o && Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 78, "Invalid FloroRanchCurrency", ["currencyType", a]), o
     }
     lnu() {
-        this.Kbp.clear(), this.Qbp.clear();
+        this.tDp.clear(), this.iDp.clear();
         for (const t of ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchCardConfigList()) {
             var a, o = new FloroRanchCardData_1.FloroRanchCardData(t);
-            this.Kbp.set(t.Id, o), o.IsShowInHandBook && (a = t.Race, this.Qbp.has(a) || this.Qbp.set(a, []), this.Qbp.get(a).push(o))
+            this.tDp.set(t.Id, o), o.IsShowInHandBook && (a = t.Race, this.iDp.has(a) || this.iDp.set(a, []), this.iDp.get(a).push(o))
         }
     }
     GetFloroRanchCardData(a) {
-        this.Kbp.size <= 0 && this.lnu();
-        var o = this.Kbp.get(a);
+        this.tDp.size <= 0 && this.lnu();
+        var o = this.tDp.get(a);
         return void 0 === o && Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 58, "Invalid FloroRanchCardData", ["id", a]), o
     }
     GetFloroRanchCardDataListByRace(a) {
-        return this.Kbp.size <= 0 && this.lnu(), this.Qbp.get(a)
+        return this.tDp.size <= 0 && this.lnu(), this.iDp.get(a)
     }
     GetFloroRanchCardDataMap() {
-        return this.Kbp.size <= 0 && this.lnu(), this.Kbp
+        return this.tDp.size <= 0 && this.lnu(), this.tDp
     }
     unu() {
-        this.Xbp.clear();
+        this.rDp.clear();
         for (const o of ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchToyConfigList()) {
             var a = new FloroRanchToyData_1.FloroRanchToyData(o);
-            this.Xbp.set(o.Id, a)
+            this.rDp.set(o.Id, a)
         }
     }
     GetFloroRanchToyData(a) {
-        this.Xbp.size <= 0 && this.unu();
-        var o = this.Xbp.get(a);
+        this.rDp.size <= 0 && this.unu();
+        var o = this.rDp.get(a);
         return void 0 === o && Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 58, "Invalid FloroRanchToyData", ["id", a]), o
     }
     GetFloroRanchToyDataMap() {
-        return this.Xbp.size <= 0 && this.unu(), this.Xbp
+        return this.rDp.size <= 0 && this.unu(), this.rDp
     }
     _nu() {
-        this.Ybp.clear();
+        this.oDp.clear();
         for (const o of ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchSkillConfigList()) {
             var a = new FloroRanchSkillData_1.FloroRanchSkillData(o);
-            this.Ybp.set(o.Id, a)
+            this.oDp.set(o.Id, a)
         }
     }
     GetFloroRanchSkillData(a) {
-        this.Ybp.size <= 0 && this._nu();
-        var o = this.Ybp.get(a);
+        this.oDp.size <= 0 && this._nu();
+        var o = this.oDp.get(a);
         return void 0 === o && Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 58, "Invalid FloroRanchSkillData", ["id", a]), o
     }
     GetFloroRanchSkillDataList() {
-        this.Ybp.size <= 0 && this._nu();
-        var a = [...this.Ybp.values()];
+        this.oDp.size <= 0 && this._nu();
+        var a = [...this.oDp.values()];
         return a.sort((a, o) => a.Id - o.Id), a
     }
     xEu() {
-        this.zbp.clear(), this.Jbp = void 0, this.Zbp = void 0;
+        this.nDp.clear(), this.sDp = void 0, this.aDp = void 0;
         for (const o of ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchRaceConfigList()) {
             var a = new FloroRanchRaceData_1.FloroRanchRaceData(o);
-            this.zbp.set(o.Id, a)
+            this.nDp.set(o.Id, a)
         }
     }
     GetFloroRanchRaceData(a) {
-        this.zbp.size <= 0 && this.xEu();
-        var o = this.zbp.get(a);
+        this.nDp.size <= 0 && this.xEu();
+        var o = this.nDp.get(a);
         return void 0 === o && Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 71, "Invalid FloroRanchRaceData", ["id", a]), o
     }
     GetFloroRanchRaceDataList(a = !1) {
-        if (this.zbp.size <= 0 && this.xEu(), !this.Jbp || !this.Zbp) {
-            this.Jbp = [], this.Zbp = [];
-            for (const o of this.zbp.values()) o.IsCommon || this.Jbp.push(o), this.Zbp.push(o);
-            this.Jbp.sort((a, o) => a.Id - o.Id), this.Zbp.sort((a, o) => a.Id - o.Id)
+        if (this.nDp.size <= 0 && this.xEu(), !this.sDp || !this.aDp) {
+            this.sDp = [], this.aDp = [];
+            for (const o of this.nDp.values()) o.IsCommon || this.sDp.push(o), this.aDp.push(o);
+            this.sDp.sort((a, o) => a.Id - o.Id), this.aDp.sort((a, o) => a.Id - o.Id)
         }
-        return a ? this.Zbp : this.Jbp
+        return a ? this.aDp : this.sDp
     }
     GetFloroRanchRaceDataMap() {
-        return this.zbp.size <= 0 && this.xEu(), this.zbp
+        return this.nDp.size <= 0 && this.xEu(), this.nDp
     }
     GetTaskTabList() {
         var a = [...ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchTaskTabConfigList()];

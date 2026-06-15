@@ -30,7 +30,7 @@ class SceneFormationRoleItem extends UiPanelBase_1.UiPanelBase {
         this.dmo.Model.CheckGetComponent(1)?.SetTransformByTag("RoleCase" + this.cC)
     }
     Refresh(e, s, i, t, r, o, n, a = 0) {
-        this.Mne = e, this.G5t = r, this.GetItem(1).SetUIActive(!1), this.dmo.Model.CheckGetComponent(16).LoadModelByRoleConfigId(e, s, !0, () => {
+        this.Mne = e, this.G5t = r, this.GetItem(1).SetUIActive(!1), this.dmo.Model.CheckGetComponent(16).LoadModelByRoleDataId(e, s, !0, () => {
             var e, i = this.dmo.Model.CheckGetComponent(1),
                 t = (i?.MainMeshComponent?.Play(!0), UiModelUtil_1.UiModelUtil.SetVisible(this.dmo.Model, !0), UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("RoleCase" + this.cC), 1));
             t && 1 === this.cC && (e = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(s).GetRoleSkinConfig().FormationOffset, (e = Vector_1.Vector.Create(e)).Addition(Vector_1.Vector.Create(t.D_GetTransform().GetLocation()), e), i?.Actor.D_K2_SetActorLocation(e.ToUeVector(), !1, void 0, !0))

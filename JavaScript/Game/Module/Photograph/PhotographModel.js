@@ -10,8 +10,6 @@ const puerts_1 = require("puerts"),
     ModelBase_1 = require("../../../Core/Framework/ModelBase"),
     FNameUtil_1 = require("../../../Core/Utils/FNameUtil"),
     Transform_1 = require("../../../Core/Utils/Math/Transform"),
-    EventDefine_1 = require("../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../Common/Event/EventSystem"),
     GlobalData_1 = require("../../GlobalData"),
     ControllerHolder_1 = require("../../Manager/ControllerHolder"),
     UiCameraPostEffectComponent_1 = require("../UiCamera/UiCameraComponent/UiCameraPostEffectComponent"),
@@ -21,7 +19,7 @@ const puerts_1 = require("puerts"),
     PhotographDefine_1 = require("./PhotographDefine");
 class PhotographModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.OWi = void 0, this.PlayMontageEntity = void 0, this.MontageId = 0, this.FilterId = 0, this.kWi = new Map, this.j2_ = new Map, this.H2_ = new Map, this.FWi = new UE.TransformDouble, this.RightValue = 0, this.UpValue = 0, this.ForwardValue = 0, this.VWi = 0, this.HWi = void 0, this.IsOpenPhotograph = !1, this.SavePath = "", this.IsSaveButtonVisible = !1, this.IsFilterToggleOpen = !0, this.SelectedFightPhotoOptionId = 0, this.CameraTransformProxy = Transform_1.Transform.Create(), this.SequenceInValidSectionSet = new Set, this.MontageTagSet = new Map, this.NpcFaceSet = new Set, this.ChangeNpcFaceRangeSquared = 9e6, this.PlayerActionSortId = void 0
+        super(...arguments), this.OWi = void 0, this.PlayMontageEntity = void 0, this.MontageId = 0, this.FilterId = 0, this.kWi = new Map, this.j2_ = new Map, this.H2_ = new Map, this.FWi = new UE.TransformDouble, this.RightValue = 0, this.UpValue = 0, this.ForwardValue = 0, this.VWi = 0, this.HWi = void 0, this.IsOpenPhotograph = !1, this.SavePath = "", this.IsSaveButtonVisible = !1, this.IsFilterToggleOpen = !0, this.CameraTransformProxy = Transform_1.Transform.Create(), this.SequenceInValidSectionSet = new Set, this.MontageTagSet = new Map, this.NpcFaceSet = new Set, this.ChangeNpcFaceRangeSquared = 9e6, this.PlayerActionSortId = void 0
     }
     OnInit() {
         return this.SavePath = CommonParamById_1.configCommonParamById.GetStringConfig("ScreenShotSavePath"), !0
@@ -100,9 +98,6 @@ class PhotographModel extends ModelBase_1.ModelBase {
     }
     SetPhotographTimeDilation(t) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Photograph", 57, "SetPhotographTimeDilation", ["timeDilation", t]), 1 !== t && (AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "slow"), AudioSystem_1.AudioSystem.PostEvent("play_ui_battlephoto_timestop")), ControllerHolder_1.ControllerHolder.GameModeController.SetTimeDilation(t, 4)
-    }
-    SetFightPhotoOption(t) {
-        this.SelectedFightPhotoOptionId = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeFightPhotoOption)
     }
 }
 exports.PhotographModel = PhotographModel;

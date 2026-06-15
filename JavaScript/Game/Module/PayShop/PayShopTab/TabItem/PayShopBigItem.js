@@ -23,7 +23,7 @@ const UE = require("ue"),
     REDCOLOR = "F55E66FF";
 class PayShopBigItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.U71 = void 0, this.B71 = new Map, this.G3i = void 0, this.C3i = !1, this.E3i = 0, this.k71 = !0, this.O71 = 0, this.ckn = "", this.q71 = 0, this.lFg = () => {}, this.$Fg = void 0, this.OHp = [20, 21], this.FHp = [22, 23], this.NHp = [24, 25], this.R3i = () => {
+        super(...arguments), this.Pe = void 0, this.U71 = void 0, this.B71 = new Map, this.G3i = void 0, this.C3i = !1, this.E3i = 0, this.k71 = !0, this.O71 = 0, this.ckn = "", this.q71 = 0, this.lFg = () => {}, this.$Fg = void 0, this.lzp = [20, 21], this._zp = [22, 23], this.uzp = [24, 25], this.R3i = () => {
             this.Pe && this.IsUiActiveInHierarchy() && (this.RefreshCommonItem(), this.RefreshRechargeItem(), this.G71(), this.iFi(), this.pJd(), this.F71(), this.RefreshRedDot(), this.Pe instanceof PayShopGoods_1.PayShopGoods) && (this.N71(this.Pe) || this.V71(this.Pe)) && this.TryEmitRefreshTips()
         }, this.USe = t => {
             this.Pe instanceof PayShopGoods_1.PayShopGoods || t.PayItemId !== this.Pe.PayItemId || (this.Pe.CanSpecialBonus = !1, this.Refresh(this.Pe, !1, 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:ShopItem 充值成功,道具到账", ["订单号", t.OrderId], ["道具id", t.ItemId], ["道具数量", t.ItemCount]))
@@ -188,7 +188,7 @@ class PayShopBigItem extends GridProxyAbstract_1.GridProxyAbstract {
     pB1(t, i) {
         let s = [],
             e = [];
-        e = 1 === i ? (s = this.NHp, [...this.OHp, ...this.FHp]) : 4 === t ? (s = this.OHp, [...this.FHp, ...this.NHp]) : (s = this.FHp, [...this.OHp, ...this.NHp]);
+        e = 1 === i ? (s = this.uzp, [...this.lzp, ...this._zp]) : 4 === t ? (s = this.lzp, [...this._zp, ...this.uzp]) : (s = this._zp, [...this.lzp, ...this.uzp]);
         for (const h of s) this.GetItem(h)?.SetUIActive(!0);
         for (const r of e) this.GetItem(r)?.SetUIActive(!1)
     }

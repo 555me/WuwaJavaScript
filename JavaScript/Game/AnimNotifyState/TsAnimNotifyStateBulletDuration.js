@@ -15,7 +15,7 @@ class TsAnimNotifyStateBulletDuration extends UE.KuroAnimNotifyState {
         super(...arguments), this.BulletIds = void 0, this.LocationOffsets = void 0, this.RotatorOffsets = void 0, this.DestroyEffectImmediately = !1, this.BulletEntityIdsMap = void 0, this.UeTransform = void 0, this.ArrayPreviewActor = void 0, this.PreviewActor = void 0
     }
     Constructor() {
-        this.BulletEntityIdsMap = void 0, this.ArrayPreviewActor = void 0, this.PreviewActor = void 0
+        this.BulletEntityIdsMap = void 0, this.UeTransform = void 0, this.ArrayPreviewActor = void 0, this.PreviewActor = void 0
     }
     K2_NotifyBegin(s, e, t) {
         this.Initialize();
@@ -23,7 +23,7 @@ class TsAnimNotifyStateBulletDuration extends UE.KuroAnimNotifyState {
         if (r instanceof TsBaseCharacter_1.default || r instanceof TsBaseVehicle_1.default) {
             var o = r.GetEntityNoBlueprint();
             if (o?.Valid) {
-                var h = o.GetComponent(225)?.CreateAnimNotifyContent(e.GetName(), this.exportIndex),
+                var h = o.GetComponent(226)?.CreateAnimNotifyContent(e.GetName(), this.exportIndex),
                     e = o.GetComponent(44),
                     a = e ? e.GetCurrentMontageCorrespondingSkillId() : 0,
                     l = this.BulletIds.Num(),

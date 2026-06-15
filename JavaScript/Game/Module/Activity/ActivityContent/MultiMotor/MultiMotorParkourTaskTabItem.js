@@ -27,9 +27,9 @@ class MultiMotorParkourTaskTabItem extends GridProxyAbstract_1.GridProxyAbstract
         this.GetExtendToggle(0).bLockStateOnSelect = !0
     }
     Refresh(t, i, s) {
-        0 === (this.Pe = t) ? this.eYp() : this.tYp(t)
+        0 === (this.Pe = t) ? this.Dl0() : this.xl0(t)
     }
-    eYp() {
+    Dl0() {
         this.GetSprite(1)?.SetUIActive(!0);
         var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_ComRomeText_05"),
             t = (this.SetSpriteByPath(t, this.GetSprite(1), !1, void 0, () => {
@@ -37,7 +37,7 @@ class MultiMotorParkourTaskTabItem extends GridProxyAbstract_1.GridProxyAbstract
             }), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "MultiMotorGlobalTask"), this.ActivityData?.HasGlobalRewardRedDot ?? !1);
         this.GetItem(4)?.SetUIActive(t)
     }
-    tYp(t) {
+    xl0(t) {
         this.GetSprite(1)?.SetUIActive(!0);
         var t = this.ActivityData?.LevelDataMap.get(t),
             i = t?.Config;

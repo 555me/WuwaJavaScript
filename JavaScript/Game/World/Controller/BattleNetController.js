@@ -39,9 +39,9 @@ class BattleNetController {
         return i
     }
     static async RequestBatchCollect(t) {
-        if (Time_1.Time.Now - this.$Qp < .5 * REQUEST_TIME_GAP) return [];
-        this.$Qp = Time_1.Time.Now;
-        var e = Protocol_1.Aki.Protocol.w5p.create();
+        if (Time_1.Time.Now - this.Mn0 < .5 * REQUEST_TIME_GAP) return [];
+        this.Mn0 = Time_1.Time.Now;
+        var e = Protocol_1.Aki.Protocol.Q$p.create();
         e.ORs = ModelManager_1.ModelManager.CreatureModel.GetWorldOwner();
         for (const a of t) e.PSs.push(MathUtils_1.MathUtils.NumberToLong(a));
         var r = await Net_1.Net.CallAsync(28079, e),
@@ -51,5 +51,5 @@ class BattleNetController {
         else Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 96, "[RequestBatchCollect] 服务端 判定批量收集失败", ["ErrCode", r?.G9n], ["upIds", t], ["downIds", r?.PSs]);
         return o
     }
-}(exports.BattleNetController = BattleNetController).C0r = 0, BattleNetController.jku = 0, BattleNetController.$Qp = 0;
+}(exports.BattleNetController = BattleNetController).C0r = 0, BattleNetController.jku = 0, BattleNetController.Mn0 = 0;
 //# sourceMappingURL=BattleNetController.js.map

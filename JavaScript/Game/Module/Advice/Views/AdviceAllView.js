@@ -31,7 +31,7 @@ class AdviceAllView extends UiViewBase_1.UiViewBase {
             AdviceController_1.AdviceController.OpenAdviceView()
         }, this.E7e = () => {
             var e, t, i;
-            ModelManager_1.ModelManager.AdviceModel.GetIfCanCreateAdvice(ModelManager_1.ModelManager.AdviceModel.CurrentLineModel) ? (e = Vector_1.Vector.Create(), t = Rotator_1.Rotator.Create(), e.DeepCopy(Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy), e.Z = e.Z - Global_1.Global.BaseCharacter.CharacterActorComponent.Actor.CapsuleComponent.GetScaledCapsuleHalfHeight(), t.DeepCopy(Global_1.Global.BaseCharacter.CharacterActorComponent.ActorRotationProxy), i = ModelManager_1.ModelManager.CameraModel.CurrentCameraActor, t.Yaw = i.D_GetTransform().Rotator().Yaw + 90, AdviceController_1.AdviceController.RequestCreateAdvice(e, t, ModelManager_1.ModelManager.AdviceModel.GetCreateAdviceContent(), () => {
+            ModelManager_1.ModelManager.AdviceModel.GetIfCanCreateAdvice(ModelManager_1.ModelManager.AdviceModel.CurrentLineModel) ? (e = Vector_1.Vector.Create(), t = Rotator_1.Rotator.Create(), e.DeepCopy(Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy), e.Z = e.Z - Global_1.Global.BaseCharacter.CharacterActorComponent.Actor.CapsuleComponent.GetScaledCapsuleHalfHeight(), t.DeepCopy(Global_1.Global.BaseCharacter.CharacterActorComponent.ActorRotationProxy), i = ModelManager_1.ModelManager.CameraModel.MainModel.CurrentCameraActor, t.Yaw = i.D_GetTransform().Rotator().Yaw + 90, AdviceController_1.AdviceController.RequestCreateAdvice(e, t, ModelManager_1.ModelManager.AdviceModel.GetCreateAdviceContent(), () => {
                 this.CloseMe()
             })) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("AdviceNeedFull")
         }, this.S7e = e => {
@@ -104,13 +104,13 @@ class AdviceAllView extends UiViewBase_1.UiViewBase {
     }
     G7e() {
         var e, t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        t.Valid && (e = t.Entity.GetComponent(220), this.p7e = e.HasTag(1996802261), this.N7e(), this.p7e ? this.CloseMe() : this.O7e(t))
+        t.Valid && (e = t.Entity.GetComponent(221), this.p7e = e.HasTag(1996802261), this.N7e(), this.p7e ? this.CloseMe() : this.O7e(t))
     }
     N7e() {
         this.f7e?.EndTask(), this.f7e = void 0
     }
     O7e(e) {
-        e = e.Entity.GetComponent(220);
+        e = e.Entity.GetComponent(221);
         this.f7e = e.ListenForTagAddOrRemove(1996802261, this.v7e)
     }
     L7e(e) {

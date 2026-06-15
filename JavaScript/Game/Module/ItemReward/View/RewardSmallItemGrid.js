@@ -23,73 +23,77 @@ class RewardSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemG
     OnRemoveEvents() {
         super.OnRemoveEvents(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueChange, this.xVu)
     }
-    OnRefresh(e, t, o) {
+    OnRefresh(e, o, t) {
         this.c4e(e)
     }
     c4e(e) {
-        var t = (this.fGt = e).GetConfig(),
-            o = e.ConfigId;
+        var o = (this.fGt = e).GetConfig(),
+            t = e.ConfigId;
         let a = void 0,
             r = void 0,
-            i = void 0;
+            i = void 0,
+            n = !1;
         switch (e.GetDropItemType()) {
             case 1:
-                a = "Reward_Tag_Extra", r = CommonParamById_1.configCommonParamById.GetStringConfig("Reward_Tag_Extra_Bg_Color"), i = CommonParamById_1.configCommonParamById.GetStringConfig("Reward_Tag_Extra_Text_Color");
+                ModelManager_1.ModelManager.DailyActivityModel.ShouldShowLivenessRewardDoubleTag(t) ? n = !0 : (a = "Reward_Tag_Extra", r = CommonParamById_1.configCommonParamById.GetStringConfig("Reward_Tag_Extra_Bg_Color"), i = CommonParamById_1.configCommonParamById.GetStringConfig("Reward_Tag_Extra_Text_Color"));
                 break;
             case 2:
                 a = "Reward_Tag_Magnification", r = CommonParamById_1.configCommonParamById.GetStringConfig("Reward_Tag_Magnification_Bg_Color"), i = CommonParamById_1.configCommonParamById.GetStringConfig("Reward_Tag_Magnification_Text_Color")
         }
-        let n = !0;
-        switch (t.ItemDataType) {
+        let s = !0;
+        switch (o.ItemDataType) {
             case 1: {
-                var s = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(o);
-                const d = {
+                var m = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t);
+                const l = {
                     Data: e,
                     Type: 2,
-                    ItemConfigId: o,
-                    BottomTextId: s.Name,
-                    QualityId: s.QualityId,
-                    TopRightTextId: a,
-                    TopRightTextBgColor: r,
-                    TopRightTextColor: i
-                };
-                return void this.Apply(d)
-            }
-            case 3: {
-                if (0 !== ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(o).ParentMonsterId) break;
-                var s = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(e.UniqueId),
-                    m = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e.UniqueId);
-                const d = {
-                    Data: e,
-                    Type: 3,
-                    ItemConfigId: m.GetConfigId(!0),
-                    QualityId: m.GetQuality(),
+                    ItemConfigId: t,
+                    BottomTextId: m.Name,
+                    QualityId: m.QualityId,
                     TopRightTextId: a,
                     TopRightTextBgColor: r,
                     TopRightTextColor: i,
-                    FetterGroupId: m.GetFetterGroupId(),
-                    IsPhantomLock: s.GetIsLock(),
-                    IsPhantomDeprecate: s.GetIsDeprecated()
+                    IsDoubleRewardVisible: n
                 };
-                return void this.Apply(d)
+                return void this.Apply(l)
+            }
+            case 3: {
+                if (0 !== ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(t).ParentMonsterId) break;
+                var m = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(e.UniqueId),
+                    d = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e.UniqueId);
+                const l = {
+                    Data: e,
+                    Type: 3,
+                    ItemConfigId: d.GetConfigId(!0),
+                    QualityId: d.GetQuality(),
+                    TopRightTextId: a,
+                    TopRightTextBgColor: r,
+                    TopRightTextColor: i,
+                    FetterGroupId: d.GetFetterGroupId(),
+                    IsPhantomLock: m.GetIsLock(),
+                    IsPhantomDeprecate: m.GetIsDeprecated(),
+                    IsDoubleRewardVisible: n
+                };
+                return void this.Apply(l)
             }
             case 21:
             case 26:
             case 25:
             case 27:
-                n = !1
+                s = !1
         }
-        const d = {
+        const l = {
             Data: e,
             Type: 4,
-            ItemConfigId: o,
-            BottomText: n ? "x" + e.Count : "",
+            ItemConfigId: t,
+            BottomText: s ? "x" + e.Count : "",
             RoleDevelopStateTagType: e.GetRoleDevelopStateTagType(),
             TopRightTextId: a,
             TopRightTextBgColor: r,
-            TopRightTextColor: i
+            TopRightTextColor: i,
+            IsDoubleRewardVisible: n
         };
-        this.Apply(d)
+        this.Apply(l)
     }
 }
 exports.RewardSmallItemGrid = RewardSmallItemGrid;

@@ -9,8 +9,8 @@ const UE = require("ue"),
     RacingBetsDefine_1 = require("../../RacingBetsDefine");
 class RacingBetsDangoBroadcastItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Kv1 = 0, this.IRC = 0, this.Xv1 = 0, this.Yv1 = !1, this.Kxc = void 0, this.$pt = void 0, this.Jrp = !1, this.EVp = !1, this.Mxe = i => {
-            "TipsHide" === i && this.Jrp && (this.GetItem(0).SetUIActive(!1), this.Jrp = !1)
+        super(...arguments), this.Kv1 = 0, this.IRC = 0, this.Xv1 = 0, this.Yv1 = !1, this.Kxc = void 0, this.$pt = void 0, this.eop = !1, this.kjp = !1, this.Mxe = i => {
+            "TipsHide" === i && this.eop && (this.GetItem(0).SetUIActive(!1), this.eop = !1)
         }
     }
     OnRegisterComponent() {
@@ -31,14 +31,14 @@ class RacingBetsDangoBroadcastItem extends UiPanelBase_1.UiPanelBase {
         this.Kxc = i
     }
     OnTick(i) {
-        this.Yv1 ? (this.zv1(i), this.Xv1 += i, this.Xv1 > this.IRC && !this.EVp && (this.EVp = !0, this.Jrp = !0, this.$pt?.PlaySequencePurely("TipsHide")), this.Xv1 > this.Kv1 && (this.Xv1 = 0, this.Yv1 = !1)) : this.Jv1()
+        this.Yv1 ? (this.zv1(i), this.Xv1 += i, this.Xv1 > this.IRC && !this.kjp && (this.kjp = !0, this.eop = !0, this.$pt?.PlaySequencePurely("TipsHide")), this.Xv1 > this.Kv1 && (this.Xv1 = 0, this.Yv1 = !1)) : this.Jv1()
     }
     zv1(i) {
         var e = this.GetItem(3);
         e.SetAnchorOffsetX(e.GetAnchorOffsetX() - i * RacingBetsDefine_1.RACING_BETS_DANGO_BROADCAST_MOVE_SPEED)
     }
     Jv1() {
-        this.Yv1 = !0, this.Jrp = !1, this.EVp = !1;
+        this.Yv1 = !0, this.eop = !1, this.kjp = !1;
         var i = this.GetText(1),
             e = this.GetItem(3),
             t = this.GetTexture(2),

@@ -121,11 +121,11 @@ exports.EditFormationController = EditFormationController, (_a = EditFormationCo
     if (!t?.Valid) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 5, "打开编队按钮时，当前实体不存在"), !1;
     var e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
     if (2 === r.GetCurrentGroupLivingState(e)) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 48, "打开编队按钮时，当前编队已死亡"), !1;
-    e = t.Entity.GetComponent(220);
+    e = t.Entity.GetComponent(221);
     if (!e?.Valid) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 5, "打开编队按钮时，当前实体的 TagComponent 不存在"), !1;
-    var n = t.Entity.GetComponent(187);
+    var n = t.Entity.GetComponent(188);
     if (!n?.Valid) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 5, "打开编队按钮时，当前实体的 CharacterBuffComponent 不存在"), !1;
-    if (t.Entity.GetComponent(246)?.IsOnVehicle) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "打开编队按钮时，当前角色在载具上"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(EditFormationController.o5t), !1;
+    if (t.Entity.GetComponent(247)?.IsOnVehicle) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "打开编队按钮时，当前角色在载具上"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(EditFormationController.o5t), !1;
     if (RoleController_1.RoleController.IsInRoleTrial()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "打开编队按钮时，有试用角色无法打开"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(EditFormationController.o5t), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleTeamLimit"), !1;
     if (e.HasTag(855966206)) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "打开编队按钮时，当前角色正在水中"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(EditFormationController.o5t), !1;
     if (e.HasTag(191377386)) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "打开编队按钮时，当前角色正在播放溺水"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(EditFormationController.o5t), !1;
@@ -135,7 +135,7 @@ exports.EditFormationController = EditFormationController, (_a = EditFormationCo
     if (e.HasTag(-1697149502)) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 7, "打开编队按钮时，当前角色不能切人"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(EditFormationController.o5t), !1;
     if (e.HasTag(-2100129479)) {
         var e = PhantomUtil_1.PhantomUtil.GetSummonedEntity(t.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantVision);
-        if (e && e.Entity.GetComponent(220)?.HasTag(40422668)) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "打开编队按钮时，当前角色为声骸变身状态且处于空中"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(EditFormationController.o5t), !1
+        if (e && e.Entity.GetComponent(221)?.HasTag(40422668)) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "打开编队按钮时，当前角色为声骸变身状态且处于空中"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(EditFormationController.o5t), !1
     }
     return 0 < n.GetBuffTotalStackById(90003001) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 35, "打开编队按钮时，当前角色在电梯中"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(EditFormationController.o5t), !1) : (e = t.Entity.GetComponent(86)) && 0 < e.WalkOnWaterStage ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 36, "打开编队按钮时，当前角色在水面上行走"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(EditFormationController.o5t), !1) : 1 === r.CurrentGroupType || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 48, "打开编队按钮时，在非战斗编队中无法打开"), !1)
 }, EditFormationController.OpenEditFormationView = (o = void 0) => {

@@ -14,6 +14,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     MenuConfigByFunctionId_1 = require("../../../Core/Define/ConfigQuery/MenuConfigByFunctionId"),
     MenuDetailPopById_1 = require("../../../Core/Define/ConfigQuery/MenuDetailPopById"),
     MenuDetailPopItemById_1 = require("../../../Core/Define/ConfigQuery/MenuDetailPopItemById"),
+    RoleVoiceLanguageByLanguageId_1 = require("../../../Core/Define/ConfigQuery/RoleVoiceLanguageByLanguageId"),
     ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class MenuBaseConfig extends ConfigBase_1.ConfigBase {
     GetMenuBaseConfig() {
@@ -59,6 +60,9 @@ class MenuBaseConfig extends ConfigBase_1.ConfigBase {
     }
     GetMenuDetailPopItemConfigById(e) {
         return MenuDetailPopItemById_1.configMenuDetailPopItemById.GetConfig(e)
+    }
+    GetRoleLangCustomConfigById(e) {
+        return RoleVoiceLanguageByLanguageId_1.configRoleVoiceLanguageByLanguageId.GetConfig(e)
     }
 }
 exports.MenuBaseConfig = MenuBaseConfig;

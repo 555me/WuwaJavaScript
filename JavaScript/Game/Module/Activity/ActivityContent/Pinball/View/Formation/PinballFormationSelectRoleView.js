@@ -20,7 +20,7 @@ const UE = require("ue"),
     PinballFormationSelectRoleItem_1 = require("./PinballFormationSelectRoleItem");
 class PinballFormationSelectRoleView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.Vlo = [], this.v6C = [], this.RoleScrollView = void 0, this.Mke = void 0, this.Klo = void 0, this.UQC = void 0, this.img = void 0, this.Kvp = 0, this.ySc = () => {
+        super(...arguments), this.lqe = void 0, this.Vlo = [], this.v6C = [], this.RoleScrollView = void 0, this.Mke = void 0, this.Klo = void 0, this.UQC = void 0, this.img = void 0, this.kSp = 0, this.ySc = () => {
             return new RoleTagItem
         }, this.vtu = () => {
             return new RoleSkillItem
@@ -31,7 +31,7 @@ class PinballFormationSelectRoleView extends UiViewBase_1.UiViewBase {
             return e.BindOnStateChangeCallback(this.m3f), e.BindOnCanExecuteChangeCallback(this.CanExecuteChange), e
         }, this.wwe = () => {
             var e = {
-                RoleId: 0 < this.Kvp ? this.Kvp : void 0,
+                RoleId: 0 < this.kSp ? this.kSp : void 0,
                 FormationRoleIds: [...ModelManager_1.ModelManager.PinballModel.SelectRoleHandleList]
             };
             UiManager_1.UiManager.OpenView("PinballRoleView", e)
@@ -113,7 +113,7 @@ class PinballFormationSelectRoleView extends UiViewBase_1.UiViewBase {
         this.RoleScrollView?.RefreshByDataAsync(e, !1, !0)
     }
     U5t(i) {
-        if (this.Kvp = i) {
+        if (this.kSp = i) {
             this.GetItem(13).SetUIActive(!1);
             var t = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballRoleConfigById(i);
             if (t) {

@@ -10,8 +10,8 @@ const UE = require("ue"),
     PayShopCheckBtnItem_1 = require("./PayShopCheckBtnItem");
 class CumulativePayShopContentPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.bap = void 0, this.Sbp = !1, this.Mbp = 0, this.Ebp = () => {
-            PayShopUtil_1.PayShopUtil.OpenItemPreview(ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(this.Mbp), this.Mbp)
+        super(...arguments), this.bap = void 0, this.wUp = !1, this.PUp = 0, this.AUp = () => {
+            PayShopUtil_1.PayShopUtil.OpenItemPreview(ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(this.PUp), this.PUp)
         }
     }
     OnRegisterComponent() {
@@ -20,20 +20,20 @@ class CumulativePayShopContentPanel extends UiPanelBase_1.UiPanelBase {
         ]
     }
     OnStart() {
-        this.Ibp()
+        this.UUp()
     }
     SetCheckButtonVisible(e) {
-        this.Sbp = e, this.Ibp()
+        this.wUp = e, this.UUp()
     }
     RefreshCheckButtonVisibility(e) {
-        this.Mbp = e;
+        this.PUp = e;
         e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e);
         this.SetCheckButtonVisible(PayShopDefine_1.payShopNeedCheckBtnItemTypeSet.has(e))
     }
-    Ibp() {
+    UUp() {
         var e;
-        this.Sbp ? (e = this.GetItem(0)?.GetOwner())?.IsValid() && (this.bap ? this.GetItem(0)?.SetUIActive(!0) : (this.bap = new PayShopCheckBtnItem_1.PayShopCheckBtnItem, this.bap.CreateByActorAsync(e).then(() => {
-            this.bap.SetCallback(this.Ebp), this.GetItem(0)?.SetUIActive(this.Sbp)
+        this.wUp ? (e = this.GetItem(0)?.GetOwner())?.IsValid() && (this.bap ? this.GetItem(0)?.SetUIActive(!0) : (this.bap = new PayShopCheckBtnItem_1.PayShopCheckBtnItem, this.bap.CreateByActorAsync(e).then(() => {
+            this.bap.SetCallback(this.AUp), this.GetItem(0)?.SetUIActive(this.wUp)
         }))) : this.GetItem(0)?.SetUIActive(!1)
     }
 }

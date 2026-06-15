@@ -328,7 +328,7 @@ class BulletActionInitMove extends BulletActionBase_1.BulletActionBase {
                     if (h?.Valid && (0, RegisterComponent_1.isComponentInstance)(h, 3)) {
                         B.FromUeVector(c);
                         let t = 0;
-                        0 !== e && (t = h.Actor.CapsuleComponent.CapsuleHalfHeight * e), l && (m = h.Entity?.GetComponent(191)) && (t -= m.GetHeightAboveGround());
+                        0 !== e && (t = h.Actor.CapsuleComponent.CapsuleHalfHeight * e), l && (m = h.Entity?.GetComponent(192)) && (t -= m.GetHeightAboveGround());
                         var m = s.Target?.GetComponent(50),
                             M = BulletPool_1.BulletPool.CreateVector();
                         M.FromUeVector(m?.GravityUp ?? Vector_1.Vector.UpVectorProxy), M.MultiplyEqual(t), B.AdditionEqual(M), BulletPool_1.BulletPool.RecycleVector(M)
@@ -379,7 +379,7 @@ class BulletActionInitMove extends BulletActionBase_1.BulletActionBase {
                     v = FNameUtil_1.FNameUtil.GetDynamicFName(a.TrackTargetBlackboardKey),
                     v = BulletUtil_1.BulletUtil.GetTargetLocation(B, FNameUtil_1.FNameUtil.IsNothing(v) ? n.SkillBoneName : v, n);
                 if (v) {
-                    B?.Valid && (0, RegisterComponent_1.isComponentInstance)(B, 3) ? (c.FromUeVector(v), 0 !== t && (c.Z += B.Actor.CapsuleComponent.CapsuleHalfHeight * t), e && (m = B.Entity?.GetComponent(191)) && (c.Z -= m.GetHeightAboveGround())) : c.FromUeVector(v);
+                    B?.Valid && (0, RegisterComponent_1.isComponentInstance)(B, 3) ? (c.FromUeVector(v), 0 !== t && (c.Z += B.Actor.CapsuleComponent.CapsuleHalfHeight * t), e && (m = B.Entity?.GetComponent(192)) && (c.Z -= m.GetHeightAboveGround())) : c.FromUeVector(v);
                     var m = BulletPool_1.BulletPool.CreateVector(!0);
                     const C = BulletPool_1.BulletPool.CreateVector();
                     switch (a.DestOffsetForward) {

@@ -94,7 +94,7 @@ let CharacterGlideComponent = CharacterGlideComponent_1 = class CharacterGlideCo
             this.i7l = e, this.RefreshSoarBoost()
         }, this.KQc = () => {
             var t = 1015 === ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId,
-                e = this.Entity.GetComponent(188).PositionState;
+                e = this.Entity.GetComponent(189).PositionState;
             t && e === CharacterUnifiedStateTypes_1.ECharPositionState.Ground ? this.Xte?.HasTag(1340982160) || this.Xte?.AddTag(1340982160) : this.Xte?.RemoveTag(1340982160)
         }
     }
@@ -162,7 +162,7 @@ let CharacterGlideComponent = CharacterGlideComponent_1 = class CharacterGlideCo
         }
     }
     OnStart() {
-        return this.Hte = this.Entity.CheckGetComponent(3), this.o4o = this.Entity.CheckGetComponent(191), this.H5r = this.Entity.CheckGetComponent(88), this.Xte = this.Entity.CheckGetComponent(220), this.oRe = this.Entity.CheckGetComponent(190), this.Xdl = this.Entity.GetComponent(120), this.Hkl = SoarConfigParams.SoarConfigBase, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.hUe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.DVr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveGlide, this.J5r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveSoar, this.z5r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeSelectedExploreId, this.KQc), this.KQc(), this.j5r = this.Xte.ListenForTagAddOrRemove(-1819043374, this.eVr), this.e7l = this.Xte.ListenForTagAddOrRemove(1317391447, this.o7l), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.OnStateInherit), !0
+        return this.Hte = this.Entity.CheckGetComponent(3), this.o4o = this.Entity.CheckGetComponent(192), this.H5r = this.Entity.CheckGetComponent(88), this.Xte = this.Entity.CheckGetComponent(221), this.oRe = this.Entity.CheckGetComponent(191), this.Xdl = this.Entity.GetComponent(121), this.Hkl = SoarConfigParams.SoarConfigBase, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.hUe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.DVr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveGlide, this.J5r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveSoar, this.z5r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeSelectedExploreId, this.KQc), this.KQc(), this.j5r = this.Xte.ListenForTagAddOrRemove(-1819043374, this.eVr), this.e7l = this.Xte.ListenForTagAddOrRemove(1317391447, this.o7l), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.OnStateInherit), !0
     }
     OnEnd() {
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.hUe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.DVr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveGlide, this.J5r), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveSoar, this.z5r), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeSelectedExploreId, this.KQc), this.j5r.EndTask(), this.j5r = void 0, this.e7l.EndTask(), this.e7l = void 0, EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.OnStateInherit), !0
@@ -274,8 +274,8 @@ let CharacterGlideComponent = CharacterGlideComponent_1 = class CharacterGlideCo
     }
     $7c() {
         var t = this.Hte?.CreatureData.GetPbDataId(),
-            e = this.Entity.GetComponent(187);
-        this.Entity.GetComponent(188)?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar && 1 === this.CurrentSoarType ? (this.Xte?.AddTag(1850415886), e?.AddBuff(ROAM_EFFECT_BUFF_ID, {
+            e = this.Entity.GetComponent(188);
+        this.Entity.GetComponent(189)?.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Soar && 1 === this.CurrentSoarType ? (this.Xte?.AddTag(1850415886), e?.AddBuff(ROAM_EFFECT_BUFF_ID, {
             InstigatorId: e.CreatureDataId,
             Reason: "CharGlideComp.RefreshSoarMaterialEffect"
         }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 50, "添加遨游表现效果", ["PbDataId", t])) : (e?.RemoveBuff(ROAM_EFFECT_BUFF_ID, -1, "CharGlideComp.RefreshSoarMaterialEffect"), this.Xte?.RemoveTag(1850415886), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 50, "移除遨游表现效果", ["PbDataId", t]))

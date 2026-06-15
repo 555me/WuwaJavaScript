@@ -34,6 +34,8 @@ const Vector_1 = require("../../../../Core/Utils/Math/Vector"),
     PunishReportMarkItem_1 = require("./MarkItem/PunishReportMarkItem"),
     SceneGameplayMarkItem_1 = require("./MarkItem/SceneGameplayMarkItem"),
     ServerMarkItem_1 = require("./MarkItem/ServerMarkItem"),
+    SheriffAnomalyMarkItem_1 = require("./MarkItem/SheriffAnomalyMarkItem"),
+    SheriffQuestMarkItem_1 = require("./MarkItem/SheriffQuestMarkItem"),
     SoundBoxMarkItem_1 = require("./MarkItem/SoundBoxMarkItem"),
     TaskMarkItem_1 = require("./MarkItem/TaskMarkItem"),
     TeleportMarkItem_1 = require("./MarkItem/TeleportMarkItem"),
@@ -130,6 +132,12 @@ class MarkItemUtil {
                     break;
                 case 48:
                     e = new VillageInfrTreeMarkItem_1.VillageInfrTreeMarkItem(r, a, M, t, k);
+                    break;
+                case 49:
+                    e = new SheriffAnomalyMarkItem_1.SheriffAnomalyMarkItem(r, a, M, t, k);
+                    break;
+                case 50:
+                    e = new SheriffQuestMarkItem_1.SheriffQuestMarkItem(r, a, M, t, k);
                     break;
                 default:
                     e = new ConfigMarkItem_1.ConfigMarkItem(r, a, M, t, k)

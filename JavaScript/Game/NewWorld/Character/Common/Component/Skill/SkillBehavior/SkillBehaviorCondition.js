@@ -76,18 +76,18 @@ class SkillBehaviorCondition {
         return i.SkillComponent?.SkillTarget && (a = (r = i.Entity.GetComponent(1)).ActorLocation, i = i.SkillComponent.GetTargetTransform().GetLocation().op_Subtraction(a), t.IgnoreZ && (i.Z = 0), i.Normalize(MathCommon_1.MathCommon.SmallNumber), a = t.Sign ? MathUtils_1.MathUtils.SignedAngleOnPlaneDeg(r.ActorForwardProxy, i, Vector_1.Vector.UpVectorDouble) : MathUtils_1.MathUtils.GetAngleByVectorDot(r.ActorForwardProxy, i), e = (0, SkillBehaviorMisc_1.compare)(t.ComparisonLogic, a, t.Value, t.RangeL, t.RangeR)), t.Reverse ? !e : e
     }
     static dZo(t, i) {
-        i = i.Entity.GetComponent(220), i = t.AnyTag ? i.HasAnyTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck)) : i.HasAllTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck));
+        i = i.Entity.GetComponent(221), i = t.AnyTag ? i.HasAnyTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck)) : i.HasAllTag(GameplayTagUtils_1.GameplayTagUtils.ConvertFromUeContainer(t.TagToCheck));
         return t.Reverse ? !i : i
     }
     static CZo(t, i) {
-        var i = i.Entity.GetComponent(185),
+        var i = i.Entity.GetComponent(186),
             e = i.GetCurrentValue(t.AttributeId1),
             i = 0 < t.AttributeId2 ? i.GetCurrentValue(t.AttributeId2) : 0,
             e = (0, SkillBehaviorMisc_1.compare)(t.ComparisonLogic, e, t.Value + i * t.AttributeRate * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND, t.RangeL, t.RangeR);
         return t.Reverse ? !e : e
     }
     static $Bd(t, i) {
-        i = i.Entity.GetComponent(191).GetHeightAboveGround(), i = (0, SkillBehaviorMisc_1.compare)(t.ComparisonLogic, i, t.Value, t.RangeL, t.RangeR);
+        i = i.Entity.GetComponent(192).GetHeightAboveGround(), i = (0, SkillBehaviorMisc_1.compare)(t.ComparisonLogic, i, t.Value, t.RangeL, t.RangeR);
         return t.Reverse ? !i : i
     }
     static gZo(t, i) {

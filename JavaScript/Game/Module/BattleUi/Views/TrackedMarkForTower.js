@@ -58,7 +58,7 @@ class TrackedMarkForTower extends TrackedMark_1.TrackedMark {
         var i, e = Global_1.Global.CharacterController,
             s = this.TempTrackPosition.ToUeVector(),
             r = UE.GameplayStatics.D_ProjectWorldToScreen(e, s, this.ScreenPositionRef),
-            s = (r || ((s = (i = ModelManager_1.ModelManager.CameraModel.CameraTransform).InverseTransformPositionNoScale(s)).X = -s.X, i = i.TransformPositionNoScale(s), UE.GameplayStatics.D_ProjectWorldToScreen(e, i, this.ScreenPositionRef)), (0, puerts_1.$unref)(this.ScreenPositionRef));
+            s = (r || ((s = (i = ModelManager_1.ModelManager.CameraModel.MainModel.CameraTransform).InverseTransformPositionNoScale(s)).X = -s.X, i = i.TransformPositionNoScale(s), UE.GameplayStatics.D_ProjectWorldToScreen(e, i, this.ScreenPositionRef)), (0, puerts_1.$unref)(this.ScreenPositionRef));
         this.ScreenPosition.Set(s.X, s.Y), this.LastScreenPosition.Equals(this.ScreenPosition, 1) && !this.NiagaraNeedActivateNextTick || (this.LastScreenPosition.DeepCopy(this.ScreenPosition), e = ModelManager_1.ModelManager.BattleUiModel, this.ScreenPosition.MultiplyEqual(e.ScreenPositionScale).AdditionEqual(e.ScreenPositionOffset).MultiplyEqual(this.PointTransport), this.InRange = this.ClampToEllipse(this.ScreenPosition, r), i = this.ScreenPosition.AdditionEqual(center), this.RootItem.SetAnchorOffset(i.ToUeVector2D()), this.InRange || this.IsInTrackRange || this.IsForceHideDirection ? this.DirectionComp.SetUIActive(!1) : (this.TempRotator.Reset(), this.TempRotator.Yaw = Math.atan2(this.ScreenPosition.Y, this.ScreenPosition.X) * RAD_2_DEG - 90, this.DirectionComp.SetUIRelativeRotation(this.TempRotator.ToUeRotator()), this.DirectionComp.SetUIActive(!0)))
     }
     tsa() {
@@ -68,7 +68,7 @@ class TrackedMarkForTower extends TrackedMark_1.TrackedMark {
             if (!t) return;
             t = t.Entity;
             if (!t) return;
-            if (this.$te = t.GetComponent(185), !this.$te) return
+            if (this.$te = t.GetComponent(186), !this.$te) return
         }
         var i, e, t = this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life);
         t >= this.zna || (i = t / this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.l5n), this.GetSprite(0).SetFillAmount(i), this.bnt(5), e = this.GetSprite(3).GetFillAmount(), this.Zna(), this.isa(e, i), this.zna = t)

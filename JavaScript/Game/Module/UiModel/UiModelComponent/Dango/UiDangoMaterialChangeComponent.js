@@ -48,5 +48,5 @@ let UiDangoMaterialChangeComponent = class UiDangoMaterialChangeComponent extend
         e ? t.SetMaterialReplaceV2(this.MDc, 0, 3, 17) : t.RemoveExternalMaterialReplaceV2(0, 3, 17)
     }
 };
-UiDangoMaterialChangeComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(33)], UiDangoMaterialChangeComponent), exports.UiDangoMaterialChangeComponent = UiDangoMaterialChangeComponent;
+UiDangoMaterialChangeComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(34)], UiDangoMaterialChangeComponent), exports.UiDangoMaterialChangeComponent = UiDangoMaterialChangeComponent;
 //# sourceMappingURL=UiDangoMaterialChangeComponent.js.map

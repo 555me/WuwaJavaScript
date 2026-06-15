@@ -45,13 +45,13 @@ class RhythmGameController extends UiControllerBase_1.UiControllerBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye)
     }
     static OnLeaveLevel() {
-        return this.Kfp && (0 !== this.fVC && (AudioSystem_1.AudioSystem.ExecuteAction(this.fVC, 0, {
+        return this.Ipp && (0 !== this.fVC && (AudioSystem_1.AudioSystem.ExecuteAction(this.fVC, 0, {
             TransitionDuration: 0
         }), this.fVC = 0), 0 !== this.BHC && (AudioSystem_1.AudioSystem.ExecuteAction(this.BHC, 0, {
             TransitionDuration: 0
         }), this.BHC = 0), 0 !== this.kHC && (AudioSystem_1.AudioSystem.ExecuteAction(this.kHC, 0, {
             TransitionDuration: 0
-        }), this.kHC = 0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OpenView, this.FQe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView, this.FQe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CloseView, this.$Ge) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), this.Kfp = !1), super.OnLeaveLevel()
+        }), this.kHC = 0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OpenView, this.FQe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView, this.FQe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CloseView, this.$Ge) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), this.Ipp = !1), super.OnLeaveLevel()
     }
     static async t7g() {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "StartRhythmGame");
@@ -81,7 +81,7 @@ class RhythmGameController extends UiControllerBase_1.UiControllerBase {
     static r7g(t) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "----[StartRhythmGameInternal]----"), Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "----InitTimerSystem----"), this.EVu(), Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "----InitializeRhythmGameShipController----"), this.s7g && RhythmGameShipController_1.RhythmGameShipController.Initialize(this.s7g), Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "----FindSplineEntity----"), this.Hnr = ActorSystem_1.ActorSystem.Get(TsGameSplineActor_1.default.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble), this.zie = GameSplineUtils_1.GameSplineUtils.InitGameSplineBySplineEntity(SPLINE_ENTITY_ID, this.Hnr), ModelManager_1.ModelManager.RhythmGameModel.CurSplineComponent = this.zie, ModelManager_1.ModelManager.RhythmGameModel.SplineLocation.FromUeVector(this.Hnr.D_K2_GetActorLocation()), Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "----FindRhythmGameManagerActor----"), this.h7g = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroRhythmGameManager.StaticClass()), ModelManager_1.ModelManager.RhythmGameModel.RhythmGameConfig.Config.GlobalTimeOffset += ModelManager_1.ModelManager.RhythmShipModel.LocalCalibrationValue / 1e3, Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "----StartRhythmGame----");
         var e = RhythmGameUtil_1.RhythmGameUtil.GetRhythmGameSkillEffectParam(t),
-            e = (this.h7g?.InitializeGame(ModelManager_1.ModelManager.RhythmGameModel.RhythmGameConfig.Config, (0, puerts_1.$ref)(e), this.s7g, this.zie), ModelManager_1.ModelManager.RhythmGameModel.ForceTargetActor = this.s7g, ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.EnterSpecialGameplayCamera(2), this.l7g = !0, this.h7g?.SetShipMovementSpeed(ModelManager_1.ModelManager.RhythmGameModel.GetCurrentSpeedLevelConfig().Speed), Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "----LoadMusicGameConfig----"), ModelManager_1.ModelManager.RhythmShipModel.RhythmShipSubLevelId),
+            e = (this.h7g?.InitializeGame(ModelManager_1.ModelManager.RhythmGameModel.RhythmGameConfig.Config, (0, puerts_1.$ref)(e), this.s7g, this.zie), ModelManager_1.ModelManager.RhythmGameModel.ForceTargetActor = this.s7g, ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.EnterSpecialGameplayCamera(2), this.l7g = !0, this.h7g?.SetShipMovementSpeed(ModelManager_1.ModelManager.RhythmGameModel.GetCurrentSpeedLevelConfig().Speed), Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "----LoadMusicGameConfig----"), ModelManager_1.ModelManager.RhythmShipModel.RhythmShipSubLevelId),
             e = RhythmSubLevelById_1.configRhythmSubLevelById.GetConfig(e),
             i = MusicGameDataById_1.configMusicGameDataById.GetConfig(e?.JsonId ?? 10),
             e = (this.pVC = e?.Guide ?? [], ModelManager_1.ModelManager.RhythmGameModel.RhythmGameConfig.StartCameraConfig),
@@ -114,7 +114,7 @@ class RhythmGameController extends UiControllerBase_1.UiControllerBase {
                     Handle: this.fVC
                 }))
             },
-            CallbackMask: 1048704
+            CallbackMask: 128
         }))
     }
     static TVC() {
@@ -125,7 +125,7 @@ class RhythmGameController extends UiControllerBase_1.UiControllerBase {
         }, 1e3 * this.z1f)
     }
     static JV() {
-        this.Hnr && this.Hnr.IsValid() && (ActorSystem_1.ActorSystem.Put("RhythmGameController.ClearCacheSpline", this.Hnr), this.Hnr = void 0), this.s7g && this.s7g.IsValid() && (ActorSystem_1.ActorSystem.Put("RhythmGameController.ClearCacheShip", this.s7g), this.s7g = void 0), this.zie && this.zie.IsValid() && (this.zie = void 0), this.h7g && this.h7g.IsValid() && (this.h7g.Cleanup(), this.h7g = void 0), this.l7g && (ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ExitSpecialGameplayCamera(), this.l7g = !1), -1 !== this.h4g && (EffectSystem_1.EffectSystem.StopEffectById(this.h4g, "[RhythmGameController] Stop Start Effect", !1), this.h4g = -1), this._7g !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this._7g), this._7g = TickSystem_1.TickSystem.InvalidId), RhythmGameShipController_1.RhythmGameShipController.Release(), this.RVC = !1, ModelManager_1.ModelManager.RhythmGameModel.CurSpeedLevelConfigIndex = 0, this.IVu(), this.bVC(), this.X2n = !1, this.pVC = [], this.AVC = 0, this.QQC = !1, this.XQC = 0
+        this.Hnr && this.Hnr.IsValid() && (ActorSystem_1.ActorSystem.Put("RhythmGameController.ClearCacheSpline", this.Hnr), this.Hnr = void 0), this.s7g && this.s7g.IsValid() && (ActorSystem_1.ActorSystem.Put("RhythmGameController.ClearCacheShip", this.s7g), this.s7g = void 0), this.zie && this.zie.IsValid() && (this.zie = void 0), this.h7g && this.h7g.IsValid() && (this.h7g.Cleanup(), this.h7g = void 0), this.l7g && (ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ExitSpecialGameplayCamera(), this.l7g = !1), -1 !== this.h4g && (EffectSystem_1.EffectSystem.StopEffectById(this.h4g, "[RhythmGameController] Stop Start Effect", !1), this.h4g = -1), this._7g !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this._7g), this._7g = TickSystem_1.TickSystem.InvalidId), RhythmGameShipController_1.RhythmGameShipController.Release(), this.RVC = !1, ModelManager_1.ModelManager.RhythmGameModel.CurSpeedLevelConfigIndex = 0, this.IVu(), this.bVC(), this.X2n = !1, this.pVC = [], this.AVC = 0, this.QQC = !1, this.XQC = 0
     }
     static GetOffsetFromMusic() {
         var t, e, i;
@@ -225,7 +225,7 @@ class RhythmGameController extends UiControllerBase_1.UiControllerBase {
     static PlayRoleFeverAudio(t) {
         this.bVC();
         const e = AudioSystem_1.AudioSystem.PostEvent(t, void 0, {
-            CallbackMask: 1048577,
+            CallbackMask: 1,
             CallbackHandler: t => {
                 0 === t && this.PVC === e && this.bVC()
             }
@@ -245,8 +245,8 @@ class RhythmGameController extends UiControllerBase_1.UiControllerBase {
         return this.X2n
     }
 }
-exports.RhythmGameController = RhythmGameController, (_a = RhythmGameController).s7g = void 0, RhythmGameController.Hnr = void 0, RhythmGameController.zie = void 0, RhythmGameController.h7g = void 0, RhythmGameController.l7g = !1, RhythmGameController._7g = TickSystem_1.TickSystem.InvalidId, RhythmGameController.YpC = void 0, RhythmGameController.CVC = void 0, RhythmGameController.h4g = -1, RhythmGameController.z1f = 0, RhythmGameController.X2n = !1, RhythmGameController.MVC = !1, RhythmGameController.RVC = !1, RhythmGameController.pVC = [], RhythmGameController.Kfp = !1, RhythmGameController.PlayerCanInput = !1, RhythmGameController.IjC = !1, RhythmGameController.fVC = 0, RhythmGameController.AVC = 0, RhythmGameController.BHC = 0, RhythmGameController.kHC = 0, RhythmGameController.XQC = 0, RhythmGameController.QQC = !1, RhythmGameController.YQC = .3, RhythmGameController.nye = () => {
-    _a.TZC = 0, 53 !== ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.InstSubType ? (_a.Kfp = !1, _a.JV()) : (_a.Kfp = !0, _a.JV(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView, _a.FQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, _a.$Ge), ControllerHolder_1.ControllerHolder.GameModeController.AddWorldDoneBlocker(async () => _a.t7g()))
+exports.RhythmGameController = RhythmGameController, (_a = RhythmGameController).s7g = void 0, RhythmGameController.Hnr = void 0, RhythmGameController.zie = void 0, RhythmGameController.h7g = void 0, RhythmGameController.l7g = !1, RhythmGameController._7g = TickSystem_1.TickSystem.InvalidId, RhythmGameController.YpC = void 0, RhythmGameController.CVC = void 0, RhythmGameController.h4g = -1, RhythmGameController.z1f = 0, RhythmGameController.X2n = !1, RhythmGameController.MVC = !1, RhythmGameController.RVC = !1, RhythmGameController.pVC = [], RhythmGameController.Ipp = !1, RhythmGameController.PlayerCanInput = !1, RhythmGameController.IjC = !1, RhythmGameController.fVC = 0, RhythmGameController.AVC = 0, RhythmGameController.BHC = 0, RhythmGameController.kHC = 0, RhythmGameController.XQC = 0, RhythmGameController.QQC = !1, RhythmGameController.YQC = .3, RhythmGameController.nye = () => {
+    _a.TZC = 0, 53 !== ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.InstSubType ? (_a.Ipp = !1, _a.JV()) : (_a.Ipp = !0, _a.JV(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView, _a.FQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, _a.$Ge), ControllerHolder_1.ControllerHolder.GameModeController.AddWorldDoneBlocker(async () => _a.t7g()))
 }, RhythmGameController.yVC = t => {
     switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "OnGameEvent", ["event", t]), t) {
         case 3:

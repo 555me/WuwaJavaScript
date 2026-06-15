@@ -29,7 +29,7 @@ class LevelEventStopSceneItemMove extends LevelGeneralBase_1.LevelEventBase {
                 var n = Protocol_1.Aki.Protocol.Sta.create(),
                     i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(v);
                 if (i?.Valid) {
-                    var l = i.Entity.GetComponent(141);
+                    var l = i.Entity.GetComponent(142);
                     if (l?.Valid) {
                         let e = void 0;
                         r && (e = l.GetNextTarget());
@@ -48,7 +48,7 @@ class LevelEventStopSceneItemMove extends LevelGeneralBase_1.LevelEventBase {
                 e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16562)
             });
             for (const M of o) {
-                var _ = M.Entity.GetComponent(141),
+                var _ = M.Entity.GetComponent(142),
                     a = (_.StopMove(), Vector_1.Vector.Create(M.Entity.GetComponent(1)?.ActorLocationProxy));
                 M.Velocity && (a = Vector_1.Vector.Distance(a, M.Location) / M.Velocity.Size(), _.AddMoveTarget(new SceneItemMoveComponent_1.MoveTarget(M.Location, a)))
             }

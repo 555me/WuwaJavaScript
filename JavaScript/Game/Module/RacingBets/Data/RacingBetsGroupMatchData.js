@@ -8,7 +8,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     RacingBetsLegMatchData_1 = require("./RacingBetsLegMatchData");
 class RacingBetsGroupMatchData {
     constructor() {
-        this.Id = 0, this.HIc = void 0, this.$Ic = [], this.kxh = 1, this.ADC = [], this.Dxc = [], this.$Pp = [], this.aqp = [], this.hqp = []
+        this.Id = 0, this.HIc = void 0, this.$Ic = [], this.kxh = 1, this.ADC = [], this.Dxc = [], this.Zxp = [], this.z3p = [], this.J3p = []
     }
     Init(t) {
         this.Id = t.ZZ_, this.HIc = ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetsGroupMatch(this.Id), this.kxh = this.HIc.Type, this.QIc(t.tJ_), this.Dxc = t.iJ_, this.pap(t.dTC)
@@ -21,7 +21,7 @@ class RacingBetsGroupMatchData {
         for (const e of t) 1 !== (ConfigManager_1.ConfigManager.DangoConfig?.GetDangoById(e))?.Type && this.ADC.push(e);
         if (0 < this.Dxc.length) {
             const s = new Set(this.Dxc);
-            this.$Pp = this.ADC.filter(t => !s.has(t))
+            this.Zxp = this.ADC.filter(t => !s.has(t))
         }
     }
     QIc(t) {
@@ -41,7 +41,7 @@ class RacingBetsGroupMatchData {
         return this.Dxc
     }
     GetLossDangoList() {
-        return this.$Pp
+        return this.Zxp
     }
     get MatchType() {
         return this.kxh
@@ -71,11 +71,11 @@ class RacingBetsGroupMatchData {
         if (0 < this.HIc.DangoList.length) return this.HIc.DangoList;
         if (0 !== this.HIc.DangoSourceMatchScheduleId) return this.GetMatchDangoListByLastScheduleAdvanced();
         var t = [];
-        for (const r of this.aqp) {
+        for (const r of this.z3p) {
             var e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsGroupMatchData(r);
             t.push(...e.GetPromoteDangoList())
         }
-        for (const i of this.hqp) {
+        for (const i of this.J3p) {
             var s = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsGroupMatchData(i);
             t.push(...s.GetLossDangoList())
         }
@@ -98,10 +98,10 @@ class RacingBetsGroupMatchData {
         return [t, e]
     }
     PushSourceAdvancedGroupMatchId(t) {
-        this.aqp.push(t)
+        this.z3p.push(t)
     }
     PushSourceLossGroupMatchId(t) {
-        this.hqp.push(t)
+        this.J3p.push(t)
     }
 }
 exports.RacingBetsGroupMatchData = RacingBetsGroupMatchData;

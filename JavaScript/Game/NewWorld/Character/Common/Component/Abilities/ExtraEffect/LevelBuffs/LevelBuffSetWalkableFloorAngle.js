@@ -9,12 +9,12 @@ class LevelBuffSetWalkableFloorAngle extends LevelBuffBase_1.LevelBuffBase {
         super(...arguments), this.s$o = 0
     }
     OnCreated() {
-        var e = this.Entity.CheckGetComponent(191).CharacterMovement,
+        var e = this.Entity.CheckGetComponent(192).CharacterMovement,
             l = (this.s$o = e.WalkableFloorAngle, Number(this.Params[0]));
         l ? e.SetWalkableFloorAngle(l) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 28, "LevelBuffSetWalkableFloorAngle玩法效果缺少参数", ["Buff", this.BuffId])
     }
     OnRemoved(e) {
-        this.Entity.CheckGetComponent(191).CharacterMovement.SetWalkableFloorAngle(this.s$o)
+        this.Entity.CheckGetComponent(192).CharacterMovement.SetWalkableFloorAngle(this.s$o)
     }
 }
 exports.LevelBuffSetWalkableFloorAngle = LevelBuffSetWalkableFloorAngle;

@@ -35,10 +35,10 @@ let SceneItemResetPositionComponent = SceneItemResetPositionComponent_1 = class 
             this.wS?.includes(s) && (EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.RemoveEntity, this.OnRemoveEntity) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, e, EventDefine_1.EEventName.RemoveEntity, this.OnRemoveEntity), this.vMn.includes(s)) && (e = this.vMn.indexOf(s), this.vMn.splice(e, 1))
         }, this.rtn = (t, e) => {
             var i;
-            this.MMn || (e = this.ftn(e))?.Valid && (!(i = e.Entity.GetComponent(217)) || i.IsReadyForOverlap && i.Active) && this.wS && (i = e.Entity.GetComponent(0)?.GetPbDataId() ?? 0, this.wS.includes(i)) && !this.vMn.includes(i) && LevelGamePlayController_1.LevelGamePlayController.OnManipulatableItemExitAreaInternal(e, void 0, this.Entity.GetComponent(0).GetCreatureDataId())
+            this.MMn || (e = this.ftn(e))?.Valid && (!(i = e.Entity.GetComponent(218)) || i.IsReadyForOverlap && i.Active) && this.wS && (i = e.Entity.GetComponent(0)?.GetPbDataId() ?? 0, this.wS.includes(i)) && !this.vMn.includes(i) && LevelGamePlayController_1.LevelGamePlayController.OnManipulatableItemExitAreaInternal(e, void 0, this.Entity.GetComponent(0).GetCreatureDataId())
         }, this.itn = (t, e, i, s) => {
             var o;
-            this.MMn || (e = this.ftn(e))?.Valid && (!(o = e.Entity.GetComponent(217)) || o.IsReadyForOverlap && o.Active) && this.wS && (o = e.Entity.GetComponent(0)?.GetPbDataId() ?? 0, this.wS.includes(o)) && !this.vMn.includes(o) && LevelGamePlayController_1.LevelGamePlayController.OnManipulatableItemExitAreaInternal(e, void 0, this.Entity.GetComponent(0).GetCreatureDataId())
+            this.MMn || (e = this.ftn(e))?.Valid && (!(o = e.Entity.GetComponent(218)) || o.IsReadyForOverlap && o.Active) && this.wS && (o = e.Entity.GetComponent(0)?.GetPbDataId() ?? 0, this.wS.includes(o)) && !this.vMn.includes(o) && LevelGamePlayController_1.LevelGamePlayController.OnManipulatableItemExitAreaInternal(e, void 0, this.Entity.GetComponent(0).GetCreatureDataId())
         }
     }
     OnInitData(t) {
@@ -102,5 +102,5 @@ let SceneItemResetPositionComponent = SceneItemResetPositionComponent_1 = class 
         if (UE.KuroStaticLibrary.IsImplementInterface(t.GetClass(), UE.BPI_CreatureInterface_C.StaticClass())) return ActorUtils_1.ActorUtils.GetEntityByActor(t)
     }
 };
-SceneItemResetPositionComponent = SceneItemResetPositionComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(178)], SceneItemResetPositionComponent), exports.SceneItemResetPositionComponent = SceneItemResetPositionComponent;
+SceneItemResetPositionComponent = SceneItemResetPositionComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(179)], SceneItemResetPositionComponent), exports.SceneItemResetPositionComponent = SceneItemResetPositionComponent;
 //# sourceMappingURL=SceneItemResetPositionComponent.js.map

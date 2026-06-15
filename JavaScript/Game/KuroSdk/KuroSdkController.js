@@ -58,7 +58,7 @@ const cpp_1 = require("cpp"),
     GACHATYPE = 1,
     PAYDELAY = 1e4,
     TIMERDELAY = 1e3,
-    CHECKNOTCEREDDOTGAP = 6e5;
+    CHECKNOTCEREDDOTGAP = 12e4;
 class KuroSdkController extends ControllerBase_1.ControllerBase {
     static OnInit() {
         return KuroSdkController.CanUseSdk() && (KuroSdkController._Se(), KuroSdkController.uSe(), KuroSdkController.cSe?.Init(), ControllerHolder_1.ControllerHolder.KuroSdkController.KuroSdkKickBindFunction(), ControllerHolder_1.ControllerHolder.KuroSdkController.KuroSdkLogoutBindFunction(ControllerHolder_1.ControllerHolder.LoginController.OnLogoutAccount), ControllerHolder_1.ControllerHolder.KuroSdkController.KuroSdkLoginBindFunction(e => {
@@ -104,7 +104,7 @@ class KuroSdkController extends ControllerBase_1.ControllerBase {
     }
     static w3l() {
         var e = this.D3l();
-        !this.B3l && e && (this.B3l = TimerSystem_1.GameplayTimerSystem.Forever(this.q3l, CHECKNOTCEREDDOTGAP, 1, void 0, void 0, !1), this.q3l(0))
+        !this.B3l && e && (this.B3l = TimerSystem_1.GameplayTimerSystem.Forever(this.q3l, CHECKNOTCEREDDOTGAP), this.q3l(0))
     }
     static ZZh() {
         this.B3l && (TimerSystem_1.GameplayTimerSystem.Remove(this.B3l), this.B3l = void 0)
@@ -545,7 +545,7 @@ class KuroSdkController extends ControllerBase_1.ControllerBase {
     static async GetUserGeneratedContentRestricted(e) {
         return PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetCommunicationRestrictedAsync(e) : KuroSdkController.cSe ? KuroSdkController.cSe?.CheckPrivilege(3) ? 0 : 1 : Promise.resolve(0)
     }
-    static wr0() {
+    static CA0() {
         var e;
         Info_1.Info.IsXboxPlatform() && (e = KuroSdkController.CheckPrivilege(4), this.RequestChangeServerXboxPlayOnlyState(!e))
     }
@@ -554,6 +554,9 @@ class KuroSdkController extends ControllerBase_1.ControllerBase {
     }
     static GetExternalToken() {
         return KuroSdkController.cSe?.GetExternalToken() ?? ""
+    }
+    static async GetExternalCollectionId() {
+        return PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? "" : Promise.resolve(KuroSdkController.cSe?.GetExternalCollectionId() ?? "")
     }
 }
 exports.KuroSdkController = KuroSdkController, (_a = KuroSdkController).cSe = void 0, KuroSdkController.fSe = !1, KuroSdkController.SSe = !1, KuroSdkController.IsKick = !1, KuroSdkController.CXn = void 0, KuroSdkController.a3d = void 0, KuroSdkController.ySe = void 0, KuroSdkController.Mhh = void 0, KuroSdkController.sSe = !1, KuroSdkController.sKe = void 0, KuroSdkController.B3l = void 0, KuroSdkController.b3a = e => {
@@ -608,7 +611,7 @@ exports.KuroSdkController = KuroSdkController, (_a = KuroSdkController).cSe = vo
 }, KuroSdkController.FWe = () => {
     _a.q3l(0)
 }, KuroSdkController.xkt = () => {
-    _a.RequestServerPlayOnlyState(), _a.RequestUpdatePlatformBlockAccount(), _a.RequestWebSign(), _a.wr0(), _a.TryInitIntroductionParam()
+    _a.RequestServerPlayOnlyState(), _a.RequestUpdatePlatformBlockAccount(), _a.RequestWebSign(), _a.CA0(), _a.TryInitIntroductionParam()
 }, KuroSdkController.lqt = () => {
     _a.cSe && _a.cSe.SetGamePadMode(Info_1.Info.IsInGamepad())
 }, KuroSdkController.b3l = () => {

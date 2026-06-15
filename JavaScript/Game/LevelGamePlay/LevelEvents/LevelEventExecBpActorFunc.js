@@ -10,18 +10,18 @@ const UE = require("ue"),
     LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventExecBpActorFunc extends LevelGeneralBase_1.LevelEventBase {
     ExecuteNew(e, t) {
-        e ? "CarPaintChange" === e.ExecFuncType.Type ? (this.swp(e.ExecFuncType, t), this.FinishExecute(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 105, "[LevelEventExecBpActorFunc] 未支持的蓝图函数类型", ["Type", e.ExecFuncType.Type]) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 105, "[LevelEventExecBpActorFunc] 参数不合法")
+        e ? "CarPaintChange" === e.ExecFuncType.Type ? (this.mDp(e.ExecFuncType, t), this.FinishExecute(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 105, "[LevelEventExecBpActorFunc] 未支持的蓝图函数类型", ["Type", e.ExecFuncType.Type]) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 105, "[LevelEventExecBpActorFunc] 参数不合法")
     }
-    swp(e, t) {
-        t = this.Nvp(e.BpActor.PathName, t);
+    mDp(e, t) {
+        t = this.PSp(e.BpActor.PathName, t);
         t instanceof UE.BP_CarPaintChange_C ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 105, "[LevelEventExecBpActorFunc] HandleCarPaintChange"), t.SetColorFunction()) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 105, "[LevelEventExecBpActorFunc] BpActor不是BP_CarPaintChange_C", ["RefPath", e.BpActor.PathName])
     }
-    Nvp(e, t) {
+    PSp(e, t) {
         if (t)
             if (t.EntityId) {
                 var n = EntitySystem_1.EntitySystem.Get(t.EntityId);
                 if (n?.Valid) {
-                    n = n.GetComponent(176);
+                    n = n.GetComponent(177);
                     if (n) {
                         var o = e.split(".");
                         if (o.length < RefCompControllerBase_1.PATH_LENGTH) Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 105, "[LevelEventExecBpActorFunc] actor路径错误", ["RefPath", e]);

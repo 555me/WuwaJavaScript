@@ -143,14 +143,14 @@ class WorldController extends ControllerBase_1.ControllerBase {
     static Fpr(e) {
         var t = e.Entity,
             r = e.GetEntityType();
-        (r !== Protocol_1.Aki.Protocol.kks.Proto_Monster && r !== Protocol_1.Aki.Protocol.kks.HI_ || t.GetComponent(238)) && (e = e.GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() || r === Protocol_1.Aki.Protocol.kks.Proto_Npc, r = (r = t.GetComponent(171)) ? r.HasMoveAuthority() : e, t.GetComponent(1).SetAutonomous(e, r))
+        (r !== Protocol_1.Aki.Protocol.kks.Proto_Monster && r !== Protocol_1.Aki.Protocol.kks.HI_ || t.GetComponent(239)) && (e = e.GetPlayerId() === ModelManager_1.ModelManager.CreatureModel.GetPlayerId() || r === Protocol_1.Aki.Protocol.kks.Proto_Npc, r = (r = t.GetComponent(172)) ? r.HasMoveAuthority() : e, t.GetComponent(1).SetAutonomous(e, r))
     }
     static SetActorGravityDirection(e, t) {
-        t && (e = e.GetInitGravityDirection()) && (t = (t = ActorUtils_1.ActorUtils.GetEntityByActor(t)?.Entity)?.GetComponent(50) ?? t?.GetComponent(252)) && t.SetGravityDirect(e)
+        t && (e = e.GetInitGravityDirection()) && (t = (t = ActorUtils_1.ActorUtils.GetEntityByActor(t)?.Entity)?.GetComponent(50) ?? t?.GetComponent(253)) && t.SetGravityDirect(e)
     }
     static SetActorLocationAndRotation(e, t) {
         var r;
-        t && (r = e.GetLocation(), e = e.GetRotation(), t.D_K2_SetActorLocationAndRotation(r, e, !1, void 0, !0), r = UE.KismetMathLibrary.Conv_VectorDoubleToVector(r), ActorUtils_1.ActorUtils.GetEntityByActor(t)?.Entity?.GetComponent(191)?.CharacterMovement) && ActorUtils_1.ActorUtils.GetEntityByActor(t).Entity.GetComponent(191).CharacterMovement.AddReplayData((0, puerts_1.$ref)(r), (0, puerts_1.$ref)(e), (0, puerts_1.$ref)(Vector_1.Vector.ZeroVector), (0, puerts_1.$ref)(Vector_1.Vector.ZeroVector), 0, 0)
+        t && (r = e.GetLocation(), e = e.GetRotation(), t.D_K2_SetActorLocationAndRotation(r, e, !1, void 0, !0), r = UE.KismetMathLibrary.Conv_VectorDoubleToVector(r), ActorUtils_1.ActorUtils.GetEntityByActor(t)?.Entity?.GetComponent(192)?.CharacterMovement) && ActorUtils_1.ActorUtils.GetEntityByActor(t).Entity.GetComponent(192).CharacterMovement.AddReplayData((0, puerts_1.$ref)(r), (0, puerts_1.$ref)(e), (0, puerts_1.$ref)(Vector_1.Vector.ZeroVector), (0, puerts_1.$ref)(Vector_1.Vector.ZeroVector), 0, 0)
     }
     static Vpr(e, t) {
         if (t) {
@@ -329,7 +329,7 @@ class WorldController extends ControllerBase_1.ControllerBase {
         return !this.C8l && !this.g8l
     }
     static Fbl(e) {
-        return this.p8l++, !(this.p8l < this.CheckRateMax || (this.p8l = 0, Math.abs(e.X - this.Gbl.X) < this.OriginNeedChangeMax && Math.abs(e.Y - this.Gbl.Y) < this.OriginNeedChangeMax && Math.abs(e.Z - this.Gbl.Z) < this.OriginNeedChangeMax) || this.mTl === Time_1.Time.Frame || ModelManager_1.ModelManager.PlotModel?.IsInPlot || !UiManager_1.UiManager.IsViewOpen("BattleView") || FormationDataController_1.FormationDataController.GlobalIsInFight || (e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), !(e = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(220))) || e.HasTag(-1371021686) || e.HasTag(1491611589) || e.HasTag(504239013))
+        return this.p8l++, !(this.p8l < this.CheckRateMax || (this.p8l = 0, Math.abs(e.X - this.Gbl.X) < this.OriginNeedChangeMax && Math.abs(e.Y - this.Gbl.Y) < this.OriginNeedChangeMax && Math.abs(e.Z - this.Gbl.Z) < this.OriginNeedChangeMax) || this.mTl === Time_1.Time.Frame || ModelManager_1.ModelManager.PlotModel?.IsInPlot || !UiManager_1.UiManager.IsViewOpen("BattleView") || FormationDataController_1.FormationDataController.GlobalIsInFight || (e = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), !(e = EntitySystem_1.EntitySystem.Get(e)?.GetComponent(221))) || e.HasTag(-1371021686) || e.HasTag(1491611589) || e.HasTag(504239013))
     }
     static SetEnableZAxisOffset(e, t) {
         var r;

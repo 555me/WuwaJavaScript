@@ -24,8 +24,8 @@ class PayShopSkinView extends UiTabViewBase_1.UiTabViewBase {
                 t = PayShopDefine_1.skinTabView[i],
                 e = this.TabGroup.GetTabItemByIndex(e),
                 t = (this.TabViewComponent.ToggleCallBack(i, t, e, this._3i), new LogReportDefine_1.OnClickPayShopTabLogEvent);
-            t.i_shop_id = this._3i, t.i_tab_id = i, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t), this.NNp()
-        }, this.NNp = () => {
+            t.i_shop_id = this._3i, t.i_tab_id = i, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t), this.y9p()
+        }, this.y9p = () => {
             var e = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabDataByPayShopIdAndTabId(this._3i, this.CurrentSelectTabId)?.MoneyList ?? [],
                 e = 0 < e.length ? e : ModelManager_1.ModelManager.PayShopModel.GetPayShopInfoMoney(this._3i);
             0 < e.length && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TryRefreshRootShopMoney, e)

@@ -69,12 +69,6 @@ class InputDistributeController extends ControllerBase_1.ControllerBase {
     static UnBindAxisIgnoreLimit(e, t) {
         ModelManager_1.ModelManager.InputDistributeModel?.UnBindAxisIgnoreLimit(e, t)
     }
-    static HasAxisBind(e) {
-        return ModelManager_1.ModelManager.InputDistributeModel?.HasAxisBind(e) ?? !1
-    }
-    static HasActionBind(e) {
-        return ModelManager_1.ModelManager.InputDistributeModel?.HasActionBind(e) ?? !1
-    }
     static BindTouch(e, t) {
         ModelManager_1.ModelManager.InputDistributeModel?.BindTouch(e, t)
     }

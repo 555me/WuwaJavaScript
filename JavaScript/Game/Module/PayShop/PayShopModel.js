@@ -17,17 +17,22 @@ const Log_1 = require("../../../Core/Common/Log"),
     PayShopInfoData_1 = require("./PayShopData/PayShopInfoData"),
     PayShopRecommendData_1 = require("./PayShopData/PayShopRecommendData"),
     PayShopTabData_1 = require("./PayShopData/PayShopTabData"),
-    PayShopDefine_1 = require("./PayShopDefine"),
-    DEFAULTTAB = 1;
+    PayShopDefine_1 = require("./PayShopDefine");
 class PayShopModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.m2d = new Map, this.DFi = new Map, this.uFi = new Map, this.f2d = new Array, this.g2d = new Map, this.UFi = "", this.AFi = 0, this.PFi = !1, this.xFi = new Array, this.BusinessCompliance = !1, this.L4a = (e, t) => e.GetGoodsData().GetSortValue() !== t.GetGoodsData().GetSortValue() ? e.GetGoodsData().GetSortValue() - t.GetGoodsData().GetSortValue() : e.GetGoodsId() - t.GetGoodsId(), this.A4a = (e, t) => e.GetItemData().Quality !== t.GetItemData().Quality ? t.GetItemData().Quality - e.GetItemData().Quality : e.GetGoodsData().GetSortValue() !== t.GetGoodsData().GetSortValue() ? e.GetGoodsData().GetSortValue() - t.GetGoodsData().GetSortValue() : e.GetGoodsId() - t.GetGoodsId(), this.Qjs = (e, t) => {
+        super(...arguments), this.m2d = new Map, this.DFi = new Map, this.uFi = new Map, this.f2d = new Array, this.g2d = new Map, this.UFi = "", this.AFi = 0, this.PFi = !1, this.xFi = new Array, this.BusinessCompliance = !1, this.Bov = new Map([
+            [7, () => 0 < this.GetPayShopTabIdList(7, !1).length]
+        ]), this.L4a = (e, t) => e.GetGoodsData().GetSortValue() !== t.GetGoodsData().GetSortValue() ? e.GetGoodsData().GetSortValue() - t.GetGoodsData().GetSortValue() : e.GetGoodsId() - t.GetGoodsId(), this.A4a = (e, t) => e.GetItemData().Quality !== t.GetItemData().Quality ? t.GetItemData().Quality - e.GetItemData().Quality : e.GetGoodsData().GetSortValue() !== t.GetGoodsData().GetSortValue() ? e.GetGoodsData().GetSortValue() - t.GetGoodsData().GetSortValue() : e.GetGoodsId() - t.GetGoodsId(), this.Qjs = (e, t) => {
             var o, a;
             return e.IsSoldOut() !== t.IsSoldOut() ? e.IsSoldOut() ? 1 : -1 : e.IfCanBuy() !== t.IfCanBuy() ? e.IfCanBuy() ? -1 : 1 : (o = e.GetItemData(), a = t.GetItemData(), o.Quality !== a.Quality ? a.Quality - o.Quality : e.GetGoodsData().GetSortValue() !== t.GetGoodsData().GetSortValue() ? e.GetGoodsData().GetSortValue() - t.GetGoodsData().GetSortValue() : e.GetGoodsId() - t.GetGoodsId())
         }, this.wFi = (e, t) => {
             var o, a;
-            return e.IsSoldOut() !== t.IsSoldOut() ? e.IsSoldOut() ? 1 : -1 : e.IsLocked() !== t.IsLocked() ? e.IsLocked() ? 1 : -1 : e.GetGoodsData().GetSortValue() !== t.GetGoodsData().GetSortValue() ? e.GetGoodsData().GetSortValue() - t.GetGoodsData().GetSortValue() : (o = e.GetItemData(), a = t.GetItemData(), o.Quality !== a.Quality ? a.Quality - o.Quality : e.GetGoodsId() - t.GetGoodsId())
+            return e.IsSoldOut() !== t.IsSoldOut() ? e.IsSoldOut() ? 1 : -1 : e.IsLocked() !== t.IsLocked() ? e.IsLocked() ? 1 : -1 : e.IfCanBuy() !== t.IfCanBuy() ? e.IfCanBuy() ? -1 : 1 : e.GetGoodsData().GetSortValue() !== t.GetGoodsData().GetSortValue() ? e.GetGoodsData().GetSortValue() - t.GetGoodsData().GetSortValue() : (o = e.GetItemData(), a = t.GetItemData(), o.Quality !== a.Quality ? a.Quality - o.Quality : e.GetGoodsId() - t.GetGoodsId())
         }
+    }
+    IsPayShopVisible(e) {
+        e = this.Bov.get(e);
+        return !e || e()
     }
     set Version(e) {
         this.UFi = e
@@ -124,12 +129,12 @@ class PayShopModel extends ModelBase_1.ModelBase {
     GetPayShopTabIdList(r, e = !0) {
         var t = new Set;
         if (1 === r)
-            for (const s of this.GetNeedShowRecommendData()) t.has(s.Id) || t.add(s.Id);
+            for (const h of this.GetNeedShowRecommendData()) t.has(h.Id) || t.add(h.Id);
         else
-            for (const h of this.DFi.get(r)) {
-                var o = this.uFi.get(h),
+            for (const s of this.DFi.get(r)) {
+                var o = this.uFi.get(s),
                     a = o.GetTabId();
-                if (3 !== r || !PayShopDefine_1.giftBagShopSpecialTabList.includes(a) || o.CheckGoodIfShow()) {
+                if ((3 !== r || !PayShopDefine_1.giftBagShopSpecialTabList.includes(a) || o.CheckGoodIfShow()) && (7 !== r || o.CheckGoodIfShow())) {
                     a = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabDataByPayShopIdAndTabId(r, a);
                     if (a && 0 < a.BeginTime && 0 < a.EndTime) {
                         var n = TimeUtil_1.TimeUtil.GetServerTime();
@@ -138,10 +143,11 @@ class PayShopModel extends ModelBase_1.ModelBase {
                     t.has(o.GetTabId()) || t.add(o.GetTabId())
                 }
             }
-        if (3 === r)
-            for (const f of ModelManager_1.ModelManager.PayGiftModel.GetTabList()) t.add(f);
+        if (this.E60(r))
+            for (const f of ModelManager_1.ModelManager.PayGiftModel.GetTabIdsByPayShopId(r)) t.add(f);
         if (6 === r)
             for (const S of ModelManager_1.ModelManager.PayGiftModel.GetSkinTabList()) t.add(S);
+        7 === r && ModelManager_1.ModelManager.WeekCardModel.GetViewModel(1).IsKindOpen() && t.add(PayShopDefine_1.NEW_PLAYER_SHOP_WEEK_CARD_TAB_ID);
         var i = Array.from(t);
         return e && i.sort((e, t) => {
             var o = this.GetPayShopTabDataByPayShopIdAndTabId(r, e),
@@ -156,29 +162,29 @@ class PayShopModel extends ModelBase_1.ModelBase {
         if (!t) return 0;
         let o = 0,
             a = 0;
-        for (const s of t) {
-            var r, n, i = this.uFi.get(s).GetTabId();
+        for (const h of t) {
+            var r, n, i = this.uFi.get(h).GetTabId();
             0 === o && 0 === a ? (o = i, r = this.GetPayShopTabDataByPayShopIdAndTabId(e, o), a = r ? r.Sort : 0) : (n = (r = this.GetPayShopTabDataByPayShopIdAndTabId(e, o)) ? r.Sort : 0, (a > n || a === n && o > i) && (o = i, a = n))
         }
         return o
     }
-    GFi(e, t = 1) {
-        return 3 === e && (t === DEFAULTTAB || t === PayShopDefine_1.CARNIVAL_TABID)
+    E60(e) {
+        return PayShopDefine_1.payGiftRoutedShopSet.has(e)
     }
     aUl(e) {
         return 6 === e
     }
     GetPayShopGoodsByTabType(e, t = 1) {
         var o = [];
-        if (this.GFi(e, t))
-            for (const r of ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList()) r.GetGetPayGiftData().ShowInShop() && r.GetGetPayGiftData().CanShowInShopTab() && o.push(r);
+        if (this.E60(e))
+            for (const n of ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList()) n.PayShopId === e && n.GetGetPayGiftData().ShowInShop() && n.GetGetPayGiftData().CanShowInShopTab() && o.push(n);
         else if (this.aUl(e))
-            for (const n of ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList()) n.GetTabId() === t && n.GetGetPayGiftData().ShowInSkinTab() && n.GetGetPayGiftData().CanShowInShopTab() && o.push(n);
-        e = this.DFi.get(e);
-        if (e)
-            for (const i of e) {
-                var a = this.uFi.get(i);
-                o.push(a)
+            for (const i of ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList()) i.GetTabId() === t && i.GetGetPayGiftData().ShowInSkinTab() && i.GetGetPayGiftData().CanShowInShopTab() && o.push(i);
+        var a = this.DFi.get(e);
+        if (a)
+            for (const h of a) {
+                var r = this.uFi.get(h);
+                o.push(r)
             }
         return o
     }
@@ -246,7 +252,7 @@ class PayShopModel extends ModelBase_1.ModelBase {
         return !1
     }
     CheckPayShopHasRedDot(e) {
-        if (1 === e) return ModelManager_1.ModelManager.MonthCardModel.GetPayButtonRedDotState() || ModelManager_1.ModelManager.WeekCardModel.GetWeekCardRedDotState();
+        if (1 === e) return ModelManager_1.ModelManager.MonthCardModel.GetPayButtonRedDotState() || ModelManager_1.ModelManager.WeekCardModel.GetViewModel(0).GetRedDotState();
         if (100 === e) return !LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopRechargeRedDot, !1) && ModelManager_1.ModelManager.PayItemModel.HasBonusData();
         for (const t of this.GetPayShopTabIdList(e, !1))
             if (this.CheckPayShopTabHasRedDot(e, t) && PayShopDefine_1.payShopViewTabType.includes(e)) return !0;
@@ -254,6 +260,7 @@ class PayShopModel extends ModelBase_1.ModelBase {
     }
     CheckPayShopTabHasRedDot(e, t = 1) {
         if (1 === e) return this.Hzl(e, t);
+        if (7 === e && t === PayShopDefine_1.NEW_PLAYER_SHOP_WEEK_CARD_TAB_ID) return ModelManager_1.ModelManager.WeekCardModel.GetViewModel(1).GetRedDotState();
         if (6 === e && 1 !== t)
             for (const a of ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList())
                 if (a.GetTabId() === t) {
@@ -264,17 +271,17 @@ class PayShopModel extends ModelBase_1.ModelBase {
         return !1
     }
     Hzl(e, t = 1) {
-        return !!this.GetPayShopTabIdList(e, !1).includes(t) && (1 === (e = this.GetRecommendDataById(t)).RecommendType ? ModelManager_1.ModelManager.MonthCardModel.GetPayButtonRedDotState() : 3 === e.RecommendType && ModelManager_1.ModelManager.WeekCardModel.GetWeekCardRedDotState())
+        return !!this.GetPayShopTabIdList(e, !1).includes(t) && (1 === (e = this.GetRecommendDataById(t)).RecommendType ? ModelManager_1.ModelManager.MonthCardModel.GetPayButtonRedDotState() : 3 === e.RecommendType && ModelManager_1.ModelManager.WeekCardModel.GetViewModel(0).GetRedDotState())
     }
-    ReadShopItemCheckFlag(e, t = 1) {
+    ReadShopItemCheckFlag(t, e = 1) {
         let o = [],
             a = !1;
-        for (const r of o = this.GFi(e, t) ? ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList() : this.GetPayShopTabData(e, t, !1)) r.IsSoldOut() || r.IsLocked() || !r.IfCanBuy() || ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked, r.GetGoodsId()) || (ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked, r.GetGoodsId()), a = !0);
+        for (const r of o = this.E60(t) ? ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList().filter(e => e.PayShopId === t) : this.GetPayShopTabData(t, e, !1)) r.IsSoldOut() || r.IsLocked() || !r.IfCanBuy() || ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked, r.GetGoodsId()) || (ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked, r.GetGoodsId()), a = !0);
         return a && ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked), a
     }
-    CheckShopItemCheckFlag(e, t = 1) {
+    CheckShopItemCheckFlag(t, e = 1) {
         let o = [];
-        for (const a of o = this.GFi(e, t) ? ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList() : this.GetPayShopTabData(e, t, !1))
+        for (const a of o = this.E60(t) ? ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList().filter(e => e.PayShopId === t) : this.GetPayShopTabData(t, e, !1))
             if (!a.IsSoldOut() && !a.IsLocked() && a.IfCanBuy())
                 if (!ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked, a.GetGoodsId())) return !0;
         return !1

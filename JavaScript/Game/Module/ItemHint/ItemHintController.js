@@ -86,10 +86,10 @@ class ItemHintController extends UiControllerBase_1.UiControllerBase {
             }
     }
     static OnAddEvents() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerLevelChanged, this.x2e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerExpChanged, this.Ngi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart, this.Ogi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd, this.Ogi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView, this.Ogi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.Ogi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveBattleView, this.Ogi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddWeaponItemList, this.wdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddPhantomItemList, this.bdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddFavorItem, this.kgi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddOrnamentItemList, this.Fdp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerLevelChanged, this.x2e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerExpChanged, this.Ngi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart, this.Ogi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd, this.Ogi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView, this.Ogi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, this.Ogi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveBattleView, this.Ogi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddWeaponItemList, this.wdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddPhantomItemList, this.bdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddFavorItem, this.kgi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddOrnamentItemList, this.Wmp)
     }
     static OnRemoveEvents() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerLevelChanged, this.x2e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerExpChanged, this.Ngi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkStart, this.Ogi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkEnd, this.Ogi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView, this.Ogi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.Ogi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActiveBattleView, this.Ogi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddWeaponItemList, this.wdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddPhantomItemList, this.bdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddFavorItem, this.kgi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddOrnamentItemList, this.Fdp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerLevelChanged, this.x2e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerExpChanged, this.Ngi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkStart, this.Ogi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkEnd, this.Ogi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView, this.Ogi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.Ogi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActiveBattleView, this.Ogi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddWeaponItemList, this.wdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddPhantomItemList, this.bdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddFavorItem, this.kgi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddOrnamentItemList, this.Wmp)
     }
     static AddCommonItemList(e) {
         var t = [],
@@ -260,7 +260,7 @@ exports.ItemHintController = ItemHintController, (_a = ItemHintController).IsTic
         b9n: 0
     };
     ItemHintController.qgi([e])
-}, ItemHintController.Fdp = e => {
+}, ItemHintController.Wmp = e => {
     var t = [];
     for (const n of e) t.push({
         s5n: n[0].ItemId,

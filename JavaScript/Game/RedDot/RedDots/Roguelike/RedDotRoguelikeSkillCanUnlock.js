@@ -8,10 +8,7 @@ const EventDefine_1 = require("../../../Common/Event/EventDefine"),
     RedDotBase_1 = require("../../RedDotBase");
 class RedDotRoguelikeSkillCanUnlock extends RedDotBase_1.RedDotBase {
     OnGetEvents() {
-        return [EventDefine_1.EEventName.RoguelikeCurrencyUpdate, EventDefine_1.EEventName.RoguelikeDataUpdate, EventDefine_1.EEventName.RoguelikeTalentLevelUp]
-    }
-    IsAllEventParamAsUId() {
-        return !1
+        return [EventDefine_1.EEventName.RoguelikeCurrencyUpdate, EventDefine_1.EEventName.RoguelikeDataUpdate]
     }
     OnCheck() {
         return ActivityRogueController_1.ActivityRogueController.RefreshActivityRedDot(), ModelManager_1.ModelManager.RoguelikeModel.CheckHasCanUnlockSkill()

@@ -31,7 +31,7 @@ let FreeCameraLogicComponent = FreeCameraLogicComponent_1 = class FreeCameraLogi
         return this.ZPr?.CameraActor
     }
     OnInit() {
-        return this.ZPr = this.Entity.GetComponent(323), !0
+        return this.ZPr = this.Entity.GetComponent(325), !0
     }
     InitConfig(t) {
         var i = Info_1.Info.IsMobileInputModel();
@@ -104,5 +104,5 @@ let FreeCameraLogicComponent = FreeCameraLogicComponent_1 = class FreeCameraLogi
         return MathUtils_1.MathUtils.Clamp(t, i, s)
     }
 };
-FreeCameraLogicComponent = FreeCameraLogicComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(324)], FreeCameraLogicComponent), exports.FreeCameraLogicComponent = FreeCameraLogicComponent;
+FreeCameraLogicComponent = FreeCameraLogicComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(326)], FreeCameraLogicComponent), exports.FreeCameraLogicComponent = FreeCameraLogicComponent;
 //# sourceMappingURL=FreeCameraLogicComponent.js.map

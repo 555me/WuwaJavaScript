@@ -10,10 +10,10 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../Util/LguiUtil");
 class RoguelikeBossChallengeSwitchItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.Ah0 = void 0, this.Ue0 = void 0, this.De0 = [], this.NOe = 0, this.xe0 = () => new RoguelikeBossChallengePagePointItem, this.Be0 = () => {
-            this.De0.length <= 1 || (this.NOe = (this.NOe - 1 + this.De0.length) % this.De0.length, this.Ue0?.SelectGridProxy(this.NOe, !0), this.Dst(), this.Ah0?.(0))
-        }, this.ke0 = () => {
-            this.De0.length <= 1 || (this.NOe = (this.NOe + 1) % this.De0.length, this.Ue0?.SelectGridProxy(this.NOe, !0), this.Dst(), this.Ah0?.(1))
+        super(...arguments), this.V60 = void 0, this.Uf0 = void 0, this.Df0 = [], this.NOe = 0, this.xf0 = () => new RoguelikeBossChallengePagePointItem, this.Bf0 = () => {
+            this.Df0.length <= 1 || (this.NOe = (this.NOe - 1 + this.Df0.length) % this.Df0.length, this.Uf0?.SelectGridProxy(this.NOe, !0), this.Dst(), this.V60?.(0))
+        }, this.kf0 = () => {
+            this.Df0.length <= 1 || (this.NOe = (this.NOe + 1) % this.Df0.length, this.Uf0?.SelectGridProxy(this.NOe, !0), this.Dst(), this.V60?.(1))
         }
     }
     OnRegisterComponent() {
@@ -24,43 +24,43 @@ class RoguelikeBossChallengeSwitchItem extends UiPanelBase_1.UiPanelBase {
             [3, UE.UIHorizontalLayout],
             [4, UE.UIItem]
         ], this.BtnBindInfo = [
-            [0, this.Be0],
-            [1, this.ke0]
+            [0, this.Bf0],
+            [1, this.kf0]
         ]
     }
     OnStart() {
-        this.Ue0 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.xe0)
+        this.Uf0 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.xf0)
     }
     OnBeforeDestroy() {
-        this.Ah0 = void 0, this.Ue0 = void 0, this.De0 = []
+        this.V60 = void 0, this.Uf0 = void 0, this.Df0 = []
     }
     SetOnBossChangedCallback(t) {
-        this.Ah0 = t
+        this.V60 = t
     }
     RefreshBossList(t) {
-        this.De0 = t, this.NOe = 0, this.qe0(), this.Ge0(), this.Dst()
+        this.Df0 = t, this.NOe = 0, this.qf0(), this.Gf0(), this.Dst()
     }
     SetSelectedIndex(t) {
-        t < 0 || t >= this.De0.length || (this.NOe = t, this.qe0(), this.Ue0?.SelectGridProxy(this.NOe, !0), this.Dst())
+        t < 0 || t >= this.Df0.length || (this.NOe = t, this.qf0(), this.Uf0?.SelectGridProxy(this.NOe, !0), this.Dst())
     }
     GetCurrentIndex() {
         return this.NOe
     }
     GetCurrentBossId() {
-        return this.De0[this.NOe] ?? 0
+        return this.Df0[this.NOe] ?? 0
     }
-    qe0() {
-        var t = 1 < this.De0.length;
+    qf0() {
+        var t = 1 < this.Df0.length;
         this.GetButton(0).RootUIComp.SetUIActive(t), this.GetButton(1).RootUIComp.SetUIActive(t)
     }
     Dst() {
-        var t = this.De0[this.NOe];
+        var t = this.Df0[this.NOe];
         void 0 !== t && (t = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueTowerConfig(t)) && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.Name)
     }
-    Ge0() {
-        var t = 1 < this.De0.length;
-        this.GetHorizontalLayout(3).RootUIComp.SetUIActive(t), t && (t = this.De0.map((t, i) => i === this.NOe), this.Ue0?.RefreshByData(t, () => {
-            this.Ue0?.SelectGridProxy(this.NOe, !0)
+    Gf0() {
+        var t = 1 < this.Df0.length;
+        this.GetHorizontalLayout(3).RootUIComp.SetUIActive(t), t && (t = this.Df0.map((t, i) => i === this.NOe), this.Uf0?.RefreshByData(t, () => {
+            this.Uf0?.SelectGridProxy(this.NOe, !0)
         }))
     }
 }

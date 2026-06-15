@@ -51,7 +51,7 @@ let NpcPerformComponent = class NpcPerformComponent extends BasePerformComponent
     }
     OnEnd() {
         this.MaterialController?.Dispose(), this.DestroyVisibleDitherEvent();
-        var t = this.Entity.GetComponent(241);
+        var t = this.Entity.GetComponent(242);
         for (const e of this.CueHandles) t?.RemoveCueByHandle(e);
         return this.CueHandles.clear(), super.OnEnd(), !0
     }
@@ -105,8 +105,8 @@ let NpcPerformComponent = class NpcPerformComponent extends BasePerformComponent
             Mode: 5,
             Context: "[NpcPerformComponent.FixNpcOnInitLocation]"
         }), this.ActorComp.SetActorLocation(MathUtils_1.MathUtils.CommonTempVector.ToUeVector(), "NPC待机表演使用固定位置", !1);
-        var t = this.Entity.GetComponent(194),
-            e = this.Entity.GetComponent(126);
+        var t = this.Entity.GetComponent(195),
+            e = this.Entity.GetComponent(127);
         t?.Disable("NPC待机表演使用固定位置"), e?.Disable("NPC待机表演使用固定位置")
     }
     CanSwitchAnimState(t) {
@@ -138,7 +138,7 @@ let NpcPerformComponent = class NpcPerformComponent extends BasePerformComponent
                     IsNoTransition: !0,
                     Context: "默认出生动画状态"
                 }), e?.DefaultPerform?.BuffEffectIds) {
-                var i = this.Entity.GetComponent(241);
+                var i = this.Entity.GetComponent(242);
                 for (const r of e.DefaultPerform.BuffEffectIds) this.CueHandles.add(i.AddCue(r))
             }
             if (e?.NpcSpecialMarks)
@@ -146,5 +146,5 @@ let NpcPerformComponent = class NpcPerformComponent extends BasePerformComponent
         }
     }
 };
-NpcPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(201)], NpcPerformComponent), exports.NpcPerformComponent = NpcPerformComponent;
+NpcPerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(202)], NpcPerformComponent), exports.NpcPerformComponent = NpcPerformComponent;
 //# sourceMappingURL=NpcPerformComponent.js.map

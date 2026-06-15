@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.ENTITY_LEVELPLAY_CENTER_BP_TYPE = exports.ENTITY_RESETPOINT_BP_TYPE = exports.ENTITY_RESETAREA_BP_TYPE = exports.EHideGroupObjectType = exports.EMonsterDeathEffectEndRule = exports.EEffectConfigType = exports.EExploratoryBelongType = exports.decompressEntityData = exports.EDevelopmentStatus = exports.ENTITY_BUNDLE_MAIN_ENTITY_BP_TYPE = exports.editorBpTypes = exports.getRewardTypeConfig = exports.entityDescriptionConfig = exports.monsterEntityTypes = exports.isValidEntityType = exports.entityTypeConfig = exports.entityTypesAki = exports.entityTypesUe5 = exports.componentsByEntityAki = exports.componentsByEntityUe5 = exports.entityDetails = exports.entityDetailsAki = exports.entityDetailsUe5 = exports.npcEntityType = void 0;
+}), exports.EEntityAoiGroupType = exports.ENTITY_LEVELPLAY_CENTER_BP_TYPE = exports.ENTITY_RESETPOINT_BP_TYPE = exports.ENTITY_RESETAREA_BP_TYPE = exports.EHideGroupObjectType = exports.EMonsterDeathEffectEndRule = exports.EEffectConfigType = exports.EExploratoryBelongType = exports.decompressEntityData = exports.EDevelopmentStatus = exports.ENTITY_BUNDLE_MAIN_ENTITY_BP_TYPE = exports.editorBpTypes = exports.getRewardTypeConfig = exports.entityDescriptionConfig = exports.monsterEntityTypes = exports.isValidEntityType = exports.entityTypeConfig = exports.entityTypesAki = exports.entityTypesUe5 = exports.componentsByEntityAki = exports.componentsByEntityUe5 = exports.entityDetails = exports.entityDetailsAki = exports.entityDetailsUe5 = exports.npcEntityType = void 0;
 const IComponent_1 = require("./IComponent"),
     IUtil_1 = require("./IUtil"),
     monsterComponents = (exports.npcEntityType = new Set(["Npc", "Npc2", "NpcMonster", "PasserbyNpc", "RewardNpc", "SimpleNPc", "TuanziNpc", "VehicleNpc"]), exports.entityDetailsUe5 = {
@@ -614,7 +614,7 @@ exports.entityDetailsAki = {
 - 通过[RefreshComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-QD1BdiIyoo5hcIxROsScAkipnqg)组件设置采集后的再生规则。`,
         EntityLogic: "Item",
         EntityType: "采集物带监听(CollectWithListener)",
-        Components: ["BaseInfoComponent", "ModelComponent", "CollectComponent", "InteractComponent", "AdsorbComponent", "RefreshComponent", "RewardComponent", "SceneItemLifeCycleComponent", "AttachTargetComponent", "InteractAudioComponent", "ConditionListenerComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "CollectComponent", "EntityStateComponent", "HookLockPoint", "InteractComponent", "AdsorbComponent", "RefreshComponent", "RewardComponent", "SceneItemLifeCycleComponent", "AttachTargetComponent", "InteractAudioComponent", "ConditionListenerComponent"]
     },
     CollectWithHook: {
         Category: "场景交互物类",
@@ -2857,6 +2857,15 @@ exports.entityDetailsAki = {
         EntityType: "Sequence驱动的钩锁(SequenceDrivenHook)",
         EntityLogic: "Item",
         Components: ["BaseInfoComponent", "ModelComponent", "RangeComponent", "EntityStateComponent", "SceneActorRefComponent", "HookLockPoint", "AttachTargetComponent"]
+    },
+    LivingCharMeteor: {
+        Category: "机关玩法类",
+        Owner: 20,
+        Status: "可使用",
+        Description: "",
+        EntityType: "活字陨石(LivingCharMeteor)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "TargetGearComponent", "TriggerComponent", "RangeComponent", "SceneBulletComponent", "SceneItemMovementComponent", "SceneItemLifeCycleComponent", "FightInteractComponent", "RotatorComponent2", "AttachTargetComponent"]
     }
 }, exports.entityDetails = {
     ...exports.entityDetailsUe5,
@@ -2872,7 +2881,7 @@ const collectRewardEntityTypes = ["Collect", "CollectWithListener", "Animal", "A
 function getRewardTypeConfig(t) {
     return collectRewardEntityTypes.includes(t) ? IComponent_1.rewardTypeCollectConfig : IComponent_1.rewardTypeCommonConfig
 }
-var EDevelopmentStatus, EExploratoryBelongType, EEffectConfigType, EMonsterDeathEffectEndRule, EHideGroupObjectType;
+var EDevelopmentStatus, EExploratoryBelongType, EEffectConfigType, EMonsterDeathEffectEndRule, EHideGroupObjectType, EEntityAoiGroupType;
 
 function decompressEntityData(t, e) {
     return void 0 === e ? t : {
@@ -2914,5 +2923,8 @@ exports.getRewardTypeConfig = getRewardTypeConfig, exports.editorBpTypes = new S
     }(EMonsterDeathEffectEndRule = exports.EMonsterDeathEffectEndRule || (exports.EMonsterDeathEffectEndRule = {})),
     function(t) {
         t.Entity = "Entity", t.LevelPlay = "LevelPlay"
-    }(EHideGroupObjectType = exports.EHideGroupObjectType || (exports.EHideGroupObjectType = {})), exports.ENTITY_RESETAREA_BP_TYPE = "Gameplay331", exports.ENTITY_RESETPOINT_BP_TYPE = "Gameplay330", exports.ENTITY_LEVELPLAY_CENTER_BP_TYPE = "Gameplay99";
+    }(EHideGroupObjectType = exports.EHideGroupObjectType || (exports.EHideGroupObjectType = {})), exports.ENTITY_RESETAREA_BP_TYPE = "Gameplay331", exports.ENTITY_RESETPOINT_BP_TYPE = "Gameplay330", exports.ENTITY_LEVELPLAY_CENTER_BP_TYPE = "Gameplay99",
+    function(t) {
+        t.Normal = "Normal", t.Portal = "Portal"
+    }(EEntityAoiGroupType = exports.EEntityAoiGroupType || (exports.EEntityAoiGroupType = {}));
 //# sourceMappingURL=IEntity.js.map

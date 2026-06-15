@@ -13,6 +13,12 @@ class QuestRefMapBlockConfig {
     get MapBlockId() {
         return GameUtils_1.GameUtils.ConvertToArray(this.mapblockidLength(), this.mapblockid, this)
     }
+    get RefDungeonIds() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.refdungeonidsLength(), this.refdungeonids, this)
+    }
+    get ReachableBlockIds() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.reachableblockidsLength(), this.reachableblockids, this)
+    }
     __init(t, s) {
         return this.z7 = t, this.J7 = s, this
     }
@@ -36,6 +42,36 @@ class QuestRefMapBlockConfig {
     }
     mapblockidArray() {
         var t = this.J7.__offset(this.z7, 6);
+        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+    }
+    GetRefdungeonidsAt(t) {
+        return this.refdungeonids(t)
+    }
+    refdungeonids(t) {
+        var s = this.J7.__offset(this.z7, 8);
+        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
+    }
+    refdungeonidsLength() {
+        var t = this.J7.__offset(this.z7, 8);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    refdungeonidsArray() {
+        var t = this.J7.__offset(this.z7, 8);
+        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+    }
+    GetReachableblockidsAt(t) {
+        return this.reachableblockids(t)
+    }
+    reachableblockids(t) {
+        var s = this.J7.__offset(this.z7, 10);
+        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
+    }
+    reachableblockidsLength() {
+        var t = this.J7.__offset(this.z7, 10);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    reachableblockidsArray() {
+        var t = this.J7.__offset(this.z7, 10);
         return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }

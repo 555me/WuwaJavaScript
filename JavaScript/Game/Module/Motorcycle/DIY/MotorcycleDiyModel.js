@@ -15,7 +15,7 @@ const MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLa
     MotorcycleDiyDefine_1 = require("./MotorcycleDiyDefine");
 class MotorcycleDiyModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.sEg = [], this.aEg = [], this.hEg = [], this.k3C = new Map, this._Eg = [], this.uEg = [], this.cEg = [], this.dEg = [], this.mEg = 0, this.fEg = 0, this.Dtg = new Map, this.gEg = new Map, this.dwp = [], this.CEg = 0, this.Utg = new Map, this.pEg = new Map, this.vEg = 0, this.yEg = new Set, this.toC = void 0, this.MEg = !1, this.yZg = new Set
+        super(...arguments), this.sEg = [], this.aEg = [], this.hEg = [], this.k3C = new Map, this._Eg = [], this.uEg = [], this.cEg = [], this.dEg = [], this.mEg = 0, this.fEg = 0, this.Dtg = new Map, this.gEg = new Map, this.SDp = [], this.vw0 = new Map, this.CEg = 0, this.Utg = new Map, this.pEg = new Map, this.vEg = 0, this.yEg = new Set, this.toC = void 0, this.MEg = !1, this.yZg = new Set
     }
     OnInit() {
         return this.Dtg.set(1, 0), this.Dtg.set(2, 0), this.Dtg.set(3, 0), this.gEg.set(1, 0), !0
@@ -35,19 +35,19 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase {
     ioC() {
         this.toC || (this.toC = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_MotorDiyNewUnlockId))
     }
-    EEg(t, e) {
-        let i = void 0,
-            r = void 0;
-        for (const o of e) {
-            var s;
-            this.yEg.has(o) || 0 === o || (1 === t ? (i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(o), r = i && i.DefaultFlag) : 2 === t ? (i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(o), r = i && i.FreeFlag) : 3 === t && (i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(o), r = i && i.FreeFlag), i && (this.yEg.add(o), s = this.toC.Has(o), r ? s && this.toC.Remove(o) : s || this.toC.Add(o)))
+    EEg(t, e, i = !1) {
+        let r = void 0,
+            s = void 0;
+        for (const n of e) {
+            var o;
+            this.yEg.has(n) || 0 === n || (1 === t ? (r = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(n), s = r && r.DefaultFlag) : 2 === t ? (r = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(n), s = r && r.FreeFlag) : 3 === t ? (r = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(n), s = r && r.FreeFlag) : i && (r = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorSkinConfig(n), s = r && r.DefaultFlag), r && (this.yEg.add(n), o = this.toC.Has(n), s ? o && this.toC.Remove(n) : o || this.toC.Add(n)))
         }
     }
     IEg(t) {
         t.Wpf && (this._Eg = [...t.Wpf]), t.Qpf && (this.uEg = [...t.Qpf]), t.Pvg && (this.cEg = [...t.Pvg]), t.wvg && (this.dEg = [...t.wvg])
     }
-    roC(t, e, i) {
-        t && this.EEg(2, t), e && this.EEg(1, e), i && this.EEg(3, i)
+    roC(t, e, i, r) {
+        t && this.EEg(0, t, !0), e && this.EEg(2, e), i && this.EEg(1, i), r && this.EEg(3, r)
     }
     TEg(t) {
         this.mEg = t.$pf;
@@ -68,20 +68,26 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase {
             }
         this.MEg || (this.ResetSelectedItemInfo(), this.MEg = !0)
     }
+    UpdateSkinSuitInfo(t) {
+        t.forEach(t => {
+            var e, i;
+            t && (e = t.$pf, (i = new MotorcycleDiyDefine_1.MotorcycleDiySkinEquipRecord).FrameId = t.bvg, i.StickerIds = t.Gpf, i.DecorateIds = t.Tvg, this.vw0.set(e, i))
+        })
+    }
     InitCustomPresetInfo(t) {
-        this.dwp.length = 0, this.UpdateCustomPresetInfo(t)
+        this.SDp.length = 0, this.UpdateCustomPresetInfo(t)
     }
     UpdateCustomPresetInfo(t) {
         for (const e of t.Qzg) this.UpdateSingleCustomPresetInfo(e)
     }
     RemoveSingleCustomPresetInfo(e) {
-        this.dwp = this.dwp.filter(t => t.CustomId !== e)
+        this.SDp = this.SDp.filter(t => t.CustomId !== e)
     }
     UpdateSingleCustomPresetInfo(t) {
         const e = t.s5n;
-        let i = this.dwp.find(t => t.CustomId === e);
-        i || ((i = new MotorcycleDiyDefine_1.MotorcycleDiyPresetData).CustomId = e, this.dwp.push(i)), i.Name = t.H8n;
-        t = t.KRp;
+        let i = this.SDp.find(t => t.CustomId === e);
+        i || ((i = new MotorcycleDiyDefine_1.MotorcycleDiyPresetData).CustomId = e, this.SDp.push(i)), i.Name = t.H8n;
+        t = t.GPp;
         t && (i.SkinId = t.$pf, i.StickerIds = t.Gpf, i.DecorateIds = t.Tvg, i.FrameId = t.bvg)
     }
     UpdateMotorCanUseOutlookInfo(t) {
@@ -96,8 +102,8 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase {
         }
     }
     UpdateMotorOutlookInfo(t) {
-        var e, i;
-        t && t.Opf && (e = (t = t.Opf)?.Fpf, i = t?.Npf, t = t?.QRp, e && (this.ioC(), this.IEg(e)), i && this.TEg(i), t) && this.InitCustomPresetInfo(t)
+        var e, i, r;
+        t && t.Opf && (e = (t = t.Opf)?.Fpf, i = t?.Npf, r = t?.OPp, t = t?.b_0, e && (this.ioC(), this.IEg(e)), i && this.TEg(i), r && this.InitCustomPresetInfo(r), t) && this.UpdateSkinSuitInfo(t)
     }
     AddMotorOutlookInfo(t) {
         if (t) {
@@ -110,7 +116,7 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase {
                 for (const s of t.Lvg) this.IsRegionItemInOpenTime(s) && e.set(s, 1);
             if (t.Rvg)
                 for (const o of t.Rvg) this.IsRegionItemInOpenTime(o) && e.set(o, 1);
-            this.dCg(e), this.ioC(), this.roC(t.Hpf, t.Lvg, t.Rvg)
+            this.dCg(e), this.ioC(), this.roC(t.Vpf, t.Hpf, t.Lvg, t.Rvg)
         }
     }
     UpdateMotorOutlookOwnedChange(t) {
@@ -118,12 +124,13 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase {
         t && this.IEg(t)
     }
     UpdateMotorOutlookEquippedChange(t) {
-        t = t.Npf;
-        t && this.TEg(t)
+        var e = t.Npf,
+            e = (e && this.TEg(e), t.b_0);
+        e && this.UpdateSkinSuitInfo(e)
     }
     UpdateMotorOutlookFullChange(t) {
         t = t.Opf;
-        t && (t.Npf && this.TEg(t.Npf), t.Fpf && this.IEg(t.Fpf), t.QRp) && this.InitCustomPresetInfo(t.QRp)
+        t && (t.Npf && this.TEg(t.Npf), t.Fpf && this.IEg(t.Fpf), t.OPp && this.InitCustomPresetInfo(t.OPp), t.b_0) && this.UpdateSkinSuitInfo(t.b_0)
     }
     GetMotorDiyTabList(t) {
         var e = ConfigManager_1.ConfigManager.DynamicTabConfig.GetViewTabList(t),
@@ -160,7 +167,7 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase {
     }
     GetAllPresetDataList(t = !1) {
         var r = [];
-        if (t) r.push(...this.dwp);
+        if (t) r.push(...this.SDp);
         else
             for (const n of ConfigManager_1.ConfigManager.MotorDiyConfig.GetAllMotorPresetList())
                 if (n.Show) {
@@ -217,6 +224,9 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase {
                 }
         for (const a of i) this.toC.Has(a) && (this.yZg.add(a), this.toC.Remove(a));
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDiyInfoRedDotUpdate)
+    }
+    CheckRedDotForAnyItem(t) {
+        this.toC.Has(t) && (this.toC.Remove(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDiyInfoRedDotUpdate))
     }
     CheckRedDotInViewOpenCache(t) {
         return this.yZg.has(t)
@@ -416,6 +426,11 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase {
         var e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorSkinConfig(this.mEg);
         return t = e && e.DefaultFlag ? !0 : t
     }
+    GetSkinSuitRecord(t) {
+        let e = this.vw0.get(t);
+        var i;
+        return e || (i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorSkinConfig(t)) && ((e = new MotorcycleDiyDefine_1.MotorcycleDiySkinEquipRecord).FrameId = i.BindFrame, e.StickerIds = i.BindSticker, e.DecorateIds = i.BindDecorations, this.vw0.set(t, e)), e
+    }
     HasSkin(t) {
         return this._Eg.includes(t)
     }
@@ -438,7 +453,7 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase {
         return this.REg(1, t)
     }
     IsEquipFrameLockedByPlayer() {
-        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(220),
+        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(221),
             e = t.HasTag(346080557),
             t = t.HasTag(229891237) || t.HasTag(959024484);
         return e || t
@@ -498,7 +513,7 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase {
         return t <= 0 || this.dEg.includes(t)
     }
     RedDotHasAnyNewItem() {
-        return this.RedDotHasNewFrame() || this.RedDotHasNewStickerByAnyPart() || this.RedDotHasNewDecorationByAnyPart()
+        return this.RedDotHasNewFrame() || this.RedDotHasNewStickerByAnyPart() || this.RedDotHasNewDecorationByAnyPart() || this.RedDotHasNewSkin()
     }
     RedDotHasNewFrame() {
         for (const t of this.cEg)
@@ -516,6 +531,11 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase {
     }
     RedDotHasNewDecorationByPart(t) {
         return this.RedDotHasNewItemByPart(3, t)
+    }
+    RedDotHasNewSkin() {
+        for (const t of this._Eg)
+            if (this.RedDotHasNewItem(t)) return !0;
+        return !1
     }
     RedDotHasNewItem(t) {
         return this.toC?.Has(t) ?? !1

@@ -8,7 +8,7 @@ const TimerSystem_1 = require("../../../../Core/Timer/TimerSystem"),
     AiStateMachineCondition_1 = require("./AiStateMachineCondition");
 class AiStateMachineConditionTimer extends AiStateMachineCondition_1.AiStateMachineCondition {
     constructor() {
-        super(...arguments), this.pne = -0, this.vne = -0, this.TDe = void 0, this.qAp = () => {
+        super(...arguments), this.pne = -0, this.vne = -0, this.TDe = void 0, this.KBp = () => {
             this.ResultSelf = !0, this.Node?.Activated && this.Node.Owner.TickStateMachine(this.Result, "AiStateMachineConditionTimer", this.Node.Name), this.TDe = void 0
         }
     }
@@ -17,7 +17,7 @@ class AiStateMachineConditionTimer extends AiStateMachineCondition_1.AiStateMach
     }
     OnEnter() {
         var i;
-        this.CheckForClient && (this.ResultSelf = !1, this.jm(), i = MathUtils_1.MathUtils.GetRandomRange(this.pne, this.vne), this.TDe = TimerSystem_1.TimerSystem.Delay(this.qAp, i))
+        this.CheckForClient && (this.ResultSelf = !1, this.jm(), i = MathUtils_1.MathUtils.GetRandomRange(this.pne, this.vne), this.TDe = TimerSystem_1.TimerSystem.Delay(this.KBp, i))
     }
     OnClear() {
         this.jm()

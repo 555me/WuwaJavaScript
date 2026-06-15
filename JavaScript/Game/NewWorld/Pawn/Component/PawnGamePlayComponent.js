@@ -17,5 +17,5 @@ let PawnGamePlayComponent = class PawnGamePlayComponent extends EntityComponent_
     WeightResponse() {}
     GrabResponse() {}
 };
-PawnGamePlayComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(129)], PawnGamePlayComponent), exports.PawnGamePlayComponent = PawnGamePlayComponent;
+PawnGamePlayComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(130)], PawnGamePlayComponent), exports.PawnGamePlayComponent = PawnGamePlayComponent;
 //# sourceMappingURL=PawnGamePlayComponent.js.map

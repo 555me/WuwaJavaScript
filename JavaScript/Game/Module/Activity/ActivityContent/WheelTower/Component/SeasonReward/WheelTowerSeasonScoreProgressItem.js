@@ -9,7 +9,7 @@ const UE = require("ue"),
     WheelTowerSeasonScoreItem_1 = require("./WheelTowerSeasonScoreItem");
 class WheelTowerSeasonScoreProgressItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.RfC = void 0, this.Xep = [], this.OnClickToGet = void 0, this.kim = () => {
+        super(...arguments), this.RfC = void 0, this.OnClickToGet = void 0, this.kim = () => {
             var e = new WheelTowerSeasonScoreItem_1.WheelTowerSeasonScoreItem;
             return e.OnClickToGet = this.OnClickToGet, e
         }
@@ -19,25 +19,14 @@ class WheelTowerSeasonScoreProgressItem extends UiPanelBase_1.UiPanelBase {
             [0, UE.UIText],
             [1, UE.UIText],
             [2, UE.UIHorizontalLayout],
-            [3, UE.UIItem],
-            [4, UE.UISprite],
-            [5, UE.UISprite],
-            [6, UE.UISprite],
-            [7, UE.UISprite]
+            [3, UE.UIItem]
         ]
     }
     OnStart() {
-        this.RfC = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.kim, this.GetItem(3).GetOwner()), this.Xep = [this.GetSprite(4), this.GetSprite(5), this.GetSprite(6), this.GetSprite(7)]
+        this.RfC = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2), this.kim, this.GetItem(3).GetOwner())
     }
-    Refresh(t, e) {
-        var s = e[e.length - 1].Score / this.Xep.length;
-        for (let e = 0; e < this.Xep.length; e++) {
-            var i = this.Xep[e],
-                r = (t - e * s) / s,
-                r = Math.min(1, Math.max(0, r));
-            i.SetFillAmount(r)
-        }
-        this.GetText(0).SetText(t.toString()), this.RfC.RefreshByData(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "WheelTower_SeasonScore_TotalScore")
+    Refresh(e, r) {
+        this.GetText(0).SetText(e.toString()), this.RfC.RefreshByData(r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "WheelTower_SeasonScore_TotalScore")
     }
 }
 exports.WheelTowerSeasonScoreProgressItem = WheelTowerSeasonScoreProgressItem;

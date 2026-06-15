@@ -241,10 +241,10 @@ class BattleSkillItem extends BattleChildView_1.BattleChildView {
     }
     Zit(t, i, s) {
         const e = this.SkillButtonData?.GetSkillId();
-        this.oyp() && this.tot(!0, void 0, !0), this.PlaySkillTimeDown(t, i, () => {
+        this.KSp() && this.tot(!0, void 0, !0), this.PlaySkillTimeDown(t, i, () => {
             this.SkillButtonData.IsMultiStageSkill() && this.TryRefreshMultiSkillCoolDown();
             var t = e === this.SkillButtonData?.GetSkillId();
-            this.SkillButtonData.RefreshIsEnable(), this.oyp() ? (this.oot(!1), this.tot(t, void 0, !1)) : t && this.rot(), this.SkillButtonData.IsVehicleSkillInCd() && this.j6l(), s?.()
+            this.SkillButtonData.RefreshIsEnable(), this.KSp() ? (this.oot(!1), this.tot(t, void 0, !1)) : t && this.rot(), this.SkillButtonData.IsVehicleSkillInCd() && this.j6l(), s?.()
         })
     }
     eot(t) {
@@ -353,7 +353,7 @@ class BattleSkillItem extends BattleChildView_1.BattleChildView {
     }
     RefreshFrameSprite() {
         var t;
-        this.oyp() && (t = this.SkillButtonData.GetFrameSpriteColor(), this.GetUltraComponent.SetFrameSprite(t))
+        this.KSp() && (t = this.SkillButtonData.GetFrameSpriteColor(), this.GetUltraComponent.SetFrameSprite(t))
     }
     oot(t = !0) {
         var i = this.SkillButtonData.GetAttribute(),
@@ -425,7 +425,7 @@ class BattleSkillItem extends BattleChildView_1.BattleChildView {
     }
     cot() {
         var t;
-        this.oyp() && (t = this.SkillButtonData.GetMaxAttributeEffectPath(), StringUtils_1.StringUtils.IsEmpty(t) || this.GetUltraComponent.RefreshUltraEffect(t, this.SkillButtonData.GetMaxAttributeColor()), ModelManager_1.ModelManager.BattleLinkModel?.CheckInDreamLink() ? this.GetUltraComponent.RefreshUltraDynamicEffect(BattleLinkDefine_1.SKILL_BUTTON_EFFECT_PATH) : this.GetUltraComponent.StopUltraDynamicEffect())
+        this.KSp() && (t = this.SkillButtonData.GetMaxAttributeEffectPath(), StringUtils_1.StringUtils.IsEmpty(t) || this.GetUltraComponent.RefreshUltraEffect(t, this.SkillButtonData.GetMaxAttributeColor()), ModelManager_1.ModelManager.BattleLinkModel?.CheckInDreamLink() ? this.GetUltraComponent.RefreshUltraDynamicEffect(BattleLinkDefine_1.SKILL_BUTTON_EFFECT_PATH) : this.GetUltraComponent.StopUltraDynamicEffect())
     }
     mot() {
         var t;
@@ -495,7 +495,7 @@ class BattleSkillItem extends BattleChildView_1.BattleChildView {
     HasListenAttribute() {
         return !!this.SkillButtonData && this.SkillButtonData.HasAttribute()
     }
-    oyp() {
+    KSp() {
         return void 0 !== this.SkillButtonData && this.SkillButtonData.HasAttribute() && 0 === this.SkillButtonData.AttributeUsageMode
     }
     GetSkillButtonData() {

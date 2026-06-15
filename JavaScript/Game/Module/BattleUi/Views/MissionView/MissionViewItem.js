@@ -152,6 +152,48 @@ class ShortcutKeyController {
                 this.ShortcutTextComp.SetText(t), this.ShortcutTextComp.SetAlpha(1), this.ShortcutTextComp.SetUIActive(!0), this.ShortcutKeyRoot.SetUIActive(!0), this.ShortcutKeySprite.SetUIActive(!1);
                 break
             }
+            case 6: {
+                e = InputSettingsManager_1.InputSettingsManager.GetActionBinding(InputMappingsDefine_1.actionMappings.任务追踪);
+                if (!e) {
+                    this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
+                    break
+                }
+                InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.任务追踪, this.bMe), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.任务追踪, this.bMe);
+                s = ConfigManager_1.ConfigManager.TextConfig.GetTextById("QuestBranch_Track") ?? "查看分线";
+                let t = s;
+                if (Info_1.Info.IsInKeyBoard()) {
+                    e = e.GetPcKey();
+                    if (!e) {
+                        this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
+                        break
+                    }
+                    e = e.GetKeyIconPath();
+                    t = `<texture=${e}/>` + s
+                } else Info_1.Info.IsInGamepad() && (t = this.Nct(InputMappingsDefine_1.actionMappings.任务追踪, s) ?? s);
+                this.ShortcutTextComp.SetText(t), this.ShortcutTextComp.SetAlpha(1), this.ShortcutTextComp.SetUIActive(!0), this.ShortcutKeyRoot.SetUIActive(!0), this.ShortcutKeySprite.SetUIActive(!1);
+                break
+            }
+            case 7: {
+                e = InputSettingsManager_1.InputSettingsManager.GetActionBinding(InputMappingsDefine_1.actionMappings.案件进展);
+                if (!e) {
+                    this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 108, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.案件进展]);
+                    break
+                }
+                InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.案件进展, this.bMe), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.案件进展, this.bMe);
+                s = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("Sheriff_HudDesc_2") ?? "查看案情进展";
+                let t = s;
+                if (Info_1.Info.IsInKeyBoard()) {
+                    e = e.GetPcKey();
+                    if (!e) {
+                        this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 108, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.案件进展]);
+                        break
+                    }
+                    e = e.GetKeyIconPath();
+                    t = `<texture=${e}/>` + s
+                } else Info_1.Info.IsInGamepad() && (t = this.Nct(InputMappingsDefine_1.actionMappings.案件进展, s) ?? s);
+                this.ShortcutTextComp.SetText(t), this.ShortcutTextComp.SetAlpha(1), this.ShortcutTextComp.SetUIActive(!0), this.ShortcutKeyRoot.SetUIActive(!0), this.ShortcutKeySprite.SetUIActive(!1);
+                break
+            }
         }
     }
     UpdateTrackTargetShortcutKey() {
@@ -232,6 +274,18 @@ class ShortcutKeyController {
                     this.mW1 && (this.mW1.Info ? (ControllerHolder_1.ControllerHolder.WorldMapController.FocusNearestTargetOnWorldMap(this.mW1), this.pct = !1) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel.OnShortcutKeyClick,没找到最近的传送点", ["TreeConfigId", i.TreeConfigId], ["FailedReason", this.mW1.FailedReason]));
                     break;
                 case 5: {
+                    const i = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id);
+                    t = i?.GetCurrentNodeCustomTrackBoard();
+                    t && QuestUtil_1.QuestUtil.HandleTrackCustomBoard(t, !0), this.pct = !1;
+                    break
+                }
+                case 6: {
+                    const i = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id);
+                    t = i?.GetCurrentNodeCustomTrackBoard();
+                    t && QuestUtil_1.QuestUtil.HandleTrackCustomBoard(t, !0), this.pct = !1;
+                    break
+                }
+                case 7: {
                     const i = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id);
                     t = i?.GetCurrentNodeCustomTrackBoard();
                     t && QuestUtil_1.QuestUtil.HandleTrackCustomBoard(t, !0), this.pct = !1;

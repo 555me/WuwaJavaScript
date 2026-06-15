@@ -10,7 +10,7 @@ const ModelBase_1 = require("../../../../Core/Framework/ModelBase"),
     LINKAGE_ROLE_REGION = 1006;
 class MoonTogetherModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.IsInMoonTogether = !1, this.cTp = 0, this.slo = 0, this.HandleEntityId = 0
+        super(...arguments), this.IsInMoonTogether = !1, this._Lp = 0, this.slo = 0, this.HandleEntityId = 0
     }
     InviteRole(e) {
         this.slo = e
@@ -19,10 +19,10 @@ class MoonTogetherModel extends ModelBase_1.ModelBase {
         this.IsInMoonTogether = !1, UiManager_1.UiManager.IsViewOpen("MoonTogetherMainView") && UiManager_1.UiManager.CloseView("MoonTogetherMainView"), UiManager_1.UiManager.IsViewOpen("MoonTogetherInviteView") && UiManager_1.UiManager.CloseView("MoonTogetherInviteView")
     }
     SendAndSave() {
-        this.IsInMoonTogether = !0, this.cTp !== this.slo && (this.cTp && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRemoveRideSharingPassenger, this.cTp, 1), this.slo && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeRideSharingPassenger, this.slo, 1), this.cTp = this.slo)
+        this.IsInMoonTogether = !0, this._Lp !== this.slo && (this._Lp && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRemoveRideSharingPassenger, this._Lp, 1), this.slo && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeRideSharingPassenger, this.slo, 1), this._Lp = this.slo)
     }
     get CurInviteRoleId() {
-        return this.cTp
+        return this._Lp
     }
     IsLinkageRole(e) {
         return (ConfigManager_1.ConfigManager.MoonTogetherConfig?.GetVehicleRidingRolesById(e))?.RegionId === LINKAGE_ROLE_REGION
@@ -31,7 +31,7 @@ class MoonTogetherModel extends ModelBase_1.ModelBase {
         return e === LINKAGE_ROLE_REGION
     }
     ClearCurInviteRole() {
-        this.cTp = 0, this.slo = 0
+        this._Lp = 0, this.slo = 0
     }
 }
 exports.MoonTogetherModel = MoonTogetherModel;

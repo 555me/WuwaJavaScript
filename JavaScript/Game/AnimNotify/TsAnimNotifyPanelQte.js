@@ -22,7 +22,7 @@ class TsAnimNotifyPanelQte extends TsAnimNotifyBase_1.default {
             if (!s?.Valid) return !1;
             if (!s.IsAutonomousProxy) return !1
         }
-        s = (t?.CharacterActorComponent?.Entity)?.GetComponent(225).CreateAnimNotifyContent(r.GetName(), this.exportIndex);
+        s = (t?.CharacterActorComponent?.Entity)?.GetComponent(226).CreateAnimNotifyContent(r.GetName(), this.exportIndex);
         return PanelQteController_1.PanelQteController.StartAnimNotifyQte(this.QteId, e, s), !0
     }
     GetNotifyName() {

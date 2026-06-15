@@ -40,9 +40,9 @@ class PinballRankItem extends GridProxyAbstract_1.GridProxyAbstract {
         var e, t = this.GetTexture(0),
             r = this.GetText(1),
             s = this.GetText(2);
-        i <= TOP_RANK_COUNT ? (t?.SetUIActive(!0), r?.SetUIActive(!1), s?.SetUIActive(!1), t && ((e = this.PKp(i)) ? this.SetTextureByPath(e, t) : (t.SetUIActive(!1), r?.SetUIActive(!0), r?.SetText(i.toString())))) : (t?.SetUIActive(!1), r?.SetUIActive(!0), s?.SetUIActive(!1), r?.SetText(i.toString()))
+        i <= TOP_RANK_COUNT ? (t?.SetUIActive(!0), r?.SetUIActive(!1), s?.SetUIActive(!1), t && ((e = this.pr0(i)) ? this.SetTextureByPath(e, t) : (t.SetUIActive(!1), r?.SetUIActive(!0), r?.SetText(i.toString())))) : (t?.SetUIActive(!1), r?.SetUIActive(!0), s?.SetUIActive(!1), r?.SetText(i.toString()))
     }
-    PKp(i) {
+    pr0(i) {
         i = PinballDefine_1.pinballRankTopIconResourceKeys[i];
         if (i) {
             i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i);

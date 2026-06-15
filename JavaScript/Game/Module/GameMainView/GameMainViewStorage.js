@@ -10,13 +10,13 @@ class GameMainViewStorage {
         this.dpg.set(e, i)
     }
     static RegisterOtherMainViewInfo(e, i) {
-        this.$Ep.set(e, i)
+        this.nTp.set(e, i)
     }
     static GetMainViewInfo(e, i) {
         return 12 === e ? this.dpg.get(i) : this.fHu.get(e)
     }
     static GetMainViewName(e, i) {
-        return 12 === e && this.dpg.has(i) ? "CommonGameMainView" : void 0 !== (i = this.$Ep.get(e)) ? i : this.fHu.has(e) ? "CommonGameMainView" : "BattleView"
+        return 12 === e && this.dpg.has(i) ? "CommonGameMainView" : void 0 !== (i = this.nTp.get(e)) ? i : this.fHu.has(e) ? "CommonGameMainView" : "BattleView"
     }
-}(exports.GameMainViewStorage = GameMainViewStorage).fHu = new Map, GameMainViewStorage.dpg = new Map, GameMainViewStorage.$Ep = new Map;
+}(exports.GameMainViewStorage = GameMainViewStorage).fHu = new Map, GameMainViewStorage.dpg = new Map, GameMainViewStorage.nTp = new Map;
 //# sourceMappingURL=GameMainViewStorage.js.map

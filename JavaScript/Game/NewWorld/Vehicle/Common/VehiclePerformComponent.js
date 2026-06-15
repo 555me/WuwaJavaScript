@@ -40,7 +40,7 @@ let VehiclePerformComponent = class VehiclePerformComponent extends BaseVehicleP
     }
     OnStart() {
         if (!super.OnStart()) return !1;
-        this.ActorComp = this.Entity.GetComponent(250), this.AnimComp = this.Entity.GetComponent(251), this.MoveComp = this.Entity.GetComponent(252), this.TagComp = this.Entity.GetComponent(220), this.HasRoleAndCtrlByMe = !1;
+        this.ActorComp = this.Entity.GetComponent(251), this.AnimComp = this.Entity.GetComponent(252), this.MoveComp = this.Entity.GetComponent(253), this.TagComp = this.Entity.GetComponent(221), this.HasRoleAndCtrlByMe = !1;
         var e = this.ActorComp?.Owner;
         return e?.IsValid() && e.CapsuleComponent.OnComponentHit.Add(this.OnEnterHitCollision), !!this.InitVehicleConfig()
     }
@@ -65,7 +65,7 @@ let VehiclePerformComponent = class VehiclePerformComponent extends BaseVehicleP
             if (r.IsDriver && r.IsRolePassenger()) {
                 i = !0;
                 break
-            } i || this.Entity.GameBudgetManagedToken && cpp_1.FKuroGameBudgetAllocatorInterface.MarkActorInFighting(GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsNormalEntityGroupConfig.GroupName, this.Entity.GameBudgetManagedToken, !1), e.GetComponent(3)?.IsRoleAndCtrlByMe && this.RemoveVehicleTagListeners(), this.HOg && e.GetComponent(191)?.SetGravityDirect(Vector_1.Vector.DownVectorProxy)
+            } i || this.Entity.GameBudgetManagedToken && cpp_1.FKuroGameBudgetAllocatorInterface.MarkActorInFighting(GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsNormalEntityGroupConfig.GroupName, this.Entity.GameBudgetManagedToken, !1), e.GetComponent(3)?.IsRoleAndCtrlByMe && this.RemoveVehicleTagListeners(), this.HOg && e.GetComponent(192)?.SetGravityDirect(Vector_1.Vector.DownVectorProxy)
     }
     CheckIfCanLeave() {
         return !0
@@ -99,13 +99,13 @@ let VehiclePerformComponent = class VehiclePerformComponent extends BaseVehicleP
         return !0
     }
     OnBulletHit(e, t) {}
-    SetGravityDirectForVehicle(e) {
-        this.MoveComp.SetGravityDirect(e);
-        for (const t of this.PassengerInfoMap.values())(t.PassengerEntity?.GetComponent(50))?.SetGravityDirectWithoutRotate(e)
+    SetGravityDirectForVehicle(e, t = !1, i = -1) {
+        this.HOg = t, this.MoveComp.SetGravityDirect(e, i);
+        for (const r of this.PassengerInfoMap.values())(r.PassengerEntity?.GetComponent(50))?.SetGravityDirectWithoutRotate(e)
     }
-    SetGravityDirectForVehicleWithoutRotate(e) {
-        this.MoveComp.SetGravityDirectWithoutRotate(e);
-        for (const t of this.PassengerInfoMap.values())(t.PassengerEntity?.GetComponent(50))?.SetGravityDirectWithoutRotate(e)
+    SetGravityDirectForVehicleWithoutRotate(e, t = !1) {
+        this.HOg = t, this.MoveComp.SetGravityDirectWithoutRotate(e);
+        for (var [, i] of this.PassengerInfoMap)(i.PassengerEntity?.GetComponent(50))?.SetGravityDirectWithoutRotate(e)
     }
     GetVehicleVelocity(e) {
         this.ActorComp && e.DeepCopy(this.ActorComp.ActorVelocityProxy)
@@ -145,13 +145,6 @@ let VehiclePerformComponent = class VehiclePerformComponent extends BaseVehicleP
         }
         return !1
     }
-    SetVehicleGravityDirect(e, t = !0) {
-        this.MoveComp.SetGravityDirectWithoutRotate(e), this.HOg = t;
-        for (var [, i] of this.PassengerInfoMap) {
-            i = i.PassengerEntity?.GetComponent(191);
-            i && i.SetGravityDirectWithoutRotate(e)
-        }
-    }
 };
-VehiclePerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(253)], VehiclePerformComponent), exports.VehiclePerformComponent = VehiclePerformComponent;
+VehiclePerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(254)], VehiclePerformComponent), exports.VehiclePerformComponent = VehiclePerformComponent;
 //# sourceMappingURL=VehiclePerformComponent.js.map

@@ -5,23 +5,20 @@ Object.defineProperty(exports, "__esModule", {
 const UE = require("ue"),
     FNameUtil_1 = require("../../../../../../../Core/Utils/FNameUtil"),
     CharacterNameDefines_1 = require("../../../CharacterNameDefines"),
-    GameplayCueBeamCommonItem_1 = require("./CommonItem/GameplayCueBeamCommonItem"),
     GameplayCueBeam_1 = require("./GameplayCueBeam"),
     DEFAULT_FALLBACK_FORWARD_OFFSET = 600;
 class GameplayCueMonsterBeam extends GameplayCueBeam_1.GameplayCueBeam {
     constructor() {
-        super(...arguments), this.qVp = DEFAULT_FALLBACK_FORWARD_OFFSET, this.FPo = void 0, this.Yoi = ""
+        super(...arguments), this.Yjp = DEFAULT_FALLBACK_FORWARD_OFFSET, this.FPo = void 0, this.Yoi = ""
     }
     OnInit() {
-        super.OnInit(), this.qVp = this.GVp("FallbackForwardOffset", DEFAULT_FALLBACK_FORWARD_OFFSET)
+        super.OnInit(), this.Yjp = this.zjp("FallbackForwardOffset", DEFAULT_FALLBACK_FORWARD_OFFSET)
     }
     OnTick(e) {
         this.cHr(), super.OnTick(e)
     }
     OnCreate() {
-        this.cHr(), this.BeamItem = GameplayCueBeamCommonItem_1.GameplayCueBeamCommonItem.Spawn(this.GetBeamOwner(), this.CueConfig.Path, e => {
-            e.SetRenderInBurst(!0)
-        })
+        this.cHr(), super.OnCreate()
     }
     ValidateBeamConfig() {}
     ShouldHideBeam() {
@@ -31,7 +28,7 @@ class GameplayCueMonsterBeam extends GameplayCueBeam_1.GameplayCueBeam {
         return this.FQd() ? this.FPo : this.ActorInternal
     }
     GetBeamPoints() {
-        return this.FQd() ? [GameplayCueMonsterBeam.Ch0(this.ActorInternal, this.Sockets?.[0]), this.ph0()] : [GameplayCueMonsterBeam.Ch0(this.ActorInternal, this.Sockets?.[0]), this.gip()]
+        return this.FQd() ? [GameplayCueMonsterBeam.OV0(this.ActorInternal, this.Sockets?.[0]), this.FV0()] : [GameplayCueMonsterBeam.OV0(this.ActorInternal, this.Sockets?.[0]), this.fip()]
     }
     FQd() {
         return !!this.FPo?.IsValid() && this.FPo !== this.ActorInternal
@@ -40,15 +37,15 @@ class GameplayCueMonsterBeam extends GameplayCueBeam_1.GameplayCueBeam {
         var {
             Target: e,
             Socket: t
-        } = this.vh0();
+        } = this.NV0();
         this.FPo = e, this.Yoi = t
     }
-    vh0() {
+    NV0() {
         let e = void 0,
             t = "";
-        var a = this.EntityHandle.Entity?.GetComponent(36),
-            r = this.EntityHandle.Entity?.GetComponent(3);
-        return a && r?.IsAutonomousProxy && (e = a.GetCurrentTarget(), t = a.GetCurrentTargetSocketName()), e?.Entity?.Valid || (r = this.EntityHandle.Entity?.GetComponent(45)) && (e = r.SkillTarget, t = r.SkillTargetSocket), e?.Entity?.Valid ? {
+        var r = this.EntityHandle.Entity?.GetComponent(36),
+            i = this.EntityHandle.Entity?.GetComponent(3);
+        return r && i?.IsAutonomousProxy && (e = r.GetCurrentTarget(), t = r.GetCurrentTargetSocketName()), e?.Entity?.Valid || (i = this.EntityHandle.Entity?.GetComponent(45)) && (e = i.SkillTarget, t = i.SkillTargetSocket), e?.Entity?.Valid ? {
             Target: e.Entity.GetComponent(3)?.Actor,
             Socket: t
         } : {
@@ -56,31 +53,31 @@ class GameplayCueMonsterBeam extends GameplayCueBeam_1.GameplayCueBeam {
             Socket: ""
         }
     }
-    ph0() {
+    FV0() {
         var e = this.FPo,
             t = e.Mesh;
         if (!t) return e.D_K2_GetActorLocation();
-        let a = this.Yoi ? FNameUtil_1.FNameUtil.GetDynamicFName(this.Yoi) : this.Sockets?.[1];
-        return a && t.DoesSocketExist(a) || (a = CharacterNameDefines_1.CharacterNameDefines.HIT_CASE_NAME), t.D_GetSocketLocation(a)
+        let r = this.Yoi ? FNameUtil_1.FNameUtil.GetDynamicFName(this.Yoi) : this.Sockets?.[1];
+        return r && t.DoesSocketExist(r) || (r = CharacterNameDefines_1.CharacterNameDefines.HIT_CASE_NAME), t.D_GetSocketLocation(r)
     }
-    gip() {
+    fip() {
         var e = this.ActorInternal.D_K2_GetActorLocation(),
             t = this.ActorInternal.GetActorForwardVector(),
-            a = this.qVp;
-        return new UE.VectorDouble(e.X + t.X * a, e.Y + t.Y * a, e.Z + t.Z * a)
+            r = this.Yjp;
+        return new UE.VectorDouble(e.X + t.X * r, e.Y + t.Y * r, e.Z + t.Z * r)
     }
-    static Ch0(e, t) {
-        var a = e.Mesh;
-        return t && a ? a.D_GetSocketLocation(t) : e.D_K2_GetActorLocation()
+    static OV0(e, t) {
+        var r = e.Mesh;
+        return t && r ? r.D_GetSocketLocation(t) : e.D_K2_GetActorLocation()
     }
-    GVp(a, r) {
-        var i = this.CueConfig.Parameters;
-        if (i)
-            for (let e = 0, t = i.length; e < t; e++) {
-                var s = i[e];
-                if (s.startsWith(a + "=")) return s = Number(s.substring(a.length + 1)), isNaN(s) ? r : s
+    zjp(r, i) {
+        var a = this.CueConfig.Parameters;
+        if (a)
+            for (let e = 0, t = a.length; e < t; e++) {
+                var s = a[e];
+                if (s.startsWith(r + "=")) return s = Number(s.substring(r.length + 1)), isNaN(s) ? i : s
             }
-        return r
+        return i
     }
 }
 exports.GameplayCueMonsterBeam = GameplayCueMonsterBeam;

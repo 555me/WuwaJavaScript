@@ -14,7 +14,7 @@ class TsAnimNotifyStateAddBuff extends UE.KuroAnimNotifyState {
         r = r.GetOwner();
         if (r instanceof TsBaseCharacter_1.default) {
             var r = r?.CharacterActorComponent?.Entity,
-                s = r.GetComponent(187),
+                s = r.GetComponent(188),
                 r = this.GetBuffTarget(r);
             if (!s || !r) return !0;
             if (!s.HasBuffAuthority() && !ControllerHolder_1.ControllerHolder.SkillMessageController.CloseMonsterServerLogic) return !0;
@@ -31,7 +31,7 @@ class TsAnimNotifyStateAddBuff extends UE.KuroAnimNotifyState {
         r = r.GetOwner();
         if (r instanceof TsBaseCharacter_1.default) {
             var r = r?.CharacterActorComponent?.Entity,
-                t = r.GetComponent(187),
+                t = r.GetComponent(188),
                 r = this.GetBuffTarget(r);
             if (!t || !r) return !0;
             if (!t.HasBuffAuthority() && !ControllerHolder_1.ControllerHolder.SkillMessageController.CloseMonsterServerLogic) return !0;
@@ -43,7 +43,7 @@ class TsAnimNotifyStateAddBuff extends UE.KuroAnimNotifyState {
         return "添加BUFF"
     }
     GetBuffTarget(r) {
-        return (this.施加目标 && 1 === this.施加目标 ? r?.GetComponent(45)?.SkillTarget?.Entity : r)?.GetComponent(187)
+        return (this.施加目标 && 1 === this.施加目标 ? r?.GetComponent(45)?.SkillTarget?.Entity : r)?.GetComponent(188)
     }
 }
 exports.default = TsAnimNotifyStateAddBuff;

@@ -22,9 +22,9 @@ class TsAnimNotifyStateRoleRotate extends UE.KuroAnimNotifyState {
             t = t.GetEntityNoBlueprint();
             if (!t?.Valid) return !1;
             if (this.在横板模式中禁用) {
-                if (t.GetComponent(120)?.Active) return !1
+                if (t.GetComponent(121)?.Active) return !1
             } else if (this.只在横板模式中生效)
-                if (!t.GetComponent(120)?.Active) return !1;
+                if (!t.GetComponent(121)?.Active) return !1;
             t = t.GetComponent(45);
             if (t?.Valid) return t.SetSkillRotateToTarget(this.是否自动朝向目标, !1, 0), !0
         }
@@ -36,12 +36,12 @@ class TsAnimNotifyStateRoleRotate extends UE.KuroAnimNotifyState {
             var r = t.CharacterActorComponent?.Entity;
             if (!r?.Valid) return !1;
             if (this.在横板模式中禁用) {
-                if (r.GetComponent(120)?.Active) return !1
+                if (r.GetComponent(121)?.Active) return !1
             } else if (this.只在横板模式中生效)
-                if (!r.GetComponent(120)?.Active) return !1;
+                if (!r.GetComponent(121)?.Active) return !1;
             var s = r?.GetComponent(45);
             if (!s?.Valid) return !1;
-            if ((r?.GetComponent(188))?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ride) return !1;
+            if ((r?.GetComponent(189))?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ride) return !1;
             if (this.是否自动朝向目标) s.SetSkillRotateToTarget(s.GetSkillTargetForAns()?.Valid ?? !1, !1, 0), s.SetSkillRotateSpeed(this.旋转速度);
             else {
                 r = t.CharacterActorComponent, s = r.InputDirectProxy;

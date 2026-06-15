@@ -285,18 +285,18 @@ class OnlineController extends UiControllerBase_1.UiControllerBase {
         for ([r, t] of o) switch (t) {
             case 0:
                 var i = ModelManager_1.ModelManager.QuestNewModel.GetQuest(r.TreeId).Name;
-                this.n5p(i) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_OnlineDisabledByNonOnlineQuest_Fallback_Text") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(OnlineModel_1.onlineDisabledSourceTipsId[t], i);
+                this.p$p(i) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_OnlineDisabledByNonOnlineQuest_Fallback_Text") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(OnlineModel_1.onlineDisabledSourceTipsId[t], i);
                 break;
             case 1:
                 i = ModelManager_1.ModelManager.LevelPlayModel.GetProcessingLevelPlayInfo(r.TreeId).Name;
-                this.n5p(i) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_OnlineDisabledByNonOnlinePlay_Fallback_Text") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(OnlineModel_1.onlineDisabledSourceTipsId[t], i);
+                this.p$p(i) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_OnlineDisabledByNonOnlinePlay_Fallback_Text") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(OnlineModel_1.onlineDisabledSourceTipsId[t], i);
                 break;
             default:
                 ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(OnlineModel_1.onlineDisabledSourceTipsId[t])
         }
         return !1
     }
-    static n5p(e) {
+    static p$p(e) {
         return !!StringUtils_1.StringUtils.IsEmpty(e) || !!e.startsWith("dnt/")
     }
     static qGi() {

@@ -14,14 +14,14 @@ class MotorcycleDiyEditPresetPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.Gyf = void 0, this.KEg = void 0, this.a2f = () => {
             var e = new MotorcycleDiyPresetStickerItem_1.MotorcycleDiyPresetStickerItem;
-            return e.OnClickToggleBack = this.C7p, e
+            return e.OnClickToggleBack = this.NQp, e
         }, this.JEg = () => {
             var e = new MotorcycleDiyPresetDecorationItem_1.MotorcycleDiyPresetDecorationItem;
-            return e.OnClickToggleBack = this.p7p, e
-        }, this.C7p = e => {
-            this.v7p("MotorcycleDiyEditStickerTabView", e.Part)
-        }, this.p7p = e => {
-            this.v7p("MotorcycleDiyEditDecorationTabView", e.Part)
+            return e.OnClickToggleBack = this.VQp, e
+        }, this.NQp = e => {
+            this.HQp("MotorcycleDiyEditStickerTabView", e.Part)
+        }, this.VQp = e => {
+            this.HQp("MotorcycleDiyEditDecorationTabView", e.Part)
         }
     }
     OnRegisterComponent() {
@@ -49,9 +49,9 @@ class MotorcycleDiyEditPresetPanel extends UiPanelBase_1.UiPanelBase {
             e !== t[i] && s.push(i + 1)
         }), i.DecorateIds.forEach((e, i) => {
             e !== r[i] && c.push(i + 1)
-        })), this.awp(e, o), this._2f(t, s), this.hwp(r, c)
+        })), this.gDp(e, o), this._2f(t, s), this.fDp(r, c)
     }
-    awp(e, i) {
+    gDp(e, i) {
         var t;
         0 < e && (e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(e), t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFramePartConfig(), this.SetTextureByPath(t.Icon, this.GetTexture(1)), this.SetTextureByPath(e.ModelIconPath, this.GetTexture(3))), this.GetItem(2).SetUIActive(i)
     }
@@ -69,7 +69,7 @@ class MotorcycleDiyEditPresetPanel extends UiPanelBase_1.UiPanelBase {
             })
         })
     }
-    hwp(i, t) {
+    fDp(i, t) {
         var r = [];
         let o = void 0;
         for (let e = 0; e < i.length; e++) {
@@ -83,7 +83,7 @@ class MotorcycleDiyEditPresetPanel extends UiPanelBase_1.UiPanelBase {
             })
         })
     }
-    v7p(e, i) {
+    HQp(e, i) {
         UiManager_1.UiManager.GetViewByName("MotorcycleDiyEditRootView")?.SwitchToTabPart(e, i)
     }
 }

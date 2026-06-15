@@ -25,5 +25,5 @@ let RbBaseComponent = class RbBaseComponent extends EntityComponent_1.EntityComp
     }
     OnActualShow() {}
 };
-RbBaseComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(337)], RbBaseComponent), exports.RbBaseComponent = RbBaseComponent;
+RbBaseComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(339)], RbBaseComponent), exports.RbBaseComponent = RbBaseComponent;
 //# sourceMappingURL=RbBaseComponent.js.map

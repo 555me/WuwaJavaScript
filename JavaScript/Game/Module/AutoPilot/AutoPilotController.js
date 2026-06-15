@@ -50,7 +50,7 @@ class AutoPilotController extends ControllerBase_1.ControllerBase {
         return e ? e.GenerateAutopilotRoute() : (t?.GetCirclePathResult())?.GenerateAutopilotRoute()
     }
     static async jgf(t, e) {
-        var o = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity?.GetComponent(123);
+        var o = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity?.GetComponent(124);
         if (!o) return Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "进入自动巡航失败,获取不到MotorcycleSplineMoveComponent"), !1;
         ModelManager_1.ModelManager.AutoPilotModel.SplineMoveComp = o;
         var i = ModelManager_1.ModelManager.AutoPilotModel?.GetFindPathResult();
@@ -143,7 +143,7 @@ exports.AutoPilotController = AutoPilotController, (_a = AutoPilotController).s8
     }))
 }, AutoPilotController.vvg = () => {
     var t, e, o, i;
-    ModelManager_1.ModelManager.AutoPilotModel.GetIsInAutoPilot() && !(ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity?.GetComponent(358))?.GetIsOnNearestRoadway() && (t = ModelManager_1.ModelManager.AutoPilotModel.ActorComp) && (e = ModelManager_1.ModelManager.AutoPilotModel.SplineMoveComp) && e.CurrentSplineMoveParams && (t.ActorLocationProxy.Subtraction(e.SplineLocation, _a.Aae), e.SplineDirection.Multiply(_a.Aae.DotProduct(e.SplineDirection), _a.kSg), _a.Aae.Subtraction(_a.kSg, _a.qSg), t = _a.qSg.SizeSquared(), e = Math.abs(_a.Aae.Z), o = ModelManager_1.ModelManager.AutoPilotModel.AutoPilotExitHorizontalDistThreshold, i = ModelManager_1.ModelManager.AutoPilotModel.AutoPilotExitVerticalDistThreshold, o < t || i < e) && _a.ExitAutoPilot("UnValidDistance")
+    ModelManager_1.ModelManager.AutoPilotModel.GetIsInAutoPilot() && !(ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity?.GetComponent(362))?.GetIsOnNearestRoadway() && (t = ModelManager_1.ModelManager.AutoPilotModel.ActorComp) && (e = ModelManager_1.ModelManager.AutoPilotModel.SplineMoveComp) && e.CurrentSplineMoveParams && (t.ActorLocationProxy.Subtraction(e.SplineLocation, _a.Aae), e.SplineDirection.Multiply(_a.Aae.DotProduct(e.SplineDirection), _a.kSg), _a.Aae.Subtraction(_a.kSg, _a.qSg), t = _a.qSg.SizeSquared(), e = Math.abs(_a.Aae.Z), o = ModelManager_1.ModelManager.AutoPilotModel.AutoPilotExitHorizontalDistThreshold, i = ModelManager_1.ModelManager.AutoPilotModel.AutoPilotExitVerticalDistThreshold, o < t || i < e) && _a.ExitAutoPilot("UnValidDistance")
 }, AutoPilotController.iRf = () => {
     ModelManager_1.ModelManager.AutoPilotModel?.UpdateCirclePathData()
 };

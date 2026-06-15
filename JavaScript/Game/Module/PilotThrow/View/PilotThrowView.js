@@ -57,7 +57,7 @@ class PilotThrowView extends UiTickViewBase_1.UiTickViewBase {
         super.OnBeforeShow(), ControllerHolder_1.ControllerHolder.PilotThrowController.GenerateProjectilePoints(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart, this.bpr)
     }
     OnBeforeHide() {
-        super.OnBeforeHide(), ControllerHolder_1.ControllerHolder.PilotThrowController.ClearProjectilePoints(), ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ExitSpecialGameplayCamera(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart, this.bpr)
+        super.OnBeforeHide(), ControllerHolder_1.ControllerHolder.PilotThrowController.ClearProjectilePoints(), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ExitSpecialGameplayCamera(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart, this.bpr)
     }
     OnBeforeDestroy() {
         this.Vk1()

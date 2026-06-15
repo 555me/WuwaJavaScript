@@ -43,9 +43,9 @@ class TsAnimNotifyStateRotate extends UE.KuroAnimNotifyState {
             var e = t.CharacterActorComponent?.Entity;
             if (!e?.Valid) return !1;
             if (this.ParamsMap.has(e.Id) ? this.ParamsMap.get(e.Id).Update(0, s) : this.ParamsMap.set(e.Id, new AnsRotateParam(s)), this.在横板模式中禁用) {
-                if (e.GetComponent(120)?.Active) return !1
+                if (e.GetComponent(121)?.Active) return !1
             } else if (this.只在横板模式中生效)
-                if (!e.GetComponent(120)?.Active) return !1;
+                if (!e.GetComponent(121)?.Active) return !1;
             s = e.GetComponent(45);
             return s?.Valid ? (e = this.ParamsMap.get(e.Id), this.定向旋转功能 ? (this.UpdateAnsBlackBoardTargetType(e), this.UpdateContinueDetection(e, s, t.CharacterActorComponent)) : this.UpdateBlackBoardTargetType(s), s.SetSkillCanRotate(!0), s.SetSkillRotateToTarget(this.是否自动朝向目标 || this.设置为朝向黑板目标, this.是否应用旋转偏移, this.旋转偏移, this.停止旋转阈值, this.继续旋转阈值), !0) : !1
         }
@@ -60,9 +60,9 @@ class TsAnimNotifyStateRotate extends UE.KuroAnimNotifyState {
             if (!h) return !1;
             var o = h.NowTime;
             if (h.NowTime += r, this.在横板模式中禁用) {
-                if (a.GetComponent(120)?.Active) return !1
+                if (a.GetComponent(121)?.Active) return !1
             } else if (this.只在横板模式中生效)
-                if (!a.GetComponent(120)?.Active) return !1;
+                if (!a.GetComponent(121)?.Active) return !1;
             a = a.GetComponent(45);
             if (!a?.Valid) return !1;
             this.定向旋转功能 && this.UpdateContinueDetection(h, a, e.CharacterActorComponent);

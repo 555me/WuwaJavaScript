@@ -78,8 +78,8 @@ class PinballLimitedRewardView extends UiTickViewBase_1.UiTickViewBase {
         }, this.Ijt = () => {
             var i = this.CNe?.GetTitleTipId() ?? 0;
             0 < i && ControllerHolder_1.ControllerHolder.ItemController.OpenTitleTipsByItemId(i)
-        }, this.ZRp = () => {
-            var i = this.eLp();
+        }, this.jPp = () => {
+            var i = this.$Pp();
             0 < i && ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(i)
         }
     }
@@ -102,7 +102,7 @@ class PinballLimitedRewardView extends UiTickViewBase_1.UiTickViewBase {
         ], this.BtnBindInfo = [
             [9, this.Dsp],
             [3, this.Ijt],
-            [13, this.ZRp]
+            [13, this.jPp]
         ]
     }
     OnStart() {
@@ -125,15 +125,15 @@ class PinballLimitedRewardView extends UiTickViewBase_1.UiTickViewBase {
         var e = this.CNe.GetTimeLimitTaskList().filter(i => 2 !== i.TaskTab);
         this.qoh.RefreshByData(e, () => {
             this.GetScrollViewWithScrollbar(1)?.SetScrollProgress(0)
-        }, i), this.Nqe(), this.xsp(), this.tLp()
+        }, i), this.Nqe(), this.xsp(), this.WPp()
     }
-    tLp() {
-        var i = this.eLp(),
+    WPp() {
+        var i = this.$Pp(),
             e = this.GetTexture(5),
             t = this.GetText(6);
         !(i <= 0) && (i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i)) ? (t?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(t, i.Name), i.Icon && e ? (e.SetUIActive(!0), this.SetTextureByPath(i.Icon, e)) : e?.SetUIActive(!1)) : (e?.SetUIActive(!1), t?.SetUIActive(!1))
     }
-    eLp() {
+    $Pp() {
         var i = ((this.CNe?.GetTimeLimitTaskList().find(i => 2 === i.TaskTab))?.RewardList?.[0])?.[0]?.ItemId;
         return i && 0 < i ? i : 0
     }

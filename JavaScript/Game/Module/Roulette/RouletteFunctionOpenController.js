@@ -28,7 +28,7 @@ exports.RouletteFunctionOpenController = RouletteFunctionOpenController, (_a = R
     ModelManager_1.ModelManager.SpringManorModel?.CheckInInstance() && UiManager_1.UiManager.OpenView("Spring26QuestView")
 }, RouletteFunctionOpenController.s6g = () => {
     ModelManager_1.ModelManager.SpringManorModel?.CheckInInstance() && UiManager_1.UiManager.OpenView("Spring26RoleSelectView")
-}, RouletteFunctionOpenController.YTp = () => {
+}, RouletteFunctionOpenController.sbp = () => {
     ModelManager_1.ModelManager.RoguelikeModel.CheckInRoguelike() && ControllerHolder_1.ControllerHolder.RoguelikeController.OpenRogueInfoView()
 }, RouletteFunctionOpenController.Ucc = new Map([
     [20001, _a.Dcc],
@@ -38,6 +38,6 @@ exports.RouletteFunctionOpenController = RouletteFunctionOpenController, (_a = R
     [20008, _a.o6g],
     [20009, _a.n6g],
     [20011, _a.s6g],
-    [20012, _a.YTp]
+    [20012, _a.sbp]
 ]);
 //# sourceMappingURL=RouletteFunctionOpenController.js.map

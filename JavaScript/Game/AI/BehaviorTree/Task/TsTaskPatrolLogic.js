@@ -35,7 +35,7 @@ class TsTaskPatrolLogic extends TsTaskAbortImmediatelyBase_1.default {
         this.FrameRate = GameSettingsDeviceRender_1.GameSettingsDeviceRender.FrameRate, this.FrameSeconds = GameSettingsDeviceRender_1.GameSettingsDeviceRender.FrameSeconds, this.PatrolLogic = t.AiPatrol, this.PatrolConfig = this.PatrolLogic.GetConfig(), this.PatrolConfig ? (this.IsMoveFlyingState = this.PatrolConfig.ContainZ, this.Entity = t.CharAiDesignComp.Entity, this.ActorComp = t.CharActorComp, this.MoveComp = this.Entity.GetComponent(50), this.IsMoveFlyingState && this.MoveComp && this.ActorComp?.Actor.KuroSetMovementMode({
             Mode: 5,
             Context: "[TsTaskPatrolLogic.InitComp]"
-        }), this.StateComp = this.Entity.GetComponent(113), this.AnimComp = this.Entity.GetComponent(190), this.PatrolLogic.IsInitialized || this.PatrolLogic.GeneratePatrol(!1), this.IsSplineLoading = !0, this.IsInitComp = !0) : this.Finish(!1)
+        }), this.StateComp = this.Entity.GetComponent(114), this.AnimComp = this.Entity.GetComponent(191), this.PatrolLogic.IsInitialized || this.PatrolLogic.GeneratePatrol(!1), this.IsSplineLoading = !0, this.IsInitComp = !0) : this.Finish(!1)
     }
     ReceiveExecuteAI(t, i) {
         if (this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || this.InitTsVariables(), !this.IsInitComp) {

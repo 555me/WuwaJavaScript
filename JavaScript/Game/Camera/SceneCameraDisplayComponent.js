@@ -71,7 +71,7 @@ class SceneFixInputData {
 exports.SceneFixInputData = SceneFixInputData;
 class SceneSubCamera {
     constructor() {
-        this.Type = 2, this.Camera = void 0, this.StartRotation = Rotator_1.Rotator.Create(), this.FadeIn = -0, this.FadeInFunc = 0, this.FadeInExp = 0, this.FadeOut = -0, this.FadeOutFunc = 0, this.FadeOutExp = 0, this.IsBinding = !1, this.IsKeepUi = !1, this.IsCameraAberrationEnable = !1, this.CameraAberrationView = void 0, this.CanAcceptInput = !1, this.FixInputData = void 0
+        this.Type = 3, this.Camera = void 0, this.StartRotation = Rotator_1.Rotator.Create(), this.FadeIn = -0, this.FadeInFunc = 0, this.FadeInExp = 0, this.FadeOut = -0, this.FadeOutFunc = 0, this.FadeOutExp = 0, this.IsBinding = !1, this.IsKeepUi = !1, this.IsCameraAberrationEnable = !1, this.CameraAberrationView = void 0, this.CanAcceptInput = !1, this.FixInputData = void 0
     }
     Clear() {
         this.Camera?.IsValid() && (ActorSystem_1.ActorSystem.Put("SceneSubCamera.Clear", this.Camera), this.Camera = void 0)
@@ -85,12 +85,12 @@ class SceneSubCamera {
 };
 let SceneCameraDisplayComponent = class SceneCameraDisplayComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.uxr = void 0, this.cxr = void 0, this.mxr = void 0, this.dxr = void 0, this.Cxr = 0, this.zQu = 1, this.OnModeChanged = (t, i) => {
+        super(...arguments), this.xL0 = void 0, this.uxr = void 0, this.cxr = void 0, this.mxr = void 0, this.dxr = void 0, this.Cxr = 0, this.zQu = 1, this.OnModeChanged = (t, i) => {
             3 === t && this.IsIdle() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 45, "SceneCameraDisplayComponent退出Scene相机"), CameraController_1.CameraController.ExitCameraMode(3, 1, 0, 0, () => {
                 UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Shadow.EnableCSMStable 1")
-            }), this.ClearRemovedSceneCamera()) : 3 === i && t !== i && this.ClearRemovedSceneCamera()
+            }, this.BL0.CameraName), this.ClearRemovedSceneCamera()) : 3 === i && t !== i && this.ClearRemovedSceneCamera()
         }, this.nye = () => {
-            this.dxr.Camera = CameraController_1.CameraController.SpawnCineCamera(), this.uxr = this.dxr.Camera, 3 === CameraController_1.CameraController.Model.CameraMode && CameraController_1.CameraController.SetViewTarget(this.uxr, "SceneCamera.OnWorldDone")
+            this.dxr.Camera = CameraController_1.CameraController.SpawnCineCamera(), this.uxr = this.dxr.Camera, 3 === this.BL0.CameraMode && CameraController_1.CameraController.SetViewTarget(this.uxr, "SceneCamera.OnWorldDone", 0, 0, 0, !1, !1, this.BL0.CameraName)
         }, this.uMe = () => {
             this.dxr && (ActorSystem_1.ActorSystem.Put("SceneCameraDisplayComponent.OnClearWorld", this.uxr), this.dxr.Camera = void 0, this.uxr = void 0), this.Cxr = 0, this.ClearRemovedSceneCamera()
         }, this.MEu = (t, i) => {
@@ -98,6 +98,9 @@ let SceneCameraDisplayComponent = class SceneCameraDisplayComponent extends Enti
                 this.zQu = ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation
             })
         }
+    }
+    get BL0() {
+        return this.xL0
     }
     get CineCamera() {
         return this.cxr.Top.Camera
@@ -108,8 +111,11 @@ let SceneCameraDisplayComponent = class SceneCameraDisplayComponent extends Enti
     get DefaultSceneSubCamera() {
         return this.dxr
     }
+    OnCreate(t) {
+        return this.xL0 = t, !0
+    }
     OnInit() {
-        return this.cxr = new PriorityQueue_1.PriorityQueue(SceneSubCamera.Compare), this.mxr = new Array, this.dxr = new SceneSubCamera, this.dxr.Camera = CameraController_1.CameraController.SpawnCineCamera(), this.dxr.Type = 2, this.cxr.Push(this.dxr), this.uxr = this.dxr.Camera, this.zQu = 1, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld, this.uMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSwitchSelfCenteredMode, this.MEu), this.Ore(), !!this.uxr
+        return this.cxr = new PriorityQueue_1.PriorityQueue(SceneSubCamera.Compare), this.mxr = new Array, this.dxr = new SceneSubCamera, this.dxr.Camera = CameraController_1.CameraController.SpawnCineCamera(), this.dxr.Type = 3, this.cxr.Push(this.dxr), this.uxr = this.dxr.Camera, this.zQu = 1, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld, this.uMe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSwitchSelfCenteredMode, this.MEu), this.Ore(), !!this.uxr
     }
     Ore() {
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CameraModeChanged, this.OnModeChanged) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CameraModeChanged, this.OnModeChanged)
@@ -118,7 +124,7 @@ let SceneCameraDisplayComponent = class SceneCameraDisplayComponent extends Enti
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CameraModeChanged, this.OnModeChanged) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CameraModeChanged, this.OnModeChanged)
     }
     OnClear() {
-        return this.uxr && (ActorSystem_1.ActorSystem.Put("SceneCameraDisplayComponent.OnClear", this.uxr), this.uxr = void 0), this.kre(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld, this.uMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSwitchSelfCenteredMode, this.MEu), !0
+        return this.uxr && (ActorSystem_1.ActorSystem.Put("SceneCameraDisplayComponent.OnClear", this.uxr), this.uxr = void 0), this.kre(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone, this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld, this.uMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSwitchSelfCenteredMode, this.MEu), !(this.xL0 = void 0)
     }
     OnChangeTimeDilation(t) {
         this.uxr?.IsValid() && (this.uxr.CustomTimeDilation = t)
@@ -138,7 +144,7 @@ let SceneCameraDisplayComponent = class SceneCameraDisplayComponent extends Enti
         this.mxr.length = 0
     }
     UpdateViewTarget(t) {
-        void 0 !== t ? CameraController_1.CameraController.SetViewTarget(this.CurSceneSubCamera.Camera, "SceneCamera.UpdateViewTarget", t, 0, void 0, !0, !0) : CameraController_1.CameraController.SetViewTarget(this.CurSceneSubCamera.Camera, "SceneCamera.UpdateViewTarget2", this.CurSceneSubCamera.FadeIn, this.CurSceneSubCamera.FadeInFunc, this.CurSceneSubCamera.FadeInExp, !0, !0)
+        void 0 !== t ? CameraController_1.CameraController.SetViewTarget(this.CurSceneSubCamera.Camera, "SceneCamera.UpdateViewTarget", t, 0, void 0, !0, !0, this.BL0.CameraName) : CameraController_1.CameraController.SetViewTarget(this.CurSceneSubCamera.Camera, "SceneCamera.UpdateViewTarget2", this.CurSceneSubCamera.FadeIn, this.CurSceneSubCamera.FadeInFunc, this.CurSceneSubCamera.FadeInExp, !0, !0, this.BL0.CameraName)
     }
     EnableExtraCameraAction() {
         this.EnablePerspectiveToOrthographicView()
@@ -154,7 +160,7 @@ let SceneCameraDisplayComponent = class SceneCameraDisplayComponent extends Enti
         this.CurSceneSubCamera?.CameraAberrationView && this.CurSceneSubCamera.CameraAberrationView.Update(t)
     }
     gxr() {
-        this.dxr.IsBinding = !1, this.dxr.Camera.CameraComponent.bConstrainAspectRatio = !1, this.dxr.Type = 2, this.dxr.IsKeepUi = !0, this.dxr.CanAcceptInput = !1
+        this.dxr.IsBinding = !1, this.dxr.Camera.CameraComponent.bConstrainAspectRatio = !1, this.dxr.Type = 3, this.dxr.IsKeepUi = !0, this.dxr.CanAcceptInput = !1
     }
     SetUiActive(t) {
         t ? 0 < this.Cxr && this.Cxr-- : this.Cxr++, 0 !== this.Cxr && t || 1 < this.Cxr && !t || (UiLayer_1.UiLayer.SetLayerActive(UiLayerType_1.ELayerType.Pop, t), UiLayer_1.UiLayer.SetLayerActive(UiLayerType_1.ELayerType.Float, t), t ? (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(2), ModelManager_1.ModelManager.InputDistributeModel.RemoveInputDistributeTag(InputDistributeDefine_1.inputDistributeTagDefine.BlockAllInputTag), InputDistributeController_1.InputDistributeController.RefreshInputTag(), UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag("SceneCameraDisplayComponent.SetUiActive")) : (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(2), ModelManager_1.ModelManager.InputDistributeModel.SetInputDistributeTag(InputDistributeDefine_1.inputDistributeTagDefine.BlockAllInputTag), UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag("SceneCameraDisplayComponent.SetUiActive")))

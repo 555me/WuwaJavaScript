@@ -39,14 +39,14 @@ class FeedbackRewardController extends UiControllerBase_1.UiControllerBase {
 exports.FeedbackRewardController = FeedbackRewardController, (_a = FeedbackRewardController).xkt = () => {
     _a.GivebackInfoRequest()
 }, FeedbackRewardController.bGC = !1, FeedbackRewardController.$5e = () => {
-    _a.TVp()
-}, FeedbackRewardController.TVp = (e = !1) => {
+    _a.Gjp()
+}, FeedbackRewardController.Gjp = (e = !1) => {
     var r;
     _a.bGC || ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() || (r = ModelManager_1.ModelManager.FeedbackRewardModel.GetCanClaimRewardIds()) && 0 < r.length && (r = new SplashScreenTask_1.SplashScreenTask(7, 0, () => {
         _a.bGC = !0, UiManager_1.UiManager.OpenView("FeedbackRewardStartView")
     }), SplashScreenController_1.SplashScreenController.PushSplashScreenTask(r, e))
 }, FeedbackRewardController.h0g = e => {}, FeedbackRewardController.l0g = e => {}, FeedbackRewardController.a0g = e => {
     e = e.qCg;
-    e && (ModelManager_1.ModelManager.FeedbackRewardModel.CurrentPointCount = e.Yma, ModelManager_1.ModelManager.FeedbackRewardModel.CurrentLoginDayCount = e.kCg, ModelManager_1.ModelManager.FeedbackRewardModel.RefreshFeedBackRewardMapState(e.H91), ModelManager_1.ModelManager.FeedbackRewardModel.RefreshFeedBackTask(e.vlu), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FeedbackRewardRefresh), _a.TVp(!0))
+    e && (ModelManager_1.ModelManager.FeedbackRewardModel.CurrentPointCount = e.Yma, ModelManager_1.ModelManager.FeedbackRewardModel.CurrentLoginDayCount = e.kCg, ModelManager_1.ModelManager.FeedbackRewardModel.RefreshFeedBackRewardMapState(e.H91), ModelManager_1.ModelManager.FeedbackRewardModel.RefreshFeedBackTask(e.vlu), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FeedbackRewardRefresh), _a.Gjp(!0))
 };
 //# sourceMappingURL=FeedbackRewardController.js.map

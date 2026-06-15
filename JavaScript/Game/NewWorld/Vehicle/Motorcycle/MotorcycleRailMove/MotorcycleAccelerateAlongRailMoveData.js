@@ -40,12 +40,12 @@ class MotorcycleAccelerateAlongRailMoveData extends MotorcycleRailMoveDataBase_1
         if (MathUtils_1.MathUtils.IsNearlyZero(t)) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 39, "[MotorcycleAccelerateAlongRailMoveData] OnEnter Failed: 朝向和样条方向点乘为0", ["SplineId", this.RelatedRail?.GetRailSplineId()], ["SplineDir", e], ["CurrentRotForward", s]), !1;
         this.GRm = 0 < t, this.GRm || e.UnaryNegation(e);
         var r, a, h = Vector_1.Vector.DotProduct(e, i),
-            l = (this.lLo = MathUtils_1.MathUtils.Clamp(Math.abs(h), this.QRf.MinSpeed, this.QRf.MaxSpeed), this.Spline.GetQuaternionAtDistanceAlongSpline(this.ORm, 1, MathUtils_1.MathUtils.CommonTempQuat), MathUtils_1.MathUtils.CommonTempQuat.GetUpVector(o), MathUtils_1.MathUtils.LookRotationForwardFirst(e, o, this.cce), this.OwnerEntity.GetComponent(220));
+            l = (this.lLo = MathUtils_1.MathUtils.Clamp(Math.abs(h), this.QRf.MinSpeed, this.QRf.MaxSpeed), this.Spline.GetQuaternionAtDistanceAlongSpline(this.ORm, 1, MathUtils_1.MathUtils.CommonTempQuat), MathUtils_1.MathUtils.CommonTempQuat.GetUpVector(o), MathUtils_1.MathUtils.LookRotationForwardFirst(e, o, this.cce), this.OwnerEntity.GetComponent(221));
         for ([r, a] of this.ojo.ModifyVehicleTagsOnEnter) a ? l?.AddTag(r) : l?.RemoveTag(r);
         return !0
     }
     OnExit() {
-        var t, i, s = this.OwnerEntity.GetComponent(220);
+        var t, i, s = this.OwnerEntity.GetComponent(221);
         for ([t, i] of this.ojo.ModifyVehicleTagsOnExit) i ? s?.AddTag(t) : s?.RemoveTag(t); - 1 !== this.dag && this.mag(this.dag)
     }
     GetVelocity(t) {
@@ -80,7 +80,7 @@ class MotorcycleAccelerateAlongRailMoveData extends MotorcycleRailMoveDataBase_1
     }
     b8f(t) {
         var i, s;
-        this.ojo.EnableBlockingCheck && !this.IsFinishMove && (i = this.OwnerEntity.GetComponent(250), s = this.OwnerEntity.GetComponent(252), i && s && s.VehicleMovement) && (i = this.UEf, this.Yxg.Set(this.I1e, this.cce.Quaternion(), Vector_1.Vector.OneVectorProxy), this.UEf = !s.VehicleMovement.IsValidTransform(this.Yxg.ToUeTransform(), void 0), this.UEf ? (s = i ? Math.min(t, this.T8f.MaxDeltaTimeForMoveUpdate) : 0, this.I8f += s, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 39, "[MotorcycleAccelerateAlongRailMoveData] Blocked", ["BlockingTime", this.I8f], ["CurrentLocation", this.I1e])) : this.I8f = 0)
+        this.ojo.EnableBlockingCheck && !this.IsFinishMove && (i = this.OwnerEntity.GetComponent(251), s = this.OwnerEntity.GetComponent(253), i && s && s.VehicleMovement) && (i = this.UEf, this.Yxg.Set(this.I1e, this.cce.Quaternion(), Vector_1.Vector.OneVectorProxy), this.UEf = !s.VehicleMovement.IsValidTransform(this.Yxg.ToUeTransform(), void 0), this.UEf ? (s = i ? Math.min(t, this.T8f.MaxDeltaTimeForMoveUpdate) : 0, this.I8f += s, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 39, "[MotorcycleAccelerateAlongRailMoveData] Blocked", ["BlockingTime", this.I8f], ["CurrentLocation", this.I1e])) : this.I8f = 0)
     }
     fag() {
         var t = this.IsFinishMove ? this.GetCurrentSegmentPointIndex() : -1;
@@ -93,10 +93,10 @@ class MotorcycleAccelerateAlongRailMoveData extends MotorcycleRailMoveDataBase_1
             for (; this.dag > t;) this.mag(this.dag), this.dag--, this.gag(this.dag)
     }
     gag(t) {
-        -1 !== t && (t = this.SplinePointOptions[t]) && t.SubCameraTag && this.OwnerEntity.GetComponent(220)?.AddTag(t.SubCameraTag)
+        -1 !== t && (t = this.SplinePointOptions[t]) && t.SubCameraTag && this.OwnerEntity.GetComponent(221)?.AddTag(t.SubCameraTag)
     }
     mag(t) {
-        -1 !== t && (t = this.SplinePointOptions[t]) && t.SubCameraTag && this.OwnerEntity.GetComponent(220)?.RemoveTag(t.SubCameraTag)
+        -1 !== t && (t = this.SplinePointOptions[t]) && t.SubCameraTag && this.OwnerEntity.GetComponent(221)?.RemoveTag(t.SubCameraTag)
     }
     GetCurrentSegmentPointOption() {
         var t;

@@ -54,7 +54,7 @@ class RhythmShipLimitTaskView extends UiTickViewBase_1.UiTickViewBase {
         this.CF1 = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("ActivityRemainingTime") ?? "", this.iam(), this.sSt()
     }
     iam() {
-        var e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipTaskIdByTypeAndActivityId(Protocol_1.Aki.Protocol._eC.en0, ModelManager_1.ModelManager.RhythmShipModel.ActivityId),
+        var e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipTaskIdByTypeAndActivityId(Protocol_1.Aki.Protocol._eC.zx0, ModelManager_1.ModelManager.RhythmShipModel.ActivityId),
             e = ModelManager_1.ModelManager.RhythmShipModel.SortTaskItem(e, !0);
         this.ubf?.RefreshByData(e, void 0, !0)
     }

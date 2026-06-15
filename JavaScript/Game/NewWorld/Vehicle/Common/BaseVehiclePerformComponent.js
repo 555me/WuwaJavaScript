@@ -26,17 +26,19 @@ const UE = require("ue"),
     IComponent_1 = require("../../../../UniverseEditor/Interface/IComponent"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
+    ConfigManager_1 = require("../../../Manager/ConfigManager"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
+    FormationAttributeController_1 = require("../../../Module/Abilities/FormationAttributeController"),
     VehicleConfig_1 = require("./VehicleConfig"),
     VehicleInfoDefines_1 = require("./VehicleInfoDefines");
 exports.ALWAYS_SUCCESS_VEHICLE_PREPERFORM_HANDLE = 1;
 let BaseVehiclePerformComponent = BaseVehiclePerformComponent_1 = class BaseVehiclePerformComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.CreatureData = void 0, this.MaxSeatCount = 0, this.DriverSeat = -1, this.CanBeenManipulated = !0, this.VehicleType = "Gongduola", this.Config = void 0, this.ConfigInternal = void 0, this.VehicleFeatures = new Set, this.Wpg = void 0, this.DriverInternal = void 0, this.PassengerInfoMap = new Map, this.SeatInfoMap = new Map, this.IsPendingDestroy = !1, this.TrialAttributeId = void 0, this.EntityHandle = void 0, this.TmpVector1 = Vector_1.Vector.Create(), this.TmpVector2 = Vector_1.Vector.Create(), this.TmpVector3 = Vector_1.Vector.Create(), this.TmpVector4 = Vector_1.Vector.Create(), this.TmpVector5 = Vector_1.Vector.Create(), this.TmpRotator = Rotator_1.Rotator.Create(), this.TmpQuat1 = Quat_1.Quat.Create(), this.TmpQuat2 = Quat_1.Quat.Create(), this.TmpTrans1 = Transform_1.Transform.Create(), this.TmpTrans2 = Transform_1.Transform.Create(), this.OnRemoveEntity = (e, t) => {
+        super(...arguments), this.CreatureData = void 0, this.MaxSeatCount = 0, this.DriverSeat = -1, this.CanBeenManipulated = !0, this.VehicleType = "Gongduola", this.Config = void 0, this.ConfigInternal = void 0, this.VehicleFeatures = new Set, this.Wpg = void 0, this.DriverInternal = void 0, this.PassengerInfoMap = new Map, this.SeatInfoMap = new Map, this.IsPendingDestroy = !1, this._4f = void 0, this.EntityHandle = void 0, this.TmpVector1 = Vector_1.Vector.Create(), this.TmpVector2 = Vector_1.Vector.Create(), this.TmpVector3 = Vector_1.Vector.Create(), this.TmpVector4 = Vector_1.Vector.Create(), this.TmpVector5 = Vector_1.Vector.Create(), this.TmpRotator = Rotator_1.Rotator.Create(), this.TmpQuat1 = Quat_1.Quat.Create(), this.TmpQuat2 = Quat_1.Quat.Create(), this.TmpTrans1 = Transform_1.Transform.Create(), this.TmpTrans2 = Transform_1.Transform.Create(), this.OnRemoveEntity = (e, t) => {
             EventSystem_1.EventSystem.RemoveWithTarget(this.EntityHandle, EventDefine_1.EEventName.RemoveEntity, this.OnRemoveEntity), this.EntityHandle = void 0;
             for (const i of this.PassengerInfoMap.values()) i.PassengerEntity?.Valid && this.Leave(i.PassengerEntity)
-        }, this.ModifierKey = "TrialAttributeModifier"
+        }, this.u4f = "TrialAttributeModifier"
     }
     GetCurrentOrLastDriver() {
         return this.Driver || (void 0 !== this.Wpg ? EntitySystem_1.EntitySystem.Get(this.Wpg) : void 0)
@@ -57,7 +59,7 @@ let BaseVehiclePerformComponent = BaseVehiclePerformComponent_1 = class BaseVehi
             if (!i?.Category.VehicleType) return Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "无法获取载具类型", ["PbDataId", this.CreatureData.GetPbDataId()], ["CreatureId", this.CreatureData.GetCreatureDataId()]), !1;
             this.VehicleType = i.Category.VehicleType;
             i = (0, IComponent_1.getComponent)(t.ComponentsData, "VehicleComponent");
-            i && (this.MaxSeatCount = i.SeatCount, this.DriverSeat = i.DriverSeat !== VehicleInfoDefines_1.INVALID_SEAT ? i.DriverSeat : -1, i.VehicleTypedConfig) && (this.TrialAttributeId = i.VehicleTypedConfig.TrialAttributeId)
+            i && (this.MaxSeatCount = i.SeatCount, this.DriverSeat = i.DriverSeat !== VehicleInfoDefines_1.INVALID_SEAT ? i.DriverSeat : -1, i.VehicleTypedConfig) && (this._4f = i.VehicleTypedConfig.TrialAttributeId)
         }
         return !0
     }
@@ -126,16 +128,16 @@ let BaseVehiclePerformComponent = BaseVehiclePerformComponent_1 = class BaseVehi
         var r, o = this.DriverSeat === t,
             s = new VehicleInfoDefines_1.VehiclePassengerInfo,
             n = (s.VehicleEntity = this.Entity, s.PassengerEntity = e, s.VehicleType = this.VehicleType, s.IsDriver = o, s.Seat = t, e.GetComponent(0)),
-            h = e.GetComponent(245),
+            h = e.GetComponent(246),
             a = this.Entity.GetComponent(1),
             _ = this.CreatureData.GetPbDataId(),
-            h = (o && (r = n.GetPlayerId(), a?.SetAutonomous(r === ModelManager_1.ModelManager.CreatureModel.GetPlayerId()), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Vehicle", 50, "[BaseVehicleComp] 进入载具设置移动主控", ["v", r === ModelManager_1.ModelManager.CreatureModel.GetPlayerId()]), h?.VehicleEntity && h.VehicleEntity !== this.Entity && (a = h.VehicleEntity.GetComponent(249), r = h.VehicleEntity.GetComponent(0), Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[BaseVehicleComp] 进入载具时乘客已在其他载具上", ["Passenger", n.GetPbDataId()], ["OldVehicle", r?.GetPbDataId()], ["NewVehicle", _]), a?.Leave(e, 1)), this.SeatInfoMap.get(t));
+            h = (o && (r = n.GetPlayerId(), a?.SetAutonomous(r === ModelManager_1.ModelManager.CreatureModel.GetPlayerId()), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Vehicle", 50, "[BaseVehicleComp] 进入载具设置移动主控", ["v", r === ModelManager_1.ModelManager.CreatureModel.GetPlayerId()]), h?.VehicleEntity && h.VehicleEntity !== this.Entity && (a = h.VehicleEntity.GetComponent(250), r = h.VehicleEntity.GetComponent(0), Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[BaseVehicleComp] 进入载具时乘客已在其他载具上", ["Passenger", n.GetPbDataId()], ["OldVehicle", r?.GetPbDataId()], ["NewVehicle", _]), a?.Leave(e, 1)), this.SeatInfoMap.get(t));
         if (h) {
             if (h.PassengerEntity === e) return;
             n = h.PassengerEntity.GetComponent(0);
             Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[BaseVehicleComp] 进入载具时目标位置已有实体", ["Vehicle", _], ["OldPassenger", n?.GetPbDataId()], ["NewPassenger", e.GetComponent(0)?.GetPbDataId()], ["Seat", t]), this.Leave(h.PassengerEntity, 1)
         }
-        this.PassengerInfoMap.set(e.Id, s), this.SeatInfoMap.set(t, s), o && (this.Driver = e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "[BaseVehicleComp] 进入载具", ["V_PbDataId", _], ["V_CreatureId", this.CreatureData.GetCreatureDataId()], ["P_PbDataId", e.GetComponent(0)?.GetPbDataId()], ["P_CreatureId", e.GetComponent(0)?.GetCreatureDataId()], ["P_PlayerId", e.GetComponent(0)?.GetPlayerId()], ["Seat", t], ["isDriver", o]), this.AddTrialAttributeModifier(s), this.EnterVehiclePerform(s), EventSystem_1.EventSystem.EmitWithTarget(e, EventDefine_1.EEventName.OnEnterVehicle, s, i), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, s, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterVehicle, s, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVehicleBeenEntered, s, i), this.Entity.GetComponent(251)?.StartForceDisableAnimOptimization2(7)
+        this.PassengerInfoMap.set(e.Id, s), this.SeatInfoMap.set(t, s), o && (this.Driver = e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "[BaseVehicleComp] 进入载具", ["V_PbDataId", _], ["V_CreatureId", this.CreatureData.GetCreatureDataId()], ["P_PbDataId", e.GetComponent(0)?.GetPbDataId()], ["P_CreatureId", e.GetComponent(0)?.GetCreatureDataId()], ["P_PlayerId", e.GetComponent(0)?.GetPlayerId()], ["Seat", t], ["isDriver", o]), this.AddTrialAttributeModifier(s), this.EnterVehiclePerform(s), EventSystem_1.EventSystem.EmitWithTarget(e, EventDefine_1.EEventName.OnEnterVehicle, s, i), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered, s, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterVehicle, s, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVehicleBeenEntered, s, i), this.Entity.GetComponent(252)?.StartForceDisableAnimOptimization2(7)
     }
     TryLeave(e, t = 0) {
         return !!this.LeaveConditionCheck(e) && (e.GetComponent(1)?.CreatureData?.IsRole() ? this.mgg(e, t, 0) : this.fgg(e, t, 0), !0)
@@ -152,7 +154,7 @@ let BaseVehiclePerformComponent = BaseVehiclePerformComponent_1 = class BaseVehi
     }
     Leave(e, t = 0, i = !1) {
         var r = this.PassengerInfoMap.get(e.Id);
-        r && (r.ExitType = t, 3 !== r.ExitType) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "[BaseVehicleComp] 退出载具", ["V_PbDataId", this.CreatureData?.GetPbDataId()], ["V_CreatureId", this.CreatureData?.GetCreatureDataId()], ["P_PbDataId", e.GetComponent(0)?.GetPbDataId()], ["P_CreatureId", e.GetComponent(0)?.GetCreatureDataId()], ["P_PlayerId", e.GetComponent(0)?.GetPlayerId()], ["Seat", r.Seat], ["isDriver", r.IsDriver], ["ExitType", r.ExitType]), this.LeaveVehiclePerform(r), this.RemoveTrialAttributeModifier(r), r.IsLeaving = !0, EventSystem_1.EventSystem.EmitWithTarget(e, EventDefine_1.EEventName.OnLeaveVehicle, r, i), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, r, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLeaveVehicle, r, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVehicleBeenLeaved, r, i), this.PassengerInfoMap.delete(e.Id), this.SeatInfoMap.delete(r.Seat), e === this.Driver && (this.Driver = void 0), 0 === this.PassengerInfoMap.size) && this.Entity.GetComponent(251)?.CancelForceDisableAnimOptimization(7)
+        r && (r.ExitType = t, 3 !== r.ExitType) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "[BaseVehicleComp] 退出载具", ["V_PbDataId", this.CreatureData?.GetPbDataId()], ["V_CreatureId", this.CreatureData?.GetCreatureDataId()], ["P_PbDataId", e.GetComponent(0)?.GetPbDataId()], ["P_CreatureId", e.GetComponent(0)?.GetCreatureDataId()], ["P_PlayerId", e.GetComponent(0)?.GetPlayerId()], ["Seat", r.Seat], ["isDriver", r.IsDriver], ["ExitType", r.ExitType]), this.LeaveVehiclePerform(r), this.RemoveTrialAttributeModifier(r), r.IsLeaving = !0, EventSystem_1.EventSystem.EmitWithTarget(e, EventDefine_1.EEventName.OnLeaveVehicle, r, i), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved, r, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLeaveVehicle, r, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVehicleBeenLeaved, r, i), this.PassengerInfoMap.delete(e.Id), this.SeatInfoMap.delete(r.Seat), e === this.Driver && (this.Driver = void 0), 0 === this.PassengerInfoMap.size) && this.Entity.GetComponent(252)?.CancelForceDisableAnimOptimization(7)
     }
     ResetVehicleConfig(e = !1) {
         this.Config = this.ConfigInternal?.DeepCopy(), e && this.RefreshMoveConfigFromVehicleConfig()
@@ -204,7 +206,7 @@ let BaseVehiclePerformComponent = BaseVehiclePerformComponent_1 = class BaseVehi
     }
     EnterConditionCheck(e, t, i = !0) {
         var r = e.GetComponent(0);
-        return t < 0 || t >= this.MaxSeatCount ? (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 座位不合法", ["P_PbDataId", r?.GetPbDataId()], ["V_PbDataId", this.CreatureData?.GetPbDataId()], ["Seat", t]), !1) : this.SeatInfoMap.has(t) ? (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 目标座位已被占用", ["P_PbDataId", r?.GetPbDataId()], ["V_PbDataId", this.CreatureData?.GetPbDataId()], ["Seat", t]), !1) : this.CanBeenManipulated || this.DriverSeat !== t ? !(!(e = e.GetComponent(245)) || e.IsOnVehicle) || (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 没有驾驶组件 或 已经处于载具上", ["P_PbDataId", r?.GetPbDataId()], ["V_PbDataId", this.CreatureData?.GetPbDataId()], ["HasDriverComp", !!e], ["Seat", t]), !1) : (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 自动驾驶的载具不能乘坐驾驶位", ["P_PbDataId", r?.GetPbDataId()], ["V_PbDataId", this.CreatureData?.GetPbDataId()], ["Seat", t]), !1)
+        return t < 0 || t >= this.MaxSeatCount ? (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 座位不合法", ["P_PbDataId", r?.GetPbDataId()], ["V_PbDataId", this.CreatureData?.GetPbDataId()], ["Seat", t]), !1) : this.SeatInfoMap.has(t) ? (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 目标座位已被占用", ["P_PbDataId", r?.GetPbDataId()], ["V_PbDataId", this.CreatureData?.GetPbDataId()], ["Seat", t]), !1) : this.CanBeenManipulated || this.DriverSeat !== t ? !(!(e = e.GetComponent(246)) || e.IsOnVehicle) || (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 没有驾驶组件 或 已经处于载具上", ["P_PbDataId", r?.GetPbDataId()], ["V_PbDataId", this.CreatureData?.GetPbDataId()], ["HasDriverComp", !!e], ["Seat", t]), !1) : (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 自动驾驶的载具不能乘坐驾驶位", ["P_PbDataId", r?.GetPbDataId()], ["V_PbDataId", this.CreatureData?.GetPbDataId()], ["Seat", t]), !1)
     }
     LeaveConditionCheck(e, t = !0) {
         var i = e.GetComponent(0);
@@ -212,8 +214,8 @@ let BaseVehiclePerformComponent = BaseVehiclePerformComponent_1 = class BaseVehi
     }
     EnterVehiclePerform(e) {}
     LeaveVehiclePerform(e) {}
-    SetGravityDirectForVehicle(e) {}
-    SetGravityDirectForVehicleWithoutRotate(e) {}
+    SetGravityDirectForVehicle(e, t = 0, i) {}
+    SetGravityDirectForVehicleWithoutRotate(e, t = 0) {}
     IsDriver(e) {
         return this.Driver === e
     }
@@ -229,18 +231,17 @@ let BaseVehiclePerformComponent = BaseVehiclePerformComponent_1 = class BaseVehi
         return e === VehicleInfoDefines_1.INVALID_SEAT ? !!this.PassengerInfoMap.size : this.SeatInfoMap.has(e)
     }
     GetVehicleVelocity(e) {}
-    CheckIsDriverAndHasAuthority(e) {
+    Pug(e) {
         var t;
-        return !(!this.TrialAttributeId || !e.IsDriver || !((t = e.PassengerEntity?.GetComponent(0)) && t.IsRole() && (t = e.PassengerEntity?.GetComponent(225)) && t.HasBuffAuthority()))
+        return !(!this._4f || !e.IsDriver || !((t = e.PassengerEntity?.GetComponent(0)) && t.IsRole() && (t = e.PassengerEntity?.GetComponent(226)) && t.HasBuffAuthority()))
     }
     AddTrialAttributeModifier(e) {
-        this.CheckIsDriverAndHasAuthority(e) && this.OnAddTrialAttributeModifier(e)
+        var t;
+        this.Pug(e) && ((e = ConfigManager_1.ConfigManager.MotorConfig.GetTrialMotorConfig(this._4f)) ? 0 !== e.Level && ((t = ConfigManager_1.ConfigManager.MotorConfig.GetMotorLevelConfig(e.Level)) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 85, "添加试用属性Modifier", ["Level", this._4f]), FormationAttributeController_1.FormationAttributeController.AddSpeedModifier(this.u4f, 14, 0, t.NitrogenRecoverRate, 1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 85, "无效的等级", ["Level", e.Level])) : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 85, "无效的试用属性", ["Id", this._4f]))
     }
-    OnAddTrialAttributeModifier(e) {}
     RemoveTrialAttributeModifier(e) {
-        this.CheckIsDriverAndHasAuthority(e) && this.OnRemoveTrialAttributeModifier(e)
+        this.Pug(e) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 85, "移除试用属性Modifier", ["Id", this._4f]), FormationAttributeController_1.FormationAttributeController.RemoveSpeedModifier(this.u4f, 14))
     }
-    OnRemoveTrialAttributeModifier(e) {}
 };
-BaseVehiclePerformComponent.PrePerformHandleGenerator = exports.ALWAYS_SUCCESS_VEHICLE_PREPERFORM_HANDLE, BaseVehiclePerformComponent = BaseVehiclePerformComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(249)], BaseVehiclePerformComponent), exports.BaseVehiclePerformComponent = BaseVehiclePerformComponent;
+BaseVehiclePerformComponent.PrePerformHandleGenerator = exports.ALWAYS_SUCCESS_VEHICLE_PREPERFORM_HANDLE, BaseVehiclePerformComponent = BaseVehiclePerformComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(250)], BaseVehiclePerformComponent), exports.BaseVehiclePerformComponent = BaseVehiclePerformComponent;
 //# sourceMappingURL=BaseVehiclePerformComponent.js.map

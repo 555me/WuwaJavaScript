@@ -4,8 +4,7 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.FightPhotoLevelData = void 0;
 const PhotoFightActivityById_1 = require("../../../../../../Core/Define/ConfigQuery/PhotoFightActivityById"),
     LocalStorage_1 = require("../../../../../Common/LocalStorage"),
-    LocalStorageDefine_1 = require("../../../../../Common/LocalStorageDefine"),
-    ConfigManager_1 = require("../../../../../Manager/ConfigManager");
+    LocalStorageDefine_1 = require("../../../../../Common/LocalStorageDefine");
 class FightPhotoLevelData {
     constructor(t) {
         this.Lo = void 0, this.Wke = [], this.S6d = void 0, this.P4e = !1, this.jqc = !1, this.Lo = t
@@ -29,14 +28,7 @@ class FightPhotoLevelData {
         return this.S6d
     }
     SetRoleIdList(t) {
-        if (0 === t.length) {
-            var e = this.LevelGroupData.TargetRoleId;
-            for (const i of this.TrialRoleList)
-                if (ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(i).ParentId === e) {
-                    this.Wke = [i];
-                    break
-                }
-        } else this.Wke = t
+        0 === t.length ? this.Wke = this.Lo.PreSelectRoleList : this.Wke = t
     }
     GetRoleIdList() {
         return this.Wke
@@ -85,6 +77,9 @@ class FightPhotoLevelData {
     }
     get LoadingId() {
         return this.Lo.LoadingId
+    }
+    get TargetRoles() {
+        return this.Lo.TargetRoles
     }
 }
 exports.FightPhotoLevelData = FightPhotoLevelData;

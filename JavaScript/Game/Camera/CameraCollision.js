@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", {
     value: !0
-}), exports.CameraCollision = void 0;
+}), exports.CameraCollision = exports.OcclusionDitherData = void 0;
 const UE = require("ue"),
     Log_1 = require("../../Core/Common/Log"),
     QueryTypeDefine_1 = require("../../Core/Define/QueryTypeDefine"),
@@ -22,9 +22,15 @@ const UE = require("ue"),
     PROFILE_KEY2 = "FightCameraLogicComponent_CheckCollision_Npc",
     PROFILE_KEY3 = "FightCameraLogicComponent_CheckCollision_Camera_Caught_PlayerLocation",
     PROFILE_KEY4 = "FightCameraLogicComponent_CheckCollision_Player";
+class OcclusionDitherData {
+    constructor() {
+        this.CurrentValue = 0, this.TargetCameraDitherValue = 0, this.TargetOcclusionDitherValue = 0, this.InterpSpeed = 0
+    }
+}
+exports.OcclusionDitherData = OcclusionDitherData;
 class CameraCollision {
     constructor() {
-        this.Hh = void 0, this.Tae = void 0, this.Lae = void 0, this.Fse = void 0, this.Hse = void 0, this.jse = void 0, this.Dae = void 0, this.Rae = void 0, this.Tdc = Vector_1.Vector.Create(), this._ae = Vector_1.Vector.Create(), this.uae = Vector_1.Vector.Create(), this.Uae = Vector_1.Vector.Create(), this.Aae = Vector_1.Vector.Create(), this.Pae = Vector_1.Vector.Create(), this.xae = Vector_1.Vector.Create(), this.wae = Vector_1.Vector.Create(), this.Bae = Vector_1.Vector.Create(), this.bae = Vector_1.Vector.Create(), this.Lz = Vector_1.Vector.Create(), this.qae = 0, this.Gae = 0, this.Nae = 0, this.Oae = !1, this.kae = !1, this.IsLeftCollision = !1, this.IsRightCollision = !1, this.IsOpenBlend = !0, this.Zrh = 0, this.CurrentBlendState = 0, this.Fae = 0, this.Vae = 0, this.Hae = 0, this.jae = 0, this.Wae = 0, this._pa = 0, this.x6C = new UniqueLockingHandler_1.UniqueLockingHandler, this.B6C = new UniqueLockingHandler_1.UniqueLockingHandler, this.IsPlayerXRayEnable = !0, this.Kae = new Set, this.Qae = new Map, this.GmCameraCollisionEnable = !0, this.GmNpcDitherEnable = !0
+        this.Hh = void 0, this.Tae = void 0, this.Lae = void 0, this.Fse = void 0, this.Hse = void 0, this.jse = void 0, this.Dae = void 0, this.Rae = void 0, this.wvp = !1, this.Tdc = Vector_1.Vector.Create(), this._ae = Vector_1.Vector.Create(), this.uae = Vector_1.Vector.Create(), this.Uae = Vector_1.Vector.Create(), this.Aae = Vector_1.Vector.Create(), this.Pae = Vector_1.Vector.Create(), this.xae = Vector_1.Vector.Create(), this.wae = Vector_1.Vector.Create(), this.Bae = Vector_1.Vector.Create(), this.bae = Vector_1.Vector.Create(), this.Lz = Vector_1.Vector.Create(), this.qae = 0, this.Gae = 0, this.Nae = 0, this.Oae = !1, this.kae = !1, this.IsLeftCollision = !1, this.IsRightCollision = !1, this.IsOpenBlend = !0, this.Zrh = 0, this.CurrentBlendState = 0, this.Fae = 0, this.Vae = 0, this.Hae = 0, this.jae = 0, this.Wae = 0, this._pa = 0, this.x6C = new UniqueLockingHandler_1.UniqueLockingHandler, this.B6C = new UniqueLockingHandler_1.UniqueLockingHandler, this.IsPlayerXRayEnable = !0, this.Kae = new Set, this.Qae = new Map, this.GmCameraCollisionEnable = !0, this.GmNpcDitherEnable = !0, this.IsActiveOcclusionDither = !0, this.Pvp = new Map, this.Avp = [], this.Uvp = new Set
     }
     Init(t) {
         this.Hh = t
@@ -42,13 +48,13 @@ class CameraCollision {
         this.Wae = t * t * PROBE_RATIO, this._pa = i
     }
     Clear() {
-        this.Fse && (this.Fse.Dispose(), this.Fse = void 0), this.Hse && (this.Hse.Dispose(), this.Hse = void 0), this.jse && (this.jse.Dispose(), this.jse = void 0), this.Dae && (this.Dae.Dispose(), this.Dae = void 0), this.Rae && (this.Rae.Dispose(), this.Rae = void 0), this.Oae = !1, this.kae = !1, this.IsLeftCollision = !1, this.IsRightCollision = !1, this.Kae.clear()
+        this.Fse && (this.Fse.Dispose(), this.Fse = void 0), this.Hse && (this.Hse.Dispose(), this.Hse = void 0), this.jse && (this.jse.Dispose(), this.jse = void 0), this.Dae && (this.Dae.Dispose(), this.Dae = void 0), this.Rae && (this.Rae.Dispose(), this.Rae = void 0), this.Oae = !1, this.kae = !1, this.IsLeftCollision = !1, this.IsRightCollision = !1, this.Kae.clear(), this.Pvp.clear(), this.Uvp.clear(), this.Avp.length = 0
     }
     ResetBlendData() {
         this.CurrentBlendState = 0
     }
     CheckCollision(t, i, s) {
-        return this.Pae.DeepCopy(i), this.IsCameraCollisionEnable() && this.GmCameraCollisionEnable && (this.pae(), this.Xae(t, i), this.$ae(t, i), this.Yae(), this.Jae(t, i), this.zae(t, i, s)), this.Zae(), this.ehe(t), this.Pae
+        return this.Pae.DeepCopy(i), this.IsCameraCollisionEnable() && this.GmCameraCollisionEnable && (this.pae(), this.Xae(t, i), this.$ae(t, i), this.Yae(), this.Jae(t, i), this.zae(t, i, s)), this.ResetAllOcclusionDither(), this.Zae(), this.Dvp(t), this.ehe(), this.xvp(), this.CalculateAllOcclusionDitherValue(s), this.Bvp(), this.Pae
     }
     Xae(t, i) {
         if (this.Tdc.DeepCopy(this.Hh.GravityDirect), this._ae.DeepCopy(t), this.uae.DeepCopy(i), this.Fse.WorldContextObject = GlobalData_1.GlobalData.World, this.Fse.Radius = this.Hh.CurrentCollisionSize, this.Lae) {
@@ -108,10 +114,10 @@ class CameraCollision {
                 this.Pae.DeepCopy(i)
         }
     }
-    static cDg(t, i) {
+    cDg(t, i) {
         const s = t.GetEntityNoBlueprint()?.CheckGetComponent(0)?.GetCreatureDataId();
         if (s) {
-            t = ModelManager_1.ModelManager.CameraModel.DitherEntityGroups.GetSet(s);
+            t = this.Hh.CameraModel.DitherEntityGroups.GetSet(s);
             if (t && 0 !== t.length)
                 for (const s of t) {
                     var h = ModelManager_1.ModelManager.CreatureModel.GetEntity(s);
@@ -126,25 +132,22 @@ class CameraCollision {
                 i = this.Dae.HitResult.GetHitCount();
             if (t) {
                 this.ahe(this.Dae.HitResult);
-                for (var [s, h] of this.Qae) this.hhe(s) ? (s.SetDitherEffect(1, 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, `[NPC Dither] 存在忽略Tag,恢复Npc'${s?.GetName()}'Dither`)) : (h = this.lhe(s, h), s.SetDitherEffect(h, 1), CameraCollision.cDg(s, h), (h = this.Kae.has(s)) && this.Kae.delete(s), this.Kae.add(s), h || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[NPC Dither] 应用Npc Dither", ["actor?.GetName()", s?.GetName()]))
+                for (var [s, h] of this.Qae) this.hhe(s) ? (this.kvp(s, 1, 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, `[NPC Dither] 存在忽略Tag,恢复Npc'${s?.GetName()}'Dither`)) : (h = this.lhe(s, h), this.kvp(s, h, 0), (h = this.Kae.has(s)) && this.Kae.delete(s), this.Kae.add(s), h || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[NPC Dither] 应用Npc Dither", ["actor?.GetName()", s?.GetName()]))
             }
             var e = this.Kae.values();
             for (let t = 0; t < this.Kae.size - i; t++) {
                 var r = e.next().value;
-                CameraCollision.IsCharacterRenderingType(r) && (r.SetDitherEffect(1, 1), CameraCollision.cDg(r, 1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 57, `[NPC Dither] 恢复Npc'${r?.GetName()}'Dither`), this.Kae.delete(r)
+                CameraCollision.IsCharacterRenderingType(r) && (this.kvp(r, 1, 0), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 57, `[NPC Dither] 恢复Npc'${r?.GetName()}'Dither`), this.Kae.delete(r)
             }
         } else 0 < this.Kae.size && (this.Kae.forEach(t => {
-            t?.IsValid() && (t.SetDitherEffect(1, 1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 57, `[NPC Dither] 禁用Npc虚化时恢复Npc'${t?.GetName()}'Dither`)
+            t?.IsValid() && (this.kvp(t, 1, 0), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 57, `[NPC Dither] 禁用Npc虚化时恢复Npc'${t?.GetName()}'Dither`)
         }), this.Kae.clear())
     }
-    ehe(t) {
-        this.IsPlayerXRayEnable && (this.Rae.HitResult?.Clear(), this.Rae.WorldContextObject = GlobalData_1.GlobalData.World, this.Rae.Radius = PLAYER_COLLISION_RADUIS, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.Rae, this.Pae), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.Rae, t), TraceElementCommon_1.TraceElementCommon.SphereTrace(this.Rae, PROFILE_KEY4)) && this._he(this.Rae.HitResult) ? this.Tae?.CharacterActorComponent?.SetActorXRayState(!0) : this.Tae?.CharacterActorComponent?.SetActorXRayState(!1)
+    ehe() {
+        this.IsPlayerXRayEnable && this.wvp && this._he(this.Rae.HitResult) ? this.Tae?.CharacterActorComponent?.SetActorXRayState(!0) : this.Tae?.CharacterActorComponent?.SetActorXRayState(!1)
     }
     ResetAllNpcDither() {
-        for (const t of this.Kae) {
-            if (!t?.IsValid()) return;
-            t.SetDitherEffect(1, 1)
-        }
+        for (const t of this.Kae) t?.IsValid() && this.kvp(t, 1, 0);
         this.Kae.clear()
     }
     pae() {
@@ -162,11 +165,11 @@ class CameraCollision {
     }
     hhe(t) {
         t = t.GetEntityNoBlueprint();
-        return !(!t?.Valid || !t.GetComponent(220)?.HasAnyTag([-1151151013, -1636232993]) && !t.GetComponent(201)?.IsNpcIgnoreCameraHide)
+        return !(!t?.Valid || !t.GetComponent(221)?.HasAnyTag([-1151151013, -1636232993]) && !t.GetComponent(202)?.IsNpcIgnoreCameraHide)
     }
     nhe() {
         var t, i;
-        MathUtils_1.MathUtils.IsNearlyZero(ModelManager_1.ModelManager.CameraModel.CameraDitherStartHideDistance, MathUtils_1.MathUtils.KindaSmallNumber) || MathUtils_1.MathUtils.IsNearlyEqual(this.Hae, ModelManager_1.ModelManager.CameraModel.CameraDitherStartHideDistance) && MathUtils_1.MathUtils.IsNearlyEqual(this.jae, this.Hh.Fov) || (this.Hae = ModelManager_1.ModelManager.CameraModel.CameraDitherStartHideDistance, this.jae = this.Hh.Fov, t = this.Hae, i = this.Hh.CameraActor.CameraComponent.AspectRatio, i = MathUtils_1.MathUtils.VerticalFovToHorizontally(this.Hh.Fov, i), i = Math.sin(i / 2 * MathUtils_1.MathUtils.DegToRad) * t * 2, this.Vae = MathUtils_1.MathUtils.GetTriangleCircumradius(t, t, i))
+        MathUtils_1.MathUtils.IsNearlyZero(this.Hh.CameraModel.CameraDitherStartHideDistance, MathUtils_1.MathUtils.KindaSmallNumber) || MathUtils_1.MathUtils.IsNearlyEqual(this.Hae, this.Hh.CameraModel.CameraDitherStartHideDistance) && MathUtils_1.MathUtils.IsNearlyEqual(this.jae, this.Hh.Fov) || (this.Hae = this.Hh.CameraModel.CameraDitherStartHideDistance, this.jae = this.Hh.Fov, t = this.Hae, i = this.Hh.CameraActor.CameraComponent.AspectRatio, i = MathUtils_1.MathUtils.VerticalFovToHorizontally(this.Hh.Fov, i), i = Math.sin(i / 2 * MathUtils_1.MathUtils.DegToRad) * t * 2, this.Vae = MathUtils_1.MathUtils.GetTriangleCircumradius(t, t, i))
     }
     she() {
         this.Hh.CameraForward.Normalize(), this.Hh.CameraForward.Multiply(this.Vae, this.Lz), this.Pae.Addition(this.Lz, this.xae)
@@ -181,7 +184,7 @@ class CameraCollision {
                 if (!e?.主角蓝透) {
                     if (h && h.CapsuleComponent && h.CapsuleComponent.GetCollisionObjectType() === QueryTypeDefine_1.KuroCollisionChannel.Vehicle) {
                         e = h.GetEntityNoBlueprint();
-                        if (!e || !e.GetComponent(266) || 0 < ModelManager_1.ModelManager.VehicleModel.MaterialControllerHandles.size) {
+                        if (!e || !e.GetComponent(267) || 0 < ModelManager_1.ModelManager.VehicleModel.MaterialControllerHandles.size) {
                             this.Kae.delete(h);
                             continue
                         }
@@ -200,7 +203,7 @@ class CameraCollision {
             h = this.Hh.StartHideDistance,
             e = this.Hh.StartDitherValue;
         var r;
-        return t.CapsuleComponent.GetCollisionObjectType() === QueryTypeDefine_1.KuroCollisionChannel.PawnMonster ? (r = t.GetEntityNoBlueprint()?.GetComponent(3)) && (s = r.CompleteHideDistance, h = r.StartHideDistance, e = r.StartDitherValue) : t.CapsuleComponent.GetCollisionObjectType() === QueryTypeDefine_1.KuroCollisionChannel.Vehicle && (r = t.GetEntityNoBlueprint()?.GetComponent(250)) && 0 < r.StartHideDistance && (s = r.CompleteHideDistance, h = r.StartHideDistance, e = r.StartDitherValue), MathUtils_1.MathUtils.RangeClamp(i, s, h, MIN_DITHER, e)
+        return t.CapsuleComponent.GetCollisionObjectType() === QueryTypeDefine_1.KuroCollisionChannel.PawnMonster ? (r = t.GetEntityNoBlueprint()?.GetComponent(3)) && (s = r.CompleteHideDistance, h = r.StartHideDistance, e = r.StartDitherValue) : t.CapsuleComponent.GetCollisionObjectType() === QueryTypeDefine_1.KuroCollisionChannel.Vehicle && (r = t.GetEntityNoBlueprint()?.GetComponent(251)) && 0 < r.StartHideDistance && (s = r.CompleteHideDistance, h = r.StartHideDistance, e = r.StartDitherValue), MathUtils_1.MathUtils.RangeClamp(i, s, h, MIN_DITHER, e)
     }
     the(i, t, s) {
         if (i.Z > t.Z) return 0;
@@ -253,6 +256,68 @@ class CameraCollision {
     GetIsMiddleCollision() {
         return this.Oae
     }
-}
-exports.CameraCollision = CameraCollision;
+    CheckIsOcclusionDitherActiveActor(t) {
+        return !0 === (t.GetEntityNoBlueprint()?.GetComponent(3)?.OcclusionDitherConfig)?.IsEnableOcclusionDither
+    }
+    CheckOcclusionDitherActive(t) {
+        var i;
+        return !!this.IsActiveOcclusionDither && !!(t = t.GetEntityNoBlueprint())?.Valid && !((i = t?.GetComponent(3)?.OcclusionDitherConfig)?.IgnoreOcclusionDitherTag && t.GetComponent(221)?.HasTag(i?.IgnoreOcclusionDitherTag?.TagId) || !0 !== i?.IsEnableOcclusionDither)
+    }
+    CalculateAllOcclusionDitherValue(a) {
+        this.Pvp.forEach((t, i) => {
+            var s, h, e, r;
+            t && (s = t.CurrentValue, h = t.TargetOcclusionDitherValue, e = t.TargetCameraDitherValue, r = t.InterpSpeed, t.CurrentValue = MathUtils_1.MathUtils.Lerp(s, Math.min(h, e), r * a))
+        })
+    }
+    GetActorInterpSpeed(t) {
+        return t.GetEntityNoBlueprint()?.GetComponent(3)?.OcclusionDitherConfig?.OcclusionDitherInterpSpeed ?? 1
+    }
+    ResetAllOcclusionDither() {
+        this.Uvp.forEach(t => {
+            t = this.Pvp.get(t);
+            t && (t.TargetCameraDitherValue = 1, t.TargetOcclusionDitherValue = 1)
+        }), this.Uvp.clear(), this.Avp.length = 0
+    }
+    SetOcclusionDitherTargetValue(t, i) {
+        let s = this.Pvp.get(t);
+        s || (s = {
+            CurrentValue: 1,
+            TargetCameraDitherValue: 1,
+            TargetOcclusionDitherValue: 1,
+            InterpSpeed: this.GetActorInterpSpeed(t)
+        }, this.Pvp.set(t, s)), s.TargetOcclusionDitherValue = i, this.Uvp.add(t)
+    }
+    SetCameraDitherTargetValue(t, i) {
+        let s = this.Pvp.get(t);
+        s || (s = {
+            CurrentValue: 1,
+            TargetCameraDitherValue: 1,
+            TargetOcclusionDitherValue: 1,
+            InterpSpeed: this.GetActorInterpSpeed(t)
+        }, this.Pvp.set(t, s)), s.TargetCameraDitherValue = i, this.Uvp.add(t)
+    }
+    xvp() {
+        if (this.IsActiveOcclusionDither) {
+            var i = this.Rae.HitResult,
+                s = i.GetHitCount();
+            for (let t = 0; t < s; ++t) {
+                var h, e = i.Actors.Get(t);
+                !e || i.Components.Get(t)?.ComponentHasTag(CameraCollision.TagIgnoreOcclusionDither) || e instanceof UE.Object && e.IsValid() && CameraCollision.IsCharacterRenderingType(e) && this.CheckOcclusionDitherActive(e) && (h = e.GetEntityNoBlueprint()?.GetComponent(3)?.OcclusionDitherConfig, this.SetOcclusionDitherTargetValue(e, h?.OcclusionDitherValue ?? 1))
+            }
+        }
+    }
+    Bvp() {
+        this.Pvp.forEach((t, i) => {
+            var s;
+            CameraCollision.IsCharacterRenderingType(i) ? (s = t.CurrentValue, 1 <= t.TargetCameraDitherValue && 1 <= t.TargetOcclusionDitherValue && MathUtils_1.MathUtils.IsNearlyEqual(s, 1, MathUtils_1.MathUtils.KindaSmallNumber) ? (i.SetDitherEffect(1, 1), this.cDg(i, 1), this.Avp.push(i)) : (i.SetDitherEffect(s, 1), this.cDg(i, s))) : this.Avp.push(i)
+        });
+        for (const t of this.Avp) this.Pvp.delete(t)
+    }
+    kvp(t, i, s) {
+        this.CheckIsOcclusionDitherActiveActor(t) ? 1 === s ? this.SetOcclusionDitherTargetValue(t, i) : 0 === s && this.SetCameraDitherTargetValue(t, i) : (t.SetDitherEffect(i, 1), this.cDg(t, i))
+    }
+    Dvp(t) {
+        (this.IsPlayerXRayEnable || this.IsActiveOcclusionDither) && (this.Rae.HitResult?.Clear(), this.Rae.WorldContextObject = GlobalData_1.GlobalData.World, this.Rae.Radius = PLAYER_COLLISION_RADUIS, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.Rae, this.Pae), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.Rae, t), this.wvp = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.Rae, PROFILE_KEY4))
+    }
+}(exports.CameraCollision = CameraCollision).TagIgnoreOcclusionDither = new UE.FName("Ignore_Occlusion_Dither");
 //# sourceMappingURL=CameraCollision.js.map

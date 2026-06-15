@@ -31,7 +31,7 @@ class RhythmGameCamera {
             }, t ? this.hVC(s, i.EnterTime) : this.lVC(i.ExitTime))
         }
     }
-    OnInit(t) {
+    OnInit(t, i) {
         this.Ic = t, this.pIC = ControllerHolder_1.ControllerHolder.RhythmGameController.GetRhythmGameShipController(), this.z_C(), cpp_1.FKuroGameBudgetAllocatorInterface.AddAssistantActor(this.Ic), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRhythmGameStartPhase, this.rVC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRhythmGameEndPhase, this.nVC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRhythmGameFreePhase, this.aVC)
     }
     z_C() {

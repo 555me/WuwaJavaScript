@@ -22,7 +22,7 @@ const UE = require("ue"),
     PhantomManagerConfigNewSettingItem_1 = require("./Item/PhantomManagerConfigNewSettingItem");
 class PhantomManageConfigNewView extends UiTabViewBase_1.UiTabViewBase {
     constructor() {
-        super(...arguments), this.sGu = void 0, this.aGu = void 0, this.WEp = !1, this.ulC = new Map, this.clC = [], this.HgC = [], this.uU1 = -1, this.ConfigData = void 0, this.FetterUseBtn = void 0, this.LevelSequence = void 0, this.dlC = !1, this.flC = () => {
+        super(...arguments), this.sGu = void 0, this.aGu = void 0, this.jTp = !1, this.ulC = new Map, this.clC = [], this.HgC = [], this.uU1 = -1, this.ConfigData = void 0, this.FetterUseBtn = void 0, this.LevelSequence = void 0, this.dlC = !1, this.flC = () => {
             var t = this.ConfigData.DownFiveStarSwitch,
                 e = t ? 1 : 0;
             const i = new LogReportDefine_1.PhantomDiscardPlanAutoDiscardFiveReport;
@@ -181,7 +181,7 @@ class PhantomManageConfigNewView extends UiTabViewBase_1.UiTabViewBase {
         return this.ulC.set(this.uU1, i), i
     }
     HMC(t, e) {
-        t ? (this.LevelSequence.IsPlayingSequence("Off") && this.LevelSequence.StopSequenceByKey("Off", !1, !0), e ? (this.GetItem(9)?.SetUIActive(!1), this.GetItem(15)?.SetUIActive(!0)) : this.WEp !== t && (this.GetItem(15)?.SetUIActive(!1), this.LevelSequence.PlayOrReplaySequenceByName("Press"))) : (this.LevelSequence.IsPlayingSequence("Press") && this.LevelSequence.StopSequenceByKey("Press", !1, !0), e ? (this.GetItem(9).SetUIActive(!1), this.GetItem(15)?.SetUIActive(!1)) : this.WEp !== t && (this.GetItem(15)?.SetUIActive(!1), this.LevelSequence.PlayOrReplaySequenceByName("Off"))), this.WEp = t
+        t ? (this.LevelSequence.IsPlayingSequence("Off") && this.LevelSequence.StopSequenceByKey("Off", !1, !0), e ? (this.GetItem(9)?.SetUIActive(!1), this.GetItem(15)?.SetUIActive(!0)) : this.jTp !== t && (this.GetItem(15)?.SetUIActive(!1), this.LevelSequence.PlayOrReplaySequenceByName("Press"))) : (this.LevelSequence.IsPlayingSequence("Press") && this.LevelSequence.StopSequenceByKey("Press", !1, !0), e ? (this.GetItem(9).SetUIActive(!1), this.GetItem(15)?.SetUIActive(!1)) : this.jTp !== t && (this.GetItem(15)?.SetUIActive(!1), this.LevelSequence.PlayOrReplaySequenceByName("Off"))), this.jTp = t
     }
     glC() {
         ControllerHolder_1.ControllerHolder.PhantomBattleController.RequestPhBaPlanSetFiveStarSwitch().then(t => {

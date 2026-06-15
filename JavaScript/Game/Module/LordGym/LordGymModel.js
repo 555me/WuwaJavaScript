@@ -19,130 +19,146 @@ const puerts_1 = require("puerts"),
     LordGymDefine_1 = require("./LordGymDefine");
 class LordGymModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.LordId2EntranceIdMap = void 0, this.UnLockLordGym = [], this.ReadLoadGymIds = [], this.FirstUnLockLordGym = [], this.EntranceEntityId = 0, this.EntranceSetId = 0, this.EntryChallengeId = 0, this.SkipBossSelectInFlow = !1, this.LastChallengeLordEntranceId = 0, this.CurrentChallengeLordGymId = 0, this.IsDeadInChallenge = !1, this.LastChallengeLordId = 0, this.LordGymRecord = new Map, this.LordGymEntranceInfo = [], this.LordGymEntrancesWithNewTag = [], this.NewLordGymEntranceIdRecord = void 0, this.CacheTransform = void 0, this.CacheLocation = void 0, this.CacheRotator = void 0, this.CacheScale = void 0, this.ftg = void 0
+        super(...arguments), this.LordId2EntranceIdMap = void 0, this.UnLockLordGym = [], this.ReadLoadGymIds = [], this.FirstUnLockLordGym = [], this.EntranceEntityId = 0, this.EntranceSetId = 0, this.EntryChallengeId = 0, this.LastChallengeLordEntranceId = 0, this.CurrentChallengeLordGymId = 0, this.IsDeadInChallenge = !1, this.LastChallengeLordId = 0, this.SkipBossSelectInFlow = !1, this.LastChallengeEntryFromGuide = !1, this.IsCurrentChallengeFromGuide = !1, this.LordGymRecord = new Map, this.LordGymGroupPassDiff = new Map, this.LordGymEntranceInfo = [], this.LordGymEntrancesWithNewTag = [], this.NewLordGymEntranceIdRecord = void 0, this.CacheTransform = void 0, this.CacheLocation = void 0, this.CacheRotator = void 0, this.CacheScale = void 0, this.ftg = void 0, this.YR0 = void 0
     }
     OnInit() {
         this.LordId2EntranceIdMap = new Map;
-        for (const e of ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymEntranceAllConfig())
-            for (const r of e.LordGymList) this.LordId2EntranceIdMap.set(r, e.Id);
+        for (const t of ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymEntranceAllConfig())
+            for (const e of t.LordGymList) this.LordId2EntranceIdMap.set(e, t.Id);
         return !0
     }
-    GetLordGymIsUnLock(e) {
-        return this.UnLockLordGym.includes(e)
+    GetLordGymIsUnLock(t) {
+        return this.UnLockLordGym.includes(t) || this.IsLordGymUnlockedByGroup(t)
     }
-    GetLordGymHasRead(e) {
-        return this.ReadLoadGymIds.includes(e)
+    IsLordGymUnlockedByGroup(t) {
+        var e, t = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(t);
+        return !!t && void 0 !== (e = this.LordGymGroupPassDiff.get(t.FilterType)) && t.Difficulty <= e + 1
     }
-    ReadLordGym(e) {
-        this.ReadLoadGymIds.push(e)
+    UpdateLordGymGroupInfos(t) {
+        if (this.LordGymGroupPassDiff.clear(), t)
+            for (const e of t) this.LordGymGroupPassDiff.set(e.S9n, e.x60)
     }
-    GetLordGymEntranceList(e) {
-        return ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymEntranceLordList(e)
+    GetLordGymHasRead(t) {
+        return this.ReadLoadGymIds.includes(t)
     }
-    GetLastGymFinish(e) {
-        var r = ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymConfig(e);
-        if (r.Difficulty <= 1) return !0;
-        for (const t of ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymAllConfigByDifficulty(r.Difficulty - 1))
-            if (t.PlayId === r.PlayId) return this.LordGymRecord.has(t.Id);
+    ReadLordGym(t) {
+        this.ReadLoadGymIds.push(t)
+    }
+    GetLordGymEntranceList(t) {
+        return ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymEntranceLordList(t)
+    }
+    GetLastGymFinish(t) {
+        var e = ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymConfig(t);
+        if (e.Difficulty <= 1) return !0;
+        if (this.IsLordGymUnlockedByGroup(t)) return !0;
+        for (const r of ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymAllConfigByDifficulty(e.Difficulty - 1))
+            if (r.PlayId === e.PlayId) return this.LordGymRecord.has(r.Id);
         return !1
     }
-    GetNextGymId(e) {
-        const r = ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymConfig(e);
-        return ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymAllConfigByDifficulty(r.Difficulty + 1)?.find(e => e.PlayId === r.PlayId)?.Id
+    GetNextGymId(t) {
+        const e = ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymConfig(t);
+        return ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymAllConfigByDifficulty(e.Difficulty + 1)?.find(t => t.PlayId === e.PlayId)?.Id
     }
-    GetLordGymIsFinish(e) {
-        return this.LordGymRecord.has(e)
+    GetLordGymIsFinish(t) {
+        if (this.LordGymRecord.has(t)) return !0;
+        var e = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(t);
+        if (e)
+            for (const i of this.LordGymRecord.keys()) {
+                var r = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(i);
+                if (r && (r.PlayId === e.PlayId && r.Difficulty >= e.Difficulty)) return !0
+            }
+        return !1
     }
-    GetMarkIdByLordGymId(e) {
-        e = this.LordId2EntranceIdMap.get(e);
-        return (ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymEntranceConfig(e))?.MarkId
+    GetMarkIdByLordGymId(t) {
+        t = this.LordId2EntranceIdMap.get(t);
+        return (ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymEntranceConfig(t))?.MarkId
     }
-    GetLordGymEntranceFinish(e) {
-        var r = this.GetGymCanFightMaxLevelWithoutLockCondition(e);
-        return this.GetHasFinishLord(e) + "/" + r
+    GetLordGymEntranceFinish(t) {
+        var e = this.GetGymCanFightMaxLevelWithoutLockCondition(t);
+        return this.GetHasFinishLord(t) + "/" + e
     }
-    GetHasFinishLord(e) {
+    GetHasFinishLord(t) {
+        t = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymEntranceConfig(t);
+        if (!t) return 0;
+        let e = 0;
+        for (const r of t.LordGymList) this.GetLordGymIsFinish(r) && e++;
+        return e
+    }
+    GetMaxDifficultyLordGymEntrance(e) {
         e = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymEntranceConfig(e);
-        if (!e) return 0;
-        let r = 0;
-        for (const t of e.LordGymList) this.GetLordGymIsFinish(t) && r++;
-        return r
-    }
-    GetMaxDifficultyLordGymEntrance(r) {
-        r = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymEntranceConfig(r);
-        if (r) {
-            let e = 0;
-            for (const i of r.LordGymList) {
-                var t = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(i);
-                this.GetLordGymIsUnLock(i) && t.Difficulty > e && (e = t.Difficulty)
+        if (e) {
+            let t = 0;
+            for (const i of e.LordGymList) {
+                var r = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(i);
+                this.GetLordGymIsUnLock(i) && r.Difficulty > t && (t = r.Difficulty)
             }
-            return e
+            return t
         }
     }
-    GetMaxDifficultyLordGymEntranceCanFight(r) {
-        r = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymEntranceConfig(r);
-        if (r) {
-            let e = 1;
-            for (const i of r.LordGymList) {
-                var t = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(i);
-                1 < t.Difficulty && this.GetLordGymIsUnLock(i) && this.GetLordGymIsFinish(i - 1) && t.Difficulty > e && (e = t.Difficulty)
+    GetMaxDifficultyLordGymEntranceCanFight(e) {
+        e = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymEntranceConfig(e);
+        if (e) {
+            let t = 1;
+            for (const i of e.LordGymList) {
+                var r = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(i);
+                1 < r.Difficulty && this.GetLordGymIsUnLock(i) && this.GetLordGymIsFinish(i - 1) && r.Difficulty > t && (t = r.Difficulty)
             }
-            return e
+            return t
         }
     }
-    GetCanFightLordGym(e = 0) {
+    GetCanFightLordGym(t = 0) {
         for (const o of this.UnLockLordGym) {
-            var r = ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymConfig(o),
-                t = this.GetLordGymIsUnLock(o),
-                r = 1 === r.Difficulty || this.GetLordGymIsFinish(o - 1),
+            var e = ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymConfig(o),
+                r = this.GetLordGymIsUnLock(o),
+                e = 1 === e.Difficulty || this.GetLordGymIsFinish(o - 1),
                 i = this.GetLordGymIsFinish(o);
-            if (t && r && !i) return o
+            if (r && e && !i) return o
         }
         return 0
     }
-    GetGymEntranceAllFinish(e) {
-        e = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymEntranceConfig(e);
-        if (!e) return !1;
-        for (const r of e.LordGymList)
-            if (!this.GetLordGymIsFinish(r)) return !1;
+    GetGymEntranceAllFinish(t) {
+        t = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymEntranceConfig(t);
+        if (!t) return !1;
+        for (const e of t.LordGymList)
+            if (!this.GetLordGymIsFinish(e)) return !1;
         return !0
     }
-    GetGymCanFightMaxLevelWithoutLockCondition(r) {
-        r = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymEntranceConfig(r);
-        if (r) {
-            let e = 1;
-            for (const i of r.LordGymList) {
-                var t = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(i);
-                1 < t.Difficulty && this.GetLordGymIsUnLock(i) && t.Difficulty > e && (e = t.Difficulty)
+    GetGymCanFightMaxLevelWithoutLockCondition(e) {
+        e = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymEntranceConfig(e);
+        if (e) {
+            let t = 1;
+            for (const i of e.LordGymList) {
+                var r = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(i);
+                1 < r.Difficulty && this.GetLordGymIsUnLock(i) && r.Difficulty > t && (t = r.Difficulty)
             }
-            return e
+            return t
         }
     }
-    GetGymCanFightMaxLevel(r) {
-        r = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymEntranceConfig(r);
-        if (r) {
-            let e = 1;
-            for (const i of r.LordGymList) {
-                var t = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(i);
-                1 < t.Difficulty && t.Difficulty > e && (e = t.Difficulty)
+    GetGymCanFightMaxLevel(e) {
+        e = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymEntranceConfig(e);
+        if (e) {
+            let t = 1;
+            for (const i of e.LordGymList) {
+                var r = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(i);
+                1 < r.Difficulty && r.Difficulty > t && (t = r.Difficulty)
             }
-            return e
+            return t
         }
     }
-    GetLordGymCurrencyRewardAndTotalCount(e) {
-        e = LordGymEntranceSetById_1.configLordGymEntranceSetById.GetConfig(e).LordEntranceList;
-        let r = 0,
-            t = 0;
+    GetLordGymCurrencyRewardAndTotalCount(t) {
+        t = LordGymEntranceSetById_1.configLordGymEntranceSetById.GetConfig(t).LordEntranceList;
+        let e = 0,
+            r = 0;
         var i = ConfigManager_1.ConfigManager.LordGymConfig,
             o = ConfigManager_1.ConfigManager.ExchangeRewardConfig;
-        for (const s of e)
-            for (const h of i.GetLordGymEntranceConfig(s).LordGymList) {
+        for (const a of t)
+            for (const h of i.GetLordGymEntranceConfig(a).LordGymList) {
                 var n = i.GetLordGymConfig(h).RewardId,
                     n = o.GetExchangeRewardPreviewRewardList(n),
-                    a = this.GetLordGymIsFinish(h);
-                for (const f of n) f[0].ItemId !== PayShopDefine_1.LORD_GYM_CURRENCY_ID && f[0].ItemId !== PayShopDefine_1.LORD_GYM_THIRD_CURRENCY_ID || (a && (r += f[1]), t += f[1])
+                    s = this.GetLordGymIsFinish(h);
+                for (const f of n) f[0].ItemId !== PayShopDefine_1.LORD_GYM_CURRENCY_ID && f[0].ItemId !== PayShopDefine_1.LORD_GYM_THIRD_CURRENCY_ID && f[0].ItemId !== PayShopDefine_1.LORD_GYM_FIRST_CURRENCY_ID && f[0].ItemId !== PayShopDefine_1.LORD_GYM_THIRD5_CURRENCY_ID || (s && (e += f[1]), r += f[1])
             }
-        return [r, t]
+        return [e, r]
     }
     IsChallenging() {
         return 0 < this.CurrentChallengeLordGymId
@@ -150,26 +166,26 @@ class LordGymModel extends ModelBase_1.ModelBase {
     InitNewLordGymEntranceIdRecord() {
         this.NewLordGymEntranceIdRecord = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.NewLordGymEntranceIdRecord) ?? new Array
     }
-    RecordNewLordGymEntrance(e) {
-        this.NewLordGymEntranceIdRecord && !this.IsNewLordGymEntranceRecord(e) && (this.NewLordGymEntranceIdRecord.push(e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.NewLordGymEntranceIdRecord, this.NewLordGymEntranceIdRecord))
+    RecordNewLordGymEntrance(t) {
+        this.NewLordGymEntranceIdRecord && !this.IsNewLordGymEntranceRecord(t) && (this.NewLordGymEntranceIdRecord.push(t), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.NewLordGymEntranceIdRecord, this.NewLordGymEntranceIdRecord))
     }
-    IsNewLordGymEntranceRecord(e) {
-        return this.NewLordGymEntranceIdRecord?.includes(e) ?? !1
+    IsNewLordGymEntranceRecord(t) {
+        return this.NewLordGymEntranceIdRecord?.includes(t) ?? !1
     }
-    PhraseEntranceInfo(e) {
-        if (e) {
+    PhraseEntranceInfo(t) {
+        if (t) {
             this.LordGymEntranceInfo.length = 0;
-            for (const t of e) {
-                var r = new LordGymEntranceInfo;
-                r.Phrase(t), this.LordGymEntranceInfo.push(r)
+            for (const r of t) {
+                var e = new LordGymEntranceInfo;
+                e.Phrase(r), this.LordGymEntranceInfo.push(e)
             }
         }
     }
     GetLordGymEntranceWithNewTag() {
         this.LordGymEntrancesWithNewTag.length = 0;
-        for (const r of this.LordGymEntranceInfo) {
-            var e = TimeUtil_1.TimeUtil.GetServerTime();
-            e >= r.EffectBeginTime && e <= r.EffectEndTime && this.LordGymEntrancesWithNewTag.push(r.Id)
+        for (const e of this.LordGymEntranceInfo) {
+            var t = TimeUtil_1.TimeUtil.GetServerTime();
+            t >= e.EffectBeginTime && t <= e.EffectEndTime && this.LordGymEntrancesWithNewTag.push(e.Id)
         }
         return this.LordGymEntrancesWithNewTag
     }
@@ -179,23 +195,47 @@ class LordGymModel extends ModelBase_1.ModelBase {
     DestroyLordGymThirdBossSequenceActor() {
         this.ftg?.IsValid() && (this.ftg.SequencePlayer?.Stop(), this.ftg.K2_DestroyActor(), this.ftg = void 0)
     }
-    PlaybackPosition(e) {
-        var r, t;
-        this.ftg?.IsValid() && (r = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroSceneInteractionActorSystem.StaticClass()), (t = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("MonsterCase"), 1))?.IsValid() && r.SetSequenceWithTargetLevelActor(this.ftg, this.ftg.GetSequence(), t), UE.KuroSequenceRuntimeFunctionLibrary.SetSequenceInUiScene(this.ftg.GetSequence(), !0), this.ftg.bOverrideInstanceData = !0, r = this.ftg.DefaultInstanceData, t = UE.KismetMathLibrary.Conv_TransformDoubleToTransform(ControllerHolder_1.ControllerHolder.RenderModuleController.GetKuroCurrentUiSceneTransform()), r.TransformOrigin = t, r = (e ? this.ftg?.SequencePlayer?.GetStartTime() : this.ftg?.SequencePlayer?.GetEndTime()).Time) && (t = new UE.MovieSceneSequencePlaybackParams(r, 0, "", 0, 0), this.ftg?.SequencePlayer?.SetPlaybackPosition(t))
+    PlaybackPosition(t) {
+        var e, r;
+        this.ftg?.IsValid() && (e = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroSceneInteractionActorSystem.StaticClass()), (r = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("MonsterCase"), 1))?.IsValid() && e.SetSequenceWithTargetLevelActor(this.ftg, this.ftg.GetSequence(), r), UE.KuroSequenceRuntimeFunctionLibrary.SetSequenceInUiScene(this.ftg.GetSequence(), !0), this.ftg.bOverrideInstanceData = !0, e = this.ftg.DefaultInstanceData, r = UE.KismetMathLibrary.Conv_TransformDoubleToTransform(ControllerHolder_1.ControllerHolder.RenderModuleController.GetKuroCurrentUiSceneTransform()), e.TransformOrigin = r, e = (t ? this.ftg?.SequencePlayer?.GetStartTime() : this.ftg?.SequencePlayer?.GetEndTime()).Time) && (r = new UE.MovieSceneSequencePlaybackParams(e, 0, "", 0, 0), this.ftg?.SequencePlayer?.SetPlaybackPosition(r))
     }
-    async $wg(e) {
+    async $wg(t) {
         this.DestroyLordGymThirdBossSequenceActor();
-        var r, t = await new LoadAsyncPromise_1.LoadAsyncPromise(LordGymDefine_1.LORD_GYM_THIRD_SEQUENCE_PATH, UE.LevelSequence).Promise;
-        t && !this.ftg?.IsValid() && (r = (0, puerts_1.$ref)(void 0), UE.LevelSequencePlayer.CreateLevelSequencePlayer(GlobalData_1.GlobalData.World, t, new UE.MovieSceneSequencePlaybackSettings, r), this.ftg = (0, puerts_1.$unref)(r), (r = new UE.MovieSceneSequencePlaybackSettings).bRestoreState = !1, r.bPauseAtEnd = !0, this.ftg.PlaybackSettings = r, this.ftg.SetTickableWhenPaused(!0), this.ftg.SetSequence(t), this.PlaybackPosition(e))
+        var e, r = await new LoadAsyncPromise_1.LoadAsyncPromise(LordGymDefine_1.LORD_GYM_THIRD_SEQUENCE_PATH, UE.LevelSequence).Promise;
+        r && !this.ftg?.IsValid() && (e = (0, puerts_1.$ref)(void 0), UE.LevelSequencePlayer.CreateLevelSequencePlayer(GlobalData_1.GlobalData.World, r, new UE.MovieSceneSequencePlaybackSettings, e), this.ftg = (0, puerts_1.$unref)(e), (e = new UE.MovieSceneSequencePlaybackSettings).bRestoreState = !1, e.bPauseAtEnd = !0, this.ftg.PlaybackSettings = e, this.ftg.SetTickableWhenPaused(!0), this.ftg.SetSequence(r), this.PlaybackPosition(t))
     }
-    async EnterLordGymThirdBossScene(e) {
-        await this.$wg(e);
-        var e = UE.KuroGISystem.GetKuroGISystem(GlobalData_1.GlobalData.World.GetWorld());
-        e && ((e = e.GetKuroGlobalGIActor()).UINeedLerpData = !0, e.GlobalUiScenePostProcess && (e.GlobalUiScenePostProcess.bEnabled = !1), e.GlobalPostProcessVolume) && (e.GlobalPostProcessVolume.bIsUISceneRendering = !0)
+    async EnterLordGymThirdBossScene(t) {
+        await this.$wg(t);
+        var t = UE.KuroGISystem.GetKuroGISystem(GlobalData_1.GlobalData.World.GetWorld());
+        t && ((t = t.GetKuroGlobalGIActor()).UINeedLerpData = !0, t.GlobalUiScenePostProcess && (t.GlobalUiScenePostProcess.bEnabled = !1), t.GlobalPostProcessVolume) && (t.GlobalPostProcessVolume.bIsUISceneRendering = !0)
     }
     ExitLordGymThirdBossScene() {
-        var e = UE.KuroGISystem.GetKuroGISystem(GlobalData_1.GlobalData.World.GetWorld());
-        e && ((e = e.GetKuroGlobalGIActor()).UINeedLerpData = !1, e.GlobalUiScenePostProcess && (e.GlobalUiScenePostProcess.bEnabled = !0), e.GlobalPostProcessVolume) && (e.GlobalPostProcessVolume.bIsUISceneRendering = !1)
+        var t = UE.KuroGISystem.GetKuroGISystem(GlobalData_1.GlobalData.World.GetWorld());
+        t && ((t = t.GetKuroGlobalGIActor()).UINeedLerpData = !1, t.GlobalUiScenePostProcess && (t.GlobalUiScenePostProcess.bEnabled = !0), t.GlobalPostProcessVolume) && (t.GlobalPostProcessVolume.bIsUISceneRendering = !1)
+    }
+    GetLordGymThird5BossSequenceActor() {
+        return this.YR0
+    }
+    DestroyLordGymThird5BossSequenceActor() {
+        this.YR0?.IsValid() && (this.YR0.SequencePlayer?.Stop(), this.YR0.K2_DestroyActor(), this.YR0 = void 0)
+    }
+    PlaybackPositionThird5(t) {
+        var e, r;
+        this.YR0?.IsValid() && (e = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroSceneInteractionActorSystem.StaticClass()), (r = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("MonsterCase"), 1))?.IsValid() && e.SetSequenceWithTargetLevelActor(this.YR0, this.YR0.GetSequence(), r), UE.KuroSequenceRuntimeFunctionLibrary.SetSequenceInUiScene(this.YR0.GetSequence(), !0), this.YR0.bOverrideInstanceData = !0, e = this.YR0.DefaultInstanceData, r = UE.KismetMathLibrary.Conv_TransformDoubleToTransform(ControllerHolder_1.ControllerHolder.RenderModuleController.GetKuroCurrentUiSceneTransform()), e.TransformOrigin = r, e = (t ? this.YR0?.SequencePlayer?.GetStartTime() : this.YR0?.SequencePlayer?.GetEndTime()).Time) && (r = new UE.MovieSceneSequencePlaybackParams(e, 0, "", 0, 0), this.YR0?.SequencePlayer?.SetPlaybackPosition(r))
+    }
+    async zR0(t) {
+        this.DestroyLordGymThird5BossSequenceActor();
+        var e, r = await new LoadAsyncPromise_1.LoadAsyncPromise(LordGymDefine_1.LORD_GYM_THIRD5_SEQUENCE_PATH, UE.LevelSequence).Promise;
+        r && !this.YR0?.IsValid() && (e = (0, puerts_1.$ref)(void 0), UE.LevelSequencePlayer.CreateLevelSequencePlayer(GlobalData_1.GlobalData.World, r, new UE.MovieSceneSequencePlaybackSettings, e), this.YR0 = (0, puerts_1.$unref)(e), (e = new UE.MovieSceneSequencePlaybackSettings).bRestoreState = !1, e.bPauseAtEnd = !0, this.YR0.PlaybackSettings = e, this.YR0.SetTickableWhenPaused(!0), this.YR0.SetSequence(r), this.PlaybackPositionThird5(t))
+    }
+    async EnterLordGymThird5BossScene(t) {
+        await this.zR0(t);
+        var t = UE.KuroGISystem.GetKuroGISystem(GlobalData_1.GlobalData.World.GetWorld());
+        t && ((t = t.GetKuroGlobalGIActor()).UINeedLerpData = !0, t.GlobalUiScenePostProcess && (t.GlobalUiScenePostProcess.bEnabled = !1), t.GlobalPostProcessVolume) && (t.GlobalPostProcessVolume.bIsUISceneRendering = !0)
+    }
+    ExitLordGymThird5BossScene() {
+        var t = UE.KuroGISystem.GetKuroGISystem(GlobalData_1.GlobalData.World.GetWorld());
+        t && ((t = t.GetKuroGlobalGIActor()).UINeedLerpData = !1, t.GlobalUiScenePostProcess && (t.GlobalUiScenePostProcess.bEnabled = !0), t.GlobalPostProcessVolume) && (t.GlobalPostProcessVolume.bIsUISceneRendering = !1)
     }
 }
 exports.LordGymModel = LordGymModel;
@@ -203,8 +243,8 @@ class LordGymEntranceInfo {
     constructor() {
         this.Id = 0, this.EffectBeginTime = 0, this.EffectEndTime = 0
     }
-    Phrase(e) {
-        this.Id = e.s5n, this.EffectBeginTime = Number(MathUtils_1.MathUtils.LongToBigInt(e.xE_)) / 1e3, this.EffectEndTime = Number(MathUtils_1.MathUtils.LongToBigInt(e.UE_)) / 1e3
+    Phrase(t) {
+        this.Id = t.s5n, this.EffectBeginTime = Number(MathUtils_1.MathUtils.LongToBigInt(t.xE_)) / 1e3, this.EffectEndTime = Number(MathUtils_1.MathUtils.LongToBigInt(t.UE_)) / 1e3
     }
 }
 //# sourceMappingURL=LordGymModel.js.map

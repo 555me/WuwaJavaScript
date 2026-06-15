@@ -68,14 +68,14 @@ let ClientTriggerComponent = class ClientTriggerComponent extends EntityComponen
     OnInitData(t) {
         this.EIe = this.Entity.GetComponent(0);
         var e, i, r = this.EIe.GetPbEntityInitData()?.ComponentsData;
-        return !(!r || (e = (0, IComponent_1.getComponent)(r, "ClientTriggerComponent"), r = (0, IComponent_1.getComponent)(r, "TriggerComponent"), e || r ? e && r?.ClientPrePerformance ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[ClientTriggerComponent] 配置出错！客户端触发器配置和触发器预表现配置同时存在", ["ConfigId", this.HYo]), 1) : ((i = this.Entity.GetComponent(134)) && !i.LogicRange && i.SetLogicRange(300), this.Lo = e, this.HYo = this.EIe.GetPbDataId(), this.WKC = this.Lo?.TriggerMatch?.EntityMatchCount || 0, 0 < this.WKC && (this.$KC = !0, this.KKC = !1), this.h11 = this.Lo?.OnTriggerEnter.MaxTriggerTimes, this.l11 = this.Lo?.OnTriggerExit.MaxTriggerTimes, r?.ClientPrePerformance && (this.Cwl = r, this.dwl = !0, this.h11 = r?.MaxTriggerTimes, (i = this.EIe.ComponentDataMap.get("hys")) ? this.ClientPrePerformancePreMessageId = MathUtils_1.MathUtils.LongToBigInt(i.hys._Vn) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 72, "[ClientTriggerComponent] 触发器客户端预表现的情况下，没有拿到TriggerComponentPb的ContextId")), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[ClientTriggerComponent] 配置出错！客户端触发器配置和触发器配置都缺失", ["ConfigId", this.HYo]), 1)))
+        return !(!r || (e = (0, IComponent_1.getComponent)(r, "ClientTriggerComponent"), r = (0, IComponent_1.getComponent)(r, "TriggerComponent"), e || r ? e && r?.ClientPrePerformance ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[ClientTriggerComponent] 配置出错！客户端触发器配置和触发器预表现配置同时存在", ["ConfigId", this.HYo]), 1) : ((i = this.Entity.GetComponent(135)) && !i.LogicRange && i.SetLogicRange(300), this.Lo = e, this.HYo = this.EIe.GetPbDataId(), this.WKC = this.Lo?.TriggerMatch?.EntityMatchCount || 0, 0 < this.WKC && (this.$KC = !0, this.KKC = !1), this.h11 = this.Lo?.OnTriggerEnter.MaxTriggerTimes, this.l11 = this.Lo?.OnTriggerExit.MaxTriggerTimes, r?.ClientPrePerformance && (this.Cwl = r, this.dwl = !0, this.h11 = r?.MaxTriggerTimes, (i = this.EIe.ComponentDataMap.get("hys")) ? this.ClientPrePerformancePreMessageId = MathUtils_1.MathUtils.LongToBigInt(i.hys._Vn) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 72, "[ClientTriggerComponent] 触发器客户端预表现的情况下，没有拿到TriggerComponentPb的ContextId")), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[ClientTriggerComponent] 配置出错！客户端触发器配置和触发器配置都缺失", ["ConfigId", this.HYo]), 1)))
     }
     OnStart() {
         if (this.vtn = this.Entity.GetComponent(93), !this.vtn) return !1;
         if (this.dwl) EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal, this.Q1n);
         else if (this.Lo) {
             var t = this.Lo.TriggerMatch.EntityMatch;
-            switch (this._un = this.Entity.GetComponent(143), t.Type) {
+            switch (this._un = this.Entity.GetComponent(144), t.Type) {
                 case "AllCharacter":
                     this.wAa = !0, this.PAa = !0, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal, this.zKC);
                     break;
@@ -176,5 +176,5 @@ let ClientTriggerComponent = class ClientTriggerComponent extends EntityComponen
         return LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(this.EIe.GetEntityOnlineInteractType(), t)
     }
 };
-ClientTriggerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(283)], ClientTriggerComponent), exports.ClientTriggerComponent = ClientTriggerComponent;
+ClientTriggerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(284)], ClientTriggerComponent), exports.ClientTriggerComponent = ClientTriggerComponent;
 //# sourceMappingURL=ClientTriggerComponent.js.map

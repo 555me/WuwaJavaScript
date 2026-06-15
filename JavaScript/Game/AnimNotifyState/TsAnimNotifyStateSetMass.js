@@ -8,7 +8,9 @@ class TsAnimNotifyStateSetMass extends UE.KuroAnimNotifyState {
     constructor() {
         super(...arguments), this.NewMass = -0, this.OldMass = -0
     }
-    Constructor() {}
+    Constructor() {
+        this.OldMass = -0
+    }
     K2_NotifyBegin(t, e, s) {
         t = t.GetOwner();
         return t instanceof TsBaseCharacter_1.default && (this.OldMass = t.CharacterMovement.Mass, t.CharacterMovement.Mass = this.NewMass, !0)

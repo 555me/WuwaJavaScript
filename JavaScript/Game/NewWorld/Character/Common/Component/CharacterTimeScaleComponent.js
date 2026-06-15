@@ -63,13 +63,13 @@ let CharacterTimeScaleComponent = class CharacterTimeScaleComponent extends Pawn
         this.gKr = e
     }
     SetTimeScale(e, t, i, r, o, s, n = !1) {
-        var a = this.Entity.GetComponent(187)?.BuffEffectManager?.FilterFirstById(85);
+        var a = this.Entity.GetComponent(188)?.BuffEffectManager?.FilterFirstById(85);
         return a ? a.SetTimeScale(e, t, i, r, o, s, n) : super.SetTimeScale(e, t, i, r, o, s, n)
     }
     RemoveTimeScale(e) {
-        var t = this.Entity.GetComponent(187)?.BuffEffectManager?.FilterFirstById(85);
+        var t = this.Entity.GetComponent(188)?.BuffEffectManager?.FilterFirstById(85);
         t ? t.RemoveTimeScale(e) : super.RemoveTimeScale(e)
     }
 };
-CharacterTimeScaleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(192)], CharacterTimeScaleComponent), exports.CharacterTimeScaleComponent = CharacterTimeScaleComponent;
+CharacterTimeScaleComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(193)], CharacterTimeScaleComponent), exports.CharacterTimeScaleComponent = CharacterTimeScaleComponent;
 //# sourceMappingURL=CharacterTimeScaleComponent.js.map

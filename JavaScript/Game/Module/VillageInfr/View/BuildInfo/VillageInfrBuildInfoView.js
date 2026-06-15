@@ -23,7 +23,7 @@ class VillageInfrBuildInfoView extends UiViewBase_1.UiViewBase {
         }, this._5e = () => {
             this.CEf?.(), this.CloseMe()
         }, this.Bn = e => {
-            this.OpenParam = e, this.tPf(), this.zSp(), this.Y7C(), this.z7C(), this.V7C.Refresh(e)
+            this.OpenParam = e, this.tPf(), this.FEp(), this.Y7C(), this.z7C(), this.V7C.Refresh(e)
         }
     }
     OnRegisterComponent() {
@@ -53,11 +53,11 @@ class VillageInfrBuildInfoView extends UiViewBase_1.UiViewBase {
         this.tJl = e.SelectType, this.r_u = e.SelectId, this.CEf = e.CloseCb
     }
     async e7a() {
-        await this.Qyi.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), await this.zSp(), this.Qyi.SetCloseCallBack(() => {
+        await this.Qyi.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), await this.FEp(), this.Qyi.SetCloseCallBack(() => {
             this.CloseMe()
         })
     }
-    async zSp() {
+    async FEp() {
         let e = [];
         e = 1 === this.tJl ? [...ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrTreeBuild(this.r_u)?.Requirement.keys() ?? []] : [...ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrLevel(this.r_u)?.Requirement.keys() ?? []], await this.Qyi.SetCurrencyItemList(e)
     }

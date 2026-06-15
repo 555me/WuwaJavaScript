@@ -34,7 +34,7 @@ class MovieCameraConfig {
 }
 class CameraMovieModeController extends CameraSubModeController_1.CameraSubModeController {
     constructor() {
-        super(...arguments), this.tZ = !1, this.Lo = void 0, this.Hff = !1, this.jff = void 0, this.$ff = "", this.vkf = void 0, this.Wff = void 0, this.FMf = void 0, this.Cnf = !1, this.pnf = void 0, this.vnf = "", this.ynf = -1, this.ilf = void 0, this.Snf = void 0, this.ykf = [], this.Mnf = [], this.Enf = new Map, this.Inf = new Map, this.bnf = -1, this.Rnf = -1, this.wnf = void 0, this.Tnf = 0, this.Skf = new Map, this.Lnf = INVALID_GAMEPLAYTAGID, this.Pnf = void 0, this.Anf = void 0, this.cz = Vector_1.Vector.Create(), this.gme = Vector_1.Vector.Create(), this.fz = Vector_1.Vector.Create(), this.cie = Rotator_1.Rotator.Create(), this.fme = Rotator_1.Rotator.Create(), this.pme = Rotator_1.Rotator.Create(), this.Dnf = -1, this.Mkf = i => {
+        super(...arguments), this.tZ = !1, this.xL0 = void 0, this.Lo = void 0, this.Hff = !1, this.jff = void 0, this.$ff = "", this.vkf = void 0, this.Wff = void 0, this.FMf = void 0, this.Cnf = !1, this.pnf = void 0, this.vnf = "", this.ynf = -1, this.ilf = void 0, this.Snf = void 0, this.ykf = [], this.Mnf = [], this.Enf = new Map, this.Inf = new Map, this.bnf = -1, this.Rnf = -1, this.wnf = void 0, this.Tnf = 0, this.Skf = new Map, this.Lnf = INVALID_GAMEPLAYTAGID, this.Pnf = void 0, this.Anf = void 0, this.cz = Vector_1.Vector.Create(), this.gme = Vector_1.Vector.Create(), this.fz = Vector_1.Vector.Create(), this.cie = Rotator_1.Rotator.Create(), this.fme = Rotator_1.Rotator.Create(), this.pme = Rotator_1.Rotator.Create(), this.Dnf = -1, this.Mkf = i => {
             i && (this.xnf(), 4 !== this.Tnf) && this.NMf()
         }, this.Unf = () => {
             this.xnf(), 4 !== this.Tnf && this.NMf()
@@ -42,8 +42,8 @@ class CameraMovieModeController extends CameraSubModeController_1.CameraSubModeC
             this.qnf(), 4 !== this.Tnf && this.NMf()
         }
     }
-    OnStart() {
-        this.tZ = !0
+    OnStart(i) {
+        this.tZ = !0, this.xL0 = i
     }
     async Vi(i) {
         if (!this.Lo) {
@@ -79,16 +79,16 @@ class CameraMovieModeController extends CameraSubModeController_1.CameraSubModeC
                     var a = [],
                         h = [];
                     for (let i = 0; i < this.Snf.MovieCameraConfigItemList.Num(); i++) {
-                        var r = this.Snf.MovieCameraConfigItemList.Get(i);
-                        2 === r.Type && (r = r.SequenceSetting.SequenceAsset?.ToAssetPathName()) && (a.push(this.Ekf(r)), h.push(i))
+                        var o = this.Snf.MovieCameraConfigItemList.Get(i);
+                        2 === o.Type && (o = o.SequenceSetting.SequenceAsset?.ToAssetPathName()) && (a.push(this.Ekf(o)), h.push(i))
                     }
-                    var o = await Promise.all(a);
+                    var r = await Promise.all(a);
                     for (let i = 0; i < this.Snf.MovieCameraConfigItemList.Num(); i++) {
                         var _ = this.Snf.MovieCameraConfigItemList.Get(i);
                         switch (this.ykf.push(_), _.Type) {
                             case 2: {
                                 const l = _.SequenceSetting.SequenceAsset?.ToAssetPathName();
-                                var n = o.find(i => i && l.endsWith(i.GetName()));
+                                var n = r.find(i => i && l.endsWith(i.GetName()));
                                 n && n.HasBindingTag(CAMERA_TAG, !0) ? (this.Enf.set(i, this.Mnf.length), this.Inf.set(this.Mnf.length, i), this.Mnf.push(i), this.Skf.set(_, n)) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[电影镜头]Sequence镜头类型配置错误", ["index", i]);
                                 break
                             }
@@ -194,7 +194,7 @@ class CameraMovieModeController extends CameraSubModeController_1.CameraSubModeC
     }
     qnf() {
         var i;
-        this.o1h() && this.Lnf !== INVALID_GAMEPLAYTAGID && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[电影镜头]停止播放Fight镜头", ["Index", this.bnf], ["CacheIndex", this.Rnf], ["Tip", this.GetCurrentPlayCameraConfigItem()?.Tip ?? "None"], ["Tag", this.GetCurrentPlayCameraConfigItem()?.FightSubCameraSetting?.FightSubCameraTag?.TagName ?? "没有Tag"], ["TimeLength", this.GetCurrentPlayCameraConfigItem()?.FightSubCameraSetting?.TimeLength ?? -1]), i = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), ControllerHolder_1.ControllerHolder.FormationDataController?.IsPlayerExist(i)) && (this.Pnf?.Valid() && (TimerSystem_1.FlowTimeTimerSystem.Remove(this.Pnf), this.Pnf = void 0), ControllerHolder_1.ControllerHolder.FormationDataController.RemovePlayerTag(i, this.Lnf), ModelManager_1.ModelManager.CameraModel.FightCamera.LogicComponent.ForceTickOutSide(), this.Lnf = INVALID_GAMEPLAYTAGID)
+        this.o1h() && this.Lnf !== INVALID_GAMEPLAYTAGID && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[电影镜头]停止播放Fight镜头", ["Index", this.bnf], ["CacheIndex", this.Rnf], ["Tip", this.GetCurrentPlayCameraConfigItem()?.Tip ?? "None"], ["Tag", this.GetCurrentPlayCameraConfigItem()?.FightSubCameraSetting?.FightSubCameraTag?.TagName ?? "没有Tag"], ["TimeLength", this.GetCurrentPlayCameraConfigItem()?.FightSubCameraSetting?.TimeLength ?? -1]), i = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), ControllerHolder_1.ControllerHolder.FormationDataController?.IsPlayerExist(i)) && (this.Pnf?.Valid() && (TimerSystem_1.FlowTimeTimerSystem.Remove(this.Pnf), this.Pnf = void 0), ControllerHolder_1.ControllerHolder.FormationDataController.RemovePlayerTag(i, this.Lnf), this.xL0.FightCamera.LogicComponent.ForceTickOutSide(), this.Lnf = INVALID_GAMEPLAYTAGID)
     }
     GetCurrentPlayState() {
         return this.Tnf

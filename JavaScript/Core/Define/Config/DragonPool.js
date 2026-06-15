@@ -28,6 +28,12 @@ class DragonPool {
     get CanLevelUpTips() {
         return GameUtils_1.GameUtils.ConvertToArray(this.canleveluptipsLength(), this.canleveluptips, this)
     }
+    get QuestId() {
+        return this.questid()
+    }
+    get PlotStateList() {
+        return GameUtils_1.GameUtils.ConvertToArray(this.plotstatelistLength(), this.plotstatelist, this)
+    }
     __init(t, s) {
         return this.z7 = t, this.J7 = s, this
     }
@@ -102,6 +108,25 @@ class DragonPool {
     canleveluptipsLength() {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    questid() {
+        var t = this.J7.__offset(this.z7, 18);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    GetPlotstatelistAt(t) {
+        return this.plotstatelist(t)
+    }
+    plotstatelist(t) {
+        var s = this.J7.__offset(this.z7, 20);
+        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
+    }
+    plotstatelistLength() {
+        var t = this.J7.__offset(this.z7, 20);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    plotstatelistArray() {
+        var t = this.J7.__offset(this.z7, 20);
+        return t ? new Int32Array(this.J7.bytes().buffer, this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.DragonPool = DragonPool;

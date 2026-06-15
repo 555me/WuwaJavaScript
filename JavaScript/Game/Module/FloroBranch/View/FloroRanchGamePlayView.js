@@ -36,7 +36,7 @@ const UE = require("ue"),
     TERRAIN_ITEM_START_INDEX = 24;
 class FloroRanchGamePlayView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.uqu = 0, this.Vhu = [], this.cWu = void 0, this.CNe = void 0, this.IOu = void 0, this.MOu = void 0, this.tqu = void 0, this.iqu = void 0, this.c3u = void 0, this.d3u = void 0, this.m3u = void 0, this.f3u = void 0, this.tM1 = void 0, this.Zge = 0, this.gh0 = void 0, this.Yuu = new Map, this.zuu = new Map, this.Juu = new Map, this.xpu = void 0, this.cqu = void 0, this.P9u = void 0, this.TOu = i => {
+        super(...arguments), this.uqu = 0, this.Vhu = [], this.cWu = void 0, this.CNe = void 0, this.IOu = void 0, this.MOu = void 0, this.tqu = void 0, this.iqu = void 0, this.c3u = void 0, this.d3u = void 0, this.m3u = void 0, this.f3u = void 0, this.tM1 = void 0, this.Zge = 0, this.cV0 = void 0, this.Yuu = new Map, this.zuu = new Map, this.Juu = new Map, this.xpu = void 0, this.cqu = void 0, this.P9u = void 0, this.TOu = i => {
             var e = this.Yuu.get(i).GetEntity(),
                 t = this.zuu.get(i).GetEntity(),
                 e = !e && !t;
@@ -234,7 +234,7 @@ class FloroRanchGamePlayView extends UiViewBase_1.UiViewBase {
         var e, t, s = ModelManager_1.ModelManager.FloroRanchGamePlayModel.EnableToyCount;
         i < 0 || s <= i ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 78, "ToyItem index is out of range: " + i) : ((s = new FloroRanchUiToyItem_1.FloroRanchUiToyItem).BindClickCallback(() => {
             this.kdu(i)
-        }), t = this.GetItem(22), e = this.GetItem(21), t = LguiUtil_1.LguiUtil.CopyItem(t, e), await s.CreateThenShowByActorAsync(t.GetOwner()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 106, "charsiew : [CreateToyItem] : ---------------", ["point", i]), this.Juu.set(i, s))
+        }), t = this.GetItem(22), e = this.GetItem(21), t = LguiUtil_1.LguiUtil.CopyItem(t, e), await s.CreateThenShowByActorAsync(t.GetOwner()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 107, "charsiew : [CreateToyItem] : ---------------", ["point", i]), this.Juu.set(i, s))
     }
     async BindSpineItem(i) {
         var e = i.CheckGetComponent(0).Point;
@@ -379,7 +379,7 @@ class FloroRanchGamePlayView extends UiViewBase_1.UiViewBase {
         ModelManager_1.ModelManager.FloroRanchGamePlayModel.SetTimeDilation(1), ModelManager_1.ModelManager.FloroRanchGamePlayModel.IsExit || ModelManager_1.ModelManager.FloroRanchGamePlayModel.ExitGame(!1)
     }
     PlayFloroAudio(i) {
-        0 !== this.Zge && AudioSystem_1.AudioSystem.ExecuteAction(this.Zge, 0), void 0 !== this.gh0 && TimerSystem_1.GameplayTimerSystem.Has(this.gh0) && (TimerSystem_1.GameplayTimerSystem.Remove(this.gh0), this.gh0 = void 0);
+        0 !== this.Zge && AudioSystem_1.AudioSystem.ExecuteAction(this.Zge, 0), void 0 !== this.cV0 && TimerSystem_1.GameplayTimerSystem.Has(this.cV0) && (TimerSystem_1.GameplayTimerSystem.Remove(this.cV0), this.cV0 = void 0);
         var e, t = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRandomAudioDataByType(i, this.CNe.GetVoiceCharacterType()),
             s = t.GetAudioText(),
             t = t.GetAudioEvent();
@@ -388,8 +388,8 @@ class FloroRanchGamePlayView extends UiViewBase_1.UiViewBase {
             CallbackHandler: (i, e) => {
                 0 === i && this.GetItem(47)?.SetUIActive(!1)
             }
-        }) : this.gh0 = TimerSystem_1.GameplayTimerSystem.Delay(() => {
-            this.GetItem(47)?.SetUIActive(!1), this.gh0 = void 0
+        }) : this.cV0 = TimerSystem_1.GameplayTimerSystem.Delay(() => {
+            this.GetItem(47)?.SetUIActive(!1), this.cV0 = void 0
         }, FloroRanchDefine_1.FLORO_RANCH_CHAT_PANEL_HIDE_DELAY), 0 === i) && (e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.RoleEntity) && e.GetUiItemComponent().PlaySkillAnim()
     }
     gXc() {

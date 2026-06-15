@@ -14,9 +14,9 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../../../Util/LguiUtil");
 class PinballTowerChapterItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.OnClickTowerBack = void 0, this.OnPointerEnterChapterBack = void 0, this.Hea = void 0, this.Qpp = void 0, this.vxc = void 0, this.dQa = [], this.kNC = () => {
+        super(...arguments), this.OnClickTowerBack = void 0, this.OnPointerEnterChapterBack = void 0, this.Hea = void 0, this.qvp = void 0, this.vxc = void 0, this.dQa = [], this.kNC = () => {
             var e, t;
-            this.vxc && 0 !== this.dQa.length && (-1 === (t = this.tdp(this.vxc.ChapterId)) ? (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Pinball_Main_ChapterTips01"), e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.vxc.UnlockTime, e), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByText(e)) : 0 === t ? (e = ConfigManager_1.ConfigManager.PinballConfig.GetPinballChapterConfigById(this.vxc.PreChapterId), t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Name), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Pinball_Level_UnlockInfo", t)) : (this.SetRedDotVisible(!1), this.OnClickTowerBack?.(this.vxc, this.dQa)))
+            this.vxc && 0 !== this.dQa.length && (-1 === (t = this.smp(this.vxc.ChapterId)) ? (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Pinball_Main_ChapterTips01"), e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.vxc.UnlockTime, e), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByText(e)) : 0 === t ? (e = ConfigManager_1.ConfigManager.PinballConfig.GetPinballChapterConfigById(this.vxc.PreChapterId), t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Name), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Pinball_Level_UnlockInfo", t)) : (this.SetRedDotVisible(!1), this.OnClickTowerBack?.(this.vxc, this.dQa)))
         }, this.ki1 = () => {
             var e, t;
             this.vxc && (e = this.vxc.ChapterId, !(t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballChapterConfigById(e)) || StringUtils_1.StringUtils.IsBlank(t.PlanetBg) || StringUtils_1.StringUtils.IsBlank(t.PlanetMaskBg) || this.OnPointerEnterChapterBack?.(t.PlanetBg, t.PlanetMaskBg, e))
@@ -39,7 +39,7 @@ class PinballTowerChapterItem extends UiPanelBase_1.UiPanelBase {
     OnStart() {
         this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         var e = this.GetText(6).GetOwner().GetComponentByClass(UE.UIEffectOutline.StaticClass());
-        this.Qpp = e, this.GetButton(0).OnPointEnterCallBack.Bind(this.ki1)
+        this.qvp = e, this.GetButton(0).OnPointEnterCallBack.Bind(this.ki1)
     }
     OnBeforeDestroy() {
         this.GetButton(0).OnPointEnterCallBack.Unbind()
@@ -48,12 +48,12 @@ class PinballTowerChapterItem extends UiPanelBase_1.UiPanelBase {
         var e = this.GetButton(0);
         if (e) return e.GetOwner()?.GetUIItem()
     }
-    tdp(e) {
+    smp(e) {
         return ModelManager_1.ModelManager.PinballModel.ActivityData.GetChapterLockStatus(e)
     }
     Refresh(e, t = !1) {
         var i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballChapterConfigById(e.ChapterId),
-            r = 1 !== this.tdp(e.ChapterId),
+            r = 1 !== this.smp(e.ChapterId),
             s = (this.GetItem(4).SetUIActive(t || r), this.GetTexture(2)),
             a = this.GetTexture(3),
             n = (s?.SetIsGray(t || r), a?.SetIsGray(t || r), []),
@@ -65,7 +65,7 @@ class PinballTowerChapterItem extends UiPanelBase_1.UiPanelBase {
         }
         this.SetRedDotVisible(o.HasNewChapterRedDot(e.ChapterId)), this.GetArtText(5).SetText(l.toString());
         s = this.GetText(6);
-        LguiUtil_1.LguiUtil.SetLocalTextNew(s, i.Name), s.outlineColor = UE.Color.FromHex(i.OutlineColor), this.Qpp?.SetOutlineColor(UE.Color.FromHex(i.ExOutlineColor)), this.vxc = e, this.dQa = n
+        LguiUtil_1.LguiUtil.SetLocalTextNew(s, i.Name), s.outlineColor = UE.Color.FromHex(i.OutlineColor), this.qvp?.SetOutlineColor(UE.Color.FromHex(i.ExOutlineColor)), this.vxc = e, this.dQa = n
     }
     SetGray(e) {
         var t = this.GetTexture(2),

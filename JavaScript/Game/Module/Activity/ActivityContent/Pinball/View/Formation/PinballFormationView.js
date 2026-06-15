@@ -96,14 +96,14 @@ class PinballFormationView extends UiViewBase_1.UiViewBase {
             var e = this.Gze[i];
             i >= t.length ? e.RefreshItem(0) : e.RefreshItem(t[i])
         }
-        this.GetButton(3).SetSelfInteractive(0 < this.y6C.length), this.$Sn(), this.Q_p(), this.XHC()
+        this.GetButton(3).SetSelfInteractive(0 < this.y6C.length), this.$Sn(), this.icp(), this.XHC()
     }
     $Sn() {
         var i, t = ModelManager_1.ModelManager.PinballModel.GetPinballSelectRoleLevelAverage(this.y6C),
             e = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(this.yq);
         e && t ? (i = 0 < this.y6C.length ? ModelManager_1.ModelManager.PinballModel.GetRoleLevel(this.y6C[0]) : 0, this.GetItem(4).SetUIActive(t < e.RecommendLevel), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i && i >= e.RecommendLevel ? "Pinball_Character_Team_AvgLevelLow" : "Pinball_Character_Team_LeaderLevelLow")) : this.GetItem(4).SetUIActive(!1)
     }
-    Q_p() {
+    icp() {
         let i = !1;
         for (const t of this.y6C)
             if (ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(t).PinballClass.includes(3)) {

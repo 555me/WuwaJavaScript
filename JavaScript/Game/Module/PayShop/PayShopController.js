@@ -76,7 +76,7 @@ class PayShopController extends UiControllerBase_1.UiControllerBase {
         var o = new Array;
         if (100 === e)
             for (const t of ModelManager_1.ModelManager.PayItemModel.GetDataList()) o.push(t.ProductId);
-        if (3 === e)
+        if (PayShopDefine_1.payGiftRoutedShopSet.has(e))
             for (const r of ModelManager_1.ModelManager.PayGiftModel.GetPayGiftDataList()) o.push(r.ProductId);
         return o
     }
@@ -123,7 +123,7 @@ class PayShopController extends UiControllerBase_1.UiControllerBase {
     static OpenGiftDetailsView(e) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:ShopItem 打开礼包界面");
         var o = new ExchangePopData_1.ExchangePopData;
-        o.PayShopGoods = e, UiManager_1.UiManager.OpenView("GiftPackageDetailsView", o), 3 !== e.PayShopId && 6 !== e.PayShopId || ((o = new LogReportDefine_1.OnOpenGiftPackageDetailsViewLogEvent).i_id = e.GetGoodsData().Id, o.i_shop_id = e.PayShopId, o.i_tab_id = e.GetGoodsData().TabId, o.i_buy_through_third_party = e.IfPayGift() ? 1 : 0, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o))
+        o.PayShopGoods = e, UiManager_1.UiManager.OpenView("GiftPackageDetailsView", o), !PayShopDefine_1.payGiftRoutedShopSet.has(e.PayShopId) && 6 !== e.PayShopId || ((o = new LogReportDefine_1.OnOpenGiftPackageDetailsViewLogEvent).i_id = e.GetGoodsData().Id, o.i_shop_id = e.PayShopId, o.i_tab_id = e.GetGoodsData().TabId, o.i_buy_through_third_party = e.IfPayGift() ? 1 : 0, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o))
     }
     static OpenExchangePopView(e, o) {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:ShopItem 打开兑换界面");

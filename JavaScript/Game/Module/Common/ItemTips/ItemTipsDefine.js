@@ -17,9 +17,9 @@ const MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLa
     SkipTaskManager_1 = require("../../SkipInterface/SkipTaskManager");
 class ItemTipsData {
     constructor(t) {
-        this.IsIconByType = !1, this.IsQualityByType = !1, this.ItemType = 0, this.GetWayData = void 0, this.LimitTimeTxt = void 0, this.CanClickLockButton = t => !0, this.UpdateShowNumCallback = void 0, this.IsShowNumTextCallback = void 0;
+        this.IsIconByType = !1, this.IsQualityByType = !1, this.ItemType = 0, this.PreviewType = -1, this.ShowPreview = !1, this.GetWayData = void 0, this.LimitTimeTxt = void 0, this.CanClickLockButton = t => !0, this.UpdateShowNumCallback = void 0, this.IsShowNumTextCallback = void 0;
         var i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.ItemId),
-            s = (this.ConfigId = t.ItemId, this.IncId = t.ItemUid, this.CanSkip = t.CanSkip, this.Title = i.Name, this.QualityId = i.QualityId, []);
+            s = (this.ConfigId = t.ItemId, this.IncId = t.ItemUid, this.CanSkip = t.CanSkip, this.PreviewType = i.PreviewType, this.ShowPreview = i.ShowPreview, this.Title = i.Name, this.QualityId = i.QualityId, []);
         if (i.ItemAccess && 0 < i.ItemAccess?.length)
             for (const a of i.ItemAccess) {
                 var e = ConfigManager_1.ConfigManager.GetWayConfig.GetConfigById(a);

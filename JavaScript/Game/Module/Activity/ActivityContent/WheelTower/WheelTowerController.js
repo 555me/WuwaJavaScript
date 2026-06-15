@@ -21,7 +21,7 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     WheelTowerSubView_1 = require("./View/WheelTowerSubView"),
     WheelTowerData_1 = require("./WheelTowerData"),
     TAG_WAIT = "WheelTower",
-    wheelTowerViewNameList = ["WheelTowerModeSelectView", "WheelTowerRoundSelectView", "WheelTowerBuffSelectView", "WheelTowerMainView", "WheelTowerModeDetailView", "WheelTowerPrepareView", "WheelTowerEnhanceRoleView", "WheelTowerRecordView", "WheelTowerScoreLevelRuleView", "WheelTowerRecommendView", "WheelTowerBossBuffTip", "WheelTowerSettlementView", "WheelTowerBossHandBookView", "WheelTowerLimitRewardView", "WheelTowerSeasonRewardView", "WheelTowerCoverRecordPopupView"];
+    wheelTowerViewNameList = ["WheelTowerModeSelectView", "WheelTowerRoundSelectView", "WheelTowerBuffSelectView", "WheelTowerMainView", "WheelTowerModeDetailView", "WheelTowerPrepareView", "WheelTowerEnhanceRoleView", "WheelTowerRecordView", "WheelTowerScoreLevelRuleView", "WheelTowerRecommendView", "WheelTowerBossBuffTip", "WheelTowerSettlementView", "WheelTowerBossHandBookView", "WheelTowerLimitRewardView", "WheelTowerSeasonRewardView", "WheelTowerCoverRecordPopupView", "WheelTowerMedalDetailView", "WheelTowerSeasonMedalView", "WheelTowerSeasonOverviewView", "WheelTowerSeasonReviewView"];
 class WheelTowerController extends ActivityControllerBase_1.ActivityControllerBase {
     constructor() {
         super(...arguments), this.IsShowOldView = !1, this.i5g = () => {
@@ -41,76 +41,76 @@ class WheelTowerController extends ActivityControllerBase_1.ActivityControllerBa
         }, this.jzf = e => {
             var o, r = ModelManager_1.ModelManager.WheelTowerModel;
             r.EndlessMode && r.CachedRoundInProgress !== (o = e.UJ_) && (r.CachedRoundInProgress = o, UiManager_1.UiManager.OpenView("WheelTowerRoundTipsView", e.UJ_))
-        }, this.gof = t => {
-            const n = ModelManager_1.ModelManager.WheelTowerModel;
-            var l = n.SelectedRound,
-                i = n.IsRoundChallenged(l, n.EndlessMode),
-                _ = n.GetRoundBossInfo(l, n.EndlessMode).length,
-                e = n.GetIsEndlessUnlockedInInstance();
+        }, this.gof = n => {
+            const t = ModelManager_1.ModelManager.WheelTowerModel;
+            var l = t.SelectedRound,
+                i = t.IsRoundChallenged(l, t.EndlessMode),
+                _ = t.GetRoundBossInfo(l, t.EndlessMode).length,
+                e = t.GetIsEndlessUnlockedInInstance();
             if (!e)
                 if (i) {
                     let e = 0,
                         o = 0;
-                    var i = n.GetBossInfoByRound(l, n.EndlessMode),
-                        s = (i = (o = i && (e = i.UJ_, i = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(i.Xif)) ? i.Wave : o) % _, o = 0 != i ? i : _, t.trf);
+                    var i = t.GetBossInfoByRound(l, t.EndlessMode),
+                        s = (i = (o = i && (e = i.UJ_, i = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(i.Xif)) ? i.Wave : o) % _, o = 0 != i ? i : _, n.trf);
                     let r = 0,
                         a = 0;
-                    for (const M of s) {
-                        r = M.UJ_;
-                        var w = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(M.Xif);
+                    for (const g of s) {
+                        r = g.UJ_;
+                        var w = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(g.Xif);
                         w && (a = w.Wave)
                     }
                     i = a % _, a = 0 != i ? i : _;
                     s = {
                         BeforeData: {
-                            TotalScore: n.GetRoundTotalScore(l),
-                            TeamScore: t.tmf,
+                            TotalScore: t.GetRoundTotalScore(l),
+                            TeamScore: n.tmf,
                             BossRound: e,
                             BossWave: o,
                             NeedChallengeBossWaveNum: _,
                             AddTeamScore: 0,
-                            TeamRoleIdList: n.GetRoundSelectRoleIdList(l),
-                            BuffId: n.GetRoundSelectBuffList(l)[0]
+                            TeamRoleIdList: t.GetRoundSelectRoleIdList(l),
+                            BuffId: t.GetRoundSelectBuffList(l)[0]
                         },
                         AfterData: {
-                            TotalScore: t.emf,
-                            TeamScore: t.imf,
+                            TotalScore: n.emf,
+                            TeamScore: n.imf,
                             BossRound: r,
                             BossWave: a,
                             NeedChallengeBossWaveNum: _,
-                            AddTeamScore: t.imf - t.tmf,
-                            TeamRoleIdList: t.erf.Jif.map(e => e.Q6n),
-                            BuffId: t.erf.$As[0]
+                            AddTeamScore: n.imf - n.tmf,
+                            TeamRoleIdList: n.erf.Jif.map(e => e.Q6n),
+                            BuffId: n.erf.$As[0]
                         },
-                        IsEndless: n.EndlessMode,
+                        IsEndless: t.EndlessMode,
                         TeamNum: l + 1
                     };
-                    n.SetRecordPopupData(s)
-                } else n.ActivityData.OnAddNewRecord(t);
+                    t.SetRecordPopupData(s)
+                } else t.ActivityData.OnAddNewRecord(n);
             var o = [],
-                r = t.trf.length;
+                r = n.trf.length;
             for (let e = 0; e < r; e++) {
-                var a, d = t.trf[e];
-                ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(d.Xif)?.IsShowInView && (a = 0 === o.length ? n.GetRecordPrevBossHpPercentage(l - 1, d.Xif, d.UJ_) : 100, o.push({
+                var a, d = n.trf[e];
+                ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(d.Xif)?.IsShowInView && (a = 0 === o.length ? t.GetRecordPrevBossHpPercentage(l - 1, d.Xif, d.UJ_) : 100, o.push({
                     BossInfo: {
                         WaveConfigId: d.Xif,
                         Round: d.UJ_,
-                        HpPercentage: n.GetBossHpPercentage(d)
+                        HpPercentage: t.GetBossHpPercentage(d)
                     },
                     StartPercent: a,
-                    ShowBossRound: n.EndlessMode
+                    ShowBossRound: t.EndlessMode
                 }))
             }
-            const g = {
-                EndlessMode: n.EndlessMode,
-                TotalRound: n.GetLastChallengeRound() + 1,
-                CurrentRound: n.SelectedRound + 1,
-                CurrentScore: t.imf,
-                TotalScore: t.emf,
+            const M = {
+                EndlessMode: t.EndlessMode,
+                TotalRound: t.GetLastChallengeRound() + 1,
+                CurrentRound: t.SelectedRound + 1,
+                CurrentScore: n.imf,
+                TotalScore: n.emf,
                 BossInfoList: o,
                 MaxBossWaveNum: _,
-                RoleList: t.erf.Jif.map(e => new RoleDefine_1.RoleDataWithBranch(e.Q6n, e.ajC)),
-                FinishedSeasonTaskIds: t.KnC,
+                RoleList: n.erf.Jif.map(e => new RoleDefine_1.RoleDataWithBranch(e.Q6n, e.ajC)),
+                FinishedSeasonTaskIds: n.KnC,
                 LeftButtonData: {
                     Name: "WheelTower_Result_Back",
                     OnClick: () => {
@@ -127,18 +127,18 @@ class WheelTowerController extends ActivityControllerBase_1.ActivityControllerBa
             }, s = {
                 Name: "WheelTower_Result_Next",
                 OnClick: () => {
-                    var e = n.SelectedRound + 1;
-                    n.UpdateSelectRound(e), UiManager_1.UiManager.OpenView("WheelTowerPrepareView")
+                    var e = t.SelectedRound + 1;
+                    t.UpdateSelectRound(e), UiManager_1.UiManager.OpenView("WheelTowerPrepareView")
                 }
             }, _ = {
                 Name: "WheelTower_Result_Endless",
                 OnClick: () => {
-                    n.SetEndlessMode(!0), UiManager_1.UiManager.OpenView("WheelTowerModeDetailView")
+                    t.SetEndlessMode(!0), UiManager_1.UiManager.OpenView("WheelTowerModeDetailView")
                 }
             };
-            n.EndlessMode ? (g.CenterButtonData = i, g.RightButtonData = s) : e ? (g.CenterButtonData = i, g.RightButtonData = _, g.ShowEndlessUnlockTips = !0) : (e = t.erf.Zif, n.GetBossHpPercentage(e) <= 0 || n.IsLastRoundCheckLimit(t.gG_, l) ? g.RightButtonData = i : (g.CenterButtonData = i, g.RightButtonData = s)), TimerSystem_1.GameplayTimerSystem.Delay(() => {
-                UiManager_1.UiManager.OpenView("WheelTowerSettlementView", g), this.SetBanTimeStop(!1)
-            }, .5 * TimeUtil_1.TimeUtil.InverseMillisecond), n.CachedRoundInProgress = -1
+            t.EndlessMode ? (M.CenterButtonData = i, M.RightButtonData = s) : e ? (M.CenterButtonData = i, M.RightButtonData = _, M.ShowEndlessUnlockTips = !0) : (e = n.erf.Zif, t.GetBossHpPercentage(e) <= 0 || t.IsLastRoundCheckLimit(n.gG_, l) ? M.RightButtonData = i : (M.CenterButtonData = i, M.RightButtonData = s)), TimerSystem_1.GameplayTimerSystem.Delay(() => {
+                UiManager_1.UiManager.OpenView("WheelTowerSettlementView", M), this.SetBanTimeStop(!1)
+            }, .5 * TimeUtil_1.TimeUtil.InverseMillisecond), t.CachedRoundInProgress = -1
         }, this.K8f = e => {
             var e = e.dM_;
             e && (e = e.gG_, 0 < ConfigManager_1.ConfigManager.WheelTowerConfig.GetLevelConfigById(e).Diff) && (ModelManager_1.ModelManager.WheelTowerModel.BlockEndlessUnlockTips ? ModelManager_1.ModelManager.WheelTowerModel.SetIsEndlessUnlockedInInstance(!0) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("WheelTower_EndlessModeUnlockTips"))
@@ -206,13 +206,13 @@ class WheelTowerController extends ActivityControllerBase_1.ActivityControllerBa
         this.RequestChallenge(e, o, r, a)
     }
     RequestChallenge(e, o, r, a) {
-        var t = new Protocol_1.Aki.Protocol.hrf;
-        t.gG_ = e, t.c5n = o, t.$As = r, t.Jif = [];
+        var n = new Protocol_1.Aki.Protocol.hrf;
+        n.gG_ = e, n.c5n = o, n.$As = r, n.Jif = [];
         for (const i of a) {
-            var n, l = new Protocol_1.Aki.Protocol.arf;
-            ModelManager_1.ModelManager.WheelTowerModel.IsTemplateRole(i) ? (l.Q6n = i, l.ajC = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIdInGamePlay(i, "WheeTowerLoading"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 轮塔开始挑战-试用角色", ["RoleId", i], ["SkillBranchId", l.ajC])) : (n = ModelManager_1.ModelManager.WheelTowerModel.GetRoleInfo(i), l.Q6n = i, l.Qtm = n.Weapon, l.zif = n.Phantom, l.ajC = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIdInGamePlay(i, "WheeTowerLoading"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 轮塔开始挑战-自有角色", ["RoleId", i], ["SkillBranchId", l.ajC], ["WeaponIncId", n.Weapon], ["PhantomIncId", n.Phantom])), t.Jif.push(l)
+            var t, l = new Protocol_1.Aki.Protocol.arf;
+            ModelManager_1.ModelManager.WheelTowerModel.IsTemplateRole(i) ? (l.Q6n = i, l.ajC = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIdInGamePlay(i, "WheeTowerLoading"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 轮塔开始挑战-试用角色", ["RoleId", i], ["SkillBranchId", l.ajC])) : (t = ModelManager_1.ModelManager.WheelTowerModel.GetRoleInfo(i), l.Q6n = i, l.Qtm = t.Weapon, l.zif = t.Phantom, l.ajC = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIdInGamePlay(i, "WheeTowerLoading"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 轮塔开始挑战-自有角色", ["RoleId", i], ["SkillBranchId", l.ajC], ["WeaponIncId", t.Weapon], ["PhantomIncId", t.Phantom])), n.Jif.push(l)
         }
-        o = new Protocol_1.Aki.Protocol.orf, o.K4s = t, ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.orf = o, r = ConfigManager_1.ConfigManager.WheelTowerConfig.GetLevelConfigById(e);
+        o = new Protocol_1.Aki.Protocol.orf, o.K4s = n, ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.orf = o, r = ConfigManager_1.ConfigManager.WheelTowerConfig.GetLevelConfigById(e);
         ControllerHolder_1.ControllerHolder.InstanceDungeonController.PrewarTeamFightRequest(r.InstId, a), ModelManager_1.ModelManager.WheelTowerModel.BlockEndlessUnlockTips = !0, ModelManager_1.ModelManager.WheelTowerModel.DeleteRecordPopupData()
     }
     async RequestRoleEnergyUpdate() {
@@ -232,6 +232,11 @@ class WheelTowerController extends ActivityControllerBase_1.ActivityControllerBa
         var e = new Protocol_1.Aki.Protocol.Utp,
             e = await Net_1.Net.CallAsync(20698, e);
         e ? ModelManager_1.ModelManager.WheelTowerModel.ActivityData.UpdateSeasonTaskList(e.$nC) : Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 71, "请求赛季进度，服务器返回为空！")
+    }
+    async RequestMedalInfo() {
+        var e = new Protocol_1.Aki.Protocol.trv,
+            e = await Net_1.Net.CallAsync(26823, e);
+        e ? ModelManager_1.ModelManager.WheelTowerModel.ActivityData.ParseMedalInfos(e.rrv) : Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 90, "请求赛季徽章信息，服务器返回为空！")
     }
     async RequestSeasonScoreReceive() {
         var e, o = ModelManager_1.ModelManager.WheelTowerModel.ActivityData.GetCanReceiveSeasonScoreRewardIds();
@@ -258,6 +263,15 @@ class WheelTowerController extends ActivityControllerBase_1.ActivityControllerBa
         Net_1.Net.Call(20054, e, e => {
             e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25863) : o())
         })
+    }
+    OpenSeasonMedalView(e, o) {
+        var r = void 0 !== UiManager_1.UiManager.GetViewByName("WheelTowerSeasonMedalView"),
+            e = {
+                SeasonId: e ?? ModelManager_1.ModelManager.WheelTowerModel.ActivityData.GetCurrentSeasonId(),
+                HideAllSeasonBtn: r,
+                AutoShare: o
+            };
+        UiManager_1.UiManager.OpenView("WheelTowerSeasonMedalView", e)
     }
 }
 exports.WheelTowerController = WheelTowerController;

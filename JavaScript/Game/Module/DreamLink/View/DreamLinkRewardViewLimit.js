@@ -88,7 +88,7 @@ class DreamLinkRewardViewLimit extends UiTickViewBase_1.UiTickViewBase {
         this.Vtl(), this.Ngl?.Tick(e)
     }
     OnHandleLoadScene() {
-        this.AHt = ModelManager_1.ModelManager.CameraModel.CurrentCameraActor, this.vcl = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("DoorCamera"), 1), ControllerHolder_1.ControllerHolder.CameraController.SetViewTarget(this.vcl, "DreamLinkRewardViewLimit.OpenAndStartSequence");
+        this.AHt = ModelManager_1.ModelManager.CameraModel.MainModel.CurrentCameraActor, this.vcl = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("DoorCamera"), 1), ControllerHolder_1.ControllerHolder.CameraController.SetViewTarget(this.vcl, "DreamLinkRewardViewLimit.OpenAndStartSequence");
         for (const t of [UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("Weapon1"), 1), UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName("Weapon2"), 1)]) {
             var e = t.GetComponentByClass(UE.SkeletalMeshComponent.StaticClass());
             e.SetTickableWhenPaused(!0), e.SetForcedLOD(1)

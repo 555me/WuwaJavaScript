@@ -11,19 +11,19 @@ const UE = require("ue"),
     FloroRanchHandBookSmallSlotItem_1 = require("./Item/FloroRanchHandBookSmallSlotItem");
 class FloroRanchRecommendTipView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.s2p = [], this.a2p = [], this.zRu = -1, this.h2p = void 0, this.ewp = 0, this.kD_ = async t => {
+        super(...arguments), this.WNp = [], this.KNp = [], this.zRu = -1, this.QNp = void 0, this.hDp = 0, this.kD_ = async t => {
             var i = new FloroRanchHandBookSmallSlotItem_1.FloroRanchHandBookSmallSlotItem,
-                a = (i.SetActivityDataType(this.ewp), i.BindClickCallback(this.l2p), this.GetItem(3)),
+                a = (i.SetActivityDataType(this.hDp), i.BindClickCallback(this.XNp), this.GetItem(3)),
                 o = this.GetItem(2),
                 a = LguiUtil_1.LguiUtil.CopyItem(a, o),
-                o = (await i.CreateThenShowByActorAsync(a.GetOwner()), this.s2p.push(i), this.s2p.length - 1);
+                o = (await i.CreateThenShowByActorAsync(a.GetOwner()), this.WNp.push(i), this.WNp.length - 1);
             await i.RefreshAsync(t, !1, o), i.GetRootItem().SetAlpha(1)
-        }, this.l2p = t => {
-            t = this.s2p.indexOf(t);
-            t < 0 || this._2p(t)
-        }, this.u2p = () => {
+        }, this.XNp = t => {
+            t = this.WNp.indexOf(t);
+            t < 0 || this.YNp(t)
+        }, this.zNp = () => {
             var t;
-            this.zRu < 0 || (t = this.s2p[this.zRu]) && t.OnDeselected()
+            this.zRu < 0 || (t = this.WNp[this.zRu]) && t.OnDeselected()
         }, this.lyt = () => {
             this.CloseMe(), this.zRu = -1
         }
@@ -40,27 +40,27 @@ class FloroRanchRecommendTipView extends UiViewBase_1.UiViewBase {
     }
     async OnBeforeStartAsync() {
         var t = [],
-            i = (this.s2p.length = 0, this.zRu = -1, this.OpenParam);
-        this.ewp = i?.ActivityDataType ?? 0, this.a2p.length = 0, i?.RefreshDataList?.length && this.a2p.push(...i.RefreshDataList);
-        for (const o of this.a2p) t.push(this.kD_(o));
-        await Promise.all(t), this.h2p = new FloroRanchCommonTipItem_1.FloroRanchCommonTipItem, this.h2p.TermGroup = 4;
+            i = (this.WNp.length = 0, this.zRu = -1, this.OpenParam);
+        this.hDp = i?.ActivityDataType ?? 0, this.KNp.length = 0, i?.RefreshDataList?.length && this.KNp.push(...i.RefreshDataList);
+        for (const o of this.KNp) t.push(this.kD_(o));
+        await Promise.all(t), this.QNp = new FloroRanchCommonTipItem_1.FloroRanchCommonTipItem, this.QNp.TermGroup = 4;
         var a = this.GetItem(1);
-        await this.h2p.CreateThenShowByActorAsync(a.GetOwner()), this.a2p.length <= 0 || (await this.c2p(), a = i?.DefaultIndex ?? 0, this._2p(a))
+        await this.QNp.CreateThenShowByActorAsync(a.GetOwner()), this.KNp.length <= 0 || (await this.JNp(), a = i?.DefaultIndex ?? 0, this.YNp(a))
     }
-    async c2p() {
-        var i = Math.min(this.s2p.length, this.a2p.length),
+    async JNp() {
+        var i = Math.min(this.WNp.length, this.KNp.length),
             a = [];
-        for (let t = 0; t < i; t++) a.push(this.s2p[t].RefreshAsync(this.a2p[t], !1, t));
-        await Promise.all(a), this.d2p()
+        for (let t = 0; t < i; t++) a.push(this.WNp[t].RefreshAsync(this.KNp[t], !1, t));
+        await Promise.all(a), this.ZNp()
     }
-    d2p() {
-        for (const t of this.s2p) t.GetRootItem().SetAlpha(1)
+    ZNp() {
+        for (const t of this.WNp) t.GetRootItem().SetAlpha(1)
     }
-    _2p(t) {
+    YNp(t) {
         var i;
-        t < 0 || t >= this.a2p.length || (this.u2p(), this.zRu = t, (i = this.s2p[t]) && i.OnSelected(), i = this.a2p[t], (t = this.m2p(i)) && this.h2p.RefreshInfoTipByParam(t))
+        t < 0 || t >= this.KNp.length || (this.zNp(), this.zRu = t, (i = this.WNp[t]) && i.OnSelected(), i = this.KNp[t], (t = this.e3p(i)) && this.QNp.RefreshInfoTipByParam(t))
     }
-    m2p(t) {
+    e3p(t) {
         return t instanceof FloroRanchUnlockCardData_1.FloroRanchUnlockCardData ? {
             TipType: 3,
             CardData: t.GetCardData()

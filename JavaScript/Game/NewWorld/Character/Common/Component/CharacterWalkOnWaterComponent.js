@@ -49,14 +49,14 @@ class CharacterSwimUtils {}
 CharacterSwimUtils.AfterTransformLocationOffset = new UE.Vector(EIGHTY, 0, 0), CharacterSwimUtils.DebugColor1 = new UE.LinearColor(MAX_BYTE, MAX_BYTE, 0, 1), CharacterSwimUtils.DebugColor2 = new UE.LinearColor(0, MAX_BYTE, 0, 1), CharacterSwimUtils.DebugColor3 = new UE.LinearColor(MAX_BYTE, 0, 0, 1), CharacterSwimUtils.DebugColor4 = new UE.LinearColor(0, MAX_BYTE, MAX_BYTE, 1);
 let CharacterWalkOnWaterComponent = class CharacterWalkOnWaterComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.IsDebug = !1, this.Pq1 = void 0, this.vao = void 0, this.Mao = void 0, this.pKr = void 0, this.Hte = void 0, this.Lie = void 0, this.Gce = void 0, this.mBe = void 0, this.c8g = void 0, this.vKr = void 0, this.m3g = void 0, this.IsActive = !1, this.vWr = 0, this.cz = void 0, this.fz = void 0, this.UWr = void 0, this.AWr = void 0, this.MKr = 0, this.EKr = 0, this.SKr = void 0, this.yKr = void 0, this.WalkOnWaterStage = 0, this.WaterDepthType = 0, this.IKr = void 0, this.Iwu = !1, this.Twu = void 0, this.wDu = 0, this.d6a = new Set, this.sxr = 0, this.Vip = void 0, this.DuC = void 0, this.UuC = [], this.Y8e = void 0, this.Hip = !1, this.jip = Vector_1.Vector.Create(), this.$ip = Vector_1.Vector.Create(), this.XOr = (t, i) => {
+        super(...arguments), this.IsDebug = !1, this.Pq1 = void 0, this.vao = void 0, this.Mao = void 0, this.pKr = void 0, this.Hte = void 0, this.Lie = void 0, this.Gce = void 0, this.mBe = void 0, this.c8g = void 0, this.vKr = void 0, this.m3g = void 0, this.IsActive = !1, this.vWr = 0, this.cz = void 0, this.fz = void 0, this.UWr = void 0, this.AWr = void 0, this.MKr = 0, this.EKr = 0, this.SKr = void 0, this.yKr = void 0, this.WalkOnWaterStage = 0, this.WaterDepthType = 0, this.IKr = void 0, this.Iwu = !1, this.Twu = void 0, this.wDu = 0, this.d6a = new Set, this.sxr = 0, this.Hip = void 0, this.DuC = void 0, this.UuC = [], this.Y8e = void 0, this.jip = !1, this.$ip = Vector_1.Vector.Create(), this.Wip = Vector_1.Vector.Create(), this.XOr = (t, i) => {
             1 === this.WalkOnWaterStage && 0 < this.TKr(i) && (this.Gce.CharacterMovement.MaxCustomMovementSpeed = this.TKr(i))
         }, this.LKr = t => {
             this.Gce.CharacterMovement.KuroFlying(t, 0, 0, 0, this.Gce.CurrentMovementSettings.Acceleration, this.TKr(this.mBe.MoveState), 1)
         }, this.I3r = t => {
             t?.Valid && (this.IsActive = this.Lie.HasTag(-1523054094), this.IsActive || (this.DKr(0), this.mBe.SetPositionSubState(CharacterUnifiedStateTypes_1.ECharPositionSubState.None)))
-        }, this.Wip = (t, i) => {
-            i ? this.Kip() : this.Qip()
+        }, this.Kip = (t, i) => {
+            i ? this.Qip() : this.Xip()
         }, this.RKr = (t, i) => {
             i ? this.sxr && (this.Enable(this.sxr, "不会入水Tag"), this.sxr = 0) : this.sxr || (this.sxr = this.Disable("不会入水Tag")), (this.IsActive = i) || (this.DKr(0), this.mBe.SetPositionSubState(CharacterUnifiedStateTypes_1.ECharPositionSubState.None))
         }, this.DVr = (t, i) => {
@@ -69,11 +69,11 @@ let CharacterWalkOnWaterComponent = class CharacterWalkOnWaterComponent extends 
     }
     OnStart() {
         this.Hte = this.Entity.GetComponent(3);
-        var t = this.Entity.GetComponent(220);
+        var t = this.Entity.GetComponent(221);
         if (!t?.Valid) return !1;
         this.Lie = t;
-        t = this.Entity.GetComponent(191);
-        return !!t?.Valid && (this.WalkOnWaterStage = 0, this.Gce = t, this.mBe = this.Entity.GetComponent(188), this.c8g = this.Entity.GetComponent(41), this.vWr = this.Hte.HalfHeight + WALK_ON_WATER_HALF_HEIGHT_OFFSET, this.qWr(), this.k_(), this.ewr(), this.IKr = this.Hte.Actor.CapsuleComponent.GetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.KuroWater), this.Y8e = FreezeWaterRenderCapability_1.FreezeWaterRenderCapability.CheckKuroWaterDetectedInterface(this.Hte?.Owner), !0)
+        t = this.Entity.GetComponent(192);
+        return !!t?.Valid && (this.WalkOnWaterStage = 0, this.Gce = t, this.mBe = this.Entity.GetComponent(189), this.c8g = this.Entity.GetComponent(41), this.vWr = this.Hte.HalfHeight + WALK_ON_WATER_HALF_HEIGHT_OFFSET, this.qWr(), this.k_(), this.ewr(), this.IKr = this.Hte.Actor.CapsuleComponent.GetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.KuroWater), this.Y8e = FreezeWaterRenderCapability_1.FreezeWaterRenderCapability.CheckKuroWaterDetectedInterface(this.Hte?.Owner), !0)
     }
     OnEnd() {
         this.BKr(), this.$Wr();
@@ -84,7 +84,7 @@ let CharacterWalkOnWaterComponent = class CharacterWalkOnWaterComponent extends 
         this.DKr(0), this.mBe.SetPositionSubState(CharacterUnifiedStateTypes_1.ECharPositionSubState.None)
     }
     k_() {
-        this.RKr(-1523054094, this.Lie.HasTag(-1523054094)), this.vKr = this.Lie.ListenForTagAddOrRemove(-1523054094, this.RKr), this.Wip(freeWaterStateTag, this.Lie.HasTag(freeWaterStateTag)), this.m3g = this.Lie.ListenForTagAddOrRemove(freeWaterStateTag, this.Wip), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.XOr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveWalkOnWater, this.LKr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.DVr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterCapsuleChanged, this.T1u), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, this.Ilt)
+        this.RKr(-1523054094, this.Lie.HasTag(-1523054094)), this.vKr = this.Lie.ListenForTagAddOrRemove(-1523054094, this.RKr), this.Kip(freeWaterStateTag, this.Lie.HasTag(freeWaterStateTag)), this.m3g = this.Lie.ListenForTagAddOrRemove(freeWaterStateTag, this.Kip), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.XOr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveWalkOnWater, this.LKr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.DVr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterCapsuleChanged, this.T1u), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete, this.Ilt)
     }
     BKr() {
         this.vKr.EndTask(), this.m3g.EndTask(), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CustomMoveWalkOnWater, this.LKr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, this.XOr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, this.DVr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterCapsuleChanged, this.T1u), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete, this.Ilt)
@@ -96,17 +96,17 @@ let CharacterWalkOnWaterComponent = class CharacterWalkOnWaterComponent extends 
         this.cz = void 0, this.fz = void 0, this.SKr = void 0, this.UWr = void 0, this.AWr = void 0, this.yKr = void 0
     }
     static get Dependencies() {
-        return [3, 191, 220]
+        return [3, 192, 221]
     }
     ewr() {
         this.Mao = UE.NewObject(UE.TraceSphereElement.StaticClass()), this.Mao.WorldContextObject = this.Hte.Actor, this.Mao.Radius = 3, this.Mao.bIgnoreSelf = !0, this.Mao.bIsSingle = !0, this.Mao.SetDrawDebugTrace(this.IsDebug ? 1 : 0), this.Mao.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Water), TraceElementCommon_1.TraceElementCommon.SetTraceColor(this.Mao, CharacterSwimUtils.DebugColor3), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(this.Mao, CharacterSwimUtils.DebugColor4), this.pKr = UE.NewObject(UE.TraceSphereElement.StaticClass()), this.pKr.WorldContextObject = this.Hte.Actor, this.pKr.Radius = this.Hte.Radius + WALK_ON_WATER_RADIUS_OFFSET, this.pKr.bIgnoreSelf = !0, this.pKr.bIsSingle = !0, this.pKr.SetDrawDebugTrace(this.IsDebug ? 1 : 0), this.pKr.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Water), TraceElementCommon_1.TraceElementCommon.SetTraceColor(this.pKr, CharacterSwimUtils.DebugColor1), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(this.pKr, CharacterSwimUtils.DebugColor2), this.Pq1 = UE.NewObject(UE.TraceLineElement.StaticClass()), this.Pq1.WorldContextObject = this.Hte.Actor, this.Pq1.bIgnoreSelf = !0, this.Pq1.bIsSingle = !0, this.Pq1.SetDrawDebugTrace(this.IsDebug ? 1 : 0), this.Pq1.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Visible), TraceElementCommon_1.TraceElementCommon.SetTraceColor(this.Pq1, CharacterSwimUtils.DebugColor3), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(this.Pq1, CharacterSwimUtils.DebugColor4), this.vao = UE.NewObject(UE.TraceSphereElement.StaticClass()), this.vao.WorldContextObject = this.Hte.Actor, this.vao.Radius = 3, this.vao.bIgnoreSelf = !0, this.vao.bIsSingle = !1, this.vao.SetDrawDebugTrace(this.IsDebug ? 1 : 0), this.vao.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.IkGround), TraceElementCommon_1.TraceElementCommon.SetTraceColor(this.vao, CharacterSwimUtils.DebugColor1), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(this.vao, CharacterSwimUtils.DebugColor2)
     }
-    Kip() {
+    Qip() {
         if (!(0 < this.UuC.length) && this.Hte?.Owner?.IsValid()) {
             var t = CommonParamById_1.configCommonParamById.GetStringConfig("FeixueTrailCollisionAsset") ?? "",
                 i = ResourceSystem_1.ResourceSystem.Load(t, UE.KuroTrailCollisionAsset);
             if (i?.IsValid()) {
-                this.Vip = new FreezeWaterRenderCapability_1.FreezeWaterRenderCapability(this.Hte.Owner, i), this.DuC = new MovementTrialCollisionCapability_1.MovementTrailCollisionCapability(this.Hte.Owner, this.Vip.Actor, i), this.UuC.push(this.Vip, this.DuC);
+                this.Hip = new FreezeWaterRenderCapability_1.FreezeWaterRenderCapability(this.Hte.Owner, i), this.DuC = new MovementTrialCollisionCapability_1.MovementTrailCollisionCapability(this.Hte.Owner, this.Hip.Actor, i), this.UuC.push(this.Hip, this.DuC);
                 for (const e of this.UuC) e.Activate()
             } else Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 72, "CharacterWalkOnWaterComponent: kuroTrailCollisionAsset is invalid", ["path", t])
         }
@@ -167,7 +167,7 @@ let CharacterWalkOnWaterComponent = class CharacterWalkOnWaterComponent extends 
     YWr(t, i) {
         t = this.tKr(t, i), i = this.cz;
         if (t && this.Mao.HitResult.bBlockingHit) {
-            TraceElementCommon_1.TraceElementCommon.GetHitLocation(this.Mao.HitResult, 0, i), this.wDu = GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte, i), TraceElementCommon_1.TraceElementCommon.GetImpactNormal(this.Mao.HitResult, 0, this.jip), TraceElementCommon_1.TraceElementCommon.GetImpactPoint(this.Mao.HitResult, 0, this.$ip);
+            TraceElementCommon_1.TraceElementCommon.GetHitLocation(this.Mao.HitResult, 0, i), this.wDu = GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte, i), TraceElementCommon_1.TraceElementCommon.GetImpactNormal(this.Mao.HitResult, 0, this.$ip), TraceElementCommon_1.TraceElementCommon.GetImpactPoint(this.Mao.HitResult, 0, this.Wip);
             t = this.wDu - GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte, this.Hte.FloorLocation);
             if (0 < t) return t
         }
@@ -262,40 +262,40 @@ let CharacterWalkOnWaterComponent = class CharacterWalkOnWaterComponent extends 
                     o = _.Get(t);
                 !n || n.bHidden && !o.bCanCharacterStandOn || (i = !0, TraceElementCommon_1.TraceElementCommon.GetHitLocation(this.vao.HitResult, t, h), (n = GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte, h)) > e && (e = n))
             }
-            i ? e <= this.wDu ? (this.Xip(t), this.ADu(1)) : (this.Qip(), this.ADu(0)) : (this.Xip(t), this.ADu(2))
-        } else this.Xip(t), this.ADu(2)
+            i ? e <= this.wDu ? (this.Yip(t), this.ADu(1)) : (this.Xip(), this.ADu(0)) : (this.Yip(t), this.ADu(2))
+        } else this.Yip(t), this.ADu(2)
     }
     xDu(t, i) {
         let e = void 0;
         1 === t ? e = -1686770584 : 2 === t && (e = 320899740), e && (i ? this.Lie?.AddTag(e) : this.Lie?.RemoveTag(e))
     }
-    Yip() {
-        if (!this.Hip && this.Lie?.HasTag(freeWaterStateTag)) {
+    zip() {
+        if (!this.jip && this.Lie?.HasTag(freeWaterStateTag)) {
             for (const t of this.UuC) t.OnWaterDetectedStart();
-            this.Hip = !0, this.Y8e && cpp_1.FKuroWaterDetectedInterfaceHelper.Execute_BroadcastWaterDetectedStart(this.Y8e)
+            this.jip = !0, this.Y8e && cpp_1.FKuroWaterDetectedInterfaceHelper.Execute_BroadcastWaterDetectedStart(this.Y8e)
         }
     }
-    Qip() {
-        if (this.Hip && this.Lie?.HasTag(freeWaterStateTag)) {
+    Xip() {
+        if (this.jip && this.Lie?.HasTag(freeWaterStateTag)) {
             for (const t of this.UuC) t.OnWaterDetectedEnd();
-            this.Hip = !1, this.Y8e && cpp_1.FKuroWaterDetectedInterfaceHelper.Execute_BroadcastWaterDetectedEnd(this.Y8e)
+            this.jip = !1, this.Y8e && cpp_1.FKuroWaterDetectedInterfaceHelper.Execute_BroadcastWaterDetectedEnd(this.Y8e)
         }
     }
-    zip(t, i) {
+    Jip(t, i) {
         if (this.Lie?.HasTag(freeWaterStateTag) && this.Hte) {
             for (const e of this.UuC) e.OnWaterDetectedTick(t, i, this.Hte.ActorUpProxy);
             this.Y8e && cpp_1.FKuroWaterDetectedInterfaceHelper.Execute_BroadcastWaterDetectedTick(this.Y8e, t, i.Z, this.Hte.ActorLocation)
         }
     }
-    Xip(t) {
+    Yip(t) {
         var i;
-        return this.Hte && (i = GravityUtils_1.GravityUtils.GetGravityDirectForActor(this.Hte), this.jip.Normalize()) && Vector_1.Vector.Parallel(this.jip, i) ? (this.Yip(), this.zip(t, this.$ip), !0) : (this.Qip(), !1)
+        return this.Hte && (i = GravityUtils_1.GravityUtils.GetGravityDirectForActor(this.Hte), this.$ip.Normalize()) && Vector_1.Vector.Parallel(this.$ip, i) ? (this.zip(), this.Jip(t, this.Wip), !0) : (this.Xip(), !1)
     }
     ADu(t) {
         this.WaterDepthType !== t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 36, "[WalkOnWater] SetWaterDepthType", ["preType", this.WaterDepthType], ["newType", t]), this.xDu(this.WaterDepthType, !1), this.WaterDepthType = t, this.xDu(t, !0))
     }
     EnableOrDisableWalkOnWater(t, i, e = !1) {
-        t ? this.d6a.has(i) || (0 === this.d6a.size && (this.Hte.Actor.CapsuleComponent?.SetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.KuroWater, 2), e) && ([t, e] = this.Hte.FixActorLocation(0, !0, this.Hte.ActorLocationProxy, "WalkOnWater", !0, !1), t) && ((t = this.Entity.GetComponent(190)) ? t.SetLocationAndRotatorWithModelBuffer(e.ToUeVector(), this.Hte.ActorRotation, MODEL_BUFFER_TIME_LENGTH, "WalkOnWater.FixLocation", 2, !1) : this.Hte.SetActorLocation(e.ToUeVector(), "WalkOnWater.FixLocation", !1)), this.d6a.add(i)) : (this.d6a.delete(i), 0 === this.d6a.size && this.Hte.Actor.CapsuleComponent.SetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.KuroWater, this.IKr ?? 1))
+        t ? this.d6a.has(i) || (0 === this.d6a.size && (this.Hte.Actor.CapsuleComponent?.SetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.KuroWater, 2), e) && ([t, e] = this.Hte.FixActorLocation(0, !0, this.Hte.ActorLocationProxy, "WalkOnWater", !0, !1), t) && ((t = this.Entity.GetComponent(191)) ? t.SetLocationAndRotatorWithModelBuffer(e.ToUeVector(), this.Hte.ActorRotation, MODEL_BUFFER_TIME_LENGTH, "WalkOnWater.FixLocation", 2, !1) : this.Hte.SetActorLocation(e.ToUeVector(), "WalkOnWater.FixLocation", !1)), this.d6a.add(i)) : (this.d6a.delete(i), 0 === this.d6a.size && this.Hte.Actor.CapsuleComponent.SetCollisionResponseToChannel(QueryTypeDefine_1.KuroCollisionChannel.KuroWater, this.IKr ?? 1))
     }
 };
 CharacterWalkOnWaterComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(86)], CharacterWalkOnWaterComponent), exports.CharacterWalkOnWaterComponent = CharacterWalkOnWaterComponent;

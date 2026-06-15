@@ -136,7 +136,7 @@ class HeadStateViewBase extends BattleVisibleChildView_1.BattleVisibleChildView 
         HeadStateViewBase.bO1.Start(), this.SetHeadStateScale(t), this.S_t(), this.RefreshHeadStateRotation(), HeadStateViewBase.bO1.Stop()
     }
     RefreshHeadStateRotation() {
-        var t = CameraController_1.CameraController.CameraRotator,
+        var t = CameraController_1.CameraController.MainModel.CameraRotator,
             e = this.HeadStateData?.ActorComponent?.ActorGravityDirectProxy ?? Vector_1.Vector.DownVectorProxy;
         0 === e.SizeSquared2D() ? (e.Z <= 0 ? (this.Gue.Yaw = t.Yaw + 90, this.Gue.Roll = t.Pitch - 90) : (this.Gue.Yaw = t.Yaw - 90, this.Gue.Roll = 90 - t.Pitch), this.Gue.Pitch = 0) : MathUtils_1.MathUtils.ComposeRotator(HeadStateViewBase.iPc, t, this.Gue), Math.abs(this.Gue.Yaw - this.$1t.Yaw) <= UPDATE_TOLERATION && Math.abs(this.Gue.Roll - this.$1t.Roll) <= UPDATE_TOLERATION && Math.abs(this.Gue.Pitch - this.$1t.Pitch) <= UPDATE_TOLERATION || (this.$1t.FromUeRotator(this.Gue), this.RootItem.SetUIRelativeRotation(this.$1t.ToUeRotator()))
     }

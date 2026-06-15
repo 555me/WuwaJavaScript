@@ -7,7 +7,6 @@ const Log_1 = require("../../../../Core/Common/Log"),
     PropertyIndexById_1 = require("../../../../Core/Define/ConfigQuery/PropertyIndexById"),
     RoleDevCulProjectConfigById_1 = require("../../../../Core/Define/ConfigQuery/RoleDevCulProjectConfigById"),
     RoleDevCultivateProjectByProjectProjectId_1 = require("../../../../Core/Define/ConfigQuery/RoleDevCultivateProjectByProjectProjectId"),
-    RoleDevItemJumpGroupAll_1 = require("../../../../Core/Define/ConfigQuery/RoleDevItemJumpGroupAll"),
     RoleDevItemJumpGroupByItemId_1 = require("../../../../Core/Define/ConfigQuery/RoleDevItemJumpGroupByItemId"),
     RoleDevLevelLimitAll_1 = require("../../../../Core/Define/ConfigQuery/RoleDevLevelLimitAll"),
     RoleDevPhantomJumpGroupByPhantomId_1 = require("../../../../Core/Define/ConfigQuery/RoleDevPhantomJumpGroupByPhantomId"),
@@ -60,7 +59,7 @@ class RoleDevConfig extends ConfigBase_1.ConfigBase {
                 PrefectSkillLevel: e.BIg,
                 RoleHeadIcon: e.kIg,
                 RoleHeadIconSmall: e.qIg,
-                FormationRoleCard: e.pVp
+                FormationRoleCard: e.Ajp
             };
             this.yTg.set(e.s5n, o)
         })
@@ -141,9 +140,6 @@ class RoleDevConfig extends ConfigBase_1.ConfigBase {
     }
     GetCanLevelUpSkillNodeIndexList() {
         return CommonParamById_1.configCommonParamById.GetIntArrayConfig("RoleDevCanLevelUpSkillNodeIndexList")
-    }
-    GetAllItemJumpGroupConfigs() {
-        return RoleDevItemJumpGroupAll_1.configRoleDevItemJumpGroupAll.GetConfigList()
     }
     GetDefaultSkillNodeIndex() {
         return this.GetCanLevelUpSkillNodeIndexList()[0] ?? 0

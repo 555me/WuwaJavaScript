@@ -14,14 +14,14 @@ class PinballRoleSelectSort extends CommonSort_1.CommonSort {
         }, this.AYC = (t, r, s) => {
             t = t.RoleData.IsLocked();
             return t !== r.RoleData.IsLocked() ? t ? 1 : -1 : 0
-        }, this.wHp = (t, r, s) => {
+        }, this.RYp = (t, r, s) => {
             var e = 0 <= t.FormationIndex,
                 o = 0 <= r.FormationIndex;
             return e != o ? e ? -1 : 1 : e && o ? t.FormationIndex - r.FormationIndex : 0
         }
     }
     OnInitSortMap() {
-        this.SortMap.set(1, this.iRt), this.SortMap.set(2, this.oRt), this.SortMap.set(3, this.AYC), this.SortMap.set(4, this.wHp)
+        this.SortMap.set(1, this.iRt), this.SortMap.set(2, this.oRt), this.SortMap.set(3, this.AYC), this.SortMap.set(4, this.RYp)
     }
 }
 exports.PinballRoleSelectSort = PinballRoleSelectSort;

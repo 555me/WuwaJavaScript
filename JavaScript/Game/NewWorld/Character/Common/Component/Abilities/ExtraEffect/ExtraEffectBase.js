@@ -16,8 +16,8 @@ const Time_1 = require("../../../../../../../Core/Common/Time"),
     CampUtils_1 = require("../../../Blueprint/Utils/CampUtils"),
     ActiveBuffConfigs_1 = require("../Buff/ActiveBuffConfigs");
 class BuffEffectBase {
-    constructor(e) {
-        this.RequireAndLimits = e, this.BuffId = -1, this.LoopLock = -1, this.Level = 0, this.ServerId = -1, this.InstigatorEntityId = 0, this.OpponentEntityId = 0, this.OwnerBuffComponent = void 0
+    constructor(t) {
+        this.RequireAndLimits = t, this.BuffId = -1, this.LoopLock = -1, this.Level = 0, this.ServerId = -1, this.InstigatorEntityId = 0, this.OpponentEntityId = 0, this.OwnerBuffComponent = void 0
     }
     get InstigatorEntity() {
         return ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.InstigatorEntityId)
@@ -26,13 +26,13 @@ class BuffEffectBase {
         return this.InstigatorEntity?.Entity?.GetComponent(0)?.GetCreatureDataId() ?? ActiveBuffConfigs_1.NULL_INSTIGATOR_ID
     }
     get InstigatorBuffComponent() {
-        return this.InstigatorEntity?.Entity?.CheckGetComponent(187)
+        return this.InstigatorEntity?.Entity?.CheckGetComponent(188)
     }
     get OpponentEntity() {
         return EntitySystem_1.EntitySystem.Get(this.OpponentEntityId)
     }
     get OpponentBuffComponent() {
-        return this.OpponentEntity?.CheckGetComponent(187)
+        return this.OpponentEntity?.CheckGetComponent(188)
     }
     get OwnerEntity() {
         return this.OwnerBuffComponent?.GetEntity()
@@ -50,98 +50,98 @@ class BuffEffectBase {
         return this.OwnerBuffComponent?.HasBuffAuthority() ?? !1
     }
     IsPlayerBuff() {
-        return (0, RegisterComponent_1.isComponentInstance)(this.OwnerBuffComponent, 214)
+        return (0, RegisterComponent_1.isComponentInstance)(this.OwnerBuffComponent, 215)
     }
-    InitParameters(e) {}
-    OnBuffStackOverflow(e, t, r, s) {
-        this.DoBuffStackOverflow(t, r, s)
+    InitParameters(t) {}
+    OnBuffStackOverflow(t, e, r, s) {
+        this.DoBuffStackOverflow(e, r, s)
     }
-    DoBuffStackOverflow(e, t, r) {}
+    DoBuffStackOverflow(t, e, r) {}
     CheckLoop() {
         return this.LoopLock !== Time_1.Time.Frame
     }
-    CheckRequirements(e) {
+    CheckRequirements(t) {
         if (0 === this.RequireAndLimits.Requirements.length) return !0;
         switch (this.RequireAndLimits.CheckType) {
             case 0:
-                for (const t of this.RequireAndLimits.Requirements)
-                    if (!this.ZQo(t, e)) return !1;
+                for (const e of this.RequireAndLimits.Requirements)
+                    if (!this.ZQo(e, t)) return !1;
                 return !0;
             case 1:
                 for (const r of this.RequireAndLimits.Requirements)
-                    if (this.ZQo(r, e)) return !0;
+                    if (this.ZQo(r, t)) return !0;
                 return !1;
             default:
                 return !0
         }
     }
-    ZQo(e, t) {
-        switch (e.Type) {
+    ZQo(t, e) {
+        switch (t.Type) {
             case 1:
-                return Number.isInteger(t.SkillId) && e.SkillIds.includes(BigInt(t.SkillId ?? -1));
+                return Number.isInteger(e.SkillId) && t.SkillIds.includes(BigInt(e.SkillId ?? -1));
             case 2:
-                return Number.isInteger(t.SkillGenre) && e.SkillGenres.includes(t.SkillGenre ?? -1);
+                return Number.isInteger(e.SkillGenre) && t.SkillGenres.includes(e.SkillGenre ?? -1);
             case 3:
-                return e.RequireInterval.CheckActiveness(this.eXo(e.RequireTargetType).GetAttributeComponent());
+                return t.RequireInterval.CheckActiveness(this.eXo(t.RequireTargetType).GetAttributeComponent());
             case 4:
-                return Number.isInteger(t.SmashType) && e.SmashTypes.includes(t.SmashType ?? -1);
+                return Number.isInteger(e.SmashType) && t.SmashTypes.includes(e.SmashType ?? -1);
             case 5:
-                return void 0 !== t.BulletId && e.BulletIds.includes(t.BulletId);
+                return void 0 !== e.BulletId && t.BulletIds.includes(e.BulletId);
             case 6:
-                return e.IsCritical === t.IsCritical;
+                return t.IsCritical === e.IsCritical;
             case 7:
-                return Number.isInteger(t.ElementType) && e.ElementTypes.includes(t.ElementType);
+                return Number.isInteger(e.ElementType) && t.ElementTypes.includes(e.ElementType);
             case 8:
-                return Number.isInteger(t.WeaponType) && e.WeaponTypes.includes(t.WeaponType);
+                return Number.isInteger(e.WeaponType) && t.WeaponTypes.includes(e.WeaponType);
             case 9:
-                return this.eXo(e.RequireTargetType).GetTagComponent()?.HasAnyTag(e.RequireTagContainer) === e.IsExist;
+                return this.eXo(t.RequireTargetType).GetTagComponent()?.HasAnyTag(t.RequireTagContainer) === t.IsExist;
             case 10:
-                return GameplayTagUtils_1.GameplayTagUtils.Contains(e.RequirePartTags, t.PartTag);
+                return GameplayTagUtils_1.GameplayTagUtils.Contains(t.RequirePartTags, e.PartTag);
             case 11:
-                return GameplayTagUtils_1.GameplayTagUtils.HasAny(e.RequireBulletTags, t.BulletTags);
+                return GameplayTagUtils_1.GameplayTagUtils.HasAny(t.RequireBulletTags, e.BulletTags);
             case 12:
-                return e.DamageTypes.includes(t.DamageType ?? -1);
+                return t.DamageTypes.includes(e.DamageType ?? -1);
             case 17: {
-                const i = t.DamageSubTypes ?? [];
-                switch (e.IncludeType) {
+                const i = e.DamageSubTypes ?? [];
+                switch (t.IncludeType) {
                     case 1:
-                        return e.DamageSubTypes.every(e => i.includes(e));
+                        return t.DamageSubTypes.every(t => i.includes(t));
                     case 3:
-                        return e.DamageSubTypes.every(e => !i.includes(e));
+                        return t.DamageSubTypes.every(t => !i.includes(t));
                     case 2:
-                        return e.DamageSubTypes.some(e => !i.includes(e));
+                        return t.DamageSubTypes.some(t => !i.includes(t));
                     default:
-                        return e.DamageSubTypes.some(e => i.includes(e))
+                        return t.DamageSubTypes.some(t => i.includes(t))
                 }
             }
             case 13:
-                var r = this.eXo(e.RequireTargetType)?.GetEntity()?.GetComponent(0)?.GetMonsterMatchType();
-                return Number.isInteger(r) && e.MonsterGenres.includes(r);
+                var r = this.eXo(t.RequireTargetType)?.GetEntity()?.GetComponent(0)?.GetMonsterMatchType();
+                return Number.isInteger(r) && t.MonsterGenres.includes(r);
             case 14:
-                r = this.eXo(e.RequireTargetType);
-                return (r && r.GetBuffTotalStackById(e.BuffId) >= e.MinStack && r.GetBuffTotalStackById(e.BuffId) <= e.MaxStack) ?? !1;
+                r = this.eXo(t.RequireTargetType);
+                return (r && r.GetBuffTotalStackById(t.BuffId) >= t.MinStack && r.GetBuffTotalStackById(t.BuffId) <= t.MaxStack) ?? !1;
             case 15:
-                return (PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.eXo(e.RequireTargetType).GetEntity(), e.SummonType, e.SummonIndex)?.Entity?.CheckGetComponent(220))?.HasAnyTag(e.RequireTagContainer) === e.IsExist;
+                return (PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.eXo(t.RequireTargetType).GetEntity(), t.SummonType, t.SummonIndex)?.Entity?.CheckGetComponent(221))?.HasAnyTag(t.RequireTagContainer) === t.IsExist;
             case 16:
-                return e.CalculationTypes.includes(t.CalculateType ?? -1);
+                return t.CalculationTypes.includes(e.CalculateType ?? -1);
             case 18:
-                return e.BattleFlags.some(e => t.BattleFlags?.includes(e));
+                return t.BattleFlags.some(t => e.BattleFlags?.includes(t));
             case 19:
-                r = Number.isInteger(t.SourceType) && e.DamageSourceTypes.includes(t.SourceType);
-                return e.CheckInclude ? r : !r;
+                r = Number.isInteger(e.SourceType) && t.DamageSourceTypes.includes(e.SourceType);
+                return t.CheckInclude ? r : !r;
             case 20:
-                return e.ChangeWeaknessType === t.ChangeWeaknessType;
+                return t.ChangeWeaknessType === e.ChangeWeaknessType;
             case 21:
-                var r = this.eXo(e.RequireTargetType1)?.GetEntity()?.GetComponent(0)?.GetEntityCamp(),
-                    s = this.eXo(e.RequireTargetType2)?.GetEntity()?.GetComponent(0)?.GetEntityCamp();
-                return e.Relationship === CampUtils_1.CampUtils.GetCampRelationship(r, s);
+                var r = this.eXo(t.RequireTargetType1)?.GetEntity()?.GetComponent(0)?.GetEntityCamp(),
+                    s = this.eXo(t.RequireTargetType2)?.GetEntity()?.GetComponent(0)?.GetEntityCamp();
+                return t.Relationship === CampUtils_1.CampUtils.GetCampRelationship(r, s);
             default:
                 return !0
         }
         return !0
     }
-    eXo(e) {
-        switch (e) {
+    eXo(t) {
+        switch (t) {
             case 0:
                 return this.OwnerBuffComponent;
             case 1:
@@ -154,13 +154,16 @@ class BuffEffectBase {
     }
 }
 class BuffEffect extends(exports.BuffEffectBase = BuffEffectBase) {
-    constructor(e, t, r, s, i) {
-        super(r), this.ActiveHandleId = e, this.Index = t, this.Timeout = 0, this.ExecuteContext = void 0;
-        r = (this.OwnerBuffComponent = s).GetBuffByHandle(e);
+    constructor(t, e, r, s, i) {
+        super(r), this.ActiveHandleId = t, this.Index = e, this.Timeout = 0, this.ExecuteContext = void 0;
+        r = (this.OwnerBuffComponent = s).GetBuffByHandle(t);
         r && (this.Level = r.Level, this.ServerId = r.ServerId, this.BuffId = r.Id, i) && (this.InstigatorEntityId = i.Entity.Id)
     }
     get RemainCd() {
         return this.OwnerBuffComponent?.GetBuffEffectCd(this.BuffId, this.Index) ?? 0
+    }
+    get RemainCdForTarget() {
+        return this.RequireAndLimits.Limits.ExtraEffectCdForTarget <= 0 ? 0 : this.OwnerBuffComponent?.GetBuffEffectCdForTarget(this.BuffId, this.Index, this.OpponentEntityId) ?? 0
     }
     get Buff() {
         return this.OwnerBuffComponent.GetBuffByHandle(this.ActiveHandleId)
@@ -168,29 +171,29 @@ class BuffEffect extends(exports.BuffEffectBase = BuffEffectBase) {
     get PendingBuff() {
         return this.OwnerBuffComponent.GetPendingBuffByHandle(this.ActiveHandleId)
     }
-    static Create(e, t, r, s, i, n) {
-        e = new this(e, t, r, s, i);
-        return n && e.InitParameters(n), e
+    static Create(t, e, r, s, i, n) {
+        t = new this(t, e, r, s, i);
+        return n && t.InitParameters(n), t
     }
     OnCreated() {}
-    OnRemoved(e) {}
-    OnStackDecreased(e, t, r) {}
-    OnStackIncreased(e, t, r) {}
+    OnRemoved(t) {}
+    OnStackDecreased(t, e, r) {}
+    OnStackIncreased(t, e, r) {}
     OnPeriodCallback() {}
-    TryExecute(e, t, ...r) {
-        return !(!this.Check(e, t) || (this.ExecuteContext = e, this.Execute(...r), this.ExecuteContext = void 0))
+    TryExecute(t, e, ...r) {
+        return !(!this.Check(t, e) || (this.ExecuteContext = t, this.Execute(...r), this.ExecuteContext = void 0))
     }
-    Check(e, t) {
-        return !!this.CheckExecutable() && (this.OpponentEntityId = t.GetEntity()?.Id ?? 0, !!this.CheckLoop()) && !!this.CheckRequirements(e) && (this.ActiveHandleId < 0 || !(0 < this.RemainCd || RandomSystem_1.default.GetRandomPercent() > this.RequireAndLimits.Limits.ExtraEffectProbability))
+    Check(t, e) {
+        return !!this.CheckExecutable() && (this.OpponentEntityId = e.GetEntity()?.Id ?? 0, !!this.CheckLoop()) && !!this.CheckRequirements(t) && (this.ActiveHandleId < 0 || !(0 < this.RemainCd || 0 < this.RemainCdForTarget || RandomSystem_1.default.GetRandomPercent() > this.RequireAndLimits.Limits.ExtraEffectProbability))
     }
-    Execute(...e) {
+    Execute(...t) {
         this.LoopLock = Time_1.Time.Frame;
-        e = this.OnExecute(...e);
-        return this.PostExecuted(), this.LoopLock = -1, e
+        t = this.OnExecute(...t);
+        return this.PostExecuted(), this.LoopLock = -1, t
     }
     PostExecuted() {
-        var e;
-        this.ActiveHandleId < 0 || !this.OwnerBuffComponent || (e = this.RequireAndLimits.Limits.ExtraEffectCd * CommonDefine_1.MILLIONSECOND_PER_SECOND, this.CheckAuthority() && this.OwnerBuffComponent.SetBuffEffectCd(this.BuffId, this.Index, e), e = this.RequireAndLimits.Limits.ExtraEffectRemoveStackNum, this.CheckAuthority() && 0 < e && this.OwnerBuffComponent.RemoveBuffByHandle(this.ActiveHandleId, e, "buff额外效果触发后移除"))
+        var t;
+        this.ActiveHandleId < 0 || !this.OwnerBuffComponent || (this.CheckAuthority() && (t = this.RequireAndLimits.Limits.ExtraEffectCd * CommonDefine_1.MILLIONSECOND_PER_SECOND, this.OwnerBuffComponent.SetBuffEffectCd(this.BuffId, this.Index, t), 0 < (t = this.RequireAndLimits.Limits.ExtraEffectCdForTarget * CommonDefine_1.MILLIONSECOND_PER_SECOND)) && this.OwnerBuffComponent.SetBuffEffectCdForTarget(this.BuffId, this.Index, this.OpponentEntityId, t), t = this.RequireAndLimits.Limits.ExtraEffectRemoveStackNum, this.CheckAuthority() && 0 < t && this.OwnerBuffComponent.RemoveBuffByHandle(this.ActiveHandleId, t, "buff额外效果触发后移除"))
     }
 }
 exports.BuffEffect = BuffEffect;

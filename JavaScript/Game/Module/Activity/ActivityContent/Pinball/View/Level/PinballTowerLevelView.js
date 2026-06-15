@@ -73,16 +73,16 @@ class PinballTowerLevelView extends PinballMainChildViewBase_1.PinballMainChildV
                 break
             } return i
     }
-    Jcp(e) {
+    rmp(e) {
         return 1 !== ModelManager_1.ModelManager.PinballModel.ActivityData.GetLevelLockStatus(e)
     }
-    Zcp(e) {
+    omp(e) {
         return ModelManager_1.ModelManager.PinballModel.ActivityData.GetLevelPreConditionLockTexts(e)
     }
     iHd() {
         var e = this.dQa[this.xNC],
-            i = this.Jcp(e.LevelId),
-            t = this.Zcp(e.LevelId),
+            i = this.rmp(e.LevelId),
+            t = this.omp(e.LevelId),
             i = {
                 LevelId: e.LevelId,
                 RealLevelId: e.LevelId,

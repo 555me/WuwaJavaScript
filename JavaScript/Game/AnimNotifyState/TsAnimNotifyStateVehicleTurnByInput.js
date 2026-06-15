@@ -17,7 +17,7 @@ class TsAnimNotifyStateVehicleTurnByInput extends UE.KuroAnimNotifyState {
     Constructor() {}
     K2_NotifyBegin(t, e, i) {
         var n, u, t = t.GetOwner();
-        return t instanceof TsBaseVehicle_1.default && (u = ((n = t.VehicleActorComponent)?.Entity)?.GetComponent(252), !(!n || !u || (this.KeepVelocity(t), 0)))
+        return t instanceof TsBaseVehicle_1.default && (u = ((n = t.VehicleActorComponent)?.Entity)?.GetComponent(253), !(!n || !u || (this.KeepVelocity(t), 0)))
     }
     K2_NotifyTick(t, e, i) {
         var n, u, t = t.GetOwner();

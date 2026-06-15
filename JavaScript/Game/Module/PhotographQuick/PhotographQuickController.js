@@ -13,7 +13,7 @@ const Info_1 = require("../../../Core/Common/Info"),
     PhotographQuickModel_1 = require("./PhotographQuickModel");
 class PhotographQuickController extends ControllerBase_1.ControllerBase {
     static get Model() {
-        return this.D4p
+        return this.DYp
     }
     static Init() {
         var e = super.Init();
@@ -47,7 +47,7 @@ class PhotographQuickController extends ControllerBase_1.ControllerBase {
         this.Model.InitHandlerForCaptureCollect()
     }
 }
-exports.PhotographQuickController = PhotographQuickController, (_a = PhotographQuickController).D4p = new PhotographQuickModel_1.PhotographQuickModel, PhotographQuickController.q8i = (e, t) => {
+exports.PhotographQuickController = PhotographQuickController, (_a = PhotographQuickController).DYp = new PhotographQuickModel_1.PhotographQuickModel, PhotographQuickController.q8i = (e, t) => {
     var i;
     0 !== t && (i = _a.Model.GetHandler()) && Info_1.Info.IsInGamepad() && !UiManager_1.UiManager.IsViewShow("PhotoSaveView") && i.AddPitchInput(-t)
 }, PhotographQuickController.G8i = (e, t) => {

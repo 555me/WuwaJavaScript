@@ -29,17 +29,21 @@ class MotorcycleDiyDecoratePanel extends UiPanelBase_1.UiPanelBase {
             [2, UE.UIItem],
             [3, UE.UIHorizontalLayout],
             [4, UE.UIItem],
-            [5, UE.UIItem]
+            [5, UE.UIItem],
+            [6, UE.UIItem]
         ], this.BtnBindInfo = [
             [0, this.Yyf]
         ]
     }
     OnStart() {
-        this.aSf = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.hSf, this.GetItem(4).GetOwner())
+        this.aSf = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.hSf, this.GetItem(4).GetOwner()), this.SetEditable(!0)
     }
     Refresh(e) {
-        e = e.map((e, o) => new MotorcycleDiyDefine_1.MotorcycleDiyOutlookBoxItemData(3, e, o));
+        e = e.map((e, t) => new MotorcycleDiyDefine_1.MotorcycleDiyOutlookBoxItemData(3, e, t));
         this.aSf.RefreshByData(e), this.GetItem(5).SetUIActive(ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotHasNewDecorationByAnyPart())
+    }
+    SetEditable(e) {
+        this.GetItem(6).SetUIActive(!e)
     }
 }
 exports.MotorcycleDiyDecoratePanel = MotorcycleDiyDecoratePanel;

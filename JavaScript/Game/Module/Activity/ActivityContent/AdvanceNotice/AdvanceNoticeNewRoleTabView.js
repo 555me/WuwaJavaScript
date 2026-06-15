@@ -12,7 +12,7 @@ const UE = require("ue"),
     AdvanceNoticeTabViewBase_1 = require("./AdvanceNoticeTabViewBase");
 class AdvanceNoticeNewRoleTabView extends AdvanceNoticeTabViewBase_1.AdvanceNoticeTabViewBase {
     constructor() {
-        super(...arguments), this.Ept = void 0, this.yHp = new Map, this.YBi = void 0
+        super(...arguments), this.Ept = void 0, this.vYp = new Map, this.YBi = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -49,7 +49,7 @@ class AdvanceNoticeNewRoleTabView extends AdvanceNoticeTabViewBase_1.AdvanceNoti
     }
     async i4i(e, i, t) {
         this.YBi?.Hide();
-        let s = this.yHp.get(e);
+        let s = this.vYp.get(e);
         if (s) s.Show();
         else {
             switch (i) {
@@ -59,7 +59,7 @@ class AdvanceNoticeNewRoleTabView extends AdvanceNoticeTabViewBase_1.AdvanceNoti
                 case 2:
                     s = new AdvanceNoticeItemView_1.AdvanceNoticeItemView
             }
-            await s?.CreateThenShowByPathAsync(t, this.GetItem(11)), this.yHp.set(e, s)
+            await s?.CreateThenShowByPathAsync(t, this.GetItem(11)), this.vYp.set(e, s)
         }
         this.YBi = s
     }

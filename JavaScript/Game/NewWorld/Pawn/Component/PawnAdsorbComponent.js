@@ -41,17 +41,17 @@ let PawnAdsorbComponent = PawnAdsorbComponent_1 = class PawnAdsorbComponent exte
     }
     OnInitData(t) {
         t = t.GetParam(PawnAdsorbComponent_1)[0];
-        return this.Bsn = t.Range, this.bsn = t.StartVelocity, this.qsn = t.Acceleration, this.rzr = this.Entity.GetComponent(134), this.rzr.SetLogicRange(SENSORY_RANGE), this.Ore(), !0
+        return this.Bsn = t.Range, this.bsn = t.StartVelocity, this.qsn = t.Acceleration, this.rzr = this.Entity.GetComponent(135), this.rzr.SetLogicRange(SENSORY_RANGE), this.Ore(), !0
     }
     OnStart() {
         if (this.Hte = this.Entity.GetComponent(1), !this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 29, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Actor Component Undefined"), !1;
-        if (this.xsn = this.Entity.GetComponent(131), !this.xsn) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 29, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Pawn Interact Component Undefined"), !1;
+        if (this.xsn = this.Entity.GetComponent(132), !this.xsn) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 29, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Pawn Interact Component Undefined"), !1;
         var t = this.Hte.CreatureData,
             i = t.GetPbEntityInitData();
         if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 29, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 Config Invalid", ["CreatureGenID:", t.GetOwnerId()], ["PbDataId:", t.GetPbDataId()]), !1;
         this.Mne = t.GetPbDataId();
         t = t.GetBaseInfo();
-        if (this.Qsn = t.OnlineInteractType ?? 0, this.wsn = this.Entity.GetComponent(211), !this.wsn) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 29, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 LevelTagComponent Undefined", ["EntityConfigID:", this.Mne]), !1;
+        if (this.Qsn = t.OnlineInteractType ?? 0, this.wsn = this.Entity.GetComponent(212), !this.wsn) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 29, "[PawnAdsorbComponent.OnStart] 吸收组件初始化失败 LevelTagComponent Undefined", ["EntityConfigID:", this.Mne]), !1;
         this.wsn.HasTag(-662723379) && (this.Rjt = !0);
         t = (this.Ksn = 0, IComponent_1.getComponent)(i.ComponentsData, "InteractComponent");
         return t && (this.Ksn = t.Range * t.Range), this.fgt = Vector_1.Vector.Create(), this.Fsn = Vector_1.Vector.Create(), this.LHo = Vector_1.Vector.Create(), this.Vsn = Vector_1.Vector.Create(), this.Hsn = 0, !(this.jsn = 0)
@@ -124,5 +124,5 @@ let PawnAdsorbComponent = PawnAdsorbComponent_1 = class PawnAdsorbComponent exte
         this.fgt.DeepCopy(Vector_1.Vector.ZeroVectorProxy), this.Fsn.DeepCopy(Vector_1.Vector.ZeroVectorProxy), this.LHo.DeepCopy(Vector_1.Vector.ZeroVectorProxy), this.Vsn.DeepCopy(Vector_1.Vector.ZeroVectorProxy), this.Hsn = 0, this.jsn = 0
     }
 };
-PawnAdsorbComponent = PawnAdsorbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(128)], PawnAdsorbComponent), exports.PawnAdsorbComponent = PawnAdsorbComponent;
+PawnAdsorbComponent = PawnAdsorbComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(129)], PawnAdsorbComponent), exports.PawnAdsorbComponent = PawnAdsorbComponent;
 //# sourceMappingURL=PawnAdsorbComponent.js.map

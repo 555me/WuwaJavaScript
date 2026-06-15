@@ -18,19 +18,19 @@ class GolemHackingMatrixCodeButton extends GridProxyAbstract_1.GridProxyAbstract
                     if (400 < Time_1.Time.Now - this.Proxy.MatrixPressingTime) return;
                 this.CurData.IsUsed || (this.CurData.IsUsed = !0, this.UpdateState(), this.$pt?.PlayOrReplaySequenceByName("Sle"), this.OnClickedCallback && this.OnClickedCallback(this.CurData.Index))
             }
-        }, this.Oup = () => {
+        }, this.Hcp = () => {
             this.OnHoverCallback && this.OnHoverCallback(this.CurData.Index)
-        }, this.Fup = () => {
+        }, this.jcp = () => {
             this.OnUnHoverCallback && this.OnUnHoverCallback(this.CurData.Index)
-        }, this.q7p = () => {
+        }, this.mXp = () => {
             this.Proxy.IsMatrixPressing = !0, this.Proxy.MatrixPressingTime = Time_1.Time.Now, this.OnHoverCallback && this.OnHoverCallback(this.CurData.Index)
-        }, this.G7p = () => {
+        }, this.gXp = () => {
             this.Proxy.IsMatrixPressing = !1, this.OnUnHoverCallback && this.OnUnHoverCallback(this.CurData.Index)
-        }, this.O7p = () => {
+        }, this.fXp = () => {
             this.Proxy.IsMatrixPressing = !1, this.OnUnHoverCallback && this.OnUnHoverCallback(this.CurData.Index)
-        }, this.F7p = () => {
+        }, this.CXp = () => {
             this.Proxy.IsMatrixPressing && this.OnHoverCallback && this.OnHoverCallback(this.CurData.Index)
-        }, this.N7p = () => {
+        }, this.pXp = () => {
             this.Proxy.IsMatrixPressing && this.OnUnHoverCallback && this.OnUnHoverCallback(this.CurData.Index)
         }
     }
@@ -48,7 +48,7 @@ class GolemHackingMatrixCodeButton extends GridProxyAbstract_1.GridProxyAbstract
         ]
     }
     OnStart() {
-        this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), Info_1.Info.IsMobileInputModel() && !Info_1.Info.IsInGamepad() ? (this.GetButton(0)?.OnPointDownCallBack.Bind(this.q7p), this.GetButton(0)?.OnPointUpCallBack.Bind(this.G7p), this.GetButton(0)?.OnPointCancelCallBack.Bind(this.O7p), this.GetButton(0)?.OnPointEnterCallBack.Bind(this.F7p), this.GetButton(0)?.OnPointExitCallBack.Bind(this.N7p)) : (this.GetButton(0)?.OnPointEnterCallBack.Bind(this.Oup), this.GetButton(0)?.OnPointExitCallBack.Bind(this.Fup))
+        this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), Info_1.Info.IsMobileInputModel() && !Info_1.Info.IsInGamepad() ? (this.GetButton(0)?.OnPointDownCallBack.Bind(this.mXp), this.GetButton(0)?.OnPointUpCallBack.Bind(this.gXp), this.GetButton(0)?.OnPointCancelCallBack.Bind(this.fXp), this.GetButton(0)?.OnPointEnterCallBack.Bind(this.CXp), this.GetButton(0)?.OnPointExitCallBack.Bind(this.pXp)) : (this.GetButton(0)?.OnPointEnterCallBack.Bind(this.Hcp), this.GetButton(0)?.OnPointExitCallBack.Bind(this.jcp))
     }
     OnBeforeDestroy() {
         this.$pt?.Clear(), this.$pt = void 0, Info_1.Info.IsMobileInputModel() && !Info_1.Info.IsInGamepad() && (this.GetButton(0)?.OnPointDownCallBack.Unbind(), this.GetButton(0)?.OnPointUpCallBack.Unbind(), this.GetButton(0)?.OnPointCancelCallBack.Unbind()), this.GetButton(0)?.OnPointEnterCallBack.Unbind(), this.GetButton(0)?.OnPointExitCallBack.Unbind()

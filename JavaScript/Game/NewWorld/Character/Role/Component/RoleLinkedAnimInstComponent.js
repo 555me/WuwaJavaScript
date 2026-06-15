@@ -42,10 +42,10 @@ let RoleLinkedAnimInstComponent = RoleLinkedAnimInstComponent_1 = class RoleLink
         }
     }
     static get Dependencies() {
-        return [3, 220, 190]
+        return [3, 221, 191]
     }
     OnStart() {
-        if (super.OnStart(), this.TagComp = this.Entity.GetComponent(220), this.MorphComp = this.Entity.GetComponent(314), !RoleLinkedAnimInstComponent_1.cXm) {
+        if (super.OnStart(), this.TagComp = this.Entity.GetComponent(221), this.MorphComp = this.Entity.GetComponent(316), !RoleLinkedAnimInstComponent_1.cXm) {
             RoleLinkedAnimInstComponent_1.cXm = !0, RoleLinkedAnimInstComponent_1.PreloadMap = new Map, RoleLinkedAnimInstComponent_1.ActivateMap = new Map;
             var e = DataTableUtil_1.DataTableUtil.GetDataTableAllRow(28);
             if (e)
@@ -68,5 +68,5 @@ let RoleLinkedAnimInstComponent = RoleLinkedAnimInstComponent_1 = class RoleLink
         return !!super.SyncLinkGameplayAnimBlueprint(e) && (e = this.AnimComp.Actor.Mesh, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGameplayAnimInstChanged, e.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_GAMEPLAY)), !0)
     }
 };
-RoleLinkedAnimInstComponent.cXm = !1, RoleLinkedAnimInstComponent.PreloadMap = void 0, RoleLinkedAnimInstComponent.ActivateMap = void 0, RoleLinkedAnimInstComponent = RoleLinkedAnimInstComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(111)], RoleLinkedAnimInstComponent), exports.RoleLinkedAnimInstComponent = RoleLinkedAnimInstComponent;
+RoleLinkedAnimInstComponent.cXm = !1, RoleLinkedAnimInstComponent.PreloadMap = void 0, RoleLinkedAnimInstComponent.ActivateMap = void 0, RoleLinkedAnimInstComponent = RoleLinkedAnimInstComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(112)], RoleLinkedAnimInstComponent), exports.RoleLinkedAnimInstComponent = RoleLinkedAnimInstComponent;
 //# sourceMappingURL=RoleLinkedAnimInstComponent.js.map

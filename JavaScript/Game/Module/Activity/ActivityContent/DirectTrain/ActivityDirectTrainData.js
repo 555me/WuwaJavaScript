@@ -14,28 +14,22 @@ class ActivityDirectTrainProParam {
     constructor() {
         this.ActivityDataList = [], this.ForceRemindIndex = void 0
     }
-    static LoadDataFromModel() {
-        var t = new ActivityDirectTrainProParam;
-        return t.ActivityDataList = ModelManager_1.ModelManager.ActivityDirectTrainModel.ActivityDataList, t.ForceRemindIndex = ModelManager_1.ModelManager.ActivityDirectTrainModel.ForceRemindIndex, t
-    }
 }
 exports.ActivityDirectTrainProParam = ActivityDirectTrainProParam;
 class ActivityDirectTrainData extends ActivityData_1.ActivityBaseData {
     constructor() {
-        super(...arguments), this.IsFinished = !1, this.DPl = void 0
+        super(...arguments), this.DPl = void 0
     }
-    PhraseEx(t) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 63, "[剧情直通车]PhraseEx()->", ["直通车数据, data:", t]);
-        t = t.N10;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 63, "[剧情直通车]PhraseEx 2()->", ["throughTrainActivityData", t]), t && (this.IsFinished = t.CM_), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDirectTrainDataUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDirectTrainRedDotUpdate, this.Id)
+    PhraseEx(e) {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 63, "[剧情直通车]PhraseEx()->", ["直通车数据, data:", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDirectTrainDataUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDirectTrainRedDotUpdate, this.Id)
     }
     get HaveDisplayedGotoRedDot() {
-        var t;
-        return void 0 === this.DPl && (t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.DirectTrainGotoRedDotHaveDisplayedByActId) ?? new Set, this.DPl = t.has(this.Id)), this.DPl
-    }
-    set HaveDisplayedGotoRedDot(t) {
         var e;
-        this.DPl !== t && ((this.IsUnLock() || ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.IsProOpen) && (e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.DirectTrainGotoRedDotHaveDisplayedByActId) ?? new Set, t ? e.add(this.Id) : e.delete(this.Id), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.DirectTrainGotoRedDotHaveDisplayedByActId, e)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDirectTrainRedDotUpdate, this.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)), this.DPl = t
+        return void 0 === this.DPl && (e = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.DirectTrainGotoRedDotHaveDisplayedByActId) ?? new Set, this.DPl = e.has(this.Id)), this.DPl
+    }
+    set HaveDisplayedGotoRedDot(e) {
+        var t;
+        this.DPl !== e && ((this.IsUnLock() || ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.IsProOpen) && (t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.DirectTrainGotoRedDotHaveDisplayedByActId) ?? new Set, e ? t.add(this.Id) : t.delete(this.Id), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.DirectTrainGotoRedDotHaveDisplayedByActId, t)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDirectTrainRedDotUpdate, this.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, this.Id)), this.DPl = e
     }
     IsShowRedDot() {
         return !this.GetExDataFinishShowState() && !this.HaveDisplayedGotoRedDot && this.IsUnLock()
@@ -44,12 +38,13 @@ class ActivityDirectTrainData extends ActivityData_1.ActivityBaseData {
         if (!this.CheckIfInShowTime()) return !1;
         try {
             return this.IsShowRedDot()
-        } catch (t) {
-            return t instanceof Error && Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Activity", 37, "[Activity] 活动红点异常", t, ["id", this.Id], ["error", t.message]), !1
+        } catch (e) {
+            return e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Activity", 37, "[Activity] 活动红点异常", e, ["id", this.Id], ["error", e.message]), !1
         }
     }
     GetExDataFinishShowState() {
-        return this.IsFinished
+        var e = ModelManager_1.ModelManager.ActivityDirectTrainModel.GetSkipQuestId(this.Id);
+        return 3 === ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e)
     }
 }
 exports.ActivityDirectTrainData = ActivityDirectTrainData;

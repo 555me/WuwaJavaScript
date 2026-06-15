@@ -16,13 +16,14 @@ const UE = require("ue"),
     PopupCaptionItem_1 = require("../../../../Ui/Common/PopupCaptionItem"),
     ActivityFunctionalTypeA_1 = require("../../../Activity/ActivityContent/UniversalComponents/Functional/ActivityFunctionalTypeA"),
     ButtonItem_1 = require("../../../Common/Button/ButtonItem"),
+    CommonItemSmallItemGrid_1 = require("../../../Common/ItemGrid/CommonItemSmallItemGrid"),
     LguiUtil_1 = require("../../../Util/LguiUtil"),
     GenericScrollViewNew_1 = require("../../../Util/ScrollView/GenericScrollViewNew"),
     RegionalTerminalGameplayItem_1 = require("./RegionalTerminalGameplayItem"),
     RegionalTerminalGroupItem_1 = require("./RegionalTerminalGroupItem");
 class RegionalTerminalOverviewView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.lqe = void 0, this.gJm = void 0, this.CJm = void 0, this.wVl = void 0, this.p4e = void 0, this.l4e = void 0, this.eBl = 0, this.pJm = void 0, this.vJm = CommonParamById_1.configCommonParamById.GetIntConfig("AreaTerminalPinMaxCount") ?? 0, this.Ynf = (i, e) => e.SortId - i.SortId, this.SJm = () => {
+        super(...arguments), this.lqe = void 0, this.gJm = void 0, this.CJm = void 0, this.wVl = void 0, this.p4e = void 0, this.bOe = void 0, this.l4e = void 0, this.eBl = 0, this.pJm = void 0, this.vJm = CommonParamById_1.configCommonParamById.GetIntConfig("AreaTerminalPinMaxCount") ?? 0, this.Ynf = (i, e) => e.SortId - i.SortId, this.SJm = () => {
             var i = new RegionalTerminalGroupItem_1.RegionalTerminalGroupItem;
             return i.OnClickToggleCallBack = this.MJm, i.IsToggleSelectOnCallBack = this.EJm, i
         }, this.MJm = (i, e, t) => {
@@ -56,7 +57,10 @@ class RegionalTerminalOverviewView extends UiViewBase_1.UiViewBase {
             [6, UE.UIText],
             [7, UE.UIExtendToggle],
             [8, UE.UIItem],
-            [9, UE.UIItem]
+            [9, UE.UIItem],
+            [10, UE.UIItem],
+            [11, UE.UIScrollViewWithScrollbarComponent],
+            [12, UE.UIItem]
         ]
     }
     async OnBeforeStartAsync() {
@@ -64,7 +68,7 @@ class RegionalTerminalOverviewView extends UiViewBase_1.UiViewBase {
         var i = [];
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, i.push(this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), this.lqe.SetCloseCallBack(() => {
             this.CloseMe()
-        }), this.CJm = new RegionalTerminalGameplayItem_1.RegionalTerminalGameplayItem, this.CJm.EnableRedDot = !1, this.CJm.IsToggleSelectOn = () => !0, i.push(this.CJm.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), this.wVl = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, i.push(this.wVl.CreateByActorAsync(this.GetItem(8).GetOwner())), this.p4e = new ButtonItem_1.ButtonItem, this.p4e.SetFunction(this.nqe), i.push(this.p4e.CreateByActorAsync(this.GetItem(9).GetOwner())), await Promise.all(i), await this.PJm(), this.ryi()
+        }), this.CJm = new RegionalTerminalGameplayItem_1.RegionalTerminalGameplayItem, this.CJm.EnableRedDot = !1, this.CJm.IsToggleSelectOn = () => !0, i.push(this.CJm.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), this.wVl = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock, i.push(this.wVl.CreateByActorAsync(this.GetItem(8).GetOwner())), this.p4e = new ButtonItem_1.ButtonItem, this.p4e.SetFunction(this.nqe), i.push(this.p4e.CreateByActorAsync(this.GetItem(9).GetOwner())), this.bOe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(11), () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid), await Promise.all(i), await this.PJm(), this.ryi()
     }
     OnBeforeShow() {
         this.gJm.GetScrollItemList().forEach(i => {
@@ -109,12 +113,16 @@ class RegionalTerminalOverviewView extends UiViewBase_1.UiViewBase {
     }
     AJm() {
         var i, e;
-        this.pJm && (this.TJm(this.pJm), this.gJm.GetScrollItemByKey(this.pJm.GroupId)?.SetSelectOn(!0), i = this.pJm.GetLockState(), e = ConfigManager_1.ConfigManager.RegionalTerminalConfig.GetAreaTerminalByGameplayId(this.pJm.Id), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.Desc), this.QNf(!0), this.GetItem(5).SetUIActive(!i), e = this.pJm.GetViewParams(), this.wVl.SetUiActive(e.ShowLockPanel), e.ShowLockPanel && (void 0 !== e.LockClickFunc ? (this.wVl.ButtonCallBack = e.LockClickFunc, this.wVl.SetButtonVisible(!0)) : this.wVl.SetButtonVisible(!1), e.LockTxtId) && this.wVl.SetTextByTextId(e.LockTxtId), e.ButtonTxtId && this.p4e.SetLocalTextNew(e.ButtonTxtId), this.p4e.SetUiActive(e.ShowButton), this.K8e())
+        this.pJm && (this.TJm(this.pJm), this.gJm.GetScrollItemByKey(this.pJm.GroupId)?.SetSelectOn(!0), i = this.pJm.GetLockState(), e = ConfigManager_1.ConfigManager.RegionalTerminalConfig.GetAreaTerminalByGameplayId(this.pJm.Id), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.Desc), this.r7d(), this.QNf(!0), this.GetItem(5).SetUIActive(!i), e = this.pJm.GetViewParams(), this.wVl.SetUiActive(e.ShowLockPanel), e.ShowLockPanel && (void 0 !== e.LockClickFunc ? (this.wVl.ButtonCallBack = e.LockClickFunc, this.wVl.SetButtonVisible(!0)) : this.wVl.SetButtonVisible(!1), e.LockTxtId) && this.wVl.SetTextByTextId(e.LockTxtId), e.ButtonTxtId && this.p4e.SetLocalTextNew(e.ButtonTxtId), this.p4e.SetUiActive(e.ShowButton), this.K8e())
     }
     QNf(i) {
         var e = ModelManager_1.ModelManager.RegionalTerminalModel.IsGameplayPin(this.pJm.Id),
             e = (this.GetExtendToggle(7).SetToggleStateForce(e ? 1 : 0, !1, !1, i), i || AudioSystem_1.AudioSystem.PostEvent("play_ui_ia_com_tab_click"), ModelManager_1.ModelManager.RegionalTerminalModel.GetPinnedGameplayIds().length);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "Terminal_Area_PinText", e, this.vJm)
+    }
+    r7d() {
+        var i, e;
+        this.pJm && (e = void 0 !== (i = this.pJm.GetRewardPreviewList()) && 0 < i.length, this.GetItem(10)?.SetUIActive(e), e) && this.bOe?.RefreshByData(i)
     }
     TJm(i) {
         this.CJm.RefreshAsync(i, !1, 0)

@@ -40,12 +40,12 @@ class MotorcycleDropBuffGateHeadState extends UiPanelBase_1.UiPanelBase {
         this.RootItem ? ((e = MathUtils_1.MathUtils.CommonTempVector).FromUeVector(t), this.RootItem?.SetUIRelativeLocation(e.ToUeVectorOld()), e = this.hWg(e), this.RootItem.SetUIItemScale(new UE.Vector(e, e, e))) : this.UAe = t
     }
     hWg(t) {
-        var e = CameraController_1.CameraController.CameraLocation,
+        var e = CameraController_1.CameraController.MainModel.CameraLocation,
             e = Vector_1.Vector.DistSquared(e, t);
         return this.aWg ? this.aWg.GetFloatValue(e) : 1
     }
     RefreshHeadStateRotation() {
-        var t = CameraController_1.CameraController.CameraRotator,
+        var t = CameraController_1.CameraController.MainModel.CameraRotator,
             e = MathUtils_1.MathUtils.CommonTempRotator;
         e.Yaw = t.Yaw + 90, e.Roll = t.Pitch - 90, e.Pitch = 0, this.RootItem.SetUIRelativeRotation(e.ToUeRotator())
     }

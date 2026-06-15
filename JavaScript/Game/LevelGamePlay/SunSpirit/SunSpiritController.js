@@ -111,7 +111,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
                     var t = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(c[0]),
                         i = Vector_1.Vector.Create();
                     let r = !1;
-                    t?.Valid && (r = !!t.Entity?.GetComponent(345)?.GetSunSpiritSocketLocAndRot(0, i, void 0));
+                    t?.Valid && (r = !!t.Entity?.GetComponent(349)?.GetSunSpiritSocketLocAndRot(0, i, void 0));
                     const o = e = r && (t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) && (i = Vector_1.Vector.Dist(i, t), 0 < (t = M.FlyFromPlayerToGearSpeedForCalc)) ? i / t : e;
                     var n = new Map,
                         a = [];
@@ -149,7 +149,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
                     var t = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(c[0]),
                         i = Vector_1.Vector.Create();
                     let r = !1;
-                    t?.Valid && (r = !!t.Entity?.GetComponent(345)?.GetSunSpiritSocketLocAndRot(0, i, void 0));
+                    t?.Valid && (r = !!t.Entity?.GetComponent(349)?.GetSunSpiritSocketLocAndRot(0, i, void 0));
                     const o = e = r && (t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) && (i = Vector_1.Vector.Dist(i, t), 0 < (t = M.FlyFromGearToPlayerSpeedForCalc)) ? i / t : e;
                     var n = new Map,
                         a = [];
@@ -206,7 +206,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase {
 exports.SunSpiritController = SunSpiritController, (_a = SunSpiritController).nye = () => {
     var e = ModelManager_1.ModelManager.CreatureModel?.GetPlayerId();
     if (e) {
-        var t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(220);
+        var t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(e)?.GetComponent(221);
         if (t) {
             for (const r of ENABLE_TAGS) {
                 var i = t.ListenForTagAddOrRemove(r, _a.RQm);

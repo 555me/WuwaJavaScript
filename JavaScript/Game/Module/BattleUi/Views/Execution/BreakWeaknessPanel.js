@@ -25,10 +25,12 @@ const UE = require("ue"),
     HudUnitUtils_1 = require("../../../HudUnit/Utils/HudUnitUtils"),
     hitCaseSocket = new UE.FName("HitCase"),
     CLOSE_ANIM_TIME = 300,
-    childType = 17;
+    childType = 17,
+    ultimateTag = 1733479717,
+    qteTag = 1674960297;
 class BreakWeaknessPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.SPe = void 0, this.jma = new Vector2D_1.Vector2D, this.Wvf = void 0, this.rdg = void 0, this.Xte = void 0, this.ldt = [], this.Qvf = void 0, this.Qtt = void 0, this._at = void 0, this.uat = void 0, this.cat = void 0, this.mat = !0, this.Kvf = !0, this.Xvf = void 0, this.uxn = !1, this.Mit = void 0, this.Yvf = 0, this.Bit = !1, this.Htf = !1, this.czf = void 0, this.yCg = void 0, this.brg = void 0, this.WHg = 0, this.dat = () => {
+        super(...arguments), this.SPe = void 0, this.jma = new Vector2D_1.Vector2D, this.Wvf = void 0, this.rdg = void 0, this.Xte = void 0, this.tRr = void 0, this.ldt = [], this.zrv = !1, this.Qvf = void 0, this.Qtt = void 0, this._at = void 0, this.uat = void 0, this.cat = void 0, this.mat = !0, this.Kvf = !0, this.Jrv = !0, this.Xvf = void 0, this.uxn = !1, this.Mit = void 0, this.Yvf = 0, this.Bit = !1, this.Htf = !1, this.czf = void 0, this.yCg = void 0, this.brg = void 0, this.WHg = 0, this.ddg = 0, this.kk1 = 0, this.mdg = 0, this.dat = () => {
             this._at = void 0, this.uat.SetResult(), this.uat = void 0
         }, this.bMe = (i, t) => {
             1 === t && this.Cat()
@@ -53,6 +55,10 @@ class BreakWeaknessPanel extends UiPanelBase_1.UiPanelBase {
                 this.Kvf = !0
             }
             this.Lri()
+        }, this.Zrv = (i, t) => {
+            this.eov()
+        }, this.NWs = i => {
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "破弱 到达AnimBreakPoint，重新刷新破弱按钮是否显示"), this.eov()
         }, this.zvf = !1, this.Lti = !1, this.GXe = void 0, this.Jvf = () => {
             this.GXe = void 0, this.zvf !== this.Lti && (this.zvf = this.Lti, this.zvf ? (this.Show(), this._at && (TimerSystem_1.TimerSystem.Remove(this._at), this._at = void 0, this.uat.SetResult(), this.uat = void 0)) : this.Hide())
         }, this.j3 = void 0, this.FGf = !1, this.q7e = () => {
@@ -61,7 +67,9 @@ class BreakWeaknessPanel extends UiPanelBase_1.UiPanelBase {
         }
     }
     Init(i, t) {
-        this.zvf = !1, this.Lti = !1, this.cat = ModelManager_1.ModelManager.BattleUiModel.ChildViewData, this.mat = this.cat.GetChildVisible(childType), this.Xvf = ConfigManager_1.ConfigManager.SkillButtonConfig.GetBehaviorCommonButtonConfig(RoleBreakWeaknessComponent_1.BREAK_WEAKNESS_BUTTON_CONFIG_ID), this.WHg = CommonParamById_1.configCommonParamById.GetFloatConfig("WeaknessInteractionShowDelay"), this.Initialize(i, t)
+        this.zvf = !1, this.Lti = !1, this.cat = ModelManager_1.ModelManager.BattleUiModel.ChildViewData, this.mat = this.cat.GetChildVisible(childType), this.Xvf = ConfigManager_1.ConfigManager.SkillButtonConfig.GetBehaviorCommonButtonConfig(RoleBreakWeaknessComponent_1.BREAK_WEAKNESS_BUTTON_CONFIG_ID), this.WHg = CommonParamById_1.configCommonParamById.GetFloatConfig("WeaknessInteractionShowDelay");
+        var s = CommonParamById_1.configCommonParamById.GetIntArrayConfig("WeaknessDistanceLimit");
+        this.ddg = s?.[0] ?? 0, this.kk1 = s?.[1] ?? 0, this.mdg = s?.[2] ?? 0, this.Initialize(i, t)
     }
     async Initialize(i, t) {
         t ? await this.CreateByActorAsync(t.GetOwner()) : await this.CreateByResourceIdAsync("UiItem_FightSkillDeathBoss", i, !0), this.Lri()
@@ -119,7 +127,7 @@ class BreakWeaknessPanel extends UiPanelBase_1.UiPanelBase {
     }
     Cat() {
         var i;
-        this.Wvf?.Valid ? (this.NGf(), this.FGf ? (i = this.Wvf.Entity.GetComponent(131))?.IsPawnInteractive() && (i.InteractPawn(), this.uxn = !0) : this.Lri()) : this.fat()
+        this.Wvf?.Valid ? (this.NGf(), this.FGf ? this.dXf() ? (i = this.Wvf.Entity.GetComponent(132))?.IsPawnInteractive() && (i.InteractPawn(), this.uxn = !0) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "破弱按钮不可见，不执行破弱", ["ChildVisible", this.mat], ["TagVisible", this.Kvf], ["SkillAnimVisible", this.Jrv]) : this.Lri()) : this.fat()
     }
     ShowByEntity(i, t) {
         this.Wvf?.Id !== i && ((i = ModelManager_1.ModelManager.CreatureModel.GetEntityById(i)) ? (this.m$e(), this.Wvf = i, this.rdg = this.Wvf.Entity.GetComponent(96), this._o(), this.Kbe()) : this.fat())
@@ -127,23 +135,39 @@ class BreakWeaknessPanel extends UiPanelBase_1.UiPanelBase {
     HideByEntity(i) {
         this.Wvf?.Id === i && this.fat()
     }
-    _o() {
+    ChangeRole() {
+        this.Wvf && (this.FYe(), this.tov(), this.iov(), this.Kbe())
+    }
+    iov() {
         var i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        i?.Valid && (this.Xte = i.Entity.GetComponent(220), this.Sri(0, !1), this.Jrt(0, !1)), this.c$e(), this.NGf(), this.kot(), this.Lri(), this.Rrg(), ModelManager_1.ModelManager.BattleUiModel.SetExecutionInteractEnable(!0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(8, 19, !1, !0)
+        i?.Valid ? (this.Xte = i.Entity.GetComponent(221), this.tRr = i.Entity.GetComponent(44), this.c$e(), this.Sri(0, !1), this.Jrt(0, !1), this.Zrv(0, !1)) : (this.Xte = void 0, this.tRr = void 0, this.Lri())
+    }
+    _o() {
+        this.NGf(), this.iov(), this.kot(), this.Rrg(), ModelManager_1.ModelManager.BattleUiModel.SetExecutionInteractEnable(!0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(8, 19, !1, !0)
     }
     fat() {
         var i;
-        this.m$e(), this.xHe(), this.Wvf?.Valid && (this.czf = this.Wvf, i = this.rdg?.TargetSocket, this.yCg = i ? new UE.FName(i) : hitCaseSocket), this.Wvf = void 0, this.rdg = void 0, this.Xte = void 0, this.FGf = !1, this.Lri(), this.Lrg(), ModelManager_1.ModelManager.BattleUiModel.SetExecutionInteractEnable(!1)
+        this.m$e(), this.xHe(), this.Wvf?.Valid && (this.czf = this.Wvf, i = this.rdg?.TargetSocket, this.yCg = i ? new UE.FName(i) : hitCaseSocket), this.Wvf = void 0, this.rdg = void 0, this.Xte = void 0, this.tRr = void 0, this.FGf = !1, this.Lri(), this.Lrg(), ModelManager_1.ModelManager.BattleUiModel.SetExecutionInteractEnable(!1)
     }
     c$e() {
         if (this.Wvf) {
             EventSystem_1.EventSystem.AddWithTarget(this.Wvf, EventDefine_1.EEventName.RemoveEntity, this.zpe);
             for (const i of this.Xvf.DisableTags) this.eyf(i, this.Sri);
-            for (const t of this.Xvf.HiddenTags) this.eyf(t, this.Jrt)
+            for (const t of this.Xvf.HiddenTags) this.eyf(t, this.Jrt);
+            this.eyf(ultimateTag, this.Zrv), this.eyf(qteTag, this.Zrv)
         }
     }
     m$e() {
-        this.FYe(), this.Wvf && EventSystem_1.EventSystem.RemoveWithTarget(this.Wvf, EventDefine_1.EEventName.RemoveEntity, this.zpe)
+        this.FYe(), this.tov(), this.Jrv = !0, this.Wvf && EventSystem_1.EventSystem.RemoveWithTarget(this.Wvf, EventDefine_1.EEventName.RemoveEntity, this.zpe)
+    }
+    eov() {
+        this.Xte && (this.Xte.HasTag(ultimateTag) || this.Xte.HasTag(qteTag) ? (this.Jrv = this.tRr?.IsMainSkillReadyEnd ?? !0, this.Lri(), this.Jrv || this.rov()) : (this.tov(), this.Jrv = !0, this.Lri()), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 17, "破弱 刷新SkillAnimVisible", ["", this.Jrv])
+    }
+    rov() {
+        this.zrv || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharAnimBreakPoint, this.NWs), this.zrv = !0)
+    }
+    tov() {
+        this.zrv && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharAnimBreakPoint, this.NWs), this.zrv = !1)
     }
     yRl(i) {
         this.RootItem && (i ? this.RootItem.SetAlpha(1) : this.RootItem.SetAlpha(.5))
@@ -173,7 +197,7 @@ class BreakWeaknessPanel extends UiPanelBase_1.UiPanelBase {
         }
     }
     Lri() {
-        this.FGf && this.mat && this.Kvf && (Info_1.Info.IsInTouch ? this.Htf = !0 : this.Woi(), this.Htf) ? this.ehr(!0) : this.ehr(!1)
+        this.dXf() && (Info_1.Info.IsInTouch ? this.Htf = !0 : this.Woi(), this.Htf) ? this.ehr(!0) : this.ehr(!1)
     }
     ehr(i) {
         this.Lti = i, this.Lti === this.zvf ? this.Zvf() : this.tyf()
@@ -192,10 +216,10 @@ class BreakWeaknessPanel extends UiPanelBase_1.UiPanelBase {
     }
     NGf() {
         var i, t, s;
-        this.Wvf?.Valid && this.rdg && (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)?.Valid && (t = t.Entity.GetComponent(1).ActorLocationProxy, s = this.Koi()) ? (i = t.Z - s.Z) < -this.rdg.UpDistance || i > this.rdg.DownDistance ? (this.FGf = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "破弱Z轴高度超出范围，不显示破弱按钮", ["z", i])) : (i = t.X - s.X, t = t.Y - s.Y, (s = this.rdg.HorizontalDistance) * s < (s = i * i + t * t) ? (this.FGf = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "破弱XY距离超出范围，不显示破弱按钮", ["distance", Math.sqrt(s)])) : this.FGf = !0) : this.FGf = !1
+        this.Wvf?.Valid && this.rdg && (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)?.Valid && (t = t.Entity.GetComponent(1).ActorLocationProxy, s = this.Koi()) ? (i = t.Z - s.Z) < -this.kk1 || i > this.mdg ? (this.FGf = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "破弱Z轴高度超出范围，不显示破弱按钮", ["z", i])) : (i = t.X - s.X, t = t.Y - s.Y, (s = this.ddg) * s < (s = i * i + t * t) ? (this.FGf = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "破弱XY距离超出范围，不显示破弱按钮", ["distance", Math.sqrt(s)])) : this.FGf = !0) : this.FGf = !1
     }
     dXf() {
-        return this.FGf && this.mat && this.Kvf
+        return this.FGf && this.mat && this.Kvf && this.Jrv
     }
     Lrg() {
         this.Rrg(), this.brg = TimerSystem_1.TimerSystem.Delay(() => {

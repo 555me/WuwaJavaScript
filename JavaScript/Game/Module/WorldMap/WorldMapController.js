@@ -22,8 +22,7 @@ const Log_1 = require("../../../Core/Common/Log"),
     MapLogger_1 = require("../Map/Misc/MapLogger"),
     QuestController_1 = require("../QuestNew/Controller/QuestController"),
     ScrollingTipsController_1 = require("../ScrollingTips/ScrollingTipsController"),
-    TeleportMisc_1 = require("../Teleport/TeleportMisc"),
-    WorldMapDefine_1 = require("./WorldMapDefine");
+    TeleportMisc_1 = require("../Teleport/TeleportMisc");
 class WorldMapController extends UiControllerBase_1.UiControllerBase {
     static OnInit() {
         return InputManager_1.InputManager.RegisterOpenViewFunc("WorldMapView", WorldMapController._ki), !0
@@ -82,7 +81,7 @@ class WorldMapController extends UiControllerBase_1.UiControllerBase {
         UiManager_1.UiManager.IsViewShow("WorldMapView") ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DestroyAllUiCameraAnimationHandles), UiManager_1.UiManager.ResetToBattleView()) : UiManager_1.UiManager.IsViewShow("FunctionView") && UiManager_1.UiManager.CloseView("FunctionView")
     }
     static OnClear() {
-        return void 0 !== this.l3o && (TimerSystem_1.GameplayTimerSystem.Remove(this.l3o), this.l3o = void 0), this.iUi.ClearData(), !0
+        return void 0 !== this.l3o && (TimerSystem_1.GameplayTimerSystem.Remove(this.l3o), this.l3o = void 0), !0
     }
     static OnAddOpenViewCheckFunction() {
         UiManager_1.UiManager.AddOpenViewCheckFunction("WorldMapView", WorldMapController.iVe, "WorldMapController.CanOpenView")
@@ -148,7 +147,7 @@ class WorldMapController extends UiControllerBase_1.UiControllerBase {
         }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OpenExtraUiFromMap, e, o)) : this.OpenView(2, !1, r)
     }
 }
-exports.WorldMapController = WorldMapController, (_a = WorldMapController).l3o = void 0, WorldMapController.m3o = void 0, WorldMapController.iUi = new WorldMapDefine_1.MarkPriority2HierarchyIndexHelper, WorldMapController._ki = () => {
+exports.WorldMapController = WorldMapController, (_a = WorldMapController).l3o = void 0, WorldMapController.m3o = void 0, WorldMapController._ki = () => {
     WorldMapController.OpenView(0, !0)
 }, WorldMapController._3o = (e, r) => {
     "FunctionOpenView" === e && (_a.m3o = ModelManager_1.ModelManager.FunctionModel?.GetNewOpenFunctionIdList())

@@ -22,7 +22,7 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../Util/LguiUtil");
 class RacingBetsActivityView extends ActivitySubViewBase_1.ActivitySubViewBase {
     constructor() {
-        super(...arguments), this.GDC = void 0, this.gLt = void 0, this.nnl = void 0, this.snl = void 0, this.anl = void 0, this.Vxc = void 0, this.Myc = void 0, this.Zrp = void 0, this.eop = !1, this.BNe = () => {
+        super(...arguments), this.GDC = void 0, this.gLt = void 0, this.nnl = void 0, this.snl = void 0, this.anl = void 0, this.Vxc = void 0, this.Myc = void 0, this.iop = void 0, this.rop = !1, this.BNe = () => {
             this.anl.FunctionButton.SetRedDotVisible(this.GDC.RedPointShowState)
         }, this.FDC = () => {}, this.DFe = () => {
             this.GDC.GetIfFirstOpen() && ControllerHolder_1.ControllerHolder.ActivityController.RequestReadActivity(this.GDC);
@@ -75,7 +75,7 @@ class RacingBetsActivityView extends ActivitySubViewBase_1.ActivitySubViewBase {
         ]
     }
     async OnBeforeStartAsync() {
-        this.gLt = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.gLt.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.nnl = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, await this.nnl.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.snl = new ActivityRewardList_1.ActivityRewardList, await this.snl.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.anl = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.ActivityBaseData), await this.anl.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.Vxc = new ActivityButtonItem_1.ActivityButtonItem, await this.Vxc.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), this.Myc = new ActivityButtonItem_1.ActivityButtonItem, await this.Myc.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()), this.Zrp = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(22))
+        this.gLt = new ActivityTitleTypeA_1.ActivityTitleTypeA, await this.gLt.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), this.nnl = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, await this.nnl.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.snl = new ActivityRewardList_1.ActivityRewardList, await this.snl.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()), this.anl = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(this.ActivityBaseData), await this.anl.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), this.Vxc = new ActivityButtonItem_1.ActivityButtonItem, await this.Vxc.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()), this.Myc = new ActivityButtonItem_1.ActivityButtonItem, await this.Myc.CreateThenShowByActorAsync(this.GetItem(5).GetOwner()), this.iop = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(22))
     }
     OnStart() {
         var t, i, e = this.GDC.LocalConfig;
@@ -106,7 +106,7 @@ class RacingBetsActivityView extends ActivitySubViewBase_1.ActivitySubViewBase {
     }
     HDC(t) {
         t = t.GetChampionDangoId(), t = ConfigManager_1.ConfigManager.DangoConfig?.GetDangoById(t);
-        t && (this.SetTextureByPath(t.Icon, this.GetTexture(21)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(20), "DangoFinalChampionName", new LguiUtil_1.TableTextArgNew(t.Name)), this.eop || (this.eop = !0, this.Zrp.PlaySequencePurely("Win")))
+        t && (this.SetTextureByPath(t.Icon, this.GetTexture(21)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(20), "DangoFinalChampionName", new LguiUtil_1.TableTextArgNew(t.Name)), this.rop || (this.rop = !0, this.iop.PlaySequencePurely("Win")))
     }
     jDC(t) {
         var i = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData();

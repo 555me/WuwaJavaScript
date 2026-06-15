@@ -21,6 +21,7 @@ const UE = require("ue"),
     UiViewBase_1 = require("../../../../Ui/Base/UiViewBase"),
     UiManager_1 = require("../../../../Ui/UiManager"),
     NoCircleAttachView_1 = require("../../../AutoAttach/NoCircleAttachView"),
+    ButtonItem_1 = require("../../../Common/Button/ButtonItem"),
     FilterEntrance_1 = require("../../../Common/FilterSort/Filter/View/FilterEntrance"),
     SortEntrance_1 = require("../../../Common/FilterSort/Sort/View/SortEntrance"),
     LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer"),
@@ -54,9 +55,10 @@ const UE = require("ue"),
     ]);
 class ComposeCarryOnView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Ivt = void 0, this.WGe = void 0, this.vNt = void 0, this.MNt = void 0, this.EGt = void 0, this.BTi = void 0, this.SNt = void 0, this.IGt = void 0, this.ovt = void 0, this.bjl = void 0, this.Ljl = void 0, this.SPe = void 0, this.fGt = void 0, this.SGt = !1, this.yGt = 0, this.t6 = 1, this.xuo = 0, this.aTi = [], this.hTi = [], this.lTi = [], this.Tjl = [], this.mFi = [], this.xjl = !1, this.hvt = void 0, this.Rjl = !1, this.wjl = 0, this.GOe = void 0, this.v5l = void 0, this.Kti = 0, this.L6e = 0, this.D8l = [], this.Igm = void 0, this.LGt = t => {
-            var i;
-            this.t6 = t, this.DGt(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(30), "Text_ItemSelectSynthesisQuantityTip_text", this.t6), this.fGt && 1 === this.fGt.MainType && (i = ComposeController_1.ComposeController.GetMaxCreateCount(this.fGt.ConfigId, this.fGt), this.WGe.SetAddButtonInteractive(t < i), this.WGe.SetReduceButtonInteractive(1 < t), this.MTi(!0))
+        super(...arguments), this.Ivt = void 0, this.WGe = void 0, this.vNt = void 0, this.MNt = void 0, this.EGt = void 0, this.BTi = void 0, this.SNt = void 0, this.IGt = void 0, this.ovt = void 0, this.bjl = void 0, this.Ljl = void 0, this.SPe = void 0, this.fGt = void 0, this.SGt = !1, this.yGt = 0, this.t6 = 1, this.xuo = 0, this.aTi = [], this.hTi = [], this.lTi = [], this.nov = [], this.Tjl = [], this.mFi = [], this.xjl = !1, this.hvt = void 0, this.Rjl = !1, this.wjl = 0, this.GOe = void 0, this.v5l = void 0, this.Kti = 0, this.L6e = 0, this.D8l = [], this.Igm = void 0, this.m8t = void 0, this.LGt = t => {
+            this.t6 = t, this.DGt();
+            var i = 5 === ModelManager_1.ModelManager.ComposeModel.CurrentComposeListType;
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(30), i ? "GatherCraft_Quantity_Text" : "Text_ItemSelectSynthesisQuantityTip_text", this.t6), this.fGt && 1 === this.fGt.MainType && (i = ComposeController_1.ComposeController.GetMaxCreateCount(this.fGt.ConfigId, this.fGt), this.WGe.SetAddButtonInteractive(t < i), this.WGe.SetReduceButtonInteractive(1 < t), this.MTi(!0))
         }, this.CanToggleChange = () => {
             var t;
             return !this.ovt.MovingState() && (!!Info_1.Info.IsInGamepad() || (t = CommonParamById_1.configCommonParamById.GetIntConfig("panel_interval_time"), !this.L6e) || Time_1.Time.Now - this.L6e >= t)
@@ -88,6 +90,9 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase {
                 case 3:
                     this.lTi = i;
                     break;
+                case 5:
+                    this.nov = i;
+                    break;
                 case 4:
                     this.Tjl = i
             }
@@ -105,6 +110,9 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase {
                     break;
                 case 3:
                     this.BTi.RefreshByData(this.lTi);
+                    break;
+                case 5:
+                    this.BTi.RefreshByData(this.nov);
                     break;
                 case 4:
                     this.BTi.RefreshByData(this.Tjl)
@@ -134,6 +142,9 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase {
                     case 3:
                         this.xuo = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(i.ConfigId).ItemId, t = this.lTi.indexOf(i);
                         break;
+                    case 5:
+                        this.xuo = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(i.ConfigId).ItemId, t = this.nov.indexOf(i);
+                        break;
                     case 4:
                         this.xuo = i.ConfigId, t = this.Tjl.indexOf(i)
                 }
@@ -148,26 +159,30 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase {
             t = this.mFi[t];
             ModelManager_1.ModelManager.ComposeModel.CurrentComposeListType !== t && (ModelManager_1.ModelManager.ComposeModel.CurrentComposeListType = t, this.GTi(), this.OTi(), this.SPe?.PlayLevelSequenceByName("Switch", !0), 4 !== t) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FinishGuideStepByEvent, "ComposeCarryOnView")
         }, this.OTi = () => {
-            switch (ModelManager_1.ModelManager.ComposeModel.CurrentComposeListType) {
+            var t = 5 === ModelManager_1.ModelManager.ComposeModel.CurrentComposeListType;
+            switch (this.GetItem(33)?.SetUIActive(!t), this.GetItem(3)?.SetUIActive(!t), ModelManager_1.ModelManager.ComposeModel.CurrentComposeListType) {
                 case 1:
                     this.vNt.UpdateData(20, this.LNt());
-                    var t = this.vNt.GetUniqueIdByGroupId(20),
-                        t = (this.MNt.SetFilterUniqueId(t), this.MNt.SetResultDataDirty(), this.MNt.UpdateData(20, this.LNt()), this.MNt.GetUniqueIdByGroupId(20));
-                    this.vNt.SetSortUniqueId(t);
+                    var i = this.vNt.GetUniqueIdByGroupId(20),
+                        i = (this.MNt.SetFilterUniqueId(i), this.MNt.SetResultDataDirty(), this.MNt.UpdateData(20, this.LNt()), this.MNt.GetUniqueIdByGroupId(20));
+                    this.vNt.SetSortUniqueId(i);
                     break;
                 case 2:
                     this.vNt.UpdateData(22, this.LNt());
-                    t = this.vNt.GetUniqueIdByGroupId(22), t = (this.MNt.SetFilterUniqueId(t), this.MNt.SetResultDataDirty(), this.MNt.UpdateData(22, this.LNt()), this.MNt.GetUniqueIdByGroupId(22));
-                    this.vNt.SetSortUniqueId(t);
+                    i = this.vNt.GetUniqueIdByGroupId(22), i = (this.MNt.SetFilterUniqueId(i), this.MNt.SetResultDataDirty(), this.MNt.UpdateData(22, this.LNt()), this.MNt.GetUniqueIdByGroupId(22));
+                    this.vNt.SetSortUniqueId(i);
                     break;
                 case 3:
                     this.MNt.SetResultDataDirty(), this.MNt.UpdateData(23, this.LNt());
                     break;
                 case 4:
-                    this.MNt.SetResultDataDirty(), this.MNt.UpdateData(35, this.LNt())
+                    this.MNt.SetResultDataDirty(), this.MNt.UpdateData(35, this.LNt());
+                    break;
+                case 5:
+                    this.FNt(this.LNt())
             }
         }, this.qjl = (t, i, e) => {
-            t && this.fGt !== t && !this.Rjl && ModelManager_1.ModelManager.ComposeModel.CurrentComposeListType === i && (ModelManager_1.ModelManager.ComposeModel.CurrentComposeRoleId = 0, this.fGt = t, this.xjl = !1, 3 === this.fGt.MainType && (this.xuo = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(t.ConfigId)?.ItemId ?? 0, this.RefreshPurification(!1)), 4 === this.fGt.MainType && (this.xuo = t.ConfigId, this.RefreshExchange(!1), this.kjl()), this.ekt(), this.AGt(), this.PGt(), this.Gjl(), this.dal(), this.B8l(), e) && this.CQl()
+            t && this.fGt !== t && !this.Rjl && ModelManager_1.ModelManager.ComposeModel.CurrentComposeListType === i && (ModelManager_1.ModelManager.ComposeModel.CurrentComposeRoleId = 0, this.fGt = t, this.xjl = !1, 3 === this.fGt.MainType && (this.xuo = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(t.ConfigId)?.ItemId ?? 0, this.RefreshPurification(!1)), 5 === this.fGt.MainType && (this.xuo = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(t.ConfigId)?.ItemId ?? 0, this.RefreshCollect(!1)), 4 === this.fGt.MainType && (this.xuo = t.ConfigId, this.RefreshExchange(!1), this.kjl()), this.ekt(), this.AGt(), this.PGt(), this.Gjl(), this.dal(), this.B8l(), e) && this.CQl()
         }, this.BNt = () => {
             this.Fjl(), this.bNt() ? ComposeController_1.ComposeController.SendSynthesisInfoRequestAsync().then(() => {
                 this.NTi()
@@ -189,7 +204,7 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase {
         }, this.RHl = () => !this.ovt.MovingState(), this.Vjl = () => {
             ModelManager_1.ModelManager.ComposeModel.CurrentComposeViewType = 2, UiManager_1.UiManager.OpenView("ComposeLevelView")
         }, this.L3e = () => {
-            if (this.GetButton(24).IsSelfInteractive) {
+            if (this.m8t?.GetBtn()?.IsSelfInteractive) {
                 if (this.Rjl = !0, 4 === this.fGt.MainType) return this.wjl ? void ComposeController_1.ComposeController.SendExchangeRequest(this.fGt.ConfigId, this.wjl, this.t6 * ComposeDefine_1.EXCHANGE_COUNT).finally(() => {
                     this.Rjl = !1
                 }) : (this.Rjl = !1, void ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ComposeExchangeNotFindItemTips"));
@@ -229,7 +244,7 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase {
             [21, UE.UIText],
             [22, UE.UIText],
             [23, UE.UIText],
-            [24, UE.UIButtonComponent],
+            [24, UE.UIItem],
             [25, UE.UIItem],
             [26, UE.UIItem],
             [27, UE.UIButtonComponent],
@@ -251,7 +266,6 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase {
             [43, UE.UIText]
         ], this.BtnBindInfo = [
             [4, this.Vjl],
-            [24, this.L3e],
             [27, this.jjl]
         ]
     }
@@ -262,7 +276,7 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ComposeSuccess, this.NTi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ComposeFail, this.NTi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ComposeSwitchType, this.Njl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpgradeComposeLevel, this.GTi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange, this.qdi), this.GOe && TimerSystem_1.TimerSystem.Has(this.GOe) && (TimerSystem_1.TimerSystem.Remove(this.GOe), this.GOe = void 0)
     }
     async OnBeforeStartAsync() {
-        await ComposeController_1.ComposeController.SendSynthesisInfoRequestAsync(), this.mFi = [3, 1, 2, 4];
+        await ComposeController_1.ComposeController.SendSynthesisInfoRequestAsync(), this.mFi = [3, 1, 2, 4, 5];
         var t = new CommonTabComponentData_1.CommonTabComponentData(this.fqe, this.pqe, this.yqe),
             t = (this.Ivt = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(0), t, this.W7t), this.Ivt.SetHelpButtonShowState(!1), this.Ivt.SetCanChange(this.CanToggleChange), await this.Ivt.SetCurrencyItemList([ItemDefines_1.EItemId.Gold]), await this.Ivt.RefreshTabItemByLengthAsync(this.mFi.length), this.WGe = new NumberSelectComponent_1.NumberSelectComponent(this.GetItem(19)), {
                 MaxNumber: 0,
@@ -274,7 +288,7 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase {
             }), ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("ComposeCurve")),
             t = new LoadAsyncPromise_1.LoadAsyncPromise(t, UE.CurveFloat),
             t = (this.hvt = await t.Promise, this.ovt = new NoCircleAttachView_1.NoCircleAttachView(this.GetItem(7)?.GetOwner()), this.GetItem(8));
-        t.SetUIActive(!1), this.ovt.CreateItems(t.GetOwner(), GAP, this.Uye, 0), this.ovt.SetControllerItem(this.GetItem(41)), this.bjl = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(28), this.GetItem(29).GetOwner(), this.Ujl), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(43), "ComposeExchangeTips")
+        t.SetUIActive(!1), this.ovt.CreateItems(t.GetOwner(), GAP, this.Uye, 0), this.ovt.SetControllerItem(this.GetItem(41)), this.bjl = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(28), this.GetItem(29).GetOwner(), this.Ujl), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(43), "ComposeExchangeTips"), this.m8t = new ButtonItem_1.ButtonItem(this.GetItem(24)), this.m8t.SetFunction(this.L3e)
     }
     OnStart() {
         CommonManager_1.CommonManager.SetCurrentSystem(1)
@@ -302,10 +316,10 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase {
     DGt() {
         if (this.RGt(this.SGt, this.yGt * this.t6), this.fGt && ModelManager_1.ModelManager.ComposeModel?.IsInPurificationList()) {
             var t = ModelManager_1.ModelManager.ComposeModel.CalculateNeedComposeMaterialList(this.fGt.ConfigId, this.t6);
-            ModelManager_1.ModelManager.ComposeModel.PurificationComposeMaterialList = t.map(t => ({
+            ModelManager_1.ModelManager.ComposeModel.SetCurrentComposeMaterialList(t.map(t => ({
                 L8n: t.ItemId,
                 UVn: t.RequiredNum
-            }));
+            })));
             const e = t.reverse();
             void this.EGt?.RefreshByData(e.map(t => ({
                 L8n: t.ItemId,
@@ -348,6 +362,9 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase {
             case 3:
                 i = ModelManager_1.ModelManager.ComposeModel.GetPurificationDataList();
                 break;
+            case 5:
+                i = ModelManager_1.ModelManager.ComposeModel.GetCollectDataList();
+                break;
             case 4:
                 i = ModelManager_1.ModelManager.ComposeModel.GetExchangeDataList();
                 break;
@@ -370,8 +387,8 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase {
     MLi() {
         this.t6 = 1;
         var t, i = ComposeController_1.ComposeController.GetMaxCreateCount(this.fGt.ConfigId, this.fGt);
-        this.WGe.ResetLimitMaxValue(), this.WGe.Refresh(i), this.WGe.SetMaxBtnShowState(1 < i), this.v5l && ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(this.fGt.ConfigId)?.ItemId === this.v5l.ItemId && 0 < (t = this.v5l.Count - this.v5l.SelectedCount) && (t <= i ? this.WGe.ChangeValue(t) : 1 <= i && this.WGe.ChangeValue(i)), this.WGe.SetAddReduceButtonActive(!0), this.WGe.SetReduceButtonInteractive(1 < this.t6), this.WGe.SetUiActive(0 < this.fGt.IsUnlock), this.GetText(30).SetUIActive(0 < this.fGt.IsUnlock), this.fGt.IsUnlock ? (this.IGt.SetUiActive(!1), this.EGt.SetActive(!0), t = ModelManager_1.ModelManager.ComposeModel.GetComposeMaterialList(this.fGt.ConfigId), [this.SGt, this.yGt, t] = this.xGt(t), ModelManager_1.ModelManager.ComposeModel?.IsInPurificationList() && (ModelManager_1.ModelManager.ComposeModel.PurificationComposeMaterialList = [], t.reverse(), t.forEach(t => {
-            ModelManager_1.ModelManager.ComposeModel.PurificationComposeMaterialList.push({
+        this.WGe.ResetLimitMaxValue(), this.WGe.Refresh(i), this.WGe.SetMaxBtnShowState(1 < i), this.v5l && ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(this.fGt.ConfigId)?.ItemId === this.v5l.ItemId && 0 < (t = this.v5l.Count - this.v5l.SelectedCount) && (t <= i ? this.WGe.ChangeValue(t) : 1 <= i && this.WGe.ChangeValue(i)), this.WGe.SetAddReduceButtonActive(!0), this.WGe.SetReduceButtonInteractive(1 < this.t6), this.WGe.SetUiActive(0 < this.fGt.IsUnlock), this.GetText(30).SetUIActive(0 < this.fGt.IsUnlock), this.fGt.IsUnlock ? (this.IGt.SetUiActive(!1), this.EGt.SetActive(!0), t = ModelManager_1.ModelManager.ComposeModel.GetComposeMaterialList(this.fGt.ConfigId), [this.SGt, this.yGt, t] = this.xGt(t), ModelManager_1.ModelManager.ComposeModel?.IsInPurificationList() && (ModelManager_1.ModelManager.ComposeModel.SetCurrentComposeMaterialList([]), t.reverse(), t.forEach(t => {
+            ModelManager_1.ModelManager.ComposeModel.GetCurrentComposeMaterialList().push({
                 L8n: t.L8n,
                 UVn: t.UVn
             })
@@ -427,6 +444,11 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase {
                 e = this.lTi[i];
                 this.RefreshTips(e), this.xuo = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(e.ConfigId).ItemId;
                 break;
+            case 5:
+                i = this.Kti ? this.wHl(this.nov) : this.PHl(this.nov);
+                e = this.nov[i];
+                this.RefreshTips(e), this.xuo = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(e.ConfigId).ItemId;
+                break;
             case 4:
                 i = 0 <= (i = this.Kti ? this.Tjl.findIndex(t => t.ConfigId === this.Kti) : this.Tjl.findIndex(t => t.ConfigId === this.xuo)) ? i : 0;
                 e = this.Tjl[i];
@@ -453,6 +475,9 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase {
             case 3:
                 this.RefreshPurification(i);
                 break;
+            case 5:
+                this.RefreshCollect(i);
+                break;
             case 4:
                 this.RefreshExchange(i)
         }
@@ -464,7 +489,9 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase {
             e = !0,
             s = !0,
             h = !0;
-        4 !== this.fGt.MainType && (i = t.CheckComposeMaterialEnough(this.fGt.ConfigId), e = t.CheckUnlock(this.fGt), s = t.CheckCoinEnough(this.fGt.ConfigId), h = t.CheckLimitCount(this.fGt)), this.GetText(38).SetText(this.ikt(e, i, s, h)), this.GetItem(25).SetUIActive(!(e && i && h)), this.GetButton(24).RootUIComp.SetUIActive(e && i && h)
+        4 !== this.fGt.MainType && (i = t.CheckComposeMaterialEnough(this.fGt.ConfigId), e = t.CheckUnlock(this.fGt), s = t.CheckCoinEnough(this.fGt.ConfigId), h = t.CheckLimitCount(this.fGt)), this.GetText(38).SetText(this.ikt(e, i, s, h)), this.GetItem(25).SetUIActive(!(e && i && h)), this.m8t?.SetUiActive(e && i && h);
+        t = 5 === ModelManager_1.ModelManager.ComposeModel.CurrentComposeListType;
+        this.m8t?.SetShowText(t ? "GatherCraft_Btn" : "PrefabTextItem_24053136_Text")
     }
     RefreshReagentProduction() {
         this.Wjl(), this.MTi(!0), this.MLi()
@@ -473,6 +500,9 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase {
         this.Wjl(), this.MTi(!1), this.MLi()
     }
     RefreshPurification(t = !0) {
+        this.Qjl(t), this.fGt.IsUnlock <= 0 && this.WGe.Refresh(0), this.MLi(), this.Ojl()
+    }
+    RefreshCollect(t = !0) {
         this.Qjl(t), this.fGt.IsUnlock <= 0 && this.WGe.Refresh(0), this.MLi(), this.Ojl()
     }
     RefreshExchange(t = !0) {
@@ -551,6 +581,9 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase {
             case 3:
                 t = this.G8l(this.lTi);
                 break;
+            case 5:
+                t = this.G8l(this.nov);
+                break;
             case 2:
                 t = this.G8l(this.hTi);
                 break;
@@ -586,7 +619,7 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase {
         return ModelManager_1.ModelManager.ComposeModel.GetRefreshLimitTimeValue() <= 0
     }
     Fjl() {
-        0 < this.fGt.ExistEndTime && (this.AGt(), this.dal())
+        this.fGt && 0 < this.fGt.ExistEndTime && (this.AGt(), this.dal())
     }
 }
 exports.ComposeCarryOnView = ComposeCarryOnView;

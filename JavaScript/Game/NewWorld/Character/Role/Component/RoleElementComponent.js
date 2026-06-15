@@ -40,7 +40,7 @@ let RoleElementComponent = class RoleElementComponent extends EntityComponent_1.
         }
     }
     OnStart() {
-        this.n$t = this.Entity.GetComponent(3), this.$te = this.Entity.GetComponent(185), this.m1t = this.Entity.GetComponent(187), this.Xte = this.Entity.CheckGetComponent(220), this.$te.AddListener(EAttributeId.Proto_ElementEnergy, this.o$e, "RoleElementComponent"), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRevive, this.g7r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.Jze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharHitLocal, this.Vin), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitLocal, this.Vin), this.Gin = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom);
+        this.n$t = this.Entity.GetComponent(3), this.$te = this.Entity.GetComponent(186), this.m1t = this.Entity.GetComponent(188), this.Xte = this.Entity.CheckGetComponent(221), this.$te.AddListener(EAttributeId.Proto_ElementEnergy, this.o$e, "RoleElementComponent"), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit, this.I3r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRevive, this.g7r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf, this.Jze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged, this.Zpe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharHitLocal, this.Vin), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitLocal, this.Vin), this.Gin = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom);
         var t = this.Gin?.Entity;
         return t && !EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CharHitLocal, this.Vin) && EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharHitLocal, this.Vin), this.Nin = !0
     }
@@ -87,7 +87,7 @@ let RoleElementComponent = class RoleElementComponent extends EntityComponent_1.
         })
     }
     JPa() {
-        for (const t of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsInRange(this.n$t.ActorLocationProxy, RoleQteComponent_1.MAX_MULTI_QTE_DISTANCE).filter(t => !t.IsMyRole())) t.EntityHandle?.Entity?.GetComponent(187)?.AddBuff(CharacterBuffIds_1.buffId.MultiQteGuide, {
+        for (const t of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsInRange(this.n$t.ActorLocationProxy, RoleQteComponent_1.MAX_MULTI_QTE_DISTANCE).filter(t => !t.IsMyRole())) t.EntityHandle?.Entity?.GetComponent(188)?.AddBuff(CharacterBuffIds_1.buffId.MultiQteGuide, {
             InstigatorId: this.m1t.CreatureDataId,
             Reason: "用于联机QTE引导提示"
         })

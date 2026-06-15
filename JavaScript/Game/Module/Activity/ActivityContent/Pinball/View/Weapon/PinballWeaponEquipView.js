@@ -69,13 +69,13 @@ class PinballWeaponEquipView extends UiViewBase_1.UiViewBase {
     }
     OnBeforeShow() {
         let i = 0,
-            t = (this.F9C && (i = this.F9C.Data.WeaponData.IncId, this.F9C = void 0), this.DIp(), this.FilterSortEntrance.UpdateData(59, this.AllWeaponGridDataList), -1);
+            t = (this.F9C && (i = this.F9C.Data.WeaponData.IncId, this.F9C = void 0), this.ARp(), this.FilterSortEntrance.UpdateData(59, this.AllWeaponGridDataList), -1);
         (t = 0 < i ? this.X9C(i) : t) < 0 && (t = 1), this.SetSelectedGridData(t), this.UpdateCurSelectedWeaponTipData(), this.UpdateCurEquipWeaponTipData(), this.RefreshGrids(), this.RefreshCurSelectedWeaponTip(), this.RefreshCurEquipWeaponTip(), this.RefreshCurEquipWeaponTipShowState(), this.RefreshWeaponCountText()
     }
     OnAfterShow() {
         this.BzC()
     }
-    DIp() {
+    ARp() {
         if (this.Pe) {
             this.AllWeaponGridDataList.length = 0;
             var i = this.Pe.ActivityData.GetWeaponDataAll(),
@@ -177,9 +177,9 @@ class PinballWeaponEquipView extends UiViewBase_1.UiViewBase {
     }
     async EquipCurSelectedWeaponAsync() {
         var i, t, e, s, n;
-        this.CurSelectedWeaponTipData && (e = this.Pe?.ActivityData) && (s = this.Pe?.RoleData) && (s = s.GetId(), t = this.CurSelectedWeaponTipData.WeaponData.IncId, i = this.K9C(), await ActivityControllerHolder_1.ActivityControllerHolder.PinballController.PinballWeaponWearRequestAsync(e.Id, s, t), t = e.GetRoleWeaponMaxQuality(s), this.Pe?.ActivityData.UpdateRoleWeaponRedDot(), e = e.GetRoleWeaponMaxQuality(s), s = this.K9C(), (n = this.y5p(i)) && this.UpdateWeaponGridDataIsCurRoleEquip(n), (n = this.y5p(s)) && this.UpdateWeaponGridDataIsCurRoleEquip(n), this.UpdateCurEquipWeaponTipData(), this.UpdateCurSelectedWeaponTipData(), this.RefreshCurEquipWeaponTip(), this.RefreshCurSelectedWeaponTip(), this.IXC(i), this.IXC(s), t !== e) && (this.tXp(t), this.tXp(e))
+        this.CurSelectedWeaponTipData && (e = this.Pe?.ActivityData) && (s = this.Pe?.RoleData) && (s = s.GetId(), t = this.CurSelectedWeaponTipData.WeaponData.IncId, i = this.K9C(), await ActivityControllerHolder_1.ActivityControllerHolder.PinballController.PinballWeaponWearRequestAsync(e.Id, s, t), t = e.GetRoleWeaponMaxQuality(s), this.Pe?.ActivityData.UpdateRoleWeaponRedDot(), e = e.GetRoleWeaponMaxQuality(s), s = this.K9C(), (n = this.F$p(i)) && this.UpdateWeaponGridDataIsCurRoleEquip(n), (n = this.F$p(s)) && this.UpdateWeaponGridDataIsCurRoleEquip(n), this.UpdateCurEquipWeaponTipData(), this.UpdateCurSelectedWeaponTipData(), this.RefreshCurEquipWeaponTip(), this.RefreshCurSelectedWeaponTip(), this.IXC(i), this.IXC(s), t !== e) && (this.Es0(t), this.Es0(e))
     }
-    tXp(t) {
+    Es0(t) {
         if (!(t <= 0))
             for (let i = 0; i < this.GridDataList.length; i++) 1 === this.GridDataList[i].GetTemplateIndex() && this.GridDataList[i].Data.WeaponData.Quality === t && this.TXC(i)
     }
@@ -193,7 +193,7 @@ class PinballWeaponEquipView extends UiViewBase_1.UiViewBase {
         var i = this.Pe?.RoleData;
         return (i = i && i.GetWeaponData()) ? i.IncId : 0
     }
-    y5p(i) {
+    F$p(i) {
         for (const e of this.GridDataList)
             if (1 === e.GetTemplateIndex()) {
                 var t = e;

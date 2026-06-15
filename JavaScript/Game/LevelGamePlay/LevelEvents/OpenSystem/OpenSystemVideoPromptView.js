@@ -8,9 +8,9 @@ const ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
 class OpenSystemVideoPromptView extends OpenSystemBase_1.OpenSystemBase {
     async ExecuteOpenView(e, r) {
         e = e.PictureCaptionConfig;
-        return e.UiPrefabId ? (await ControllerHolder_1.ControllerHolder.PlotCaptionImageController.OpenAsync(e.UiPrefabId, e.Duration, e.UiAnimConfig), !0) : this.Po0(e)
+        return e.UiPrefabId ? (await ControllerHolder_1.ControllerHolder.PlotCaptionImageController.OpenAsync(e.UiPrefabId, e.Duration, e.UiAnimConfig), !0) : this.vU0(e)
     }
-    async Po0(e) {
+    async vU0(e) {
         e = {
             TextureId: e.PictureCaption,
             AutoCloseTime: e.Duration

@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 const Log_1 = require("../../../../../Core/Common/Log"),
     CommonDefine_1 = require("../../../../../Core/Define/CommonDefine"),
     MultiTextLang_1 = require("../../../../../Core/Define/ConfigQuery/MultiTextLang"),
+    Protocol_1 = require("../../../../../Core/Define/Net/Protocol"),
     ModelBase_1 = require("../../../../../Core/Framework/ModelBase"),
     MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
     StringUtils_1 = require("../../../../../Core/Utils/StringUtils"),
@@ -18,7 +19,7 @@ const Log_1 = require("../../../../../Core/Common/Log"),
     displaySkillTypes = [11, 2, 3, 6];
 class WheelTowerModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.yof = -1, this.Sof = void 0, this.Mof = -1, this.EndlessMode = !1, this.SelectedRound = -1, this.SelectedBuff = -1, this.SelectedBossId = -1, this.SelectedRoleList = [], this.SelectedEnergyInfo = void 0, this.TmpSelectedRoleMap = new Map, this.F0f = new Map, this.V_C = new Map, this.BlockEndlessUnlockTips = !0, this.VJf = !1, this.CachedRoundInProgress = -1, this.IsTimeStopBanned = !1, this.Tof = new Map, this.bof = new Map, this.bXg = new Set, this.TmpSelectRoleId = 0
+        super(...arguments), this.yof = -1, this.Sof = void 0, this.Mof = -1, this.EndlessMode = !1, this.SelectedRound = -1, this.SelectedBuff = -1, this.SelectedBossId = -1, this.SelectedRoleList = [], this.SelectedEnergyInfo = void 0, this.TmpSelectedRoleMap = new Map, this.F0f = new Map, this.V_C = new Map, this.BlockEndlessUnlockTips = !0, this.VJf = !1, this.CachedRoundInProgress = -1, this.IsTimeStopBanned = !1, this.Tof = new Map, this.bof = new Map, this.bXg = new Set, this.TmpSelectRoleId = 0, this.Usv = void 0
     }
     OnInit() {
         return this.$Nr(), !0
@@ -116,19 +117,19 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
         var i = this.GetCurrentLevelRecord(t),
             t = this.IsRoundChallenged(e, t);
         const n = (r = t ? i.Qif[e].Zif : i.Wif).Xif,
-            s = r.UJ_,
-            o = this.GetBossHpPercentage(r);
+            o = r.UJ_,
+            s = this.GetBossHpPercentage(r);
         t = this.GetWaveBatch(i.gG_, n);
-        const h = t.findIndex(e => e === n),
-            a = [];
+        const a = t.findIndex(e => e === n),
+            h = [];
         return t.forEach((e, t) => {
             let r = 0;
-            t === h ? r = o : t > h && (r = 100), a.push({
+            t === a ? r = s : t > a && (r = 100), h.push({
                 WaveConfigId: e,
-                Round: s,
+                Round: o,
                 HpPercentage: r
             })
-        }), a
+        }), h
     }
     GetCurrentWaveId(e, t) {
         let r = void 0;
@@ -147,29 +148,29 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
             r = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigListByLevelId(r.gG_),
             i = this.GetBossInfoByRound(e, t);
         let n = void 0,
-            s = r[0].Id,
-            o = 0;
-        0 < e && (n = this.GetBossInfoByRound(e - 1, t), s = n.Xif, o = MathUtils_1.MathUtils.GetRoundToNDecimalPlaces(this.GetBossHpPercentage(n), 2));
-        var h = [];
-        let a = -1,
+            o = r[0].Id,
+            s = 0;
+        0 < e && (n = this.GetBossInfoByRound(e - 1, t), o = n.Xif, s = MathUtils_1.MathUtils.GetRoundToNDecimalPlaces(this.GetBossHpPercentage(n), 2));
+        var a = [];
+        let h = -1,
             l = -1,
-            u = (t && (a = r.find(e => e.Round === WheelTowerDefine_1.WHEEL_TOWER_REPEAT_WAVE_ROUND).Id, l = r.slice().reverse().find(e => e.Round === WheelTowerDefine_1.WHEEL_TOWER_REPEAT_WAVE_ROUND).Id), s),
+            u = (t && (h = r.find(e => e.Round === WheelTowerDefine_1.WHEEL_TOWER_REPEAT_WAVE_ROUND).Id, l = r.slice().reverse().find(e => e.Round === WheelTowerDefine_1.WHEEL_TOWER_REPEAT_WAVE_ROUND).Id), o),
             f = n?.UJ_ ?? r[0].Round;
         for (;;) {
-            var c = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(u);
-            f = f <= WheelTowerDefine_1.WHEEL_TOWER_REPEAT_WAVE_ROUND ? c.Round : f;
+            var d = ConfigManager_1.ConfigManager.WheelTowerConfig.GetWaveConfigById(u);
+            f = f <= WheelTowerDefine_1.WHEEL_TOWER_REPEAT_WAVE_ROUND ? d.Round : f;
             let e = 0,
                 t = 100;
-            u === s && f === n?.UJ_ && (t = o);
-            var d = u === i.Xif && f === i.UJ_;
-            if (d && (e = this.GetBossHpPercentage(i), t = MathUtils_1.MathUtils.GetRoundToNDecimalPlaces(100 - e, 2)), c.IsShowInView && h.push({
+            u === o && f === n?.UJ_ && (t = s);
+            var c = u === i.Xif && f === i.UJ_;
+            if (c && (e = this.GetBossHpPercentage(i), t = MathUtils_1.MathUtils.GetRoundToNDecimalPlaces(100 - e, 2)), d.IsShowInView && a.push({
                     WaveConfigId: u,
                     Round: f,
                     HpPercentage: e,
                     LoseHpPercentage: t
-                }), d) break; - 1 !== l && u === l ? (u = a, f++) : u++
+                }), c) break; - 1 !== l && u === l ? (u = h, f++) : u++
         }
-        return h
+        return a
     }
     GetPrevRoundBossInfo(e) {
         var t = this.GetRoundBossInfo(e);
@@ -188,8 +189,8 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
     GetRecordPrevBossHpPercentage(t, r, i) {
         var n = this.GetCurrentLevelRecord();
         for (let e = Math.min(t, n.Qif.length); 0 <= e; e--) {
-            var s = n.Qif[e].Zif;
-            if (s?.Xif === r && s?.UJ_ === i) return this.GetBossHpPercentage(s)
+            var o = n.Qif[e].Zif;
+            if (o?.Xif === r && o?.UJ_ === i) return this.GetBossHpPercentage(o)
         }
         return 100
     }
@@ -260,8 +261,8 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
                     r = this.GetRoleInfo(t),
                     n = !i.GetWeaponCanUse(r.Weapon, t);
                 let e = !1;
-                for (const s of r.Phantom)
-                    if (!i.GetPhantomCanUse(s, t)) {
+                for (const o of r.Phantom)
+                    if (!i.GetPhantomCanUse(o, t)) {
                         e = !0;
                         break
                     } return n || e ? {
@@ -338,12 +339,12 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
     }
     GetTotalScoreLevel(e, t, r) {
         var i, n, r = r || this.GetCurrentLevelRecord(t).gG_;
-        let s = 0;
+        let o = 0;
         for ([i, n] of ConfigManager_1.ConfigManager.WheelTowerConfig.GetLevelConfigById(r).ScoreLevelRule) {
             if (!(e >= n)) break;
-            s = i
+            o = i
         }
-        return s
+        return o
     }
     GetScoreRange(e) {
         var t, r = this.GetCurrentLevelRecord().gG_;
@@ -417,15 +418,15 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
     GetEnhanceRoleIdList() {
         return [...this.EnhancedRoleSet.keys()]
     }
-    GetEnhanceSkillInfoList(s) {
-        const o = ConfigManager_1.ConfigManager.WheelTowerConfig.GetRoleConfigByRoleId(s),
-            h = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillList(s),
-            a = [];
+    GetEnhanceSkillInfoList(o) {
+        const s = ConfigManager_1.ConfigManager.WheelTowerConfig.GetRoleConfigByRoleId(o),
+            a = ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillList(o),
+            h = [];
         return displaySkillTypes.forEach(t => {
-            var e, r, i = o.EnhanceSkillDesc.get(t),
-                n = o.EnhanceSkillDescParam.get(t);
-            void 0 !== i && void 0 !== n && ((e = h.find(e => e.SkillType === t)) ? ((r = new WheelTowerRoleEnhanceSkillItem_1.WheelTowerRoleEnhanceSkillData).SkillName = e.SkillName, r.SkillIcon = e.Icon, r.SkillDesc = this.hmf(i, n.ArrayString), a.push(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 71, "角色技能信息不存在", ["roleId", s], ["skillType", t]))
-        }), a
+            var e, r, i = s.EnhanceSkillDesc.get(t),
+                n = s.EnhanceSkillDescParam.get(t);
+            void 0 !== i && void 0 !== n && ((e = a.find(e => e.SkillType === t)) ? ((r = new WheelTowerRoleEnhanceSkillItem_1.WheelTowerRoleEnhanceSkillData).SkillName = e.SkillName, r.SkillIcon = e.Icon, r.SkillDesc = this.hmf(i, n.ArrayString), h.push(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 71, "角色技能信息不存在", ["roleId", o], ["skillType", t]))
+        }), h
     }
     IsEnhanceRole(e) {
         e = this.TryGetRealRoleId(e);
@@ -453,6 +454,60 @@ class WheelTowerModel extends ModelBase_1.ModelBase {
         if (r) {
             e = e.EnhanceSkillDescParam.get(t);
             if (e) return [r, e.ArrayString]
+        }
+    }
+    get SpecialUpRoleMap() {
+        var e;
+        return this.Usv || (e = this.GetTowerConfig(), this.Usv = new Map(e.SpecialUpRoleIds)), this.Usv
+    }
+    GetSpecialUpRoleAddEnergy(e) {
+        return this.SpecialUpRoleMap.get(e) ?? 0
+    }
+    GetMedalGroupData(e) {
+        return this.ActivityData.GetMedalGroupData(e)
+    }
+    GetSeasonMedalGroupList(e, t) {
+        e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetMedalConfigListBySeasonId(e);
+        if (!e || 0 === e.length) return [];
+        var r = new Set;
+        for (const o of e) r.has(o.GroupId) || (0 === t ? 0 === o.CycleId : 0 < o.CycleId) && r.add(o.GroupId);
+        var i = [];
+        for (const s of r) {
+            var n = this.GetMedalGroupData(s);
+            n && i.push(n)
+        }
+        return i
+    }
+    HasUnreadSeasonMedalRedDot(e) {
+        if (0 !== e) {
+            e = this.GetSeasonMedalGroupList(e, 0);
+            if (0 !== e.length) {
+                var t = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_WheelTowerSeasonReview);
+                for (const r of e)
+                    if (!(0 === r.GroupId || r.CurrentMedalId <= 0) && (t.Get(r.GroupId) ?? 0) !== r.CurrentMedalId) return !0
+            }
+        }
+        return !1
+    }
+    MarkSeasonMedalsRead(e) {
+        if (0 !== e) {
+            e = this.GetSeasonMedalGroupList(e, 0);
+            if (0 !== e.length) {
+                var t = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_WheelTowerSeasonReview);
+                for (const r of e) 0 === r.GroupId || r.CurrentMedalId <= 0 || t.Set(r.GroupId, r.CurrentMedalId)
+            }
+        }
+    }
+    CleanOldSeasonMedalsStorage(e) {
+        var t = ConfigManager_1.ConfigManager.WheelTowerConfig?.GetAllSeasonConfigs();
+        if (t) {
+            var r = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_WheelTowerSeasonReview);
+            for (const n of t)
+                if (n.Id !== e && 0 !== n.Id) {
+                    var i = ConfigManager_1.ConfigManager.WheelTowerConfig?.GetMedalConfigListBySeasonId(n.Id);
+                    if (i)
+                        for (const o of i) 0 !== o.GroupId && r.Delete(o.GroupId)
+                }
         }
     }
 }

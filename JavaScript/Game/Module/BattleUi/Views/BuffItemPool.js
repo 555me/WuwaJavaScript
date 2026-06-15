@@ -6,33 +6,33 @@ const BuffItem_1 = require("./BuffItem"),
     QuickHackBuffItem_1 = require("./QuickHackBuffItem");
 class BuffItemPool {
     constructor() {
-        this.sQp = [], this.aQp = []
+        this.ao0 = [], this.ho0 = []
     }
     Clear() {
-        for (const t of this.sQp) t.DestroyCompatible();
-        this.sQp.length = 0;
-        for (const e of this.aQp) e.DestroyCompatible();
-        this.aQp.length = 0
+        for (const t of this.ao0) t.DestroyCompatible();
+        this.ao0.length = 0;
+        for (const e of this.ho0) e.DestroyCompatible();
+        this.ho0.length = 0
     }
     GetBuffItem(t, e) {
         if (37 === e?.CueType) {
-            e = this.hQp(t, e);
+            e = this.lo0(t, e);
             if (e) return e
         }
-        return this.lQp(t)
+        return this._o0(t)
     }
     RecycleBuffItem(t) {
-        t instanceof BuffItem_1.BuffItem ? this.sQp.push(t) : t instanceof QuickHackBuffItem_1.QuickHackBuffItem && this.aQp.push(t)
+        t instanceof BuffItem_1.BuffItem ? this.ao0.push(t) : t instanceof QuickHackBuffItem_1.QuickHackBuffItem && this.ho0.push(t)
     }
-    lQp(t) {
-        return 0 < this.sQp.length ? this.sQp.pop() : new BuffItem_1.BuffItem(t)
+    _o0(t) {
+        return 0 < this.ao0.length ? this.ao0.pop() : new BuffItem_1.BuffItem(t)
     }
-    hQp(t, e) {
+    lo0(t, e) {
         e = e.Parameters;
-        if (0 < e.length && 0 === Number(e[0])) return this._Qp(t)
+        if (0 < e.length && 0 === Number(e[0])) return this.uo0(t)
     }
-    _Qp(t) {
-        return 0 < this.aQp.length ? this.aQp.pop() : new QuickHackBuffItem_1.QuickHackBuffItem(t)
+    uo0(t) {
+        return 0 < this.ho0.length ? this.ho0.pop() : new QuickHackBuffItem_1.QuickHackBuffItem(t)
     }
 }
 exports.BuffItemPool = BuffItemPool;

@@ -11,7 +11,8 @@ const CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
     Global_1 = require("../../../Global"),
     ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
     ModelManager_1 = require("../../../Manager/ModelManager"),
-    LevelLoadingController_1 = require("../../LevelLoading/LevelLoadingController");
+    LevelLoadingController_1 = require("../../LevelLoading/LevelLoadingController"),
+    PlotController_1 = require("../PlotController");
 class FlowShowTalk {
     constructor() {
         this.CurShowTalk = void 0, this.CurTalkItemIndex = 0, this.Context = void 0, this.B8 = void 0, this.S$i = void 0, this.U$i = -1, this.A$i = !1, this.O$i = !1, this.dbn = !1, this.gjs = !1, this.fjs = !1, this.fOC = !1, this.IsShowingSubtitle = !1, this.Kkg = void 0, this.Xkg = void 0, this.pOC = t => {
@@ -28,8 +29,7 @@ class FlowShowTalk {
         }
     }
     FinishShowTalk() {
-        var t = this.Context?.FlowIncId;
-        this.H$i(), this.A$i = !1, ModelManager_1.ModelManager.PlotModel.CenterTextTransition(!1), ModelManager_1.ModelManager.PlotModel?.GrayOptionMap.clear(), ModelManager_1.ModelManager.PlotModel.CurShowTalk = void 0, ModelManager_1.ModelManager.PlotModel.OptionEnable = !0, ModelManager_1.ModelManager.PlotModel.PlotTemplate.OnFinishShowTalk(), this.Context.CurTalkId = -1, this.gjs = !1, this.fjs = !1, this.Context.CurOptionId = -1, this.Context.CurSubActionId = 0, this.Context.CurShowTalk = void 0, this.Context.CurShowTalkActionId = 0, this.CurTalkItemIndex = -1, this.CurShowTalk = void 0, this.Context = void 0, this.dbn = !1, this.IsShowingSubtitle = !1, this.fOC = !1, ControllerHolder_1.ControllerHolder.PlotController.ClearUi(t), ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1), this.B8 && this.CheckPlotLevelInAbc() && CameraController_1.CameraController.FightCamera.LogicComponent.ExitCameraGuideAtOnce(), TimerSystem_1.TimerSystem.Has(this.Xkg) && TimerSystem_1.TimerSystem.Remove(this.Xkg), this.Kkg && (Global_1.Global.CharacterController.StopKuroForceFeedback(this.Kkg.GamepadShakeAsset, this.Kkg.Tag), this.Kkg?.FeedbackComponent?.IsValid()) && this.Kkg.FeedbackComponent.Stop(), this.B8 = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotEndShowTalk), ControllerHolder_1.ControllerHolder.FlowController.RunNextAction()
+        this.H$i(), this.A$i = !1, ModelManager_1.ModelManager.PlotModel.CenterTextTransition(!1), ModelManager_1.ModelManager.PlotModel?.GrayOptionMap.clear(), ModelManager_1.ModelManager.PlotModel.CurShowTalk = void 0, ModelManager_1.ModelManager.PlotModel.OptionEnable = !0, ModelManager_1.ModelManager.PlotModel.PlotTemplate.OnFinishShowTalk(), this.Context.CurTalkId = -1, this.gjs = !1, this.fjs = !1, this.Context.CurOptionId = -1, this.Context.CurSubActionId = 0, this.Context.CurShowTalk = void 0, this.Context.CurShowTalkActionId = 0, this.CurTalkItemIndex = -1, this.CurShowTalk = void 0, this.Context = void 0, this.dbn = !1, this.IsShowingSubtitle = !1, this.fOC = !1, PlotController_1.PlotController.ClearUi(), ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1), this.B8 && this.CheckPlotLevelInAbc() && CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.ExitCameraGuideAtOnce(), TimerSystem_1.TimerSystem.Has(this.Xkg) && TimerSystem_1.TimerSystem.Remove(this.Xkg), this.Kkg && (Global_1.Global.CharacterController.StopKuroForceFeedback(this.Kkg.GamepadShakeAsset, this.Kkg.Tag), this.Kkg?.FeedbackComponent?.IsValid()) && this.Kkg.FeedbackComponent.Stop(), this.B8 = void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotEndShowTalk), ControllerHolder_1.ControllerHolder.FlowController.RunNextAction()
     }
     Start(t, e) {
         this.CurShowTalk = t, this.Context = e, this.CurTalkItemIndex = -1, this.B8 = ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel, "LevelC" !== this.B8 || t?.TalkItems[0]?.BackgroundConfig?.Type || "CenterText" === t?.TalkItems[0]?.Type || LevelLoadingController_1.LevelLoadingController.CloseLoading(0, `FlowShowTalk_${e.FlowListName}_${e.FlowId}_` + e.FlowStateId, void 0, 0), ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EmitPlotStartShowTalk(this.CurShowTalk), ModelManager_1.ModelManager.PlotModel.CurShowTalk = t, "Prompt" === this.B8 || this.Context.IsBackground ? this.V$i() : ControllerHolder_1.ControllerHolder.PlotController.WaitViewCallback(t => {
@@ -88,17 +88,17 @@ class FlowShowTalk {
                     break;
                 case "Image":
                     var s = o;
-                    ControllerHolder_1.ControllerHolder.PlotController.UpdateViewControl(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewBgFadePhoto, !0, !0, s?.ImageAsset, i), e.IsFulfilled() || await e.Promise, await t.CloseChildView();
+                    PlotController_1.PlotController.UpdateViewControl(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewBgFadePhoto, !0, !0, s?.ImageAsset, i), e.IsFulfilled() || await e.Promise, await t.CloseChildView();
                     break;
                 case "Icon":
                     s = o;
-                    ControllerHolder_1.ControllerHolder.PlotController.UpdateViewControl(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewBgFadePhoto, !0, !1, s?.ImageAsset, i), e.IsFulfilled() || await e.Promise, await t.CloseChildView();
+                    PlotController_1.PlotController.UpdateViewControl(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewBgFadePhoto, !0, !1, s?.ImageAsset, i), e.IsFulfilled() || await e.Promise, await t.CloseChildView();
                     break;
                 case "ImageByMcGender":
-                    ControllerHolder_1.ControllerHolder.PlotController.UpdateViewControl(!1), 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewBgFadePhoto, !0, !0, o.ImageAssetMale, i) : 0 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewBgFadePhoto, !0, !0, o.ImageAssetFemale, i), e.IsFulfilled() || await e.Promise, await t.CloseChildView();
+                    PlotController_1.PlotController.UpdateViewControl(!1), 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewBgFadePhoto, !0, !0, o.ImageAssetMale, i) : 0 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewBgFadePhoto, !0, !0, o.ImageAssetFemale, i), e.IsFulfilled() || await e.Promise, await t.CloseChildView();
                     break;
                 case "SpineImage":
-                    ControllerHolder_1.ControllerHolder.PlotController.UpdateViewControl(!1), await t.OpenChildView(o.Id, o.IsLoop ?? !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewBgFadePhoto, !1, !0, void 0, i), e.IsFulfilled() || await e.Promise
+                    PlotController_1.PlotController.UpdateViewControl(!1), await t.OpenChildView(o.Id, o.IsLoop ?? !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewBgFadePhoto, !1, !0, void 0, i), e.IsFulfilled() || await e.Promise
             }
             LevelLoadingController_1.LevelLoadingController.CloseLoading(0, `FlowShowTalk_${this.Context.FlowListName}_${this.Context.FlowId}_` + this.Context.FlowStateId, void 0, 1)
         })

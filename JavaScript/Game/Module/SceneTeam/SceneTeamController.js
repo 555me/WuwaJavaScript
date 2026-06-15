@@ -66,7 +66,7 @@ class SceneTeamController extends ControllerBase_1.ControllerBase {
                 ParamType: 0,
                 OnlyMyRole: !0
             })?.GetCreatureDataId()) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "请求换人失败，已更换正确角色", ["角色Id", e]), this.Tpo.Start(), this.Cel(o, a, r, l), this.Tpo.Stop()) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneTeam", 48, "请求换人失败，在队伍中未找到角色", ["角色Id", e]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "请求换人失败，全角色已死亡", ["角色Id", e]))) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneTeam", 48, "切换当前角色响应为空，前后端当前角色可能不一致")
-        }, void 0, i), n && _.GetCurrentTeamItem?.GetCreatureDataId() === e && t.GetComponent(225)?.AddBuff(CharacterBuffIds_1.buffId.GoBattleInvincible, {
+        }, void 0, i), n && _.GetCurrentTeamItem?.GetCreatureDataId() === e && t.GetComponent(226)?.AddBuff(CharacterBuffIds_1.buffId.GoBattleInvincible, {
             InstigatorId: e,
             PreMessageId: i,
             Reason: "角色上场短暂无敌"
@@ -223,14 +223,14 @@ class SceneTeamController extends ControllerBase_1.ControllerBase {
                 t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity;
                 let e = void 0;
                 if (o && t) {
-                    var r = t.GetComponent(220);
+                    var r = t.GetComponent(221);
                     for (const l of o)
                         if (r.HasTag(l.TagId)) {
                             e = l;
                             break
                         }
                 }
-                o = t?.GetComponent(187);
+                o = t?.GetComponent(188);
                 o?.AddBuff(GameplayAbilityVisionMisc_1.VISION_APPEAR_BUFF_ID, {
                     InstigatorId: o.CreatureDataId,
                     Reason: "开始切换声骸编队时，声骸自身的材质和粒子"
@@ -240,12 +240,12 @@ class SceneTeamController extends ControllerBase_1.ControllerBase {
     }
     static RevertPhantomTeam() {
         var e;
-        2 !== ModelManager_1.ModelManager.SceneTeamModel.CurrentGroupType ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 48, "非声骸编队下不允许还原声骸") : (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, SceneTeamController.Uvl(1, void 0, !1, !1), e?.Valid && (e.Entity?.GetComponent(187))?.RemoveAllDurationBuffs("声骸还原清理持续型buff"))
+        2 !== ModelManager_1.ModelManager.SceneTeamModel.CurrentGroupType ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 48, "非声骸编队下不允许还原声骸") : (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, SceneTeamController.Uvl(1, void 0, !1, !1), e?.Valid && (e.Entity?.GetComponent(188))?.RemoveAllDurationBuffs("声骸还原清理持续型buff"))
     }
     static TryUseMultiQte(e) {
         var o = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentTeamItem,
             t = o.EntityHandle.Entity.GetComponent(108);
-        return t.IsQteReady(e) ? (e.Entity.GetComponent(108).UseExitSkill(o.EntityHandle), t.ExecuteMultiQte(e), !0) : (e.Entity.GetComponent(220).HasTag(166024319) || ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TeammateQteDisable"), !1)
+        return t.IsQteReady(e) ? (e.Entity.GetComponent(108).UseExitSkill(o.EntityHandle), t.ExecuteMultiQte(e), !0) : (e.Entity.GetComponent(221).HasTag(166024319) || ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TeammateQteDisable"), !1)
     }
     static IsMatchRoleOption(e) {
         var o = ModelManager_1.ModelManager.SceneTeamModel,
@@ -282,7 +282,7 @@ class SceneTeamController extends ControllerBase_1.ControllerBase {
     }
     static TrySeamlessDelayRemoveEntity(e) {
         var o, t, a = ModelManager_1.ModelManager.SceneTeamModel;
-        return !!a.IsSeamlessUpdateTeam && !!e.IsInit && (o = e.Id) === a.GetCurrentEntity?.Id && ((t = a.SeamlessDelayRemoveEntityHandle) && t.Id !== e.Id && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 48, "编队切换无缝表现重复延迟删除实体"), ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(t)), a.IsSeamlessUpdateTeamBlockInput = !0, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), a.SeamlessDelayRemoveEntityHandle = e, (t = ControllerHolder_1.ControllerHolder.CameraController.SequenceCamera.GetComponent(10))?.GetIsInCinematic() && t.GetCharacter()?.GetEntityIdNoBlueprint() === o && t.StopSequence(), e.Entity.GetComponent(44).StopAllSkills("SeamlessDelayRemoveEntity"), !0)
+        return !!a.IsSeamlessUpdateTeam && !!e.IsInit && (o = e.Id) === a.GetCurrentEntity?.Id && ((t = a.SeamlessDelayRemoveEntityHandle) && t.Id !== e.Id && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 48, "编队切换无缝表现重复延迟删除实体"), ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(t)), a.IsSeamlessUpdateTeamBlockInput = !0, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), a.SeamlessDelayRemoveEntityHandle = e, (t = ControllerHolder_1.ControllerHolder.CameraController.MainModel.SequenceCamera.GetComponent(10))?.GetIsInCinematic() && t.GetCharacter()?.GetEntityIdNoBlueprint() === o && t.StopSequence(), e.Entity.GetComponent(44).StopAllSkills("SeamlessDelayRemoveEntity"), !0)
     }
 }
 exports.SceneTeamController = SceneTeamController, (_a = SceneTeamController).Tpo = void 0, SceneTeamController.Lpo = void 0, SceneTeamController.Dpo = void 0, SceneTeamController.wpo = void 0, SceneTeamController.RQe = (e, o) => {

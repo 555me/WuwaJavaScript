@@ -9,7 +9,7 @@ const UE = require("ue"),
     INTERVAL_TIME = 80;
 class GolemHackingCodeInputItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.InputData = void 0, this.SequencePlayer = void 0, this.TimerHandle = void 0, this.OnBarAnimEnd = void 0, this.L$p = t => {
+        super(...arguments), this.InputData = void 0, this.SequencePlayer = void 0, this.TimerHandle = void 0, this.OnBarAnimEnd = void 0, this.HJp = t => {
             "Success" !== t && "Fail" !== t || this.OnBarAnimEnd?.()
         }
     }
@@ -24,7 +24,7 @@ class GolemHackingCodeInputItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.SequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.SequencePlayer.BindSequenceCloseEvent(this.L$p)
+        this.SequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), this.SequencePlayer.BindSequenceCloseEvent(this.HJp)
     }
     Refresh(t, s, i) {
         var e = this.InputData?.State;

@@ -23,7 +23,7 @@ class ActivityDirectTrainModel extends ModelBase_1.ModelBase {
             else {
                 for (const o of e) {
                     var i = ActivityController_1.ActivityController.CreateActivityData(o);
-                    i.Phrase(o), this.Yjm.set(i.Id, i), this.ActivityDataList.push(i)
+                    this.Yjm.set(i.Id, i), this.ActivityDataList.push(i)
                 }
                 this.HasValidDirectTrainProData = 0 < this.ActivityDataList.length;
                 t = ActivityModel_1.ActivityModel.SortFunc;
@@ -40,32 +40,11 @@ class ActivityDirectTrainModel extends ModelBase_1.ModelBase {
             }
         }
     }
-    UpdateDataFromNotify(t) {
-        var i = t?.kjm;
-        if (!i || i.length <= 0) Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[剧情直通车]ActivityDirectTrainModel.UpdateDataFromNotify()->活动数据为空", ["proto", t]);
-        else {
-            let e = !1;
-            for (const n of i) {
-                var r = n.s5n ?? 0;
-                let t = this.Yjm.get(r);
-                t ? t.Phrase(n) : ((t = ActivityController_1.ActivityController.CreateActivityData(n)).Phrase(n), this.Yjm.set(t.Id, t), this.ActivityDataList.push(t), e = !0)
-            }
-            if (e) {
-                this.HasValidDirectTrainProData = 0 < this.ActivityDataList.length, this.ActivityDataList.sort(ActivityModel_1.ActivityModel.SortFunc), this.ForceRemindIndex = void 0;
-                for (let t = 0; t < this.ActivityDataList.length; t++) {
-                    var o = this.ActivityDataList[t],
-                        o = ConfigManager_1.ConfigManager.ActivityDirectTrainConfig.GetDirectTrainActivityConfById(o.Id);
-                    if (o && o.IsForceRemind) {
-                        this.ForceRemindIndex = t;
-                        break
-                    }
-                }
-            }
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[剧情直通车]ActivityDirectTrainModel.UpdateDataFromNotify()->增量更新完成", ["count", i.length], ["hasNew", e], ["ForceRemindIndex", this.ForceRemindIndex]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDirectTrainRedDotUpdate, 0)
-        }
-    }
     SetServerRemindActivityId(t) {
         this.aU_ = t
+    }
+    GetActivityById(t) {
+        return this.Yjm.get(t)
     }
     GetDirectTrainServerRemindId() {
         return Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[直通车活动] 检查是否有需要提醒的活动Id", ["ServerRemindActivityId", this.aU_]), this.aU_

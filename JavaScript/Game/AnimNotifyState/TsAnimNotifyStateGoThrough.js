@@ -8,7 +8,9 @@ class TsAnimNotifyStateGoThrough extends UE.KuroAnimNotifyState {
     constructor() {
         super(...arguments), this.FirstGoThroughPriority = -1, this.SecondHitPriority = -1, this.LeftTime = 0, this.IsEnd = !1
     }
-    Constructor() {}
+    Constructor() {
+        this.LeftTime = 0, this.IsEnd = !1
+    }
     K2_NotifyBegin(t, s, e) {
         var t = t.GetOwner();
         return t instanceof TsBaseCharacter_1.default && ((t = t.CharacterMovement) && (0 < this.FirstGoThroughPriority && (t.GoThroughPriority = this.FirstGoThroughPriority), t.GoThroughLower = !0), this.LeftTime = Math.max(.5 * e, e - .1), !0)

@@ -74,11 +74,11 @@ class FloroRanchEntityActionSystem {
                 return new FloroRanchChangePointActionData_1.FloroRanchChangePointActionData(a);
             case Protocol_1.Aki.Protocol.kSu.q_d:
                 return new FloroRanchActionStopActionData_1.FloroRanchActionStopActionData(a);
-            case Protocol_1.Aki.Protocol.kSu.sfp:
+            case Protocol_1.Aki.Protocol.kSu.OCp:
                 return new FloroRanchToyLevelUpActionData_1.FloroRanchToyLevelUpActionData(a);
             case Protocol_1.Aki.Protocol.kSu.Proto_StageTributeChange:
                 return new FloroRanchStageTributeChange_1.FloroRanchStageTributeChange(a);
-            case Protocol_1.Aki.Protocol.kSu.UJp:
+            case Protocol_1.Aki.Protocol.kSu.bc0:
                 return new FloroRanchSelfDefineValueActionData_1.FloroRanchSelfDefineValueActionData(a);
             default:
                 return Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanchEntityActionSystem CreateActionData 未知的行为类型:" + a.ASu), new FloroRanchActionBase_1.FloroRanchActionDataBase(a)

@@ -14,10 +14,10 @@ const Log_1 = require("../../../Core/Common/Log"),
     VillageInfrLimitTaskData_1 = require("./Data/VillageInfrLimitTaskData");
 class VillageInfrModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.M9C = new Map, this.q6c = new Map, this.E9C = 0, this.I9C = new Set, this.T9C = 0, this.R9C = 0, this.L9C = 0, this.b9C = Protocol_1.Aki.Protocol.d8C.Proto_InfrV2StatusLock, this.CNe = void 0, this.Dcp = []
+        super(...arguments), this.M9C = new Map, this.q6c = new Map, this.E9C = 0, this.I9C = new Set, this.T9C = 0, this.R9C = 0, this.L9C = 0, this.b9C = Protocol_1.Aki.Protocol.d8C.Proto_InfrV2StatusLock, this.CNe = void 0, this.Gdp = []
     }
     SetData(e) {
-        this.SetAllTreeData(e.$Es), this.SetVillageData(e.j3m), this.SetTaskData(e.nAu), this.SetScoreRewardData(e.pfg), this.SetAllTreeFinishConditionData(e.iap)
+        this.SetAllTreeData(e.$Es), this.SetVillageData(e.j3m), this.SetTaskData(e.nAu), this.SetScoreRewardData(e.pfg), this.SetAllTreeFinishConditionData(e.zsp)
     }
     GetTreeData(e) {
         return this.M9C.get(e)
@@ -90,7 +90,7 @@ class VillageInfrModel extends ModelBase_1.ModelBase {
         e.forEach(e => this.I9C.add(e)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VillageInfrScoreRewardDataUpdate)
     }
     SetAllTreeFinishConditionData(e) {
-        this.Dcp = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VillageInfrTreeFinishCondDataUpdate)
+        this.Gdp = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VillageInfrTreeFinishCondDataUpdate)
     }
     IsScoreRewardReceived(e) {
         return this.I9C.has(e)
@@ -151,7 +151,7 @@ class VillageInfrModel extends ModelBase_1.ModelBase {
         return !!e && ([e, r] = [...ConfigManager_1.ConfigManager.VillageInfrConfig.GetInfrTreeBuild(e).Requirement.entries()][0], r <= (e = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e))) && e - t < r
     }
     GetTreeFinishConditions() {
-        return this.Dcp
+        return this.Gdp
     }
 }
 exports.VillageInfrModel = VillageInfrModel;

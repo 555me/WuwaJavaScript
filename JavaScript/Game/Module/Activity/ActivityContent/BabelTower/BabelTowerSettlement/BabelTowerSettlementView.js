@@ -55,6 +55,8 @@ class BabelTowerSettlementView extends UiViewBase_1.UiViewBase {
                 ShowWays: !1
             };
             UiManager_1.UiManager.OpenView("BabelTowerItemInfoView", e)
+        }, this.oav = () => {
+            UiManager_1.UiManager.OpenView("BabelTowerRankView", BabelTowerController_1.BabelTowerController.ActivityId)
         }, this.tv1 = () => {
             this.iv1()
         }
@@ -81,12 +83,15 @@ class BabelTowerSettlementView extends UiViewBase_1.UiViewBase {
             [17, UE.UIButtonComponent],
             [18, UE.UIItem],
             [19, UE.UIButtonComponent],
-            [20, UE.UIButtonComponent]
+            [20, UE.UIButtonComponent],
+            [21, UE.UIItem],
+            [22, UE.UIButtonComponent]
         ], this.BtnBindInfo = [
             [14, this.T_c],
             [17, this.xco],
             [19, this.HQ1],
-            [20, this.$Q1]
+            [20, this.$Q1],
+            [22, this.oav]
         ]
     }
     OnBeforeCreate() {

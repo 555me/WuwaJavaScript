@@ -15,7 +15,7 @@ class SpecialEnergyBarPointEffectInfo {
 exports.SpecialEnergyBarPointEffectInfo = SpecialEnergyBarPointEffectInfo;
 class SpecialEnergyBarPointItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
-        super(...arguments), this.wdt = 1, this.Bdt = 0, this.bdt = !0, this.qdt = 0, this.Gdt = 0, this.Ndt = 0, this.Odt = [], this.kdt = 0, this.Fdt = !1, this.Vdt = 1, this.PNn = void 0
+        super(...arguments), this.wdt = 1, this.Bdt = 0, this.bdt = !0, this.qdt = 0, this.Gdt = 0, this.Ndt = 0, this.Odt = [], this.kdt = 0, this.Fdt = !1, this.Hav = 1, this.jav = 1, this.$av = 0, this.Wav = 0, this.PNn = void 0
     }
     InitPrefabInfo(t, i, s = !0) {
         this.wdt = t, this.Bdt = i, this.bdt = s
@@ -40,24 +40,33 @@ class SpecialEnergyBarPointItem extends UiPanelBase_1.UiPanelBase {
         this.GetUiNiagara(1).SetNiagaraVarFloat("Default", i ? 0 : 1), this.GetUiNiagara(1).SetNiagaraVarFloat("Shift", i ? 1 : 0)
     }
     SetEffectBasePercent(t) {
-        this.Vdt = t, this.GetUiNiagara(1).SetNiagaraVarFloat("Dissolve", this.Vdt), this.GetUiNiagara(2).SetNiagaraVarFloat("Dissolve", this.Vdt)
+        this.SetEffectBasePercents(t, t)
     }
-    UpdatePercent(t, i = !0) {
-        var s = Math.ceil(t * this.wdt),
-            t = this.Vdt * s / this.wdt;
-        if (this.GetUiNiagara(1).SetNiagaraVarFloat("Dissolve", t), this.GetUiNiagara(2).SetNiagaraVarFloat("Dissolve", t), this.GetUiNiagara(1).SetUIActive(0 < t), this.GetUiNiagara(2).SetUIActive(0 < t), i && this.qdt > s) {
-            var e = EFFECT_DURATION + Time_1.Time.Now;
-            for (let i = Math.min(s + POINT_EFFECT_NUM, this.qdt) - 1; i >= s; i--) {
-                let t = i;
+    SetEffectBasePercents(t, i = t, s = 0, e = s) {
+        this.Hav = t, this.jav = i, this.$av = s, this.Wav = e, this.GetUiNiagara(1).SetNiagaraVarFloat("Dissolve", this.Hav), this.GetUiNiagara(2).SetNiagaraVarFloat("Dissolve", this.jav)
+    }
+    UpdatePercent(t, i = !0, s = 0) {
+        var e = this.wdt - s,
+            h = Math.ceil(t * e),
+            e = 0 < this.$av ? this.$av : this.wdt,
+            r = 0 < this.Wav ? this.Wav : this.wdt,
+            o = Math.ceil(t * e),
+            t = Math.ceil(t * r),
+            o = this.Hav * o / e,
+            e = this.jav * t / r;
+        if (this.GetUiNiagara(1).SetNiagaraVarFloat("Dissolve", o), this.GetUiNiagara(2).SetNiagaraVarFloat("Dissolve", e), this.GetUiNiagara(1).SetUIActive(0 < o), this.GetUiNiagara(2).SetUIActive(0 < e), i && this.qdt > h) {
+            var a = EFFECT_DURATION + Time_1.Time.Now;
+            for (let i = Math.min(h + POINT_EFFECT_NUM, this.qdt) - 1; i >= h; i--) {
+                let t = i + s;
                 this.bdt || (t = this.wdt - t - 1);
-                var h = this.Bdt * (t - (this.wdt - 1) / 2),
-                    r = this.Hdt(),
-                    o = r.Effect;
-                o.SetAnchorOffsetX(h), r.IsPlaying || o.SetUIActive(!0), o.ActivateSystem(!0), r.IsPlaying = !0, r.FinishTime = e
+                var n = this.Bdt * (t - (this.wdt - 1) / 2),
+                    f = this.Hdt(),
+                    l = f.Effect;
+                l.SetAnchorOffsetX(n), f.IsPlaying || l.SetUIActive(!0), l.ActivateSystem(!0), f.IsPlaying = !0, f.FinishTime = a
             }
             this.Fdt = !0
         }
-        this.qdt = s
+        this.qdt = h
     }
     UpdatePercentWithVisible(t, i, s, e) {
         (s || e) && this.RootItem.SetUIActive(i), i && this.UpdatePercent(t, !s && !e)

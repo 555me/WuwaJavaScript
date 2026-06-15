@@ -36,9 +36,9 @@ const UE = require("ue"),
     FIRST_PERSON_OFFSETX = 600;
 class StrengthUnit extends HudUnitBase_1.HudUnitBase {
     constructor() {
-        super(...arguments), this.jma = new Vector2D_1.Vector2D, this.Wst = void 0, this.n$t = void 0, this.Rii = 0, this.Uii = 0, this.Aii = 0, this.Pii = 0, this.x5e = [], this.NRl = new Map, this.FRl = !1, this.UMg = !0, this.VRl = [0, 0], this.HHg = !1, this.YEp = !1, this.zEp = [0, 0], this.HRl = t => {
-            this.jRl(), this.UpdateMotorBarState(this.mdp)
-        }, this.mdp = !1, this.Rhm = !1
+        super(...arguments), this.jma = new Vector2D_1.Vector2D, this.Wst = void 0, this.n$t = void 0, this.Rii = 0, this.Uii = 0, this.Aii = 0, this.Pii = 0, this.x5e = [], this.NRl = new Map, this.FRl = !1, this.UMg = !0, this.VRl = [0, 0], this.HHg = !1, this.QTp = !1, this.XTp = [0, 0], this.HRl = t => {
+            this.jRl(), this.UpdateMotorBarState(this.Mmp)
+        }, this.Mmp = !1, this.Rhm = !1
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -51,7 +51,7 @@ class StrengthUnit extends HudUnitBase_1.HudUnitBase {
     OnStart() {
         super.OnStart(), this.x5e.push(this.GetItem(0)), this.x5e.push(this.GetItem(1)), this.x5e.push(this.GetItem(0)), this.x5e.push(this.GetItem(0)), this.InitTweenAnim(2), this.InitTweenAnim(3), this.AddStrengthItem(1, 0);
         var t = CommonParamById_1.configCommonParamById.GetFloatArrayConfig("OverShoulderViewStrengthUnitPos");
-        t && (this.zEp[0] = t[0] ?? 0, this.zEp[1] = t[1] ?? 0)
+        t && (this.XTp[0] = t[0] ?? 0, this.XTp[1] = t[1] ?? 0)
     }
     OnBeforeDestroy() {
         this.Wst = void 0, this.n$t = void 0, super.OnBeforeDestroy()
@@ -81,7 +81,7 @@ class StrengthUnit extends HudUnitBase_1.HudUnitBase {
         this.UMg === t && !i || (this.UMg = t, e = (t, i, e = !1) => {
             t = this.VRl[t];
             this.NRl.get(t)?.SetEnableStrengthItem(i, e)
-        }, this.dCp() ? (e(normalIndex[0], !1), e(specialNormalIndex[0], !1), e(special2NormalIndex[0], !0, i)) : (e(normalIndex[0], t), e(specialNormalIndex[0], !t), e(special2NormalIndex[0], !1)))
+        }, this.$pp() ? (e(normalIndex[0], !1), e(specialNormalIndex[0], !1), e(special2NormalIndex[0], !0, i)) : (e(normalIndex[0], t), e(specialNormalIndex[0], !t), e(special2NormalIndex[0], !1)))
     }
     SwapPlace(t) {
         this.FRl !== t && (this.FRl = t, this.jRl())
@@ -94,7 +94,7 @@ class StrengthUnit extends HudUnitBase_1.HudUnitBase {
             let t = void 0,
                 i = 0,
                 e = !0;
-            for (const r of t = this.UMg ? this.FRl ? swapIndex : normalIndex : this.dCp() ? this.FRl ? special2SwapIndex : special2NormalIndex : this.FRl ? specialSwapIndex : specialNormalIndex) {
+            for (const r of t = this.UMg ? this.FRl ? swapIndex : normalIndex : this.$pp() ? this.FRl ? special2SwapIndex : special2NormalIndex : this.FRl ? specialSwapIndex : specialNormalIndex) {
                 var s = this.x5e[r],
                     h = this.VRl[r];
                 this.NRl.get(h)?.GetUiVisible() && (s.SetAnchorOffsetX(ITEM_OFFSET_X_BASE + ITEM_OFFSET_X_INTERVAL * i), s.SetAlpha(e ? 1 : .3), s.SetUIItemScale(Vector_1.Vector.OneVector), i++), e = !1
@@ -102,20 +102,20 @@ class StrengthUnit extends HudUnitBase_1.HudUnitBase {
         }
     }
     UpdateMotorBarState(t) {
-        this.mdp = t, this.Rhm && (this.SetStandardBarMode(!this.dCp(), !0), this.SwapPlace(!t))
+        this.Mmp = t, this.Rhm && (this.SetStandardBarMode(!this.$pp(), !0), this.SwapPlace(!t))
     }
     SetDriving(t) {
         this.Rhm = t
     }
-    dCp() {
+    $pp() {
         var t, i, e;
-        return !!this.Rhm && (t = this.NRl.get(4)?.IsShowOrShowing ?? !1, i = this.NRl.get(3)?.IsShowOrShowing ?? !1, e = this.NRl.get(1)?.IsShowOrShowing ?? !1, this.mdp || i && t || !e)
+        return !!this.Rhm && (t = this.NRl.get(4)?.IsShowOrShowing ?? !1, i = this.NRl.get(3)?.IsShowOrShowing ?? !1, e = this.NRl.get(1)?.IsShowOrShowing ?? !1, this.Mmp || i && t || !e)
     }
     SetFirstPersonState(t) {
         this.HHg = t
     }
     SetOverShoulderState(t) {
-        this.YEp = t
+        this.QTp = t
     }
     Tick(t) {
         this.WRl(t);
@@ -123,7 +123,7 @@ class StrengthUnit extends HudUnitBase_1.HudUnitBase {
     }
     WRl(t) {
         var i, e;
-        this.GetActive() && (this.YEp ? this.Rii === this.zEp[0] && this.Uii === this.zEp[1] || (this.Rii = this.zEp[0], this.Uii = this.zEp[1], this.SetAnchorOffset(this.Rii, this.Uii)) : this.HHg ? this.Rii === FIRST_PERSON_OFFSETX && 0 === this.Uii || (this.Rii = FIRST_PERSON_OFFSETX, this.Uii = 0, this.SetAnchorOffset(this.Rii, this.Uii)) : this.n$t && this.n$t.Actor?.IsValid() && (i = this.n$t.ActorLocation, HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(i, this.jma)) && (i = this.jma.X, e = this.jma.Y, Math.abs(i - this.Rii) > MAX_POS_OFFSET || Math.abs(e - this.Uii) > MAX_POS_OFFSET ? (this.Rii = i, this.Uii = e, this.SetAnchorOffset(this.Rii, this.Uii)) : (this.Aii = this.jii(t, i, this.Rii, this.Aii), this.Pii = this.jii(t, e, this.Uii, this.Pii), i = this.Aii * t, e = this.Pii * t, i < MIN_DELTA_OFFSET && i > -MIN_DELTA_OFFSET && e < MIN_DELTA_OFFSET && e > -MIN_DELTA_OFFSET || (this.Rii += i, this.Uii += e, this.SetAnchorOffset(this.Rii, this.Uii)))))
+        this.GetActive() && (this.QTp ? this.Rii === this.XTp[0] && this.Uii === this.XTp[1] || (this.Rii = this.XTp[0], this.Uii = this.XTp[1], this.SetAnchorOffset(this.Rii, this.Uii)) : this.HHg ? this.Rii === FIRST_PERSON_OFFSETX && 0 === this.Uii || (this.Rii = FIRST_PERSON_OFFSETX, this.Uii = 0, this.SetAnchorOffset(this.Rii, this.Uii)) : this.n$t && this.n$t.Actor?.IsValid() && (i = this.n$t.ActorLocation, HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(i, this.jma)) && (i = this.jma.X, e = this.jma.Y, Math.abs(i - this.Rii) > MAX_POS_OFFSET || Math.abs(e - this.Uii) > MAX_POS_OFFSET ? (this.Rii = i, this.Uii = e, this.SetAnchorOffset(this.Rii, this.Uii)) : (this.Aii = this.jii(t, i, this.Rii, this.Aii), this.Pii = this.jii(t, e, this.Uii, this.Pii), i = this.Aii * t, e = this.Pii * t, i < MIN_DELTA_OFFSET && i > -MIN_DELTA_OFFSET && e < MIN_DELTA_OFFSET && e > -MIN_DELTA_OFFSET || (this.Rii += i, this.Uii += e, this.SetAnchorOffset(this.Rii, this.Uii)))))
     }
     jii(t, i, e, s) {
         let h = i - e,

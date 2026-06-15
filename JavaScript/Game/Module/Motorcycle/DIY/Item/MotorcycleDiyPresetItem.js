@@ -8,8 +8,8 @@ const UE = require("ue"),
     GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 class MotorcycleDiyPresetItem extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.OnClickToggleBack = void 0, this.lwp = void 0, this._wp = -1, this.uwp = () => new MotorcycleDiyPresetIconItem, this.jbe = () => {
-            this.OnClickToggleBack?.(this.Pe, this._wp, this.GetExtendToggle(0))
+        super(...arguments), this.Pe = void 0, this.OnClickToggleBack = void 0, this.CDp = void 0, this.pDp = -1, this.vDp = () => new MotorcycleDiyPresetIconItem, this.jbe = () => {
+            this.OnClickToggleBack?.(this.Pe, this.pDp, this.GetExtendToggle(0))
         }
     }
     OnRegisterComponent() {
@@ -25,18 +25,18 @@ class MotorcycleDiyPresetItem extends GridProxyAbstract_1.GridProxyAbstract {
         ]
     }
     OnStart() {
-        this.lwp = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.uwp, this.GetItem(4).GetOwner())
+        this.CDp = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3), this.vDp, this.GetItem(4).GetOwner())
     }
     Refresh(t, e, i) {
-        this._wp = i, this.RefreshPresetInfo(t)
+        this.pDp = i, this.RefreshPresetInfo(t)
     }
     RefreshPresetInfo(t) {
         this.Pe = t;
         var e = this.GetText(2),
             i = this.GetArtText(5),
             e = (e.SetText(t.Name), !t.IsCurEquipped),
-            s = this._wp + 1;
-        if (i.SetText(e ? "0" + s.toString() : ""), 0 < t.OfficialId) i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorPresetConfig(t.OfficialId), this.SetTextureByPath(i.Icon, this.GetTexture(1)), this.lwp.RefreshByData([]);
+            s = this.pDp + 1;
+        if (i.SetText(e ? "0" + s.toString() : ""), 0 < t.OfficialId) i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorPresetConfig(t.OfficialId), this.SetTextureByPath(i.Icon, this.GetTexture(1)), this.CDp.RefreshByData([]);
         else {
             e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(t.FrameId);
             this.SetTextureByPath(e.PresetIcon, this.GetTexture(1));
@@ -45,7 +45,7 @@ class MotorcycleDiyPresetItem extends GridProxyAbstract_1.GridProxyAbstract {
                 0 < t && (t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(t), r.push(t.StickerIconPath))
             }), t.DecorateIds.forEach(t => {
                 0 < t && (t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(t), r.push(t.DecorationsIconPath))
-            }), this.lwp.RefreshByData(r)
+            }), this.CDp.RefreshByData(r)
         }
     }
     OnSelected() {

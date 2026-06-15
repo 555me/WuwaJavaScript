@@ -308,7 +308,7 @@ class BattleLinkModel extends ModelBase_1.ModelBase {
     }
     $Uu(t) {
         for (const e of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems())
-            if (t === ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(e.GetConfigId)) return !!(e.EntityHandle?.Entity?.GetComponent(314))?.IsMorphing();
+            if (t === ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(e.GetConfigId)) return !!(e.EntityHandle?.Entity?.GetComponent(316))?.IsMorphing();
         return !1
     }
     PlayRoleAnim(t = !1) {

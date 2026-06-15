@@ -14,7 +14,7 @@ class TsAnimNotifyAddTag extends TsAnimNotifyBase_1.default {
     K2_Notify(e, s) {
         var e = e.GetOwner(),
             t = this.Tag?.TagId;
-        return e instanceof TsBaseCharacter_1.default && t && (e = e.CharacterActorComponent.Entity?.GetComponent(220)) && e.TagContainer.UpdateExactTag(4, t, 1), !0
+        return e instanceof TsBaseCharacter_1.default && t && (e = e.CharacterActorComponent.Entity?.GetComponent(221)) && e.TagContainer.UpdateExactTag(4, t, 1), !0
     }
     GetNotifyName() {
         return "添加Tag"

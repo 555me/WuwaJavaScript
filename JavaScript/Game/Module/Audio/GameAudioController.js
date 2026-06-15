@@ -207,10 +207,10 @@ class GameAudioController extends ControllerBase_1.ControllerBase {
         this.HUc.has(e) && this.HUc.delete(e)
     }
     static AddPostAkEventFadeOutTime(e, t, o) {
-        this.Qvp.set(e, [t, o])
+        this.qSp.set(e, [t, o])
     }
     static RemovePostAkEventFadeOutTime(e) {
-        this.Qvp.delete(e)
+        this.qSp.delete(e)
     }
     static xq1() {
         var e = RoleMorphAudioRulesAll_1.configRoleMorphAudioRulesAll.GetConfigList();
@@ -265,7 +265,7 @@ class GameAudioController extends ControllerBase_1.ControllerBase {
     }
     static N21(e) {
         var t, o = e.CreatureData.GetAttributeComponent(),
-            i = e.Entity.GetComponent(220);
+            i = e.Entity.GetComponent(221);
         if (o.FightMusic) return this.B6l = o.FightMusic, this.k6l = o.FightMusic, o.FightMusic;
         let a = "";
         if (o.FightMusics && 0 < o.FightMusics.Element.length) {
@@ -355,11 +355,11 @@ exports.GameAudioController = GameAudioController, (_a = GameAudioController).HW
     ModelManager_1.ModelManager.AreaModel?.AreaInfo && ConfigManager_1.ConfigManager.InfluenceConfig && (e = ConfigManager_1.ConfigManager.InfluenceConfig.GetCountryConfig(ModelManager_1.ModelManager.AreaModel.AreaInfo.CountryId)?.AudioName ?? "none", _a.bPl.State = e, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[Game.World] Change area, update country audio", ["AudioName", e])
 }, GameAudioController.OnTeleportStart = () => {
     _a.dWl(!1)
-}, GameAudioController.rQl = new Map, GameAudioController.Kom = new Map, GameAudioController.HUc = new Set, GameAudioController.Qvp = new Map, GameAudioController.hWe = e => {
+}, GameAudioController.rQl = new Map, GameAudioController.Kom = new Map, GameAudioController.HUc = new Set, GameAudioController.qSp = new Map, GameAudioController.hWe = e => {
     _a.CheckIgnoreByPlotKeep();
-    for (const i of Array.from(_a.Qvp.keys())) {
-        var [t, o] = _a.Qvp.get(i);
-        t === e.FlowIncId && (_a.Qvp.delete(i), AudioSystem_1.AudioSystem.ExecuteAction(i, 0, {
+    for (const i of Array.from(_a.qSp.keys())) {
+        var [t, o] = _a.qSp.get(i);
+        t === e.FlowIncId && (_a.qSp.delete(i), AudioSystem_1.AudioSystem.ExecuteAction(i, 0, {
             TransitionDuration: o
         }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[PostAkEventAudio] 剧情结束，移除FadeOutTime记录", ["Handle", i], ["FlowIncId", t], ["Time", o])
     }
@@ -370,9 +370,9 @@ exports.GameAudioController = GameAudioController, (_a = GameAudioController).HW
         _a.HUc.clear()
     }
 }, GameAudioController.Dq1 = new Map, GameAudioController._7_ = (e, t, o) => {
-    var i = e.GetComponent(314),
+    var i = e.GetComponent(316),
         a = e.EntityData?.GetActor(),
-        n = e.GetComponent(301)?.GetAkComponent();
+        n = e.GetComponent(303)?.GetAkComponent();
     a && i && n ? (t = i.GetMorphData(t)?.ModelId, (i = i.GetMorphData(o)?.ModelId) && _a.Dq1.has(i) && (o = _a.Dq1.get(i), AudioSystem_1.AudioSystem.PostEvent(o.ExitEvent, n), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[MorphAudio] 发送旧状态的结束Event", ["EntityId", e.Id], ["OldModelId", i], ["ExitEvent", o.ExitEvent]), t && _a.Dq1.has(t) && (n = _a.Dq1.get(t), AudioSystem_1.AudioSystem.SetSwitch(n.SwitchName.Key, n.SwitchName.Value, a), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[MorphAudio] 切换新状态Switch", ["EntityId", e.Id], ["ModelId", t], ["Key", n.SwitchName.Key], ["Value", n.SwitchName.Value])) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[MorphAudio] Actor或MorphComp无效", ["EntityId", e.Id])
 }, GameAudioController.oWe = new Set, GameAudioController.zwa = e => {
     for (const t of e) _a.lWe(t)

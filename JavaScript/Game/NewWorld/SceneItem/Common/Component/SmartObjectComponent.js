@@ -46,13 +46,13 @@ let SmartObjectComponent = class SmartObjectComponent extends EntityComponent_1.
             this.Htf = !1, this.UDg()
         }, this.BXf = () => {
             var t, e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(60);
-            e?.HideHighlightExploreSkill(), e?.ShowHighlightExploreSkill(this.Igf ? 6008 : 1007, -1, !0, "关卡.新版声骸显像.技能高亮", void 0, void 0, !1), this.Ntf && (e = this.Ntf.IsBornInTargetPoint ? -27677719 : 1740921780, t = this.kXf?.GetComponent(220) ?? this.K1g?.GetComponent(220)) && (this.Igf ? (t.AddTag(e), t.AddTag(-1221688283), this.K1g = this.kXf) : (t.RemoveTag(e), t.RemoveTag(-1221688283), this.K1g = void 0))
+            e?.HideHighlightExploreSkill(), e?.ShowHighlightExploreSkill(this.Igf ? 6008 : 1007, -1, !0, "关卡.新版声骸显像.技能高亮", void 0, void 0, !1), this.Ntf && (e = this.Ntf.IsBornInTargetPoint ? -27677719 : 1740921780, t = this.kXf?.GetComponent(221) ?? this.K1g?.GetComponent(221)) && (this.Igf ? (t.AddTag(e), t.AddTag(-1221688283), this.K1g = this.kXf) : (t.RemoveTag(e), t.RemoveTag(-1221688283), this.K1g = void 0))
         }, this.Szo = () => {
             var t, e;
-            this.Igf && this.kXf && this.Ntf && (t = this.kXf.GetComponent(220)) && (e = this.Ntf.IsBornInTargetPoint ? -27677719 : 1740921780, 6008 === ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId ? t.HasTag(e) || (t.AddTag(e), t.AddTag(-1221688283)) : (t.RemoveTag(e), t.RemoveTag(-1221688283)))
-        }, this.K1g = void 0, this.W_n = () => {
-            var t, e;
-            this.V_n && void 0 !== (t = this.k_n.AlertSound) && (e = Global_1.Global.BaseCharacter, AudioController_1.AudioController.PostEvent(t, e))
+            this.Igf && this.kXf && this.Ntf && (t = this.kXf.GetComponent(221)) && (e = this.Ntf.IsBornInTargetPoint ? -27677719 : 1740921780, 6008 === ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId ? t.HasTag(e) || (t.AddTag(e), t.AddTag(-1221688283)) : (t.RemoveTag(e), t.RemoveTag(-1221688283)))
+        }, this.K1g = void 0, this.W_n = t => {
+            var e, i;
+            this.V_n && void 0 !== (e = this.k_n.AlertSound) && (i = Global_1.Global.BaseCharacter, AudioController_1.AudioController.PostEvent(e, i))
         }, this.K_n = (t, e) => {
             e === CharacterUnifiedStateTypes_1.ECharMoveState.WalkStop || e === CharacterUnifiedStateTypes_1.ECharMoveState.RunStop || e === CharacterUnifiedStateTypes_1.ECharMoveState.SprintStop ? this.V_n = !1 : e !== CharacterUnifiedStateTypes_1.ECharMoveState.Walk && e !== CharacterUnifiedStateTypes_1.ECharMoveState.Run && e !== CharacterUnifiedStateTypes_1.ECharMoveState.Sprint || (this.V_n = !0)
         }, this.$Dl = t => {
@@ -65,7 +65,7 @@ let SmartObjectComponent = class SmartObjectComponent extends EntityComponent_1.
     }
     OnStart() {
         var t;
-        return this.EIe = this.Entity.GetComponent(0), this.Hte = this.Entity.GetComponent(217), this.vtn = this.Entity.GetComponent(93), this.Gce = this.Entity.GetComponent(141), this.Hte && (t = (this.Hte.CreatureData?.GetPbEntityInitData())?.ComponentsData) && (this.k_n = (0, IComponent_1.getComponent)(t, "AiAlertNotifyComponent"), this.k_n && this.Q_n(), this.aEl = (0, IComponent_1.getComponent)(t, "SceneItemAiComponent"), this.aEl && this.pEl(), this.Ntf = (0, IComponent_1.getComponent)(t, "VisionDisplayComponent"), this.Ntf) && this.jtf(), !0
+        return this.EIe = this.Entity.GetComponent(0), this.Hte = this.Entity.GetComponent(218), this.vtn = this.Entity.GetComponent(93), this.Gce = this.Entity.GetComponent(142), this.Hte && (t = (this.Hte.CreatureData?.GetPbEntityInitData())?.ComponentsData) && (this.k_n = (0, IComponent_1.getComponent)(t, "AiAlertNotifyComponent"), this.k_n && this.Q_n(), this.aEl = (0, IComponent_1.getComponent)(t, "SceneItemAiComponent"), this.aEl && this.pEl(), this.Ntf = (0, IComponent_1.getComponent)(t, "VisionDisplayComponent"), this.Ntf) && this.jtf(), !0
     }
     OnEnd() {
         this.sEl && (this.vtn.RemoveOnEntityOverlapCallback(this.H_n), this.$_n()), this.lEl && this.fEl(), this.Vtf && (EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal, this.Etn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeMode, this.kXt)), this.M3f = void 0, this.y8f = void 0;
@@ -108,7 +108,7 @@ let SmartObjectComponent = class SmartObjectComponent extends EntityComponent_1.
     }
     mni() {
         var t, e, i = Global_1.Global.CharacterController;
-        i && this.CheckOnVisionDisplayType() && (this.Ntf?.ViewEntityId && this.Ntf.IsNeedInView && (this.M3f?.IsValid() && this.y8f || (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.Ntf.ViewEntityId)) && t.Entity && ((e = t.Entity.GetComponent(217)) ? (e.TryRefreshShowActor(), this.M3f = e.CurLevelPrefabShowActor, this.y8f = e) : (e = t.Entity.GetComponent(3)) && (this.y8f = e, this.M3f = e.Actor))), t = this.y8f ?? this.Hte, e = UE.GameplayStatics.D_ProjectWorldToScreen(i, t.ActorLocation, void 0), i = this.S8f(), (e = e && i) !== this.Htf) && void 0 !== ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity && (this.Htf = e, this.maf())
+        i && this.CheckOnVisionDisplayType() && (this.Ntf?.ViewEntityId && this.Ntf.IsNeedInView && (this.M3f?.IsValid() && this.y8f || (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.Ntf.ViewEntityId)) && t.Entity && ((e = t.Entity.GetComponent(218)) ? (e.TryRefreshShowActor(), this.M3f = e.CurLevelPrefabShowActor, this.y8f = e) : (e = t.Entity.GetComponent(3)) && (this.y8f = e, this.M3f = e.Actor))), t = this.y8f ?? this.Hte, e = UE.GameplayStatics.D_ProjectWorldToScreen(i, t.ActorLocation, void 0), i = this.S8f(), (e = e && i) !== this.Htf) && void 0 !== ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity && (this.Htf = e, this.maf())
     }
     S8f() {
         let i = !0;
@@ -129,7 +129,7 @@ let SmartObjectComponent = class SmartObjectComponent extends EntityComponent_1.
     }
     maf() {
         var t, e, i, s, h, n;
-        this.Ntf && this.CheckOnVisionDisplayType() && (t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), e = this.Ntf.IsBornInTargetPoint ? -27677719 : 1740921780, i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(60), (n = this.VisionDisplayIsCanBeInteract()) ? (ControllerHolder_1.ControllerHolder.FormationDataController.AddPlayerTag(t, e), this.Igf && (this.K1g = this.kXf, s = this.kXf?.GetComponent(220)) && (s.AddTag(e), s.AddTag(-1221688283)), this.xDg(), i?.ShowHighlightExploreSkill(this.Igf ? 6008 : 1007, -1, !0, "关卡.新版声骸显像.技能高亮", void 0, void 0, !1), this.MNf = !0, s = ModelManager_1.ModelManager.PhantomInteractModel, this.oLg && s.AddVisionDisplayTargetPoint(this.Entity.Id, this.oLg), (h = this.GetVisionDisplayType()) && s.AddVisionDisplayHighlightExploreType(h)) : !n && this.MNf && (ControllerHolder_1.ControllerHolder.FormationDataController.RemovePlayerTag(t, e), this.Igf && (s = this.kXf?.GetComponent(220)) && (s.RemoveTag(e), s.RemoveTag(-1221688283)), i?.HideHighlightExploreSkill(), this.UDg(), this.MNf = !1, h = ModelManager_1.ModelManager.PhantomInteractModel, this.oLg && h.RemoveVisionDisplayTargetPoint(this.Entity.Id), n = this.GetVisionDisplayType()) && h.RemoveVisionDisplayHighlightExploreType(n))
+        this.Ntf && this.CheckOnVisionDisplayType() && (t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), e = this.Ntf.IsBornInTargetPoint ? -27677719 : 1740921780, i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(60), (n = this.VisionDisplayIsCanBeInteract()) ? (ControllerHolder_1.ControllerHolder.FormationDataController.AddPlayerTag(t, e), this.Igf && (this.K1g = this.kXf, s = this.kXf?.GetComponent(221)) && (s.AddTag(e), s.AddTag(-1221688283)), this.xDg(), i?.ShowHighlightExploreSkill(this.Igf ? 6008 : 1007, -1, !0, "关卡.新版声骸显像.技能高亮", void 0, void 0, !1), this.MNf = !0, s = ModelManager_1.ModelManager.PhantomInteractModel, this.oLg && s.AddVisionDisplayTargetPoint(this.Entity.Id, this.oLg), (h = this.GetVisionDisplayType()) && s.AddVisionDisplayHighlightExploreType(h)) : !n && this.MNf && (ControllerHolder_1.ControllerHolder.FormationDataController.RemovePlayerTag(t, e), this.Igf && (s = this.kXf?.GetComponent(221)) && (s.RemoveTag(e), s.RemoveTag(-1221688283)), i?.HideHighlightExploreSkill(), this.UDg(), this.MNf = !1, h = ModelManager_1.ModelManager.PhantomInteractModel, this.oLg && h.RemoveVisionDisplayTargetPoint(this.Entity.Id), n = this.GetVisionDisplayType()) && h.RemoveVisionDisplayHighlightExploreType(n))
     }
     xDg() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveVehicle, this.BXf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterVehicle, this.BXf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeSelectedExploreId, this.Szo)
@@ -139,12 +139,12 @@ let SmartObjectComponent = class SmartObjectComponent extends EntityComponent_1.
     }
     get Igf() {
         var t = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-        return !!t && !!(t = t.Entity.CheckGetComponent(245)) && "Motorcycle" === t.VehicleType
+        return !!t && !!(t = t.Entity.CheckGetComponent(246)) && "Motorcycle" === t.VehicleType
     }
     get kXf() {
         var t = Global_1.Global.BaseCharacter?.CharacterActorComponent;
         if (t) {
-            t = t.Entity.CheckGetComponent(245);
+            t = t.Entity.CheckGetComponent(246);
             if (t) return t.VehicleEntity
         }
     }
@@ -249,5 +249,5 @@ let SmartObjectComponent = class SmartObjectComponent extends EntityComponent_1.
         return !t || LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(t, !1)
     }
 };
-SmartObjectComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(149)], SmartObjectComponent), exports.SmartObjectComponent = SmartObjectComponent;
+SmartObjectComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(150)], SmartObjectComponent), exports.SmartObjectComponent = SmartObjectComponent;
 //# sourceMappingURL=SmartObjectComponent.js.map

@@ -15,6 +15,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     RegisterComponent_1 = require("../../../../Core/Entity/RegisterComponent"),
     PerformanceDecorators_1 = require("../../../../Core/Performance/PerformanceDecorators"),
     BulletLogicAdditiveAccelerateController_1 = require("../BulletLogicDataAssetController/BulletLogicAdditiveAccelerateController"),
+    BulletLogicBulletCollisionController_1 = require("../BulletLogicDataAssetController/BulletLogicBulletCollisionController"),
     BulletLogicCameraModify_1 = require("../BulletLogicDataAssetController/BulletLogicCameraModify"),
     BulletLogicCreateBulletController_1 = require("../BulletLogicDataAssetController/BulletLogicCreateBulletController"),
     BulletLogicCurveMovementController_1 = require("../BulletLogicDataAssetController/BulletLogicCurveMovementController"),
@@ -36,6 +37,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     BulletLogicSupportController_1 = require("../BulletLogicDataAssetController/BulletLogicSupportController"),
     BulletLogicWhirlpool_1 = require("../BulletLogicDataAssetController/BulletLogicWhirlpool"),
     LogicDataAdditiveAccelerate_1 = require("../LogicDataClass/LogicDataAdditiveAccelerate"),
+    LogicDataBulletCollision_1 = require("../LogicDataClass/LogicDataBulletCollision"),
     LogicDataCameraModify_1 = require("../LogicDataClass/LogicDataCameraModify"),
     LogicDataCreateBullet_1 = require("../LogicDataClass/LogicDataCreateBullet"),
     LogicDataDestroyBullet_1 = require("../LogicDataClass/LogicDataDestroyBullet"),
@@ -58,7 +60,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     LogicDataWhirlpool_1 = require("../LogicDataClass/LogicDataWhirlpool");
 let BulletActionLogicComponent = class BulletActionLogicComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.a7o = void 0, this.PBr = void 0, this.xBr = void 0, this.wBr = void 0, this.BBr = void 0, this.bBr = void 0, this.qBr = void 0, this.GBr = void 0, this.lhc = void 0, this.NBr = void 0, this.OBr = !1, this.kBr = !1
+        super(...arguments), this.a7o = void 0, this.PBr = void 0, this.xBr = void 0, this.wBr = void 0, this.BBr = void 0, this.bBr = void 0, this.qa0 = void 0, this.qBr = void 0, this.GBr = void 0, this.lhc = void 0, this.NBr = void 0, this.OBr = !1, this.kBr = !1
     }
     get ObstaclesDetect() {
         return this.OBr
@@ -69,7 +71,7 @@ let BulletActionLogicComponent = class BulletActionLogicComponent extends Entity
         if (t && 0 < t.length)
             for (const o of t) {
                 var e = this.FBr(o);
-                0 === o.ExecuteStage ? (this.xBr || (this.xBr = []), this.xBr.push(e)) : 2 === o.ExecuteStage ? (this.BBr || (this.BBr = []), this.BBr.push(e)) : 1 === o.ExecuteStage ? (this.wBr || (this.wBr = []), this.wBr.push(e)) : 3 === o.ExecuteStage ? (this.bBr || (this.bBr = []), this.bBr.push(e)) : 4 === o.ExecuteStage ? (this.qBr || (this.qBr = []), this.qBr.push(e)) : 5 === o.ExecuteStage ? (this.GBr || (this.GBr = []), this.GBr.push(e)) : 6 === o.ExecuteStage && (this.lhc || (this.lhc = []), this.lhc.push(e)), e.NeedTick && (this.NBr || (this.NBr = []), this.NBr.push(e))
+                0 === o.ExecuteStage ? (this.xBr || (this.xBr = []), this.xBr.push(e)) : 2 === o.ExecuteStage ? (this.BBr || (this.BBr = []), this.BBr.push(e)) : 1 === o.ExecuteStage ? (this.wBr || (this.wBr = []), this.wBr.push(e)) : 3 === o.ExecuteStage ? (this.bBr || (this.bBr = []), this.bBr.push(e)) : 4 === o.ExecuteStage ? (this.qBr || (this.qBr = []), this.qBr.push(e)) : 5 === o.ExecuteStage ? (this.GBr || (this.GBr = []), this.GBr.push(e)) : 6 === o.ExecuteStage ? (this.lhc || (this.lhc = []), this.lhc.push(e)) : 7 === o.ExecuteStage && (this.qa0 || (this.qa0 = []), this.qa0.push(e)), e.NeedTick && (this.NBr || (this.NBr = []), this.NBr.push(e))
             }
         return !0
     }
@@ -82,12 +84,14 @@ let BulletActionLogicComponent = class BulletActionLogicComponent extends Entity
             for (const o of this.wBr) o.OnInit();
         if (this.bBr)
             for (const i of this.bBr) i.OnInit();
+        if (this.qa0)
+            for (const l of this.qa0) l.OnInit();
         if (this.qBr)
-            for (const l of this.qBr) l.OnInit();
+            for (const a of this.qBr) a.OnInit();
         if (this.GBr)
-            for (const a of this.GBr) a.OnInit();
+            for (const r of this.GBr) r.OnInit();
         if (this.lhc)
-            for (const r of this.lhc) r.OnInit()
+            for (const s of this.lhc) s.OnInit()
     }
     OnTick(t) {
         if (this.a7o.IsInit) {
@@ -106,12 +110,14 @@ let BulletActionLogicComponent = class BulletActionLogicComponent extends Entity
             for (const o of this.BBr) o.OnBulletDestroy();
         if (this.bBr)
             for (const i of this.bBr) i.OnBulletDestroy();
+        if (this.qa0)
+            for (const l of this.qa0) l.OnBulletDestroy();
         if (this.qBr)
-            for (const l of this.qBr) l.OnBulletDestroy();
+            for (const a of this.qBr) a.OnBulletDestroy();
         if (this.GBr)
-            for (const a of this.GBr) a.OnBulletDestroy();
+            for (const r of this.GBr) r.OnBulletDestroy();
         if (this.lhc)
-            for (const r of this.lhc) r.OnBulletDestroy();
+            for (const s of this.lhc) s.OnBulletDestroy();
         return !(this.OBr = !1)
     }
     ActionDestroy() {
@@ -130,6 +136,10 @@ let BulletActionLogicComponent = class BulletActionLogicComponent extends Entity
         if (this.bBr)
             for (const e of this.bBr) e.BulletLogicAction(t)
     }
+    ActionCollision(t) {
+        if (this.qa0)
+            for (const e of this.qa0) e.BulletLogicAction(t)
+    }
     ActionSupport(t) {
         if ((!this.qBr || this.qBr?.length <= 0) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 20, "与子弹碰撞, 执行Support", ["This.Id", this.a7o.BulletRowName], ["this.OnSupportController.Len", this.qBr?.length]), this.qBr)
             for (const e of this.qBr) e.BulletLogicAction(t)
@@ -143,7 +153,7 @@ let BulletActionLogicComponent = class BulletActionLogicComponent extends Entity
             for (const e of this.lhc) e.BulletLogicAction(t)
     }
     FBr(t) {
-        return t instanceof LogicDataCreateBullet_1.default ? new BulletLogicCreateBulletController_1.BulletLogicCreateBulletController(t, this.Entity) : t instanceof LogicDataDestroyBullet_1.default ? new BulletLogicDestroyBulletController_1.BulletLogicDestroyBulletController(t, this.Entity) : t instanceof LogicDataForce_1.default ? new BulletLogicForceController_1.BulletLogicForceController(t, this.Entity) : t instanceof LogicDataSpeedReduce_1.default ? (this.OBr = !0, new BulletLogicSpeedReduceController_1.BulletLogicSpeedReduceController(t, this.Entity)) : t instanceof LogicDataAdditiveAccelerate_1.default ? new BulletLogicAdditiveAccelerateController_1.BulletLogicAdditiveAccelerateController(t, this.Entity) : t instanceof LogicDataFreeze_1.default ? new BulletLogicFreezeController_1.BulletLogicFreezeController(t, this.Entity) : t instanceof LogicDataRebound_1.default ? new BulletLogicReboundController_1.BulletLogicReboundController(t, this.Entity) : t instanceof LogicDataSupport_1.default ? new BulletLogicSupportController_1.BulletLogicSupportController(t, this.Entity) : t instanceof LogicDataSplineMovement_1.default ? new BulletLogicCurveMovementController_1.BulletLogicCurveMovementController(t, this.Entity) : t instanceof LogicDataShakeScreen_1.default ? new BulletLogicShakeCameraController_1.BulletLogicShakeCameraController(t, this.Entity) : t instanceof LogicDataShowMesh_1.default ? new BulletLogicShowMesh_1.BulletLogicShowMesh(t, this.Entity) : t instanceof LogicDataSuiGuang_1.default ? new BulletLogicSuiGuang_1.BulletLogicSuiGuang(t, this.Entity) : t instanceof LogicDataSpawnObstacles_1.default ? new BulletLogicSpawnObstacles_1.BulletLogicSpawnObstacles(t, this.Entity) : t instanceof LogicDataManipulatableCreateBullet_1.default ? new BulletLogicManipulatableCreateBullet_1.BulletLogicManipulatableCreateBullet(t, this.Entity) : t instanceof LogicDataManipulatableTagsChange_1.default ? new BulletLogicManipulatableTagsChange_1.BulletLogicManipulatableTagsChange(t, this.Entity) : t instanceof LogicDataWhirlpool_1.default ? new BulletLogicWhirlpool_1.BulletLogicWhirlpool(t, this.Entity) : t instanceof LogicDataDestroyOtherBullet_1.default ? new BulletLogicDestroyOtherBullet_1.BulletLogicDestroyOtherBullet(t, this.Entity) : t instanceof LogicDataShield_1.default ? new BulletLogicShieldController_1.BulletLogicShieldController(t, this.Entity) : t instanceof LogicDataSummonRandom_1.default ? new BulletLogicSummonRandom_1.BulletLogicSummonRandom(t, this.Entity) : t instanceof LogicDataCameraModify_1.default ? new BulletLogicCameraModify_1.BulletLogicCameraModify(t, this.Entity) : t instanceof LogicDataEffectSave_1.default ? new BulletLogicEffectSave_1.BulletLogicEffectSave(t, this.Entity) : void 0
+        return t instanceof LogicDataCreateBullet_1.default ? new BulletLogicCreateBulletController_1.BulletLogicCreateBulletController(t, this.Entity) : t instanceof LogicDataDestroyBullet_1.default ? new BulletLogicDestroyBulletController_1.BulletLogicDestroyBulletController(t, this.Entity) : t instanceof LogicDataForce_1.default ? new BulletLogicForceController_1.BulletLogicForceController(t, this.Entity) : t instanceof LogicDataSpeedReduce_1.default ? (this.OBr = !0, new BulletLogicSpeedReduceController_1.BulletLogicSpeedReduceController(t, this.Entity)) : t instanceof LogicDataAdditiveAccelerate_1.default ? new BulletLogicAdditiveAccelerateController_1.BulletLogicAdditiveAccelerateController(t, this.Entity) : t instanceof LogicDataFreeze_1.default ? new BulletLogicFreezeController_1.BulletLogicFreezeController(t, this.Entity) : t instanceof LogicDataRebound_1.default ? new BulletLogicReboundController_1.BulletLogicReboundController(t, this.Entity) : t instanceof LogicDataBulletCollision_1.default ? new BulletLogicBulletCollisionController_1.BulletLogicBulletCollisionController(t, this.Entity) : t instanceof LogicDataSupport_1.default ? new BulletLogicSupportController_1.BulletLogicSupportController(t, this.Entity) : t instanceof LogicDataSplineMovement_1.default ? new BulletLogicCurveMovementController_1.BulletLogicCurveMovementController(t, this.Entity) : t instanceof LogicDataShakeScreen_1.default ? new BulletLogicShakeCameraController_1.BulletLogicShakeCameraController(t, this.Entity) : t instanceof LogicDataShowMesh_1.default ? new BulletLogicShowMesh_1.BulletLogicShowMesh(t, this.Entity) : t instanceof LogicDataSuiGuang_1.default ? new BulletLogicSuiGuang_1.BulletLogicSuiGuang(t, this.Entity) : t instanceof LogicDataSpawnObstacles_1.default ? new BulletLogicSpawnObstacles_1.BulletLogicSpawnObstacles(t, this.Entity) : t instanceof LogicDataManipulatableCreateBullet_1.default ? new BulletLogicManipulatableCreateBullet_1.BulletLogicManipulatableCreateBullet(t, this.Entity) : t instanceof LogicDataManipulatableTagsChange_1.default ? new BulletLogicManipulatableTagsChange_1.BulletLogicManipulatableTagsChange(t, this.Entity) : t instanceof LogicDataWhirlpool_1.default ? new BulletLogicWhirlpool_1.BulletLogicWhirlpool(t, this.Entity) : t instanceof LogicDataDestroyOtherBullet_1.default ? new BulletLogicDestroyOtherBullet_1.BulletLogicDestroyOtherBullet(t, this.Entity) : t instanceof LogicDataShield_1.default ? new BulletLogicShieldController_1.BulletLogicShieldController(t, this.Entity) : t instanceof LogicDataSummonRandom_1.default ? new BulletLogicSummonRandom_1.BulletLogicSummonRandom(t, this.Entity) : t instanceof LogicDataCameraModify_1.default ? new BulletLogicCameraModify_1.BulletLogicCameraModify(t, this.Entity) : t instanceof LogicDataEffectSave_1.default ? new BulletLogicEffectSave_1.BulletLogicEffectSave(t, this.Entity) : void 0
     }
 };
 BulletActionLogicComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(13)], BulletActionLogicComponent), exports.BulletActionLogicComponent = BulletActionLogicComponent;

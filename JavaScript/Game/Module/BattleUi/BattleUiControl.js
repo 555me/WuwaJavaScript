@@ -49,10 +49,10 @@ class BattleUiControl extends UiControllerBase_1.UiControllerBase {
         InputDistributeController_1.InputDistributeController.UnBindActions(e, this.bMe), InputDistributeController_1.InputDistributeController.UnBindActions(ModelManager_1.ModelManager.BattleUiModel.FormationPanelData.GetActionNames(), this.gTn), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveCallback(0, this.wQe), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveCallback(18, this.BQe)
     }
     static OnRegisterNetEvent() {
-        Net_1.Net.Register(24045, this.Omc), Net_1.Net.Register(19418, this.qmc)
+        Net_1.Net.Register(24045, this.Omc), Net_1.Net.Register(19418, this.qmc), Net_1.Net.Register(22930, this.k40)
     }
     static OnUnRegisterNetEvent() {
-        Net_1.Net.UnRegister(24045), Net_1.Net.UnRegister(19418)
+        Net_1.Net.UnRegister(24045), Net_1.Net.UnRegister(19418), Net_1.Net.UnRegister(22930)
     }
     static RefreshWorldFormationInputType() {
         var e = ModelManager_1.ModelManager.BattleUiModel.FormationPanelData;
@@ -122,7 +122,7 @@ class BattleUiControl extends UiControllerBase_1.UiControllerBase {
     static FocusToTargetLocation(e) {
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(3).ActorLocationProxy,
             n = ModelManager_1.ModelManager.BattleUiModel;
-        CameraController_1.CameraController.FightCamera.LogicComponent.PlayCameraRotatorWithCurve(t, e, n.CursorCameraRotatorOffset, n.CursorCameraRotationTime)
+        CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.PlayCameraRotatorWithCurve(t, e, n.CursorCameraRotatorOffset, n.CursorCameraRotationTime)
     }
     static ResetFocus() {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
@@ -215,6 +215,8 @@ exports.BattleUiControl = BattleUiControl, (_a = BattleUiControl).kQe = Stats_1.
     ModelManager_1.ModelManager.BattleUiModel.AddGuest(e.hdc)
 }, BattleUiControl.qmc = e => {
     ModelManager_1.ModelManager.BattleUiModel.RemoveGuest(e.hdc)
+}, BattleUiControl.k40 = e => {
+    ModelManager_1.ModelManager.BattleUiModel.TowerMergeHeadStateData?.UpdateTowerMonsterHpInfo(e)
 }, BattleUiControl.M6l = e => {
     e.IsRolePassenger(!0) && ("Motorcycle" === e.VehicleType && ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.EnterVehicle(e), ModelManager_1.ModelManager.BattleUiModel.JoystickData.EnterVehicle(e))
 }, BattleUiControl.E6l = e => {

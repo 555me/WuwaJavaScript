@@ -58,7 +58,7 @@ let SubActorPerformanceComponent = SubActorPerformanceComponent_1 = class SubAct
         return this.Lo = t, !0
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(217), this.EIe = this.Entity.GetComponent(0), EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.Rnn), !0
+        return this.Hte = this.Entity.GetComponent(218), this.EIe = this.Entity.GetComponent(0), EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted, this.Rnn), !0
     }
     OnTick(t) {
         this.D0l()
@@ -150,7 +150,7 @@ let SubActorPerformanceComponent = SubActorPerformanceComponent_1 = class SubAct
         if (e) {
             e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
             if (e) {
-                var i = e.Entity?.GetComponent(217);
+                var i = e.Entity?.GetComponent(218);
                 if (i) {
                     if (i.GetIsSceneInteractionLoadCompleted()) {
                         var r = [],
@@ -177,7 +177,7 @@ let SubActorPerformanceComponent = SubActorPerformanceComponent_1 = class SubAct
     L4C(t) {
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
         if (e) {
-            e = e.Entity?.GetComponent(217);
+            e = e.Entity?.GetComponent(218);
             if (e) {
                 var i = [],
                     r = e.GetAllActorsInSceneInteractionLevel();
@@ -191,5 +191,5 @@ let SubActorPerformanceComponent = SubActorPerformanceComponent_1 = class SubAct
         }
     }
 };
-SubActorPerformanceComponent = SubActorPerformanceComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(299)], SubActorPerformanceComponent), exports.SubActorPerformanceComponent = SubActorPerformanceComponent;
+SubActorPerformanceComponent = SubActorPerformanceComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(301)], SubActorPerformanceComponent), exports.SubActorPerformanceComponent = SubActorPerformanceComponent;
 //# sourceMappingURL=SubActorPerformanceComponent.js.map

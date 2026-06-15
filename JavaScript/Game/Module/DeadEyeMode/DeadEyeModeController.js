@@ -40,16 +40,16 @@ class DeadEyeModeController extends ControllerBase_1.ControllerBase {
         return this.sCe(), e
     }
     static Clear() {
-        return this.aCe(), DeadEyeModeController.t5p(), super.Clear()
+        return this.aCe(), DeadEyeModeController.m$p(), super.Clear()
     }
     static OnLeaveLevel() {
         return TimerSystem_1.GameplayTimerSystem.Has(DeadEyeModeController.vwm) && TimerSystem_1.GameplayTimerSystem.Remove(DeadEyeModeController.vwm), !0
     }
-    static t5p() {
-        0 !== DeadEyeModeController.i5p && (AudioFilterController_1.AudioFilterController.RemoveUiFilterState(DeadEyeModeController.i5p, DEAD_EYE_MODE_STRING), DeadEyeModeController.i5p = 0)
+    static m$p() {
+        0 !== DeadEyeModeController.g$p && (AudioFilterController_1.AudioFilterController.RemoveUiFilterState(DeadEyeModeController.g$p, DEAD_EYE_MODE_STRING), DeadEyeModeController.g$p = 0)
     }
-    static r5p() {
-        DeadEyeModeController.t5p(), DeadEyeModeController.i5p = AudioFilterController_1.AudioFilterController.PushUiFilterState(AUDIO_FILTER_STATE_NAME, DEAD_EYE_MODE_STRING)
+    static f$p() {
+        DeadEyeModeController.m$p(), DeadEyeModeController.g$p = AudioFilterController_1.AudioFilterController.PushUiFilterState(AUDIO_FILTER_STATE_NAME, DEAD_EYE_MODE_STRING)
     }
     static sCe() {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDeadEyeModeStageChange, DeadEyeModeController.Mcm)
@@ -68,7 +68,7 @@ class DeadEyeModeController extends ControllerBase_1.ControllerBase {
                 a = (0 === ModelManager_1.ModelManager.AchievementModel.GetAchievementData(a)?.GetFinishState() && ControllerHolder_1.ControllerHolder.AchievementController.RequestAchievementFinish(a), o.DefaultLookAt?.TransitionTime ?? .4),
                 l = o.TimeScaleTransitionTime ?? .4;
             let e = o.EnergyConfig?.MaxEnergy ?? 0;
-            ModelManager_1.ModelManager.MotorcycleDevelopModel.IsLinkTimeNodeActivated() && (i = MotorEffectById_1.configMotorEffectById.GetConfig(100010)) && (e += Number(i.Param1)), t.StartDeadEyeMode(0, o.EnergyConfig, e, l, r, o.TimeScale ?? .02, o.DefaultLookAt?.SubLensTag, o.EffectConfig, o.FinishSendSelfEvent), DeadEyeModeController.r5p();
+            ModelManager_1.ModelManager.MotorcycleDevelopModel.IsLinkTimeNodeActivated() && (i = MotorEffectById_1.configMotorEffectById.GetConfig(100010)) && (e += Number(i.Param1)), t.StartDeadEyeMode(0, o.EnergyConfig, e, l, r, o.TimeScale ?? .02, o.DefaultLookAt?.SubLensTag, o.EffectConfig, o.FinishSendSelfEvent), DeadEyeModeController.f$p();
             var i = ModelManager_1.ModelManager.CreatureModel.GetAllEntities();
             if (i)
                 for (const n of i) this.Tcm(n, o.FocusRadius, o.FocusOnTags);
@@ -189,13 +189,13 @@ class DeadEyeModeController extends ControllerBase_1.ControllerBase {
     }
     static async cnf(e) {
         var o, r = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity;
-        return r ? (r = r.GetComponent(245)) && r.VehicleEntity ? (o = r.VehicleEntity.GetComponent(46)) ? (await o.BeginSkillAsync(e), r.VehicleEntity.Id) : (Log_1.Log.CheckError() && Log_1.Log.Error("DeadEye", 18, "PlayMotorSkill.找不到vehicleSkillComponent"), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("DeadEye", 18, "PlayMotorSkill.找不到载具实体"), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("DeadEye", 18, "PlayMotorSkill.找不到玩家实体"), 0)
+        return r ? (r = r.GetComponent(246)) && r.VehicleEntity ? (o = r.VehicleEntity.GetComponent(46)) ? (await o.BeginSkillAsync(e), r.VehicleEntity.Id) : (Log_1.Log.CheckError() && Log_1.Log.Error("DeadEye", 18, "PlayMotorSkill.找不到vehicleSkillComponent"), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("DeadEye", 18, "PlayMotorSkill.找不到载具实体"), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("DeadEye", 18, "PlayMotorSkill.找不到玩家实体"), 0)
     }
     static gnf(e, o, r) {
-        r && DeadEyeModeController.Ecm(r, !0), e && ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.PlayCameraRotatorWithCurveSustaining(e, o - .1, .1, !1)
+        r && DeadEyeModeController.Ecm(r, !0), e && ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.PlayCameraRotatorWithCurveSustaining(e, o - .1, .1, !1)
     }
     static Ecm(e, o) {
-        var r = (Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(220);
+        var r = (Global_1.Global.BaseCharacter?.GetEntityNoBlueprint())?.GetComponent(221);
         r && (o ? r.AddTag(e) : r.RemoveTag(e))
     }
     static dA1(e, o) {
@@ -218,13 +218,13 @@ class DeadEyeModeController extends ControllerBase_1.ControllerBase {
     }
     static YCC(e) {
         var o = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity;
-        o && (o = o.Entity?.GetComponent(245)) && o.VehicleEntity && (o = o.VehicleEntity.GetComponent(278)) && (e ? o.Enable(DeadEyeModeController.zCC, DEAD_EYE_MODE_STRING) : DeadEyeModeController.zCC = o.Disable(DEAD_EYE_MODE_STRING))
+        o && (o = o.Entity?.GetComponent(246)) && o.VehicleEntity && (o = o.VehicleEntity.GetComponent(279)) && (e ? o.Enable(DeadEyeModeController.zCC, DEAD_EYE_MODE_STRING) : DeadEyeModeController.zCC = o.Disable(DEAD_EYE_MODE_STRING))
     }
     static Tcm(e, o, r) {
         if (e?.Valid) {
             var t = e.Entity;
             if (t?.IsInit) {
-                var a = t.GetComponent(211);
+                var a = t.GetComponent(212);
                 if (a && !a.HasTag(-662723379)) {
                     t = t.GetComponent(1)?.ActorLocationProxy;
                     if (t) {
@@ -252,7 +252,7 @@ class DeadEyeModeController extends ControllerBase_1.ControllerBase {
     static async ePm(e) {
         var o, r = ModelManager_1.ModelManager.DeadEyeModeModel,
             t = this.XFf();
-        t?.Valid && t.Entity?.Valid && (o = t.Entity.CheckGetComponent(238)) && o.FollowShooterConfig && (await FollowShooterDrone_1.FollowShooterDrone.AsyncStartShootAtTargets(t.Entity.Id, o.FollowShooterConfig, e, r.DeadEyeFollowShooterConfig, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation), r.DeadEyeFollowShooterConfig = void 0)
+        t?.Valid && t.Entity?.Valid && (o = t.Entity.CheckGetComponent(239)) && o.FollowShooterConfig && (await FollowShooterDrone_1.FollowShooterDrone.AsyncStartShootAtTargets(t.Entity.Id, o.FollowShooterConfig, e, r.DeadEyeFollowShooterConfig, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation), r.DeadEyeFollowShooterConfig = void 0)
     }
     static fPm(e) {
         e = Protocol_1.Aki.Protocol.eLm.create({
@@ -268,7 +268,7 @@ class DeadEyeModeController extends ControllerBase_1.ControllerBase {
         return EffectSystem_1.EffectSystem.RegisterCustomCheckOwnerFunc(e, () => ModelManager_1.ModelManager.DeadEyeModeModel.IsInDeadEyeMode), e
     }
 }
-exports.DeadEyeModeController = DeadEyeModeController, (_a = DeadEyeModeController).vwm = void 0, DeadEyeModeController.zCC = 0, DeadEyeModeController.mnf = void 0, DeadEyeModeController.Lod = 0, DeadEyeModeController.i5p = 0, DeadEyeModeController.fnf = () => {
+exports.DeadEyeModeController = DeadEyeModeController, (_a = DeadEyeModeController).vwm = void 0, DeadEyeModeController.zCC = 0, DeadEyeModeController.mnf = void 0, DeadEyeModeController.Lod = 0, DeadEyeModeController.g$p = 0, DeadEyeModeController.fnf = () => {
     _a.mnf?.SetResult()
 }, DeadEyeModeController.Mcm = () => {
     const e = ModelManager_1.ModelManager.DeadEyeModeModel;
@@ -281,7 +281,7 @@ exports.DeadEyeModeController = DeadEyeModeController, (_a = DeadEyeModeControll
             UiLayer_1.UiLayer.SetLayerActive(UiLayerType_1.ELayerType.Normal, !0), InputManager_1.InputManager.RemoveLockShortcutKeyReason(o), ModelManager_1.ModelManager.InputDistributeModel.RefreshInputDistributeTag(), 0 === e.Type && DeadEyeModeController.rTf(1);
             break;
         case 3:
-            ModelManager_1.ModelManager.InputDistributeModel.RefreshInputDistributeTag(), EffectSystem_1.EffectSystem.IsValid(_a.Lod) && (EffectSystem_1.EffectSystem.StopEffectById(_a.Lod, "[DeadEyeModeController.停止特效]", !1), _a.Lod = 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("DeadEye", 18, "DeadEyeModeController.关闭ScreenEffect"), DeadEyeModeController.t5p(), DeadEyeModeController.rTf(0), EffectSystem_1.EffectSystem.SetAdditionTimeScaleEnable(17, !1), DeadEyeModeController.YCC(!0), ControllerHolder_1.ControllerHolder.CharacterController.ExitSelfCenteredMode(2), ModelManager_1.ModelManager.CharacterModel.ClearExtraEntitiesToEnterSelfCenteredState(), e.HideFollowShooterWhenFinish && DeadEyeModeController.cnf(100010102);
+            ModelManager_1.ModelManager.InputDistributeModel.RefreshInputDistributeTag(), EffectSystem_1.EffectSystem.IsValid(_a.Lod) && (EffectSystem_1.EffectSystem.StopEffectById(_a.Lod, "[DeadEyeModeController.停止特效]", !1), _a.Lod = 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("DeadEye", 18, "DeadEyeModeController.关闭ScreenEffect"), DeadEyeModeController.m$p(), DeadEyeModeController.rTf(0), EffectSystem_1.EffectSystem.SetAdditionTimeScaleEnable(17, !1), DeadEyeModeController.YCC(!0), ControllerHolder_1.ControllerHolder.CharacterController.ExitSelfCenteredMode(2), ModelManager_1.ModelManager.CharacterModel.ClearExtraEntitiesToEnterSelfCenteredState(), e.HideFollowShooterWhenFinish && DeadEyeModeController.cnf(100010102);
             break;
         case 4:
             _a.ZLm().then(() => {

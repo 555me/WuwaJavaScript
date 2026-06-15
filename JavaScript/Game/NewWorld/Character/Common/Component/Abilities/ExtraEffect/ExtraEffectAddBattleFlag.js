@@ -41,7 +41,7 @@ class AddBattleFlag extends ExtraEffectBase_1.BuffEffect {
         return this.OwnerBuffComponent?.HasBuffAuthority() ?? !1
     }
     static Fod(e, t, s, a) {
-        var r = e.GetComponent(187),
+        var r = e.GetComponent(188),
             e = r?.BuffEffectManager;
         if (e)
             for (const i of e.FilterById(76))

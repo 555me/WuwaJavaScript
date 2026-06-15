@@ -18,7 +18,7 @@ class PawnTurnActionController {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pawn", 50, "转身结束", ["PbDataId", this.Hte?.CreatureData.GetPbDataId()]), this.RemoveEvents(), this.OnTurnEndHandle && this.OnTurnEndHandle()
         }, this.Yrr = () => {
             var t;
-            this.Gce?.Valid ? (t = Global_1.Global.BaseCharacter.CharacterActorComponent, this.Gce.Entity.GetComponent(202)?.SightTarget(t, 3), this.WaitTurnEnd && (this.Jrr(!1), this.OnTurnToInteractTargetEndHandle) && this.OnTurnToInteractTargetEndHandle()) : this.OnTurnToInteractTargetEndHandle && this.OnTurnToInteractTargetEndHandle()
+            this.Gce?.Valid ? (t = Global_1.Global.BaseCharacter.CharacterActorComponent, this.Gce.Entity.GetComponent(203)?.SightTarget(t, 3), this.WaitTurnEnd && (this.Jrr(!1), this.OnTurnToInteractTargetEndHandle) && this.OnTurnToInteractTargetEndHandle()) : this.OnTurnToInteractTargetEndHandle && this.OnTurnToInteractTargetEndHandle()
         }, this.zrr = () => {
             this.OnTurnToDefaultForwardEndHandle && this.OnTurnToDefaultForwardEndHandle()
         }, this.Jh = t, this.Gce = t.GetComponent(50), this.Hte = t.GetComponent(1), this.Gce?.Valid && this.vir.DeepCopy(this.Hte.ActorForwardProxy)
@@ -35,7 +35,7 @@ class PawnTurnActionController {
                 if (1 === this.Gce.CharacterMovement.MovementMode || 6 === this.Gce.CharacterMovement.MovementMode && this.Gce.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_RIDE) {
                     var t = Global_1.Global.BaseCharacter.CharacterActorComponent,
                         i = this.Gce.Entity;
-                    const o = i.GetComponent(202);
+                    const o = i.GetComponent(203);
                     i = i.GetComponent(3);
                     if (i) {
                         var e = Vector_1.Vector.Create(t.ActorLocationProxy),
@@ -64,7 +64,7 @@ class PawnTurnActionController {
     TurnToDefaultForward() {
         if (this.Gce?.Valid) {
             var t = this.Gce.Entity;
-            const i = t.GetComponent(202);
+            const i = t.GetComponent(203);
             if (i?.SightTarget(void 0, 3), this.NeedTurn && this.Krr)
                 if (1 === this.Gce.CharacterMovement.MovementMode || 6 === this.Gce.CharacterMovement.MovementMode && this.Gce.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_RIDE) {
                     if (t.GetComponent(3)) {

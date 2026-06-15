@@ -103,16 +103,13 @@ class CloudGameManager {
         if (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "WaitForUser"), !this.NLc) return void 0 === this.HLc && (this.HLc = new CustomPromise_1.CustomPromise, this.jLc()), Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "WaitForUser Waiting……"), this.HLc.Promise;
         Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "WaitForUser skip cause reboot")
     }
-    static RequestRefreshLogin() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 81, "RequestRefreshLogin"), CloudGameManager.Gu0 = !0, void 0 === CloudGameManager.HLc && (CloudGameManager.HLc = new CustomPromise_1.CustomPromise), CloudGameManager.SendData("RequestLoginPreLaunch")
-    }
     static GetCloudGameSafeZone() {
         if (!CloudGameManager.IsCloudGame) return CloudGameDefine_1.defaultDeviceMargin;
         let e = CloudGameDefine_1.defaultDeviceMargin;
         return void 0 === (e = CloudGameDefine_1.deviceMarginMap.has(CloudGameManager.Xu_) ? CloudGameDefine_1.deviceMarginMap.get(CloudGameManager.Xu_) : e) || e.length < 4 ? CloudGameDefine_1.defaultDeviceMargin : (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "设置UiSafeZone", ["left", e[0]], ["top", e[2]], ["right", e[1]], ["bottom", e[3]]), e)
     }
 }
-exports.CloudGameManager = CloudGameManager, (_a = CloudGameManager).KuroCloudGameWrapper = void 0, CloudGameManager.GBn = new Map, CloudGameManager.FLc = void 0, CloudGameManager.ju_ = void 0, CloudGameManager.Xu_ = StringUtils_1.EMPTY_STRING, CloudGameManager.Hu_ = CloudGameDefine_1.CLOUD_GAME_DEFAULT_DPI, CloudGameManager.NLc = !1, CloudGameManager.nF1 = !1, CloudGameManager.HLc = void 0, CloudGameManager.Gu0 = !1, CloudGameManager.$Lc = ue_1.KismetSystemLibrary.ConvertToAbsolutePath(ue_1.KuroLauncherLibrary.GameSavedDir() + "waiting_for_db.txt"), CloudGameManager.Eh1 = ue_1.KismetSystemLibrary.ConvertToAbsolutePath(ue_1.KuroLauncherLibrary.GameSavedDir() + "SaveDownloadDone.json"), CloudGameManager.Wu_ = CloudGameDefine_1.CLOUD_GAME_DEFAULT_SCREEN_WIDTH, CloudGameManager.Qu_ = CloudGameDefine_1.CLOUD_GAME_DEFAULT_SCREEN_HEIGHT, CloudGameManager.OD_ = CloudGameDefine_1.CLOUD_GAME_DEFAULT_SCREEN_WIDTH, CloudGameManager.GD_ = CloudGameDefine_1.CLOUD_GAME_DEFAULT_SCREEN_HEIGHT, CloudGameManager.sRr = void 0, CloudGameManager.bBn = e => {
+exports.CloudGameManager = CloudGameManager, (_a = CloudGameManager).KuroCloudGameWrapper = void 0, CloudGameManager.GBn = new Map, CloudGameManager.FLc = void 0, CloudGameManager.ju_ = void 0, CloudGameManager.Xu_ = StringUtils_1.EMPTY_STRING, CloudGameManager.Hu_ = CloudGameDefine_1.CLOUD_GAME_DEFAULT_DPI, CloudGameManager.NLc = !1, CloudGameManager.nF1 = !1, CloudGameManager.HLc = void 0, CloudGameManager.$Lc = ue_1.KismetSystemLibrary.ConvertToAbsolutePath(ue_1.KuroLauncherLibrary.GameSavedDir() + "waiting_for_db.txt"), CloudGameManager.Eh1 = ue_1.KismetSystemLibrary.ConvertToAbsolutePath(ue_1.KuroLauncherLibrary.GameSavedDir() + "SaveDownloadDone.json"), CloudGameManager.Wu_ = CloudGameDefine_1.CLOUD_GAME_DEFAULT_SCREEN_WIDTH, CloudGameManager.Qu_ = CloudGameDefine_1.CLOUD_GAME_DEFAULT_SCREEN_HEIGHT, CloudGameManager.OD_ = CloudGameDefine_1.CLOUD_GAME_DEFAULT_SCREEN_WIDTH, CloudGameManager.GD_ = CloudGameDefine_1.CLOUD_GAME_DEFAULT_SCREEN_HEIGHT, CloudGameManager.sRr = void 0, CloudGameManager.bBn = e => {
     Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "OnReceiveData:", ["key", e]);
     var a = CloudGameManager.GBn.get(e);
     a ? a(e) : Log_1.Log.CheckError() && Log_1.Log.Error("CloudGame", 16, "OnReceiveData: 函数未绑定", ["key", e])
@@ -161,16 +158,13 @@ exports.CloudGameManager = CloudGameManager, (_a = CloudGameManager).KuroCloudGa
         else {
             CloudGameManager.CloudUserInfo = e, _a.VLc(e.Platform), CloudGameManager.Xu_ = e.Device, CloudGameManager.Hu_ = e.Dpi, CloudGameManager.Wu_ = e.DeviceResolution.Width, CloudGameManager.Qu_ = e.DeviceResolution.Height, CloudGameManager.OD_ = e.ScreenResolution.Width, CloudGameManager.GD_ = e.ScreenResolution.Height;
             e = ue_1.GameUserSettings.GetGameUserSettings();
-            if (e.SetScreenResolution(new ue_1.IntPoint(CloudGameManager.ScreenWidth, CloudGameManager.ScreenHeight)), e.ApplySettings(!0), CloudGameManager.Gu0) CloudGameManager.Gu0 = !1, CloudGameManager.HLc?.SetResult(), CloudGameManager.HLc = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 81, "OnUserLoginPreLaunch RefreshLogin Done");
-            else {
-                ue_1.BlueprintPathsLibrary.FileExists(CloudGameManager.$Lc) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "OnUserLoginPreLaunch delete file", ["WaitingForDbFlagFilePath", CloudGameManager.$Lc]), ue_1.KuroLauncherLibrary.DeleteFile(CloudGameManager.$Lc)), ResetTimeController_1.ResetTimeController.ResetTime(), LoadModeManager_1.LoadModeManager.SetLoadModeByReason("Loading", "GameProcedureOnStart");
-                let a = 0;
-                CloudGameManager.sRr = TimerSystem_1.GameplayTimerSystem.Forever(() => {
-                    a++, Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "OnUserLoginPreLaunch Wait DB replaced", ["tryTimes", a]);
-                    var e = ue_1.BlueprintPathsLibrary.FileExists(CloudGameManager.Eh1);
-                    (e || 10 <= a) && (CloudGameManager.sRr && (TimerSystem_1.GameplayTimerSystem.Remove(CloudGameManager.sRr), CloudGameManager.sRr = void 0), CloudGameManager.HLc?.SetResult(), CloudGameManager.HLc = void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("CloudGame", 16, "OnUserLoginPreLaunch Done", ["replaced", e], ["tryTimes", a])
-                }, 500)
-            }
+            e.SetScreenResolution(new ue_1.IntPoint(CloudGameManager.ScreenWidth, CloudGameManager.ScreenHeight)), e.ApplySettings(!0), ue_1.BlueprintPathsLibrary.FileExists(CloudGameManager.$Lc) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "OnUserLoginPreLaunch delete file", ["WaitingForDbFlagFilePath", CloudGameManager.$Lc]), ue_1.KuroLauncherLibrary.DeleteFile(CloudGameManager.$Lc)), ResetTimeController_1.ResetTimeController.ResetTime(), LoadModeManager_1.LoadModeManager.SetLoadModeByReason("Loading", "GameProcedureOnStart");
+            let a = 0;
+            CloudGameManager.sRr = TimerSystem_1.GameplayTimerSystem.Forever(() => {
+                a++, Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "OnUserLoginPreLaunch Wait DB replaced", ["tryTimes", a]);
+                var e = ue_1.BlueprintPathsLibrary.FileExists(CloudGameManager.Eh1);
+                (e || 10 <= a) && (CloudGameManager.sRr && (TimerSystem_1.GameplayTimerSystem.Remove(CloudGameManager.sRr), CloudGameManager.sRr = void 0), CloudGameManager.HLc?.SetResult(), CloudGameManager.HLc = void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("CloudGame", 16, "OnUserLoginPreLaunch Done", ["replaced", e], ["tryTimes", a])
+            }, 500)
         }
     }
 };

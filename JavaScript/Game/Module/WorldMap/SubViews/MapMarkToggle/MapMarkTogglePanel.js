@@ -32,8 +32,12 @@ class MapMarkTogglePanel extends WorldMapSecondaryUi_1.WorldMapSecondaryUi {
             [4, UE.UIItem]
         ]
     }
-    async OnBeforeStartAsync() {
-        this.zJa = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.zJa.SetCloseCallBack(this.Close), this.bNl = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), () => new MapMarkToggleItem_1.MapMarkToggleItem), this.m_d = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), () => new MapMarkProgressItem_1.MapMarkProgressItem), await Promise.all([this.bNl.RefreshByDataAsync(this.NNl()), this.m_d.RefreshByDataAsync(this.g_d())])
+    OnStart() {
+        this.zJa = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)), this.zJa.SetCloseCallBack(this.Close), this.bNl = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), () => new MapMarkToggleItem_1.MapMarkToggleItem), this.m_d = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(3), () => new MapMarkProgressItem_1.MapMarkProgressItem)
+    }
+    async OnBeforeShowWorldMapSecondaryUiAsync(e, a) {
+        e = e ?? this.NNl(), a = a ?? this.g_d();
+        await Promise.all([this.bNl?.RefreshByDataAsync(e), this.m_d?.RefreshByDataAsync(a)])
     }
     OnShowWorldMapSecondaryUi() {}
     OnCloseWorldMapSecondaryUi() {}

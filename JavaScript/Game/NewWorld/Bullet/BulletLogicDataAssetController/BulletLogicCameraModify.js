@@ -18,10 +18,10 @@ class BulletLogicCameraModify extends BulletLogicController_1.BulletLogicControl
         if (t?.Valid) {
             var i = t.Entity.GetComponent(3)?.Actor;
             if (i && CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(t)) {
-                var r = ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent;
+                var r = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent;
                 if (r?.Valid && CameraUtility_1.CameraUtility.CheckApplyCameraModifyCondition(t, this.Lo.ModifierSettings, this.Lo.ClientType, this.Lo.Conditions)) {
                     let t = void 0;
-                    0 !== this.Lo.ClientType && 1 !== this.Lo.ClientType && 6 !== this.Lo.ClientType && (t = i, this.Lo.ModifierSettings.IsLockInput = !0, this.Lo.ModifierSettings.OverrideCameraInput = !0), r.ApplyCameraModify(this.Lo.Tag, this.Lo.Duration, this.Lo.BlendIn, this.Lo.BlendOut, this.Lo.ModifierSettings, void 0, this.Lo.BlendOutInterrupt, void 0, void 0, t, this.Lo.CameraAttachSocket, i)
+                    0 !== this.Lo.ClientType && 1 !== this.Lo.ClientType && 6 !== this.Lo.ClientType && 13 !== this.Lo.ClientType && (t = i, this.Lo.ModifierSettings.IsLockInput = !0, this.Lo.ModifierSettings.OverrideCameraInput = !0), r.ApplyCameraModify(this.Lo.Tag, this.Lo.Duration, this.Lo.BlendIn, this.Lo.BlendOut, this.Lo.ModifierSettings, void 0, this.Lo.BlendOutInterrupt, void 0, void 0, t, this.Lo.CameraAttachSocket, i)
                 }
             }
         }

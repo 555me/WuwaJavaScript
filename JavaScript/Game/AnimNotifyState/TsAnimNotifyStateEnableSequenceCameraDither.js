@@ -7,11 +7,11 @@ const UE = require("ue"),
 class TsAnimNotifyStateEnableSequenceCameraDither extends UE.KuroAnimNotifyState {
     Constructor() {}
     K2_NotifyBegin(e, r, t) {
-        var o = ControllerHolder_1.ControllerHolder.CameraController.SequenceCamera?.PlayerComponent;
+        var o = ControllerHolder_1.ControllerHolder.CameraController.MainModel.SequenceCamera?.PlayerComponent;
         return !!o && (o.SetDitherEffectEnable(0), !0)
     }
     K2_NotifyEnd(e, r) {
-        var t = ControllerHolder_1.ControllerHolder.CameraController.SequenceCamera?.PlayerComponent;
+        var t = ControllerHolder_1.ControllerHolder.CameraController.MainModel.SequenceCamera?.PlayerComponent;
         return !!t && (t.SetDitherEffectDisable(0), !0)
     }
     GetNotifyName() {

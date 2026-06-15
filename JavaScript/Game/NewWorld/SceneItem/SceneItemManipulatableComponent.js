@@ -81,9 +81,9 @@ const ON_GROUND_OFFSET = .2,
     CHANGE_MODE_NAX_COUNT = 3;
 let SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = class SceneItemManipulatableComponent extends EntityComponent_1.EntityComponent {
     constructor() {
-        super(...arguments), this.Config = void 0, this.ManipulateBaseConfig = void 0, this.LoadingBaseConfigFinish = !1, this.ConfigHoldOffset = void 0, this.ConfigHoldRotator = void 0, this.ConfigMatchType = void 0, this.TargetActorComponent = void 0, this.TargetOutletComponent = void 0, this.ActorComp = void 0, this.ActivatedOutlet = void 0, this.jCn = void 0, this.Wnr = void 0, this.qHr = void 0, this.inn = void 0, this.Yfn = void 0, this.Jfn = void 0, this.zfn = void 0, this.Zfn = void 0, this.e0g = void 0, this.t0g = void 0, this.CastTargetLocation = void 0, this.MatchSequence = void 0, this.PlayingMatchSequence = !1, this.PropComp = void 0, this.CastCurve = void 0, this.IsCanBeHeld = !0, this.sxr = void 0, this.JUn = void 0, this.epn = 0, this.NeedRemoveControllerId = !1, this.IsRequestingRemoveControllerId = !1, this.tpn = !1, this.FinishCheckInitAttach = !1, this.EnableDynamicAttach = !1, this.mBe = void 0, this.opn = !1, this.rpn = void 0, this.npn = !1, this.spn = !0, this.apn = !0, this.hpn = !0, this.lpn = !0, this.u1t = void 0, this.Hfn = void 0, this._pn = void 0, this.upn = void 0, this.UsingAssistantHoldOffset = !1, this.ConfigAssistantHoldOffset = void 0, this.MovementTargetLocation = void 0, this.MovementTargetRotation = void 0, this.ZOe = void 0, this.Sbo = void 0, this.VDl = void 0, this.HDl = void 0, this.HoldState = void 0, this.PrecastState = void 0, this.AdsorbedState = void 0, this.CastToTargetState = void 0, this.CastToOutletState = void 0, this.CastFreeState = void 0, this.jDl = void 0, this.WDl = void 0, this.QDl = void 0, this.j1l = !1, this.cpn = "", this.mpn = 0, this.dpn = !1, this.Cpn = !1, this.gpn = !1, this.fpn = 0, this.ppn = 0, this.vpn = MAX_CREATE_BULLET_NUM, this.Mpn = 0, this.Epn = 0, this.IsHoldingUsePhysics = !1, this.ForceMoving = !1, this.LastHoldingLocation = Vector_1.Vector.Create(), this.BCe = void 0, this.a_n = void 0, this.YO = void 0, this.Spn = void 0, this.Vga = -1, this.$ga = 0, this.zl_ = !1, this.t6 = 0, this.Jl_ = new Queue_1.Queue(3), this.Oc1 = void 0, this.ypn = !1, this.Ipn = (t, e, i) => {
+        super(...arguments), this.Config = void 0, this.ManipulateBaseConfig = void 0, this.LoadingBaseConfigFinish = !1, this.ConfigHoldOffset = void 0, this.ConfigHoldRotator = void 0, this.ConfigMatchType = void 0, this.TargetActorComponent = void 0, this.TargetOutletComponent = void 0, this.ActorComp = void 0, this.ActivatedOutlet = void 0, this.jCn = void 0, this.Wnr = void 0, this.qHr = void 0, this.inn = void 0, this.Yfn = void 0, this.Jfn = void 0, this.zfn = void 0, this.Zfn = void 0, this.e0g = void 0, this.t0g = void 0, this.CastTargetLocation = void 0, this.MatchSequence = void 0, this.PlayingMatchSequence = !1, this.PropComp = void 0, this.CastCurve = void 0, this.IsCanBeHeld = !0, this.sxr = void 0, this.JUn = void 0, this.epn = 0, this.NeedRemoveControllerId = !1, this.IsRequestingRemoveControllerId = !1, this.tpn = !1, this.FinishCheckInitAttach = !1, this.EnableDynamicAttach = !1, this.mBe = void 0, this.opn = !1, this.rpn = void 0, this.npn = !1, this.spn = !0, this.apn = !0, this.hpn = !0, this.lpn = !0, this.u1t = void 0, this.Hfn = void 0, this._pn = void 0, this.upn = void 0, this.UsingAssistantHoldOffset = !1, this.ConfigAssistantHoldOffset = void 0, this.MovementTargetLocation = void 0, this.MovementTargetRotation = void 0, this.YU0 = !0, this.ZOe = void 0, this.Sbo = void 0, this.VDl = void 0, this.HDl = void 0, this.HoldState = void 0, this.PrecastState = void 0, this.AdsorbedState = void 0, this.CastToTargetState = void 0, this.CastToOutletState = void 0, this.CastFreeState = void 0, this.jDl = void 0, this.WDl = void 0, this.QDl = void 0, this.j1l = !1, this.cpn = "", this.mpn = 0, this.dpn = !1, this.Cpn = !1, this.gpn = !1, this.fpn = 0, this.ppn = 0, this.vpn = MAX_CREATE_BULLET_NUM, this.Mpn = 0, this.Epn = 0, this.IsHoldingUsePhysics = !1, this.ForceMoving = !1, this.LastHoldingLocation = Vector_1.Vector.Create(), this.BCe = void 0, this.a_n = void 0, this.YO = void 0, this.Spn = void 0, this.Vga = -1, this.$ga = 0, this.zl_ = !1, this.t6 = 0, this.Jl_ = new Queue_1.Queue(3), this.Oc1 = void 0, this.ypn = !1, this.Ipn = (t, e, i) => {
             var s = e.Entity.GetComponent(0);
-            this.u1t?.RelationId === s.GetPbDataId() && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.Ipn), e.Entity.GetComponent(217).GetIsSceneInteractionLoadCompleted() ? (this.Tpn(e, this.u1t.PbRelationMatchCfgIndex), this.Lpn(e)) : EventSystem_1.EventSystem.AddWithTarget(e.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.b8_))
+            this.u1t?.RelationId === s.GetPbDataId() && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AddEntity, this.Ipn), e.Entity.GetComponent(218).GetIsSceneInteractionLoadCompleted() ? (this.Tpn(e, this.u1t.PbRelationMatchCfgIndex), this.Lpn(e)) : EventSystem_1.EventSystem.AddWithTarget(e.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.b8_))
         }, this.b8_ = () => {
             var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.u1t.RelationId);
             EventSystem_1.EventSystem.RemoveWithTarget(t.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.b8_), this.Tpn(t, this.u1t.PbRelationMatchCfgIndex), this.Lpn(t)
@@ -134,6 +134,12 @@ let SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = class 
     set IsProjectileAimMode(t) {
         this.ypn = t, 4 === this.GetState() && (this.ypn ? this.HoldState?.EnterProjectileAimMode() : this.HoldState?.ExitProjectileAimMode())
     }
+    SetEnableTargetLocationCalculation(t) {
+        this.YU0 = t
+    }
+    get IsEnableTargetLocationCalculation() {
+        return this.YU0
+    }
     get CannotCastWithoutTarget() {
         return this.j1l
     }
@@ -150,7 +156,7 @@ let SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = class 
                 Conditions: [t]
             }), this.u1t = this.Entity.GetComponent(0), this.u1t.GetBaseInfo());
         this.Hfn = t?.OnlineInteractType, this.ConfigMatchType = t?.Category?.ControlMatchType, this.ZOe = void 0, this.jCn = Rotator_1.Rotator.Create(), this.Wnr = Vector_1.Vector.Create(), this.qHr = Rotator_1.Rotator.Create();
-        this.Entity.GetComponent(167).AddComponentHitCondition(this, this.kpn);
+        this.Entity.GetComponent(168).AddComponentHitCondition(this, this.kpn);
         t = this.Config.DestroyCfg;
         if (t)
             for (const e of t.Conditions) switch (e.Type) {
@@ -172,15 +178,15 @@ let SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = class 
     Lpn(t) {
         var e = t.Entity.GetComponent(0),
             i = this.u1t.GetPbDataId();
-        e.OccupiedGridInfo.has(i) && (e = e.OccupiedGridInfo.get(i), (i = this.Entity.GetComponent(151)).PutDownIndex = new SceneItemJigsawBaseComponent_1.JigsawIndex(e.l8n.N5n, e.l8n.F5n), i.Rotation = e.l8n.V5n, i = t.Entity.GetComponent(174).GetSocketRotator(this.Entity), this.ActorComp.SetActorRotation(i.ToUeRotator()))
+        e.OccupiedGridInfo.has(i) && (e = e.OccupiedGridInfo.get(i), (i = this.Entity.GetComponent(152)).PutDownIndex = new SceneItemJigsawBaseComponent_1.JigsawIndex(e.l8n.N5n, e.l8n.F5n), i.Rotation = e.l8n.V5n, i = t.Entity.GetComponent(175).GetSocketRotator(this.Entity), this.ActorComp.SetActorRotation(i.ToUeRotator()))
     }
     Tpn(t, e) {
         this.TargetActorComponent = t.Entity.GetComponent(1);
-        t = t.Entity.GetComponent(174);
+        t = t.Entity.GetComponent(175);
         t && (this.ActivatedOutlet = t, (this.ActivatedOutlet.EntityInSocket = this).ActivatedOutlet.MatchCfgIndex = e, e = t.GetMatchSequence(this.Entity), StringUtils_1.StringUtils.IsEmpty(e) || (this.MatchSequence = e), this.CastTargetLocation = t.GetSocketLocation(this.Entity), this.ActivatedOutlet.ChangeSilentTag(), this.SetState(10, "CheckOutlet"), this.ActorComp.SetActorRotation(this.ActivatedOutlet.GetSocketRotator(this.Entity).ToUeRotator()))
     }
     OnStart() {
-        this.ActorComp = this.Entity.GetComponent(217), this.ActorComp.Owner.Tags.Add(CONTROL_OBJECT_TAG), this.ActorComp.Owner.Tags.Add(CharacterNameDefines_1.CharacterNameDefines.NO_SLIDE), this.ActorComp.GetPrimitiveComponent().SetUseCCD(!0), this.inn = this.Entity.GetComponent(211), this.inn.AddTag(-1299967416), this.TargetActorComponent = void 0, this.TargetOutletComponent = void 0, this.jCn.DeepCopy(this.ActorComp.ActorRotationProxy), this.Wnr.DeepCopy(this.ActorComp.ActorLocationProxy), this.mBe = this.Entity.GetComponent(146), this.PropComp = this.Entity.GetComponent(143), this._pn = this.Entity.GetComponent(171), this.epn = this.u1t.ControllerId, this.epn !== INVALID_ID && this.u1t.IsShowingHandFx && this.Fpn(this.epn, !0);
+        this.ActorComp = this.Entity.GetComponent(218), this.ActorComp.Owner.Tags.Add(CONTROL_OBJECT_TAG), this.ActorComp.Owner.Tags.Add(CharacterNameDefines_1.CharacterNameDefines.NO_SLIDE), this.ActorComp.GetPrimitiveComponent().SetUseCCD(!0), this.inn = this.Entity.GetComponent(212), this.inn.AddTag(-1299967416), this.TargetActorComponent = void 0, this.TargetOutletComponent = void 0, this.jCn.DeepCopy(this.ActorComp.ActorRotationProxy), this.Wnr.DeepCopy(this.ActorComp.ActorLocationProxy), this.mBe = this.Entity.GetComponent(147), this.PropComp = this.Entity.GetComponent(144), this._pn = this.Entity.GetComponent(172), this.epn = this.u1t.ControllerId, this.epn !== INVALID_ID && this.u1t.IsShowingHandFx && this.Fpn(this.epn, !0);
         var t = this.u1t.GetPbEntityInitData();
         return t && GravityUtils_1.GravityUtils.IsEntityGravityLimitGravity(t) && (this.Oc1 = GravityUtils_1.GravityUtils.GetGravityDirectByEntityData(t)), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange, this.UPi), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatableSceneItemPosInFoundation, this.qpn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnManipulateCancelChanting, this.Apn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.Rnn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemSwitchMoveControl, this.$Dl), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 31, "[电池] OnStart", ["State", this.inn.GetTagNames()]), this.Vpn(), this.Hpn(), this._pn?.ListenBlackboard(ManipulatableStateKey, this.KDl), this.TryDisableTick("[SceneItemManipulatableComponent.OnStart] 默认Disable"), !0
     }
@@ -191,7 +197,7 @@ let SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = class 
         ResourceSystem_1.ResourceSystem.LoadAsync(this.Config.BaseCfg.CommonConfig, UE.BP_TeleControlConfig_C, t => {
             if (t?.IsValid()) {
                 this.LoadingBaseConfigFinish = !0, this.ManipulateBaseConfig = t, this.j1l = this.ManipulateBaseConfig.未锁定目标时不可投掷;
-                this.Entity.GetComponent(134).SetLogicRange(this.ManipulateBaseConfig.被感知范围), this.IsHoldingUsePhysics = this.ManipulateBaseConfig.控物保持使用物理;
+                this.Entity.GetComponent(135).SetLogicRange(this.ManipulateBaseConfig.被感知范围), this.IsHoldingUsePhysics = this.ManipulateBaseConfig.控物保持使用物理;
                 var t = this.ActorComp.GetPrimitiveComponent(),
                     e = this.ManipulateBaseConfig.物体质量,
                     e = (0 <= e && t.SetMassOverrideInKg(FNameUtil_1.FNameUtil.NONE, e, !0), t.SetLinearDamping(this.ManipulateBaseConfig.物体线性阻尼), t.SetAngularDamping(this.ManipulateBaseConfig.物体角速度阻尼), t.SetPhysMaterialOverride(this.ManipulateBaseConfig.物体物理材质), this.Config.ThrowCfg.MotionConfig),
@@ -222,7 +228,7 @@ let SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = class 
                         i = new SceneItemManipulableLevitateCastState_1.SceneItemManipulableLevitateCastState(this, this.Zfn, this.e0g);
                         this.CastToTargetState = i, this.CastToOutletState = i, this.CastFreeState = i, this.jDl = new SceneItemManipulableCastProjectileState_1.SceneItemManipulatableCastProjectileState(this, void 0, this.e0g)
                 }
-                t = this.Entity.GetComponent(151), e = (t?.Valid ? this.WDl = new SceneItemManipulableMatchJigsawBaseState_1.SceneItemManipulableMatchJigsawBaseState(this) : this.WDl = new SceneItemManipulableMatchOutletState_1.SceneItemManipulableMatchOutletState(this), this.QDl = new SceneItemManipulableDropState_1.SceneItemManipulableDropState(this), this.Cpn && this.QDl.SetEnterCallback(() => {
+                t = this.Entity.GetComponent(152), e = (t?.Valid ? this.WDl = new SceneItemManipulableMatchJigsawBaseState_1.SceneItemManipulableMatchJigsawBaseState(this) : this.WDl = new SceneItemManipulableMatchOutletState_1.SceneItemManipulableMatchOutletState(this), this.QDl = new SceneItemManipulableDropState_1.SceneItemManipulableDropState(this), this.Cpn && this.QDl.SetEnterCallback(() => {
                     this.Rpn()
                 }), this.KTl(this.GetState()), this.jpn(), t?.Valid || this.Opn(), this.Config.BulletCfg?.CreateConditions);
                 if (e)
@@ -262,10 +268,10 @@ let SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = class 
     }
     Opn() {
         var t, e;
-        this.ActivatedOutlet = void 0, this.u1t.RelationId && (e = (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.u1t.RelationId))?.Entity?.GetComponent(217), t?.IsInit && e?.GetIsSceneInteractionLoadCompleted() ? (this.Tpn(t, this.u1t.PbRelationMatchCfgIndex), this.Lpn(t)) : t?.IsInit || e?.GetIsSceneInteractionLoadCompleted() ? t?.IsInit && !e?.GetIsSceneInteractionLoadCompleted() && (EventSystem_1.EventSystem.AddWithTarget(t.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.b8_), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneItem", 31, "[ManipulatableComp] 底座实体加载完成，但预制体未加载完成", ["被控物Id", this.u1t.GetPbDataId()], ["底座Id", this.u1t.RelationId]) : (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.Ipn), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 31, "[ManipulatableComp] 被控物比底座先加载完成", ["被控物Id", this.u1t.GetPbDataId()], ["底座Id", this.u1t.RelationId])))
+        this.ActivatedOutlet = void 0, this.u1t.RelationId && (e = (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.u1t.RelationId))?.Entity?.GetComponent(218), t?.IsInit && e?.GetIsSceneInteractionLoadCompleted() ? (this.Tpn(t, this.u1t.PbRelationMatchCfgIndex), this.Lpn(t)) : t?.IsInit || e?.GetIsSceneInteractionLoadCompleted() ? t?.IsInit && !e?.GetIsSceneInteractionLoadCompleted() && (EventSystem_1.EventSystem.AddWithTarget(t.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.b8_), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneItem", 31, "[ManipulatableComp] 底座实体加载完成，但预制体未加载完成", ["被控物Id", this.u1t.GetPbDataId()], ["底座Id", this.u1t.RelationId]) : (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity, this.Ipn), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 31, "[ManipulatableComp] 被控物比底座先加载完成", ["被控物Id", this.u1t.GetPbDataId()], ["底座Id", this.u1t.RelationId])))
     }
     jpn() {
-        var t, e = this.Entity.GetComponent(138);
+        var t, e = this.Entity.GetComponent(139);
         this.FinishCheckInitAttach || (e && this.CurrentState === this.Sbo ? ((t = new SceneItemDynamicAttachTargetComponent_1.AttachParam).PosAttachType = 2, t.PosAttachOffset = this.u1t.PbDynAttachRelPos, t.PosAbsolute = !1, t.RotAttachType = 2, t.RotAttachOffset = this.u1t.PbDynAttachRelRot, t.RotAbsolute = !1, this.u1t.PbDynAttachEntityConfigId ? e.RegEntityTarget(this.u1t.PbDynAttachEntityConfigId, this.u1t.PbDynAttachEntityActorKey, t, "[ManipulatableComp] CheckInitAttach") : this.u1t.PbDynAttachRefActorKey?.length && e.RegRefActorTarget(this.u1t.PbDynAttachRefActorKey, t, "[ManipulatableComp] CheckInitAttach"), this.FinishCheckInitAttach = !0, this.EnableDynamicAttach = !0, e.IsRegTarget() || this.TryReqAttachToFloor()) : (this.FinishCheckInitAttach = !0, this.EnableDynamicAttach = !0))
     }
     OnForceTick(t) {
@@ -293,7 +299,7 @@ let SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = class 
         !this.Entity?.Valid || this.mpn >= this.vpn || 0 < this.mpn && this.Epn < this.Mpn || (this.Epn = 0, this.mpn++, BulletController_1.BulletController.CreateBulletCustomTarget(t, e, this.ActorComp.ActorTransform, {}, this.JUn))
     }
     Wpn(t) {
-        10 === this.GetState() && (this.TargetActorComponent = void 0, this.TargetOutletComponent = void 0, this.ActivatedOutlet = t.GetComponent(174), this.ActorComp?.Valid) && (this.ActorComp.PhysicsMode = 0)
+        10 === this.GetState() && (this.TargetActorComponent = void 0, this.TargetOutletComponent = void 0, this.ActivatedOutlet = t.GetComponent(175), this.ActorComp?.Valid) && (this.ActorComp.PhysicsMode = 0)
     }
     AfterRequestMatch(t, e) {
         this.ManipulateBaseConfig?.被控制CD && 0 < this.ManipulateBaseConfig?.被控制CD && (this.opn = !0, this.rpn = TimerSystem_1.TimerSystem.Delay(() => {
@@ -301,12 +307,12 @@ let SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = class 
         }, this.ManipulateBaseConfig.被控制CD * TimeUtil_1.TimeUtil.InverseMillisecond)), t ? (this.SetState(10, "AfterRequestMatch"), this.Wpn(e)) : this.SetState(3, "AfterRequestMatch")
     }
     TryPlayMismatchSequence(t) {
-        var e, i, s, t = t.GetComponent(174),
+        var e, i, s, t = t.GetComponent(175),
             h = t.GetMismatchSequence(this.Entity);
         void 0 !== h && t?.Valid && (this.PlayingMatchSequence = !0, void 0 === this.upn && this.Qpn(), t = this.upn.DefaultInstanceData, e = this.ActorComp.ActorLocationProxy, s = this.ActorComp.ActorRotationProxy, i = this.ActorComp.ActorScale, s = Transform_1.Transform.Create(s.Quaternion(void 0), e, i), t.TransformOrigin = s.ToUeTransformOld(), this.upn) && (this.IsCanBeHeld = !1, this.NeedRemoveControllerId = !0, this.Xpn(h))
     }
     ShouldPlayMismatchSequence(t) {
-        t = t.GetComponent(174);
+        t = t.GetComponent(175);
         return !(void 0 === t.GetMismatchSequence(this.Entity) || !t?.Valid)
     }
     Xpn(t) {
@@ -349,13 +355,13 @@ let SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = class 
     CalcCastTargetPoint() {
         void 0 !== this.MatchSequence && (this.MatchSequence = void 0), (this.TargetOutletComponent ?? this.ActivatedOutlet) && (t = (this.TargetOutletComponent ?? this.ActivatedOutlet).GetMatchSequence(this.Entity), StringUtils_1.StringUtils.IsEmpty(t) || (this.MatchSequence = t));
         var t = ModelManager_1.ModelManager.ManipulaterModel.GetTargetPartLocation(),
-            e = this.TargetActorComponent?.Entity.GetComponent(161);
+            e = this.TargetActorComponent?.Entity.GetComponent(162);
         let i = Vector_1.Vector.Create();
-        i = this.TargetOutletComponent?.Valid ? this.TargetActorComponent.Entity.GetComponent(150)?.Valid ? this.TargetOutletComponent.GetCurrentLockLocation() : this.TargetOutletComponent.GetSocketLocation(this.Entity) : e?.Valid ? e.GetHitPoint() : t !== Vector_1.Vector.ZeroVectorProxy ? t : this.TargetActorComponent.ActorLocationProxy, this.CastTargetLocation = i
+        i = this.TargetOutletComponent?.Valid ? this.TargetActorComponent.Entity.GetComponent(151)?.Valid ? this.TargetOutletComponent.GetCurrentLockLocation() : this.TargetOutletComponent.GetSocketLocation(this.Entity) : e?.Valid ? e.GetHitPoint() : t !== Vector_1.Vector.ZeroVectorProxy ? t : this.TargetActorComponent.ActorLocationProxy, this.CastTargetLocation = i
     }
     CalcCastTargetPointWithEntity(t) {
         var e = t.GetComponent(1),
-            t = t.GetComponent(174);
+            t = t.GetComponent(175);
         return t ? t.GetSocketLocation(this.Entity) : Vector_1.Vector.Create(e.ActorLocationProxy)
     }
     GetDrawStartLocation() {
@@ -433,7 +439,7 @@ let SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = class 
         return this.ZOe
     }
     KTl(t) {
-        if (this.zl_) return this.t6 > CHANGE_MODE_NAX_COUNT ? void(Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[ChangeCurrentStateInner] 产生嵌套循环层数过高，不往后执行", ["PbDataId", this.u1t?.GetPbDataId()], ["NewState", t])) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 31, "[ChangeCurrentStateInner] 产生嵌套设置，加入队列", ["PbDataId", this.u1t?.GetPbDataId()], ["NewState", t]), void this.Jl_.Push(t));
+        if (1 === t && (this.YU0 = !0), this.zl_) return this.t6 > CHANGE_MODE_NAX_COUNT ? void(Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[ChangeCurrentStateInner] 产生嵌套循环层数过高，不往后执行", ["PbDataId", this.u1t?.GetPbDataId()], ["NewState", t])) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 31, "[ChangeCurrentStateInner] 产生嵌套设置，加入队列", ["PbDataId", this.u1t?.GetPbDataId()], ["NewState", t]), void this.Jl_.Push(t));
         this.zl_ = !0, this.t6++;
         var e, i, s = this.GetState();
         let h = void 0;
@@ -547,17 +553,17 @@ let SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = class 
     }
     TryAddSpecLockTag() {
         var t;
-        this.Entity.GetComponent(151) && (t = void 0 !== this.ActivatedOutlet ? 2142861976 : -628734864, this.inn.HasTag(t) || this.inn.AddTag(t))
+        this.Entity.GetComponent(152) && (t = void 0 !== this.ActivatedOutlet ? 2142861976 : -628734864, this.inn.HasTag(t) || this.inn.AddTag(t))
     }
     TryRemoveSpecLockTag() {
         var t;
-        this.Entity.GetComponent(151) && (this.inn.HasTag(t = 2142861976) && this.inn.RemoveTag(t), this.inn.HasTag(t = -628734864)) && this.inn.RemoveTag(t)
+        this.Entity.GetComponent(152) && (this.inn.HasTag(t = 2142861976) && this.inn.RemoveTag(t), this.inn.HasTag(t = -628734864)) && this.inn.RemoveTag(t)
     }
     TryReqAttachToFloor() {
-        var t = this.Entity.GetComponent(138);
+        var t = this.Entity.GetComponent(139);
         if (t && this.ActorComp?.Owner?.IsValid() && this.ActorComp.GetIsSceneInteractionLoadCompleted() && !t.IsRegTarget()) {
             var e, i, s, h = this.Ypn(0, -5);
-            if (h) return [s, i] = this.Jpn(h), s?.IsValid() && i ? i.length <= 0 ? void 0 : (s = s, this.ActorComp.ResetAllCachedTime(), e = (s = this.ActorComp.ActorTransform.GetRelativeTransform(s.D_GetTransform())).GetLocation(), s = s.Rotator(), void t.RequestAttachRefActor(i, e, s)) : ([i, e] = this.zpn(h), void(i && (s = i.GetComponent(217), i = i.GetComponent(0).GetPbDataId(), s) && i && (h = e ? h : s.Owner, this.ActorComp.ResetAllCachedTime(), h = (s = this.ActorComp.ActorTransform.GetRelativeTransform(h.D_GetTransform())).GetLocation(), s = s.Rotator(), t.RequestAttachEntity(i, e, h, s))))
+            if (h) return [s, i] = this.Jpn(h), s?.IsValid() && i ? i.length <= 0 ? void 0 : (s = s, this.ActorComp.ResetAllCachedTime(), e = (s = this.ActorComp.ActorTransform.GetRelativeTransform(s.D_GetTransform())).GetLocation(), s = s.Rotator(), void t.RequestAttachRefActor(i, e, s)) : ([i, e] = this.zpn(h), void(i && (s = i.GetComponent(218), i = i.GetComponent(0).GetPbDataId(), s) && i && (h = e ? h : s.Owner, this.ActorComp.ResetAllCachedTime(), h = (s = this.ActorComp.ActorTransform.GetRelativeTransform(h.D_GetTransform())).GetLocation(), s = s.Rotator(), t.RequestAttachEntity(i, e, h, s))))
         }
     }
     ResetManipulatableState() {
@@ -598,7 +604,7 @@ let SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = class 
     }
     zpn(e) {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByChildActor(e),
-            i = t?.Entity?.GetComponent(217);
+            i = t?.Entity?.GetComponent(218);
         if (!i?.Owner?.IsValid()) return [void 0, void 0];
         var s = SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionAllKeyRefActors(i.GetSceneInteractionLevelHandleId());
         let h = void 0;
@@ -629,5 +635,5 @@ let SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = class 
         return !this.Oc1 || !t?.MoveComp || (t.MoveComp.IsStandardGravity ? this.Oc1.Equals(Vector_1.Vector.DownVectorProxy) : this.Oc1.Equals(t.ActorGravityDirectProxy))
     }
 };
-SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(169)], SceneItemManipulatableComponent), exports.SceneItemManipulatableComponent = SceneItemManipulatableComponent;
+SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(170)], SceneItemManipulatableComponent), exports.SceneItemManipulatableComponent = SceneItemManipulatableComponent;
 //# sourceMappingURL=SceneItemManipulatableComponent.js.map

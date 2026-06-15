@@ -23,7 +23,7 @@ class LevelPrefabConfigModel extends ModelBase_1.ModelBase {
     }
     Reh() {
         var e;
-        return void 0 === this.Ueh && (e = UE.KismetSystemLibrary.ConvertToAbsolutePath(UE.BlueprintPathsLibrary.ProjectContentDir()), this.Ueh = UE.KismetSystemLibrary.ConvertToAbsolutePath(e + "Aki/Config/Json/NewKuroLevelPrefabConfig.json")), this.Ueh
+        return void 0 === this.Ueh && (e = UE.KismetSystemLibrary.ConvertToAbsolutePath(UE.BlueprintPathsLibrary.ProjectConfigDir()), this.Ueh = UE.KismetSystemLibrary.ConvertToAbsolutePath(e + "Kuro/NewKuroLevelPrefabConfig.json")), this.Ueh
     }
     IsCloseUroPrefab(e) {
         return void 0 !== this.Lo && this.Lo.CloseUroPrefab.includes(e)

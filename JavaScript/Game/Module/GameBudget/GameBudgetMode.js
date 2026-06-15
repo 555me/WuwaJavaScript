@@ -43,7 +43,7 @@ class GameBudgetPlotMode extends GameBudgetModeBase {
     }
     OnEnterMode() {
         GameBudgetInterfaceController_1.GameBudgetInterfaceController.SetCenterRole(Global_1.Global.BaseCharacter);
-        var e = ModelManager_1.ModelManager.CameraModel?.SequenceCamera?.DisplayComponent?.CineCamera;
+        var e = ModelManager_1.ModelManager.CameraModel?.MainModel.SequenceCamera?.DisplayComponent?.CineCamera;
         e && (GameBudgetInterfaceController_1.GameBudgetInterfaceController.SequenceCamera = e, cpp_1.FKuroGameBudgetAllocatorInterface.AddAssistantActor(e))
     }
     OnExitMode() {

@@ -103,5 +103,15 @@ class CreateEntityData {
         t = this.GetBaseInfo(t)?.ScanFunction?.ScanId;
         return !!t && 0 !== t
     }
+    static IsMonsterInAiGroup(t) {
+        return !!t.PbEntityInitData && void 0 !== (0, IComponent_1.getComponent)(t.PbEntityInitData.ComponentsData, "GroupAiComponent")
+    }
+    static IsMonsterSpecialInteract(t, e) {
+        t = CreateEntityData.GetMonsterComponent(t)?.EnableMonsterNpcInteraction?.Interactions;
+        if (t && 0 < t.length)
+            for (const i of t)
+                if (i.Type === e) return !0;
+        return !1
+    }
 }(exports.CreateEntityData = CreateEntityData).arl = Stats_1.Stat.Create("InitPbEntityData"), CreateEntityData.lrl = Stats_1.Stat.Create("DecompressEntityData"), CreateEntityData.hrl = Stats_1.Stat.Create("InitComponentData");
 //# sourceMappingURL=CreateEntityData.js.map

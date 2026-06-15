@@ -27,7 +27,7 @@ class RoleGenderChangeView extends UiViewBase_1.UiViewBase {
             this.CloseMe()
         }, this.OnClickConfirm = () => {
             var e;
-            Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(220)?.HasTag(1996802261) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(ConfigManager_1.ConfigManager.TextConfig.GetTextById("CanNotTransferInFight")), this.CloseMe()) : ModelManager_1.ModelManager.RoleModel.HasAnyTrialRole() ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_CanNotChangeSexWhenTrail_Text"), this.CloseMe()) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(240)).FunctionMap.set(2, () => {
+            Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity.GetComponent(221)?.HasTag(1996802261) ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(ConfigManager_1.ConfigManager.TextConfig.GetTextById("CanNotTransferInFight")), this.CloseMe()) : ModelManager_1.ModelManager.RoleModel.HasAnyTrialRole() ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_CanNotChangeSexWhenTrail_Text"), this.CloseMe()) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(240)).FunctionMap.set(2, () => {
                 this.Tkl()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
         }

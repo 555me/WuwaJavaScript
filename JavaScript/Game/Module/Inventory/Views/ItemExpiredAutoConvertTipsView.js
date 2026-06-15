@@ -10,7 +10,7 @@ const UE = require("ue"),
     LoopScrollView_1 = require("../../Util/ScrollView/LoopScrollView");
 class ItemExpiredAutoConvertTipsView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.Pe = void 0, this.hRa = void 0, this.ZAt = void 0, this.bxp = void 0, this.wxp = void 0
+        super(...arguments), this.Pe = void 0, this.hRa = void 0, this.ZAt = void 0, this.Jqp = void 0, this.Zqp = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -26,10 +26,10 @@ class ItemExpiredAutoConvertTipsView extends UiViewBase_1.UiViewBase {
             this.Pe.OnCancelCallBack(t), this.CloseMe()
         }), this.Pe.OnConfirmCallBack && this.ZAt.SetFunction(t => {
             this.Pe.OnConfirmCallBack(t), this.CloseMe()
-        }), this.Pe.CancelButtonText && this.hRa.SetLocalTextNew(this.Pe.CancelButtonText), this.Pe.ConfirmButtonText && this.ZAt.SetLocalTextNew(this.Pe.ConfirmButtonText), this.bxp = new ConvertShowItem, await this.bxp.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.wxp = new ConvertShowItem, await this.wxp.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
+        }), this.Pe.CancelButtonText && this.hRa.SetLocalTextNew(this.Pe.CancelButtonText), this.Pe.ConfirmButtonText && this.ZAt.SetLocalTextNew(this.Pe.ConfirmButtonText), this.Jqp = new ConvertShowItem, await this.Jqp.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), this.Zqp = new ConvertShowItem, await this.Zqp.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
     }
     OnBeforeShow() {
-        this.hRa.SetActive(void 0 !== this.Pe.OnCancelCallBack), this.bxp.Refresh(this.Pe.BeforeTitleText, this.Pe.BeforeItemList), this.wxp.Refresh(this.Pe.AfterTitleText, this.Pe.AfterItemList), this.GetText(0).ShowTextNew(this.Pe.TitleText)
+        this.hRa.SetActive(void 0 !== this.Pe.OnCancelCallBack), this.Jqp.Refresh(this.Pe.BeforeTitleText, this.Pe.BeforeItemList), this.Zqp.Refresh(this.Pe.AfterTitleText, this.Pe.AfterItemList), this.GetText(0).ShowTextNew(this.Pe.TitleText)
     }
 }
 exports.ItemExpiredAutoConvertTipsView = ItemExpiredAutoConvertTipsView;

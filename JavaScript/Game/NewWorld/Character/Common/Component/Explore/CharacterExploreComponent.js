@@ -1,11 +1,11 @@
 "use strict";
 var __decorate = this && this.__decorate || function(t, e, i, s) {
-    var h, n = arguments.length,
-        o = n < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(t, e, i, s);
+    var h, o = arguments.length,
+        n = o < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, e, i, s);
     else
-        for (var r = t.length - 1; 0 <= r; r--)(h = t[r]) && (o = (n < 3 ? h(o) : 3 < n ? h(e, i, o) : h(e, i)) || o);
-    return 3 < n && o && Object.defineProperty(e, i, o), o
+        for (var r = t.length - 1; 0 <= r; r--)(h = t[r]) && (n = (o < 3 ? h(n) : 3 < o ? h(e, i, n) : h(e, i)) || n);
+    return 3 < o && n && Object.defineProperty(e, i, n), n
 };
 Object.defineProperty(exports, "__esModule", {
     value: !0
@@ -52,7 +52,7 @@ let CharacterExploreComponent = class CharacterExploreComponent extends BaseExpl
         (this.orn = t) && this.FocusTarget && this.FocusTarget.ChangeHookPointState(this.FocusTargetLegalExceptSkill ? 1 : 2)
     }
     OnStart() {
-        return this.LogKey = "(角色)探索组件", super.OnStart(), this.CheckDisableComponent() || (this.yJl = this.Entity.GetComponent(72), this.SJl = this.Entity.GetComponent(73), this.Zeg = this.Entity.GetComponent(109), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.fHe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnLeaveVehicle, this.E6l)), !0
+        return this.LogKey = "(角色)探索组件", super.OnStart(), this.CheckDisableComponent() || (this.yJl = this.Entity.GetComponent(72), this.SJl = this.Entity.GetComponent(73), this.Zeg = this.Entity.GetComponent(110), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, this.fHe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnLeaveVehicle, this.E6l)), !0
     }
     OnEnd() {
         return super.OnEnd(), this.CheckDisableComponent() || (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole, this.fHe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterVehicle, this.M6l), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnLeaveVehicle, this.E6l), this.OnExploreComponentDisable("OnEnd")), !0
@@ -82,6 +82,18 @@ let CharacterExploreComponent = class CharacterExploreComponent extends BaseExpl
     SetDataFromOldRole(t) {
         t = t.Entity.GetComponent(60);
         this.uSf = t.uSf, t.IsLockingTarget ? this.ForceLockTarget(t.FocusTarget, "上场角色继承下场角色锁定目标") : (this.FocusTarget = t.FocusTarget, this.FocusTargetLegal = t.FocusTargetLegal), this.PendingHighlightSkill = t.PendingHighlightSkill, t.HighlightLogic ? (this.HighlightLogic = t.HighlightLogic, t.HighlightLogic = void 0, this.HighlightLogic?.Init(this)) : this.InitHighlightHandle(), t.CurrentIconTagId && this.UpdateHookIconTag(!0, t.CurrentIconTagId, "上场角色继承下场角色Tag"), t.CurrentIconHighlightTagId && this.UpdateHookIconHighlightTag(!0, t.CurrentIconHighlightTagId)
+    }
+    SendHookMovePushProxy() {
+        this.SendHookMovePush()
+    }
+    SendHookTargetRequestProxy(t, e) {
+        this.SendHookTargetRequest(t, e)
+    }
+    SendHookEndRequestProxy(t) {
+        this.SendHookEndRequest(t)
+    }
+    SetIsHookEndByInterruptProxy(t) {
+        this.IsHookEndByInterrupt = t
     }
     OnDetectedTargetChanged(t) {
         t?.Valid && t !== this.FocusTarget && t.ChangeHookPointState(0), this.FocusTarget?.Valid && this.NeedChangeTargetState && this.FocusTarget.ChangeHookPointState(this.FocusTargetLegalExceptSkill ? 1 : 2), this.itg(), void 0 !== this.FocusTarget && this.FocusTargetLegalExceptSkill ? ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId !== GrapplingHookPointDefine_1.HOOK_VISION_ID ? this.rrn = !0 : this.FocusTargetLegal ? (this.UpdateHookIconTag(!0, this.FocusTarget?.GetTagId(), "(角色)当前选中的钩锁点有效"), this.UpdateHookIconHighlightTag(!0, this.FocusTarget?.GetHighlightTagId())) : (ModelManager_1.ModelManager.ExploreModel.AutoResetSkillFinished && this.UpdateHookIconTag(!1, void 0, "(角色)当前选中的钩锁点无效，且不需要等待切换技能"), this.UpdateHookIconHighlightTag(!1, void 0)) : (this.rrn = !1, ModelManager_1.ModelManager.ExploreModel.AutoResetSkillFinished && this.UpdateHookIconTag(!1, void 0, "(角色)当前未选中点，且不需要等待切换技能"), this.UpdateHookIconHighlightTag(!1, void 0)), this.Zeg.OnDetectedTargetChanged()

@@ -6,6 +6,7 @@ const UE = require("ue"),
     CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
     EventDefine_1 = require("../../../Common/Event/EventDefine"),
     EventSystem_1 = require("../../../Common/Event/EventSystem"),
+    ModelManager_1 = require("../../../Manager/ModelManager"),
     LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer"),
     GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract"),
     DailyActivityDefine_1 = require("../DailyActivityDefine");
@@ -30,9 +31,9 @@ class DailyActivityRewardItem extends GridProxyAbstract_1.GridProxyAbstract {
     }
     Refresh(t, i, e) {
         var s = t.Progress,
-            h = (e + 1) / t.MaxIndex,
-            r = e / t.MaxIndex;
-        h <= s ? this.CJs.SetFillAmount(1) : this.CJs.SetFillAmount(0 < (s = s - r) ? s / (h - r) : 0), this.Pe = t, this.qsi.Refresh(t.RewardId, i, e), this.DailyActiveState = this.qsi.DailyActiveState
+            r = (e + 1) / t.MaxIndex,
+            h = e / t.MaxIndex;
+        r <= s ? this.CJs.SetFillAmount(1) : this.CJs.SetFillAmount(0 < (s = s - h) ? s / (r - h) : 0), this.Pe = t, this.qsi.Refresh(t.RewardId, i, e), this.DailyActiveState = this.qsi.DailyActiveState
     }
     RefreshProgress(t) {
         this.Pe.Progress = t, this.RefreshSelf()
@@ -113,11 +114,12 @@ class DailyActivityRewardItemContent extends GridProxyAbstract_1.GridProxyAbstra
     }
     Zkt(t) {
         var i = [];
-        for (const h of this.DataAdapter?.GetRewardById(this.Jkt) ?? []) {
+        for (const r of this.DataAdapter?.GetRewardById(this.Jkt) ?? []) {
             var e = {
-                Id: h[0].ItemId,
-                Num: h[1],
-                Received: t
+                Id: r[0].ItemId,
+                Num: r[1],
+                Received: t,
+                IsDoubleRewardVisible: ModelManager_1.ModelManager.DailyActivityModel.ShouldShowLivenessRewardDoubleTag(r[0].ItemId)
             };
             i.push(e)
         }

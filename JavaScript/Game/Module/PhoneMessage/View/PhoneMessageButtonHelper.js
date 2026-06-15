@@ -41,7 +41,7 @@ class PhoneMessageButtonHelper {
         this.jhg() && (t = (i = ModelManager_1.ModelManager.PhoneMsgModel).CurrentToBeNotifiedMsgInSmallHeadQueue.shift(), i.CurrentShowingMsgIdInSmallHead = t, this.ygg(t))
     }
     ygg(i) {
-        i = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(i), i = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatPartnerConfig(i.WhichChat).IconSmall;
+        i = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(i).WhichChat, i = ModelManager_1.ModelManager.PhoneMsgModel.GetChatPartnerConfigNew(i).IconSmall;
         this.Qug.SetUIActive(!0), this.Pfg.SetUIActive(!0), this.Xug(i, this.Kug), this.Kzf("Phone_Circle_In")
     }
     HideHeadIcon() {

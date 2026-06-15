@@ -32,6 +32,7 @@ exports.markPanelTypeMap = new Map([
     [44, WorldMapDefine_1.ESecondaryPanel.InfrObservatoryPanel],
     [45, WorldMapDefine_1.ESecondaryPanel.PhantomArenaNpcPanel],
     [47, WorldMapDefine_1.ESecondaryPanel.VillageInfrPanel],
-    [48, WorldMapDefine_1.ESecondaryPanel.VillageInfrTreePanel]
+    [48, WorldMapDefine_1.ESecondaryPanel.VillageInfrTreePanel],
+    [50, WorldMapDefine_1.ESecondaryPanel.SheriffQuestPanel]
 ]);
 //# sourceMappingURL=WorldMapSecondaryUiDefine.js.map

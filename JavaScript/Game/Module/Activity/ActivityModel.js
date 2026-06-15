@@ -24,14 +24,15 @@ const Info_1 = require("../../../Core/Common/Info"),
     ActivityCache_1 = require("./ActivityCache"),
     ActivityCommonDefine_1 = require("./ActivityCommonDefine"),
     ActivityMowingController_1 = require("./ActivityContent/Mowing/ActivityMowingController"),
+    ActivityNewbieCourseV2Data_1 = require("./ActivityContent/NewbieCourseV2/ActivityNewbieCourseV2Data"),
     ActivityController_1 = require("./ActivityController"),
     ActivityDefine_1 = require("./ActivityDefine"),
     ActivityManager_1 = require("./ActivityManager"),
     ACTIVITY_TIME_REASON = "活动开启关闭时间倒计时 [ActivityId:{0}, IsOpen:{1}]";
 class ActivityModel extends ModelBase_1.ModelBase {
     constructor() {
-        super(...arguments), this.h3e = new Map, this.F4e = new Array, this.V4e = new ActivityCache_1.ActivityCache, this.H4e = new Set, this.j4e = new Map, this.q5e = "", this.G5e = "", this.N5e = "", this.O5e = "", this.R$p = "", this.KPd = ActivityCommonDefine_1.ACTIVITY_FILTER_ALL_ID, this.vdm = !1, this.OnLanguageChange = () => {
-            this.q5e = "", this.G5e = "", this.N5e = "", this.O5e = "", this.R$p = "", this.Lma()
+        super(...arguments), this.h3e = new Map, this.F4e = new Array, this.V4e = new ActivityCache_1.ActivityCache, this.H4e = new Set, this.j4e = new Map, this.q5e = "", this.G5e = "", this.N5e = "", this.O5e = "", this.VJp = "", this.KPd = ActivityCommonDefine_1.ACTIVITY_FILTER_ALL_ID, this.vdm = !1, this.OnLanguageChange = () => {
+            this.q5e = "", this.G5e = "", this.N5e = "", this.O5e = "", this.VJp = "", this.Lma()
         }, this.W4e = new Map, this.K4e = new Set, this.Q4e = new Set, this.X4e = new Map, this.u8a = (t, e) => {
             var i = t.IsFinished ? 1 : 0,
                 r = e.IsFinished ? 1 : 0;
@@ -63,7 +64,7 @@ class ActivityModel extends ModelBase_1.ModelBase {
     }
     Lma() {
         var t;
-        StringUtils_1.StringUtils.IsEmpty(this.q5e) && (this.q5e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityForeverTip")), StringUtils_1.StringUtils.IsEmpty(this.G5e) && (t = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("ActiveClose"), this.G5e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t)), StringUtils_1.StringUtils.IsEmpty(this.N5e) && (this.N5e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityClosePanelTime")), StringUtils_1.StringUtils.IsEmpty(this.O5e) && (this.O5e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime")), StringUtils_1.StringUtils.IsEmpty(this.R$p) && (this.R$p = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime_Reward_Text"))
+        StringUtils_1.StringUtils.IsEmpty(this.q5e) && (this.q5e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityForeverTip")), StringUtils_1.StringUtils.IsEmpty(this.G5e) && (t = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("ActiveClose"), this.G5e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t)), StringUtils_1.StringUtils.IsEmpty(this.N5e) && (this.N5e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityClosePanelTime")), StringUtils_1.StringUtils.IsEmpty(this.O5e) && (this.O5e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime")), StringUtils_1.StringUtils.IsEmpty(this.VJp) && (this.VJp = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime_Reward_Text"))
     }
     OnReceiveMessageData(t) {
         this.h3e.forEach((t, e) => {
@@ -124,6 +125,35 @@ class ActivityModel extends ModelBase_1.ModelBase {
     }
     GetIfFunctionOpen() {
         return ModelManager_1.ModelManager.FunctionModel.IsOpen(10053)
+    }
+    giv() {
+        var t = this.fiv();
+        return !(t <= 0) && this.Civ(t) <= ActivityCommonDefine_1.ACTIVITY_DEFAULT_NEWBIE_TAB_DAYS
+    }
+    Civ(t) {
+        t = Math.max(TimeUtil_1.TimeUtil.GetServerTime() - t, 0);
+        return Math.floor(t / TimeUtil_1.TimeUtil.OneDaySeconds) + 1
+    }
+    fiv() {
+        let t = 0;
+        for (const i of this.GetAllActivityMap().values()) {
+            var e;
+            i.Type === Protocol_1.Aki.Protocol.uks.Proto_NewbieCourseV2 && i instanceof ActivityNewbieCourseV2Data_1.ActivityNewbieCourseV2Data && 0 < (e = i.GetProtocolBeginOpenTime()) && (0 === t || e < t) && (t = e)
+        }
+        return t
+    }
+    viv(t, e) {
+        for (const i of t)
+            if (!i.IsLineType && void 0 !== i.Id && i.Activities?.some(t => t.LocalConfig?.FilterTabType === e)) return i.Id
+    }
+    GetDefaultOpenTabId(t) {
+        if (t?.length) {
+            var e = this.giv() ? ActivityCommonDefine_1.ACTIVITY_NEWBIE_FILTER_TAB_TYPE : ActivityCommonDefine_1.ACTIVITY_RECOMMEND_FILTER_TAB_TYPE,
+                e = this.viv(t, e);
+            if (void 0 !== e) return e;
+            for (const i of t)
+                if (!i.IsLineType) return i.Id
+        }
     }
     GetIfShowActivity() {
         return !!this.GetIfFunctionOpen()
@@ -256,10 +286,10 @@ class ActivityModel extends ModelBase_1.ModelBase {
             s = t.EndLimitTime;
         let a = "",
             v = !0,
-            h = 0;
-        var _ = t.LocalConfig,
-            c = _ ? _.TimeIsDisplay : 0;
-        return _?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_LimitToPermanent ? (t = t.CheckIfInLimitTime(), (v = i && t) && (1 === c ? (h = 0, a = this.q5e) : 0 === c && (h = s, a = this.R$p))) : (_?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_Permanent || _?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_TimeLimited && (0 !== n && 0 !== o && (v = !0, h = r ? n : o, a = r ? this.O5e : this.N5e), 0 === n && 0 !== o && (v = !0, h = o, a = this.N5e), 0 === n) && 0 === o) && (v = 1 === c, a = this.q5e), v && 0 < h && (a = this.GetRemainTimeText(h, e ?? a) ?? ""), [v, a, h]
+            _ = 0;
+        var h = t.LocalConfig,
+            c = h ? h.TimeIsDisplay : 0;
+        return h?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_LimitToPermanent ? (t = t.CheckIfInLimitTime(), (v = i && t) && (1 === c ? (_ = 0, a = this.q5e) : 0 === c && (_ = s, a = this.VJp))) : (h?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_Permanent || h?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_TimeLimited && (0 !== n && 0 !== o && (v = !0, _ = r ? n : o, a = r ? this.O5e : this.N5e), 0 === n && 0 !== o && (v = !0, _ = o, a = this.N5e), 0 === n) && 0 === o) && (v = 1 === c, a = this.q5e), v && 0 < _ && (a = this.GetRemainTimeText(_, e ?? a) ?? ""), [v, a, _]
     }
     GetRemainTimeText(t, e) {
         var i = TimeUtil_1.TimeUtil.GetServerTime(),

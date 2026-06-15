@@ -122,9 +122,6 @@ class FlowController extends ControllerWithAssistantBase_1.ControllerWithAssista
     static EnableSkip(t) {
         this.cYt(2).EnableSkip(t)
     }
-    static IsSkipEnabled() {
-        return this.cYt(2).IsSkipEnabled()
-    }
     static CheckCanSkipTmp() {
         return this.cYt(2).CheckCanSkipTmp()
     }

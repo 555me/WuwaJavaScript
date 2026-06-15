@@ -39,7 +39,7 @@ let SceneItemPhysicalAttachComponent = SceneItemPhysicalAttachComponent_1 = clas
         return this.Lo = t, !0
     }
     OnStart() {
-        return this.Hte = this.Entity.GetComponent(217), this.Qln = this.Hte.Owner?.GetComponentByClass(UE.StaticMeshComponent.StaticClass()), this.Xln = this.Entity.GetComponent(167), this.Xln.RegisterComponent(this), this.mSe(), !0
+        return this.Hte = this.Entity.GetComponent(218), this.Qln = this.Hte.Owner?.GetComponentByClass(UE.StaticMeshComponent.StaticClass()), this.Xln = this.Entity.GetComponent(168), this.Xln.RegisterComponent(this), this.mSe(), !0
     }
     OnActivate() {
         this.o1n(), StringUtils_1.StringUtils.IsEmpty(this.Lo?.EffectPath) || this.r1n(), this.zln.DeepCopy(this.Hte.ActorLocationProxy), this.Hte?.GetPrimitiveComponent().SetCollisionObjectType(QueryTypeDefine_1.KuroCollisionChannel.Pawn)
@@ -108,5 +108,5 @@ let SceneItemPhysicalAttachComponent = SceneItemPhysicalAttachComponent_1 = clas
         void 0 !== this.Yln && (this.Yln.K2_DetachFromActor(1, 1, 1), ActorSystem_1.ActorSystem.Put("SceneItemPhysicalAttachComponent.ClearActors1", this.Yln), this.Yln = void 0), void 0 !== this.rvi && (EffectSystem_1.EffectSystem.StopEffectById(this.rvi, "[SceneItemPhysicalAttachComponent.ClearActors3]", !0), this.rvi = void 0), void 0 !== this.Hnr && (this.Hnr.K2_DetachFromActor(1, 1, 1), ActorSystem_1.ActorSystem.Put("SceneItemPhysicalAttachComponent.ClearActors4", this.Hnr), this.Hnr = void 0), void 0 !== this.Jln && (ActorSystem_1.ActorSystem.Put("SceneItemPhysicalAttachComponent.ClearActors2", this.Jln), this.Jln = void 0)
     }
 };
-SceneItemPhysicalAttachComponent = SceneItemPhysicalAttachComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(237)], SceneItemPhysicalAttachComponent), exports.SceneItemPhysicalAttachComponent = SceneItemPhysicalAttachComponent;
+SceneItemPhysicalAttachComponent = SceneItemPhysicalAttachComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(238)], SceneItemPhysicalAttachComponent), exports.SceneItemPhysicalAttachComponent = SceneItemPhysicalAttachComponent;
 //# sourceMappingURL=SceneItemPhysicalAttachComponent.js.map

@@ -12,7 +12,7 @@ const Log_1 = require("../../../../Core/Common/Log"),
     TICK_INTERVAL_FRAME_AT_MORE = 2;
 class BuffItemContainer {
     constructor() {
-        this.dkn = [], this.Ckn = new Map, this.gkn = new Map, this.fkn = [], this._nt = [], this.nQp = new BuffItemPool_1.BuffItemPool, this.pkn = void 0, this.aa = 0, this.rJl = !1, this.YLe = !1, this.y4u = !1, this.S4u = void 0, this.m1t = void 0, this.vkn = void 0, this.PGl = 0
+        this.dkn = [], this.Ckn = new Map, this.gkn = new Map, this.fkn = [], this._nt = [], this.so0 = new BuffItemPool_1.BuffItemPool, this.pkn = void 0, this.aa = 0, this.rJl = !1, this.YLe = !1, this.y4u = !1, this.S4u = void 0, this.m1t = void 0, this.vkn = void 0, this.PGl = 0
     }
     Init(t, i = MAX_ITEM_COUNT, s = !1, h = !1, e = !1, r = void 0) {
         this.pkn = t, this.aa = i, this.rJl = s, this.YLe = h, this.y4u = e, this.S4u = r, this.M4u()
@@ -28,12 +28,12 @@ class BuffItemContainer {
             }
             for (let t = this._nt.length - 1; 0 <= t; t--) {
                 var h = this._nt[t];
-                h.TickHiding(i) || (this._nt.splice(t, 1), h.GetRootItem().SetHierarchyIndex(this.dkn.length + this._nt.length), this.nQp.RecycleBuffItem(h))
+                h.TickHiding(i) || (this._nt.splice(t, 1), h.GetRootItem().SetHierarchyIndex(this.dkn.length + this._nt.length), this.so0.RecycleBuffItem(h))
             }
         }
     }
     RefreshBuff(t) {
-        this.ClearAll(), t?.IsInit ? (this.m1t = t.Entity.GetComponent(187), this.vkn = t.Entity.GetComponent(205), t = t.Entity.GetComponent(23), this.Fah(t), this.YLe && (t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(242)) && this.Fah(t)) : (this.m1t = void 0, this.vkn = void 0)
+        this.ClearAll(), t?.IsInit ? (this.m1t = t.Entity.GetComponent(188), this.vkn = t.Entity.GetComponent(206), t = t.Entity.GetComponent(23), this.Fah(t), this.YLe && (t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(243)) && this.Fah(t)) : (this.m1t = void 0, this.vkn = void 0)
     }
     Fah(t) {
         for (const s of t.GetAllCurrentCueRef()) {
@@ -88,7 +88,7 @@ class BuffItemContainer {
         return i = i || this.vkn?.GetFormationBuffComp()?.GetBuffByHandle(t)
     }
     cst(t) {
-        return this.nQp.GetBuffItem(this.pkn, t)
+        return this.so0.GetBuffItem(this.pkn, t)
     }
     mst(t, i, s = !1) {
         var h = t.BuffItem;
@@ -96,7 +96,7 @@ class BuffItemContainer {
     }
     DeactivateBuffItem(t, i = !1) {
         var s = t.BuffItem;
-        s && (t.BuffItem = void 0, i ? (s.DeactivateWithCloseAnim(), this._nt.push(s)) : (s.Deactivate(), s.GetRootItem().SetHierarchyIndex(this.dkn.length + this._nt.length), this.nQp.RecycleBuffItem(s)))
+        s && (t.BuffItem = void 0, i ? (s.DeactivateWithCloseAnim(), this._nt.push(s)) : (s.Deactivate(), s.GetRootItem().SetHierarchyIndex(this.dkn.length + this._nt.length), this.so0.RecycleBuffItem(s)))
     }
     M4u() {
         this.S4u && this.S4u.SetUIActive(this.dkn.length > this.aa)
@@ -105,7 +105,7 @@ class BuffItemContainer {
         for (const t of this.dkn) t.BuffItem?.DestroyCompatible();
         this.dkn.length = 0, this.Ckn.clear(), this.gkn.clear(), this.fkn.length = 0;
         for (const i of this._nt) i.Deactivate(), i.DestroyCompatible();
-        this._nt.length = 0, this.nQp.Clear(), this.PGl = 0
+        this._nt.length = 0, this.so0.Clear(), this.PGl = 0
     }
 }
 exports.BuffItemContainer = BuffItemContainer;

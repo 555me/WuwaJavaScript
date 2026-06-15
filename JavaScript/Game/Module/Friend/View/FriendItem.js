@@ -109,7 +109,7 @@ class FriendItem extends GridProxyAbstract_1.GridProxyAbstract {
         this.w8t(), e && (this.g8t.RefreshByHeadPhotoId(e.PlayerHeadPhoto), this.GetText(3).SetText("Lv." + e.PlayerLevel.toString()), this.SLc ? this.gLt?.GetRootItem().SetUIActive(!1) : this.gLt?.Refresh(e.PlayerTitleId, e.PlayerTitleStarLevel, e.PlayerSex)), this.B8t()
     }
     w8t() {
-        this.RefreshMute(), this._Ge(), this.P5e(), this.b8t(), this.q8t(), this.x8t(), this.G8t(), this.N8t(), this.O8t(), this.Or0(), this.sPa()
+        this.RefreshMute(), this._Ge(), this.P5e(), this.b8t(), this.q8t(), this.x8t(), this.G8t(), this.N8t(), this.O8t(), this.wA0(), this.sPa()
     }
     N8t() {
         this.GetText(9).SetText(this.f8t().Signature), this.GetItem(13).SetUIActive(0 < this.f8t().Signature.length)
@@ -167,7 +167,7 @@ class FriendItem extends GridProxyAbstract_1.GridProxyAbstract {
     sPa() {
         !ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() || "" !== this.f8t()?.GetSdkUserId() ? this.GetItem(19)?.SetUIActive(!1) : this.GetItem(19)?.SetUIActive(!0)
     }
-    Or0() {
+    wA0() {
         var e;
         ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (e = "" !== this.f8t()?.GetSdkUserId(), this.GetTexture(17)?.SetUIActive(e), this.GetText(18)?.SetUIActive(e), e && (e = this.f8t()?.GetSdkOnlineId() ?? "", this.GetText(18)?.SetText(e)), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyLogoTexturePath("40"), this.SetTextureByPath(e, this.GetTexture(17)), e = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyTextColor(1), this.GetText(18)?.SetColor(UE.Color.FromHex(e))) : (this.GetTexture(17)?.SetUIActive(!1), this.GetText(18)?.SetUIActive(!1))
     }

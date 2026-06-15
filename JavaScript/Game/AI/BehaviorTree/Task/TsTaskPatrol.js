@@ -26,7 +26,7 @@ class TsTaskPatrol extends TsTaskAbortImmediatelyBase_1.default {
     ReceiveExecuteAI(t, i) {
         this.InitTsVariables();
         var s, e = t.AiController;
-        e ? (this.PatrolLogic = e.AiPatrol, this.PatrolConfig = this.PatrolLogic.GetConfig(), this.PatrolConfig && (this.Entity = e.CharAiDesignComp.Entity, this.MoveComp = this.Entity.GetComponent(50), this.StateComp = this.Entity.GetComponent(113), this.ActorComp = e.CharActorComp, this.PatrolConfig.ContainZ && e.CharActorComp?.Actor.KuroSetMovementMode({
+        e ? (this.PatrolLogic = e.AiPatrol, this.PatrolConfig = this.PatrolLogic.GetConfig(), this.PatrolConfig && (this.Entity = e.CharAiDesignComp.Entity, this.MoveComp = this.Entity.GetComponent(50), this.StateComp = this.Entity.GetComponent(114), this.ActorComp = e.CharActorComp, this.PatrolConfig.ContainZ && e.CharActorComp?.Actor.KuroSetMovementMode({
             Mode: 5,
             Context: "[TsTaskPatrol.ReceiveExecuteAI]"
         }), this.HandleMoveEnd || (this.HandleMoveEnd = t => {

@@ -11,12 +11,12 @@ class TsAnimNotifyStateWeaponHangWithTag extends UE.KuroAnimNotifyState {
     Constructor() {}
     K2_NotifyBegin(t, i, e) {
         var s, t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !(!(s = t?.CharacterActorComponent?.Entity?.GetComponent(220)) || !s.HasTag(this.ActivateTag.TagId) || ((t?.CharacterActorComponent?.Entity?.GetComponent(88))?.ChangeWeaponHangState(this.Id, this.新的挂载点名, this.挂载相对位置, this.缓冲时间, "TsAnimNotifyStateWeaponHangWithTag.NotifyBegin"), 0))
+        return t instanceof TsBaseCharacter_1.default && !(!(s = t?.CharacterActorComponent?.Entity?.GetComponent(221)) || !s.HasTag(this.ActivateTag.TagId) || ((t?.CharacterActorComponent?.Entity?.GetComponent(88))?.ChangeWeaponHangState(this.Id, this.新的挂载点名, this.挂载相对位置, this.缓冲时间, "TsAnimNotifyStateWeaponHangWithTag.NotifyBegin"), 0))
     }
     K2_NotifyEnd(t, i) {
         t = t.GetOwner();
         if (t instanceof TsBaseCharacter_1.default) {
-            var e = t?.CharacterActorComponent?.Entity?.GetComponent(220);
+            var e = t?.CharacterActorComponent?.Entity?.GetComponent(221);
             if (!e || !e.HasTag(this.ActivateTag.TagId)) return !1;
             e = t?.CharacterActorComponent?.Entity?.GetComponent(88);
             if (!e?.Valid) return !1;

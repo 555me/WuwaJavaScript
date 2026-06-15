@@ -44,7 +44,7 @@ class PatrolMovePointsLogic {
     }
     czo(t) {
         this.Hte.SkeletalMesh?.SetVisibility(!t.IsHide);
-        var i, s = this.Hte.Entity.GetComponent(220);
+        var i, s = this.Hte.Entity.GetComponent(221);
         s && (i = -841499802, t.IsHide ? s.HasTag(i) || s.AddTag(i) : s.HasTag(i) && s.RemoveTag(i))
     }
     UpdatePreIndex() {

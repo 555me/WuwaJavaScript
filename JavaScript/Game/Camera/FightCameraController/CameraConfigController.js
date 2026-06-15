@@ -73,12 +73,12 @@ class CameraConfigController extends CameraControllerBase_1.CameraControllerBase
     set SelfCharacterEntity(t) {
         if (this.Ole !== t) {
             if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "CharacterChange", ["old", this.Ole?.Id], ["new", t?.Id]), this.Ole?.Valid) {
-                var i = this.Ole.Entity.GetComponent(220);
+                var i = this.Ole.Entity.GetComponent(221);
                 if (i?.Valid)
                     for (var [, s] of this.Ple) i.RemoveTagAddOrRemoveListener(s.Tag.TagId, this.OXa)
             }
             if (t?.Valid) {
-                var h = t.Entity.GetComponent(220);
+                var h = t.Entity.GetComponent(221);
                 if (h?.Valid)
                     for (var [, e] of this.Ple) h.AddTagAddOrRemoveListener(e.Tag.TagId, this.OXa)
             }
@@ -91,12 +91,12 @@ class CameraConfigController extends CameraControllerBase_1.CameraControllerBase
     set FloatCharacterEntity(t) {
         if (this.cDn !== t) {
             if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "FloatCharacterChange", ["old", this.cDn?.Id], ["new", t?.Id]), this.cDn?.Valid) {
-                var i = this.cDn.Entity.GetComponent(220);
+                var i = this.cDn.Entity.GetComponent(221);
                 if (i?.Valid)
                     for (var [, s] of this.Ltc) i.RemoveTagAddOrRemoveListener(s.Tag.TagId, this.Rtc)
             }
             if (t?.Valid) {
-                var h = t.Entity.GetComponent(220);
+                var h = t.Entity.GetComponent(221);
                 if (h?.Valid)
                     for (var [, e] of this.Ltc) h.AddTagAddOrRemoveListener(e.Tag.TagId, this.Rtc)
             }
@@ -108,12 +108,12 @@ class CameraConfigController extends CameraControllerBase_1.CameraControllerBase
         if (this.Hle === t) this.jle !== i && (s = !0);
         else {
             if (this.Hle?.Valid) {
-                var h = this.Hle.GetComponent(220);
+                var h = this.Hle.GetComponent(221);
                 if (h?.Valid)
                     for (var [, e] of this.xle) h.RemoveTagAddOrRemoveListener(e.Tag.TagId, this.Wle)
             }
             if (t?.Valid) {
-                var o = t.GetComponent(220);
+                var o = t.GetComponent(221);
                 if (o?.Valid)
                     for (var [, a] of this.xle) o.AddTagAddOrRemoveListener(a.Tag.TagId, this.Wle)
             }
@@ -132,7 +132,7 @@ class CameraConfigController extends CameraControllerBase_1.CameraControllerBase
     }
     EnableHookConfig(t, i = void 0) {
         var s, h = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t);
-        for (const e of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0)) e?.Valid && (s = e.Entity.GetComponent(220)) && (void 0 === i || s.HasTag(i) || s.AddTag(i), s.HasTag(h) && s.RemoveTag(h), s.AddTag(h), CameraController_1.CameraController.FightCamera.LogicComponent.CameraConfigController.AdjustCameraEntityHandleSet.add(e));
+        for (const e of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(!0)) e?.Valid && (s = e.Entity.GetComponent(221)) && (void 0 === i || s.HasTag(i) || s.AddTag(i), s.HasTag(h) && s.RemoveTag(h), s.AddTag(h), this.AdjustCameraEntityHandleSet.add(e));
         this.AdjustCameraTagMap.set(t, i)
     }
     DisableHookConfig(i = void 0) {
@@ -140,7 +140,7 @@ class CameraConfigController extends CameraControllerBase_1.CameraControllerBase
             this.o1e(t, i)
         });
         for (const t of this.AdjustCameraEntityHandleSet) {
-            const s = t?.Entity?.GetComponent(220);
+            const s = t?.Entity?.GetComponent(221);
             s && (Object.values(IAction_1.EAdjustPlayerCamera).forEach(t => {
                 s.RemoveTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t))
             }), s.RemoveTag(noAimGameplayTag))
@@ -149,7 +149,7 @@ class CameraConfigController extends CameraControllerBase_1.CameraControllerBase
     }
     DisableHookConfigByType(t) {
         for (const s of this.AdjustCameraEntityHandleSet) {
-            var i = s?.Entity?.GetComponent(220);
+            var i = s?.Entity?.GetComponent(221);
             i && (i.RemoveTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t)), i.RemoveTag(noAimGameplayTag))
         }
         this.AdjustCameraTagMap.delete(t)
@@ -174,17 +174,17 @@ class CameraConfigController extends CameraControllerBase_1.CameraControllerBase
             let t = this.Gle.get(i);
             if (!t) {
                 if ((t = new DtCameraConfig(i)).SetToConfigs(this.Ple, this.xle, this.Ltc, this.e1e), this.Gle.set(i, t), this.Ole?.Valid) {
-                    var s = this.Ole.Entity.GetComponent(220);
+                    var s = this.Ole.Entity.GetComponent(221);
                     if (s?.Valid)
                         for (const n of t.SubValidKeys) s.AddTagAddOrRemoveListener(n, this.OXa)
                 }
                 if (this.Hle?.Valid) {
-                    var h = this.Hle.GetComponent(220);
+                    var h = this.Hle.GetComponent(221);
                     if (h?.Valid)
                         for (const g of t.FocusValidKeys) h.AddTagAddOrRemoveListener(g, this.Wle)
                 }
                 if (this.FloatCharacterEntity?.Valid) {
-                    var e = this.cDn.Entity.GetComponent(220);
+                    var e = this.cDn.Entity.GetComponent(221);
                     if (e?.Valid)
                         for (const C of t.AccompanyValidKeys) e.AddTagAddOrRemoveListener(C, this.Rtc)
                 }
@@ -212,17 +212,17 @@ class CameraConfigController extends CameraControllerBase_1.CameraControllerBase
             if (e) {
                 if (--e.ReferenceCount, 0 === e.ReferenceCount) {
                     if (this.Ole?.Valid) {
-                        var o = this.Ole.Entity.GetComponent(220);
+                        var o = this.Ole.Entity.GetComponent(221);
                         if (o?.Valid)
                             for (const n of e.SubValidKeys) o.RemoveTagAddOrRemoveListener(n, this.OXa)
                     }
                     if (this.Hle?.Valid) {
-                        var a = this.Hle.GetComponent(220);
+                        var a = this.Hle.GetComponent(221);
                         if (a?.Valid)
                             for (const g of e.FocusValidKeys) a.RemoveTagAddOrRemoveListener(g, this.Wle)
                     }
                     if (this.cDn?.Valid) {
-                        var r = this.cDn.Entity.GetComponent(220);
+                        var r = this.cDn.Entity.GetComponent(221);
                         if (r?.Valid)
                             for (const C of e.AccompanyValidKeys) r.RemoveTagAddOrRemoveListener(C, this.Rtc)
                     }

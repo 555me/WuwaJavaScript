@@ -93,6 +93,7 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
             case 4:
             case 5:
             case 7:
+            case 9:
             case 8:
                 this.xwr(e, t, void 0, o);
                 break;

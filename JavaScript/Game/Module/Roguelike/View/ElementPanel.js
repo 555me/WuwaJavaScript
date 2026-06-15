@@ -54,7 +54,7 @@ class ElementPanel extends UiPanelBase_1.UiPanelBase {
                 case 0:
                     this.GetExtendToggle(5).SetToggleState(0), this.GetItem(4).SetUIActive(!1)
             }
-        }, this.Urp = () => {
+        }, this.Drp = () => {
             this.GetExtendToggle(5).SetToggleState(0, !0)
         }
     }
@@ -70,7 +70,7 @@ class ElementPanel extends UiPanelBase_1.UiPanelBase {
         ], this.BtnBindInfo = [
             [5, this.tho],
             [0, this.iho],
-            [6, this.Urp]
+            [6, this.Drp]
         ]
     }
     async OnBeforeStartAsync() {

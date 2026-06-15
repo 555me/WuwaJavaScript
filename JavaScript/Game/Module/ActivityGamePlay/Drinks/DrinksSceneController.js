@@ -135,7 +135,7 @@ class DrinksSceneController {
     }
     PlayShowDrinks() {
         this.IsJump = !1, UiCameraAnimationController_1.UiCameraAnimationController.ExitUiCameraMode(), this.SimpleSequenceActor.PlayToMark("H", void 0, void 0, new RefCompDefine_1.PlayRateStruct, !1), TimerSystem_1.TimerSystem.Delay(() => {
-            var i = ControllerHolder_1.ControllerHolder.CameraController.SceneCamera?.DisplayComponent?.CurSceneSubCamera;
+            var i = ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera?.DisplayComponent?.CurSceneSubCamera;
             this.SceneCamera = i?.Camera
         }, 200)
     }

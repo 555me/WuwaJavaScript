@@ -25,7 +25,7 @@ const Log_1 = require("../../../Core/Common/Log"),
 class UnopenedAreaPullback {
     constructor() {
         this.pLe = "Input Limited Action", this.rBe = TOLERANCE_DISTANCE * DISTANCE_FACOR, this.nBe = !1, this.sBe = !1, this.aBe = !1, this.hBe = !1, this.lBe = void 0, this._Be = Vector_1.Vector.Create(), this.uBe = Vector_1.Vector.Create(), this.jye = Vector_1.Vector.Create(), this.RTe = Vector_1.Vector.Create(), this.Hte = void 0, this.cBe = void 0, this.mBe = void 0, this.dBe = void 0, this.xie = (e, t) => {
-            this.hBe && (this.CBe(e), this.sBe && (t?.Valid && (t.Entity.GetComponent(191).StopMoveToLocation("UnopenedAreaPullback.OnChangeRole"), this.gBe(t, !1)), this.gBe(e, !0), this.fBe(e)), t?.Valid && EventSystem_1.EventSystem.EmitWithTarget(t.Entity, EventDefine_1.EEventName.OnEnterOrExitUnopenedArea, !1), e?.Valid) && EventSystem_1.EventSystem.EmitWithTarget(e.Entity, EventDefine_1.EEventName.OnEnterOrExitUnopenedArea, !0)
+            this.hBe && (this.CBe(e), this.sBe && (t?.Valid && (t.Entity.GetComponent(192).StopMoveToLocation("UnopenedAreaPullback.OnChangeRole"), this.gBe(t, !1)), this.gBe(e, !0), this.fBe(e)), t?.Valid && EventSystem_1.EventSystem.EmitWithTarget(t.Entity, EventDefine_1.EEventName.OnEnterOrExitUnopenedArea, !1), e?.Valid) && EventSystem_1.EventSystem.EmitWithTarget(e.Entity, EventDefine_1.EEventName.OnEnterOrExitUnopenedArea, !0)
         }
     }
     Tick(e) {
@@ -41,7 +41,7 @@ class UnopenedAreaPullback {
     }
     vBe() {
         this.sBe = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 42, "开始执行拉回移动操作,禁用玩家输入");
-        var e = this.dBe?.Entity?.GetComponent(246)?.IsOnVehicle ?? !1;
+        var e = this.dBe?.Entity?.GetComponent(247)?.IsOnVehicle ?? !1;
         this.SBe(!0, e), this.yBe(!1), this.IBe(), e || this.fBe(this.dBe)
     }
     EBe() {
@@ -60,7 +60,7 @@ class UnopenedAreaPullback {
     }
     fBe(e) {
         this.DBe(e);
-        var e = e.Entity.GetComponent(191),
+        var e = e.Entity.GetComponent(192),
             t = {
                 Index: 0,
                 Position: this._Be
@@ -79,7 +79,7 @@ class UnopenedAreaPullback {
         }, "UnopenedAreaPullback.MoveToEnterLocation")
     }
     DBe(e) {
-        (e.Entity?.CheckGetComponent(188))?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && (e.Entity?.GetComponent(38))?.ClimbPress(!0)
+        (e.Entity?.CheckGetComponent(189))?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && (e.Entity?.GetComponent(38))?.ClimbPress(!0)
     }
     RBe() {
         ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() || (this.sBe && this.EBe(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 42, "在未开放区域待太久，开始传送"), this.UBe())
@@ -90,7 +90,7 @@ class UnopenedAreaPullback {
         })
     }
     TBe(e) {
-        var t = e.Entity.GetComponent(191),
+        var t = e.Entity.GetComponent(192),
             t = (t.StopMove(!1, "UnopenedAreaPullback.OnChangeRole"), t.StopMoveWithCallback(1, "UnopenedAreaPullback.OnChangeRole"), e.Entity.GetComponent(69));
         t.ClearMoveVectorCache(), t.SetActive(!0), this.gBe(e, !1), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()
     }
@@ -100,10 +100,10 @@ class UnopenedAreaPullback {
         e.ClearMoveVectorCache(), e.SetActive(!1), this.gBe(this.dBe, !0), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()
     }
     CBe(e) {
-        e && e.Valid ? this.dBe = e : this.dBe = ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId), this.Hte = this.dBe.Entity.GetComponent(3), this.cBe = this.dBe.Entity.GetComponent(45), this.mBe = this.dBe.Entity.GetComponent(188)
+        e && e.Valid ? this.dBe = e : this.dBe = ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId), this.Hte = this.dBe.Entity.GetComponent(3), this.cBe = this.dBe.Entity.GetComponent(45), this.mBe = this.dBe.Entity.GetComponent(189)
     }
     ABe(e, t) {
-        var i = this.Hte.Entity.GetComponent(220);
+        var i = this.Hte.Entity.GetComponent(221);
         0 === e || i?.HasTag(-2100129479) ? this.Hte.Actor.KuroSetMovementMode({
             Mode: 1,
             CustomMode: t,
@@ -130,7 +130,7 @@ class UnopenedAreaPullback {
     }
     gBe(e, t) {
         var i;
-        e && e.Valid && (t && ((i = e.Entity.GetComponent(220))?.AddTag(-1697149502), i?.AddTag(-541178966), i?.AddTag(-542518289)), t || ((i = e.Entity.GetComponent(220))?.RemoveTag(-1697149502), i?.RemoveTag(-541178966), i?.RemoveTag(-542518289)))
+        e && e.Valid && (t && ((i = e.Entity.GetComponent(221))?.AddTag(-1697149502), i?.AddTag(-541178966), i?.AddTag(-542518289)), t || ((i = e.Entity.GetComponent(221))?.RemoveTag(-1697149502), i?.RemoveTag(-541178966), i?.RemoveTag(-542518289)))
     }
     get GetInPullback() {
         return this.sBe
