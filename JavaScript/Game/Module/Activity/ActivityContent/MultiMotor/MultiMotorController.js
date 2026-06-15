@@ -39,6 +39,7 @@ class MultiMotorController extends ActivityControllerBase_1.ActivityControllerBa
                     var i, a = o.TaskDataMap.get(_.gps);
                     a ? a.RefreshByTaskInfo(_) : (a = new MultiMotorData_1.MultiMotorTaskData(_.gps), i = ConfigManager_1.ConfigManager.MultiMotorConfig.GetMotorLevelTaskByTaskId(_.gps), a.LevelId = i?.LevelId ?? 0, o.TaskDataMap.set(_.gps, a))
                 }
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, o.Id)
             } else Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 5, "联机摩托跑酷活动数据不存在")
         }, this.zWp = e => {
             ModelManager_1.ModelManager.MultiMotorModel.StartFlowTime = MathUtils_1.MathUtils.LongToNumber(e.cps), UiManager_1.UiManager.IsViewOpen("MultiMotorMainView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MultiMotorStart) : this.Eh0 = !0

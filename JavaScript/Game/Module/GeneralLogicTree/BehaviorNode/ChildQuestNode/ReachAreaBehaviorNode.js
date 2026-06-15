@@ -35,24 +35,26 @@ class ReachAreaBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase {
         if (!super.OnCreate(e)) return !1;
         e = e.Condition;
         if (e.Type !== IQuest_1.EChildQuest.ReachArea) return !1;
+        if (!this.Blackboard) return !1;
         this.wDe = e.EntityId, this.a$t = e.MatchRoleOption, this.ConditionGrop = e.PreConditions, this.EffectPathKey = e.EffectPath;
-        var t = e.RangeEntityId ? ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e.RangeEntityId) : void 0,
-            i = e.RangeEntities;
-        if (this.OJa = void 0 !== i && 0 < i.length, this.OJa) {
+        var t = 125000120 === this.Blackboard.TreeConfigId ? this.Blackboard.DungeonId : void 0,
+            i = e.RangeEntityId ? ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e.RangeEntityId, t) : void 0,
+            t = e.RangeEntities;
+        if (this.OJa = void 0 !== t && 0 < t.length, this.OJa) {
             this.vFu = [];
-            for (const l of i) this.vFu.push(l)
+            for (const l of t) this.vFu.push(l)
         }
-        if (t) {
+        if (i) {
             this._$t = e.Range;
-            var r = (0, IComponent_1.getComponent)(t.ComponentsData, "RangeComponent"),
-                s = (this.m$t = r.Shape.Type, t.Transform.Pos);
+            var r = (0, IComponent_1.getComponent)(i.ComponentsData, "RangeComponent"),
+                s = (this.m$t = r.Shape.Type, i.Transform.Pos);
             switch (r.Shape.Type) {
                 case "Sphere":
                     var h = r.Shape.Center;
                     this.l$t = Vector_1.Vector.Create(s.X + (h?.X ?? 0), s.Y + (h?.Y ?? 0), s.Z + (h?.Z ?? 0)), this._$t = r.Shape.Radius;
                     break;
                 case "Box":
-                    var h = t.Transform.Rot,
+                    var h = i.Transform.Rot,
                         o = r.Shape.Center,
                         a = r.Shape.Size,
                         n = r.Shape.Rotator,

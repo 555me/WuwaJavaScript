@@ -4574,6 +4574,45 @@
 				"Functions": []
 			},
 			{
+				"ClassPathName": "/Script/KuroBackgroundDownload.KuroRequestDownloadInfo",
+				"JsName": "KuroRequestDownloadInfo",
+				"ObfuscationName": "KuroRequestDownloadInfo",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "FileName",
+						"ObfuscationName": "FileName",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "Url",
+						"ObfuscationName": "Url",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "SavePath",
+						"ObfuscationName": "SavePath",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "Size",
+						"ObfuscationName": "Size",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "HashString",
+						"ObfuscationName": "HashString",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
+				"Functions": []
+			},
+			{
 				"ClassPathName": "/Script/KuroEditorRuntime.ReadFileData",
 				"JsName": "ReadFileData",
 				"ObfuscationName": "ReadFileData",
@@ -5173,45 +5212,6 @@
 					{
 						"PropertyName": "SkillMessageId",
 						"ObfuscationName": "SkillMessageId",
-						"IsWrapper": true,
-						"IsCache": false
-					}
-				],
-				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/KuroBackgroundDownload.KuroRequestDownloadInfo",
-				"JsName": "KuroRequestDownloadInfo",
-				"ObfuscationName": "KuroRequestDownloadInfo",
-				"IsWrapper": true,
-				"Properties": [
-					{
-						"PropertyName": "FileName",
-						"ObfuscationName": "FileName",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "Url",
-						"ObfuscationName": "Url",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "SavePath",
-						"ObfuscationName": "SavePath",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "Size",
-						"ObfuscationName": "Size",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "HashString",
-						"ObfuscationName": "HashString",
 						"IsWrapper": true,
 						"IsCache": false
 					}
@@ -34662,6 +34662,114 @@
 				"Functions": []
 			},
 			{
+				"ClassPathName": "/Script/KuroPushSdk.KuroPushObject",
+				"JsName": "KuroPushObject",
+				"ObfuscationName": "KuroPushObject",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "PushSdkMessageBluePrintDelegate",
+						"ObfuscationName": "PushSdkMessageBluePrintDelegate",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "AllowedNotificationsDelegate",
+						"ObfuscationName": "AllowedNotificationsDelegate",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
+				"Functions": []
+			},
+			{
+				"ClassPathName": "/Script/KuroPushSdk.KuroPushSdkStaticLibrary",
+				"JsName": "KuroPushSdkStaticLibrary",
+				"ObfuscationName": "KuroPushSdkStaticLibrary",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "TurnOnPush",
+						"ObfuscationName": "TurnOnPush",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "TurnOffPush",
+						"ObfuscationName": "TurnOffPush",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "StartPushSdk",
+						"ObfuscationName": "StartPushSdk",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SetTag",
+						"ObfuscationName": "SetTag",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "ResetBudge",
+						"ObfuscationName": "ResetBudge",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "RegistRemoteNotification",
+						"ObfuscationName": "RegistRemoteNotification",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "PushLocalNotification",
+						"ObfuscationName": "PushLocalNotification",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "OpenNotification",
+						"ObfuscationName": "OpenNotification",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "IsPushTurnOn",
+						"ObfuscationName": "IsPushTurnOn",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "Init",
+						"ObfuscationName": "Init",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetPushObject",
+						"ObfuscationName": "GetPushObject",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetClientId",
+						"ObfuscationName": "GetClientId",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "AreNotificationEnable",
+						"ObfuscationName": "AreNotificationEnable",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
 				"ClassPathName": "/Script/KuroEditorThumbnail.KuroThumbnailLibrary",
 				"JsName": "KuroThumbnailLibrary",
 				"ObfuscationName": "KuroThumbnailLibrary",
@@ -35410,114 +35518,6 @@
 				]
 			},
 			{
-				"ClassPathName": "/Script/KuroPushSdk.KuroPushObject",
-				"JsName": "KuroPushObject",
-				"ObfuscationName": "KuroPushObject",
-				"IsWrapper": true,
-				"Properties": [
-					{
-						"PropertyName": "PushSdkMessageBluePrintDelegate",
-						"ObfuscationName": "PushSdkMessageBluePrintDelegate",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "AllowedNotificationsDelegate",
-						"ObfuscationName": "AllowedNotificationsDelegate",
-						"IsWrapper": true,
-						"IsCache": false
-					}
-				],
-				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/KuroPushSdk.KuroPushSdkStaticLibrary",
-				"JsName": "KuroPushSdkStaticLibrary",
-				"ObfuscationName": "KuroPushSdkStaticLibrary",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "TurnOnPush",
-						"ObfuscationName": "TurnOnPush",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "TurnOffPush",
-						"ObfuscationName": "TurnOffPush",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "StartPushSdk",
-						"ObfuscationName": "StartPushSdk",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SetTag",
-						"ObfuscationName": "SetTag",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "ResetBudge",
-						"ObfuscationName": "ResetBudge",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "RegistRemoteNotification",
-						"ObfuscationName": "RegistRemoteNotification",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "PushLocalNotification",
-						"ObfuscationName": "PushLocalNotification",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "OpenNotification",
-						"ObfuscationName": "OpenNotification",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "IsPushTurnOn",
-						"ObfuscationName": "IsPushTurnOn",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "Init",
-						"ObfuscationName": "Init",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetPushObject",
-						"ObfuscationName": "GetPushObject",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetClientId",
-						"ObfuscationName": "GetClientId",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "AreNotificationEnable",
-						"ObfuscationName": "AreNotificationEnable",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
 				"ClassPathName": "/Script/ReactUMG.ReactWidget",
 				"JsName": "ReactWidget",
 				"ObfuscationName": "ReactWidget",
@@ -35753,6 +35753,21 @@
 				]
 			},
 			{
+				"ClassPathName": "/Script/KuroAutomationTool.KuroAutomationBlueprintLibrary",
+				"JsName": "KuroAutomationBlueprintLibrary",
+				"ObfuscationName": "KuroAutomationBlueprintLibrary",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "CallMemoryOverrun",
+						"ObfuscationName": "CallMemoryOverrun",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
 				"ClassPathName": "/Script/LGUIEditor.LGUIEditorBPLibrary",
 				"JsName": "LGUIEditorBPLibrary",
 				"ObfuscationName": "LGUIEditorBPLibrary",
@@ -35810,15 +35825,273 @@
 				]
 			},
 			{
-				"ClassPathName": "/Script/KuroAutomationTool.KuroAutomationBlueprintLibrary",
-				"JsName": "KuroAutomationBlueprintLibrary",
-				"ObfuscationName": "KuroAutomationBlueprintLibrary",
+				"ClassPathName": "/Script/KuroPakKey.KuroPakKeyLibrary",
+				"JsName": "KuroPakKeyLibrary",
+				"ObfuscationName": "KuroPakKeyLibrary",
 				"IsWrapper": true,
 				"Properties": [],
 				"Functions": [
 					{
-						"FunctionName": "CallMemoryOverrun",
-						"ObfuscationName": "CallMemoryOverrun",
+						"FunctionName": "UnbindPakMountedCallback",
+						"ObfuscationName": "UnbindPakMountedCallback",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "UnbindLoadCallback",
+						"ObfuscationName": "UnbindLoadCallback",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SetLoadCallback",
+						"ObfuscationName": "SetLoadCallback",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "NeedExtPakKeys",
+						"ObfuscationName": "NeedExtPakKeys",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "LoadKeys",
+						"ObfuscationName": "LoadKeys",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetUpdateInterval",
+						"ObfuscationName": "GetUpdateInterval",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "BindPakMountedCallback",
+						"ObfuscationName": "BindPakMountedCallback",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/KuroBackgroundDownload.KuroBgPrefixDownload",
+				"JsName": "KuroBgPrefixDownload",
+				"ObfuscationName": "KuroBgPrefixDownload",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "AllCompleteDelegate",
+						"ObfuscationName": "AllCompleteDelegate",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "ProgressDelegateNew",
+						"ObfuscationName": "ProgressDelegateNew",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
+				"Functions": [
+					{
+						"FunctionName": "Start",
+						"ObfuscationName": "Start",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetBpsSpeed",
+						"ObfuscationName": "GetBpsSpeed",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "Continue",
+						"ObfuscationName": "Continue",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "Cancel",
+						"ObfuscationName": "Cancel",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/KuroSoHotPatch.KuroAndroidModelTools",
+				"JsName": "KuroAndroidModelTools",
+				"ObfuscationName": "KuroAndroidModelTools",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "GetModel",
+						"ObfuscationName": "GetModel",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetManufacturer",
+						"ObfuscationName": "GetManufacturer",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetAppParallel",
+						"ObfuscationName": "GetAppParallel",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetAndroidVersion",
+						"ObfuscationName": "GetAndroidVersion",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/KuroSoHotPatch.KuroOnPatchCallback",
+				"JsName": "KuroOnPatchCallback",
+				"ObfuscationName": "KuroOnPatchCallback",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "Callback",
+						"ObfuscationName": "Callback",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
+				"Functions": [
+					{
+						"FunctionName": "GetInstance",
+						"ObfuscationName": "GetInstance",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/KuroSoHotPatch.KuroSPTools",
+				"JsName": "KuroSPTools",
+				"ObfuscationName": "KuroSPTools",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "SetSoVersionUpdateTime",
+						"ObfuscationName": "SetSoVersionUpdateTime",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SetCDNConfig",
+						"ObfuscationName": "SetCDNConfig",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetSoVersionUpdateTime",
+						"ObfuscationName": "GetSoVersionUpdateTime",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/KuroSoHotPatch.KuroTinkerTools",
+				"JsName": "KuroTinkerTools",
+				"ObfuscationName": "KuroTinkerTools",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "SetCurLoadingVersion",
+						"ObfuscationName": "SetCurLoadingVersion",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "LoadPatch",
+						"ObfuscationName": "LoadPatch",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "IsTinkerPackaged",
+						"ObfuscationName": "IsTinkerPackaged",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetCurLoadingVersion",
+						"ObfuscationName": "GetCurLoadingVersion",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetCurApplyingVersion",
+						"ObfuscationName": "GetCurApplyingVersion",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "CleanPatch",
+						"ObfuscationName": "CleanPatch",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/KuroSoHotPatch.KuroVerify",
+				"JsName": "KuroVerify",
+				"ObfuscationName": "KuroVerify",
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "CheckCallback",
+						"ObfuscationName": "CheckCallback",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
+				"Functions": [
+					{
+						"FunctionName": "CheckLib",
+						"ObfuscationName": "CheckLib",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/KuroPuertsWrapper.KuroDataTableFunctionLibrary",
+				"JsName": "KuroDataTableFunctionLibrary",
+				"ObfuscationName": "KuroDataTableFunctionLibrary",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "RemoveOnDataTableChangedDelegate",
+						"ObfuscationName": "RemoveOnDataTableChangedDelegate",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetDataTableRowFromName",
+						"ObfuscationName": "GetDataTableRowFromName",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "AddOnDataTableChangedDelegate",
+						"ObfuscationName": "AddOnDataTableChangedDelegate",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					}
@@ -38900,279 +39173,6 @@
 					}
 				],
 				"Functions": []
-			},
-			{
-				"ClassPathName": "/Script/KuroPakKey.KuroPakKeyLibrary",
-				"JsName": "KuroPakKeyLibrary",
-				"ObfuscationName": "KuroPakKeyLibrary",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "UnbindPakMountedCallback",
-						"ObfuscationName": "UnbindPakMountedCallback",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "UnbindLoadCallback",
-						"ObfuscationName": "UnbindLoadCallback",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SetLoadCallback",
-						"ObfuscationName": "SetLoadCallback",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "NeedExtPakKeys",
-						"ObfuscationName": "NeedExtPakKeys",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "LoadKeys",
-						"ObfuscationName": "LoadKeys",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetUpdateInterval",
-						"ObfuscationName": "GetUpdateInterval",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "BindPakMountedCallback",
-						"ObfuscationName": "BindPakMountedCallback",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/KuroBackgroundDownload.KuroBgPrefixDownload",
-				"JsName": "KuroBgPrefixDownload",
-				"ObfuscationName": "KuroBgPrefixDownload",
-				"IsWrapper": true,
-				"Properties": [
-					{
-						"PropertyName": "AllCompleteDelegate",
-						"ObfuscationName": "AllCompleteDelegate",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "ProgressDelegateNew",
-						"ObfuscationName": "ProgressDelegateNew",
-						"IsWrapper": true,
-						"IsCache": false
-					}
-				],
-				"Functions": [
-					{
-						"FunctionName": "Start",
-						"ObfuscationName": "Start",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetBpsSpeed",
-						"ObfuscationName": "GetBpsSpeed",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "Continue",
-						"ObfuscationName": "Continue",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "Cancel",
-						"ObfuscationName": "Cancel",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/KuroSoHotPatch.KuroAndroidModelTools",
-				"JsName": "KuroAndroidModelTools",
-				"ObfuscationName": "KuroAndroidModelTools",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "GetModel",
-						"ObfuscationName": "GetModel",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetManufacturer",
-						"ObfuscationName": "GetManufacturer",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetAppParallel",
-						"ObfuscationName": "GetAppParallel",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetAndroidVersion",
-						"ObfuscationName": "GetAndroidVersion",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/KuroSoHotPatch.KuroOnPatchCallback",
-				"JsName": "KuroOnPatchCallback",
-				"ObfuscationName": "KuroOnPatchCallback",
-				"IsWrapper": true,
-				"Properties": [
-					{
-						"PropertyName": "Callback",
-						"ObfuscationName": "Callback",
-						"IsWrapper": true,
-						"IsCache": false
-					}
-				],
-				"Functions": [
-					{
-						"FunctionName": "GetInstance",
-						"ObfuscationName": "GetInstance",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/KuroSoHotPatch.KuroSPTools",
-				"JsName": "KuroSPTools",
-				"ObfuscationName": "KuroSPTools",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "SetSoVersionUpdateTime",
-						"ObfuscationName": "SetSoVersionUpdateTime",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SetCDNConfig",
-						"ObfuscationName": "SetCDNConfig",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetSoVersionUpdateTime",
-						"ObfuscationName": "GetSoVersionUpdateTime",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/KuroSoHotPatch.KuroTinkerTools",
-				"JsName": "KuroTinkerTools",
-				"ObfuscationName": "KuroTinkerTools",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "SetCurLoadingVersion",
-						"ObfuscationName": "SetCurLoadingVersion",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "LoadPatch",
-						"ObfuscationName": "LoadPatch",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "IsTinkerPackaged",
-						"ObfuscationName": "IsTinkerPackaged",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetCurLoadingVersion",
-						"ObfuscationName": "GetCurLoadingVersion",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetCurApplyingVersion",
-						"ObfuscationName": "GetCurApplyingVersion",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "CleanPatch",
-						"ObfuscationName": "CleanPatch",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/KuroSoHotPatch.KuroVerify",
-				"JsName": "KuroVerify",
-				"ObfuscationName": "KuroVerify",
-				"IsWrapper": true,
-				"Properties": [
-					{
-						"PropertyName": "CheckCallback",
-						"ObfuscationName": "CheckCallback",
-						"IsWrapper": true,
-						"IsCache": false
-					}
-				],
-				"Functions": [
-					{
-						"FunctionName": "CheckLib",
-						"ObfuscationName": "CheckLib",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/KuroPuertsWrapper.KuroDataTableFunctionLibrary",
-				"JsName": "KuroDataTableFunctionLibrary",
-				"ObfuscationName": "KuroDataTableFunctionLibrary",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "RemoveOnDataTableChangedDelegate",
-						"ObfuscationName": "RemoveOnDataTableChangedDelegate",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "GetDataTableRowFromName",
-						"ObfuscationName": "GetDataTableRowFromName",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "AddOnDataTableChangedDelegate",
-						"ObfuscationName": "AddOnDataTableChangedDelegate",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
 			},
 			{
 				"ClassPathName": "/Script/PuertsEditor.FileSystemOperation",

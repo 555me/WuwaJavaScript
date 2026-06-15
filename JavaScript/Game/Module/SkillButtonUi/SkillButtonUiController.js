@@ -41,7 +41,7 @@ class SkillButtonUiController extends UiControllerBase_1.UiControllerBase {
         e && this.iYc.delete(e)
     }
     static JXf(e, t) {
-        e === InputMappingsDefine_1.actionMappings.组合主键 && (ModelManager_1.ModelManager.BattleUiModel.MotorcycleData?.IsDriving ? this.xqf(t) : this.Otf(t))
+        e === InputMappingsDefine_1.actionMappings.组合主键 && (ModelManager_1.ModelManager.BattleUiModel.MotorcycleData?.LastDriving ? this.xqf(t) : this.Otf(t))
     }
     static Otf(e) {
         this.ZXf = 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "[SkillButtonUiController] PressCombineButton", ["isPress", e]), ModelManager_1.ModelManager.SkillButtonUiModel.GetGamepadDataByType(0)?.SetIsPressCombineButton(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiPressCombineButtonChanged, e)

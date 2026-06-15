@@ -23,8 +23,10 @@ class PhotoCollectionCheck {
             if (e)
                 for (const o of e.Options) {
                     if ("Auto" === o.DoIntactType) return !1;
-                    var t = o.Type;
-                    if (t) return 1 === t.Actions.length && "Collect" === t.Actions[0].Name
+                    if ("Actions" === o.Type.Type) {
+                        var t = o.Type;
+                        if (t) return 1 === t.Actions.length && "Collect" === t.Actions[0].Name
+                    }
                 }
         }
         return !1
