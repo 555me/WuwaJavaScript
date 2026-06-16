@@ -13,8 +13,8 @@ class KurotatoAttrSelectCard extends GridProxyAbstract_1.GridProxyAbstract {
     constructor() {
         super(...arguments), this.Pe = void 0, this.eVi = new KurotatoAttrSelectCardItem, this.qcC = void 0, this.yhv = void 0, this.GGt = () => {
             this.qcC?.(this.Pe.SelectionId)
-        }, this.Shv = (t, e) => {
-            this.yhv?.(this.Pe.SelectionId, t, e)
+        }, this.Shv = (t, i) => {
+            this.yhv?.(this.Pe.SelectionId, t, i)
         }
     }
     OnRegisterComponent() {
@@ -40,13 +40,7 @@ class KurotatoAttrSelectCard extends GridProxyAbstract_1.GridProxyAbstract {
     GetSelectionId() {
         return this.Pe?.SelectionId ?? 0
     }
-    IsRecommend() {
-        return this.Pe?.IsRecommend ?? !1
-    }
-    GetGuideUiItemAndUiItemForShowEx(t) {
-        if ("UpgradeRecommend" === t[0]) return this.eVi.GetGuideUiItemAndUiItemForShowEx(t)
-    }
-    Refresh(t, e, i) {
+    Refresh(t, i, e) {
         this.Pe = t, this.eVi.Refresh(t), this.GetButton(1).GetRootComponent().SetUIActive(1 === t.SelectType)
     }
 }
@@ -93,14 +87,11 @@ class KurotatoAttrSelectCardItem extends UiPanelBase_1.UiPanelBase {
     }
     Refresh(t) {
         this.Pe = t;
-        var e = ConfigManager_1.ConfigManager.KurotatoConfig,
-            i = e.GetItemConfigByItemId(t.ItemId),
-            e = e.GetQualityByQuality(i.Quality),
-            e = (this.SetTextureByPath(e.AttrSelectQualityBg, this.GetTexture(0)), this.GetTexture(1).SetColor(UE.Color.FromHex(e.AttrSelectCircleLight)), this.GetTexture(2).SetColor(UE.Color.FromHex(e.AttrSelectCircle)), this.GetSprite(3).SetColor(UE.Color.FromHex(e.AttrSelectFrame)), this.SetTextureByPath(e.AttrSelectLineTexture, this.GetTexture(4)), this.SetTextureByPath(i.Icon, this.GetTexture(5)), this.GetText(6).ShowTextNew(i.Name), this.GetText(6).SetColor(UE.Color.FromHex(e.AttrSelectCircleLight)), KurotatoUtil_1.KurotatoUtil.GetItemAttrDisplayList(i.Effect));
-        this.NWe.RefreshByData(e.map(t => t.Text)), this.GetItem(7).SetUIActive(t.IsRecommend)
-    }
-    GetGuideUiItemAndUiItemForShowEx(t) {
-        return "UpgradeRecommend" === t[0] && (t = this.GetItem(7)) ? [t, t] : void 0
+        var i = ConfigManager_1.ConfigManager.KurotatoConfig,
+            e = i.GetItemConfigByItemId(t.ItemId),
+            i = i.GetQualityByQuality(e.Quality),
+            i = (this.SetTextureByPath(i.AttrSelectQualityBg, this.GetTexture(0)), this.GetTexture(1).SetColor(UE.Color.FromHex(i.AttrSelectCircleLight)), this.GetTexture(2).SetColor(UE.Color.FromHex(i.AttrSelectCircle)), this.GetSprite(3).SetColor(UE.Color.FromHex(i.AttrSelectFrame)), this.SetTextureByPath(i.AttrSelectLineTexture, this.GetTexture(4)), this.SetTextureByPath(e.Icon, this.GetTexture(5)), this.GetText(6).ShowTextNew(e.Name), this.GetText(6).SetColor(UE.Color.FromHex(i.AttrSelectCircleLight)), KurotatoUtil_1.KurotatoUtil.GetItemAttrDisplayList(e.Effect));
+        this.NWe.RefreshByData(i.map(t => t.Text)), this.GetItem(7).SetUIActive(t.IsRecommend)
     }
     Ehv() {
         var t;
@@ -116,7 +107,7 @@ class AttrListItem extends GridProxyAbstract_1.GridProxyAbstract {
             [0, UE.UIText]
         ]
     }
-    Refresh(t, e, i) {
+    Refresh(t, i, e) {
         this.GetText(0).SetText(t)
     }
 }

@@ -85,8 +85,8 @@ class KurotatoWeaponOverviewTabView extends UiTabViewBase_1.UiTabViewBase {
                 Count: 0
             }, this.Scg.push(h)
         }
-        o = new GridTitleItemData;
-        o.Data = ["Kurotato_prefabTilte_item", s.length.toString()], this.Scg.push(o);
+        o = new GridTitleItemData, e = s.reduce((t, e) => t + e.Count, 0);
+        o.Data = ["Kurotato_prefabTilte_item", e.toString()], this.Scg.push(o);
         for (const c of s) {
             t || (t = !0, this.KO1 = c.ItemId, this.f6m = 1);
             var l = new OverviewGridItemData;

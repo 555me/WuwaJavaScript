@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule", {
 const UE = require("ue"),
     UiTabViewBase_1 = require("../../../../Ui/Base/UiTabViewBase"),
     ActivityControllerHolder_1 = require("../../../Activity/ActivityControllerHolder"),
+    UiTabSequence_1 = require("../../../DynamicTab/UiTabViewBehavior/UiTabSequence"),
     GenericLayout_1 = require("../../../Util/Layout/GenericLayout"),
     LguiUtil_1 = require("../../../Util/LguiUtil"),
     KurotatoWeaponMediumItemGrid_1 = require("../Components/KurotatoWeaponMediumItemGrid"),
@@ -49,7 +50,7 @@ class KurotatoHandBookWeaponTabView extends UiTabViewBase_1.UiTabViewBase {
         t.push(this.B7t.RefreshByDataAsync([0, 1])), this.wTp = new KurotatoItemInfoTipPanel_1.KurotatoItemInfoTipPanel, this.wTp.IsOutside = !0, this.wTp.IsInHandBook = !0, t.push(this.wTp.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), await Promise.all(t), this.$wn(0)
     }
     OnShowUiTabViewFromToggle() {
-        this.GV0()
+        this.GetTabBehavior(UiTabSequence_1.UiTabSequence)?.PlaySequence("Switch"), this.GV0()
     }
     OnShowUiTabViewFromView() {
         this.GV0()

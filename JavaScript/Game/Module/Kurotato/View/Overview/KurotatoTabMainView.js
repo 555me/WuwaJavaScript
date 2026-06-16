@@ -23,8 +23,9 @@ class KurotatoTabMainView extends UiViewBase_1.UiViewBase {
                 o = this.oZp();
             this.TabViewComponent.ToggleCallBack(e, e.ViewName, t, o)
         }, this.yqe = t => {
-            t = this.pua[t];
-            return new CommonTabData_1.CommonTabData(t.IconResourceId, new CommonTabTitleData_1.CommonTabTitleData(""))
+            var t = this.pua[t],
+                e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t.IconResourceId);
+            return new CommonTabData_1.CommonTabData(e, new CommonTabTitleData_1.CommonTabTitleData(t.TitleId))
         }, this.Awe = () => {
             this.CloseMe()
         }, this.nZp = () => {
@@ -46,10 +47,12 @@ class KurotatoTabMainView extends UiViewBase_1.UiViewBase {
     async EdC() {
         this.pua = [{
             ViewName: "KurotatoRoleOverviewTabView",
-            IconResourceId: "SP_IconKurotatoTab1"
+            IconResourceId: "SP_IconKurotatoTab1",
+            TitleId: "PrefabTextItem_47335725_Text"
         }, {
             ViewName: "KurotatoWeaponOverviewTabView",
-            IconResourceId: "SP_IconKurotatoTab2"
+            IconResourceId: "SP_IconKurotatoTab2",
+            TitleId: "KurotatoHandBookWeaponTabView_Name"
         }];
         var t = new CommonTabComponentData_1.CommonTabComponentData(this.fqe, this.pqe, this.yqe);
         this.Ivt = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(0), t, this.Awe), this.Ivt.SetHelpButtonCallBack(() => {

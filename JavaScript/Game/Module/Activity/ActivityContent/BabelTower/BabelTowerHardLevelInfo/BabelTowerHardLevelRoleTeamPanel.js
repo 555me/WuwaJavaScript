@@ -12,8 +12,7 @@ const UE = require("ue"),
     GenericLayout_1 = require("../../../../Util/Layout/GenericLayout"),
     BabelTowerDefine_1 = require("../BabelTowerDefine"),
     BabelTowerRoleSelectPanel_1 = require("./BabelTowerRoleSelectPanel"),
-    BabelTowerTeamSelectPanel_1 = require("./BabelTowerTeamSelectPanel"),
-    TEAM_ROLE_SIZE = 3;
+    BabelTowerTeamSelectPanel_1 = require("./BabelTowerTeamSelectPanel");
 class BabelTowerHardLevelRoleTeamPanel extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.OnRefreshCallBack = void 0, this.OnSelectModeChange = void 0, this.OnTeamSelectComplete = void 0, this.OnPanelClose = void 0, this.Ivt = void 0, this.Brf = void 0, this.krf = void 0, this.I6e = 0, this.PGd = void 0, this.kPt = !1, this.Lrt = !1, this.Htv = !1, this.jtv = !1, this.XTt = () => {
@@ -34,10 +33,9 @@ class BabelTowerHardLevelRoleTeamPanel extends UiPanelBase_1.UiPanelBase {
         }, this.Frf = e => {
             if (this.PGd) {
                 const i = [];
-                for (e.GetRoleDataMapWithTrial(!1).forEach(e => {
-                        i.push(e.ConfigId)
-                    }); i.length < TEAM_ROLE_SIZE;) i.push(0);
-                this.PGd.RoleList = i, ModelManager_1.ModelManager.RoleSelectModel.ClearData();
+                e.GetRoleDataMapWithTrial(!1).forEach(e => {
+                    i.push(e.ConfigId)
+                }), this.PGd.RoleList = i, ModelManager_1.ModelManager.RoleSelectModel.ClearData();
                 for (let e = 0; e < i.length; e++) {
                     var t = i[e];
                     0 < t && (ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet.add(t), t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t), ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.set(e + 1, t))
@@ -131,7 +129,7 @@ class BabelTowerHardLevelRoleTeamPanel extends UiPanelBase_1.UiPanelBase {
             var t = ModelManager_1.ModelManager.BabelTowerModel,
                 i = (t.ClearAllTeamRoleData(), [...ModelManager_1.ModelManager.RoleSelectModel.SelectedRoleSet]),
                 s = [];
-            for (let e = 0; e < TEAM_ROLE_SIZE; e++) {
+            for (let e = 0; e < i.length; e++) {
                 var a, r = i[e] ?? 0;
                 s.push(r), 0 < r && (a = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(r)?.GetRoleId() ?? r, t.AddAllTeamRoleData({
                     BelongTo: 0,
@@ -154,9 +152,6 @@ class BabelTowerHardLevelRoleTeamPanel extends UiPanelBase_1.UiPanelBase {
             case 1:
                 this.krf?.RefreshTeamList()
         }
-    }
-    GetTabItem(e) {
-        return this.Ivt?.GetGridByDisplayIndex(e)
     }
 }
 exports.BabelTowerHardLevelRoleTeamPanel = BabelTowerHardLevelRoleTeamPanel;

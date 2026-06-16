@@ -13,8 +13,7 @@ const UE = require("ue"),
     UiManager_1 = require("../../../../../Ui/UiManager"),
     BabelTowerHardLevelRightItem_1 = require("./BabelTowerHardLevelRightItem"),
     BabelTowerHardLevelRoleTeamPanel_1 = require("./BabelTowerHardLevelRoleTeamPanel"),
-    BabelTowerHardLevelStarItem_1 = require("./BabelTowerHardLevelStarItem"),
-    TEAM_ROLE_SIZE = 3;
+    BabelTowerHardLevelStarItem_1 = require("./BabelTowerHardLevelStarItem");
 class BabelTowerHardLevelInfoViewNew extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.lqe = void 0, this.gKo = void 0, this.YGl = void 0, this.z50 = void 0, this.PGd = void 0, this.xtv = () => {
@@ -39,7 +38,6 @@ class BabelTowerHardLevelInfoViewNew extends UiViewBase_1.UiViewBase {
             if (s) {
                 var e = [];
                 for (const r of this.PGd.RoleList) 0 !== r && e.push(r);
-                for (; e.length < TEAM_ROLE_SIZE;) e.push(0);
                 this.PGd.RoleList = e
             }
         }, this.xnv = e => {
@@ -58,7 +56,7 @@ class BabelTowerHardLevelInfoViewNew extends UiViewBase_1.UiViewBase {
             var e;
             this.PGd && (e = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(this.PGd.BabelTowerLevelId)) && (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId = e.InstId, e = {
                 InstanceId: e.InstId,
-                InfoType: 1
+                InfoType: void 0
             }, UiManager_1.UiManager.OpenView("InstanceDungeonMonsterPreView", e))
         }
     }

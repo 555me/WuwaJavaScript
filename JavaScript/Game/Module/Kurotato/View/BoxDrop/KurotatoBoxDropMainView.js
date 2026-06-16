@@ -71,18 +71,21 @@ class KurotatoBoxDropMainView extends UiViewBase_1.UiViewBase {
             t = ConfigManager_1.ConfigManager.KurotatoConfig,
             i = e.GetChestItemId(),
             r = e.GetRoleId(),
-            r = t.GetCharacterById(r)?.RecommendedTags ?? [];
-        const a = t.GetItemConfigByItemId(i)?.Tags ?? [];
+            r = t.GetCharacterById(r),
+            a = r?.RecommendedTags ?? [],
+            r = r?.ExcludedRecommendItemIds ?? [];
+        const n = t.GetItemConfigByItemId(i)?.Tags ?? [];
+        t = r.includes(i);
         this.eVi.Refresh({
             Id: i,
             SelectionId: 0,
             Cost: 0,
             HasBuy: !1,
-            IsRecommend: r.some(e => a.includes(e)),
+            IsRecommend: !t && a.some(e => n.includes(e)),
             CardType: 1,
             HasLock: !1,
             ShowLock: !1
-        }), this.ldC.SetLocalText("PrefabTextItem_538048862_Text", e.GetChestSoldPrice())
+        }), this.ldC.SetLocalTextNew("PrefabTextItem_538048862_Text", e.GetChestSoldPrice())
     }
     e_0() {
         var e = ModelManager_1.ModelManager.KurotatoModel,

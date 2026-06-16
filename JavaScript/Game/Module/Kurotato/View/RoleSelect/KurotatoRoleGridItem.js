@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.KurotatoRoleGridItem = void 0;
 const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
     ActivityControllerHolder_1 = require("../../../Activity/ActivityControllerHolder"),
-    LoopScrollMediumItemGrid_1 = require("../../../Common/MediumItemGrid/LoopScrollMediumItemGrid");
+    LoopScrollMediumItemGrid_1 = require("../../../Common/MediumItemGrid/LoopScrollMediumItemGrid"),
+    MediumItemGridProhibitComponent_1 = require("../../../Common/MediumItemGrid/MediumItemGridComponent/MediumItemGridProhibitComponent");
 class KurotatoRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid {
     constructor() {
         super(...arguments), this.dFe = 0, this.LimitRoleList = [], this.RecommendRoleList = [], this.IsEndlessLevel = !1, this.IsHandBookContext = !1, this.$9l = !1, this.Erf = void 0
@@ -14,23 +15,23 @@ class KurotatoRoleGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMediumIt
     }
     OnRefresh(t, i, e) {
         this.dFe = t;
-        var s = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData().GetKurotatoRoleData(t),
-            o = s.RealRoleId,
-            r = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(o),
-            t = (this.$9l = !s.IsUnLock || 0 < this.LimitRoleList.length && !this.LimitRoleList.includes(t), this.IsHandBookContext ? s.HasHandBookRedDot : s.HasRoleSelectRedDot),
+        var o = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData().GetKurotatoRoleData(t),
+            s = o.RealRoleId,
+            r = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(s),
+            t = (this.$9l = !o.IsUnLock || 0 < this.LimitRoleList.length && !this.LimitRoleList.includes(t), this.IsHandBookContext ? o.HasHandBookRedDot : o.HasRoleSelectRedDot),
             r = {
                 Type: 2,
                 Data: r,
-                ItemConfigId: o,
-                SkinId: s.RealRoleSkinId,
-                BottomTextId: s.Name,
-                IsShowLock: !s.IsUnLock,
+                ItemConfigId: s,
+                SkinId: o.RealRoleSkinId,
+                BottomTextId: o.Name,
+                IsShowLock: !o.IsUnLock,
                 IsDisable: this.$9l,
-                IsRecommendVisible: this.RecommendRoleList.includes(o),
-                IsShowArchive: this.IsEndlessLevel && s.HasArchived,
+                IsRecommendVisible: this.RecommendRoleList.includes(s),
+                IsShowArchive: this.IsEndlessLevel && o.HasArchived,
                 IsNewVisible: !this.$9l && t
             };
-        this.SetUseFixedAsync(!0), this.Apply(r)
+        this.SetUseFixedAsync(!0), this.Apply(r), this.SetIsProhibit(!0), this.GetItemGridComponent(MediumItemGridProhibitComponent_1.MediumItemGridProhibitComponent)?.PlayUnlockAnim(), o.MarkUnlockAnimPlayed()
     }
     SetToggleClickCallback(t) {
         this.Erf = t

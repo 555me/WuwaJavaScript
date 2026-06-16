@@ -67,107 +67,128 @@ class KurotatoSettleRightPanel extends UiPanelBase_1.UiPanelBase {
         this.Scg.length = 0, 1 === this.T_p ? (this.Scg.push(...this.k_p()), this.Scg.push(...this.q_p())) : (this.Scg.push(...this.B_p()), this.Scg.push(...this.lZp()), this.Scg.push(...this._Zp()))
     }
     B_p() {
-        var t = ModelManager_1.ModelManager.KurotatoModel.GetSettlementData()?.UnlockRoles ?? [];
-        if (0 === t.length) return [];
-        const i = [];
-        var e = new GridTitleItemData;
-        return e.Data = {
+        const i = ModelManager_1.ModelManager.KurotatoModel.GetSettlementData()?.UnlockRoles ?? [];
+        if (0 === i.length) return [];
+        const a = [];
+        var t = new GridTitleItemData;
+        return t.Data = {
             Title: "Kurotato_FinishprefabTilte_Unlock",
             Num: ""
-        }, i.push(e), t.forEach(t => {
+        }, a.push(t), i.forEach(t => {
             var e = new RoleItemData;
             e.Data = t, e.OnClickCb = (t, e) => {
-                this.m3f(t.Data)
-            }, i.push(e)
-        }), i
+                this.m3f(t.Data, i)
+            }, a.push(e)
+        }), a
     }
-    m3f(t) {
-        UiManager_1.UiManager.OpenView("KurotatoPopupUnlockRoleView", t)
+    m3f(t, e) {
+        t = e.indexOf(t), e = {
+            RoleIds: e,
+            Index: t
+        };
+        UiManager_1.UiManager.OpenView("KurotatoPopupUnlockRoleView", e)
     }
     lZp() {
-        const r = ModelManager_1.ModelManager.KurotatoModel.GetSettlementData()?.UnlockWeapons ?? [];
-        if (0 === r.length) return [];
-        const i = [];
+        const a = ModelManager_1.ModelManager.KurotatoModel.GetSettlementData()?.UnlockWeapons ?? [];
+        if (0 === a.length) return [];
+        const r = [];
         var t = new GridTitleItemData;
         return t.Data = {
-            Title: "Kurotato_FinishprefabTilte_weapon",
-            Num: r.length.toString()
-        }, i.push(t), r.forEach((t, a) => {
-            var e = new GridItemData;
-            e.Data = {
-                Type: 0,
-                Id: t,
-                IncId: 0,
-                Count: 1
-            }, e.OnClickCb = (t, e) => {
-                var i = r.map(t => ({
-                    CardType: 0,
-                    SelectId: t,
-                    IsConfigId: !0
-                }));
-                this.VOp(i, a)
-            }, i.push(e)
-        }), i
+            Title: "Kurotato_FinishprefabTilte_Getweapon",
+            Num: a.length.toString()
+        }, r.push(t), a.forEach((t, e) => {
+            var i = new GridItemData;
+            i.Data = {
+                Item: {
+                    Type: 0,
+                    Id: t,
+                    IncId: 0,
+                    Count: 1
+                },
+                OnClick: () => {
+                    var t = a.map(t => ({
+                        CardType: 0,
+                        SelectId: t,
+                        IsConfigId: !0
+                    }));
+                    this.VOp(t, e)
+                }
+            }, r.push(i)
+        }), r
     }
     _Zp() {
-        const r = ModelManager_1.ModelManager.KurotatoModel.GetSettlementData()?.UnlockItems ?? [];
-        if (0 === r.length) return [];
-        const i = [];
-        var t = new GridTitleItemData;
+        var t = ModelManager_1.ModelManager.KurotatoModel.GetSettlementData();
+        const r = ConfigManager_1.ConfigManager.KurotatoConfig,
+            a = [...t?.UnlockItems ?? []].sort((t, e) => {
+                var i = r.GetItemConfigByItemId(t)?.Quality ?? 0,
+                    a = r.GetItemConfigByItemId(e)?.Quality ?? 0;
+                return i !== a ? a - i : t - e
+            });
+        if (0 === a.length) return [];
+        const s = [];
+        t = new GridTitleItemData;
         return t.Data = {
             Title: "Kurotato_FinishprefabTilte_Getitem",
-            Num: r.length.toString()
-        }, i.push(t), r.forEach((t, a) => {
-            var e = new GridItemData;
-            e.Data = {
-                Type: 1,
-                Id: t,
-                IncId: 0,
-                Count: 1
-            }, e.OnClickCb = (t, e) => {
-                var i = r.map(t => ({
-                    CardType: 1,
-                    SelectId: t,
-                    IsConfigId: !0
-                }));
-                this.HOp(i, a)
-            }, i.push(e)
-        }), i
+            Num: a.length.toString()
+        }, s.push(t), a.forEach((t, e) => {
+            var i = new GridItemData;
+            i.Data = {
+                Item: {
+                    Type: 1,
+                    Id: t,
+                    IncId: 0,
+                    Count: 1
+                },
+                OnClick: () => {
+                    var t = a.map(t => ({
+                        CardType: 1,
+                        SelectId: t,
+                        IsConfigId: !0
+                    }));
+                    this.HOp(t, e)
+                }
+            }, s.push(i)
+        }), s
     }
     k_p() {
         var t = ModelManager_1.ModelManager.KurotatoModel.GetSettlementData();
-        const i = [],
+        const a = [],
             r = t?.WeaponPanelData ?? [];
         var e = ModelManager_1.ModelManager.KurotatoModel.GetActivityConfig()?.WeaponCount ?? r.length,
             t = new GridTitleItemData;
         t.Data = {
             Title: "Kurotato_FinishprefabTilte_weapon",
             Num: r.length + "/" + e
-        }, i.push(t), r.forEach((t, a) => {
-            var e = new GridItemData;
-            e.Data = {
-                Type: 0,
-                Id: t.WeaponId,
-                IncId: t.IncId,
-                Count: 1
-            }, e.OnClickCb = (t, e) => {
-                var i = r.map(t => ({
-                    CardType: 0,
-                    SelectId: t.IncId
-                }));
-                this.VOp(i, a)
-            }, i.push(e)
+        }, a.push(t), r.forEach((t, e) => {
+            var i = new GridItemData;
+            i.Data = {
+                Item: {
+                    Type: 0,
+                    Id: t.WeaponId,
+                    IncId: t.IncId,
+                    Count: 1
+                },
+                OnClick: () => {
+                    var t = r.map(t => ({
+                        CardType: 0,
+                        SelectId: t.IncId
+                    }));
+                    this.VOp(t, e)
+                }
+            }, a.push(i)
         });
         for (let t = r.length; t < e; t++) {
-            var a = new GridItemData;
-            a.Data = {
-                Type: -1,
-                Id: 0,
-                IncId: 0,
-                Count: 0
-            }, i.push(a)
+            var i = new GridItemData;
+            i.Data = {
+                Item: {
+                    Type: -1,
+                    Id: 0,
+                    IncId: 0,
+                    Count: 0
+                }
+            }, a.push(i)
         }
-        return i
+        return a
     }
     VOp(t, e) {
         e = {
@@ -177,29 +198,36 @@ class KurotatoSettleRightPanel extends UiPanelBase_1.UiPanelBase {
         UiManager_1.UiManager.OpenView("KurotatoPopupWeaponDetailView", e)
     }
     q_p() {
-        const e = ConfigManager_1.ConfigManager.KurotatoConfig;
-        var t, i = ModelManager_1.ModelManager.KurotatoModel.GetSettlementData();
-        const r = [],
-            s = (i?.ItemPanelData ?? []).filter(t => 2 === e.GetItemConfigByItemId(t.ItemId)?.Type);
-        return 0 === s.length ? [] : (i = new GridTitleItemData, t = s.reduce((t, e) => t + e.Count, 0), i.Data = {
+        const r = ConfigManager_1.ConfigManager.KurotatoConfig;
+        var t, e = ModelManager_1.ModelManager.KurotatoModel.GetSettlementData();
+        const a = [],
+            s = (e?.ItemPanelData ?? []).filter(t => 2 === r.GetItemConfigByItemId(t.ItemId)?.Type).sort((t, e) => {
+                var i = r.GetItemConfigByItemId(t.ItemId)?.Quality ?? 0,
+                    a = r.GetItemConfigByItemId(e.ItemId)?.Quality ?? 0;
+                return i !== a ? a - i : t.ItemId - e.ItemId
+            });
+        return 0 === s.length ? [] : (e = new GridTitleItemData, t = s.reduce((t, e) => t + e.Count, 0), e.Data = {
             Title: "Kurotato_FinishprefabTilte_item",
             Num: t.toString()
-        }, r.push(i), s.forEach((t, a) => {
-            var e = new GridItemData;
-            e.Data = {
-                Type: 1,
-                Id: t.ItemId,
-                IncId: 0,
-                Count: t.Count
-            }, e.OnClickCb = (t, e) => {
-                var i = s.map(t => ({
-                    CardType: 1,
-                    SelectId: t.ItemId,
-                    IsConfigId: !0
-                }));
-                this.HOp(i, a)
-            }, r.push(e)
-        }), r)
+        }, a.push(e), s.forEach((t, e) => {
+            var i = new GridItemData;
+            i.Data = {
+                Item: {
+                    Type: 1,
+                    Id: t.ItemId,
+                    IncId: 0,
+                    Count: t.Count
+                },
+                OnClick: () => {
+                    var t = s.map(t => ({
+                        CardType: 1,
+                        SelectId: t.ItemId,
+                        IsConfigId: !0
+                    }));
+                    this.HOp(t, e)
+                }
+            }, a.push(i)
+        }), a)
     }
     HOp(t, e) {
         e = {
@@ -270,7 +298,7 @@ class GridTitleItemData {
 }
 class GridItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
     constructor() {
-        super(...arguments), this.Data = void 0, this.Q$l = new KurotatoWeaponSmallItemGrid_1.KurotatoWeaponSmallItemGrid, this.OnClickCb = void 0
+        super(...arguments), this.Data = void 0, this.Q$l = new KurotatoWeaponSmallItemGrid_1.KurotatoWeaponSmallItemGrid, this.eTt = void 0
     }
     OnRegisterComponent() {
         this.ComponentRegisterInfos = [
@@ -282,23 +310,20 @@ class GridItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
         this.Q$l.CreateThenShowByActor(this.GetItem(1).GetOwner())
     }
     Refresh(t) {
-        -1 === (this.Data = t).Type ? (this.GetSprite(0).SetUIActive(!0), this.GetItem(1).SetUIActive(!1)) : (this.GetSprite(0).SetUIActive(!1), this.GetItem(1).SetUIActive(!0), this.Q$l.Refresh(t), this.Q$l.BindCallback((t, e, i) => {
-            this.Q$l.SetSelected(!1), this.OnClickCb?.(t, e, i)
+        this.Data = t, this.eTt = t.OnClick, -1 === t.Item.Type ? (this.GetSprite(0).SetUIActive(!0), this.GetItem(1).SetUIActive(!1)) : (this.GetSprite(0).SetUIActive(!1), this.GetItem(1).SetUIActive(!0), this.Q$l.Refresh(t.Item), this.Q$l.BindCallback(() => {
+            this.Q$l.SetSelected(!1), this.eTt?.()
         }))
     }
 }
 class GridItemData {
     constructor() {
-        this.Data = void 0, this.OnClickCb = void 0
+        this.Data = void 0
     }
     GetTemplateIndex() {
         return 1
     }
     CreateProxy() {
-        const a = new GridItem;
-        return a.OnClickCb = (t, e, i) => {
-            this.OnClickCb(a, 1 === e)
-        }, a
+        return new GridItem
     }
 }
 class RoleItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
@@ -322,7 +347,7 @@ class RoleItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract {
         var e = ConfigManager_1.ConfigManager.KurotatoConfig.GetCharacterById(t),
             t = ModelManager_1.ModelManager.KurotatoModel.GetRoleDataByKurotatoRoleId(t),
             t = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(t.GetRoleSkinId());
-        this.SetTextureByPath(t.FormationRoleCard, this.GetTexture(1)), this.GetText(2).ShowTextNew(e.Name)
+        this.SetTextureByPath(t.RoleHeadIconLarge, this.GetTexture(1)), this.GetText(2).ShowTextNew(e.Name)
     }
 }
 class RoleItemData {

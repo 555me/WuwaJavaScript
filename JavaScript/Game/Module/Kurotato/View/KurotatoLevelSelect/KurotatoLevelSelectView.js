@@ -32,7 +32,7 @@ exports.KurotatoLevelSelectViewData = KurotatoLevelSelectViewData;
 class KurotatoLevelSelectView extends UiTickViewBase_1.UiTickViewBase {
     constructor() {
         super(...arguments), this.ITp = void 0, this.CNe = void 0, this.Scg = [], this.hLt = 1, this.ATp = void 0, this.lqe = void 0, this.UTp = void 0, this.cNo = void 0, this.T8e = void 0, this.DTp = void 0, this.sR0 = void 0, this.I8a = void 0, this.Bco = (t, e) => {
-            this.ITp.LevelId = t, this.ATp = this.CNe.GetKurotatoLevelData(t), this.UTp.RefreshProxyDirectly(this.hLt), this.hLt = e, this.UTp.RefreshProxyDirectly(e), this.Og(), this.ws0()
+            this.ITp.LevelId = t, this.ATp = this.CNe.GetKurotatoLevelData(t), this.UTp.RefreshProxyDirectly(this.hLt), this.hLt = e, this.UTp.RefreshProxyDirectly(e), this.Og(), this.ws0(), this.PlayOrReplaySequence("Switch")
         }, this.aui = t => this.ITp.LevelId === t, this.kTp = e => {
             var t = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.ITp.LevelId).UnLockedItems,
                 i = t.map(t => ({
@@ -49,7 +49,7 @@ class KurotatoLevelSelectView extends UiTickViewBase_1.UiTickViewBase {
             var t = new KurotatoPropSmallItemGrid_1.KurotatoPropSmallItemGrid;
             return t.SetToggleClickCallback(this.kTp), t.IsReceived = this.aVt, t
         }, this.qTp = () => new KurotatoLevelTargetItem_1.KurotatoLevelTargetItem, this.GTp = t => {
-            this.ITp.RoleId = t, UiManager_1.UiManager.OpenView("KurotatoHandBookView", this.ITp)
+            UiManager_1.UiManager.OpenView("KurotatoPopupUnlockRoleView", t)
         }, this.OTp = () => {
             var t = {
                 TargetLevel: this.ATp.Id,
@@ -96,10 +96,7 @@ class KurotatoLevelSelectView extends UiTickViewBase_1.UiTickViewBase {
             [19, UE.UIItem],
             [20, UE.UIText],
             [21, UE.UIItem],
-            [22, UE.UIText],
-            [24, UE.UIItem],
-            [25, UE.UITexture],
-            [26, UE.UIText]
+            [22, UE.UIText]
         ], this.BtnBindInfo = [
             [7, this.OTp]
         ]
@@ -133,9 +130,9 @@ class KurotatoLevelSelectView extends UiTickViewBase_1.UiTickViewBase {
                 },
                 e = new KurotatoLevelTitleItem_1.KurotatoLevelTitleItemTemplateData,
                 t = (e.Data = t, this.Scg.push(e), ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelListBySecondGroup(r));
-            for (const s of t) {
+            for (const o of t) {
                 var i = new KurotatoLevelItem_1.KurotatoLevelItemTemplateData;
-                i.Data = s.Id, i.OnClickCb = this.Bco, i.IsSelected = this.aui, this.Scg.push(i)
+                i.Data = o.Id, i.OnClickCb = this.Bco, i.IsSelected = this.aui, this.Scg.push(i)
             }
         }
     }
@@ -147,7 +144,7 @@ class KurotatoLevelSelectView extends UiTickViewBase_1.UiTickViewBase {
         return 1
     }
     Og() {
-        this.v10(), this.y10(), this.d0g(), this.S10(), this.Lhv(), this.M10(), this.NTp()
+        this.v10(), this.y10(), this.d0g(), this.S10(), this.M10(), this.NTp()
     }
     v10() {
         var t = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.ATp.Id);
@@ -176,17 +173,6 @@ class KurotatoLevelSelectView extends UiTickViewBase_1.UiTickViewBase {
     S10() {
         var t = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.ATp.Id).UnlockCharacters[0];
         this.DTp?.SetUiActive(void 0 !== t && !this.ATp.IsEndless), t && this.DTp?.Refresh(t)
-    }
-    Lhv() {
-        var t, e = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.ATp.Id),
-            e = this.whv(e.Characters);
-        this.GetItem(24)?.SetUIActive(0 !== e), 0 !== e && (e = this.CNe.GetKurotatoRoleData(e), t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.RealRoleId), e = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e.RealRoleSkinId), this.SetTextureByPath(e.RoleHeadIconCircle, this.GetTexture(25)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(26), t.Name))
-    }
-    whv(t) {
-        if (0 === t.length) return 0;
-        if (1 === t.length) return t[0];
-        const i = this.CNe.GetKurotatoRoleList();
-        return t.find(e => i.some(t => t.Id === e)) ?? t[0]
     }
     M10() {
         this.ATp.IsEndless && this.sR0?.Refresh(this.ATp)

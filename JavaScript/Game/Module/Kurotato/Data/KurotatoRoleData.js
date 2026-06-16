@@ -46,6 +46,12 @@ class KurotatoRoleData {
     ReadRoleSelectRedDot() {
         this.IsUnLock && this.HasRoleSelectRedDot && ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.LOe, 5, this.Id, 0, 1)
     }
+    get NeedPlayUnlockAnim() {
+        return !(!this.IsUnLock || 0 === this.ConditionId) && 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.LOe, 0, 6, this.Id, 0)
+    }
+    MarkUnlockAnimPlayed() {
+        this.NeedPlayUnlockAnim && ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.LOe, 6, this.Id, 0, 1)
+    }
     get Id() {
         return this.Lo.Id
     }

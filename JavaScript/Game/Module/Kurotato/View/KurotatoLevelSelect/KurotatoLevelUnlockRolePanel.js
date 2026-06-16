@@ -16,7 +16,8 @@ class KurotatoLevelUnlockRolePanel extends UiPanelBase_1.UiPanelBase {
             [0, UE.UIButtonComponent],
             [1, UE.UITexture],
             [2, UE.UIText],
-            [3, UE.UISprite]
+            [3, UE.UISprite],
+            [4, UE.UITexture]
         ], this.BtnBindInfo = [
             [0, () => {
                 this.OnRoleBtnClick(this.dFe)
@@ -28,7 +29,7 @@ class KurotatoLevelUnlockRolePanel extends UiPanelBase_1.UiPanelBase {
         var e = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData().GetKurotatoRoleData(e),
             i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.RealRoleId),
             t = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e.RealRoleSkinId);
-        this.SetTextureByPath(t.FormationRoleCard, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Name), this.GetSprite(3)?.SetUIActive(e.IsUnLock)
+        this.SetTextureByPath(t.RoleHeadIconLarge, this.GetTexture(1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.Name), this.GetSprite(3)?.SetUIActive(e.IsUnLock), this.GetTexture(4)?.SetUIActive(!e.IsUnLock)
     }
 }
 exports.KurotatoLevelUnlockRolePanel = KurotatoLevelUnlockRolePanel;

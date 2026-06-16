@@ -142,14 +142,14 @@ class DeadReviveController extends UiControllerBase_1.UiControllerBase {
         })) : (ModelManager_1.ModelManager.DeadReviveModel.BlockAllInput = !1, InputDistributeController_1.InputDistributeController.RefreshInputTag())
     }
     static ULc() {
-        var e;
-        return this.g51() ? [void 0, void 0] : 1 === ModelManager_1.ModelManager.DeadReviveModel.ReviveMode ? ["ShareTimesReviveView", void 0] : ModelManager_1.ModelManager.GameModeModel.IsMulti ? TowerDefenceController_1.TowerDefenseController.CheckInInstanceDungeon() ? [TowerDefenceController_1.TowerDefenseController.TryGetReviveViewName(), void 0] : ["MultiReviveView", void 0] : KurotatoController_1.KurotatoController.CheckInKurotatoInstance() ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(503)).IsMultipleView = !0, e.SetTextArgs(ModelManager_1.ModelManager.KurotatoModel.GetRemainReChallengeCount().toString()), e.FunctionMap.set(1, () => {
+        var e, r, o;
+        return this.g51() ? [void 0, void 0] : 1 === ModelManager_1.ModelManager.DeadReviveModel.ReviveMode ? ["ShareTimesReviveView", void 0] : ModelManager_1.ModelManager.GameModeModel.IsMulti ? TowerDefenceController_1.TowerDefenseController.CheckInInstanceDungeon() ? [TowerDefenceController_1.TowerDefenseController.TryGetReviveViewName(), void 0] : ["MultiReviveView", void 0] : KurotatoController_1.KurotatoController.CheckInKurotatoInstance() ? (o = (r = ModelManager_1.ModelManager.KurotatoModel).IsReChallengeCountUnlimited() ? 540 : 503, (e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(o)).IsMultipleView = !0, r.IsReChallengeCountUnlimited() || e.SetTextArgs(r.GetRemainReChallengeCount().toString()), e.FunctionMap.set(1, () => {
             KurotatoController_1.KurotatoController.RequestKurotatoSettlement()
         }), e.FunctionMap.set(2, () => {
             KurotatoController_1.KurotatoController.RequestKurotatoReChallenge(!0)
-        }), [ConfirmBoxController_1.ConfirmBoxController.GetUiViewName(503), e]) : ModelManager_1.ModelManager.DeadReviveModel.IsShowRevive ? (e = ModelManager_1.ModelManager.BabelTowerModel).CheckInBattleBabelTower() && e.CheckCanRevive() ? ["BabelTowerReviveView", {
-            LevelId: (e = e.CurrentChallengeInstData).LevelId,
-            StarNum: e.CurStarNum
+        }), [ConfirmBoxController_1.ConfirmBoxController.GetUiViewName(o), e]) : ModelManager_1.ModelManager.DeadReviveModel.IsShowRevive ? (r = ModelManager_1.ModelManager.BabelTowerModel).CheckInBattleBabelTower() && r.CheckCanRevive() ? ["BabelTowerReviveView", {
+            LevelId: (o = r.CurrentChallengeInstData).LevelId,
+            StarNum: o.CurStarNum
         }] : ModelManager_1.ModelManager.FlagChallengeBattleModel.IsInFlagChallengeDungeon ? ["FlagChallengeReviveView", void 0] : ["ReviveView", void 0] : [void 0, void 0]
     }
     static g51() {

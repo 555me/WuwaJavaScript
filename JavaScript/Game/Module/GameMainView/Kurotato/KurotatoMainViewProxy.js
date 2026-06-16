@@ -45,12 +45,13 @@ class KurotatoMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy {
             e = MathUtils_1.MathUtils.LongToNumber(e.oTs);
             this.MainPanel.RefreshComboNum(e)
         }, this.vy0 = (t, e) => {
-            var i = t ? MathUtils_1.MathUtils.LongToNumber(t.oTs) : 0,
-                e = MathUtils_1.MathUtils.LongToNumber(e.oTs),
-                a = 0 < i && i < e;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[KurotatoRoleLevelUp] 角色等级变量更新", ["HasLast", void 0 !== t], ["OldLevel", i], ["NewLevel", e], ["IsLevelUp", a]), a && (this.AttrChangePanel.ShowLevelUp(), this.MainPanel.PlayLvUpAnim(), this.MainPanel.PlayLevelUpCountAcquireAnim(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "KurotatoRoleLevelUp"))
+            t && MathUtils_1.MathUtils.LongToNumber(t.oTs) < MathUtils_1.MathUtils.LongToNumber(e.oTs) && (this.AttrChangePanel.ShowLevelUp(), this.MainPanel.PlayLvUpAnim(), this.MainPanel.PlayLevelUpCountAcquireAnim(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "KurotatoRoleLevelUp"))
         }, this.wtv = () => {
-            this.WaveTipsPanel.PlayFail("Kurotato_LevelFail")
+            this.WaveTipsPanel.PlayFail("Kurotato_LevelFail");
+            for (const t of this.uUp.values()) t.DelayRecycle();
+            this.uUp.clear();
+            for (const e of this.shv.values()) e.DelayRecycle();
+            this.shv.clear()
         }, this.hhv = () => {
             this.lhv()
         }, this.OnKurotatoBossTrackedMarkerUpdate = (t, e) => {
@@ -81,7 +82,7 @@ class KurotatoMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy {
         ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveBattleUiCommonChildVisibleReason(5)
     }
     OnTick(t) {
-        0 === this.dcC && this.CountDownTips.OnTick(t), this.$Nd.OnTick(t), this.MainPanel.OnTick(t);
+        0 === this.dcC && this.CountDownTips.OnTick(t), this.ResidentWaveTips.OnTick(t), this.$Nd.OnTick(t), this.MainPanel.OnTick(t);
         for (const e of this.uUp) e[1].OnTick(t);
         for (const i of this.shv) i[1].OnTick(t);
         this.AttrChangePanel.OnTick(t)
@@ -142,7 +143,7 @@ class KurotatoMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy {
             case 4:
                 break;
             case 6:
-                e.GetIsStepStart() && (this.WaveTipsPanel.PlaySuccess("Kurotato_LevelSucceed"), this.dhv())
+                e.GetIsStepStart() && (this.CountDownTips.HideTips(), this.WaveTipsPanel.PlaySuccess("Kurotato_LevelSucceed"), this.dhv())
         }
     }
     dhv() {

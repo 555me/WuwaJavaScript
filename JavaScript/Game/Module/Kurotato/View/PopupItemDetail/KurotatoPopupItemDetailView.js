@@ -168,6 +168,9 @@ class KurotatoPopupItemDetailView extends UiViewBase_1.UiViewBase {
     async My0(t) {
         await ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoSellWeapon(t) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Kurotato_Sellsucceed")
     }
+    GetGuideUiItemAndUiItemForShowEx(t) {
+        return "WeaponSlot" === t[0] && !((t = Number(t[1]) - 1) < 0 || Number.isNaN(t)) && (t = (this.s4e?.GetLayoutItemByIndex(t))?.GetRootItem()) ? [t, t] : void 0
+    }
 }
 exports.KurotatoPopupItemDetailView = KurotatoPopupItemDetailView;
 //# sourceMappingURL=KurotatoPopupItemDetailView.js.map

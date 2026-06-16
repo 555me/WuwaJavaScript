@@ -112,28 +112,29 @@ class KurotatoItemInfoTipPanel extends UiPanelBase_1.UiPanelBase {
     ydC(t = !0) {
         var i = ConfigManager_1.ConfigManager.KurotatoConfig;
         const e = ModelManager_1.ModelManager.KurotatoModel,
-            s = e.GetWeaponDataByIncId(this.KO1),
-            r = this.IsOutside ? this.KO1 : s.WeaponId;
-        var o = i.GetWeaponConfigByWeaponId(r),
-            h = i.GetWeaponGroupConfigByWeaponId(r),
-            a = i.GetQualityByQuality(o.Quality),
-            n = 0 < h.WeaponBuildIds.length,
-            a = (this.mw0.SetUiActive(n), this.GetItem(9).SetUIActive(!1), this.GetText(0).ShowTextNew(o.Name), this.GetText(1).ShowTextNew(a.QualityName), this.GetText(1).SetColor(UE.Color.FromHex(a.QualityColor)), this.SetTextureByPath(a.InfoQualityTexture, this.GetTexture(17)), this.SetTextureByPath(h.Icon, this.GetTexture(2)), this.IsOutside ? 0 : this.KO1),
-            l = KurotatoUtil_1.KurotatoUtil.GetWeaponPropertyDisplayList(o.ShowProperty, r, a),
-            u = (o.AttackDes && (u = KurotatoUtil_1.KurotatoUtil.GetCardDesc(o.AttackDes, o.AttackDesParam, r, a, !0), i = i.GetPropertyById(7), l.unshift({
+            s = e.GetWeaponDataByIncId(this.KO1);
+        var r = !this.IsOutside && void 0 !== s;
+        const o = r ? s.WeaponId : this.KO1;
+        var h = i.GetWeaponConfigByWeaponId(o),
+            a = i.GetWeaponGroupConfigByWeaponId(o),
+            n = i.GetQualityByQuality(h.Quality),
+            l = 0 < a.WeaponBuildIds.length,
+            n = (this.mw0.SetUiActive(l), this.GetItem(9).SetUIActive(!1), this.GetText(0).ShowTextNew(h.Name), this.GetText(1).ShowTextNew(n.QualityName), this.GetText(1).SetColor(UE.Color.FromHex(n.QualityColor)), this.SetTextureByPath(n.InfoQualityTexture, this.GetTexture(17)), this.SetTextureByPath(a.Icon, this.GetTexture(2)), r ? this.KO1 : 0),
+            r = KurotatoUtil_1.KurotatoUtil.GetWeaponPropertyDisplayList(h.ShowProperty, o, n),
+            u = (h.AttackDes && (u = KurotatoUtil_1.KurotatoUtil.GetCardDesc(h.AttackDes, h.AttackDesParam, o, n, !0), i = i.GetPropertyById(7), r.unshift({
                 Icon: i?.Icon ?? "",
                 Text: u,
                 PropertyId: i?.Id ?? 0
-            })), this.Ihm.RefreshByData(l), KurotatoUtil_1.KurotatoUtil.GetCardDesc(o.Desc, o.DescParams, r, a)),
+            })), this.Ihm.RefreshByData(r), KurotatoUtil_1.KurotatoUtil.GetCardDesc(h.Desc, h.DescParams, o, n)),
             i = "" !== u,
-            a = (this.jlo.RefreshByData(i ? [u] : []), this.GetItem(5)?.SetUIActive(0 < l.length && i), t && this.ShowBuildInfoLeft(h.WeaponBuildIds.map(t => ({
+            n = (this.jlo.RefreshByData(i ? [u] : []), this.GetItem(5)?.SetUIActive(0 < r.length && i), t && this.ShowBuildInfoLeft(a.WeaponBuildIds.map(t => ({
                 BuildId: t,
                 BuildLevel: e.GetWeaponBuildLevelByBuildId(t)
-            }))), n && this.mw0.Refresh(h.WeaponBuildIds.map(t => ({
+            }))), l && this.mw0.Refresh(a.WeaponBuildIds.map(t => ({
                 BuildId: t,
-                WeaponId: r
+                WeaponId: o
             }))), this.GetItem(18).SetUIActive(!this.IsOutside || void 0 !== this.E10), this.E10 ?? s?.PreWaveDealtDamage ?? 0);
-        if (this.GetText(19).SetText(a.toString()), this.kra(o.BgDesc), this.IsInHandBook) {
+        if (this.GetText(19).SetText(n.toString()), this.kra(h.BgDesc), this.IsInHandBook) {
             const s = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData().GetKurotatoWeaponData(this.KO1);
             this.BZa?.SetUiActive(!s.IsUnLock), this.GetSprite(20)?.SetUIActive(!s.IsUnLock), s.IsUnLock || (u = LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(s.ConditionId), this.BZa?.SetTextByTextId(u))
         }

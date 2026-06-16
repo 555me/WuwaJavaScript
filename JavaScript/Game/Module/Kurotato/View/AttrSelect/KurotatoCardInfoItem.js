@@ -60,14 +60,15 @@ class KurotatoCardInfoItem extends UiPanelBase_1.UiPanelBase {
             [26, UE.UIItem],
             [27, UE.UISprite],
             [28, UE.UISprite],
-            [29, UE.UIExtendToggle]
+            [29, UE.UIExtendToggle],
+            [30, UE.UIItem]
         ], this.BtnBindInfo = [
             [7, this.ZcC],
             [29, this.Mhv]
         ]
     }
     OnStart() {
-        this.qxp(), this.idC(), this.UM0();
+        this.qxp(), this.idC(), this.UM0(), this.CloseBuildInfo();
         var t = this.GetExtendToggle(29);
         t?.OnPointEnterCallBack.Bind(this.Ihv), t?.OnPointExitCallBack.Bind(this.Thv)
     }
@@ -124,7 +125,7 @@ class KurotatoCardInfoItem extends UiPanelBase_1.UiPanelBase {
         this.kxp.length = 0;
         for (const r of e) this.kxp.push(new AttrInfoItemData(r));
         this.kxp.push(new DesItemData(s));
-        s = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.kxp), this.Bxp.RefreshByData(s), this.mw0.SetUiActive(!1), s = !StringUtils_1.StringUtils.IsEmpty(i.Tag), this.GetItem(10).SetUIActive(s), this.GetItem(11).SetUIActive(this.Pe.HasBuy), this.GetSprite(23).SetUIActive(this.Pe.HasBuy), this.GetText(3).SetUIActive(!0), this.GetItem(17).SetUIActive(0 === e.length), this.GetMultiTemplateScrollViewComponent(4).RootUIComp.SetUIActive(0 < e.length), e = t.GetQualityByQuality(i.Quality), this.SetTextureByPath(e.CardQualityTexture, this.GetTexture(0)), this.SetTextureByPath(i.Icon, this.GetTexture(1)), this.GetSprite(20).SetColor(UE.Color.FromHex(e.QualityBoxColor)), this.GetUiNiagara(24).SetColor(UE.Color.FromHex(e.ItemGridNiagaraColor)), this.GetText(2).ShowTextNew(i.Name), this.GetText(3).SetText(KurotatoUtil_1.KurotatoUtil.GetCardDesc(i.Desc, i.DescParams)), s && this.GetText(12).ShowTextNew(i.Tag), this.GetItem(6).SetUIActive(this.Pe.IsRecommend), this.GetExtendToggle(7).GetRootComponent().SetUIActive(this.Pe.ShowLock && !this.Pe.HasBuy), this.GetExtendToggle(7).SetToggleState(this.Pe.HasLock ? 0 : 1), t = ModelManager_1.ModelManager.KurotatoModel.GetHoldItemCount(i.Id);
+        s = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.kxp), this.Bxp.RefreshByData(s), this.mw0.SetUiActive(!1), s = !StringUtils_1.StringUtils.IsEmpty(i.Tag), this.GetItem(10).SetUIActive(s), this.GetItem(11).SetUIActive(this.Pe.HasBuy), this.GetSprite(23).SetUIActive(this.Pe.HasBuy), this.GetText(3).SetUIActive(!0), this.GetItem(17).SetUIActive(0 === e.length), this.GetMultiTemplateScrollViewComponent(4).RootUIComp.SetUIActive(0 < e.length), e = t.GetQualityByQuality(i.Quality), this.SetTextureByPath(e.CardQualityTexture, this.GetTexture(0)), this.SetTextureByPath(i.Icon, this.GetTexture(1)), this.GetSprite(20).SetColor(UE.Color.FromHex(e.QualityBoxColor)), this.GetUiNiagara(24).SetColor(UE.Color.FromHex(e.ItemGridNiagaraColor)), this.GetText(2).ShowTextNew(i.Name), this.GetText(2).SetColor(UE.Color.FromHex(e.QualityColor)), this.GetText(3).SetText(KurotatoUtil_1.KurotatoUtil.GetCardDesc(i.Desc, i.DescParams)), s && this.GetText(12).ShowTextNew(i.Tag), this.GetItem(6).SetUIActive(this.Pe.IsRecommend), this.GetExtendToggle(7).GetRootComponent().SetUIActive(this.Pe.ShowLock && !this.Pe.HasBuy), this.GetExtendToggle(7).SetToggleState(this.Pe.HasLock ? 0 : 1), t = ModelManager_1.ModelManager.KurotatoModel.GetHoldItemCount(i.Id);
         this.GetItem(22).SetUIActive(i.MaxStackCount < 999), this.GetText(21).SetText(t + "/" + i.MaxStackCount), this.GetSprite(25).SetUIActive(!1), this.GetItem(26).SetUIActive(!1)
     }
     rdC() {
@@ -133,7 +134,7 @@ class KurotatoCardInfoItem extends UiPanelBase_1.UiPanelBase {
             e = t.GetWeaponGroupConfigByWeaponId(this.Pe.Id),
             s = 0 < e.WeaponBuildIds.length,
             r = (this.mw0.SetUiActive(s), this.GetItem(10).SetUIActive(!1), this.GetItem(11).SetUIActive(this.Pe.HasBuy), this.GetSprite(23).SetUIActive(this.Pe.HasBuy), this.GetText(3).SetUIActive(!0), this.GetItem(17).SetUIActive(!1), this.GetMultiTemplateScrollViewComponent(4).RootUIComp.SetUIActive(!0), t.GetQualityByQuality(i.Quality)),
-            r = (this.SetTextureByPath(r.CardQualityTexture, this.GetTexture(0)), this.SetTextureByPath(e.Icon, this.GetTexture(1)), this.GetSprite(20).SetColor(UE.Color.FromHex(r.QualityBoxColor)), this.GetUiNiagara(24).SetColor(UE.Color.FromHex(r.ItemGridNiagaraColor)), this.GetText(2).ShowTextNew(i.Name), this.GetText(3).SetText(KurotatoUtil_1.KurotatoUtil.GetCardDesc(i.Desc, i.DescParams)), this.GetItem(6).SetUIActive(this.Pe.IsRecommend), this.GetExtendToggle(7).GetRootComponent().SetUIActive(this.Pe.ShowLock && !this.Pe.HasBuy), this.GetExtendToggle(7).SetToggleState(this.Pe.HasLock ? 0 : 1), this.GetItem(22).SetUIActive(!1), this.Pe.Id),
+            r = (this.SetTextureByPath(r.CardQualityTexture, this.GetTexture(0)), this.SetTextureByPath(e.Icon, this.GetTexture(1)), this.GetSprite(20).SetColor(UE.Color.FromHex(r.QualityBoxColor)), this.GetUiNiagara(24).SetColor(UE.Color.FromHex(r.ItemGridNiagaraColor)), this.GetText(2).ShowTextNew(i.Name), this.GetText(2).SetColor(UE.Color.FromHex(r.QualityColor)), this.GetText(3).SetText(KurotatoUtil_1.KurotatoUtil.GetCardDesc(i.Desc, i.DescParams)), this.GetItem(6).SetUIActive(this.Pe.IsRecommend), this.GetExtendToggle(7).GetRootComponent().SetUIActive(this.Pe.ShowLock && !this.Pe.HasBuy), this.GetExtendToggle(7).SetToggleState(this.Pe.HasLock ? 0 : 1), this.GetItem(22).SetUIActive(!1), this.Pe.Id),
             h = KurotatoUtil_1.KurotatoUtil.GetWeaponPropertyDisplayList(i.ShowProperty, r),
             o = (i.AttackDes && (o = KurotatoUtil_1.KurotatoUtil.GetCardDesc(i.AttackDes, i.AttackDesParam, r, 0, !0), t = t.GetPropertyById(7), h.unshift({
                 Icon: t?.Icon ?? "",
@@ -147,10 +148,12 @@ class KurotatoCardInfoItem extends UiPanelBase_1.UiPanelBase {
                 BuildId: t,
                 WeaponId: this.Pe.Id
             }))),
-            i = (this.mw0.SetChecked(!1), s && this.mw0.Refresh(h), !this.Pe.HasBuy && ModelManager_1.ModelManager.KurotatoModel.CanComposeWeapon(this.Pe.Id)),
-            r = (this.GetSprite(25).SetUIActive(i), this.GetItem(26).SetUIActive(!0), this.GetSprite(27)),
-            o = this.GetSprite(28);
-        r.SetChangeColor(this.Pe.HasBuy, r.changeColor), o.SetChangeColor(this.Pe.HasBuy, o.changeColor)
+            i = (this.mw0.SetChecked(!1), s && this.mw0.Refresh(h), this.SetComposeUpgradeVisible(!1), this.GetItem(26).SetUIActive(!0), this.GetSprite(27)),
+            r = this.GetSprite(28);
+        i.SetChangeColor(this.Pe.HasBuy, i.changeColor), r.SetChangeColor(this.Pe.HasBuy, r.changeColor)
+    }
+    SetComposeUpgradeVisible(t) {
+        this.GetSprite(25).SetUIActive(t)
     }
     RefreshBuildInfoByCheckedTags() {
         if (0 === this.Pe.CardType)
@@ -183,7 +186,7 @@ class KurotatoCardInfoItem extends UiPanelBase_1.UiPanelBase {
     }
     GetGuideUiItemAndUiItemForShowEx(t) {
         var i, t = t[0];
-        return "ShopRecommend" === t ? (i = this.GetItem(6)) ? [i, i] : void 0 : "ShopCardLock" === t ? (i = this.GetExtendToggle(7)?.GetRootComponent()) ? [i, i] : void 0 : "ShopBuildTag" === t && (i = this.GetExtendToggle(9)?.GetRootComponent()) ? [i, i] : void 0
+        return "ShopRecommend" === t ? (i = this.GetItem(6)) ? [i, i] : void 0 : "ShopCardLock" === t ? (i = this.GetExtendToggle(7)?.GetRootComponent()) ? [i, i] : void 0 : "ShopBuildTag" === t ? (i = this.GetExtendToggle(9)?.GetRootComponent()) ? [i, i] : void 0 : "ShopCardDes" === t && (i = this.GetItem(30)) ? [i, i] : void 0
     }
 }
 exports.KurotatoCardInfoItem = KurotatoCardInfoItem;

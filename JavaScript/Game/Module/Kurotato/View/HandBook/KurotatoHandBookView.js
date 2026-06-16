@@ -11,16 +11,16 @@ const UE = require("ue"),
     CommonTabData_1 = require("../../../Common/TabComponent/CommonTabData"),
     CommonTabTitleData_1 = require("../../../Common/TabComponent/CommonTabTitleData"),
     TabComponentWithCaptionItem_1 = require("../../../Common/TabComponent/TabComponentWithCaptionItem"),
-    CommonTabItem_1 = require("../../../Common/TabComponent/TabItem/CommonTabItem"),
     TabViewComponent_1 = require("../../../Common/TabComponent/TabViewComponent"),
-    KurotatoDefine_1 = require("../../KurotatoDefine");
+    KurotatoDefine_1 = require("../../KurotatoDefine"),
+    KurotatoTabItem_1 = require("../Overview/KurotatoTabItem");
 class KurotatoHandBookView extends UiViewBase_1.UiViewBase {
     constructor() {
         super(...arguments), this.yvt = [], this.Ivt = void 0, this.Tvt = void 0, this.i71 = () => {
             this.CloseMe()
         }, this.QCu = () => {
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(KurotatoDefine_1.KUROTATO_HAND_BOOK_HELPID)
-        }, this.fqe = o => new CommonTabItem_1.CommonTabItem, this.pqe = o => {
+        }, this.fqe = o => new KurotatoTabItem_1.KurotatoTabItem, this.pqe = o => {
             var t = this.yvt[o],
                 e = t.ChildViewName,
                 o = this.Ivt.GetTabItemByIndex(o),

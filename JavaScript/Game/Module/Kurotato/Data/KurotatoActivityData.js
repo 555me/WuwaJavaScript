@@ -35,7 +35,7 @@ class KurotatoActivityData extends ActivityData_1.ActivityBaseData {
         return this.IsActHaveRedDot()
     }
     IsActHaveRedDot() {
-        return this.IsNormalRewardViewHasRedDot() || this.IsLimitTimeRewardViewHasRedDot() || this.IsRoleHasRedDot() || this.IsKurotatoItemHasRedDot() || this.IsKurotatoWeaponHasRedDot() || this.IsStageEntranceRedDot(1) || this.IsStageEntranceRedDot(2) || this.IsStageEntranceRedDot(3) || this.IsScoreRewardHasRedDot()
+        return this.IsNormalRewardViewHasRedDot() || this.IsLimitTimeRewardViewHasRedDot() || this.IsRoleHasRedDot() || this.IsKurotatoItemHasRedDot() || this.IsKurotatoWeaponHasRedDot() || this.IsStageEntranceRedDot(1) || this.IsStageEntranceRedDot(3) || this.IsScoreRewardHasRedDot()
     }
     ncg() {
         for (const r of ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelList()) {

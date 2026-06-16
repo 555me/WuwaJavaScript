@@ -43,6 +43,7 @@ const SkipTaskActivity_1 = require("./SkipTask/SkipTaskActivity"),
     SkipToFloroRanchWeekly_1 = require("./SkipTask/SkipToFloroRanchWeekly"),
     SkipToGachaView_1 = require("./SkipTask/SkipToGachaView"),
     SkipToInfrastructureMainView_1 = require("./SkipTask/SkipToInfrastructureMainView"),
+    SkipToKurotatoLevelSelectView_1 = require("./SkipTask/SkipToKurotatoLevelSelectView"),
     SkipToMapTempMark_1 = require("./SkipTask/SkipToMapTempMark"),
     SkipToMapWithPhantomAreaChallenge_1 = require("./SkipTask/SkipToMapWithPhantomAreaChallenge"),
     SkipToPhoneMsgSetting_1 = require("./SkipTask/SkipToPhoneMsgSetting"),
@@ -101,7 +102,8 @@ const getSkipClassMap = () => skipClassMap = skipClassMap || new Map([
     [45, SkipToDailyActivityWeeklyTab_1.SkipToDailyActivityWeeklyTab],
     [46, SkipToRoleOrnamentId_1.SkipToRoleOrnamentId],
     [47, SkipTaskCyberPunkAdamSmasher_1.SkipTaskCyberPunkAdamSmasher],
-    [48, SkipToPhoneMsgSetting_1.SkipToPhoneMsgSetting]
+    [48, SkipToPhoneMsgSetting_1.SkipToPhoneMsgSetting],
+    [49, SkipToKurotatoLevelSelectView_1.SkipToKurotatoLevelSelectView]
 ]);
 exports.getSkipClassMap = getSkipClassMap;
 //# sourceMappingURL=SkipInterfaceDefine.js.map

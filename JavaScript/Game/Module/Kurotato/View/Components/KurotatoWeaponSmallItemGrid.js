@@ -21,7 +21,7 @@ class KurotatoWeaponSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSm
         this.Data = t, this.GridIndex = i, this.Refresh(t)
     }
     Refresh(t) {
-        0 === (this.Data = t).Id ? this.Apply({
+        this.Data = t, this.GetUiNiagara(11)?.SetUIActive(!1), 0 === t.Id ? this.Apply({
             Type: 4,
             Data: t,
             IsQualityHidden: !0

@@ -4,20 +4,11 @@ Object.defineProperty(exports, "__esModule", {
 }), exports.KurotatoUtil = void 0;
 const UE = require("ue"),
     MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang"),
+    StringUtils_1 = require("../../../Core/Utils/StringUtils"),
     ConfigManager_1 = require("../../Manager/ConfigManager"),
     KurotatoDefine_1 = require("./KurotatoDefine"),
     KurotatoFormulaUtil_1 = require("./KurotatoFormulaUtil");
 class KurotatoUtil {
-    static GetEffectDescription(t) {
-        return t.map(t => {
-            return ConfigManager_1.ConfigManager.KurotatoConfig.GetEffectById(t).Desc
-        }).join("\n")
-    }
-    static GetEffectDescriptionLines(t) {
-        return t.map(t => {
-            return ConfigManager_1.ConfigManager.KurotatoConfig.GetEffectById(t).Desc
-        })
-    }
     static GetPropertyShowValue(t, r) {
         t = ConfigManager_1.ConfigManager.KurotatoConfig.GetPropertyById(t);
         const e = Number(t.Precision),
@@ -41,26 +32,26 @@ class KurotatoUtil {
     static GetItemAttrDisplayList(t, r = !1, e = !0, o = !1) {
         var a = [],
             i = ConfigManager_1.ConfigManager.KurotatoConfig;
-        for (const f of t) {
-            var u = i.GetEffectById(f);
+        for (const s of t) {
+            var u = i.GetEffectById(s);
             if (u && (1 !== u.DisableShow && "ModifyProp" === u.Type)) {
-                var n = String(u.Param1 ?? ""),
+                var l = String(u.Param1 ?? ""),
                     u = String(u.Param2 ?? ""),
-                    n = KurotatoUtil.xxp(n, "Prop"),
+                    l = KurotatoUtil.xxp(l, "Prop"),
                     u = KurotatoUtil.xxp(u, "Amount");
-                if (n) {
-                    n = i.GetPropertyByName(n);
-                    if (n) {
+                if (l) {
+                    l = i.GetPropertyByName(l);
+                    if (l) {
                         var u = Number(u) || 0,
-                            l = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(n.ShowName) ?? n.ShowName,
-                            c = KurotatoUtil.GetPropertyShowValue(n.Id, Math.abs(u));
+                            n = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(l.ShowName) ?? l.ShowName,
+                            c = KurotatoUtil.GetPropertyShowValue(l.Id, Math.abs(u));
                         let t = KurotatoUtil.sD0(u, c, o);
-                        !o && r && (t = KurotatoUtil.WrapAttrValueColor(t, u, n.BasicValue));
-                        c = e ? "" + t + l : t;
+                        !o && r && (t = KurotatoUtil.WrapAttrValueColor(t, u, l.BasicValue));
+                        c = e ? "" + t + n : t;
                         a.push({
-                            Icon: n.Icon,
+                            Icon: l.Icon,
                             Text: c,
-                            PropertyId: n.Id
+                            PropertyId: l.Id
                         })
                     }
                 }
@@ -81,12 +72,13 @@ class KurotatoUtil {
         return `<color=${t.startsWith("-")?KurotatoDefine_1.KUROTATO_COLOR_DOWN:KurotatoDefine_1.KUROTATO_COLOR_UP}>${t}</color>`
     }
     static GetCardDesc(t, e, o = 0, a = 0, i = !1) {
+        if (StringUtils_1.StringUtils.IsEmpty(t)) return "";
         let u = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t) ?? "";
         for (let r = 0; r < e.length; r++) {
-            var n, l, c, f = e[r],
-                s = `{${r}}`;
-            let t = f;
-            f.startsWith("GS") ? (c = Number(f.slice(2)), n = ConfigManager_1.ConfigManager.KurotatoConfig.GetFormulaById(c)?.Precision ?? 0, l = KurotatoFormulaUtil_1.KurotatoFormulaUtil.GetFormulaResult(c, o, a), n = 0 < n ? l.toFixed(n) : l.toString(), t = i && 0 < a ? (c = KurotatoFormulaUtil_1.KurotatoFormulaUtil.GetFormulaResult(c, o)) < l ? `<color=#31dea7>${n}</color>` : l < c ? `<color=#f53864>${n}</color>` : n : n) : f.startsWith("TB") && (l = Number(f.slice(2)), c = ConfigManager_1.ConfigManager.KurotatoConfig.GetPropertyById(l), t = c?.Icon ? `<texture=${c.Icon},0.3/>` : ""), u = u.replace(s, t)
+            var l, n, c, s = e[r],
+                f = `{${r}}`;
+            let t = s;
+            s.startsWith("GS") ? (c = Number(s.slice(2)), l = ConfigManager_1.ConfigManager.KurotatoConfig.GetFormulaById(c)?.Precision ?? 0, n = KurotatoFormulaUtil_1.KurotatoFormulaUtil.GetFormulaResult(c, o, a), l = 0 < l ? n.toFixed(l) : n.toString(), t = i && 0 < a ? (c = KurotatoFormulaUtil_1.KurotatoFormulaUtil.GetFormulaResult(c, o)) < n ? `<color=#31dea7>${l}</color>` : n < c ? `<color=#f53864>${l}</color>` : l : l) : s.startsWith("TB") && (n = Number(s.slice(2)), c = ConfigManager_1.ConfigManager.KurotatoConfig.GetPropertyById(n), t = c?.Icon ? `<texture=${c.Icon},0.3/>` : ""), u = u.replace(f, t)
         }
         return u
     }
@@ -94,13 +86,13 @@ class KurotatoUtil {
         var o = [],
             a = ConfigManager_1.ConfigManager.KurotatoConfig,
             i = a.GetWeaponGroupConfigByWeaponId(r);
-        for (const l of t) {
-            var u = a.GetPropertyById(l);
+        for (const n of t) {
+            var u = a.GetPropertyById(n);
             if (u) {
-                var n = u.WeaponPropertyDesc;
-                if (n && !KurotatoUtil.mR0(u.Id, u.WeaponPropertyDescParam, r, e)) {
-                    let t = KurotatoUtil.GetCardDesc(n, u.WeaponPropertyDescParam, r, e, !0);
-                    136 === u.Id && i && (n = KurotatoUtil.gR0(i.Type)) && (t += n), o.push({
+                var l = u.WeaponPropertyDesc;
+                if (l && !KurotatoUtil.mR0(u.Id, u.WeaponPropertyDescParam, r, e)) {
+                    let t = KurotatoUtil.GetCardDesc(l, u.WeaponPropertyDescParam, r, e, !0);
+                    136 === u.Id && i && (l = KurotatoUtil.gR0(i.Type)) && (t += l), o.push({
                         Icon: u.Icon,
                         Text: t,
                         PropertyId: u.Id

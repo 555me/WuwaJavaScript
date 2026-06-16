@@ -2,7 +2,8 @@
 Object.defineProperty(exports, "__esModule", {
     value: !0
 }), exports.KurotatoController = void 0;
-const Log_1 = require("../../../Core/Common/Log"),
+const AudioSystem_1 = require("../../../Core/Audio/AudioSystem"),
+    Log_1 = require("../../../Core/Common/Log"),
     Protocol_1 = require("../../../Core/Define/Net/Protocol"),
     Net_1 = require("../../../Core/Net/Net"),
     EventDefine_1 = require("../../Common/Event/EventDefine"),
@@ -15,7 +16,9 @@ const Log_1 = require("../../../Core/Common/Log"),
     UiManager_1 = require("../../Ui/UiManager"),
     ActivityControllerHolder_1 = require("../Activity/ActivityControllerHolder"),
     ConfirmBoxDefine_1 = require("../ConfirmBox/ConfirmBoxDefine"),
-    SplashScreenTask_1 = require("../SplashScreen/SplashScreenTask");
+    SplashScreenTask_1 = require("../SplashScreen/SplashScreenTask"),
+    KUROTATO_BATTLE_MUSIC_PLAY = "play_ui_music_3_5_wuyinweiji",
+    KUROTATO_BATTLE_MUSIC_STOP = "stop_ui_music_3_5_wuyinweiji";
 class KurotatoController extends UiControllerBase_1.UiControllerBase {
     static OnInit() {
         return !0
@@ -124,7 +127,12 @@ class KurotatoController extends UiControllerBase_1.UiControllerBase {
             UiManager_1.UiManager.OpenView("KurotatoMainView", e)
         }), ControllerHolder_1.ControllerHolder.SplashScreenController.PushSplashScreenTask(t))
     }
+    static Ghv() {
+        var e = ModelManager_1.ModelManager.KurotatoModel;
+        e.GetBattleMusicStarted() && (e.SetBattleMusicStarted(!1), AudioSystem_1.AudioSystem.PostEvent(KUROTATO_BATTLE_MUSIC_STOP))
+    }
     static LeaveInstanceDungeon() {
+        KurotatoController.Ghv();
         var e = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController?.GetActivityData();
         e && !e.CheckIfClose() && (KurotatoController.z10 = !0), ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon()
     }
@@ -132,7 +140,7 @@ class KurotatoController extends UiControllerBase_1.UiControllerBase {
     Log_1.Log.CheckDebug() && Log_1.Log.Debug("Kurotato", 86, "OnKurotatoStepUpdateNotify", ["_wd", e._wd], ["fJg", e.fJg], ["gJg", e.gJg], ["CJg", e.CJg], ["pJg", e.pJg], ["xAd", e.xAd], ["UAd", e.UAd], ["CurWaveNum", ModelManager_1.ModelManager.KurotatoModel.CurWaveNum]), ModelManager_1.ModelManager.KurotatoModel.SetStepData(e);
     var e = ModelManager_1.ModelManager.KurotatoModel.GetStep(),
         t = ModelManager_1.ModelManager.KurotatoModel.GetIsStepStart();
-    1 === e && t && !UiManager_1.UiManager.IsViewOpen("KurotatoContentView") && UiManager_1.UiManager.OpenView("KurotatoContentView"), 2 === e && t ? (ModelManager_1.ModelManager.KurotatoModel.ClearShopData(), UiManager_1.UiManager.IsViewOpen("KurotatoShopMainView") || UiManager_1.UiManager.OpenView("KurotatoShopMainView")) : UiManager_1.UiManager.IsViewOpen("KurotatoShopMainView") && UiManager_1.UiManager.CloseView("KurotatoShopMainView"), 1 !== e && UiManager_1.UiManager.IsViewOpen("KurotatoBoxDropMainView") && UiManager_1.UiManager.CloseView("KurotatoBoxDropMainView"), 4 !== e && UiManager_1.UiManager.IsViewOpen("KurotatoAttrSelectMainView") && UiManager_1.UiManager.CloseView("KurotatoAttrSelectMainView"), 0 === e && UiManager_1.UiManager.IsViewOpen("KurotatoContentView") && UiManager_1.UiManager.CloseView("KurotatoContentView")
+    1 === e && t && !UiManager_1.UiManager.IsViewOpen("KurotatoContentView") && UiManager_1.UiManager.OpenView("KurotatoContentView"), 2 === e && t ? (ModelManager_1.ModelManager.KurotatoModel.ClearShopData(), UiManager_1.UiManager.IsViewOpen("KurotatoShopMainView") || UiManager_1.UiManager.OpenView("KurotatoShopMainView")) : UiManager_1.UiManager.IsViewOpen("KurotatoShopMainView") && UiManager_1.UiManager.CloseView("KurotatoShopMainView"), 1 !== e && UiManager_1.UiManager.IsViewOpen("KurotatoBoxDropMainView") && UiManager_1.UiManager.CloseView("KurotatoBoxDropMainView"), 4 !== e && UiManager_1.UiManager.IsViewOpen("KurotatoAttrSelectMainView") && UiManager_1.UiManager.CloseView("KurotatoAttrSelectMainView"), 0 === e && UiManager_1.UiManager.IsViewOpen("KurotatoContentView") && UiManager_1.UiManager.CloseView("KurotatoContentView"), 0 !== e || ModelManager_1.ModelManager.KurotatoModel.GetBattleMusicStarted() || (ModelManager_1.ModelManager.KurotatoModel.SetBattleMusicStarted(!0), AudioSystem_1.AudioSystem.PostEvent(KUROTATO_BATTLE_MUSIC_PLAY))
 }, KurotatoController.ycC = e => {
     ModelManager_1.ModelManager.KurotatoModel.SetChestRewardData(e.L8n, e.PJg, e.I9n, e.EJg), UiManager_1.UiManager.IsViewOpen("KurotatoBoxDropMainView") || UiManager_1.UiManager.OpenView("KurotatoBoxDropMainView")
 }, KurotatoController.ScC = e => {
@@ -151,14 +159,14 @@ class KurotatoController extends UiControllerBase_1.UiControllerBase {
 }, KurotatoController.TcC = e => {
     ModelManager_1.ModelManager.KurotatoModel.UpdateWeapon(e.DJg)
 }, KurotatoController.y$p = e => {
-    ModelManager_1.ModelManager.KurotatoModel.SetSettlementData(e), UiManager_1.UiManager.OpenView("KurotatoSettleView")
+    KurotatoController.Ghv(), ModelManager_1.ModelManager.KurotatoModel.SetSettlementData(e), UiManager_1.UiManager.OpenView("KurotatoSettleView")
 }, KurotatoController.XJp = e => {
     ModelManager_1.ModelManager.KurotatoModel.SetRoleSaveState(e.tXp), ModelManager_1.ModelManager.KurotatoModel.SetRoleSaveIsPopView(e.iXp), ModelManager_1.ModelManager.KurotatoModel.SetRoleSaveInstInfos(e.iE_ ?? []), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnRoleSaveStateUpdate), e.iXp && (e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(509), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
 }, KurotatoController.nye = () => {
     KurotatoController.z10 && (KurotatoController.z10 = !1, KurotatoController.tHu())
 }, KurotatoController.jUc = (e, t) => {
-    t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t);
-    t && 51 === t.InstSubType ? ControllerHolder_1.ControllerHolder.SkillButtonUiController.AddEventInterface(ModelManager_1.ModelManager.KurotatoModel.BattleData) : ControllerHolder_1.ControllerHolder.SkillButtonUiController.RemoveEventInterface(ModelManager_1.ModelManager.KurotatoModel.BattleData)
+    e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e), t = 51 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t)?.InstSubType;
+    t ? ControllerHolder_1.ControllerHolder.SkillButtonUiController.AddEventInterface(ModelManager_1.ModelManager.KurotatoModel.BattleData) : ControllerHolder_1.ControllerHolder.SkillButtonUiController.RemoveEventInterface(ModelManager_1.ModelManager.KurotatoModel.BattleData), 51 !== e?.InstSubType || t || (KurotatoController.Ghv(), ModelManager_1.ModelManager.KurotatoModel.ClearInGameData())
 }, KurotatoController.yy0 = e => {
     EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnPropertyUpdate, e.VIC), ModelManager_1.ModelManager.KurotatoModel.UpdateSystemPropertyValues(e.VIC)
 }, KurotatoController._20 = () => {
@@ -169,7 +177,7 @@ class KurotatoController extends UiControllerBase_1.UiControllerBase {
 }, KurotatoController.dR0 = e => {
     ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("kurotato_weaponcombinsucceed"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnWeaponRefined, e.nS0)
 }, KurotatoController.YJp = e => {
-    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnPlayerDie)
+    KurotatoController.Ghv(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnPlayerDie)
 }, KurotatoController.ghv = e => {
     ModelManager_1.ModelManager.KurotatoModel.SetReChallengeCount(e.Vsv, e.Hsv)
 };

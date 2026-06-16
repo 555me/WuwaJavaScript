@@ -53,6 +53,9 @@ class KurotatoShopSelectCard extends GridProxyAbstract_1.GridProxyAbstract {
         var t;
         this.Pe && (t = ModelManager_1.ModelManager.KurotatoModel.BattleData.GetCurrencyCount(), this.GetButton(1).SetSelfInteractive(t >= this.Pe.Cost), this.GetText(3).SetChangeColor(t < this.Pe.Cost, this.GetText(3).changeColor))
     }
+    SetComposeUpgradeVisible(t) {
+        this.Bvu.SetComposeUpgradeVisible(t)
+    }
     b5m() {
         this.Bvu.Refresh({
             Id: this.Pe.Id,

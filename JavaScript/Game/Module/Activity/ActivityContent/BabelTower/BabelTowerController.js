@@ -189,22 +189,23 @@ class BabelTowerController extends ActivityControllerBase_1.ActivityControllerBa
         await BabelTowerController.SelectBabelActivityDeTermRequest(e, t) && o && BabelTowerController.OpenPreBattleView(e, r)
     }
     static OpenPreBattleView(e, t) {
-        var r, o, a = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(e);
-        a && (r = BabelTowerController.GetBabelTowerData(), r = (a.IsDifficult ? r.HardLevelDataMap : r.NormalLevelDataMap).get(e), o = BabelTowerController.wY0(r?.VX_), e = {
-            BabelTowerLevelId: e,
-            InstanceId: a.InstId,
-            RoleList: o,
-            BuffList: r?.Dt1 ?? [-1, -1],
-            BuffCount: a.OptionalBabelBuffNum,
-            StarNumber: t,
-            SkillBranchIdList: []
-        }, UiManager_1.UiManager.OpenView("BabelTowerHardLevelInfoViewNew", e))
-    }
-    static wY0(e) {
-        var t = [],
-            r = e ?? [];
-        for (let e = 0; e < 3; e++) r.length > e ? t.push(r[e]) : t.push(0);
-        return t
+        var r = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(e);
+        if (r) {
+            var o = BabelTowerController.GetBabelTowerData(),
+                o = (r.IsDifficult ? o.HardLevelDataMap : o.NormalLevelDataMap).get(e),
+                a = [];
+            for (const l of o?.VX_ ?? []) 0 < l && a.push(l);
+            e = {
+                BabelTowerLevelId: e,
+                InstanceId: r.InstId,
+                RoleList: a,
+                BuffList: o?.Dt1 ?? [-1, -1],
+                BuffCount: r.OptionalBabelBuffNum,
+                StarNumber: t,
+                SkillBranchIdList: []
+            };
+            UiManager_1.UiManager.OpenView("BabelTowerHardLevelInfoViewNew", e)
+        }
     }
     static BabelTowerTaskRewardRequest(e) {
         var t = Protocol_1.Aki.Protocol.TX_.create();

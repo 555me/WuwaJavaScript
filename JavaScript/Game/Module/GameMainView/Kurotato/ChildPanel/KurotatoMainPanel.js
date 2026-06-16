@@ -151,10 +151,10 @@ class KurotatoMainPanel extends UiPanelBase_1.UiPanelBase {
         this.Hea.PlayOrReplaySequenceByName("LvUp")
     }
     RefreshCurrencyNum(t, i = 0) {
-        this.GetText(2).SetText(t.toString()), this.GetItem(3).SetUIActive(1 < i), 0 < i && (this.Hea.PlayOrReplaySequenceByName("Coin"), this.Hea.PlayOrReplaySequenceByName("Coin02")), 1 < i && this.Hea.PlayOrReplaySequenceByName("CoinX2")
+        this.GetText(2).SetText(t.toString()), 0 < i && (this.Hea.PlayOrReplaySequenceByName("Coin"), this.Hea.PlayOrReplaySequenceByName("Coin02"))
     }
     RefreshSpareGold(t, i = 0) {
-        this.GetText(4).SetText(t.toString()), this.GetItem(24).SetUIActive(0 < t), this.GetItem(5).SetUIActive(0 < i), 0 < i && (this.GetText(6).SetText("+" + i), this.Hea.PlayOrReplaySequenceByName("Coin02"))
+        this.GetText(4).SetText(t.toString()), this.GetItem(24).SetUIActive(0 < t), this.GetItem(5).SetUIActive(0 < i), 0 < i && (this.GetText(6).SetText("+" + i), this.Hea.PlayOrReplaySequenceByName("Coin02")), this.GetItem(3).SetUIActive(i < 0), i < 0 && this.Hea.PlayOrReplaySequenceByName("CoinX2")
     }
     RefreshComboNum(t) {
         this.n20.includes(t) && (this.Gbd.SetText(t.toString()), this.Hea.IsPlayingSequence("KillStart") || this.Hea.IsPlayingSequence("KillMore") || this.Hea.IsPlayingSequence("KillClose") || 0 <= this.Ttv ? (this.Ttv = -1, this.Hea.PlayOrReplaySequenceByName("KillMore")) : (this.$10.SetUIActive(!0), this.Hea.PlayOrReplaySequenceByName("KillStart")))

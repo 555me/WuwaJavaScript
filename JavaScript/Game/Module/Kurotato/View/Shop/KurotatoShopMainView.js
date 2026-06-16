@@ -19,7 +19,10 @@ const UE = require("ue"),
     KurotatoShopSelectCard_1 = require("./KurotatoShopSelectCard");
 class KurotatoShopMainView extends UiViewBase_1.UiViewBase {
     constructor() {
-        super(...arguments), this.OcC = new KurotatoCommonPopupPanel_1.KurotatoCommonPopupPanel, this.UdC = void 0, this.xdC = void 0, this.BdC = t => {
+        super(...arguments), this.OcC = new KurotatoCommonPopupPanel_1.KurotatoCommonPopupPanel, this.UdC = void 0, this.xdC = void 0, this.Khv = !1, this.Qhv = {
+            UpgradeSelectionIds: new Set,
+            ArrowIncIds: new Set
+        }, this.BdC = t => {
             var e = ModelManager_1.ModelManager.KurotatoModel.GetShopData();
             if (!e.some(e => e.IJg === t && e.LJg)) {
                 e = e.find(e => e.IJg === t);
@@ -37,15 +40,15 @@ class KurotatoShopMainView extends UiViewBase_1.UiViewBase {
         }, this.HcC = () => {
             this.kdC(), this.qdC(), this.OdC(), this.I$p()
         }, this.IyC = () => {
-            this.OdC(), this.kdC()
+            this.OdC(), this.kdC(), this.Xhv()
         }, this.J60 = e => {
-            this.OdC(e)
+            this.OdC(e), this.Xhv()
         }, this.CDf = () => {
             for (const e of this.UdC?.GetLayoutItemList() ?? []) e.RefreshCurrencyState();
             this.qdC()
         }, this.FcC = () => {
             var e = ModelManager_1.ModelManager.KurotatoModel;
-            e.BattleData.GetCurrencyCount() < e.GetRefreshCost() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Kurotato_Insufficient_Gold_Coins") : ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoShopRewardRefresh()
+            e.BattleData.GetCurrencyCount() < e.GetRefreshCost() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Kurotato_Insufficient_Gold_Coins") : (this.Khv = !0, ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoShopRewardRefresh())
         }, this.BH1 = () => {
             ModelManager_1.ModelManager.KurotatoModel.HideShopNotBuyConfirmBox || !this.CR0() ? ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoEndShopStep(!1) : this.pR0(!1)
         }, this.vR0 = e => {
@@ -127,32 +130,31 @@ class KurotatoShopMainView extends UiViewBase_1.UiViewBase {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnShopDataChanged, this.HcC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnWeaponUpdate, this.IyC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnWeaponRefined, this.J60), ModelManager_1.ModelManager.KurotatoModel.BattleData.BehaviorDelegate.RemoveTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.Gold, this.CDf)
     }
     OnStart() {
-        this.Ldm(), this.kdC(), this.qdC(), this.OdC(), this.I$p(), this.OcC.SetTitleLocalText("Kurotato_Shop_Title")
+        this.Khv = !0, this.Ldm(), this.kdC(), this.qdC(), this.I$p(), this.OcC.SetTitleLocalText("Kurotato_Shop_Title")
     }
     kdC() {
-        var e = ModelManager_1.ModelManager.KurotatoModel.GetShopData();
-        const a = ConfigManager_1.ConfigManager.KurotatoConfig;
-        var t = ModelManager_1.ModelManager.KurotatoModel.GetRoleId();
-        const n = a.GetCharacterById(t)?.RecommendedTags ?? [];
-        t = e.map(e => {
-            var t, r = e.E5s ? 1 : 0,
-                i = 1 == r ? e.E5s.L8n : e.wJg.zys;
-            let o = [];
-            return o = 1 == r ? a.GetItemConfigByItemId(i)?.Tags ?? [] : ((t = a.GetWeaponConfigByWeaponId(i)) ? a.GetWeaponGroupById(t.GroupId) : void 0)?.Tags ?? [], {
-                Id: i,
+        const i = ModelManager_1.ModelManager.KurotatoModel;
+        var e = i.GetShopData().map(e => {
+            var t = e.E5s ? 1 : 0,
+                r = 1 == t ? e.E5s.L8n : e.wJg.zys;
+            return {
+                Id: r,
                 SelectionId: e.IJg,
                 OriginalCost: e.rNp,
                 Cost: e.N2s,
-                CardType: r,
+                CardType: t,
                 HasBuy: e.LJg,
-                IsRecommend: n.some(e => o.includes(e)),
+                IsRecommend: 1 == t ? i.IsRecommendItem(r) : i.IsRecommendWeapon(r),
                 IsLock: e.bJg
             }
         });
-        if (!this.Cov(t)) {
+        if (!this.Cov(e)) {
             this.OcC.ClearAttrPreview();
             for (const r of this.UdC?.GetLayoutItemList() ?? []) r.CloseBuildInfo(), r.ClearAttrPreviewSelection();
-            this.UdC.RefreshByData(t, void 0, !0)
+            var t = 0 < e.length;
+            this.UdC.RefreshByData(e, () => {
+                this.Xhv()
+            }, this.Khv && t), t && (this.Khv = !1, this.OdC())
         }
     }
     Cov(t) {
@@ -178,25 +180,60 @@ class KurotatoShopMainView extends UiViewBase_1.UiViewBase {
         this.GetButton(6).SetSelfInteractive(!e), r.SetChangeColor(e, r.changeColor)
     }
     OdC(t) {
-        var e = ModelManager_1.ModelManager.KurotatoModel,
-            r = e.GetHoldWeaponData(),
-            i = e.GetActivityConfig()?.WeaponCount ?? r.length;
-        const o = r.length >= i ? e.GetComposeWeaponIncIdSet() : new Set;
-        i = r.map(e => ({
+        var e = ModelManager_1.ModelManager.KurotatoModel.GetHoldWeaponData();
+        this.Yhv();
+        const r = this.Qhv.ArrowIncIds;
+        e = e.map(e => ({
             Type: 0,
             Id: e.WeaponId,
             IncId: e.IncId,
             Count: 1,
             PlayComposeFx: void 0 !== t && e.IncId === t,
-            ShowArrow: o.has(e.IncId)
+            ShowArrow: r.has(e.IncId)
         }));
-        void 0 === t && this.pov(i) || this.xdC.RefreshByData(i)
+        void 0 === t && this.pov(e) || this.xdC.RefreshByData(e)
+    }
+    Yhv() {
+        var e = new Set,
+            t = new Set;
+        this.Qhv = {
+            UpgradeSelectionIds: e,
+            ArrowIncIds: t
+        };
+        const r = ModelManager_1.ModelManager.KurotatoModel;
+        var i = ConfigManager_1.ConfigManager.KurotatoConfig,
+            o = r.GetShopData(),
+            a = o.some(e => void 0 !== e.wJg && !e.LJg && r.IsRecommendWeapon(e.wJg.zys));
+        if (r.IsWeaponBagFull() && a) {
+            var n, s = new Map;
+            for (const l of r.GetHoldWeaponData()) {
+                var h = i.GetWeaponConfigByWeaponId(l.WeaponId);
+                if (h && !(h.Quality >= i.GetMaxQualityByGroupId(h.GroupId))) {
+                    var _ = h.GroupId + "_" + h.Quality;
+                    let e = s.get(_);
+                    e || (e = {
+                        Quality: h.Quality,
+                        BagIncIds: [],
+                        RecommendSelectionIds: []
+                    }, s.set(_, e)), e.BagIncIds.push(l.IncId)
+                }
+            }
+            for (const f of o) void 0 === f.wJg || f.LJg || (n = f.wJg.zys, r.IsRecommendWeapon(n) && (n = i.GetWeaponConfigByWeaponId(n)) && s.get(n.GroupId + "_" + n.Quality)?.RecommendSelectionIds.push(f.IJg));
+            a = [...s.values()], o = a.filter(e => 0 < e.RecommendSelectionIds.length).sort((e, t) => e.Quality - t.Quality), a = a.filter(e => 0 === e.RecommendSelectionIds.length && 2 <= e.BagIncIds.length).sort((e, t) => e.Quality - t.Quality);
+            for (const u of o) {
+                if (2 <= t.size) break;
+                t.add(u.BagIncIds[0]);
+                for (const v of u.RecommendSelectionIds) e.add(v)
+            }
+            if (!(0 < t.size))
+                for (const d of a) 2 - t.size < 2 || (t.add(d.BagIncIds[0]), t.add(d.BagIncIds[1]))
+        }
     }
     pov(t) {
         var r = this.xdC.GetDatas();
         if (r.length !== t.length) return !1;
         for (let e = 0; e < t.length; e++)
-            if (r[e].Id !== t[e].Id || r[e].IncId !== t[e].IncId) return !1;
+            if (r[e].Id !== t[e].Id || r[e].IncId !== t[e].IncId || r[e].ShowArrow !== t[e].ShowArrow) return !1;
         return !0
     }
     I$p() {
@@ -249,6 +286,10 @@ class KurotatoShopMainView extends UiViewBase_1.UiViewBase {
             }
         }
         return !1
+    }
+    Xhv() {
+        var e = this.Qhv.UpgradeSelectionIds;
+        for (const t of this.UdC?.GetLayoutItemList() ?? []) t.SetComposeUpgradeVisible(e.has(t.GetSelectionId()))
     }
     CR0() {
         var e = ModelManager_1.ModelManager.KurotatoModel;

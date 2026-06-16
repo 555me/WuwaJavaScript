@@ -15,24 +15,23 @@ const UE = require("ue"),
     LguiUtil_1 = require("../../../../Util/LguiUtil"),
     BabelTowerController_1 = require("../BabelTowerController"),
     BabelTowerLevelBuffItem_1 = require("../BabelTowerLevelBuffItem"),
-    BabelTowerTeamItem_1 = require("../BabelTowerTeamItem"),
-    ROLE_TEAM_SIZE = 3;
+    BabelTowerTeamItem_1 = require("../BabelTowerTeamItem");
 class BabelTowerHardLevelRightItem extends UiPanelBase_1.UiPanelBase {
     constructor() {
         super(...arguments), this.OnClickBattleTeamCallBack = void 0, this.OnRoleTeamSelectComplete = void 0, this.xs_ = void 0, this.Rs_ = void 0, this.d8t = void 0, this.PGd = void 0, this.o_c = e => {
-            var i = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(this.PGd.BabelTowerLevelId),
-                t = i.IsDifficult,
-                r = i.OptionalBabelBuff,
+            var t = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(this.PGd.BabelTowerLevelId),
+                i = t.IsDifficult,
+                r = t.OptionalBabelBuff,
                 a = [],
                 s = BabelTowerController_1.BabelTowerController.GetBabelTowerData();
             for (const l of r) {
                 let e = 0;
-                t && (s.GetBuffIsLock(l) ? e = 1 : 0 < (o = s.GetBuffIsUse(l)) && o !== this.PGd.BabelTowerLevelId && (e = 2));
+                i && (s.GetBuffIsLock(l) ? e = 1 : 0 < (o = s.GetBuffIsUse(l)) && o !== this.PGd.BabelTowerLevelId && (e = 2));
                 var o = {
                     Id: l,
                     State: e,
                     LevelId: this.PGd?.BabelTowerLevelId,
-                    IsRecommend: i.RecommendBuff.includes(l)
+                    IsRecommend: t.RecommendBuff.includes(l)
                 };
                 a.push(o)
             }
@@ -40,7 +39,7 @@ class BabelTowerHardLevelRightItem extends UiPanelBase_1.UiPanelBase {
                 LevelId: this.PGd.BabelTowerLevelId,
                 CurrentSelectBuffList: [...this.PGd.BuffList],
                 ShowBuffId: e,
-                MaxSelectBuffCount: i.OptionalBabelBuffNum,
+                MaxSelectBuffCount: t.OptionalBabelBuffNum,
                 AllBuffList: a,
                 OnConfirmCallBack: this.Woc
             };
@@ -50,18 +49,17 @@ class BabelTowerHardLevelRightItem extends UiPanelBase_1.UiPanelBase {
         }, this.Mfm = () => {
             this.OnClickBattleTeamCallBack?.()
         }, this.Ylo = () => {
-            var i = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender(),
-                t = ModelManager_1.ModelManager.RoleModel;
+            var t = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender(),
+                i = ModelManager_1.ModelManager.RoleModel;
             let r = !1;
             for (let e = 0; e < this.PGd.RoleList.length; e++) {
                 var a = this.PGd.RoleList[e],
-                    s = t.GetRoleDataById(a)?.GetRoleId() ?? 0;
-                t.IsMainRole(s) && (a < RoleDefine_1.ROBOT_DATA_MIN_ID || ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(a)?.Gender !== i) && (r = !0, this.PGd.RoleList[e] = 0)
+                    s = i.GetRoleDataById(a)?.GetRoleId() ?? 0;
+                i.IsMainRole(s) && (a < RoleDefine_1.ROBOT_DATA_MIN_ID || ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(a)?.Gender !== t) && (r = !0, this.PGd.RoleList[e] = 0)
             }
             if (r) {
                 var e = [];
                 for (const o of this.PGd.RoleList) 0 !== o && e.push(o);
-                for (; e.length < ROLE_TEAM_SIZE;) e.push(0);
                 this.PGd.RoleList = e, this.$Q0(), this.RefreshTeamRole(), this.OnRoleTeamSelectComplete?.(this.PGd.RoleList)
             }
         }, this.Ftv = () => {
@@ -72,11 +70,11 @@ class BabelTowerHardLevelRightItem extends UiPanelBase_1.UiPanelBase {
             BabelTowerController_1.BabelTowerController.BabelTowerStartRequest(this.PGd.InstanceId, this.PGd.RoleList, this.PGd.BabelTowerLevelId, this.PGd.BuffList, e)
         }, this.Ntv = () => {
             var e = this.PGd?.RoleList.filter(e => 0 < e) ?? [],
-                i = e[e.length - 1] ?? 0,
-                e = this.tav(i, e);
+                t = e[e.length - 1] ?? 0,
+                e = this.tav(t, e);
             ControllerHolder_1.ControllerHolder.RoleController.OpenRoleMainViewByParam({
                 AgentType: 0,
-                SelectRoleId: i,
+                SelectRoleId: t,
                 RoleIdList: e,
                 TeamPositionType: 1,
                 Source: 0
@@ -125,35 +123,38 @@ class BabelTowerHardLevelRightItem extends UiPanelBase_1.UiPanelBase {
     SetLevelInfo(e) {
         this.PGd = e;
         var e = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(this.PGd.BabelTowerLevelId),
-            i = e?.IsDifficult ?? !1;
-        this.GetItem(1)?.SetUIActive(i), this.GetItem(0)?.SetUIActive(!i), this.GetItem(4)?.SetUIActive(i), i && e?.BossTitleTexture && this.SetTextureByPath(e.BossTitleTexture, this.GetTexture(3)), i && e?.BossNameText && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.BossNameText), e?.DesText && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.LevelDesText), this.tst(), this.RefreshTeamRole()
+            t = e?.IsDifficult ?? !1;
+        this.GetItem(1)?.SetUIActive(t), this.GetItem(0)?.SetUIActive(!t), this.GetItem(4)?.SetUIActive(t), t && e?.BossTitleTexture && this.SetTextureByPath(e.BossTitleTexture, this.GetTexture(3)), t && e?.BossNameText && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.BossNameText), e?.DesText && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.LevelDesText), this.tst(), this.RefreshTeamRole()
     }
     GetSelectedRoleList() {
         return this.PGd?.RoleList ?? []
     }
     SetSelectedRoleList(e) {
         if (this.PGd) {
-            for (var i = [...e]; i.length < ROLE_TEAM_SIZE;) i.push(0);
-            this.PGd.RoleList = i.slice(0, ROLE_TEAM_SIZE), this.$Q0(), this.RefreshTeamRole(), this.OnRoleTeamSelectComplete?.(this.PGd.RoleList)
+            var t = [];
+            for (const i of e) 0 < i && t.push(i);
+            this.PGd.RoleList = t, this.$Q0(), this.RefreshTeamRole(), this.OnRoleTeamSelectComplete?.(this.PGd.RoleList)
         }
     }
     RefreshTeamRole() {
         if (this.PGd) {
-            var e = BabelTowerController_1.BabelTowerController.GetBabelTowerData().RoleLockData.get(this.PGd.BabelTowerLevelId) ?? [],
-                i = 0 < e.length,
-                t = [];
-            for (const a of this.PGd.RoleList)
-                if (0 === a) t.push(0);
+            var t = BabelTowerController_1.BabelTowerController.GetBabelTowerData().RoleLockData.get(this.PGd.BabelTowerLevelId) ?? [],
+                i = [];
+            for (let e = 0; e < 3; e++) {
+                var r = this.PGd.RoleList[e] ?? 0;
+                if (0 === r) i.push(0);
                 else {
-                    if (i) {
-                        var r = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(a)?.WeaponType ?? 0;
-                        if (!e.includes(r)) {
-                            t.push(0);
+                    if (0 < t.length) {
+                        var a = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(r)?.WeaponType ?? 0;
+                        if (!t.includes(a)) {
+                            i.push(0);
                             continue
                         }
                     }
-                    t.push(a)
-                } this.d8t.RefreshItem(t, this.PGd.InstanceId), this.$Sn(), this.JxC()
+                    i.push(r)
+                }
+            }
+            this.d8t.RefreshItem(i, this.PGd.InstanceId), this.$Sn(), this.JxC()
         }
     }
     $Sn() {
@@ -164,20 +165,20 @@ class BabelTowerHardLevelRightItem extends UiPanelBase_1.UiPanelBase {
         this.GetButton(11)?.RootUIComp.SetUIActive(e)
     }
     Otv() {
-        var i = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
+        var t = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
         for (let e = 0; e < this.PGd.RoleList.length; e++) {
-            var t = this.PGd.RoleList[e],
-                r = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t)?.GetRoleId() ?? 0;
-            ModelManager_1.ModelManager.RoleModel.IsMainRole(r) && (t < RoleDefine_1.ROBOT_DATA_MIN_ID && !ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(r) && (this.PGd.RoleList[e] = 0), t > RoleDefine_1.ROBOT_DATA_MIN_ID) && ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(t)?.Gender !== i && (this.PGd.RoleList[e] = 0)
+            var i = this.PGd.RoleList[e],
+                r = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i)?.GetRoleId() ?? 0;
+            ModelManager_1.ModelManager.RoleModel.IsMainRole(r) && (i < RoleDefine_1.ROBOT_DATA_MIN_ID && !ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(r) && (this.PGd.RoleList[e] = 0), i > RoleDefine_1.ROBOT_DATA_MIN_ID) && ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(i)?.Gender !== t && (this.PGd.RoleList[e] = 0)
         }
     }
     $Q0() {
         if (this.PGd) {
-            var i = ModelManager_1.ModelManager.BabelTowerModel,
-                t = (i.ClearAllTeamRoleData(), this.PGd.RoleList);
-            for (let e = 0; e < t.length; e++) {
-                var r, a = t[e];
-                0 !== a && (r = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(a)?.GetRoleId() ?? a, i.AddAllTeamRoleData({
+            var t = ModelManager_1.ModelManager.BabelTowerModel,
+                i = (t.ClearAllTeamRoleData(), this.PGd.RoleList);
+            for (let e = 0; e < i.length; e++) {
+                var r, a = i[e];
+                0 !== a && (r = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(a)?.GetRoleId() ?? a, t.AddAllTeamRoleData({
                     BelongTo: 0,
                     RoleId: r,
                     RoleIdEdit: a,
@@ -190,9 +191,9 @@ class BabelTowerHardLevelRightItem extends UiPanelBase_1.UiPanelBase {
     }
     tst() {
         var e = this.PGd.BuffList,
-            i = 0 < e?.length ? e[0] : 0,
-            i = (this.xs_?.RefreshItem(this.PGd.BuffCount < 1, i), 1 < e?.length ? e[1] : 0);
-        this.Rs_?.RefreshItem(this.PGd.BuffCount < 2, i)
+            t = 0 < e?.length ? e[0] : 0,
+            t = (this.xs_?.RefreshItem(this.PGd.BuffCount < 1, t), 1 < e?.length ? e[1] : 0);
+        this.Rs_?.RefreshItem(this.PGd.BuffCount < 2, t)
     }
     KQ0() {
         return !!this.PGd && this.PGd.RoleList.some(e => 0 < e && ModelManager_1.ModelManager.RoleModel.IsRoleHasBranch(e))
@@ -205,17 +206,17 @@ class BabelTowerHardLevelRightItem extends UiPanelBase_1.UiPanelBase {
         var e = new FormationRoleSkillBranchPopView_1.RoleSkillBranchPopViewParams;
         return e.Load([this.PGd.RoleList.filter(e => 0 < e)]), e
     }
-    tav(e, i) {
-        return e >= RoleDefine_1.ROBOT_DATA_MIN_ID ? this.iav() : [...new Set([...i, ...ModelManager_1.ModelManager.RoleModel.GetRoleIdList()])]
+    tav(e, t) {
+        return e >= RoleDefine_1.ROBOT_DATA_MIN_ID ? this.iav() : [...new Set([...t, ...ModelManager_1.ModelManager.RoleModel.GetRoleIdList()])]
     }
     iav() {
         var e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.PGd.InstanceId)?.FightFormationId,
-            i = [];
+            t = [];
         for (const r of ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(e)?.TrialRole ?? []) {
-            var t = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfigByGroupId(r);
-            t && (t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t.Id)) && i.push(t.GetDataId())
+            var i = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfigByGroupId(r);
+            i && (i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i.Id)) && t.push(i.GetDataId())
         }
-        return [...new Set(i)]
+        return [...new Set(t)]
     }
 }
 exports.BabelTowerHardLevelRightItem = BabelTowerHardLevelRightItem;
