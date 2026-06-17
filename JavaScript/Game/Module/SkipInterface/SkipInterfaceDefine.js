@@ -1,7 +1,5 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
-    value: !0
-}), exports.getSkipClassMap = void 0;
+Object.defineProperty(exports, "__esModule", { value: !0 }), exports.getSkipClassMap = void 0;
 const SkipTaskActivity_1 = require("./SkipTask/SkipTaskActivity"),
     SkipTaskAdventureGuide_1 = require("./SkipTask/SkipTaskAdventureGuide"),
     SkipTaskCommonView_1 = require("./SkipTask/SkipTaskCommonView"),
